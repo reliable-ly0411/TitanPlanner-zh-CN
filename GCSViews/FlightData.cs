@@ -5326,11 +5326,15 @@ namespace MissionPlanner.GCSViews
 
                             // add new - populate camera_feedback to map
                             double oldtime = double.MinValue;
+                            // the photos already on the map, by their time
+                            var photosshown = new HashSet<object>();
+                            foreach (var p in photosoverlay.Markers)
+                                photosshown.Add(p.Tag);
                             foreach (var mark in MainV2.comPort.MAV.camerapoints.ToArray())
                             {
                                 var timesincelastshot = (mark.time_usec / 1000.0) / 1000.0 - oldtime;
                                 MainV2.comPort.MAV.cs.timesincelastshot = timesincelastshot;
-                                bool contains = photosoverlay.Markers.Any(p => p.Tag.Equals(mark.time_usec));
+                                bool contains = !photosshown.Add(mark.time_usec);
                                 if (!contains)
                                 {
                                     if (timesincelastshot < min_interval)
