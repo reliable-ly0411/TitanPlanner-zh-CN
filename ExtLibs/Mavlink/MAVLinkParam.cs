@@ -5,10 +5,26 @@ public partial class MAVLink
 {
     public class MAVLinkParam
     {
+        private string _name;
+
+        /// <summary>
+        /// counts name changes after construction, including the first name of a nameless entry, MAVLinkParamList looks params up by name
+        /// </summary>
+        internal static int NameChanges;
+
         /// <summary>
         /// Paramater name
         /// </summary>
-        public string Name { get; set; }
+        public string Name
+        {
+            get { return _name; }
+            set
+            {
+                if (_name != value)
+                    System.Threading.Interlocked.Increment(ref NameChanges);
+                _name = value;
+            }
+        }
 
         /// <summary>
         /// Over the wire storage format
@@ -84,7 +100,7 @@ public partial class MAVLink
         /// <param name="wiretype"></param>
         public MAVLinkParam(string name, double value, MAV_PARAM_TYPE wiretype, double? _default_value = null)
         {
-            Name = name;
+            _name = name;
             Type = wiretype;
             Value = value;
             default_value = _default_value;
@@ -99,7 +115,7 @@ public partial class MAVLink
         /// <param name="typeap"></param>
         public MAVLinkParam(string name, byte[] inputwire, MAV_PARAM_TYPE wiretype, MAV_PARAM_TYPE typeap, double? _default_value = null)
         {
-            Name = name;
+            _name = name;
             Type = wiretype;
             TypeAP = typeap;
             Array.Copy(inputwire, _data, 4);
