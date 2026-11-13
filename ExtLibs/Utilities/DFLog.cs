@@ -61,7 +61,7 @@ namespace MissionPlanner.Utilities
                     // The instance field can be in a different column in another log.
                     var type = msgtype;
                     if (parent.instanceColumns.TryGetValue(type, out var colinst))
-                        return raw[colinst].ToString();
+                        return raw[colinst].ToString().Trim();
 
                     var typeno = parent.logformat[type].Id;
 
@@ -72,7 +72,7 @@ namespace MissionPlanner.Utilities
 
                     colinst = unittypes.IndexOf("#") + 1;
                     parent.instanceColumns.TryAdd(type, colinst);
-                    _instance = raw[colinst].ToString();
+                    _instance = raw[colinst].ToString().Trim();
                     return _instance;
                 }
             }
