@@ -57,6 +57,32 @@ namespace MissionPlanner
 
         private static TcpClient client;
 
+        private static temp open;
+
+        /// <summary>
+        /// Shows the Tools window, or brings it forward if it is open already.
+        /// </summary>
+        public static void ShowWindow()
+        {
+            if (open != null && !open.IsDisposed)
+            {
+                if (open.WindowState == FormWindowState.Minimized)
+                    open.WindowState = FormWindowState.Normal;
+                open.Activate();
+                return;
+            }
+
+            var form = new temp();
+            form.FormClosed += (s, e) =>
+            {
+                if (open == form)
+                    open = null;
+            };
+            open = form;
+            ThemeManager.ApplyThemeTo(form);
+            form.Show();
+        }
+
         public temp()
         {
             InitializeComponent();
