@@ -1,3 +1,5 @@
+Windows 紧凑窗口中的飞行数据操作页可使用内部滚动条查看下方控件。
+
 Enhanced Chinese includes an initial set of bilingual Copter and Plane/QuadPlane parameter descriptions, version-scoped offline metadata, and Chinese search. See [scope, sources and validation](docs/parameter-descriptions.zh-CN.md); unsupported or changed descriptions retain English.
 
 # TitanPlanner-zh-CN
@@ -45,6 +47,8 @@ Enhanced Chinese includes an initial set of bilingual Copter and Plane/QuadPlane
 This fork implements every feature we've always yearned for with considerable UI/UX upgrades, a reworked HUD, a real-time 3D map with vehicle rendering (and ADSB), an overhauled parameter editor and tab layout, a Betaflight-style motor setup, USB auto-connect, offline map packs for air-gapped planning, and dozens of large improvements throughout the app.
 
 **See [CHANGES.md](CHANGES.md) for the full list of features and fixes added in this fork.**
+
+On compact Windows screens, the default flight-data HUD leaves room for Actions, Messages and Status without moving the HUD/map divider.
 
 ---
 
