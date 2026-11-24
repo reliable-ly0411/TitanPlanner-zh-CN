@@ -1,3 +1,11 @@
+Flight Data Status groups fill top to bottom and continue to the right, with native horizontal scrolling as in upstream.
+
+Flight Data Status keeps neighboring columns close and steady for ordinary values while preserving full hover names and values.
+
+Flight Data Status packs groups using the widest rendered name/value pair, with a smaller gutter.
+
+Flight Data Status now fits adjacent name/value pairs into multiple groups when the viewport is wide enough.
+
 On Windows, the Actions tab uses its own scrollbar even when the compact Flight Data viewport is shorter than its content.
 
 ## Field selection layout

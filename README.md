@@ -1,3 +1,11 @@
+飞行数据状态页恢复上游的横向浏览：每列从上往下排，横向空间足够时显示更多列，其余列可左右滚动查看。
+
+飞行数据状态页相邻列靠拢，普通数值刷新时列位置保持稳定；较长参数名可悬停查看全文。
+
+飞行数据状态页按实际显示的参数名和值计算列宽，进一步缩小相邻列间距。
+
+飞行数据状态页按可用宽度排列多列，参数值紧跟名称；窗口过窄时仍可单列滚动。
+
 Windows 紧凑窗口中的飞行数据操作页可使用内部滚动条查看下方控件。
 
 Enhanced Chinese includes an initial set of bilingual Copter and Plane/QuadPlane parameter descriptions, version-scoped offline metadata, and Chinese search. See [scope, sources and validation](docs/parameter-descriptions.zh-CN.md); unsupported or changed descriptions retain English.
