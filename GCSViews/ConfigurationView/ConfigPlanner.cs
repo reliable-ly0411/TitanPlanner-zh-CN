@@ -39,6 +39,14 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             CHK_startFullscreen.CheckedChanged += CHK_startFullscreen_CheckedChanged;
 
             InitializeComponent();
+            CMB_distunits.Format += FormatUnit;
+            CMB_speedunits.Format += FormatUnit;
+            CMB_altunits.Format += FormatUnit;
+            CMB_mapCache.Format += (sender, e) =>
+            {
+                if (e.ListItem is string key)
+                    e.Value = UiText.Translate(key);
+            };
             // Format display text only; SelectedItem remains the original enum.
             CMB_Layout.Format += (sender, e) => e.Value = UiText.Translate(e.ListItem.ToString());
             CMB_severity.Format += (sender, e) => e.Value = UiText.Translate(e.ListItem.ToString());
@@ -66,8 +74,18 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             CMB_severity.Items.Add(SeverityLevel.Info);
             CMB_severity.Items.Add(SeverityLevel.Debug);
 
+            if (string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.Ordinal))
+                cmb_secondarydisplaystyle.Format += (sender, e) =>
+                {
+                    switch (e.ListItem as string)
+                    {
+                        case "Normal": e.Value = "\u6b63\u5e38\u663e\u793a"; break;
+                        case "Transparent": e.Value = "\u534a\u900f\u660e\u663e\u793a"; break;
+                        case "Hidden": e.Value = "\u9690\u85cf"; break;
+                    }
+                };
             cmb_secondarydisplaystyle.DataSource = Enum.GetNames(typeof(Maps.GMapMarkerBase.InactiveDisplayStyleEnum));
-            cmb_secondarydisplaystyle.Text = Maps.GMapMarkerBase.InactiveDisplayStyle.ToString();
+            cmb_secondarydisplaystyle.SelectedItem = Maps.GMapMarkerBase.InactiveDisplayStyle.ToString();
 
             BuildLayout();
         }
@@ -791,12 +809,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
 
 
-            if (Settings.Instance["distunits"] != null)
-                CMB_distunits.Text = Settings.Instance["distunits"].ToString();
-            if (Settings.Instance["speedunits"] != null)
-                CMB_speedunits.Text = Settings.Instance["speedunits"].ToString();
-            if (Settings.Instance["altunits"] != null)
-                CMB_altunits.Text = Settings.Instance["altunits"].ToString();
+            RestoreUnitSelection(CMB_distunits, Settings.Instance["distunits"]);
+            RestoreUnitSelection(CMB_speedunits, Settings.Instance["speedunits"]);
+            RestoreUnitSelection(CMB_altunits, Settings.Instance["altunits"]);
 
             try
             {
@@ -1228,19 +1243,39 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             new JoystickSetup().ShowUserControl();
         }
 
+        private static void FormatUnit(object sender, ListControlConvertEventArgs e)
+        {
+            if (e.ListItem is string key)
+                e.Value = UiText.Translate(key);
+        }
+
+        private static void RestoreUnitSelection(ComboBox combo, string savedKey)
+        {
+            if (savedKey == null)
+                return;
+            for (int i = 0; i < combo.Items.Count; i++)
+            {
+                if (string.Equals(combo.Items[i] as string, savedKey, StringComparison.OrdinalIgnoreCase))
+                {
+                    combo.SelectedIndex = i;
+                    return;
+                }
+            }
+        }
+
         private void CMB_distunits_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (startup)
+            if (startup || !(CMB_distunits.SelectedItem is string key))
                 return;
-            Settings.Instance["distunits"] = CMB_distunits.Text;
+            Settings.Instance["distunits"] = key;
             MainV2.instance.ChangeUnits();
         }
 
         private void CMB_speedunits_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (startup)
+            if (startup || !(CMB_speedunits.SelectedItem is string key))
                 return;
-            Settings.Instance["speedunits"] = CMB_speedunits.Text;
+            Settings.Instance["speedunits"] = key;
             MainV2.instance.ChangeUnits();
         }
 
@@ -1731,9 +1766,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void CMB_altunits_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (startup)
+            if (startup || !(CMB_altunits.SelectedItem is string key))
                 return;
-            Settings.Instance["altunits"] = CMB_altunits.Text;
+            Settings.Instance["altunits"] = key;
             MainV2.instance.ChangeUnits();
         }
 
@@ -1828,10 +1863,10 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             {
                 return;
             }
-            if (Enum.TryParse(cmb_secondarydisplaystyle.Text,
-                              out Maps.GMapMarkerBase.InactiveDisplayStyleEnum result))
+            if (cmb_secondarydisplaystyle.SelectedItem is string key &&
+                Enum.TryParse(key, out Maps.GMapMarkerBase.InactiveDisplayStyleEnum result))
             {
-                Settings.Instance["GMapMarkerBase_InactiveStyle"] = cmb_secondarydisplaystyle.Text;
+                Settings.Instance["GMapMarkerBase_InactiveStyle"] = key;
                 Maps.GMapMarkerBase.InactiveDisplayStyle = result;
             }
             else
@@ -1843,10 +1878,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void CMB_mapCache_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (startup)
+            if (startup || !(CMB_mapCache.SelectedItem is string key) ||
+                !Enum.TryParse(key, out GMap.NET.AccessMode mode))
                 return;
-            Settings.Instance["mapCache"] = CMB_mapCache.Text;
-            GMap.NET.GMaps.Instance.Mode = (GMap.NET.AccessMode)Enum.Parse(typeof(GMap.NET.AccessMode), Settings.Instance["mapCache"].ToString());
+            Settings.Instance["mapCache"] = key;
+            GMap.NET.GMaps.Instance.Mode = mode;
         }
 
         private void BUT_mapCacheDir_Click(object sender, EventArgs e)
