@@ -1060,6 +1060,22 @@
     <value>应用比例系数和偏移以转换单位。</value>
     <comment>"Apply scale and offset to convert units."</comment>
   </data>
+  <data name="8c00e96a8a1af5d4a8543b1d0988a6dc7455ee0c5962d50df0c02a1286b3572f" xml:space="preserve">
+    <value>ArduPlane 固件版本 4.4.4（16b78382）</value>
+    <comment>"ArduPlane V4.4.4 (16b78382)"</comment>
+  </data>
+  <data name="46d212fab56c7c90b4fe384eb06a29b8a6436877581632e51a4be83b805f7f3f" xml:space="preserve">
+    <value>ArduPlane 固件版本 4.5.7（0358a9c2）</value>
+    <comment>"ArduPlane V4.5.7 (0358a9c2)"</comment>
+  </data>
+  <data name="51646ef630e593d1fc2f7b0cf18eed408d7dfaaf150a73d59a88b827b48dde33" xml:space="preserve">
+    <value>ArduPlane 固件版本 4.6.3（3fc7011a）</value>
+    <comment>"ArduPlane V4.6.3 (3fc7011a)"</comment>
+  </data>
+  <data name="654cab4a76421425a49686e552fe020e8b120efc71cbb80cde9822d33387d2a2" xml:space="preserve">
+    <value>ArduPlane 固件版本 4.7.3（d9c5097c）</value>
+    <comment>"ArduPlane V4.7.3 (d9c5097c)"</comment>
+  </data>
   <data name="1d3c0cb8c4bf5fc710d43492b0c36435e925b40b76a1f124906e2aaddb8ca9fe" xml:space="preserve">
     <value>是否确定？</value>
     <comment>"Are you Sure?"</comment>
@@ -1413,6 +1429,10 @@
   <data name="bec749e6fb9e598139fd34ac0e1640be1b94f25032546e73441bd502762c2c67" xml:space="preserve">
     <value>带宽</value>
     <comment>"Bandwidth"</comment>
+  </data>
+  <data name="ce2c876cd934ef57af899b3d2f7439fdee04fbe88aa1245a20e5b04eef7f6f56" xml:space="preserve">
+    <value>1 号气压计校准完成</value>
+    <comment>"Barometer 1 calibration complete"</comment>
   </data>
   <data name="7b47361aad19bb483aeab081a7df0a55f7cb0fdb3327efe6dd016e6353a17880" xml:space="preserve">
     <value>基站</value>
@@ -1998,6 +2018,10 @@
   <data name="3bbfc1bb9d7ad7ddcf0fbc3c0880c88ebfa8fd8bfd9f65d189375e3084e4d0dd" xml:space="preserve">
     <value>正在检查更新</value>
     <comment>"Checking for Updates"</comment>
+  </data>
+  <data name="4c6d016caaaa84f4041720b22a496bc04c88d3b0428c6e6f0bba3e39e33057fb" xml:space="preserve">
+    <value>日志存储芯片已满，已停止记录日志</value>
+    <comment>"Chip full, logging stopped"</comment>
   </data>
   <data name="a6c6baaa66b0b20ada587ee077306d12744d0ae4a5da65ce4daa61dd71b3617d" xml:space="preserve">
     <value>选择 ICO…</value>
@@ -3104,6 +3128,10 @@ Ctrl+O 从文件加载</value>
   <data name="ecf07f46589a850f520f9e98f1bbfdbec5c61fe4ac3d970543916883998b056e" xml:space="preserve">
     <value>EKF 垂直位置方差指标</value>
     <comment>"EKF vertical position variance indicator"</comment>
+  </data>
+  <data name="4d24e54fd9b495351edf0d6cd75408d8eba1e71d1bf520da715c9e20de9f55f0" xml:space="preserve">
+    <value>EKF2_MAG_TYPE 无效，正在恢复默认值</value>
+    <comment>"EKF2_MAG_TYPE invalid, resetting to default"</comment>
   </data>
   <data name="d98ee0e5f9399db9381014c9f890f896d3fcb272c2a7a521d0a13aa23085a284" xml:space="preserve">
     <value>错误</value>
@@ -4466,6 +4494,10 @@ Ctrl+O 从文件加载</value>
   <data name="c0afb888685c24841d48adf6d55d15f2df0e20ef205bbba4f78ed82bc381367a" xml:space="preserve">
     <value>GPI1_1R/COUT 将 GPIO 1.1 设为遥控 (PPM) 输出</value>
     <comment>"GPI1_1R/COUT Sets GPIO 1.1 as R/C(PPM) output"</comment>
+  </data>
+  <data name="8264bf809b441943ea748bbb29d126277559b7689826f3734e03e653c38e26f6" xml:space="preserve">
+    <value>检测到 GPS 2：u-blox</value>
+    <comment>"GPS 2: detected u-blox"</comment>
   </data>
   <data name="4fa0c6beb5bcd1d80d2a4c53432fdc0137f211aa536787d6010788db10dde409" xml:space="preserve">
     <value>GPS 航向 (°)</value>
@@ -9849,6 +9881,10 @@ gps_point：跟踪单个地面点</value>
     <value>保存的素材不可用，请重新导入本地文件。</value>
     <comment>"Saved artwork is unavailable. Reimport the local file."</comment>
   </data>
+  <data name="813db7017098bde84e70cdf2518fa870428c098e8e6a64b06ebac2e75d7a6d7d" xml:space="preserve">
+    <value>已保存 crash_dump.bin</value>
+    <comment>"Saved crash_dump.bin"</comment>
+  </data>
   <data name="2158dd3a8b115ce24ad117b6a78e57ce2c969b5c477d7e399b4f4e2e506dc3d9" xml:space="preserve">
     <value>设置已保存到 </value>
     <comment>"Saved settings to "</comment>
@@ -13019,6 +13055,10 @@ http://www.magnetic-declination.com/</value>
   <data name="5177ab4042cb1b66324592e5a213d58249dd8842a5d941771204ed0489e19ce2" xml:space="preserve">
     <value>翻译语言编辑器</value>
     <comment>"translation language editor"</comment>
+  </data>
+  <data name="bc174bf68fe12ad97027bccad001a73b47fdf76be94713e5185196c1fa1eb928" xml:space="preserve">
+    <value>u-blox 支持 L5 频段</value>
+    <comment>"u-blox supports L5 Band"</comment>
   </data>
   <data name="38dee2f0439c2d7fb946e1e986fae4dc52142a3ab288877dee8cc3fd68455cdd" xml:space="preserve">
     <value>更新引导程序</value>

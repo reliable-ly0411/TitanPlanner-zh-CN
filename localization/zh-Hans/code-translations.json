@@ -17,6 +17,10 @@
   "Amplitude": "幅值",
   "Amps": "电流（安培）",
   "An error has occurred\n": "发生错误\n",
+  "ArduPlane V4.4.4 (16b78382)": "ArduPlane 固件版本 4.4.4（16b78382）",
+  "ArduPlane V4.5.7 (0358a9c2)": "ArduPlane 固件版本 4.5.7（0358a9c2）",
+  "ArduPlane V4.6.3 (3fc7011a)": "ArduPlane 固件版本 4.6.3（3fc7011a）",
+  "ArduPlane V4.7.3 (d9c5097c)": "ArduPlane 固件版本 4.7.3（d9c5097c）",
   "Are you sure you want to ": "是否确定要执行：",
   "Are you sure you want to do ": "是否确定要执行：",
   "Are you sure you want to reboot the autopilot?": "是否确定要重启飞控？",
@@ -426,6 +430,7 @@
   "SPLINE_WAYPOINT command not supported.": "不支持 SPLINE_WAYPOINT 命令。",
   "STL File:": "STL 文件：",
   "Sats: --: ---": "卫星数：--: ---",
+  "Saved crash_dump.bin": "已保存 crash_dump.bin",
   "Saved ": "已保存 ",
   "Saved": "已保存",
   "Saved artwork is unavailable. Reimport the local file.": "保存的素材不可用，请重新导入本地文件。",
@@ -2409,5 +2414,10 @@
   "Geomagnetic K-index": "地磁活动 K 指数",
   "Estimated sea-level pressure": "估算海平面气压",
   "Estimated IMU time to wall clock ratio": "IMU 时间相对于实际时间的估算倍率",
-  "“{0}” has no local file. Choose one; “{1}” remains active.": "“{0}”尚未导入。请选本地文件；实际仍用“{1}”。"
+  "“{0}” has no local file. Choose one; “{1}” remains active.": "“{0}”尚未导入。请选本地文件；实际仍用“{1}”。",
+  "Chip full, logging stopped": "日志存储芯片已满，已停止记录日志",
+  "EKF2_MAG_TYPE invalid, resetting to default": "EKF2_MAG_TYPE 无效，正在恢复默认值",
+  "GPS 2: detected u-blox": "检测到 GPS 2：u-blox",
+  "Barometer 1 calibration complete": "1 号气压计校准完成",
+  "u-blox supports L5 Band": "u-blox 支持 L5 频段"
 }
