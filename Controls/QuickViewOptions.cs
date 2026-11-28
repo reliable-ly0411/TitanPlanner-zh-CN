@@ -21,6 +21,7 @@ namespace MissionPlanner.Controls
         public QuickViewOptions(QuickView qv)
         {
             InitializeComponent();
+            CMB_Source.SelectionChangeCommitted += CMB_Source_SelectionChangeCommitted;
             _qv = qv;
             this.Icon = qv.FindForm()?.Icon;
         }
@@ -103,10 +104,23 @@ namespace MissionPlanner.Controls
             CMB_Source.ValueMember = "Item1";
             CMB_Source.DisplayMember = "Item2";
             CMB_Source.DataSource = all_fields;
-            CMB_Source.SelectedValue = variable_name;
+            if (variable_name?.StartsWith("customfield:", StringComparison.Ordinal) == true)
+            {
+                // A just-edited widget keeps a display-name token in Tag, while its number binding has the raw key.
+                // Never resolve by name; more than one registered custom field can have the same caption.
+                var raw = _qv.DataBindings["number"]?.BindingMemberInfo.BindingField;
+                variable_name = BoundCustomFieldKey(raw);
+            }
+            if (variable_name == null)
+                CMB_Source.SelectedIndex = -1;
+            else
+                CMB_Source.SelectedValue = variable_name;
             _displaySourceKey = (CMB_Source.SelectedItem as Tuple<string, string>)?.Item1;
             if (CMB_Source.DrawMode == DrawMode.OwnerDrawFixed)
+            {
                 SizeSourceDropDown(CMB_Source, EventArgs.Empty);
+                UpdateConfirmedSourceCaption(CMB_Source.SelectedItem as Tuple<string, string>);
+            }
 
             // Initialize precision field, check if _qv.numberformat is in the form "0" or "0.00" etc.
             // and count the zeros after the decimal if it is
@@ -175,6 +189,14 @@ namespace MissionPlanner.Controls
             _initializing = false;
         }
 
+
+        private string BoundCustomFieldKey(string raw)
+        {
+            if (raw == null || !raw.StartsWith("customfield", StringComparison.Ordinal))
+                return null;
+
+            return all_fields.Count(field => string.Equals(field.Item1, raw, StringComparison.Ordinal)) == 1 ? raw : null;
+        }
 
         private static string PressureFieldDescription(string key)
         {
@@ -474,45 +496,58 @@ namespace MissionPlanner.Controls
         // Runs when the user types in the box, but not when the text is changed programatically
         private void CMB_Source_TextUpdate(object sender, EventArgs e)
         {
-            List<Tuple<string, string>> filtered_fields;
-            
-            // Back up cursor position and text
+            // Preserve the edit text and search both original field keys and visible labels.
             int cursor_pos = CMB_Source.SelectionStart;
-            string searchText = CMB_Source.Text.ToLower();
-            if (false)//CMB_Source.SelectedIndex > 0 || searchText == "")
-            {
-                filtered_fields = new List<Tuple<string, string>>(all_fields);
-            }
-            else
-            {
-                // Check all the fields in the table and see if any of them contain `searchText` as a DisplayName
-                filtered_fields = all_fields.Where(f => f.Item2.ToLower().Contains(searchText.ToLower())).ToList();
-                CMB_Source.DroppedDown = true;
-                Cursor.Current = Cursors.Default;
-            }
+            string searchText = CMB_Source.Text;
+            var filtered_fields = all_fields.Where(field =>
+                TelemetryFieldPresentation.Matches(searchText, field.Item1, field.Item2)).ToList();
 
+            CMB_Source.DroppedDown = true;
+            Cursor.Current = Cursors.Default;
             CMB_Source.DataSource = filtered_fields;
             CMB_Source.Text = searchText;
             CMB_Source.SelectionStart = cursor_pos;
         }
 
+        private void UpdateConfirmedSourceCaption(Tuple<string, string> field)
+        {
+            if (CMB_Source.DrawMode != DrawMode.OwnerDrawFixed)
+                return;
+
+            // Preserve the full existing caption when the compact display has to ellipsize.
+            // Filtered items are transient; only ever describe the confirmed item.
+            string caption = field == null ? null : CMB_Source.GetItemText(field);
+            toolTip1.SetToolTip(CMB_Source, caption);
+            CMB_Source.AccessibleDescription = caption;
+        }
+
+        private Tuple<string, string> ConfirmedDisplaySource()
+        {
+            return _displaySourceKey == null ? null :
+                all_fields.FirstOrDefault(field => string.Equals(field.Item1, _displaySourceKey, StringComparison.Ordinal));
+        }
+
+        private void CMB_Source_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            if (!(CMB_Source.SelectedItem is Tuple<string, string> field) ||
+                string.Equals(_displaySourceKey, field.Item1, StringComparison.Ordinal))
+                return;
+
+            // Only a confirmed, different field resets the display defaults. Binding a search result never does.
+            TXT_customlabel.Text = MainV2.comPort.MAV.cs.GetNameandUnit(field.Item1);
+            TXT_scale.Text = "1.0";
+            TXT_offset.Text = "0.0";
+            _displaySourceKey = field.Item1;
+            UpdateConfirmedSourceCaption(field);
+        }
+
         private void CMB_Source_DropDownClosed(object sender, EventArgs e)
         {
-            if (CMB_Source.SelectedItem is Tuple<string, string> field)
-            {
-                if (!string.Equals(_displaySourceKey, field.Item1, StringComparison.Ordinal))
-                {
-                    // Reset display settings only when a different source is chosen.
-                    TXT_customlabel.Text = MainV2.comPort.MAV.cs.GetNameandUnit((string)CMB_Source.SelectedValue);
-                    TXT_scale.Text = "1.0";
-                    TXT_offset.Text = "0.0";
-                    _displaySourceKey = field.Item1;
-                }
-
-                // Restore the full list
-                CMB_Source.DataSource = all_fields;
-                CMB_Source.SelectedItem = field;
-            }
+            // Closing the list also happens on cancellation. Restore the confirmed selection, not the filtered index.
+            var field = ConfirmedDisplaySource();
+            CMB_Source.DataSource = all_fields;
+            CMB_Source.SelectedItem = field;
+            CMB_Source.Text = field == null ? string.Empty : CMB_Source.GetItemText(field);
         }
 
         protected override void OnFormClosing(FormClosingEventArgs e)
@@ -584,7 +619,7 @@ namespace MissionPlanner.Controls
                     _qv.colorGreenValue = 100;
 
                 // Update the data source if changed
-                if (CMB_Source.SelectedItem is Tuple<string, string> selectedField)
+                if (ConfirmedDisplaySource() is Tuple<string, string> selectedField)
                 {
                     string desc = selectedField.Item1;
 
