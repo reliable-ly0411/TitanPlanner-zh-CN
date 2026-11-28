@@ -1381,6 +1381,22 @@
     <value>自动学习偏移</value>
     <comment>"Automatically learn offsets"</comment>
   </data>
+  <data name="65812538b5d32eef91a7ce2759026c42c46f2674291694944c5dd0d56d752f0a" xml:space="preserve">
+    <value>飞控错误字段 1（含义由固件定义）</value>
+    <comment>"Autopilot error field 1 (firmware specific)"</comment>
+  </data>
+  <data name="57ab4a6b4c6b20f84d4adb9bb7ec6ac10b84326ecbf11b7f390064134a4465b5" xml:space="preserve">
+    <value>飞控错误字段 2（含义由固件定义）</value>
+    <comment>"Autopilot error field 2 (firmware specific)"</comment>
+  </data>
+  <data name="4d5b0cd28c0ca97015808b1c05c08073960ed75fa98d6f38df9f18a1462db30d" xml:space="preserve">
+    <value>飞控错误字段 3（含义由固件定义）</value>
+    <comment>"Autopilot error field 3 (firmware specific)"</comment>
+  </data>
+  <data name="820c3b8716cd3e0cbc58a25e164bdfd681d3fe28d485bb36f6e431a337fea5e8" xml:space="preserve">
+    <value>飞控错误字段 4（含义由固件定义）</value>
+    <comment>"Autopilot error field 4 (firmware specific)"</comment>
+  </data>
   <data name="24d28e7970b22dc18ebf985b03dde950304551e3f4768fcaa7c9ba129320190b" xml:space="preserve">
     <value>飞控硬件唯一标识</value>
     <comment>"Autopilot hardware UID"</comment>
@@ -3360,6 +3376,10 @@ Ctrl+O 从文件加载</value>
     <value>航线间距 [m]</value>
     <comment>"Distance between lines [m]"</comment>
   </data>
+  <data name="8082459d4bd625898cd1fd625980d726fb3769484f405ba80b66d5a3b292daba" xml:space="preserve">
+    <value>距地理围栏边界（m）</value>
+    <comment>"Distance to geofence boundary (m)"</comment>
+  </data>
   <data name="d4f0c98a7ca933680de3f15aaae11ed081173137480a1788290226e8346da75a" xml:space="preserve">
     <value>距离: </value>
     <comment>"Distance: "</comment>
@@ -3604,6 +3624,10 @@ Ctrl+O 从文件加载</value>
   <data name="250d246f509faf7b0dcc389a4db84ed0e80a380637c077d450b9a4f6d8f5bfd5" xml:space="preserve">
     <value>EFI 负载 (%)</value>
     <comment>"EFI Load (%)"</comment>
+  </data>
+  <data name="3d2bc5cd530b2222a52ef45c62e107b43baf84d8a9edf442154b7154a3b6643c" xml:space="preserve">
+    <value>EFI 发动机转速（rpm）</value>
+    <comment>"EFI engine speed (rpm)"</comment>
   </data>
   <data name="35cc4ed7249e7f4d5d12b400d696f0a1f1f8f5b17ee017057aa463664fb7540a" xml:space="preserve">
     <value>EFI 转速</value>
@@ -4335,6 +4359,10 @@ Ctrl+O 从文件加载</value>
     <value>估算海平面气压</value>
     <comment>"Estimated sea-level pressure"</comment>
   </data>
+  <data name="9ae42dcf22aa6c8eb4fb82b1edeaefa51affb030c839eb31789a62914f99cbfe" xml:space="preserve">
+    <value>估算海平面气压（hPa）</value>
+    <comment>"Estimated sea-level pressure (hPa)"</comment>
+  </data>
   <data name="8d14f6e72de8f18ab1ee5c5330f00653c0c3ce099e63024454f80af97e72d333" xml:space="preserve">
     <value>事件</value>
     <comment>"Events"</comment>
@@ -5063,6 +5091,10 @@ Ctrl+O 从文件加载</value>
   <data name="8c5f129e8b7fe8ac26ebcd19e441bc7cf05b5f817a4a8e1b01105f809ba20b92" xml:space="preserve">
     <value>预计飞行时间：</value>
     <comment>"Flight Time (est):"</comment>
+  </data>
+  <data name="92e65096974050c010d6e3ba8f50f7fc046941de103e3fb1e01616a38a238de0" xml:space="preserve">
+    <value>飞控供电电压（mV）</value>
+    <comment>"Flight controller supply rail voltage (mV)"</comment>
   </data>
   <data name="8a473b566962369ceabb35c6c6af1a77e955f0e12024461a6b5914f0010128bd" xml:space="preserve">
     <value>飞行模式切换失败</value>
@@ -7168,6 +7200,10 @@ Ctrl+O 从文件加载</value>
     <value>风</value>
     <comment>"HUD readout: Wind"</comment>
   </data>
+  <data name="74004bf0e5ae1f9dcde9ed433f4e5ad88969bf3136fe0562915b29b5caf58237" xml:space="preserve">
+    <value>HUD 状态消息的严重级别代码</value>
+    <comment>"HUD status message severity code"</comment>
+  </data>
   <data name="398e761391f51cf2d23900d94cd4a70376236dca7a3e73d1afdb4401dbb1ac00" xml:space="preserve">
     <value>硬件 ID</value>
     <comment>"HW ID"</comment>
@@ -7183,6 +7219,10 @@ Ctrl+O 从文件加载</value>
   <data name="63e4ff84845edc4dff33392db1c7a596be91f0f1871395ae3603afbaaea544cc" xml:space="preserve">
     <value>检测到重着陆</value>
     <comment>"Hard landing detected"</comment>
+  </data>
+  <data name="cbce19ecfc03064cd19ef14efc2455f660b88737eb3761c1e48624da392bbcff" xml:space="preserve">
+    <value>硬件供电电压（V）</value>
+    <comment>"Hardware supply voltage (V)"</comment>
   </data>
   <data name="4823a2dff6c25927575270bbec485d8269b2999c5eb8ed1e6d0664b14d703cb1" xml:space="preserve">
     <value>硬件版本/UID</value>
@@ -7396,6 +7436,18 @@ Ctrl+O 从文件加载</value>
   <data name="716728062e7e5b102cd23b7eab125ed7d0b3bd092b5b4b1742b94cbff95b193c" xml:space="preserve">
     <value>I最大</value>
     <comment>"IMAX"</comment>
+  </data>
+  <data name="7eab2091dbf898e34646a89cb9657f29073f7d6f7a7da9f660242ce95a71db4a" xml:space="preserve">
+    <value>IMU 1 温度（°C）</value>
+    <comment>"IMU 1 temperature (°C)"</comment>
+  </data>
+  <data name="d4edf1f636814a46e3fc16066d9d62f6e0a0fc1b53c1fe70cc60b81b26819f3b" xml:space="preserve">
+    <value>IMU 2 温度（°C）</value>
+    <comment>"IMU 2 temperature (°C)"</comment>
+  </data>
+  <data name="ac617f20c5d5b94767419c7f6e6502afcf22df4b85dc027344f415755252109a" xml:space="preserve">
+    <value>IMU 3 温度（°C）</value>
+    <comment>"IMU 3 temperature (°C)"</comment>
   </data>
   <data name="ddcc560be3879e6c56935bcc350c9ab7882940c1ca36213b901e6ee632818920" xml:space="preserve">
     <value>IMU 批量采样</value>
@@ -11384,9 +11436,21 @@ VLAN 标记</value>
     <value>Z 位置</value>
     <comment>"Position Z"</comment>
   </data>
+  <data name="3eecfdcb04e9d9984f1c9cc4413eebb84047751a23e28fe297316dd411d725a8" xml:space="preserve">
+    <value>相对本地原点的下向位置（m）</value>
+    <comment>"Position down from local origin (m)"</comment>
+  </data>
+  <data name="c1badfe86e3962700e0fccf15430ed6241a7d13e8379249913438ab1df9f76ce" xml:space="preserve">
+    <value>相对本地原点的东向位置（m）</value>
+    <comment>"Position east of local origin (m)"</comment>
+  </data>
   <data name="234ac059ffdc698590e7855f74f4e0756740e4b31167f7bed5e1ce3e3eedb7c2" xml:space="preserve">
     <value>位置无效</value>
     <comment>"Position is invalid"</comment>
+  </data>
+  <data name="92e5631a71f865114d8eb6fc978d2203f14571680c6e1d4dc911a7ea743e7741" xml:space="preserve">
+    <value>相对本地原点的北向位置（m）</value>
+    <comment>"Position north of local origin (m)"</comment>
   </data>
   <data name="9defe29ae78cfc141298d30c2908c9cf8b7ce9971b6293890f356a87b69e6505" xml:space="preserve">
     <value>传感器相对于 IMU 的位置</value>
@@ -11543,6 +11607,18 @@ VLAN 标记</value>
   <data name="efe10c80ec8a9f38624cbb47103010a8cf32488a503e4b4bfe4f92307a9cefa7" xml:space="preserve">
     <value>主用</value>
     <comment>"Primary"</comment>
+  </data>
+  <data name="2ecba766051cca3398617ead64383ee3fe2ece884bf6a26adb995391812ae32f" xml:space="preserve">
+    <value>主 GPS 航向不确定度（°）</value>
+    <comment>"Primary GPS heading uncertainty (°)"</comment>
+  </data>
+  <data name="563e4d5f420ed3383af8e0d2de33a6f91f8d721b51d7932987efa3443eb67403" xml:space="preserve">
+    <value>主 GPS 速度不确定度（m/s）</value>
+    <comment>"Primary GPS speed uncertainty (m/s)"</comment>
+  </data>
+  <data name="3b55a15c77bc7512020a449c4bd24577332a55ad76961b99613f1f6b1b9b8935" xml:space="preserve">
+    <value>主空速温度读数（单位随消息来源）</value>
+    <comment>"Primary airspeed temperature reading (units depend on source)"</comment>
   </data>
   <data name="352e2b4d7ce6985a8f0b61b5107f9e9449e31cd22f6dfc828db719b41be76da8" xml:space="preserve">
     <value>主电池第 {0} 节电压 (V)</value>
@@ -12742,6 +12818,18 @@ gps_point：跟踪单个地面点</value>
     <value>第二路 GPS 地速（m/s）</value>
     <comment>"Secondary GPS ground speed (m/s)"</comment>
   </data>
+  <data name="d7a06a0ba10db48de9b464aa993abf824c196197831321e7ee40bc2dd3fd99e0" xml:space="preserve">
+    <value>第二路 GPS 航向不确定度（°）</value>
+    <comment>"Secondary GPS heading uncertainty (°)"</comment>
+  </data>
+  <data name="2b7d0e4b74c0689c22d72fff4a4ba4e5db270b41ae8c53ff50a080dd12b5a026" xml:space="preserve">
+    <value>第二路 GPS 速度不确定度（m/s）</value>
+    <comment>"Secondary GPS speed uncertainty (m/s)"</comment>
+  </data>
+  <data name="1a8cba514efad34e7e90c094af8f7f71c45f9f76646e84b8decc916a375095be" xml:space="preserve">
+    <value>第二路差压温度（cdegC）</value>
+    <comment>"Secondary differential pressure temperature (cdegC)"</comment>
+  </data>
   <data name="488a3f524b5ee234b30fa1399caba8d6b99b03209abbc61aa9eceb4fd030493b" xml:space="preserve">
     <value>时间偏移（秒）</value>
     <comment>"Seconds offset"</comment>
@@ -12946,9 +13034,21 @@ gps_point：跟踪单个地面点</value>
     <value>舵机测试</value>
     <comment>"Servo Test"</comment>
   </data>
+  <data name="d9163ad4254582a26342792e886e0def3ac801cec6d5eed0ac8ae3fae61882df" xml:space="preserve">
+    <value>舵机 1 输出（%）</value>
+    <comment>"Servo output 1 (%)"</comment>
+  </data>
+  <data name="968839aae8073e948c7e6eb97c16a13808223cf2211b69f80cd05f4cf6cf7eab" xml:space="preserve">
+    <value>舵机 3 输出或上报的油门（%）</value>
+    <comment>"Servo output 3 or reported throttle (%)"</comment>
+  </data>
   <data name="d0f40bcc31e3e087ce67ff2d1eea780e46dbbe1ddb958c8c7376d1d36594512f" xml:space="preserve">
     <value>舵机输出第 {0} 通道脉宽 (µs)</value>
     <comment>"Servo output channel {0} pulse width (µs)"</comment>
+  </data>
+  <data name="af4e62db39c7be678b65a593f6166f3320d0666aafd6ab8cb3420ae2a3add505" xml:space="preserve">
+    <value>舵机电源轨电压（mV）</value>
+    <comment>"Servo supply rail voltage (mV)"</comment>
   </data>
   <data name="8ab7ae56e0351de6a076272245cf022958cce7508c8030cae2e89375b1723d38" xml:space="preserve">
     <value>舵机 {0}</value>
@@ -14080,6 +14180,10 @@ Acc：当前测定位置的精度
     <value>地形数据（测距仪）不可用</value>
     <comment>"Terrain data (rangefinder) not available"</comment>
   </data>
+  <data name="6dead62bbe5a7544bd63ce6ba0882f6240596dd74772f4fb8447469d5860840b" xml:space="preserve">
+    <value>地形海拔（m）</value>
+    <comment>"Terrain elevation above mean sea level (m)"</comment>
+  </data>
   <data name="65dbde1476de2a7b3ef8b0d80f1e035d62695330c82adaa9d18cc61a9c1f0fdf" xml:space="preserve">
     <value>地形失效保护恢复失败：没有测距仪！</value>
     <comment>"Terrain failsafe recovery failure: No Rangefinder!"</comment>
@@ -14670,6 +14774,10 @@ Acc：当前测定位置的精度
     <value>应答机状态丢失</value>
     <comment>"Transponder Status Lost"</comment>
   </data>
+  <data name="ce0e35a872b30bf582969c98899bb73bf00dc26ae003af6d2e45a8c1eb98bba1" xml:space="preserve">
+    <value>应答机电路板温度（°C）</value>
+    <comment>"Transponder board temperature (°C)"</comment>
+  </data>
   <data name="f138990301f9ed9106c6b9518e0cf82de8ca215a9b66aae51e04d5a67b627098" xml:space="preserve">
     <value>三旋翼</value>
     <comment>"Tri"</comment>
@@ -15147,6 +15255,10 @@ Acc：当前测定位置的精度
   <data name="8549a9c661e90effdd93f53531e454d84b64a9c645265efc1d8cbb758f46dbe5" xml:space="preserve">
     <value>飞行器解锁状态</value>
     <comment>"Vehicle armed state"</comment>
+  </data>
+  <data name="e67312fa6722b5a6625ac1dfd2ed97ee4741eda6fc546b8ab39c4b083b6b4594" xml:space="preserve">
+    <value>飞行器离地高度（m）</value>
+    <comment>"Vehicle height above terrain (m)"</comment>
   </data>
   <data name="b7a8bd2c8d3f07037123c6f698f0a27b5123a5c3aeaf86da05388de2a0998cbb" xml:space="preserve">
     <value>飞行器 {0} 的电池 {1} 正在关闭</value>
