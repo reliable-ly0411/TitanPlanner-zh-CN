@@ -247,8 +247,8 @@ internal static class Program
         };
         foreach (var family in new[] { "Copter", "Plane", "Sub" })
         {
-            var unknown = Context(family, "4.7.2");
-            Check(store.Bundled(unknown) == null, family + " 4.7.2 has no bundled metadata");
+            var unknown = Context(family, "4.7.0");
+            Check(store.Bundled(unknown) == null, family + " 4.7.0 has no bundled metadata");
             var versions = family == "Sub" ? new[] { "4.7.1" } : new[] { "4.5.7", "4.6.3", "4.7.1" };
             foreach (var version in versions)
             {
@@ -266,7 +266,7 @@ internal static class Program
                     Check(text.Units == "" && text.Options == row.Range && record.Values.Count == 0 && record.Bits.Count == 0, label + " range only");
                     bool pending;
                     Check(catalog.Chinese(unknown, row.Key, "Description", null, record.English, out pending, record.Fingerprint) == null && !pending,
-                        label + " translation cannot be reused for 4.7.2");
+                        label + " translation cannot be reused for an unregistered release");
                 }
             }
         }
@@ -297,7 +297,7 @@ internal static class Program
         foreach (var family in new[] { "Copter", "Plane", "Sub" })
         {
             var versions = family == "Sub" ? new[] { "4.7.1" } : new[] { "4.5.7", "4.6.3", "4.7.1" };
-            var unknown = Context(family, "4.7.2");
+            var unknown = Context(family, "4.7.0");
             Check(store.Bundled(unknown) == null, family + " unregistered version");
             foreach (var version in versions)
             {
@@ -345,7 +345,7 @@ internal static class Program
             "only two reviewed Tracker statistics from the exact release");
         Check(snapshot.SourceSha256 == digest && snapshot.SourceUri == context.SourceUri, "original pinned Tracker source");
         Check(snapshot.Find("STAT_RESET") == null && snapshot.Find("STAT_FLTTIME") == null, "reset and unrelated fields remain outside this slice");
-        Check(store.Bundled(Context("Tracker", "4.7.2")) == null, "next Tracker release cannot inherit this subset");
+        Check(store.Bundled(Context("Tracker", "4.7.0")) == null, "next Tracker release cannot inherit this subset");
         var custom = store.Bundled(Context("Tracker", release, "deadbeef0123456789"));
         Check(!custom.MatchesReportedBuild && catalog.Present(custom, "STAT_BOOTCNT", true) == null,
             "a mismatching custom build cannot reuse the official translation");
@@ -370,7 +370,7 @@ internal static class Program
                 display.Units == units, "only bilingual display/search added: " + name);
             Check(catalog.Present(snapshot, name, false).Description == english, "stock descriptions unchanged: " + name);
             bool pending;
-            Check(catalog.Chinese(Context("Tracker", "4.7.2"), name, "Description", null, english,
+            Check(catalog.Chinese(Context("Tracker", "4.7.0"), name, "Description", null, english,
                 out pending, record.Fingerprint) == null && !pending, "same fingerprint cannot leak to another release");
             Check(catalog.Chinese(Context("Rover", release, build), name, "Description", null, english,
                 out pending, record.Fingerprint) == null && !pending, "same fingerprint cannot leak to an unregistered vehicle release");
@@ -427,11 +427,109 @@ internal static class Program
         }
     }
 
+    private static async Task CheckReconstructed(XElement[] releases, ParameterDescriptionStore store,
+        ParameterDescriptionCatalog catalog, string sourceDirectory)
+    {
+        Check(releases.Length == 29, "each registered archive is independently scoped");
+        foreach (var release in releases)
+        {
+            var family = (string)release.Attribute("family");
+            var version = (string)release.Attribute("version");
+            var context = Context(family, version);
+            var snapshot = store.Bundled(context);
+            var groups = release.Element("paramfile").Elements().Elements("parameters");
+            var keys = groups.Elements("param").GroupBy(r => ((string)r.Attribute("name")).Split(':').Last()).ToArray();
+            Check(snapshot != null && !snapshot.Partial && snapshot.MatchesFirmware && snapshot.Count == keys.Length,
+                "full per-version archive is available without a build hash");
+            var reportedBuild = ((string)release.Attribute("gitSha")).Substring(0, 8);
+            var matchingBuild = store.Bundled(Context(family, version, reportedBuild));
+            Check(matchingBuild.MatchesFirmware, "the matching build prefix can use the exact reconstruction");
+            var differentBuild = store.Bundled(Context(family, version, "deadbeef0123456789"));
+            Check(differentBuild.MatchesFirmware && !differentBuild.MatchesReportedBuild,
+                "a different build hash still uses the version-scoped reconstruction");
+            foreach (var key in keys)
+            {
+                var expected = string.Join("\n\n", key.Select(r => (string)r.Attribute("documentation") ?? "").Distinct());
+                var record = snapshot.Find(key.Key);
+                var english = catalog.Present(snapshot, key.Key, false);
+                Check(record != null && english != null && english.Description == expected, "archived English preserved: " + key.Key);
+                Check(record.Fingerprint == matchingBuild.Find(key.Key).Fingerprint, "the matching build preserves the recovered record");
+                Check(catalog.Present(differentBuild, key.Key, false).Description == expected,
+                    "the historical English follows the same exact version: " + key.Key);
+            }
+            if (sourceDirectory != null)
+            {
+                var raw = File.ReadAllBytes(Path.Combine(sourceDirectory, family + "-" + version + ".xml"));
+                Check(ParameterDescriptionCatalog.Hash(raw) == snapshot.SourceSha256, "reconstructed manifest digest");
+                var original = ParameterDescriptionSnapshot.ReadXml(raw).Root;
+                var group = (string)original.Element("vehicles").Element("parameters").Attribute("name");
+                var full = ParameterDescriptionSnapshot.Parse(original, Enumerable.Empty<XComment>(), context,
+                    group, false, snapshot.SourceSha256, snapshot.GitSha);
+                Check(full.Count == snapshot.Count, "all reconstructed source keys are packaged");
+                foreach (var key in keys)
+                    Check(full.Find(key.Key).Fingerprint == snapshot.Find(key.Key).Fingerprint,
+                        "reconstructed source fields are preserved: " + key.Key);
+            }
+        }
+        foreach (var plane in new[] { Context("Plane", "4.2.3"), Context("Plane", "4.2.3", "55685c43") })
+        {
+            var snapshot = await store.LoadAsync(plane);
+            var note = catalog.Present(snapshot, "SCHED_DEBUG", true);
+            Check(snapshot.Origin == "reconstructed" && note.SearchText.Contains("调度器调试消息"),
+                "historical Plane Chinese search works with or without a reported build hash");
+            var untranslated = catalog.Present(snapshot, "FORMAT_VERSION", true);
+            Check(untranslated.Description.StartsWith(snapshot.Find("FORMAT_VERSION").English, StringComparison.Ordinal)
+                && !untranslated.Description.Contains("中文说明："), "untranslated words fall back to exact historical English");
+        }
+        var contradicted = await store.LoadAsync(Context("Plane", "4.2.3", "deadbeef"));
+        Check(catalog.Present(contradicted, "SCHED_DEBUG", true).SearchText.Contains("调度器调试消息"),
+            "async lookup for an exact historical version can use the translation with a different build hash");
+        var packetVersion = new Version(4, 2, 3, 255);
+        var packetMatch = ParameterDescriptionContext.TryCreateWithBuild("ArduPlane",
+            "ArduPlane V4.2.3 (55685c4)", packetVersion, Bytes("55685C43"));
+        Check(packetMatch?.ReportedGitSha == "55685c43", "consistent version signals keep the longer build prefix");
+        var packetOnly = ParameterDescriptionContext.TryCreateWithBuild("ArduPlane", null, packetVersion, Bytes("55685c43"));
+        Check(packetOnly?.ReportedGitSha == "55685c43", "a stable version packet also supplies the build without the banner");
+        Check(ParameterDescriptionContext.TryCreateWithBuild("ArduPlane", "ArduPlane V4.2.3 (55685c43)",
+            packetVersion, Bytes("deadbeef")) == null, "conflicting version packet build requires the UI fallback");
+        var historicalIdentity = store.IdentifyFirmware("ArduPlane", "ArduPlane V4.2.3 (55685c43)",
+            packetVersion, Bytes("deadbeef"));
+        Check(historicalIdentity?.Version == "4.2.3" && store.Bundled(historicalIdentity).MatchesFirmware,
+            "reconstructed metadata is selected by the stable version when build reports differ");
+        Check(store.IdentifyFirmware("ArduPlane", "ArduPlane V4.7.3 (d9c5097c)",
+            new Version(4, 7, 3, 255), Bytes("deadbeef")) == null,
+            "the official PDEF still checks conflicting reported build information");
+        Check(store.IdentifyFirmware("ArduPlane", "ArduPlane V4.2.3 (55685c43)",
+            new Version(4, 2, 2, 255), Bytes("deadbeef")) == null,
+            "disagreeing numeric version signals cannot identify a reconstruction");
+
+        Check(ParameterDescriptionContext.TryCreateWithBuild("ArduPlane", "ArduPlane V4.2.3",
+            packetVersion, new byte[8])?.ReportedGitSha == "", "an empty packet build preserves the version-only context");
+        Check(ParameterDescriptionContext.TryCreateWithBuild("ArduPlane", null,
+            packetVersion, Bytes("not-a-sha")) == null, "nonempty malformed build cannot imply a stable match");
+        Check(store.Bundled(Context("Plane", "4.2.2")) == null, "another patch cannot inherit 4.2.3");
+        foreach (var text in new[] { "ArduPlane V4.2.3-rc1", "ArduCopter V4.2.3", "ArduPlane V4.2.3-custom" })
+            Check(ParameterDescriptionContext.TryCreate("ArduPlane", text, null) == null, "different family or unstable identity");
+        Check(ParameterDescriptionContext.TryCreate("ArduPlane", "ArduPlane V4.2.3", new Version(4, 2, 2, 255)) == null,
+            "different MAVLink version signal rejects the archive");
+        Check(ParameterDescriptionContext.TryCreate("ArduPlane", null, new Version(4, 2, 3, 255)).Version == "4.2.3",
+            "an official MAVLink version can identify the archive without a startup banner");
+        Check(ParameterDescriptionContext.TryCreate("ArduPlane", null, new Version(4, 2, 3, 128)) == null,
+            "a prerelease protocol version requires English fallback");
+        Check(ParameterDescriptionContext.TryCreate("ArduTracker", "AntennaTracker V0.7.2", new Version(0, 7, 1, 255)) == null,
+            "disagreeing 0.x pre-stable versions also require English fallback");
+        var legacyRover = ParameterDescriptionContext.TryCreate("ArduRover", "APM:Rover V3.2.3", new Version());
+        Check(legacyRover != null && catalog.Present(store.Bundled(legacyRover), "SCHED_DEBUG", true)
+            .SearchText.Contains("调度器调试消息"), "the exact historical Rover banner can select its original vehicle group");
+
+    }
+
     private static async Task MainAsync(string[] args)
     {
         var bundle = Resource("official"); var catalog = new ParameterDescriptionCatalog(Resource("zh-CN"));
         var bundled = new ParameterDescriptionStore("unused", bundle);
-        var releases = XDocument.Parse(Encoding.UTF8.GetString(bundle)).Root.Elements("release").ToArray();
+        var allReleases = XDocument.Parse(Encoding.UTF8.GetString(bundle)).Root.Elements("release").ToArray();
+        var releases = allReleases.Where(r => r.Attribute("sourceKind") == null).ToArray();
         if (args.Length == 2 && args[0] == "--tracker-only")
         {
             CheckTrackerSlice(bundled, catalog, File.ReadAllBytes(args[1]));
@@ -485,19 +583,75 @@ internal static class Program
         Check(catalog.Present(bundled.Bundled(Context("Rover", "4.6.3", "deadbeef12345678")), "WP_RADIUS", true) == null, "Rover custom build remains untranslated");
         var expectedCounts = new Dictionary<string, int>
         {
-            ["Copter-4.5.7"] = 714,
-            ["Copter-4.6.3"] = 725,
+            ["Copter-4.5.7"] = 1498,
+            ["Copter-4.6.3"] = 1577,
             ["Copter-4.7.1"] = 781,
-            ["Plane-4.5.7"] = 723,
-            ["Plane-4.6.3"] = 735,
+            ["Plane-4.5.7"] = 1502,
+            ["Plane-4.6.3"] = 1579,
             ["Plane-4.7.1"] = 793,
             ["Sub-4.7.1"] = 743,
-            ["Rover-4.6.3"] = 40,
+            ["Rover-4.6.3"] = 1488,
             ["Tracker-4.7.1"] = 2,
-            ["Copter-4.7.3"] = 1005,
-            ["Plane-4.7.3"] = 1017
+            ["Copter-4.7.3"] = 2123,
+            ["Plane-4.7.3"] = 2142,
+            ["Copter-4.4.4"] = 871,
+            ["Copter-4.3.8"] = 814,
+            ["Copter-4.2.4"] = 722,
+            ["Copter-4.1.6"] = 681,
+            ["Plane-4.4.4"] = 862,
+            ["Plane-4.3.8"] = 804,
+            ["Plane-4.1.7"] = 674,
+            ["Rover-4.7.2"] = 636,
+            ["Rover-4.7.3"] = 1988,
+            ["Rover-4.5.7"] = 1411,
+            ["Rover-4.4.0"] = 784,
+            ["Rover-4.2.3"] = 642,
+            ["Rover-4.1.5"] = 610,
+            ["Sub-4.7.2"] = 1271,
+            ["Sub-4.7.3"] = 2002,
+            ["Sub-4.1.2"] = 361,
+            ["Sub-4.0.3"] = 270,
+            ["Tracker-4.7.2"] = 355,
+            ["Tracker-4.7.3"] = 907,
+            ["Tracker-4.6.3"] = 473,
+            ["Tracker-4.5.7"] = 400
         };
         Check(releases.Length == expectedCounts.Count, "pinned release subsets");
+        await CheckReconstructed(allReleases.Where(r => (string)r.Attribute("sourceKind") == "reconstructed").ToArray(),
+            bundled, catalog, args.Length == 2 && args[0] == "--source-directory" ? args[1] : null);
+        var reusedPlane = bundled.Bundled(Context("Plane", "4.7.3"));
+        var serial = catalog.Present(reusedPlane, "SERIAL1_PROTOCOL", true);
+        Check(serial.Description.Contains("Telem1 port") && serial.SearchText.Contains("Telem1 端口使用的协议"),
+            "Plane can search a reviewed description reused from the shared Copter serial library");
+        var reusedCopter = bundled.Bundled(Context("Copter", "4.7.3"));
+        var minimumPwm = catalog.Present(reusedCopter, "RC10_MIN", true);
+        Check(minimumPwm.Description.Contains("RC minimum PWM") && minimumPwm.SearchText.Contains("遥控通道最小 PWM 脉宽"),
+            "Copter can search the reviewed Plane description held for this exact RC channel");
+        var unregisteredReuseVersion = Context("Copter", "4.7.2");
+        Check(catalog.Chinese(unregisteredReuseVersion, "RC10_MIN", "Description", null, reusedCopter.Find("RC10_MIN").English,
+            out bool reusedNeedsReview, reusedCopter.Find("RC10_MIN").Fingerprint) == null && !reusedNeedsReview,
+            "a different patch cannot inherit a reused translation even with the same English and fingerprint");
+
+
+
+
+        foreach (var family in new[] { "Rover", "Sub", "Tracker" })
+        {
+            var context472 = Context(family, "4.7.2", "fb773567");
+            var metadata472 = bundled.Bundled(context472);
+            Check(metadata472.MatchesFirmware && metadata472.Context.Version == "4.7.2"
+                && metadata472.SourceUri.AbsoluteUri.Contains("/stable-4.7.2/"), family + " exact 4.7.2 metadata");
+            Check(catalog.Present(metadata472, "MAV1_POSITION", true).SearchText.Contains("MAV1 位置"),
+                family + " reviewed telemetry is searchable in its exact patch");
+            Check(catalog.Present(bundled.Bundled(Context(family, "4.7.2", "d9c5097c")), "MAV1_POSITION", true) == null,
+                family + " 4.7.3 build cannot borrow the 4.7.2 catalog");
+        }
+        var osdTemperatureBatteryScopes = new HashSet<string>
+        {
+            "Copter-4.5.7", "Copter-4.6.3", "Copter-4.7.1", "Plane-4.5.7",
+            "Plane-4.6.3", "Plane-4.7.1", "Sub-4.7.1", "Rover-4.6.3",
+            "Copter-4.7.3", "Plane-4.7.3",
+        };
         foreach (var release in releases)
         {
             var family = (string)release.Attribute("family"); var version = (string)release.Attribute("version");
@@ -506,7 +660,7 @@ internal static class Program
             var snapshot = bundled.Bundled(context);
             Check(snapshot != null && snapshot.Partial && snapshot.MatchesReportedBuild, "offline bundle matches the reported release/build");
             Check(snapshot.Count == expectedCounts[family + "-" + version], "reviewed exact-version record count");
-            if (family != "Tracker")
+            if (osdTemperatureBatteryScopes.Contains(family + "-" + version))
                 CheckOsdTemperatureAndBatterySearch(snapshot, catalog, true);
             foreach (var p in release.Descendants("param"))
             {
@@ -586,15 +740,15 @@ internal static class Program
             "Sub bundled source SHA is the original release XML digest");
         Check(offlineSub.Find("STAT_RESET") == null, "the writable reset trigger is intentionally outside this statistics slice");
         Check(catalog.Present(offlineSub, "STAT_BOOTCNT", true).SearchText.Contains("启动次数"), "Sub Chinese searchable before display");
-        Check(bundled.Bundled(Context("Sub", "4.7.2")) == null, "another Sub release cannot inherit the bundled statistics");
+        Check(bundled.Bundled(Context("Sub", "4.7.0")) == null, "another Sub release cannot inherit the bundled statistics");
         bool subPending;
         var boot = offlineSub.Find("STAT_BOOTCNT");
         var screenFont = offlineSub.Find("OSD1_FONT");
         Check(catalog.Present(offlineSub, screenFont.Name, true).SearchText.Contains("字体"), "screen font searchable in Chinese");
-        Check(catalog.Chinese(Context("Sub", "4.7.2"), screenFont.Name, "Description", null,
+        Check(catalog.Chinese(Context("Sub", "4.7.0"), screenFont.Name, "Description", null,
             screenFont.English, out subPending, screenFont.Fingerprint) == null && !subPending,
             "identical screen font text and fields cannot authorize another release");
-        Check(catalog.Chinese(Context("Sub", "4.7.2"), boot.Name, "Description", null, boot.English, out subPending, boot.Fingerprint) == null && !subPending,
+        Check(catalog.Chinese(Context("Sub", "4.7.0"), boot.Name, "Description", null, boot.English, out subPending, boot.Fingerprint) == null && !subPending,
             "Sub statistics translations require the declared release even when both fingerprints agree");
         var planeStats = bundled.Bundled(Context("Plane", "4.7.1", "dbe792162d06cab66c3475fd5556bf7a120f119e"));
         var planeBoot = planeStats.Find("STAT_BOOTCNT");
@@ -602,7 +756,7 @@ internal static class Program
               && planeStats.SourceSha256 != offlineSub.SourceSha256 && planeBoot.English == boot.English
               && planeBoot.Fingerprint == boot.Fingerprint && catalog.Present(planeStats, planeBoot.Name, true).SearchText.Contains("启动次数"),
             "Plane and Sub independently acquired matching official boot fields and their own translations");
-        var unregistered = ParameterDescriptionContext.TryCreate("ArduRover", "Rover V4.7.2", new Version("4.7.2.255"));
+        var unregistered = ParameterDescriptionContext.TryCreate("ArduRover", "Rover V4.7.0", new Version("4.7.0.255"));
         Check(unregistered != null && catalog.Chinese(unregistered, boot.Name, "Description", null, boot.English, out subPending, boot.Fingerprint) == null && !subPending,
             "A matching field cannot create a translation in an unregistered family and release");
 
@@ -625,12 +779,18 @@ internal static class Program
         Check(catalog.Present(bundled.Bundled(Context("Copter", "4.7.1")), "LOIT_BRK_JRK_M", true).Description.Contains("米/秒³"), "new jerk name uses meters not centimeters");
         Check(bundled.Bundled(null) == null, "unknown context has no offline Chinese bundle");
         Check(bundled.Bundled(Context("Copter", "4.7.2")) == null && bundled.Bundled(Context("Plane", "4.7.2")) == null, "unverified 4.7.2 remains held");
-        Check(bundled.Bundled(Context("Copter", "4.4.4")) == null, "unsupported version has no invented bundle");
+        Check(bundled.Bundled(Context("Copter", "4.4.3")) == null, "unsupported version has no invented bundle");
         foreach (var family in new[] { "Copter", "Plane" })
         {
             var stable = bundled.Bundled(Context(family, "4.7.3", "d9c5097c3d8333435712ffed86bca8ce00c4bb46"));
             Check(stable.Context.Version == "4.7.3" && stable.MatchesReportedBuild && stable.SourceUri.AbsoluteUri.Contains("/stable-4.7.3/"),
                 "4.7.3 uses only the exact stable build for " + family);
+            const string lastChannel = "MAV32_POSITION";
+            var position = stable.Find(lastChannel);
+            var telemetry = catalog.Present(stable, lastChannel, true);
+            Check(position != null && telemetry.Description.StartsWith(position.English, StringComparison.Ordinal)
+                && telemetry.SearchText.Contains("位置") && telemetry.SearchText.Contains("GLOBAL_POSITION_INT"),
+                "exact release exposes Chinese search and preserves named MAVLink messages for " + family);
             var fallbackSource = new XElement(releases.Single(r => (string)r.Attribute("family") == family
                 && (string)r.Attribute("version") == "4.7.3").Element("paramfile"));
             fallbackSource.Element("firmware").Remove();
@@ -676,7 +836,7 @@ internal static class Program
             Check(ParameterDescriptionCatalog.Hash(File.ReadAllBytes(path)) == goodHash, "invalid response never replaces good XML");
             Check((await offline.LoadAsync(plane)).Partial, "cold offline Plane uses its own subset");
             Check(await offline.LoadAsync(null) == null, "unknown firmware does not fetch");
-            Check(await offline.LoadAsync(Context("Copter", "4.4.4")) == null, "unsupported cold offline version remains English");
+            Check(await offline.LoadAsync(Context("Copter", "4.4.3")) == null, "unsupported cold offline version remains English");
             var reported473 = Context("Copter", "4.7.3");
             var wrongStable = new ParameterDescriptionStore(temp, null, (uri, token) =>
             {
