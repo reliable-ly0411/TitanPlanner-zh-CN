@@ -58,6 +58,59 @@ namespace MissionPlannerTests.Utilities
             return file;
         }
 
+        private static object CallAppearanceStore(AppearanceAssetStore store, string name, params object[] args)
+        {
+            var method = typeof(AppearanceAssetStore).GetMethod(name,
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            Assert.IsNotNull(method);
+            return method.Invoke(store, args);
+        }
+
+        [TestMethod]
+        public void DropdownDefaultsKeepPreviousCustomChoicesAcrossRestart()
+        {
+            InDirectory((root, store) =>
+            {
+                var directory = Path.Combine(root, "appearance");
+                Assert.AreEqual("default", CallAppearanceStore(store, "CurrentPreset", AppearanceAsset.WindowIcon));
+                Assert.AreEqual("default", CallAppearanceStore(store, "CurrentPreset", AppearanceAsset.StartupImage));
+                Assert.IsFalse(Directory.Exists(directory));
+                store.Import(AppearanceAsset.WindowIcon, IconFile(root));
+                store.Import(AppearanceAsset.StartupImage, ImageFile(root, ".png", Color.MediumPurple));
+
+                // A prior-format manifest has custom asset IDs but no explicit custom preset.
+                Assert.AreEqual("custom", CallAppearanceStore(store, "CurrentPreset", AppearanceAsset.WindowIcon));
+                Assert.AreEqual("custom", CallAppearanceStore(store, "CurrentPreset", AppearanceAsset.StartupImage));
+                store.RestoreDefault(AppearanceAsset.WindowIcon);
+                Assert.AreEqual("custom", CallAppearanceStore(store, "CurrentPreset", AppearanceAsset.StartupImage));
+                store.RestoreDefault(AppearanceAsset.StartupImage);
+
+                var xml = new System.Xml.XmlDocument();
+                xml.Load(Path.Combine(directory, "settings.xml"));
+                Assert.AreEqual("", xml.DocumentElement.GetAttribute("icon"));
+                Assert.AreEqual("", xml.DocumentElement.GetAttribute("image"));
+                store = new AppearanceAssetStore(directory);
+                Assert.AreEqual("default", CallAppearanceStore(store, "CurrentPreset", AppearanceAsset.WindowIcon));
+                Assert.AreEqual("default", CallAppearanceStore(store, "CurrentPreset", AppearanceAsset.StartupImage));
+                Assert.IsNull(store.LoadIcon(out var iconWarning));
+                Assert.IsNull(store.LoadStartupImage(out var imageWarning));
+                Assert.IsNull(iconWarning);
+                Assert.IsNull(imageWarning);
+
+                Assert.AreEqual(true, CallAppearanceStore(store, "CanSelectSavedIcon"));
+                Assert.AreEqual(true, CallAppearanceStore(store, "CanSelectSavedStartupImage"));
+                CallAppearanceStore(store, "SelectSavedIcon");
+                CallAppearanceStore(store, "SelectSavedStartupImage");
+                using (var icon = store.LoadIcon(out iconWarning)) Assert.IsNotNull(icon);
+                using (var image = store.LoadStartupImage(out imageWarning))
+                    Assert.AreEqual(Color.MediumPurple.ToArgb(), image.GetPixel(40, 20).ToArgb());
+                Assert.AreEqual("custom", CallAppearanceStore(store, "CurrentPreset", AppearanceAsset.WindowIcon));
+                Assert.AreEqual("custom", CallAppearanceStore(store, "CurrentPreset", AppearanceAsset.StartupImage));
+                Assert.AreEqual(1, Directory.GetFiles(directory, "*.ico").Length);
+                Assert.AreEqual(1, Directory.GetFiles(directory, "*.png").Length);
+            });
+        }
+
         [TestMethod]
         public void DefaultsDoNotCreateFiles()
         {
@@ -290,6 +343,64 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void PngCompressedVendorIconKeepsPixelsAndOriginalFile()
+        {
+            InDirectory((root, store) =>
+            {
+                var sizes = new[] { 16, 24, 32, 48, 64, 128, 256 };
+                var frames = new byte[sizes.Length][];
+                for (int i = 0; i < sizes.Length; i++)
+                {
+                    int size = sizes[i];
+                    using (var bitmap = new Bitmap(size, size))
+                    using (var buffer = new MemoryStream())
+                    {
+                        using (var graphics = Graphics.FromImage(bitmap))
+                        {
+                            graphics.Clear(Color.Transparent);
+                            graphics.FillRectangle(Brushes.Blue, size / 4, size / 4, size / 2, size / 2);
+                        }
+                        bitmap.Save(buffer, ImageFormat.Png);
+                        frames[i] = buffer.ToArray();
+                    }
+                }
+
+                var file = Path.Combine(root, "vendor.ico");
+                using (var writer = new BinaryWriter(File.Create(file)))
+                {
+                    writer.Write((short)0); writer.Write((short)1); writer.Write((short)sizes.Length);
+                    int offset = 6 + 16 * sizes.Length;
+                    for (int i = 0; i < sizes.Length; i++)
+                    {
+                        writer.Write((byte)sizes[i]); writer.Write((byte)sizes[i]); writer.Write((short)0);
+                        writer.Write((short)1); writer.Write((short)32);
+                        writer.Write(frames[i].Length); writer.Write(offset);
+                        offset += frames[i].Length;
+                    }
+                    foreach (var frame in frames) writer.Write(frame);
+                }
+
+                var original = File.ReadAllBytes(file);
+                VendorIconCall(store, "ImportVendorIcon", "TitanPlanner", file);
+                File.Delete(file);
+                var directory = Path.Combine(root, "appearance");
+                var reloaded = new AppearanceAssetStore(directory);
+                Assert.AreEqual("titan-planner", CallAppearanceStore(reloaded, "CurrentPreset", AppearanceAsset.WindowIcon));
+                CollectionAssert.AreEqual(original, File.ReadAllBytes(Directory.GetFiles(directory, "*.ico").Single()));
+                using (var icon = reloaded.LoadIcon(out var warning))
+                {
+                    Assert.IsNull(warning);
+                    Assert.IsNotNull(icon);
+                    using (var preview = icon.ToBitmap())
+                    {
+                        Assert.AreEqual(Color.Blue.ToArgb(), preview.GetPixel(preview.Width / 2, preview.Height / 2).ToArgb());
+                        Assert.AreEqual(0, preview.GetPixel(0, 0).A);
+                    }
+                }
+            });
+        }
+
+        [TestMethod]
         public void Dib256PixelIcoIsSupported()
         {
             InDirectory((root, store) =>
@@ -302,6 +413,56 @@ namespace MissionPlannerTests.Utilities
                     Assert.IsNull(warning);
                     Assert.AreEqual(unchecked((int)0xff008080), bitmap.GetPixel(bitmap.Width / 2, bitmap.Height / 2).ToArgb());
                 }
+            });
+        }
+
+        private static object VendorIconCall(AppearanceAssetStore store, string method, string vendor, params object[] tail)
+        {
+            var type = typeof(AppearanceAssetStore);
+            var call = type.GetMethod(method, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            Assert.IsNotNull(call);
+            var selection = Enum.Parse(call.GetParameters()[0].ParameterType, vendor);
+            return call.Invoke(store, new object[] { selection }.Concat(tail).ToArray());
+        }
+
+        [TestMethod]
+        public void VendorIconSlotsPersistSeparatelyFromDefaultCustomAndStartup()
+        {
+            InDirectory((root, store) =>
+            {
+                var source = IconFile(root);
+                store.Import(AppearanceAsset.WindowIcon, source);
+                store.Import(AppearanceAsset.StartupImage, ImageFile(root, ".png", Color.Magenta));
+                Assert.AreEqual(false, VendorIconCall(store, "CanSelectVendorIcon", "MissionPlanner"));
+                Assert.AreEqual(false, VendorIconCall(store, "CanSelectVendorIcon", "TitanPlanner"));
+
+                VendorIconCall(store, "ImportVendorIcon", "MissionPlanner", source);
+                VendorIconCall(store, "ImportVendorIcon", "TitanPlanner", source);
+                File.Delete(source);
+                var directory = Path.Combine(root, "appearance");
+                var manifest = Path.Combine(directory, "settings.xml");
+                var xml = new System.Xml.XmlDocument();
+                xml.Load(manifest);
+                var mp = xml.DocumentElement.GetAttribute("missionPlannerIcon");
+                var tp = xml.DocumentElement.GetAttribute("titanPlannerIcon");
+                Assert.AreNotEqual(mp, tp);
+                Assert.IsTrue(File.Exists(Path.Combine(directory, mp)));
+                Assert.IsTrue(File.Exists(Path.Combine(directory, tp)));
+
+                store = new AppearanceAssetStore(directory);
+                Assert.AreEqual(true, VendorIconCall(store, "CanSelectVendorIcon", "MissionPlanner"));
+                Assert.AreEqual(true, VendorIconCall(store, "CanSelectVendorIcon", "TitanPlanner"));
+                VendorIconCall(store, "SelectVendorIcon", "MissionPlanner");
+                xml.Load(manifest);
+                Assert.AreEqual("mission-planner", xml.DocumentElement.GetAttribute("iconPreset"));
+                store.RestoreDefault(AppearanceAsset.WindowIcon);
+                Assert.IsNull(store.LoadIcon(out _));
+                using (var image = store.LoadStartupImage(out _))
+                    Assert.AreEqual(Color.Magenta.ToArgb(), image.GetPixel(40, 20).ToArgb());
+                VendorIconCall(store, "SelectVendorIcon", "TitanPlanner");
+                xml.Load(manifest);
+                Assert.AreEqual("titan-planner", xml.DocumentElement.GetAttribute("iconPreset"));
+                using (var icon = store.LoadIcon(out _)) Assert.IsNotNull(icon);
             });
         }
 

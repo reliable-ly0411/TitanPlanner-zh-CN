@@ -12,6 +12,7 @@ using System.Xml;
 namespace MissionPlanner.Utilities
 {
     public enum AppearanceAsset { WindowIcon, StartupImage }
+    internal enum ImportedVendorIcon { MissionPlanner, TitanPlanner }
 
     /// <summary>
     /// A separate, per-user preference file. Never writes to the installation, source image or config.xml.
@@ -33,6 +34,8 @@ namespace MissionPlanner.Utilities
         {
             public string Icon = "";
             public string Image = "";
+            public string StartupPreset = "", IconPreset = "", MfeIcon = "", MfeImage = "";
+            public string MissionPlannerIcon = "", TitanPlannerIcon = "";
         }
 
         public Icon LoadIcon(out string warning)
@@ -45,7 +48,24 @@ namespace MissionPlanner.Utilities
 
         public Bitmap LoadStartupImage(out string warning)
         {
-            var bytes = Load(AppearanceAsset.StartupImage, out warning);
+            return LoadStartupImage(null, out warning);
+        }
+
+        internal Bitmap LoadStartupImage(Func<Bitmap> loadMissionPlanner, out string warning)
+        {
+            var selection = ReadSelection(out warning);
+            if (loadMissionPlanner != null && selection.StartupPreset == "mission-planner")
+            {
+                try
+                {
+                    var preset = loadMissionPlanner();
+                    if (preset != null) return preset;
+                }
+                catch (Exception) { }
+                warning = "Built-in startup image unavailable; using default.";
+                return null;
+            }
+            var bytes = LoadSelectedAsset(AppearanceAsset.StartupImage, selection, ref warning);
             if (bytes == null) return null;
             try { return DecodeImage(bytes); }
             catch (Exception) { warning = "Custom startup image unavailable; using default."; return null; }
@@ -54,7 +74,15 @@ namespace MissionPlanner.Utilities
         private byte[] Load(AppearanceAsset kind, out string warning)
         {
             var selection = ReadSelection(out warning);
-            var name = kind == AppearanceAsset.WindowIcon ? selection.Icon : selection.Image;
+            return LoadSelectedAsset(kind, selection, ref warning);
+        }
+
+        private byte[] LoadSelectedAsset(AppearanceAsset kind, Selection selection, ref string warning)
+        {
+            var name = kind == AppearanceAsset.WindowIcon
+                ? StoredIconName(selection, selection.IconPreset)
+                : (selection.StartupPreset == "mfe" ? selection.MfeImage :
+                    selection.StartupPreset == "default" ? "" : selection.Image);
             if (name.Length == 0) return null;
             try
             {
@@ -73,16 +101,97 @@ namespace MissionPlanner.Utilities
 
         public void Import(AppearanceAsset kind, string source)
         {
+            ImportLocal(kind, source, "");
+        }
+
+        internal void ImportMfe(AppearanceAsset kind, string source) { ImportLocal(kind, source, "mfe"); }
+
+        internal bool CanSelectMfe(AppearanceAsset kind)
+        {
+            var selection = ReadSelection(out _);
+            return (kind == AppearanceAsset.WindowIcon ? selection.MfeIcon : selection.MfeImage).Length != 0;
+        }
+
+        internal void SelectMfe(AppearanceAsset kind) { Save(kind, null, "", "mfe", reusePreset: true); }
+
+        internal bool CanSelectSavedIcon() { return ReadSelection(out _).Icon.Length != 0; }
+        internal void SelectSavedIcon() { Save(AppearanceAsset.WindowIcon, null, "", reusePreset: true); }
+
+        internal void ImportVendorIcon(ImportedVendorIcon vendor, string source)
+        {
+            ImportLocal(AppearanceAsset.WindowIcon, source, VendorIconId(vendor));
+        }
+
+        internal bool CanSelectVendorIcon(ImportedVendorIcon vendor)
+        {
+            return StoredIconName(ReadSelection(out _), VendorIconId(vendor)).Length != 0;
+        }
+
+        internal void SelectVendorIcon(ImportedVendorIcon vendor)
+        {
+            Save(AppearanceAsset.WindowIcon, null, "", VendorIconId(vendor), reusePreset: true);
+        }
+
+        private static string VendorIconId(ImportedVendorIcon vendor)
+        {
+            switch (vendor)
+            {
+                case ImportedVendorIcon.MissionPlanner: return "mission-planner";
+                case ImportedVendorIcon.TitanPlanner: return "titan-planner";
+                default: throw new ArgumentOutOfRangeException(nameof(vendor));
+            }
+        }
+
+        private static string StoredIconName(Selection selection, string preset)
+        {
+            switch (preset)
+            {
+                case "default": return "";
+                case "mfe": return selection.MfeIcon;
+                case "mission-planner": return selection.MissionPlannerIcon;
+                case "titan-planner": return selection.TitanPlannerIcon;
+                default: return selection.Icon;
+            }
+        }
+
+        private void ImportLocal(AppearanceAsset kind, string source, string preset)
+        {
             var extension = Path.GetExtension(source).ToLowerInvariant();
             if (extension == ".jpeg") extension = ".jpg";
             var bytes = ReadBounded(source, Limit(kind));
             Validate(kind, extension, bytes); // Validate before creating or changing any preference.
-            Save(kind, bytes, extension);
+            Save(kind, bytes, extension, preset);
         }
 
-        public void RestoreDefault(AppearanceAsset kind) { Save(kind, null, ""); }
+        public void RestoreDefault(AppearanceAsset kind) { Save(kind, null, "", "default"); }
 
-        private void Save(AppearanceAsset kind, byte[] bytes, string extension)
+        internal string CurrentPreset(AppearanceAsset kind)
+        {
+            var selection = ReadSelection(out _);
+            var preset = kind == AppearanceAsset.WindowIcon ? selection.IconPreset : selection.StartupPreset;
+            var custom = kind == AppearanceAsset.WindowIcon ? selection.Icon : selection.Image;
+            return preset.Length != 0 ? preset : custom.Length != 0 ? "custom" : "default";
+        }
+
+        internal void SelectMissionPlannerStartup()
+        {
+            Save(AppearanceAsset.StartupImage, null, "", "mission-planner");
+        }
+
+        internal void SelectSavedStartupImage()
+        {
+            Save(AppearanceAsset.StartupImage, null, "", reuseSavedImage: true);
+        }
+
+        internal bool CanSelectSavedStartupImage()
+        {
+            string warning;
+            var selection = ReadSelection(out warning);
+            return selection.Image.Length != 0;
+        }
+
+        private void Save(AppearanceAsset kind, byte[] bytes, string extension, string preset = "",
+            bool reuseSavedImage = false, bool reusePreset = false)
         {
             Directory.CreateDirectory(directory);
             // Serializes read-modify-write between application instances. Failure preserves the old selection.
@@ -102,8 +211,36 @@ namespace MissionPlanner.Utilities
                         asset.Flush(true);
                     }
                 }
-                if (kind == AppearanceAsset.WindowIcon) selection.Icon = name;
-                else selection.Image = name;
+                if (kind == AppearanceAsset.WindowIcon) selection.IconPreset = preset;
+                else selection.StartupPreset = preset;
+
+                if (preset == "mfe" && !reusePreset)
+                {
+                    if (kind == AppearanceAsset.WindowIcon) selection.MfeIcon = name;
+                    else selection.MfeImage = name;
+                }
+                else if (reusePreset)
+                {
+                    if (LoadSelectedAsset(kind, selection, ref ignored) == null)
+                        throw new InvalidDataException();
+                }
+                else if (kind == AppearanceAsset.WindowIcon)
+                {
+                    if (preset == "mission-planner") selection.MissionPlannerIcon = name;
+                    else if (preset == "titan-planner") selection.TitanPlannerIcon = name;
+                    else if (preset.Length == 0) selection.Icon = name;
+                }
+                else
+                {
+                    selection.StartupPreset = preset;
+                    // Choosing the built-in never discards the saved imported selection or its bytes.
+                    if (reuseSavedImage)
+                    {
+                        if (LoadSelectedAsset(AppearanceAsset.StartupImage, selection, ref ignored) == null)
+                            throw new InvalidDataException("No saved startup image is available.");
+                    }
+                    else if (preset.Length == 0) selection.Image = name;
+                }
 
                 var manifest = Path.Combine(directory, "settings.xml");
                 var temporary = Path.Combine(directory, Guid.NewGuid().ToString("N") + ".tmp");
@@ -116,8 +253,20 @@ namespace MissionPlanner.Utilities
                         {
                             writer.WriteStartElement("appearance");
                             writer.WriteAttributeString("version", "1");
-                            writer.WriteAttributeString("icon", selection.Icon);
-                            writer.WriteAttributeString("image", selection.Image);
+                            // Older versions ignore the optional saved attributes and still see the default.
+                            writer.WriteAttributeString("icon", selection.IconPreset == "default" ? "" : selection.Icon);
+                            writer.WriteAttributeString("image", selection.StartupPreset == "default" ? "" : selection.Image);
+                            if (selection.IconPreset == "default" && selection.Icon.Length != 0)
+                                writer.WriteAttributeString("savedIcon", selection.Icon);
+                            if (selection.StartupPreset == "default" && selection.Image.Length != 0)
+                                writer.WriteAttributeString("savedImage", selection.Image);
+                            if (selection.IconPreset.Length != 0) writer.WriteAttributeString("iconPreset", selection.IconPreset);
+                            if (selection.MissionPlannerIcon.Length != 0) writer.WriteAttributeString("missionPlannerIcon", selection.MissionPlannerIcon);
+                            if (selection.TitanPlannerIcon.Length != 0) writer.WriteAttributeString("titanPlannerIcon", selection.TitanPlannerIcon);
+                            if (selection.MfeIcon.Length != 0) writer.WriteAttributeString("mfeIcon", selection.MfeIcon);
+                            if (selection.MfeImage.Length != 0) writer.WriteAttributeString("mfeImage", selection.MfeImage);
+                            if (selection.StartupPreset.Length != 0)
+                                writer.WriteAttributeString("startupPreset", selection.StartupPreset);
                             writer.WriteEndElement();
                         }
                         output.Flush(true);
@@ -154,13 +303,33 @@ namespace MissionPlanner.Utilities
                 var image = root.GetAttribute("image");
                 if (!ValidName(icon, @"ico") || !ValidName(image, @"png|jpg|bmp"))
                     throw new InvalidDataException();
-                return new Selection { Icon = icon, Image = image };
+                var startupPreset = root.GetAttribute("startupPreset");
+                var iconPreset = root.GetAttribute("iconPreset");
+                var savedIcon = root.GetAttribute("savedIcon");
+                var savedImage = root.GetAttribute("savedImage");
+                return new Selection {
+                    Icon = iconPreset == "default" && ValidName(savedIcon, "ico") ? savedIcon : icon,
+                    Image = startupPreset == "default" && ValidName(savedImage, @"png|jpg|bmp") ? savedImage : image,
+                    StartupPreset = startupPreset == "mission-planner" || startupPreset == "mfe" ||
+                        startupPreset == "default" ? startupPreset : "",
+                    IconPreset = iconPreset == "mfe" || iconPreset == "mission-planner" ||
+                        iconPreset == "titan-planner" || iconPreset == "default" ? iconPreset : "",
+                    MissionPlannerIcon = ReadOptionalIcon(root, "missionPlannerIcon"),
+                    TitanPlannerIcon = ReadOptionalIcon(root, "titanPlannerIcon"),
+                    MfeIcon = ValidName(root.GetAttribute("mfeIcon"), @"ico") ? root.GetAttribute("mfeIcon") : "",
+                    MfeImage = ValidName(root.GetAttribute("mfeImage"), @"png|jpg|bmp") ? root.GetAttribute("mfeImage") : "" };
             }
             catch (Exception)
             {
                 warning = "Appearance preferences unavailable; using defaults.";
                 return new Selection();
             }
+        }
+
+        private static string ReadOptionalIcon(XmlElement root, string attribute)
+        {
+            var name = root.GetAttribute(attribute);
+            return ValidName(name, "ico") ? name : "";
         }
 
         private static bool ValidName(string name, string extensions)
@@ -215,12 +384,33 @@ namespace MissionPlanner.Utilities
 
         private static Icon DecodeIcon(byte[] bytes)
         {
-            // Mono's Icon decoder rejects PNG-compressed ICO frames. Expand only in memory; the import remains
-            // byte-for-byte identical to the user's ICO, including every resolution and its SHA-256.
-            if (Environment.OSVersion.Platform != PlatformID.Win32NT) bytes = ExpandPngIconFrames(bytes);
+            bool windows = Environment.OSVersion.Platform == PlatformID.Win32NT;
+            // Mono's Icon decoder needs an in-memory DIB copy; the stored ICO stays intact.
+            if (!windows) bytes = ExpandPngIconFrames(bytes);
             using (var stream = new MemoryStream(bytes))
             using (var icon = new Icon(stream, new Size(32, 32)))
+            {
+                if (windows && HasPngIconFrame(bytes))
+                {
+                    // .NET Framework's managed ToBitmap path can interpret compressed frame bytes
+                    // as a DIB. Clone the decoded Windows icon handle to preserve the actual pixels.
+                    using (var nativeIcon = Icon.FromHandle(icon.Handle))
+                        return (Icon)nativeIcon.Clone();
+                }
                 return (Icon)icon.Clone();
+            }
+        }
+
+        private static bool HasPngIconFrame(byte[] bytes)
+        {
+            int count = BitConverter.ToUInt16(bytes, 4);
+            for (int i = 0; i < count; i++)
+            {
+                int frame = (int)BitConverter.ToUInt32(bytes, 6 + 16 * i + 12);
+                if (BitConverter.ToUInt64(bytes, frame) == 0x0a1a0a0d474e5089UL)
+                    return true;
+            }
+            return false;
         }
 
         private static byte[] ExpandPngIconFrames(byte[] bytes)
