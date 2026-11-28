@@ -43,6 +43,12 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             CMB_distunits.Format += FormatUnit;
             CMB_speedunits.Format += FormatUnit;
             CMB_altunits.Format += FormatUnit;
+            CMB_theme.Format += (sender, e) =>
+            {
+                if (e.ListItem is string filename)
+                    e.Value = FormatThemeCaption(filename);
+            };
+            CMB_theme.DropDown += (sender, e) => OpenThemeDropDown(CMB_theme);
             CMB_mapCache.Format += (sender, e) =>
             {
                 if (e.ListItem is string key)
@@ -858,7 +864,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             CMB_theme.DataSource = ThemeManager.ThemeNames;
 
-            CMB_theme.Text = ThemeManager.thmColor.strThemeName;
+            CMB_theme.SelectedItem = ThemeManager.thmColor.strThemeName;
 
             num_gcsid.Maximum = uint.MaxValue;
             num_gcsid.Value = MAVLinkInterface.gcssysid;
@@ -1695,12 +1701,96 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
         }
 
-        private void CMB_theme_SelectedIndexChanged(object sender, EventArgs e)
+        private static void OpenThemeDropDown(ComboBox combo)
         {
-            if (startup)
+            SizeThemeDropDown(combo);
+            if (Environment.OSVersion.Platform != PlatformID.Win32NT || !combo.IsHandleCreated)
                 return;
 
-            ThemeManager.LoadTheme(CMB_theme.Text);
+            // The native list gets its final rectangle after the DropDown event returns.
+            IntPtr handle = combo.Handle;
+            combo.BeginInvoke((Action)(() =>
+            {
+                if (combo.IsDisposed || !combo.IsHandleCreated || combo.Handle != handle || !combo.DroppedDown)
+                    return;
+
+                var info = new ThemeComboBoxInfo { Size = Marshal.SizeOf(typeof(ThemeComboBoxInfo)) };
+                if (!GetComboBoxInfo(handle, ref info) || info.List == IntPtr.Zero ||
+                    !GetWindowRect(info.List, out var list))
+                    return;
+
+                var area = Screen.FromControl(combo).WorkingArea;
+                int x = FitThemePopupLeft(list.Left, list.Right, area.Left, area.Right);
+                if (x != list.Left)
+                {
+                    const uint moveOnly = 0x0001 | 0x0004 | 0x0010; // NOSIZE | NOZORDER | NOACTIVATE
+                    SetWindowPos(info.List, IntPtr.Zero, x, list.Top, 0, 0, moveOnly);
+                }
+            }));
+        }
+
+        private static int FitThemePopupLeft(int left, int right, int areaLeft, int areaRight)
+        {
+            int width = right - left;
+            if (width <= 0 || width > areaRight - areaLeft)
+                return left;
+
+            return Math.Max(areaLeft, Math.Min(left, areaRight - width));
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct ThemePopupRect
+        {
+            internal int Left, Top, Right, Bottom;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct ThemeComboBoxInfo
+        {
+            internal int Size;
+            internal ThemePopupRect Item, Button;
+            internal int ButtonState;
+            internal IntPtr Combo, Edit, List;
+        }
+
+        [DllImport("user32.dll")]
+        private static extern bool GetComboBoxInfo(IntPtr combo, ref ThemeComboBoxInfo info);
+        [DllImport("user32.dll")]
+        private static extern bool GetWindowRect(IntPtr window, out ThemePopupRect rectangle);
+        [DllImport("user32.dll")]
+        private static extern bool SetWindowPos(IntPtr window, IntPtr insertAfter, int x, int y, int width, int height, uint flags);
+
+        private static void SizeThemeDropDown(ComboBox combo)
+        {
+            // Measure the same formatted text the native popup will display, on demand.
+            int widest = 0;
+            foreach (var item in combo.Items)
+            {
+                int width = TextRenderer.MeasureText(combo.GetItemText(item), combo.Font, Size.Empty,
+                    TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix).Width;
+                widest = Math.Max(widest, width);
+            }
+
+            int workingWidth = Screen.FromControl(combo).WorkingArea.Width;
+            int desiredWidth = widest + SystemInformation.VerticalScrollBarWidth + 8;
+            int popupWidth = Math.Max(combo.Width, workingWidth > 0 ? Math.Min(desiredWidth, workingWidth) : desiredWidth);
+            if (combo.DropDownWidth != popupWidth)
+                combo.DropDownWidth = popupWidth;
+        }
+
+        private static string FormatThemeCaption(string filename)
+        {
+            var key = "Theme file: " + filename;
+            var translated = UiText.Translate(key);
+            return translated == key ? filename : translated + " (" + filename + ")";
+        }
+
+        private void CMB_theme_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (startup || !(CMB_theme.SelectedItem is string filename))
+                return;
+
+            ThemeManager.LoadTheme(filename);
             ThemeManager.ApplyThemeTo(MainV2.instance);
             CustomMessageBox.Show(UiText.Translate("You may need to select another tab or restart to see the full effect."));
         }
