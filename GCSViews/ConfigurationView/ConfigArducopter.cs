@@ -4,6 +4,7 @@ using MissionPlanner.Utilities;
 using System;
 using System.Collections;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
@@ -65,12 +66,17 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         flags | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
                 args.DrawFocusRectangle();
             };
-            combo.MouseEnter += (sender, args) =>
+            string originalDescription = combo.AccessibleDescription;
+            Action refreshCaption = () => UpdateRcOptionCaption(combo, modernKey, originalDescription);
+            combo.MouseEnter += (sender, args) => refreshCaption();
+            combo.GotFocus += (sender, args) => refreshCaption();
+            // Observe the standard UI event, not MavlinkComboBox's separate parameter event.
+            ((ComboBox)combo).SelectedIndexChanged += (sender, args) =>
             {
-                int i = combo.SelectedIndex;
-                var label = i >= 0 && i < combo.Items.Count ? GetRcOptionText(combo, i, modernKey) : null;
-                toolTip1.SetToolTip(combo, label);
+                if (!combo.DroppedDown)
+                    refreshCaption();
             };
+            combo.DropDownClosed += (sender, args) => refreshCaption();
             combo.DropDown += (sender, args) =>
             {
                 int width = originalWidth;
@@ -82,6 +88,75 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                             SystemInformation.VerticalScrollBarWidth + 10);
                 combo.DropDownWidth = Math.Min(width, Screen.FromControl(combo).WorkingArea.Width);
             };
+        }
+
+        private void UpdateRcOptionCaption(MavlinkComboBox combo, string modernKey, string originalDescription)
+        {
+            int index = combo.SelectedIndex;
+            string caption = index >= 0 && index < combo.Items.Count ? GetRcOptionText(combo, index, modernKey) : null;
+            combo.AccessibleDescription = caption ?? originalDescription;
+            toolTip1.SetToolTip(combo, caption);
+        }
+
+        private void UpdateFilterCaptions(Func<string, bool> hasParameter)
+        {
+            ApplyFilterCaption(label18, RATE_PIT_FILT, "PIT_FLTE", hasParameter);
+            ApplyFilterCaption(label32, ATC_RAT_PIT_FLTD, "PIT_FLTD", hasParameter);
+            ApplyFilterCaption(label33, ATC_RAT_PIT_FLTT, "PIT_FLTT", hasParameter);
+            ApplyFilterCaption(label14, RATE_RLL_FILT, "RLL_FLTE", hasParameter);
+            ApplyFilterCaption(label29, ATC_RAT_RLL_FLTD, "RLL_FLTD", hasParameter);
+            ApplyFilterCaption(label30, ATC_RAT_RLL_FLTT, "RLL_FLTT", hasParameter);
+            ApplyFilterCaption(label12, RATE_YAW_FILT, "YAW_FLTE", hasParameter);
+            ApplyFilterCaption(P_FLTD, ATC_RAT_YAW_FLTD, "YAW_FLTD", hasParameter);
+            ApplyFilterCaption(label28, ATC_RAT_YAW_FLTT, "YAW_FLTT", hasParameter);
+        }
+
+        private static string FilterCaption(string firmware, string key)
+        {
+            if (key == null || CultureInfo.CurrentUICulture.Name != "zh-CN")
+                return null;
+            var prefix = firmware == "ArduCopter2" ? "ATC_RAT_" : firmware == "ArduPlane" ? "Q_A_RAT_" : null;
+            if (prefix == null || key.Length != prefix.Length + 8 || !key.StartsWith(prefix, StringComparison.Ordinal))
+                return null;
+
+            string axis = key.Substring(prefix.Length, 4);
+            if (axis != "PIT_" && axis != "RLL_" && axis != "YAW_")
+                return null;
+
+            // ArduPilot AC_PID/AC_PID.cpp metadata: FLTE, FLTD and FLTT are distinct
+            // low-pass frequencies in Hz, never legacy _FILT labels.
+            switch (key.Substring(prefix.Length + 4))
+            {
+                case "FLTE": return "FLTE · 误差信号滤波频率 (Hz)";
+                case "FLTD": return "FLTD · 微分项滤波频率 (Hz)";
+                case "FLTT": return "FLTT · 目标信号滤波频率 (Hz)";
+                default: return null;
+            }
+        }
+
+        private void ApplyFilterCaption(Label label, MavlinkNumericUpDown value, string slot,
+            Func<string, bool> hasParameter)
+        {
+            var key = value.ParamName;
+            string detail = key != null && key.EndsWith(slot, StringComparison.Ordinal) && hasParameter(key)
+                ? FilterCaption(rcOptionFirmware, key) : null;
+            label.AccessibleName = detail;
+            toolTip1.SetToolTip(label, detail);
+            // Preserve the same explanation when the adjacent editable number has focus.
+            value.AccessibleDescription = detail;
+        }
+
+        private string WithFilterTooltipCaption(Control control, string tooltip)
+        {
+            // The parameter text comes from a background lookup. Do not append an
+            // explanation to a result for a control that has since changed bindings.
+            if (!(control is MavlinkNumericUpDown numeric) || string.IsNullOrEmpty(numeric.ParamName) ||
+                canPresentRcOption == null || !canPresentRcOption(numeric.ParamName) ||
+                !tooltip.StartsWith(numeric.ParamName + ":\n", StringComparison.Ordinal))
+                return tooltip;
+
+            var detail = FilterCaption(rcOptionFirmware, numeric.ParamName);
+            return detail == null ? tooltip : detail + "\n" + tooltip;
         }
 
         public void Activate()
@@ -251,6 +326,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 CHK_lockrollpitch.Checked = false;
             }
 
+            UpdateFilterCaptions(MainV2.comPort.MAV.param.ContainsKey);
             startup = false;
 
             // Add tooltips asynchronously to prevent UI freeze
@@ -292,7 +368,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         {
                             try
                             {
-                                toolTip1.SetToolTip(control, tooltip);
+                                toolTip1.SetToolTip(control, WithFilterTooltipCaption(control, tooltip));
                             }
                             catch { }
                         }
