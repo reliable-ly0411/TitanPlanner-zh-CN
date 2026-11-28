@@ -2108,4 +2108,1200 @@
     <english>Set to non-zero to enable scheduler debug messages. When set to show "Slips" the scheduler will display a message whenever a scheduled task is delayed due to too much CPU load. When set to ShowOverruns the scheduled will display a message whenever a task takes longer than the limit promised in the task table.</english>
     <chinese>非零值表示启用调度器调试消息。选择 ShowSlips 时，如果 CPU 负载过高导致计划任务延迟，调度器会显示消息；选择 ShowOverruns 时，如果任务耗时超过任务表规定的上限，调度器会显示消息。</chinese>
   </translation>
+  <translation family="Copter" parameter="OSD_OPTIONS" field="Description" versions="4.5.7" englishSha256="c9e98941cb9f160c1ca638c528c482a563509d7316839c670e676e6de5a7ec43" recordSha256="5cb8e55ecc7d0714db266538cc01b3e6531862a6a516d7c7e4e87b513ee38849">
+    <english>This sets options that change the display</english>
+    <chinese>按位组合 OSD 显示选项。例如，位 1 用于反转风向箭头的显示方向。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD_UNITS" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="7a24664f3890586df8cb9e709847a4df21165e39ff3bd07c0a08c739af0be467" recordSha256="998d77d0bc87d54119261aee4d58b8177ba7c5d506d5aa414dff01e8198e3708">
+    <english>Sets the units to use in displaying items</english>
+    <chinese>选择 OSD 显示项目所用的单位制。0 为公制，1 为英制，2 为国际单位制（SI），3 为航空单位制。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD_W_RSSI" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="f906666afd19daba434b4691ac65fb9e67b6af5fa8c08c0676c4003235a62942" recordSha256="d15e7a205ca0952241c0ba3d0049cb519a7e381b71052eecabbb812dc2038c6b">
+    <english>Set level at which RSSI item will flash (in positive % or negative dBm values as applicable). 30% or -100dBm are defaults.</english>
+    <chinese>设置 OSD 的 RSSI 项目闪烁阈值。按所用的显示方式填写正百分比或负 dBm 值，默认分别为 30% 和 -100 dBm。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD_W_NSAT" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="841e7d0afc10244d5c9001fe8cc3076030473fb62632d4f5dfcaca6d0cbb9e5c" recordSha256="a85b63ecb2a2f7304a3e2482747194131e99e62c6bff3289507817338821253d">
+    <english>Set level at which NSAT item will flash</english>
+    <chinese>当卫星数低于此阈值时，OSD 的 NSAT 项目闪烁。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD_W_BATVOLT" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="800a212062b1ade396d728b12dc8d2587bd5f8fac3df0e57a126c7c2da219df2" recordSha256="8708697a5a5674e1b81aaf3d27152ed46eaa4b4bab917f0cc23c6e18e4cea705">
+    <english>Set level at which BAT_VOLT item will flash</english>
+    <chinese>当电池电压低于此阈值时，OSD 的 BAT_VOLT 项目闪烁。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD_W_TERR" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="aba1adb4d2ef39313745ac200426b085272df82e7377fd0403ce2faab6027f2c" recordSha256="f769e176e3265393ec4a23aecbc6e19cd2092f068b93149b3eb2c1e11761b78e">
+    <english>Set level below which TER_HGT item will flash. -1 disables.</english>
+    <chinese>当距地形的高度低于此阈值时，OSD 的 TER_HGT 项目闪烁。阈值单位为米，设为 -1 可关闭此闪烁提示。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD_W_AVGCELLV" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d0b2f3a6af292d6e535656a35ee6e8be98e5561ea0b149443426adedfee94e06" recordSha256="b4c475e865e1b016b5e4a765b3b180deb0c4c540058190119c1f0127b0f2d4e6">
+    <english>Set level at which AVGCELLV item will flash</english>
+    <chinese>当单节平均电压低于此阈值时，OSD 的 AVGCELLV 项目闪烁。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD_W_RESTVOLT" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="288e5179716467aa8102da772ef24df9a9a382d138830dc3bb5cb9e76800e630" recordSha256="801f169b49f9a10bc278e522d22bccff2d04e41ca697050b2dcef23308903ad3">
+    <english>Set level at which RESTVOLT item will flash</english>
+    <chinese>当估算的电池静置电压低于此阈值时，OSD 的 RESTVOLT 项目闪烁。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD_W_ACRVOLT" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="f2a11a868a4562079332afcaf19a905015ce6bca6a5b9f7382a67bb350164c3e" recordSha256="e97655ed6339d4e025ba3d285d3551bea750102e3de05c21e075f9375bdd2579">
+    <english>Set level at which ACRVOLT item will flash</english>
+    <chinese>当估算的单节平均静置电压低于此阈值时，OSD 的 ACRVOLT 项目闪烁。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD_W_LQ" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="a595e03f6395d6af9069a4edd614b8cc51393513ef96922392b24cd396ae5315" recordSha256="df6a481d0aad2922fcaf4c496e936378855020f0a0434a9f902092b5c3dcbffe">
+    <english>Set level at which RC_LQ item will flash (%)</english>
+    <chinese>当遥控链路质量低于此阈值时，OSD 的 RC_LQ 项目闪烁。阈值以百分比表示。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD_W_SNR" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="807afb5cb12dd24e080964eb029c293cc114ace249ae1451906ef4e87ff1d2d5" recordSha256="abcdc5fc6d98ed341c0239dc8900b5a7c9e29bffa1273780e2e0c57aa75238db">
+    <english>Set level at which RC_SNR item will flash (in db)</english>
+    <chinese>当遥控链路信噪比低于此阈值时，OSD 的 RC_SNR 项目闪烁。阈值单位为 dB。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD_ARM_SCR" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="617d7957f06dc7b2d84bc11ada7098df265150db18aab5ca7caad97b09b55223" recordSha256="dddc2629c21af12485155d240c85c0a2c143d2f6fcca762a8d0cc29ab651ff9a">
+    <english>Screen to be shown on Arm event. Zero to disable the feature.</english>
+    <chinese>飞控由上锁转为解锁时，切换到所选且已启用的 OSD 画面。设为 0 时，不因解锁事件切换画面。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD_DSARM_SCR" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="044ae8d1ccd268614d827ef7f4a590b1ece2692bf02d46e036b30bb98b53e8cb" recordSha256="842ff29fabb87a6aff8ec7789811eead04bf29b8ab9b94a5681baa5b31b1dd8a">
+    <english>Screen to be shown on disarm event. Zero to disable the feature.</english>
+    <chinese>飞控由解锁转为上锁时，切换到所选且已启用的 OSD 画面。设为 0 时，不因上锁事件切换画面。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD_FS_SCR" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="26736fb1a8858441e4b062894a16c68eb5e0bc9d7ace05c8ced185f742ce55f8" recordSha256="a30d5a8eb7fe5a93f98fb0f64d797af0bc7351752606ddf073d888d538620bcb">
+    <english>Screen to be shown on failsafe event. Zero to disable the feature.</english>
+    <chinese>遥控或电池失效保护开始时，切换到所选且已启用的 OSD 画面。设为 0 时，不指定进入保护时要切换到的画面。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD_CELL_COUNT" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="2ee95445baf4da195977e54134c52d206b77c38089abc382bb93480e894c2a92" recordSha256="ac88fcbce0379ccb7fc51a1c78ab1ff2f2ae5e607437667245605ffdd193e32b">
+    <english>Used for average cell voltage display. -1 disables, 0 uses cell count autodetection for well charged LIPO/LIION batteries at connection, other values manually select cell count used.</english>
+    <chinese>仅用于计算 OSD 显示的平均单体电压和平均单体静置电压。设为 -1 时，这两项不显示电压数值。设为 0 时自动估算电芯数，接入时电量较低的锂聚合物或锂离子电池可能估算不准。正整数表示手动指定的电芯数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD1_WIND_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="9e5123434fea049dbfd7ae044d0b8f59a4b3a9dcccd8ea015dfe94137bbf12b5" recordSha256="71be8eaa4f056fe250da76741620544525a3cf300e40fced51c77ea4d62735f6">
+    <english>Displays wind speed and relative direction, on Rover this is the apparent wind speed and direction from the windvane, if fitted</english>
+    <chinese>控制第 1 个 OSD 画面是否显示风速和相对风向。Rover 若装有风向标，则显示由风向标测得的表观风速和风向。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD1_WIND_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="9faec3c9cf8a78f9bf3177b09a0c6a3e5878faaf6f59f35222833ffa4d174b53">
+    <english>Horizontal position on screen</english>
+    <chinese>设置第 1 个 OSD 画面中风速和风向显示项的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD1_WIND_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="b81e434b8d8394a36ac237ed450544d2e94d66d375438238ede7cd8a836ba30e">
+    <english>Vertical position on screen</english>
+    <chinese>设置第 1 个 OSD 画面中风速和风向显示项的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD2_WIND_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="9e5123434fea049dbfd7ae044d0b8f59a4b3a9dcccd8ea015dfe94137bbf12b5" recordSha256="519aca4e363ff800920937127bb78ab825738933193e3e8313bb39f8b197ae3f">
+    <english>Displays wind speed and relative direction, on Rover this is the apparent wind speed and direction from the windvane, if fitted</english>
+    <chinese>控制第 2 个 OSD 画面是否显示风速和相对风向。Rover 若装有风向标，则显示由风向标测得的表观风速和风向。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD2_WIND_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="63444786dcc9f0cee699d0db86cf2ab8426f6d654540a96e8dca3f637669b820">
+    <english>Horizontal position on screen</english>
+    <chinese>设置第 2 个 OSD 画面中风速和风向显示项的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD2_WIND_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="c22a8620529ffcbc111eaa7a29f195c58715b995e7977301afc8ff6a44b2318f">
+    <english>Vertical position on screen</english>
+    <chinese>设置第 2 个 OSD 画面中风速和风向显示项的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD3_WIND_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="9e5123434fea049dbfd7ae044d0b8f59a4b3a9dcccd8ea015dfe94137bbf12b5" recordSha256="ae9b150de3c80573ec50e4eff193a0a212b8d313aba0bbf84843be0da5eb8f67">
+    <english>Displays wind speed and relative direction, on Rover this is the apparent wind speed and direction from the windvane, if fitted</english>
+    <chinese>控制第 3 个 OSD 画面是否显示风速和相对风向。Rover 若装有风向标，则显示由风向标测得的表观风速和风向。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD3_WIND_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="45b14906d30081636b8f4091088f69cd371671f4e88335298a42e952054c3f90">
+    <english>Horizontal position on screen</english>
+    <chinese>设置第 3 个 OSD 画面中风速和风向显示项的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD3_WIND_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="5399988d3df2d38a4048f09b30c9715f835e06cb5480132e542b6951c6fa40ee">
+    <english>Vertical position on screen</english>
+    <chinese>设置第 3 个 OSD 画面中风速和风向显示项的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD4_WIND_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="9e5123434fea049dbfd7ae044d0b8f59a4b3a9dcccd8ea015dfe94137bbf12b5" recordSha256="ff96ae1b07d8bd41cbf29b02b85e90c1169ae1e2432ebb303718c961a6423410">
+    <english>Displays wind speed and relative direction, on Rover this is the apparent wind speed and direction from the windvane, if fitted</english>
+    <chinese>控制第 4 个 OSD 画面是否显示风速和相对风向。Rover 若装有风向标，则显示由风向标测得的表观风速和风向。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD4_WIND_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="a0ebc5a9d615511305b63981979353e43d2fb427a7d9943e26406ca76b9fce64">
+    <english>Horizontal position on screen</english>
+    <chinese>设置第 4 个 OSD 画面中风速和风向显示项的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD4_WIND_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="a81dd3aca7b3e75a91bb2a4637e7d34ac03433e1a9089804797d4f6336762798">
+    <english>Vertical position on screen</english>
+    <chinese>设置第 4 个 OSD 画面中风速和风向显示项的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD_OPTIONS" field="Description" versions="4.6.3,4.7.1" englishSha256="c9e98941cb9f160c1ca638c528c482a563509d7316839c670e676e6de5a7ec43" recordSha256="48e4dd0416fa33e71c155cfa3f2ecef918586795fe3d20b12071258e5a8b0b84">
+    <english>This sets options that change the display</english>
+    <chinese>按位组合 OSD 显示选项。例如，位 1 用于反转风向箭头的显示方向。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD_OPTIONS" field="Description" versions="4.5.7" englishSha256="c9e98941cb9f160c1ca638c528c482a563509d7316839c670e676e6de5a7ec43" recordSha256="5cb8e55ecc7d0714db266538cc01b3e6531862a6a516d7c7e4e87b513ee38849">
+    <english>This sets options that change the display</english>
+    <chinese>按位组合 OSD 显示选项。例如，位 1 用于反转风向箭头的显示方向。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD_UNITS" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="7a24664f3890586df8cb9e709847a4df21165e39ff3bd07c0a08c739af0be467" recordSha256="998d77d0bc87d54119261aee4d58b8177ba7c5d506d5aa414dff01e8198e3708">
+    <english>Sets the units to use in displaying items</english>
+    <chinese>选择 OSD 显示项目所用的单位制。0 为公制，1 为英制，2 为国际单位制（SI），3 为航空单位制。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD_W_RSSI" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="f906666afd19daba434b4691ac65fb9e67b6af5fa8c08c0676c4003235a62942" recordSha256="d15e7a205ca0952241c0ba3d0049cb519a7e381b71052eecabbb812dc2038c6b">
+    <english>Set level at which RSSI item will flash (in positive % or negative dBm values as applicable). 30% or -100dBm are defaults.</english>
+    <chinese>设置 OSD 的 RSSI 项目闪烁阈值。按所用的显示方式填写正百分比或负 dBm 值，默认分别为 30% 和 -100 dBm。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD_W_NSAT" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="841e7d0afc10244d5c9001fe8cc3076030473fb62632d4f5dfcaca6d0cbb9e5c" recordSha256="a85b63ecb2a2f7304a3e2482747194131e99e62c6bff3289507817338821253d">
+    <english>Set level at which NSAT item will flash</english>
+    <chinese>当卫星数低于此阈值时，OSD 的 NSAT 项目闪烁。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD_W_BATVOLT" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="800a212062b1ade396d728b12dc8d2587bd5f8fac3df0e57a126c7c2da219df2" recordSha256="8708697a5a5674e1b81aaf3d27152ed46eaa4b4bab917f0cc23c6e18e4cea705">
+    <english>Set level at which BAT_VOLT item will flash</english>
+    <chinese>当电池电压低于此阈值时，OSD 的 BAT_VOLT 项目闪烁。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD_W_TERR" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="aba1adb4d2ef39313745ac200426b085272df82e7377fd0403ce2faab6027f2c" recordSha256="f769e176e3265393ec4a23aecbc6e19cd2092f068b93149b3eb2c1e11761b78e">
+    <english>Set level below which TER_HGT item will flash. -1 disables.</english>
+    <chinese>当距地形的高度低于此阈值时，OSD 的 TER_HGT 项目闪烁。阈值单位为米，设为 -1 可关闭此闪烁提示。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD_W_AVGCELLV" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d0b2f3a6af292d6e535656a35ee6e8be98e5561ea0b149443426adedfee94e06" recordSha256="b4c475e865e1b016b5e4a765b3b180deb0c4c540058190119c1f0127b0f2d4e6">
+    <english>Set level at which AVGCELLV item will flash</english>
+    <chinese>当单节平均电压低于此阈值时，OSD 的 AVGCELLV 项目闪烁。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD_W_RESTVOLT" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="288e5179716467aa8102da772ef24df9a9a382d138830dc3bb5cb9e76800e630" recordSha256="801f169b49f9a10bc278e522d22bccff2d04e41ca697050b2dcef23308903ad3">
+    <english>Set level at which RESTVOLT item will flash</english>
+    <chinese>当估算的电池静置电压低于此阈值时，OSD 的 RESTVOLT 项目闪烁。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD_W_ACRVOLT" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="f2a11a868a4562079332afcaf19a905015ce6bca6a5b9f7382a67bb350164c3e" recordSha256="e97655ed6339d4e025ba3d285d3551bea750102e3de05c21e075f9375bdd2579">
+    <english>Set level at which ACRVOLT item will flash</english>
+    <chinese>当估算的单节平均静置电压低于此阈值时，OSD 的 ACRVOLT 项目闪烁。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD_W_LQ" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="a595e03f6395d6af9069a4edd614b8cc51393513ef96922392b24cd396ae5315" recordSha256="df6a481d0aad2922fcaf4c496e936378855020f0a0434a9f902092b5c3dcbffe">
+    <english>Set level at which RC_LQ item will flash (%)</english>
+    <chinese>当遥控链路质量低于此阈值时，OSD 的 RC_LQ 项目闪烁。阈值以百分比表示。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD_W_SNR" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="807afb5cb12dd24e080964eb029c293cc114ace249ae1451906ef4e87ff1d2d5" recordSha256="abcdc5fc6d98ed341c0239dc8900b5a7c9e29bffa1273780e2e0c57aa75238db">
+    <english>Set level at which RC_SNR item will flash (in db)</english>
+    <chinese>当遥控链路信噪比低于此阈值时，OSD 的 RC_SNR 项目闪烁。阈值单位为 dB。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD_ARM_SCR" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="617d7957f06dc7b2d84bc11ada7098df265150db18aab5ca7caad97b09b55223" recordSha256="dddc2629c21af12485155d240c85c0a2c143d2f6fcca762a8d0cc29ab651ff9a">
+    <english>Screen to be shown on Arm event. Zero to disable the feature.</english>
+    <chinese>飞控由上锁转为解锁时，切换到所选且已启用的 OSD 画面。设为 0 时，不因解锁事件切换画面。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD_DSARM_SCR" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="044ae8d1ccd268614d827ef7f4a590b1ece2692bf02d46e036b30bb98b53e8cb" recordSha256="842ff29fabb87a6aff8ec7789811eead04bf29b8ab9b94a5681baa5b31b1dd8a">
+    <english>Screen to be shown on disarm event. Zero to disable the feature.</english>
+    <chinese>飞控由解锁转为上锁时，切换到所选且已启用的 OSD 画面。设为 0 时，不因上锁事件切换画面。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD_FS_SCR" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="26736fb1a8858441e4b062894a16c68eb5e0bc9d7ace05c8ced185f742ce55f8" recordSha256="a30d5a8eb7fe5a93f98fb0f64d797af0bc7351752606ddf073d888d538620bcb">
+    <english>Screen to be shown on failsafe event. Zero to disable the feature.</english>
+    <chinese>遥控或电池失效保护开始时，切换到所选且已启用的 OSD 画面。设为 0 时，不指定进入保护时要切换到的画面。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD_CELL_COUNT" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="2ee95445baf4da195977e54134c52d206b77c38089abc382bb93480e894c2a92" recordSha256="ac88fcbce0379ccb7fc51a1c78ab1ff2f2ae5e607437667245605ffdd193e32b">
+    <english>Used for average cell voltage display. -1 disables, 0 uses cell count autodetection for well charged LIPO/LIION batteries at connection, other values manually select cell count used.</english>
+    <chinese>仅用于计算 OSD 显示的平均单体电压和平均单体静置电压。设为 -1 时，这两项不显示电压数值。设为 0 时自动估算电芯数，接入时电量较低的锂聚合物或锂离子电池可能估算不准。正整数表示手动指定的电芯数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD1_WIND_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="9e5123434fea049dbfd7ae044d0b8f59a4b3a9dcccd8ea015dfe94137bbf12b5" recordSha256="71be8eaa4f056fe250da76741620544525a3cf300e40fced51c77ea4d62735f6">
+    <english>Displays wind speed and relative direction, on Rover this is the apparent wind speed and direction from the windvane, if fitted</english>
+    <chinese>控制第 1 个 OSD 画面是否显示风速和相对风向。Rover 若装有风向标，则显示由风向标测得的表观风速和风向。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD1_WIND_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="9faec3c9cf8a78f9bf3177b09a0c6a3e5878faaf6f59f35222833ffa4d174b53">
+    <english>Horizontal position on screen</english>
+    <chinese>设置第 1 个 OSD 画面中风速和风向显示项的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD1_WIND_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="b81e434b8d8394a36ac237ed450544d2e94d66d375438238ede7cd8a836ba30e">
+    <english>Vertical position on screen</english>
+    <chinese>设置第 1 个 OSD 画面中风速和风向显示项的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD2_WIND_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="9e5123434fea049dbfd7ae044d0b8f59a4b3a9dcccd8ea015dfe94137bbf12b5" recordSha256="519aca4e363ff800920937127bb78ab825738933193e3e8313bb39f8b197ae3f">
+    <english>Displays wind speed and relative direction, on Rover this is the apparent wind speed and direction from the windvane, if fitted</english>
+    <chinese>控制第 2 个 OSD 画面是否显示风速和相对风向。Rover 若装有风向标，则显示由风向标测得的表观风速和风向。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD2_WIND_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="63444786dcc9f0cee699d0db86cf2ab8426f6d654540a96e8dca3f637669b820">
+    <english>Horizontal position on screen</english>
+    <chinese>设置第 2 个 OSD 画面中风速和风向显示项的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD2_WIND_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="c22a8620529ffcbc111eaa7a29f195c58715b995e7977301afc8ff6a44b2318f">
+    <english>Vertical position on screen</english>
+    <chinese>设置第 2 个 OSD 画面中风速和风向显示项的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD3_WIND_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="9e5123434fea049dbfd7ae044d0b8f59a4b3a9dcccd8ea015dfe94137bbf12b5" recordSha256="ae9b150de3c80573ec50e4eff193a0a212b8d313aba0bbf84843be0da5eb8f67">
+    <english>Displays wind speed and relative direction, on Rover this is the apparent wind speed and direction from the windvane, if fitted</english>
+    <chinese>控制第 3 个 OSD 画面是否显示风速和相对风向。Rover 若装有风向标，则显示由风向标测得的表观风速和风向。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD3_WIND_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="45b14906d30081636b8f4091088f69cd371671f4e88335298a42e952054c3f90">
+    <english>Horizontal position on screen</english>
+    <chinese>设置第 3 个 OSD 画面中风速和风向显示项的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD3_WIND_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="5399988d3df2d38a4048f09b30c9715f835e06cb5480132e542b6951c6fa40ee">
+    <english>Vertical position on screen</english>
+    <chinese>设置第 3 个 OSD 画面中风速和风向显示项的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD4_WIND_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="9e5123434fea049dbfd7ae044d0b8f59a4b3a9dcccd8ea015dfe94137bbf12b5" recordSha256="ff96ae1b07d8bd41cbf29b02b85e90c1169ae1e2432ebb303718c961a6423410">
+    <english>Displays wind speed and relative direction, on Rover this is the apparent wind speed and direction from the windvane, if fitted</english>
+    <chinese>控制第 4 个 OSD 画面是否显示风速和相对风向。Rover 若装有风向标，则显示由风向标测得的表观风速和风向。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD4_WIND_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="a0ebc5a9d615511305b63981979353e43d2fb427a7d9943e26406ca76b9fce64">
+    <english>Horizontal position on screen</english>
+    <chinese>设置第 4 个 OSD 画面中风速和风向显示项的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD4_WIND_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="a81dd3aca7b3e75a91bb2a4637e7d34ac03433e1a9089804797d4f6336762798">
+    <english>Vertical position on screen</english>
+    <chinese>设置第 4 个 OSD 画面中风速和风向显示项的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD_OPTIONS" field="Description" versions="4.6.3,4.7.1" englishSha256="c9e98941cb9f160c1ca638c528c482a563509d7316839c670e676e6de5a7ec43" recordSha256="48e4dd0416fa33e71c155cfa3f2ecef918586795fe3d20b12071258e5a8b0b84">
+    <english>This sets options that change the display</english>
+    <chinese>按位组合 OSD 显示选项。例如，位 1 用于反转风向箭头的显示方向。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD_OPTIONS" field="Description" versions="4.7.1" englishSha256="c9e98941cb9f160c1ca638c528c482a563509d7316839c670e676e6de5a7ec43" recordSha256="48e4dd0416fa33e71c155cfa3f2ecef918586795fe3d20b12071258e5a8b0b84">
+    <english>This sets options that change the display</english>
+    <chinese>按位组合 OSD 显示选项。例如，位 1 用于反转风向箭头的显示方向。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD_UNITS" field="Description" versions="4.7.1" englishSha256="7a24664f3890586df8cb9e709847a4df21165e39ff3bd07c0a08c739af0be467" recordSha256="998d77d0bc87d54119261aee4d58b8177ba7c5d506d5aa414dff01e8198e3708">
+    <english>Sets the units to use in displaying items</english>
+    <chinese>选择 OSD 显示项目所用的单位制。0 为公制，1 为英制，2 为国际单位制（SI），3 为航空单位制。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD_W_RSSI" field="Description" versions="4.7.1" englishSha256="f906666afd19daba434b4691ac65fb9e67b6af5fa8c08c0676c4003235a62942" recordSha256="d15e7a205ca0952241c0ba3d0049cb519a7e381b71052eecabbb812dc2038c6b">
+    <english>Set level at which RSSI item will flash (in positive % or negative dBm values as applicable). 30% or -100dBm are defaults.</english>
+    <chinese>设置 OSD 的 RSSI 项目闪烁阈值。按所用的显示方式填写正百分比或负 dBm 值，默认分别为 30% 和 -100 dBm。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD_W_NSAT" field="Description" versions="4.7.1" englishSha256="841e7d0afc10244d5c9001fe8cc3076030473fb62632d4f5dfcaca6d0cbb9e5c" recordSha256="a85b63ecb2a2f7304a3e2482747194131e99e62c6bff3289507817338821253d">
+    <english>Set level at which NSAT item will flash</english>
+    <chinese>当卫星数低于此阈值时，OSD 的 NSAT 项目闪烁。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD_W_BATVOLT" field="Description" versions="4.7.1" englishSha256="800a212062b1ade396d728b12dc8d2587bd5f8fac3df0e57a126c7c2da219df2" recordSha256="8708697a5a5674e1b81aaf3d27152ed46eaa4b4bab917f0cc23c6e18e4cea705">
+    <english>Set level at which BAT_VOLT item will flash</english>
+    <chinese>当电池电压低于此阈值时，OSD 的 BAT_VOLT 项目闪烁。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD_W_TERR" field="Description" versions="4.7.1" englishSha256="aba1adb4d2ef39313745ac200426b085272df82e7377fd0403ce2faab6027f2c" recordSha256="f769e176e3265393ec4a23aecbc6e19cd2092f068b93149b3eb2c1e11761b78e">
+    <english>Set level below which TER_HGT item will flash. -1 disables.</english>
+    <chinese>当距地形的高度低于此阈值时，OSD 的 TER_HGT 项目闪烁。阈值单位为米，设为 -1 可关闭此闪烁提示。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD_W_AVGCELLV" field="Description" versions="4.7.1" englishSha256="d0b2f3a6af292d6e535656a35ee6e8be98e5561ea0b149443426adedfee94e06" recordSha256="b4c475e865e1b016b5e4a765b3b180deb0c4c540058190119c1f0127b0f2d4e6">
+    <english>Set level at which AVGCELLV item will flash</english>
+    <chinese>当单节平均电压低于此阈值时，OSD 的 AVGCELLV 项目闪烁。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD_W_RESTVOLT" field="Description" versions="4.7.1" englishSha256="288e5179716467aa8102da772ef24df9a9a382d138830dc3bb5cb9e76800e630" recordSha256="801f169b49f9a10bc278e522d22bccff2d04e41ca697050b2dcef23308903ad3">
+    <english>Set level at which RESTVOLT item will flash</english>
+    <chinese>当估算的电池静置电压低于此阈值时，OSD 的 RESTVOLT 项目闪烁。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD_W_ACRVOLT" field="Description" versions="4.7.1" englishSha256="f2a11a868a4562079332afcaf19a905015ce6bca6a5b9f7382a67bb350164c3e" recordSha256="e97655ed6339d4e025ba3d285d3551bea750102e3de05c21e075f9375bdd2579">
+    <english>Set level at which ACRVOLT item will flash</english>
+    <chinese>当估算的单节平均静置电压低于此阈值时，OSD 的 ACRVOLT 项目闪烁。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD_W_LQ" field="Description" versions="4.7.1" englishSha256="a595e03f6395d6af9069a4edd614b8cc51393513ef96922392b24cd396ae5315" recordSha256="df6a481d0aad2922fcaf4c496e936378855020f0a0434a9f902092b5c3dcbffe">
+    <english>Set level at which RC_LQ item will flash (%)</english>
+    <chinese>当遥控链路质量低于此阈值时，OSD 的 RC_LQ 项目闪烁。阈值以百分比表示。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD_W_SNR" field="Description" versions="4.7.1" englishSha256="807afb5cb12dd24e080964eb029c293cc114ace249ae1451906ef4e87ff1d2d5" recordSha256="abcdc5fc6d98ed341c0239dc8900b5a7c9e29bffa1273780e2e0c57aa75238db">
+    <english>Set level at which RC_SNR item will flash (in db)</english>
+    <chinese>当遥控链路信噪比低于此阈值时，OSD 的 RC_SNR 项目闪烁。阈值单位为 dB。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD_ARM_SCR" field="Description" versions="4.7.1" englishSha256="617d7957f06dc7b2d84bc11ada7098df265150db18aab5ca7caad97b09b55223" recordSha256="dddc2629c21af12485155d240c85c0a2c143d2f6fcca762a8d0cc29ab651ff9a">
+    <english>Screen to be shown on Arm event. Zero to disable the feature.</english>
+    <chinese>飞控由上锁转为解锁时，切换到所选且已启用的 OSD 画面。设为 0 时，不因解锁事件切换画面。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD_DSARM_SCR" field="Description" versions="4.7.1" englishSha256="044ae8d1ccd268614d827ef7f4a590b1ece2692bf02d46e036b30bb98b53e8cb" recordSha256="842ff29fabb87a6aff8ec7789811eead04bf29b8ab9b94a5681baa5b31b1dd8a">
+    <english>Screen to be shown on disarm event. Zero to disable the feature.</english>
+    <chinese>飞控由解锁转为上锁时，切换到所选且已启用的 OSD 画面。设为 0 时，不因上锁事件切换画面。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD_FS_SCR" field="Description" versions="4.7.1" englishSha256="26736fb1a8858441e4b062894a16c68eb5e0bc9d7ace05c8ced185f742ce55f8" recordSha256="a30d5a8eb7fe5a93f98fb0f64d797af0bc7351752606ddf073d888d538620bcb">
+    <english>Screen to be shown on failsafe event. Zero to disable the feature.</english>
+    <chinese>遥控或电池失效保护开始时，切换到所选且已启用的 OSD 画面。设为 0 时，不指定进入保护时要切换到的画面。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD_CELL_COUNT" field="Description" versions="4.7.1" englishSha256="2ee95445baf4da195977e54134c52d206b77c38089abc382bb93480e894c2a92" recordSha256="ac88fcbce0379ccb7fc51a1c78ab1ff2f2ae5e607437667245605ffdd193e32b">
+    <english>Used for average cell voltage display. -1 disables, 0 uses cell count autodetection for well charged LIPO/LIION batteries at connection, other values manually select cell count used.</english>
+    <chinese>仅用于计算 OSD 显示的平均单体电压和平均单体静置电压。设为 -1 时，这两项不显示电压数值。设为 0 时自动估算电芯数，接入时电量较低的锂聚合物或锂离子电池可能估算不准。正整数表示手动指定的电芯数。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD1_WIND_EN" field="Description" versions="4.7.1" englishSha256="9e5123434fea049dbfd7ae044d0b8f59a4b3a9dcccd8ea015dfe94137bbf12b5" recordSha256="71be8eaa4f056fe250da76741620544525a3cf300e40fced51c77ea4d62735f6">
+    <english>Displays wind speed and relative direction, on Rover this is the apparent wind speed and direction from the windvane, if fitted</english>
+    <chinese>控制第 1 个 OSD 画面是否显示风速和相对风向。Rover 若装有风向标，则显示由风向标测得的表观风速和风向。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD1_WIND_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="9faec3c9cf8a78f9bf3177b09a0c6a3e5878faaf6f59f35222833ffa4d174b53">
+    <english>Horizontal position on screen</english>
+    <chinese>设置第 1 个 OSD 画面中风速和风向显示项的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD1_WIND_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="b81e434b8d8394a36ac237ed450544d2e94d66d375438238ede7cd8a836ba30e">
+    <english>Vertical position on screen</english>
+    <chinese>设置第 1 个 OSD 画面中风速和风向显示项的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD2_WIND_EN" field="Description" versions="4.7.1" englishSha256="9e5123434fea049dbfd7ae044d0b8f59a4b3a9dcccd8ea015dfe94137bbf12b5" recordSha256="519aca4e363ff800920937127bb78ab825738933193e3e8313bb39f8b197ae3f">
+    <english>Displays wind speed and relative direction, on Rover this is the apparent wind speed and direction from the windvane, if fitted</english>
+    <chinese>控制第 2 个 OSD 画面是否显示风速和相对风向。Rover 若装有风向标，则显示由风向标测得的表观风速和风向。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD2_WIND_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="63444786dcc9f0cee699d0db86cf2ab8426f6d654540a96e8dca3f637669b820">
+    <english>Horizontal position on screen</english>
+    <chinese>设置第 2 个 OSD 画面中风速和风向显示项的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD2_WIND_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="c22a8620529ffcbc111eaa7a29f195c58715b995e7977301afc8ff6a44b2318f">
+    <english>Vertical position on screen</english>
+    <chinese>设置第 2 个 OSD 画面中风速和风向显示项的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD3_WIND_EN" field="Description" versions="4.7.1" englishSha256="9e5123434fea049dbfd7ae044d0b8f59a4b3a9dcccd8ea015dfe94137bbf12b5" recordSha256="ae9b150de3c80573ec50e4eff193a0a212b8d313aba0bbf84843be0da5eb8f67">
+    <english>Displays wind speed and relative direction, on Rover this is the apparent wind speed and direction from the windvane, if fitted</english>
+    <chinese>控制第 3 个 OSD 画面是否显示风速和相对风向。Rover 若装有风向标，则显示由风向标测得的表观风速和风向。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD3_WIND_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="45b14906d30081636b8f4091088f69cd371671f4e88335298a42e952054c3f90">
+    <english>Horizontal position on screen</english>
+    <chinese>设置第 3 个 OSD 画面中风速和风向显示项的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD3_WIND_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="5399988d3df2d38a4048f09b30c9715f835e06cb5480132e542b6951c6fa40ee">
+    <english>Vertical position on screen</english>
+    <chinese>设置第 3 个 OSD 画面中风速和风向显示项的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD4_WIND_EN" field="Description" versions="4.7.1" englishSha256="9e5123434fea049dbfd7ae044d0b8f59a4b3a9dcccd8ea015dfe94137bbf12b5" recordSha256="ff96ae1b07d8bd41cbf29b02b85e90c1169ae1e2432ebb303718c961a6423410">
+    <english>Displays wind speed and relative direction, on Rover this is the apparent wind speed and direction from the windvane, if fitted</english>
+    <chinese>控制第 4 个 OSD 画面是否显示风速和相对风向。Rover 若装有风向标，则显示由风向标测得的表观风速和风向。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD4_WIND_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="a0ebc5a9d615511305b63981979353e43d2fb427a7d9943e26406ca76b9fce64">
+    <english>Horizontal position on screen</english>
+    <chinese>设置第 4 个 OSD 画面中风速和风向显示项的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD4_WIND_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="a81dd3aca7b3e75a91bb2a4637e7d34ac03433e1a9089804797d4f6336762798">
+    <english>Vertical position on screen</english>
+    <chinese>设置第 4 个 OSD 画面中风速和风向显示项的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD1_FLTMODE_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="b0168094eb205c4b7eae91adac413c89ad8863e5513cebaeed4c538f8df97931" recordSha256="b43bde366335fcee74c601a4472ae6e5bcd1215824ae3581b14555f054b9b08b">
+    <english>Displays flight mode</english>
+    <chinese>选择是否在 OSD 第 1 屏显示当前飞行模式。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD1_FLTMODE_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="615d49e8650e5731d350dac1071c7890f4836a59a7ea9842ab8e51534596e7de">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 1 屏上飞行模式文字的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD1_FLTMODE_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="f94c94f6ce515165d286ac6a37d9c1e54d28c4a59c298b4997555da4eb773186">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 1 屏上飞行模式文字的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD1_MESSAGE_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="5ffbc4608fc1cb18b72447c0cf142e2d23d0dbd4db1cba09de838adf7e55a765" recordSha256="e8e71de1966b4b0627b5c621e05382eed7551e8f902922db9577efe1b5fb382d">
+    <english>Displays Mavlink messages</english>
+    <chinese>选择是否在 OSD 第 1 屏显示飞控当前的文字提示，例如 MAVLink 状态文本。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD1_MESSAGE_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="69da8c768e7df88525970d801ee19bed342d75e34c583b88a85bdcdd80bd15da">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 1 屏上文字提示的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD1_MESSAGE_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="ef14841497c520a70a9cf605c4436594fd66b39b3bf4056abc96933ae9f56566">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 1 屏上文字提示的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD1_CLK_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1eb85821ce72f9a8e886491712d12536562474bfb9246d81b799a43e45d6c398" recordSha256="a42345a72b3c43163568a78840720d294e507b83c3270f883c1d2e628926d1da">
+    <english>Displays a clock panel based on AP_RTC local time</english>
+    <chinese>选择是否在 OSD 第 1 屏显示飞控实时时钟（AP_RTC）的本地时间。飞控以 24 小时制显示小时和分钟。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD1_CLK_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="6d2905fe193911a41595b5220f833d4231ed3f9331bc58388209a6b3a48140a1">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 1 屏上时钟的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD1_CLK_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="f246068ff69580d0892ef1302c6bfe231e272cc6f03fe587d8250c7e0149c548">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 1 屏上时钟的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD2_FLTMODE_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="b0168094eb205c4b7eae91adac413c89ad8863e5513cebaeed4c538f8df97931" recordSha256="b47b15b7f197cebc6dcc26809a98d4da76d155fb894d0870d199517adf6cea14">
+    <english>Displays flight mode</english>
+    <chinese>选择是否在 OSD 第 2 屏显示当前飞行模式。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD2_FLTMODE_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="47e83c277ead26ca8ff4357a73729666ae60ad3eec0c7c26e3168ef519a76a40">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 2 屏上飞行模式文字的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD2_FLTMODE_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="456418c88643b6ab327b5bc81a30fc2ae1513a61fcafa54df6a5ab724ce62a6b">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 2 屏上飞行模式文字的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD2_MESSAGE_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="5ffbc4608fc1cb18b72447c0cf142e2d23d0dbd4db1cba09de838adf7e55a765" recordSha256="db629d8e79e303dab5d6ce2d0da65f131433fff14498eb34ba55e22eda0d5289">
+    <english>Displays Mavlink messages</english>
+    <chinese>选择是否在 OSD 第 2 屏显示飞控当前的文字提示，例如 MAVLink 状态文本。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD2_MESSAGE_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="e7d42ea37236e036111b04eb1727a8c57ab07ff7c6f00f7fb444f9ac5ca5f6a0">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 2 屏上文字提示的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD2_MESSAGE_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="2433e0ebb1089b74c7603459e24a75646af33e29ca8280be5dfffb3b99693ee1">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 2 屏上文字提示的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD2_CLK_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1eb85821ce72f9a8e886491712d12536562474bfb9246d81b799a43e45d6c398" recordSha256="39c8896feaeaae291aed9a0747fcf5923d65c7114df0f9d363fa8ced97d610b1">
+    <english>Displays a clock panel based on AP_RTC local time</english>
+    <chinese>选择是否在 OSD 第 2 屏显示飞控实时时钟（AP_RTC）的本地时间。飞控以 24 小时制显示小时和分钟。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD2_CLK_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="aa772f8f12830a2e32165b6b4bfa820602391b94da849ccbc17bc44b7fc5730e">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 2 屏上时钟的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD2_CLK_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="1ef3f8c81a9f2e1b2e64c29adbc39ea1443ed8d6c165eb5558cf9e4f22c90db2">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 2 屏上时钟的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD3_FLTMODE_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="b0168094eb205c4b7eae91adac413c89ad8863e5513cebaeed4c538f8df97931" recordSha256="88387a64e7fba5e3503b88fbff30cb4e791d339fe4d503548d851000068351af">
+    <english>Displays flight mode</english>
+    <chinese>选择是否在 OSD 第 3 屏显示当前飞行模式。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD3_FLTMODE_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="e4ab037106bc4cb363304c474717bf85eb210fb43b38bf4c61455dc9dcf8ec34">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 3 屏上飞行模式文字的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD3_FLTMODE_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="affe61999aa1f3074cb1723f551d96b903565415a58fe60663b2ba7bb1e85f51">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 3 屏上飞行模式文字的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD3_MESSAGE_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="5ffbc4608fc1cb18b72447c0cf142e2d23d0dbd4db1cba09de838adf7e55a765" recordSha256="29721441b67e91913b995d3edcfccb33ebff07d2c94007e9661cb0164df66622">
+    <english>Displays Mavlink messages</english>
+    <chinese>选择是否在 OSD 第 3 屏显示飞控当前的文字提示，例如 MAVLink 状态文本。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD3_MESSAGE_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="77c72e083e38236aace1a64a5f8b8c4f90f49ba5936d5026a13307595b8740d9">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 3 屏上文字提示的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD3_MESSAGE_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="b0ab4d41813fff84ad5858252b3f7f271dfae2e3d3f45131ae76555ae399419b">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 3 屏上文字提示的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD3_CLK_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1eb85821ce72f9a8e886491712d12536562474bfb9246d81b799a43e45d6c398" recordSha256="0d6a4fc786ed2bce1596466723cbd18b18b80ae980b69f38bd1b0d8e558249f0">
+    <english>Displays a clock panel based on AP_RTC local time</english>
+    <chinese>选择是否在 OSD 第 3 屏显示飞控实时时钟（AP_RTC）的本地时间。飞控以 24 小时制显示小时和分钟。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD3_CLK_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="9e9d316245fc0c08667c65e6cf0946fce24cc5e572a1ae72cfa33d5ee391f252">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 3 屏上时钟的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD3_CLK_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="a634608ed2da392b68db32c5ef853140437a48f25c74e92dba6f06342ffb2420">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 3 屏上时钟的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD4_FLTMODE_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="b0168094eb205c4b7eae91adac413c89ad8863e5513cebaeed4c538f8df97931" recordSha256="dd9ad82c93ca8dfe90d4ad6fc4d9308d5ee84f0ed09c791b3036b57f3109e193">
+    <english>Displays flight mode</english>
+    <chinese>选择是否在 OSD 第 4 屏显示当前飞行模式。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD4_FLTMODE_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="202369c04466890ac93f312833e5c49c88f696fed5785dc350b318a473b8b53c">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 4 屏上飞行模式文字的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD4_FLTMODE_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="47ecd3a967c06c0d413994d9adbe6a26764562e2c42973a7bc2228ee5e693ec6">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 4 屏上飞行模式文字的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD4_MESSAGE_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="5ffbc4608fc1cb18b72447c0cf142e2d23d0dbd4db1cba09de838adf7e55a765" recordSha256="432b12c2b708484c1d2fd977ffdfd0904110065c04e15e13157d08ad2647c6da">
+    <english>Displays Mavlink messages</english>
+    <chinese>选择是否在 OSD 第 4 屏显示飞控当前的文字提示，例如 MAVLink 状态文本。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD4_MESSAGE_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="6b48defc702afd117d1c7e6c5898189d50750899c7e8c4ba7b1098b87ca76efc">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 4 屏上文字提示的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD4_MESSAGE_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="4d2cc033a2ca3b83d17fc665ff3c03bbf8996ae08c47d0188b15a1598f86e23c">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 4 屏上文字提示的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD4_CLK_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1eb85821ce72f9a8e886491712d12536562474bfb9246d81b799a43e45d6c398" recordSha256="44d1a77e89319b8daf209a44b49427c751c0396b8d12e0a854ef42bbe94280dc">
+    <english>Displays a clock panel based on AP_RTC local time</english>
+    <chinese>选择是否在 OSD 第 4 屏显示飞控实时时钟（AP_RTC）的本地时间。飞控以 24 小时制显示小时和分钟。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD4_CLK_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="06d030b1dc8af23d74b30beb88d9208b49fd4fea8643d72a1503be2a60b0ffcb">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 4 屏上时钟的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD4_CLK_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="c54c250baa4edb4a1fa14f5cc96d0ec96c48c8b9f1c96e70d0a93e84517afdd7">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 4 屏上时钟的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD1_FLTMODE_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="b0168094eb205c4b7eae91adac413c89ad8863e5513cebaeed4c538f8df97931" recordSha256="b43bde366335fcee74c601a4472ae6e5bcd1215824ae3581b14555f054b9b08b">
+    <english>Displays flight mode</english>
+    <chinese>选择是否在 OSD 第 1 屏显示当前飞行模式。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD1_FLTMODE_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="615d49e8650e5731d350dac1071c7890f4836a59a7ea9842ab8e51534596e7de">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 1 屏上飞行模式文字的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD1_FLTMODE_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="f94c94f6ce515165d286ac6a37d9c1e54d28c4a59c298b4997555da4eb773186">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 1 屏上飞行模式文字的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD1_MESSAGE_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="5ffbc4608fc1cb18b72447c0cf142e2d23d0dbd4db1cba09de838adf7e55a765" recordSha256="e8e71de1966b4b0627b5c621e05382eed7551e8f902922db9577efe1b5fb382d">
+    <english>Displays Mavlink messages</english>
+    <chinese>选择是否在 OSD 第 1 屏显示飞控当前的文字提示，例如 MAVLink 状态文本。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD1_MESSAGE_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="69da8c768e7df88525970d801ee19bed342d75e34c583b88a85bdcdd80bd15da">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 1 屏上文字提示的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD1_MESSAGE_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="ef14841497c520a70a9cf605c4436594fd66b39b3bf4056abc96933ae9f56566">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 1 屏上文字提示的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD1_CLK_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1eb85821ce72f9a8e886491712d12536562474bfb9246d81b799a43e45d6c398" recordSha256="a42345a72b3c43163568a78840720d294e507b83c3270f883c1d2e628926d1da">
+    <english>Displays a clock panel based on AP_RTC local time</english>
+    <chinese>选择是否在 OSD 第 1 屏显示飞控实时时钟（AP_RTC）的本地时间。飞控以 24 小时制显示小时和分钟。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD1_CLK_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="6d2905fe193911a41595b5220f833d4231ed3f9331bc58388209a6b3a48140a1">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 1 屏上时钟的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD1_CLK_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="f246068ff69580d0892ef1302c6bfe231e272cc6f03fe587d8250c7e0149c548">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 1 屏上时钟的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD2_FLTMODE_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="b0168094eb205c4b7eae91adac413c89ad8863e5513cebaeed4c538f8df97931" recordSha256="b47b15b7f197cebc6dcc26809a98d4da76d155fb894d0870d199517adf6cea14">
+    <english>Displays flight mode</english>
+    <chinese>选择是否在 OSD 第 2 屏显示当前飞行模式。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD2_FLTMODE_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="47e83c277ead26ca8ff4357a73729666ae60ad3eec0c7c26e3168ef519a76a40">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 2 屏上飞行模式文字的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD2_FLTMODE_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="456418c88643b6ab327b5bc81a30fc2ae1513a61fcafa54df6a5ab724ce62a6b">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 2 屏上飞行模式文字的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD2_MESSAGE_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="5ffbc4608fc1cb18b72447c0cf142e2d23d0dbd4db1cba09de838adf7e55a765" recordSha256="db629d8e79e303dab5d6ce2d0da65f131433fff14498eb34ba55e22eda0d5289">
+    <english>Displays Mavlink messages</english>
+    <chinese>选择是否在 OSD 第 2 屏显示飞控当前的文字提示，例如 MAVLink 状态文本。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD2_MESSAGE_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="e7d42ea37236e036111b04eb1727a8c57ab07ff7c6f00f7fb444f9ac5ca5f6a0">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 2 屏上文字提示的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD2_MESSAGE_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="2433e0ebb1089b74c7603459e24a75646af33e29ca8280be5dfffb3b99693ee1">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 2 屏上文字提示的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD2_CLK_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1eb85821ce72f9a8e886491712d12536562474bfb9246d81b799a43e45d6c398" recordSha256="39c8896feaeaae291aed9a0747fcf5923d65c7114df0f9d363fa8ced97d610b1">
+    <english>Displays a clock panel based on AP_RTC local time</english>
+    <chinese>选择是否在 OSD 第 2 屏显示飞控实时时钟（AP_RTC）的本地时间。飞控以 24 小时制显示小时和分钟。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD2_CLK_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="aa772f8f12830a2e32165b6b4bfa820602391b94da849ccbc17bc44b7fc5730e">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 2 屏上时钟的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD2_CLK_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="1ef3f8c81a9f2e1b2e64c29adbc39ea1443ed8d6c165eb5558cf9e4f22c90db2">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 2 屏上时钟的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD3_FLTMODE_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="b0168094eb205c4b7eae91adac413c89ad8863e5513cebaeed4c538f8df97931" recordSha256="88387a64e7fba5e3503b88fbff30cb4e791d339fe4d503548d851000068351af">
+    <english>Displays flight mode</english>
+    <chinese>选择是否在 OSD 第 3 屏显示当前飞行模式。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD3_FLTMODE_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="e4ab037106bc4cb363304c474717bf85eb210fb43b38bf4c61455dc9dcf8ec34">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 3 屏上飞行模式文字的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD3_FLTMODE_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="affe61999aa1f3074cb1723f551d96b903565415a58fe60663b2ba7bb1e85f51">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 3 屏上飞行模式文字的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD3_MESSAGE_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="5ffbc4608fc1cb18b72447c0cf142e2d23d0dbd4db1cba09de838adf7e55a765" recordSha256="29721441b67e91913b995d3edcfccb33ebff07d2c94007e9661cb0164df66622">
+    <english>Displays Mavlink messages</english>
+    <chinese>选择是否在 OSD 第 3 屏显示飞控当前的文字提示，例如 MAVLink 状态文本。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD3_MESSAGE_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="77c72e083e38236aace1a64a5f8b8c4f90f49ba5936d5026a13307595b8740d9">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 3 屏上文字提示的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD3_MESSAGE_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="b0ab4d41813fff84ad5858252b3f7f271dfae2e3d3f45131ae76555ae399419b">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 3 屏上文字提示的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD3_CLK_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1eb85821ce72f9a8e886491712d12536562474bfb9246d81b799a43e45d6c398" recordSha256="0d6a4fc786ed2bce1596466723cbd18b18b80ae980b69f38bd1b0d8e558249f0">
+    <english>Displays a clock panel based on AP_RTC local time</english>
+    <chinese>选择是否在 OSD 第 3 屏显示飞控实时时钟（AP_RTC）的本地时间。飞控以 24 小时制显示小时和分钟。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD3_CLK_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="9e9d316245fc0c08667c65e6cf0946fce24cc5e572a1ae72cfa33d5ee391f252">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 3 屏上时钟的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD3_CLK_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="a634608ed2da392b68db32c5ef853140437a48f25c74e92dba6f06342ffb2420">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 3 屏上时钟的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD4_FLTMODE_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="b0168094eb205c4b7eae91adac413c89ad8863e5513cebaeed4c538f8df97931" recordSha256="dd9ad82c93ca8dfe90d4ad6fc4d9308d5ee84f0ed09c791b3036b57f3109e193">
+    <english>Displays flight mode</english>
+    <chinese>选择是否在 OSD 第 4 屏显示当前飞行模式。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD4_FLTMODE_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="202369c04466890ac93f312833e5c49c88f696fed5785dc350b318a473b8b53c">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 4 屏上飞行模式文字的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD4_FLTMODE_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="47ecd3a967c06c0d413994d9adbe6a26764562e2c42973a7bc2228ee5e693ec6">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 4 屏上飞行模式文字的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD4_MESSAGE_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="5ffbc4608fc1cb18b72447c0cf142e2d23d0dbd4db1cba09de838adf7e55a765" recordSha256="432b12c2b708484c1d2fd977ffdfd0904110065c04e15e13157d08ad2647c6da">
+    <english>Displays Mavlink messages</english>
+    <chinese>选择是否在 OSD 第 4 屏显示飞控当前的文字提示，例如 MAVLink 状态文本。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD4_MESSAGE_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="6b48defc702afd117d1c7e6c5898189d50750899c7e8c4ba7b1098b87ca76efc">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 4 屏上文字提示的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD4_MESSAGE_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="4d2cc033a2ca3b83d17fc665ff3c03bbf8996ae08c47d0188b15a1598f86e23c">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 4 屏上文字提示的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD4_CLK_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1eb85821ce72f9a8e886491712d12536562474bfb9246d81b799a43e45d6c398" recordSha256="44d1a77e89319b8daf209a44b49427c751c0396b8d12e0a854ef42bbe94280dc">
+    <english>Displays a clock panel based on AP_RTC local time</english>
+    <chinese>选择是否在 OSD 第 4 屏显示飞控实时时钟（AP_RTC）的本地时间。飞控以 24 小时制显示小时和分钟。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD4_CLK_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="06d030b1dc8af23d74b30beb88d9208b49fd4fea8643d72a1503be2a60b0ffcb">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 4 屏上时钟的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD4_CLK_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="c54c250baa4edb4a1fa14f5cc96d0ec96c48c8b9f1c96e70d0a93e84517afdd7">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 4 屏上时钟的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD1_FLTMODE_EN" field="Description" versions="4.7.1" englishSha256="b0168094eb205c4b7eae91adac413c89ad8863e5513cebaeed4c538f8df97931" recordSha256="b43bde366335fcee74c601a4472ae6e5bcd1215824ae3581b14555f054b9b08b">
+    <english>Displays flight mode</english>
+    <chinese>选择是否在 OSD 第 1 屏显示当前飞行模式。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD1_FLTMODE_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="615d49e8650e5731d350dac1071c7890f4836a59a7ea9842ab8e51534596e7de">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 1 屏上飞行模式文字的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD1_FLTMODE_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="f94c94f6ce515165d286ac6a37d9c1e54d28c4a59c298b4997555da4eb773186">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 1 屏上飞行模式文字的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD1_MESSAGE_EN" field="Description" versions="4.7.1" englishSha256="5ffbc4608fc1cb18b72447c0cf142e2d23d0dbd4db1cba09de838adf7e55a765" recordSha256="e8e71de1966b4b0627b5c621e05382eed7551e8f902922db9577efe1b5fb382d">
+    <english>Displays Mavlink messages</english>
+    <chinese>选择是否在 OSD 第 1 屏显示飞控当前的文字提示，例如 MAVLink 状态文本。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD1_MESSAGE_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="69da8c768e7df88525970d801ee19bed342d75e34c583b88a85bdcdd80bd15da">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 1 屏上文字提示的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD1_MESSAGE_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="ef14841497c520a70a9cf605c4436594fd66b39b3bf4056abc96933ae9f56566">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 1 屏上文字提示的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD1_CLK_EN" field="Description" versions="4.7.1" englishSha256="1eb85821ce72f9a8e886491712d12536562474bfb9246d81b799a43e45d6c398" recordSha256="a42345a72b3c43163568a78840720d294e507b83c3270f883c1d2e628926d1da">
+    <english>Displays a clock panel based on AP_RTC local time</english>
+    <chinese>选择是否在 OSD 第 1 屏显示飞控实时时钟（AP_RTC）的本地时间。飞控以 24 小时制显示小时和分钟。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD1_CLK_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="6d2905fe193911a41595b5220f833d4231ed3f9331bc58388209a6b3a48140a1">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 1 屏上时钟的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD1_CLK_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="f246068ff69580d0892ef1302c6bfe231e272cc6f03fe587d8250c7e0149c548">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 1 屏上时钟的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD2_FLTMODE_EN" field="Description" versions="4.7.1" englishSha256="b0168094eb205c4b7eae91adac413c89ad8863e5513cebaeed4c538f8df97931" recordSha256="b47b15b7f197cebc6dcc26809a98d4da76d155fb894d0870d199517adf6cea14">
+    <english>Displays flight mode</english>
+    <chinese>选择是否在 OSD 第 2 屏显示当前飞行模式。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD2_FLTMODE_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="47e83c277ead26ca8ff4357a73729666ae60ad3eec0c7c26e3168ef519a76a40">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 2 屏上飞行模式文字的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD2_FLTMODE_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="456418c88643b6ab327b5bc81a30fc2ae1513a61fcafa54df6a5ab724ce62a6b">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 2 屏上飞行模式文字的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD2_MESSAGE_EN" field="Description" versions="4.7.1" englishSha256="5ffbc4608fc1cb18b72447c0cf142e2d23d0dbd4db1cba09de838adf7e55a765" recordSha256="db629d8e79e303dab5d6ce2d0da65f131433fff14498eb34ba55e22eda0d5289">
+    <english>Displays Mavlink messages</english>
+    <chinese>选择是否在 OSD 第 2 屏显示飞控当前的文字提示，例如 MAVLink 状态文本。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD2_MESSAGE_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="e7d42ea37236e036111b04eb1727a8c57ab07ff7c6f00f7fb444f9ac5ca5f6a0">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 2 屏上文字提示的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD2_MESSAGE_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="2433e0ebb1089b74c7603459e24a75646af33e29ca8280be5dfffb3b99693ee1">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 2 屏上文字提示的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD2_CLK_EN" field="Description" versions="4.7.1" englishSha256="1eb85821ce72f9a8e886491712d12536562474bfb9246d81b799a43e45d6c398" recordSha256="39c8896feaeaae291aed9a0747fcf5923d65c7114df0f9d363fa8ced97d610b1">
+    <english>Displays a clock panel based on AP_RTC local time</english>
+    <chinese>选择是否在 OSD 第 2 屏显示飞控实时时钟（AP_RTC）的本地时间。飞控以 24 小时制显示小时和分钟。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD2_CLK_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="aa772f8f12830a2e32165b6b4bfa820602391b94da849ccbc17bc44b7fc5730e">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 2 屏上时钟的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD2_CLK_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="1ef3f8c81a9f2e1b2e64c29adbc39ea1443ed8d6c165eb5558cf9e4f22c90db2">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 2 屏上时钟的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD3_FLTMODE_EN" field="Description" versions="4.7.1" englishSha256="b0168094eb205c4b7eae91adac413c89ad8863e5513cebaeed4c538f8df97931" recordSha256="88387a64e7fba5e3503b88fbff30cb4e791d339fe4d503548d851000068351af">
+    <english>Displays flight mode</english>
+    <chinese>选择是否在 OSD 第 3 屏显示当前飞行模式。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD3_FLTMODE_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="e4ab037106bc4cb363304c474717bf85eb210fb43b38bf4c61455dc9dcf8ec34">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 3 屏上飞行模式文字的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD3_FLTMODE_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="affe61999aa1f3074cb1723f551d96b903565415a58fe60663b2ba7bb1e85f51">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 3 屏上飞行模式文字的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD3_MESSAGE_EN" field="Description" versions="4.7.1" englishSha256="5ffbc4608fc1cb18b72447c0cf142e2d23d0dbd4db1cba09de838adf7e55a765" recordSha256="29721441b67e91913b995d3edcfccb33ebff07d2c94007e9661cb0164df66622">
+    <english>Displays Mavlink messages</english>
+    <chinese>选择是否在 OSD 第 3 屏显示飞控当前的文字提示，例如 MAVLink 状态文本。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD3_MESSAGE_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="77c72e083e38236aace1a64a5f8b8c4f90f49ba5936d5026a13307595b8740d9">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 3 屏上文字提示的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD3_MESSAGE_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="b0ab4d41813fff84ad5858252b3f7f271dfae2e3d3f45131ae76555ae399419b">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 3 屏上文字提示的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD3_CLK_EN" field="Description" versions="4.7.1" englishSha256="1eb85821ce72f9a8e886491712d12536562474bfb9246d81b799a43e45d6c398" recordSha256="0d6a4fc786ed2bce1596466723cbd18b18b80ae980b69f38bd1b0d8e558249f0">
+    <english>Displays a clock panel based on AP_RTC local time</english>
+    <chinese>选择是否在 OSD 第 3 屏显示飞控实时时钟（AP_RTC）的本地时间。飞控以 24 小时制显示小时和分钟。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD3_CLK_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="9e9d316245fc0c08667c65e6cf0946fce24cc5e572a1ae72cfa33d5ee391f252">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 3 屏上时钟的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD3_CLK_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="a634608ed2da392b68db32c5ef853140437a48f25c74e92dba6f06342ffb2420">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 3 屏上时钟的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD4_FLTMODE_EN" field="Description" versions="4.7.1" englishSha256="b0168094eb205c4b7eae91adac413c89ad8863e5513cebaeed4c538f8df97931" recordSha256="dd9ad82c93ca8dfe90d4ad6fc4d9308d5ee84f0ed09c791b3036b57f3109e193">
+    <english>Displays flight mode</english>
+    <chinese>选择是否在 OSD 第 4 屏显示当前飞行模式。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD4_FLTMODE_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="202369c04466890ac93f312833e5c49c88f696fed5785dc350b318a473b8b53c">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 4 屏上飞行模式文字的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD4_FLTMODE_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="47ecd3a967c06c0d413994d9adbe6a26764562e2c42973a7bc2228ee5e693ec6">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 4 屏上飞行模式文字的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD4_MESSAGE_EN" field="Description" versions="4.7.1" englishSha256="5ffbc4608fc1cb18b72447c0cf142e2d23d0dbd4db1cba09de838adf7e55a765" recordSha256="432b12c2b708484c1d2fd977ffdfd0904110065c04e15e13157d08ad2647c6da">
+    <english>Displays Mavlink messages</english>
+    <chinese>选择是否在 OSD 第 4 屏显示飞控当前的文字提示，例如 MAVLink 状态文本。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD4_MESSAGE_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="6b48defc702afd117d1c7e6c5898189d50750899c7e8c4ba7b1098b87ca76efc">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 4 屏上文字提示的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD4_MESSAGE_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="4d2cc033a2ca3b83d17fc665ff3c03bbf8996ae08c47d0188b15a1598f86e23c">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 4 屏上文字提示的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD4_CLK_EN" field="Description" versions="4.7.1" englishSha256="1eb85821ce72f9a8e886491712d12536562474bfb9246d81b799a43e45d6c398" recordSha256="44d1a77e89319b8daf209a44b49427c751c0396b8d12e0a854ef42bbe94280dc">
+    <english>Displays a clock panel based on AP_RTC local time</english>
+    <chinese>选择是否在 OSD 第 4 屏显示飞控实时时钟（AP_RTC）的本地时间。飞控以 24 小时制显示小时和分钟。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD4_CLK_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="06d030b1dc8af23d74b30beb88d9208b49fd4fea8643d72a1503be2a60b0ffcb">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 4 屏上时钟的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD4_CLK_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="c54c250baa4edb4a1fa14f5cc96d0ec96c48c8b9f1c96e70d0a93e84517afdd7">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 4 屏上时钟的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD1_FLTIME_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="ebd81c408209e132984c85adcdd9b139e40311a61803ecb3c887f20046d1c8d4" recordSha256="7f5452eea28000eb38aa9605f9782207a4b1c0f0c36e4cd8274fc3f600a0cb71">
+    <english>Displays total flight time</english>
+    <chinese>选择是否在 OSD 第 1 屏以分钟和秒显示飞控在本次开机期间累计的飞行时间。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD1_FLTIME_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="2b805e46a7e4063f1959243b109efa1704d5ff670698f3c890f6b0e1ec796625">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 1 屏上累计飞行时间的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD1_FLTIME_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="8dec180486bd8099072afc2f64063d33e263e1e5463de379a8d27d9ee4761de2">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 1 屏上累计飞行时间的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD1_TEMP_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="bfed00eb34feca34107073d104f5ab9306f8d63d4a4691aefa659290c0f06cbb" recordSha256="51fe5f66bc27b7e5bac2c58be20adfeebb796827e271c30b4945ccf17d9d19a2">
+    <english>Displays temperature reported by primary barometer</english>
+    <chinese>选择是否在 OSD 第 1 屏显示主气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD1_TEMP_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="3ce4a0472eb22c63d1d856fcf70546aabdcd88bfe3c372f27115f535cd324fd0">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 1 屏上主气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD1_TEMP_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="529692148310c1d1ffca86657a63a9ccab2dd1cd82d5c991debc69b31e146022">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 1 屏上主气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD1_BTEMP_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="0b2e71d32be704b7f7628b291d998947ea253add0d76689620fe9a5fae9002a8" recordSha256="622554c476a1b8b75fb8053393906b0231dab7e9d23c6c56ba3a3bbb68e461a5">
+    <english>Displays temperature reported by secondary barometer</english>
+    <chinese>选择是否在 OSD 第 1 屏显示第二个气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD1_BTEMP_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="c562dd86371dc2d21321a664983578e67e1327fb7366667f800241ce68721255">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 1 屏上第二个气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD1_BTEMP_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="09f492c2756ba9e606f0de05062bbca5bc5236a7f295cab64a9103407d0fde4d">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 1 屏上第二个气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD2_FLTIME_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="ebd81c408209e132984c85adcdd9b139e40311a61803ecb3c887f20046d1c8d4" recordSha256="68b6c8d09fb1c796e71e8417fbc3dd762b45033ec644a10b33eb4de2543aa45d">
+    <english>Displays total flight time</english>
+    <chinese>选择是否在 OSD 第 2 屏以分钟和秒显示飞控在本次开机期间累计的飞行时间。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD2_FLTIME_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="90509a05d56b185a403ec6164112ad9edec420448d3e4adcee6fbdf8514f126b">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 2 屏上累计飞行时间的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD2_FLTIME_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="2d0e17df90d9f05dcbc4950847c688c0f0dc5e566bdcbd473e955e01e896db95">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 2 屏上累计飞行时间的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD2_TEMP_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="bfed00eb34feca34107073d104f5ab9306f8d63d4a4691aefa659290c0f06cbb" recordSha256="a4ca6d82b76b15126874fba59691e41a8c6821d202edb2b44ff75fa693014b6d">
+    <english>Displays temperature reported by primary barometer</english>
+    <chinese>选择是否在 OSD 第 2 屏显示主气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD2_TEMP_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="824df85d49024ca2830519d030dbb23ea0a0f7558533962b0670d9b4c2a06129">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 2 屏上主气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD2_TEMP_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="c3da4635edab0e3e15d34679eba96a227a37040dcbddc4a21c0c918ae38aee56">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 2 屏上主气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD2_BTEMP_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="0b2e71d32be704b7f7628b291d998947ea253add0d76689620fe9a5fae9002a8" recordSha256="9ea6a9c4653185ad397f91fa338c8085eeca188b01556f3018c49b59df47db56">
+    <english>Displays temperature reported by secondary barometer</english>
+    <chinese>选择是否在 OSD 第 2 屏显示第二个气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD2_BTEMP_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="f9506d15ee57ae555b6b4cd077fc0f247d70f7036026a963b93e27ce653b0f8a">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 2 屏上第二个气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD2_BTEMP_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="b1bc059dec80e796d855b09fd039c8b3cc3104686a2dad14cb7c5f742ad54484">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 2 屏上第二个气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD3_FLTIME_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="ebd81c408209e132984c85adcdd9b139e40311a61803ecb3c887f20046d1c8d4" recordSha256="8b88d7a24a94555e00ab9ff5ca57e83befe5173cc8b4d40e711db666121e80ee">
+    <english>Displays total flight time</english>
+    <chinese>选择是否在 OSD 第 3 屏以分钟和秒显示飞控在本次开机期间累计的飞行时间。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD3_FLTIME_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="f602c6f7463e54e00087ad3eef9da95f28d5c7efee44b5a34e92e0b9bfe76b74">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 3 屏上累计飞行时间的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD3_FLTIME_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="1a8f1d29edbf1633fc6c3fd44fee8c4affa7a499ad9a6416766e95ce34c4715c">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 3 屏上累计飞行时间的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD3_TEMP_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="bfed00eb34feca34107073d104f5ab9306f8d63d4a4691aefa659290c0f06cbb" recordSha256="cdbb5ad119ed4dcc7c08ef190ae6c91090d7ec3a62440402e8be6aff332e8936">
+    <english>Displays temperature reported by primary barometer</english>
+    <chinese>选择是否在 OSD 第 3 屏显示主气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD3_TEMP_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="bbb216c5625bbb327f4f5af0298870f50dcb17ee2f636bf2b1083670a1da6d28">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 3 屏上主气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD3_TEMP_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="360f329eed99369a62a883a390863e1c68a660a1ac8e97114123986215264ceb">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 3 屏上主气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD3_BTEMP_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="0b2e71d32be704b7f7628b291d998947ea253add0d76689620fe9a5fae9002a8" recordSha256="5d69bf8779a157d3bec249342cde0ba64563cb6840a3f7d10ab0773d3e727070">
+    <english>Displays temperature reported by secondary barometer</english>
+    <chinese>选择是否在 OSD 第 3 屏显示第二个气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD3_BTEMP_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="ba7c2cf04d09d326a793dc8eb534d5db3667fdf9b7e77bcf8d1e3d7cee763da5">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 3 屏上第二个气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD3_BTEMP_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="6b3137e4ef089014dc50a28906fde232bdb28ee3a056b4e8632dd923b7d36aa9">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 3 屏上第二个气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD4_FLTIME_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="ebd81c408209e132984c85adcdd9b139e40311a61803ecb3c887f20046d1c8d4" recordSha256="ffd35b5f292c81eafc4ad434564766da9fc51a5b003e1e2898d9908a858c260e">
+    <english>Displays total flight time</english>
+    <chinese>选择是否在 OSD 第 4 屏以分钟和秒显示飞控在本次开机期间累计的飞行时间。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD4_FLTIME_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="f15a8034b3c6f96a2c45dc45a873f50c576fe48b8f88933a1e52fea3156f8176">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 4 屏上累计飞行时间的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD4_FLTIME_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="2a424d0892a6be947afec8b87fa15c9cdf456fac47806aabe1a80685d3e308fd">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 4 屏上累计飞行时间的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD4_TEMP_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="bfed00eb34feca34107073d104f5ab9306f8d63d4a4691aefa659290c0f06cbb" recordSha256="a0f1dea9f40cf07d7382fac885afc0b0b20abb60dc08c8a026a0ee0abcc33777">
+    <english>Displays temperature reported by primary barometer</english>
+    <chinese>选择是否在 OSD 第 4 屏显示主气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD4_TEMP_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="a337e49c48f1d602155dcae0f5a6e046a998b0a67a6cdd39c040f4bdf0299024">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 4 屏上主气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD4_TEMP_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="bd591ce11e6583278fea4ee9a23e7170f102a2b342600830db4860cd4e3147dd">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 4 屏上主气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD4_BTEMP_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="0b2e71d32be704b7f7628b291d998947ea253add0d76689620fe9a5fae9002a8" recordSha256="cb157db9643ecc597fb5ef87dc5c609ae2ef6f40047b8f7cf6cf1c29983c5b78">
+    <english>Displays temperature reported by secondary barometer</english>
+    <chinese>选择是否在 OSD 第 4 屏显示第二个气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD4_BTEMP_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="f72665adcafe0aad91db91901ccb639406afe01ba26e938ee93cdd139e19a57a">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 4 屏上第二个气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OSD4_BTEMP_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="39ca0d19036c1e425fd50866ce8987f92a83d94f425ba832094ed4e74e277e33">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 4 屏上第二个气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD1_FLTIME_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="ebd81c408209e132984c85adcdd9b139e40311a61803ecb3c887f20046d1c8d4" recordSha256="7f5452eea28000eb38aa9605f9782207a4b1c0f0c36e4cd8274fc3f600a0cb71">
+    <english>Displays total flight time</english>
+    <chinese>选择是否在 OSD 第 1 屏以分钟和秒显示飞控在本次开机期间累计的飞行时间。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD1_FLTIME_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="2b805e46a7e4063f1959243b109efa1704d5ff670698f3c890f6b0e1ec796625">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 1 屏上累计飞行时间的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD1_FLTIME_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="8dec180486bd8099072afc2f64063d33e263e1e5463de379a8d27d9ee4761de2">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 1 屏上累计飞行时间的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD1_TEMP_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="bfed00eb34feca34107073d104f5ab9306f8d63d4a4691aefa659290c0f06cbb" recordSha256="51fe5f66bc27b7e5bac2c58be20adfeebb796827e271c30b4945ccf17d9d19a2">
+    <english>Displays temperature reported by primary barometer</english>
+    <chinese>选择是否在 OSD 第 1 屏显示主气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD1_TEMP_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="3ce4a0472eb22c63d1d856fcf70546aabdcd88bfe3c372f27115f535cd324fd0">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 1 屏上主气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD1_TEMP_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="529692148310c1d1ffca86657a63a9ccab2dd1cd82d5c991debc69b31e146022">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 1 屏上主气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD1_BTEMP_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="0b2e71d32be704b7f7628b291d998947ea253add0d76689620fe9a5fae9002a8" recordSha256="622554c476a1b8b75fb8053393906b0231dab7e9d23c6c56ba3a3bbb68e461a5">
+    <english>Displays temperature reported by secondary barometer</english>
+    <chinese>选择是否在 OSD 第 1 屏显示第二个气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD1_BTEMP_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="c562dd86371dc2d21321a664983578e67e1327fb7366667f800241ce68721255">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 1 屏上第二个气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD1_BTEMP_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="09f492c2756ba9e606f0de05062bbca5bc5236a7f295cab64a9103407d0fde4d">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 1 屏上第二个气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD2_FLTIME_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="ebd81c408209e132984c85adcdd9b139e40311a61803ecb3c887f20046d1c8d4" recordSha256="68b6c8d09fb1c796e71e8417fbc3dd762b45033ec644a10b33eb4de2543aa45d">
+    <english>Displays total flight time</english>
+    <chinese>选择是否在 OSD 第 2 屏以分钟和秒显示飞控在本次开机期间累计的飞行时间。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD2_FLTIME_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="90509a05d56b185a403ec6164112ad9edec420448d3e4adcee6fbdf8514f126b">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 2 屏上累计飞行时间的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD2_FLTIME_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="2d0e17df90d9f05dcbc4950847c688c0f0dc5e566bdcbd473e955e01e896db95">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 2 屏上累计飞行时间的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD2_TEMP_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="bfed00eb34feca34107073d104f5ab9306f8d63d4a4691aefa659290c0f06cbb" recordSha256="a4ca6d82b76b15126874fba59691e41a8c6821d202edb2b44ff75fa693014b6d">
+    <english>Displays temperature reported by primary barometer</english>
+    <chinese>选择是否在 OSD 第 2 屏显示主气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD2_TEMP_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="824df85d49024ca2830519d030dbb23ea0a0f7558533962b0670d9b4c2a06129">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 2 屏上主气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD2_TEMP_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="c3da4635edab0e3e15d34679eba96a227a37040dcbddc4a21c0c918ae38aee56">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 2 屏上主气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD2_BTEMP_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="0b2e71d32be704b7f7628b291d998947ea253add0d76689620fe9a5fae9002a8" recordSha256="9ea6a9c4653185ad397f91fa338c8085eeca188b01556f3018c49b59df47db56">
+    <english>Displays temperature reported by secondary barometer</english>
+    <chinese>选择是否在 OSD 第 2 屏显示第二个气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD2_BTEMP_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="f9506d15ee57ae555b6b4cd077fc0f247d70f7036026a963b93e27ce653b0f8a">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 2 屏上第二个气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD2_BTEMP_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="b1bc059dec80e796d855b09fd039c8b3cc3104686a2dad14cb7c5f742ad54484">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 2 屏上第二个气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD3_FLTIME_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="ebd81c408209e132984c85adcdd9b139e40311a61803ecb3c887f20046d1c8d4" recordSha256="8b88d7a24a94555e00ab9ff5ca57e83befe5173cc8b4d40e711db666121e80ee">
+    <english>Displays total flight time</english>
+    <chinese>选择是否在 OSD 第 3 屏以分钟和秒显示飞控在本次开机期间累计的飞行时间。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD3_FLTIME_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="f602c6f7463e54e00087ad3eef9da95f28d5c7efee44b5a34e92e0b9bfe76b74">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 3 屏上累计飞行时间的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD3_FLTIME_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="1a8f1d29edbf1633fc6c3fd44fee8c4affa7a499ad9a6416766e95ce34c4715c">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 3 屏上累计飞行时间的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD3_TEMP_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="bfed00eb34feca34107073d104f5ab9306f8d63d4a4691aefa659290c0f06cbb" recordSha256="cdbb5ad119ed4dcc7c08ef190ae6c91090d7ec3a62440402e8be6aff332e8936">
+    <english>Displays temperature reported by primary barometer</english>
+    <chinese>选择是否在 OSD 第 3 屏显示主气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD3_TEMP_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="bbb216c5625bbb327f4f5af0298870f50dcb17ee2f636bf2b1083670a1da6d28">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 3 屏上主气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD3_TEMP_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="360f329eed99369a62a883a390863e1c68a660a1ac8e97114123986215264ceb">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 3 屏上主气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD3_BTEMP_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="0b2e71d32be704b7f7628b291d998947ea253add0d76689620fe9a5fae9002a8" recordSha256="5d69bf8779a157d3bec249342cde0ba64563cb6840a3f7d10ab0773d3e727070">
+    <english>Displays temperature reported by secondary barometer</english>
+    <chinese>选择是否在 OSD 第 3 屏显示第二个气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD3_BTEMP_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="ba7c2cf04d09d326a793dc8eb534d5db3667fdf9b7e77bcf8d1e3d7cee763da5">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 3 屏上第二个气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD3_BTEMP_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="6b3137e4ef089014dc50a28906fde232bdb28ee3a056b4e8632dd923b7d36aa9">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 3 屏上第二个气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD4_FLTIME_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="ebd81c408209e132984c85adcdd9b139e40311a61803ecb3c887f20046d1c8d4" recordSha256="ffd35b5f292c81eafc4ad434564766da9fc51a5b003e1e2898d9908a858c260e">
+    <english>Displays total flight time</english>
+    <chinese>选择是否在 OSD 第 4 屏以分钟和秒显示飞控在本次开机期间累计的飞行时间。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD4_FLTIME_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="f15a8034b3c6f96a2c45dc45a873f50c576fe48b8f88933a1e52fea3156f8176">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 4 屏上累计飞行时间的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD4_FLTIME_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="2a424d0892a6be947afec8b87fa15c9cdf456fac47806aabe1a80685d3e308fd">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 4 屏上累计飞行时间的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD4_TEMP_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="bfed00eb34feca34107073d104f5ab9306f8d63d4a4691aefa659290c0f06cbb" recordSha256="a0f1dea9f40cf07d7382fac885afc0b0b20abb60dc08c8a026a0ee0abcc33777">
+    <english>Displays temperature reported by primary barometer</english>
+    <chinese>选择是否在 OSD 第 4 屏显示主气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD4_TEMP_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="a337e49c48f1d602155dcae0f5a6e046a998b0a67a6cdd39c040f4bdf0299024">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 4 屏上主气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD4_TEMP_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="bd591ce11e6583278fea4ee9a23e7170f102a2b342600830db4860cd4e3147dd">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 4 屏上主气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD4_BTEMP_EN" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="0b2e71d32be704b7f7628b291d998947ea253add0d76689620fe9a5fae9002a8" recordSha256="cb157db9643ecc597fb5ef87dc5c609ae2ef6f40047b8f7cf6cf1c29983c5b78">
+    <english>Displays temperature reported by secondary barometer</english>
+    <chinese>选择是否在 OSD 第 4 屏显示第二个气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD4_BTEMP_X" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="f72665adcafe0aad91db91901ccb639406afe01ba26e938ee93cdd139e19a57a">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 4 屏上第二个气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OSD4_BTEMP_Y" field="Description" versions="4.5.7,4.6.3,4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="39ca0d19036c1e425fd50866ce8987f92a83d94f425ba832094ed4e74e277e33">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 4 屏上第二个气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD1_FLTIME_EN" field="Description" versions="4.7.1" englishSha256="ebd81c408209e132984c85adcdd9b139e40311a61803ecb3c887f20046d1c8d4" recordSha256="7f5452eea28000eb38aa9605f9782207a4b1c0f0c36e4cd8274fc3f600a0cb71">
+    <english>Displays total flight time</english>
+    <chinese>选择是否在 OSD 第 1 屏以分钟和秒显示飞控在本次开机期间累计的飞行时间。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD1_FLTIME_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="2b805e46a7e4063f1959243b109efa1704d5ff670698f3c890f6b0e1ec796625">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 1 屏上累计飞行时间的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD1_FLTIME_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="8dec180486bd8099072afc2f64063d33e263e1e5463de379a8d27d9ee4761de2">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 1 屏上累计飞行时间的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD1_TEMP_EN" field="Description" versions="4.7.1" englishSha256="bfed00eb34feca34107073d104f5ab9306f8d63d4a4691aefa659290c0f06cbb" recordSha256="51fe5f66bc27b7e5bac2c58be20adfeebb796827e271c30b4945ccf17d9d19a2">
+    <english>Displays temperature reported by primary barometer</english>
+    <chinese>选择是否在 OSD 第 1 屏显示主气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD1_TEMP_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="3ce4a0472eb22c63d1d856fcf70546aabdcd88bfe3c372f27115f535cd324fd0">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 1 屏上主气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD1_TEMP_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="529692148310c1d1ffca86657a63a9ccab2dd1cd82d5c991debc69b31e146022">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 1 屏上主气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD1_BTEMP_EN" field="Description" versions="4.7.1" englishSha256="0b2e71d32be704b7f7628b291d998947ea253add0d76689620fe9a5fae9002a8" recordSha256="622554c476a1b8b75fb8053393906b0231dab7e9d23c6c56ba3a3bbb68e461a5">
+    <english>Displays temperature reported by secondary barometer</english>
+    <chinese>选择是否在 OSD 第 1 屏显示第二个气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD1_BTEMP_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="c562dd86371dc2d21321a664983578e67e1327fb7366667f800241ce68721255">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 1 屏上第二个气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD1_BTEMP_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="09f492c2756ba9e606f0de05062bbca5bc5236a7f295cab64a9103407d0fde4d">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 1 屏上第二个气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD2_FLTIME_EN" field="Description" versions="4.7.1" englishSha256="ebd81c408209e132984c85adcdd9b139e40311a61803ecb3c887f20046d1c8d4" recordSha256="68b6c8d09fb1c796e71e8417fbc3dd762b45033ec644a10b33eb4de2543aa45d">
+    <english>Displays total flight time</english>
+    <chinese>选择是否在 OSD 第 2 屏以分钟和秒显示飞控在本次开机期间累计的飞行时间。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD2_FLTIME_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="90509a05d56b185a403ec6164112ad9edec420448d3e4adcee6fbdf8514f126b">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 2 屏上累计飞行时间的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD2_FLTIME_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="2d0e17df90d9f05dcbc4950847c688c0f0dc5e566bdcbd473e955e01e896db95">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 2 屏上累计飞行时间的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD2_TEMP_EN" field="Description" versions="4.7.1" englishSha256="bfed00eb34feca34107073d104f5ab9306f8d63d4a4691aefa659290c0f06cbb" recordSha256="a4ca6d82b76b15126874fba59691e41a8c6821d202edb2b44ff75fa693014b6d">
+    <english>Displays temperature reported by primary barometer</english>
+    <chinese>选择是否在 OSD 第 2 屏显示主气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD2_TEMP_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="824df85d49024ca2830519d030dbb23ea0a0f7558533962b0670d9b4c2a06129">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 2 屏上主气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD2_TEMP_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="c3da4635edab0e3e15d34679eba96a227a37040dcbddc4a21c0c918ae38aee56">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 2 屏上主气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD2_BTEMP_EN" field="Description" versions="4.7.1" englishSha256="0b2e71d32be704b7f7628b291d998947ea253add0d76689620fe9a5fae9002a8" recordSha256="9ea6a9c4653185ad397f91fa338c8085eeca188b01556f3018c49b59df47db56">
+    <english>Displays temperature reported by secondary barometer</english>
+    <chinese>选择是否在 OSD 第 2 屏显示第二个气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD2_BTEMP_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="f9506d15ee57ae555b6b4cd077fc0f247d70f7036026a963b93e27ce653b0f8a">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 2 屏上第二个气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD2_BTEMP_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="b1bc059dec80e796d855b09fd039c8b3cc3104686a2dad14cb7c5f742ad54484">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 2 屏上第二个气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD3_FLTIME_EN" field="Description" versions="4.7.1" englishSha256="ebd81c408209e132984c85adcdd9b139e40311a61803ecb3c887f20046d1c8d4" recordSha256="8b88d7a24a94555e00ab9ff5ca57e83befe5173cc8b4d40e711db666121e80ee">
+    <english>Displays total flight time</english>
+    <chinese>选择是否在 OSD 第 3 屏以分钟和秒显示飞控在本次开机期间累计的飞行时间。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD3_FLTIME_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="f602c6f7463e54e00087ad3eef9da95f28d5c7efee44b5a34e92e0b9bfe76b74">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 3 屏上累计飞行时间的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD3_FLTIME_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="1a8f1d29edbf1633fc6c3fd44fee8c4affa7a499ad9a6416766e95ce34c4715c">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 3 屏上累计飞行时间的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD3_TEMP_EN" field="Description" versions="4.7.1" englishSha256="bfed00eb34feca34107073d104f5ab9306f8d63d4a4691aefa659290c0f06cbb" recordSha256="cdbb5ad119ed4dcc7c08ef190ae6c91090d7ec3a62440402e8be6aff332e8936">
+    <english>Displays temperature reported by primary barometer</english>
+    <chinese>选择是否在 OSD 第 3 屏显示主气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD3_TEMP_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="bbb216c5625bbb327f4f5af0298870f50dcb17ee2f636bf2b1083670a1da6d28">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 3 屏上主气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD3_TEMP_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="360f329eed99369a62a883a390863e1c68a660a1ac8e97114123986215264ceb">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 3 屏上主气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD3_BTEMP_EN" field="Description" versions="4.7.1" englishSha256="0b2e71d32be704b7f7628b291d998947ea253add0d76689620fe9a5fae9002a8" recordSha256="5d69bf8779a157d3bec249342cde0ba64563cb6840a3f7d10ab0773d3e727070">
+    <english>Displays temperature reported by secondary barometer</english>
+    <chinese>选择是否在 OSD 第 3 屏显示第二个气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD3_BTEMP_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="ba7c2cf04d09d326a793dc8eb534d5db3667fdf9b7e77bcf8d1e3d7cee763da5">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 3 屏上第二个气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD3_BTEMP_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="6b3137e4ef089014dc50a28906fde232bdb28ee3a056b4e8632dd923b7d36aa9">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 3 屏上第二个气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD4_FLTIME_EN" field="Description" versions="4.7.1" englishSha256="ebd81c408209e132984c85adcdd9b139e40311a61803ecb3c887f20046d1c8d4" recordSha256="ffd35b5f292c81eafc4ad434564766da9fc51a5b003e1e2898d9908a858c260e">
+    <english>Displays total flight time</english>
+    <chinese>选择是否在 OSD 第 4 屏以分钟和秒显示飞控在本次开机期间累计的飞行时间。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD4_FLTIME_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="f15a8034b3c6f96a2c45dc45a873f50c576fe48b8f88933a1e52fea3156f8176">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 4 屏上累计飞行时间的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD4_FLTIME_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="2a424d0892a6be947afec8b87fa15c9cdf456fac47806aabe1a80685d3e308fd">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 4 屏上累计飞行时间的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD4_TEMP_EN" field="Description" versions="4.7.1" englishSha256="bfed00eb34feca34107073d104f5ab9306f8d63d4a4691aefa659290c0f06cbb" recordSha256="a0f1dea9f40cf07d7382fac885afc0b0b20abb60dc08c8a026a0ee0abcc33777">
+    <english>Displays temperature reported by primary barometer</english>
+    <chinese>选择是否在 OSD 第 4 屏显示主气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD4_TEMP_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="a337e49c48f1d602155dcae0f5a6e046a998b0a67a6cdd39c040f4bdf0299024">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 4 屏上主气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD4_TEMP_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="bd591ce11e6583278fea4ee9a23e7170f102a2b342600830db4860cd4e3147dd">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 4 屏上主气压计温度的垂直位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD4_BTEMP_EN" field="Description" versions="4.7.1" englishSha256="0b2e71d32be704b7f7628b291d998947ea253add0d76689620fe9a5fae9002a8" recordSha256="cb157db9643ecc597fb5ef87dc5c609ae2ef6f40047b8f7cf6cf1c29983c5b78">
+    <english>Displays temperature reported by secondary barometer</english>
+    <chinese>选择是否在 OSD 第 4 屏显示第二个气压计报告的温度。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD4_BTEMP_X" field="Description" versions="4.7.1" englishSha256="1789d605e953a455a69b45a0323bf90ebd2805e40bbd658cbf78e6af5cfc8f56" recordSha256="f72665adcafe0aad91db91901ccb639406afe01ba26e938ee93cdd139e19a57a">
+    <english>Horizontal position on screen</english>
+    <chinese>设置 OSD 第 4 屏上第二个气压计温度的水平位置。</chinese>
+  </translation>
+  <translation family="Sub" parameter="OSD4_BTEMP_Y" field="Description" versions="4.7.1" englishSha256="d87704e6115b4ec168c89764c7be989783d818c9c376f6e9e80b50f43a2e61c7" recordSha256="39ca0d19036c1e425fd50866ce8987f92a83d94f425ba832094ed4e74e277e33">
+    <english>Vertical position on screen</english>
+    <chinese>设置 OSD 第 4 屏上第二个气压计温度的垂直位置。</chinese>
+  </translation>
 </parameterTranslations>
