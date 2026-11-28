@@ -1,4 +1,5 @@
 {
+  "If connecting a Mavlink sensor, consider setting 'Do not forward Mavlink to/from' (MAVn_OPTIONS on 4.7+)": "连接 MAVLink 传感器时，可考虑选择“不转发 MAVLink 消息”（4.7 及更高版本见 MAVn_OPTIONS）。",
   "Apply scaler and offset to {0}": "设置缩放和偏移：{0}",
   "Compass needs calibration - Land now!\t": "罗盘需要校准，请立即降落",
   "Enter modifer then value, they are applied in the order you provide. Modifiers are x + - /\n": "先输入运算符，再输入数值；按输入顺序计算。运算符：x + - /\n",

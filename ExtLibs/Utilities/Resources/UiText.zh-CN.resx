@@ -15203,6 +15203,10 @@ Ctrl+O 从文件加载</value>
     <value>识别信号激活</value>
     <comment>"Ident Active"</comment>
   </data>
+  <data name="bba20d02a43f002fc828dc68c3bfdff59421eda9280b0a5c0541e7c9a236aae4" xml:space="preserve">
+    <value>连接 MAVLink 传感器时，可考虑选择“不转发 MAVLink 消息”（4.7 及更高版本见 MAVn_OPTIONS）。</value>
+    <comment>"If connecting a Mavlink sensor, consider setting 'Do not forward Mavlink to/from' (MAVn_OPTIONS on 4.7+)"</comment>
+  </data>
   <data name="7f72d814d24a92110572ac9de12e1dabc9a09a38be2b17db887dd26707b57125" xml:space="preserve">
     <value>如果基站和移动站均使用 u-blox 1.30 或更新固件，请勾选此项</value>
     <comment>"If you base and rover both have ublox firmware 1.30 or above, tick this box"</comment>

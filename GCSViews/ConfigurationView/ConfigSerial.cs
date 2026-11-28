@@ -430,7 +430,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                             setLabelOptions(portName + "_OPTIONS", optLabel);
                     });
                 }
-                noteLabel.Text = portName + " : " + rule.comment;
+                noteLabel.Text = portName + " : " + (rule.comment == null ? "" : UiText.Translate(rule.comment));
             }
             else
             {
