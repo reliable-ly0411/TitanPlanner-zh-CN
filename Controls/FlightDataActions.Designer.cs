@@ -569,7 +569,6 @@ namespace MissionPlanner.Controls
             this.grpAux.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.grpAux.Controls.Add(this.tableAux);
             this.grpAux.Location = new System.Drawing.Point(363, 240);
-            this.grpAux.MinimumSize = new System.Drawing.Size(350, 0);
             this.grpAux.Name = "grpAux";
             this.grpAux.Padding = new System.Windows.Forms.Padding(6);
             this.grpAux.Size = new System.Drawing.Size(350, 180);

@@ -88,7 +88,9 @@ namespace MissionPlanner.Controls
             grpSetpoints.Height = GroupBoxHeight;
             grpTools.Width = boxWidth;
             grpTools.Height = GroupBoxHeight;
-            grpAux.Width = boxWidth;
+            int auxiliaryWidth = Math.Max(0, availableWidth - grpAux.Margin.Horizontal);
+            grpAux.Width = Math.Min(boxWidth, auxiliaryWidth);
+            SizeAuxiliaryColumns(grpAux.Width < boxWidth);
             grpAux.Height = Math.Max(GroupBoxHeight, tableAux.Bottom + grpAux.Padding.Bottom);
             grpPayload.Width = boxWidth;
             grpPayload.Height = GroupBoxHeight;
@@ -102,6 +104,23 @@ namespace MissionPlanner.Controls
             int relaysHeight = FitToRows(grpRelays, flowRelays, width);
             if (sideBySide)
                 grpServos.Height = grpRelays.Height = Math.Max(servosHeight, relaysHeight);
+        }
+
+        private void SizeAuxiliaryColumns(bool compact)
+        {
+            // Keep the position buttons readable when only the picker can give up width.
+            tableAux.SuspendLayout();
+            var buttons = _auxRows[0].Buttons;
+            for (int i = 0; i < buttons.Length; i++)
+            {
+                var style = tableAux.ColumnStyles[i + 1];
+                var button = buttons[i];
+                style.SizeType = compact ? SizeType.Absolute : SizeType.Percent;
+                style.Width = compact
+                    ? TextRenderer.MeasureText(button.Text, button.Font).Width + button.Margin.Horizontal + 4
+                    : 17;
+            }
+            tableAux.ResumeLayout();
         }
 
         // Sizes the box to the width and to the height of its rows wrapped to it, and returns that height
