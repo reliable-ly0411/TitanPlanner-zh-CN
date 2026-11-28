@@ -3,6 +3,7 @@ import json
 import re
 from pathlib import Path
 import unittest
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -45,6 +46,30 @@ class TelemetryDisplayTest(unittest.TestCase):
         for label in ('Delay (ms)', 'Shutter lag (ms)', 'Max Window (ms)'):
             self.assertIn('(ms)', catalogs[label])
 
+    def test_gimbal_caption_axes_match_both_telemetry_sources(self):
+        definitions = ROOT / 'ExtLibs/Mavlink/message_definitions'
+        mount = ET.parse(definitions / 'ardupilotmega.xml').find("./messages/message[@name='MOUNT_STATUS']")
+        self.assertIsNotNone(mount)
+        state = (ROOT / 'ExtLibs/ArduPilot/CurrentState.cs').read_text(encoding='utf-8-sig')
+        code = (ROOT / 'Controls/TelemetryFieldPresentation.cs').read_text()
+        catalog = json.loads((ROOT / 'localization/zh-Hans/code-translations.json').read_text())
+
+        def case(name):
+            start = state.index('case (uint)MAVLink.MAVLINK_MSG_ID.' + name + ':')
+            return state[start:state.index('case (uint)MAVLink.MAVLINK_MSG_ID.', start + 1)]
+
+        for suffix, axis, zh_axis in (('a', 'pitch', '俯仰'), ('b', 'roll', '横滚'), ('c', 'yaw', '偏航')):
+            key = 'campoint' + suffix
+            legacy_field = mount.find("./field[@name='pointing_" + suffix + "']")
+            self.assertIsNotNone(legacy_field)
+            self.assertEqual(('cdeg', axis), (legacy_field.get('units'), legacy_field.text.strip('.').lower()))
+            self.assertIn(key + ' = status.pointing_' + suffix + ' / 100.0f;', case('MOUNT_STATUS'))
+            self.assertIn(key + ' = (float)(q.get_euler_' + axis + '() * (180.0 / Math.PI));',
+                          case('GIMBAL_DEVICE_ATTITUDE_STATUS'))
+            label = 'Gimbal ' + axis + ' angle (°)'
+            self.assertIn('case "' + key + '": return UiText.Translate("' + label + '");', code)
+            self.assertEqual('云台' + zh_axis + '角（°）', catalog[label])
+
     def test_binding_and_selection_stay_on_original_key(self):
         status = (ROOT / 'Controls/StatusControl.cs').read_text()
         chart = (ROOT / 'Controls/DisplayThisForm.cs').read_text()
@@ -70,6 +95,20 @@ class TelemetryDisplayTest(unittest.TestCase):
             self.assertIn('GetHeight(graphics)', source)
             self.assertIn('_contentPanel.AutoScrollMinSize', source)
         self.assertIn('new Size(x - _columnGap + _padding, bottom + _padding)', chart)
+
+    def test_remote_packet_drop_caption_uses_unscaled_mavlink_unit_and_raw_key(self):
+        message_schema = ET.parse(ROOT / 'ExtLibs/Mavlink/message_definitions/common.xml')
+        field = message_schema.find("./messages/message[@name='SYS_STATUS']/field[@name='drop_rate_comm']")
+        self.assertEqual(('uint16_t', 'c%'), (field.get('type'), field.get('units')))
+        state = (ROOT / 'ExtLibs/ArduPilot/CurrentState.cs').read_text(encoding='utf-8-sig')
+        self.assertIn('public ushort packetdropremote { get; set; }', state)
+        self.assertIn('packetdropremote = sysstatus.drop_rate_comm;', state)
+        catalog = json.loads((ROOT / 'localization/zh-Hans/code-translations.json').read_text())
+        self.assertEqual('远端上报的通信丢包率 (c%)', catalog['Remote-reported communication drop rate (c%)'])
+        quick_view = (ROOT / 'Controls/QuickViewOptions.cs').read_text(encoding='utf-8-sig')
+        self.assertIn('TelemetryFieldPresentation.FieldLabel(field.Name)', quick_view)
+        self.assertIn('new Tuple<string, string>(field.Name, display)', quick_view)
+        self.assertIn('CMB_Source.ValueMember = "Item1";', quick_view)
 
     def test_group_catalog_does_not_reuse_distance_terrain(self):
         catalog = json.loads((ROOT / 'localization/zh-Hans/code-translations.json').read_text())
