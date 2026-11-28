@@ -39,6 +39,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             CHK_startFullscreen.CheckedChanged += CHK_startFullscreen_CheckedChanged;
 
             InitializeComponent();
+            AddCustomSpeechTemplateHelp(CHK_speechcustom);
             CMB_distunits.Format += FormatUnit;
             CMB_speedunits.Format += FormatUnit;
             CMB_altunits.Format += FormatUnit;
@@ -474,6 +475,16 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             group.SizeChanged += (sender, args) => constrainDescriptions();
             constrainDescriptions();
             return group;
+        }
+
+        private static void AddCustomSpeechTemplateHelp(CheckBox control)
+        {
+            if (!string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.Ordinal))
+                return;
+            var tip = new ToolTip();
+            tip.SetToolTip(control, UiText.Translate(
+                "Template variables: {wpn} waypoint, {alt} altitude, {gsp} ground speed. Keep the braces and variable names unchanged."));
+            control.Disposed += (sender, args) => tip.Dispose();
         }
 
         private Control CreateSpeechAndAudioGroup()
@@ -1225,7 +1236,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (((CheckBox)sender).Checked)
             {
-                var speechstring = "Heading to Waypoint {wpn}";
+                var speechstring = UiText.Translate("Heading to Waypoint {wpn}");
                 if (Settings.Instance["speechwaypoint"] != null)
                     speechstring = Settings.Instance["speechwaypoint"].ToString();
                 if (DialogResult.Cancel ==
@@ -1243,7 +1254,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (((CheckBox)sender).Checked)
             {
-                var speechstring = "Mode changed to {mode}";
+                var speechstring = UiText.Translate("Mode changed to {mode}");
                 if (Settings.Instance["speechmode"] != null)
                     speechstring = Settings.Instance["speechmode"].ToString();
                 if (DialogResult.Cancel ==
@@ -1251,6 +1262,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     return;
                 Settings.Instance["speechmode"] = speechstring;
             }
+        }
+
+        private static string PeriodicSpeechEditorDefault(string saved)
+        {
+            return saved ?? UiText.Translate("Heading to Waypoint {wpn}, altitude is {alt}, Ground speed is {gsp} ");
         }
 
         private void CHK_speechcustom_CheckedChanged(object sender, EventArgs e)
@@ -1261,9 +1277,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (((CheckBox)sender).Checked)
             {
-                var speechstring = "Heading to Waypoint {wpn}, altitude is {alt}, Ground speed is {gsp} ";
-                if (Settings.Instance["speechcustom"] != null)
-                    speechstring = Settings.Instance["speechcustom"].ToString();
+                var speechstring = PeriodicSpeechEditorDefault(Settings.Instance["speechcustom"]);
                 if (DialogResult.Cancel ==
                     InputBox.Show(UiText.Translate("Notification"), UiText.Translate("What do you want it to say?"), ref speechstring))
                     return;
