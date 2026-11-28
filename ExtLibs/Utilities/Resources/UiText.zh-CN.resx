@@ -80,10 +80,10 @@
 请输入相应编号进行选择。</value>
     <comment>"\r\nPlease choose one by typing the associated number."</comment>
   </data>
-  <data name="eb9ebd4d91abc48a719beb47917bc57df78ce2e3b651d36cd8873e218398042b" xml:space="preserve">
+  <data name="75144ee0866393a8769c99d15d7f03437c16e7d5eceeaee8096974cbd4afcf4d" xml:space="preserve">
     <value>
-警告：包含 USB 端口在内，MAVLink 端口最多 5 个！</value>
-    <comment>"\r\nWarning: Maximum number of Mavlink ports are 5 including the USB port!"</comment>
+警告：含 USB 在内，MAVLink 端口最多 5 个。固件 4.6 及以上且闪存大于 1 MB 的板卡最多 8 个。</value>
+    <comment>"\r\nWarning: at most 5 Mavlink ports including USB (8 on 4.6+ boards with more than 1MB flash)!"</comment>
   </data>
   <data name="f3495d3cfd89bb260e13270dc82531a2a747f6c7f9dfe3afcbe80397ccdc4c83" xml:space="preserve">
     <value>    {0}（{1}，缩放级别 {2}–{3}）</value>

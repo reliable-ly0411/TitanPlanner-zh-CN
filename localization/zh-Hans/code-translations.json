@@ -1351,7 +1351,7 @@
   "\n\nReport this Error???": "\n\n是否报告此错误？",
   "\nto ": "\n到 ",
   "\r\nPlease choose one by typing the associated number.": "\r\n请输入相应编号进行选择。",
-  "\r\nWarning: Maximum number of Mavlink ports are 5 including the USB port!": "\r\n警告：包含 USB 端口在内，MAVLink 端口最多 5 个！",
+  "\r\nWarning: at most 5 Mavlink ports including USB (8 on 4.6+ boards with more than 1MB flash)!": "\r\n警告：含 USB 在内，MAVLink 端口最多 5 个。固件 4.6 及以上且闪存大于 1 MB 的板卡最多 8 个。",
   "address": "地址",
   "alt seperation": "高度间隔",
   "alt step": "高度步长",
