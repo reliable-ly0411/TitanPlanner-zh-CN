@@ -846,6 +846,10 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
 
             CMB_osdcolor.DataSource = Enum.GetNames(typeof(KnownColor));
+            if (CultureInfo.CurrentUICulture.Name == "zh-CN")
+            {
+                SizeHudColorDropDown(CMB_osdcolor);
+            }
 
             // set distance/speed unit states
             CMB_distunits.DataSource = Enum.GetNames(typeof(distances));
@@ -1561,6 +1565,34 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
         }
 
+        internal static void SizeHudColorDropDown(ComboBox combo)
+        {
+            var width = Enum.GetNames(typeof(KnownColor))
+                .Select(key => TextRenderer.MeasureText(FormatHudColorCaption(key), combo.Font).Width)
+                .Max();
+            combo.DropDownWidth = Math.Max(combo.Width, width + 35 + SystemInformation.VerticalScrollBarWidth);
+        }
+
+        internal static string FormatHudColorCaption(string key)
+        {
+            if (CultureInfo.CurrentUICulture.Name != "zh-CN")
+                return key;
+
+            var resource = "HUD color: " + key;
+            var caption = UiText.Translate(resource);
+            return caption == resource ? key : caption;
+        }
+
+        internal static string CompactHudColorCaption(string key)
+        {
+            if (CultureInfo.CurrentUICulture.Name != "zh-CN")
+                return null;
+
+            var resource = "HUD color compact: " + key;
+            var caption = UiText.Translate(resource);
+            return caption == resource ? null : caption;
+        }
+
         private void CMB_osdcolor_DrawItem(object sender, DrawItemEventArgs e)
         {
             if (e.Index < 0)
@@ -1586,8 +1618,26 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 brush = new SolidBrush(CMB_osdcolor.ForeColor);
             else
                 brush = SystemBrushes.HighlightText;
-            g.DrawString(CMB_osdcolor.Items[e.Index].ToString(),
-                CMB_osdcolor.Font, brush, rect.X + 35, rect.Top + rect.Height - CMB_osdcolor.Font.Height);
+            var key = (string)CMB_osdcolor.Items[e.Index];
+            var caption = FormatHudColorCaption(key);
+            var font = CMB_osdcolor.Font;
+            int x = rect.X + 35, y = rect.Bottom - font.Height;
+            var compact = (e.State & DrawItemState.ComboBoxEdit) != 0 ? CompactHudColorCaption(key) : null;
+            if (compact != null && g.MeasureString(caption, font).Width > rect.Right - x)
+            {
+                if (rect.Right > x)
+                {
+                    using (var format = new StringFormat(StringFormat.GenericTypographic)
+                    {
+                        FormatFlags = StringFormatFlags.NoWrap,
+                        Trimming = StringTrimming.EllipsisCharacter
+                    })
+                        g.DrawString(compact, font, brush, new RectangleF(x, y, rect.Right - x, font.Height + 1), format);
+                }
+                return;
+            }
+
+            g.DrawString(caption, font, brush, x, y);
         }
 
         private void CMB_videosources_Click(object sender, EventArgs e)
