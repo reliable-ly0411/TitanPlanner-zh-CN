@@ -94,7 +94,18 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private void BuildLayout()
         {
             SuspendLayout();
+            try
+            {
+                BuildLayoutContents();
+            }
+            finally
+            {
+                ResumeLayout(true);
+            }
+        }
 
+        private void BuildLayoutContents()
+        {
             layoutRoot = new GroupColumnsPanel
             {
                 Name = "layoutRoot",
@@ -124,8 +135,22 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             PrepareLayoutControls(layoutRoot);
             Controls.Clear();
             Controls.Add(layoutRoot);
+        }
 
-            ResumeLayout(true);
+        private void ReloadSettingsLayout()
+        {
+            bool wasStartingUp = startup;
+            startup = true;
+            try
+            {
+                // The page host owns visibility. Rebuilding controls must not leave the active tab hidden.
+                BuildLayout();
+                ThemeManager.ApplyThemeTo(this);
+            }
+            finally
+            {
+                startup = wasStartingUp;
+            }
         }
 
         /// <summary>
@@ -271,6 +296,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             var group = CreateGroupBox($"{label5.Text} / {label4.Text}");
             var table = CreateTableLayout(3);
+            // Measure the option rows at their own preferred height, not at the previous filled height.
+            table.Dock = DockStyle.Top;
 
             table.Controls.Add(label5, 0, 0);
             table.Controls.Add(CMB_Layout, 1, 0);
@@ -468,9 +495,22 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     return;
                 int keysWidth = keysLabels.Count == 0 ? 0 : keysLabels.Max(label => label.PreferredWidth + label.Margin.Horizontal);
                 int width = Math.Max(1, group.ClientSize.Width - group.Padding.Horizontal - table.Margin.Horizontal - keysWidth - 6);
-                foreach (var description in descriptions)
-                    if (description.MaximumSize.Width != width)
-                        description.MaximumSize = new Size(width, 0);
+                int firstChanged = descriptions.FindIndex(description => description.MaximumSize.Width != width);
+                if (firstChanged < 0)
+                    return;
+
+                // Avoid laying out the whole shortcut table for each changed description.
+                table.SuspendLayout();
+                try
+                {
+                    for (int i = firstChanged; i < descriptions.Count; i++)
+                        if (descriptions[i].MaximumSize.Width != width)
+                            descriptions[i].MaximumSize = new Size(width, 0);
+                }
+                finally
+                {
+                    table.ResumeLayout(true);
+                }
             };
             group.SizeChanged += (sender, args) => constrainDescriptions();
             constrainDescriptions();
@@ -2133,16 +2173,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         ThemeManager.ApplyThemeTo(MainV2.instance);
                     }
 
-                    // Reload ConfigPlanner to reflect new settings
-                    startup = true;
-                    Visible = false;
-                    SuspendLayout();
-                    BuildLayout();
-                    ResumeLayout(true);
-                    // Apply theme to the newly created controls
-                    ThemeManager.ApplyThemeTo(this);
-                    Visible = true;
-                    startup = false;
+                    // Reload ConfigPlanner to reflect new settings.
+                    ReloadSettingsLayout();
                 }
             }
         }

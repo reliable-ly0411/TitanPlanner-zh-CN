@@ -29,6 +29,7 @@ namespace MissionPlanner.Controls.BackstageView
 
         private readonly BackstageViewCollection _items = new BackstageViewCollection();
         private BackstageViewPage _activePage;
+        private Label selectionPrompt;
 
         private const int ButtonHeight = 30;
 
@@ -484,7 +485,35 @@ namespace MissionPlanner.Controls.BackstageView
         {
             var backstageViewButton = ((BackstageViewButton)sender);
             var associatedPage = backstageViewButton.Tag as BackstageViewPage;
+            if (associatedPage != null && associatedPage == _activePage && associatedPage.IgnoreClickWhenActive &&
+                associatedPage != popoutPage && associatedPage.isPageCreated && !associatedPage.Page.IsDisposed &&
+                associatedPage.Page.Visible && associatedPage.Page.Parent == pnlPages && !PageHasChildren(associatedPage))
+                return;
+
             this.ActivatePage(associatedPage);
+        }
+
+        /// <summary>Show an inert hint when the host has pages but intentionally did not select one.</summary>
+        public void ShowSelectionPrompt(string text)
+        {
+            if (_activePage != null || selectionPrompt != null || string.IsNullOrWhiteSpace(text))
+                return;
+
+            DrawMenu(null, true);
+            if (pnlMenu.Controls.Count == 0)
+                return;
+
+            selectionPrompt = new Label
+            {
+                Dock = DockStyle.Fill,
+                Padding = new Padding(8),
+                Text = text,
+                TextAlign = System.Drawing.ContentAlignment.MiddleCenter,
+                UseMnemonic = false,
+                TabStop = false
+            };
+            pnlPages.Controls.Add(selectionPrompt);
+            selectionPrompt.BringToFront();
         }
 
         public void ActivatePage(BackstageViewPage associatedPage)
@@ -575,6 +604,8 @@ namespace MissionPlanner.Controls.BackstageView
                 (end - start).TotalMilliseconds);
 
             _activePage = associatedPage;
+            selectionPrompt?.Dispose();
+            selectionPrompt = null;
         }
 
         protected override void OnPaint(PaintEventArgs e)

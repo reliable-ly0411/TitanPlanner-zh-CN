@@ -147,6 +147,14 @@ namespace MissionPlanner.GCSViews
             }
         }
 
+        private BackstageViewPage AddPlannerSettingsPage()
+        {
+            var page = AddBackstageViewPage(typeof(ConfigPlanner), PlannerSettingsTitle);
+            if (page != null)
+                page.IgnoreClickWhenActive = true;
+            return page;
+        }
+
         private void SoftwareConfig_Load(object sender, EventArgs e)
         {
             try
@@ -251,14 +259,14 @@ namespace MissionPlanner.GCSViews
 
                     if (MainV2.DisplayConfiguration.displayPlannerSettings)
                     {
-                        AddBackstageViewPage(typeof(ConfigPlanner), PlannerSettingsTitle);
+                        AddPlannerSettingsPage();
                     }
                 }
                 else
                 {
                     if (MainV2.DisplayConfiguration.displayPlannerSettings)
                     {
-                        start = AddBackstageViewPage(typeof(ConfigPlanner), PlannerSettingsTitle);
+                        start = AddPlannerSettingsPage();
                     }
                 }
 
@@ -305,12 +313,17 @@ namespace MissionPlanner.GCSViews
                 }
 
 
-                if (backstageView.SelectedPage == null && start != null)
+                if (backstageView.SelectedPage == null && start == null)
+                    backstageView.ShowSelectionPrompt(UiText.Translate("Select a page from the list on the left."));
+                else if (backstageView.SelectedPage == null)
                     this.BeginInvoke((Action) delegate
                     {
                         try
                         {
-                            backstageView.ActivatePage(start);
+                            // An explicit choice can arrive before the deferred default is dispatched.
+                            if (!IsDisposed && !Disposing && !backstageView.IsDisposed &&
+                                backstageView.SelectedPage == null)
+                                backstageView.ActivatePage(start);
                         }
                         catch (Exception ex)
                         {
