@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -48,16 +49,59 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 #if !LIB
             if (!UseEnhancedParameterDescriptions) return;
             Params.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.DisplayedCellsExceptHeaders;
-            Desc.HeaderText += "（双击展开）";
+            Desc.HeaderText += "（双击或 F1 展开）";
             Params.CellDoubleClick += (sender, e) =>
             {
-                if (!UseEnhancedParameterDescriptions || e.RowIndex < 0 || (e.ColumnIndex != Desc.Index && e.ColumnIndex != Options.Index)) return;
-                using (var details = CreateParameterDescriptionDetails(Params.Rows[e.RowIndex])) details.ShowDialog(FindForm());
+                if (CanShowParameterDescriptionDetails(e.RowIndex, e.ColumnIndex))
+                    ShowParameterDescriptionDetails(e.RowIndex);
+            };
+            Params.KeyDown += (sender, e) =>
+            {
+                var cell = Params.CurrentCell;
+                if (e.KeyData != Keys.F1 || cell == null || Params.IsCurrentCellInEditMode ||
+                    !CanShowParameterDescriptionDetails(cell.RowIndex, cell.ColumnIndex))
+                    return;
+
+                e.SuppressKeyPress = true;
+                ShowParameterDescriptionDetails(cell.RowIndex);
             };
 #endif
         }
 
 #if !LIB
+        private bool CanShowParameterDescriptionDetails(int rowIndex, int columnIndex)
+        {
+            return UseEnhancedParameterDescriptions && rowIndex >= 0 && rowIndex < Params.Rows.Count &&
+                rowIndex != Params.NewRowIndex && (columnIndex == Desc.Index || columnIndex == Options.Index);
+        }
+
+        private void ShowParameterDescriptionDetails(int rowIndex)
+        {
+            var owner = FindForm();
+            using (var details = CreateParameterDescriptionDetails(Params.Rows[rowIndex]))
+            {
+                ConstrainParameterDescriptionDetails(details, Screen.FromControl(owner ?? (Control)this).WorkingArea);
+                details.ShowDialog(owner);
+            }
+        }
+
+        private static void ConstrainParameterDescriptionDetails(Form details, Rectangle workingArea)
+        {
+            var size = details.Size;
+            if (workingArea.Width <= 0 || workingArea.Height <= 0 ||
+                (size.Width <= workingArea.Width && size.Height <= workingArea.Height))
+                return;
+
+            // Screen.WorkingArea and top-level Form.Bounds both use screen coordinates.
+            // Only constrained windows need explicit placement; keep CenterParent otherwise.
+            int width = Math.Min(size.Width, workingArea.Width);
+            int height = Math.Min(size.Height, workingArea.Height);
+            details.StartPosition = FormStartPosition.Manual;
+            details.Bounds = new Rectangle(
+                workingArea.Left + (workingArea.Width - width) / 2,
+                workingArea.Top + (workingArea.Height - height) / 2, width, height);
+        }
+
         private Form CreateParameterDescriptionDetails(DataGridViewRow row)
         {
             // A long bilingual paragraph may exceed the viewport even with its full preferred row height.
@@ -65,10 +109,25 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             var text = new RichTextBox
             {
                 Dock = DockStyle.Fill, ReadOnly = true, WordWrap = true, Font = Params.Font,
-                Text = row.Cells[Command.Index].ToolTipText + "\n\n" + row.Cells[Units.Index].Value + "\n" + row.Cells[Options.Index].Value
+                Text = FormatParameterDetailsText(row.Cells[Command.Index].ToolTipText,
+                    Units.HeaderText, row.Cells[Units.Index].Value?.ToString(),
+                    Options.HeaderText, row.Cells[Options.Index].Value?.ToString())
             };
             details.Controls.Add(text);
             return details;
+        }
+
+        private static string FormatParameterDetailsText(string description,
+            string unitsHeader, string units, string optionsHeader, string options)
+        {
+            var sections = new List<string>();
+            if (!string.IsNullOrWhiteSpace(description))
+                sections.Add(description);
+            if (!string.IsNullOrWhiteSpace(units))
+                sections.Add(unitsHeader + "\n" + units);
+            if (!string.IsNullOrWhiteSpace(options))
+                sections.Add(optionsHeader + "\n" + options);
+            return string.Join("\n\n", sections);
         }
 #endif
 
