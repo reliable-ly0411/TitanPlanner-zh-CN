@@ -89,7 +89,7 @@ namespace MissionPlanner.Controls
             grpTools.Width = boxWidth;
             grpTools.Height = GroupBoxHeight;
             grpAux.Width = boxWidth;
-            grpAux.Height = GroupBoxHeight;
+            grpAux.Height = Math.Max(GroupBoxHeight, tableAux.Bottom + grpAux.Padding.Bottom);
             grpPayload.Width = boxWidth;
             grpPayload.Height = GroupBoxHeight;
 
@@ -260,40 +260,42 @@ namespace MissionPlanner.Controls
             return translation == null ? raw : raw + " · " + translation;
         }
 
-        private string DisplayAuxiliaryOption(ComboBox combo, int index)
+        private string DisplayAuxiliaryOption(ComboBox combo, int index, bool enhancedChinese = true)
         {
             if (index < 0 || index >= combo.Items.Count) return "";
             var item = combo.Items[index];
             var raw = combo.GetItemText(item);
-            return item is KeyValuePair<int, string> option
+            return enhancedChinese && item is KeyValuePair<int, string> option
                 ? FormatAuxiliaryOption(_auxFunctionsFirmware, option.Key, raw, true)
                 : raw;
         }
 
         private void ConfigureAuxiliaryDisplay(ComboBox combo)
         {
-            if (!string.Equals(System.Globalization.CultureInfo.CurrentUICulture.Name,
-                "zh-CN", StringComparison.Ordinal))
-                return;
-
+            bool enhancedChinese = string.Equals(System.Globalization.CultureInfo.CurrentUICulture.Name,
+                "zh-CN", StringComparison.Ordinal);
             const TextFormatFlags flags = TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine;
+            if (enhancedChinese)
+            {
+                combo.DrawMode = DrawMode.OwnerDrawFixed;
+                combo.ItemHeight = Math.Max(combo.ItemHeight, combo.Font.Height + 6);
+                combo.DrawItem += (sender, args) =>
+                {
+                    args.DrawBackground();
+                    if (args.Index >= 0 && args.Index < combo.Items.Count)
+                        TextRenderer.DrawText(args.Graphics, DisplayAuxiliaryOption(combo, args.Index), combo.Font,
+                            args.Bounds, args.ForeColor, flags | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+                    args.DrawFocusRectangle();
+                };
+            }
+
             var tip = new ToolTip();
             combo.Disposed += (sender, args) => tip.Dispose();
-            combo.DrawMode = DrawMode.OwnerDrawFixed;
-            combo.ItemHeight = Math.Max(combo.ItemHeight, combo.Font.Height + 6);
-            combo.DrawItem += (sender, args) =>
-            {
-                args.DrawBackground();
-                if (args.Index >= 0 && args.Index < combo.Items.Count)
-                    TextRenderer.DrawText(args.Graphics, DisplayAuxiliaryOption(combo, args.Index), combo.Font,
-                        args.Bounds, args.ForeColor, flags | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
-                args.DrawFocusRectangle();
-            };
             Action refreshSelectedTip = () =>
             {
                 if (combo.Disposing || combo.IsDisposed) return;
-                var label = DisplayAuxiliaryOption(combo, combo.SelectedIndex);
-                // Owner drawing does not expose its caption as the native ComboBox value.
+                var label = DisplayAuxiliaryOption(combo, combo.SelectedIndex, enhancedChinese);
+                // Keep the full visible caption available when the closed field is narrow.
                 if (combo.AccessibleDescription != label)
                     combo.AccessibleDescription = label;
                 if (tip.GetToolTip(combo) == label) return;
@@ -312,7 +314,8 @@ namespace MissionPlanner.Controls
                 using (var graphics = combo.CreateGraphics())
                     for (int i = 0; i < combo.Items.Count; i++)
                         width = Math.Max(width, TextRenderer.MeasureText(graphics,
-                            DisplayAuxiliaryOption(combo, i), combo.Font, new Size(int.MaxValue, int.MaxValue), flags).Width + padding);
+                            DisplayAuxiliaryOption(combo, i, enhancedChinese), combo.Font,
+                            new Size(int.MaxValue, int.MaxValue), flags).Width + padding);
                 combo.DropDownWidth = Math.Max(1, Math.Min(width, area.Width));
             };
         }
@@ -344,7 +347,6 @@ namespace MissionPlanner.Controls
                     AccessibleName = AuxiliaryFunctionAccessibleName(grpAux.Text, row),
                     Anchor = cmbAction.Anchor,
                     DropDownStyle = ComboBoxStyle.DropDownList,
-                    DropDownWidth = 250,
                     Font = cmbAction.Font,
                     FormattingEnabled = true,
                     ItemHeight = cmbAction.ItemHeight,
