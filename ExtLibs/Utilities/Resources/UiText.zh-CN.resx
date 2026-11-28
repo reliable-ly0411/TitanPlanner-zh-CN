@@ -16386,10 +16386,6 @@ Ctrl+O 从文件加载</value>
     <value>学习巡航速度</value>
     <comment>"LearnCruise Speed"</comment>
   </data>
-  <data name="9fe2e7ca2afc52d99fda8cdd7607094fd5cf7a48818eb2c463a1ae01144628c6" xml:space="preserve">
-    <value>保留为 0 时使用接收机输入范围</value>
-    <comment>"Leave as 0 to use RX input range"</comment>
-  </data>
   <data name="adc95605a1b30c73959fbaf21e60f9723efe855c482fa336a957924d4ea0a08b" xml:space="preserve">
     <value>航线长度</value>
     <comment>"Length"</comment>
@@ -30632,6 +30628,10 @@ gps_point：跟踪单个地面点</value>
   <data name="876a321b0953d0904a1bbca5a1c3594c0f92a2623c2ed792e4750e9cf803c496" xml:space="preserve">
     <value>设为此值</value>
     <comment>"Set to This"</comment>
+  </data>
+  <data name="e6ab1b3dd14bfbf85659b4ed6e72ee79348e6f0196c4728f9fd048dbffafb223" xml:space="preserve">
+    <value>请设置为电调的 PWM 范围，不能为 0</value>
+    <comment>"Set to your ESC's PWM range (not 0)"</comment>
   </data>
   <data name="53c93116b3ad83e4f566392428bda17b756b060add3aed3d173edfadfdccb40a" xml:space="preserve">
     <value>设置航点总数 </value>
