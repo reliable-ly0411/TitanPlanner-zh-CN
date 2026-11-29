@@ -30,6 +30,9 @@ namespace MissionPlanner
         private const string PlaneGps2UbloxDetection = "GPS 2: detected u-blox";
         private const string PlaneLogFull = "Chip full, logging stopped";
         private const string Px4MagTypeInvalid = "EKF2_MAG_TYPE invalid, resetting to default";
+        private const string Px4GnssFusionStarted = "GNSS data fusion started\t";
+        private const string Px4GnssFusionStopped = "GNSS data fusion stopped\t";
+        private const string Px4GnssSignalSpoofed = "GNSS signal spoofed\t";
         private static readonly UTF8Encoding StrictUtf8 = new UTF8Encoding(false, true);
 
         private static bool IsPx4(int version) => version == 2 || version == 5 || version == 6 || version == 9;
@@ -105,9 +108,18 @@ namespace MissionPlanner
         private static bool IsPinnedDiagnostic(State s, string raw, byte severity)
         {
             return (s.Version == 1 && severity == 4 && raw == PlaneLogFull) ||
-                   (s.Version == 6 && !s.SawOtherPx4Vehicle && !s.UnconfirmedVoiceVendor &&
-                    severity == 2 && raw == Px4MagTypeInvalid);
+                   (IsPinnedPx4Quadrotor(s) && severity == 2 && raw == Px4MagTypeInvalid);
         }
+
+        private static bool IsPinnedPx4Quadrotor(State s) =>
+            s.Version == 6 && !s.SawOtherPx4Vehicle && !s.UnconfirmedVoiceVendor;
+
+        // PX4 v1.17.0 estimatorCheck.cpp publishes these exact legacy STATUSTEXT messages.
+        private static bool IsPx4GnssNotice(State s, string raw, byte severity) =>
+            IsPinnedPx4Quadrotor(s) &&
+            ((raw == Px4GnssFusionStarted && severity == (byte)MAVLink.MAV_SEVERITY.INFO) ||
+             (raw == Px4GnssFusionStopped && severity == (byte)MAVLink.MAV_SEVERITY.WARNING) ||
+             (raw == Px4GnssSignalSpoofed && severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL));
 
         private static bool IsPlaneGps2Detection(int version, string raw, byte severity) =>
             version == 1 && severity == 6 && raw == PlaneGps2UbloxDetection;
@@ -144,13 +156,15 @@ namespace MissionPlanner
             bool diagnostic = IsPinnedDiagnostic(s, row.message, row.severity);
             bool gps2Detection = IsPlaneGps2Detection(s.Version, row.message, row.severity);
             bool pinnedPlaneInfo = IsPinnedPlaneInfo(s.Version, row.message, row.severity);
+            bool px4GnssNotice = IsPx4GnssNotice(s, row.message, row.severity);
             // PX4 assigns an ID even to a single, NUL-terminated first chunk.
-            if (text.id != 0 && !(diagnostic && s.Version == 6 && packet.header == 253)) return;
+            bool px4FirstChunk = s.Version == 6 && packet.header == 253 && (diagnostic || px4GnssNotice);
+            if (text.id != 0 && !px4FirstChunk) return;
             var length = Math.Min(50, packet.payloadlength - 1);
             var start = packet.headerlength + 1;
             var end = Array.IndexOf(packet.buffer, (byte)0, start, length);
             if (end < 0 && !(packet.header == 253 && length < 50)) return;
-            if ((diagnostic || gps2Detection || pinnedPlaneInfo) && end >= 0)
+            if ((diagnostic || gps2Detection || pinnedPlaneInfo || px4GnssNotice) && end >= 0)
             {
                 for (int i = end + 1; i < start + length; i++)
                     if (packet.buffer[i] != 0) return;
@@ -171,7 +185,7 @@ namespace MissionPlanner
                    row.message == Plane463Imu1OriginText) ||
                   (s.Version == 7 && row.severity == 5 && row.message == Plane444CrashDumpSaved) ||
                   IsPlaneReleaseBanner(s.Version, row.message, row.severity);
-            if (!known && !diagnostic && !gps2Detection && !pinnedPlaneInfo) return;
+            if (!known && !diagnostic && !gps2Detection && !pinnedPlaneInfo && !px4GnssNotice) return;
             if (s.Rows.TryGetValue(row.message, out var existing))
             {
                 existing.Time = DateTime.MinValue; // unexpectedly reused token
@@ -220,6 +234,14 @@ namespace MissionPlanner
 
         internal string Suffix(List<(DateTime time, string message, byte severity)> list,
             (DateTime time, string message, byte severity) row)
+            => GetSuffix(list, row, includeListOnly: false);
+
+        internal string ListSuffix(List<(DateTime time, string message, byte severity)> list,
+            (DateTime time, string message, byte severity) row)
+            => GetSuffix(list, row, includeListOnly: true);
+
+        private string GetSuffix(List<(DateTime time, string message, byte severity)> list,
+            (DateTime time, string message, byte severity) row, bool includeListOnly)
         {
             lock (list)
             {
@@ -229,7 +251,8 @@ namespace MissionPlanner
                     !s.Rows.TryGetValue(row.message, out proof) || proof.Time != row.time ||
                     proof.Severity != row.severity) return null;
 
-                if (IsPinnedDiagnostic(s, row.message, row.severity))
+                if (IsPinnedDiagnostic(s, row.message, row.severity) ||
+                    (includeListOnly && IsPx4GnssNotice(s, row.message, row.severity)))
                 {
                     var translated = UiText.Translate(row.message);
                     return translated == row.message ? null : translated;
