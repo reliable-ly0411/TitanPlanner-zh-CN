@@ -192,14 +192,20 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(36012, len(descriptions))
+        self.assertEqual(38498, len(descriptions))
         self.assertEqual(9578, len({(f, p) for f, v, p in descriptions}))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
-        self.assertEqual({'Copter': 2, 'Plane': 2, 'Rover': 636, 'Sub': 1271, 'Tracker': 355},
+        self.assertEqual({'Copter': 1249, 'Plane': 1241, 'Rover': 636, 'Sub': 1271, 'Tracker': 355},
                          descriptions_472)
         for family in ('Copter', 'Plane'):
-            self.assertEqual({'NTF_LED_BRIGHT', 'NTF_LED_LEN'},
-                             {p for f, v, p in descriptions if f == family and v == '4.7.2'})
+            keys = {p for f, v, p in descriptions if f == family and v == '4.7.2'}
+            self.assertTrue({'NTF_LED_BRIGHT', 'NTF_LED_LEN', 'MAV1_POSITION', 'OSD1_FONT',
+                             'LOG_FILE_BUFSIZE'} <= keys)
+            self.assertFalse({'ARMING_CHECK', 'SERVO1_FUNCTION', 'RC10_MIN', 'OSD_W_BATVOLT',
+                              'OSD_FS_SCR', 'STAT_RESET'} & keys)
+            scope = self.bundle.find(f"release[@family='{family}'][@version='4.7.2']")
+            for screen in range(1, 5):
+                self.assertEqual(201, len(scope.findall(f"paramfile/libraries/parameters[@name='OSD{screen}_']/param")))
         for note in notes:
             if '4.7.2' in note['versions']:
                 self.assertTrue(set(note['versions']) - {'4.7.2'})

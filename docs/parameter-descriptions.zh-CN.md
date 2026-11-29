@@ -4,7 +4,7 @@
 
 ## 当前范围
 
-当前目录覆盖 9,578 个不同的机型参数键，按固件版本展开为 36,012 条中文说明。已登记 54 个末个正式版，另保留 9 个分版摘录。末个正式版目标范围内已译 31,427 条，仍有 87,804 个键保留英文。
+当前目录覆盖 9,578 个不同的机型参数键，按固件版本展开为 38,498 条中文说明。已登记 54 个末个正式版，另保留 9 个分版摘录。末个正式版目标范围内已译 31,427 条，仍有 87,804 个键保留英文。
 
 | 固件 | 正式版本 | 官方不同参数键 | 已有中文说明 | 未覆盖 | OSD 字体已译／全部 |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -15,7 +15,7 @@
 | Copter | 4.5.7 | 4,426 | 1,498 | 2,928 | 5 / 5 |
 | Copter | 4.6.3 | 4,776 | 1,577 | 3,199 | 5 / 5 |
 | Copter | 4.7.1 | 5,688 | 781 | 4,907 | 5 / 5 |
-| Copter | 4.7.2 | 5,688 | 2 | 5,686 | 0 / 5 |
+| Copter | 4.7.2 | 5,688 | 1,249 | 4,439 | 5 / 5 |
 | Copter | 4.7.3 | 5,692 | 2,125 | 3,567 | 5 / 5 |
 | Plane／QuadPlane | 4.1.7 | 2,933 | 674 | 2,259 | 1 / 1 |
 | Plane／QuadPlane | 4.3.8 | 3,207 | 804 | 2,403 | 1 / 5 |
@@ -23,7 +23,7 @@
 | Plane／QuadPlane | 4.5.7 | 4,485 | 1,502 | 2,983 | 5 / 5 |
 | Plane／QuadPlane | 4.6.3 | 4,851 | 1,579 | 3,272 | 5 / 5 |
 | Plane／QuadPlane | 4.7.1 | 5,722 | 793 | 4,929 | 5 / 5 |
-| Plane／QuadPlane | 4.7.2 | 5,722 | 2 | 5,720 | 0 / 5 |
+| Plane／QuadPlane | 4.7.2 | 5,722 | 1,241 | 4,481 | 5 / 5 |
 | Plane／QuadPlane | 4.7.3 | 5,726 | 2,144 | 3,582 | 5 / 5 |
 | Rover | 4.1.5 | 2,650 | 610 | 2,040 | 1 / 1 |
 | Rover | 4.2.3 | 2,749 | 642 | 2,107 | 1 / 1 |
@@ -184,9 +184,15 @@ Plane 4.6.3 的 `BARO1_DEVID` 依据同版本[官方参数资料](https://autote
 
 四屏补齐空速传感器温度和两路电池累计耗电量的显示与位置。此前已登记的八个含这些原键的固件版本也增加了对应说明。Copter 与 Plane 4.7.3 的 `ALTITUDE` 屏显按源码读取相对于 Home 点的高度，英文元数据保留 AGL 写法。[官方绘制源码](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_OSD/AP_OSD_Screen.cpp#L1442-L1450)
 
+### Copter 与 Plane／QuadPlane 4.7.2 说明复用
+
+两份完整官方 PDEF 均绑定正式构建 fb773567896014da007bca58358704d4a0d8516f。仅复用同机型已审阅且原键唯一、英文、参数组和完整记录指纹均一致的说明。Copter 增加 1,247 条，Plane／QuadPlane 增加 1,239 条，涵盖四屏 OSD、MAVLink 遥测、日常诊断、SITL 环境、通知屏和只读字段。四屏 OSD 每个屏组均覆盖 201 项；全局告警阈值与失效保护切屏设置保留英文。所有新增内容均为参数说明。已登记的值、范围、单位和枚举沿用官方记录。
+
+完整原文件中 Copter 与 Plane 分别有 235 和 190 个重名键，均未登记。同机型没有可证的已审阅来源、原文或字段变化，以及仍需专项审阅的安全关键参数继续显示原文。5,688 和 5,722 分别是完整官方文件的不同原键数，实际连接设备所收参数随固件和板卡而变。[Copter 固定 PDEF](https://firmware.ardupilot.org/Copter/stable-4.7.2/__METADATA__/apm.pdef.xml) · [Plane 固定 PDEF](https://firmware.ardupilot.org/Plane/stable-4.7.2/__METADATA__/apm.pdef.xml)
+
 ### Copter 与 Plane 4.7.2／4.7.3 通知灯
 
-两机型在 4.7.2 和 4.7.3 各有两条说明。4.7.2 只登记这两个键，复用同机型 4.7.3 已审阅译文，原英文、参数组及完整字段指纹一致。两机型固定 PDEF、上游发布标签和官方 SITL 构建记录均指向同一 4.7.2 完整提交。`NTF_LED_BRIGHT` 保留亮度选项 0 至 3 及 USB 连接时最高为低档的限制。`NTF_LED_LEN` 保留 NeoPixel／ProfiLED 数量范围 1 至 32 和重启要求。两份完整文件的 SHA-256 及构建提交见 `sources.json`。[ArduPilot 参数定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_Notify/AP_Notify.cpp#L136-L209)
+两机型在 4.7.2 和 4.7.3 均登记通知灯亮度和串行灯数量。记录的原英文、参数组及完整字段指纹一致。两机型固定 PDEF、上游发布标签和官方 SITL 构建记录均指向同一 4.7.2 完整提交。`NTF_LED_BRIGHT` 保留亮度选项 0 至 3 及 USB 连接时最高为低档的限制。`NTF_LED_LEN` 保留 NeoPixel／ProfiLED 数量范围 1 至 32 和重启要求。两份完整文件的 SHA-256 及构建提交见 `sources.json`。[ArduPilot 参数定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_Notify/AP_Notify.cpp#L136-L209)
 
 ### OSD 侧栏间距与长度
 
