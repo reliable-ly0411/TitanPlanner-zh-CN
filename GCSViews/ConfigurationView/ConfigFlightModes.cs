@@ -322,17 +322,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 try
                 {
                     updateDropDown(CMB_fmode1, "COM_FLTMODE1");
-                    CMB_fmode1.DataSource = ParameterMetaDataRepository.GetParameterOptionsInt("COM_FLTMODE1", "PX4");
                     updateDropDown(CMB_fmode2, "COM_FLTMODE2");
-                    CMB_fmode2.DataSource = ParameterMetaDataRepository.GetParameterOptionsInt("COM_FLTMODE2", "PX4");
                     updateDropDown(CMB_fmode3, "COM_FLTMODE3");
-                    CMB_fmode3.DataSource = ParameterMetaDataRepository.GetParameterOptionsInt("COM_FLTMODE3", "PX4");
                     updateDropDown(CMB_fmode4, "COM_FLTMODE4");
-                    CMB_fmode4.DataSource = ParameterMetaDataRepository.GetParameterOptionsInt("COM_FLTMODE4", "PX4");
                     updateDropDown(CMB_fmode5, "COM_FLTMODE5");
-                    CMB_fmode5.DataSource = ParameterMetaDataRepository.GetParameterOptionsInt("COM_FLTMODE5", "PX4");
                     updateDropDown(CMB_fmode6, "COM_FLTMODE6");
-                    CMB_fmode6.DataSource = ParameterMetaDataRepository.GetParameterOptionsInt("COM_FLTMODE6", "PX4");
 
                     CMB_fmode1.SelectedValue = int.Parse(MainV2.comPort.MAV.param["COM_FLTMODE1"].ToString());
                     CMB_fmode2.SelectedValue = int.Parse(MainV2.comPort.MAV.param["COM_FLTMODE2"].ToString());
@@ -513,9 +507,13 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void updateDropDown(ComboBox ctl, string param)
         {
-            ctl.DataSource = ArduPilot.Common.getModesList(MainV2.comPort.MAV.cs.firmware);
+            var firmware = MainV2.comPort.MAV.cs.firmware;
+            ctl.DataSource = firmware == Firmwares.PX4
+                ? SetupParameterOptions.FromMetadata(param, firmware)
+                : SetupParameterOptions.ArduPilotModes(firmware);
             ctl.DisplayMember = "Value";
             ctl.ValueMember = "Key";
+            SetupParameterOptions.FitDropDown(ctl);
         }
 
         private void linkLabel1_ss_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)

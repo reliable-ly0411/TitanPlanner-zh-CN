@@ -22,23 +22,16 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         public void Activate()
         {
-            mavlinkComboBox_fs_thr_enable.setup(
-                ParameterMetaDataRepository.GetParameterOptionsInt("FS_THR_ENABLE",
-                    MainV2.comPort.MAV.cs.firmware.ToString()), "FS_THR_ENABLE", MainV2.comPort.MAV.param);
+            var firmware = MainV2.comPort.MAV.cs.firmware;
+            var parameters = MainV2.comPort.MAV.param;
+            mavlinkComboBox_fs_thr_enable.setup(SetupParameterOptions.FromMetadata("FS_THR_ENABLE", firmware),
+                "FS_THR_ENABLE", parameters);
+            SetupParameterOptions.FitDropDown(mavlinkComboBox_fs_thr_enable);
 
-            // arducopter
-            if (MainV2.comPort.MAV.param.ContainsKey("BATT_FS_LOW_ACT"))
-            {
-                mavlinkComboBoxfs_batt_enable.setup(
-                ParameterMetaDataRepository.GetParameterOptionsInt("BATT_FS_LOW_ACT",
-                    MainV2.comPort.MAV.cs.firmware.ToString()), "BATT_FS_LOW_ACT", MainV2.comPort.MAV.param);
-            }
-            else
-            {
-                mavlinkComboBoxfs_batt_enable.setup(
-                ParameterMetaDataRepository.GetParameterOptionsInt("FS_BATT_ENABLE",
-                    MainV2.comPort.MAV.cs.firmware.ToString()), "FS_BATT_ENABLE", MainV2.comPort.MAV.param);
-            }
+            var batteryAction = parameters.ContainsKey("BATT_FS_LOW_ACT") ? "BATT_FS_LOW_ACT" : "FS_BATT_ENABLE";
+            mavlinkComboBoxfs_batt_enable.setup(SetupParameterOptions.FromMetadata(batteryAction, firmware),
+                batteryAction, parameters);
+            SetupParameterOptions.FitDropDown(mavlinkComboBoxfs_batt_enable);
             mavlinkNumericUpDownfs_thr_value.setup(800, 1200, 1, 1, "FS_THR_VALUE", MainV2.comPort.MAV.param);
 
             // low battery
