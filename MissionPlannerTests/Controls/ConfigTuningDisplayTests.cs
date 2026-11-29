@@ -256,6 +256,40 @@ namespace MissionPlannerTests.Controls
             });
         }
 
+        [TestMethod]
+        public void BasicTuningPreservesOffStepNumbersAndNotifiesOncePerAdjustment()
+        {
+            RunOnSta(() =>
+            {
+                const string key = "ATC_RAT_RLL_P";
+                using (var host = new Form())
+                using (var range = new RangeControl(key, "", "", 0.005f, 1, 0.01f, 0.5f, "0.135"))
+                {
+                    host.Controls.Add(range);
+                    host.Show();
+
+                    range.AttachEvents();
+                    var updates = new List<string>();
+                    range.ValueChanged += (sender, name, value) =>
+                    {
+                        Assert.AreEqual(key, name);
+                        updates.Add(value);
+                    };
+
+                    range.TrackBarControl.Value = 295;
+                    Assert.AreEqual(0.15455m, range.NumericUpDownControl.Value);
+                    CollectionAssert.AreEqual(new[] { "0.15455" }, updates);
+
+                    updates.Clear();
+                    range.NumericUpDownControl.Value = 0.135m;
+                    Assert.AreEqual(255, range.TrackBarControl.Value);
+                    Assert.AreEqual(0.135m, range.NumericUpDownControl.Value);
+                    Assert.AreEqual("0.135", range.Value);
+                    CollectionAssert.AreEqual(new[] { "0.135" }, updates);
+                }
+            });
+        }
+
         private static void RunOnSta(Action action)
         {
             Exception failure = null;
