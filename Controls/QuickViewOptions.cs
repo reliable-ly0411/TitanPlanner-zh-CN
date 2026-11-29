@@ -64,9 +64,9 @@ namespace MissionPlanner.Controls
                     var display = field.Name;
                     if (string.Equals(System.Globalization.CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase))
                     {
-                        display = TelemetryFieldPresentation.FieldLabel(field.Name);
-                        if (display == field.Name)
-                            display = TelemetryFieldPresentation.Combine(field.Name, PressureFieldDescription(field.Name));
+                        var description = SourceDescriptionOverride(field.Name);
+                        display = description == null ? TelemetryFieldPresentation.FieldLabel(field.Name) :
+                            TelemetryFieldPresentation.Combine(field.Name, description);
                     }
                     if (display == field.Name)
                     {
@@ -198,7 +198,7 @@ namespace MissionPlanner.Controls
             return all_fields.Count(field => string.Equals(field.Item1, raw, StringComparison.Ordinal)) == 1 ? raw : null;
         }
 
-        private static string PressureFieldDescription(string key)
+        private static string SourceDescriptionOverride(string key)
         {
             // CurrentState keeps the input values rather than normalizing them for display.
             // Primary temperature can be cdegC (SCALED_PRESSURE) or degC
@@ -209,11 +209,40 @@ namespace MissionPlanner.Controls
                 case "press_temp": return "主温度原值（单位随消息来源）";
                 case "press_abs2": return "第二气压计绝对气压 (hPa)";
                 case "press_temp2": return "第二气压计温度 (cdegC)";
+                case "ch1percent": return UiText.Translate("Servo output 1 (%)");
+                case "ch3percent": return UiText.Translate("Servo output 3 or reported throttle (%)");
+                case "GeoFenceDist": return UiText.Translate("Distance to geofence boundary (m)");
+                case "messageHighSeverity": return UiText.Translate("HUD status message severity code");
+                case "QNH": return UiText.Translate("Estimated sea-level pressure (hPa)");
+                case "boardvoltage": return UiText.Translate("Flight controller supply rail voltage (mV)");
+                case "servovoltage": return UiText.Translate("Servo supply rail voltage (mV)");
+                case "hwvoltage": return UiText.Translate("Hardware supply voltage (V)");
+                case "posn": return UiText.Translate("Position north of local origin (m)");
+                case "pose": return UiText.Translate("Position east of local origin (m)");
+                case "posd": return UiText.Translate("Position down from local origin (m)");
+                case "ter_alt": return UiText.Translate("Terrain elevation above mean sea level (m)");
+                case "ter_curalt": return UiText.Translate("Vehicle height above terrain (m)");
+                case "gpsvel_acc": return UiText.Translate("Primary GPS speed uncertainty (m/s)");
+                case "gpsvel_acc2": return UiText.Translate("Secondary GPS speed uncertainty (m/s)");
+                case "gpshdg_acc": return UiText.Translate("Primary GPS heading uncertainty (°)");
+                case "gpshdg_acc2": return UiText.Translate("Secondary GPS heading uncertainty (°)");
+                case "imu1_temp": return UiText.Translate("IMU 1 temperature (°C)");
+                case "imu2_temp": return UiText.Translate("IMU 2 temperature (°C)");
+                case "imu3_temp": return UiText.Translate("IMU 3 temperature (°C)");
+                case "airspeed1_temp": return UiText.Translate("Primary airspeed temperature reading (units depend on source)");
+                case "airspeed2_temp": return UiText.Translate("Secondary differential pressure temperature (cdegC)");
+                case "xpdr_board_temperature": return UiText.Translate("Transponder board temperature (°C)");
+                case "efi_rpm": return UiText.Translate("EFI engine speed (rpm)");
+                case "errors_count1": return UiText.Translate("Autopilot error field 1 (firmware specific)");
+                case "errors_count2": return UiText.Translate("Autopilot error field 2 (firmware specific)");
+                case "errors_count3": return UiText.Translate("Autopilot error field 3 (firmware specific)");
+                case "errors_count4": return UiText.Translate("Autopilot error field 4 (firmware specific)");
                 default: return null;
             }
         }
 
         private int _sourceKeyWidth;
+        private int _sourceDescriptionWidth;
 
         private const TextFormatFlags SourceTextFlags = TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding |
             TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis;
@@ -229,7 +258,7 @@ namespace MissionPlanner.Controls
         private void SizeSourceDropDown(object sender, EventArgs e)
         {
             // Always use the full catalog so search results do not shift the description column.
-            int descriptionWidth = 0;
+            _sourceDescriptionWidth = 0;
             int singleWidth = 0;
             using (var graphics = CMB_Source.CreateGraphics())
             {
@@ -244,7 +273,7 @@ namespace MissionPlanner.Controls
                     else
                     {
                         _sourceKeyWidth = Math.Max(_sourceKeyWidth, Measure(item.Item1));
-                        descriptionWidth = Math.Max(descriptionWidth, Measure(description));
+                        _sourceDescriptionWidth = Math.Max(_sourceDescriptionWidth, Measure(description));
                     }
                 }
             }
@@ -253,15 +282,17 @@ namespace MissionPlanner.Controls
             var workArea = Screen.FromControl(CMB_Source).WorkingArea;
             var comboBounds = CMB_Source.RectangleToScreen(CMB_Source.ClientRectangle);
             int available = Math.Max(workArea.Right - comboBounds.Left, comboBounds.Right - workArea.Left);
-            int wanted = Math.Max(singleWidth, _sourceKeyWidth + padding / 2 + descriptionWidth) +
+            int wanted = Math.Max(singleWidth, _sourceKeyWidth + SourceColumnGap + _sourceDescriptionWidth) +
                 padding + SystemInformation.VerticalScrollBarWidth;
             CMB_Source.DropDownWidth = Math.Max(CMB_Source.Width, Math.Min(available, wanted));
         }
 
+        private int SourceColumnGap => Math.Max(4, CMB_Source.Font.Height / 2);
+
         private int SourceDescriptionOffset(int availableWidth)
         {
-            int start = _sourceKeyWidth + Math.Max(4, CMB_Source.Font.Height / 2);
-            return _sourceKeyWidth > 0 && availableWidth - start >= CMB_Source.Font.Height * 4 ? start : 0;
+            int start = _sourceKeyWidth + SourceColumnGap;
+            return _sourceKeyWidth > 0 && availableWidth - start >= _sourceDescriptionWidth ? start : 0;
         }
 
         private void DrawSourceItem(object sender, DrawItemEventArgs e)
@@ -274,7 +305,7 @@ namespace MissionPlanner.Controls
             if (bounds.Width <= 0)
                 return;
 
-            // The editable box and constrained dropdown keep the complete textual label.
+            // Keep the editable text unchanged; use a compact caption when both columns cannot fit.
             var description = (e.State & DrawItemState.ComboBoxEdit) == 0 ? SourceDescription(item) : null;
             int offset = description == null ? 0 : SourceDescriptionOffset(bounds.Width);
             if (offset > 0)
@@ -285,7 +316,10 @@ namespace MissionPlanner.Controls
                 TextRenderer.DrawText(e.Graphics, description, e.Font, descriptionBounds, e.ForeColor, SourceTextFlags);
             }
             else
-                TextRenderer.DrawText(e.Graphics, item.Item2, e.Font, bounds, e.ForeColor, SourceTextFlags);
+            {
+                var caption = description == null ? item.Item2 : item.Item1 + "  " + description;
+                TextRenderer.DrawText(e.Graphics, caption, e.Font, bounds, e.ForeColor, SourceTextFlags);
+            }
             e.DrawFocusRectangle();
         }
 
