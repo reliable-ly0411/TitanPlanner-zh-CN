@@ -2668,6 +2668,10 @@
     <value>罗盘已禁用</value>
     <comment>"Compass disabled"</comment>
   </data>
+  <data name="bbfe913c82b90bd7eb2a76b8d6a1ca64a1c3dcf47c31a6ca3ffde5ec4de0e30e" xml:space="preserve">
+    <value>罗盘需要校准，请立即降落</value>
+    <comment>"Compass needs calibration - Land now!\t"</comment>
+  </data>
   <data name="6630632e2cab3e836c09df18a808bfc7394d3bc6f902e6dea7e6c74e3d62447f" xml:space="preserve">
     <value>罗盘性能下降</value>
     <comment>"Compass performance degraded"</comment>
@@ -5608,6 +5612,10 @@ Ctrl+O 从文件加载</value>
     <value>GNSS 数据融合已停止</value>
     <comment>"GNSS data fusion stopped\t"</comment>
   </data>
+  <data name="bcd4510846d466b8fbd37ae2ec1839263d2873e8b336ffc9a91b41c1fb3ca162" xml:space="preserve">
+    <value>GNSS 航向不可靠，请立即降落</value>
+    <comment>"GNSS heading not reliable - Land now!\t"</comment>
+  </data>
   <data name="50534e0e3cecc2318f997d040db3f4239586041de9db404f94d6752e342d7c7b" xml:space="preserve">
     <value>检测到 GNSS 信号欺骗</value>
     <comment>"GNSS signal spoofed\t"</comment>
@@ -5727,6 +5735,10 @@ Ctrl+O 从文件加载</value>
   <data name="dbb81579f50c1e7a853948d6bad1e9cd696d81c1f62396e3a23d1481575770ab" xml:space="preserve">
     <value>静态固定定位</value>
     <comment>"GPS fix: STATIC"</comment>
+  </data>
+  <data name="c79dbec9c3a6482fd45fddc49e0b5a8fa26fbabeea084b92d1bf48f109ec2717" xml:space="preserve">
+    <value>检测到 GPS 信号干扰</value>
+    <comment>"GPS jamming detected\t"</comment>
   </data>
   <data name="ebc01ec42a0ef25257ead102e95c606564da6740edb2cbea6f4d18d8ff3baa12" xml:space="preserve">
     <value>GPS {0}：检测到 u-blox</value>
@@ -12080,6 +12092,62 @@ VLAN 标记</value>
     <value>精度：</value>
     <comment>"Precision:"</comment>
   </data>
+  <data name="64171c882f727380e6ccd25e89a4b81159e4fc2bab5aa45554892031324184dc" xml:space="preserve">
+    <value>预检失败：估计器未使用 GPS</value>
+    <comment>"Preflight Fail: Estimator not using GPS"</comment>
+  </data>
+  <data name="f1bcf2b85c91fd35b4611b06877832937eb41a29ec7b322451d17ad3bfdb2d84" xml:space="preserve">
+    <value>预检失败：GPS 水平速度漂移过大</value>
+    <comment>"Preflight Fail: GPS Hor Speed Drift too high"</comment>
+  </data>
+  <data name="b50b482ab12345e498f76cb8c60b52daf1bfa81f8797d8e3f40c804615269c52" xml:space="preserve">
+    <value>预检失败：GPS 水平位置漂移过大</value>
+    <comment>"Preflight Fail: GPS Horizontal Pos Drift too high"</comment>
+  </data>
+  <data name="b48f01053ae59a509b21f7aa885e5b9487b1de78724580b1ff7cfb5cfcf028a1" xml:space="preserve">
+    <value>预检失败：GPS 水平位置误差过大</value>
+    <comment>"Preflight Fail: GPS Horizontal Pos Error too high"</comment>
+  </data>
+  <data name="49e45bfc11c37b32ac24d8a38d2a10477a4ec0d2983b4fd775c81ec6bbdff745" xml:space="preserve">
+    <value>预检失败：GPS PDOP 过大</value>
+    <comment>"Preflight Fail: GPS PDOP too high"</comment>
+  </data>
+  <data name="47685b68df04056d25a56a41bbb2fc4b940bbc76e21d487670db50eb91dfeba7" xml:space="preserve">
+    <value>预检失败：GPS 速度精度过低</value>
+    <comment>"Preflight Fail: GPS Speed Accuracy too low"</comment>
+  </data>
+  <data name="d9c9b7155c2023219c069d6212aaff9497893d593f859d691d703da09b2a6036" xml:space="preserve">
+    <value>预检失败：GPS 垂直速度漂移过大</value>
+    <comment>"Preflight Fail: GPS Vert Speed Drift too high"</comment>
+  </data>
+  <data name="587d57cb82bf87285b2b3cfb1e1f9af57cfad9b2998fc87b99c7b623b562f7a0" xml:space="preserve">
+    <value>预检失败：GPS 垂直位置漂移过大</value>
+    <comment>"Preflight Fail: GPS Vertical Pos Drift too high"</comment>
+  </data>
+  <data name="1436dddc09492699466dce44fe45bedf3037f4b4453c5c764a912b8c67750548" xml:space="preserve">
+    <value>预检失败：GPS 垂直位置误差过大</value>
+    <comment>"Preflight Fail: GPS Vertical Pos Error too high"</comment>
+  </data>
+  <data name="54c283e588f2ad109b377180d7a6c52b4bbb649ebb2cabb47456408bd2bfa91e" xml:space="preserve">
+    <value>预检失败：GPS 定位等级过低</value>
+    <comment>"Preflight Fail: GPS fix too low"</comment>
+  </data>
+  <data name="7f8463d97a79a522841d8deb99a1f89e0f858384fed66c80a5592f16376c5e25" xml:space="preserve">
+    <value>预检失败：GPS 信号遭欺骗</value>
+    <comment>"Preflight Fail: GPS signal spoofed"</comment>
+  </data>
+  <data name="5772aa1d6575576801935d6ea902a90c4f71dc92ea8469fc6aacb19b1d013af8" xml:space="preserve">
+    <value>预检失败：加速度计偏置过大</value>
+    <comment>"Preflight Fail: High Accelerometer Bias"</comment>
+  </data>
+  <data name="69f596fc62b3b9173bb97704bbb60bdfb78453a5966318b6de4018197ed45685" xml:space="preserve">
+    <value>预检失败：陀螺仪偏置过大</value>
+    <comment>"Preflight Fail: High Gyro Bias"</comment>
+  </data>
+  <data name="3b7b6f0f400f84dc4277cbf0df0c5d670da867a4ba260044da13b4016e8dc5be" xml:space="preserve">
+    <value>预检失败：GPS 信号质量差</value>
+    <comment>"Preflight Fail: Poor GPS Quality"</comment>
+  </data>
   <data name="ca4da680f0c14305a81259bf4510f9dc30e4a6a6f6b51a83d09f45067bcd8dd1" xml:space="preserve">
     <value>飞行前检查失败：强磁干扰</value>
     <comment>"Preflight Fail: Strong magnetic interference"</comment>
@@ -12104,9 +12172,65 @@ VLAN 标记</value>
     <value>飞行前检查失败：水平速度不稳定</value>
     <comment>"Preflight Fail: horizontal velocity unstable"</comment>
   </data>
+  <data name="fd711ea2cf5a691e52555be24cc74ad215a44a6f38892ef16c5ad9ae7386aba4" xml:space="preserve">
+    <value>预检失败：GPS 卫星数量不足</value>
+    <comment>"Preflight Fail: not enough GPS Satellites"</comment>
+  </data>
   <data name="321d6f4fb00bdf147797da371f49b4917d2dcf7d0c905b33e9a4925bfd67cbca" xml:space="preserve">
     <value>飞行前检查失败：垂直速度不稳定</value>
     <comment>"Preflight Fail: vertical velocity unstable"</comment>
+  </data>
+  <data name="6f863b0cbecbd96b34e76cddb2a878e624e797f4526573ccedcc293ad89e92d1" xml:space="preserve">
+    <value>预检提示：估计器未使用 GPS</value>
+    <comment>"Preflight: Estimator not using GPS"</comment>
+  </data>
+  <data name="20d762445337040f0e9dd9fb222b0c4f3bdc2c216700e83c45833c11488eab7b" xml:space="preserve">
+    <value>预检提示：GPS 水平速度漂移过大</value>
+    <comment>"Preflight: GPS Hor Speed Drift too high"</comment>
+  </data>
+  <data name="180a01ef390609ffdfa57bf6aeb8d219cfffee59f29d400d1ec6d9bf8edd30cf" xml:space="preserve">
+    <value>预检提示：GPS 水平位置漂移过大</value>
+    <comment>"Preflight: GPS Horizontal Pos Drift too high"</comment>
+  </data>
+  <data name="635804cab5aa207fd7c94dfdc512b91c603277edaae5b5c7a897f6aab4354ade" xml:space="preserve">
+    <value>预检提示：GPS 水平位置误差过大</value>
+    <comment>"Preflight: GPS Horizontal Pos Error too high"</comment>
+  </data>
+  <data name="7baa9ae2a4448dca4e09dfddecfa88581dde7520bc6072474003587f2f5f3ae1" xml:space="preserve">
+    <value>预检提示：GPS PDOP 过大</value>
+    <comment>"Preflight: GPS PDOP too high"</comment>
+  </data>
+  <data name="c68ff9db7af51425cacf3e69bf3655c65a0788151458b3d17515ce754ba02ee8" xml:space="preserve">
+    <value>预检提示：GPS 速度精度过低</value>
+    <comment>"Preflight: GPS Speed Accuracy too low"</comment>
+  </data>
+  <data name="681946d7b0d0243a5c03b4ab57986a3e98afa7bbd7d6dfb3efbd92b98b493913" xml:space="preserve">
+    <value>预检提示：GPS 垂直速度漂移过大</value>
+    <comment>"Preflight: GPS Vert Speed Drift too high"</comment>
+  </data>
+  <data name="2f1f7c742c600abb2d3711c641929da4e28badaf479e48ddff89e85f27e7248c" xml:space="preserve">
+    <value>预检提示：GPS 垂直位置漂移过大</value>
+    <comment>"Preflight: GPS Vertical Pos Drift too high"</comment>
+  </data>
+  <data name="7bb201082facf63c3d985b8b96f4804eac4d57fe4c0c9f473e65805e32994f4c" xml:space="preserve">
+    <value>预检提示：GPS 垂直位置误差过大</value>
+    <comment>"Preflight: GPS Vertical Pos Error too high"</comment>
+  </data>
+  <data name="06e7b6258f2060bc6db451bcdf95fdd139bac22c637814efa2e0a747caeac444" xml:space="preserve">
+    <value>预检提示：GPS 定位等级过低</value>
+    <comment>"Preflight: GPS fix too low"</comment>
+  </data>
+  <data name="4ee6bfae0db0e60d9dbb72ee43c99ad571cdd8079cb196dca61fb67b12e1de64" xml:space="preserve">
+    <value>预检提示：GPS 信号遭欺骗</value>
+    <comment>"Preflight: GPS signal spoofed"</comment>
+  </data>
+  <data name="83e41df27426f90cc20e38178850f6c92bc84d9f2559e2186ddca0316abe2f1e" xml:space="preserve">
+    <value>预检提示：GPS 信号质量差</value>
+    <comment>"Preflight: Poor GPS Quality"</comment>
+  </data>
+  <data name="54ac501021f193eb81b73755649eb0d7b52abd0d77fdd10b75b87445d82a093d" xml:space="preserve">
+    <value>预检提示：GPS 卫星数量不足</value>
+    <comment>"Preflight: not enough GPS Satellites"</comment>
   </data>
   <data name="79b7472219fb4cb304a3102883847023ab1cf7b0728de62578a90bca68145fd0" xml:space="preserve">
     <value>飞行前校准</value>

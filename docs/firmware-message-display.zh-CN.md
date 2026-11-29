@@ -56,3 +56,37 @@
 | `Preflight Fail: Strong magnetic interference` | 磁场干扰检查触发 | 飞行前检查失败：强磁干扰 |
 
 消息页和现有告警队列共用精确的译文，准入仍要求四旋翼主组件、固定正式构建、CRIT 和完整正文。原始报文、时间、等级、顺序及日志照原样保留，增加数字或改变正文时沿用原文。GNSS 质量检查的动态文案、独立传感器偏差检查及结构化 Events 另有发送路径。
+
+## PX4 1.17.0 四旋翼 GNSS 预检与传感器诊断
+
+[GNSS 质量预检](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp#L276-L475) 在未解锁、启用 GPS 支持且质量检查失败时，按上游顺序选择首个原因。拒绝解锁模式用 `Preflight Fail: ` 和 CRIT，警告模式用 `Preflight: ` 和 WARN，禁用时没有传统文本。源码模板唯一的 `%s` 是这两个前缀之间的差别。最长正文 49 字节，26 种组合可走完整单帧 STATUSTEXT。
+
+| 原因正文 | 简体中文 2 译文正文 |
+| --- | --- |
+| `GPS fix too low` | GPS 定位等级过低 |
+| `not enough GPS Satellites` | GPS 卫星数量不足 |
+| `GPS PDOP too high` | GPS PDOP 过大 |
+| `GPS Horizontal Pos Error too high` | GPS 水平位置误差过大 |
+| `GPS Vertical Pos Error too high` | GPS 垂直位置误差过大 |
+| `GPS Speed Accuracy too low` | GPS 速度精度过低 |
+| `GPS Horizontal Pos Drift too high` | GPS 水平位置漂移过大 |
+| `GPS Vertical Pos Drift too high` | GPS 垂直位置漂移过大 |
+| `GPS Hor Speed Drift too high` | GPS 水平速度漂移过大 |
+| `GPS Vert Speed Drift too high` | GPS 垂直速度漂移过大 |
+| `GPS signal spoofed` | GPS 信号遭欺骗 |
+| `Estimator not using GPS` | 估计器未使用 GPS |
+| `Poor GPS Quality` | GPS 信号质量差 |
+
+下列五条也是估计器健康与解锁检查中的普通 CRIT。[偏置检查](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp#L482-L553) · [估计器状态标志和 GPS 干扰](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp#L556-L607)
+
+| STATUSTEXT 原文 | 简体中文 2 |
+| --- | --- |
+| `Preflight Fail: High Accelerometer Bias` | 预检失败：加速度计偏置过大 |
+| `Preflight Fail: High Gyro Bias` | 预检失败：陀螺仪偏置过大 |
+| `Compass needs calibration - Land now!\t` | 罗盘需要校准，请立即降落 |
+| `GNSS heading not reliable - Land now!\t` | GNSS 航向不可靠，请立即降落 |
+| `GPS jamming detected\t` | 检测到 GPS 信号干扰 |
+
+固定来源、等级和正文同时匹配时，飞行数据消息页和现有播报共享译文。原文、顺序、时间、严重度及日志按原记录保留。数字、单位或其他附加文本照原文处理。偏置和磁干扰事件可携带轴索引、数值及阈值，GNSS 质量正文只给出原因。[PX4 Events 发送器](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/src/modules/mavlink/mavlink_events.cpp#L209-L221)
+
+当前产品的消息页和固件播报以 `STATUSTEXT` 为入口，生成的 MAVLink 表缺少 `EVENT`（410）定义。结构化消息与元数据的解码及展示留在 #41。仅在已解锁状态报告的[低位置精度](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp#L609-L642)和[接近失效保护阈值的长文本](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp#L693-L726)属于飞行中位置告警。
