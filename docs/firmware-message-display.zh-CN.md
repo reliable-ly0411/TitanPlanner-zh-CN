@@ -31,3 +31,13 @@
 这些 EVENT 尚待接入消息页。后续覆盖需要按构建验证 [组件元数据及 CRC](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/src/modules/mavlink/streams/COMPONENT_METADATA.hpp#L61-L75)，并按 [事件序列与参数](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/src/modules/mavlink/mavlink_events.cpp#L183-L225) 回放。其他板型、版本、编译选项、动态消息和未匹配模板仍待盘点。
 
 正文栏较窄时，已确认译文显示在同一消息的下一行。悬停可查看完整原文和译文，复制仍使用原文。
+
+## PX4 1.17.0 四旋翼 EKF2 预检消息
+
+[固定源码 d6f12ad1 的 EstimatorChecks](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp#L73-L120) 在 `EKF2_EN=1` 且估计器数据或主实例不可用时，通过[传统消息发布阶段](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/src/modules/commander/HealthAndArmingChecks/HealthAndArmingChecks.cpp#L73-L97) 发出以下消息。
+
+| STATUSTEXT 原文 | 原等级 | 简体中文 2 |
+| --- | --- | --- |
+| `Preflight Fail: ekf2 missing data` | CRIT | 飞行前检查失败：EKF2 缺少数据 |
+
+正文为固定字符串，无参数或末尾制表符。该消息与 GNSS 报文共用四旋翼版本、构建、主组件及完整正文的检查。消息页保留原文与重复行，既有播报使用同一译文并沿用入队去重。结构化事件 `check_estimator_missing_data` 独立于这条 STATUSTEXT。

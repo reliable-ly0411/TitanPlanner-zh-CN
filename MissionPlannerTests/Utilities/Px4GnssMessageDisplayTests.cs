@@ -193,12 +193,80 @@ namespace MissionPlannerTests.Utilities
                         "GNSS 数据融合已停止", "检测到 GNSS 信号欺骗", "GNSS 数据融合已开始",
                         FusionStopped.TrimEnd(), SignalSpoofed, SignalSpoofed, SignalSpoofed, SignalSpoofed
                     }, speaker.Accepted);
+
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+                    settings["severity"] = "4";
+                    const string missingData = "Preflight Fail: ekf2 missing data";
+                    replay.Status(missingData, MAV_SEVERITY.CRITICAL, 10);
+                    Assert.AreEqual("飞行前检查失败：EKF2 缺少数据", speaker.Accepted.Last());
+                    Assert.AreEqual(9, speaker.Accepted.Count);
+                    Assert.AreEqual(missingData, state.messageHighDisplay);
+                    Assert.AreEqual(missingData,
+                        speakHighMessage.Invoke(state, new object[] { speaker, "" }));
+                    Assert.AreEqual(9, speaker.Accepted.Count);
+
+                    replay.Status(missingData + "\t", MAV_SEVERITY.CRITICAL, 11);
+                    Assert.AreEqual(missingData + "\t", speaker.Accepted.Last());
+                    replay.Status(missingData, MAV_SEVERITY.CRITICAL, 12, system: 2);
+                    Assert.AreEqual(missingData, speaker.Accepted.Last());
                 }
             }
             finally
             {
                 MAVLinkInterface.Speech = previousSpeaker;
                 Settings.config = previousSettings;
+            }
+        }
+
+        [TestMethod]
+        public void Px4Ekf2PreflightReplayPreservesRowsAndRequiresExactMessage()
+        {
+            const string missingData = "Preflight Fail: ekf2 missing data";
+            const string translation = "飞行前检查失败：EKF2 缺少数据";
+            using (var replay = new Replay())
+            {
+                replay.Status(missingData, MAV_SEVERITY.CRITICAL, 10);
+                replay.Prove();
+                replay.Status(missingData, MAV_SEVERITY.CRITICAL, 11);
+                replay.Status(missingData, MAV_SEVERITY.CRITICAL, 12);
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                Assert.AreEqual(missingData, state.messageHighDisplay);
+                replay.Status(missingData, MAV_SEVERITY.INFO, 13);
+                replay.Status(missingData + "\t", MAV_SEVERITY.CRITICAL, 14);
+                replay.Status(missingData + "\0extra", MAV_SEVERITY.CRITICAL, 15);
+                replay.Status(missingData, MAV_SEVERITY.CRITICAL, 16, component: 2);
+                replay.Status(missingData, MAV_SEVERITY.CRITICAL, 17, system: 2);
+                replay.Status(missingData, MAV_SEVERITY.CRITICAL, 18, sequence: 1);
+
+                var snapshot = state.messages.ToArray();
+                CollectionAssert.AreEqual(
+                    new[] { missingData, missingData, missingData, missingData, missingData + "\t", missingData },
+                    snapshot.Take(6).Select(row => row.message).ToArray());
+                CollectionAssert.AreEqual(new byte[] { 2, 2, 2, 6, 2, 2 },
+                    snapshot.Take(6).Select(row => row.severity).ToArray());
+                foreach (var index in new[] { 0, 3, 4, 5 })
+                    Assert.IsNull(replay.Suffix(index));
+                Assert.IsNull(replay.Suffix(0, component: 2));
+                Assert.IsNull(replay.Suffix(0, system: 2));
+                for (int index = 6; index < snapshot.Length; index++)
+                    Assert.IsNull(replay.Suffix(index));
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+                Assert.AreEqual(translation, replay.Suffix(1));
+                Assert.AreEqual(translation, replay.Suffix(2));
+                CollectionAssert.AreEqual(snapshot, state.messages.ToArray());
+
+                foreach (var culture in new[] { "zh-Hans", "en-US" })
+                {
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+                    Assert.IsNull(replay.Suffix(1));
+                }
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING);
+                replay.Status(missingData, MAV_SEVERITY.CRITICAL, 1);
+                Assert.IsNull(replay.Suffix(0));
             }
         }
 
