@@ -45,6 +45,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             ResumeLayout(true);
             flowLayoutPanel1.ClientSizeChanged += (sender, args) => SizeOutputColumns();
             SizeOutputColumns();
+#if !LIB
+            SidebarTouchScroll.AttachBothAxes(flowLayoutPanel1, flowLayoutPanel1, tableLayoutPanel1);
+#endif
         }
 
         private void SizeOutputColumns()
@@ -131,6 +134,15 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     Size.Empty, TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix).Width);
             // A NumericUpDown needs room for its spinner, border and side bearings as well as text.
             return textWidth + SystemInformation.VerticalScrollBarWidth + 12;
+        }
+
+        private static void SizeFunctionDropDown(ComboBox combo)
+        {
+            int width = combo.Items.Cast<object>()
+                .Select(option => TextRenderer.MeasureText(combo.GetItemText(option), combo.Font,
+                    Size.Empty, TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix).Width)
+                .DefaultIfEmpty(0).Max() + SystemInformation.VerticalScrollBarWidth;
+            combo.DropDownWidth = Math.Max(combo.Width, Math.Min(width, Screen.FromControl(combo).WorkingArea.Width));
         }
 
         private void setup(int servono)
@@ -290,6 +302,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             var functions = ParameterMetaDataRepository.GetParameterOptionsInt(servo + "_FUNCTION", firmware.ToString());
             ServoFunctionCaptions.Attach(func1, functions, firmware);
             func1.setup(functions, servo + "_FUNCTION", MainV2.comPort.MAV.param);
+            func1.DropDown += (sender, args) => SizeFunctionDropDown(func1);
             min1.setup(ServoMin, ServoMax, 1, 1, servo + "_MIN", MainV2.comPort.MAV.param);
             trim1.setup(ServoMin, ServoMax, 1, 1, servo + "_TRIM", MainV2.comPort.MAV.param);
             max1.setup(ServoMin, ServoMax, 1, 1, servo + "_MAX", MainV2.comPort.MAV.param);

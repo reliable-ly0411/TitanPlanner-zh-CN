@@ -54,13 +54,13 @@ internal static class ServoFunctionCaptionsProbe
     public static void Main()
     {
         foreach (var culture in new [] { "zh-CN", "zh-Hans", "en-US" })
-        foreach (var firmware in new [] { Firmwares.ArduCopter2, Firmwares.ArduPlane, Firmwares.ArduRover, Firmwares.ArduSub, Firmwares.PX4 })
+        foreach (var firmware in new [] { Firmwares.ArduCopter2, Firmwares.ArduPlane, Firmwares.ArduRover, Firmwares.ArduSub, Firmwares.ArduTracker, Firmwares.PX4 })
         foreach (int channel in new [] { 1, 16, 32 })
         {
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
-            bool bilingual = culture == "zh-CN" && (firmware == Firmwares.ArduCopter2 || firmware == Firmwares.ArduPlane || firmware == Firmwares.ArduRover);
+            bool bilingual = culture == "zh-CN" && firmware != Firmwares.PX4;
             var raw = new List<KeyValuePair<int,string>> { Option(138,"Alarm"), Option(0,"Disabled"),
-                Option(34,"Motor2"), Option(39,"Motor7/TailTiltServo"), Option(999,"Motor2"), Option(2,"Disabled"), Option(140,"Other") };
+                Option(34,"Motor2"), Option(39,"Motor7/TailTiltServo"), Option(999,"Motor2"), Option(2,"Disabled"), Option(140,"Other"), Option(138,"Different firmware label") };
             var name = "SERVO" + channel + "_FUNCTION";
             var cache = new MAVLink.MAVLinkParamList { [name] = new MAVLink.Entry { Value = 34 } };
             using (var host = new Form())
@@ -80,7 +80,8 @@ internal static class ServoFunctionCaptionsProbe
                     combo.GetItemText(combo.Items[2]) == (bilingual ? "Motor2 · 电机 2" : "Motor2"));
                 Check(scope + " unknown/mismatched raw labels remain untouched", combo.GetItemText(combo.Items[3]) == raw[3].Value &&
                     combo.GetItemText(combo.Items[4]) == raw[4].Value && combo.GetItemText(combo.Items[5]) == raw[5].Value &&
-                    combo.GetItemText(combo.Items[6]) == raw[6].Value && combo.FormattingEnabled == bilingual);
+                    combo.GetItemText(combo.Items[6]) == raw[6].Value && combo.GetItemText(combo.Items[7]) == raw[7].Value &&
+                    combo.FormattingEnabled == bilingual);
             }
         }
         Check("no parameter write calls", MissionPlanner.BlockAllWrites.WriteAttempts == 0);

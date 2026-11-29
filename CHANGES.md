@@ -227,6 +227,7 @@ Themed search bar with suggest-only autocomplete; search resets when navigating 
 
 ## Servo Output Tab
 A revamped Servo Output panel with click-or-drag sliders for trim, an "Equidistant" min/max helper, and proper min/max-from-trim handling. The trim slider stays in sync with the combobox. Min, trim and max accept 500–2500 µs and step by 10. Edits are written in the background once you pause, so the page never waits on the vehicle.
+Windows touch can scroll the Servo Output table from its empty background in either direction when the corresponding scrollbar is visible. The function list sizes to its option text. Simplified Chinese 2 also shows reviewed bilingual function names from Sub and AntennaTracker metadata.
 
 ## Radio & Calibration
 Visual-stick-controls Radio Calibration UI with upstream's reversing logic; polished accel calibration.

@@ -14,22 +14,28 @@ internal static class TouchScrollChecks
 
     private static void PanChecks()
     {
-        var pan = new SidebarTouchScroll.VerticalPan();
-        Check(pan.Update(Point.Empty) == 0, "Update before a contact must do nothing");
+        var pan = new SidebarTouchScroll.PanGesture();
+        Check(pan.Update(Point.Empty) == new Point(0, 0), "Update before a contact must do nothing");
         foreach (int threshold in new[] { 4, 6, 8, 12 })
         {
             pan.Begin(new Point(400, 360), threshold);
-            Check(pan.Update(new Point(400, 360)) == 0, "Tap changed scroll");
-            Check(pan.Update(new Point(400, 360 - threshold + 1)) == 0, "Small motion scrolled");
-            Check(pan.Update(new Point(401, 310)) == 50, "Upward swipe must scroll down");
-            Check(pan.Update(new Point(416, 325)) == -15, "Reversing must apply the next delta immediately");
+            Check(pan.Update(new Point(400, 360)) == new Point(0, 0), "Tap changed scroll");
+            Check(pan.Update(new Point(400, 360 - threshold + 1)) == new Point(0, 0), "Small motion scrolled");
+            Check(pan.Update(new Point(401, 310)) == new Point(0, 50), "Upward swipe must scroll down");
+            Check(pan.Update(new Point(416, 325)) == new Point(0, -15), "Reversing must apply the next delta immediately");
             pan.Cancel();
-            Check(pan.Update(new Point(400, 200)) == 0, "Capture-loss/tab-switch cancellation was ignored");
+            Check(pan.Update(new Point(400, 200)) == new Point(0, 0), "Capture-loss/tab-switch cancellation was ignored");
             pan.Begin(new Point(-410, -360), threshold);
-            Check(pan.Update(new Point(-510, -359)) == 0, "Horizontal motion scrolled");
-            Check(pan.Update(new Point(-510, -460)) == 0, "Rejected horizontal motion later scrolled");
+            Check(pan.Update(new Point(-510, -359)) == new Point(0, 0), "Horizontal motion scrolled");
+            Check(pan.Update(new Point(-510, -460)) == new Point(0, 0), "Rejected horizontal motion later scrolled");
             pan.Begin(new Point(-410, -360), threshold);
-            Check(pan.Update(new Point(-409, -310)) == -50, "New downwards swipe from negative monitor coordinates failed");
+            Check(pan.Update(new Point(-409, -310)) == new Point(0, -50), "New downwards swipe from negative monitor coordinates failed");
+            pan.Begin(new Point(410, 360), threshold, true);
+            Check(pan.Update(new Point(411 - threshold, 360)).IsEmpty, "Small horizontal motion scrolled");
+            Check(pan.Update(new Point(360, 359)) == new Point(50, 0), "Leftward swipe must scroll right");
+            Check(pan.Update(new Point(380, 460)) == new Point(-20, 0), "Horizontal swipe must keep its axis");
+            pan.Begin(new Point(410, 360), threshold, true);
+            Check(pan.Update(new Point(412, 300)) == new Point(0, 60), "Two-axis viewport rejected a vertical swipe");
         }
     }
 
@@ -57,24 +63,34 @@ internal static class TouchScrollChecks
 
             int max = viewport.VerticalScroll.Maximum - viewport.VerticalScroll.LargeChange + 1;
             viewport.AutoScrollPosition = new Point(35, 0);
-            SidebarTouchScroll.ScrollViewport(viewport, 80);
+            SidebarTouchScroll.ScrollViewport(viewport, new Point(0, 80));
             Check(viewport.AutoScrollPosition == new Point(-35, -80), "Vertical touch motion disturbed horizontal offset");
-            SidebarTouchScroll.ScrollViewport(viewport, 2000);
+            SidebarTouchScroll.ScrollViewport(viewport, new Point(0, 2000));
             Check(viewport.AutoScrollPosition.Y == -max, "Overscroll did not clamp to bottom");
-            SidebarTouchScroll.ScrollViewport(viewport, -20);
+            SidebarTouchScroll.ScrollViewport(viewport, new Point(0, -20));
             Check(viewport.AutoScrollPosition.Y == -max + 20, "Reversing at bottom did not move immediately");
-            SidebarTouchScroll.ScrollViewport(viewport, -2000);
+            SidebarTouchScroll.ScrollViewport(viewport, new Point(0, -2000));
             Check(viewport.AutoScrollPosition.Y == 0, "Overscroll did not clamp to top");
+
+            viewport.AutoScrollPosition = new Point(0, 35);
+            SidebarTouchScroll.ScrollViewport(viewport, new Point(30, 0));
+            Check(viewport.AutoScrollPosition == new Point(-30, -35), "Horizontal motion disturbed vertical offset");
+            SidebarTouchScroll.ScrollViewport(viewport, new Point(2000, 0));
+            int maxX = viewport.HorizontalScroll.Maximum - viewport.HorizontalScroll.LargeChange + 1;
+            Check(viewport.AutoScrollPosition == new Point(-maxX, -35), "Horizontal overscroll did not clamp to the right");
+            SidebarTouchScroll.ScrollViewport(viewport, new Point(-2000, 0));
+            Check(viewport.AutoScrollPosition == new Point(0, -35), "Horizontal overscroll did not clamp to the left");
+            viewport.AutoScrollPosition = Point.Empty;
 
             viewport.Visible = false;
             Check(!SidebarTouchScroll.CanScroll(viewport), "Hidden tab accepted scroll");
-            SidebarTouchScroll.ScrollViewport(viewport, 50);
+            SidebarTouchScroll.ScrollViewport(viewport, new Point(0, 50));
             Check(viewport.AutoScrollPosition.Y == 0, "Hidden viewport moved");
             viewport.Visible = true;
             window.ClientSize = new Size(540, 680);
             Application.DoEvents();
             Check(!SidebarTouchScroll.CanScroll(viewport), "All content fits but touch would be consumed");
-            SidebarTouchScroll.ScrollViewport(viewport, 100);
+            SidebarTouchScroll.ScrollViewport(viewport, new Point(0, 100));
             Check(viewport.AutoScrollPosition.Y == 0, "Non-overflowing tab moved");
             Check(action.Focus(), "Adjacent control could not still receive keyboard focus");
         }
