@@ -15,6 +15,8 @@ namespace MissionPlanner.Controls
         private readonly ToolTip messageTooltip = new ToolTip();
         private List<(DateTime time, string message, byte severity)> messages = new List<(DateTime, string, byte)>();
         private const int SingleLineHeight = 26;
+        private const int RowPadding = 4;
+        private const int MessageTextLeft = 130;
         private int itemHeight = SingleLineHeight;
         private bool autoScroll = true;
         private Font displayFont;
@@ -88,6 +90,7 @@ namespace MissionPlanner.Controls
             this.containerPanel.Dock = DockStyle.Fill;
             this.containerPanel.Name = "containerPanel";
             this.containerPanel.Paint += ContainerPanel_Paint;
+            this.containerPanel.SizeChanged += ContainerPanel_SizeChanged;
             this.containerPanel.MouseWheel += ContainerPanel_MouseWheel;
             this.containerPanel.MouseDown += ContainerPanel_MouseDown;
             this.containerPanel.MouseEnter += ContainerPanel_MouseEnter;
@@ -206,12 +209,20 @@ namespace MissionPlanner.Controls
             return fits ? (bilingual, null) : (original, translation);
         }
 
+        private int MessageTextWidth => Math.Max(0, containerPanel.ClientSize.Width - MessageTextLeft - RowPadding);
+
         private void UpdateRowHeight()
         {
-            // Keep scroll positioning in whole rows, with space for an annotation whenever the list uses one.
-            itemHeight = messages.Exists(row => !string.IsNullOrEmpty(DisplayTranslation(row)))
-                ? Math.Max(SingleLineHeight, displayFont.Height * 2 + 6)
-                : SingleLineHeight;
+            itemHeight = SingleLineHeight;
+            if (DisplaySuffix == null || displayFont == null || messages.Count == 0)
+                return;
+
+            using (var graphics = containerPanel.CreateGraphics())
+            {
+                int width = MessageTextWidth;
+                if (messages.Exists(row => RowDisplayText(row, graphics, width).secondLine != null))
+                    itemHeight = Math.Max(SingleLineHeight, displayFont.Height * 2 + 6);
+            }
         }
 
         private static string LocalizedDiagnosticBadge(byte severity, string original)
@@ -382,18 +393,7 @@ namespace MissionPlanner.Controls
             UpdateRowHeight();
             UpdateScrollBar();
 
-            if (autoScroll && messages.Count > 0)
-            {
-                int maxScroll = Math.Max(0, scrollBar.Maximum - scrollBar.LargeChange + 1);
-                if (scrollBar.Value != maxScroll)
-                    scrollBar.Value = maxScroll;
-            }
-            else if (dropped > 0)
-            {
-                // Scrolled up reading: keep the same messages in view rather than moving them up a row each time.
-                TopIndex = topIndex - dropped;
-            }
-
+            RestoreScrollPosition(topIndex - dropped);
             containerPanel.Invalidate();
         }
 
@@ -437,10 +437,22 @@ namespace MissionPlanner.Controls
             }
         }
 
-        protected override void OnResize(EventArgs e)
+        private void RestoreScrollPosition(int topIndex)
         {
-            base.OnResize(e);
+            if (!scrollBar.Enabled)
+                return;
+
+            int maxScroll = Math.Max(0, scrollBar.Maximum - scrollBar.LargeChange + 1);
+            scrollBar.Value = autoScroll ? maxScroll : Math.Max(scrollBar.Minimum, Math.Min(topIndex, maxScroll));
+        }
+
+        private void ContainerPanel_SizeChanged(object sender, EventArgs e)
+        {
+            int topIndex = TopIndex;
+            SetHoverIndex(-1);
+            UpdateRowHeight();
             UpdateScrollBar();
+            RestoreScrollPosition(topIndex);
             containerPanel.Invalidate();
         }
 
@@ -531,9 +543,7 @@ namespace MissionPlanner.Controls
                 g.DrawLine(pen, 0, y + itemHeight - 1, containerPanel.Width, y + itemHeight - 1);
             }
 
-            int padding = 4;
-            const int messageX = 130;
-            float messageWidth = Math.Max(0, containerPanel.Width - messageX - padding);
+            float messageWidth = MessageTextWidth;
             var body = RowDisplayText(msg, g, messageWidth);
             int firstLineHeight = body.secondLine == null ? itemHeight : displayFont.Height + 4;
             int textY = y + (firstLineHeight - displayFont.Height) / 2;
@@ -542,7 +552,7 @@ namespace MissionPlanner.Controls
             string timeStr = msg.time.ToString("HH:mm:ss");
             using (var brush = new SolidBrush(Color.FromArgb(160, timestampColor)))
             {
-                g.DrawString(timeStr, displayFont, brush, padding, textY);
+                g.DrawString(timeStr, displayFont, brush, RowPadding, textY);
             }
 
             // Draw severity badge
@@ -564,13 +574,13 @@ namespace MissionPlanner.Controls
             {
                 if (messageWidth > 0)
                 {
-                    var messageRect = new RectangleF(messageX, textY, messageWidth, displayFont.Height);
+                    var messageRect = new RectangleF(MessageTextLeft, textY, messageWidth, displayFont.Height);
                     g.DrawString(body.firstLine, displayFont, brush, messageRect, messageFormat);
                 }
                 if (body.secondLine != null)
                 {
-                    var annotationRect = new RectangleF(padding, y + firstLineHeight,
-                        Math.Max(0, containerPanel.Width - 2 * padding), displayFont.Height);
+                    var annotationRect = new RectangleF(RowPadding, y + firstLineHeight,
+                        Math.Max(0, containerPanel.ClientSize.Width - 2 * RowPadding), displayFont.Height);
                     g.DrawString(body.secondLine, displayFont, brush, annotationRect, messageFormat);
                 }
             }
