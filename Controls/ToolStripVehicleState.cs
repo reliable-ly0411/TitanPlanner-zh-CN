@@ -41,6 +41,7 @@ namespace MissionPlanner.Controls
         private List<string> _favoriteModes = new List<string>();
         private List<string> _fltModes = new List<string>();
         // the connected vehicle's firmware and its modes: the pins the toolbar shows (RefreshVehicleModes)
+        private MAVState _modeVehicle;
         private ArduPilot.Firmwares? _vehicleFirmware;
         private bool _vehicleQuadPlane;
         private HashSet<string> _vehicleModes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -586,6 +587,7 @@ namespace MissionPlanner.Controls
         private void RefreshVehicleModes()
         {
             var mav = MainV2.comPort?.MAV;
+            _modeVehicle = mav;
             var firmware = mav?.cs?.firmware;
             _vehicleFirmware = firmware;
             _vehicleQuadPlane = ArduPilot.Common.IsQuadPlane(mav);
@@ -848,7 +850,7 @@ namespace MissionPlanner.Controls
         /// Refreshes the vehicle's configured FLTMODE1-6 (MODE1-6) list. These are shown
         /// at the top of the mode dropdown in configured order. Only updates if changed.
         /// </summary>
-        private void RefreshVehicleFltModes()
+        private void RefreshVehicleFltModes(bool refreshToolbar = true)
         {
             var vehicleModes = GetVehicleFltModes();
 
@@ -860,7 +862,7 @@ namespace MissionPlanner.Controls
             _modeDropdown.SetFltModes(_fltModes);
 
             // with Pin All the toolbar follows the configured modes
-            if (_pinAllFltModes)
+            if (refreshToolbar && _pinAllFltModes)
             {
                 _visiblePinnedCount = ToolbarModes().Count;
                 UpdatePinnedButtons();
@@ -976,18 +978,13 @@ namespace MissionPlanner.Controls
                 // Only update state if connected
                 if (isConnected)
                 {
-                    var cs = MainV2.comPort?.MAV?.cs;
+                    var mav = MainV2.comPort?.MAV;
+                    var cs = mav?.cs;
 
-                    // Another vehicle (a copter after a plane) without disconnecting, or a plane found to be a
-                    // quadplane (its parameters arriving, Q_ENABLE changed): its own modes on the toolbar
-                    if (cs != null && (cs.firmware != _vehicleFirmware ||
-                                       ArduPilot.Common.IsQuadPlane(MainV2.comPort.MAV) != _vehicleQuadPlane))
-                    {
-                        RefreshVehicleModes();
-                        _visiblePinnedCount = ToolbarModes().Count;
-                        UpdatePinnedButtons();
-                        AdjustWidthToAvailableSpace();
-                    }
+                    // The selected vehicle can change without disconnecting, even with the same firmware.
+                    if (cs != null && (!ReferenceEquals(mav, _modeVehicle) || cs.firmware != _vehicleFirmware ||
+                                       ArduPilot.Common.IsQuadPlane(mav) != _vehicleQuadPlane))
+                        RefreshVehicleModeControls();
 
                     // Update arm state
                     bool isArmed = cs?.armed ?? false;
@@ -1110,14 +1107,7 @@ namespace MissionPlanner.Controls
                 _lastArmedState = isArmed;
                 UpdateArmButtonAppearance(isArmed);
 
-                // Show the user's pinned modes that this vehicle has on the toolbar
-                RefreshVehicleModes();
-                _visiblePinnedCount = ToolbarModes().Count;
-                UpdatePinnedButtons();
-
-                // Load the vehicle's configured modes (FLTMODE1-6 / MODE1-6) for dropdown ordering
-                RefreshVehicleFltModes();
-                AdjustWidthToAvailableSpace();
+                RefreshVehicleModeControls();
             }
             else
             {
@@ -1140,10 +1130,20 @@ namespace MissionPlanner.Controls
                 _gpsDopLabel.Text = "H: -- | V: --";
                 try { _gpsSatsLabel.ForeColor = ThemeManager.TextColor; } catch { _gpsSatsLabel.ForeColor = Color.White; }
                 // Clear the vehicle FLTMODE list (pinned modes are user settings and persist)
+                _modeVehicle = null;
                 _fltModes.Clear();
                 _modeDropdown.SetFltModes(_fltModes);
                 _modeDropdown.ClosePopup();
             }
+        }
+
+        private void RefreshVehicleModeControls()
+        {
+            RefreshVehicleModes();
+            RefreshVehicleFltModes(refreshToolbar: false);
+            _visiblePinnedCount = ToolbarModes().Count;
+            UpdatePinnedButtons();
+            AdjustWidthToAvailableSpace();
         }
 
         private void UpdateModeDisplay(string mode, string displayText)
@@ -1437,6 +1437,39 @@ namespace MissionPlanner.Controls
             ShowDropdown();
         }
 
+        internal static ModeMenuPresentation GetModeMenuPresentation(ArduPilot.Firmwares? firmware,
+            MAVLink.MAV_TYPE? vehicleType)
+        {
+            switch (firmware)
+            {
+                case ArduPilot.Firmwares.ArduCopter2:
+                    return ModeMenuPresentation.Hover;
+                case ArduPilot.Firmwares.ArduPlane:
+                    // QLOITER is a separate mode; LOITER operates in the fixed-wing profile.
+                    return ModeMenuPresentation.Circle;
+                case ArduPilot.Firmwares.ArduRover:
+                    return ModeMenuPresentation.Rover;
+                case ArduPilot.Firmwares.ArduTracker:
+                    return ModeMenuPresentation.Tracker;
+                case ArduPilot.Firmwares.PX4:
+                    switch (vehicleType)
+                    {
+                        case MAVLink.MAV_TYPE.FIXED_WING:
+                            return ModeMenuPresentation.Circle;
+                        case MAVLink.MAV_TYPE.QUADROTOR:
+                        case MAVLink.MAV_TYPE.COAXIAL:
+                        case MAVLink.MAV_TYPE.HELICOPTER: // PX4 helicopter Hold uses multicopter semantics.
+                        case MAVLink.MAV_TYPE.HEXAROTOR:
+                        case MAVLink.MAV_TYPE.OCTOROTOR:
+                        case MAVLink.MAV_TYPE.TRICOPTER:
+                            return ModeMenuPresentation.Hover;
+                    }
+                    break;
+            }
+            // A PX4 VTOL's type alone does not identify its current flight phase.
+            return ModeMenuPresentation.Unspecified;
+        }
+
         private void ShowDropdown()
         {
             if (_isDropdownOpen)
@@ -1474,7 +1507,9 @@ namespace MissionPlanner.Controls
             // Load modes
             try
             {
-                var modesList = ArduPilot.Common.getModesList(MainV2.comPort?.MAV);
+                var mav = MainV2.comPort?.MAV;
+                _popup.MenuPresentation = GetModeMenuPresentation(mav?.cs?.firmware, mav?.aptype);
+                var modesList = ArduPilot.Common.getModesList(mav);
                 _popup.SetModes(modesList);
             }
             catch { }
@@ -1587,6 +1622,8 @@ namespace MissionPlanner.Controls
 
         public string CurrentMode { get; set; } = "";
 
+        internal ModeMenuPresentation MenuPresentation { get; set; }
+
         public event EventHandler<string> ModeSelected;
         public event EventHandler<string> FavoriteToggled;
         public event EventHandler<string> PinToggled;
@@ -1626,7 +1663,7 @@ namespace MissionPlanner.Controls
             // "Pin All" under the configured modes: pins them all to the toolbar
             _pinAllCheck = new CheckBox
             {
-                Text = UiText.Translate("Pin All"),
+                Text = FormatMenuCaption("Pin All"),
                 AutoSize = false,
                 Width = RowWidth,
                 Height = 24,
@@ -1720,6 +1757,12 @@ namespace MissionPlanner.Controls
         {
             // Rebuild the list after the form is shown to ensure colors render properly
             RefreshModesList();
+            var rows = _modesPanel.Controls.OfType<KeyboardModeRow>().ToList();
+            var initial = rows.FirstOrDefault(row =>
+                string.Equals((string)row.Tag, CurrentMode, StringComparison.OrdinalIgnoreCase))
+                ?? rows.FirstOrDefault();
+            if (initial != null)
+                FocusModeRow(initial);
             _modesPanel.Invalidate(true);
             _scrollPanel.Invalidate(true);
             Invalidate(true);
@@ -1790,12 +1833,21 @@ namespace MissionPlanner.Controls
             _modesPanel.ResumeLayout(true);
         }
 
+        private static string FormatMenuCaption(string english)
+        {
+            string translated = UiText.Translate(english);
+            return System.Globalization.CultureInfo.CurrentUICulture.Name == "zh-CN" &&
+                !string.Equals(english, translated, StringComparison.Ordinal)
+                ? english + " · " + translated
+                : translated;
+        }
+
         private Label CreateSectionTitle(string text, bool first = false)
         {
             // the top title gets room from the popup's edge
             return new Label
             {
-                Text = UiText.Translate(text),
+                Text = FormatMenuCaption(text),
                 AutoSize = false,
                 Width = RowWidth,
                 Height = 20,
@@ -1808,10 +1860,88 @@ namespace MissionPlanner.Controls
             };
         }
 
+        private void FocusModeRow(KeyboardModeRow row)
+        {
+            if (row.Focus())
+                _scrollPanel.ScrollControlIntoView(row);
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.Escape)
+            {
+                Close();
+                return true;
+            }
+            if (keyData != Keys.Up && keyData != Keys.Down && keyData != Keys.Home
+                && keyData != Keys.End && keyData != Keys.Enter)
+                return base.ProcessCmdKey(ref msg, keyData);
+
+            var rows = _modesPanel.Controls.OfType<KeyboardModeRow>().ToList();
+            var index = rows.FindIndex(row => row.Focused);
+            if (keyData == Keys.Enter)
+            {
+                if (index < 0)
+                    return base.ProcessCmdKey(ref msg, keyData);
+                SelectModeRow(rows[index]);
+                return true;
+            }
+            if (rows.Count == 0)
+                return base.ProcessCmdKey(ref msg, keyData);
+
+            if (keyData == Keys.Home)
+                index = 0;
+            else if (keyData == Keys.End)
+                index = rows.Count - 1;
+            else if (keyData == Keys.Down)
+                index = Math.Min(index + 1, rows.Count - 1);
+            else
+                index = index < 0 ? rows.Count - 1 : Math.Max(index - 1, 0);
+
+            FocusModeRow(rows[index]);
+            return true;
+        }
+
+        private void SelectModeRow(KeyboardModeRow row)
+        {
+            ModeSelected?.Invoke(this, (string)row.Tag);
+        }
+
+        private sealed class KeyboardModeRow : Panel
+        {
+            public KeyboardModeRow()
+            {
+                SetStyle(ControlStyles.Selectable, true);
+                TabStop = true;
+            }
+
+            protected override void OnGotFocus(EventArgs e)
+            {
+                base.OnGotFocus(e);
+                Invalidate();
+            }
+
+            protected override void OnLostFocus(EventArgs e)
+            {
+                base.OnLostFocus(e);
+                Invalidate();
+            }
+
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                base.OnPaint(e);
+                if (Focused && Width > 2 && Height > 2)
+                    ControlPaint.DrawFocusRectangle(e.Graphics,
+                        new Rectangle(1, 1, Width - 2, Height - 2));
+            }
+        }
+
         private Panel CreateModeRow(KeyValuePair<int, string> mode, bool showStar, bool showPin = true)
         {
-            var row = new Panel
+            var row = new KeyboardModeRow
             {
+                Tag = mode.Value,
+                TabIndex = _modesPanel.Controls.Count,
                 Width = RowWidth,
                 Height = 28,
                 Margin = new Padding(0, 1, 0, 1),
@@ -1827,7 +1957,7 @@ namespace MissionPlanner.Controls
             // Mode name label
             var modeLabel = new Label
             {
-                Text = FlightModeDisplay.EnglishThenChinese(mode.Value),
+                Text = FlightModeDisplay.EnglishThenChinese(mode.Value, MenuPresentation),
                 UseMnemonic = false,
                 AutoSize = false,
                 Left = 0,
@@ -1895,8 +2025,8 @@ namespace MissionPlanner.Controls
             };
 
             // Click handlers
-            row.Click += (s, e) => ModeSelected?.Invoke(this, mode.Value);
-            modeLabel.Click += (s, e) => ModeSelected?.Invoke(this, mode.Value);
+            row.Click += (s, e) => SelectModeRow(row);
+            modeLabel.Click += (s, e) => SelectModeRow(row);
             pinLabel.Click += (s, e) => {
                 PinToggled?.Invoke(this, mode.Value);
             };

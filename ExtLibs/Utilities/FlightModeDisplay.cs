@@ -3,6 +3,15 @@ using System.Collections.Generic;
 
 namespace MissionPlanner.Utilities
 {
+    public enum ModeMenuPresentation
+    {
+        Unspecified,
+        Hover,
+        Circle,
+        Rover,
+        Tracker
+    }
+
     /// <summary>Presentation only: the source mode remains available for commands and comparisons.</summary>
     public sealed class FlightModeDisplay
     {
@@ -36,10 +45,32 @@ namespace MissionPlanner.Utilities
         };
 
         /// <summary>Top-bar menu label only; callers must keep the raw mode for dispatch.</summary>
-        public static string EnglishThenChinese(string mode)
+        public static string EnglishThenChinese(string mode, ModeMenuPresentation presentation = ModeMenuPresentation.Unspecified)
         {
             if (string.IsNullOrEmpty(mode) || !KnownMenuModes.Contains(mode))
                 return mode;
+
+            if (System.Globalization.CultureInfo.CurrentUICulture.Name == "zh-CN")
+            {
+                // AntennaTracker AUTO tracks a target, not a waypoint mission.
+                if (presentation == ModeMenuPresentation.Tracker
+                    && string.Equals(mode, "Auto", StringComparison.Ordinal))
+                    return mode + " · 自动跟踪";
+
+                if (presentation == ModeMenuPresentation.Rover
+                    && string.Equals(mode, "Acro", StringComparison.Ordinal))
+                    return mode + " · 转向率与速度控制";
+
+                if (string.Equals(mode, "Loiter", StringComparison.Ordinal))
+                {
+                    switch (presentation)
+                    {
+                        case ModeMenuPresentation.Hover: return mode + " · 定点悬停";
+                        case ModeMenuPresentation.Circle: return mode + " · 定点盘旋";
+                        case ModeMenuPresentation.Rover: return mode + " · 定点驻留";
+                    }
+                }
+            }
 
             var display = FromMode(mode);
             return display.IsBilingual ? mode + " · " + display.Primary : mode;

@@ -1,12 +1,16 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using MainV2 = MissionPlanner.MainV2;
+using MAVLinkInterface = MissionPlanner.MAVLinkInterface;
 using MissionPlanner.ArduPilot;
+using MissionPlanner.Comms;
 using MissionPlanner.Controls;
 using MissionPlanner.Utilities;
 
@@ -46,6 +50,81 @@ namespace MissionPlannerTests.Controls
             finally { CultureInfo.CurrentUICulture = previous; }
         }
 
+        [TestMethod]
+        [DoNotParallelize]
+        public void ConfiguredModeRowsFollowSelectedVehicleOnAnOpenLink()
+        {
+            Exception error = null;
+            var thread = new Thread(() =>
+            {
+                var originalLink = MainV2.comPort;
+                try
+                {
+                    using (var link = new MAVLinkInterface())
+                    using (var replay = new CommsInjection())
+                    {
+                        try
+                        {
+                            link.BaseStream = replay;
+                            MainV2.comPort = link;
+                            link.compidcurrent = 1;
+                            var copter = link.MAVlist[31, 1];
+                            copter.aptype = MAVLink.MAV_TYPE.QUADROTOR;
+                            copter.cs.firmware = Firmwares.ArduCopter2;
+                            var helicopter = link.MAVlist[32, 1];
+                            helicopter.aptype = MAVLink.MAV_TYPE.HELICOPTER;
+                            helicopter.cs.firmware = Firmwares.ArduCopter2;
+                            var rover = link.MAVlist[33, 1];
+                            rover.aptype = MAVLink.MAV_TYPE.GROUND_ROVER;
+                            rover.cs.firmware = Firmwares.ArduRover;
+
+                            copter.param.Add(new MAVLink.MAVLinkParam("FLTMODE1", 0, MAVLink.MAV_PARAM_TYPE.REAL32));
+                            copter.param.Add(new MAVLink.MAVLinkParam("FLTMODE2", 5, MAVLink.MAV_PARAM_TYPE.REAL32));
+                            helicopter.param.Add(new MAVLink.MAVLinkParam("FLTMODE1", 1, MAVLink.MAV_PARAM_TYPE.REAL32));
+                            helicopter.param.Add(new MAVLink.MAVLinkParam("FLTMODE2", 0, MAVLink.MAV_PARAM_TYPE.REAL32));
+                            rover.param.Add(new MAVLink.MAVLinkParam("MODE1", 4, MAVLink.MAV_PARAM_TYPE.REAL32));
+
+                            using (var form = new Form())
+                            using (var menu = new MenuStrip())
+                            using (var host = new ToolStripVehicleState())
+                            {
+                                form.Controls.Add(menu);
+                                menu.Items.Add(host);
+                                form.Show();
+                                const BindingFlags hidden = BindingFlags.Instance | BindingFlags.NonPublic;
+                                var hostType = typeof(ToolStripVehicleState);
+                                ((System.Windows.Forms.Timer)hostType.GetField("_updateTimer", hidden).GetValue(host)).Stop();
+                                var tick = hostType.GetMethod("UpdateTimer_Tick", hidden);
+                                var button = hostType.GetField("_modeDropdown", hidden).GetValue(host);
+                                var configured = button.GetType().GetField("_fltModes", hidden);
+
+                                void CheckRows(uint sysid, params string[] expected)
+                                {
+                                    link.sysidcurrent = sysid;
+                                    Assert.AreEqual(sysid, link.MAV.sysid, "Selected replay vehicle");
+                                    tick.Invoke(host, new object[] { null, EventArgs.Empty });
+                                    var actual = (List<string>)configured.GetValue(button);
+                                    CollectionAssert.AreEqual(expected, actual,
+                                        $"Vehicle {sysid}: expected [{string.Join(", ", expected)}], actual [{string.Join(", ", actual)}]");
+                                }
+
+                                CheckRows(31, "Stabilize", "Loiter");
+                                CheckRows(32, "Acro", "Stabilize");
+                                CheckRows(33, "Hold");
+                                CheckRows(31, "Stabilize", "Loiter");
+                            }
+                        }
+                        finally { MainV2.comPort = originalLink; }
+                    }
+                }
+                catch (Exception ex) { error = ex; }
+            }) { IsBackground = true };
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+            Assert.IsTrue(thread.Join(TimeSpan.FromSeconds(30)), "Vehicle switch fixture timed out");
+            if (error != null) Assert.Fail(error.ToString());
+        }
+
         [DataTestMethod]
         [DataRow("zh-CN")]
         [DataRow("zh-Hans")]
@@ -73,9 +152,27 @@ namespace MissionPlannerTests.Controls
                         type.GetMethod("SetFltModes").Invoke(popup, new object[] { new List<string> { longMode } });
                         type.GetMethod("SetModes").Invoke(popup, new object[] { rawModes });
 
-                        string[] titles = panel.Controls.OfType<Label>().Select(l => l.Text).ToArray();
-                        CollectionAssert.AreEqual(new[] { UiText.Translate("Configured modes"), UiText.Translate("Flight modes") }, titles);
-                        Assert.AreEqual(UiText.Translate("Pin All"), panel.Controls.OfType<CheckBox>().Single().Text);
+                        var titles = panel.Controls.OfType<Label>().ToArray();
+                        var pinAll = panel.Controls.OfType<CheckBox>().Single();
+                        var enhanced = language == "zh-CN";
+                        CollectionAssert.AreEqual(enhanced
+                            ? new[] { "Configured modes · 已配置模式", "Flight modes · 飞行模式" }
+                            : new[] { "Configured modes", "Flight modes" }, titles.Select(l => l.Text).ToArray());
+                        Assert.AreEqual(enhanced ? "Pin All · 全部固定" : "Pin All", pinAll.Text);
+                        foreach (var control in titles.Cast<Control>().Concat(new[] { pinAll }))
+                        {
+                            foreach (float scale in new[] { 1f, 1.25f, 1.5f, 2f })
+                            {
+                                using (var font = new Font(control.Font.FontFamily, control.Font.Size * scale, control.Font.Style))
+                                {
+                                    var text = TextRenderer.MeasureText(control.Text, font);
+                                    int inset = control.Padding.Horizontal + (control is CheckBox ? 22 : 0);
+                                    Assert.IsTrue(text.Width <= (control.Width - inset) * scale &&
+                                        text.Height <= control.Height * scale,
+                                        language + ": " + control.Text + " at " + scale);
+                                }
+                            }
+                        }
                         var rows = panel.Controls.OfType<Panel>().Where(p => p.Controls.Count != 0).ToArray();
                         var labels = rows.Select(r => r.Controls.OfType<Label>().First()).ToArray();
                         CollectionAssert.AreEqual(new[] { longMode, "Acro", "Settings" }, labels.Select(l => (string)l.Tag).ToArray());
@@ -100,6 +197,17 @@ namespace MissionPlannerTests.Controls
                         click.Invoke(rows[1].Controls.OfType<Label>().Single(l => l.Text == "☆"), new object[] { EventArgs.Empty });
                         CollectionAssert.AreEqual(new[] { "select:" + longMode, "pin:" + longMode, "favorite:Acro" }, actual.ToArray());
                         CollectionAssert.AreEqual(new[] { 25, 1, 65000 }, rawModes.Select(x => x.Key).ToArray());
+                        var pinAllEvents = new List<bool>();
+                        EventHandler<bool> pinEverything = (sender, value) => pinAllEvents.Add(value);
+                        type.GetEvent("PinAllToggled").AddEventHandler(popup, pinEverything);
+                        _ = popup.Handle; // required for the real checkbox's deferred BeginInvoke
+                        type.GetMethod("SetPinAll").Invoke(popup, new object[] { true });
+                        Application.DoEvents();
+                        Assert.IsTrue(pinAll.Checked);
+                        Assert.AreEqual(0, pinAllEvents.Count, "Rebuild must not signal a user toggle");
+                        pinAll.Checked = false;
+                        Application.DoEvents();
+                        CollectionAssert.AreEqual(new[] { false }, pinAllEvents.ToArray());
                     }
                 }
                 catch (Exception ex) { error = ex; }
@@ -107,6 +215,53 @@ namespace MissionPlannerTests.Controls
             thread.SetApartmentState(ApartmentState.STA);
             thread.Start();
             Assert.IsTrue(thread.Join(TimeSpan.FromSeconds(30)), "Top-bar popup fixture timed out");
+            if (error != null) Assert.Fail(error.ToString());
+        }
+
+        [DataTestMethod]
+        [DataRow("zh-CN", "Auto · 自动跟踪")]
+        [DataRow("zh-Hans", "Auto")]
+        [DataRow("en-US", "Auto")]
+        public void TrackerAutoPopupUsesContextWithoutChangingModesOrSelection(string language, string label)
+        {
+            Exception error = null;
+            var thread = new Thread(() =>
+            {
+                try
+                {
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+                    var modes = Common.getModesList(Firmwares.ArduTracker);
+                    var expected = modes.ToArray();
+                    Assert.AreEqual("Auto", modes.Single(mode => mode.Key == 10).Value);
+                    var assembly = typeof(ToolStripVehicleState).Assembly;
+                    var button = assembly.GetType("MissionPlanner.Controls.ModeDropdownButton", true);
+                    var popupType = assembly.GetType("MissionPlanner.Controls.ModeDropdownPopup", true);
+                    const BindingFlags hidden = BindingFlags.Instance | BindingFlags.NonPublic;
+                    var context = button.GetMethod("GetModeMenuPresentation", BindingFlags.Static | BindingFlags.NonPublic)
+                        .Invoke(null, new object[] { Firmwares.ArduTracker, MAVLink.MAV_TYPE.ANTENNA_TRACKER });
+                    using (var popup = (Form)Activator.CreateInstance(popupType, true))
+                    {
+                        popupType.GetProperty("MenuPresentation", hidden).SetValue(popup, context);
+                        popupType.GetMethod("SetModes").Invoke(popup, new object[] { modes });
+                        var panel = (FlowLayoutPanel)popupType.GetField("_modesPanel", hidden).GetValue(popup);
+                        var auto = panel.Controls.OfType<Panel>()
+                            .Select(row => row.Controls.OfType<Label>().FirstOrDefault())
+                            .Single(item => (string)item?.Tag == "Auto");
+                        Assert.AreEqual(label, auto.Text);
+                        Assert.AreEqual(expected.Length, panel.Controls.OfType<Panel>().Count(row => row.Controls.OfType<Label>().Any()));
+                        string selected = null;
+                        popupType.GetEvent("ModeSelected").AddEventHandler(popup,
+                            new EventHandler<string>((sender, raw) => selected = raw));
+                        typeof(Control).GetMethod("OnClick", hidden).Invoke(auto, new object[] { EventArgs.Empty });
+                        Assert.AreEqual("Auto", selected, "Selection uses the raw label; no command is dispatched by this fixture");
+                        CollectionAssert.AreEqual(expected, modes.ToArray());
+                    }
+                }
+                catch (Exception ex) { error = ex; }
+            }) { IsBackground = true };
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+            Assert.IsTrue(thread.Join(TimeSpan.FromSeconds(30)), "Tracker popup fixture timed out");
             if (error != null) Assert.Fail(error.ToString());
         }
 
