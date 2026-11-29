@@ -2436,6 +2436,18 @@
     <value>相机变焦</value>
     <comment>"Camera Zoom"</comment>
   </data>
+  <data name="85e6a019acfc83f926e83221c2ca18e1d4cb02b356bb4ee4732dfb21f95c4993" xml:space="preserve">
+    <value>禁用</value>
+    <comment>"Camera shutter: Disable"</comment>
+  </data>
+  <data name="3035ee7e61d9ec24a8b2e64134dd028342d76a7581007083263c2507a27ecbc2" xml:space="preserve">
+    <value>继电器</value>
+    <comment>"Camera shutter: Relay"</comment>
+  </data>
+  <data name="096e661aa86af126cf0994ba29d7ba20b41db35a6c7be7779c6f5715ac0f522c" xml:space="preserve">
+    <value>晶体管</value>
+    <comment>"Camera shutter: Transistor"</comment>
+  </data>
   <data name="54698fcac28e0796e0135d7631d6bf259554458a324dd7dab72f881e17e67b43" xml:space="preserve">
     <value>相机顶部朝前</value>
     <comment>"Camera top facing forward"</comment>
