@@ -7,7 +7,7 @@ namespace MissionPlanner.Controls
 {
     internal static class ComboBoxPopup
     {
-        internal static void FitInWorkingArea(ComboBox combo, bool preferAbove = false)
+        internal static void FitInWorkingArea(ComboBox combo, bool preferAbove = false, int bottomMargin = 0)
         {
             var info = new ComboBoxInfo { Size = Marshal.SizeOf(typeof(ComboBoxInfo)) };
             NativeRect rectangle;
@@ -15,10 +15,11 @@ namespace MissionPlanner.Controls
 
             var area = Screen.FromControl(combo).WorkingArea;
             int width = Math.Min(rectangle.Right - rectangle.Left, area.Width);
-            int height = Math.Min(rectangle.Bottom - rectangle.Top, area.Height);
+            int bottom = area.Bottom - bottomMargin;
+            int height = Math.Min(rectangle.Bottom - rectangle.Top, bottom - area.Top);
             int x = Math.Max(area.Left, Math.Min(rectangle.Left, area.Right - width));
-            int y = Math.Max(area.Top, Math.Min(rectangle.Top, area.Bottom - height));
-            if (preferAbove && rectangle.Bottom > area.Bottom)
+            int y = Math.Max(area.Top, Math.Min(rectangle.Top, bottom - height));
+            if (preferAbove && rectangle.Bottom > bottom)
             {
                 int above = combo.RectangleToScreen(combo.ClientRectangle).Top - height;
                 if (above >= area.Top)
