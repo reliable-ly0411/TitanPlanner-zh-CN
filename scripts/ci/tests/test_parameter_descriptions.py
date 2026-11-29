@@ -192,8 +192,8 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(36004, len(descriptions))
-        self.assertEqual(9574, len({(f, p) for f, v, p in descriptions}))
+        self.assertEqual(36008, len(descriptions))
+        self.assertEqual(9578, len({(f, p) for f, v, p in descriptions}))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
         self.assertEqual({'Rover': 636, 'Sub': 1271, 'Tracker': 355}, descriptions_472)
         for note in notes:
