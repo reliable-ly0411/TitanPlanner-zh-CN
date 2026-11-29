@@ -1879,7 +1879,7 @@
     <comment>"Beta set to "</comment>
   </data>
   <data name="eedf3216f00aefe908205c488fbfa1833ddb9261f883904e5492295d11bc57cc" xml:space="preserve">
-    <value>频率区间数</value>
+    <value>幂次</value>
     <comment>"Bins"</comment>
   </data>
   <data name="448fd26c991c6b2153c1afc48477a3ad24ceafb50d7d2a799f8fa729e3eeaaf7" xml:space="preserve">
@@ -4489,9 +4489,17 @@ Ctrl+O 从文件加载</value>
     <value>围栏 (FENCE)</value>
     <comment>"FENCE"</comment>
   </data>
+  <data name="94fa3fe96ddeefe8e4e7f203318826a72c95c5ebe448ebb244268b1380f6a700" xml:space="preserve">
+    <value>FFT 分析</value>
+    <comment>"FFT"</comment>
+  </data>
   <data name="15fde6edd95f7323f1edd158fc777082ea5bed5cced87eed157c7655a4704bbf" xml:space="preserve">
     <value>FFT 设置</value>
     <comment>"FFT Setup"</comment>
+  </data>
+  <data name="e2a651b1196f648cc850f8cd5d2385c81d335688f6e6aeb5c463260fe57c713c" xml:space="preserve">
+    <value>FFT 点数 = 2 的 n 次方，n 为此处数值（填 10 表示 1024 点）。</value>
+    <comment>"FFT point count is 2 to this power (10 means 1024 points)."</comment>
   </data>
   <data name="f696f9afc2f13822e0091f46c92741e8f63607f9b892380a8e4d1323be265fcd" xml:space="preserve">
     <value>翻转</value>
@@ -10492,6 +10500,10 @@ Ctrl+O 从文件加载</value>
     <value>生成圆的点数</value>
     <comment>"Number of points to generate Circle"</comment>
   </data>
+  <data name="69c53a9a3952c0ff2bab4a5511db9004344b2d22dc63cd7981280059039f5fd1" xml:space="preserve">
+    <value>记录惯性测量单元（IMU）传感器数据流时采集的样本数，向下取为 32 的整数倍。此项在下次重启后生效。</value>
+    <comment>"Number of samples to take when logging streams of IMU sensor readings.  Will be rounded down to a multiple of 32. This option takes effect on the next reboot."</comment>
+  </data>
   <data name="5083a34938694bea39419bff46edebb7ecae3e8b1363e5db0cde5e5a73321d92" xml:space="preserve">
     <value>各缩放级别加载的瓦片数： </value>
     <comment>"Number of tiles loaded per zoom : "</comment>
@@ -16420,6 +16432,10 @@ http://www.magnetic-declination.com/</value>
   <data name="c14db4bb32500749623e693de22fcf84398b2ce0bd25de35ec8a9c3cc36d16d2" xml:space="preserve">
     <value>运行云台指向算法</value>
     <comment>"run the gimbal pointing algo"</comment>
+  </data>
+  <data name="f8bc5b1e57ba5c319f15da9cf1b80c78b8970f0a29659aa956c03d67708f7a4b" xml:space="preserve">
+    <value>每批采样数</value>
+    <comment>"sample count per batch"</comment>
   </data>
   <data name="4c4585e06003b287adc58931fb1e6a0b36d4b51d793a2dbea13344254fa8f12a" xml:space="preserve">
     <value>间距</value>
