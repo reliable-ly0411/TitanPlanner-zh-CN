@@ -784,6 +784,74 @@
     <value>第 3 个加速度计削波次数</value>
     <comment>"Accelerometer 3 clipping count"</comment>
   </data>
+  <data name="2396a01f029439c25b3bcf1b0b58a404ac21f06c8ddf0382fb0ad8e5f4c1266b" xml:space="preserve">
+    <value>校准失败。</value>
+    <comment>"Accelerometer calibration: Calibration FAILED"</comment>
+  </data>
+  <data name="a93cd15a5d0be87beee96812e35c7449f7d45178b80a1be0b30c055a685f8683" xml:space="preserve">
+    <value>校准已取消。</value>
+    <comment>"Accelerometer calibration: Calibration cancelled"</comment>
+  </data>
+  <data name="f01595f42d40b0fa5ec4f20a4112a831e9c0d11d46455617f363fd500574c5f6" xml:space="preserve">
+    <value>校准成功。</value>
+    <comment>"Accelerometer calibration: Calibration successful"</comment>
+  </data>
+  <data name="0133961293d1836c579de871631139a8f3c84f4475fbb0e0e72d5945f46e644d" xml:space="preserve">
+    <value>请将载具水平放置，然后按任意键。</value>
+    <comment>"Accelerometer calibration: Place vehicle level and press any key."</comment>
+  </data>
+  <data name="152fb57864215c4ad4e40610266203b75b1eba6053b58bdb25f5cb08dae7ecc8" xml:space="preserve">
+    <value>请将载具机头朝下放置，然后按任意键。</value>
+    <comment>"Accelerometer calibration: Place vehicle nose DOWN and press any key."</comment>
+  </data>
+  <data name="c64a54ba09280720137dfe32cf2fecf4550925042046d56950a84420d82d7551" xml:space="preserve">
+    <value>请将载具机头朝上放置，然后按任意键。</value>
+    <comment>"Accelerometer calibration: Place vehicle nose UP and press any key."</comment>
+  </data>
+  <data name="1539ba974aba8e1f2e9db6fcaf764fd150be9b86fc0c5cdad7ae397f195d7423" xml:space="preserve">
+    <value>请将载具翻转，顶部朝下，然后按任意键。</value>
+    <comment>"Accelerometer calibration: Place vehicle on its BACK and press any key."</comment>
+  </data>
+  <data name="9ead4f996c3fa0c6f21d72861a715c956aadfa38311b1d519718f529b79c8e91" xml:space="preserve">
+    <value>请将载具左侧朝下放置，然后按任意键。</value>
+    <comment>"Accelerometer calibration: Place vehicle on its LEFT side and press any key."</comment>
+  </data>
+  <data name="404171a093b594efc997d24adcbc109c6c7484b4fe6a6c1fb96517f4ab5a8f6a" xml:space="preserve">
+    <value>请将载具右侧朝下放置，然后按任意键。</value>
+    <comment>"Accelerometer calibration: Place vehicle on its RIGHT side and press any key."</comment>
+  </data>
+  <data name="08f728d27d98d3cc7c6abc2b2f9b0f33042458f7e482996c4c5d337cba334f4e" xml:space="preserve">
+    <value>请将载具翻转，顶部朝下。</value>
+    <comment>"Accelerometer calibration: Please place vehicle BACK"</comment>
+  </data>
+  <data name="80b1036163edda975da8cf1fa6a1e874bd83d64d512471bc9cd1ba616bceb9a5" xml:space="preserve">
+    <value>校准失败。</value>
+    <comment>"Accelerometer calibration: Please place vehicle FAILED"</comment>
+  </data>
+  <data name="2d855463aae8f90e109dab5a5d174ebb83c95bf3a958289b56a4d4fa1db1f919" xml:space="preserve">
+    <value>请将载具左侧朝下放置。</value>
+    <comment>"Accelerometer calibration: Please place vehicle LEFT"</comment>
+  </data>
+  <data name="30c2ed02e642f4bad82ce756d1f3da6927e482f816a0d8a76451c3febe76c33b" xml:space="preserve">
+    <value>请将载具水平放置。</value>
+    <comment>"Accelerometer calibration: Please place vehicle LEVEL"</comment>
+  </data>
+  <data name="9226d6c976171e18a0f16be211cf83e1957a8e0bd78ea5f796986d798dc96a4f" xml:space="preserve">
+    <value>请将载具机头朝下放置。</value>
+    <comment>"Accelerometer calibration: Please place vehicle NOSEDOWN"</comment>
+  </data>
+  <data name="bc9e84127840bd872766165b380db0211e6eb648ddb53ce0c6b18929f0754b5d" xml:space="preserve">
+    <value>请将载具机头朝上放置。</value>
+    <comment>"Accelerometer calibration: Please place vehicle NOSEUP"</comment>
+  </data>
+  <data name="f2992d2d9c6c59e48f7524ec071a2d740fb5086d66ea017801de50cdf89fb235" xml:space="preserve">
+    <value>请将载具右侧朝下放置。</value>
+    <comment>"Accelerometer calibration: Please place vehicle RIGHT"</comment>
+  </data>
+  <data name="4d48d4c207487ead605b24809d6976b424d3c35cd10c05fad78fc15e152eb01f" xml:space="preserve">
+    <value>校准成功。</value>
+    <comment>"Accelerometer calibration: Please place vehicle SUCCESS"</comment>
+  </data>
   <data name="89713b9c9c1b8f659c9f49db25e4a47886dd673fee248c3f650391f09a759cef" xml:space="preserve">
     <value>接受</value>
     <comment>"Accept"</comment>
