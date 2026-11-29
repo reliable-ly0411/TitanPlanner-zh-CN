@@ -249,6 +249,8 @@ Visual-stick-controls Radio Calibration UI with upstream's reversing logic; poli
 ## Other Setup Pages
 Enhanced Simplified Chinese labels verified ESC protocols, flight modes and failsafe actions in Initial Setup, with dropdowns sized for the displayed options. The ESC calibration page wraps instructions above the button and keeps output settings accessible in compact windows.
 
+The six-position accelerometer wizard displays verified orientation prompts and results in Enhanced Simplified Chinese.
+
 GUI cleanups across Accelerometer Calibration, Compass, Failsafe, Flight Modes, Initial Setup Serial; Battery Monitor pages merged into one unified screen; voltage/current calibration enabled regardless of selected sensor. Flight Modes shows its modes and RC Options in side-by-side boxes and writes each change as it is made, with no Save button. The Planner settings page packs its boxes into equal-width columns across the whole window, with a Keyboard Shortcuts box across the bottom listing every shortcut by where it works. The settings page batches layout when listing shortcuts and opening the page.
 
 In Simplified Chinese 2, the Serial page translates matching ArduCopter and ArduPlane protocol entries for disabled ports, rangefinders, optical flow, NMEA output and scripting.
