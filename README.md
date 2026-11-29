@@ -63,6 +63,8 @@ This fork implements every feature we've always yearned for with considerable UI
 
 On compact Windows screens, the default flight-data HUD leaves room for Actions, Messages and Status without moving the HUD/map divider.
 
+The Map & Display section in Ground Station Settings has a GDI+ option for the flight-data HUD. Restart the application after changing the option.
+
 ---
 
 ## Installation
