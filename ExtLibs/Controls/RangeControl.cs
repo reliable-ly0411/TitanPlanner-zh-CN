@@ -111,7 +111,7 @@ namespace MissionPlanner.Controls
         private float _minrange = 0;
         private float _maxrange = 10;
         private float _increment = 1;
-        private bool intrackbarchange = false;
+        private bool updatingControls;
 
         #region Interface Properties
 
@@ -233,6 +233,7 @@ namespace MissionPlanner.Controls
 
         public void AttachEvents()
         {
+            DeAttachEvents();
             numericUpDown1.ValueChanged += numericUpDown1_ValueChanged;
             trackBar1.ValueChanged += trackBar1_ValueChanged;
         }
@@ -254,10 +255,20 @@ namespace MissionPlanner.Controls
 
         protected void numericUpDown1_ValueChanged(object sender, EventArgs e)
         {
-            // update trackbar value
-            if (!intrackbarchange)
-                trackBar1.Value =
-                    (int) map(numericUpDown1.Value, numericUpDown1.Minimum, numericUpDown1.Maximum, 0, 1000);
+            if (!updatingControls)
+            {
+                updatingControls = true;
+                try
+                {
+                    // The slider position is approximate. Keep the exact numeric entry.
+                    trackBar1.Value =
+                        (int) map(numericUpDown1.Value, numericUpDown1.Minimum, numericUpDown1.Maximum, 0, 1000);
+                }
+                finally
+                {
+                    updatingControls = false;
+                }
+            }
 
             // if the increment is divisible by one, always round to an int
             if ((Increment % 1) == 0)
@@ -281,9 +292,18 @@ namespace MissionPlanner.Controls
 
         protected void trackBar1_ValueChanged(object sender, EventArgs e)
         {
-            intrackbarchange = true;
-            numericUpDown1.Value = map(trackBar1.Value, 0, 1000, numericUpDown1.Minimum, numericUpDown1.Maximum);
-            intrackbarchange = false;
+            if (updatingControls)
+                return;
+
+            updatingControls = true;
+            try
+            {
+                numericUpDown1.Value = map(trackBar1.Value, 0, 1000, numericUpDown1.Minimum, numericUpDown1.Maximum);
+            }
+            finally
+            {
+                updatingControls = false;
+            }
         }
 
         #endregion
