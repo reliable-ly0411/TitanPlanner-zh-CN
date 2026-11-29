@@ -106,40 +106,32 @@ internal static class ParameterTableProbe
                 }
                 filter.Invoke(view, new object[] { "[" });
                 filter.Invoke(view, new object[] { "" });
+                var row = grid.Rows[0];
+                int defaultHeight = row.Height;
                 var apply = viewType.GetMethod("ApplyParameterDescriptionToRow", flags);
-                apply.Invoke(view, new object[] { grid.Rows[0], text });
-                Check(grid.AutoSizeRowsMode == DataGridViewAutoSizeRowsMode.DisplayedCellsExceptHeaders, "visible rows size to complete text");
-                foreach (var scale in new[] { 1.0f, 1.25f, 1.5f, 2.0f })
-                using (var font = new Font(SystemFonts.MessageBoxFont.FontFamily, 9f * scale))
+                apply.Invoke(view, new object[] { row, text });
+                Application.DoEvents();
+                Check(grid.AutoSizeRowsMode == DataGridViewAutoSizeRowsMode.None && row.Height == defaultHeight,
+                    "loading wrapped text preserves the default row height");
+                Check(((string)row.Cells["Desc"].Value).StartsWith(english, StringComparison.Ordinal), "original English is complete and first");
+                Check((string)row.Cells["Value"].Value == "123.5", "layout preserves the parameter value");
+                using (var details = (Form)viewType.GetMethod("CreateParameterDescriptionDetails", flags).Invoke(view, new object[] { row }))
                 {
-                    grid.Font = font; grid.DefaultCellStyle.Font = font; grid.RowsDefaultCellStyle.Font = font;
-                    foreach (var width in new[] { 640, 1024, 1600 })
-                    {
-                        form.ClientSize = new Size(width, 740); form.PerformLayout(); view.PerformLayout(); Application.DoEvents();
-                        grid.AutoResizeRows(DataGridViewAutoSizeRowsMode.DisplayedCellsExceptHeaders);
-                        var row = grid.Rows[0]; var preferred = row.GetPreferredHeight(row.Index, DataGridViewAutoSizeRowMode.AllCellsExceptHeader, true);
-                        Check(row.Height >= preferred, "full preferred row height at width/font " + width + "/" + scale);
-                        Check(((string)row.Cells["Desc"].Value).StartsWith(english, StringComparison.Ordinal), "original English is complete and first");
-                        Check((string)row.Cells["Value"].Value == "123.5", "layout does not edit parameter value");
-                        using (var details = (Form)viewType.GetMethod("CreateParameterDescriptionDetails", flags).Invoke(view, new object[] { row }))
-                        {
-                            var body = details.Controls.OfType<RichTextBox>().Single();
-                            Check(body.ReadOnly && body.Text.Contains(english) && body.Text.Contains("航点"), "scrollable read-only complete text for oversized rows");
-                        }
-                        if (scale == 1.0f || scale == 1.5f)
-                        using (var bitmap = new Bitmap(form.Width, form.Height))
-                        {
-                            form.DrawToBitmap(bitmap, new Rectangle(Point.Empty, form.Size));
-                            bitmap.Save(Path.Combine(results, "parameter-table-" + width + "-font-" + scale.ToString("0.00", CultureInfo.InvariantCulture) + ".png"), ImageFormat.Png);
-                        }
-                    }
+                    var body = details.Controls.OfType<RichTextBox>().Single();
+                    Check(body.ReadOnly && body.WordWrap && body.Text.Contains(english) && body.Text.Contains("航点"),
+                        "read-only details show complete wrapped text");
+                }
+                using (var bitmap = new Bitmap(form.Width, form.Height))
+                {
+                    form.DrawToBitmap(bitmap, new Rectangle(Point.Empty, form.Size));
+                    bitmap.Save(Path.Combine(results, "parameter-table.png"), ImageFormat.Png);
                 }
                 var source = new List<KeyValuePair<int, string>> { new KeyValuePair<int, string>(0, "Disabled"), new KeyValuePair<int, string>(1, "Enabled"), new KeyValuePair<int, string>(2, "VTOL approach"), new KeyValuePair<int, string>(3, "QRTL Always") };
                 var translated = (List<KeyValuePair<int, string>>)viewType.GetMethod("BilingualParameterOptions", flags).Invoke(view, new object[] { "Q_RTL_MODE", source });
                 Check(translated.Select(p => p.Key).SequenceEqual(source.Select(p => p.Key)), "dropdown numeric keys unchanged");
                 Check(translated[2].Value.StartsWith("VTOL approach / "), "dropdown retains English and adds Chinese");
             }
-            Console.WriteLine("Parameter table UI: " + assertions + " assertions passed (font scaling; actual Windows DPI must be checked separately).");
+            Console.WriteLine("Parameter table UI: " + assertions + " assertions passed.");
             return 0;
         }
         catch (Exception e) { Console.WriteLine(e); return 1; }

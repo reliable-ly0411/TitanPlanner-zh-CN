@@ -860,9 +860,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     {
                         if (IsDisposed || Params.IsDisposed || !IsCurrentDescriptionSession(session)) return;
                         foreach (var u in updates) u();
-#if !LIB
-                        Params.AutoResizeRows(DataGridViewAutoSizeRowsMode.DisplayedCellsExceptHeaders);
-#endif
                     }));
                 }
             }

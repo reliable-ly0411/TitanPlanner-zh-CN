@@ -46,7 +46,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private void InitializeParameterDescriptions()
         {
 #if !LIB
-            Params.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.DisplayedCellsExceptHeaders;
             if (!UseEnhancedParameterDescriptions) return;
             Desc.HeaderText += "（双击或 F1 展开）";
             Params.CellDoubleClick += (sender, e) =>
@@ -103,7 +102,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private Form CreateParameterDescriptionDetails(DataGridViewRow row)
         {
-            // A long bilingual paragraph may exceed the viewport even with its full preferred row height.
             var details = new Form { Text = row.Cells[Command.Index].Value?.ToString(), Width = 860, Height = 640, StartPosition = FormStartPosition.CenterParent };
             var text = new RichTextBox
             {
