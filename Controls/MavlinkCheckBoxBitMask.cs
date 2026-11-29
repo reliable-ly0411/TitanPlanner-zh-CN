@@ -128,7 +128,7 @@ namespace MissionPlanner.Controls
                 {
                     CheckBox chk = new CheckBox();
                     chk.AutoSize = true;
-                    chk.Text = displayLabel?.Invoke(list[a]) ?? list[a].Value;
+                    chk.Text = displayLabel == null ? list[a].Value : displayLabel(list[a]);
                     chk.Location = new System.Drawing.Point(leftside, top);
 
                     bottom = chk.Bottom;
