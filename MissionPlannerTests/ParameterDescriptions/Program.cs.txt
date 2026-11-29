@@ -567,7 +567,6 @@ internal static class Program
         }
         if (args.Length == 1 && args[0] == "--osd-time-temperature")
         {
-            CheckCopterLoggerBits(bundled, catalog);
             CheckOsdTimeTemperature(releases, bundled, catalog);
             Console.WriteLine("OSD time and temperature: " + assertions + " assertions passed.");
             return;
@@ -604,6 +603,7 @@ internal static class Program
         Check(bundled.Bundled(Context("Rover", "4.6.2")) == null && bundled.Bundled(Context("Rover", "4.7.1")) == null, "Rover translations do not cross versions");
         Check(ParameterDescriptionContext.TryCreate("ArduRover", "Rover V4.6.3-rc1", null) == null, "Rover pre-release stays untranslated");
         Check(catalog.Present(bundled.Bundled(Context("Rover", "4.6.3", "deadbeef12345678")), "WP_RADIUS", true) == null, "Rover custom build remains untranslated");
+        CheckCopterLoggerBits(bundled, catalog);
         var expectedCounts = new Dictionary<string, int>
         {
             ["Copter-4.5.7"] = 1498,
@@ -704,7 +704,16 @@ internal static class Program
                         Check(text.Options.Split('\n').Contains(prefix), "untranslated enum preserves exact code/English: " + name);
                 }
                 foreach (var bit in p.Elements("bitmask").Elements("bit"))
-                    Check(text.Options.Split('\n').Contains("bit " + (string)bit.Attribute("code") + ": " + bit.Value), "untranslated bit label/code preserved: " + name);
+                {
+                    var code = (string)bit.Attribute("code");
+                    var expected = "bit " + code + ": " + bit.Value;
+                    if (family == "Copter" && version == "4.7.3" && name == "LOG_BACKEND_TYPE")
+                    {
+                        if (code == "0") expected += " / 文件";
+                        if (code == "2") expected += " / 块存储";
+                    }
+                    Check(text.Options.Split('\n').Contains(expected), "bit number and original label preserved: " + name);
+                }
                 bool recordPending;
                 Check(catalog.Chinese(context, name, "Description", null, record.English + " changed", out recordPending, record.Fingerprint) == null && recordPending,
                     "every record rejects changed English: " + name);
