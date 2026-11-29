@@ -828,7 +828,7 @@ namespace MissionPlanner.GCSViews
             {
                 var me = e as MouseEventArgs;
                 if (me != null && (GetZoomInRect().Contains(me.Location) || GetZoomOutRect().Contains(me.Location) ||
-                                   _legendButton.HitTest(LegendArea(), me.Location)))
+                                   _legendButton.HitTest(MapOverlayArea(), me.Location)))
                 {
                     return; // Don't fly-to-here when double-clicking the map's buttons
                 }
@@ -866,7 +866,7 @@ namespace MissionPlanner.GCSViews
                     gMapControl1.Invalidate();
                 }
 
-                bool legendHover = _legendButton.HitTest(LegendArea(), e.Location);
+                bool legendHover = _legendButton.HitTest(MapOverlayArea(), e.Location);
                 if (_legendButton.SetHovered(legendHover))
                     gMapControl1.Invalidate();
 
@@ -907,7 +907,7 @@ namespace MissionPlanner.GCSViews
                         Zoomlevel.Value = Convert.ToDecimal(gMapControl1.ZoomTarget);
                     }
                 }
-                else if (e.Button == MouseButtons.Left && _legendButton.HitTest(LegendArea(), e.Location))
+                else if (e.Button == MouseButtons.Left && _legendButton.HitTest(MapOverlayArea(), e.Location))
                 {
                     _legendButton.Toggle();
                     gMapControl1.Invalidate();
@@ -3878,7 +3878,7 @@ namespace MissionPlanner.GCSViews
 
             hud1.doResize();
 
-            prop = new Propagation(gMapControl1);
+            prop = new Propagation(gMapControl1, () => MapOverlayArea().Width);
 
             // Set up panel collapsed states (but don't apply ratios yet)
             UpdateSplitContainerLayout();
@@ -5755,14 +5755,13 @@ namespace MissionPlanner.GCSViews
             distanceBar1.DoPaintRemote(e);
             _mapScaleBar?.DoPaintRemote(e, gMapControl1);
             DrawZoomButtons(e);
-            _legendButton.Draw(e.Graphics, LegendArea());
+            _legendButton.Draw(e.Graphics, MapOverlayArea());
         }
 
         /// <summary>
-        /// The part of the map the legend button takes its corner from: left of the zoom slider, which sits on
-        /// top of the map down its right edge.
+        /// Space for map overlays to the left of the visible zoom slider.
         /// </summary>
-        private Size LegendArea()
+        private Size MapOverlayArea()
         {
             int right = gMapControl1.Width;
             if (TRK_zoom.Visible && TRK_zoom.Parent != null)
