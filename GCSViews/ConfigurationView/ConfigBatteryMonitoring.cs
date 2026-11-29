@@ -28,8 +28,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             _content1 = new BatteryMonitorContent("BATT", () => MainV2.comPort.MAV.cs.battery_voltage, () => MainV2.comPort.MAV.cs.current);
             _content2 = new BatteryMonitorContent("BATT2", () => MainV2.comPort.MAV.cs.battery_voltage2, () => MainV2.comPort.MAV.cs.current2);
 
-            _gb1 = new BatteryMonitorGB { GroupTitle = "Battery Monitor 1", InnerControl = _content1 };
-            _gb2 = new BatteryMonitorGB { GroupTitle = "Battery Monitor 2", InnerControl = _content2 };
+            _gb1 = new BatteryMonitorGB { GroupTitle = UiText.Format($"Battery Monitor {1}"), InnerControl = _content1 };
+            _gb2 = new BatteryMonitorGB { GroupTitle = UiText.Format($"Battery Monitor {2}"), InnerControl = _content2 };
 
             _gb1.Dock = DockStyle.None;
             _gb2.Dock = DockStyle.None;
