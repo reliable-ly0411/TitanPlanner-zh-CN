@@ -27,14 +27,17 @@ namespace MissionPlanner.Controls
             viewport.VisibleChanged += (sender, args) => { if (!viewport.Visible) pan.Cancel(); };
         }
 
-        public static void Attach(ScrollableControl viewport, params Control[] safeBackgrounds)
+        public static SidebarTouchScroll Attach(ScrollableControl viewport, params Control[] safeBackgrounds)
         {
             if (Environment.OSVersion.Platform != PlatformID.Win32NT)
-                return;
+                return null;
             var controller = new SidebarTouchScroll(viewport);
             foreach (var background in safeBackgrounds)
-                new SurfaceWindow(controller, background);
+                controller.AddBackground(background);
+            return controller;
         }
+
+        public void AddBackground(Control background) => new SurfaceWindow(this, background);
 
         private bool HandlePointer(SurfaceWindow source, int message, IntPtr wParam, IntPtr lParam)
         {

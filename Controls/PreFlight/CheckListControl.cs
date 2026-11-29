@@ -19,6 +19,9 @@ namespace MissionPlanner.Controls.PreFlight
         public string configfiledefault = Settings.GetRunningDirectory() + "checklistDefault.xml";
 
         int rowcount = 0;
+#if !LIB
+        private readonly SidebarTouchScroll touchScroll;
+#endif
 
         // Change this identity together with the translations if the bundled XML changes.
         private const string StockChecklistSha256 =
@@ -91,6 +94,9 @@ namespace MissionPlanner.Controls.PreFlight
         public CheckListControl()
         {
             InitializeComponent();
+#if !LIB
+            touchScroll = SidebarTouchScroll.Attach(panel1, panel1);
+#endif
 
             try
             {
@@ -114,7 +120,8 @@ namespace MissionPlanner.Controls.PreFlight
                     return;
 
                 panel1.Visible = false;
-                panel1.Controls.Clear();
+                for (int index = panel1.Controls.Count - 1; index >= 0; index--)
+                    panel1.Controls[index].Dispose();
 
                 int y = 0;
 
@@ -216,6 +223,9 @@ namespace MissionPlanner.Controls.PreFlight
             gb.Controls.Add(tickbox);
 
             panel1.Controls.Add(gb);
+#if !LIB
+            touchScroll?.AddBackground(gb);
+#endif
 
             //Add controls to relevant control lists
             groupboxes.Add(gb);
