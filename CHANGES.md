@@ -80,6 +80,8 @@ The simulation screen keeps location and heading controls reachable in smaller w
 
 The Copter x simulation preset uses its own catalog defaults. If a required defaults file is unavailable or empty, startup reports the file and stops.
 
+Enhanced Simplified Chinese Simulation offers category filters and restores explicitly saved locations.
+
 # Branding & Theming
 
 ## Localized brand links
