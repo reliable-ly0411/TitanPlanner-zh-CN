@@ -246,6 +246,9 @@ namespace MissionPlanner.Controls
                 ("ArduCopter2", 55, "GUIDED Mode"),
                 ("ArduPlane", 55, "GUIDED Mode"),
                 ("ArduRover", 55, "GUIDED Mode"),
+                ("ArduCopter2", 68, "STABILIZE Mode"),
+                ("ArduCopter2", 69, "POSHOLD Mode"),
+                ("ArduCopter2", 70, "ALTHOLD Mode"),
             };
 
         internal static string FormatAuxiliaryOption(string firmware, int id, string raw, bool enhancedChinese)

@@ -3328,5 +3328,8 @@
   "Retract Mount2": "收起 2 号云台",
   "AUTO Mode": "自动模式",
   "MANUAL Mode": "手动模式",
-  "GUIDED Mode": "引导模式"
+  "GUIDED Mode": "引导模式",
+  "STABILIZE Mode": "自稳模式",
+  "POSHOLD Mode": "定点模式",
+  "ALTHOLD Mode": "定高模式"
 }
