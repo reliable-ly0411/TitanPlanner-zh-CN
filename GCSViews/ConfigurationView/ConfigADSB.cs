@@ -147,9 +147,17 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         public ConfigADSB()
         {
             InitializeComponent();
-            tableLayoutPanel1.Height = Height;
-
-            Resize += this_Resize;
+            if (IsEnhancedChinese)
+            {
+                tableLayoutPanel1.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+                ClientSizeChanged += this_Resize;
+                this_Resize(this, EventArgs.Empty);
+            }
+            else
+            {
+                tableLayoutPanel1.Height = Height;
+                Resize += this_Resize;
+            }
             tableLayoutPanel1.SizeChanged += ReflowMeasuredRows;
 
             BUT_rerequestparams.Click += BUT_rerequestparams_Click;
@@ -245,16 +253,29 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         /// <param name="e">The <see cref="System.EventArgs" /> instance containing the event data.</param>
         protected void this_Resize(object sender, EventArgs e)
         {
-            tableLayoutPanel1.Height = Height - 50;
+            if (!IsEnhancedChinese)
+            {
+                tableLayoutPanel1.Height = Height - 50;
+                return;
+            }
+
+            // Use the visible client area even when the parent page has scrollbars.
+            var offset = AutoScrollPosition;
+            var left = tableLayoutPanel1.Left - offset.X;
+            var top = tableLayoutPanel1.Top - offset.Y;
+            tableLayoutPanel1.Size = new Size(Math.Max(0, ClientSize.Width - 2 * left),
+                Math.Max(0, ClientSize.Height - top));
         }
+
+        private static bool IsEnhancedChinese =>
+            string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase);
 
         // Keep the existing row objects and their bound values when the viewport changes.
         private bool _rowReflowQueued;
 
         private void ReflowMeasuredRows(object sender, EventArgs e)
         {
-            if (_rowReflowQueued || !IsHandleCreated ||
-                !string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase))
+            if (_rowReflowQueued || !IsHandleCreated || !IsEnhancedChinese)
                 return;
 
             _rowReflowQueued = true;
@@ -269,7 +290,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void ReflowMeasuredRows()
         {
-            if (!string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase))
+            if (!IsEnhancedChinese)
                 return;
 
             var width = Math.Max(1, tableLayoutPanel1.Width - 50);
@@ -412,12 +433,12 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             _params = _params.OrderBy(x => x.Value).ToDictionary(x => x.Key, x => x.Value);
         }
 
-        private static string FormatParameterLabel(string key, string metadataName, string firmware)
+        private static string FormatParameterLabel(string key, string metadataName, bool translateMetadata)
         {
-            // Match the backup names for ArduCopter2 and ArduPlane; keep unknown metadata verbatim.
-            if (string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase) &&
-                (firmware == "ArduCopter2" || firmware == "ArduPlane") &&
-                key == "AVD_ENABLE" && metadataName == "Enable Avoidance using ADSB")
+            if (translateMetadata && key == "ADSB_TYPE" && metadataName == "ADSB Type")
+                metadataName = UiText.Translate(metadataName);
+
+            if (translateMetadata && key == "AVD_ENABLE" && metadataName == "Enable Avoidance using ADSB")
             {
                 const string captionKey = "Avoid Adsb";
                 var localized = UiText.Translate(captionKey);
@@ -426,6 +447,25 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
 
             return metadataName + " (" + key + ")";
+        }
+
+        private static string FormatParameterDescription(string key, string description, bool translateMetadata)
+        {
+            // Match the backup and current Copter/Plane descriptions.
+            const string hardwareDescription = "Type of ADS-B hardware for ADSB-in and ADSB-out configuration and operation. ";
+            const string backupDescription = hardwareDescription +
+                "If any type is selected then MAVLink based ADSB-in messages will always be enabled";
+            const string currentDescription = hardwareDescription +
+                "Incoming MAVLink ADSB_VEHICLE messages are processed for any non-zero type. " +
+                "Select 1 (MAVLink) either for a MAVLink-connected transceiver such as the uAvionix ping, " +
+                "or to process ADSB_VEHICLE messages forwarded from a companion computer with no ADS-B hardware attached. " +
+                "ADSB-out is only sent once a transceiver reports its health, so with no hardware attached this type is receive-only.";
+            if (translateMetadata &&
+                ((key == "ADSB_TYPE" && (description == backupDescription || description == currentDescription)) ||
+                 (key == "AVD_ENABLE" && description == "Enable Avoidance using ADSB")))
+                return UiText.Translate(description);
+
+            return description;
         }
 
         /// <summary>
@@ -542,10 +582,12 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         }
                     }
 
+                    var firmware = MainV2.comPort.MAV.cs.firmware.ToString();
+                    var translateMetadata = IsEnhancedChinese && (firmware == "ArduCopter2" || firmware == "ArduPlane");
                     var description = ParameterMetaDataRepository.GetParameterMetaData(x.Key,
-                        ParameterMetaDataConstants.Description, MainV2.comPort.MAV.cs.firmware.ToString());
-                    var displayName = FormatParameterLabel(x.Key, x.Value,
-                        MainV2.comPort.MAV.cs.firmware.ToString());
+                        ParameterMetaDataConstants.Description, firmware);
+                    description = FormatParameterDescription(x.Key, description, translateMetadata);
+                    var displayName = FormatParameterLabel(x.Key, x.Value, translateMetadata);
                     var units = ParameterMetaDataRepository.GetParameterMetaData(x.Key, ParameterMetaDataConstants.Units,
                         MainV2.comPort.MAV.cs.firmware.ToString());
 
@@ -681,6 +723,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         // If this is a subset of values
                         var availableValuesRaw = ParameterMetaDataRepository.GetParameterMetaData(x.Key,
                             ParameterMetaDataConstants.Values, MainV2.comPort.MAV.cs.firmware.ToString());
+                        if (translateMetadata && (x.Key == "ADSB_TYPE" || x.Key == "AVD_ENABLE"))
+                            availableValuesRaw = availableValuesRaw.TrimEnd(',');
+
                         if (!string.IsNullOrEmpty(availableValuesRaw))
                         {
                             var availableValues = availableValuesRaw.Split(',');
@@ -707,21 +752,18 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                                 }
 
                                 var splitValues = new List<KeyValuePair<string, string>>();
-                                var firmware = MainV2.comPort.MAV.cs.firmware.ToString();
-                                var annotateAvoidance = measuredDescription && x.Key == "AVD_ENABLE" &&
-                                    availableValuesRaw == "0:Disabled,1:Enabled" &&
-                                    (firmware == "ArduCopter2" || firmware == "ArduPlane");
+                                var annotateAvoidance = translateMetadata && x.Key == "AVD_ENABLE" &&
+                                    availableValuesRaw == "0:Disabled,1:Enabled";
                                 // Add the values to the ddl
                                 foreach (var val in availableValues)
                                 {
                                     var valParts = val.Split(':');
                                     var optionKey = valParts[0].Trim();
                                     var optionText = valParts.Length > 1 ? valParts[1].Trim() : optionKey;
-                                    // Match the verified ArduCopter metadata entry, not the numeric ID alone.
                                     if (annotateAvoidance)
                                         optionText += optionKey == "0" ? " · 禁用" : " · 启用";
-                                    if (measuredDescription && x.Key == "ADSB_TYPE" && optionKey == "0" &&
-                                        optionText == "Disabled" && MainV2.comPort.MAV.cs.firmware.ToString() == "ArduCopter2")
+                                    if (translateMetadata && x.Key == "ADSB_TYPE" && optionKey == "0" &&
+                                        optionText == "Disabled")
                                         optionText += " · " + UiText.Translate("Disable");
                                     splitValues.Add(new KeyValuePair<string, string>(optionKey, optionText));
                                 }
