@@ -90,10 +90,10 @@ internal static class Program
             && fallback.Description == temperature.English + "\n\n[中文说明待复核：英文或关联字段已变化]"
             && fallback.Options == "0 59" && fallback.Units == "" && !fallback.SearchText.Contains(temperature.Chinese),
             "synthetic fingerprint withdraws Chinese and preserves English and range");
-        var unknown = Context("Copter", "4.7.2");
+        var unknown = Context("Copter", "4.7.0");
         Check(unknown != null && store.Bundled(unknown)?.Find(temperature.Key) == null
             && catalog.Chinese(unknown, temperature.Key, "Description", null, temperature.English, out bool pending, temperature.Fingerprint) == null
-            && !pending, "unreviewed 4.7.2 OSD records cannot borrow reviewed Chinese");
+            && !pending, "unregistered 4.7.0 OSD records cannot borrow reviewed Chinese");
     }
 
     private static void CheckOsdScreenInfo(XElement[] releases, ParameterDescriptionStore store, ParameterDescriptionCatalog catalog)
@@ -154,11 +154,11 @@ internal static class Program
             && catalog.Present(snapshot, mode.Key, true).Description == mode.English + bilingualHeading + mode.Chinese,
             "untouched clock record and original flight-mode record still match");
 
-        var unknown = Context("Copter", "4.7.2");
+        var unknown = Context("Copter", "4.7.0");
         bool pending;
         Check(unknown != null && store.Bundled(unknown)?.Find(mode.Key) == null
             && catalog.Chinese(unknown, mode.Key, "Description", null, mode.English, out pending, mode.Fingerprint) == null
-            && !pending, "unreviewed 4.7.2 OSD records cannot borrow reviewed Chinese");
+            && !pending, "unregistered 4.7.0 OSD records cannot borrow reviewed Chinese");
     }
 
     private static void CheckOsdDisplayFormat(XElement[] releases, ParameterDescriptionStore store, ParameterDescriptionCatalog catalog)
@@ -229,10 +229,10 @@ internal static class Program
             Check(bilingual.Units == row.Units && english.Units == row.Units && bilingual.Options == expectedOptions
                 && english.Options == expectedOptions, location + " unchanged displayed fields and option order");
         }
-        var unknown = Context("Copter", "4.7.2");
+        var unknown = Context("Copter", "4.7.0");
         bool pending;
         Check(store.Bundled(unknown)?.Find(rows[0].Key) == null && catalog.Chinese(unknown, rows[0].Key, "Description", null,
-            rows[0].English, out pending, optionsFingerprint) == null && !pending, "unreviewed 4.7.2 OSD options keep their fallback");
+            rows[0].English, out pending, optionsFingerprint) == null && !pending, "unregistered 4.7.0 OSD options keep their fallback");
 
         var donor = releases.Single(r => (string)r.Attribute("family") == "Copter" && (string)r.Attribute("version") == "4.5.7");
         var altered = new XElement(copter.Element("paramfile"));
@@ -615,8 +615,8 @@ internal static class Program
             ["Sub-4.7.1"] = 743,
             ["Rover-4.6.3"] = 1488,
             ["Tracker-4.7.1"] = 2,
-            ["Copter-4.7.2"] = 2,
-            ["Plane-4.7.2"] = 2,
+            ["Copter-4.7.2"] = 1249,
+            ["Plane-4.7.2"] = 1241,
             ["Copter-4.7.3"] = 2125,
             ["Plane-4.7.3"] = 2145,
             ["Copter-4.4.4"] = 871,
@@ -675,7 +675,7 @@ internal static class Program
         {
             "Copter-4.5.7", "Copter-4.6.3", "Copter-4.7.1", "Plane-4.5.7",
             "Plane-4.6.3", "Plane-4.7.1", "Sub-4.7.1", "Rover-4.6.3",
-            "Copter-4.7.3", "Plane-4.7.3",
+            "Copter-4.7.2", "Plane-4.7.2", "Copter-4.7.3", "Plane-4.7.3",
         };
         foreach (var release in releases)
         {
@@ -820,7 +820,7 @@ internal static class Program
         Check(baro.Description.Contains("气压计传感器的设备编号") && baro.Units == "" && baro.Options == "",
             "verified Plane 4.6.3 barometer ID adds only a description");
         Check(bundled.Bundled(plane).Find("ARSPD3_DEVID") == null &&
-              bundled.Bundled(Context("Plane", "4.7.2"))?.Find("ARSPD3_DEVID") == null,
+              bundled.Bundled(Context("Plane", "4.7.0")) == null,
             "same parameter key is not inferred on another family or version");
         Check(bundled.Bundled(copter).Find("RTL_ALT").Range == "30 300000", "4.6 Copter range remains original centimeters");
         Check(bundled.Bundled(Context("Copter", "4.7.1")).Find("RTL_ALT_M").Range == "0.30 3000", "4.7 renamed parameter retains meters");
@@ -840,6 +840,10 @@ internal static class Program
             var brightness = catalog.Present(led472, "NTF_LED_BRIGHT", true);
             var length = catalog.Present(led472, "NTF_LED_LEN", true);
             var ledLengthRecord = led472.Find("NTF_LED_LEN");
+            var position472 = catalog.Present(led472, "MAV1_POSITION", true);
+            Check(position472.SearchText.Contains("MAV1 位置") &&
+                  position472.Description.StartsWith(led472.Find("MAV1_POSITION").English, StringComparison.Ordinal),
+                family + " exact 4.7.2 telemetry is searchable with English preserved");
             Check(led472.MatchesReportedBuild && led472.SourceUri.AbsoluteUri.Contains("/stable-4.7.2/"),
                 family + " notification descriptions match the exact official 4.7.2 build");
             Check(brightness.SearchText.Contains("RGB 通知灯") && brightness.Options == "0: Off\n1: Low\n2: Medium\n3: High",
@@ -873,7 +877,7 @@ internal static class Program
             var fallbackSource = new XElement(releases.Single(r => (string)r.Attribute("family") == family
                 && (string)r.Attribute("version") == "4.7.3").Element("paramfile"));
             fallbackSource.Element("firmware").Remove();
-            var fallbackSnapshot = ParameterDescriptionSnapshot.Parse(Bytes(fallbackSource.ToString()), Context(family, "4.7.2"));
+            var fallbackSnapshot = ParameterDescriptionSnapshot.Parse(Bytes(fallbackSource.ToString()), Context(family, "4.7.0"));
             CheckOsdTemperatureAndBatterySearch(fallbackSnapshot, catalog, false);
         }
         var data = releases.First(r => (string)r.Attribute("family") == "Copter" && (string)r.Attribute("version") == "4.6.3").Element("paramfile").ToString();
