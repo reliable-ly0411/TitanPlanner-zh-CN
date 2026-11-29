@@ -59,6 +59,12 @@ namespace MissionPlanner.GCSViews
         public InitialSetup()
         {
             InitializeComponent();
+            if (!Program.MONO && Environment.OSVersion.Platform == PlatformID.Win32NT)
+            {
+                backstageView.UseSingleDpiMenuWidth = true;
+                // Keep the short navigation labels readable beside a vertical scrollbar.
+                backstageView.WidthMenu = 192;
+            }
         }
 
         public bool isConnected
@@ -245,6 +251,8 @@ namespace MissionPlanner.GCSViews
                 AddBackstageViewPage(typeof(ConfigHWIDs), UiText.Translate("HW ID"), isConnected && gotAllParams, mand);
 
             var opt = AddBackstageViewPage(typeof(ConfigOptional), rm.GetString("backstageViewPageopt.Text"));
+            if (opt != null)
+                opt.FitMenuButtonToViewport = true;
             if (MainV2.DisplayConfiguration.displayRTKInject)
             {
                 var rtcmStr = rm.GetString("backstageViewPageSerialInjectGPS.Text");

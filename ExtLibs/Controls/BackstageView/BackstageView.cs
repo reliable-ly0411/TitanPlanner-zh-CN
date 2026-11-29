@@ -30,6 +30,7 @@ namespace MissionPlanner.Controls.BackstageView
         private readonly BackstageViewCollection _items = new BackstageViewCollection();
         private BackstageViewPage _activePage;
         private Label selectionPrompt;
+        private ToolTip menuCaptionTip;
 
         private const int ButtonHeight = 30;
 
@@ -292,6 +293,8 @@ namespace MissionPlanner.Controls.BackstageView
                                     Top = ButtonTopPos,
                                     // Top = _items.TakeWhile(i => i != page).Sum(i => i.Spacing),
                                     Width = this.pnlMenu.Width,
+                                    FitToViewport = page.FitMenuButtonToViewport ||
+                                                    page.Parent?.FitMenuButtonToViewport == true,
                                     Height = ButtonHeight + heightextra,
                                     ContentPageColor = this.BackColor,
                                     PencilBorderColor = _buttonsAreaPencilColor,
@@ -305,11 +308,39 @@ namespace MissionPlanner.Controls.BackstageView
                                 };
 
             pnlMenu.Controls.Add(lnkButton);
+            if (lnkButton.FitToViewport)
+                RegisterMenuCaptionTip(lnkButton, lnkButton.Text);
             lnkButton.Click += this.ButtonClick;
             lnkButton.DoubleClick += lnkButton_DoubleClick;
 
             ButtonTopPos += lnkButton.Height;
             pnlMenu.Invalidate();
+        }
+
+        private void RegisterMenuCaptionTip(BackstageViewButton button, string caption)
+        {
+            if (string.IsNullOrWhiteSpace(caption))
+                return;
+
+            if (menuCaptionTip == null)
+            {
+                if (components == null)
+                    components = new Container();
+                menuCaptionTip = new ToolTip(components);
+                menuCaptionTip.Popup += (sender, args) =>
+                {
+                    if (!(args.AssociatedControl is BackstageViewButton row) || !row.IsHandleCreated)
+                    {
+                        args.Cancel = true;
+                        return;
+                    }
+
+                    using (var graphics = row.CreateGraphics())
+                        args.Cancel = !row.NeedsCaptionToolTip(graphics);
+                };
+            }
+
+            menuCaptionTip.SetToolTip(button, caption);
         }
 
         public void DrawMenu(BackstageViewPage CurrentPage, bool force = false)
@@ -327,6 +358,7 @@ namespace MissionPlanner.Controls.BackstageView
             }
 
             pnlMenu.SuspendLayout();
+            menuCaptionTip?.RemoveAll();
             pnlMenu.Controls.Clear();
 
             // reset back to 0
@@ -374,6 +406,7 @@ namespace MissionPlanner.Controls.BackstageView
                                     if (CurrentPage == childrenpage && !expanded.Contains((BackstageViewPage)page))
                                     {
                                         expanded.Add((BackstageViewPage)page);
+                                        pnlMenu.ResumeLayout(false);
                                         DrawMenu(CurrentPage, true);
                                         return;
                                     }
@@ -479,6 +512,26 @@ namespace MissionPlanner.Controls.BackstageView
             // clear the controls, so we dont dispose the good control when it closes
             ((Form)sender).Controls.Clear();
             popoutPage = null;
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if ((keyData == Keys.Enter || keyData == Keys.Space) && pnlMenu.ContainsFocus)
+            {
+                var focused = pnlMenu.Controls.OfType<BackstageViewButton>()
+                    .FirstOrDefault(button => button.FitToViewport && button.Focused);
+                if (focused != null)
+                {
+                    var page = focused.Tag;
+                    ButtonClick(focused, EventArgs.Empty);
+                    // Opening a page can rebuild the menu, replacing the focused control.
+                    pnlMenu.Controls.OfType<BackstageViewButton>()
+                        .FirstOrDefault(button => button.Tag == page)?.Focus();
+                    return true;
+                }
+            }
+
+            return base.ProcessCmdKey(ref msg, keyData);
         }
 
         private void ButtonClick(object sender, EventArgs e)
@@ -592,6 +645,15 @@ namespace MissionPlanner.Controls.BackstageView
             {
                 var newButton = this.pnlMenu.Controls.OfType<BackstageViewButton>().Single(b => b.Tag == associatedPage);
                 newButton.IsSelected = true;
+                if (newButton.FitToViewport)
+                {
+                    // Setup restores the page while WinForms is still laying out the new view.
+                    BeginInvoke((MethodInvoker)(() =>
+                    {
+                        if (newButton.Parent == pnlMenu && newButton.IsSelected)
+                            pnlMenu.ScrollControlIntoView(newButton);
+                    }));
+                }
             }
             catch (Exception ex)
             {
