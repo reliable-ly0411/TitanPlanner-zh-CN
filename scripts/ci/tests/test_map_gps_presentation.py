@@ -58,7 +58,12 @@ class MapGpsPresentationTest(unittest.TestCase):
         self.assertIn('scaleLow = low;',s)
         self.assertIn('MapGpsPresentation.ScaleTitle(scaleText)',s)
         self.assertIn('MapGpsPresentation.Enhanced', s)
-        self.assertIn('Math.Min(nominalScaleWidth, Overlay.Control.Width)', s)
+        self.assertIn('ScaleAvailableWidth?.Invoke() ?? Overlay.Control.Width', s)
+        propagation = source('ExtLibs/Maps/Propagation.cs')
+        self.assertIn('ScaleAvailableWidth = scaleAvailableWidth', propagation)
+        flight_data = source('GCSViews/FlightData.cs')
+        self.assertIn('new Propagation(gMapControl1, () => MapOverlayArea().Width)', flight_data)
+        self.assertIn('if (TRK_zoom.Visible && TRK_zoom.Parent != null)', flight_data)
         self.assertIn('g.DrawImage(test, 0, 60, scaleWidth, 20);', s)
 
     def test_only_enhanced_satellite_contains_contextual_map_gps_labels(self):
