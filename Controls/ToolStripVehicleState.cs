@@ -41,6 +41,7 @@ namespace MissionPlanner.Controls
         private List<string> _favoriteModes = new List<string>();
         private List<string> _fltModes = new List<string>();
         // the connected vehicle's firmware and its modes: the pins the toolbar shows (RefreshVehicleModes)
+        private MAVState _modeVehicle;
         private ArduPilot.Firmwares? _vehicleFirmware;
         private bool _vehicleQuadPlane;
         private HashSet<string> _vehicleModes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -606,6 +607,7 @@ namespace MissionPlanner.Controls
         private void RefreshVehicleModes()
         {
             var mav = MainV2.comPort?.MAV;
+            _modeVehicle = mav;
             var firmware = mav?.cs?.firmware;
             _vehicleFirmware = firmware;
             _vehicleQuadPlane = ArduPilot.Common.IsQuadPlane(mav);
@@ -868,7 +870,7 @@ namespace MissionPlanner.Controls
         /// Refreshes the vehicle's configured FLTMODE1-6 (MODE1-6) list. These are shown
         /// at the top of the mode dropdown in configured order. Only updates if changed.
         /// </summary>
-        private void RefreshVehicleFltModes()
+        private void RefreshVehicleFltModes(bool refreshToolbar = true)
         {
             var vehicleModes = GetVehicleFltModes();
 
@@ -880,7 +882,7 @@ namespace MissionPlanner.Controls
             _modeDropdown.SetFltModes(_fltModes);
 
             // with Pin All the toolbar follows the configured modes
-            if (_pinAllFltModes)
+            if (refreshToolbar && _pinAllFltModes)
             {
                 _visiblePinnedCount = ToolbarModes().Count;
                 UpdatePinnedButtons();
@@ -996,18 +998,13 @@ namespace MissionPlanner.Controls
                 // Only update state if connected
                 if (isConnected)
                 {
-                    var cs = MainV2.comPort?.MAV?.cs;
+                    var mav = MainV2.comPort?.MAV;
+                    var cs = mav?.cs;
 
-                    // Another vehicle (a copter after a plane) without disconnecting, or a plane found to be a
-                    // quadplane (its parameters arriving, Q_ENABLE changed): its own modes on the toolbar
-                    if (cs != null && (cs.firmware != _vehicleFirmware ||
-                                       ArduPilot.Common.IsQuadPlane(MainV2.comPort.MAV) != _vehicleQuadPlane))
-                    {
-                        RefreshVehicleModes();
-                        _visiblePinnedCount = ToolbarModes().Count;
-                        UpdatePinnedButtons();
-                        AdjustWidthToAvailableSpace();
-                    }
+                    // The selected vehicle can change without disconnecting, even with the same firmware.
+                    if (cs != null && (!ReferenceEquals(mav, _modeVehicle) || cs.firmware != _vehicleFirmware ||
+                                       ArduPilot.Common.IsQuadPlane(mav) != _vehicleQuadPlane))
+                        RefreshVehicleModeControls();
 
                     // Update arm state
                     bool isArmed = cs?.armed ?? false;
@@ -1130,14 +1127,7 @@ namespace MissionPlanner.Controls
                 _lastArmedState = isArmed;
                 UpdateArmButtonAppearance(isArmed);
 
-                // Show the user's pinned modes that this vehicle has on the toolbar
-                RefreshVehicleModes();
-                _visiblePinnedCount = ToolbarModes().Count;
-                UpdatePinnedButtons();
-
-                // Load the vehicle's configured modes (FLTMODE1-6 / MODE1-6) for dropdown ordering
-                RefreshVehicleFltModes();
-                AdjustWidthToAvailableSpace();
+                RefreshVehicleModeControls();
             }
             else
             {
@@ -1160,10 +1150,20 @@ namespace MissionPlanner.Controls
                 _gpsDopLabel.Text = "H: -- | V: --";
                 try { _gpsSatsLabel.ForeColor = ThemeManager.TextColor; } catch { _gpsSatsLabel.ForeColor = Color.White; }
                 // Clear the vehicle FLTMODE list (pinned modes are user settings and persist)
+                _modeVehicle = null;
                 _fltModes.Clear();
                 _modeDropdown.SetFltModes(_fltModes);
                 _modeDropdown.ClosePopup();
             }
+        }
+
+        private void RefreshVehicleModeControls()
+        {
+            RefreshVehicleModes();
+            RefreshVehicleFltModes(refreshToolbar: false);
+            _visiblePinnedCount = ToolbarModes().Count;
+            UpdatePinnedButtons();
+            AdjustWidthToAvailableSpace();
         }
 
         private void UpdateModeDisplay(string mode, string displayText)
