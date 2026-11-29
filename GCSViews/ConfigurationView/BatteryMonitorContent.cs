@@ -1,6 +1,7 @@
 using MissionPlanner.Controls;
 using MissionPlanner.Utilities;
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows.Forms;
@@ -43,9 +44,21 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             startup = true;
 
-            CMB_batmontype.setup(
-                ParameterMetaDataRepository.GetParameterOptionsInt(monParam,
-                    MainV2.comPort.MAV.cs.firmware.ToString()), monParam, MainV2.comPort.MAV.param);
+            var monitorOptions = ParameterMetaDataRepository.GetParameterOptionsInt(monParam,
+                MainV2.comPort.MAV.cs.firmware.ToString());
+            var displayOptions = monitorOptions.Select(option =>
+            {
+                switch (option.Value)
+                {
+                    case "Analog Current Only":
+                    case "Analog Voltage Only":
+                    case "Analog Voltage and Current":
+                        return new KeyValuePair<int, string>(option.Key, UiText.Translate(option.Value));
+                    default:
+                        return option;
+                }
+            }).ToList();
+            CMB_batmontype.setup(displayOptions, monParam, MainV2.comPort.MAV.param);
 
             var capParam = P("CAPACITY");
             if (MainV2.comPort.MAV.param[capParam] != null)
@@ -585,7 +598,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             if (startup)
                 return;
 
-            var selection = int.Parse(CMB_HWVersion.Text.Substring(0, 2).Replace(":", ""));
+            if (!ConfigBatteryMonitoring.TryGetBatteryHardwareSelection(CMB_HWVersion.SelectedItem, CMB_HWVersion.SelectedIndex, out var selection))
+                return;
 
             try
             {

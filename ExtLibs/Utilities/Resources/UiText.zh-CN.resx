@@ -984,6 +984,18 @@
 </value>
     <comment>"An error has occurred\n"</comment>
   </data>
+  <data name="37ee93b5d49a02d637f7787ac28e7dc42240e79a9a57e39cddc8867e26e4abaa" xml:space="preserve">
+    <value>仅监测模拟电流</value>
+    <comment>"Analog Current Only"</comment>
+  </data>
+  <data name="21560081f3bdb1671c4af62538dd49cb6efe4090cc86a340dc4380da5bd0e9c5" xml:space="preserve">
+    <value>仅监测模拟电压</value>
+    <comment>"Analog Voltage Only"</comment>
+  </data>
+  <data name="70fd07f39f6d8dc1f267a57d5b8ed8c309ce8138f66a0450267c092b732b6359" xml:space="preserve">
+    <value>监测模拟电压和电流</value>
+    <comment>"Analog Voltage and Current"</comment>
+  </data>
   <data name="1968034b13f84d0c3e441fcc8b5f3ec7b75fcabdbcecb68177445498557d3e33" xml:space="preserve">
     <value>角度</value>
     <comment>"Angle"</comment>
