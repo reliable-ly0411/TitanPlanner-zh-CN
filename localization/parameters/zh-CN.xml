@@ -1,5 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <parameterTranslations schemaVersion="1" locale="zh-CN" license="GPL-3.0-or-later">
+  <translation family="Plane" parameter="TUNE_PARAM" field="Value" versions="4.7.3" englishSha256="6b4e0c28f10d72d2b86f59ede1b22c42fbb1907e482f3d0c5c1a13ed11b1cb45" recordSha256="fdb20221e99a0d7bef58fd786dbd16cd05fc0e9366c1bf63e82d54e2339a412b" code="50">
+    <english>FixedWingRollP</english>
+    <chinese>固定翼横滚比例增益</chinese>
+  </translation>
   <translation family="Copter" parameter="RTL_ALT" field="Description" versions="4.5.7,4.4.4,4.3.8,4.2.4" englishSha256="8818f673b5df46c1c4e88cc3b8606d3419de106e41b4e856e8485e59a73453c7" recordSha256="b1b9b270288cf19c7d2e2cd5e6210e60b52871abe1f0858ea9653a044a38904a">
     <english>The minimum alt above home the vehicle will climb to before returning.  If the vehicle is flying higher than this value it will return at its current altitude.</english>
     <chinese>返航开始时的最低目标高度，单位为厘米，相对于 Home 点。当前位置低于该高度时先爬升；如果已经更高，则按当前高度返航。</chinese>
