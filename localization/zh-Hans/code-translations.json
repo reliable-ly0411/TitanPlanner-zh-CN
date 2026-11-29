@@ -3295,6 +3295,8 @@
   "Copter TUNE: Rate Roll FF": "横滚角速度前馈",
   "Copter TUNE: Rate Yaw FF": "偏航角速度前馈",
   "Copter TUNE: SysID Magnitude": "系统辨识激励幅度",
+  "Copter TUNE: PSC Angle Max": "位置控制最大倾角",
+  "Copter TUNE: Loiter Speed": "悬停最大水平速度",
   "Copter TUNE: Altitude Hold kP": "定高 P 增益",
   "Copter TUNE: Acro RollPitch kP": "特技横滚／俯仰 P 增益",
   "Copter TUNE: Acro Yaw kP": "特技偏航 P 增益",

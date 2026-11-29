@@ -2717,6 +2717,10 @@ Ctrl+O 从文件加载</value>
     <value>悬停位置 P 增益</value>
     <comment>"Copter TUNE: Loiter Pos kP"</comment>
   </data>
+  <data name="241cf0d76adc853266eb23df83135e6717c0d0b72e4b97119166da4ad1453c23" xml:space="preserve">
+    <value>悬停最大水平速度</value>
+    <comment>"Copter TUNE: Loiter Speed"</comment>
+  </data>
   <data name="8fc7b7c0ecb4dca123d7112895ae4e0cfa88db537720c103a98332a8cf7a4fac" xml:space="preserve">
     <value>电机偏航控制余量</value>
     <comment>"Copter TUNE: Motor Yaw Headroom"</comment>
@@ -2724,6 +2728,10 @@ Ctrl+O 从文件加载</value>
   <data name="e1c83d18581a7c6f2b5a0b88fe7ddd66616b85051e6a054e189789a91d3e6391" xml:space="preserve">
     <value>无</value>
     <comment>"Copter TUNE: None"</comment>
+  </data>
+  <data name="fc5ca3c7fa8796ca17c7be8b613e326a903ef5186dcce0e46350d8fea24388be" xml:space="preserve">
+    <value>位置控制最大倾角</value>
+    <comment>"Copter TUNE: PSC Angle Max"</comment>
   </data>
   <data name="5886962ef8e560b3e2e09ba9d20c8e28fa441dceabbf658f8fae018336acd270" xml:space="preserve">
     <value>遥控操纵手感</value>
