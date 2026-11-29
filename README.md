@@ -10,6 +10,8 @@
 
 Windows 紧凑窗口中的飞行数据操作页可使用内部滚动条查看下方控件。
 
+规划航点表按显示缩放和换行文字调整表头高度。
+
 Enhanced Chinese includes an initial set of bilingual Copter and Plane/QuadPlane parameter descriptions, version-scoped offline metadata, and Chinese search. See [scope, sources and validation](docs/parameter-descriptions.zh-CN.md); unsupported or changed descriptions retain English.
 
 # TitanPlanner-zh-CN
