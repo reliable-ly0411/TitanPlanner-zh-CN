@@ -646,7 +646,14 @@ namespace MissionPlanner.Controls.BackstageView
                 var newButton = this.pnlMenu.Controls.OfType<BackstageViewButton>().Single(b => b.Tag == associatedPage);
                 newButton.IsSelected = true;
                 if (newButton.FitToViewport)
-                    pnlMenu.ScrollControlIntoView(newButton);
+                {
+                    // Setup restores the page while WinForms is still laying out the new view.
+                    BeginInvoke((MethodInvoker)(() =>
+                    {
+                        if (newButton.Parent == pnlMenu && newButton.IsSelected)
+                            pnlMenu.ScrollControlIntoView(newButton);
+                    }));
+                }
             }
             catch (Exception ex)
             {
