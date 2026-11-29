@@ -30,6 +30,28 @@ internal static class Program
         var text = (family == "Copter" ? "ArduCopter" : family == "Tracker" ? "AntennaTracker" : Firmware(family)) + " V" + version + (sha == null ? "" : " (" + sha.Substring(0, 8) + ")");
         return ParameterDescriptionContext.TryCreate(Firmware(family), text, new Version(version + ".255"));
     }
+    private static void CheckCopterLoggerBits(ParameterDescriptionStore store, ParameterDescriptionCatalog catalog)
+    {
+        const string key = "LOG_BACKEND_TYPE";
+        var context = Context("Copter", "4.7.3", "d9c5097c");
+        var snapshot = store.Bundled(context);
+        var record = snapshot.Find(key);
+        Check(snapshot.HasReleaseProvenance && snapshot.MatchesReportedBuild && !record.Ambiguous,
+            "Copter 4.7.3 resolves the official logger definition");
+        Check(record.Bits.Select(bit => bit.Code + ":" + bit.English).SequenceEqual(new[] { "0:File", "1:MAVLink", "2:Block" }),
+            "logger bit numbers, order and English");
+        Check(catalog.Present(snapshot, key, true).Options == "bit 0: File / 文件\nbit 1: MAVLink\nbit 2: Block / 块存储",
+            "only the two audited labels are translated");
+        Check(catalog.Present(snapshot, key, false).Options == "bit 0: File\nbit 1: MAVLink\nbit 2: Block",
+            "raw logger labels remain available");
+        Check(catalog.Chinese(context, key, "Bitmask", "0", "File", out _, "changed") == null
+            && catalog.Chinese(context, key, "Bitmask", "0", "New label", out _, record.Fingerprint) == null,
+            "logger translation requires the exact English and record fingerprint");
+        Check(catalog.Chinese(Context("Copter", "4.7.2"), key, "Bitmask", "0", "File", out _, record.Fingerprint) == null
+            && catalog.Chinese(Context("Plane", "4.7.3"), key, "Bitmask", "0", "File", out _, record.Fingerprint) == null,
+            "logger translation is limited to Copter 4.7.3");
+    }
+
     private static void CheckOsdTimeTemperature(XElement[] releases, ParameterDescriptionStore store, ParameterDescriptionCatalog catalog)
     {
         const string heading = "\n\n中文说明：\n";
@@ -545,6 +567,7 @@ internal static class Program
         }
         if (args.Length == 1 && args[0] == "--osd-time-temperature")
         {
+            CheckCopterLoggerBits(bundled, catalog);
             CheckOsdTimeTemperature(releases, bundled, catalog);
             Console.WriteLine("OSD time and temperature: " + assertions + " assertions passed.");
             return;

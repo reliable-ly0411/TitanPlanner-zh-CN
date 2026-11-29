@@ -93,6 +93,12 @@ namespace MissionPlanner.Controls
 
         public void setup(string paramname, MAVLink.MAVLinkParamList paramlist)
         {
+            setup(paramname, paramlist, null);
+        }
+
+        internal void setup(string paramname, MAVLink.MAVLinkParamList paramlist,
+            Func<KeyValuePair<int, string>, string> displayLabel)
+        {
             this.ParamName = paramname;
 
             if (paramlist.ContainsKey(paramname))
@@ -122,7 +128,7 @@ namespace MissionPlanner.Controls
                 {
                     CheckBox chk = new CheckBox();
                     chk.AutoSize = true;
-                    chk.Text = list[a].Value.ToString();
+                    chk.Text = displayLabel?.Invoke(list[a]) ?? list[a].Value;
                     chk.Location = new System.Drawing.Point(leftside, top);
 
                     bottom = chk.Bottom;
