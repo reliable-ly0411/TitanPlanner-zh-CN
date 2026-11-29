@@ -50151,6 +50151,14 @@
           </param>
         </parameters>
         <parameters name="NTF_">
+          <param humanName="LED Brightness" name="NTF_LED_BRIGHT" documentation="Select the RGB LED brightness level. When USB is connected brightness will never be higher than low regardless of the setting." user="Advanced">
+            <values>
+              <value code="0">Off</value>
+              <value code="1">Low</value>
+              <value code="2">Medium</value>
+              <value code="3">High</value>
+            </values>
+          </param>
           <param humanName="Type of on-board I2C display" name="NTF_DISPLAY_TYPE" documentation="This sets up the type of on-board I2C display. Disabled by default." user="Advanced">
             <values>
               <value code="0">Disable</value>
@@ -50158,6 +50166,10 @@
               <value code="2">sh1106</value>
               <value code="10">SITL</value>
             </values>
+          </param>
+          <param humanName="Serial LED String Length" name="NTF_LED_LEN" documentation="The number of Serial LED's to use for notifications (NeoPixel's and ProfiLED)" user="Advanced">
+            <field name="Range">1 32</field>
+            <field name="RebootRequired">True</field>
           </param>
         </parameters>
         <parameters name="OSD1_">
@@ -68067,6 +68079,14 @@
           </param>
         </parameters>
         <parameters name="NTF_">
+          <param humanName="LED Brightness" name="NTF_LED_BRIGHT" documentation="Select the RGB LED brightness level. When USB is connected brightness will never be higher than low regardless of the setting." user="Advanced">
+            <values>
+              <value code="0">Off</value>
+              <value code="1">Low</value>
+              <value code="2">Medium</value>
+              <value code="3">High</value>
+            </values>
+          </param>
           <param humanName="Type of on-board I2C display" name="NTF_DISPLAY_TYPE" documentation="This sets up the type of on-board I2C display. Disabled by default." user="Advanced">
             <values>
               <value code="0">Disable</value>
@@ -68074,6 +68094,10 @@
               <value code="2">sh1106</value>
               <value code="10">SITL</value>
             </values>
+          </param>
+          <param humanName="Serial LED String Length" name="NTF_LED_LEN" documentation="The number of Serial LED's to use for notifications (NeoPixel's and ProfiLED)" user="Advanced">
+            <field name="Range">1 32</field>
+            <field name="RebootRequired">True</field>
           </param>
         </parameters>
         <parameters name="OSD1_">
