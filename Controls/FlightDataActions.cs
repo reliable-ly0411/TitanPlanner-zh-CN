@@ -383,6 +383,126 @@ namespace MissionPlanner.Controls
                 ("ArduTracker", 104, "EKF yaw reset"),
                 ("ArduTracker", 112, "SwitchExternalAHRS"),
                 ("ArduTracker", 316, "Stop-Restart Scripting"),
+                ("ArduCopter2", 14, "Acro Trainer"),
+                ("ArduCopter2", 21, "Parachute Enable"),
+                ("ArduCopter2", 22, "Parachute Release"),
+                ("ArduCopter2", 23, "Parachute 3pos"),
+                ("ArduCopter2", 24, "Auto Mission Reset"),
+                ("ArduCopter2", 25, "AttCon Feed Forward"),
+                ("ArduCopter2", 26, "AttCon Accel Limits"),
+                ("ArduCopter2", 31, "Motor Emergency Stop"),
+                ("ArduCopter2", 32, "Motor Interlock"),
+                ("ArduCopter2", 43, "InvertedFlight Enable"),
+                ("ArduCopter2", 46, "RC Override Enable"),
+                ("ArduCopter2", 65, "GPS Disable"),
+                ("ArduCopter2", 75, "SurfaceTrackingUpDown"),
+                ("ArduCopter2", 80, "VisOdom Align"),
+                ("ArduCopter2", 81, "Disarm"),
+                ("ArduCopter2", 85, "Generator"),
+                ("ArduCopter2", 100, "KillIMU1"),
+                ("ArduCopter2", 101, "KillIMU2"),
+                ("ArduCopter2", 105, "GPS Disable Yaw"),
+                ("ArduCopter2", 109, "use Custom Controller"),
+                ("ArduCopter2", 110, "KillIMU3"),
+                ("ArduCopter2", 111, "Loweheiser starter"),
+                ("ArduCopter2", 153, "ArmDisarm"),
+                ("ArduCopter2", 153, "ArmDisarm (4.2 and higher)"),
+                ("ArduCopter2", 154, "ArmDisarm with AirMode"),
+                ("ArduCopter2", 154, "ArmDisarm with AirMode  (4.2 and higher)"),
+                ("ArduCopter2", 159, "Force IS_Flying"),
+                ("ArduCopter2", 161, "Turbine Start(heli)"),
+                ("ArduCopter2", 162, "FFT Tune"),
+                ("ArduCopter2", 165, "Arm/Emergency Motor Stop"),
+                ("ArduCopter2", 180, "Test autotuned gains after tune is complete"),
+                ("ArduCopter2", 182, "AHRS AutoTrim"),
+                ("ArduCopter2", 218, "Loweheiser throttle"),
+                ("ArduPlane", 22, "Parachute Release"),
+                ("ArduPlane", 24, "Auto Mission Reset"),
+                ("ArduPlane", 31, "Motor Emergency Stop"),
+                ("ArduPlane", 43, "InvertedFlight Enable"),
+                ("ArduPlane", 46, "RC Override Enable"),
+                ("ArduPlane", 64, "Reverse Throttle"),
+                ("ArduPlane", 65, "GPS Disable"),
+                ("ArduPlane", 81, "Disarm"),
+                ("ArduPlane", 82, "QAssist 3pos"),
+                ("ArduPlane", 85, "Generator"),
+                ("ArduPlane", 86, "Non Auto Terrain Follow Disable"),
+                ("ArduPlane", 87, "Crow Select"),
+                ("ArduPlane", 95, "FBWA taildragger takeoff mode"),
+                ("ArduPlane", 100, "KillIMU1"),
+                ("ArduPlane", 101, "KillIMU2"),
+                ("ArduPlane", 105, "GPS Disable Yaw"),
+                ("ArduPlane", 106, "Disable Airspeed Use"),
+                ("ArduPlane", 107, "Enable FW Autotune"),
+                ("ArduPlane", 109, "use Custom Controller"),
+                ("ArduPlane", 110, "KillIMU3"),
+                ("ArduPlane", 111, "Loweheiser starter"),
+                ("ArduPlane", 153, "ArmDisarm"),
+                ("ArduPlane", 153, "ArmDisarm (4.2 and higher)"),
+                ("ArduPlane", 154, "ArmDisarm with Quadplane AirMode"),
+                ("ArduPlane", 154, "ArmDisarm with Quadplane AirMode (4.2 and higher)"),
+                ("ArduPlane", 155, "Set roll pitch and yaw trim to current servo and RC"),
+                ("ArduPlane", 157, "Force FS Action to FBWA"),
+                ("ArduPlane", 157, "Force-enable Glide failsafe action"),
+                ("ArduPlane", 160, "Weathervane Enable"),
+                ("ArduPlane", 162, "FFT Tune"),
+                ("ArduPlane", 165, "Arm/Emergency Motor Stop"),
+                ("ArduPlane", 173, "Plane AUTO Mode Landing Abort"),
+                ("ArduPlane", 176, "Quadplane Fwd Throttle Override enable"),
+                ("ArduPlane", 179, "ICEngine start / stop"),
+                ("ArduPlane", 180, "Test autotuned gains after tune is complete"),
+                ("ArduPlane", 181, "QuickTune"),
+                ("ArduPlane", 184, "System ID Chirp"),
+                ("ArduPlane", 218, "Loweheiser throttle"),
+                ("ArduRover", 24, "Auto Mission Reset"),
+                ("ArduRover", 31, "Motor Emergency Stop"),
+                ("ArduRover", 46, "RC Override Enable"),
+                ("ArduRover", 65, "GPS Disable"),
+                ("ArduRover", 74, "Sailboat motoring 3pos"),
+                ("ArduRover", 80, "VisoOdom Align"),
+                ("ArduRover", 81, "Disarm"),
+                ("ArduRover", 97, "Windvane home heading direction offset"),
+                ("ArduRover", 100, "KillIMU1"),
+                ("ArduRover", 101, "KillIMU2"),
+                ("ArduRover", 105, "GPS Disable Yaw"),
+                ("ArduRover", 106, "Disable Airspeed Use"),
+                ("ArduRover", 110, "KillIMU3"),
+                ("ArduRover", 111, "Loweheiser starter"),
+                ("ArduRover", 153, "ArmDisarm"),
+                ("ArduRover", 153, "ArmDisarm (4.2 and higher)"),
+                ("ArduRover", 155, "Set steering trim to current servo and RC"),
+                ("ArduRover", 156, "Torqeedo Clear Err"),
+                ("ArduRover", 162, "FFT Tune"),
+                ("ArduRover", 165, "Arm/Emergency Motor Stop"),
+                ("ArduRover", 211, "Walking Height"),
+                ("ArduRover", 218, "Loweheiser throttle"),
+                ("ArduSub", 24, "Auto Mission Reset"),
+                ("ArduSub", 31, "Motor Emergency Stop"),
+                ("ArduSub", 46, "RC Override Enable"),
+                ("ArduSub", 65, "GPS Disable"),
+                ("ArduSub", 78, "RunCam Control"),
+                ("ArduSub", 79, "RunCam OSD Control"),
+                ("ArduSub", 81, "Disarm"),
+                ("ArduSub", 100, "KillIMU1"),
+                ("ArduSub", 101, "KillIMU2"),
+                ("ArduSub", 105, "GPS Disable Yaw"),
+                ("ArduSub", 110, "KillIMU3"),
+                ("ArduSub", 111, "Loweheiser starter"),
+                ("ArduSub", 153, "ArmDisarm"),
+                ("ArduSub", 153, "ArmDisarm (4.2 and higher)"),
+                ("ArduSub", 165, "Arm/Emergency Motor Stop"),
+                ("ArduSub", 218, "Loweheiser throttle"),
+            };
+
+        // The same firmware caption can refer to different modes or vehicle-specific behavior.
+        private static readonly Dictionary<(string Firmware, int Id, string Label), string> AuxiliaryContextResourceLabels =
+            new Dictionary<(string, int, string), string>
+            {
+                [("ArduCopter2", 56, "LOITER Mode")] = "Copter auxiliary: LOITER Mode",
+                [("ArduPlane", 56, "LOITER Mode")] = "Plane auxiliary: LOITER Mode",
+                [("ArduRover", 56, "LOITER Mode")] = "Rover auxiliary: LOITER Mode",
+                [("ArduCopter2", 84, "AirMode")] = "Copter auxiliary: AirMode",
+                [("ArduPlane", 84, "AirMode")] = "QuadPlane auxiliary: AirMode",
             };
 
         internal static string FormatAuxiliaryOption(string firmware, int id, string raw, bool enhancedChinese)
@@ -463,11 +583,19 @@ namespace MissionPlanner.Controls
                     translation = caption;
             }
 
-            if (translation == null && AuxiliaryResourceOptionLabels.Contains((firmware, id, raw)))
+            if (translation == null)
             {
-                var caption = UiText.Translate(raw);
-                if (!string.IsNullOrEmpty(caption) && !string.Equals(caption, raw, StringComparison.Ordinal))
-                    translation = caption;
+                var option = (firmware, id, raw);
+                if (!AuxiliaryContextResourceLabels.TryGetValue(option, out var source) &&
+                    AuxiliaryResourceOptionLabels.Contains(option))
+                    source = raw;
+
+                if (source != null)
+                {
+                    var caption = UiText.Translate(source);
+                    if (!string.IsNullOrEmpty(caption) && !string.Equals(caption, source, StringComparison.Ordinal))
+                        translation = caption;
+                }
             }
 
             return translation == null ? raw : raw + " · " + translation;
