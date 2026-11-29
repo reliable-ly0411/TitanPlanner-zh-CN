@@ -32,6 +32,8 @@ namespace MissionPlanner
         private const string Px4MagTypeInvalid = "EKF2_MAG_TYPE invalid, resetting to default";
         private const string Px4GnssFusionStarted = "GNSS data fusion started\t";
         private const string Px4GnssFusionStopped = "GNSS data fusion stopped\t";
+        private const string Px4LowPositionAccuracy = "Position estimate has low accuracy\t";
+        private const string Px4PositionFailsafeThreshold = "Estimated position error is approaching the failsafe threshold\t";
         private static readonly HashSet<string> Px4EstimatorCriticalNotices = new HashSet<string>(StringComparer.Ordinal)
         {
             "GNSS signal spoofed\t",
@@ -47,6 +49,7 @@ namespace MissionPlanner
             "Compass needs calibration - Land now!\t",
             "GNSS heading not reliable - Land now!\t",
             "GPS jamming detected\t",
+            Px4PositionFailsafeThreshold,
         };
         private static readonly HashSet<string> Px4GnssPreflightReasons = new HashSet<string>(StringComparer.Ordinal)
         {
@@ -150,7 +153,7 @@ namespace MissionPlanner
             IsPinnedPx4Quadrotor(s) &&
             ((raw == Px4GnssFusionStarted && severity == (byte)MAVLink.MAV_SEVERITY.INFO) ||
              (severity == (byte)MAVLink.MAV_SEVERITY.WARNING &&
-              (raw == Px4GnssFusionStopped || IsPx4GnssPreflight(raw, "Preflight: "))) ||
+              (raw == Px4GnssFusionStopped || raw == Px4LowPositionAccuracy || IsPx4GnssPreflight(raw, "Preflight: "))) ||
              (severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL &&
               (Px4EstimatorCriticalNotices.Contains(raw) || IsPx4GnssPreflight(raw, "Preflight Fail: "))));
 
@@ -182,13 +185,21 @@ namespace MissionPlanner
             return index >= '0' && index <= '2' ? "EKF3 IMU" + index + " 倾斜对准完成" : null;
         }
 
+        // Called only once the receiver has an entire, same-severity sequence.
+        internal void MarkAssembled(List<(DateTime time, string message, byte severity)> list, MAVLink.MAVLinkMessage packet,
+            MAVLink.mavlink_statustext_t text, (DateTime time, string message, byte severity) row)
+        {
+            if (row.message == Px4PositionFailsafeThreshold && packet.header == 253 && text.id != 0 &&
+                TryGetVerifiedState(list, out var state) && IsPx4EstimatorNotice(state, row.message, row.severity))
+                RememberRow(state, row);
+        }
+
         internal void Mark(List<(DateTime time, string message, byte severity)> list, MAVLink.MAVLinkMessage packet,
             MAVLink.mavlink_statustext_t text, (DateTime time, string message, byte severity) row)
         {
-            State s;
-            if (!states.TryGetValue(list, out s) || s.Heartbeat == 0 || s.Heartbeat != FamilyForVersion(s.Version) || s.Conflict ||
-                text.chunk_seq != 0 || packet.payloadlength < 2 ||
-                (packet.header == 254 && packet.payloadlength != 51))
+            if (text.chunk_seq != 0 || packet.payloadlength < 2 ||
+                (packet.header == 254 && packet.payloadlength != 51) ||
+                !TryGetVerifiedState(list, out var s))
                 return;
             bool diagnostic = IsPinnedDiagnostic(s, row.message, row.severity);
             bool gps2Detection = IsPlaneGps2Detection(s.Version, row.message, row.severity);
@@ -223,6 +234,15 @@ namespace MissionPlanner
                   (s.Version == 7 && row.severity == 5 && row.message == Plane444CrashDumpSaved) ||
                   IsPlaneReleaseBanner(s.Version, row.message, row.severity);
             if (!known && !diagnostic && !gps2Detection && !pinnedPlaneInfo && !px4EstimatorNotice) return;
+            RememberRow(s, row);
+        }
+
+        private bool TryGetVerifiedState(List<(DateTime time, string message, byte severity)> list, out State state)
+            => states.TryGetValue(list, out state) && state.Heartbeat != 0 &&
+               state.Heartbeat == FamilyForVersion(state.Version) && !state.Conflict;
+
+        private static void RememberRow(State s, (DateTime time, string message, byte severity) row)
+        {
             if (s.Rows.TryGetValue(row.message, out var existing))
             {
                 existing.Time = DateTime.MinValue; // unexpectedly reused token

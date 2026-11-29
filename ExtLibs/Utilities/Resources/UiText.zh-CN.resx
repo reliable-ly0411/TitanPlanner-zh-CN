@@ -4907,6 +4907,10 @@ Ctrl+O 从文件加载</value>
     <value>IMU 时间相对于实际时间的估算倍率</value>
     <comment>"Estimated IMU time to wall clock ratio"</comment>
   </data>
+  <data name="f4e7c80f3411a6fdbc3d950c5b65e34b345d528b7dec6cfb00d673e75c6f3dd3" xml:space="preserve">
+    <value>估计的位置误差已接近失效保护阈值</value>
+    <comment>"Estimated position error is approaching the failsafe threshold\t"</comment>
+  </data>
   <data name="731be68dd3c5ff9010ee531b33cd8a66d853779d66382376587ef7510798673f" xml:space="preserve">
     <value>估算海平面气压</value>
     <comment>"Estimated sea-level pressure"</comment>
@@ -12399,6 +12403,10 @@ VLAN 标记</value>
   <data name="c1badfe86e3962700e0fccf15430ed6241a7d13e8379249913438ab1df9f76ce" xml:space="preserve">
     <value>相对本地原点的东向位置（m）</value>
     <comment>"Position east of local origin (m)"</comment>
+  </data>
+  <data name="7de1b90ef825b621212a10f4cc70e44c46f98da0d59ee21f253247341f6ab8ce" xml:space="preserve">
+    <value>位置估计精度较低</value>
+    <comment>"Position estimate has low accuracy\t"</comment>
   </data>
   <data name="234ac059ffdc698590e7855f74f4e0756740e4b31167f7bed5e1ce3e3eedb7c2" xml:space="preserve">
     <value>位置无效</value>

@@ -5593,8 +5593,13 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 messages.Add(row);
                 if (reviewedSuffix != null)
                     displayGeneration.RememberReviewed(messages, row, reviewedSuffix);
-                if (displayPrimary && sourcePacket != null && sourceText.chunk_seq == 0)
-                    displayGeneration.Mark(messages, sourcePacket, sourceText, row);
+                if (displayPrimary && sourcePacket != null)
+                {
+                    if (verifiedCompleteMessage && logdata.Length > SpeechStatusTextAssembler.ChunkSize)
+                        displayGeneration.MarkAssembled(messages, sourcePacket, sourceText, row);
+                    else if (sourceText.chunk_seq == 0)
+                        displayGeneration.Mark(messages, sourcePacket, sourceText, row);
+                }
                 while (messages.Count > 1000) messages.RemoveAt(0);
             }
 
@@ -5631,7 +5636,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 {
                     if (!MissionPlanner.ArduPilot.Common.UseEnhancedSpeech ||
                         !ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay))) return null;
-                    if (displayPrimary && sourcePacket != null && sourceText.chunk_seq == 0)
+                    if (displayPrimary && sourcePacket != null)
                     {
                         var displayTranslation = displayGeneration.VoiceSuffix(messages, row);
                         if (!string.IsNullOrEmpty(displayTranslation)) return displayTranslation;
