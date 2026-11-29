@@ -35,6 +35,8 @@ The HUD and toolbar show the current flight mode in Chinese above a smaller orig
 
 New Simplified Chinese profiles default to Bing Satellite. Saved map selections and provider coordinate projections are preserved.
 
+In enhanced Simplified Chinese, the flight-data map’s altitude scale fits the available width and keeps both endpoint values visible in compact windows.
+
 Mission altitude references, bundled plugin menu entries and dashboard descriptions use localized display text while retaining protocol values and field keys. Dashboard field selection shows the original identifier beside its description. Vibration axes and mission altitude headers use context-specific labels. The map icon description dialog has Enhanced Simplified Chinese captions and shares its input history across languages.
 Enhanced Chinese telemetry field labels distinguish the vehicle-reported communication drop rate from local reception quality and show its original c% unit.
 
@@ -85,6 +87,7 @@ The top-right transparent logo preserves the supplied artwork and offers indepen
 ## Tuning localization
 
 The enhanced Simplified Chinese basic and extended tuning screens localize the slider help, Copter TUNE choices and parameter rename warnings.
+Extended tuning explains the filters beside their respective inputs in enhanced Simplified Chinese. RC6 through RC10 show the full selected option on hover and size their lists to the available width and height in every language.
 Basic tuning rows keep native sliders fully visible at higher display scaling, and bilingual OSD color lists stay inside the screen near its horizontal edges.
 
 ## Titan Dynamics System Theme
