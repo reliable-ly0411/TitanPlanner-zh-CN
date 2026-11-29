@@ -52,6 +52,35 @@ namespace MissionPlannerTests.Controls
         }
 
         [TestMethod]
+        public void SharedPickerDescribesPreviouslyRawNumericFieldsInEnhancedChinese()
+        {
+            var previous = CultureInfo.CurrentUICulture;
+            try
+            {
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+                var label = typeof(TelemetryFieldPresentation).GetMethod("SourceFieldLabel",
+                    BindingFlags.Static | BindingFlags.NonPublic);
+                foreach (var field in new[] {
+                    Tuple.Create("ch1percent", "舵机 1 输出"),
+                    Tuple.Create("ch3percent", "舵机 3 输出或上报的油门"),
+                    Tuple.Create("GeoFenceDist", "距地理围栏边界"),
+                    Tuple.Create("messageHighSeverity", "HUD 状态消息的严重级别代码"),
+                    Tuple.Create("press_abs", "主绝对气压 (hPa)"),
+                    Tuple.Create("press_abs2", "第二气压计绝对气压 (hPa)"),
+                    Tuple.Create("press_temp", "单位随消息来源"),
+                    Tuple.Create("press_temp2", "第二气压计温度 (cdegC)"),
+                    Tuple.Create("vtol_state", "垂直起降状态")
+                })
+                {
+                    var caption = (string)label.Invoke(null, new object[] { field.Item1 });
+                    Assert.IsTrue(caption.StartsWith(field.Item1 + " (", StringComparison.Ordinal), caption);
+                    Assert.IsTrue(TelemetryFieldPresentation.Matches(field.Item2, caption), caption);
+                }
+            }
+            finally { CultureInfo.CurrentUICulture = previous; }
+        }
+
+        [TestMethod]
         public void AbstractUnitLabelsDoNotInferUnitsAcrossMessagePaths()
         {
             var previousCulture = CultureInfo.CurrentUICulture;

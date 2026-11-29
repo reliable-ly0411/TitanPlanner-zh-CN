@@ -84,6 +84,7 @@ namespace MissionPlanner.Controls
                 case "errors_count2": return UiText.Translate("Autopilot error field 2 (firmware specific)");
                 case "errors_count3": return UiText.Translate("Autopilot error field 3 (firmware specific)");
                 case "errors_count4": return UiText.Translate("Autopilot error field 4 (firmware specific)");
+                case "vtol_state": return UiText.Translate("vtol_state");
                 default: return null;
             }
         }

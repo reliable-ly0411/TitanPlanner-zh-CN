@@ -126,6 +126,8 @@ namespace MissionPlanner.Controls
             _allItems.Clear();
             object thisBoxed = MainV2.comPort.MAV.cs;
             Type test = thisBoxed.GetType();
+            bool enhancedChinese = string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN",
+                StringComparison.OrdinalIgnoreCase);
             foreach (var field in test.GetProperties())
             {
                 object fieldValue = field.GetValue(thisBoxed, null);
@@ -133,7 +135,9 @@ namespace MissionPlanner.Controls
                     continue;
                 string group = CurrentState.GetGroupText(field.Name);
                 if (string.IsNullOrEmpty(group)) group = "Other";
-                string displayName = TelemetryFieldPresentation.FieldLabel(field.Name);
+                string displayName = enhancedChinese
+                    ? TelemetryFieldPresentation.SourceFieldLabel(field.Name)
+                    : TelemetryFieldPresentation.FieldLabel(field.Name);
                 if (field.Name.Contains("customfield"))
                 {
                     if (CurrentState.custom_field_names.ContainsKey(field.Name))
