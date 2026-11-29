@@ -238,6 +238,14 @@ namespace MissionPlanner.Controls
                 ("ArduPlane", 113, "Retract Mount2"),
                 ("ArduRover", 113, "Retract Mount2"),
                 ("ArduSub", 113, "Retract Mount2"),
+                ("ArduCopter2", 16, "AUTO Mode"),
+                ("ArduPlane", 16, "AUTO Mode"),
+                ("ArduRover", 16, "AUTO Mode"),
+                ("ArduPlane", 51, "MANUAL Mode"),
+                ("ArduRover", 51, "MANUAL Mode"),
+                ("ArduCopter2", 55, "GUIDED Mode"),
+                ("ArduPlane", 55, "GUIDED Mode"),
+                ("ArduRover", 55, "GUIDED Mode"),
             };
 
         internal static string FormatAuxiliaryOption(string firmware, int id, string raw, bool enhancedChinese)
