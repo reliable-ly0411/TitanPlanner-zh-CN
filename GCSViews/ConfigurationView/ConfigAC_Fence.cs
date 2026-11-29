@@ -21,9 +21,21 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private string appliedFenceTypeDescription;
         private string appliedFenceTypeTooltip;
 
+#if !LIB
+        private string fenceTypeCue;
+#endif
+
         public ConfigAC_Fence()
         {
             InitializeComponent();
+#if !LIB
+            if (Environment.OSVersion.Platform == PlatformID.Win32NT &&
+                CultureInfo.CurrentUICulture.Name == "zh-CN")
+            {
+                mavlinkComboBox1.DrawMode = DrawMode.OwnerDrawFixed;
+                mavlinkComboBox1.DrawItem += DrawFenceTypeOption;
+            }
+#endif
             ((ComboBox)mavlinkComboBox1).SelectedIndexChanged += (sender, args) => UpdateFenceTypeEditorHint();
             mavlinkComboBox1.MouseEnter += (sender, args) => UpdateFenceTypeEditorHint();
             mavlinkComboBox2.DropDown += (sender, args) => UpdateFenceActionDropDownWidth();
@@ -86,6 +98,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.Ordinal);
             if (!fenceTypeEditorInScope)
             {
+                SetFenceTypeCue(null);
                 UpdateFenceTypeEditorHint();
                 if (fenceTypeReadback != null)
                 {
@@ -106,13 +119,14 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             var item = parameters["FENCE_TYPE"];
             string details = null;
+            string rawValue = null;
             string text = "围栏类型缓存：未读取";
             if (item != null)
             {
                 double value = item.Value;
                 bool valid = value >= 0 && value <= int.MaxValue && value == Math.Truncate(value);
-                text = valid ? "围栏类型缓存：" + value.ToString("0", CultureInfo.InvariantCulture)
-                    : "围栏类型缓存：数值无效";
+                rawValue = valid ? value.ToString("0", CultureInfo.InvariantCulture) : null;
+                text = valid ? "围栏类型缓存：" + rawValue : "围栏类型缓存：数值无效";
                 // The upstream TYPE metadata uses bit indices 0–3, not dropdown enum values.
                 // Preserve the entire number and do not guess what extra bits mean.
                 if (valid && ((int)value & ~15) != 0)
@@ -127,7 +141,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
 
             fenceTypeEditorHasCachedValue = item != null;
-            text += FenceTypeListStatus(fenceTypeEditorHasCachedValue);
+            var optionState = FenceTypeOptionState(fenceTypeEditorHasCachedValue);
+            text += FenceTypeListStatus(optionState);
+            SetFenceTypeCue(optionState == FenceTypeEditorState.Ordinary ? null : rawValue);
             UpdateFenceTypeEditorHint();
 
             fenceTypeReadback.Text = text;
@@ -193,9 +209,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 : FenceTypeEditorState.Ordinary;
         }
 
-        private string FenceTypeListStatus(bool hasCachedValue)
+        private string FenceTypeListStatus(FenceTypeEditorState state)
         {
-            var state = FenceTypeOptionState(hasCachedValue);
             var key = state == FenceTypeEditorState.Empty ? "Fence type list has no options"
                 : state == FenceTypeEditorState.Unmatched ? "Fence type list has no matching option" : null;
             var caption = TranslateFenceTypeEditorCue(key);
@@ -209,6 +224,37 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             var caption = UiText.Translate(key);
             return string.IsNullOrEmpty(caption) || string.Equals(caption, key, StringComparison.Ordinal) ? null : caption;
         }
+
+        private void SetFenceTypeCue(string rawValue)
+        {
+#if !LIB
+            var format = rawValue == null ? null : TranslateFenceTypeEditorCue("Cached value: {0}");
+            var cue = format == null ? null : string.Format(CultureInfo.InvariantCulture, format, rawValue);
+            if (fenceTypeCue == cue)
+                return;
+
+            fenceTypeCue = cue;
+            mavlinkComboBox1.Invalidate();
+#endif
+        }
+
+#if !LIB
+        private void DrawFenceTypeOption(object sender, DrawItemEventArgs e)
+        {
+            var combo = (ComboBox)sender;
+            bool inSelectionField = (e.State & DrawItemState.ComboBoxEdit) != 0;
+            // Paint the cache cue only in the empty selection field. It remains outside the item list.
+            string text = e.Index >= 0 && e.Index < combo.Items.Count ? combo.GetItemText(combo.Items[e.Index])
+                : inSelectionField ? fenceTypeCue : null;
+
+            e.DrawBackground();
+            if (!string.IsNullOrEmpty(text))
+                TextRenderer.DrawText(e.Graphics, text, e.Font, e.Bounds, e.ForeColor,
+                    TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis |
+                    TextFormatFlags.NoPrefix);
+            e.DrawFocusRectangle();
+        }
+#endif
 
         private void UpdateFenceTypeEditorHint()
         {

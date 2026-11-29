@@ -2023,6 +2023,10 @@
     <value>仅用本地缓存</value>
     <comment>"CacheOnly"</comment>
   </data>
+  <data name="fcd2a4129b09a3153fc7b94539f0feabe1e34cfc975ece4981ddc291aed18154" xml:space="preserve">
+    <value>缓存值 {0}</value>
+    <comment>"Cached value: {0}"</comment>
+  </data>
   <data name="8083e23efcb01ac2f611d6ff6c81c17f3922da3e8169d58b379ef8cea17f6be3" xml:space="preserve">
     <value>计算</value>
     <comment>"Calc"</comment>
