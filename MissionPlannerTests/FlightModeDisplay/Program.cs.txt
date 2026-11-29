@@ -91,6 +91,14 @@ internal static class ModeDisplayChecks
                 Check(FlightModeDisplay.EnglishThenChinese("Unknown_Plugin_Mode") == "Unknown_Plugin_Mode", "custom mode");
                 Check(FlightModeDisplay.EnglishThenChinese("") == "", "empty menu text");
                 Check(FlightModeDisplay.EnglishThenChinese(null) == null, "null menu text");
+                var unreported = FlightModeDisplay.ForHud("Unknown");
+                Check(unreported.Primary == (enhanced ? "模式未知" : "Unknown"), culture + ": unreported HUD mode");
+                Check(unreported.Secondary == (enhanced ? "Unknown" : ""), "unreported source mode");
+                Check(FlightModeDisplay.FromMode("Unknown").AccessibleText == "Unknown", "toolbar label");
+                Check(FlightModeDisplay.ForHud("UNKNOWN").Primary == "UNKNOWN", "sentinel comparison is exact");
+                Check(FlightModeDisplay.ForHud("Auto").AccessibleText ==
+                    FlightModeDisplay.FromMode("Auto").AccessibleText, "reported HUD mode");
+                LayoutChecks(unreported, FlightModeLayout.HudArea(450, 300, 11, 0, 450), 11);
                 var unknown = "PLUGIN_MODE_WITH_A_VERY_LONG_UNKNOWN_NAME_123";
                 Check(FlightModeDisplay.FromMode(unknown).Primary == unknown, "unknown text changed");
                 Check(!FlightModeDisplay.FromMode(unknown).IsBilingual, "unknown duplicated");

@@ -87,6 +87,19 @@ namespace MissionPlanner.Utilities
             return UiText.Translate(mode);
         }
 
+        public static FlightModeDisplay ForHud(string mode)
+        {
+            if (mode == "Unknown")
+            {
+                const string labelKey = "HUD mode: Unknown";
+                var label = UiText.Translate(labelKey);
+                if (label != labelKey)
+                    return new FlightModeDisplay(label, mode);
+            }
+
+            return FromMode(mode);
+        }
+
         public static FlightModeDisplay FromMode(string mode)
         {
             if (string.IsNullOrEmpty(mode))

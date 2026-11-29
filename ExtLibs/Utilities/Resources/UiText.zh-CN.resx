@@ -7260,6 +7260,10 @@ Ctrl+O 从文件加载</value>
     <value>黄绿色（YellowGreen）</value>
     <comment>"HUD color: YellowGreen"</comment>
   </data>
+  <data name="2635f1992e6c448e9543d0c60bb068689eca0512de97733692d88937dabebf76" xml:space="preserve">
+    <value>模式未知</value>
+    <comment>"HUD mode: Unknown"</comment>
+  </data>
   <data name="b78c87853562c9b3190e421567f209d284f857a06d81fbce490e3950c2775a28" xml:space="preserve">
     <value>叠加 HUD</value>
     <comment>"HUD overlay"</comment>
