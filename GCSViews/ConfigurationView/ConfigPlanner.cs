@@ -26,6 +26,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private GroupColumnsPanel layoutRoot;
         private readonly CheckBox CHK_startFullscreen;
 
+        internal Control SettingsLayoutRoot => layoutRoot;
+
         public ConfigPlanner()
         {
             startup = true;
@@ -133,26 +135,34 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 Margin = new Padding(0)
             };
 
-            layoutRoot.Controls.Add(CreateConnectivityGroup());
-            layoutRoot.Controls.Add(CreateLayoutAndAppearanceGroup());
-            layoutRoot.Controls.Add(CreateMapAndDisplayGroup());
-            layoutRoot.Controls.Add(CreateTelemetryGroup());
-            layoutRoot.Controls.Add(CreateUnitsGroup());
-            layoutRoot.Controls.Add(CreateSpeechAndAudioGroup());
-            layoutRoot.Controls.Add(CreateUpdatesGroup());
-            layoutRoot.Controls.Add(CreateConfigurationGroup());
+            layoutRoot.SuspendLayout();
+            try
+            {
+                layoutRoot.Controls.Add(CreateConnectivityGroup());
+                layoutRoot.Controls.Add(CreateLayoutAndAppearanceGroup());
+                layoutRoot.Controls.Add(CreateMapAndDisplayGroup());
+                layoutRoot.Controls.Add(CreateTelemetryGroup());
+                layoutRoot.Controls.Add(CreateUnitsGroup());
+                layoutRoot.Controls.Add(CreateSpeechAndAudioGroup());
+                layoutRoot.Controls.Add(CreateUpdatesGroup());
+                layoutRoot.Controls.Add(CreateConfigurationGroup());
 #if !LIB
-            layoutRoot.Controls.Add(CreateDesktopAppearanceGroup());
-            var toolbarBrand = CreateGroupBox(CultureInfo.CurrentUICulture.Name.StartsWith("zh-", StringComparison.Ordinal)
-                ? "顶栏品牌标志" : "Toolbar brand");
-            toolbarBrand.Controls.Add(new ConfigToolbarBrand());
-            layoutRoot.Controls.Add(toolbarBrand);
+                layoutRoot.Controls.Add(CreateDesktopAppearanceGroup());
+                var toolbarBrand = CreateGroupBox(CultureInfo.CurrentUICulture.Name.StartsWith("zh-", StringComparison.Ordinal)
+                    ? "顶栏品牌标志" : "Toolbar brand");
+                toolbarBrand.Controls.Add(new ConfigToolbarBrand());
+                layoutRoot.Controls.Add(toolbarBrand);
 #endif
-            layoutRoot.Controls.Add(CreateKeyboardShortcutsGroup());
+                layoutRoot.Controls.Add(CreateKeyboardShortcutsGroup());
 
-            PrepareLayoutControls(layoutRoot);
-            Controls.Clear();
-            Controls.Add(layoutRoot);
+                PrepareLayoutControls(layoutRoot);
+                Controls.Clear();
+                Controls.Add(layoutRoot);
+            }
+            finally
+            {
+                layoutRoot.ResumeLayout(true);
+            }
         }
 
         private void ReloadSettingsLayout()
@@ -245,18 +255,30 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private static void PrepareLayoutControls(Control parent)
         {
-            foreach (Control child in parent.Controls)
+            if (!parent.HasChildren)
+                return;
+
+            // Apply sibling sizing and anchoring before laying out their parent.
+            parent.SuspendLayout();
+            try
             {
-                if (child is Label || child is CheckBox || child is RadioButton)
-                    child.AutoSize = true;
-                if (child is Button button)
+                foreach (Control child in parent.Controls)
                 {
-                    button.AutoSize = true;
-                    button.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+                    if (child is Label || child is CheckBox || child is RadioButton)
+                        child.AutoSize = true;
+                    if (child is Button button)
+                    {
+                        button.AutoSize = true;
+                        button.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+                    }
+                    if (child is ComboBox || child is TextBox)
+                        child.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+                    PrepareLayoutControls(child);
                 }
-                if (child is ComboBox || child is TextBox)
-                    child.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-                PrepareLayoutControls(child);
+            }
+            finally
+            {
+                parent.ResumeLayout(true);
             }
         }
 
@@ -317,41 +339,49 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             // Measure the option rows at their own preferred height, not at the previous filled height.
             table.Dock = DockStyle.Top;
 
-            table.Controls.Add(label5, 0, 0);
-            table.Controls.Add(CMB_Layout, 1, 0);
-            table.SetColumnSpan(CMB_Layout, 2);
+            table.SuspendLayout();
+            try
+            {
+                table.Controls.Add(label5, 0, 0);
+                table.Controls.Add(CMB_Layout, 1, 0);
+                table.SetColumnSpan(CMB_Layout, 2);
 
-            table.Controls.Add(label4, 0, 1);
-            table.Controls.Add(CMB_theme, 1, 1);
-            table.Controls.Add(BUT_themecustom, 2, 1);
+                table.Controls.Add(label4, 0, 1);
+                table.Controls.Add(CMB_theme, 1, 1);
+                table.Controls.Add(BUT_themecustom, 2, 1);
 
-            table.Controls.Add(label93, 0, 2);
-            table.Controls.Add(CMB_language, 1, 2);
-            table.SetColumnSpan(CMB_language, 2);
+                table.Controls.Add(label93, 0, 2);
+                table.Controls.Add(CMB_language, 1, 2);
+                table.SetColumnSpan(CMB_language, 2);
 
-            table.Controls.Add(label94, 0, 3);
-            table.Controls.Add(CMB_osdcolor, 1, 3);
-            table.SetColumnSpan(CMB_osdcolor, 2);
+                table.Controls.Add(label94, 0, 3);
+                table.Controls.Add(CMB_osdcolor, 1, 3);
+                table.SetColumnSpan(CMB_osdcolor, 2);
 
-            var severityLabel = new Label { AutoSize = true, Text = UiText.Translate("Severity") };
-            table.Controls.Add(severityLabel, 0, 4);
-            table.Controls.Add(CMB_severity, 1, 4);
-            table.SetColumnSpan(CMB_severity, 2);
+                var severityLabel = new Label { AutoSize = true, Text = UiText.Translate("Severity") };
+                table.Controls.Add(severityLabel, 0, 4);
+                table.Controls.Add(CMB_severity, 1, 4);
+                table.SetColumnSpan(CMB_severity, 2);
 
-            table.Controls.Add(label8, 0, 5);
-            table.SetColumnSpan(label8, 3);
+                table.Controls.Add(label8, 0, 5);
+                table.SetColumnSpan(label8, 3);
 
-            var optionsFlow = CreateWrapFlow();
-            optionsFlow.Controls.Add(chk_analytics);
-            optionsFlow.Controls.Add(CHK_beta);
-            optionsFlow.Controls.Add(CHK_Password);
-            optionsFlow.Controls.Add(CHK_params_bg);
-            optionsFlow.Controls.Add(CHK_AutoParamCommit);
-            optionsFlow.Controls.Add(chk_slowMachine);
-            optionsFlow.Controls.Add(CHK_startFullscreen);
-            optionsFlow.Controls.Add(FirmwareListSettings.CreateToggle());
-            table.Controls.Add(optionsFlow, 0, 6);
-            table.SetColumnSpan(optionsFlow, 3);
+                var optionsFlow = CreateWrapFlow();
+                optionsFlow.Controls.Add(chk_analytics);
+                optionsFlow.Controls.Add(CHK_beta);
+                optionsFlow.Controls.Add(CHK_Password);
+                optionsFlow.Controls.Add(CHK_params_bg);
+                optionsFlow.Controls.Add(CHK_AutoParamCommit);
+                optionsFlow.Controls.Add(chk_slowMachine);
+                optionsFlow.Controls.Add(CHK_startFullscreen);
+                optionsFlow.Controls.Add(FirmwareListSettings.CreateToggle());
+                table.Controls.Add(optionsFlow, 0, 6);
+                table.SetColumnSpan(optionsFlow, 3);
+            }
+            finally
+            {
+                table.ResumeLayout(true);
+            }
 
             group.Controls.Add(table);
             return group;
@@ -468,41 +498,51 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             var descriptions = new List<Label>();
             var keysLabels = new List<Label>();
 
-            string scope = null;
-            int row = 0;
-            foreach (var shortcut in KeyboardShortcuts.All)
+            // Fill the detached table before measuring it. Each cell add and header span
+            // would otherwise lay out the rows already in the table.
+            table.SuspendLayout();
+            try
             {
-                if (shortcut.Scope != scope)
+                string scope = null;
+                int row = 0;
+                foreach (var shortcut in KeyboardShortcuts.All)
                 {
-                    scope = shortcut.Scope;
-                    var header = new Label
+                    if (shortcut.Scope != scope)
+                    {
+                        scope = shortcut.Scope;
+                        var header = new Label
+                        {
+                            AutoSize = true,
+                            Text = ShortcutHelpText(scope, enhancedChinese, " / "),
+                            Margin = new Padding(3, row == 0 ? 3 : 12, 3, 3)
+                        };
+                        header.Font = new Font(header.Font, FontStyle.Bold);
+                        table.Controls.Add(header, 0, row);
+                        table.SetColumnSpan(header, 2);
+                        row++;
+                    }
+
+                    var keys = new Label
                     {
                         AutoSize = true,
-                        Text = ShortcutHelpText(scope, enhancedChinese, " / "),
-                        Margin = new Padding(3, row == 0 ? 3 : 12, 3, 3)
+                        Text = shortcut.KeysText,
+                        Margin = new Padding(15, 3, 20, 3)
                     };
-                    header.Font = new Font(header.Font, FontStyle.Bold);
-                    table.Controls.Add(header, 0, row);
-                    table.SetColumnSpan(header, 2);
+                    var description = new Label
+                    {
+                        AutoSize = true,
+                        Text = ShortcutHelpText(shortcut.Description, enhancedChinese, Environment.NewLine)
+                    };
+                    keysLabels.Add(keys);
+                    descriptions.Add(description);
+                    table.Controls.Add(keys, 0, row);
+                    table.Controls.Add(description, 1, row);
                     row++;
                 }
-
-                var keys = new Label
-                {
-                    AutoSize = true,
-                    Text = shortcut.KeysText,
-                    Margin = new Padding(15, 3, 20, 3)
-                };
-                var description = new Label
-                {
-                    AutoSize = true,
-                    Text = ShortcutHelpText(shortcut.Description, enhancedChinese, Environment.NewLine)
-                };
-                keysLabels.Add(keys);
-                descriptions.Add(description);
-                table.Controls.Add(keys, 0, row);
-                table.Controls.Add(description, 1, row);
-                row++;
+            }
+            finally
+            {
+                table.ResumeLayout(true);
             }
 
             group.Controls.Add(table);
@@ -750,55 +790,63 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             var group = CreateGroupBox("Map & Display");
             var table = CreateTableLayout(3);
 
-            table.Controls.Add(label1, 0, 0);
-            table.Controls.Add(CHK_maprotation, 1, 0);
-            table.SetColumnSpan(CHK_maprotation, 2);
+            table.SuspendLayout();
+            try
+            {
+                table.Controls.Add(label1, 0, 0);
+                table.Controls.Add(CHK_maprotation, 1, 0);
+                table.SetColumnSpan(CHK_maprotation, 2);
 
-            table.Controls.Add(label2, 0, 1);
-            table.Controls.Add(CHK_disttohomeflightdata, 1, 1);
-            table.SetColumnSpan(CHK_disttohomeflightdata, 2);
+                table.Controls.Add(label2, 0, 1);
+                table.Controls.Add(CHK_disttohomeflightdata, 1, 1);
+                table.SetColumnSpan(CHK_disttohomeflightdata, 2);
 
-            table.Controls.Add(label23, 0, 2);
-            table.Controls.Add(NUM_tracklength, 1, 2);
-            table.SetColumnSpan(NUM_tracklength, 2);
+                table.Controls.Add(label23, 0, 2);
+                table.Controls.Add(NUM_tracklength, 1, 2);
+                table.SetColumnSpan(NUM_tracklength, 2);
 
-            table.Controls.Add(label11, 0, 3);
-            table.Controls.Add(num_linelength, 1, 3);
-            table.SetColumnSpan(num_linelength, 2);
+                table.Controls.Add(label11, 0, 3);
+                table.Controls.Add(num_linelength, 1, 3);
+                table.SetColumnSpan(num_linelength, 2);
 
-            table.Controls.Add(label13, 0, 4);
-            table.Controls.Add(CMB_mapCache, 1, 4);
-            table.Controls.Add(BUT_mapCacheDir, 2, 4);
+                table.Controls.Add(label13, 0, 4);
+                table.Controls.Add(CMB_mapCache, 1, 4);
+                table.Controls.Add(BUT_mapCacheDir, 2, 4);
 
-            table.Controls.Add(label9, 0, 5);
-            table.Controls.Add(cmb_secondarydisplaystyle, 1, 5);
-            table.SetColumnSpan(cmb_secondarydisplaystyle, 2);
+                table.Controls.Add(label9, 0, 5);
+                table.Controls.Add(cmb_secondarydisplaystyle, 1, 5);
+                table.SetColumnSpan(cmb_secondarydisplaystyle, 2);
 
-            table.Controls.Add(label10, 0, 6);
-            var iconFlow = CreateWrapFlow();
-            iconFlow.Controls.Add(chk_displaycog);
-            iconFlow.Controls.Add(chk_displayheading);
-            iconFlow.Controls.Add(chk_displaynavbearing);
-            iconFlow.Controls.Add(chk_displayradius);
-            iconFlow.Controls.Add(chk_displaytarget);
-            iconFlow.Controls.Add(chk_displaytooltip);
-            table.Controls.Add(iconFlow, 1, 6);
-            table.SetColumnSpan(iconFlow, 2);
+                table.Controls.Add(label10, 0, 6);
+                var iconFlow = CreateWrapFlow();
+                iconFlow.Controls.Add(chk_displaycog);
+                iconFlow.Controls.Add(chk_displayheading);
+                iconFlow.Controls.Add(chk_displaynavbearing);
+                iconFlow.Controls.Add(chk_displayradius);
+                iconFlow.Controls.Add(chk_displaytarget);
+                iconFlow.Controls.Add(chk_displaytooltip);
+                table.Controls.Add(iconFlow, 1, 6);
+                table.SetColumnSpan(iconFlow, 2);
 
-            var overlaysFlow = CreateWrapFlow();
-            overlaysFlow.Controls.Add(CHK_showairports);
-            overlaysFlow.Controls.Add(chk_shownofly);
-            overlaysFlow.Controls.Add(chk_ADSB);
-            overlaysFlow.Controls.Add(chk_tfr);
-            overlaysFlow.Controls.Add(chk_temp);
-            table.Controls.Add(overlaysFlow, 0, 7);
-            table.SetColumnSpan(overlaysFlow, 3);
+                var overlaysFlow = CreateWrapFlow();
+                overlaysFlow.Controls.Add(CHK_showairports);
+                overlaysFlow.Controls.Add(chk_shownofly);
+                overlaysFlow.Controls.Add(chk_ADSB);
+                overlaysFlow.Controls.Add(chk_tfr);
+                overlaysFlow.Controls.Add(chk_temp);
+                table.Controls.Add(overlaysFlow, 0, 7);
+                table.SetColumnSpan(overlaysFlow, 3);
 
-            table.Controls.Add(label_customicon, 0, 8);
-            table.Controls.Add(BUT_customicon, 1, 8);
+                table.Controls.Add(label_customicon, 0, 8);
+                table.Controls.Add(BUT_customicon, 1, 8);
 
-            table.Controls.Add(CHK_GDIPlus, 0, 9);
-            table.SetColumnSpan(CHK_GDIPlus, 3);
+                table.Controls.Add(CHK_GDIPlus, 0, 9);
+                table.SetColumnSpan(CHK_GDIPlus, 3);
+            }
+            finally
+            {
+                table.ResumeLayout(true);
+            }
 
             group.Controls.Add(table);
             return group;

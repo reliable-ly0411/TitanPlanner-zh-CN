@@ -621,11 +621,20 @@ namespace MissionPlanner.Controls.BackstageView
 
             associatedPage.Page.ResumeLayout(false);
             this.ResumeLayout(false);
-            // show it
-            associatedPage.Page.Visible = true;
-
-            if (!pnlPages.Controls.Contains(associatedPage.Page))
-                this.pnlPages.Controls.Add(associatedPage.Page);
+            var pageControl = associatedPage.Page;
+            var mountLayoutTarget = associatedPage.MountLayoutTarget?.Invoke(pageControl);
+            // Showing and parenting a page can each request reflow while WinForms creates child handles.
+            mountLayoutTarget?.SuspendLayout();
+            try
+            {
+                pageControl.Visible = true;
+                if (!pnlPages.Controls.Contains(pageControl))
+                    pnlPages.Controls.Add(pageControl);
+            }
+            finally
+            {
+                mountLayoutTarget?.ResumeLayout(true);
+            }
 
             // new way of notifying activation. Goal is to get rid of BackStageViewContentPanel
             // so plain old user controls can be added
