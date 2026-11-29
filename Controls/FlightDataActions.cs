@@ -69,7 +69,7 @@ namespace MissionPlanner.Controls
 
             // Account for vertical scrollbar if visible
             int scrollBarWidth = scrollPanel.VerticalScroll.Visible ? SystemInformation.VerticalScrollBarWidth : 0;
-            int availableWidth = scrollPanel.ClientSize.Width - scrollBarWidth - mainFlowLayout.Padding.Horizontal;
+            int availableWidth = GetVisibleActionsWidth() - scrollBarWidth - mainFlowLayout.Padding.Horizontal;
 
             // FlowLayoutPanel default margin is 3 on each side = 6 total per control
             int marginPerBox = 6;
@@ -88,8 +88,10 @@ namespace MissionPlanner.Controls
             grpSetpoints.Height = GroupBoxHeight;
             grpTools.Width = boxWidth;
             grpTools.Height = GroupBoxHeight;
-            grpAux.Width = boxWidth;
-            grpAux.Height = GroupBoxHeight;
+            int auxiliaryWidth = Math.Max(0, availableWidth - grpAux.Margin.Horizontal);
+            grpAux.Width = Math.Min(boxWidth, auxiliaryWidth);
+            SizeAuxiliaryColumns(grpAux.Width < boxWidth);
+            grpAux.Height = Math.Max(GroupBoxHeight, tableAux.Bottom + grpAux.Padding.Bottom);
             grpPayload.Width = boxWidth;
             grpPayload.Height = GroupBoxHeight;
 
@@ -102,6 +104,36 @@ namespace MissionPlanner.Controls
             int relaysHeight = FitToRows(grpRelays, flowRelays, width);
             if (sideBySide)
                 grpServos.Height = grpRelays.Height = Math.Max(servosHeight, relaysHeight);
+        }
+
+        private int GetVisibleActionsWidth()
+        {
+            // The docked Actions panel can retain a wider client area than its visible split pane.
+            int left = 0;
+            int right = scrollPanel.ClientSize.Width;
+            for (Control child = scrollPanel; child.Parent != null; child = child.Parent)
+            {
+                left = Math.Max(0, left + child.Left);
+                right = Math.Min(child.Parent.ClientSize.Width, right + child.Left);
+            }
+            return Math.Max(0, right - left);
+        }
+
+        private void SizeAuxiliaryColumns(bool compact)
+        {
+            // Keep the position buttons readable when only the picker can give up width.
+            tableAux.SuspendLayout();
+            var buttons = _auxRows[0].Buttons;
+            for (int i = 0; i < buttons.Length; i++)
+            {
+                var style = tableAux.ColumnStyles[i + 1];
+                var button = buttons[i];
+                style.SizeType = compact ? SizeType.Absolute : SizeType.Percent;
+                style.Width = compact
+                    ? TextRenderer.MeasureText(button.Text, button.Font).Width + button.Margin.Horizontal + 4
+                    : 17;
+            }
+            tableAux.ResumeLayout();
         }
 
         // Sizes the box to the width and to the height of its rows wrapped to it, and returns that height
@@ -260,40 +292,44 @@ namespace MissionPlanner.Controls
             return translation == null ? raw : raw + " · " + translation;
         }
 
-        private string DisplayAuxiliaryOption(ComboBox combo, int index)
+        private string DisplayAuxiliaryOption(ComboBox combo, int index, bool enhancedChinese = true)
         {
             if (index < 0 || index >= combo.Items.Count) return "";
             var item = combo.Items[index];
             var raw = combo.GetItemText(item);
-            return item is KeyValuePair<int, string> option
+            return enhancedChinese && item is KeyValuePair<int, string> option
                 ? FormatAuxiliaryOption(_auxFunctionsFirmware, option.Key, raw, true)
                 : raw;
         }
 
         private void ConfigureAuxiliaryDisplay(ComboBox combo)
         {
-            if (!string.Equals(System.Globalization.CultureInfo.CurrentUICulture.Name,
-                "zh-CN", StringComparison.Ordinal))
-                return;
-
+            bool enhancedChinese = string.Equals(System.Globalization.CultureInfo.CurrentUICulture.Name,
+                "zh-CN", StringComparison.Ordinal);
             const TextFormatFlags flags = TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine;
+            // Set the height mode before the native handle is created.
+            combo.IntegralHeight = false;
+            if (enhancedChinese)
+            {
+                combo.DrawMode = DrawMode.OwnerDrawFixed;
+                combo.ItemHeight = Math.Max(combo.ItemHeight, combo.Font.Height + 6);
+                combo.DrawItem += (sender, args) =>
+                {
+                    args.DrawBackground();
+                    if (args.Index >= 0 && args.Index < combo.Items.Count)
+                        TextRenderer.DrawText(args.Graphics, DisplayAuxiliaryOption(combo, args.Index), combo.Font,
+                            args.Bounds, args.ForeColor, flags | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+                    args.DrawFocusRectangle();
+                };
+            }
+
             var tip = new ToolTip();
             combo.Disposed += (sender, args) => tip.Dispose();
-            combo.DrawMode = DrawMode.OwnerDrawFixed;
-            combo.ItemHeight = Math.Max(combo.ItemHeight, combo.Font.Height + 6);
-            combo.DrawItem += (sender, args) =>
-            {
-                args.DrawBackground();
-                if (args.Index >= 0 && args.Index < combo.Items.Count)
-                    TextRenderer.DrawText(args.Graphics, DisplayAuxiliaryOption(combo, args.Index), combo.Font,
-                        args.Bounds, args.ForeColor, flags | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
-                args.DrawFocusRectangle();
-            };
             Action refreshSelectedTip = () =>
             {
                 if (combo.Disposing || combo.IsDisposed) return;
-                var label = DisplayAuxiliaryOption(combo, combo.SelectedIndex);
-                // Owner drawing does not expose its caption as the native ComboBox value.
+                var label = DisplayAuxiliaryOption(combo, combo.SelectedIndex, enhancedChinese);
+                // Keep the full visible caption available when the closed field is narrow.
                 if (combo.AccessibleDescription != label)
                     combo.AccessibleDescription = label;
                 if (tip.GetToolTip(combo) == label) return;
@@ -312,8 +348,16 @@ namespace MissionPlanner.Controls
                 using (var graphics = combo.CreateGraphics())
                     for (int i = 0; i < combo.Items.Count; i++)
                         width = Math.Max(width, TextRenderer.MeasureText(graphics,
-                            DisplayAuxiliaryOption(combo, i), combo.Font, new Size(int.MaxValue, int.MaxValue), flags).Width + padding);
+                            DisplayAuxiliaryOption(combo, i, enhancedChinese), combo.Font,
+                            new Size(int.MaxValue, int.MaxValue), flags).Width + padding);
                 combo.DropDownWidth = Math.Max(1, Math.Min(width, area.Width));
+
+                var field = combo.RectangleToScreen(combo.ClientRectangle);
+                int availableHeight = Math.Max(field.Top - area.Top, area.Bottom - field.Bottom);
+                int border = SystemInformation.BorderSize.Height * 2;
+                int itemHeight = combo.ItemHeight;
+                int rows = Math.Max(1, Math.Min(combo.Items.Count, (availableHeight - border) / itemHeight));
+                combo.DropDownHeight = rows * itemHeight + border;
             };
         }
 
@@ -344,7 +388,6 @@ namespace MissionPlanner.Controls
                     AccessibleName = AuxiliaryFunctionAccessibleName(grpAux.Text, row),
                     Anchor = cmbAction.Anchor,
                     DropDownStyle = ComboBoxStyle.DropDownList,
-                    DropDownWidth = 250,
                     Font = cmbAction.Font,
                     FormattingEnabled = true,
                     ItemHeight = cmbAction.ItemHeight,

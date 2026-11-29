@@ -86,11 +86,25 @@ partial class Fixture
                 combo.DroppedDown = true;
                 Application.DoEvents();
                 Check(combo.DroppedDown, "Real dropdown did not open");
-                if (enhanced)
+                const TextFormatFlags flags = TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine;
+                using (var graphics = combo.CreateGraphics())
                 {
-                    Check(combo.DropDownWidth >= TextRenderer.MeasureText(caption, combo.Font).Width, "Target not accommodated");
-                    Check(combo.DropDownWidth <= Screen.FromControl(combo).WorkingArea.Width, "Dropdown exceeds work area");
+                    var longest = Enumerable.Range(0, rows.Count).Max(i =>
+                        TextRenderer.MeasureText(graphics, visible(i), combo.Font,
+                            new Size(int.MaxValue, int.MaxValue), flags).Width);
+                    var areaWidth = Screen.FromControl(combo).WorkingArea.Width;
+                    var padding = Math.Max(24, SystemInformation.VerticalScrollBarWidth + 10);
+                    var expectedWidth = Math.Min(areaWidth, Math.Max(combo.Width, longest + padding));
+                    Check(combo.DropDownWidth == expectedWidth, "Dropdown width does not fit the current language");
                 }
+                var workingArea = Screen.FromControl(combo).WorkingArea;
+                var field = combo.RectangleToScreen(combo.ClientRectangle);
+                var availableHeight = Math.Max(field.Top - workingArea.Top, workingArea.Bottom - field.Bottom);
+                var edge = SystemInformation.BorderSize.Height * 2;
+                Check(!combo.IntegralHeight && combo.DropDownHeight <= availableHeight
+                    && (combo.DropDownHeight - edge) % combo.ItemHeight == 0,
+                    "The list fits whole rows in the available work area");
+                Check(combo.AccessibleDescription == caption, "Full selected caption is not exposed");
                 combo.DroppedDown = false;
                 Check((int)combo.SelectedValue == Key && combo.Text == Raw, "Selected raw value changed");
             }
