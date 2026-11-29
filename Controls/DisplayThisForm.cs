@@ -74,7 +74,8 @@ namespace MissionPlanner.Controls
             _searchBox.Dock = DockStyle.Top;
             _searchBox.TabIndex = 0;
             _searchBox.Font = new Font(this.Font.FontFamily, 10);
-            _searchBox.PlaceholderText = UiText.Translate("Search");
+            _searchBox.PlaceholderText = UiText.Translate(
+                CultureInfo.CurrentUICulture.Name == "zh-CN" ? "Search For" : "Search");
             _searchBox.PlaceholderColor = Color.Gray;
             _searchBox.TextChanged += SearchBox_TextChanged;
             _searchBox.EditorKeyDown += ChooserTabKeyDown;
