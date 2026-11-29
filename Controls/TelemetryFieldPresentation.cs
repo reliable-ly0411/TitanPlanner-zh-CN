@@ -85,6 +85,18 @@ namespace MissionPlanner.Controls
                 case "errors_count2": return UiText.Translate("Autopilot error field 2 (firmware specific)");
                 case "errors_count3": return UiText.Translate("Autopilot error field 3 (firmware specific)");
                 case "errors_count4": return UiText.Translate("Autopilot error field 4 (firmware specific)");
+                case "gpstime": return UiText.Translate("Reported vehicle UTC time");
+                case "datetime": return UiText.Translate("Telemetry reception or log playback time");
+                case "ModeDisplayText": return UiText.Translate("Displayed flight mode");
+                case "messageHigh": return UiText.Translate("HUD status message (original text)");
+                case "messageHighDisplay": return UiText.Translate("HUD status message (display text)");
+                case "HomeLocation": return UiText.Translate("Home location");
+                case "PlannedHomeLocation": return UiText.Translate("Planned home location");
+                case "Base": return UiText.Translate("GNSS base station location");
+                case "TrackerLocation": return UiText.Translate("Antenna tracker location");
+                case "Location": return UiText.Translate("Vehicle location");
+                case "TargetLocation": return UiText.Translate("Navigation target location");
+                case "version": return UiText.Translate("Reported autopilot firmware version");
                 default: return null;
             }
         }
