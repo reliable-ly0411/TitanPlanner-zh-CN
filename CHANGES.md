@@ -10,6 +10,10 @@ On Windows, the Actions tab uses its own scrollbar even when the compact Flight 
 
 The Windows Flight Data Video, Actions and Preflight tabs support single-finger scrolling from empty content backgrounds when their content overflows.
 
+## Optional hardware navigation
+
+- The Initial Setup sidebar supports Tab, Shift+Tab, Enter, and Space in Optional Hardware. It scrolls the selected item into view when returning to Initial Setup.
+
 ## Field selection layout
 Field picker group headings and numeric values now use readable text colors on both light and dark themes.
 
