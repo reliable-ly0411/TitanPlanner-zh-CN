@@ -81,9 +81,6 @@ namespace MissionPlanner.Controls.PreFlight
 
         private void FollowHorizontalScrolling()
         {
-            if (!string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.Ordinal))
-                return;
-
             var headings = new[] { label1, label2, label3, label5, label6, label7 };
             var lefts = headings.Select(heading => heading.Left).ToArray();
             Action<int> align = offset =>
@@ -103,23 +100,39 @@ namespace MissionPlanner.Controls.PreFlight
 
         private void ConfigureColorHeadings()
         {
-            if (!string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.Ordinal))
-                return;
-
             var hints = new ToolTip();
             foreach (var heading in new[] { label5, label7 })
             {
                 heading.AccessibleName = heading.Text;
                 hints.SetToolTip(heading, heading.Text);
-                heading.SizeChanged += (sender, args) => AlignColorHeadings();
             }
-            // These headers sit directly above the two color controls.
-            label5.Text = "成立";
-            label7.Text = "不成立";
-            Shown += (sender, args) => AlignColorHeadings();
-            panel1.LocationChanged += (sender, args) => AlignColorHeadings();
             Disposed += (sender, args) => hints.Dispose();
-            AlignColorHeadings();
+
+            if (string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.Ordinal))
+            {
+                // These headers sit directly above the two color controls.
+                label5.Text = "成立";
+                label7.Text = "不成立";
+                label5.SizeChanged += (sender, args) => AlignColorHeadings();
+                label7.SizeChanged += (sender, args) => AlignColorHeadings();
+                Shown += (sender, args) => AlignColorHeadings();
+                panel1.LocationChanged += (sender, args) => AlignColorHeadings();
+                AlignColorHeadings();
+                return;
+            }
+
+            string trueCaption = label5.Text;
+            string falseCaption = label7.Text;
+            int falseLeft = label7.Left;
+            EventHandler fitHeadings = (sender, args) =>
+            {
+                int fullRight = falseLeft + TextRenderer.MeasureText(falseCaption, label7.Font).Width;
+                bool compact = fullRight > ClientSize.Width;
+                label5.Text = compact ? "True" : trueCaption;
+                label7.Text = compact ? "False" : falseCaption;
+            };
+            ClientSizeChanged += fitHeadings;
+            Shown += fitHeadings;
         }
 
         private void AlignColorHeadings()

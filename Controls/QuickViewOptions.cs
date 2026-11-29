@@ -63,11 +63,7 @@ namespace MissionPlanner.Controls
                     // Enhanced Chinese shares the HUD and Status catalog. Keep the established fallback.
                     var display = field.Name;
                     if (string.Equals(System.Globalization.CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase))
-                    {
-                        var description = SourceDescriptionOverride(field.Name);
-                        display = description == null ? TelemetryFieldPresentation.FieldLabel(field.Name) :
-                            TelemetryFieldPresentation.Combine(field.Name, description);
-                    }
+                        display = TelemetryFieldPresentation.SourceFieldLabel(field.Name);
                     if (display == field.Name)
                     {
                         var description = UiText.Translate(MainV2.comPort.MAV.cs.GetNameandUnit(field.Name));
@@ -196,49 +192,6 @@ namespace MissionPlanner.Controls
                 return null;
 
             return all_fields.Count(field => string.Equals(field.Item1, raw, StringComparison.Ordinal)) == 1 ? raw : null;
-        }
-
-        private static string SourceDescriptionOverride(string key)
-        {
-            // CurrentState keeps the input values rather than normalizing them for display.
-            // Primary temperature can be cdegC (SCALED_PRESSURE) or degC
-            // (HIGHRES_IMU or HIGH_LATENCY); only attach units shared by all input paths.
-            switch (key)
-            {
-                case "press_abs": return "主绝对气压 (hPa)";
-                case "press_temp": return "主温度原值（单位随消息来源）";
-                case "press_abs2": return "第二气压计绝对气压 (hPa)";
-                case "press_temp2": return "第二气压计温度 (cdegC)";
-                case "ch1percent": return UiText.Translate("Servo output 1 (%)");
-                case "ch3percent": return UiText.Translate("Servo output 3 or reported throttle (%)");
-                case "GeoFenceDist": return UiText.Translate("Distance to geofence boundary (m)");
-                case "messageHighSeverity": return UiText.Translate("HUD status message severity code");
-                case "QNH": return UiText.Translate("Estimated sea-level pressure (hPa)");
-                case "boardvoltage": return UiText.Translate("Flight controller supply rail voltage (mV)");
-                case "servovoltage": return UiText.Translate("Servo supply rail voltage (mV)");
-                case "hwvoltage": return UiText.Translate("Hardware supply voltage (V)");
-                case "posn": return UiText.Translate("Position north of local origin (m)");
-                case "pose": return UiText.Translate("Position east of local origin (m)");
-                case "posd": return UiText.Translate("Position down from local origin (m)");
-                case "ter_alt": return UiText.Translate("Terrain elevation above mean sea level (m)");
-                case "ter_curalt": return UiText.Translate("Vehicle height above terrain (m)");
-                case "gpsvel_acc": return UiText.Translate("Primary GPS speed uncertainty (m/s)");
-                case "gpsvel_acc2": return UiText.Translate("Secondary GPS speed uncertainty (m/s)");
-                case "gpshdg_acc": return UiText.Translate("Primary GPS heading uncertainty (°)");
-                case "gpshdg_acc2": return UiText.Translate("Secondary GPS heading uncertainty (°)");
-                case "imu1_temp": return UiText.Translate("IMU 1 temperature (°C)");
-                case "imu2_temp": return UiText.Translate("IMU 2 temperature (°C)");
-                case "imu3_temp": return UiText.Translate("IMU 3 temperature (°C)");
-                case "airspeed1_temp": return UiText.Translate("Primary airspeed temperature reading (units depend on source)");
-                case "airspeed2_temp": return UiText.Translate("Secondary differential pressure temperature (cdegC)");
-                case "xpdr_board_temperature": return UiText.Translate("Transponder board temperature (°C)");
-                case "efi_rpm": return UiText.Translate("EFI engine speed (rpm)");
-                case "errors_count1": return UiText.Translate("Autopilot error field 1 (firmware specific)");
-                case "errors_count2": return UiText.Translate("Autopilot error field 2 (firmware specific)");
-                case "errors_count3": return UiText.Translate("Autopilot error field 3 (firmware specific)");
-                case "errors_count4": return UiText.Translate("Autopilot error field 4 (firmware specific)");
-                default: return null;
-            }
         }
 
         private int _sourceKeyWidth;

@@ -106,7 +106,11 @@ class TelemetryDisplayTest(unittest.TestCase):
         catalog = json.loads((ROOT / 'localization/zh-Hans/code-translations.json').read_text())
         self.assertEqual('远端上报的通信丢包率 (c%)', catalog['Remote-reported communication drop rate (c%)'])
         quick_view = (ROOT / 'Controls/QuickViewOptions.cs').read_text(encoding='utf-8-sig')
-        self.assertIn('TelemetryFieldPresentation.FieldLabel(field.Name)', quick_view)
+        checklist = (ROOT / 'Controls/PreFlight/CheckListInput.cs').read_text(encoding='utf-8-sig')
+        labels = (ROOT / 'Controls/TelemetryFieldPresentation.cs').read_text()
+        self.assertIn('TelemetryFieldPresentation.SourceFieldLabel(field.Name)', quick_view)
+        self.assertIn('TelemetryFieldPresentation.SourceFieldLabel(key)', checklist)
+        self.assertIn('description == null ? FieldLabel(key)', labels)
         self.assertIn('new Tuple<string, string>(field.Name, display)', quick_view)
         self.assertIn('CMB_Source.ValueMember = "Item1";', quick_view)
 
