@@ -394,7 +394,7 @@ namespace MissionPlanner.GCSViews
 #endif
             cmb_location.Items.Clear();
             cmb_location.Items.Add(UsesEnhancedChinese
-                ? "请先在地图选点"
+                ? "请选择仿真地点"
                 : UiText.Translate("Please set a valid home location on the map first."));
             foreach (var location in locations)
                 cmb_location.Items.Add(location);
