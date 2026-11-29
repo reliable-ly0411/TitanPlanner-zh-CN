@@ -27,6 +27,7 @@ namespace MissionPlanner.Maps
         private readonly int extend = 384; //elevation extention in pixels
 
         private readonly IControl gMapControl1;
+        private readonly Func<int> scaleAvailableWidth;
 
         private byte[,] imageData;
         private PointLatLngAlt imageDataCenter;
@@ -52,9 +53,14 @@ namespace MissionPlanner.Maps
         // no RF outline before this time, set while the map cannot be drawn on
         private DateTime rf_hold = DateTime.MinValue;
 
-        public Propagation(IControl gMapControl1)
+        public Propagation(IControl gMapControl1) : this(gMapControl1, null)
+        {
+        }
+
+        public Propagation(IControl gMapControl1, Func<int> scaleAvailableWidth)
         {
             this.gMapControl1 = gMapControl1;
+            this.scaleAvailableWidth = scaleAvailableWidth;
 
             elevationoverlay = new GMapOverlay("elevation overlay");
             gMapControl1.Overlays.Insert(0, elevationoverlay);
@@ -318,7 +324,10 @@ namespace MissionPlanner.Maps
                             var gMapMarkerElevation = new GMapMarkerElevation(imageData,
                                 (int)Math.Min(rbfinal.X - tlfinal.X, imageData.GetLength(0)), (int)Math.Min(rbfinal.Y - tlfinal.Y, imageData.GetLength(1)),
                                 new RectLatLng(imageDataRect.LocationTopLeft, imageDataRect.Size),
-                                new PointLatLngAlt(imageDataCenter));
+                                new PointLatLngAlt(imageDataCenter))
+                            {
+                                ScaleAvailableWidth = scaleAvailableWidth
+                            };
 
                             if (!ele_enabled)
                                 return;
