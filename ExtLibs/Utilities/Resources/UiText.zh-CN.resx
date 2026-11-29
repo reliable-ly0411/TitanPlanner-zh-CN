@@ -1782,6 +1782,10 @@
     <value>电量</value>
     <comment>"Battery Level"</comment>
   </data>
+  <data name="aa9588b1d7e1877765d33b04fc44563ac008c41fab3067b12411201eef51f6a1" xml:space="preserve">
+    <value>电池监测器 {0}</value>
+    <comment>"Battery Monitor {0}"</comment>
+  </data>
   <data name="7a9be4cddbced42f22cd13dbe58485ac99f14accd90ea8eae5f83bf8c2cb12cb" xml:space="preserve">
     <value>电池节数必须至少为 1。</value>
     <comment>"Battery cell count must be at least 1."</comment>

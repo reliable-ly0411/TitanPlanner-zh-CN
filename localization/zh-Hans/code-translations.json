@@ -771,6 +771,7 @@
   "Battery Cell Count": "电池节数",
   "Battery Chemistry": "电池化学类型",
   "Battery Level": "电量",
+  "Battery Monitor {0}": "电池监测器 {0}",
   "Battery cell fully charged voltage:": "电池单节充满电压：",
   "Battery cell fully discharged voltage:": "电池单节放空电压：",
   "Battery cellcount:": "电池节数：",
