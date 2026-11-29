@@ -89,10 +89,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     combo.BeginInvoke((Action)(() =>
                     {
                         if (!combo.IsDisposed && combo.DroppedDown)
-                        {
-                            // Leave room for the native frame to round outward at fractional display scales.
-                            ComboBoxPopup.FitInWorkingArea(combo, preferAbove: true, bottomMargin: 1);
-                        }
+                            ComboBoxPopup.FitInWorkingArea(combo, preferAbove: true);
                     }));
                 }
 #endif
