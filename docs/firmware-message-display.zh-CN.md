@@ -89,4 +89,15 @@
 
 固定来源、等级和正文同时匹配时，飞行数据消息页和现有播报共享译文。原文、顺序、时间、严重度及日志按原记录保留。数字、单位或其他附加文本照原文处理。偏置和磁干扰事件可携带轴索引、数值及阈值，GNSS 质量正文只给出原因。[PX4 Events 发送器](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/src/modules/mavlink/mavlink_events.cpp#L209-L221)
 
-当前产品的消息页和固件播报以 `STATUSTEXT` 为入口，生成的 MAVLink 表缺少 `EVENT`（410）定义。结构化消息与元数据的解码及展示留在 #41。仅在已解锁状态报告的[低位置精度](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp#L609-L642)和[接近失效保护阈值的长文本](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp#L693-L726)属于飞行中位置告警。
+当前产品的消息页和固件播报以 `STATUSTEXT` 为入口，生成的 MAVLink 表缺少 `EVENT`（410）定义。结构化消息与元数据的解码及展示留在 #41。
+
+## PX4 1.17.0 四旋翼飞行中位置告警
+
+在固定正式构建 d6f12ad1 中，估计器飞行中状态检查通过以下两个传统模板报告位置问题。[低位置精度](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp#L609-L642) · [接近失效保护阈值](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp#L693-L726)
+
+| STATUSTEXT 原文 | 原等级 | 简体中文 2 |
+| --- | --- | --- |
+| `Position estimate has low accuracy\t` | WARN | 位置估计精度较低 |
+| `Estimated position error is approaching the failsafe threshold\t` | CRIT | 估计的位置误差已接近失效保护阈值 |
+
+两个传统模板均为固定正文，末尾包含制表符。长消息由 MAVLink 2 分两片发送，沿用现有组包。飞行数据消息页保留原文、时间、顺序和等级，现有播报按原门槛使用同一译文。缺片超时、等级不一致或来源不匹配时按原路径显示和处理收到的英文，日志使用原接收正文。

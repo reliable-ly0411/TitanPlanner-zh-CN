@@ -389,6 +389,116 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        [DoNotParallelize]
+        public void Px4InFlightEstimatorUsesExactSourceAndCompleteTextForDisplayAndSpeech()
+        {
+            const string lowAccuracy = "Position estimate has low accuracy\t";
+            const string threshold = "Estimated position error is approaching the failsafe threshold\t";
+            const string lowTranslation = "位置估计精度较低";
+            const string thresholdTranslation = "估计的位置误差已接近失效保护阈值";
+            var head = threshold.Substring(0, 50);
+            var tail = threshold.Substring(50);
+            var speaker = new SpeechQueue();
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var previousSettings = Settings.config;
+            try
+            {
+                MAVLinkInterface.Speech = speaker;
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                Settings.Instance["speechenable"] = "True";
+                Settings.Instance["severity"] = "4";
+                using (var replay = new Replay())
+                {
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove();
+
+                    replay.Status(lowAccuracy, MAV_SEVERITY.WARNING, 357);
+                    replay.Status(head, MAV_SEVERITY.CRITICAL, 358);
+                    var rows = replay.Receiver.MAVlist[1, 1].cs.messages;
+                    Assert.AreEqual(1, rows.Count);
+                    CollectionAssert.AreEqual(new[] { lowTranslation }, speaker.Accepted);
+
+                    replay.Status(tail, MAV_SEVERITY.CRITICAL, 358, sequence: 1);
+                    Assert.AreEqual(threshold, rows[1].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.CRITICAL, rows[1].severity);
+                    Assert.IsTrue(rows[1].time >= rows[0].time);
+                    Assert.AreEqual(lowTranslation, replay.Suffix(0));
+                    Assert.AreEqual(thresholdTranslation, replay.Suffix(1));
+                    CollectionAssert.AreEqual(new[] { lowTranslation, thresholdTranslation }, speaker.Accepted);
+                    Assert.AreEqual(threshold.TrimEnd(), replay.Receiver.MAVlist[1, 1].cs.messageHighDisplay);
+
+                    Settings.Instance["severity"] = "2";
+                    replay.Status(lowAccuracy, MAV_SEVERITY.WARNING, 359);
+                    Assert.AreEqual(lowTranslation, replay.Suffix(2));
+                    Assert.AreEqual(2, speaker.Accepted.Count);
+
+                    replay.Status(tail, MAV_SEVERITY.CRITICAL, 360, sequence: 1);
+                    replay.Status(head, MAV_SEVERITY.CRITICAL, 360);
+                    Assert.AreEqual(threshold, rows[3].message);
+                    Assert.AreEqual(thresholdTranslation, replay.Suffix(3));
+                    Assert.AreEqual(thresholdTranslation, speaker.Accepted[2]);
+
+                    replay.Status(head, MAV_SEVERITY.WARNING, 361);
+                    replay.Status(tail, MAV_SEVERITY.CRITICAL, 361, sequence: 1);
+                    Assert.AreEqual(threshold, rows[4].message);
+                    Assert.IsNull(replay.Suffix(4));
+                    Assert.AreEqual(threshold, speaker.Accepted[3]);
+
+                    replay.Status(head, MAV_SEVERITY.CRITICAL, 362);
+                    replay.Status(tail.TrimEnd() + " 2.75 m", MAV_SEVERITY.CRITICAL, 362, sequence: 1);
+                    Assert.AreEqual(threshold.TrimEnd() + " 2.75 m", rows[5].message);
+                    Assert.IsNull(replay.Suffix(5));
+
+                    replay.Prove(vehicle: MAV_TYPE.FIXED_WING, system: 2);
+                    replay.Status(head, MAV_SEVERITY.CRITICAL, 363, system: 2);
+                    replay.Status(tail, MAV_SEVERITY.CRITICAL, 363, sequence: 1, system: 2);
+                    Assert.IsNull(replay.Suffix(0, system: 2));
+                    replay.Status(head, MAV_SEVERITY.CRITICAL, 364, component: 2);
+                    replay.Status(tail, MAV_SEVERITY.CRITICAL, 364, sequence: 1, component: 2);
+                    Assert.IsNull(replay.Suffix(0, component: 2));
+
+                    var snapshot = rows.ToArray();
+                    foreach (var culture in new[] { "zh-Hans", "en-US" })
+                    {
+                        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+                        Assert.IsNull(replay.Suffix(0));
+                        Assert.IsNull(replay.Suffix(1));
+                    }
+                    CollectionAssert.AreEqual(snapshot, rows.ToArray());
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                Settings.config = previousSettings;
+            }
+        }
+
+        [TestMethod]
+        public void Px4InFlightEstimatorIncompleteChunksRetainRawFallback()
+        {
+            const string threshold = "Estimated position error is approaching the failsafe threshold\t";
+            var head = threshold.Substring(0, 50);
+            var tail = threshold.Substring(50);
+            using (var replay = new Replay())
+            {
+                replay.Prove();
+                replay.Status(head, MAV_SEVERITY.CRITICAL, 365);
+                replay.Status(tail, MAV_SEVERITY.CRITICAL, 366, sequence: 1);
+                var rows = replay.Receiver.MAVlist[1, 1].cs.messages;
+                Assert.AreEqual(0, rows.Count);
+
+                System.Threading.Thread.Sleep(1150);
+                replay.Prove();
+                CollectionAssert.AreEqual(new[] { head, " ... " + tail }, rows.Select(row => row.message).ToArray());
+                CollectionAssert.AreEqual(new byte[] { 2, 2 }, rows.Select(row => row.severity).ToArray());
+                Assert.IsNull(replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+            }
+        }
+
+        [TestMethod]
         public void Px4GnssReplayNeedsExactSourceAndCompleteText()
         {
             using (var replay = new Replay())
