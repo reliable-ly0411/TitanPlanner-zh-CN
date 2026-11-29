@@ -91,9 +91,9 @@ internal static class Program
             && fallback.Options == "0 59" && fallback.Units == "" && !fallback.SearchText.Contains(temperature.Chinese),
             "synthetic fingerprint withdraws Chinese and preserves English and range");
         var unknown = Context("Copter", "4.7.2");
-        Check(unknown != null && store.Bundled(unknown) == null
+        Check(unknown != null && store.Bundled(unknown)?.Find(temperature.Key) == null
             && catalog.Chinese(unknown, temperature.Key, "Description", null, temperature.English, out bool pending, temperature.Fingerprint) == null
-            && !pending, "unregistered 4.7.2 cannot borrow reviewed Chinese");
+            && !pending, "unreviewed 4.7.2 OSD records cannot borrow reviewed Chinese");
     }
 
     private static void CheckOsdScreenInfo(XElement[] releases, ParameterDescriptionStore store, ParameterDescriptionCatalog catalog)
@@ -156,9 +156,9 @@ internal static class Program
 
         var unknown = Context("Copter", "4.7.2");
         bool pending;
-        Check(unknown != null && store.Bundled(unknown) == null
+        Check(unknown != null && store.Bundled(unknown)?.Find(mode.Key) == null
             && catalog.Chinese(unknown, mode.Key, "Description", null, mode.English, out pending, mode.Fingerprint) == null
-            && !pending, "unregistered 4.7.2 cannot borrow reviewed Chinese");
+            && !pending, "unreviewed 4.7.2 OSD records cannot borrow reviewed Chinese");
     }
 
     private static void CheckOsdDisplayFormat(XElement[] releases, ParameterDescriptionStore store, ParameterDescriptionCatalog catalog)
@@ -231,8 +231,8 @@ internal static class Program
         }
         var unknown = Context("Copter", "4.7.2");
         bool pending;
-        Check(store.Bundled(unknown) == null && catalog.Chinese(unknown, rows[0].Key, "Description", null,
-            rows[0].English, out pending, optionsFingerprint) == null && !pending, "unregistered 4.7.2 keeps its fallback");
+        Check(store.Bundled(unknown)?.Find(rows[0].Key) == null && catalog.Chinese(unknown, rows[0].Key, "Description", null,
+            rows[0].English, out pending, optionsFingerprint) == null && !pending, "unreviewed 4.7.2 OSD options keep their fallback");
 
         var donor = releases.Single(r => (string)r.Attribute("family") == "Copter" && (string)r.Attribute("version") == "4.5.7");
         var altered = new XElement(copter.Element("paramfile"));
@@ -615,6 +615,8 @@ internal static class Program
             ["Sub-4.7.1"] = 743,
             ["Rover-4.6.3"] = 1488,
             ["Tracker-4.7.1"] = 2,
+            ["Copter-4.7.2"] = 2,
+            ["Plane-4.7.2"] = 2,
             ["Copter-4.7.3"] = 2125,
             ["Plane-4.7.3"] = 2145,
             ["Copter-4.4.4"] = 871,
@@ -650,8 +652,8 @@ internal static class Program
         var minimumPwm = catalog.Present(reusedCopter, "RC10_MIN", true);
         Check(minimumPwm.Description.Contains("RC minimum PWM") && minimumPwm.SearchText.Contains("遥控通道最小 PWM 脉宽"),
             "Copter can search the reviewed Plane description held for this exact RC channel");
-        var unregisteredReuseVersion = Context("Copter", "4.7.2");
-        Check(catalog.Chinese(unregisteredReuseVersion, "RC10_MIN", "Description", null, reusedCopter.Find("RC10_MIN").English,
+        var otherReuseVersion = Context("Copter", "4.7.2");
+        Check(catalog.Chinese(otherReuseVersion, "RC10_MIN", "Description", null, reusedCopter.Find("RC10_MIN").English,
             out bool reusedNeedsReview, reusedCopter.Find("RC10_MIN").Fingerprint) == null && !reusedNeedsReview,
             "a different patch cannot inherit a reused translation even with the same English and fingerprint");
 
@@ -818,7 +820,7 @@ internal static class Program
         Check(baro.Description.Contains("气压计传感器的设备编号") && baro.Units == "" && baro.Options == "",
             "verified Plane 4.6.3 barometer ID adds only a description");
         Check(bundled.Bundled(plane).Find("ARSPD3_DEVID") == null &&
-              bundled.Bundled(Context("Plane", "4.7.2")) == null,
+              bundled.Bundled(Context("Plane", "4.7.2"))?.Find("ARSPD3_DEVID") == null,
             "same parameter key is not inferred on another family or version");
         Check(bundled.Bundled(copter).Find("RTL_ALT").Range == "30 300000", "4.6 Copter range remains original centimeters");
         Check(bundled.Bundled(Context("Copter", "4.7.1")).Find("RTL_ALT_M").Range == "0.30 3000", "4.7 renamed parameter retains meters");
@@ -830,7 +832,32 @@ internal static class Program
         Check(bundled.Bundled(Context("Copter", "4.7.1")).Find("LOIT_BRK_JERK") == null, "old jerk name is not aliased into new version");
         Check(catalog.Present(bundled.Bundled(Context("Copter", "4.7.1")), "LOIT_BRK_JRK_M", true).Description.Contains("米/秒³"), "new jerk name uses meters not centimeters");
         Check(bundled.Bundled(null) == null, "unknown context has no offline Chinese bundle");
-        Check(bundled.Bundled(Context("Copter", "4.7.2")) == null && bundled.Bundled(Context("Plane", "4.7.2")) == null, "unverified 4.7.2 remains held");
+        foreach (var family in new[] { "Copter", "Plane" })
+        {
+            const string build472 = "fb773567896014da007bca58358704d4a0d8516f";
+            var context472 = Context(family, "4.7.2", build472);
+            var led472 = bundled.Bundled(context472);
+            var brightness = catalog.Present(led472, "NTF_LED_BRIGHT", true);
+            var length = catalog.Present(led472, "NTF_LED_LEN", true);
+            var ledLengthRecord = led472.Find("NTF_LED_LEN");
+            Check(led472.MatchesReportedBuild && led472.SourceUri.AbsoluteUri.Contains("/stable-4.7.2/"),
+                family + " notification descriptions match the exact official 4.7.2 build");
+            Check(brightness.SearchText.Contains("RGB 通知灯") && brightness.Options == "0: Off\n1: Low\n2: Medium\n3: High",
+                family + " brightness is searchable in Chinese and retains the original options");
+            Check(length.SearchText.Contains("串行 LED 数量") && ledLengthRecord.Range == "1 32" && length.Units == "",
+                family + " LED count is searchable in Chinese and retains its original range and units");
+            Check(catalog.Present(bundled.Bundled(Context(family, "4.7.2", "d9c5097c")), "NTF_LED_LEN", true) == null,
+                family + " the wrong build cannot use the 4.7.2 notification description");
+            var ledSource = new XElement(releases.Single(r => (string)r.Attribute("family") == family
+                && (string)r.Attribute("version") == "4.7.2").Element("paramfile"));
+            ledSource.Descendants("param").Single(p => (string)p.Attribute("name") == "NTF_LED_LEN")
+                .Elements("field").Single(f => (string)f.Attribute("name") == "Range").Value = "1 31";
+            var changedLedSource = ParameterDescriptionSnapshot.Parse(Bytes(ledSource.ToString()), context472);
+            var changedLength = catalog.Present(changedLedSource, "NTF_LED_LEN", true);
+            Check(changedLength.Description.StartsWith(ledLengthRecord.English, StringComparison.Ordinal)
+                && changedLength.Description.Contains("待复核") && !changedLength.SearchText.Contains("串行 LED 数量"),
+                family + " a changed LED range retains English without the reviewed Chinese query");
+        }
         Check(bundled.Bundled(Context("Copter", "4.4.3")) == null, "unsupported version has no invented bundle");
         foreach (var family in new[] { "Copter", "Plane" })
         {

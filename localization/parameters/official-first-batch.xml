@@ -380649,4 +380649,52 @@
       </libraries>
     </paramfile>
   </release>
+  <release family="Copter" version="4.7.2" sourceUrl="https://firmware.ardupilot.org/Copter/stable-4.7.2/__METADATA__/apm.pdef.xml" sourceSha256="cb13113bf8388ae5785ae5f92900883bbf19b07001a81e4666dcfa34d398bd96" gitSha="fb773567896014da007bca58358704d4a0d8516f">
+    <paramfile>
+      <firmware git_tag="Copter-4.7.2" git_sha="fb773567896014da007bca58358704d4a0d8516f" />
+      <vehicles>
+        <parameters name="ArduCopter" />
+      </vehicles>
+      <libraries>
+        <parameters name="NTF_">
+          <param humanName="LED Brightness" name="NTF_LED_BRIGHT" documentation="Select the RGB LED brightness level. When USB is connected brightness will never be higher than low regardless of the setting." user="Advanced">
+            <values>
+              <value code="0">Off</value>
+              <value code="1">Low</value>
+              <value code="2">Medium</value>
+              <value code="3">High</value>
+            </values>
+          </param>
+          <param humanName="Serial LED String Length" name="NTF_LED_LEN" documentation="The number of Serial LED's to use for notifications (NeoPixel's and ProfiLED)" user="Advanced">
+            <field name="Range">1 32</field>
+            <field name="RebootRequired">True</field>
+          </param>
+        </parameters>
+      </libraries>
+    </paramfile>
+  </release>
+  <release family="Plane" version="4.7.2" sourceUrl="https://firmware.ardupilot.org/Plane/stable-4.7.2/__METADATA__/apm.pdef.xml" sourceSha256="ff6df837f3eded909200c0b313f314f91baa08bd8de68e39715a392bec37bb3c" gitSha="fb773567896014da007bca58358704d4a0d8516f">
+    <paramfile>
+      <firmware git_tag="Plane-4.7.2" git_sha="fb773567896014da007bca58358704d4a0d8516f" />
+      <vehicles>
+        <parameters name="ArduPlane" />
+      </vehicles>
+      <libraries>
+        <parameters name="NTF_">
+          <param humanName="LED Brightness" name="NTF_LED_BRIGHT" documentation="Select the RGB LED brightness level. When USB is connected brightness will never be higher than low regardless of the setting." user="Advanced">
+            <values>
+              <value code="0">Off</value>
+              <value code="1">Low</value>
+              <value code="2">Medium</value>
+              <value code="3">High</value>
+            </values>
+          </param>
+          <param humanName="Serial LED String Length" name="NTF_LED_LEN" documentation="The number of Serial LED's to use for notifications (NeoPixel's and ProfiLED)" user="Advanced">
+            <field name="Range">1 32</field>
+            <field name="RebootRequired">True</field>
+          </param>
+        </parameters>
+      </libraries>
+    </paramfile>
+  </release>
 </parameterDescriptionBundle>
