@@ -12746,6 +12746,26 @@ gps_point：跟踪单个地面点</value>
     <value>串口 </value>
     <comment>"SERIAL PORT "</comment>
   </data>
+  <data name="90fd9db1a4e5ff0a00c498fb28fb2ba62987e004ac0789e0f77d3799de92422b" xml:space="preserve">
+    <value>禁用 (None)</value>
+    <comment>"SERIAL_PROTOCOL -1:None"</comment>
+  </data>
+  <data name="f141857a91732c9489191d28bb2c3e0bdc708d6cc82a7b9ea917afb95e2af266" xml:space="preserve">
+    <value>光流</value>
+    <comment>"SERIAL_PROTOCOL 18:OpticalFlow"</comment>
+  </data>
+  <data name="9dd28024f40e81b004a313d3faf900c9d352a0a70d98d096b4eb53efb2a057f4" xml:space="preserve">
+    <value>NMEA 输出</value>
+    <comment>"SERIAL_PROTOCOL 20:NMEA Output"</comment>
+  </data>
+  <data name="0f3ea09601bcdf58361d9f914105b2af982ba1508c334e7e6b7bda37942c500f" xml:space="preserve">
+    <value>脚本</value>
+    <comment>"SERIAL_PROTOCOL 28:Scripting"</comment>
+  </data>
+  <data name="1b9595e8df06968a61e61fcb0c8dee0ef759d3e4d2ba23241e05848b2b1cf04e" xml:space="preserve">
+    <value>测距仪</value>
+    <comment>"SERIAL_PROTOCOL 9:Rangefinder"</comment>
+  </data>
   <data name="6f4a34e540a46e91d281ca1a3b9bfec7b4a9a6a063c3db413efcc05032b31d68" xml:space="preserve">
     <value>智能返航</value>
     <comment>"SMARTRTL"</comment>
