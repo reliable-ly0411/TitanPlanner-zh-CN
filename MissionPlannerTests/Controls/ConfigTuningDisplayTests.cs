@@ -38,28 +38,40 @@ namespace MissionPlannerTests.Controls
                         {
                             new KeyValuePair<int, string>(0, "None"),
                             new KeyValuePair<int, string>(49, "Rate Roll kP"),
-                            new KeyValuePair<int, string>(253, "Future option")
+                            new KeyValuePair<int, string>(59, "PSC Angle Max"),
+                            new KeyValuePair<int, string>(60, "Loiter Speed"),
+                            new KeyValuePair<int, string>(253, "Loiter Speed (custom)")
                         };
                         var parameters = new MAVLink.MAVLinkParamList();
                         parameters.Add(new MAVLink.MAVLinkParam("TUNE", 0, MAVLink.MAV_PARAM_TYPE.INT32));
                         combo.setup(options, "TUNE", parameters);
                         type.GetField("startup", fields).SetValue(view, false);
                         host.Show();
-                        combo.SelectedValue = 49;
-
                         var enhanced = language == "zh-CN";
-                        var expected = enhanced ? "横滚角速度 P 增益 (Rate Roll kP)" : "Rate Roll kP";
-                        Assert.AreEqual(expected, format.Invoke(null, new object[] { "Rate Roll kP" }));
                         Assert.AreEqual(enhanced ? DrawMode.OwnerDrawFixed : DrawMode.Normal, combo.DrawMode);
-                        if (enhanced)
-                            Assert.AreEqual(expected, combo.AccessibleDescription);
-                        Assert.AreEqual("Future option", format.Invoke(null, new object[] { "Future option" }));
                         Assert.AreEqual("TUNE", combo.ParamName);
-                        Assert.AreEqual(options[1], combo.SelectedItem);
-                        Assert.AreEqual("Rate Roll kP", combo.GetItemText(combo.SelectedItem));
-
                         var pending = (Hashtable)type.GetField("changes", fields).GetValue(view);
-                        Assert.AreEqual(49f, pending["TUNE"]);
+                        var expectedCaptions = new[]
+                        {
+                            "横滚角速度 P 增益 (Rate Roll kP)",
+                            "位置控制最大倾角 (PSC Angle Max)",
+                            "悬停最大水平速度 (Loiter Speed)",
+                            "Loiter Speed (custom)"
+                        };
+
+                        for (int index = 1; index < options.Count; index++)
+                        {
+                            var option = options[index];
+                            combo.SelectedValue = option.Key;
+                            string expected = enhanced ? expectedCaptions[index - 1] : option.Value;
+                            Assert.AreEqual(expected, format.Invoke(null, new object[] { option.Value }));
+                            if (enhanced)
+                                Assert.AreEqual(expected, combo.AccessibleDescription);
+                            Assert.AreEqual(option, combo.SelectedItem);
+                            Assert.AreEqual(option.Value, combo.GetItemText(combo.SelectedItem));
+                            Assert.AreEqual((float)option.Key, pending["TUNE"]);
+                        }
+
                         Assert.AreEqual(0f, parameters["TUNE"].Value, "Selection should only stage the change.");
                     }
                 }
