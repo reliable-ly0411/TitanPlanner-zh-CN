@@ -136,7 +136,7 @@ namespace MissionPlanner.Maps
             {
                 const int nominalScaleWidth = 300;
                 int scaleWidth = MissionPlanner.Utilities.MapGpsPresentation.Enhanced
-                    ? Math.Max(1, Math.Min(nominalScaleWidth, Overlay.Control.ClientSize.Width))
+                    ? Math.Max(1, Math.Min(nominalScaleWidth, Overlay.Control.Width))
                     : nominalScaleWidth;
                 bool compact = scaleWidth < nominalScaleWidth;
                 int rasterWidth = compact ? scaleWidth : 255;

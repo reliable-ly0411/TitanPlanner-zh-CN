@@ -58,7 +58,7 @@ class MapGpsPresentationTest(unittest.TestCase):
         self.assertIn('scaleLow = low;',s)
         self.assertIn('MapGpsPresentation.ScaleTitle(scaleText)',s)
         self.assertIn('MapGpsPresentation.Enhanced', s)
-        self.assertIn('Math.Min(nominalScaleWidth, Overlay.Control.ClientSize.Width)', s)
+        self.assertIn('Math.Min(nominalScaleWidth, Overlay.Control.Width)', s)
         self.assertIn('g.DrawImage(test, 0, 60, scaleWidth, 20);', s)
 
     def test_only_enhanced_satellite_contains_contextual_map_gps_labels(self):
