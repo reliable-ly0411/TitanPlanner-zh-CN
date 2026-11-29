@@ -22,7 +22,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             string context;
             if (firmware == Firmwares.PX4 && parameter.StartsWith("COM_FLTMODE", StringComparison.Ordinal))
                 context = "PX4 setup mode";
-            else if (firmware == Firmwares.ArduCopter2 || firmware == Firmwares.ArduPlane)
+            else if (firmware == Firmwares.ArduCopter2 || firmware == Firmwares.ArduPlane ||
+                     firmware == Firmwares.ArduRover || firmware == Firmwares.ArduSub ||
+                     firmware == Firmwares.ArduTracker)
                 context = parameter;
             else
                 return options;
