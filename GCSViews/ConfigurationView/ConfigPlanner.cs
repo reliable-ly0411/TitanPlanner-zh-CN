@@ -26,6 +26,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private GroupColumnsPanel layoutRoot;
         private readonly CheckBox CHK_startFullscreen;
 
+        internal Control SettingsLayoutRoot => layoutRoot;
+
         public ConfigPlanner()
         {
             startup = true;
