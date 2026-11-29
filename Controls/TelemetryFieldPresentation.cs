@@ -60,6 +60,7 @@ namespace MissionPlanner.Controls
                 case "ch3percent": return UiText.Translate("Servo output 3 or reported throttle (%)");
                 case "GeoFenceDist": return UiText.Translate("Distance to geofence boundary (m)");
                 case "messageHighSeverity": return UiText.Translate("HUD status message severity code");
+                case "vtol_state": return UiText.Translate("vtol_state");
                 case "QNH": return UiText.Translate("Estimated sea-level pressure (hPa)");
                 case "boardvoltage": return UiText.Translate("Flight controller supply rail voltage (mV)");
                 case "servovoltage": return UiText.Translate("Servo supply rail voltage (mV)");
@@ -84,7 +85,6 @@ namespace MissionPlanner.Controls
                 case "errors_count2": return UiText.Translate("Autopilot error field 2 (firmware specific)");
                 case "errors_count3": return UiText.Translate("Autopilot error field 3 (firmware specific)");
                 case "errors_count4": return UiText.Translate("Autopilot error field 4 (firmware specific)");
-                case "vtol_state": return UiText.Translate("vtol_state");
                 default: return null;
             }
         }
