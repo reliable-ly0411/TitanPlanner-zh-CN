@@ -41,3 +41,18 @@
 | `Preflight Fail: ekf2 missing data` | CRIT | 飞行前检查失败：EKF2 缺少数据 |
 
 正文为固定字符串，无参数或末尾制表符。该消息与 GNSS 报文共用四旋翼版本、构建、主组件及完整正文的检查。消息页保留原文与重复行，既有播报使用同一译文并沿用入队去重。结构化事件 `check_estimator_missing_data` 独立于这条 STATUSTEXT。
+
+## PX4 1.17.0 四旋翼估计器状态预检
+
+[固定源码的 `checkEstimatorStatus`](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp#L136-L223) 在未解锁的预检中发布下列六条非 GNSS 固定正文。前五项按源码顺序取第一个触发的稳定性检查。磁干扰是独立检查，要求 `COM_ARM_MAG_STR >= 1` 且磁场干扰标志置位。六条都是零参数 CRIT，正文无末尾制表符。
+
+| STATUSTEXT 原文 | 预检条件 | 简体中文 2 |
+| --- | --- | --- |
+| `Preflight Fail: heading estimate not stable` | 航向新息检查失败 | 飞行前检查失败：航向估计不稳定 |
+| `Preflight Fail: horizontal velocity unstable` | 水平速度新息检查失败 | 飞行前检查失败：水平速度不稳定 |
+| `Preflight Fail: vertical velocity unstable` | 垂直速度新息检查失败 | 飞行前检查失败：垂直速度不稳定 |
+| `Preflight Fail: horizontal position unstable` | 水平位置新息检查失败 | 飞行前检查失败：水平位置不稳定 |
+| `Preflight Fail: height estimate not stable` | 高度新息检查失败 | 飞行前检查失败：高度估计不稳定 |
+| `Preflight Fail: Strong magnetic interference` | 磁场干扰检查触发 | 飞行前检查失败：强磁干扰 |
+
+消息页和现有告警队列共用精确的译文，准入仍要求四旋翼主组件、固定正式构建、CRIT 和完整正文。原始报文、时间、等级、顺序及日志照原样保留，增加数字或改变正文时沿用原文。GNSS 质量检查的动态文案、独立传感器偏差检查及结构化 Events 另有发送路径。

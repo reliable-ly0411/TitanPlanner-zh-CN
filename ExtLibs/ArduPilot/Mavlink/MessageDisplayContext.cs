@@ -32,8 +32,17 @@ namespace MissionPlanner
         private const string Px4MagTypeInvalid = "EKF2_MAG_TYPE invalid, resetting to default";
         private const string Px4GnssFusionStarted = "GNSS data fusion started\t";
         private const string Px4GnssFusionStopped = "GNSS data fusion stopped\t";
-        private const string Px4GnssSignalSpoofed = "GNSS signal spoofed\t";
-        private const string Px4Ekf2MissingData = "Preflight Fail: ekf2 missing data";
+        private static readonly HashSet<string> Px4EstimatorCriticalNotices = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "GNSS signal spoofed\t",
+            "Preflight Fail: ekf2 missing data",
+            "Preflight Fail: heading estimate not stable",
+            "Preflight Fail: horizontal velocity unstable",
+            "Preflight Fail: vertical velocity unstable",
+            "Preflight Fail: horizontal position unstable",
+            "Preflight Fail: height estimate not stable",
+            "Preflight Fail: Strong magnetic interference",
+        };
         private static readonly UTF8Encoding StrictUtf8 = new UTF8Encoding(false, true);
 
         private static bool IsPx4(int version) => version == 2 || version == 5 || version == 6 || version == 9;
@@ -120,8 +129,7 @@ namespace MissionPlanner
             IsPinnedPx4Quadrotor(s) &&
             ((raw == Px4GnssFusionStarted && severity == (byte)MAVLink.MAV_SEVERITY.INFO) ||
              (raw == Px4GnssFusionStopped && severity == (byte)MAVLink.MAV_SEVERITY.WARNING) ||
-             ((raw == Px4GnssSignalSpoofed || raw == Px4Ekf2MissingData) &&
-              severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL));
+             (severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL && Px4EstimatorCriticalNotices.Contains(raw)));
 
         private static bool IsPlaneGps2Detection(int version, string raw, byte severity) =>
             version == 1 && severity == 6 && raw == PlaneGps2UbloxDetection;
