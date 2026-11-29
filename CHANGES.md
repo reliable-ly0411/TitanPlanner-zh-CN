@@ -118,6 +118,8 @@ Tornado and Proton aircraft are the default rendered icons for plane and copter 
 
 # HUD Overhaul
 
+Ground Station Settings offers the legacy GDI+ switch for the flight-data HUD under Map & Display. The renderer choice takes effect after a restart.
+
 ## Layout & Typography
 Major reflow of the HUD. Larger, optimized fonts; centering uses cached per-character metrics for stability; left/right scroller arrows scale with font size; mode display has a redrawn trapezoid background; heading scroller shows an `H` indicator for home heading; a degree symbol (`°`) instead of the literal `deg`; `Yaw` is labelled `Heading`.
 

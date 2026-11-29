@@ -797,6 +797,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             table.Controls.Add(label_customicon, 0, 8);
             table.Controls.Add(BUT_customicon, 1, 8);
 
+            table.Controls.Add(CHK_GDIPlus, 0, 9);
+            table.SetColumnSpan(CHK_GDIPlus, 3);
+
             group.Controls.Add(table);
             return group;
         }
