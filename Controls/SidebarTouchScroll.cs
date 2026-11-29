@@ -57,9 +57,9 @@ namespace MissionPlanner.Controls
 
                 if ((flags & (Primary | InContact)) != (Primary | InContact)
                     || !CanScroll(viewport)
-                    || !IsTouch(id)
-                    || WindowFromPhysicalPoint(new NativePoint { X = point.X, Y = point.Y }) != source.Handle
-                    || !source.IsEmptyClientPoint(point))
+                    || !source.IsEmptyClientPoint(point)
+                    || WindowFromPoint(new NativePoint { X = point.X, Y = point.Y }) != source.Handle
+                    || !IsTouch(id))
                     return false;
 
                 owningSurface = source;
@@ -182,20 +182,8 @@ namespace MissionPlanner.Controls
                 surface.Disposed -= Dispose;
             }
 
-            public bool IsEmptyClientPoint(Point screen)
-            {
-                // WM_POINTER supplies physical coordinates. Hit-test child controls in
-                // the WinForms coordinate space even when the desktop scales the app.
-                var logical = new NativePoint { X = screen.X, Y = screen.Y };
-                try
-                {
-                    if (!PhysicalToLogicalPointForPerMonitorDPI(Handle, ref logical))
-                        return false;
-                }
-                catch (EntryPointNotFoundException) { } // Windows 8.0
-                return SidebarTouchScroll.IsEmptyClientPoint(surface,
-                    surface.PointToClient(new Point(logical.X, logical.Y)));
-            }
+            public bool IsEmptyClientPoint(Point screen) =>
+                SidebarTouchScroll.IsEmptyClientPoint(surface, surface.PointToClient(screen));
 
             protected override void WndProc(ref Message message)
             {
@@ -225,10 +213,7 @@ namespace MissionPlanner.Controls
         private static extern bool GetPointerType(uint pointerId, out uint pointerType);
 
         [DllImport("user32.dll")]
-        private static extern IntPtr WindowFromPhysicalPoint(NativePoint point);
-
-        [DllImport("user32.dll")]
-        private static extern bool PhysicalToLogicalPointForPerMonitorDPI(IntPtr window, ref NativePoint point);
+        private static extern IntPtr WindowFromPoint(NativePoint point);
     }
 }
 #endif
