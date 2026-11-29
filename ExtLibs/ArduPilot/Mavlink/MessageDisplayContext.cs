@@ -42,6 +42,27 @@ namespace MissionPlanner
             "Preflight Fail: horizontal position unstable",
             "Preflight Fail: height estimate not stable",
             "Preflight Fail: Strong magnetic interference",
+            "Preflight Fail: High Accelerometer Bias",
+            "Preflight Fail: High Gyro Bias",
+            "Compass needs calibration - Land now!\t",
+            "GNSS heading not reliable - Land now!\t",
+            "GPS jamming detected\t",
+        };
+        private static readonly HashSet<string> Px4GnssPreflightReasons = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "GPS fix too low",
+            "not enough GPS Satellites",
+            "GPS PDOP too high",
+            "GPS Horizontal Pos Error too high",
+            "GPS Vertical Pos Error too high",
+            "GPS Speed Accuracy too low",
+            "GPS Horizontal Pos Drift too high",
+            "GPS Vertical Pos Drift too high",
+            "GPS Hor Speed Drift too high",
+            "GPS Vert Speed Drift too high",
+            "GPS signal spoofed",
+            "Estimator not using GPS",
+            "Poor GPS Quality",
         };
         private static readonly UTF8Encoding StrictUtf8 = new UTF8Encoding(false, true);
 
@@ -128,8 +149,14 @@ namespace MissionPlanner
         private static bool IsPx4EstimatorNotice(State s, string raw, byte severity) =>
             IsPinnedPx4Quadrotor(s) &&
             ((raw == Px4GnssFusionStarted && severity == (byte)MAVLink.MAV_SEVERITY.INFO) ||
-             (raw == Px4GnssFusionStopped && severity == (byte)MAVLink.MAV_SEVERITY.WARNING) ||
-             (severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL && Px4EstimatorCriticalNotices.Contains(raw)));
+             (severity == (byte)MAVLink.MAV_SEVERITY.WARNING &&
+              (raw == Px4GnssFusionStopped || IsPx4GnssPreflight(raw, "Preflight: "))) ||
+             (severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL &&
+              (Px4EstimatorCriticalNotices.Contains(raw) || IsPx4GnssPreflight(raw, "Preflight Fail: "))));
+
+        private static bool IsPx4GnssPreflight(string raw, string prefix) =>
+            raw != null && raw.StartsWith(prefix, StringComparison.Ordinal) &&
+            Px4GnssPreflightReasons.Contains(raw.Substring(prefix.Length));
 
         private static bool IsPlaneGps2Detection(int version, string raw, byte severity) =>
             version == 1 && severity == 6 && raw == PlaneGps2UbloxDetection;

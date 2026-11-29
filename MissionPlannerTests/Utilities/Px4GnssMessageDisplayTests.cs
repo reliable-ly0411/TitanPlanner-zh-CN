@@ -319,6 +319,75 @@ namespace MissionPlannerTests.Utilities
             }
         }
 
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void Px4RemainingPreflightUsesExactSeverityAndExistingSpeechGates()
+        {
+            var speaker = new SpeechQueue();
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var previousSettings = Settings.config;
+            try
+            {
+                MAVLinkInterface.Speech = speaker;
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                Settings.Instance["speechenable"] = "True";
+                Settings.Instance["severity"] = "4";
+
+                using (var replay = new Replay())
+                {
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove();
+                    var notices = new[]
+                    {
+                        (Wire: "Preflight Fail: GPS PDOP too high", Chinese: "预检失败：GPS PDOP 过大", Severity: MAV_SEVERITY.CRITICAL),
+                        (Wire: "Preflight: GPS PDOP too high", Chinese: "预检提示：GPS PDOP 过大", Severity: MAV_SEVERITY.WARNING),
+                        (Wire: "Preflight Fail: High Accelerometer Bias", Chinese: "预检失败：加速度计偏置过大", Severity: MAV_SEVERITY.CRITICAL),
+                        (Wire: "Preflight Fail: High Gyro Bias", Chinese: "预检失败：陀螺仪偏置过大", Severity: MAV_SEVERITY.CRITICAL),
+                        (Wire: "Compass needs calibration - Land now!\t", Chinese: "罗盘需要校准，请立即降落", Severity: MAV_SEVERITY.CRITICAL),
+                        (Wire: "GNSS heading not reliable - Land now!\t", Chinese: "GNSS 航向不可靠，请立即降落", Severity: MAV_SEVERITY.CRITICAL),
+                        (Wire: "GPS jamming detected\t", Chinese: "检测到 GPS 信号干扰", Severity: MAV_SEVERITY.CRITICAL),
+                    };
+
+                    for (int i = 0; i < notices.Length; i++)
+                    {
+                        var notice = notices[i];
+                        replay.Status(notice.Wire, notice.Severity, (ushort)(330 + i));
+                        Assert.AreEqual(notice.Chinese, replay.Suffix(i));
+                    }
+                    CollectionAssert.AreEqual(notices.Select(notice => notice.Chinese).ToArray(), speaker.Accepted);
+
+                    replay.Status(notices[1].Wire, MAV_SEVERITY.CRITICAL, 350);
+                    replay.Status(notices[0].Wire, MAV_SEVERITY.WARNING, 351);
+                    Assert.IsNull(replay.Suffix(notices.Length));
+                    Assert.IsNull(replay.Suffix(notices.Length + 1));
+                    CollectionAssert.AreEqual(new[] { notices[1].Wire, notices[0].Wire },
+                        speaker.Accepted.Skip(notices.Length).ToArray());
+
+                    var count = speaker.Accepted.Count;
+                    Settings.Instance["severity"] = "2";
+                    replay.Status(notices[1].Wire, MAV_SEVERITY.WARNING, 352);
+                    Assert.AreEqual(notices[1].Chinese, replay.Suffix(notices.Length + 2));
+
+                    Settings.Instance["speechenable"] = "False";
+                    replay.Status(notices[0].Wire, MAV_SEVERITY.CRITICAL, 353);
+                    Assert.AreEqual(notices[0].Chinese, replay.Suffix(notices.Length + 3));
+
+                    Settings.Instance["speechenable"] = "True";
+                    replay.Receiver.speechenabled = false;
+                    replay.Status(notices[0].Wire, MAV_SEVERITY.CRITICAL, 354);
+                    Assert.AreEqual(notices[0].Chinese, replay.Suffix(notices.Length + 4));
+                    Assert.AreEqual(count, speaker.Accepted.Count);
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                Settings.config = previousSettings;
+            }
+        }
+
         [TestMethod]
         public void Px4GnssReplayNeedsExactSourceAndCompleteText()
         {

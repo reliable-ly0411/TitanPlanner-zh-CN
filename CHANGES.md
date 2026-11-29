@@ -29,7 +29,7 @@ Formatting the flight controller SD card requires explicit confirmation, with Ca
 
 ## Enhanced Chinese speech
 
-Windows ground station settings offer installed Microsoft Chinese voices, automatic fallback, and a preview that yields to alerts. Enhanced Chinese speech uses localized mode vocabulary and telemetry templates, with source-matched firmware announcements, including PX4 1.17.0 quadrotor GNSS and EKF2 estimator preflight alerts, and the original MAVLink message retained in the log.
+Windows ground station settings offer installed Microsoft Chinese voices, automatic fallback, and a preview that yields to alerts. Enhanced Chinese speech uses localized mode vocabulary and telemetry templates, with source-matched firmware announcements, including PX4 1.17.0 quadrotor GNSS quality, sensor diagnostics and EKF2 preflight alerts, and the original MAVLink message retained in the log.
 
 ## Enhanced Chinese display
 
@@ -50,7 +50,7 @@ In enhanced Simplified Chinese, the flight-data map’s altitude scale fits to t
 Mission altitude references, bundled plugin menu entries and dashboard descriptions use localized display text while retaining protocol values and field keys. Dashboard field selection shows the original identifier beside its description. Vibration axes and mission altitude headers use context-specific labels. The map icon description dialog has Enhanced Simplified Chinese captions and shares its input history across languages.
 Enhanced Chinese telemetry field labels distinguish the vehicle-reported communication drop rate from local reception quality and show its original c% unit.
 
-Enhanced Chinese annotates the EKF3 IMU1 origin notice on the matching ArduPlane 4.6.3 build and GNSS fusion, spoofing and EKF2 estimator preflight notices on the matching PX4 1.17.0 quadrotor build in the Messages tab. Each row keeps the original message.
+Enhanced Chinese annotates the EKF3 IMU1 origin notice on the matching ArduPlane 4.6.3 build and GNSS fusion, spoofing and EKF2 preflight and sensor diagnostics on the matching PX4 1.17.0 quadrotor build in the Messages tab. Each row keeps the original message.
 
 Ground Station Settings shows bilingual OSD color names in enhanced Simplified Chinese. Narrow selection fields show the Chinese name, and the list shows both names.
 
