@@ -33,6 +33,8 @@ Windows ground station settings offer installed Microsoft Chinese voices, automa
 
 ## Enhanced Chinese display
 
+Spectrogram panels are labeled X, Y and Z in enhanced Simplified Chinese.
+
 The RTK saved positions use Chinese action buttons, and the two battery monitor groups show Chinese titles with their channel numbers.
 
 FFT Setup shows Chinese sample-count guidance when the firmware metadata matches the reviewed wording.

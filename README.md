@@ -20,6 +20,8 @@ Enhanced Chinese includes an initial set of bilingual Copter and Plane/QuadPlane
 
 增强简体中文支持飞行数据地图右键「修改图标说明」及其输入提示。地形色条在缩放滑条左侧显示，在紧凑窗口也能查看两端刻度。
 
+增强简体中文的频谱图以 X、Y、Z 标注三个轴的图表。
+
 ## 双上游差异
 
 `ahead` / `behind`：汉化分支相对上游镜像领先 / 落后的提交数。

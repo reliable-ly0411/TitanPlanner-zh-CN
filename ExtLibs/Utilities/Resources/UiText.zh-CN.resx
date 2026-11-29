@@ -15657,10 +15657,6 @@ http://www.magnetic-declination.com/</value>
     <value>正在写入…</value>
     <comment>"Writing..."</comment>
   </data>
-  <data name="4b68ab3847feda7d6c62c1fbcbeebfa35eab7351ed5e78f4ddadea5df64b8015" xml:space="preserve">
-    <value>DSMX对频</value>
-    <comment>"X"</comment>
-  </data>
   <data name="c09eae034fb1e9ae2e2998b70fccfc98daf7f3959d7a44d12295d2f5cbb95057" xml:space="preserve">
     <value>X 轴振动水平</value>
     <comment>"X-axis vibration level"</comment>
