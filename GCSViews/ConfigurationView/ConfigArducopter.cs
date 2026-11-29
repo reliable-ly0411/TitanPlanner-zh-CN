@@ -69,8 +69,20 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void ConfigureRcOptionDisplay(MavlinkComboBox combo, string modernKey)
         {
+            // Fit complete rows before WinForms opens the native list.
+            combo.IntegralHeight = false;
             ConfigureOptionDisplay(combo, index => GetRcOptionText(combo, index, modernKey),
                 CultureInfo.CurrentUICulture.Name == "zh-CN");
+            combo.DropDown += (sender, args) =>
+            {
+                var area = Screen.FromControl(combo).WorkingArea;
+                var field = combo.RectangleToScreen(combo.ClientRectangle);
+                int availableHeight = Math.Max(field.Top - area.Top, area.Bottom - field.Bottom);
+                int border = SystemInformation.BorderSize.Height * 2;
+                int itemHeight = combo.ItemHeight;
+                int rows = Math.Max(1, Math.Min(combo.Items.Count, (availableHeight - border) / itemHeight));
+                combo.DropDownHeight = rows * itemHeight + border;
+            };
         }
 
         private void ConfigureOptionDisplay(MavlinkComboBox combo, Func<int, string> getText, bool ownerDraw)

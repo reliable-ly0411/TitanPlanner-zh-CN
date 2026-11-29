@@ -142,6 +142,9 @@ namespace MissionPlannerTests.Controls
                         combo.DroppedDown = true;
                         Application.DoEvents();
                         Assert.IsTrue(combo.DropDownWidth >= TextRenderer.MeasureText(longLabel, combo.Font).Width);
+                        Assert.IsFalse(combo.IntegralHeight);
+                        Assert.AreEqual(source.Count * combo.ItemHeight + SystemInformation.BorderSize.Height * 2,
+                            combo.DropDownHeight);
                         combo.DroppedDown = false;
                         Application.DoEvents();
 
