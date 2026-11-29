@@ -13,7 +13,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         internal static void Attach(ComboBox combo, IEnumerable<KeyValuePair<int, string>> options, Firmwares firmware)
         {
             if (!string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.Ordinal) ||
-                (firmware != Firmwares.ArduCopter2 && firmware != Firmwares.ArduPlane && firmware != Firmwares.ArduRover) ||
+                (firmware != Firmwares.ArduCopter2 && firmware != Firmwares.ArduPlane && firmware != Firmwares.ArduRover &&
+                    firmware != Firmwares.ArduSub && firmware != Firmwares.ArduTracker) ||
                 options == null || !options.Any(option => Translation(option) != null))
                 return;
 
@@ -32,7 +33,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private static string Translation(KeyValuePair<int, string> option)
         {
-            // The exact names and IDs below are shared by Plane, Copter and Rover in SRV_Channel.cpp.
+            // Match the exact reviewed labels, since each firmware exposes a different list.
             switch (option.Key)
             {
                 case 0: if (option.Value == "Disabled") return "未分配功能"; break;

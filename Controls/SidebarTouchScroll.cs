@@ -15,23 +15,31 @@ namespace MissionPlanner.Controls
         private const uint Touch = 2;
 
         private readonly ScrollableControl viewport;
-        private readonly VerticalPan pan = new VerticalPan();
+        private readonly PanGesture pan = new PanGesture();
+        private readonly bool horizontal;
         private SurfaceWindow owningSurface;
         private uint pointer;
 
-        private SidebarTouchScroll(ScrollableControl viewport)
+        private SidebarTouchScroll(ScrollableControl viewport, bool horizontal)
         {
             this.viewport = viewport;
+            this.horizontal = horizontal;
             // A tab switch stops this gesture. Keep owning its input sequence until up/capture loss,
             // so a drag cannot turn into a promoted mouse click after the switch.
             viewport.VisibleChanged += (sender, args) => { if (!viewport.Visible) pan.Cancel(); };
         }
 
-        public static void Attach(ScrollableControl viewport, params Control[] safeBackgrounds)
+        public static void Attach(ScrollableControl viewport, params Control[] safeBackgrounds) =>
+            Attach(viewport, false, safeBackgrounds);
+
+        public static void AttachBothAxes(ScrollableControl viewport, params Control[] safeBackgrounds) =>
+            Attach(viewport, true, safeBackgrounds);
+
+        private static void Attach(ScrollableControl viewport, bool horizontal, Control[] safeBackgrounds)
         {
             if (Environment.OSVersion.Platform != PlatformID.Win32NT)
                 return;
-            var controller = new SidebarTouchScroll(viewport);
+            var controller = new SidebarTouchScroll(viewport, horizontal);
             foreach (var background in safeBackgrounds)
                 new SurfaceWindow(controller, background);
         }
@@ -53,7 +61,7 @@ namespace MissionPlanner.Controls
                 }
 
                 if ((flags & (Primary | InContact)) != (Primary | InContact)
-                    || !CanScroll(viewport)
+                    || !CanScroll(viewport, horizontal)
                     || !source.IsEmptyClientPoint(point)
                     || WindowFromPoint(new NativePoint { X = point.X, Y = point.Y }) != source.Handle
                     || !IsTouch(id))
@@ -61,7 +69,8 @@ namespace MissionPlanner.Controls
 
                 owningSurface = source;
                 pointer = id;
-                pan.Begin(point, Math.Max(6, SystemInformation.DragSize.Height));
+                pan.Begin(point, Math.Max(6, SystemInformation.DragSize.Height),
+                    horizontal && HasOverflow(viewport.HorizontalScroll));
                 return true;
             }
 
@@ -72,10 +81,10 @@ namespace MissionPlanner.Controls
                 return true;
             }
 
-            if ((flags & (InContact | Canceled)) != InContact || !CanScroll(viewport))
+            if ((flags & (InContact | Canceled)) != InContact || !CanScroll(viewport, horizontal))
                 pan.Cancel();
-            int delta = pan.Update(point);
-            if (delta != 0) ScrollViewport(viewport, delta);
+            Point delta = pan.Update(point);
+            if (!delta.IsEmpty) ScrollViewport(viewport, delta);
             return true;
         }
 
@@ -86,19 +95,28 @@ namespace MissionPlanner.Controls
             pan.Cancel();
         }
 
-        internal static bool CanScroll(ScrollableControl viewport) =>
-            viewport.Visible && viewport.Enabled && viewport.AutoScroll && viewport.VerticalScroll.Visible
-            && viewport.VerticalScroll.Maximum >= viewport.VerticalScroll.LargeChange;
+        internal static bool CanScroll(ScrollableControl viewport, bool horizontal = false) =>
+            viewport.Visible && viewport.Enabled && viewport.AutoScroll &&
+            (HasOverflow(viewport.VerticalScroll) || horizontal && HasOverflow(viewport.HorizontalScroll));
 
-        internal static void ScrollViewport(ScrollableControl viewport, int delta)
+        private static bool HasOverflow(ScrollProperties bar) =>
+            bar.Visible && bar.Maximum >= bar.LargeChange;
+
+        internal static void ScrollViewport(ScrollableControl viewport, Point delta)
         {
-            if (!CanScroll(viewport)) return;
-            var position = viewport.AutoScrollPosition;
-            var scrollbar = viewport.VerticalScroll;
-            int maximum = Math.Max(0, scrollbar.Maximum - scrollbar.LargeChange + 1);
-            int y = Math.Max(0, Math.Min(maximum, -position.Y + delta));
-            if (y != -position.Y)
-                viewport.AutoScrollPosition = new Point(-position.X, y);
+            if (!CanScroll(viewport, delta.X != 0)) return;
+            Point before = viewport.AutoScrollPosition;
+            var after = new Point(
+                ScrollOffset(viewport.HorizontalScroll, -before.X, delta.X),
+                ScrollOffset(viewport.VerticalScroll, -before.Y, delta.Y));
+            if (after.X != -before.X || after.Y != -before.Y)
+                viewport.AutoScrollPosition = after;
+        }
+
+        private static int ScrollOffset(ScrollProperties bar, int current, int delta)
+        {
+            if (delta == 0 || !HasOverflow(bar)) return current;
+            return Math.Max(0, Math.Min(bar.Maximum - bar.LargeChange + 1, current + delta));
         }
 
         internal static bool IsEmptyClientPoint(Control surface, Point client)
@@ -108,44 +126,46 @@ namespace MissionPlanner.Controls
                    surface.GetChildAtPoint(client, GetChildAtPointSkip.Invisible) == null;
         }
 
-        internal sealed class VerticalPan
+        internal sealed class PanGesture
         {
-            private Point start;
-            private int previousY, threshold;
-            private bool active, dragging;
+            private Point previous;
+            private int threshold;
+            private bool active, allowHorizontal;
+            private bool? horizontal;
 
-            public void Begin(Point point, int dragThreshold)
+            public void Begin(Point point, int dragThreshold, bool allowHorizontal = false)
             {
-                start = point;
-                previousY = point.Y;
+                previous = point;
                 threshold = Math.Max(1, dragThreshold);
+                this.allowHorizontal = allowHorizontal;
                 active = true;
-                dragging = false;
+                horizontal = null;
             }
 
-            public int Update(Point point)
+            public Point Update(Point point)
             {
-                if (!active) return 0;
+                if (!active) return Point.Empty;
 
-                if (!dragging)
+                int dx = previous.X - point.X;
+                int dy = previous.Y - point.Y;
+                if (!horizontal.HasValue)
                 {
-                    int horizontal = Math.Abs(point.X - start.X);
-                    int vertical = Math.Abs(point.Y - start.Y);
-                    if (horizontal >= threshold && horizontal >= vertical)
+                    int x = Math.Abs(dx);
+                    int y = Math.Abs(dy);
+                    if (Math.Max(x, y) < threshold) return Point.Empty;
+                    horizontal = x >= y;
+                    if (horizontal.Value && !allowHorizontal)
+                    {
                         Cancel();
-                    if (!active || vertical < threshold) return 0;
-                    dragging = true;
+                        return Point.Empty;
+                    }
                 }
 
-                int delta = previousY - point.Y;
-                previousY = point.Y;
-                return delta;
+                previous = point;
+                return horizontal.Value ? new Point(dx, 0) : new Point(0, dy);
             }
 
-            public void Cancel()
-            {
-                active = false;
-            }
+            public void Cancel() => active = false;
         }
 
         private sealed class SurfaceWindow : NativeWindow
