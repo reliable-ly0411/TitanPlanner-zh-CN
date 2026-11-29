@@ -600,6 +600,10 @@
     <value>AHRS 自动微调</value>
     <comment>"AHRS AutoTrim"</comment>
   </data>
+  <data name="3df70e58a079ab7c0ffd88c9d6f70efcd518cf9e1a8f11080a6f1fd3e599e7ec" xml:space="preserve">
+    <value>无旋转</value>
+    <comment>"AHRS_ORIENTATION: None"</comment>
+  </data>
   <data name="d45f863916dd6fc99a4bd3997941c3ce70d876bca30966b3c77afe56294c58dd" xml:space="preserve">
     <value>AIR_SPEED 是电台间的空中数据速率，单位为 kbps。例如 128 表示 128 kbps，最大 192，最小 2。不建议低于 16，否则跳频和时分复用同步耗时过长。</value>
     <comment>"AIR_SPEED is the inter-radio data rate in rounded kbps. So 128 means 128kbps. Max is 192, min is 2. I would not recommend values below 16 as the frequency hopping and tdm sync times get too long. "</comment>
@@ -620,6 +624,14 @@
     <value>定高模式</value>
     <comment>"ALTHOLD Mode"</comment>
   </data>
+  <data name="f13ae1391a293ad7c6ac50275e5d669ec4ac96b3b1f17bf188ab6e5d99661448" xml:space="preserve">
+    <value>气压计</value>
+    <comment>"ALT_SOURCE: Barometer"</comment>
+  </data>
+  <data name="e6b12acc1ebb9cc2ad63bf5ef79f6960c5e40d9dfd87d03a50ba01e275099e6d" xml:space="preserve">
+    <value>仅飞行器 GPS</value>
+    <comment>"ALT_SOURCE: GPS vehicle only"</comment>
+  </data>
   <data name="a85b974c83145dc1bf72ce2659563b3e812b0c6873362873e7cfa6a72b06d528" xml:space="preserve">
     <value>AM32 配置器</value>
     <comment>"AM32 Configurator"</comment>
@@ -639,6 +651,26 @@
   <data name="31d06f4528e60c19b72ead6784008d628cd1b01a37e35d0a9ebf74b2dce8206f" xml:space="preserve">
     <value>已解锁</value>
     <comment>"ARMED"</comment>
+  </data>
+  <data name="02ce201fe3ac7be10c2626707908db96ccea33d2a9dd27691423dee0b82323c9" xml:space="preserve">
+    <value>模拟量</value>
+    <comment>"ARSPD_TYPE: Analog"</comment>
+  </data>
+  <data name="5188b44f03f571fc00042c2f44a1e2617d37342bc622452a5c9b4f5fd2ecd8fb" xml:space="preserve">
+    <value>外部 AHRS</value>
+    <comment>"ARSPD_TYPE: ExternalAHRS"</comment>
+  </data>
+  <data name="a336fef06f36d285cf71a6fc591535bb678c2dc756fd2020934d039deccce5db" xml:space="preserve">
+    <value>NMEA 水速</value>
+    <comment>"ARSPD_TYPE: NMEA water speed"</comment>
+  </data>
+  <data name="6c786f448f10b8890f3f2997d547027d74b6a300d884707c989877365e33b823" xml:space="preserve">
+    <value>无</value>
+    <comment>"ARSPD_TYPE: None"</comment>
+  </data>
+  <data name="b72451c476f8e9a53b3b4dded135eaec7c7c3788c726a592a1669bfb16f3a524" xml:space="preserve">
+    <value>脚本</value>
+    <comment>"ARSPD_TYPE: Scripting"</comment>
   </data>
   <data name="ff577e9040bbbdfcda0a4453a7e72fbf2b207924aee396d526cba900b8c09e56" xml:space="preserve">
     <value>自动模式</value>
@@ -4760,6 +4792,10 @@ Ctrl+O 从文件加载</value>
   <data name="0513f75b3c2f0010aa68e629398a49c537d292af6366e26d7fd736b76cafe631" xml:space="preserve">
     <value>光流定点模式</value>
     <comment>"FLOWHOLD Mode"</comment>
+  </data>
+  <data name="44dcab5808aecd13bc6b3ba12515c826121c8ce0c25e11ab3f369ba47b8319a2" xml:space="preserve">
+    <value>无</value>
+    <comment>"FLOW_TYPE: None"</comment>
   </data>
   <data name="b4853aed21947355922b3a8252813a1e425b47950b5937cd3ab91d411e41f5a8" xml:space="preserve">
     <value>跟随模式</value>
@@ -13509,6 +13545,30 @@ gps_point：跟踪单个地面点</value>
   <data name="1b9595e8df06968a61e61fcb0c8dee0ef759d3e4d2ba23241e05848b2b1cf04e" xml:space="preserve">
     <value>测距仪</value>
     <comment>"SERIAL_PROTOCOL 9:Rangefinder"</comment>
+  </data>
+  <data name="22757296dbe1467d22b7255510bce524e2d11930c0e805c8ba37f4e923a21639" xml:space="preserve">
+    <value>连续旋转</value>
+    <comment>"SERVO_PITCH_TYPE: ContinuousRotation"</comment>
+  </data>
+  <data name="8101f407ecd83022ba48c78b0b741566a8b9b95e87c5d44bfb3eb71d98b8e351" xml:space="preserve">
+    <value>开关控制</value>
+    <comment>"SERVO_PITCH_TYPE: OnOff"</comment>
+  </data>
+  <data name="3cbca264627b2287e2ea459c61622055277116adf58ca5b82a7a24c26a96cef9" xml:space="preserve">
+    <value>位置控制</value>
+    <comment>"SERVO_PITCH_TYPE: Position"</comment>
+  </data>
+  <data name="ef36e13ec1e005b4a692eeb000615800313fcf4f1c14a3aa71d9ec81863e8ff5" xml:space="preserve">
+    <value>连续旋转</value>
+    <comment>"SERVO_YAW_TYPE: ContinuousRotation"</comment>
+  </data>
+  <data name="eb99a8fe7256c6a1cf6a509050b784d8082cd0eb5cc34755cb32de305fa75aba" xml:space="preserve">
+    <value>开关控制</value>
+    <comment>"SERVO_YAW_TYPE: OnOff"</comment>
+  </data>
+  <data name="2eb4acd14b0c74484db896b41aed2ee4186be295b1cddd2bab0f77084ff805db" xml:space="preserve">
+    <value>位置控制</value>
+    <comment>"SERVO_YAW_TYPE: Position"</comment>
   </data>
   <data name="e6baf9034fa54384f9b75d1a12ee986f679d62a71dc84629b4b0249ed6b57758" xml:space="preserve">
     <value>重置简单模式航向</value>

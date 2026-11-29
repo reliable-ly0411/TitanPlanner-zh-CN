@@ -43,6 +43,8 @@
     "SearchPlaceholder.Text": "搜索"
   },
   "GCSViews/ConfigurationView/ConfigMount.resx": {
+    "CHK_stab_roll.Text": "横滚自稳",
+    "CHK_stab_tilt.Text": "俯仰自稳",
     "label25.Text": "X",
     "label30.Text": "X"
   },

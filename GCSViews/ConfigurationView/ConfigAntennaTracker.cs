@@ -44,19 +44,15 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             changes.Clear();
 
-            mavlinkComboBox1.setup(
-                ParameterMetaDataRepository.GetParameterOptionsInt("AHRS_ORIENTATION",
-                    MainV2.comPort.MAV.cs.firmware.ToString()), "AHRS_ORIENTATION", MainV2.comPort.MAV.param);
-            mavlinkComboBoxservo_yaw_type.setup(
-                ParameterMetaDataRepository.GetParameterOptionsInt("SERVO_YAW_TYPE",
-                    MainV2.comPort.MAV.cs.firmware.ToString()), "SERVO_YAW_TYPE", MainV2.comPort.MAV.param);
-            mavlinkComboBoxservo_pitch_type.setup(
-            ParameterMetaDataRepository.GetParameterOptionsInt("SERVO_PITCH_TYPE",
-                MainV2.comPort.MAV.cs.firmware.ToString()), "SERVO_PITCH_TYPE", MainV2.comPort.MAV.param);
-
-            mavlinkComboBoxalt_source.setup(
-            ParameterMetaDataRepository.GetParameterOptionsInt("ALT_SOURCE",
-                MainV2.comPort.MAV.cs.firmware.ToString()), "ALT_SOURCE", MainV2.comPort.MAV.param);
+            var firmware = MainV2.comPort.MAV.cs.firmware;
+            mavlinkComboBox1.setup(SetupParameterOptions.FromMetadata("AHRS_ORIENTATION", firmware),
+                "AHRS_ORIENTATION", MainV2.comPort.MAV.param);
+            mavlinkComboBoxservo_yaw_type.setup(SetupParameterOptions.FromMetadata("SERVO_YAW_TYPE", firmware),
+                "SERVO_YAW_TYPE", MainV2.comPort.MAV.param);
+            mavlinkComboBoxservo_pitch_type.setup(SetupParameterOptions.FromMetadata("SERVO_PITCH_TYPE", firmware),
+                "SERVO_PITCH_TYPE", MainV2.comPort.MAV.param);
+            mavlinkComboBoxalt_source.setup(SetupParameterOptions.FromMetadata("ALT_SOURCE", firmware),
+                "ALT_SOURCE", MainV2.comPort.MAV.param);
 
 
             // yaw
