@@ -41,7 +41,7 @@ FFT Setup shows Chinese sample-count guidance when the firmware metadata matches
 
 On Windows, the Copter fence type selector shows the cached integer when it has no matching option. The readback below distinguishes missing options from unmatched values and explains source-matched bits on hover.
 
-The HUD and toolbar show the current flight mode in Chinese above a smaller original English line in enhanced Simplified Chinese. Long labels fit their reserved area; unknown modes retain their source text. Turtle is labelled 翻正自救, separately from Flip; Plane Autoland is labelled 自动着陆 and Rover Dock is labelled 自动停靠.
+The HUD and toolbar show the current flight mode in Chinese above a smaller original English line in enhanced Simplified Chinese. The HUD shows 模式未知 above Unknown before a flight mode is available. Long labels fit their reserved area; unrecognized mode names retain their source text. Turtle is labelled 翻正自救, separately from Flip; Plane Autoland is labelled 自动着陆 and Rover Dock is labelled 自动停靠.
 
 New Simplified Chinese profiles default to Bing Satellite. Saved map selections and provider coordinate projections are preserved.
 

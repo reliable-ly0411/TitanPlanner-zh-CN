@@ -61,7 +61,7 @@ This fork implements every feature we've always yearned for with considerable UI
 
 **See [CHANGES.md](CHANGES.md) for the full list of features and fixes added in this fork.**
 
-On compact Windows screens, the default flight-data HUD leaves room for Actions, Messages and Status without moving the HUD/map divider.
+On compact Windows screens, the default flight-data HUD leaves room for Actions, Messages and Status without moving the HUD/map divider. In enhanced Simplified Chinese, the HUD shows 模式未知 above Unknown before a flight mode is available.
 
 The Map & Display section in Ground Station Settings has a GDI+ option for the flight-data HUD. Restart the application after changing the option.
 

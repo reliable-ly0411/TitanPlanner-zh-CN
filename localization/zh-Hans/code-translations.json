@@ -2472,6 +2472,7 @@
   "Servo output 1 (%)": "舵机 1 输出（%）",
   "Servo output 3 or reported throttle (%)": "舵机 3 输出或上报的油门（%）",
   "Distance to geofence boundary (m)": "距地理围栏边界（m）",
+  "HUD mode: Unknown": "模式未知",
   "HUD status message severity code": "HUD 状态消息的严重级别代码",
   "Reported vehicle UTC time": "飞控上报的 UTC 时间",
   "Telemetry reception or log playback time": "遥测接收或日志回放时间",
