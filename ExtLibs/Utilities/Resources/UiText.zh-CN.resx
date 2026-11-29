@@ -12566,6 +12566,14 @@ VLAN 标记</value>
     <value>收起</value>
     <comment>"Retract"</comment>
   </data>
+  <data name="715d771c15425d2b50516ff9f252ac7c1e489e5ecae134153ae589f91914d49a" xml:space="preserve">
+    <value>收起 1 号云台</value>
+    <comment>"Retract Mount1"</comment>
+  </data>
+  <data name="169dc69b655d3490c057acc09de7c1953c7f1608afb03268564a527165e520d5" xml:space="preserve">
+    <value>收起 2 号云台</value>
+    <comment>"Retract Mount2"</comment>
+  </data>
   <data name="537cdbc2392ad50dff46ece06a81aaab1b8d71061479e539865175608b61b93e" xml:space="preserve">
     <value>Retract：收起云台到预设位置
 Neutral：载入默认位置，例如朝前
