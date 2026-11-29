@@ -5268,6 +5268,18 @@ Ctrl+O 从文件加载</value>
     <value>GDAL 不透明度</value>
     <comment>"GDAL Opacity"</comment>
   </data>
+  <data name="10f07cfddef6d880ee353a7eebd608ac351b1ac78aeea008be45b2c8715df351" xml:space="preserve">
+    <value>GNSS 数据融合已开始</value>
+    <comment>"GNSS data fusion started\t"</comment>
+  </data>
+  <data name="562f4b859fa353b0d097e643c6da8629163027521b957443464ed17edbf0699a" xml:space="preserve">
+    <value>GNSS 数据融合已停止</value>
+    <comment>"GNSS data fusion stopped\t"</comment>
+  </data>
+  <data name="50534e0e3cecc2318f997d040db3f4239586041de9db404f94d6752e342d7c7b" xml:space="preserve">
+    <value>检测到 GNSS 信号欺骗</value>
+    <comment>"GNSS signal spoofed\t"</comment>
+  </data>
   <data name="dc8d55819ad3f59f6ca71f21a8ea5d0ce2da149940048663966a10b7874557be" xml:space="preserve">
     <value>GPI1_1R/CIN 将 GPIO 1.1 设为遥控 (PPM) 输入</value>
     <comment>"GPI1_1R/CIN Sets GPIO 1.1 as R/C(PPM) input"</comment>

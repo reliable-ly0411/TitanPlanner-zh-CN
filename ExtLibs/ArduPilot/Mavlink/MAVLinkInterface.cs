@@ -39,7 +39,7 @@ namespace MissionPlanner
             if (System.Globalization.CultureInfo.CurrentUICulture.Name != "zh-CN")
                 return null;
             var generation = Volatile.Read(ref messageDisplay);
-            var suffix = generation.Suffix(source, row) ?? generation.ReviewedSuffix(source, row);
+            var suffix = generation.ListSuffix(source, row) ?? generation.ReviewedSuffix(source, row);
             return ReferenceEquals(generation, Volatile.Read(ref messageDisplay)) ? suffix : null;
         }
 
