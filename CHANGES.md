@@ -29,8 +29,6 @@ Windows ground station settings offer installed Microsoft Chinese voices, automa
 
 ## Enhanced Chinese display
 
-Enhanced Simplified Chinese Simulation offers category filters and two sourced offline starts for Changsha Kaihui Airport and the NUAA Tianmuhu Campus west track.
-
 On Windows, the Copter fence type selector shows the cached integer when it has no matching option. The readback below distinguishes missing options from unmatched values and explains source-matched bits on hover.
 
 The HUD and toolbar show the current flight mode in Chinese above a smaller original English line in enhanced Simplified Chinese. Long labels fit their reserved area; unknown modes retain their source text. Turtle is labelled 翻正自救, separately from Flip; Plane Autoland is labelled 自动着陆 and Rover Dock is labelled 自动停靠.
@@ -79,6 +77,8 @@ What this fork adds on top of upstream [ArduPilot/MissionPlanner](https://github
 The simulation screen keeps location and heading controls reachable in smaller windows, wraps advanced options and vehicle choices, and scrolls when the available height is limited.
 
 The Copter x simulation preset uses its own catalog defaults. If a required defaults file is unavailable or empty, startup reports the file and stops.
+
+Enhanced Simplified Chinese Simulation offers category filters and two sourced offline starts for Changsha Kaihui Airport and the NUAA Tianmuhu Campus west track.
 
 # Branding & Theming
 
