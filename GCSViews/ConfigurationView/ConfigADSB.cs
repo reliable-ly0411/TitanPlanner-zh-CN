@@ -412,12 +412,12 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             _params = _params.OrderBy(x => x.Value).ToDictionary(x => x.Key, x => x.Value);
         }
 
-        private static string FormatParameterLabel(string key, string metadataName, string firmware)
+        private static string FormatParameterLabel(string key, string metadataName, bool translateMetadata)
         {
-            // Match the backup names for ArduCopter2 and ArduPlane; keep unknown metadata verbatim.
-            if (string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase) &&
-                (firmware == "ArduCopter2" || firmware == "ArduPlane") &&
-                key == "AVD_ENABLE" && metadataName == "Enable Avoidance using ADSB")
+            if (translateMetadata && key == "ADSB_TYPE" && metadataName == "ADSB Type")
+                metadataName = UiText.Translate(metadataName);
+
+            if (translateMetadata && key == "AVD_ENABLE" && metadataName == "Enable Avoidance using ADSB")
             {
                 const string captionKey = "Avoid Adsb";
                 var localized = UiText.Translate(captionKey);
@@ -426,6 +426,18 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
 
             return metadataName + " (" + key + ")";
+        }
+
+        private static string FormatParameterDescription(string key, string description, bool translateMetadata)
+        {
+            // These descriptions match the Copter and Plane parameter metadata.
+            if (translateMetadata &&
+                ((key == "ADSB_TYPE" &&
+                  description == "Type of ADS-B hardware for ADSB-in and ADSB-out configuration and operation. If any type is selected then MAVLink based ADSB-in messages will always be enabled") ||
+                 (key == "AVD_ENABLE" && description == "Enable Avoidance using ADSB")))
+                return UiText.Translate(description);
+
+            return description;
         }
 
         /// <summary>
@@ -542,10 +554,13 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         }
                     }
 
+                    var firmware = MainV2.comPort.MAV.cs.firmware.ToString();
+                    var translateMetadata = string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase) &&
+                        (firmware == "ArduCopter2" || firmware == "ArduPlane");
                     var description = ParameterMetaDataRepository.GetParameterMetaData(x.Key,
-                        ParameterMetaDataConstants.Description, MainV2.comPort.MAV.cs.firmware.ToString());
-                    var displayName = FormatParameterLabel(x.Key, x.Value,
-                        MainV2.comPort.MAV.cs.firmware.ToString());
+                        ParameterMetaDataConstants.Description, firmware);
+                    description = FormatParameterDescription(x.Key, description, translateMetadata);
+                    var displayName = FormatParameterLabel(x.Key, x.Value, translateMetadata);
                     var units = ParameterMetaDataRepository.GetParameterMetaData(x.Key, ParameterMetaDataConstants.Units,
                         MainV2.comPort.MAV.cs.firmware.ToString());
 
@@ -707,21 +722,18 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                                 }
 
                                 var splitValues = new List<KeyValuePair<string, string>>();
-                                var firmware = MainV2.comPort.MAV.cs.firmware.ToString();
-                                var annotateAvoidance = measuredDescription && x.Key == "AVD_ENABLE" &&
-                                    availableValuesRaw == "0:Disabled,1:Enabled" &&
-                                    (firmware == "ArduCopter2" || firmware == "ArduPlane");
+                                var annotateAvoidance = translateMetadata && x.Key == "AVD_ENABLE" &&
+                                    availableValuesRaw == "0:Disabled,1:Enabled";
                                 // Add the values to the ddl
                                 foreach (var val in availableValues)
                                 {
                                     var valParts = val.Split(':');
                                     var optionKey = valParts[0].Trim();
                                     var optionText = valParts.Length > 1 ? valParts[1].Trim() : optionKey;
-                                    // Match the verified ArduCopter metadata entry, not the numeric ID alone.
                                     if (annotateAvoidance)
                                         optionText += optionKey == "0" ? " · 禁用" : " · 启用";
-                                    if (measuredDescription && x.Key == "ADSB_TYPE" && optionKey == "0" &&
-                                        optionText == "Disabled" && MainV2.comPort.MAV.cs.firmware.ToString() == "ArduCopter2")
+                                    if (translateMetadata && x.Key == "ADSB_TYPE" && optionKey == "0" &&
+                                        optionText == "Disabled")
                                         optionText += " · " + UiText.Translate("Disable");
                                     splitValues.Add(new KeyValuePair<string, string>(optionKey, optionText));
                                 }
