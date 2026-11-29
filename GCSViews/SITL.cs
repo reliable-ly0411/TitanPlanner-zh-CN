@@ -55,6 +55,8 @@ namespace MissionPlanner.GCSViews
                 "2023 CADC 全国总决赛 · 长沙开慧通用机场", 28.59165, 113.18732, 157),
             new PresetLocation("cn-deqing-moganshan", LocationCategory.Competition,
                 "2025 CUADC 全国总决赛 · 德清莫干山通用机场", 30.50440, 120.10740, 258),
+            new PresetLocation("cn-buaa-shahe-stadium", LocationCategory.CampusSports,
+                "北京航空航天大学 · 沙河校区体育场", 40.15106, 116.26993, 355),
             new PresetLocation("cn-nuaa-tianmuhu-west-track", LocationCategory.CampusSports,
                 "南京航空航天大学 · 天目湖校区西田径场", 31.37453, 119.47493, 0)
         };
