@@ -406,6 +406,7 @@ namespace MissionPlanner.Controls.BackstageView
                                     if (CurrentPage == childrenpage && !expanded.Contains((BackstageViewPage)page))
                                     {
                                         expanded.Add((BackstageViewPage)page);
+                                        pnlMenu.ResumeLayout(false);
                                         DrawMenu(CurrentPage, true);
                                         return;
                                     }
