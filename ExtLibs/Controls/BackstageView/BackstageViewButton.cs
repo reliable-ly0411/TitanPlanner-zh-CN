@@ -231,8 +231,28 @@ namespace MissionPlanner.Controls.BackstageView
                g.SmoothingMode = SmoothingMode.AntiAlias;
                g.FillPolygon(arrowBrush, arrowPoints);
            }
+
+           if (FitToViewport && Focused && ShowFocusCues)
+           {
+               var bounds = Rectangle.Inflate(new Rectangle(0, 0, paintWidth, Height), -2, -2);
+               ControlPaint.DrawFocusRectangle(g, bounds);
+           }
         }
 
+
+        protected override void OnGotFocus(EventArgs e)
+        {
+            base.OnGotFocus(e);
+            if (FitToViewport)
+                Invalidate();
+        }
+
+        protected override void OnLostFocus(EventArgs e)
+        {
+            base.OnLostFocus(e);
+            if (FitToViewport)
+                Invalidate();
+        }
 
         protected override void OnMouseEnter(EventArgs e)
         {

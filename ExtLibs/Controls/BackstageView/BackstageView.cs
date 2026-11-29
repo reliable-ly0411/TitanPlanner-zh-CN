@@ -406,6 +406,7 @@ namespace MissionPlanner.Controls.BackstageView
                                     if (CurrentPage == childrenpage && !expanded.Contains((BackstageViewPage)page))
                                     {
                                         expanded.Add((BackstageViewPage)page);
+                                        pnlMenu.ResumeLayout(false);
                                         DrawMenu(CurrentPage, true);
                                         return;
                                     }
@@ -511,6 +512,26 @@ namespace MissionPlanner.Controls.BackstageView
             // clear the controls, so we dont dispose the good control when it closes
             ((Form)sender).Controls.Clear();
             popoutPage = null;
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if ((keyData == Keys.Enter || keyData == Keys.Space) && pnlMenu.ContainsFocus)
+            {
+                var focused = pnlMenu.Controls.OfType<BackstageViewButton>()
+                    .FirstOrDefault(button => button.FitToViewport && button.Focused);
+                if (focused != null)
+                {
+                    var page = focused.Tag;
+                    ButtonClick(focused, EventArgs.Empty);
+                    // Opening a page can rebuild the menu, replacing the focused control.
+                    pnlMenu.Controls.OfType<BackstageViewButton>()
+                        .FirstOrDefault(button => button.Tag == page)?.Focus();
+                    return true;
+                }
+            }
+
+            return base.ProcessCmdKey(ref msg, keyData);
         }
 
         private void ButtonClick(object sender, EventArgs e)
@@ -624,6 +645,15 @@ namespace MissionPlanner.Controls.BackstageView
             {
                 var newButton = this.pnlMenu.Controls.OfType<BackstageViewButton>().Single(b => b.Tag == associatedPage);
                 newButton.IsSelected = true;
+                if (newButton.FitToViewport)
+                {
+                    // Setup restores the page while WinForms is still laying out the new view.
+                    BeginInvoke((MethodInvoker)(() =>
+                    {
+                        if (newButton.Parent == pnlMenu && newButton.IsSelected)
+                            pnlMenu.ScrollControlIntoView(newButton);
+                    }));
+                }
             }
             catch (Exception ex)
             {
