@@ -3322,5 +3322,7 @@
   "Fence Enable": "启用地理围栏",
   "ADSB Avoidance Enable": "启用 ADS-B 避碰",
   "PrecLoiter Enable": "启用精确悬停",
-  "Proximity Avoidance Enable": "启用近距避障"
+  "Proximity Avoidance Enable": "启用近距避障",
+  "Retract Mount1": "收起 1 号云台",
+  "Retract Mount2": "收起 2 号云台"
 }
