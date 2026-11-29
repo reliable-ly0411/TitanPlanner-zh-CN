@@ -23,7 +23,7 @@ namespace MissionPlanner.Controls
         {
             InitializeComponent();
 
-            zedGraphControl1.MasterPane[0].Title.Text = UiText.Translate("X");
+            zedGraphControl1.MasterPane[0].Title.Text = "X";
             zedGraphControl1.MasterPane[0].XAxis.Title.Text = "T";
             zedGraphControl1.MasterPane[0].YAxis.Title.Text = UiText.Translate("Frequency");
 
