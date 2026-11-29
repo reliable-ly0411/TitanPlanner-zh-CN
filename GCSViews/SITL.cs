@@ -32,6 +32,39 @@ namespace MissionPlanner.GCSViews
         private const string WoodleyId = "builtin:woodley";
         private static readonly SITLLocation WoodleyLocation = new SITLLocation("Woodley", 34.174424, -118.480992, 324);
 
+#if !LIB
+        private enum LocationCategory { All, Competition, CampusSports, OriginalAndCustom }
+
+        private sealed class PresetLocation : SITLLocation
+        {
+            internal string Id { get; }
+            internal LocationCategory Category { get; }
+
+            internal PresetLocation(string id, LocationCategory category, string name, double lat, double lng, int heading)
+                : base(name, lat, lng, heading)
+            {
+                Id = "builtin:" + id;
+                Category = category;
+            }
+        }
+
+        // See docs/sitl-location-presets.zh-CN.md for sources and geometry.
+        private static readonly PresetLocation[] ChinaPresets =
+        {
+            new PresetLocation("cn-changsha-kaihui", LocationCategory.Competition,
+                "2023 CADC 全国总决赛 · 长沙开慧通用机场", 28.59165, 113.18732, 157),
+            new PresetLocation("cn-nuaa-tianmuhu-west-track", LocationCategory.CampusSports,
+                "南京航空航天大学 · 天目湖校区西田径场", 31.37453, 119.47493, 0)
+        };
+
+        private ComboBox locationCategory;
+        private ToolTip locationNameTip;
+        private SITLLocation filteredSelection;
+#endif
+
+        private static bool UsesEnhancedChinese =>
+            string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase);
+
         // List of saved locations
         private List<SITLLocation> _savedLocations = new List<SITLLocation>();
 
@@ -115,6 +148,8 @@ namespace MissionPlanner.GCSViews
         {
             InitializeComponent();
 #if !LIB
+            if (UsesEnhancedChinese)
+                ConfigureLocationCatalog();
             ConfigureResponsiveLayout();
 #endif
 
@@ -142,6 +177,57 @@ namespace MissionPlanner.GCSViews
 
 
 #if !LIB
+        private void ConfigureLocationCatalog()
+        {
+            var label = new Label
+            {
+                AutoSize = true,
+                Text = UiText.Translate("Location category")
+            };
+            locationCategory = new ComboBox
+            {
+                Name = "locationCategory",
+                AccessibleName = label.Text,
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                TabIndex = cmb_location.TabIndex
+            };
+            cmb_location.TabIndex++;
+            locationCategory.Items.AddRange(new object[]
+            {
+                UiText.Translate("All locations"),
+                UiText.Translate("CADC/CUADC venues"),
+                UiText.Translate("Campus sports fields"),
+                UiText.Translate("Original and custom locations")
+            });
+            locationCategory.SelectedIndex = 0;
+            int top = findLoc.Bottom + Math.Max(4, Font.Height / 3);
+            locationCategory.SetBounds(cmb_location.Left, top, cmb_location.Width, cmb_location.Height);
+            label.SetBounds(label_location.Left, top + (locationCategory.Height - label.PreferredHeight) / 2, 0, 0);
+            groupBox3.Controls.Add(label);
+            groupBox3.Controls.Add(locationCategory);
+            locationCategory.SelectedIndexChanged += (_, __) =>
+                PopulateLocationDropdown(cmb_location.SelectedItem as SITLLocation);
+
+            if (components == null)
+                components = new System.ComponentModel.Container();
+            locationNameTip = new ToolTip(components);
+            locationCategory.DropDown += (_, __) => SizeLocationList(locationCategory);
+            cmb_location.DropDown += (_, __) =>
+            {
+                var selected = cmb_location.SelectedItem as SITLLocation;
+                if (filteredSelection != null && !ReferenceEquals(selected, filteredSelection))
+                    PopulateLocationDropdown(selected);
+                SizeLocationList(cmb_location);
+            };
+        }
+
+        private static void SizeLocationList(ComboBox list)
+        {
+            int textWidth = list.Items.Cast<object>()
+                .Max(item => TextRenderer.MeasureText(list.GetItemText(item), list.Font).Width);
+            list.DropDownWidth = Math.Max(list.Width, textWidth + SystemInformation.VerticalScrollBarWidth + 8);
+        }
+
         // Resource anchors were designed at 1853 px: anchoring the 382 px
         // location group to both sides makes its width collapse on small windows.
         private void ConfigureResponsiveLayout()
@@ -267,34 +353,69 @@ namespace MissionPlanner.GCSViews
             }
         }
 
-        private static string LocationId(SITLLocation location) =>
-            ReferenceEquals(location, WoodleyLocation) ? WoodleyId : "custom:" + location.Name;
+        private static string LocationId(SITLLocation location)
+        {
+#if !LIB
+            if (location is PresetLocation preset)
+                return preset.Id;
+#endif
+            return ReferenceEquals(location, WoodleyLocation) ? WoodleyId : "custom:" + location.Name;
+        }
 
         private static bool IsValidCoordinates(double lat, double lng) =>
             lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
 
         private void PopulateLocationDropdown(SITLLocation selected = null)
         {
-            cmb_location.Items.Clear();
-            cmb_location.Items.Add(string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase)
-                ? "请先在地图选点"
-                : UiText.Translate("Please set a valid home location on the map first."));
-            cmb_location.Items.Add(WoodleyLocation);
-            foreach (var location in _savedLocations)
+            var locations = new List<SITLLocation> { WoodleyLocation };
+            locations.AddRange(_savedLocations.Where(location =>
+                location != null && !string.IsNullOrWhiteSpace(location.Name) &&
+                !location.Name.Equals(WoodleyLocation.Name, StringComparison.OrdinalIgnoreCase) &&
+                IsValidCoordinates(location.Lat, location.Lng) &&
+                location.Heading >= NUM_heading.Minimum && location.Heading <= NUM_heading.Maximum));
+
+#if !LIB
+            filteredSelection = null;
+            if (locationCategory != null)
             {
-                if (location != null && !string.IsNullOrWhiteSpace(location.Name) &&
-                    !location.Name.Equals(WoodleyLocation.Name, StringComparison.OrdinalIgnoreCase) &&
-                    IsValidCoordinates(location.Lat, location.Lng) &&
-                    location.Heading >= NUM_heading.Minimum && location.Heading <= NUM_heading.Maximum)
-                    cmb_location.Items.Add(location);
+                var category = (LocationCategory)locationCategory.SelectedIndex;
+                locations.InsertRange(1, ChinaPresets);
+                if (category != LocationCategory.All)
+                {
+                    locations.RemoveAll(location => GetLocationCategory(location) != category);
+                    // Browsing another category must leave the active origin selected.
+                    if (selected != null && !locations.Contains(selected))
+                    {
+                        locations.Insert(0, selected);
+                        filteredSelection = selected;
+                    }
+                }
             }
+#endif
+            cmb_location.Items.Clear();
+            cmb_location.Items.Add(UsesEnhancedChinese
+                ? "请选择仿真地点"
+                : UiText.Translate("Please set a valid home location on the map first."));
+            foreach (var location in locations)
+                cmb_location.Items.Add(location);
             cmb_location.SelectedIndex = selected != null && cmb_location.Items.Contains(selected)
                 ? cmb_location.Items.IndexOf(selected)
                 : 0;
             UpdateRemoveButtonState();
         }
 
-        private void cmb_location_SelectedIndexChanged(object sender, EventArgs e) => UpdateRemoveButtonState();
+#if !LIB
+        private static LocationCategory GetLocationCategory(SITLLocation location) =>
+            location is PresetLocation preset ? preset.Category : LocationCategory.OriginalAndCustom;
+#endif
+
+        private void cmb_location_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            UpdateRemoveButtonState();
+#if !LIB
+            locationNameTip?.SetToolTip(cmb_location, cmb_location.SelectedItem is SITLLocation location ? location.Name : null);
+#endif
+        }
 
         private void LocationSelectionCommitted(object sender, EventArgs e)
         {
@@ -446,6 +567,10 @@ namespace MissionPlanner.GCSViews
             _savedLocations.Add(newLocation);
             SaveLocations();
 
+#if !LIB
+            if (locationCategory != null)
+                locationCategory.SelectedIndex = (int)LocationCategory.OriginalAndCustom;
+#endif
             PopulateLocationDropdown(newLocation);
             SetNamedHome(newLocation);
 
@@ -527,7 +652,7 @@ namespace MissionPlanner.GCSViews
                 {
                     // The old name setting conflates automatic and explicit Woodley selection.
                     var legacy = Settings.Instance.GetString("sitl_last_location", "");
-                    var matches = namedItems.Where(item => !ReferenceEquals(item, WoodleyLocation) && item.Name == legacy).ToArray();
+                    var matches = namedItems.Where(item => _savedLocations.Contains(item) && item.Name == legacy).ToArray();
                     selected = matches.Length == 1 ? matches[0] : null;
                 }
                 else

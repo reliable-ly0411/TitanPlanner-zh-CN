@@ -889,6 +889,10 @@
     <value>全部选项</value>
     <comment>"All Options"</comment>
   </data>
+  <data name="0e23b0cfebfc36e1c25ca587145eef9f7532ca27c63bd2a4e293a94ea3fe642d" xml:space="preserve">
+    <value>全部地点</value>
+    <comment>"All locations"</comment>
+  </data>
   <data name="97d55bd20b7cc0c80d1dd8f64a901f474f08e1a3222955dd316b2fea0a4d9e64" xml:space="preserve">
     <value>所有参数已重置，请重启飞控</value>
     <comment>"All parameters reset, reboot board"</comment>
@@ -1991,6 +1995,10 @@
     <value>字节/秒</value>
     <comment>"Bytes/s"</comment>
   </data>
+  <data name="c994c817c18f21d6ee3f53a1d7e5e51be615a954fa6aa31281f3a56877ddf42c" xml:space="preserve">
+    <value>CADC/CUADC 赛场</value>
+    <comment>"CADC/CUADC venues"</comment>
+  </data>
   <data name="dbc483861522f5bc3af1ce1366c08708b0be18c2473abd71abc4b99f3befad84" xml:space="preserve">
     <value>CAM 消息</value>
     <comment>"CAM Message"</comment>
@@ -2139,6 +2147,10 @@
   <data name="54698fcac28e0796e0135d7631d6bf259554458a324dd7dab72f881e17e67b43" xml:space="preserve">
     <value>相机顶部朝前</value>
     <comment>"Camera top facing forward"</comment>
+  </data>
+  <data name="f0cb115f6532463e9782c4bdbb4d11b5defdd3fb0929fc6f7bb2357da2cb5a4f" xml:space="preserve">
+    <value>校园操场</value>
+    <comment>"Campus sports fields"</comment>
   </data>
   <data name="6b46938f64815e75690f4a2463f9d95471c9f38607315b9c14b9f821cba17a3a" xml:space="preserve">
     <value>无法添加视频源
@@ -8245,6 +8257,10 @@ Ctrl+O 从文件加载</value>
     <value>位置已保存</value>
     <comment>"Location Saved"</comment>
   </data>
+  <data name="ef53fdb25bef7d190c37b490352c03ad869a594fbb17eee56ce2acb776fae601" xml:space="preserve">
+    <value>地点类别</value>
+    <comment>"Location category"</comment>
+  </data>
   <data name="7bd432546d55c63b67e39ead1ae0710e9c273f45091b5799337b33988ec799ae" xml:space="preserve">
     <value>位置名称不能为空。</value>
     <comment>"Location name cannot be empty."</comment>
@@ -10657,6 +10673,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
   <data name="e3d11242200fe8f2f21c2e5334ba0e0a7aa4dcd2a4533f92f4ec921fa9ff16a4" xml:space="preserve">
     <value>方向</value>
     <comment>"Orientation"</comment>
+  </data>
+  <data name="6088a2be24a01946aa2c10c45ddfa1761d1c789dc61431df330a496ecfb1b616" xml:space="preserve">
+    <value>原有和自定义</value>
+    <comment>"Original and custom locations"</comment>
   </data>
   <data name="f97e9da0e3b879f0a9df979ae260a5f7e1371edb127c1862d4f861981166cdc1" xml:space="preserve">
     <value>其他</value>

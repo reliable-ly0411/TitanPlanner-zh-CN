@@ -80,6 +80,8 @@ The simulation screen keeps location and heading controls reachable in smaller w
 
 The Copter x simulation preset uses its own catalog defaults. If a required defaults file is unavailable or empty, startup reports the file and stops.
 
+Enhanced Simplified Chinese Simulation offers category filters and two sourced offline starts for Changsha Kaihui Airport and the NUAA Tianmuhu Campus west track.
+
 # Branding & Theming
 
 ## Localized brand links

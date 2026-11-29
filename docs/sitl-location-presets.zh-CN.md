@@ -1,0 +1,16 @@
+# SITL 中国地点预设
+
+在增强简体中文的「模拟」页用「地点类别」查找场地，再从「位置」下拉框明确选择起点。切换类别时保留已选起点。展开下拉可读完整名称。Woodley 可手选，自定义地点与地图选点使用现有入口。
+
+这些坐标仅用于 SITL 初始化。仿真海拔使用现有地形查询，单位为米 MSL。离线缺少有效地形时使用程序既有的 10 m 回退值。
+
+## 内置地点
+
+| 稳定 ID | 场地和类别 | WGS‑84 起点及真北航向 | 核对依据 |
+| --- | --- | --- | --- |
+| `builtin:cn-changsha-kaihui` | CADC 2023 全国总决赛，长沙开慧通用机场 | 28.59165° N，113.18732° E，157° | 用跑道两端点算中点及东南向方位角，取整至 1°。坐标保留五位小数，来源精度限于公开图层。跑道中点为仿真参考点。 [国家体育总局赛事报道](https://www.sport.gov.cn/n20001280/n20001265/n20067706/c26568502/content.html) · [OSM 跑道线](https://www.openstreetmap.org/way/1209493707) |
+| `builtin:cn-nuaa-tianmuhu-west-track` | 校园操场，南京航空航天大学天目湖校区西田径场 | 31.37453° N，119.47493° E，000° | 取内足球场中心，以南北短边中点求取操场长轴。坐标保留五位小数，长轴约 000°，图层精度不足以声明小数角度。 [南航体育部场馆目录](https://sport.nuaa.edu.cn/14226/list.htm) · [校方场馆说明](https://sport.nuaa.edu.cn/_upload/article/files/ec/8b/7dbda94544cd81ccbd4629aeb7e7/51437a9c-d4d2-4b34-bc3e-4b69c3f5c770.pdf) · [OSM 内场多边形](https://www.openstreetmap.org/way/1057828930) |
+
+2026-11-29 核对。两处起点为公开图层估计值，实际赛事各分项的起飞位置与方向待核。两处几何取自 © OpenStreetMap contributors 的公开要素，适用 [ODbL 1.0](https://www.openstreetmap.org/copyright)。用 [EOX Sentinel‑2 cloudless 2024](https://eox.at/2025/03/sentinel-2-cloudless-2024/) 的 EPSG:4326 图像目视复核场地与大致朝向。影像仅供核对，随包数据为两个仿真参考点。
+
+[Issue #67](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/67) 继续跟踪其他全国总决赛、分站赛和各校区场地。已知赛址与已核坐标分别登记，线上场次无需设置线下起点。
