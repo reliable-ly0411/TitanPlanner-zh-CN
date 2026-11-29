@@ -1886,6 +1886,10 @@
     <value>启用电池 MPPT</value>
     <comment>"Battery MPPT Enable"</comment>
   </data>
+  <data name="5471f746fed94150557a6a530cb42bd4060740e8c2a4b0791e6e19ee56f8c0f7" xml:space="preserve">
+    <value>电池监测</value>
+    <comment>"Battery Monitor"</comment>
+  </data>
   <data name="aa9588b1d7e1877765d33b04fc44563ac008c41fab3067b12411201eef51f6a1" xml:space="preserve">
     <value>电池监测器 {0}</value>
     <comment>"Battery Monitor {0}"</comment>
@@ -2767,6 +2771,10 @@
   <data name="32d7e82082479b8cb546187ff0af11e4915e4d17bc28e02dca7425288b79badd" xml:space="preserve">
     <value>控制</value>
     <comment>"Control"</comment>
+  </data>
+  <data name="c7fcf96f546ebc4d018b082751337a58858601281b49295f67d3e96f63ab23fd" xml:space="preserve">
+    <value>控制调参</value>
+    <comment>"Control Tuning"</comment>
   </data>
   <data name="5ef5f8b394195d14bb77e8d02f5043cc3346c75316f8035156c15792565672d1" xml:space="preserve">
     <value>Ctrl+S 保存到文件
@@ -5078,6 +5086,18 @@ Ctrl+O 从文件加载</value>
   <data name="093cbad9d6297952c6d89d25daf60437ab55c36b8176758082b47d86f7503f7a" xml:space="preserve">
     <value>地形失效保护：缺少地形数据</value>
     <comment>"Failsafe: Terrain data missing"</comment>
+  </data>
+  <data name="323057ac777eeada3c3876b407310746e89bb6e3b229c7d8dd7f890557840801" xml:space="preserve">
+    <value>高频姿态</value>
+    <comment>"Fast Attitude"</comment>
+  </data>
+  <data name="c1a7657f6481b60fb8c4b9229a900498b5e82589f3932e19e10830f46a9ec58c" xml:space="preserve">
+    <value>高频 IMU</value>
+    <comment>"Fast IMU"</comment>
+  </data>
+  <data name="ee81cb0f100f6bbd5eda83f3f02b8a8980df0d8bd0c8b0bdf0cbb1e6035ec3f0" xml:space="preserve">
+    <value>高频谐波陷波日志</value>
+    <comment>"Fast harmonic notch logging"</comment>
   </data>
   <data name="4bede8ceb84d5c9ec76f9c2bc3d3614d4f79c982b01e3c3d4b33682c87b7e041" xml:space="preserve">
     <value>收藏</value>
@@ -9033,6 +9053,10 @@ Ctrl+O 从文件加载</value>
     <value>测量距离</value>
     <comment>"Measure Dist"</comment>
   </data>
+  <data name="aa2175d143c176fa53e30327a0c40673020ebf92a1c65b9cc1d1d68ecb03eb3c" xml:space="preserve">
+    <value>中频姿态</value>
+    <comment>"Medium Attitude"</comment>
+  </data>
   <data name="99af6606ff9d6cd5154d4d4e9c21e325086d3e904677cdb41d363c8a3480f862" xml:space="preserve">
     <value>菜单</value>
     <comment>"Menu"</comment>
@@ -9128,6 +9152,10 @@ Ctrl+O 从文件加载</value>
   <data name="e6b85bfbf55020aab80a2fc74cc83aa428a2290c9153ffbd23bdb86befd1def7" xml:space="preserve">
     <value>任务</value>
     <comment>"Mission"</comment>
+  </data>
+  <data name="d540825aac19dcb8ac2ccc019e380e7a1e475fc7a622d55d389f6f2220593a9d" xml:space="preserve">
+    <value>任务指令</value>
+    <comment>"Mission Commands"</comment>
   </data>
   <data name="770a5a613e8014bbf79043bf7d031f1b922029600422f9cc8eaab01c15ea1083" xml:space="preserve">
     <value>Mission Planner（本地）</value>
@@ -10315,6 +10343,10 @@ Ctrl+O 从文件加载</value>
     <value>电机检测</value>
     <comment>"Motordetect"</comment>
   </data>
+  <data name="43107f20b07e0caa075a7426a8e8e2537b840ea24ed185ce7d58c40140b09512" xml:space="preserve">
+    <value>电机</value>
+    <comment>"Motors"</comment>
+  </data>
   <data name="2ce14c5560675c7f5c85d3232225c0a5afc2622504964eb1624d944c0a5f3851" xml:space="preserve">
     <value>启用云台激光测距仪</value>
     <comment>"Mount LRF enable"</comment>
@@ -10484,6 +10516,10 @@ Ctrl+O 从文件加载</value>
   <data name="f6d0352997224d088eb0ed566ec83986a74d4f51e6dda09a6f7f93b06bef8376" xml:space="preserve">
     <value>导航方位线（橙色）</value>
     <comment>"Nav Bearing Line (Orange)"</comment>
+  </data>
+  <data name="a111e6bd40274e7e8b01ef3bbb41deb22cf3f43398dc1dd90be3f4a138a4b86d" xml:space="preserve">
+    <value>导航调参</value>
+    <comment>"Navigation Tuning"</comment>
   </data>
   <data name="a639c6b246ac59829d78cba5f8712bee44269b85ede6f3c2d164b0f2c205bf85" xml:space="preserve">
     <value>导航目标高度</value>
@@ -11001,6 +11037,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
   <data name="b7737780346ea91658428b572bf506b0db2d486f33b6abb323e228c569691e1c" xml:space="preserve">
     <value>光流校准</value>
     <comment>"Optflow Calibration"</comment>
+  </data>
+  <data name="19b6c8a953f9742f678a8b3ee47d56a6c6e99f049d128df8f90d83f7e8e8adfc" xml:space="preserve">
+    <value>光流</value>
+    <comment>"Optical Flow"</comment>
   </data>
   <data name="0132a0a37d62466140474091db0757e548bae3e62f4cdf09034b40f89e2b00f3" xml:space="preserve">
     <value>优化航程</value>
@@ -12304,6 +12344,10 @@ VLAN 标记</value>
     <value>遥控短时失联保护已触发</value>
     <comment>"RC Short Failsafe On"</comment>
   </data>
+  <data name="c9200dfee12942557ec0e1b8e00a32d4489c01f487f1ca04083dcb0e5b64b051" xml:space="preserve">
+    <value>RC 输入</value>
+    <comment>"RC input"</comment>
+  </data>
   <data name="5ab611100467507a950e27b0fc00c7d783020b492c2e28a644ba4b3b0e1d87c0" xml:space="preserve">
     <value>遥控输入第 {0} 通道脉宽 (µs)</value>
     <comment>"RC input channel {0} pulse width (µs)"</comment>
@@ -12311,6 +12355,10 @@ VLAN 标记</value>
   <data name="ae7fee48bafe01702135835e5c37e6dfe0513bd237d9d37d63fbe56b7ff73b8d" xml:space="preserve">
     <value>遥控未校准</value>
     <comment>"RC not calibrated"</comment>
+  </data>
+  <data name="111688b6e5c61423f93d00f76e3c44acee4fa09e9a302514fa5c51c0b61d63e8" xml:space="preserve">
+    <value>RC 输出</value>
+    <comment>"RC output"</comment>
   </data>
   <data name="ee723d4466379c8cf4ebe0ee1bf47efcb8340306d0cb5c36f838bdb8d9c60acb" xml:space="preserve">
     <value>RC10 选项</value>
@@ -12589,6 +12637,10 @@ VLAN 标记</value>
   <data name="0847c2e51a75bad95e31d67d6db132b5023d3662664c1acdc2164d89c3e2397e" xml:space="preserve">
     <value>姿态混合</value>
     <comment>"Rattitude"</comment>
+  </data>
+  <data name="dee195085424e53f2cb67f10ed718788c81db7ccb6106f4e5f98787ec2bec112" xml:space="preserve">
+    <value>原始 IMU</value>
+    <comment>"Raw IMU"</comment>
   </data>
   <data name="bed5dcc8ab6386fa7506ba24652857058d9d6df7f12e2b662fc6e284d04ef59d" xml:space="preserve">
     <value>原始传感器</value>
@@ -14411,6 +14463,10 @@ Acc：当前测定位置的精度
     <value>同步任意</value>
     <comment>"Sync Any"</comment>
   </data>
+  <data name="f529922e03943685068f2dd022f8af30c4a1c6ba0c418b6a42babf761424bcb0" xml:space="preserve">
+    <value>系统性能</value>
+    <comment>"System Performance"</comment>
+  </data>
   <data name="40d0d01d633f4701cae60e3c820903dd4f4016802ba19808230aedb33e58f1e3" xml:space="preserve">
     <value>系统时间</value>
     <comment>"System_Time"</comment>
@@ -15991,6 +16047,10 @@ Acc：当前测定位置的精度
   <data name="67010cba087cc7bbf82f14b54f169b676abcc0e8dc1bca74844499b4f61f308f" xml:space="preserve">
     <value>视频源</value>
     <comment>"Video Source"</comment>
+  </data>
+  <data name="891ad5a3b6f5d8256e51662c1a41157db5e77e0f986fa5815d5d35916ea17c4a" xml:space="preserve">
+    <value>视频防抖</value>
+    <comment>"Video Stabilization"</comment>
   </data>
   <data name="f37b2c00ea79327869a65938bb71aec8780a0750d31b46ee3928e6ecdfd4307d" xml:space="preserve">
     <value>视频流</value>
