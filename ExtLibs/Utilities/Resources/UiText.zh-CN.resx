@@ -11696,6 +11696,10 @@ VLAN 标记</value>
     <value>精度：</value>
     <comment>"Precision:"</comment>
   </data>
+  <data name="1404b7bf478c573d1f6e518f70d5fc590d1f7a8a55e6199a3a90089036719a31" xml:space="preserve">
+    <value>飞行前检查失败：EKF2 缺少数据</value>
+    <comment>"Preflight Fail: ekf2 missing data"</comment>
+  </data>
   <data name="79b7472219fb4cb304a3102883847023ab1cf7b0728de62578a90bca68145fd0" xml:space="preserve">
     <value>飞行前校准</value>
     <comment>"Preflight_Calibration"</comment>
