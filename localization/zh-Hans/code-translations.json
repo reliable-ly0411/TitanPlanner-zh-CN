@@ -177,6 +177,8 @@
   "The cached fence type is not one item in this list. The cached value is shown below.": "列表中没有与缓存围栏类型对应的单项。\n原始缓存值见下方。",
   "FFT": "FFT 分析",
   "FFT Setup": "FFT 设置",
+  "sample count per batch": "每批采样数",
+  "Number of samples to take when logging streams of IMU sensor readings.  Will be rounded down to a multiple of 32. This option takes effect on the next reboot.": "记录惯性测量单元（IMU）传感器数据流时采集的样本数，向下取为 32 的整数倍。此项在下次重启后生效。",
   "FPV Mode (camera at aircraft)": "第一人称视角（相机位于飞行器处）",
   "Fail": "失败",
   "Failed to change setting ": "更改设置失败： ",

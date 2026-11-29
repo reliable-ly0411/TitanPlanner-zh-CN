@@ -33,15 +33,17 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 return;
             }
 
+            const string sampleCount = "INS_LOG_BAT_CNT";
+            var firmware = MainV2.comPort.MAV.cs.firmware.ToString();
             var inc = 32.0;
-            ParameterMetaDataRepository.GetParameterIncrement("INS_LOG_BAT_CNT",
-                ref inc, MainV2.comPort.MAV.cs.firmware.ToString());
+            ParameterMetaDataRepository.GetParameterIncrement(sampleCount, ref inc, firmware);
 
-            INS_LOG_BAT_CNT.setup("INS_LOG_BAT_CNT", ParameterMetaDataRepository.GetParameterMetaData("INS_LOG_BAT_CNT",
-                    ParameterMetaDataConstants.Description, MainV2.comPort.MAV.cs.firmware.ToString()),
-                ParameterMetaDataRepository.GetParameterMetaData("INS_LOG_BAT_CNT",
-                    ParameterMetaDataConstants.DisplayName, MainV2.comPort.MAV.cs.firmware.ToString()), (float)inc, 1,
-                32, 1024 * 4, MainV2.comPort.MAV.param["INS_LOG_BAT_CNT"].ToString());
+            var description = ParameterMetaDataRepository.GetParameterMetaData(sampleCount,
+                ParameterMetaDataConstants.Description, firmware);
+            var title = ParameterMetaDataRepository.GetParameterMetaData(sampleCount,
+                ParameterMetaDataConstants.DisplayName, firmware);
+            INS_LOG_BAT_CNT.setup(sampleCount, UiText.Translate(description), UiText.Translate(title), (float)inc, 1,
+                32, 1024 * 4, MainV2.comPort.MAV.param[sampleCount].ToString());
 
             INS_LOG_BAT_CNT.ValueChanged += RangeControl1OnValueChanged;
 
