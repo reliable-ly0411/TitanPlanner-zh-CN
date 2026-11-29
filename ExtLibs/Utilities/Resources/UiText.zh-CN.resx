@@ -560,6 +560,10 @@
     <value>ADS-B 警报</value>
     <comment>"ADSB Alerts"</comment>
   </data>
+  <data name="f6bb6d162b296b8631cd3a768734221dedba8a28c3cf657c32007f18872b9ae0" xml:space="preserve">
+    <value>启用 ADS-B 避碰</value>
+    <comment>"ADSB Avoidance Enable"</comment>
+  </data>
   <data name="9ab04e3fbdc8157dbd99945e986ad8d4cb03d0a83555679719eb1fa6c674c7b3" xml:space="preserve">
     <value>ADS-B 服务器</value>
     <comment>"ADSB Server"</comment>
@@ -4854,6 +4858,10 @@ Ctrl+O 从文件加载</value>
   <data name="96c0727e4b1222ae05e36bbf087fb9a5316ff12c647276982fac6dcbc21dafda" xml:space="preserve">
     <value>围栏</value>
     <comment>"Fence"</comment>
+  </data>
+  <data name="253ce27391a04a96ebf732266125616639664a12fc6f96a8df91b00729e020f4" xml:space="preserve">
+    <value>启用地理围栏</value>
+    <comment>"Fence Enable"</comment>
   </data>
   <data name="2b94783ad2eb6650571a5345023ef9926e4b9cec6abb51bc7d762ca543c7fed2" xml:space="preserve">
     <value>禁入围栏</value>
@@ -11612,6 +11620,10 @@ VLAN 标记</value>
     <value>解锁前检查失败，请查看消息</value>
     <comment>"Prearm check failed - check messages"</comment>
   </data>
+  <data name="ef6020da83f07f956803504b299beec32c7bb188665b7c0e6411d31362080bd8" xml:space="preserve">
+    <value>启用精确悬停</value>
+    <comment>"PrecLoiter Enable"</comment>
+  </data>
   <data name="c76bca618f65ebf045725dd374be131034f843e72527929de9713f0acb05c7f0" xml:space="preserve">
     <value>精度：</value>
     <comment>"Precision:"</comment>
@@ -11703,6 +11715,10 @@ VLAN 标记</value>
   <data name="101194f3e33d01133851120bc7bab9967d2d8988266a7c07ae800f7127e7e3e2" xml:space="preserve">
     <value>接近传感器</value>
     <comment>"Proximity"</comment>
+  </data>
+  <data name="5039311d0ad6524ae8a4aacaa0e69cb40577d9bb2d630cfe228badb242754e1a" xml:space="preserve">
+    <value>启用近距避障</value>
+    <comment>"Proximity Avoidance Enable"</comment>
   </data>
   <data name="3de55cd89532cad2e73f6a8876907c3d7c5c0e8da954b016cd3ddfd83d6bee2e" xml:space="preserve">
     <value>PWM 值</value>
@@ -12069,6 +12085,10 @@ VLAN 标记</value>
   <data name="fd23616623042251bf5f67c46b9fbd97271c766ab830416efd4cda5009a6fb70" xml:space="preserve">
     <value>范围 [km]</value>
     <comment>"Range [Km]"</comment>
+  </data>
+  <data name="a19a2d273b9709b7a13d5f0bcca19ffc199f9001b84f30a27a4e4cb092dc00c4" xml:space="preserve">
+    <value>启用测距仪</value>
+    <comment>"RangeFinder Enable"</comment>
   </data>
   <data name="2c545baa52902268522a0706c7daca86dbabb29fcd5e5d128e19098150d13a03" xml:space="preserve">
     <value>测距仪1 (cm)</value>

@@ -217,6 +217,21 @@ namespace MissionPlanner.Controls
                 [(169, "Camera Auto Focus")] = "相机自动对焦",
             };
 
+        // Match the vehicle-specific RC_OPTION metadata by both value and original spelling.
+        private static readonly HashSet<(string Firmware, int Id, string Label)> AuxiliarySafetyOptionLabels =
+            new HashSet<(string, int, string)>
+            {
+                ("ArduCopter2", 10, "RangeFinder Enable"),
+                ("ArduCopter2", 11, "Fence Enable"),
+                ("ArduPlane", 11, "Fence Enable"),
+                ("ArduRover", 11, "Fence Enable"),
+                ("ArduCopter2", 38, "ADSB Avoidance Enable"),
+                ("ArduPlane", 38, "ADSB Avoidance Enable"),
+                ("ArduCopter2", 39, "PrecLoiter Enable"),
+                ("ArduCopter2", 40, "Proximity Avoidance Enable"),
+                ("ArduRover", 40, "Proximity Avoidance Enable"),
+            };
+
         internal static string FormatAuxiliaryOption(string firmware, int id, string raw, bool enhancedChinese)
         {
             if (!enhancedChinese || string.IsNullOrWhiteSpace(raw))
@@ -288,6 +303,13 @@ namespace MissionPlanner.Controls
             // Same pinned RC6_OPTION metadata as Camera Image Tracking above.
             if (translation == null && id == 175 && raw == "Camera Lens" &&
                 (firmware == "ArduCopter2" || firmware == "ArduPlane" || firmware == "ArduRover"))
+            {
+                var caption = UiText.Translate(raw);
+                if (!string.IsNullOrEmpty(caption) && !string.Equals(caption, raw, StringComparison.Ordinal))
+                    translation = caption;
+            }
+
+            if (translation == null && AuxiliarySafetyOptionLabels.Contains((firmware, id, raw)))
             {
                 var caption = UiText.Translate(raw);
                 if (!string.IsNullOrEmpty(caption) && !string.Equals(caption, raw, StringComparison.Ordinal))
