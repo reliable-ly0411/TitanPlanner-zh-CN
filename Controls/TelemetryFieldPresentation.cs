@@ -60,6 +60,7 @@ namespace MissionPlanner.Controls
                 case "ch3percent": return UiText.Translate("Servo output 3 or reported throttle (%)");
                 case "GeoFenceDist": return UiText.Translate("Distance to geofence boundary (m)");
                 case "messageHighSeverity": return UiText.Translate("HUD status message severity code");
+                case "vtol_state": return UiText.Translate("vtol_state");
                 case "QNH": return UiText.Translate("Estimated sea-level pressure (hPa)");
                 case "boardvoltage": return UiText.Translate("Flight controller supply rail voltage (mV)");
                 case "servovoltage": return UiText.Translate("Servo supply rail voltage (mV)");

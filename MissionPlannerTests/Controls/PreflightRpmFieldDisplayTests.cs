@@ -15,6 +15,7 @@ namespace MissionPlannerTests.Controls
         {
             public float ch1percent { get; set; } = 12.25f;
             public int boardvoltage { get; set; } = 5100;
+            public byte vtol_state { get; set; } = 3;
             public float rpm1 { get; set; } = 1240.5f;
             public float rpm2 { get; set; } = 800.25f;
             public uint vibeclip0 { get; set; } = 2;
@@ -65,6 +66,7 @@ namespace MissionPlannerTests.Controls
             {
                 Tuple.Create("ch1percent", "舵机 1 输出（%）", 12.25d),
                 Tuple.Create("boardvoltage", "飞控供电电压（mV）", 5100d),
+                Tuple.Create("vtol_state", "垂直起降状态", 3d),
             });
         }
 
