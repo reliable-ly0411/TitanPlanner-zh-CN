@@ -261,9 +261,21 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                 //Protocol setting combobox
                 string protParamName = portName + "_PROTOCOL";
-                var protOptions = ParameterMetaDataRepository.GetParameterOptionsInt(protParamName, MainV2.comPort.MAV.cs.firmware.ToString());
+                var firmware = MainV2.comPort.MAV.cs.firmware;
+                var protOptions = ParameterMetaDataRepository.GetParameterOptionsInt(protParamName, firmware.ToString());
                 if (protOptions.Count > 0)
                 {
+                    if ((firmware == Firmwares.ArduCopter2 || firmware == Firmwares.ArduPlane) &&
+                        string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase))
+                    {
+                        protOptions = protOptions.Select(option =>
+                        {
+                            var key = "SERIAL_PROTOCOL " + option.Key.ToString(CultureInfo.InvariantCulture) + ":" + option.Value;
+                            var caption = UiText.Translate(key);
+                            return caption == key ? option : new KeyValuePair<int, string>(option.Key, caption);
+                        }).ToList();
+                    }
+
                     ComboBox cmb = new ComboBox()
                     {
                         Dock = DockStyle.Fill,
