@@ -1874,6 +1874,7 @@
   "High": "高",
   "Loiter_Unlim": "持续悬停/盘旋",
   "Return_To_Launch": "返航",
+  "Preflight Fail: ekf2 missing data": "飞行前检查失败：EKF2 缺少数据",
   "Preflight_Calibration": "飞行前校准",
   "Mission_Start": "开始任务",
   "Preflight_Reboot_Shutdown": "重启飞控",
