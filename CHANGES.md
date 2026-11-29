@@ -35,6 +35,8 @@ Windows ground station settings offer installed Microsoft Chinese voices, automa
 
 The RTK saved positions use Chinese action buttons, and the two battery monitor groups show Chinese titles with their channel numbers.
 
+FFT Setup shows Chinese sample-count guidance when the firmware metadata matches the reviewed wording.
+
 On Windows, the Copter fence type selector shows the cached integer when it has no matching option. The readback below distinguishes missing options from unmatched values and explains source-matched bits on hover.
 
 The HUD and toolbar show the current flight mode in Chinese above a smaller original English line in enhanced Simplified Chinese. Long labels fit their reserved area; unknown modes retain their source text. Turtle is labelled 翻正自救, separately from Flip; Plane Autoland is labelled 自动着陆 and Rover Dock is labelled 自动停靠.
