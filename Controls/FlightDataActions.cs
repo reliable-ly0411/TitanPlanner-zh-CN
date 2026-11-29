@@ -69,7 +69,7 @@ namespace MissionPlanner.Controls
 
             // Account for vertical scrollbar if visible
             int scrollBarWidth = scrollPanel.VerticalScroll.Visible ? SystemInformation.VerticalScrollBarWidth : 0;
-            int availableWidth = scrollPanel.ClientSize.Width - scrollBarWidth - mainFlowLayout.Padding.Horizontal;
+            int availableWidth = GetVisibleActionsWidth() - scrollBarWidth - mainFlowLayout.Padding.Horizontal;
 
             // FlowLayoutPanel default margin is 3 on each side = 6 total per control
             int marginPerBox = 6;
@@ -104,6 +104,19 @@ namespace MissionPlanner.Controls
             int relaysHeight = FitToRows(grpRelays, flowRelays, width);
             if (sideBySide)
                 grpServos.Height = grpRelays.Height = Math.Max(servosHeight, relaysHeight);
+        }
+
+        private int GetVisibleActionsWidth()
+        {
+            // The docked Actions panel can retain a wider client area than its visible split pane.
+            int left = 0;
+            int right = scrollPanel.ClientSize.Width;
+            for (Control child = scrollPanel; child.Parent != null; child = child.Parent)
+            {
+                left = Math.Max(0, left + child.Left);
+                right = Math.Min(child.Parent.ClientSize.Width, right + child.Left);
+            }
+            return Math.Max(0, right - left);
         }
 
         private void SizeAuxiliaryColumns(bool compact)
