@@ -327,6 +327,29 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             return string.IsNullOrWhiteSpace(translation) || translation == "[中文待复核]" ? null : source;
         }
 
+        private Func<KeyValuePair<int, string>, string> ParameterBitmaskLabel(string name)
+        {
+            var session = _descriptionSession;
+            var snapshot = session?.Snapshot;
+            if (snapshot == null || !snapshot.HasReleaseProvenance || !snapshot.MatchesReportedBuild ||
+                string.IsNullOrEmpty(session.Context.ReportedGitSha) || !IsCurrentDescriptionSession(session))
+                return null;
+
+            var record = snapshot.Find(name);
+            if (record == null || record.Ambiguous) return null;
+
+            return option =>
+            {
+                var code = option.Key.ToString(CultureInfo.InvariantCulture);
+                if (!record.Bits.Any(bit => bit.Code == code && bit.English == option.Value))
+                    return option.Value;
+
+                var chinese = DescriptionCatalog.Value.Chinese(session.Context, name, "Bitmask", code,
+                    option.Value, out _, record.Fingerprint);
+                return chinese == null ? option.Value : option.Value + " / " + chinese;
+            };
+        }
+
         private List<KeyValuePair<int, string>> BilingualParameterOptions(string name, List<KeyValuePair<int, string>> original)
         {
             if (!UseEnhancedParameterDescriptions) return original;
