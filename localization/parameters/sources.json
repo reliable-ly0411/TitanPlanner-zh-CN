@@ -1094,6 +1094,24 @@
       "gitTag": "Tracker-4.7.2",
       "gitSha": "fb773567896014da007bca58358704d4a0d8516f",
       "parameters": 355
+    },
+    {
+      "family": "Copter",
+      "version": "4.7.2",
+      "sourceUrl": "https://firmware.ardupilot.org/Copter/stable-4.7.2/__METADATA__/apm.pdef.xml",
+      "sourceSha256": "cb13113bf8388ae5785ae5f92900883bbf19b07001a81e4666dcfa34d398bd96",
+      "gitTag": "Copter-4.7.2",
+      "gitSha": "fb773567896014da007bca58358704d4a0d8516f",
+      "parameters": 2
+    },
+    {
+      "family": "Plane",
+      "version": "4.7.2",
+      "sourceUrl": "https://firmware.ardupilot.org/Plane/stable-4.7.2/__METADATA__/apm.pdef.xml",
+      "sourceSha256": "ff6df837f3eded909200c0b313f314f91baa08bd8de68e39715a392bec37bb3c",
+      "gitTag": "Plane-4.7.2",
+      "gitSha": "fb773567896014da007bca58358704d4a0d8516f",
+      "parameters": 2
     }
   ]
 }

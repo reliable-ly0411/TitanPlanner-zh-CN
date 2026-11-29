@@ -30584,19 +30584,19 @@
     <english>Block</english>
     <chinese>块存储</chinese>
   </translation>
-  <translation family="Copter" parameter="NTF_LED_BRIGHT" field="Description" versions="4.7.3" englishSha256="d44da9157c9a325867b93a0d653bd81922379e3f12ac806e8a7a2aeb45fb232e" recordSha256="6f9dc22ec4ee15ac1acfb8a4cee2722bc980f09cb49db8bd569633e4a6dd0abc">
+  <translation family="Copter" parameter="NTF_LED_BRIGHT" field="Description" versions="4.7.2,4.7.3" englishSha256="d44da9157c9a325867b93a0d653bd81922379e3f12ac806e8a7a2aeb45fb232e" recordSha256="6f9dc22ec4ee15ac1acfb8a4cee2722bc980f09cb49db8bd569633e4a6dd0abc">
     <english>Select the RGB LED brightness level. When USB is connected brightness will never be higher than low regardless of the setting.</english>
     <chinese>选择 RGB 通知灯的亮度档位。连接 USB 时，亮度最高为低档。</chinese>
   </translation>
-  <translation family="Copter" parameter="NTF_LED_LEN" field="Description" versions="4.7.3" englishSha256="7f928cb5aed7dcaad17c779bb084845e58425fde97d0fb4dfd73515b96d1ac98" recordSha256="cfa3ec653843e499c8a16ebdce35fbef68364ee160fc9f404347880889478ee4">
+  <translation family="Copter" parameter="NTF_LED_LEN" field="Description" versions="4.7.2,4.7.3" englishSha256="7f928cb5aed7dcaad17c779bb084845e58425fde97d0fb4dfd73515b96d1ac98" recordSha256="cfa3ec653843e499c8a16ebdce35fbef68364ee160fc9f404347880889478ee4">
     <english>The number of Serial LED's to use for notifications (NeoPixel's and ProfiLED)</english>
     <chinese>用于通知的串行 LED 数量，适用于 NeoPixel 和 ProfiLED。范围为 1 到 32，修改后需重启。</chinese>
   </translation>
-  <translation family="Plane" parameter="NTF_LED_BRIGHT" field="Description" versions="4.7.3" englishSha256="d44da9157c9a325867b93a0d653bd81922379e3f12ac806e8a7a2aeb45fb232e" recordSha256="6f9dc22ec4ee15ac1acfb8a4cee2722bc980f09cb49db8bd569633e4a6dd0abc">
+  <translation family="Plane" parameter="NTF_LED_BRIGHT" field="Description" versions="4.7.2,4.7.3" englishSha256="d44da9157c9a325867b93a0d653bd81922379e3f12ac806e8a7a2aeb45fb232e" recordSha256="6f9dc22ec4ee15ac1acfb8a4cee2722bc980f09cb49db8bd569633e4a6dd0abc">
     <english>Select the RGB LED brightness level. When USB is connected brightness will never be higher than low regardless of the setting.</english>
     <chinese>选择 RGB 通知灯的亮度档位。连接 USB 时，亮度最高为低档。</chinese>
   </translation>
-  <translation family="Plane" parameter="NTF_LED_LEN" field="Description" versions="4.7.3" englishSha256="7f928cb5aed7dcaad17c779bb084845e58425fde97d0fb4dfd73515b96d1ac98" recordSha256="cfa3ec653843e499c8a16ebdce35fbef68364ee160fc9f404347880889478ee4">
+  <translation family="Plane" parameter="NTF_LED_LEN" field="Description" versions="4.7.2,4.7.3" englishSha256="7f928cb5aed7dcaad17c779bb084845e58425fde97d0fb4dfd73515b96d1ac98" recordSha256="cfa3ec653843e499c8a16ebdce35fbef68364ee160fc9f404347880889478ee4">
     <english>The number of Serial LED's to use for notifications (NeoPixel's and ProfiLED)</english>
     <chinese>用于通知的串行 LED 数量，适用于 NeoPixel 和 ProfiLED。范围为 1 到 32，修改后需重启。</chinese>
   </translation>
