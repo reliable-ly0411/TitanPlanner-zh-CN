@@ -370892,6 +370892,487 @@
             <field name="Increment">0.1</field>
           </param>
         </parameters>
+        <parameters name="SERIAL">
+          <param humanName="Serial0 baud rate" name="SERIAL0_BAUD" documentation="The baud rate used on the USB console. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+            <field name="Range">1 20000000</field>
+          </param>
+          <param humanName="Console protocol selection" name="SERIAL0_PROTOCOL" documentation="Control what protocol to use on the console." user="Standard">
+            <values>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Telem1 protocol selection" name="SERIAL1_PROTOCOL" documentation="Control what protocol to use on the Telem1 port. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Telem1 Baud Rate" name="SERIAL1_BAUD" documentation="The baud rate used on the Telem1 port. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+            <field name="Range">1 20000000</field>
+          </param>
+          <param humanName="Telemetry 2 protocol selection" name="SERIAL2_PROTOCOL" documentation="Control what protocol to use on the Telem2 port. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Telemetry 2 Baud Rate" name="SERIAL2_BAUD" documentation="The baud rate of the Telem2 port. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+          <param humanName="Serial 3 (GPS) protocol selection" name="SERIAL3_PROTOCOL" documentation="Control what protocol Serial 3 (GPS) should be used for. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Serial 3 (GPS) Baud Rate" name="SERIAL3_BAUD" documentation="The baud rate used for the Serial 3 (GPS). Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+          <param humanName="Serial4 protocol selection" name="SERIAL4_PROTOCOL" documentation="Control what protocol Serial4 port should be used for. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Serial 4 Baud Rate" name="SERIAL4_BAUD" documentation="The baud rate used for Serial4. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+          <param humanName="Serial5 protocol selection" name="SERIAL5_PROTOCOL" documentation="Control what protocol Serial5 port should be used for. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Serial 5 Baud Rate" name="SERIAL5_BAUD" documentation="The baud rate used for Serial5. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+          <param humanName="Serial6 protocol selection" name="SERIAL6_PROTOCOL" documentation="Control what protocol Serial6 port should be used for. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Serial 6 Baud Rate" name="SERIAL6_BAUD" documentation="The baud rate used for Serial6. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+        </parameters>
       </libraries>
     </paramfile>
   </release>
@@ -378057,6 +378538,487 @@
             <field name="Range">1000 6000</field>
           </param>
         </parameters>
+        <parameters name="SERIAL">
+          <param humanName="Serial0 baud rate" name="SERIAL0_BAUD" documentation="The baud rate used on the USB console. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+            <field name="Range">1 20000000</field>
+          </param>
+          <param humanName="Console protocol selection" name="SERIAL0_PROTOCOL" documentation="Control what protocol to use on the console." user="Standard">
+            <values>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Telem1 protocol selection" name="SERIAL1_PROTOCOL" documentation="Control what protocol to use on the Telem1 port. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Telem1 Baud Rate" name="SERIAL1_BAUD" documentation="The baud rate used on the Telem1 port. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+            <field name="Range">1 20000000</field>
+          </param>
+          <param humanName="Telemetry 2 protocol selection" name="SERIAL2_PROTOCOL" documentation="Control what protocol to use on the Telem2 port. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Telemetry 2 Baud Rate" name="SERIAL2_BAUD" documentation="The baud rate of the Telem2 port. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+          <param humanName="Serial 3 (GPS) protocol selection" name="SERIAL3_PROTOCOL" documentation="Control what protocol Serial 3 (GPS) should be used for. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Serial 3 (GPS) Baud Rate" name="SERIAL3_BAUD" documentation="The baud rate used for the Serial 3 (GPS). Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+          <param humanName="Serial4 protocol selection" name="SERIAL4_PROTOCOL" documentation="Control what protocol Serial4 port should be used for. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Serial 4 Baud Rate" name="SERIAL4_BAUD" documentation="The baud rate used for Serial4. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+          <param humanName="Serial5 protocol selection" name="SERIAL5_PROTOCOL" documentation="Control what protocol Serial5 port should be used for. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Serial 5 Baud Rate" name="SERIAL5_BAUD" documentation="The baud rate used for Serial5. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+          <param humanName="Serial6 protocol selection" name="SERIAL6_PROTOCOL" documentation="Control what protocol Serial6 port should be used for. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Serial 6 Baud Rate" name="SERIAL6_BAUD" documentation="The baud rate used for Serial6. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+        </parameters>
       </libraries>
     </paramfile>
   </release>
@@ -380644,6 +381606,487 @@
             <field name="Units">s</field>
             <field name="UnitText">seconds</field>
             <field name="ReadOnly">True</field>
+          </param>
+        </parameters>
+        <parameters name="SERIAL">
+          <param humanName="Serial0 baud rate" name="SERIAL0_BAUD" documentation="The baud rate used on the USB console. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+            <field name="Range">1 20000000</field>
+          </param>
+          <param humanName="Console protocol selection" name="SERIAL0_PROTOCOL" documentation="Control what protocol to use on the console." user="Standard">
+            <values>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Telem1 protocol selection" name="SERIAL1_PROTOCOL" documentation="Control what protocol to use on the Telem1 port. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Telem1 Baud Rate" name="SERIAL1_BAUD" documentation="The baud rate used on the Telem1 port. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+            <field name="Range">1 20000000</field>
+          </param>
+          <param humanName="Telemetry 2 protocol selection" name="SERIAL2_PROTOCOL" documentation="Control what protocol to use on the Telem2 port. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Telemetry 2 Baud Rate" name="SERIAL2_BAUD" documentation="The baud rate of the Telem2 port. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+          <param humanName="Serial 3 (GPS) protocol selection" name="SERIAL3_PROTOCOL" documentation="Control what protocol Serial 3 (GPS) should be used for. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Serial 3 (GPS) Baud Rate" name="SERIAL3_BAUD" documentation="The baud rate used for the Serial 3 (GPS). Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+          <param humanName="Serial4 protocol selection" name="SERIAL4_PROTOCOL" documentation="Control what protocol Serial4 port should be used for. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Serial 4 Baud Rate" name="SERIAL4_BAUD" documentation="The baud rate used for Serial4. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+          <param humanName="Serial5 protocol selection" name="SERIAL5_PROTOCOL" documentation="Control what protocol Serial5 port should be used for. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Serial 5 Baud Rate" name="SERIAL5_BAUD" documentation="The baud rate used for Serial5. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+          <param humanName="Serial6 protocol selection" name="SERIAL6_PROTOCOL" documentation="Control what protocol Serial6 port should be used for. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Serial 6 Baud Rate" name="SERIAL6_BAUD" documentation="The baud rate used for Serial6. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
           </param>
         </parameters>
       </libraries>
@@ -386920,6 +388363,487 @@
             <field name="Range">1000 6000</field>
           </param>
         </parameters>
+        <parameters name="SERIAL">
+          <param humanName="Serial0 baud rate" name="SERIAL0_BAUD" documentation="The baud rate used on the USB console. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+            <field name="Range">1 20000000</field>
+          </param>
+          <param humanName="Console protocol selection" name="SERIAL0_PROTOCOL" documentation="Control what protocol to use on the console." user="Standard">
+            <values>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Telem1 protocol selection" name="SERIAL1_PROTOCOL" documentation="Control what protocol to use on the Telem1 port. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Telem1 Baud Rate" name="SERIAL1_BAUD" documentation="The baud rate used on the Telem1 port. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+            <field name="Range">1 20000000</field>
+          </param>
+          <param humanName="Telemetry 2 protocol selection" name="SERIAL2_PROTOCOL" documentation="Control what protocol to use on the Telem2 port. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Telemetry 2 Baud Rate" name="SERIAL2_BAUD" documentation="The baud rate of the Telem2 port. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+          <param humanName="Serial 3 (GPS) protocol selection" name="SERIAL3_PROTOCOL" documentation="Control what protocol Serial 3 (GPS) should be used for. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Serial 3 (GPS) Baud Rate" name="SERIAL3_BAUD" documentation="The baud rate used for the Serial 3 (GPS). Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+          <param humanName="Serial4 protocol selection" name="SERIAL4_PROTOCOL" documentation="Control what protocol Serial4 port should be used for. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Serial 4 Baud Rate" name="SERIAL4_BAUD" documentation="The baud rate used for Serial4. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+          <param humanName="Serial5 protocol selection" name="SERIAL5_PROTOCOL" documentation="Control what protocol Serial5 port should be used for. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Serial 5 Baud Rate" name="SERIAL5_BAUD" documentation="The baud rate used for Serial5. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+          <param humanName="Serial6 protocol selection" name="SERIAL6_PROTOCOL" documentation="Control what protocol Serial6 port should be used for. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Serial 6 Baud Rate" name="SERIAL6_BAUD" documentation="The baud rate used for Serial6. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+        </parameters>
       </libraries>
     </paramfile>
   </release>
@@ -393125,6 +395049,487 @@
           <param humanName="Video Transmitter Frequency" name="VTX_FREQ" documentation="Video Transmitter Frequency. The frequency is derived from the setting of BAND and CHANNEL" user="Standard">
             <field name="ReadOnly">True</field>
             <field name="Range">1000 6000</field>
+          </param>
+        </parameters>
+        <parameters name="SERIAL">
+          <param humanName="Serial0 baud rate" name="SERIAL0_BAUD" documentation="The baud rate used on the USB console. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+            <field name="Range">1 20000000</field>
+          </param>
+          <param humanName="Console protocol selection" name="SERIAL0_PROTOCOL" documentation="Control what protocol to use on the console." user="Standard">
+            <values>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Telem1 protocol selection" name="SERIAL1_PROTOCOL" documentation="Control what protocol to use on the Telem1 port. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Telem1 Baud Rate" name="SERIAL1_BAUD" documentation="The baud rate used on the Telem1 port. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+            <field name="Range">1 20000000</field>
+          </param>
+          <param humanName="Telemetry 2 protocol selection" name="SERIAL2_PROTOCOL" documentation="Control what protocol to use on the Telem2 port. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Telemetry 2 Baud Rate" name="SERIAL2_BAUD" documentation="The baud rate of the Telem2 port. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+          <param humanName="Serial 3 (GPS) protocol selection" name="SERIAL3_PROTOCOL" documentation="Control what protocol Serial 3 (GPS) should be used for. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Serial 3 (GPS) Baud Rate" name="SERIAL3_BAUD" documentation="The baud rate used for the Serial 3 (GPS). Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+          <param humanName="Serial4 protocol selection" name="SERIAL4_PROTOCOL" documentation="Control what protocol Serial4 port should be used for. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Serial 4 Baud Rate" name="SERIAL4_BAUD" documentation="The baud rate used for Serial4. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+          <param humanName="Serial5 protocol selection" name="SERIAL5_PROTOCOL" documentation="Control what protocol Serial5 port should be used for. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Serial 5 Baud Rate" name="SERIAL5_BAUD" documentation="The baud rate used for Serial5. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
+          </param>
+          <param humanName="Serial6 protocol selection" name="SERIAL6_PROTOCOL" documentation="Control what protocol Serial6 port should be used for. Note that the Frsky options require external converter hardware. See the wiki for details." user="Standard">
+            <field name="RebootRequired">True</field>
+            <values>
+              <value code="-1">None</value>
+              <value code="35">ADSB</value>
+              <value code="36">AHRS</value>
+              <value code="40">AIS</value>
+              <value code="34">AirSpeed</value>
+              <value code="7">Alexmos Gimbal Serial</value>
+              <value code="13">Beacon</value>
+              <value code="41">CoDevESC</value>
+              <value code="29">Crossfire VTX</value>
+              <value code="45">DDS XRCE</value>
+              <value code="33">DJI FPV</value>
+              <value code="17">Devo Telemetry</value>
+              <value code="42">DisplayPort</value>
+              <value code="24">EFI Serial</value>
+              <value code="16">ESC Telemetry</value>
+              <value code="38">FETtecOneWire</value>
+              <value code="10">FrSky SPort Passthrough (OpenTX)</value>
+              <value code="3">Frsky D</value>
+              <value code="4">Frsky SPort</value>
+              <value code="5">GPS</value>
+              <value code="30">Generator</value>
+              <value code="8">Gimbal</value>
+              <value code="27">HottTelem</value>
+              <value code="46">IMUDATA</value>
+              <value code="50">IOMCU</value>
+              <value code="44">IRC Tramp</value>
+              <value code="25">LTM</value>
+              <value code="11">Lidar360</value>
+              <value code="43">MAVLink High Latency</value>
+              <value code="1">MAVLink1</value>
+              <value code="2">MAVLink2</value>
+              <value code="32">MSP</value>
+              <value code="20">NMEA Output</value>
+              <value code="18">OpticalFlow</value>
+              <value code="48">PPP</value>
+              <value code="23">RCIN</value>
+              <value code="9">Rangefinder</value>
+              <value code="19">RobotisServo</value>
+              <value code="26">RunCam</value>
+              <value code="15">SBus servo out</value>
+              <value code="22">SLCAN</value>
+              <value code="28">Scripting</value>
+              <value code="37">SmartAudio</value>
+              <value code="39">Torqeedo</value>
+              <value code="14">Volz servo out</value>
+              <value code="31">Winch</value>
+              <value code="21">WindVane</value>
+              <value code="49">i-BUS Telemetry</value>
+            </values>
+          </param>
+          <param humanName="Serial 6 Baud Rate" name="SERIAL6_BAUD" documentation="The baud rate used for Serial6. Most stm32-based boards can support rates of up to 1500. If you setup a rate you cannot support and then can't connect to your board you should load a firmware from a different vehicle type. That will reset all your parameters to defaults." user="Standard">
+            <field name="Range">1 20000000</field>
+            <values>
+              <value code="1">1200</value>
+              <value code="2">2400</value>
+              <value code="4">4800</value>
+              <value code="9">9600</value>
+              <value code="19">19200</value>
+              <value code="38">38400</value>
+              <value code="57">57600</value>
+              <value code="111">111100</value>
+              <value code="115">115200</value>
+              <value code="230">230400</value>
+              <value code="256">256000</value>
+              <value code="460">460800</value>
+              <value code="500">500000</value>
+              <value code="921">921600</value>
+              <value code="1500">1.5MBaud</value>
+              <value code="2000">2MBaud</value>
+              <value code="12500000">12.5MBaud</value>
+            </values>
           </param>
         </parameters>
       </libraries>

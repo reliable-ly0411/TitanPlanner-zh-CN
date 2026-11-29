@@ -192,11 +192,18 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(38498, len(descriptions))
+        self.assertEqual(38568, len(descriptions))
         self.assertEqual(9578, len({(f, p) for f, v, p in descriptions}))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
-        self.assertEqual({'Copter': 1249, 'Plane': 1241, 'Rover': 636, 'Sub': 1271, 'Tracker': 355},
+        self.assertEqual({'Copter': 1263, 'Plane': 1255, 'Rover': 650, 'Sub': 1285, 'Tracker': 369},
                          descriptions_472)
+        expected_serial = {f'SERIAL{port}_{field}' for port in range(7) for field in ('PROTOCOL', 'BAUD')}
+        for family in descriptions_472:
+            scope = self.bundle.find(f"release[@family='{family}'][@version='4.7.2']")
+            serial_group = scope.findall("paramfile/libraries/parameters[@name='SERIAL']/param")
+            self.assertEqual(expected_serial, {p.get('name') for p in serial_group})
+            self.assertEqual(expected_serial,
+                             {p for f, v, p in descriptions if f == family and v == '4.7.2' and p.startswith('SERIAL')})
         for family in ('Copter', 'Plane'):
             keys = {p for f, v, p in descriptions if f == family and v == '4.7.2'}
             self.assertTrue({'NTF_LED_BRIGHT', 'NTF_LED_LEN', 'MAV1_POSITION', 'OSD1_FONT',

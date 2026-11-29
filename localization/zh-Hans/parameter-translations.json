@@ -82924,6 +82924,7 @@
       "parameter": "SERIAL0_BAUD",
       "field": "Description",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "englishSha256": "4a596b4fa5a293b4ba6877c8528a1a5d950f4cf313927e9161845a8b3f3665dc",
@@ -82936,6 +82937,7 @@
       "parameter": "SERIAL0_PROTOCOL",
       "field": "Description",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "englishSha256": "fc4966385f1c308a6f6c3957d0629528b99ddae93952a230fc4e90175955bcee",
@@ -82948,6 +82950,7 @@
       "parameter": "SERIAL1_PROTOCOL",
       "field": "Description",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "englishSha256": "79df6117a2f1e0ed4499a54ee02c9e8d59ab8cc4da4e6db56b46a55e67979ec6",
@@ -82960,6 +82963,7 @@
       "parameter": "SERIAL1_BAUD",
       "field": "Description",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "englishSha256": "de85caf8197d3087b4e2d6062027932c20015dc7a0c9932464ac15ec60ee9fa8",
@@ -82972,6 +82976,7 @@
       "parameter": "SERIAL2_PROTOCOL",
       "field": "Description",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "englishSha256": "e19665808c1216b26e0ce6368a02638846eabfebebcf3b60e99312e0e789ed59",
@@ -82984,6 +82989,7 @@
       "parameter": "SERIAL2_BAUD",
       "field": "Description",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "englishSha256": "0c9448f920c6dffc417738975909d526320948d38eaed4e7c52cc9b1f402d9dc",
@@ -82996,6 +83002,7 @@
       "parameter": "SERIAL3_PROTOCOL",
       "field": "Description",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "englishSha256": "39535ee65520c3749fc5f3f9f03c9ddc0797fcecaf9a54423e7afddd0cf66687",
@@ -83008,6 +83015,7 @@
       "parameter": "SERIAL3_BAUD",
       "field": "Description",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "englishSha256": "c4099723ebda90547a830d2dddaac1d0590e805d0e27067dd141c13dfcdd641e",
@@ -83020,6 +83028,7 @@
       "parameter": "SERIAL4_PROTOCOL",
       "field": "Description",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "englishSha256": "cb990b138ac89f39210a7334057d0af1c5f1b52df05e2daae349d701df45bce7",
@@ -83032,6 +83041,7 @@
       "parameter": "SERIAL4_BAUD",
       "field": "Description",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "englishSha256": "c969eeb71bb07171e541b006271e634f404aa895e907994a58c3ecb8aaaf5690",
@@ -83044,6 +83054,7 @@
       "parameter": "SERIAL5_PROTOCOL",
       "field": "Description",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "englishSha256": "b49cb99e3aaca3914596ab7607261309a24e6fe1b0c0f75ee3d4df3a07bc544a",
@@ -83056,6 +83067,7 @@
       "parameter": "SERIAL5_BAUD",
       "field": "Description",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "englishSha256": "81dc5fe0091be64ff08a8d0cb5a56f9c52f93fd239e414c9398e9815df4a8593",
@@ -83068,6 +83080,7 @@
       "parameter": "SERIAL6_PROTOCOL",
       "field": "Description",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "englishSha256": "edca8ec3862f4b64943fe568708f3aa379efd4868aaac6a4f917f6657bf0433c",
@@ -83080,6 +83093,7 @@
       "parameter": "SERIAL6_BAUD",
       "field": "Description",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "englishSha256": "b7d57f2cff31ad8d2626143a49e7c39dd62d110091e0ae5879463563ec1b2db1",
@@ -116701,6 +116715,7 @@
       "family": "Plane",
       "parameter": "SERIAL0_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "43666131c61d7123b64b282e6bcfd01e793628f1d12ebcbd3ba966c5d366dd76",
@@ -116713,6 +116728,7 @@
       "family": "Plane",
       "parameter": "SERIAL0_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "7c0747ad3901fd0e32f250861d2ee231bf208d0d86cf4afbcf4c81821984a5c1",
@@ -116725,6 +116741,7 @@
       "family": "Plane",
       "parameter": "SERIAL1_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "88007aa0f0ada3ec6ff68f0512d43947bdaeb9cb229afd6d792f0b06413441b1",
@@ -116749,6 +116766,7 @@
       "family": "Plane",
       "parameter": "SERIAL1_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "55bc54ccc08eca81f81e697c2e28b6f623eb8e74e4959db3a74e5095ad36936d",
@@ -116761,6 +116779,7 @@
       "family": "Plane",
       "parameter": "SERIAL2_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "6df8bb9767ce0876303f6a0a7b27bc7e1704dc4322931fff12da23ce9116841f",
@@ -116785,6 +116804,7 @@
       "family": "Plane",
       "parameter": "SERIAL2_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "5ccb4a0da83bd3f9688dc110b08dcf7a1556b6981accc820b19e1cc32fd509a3",
@@ -116797,6 +116817,7 @@
       "family": "Plane",
       "parameter": "SERIAL3_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3f6c723a3147e4136ecfa579ff8d4ea0b0b5a07493e18b51e3706f5e3075a9fb",
@@ -116821,6 +116842,7 @@
       "family": "Plane",
       "parameter": "SERIAL3_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3cc3417cc3839ff5137f959d20ae3341cb8bec166930a1a3e90c49dae3ad4020",
@@ -116833,6 +116855,7 @@
       "family": "Plane",
       "parameter": "SERIAL4_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "57e216ed15a356007dad5d9bc237334bdd7072b405a3b1d031fce0b390a81399",
@@ -116857,6 +116880,7 @@
       "family": "Plane",
       "parameter": "SERIAL4_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "35c025f4d4cc8c293a567e49a84ca9c56d28b6bc6c363f128a79a29605895aac",
@@ -116869,6 +116893,7 @@
       "family": "Plane",
       "parameter": "SERIAL5_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "0878a7f70da7b27d37358e5c386ed0f0be73cda45190f7b02a1217d9c7d545b0",
@@ -116893,6 +116918,7 @@
       "family": "Plane",
       "parameter": "SERIAL5_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "687cbcc903b5596d8e64024b81e5d0e5ca9563e59667d41181b9f290a39146fd",
@@ -116905,6 +116931,7 @@
       "family": "Plane",
       "parameter": "SERIAL6_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "af1f599148b3b58571a3a5c2fee8a7c8af3e251fbaffa80a8ac15dc547e7dd61",
@@ -116929,6 +116956,7 @@
       "family": "Plane",
       "parameter": "SERIAL6_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "312e1fc35d105ee40f9906d820a413cb92b34c3a9cf0bdd0fd353bee0753e913",
@@ -133151,6 +133179,7 @@
       "family": "Rover",
       "parameter": "SERIAL0_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "43666131c61d7123b64b282e6bcfd01e793628f1d12ebcbd3ba966c5d366dd76",
@@ -133163,6 +133192,7 @@
       "family": "Rover",
       "parameter": "SERIAL0_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "7c0747ad3901fd0e32f250861d2ee231bf208d0d86cf4afbcf4c81821984a5c1",
@@ -133175,6 +133205,7 @@
       "family": "Rover",
       "parameter": "SERIAL1_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "88007aa0f0ada3ec6ff68f0512d43947bdaeb9cb229afd6d792f0b06413441b1",
@@ -133199,6 +133230,7 @@
       "family": "Rover",
       "parameter": "SERIAL1_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "55bc54ccc08eca81f81e697c2e28b6f623eb8e74e4959db3a74e5095ad36936d",
@@ -133211,6 +133243,7 @@
       "family": "Rover",
       "parameter": "SERIAL2_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "6df8bb9767ce0876303f6a0a7b27bc7e1704dc4322931fff12da23ce9116841f",
@@ -133235,6 +133268,7 @@
       "family": "Rover",
       "parameter": "SERIAL2_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "5ccb4a0da83bd3f9688dc110b08dcf7a1556b6981accc820b19e1cc32fd509a3",
@@ -133247,6 +133281,7 @@
       "family": "Rover",
       "parameter": "SERIAL3_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3f6c723a3147e4136ecfa579ff8d4ea0b0b5a07493e18b51e3706f5e3075a9fb",
@@ -133271,6 +133306,7 @@
       "family": "Rover",
       "parameter": "SERIAL3_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3cc3417cc3839ff5137f959d20ae3341cb8bec166930a1a3e90c49dae3ad4020",
@@ -133283,6 +133319,7 @@
       "family": "Rover",
       "parameter": "SERIAL4_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "57e216ed15a356007dad5d9bc237334bdd7072b405a3b1d031fce0b390a81399",
@@ -133307,6 +133344,7 @@
       "family": "Rover",
       "parameter": "SERIAL4_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "35c025f4d4cc8c293a567e49a84ca9c56d28b6bc6c363f128a79a29605895aac",
@@ -133319,6 +133357,7 @@
       "family": "Rover",
       "parameter": "SERIAL5_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "0878a7f70da7b27d37358e5c386ed0f0be73cda45190f7b02a1217d9c7d545b0",
@@ -133343,6 +133382,7 @@
       "family": "Rover",
       "parameter": "SERIAL5_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "687cbcc903b5596d8e64024b81e5d0e5ca9563e59667d41181b9f290a39146fd",
@@ -133355,6 +133395,7 @@
       "family": "Rover",
       "parameter": "SERIAL6_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "af1f599148b3b58571a3a5c2fee8a7c8af3e251fbaffa80a8ac15dc547e7dd61",
@@ -133379,6 +133420,7 @@
       "family": "Rover",
       "parameter": "SERIAL6_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "312e1fc35d105ee40f9906d820a413cb92b34c3a9cf0bdd0fd353bee0753e913",
@@ -143350,6 +143392,7 @@
       "family": "Sub",
       "parameter": "SERIAL0_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "43666131c61d7123b64b282e6bcfd01e793628f1d12ebcbd3ba966c5d366dd76",
@@ -143362,6 +143405,7 @@
       "family": "Sub",
       "parameter": "SERIAL0_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "7c0747ad3901fd0e32f250861d2ee231bf208d0d86cf4afbcf4c81821984a5c1",
@@ -143374,6 +143418,7 @@
       "family": "Sub",
       "parameter": "SERIAL1_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "88007aa0f0ada3ec6ff68f0512d43947bdaeb9cb229afd6d792f0b06413441b1",
@@ -143398,6 +143443,7 @@
       "family": "Sub",
       "parameter": "SERIAL1_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "55bc54ccc08eca81f81e697c2e28b6f623eb8e74e4959db3a74e5095ad36936d",
@@ -143410,6 +143456,7 @@
       "family": "Sub",
       "parameter": "SERIAL2_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "6df8bb9767ce0876303f6a0a7b27bc7e1704dc4322931fff12da23ce9116841f",
@@ -143434,6 +143481,7 @@
       "family": "Sub",
       "parameter": "SERIAL2_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "5ccb4a0da83bd3f9688dc110b08dcf7a1556b6981accc820b19e1cc32fd509a3",
@@ -143446,6 +143494,7 @@
       "family": "Sub",
       "parameter": "SERIAL3_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3f6c723a3147e4136ecfa579ff8d4ea0b0b5a07493e18b51e3706f5e3075a9fb",
@@ -143470,6 +143519,7 @@
       "family": "Sub",
       "parameter": "SERIAL3_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3cc3417cc3839ff5137f959d20ae3341cb8bec166930a1a3e90c49dae3ad4020",
@@ -143482,6 +143532,7 @@
       "family": "Sub",
       "parameter": "SERIAL4_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "57e216ed15a356007dad5d9bc237334bdd7072b405a3b1d031fce0b390a81399",
@@ -143506,6 +143557,7 @@
       "family": "Sub",
       "parameter": "SERIAL4_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "35c025f4d4cc8c293a567e49a84ca9c56d28b6bc6c363f128a79a29605895aac",
@@ -143518,6 +143570,7 @@
       "family": "Sub",
       "parameter": "SERIAL5_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "0878a7f70da7b27d37358e5c386ed0f0be73cda45190f7b02a1217d9c7d545b0",
@@ -143542,6 +143595,7 @@
       "family": "Sub",
       "parameter": "SERIAL5_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "687cbcc903b5596d8e64024b81e5d0e5ca9563e59667d41181b9f290a39146fd",
@@ -143554,6 +143608,7 @@
       "family": "Sub",
       "parameter": "SERIAL6_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "af1f599148b3b58571a3a5c2fee8a7c8af3e251fbaffa80a8ac15dc547e7dd61",
@@ -143578,6 +143633,7 @@
       "family": "Sub",
       "parameter": "SERIAL6_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "312e1fc35d105ee40f9906d820a413cb92b34c3a9cf0bdd0fd353bee0753e913",
@@ -150545,6 +150601,7 @@
       "family": "Tracker",
       "parameter": "SERIAL0_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "43666131c61d7123b64b282e6bcfd01e793628f1d12ebcbd3ba966c5d366dd76",
@@ -150557,6 +150614,7 @@
       "family": "Tracker",
       "parameter": "SERIAL0_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "7c0747ad3901fd0e32f250861d2ee231bf208d0d86cf4afbcf4c81821984a5c1",
@@ -150569,6 +150627,7 @@
       "family": "Tracker",
       "parameter": "SERIAL1_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "88007aa0f0ada3ec6ff68f0512d43947bdaeb9cb229afd6d792f0b06413441b1",
@@ -150593,6 +150652,7 @@
       "family": "Tracker",
       "parameter": "SERIAL1_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "55bc54ccc08eca81f81e697c2e28b6f623eb8e74e4959db3a74e5095ad36936d",
@@ -150605,6 +150665,7 @@
       "family": "Tracker",
       "parameter": "SERIAL2_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "6df8bb9767ce0876303f6a0a7b27bc7e1704dc4322931fff12da23ce9116841f",
@@ -150629,6 +150690,7 @@
       "family": "Tracker",
       "parameter": "SERIAL2_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "5ccb4a0da83bd3f9688dc110b08dcf7a1556b6981accc820b19e1cc32fd509a3",
@@ -150641,6 +150703,7 @@
       "family": "Tracker",
       "parameter": "SERIAL3_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3f6c723a3147e4136ecfa579ff8d4ea0b0b5a07493e18b51e3706f5e3075a9fb",
@@ -150665,6 +150728,7 @@
       "family": "Tracker",
       "parameter": "SERIAL3_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3cc3417cc3839ff5137f959d20ae3341cb8bec166930a1a3e90c49dae3ad4020",
@@ -150677,6 +150741,7 @@
       "family": "Tracker",
       "parameter": "SERIAL4_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "57e216ed15a356007dad5d9bc237334bdd7072b405a3b1d031fce0b390a81399",
@@ -150701,6 +150766,7 @@
       "family": "Tracker",
       "parameter": "SERIAL4_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "35c025f4d4cc8c293a567e49a84ca9c56d28b6bc6c363f128a79a29605895aac",
@@ -150713,6 +150779,7 @@
       "family": "Tracker",
       "parameter": "SERIAL5_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "0878a7f70da7b27d37358e5c386ed0f0be73cda45190f7b02a1217d9c7d545b0",
@@ -150737,6 +150804,7 @@
       "family": "Tracker",
       "parameter": "SERIAL5_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "687cbcc903b5596d8e64024b81e5d0e5ca9563e59667d41181b9f290a39146fd",
@@ -150749,6 +150817,7 @@
       "family": "Tracker",
       "parameter": "SERIAL6_BAUD",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "af1f599148b3b58571a3a5c2fee8a7c8af3e251fbaffa80a8ac15dc547e7dd61",
@@ -150773,6 +150842,7 @@
       "family": "Tracker",
       "parameter": "SERIAL6_PROTOCOL",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "312e1fc35d105ee40f9906d820a413cb92b34c3a9cf0bdd0fd353bee0753e913",
