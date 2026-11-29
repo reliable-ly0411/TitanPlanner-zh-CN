@@ -5,9 +5,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-#if !LIB
-using System.Runtime.InteropServices;
-#endif
 using System.Windows.Forms;
 
 namespace MissionPlanner.GCSViews.ConfigurationView
@@ -25,22 +22,19 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private string appliedFenceTypeTooltip;
 
 #if !LIB
-        private const uint SetComboCueBanner = 0x1703;
         private string fenceTypeCue;
-
-        [DllImport("user32.dll", EntryPoint = "SendMessageW", CharSet = CharSet.Unicode)]
-        private static extern IntPtr SendComboCue(IntPtr window, uint message, IntPtr wParam, string text);
 #endif
 
         public ConfigAC_Fence()
         {
             InitializeComponent();
 #if !LIB
-            mavlinkComboBox1.HandleCreated += (sender, args) =>
+            if (Environment.OSVersion.Platform == PlatformID.Win32NT &&
+                CultureInfo.CurrentUICulture.Name == "zh-CN")
             {
-                if (fenceTypeCue != null)
-                    ApplyFenceTypeCue();
-            };
+                mavlinkComboBox1.DrawMode = DrawMode.OwnerDrawFixed;
+                mavlinkComboBox1.DrawItem += DrawFenceTypeOption;
+            }
 #endif
             ((ComboBox)mavlinkComboBox1).SelectedIndexChanged += (sender, args) => UpdateFenceTypeEditorHint();
             mavlinkComboBox1.MouseEnter += (sender, args) => UpdateFenceTypeEditorHint();
@@ -240,17 +234,25 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 return;
 
             fenceTypeCue = cue;
-            ApplyFenceTypeCue();
+            mavlinkComboBox1.Invalidate();
 #endif
         }
 
 #if !LIB
-        private void ApplyFenceTypeCue()
+        private void DrawFenceTypeOption(object sender, DrawItemEventArgs e)
         {
-            // The native cue is painted only when the selector has no selection.
-            // It never becomes the ComboBox text, an item or a parameter value.
-            if (Environment.OSVersion.Platform == PlatformID.Win32NT && mavlinkComboBox1.IsHandleCreated)
-                SendComboCue(mavlinkComboBox1.Handle, SetComboCueBanner, IntPtr.Zero, fenceTypeCue ?? "");
+            var combo = (ComboBox)sender;
+            bool inSelectionField = (e.State & DrawItemState.ComboBoxEdit) != 0;
+            // Paint the cache cue only in the empty selection field. It remains outside the item list.
+            string text = e.Index >= 0 && e.Index < combo.Items.Count ? combo.GetItemText(combo.Items[e.Index])
+                : inSelectionField ? fenceTypeCue : null;
+
+            e.DrawBackground();
+            if (!string.IsNullOrEmpty(text))
+                TextRenderer.DrawText(e.Graphics, text, e.Font, e.Bounds, e.ForeColor,
+                    TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis |
+                    TextFormatFlags.NoPrefix);
+            e.DrawFocusRectangle();
         }
 #endif
 
