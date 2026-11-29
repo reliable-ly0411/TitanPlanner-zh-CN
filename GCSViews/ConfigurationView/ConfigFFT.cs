@@ -2,6 +2,7 @@
 using MissionPlanner.Controls;
 using MissionPlanner.Utilities;
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 using System.Windows.Forms;
 
@@ -49,7 +50,34 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             INS_LOG_BAT_MASK.setup("INS_LOG_BAT_MASK", MainV2.comPort.MAV.param);
 
-            LOG_BITMASK.setup("LOG_BITMASK", MainV2.comPort.MAV.param);
+            LOG_BITMASK.setup("LOG_BITMASK", MainV2.comPort.MAV.param, LogBitmaskLabel);
+        }
+
+        private static string LogBitmaskLabel(KeyValuePair<int, string> option)
+        {
+            switch (option.Value)
+            {
+                case "Fast Attitude":
+                case "Medium Attitude":
+                case "System Performance":
+                case "Control Tuning":
+                case "Navigation Tuning":
+                case "RC input":
+                case "Mission Commands":
+                case "Battery Monitor":
+                case "RC output":
+                case "Optical Flow":
+                case "Compass":
+                case "Camera":
+                case "Motors":
+                case "Fast IMU":
+                case "Raw IMU":
+                case "Video Stabilization":
+                case "Fast harmonic notch logging":
+                    return UiText.Translate(option.Value);
+                default:
+                    return option.Value;
+            }
         }
 
         private void RangeControl1OnValueChanged(object sender, string name, string value)
