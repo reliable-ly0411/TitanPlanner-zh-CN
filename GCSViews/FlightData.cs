@@ -542,6 +542,12 @@ namespace MissionPlanner.GCSViews
             // Actions owns its scrollbar; the docked viewport must fit even when the content is tall.
             if (!MainV2.MONO)
                 flightDataActions1.MinimumSize = new Size(flightDataActions1.MinimumSize.Width, 0);
+
+            // Attach only to the tuning controls hosted in Flight Data. Their inputs keep their own touch handling.
+            foreach (var viewport in new ScrollableControl[] { configArduplane1, configArducopter1, configArdurover1 })
+                SidebarTouchScroll.Attach(viewport, new Control[] { viewport }
+                    .Concat(viewport.Controls.OfType<GroupBox>()).ToArray());
+
             SubMainLeft.SizeChanged += (sender, e) => QueueCompactHudBounds();
 #endif
 
