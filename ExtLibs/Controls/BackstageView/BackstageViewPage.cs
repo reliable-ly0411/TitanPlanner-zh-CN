@@ -27,6 +27,11 @@ namespace MissionPlanner.Controls.BackstageView
         /// <summary>Keep a visible selected leaf open on a repeated navigation click.</summary>
         public bool IgnoreClickWhenActive { get; set; }
 
+        /// <summary>Selects the child whose layout is batched while this page is shown and parented.</summary>
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public Func<UserControl, Control> MountLayoutTarget { get; set; }
+
         [Bindable(true)]
         public bool Show { get; set; }
 

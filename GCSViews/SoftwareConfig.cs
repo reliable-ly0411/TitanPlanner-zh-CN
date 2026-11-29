@@ -151,7 +151,10 @@ namespace MissionPlanner.GCSViews
         {
             var page = AddBackstageViewPage(typeof(ConfigPlanner), PlannerSettingsTitle);
             if (page != null)
+            {
                 page.IgnoreClickWhenActive = true;
+                page.MountLayoutTarget = control => ((ConfigPlanner)control).SettingsLayoutRoot;
+            }
             return page;
         }
 
