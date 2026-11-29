@@ -147,9 +147,18 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         public ConfigADSB()
         {
             InitializeComponent();
-            tableLayoutPanel1.Height = Height;
-
-            Resize += this_Resize;
+            if (IsEnhancedChinese)
+            {
+                tableLayoutPanel1.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+                ClientSizeChanged += this_Resize;
+                this_Resize(this, EventArgs.Empty);
+            }
+            else
+            {
+                tableLayoutPanel1.Height = Height;
+                Resize += this_Resize;
+            }
+            tableLayoutPanel1.SizeChanged += ReflowMeasuredRows;
 
             BUT_rerequestparams.Click += BUT_rerequestparams_Click;
             BUT_writePIDS.Click += BUT_writePIDS_Click;
@@ -244,7 +253,86 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         /// <param name="e">The <see cref="System.EventArgs" /> instance containing the event data.</param>
         protected void this_Resize(object sender, EventArgs e)
         {
-            tableLayoutPanel1.Height = Height - 50;
+            if (!IsEnhancedChinese)
+            {
+                tableLayoutPanel1.Height = Height - 50;
+                return;
+            }
+
+            // Use the visible client area even when the parent page has scrollbars.
+            var offset = AutoScrollPosition;
+            var left = tableLayoutPanel1.Left - offset.X;
+            var top = tableLayoutPanel1.Top - offset.Y;
+            tableLayoutPanel1.Size = new Size(Math.Max(0, ClientSize.Width - 2 * left),
+                Math.Max(0, ClientSize.Height - top));
+        }
+
+        private static bool IsEnhancedChinese =>
+            string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase);
+
+        // Keep the existing row objects and their bound values when the viewport changes.
+        private bool _rowReflowQueued;
+
+        private void ReflowMeasuredRows(object sender, EventArgs e)
+        {
+            if (_rowReflowQueued || !IsHandleCreated || !IsEnhancedChinese)
+                return;
+
+            _rowReflowQueued = true;
+            // WinForms updates the scroll range after its parent finishes resizing.
+            BeginInvoke((Action)delegate
+            {
+                _rowReflowQueued = false;
+                if (!IsDisposed && !Disposing)
+                    ReflowMeasuredRows();
+            });
+        }
+
+        private void ReflowMeasuredRows()
+        {
+            if (!IsEnhancedChinese)
+                return;
+
+            var width = Math.Max(1, tableLayoutPanel1.Width - 50);
+            if (width < 70 || !tableLayoutPanel1.Visible)
+                return;
+
+            var offset = tableLayoutPanel1.AutoScrollPosition;
+            var top = 10 + offset.Y;
+            tableLayoutPanel1.SuspendLayout();
+            try
+            {
+                foreach (Control row in tableLayoutPanel1.Controls)
+                {
+                    var values = row as ValuesControl;
+                    var range = row as RangeControl;
+                    var mask = row as MavlinkCheckBoxBitMask;
+                    if (values == null && range == null && mask == null)
+                        continue;
+
+                    if (row.Width != width)
+                    {
+                        row.Width = width;
+                        if (values != null)
+                            values.SetMeasuredDescription(values.DescriptionText);
+                        else if (range != null)
+                            range.SetMeasuredDescription(range.DescriptionText);
+                        else
+                            mask.SetMeasuredDescription(mask.label1.Text);
+                    }
+
+                    if (row.Visible)
+                    {
+                        row.Location = new Point(offset.X, top);
+                        top += row.Height;
+                    }
+                }
+                y = top - offset.Y;
+            }
+            finally
+            {
+                tableLayoutPanel1.ResumeLayout(true);
+            }
         }
 
         /// <summary>
@@ -343,6 +431,41 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 }
             });
             _params = _params.OrderBy(x => x.Value).ToDictionary(x => x.Key, x => x.Value);
+        }
+
+        private static string FormatParameterLabel(string key, string metadataName, bool translateMetadata)
+        {
+            if (translateMetadata && key == "ADSB_TYPE" && metadataName == "ADSB Type")
+                metadataName = UiText.Translate(metadataName);
+
+            if (translateMetadata && key == "AVD_ENABLE" && metadataName == "Enable Avoidance using ADSB")
+            {
+                const string captionKey = "Avoid Adsb";
+                var localized = UiText.Translate(captionKey);
+                if (!string.IsNullOrEmpty(localized) && localized != captionKey)
+                    metadataName = localized;
+            }
+
+            return metadataName + " (" + key + ")";
+        }
+
+        private static string FormatParameterDescription(string key, string description, bool translateMetadata)
+        {
+            // Match the backup and current Copter/Plane descriptions.
+            const string hardwareDescription = "Type of ADS-B hardware for ADSB-in and ADSB-out configuration and operation. ";
+            const string backupDescription = hardwareDescription +
+                "If any type is selected then MAVLink based ADSB-in messages will always be enabled";
+            const string currentDescription = hardwareDescription +
+                "Incoming MAVLink ADSB_VEHICLE messages are processed for any non-zero type. " +
+                "Select 1 (MAVLink) either for a MAVLink-connected transceiver such as the uAvionix ping, " +
+                "or to process ADSB_VEHICLE messages forwarded from a companion computer with no ADS-B hardware attached. " +
+                "ADSB-out is only sent once a transceiver reports its health, so with no hardware attached this type is receive-only.";
+            if (translateMetadata &&
+                ((key == "ADSB_TYPE" && (description == backupDescription || description == currentDescription)) ||
+                 (key == "AVD_ENABLE" && description == "Enable Avoidance using ADSB")))
+                return UiText.Translate(description);
+
+            return description;
         }
 
         /// <summary>
@@ -459,9 +582,12 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         }
                     }
 
+                    var firmware = MainV2.comPort.MAV.cs.firmware.ToString();
+                    var translateMetadata = IsEnhancedChinese && (firmware == "ArduCopter2" || firmware == "ArduPlane");
                     var description = ParameterMetaDataRepository.GetParameterMetaData(x.Key,
-                        ParameterMetaDataConstants.Description, MainV2.comPort.MAV.cs.firmware.ToString());
-                    var displayName = x.Value + " (" + x.Key + ")";
+                        ParameterMetaDataConstants.Description, firmware);
+                    description = FormatParameterDescription(x.Key, description, translateMetadata);
+                    var displayName = FormatParameterLabel(x.Key, x.Value, translateMetadata);
                     var units = ParameterMetaDataRepository.GetParameterMetaData(x.Key, ParameterMetaDataConstants.Units,
                         MainV2.comPort.MAV.cs.firmware.ToString());
 
@@ -507,7 +633,10 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                                 //  increment /= 100;
                             }
 
-                            var desc = FitDescriptionText(units, description, tableLayoutPanel1.Width);
+                            var measuredRangeDescription = string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN",
+                                StringComparison.OrdinalIgnoreCase);
+                            var desc = measuredRangeDescription ? string.Empty
+                                : FitDescriptionText(units, description, tableLayoutPanel1.Width);
 
                             var rangeControl = new RangeControl(x.Key, desc, displayName, increment, displayscale,
                                 lowerRange, upperRange, value);
@@ -517,6 +646,15 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                             //Console.WriteLine("{0} {1} {2} {3} {4}", x.Key, increment, lowerRange, upperRange, value);
 
                             ThemeManager.ApplyThemeTo(rangeControl);
+
+                            if (measuredRangeDescription)
+                            {
+                                var unitText = string.IsNullOrEmpty(units)
+                                    ? string.Empty : string.Format(Strings.Units, units, Environment.NewLine);
+                                var descriptionText = string.IsNullOrEmpty(description)
+                                    ? string.Empty : Strings.Desc + description;
+                                rangeControl.SetMeasuredDescription(unitText + descriptionText);
+                            }
 
                             if (intValue < lowerRange)
                                 rangeControl.NumericUpDownControl.BackColor = Color.Orange;
@@ -551,10 +689,21 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                             bitmask.setup(x.Key, MainV2.comPort.MAV.param);
 
                             bitmask.myLabel1.Text = displayName;
-                            bitmask.label1.Text = FitDescriptionText(units, description, tableLayoutPanel1.Width - 50);
+                            var measuredBitmaskDescription = string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN",
+                                StringComparison.OrdinalIgnoreCase);
+                            if (!measuredBitmaskDescription)
+                                bitmask.label1.Text = FitDescriptionText(units, description, tableLayoutPanel1.Width - 50);
                             bitmask.Width = tableLayoutPanel1.Width - 50;
 
                             ThemeManager.ApplyThemeTo(bitmask);
+                            if (measuredBitmaskDescription)
+                            {
+                                var unitText = string.IsNullOrEmpty(units)
+                                    ? string.Empty : string.Format(Strings.Units, units, Environment.NewLine);
+                                var descriptionText = string.IsNullOrEmpty(description)
+                                    ? string.Empty : Strings.Desc + description;
+                                bitmask.SetMeasuredDescription(unitText + descriptionText);
+                            }
 
                             // set pos
                             bitmask.Location = new Point(0, y);
@@ -574,6 +723,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         // If this is a subset of values
                         var availableValuesRaw = ParameterMetaDataRepository.GetParameterMetaData(x.Key,
                             ParameterMetaDataConstants.Values, MainV2.comPort.MAV.cs.firmware.ToString());
+                        if (translateMetadata && (x.Key == "ADSB_TYPE" || x.Key == "AVD_ENABLE"))
+                            availableValuesRaw = availableValuesRaw.TrimEnd(',');
+
                         if (!string.IsNullOrEmpty(availableValuesRaw))
                         {
                             var availableValues = availableValuesRaw.Split(',');
@@ -582,19 +734,38 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                                 var valueControl = new ValuesControl();
                                 valueControl.Width = tableLayoutPanel1.Width - 50;
                                 valueControl.Name = x.Key;
-                                valueControl.DescriptionText = FitDescriptionText(units, description,
-                                    tableLayoutPanel1.Width);
+                                var measuredDescription = string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN",
+                                    StringComparison.OrdinalIgnoreCase);
+                                if (!measuredDescription)
+                                    valueControl.DescriptionText = FitDescriptionText(units, description,
+                                        tableLayoutPanel1.Width);
                                 valueControl.LabelText = displayName;
 
                                 ThemeManager.ApplyThemeTo(valueControl);
+                                if (measuredDescription)
+                                {
+                                    var unitText = string.IsNullOrEmpty(units)
+                                        ? string.Empty : string.Format(Strings.Units, units, Environment.NewLine);
+                                    var descriptionText = string.IsNullOrEmpty(description)
+                                        ? string.Empty : Strings.Desc + description;
+                                    valueControl.SetMeasuredDescription(unitText + descriptionText);
+                                }
 
                                 var splitValues = new List<KeyValuePair<string, string>>();
+                                var annotateAvoidance = translateMetadata && x.Key == "AVD_ENABLE" &&
+                                    availableValuesRaw == "0:Disabled,1:Enabled";
                                 // Add the values to the ddl
                                 foreach (var val in availableValues)
                                 {
                                     var valParts = val.Split(':');
-                                    splitValues.Add(new KeyValuePair<string, string>(valParts[0].Trim(),
-                                        (valParts.Length > 1) ? valParts[1].Trim() : valParts[0].Trim()));
+                                    var optionKey = valParts[0].Trim();
+                                    var optionText = valParts.Length > 1 ? valParts[1].Trim() : optionKey;
+                                    if (annotateAvoidance)
+                                        optionText += optionKey == "0" ? " · 禁用" : " · 启用";
+                                    if (translateMetadata && x.Key == "ADSB_TYPE" && optionKey == "0" &&
+                                        optionText == "Disabled")
+                                        optionText += " · " + UiText.Translate("Disable");
+                                    splitValues.Add(new KeyValuePair<string, string>(optionKey, optionText));
                                 }
                                 ;
                                 valueControl.ComboBoxControl.DisplayMember = "Value";

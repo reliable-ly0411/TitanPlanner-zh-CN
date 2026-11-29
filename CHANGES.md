@@ -234,6 +234,7 @@ Arm/disarm indicator and a clickable GPS status popup with detailed real-time te
 
 # ADS-B
 
+- **Enhanced Simplified Chinese setup.** The ADS-B hardware type and avoidance rows show localized labels and descriptions for matching ArduCopter and ArduPlane metadata and wrap within the visible settings pane.
 - Built-in **ADS-B HTTP endpoint**
 - Aircraft type & category fetched from the API
 - Sprites updated to **tar1090** style
