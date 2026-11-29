@@ -1,0 +1,178 @@
+using System;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using MissionPlanner;
+using static MAVLink;
+
+namespace MissionPlannerTests.Utilities
+{
+    [TestClass]
+    public class Px4GnssMessageDisplayTests
+    {
+        private const string FusionStarted = "GNSS data fusion started\t";
+        private const string FusionStopped = "GNSS data fusion stopped\t";
+        private const string SignalSpoofed = "GNSS signal spoofed\t";
+        private static readonly byte[] Px4Hash = { 0, 0, 0, 0xc4, 0xd1, 0x2a, 0xf1, 0xd6 };
+
+        private sealed class Replay : IDisposable
+        {
+            private readonly MemoryStream log = new MemoryStream();
+            private readonly MavlinkParse codec = new MavlinkParse();
+            private readonly CultureInfo originalCulture = CultureInfo.CurrentUICulture;
+            internal readonly MAVLinkInterface Receiver;
+
+            internal Replay()
+            {
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+                Receiver = new MAVLinkInterface(log);
+            }
+
+            private void Send(MAVLINK_MSG_ID id, object payload, byte system = 1, byte component = 1)
+            {
+                var frame = codec.GenerateMAVLinkPacket20(id, payload, sysid: system, compid: component);
+                var timestamp = BitConverter.GetBytes((ulong)1789574400000000);
+                Array.Reverse(timestamp);
+                var start = log.Position;
+                log.Write(timestamp, 0, timestamp.Length);
+                log.Write(frame, 0, frame.Length);
+                var end = log.Position;
+                log.Position = start;
+
+                var received = Receiver.readPacket();
+                Assert.AreEqual((uint)id, received.msgid);
+                CollectionAssert.AreEqual(frame, received.buffer);
+                Assert.AreEqual(end, log.Position);
+            }
+
+            internal void Prove(MAV_AUTOPILOT autopilot = MAV_AUTOPILOT.PX4,
+                MAV_TYPE vehicle = MAV_TYPE.QUADROTOR, uint version = 0x011100ff,
+                byte[] hash = null, byte system = 1)
+            {
+                Send(MAVLINK_MSG_ID.HEARTBEAT, new mavlink_heartbeat_t
+                {
+                    autopilot = (byte)autopilot, type = (byte)vehicle, mavlink_version = 3,
+                }, system);
+                Send(MAVLINK_MSG_ID.AUTOPILOT_VERSION, new mavlink_autopilot_version_t
+                {
+                    flight_sw_version = version, flight_custom_version = hash ?? Px4Hash,
+                    middleware_custom_version = new byte[8], os_custom_version = new byte[8], uid2 = new byte[18],
+                }, system);
+            }
+
+            internal void Status(string raw, MAV_SEVERITY severity, ushort id, byte sequence = 0,
+                byte system = 1, byte component = 1)
+            {
+                var text = new byte[50];
+                Encoding.UTF8.GetBytes(raw).CopyTo(text, 0);
+                Send(MAVLINK_MSG_ID.STATUSTEXT, new mavlink_statustext_t
+                {
+                    severity = (byte)severity, text = text, id = id, chunk_seq = sequence,
+                }, system, component);
+            }
+
+            internal string Suffix(int index, byte system = 1, byte component = 1)
+            {
+                var rows = Receiver.MAVlist[system, component].cs.messages;
+                return Receiver.MessagesDisplaySuffix(rows, rows[index]);
+            }
+
+            public void Dispose()
+            {
+                try { Receiver.Dispose(); }
+                finally { CultureInfo.CurrentUICulture = originalCulture; }
+            }
+        }
+
+        [TestMethod]
+        public void Px4GnssReplayPreservesRawPacketsRowsAndSeverity()
+        {
+            using (var replay = new Replay())
+            {
+                replay.Prove();
+                replay.Status(FusionStarted, MAV_SEVERITY.INFO, 0);
+                replay.Status(SignalSpoofed, MAV_SEVERITY.CRITICAL, 1);
+                replay.Status(SignalSpoofed, MAV_SEVERITY.CRITICAL, 257);
+                replay.Status(FusionStopped, MAV_SEVERITY.WARNING, 258);
+                replay.Status("Uncatalogued\nmessage", MAV_SEVERITY.INFO, 259);
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                var snapshot = state.messages.ToArray();
+
+                CollectionAssert.AreEqual(
+                    new[] { FusionStarted, SignalSpoofed, SignalSpoofed, FusionStopped, "Uncatalogued\nmessage" },
+                    snapshot.Select(row => row.message).ToArray());
+                CollectionAssert.AreEqual(new byte[] { 6, 2, 2, 4, 6 }, snapshot.Select(row => row.severity).ToArray());
+                Assert.AreEqual("GNSS 数据融合已开始", replay.Suffix(0));
+                Assert.AreEqual("检测到 GNSS 信号欺骗", replay.Suffix(1));
+                Assert.AreEqual("检测到 GNSS 信号欺骗", replay.Suffix(2));
+                Assert.AreEqual("GNSS 数据融合已停止", replay.Suffix(3));
+                Assert.IsNull(replay.Suffix(4));
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+                CollectionAssert.AreEqual(snapshot, state.messages.ToArray());
+
+                foreach (var culture in new[] { "zh-Hans", "en-US" })
+                {
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+                    Assert.IsNull(replay.Suffix(0));
+                    Assert.IsNull(replay.Suffix(1));
+                }
+            }
+        }
+
+        [TestMethod]
+        public void Px4GnssReplayNeedsExactSourceAndCompleteText()
+        {
+            using (var replay = new Replay())
+            {
+                replay.Status(FusionStarted, MAV_SEVERITY.INFO, 1);
+                Assert.IsNull(replay.Suffix(0));
+                replay.Prove();
+                replay.Status(FusionStarted, MAV_SEVERITY.WARNING, 2);
+                replay.Status(FusionStarted.TrimEnd(), MAV_SEVERITY.INFO, 3);
+                replay.Status(FusionStarted + "\0extra", MAV_SEVERITY.INFO, 4);
+                replay.Status(new string('X', 50), MAV_SEVERITY.INFO, 5);
+                replay.Status(FusionStarted, MAV_SEVERITY.INFO, 5, sequence: 1);
+                replay.Status(FusionStarted, MAV_SEVERITY.INFO, 6, sequence: 1);
+                replay.Status(FusionStarted, MAV_SEVERITY.INFO, 7, component: 2);
+                replay.Status(FusionStarted, MAV_SEVERITY.INFO, 8, system: 2);
+                Assert.IsNull(replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+                Assert.IsNull(replay.Suffix(3));
+                Assert.IsNull(replay.Suffix(4));
+                Assert.IsNull(replay.Suffix(0, component: 2));
+                Assert.IsNull(replay.Suffix(0, system: 2));
+                Assert.AreEqual(6, replay.Receiver.MAVlist[1, 1].cs.messages.Count);
+
+                replay.Status(FusionStarted, MAV_SEVERITY.INFO, 9);
+                Assert.AreEqual("GNSS 数据融合已开始", replay.Suffix(6));
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING);
+                Assert.IsNull(replay.Suffix(6));
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(autopilot: MAV_AUTOPILOT.ARDUPILOTMEGA);
+                replay.Status(SignalSpoofed, MAV_SEVERITY.CRITICAL, 1);
+                Assert.IsNull(replay.Suffix(0));
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x011002ff);
+                replay.Status(SignalSpoofed, MAV_SEVERITY.CRITICAL, 1);
+                Assert.IsNull(replay.Suffix(0));
+            }
+
+            using (var replay = new Replay())
+            {
+                var vendor = (byte[])Px4Hash.Clone();
+                vendor[0] = 1;
+                replay.Prove(hash: vendor);
+                replay.Status(SignalSpoofed, MAV_SEVERITY.CRITICAL, 1);
+                Assert.IsNull(replay.Suffix(0));
+            }
+        }
+    }
+}
