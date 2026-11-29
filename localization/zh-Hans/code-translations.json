@@ -3321,5 +3321,18 @@
   "units changed from cm to m": "单位由 cm 改为 m",
   "units changed from cm/s to m/s": "单位由 cm/s 改为 m/s",
   "units changed from cm/s/s to m/s/s": "单位由 cm/s/s 改为 m/s/s",
-  "units changed from cm/s/s/s to m/s/s/s": "单位由 cm/s/s/s 改为 m/s/s/s"
+  "units changed from cm/s/s/s to m/s/s/s": "单位由 cm/s/s/s 改为 m/s/s/s",
+  "RangeFinder Enable": "启用测距仪",
+  "Fence Enable": "启用地理围栏",
+  "ADSB Avoidance Enable": "启用 ADS-B 避碰",
+  "PrecLoiter Enable": "启用精确悬停",
+  "Proximity Avoidance Enable": "启用近距避障",
+  "Retract Mount1": "收起 1 号云台",
+  "Retract Mount2": "收起 2 号云台",
+  "AUTO Mode": "自动模式",
+  "MANUAL Mode": "手动模式",
+  "GUIDED Mode": "引导模式",
+  "STABILIZE Mode": "自稳模式",
+  "POSHOLD Mode": "定点模式",
+  "ALTHOLD Mode": "定高模式"
 }

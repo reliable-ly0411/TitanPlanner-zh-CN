@@ -560,6 +560,10 @@
     <value>ADS-B 警报</value>
     <comment>"ADSB Alerts"</comment>
   </data>
+  <data name="f6bb6d162b296b8631cd3a768734221dedba8a28c3cf657c32007f18872b9ae0" xml:space="preserve">
+    <value>启用 ADS-B 避碰</value>
+    <comment>"ADSB Avoidance Enable"</comment>
+  </data>
   <data name="9ab04e3fbdc8157dbd99945e986ad8d4cb03d0a83555679719eb1fa6c674c7b3" xml:space="preserve">
     <value>ADS-B 服务器</value>
     <comment>"ADSB Server"</comment>
@@ -608,6 +612,10 @@
     <value>定高</value>
     <comment>"ALTHOLD"</comment>
   </data>
+  <data name="928ec3599e99ae5a7508931d165187f4d34af89656a63c94f8fee8c194401c53" xml:space="preserve">
+    <value>定高模式</value>
+    <comment>"ALTHOLD Mode"</comment>
+  </data>
   <data name="a85b974c83145dc1bf72ce2659563b3e812b0c6873362873e7cfa6a72b06d528" xml:space="preserve">
     <value>AM32 配置器</value>
     <comment>"AM32 Configurator"</comment>
@@ -627,6 +635,10 @@
   <data name="31d06f4528e60c19b72ead6784008d628cd1b01a37e35d0a9ebf74b2dce8206f" xml:space="preserve">
     <value>已解锁</value>
     <comment>"ARMED"</comment>
+  </data>
+  <data name="ff577e9040bbbdfcda0a4453a7e72fbf2b207924aee396d526cba900b8c09e56" xml:space="preserve">
+    <value>自动模式</value>
+    <comment>"AUTO Mode"</comment>
   </data>
   <data name="eb9ddb89f6ef2299f536e96b089d07be6d30e1869198138b99750ea3d45a8904" xml:space="preserve">
     <value>自动着陆</value>
@@ -4883,6 +4895,10 @@ Ctrl+O 从文件加载</value>
     <value>围栏</value>
     <comment>"Fence"</comment>
   </data>
+  <data name="253ce27391a04a96ebf732266125616639664a12fc6f96a8df91b00729e020f4" xml:space="preserve">
+    <value>启用地理围栏</value>
+    <comment>"Fence Enable"</comment>
+  </data>
   <data name="2b94783ad2eb6650571a5345023ef9926e4b9cec6abb51bc7d762ca543c7fed2" xml:space="preserve">
     <value>禁入围栏</value>
     <comment>"Fence Exclusion"</comment>
@@ -5535,6 +5551,10 @@ Ctrl+O 从文件加载</value>
   <data name="529d1d3e22092e5aa5acd8dec0e714d5518569441f6ea7c553dd025d0c8022f6" xml:space="preserve">
     <value>引导</value>
     <comment>"GUIDED"</comment>
+  </data>
+  <data name="8d3a7244ef45d902111746aa647308bf5ce0b63ecc078cc3581134c832ad1704" xml:space="preserve">
+    <value>引导模式</value>
+    <comment>"GUIDED Mode"</comment>
   </data>
   <data name="46fc73c9266ef2478757b23ced479126bab744b8bb06eca7c58aedeb2451ff71" xml:space="preserve">
     <value>伽利略</value>
@@ -8461,6 +8481,10 @@ Ctrl+O 从文件加载</value>
     <value>手动</value>
     <comment>"MANUAL"</comment>
   </data>
+  <data name="7dc76408486b49bb7b6af29a16fa00200f09cc5932409f924d95e9dd2604c537" xml:space="preserve">
+    <value>手动模式</value>
+    <comment>"MANUAL Mode"</comment>
+  </data>
   <data name="3fab3080ac8eeafb81bfb9eb26b9d5c1329692b8d331094c5be452d4e6bf63f8" xml:space="preserve">
     <value>飞行器颜色：</value>
     <comment>"MAV Color:"</comment>
@@ -10922,6 +10946,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
     <value>定点</value>
     <comment>"POSHOLD"</comment>
   </data>
+  <data name="cdbfb27f5b1bc164d3ce86e1f18c732494649c07e2e7015afe5db81689cb7774" xml:space="preserve">
+    <value>定点模式</value>
+    <comment>"POSHOLD Mode"</comment>
+  </data>
   <data name="c3b1dd323584b0ce0b70983e81ec0957ed646b162598f97d1366d43c34598aed" xml:space="preserve">
     <value>进度…20 / 20</value>
     <comment>"PROGRESS... 20 of 20"</comment>
@@ -11672,6 +11700,10 @@ VLAN 标记</value>
     <value>解锁前检查失败，请查看消息</value>
     <comment>"Prearm check failed - check messages"</comment>
   </data>
+  <data name="ef6020da83f07f956803504b299beec32c7bb188665b7c0e6411d31362080bd8" xml:space="preserve">
+    <value>启用精确悬停</value>
+    <comment>"PrecLoiter Enable"</comment>
+  </data>
   <data name="c76bca618f65ebf045725dd374be131034f843e72527929de9713f0acb05c7f0" xml:space="preserve">
     <value>精度：</value>
     <comment>"Precision:"</comment>
@@ -11763,6 +11795,10 @@ VLAN 标记</value>
   <data name="101194f3e33d01133851120bc7bab9967d2d8988266a7c07ae800f7127e7e3e2" xml:space="preserve">
     <value>接近传感器</value>
     <comment>"Proximity"</comment>
+  </data>
+  <data name="5039311d0ad6524ae8a4aacaa0e69cb40577d9bb2d630cfe228badb242754e1a" xml:space="preserve">
+    <value>启用近距避障</value>
+    <comment>"Proximity Avoidance Enable"</comment>
   </data>
   <data name="3de55cd89532cad2e73f6a8876907c3d7c5c0e8da954b016cd3ddfd83d6bee2e" xml:space="preserve">
     <value>PWM 值</value>
@@ -12129,6 +12165,10 @@ VLAN 标记</value>
   <data name="fd23616623042251bf5f67c46b9fbd97271c766ab830416efd4cda5009a6fb70" xml:space="preserve">
     <value>范围 [km]</value>
     <comment>"Range [Km]"</comment>
+  </data>
+  <data name="a19a2d273b9709b7a13d5f0bcca19ffc199f9001b84f30a27a4e4cb092dc00c4" xml:space="preserve">
+    <value>启用测距仪</value>
+    <comment>"RangeFinder Enable"</comment>
   </data>
   <data name="2c545baa52902268522a0706c7daca86dbabb29fcd5e5d128e19098150d13a03" xml:space="preserve">
     <value>测距仪1 (cm)</value>
@@ -12570,6 +12610,14 @@ VLAN 标记</value>
     <value>收起</value>
     <comment>"Retract"</comment>
   </data>
+  <data name="715d771c15425d2b50516ff9f252ac7c1e489e5ecae134153ae589f91914d49a" xml:space="preserve">
+    <value>收起 1 号云台</value>
+    <comment>"Retract Mount1"</comment>
+  </data>
+  <data name="169dc69b655d3490c057acc09de7c1953c7f1608afb03268564a527165e520d5" xml:space="preserve">
+    <value>收起 2 号云台</value>
+    <comment>"Retract Mount2"</comment>
+  </data>
   <data name="537cdbc2392ad50dff46ece06a81aaab1b8d71061479e539865175608b61b93e" xml:space="preserve">
     <value>Retract：收起云台到预设位置
 Neutral：载入默认位置，例如朝前
@@ -12721,6 +12769,10 @@ gps_point：跟踪单个地面点</value>
   <data name="486cfb608efcf80adad59d41e5e73c3f3dc9c42e9d0521135bb350865e0a7c19" xml:space="preserve">
     <value>自稳</value>
     <comment>"STABILIZE"</comment>
+  </data>
+  <data name="b5a32e003bed95e8763e008f99597bf4cbb83c8133184beca108fefc7cf80444" xml:space="preserve">
+    <value>自稳模式</value>
+    <comment>"STABILIZE Mode"</comment>
   </data>
   <data name="5dad3155bd964f69e72b36e3f6c5dfe55c8b1a8b73c060da70a4207cd16ea15b" xml:space="preserve">
     <value>待机</value>
