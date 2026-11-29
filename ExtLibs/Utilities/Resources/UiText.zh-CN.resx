@@ -632,6 +632,10 @@
     <value>已解锁</value>
     <comment>"ARMED"</comment>
   </data>
+  <data name="ff577e9040bbbdfcda0a4453a7e72fbf2b207924aee396d526cba900b8c09e56" xml:space="preserve">
+    <value>自动模式</value>
+    <comment>"AUTO Mode"</comment>
+  </data>
   <data name="eb9ddb89f6ef2299f536e96b089d07be6d30e1869198138b99750ea3d45a8904" xml:space="preserve">
     <value>自动着陆</value>
     <comment>"AUTOLAND"</comment>
@@ -5532,6 +5536,10 @@ Ctrl+O 从文件加载</value>
     <value>引导</value>
     <comment>"GUIDED"</comment>
   </data>
+  <data name="8d3a7244ef45d902111746aa647308bf5ce0b63ecc078cc3581134c832ad1704" xml:space="preserve">
+    <value>引导模式</value>
+    <comment>"GUIDED Mode"</comment>
+  </data>
   <data name="46fc73c9266ef2478757b23ced479126bab744b8bb06eca7c58aedeb2451ff71" xml:space="preserve">
     <value>伽利略</value>
     <comment>"Galileo"</comment>
@@ -8452,6 +8460,10 @@ Ctrl+O 从文件加载</value>
   <data name="7c8107bd5c185722e9bd48bc83c92683214422556edb9604fa01c3d52f54564c" xml:space="preserve">
     <value>手动</value>
     <comment>"MANUAL"</comment>
+  </data>
+  <data name="7dc76408486b49bb7b6af29a16fa00200f09cc5932409f924d95e9dd2604c537" xml:space="preserve">
+    <value>手动模式</value>
+    <comment>"MANUAL Mode"</comment>
   </data>
   <data name="3fab3080ac8eeafb81bfb9eb26b9d5c1329692b8d331094c5be452d4e6bf63f8" xml:space="preserve">
     <value>飞行器颜色：</value>

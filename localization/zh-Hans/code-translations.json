@@ -3324,5 +3324,8 @@
   "PrecLoiter Enable": "启用精确悬停",
   "Proximity Avoidance Enable": "启用近距避障",
   "Retract Mount1": "收起 1 号云台",
-  "Retract Mount2": "收起 2 号云台"
+  "Retract Mount2": "收起 2 号云台",
+  "AUTO Mode": "自动模式",
+  "MANUAL Mode": "手动模式",
+  "GUIDED Mode": "引导模式"
 }
