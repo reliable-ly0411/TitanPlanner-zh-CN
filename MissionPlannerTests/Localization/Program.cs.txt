@@ -47,6 +47,9 @@ internal static class Program
             Equal("单位与测量", UiText.Translate("Units & Measurement"));
             Equal("地图与显示", UiText.Translate("Map & Display"));
             Equal("更新", UiText.Translate("Updates"));
+            Equal("X", UiText.Translate("X"));
+            Equal("Y", UiText.Translate("Y"));
+            Equal("Z", UiText.Translate("Z"));
             Equal("紧急", UiText.Translate("Emergency"));
             Equal("基础", UiText.Translate("Basic"));
             Equal("[untranslated]", UiText.Translate("[untranslated]"));

@@ -33,6 +33,8 @@ Windows ground station settings offer installed Microsoft Chinese voices, automa
 
 ## Enhanced Chinese display
 
+Spectrogram panels are labeled X, Y and Z in enhanced Simplified Chinese.
+
 The RTK saved positions use Chinese action buttons, and the two battery monitor groups show Chinese titles with their channel numbers.
 
 On Windows, the Copter fence type selector shows the cached integer when it has no matching option. The readback below distinguishes missing options from unmatched values and explains source-matched bits on hover.
