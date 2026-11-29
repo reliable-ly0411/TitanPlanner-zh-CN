@@ -35,7 +35,7 @@ namespace MissionPlanner.Controls.PreFlight
                 { "Veryify GPS", "检查 GPS" },
                 { "Gps Sat Count", "GPS 卫星数量" },
                 { "Telemetry Signal", "遥测信号" },
-                { "Battery Level", "电池电量" },
+                { "Battery Level", "电池电压" },
                 { "Mode", "飞行模式" },
                 { "Check Altitude", "检查高度" },
                 { "Tail and wings secured?", "机尾和机翼是否固定？" },

@@ -54,7 +54,7 @@ Enhanced Chinese annotates the EKF3 IMU1 origin notice on the matching ArduPlane
 
 Ground Station Settings shows bilingual OSD color names in enhanced Simplified Chinese. Narrow selection fields show the Chinese name, and the list shows both names.
 
-The enhanced Simplified Chinese preflight checklist editor uses the shared telemetry descriptions and bilingual color names. The saved fields, comparison codes and color values retain their original names. Narrow editor windows provide short color headings with full hover text.
+The enhanced Simplified Chinese preflight checklist editor uses shared telemetry descriptions, including time, mode, status, location and firmware fields, and bilingual color names. The saved fields, comparison codes and color values retain their original names. Narrow editor windows provide short color headings with full hover text.
 
 ## Parameter and planning tables
 
