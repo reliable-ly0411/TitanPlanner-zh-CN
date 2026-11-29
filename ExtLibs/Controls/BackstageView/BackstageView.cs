@@ -516,38 +516,18 @@ namespace MissionPlanner.Controls.BackstageView
 
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
-            bool activate = keyData == Keys.Enter || keyData == Keys.Space;
-            bool next = keyData == Keys.Tab;
-            bool previous = keyData == (Keys.Shift | Keys.Tab);
-            if (!activate && !next && !previous)
-                return base.ProcessCmdKey(ref msg, keyData);
-
-            var buttons = pnlMenu.Controls.OfType<BackstageViewButton>().ToArray();
-            int index = Array.FindIndex(buttons, button => button.Focused);
-            if (index < 0)
-                return base.ProcessCmdKey(ref msg, keyData);
-
-            var focused = buttons[index];
-            if (activate && focused.FitToViewport)
+            if ((keyData == Keys.Enter || keyData == Keys.Space) && pnlMenu.ContainsFocus)
             {
-                var page = focused.Tag;
-                ButtonClick(focused, EventArgs.Empty);
-                // Opening a page can rebuild the menu, replacing the focused control.
-                pnlMenu.Controls.OfType<BackstageViewButton>()
-                    .FirstOrDefault(button => button.Tag == page)?.Focus();
-                return true;
-            }
-
-            if (!activate)
-            {
-                int destination = next ? index + 1 : index - 1;
-                if (destination >= 0 && destination < buttons.Length &&
-                    (focused.FitToViewport || buttons[destination].FitToViewport))
+                var focused = pnlMenu.Controls.OfType<BackstageViewButton>()
+                    .FirstOrDefault(button => button.FitToViewport && button.Focused);
+                if (focused != null)
                 {
-                    var button = buttons[destination];
-                    pnlMenu.ScrollControlIntoView(button);
-                    if (button.Focus())
-                        return true;
+                    var page = focused.Tag;
+                    ButtonClick(focused, EventArgs.Empty);
+                    // Opening a page can rebuild the menu, replacing the focused control.
+                    pnlMenu.Controls.OfType<BackstageViewButton>()
+                        .FirstOrDefault(button => button.Tag == page)?.Focus();
+                    return true;
                 }
             }
 
