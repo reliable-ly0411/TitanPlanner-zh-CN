@@ -13,6 +13,8 @@ namespace MissionPlannerTests.Controls
     {
         public sealed class SensorSample
         {
+            public float ch1percent { get; set; } = 12.25f;
+            public int boardvoltage { get; set; } = 5100;
             public float rpm1 { get; set; } = 1240.5f;
             public float rpm2 { get; set; } = 800.25f;
             public uint vibeclip0 { get; set; } = 2;
@@ -56,6 +58,16 @@ namespace MissionPlannerTests.Controls
             });
         }
 
+        [TestMethod]
+        public void ChecklistReusesQuickViewDescriptionsForAdditionalTelemetryFields()
+        {
+            CheckFields(new[]
+            {
+                Tuple.Create("ch1percent", "舵机 1 输出（%）", 12.25d),
+                Tuple.Create("boardvoltage", "飞控供电电压（mV）", 5100d),
+            });
+        }
+
         private static void CheckFields(Tuple<string, string, double>[] samples)
         {
             Exception failure = null;
@@ -95,6 +107,7 @@ namespace MissionPlannerTests.Controls
                                 combo.DroppedDown = false;
                             }
                             Assert.AreEqual("FutureField", combo.GetItemText("FutureField"));
+                            Assert.AreEqual("PARAM", combo.GetItemText("PARAM"));
                         }
                     }
                 }

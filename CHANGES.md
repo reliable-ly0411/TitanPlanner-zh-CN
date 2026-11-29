@@ -36,6 +36,8 @@ Enhanced Chinese adds a Messages-only annotation for the EKF3 IMU1 origin notice
 
 Ground Station Settings shows bilingual OSD color names in enhanced Simplified Chinese. Narrow selection fields show the Chinese name, and the list shows both names.
 
+The enhanced Simplified Chinese preflight checklist editor uses the shared telemetry descriptions and bilingual color names. The saved fields, comparison codes and color values retain their original names.
+
 ## Parameter and planning tables
 
 The full parameter list sizes visible rows to fit wrapped descriptions and options. Waypoint table headers fit wrapped labels at the current display scale.
