@@ -12040,9 +12040,33 @@ VLAN 标记</value>
     <value>精度：</value>
     <comment>"Precision:"</comment>
   </data>
+  <data name="ca4da680f0c14305a81259bf4510f9dc30e4a6a6f6b51a83d09f45067bcd8dd1" xml:space="preserve">
+    <value>飞行前检查失败：强磁干扰</value>
+    <comment>"Preflight Fail: Strong magnetic interference"</comment>
+  </data>
   <data name="1404b7bf478c573d1f6e518f70d5fc590d1f7a8a55e6199a3a90089036719a31" xml:space="preserve">
     <value>飞行前检查失败：EKF2 缺少数据</value>
     <comment>"Preflight Fail: ekf2 missing data"</comment>
+  </data>
+  <data name="6a272e8d2b6c240f3c4bfcf57de9357328379df9c65e8c123b9b611d09fd93b3" xml:space="preserve">
+    <value>飞行前检查失败：航向估计不稳定</value>
+    <comment>"Preflight Fail: heading estimate not stable"</comment>
+  </data>
+  <data name="9e7bdb742c1cc2d86382952643c17d7781467b98bf588847119c1bd335f3f749" xml:space="preserve">
+    <value>飞行前检查失败：高度估计不稳定</value>
+    <comment>"Preflight Fail: height estimate not stable"</comment>
+  </data>
+  <data name="ff1255c85508e1f59d1afa5ba0eeeceed048c9d3bda5dd8784c037ab9e69828f" xml:space="preserve">
+    <value>飞行前检查失败：水平位置不稳定</value>
+    <comment>"Preflight Fail: horizontal position unstable"</comment>
+  </data>
+  <data name="ee2905844974ee47d060452acaaeb8f96345374723515123ec23ace53d3725f4" xml:space="preserve">
+    <value>飞行前检查失败：水平速度不稳定</value>
+    <comment>"Preflight Fail: horizontal velocity unstable"</comment>
+  </data>
+  <data name="321d6f4fb00bdf147797da371f49b4917d2dcf7d0c905b33e9a4925bfd67cbca" xml:space="preserve">
+    <value>飞行前检查失败：垂直速度不稳定</value>
+    <comment>"Preflight Fail: vertical velocity unstable"</comment>
   </data>
   <data name="79b7472219fb4cb304a3102883847023ab1cf7b0728de62578a90bca68145fd0" xml:space="preserve">
     <value>飞行前校准</value>

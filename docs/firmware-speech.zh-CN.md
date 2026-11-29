@@ -19,10 +19,10 @@
 | ArduPilot 4.x Copter / Heli / Plane / QuadPlane / Rover / Boat | 经对应正式构建源码确认的导航、传感器、失联保护、调参、任务和解锁检查消息 | 固定与动态模板、原始门槛和模式回退 |
 | ArduPilot 4.x Sub / AntennaTracker | 深度、渗漏、推进器和测距，跟踪器位置及目标角度 | 有符号数、定点小数、长消息分片 |
 | Blimp 4.8.0 开发构建 | 官方 SITL 发布标识 6034266b 的失联保护、EKF、机架布局与共用消息 | 独立机型、DEV 标志和哈希 |
-| PX4 1.15.4、1.16.2、1.17.0、1.18.0 | 匹配正式构建的电池 STATUSTEXT。1.17.0 四旋翼另有 EKF2 磁力计参数、GNSS 融合启停、信号欺骗和 EKF2 缺少预检数据消息 | 报文来源证明、严重度门槛与播报去重回放 |
+| PX4 1.15.4、1.16.2、1.17.0、1.18.0 | 匹配正式构建的电池 STATUSTEXT。1.17.0 四旋翼另有 EKF2 磁力计参数、GNSS 融合启停、信号欺骗及 EKF2 数据缺失和估计器状态预检消息 | 报文来源证明、严重度门槛与播报去重回放 |
 | PX4 Events | 待接入事件元数据与译文。已有 STATUSTEXT 播报继续可用 | 传统消息回放 |
 
-PX4 1.17.0 四旋翼复用[已核对的 GNSS 正文、严重度和构建证明](firmware-message-display.zh-CN.md#px4-1170-四旋翼-gnss-消息)。融合停止（WARNING）、信号欺骗（CRITICAL）和[预检时 EKF2 缺少数据](firmware-message-display.zh-CN.md#px4-1170-四旋翼-ekf2-预检消息)（CRITICAL）符合默认的播报门槛。融合开始（INFO）在既有门槛允许 INFO 时播报。实时接收和高优先级消息回读共用一次成功入队，来源、等级或正文不符时沿用原文。
+PX4 1.17.0 四旋翼复用[已核对的 GNSS 正文、严重度和构建证明](firmware-message-display.zh-CN.md#px4-1170-四旋翼-gnss-消息)。融合停止（WARNING）、信号欺骗（CRITICAL）和[预检时 EKF2 缺少数据](firmware-message-display.zh-CN.md#px4-1170-四旋翼-ekf2-预检消息)（CRITICAL）符合默认的播报门槛。[估计器状态预检的六条 CRITICAL](firmware-message-display.zh-CN.md#px4-1170-四旋翼估计器状态预检)沿用同样的来源和入队条件。融合开始（INFO）在既有门槛允许 INFO 时播报。实时接收和高优先级消息回读共用一次成功入队，来源、等级或正文不符时沿用原文。
 
 ArduPilot 脚本规则固定到 4.7.3 的八字节构建标识，并核对同一链路中的主飞控心跳、版本、机型、原始严重度和完整文本。飞控上的 Lua 文件可独立替换，译文以与官方源码匹配的正文为依据。Lua 的 “Tuning: RLL_D done” 与原生的 “Quicktune: Roll D done” 各用对应规则。重组按 MAVLink 上游语义处理，完整消息进入原来的 HUD 和播报门槛，日志保留原始报文。默认告警门槛为 WARNING。INFO／NOTICE 继续遵从门槛和上游的 Tuning、PreArm、Arm 前缀规则。缺片超时、无法证明来源的通用或自由文本、未列入规则的版本按原文处理。
 

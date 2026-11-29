@@ -270,6 +270,55 @@ namespace MissionPlannerTests.Utilities
             }
         }
 
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void Px4EstimatorPreflightReusesDisplayAndSpeechTranslation()
+        {
+            var notices = new[]
+            {
+                (Wire: "Preflight Fail: heading estimate not stable", Translation: "飞行前检查失败：航向估计不稳定"),
+                (Wire: "Preflight Fail: horizontal velocity unstable", Translation: "飞行前检查失败：水平速度不稳定"),
+                (Wire: "Preflight Fail: vertical velocity unstable", Translation: "飞行前检查失败：垂直速度不稳定"),
+                (Wire: "Preflight Fail: horizontal position unstable", Translation: "飞行前检查失败：水平位置不稳定"),
+                (Wire: "Preflight Fail: height estimate not stable", Translation: "飞行前检查失败：高度估计不稳定"),
+                (Wire: "Preflight Fail: Strong magnetic interference", Translation: "飞行前检查失败：强磁干扰"),
+            };
+            var speaker = new SpeechQueue();
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var previousSettings = Settings.config;
+            try
+            {
+                MAVLinkInterface.Speech = speaker;
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                Settings.Instance["speechenable"] = "True";
+                Settings.Instance["severity"] = "4";
+                using (var replay = new Replay())
+                {
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove();
+
+                    for (int index = 0; index < notices.Length; index++)
+                    {
+                        var notice = notices[index];
+                        replay.Status(notice.Wire, MAV_SEVERITY.CRITICAL, (ushort)(index + 257));
+                        Assert.AreEqual(notice.Translation, replay.Suffix(index), notice.Wire);
+                    }
+
+                    CollectionAssert.AreEqual(notices.Select(notice => notice.Translation).ToArray(), speaker.Accepted);
+                    replay.Status(notices[0].Wire, MAV_SEVERITY.INFO, 290);
+                    Assert.IsNull(replay.Suffix(notices.Length));
+                    Assert.AreEqual(notices.Length, speaker.Accepted.Count);
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                Settings.config = previousSettings;
+            }
+        }
+
         [TestMethod]
         public void Px4GnssReplayNeedsExactSourceAndCompleteText()
         {
