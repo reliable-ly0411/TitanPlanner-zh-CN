@@ -627,10 +627,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         continue;
 
                     var row = new DataGridViewRow() { Height = 36 };
-#if !LIB
-                    if (!UseEnhancedParameterDescriptions)
-                        row.MinimumHeight = row.Height;
-#endif
                     row.CreateCells(Params);
                     row.Cells[Command.Index].Value = value;
                     row.Cells[Value.Index].Value = MainV2.comPort.MAV.param[value].ToString();
@@ -860,9 +856,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     {
                         if (IsDisposed || Params.IsDisposed || !IsCurrentDescriptionSession(session)) return;
                         foreach (var u in updates) u();
-#if !LIB
-                        Params.AutoResizeRows(DataGridViewAutoSizeRowsMode.DisplayedCellsExceptHeaders);
-#endif
                     }));
                 }
             }

@@ -58,7 +58,7 @@ The enhanced Simplified Chinese preflight checklist editor uses shared telemetry
 
 ## Parameter and planning tables
 
-The full parameter list sizes visible rows to fit wrapped descriptions and options. Waypoint table headers fit wrapped labels at the current display scale.
+Waypoint table headers fit wrapped labels at the current display scale.
 
 ## Desktop appearance preferences
 
