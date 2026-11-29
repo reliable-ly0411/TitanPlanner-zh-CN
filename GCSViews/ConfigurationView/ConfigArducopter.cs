@@ -82,6 +82,17 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 int itemHeight = combo.ItemHeight;
                 int rows = Math.Max(1, Math.Min(combo.Items.Count, (availableHeight - border) / itemHeight));
                 combo.DropDownHeight = rows * itemHeight + border;
+#if !LIB
+                if (Environment.OSVersion.Platform == PlatformID.Win32NT)
+                {
+                    // The native list chooses its position after DropDown returns.
+                    combo.BeginInvoke((Action)(() =>
+                    {
+                        if (!combo.IsDisposed && combo.DroppedDown)
+                            ComboBoxPopup.FitInWorkingArea(combo, preferAbove: true);
+                    }));
+                }
+#endif
             };
         }
 
