@@ -19,6 +19,11 @@ A safely owned interaction consumes its full pointer sequence, but unrelated
 messages pass through normally. No global touch registration or Windows-only
 hook is made on Mono/Linux.
 
+The Preflight checklist uses the same touch handler on its own content panel
+and the blank backgrounds of its generated checklist cards. Its Edit button,
+card labels and checkboxes retain their normal input paths. Card replacement
+disposes the old controls and releases their native hooks.
+
 ## Targeted checks
 
 ```sh
@@ -46,8 +51,10 @@ and Record regions in hit-test checks without invoking their actions. When
 content fits the viewport, verify a background swipe does not scroll. Log
 Windows touch injection and physical touchscreen results separately.
 
-This pilot does not add hooks to Quick, Actions, Messages, Params, Tuning,
-Inspector, Preflight, the tab strip, map or HUD. The first groups have
+Actions shares the handler with an explicit list of its scroll panel, flow
+layout and group backgrounds. Commands, settings and the tab strip continue
+to receive their own input. Quick, Messages, Params, Tuning, Inspector, map
+and HUD have their own interaction paths. The first groups have
 different child/viewports (quick table, Actions panel, MessagesList, raw
 parameter grid, three tuning controls and inspector); each needs its own
 overflow/hit-target review instead of forwarding a gesture over the whole
