@@ -111058,6 +111058,32 @@
       "recordSha256": "6601a0913bc404334dfb98f61f3e268cddb089e88f99c96ec464dcc8077385f7",
       "english": "The PWM level on channel 3 below which throttle sailsafe triggers",
       "chinese": "当第 3 通道的 PWM 低于此阈值时触发油门失效保护。"
+    },
+    {
+      "family": "Copter",
+      "parameter": "LOG_BACKEND_TYPE",
+      "field": "Bitmask",
+      "code": "0",
+      "versions": [
+        "4.7.3"
+      ],
+      "englishSha256": "50009ce1da4d15e1c4a04024df691eed5f0d598e2c4c67092f205366d0adf99e",
+      "recordSha256": "5c7b458c3f172dfdf78ecc1e0613001c1c7d62bc5fb96a58b5487a111bf20e11",
+      "english": "File",
+      "chinese": "文件"
+    },
+    {
+      "family": "Copter",
+      "parameter": "LOG_BACKEND_TYPE",
+      "field": "Bitmask",
+      "code": "2",
+      "versions": [
+        "4.7.3"
+      ],
+      "englishSha256": "211d0bb8cf4f5b5202c2a9b7996e483898644aa24714b1e10edd80a54ba4b560",
+      "recordSha256": "5c7b458c3f172dfdf78ecc1e0613001c1c7d62bc5fb96a58b5487a111bf20e11",
+      "english": "Block",
+      "chinese": "块存储"
     }
   ],
   "descriptionReuse": [

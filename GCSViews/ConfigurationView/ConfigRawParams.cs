@@ -1340,7 +1340,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                     list.Add(new MAVLink.MAVLinkParam(param_name, double.Parse(Params[Value.Index, e.RowIndex].Value.ToString(), CultureInfo.InvariantCulture),
                         type));
-                    mcb.setup(param_name, list);
+                    mcb.setup(param_name, list, ParameterBitmaskLabel(param_name));
                     mcb.ValueChanged += (o, x, value) =>
                     {
                         Params.CurrentRow.Cells[Value.Index].Value = value;

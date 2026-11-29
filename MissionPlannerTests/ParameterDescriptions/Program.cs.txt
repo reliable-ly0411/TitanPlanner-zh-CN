@@ -30,6 +30,28 @@ internal static class Program
         var text = (family == "Copter" ? "ArduCopter" : family == "Tracker" ? "AntennaTracker" : Firmware(family)) + " V" + version + (sha == null ? "" : " (" + sha.Substring(0, 8) + ")");
         return ParameterDescriptionContext.TryCreate(Firmware(family), text, new Version(version + ".255"));
     }
+    private static void CheckCopterLoggerBits(ParameterDescriptionStore store, ParameterDescriptionCatalog catalog)
+    {
+        const string key = "LOG_BACKEND_TYPE";
+        var context = Context("Copter", "4.7.3", "d9c5097c");
+        var snapshot = store.Bundled(context);
+        var record = snapshot.Find(key);
+        Check(snapshot.HasReleaseProvenance && snapshot.MatchesReportedBuild && !record.Ambiguous,
+            "Copter 4.7.3 resolves the official logger definition");
+        Check(record.Bits.Select(bit => bit.Code + ":" + bit.English).SequenceEqual(new[] { "0:File", "1:MAVLink", "2:Block" }),
+            "logger bit numbers, order and English");
+        Check(catalog.Present(snapshot, key, true).Options == "bit 0: File / 文件\nbit 1: MAVLink\nbit 2: Block / 块存储",
+            "only the two audited labels are translated");
+        Check(catalog.Present(snapshot, key, false).Options == "bit 0: File\nbit 1: MAVLink\nbit 2: Block",
+            "raw logger labels remain available");
+        Check(catalog.Chinese(context, key, "Bitmask", "0", "File", out _, "changed") == null
+            && catalog.Chinese(context, key, "Bitmask", "0", "New label", out _, record.Fingerprint) == null,
+            "logger translation requires the exact English and record fingerprint");
+        Check(catalog.Chinese(Context("Copter", "4.7.2"), key, "Bitmask", "0", "File", out _, record.Fingerprint) == null
+            && catalog.Chinese(Context("Plane", "4.7.3"), key, "Bitmask", "0", "File", out _, record.Fingerprint) == null,
+            "logger translation is limited to Copter 4.7.3");
+    }
+
     private static void CheckOsdTimeTemperature(XElement[] releases, ParameterDescriptionStore store, ParameterDescriptionCatalog catalog)
     {
         const string heading = "\n\n中文说明：\n";
@@ -581,6 +603,7 @@ internal static class Program
         Check(bundled.Bundled(Context("Rover", "4.6.2")) == null && bundled.Bundled(Context("Rover", "4.7.1")) == null, "Rover translations do not cross versions");
         Check(ParameterDescriptionContext.TryCreate("ArduRover", "Rover V4.6.3-rc1", null) == null, "Rover pre-release stays untranslated");
         Check(catalog.Present(bundled.Bundled(Context("Rover", "4.6.3", "deadbeef12345678")), "WP_RADIUS", true) == null, "Rover custom build remains untranslated");
+        CheckCopterLoggerBits(bundled, catalog);
         var expectedCounts = new Dictionary<string, int>
         {
             ["Copter-4.5.7"] = 1498,
@@ -681,7 +704,16 @@ internal static class Program
                         Check(text.Options.Split('\n').Contains(prefix), "untranslated enum preserves exact code/English: " + name);
                 }
                 foreach (var bit in p.Elements("bitmask").Elements("bit"))
-                    Check(text.Options.Split('\n').Contains("bit " + (string)bit.Attribute("code") + ": " + bit.Value), "untranslated bit label/code preserved: " + name);
+                {
+                    var code = (string)bit.Attribute("code");
+                    var expected = "bit " + code + ": " + bit.Value;
+                    if (family == "Copter" && version == "4.7.3" && name == "LOG_BACKEND_TYPE")
+                    {
+                        if (code == "0") expected += " / 文件";
+                        if (code == "2") expected += " / 块存储";
+                    }
+                    Check(text.Options.Split('\n').Contains(expected), "bit number and original label preserved: " + name);
+                }
                 bool recordPending;
                 Check(catalog.Chinese(context, name, "Description", null, record.English + " changed", out recordPending, record.Fingerprint) == null && recordPending,
                     "every record rejects changed English: " + name);
