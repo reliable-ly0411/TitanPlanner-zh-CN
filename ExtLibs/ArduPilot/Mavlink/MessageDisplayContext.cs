@@ -227,21 +227,22 @@ namespace MissionPlanner
                 if (!states.TryGetValue(list, out var state)) return null;
                 bool battery = IsPx4(state.Version) && !state.UnconfirmedVoiceVendor &&
                                row.message == Px4BatteryText(state.Version);
-                if (!battery && !IsPinnedDiagnostic(state, row.message, row.severity)) return null;
-                return Suffix(list, row);
+                if (!battery && !IsPinnedDiagnostic(state, row.message, row.severity) &&
+                    !IsPx4GnssNotice(state, row.message, row.severity)) return null;
+                return GetSuffix(list, row, includePx4Gnss: true);
             }
         }
 
         internal string Suffix(List<(DateTime time, string message, byte severity)> list,
             (DateTime time, string message, byte severity) row)
-            => GetSuffix(list, row, includeListOnly: false);
+            => GetSuffix(list, row, includePx4Gnss: false);
 
         internal string ListSuffix(List<(DateTime time, string message, byte severity)> list,
             (DateTime time, string message, byte severity) row)
-            => GetSuffix(list, row, includeListOnly: true);
+            => GetSuffix(list, row, includePx4Gnss: true);
 
         private string GetSuffix(List<(DateTime time, string message, byte severity)> list,
-            (DateTime time, string message, byte severity) row, bool includeListOnly)
+            (DateTime time, string message, byte severity) row, bool includePx4Gnss)
         {
             lock (list)
             {
@@ -252,7 +253,7 @@ namespace MissionPlanner
                     proof.Severity != row.severity) return null;
 
                 if (IsPinnedDiagnostic(s, row.message, row.severity) ||
-                    (includeListOnly && IsPx4GnssNotice(s, row.message, row.severity)))
+                    (includePx4Gnss && IsPx4GnssNotice(s, row.message, row.severity)))
                 {
                     var translated = UiText.Translate(row.message);
                     return translated == row.message ? null : translated;

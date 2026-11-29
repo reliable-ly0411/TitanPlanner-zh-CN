@@ -25,7 +25,7 @@ Formatting the flight controller SD card requires explicit confirmation, with Ca
 
 ## Enhanced Chinese speech
 
-Windows ground station settings offer installed Microsoft Chinese voices, automatic fallback, and a preview that yields to alerts. Enhanced Chinese speech uses localized mode vocabulary and telemetry templates, with source-matched firmware announcements and the original MAVLink message retained in the log.
+Windows ground station settings offer installed Microsoft Chinese voices, automatic fallback, and a preview that yields to alerts. Enhanced Chinese speech uses localized mode vocabulary and telemetry templates, with source-matched firmware announcements, including PX4 1.17.0 quadrotor GNSS alerts, and the original MAVLink message retained in the log.
 
 ## Enhanced Chinese display
 

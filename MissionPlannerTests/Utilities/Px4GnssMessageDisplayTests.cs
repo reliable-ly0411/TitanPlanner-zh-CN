@@ -1,10 +1,13 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MissionPlanner;
+using MissionPlanner.Utilities;
 using static MAVLink;
 
 namespace MissionPlannerTests.Utilities
@@ -16,6 +19,20 @@ namespace MissionPlannerTests.Utilities
         private const string FusionStopped = "GNSS data fusion stopped\t";
         private const string SignalSpoofed = "GNSS signal spoofed\t";
         private static readonly byte[] Px4Hash = { 0, 0, 0, 0xc4, 0xd1, 0x2a, 0xf1, 0xd6 };
+
+        private sealed class SpeechQueue : ISpeech, ISpeechSubmission
+        {
+            internal readonly List<string> Accepted = new List<string>();
+            public bool speechEnable { get; set; } = true;
+            public bool IsReady => true;
+            public void SpeakAsync(string text) => TrySpeakAsync(text);
+            public void SpeakAsyncCancelAll() { }
+            public bool TrySpeakAsync(string text)
+            {
+                Accepted.Add(text);
+                return true;
+            }
+        }
 
         private sealed class Replay : IDisposable
         {
@@ -118,6 +135,70 @@ namespace MissionPlannerTests.Utilities
                     Assert.IsNull(replay.Suffix(0));
                     Assert.IsNull(replay.Suffix(1));
                 }
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void Px4GnssSpeechReplayHonorsSeverityAndSharesTheHudAlert()
+        {
+            var speaker = new SpeechQueue();
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var settings = Settings.Instance;
+            var previousSettings = Settings.config;
+            var speakHighMessage = typeof(CurrentState).GetMethod("SpeakHighMessageIfChanged",
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            try
+            {
+                MAVLinkInterface.Speech = speaker;
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                settings["speechenable"] = "True";
+                settings["severity"] = "4";
+                using (var replay = new Replay())
+                {
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove();
+
+                    replay.Status(FusionStarted, MAV_SEVERITY.INFO, 1);
+                    Assert.AreEqual(0, speaker.Accepted.Count);
+                    replay.Status(FusionStopped, MAV_SEVERITY.WARNING, 2);
+                    Assert.AreEqual("GNSS 数据融合已停止", speaker.Accepted.Single());
+                    var state = replay.Receiver.MAV.cs;
+                    Assert.AreEqual(MAV_SEVERITY.WARNING, state.messageHighSeverity);
+                    Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+                    Assert.AreEqual(state.messageHigh,
+                        speakHighMessage.Invoke(state, new object[] { speaker, "" }));
+                    Assert.AreEqual(1, speaker.Accepted.Count);
+
+                    replay.Status(SignalSpoofed, MAV_SEVERITY.CRITICAL, 3);
+                    Assert.AreEqual(MAV_SEVERITY.CRITICAL, state.messageHighSeverity);
+                    settings["severity"] = "6";
+                    replay.Status(FusionStarted, MAV_SEVERITY.INFO, 4);
+                    replay.Status(FusionStopped.TrimEnd(), MAV_SEVERITY.WARNING, 5);
+                    replay.Status(SignalSpoofed, MAV_SEVERITY.WARNING, 6);
+                    replay.Status(SignalSpoofed, MAV_SEVERITY.CRITICAL, 7, system: 2);
+
+                    settings["speechenable"] = "False";
+                    replay.Status(SignalSpoofed, MAV_SEVERITY.CRITICAL, 8);
+                    Assert.AreEqual(6, speaker.Accepted.Count);
+                    settings["speechenable"] = "True";
+                    foreach (var culture in new[] { "zh-Hans", "en-US" })
+                    {
+                        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+                        replay.Status(SignalSpoofed, MAV_SEVERITY.CRITICAL, 9);
+                    }
+                    CollectionAssert.AreEqual(new[]
+                    {
+                        "GNSS 数据融合已停止", "检测到 GNSS 信号欺骗", "GNSS 数据融合已开始",
+                        FusionStopped.TrimEnd(), SignalSpoofed, SignalSpoofed, SignalSpoofed, SignalSpoofed
+                    }, speaker.Accepted);
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                Settings.config = previousSettings;
             }
         }
 
