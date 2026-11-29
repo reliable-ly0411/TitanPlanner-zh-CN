@@ -2820,6 +2820,174 @@
     <value>罗盘需要校准，请立即降落</value>
     <comment>"Compass needs calibration - Land now!\t"</comment>
   </data>
+  <data name="02b6daed7cbee8d7d47999ebcae25179e5ee7e997f15b541e35d5930c0eda589" xml:space="preserve">
+    <value>无旋转</value>
+    <comment>"Compass orientation 0: None"</comment>
+  </data>
+  <data name="0704cb3c68d66526d45bc5c32c78a5548cdecfc84bdd1a78c734a4c0feee3bb7" xml:space="preserve">
+    <value>Z 轴偏航 90°、X 轴横滚 180°</value>
+    <comment>"Compass orientation 10: Yaw90Roll180"</comment>
+  </data>
+  <data name="c775dafd48b4f299bdb9cfaf86067697b57455afdbf7e3dad016dc090b47227d" xml:space="preserve">
+    <value>Z 轴偏航 135°、X 轴横滚 180°</value>
+    <comment>"Compass orientation 11: Yaw135Roll180"</comment>
+  </data>
+  <data name="cbb25ecd9274b8acc08a3ccf9b8275c0c252f3b77ae77eaf0185277c70215600" xml:space="preserve">
+    <value>Y 轴俯仰 180°</value>
+    <comment>"Compass orientation 12: Pitch180"</comment>
+  </data>
+  <data name="ae35b500911e240b08423fae903ba56c02efaa6bcc3f7819f12e02c22ceb678f" xml:space="preserve">
+    <value>Z 轴偏航 225°、X 轴横滚 180°</value>
+    <comment>"Compass orientation 13: Yaw225Roll180"</comment>
+  </data>
+  <data name="2fe3d64e912f69ab7b14ec4f763c2869770ff3e1f2412e80e2c4c96737bc747e" xml:space="preserve">
+    <value>Z 轴偏航 270°、X 轴横滚 180°</value>
+    <comment>"Compass orientation 14: Yaw270Roll180"</comment>
+  </data>
+  <data name="7fe0a046ae853474b7d1c318a48a9bfac9256166a7dc5bdb21e7772bbba3754e" xml:space="preserve">
+    <value>Z 轴偏航 315°、X 轴横滚 180°</value>
+    <comment>"Compass orientation 15: Yaw315Roll180"</comment>
+  </data>
+  <data name="ed3c9e285f1b2ae227b5b314d51a9d3eccc8ef5505b2edf7478170cd915d1fae" xml:space="preserve">
+    <value>X 轴横滚 90°</value>
+    <comment>"Compass orientation 16: Roll90"</comment>
+  </data>
+  <data name="8004995446a7f8d34f1d9d7eb848073fee01a9b1b3ccca56c11cc7d3e9fb0d77" xml:space="preserve">
+    <value>Z 轴偏航 45°、X 轴横滚 90°</value>
+    <comment>"Compass orientation 17: Yaw45Roll90"</comment>
+  </data>
+  <data name="ddbbcf5ea139905954d8c99cdbd9cc59c0419c4be3bcc91eb85cbbab5851c55c" xml:space="preserve">
+    <value>Z 轴偏航 90°、X 轴横滚 90°</value>
+    <comment>"Compass orientation 18: Yaw90Roll90"</comment>
+  </data>
+  <data name="6dac45ee406a05d34ae8a7c495841781225f9b62b67ad93da157c7e20a28b041" xml:space="preserve">
+    <value>Z 轴偏航 135°、X 轴横滚 90°</value>
+    <comment>"Compass orientation 19: Yaw135Roll90"</comment>
+  </data>
+  <data name="300670b82c7dc511427d101888caca436a877ce77d64edfd25155cbc49bf6dde" xml:space="preserve">
+    <value>Z 轴偏航 45°</value>
+    <comment>"Compass orientation 1: Yaw45"</comment>
+  </data>
+  <data name="78a2ac6a8c506c696dd6d3365731ac3811778012e048ab2036dc95a891ba7d6f" xml:space="preserve">
+    <value>X 轴横滚 270°</value>
+    <comment>"Compass orientation 20: Roll270"</comment>
+  </data>
+  <data name="be96fead16f3820fdccf554473062312ae849bf47f89f339ec9444d5a34bd518" xml:space="preserve">
+    <value>Z 轴偏航 45°、X 轴横滚 270°</value>
+    <comment>"Compass orientation 21: Yaw45Roll270"</comment>
+  </data>
+  <data name="072df759925febe52fe5cf69ec3928ee6ee5f54fe8858aa3747891b097a84b64" xml:space="preserve">
+    <value>Z 轴偏航 90°、X 轴横滚 270°</value>
+    <comment>"Compass orientation 22: Yaw90Roll270"</comment>
+  </data>
+  <data name="dd16b62bb175509406772e5d6482bc09ccde09f17da0f53b5140c5b6958438c6" xml:space="preserve">
+    <value>Z 轴偏航 135°、X 轴横滚 270°</value>
+    <comment>"Compass orientation 23: Yaw135Roll270"</comment>
+  </data>
+  <data name="8f4edcc6628416110a445f382c94094c566e2f04416a67b15b306b8b26d836bb" xml:space="preserve">
+    <value>Y 轴俯仰 90°</value>
+    <comment>"Compass orientation 24: Pitch90"</comment>
+  </data>
+  <data name="f366b9662b3d8602b857dcd8fbf41509dd71cfb808bb6c4ee6feff6c732b98f0" xml:space="preserve">
+    <value>Y 轴俯仰 270°</value>
+    <comment>"Compass orientation 25: Pitch270"</comment>
+  </data>
+  <data name="aaf3fdf8fc53cc933a16e845067ade3fa7cfb3d6ddb8235a6b470269f51797d8" xml:space="preserve">
+    <value>Z 轴偏航 90°、Y 轴俯仰 180°</value>
+    <comment>"Compass orientation 26: Yaw90Pitch180"</comment>
+  </data>
+  <data name="29b4031bd184223d07d250670cbb83e9f000c833e775bbbdf0bd9248ba5bc140" xml:space="preserve">
+    <value>Z 轴偏航 270°、Y 轴俯仰 180°</value>
+    <comment>"Compass orientation 27: Yaw270Pitch180"</comment>
+  </data>
+  <data name="1642f7d4a8b340f0a3f0edd3ba612dbde734e58b0b37383ef8c2894d339af3a8" xml:space="preserve">
+    <value>Y 轴俯仰 90°、X 轴横滚 90°</value>
+    <comment>"Compass orientation 28: Pitch90Roll90"</comment>
+  </data>
+  <data name="e19d1bbc3ff37118ee19f544e057f081758f02f771e3941f5813d09e6918cd7c" xml:space="preserve">
+    <value>Y 轴俯仰 90°、X 轴横滚 180°</value>
+    <comment>"Compass orientation 29: Pitch90Roll180"</comment>
+  </data>
+  <data name="1fcf4eab6f230746ec2c0f767b30676d706bf1b4201ef4ec3eb6a2a6f5d0495d" xml:space="preserve">
+    <value>Z 轴偏航 90°</value>
+    <comment>"Compass orientation 2: Yaw90"</comment>
+  </data>
+  <data name="56d8fed59521363f11da14c5025a67efd58f1b5dfe84874b235613a747de3dac" xml:space="preserve">
+    <value>Y 轴俯仰 90°、X 轴横滚 270°</value>
+    <comment>"Compass orientation 30: Pitch90Roll270"</comment>
+  </data>
+  <data name="9b2324947f5e44b3209368a1df62776ea236269b08cb8118e712aa7264964151" xml:space="preserve">
+    <value>Y 轴俯仰 180°、X 轴横滚 90°</value>
+    <comment>"Compass orientation 31: Pitch180Roll90"</comment>
+  </data>
+  <data name="ce8ff08a297a5fea3b9d1568fd7d93105c2b3d463716d76f33bc26353ca866bc" xml:space="preserve">
+    <value>Y 轴俯仰 180°、X 轴横滚 270°</value>
+    <comment>"Compass orientation 32: Pitch180Roll270"</comment>
+  </data>
+  <data name="0abd9cd2f1ce61b4400c05b4a85cf9a473ee04e6e281acb7b6d19486f5299fda" xml:space="preserve">
+    <value>Y 轴俯仰 270°、X 轴横滚 90°</value>
+    <comment>"Compass orientation 33: Pitch270Roll90"</comment>
+  </data>
+  <data name="73c31a5b0cd92a9f6d52289274cfbe4d6c0742565f183e7df838af7ea21ffc1f" xml:space="preserve">
+    <value>Y 轴俯仰 270°、X 轴横滚 180°</value>
+    <comment>"Compass orientation 34: Pitch270Roll180"</comment>
+  </data>
+  <data name="219470868eff8899f44b302c3963eeaec97198fd0adf389a8a65aacadadf269f" xml:space="preserve">
+    <value>Y 轴俯仰 270°、X 轴横滚 270°</value>
+    <comment>"Compass orientation 35: Pitch270Roll270"</comment>
+  </data>
+  <data name="951f7ed4202424ac40ee3fef79d9647f8d342206aef2d7de0ab62d7c3cbde1db" xml:space="preserve">
+    <value>Z 轴偏航 90°、Y 轴俯仰 180°、X 轴横滚 90°</value>
+    <comment>"Compass orientation 36: Yaw90Pitch180Roll90"</comment>
+  </data>
+  <data name="b691db203bd241e10bee13f99e1753ae73aca27e0e1f2c7976254306d045046c" xml:space="preserve">
+    <value>Z 轴偏航 270°、X 轴横滚 90°</value>
+    <comment>"Compass orientation 37: Yaw270Roll90"</comment>
+  </data>
+  <data name="0c9f4818ef10099e8d317616f102a9e3ac30ecb65d84865ccec684109d5f3b97" xml:space="preserve">
+    <value>Y 轴俯仰 315°</value>
+    <comment>"Compass orientation 39: Pitch315"</comment>
+  </data>
+  <data name="0cd66dcd8c57267f992398afb730503662789caa027b4360095dc2495ce03011" xml:space="preserve">
+    <value>Z 轴偏航 135°</value>
+    <comment>"Compass orientation 3: Yaw135"</comment>
+  </data>
+  <data name="e5f29f08329abd0f8d53db50b53188be9e6a842c8efafd5ebc6c101243a24fe6" xml:space="preserve">
+    <value>Y 轴俯仰 315°、X 轴横滚 90°</value>
+    <comment>"Compass orientation 40: Pitch315Roll90"</comment>
+  </data>
+  <data name="2134b6ebe08d1987912cbad4532fe8f397f015a968f15cff8bfb510027bc0fd7" xml:space="preserve">
+    <value>X 轴横滚 45°</value>
+    <comment>"Compass orientation 42: Roll45"</comment>
+  </data>
+  <data name="30e2c9ffbac907e645b8846dc840af62ce61acd5a879ef15dee8dfa52a9abadc" xml:space="preserve">
+    <value>X 轴横滚 315°</value>
+    <comment>"Compass orientation 43: Roll315"</comment>
+  </data>
+  <data name="3172a631bd2446f855d8bb03a412a6ba6cdefa46d4476f076bf7e4e2a0b176c4" xml:space="preserve">
+    <value>Z 轴偏航 180°</value>
+    <comment>"Compass orientation 4: Yaw180"</comment>
+  </data>
+  <data name="4d0fa2f97b87b565594647de7323a95802876b9584a53efd3aa6b79dd9596590" xml:space="preserve">
+    <value>Z 轴偏航 225°</value>
+    <comment>"Compass orientation 5: Yaw225"</comment>
+  </data>
+  <data name="0b85873936341482a872a25aeb4801b5cf2ed43c7bb16e9678173324f4328f26" xml:space="preserve">
+    <value>Z 轴偏航 270°</value>
+    <comment>"Compass orientation 6: Yaw270"</comment>
+  </data>
+  <data name="22970ffd49ba5f49411ff916b49b98ec03fbb3b632bfdad173818901aebf5bd9" xml:space="preserve">
+    <value>Z 轴偏航 315°</value>
+    <comment>"Compass orientation 7: Yaw315"</comment>
+  </data>
+  <data name="1e6c07e569e5f139f81ff51063d574ad794ec1f9593d14131e0e04a670d66a45" xml:space="preserve">
+    <value>X 轴横滚 180°</value>
+    <comment>"Compass orientation 8: Roll180"</comment>
+  </data>
+  <data name="e2b7b17306e7a54359745bb0efa9ed2d5c3b5f2e91903a6eb126c4afd461c13e" xml:space="preserve">
+    <value>Z 轴偏航 45°、X 轴横滚 180°</value>
+    <comment>"Compass orientation 9: Yaw45Roll180"</comment>
+  </data>
   <data name="6630632e2cab3e836c09df18a808bfc7394d3bc6f902e6dea7e6c74e3d62447f" xml:space="preserve">
     <value>罗盘性能下降</value>
     <comment>"Compass performance degraded"</comment>

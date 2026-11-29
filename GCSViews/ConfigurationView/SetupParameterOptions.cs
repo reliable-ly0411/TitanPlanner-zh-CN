@@ -37,6 +37,21 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }).ToList();
         }
 
+        internal static List<KeyValuePair<int, string>> CompassOrientations(string parameter, Firmwares firmware)
+        {
+            var options = ParameterMetaDataRepository.GetParameterOptionsInt(parameter, firmware.ToString());
+            if (!IsEnhancedChinese)
+                return options;
+
+            return options.Select(option =>
+            {
+                // Match both the firmware ID and its exact wording. Values with no reviewed caption stay as supplied.
+                var key = "Compass orientation " + option.Key.ToString(CultureInfo.InvariantCulture) + ": " + option.Value;
+                var caption = UiText.Translate(key);
+                return caption == key ? option : new KeyValuePair<int, string>(option.Key, caption + "（" + option.Value + "）");
+            }).ToList();
+        }
+
         internal static List<KeyValuePair<int, string>> ArduPilotModes(Firmwares firmware)
         {
             var modes = ArduPilot.Common.getModesList(firmware);
