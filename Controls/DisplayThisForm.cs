@@ -126,6 +126,8 @@ namespace MissionPlanner.Controls
             _allItems.Clear();
             object thisBoxed = MainV2.comPort.MAV.cs;
             Type test = thisBoxed.GetType();
+            bool enhancedChinese = string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN",
+                StringComparison.OrdinalIgnoreCase);
             foreach (var field in test.GetProperties())
             {
                 object fieldValue = field.GetValue(thisBoxed, null);
@@ -133,7 +135,9 @@ namespace MissionPlanner.Controls
                     continue;
                 string group = CurrentState.GetGroupText(field.Name);
                 if (string.IsNullOrEmpty(group)) group = "Other";
-                string displayName = TelemetryFieldPresentation.FieldLabel(field.Name);
+                string displayName = enhancedChinese
+                    ? TelemetryFieldPresentation.SourceFieldLabel(field.Name)
+                    : TelemetryFieldPresentation.FieldLabel(field.Name);
                 if (field.Name.Contains("customfield"))
                 {
                     if (CurrentState.custom_field_names.ContainsKey(field.Name))
@@ -229,11 +233,8 @@ namespace MissionPlanner.Controls
                     _columnGap = Math.Max(1, (int)Math.Ceiling(20 * scale));
                     _rowHeight = Math.Max(_checkboxSize + 4, (int)Math.Ceiling(17 * scale));
                     int minimumValue = (int)Math.Ceiling(50 * scale);
-                    // Enhanced Chinese labels include both the original key and its translation.
-                    // Let the actual viewport, value width and inter-column gap size these labels.
                     bool enhancedChinese = string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.Ordinal);
-                    int maximumName = enhancedChinese ? int.MaxValue
-                        : (int)Math.Ceiling(graphics.MeasureString("MMMMMMMMMMMMMMMM", _normalFont).Width);
+                    // Use measured field labels when fitting columns in every language.
                     var names = _filteredItems.ToDictionary(item => item,
                         item => (int)Math.Ceiling(graphics.MeasureString(item.DisplayName ?? item.Name ?? "", _normalFont).Width) + 8);
                     var values = _filteredItems.ToDictionary(item => item,
@@ -251,7 +252,7 @@ namespace MissionPlanner.Controls
                             break;
                         }
                         int innerWidth = Math.Max(1, viewport.Width - _padding * 2);
-                        int nameLimit = NameLimit(innerWidth, _valueWidth, maximumName);
+                        int nameLimit = NameLimit(innerWidth, _valueWidth);
                         int estimatedWidth = _checkboxSize + _checkboxMargin + Math.Min(_intrinsicNameWidth, nameLimit) + _nameValueGap + _valueWidth;
                         int count = Math.Max(1, Math.Min(_filteredItems.Count, (innerWidth + _columnGap) / (estimatedWidth + _columnGap)));
                         // Fit complete columns to the width. Extra fields extend downwards,
@@ -263,13 +264,13 @@ namespace MissionPlanner.Controls
                             if (BuildColumns(mid).Count <= count) high = mid;
                             else low = mid + 1;
                         }
-                        var columns = BuildColumns(maximumName == int.MaxValue && count == 1 ? int.MaxValue : low);
+                        var columns = BuildColumns(count == 1 ? int.MaxValue : low);
                         int x = _padding, bottom = _padding;
                         foreach (var column in columns)
                         {
                             int valueWidth = column.Rows.Where(row => !row.IsHeader).Max(row => values[row.Item]);
                             int nameWidth = Math.Min(column.Rows.Where(row => !row.IsHeader).Max(row => names[row.Item]),
-                                NameLimit(innerWidth, valueWidth, maximumName));
+                                NameLimit(innerWidth, valueWidth));
                             int width = _checkboxSize + _checkboxMargin + nameWidth + _nameValueGap + valueWidth;
                             int descriptionWidth = width - _checkboxSize - _checkboxMargin;
                             int y = _padding;
@@ -324,10 +325,9 @@ namespace MissionPlanner.Controls
                 UpdateHover(RowAtPoint(_contentPanel.PointToClient(Cursor.Position)));
         }
 
-        private int NameLimit(int width, int valueWidth, int maximumName)
+        private int NameLimit(int width, int valueWidth)
         {
-            return Math.Max(_rowHeight * 3, Math.Min(maximumName,
-                width - _checkboxSize - _checkboxMargin - _nameValueGap - valueWidth));
+            return Math.Max(_rowHeight * 3, width - _checkboxSize - _checkboxMargin - _nameValueGap - valueWidth);
         }
 
         private static string BilingualDescription(DisplayItem item)

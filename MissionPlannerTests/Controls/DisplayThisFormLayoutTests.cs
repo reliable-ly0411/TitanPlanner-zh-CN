@@ -281,6 +281,35 @@ namespace MissionPlannerTests.Controls
             });
         }
 
+        [DataTestMethod]
+        [DataRow("zh-Hans")]
+        [DataRow("en-US")]
+        public void LongOriginalKeysFitWithinCommonPickerWidth(string culture)
+        {
+            Sta(() =>
+            {
+                var previous = CultureInfo.CurrentUICulture;
+                try
+                {
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+                    using (var font = new Font(FontFamily.GenericMonospace, 10f))
+                    using (var form = new Probe { Font = font, ClientSize = new Size(660, 410) })
+                    {
+                        form.Show();
+                        var keys = new[] { "roll", "battery_remaining9", "messageHighSeverity", "xpdr_board_temperature" };
+                        foreach (var key in keys)
+                            Add(form, key, key, "12.500");
+                        Reflow(form);
+
+                        CollectionAssert.AreEqual(keys, BodyRows(form)
+                            .Select(row => Row<string>(row, "Label")).ToArray());
+                        AssertLayout(form);
+                    }
+                }
+                finally { CultureInfo.CurrentUICulture = previous; }
+            });
+        }
+
         [TestMethod]
         public void SearchUsesOnlyVisibleLabelsResetsScrollingAndRetainsSelections()
         {

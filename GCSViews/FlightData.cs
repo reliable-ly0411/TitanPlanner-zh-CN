@@ -3302,25 +3302,6 @@ namespace MissionPlanner.GCSViews
                     CustomMessageBox.Show(UiText.Translate("Max 20 at a time."));
                     ((CheckBox) sender).Checked = false;
                 }
-
-                string selected = "";
-                try
-                {
-                    foreach (var curve in zg1.GraphPane.CurveList)
-                    {
-                        string curve_name = curve.Tag.ToString();
-                        if (curve_name.Contains("customfield"))
-                        {
-                            curve_name += ((CheckBox)sender).Text;
-                        }
-                        selected = selected + curve_name + "|";
-                    }
-                }
-                catch
-                {
-                }
-
-                Settings.Instance["Tuning_Graph_Selected"] = selected;
             }
             else
             {
@@ -3447,6 +3428,19 @@ namespace MissionPlanner.GCSViews
                     zg1.GraphPane.CurveList.Remove(list20curve);
                 }
             }
+
+            var selected = new StringBuilder();
+            foreach (var curve in zg1.GraphPane.CurveList)
+            {
+                if (!(curve.Tag is string name))
+                    continue;
+
+                selected.Append(name);
+                if (CurrentState.custom_field_names.TryGetValue(name, out var customName))
+                    selected.Append(customName);
+                selected.Append('|');
+            }
+            Settings.Instance["Tuning_Graph_Selected"] = selected.ToString();
         }
 
         void chk_box_hud_UserItem_CheckedChanged(object sender, EventArgs e)
