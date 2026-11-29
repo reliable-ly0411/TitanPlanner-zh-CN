@@ -640,13 +640,25 @@
     <value>自动模式</value>
     <comment>"AUTO Mode"</comment>
   </data>
+  <data name="ce7ced21f64b066be40aac7bc13564c93027915845cbc6543ae30fa88b03d74d" xml:space="preserve">
+    <value>任务返航</value>
+    <comment>"AUTO RTL"</comment>
+  </data>
   <data name="eb9ddb89f6ef2299f536e96b089d07be6d30e1869198138b99750ea3d45a8904" xml:space="preserve">
     <value>自动着陆</value>
     <comment>"AUTOLAND"</comment>
   </data>
+  <data name="541c19bc8e16fbca90be0a9fad1defb0e48f5745adb0d72bf97c8a0106ed6176" xml:space="preserve">
+    <value>自动着陆模式</value>
+    <comment>"AUTOLAND mode"</comment>
+  </data>
   <data name="68973397f4b233bdaf94966abdef84ea197ee5555fd724d7b12c6049fa296759" xml:space="preserve">
     <value>自动调参</value>
     <comment>"AUTOTUNE"</comment>
+  </data>
+  <data name="84de6e33c6d8c57856475c15740b466f4a09fc4bb972c95a6b9a3854663fd051" xml:space="preserve">
+    <value>自动调参模式</value>
+    <comment>"AUTOTUNE Mode"</comment>
   </data>
   <data name="c9e6ee8f7ef37fa042d4099711a48336220d7e8b0794bbd41ddd77d6d6da8296" xml:space="preserve">
     <value>中止降落</value>
@@ -849,6 +861,10 @@
     <value>空中状态</value>
     <comment>"Airborne"</comment>
   </data>
+  <data name="e98720e24b2c813e9339aa2ad5456500943fb3c2c83b386bc2450a40e47f5121" xml:space="preserve">
+    <value>减速板</value>
+    <comment>"Airbrakes"</comment>
+  </data>
   <data name="f57d67552b6f9f1b69145b88e623f437e4101a58a862e1d5927f0e859f78a377" xml:space="preserve">
     <value>飞行器</value>
     <comment>"Aircraft"</comment>
@@ -880,6 +896,10 @@
   <data name="5223cf71e6bd608eccfcbfb30696ce11ce7fef563461bc09fac10b70725812c3" xml:space="preserve">
     <value>空速比率</value>
     <comment>"Airspeed Ratio"</comment>
+  </data>
+  <data name="a2a6f388a5482febbca11952c2e14249c0fef2e6de33ced95a50078f7f660fde" xml:space="preserve">
+    <value>空速比例校准</value>
+    <comment>"Airspeed Ratio Calibration"</comment>
   </data>
   <data name="67ce26ddd31f207361378e029b5d96310ee1ab65315774365ca79a7fab395017" xml:space="preserve">
     <value>目标空速 (speed)</value>
@@ -1473,6 +1493,10 @@
     <value>刹停</value>
     <comment>"BRAKE"</comment>
   </data>
+  <data name="49b3f3f80f248b4adbd09f81bfad2f08720a16cce11c95c397fde162eaae23db" xml:space="preserve">
+    <value>刹停模式</value>
+    <comment>"BRAKE Mode"</comment>
+  </data>
   <data name="6fe7d7112caaba1b1bc7bfa656974ac4016cc525a7286117494f5b29dfec1f77" xml:space="preserve">
     <value>异常</value>
     <comment>"Bad"</comment>
@@ -1802,6 +1826,10 @@
     <value>电量</value>
     <comment>"Battery Level"</comment>
   </data>
+  <data name="49f4a6aca56f0a07b5600b2c95b6ed8584bdb7e446bb397c070bf2a253cfa3dd" xml:space="preserve">
+    <value>启用电池 MPPT</value>
+    <comment>"Battery MPPT Enable"</comment>
+  </data>
   <data name="aa9588b1d7e1877765d33b04fc44563ac008c41fab3067b12411201eef51f6a1" xml:space="preserve">
     <value>电池监测器 {0}</value>
     <comment>"Battery Monitor {0}"</comment>
@@ -2055,6 +2083,10 @@
     <value>绕圈</value>
     <comment>"CIRCLE"</comment>
   </data>
+  <data name="f357814319ebf0496a02b09bc8a3c7d02a3a8fe09bd32a41d26b95f776795af1" xml:space="preserve">
+    <value>绕圈模式</value>
+    <comment>"CIRCLE Mode"</comment>
+  </data>
   <data name="92fbddbc041823d18784bbe9f7d589e7daad4d5fe728e7416ee982c11c75131d" xml:space="preserve">
     <value>串口：</value>
     <comment>"COM Port:"</comment>
@@ -2062,6 +2094,10 @@
   <data name="deb47b410a9bcccd0fa6cb83148145462771c33778d90f071ac8728eef62eaab" xml:space="preserve">
     <value>巡航</value>
     <comment>"CRUISE"</comment>
+  </data>
+  <data name="299ba7bcd7e528796be8e1f325a4e0ad9d5221d5485f9da433b5f5cfbed2acf5" xml:space="preserve">
+    <value>巡航模式</value>
+    <comment>"CRUISE Mode"</comment>
   </data>
   <data name="e8037029fe38a91d0ed085de171bfee88eadc14507b04f99afaff931f8976669" xml:space="preserve">
     <value>仅用本地缓存</value>
@@ -2099,6 +2135,10 @@
     <value>校准加速度计（3 轴）</value>
     <comment>"Calibrate Accelerometer (3 Axis)"</comment>
   </data>
+  <data name="43d76935600cec0ee477f9169e9f823601235de12e5291c17f0c08886c2d6bf5" xml:space="preserve">
+    <value>校准罗盘</value>
+    <comment>"Calibrate Compasses"</comment>
+  </data>
   <data name="a3111111315e98cedca8fffd0634ca482b15b9c05d9fde55932682162d894178" xml:space="preserve">
     <value>校准水平（1 轴 / AHRS 微调）</value>
     <comment>"Calibrate Level (1 Axis / AHRS Trims)"</comment>
@@ -2122,6 +2162,10 @@
   <data name="03494b0d1f803522a3497d751eaaf6f987883cd4fe0b0e66baf67a662ae231b2" xml:space="preserve">
     <value>相机</value>
     <comment>"Camera"</comment>
+  </data>
+  <data name="10f8558abcae5b33e9bd6fe303ae9ab56de3376b8ba0aa45a5ab9a629c50e43e" xml:space="preserve">
+    <value>相机自动对焦</value>
+    <comment>"Camera Auto Focus"</comment>
   </data>
   <data name="18119288ca9682f03a791ee2326f705a6a5f4b2b99200be34b00541b3c580366" xml:space="preserve">
     <value>相机配置</value>
@@ -2151,6 +2195,10 @@
     <value>相机镜头</value>
     <comment>"Camera Lens"</comment>
   </data>
+  <data name="c22b9ed4fd1885b023722adce1e41f29548b96c370ade4015cd19d97dfe00e92" xml:space="preserve">
+    <value>相机手动对焦</value>
+    <comment>"Camera Manual Focus"</comment>
+  </data>
   <data name="aeddde856f66918d986e7e522c452ee5faa77f3a759555d37cd8cd6e21506984" xml:space="preserve">
     <value>相机名称</value>
     <comment>"Camera Name"</comment>
@@ -2167,10 +2215,18 @@
     <value>相机俯仰角 [deg]</value>
     <comment>"Camera Pitch [deg]"</comment>
   </data>
+  <data name="51ef0f60daf025379e706bf0b395e29027f9ff3165ef717f7d8f5dbd481e48a6" xml:space="preserve">
+    <value>相机录像</value>
+    <comment>"Camera Record Video"</comment>
+  </data>
   <data name="e7bd43e661dc8c15ccf28e1b20fe4971e65dac0b02279691876ba6a153612666" xml:space="preserve">
     <value>相机目标
 </value>
     <comment>"Camera Target\n"</comment>
+  </data>
+  <data name="5dd9b62aa5455844e5b9d4903ebf501fe635d989dd8183762982b13172dc74a5" xml:space="preserve">
+    <value>相机变焦</value>
+    <comment>"Camera Zoom"</comment>
   </data>
   <data name="54698fcac28e0796e0135d7631d6bf259554458a324dd7dab72f881e17e67b43" xml:space="preserve">
     <value>相机顶部朝前</value>
@@ -3128,6 +3184,10 @@ Ctrl+O 从文件加载</value>
     <value>漂移</value>
     <comment>"DRIFT"</comment>
   </data>
+  <data name="aebcc2ac2891b4e9c1081de288d5fc339a8c4d992ea9ffd98170b274be32dde0" xml:space="preserve">
+    <value>漂移模式</value>
+    <comment>"DRIFT Mode"</comment>
+  </data>
   <data name="8412c070024304212e51bc25bcb0a14c2f01254f27e3cab14f5c611e88c4a5c0" xml:space="preserve">
     <value>危险</value>
     <comment>"Danger"</comment>
@@ -3705,6 +3765,14 @@ Ctrl+O 从文件加载</value>
     <value>EKF 失效保护已解除</value>
     <comment>"EKF Failsafe Cleared"</comment>
   </data>
+  <data name="00487692a04730e657b6d2383d5508323dc2511d287e3e02b7faff5d50a5afdf" xml:space="preserve">
+    <value>重置 EKF</value>
+    <comment>"EKF Reset"</comment>
+  </data>
+  <data name="399deaf114623dfcfa6414e108009771fe1f07aca6a07b440ad499a8340cc7a0" xml:space="preserve">
+    <value>选择 EKF 来源组</value>
+    <comment>"EKF Source Set"</comment>
+  </data>
   <data name="3fbec57b9279aa9b49392f9c95ff9703efcf0f54f6bfed1bddbe9edd163599fb" xml:space="preserve">
     <value>EKF 状态</value>
     <comment>"EKF Status"</comment>
@@ -3720,6 +3788,10 @@ Ctrl+O 从文件加载</value>
   <data name="ae21178b07d8305da1aba36b00e13e0456cd266009e42456e85f1ef2881b53f0" xml:space="preserve">
     <value>EKF 水平位置方差指标</value>
     <comment>"EKF horizontal position variance indicator"</comment>
+  </data>
+  <data name="0b7e377f8f02db55bc7c6b7865e4f53706edb74faf8d8b2688e9c40f1a6729de" xml:space="preserve">
+    <value>尝试切换 EKF 通道</value>
+    <comment>"EKF lane switch attempt"</comment>
   </data>
   <data name="072d25095385869306a91869a0cfa7eeb858718dcb276d7f6a3b97a1ad3c73a0" xml:space="preserve">
     <value>主 EKF 已切换至 {0}</value>
@@ -3744,6 +3816,10 @@ Ctrl+O 从文件加载</value>
   <data name="ecf07f46589a850f520f9e98f1bbfdbec5c61fe4ac3d970543916883998b056e" xml:space="preserve">
     <value>EKF 垂直位置方差指标</value>
     <comment>"EKF vertical position variance indicator"</comment>
+  </data>
+  <data name="c7615e65db130fedd8f9ae4f0a76712eaec2ef0d7a6821cb54808c854f032deb" xml:space="preserve">
+    <value>重置 EKF 偏航</value>
+    <comment>"EKF yaw reset"</comment>
   </data>
   <data name="4d24e54fd9b495351edf0d6cd75408d8eba1e71d1bf520da715c9e20de9f55f0" xml:space="preserve">
     <value>EKF2_MAG_TYPE 无效，正在恢复默认值</value>
@@ -4497,6 +4573,10 @@ Ctrl+O 从文件加载</value>
     <value>固定翼增稳 A</value>
     <comment>"FBWA"</comment>
   </data>
+  <data name="d116c2f1838c1ee443fac52d3b2e496fc4bf790f6c264797c93158351797064f" xml:space="preserve">
+    <value>固定翼增稳 A 模式</value>
+    <comment>"FBWA Mode"</comment>
+  </data>
   <data name="57e3812d342fc72f2e36f876ad91f18ca5d1ccd75fc9179471e40156a144aef2" xml:space="preserve">
     <value>FBWA 已进入尾轮起飞模式</value>
     <comment>"FBWA tdrag mode"</comment>
@@ -4524,6 +4604,18 @@ Ctrl+O 从文件加载</value>
   <data name="f696f9afc2f13822e0091f46c92741e8f63607f9b892380a8e4d1323be265fcd" xml:space="preserve">
     <value>翻转</value>
     <comment>"FLIP"</comment>
+  </data>
+  <data name="8d3837b545d1ac3ff3c135baebf6af3251536e159c610e66a995a4311b9d485c" xml:space="preserve">
+    <value>翻转模式</value>
+    <comment>"FLIP Mode"</comment>
+  </data>
+  <data name="0513f75b3c2f0010aa68e629398a49c537d292af6366e26d7fd736b76cafe631" xml:space="preserve">
+    <value>光流定点模式</value>
+    <comment>"FLOWHOLD Mode"</comment>
+  </data>
+  <data name="b4853aed21947355922b3a8252813a1e425b47950b5937cd3ab91d411e41f5a8" xml:space="preserve">
+    <value>跟随模式</value>
+    <comment>"FOLLOW Mode"</comment>
   </data>
   <data name="21cb9b1261893566ce26c7f128b24fc9f5ff90432b99028e7f4d6945a7869b63" xml:space="preserve">
     <value>第一人称模式</value>
@@ -5063,6 +5155,10 @@ Ctrl+O 从文件加载</value>
     <value>标志</value>
     <comment>"Flags"</comment>
   </data>
+  <data name="13c519458eca07f4ccdc2a88181e257601332c3a99f69939a467ef2bed317004" xml:space="preserve">
+    <value>襟翼</value>
+    <comment>"Flap"</comment>
+  </data>
   <data name="f7dbd36f9b869ce8c3c13976f3e0066662dd39269f4ef2423bacc9464ba1656d" xml:space="preserve">
     <value>正在向 0x08000000 写入镜像</value>
     <comment>"Flashing image to 0x08000000"</comment>
@@ -5187,6 +5283,10 @@ Ctrl+O 从文件加载</value>
   <data name="8f5db72113b195a7bd38702154c27f07961dcdbdf38a675cba748d9b04bd7a73" xml:space="preserve">
     <value>航班标识</value>
     <comment>"FlightID"</comment>
+  </data>
+  <data name="4d1b07959607f5816c83055ab5f1860dc4efd7b1035d03adda3c36dbe98c1303" xml:space="preserve">
+    <value>暂停／恢复飞行模式</value>
+    <comment>"FlightMode Pause/Resume"</comment>
   </data>
   <data name="8c57f7b68dbf142dbb2550e8522e21b6f40f846e3e9463a77414bb69e7c10a59" xml:space="preserve">
     <value>航线围栏</value>
@@ -5875,6 +5975,10 @@ Ctrl+O 从文件加载</value>
   <data name="aacf94b7be62f4948e03aa845eeab5649eed97292900c2b9d9c934fc852d23e4" xml:space="preserve">
     <value>保持</value>
     <comment>"HOLD"</comment>
+  </data>
+  <data name="2eae9d6c3973ece468604b695e88800f27e609f38c58b4524e8542bbf710acd7" xml:space="preserve">
+    <value>保持模式</value>
+    <comment>"HOLD Mode"</comment>
   </data>
   <data name="090974d455d882f1ef4ef19b110b80f17bc0acdb03afa347c0af68a5eaa25496" xml:space="preserve">
     <value>HUD 独立窗口</value>
@@ -7996,6 +8100,10 @@ Ctrl+O 从文件加载</value>
     <value>降落</value>
     <comment>"LAND"</comment>
   </data>
+  <data name="5d5b5f15e2209b14a20db6feab0434a01530c575d1519b94e6d5d6dd4da4f902" xml:space="preserve">
+    <value>降落模式</value>
+    <comment>"LAND Mode"</comment>
+  </data>
   <data name="7f12cae3f1433085ca3b99343e49a41876b5f09fe5a37f3dc97d955e297d51b9" xml:space="preserve">
     <value>先听后发 RSSI</value>
     <comment>"LBT Rssi"</comment>
@@ -8051,6 +8159,10 @@ Ctrl+O 从文件加载</value>
   <data name="f4712f1f8a1b0186ee5b35147cb5e25ac7aeec3cc8941f1e51a60433efeb8205" xml:space="preserve">
     <value>降落（全部）</value>
     <comment>"Land (all)"</comment>
+  </data>
+  <data name="81fc8c6561a0a46c7a78554542e96f01890bdc694ec2fbc2bf3295e2ec44f657" xml:space="preserve">
+    <value>着陆拉平</value>
+    <comment>"Landing Flare"</comment>
   </data>
   <data name="b186f9d82167aa628946e257534a2c3b390fc378791fd001b270088a228445c8" xml:space="preserve">
     <value>语言编辑</value>
@@ -8119,6 +8231,10 @@ Ctrl+O 从文件加载</value>
   <data name="fd06da86995b6b5b65bae83aea2155a1ba86ed6fe3744f17ed1361681c168d76" xml:space="preserve">
     <value>漏水传感器 {0} 的引脚（舵机 {1}）已自动设为 GPIO</value>
     <comment>"Leak detector {0} pin (servo {1}) auto-set to GPIO"</comment>
+  </data>
+  <data name="a983faf106eccba087fdda2a97a784f141cd532e0326d3112280de4001171104" xml:space="preserve">
+    <value>学习巡航速度</value>
+    <comment>"LearnCruise Speed"</comment>
   </data>
   <data name="9fe2e7ca2afc52d99fda8cdd7607094fd5cf7a48818eb2c463a1ae01144628c6" xml:space="preserve">
     <value>保留为 0 时使用接收机输入范围</value>
@@ -8592,6 +8708,10 @@ Ctrl+O 从文件加载</value>
   <data name="97037cfd871a2ea2063b317d0b8eb748e440df43349f5459b41a70c5ce09d3a8" xml:space="preserve">
     <value>幅度</value>
     <comment>"Magnitude"</comment>
+  </data>
+  <data name="d3c7d0f7e0a78a8b97214d94d9e17256c248dd0f6ffe2c65bdde86b0cd6ac501" xml:space="preserve">
+    <value>主帆</value>
+    <comment>"MainSail"</comment>
   </data>
   <data name="deae275746357d9d7fe69953f0de0c8dfd6c18b0cdaa349605e0a6373312a5aa" xml:space="preserve">
     <value>需要维护</value>
@@ -10083,13 +10203,53 @@ Ctrl+O 从文件加载</value>
     <value>电机检测</value>
     <comment>"Motordetect"</comment>
   </data>
+  <data name="2ce14c5560675c7f5c85d3232225c0a5afc2622504964eb1624d944c0a5f3851" xml:space="preserve">
+    <value>启用云台激光测距仪</value>
+    <comment>"Mount LRF enable"</comment>
+  </data>
+  <data name="22569b97a269045d39e68e84db766ad2dd535a3a862e1f77f5e7be7579c6242f" xml:space="preserve">
+    <value>锁定云台兴趣点</value>
+    <comment>"Mount POI Lock"</comment>
+  </data>
   <data name="f6801ce62d6d6de3052036995ddbf5c39dc0fff2a7f9b27c825ac06f6656ad58" xml:space="preserve">
     <value>挂载位置</value>
     <comment>"Mount Point"</comment>
   </data>
+  <data name="12e23c1497630ac221d86400e38e3362fdc20b554bf6b26a05a748fd441679e6" xml:space="preserve">
+    <value>锁定云台横滚／俯仰</value>
+    <comment>"Mount Roll/Pitch Lock"</comment>
+  </data>
+  <data name="1faf48ad33dad26c351b84509a5787d503fc06701061c4c094bd9d03096902d6" xml:space="preserve">
+    <value>锁定云台偏航</value>
+    <comment>"Mount Yaw Lock"</comment>
+  </data>
   <data name="252585d8f6fbb1f2b2f269b8b335050a8aa63452f94a8b21157077679717a5c5" xml:space="preserve">
     <value>挂载为驱动器</value>
     <comment>"Mount as Drive"</comment>
+  </data>
+  <data name="e251f977ef071deb42e77f3ca25acf81943d18d71f036c5b4c7fd3d8abe0e1da" xml:space="preserve">
+    <value>1 号云台俯仰</value>
+    <comment>"Mount1 Pitch"</comment>
+  </data>
+  <data name="6e3d953436ddd9d33b4336ed6ec316ab43cd62f89891b88796ce8a01dd845fa5" xml:space="preserve">
+    <value>1 号云台横滚</value>
+    <comment>"Mount1 Roll"</comment>
+  </data>
+  <data name="92acbf8b3beb1b81e46957a4c92d41e17def072af71396b9951fdee8e1a562c2" xml:space="preserve">
+    <value>1 号云台偏航</value>
+    <comment>"Mount1 Yaw"</comment>
+  </data>
+  <data name="1f4b32d724da3fe237dcc68e57e59d2af15c8c1bf7c922ca2d78cd2b8c519063" xml:space="preserve">
+    <value>2 号云台俯仰</value>
+    <comment>"Mount2 Pitch"</comment>
+  </data>
+  <data name="5105f58009347fc521deb954ae44b8c3fee94d643efe5eec6104754d6fc89af2" xml:space="preserve">
+    <value>2 号云台横滚</value>
+    <comment>"Mount2 Roll"</comment>
+  </data>
+  <data name="eafb57263666db4ad43b736cdc3420c47fbb06af3c55c1a79d0affc961b0874a" xml:space="preserve">
+    <value>2 号云台偏航</value>
+    <comment>"Mount2 Yaw"</comment>
   </data>
   <data name="b58330ac25057a441365f4f4f1be20daba2d6d940142c891231e0eac66843ff4" xml:space="preserve">
     <value>下移</value>
@@ -11118,6 +11278,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
     <value>暂停结束</value>
     <comment>"Pause Over"</comment>
   </data>
+  <data name="eb7575f7eb08d6dfc2a7649afb209104bf84fc3c5680f942dfdf3173743ee049" xml:space="preserve">
+    <value>暂停流式日志记录</value>
+    <comment>"Pause Stream Logging"</comment>
+  </data>
   <data name="99733344956dde482674bdb7ee44a5a2f203569c8a0a5c7a10284f97cd5d65c8" xml:space="preserve">
     <value>载荷</value>
     <comment>"Payload"</comment>
@@ -11162,6 +11326,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
   <data name="0b018475675141bcd86d6e168a41b7fcc906ea1cae4f71a5f95b9c05d517909d" xml:space="preserve">
     <value>自旋补偿</value>
     <comment>"Piro Comp"</comment>
+  </data>
+  <data name="6af11cc594045511b957642813d9a64b9df876e72faaed7f579726787dfe65c4" xml:space="preserve">
+    <value>俯仰</value>
+    <comment>"Pitch"</comment>
   </data>
   <data name="cfd749ab1a6091ad2e5feb06a09ba8620ae9ec5c5923402dcbc5bce70ad933b5" xml:space="preserve">
     <value>俯仰角 (°)</value>
@@ -11844,9 +12012,17 @@ VLAN 标记</value>
     <value>垂直起降返航</value>
     <comment>"QRTL"</comment>
   </data>
+  <data name="dcf4306da71d3d6cbadf984c860c216e802f3a0996957c385006492b6a8186c5" xml:space="preserve">
+    <value>垂直起降返航模式</value>
+    <comment>"QRTL Mode"</comment>
+  </data>
   <data name="8e4877734e681fe82893f8eaee64c41684c9dbc29f144b1fc24e2c0b268fb999" xml:space="preserve">
     <value>垂直起降自稳</value>
     <comment>"QSTABILIZE"</comment>
+  </data>
+  <data name="1c24133b9eff4d651c7dcc8d32b5a9b36b715b71a2784b82328a8f5cd66f4023" xml:space="preserve">
+    <value>垂直起降自稳模式</value>
+    <comment>"QSTABILIZE Mode"</comment>
   </data>
   <data name="19792a4af3470eefc35993bf42616128fa26ad518bcc0c5d1726c2c3262fb0d1" xml:space="preserve">
     <value>垂直起降自稳</value>
@@ -12390,6 +12566,10 @@ VLAN 标记</value>
     <value>继电器 {0} 的引脚（舵机 {1}）已自动设为 GPIO</value>
     <comment>"Relay {0} pin (servo {1}) auto-set to GPIO"</comment>
   </data>
+  <data name="377d7b934a6a6269a78a520b41969bb1a32a71e487075c644ff4a1326b6f4086" xml:space="preserve">
+    <value>继电器 1 开／关</value>
+    <comment>"Relay1 On/Off"</comment>
+  </data>
   <data name="df8ebcd185dda2acd41f75c848de5fa0c3ba4ad0b45676a74b4f8e67d374837e" xml:space="preserve">
     <value>继电器</value>
     <comment>"Relays"</comment>
@@ -12766,9 +12946,17 @@ gps_point：跟踪单个地面点</value>
     <value>测距仪</value>
     <comment>"SERIAL_PROTOCOL 9:Rangefinder"</comment>
   </data>
+  <data name="e6baf9034fa54384f9b75d1a12ee986f679d62a71dc84629b4b0249ed6b57758" xml:space="preserve">
+    <value>重置简单模式航向</value>
+    <comment>"SIMPLE heading reset"</comment>
+  </data>
   <data name="6f4a34e540a46e91d281ca1a3b9bfec7b4a9a6a063c3db413efcc05032b31d68" xml:space="preserve">
     <value>智能返航</value>
     <comment>"SMARTRTL"</comment>
+  </data>
+  <data name="2394e6bf216c2ff18ce9ff7b8b3153efdf3698ce1425f12e62b749428dd6c235" xml:space="preserve">
+    <value>智能返航模式</value>
+    <comment>"SMARTRTL Mode"</comment>
   </data>
   <data name="990e58c09a5cabf160ad151251b863c5601cc1da271c762c698ab1f24b6b352e" xml:space="preserve">
     <value>不支持 SPLINE_WAYPOINT 命令。</value>
@@ -12798,9 +12986,17 @@ gps_point：跟踪单个地面点</value>
     <value>自稳模式</value>
     <comment>"STABILIZE Mode"</comment>
   </data>
+  <data name="b93564ab67235257e8e071d0b7c78ef86de7cab025a227cbb040d459064e6f49" xml:space="preserve">
+    <value>待机模式</value>
+    <comment>"STANDBY Mode"</comment>
+  </data>
   <data name="5dad3155bd964f69e72b36e3f6c5dfe55c8b1a8b73c060da70a4207cd16ea15b" xml:space="preserve">
     <value>待机</value>
     <comment>"STBY"</comment>
+  </data>
+  <data name="0472054ad7800fb22950d1870f9286930d51ac087eac421698e275aa5e39b3bf" xml:space="preserve">
+    <value>转向模式</value>
+    <comment>"STEERING Mode"</comment>
   </data>
   <data name="05302aac655e4a8cabcd8760779aa6513a445b826689d31a09552be299c88638" xml:space="preserve">
     <value>STL 文件：</value>
@@ -12821,6 +13017,10 @@ gps_point：跟踪单个地面点</value>
   <data name="3397adf5777cc5952afc612c6d969e2ee6b7d569aaec3fe09a7a8640ffed74d9" xml:space="preserve">
     <value>软件版本</value>
     <comment>"SW Version"</comment>
+  </data>
+  <data name="aea5fca6974996490abab041b9cd30aa8c9359e48df6f9dad7f59eb191e5b9b1" xml:space="preserve">
+    <value>帆船换舷</value>
+    <comment>"Sailboat Tack"</comment>
   </data>
   <data name="78bb42f52807b465b75827fb9bc63885e0f88c3b78dd5a3a6d40dfbfe7e54129" xml:space="preserve">
     <value>相同固件</value>
@@ -13629,6 +13829,10 @@ gps_point：跟踪单个地面点</value>
     <value>平滑移动</value>
     <comment>"Smooth movement"</comment>
   </data>
+  <data name="5cca814f1d12d4d8ce29d9f9ac6cfc1a58c81d47fd6f3663ee49367437b86bc2" xml:space="preserve">
+    <value>启用热气流滑翔</value>
+    <comment>"Soaring Enable"</comment>
+  </data>
   <data name="aad09c4a75f5edd3b4a82b1cef507144c23ea08bf103b4041b0827dc17c4cdc6" xml:space="preserve">
     <value>软件版本/CRC64</value>
     <comment>"Software version/CRC64"</comment>
@@ -13728,6 +13932,10 @@ gps_point：跟踪单个地面点</value>
   <data name="9a085dd854f03306988189d9b57c89b54a9303bdbba275ea9fc5739d64e3b50c" xml:space="preserve">
     <value>运动</value>
     <comment>"Sport"</comment>
+  </data>
+  <data name="a23b76bbc9128f14f93d25bc473c1e80498d22f1fca59bdca861e153603b6f46" xml:space="preserve">
+    <value>启用喷洒器</value>
+    <comment>"Sprayer Enable"</comment>
   </data>
   <data name="15e73b7ed650250d48503741f3ddd4e049c2eff04528dc1cb8cdcb1a8184b4f3" xml:space="preserve">
     <value>应答机编码</value>
@@ -13909,6 +14117,10 @@ gps_point：跟踪单个地面点</value>
     <value>停止录制</value>
     <comment>"Stop Recording"</comment>
   </data>
+  <data name="dfbe9b925d973ab828d0bf3d270d12d90b9a66c8c1b5a5fae7038006750c6647" xml:space="preserve">
+    <value>停止／重启脚本</value>
+    <comment>"Stop-Restart Scripting"</comment>
+  </data>
   <data name="264e4eb05e65809695e3cff642d54aee255f028b0e7bfb54bf0d9e909f824270" xml:space="preserve">
     <value>样式： </value>
     <comment>"Style: "</comment>
@@ -14003,6 +14215,10 @@ Acc：当前测定位置的精度
     <value>倾斜盘设置</value>
     <comment>"Swashplate Setup"</comment>
   </data>
+  <data name="fae4337b80155d76546b38e494b9864fb4944e6df74bd64d10fc10aede06c41f" xml:space="preserve">
+    <value>切换外部 AHRS</value>
+    <comment>"SwitchExternalAHRS"</comment>
+  </data>
   <data name="1145c4b99d182060fb74f19daaa64f7093e8b1eb3b2a681692f74c35213d54c5" xml:space="preserve">
     <value>同步任意</value>
     <comment>"Sync Any"</comment>
@@ -14019,6 +14235,10 @@ Acc：当前测定位置的精度
     <value>TAK IP 端口已被占用，是否有其他应用正在使用？</value>
     <comment>"TAK IP Port in use. Is another app on this system already using it?"</comment>
   </data>
+  <data name="49386d735f3273dee110355776d6b7893c7bf2ed6d390671ce78384276881817" xml:space="preserve">
+    <value>起飞模式</value>
+    <comment>"TAKEOFF Mode"</comment>
+  </data>
   <data name="54cef68d92253bcb1b513720a5c167ab2300855ed426c2290d77fbad6404d826" xml:space="preserve">
     <value>地形剖面</value>
     <comment>"TERRAIN PROFILE"</comment>
@@ -14027,9 +14247,21 @@ Acc：当前测定位置的精度
     <value>临时飞行限制</value>
     <comment>"TFR's"</comment>
   </data>
+  <data name="8f05b1ac6c6f20e4e1d88d65fbc3e8becffc7d68d85aa3147b279b9eb9bb3003" xml:space="preserve">
+    <value>抛投起飞模式</value>
+    <comment>"THROW Mode"</comment>
+  </data>
+  <data name="a17da7ac37aaeb94a232ea30d69c0eeb0b148946bdf0ad8b21557192ab4e92e7" xml:space="preserve">
+    <value>训练模式</value>
+    <comment>"TRAINING Mode"</comment>
+  </data>
   <data name="995703c6d5f4bedd56369cc60317fe89aa5285ceb74aaed54aa324fa4ef75483" xml:space="preserve">
     <value>翻正自救</value>
     <comment>"TURTLE"</comment>
+  </data>
+  <data name="3eac2501ea0ccb0489b96339f0fca8be7fbdc1d54abf0caf56ec8b9a0f52c1d6" xml:space="preserve">
+    <value>翻正自救模式</value>
+    <comment>"TURTLE Mode"</comment>
   </data>
   <data name="84dfcd998ffe73531f704c0a279f6269a7f10a5d9babc707fdac94a3adf742ba" xml:space="preserve">
     <value>发射系统故障</value>
@@ -14934,6 +15166,10 @@ Acc：当前测定位置的精度
     <value>模式过渡失败，已超时</value>
     <comment>"Transition failed, exceeded time limit"</comment>
   </data>
+  <data name="c2598fb4eb9f7b35d7d57172b5c3a527511e553ff85444864d205792986ba4dd" xml:space="preserve">
+    <value>遥控器调参</value>
+    <comment>"Transmitter Tuning"</comment>
+  </data>
   <data name="2106af6f94acfcb0921ea3ad5defc1cddfec1ad30476f4db082ab95952462051" xml:space="preserve">
     <value>应答机</value>
     <comment>"Transponder"</comment>
@@ -15017,6 +15253,10 @@ Acc：当前测定位置的精度
   <data name="b91f45d2ed1b2a2e2a8df75b3cf3ff428dc3854ef2ada69104fee2fff9b8cca3" xml:space="preserve">
     <value>触发方式</value>
     <comment>"Trigger Method"</comment>
+  </data>
+  <data name="b090baaac3e09a87bb568deb59453e9747b6faf2672241ba642626fcc158570b" xml:space="preserve">
+    <value>重新读取模式开关</value>
+    <comment>"Trigger re-reading of mode switch"</comment>
   </data>
   <data name="f7ea390ded0b112ca1b1243eb10a3bb6fc0d476996b7eb95ad257fb4e1f74719" xml:space="preserve">
     <value>触发相机</value>
@@ -15432,6 +15672,10 @@ Acc：当前测定位置的精度
     <value>垂直速度： </value>
     <comment>"VSpeed: "</comment>
   </data>
+  <data name="be7385ca72501c5202fc23d8ca88268e914fa0ead7584fa407e90a4f79dfd4c7" xml:space="preserve">
+    <value>垂直起降前向油门</value>
+    <comment>"VTOL Forward Throttle"</comment>
+  </data>
   <data name="8e37953d23daca5ff01b8282c33f4e0a2152f1d1885f94c06418617e3ee1d24e" xml:space="preserve">
     <value>数值</value>
     <comment>"Value"</comment>
@@ -15721,6 +15965,14 @@ http://www.magnetic-declination.com/</value>
     <value>维基文档</value>
     <comment>"Wiki"</comment>
   </data>
+  <data name="54a6602785a2fe7c139011442707e8e9158b4d1b5fec4b36822449e1844c00d9" xml:space="preserve">
+    <value>绞盘控制</value>
+    <comment>"Winch Control"</comment>
+  </data>
+  <data name="6827aba2b44f2d82ac2e302857bf4e54a8dccb818162f797e94eaa95954e7094" xml:space="preserve">
+    <value>启用绞盘</value>
+    <comment>"Winch Enable"</comment>
+  </data>
   <data name="36d8f16468e0b6db6dacd36c59cd3f16be77a15afbe4b04e23d9ff7249f751d4" xml:space="preserve">
     <value>风向 (°)</value>
     <comment>"Wind Direction (Deg)"</comment>
@@ -15956,6 +16208,18 @@ http://www.magnetic-declination.com/</value>
   <data name="138cd9069edf83e1302a1a7ccae742975a6df7db499ed37aca45708885cbf116" xml:space="preserve">
     <value>零高度警告</value>
     <comment>"Zero Altitude Warning"</comment>
+  </data>
+  <data name="08e8badaf86978aea1eec50572d9e10ca709d1ade138cc6f41600a4df1f5d1ef" xml:space="preserve">
+    <value>自动折线航行</value>
+    <comment>"ZigZag Auto"</comment>
+  </data>
+  <data name="f7697a58622aa0e2c718586aee1d6898768e5aea2abe7c7a2ac24b65d4f5cacd" xml:space="preserve">
+    <value>折线航行模式</value>
+    <comment>"ZigZag Mode"</comment>
+  </data>
+  <data name="0f6d781c7653149ab7e5923ba53e586b37c25dd0b5a08cd257d1ccbad09fc703" xml:space="preserve">
+    <value>保存折线航点</value>
+    <comment>"ZigZag SaveWP"</comment>
   </data>
   <data name="cc4964d94ff421da29bb39b9c274e5c03dbc3204ebec4f66fc36d234dcb88234" xml:space="preserve">
     <value>折线航行</value>

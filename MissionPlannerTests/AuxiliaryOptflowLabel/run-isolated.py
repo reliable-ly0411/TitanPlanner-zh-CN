@@ -14,6 +14,7 @@ def main():
     parser.add_argument('--mcs', default='mcs')
     parser.add_argument('--mono', default='mono')
     parser.add_argument('--actions-source', type=Path, default=ROOT / 'Controls/FlightDataActions.cs')
+    parser.add_argument('--fixture', type=Path, default=Path(__file__).with_name('Fixture.cs.txt'))
     args = parser.parse_args()
     px4_metadata = ROOT / 'ParameterFactMetaData.xml'
     if 'RC6_OPTION' in px4_metadata.read_text(encoding='utf-8-sig'):
@@ -57,7 +58,7 @@ def main():
         subprocess.run([args.mcs, '-nologo', '-langversion:latest', '-r:System.Drawing', '-r:System.Windows.Forms', '-r:System.Xml',
                         '-out:' + str(exe), '-resource:' + str(neutral) + ',MissionPlanner.Utilities.Resources.UiText.resources',
                         str(ROOT / 'ExtLibs/Utilities/UiText.cs'), str(extracted),
-                        str(Path(__file__).with_name('Fixture.cs.txt'))], check=True)
+                        str(args.fixture)], check=True)
         subprocess.run([args.mono, str(exe), str(ROOT / 'ParameterMetaDataBackup.xml')], check=True)
 
 

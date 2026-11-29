@@ -19,11 +19,13 @@ partial class Fixture
 
     private static void CheckCatalog()
     {
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
         foreach (string firmware in new[] { "ArduCopter2", "ArduPlane", "ArduRover", "ArduSub", "PX4",
             "ArduTracker", "Blimp", "Plugin", "", null })
         foreach (bool chinese in new[] { false, true })
         {
-            bool applies = chinese && (firmware == "ArduCopter2" || firmware == "ArduPlane" || firmware == "ArduRover");
+            bool applies = chinese && (firmware == "ArduCopter2" || firmware == "ArduPlane" ||
+                firmware == "ArduRover" || firmware == "ArduSub");
             Check(FormatAuxiliaryOption(firmware, 164, Raw, chinese) == (applies ? Bilingual : Raw), "Wrong logging translation " + firmware);
             Check(FormatAuxiliaryOption(firmware, 163, Raw, chinese) == Raw, "Wrong logging ID must stay raw");
             Check(FormatAuxiliaryOption(firmware, 165, Raw, chinese) == Raw, "Neighboring ID must stay raw");
@@ -52,7 +54,7 @@ partial class Fixture
             window.Controls.Add(combo);
             ConfigureAuxiliaryDisplay(combo);
             window.Show();
-            foreach (var firmware in new[] { "ArduCopter2", "ArduRover", "ArduPlane", "PX4", "ArduCopter2" })
+            foreach (var firmware in new[] { "ArduCopter2", "ArduRover", "ArduPlane", "ArduSub", "PX4", "ArduCopter2" })
             {
                 _auxFunctionsFirmware = firmware;
                 bool applies = chinese && firmware != "PX4";

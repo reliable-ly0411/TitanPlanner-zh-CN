@@ -12,6 +12,7 @@ XMLs each provide the exact option `164:Pause Stream Logging`:
 
 See the [pinned ArduPilot metadata](https://github.com/ArduPilot/ardupilot/blob/7250f9d47a89c7859b63f09d18a1c401a9358657/libraries/RC_Channel/RC_Channel.cpp#L234)
 and [logger declaration](https://github.com/ArduPilot/ardupilot/blob/7250f9d47a89c7859b63f09d18a1c401a9358657/libraries/AP_Logger/AP_Logger.h#L214-L219).
+The [Sub 4.7.3 metadata source](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/RC_Channel/RC_Channel.cpp#L235) also declares the exact option for Sub.
 The caption preserves “stream logging”; it does not imply all logging stops.
 This change only decorates exact matches on the reviewed vehicle families in
 Enhanced Simplified Chinese. It does not add options or invoke them.
