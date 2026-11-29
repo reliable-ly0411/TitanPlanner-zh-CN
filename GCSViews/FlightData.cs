@@ -6142,8 +6142,10 @@ namespace MissionPlanner.GCSViews
         {
             tableLayoutPanelQuick.SuspendLayout();
 
-            // Clear all existing controls
-            tableLayoutPanelQuick.Controls.Clear();
+            // Dispose replaced cells to release their native windows and tooltips.
+            var controls = tableLayoutPanelQuick.Controls;
+            for (int i = controls.Count - 1; i >= 0; i--)
+                controls[i].Dispose();
 
             tableLayoutPanelQuick.ColumnCount = Math.Max(1, int.Parse(cols));
             tableLayoutPanelQuick.RowCount = Math.Max(1, int.Parse(rows));
