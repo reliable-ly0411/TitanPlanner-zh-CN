@@ -118,55 +118,14 @@ namespace MissionPlanner.Controls.PreFlight
 
         private static string PresentSource(string key)
         {
-            switch (key)
-            {
-                case "gpsstatus":
-                case "gpshdop":
-                case "gpsvdop":
-                case "satcount":
-                case "roll":
-                case "pitch":
-                case "yaw":
-                case "alt":
-                case "airspeed":
-                case "groundspeed":
-                case "rpm1":
-                case "rpm2":
-                // VIBRATION exposes the three raw clipping counters.
-                case "vibeclip0":
-                case "vibeclip1":
-                case "vibeclip2":
-                case "battery_voltage":
-                case "wp_dist":
-                case "armed":
-                case "ahrs2_alt":
-                case "ahrs2_lat":
-                case "ahrs2_lng":
-                case "ahrs2_pitch":
-                case "ahrs2_roll":
-                case "ahrs2_yaw":
-                case "hygrotemp1":
-                case "hygrohumi1":
-                case "hygrotemp2":
-                case "hygrohumi2":
-                // RADIO / RADIO_STATUS map these counters directly in CurrentState.
-                case "linkqualitygcs":
-                case "txbuffer":
-                case "rxerrors":
-                case "fixedp":
-                // Reuse reviewed display text for the original reported system values.
-                case "load":
-                case "freemem":
-                case "i2cerrors":
-                    string caption = TelemetryFieldPresentation.FieldLabel(key);
-                    if (!caption.StartsWith(key + " (", StringComparison.Ordinal))
-                        return key;
-                    // If the localized description is missing, leave the source field unchanged.
-                    foreach (char ch in caption)
-                        if (ch >= '\u4e00' && ch <= '\u9fff')
-                            return caption;
-                    break;
-            }
+            // PARAM and fields without a reviewed caption are shown by their original key.
+            string caption = TelemetryFieldPresentation.SourceFieldLabel(key);
+            if (!caption.StartsWith(key + " (", StringComparison.Ordinal))
+                return key;
+            foreach (char ch in caption)
+                if (ch >= '\u4e00' && ch <= '\u9fff')
+                    return caption;
+
             return key;
         }
 
@@ -209,32 +168,9 @@ namespace MissionPlanner.Controls.PreFlight
 
         private static string PresentColor(string token)
         {
-            switch (token)
-            {
-                case "Black": return token + " · 黑色";
-                case "Blue": return token + " · 蓝色";
-                case "Brown": return token + " · 棕色";
-                case "Cyan": return token + " · 青色";
-                case "DarkGreen": return token + " · 深绿色";
-                case "DarkRed": return token + " · 深红色";
-                case "Gold": return token + " · 金色";
-                case "Gray": return token + " · 灰色";
-                case "Green": return token + " · 绿色";
-                case "LightBlue": return token + " · 浅蓝色";
-                case "LightGray": return token + " · 浅灰色";
-                case "LightGreen": return token + " · 浅绿色";
-                case "Lime": return token + " · 亮绿色";
-                case "Magenta": return token + " · 品红";
-                case "Orange": return token + " · 橙色";
-                case "OrangeRed": return token + " · 橙红色";
-                case "Purple": return token + " · 紫色";
-                case "Red": return token + " · 红色";
-                case "Silver": return token + " · 银色";
-                case "Transparent": return token + " · 透明";
-                case "White": return token + " · 白色";
-                case "Yellow": return token + " · 黄色";
-                default: return token;
-            }
+            var resource = "HUD color: " + token;
+            var caption = UiText.Translate(resource);
+            return caption == resource ? token : caption;
         }
 
         private static int ColorSwatchWidth(ComboBox combo)
