@@ -8,7 +8,10 @@ using System.Threading;
 using System.Windows.Forms;
 using System.Xml.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using MainV2 = MissionPlanner.MainV2;
+using MAVLinkInterface = MissionPlanner.MAVLinkInterface;
 using MissionPlanner.ArduPilot;
+using MissionPlanner.Comms;
 using MissionPlanner.Controls;
 using MissionPlanner.Utilities;
 
@@ -46,6 +49,81 @@ namespace MissionPlannerTests.Controls
                 Assert.AreEqual(0, missing.Count, "Untranslated real firmware modes: " + string.Join(", ", missing));
             }
             finally { CultureInfo.CurrentUICulture = previous; }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void ConfiguredModeRowsFollowSelectedVehicleOnAnOpenLink()
+        {
+            Exception error = null;
+            var thread = new Thread(() =>
+            {
+                var originalLink = MainV2.comPort;
+                try
+                {
+                    using (var link = new MAVLinkInterface())
+                    using (var replay = new CommsInjection())
+                    {
+                        try
+                        {
+                            link.BaseStream = replay;
+                            MainV2.comPort = link;
+                            link.compidcurrent = 1;
+                            var copter = link.MAVlist[31, 1];
+                            copter.aptype = MAVLink.MAV_TYPE.QUADROTOR;
+                            copter.cs.firmware = Firmwares.ArduCopter2;
+                            var helicopter = link.MAVlist[32, 1];
+                            helicopter.aptype = MAVLink.MAV_TYPE.HELICOPTER;
+                            helicopter.cs.firmware = Firmwares.ArduCopter2;
+                            var rover = link.MAVlist[33, 1];
+                            rover.aptype = MAVLink.MAV_TYPE.GROUND_ROVER;
+                            rover.cs.firmware = Firmwares.ArduRover;
+
+                            copter.param.Add(new MAVLink.MAVLinkParam("FLTMODE1", 0, MAVLink.MAV_PARAM_TYPE.REAL32));
+                            copter.param.Add(new MAVLink.MAVLinkParam("FLTMODE2", 5, MAVLink.MAV_PARAM_TYPE.REAL32));
+                            helicopter.param.Add(new MAVLink.MAVLinkParam("FLTMODE1", 1, MAVLink.MAV_PARAM_TYPE.REAL32));
+                            helicopter.param.Add(new MAVLink.MAVLinkParam("FLTMODE2", 0, MAVLink.MAV_PARAM_TYPE.REAL32));
+                            rover.param.Add(new MAVLink.MAVLinkParam("MODE1", 4, MAVLink.MAV_PARAM_TYPE.REAL32));
+
+                            using (var form = new Form())
+                            using (var menu = new MenuStrip())
+                            using (var host = new ToolStripVehicleState())
+                            {
+                                form.Controls.Add(menu);
+                                menu.Items.Add(host);
+                                form.Show();
+                                const BindingFlags hidden = BindingFlags.Instance | BindingFlags.NonPublic;
+                                var hostType = typeof(ToolStripVehicleState);
+                                ((System.Windows.Forms.Timer)hostType.GetField("_updateTimer", hidden).GetValue(host)).Stop();
+                                var tick = hostType.GetMethod("UpdateTimer_Tick", hidden);
+                                var button = hostType.GetField("_modeDropdown", hidden).GetValue(host);
+                                var configured = button.GetType().GetField("_fltModes", hidden);
+
+                                void CheckRows(uint sysid, params string[] expected)
+                                {
+                                    link.sysidcurrent = sysid;
+                                    Assert.AreEqual(sysid, link.MAV.sysid, "Selected replay vehicle");
+                                    tick.Invoke(host, new object[] { null, EventArgs.Empty });
+                                    var actual = (List<string>)configured.GetValue(button);
+                                    CollectionAssert.AreEqual(expected, actual,
+                                        $"Vehicle {sysid}: expected [{string.Join(", ", expected)}], actual [{string.Join(", ", actual)}]");
+                                }
+
+                                CheckRows(31, "Stabilize", "Loiter");
+                                CheckRows(32, "Acro", "Stabilize");
+                                CheckRows(33, "Hold");
+                                CheckRows(31, "Stabilize", "Loiter");
+                            }
+                        }
+                        finally { MainV2.comPort = originalLink; }
+                    }
+                }
+                catch (Exception ex) { error = ex; }
+            }) { IsBackground = true };
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+            Assert.IsTrue(thread.Join(TimeSpan.FromSeconds(30)), "Vehicle switch fixture timed out");
+            if (error != null) Assert.Fail(error.ToString());
         }
 
         [DataTestMethod]
