@@ -596,6 +596,10 @@
     <value>AES 密钥</value>
     <comment>"AES Key"</comment>
   </data>
+  <data name="d9508c94a7759156fc9e978ab6db340a70cfdc90e85d166c1c4482a11372db24" xml:space="preserve">
+    <value>AHRS 自动微调</value>
+    <comment>"AHRS AutoTrim"</comment>
+  </data>
   <data name="d45f863916dd6fc99a4bd3997941c3ce70d876bca30966b3c77afe56294c58dd" xml:space="preserve">
     <value>AIR_SPEED 是电台间的空中数据速率，单位为 kbps。例如 128 表示 128 kbps，最大 192，最小 2。不建议低于 16，否则跳频和时分复用同步耗时过长。</value>
     <comment>"AIR_SPEED is the inter-radio data rate in rounded kbps. So 128 means 128kbps. Max is 192, min is 2. I would not recommend values below 16 as the frequency hopping and tdm sync times get too long. "</comment>
@@ -759,6 +763,10 @@
   <data name="bce13c9dd9599e8464b9b60afab4c5be70d1ca7ae5d474a3b0237f7fd4d2830b" xml:space="preserve">
     <value>特技模式指数</value>
     <comment>"Acro Expo"</comment>
+  </data>
+  <data name="04b36620b34701d78743686e54fcd2ff90f1059296821961ed4c4fca5f3a21c0" xml:space="preserve">
+    <value>特技模式训练辅助</value>
+    <comment>"Acro Trainer"</comment>
   </data>
   <data name="64cff1319d2fd2cbb7a1e84ccecf22c1cc07b24435cdb522f8c0aa525d6002a6" xml:space="preserve">
     <value>操作</value>
@@ -1220,6 +1228,10 @@
     <value>测试电机前请解锁电机。</value>
     <comment>"Arm motors before testing motors."</comment>
   </data>
+  <data name="54d3c45823b512aac13e3f76f1b1f171eda612ba9177befaf0fbf9270223e697" xml:space="preserve">
+    <value>解锁／电机紧急停止</value>
+    <comment>"Arm/Emergency Motor Stop"</comment>
+  </data>
   <data name="bc70606dc44fff96e8454688ce50f6331124849ccd8620bb1dac0d16eb5520ce" xml:space="preserve">
     <value>解锁：检测到 ADS-B 冲突风险</value>
     <comment>"Arm: ADSB threat detected"</comment>
@@ -1300,6 +1312,30 @@
     <value>解锁：正在等待遥控信号</value>
     <comment>"Arm: Waiting for RC"</comment>
   </data>
+  <data name="33623fdb6555a85b9207b6199e13ee2c403da3292853bb1accd0ce9d629adb24" xml:space="preserve">
+    <value>解锁／上锁</value>
+    <comment>"ArmDisarm"</comment>
+  </data>
+  <data name="5c2aa4379b9129dc1e814ab4c5f1f76208695cd25cb0b89d7ec9754c8da4260e" xml:space="preserve">
+    <value>解锁／上锁（4.2 及以后）</value>
+    <comment>"ArmDisarm (4.2 and higher)"</comment>
+  </data>
+  <data name="371375786ccada1e006e93be12c4f52a4910cba691e3d4799bb056e25119386f" xml:space="preserve">
+    <value>解锁／上锁（含零油门姿态稳定）</value>
+    <comment>"ArmDisarm with AirMode"</comment>
+  </data>
+  <data name="4af56c9ac24e736da4e389fb7e75481f1a88e8077f9f401f20d31b076003f007" xml:space="preserve">
+    <value>解锁／上锁（含零油门姿态稳定，4.2 及以后）</value>
+    <comment>"ArmDisarm with AirMode  (4.2 and higher)"</comment>
+  </data>
+  <data name="d07478fe5ae0d6b9fc04e46cd440fd41f208b874bb43f1d6147254c19b10f5aa" xml:space="preserve">
+    <value>QuadPlane 解锁／上锁（含零油门姿态稳定）</value>
+    <comment>"ArmDisarm with Quadplane AirMode"</comment>
+  </data>
+  <data name="75b52305ed212f5eecba9de9e784d5c2f0690328141c4807407f2c4561b7bfa2" xml:space="preserve">
+    <value>QuadPlane 解锁／上锁（含零油门姿态稳定，4.2 及以后）</value>
+    <comment>"ArmDisarm with Quadplane AirMode (4.2 and higher)"</comment>
+  </data>
   <data name="b65bdb2a7d8428e0a286f416741a3946f1275391503108958afeb596423ed75a" xml:space="preserve">
     <value>已解锁</value>
     <comment>"Armed"</comment>
@@ -1333,6 +1369,14 @@
     <value>高度 (WGS84)</value>
     <comment>"Atitude (WGS84)"</comment>
   </data>
+  <data name="d689df7d235c8c0ecebdec375b9912ecf2892b019d156047fa7cbf7facf1747e" xml:space="preserve">
+    <value>姿态控制加速度限制</value>
+    <comment>"AttCon Accel Limits"</comment>
+  </data>
+  <data name="262f691862b12840ff82d28e976c65ff9d5afc157d138fd852dcc59ee860d5a2" xml:space="preserve">
+    <value>姿态控制前馈</value>
+    <comment>"AttCon Feed Forward"</comment>
+  </data>
   <data name="fd25050b12a3900467e6be5901d3c695be6f4ba3af27f8dfa16dc01a81f8face" xml:space="preserve">
     <value>正在尝试自动失效保护恢复</value>
     <comment>"Attempting auto failsafe recovery"</comment>
@@ -1364,6 +1408,10 @@
   <data name="9fb389d1b85829f0fa8a83a037c15bc6d219c75b0b8758a9b2c29f0afff03738" xml:space="preserve">
     <value>自动检测</value>
     <comment>"Auto Detect"</comment>
+  </data>
+  <data name="67d4622a38bf356833c1d883a28782378edd868a9e2dee41a9239c1de7a082c6" xml:space="preserve">
+    <value>重置自动任务进度</value>
+    <comment>"Auto Mission Reset"</comment>
   </data>
   <data name="b7007b9741b932ba4d90b4ad9326323c6e6572ab7196cf5c917f8c7ee47c75c2" xml:space="preserve">
     <value>自动模式（领航机除外）</value>
@@ -2989,6 +3037,14 @@ Ctrl+O 从文件加载</value>
     <value>绞盘</value>
     <comment>"Copter TUNE: Winch"</comment>
   </data>
+  <data name="e59eff8ad6fd9b3e63074ca3298fdc39a675d51dfb1e3b332d15b4543a816d1e" xml:space="preserve">
+    <value>零油门姿态稳定</value>
+    <comment>"Copter auxiliary: AirMode"</comment>
+  </data>
+  <data name="4b7d2d8ec9b2c0db52e8ebd0d452a9a34bb4b832fe1788d7f7cefb03e4a115f5" xml:space="preserve">
+    <value>定点悬停模式</value>
+    <comment>"Copter auxiliary: LOITER Mode"</comment>
+  </data>
   <data name="e21f935f11d7e966dbbae78da9daa378fe8142a14e7c0cd7434183005faa6c5c" xml:space="preserve">
     <value>复制</value>
     <comment>"Copy"</comment>
@@ -3163,6 +3219,10 @@ Ctrl+O 从文件加载</value>
   <data name="12397ba813ee2d723ba29d14a67eea15bc75ddcf99ad07eeb843f40ff7ed2196" xml:space="preserve">
     <value>横向视场</value>
     <comment>"Cross fov"</comment>
+  </data>
+  <data name="7444a96c27394fc4d0006d4fc36abd7b135d493bc7f047dd65f89b1de208fac9" xml:space="preserve">
+    <value>蝶式减速选择</value>
+    <comment>"Crow Select"</comment>
   </data>
   <data name="2780504b90aa249c8583a49f680dbd671c84c01e6e923f51341416c4bf3abd47" xml:space="preserve">
     <value>巡航</value>
@@ -3424,6 +3484,10 @@ Ctrl+O 从文件加载</value>
     <value>禁用</value>
     <comment>"Disable"</comment>
   </data>
+  <data name="00edf093a324a14429178536f2302ab7e1b7329cc68b5216f31dc6a076168d45" xml:space="preserve">
+    <value>禁用空速数据参与控制</value>
+    <comment>"Disable Airspeed Use"</comment>
+  </data>
   <data name="b52d83032b529ae650a4e1c3fab04e9bf69c0e3f1beeb7fe44304984101dad0e" xml:space="preserve">
     <value>禁用游戏杆</value>
     <comment>"Disable Joystick"</comment>
@@ -3439,6 +3503,10 @@ Ctrl+O 从文件加载</value>
   <data name="a42179fb9edb832e07b6c07279755f014f4fb5e512a16e4c80f32f9dee7fbbdc" xml:space="preserve">
     <value>转发已禁用</value>
     <comment>"Disabled forwarding"</comment>
+  </data>
+  <data name="0449aa195af99b148f7e64c9d8ab2e20ecba3dd1dbe8a43025d6c2dee335b553" xml:space="preserve">
+    <value>上锁</value>
+    <comment>"Disarm"</comment>
   </data>
   <data name="4cb5f837873e8a00085ab384176bf09a17138764db91f3567525c1ec50b8a880" xml:space="preserve">
     <value>锁定（领航机除外）</value>
@@ -4125,6 +4193,10 @@ Ctrl+O 从文件加载</value>
     <value>启用 CAN</value>
     <comment>"Enable CAN"</comment>
   </data>
+  <data name="6b736960c5236419cafbbc2427e40e3a40eaf332a0ba2fa8c06d351efd569a2d" xml:space="preserve">
+    <value>启用固定翼自动调参</value>
+    <comment>"Enable FW Autotune"</comment>
+  </data>
   <data name="96b5606daaed9bba7ece1c78af88c76b64cc2d151ea682911939eb889e23613c" xml:space="preserve">
     <value>根据指定条件启用自定义警报</value>
     <comment>"Enable custom warnings based on a set of conditions"</comment>
@@ -4645,6 +4717,10 @@ Ctrl+O 从文件加载</value>
     <value>固定翼增稳 A 模式</value>
     <comment>"FBWA Mode"</comment>
   </data>
+  <data name="9842f29284341b23f646877ea2759622917dfb16bf1dc4c865f2f125b2ff6b44" xml:space="preserve">
+    <value>FBWA 尾轮式起飞输入</value>
+    <comment>"FBWA taildragger takeoff mode"</comment>
+  </data>
   <data name="57e3812d342fc72f2e36f876ad91f18ca5d1ccd75fc9179471e40156a144aef2" xml:space="preserve">
     <value>FBWA 已进入尾轮起飞模式</value>
     <comment>"FBWA tdrag mode"</comment>
@@ -4664,6 +4740,10 @@ Ctrl+O 从文件加载</value>
   <data name="15fde6edd95f7323f1edd158fc777082ea5bed5cced87eed157c7655a4704bbf" xml:space="preserve">
     <value>FFT 设置</value>
     <comment>"FFT Setup"</comment>
+  </data>
+  <data name="3fa5cacb648a7acd8fdc6d221c725aae82d806b14db9b9726810b3f1154fdcf8" xml:space="preserve">
+    <value>FFT 陷波调谐</value>
+    <comment>"FFT Tune"</comment>
   </data>
   <data name="e2a651b1196f648cc850f8cd5d2385c81d335688f6e6aeb5c463260fe57c713c" xml:space="preserve">
     <value>FFT 点数 = 2 的 n 次方，n 为此处数值（填 10 表示 1024 点）。</value>
@@ -5504,6 +5584,18 @@ Ctrl+O 从文件加载</value>
     <value>强制校准罗盘</value>
     <comment>"Force Compass Cal"</comment>
   </data>
+  <data name="1cb9376beb98b2ff87dd6d2ea102191de2af26281a1f915987f2093b51827542" xml:space="preserve">
+    <value>强制将失效保护动作设为 FBWA</value>
+    <comment>"Force FS Action to FBWA"</comment>
+  </data>
+  <data name="3b7556e2893f8ab0938706de3abdc77e486c98a92228cff03d265f8a9596bc3e" xml:space="preserve">
+    <value>强制标记为飞行中</value>
+    <comment>"Force IS_Flying"</comment>
+  </data>
+  <data name="374ef4e0cbbe8a9b8576aa63f30f2cd50fa8a4ad66f02d0de198eca8b2c32a33" xml:space="preserve">
+    <value>强制启用滑翔失效保护动作</value>
+    <comment>"Force-enable Glide failsafe action"</comment>
+  </data>
   <data name="2f343666aaa88c44430b12e6ab8a29591a069de76541125e83ff1b5acc367bf2" xml:space="preserve">
     <value>格式</value>
     <comment>"Format"</comment>
@@ -5631,6 +5723,14 @@ Ctrl+O 从文件加载</value>
   <data name="8264bf809b441943ea748bbb29d126277559b7689826f3734e03e653c38e26f6" xml:space="preserve">
     <value>检测到 GPS 2：u-blox</value>
     <comment>"GPS 2: detected u-blox"</comment>
+  </data>
+  <data name="4a3730b23a282622c477dd503fa8645826b534be3351e7a9b2e0b975bf30349d" xml:space="preserve">
+    <value>禁用 GPS</value>
+    <comment>"GPS Disable"</comment>
+  </data>
+  <data name="7799e3cc38d84779f9f3a491c5ed23803f10ae719d652f2f90eb855b4656a0cc" xml:space="preserve">
+    <value>禁用 GPS 航向</value>
+    <comment>"GPS Disable Yaw"</comment>
   </data>
   <data name="86df94368f2287b5d977e48067c3e5dcfaa1544dc8d0c92aced16e8a1cb9d1e7" xml:space="preserve">
     <value>GPS 信号异常</value>
@@ -5807,6 +5907,10 @@ Ctrl+O 从文件加载</value>
   <data name="3ff2c64a53559b95aa24aba0fb1dd02f28255979fadcc27ee4dc080305ceb431" xml:space="preserve">
     <value>生成密钥</value>
     <comment>"Generate Key"</comment>
+  </data>
+  <data name="1ade60abe93f5cfce908a10bb2d1b474f024779843faba4bb1f2ef06f277d3c7" xml:space="preserve">
+    <value>发电机控制</value>
+    <comment>"Generator"</comment>
   </data>
   <data name="a9d162ebccd19a70f781ddf7a8f7d473c1fc6e67c79158433c40e60a87b2d20f" xml:space="preserve">
     <value>发电机侧母线电压 (V)</value>
@@ -7769,6 +7873,10 @@ Ctrl+O 从文件加载</value>
     <value>HUD 标题</value>
     <comment>"Hud Header"</comment>
   </data>
+  <data name="e7ad388a570021f97e27918c06702ac683fca7a1468b8de644e3e2d4cc3e0575" xml:space="preserve">
+    <value>启动／停止内燃机</value>
+    <comment>"ICEngine start / stop"</comment>
+  </data>
   <data name="273813b214de14ae3313988c0cd93209c77e273177f0bec22a86d7161622e9d9" xml:space="preserve">
     <value>ICO：最大 4 MiB，每帧 1–256 像素，最多 64 帧。窗口图标立即生效，重启后保留。</value>
     <comment>"ICO: up to 4 MiB, 1-256 pixels per frame (up to 64 frames). Window icons apply now and on restart."</comment>
@@ -8120,6 +8228,10 @@ Ctrl+O 从文件加载</value>
     <value>无效值 "</value>
     <comment>"Invalid value \""</comment>
   </data>
+  <data name="0c4475a0c337e14cb43703a46ce29618e8bcc464b0d0046384be50a4de3a8a6d" xml:space="preserve">
+    <value>启用倒飞</value>
+    <comment>"InvertedFlight Enable"</comment>
+  </data>
   <data name="fddd48f744a19c3049c2f2ced2acdb26789f04e1577edabb2b790cbac5a54a22" xml:space="preserve">
     <value>这是 Bebop2 吗？</value>
     <comment>"Is this Bebop2?"</comment>
@@ -8227,6 +8339,18 @@ Ctrl+O 从文件加载</value>
   <data name="59cdaa26dd9dcd4cbcded97a7b91029b396bcfdbfd927356facbeb163283a3df" xml:space="preserve">
     <value>键盘快捷键</value>
     <comment>"Keyboard Shortcuts"</comment>
+  </data>
+  <data name="2e834dcc8cca53f00886387eabce86e513418da35424d4cf9257a1324841fd76" xml:space="preserve">
+    <value>禁用 IMU 1</value>
+    <comment>"KillIMU1"</comment>
+  </data>
+  <data name="36b3b8e753fb9dd03fed5b0d64c5d69a16a8b4e1c51f54ec646b764d16943980" xml:space="preserve">
+    <value>禁用 IMU 2</value>
+    <comment>"KillIMU2"</comment>
+  </data>
+  <data name="0b0f92ca2119b26daba934dd0c32870ee27feb8a993344505b6a51e3993f9d30" xml:space="preserve">
+    <value>禁用 IMU 3</value>
+    <comment>"KillIMU3"</comment>
   </data>
   <data name="aff22143c746e43f9ca144df7425ea15a2bb4fc09dc107ee5c7b7e47d0aaefac" xml:space="preserve">
     <value>剩余公里数</value>
@@ -8728,6 +8852,14 @@ Ctrl+O 从文件加载</value>
   <data name="065d447db85d5b42807bc78eb2535dd939c46ad59784d965ce95e4656c77859d" xml:space="preserve">
     <value>高度过低的航点编号：</value>
     <comment>"Low alt on WP#"</comment>
+  </data>
+  <data name="3c5fb95d59bff8a43696ebeda7fdd1f6935fab856f8e7d867e0fed7f373f5667" xml:space="preserve">
+    <value>Loweheiser 起动电机输入</value>
+    <comment>"Loweheiser starter"</comment>
+  </data>
+  <data name="00dc6a01365108d29850abdbcd96e2b7e2d543ff8e3ae672e046aa81e0c8f4ce" xml:space="preserve">
+    <value>Loweheiser 发电机油门输入</value>
+    <comment>"Loweheiser throttle"</comment>
   </data>
   <data name="7c8107bd5c185722e9bd48bc83c92683214422556edb9604fa01c3d52f54564c" xml:space="preserve">
     <value>手动</value>
@@ -10295,6 +10427,14 @@ Ctrl+O 从文件加载</value>
     <value>多个固件与此飞控匹配。请使用筛选条件缩小范围，选择所需固件。</value>
     <comment>"More than one firmware matches this board. Use the filters to narrow it down to the one you want."</comment>
   </data>
+  <data name="99c4a93ac02a9d4ff1317e091909c2c603f255e8557e68f32e7ccde98a0131b3" xml:space="preserve">
+    <value>电机紧急停止</value>
+    <comment>"Motor Emergency Stop"</comment>
+  </data>
+  <data name="f4a84c42f3362745e7d443cb718aaceea832f1a19b6e72775ef261008c802736" xml:space="preserve">
+    <value>电机联锁</value>
+    <comment>"Motor Interlock"</comment>
+  </data>
   <data name="cde673bf11c8342f228bc30dd81bd38607905211d5307556e333125c946fb86c" xml:space="preserve">
     <value>电机测试：飞控正在初始化</value>
     <comment>"Motor Test: Board initialising"</comment>
@@ -10811,6 +10951,10 @@ Ctrl+O 从文件加载</value>
   <data name="3bd4b923a0f5e24ab6d16910a9c26adbc9dfbfe89125690a3cb6713693220fc7" xml:space="preserve">
     <value>节点 ID</value>
     <comment>"NodeID"</comment>
+  </data>
+  <data name="5388db0ce672fc7357d37636ce9237d649d7c34719e158bec5ca34eefd9c3920" xml:space="preserve">
+    <value>禁用非自动模式地形跟随</value>
+    <comment>"Non Auto Terrain Follow Disable"</comment>
   </data>
   <data name="43f853bbb592860098a76140c1770ee2add66f4720453d64dcf225178e238e57" xml:space="preserve">
     <value>北向位置</value>
@@ -11350,6 +11494,18 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
     <value>平摇</value>
     <comment>"Pan"</comment>
   </data>
+  <data name="e0abd32c57d4a69f598e37375694f94f1fb5bf0a96a5a6d866112ccafca419d7" xml:space="preserve">
+    <value>降落伞三段开关</value>
+    <comment>"Parachute 3pos"</comment>
+  </data>
+  <data name="1164ab431f547cc2e2932f8378f956efa4cdd3c515cabc0dae0440f2c0c1448f" xml:space="preserve">
+    <value>启用降落伞</value>
+    <comment>"Parachute Enable"</comment>
+  </data>
+  <data name="854a7944d563353e8e1f645639d2a28887ae056d3d2e2fd2610123a05a1d40f4" xml:space="preserve">
+    <value>释放降落伞</value>
+    <comment>"Parachute Release"</comment>
+  </data>
   <data name="bd1e95453d46d949cf5113d17ddb02866c945274291871a8bceb8aff5c6136ea" xml:space="preserve">
     <value>降落伞已释放</value>
     <comment>"Parachute already released"</comment>
@@ -11575,6 +11731,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
     <value>固定翼</value>
     <comment>"Plane"</comment>
   </data>
+  <data name="d16a6ee62513ee8986156bf9d7d7cb01270ebc76e2a0bd220cc5d1a5b19d2770" xml:space="preserve">
+    <value>中止固定翼 AUTO 模式着陆</value>
+    <comment>"Plane AUTO Mode Landing Abort"</comment>
+  </data>
   <data name="4a41e75d4678487ff4dc816125b80caef9170dd787e82508fcc711494f59ce00" xml:space="preserve">
     <value>固定翼选项</value>
     <comment>"Plane Options"</comment>
@@ -11582,6 +11742,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
   <data name="898adde4098df4a544ad03747a82094b2437047fb928346293aac17c2a6904c7" xml:space="preserve">
     <value>固定翼集群 - 多链路</value>
     <comment>"Plane Swarm - Multilink"</comment>
+  </data>
+  <data name="9243adec659fbefa4de0493338efef39afa22847adee1357b6c9d2a36a12d073" xml:space="preserve">
+    <value>盘旋模式</value>
+    <comment>"Plane auxiliary: LOITER Mode"</comment>
   </data>
   <data name="3e68c43f3ad280feee094f145a004e289476d66a332a9f8f1a3ede6298a3d0e1" xml:space="preserve">
     <value>仅限固定翼</value>
@@ -12336,6 +12500,10 @@ VLAN 标记</value>
     <value>垂直起降自动调参</value>
     <comment>"QAUTOTUNE"</comment>
   </data>
+  <data name="15711bdbdd6c6f265fcf93575bd75df2bb693af64c3c447da9cd4180f83bdae2" xml:space="preserve">
+    <value>QuadPlane 垂直动力辅助三段控制</value>
+    <comment>"QAssist 3pos"</comment>
+  </data>
   <data name="5eeda7290907b31f786645ef19c25ecac7bdfbbee9619876d40c14fb95a20c43" xml:space="preserve">
     <value>垂直起降悬停</value>
     <comment>"QHOVER"</comment>
@@ -12384,9 +12552,21 @@ VLAN 标记</value>
     <value>四旋翼</value>
     <comment>"Quad"</comment>
   </data>
+  <data name="141cb623505d9696bc28f460051a4ced0450aff55a68f23bd36a90d979a3833a" xml:space="preserve">
+    <value>垂直起降零油门姿态稳定</value>
+    <comment>"QuadPlane auxiliary: AirMode"</comment>
+  </data>
+  <data name="e4059468d17c58d4346de3c55547bcd16a47d1d54372e2ffeb50c921e3ade42a" xml:space="preserve">
+    <value>允许覆盖 QuadPlane 前向油门</value>
+    <comment>"Quadplane Fwd Throttle Override enable"</comment>
+  </data>
   <data name="c3651214431afdc3c1f85125f13d799b76a65d742af355c517cf7c63e52af1d0" xml:space="preserve">
     <value>快速面板着色</value>
     <comment>"QuickPanel Coloring"</comment>
+  </data>
+  <data name="69930509ec5ff3914bb5d6cacbde1053209faaa0789ca34f0f1c8a38f8fc00da" xml:space="preserve">
+    <value>快速调参</value>
+    <comment>"QuickTune"</comment>
   </data>
   <data name="fcd178ce657caa14cda344bad1b1dbd74ce40331fce55677b3ee180f01e33f22" xml:space="preserve">
     <value>原生快速调参已中止</value>
@@ -12459,6 +12639,10 @@ VLAN 标记</value>
   <data name="2309a9992c838137177e968df539541ea13b05d1d60393a6fa61a9640b82a3e8" xml:space="preserve">
     <value>遥控选项</value>
     <comment>"RC Options"</comment>
+  </data>
+  <data name="fa00d668e80b8292535b03df6c0346050452ae16a43e8d0cb3020b5a60bc1363" xml:space="preserve">
+    <value>允许覆盖遥控输入</value>
+    <comment>"RC Override Enable"</comment>
   </data>
   <data name="4c2c8226ed4283ce2a995da415b0a67d556177240af6e32d7dec636e6f0b949d" xml:space="preserve">
     <value>遥控短时失联保护已解除</value>
@@ -13194,6 +13378,10 @@ gps_point：跟踪单个地面点</value>
     <value>反转</value>
     <comment>"Reverse"</comment>
   </data>
+  <data name="fdc965ed54fe77a2fe5f48b30e93bb1187c960d8b2b1e2730a2e87d92154bef9" xml:space="preserve">
+    <value>反向油门</value>
+    <comment>"Reverse Throttle"</comment>
+  </data>
   <data name="2154c60d4481bd553e81cc45eb4e8d2ecb229f543a7fdaa0f04637e8ca4f649c" xml:space="preserve">
     <value>反向</value>
     <comment>"Reversed"</comment>
@@ -13238,6 +13426,10 @@ gps_point：跟踪单个地面点</value>
     <value>无人车集群 - 多链路</value>
     <comment>"Rover Swarm - Multilink"</comment>
   </data>
+  <data name="300ff8bbeacf075ff1559a2d167cfdbf64aa546bf90b44628d3b6a2213b6f044" xml:space="preserve">
+    <value>定点驻留模式</value>
+    <comment>"Rover auxiliary: LOITER Mode"</comment>
+  </data>
   <data name="14c83b2af72425f758c4ce3584fcdc821b7ccea4e072f3a17b83e85a2bacd253" xml:space="preserve">
     <value>Rover 快速调参脚本已加载</value>
     <comment>"Rover quiktune loaded"</comment>
@@ -13269,6 +13461,14 @@ gps_point：跟踪单个地面点</value>
   <data name="0b852a5e5deb8669ed2ebc5693559c025647321146a2f7074ceaf7b90ea590c3" xml:space="preserve">
     <value>运行所有 IMU - IMU1-3 MSG</value>
     <comment>"Run all imus - IMU1-3 MSG"</comment>
+  </data>
+  <data name="c6b3653288fed798e5d4c096dc54c5529df28d5edde0027bcc8c1f50667ce8af" xml:space="preserve">
+    <value>RunCam 控制</value>
+    <comment>"RunCam Control"</comment>
+  </data>
+  <data name="e864274204b536c2a615a36d7552ee97a1859ca415915d91438278020d7b24a8" xml:space="preserve">
+    <value>RunCam 屏显控制</value>
+    <comment>"RunCam OSD Control"</comment>
   </data>
   <data name="57f949ea487271a9b4cc59b704c6613fa116a6a7a778293c7edf1f060586ef11" xml:space="preserve">
     <value>在低性能计算机上运行</value>
@@ -13385,6 +13585,10 @@ gps_point：跟踪单个地面点</value>
   <data name="aea5fca6974996490abab041b9cd30aa8c9359e48df6f9dad7f59eb191e5b9b1" xml:space="preserve">
     <value>帆船换舷</value>
     <comment>"Sailboat Tack"</comment>
+  </data>
+  <data name="dc941bc836b815a5d76a51858271bb9518be12d750effddbe391d3423838c4d9" xml:space="preserve">
+    <value>帆船电机三段控制</value>
+    <comment>"Sailboat motoring 3pos"</comment>
   </data>
   <data name="78bb42f52807b465b75827fb9bc63885e0f88c3b78dd5a3a6d40dfbfe7e54129" xml:space="preserve">
     <value>相同固件</value>
@@ -13950,6 +14154,14 @@ gps_point：跟踪单个地面点</value>
   <data name="69bf881511a835b82a03e6718f49d6b7d4f36210e5a01b92f8bb6302d65fbf7f" xml:space="preserve">
     <value>设置参数失败，请确认版本为 AC 3.3 或更新版本。</value>
     <comment>"Set param error. Please ensure your version is AC3.3+."</comment>
+  </data>
+  <data name="3c35d33166ce0ca610ca1318c349288781c46519acd16546d6caf15b60e63e94" xml:space="preserve">
+    <value>按当前舵机和遥控输入设置横滚、俯仰及偏航微调</value>
+    <comment>"Set roll pitch and yaw trim to current servo and RC"</comment>
+  </data>
+  <data name="2f5b99cad9dd6007c6e996ba905c6ab06edb01e4cd255ed4e18febb1fdf0ae41" xml:space="preserve">
+    <value>按当前舵机和遥控输入设置转向微调</value>
+    <comment>"Set steering trim to current servo and RC"</comment>
   </data>
   <data name="50a39198e464078538c6b41bacc665a3d0484667aa3ce5b297475d930167cd32" xml:space="preserve">
     <value>在下表中调整罗盘顺序以设置优先级（最高优先级位于顶部）。
@@ -14529,6 +14741,10 @@ gps_point：跟踪单个地面点</value>
     <value>地表跟随缺少朝上的测距仪</value>
     <comment>"SurfaceTracking: no upward rangefinder"</comment>
   </data>
+  <data name="2a8c11c3dfc9dbdce3b7c3347e60e52d3d368ad3941bd82d4d785c60d25b4f44" xml:space="preserve">
+    <value>选择地面／顶面跟踪</value>
+    <comment>"SurfaceTrackingUpDown"</comment>
+  </data>
   <data name="6dc7d132e8f5574385e019d33e2b6b20691400a8f7e0ca54da9883477c2d820a" xml:space="preserve">
     <value>海底地形跟随</value>
     <comment>"Surftrak"</comment>
@@ -14586,6 +14802,10 @@ Acc：当前测定位置的精度
   <data name="1145c4b99d182060fb74f19daaa64f7093e8b1eb3b2a681692f74c35213d54c5" xml:space="preserve">
     <value>同步任意</value>
     <comment>"Sync Any"</comment>
+  </data>
+  <data name="5f7ed711951e87c31ddc0c4d1e218d824a39575a9f1fb643126b238fc56bf8b2" xml:space="preserve">
+    <value>系统辨识扫频激励</value>
+    <comment>"System ID Chirp"</comment>
   </data>
   <data name="f529922e03943685068f2dd022f8af30c4a1c6ba0c418b6a42babf761424bcb0" xml:space="preserve">
     <value>系统性能</value>
@@ -15015,6 +15235,10 @@ Acc：当前测定位置的精度
   <data name="95f8118908a9e7444a902857528093934e45d7a239fdda28c20165c318233052" xml:space="preserve">
     <value>按顺序测试</value>
     <comment>"Test Sequence"</comment>
+  </data>
+  <data name="5600c800d08b735925fec50fe3f0064bc9d27115e14a8331d0d34a25589e3b0f" xml:space="preserve">
+    <value>自动调参完成后测试增益</value>
+    <comment>"Test autotuned gains after tune is complete"</comment>
   </data>
   <data name="9dc878b1e76104924963c2d2acd82c3a93596c6fc83bd98438ae7cb1a37cc62c" xml:space="preserve">
     <value>测试： </value>
@@ -15498,6 +15722,10 @@ Acc：当前测定位置的精度
     <value>工具</value>
     <comment>"Tools"</comment>
   </data>
+  <data name="b462c39fda56f4ae6b804a619b7843a5be32ad9df1c95fe54f3e4a75c42de046" xml:space="preserve">
+    <value>清除 Torqeedo 错误</value>
+    <comment>"Torqeedo Clear Err"</comment>
+  </data>
   <data name="ff7be8ae955ef5ff44979f4f44988e7a8a411719e55104eacb889d43be5b6183" xml:space="preserve">
     <value>跟踪已启动</value>
     <comment>"Trace started"</comment>
@@ -15686,6 +15914,10 @@ Acc：当前测定位置的精度
   <data name="a17ac840ed4eefb01c1497539867d0f7112f55b4912ff9aa080587b7465c0113" xml:space="preserve">
     <value>快速调参已完成，轴 {0}</value>
     <comment>"Tuning: {0} done"</comment>
+  </data>
+  <data name="11324f483af4af193dc537ed724230bd1ef838d680987c7ec3e9636b575ecfc8" xml:space="preserve">
+    <value>启动直升机涡轮发动机</value>
+    <comment>"Turbine Start(heli)"</comment>
   </data>
   <data name="42451242dcab506de4cdd06093a94bab34e6cb045abcf86a6d4608f9f1b8d004" xml:space="preserve">
     <value>转弯直径（45 度倾斜）：</value>
@@ -16192,6 +16424,14 @@ Acc：当前测定位置的精度
     <value>查看 360 度激光雷达数据</value>
     <comment>"View the data from a 360 lidar"</comment>
   </data>
+  <data name="219888b4350afb00258072fbfb6cb804a831e9cdb6985d70f6b442024767bd5a" xml:space="preserve">
+    <value>对齐视觉里程计</value>
+    <comment>"VisOdom Align"</comment>
+  </data>
+  <data name="bce9273adbac3bfd034adc74ecc3e7cb57b6e675e6246d62e6a47ff02347ac21" xml:space="preserve">
+    <value>对齐视觉里程计</value>
+    <comment>"VisoOdom Align"</comment>
+  </data>
   <data name="f25be60938ef5cb76d21e4b726b99dd357697649b96dc7a89afe5b66c04730f4" xml:space="preserve">
     <value>暂时无法试听，请在播报空闲时重试。</value>
     <comment>"Voice preview is unavailable. Try again when speech is idle."</comment>
@@ -16272,6 +16512,10 @@ Acc：当前测定位置的精度
     <value>正在等待端口</value>
     <comment>"Waiting for ports"</comment>
   </data>
+  <data name="b8adcc437308060026886771949d525a6cdabc31330892ae2feb179218bf3171" xml:space="preserve">
+    <value>步行机器人高度输入</value>
+    <comment>"Walking Height"</comment>
+  </data>
   <data name="e981ddae45d8f4ca53f1ccbe613ad254a041dacf65a06026099a6302d332113b" xml:space="preserve">
     <value>警告</value>
     <comment>"Warning"</comment>
@@ -16295,6 +16539,10 @@ Acc：当前测定位置的精度
   <data name="e44e7c221a0bb513adc267030104e5d3265dec8f749aba9c6ab1ea5013da4b7e" xml:space="preserve">
     <value>航点 {0} · {1}</value>
     <comment>"Waypoint {0} · {1}"</comment>
+  </data>
+  <data name="1d2cc62ee52342ee8e26b4d89da00d4aa672e44480aef041d61c694a15d40074" xml:space="preserve">
+    <value>启用迎风对准</value>
+    <comment>"Weathervane Enable"</comment>
   </data>
   <data name="cc56cb7acd18b313fca5b02edbf4888fac8e0725fc44e14cf5d456d742244795" xml:space="preserve">
     <value>网络请求失败： </value>
@@ -16368,6 +16616,10 @@ http://www.magnetic-declination.com/</value>
   <data name="dd7589c5e69d3d1998fc25baeed58b78bf1710be29820e01c74c69183d8efc46" xml:space="preserve">
     <value>Windows 播报音色</value>
     <comment>"Windows speech voice"</comment>
+  </data>
+  <data name="dd437e772e1f9b476abd39d86a44b4400d8f6feefae8bd81d8bc75e6323b39f7" xml:space="preserve">
+    <value>风向标起始航向偏移输入</value>
+    <comment>"Windvane home heading direction offset"</comment>
   </data>
   <data name="3404644e01177ee996b69247aa3967e7a3f66702c5ff0f7270591e8d9622183b" xml:space="preserve">
     <value>清除</value>
@@ -17384,6 +17636,10 @@ http://www.magnetic-declination.com/</value>
   <data name="38dee2f0439c2d7fb946e1e986fae4dc52142a3ab288877dee8cc3fd68455cdd" xml:space="preserve">
     <value>更新引导程序</value>
     <comment>"update the bootloader"</comment>
+  </data>
+  <data name="014ecf25c908a97848429d5b235abf9b401d0590e4a29a3b1e50e4a90dd82b47" xml:space="preserve">
+    <value>使用自定义姿态控制器</value>
+    <comment>"use Custom Controller"</comment>
   </data>
   <data name="f8174ce4b7d40ac1a02efd24862054787f2ae236df74c6b24f040f5eee412448" xml:space="preserve">
     <value>使用 NMEA GPS 实现跟随我</value>

@@ -40,6 +40,37 @@ partial class Fixture
         Check(FormatAuxiliaryOption("ArduCopter2", 78, "RunCam Control", true) == "RunCam Control · RunCam 控制", "RunCam regressed");
         Check(FormatAuxiliaryOption("ArduRover", 300, "Scripting1", true) == "Scripting1 · 脚本功能 1", "Scripting regressed");
         Check(FormatAuxiliaryOption("ArduPlane", 0, "Do Nothing", true) == "Do Nothing · 无操作", "No-op display regressed");
+        CheckVehicleContext();
+    }
+
+    private static void CheckVehicleContext()
+    {
+        const string loiter = "LOITER Mode";
+        const string airMode = "AirMode";
+        Check(FormatAuxiliaryOption("ArduCopter2", 56, loiter, true) == loiter + " · 定点悬停模式", "Copter Loiter");
+        Check(FormatAuxiliaryOption("ArduPlane", 56, loiter, true) == loiter + " · 盘旋模式", "Plane Loiter");
+        Check(FormatAuxiliaryOption("ArduRover", 56, loiter, true) == loiter + " · 定点驻留模式", "Rover Loiter");
+        Check(FormatAuxiliaryOption("ArduSub", 56, loiter, true) == loiter, "Unknown vehicle fallback");
+        Check(FormatAuxiliaryOption("ArduPlane", 156, loiter, true) == loiter, "Unknown ID fallback");
+        Check(FormatAuxiliaryOption("ArduPlane", 56, "Loiter Mode", true) == "Loiter Mode", "Unknown spelling fallback");
+        Check(FormatAuxiliaryOption("ArduCopter2", 84, airMode, true) == airMode + " · 零油门姿态稳定", "Copter AirMode");
+        Check(FormatAuxiliaryOption("ArduPlane", 84, airMode, true) == airMode + " · 垂直起降零油门姿态稳定", "QuadPlane AirMode");
+        Check(FormatAuxiliaryOption("ArduPlane", 84, airMode, false) == airMode, "Disabled bilingual display");
+
+        var previousCulture = CultureInfo.CurrentUICulture;
+        try
+        {
+            foreach (var culture in new[] { "zh-Hans", "en-US" })
+            {
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+                Check(FormatAuxiliaryOption("ArduPlane", 56, loiter, true) == loiter,
+                    "Missing context resource keeps the actual option caption");
+            }
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previousCulture;
+        }
     }
 
     private static List<KeyValuePair<int, string>> StoredRows(XmlDocument backup, string firmware)
