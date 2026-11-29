@@ -81,6 +81,45 @@ namespace MissionPlannerTests.Controls
         }
 
         [TestMethod]
+        public void PreflightUsesReviewedDisplayValuesAndKeepsRawKeys()
+        {
+            var previous = CultureInfo.CurrentUICulture;
+            try
+            {
+                var presentSource = typeof(MissionPlanner.Controls.PreFlight.CheckListInput)
+                    .GetMethod("PresentSource", BindingFlags.Static | BindingFlags.NonPublic);
+                foreach (var culture in new[] { "zh-CN", "zh-Hans", "en-US" })
+                {
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+                    foreach (var field in new[]
+                    {
+                        Tuple.Create("gpstime", "飞控上报的 UTC 时间"),
+                        Tuple.Create("datetime", "遥测接收或日志回放时间"),
+                        Tuple.Create("ModeDisplayText", "界面显示的飞行模式"),
+                        Tuple.Create("messageHigh", "HUD 状态消息原文"),
+                        Tuple.Create("messageHighDisplay", "HUD 状态消息显示文本"),
+                        Tuple.Create("HomeLocation", "返航点位置"),
+                        Tuple.Create("PlannedHomeLocation", "规划返航点位置"),
+                        Tuple.Create("Base", "GNSS 基站位置"),
+                        Tuple.Create("TrackerLocation", "天线跟踪器位置"),
+                        Tuple.Create("Location", "飞行器位置"),
+                        Tuple.Create("TargetLocation", "导航目标位置"),
+                        Tuple.Create("version", "飞控上报的固件版本"),
+                    })
+                    {
+                        Assert.IsNotNull(typeof(CurrentState).GetProperty(field.Item1), field.Item1);
+                        var expected = culture == "zh-CN" ? field.Item1 + " (" + field.Item2 + ")" : field.Item1;
+                        Assert.AreEqual(expected, (string)presentSource.Invoke(null, new object[] { field.Item1 }));
+                    }
+
+                    foreach (var key in new[] { "PARAM", "customfield0", "customfield19", "parent", "messages" })
+                        Assert.AreEqual(key, (string)presentSource.Invoke(null, new object[] { key }));
+                }
+            }
+            finally { CultureInfo.CurrentUICulture = previous; }
+        }
+
+        [TestMethod]
         public void AbstractUnitLabelsDoNotInferUnitsAcrossMessagePaths()
         {
             var previousCulture = CultureInfo.CurrentUICulture;

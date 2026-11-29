@@ -1064,6 +1064,10 @@
     <value>天线跟踪器</value>
     <comment>"Antenna Tracker"</comment>
   </data>
+  <data name="a423f4076b253e177512e1b494d6886a8a3632705ff15c95bcb7530702c3a501" xml:space="preserve">
+    <value>天线跟踪器位置</value>
+    <comment>"Antenna tracker location"</comment>
+  </data>
   <data name="2b505597daa736f13c2910c260e8deb1af3b20ffe375eb5e01a003e92f541db9" xml:space="preserve">
     <value>不限</value>
     <comment>"Any"</comment>
@@ -3348,6 +3352,10 @@ Ctrl+O 从文件加载</value>
     <value>显示为带指针的 180 度仪表</value>
     <comment>"Display as a 180-degree gauge with needle"</comment>
   </data>
+  <data name="ad4b50cc4afcd8ef7f86badb7f827e89e2ac5c2f75201e49f4644df61ccc2c5a" xml:space="preserve">
+    <value>界面显示的飞行模式</value>
+    <comment>"Displayed flight mode"</comment>
+  </data>
   <data name="8c7236c8d24a8cb22683b68370bc9feed82052acb67dd4be33de43c4bd80ade1" xml:space="preserve">
     <value>累计航程 (dist)</value>
     <comment>"Dist Traveled (dist)"</comment>
@@ -5328,6 +5336,10 @@ Ctrl+O 从文件加载</value>
     <value>GDAL 不透明度</value>
     <comment>"GDAL Opacity"</comment>
   </data>
+  <data name="a7aa324c27683cd4ff91fa976265cb688833a7933471993870671bcb96825ece" xml:space="preserve">
+    <value>GNSS 基站位置</value>
+    <comment>"GNSS base station location"</comment>
+  </data>
   <data name="10f07cfddef6d880ee353a7eebd608ac351b1ac78aeea008be45b2c8715df351" xml:space="preserve">
     <value>GNSS 数据融合已开始</value>
     <comment>"GNSS data fusion started\t"</comment>
@@ -7240,6 +7252,14 @@ Ctrl+O 从文件加载</value>
     <value>风</value>
     <comment>"HUD readout: Wind"</comment>
   </data>
+  <data name="9cffa43f7a61df465c5b94d910e9d88f920e48cc6701641b9b4d072c57468102" xml:space="preserve">
+    <value>HUD 状态消息显示文本</value>
+    <comment>"HUD status message (display text)"</comment>
+  </data>
+  <data name="9a4c6463e3b3e1a6bdeab6d6f6d1e91d2d3d2506f4ee29883abdc0d7999a740d" xml:space="preserve">
+    <value>HUD 状态消息原文</value>
+    <comment>"HUD status message (original text)"</comment>
+  </data>
   <data name="74004bf0e5ae1f9dcde9ed433f4e5ad88969bf3136fe0562915b29b5caf58237" xml:space="preserve">
     <value>HUD 状态消息的严重级别代码</value>
     <comment>"HUD status message severity code"</comment>
@@ -7399,6 +7419,10 @@ Ctrl+O 从文件加载</value>
   <data name="cdc51e23abfe91824bbd0bcd1032d63a77cda3c4de2011c81a25227c7ae14b25" xml:space="preserve">
     <value>起飞点在屏幕外</value>
     <comment>"Home Off Screen"</comment>
+  </data>
+  <data name="7b4d4fdb8a19ce800ec04464bdeab74be1889f9909e5c13e02bc9f1589161e7d" xml:space="preserve">
+    <value>返航点位置</value>
+    <comment>"Home location"</comment>
   </data>
   <data name="a5404d8924767e2fb807b7aad832e914fe09313cdf964bfd4141f32635d8e9be" xml:space="preserve">
     <value>返航点高度</value>
@@ -10145,6 +10169,10 @@ Ctrl+O 从文件加载</value>
     <value>导航目标高度</value>
     <comment>"Navigation target altitude"</comment>
   </data>
+  <data name="1314d7b995f3d583f13acdcea8f4ffeb1b43447f6ca6fee6694c219760dfb34a" xml:space="preserve">
+    <value>导航目标位置</value>
+    <comment>"Navigation target location"</comment>
+  </data>
   <data name="b63a67922d777a0fc4e6e31fde029f35b84244275b25d70dda3e48e4fdf8b5d5" xml:space="preserve">
     <value>网络数量</value>
     <comment>"Net Count"</comment>
@@ -11118,6 +11146,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
   <data name="3e68c43f3ad280feee094f145a004e289476d66a332a9f8f1a3ede6298a3d0e1" xml:space="preserve">
     <value>仅限固定翼</value>
     <comment>"Plane only"</comment>
+  </data>
+  <data name="9fa8ceed3f268d286a5f4976646a710534994fe1fef58ac1658e0101f7161eef" xml:space="preserve">
+    <value>规划返航点位置</value>
+    <comment>"Planned home location"</comment>
   </data>
   <data name="38581d183b73c1b89348ca0ef634a845c156caeffda7c998557f3fa5f7d94bcc" xml:space="preserve">
     <value>规划器</value>
@@ -12378,6 +12410,10 @@ VLAN 标记</value>
     <value>上报的 MAVLink 协议能力标志位</value>
     <comment>"Reported MAVLink protocol capability flags"</comment>
   </data>
+  <data name="21cd8474afccd9bae9c2395aa6b0cfec1caeadf2e127977c978858bf65045689" xml:space="preserve">
+    <value>飞控上报的固件版本</value>
+    <comment>"Reported autopilot firmware version"</comment>
+  </data>
   <data name="d5a269ce868643c4904040520375718746a1c02f2916bae6e6f6c209adcdd83a" xml:space="preserve">
     <value>飞控上报的处理负载（%）</value>
     <comment>"Reported autopilot processing load (%)"</comment>
@@ -12393,6 +12429,10 @@ VLAN 标记</value>
   <data name="928925019e8664ee6edf73162209317ba0aeb3af50bb73d44e886fe7cf69f382" xml:space="preserve">
     <value>上报的着陆状态代码</value>
     <comment>"Reported landed state code"</comment>
+  </data>
+  <data name="ec99b147138faff8a6cebf6314544922fe51aec33bd41e4368ead34b30751136" xml:space="preserve">
+    <value>飞控上报的 UTC 时间</value>
+    <comment>"Reported vehicle UTC time"</comment>
   </data>
   <data name="9276cf2f166c067097f29bdbd3ed3dc41fab7b1148c69db9294250442e9a9684" xml:space="preserve">
     <value>请求的遥控通道流频率 (Hz)</value>
@@ -14064,6 +14104,10 @@ Acc：当前测定位置的精度
     <value>振动</value>
     <comment>"Telemetry group: Vibe"</comment>
   </data>
+  <data name="12aa958c7fcdeb17e8eabda4c1786c27c707b357b5e18a3226cedd165ba22d44" xml:space="preserve">
+    <value>遥测接收或日志回放时间</value>
+    <comment>"Telemetry reception or log playback time"</comment>
+  </data>
   <data name="860d42091d83352850a96c668270d7874527bab170c35296d20975269f7427bc" xml:space="preserve">
     <value>模板变量：{wpn} 航点，{alt} 高度，{gsp} 地速。请保留花括号和变量名。</value>
     <comment>"Template variables: {wpn} waypoint, {alt} altitude, {gsp} ground speed. Keep the braces and variable names unchanged."</comment>
@@ -15315,6 +15359,10 @@ Acc：当前测定位置的精度
   <data name="e67312fa6722b5a6625ac1dfd2ed97ee4741eda6fc546b8ab39c4b083b6b4594" xml:space="preserve">
     <value>飞行器离地高度（m）</value>
     <comment>"Vehicle height above terrain (m)"</comment>
+  </data>
+  <data name="9fbbf1ef3c12d5b550cc73a8f99abff5dd6cc8ec7e37b218d04660b0ccb0609e" xml:space="preserve">
+    <value>飞行器位置</value>
+    <comment>"Vehicle location"</comment>
   </data>
   <data name="b7a8bd2c8d3f07037123c6f698f0a27b5123a5c3aeaf86da05388de2a0998cbb" xml:space="preserve">
     <value>飞行器 {0} 的电池 {1} 正在关闭</value>
