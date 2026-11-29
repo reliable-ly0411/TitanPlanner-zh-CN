@@ -133,26 +133,34 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 Margin = new Padding(0)
             };
 
-            layoutRoot.Controls.Add(CreateConnectivityGroup());
-            layoutRoot.Controls.Add(CreateLayoutAndAppearanceGroup());
-            layoutRoot.Controls.Add(CreateMapAndDisplayGroup());
-            layoutRoot.Controls.Add(CreateTelemetryGroup());
-            layoutRoot.Controls.Add(CreateUnitsGroup());
-            layoutRoot.Controls.Add(CreateSpeechAndAudioGroup());
-            layoutRoot.Controls.Add(CreateUpdatesGroup());
-            layoutRoot.Controls.Add(CreateConfigurationGroup());
+            layoutRoot.SuspendLayout();
+            try
+            {
+                layoutRoot.Controls.Add(CreateConnectivityGroup());
+                layoutRoot.Controls.Add(CreateLayoutAndAppearanceGroup());
+                layoutRoot.Controls.Add(CreateMapAndDisplayGroup());
+                layoutRoot.Controls.Add(CreateTelemetryGroup());
+                layoutRoot.Controls.Add(CreateUnitsGroup());
+                layoutRoot.Controls.Add(CreateSpeechAndAudioGroup());
+                layoutRoot.Controls.Add(CreateUpdatesGroup());
+                layoutRoot.Controls.Add(CreateConfigurationGroup());
 #if !LIB
-            layoutRoot.Controls.Add(CreateDesktopAppearanceGroup());
-            var toolbarBrand = CreateGroupBox(CultureInfo.CurrentUICulture.Name.StartsWith("zh-", StringComparison.Ordinal)
-                ? "顶栏品牌标志" : "Toolbar brand");
-            toolbarBrand.Controls.Add(new ConfigToolbarBrand());
-            layoutRoot.Controls.Add(toolbarBrand);
+                layoutRoot.Controls.Add(CreateDesktopAppearanceGroup());
+                var toolbarBrand = CreateGroupBox(CultureInfo.CurrentUICulture.Name.StartsWith("zh-", StringComparison.Ordinal)
+                    ? "顶栏品牌标志" : "Toolbar brand");
+                toolbarBrand.Controls.Add(new ConfigToolbarBrand());
+                layoutRoot.Controls.Add(toolbarBrand);
 #endif
-            layoutRoot.Controls.Add(CreateKeyboardShortcutsGroup());
+                layoutRoot.Controls.Add(CreateKeyboardShortcutsGroup());
 
-            PrepareLayoutControls(layoutRoot);
-            Controls.Clear();
-            Controls.Add(layoutRoot);
+                PrepareLayoutControls(layoutRoot);
+                Controls.Clear();
+                Controls.Add(layoutRoot);
+            }
+            finally
+            {
+                layoutRoot.ResumeLayout(true);
+            }
         }
 
         private void ReloadSettingsLayout()
