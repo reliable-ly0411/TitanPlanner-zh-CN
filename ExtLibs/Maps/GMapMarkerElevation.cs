@@ -22,6 +22,9 @@ namespace MissionPlanner.Maps
         private  int scaleLow;
         private string scaleText;
 
+        // Query the current layout during painting, including after the map has been resized.
+        internal Func<int> ScaleAvailableWidth { get; set; }
+
         public GMapMarkerElevation(byte [,] imageData, int idx, int idy, RectLatLng rect, PointLatLng currentloc)
         : base(currentloc)
         {
@@ -136,7 +139,7 @@ namespace MissionPlanner.Maps
             {
                 const int nominalScaleWidth = 300;
                 int scaleWidth = MissionPlanner.Utilities.MapGpsPresentation.Enhanced
-                    ? Math.Max(1, Math.Min(nominalScaleWidth, Overlay.Control.Width))
+                    ? Math.Max(1, Math.Min(nominalScaleWidth, ScaleAvailableWidth?.Invoke() ?? Overlay.Control.Width))
                     : nominalScaleWidth;
                 bool compact = scaleWidth < nominalScaleWidth;
                 int rasterWidth = compact ? scaleWidth : 255;

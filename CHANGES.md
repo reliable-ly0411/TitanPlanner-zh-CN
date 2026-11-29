@@ -8,7 +8,7 @@ Flight Data Status now fits adjacent name/value pairs into multiple groups when 
 
 On Windows, the Actions tab uses its own scrollbar even when the compact Flight Data viewport is shorter than its content.
 
-The Windows Flight Data Video, Actions and Preflight tabs support single-finger scrolling from empty content backgrounds when their content overflows.
+The Windows Flight Data Video, Actions, Tuning and Preflight tabs support single-finger scrolling from empty content backgrounds when their content overflows.
 
 ## Optional hardware navigation
 
@@ -45,7 +45,7 @@ The HUD and toolbar show the current flight mode in Chinese above a smaller orig
 
 New Simplified Chinese profiles default to Bing Satellite. Saved map selections and provider coordinate projections are preserved.
 
-In enhanced Simplified Chinese, the flight-data map’s altitude scale fits the available width and keeps both endpoint values visible in compact windows.
+In enhanced Simplified Chinese, the flight-data map’s altitude scale fits to the left of the visible zoom slider and keeps both endpoint values visible in compact windows.
 
 Mission altitude references, bundled plugin menu entries and dashboard descriptions use localized display text while retaining protocol values and field keys. Dashboard field selection shows the original identifier beside its description. Vibration axes and mission altitude headers use context-specific labels. The map icon description dialog has Enhanced Simplified Chinese captions and shares its input history across languages.
 Enhanced Chinese telemetry field labels distinguish the vehicle-reported communication drop rate from local reception quality and show its original c% unit.
@@ -54,11 +54,11 @@ Enhanced Chinese annotates the EKF3 IMU1 origin notice on the matching ArduPlane
 
 Ground Station Settings shows bilingual OSD color names in enhanced Simplified Chinese. Narrow selection fields show the Chinese name, and the list shows both names.
 
-The enhanced Simplified Chinese preflight checklist editor uses the shared telemetry descriptions and bilingual color names. The saved fields, comparison codes and color values retain their original names. Narrow editor windows provide short color headings with full hover text.
+The enhanced Simplified Chinese preflight checklist editor uses shared telemetry descriptions, including time, mode, status, location and firmware fields, and bilingual color names. The saved fields, comparison codes and color values retain their original names. Narrow editor windows provide short color headings with full hover text.
 
 ## Parameter and planning tables
 
-The full parameter list sizes visible rows to fit wrapped descriptions and options. Waypoint table headers fit wrapped labels at the current display scale.
+Waypoint table headers fit wrapped labels at the current display scale.
 
 ## Desktop appearance preferences
 
@@ -88,7 +88,7 @@ The simulation screen keeps location and heading controls reachable in smaller w
 
 The Copter x simulation preset uses its own catalog defaults. If a required defaults file is unavailable or empty, startup reports the file and stops.
 
-Enhanced Simplified Chinese Simulation offers category filters and two sourced offline starts for Changsha Kaihui Airport and the NUAA Tianmuhu Campus west track.
+Enhanced Simplified Chinese Simulation offers category filters and sourced offline starts for Changsha Kaihui Airport, Deqing Moganshan Airport, Beihang Shahe Campus Stadium and the NUAA Tianmuhu Campus west track.
 
 # Branding & Theming
 
@@ -117,6 +117,8 @@ Tornado and Proton aircraft are the default rendered icons for plane and copter 
 ---
 
 # HUD Overhaul
+
+Ground Station Settings offers the legacy GDI+ switch for the flight-data HUD under Map & Display. The renderer choice takes effect after a restart.
 
 ## Layout & Typography
 Major reflow of the HUD. Larger, optimized fonts; centering uses cached per-character metrics for stability; left/right scroller arrows scale with font size; mode display has a redrawn trapezoid background; heading scroller shows an `H` indicator for home heading; a degree symbol (`°`) instead of the literal `deg`; `Yaw` is labelled `Heading`.
@@ -245,7 +247,7 @@ Windows touch can scroll the Servo Output table from its empty background in eit
 Visual-stick-controls Radio Calibration UI with upstream's reversing logic; polished accel calibration.
 
 ## Other Setup Pages
-GUI cleanups across Accelerometer Calibration, Compass, Failsafe, Flight Modes, Initial Setup Serial; Battery Monitor pages merged into one unified screen; voltage/current calibration enabled regardless of selected sensor. Flight Modes shows its modes and RC Options in side-by-side boxes and writes each change as it is made, with no Save button. The Planner settings page packs its boxes into equal-width columns across the whole window, with a Keyboard Shortcuts box across the bottom listing every shortcut by where it works.
+GUI cleanups across Accelerometer Calibration, Compass, Failsafe, Flight Modes, Initial Setup Serial; Battery Monitor pages merged into one unified screen; voltage/current calibration enabled regardless of selected sensor. Flight Modes shows its modes and RC Options in side-by-side boxes and writes each change as it is made, with no Save button. The Planner settings page packs its boxes into equal-width columns across the whole window, with a Keyboard Shortcuts box across the bottom listing every shortcut by where it works. The settings page batches layout when listing shortcuts and opening the page.
 
 ## Joystick Configuration
 The Joystick configuration window opens quickly and lays out the joystick's inputs, the RC channels and the button assignments in side-by-side boxes, under a top row with the joystick, its buttons and the Elevons, Manual Control and Send Rate options. The inputs box shows every axis, slider and hat the joystick has, by the joystick's own names and the axis to choose for each, with live values, and every button lit while it is pressed, enabled or not. Each Detect button reads "Detecting..." while it listens, with no prompts: a channel takes the axis that moved most in 3 seconds, a button row the next button pressed. The send rate (25 to 100 Hz, 50 by default) sets how often the joystick is read and sent to the vehicle, each reading going out as soon as it is taken, and how often the window shows it.

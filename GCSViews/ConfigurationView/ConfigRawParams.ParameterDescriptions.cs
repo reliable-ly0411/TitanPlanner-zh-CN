@@ -46,7 +46,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private void InitializeParameterDescriptions()
         {
 #if !LIB
-            Params.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.DisplayedCellsExceptHeaders;
             if (!UseEnhancedParameterDescriptions) return;
             Desc.HeaderText += "（双击或 F1 展开）";
             Params.CellDoubleClick += (sender, e) =>
@@ -103,7 +102,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private Form CreateParameterDescriptionDetails(DataGridViewRow row)
         {
-            // A long bilingual paragraph may exceed the viewport even with its full preferred row height.
             var details = new Form { Text = row.Cells[Command.Index].Value?.ToString(), Width = 860, Height = 640, StartPosition = FormStartPosition.CenterParent };
             var text = new RichTextBox
             {
@@ -327,6 +325,29 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             if (!option.Value.StartsWith(prefix, StringComparison.Ordinal)) return null;
             string translation = option.Value.Substring(prefix.Length);
             return string.IsNullOrWhiteSpace(translation) || translation == "[中文待复核]" ? null : source;
+        }
+
+        private Func<KeyValuePair<int, string>, string> ParameterBitmaskLabel(string name)
+        {
+            var session = _descriptionSession;
+            var snapshot = session?.Snapshot;
+            if (snapshot == null || !snapshot.HasReleaseProvenance || !snapshot.MatchesReportedBuild ||
+                string.IsNullOrEmpty(session.Context.ReportedGitSha) || !IsCurrentDescriptionSession(session))
+                return null;
+
+            var record = snapshot.Find(name);
+            if (record == null || record.Ambiguous) return null;
+
+            return option =>
+            {
+                var code = option.Key.ToString(CultureInfo.InvariantCulture);
+                if (!record.Bits.Any(bit => bit.Code == code && bit.English == option.Value))
+                    return option.Value;
+
+                var chinese = DescriptionCatalog.Value.Chinese(session.Context, name, "Bitmask", code,
+                    option.Value, out _, record.Fingerprint);
+                return chinese == null ? option.Value : option.Value + " / " + chinese;
+            };
         }
 
         private List<KeyValuePair<int, string>> BilingualParameterOptions(string name, List<KeyValuePair<int, string>> original)

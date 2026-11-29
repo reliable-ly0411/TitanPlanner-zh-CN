@@ -30572,6 +30572,14 @@
     <english>The PWM level on channel 3 below which throttle sailsafe triggers</english>
     <chinese>当第 3 通道的 PWM 低于此阈值时触发油门失效保护。</chinese>
   </translation>
+  <translation family="Copter" parameter="LOG_BACKEND_TYPE" field="Bitmask" versions="4.7.3" englishSha256="50009ce1da4d15e1c4a04024df691eed5f0d598e2c4c67092f205366d0adf99e" recordSha256="5c7b458c3f172dfdf78ecc1e0613001c1c7d62bc5fb96a58b5487a111bf20e11" code="0">
+    <english>File</english>
+    <chinese>文件</chinese>
+  </translation>
+  <translation family="Copter" parameter="LOG_BACKEND_TYPE" field="Bitmask" versions="4.7.3" englishSha256="211d0bb8cf4f5b5202c2a9b7996e483898644aa24714b1e10edd80a54ba4b560" recordSha256="5c7b458c3f172dfdf78ecc1e0613001c1c7d62bc5fb96a58b5487a111bf20e11" code="2">
+    <english>Block</english>
+    <chinese>块存储</chinese>
+  </translation>
   <translation family="Copter" parameter="NTF_LED_BRIGHT" field="Description" versions="4.7.3" englishSha256="d44da9157c9a325867b93a0d653bd81922379e3f12ac806e8a7a2aeb45fb232e" recordSha256="6f9dc22ec4ee15ac1acfb8a4cee2722bc980f09cb49db8bd569633e4a6dd0abc">
     <english>Select the RGB LED brightness level. When USB is connected brightness will never be higher than low regardless of the setting.</english>
     <chinese>选择 RGB 通知灯的亮度档位。连接 USB 时，亮度最高为低档。</chinese>

@@ -218,7 +218,7 @@ namespace MissionPlanner.Controls
             };
 
         // Match the vehicle-specific RC_OPTION metadata by both value and original spelling.
-        private static readonly HashSet<(string Firmware, int Id, string Label)> AuxiliarySafetyOptionLabels =
+        private static readonly HashSet<(string Firmware, int Id, string Label)> AuxiliaryResourceOptionLabels =
             new HashSet<(string, int, string)>
             {
                 ("ArduCopter2", 10, "RangeFinder Enable"),
@@ -230,6 +230,22 @@ namespace MissionPlanner.Controls
                 ("ArduCopter2", 39, "PrecLoiter Enable"),
                 ("ArduCopter2", 40, "Proximity Avoidance Enable"),
                 ("ArduRover", 40, "Proximity Avoidance Enable"),
+                ("ArduCopter2", 27, "Retract Mount1"),
+                ("ArduPlane", 27, "Retract Mount1"),
+                ("ArduRover", 27, "Retract Mount1"),
+                ("ArduSub", 27, "Retract Mount1"),
+                ("ArduCopter2", 113, "Retract Mount2"),
+                ("ArduPlane", 113, "Retract Mount2"),
+                ("ArduRover", 113, "Retract Mount2"),
+                ("ArduSub", 113, "Retract Mount2"),
+                ("ArduCopter2", 16, "AUTO Mode"),
+                ("ArduPlane", 16, "AUTO Mode"),
+                ("ArduRover", 16, "AUTO Mode"),
+                ("ArduPlane", 51, "MANUAL Mode"),
+                ("ArduRover", 51, "MANUAL Mode"),
+                ("ArduCopter2", 55, "GUIDED Mode"),
+                ("ArduPlane", 55, "GUIDED Mode"),
+                ("ArduRover", 55, "GUIDED Mode"),
             };
 
         internal static string FormatAuxiliaryOption(string firmware, int id, string raw, bool enhancedChinese)
@@ -309,7 +325,7 @@ namespace MissionPlanner.Controls
                     translation = caption;
             }
 
-            if (translation == null && AuxiliarySafetyOptionLabels.Contains((firmware, id, raw)))
+            if (translation == null && AuxiliaryResourceOptionLabels.Contains((firmware, id, raw)))
             {
                 var caption = UiText.Translate(raw);
                 if (!string.IsNullOrEmpty(caption) && !string.Equals(caption, raw, StringComparison.Ordinal))

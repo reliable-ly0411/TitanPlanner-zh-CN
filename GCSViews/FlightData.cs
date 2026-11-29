@@ -542,6 +542,12 @@ namespace MissionPlanner.GCSViews
             // Actions owns its scrollbar; the docked viewport must fit even when the content is tall.
             if (!MainV2.MONO)
                 flightDataActions1.MinimumSize = new Size(flightDataActions1.MinimumSize.Width, 0);
+
+            // Attach only to the tuning controls hosted in Flight Data. Their inputs keep their own touch handling.
+            foreach (var viewport in new ScrollableControl[] { configArduplane1, configArducopter1, configArdurover1 })
+                SidebarTouchScroll.Attach(viewport, new Control[] { viewport }
+                    .Concat(viewport.Controls.OfType<GroupBox>()).ToArray());
+
             SubMainLeft.SizeChanged += (sender, e) => QueueCompactHudBounds();
 #endif
 
@@ -822,7 +828,7 @@ namespace MissionPlanner.GCSViews
             {
                 var me = e as MouseEventArgs;
                 if (me != null && (GetZoomInRect().Contains(me.Location) || GetZoomOutRect().Contains(me.Location) ||
-                                   _legendButton.HitTest(LegendArea(), me.Location)))
+                                   _legendButton.HitTest(MapOverlayArea(), me.Location)))
                 {
                     return; // Don't fly-to-here when double-clicking the map's buttons
                 }
@@ -860,7 +866,7 @@ namespace MissionPlanner.GCSViews
                     gMapControl1.Invalidate();
                 }
 
-                bool legendHover = _legendButton.HitTest(LegendArea(), e.Location);
+                bool legendHover = _legendButton.HitTest(MapOverlayArea(), e.Location);
                 if (_legendButton.SetHovered(legendHover))
                     gMapControl1.Invalidate();
 
@@ -901,7 +907,7 @@ namespace MissionPlanner.GCSViews
                         Zoomlevel.Value = Convert.ToDecimal(gMapControl1.ZoomTarget);
                     }
                 }
-                else if (e.Button == MouseButtons.Left && _legendButton.HitTest(LegendArea(), e.Location))
+                else if (e.Button == MouseButtons.Left && _legendButton.HitTest(MapOverlayArea(), e.Location))
                 {
                     _legendButton.Toggle();
                     gMapControl1.Invalidate();
@@ -3872,7 +3878,7 @@ namespace MissionPlanner.GCSViews
 
             hud1.doResize();
 
-            prop = new Propagation(gMapControl1);
+            prop = new Propagation(gMapControl1, () => MapOverlayArea().Width);
 
             // Set up panel collapsed states (but don't apply ratios yet)
             UpdateSplitContainerLayout();
@@ -5749,14 +5755,13 @@ namespace MissionPlanner.GCSViews
             distanceBar1.DoPaintRemote(e);
             _mapScaleBar?.DoPaintRemote(e, gMapControl1);
             DrawZoomButtons(e);
-            _legendButton.Draw(e.Graphics, LegendArea());
+            _legendButton.Draw(e.Graphics, MapOverlayArea());
         }
 
         /// <summary>
-        /// The part of the map the legend button takes its corner from: left of the zoom slider, which sits on
-        /// top of the map down its right edge.
+        /// Space for map overlays to the left of the visible zoom slider.
         /// </summary>
-        private Size LegendArea()
+        private Size MapOverlayArea()
         {
             int right = gMapControl1.Width;
             if (TRK_zoom.Visible && TRK_zoom.Parent != null)
@@ -6143,8 +6148,10 @@ namespace MissionPlanner.GCSViews
         {
             tableLayoutPanelQuick.SuspendLayout();
 
-            // Clear all existing controls
-            tableLayoutPanelQuick.Controls.Clear();
+            // Dispose replaced cells to release their native windows and tooltips.
+            var controls = tableLayoutPanelQuick.Controls;
+            for (int i = controls.Count - 1; i >= 0; i--)
+                controls[i].Dispose();
 
             tableLayoutPanelQuick.ColumnCount = Math.Max(1, int.Parse(cols));
             tableLayoutPanelQuick.RowCount = Math.Max(1, int.Parse(rows));

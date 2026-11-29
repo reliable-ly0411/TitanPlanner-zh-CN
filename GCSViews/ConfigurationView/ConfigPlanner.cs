@@ -26,6 +26,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private GroupColumnsPanel layoutRoot;
         private readonly CheckBox CHK_startFullscreen;
 
+        internal Control SettingsLayoutRoot => layoutRoot;
+
         public ConfigPlanner()
         {
             startup = true;
@@ -476,41 +478,51 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             var descriptions = new List<Label>();
             var keysLabels = new List<Label>();
 
-            string scope = null;
-            int row = 0;
-            foreach (var shortcut in KeyboardShortcuts.All)
+            // Fill the detached table before measuring it. Each cell add and header span
+            // would otherwise lay out the rows already in the table.
+            table.SuspendLayout();
+            try
             {
-                if (shortcut.Scope != scope)
+                string scope = null;
+                int row = 0;
+                foreach (var shortcut in KeyboardShortcuts.All)
                 {
-                    scope = shortcut.Scope;
-                    var header = new Label
+                    if (shortcut.Scope != scope)
+                    {
+                        scope = shortcut.Scope;
+                        var header = new Label
+                        {
+                            AutoSize = true,
+                            Text = ShortcutHelpText(scope, enhancedChinese, " / "),
+                            Margin = new Padding(3, row == 0 ? 3 : 12, 3, 3)
+                        };
+                        header.Font = new Font(header.Font, FontStyle.Bold);
+                        table.Controls.Add(header, 0, row);
+                        table.SetColumnSpan(header, 2);
+                        row++;
+                    }
+
+                    var keys = new Label
                     {
                         AutoSize = true,
-                        Text = ShortcutHelpText(scope, enhancedChinese, " / "),
-                        Margin = new Padding(3, row == 0 ? 3 : 12, 3, 3)
+                        Text = shortcut.KeysText,
+                        Margin = new Padding(15, 3, 20, 3)
                     };
-                    header.Font = new Font(header.Font, FontStyle.Bold);
-                    table.Controls.Add(header, 0, row);
-                    table.SetColumnSpan(header, 2);
+                    var description = new Label
+                    {
+                        AutoSize = true,
+                        Text = ShortcutHelpText(shortcut.Description, enhancedChinese, Environment.NewLine)
+                    };
+                    keysLabels.Add(keys);
+                    descriptions.Add(description);
+                    table.Controls.Add(keys, 0, row);
+                    table.Controls.Add(description, 1, row);
                     row++;
                 }
-
-                var keys = new Label
-                {
-                    AutoSize = true,
-                    Text = shortcut.KeysText,
-                    Margin = new Padding(15, 3, 20, 3)
-                };
-                var description = new Label
-                {
-                    AutoSize = true,
-                    Text = ShortcutHelpText(shortcut.Description, enhancedChinese, Environment.NewLine)
-                };
-                keysLabels.Add(keys);
-                descriptions.Add(description);
-                table.Controls.Add(keys, 0, row);
-                table.Controls.Add(description, 1, row);
-                row++;
+            }
+            finally
+            {
+                table.ResumeLayout(true);
             }
 
             group.Controls.Add(table);
@@ -804,6 +816,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             table.Controls.Add(label_customicon, 0, 8);
             table.Controls.Add(BUT_customicon, 1, 8);
+
+            table.Controls.Add(CHK_GDIPlus, 0, 9);
+            table.SetColumnSpan(CHK_GDIPlus, 3);
 
             group.Controls.Add(table);
             return group;

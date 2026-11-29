@@ -627,10 +627,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         continue;
 
                     var row = new DataGridViewRow() { Height = 36 };
-#if !LIB
-                    if (!UseEnhancedParameterDescriptions)
-                        row.MinimumHeight = row.Height;
-#endif
                     row.CreateCells(Params);
                     row.Cells[Command.Index].Value = value;
                     row.Cells[Value.Index].Value = MainV2.comPort.MAV.param[value].ToString();
@@ -860,9 +856,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     {
                         if (IsDisposed || Params.IsDisposed || !IsCurrentDescriptionSession(session)) return;
                         foreach (var u in updates) u();
-#if !LIB
-                        Params.AutoResizeRows(DataGridViewAutoSizeRowsMode.DisplayedCellsExceptHeaders);
-#endif
                     }));
                 }
             }
@@ -1340,7 +1333,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                     list.Add(new MAVLink.MAVLinkParam(param_name, double.Parse(Params[Value.Index, e.RowIndex].Value.ToString(), CultureInfo.InvariantCulture),
                         type));
-                    mcb.setup(param_name, list);
+                    mcb.setup(param_name, list, ParameterBitmaskLabel(param_name));
                     mcb.ValueChanged += (o, x, value) =>
                     {
                         Params.CurrentRow.Cells[Value.Index].Value = value;

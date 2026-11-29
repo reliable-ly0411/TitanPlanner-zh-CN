@@ -10,7 +10,7 @@
 
 Windows 紧凑窗口中的飞行数据操作页可使用内部滚动条查看下方控件。
 
-全部参数页按可见参数的说明和选项调整行高，规划航点表按显示缩放和换行文字调整表头高度。
+规划航点表按显示缩放和换行文字调整表头高度。
 
 Enhanced Chinese includes bilingual Copter and Plane/QuadPlane parameter descriptions, including notification LED settings in 4.7.3, version-scoped offline metadata, and Chinese search. See [scope, sources and validation](docs/parameter-descriptions.zh-CN.md); unsupported or changed descriptions retain English.
 
@@ -18,7 +18,7 @@ Enhanced Chinese includes bilingual Copter and Plane/QuadPlane parameter descrip
 
 > **中文双版本：** 保留“中文(简体)”并提供增强“中文(简体)2”。本仓库使用独立 .NET SDK 构建 Windows 程序，普通同步只运行轻量检查，新上游正式发布才自动构建候选，发布另受不可变源码与工件门禁约束；参见 [中文使用说明](README.zh-CN.md) 与 [上游同步及发布流程](AUTOMATION.zh-CN.md)。增强版在飞行数据的辅助功能下拉中为已核对的固件选项提供中英双语。下文保留上游项目介绍。
 
-增强简体中文支持飞行数据地图右键「修改图标说明」及其输入提示。
+增强简体中文支持飞行数据地图右键「修改图标说明」及其输入提示。地形色条在缩放滑条左侧显示，在紧凑窗口也能查看两端刻度。
 
 增强简体中文的频谱图以 X、Y、Z 标注三个轴的图表。
 
@@ -62,6 +62,8 @@ This fork implements every feature we've always yearned for with considerable UI
 **See [CHANGES.md](CHANGES.md) for the full list of features and fixes added in this fork.**
 
 On compact Windows screens, the default flight-data HUD leaves room for Actions, Messages and Status without moving the HUD/map divider.
+
+The Map & Display section in Ground Station Settings has a GDI+ option for the flight-data HUD. Restart the application after changing the option.
 
 ---
 
