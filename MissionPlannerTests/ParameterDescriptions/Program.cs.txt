@@ -616,7 +616,7 @@ internal static class Program
             ["Rover-4.6.3"] = 1488,
             ["Tracker-4.7.1"] = 2,
             ["Copter-4.7.3"] = 2123,
-            ["Plane-4.7.3"] = 2142,
+            ["Plane-4.7.3"] = 2143,
             ["Copter-4.4.4"] = 871,
             ["Copter-4.3.8"] = 814,
             ["Copter-4.2.4"] = 722,
@@ -690,7 +690,9 @@ internal static class Program
                 var name = ((string)p.Attribute("name")).Split(':').Last(); var english = (string)p.Attribute("documentation");
                 var record = snapshot.Find(name); var text = catalog.Present(snapshot, name, true);
                 Check(record.Name == name && record.English == english, "parameter name and English preserved: " + name);
-                Check(text.Description.StartsWith(english, StringComparison.Ordinal) && text.Description.Contains("中文说明："), "English precedes Chinese: " + name);
+                bool tuneOptionOnly = family == "Plane" && version == "4.7.3" && name == "TUNE_PARAM";
+                var expectedDescription = tuneOptionOnly ? "[暂无已审阅的中文说明，保留英文]" : "中文说明：";
+                Check(text.Description.StartsWith(english, StringComparison.Ordinal) && text.Description.Contains(expectedDescription), "English precedes the description status: " + name);
                 Check(!text.Description.Contains("待复核"), "fingerprint agrees with reviewed catalog: " + name);
                 Check(catalog.Present(snapshot, name, false).Description == english, "other languages retain English: " + name);
                 var units = p.Elements("field").FirstOrDefault(f => (string)f.Attribute("name") == "Units");
@@ -698,7 +700,25 @@ internal static class Program
                 foreach (var value in p.Elements("values").Elements("value"))
                 {
                     var prefix = (string)value.Attribute("code") + ": " + value.Value;
-                    if (name == "WP_YAW_BEHAVIOR" || name == "Q_RTL_MODE")
+                    if (tuneOptionOnly && (string)value.Attribute("code") == "50")
+                    {
+                        Check(text.Options.Split('\n').Contains("50: FixedWingRollP / 固定翼横滚比例增益"),
+                            "Plane 4.7.3 displays the fixed-wing roll P label with its original code");
+                        Check(catalog.Present(snapshot, name, false).Options.Split('\n').Contains(prefix),
+                            "ordinary Chinese and English retain the Plane 4.7.3 label");
+                        Check(catalog.Present(bundled.Bundled(Context("Plane", "4.7.3", "aabbccdd")), name, true) == null,
+                            "a different Plane 4.7.3 build cannot use the official translation");
+                        Check(catalog.ChoiceLabel(Context("Plane", "4.6.3"), name, "Value", "50",
+                                value.Value, true, record.Fingerprint) == value.Value,
+                            "a different Plane release cannot inherit the translation");
+                        Check(catalog.Chinese(context, name, "Value", "50", value.Value + " changed",
+                                out bool tuneNeedsReview, record.Fingerprint) == null && tuneNeedsReview,
+                            "changed source labels cannot inherit the translation");
+                        Check(catalog.Chinese(context, name, "Value", "50", value.Value,
+                                out tuneNeedsReview, "changed-record") == null && tuneNeedsReview,
+                            "changed source records cannot inherit the translation");
+                    }
+                    else if (name == "WP_YAW_BEHAVIOR" || name == "Q_RTL_MODE")
                         Check(text.Options.Contains(prefix + " / "), "existing bilingual enum preserves code/English: " + name);
                     else
                         Check(text.Options.Split('\n').Contains(prefix), "untranslated enum preserves exact code/English: " + name);
@@ -715,9 +735,9 @@ internal static class Program
                     Check(text.Options.Split('\n').Contains(expected), "bit number and original label preserved: " + name);
                 }
                 bool recordPending;
-                Check(catalog.Chinese(context, name, "Description", null, record.English + " changed", out recordPending, record.Fingerprint) == null && recordPending,
+                Check(catalog.Chinese(context, name, "Description", null, record.English + " changed", out recordPending, record.Fingerprint) == null && recordPending == !tuneOptionOnly,
                     "every record rejects changed English: " + name);
-                Check(catalog.Chinese(context, name, "Description", null, record.English, out recordPending, "changed-record") == null && recordPending,
+                Check(catalog.Chinese(context, name, "Description", null, record.English, out recordPending, "changed-record") == null && recordPending == !tuneOptionOnly,
                     "every record rejects changed source fields: " + name);
             }
             Check(catalog.Present(snapshot, "NOT_A_PARAMETER", true) == null, "missing translation falls back");
