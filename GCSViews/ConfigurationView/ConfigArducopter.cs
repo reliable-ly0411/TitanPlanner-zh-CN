@@ -23,12 +23,15 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         public ConfigArducopter()
         {
             InitializeComponent();
-            ConfigureOptionDisplay(TUNE, index =>
+            if (CultureInfo.CurrentUICulture.Name == "zh-CN")
             {
-                string raw = TUNE.GetItemText(TUNE.Items[index]);
-                return TUNE.ParamName == "TUNE" && canPresentRcOption?.Invoke("TUNE") == true &&
-                    rcOptionFirmware == "ArduCopter2" ? FormatCopterTuneOption(raw) : raw;
-            });
+                ConfigureOptionDisplay(TUNE, index =>
+                {
+                    string raw = TUNE.GetItemText(TUNE.Items[index]);
+                    return TUNE.ParamName == "TUNE" && canPresentRcOption?.Invoke("TUNE") == true &&
+                        rcOptionFirmware == "ArduCopter2" ? FormatCopterTuneOption(raw) : raw;
+                }, true);
+            }
             ClientSizeChanged += (sender, args) => FitUnitWarning();
             ConfigureRcOptionDisplay(CH6_OPTION, "RC6_OPTION");
             ConfigureRcOptionDisplay(CH7_OPTION, "RC7_OPTION");
@@ -66,27 +69,51 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void ConfigureRcOptionDisplay(MavlinkComboBox combo, string modernKey)
         {
-            ConfigureOptionDisplay(combo, index => GetRcOptionText(combo, index, modernKey));
+            // Fit complete rows before WinForms opens the native list.
+            combo.IntegralHeight = false;
+            ConfigureOptionDisplay(combo, index => GetRcOptionText(combo, index, modernKey),
+                CultureInfo.CurrentUICulture.Name == "zh-CN");
+            combo.DropDown += (sender, args) =>
+            {
+                var area = Screen.FromControl(combo).WorkingArea;
+                var field = combo.RectangleToScreen(combo.ClientRectangle);
+                int availableHeight = Math.Max(field.Top - area.Top, area.Bottom - field.Bottom);
+                int border = SystemInformation.BorderSize.Height * 2;
+                int itemHeight = combo.ItemHeight;
+                int rows = Math.Max(1, Math.Min(combo.Items.Count, (availableHeight - border) / itemHeight));
+                combo.DropDownHeight = rows * itemHeight + border;
+#if !LIB
+                if (Environment.OSVersion.Platform == PlatformID.Win32NT)
+                {
+                    // The native list chooses its position after DropDown returns.
+                    combo.BeginInvoke((Action)(() =>
+                    {
+                        if (!combo.IsDisposed && combo.DroppedDown)
+                            ComboBoxPopup.FitInWorkingArea(combo, preferAbove: true);
+                    }));
+                }
+#endif
+            };
         }
 
-        private void ConfigureOptionDisplay(MavlinkComboBox combo, Func<int, string> getText)
+        private void ConfigureOptionDisplay(MavlinkComboBox combo, Func<int, string> getText, bool ownerDraw)
         {
-            if (CultureInfo.CurrentUICulture.Name != "zh-CN")
-                return;
-
             int originalWidth = combo.DropDownWidth;
             const TextFormatFlags flags = TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine;
-            combo.DrawMode = DrawMode.OwnerDrawFixed;
-            combo.ItemHeight = Math.Max(combo.ItemHeight, combo.Font.Height + 4);
-            combo.DrawItem += (sender, args) =>
+            if (ownerDraw)
             {
-                args.DrawBackground();
-                if (args.Index >= 0 && args.Index < combo.Items.Count)
-                    TextRenderer.DrawText(args.Graphics, getText(args.Index),
-                        combo.Font, args.Bounds, args.ForeColor,
-                        flags | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
-                args.DrawFocusRectangle();
-            };
+                combo.DrawMode = DrawMode.OwnerDrawFixed;
+                combo.ItemHeight = Math.Max(combo.ItemHeight, combo.Font.Height + 4);
+                combo.DrawItem += (sender, args) =>
+                {
+                    args.DrawBackground();
+                    if (args.Index >= 0 && args.Index < combo.Items.Count)
+                        TextRenderer.DrawText(args.Graphics, getText(args.Index),
+                            combo.Font, args.Bounds, args.ForeColor,
+                            flags | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+                    args.DrawFocusRectangle();
+                };
+            }
             string originalDescription = combo.AccessibleDescription;
             Action refreshCaption = () =>
             {
@@ -119,15 +146,15 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void UpdateFilterCaptions(Func<string, bool> hasParameter)
         {
-            ApplyFilterCaption(label18, RATE_PIT_FILT, "PIT_FLTE", hasParameter);
-            ApplyFilterCaption(label32, ATC_RAT_PIT_FLTD, "PIT_FLTD", hasParameter);
-            ApplyFilterCaption(label33, ATC_RAT_PIT_FLTT, "PIT_FLTT", hasParameter);
-            ApplyFilterCaption(label14, RATE_RLL_FILT, "RLL_FLTE", hasParameter);
-            ApplyFilterCaption(label29, ATC_RAT_RLL_FLTD, "RLL_FLTD", hasParameter);
-            ApplyFilterCaption(label30, ATC_RAT_RLL_FLTT, "RLL_FLTT", hasParameter);
-            ApplyFilterCaption(label12, RATE_YAW_FILT, "YAW_FLTE", hasParameter);
-            ApplyFilterCaption(P_FLTD, ATC_RAT_YAW_FLTD, "YAW_FLTD", hasParameter);
-            ApplyFilterCaption(label28, ATC_RAT_YAW_FLTT, "YAW_FLTT", hasParameter);
+            ApplyFilterCaption(label12, RATE_RLL_FILT, "RLL_FLTE", hasParameter);
+            ApplyFilterCaption(P_FLTD, ATC_RAT_RLL_FLTD, "RLL_FLTD", hasParameter);
+            ApplyFilterCaption(label28, ATC_RAT_RLL_FLTT, "RLL_FLTT", hasParameter);
+            ApplyFilterCaption(label14, RATE_PIT_FILT, "PIT_FLTE", hasParameter);
+            ApplyFilterCaption(label29, ATC_RAT_PIT_FLTD, "PIT_FLTD", hasParameter);
+            ApplyFilterCaption(label30, ATC_RAT_PIT_FLTT, "PIT_FLTT", hasParameter);
+            ApplyFilterCaption(label18, RATE_YAW_FILT, "YAW_FLTE", hasParameter);
+            ApplyFilterCaption(label32, ATC_RAT_YAW_FLTD, "YAW_FLTD", hasParameter);
+            ApplyFilterCaption(label33, ATC_RAT_YAW_FLTT, "YAW_FLTT", hasParameter);
         }
 
         private static string FilterCaption(string firmware, string key)

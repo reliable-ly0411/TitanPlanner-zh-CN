@@ -5,7 +5,6 @@ using System.Drawing;
 using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 namespace MissionPlanner.Controls
@@ -138,35 +137,10 @@ namespace MissionPlanner.Controls
                 {
                     Layout current;
                     if (combo.IsDisposed || !combo.DroppedDown || !Layouts.TryGetValue(combo, out current) || current != this) return;
-                    var info = new ComboBoxInfo { Size = Marshal.SizeOf(typeof(ComboBoxInfo)) };
-                    NativeRect rectangle;
-                    if (!GetComboBoxInfo(combo.Handle, ref info) || !GetWindowRect(info.List, out rectangle)) return;
-                    var area = Screen.FromControl(combo).WorkingArea;
-                    int width = Math.Min(rectangle.Right - rectangle.Left, area.Width);
-                    int height = Math.Min(rectangle.Bottom - rectangle.Top, area.Height);
-                    int x = Math.Max(area.Left, Math.Min(rectangle.Left, area.Right - width));
-                    int y = Math.Max(area.Top, Math.Min(rectangle.Top, area.Bottom - height));
-                    SetWindowPos(info.List, IntPtr.Zero, x, y, width, height, 0x0014); // NOZORDER | NOACTIVATE
+                    ComboBoxPopup.FitInWorkingArea(combo);
                 }));
             }
         }
-
-        [StructLayout(LayoutKind.Sequential)]
-        private struct NativeRect { internal int Left, Top, Right, Bottom; }
-        [StructLayout(LayoutKind.Sequential)]
-        private struct ComboBoxInfo
-        {
-            internal int Size;
-            internal NativeRect Item, Button;
-            internal int ButtonState;
-            internal IntPtr Combo, Edit, List;
-        }
-        [DllImport("user32.dll")]
-        private static extern bool GetComboBoxInfo(IntPtr combo, ref ComboBoxInfo info);
-        [DllImport("user32.dll")]
-        private static extern bool GetWindowRect(IntPtr window, out NativeRect rectangle);
-        [DllImport("user32.dll")]
-        private static extern bool SetWindowPos(IntPtr window, IntPtr insertAfter, int x, int y, int width, int height, uint flags);
     }
 }
 #endif

@@ -79,6 +79,102 @@ namespace MissionPlannerTests.Controls
         }
 
         [TestMethod]
+        public void ExtendedTuningExplainsTheFilterBesideTheBoundInput()
+        {
+            RunOnSta(() =>
+            {
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+                const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+                var type = typeof(ConfigArducopter);
+                using (var view = new ConfigArducopter())
+                {
+                    var pairs = new[]
+                    {
+                        ("label12", "RATE_RLL_FILT", "RLL_FLTE"),
+                        ("P_FLTD", "ATC_RAT_RLL_FLTD", "RLL_FLTD"),
+                        ("label28", "ATC_RAT_RLL_FLTT", "RLL_FLTT"),
+                        ("label14", "RATE_PIT_FILT", "PIT_FLTE"),
+                        ("label29", "ATC_RAT_PIT_FLTD", "PIT_FLTD"),
+                        ("label30", "ATC_RAT_PIT_FLTT", "PIT_FLTT"),
+                        ("label18", "RATE_YAW_FILT", "YAW_FLTE"),
+                        ("label32", "ATC_RAT_YAW_FLTD", "YAW_FLTD"),
+                        ("label33", "ATC_RAT_YAW_FLTT", "YAW_FLTT")
+                    };
+                    type.GetField("rcOptionFirmware", fields).SetValue(view, "ArduCopter2");
+                    var update = type.GetMethod("UpdateFilterCaptions", fields);
+                    var tips = (ToolTip)type.GetField("toolTip1", fields).GetValue(view);
+                    foreach (var pair in pairs)
+                    {
+                        var label = (Label)type.GetField(pair.Item1, fields).GetValue(view);
+                        var input = (MavlinkNumericUpDown)type.GetField(pair.Item2, fields).GetValue(view);
+                        Assert.AreSame(label.Parent, input.Parent);
+                        input.ParamName = "ATC_RAT_" + pair.Item3;
+                        input.Value = 17;
+                        update.Invoke(view, new object[] { new Func<string, bool>(key => key == input.ParamName) });
+                        StringAssert.StartsWith(tips.GetToolTip(label), label.Text + " · ");
+                        Assert.AreEqual(tips.GetToolTip(label), input.AccessibleDescription);
+                        Assert.AreEqual(17m, input.Value);
+                        Assert.AreEqual(1, pairs.Count(other =>
+                            !string.IsNullOrEmpty(tips.GetToolTip((Label)type.GetField(other.Item1, fields).GetValue(view)))));
+                    }
+                }
+            });
+        }
+
+        [TestMethod]
+        public void ExtendedRcOptionsKeepReadableListsAndFullCaptionsAcrossLanguages()
+        {
+            RunOnSta(() =>
+            {
+                const string key = "RC6_OPTION";
+                const string selected = "RunCam OSD Control";
+                const string longLabel = "A new firmware option with a long original caption";
+                const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+                var type = typeof(ConfigArducopter);
+                foreach (var language in new[] { "zh-CN", "zh-Hans", "en-US" })
+                {
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+                    using (var host = new Form { ClientSize = new Size(900, 700) })
+                    using (var view = new ConfigArducopter { Dock = DockStyle.Fill })
+                    {
+                        host.Controls.Add(view);
+                        var combo = (MavlinkComboBox)type.GetField("CH6_OPTION", fields).GetValue(view);
+                        var tips = (ToolTip)type.GetField("toolTip1", fields).GetValue(view);
+                        type.GetField("rcOptionFirmware", fields).SetValue(view, "ArduCopter2");
+                        type.GetField("canPresentRcOption", fields).SetValue(view, new Func<string, bool>(candidate => candidate == key));
+                        var source = new List<KeyValuePair<int, string>>
+                        {
+                            new KeyValuePair<int, string>(79, selected),
+                            new KeyValuePair<int, string>(901, longLabel)
+                        };
+                        var parameters = new MAVLink.MAVLinkParamList();
+                        parameters.Add(new MAVLink.MAVLinkParam(key, 79, MAVLink.MAV_PARAM_TYPE.INT32));
+                        combo.setup(source, key, parameters);
+                        host.Show();
+                        combo.DroppedDown = true;
+                        Application.DoEvents();
+                        Assert.IsTrue(combo.DropDownWidth >= TextRenderer.MeasureText(longLabel, combo.Font).Width);
+                        Assert.IsFalse(combo.IntegralHeight);
+                        Assert.AreEqual(source.Count * combo.ItemHeight + SystemInformation.BorderSize.Height * 2,
+                            combo.DropDownHeight);
+                        combo.DroppedDown = false;
+                        Application.DoEvents();
+
+                        bool enhanced = language == "zh-CN";
+                        string expected = enhanced ? selected + " · RunCam 屏显控制" : selected;
+                        Assert.AreEqual(enhanced ? DrawMode.OwnerDrawFixed : DrawMode.Normal, combo.DrawMode);
+                        Assert.AreEqual(expected, tips.GetToolTip(combo));
+                        Assert.AreEqual(expected, combo.AccessibleDescription);
+                        Assert.AreEqual(key, combo.ParamName);
+                        Assert.AreEqual(79, combo.SelectedValue);
+                        Assert.AreEqual(79d, parameters[key].Value);
+                        CollectionAssert.AreEqual(source, combo.Items.Cast<KeyValuePair<int, string>>().ToList());
+                    }
+                }
+            });
+        }
+
+        [TestMethod]
         public void WarningPreservesParameterNamesAndUnitsInAllThreeLanguages()
         {
             RunOnSta(() =>
