@@ -307,6 +307,8 @@ namespace MissionPlanner.Controls
             bool enhancedChinese = string.Equals(System.Globalization.CultureInfo.CurrentUICulture.Name,
                 "zh-CN", StringComparison.Ordinal);
             const TextFormatFlags flags = TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine;
+            // Set the height mode before the native handle is created.
+            combo.IntegralHeight = false;
             if (enhancedChinese)
             {
                 combo.DrawMode = DrawMode.OwnerDrawFixed;
@@ -349,6 +351,13 @@ namespace MissionPlanner.Controls
                             DisplayAuxiliaryOption(combo, i, enhancedChinese), combo.Font,
                             new Size(int.MaxValue, int.MaxValue), flags).Width + padding);
                 combo.DropDownWidth = Math.Max(1, Math.Min(width, area.Width));
+
+                var field = combo.RectangleToScreen(combo.ClientRectangle);
+                int availableHeight = Math.Max(field.Top - area.Top, area.Bottom - field.Bottom);
+                int border = SystemInformation.BorderSize.Height * 2;
+                int itemHeight = combo.ItemHeight;
+                int rows = Math.Max(1, Math.Min(combo.Items.Count, (availableHeight - border) / itemHeight));
+                combo.DropDownHeight = rows * itemHeight + border;
             };
         }
 
