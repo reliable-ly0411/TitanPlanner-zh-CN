@@ -3723,7 +3723,7 @@ namespace MissionPlanner.Controls
             var key = (_mode, System.Globalization.CultureInfo.CurrentUICulture.Name, textArea, fontsize);
             if (_flightModeLayout == null || !_flightModeLayoutKey.Equals(key))
             {
-                _flightModeLayout = FlightModeLayout.Create(FlightModeDisplay.FromMode(_mode), textArea,
+                _flightModeLayout = FlightModeLayout.Create(FlightModeDisplay.ForHud(_mode), textArea,
                     fontsize, MeasureModeText);
                 _flightModeLayoutKey = key;
             }
