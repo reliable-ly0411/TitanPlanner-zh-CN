@@ -2,6 +2,7 @@
 using log4net;
 using MissionPlanner.Controls;
 using System;
+using System.Globalization;
 using System.Reflection;
 using System.Text;
 using System.Windows.Forms;
@@ -289,8 +290,19 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             Invoke((MethodInvoker)delegate
            {
                if (message.ToLower().Contains("place vehicle") || message.ToLower().Contains("calibration"))
-                   lbl_Accel_user.Text = message;
+                   lbl_Accel_user.Text = TranslatePrompt(message);
            });
+        }
+
+        private static string TranslatePrompt(string message)
+        {
+            if (CultureInfo.CurrentUICulture.Name != "zh-CN")
+                return message;
+
+            // STATUSTEXT may pad short firmware strings with NUL bytes.
+            var key = "Accelerometer calibration: " + message.TrimEnd('\0');
+            var caption = UiText.Translate(key);
+            return caption == key ? message : caption;
         }
 
         private void BUT_level_Click(object sender, EventArgs e)
