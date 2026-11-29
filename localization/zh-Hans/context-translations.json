@@ -25,6 +25,10 @@
     "label3.Text": "X",
     "label8.Text": "加速度计削波"
   },
+  "GCSViews/FlightData.resx": {
+    "CB_tuning.Text": "调参",
+    "CB_tuning.ToolTip": "显示调参曲线，用于比较目标姿态与实际姿态。"
+  },
   "GCSViews/FlightPlanner.resx": {
     "Frame.HeaderText": "高度基准"
   },
