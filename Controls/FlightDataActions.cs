@@ -15,6 +15,11 @@ namespace MissionPlanner.Controls
         public FlightDataActions()
         {
             InitializeComponent();
+#if !LIB
+            SidebarTouchScroll.Attach(scrollPanel, scrollPanel, mainFlowLayout,
+                grpCommand, tableCommand, grpSetpoints, tableSetpoints, grpTools, tableTools,
+                grpAux, tableAux, grpPayload, tablePayload, grpServos, flowServos, grpRelays, flowRelays);
+#endif
             ConfigureCommandDisplay(cmbAction);
             ConfigureCommandDisplay(cmbModes);
             CreateAuxRows();

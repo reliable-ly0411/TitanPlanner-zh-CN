@@ -51,9 +51,10 @@ and Record regions in hit-test checks without invoking their actions. When
 content fits the viewport, verify a background swipe does not scroll. Log
 Windows touch injection and physical touchscreen results separately.
 
-Touch scrolling remains scoped to the two content panes. Quick, Actions,
-Messages, Params, Tuning, Inspector, the tab strip, map and HUD have their
-own interaction paths. The first groups have
+Actions shares the handler with an explicit list of its scroll panel, flow
+layout and group backgrounds. Commands, settings and the tab strip continue
+to receive their own input. Quick, Messages, Params, Tuning, Inspector, map
+and HUD have their own interaction paths. The first groups have
 different child/viewports (quick table, Actions panel, MessagesList, raw
 parameter grid, three tuning controls and inspector); each needs its own
 overflow/hit-target review instead of forwarding a gesture over the whole
