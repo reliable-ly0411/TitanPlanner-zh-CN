@@ -1485,6 +1485,62 @@
     <value>方位角步长</value>
     <comment>"Azimuth Step"</comment>
   </data>
+  <data name="d4566add8e83c6a13107aa5f1046da9cb5cc504d6a010b7c8f22674088550535" xml:space="preserve">
+    <value>自动降落（AUTOLAND）或返航</value>
+    <comment>"BATT_FS_LOW_ACT: AUTOLAND or RTL"</comment>
+  </data>
+  <data name="6c551511096b39389619689aa4b334defe3f7b64e9f75be41e830255d7ed9082" xml:space="preserve">
+    <value>自动 DO_LAND_START 或返航</value>
+    <comment>"BATT_FS_LOW_ACT: Auto DO_LAND_START or RTL"</comment>
+  </data>
+  <data name="10fe9fb9f166536130516243f30b6e01302dbcf05acd29fb140f82ebbbdeab0b" xml:space="preserve">
+    <value>自动 DO_LAND_START／DO_RETURN_PATH_START 或返航</value>
+    <comment>"BATT_FS_LOW_ACT: Auto DO_LAND_START/DO_RETURN_PATH_START or RTL"</comment>
+  </data>
+  <data name="b5a82904cbb59f303f07f5396d6bb3abbe290305d05dd3e4010acf2c30337aa7" xml:space="preserve">
+    <value>制动或降落</value>
+    <comment>"BATT_FS_LOW_ACT: Brake or Land"</comment>
+  </data>
+  <data name="89eeb453a380887e2f22d6e0b7cf2684b8deb7479fdcbf6df125bdc793c4c0fc" xml:space="preserve">
+    <value>降落</value>
+    <comment>"BATT_FS_LOW_ACT: Land"</comment>
+  </data>
+  <data name="5a17833cf787560e06698ef3a3afed9e0ed017d497f70deb592c854a0ecd159c" xml:space="preserve">
+    <value>盘旋后垂直降落（QLand）</value>
+    <comment>"BATT_FS_LOW_ACT: Loiter to QLand"</comment>
+  </data>
+  <data name="b479387646b721d7f5ac896d98c5940fef7def5d97ff2501fa75590e55ace88a" xml:space="preserve">
+    <value>无保护动作</value>
+    <comment>"BATT_FS_LOW_ACT: None"</comment>
+  </data>
+  <data name="cb907d55a491702c08b452ff8e205c9846f80b2591a7b0e4885a280e0086bf77" xml:space="preserve">
+    <value>释放降落伞</value>
+    <comment>"BATT_FS_LOW_ACT: Parachute release"</comment>
+  </data>
+  <data name="ccc0e579404ba0287b11726177620c5753541a3b0095fb89d11fff454fef2000" xml:space="preserve">
+    <value>垂直降落（QLand）</value>
+    <comment>"BATT_FS_LOW_ACT: QLand"</comment>
+  </data>
+  <data name="15cf5dce26ca008100241945d5cc5f9aa5b97d03298f702aefc03d320f8e8d0c" xml:space="preserve">
+    <value>返航（RTL）</value>
+    <comment>"BATT_FS_LOW_ACT: RTL"</comment>
+  </data>
+  <data name="2462e22f031001df8aff16d6026a72806f60a154b662c2ee232e764d7901627b" xml:space="preserve">
+    <value>智能返航或降落</value>
+    <comment>"BATT_FS_LOW_ACT: SmartRTL or Land"</comment>
+  </data>
+  <data name="a92a49ec70ce6d6e894b8039526a9e29be60317fb7da7c211ce467315310570b" xml:space="preserve">
+    <value>智能返航或返航</value>
+    <comment>"BATT_FS_LOW_ACT: SmartRTL or RTL"</comment>
+  </data>
+  <data name="29c958479b5f2513e8d729272a34899435d13514a0749d99e20cc4a190c5eb4a" xml:space="preserve">
+    <value>终止飞行</value>
+    <comment>"BATT_FS_LOW_ACT: Terminate"</comment>
+  </data>
+  <data name="4f950ae7683cc20709c4596e3f9e3ad803d21885976a4dd342404111ff16f99d" xml:space="preserve">
+    <value>仅告警</value>
+    <comment>"BATT_FS_LOW_ACT: Warn only"</comment>
+  </data>
   <data name="a44447335b5362f19ce8fda06001322e8ca533b341d073666dc82d8d01df4830" xml:space="preserve">
     <value>更新引导程序</value>
     <comment>"BL Update"</comment>
@@ -4624,6 +4680,54 @@ Ctrl+O 从文件加载</value>
   <data name="3dab06155183a707fb67898eab37ffd8107dc9534502aad95ed927950456c646" xml:space="preserve">
     <value>第一人称视角（相机位于飞行器处）</value>
     <comment>"FPV Mode (camera at aircraft)"</comment>
+  </data>
+  <data name="2502862df8b7247c059eec6d18790079bd0110495f9bdb3d57e6cc619bfa0e07" xml:space="preserve">
+    <value>禁用</value>
+    <comment>"FS_BATT_ENABLE: Disabled"</comment>
+  </data>
+  <data name="d8e004fdc7a05b372311b99201006265ddf4112f66ba7c9b7fe9eea06476c366" xml:space="preserve">
+    <value>降落</value>
+    <comment>"FS_BATT_ENABLE: Land"</comment>
+  </data>
+  <data name="5cde18b14823084de1aaa318799813ac77b7621ed1ab68721d15dafdddbba64d" xml:space="preserve">
+    <value>返航（RTL）</value>
+    <comment>"FS_BATT_ENABLE: RTL"</comment>
+  </data>
+  <data name="e9c5cb26073eb791682ae19f7e3cea24cacaf656dc7623af19ae1c896057e883" xml:space="preserve">
+    <value>禁用</value>
+    <comment>"FS_THR_ENABLE: Disabled"</comment>
+  </data>
+  <data name="755e03d37e20f3be08a5f1a3b140507065c841eeeff67eb1c73c42b70af3cb2b" xml:space="preserve">
+    <value>启用，自动 DO_LAND_START 或返航</value>
+    <comment>"FS_THR_ENABLE: Enabled Auto DO_LAND_START or RTL"</comment>
+  </data>
+  <data name="72739679d95a019167b1f593d0dab6b13b8946f8220b41cd1fcd18f304f86443" xml:space="preserve">
+    <value>启用，自动 DO_LAND_START／DO_RETURN_PATH_START 或返航</value>
+    <comment>"FS_THR_ENABLE: Enabled Auto DO_LAND_START/DO_RETURN_PATH_START or RTL"</comment>
+  </data>
+  <data name="06c1fe98cbcd01ebbfe9269afe086d2e5d77984c1359e1ee03417aed0035b21d" xml:space="preserve">
+    <value>启用，自动模式继续任务（4.0 起移除）</value>
+    <comment>"FS_THR_ENABLE: Enabled Continue with Mission in Auto Mode (Removed in 4.0+)"</comment>
+  </data>
+  <data name="70716c6362d92d88b6f08573bf616e6c8bcbaa2c771d51e363e3e71310a49959" xml:space="preserve">
+    <value>启用，始终制动或降落</value>
+    <comment>"FS_THR_ENABLE: Enabled always Brake or Land"</comment>
+  </data>
+  <data name="0f711780d13bfe275e91a790afbac7d071a7a619d4a6d45d038cead5e03c1d5f" xml:space="preserve">
+    <value>启用，始终降落</value>
+    <comment>"FS_THR_ENABLE: Enabled always Land"</comment>
+  </data>
+  <data name="d15b7e51ad854c458318726f015a4d5d0eefb05ec86285429647de7df96059f2" xml:space="preserve">
+    <value>启用，始终返航（RTL）</value>
+    <comment>"FS_THR_ENABLE: Enabled always RTL"</comment>
+  </data>
+  <data name="cd38bb61948e294383c9efcfe5e7ef351b63a4dcb78747abb0a151b2f815229a" xml:space="preserve">
+    <value>启用，始终智能返航或降落</value>
+    <comment>"FS_THR_ENABLE: Enabled always SmartRTL or Land"</comment>
+  </data>
+  <data name="389b7936f79f667720dbebf2407a393a58ab837be2ff90e0319d89ddb95b3eed" xml:space="preserve">
+    <value>启用，始终智能返航或返航</value>
+    <comment>"FS_THR_ENABLE: Enabled always SmartRTL or RTL"</comment>
   </data>
   <data name="193dc68de545acb4899f478471145fdd070a3763db8d3694f1c6bb09849ad0f6" xml:space="preserve">
     <value>FUSE 驱动器已挂载到：</value>
@@ -8629,6 +8733,14 @@ Ctrl+O 从文件加载</value>
     <value>MJPEG 视频流</value>
     <comment>"MJPEG stream"</comment>
   </data>
+  <data name="ca4a51cb595736ea76b48a86f4496a66f82cbc9812743fe1a60e244a15de3d53" xml:space="preserve">
+    <value>有刷</value>
+    <comment>"MOT_PWM_TYPE: Brushed"</comment>
+  </data>
+  <data name="ae8f88b0abea96dd623f0613600946f65b5edd28c73ac9a0486a0783090cad5a" xml:space="preserve">
+    <value>标准 PWM</value>
+    <comment>"MOT_PWM_TYPE: Normal"</comment>
+  </data>
   <data name="c832c830609ee882f3cb772ba9aec0e0d4784a109fbb733740b00623bad8d207" xml:space="preserve">
     <value>消息 ID</value>
     <comment>"MSG ID"</comment>
@@ -11125,6 +11237,58 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
   <data name="d7436ac03528b8098d69c2232a41b050d6e5285bcd651fec3db603425d84b805" xml:space="preserve">
     <value>当前 PWM：</value>
     <comment>"PWM: "</comment>
+  </data>
+  <data name="9208dd1a98c3bd98b75d1d9feab46eca55ec4c41e2561be5bc160aed38107538" xml:space="preserve">
+    <value>特技</value>
+    <comment>"PX4 setup mode: ACRO"</comment>
+  </data>
+  <data name="b17a1a6ca13f87fc80120a24b29b7a057ec126ab857431e0b7e20751026d457d" xml:space="preserve">
+    <value>高度控制</value>
+    <comment>"PX4 setup mode: ALTITUDE CONTROL"</comment>
+  </data>
+  <data name="d1db3deef2350612b47e063bc6dcdd0a5273e094e7a1fef1d31c0fd92e223941" xml:space="preserve">
+    <value>自动降落</value>
+    <comment>"PX4 setup mode: AUTO / LAND"</comment>
+  </data>
+  <data name="9a0e256aa80637973215d93514a8cc8b301b24eefc96176994999ee9b8311dea" xml:space="preserve">
+    <value>自动任务</value>
+    <comment>"PX4 setup mode: AUTO / MISSION"</comment>
+  </data>
+  <data name="61a235254b17749eab4f4dda0bb8861e974360470a32f55417eaa3883abc0e12" xml:space="preserve">
+    <value>自动暂停</value>
+    <comment>"PX4 setup mode: AUTO / PAUSE"</comment>
+  </data>
+  <data name="247bb8c93f6cffd21ba3375bfcb7b7f4339f1b09495c79ee32657efd4f975aec" xml:space="preserve">
+    <value>自动起飞</value>
+    <comment>"PX4 setup mode: AUTO / TAKEOFF"</comment>
+  </data>
+  <data name="beb65a3421b7ed436f9658037a3262303e61753e54cfab5175b503a8c9fe1199" xml:space="preserve">
+    <value>手动</value>
+    <comment>"PX4 setup mode: MANUAL"</comment>
+  </data>
+  <data name="2615b5caeabeb83e01f5e78553d3d077d37b1a24abe7b451a67849bd5a2a7a58" xml:space="preserve">
+    <value>外部控制（Offboard）</value>
+    <comment>"PX4 setup mode: OFFBOARD"</comment>
+  </data>
+  <data name="96392bdc763cc92883676ff9b102ff3b1d18f81671a6d9fce4ed6a426e467523" xml:space="preserve">
+    <value>位置控制</value>
+    <comment>"PX4 setup mode: POSITION CONTROL"</comment>
+  </data>
+  <data name="65fd5014dc79436cf4efca39648a63077843fbd99b1f1f64ff68622ce615fafa" xml:space="preserve">
+    <value>姿态混合</value>
+    <comment>"PX4 setup mode: RATTITUDE"</comment>
+  </data>
+  <data name="b6025fb027978472c967c6933afd04d9ab478bd0c4cf06d5d75b0d0710ade53d" xml:space="preserve">
+    <value>返航</value>
+    <comment>"PX4 setup mode: RETURN TO LAUNCH"</comment>
+  </data>
+  <data name="2c62e2dc37e084a37102d12edf3c169a5d819b5e3409e85467076ccfd2b877eb" xml:space="preserve">
+    <value>自稳</value>
+    <comment>"PX4 setup mode: STABILIZED"</comment>
+  </data>
+  <data name="b0add6bbf1bc6c6713ebc6c608db6b9f165f05230fc94760733e341f20f228c5" xml:space="preserve">
+    <value>未分配</value>
+    <comment>"PX4 setup mode: Unassigned"</comment>
   </data>
   <data name="a34a4a853e2d5dacb1d63f30db796b6599e864b52b213804f5246ae9fa6283a8" xml:space="preserve">
     <value>包内默认图标</value>
