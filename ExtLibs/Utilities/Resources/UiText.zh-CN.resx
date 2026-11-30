@@ -4610,6 +4610,10 @@ Ctrl+O 从文件加载</value>
     <value>输入航线编号</value>
     <comment>"Enter Line Number"</comment>
   </data>
+  <data name="6cd6c20cd610cbdf9ee12e683a16bfe282cef36584f96ecc119101aa7efac27a" xml:space="preserve">
+    <value>请输入本地端口（请确保远端已开始发送数据）</value>
+    <comment>"Enter Local port (ensure remote end is already sending)"</comment>
+  </data>
   <data name="e4451c34c5fc2fc822fd85c8f9463e2c1bbd4ba7422cd50d01778e3ac21e3c00" xml:space="preserve">
     <value>输入位置</value>
     <comment>"Enter Location"</comment>
@@ -8909,6 +8913,10 @@ Ctrl+O 从文件加载</value>
   <data name="18257532dab48ca8ca582d75ef0ea6b14e5411e8cca02e14e2aacb4bf8351b69" xml:space="preserve">
     <value>监听端口：</value>
     <comment>"Listen Port:"</comment>
+  </data>
+  <data name="badce6b21acdeddc9210997ad961e945f7e336f896779ed2897ab35a2fb63d98" xml:space="preserve">
+    <value>监听端口</value>
+    <comment>"Listern Port"</comment>
   </data>
   <data name="b751e380059015d8b9e5ab22cc9240e54ff42fb1c617fcb0d300dcac82f05f82" xml:space="preserve">
     <value>精简</value>
