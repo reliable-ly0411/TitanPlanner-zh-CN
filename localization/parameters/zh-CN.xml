@@ -34100,6 +34100,566 @@
     <english>EKF Source Options. Bit 0: Fuse all velocity sources present in EK3_SRCx_VEL_. Bit 1: Align external navigation position when using optical flow. Bit 3: Use SRC per core. By default, EKF source selection is controlled via the EK3_SRC parameters, allowing only one source to be active at a time across all cores (switchable via MAVLink, Lua, or RC). Enabling this bit maps EKF core 1 to SRC1, core 2 to SRC2, etc., allowing each core to run independently with a dedicated source.</english>
     <chinese>EKF3 输入源组的位掩码。第 0 位融合各组已配置的速度来源。第 1 位让光流工作时对齐外部导航位置。第 3 位让各 EKF 核心分别使用对应的来源组，例如核心 1 对应 SRC1。第 3 位未启用时，各核心共享当前活动来源组，其选择可由 MAVLink、Lua 或遥控切换。</chinese>
   </translation>
+  <translation family="Rover" parameter="COMPASS_AUTODEC" field="Description" versions="4.7.2,4.7.3" englishSha256="8ecfc662a348dc474a2e28c88ff7ec82bc5b3ec35456866144766ac33a3d72d1" recordSha256="c946882441da0bf956fe679551f77c5642d1a8cf89ee3499b452602f205b2228">
+    <english>Enable or disable the automatic calculation of the declination based on gps location</english>
+    <chinese>启用后根据初始定位自动计算磁偏角。官方说明中的定位来源为 GPS。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_AUTO_ROT" field="Description" versions="4.7.2,4.7.3" englishSha256="b1ff2fa292ef1ec274be19fabd36f847970642e9bfc5a323abcd68662600d7ca" recordSha256="6dc34a2b2b3bfc6be68ef94a5652fd0aa3ecbe08e43c1b59946e338005890349">
+    <english>When enabled this will automatically check the orientation of compasses on successful completion of compass calibration. If set to 2 then external compasses will have their orientation automatically corrected.</english>
+    <chinese>罗盘校准完成时检查安装方向。0 停用，1 仅检查，2 检查并自动修正外置罗盘方向。3 还允许对 45° 旋转采用同一判据。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_DEC" field="Description" versions="4.7.2,4.7.3" englishSha256="069a0c096fe9613cf168ab1ecf23f5e54ff5dfd130de104b8c69c0bb7dac1a2b" recordSha256="50ff1d4fcab60237907f5333be2f893d494ab7530b9ea32cf0e3c7360737792d">
+    <english>An angle to compensate between the true north and magnetic north</english>
+    <chinese>补偿真北与磁北之间的磁偏角，单位为弧度。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_DIA2_X" field="Description" versions="4.7.2,4.7.3" englishSha256="db77c469553defd9d942a007fa3d18f0d4e60429d1acce09e635efc5589b71d9" recordSha256="cc6d2105f111ed07f6de82600e8da21cb37453dc1e8886bb80bfb47f4f075700">
+    <english>DIA_X in the compass2 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 2 个罗盘软铁校准矩阵的 X 轴对角项。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_DIA2_Y" field="Description" versions="4.7.2,4.7.3" englishSha256="b28b9c275d8ef44118e73bdbf0443da9d0c180d758b10cca41779d4456122f31" recordSha256="edcf26231a56a9cdf9a43cb2b2cc6b99427e19f5ab5b157b910089fb25ad356d">
+    <english>DIA_Y in the compass2 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 2 个罗盘软铁校准矩阵的 Y 轴对角项。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_DIA2_Z" field="Description" versions="4.7.2,4.7.3" englishSha256="08a57da5309f02ae50d88c579205dd371fb78e8ca35f0dac09c6ff8ec0b02740" recordSha256="94ae4bdf47e76c46dc0490ab7437db6d8c77a6e364c019e640d66a3c3da078f7">
+    <english>DIA_Z in the compass2 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 2 个罗盘软铁校准矩阵的 Z 轴对角项。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_DIA3_X" field="Description" versions="4.7.2,4.7.3" englishSha256="6bddf8af16f9c4076adf2a88132e79bcee31096f53b8507cc03a86b31e21db5c" recordSha256="50db68cf78fd76064bea9b0a97adac52b13ccd998da50d6b72ba63cd548f20d6">
+    <english>DIA_X in the compass3 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 3 个罗盘软铁校准矩阵的 X 轴对角项。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_DIA3_Y" field="Description" versions="4.7.2,4.7.3" englishSha256="25cd664be41c700e69cfdc0d5f9be18aaeabf56c5331c79a8d84a48ceee701c3" recordSha256="9b97390815c5920a6be7ed1e05a76ae5bf097a2c74eed2b3f60b28d5e4573c1a">
+    <english>DIA_Y in the compass3 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 3 个罗盘软铁校准矩阵的 Y 轴对角项。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_DIA3_Z" field="Description" versions="4.7.2,4.7.3" englishSha256="47a8b790aaf0dbe9c5bf8891669c13eb839bdf0df1ea3b411026cae489c5c6d5" recordSha256="3b52e4f1209f94732f0470adbe3cc56c0c627597a29e601d25b52706d5e4c33f">
+    <english>DIA_Z in the compass3 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 3 个罗盘软铁校准矩阵的 Z 轴对角项。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_DIA_X" field="Description" versions="4.7.2,4.7.3" englishSha256="f3998b9659495ae09f00f1d62827d92da63c89ad7ac522ef78c063d4db20cf74" recordSha256="76b2744a3abb5c36b7048a2c47489bb703d15d2c71be686e218055202ee6fb4d">
+    <english>DIA_X in the compass soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 1 个罗盘软铁校准矩阵的 X 轴对角项。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_DIA_Y" field="Description" versions="4.7.2,4.7.3" englishSha256="7a80ba86ddac564c50ab0ddf8c00e3372a3b4b300264af6d9710042bc3e1f2fe" recordSha256="845e2c5903ea3a7948406bc9fc293318995716d7329a3ac9684a423f279ac462">
+    <english>DIA_Y in the compass soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 1 个罗盘软铁校准矩阵的 Y 轴对角项。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_DIA_Z" field="Description" versions="4.7.2,4.7.3" englishSha256="a40bb843169e4092e3264de9fea5e97ed333f716318be804eaed7abb25970da8" recordSha256="e6191d0a7fcfce4710c88f8e9c7a30361f60835d3fe2b2ae464e2fb2b485e9f7">
+    <english>DIA_Z in the compass soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 1 个罗盘软铁校准矩阵的 Z 轴对角项。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_ENABLE" field="Description" versions="4.7.2,4.7.3" englishSha256="5d2a8a25a9ce31b800cf861c7485d647ea4df83a96152bc0c1f67ff1a7aa070e" recordSha256="b58170136dc6b7a305c63c454f4d1b208c136ae6d8769fccfbaf58e142a08fad">
+    <english>Setting this to Enabled(1) will enable the compass. Setting this to Disabled(0) will disable the compass. Note that this is separate from COMPASS_USE. This will enable the low level senor, and will enable logging of magnetometer data. To use the compass for navigation you must also set COMPASS_USE to 1.</english>
+    <chinese>控制底层罗盘驱动和磁力计数据记录。罗盘是否参与航向估计由对应的 COMPASS_USE、COMPASS_USE2 或 COMPASS_USE3 决定。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_EXTERN2" field="Description" versions="4.7.2,4.7.3" englishSha256="5f96234f44513f7bafc888d141f7194496593c1ff6b23a81464a78bf84134b3f" recordSha256="a7951d56aeba0d5152b5b1f1dd8d1b51d217ca15e313b6f5bb0ce64b122c0d8f">
+    <english>Configure second compass so it is attached externally. This is auto-detected on most boards. If set to 0 or 1 then auto-detection by bus connection can override the value. If set to 2 then auto-detection will be disabled.</english>
+    <chinese>第 2 个罗盘的外置标识。0 为内置，1 为外置，均可由总线检测覆盖。2 为强制外置，自动检测保留该值。外置罗盘的安装方向单独处理。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_EXTERN3" field="Description" versions="4.7.2,4.7.3" englishSha256="109a1d53f24b4b2f00d738230f82ba91878d9bb955c3d07acf86b03b424e595e" recordSha256="d7d5a69bce483b18123df537edfee82ea93d82a032bcc4c0c57718654a88f6d2">
+    <english>Configure third compass so it is attached externally. This is auto-detected on most boards. If set to 0 or 1 then auto-detection by bus connection can override the value. If set to 2 then auto-detection will be disabled.</english>
+    <chinese>第 3 个罗盘的外置标识。0 为内置，1 为外置，均可由总线检测覆盖。2 为强制外置，自动检测保留该值。外置罗盘的安装方向单独处理。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_EXTERNAL" field="Description" versions="4.7.2,4.7.3" englishSha256="65b8d677f535765394c2e82410300c2c9369605bb04269dd5ac47949c1b0c748" recordSha256="b3cd675e699c6e558d4837137c5dbc027612c12e1c316e8ca1689c22e906a59e">
+    <english>Configure compass so it is attached externally. This is auto-detected on most boards. Set to 1 if the compass is externally connected. When externally connected the COMPASS_ORIENT option operates independently of the AHRS_ORIENTATION board orientation option. If set to 0 or 1 then auto-detection by bus connection can override the value. If set to 2 then auto-detection will be disabled.</english>
+    <chinese>第 1 个罗盘的外置标识。0 为内置，1 为外置，均可由总线检测覆盖。2 为强制外置，自动检测保留该值。外置罗盘的安装方向单独处理。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_FLTR_RNG" field="Description" versions="4.7.2,4.7.3" englishSha256="fdd44b5a5bcb03a446c53a7b0b86b9ea0a1d34e88c5a34550cb5c76b2079bc00" recordSha256="cad829a32ccf2217858c886a3fe78f44ab8d3ab1ef09a44bdf60ca92064e4d3c">
+    <english>This sets the range around the average value that new samples must be within to be accepted. This can help reduce the impact of noise on sensors that are on long I2C cables. The value is a percentage from the average value. A value of zero disables this filter.</english>
+    <chinese>按新样本与平均磁场强度之间的相对差异筛选样本。百分比越小，接受范围越窄。0 表示停用此滤波。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_MOT2_X" field="Description" versions="4.7.2,4.7.3" englishSha256="898684b9bd2b599ed4343d809498d717141c2cd66cbe1e188ab21397983d6c1d" recordSha256="94f0a7bf7769e28ed34554aab9917752d3b7d624da4732a97c5479e880b362b1">
+    <english>Multiplied by the current throttle and added to compass2's x-axis values to compensate for motor interference (Offset per Amp or at Full Throttle)</english>
+    <chinese>第 2 个罗盘 X 轴的电机干扰补偿系数。电流模式按每安培的补偿量解释，油门模式按满油门的补偿量解释。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_MOT2_Y" field="Description" versions="4.7.2,4.7.3" englishSha256="1be0774d56144f9ffbc2e1f58cd8563eb5c189f23156c002666213b42dfe985f" recordSha256="acbb165f992015cde94d221e54d8b63ba5d9d4ad5545f6e6b79b3edef7448551">
+    <english>Multiplied by the current throttle and added to compass2's y-axis values to compensate for motor interference (Offset per Amp or at Full Throttle)</english>
+    <chinese>第 2 个罗盘 Y 轴的电机干扰补偿系数。电流模式按每安培的补偿量解释，油门模式按满油门的补偿量解释。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_MOT2_Z" field="Description" versions="4.7.2,4.7.3" englishSha256="605e4bdf58c8f0e3cb1f71c4321b166efcafa662fa252915acf1267c630280e2" recordSha256="b6bf45572aded8e7db9c1921298c91e99c1093375e5f18bd5cd77b8548440bcd">
+    <english>Multiplied by the current throttle and added to compass2's z-axis values to compensate for motor interference (Offset per Amp or at Full Throttle)</english>
+    <chinese>第 2 个罗盘 Z 轴的电机干扰补偿系数。电流模式按每安培的补偿量解释，油门模式按满油门的补偿量解释。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_MOT3_X" field="Description" versions="4.7.2,4.7.3" englishSha256="6c7f966774363ca87c5a58791b4f00ddfa6b7ce7b2a2b49a4ba01cb489b82fea" recordSha256="744eb843166cafd3e601a6f81771c8bcfc9e09a86a5e907b6d985883a191fa8e">
+    <english>Multiplied by the current throttle and added to compass3's x-axis values to compensate for motor interference (Offset per Amp or at Full Throttle)</english>
+    <chinese>第 3 个罗盘 X 轴的电机干扰补偿系数。电流模式按每安培的补偿量解释，油门模式按满油门的补偿量解释。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_MOT3_Y" field="Description" versions="4.7.2,4.7.3" englishSha256="06d121727cb7fc30ce67bc7ab8c580d284bf0ef44620fab3aab05d747c4afdc2" recordSha256="0708193a7e33f32d2346c83dc31f89359e96b287d62b49406623f1b169fcba4c">
+    <english>Multiplied by the current throttle and added to compass3's y-axis values to compensate for motor interference (Offset per Amp or at Full Throttle)</english>
+    <chinese>第 3 个罗盘 Y 轴的电机干扰补偿系数。电流模式按每安培的补偿量解释，油门模式按满油门的补偿量解释。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_MOT3_Z" field="Description" versions="4.7.2,4.7.3" englishSha256="df397d945f417e1ff704ada09649749c3bc04bd1683724252eebf66b76f473bf" recordSha256="977ee980093cb457bb8909e508076dd4ff29f8a4e5c08452ad45e3ea45440c49">
+    <english>Multiplied by the current throttle and added to compass3's z-axis values to compensate for motor interference (Offset per Amp or at Full Throttle)</english>
+    <chinese>第 3 个罗盘 Z 轴的电机干扰补偿系数。电流模式按每安培的补偿量解释，油门模式按满油门的补偿量解释。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_MOTCT" field="Description" versions="4.7.2,4.7.3" englishSha256="d1bea6dd02d35eae9716712e73554492d8252f83981f2d14f09cbbe6edd7e176" recordSha256="7a2cc3f3b15b4b532bb072effd7f82630e5ea99a218beaf864bbe2d7becf6fd7">
+    <english>Set motor interference compensation type to disabled, throttle or current.  Do not change manually.</english>
+    <chinese>电机干扰补偿采用的模式。0 停用，1 按油门，2 按电流。原说明要求由固件流程维护此项。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_MOT_X" field="Description" versions="4.7.2,4.7.3" englishSha256="718413561247ae306e39641a7a4633534bca60a1fd4cdd4025ba3cf910087d03" recordSha256="2e352ac0b9c8448c2b45b55d21195b79b5971c3a3ea9c45887297540b6270c62">
+    <english>Multiplied by the current throttle and added to the compass's x-axis values to compensate for motor interference (Offset per Amp or at Full Throttle)</english>
+    <chinese>第 1 个罗盘 X 轴的电机干扰补偿系数。电流模式按每安培的补偿量解释，油门模式按满油门的补偿量解释。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_MOT_Y" field="Description" versions="4.7.2,4.7.3" englishSha256="a262ad1cc6cf8d6faecc3a0fcb46dfa765244129701a2cb8e1983b0b19eafd16" recordSha256="58f72349277e33c2c6a62c33afc43a7315911225709efd5eb3ba7efe67698e90">
+    <english>Multiplied by the current throttle and added to the compass's y-axis values to compensate for motor interference (Offset per Amp or at Full Throttle)</english>
+    <chinese>第 1 个罗盘 Y 轴的电机干扰补偿系数。电流模式按每安培的补偿量解释，油门模式按满油门的补偿量解释。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_MOT_Z" field="Description" versions="4.7.2,4.7.3" englishSha256="76b0c88d1012a94c66c9e6b756faf25d533f923fca7f4676817393f84ca8ea3e" recordSha256="c6f156e2f24282adb454507abf61ecd1b957a9b08e3488b9361c5b0e55cc8d83">
+    <english>Multiplied by the current throttle and added to the compass's z-axis values to compensate for motor interference (Offset per Amp or at Full Throttle)</english>
+    <chinese>第 1 个罗盘 Z 轴的电机干扰补偿系数。电流模式按每安培的补偿量解释，油门模式按满油门的补偿量解释。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_ODI2_X" field="Description" versions="4.7.2,4.7.3" englishSha256="3ee19186f705f858979f2b51b15a1a946fefc42659eb2163b37d87fa759e0d79" recordSha256="b7919687c082cb7996df986b1818d0e7229a76ac3dc8a90fa8ddc4707b75fbc5">
+    <english>ODI_X in the compass2 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 2 个罗盘软铁校准矩阵中 X–Y 对应的对称非对角项。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_ODI2_Y" field="Description" versions="4.7.2,4.7.3" englishSha256="6272e053f48000b99ec914c7d9bb561015a41a085567cca5c115a3500ca2c4f3" recordSha256="0901578483a2c49fac9da7ac6c73420fbaf8ba47b5f9245b857702153756e4e6">
+    <english>ODI_Y in the compass2 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 2 个罗盘软铁校准矩阵中 X–Z 对应的对称非对角项。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_ODI2_Z" field="Description" versions="4.7.2,4.7.3" englishSha256="93adbc0b032a7d21785e8953eb70316093670800eb1c67d54f0f8b03590351e1" recordSha256="f84d803bc15112e287147f70ed446c2c0c2c4b7c4b9a6a8a405790d18c9398c0">
+    <english>ODI_Z in the compass2 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 2 个罗盘软铁校准矩阵中 Y–Z 对应的对称非对角项。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_ODI3_X" field="Description" versions="4.7.2,4.7.3" englishSha256="f5fd6748fac2b89b1de1c84758e202847a6aa84c29761eee22568c62dbbc6c4d" recordSha256="16a4cd25d4dbbde5da208faf8f1e299a10273da73d4d6393dad12dafa48e8405">
+    <english>ODI_X in the compass3 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 3 个罗盘软铁校准矩阵中 X–Y 对应的对称非对角项。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_ODI3_Y" field="Description" versions="4.7.2,4.7.3" englishSha256="acd8fa89333bc0d086dd1f11c9d49c70aa6732ff9b35adc567443bd94b6fb7d3" recordSha256="1f905b16dc8d894daa10aa101d8626c7c6a33ae991d0d13c974b314cd1f2c54f">
+    <english>ODI_Y in the compass3 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 3 个罗盘软铁校准矩阵中 X–Z 对应的对称非对角项。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_ODI3_Z" field="Description" versions="4.7.2,4.7.3" englishSha256="acdc1b3f54f15521cb25175f930e78572b3ede26041d9fbe06c652b578050dc3" recordSha256="07fe40e79d6cf1cf235dd61b9688f77d75c6dddd866ca230483f1002c709cec4">
+    <english>ODI_Z in the compass3 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 3 个罗盘软铁校准矩阵中 Y–Z 对应的对称非对角项。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_ODI_X" field="Description" versions="4.7.2,4.7.3" englishSha256="8b8dfe3721a6cc961b26204b2577ce5a44378dcabe16d7f6b027dd8141511dd3" recordSha256="d3dee25e12cc80641fbcb9b168d99293e78b406e4355e97e42b6f894737d39a6">
+    <english>ODI_X in the compass soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 1 个罗盘软铁校准矩阵中 X–Y 对应的对称非对角项。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_ODI_Y" field="Description" versions="4.7.2,4.7.3" englishSha256="6a39b657ea425bd9c3d461665c912a6680ab3a6871ecbd1d93cda7e94e97b2c6" recordSha256="19e19affd188dff568ba4d6627f19fbada87d8c623826706e60c13787705977b">
+    <english>ODI_Y in the compass soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 1 个罗盘软铁校准矩阵中 X–Z 对应的对称非对角项。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_ODI_Z" field="Description" versions="4.7.2,4.7.3" englishSha256="17f9ca6d4365e09b09f9b893f785e65ad693222ce5586ff429b59225a7a4a453" recordSha256="bc4265ec98b35bb4a2e65814be86697657baece035be794b0396c12bc15650f6">
+    <english>ODI_Z in the compass soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 1 个罗盘软铁校准矩阵中 Y–Z 对应的对称非对角项。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_OFFS_MAX" field="Description" versions="4.7.2,4.7.3" englishSha256="888d8f8ca2d724faf2751cf296e54dd12717b3bfc0d40049a3460b068bd79fa0" recordSha256="3ff66976dc8f7ebbeef348e22c5c3969a20d3dd3aed6c87993ebc17f51b2ba16">
+    <english>This sets the maximum allowed compass offset in calibration and arming checks</english>
+    <chinese>罗盘校准和解锁前检查允许的偏移上限。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_OFS2_X" field="Description" versions="4.7.2,4.7.3" englishSha256="6f5905403e3a52f3718ac28bb13a0261cef9a0a606ea9cdba41ac5d32397bf8d" recordSha256="590f89ac5a71dd2179162b6e738de9d145ce3b3b25069aa02c3d1949d8054242">
+    <english>Offset to be added to compass2's x-axis values to compensate for metal in the frame</english>
+    <chinese>加到第 2 个罗盘 X 轴读数上的偏移量，用于补偿机架金属造成的磁场偏差。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_OFS2_Y" field="Description" versions="4.7.2,4.7.3" englishSha256="fc6c338b4f274833f597133f48baad44cf00239b247c9af99f89e9d8c63eaad6" recordSha256="e3bb9f3a2365f4184a38cc00a2c26e4cadb45684cc9f508a6374954581a4f955">
+    <english>Offset to be added to compass2's y-axis values to compensate for metal in the frame</english>
+    <chinese>加到第 2 个罗盘 Y 轴读数上的偏移量，用于补偿机架金属造成的磁场偏差。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_OFS2_Z" field="Description" versions="4.7.2,4.7.3" englishSha256="d550c1796ef9088a616df02fb4a08eda3de01e9bff673bef30591d643f5597dd" recordSha256="7f0f5709721ec23016764bbf1e82bcfae38ef62b5b6c8bc1f03abbad275f5fd2">
+    <english>Offset to be added to compass2's z-axis values to compensate for metal in the frame</english>
+    <chinese>加到第 2 个罗盘 Z 轴读数上的偏移量，用于补偿机架金属造成的磁场偏差。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_OFS3_X" field="Description" versions="4.7.2,4.7.3" englishSha256="a7cb3c4f94949473002adeb920d6d10ca13b7fa3ee08076d547160620a26eb2b" recordSha256="e1a0e44c6bf7fbbac1cf24f36072f6bd9eef09fd5c0062c64c6664cc34c26452">
+    <english>Offset to be added to compass3's x-axis values to compensate for metal in the frame</english>
+    <chinese>加到第 3 个罗盘 X 轴读数上的偏移量，用于补偿机架金属造成的磁场偏差。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_OFS3_Y" field="Description" versions="4.7.2,4.7.3" englishSha256="2e58c0aaa2ac43a6953c5093d953439e6b354fcda46831edb061374f2b2df278" recordSha256="02e8edcf06d8d12478ff69db69c383a45f97d5db49ad86b8ff51c40a00998770">
+    <english>Offset to be added to compass3's y-axis values to compensate for metal in the frame</english>
+    <chinese>加到第 3 个罗盘 Y 轴读数上的偏移量，用于补偿机架金属造成的磁场偏差。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_OFS3_Z" field="Description" versions="4.7.2,4.7.3" englishSha256="d7411e0aad0c1d7eb37558aa8b8a4292b09723f5192ab40d85ad26c4382df8b9" recordSha256="cb16ac1781c0111e72a0b19c5dc2674d37a36c90673deb2862be888d7bce669f">
+    <english>Offset to be added to compass3's z-axis values to compensate for metal in the frame</english>
+    <chinese>加到第 3 个罗盘 Z 轴读数上的偏移量，用于补偿机架金属造成的磁场偏差。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_OFS_X" field="Description" versions="4.7.2,4.7.3" englishSha256="7f961d7c654c255b5a0f534786a52652896f9ab12de31f189c51bda553f059a7" recordSha256="e7c74b2077ea6518c89a25022e81464fa49f5d39d36e2d774917a51d8a1569de">
+    <english>Offset to be added to the compass x-axis values to compensate for metal in the frame</english>
+    <chinese>加到第 1 个罗盘 X 轴读数上的偏移量，用于补偿机架金属造成的磁场偏差。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_OFS_Y" field="Description" versions="4.7.2,4.7.3" englishSha256="6624a4d83352cbef07424a7006715080d3400b68c6943ebedee3b17a62ddf131" recordSha256="d191b72a769420ce19da247c70579e80d04ecbdab9cca2f66218d24f2efe7892">
+    <english>Offset to be added to the compass y-axis values to compensate for metal in the frame</english>
+    <chinese>加到第 1 个罗盘 Y 轴读数上的偏移量，用于补偿机架金属造成的磁场偏差。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_OFS_Z" field="Description" versions="4.7.2,4.7.3" englishSha256="47e72f67e986e6860d46ed0f5a53d9d720cf5649efe49ed073db7260591308a9" recordSha256="9e7aeaf95bbd9627afb75fda6c234de772d0c9e7275534a02fd9042e7e750276">
+    <english>Offset to be added to the compass z-axis values to compensate for metal in the frame</english>
+    <chinese>加到第 1 个罗盘 Z 轴读数上的偏移量，用于补偿机架金属造成的磁场偏差。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="dbd2fa4340129d507cd6aac963dd444dda04d7ea334bf0dce2919730858a5e23" recordSha256="f7e35657b35524fc3dc89ae90d9a72462f16c5da1eb4fe7a40d795236032005f">
+    <english>This sets options to change the behaviour of the compass</english>
+    <chinese>罗盘选项位掩码。第 0 位要求校准具备 GPS 定位。第 1 位允许自动替换未检测到的 DroneCAN 罗盘，替换后的罗盘仍需校准。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_PMOT1_X" field="Description" versions="4.7.2,4.7.3" englishSha256="466f5b05420bd106afe9d0c79d92e44620f5120c49dd2ec4b74dc70b0286a6e3" recordSha256="e00814b01d957deabaa4a48b8fa8e1846a9889428de8d801c033d2312208f974">
+    <english>Compensation for X axis of motor1</english>
+    <chinese>电机 1 对第 1 个罗盘 X 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_PMOT1_Y" field="Description" versions="4.7.2,4.7.3" englishSha256="ae25e5ab170251ad9b65a22acc23ccd391050a1352604fb52e59b96d1a0be7a0" recordSha256="e36c6cd834905fe7fee0be670a5b66a2a0d5e904fda376e5df7e1721683be33a">
+    <english>Compensation for Y axis of motor1</english>
+    <chinese>电机 1 对第 1 个罗盘 Y 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_PMOT1_Z" field="Description" versions="4.7.2,4.7.3" englishSha256="9a6b594ae5ee61219995fe752e10b2ed8b5b45cf39276b0fce4d69147e44f160" recordSha256="519bbe67d9b69879c74d1b8cff40df04891063adeb9243cbcb8e2f77950b1c91">
+    <english>Compensation for Z axis of motor1</english>
+    <chinese>电机 1 对第 1 个罗盘 Z 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_PMOT2_X" field="Description" versions="4.7.2,4.7.3" englishSha256="c5ca1923fb5345d35d5b69c78c5f7f07b2f79b3fd43ef47de609eb40ebe6525f" recordSha256="1648ff9dfb94c7869bfbf6f8a09247a6239845961601652421b08212cb708467">
+    <english>Compensation for X axis of motor2</english>
+    <chinese>电机 2 对第 1 个罗盘 X 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_PMOT2_Y" field="Description" versions="4.7.2,4.7.3" englishSha256="c4c7a8861687b7c3303defaa6c88e79aeeed341f1b26b17b7b3992baf2756c2c" recordSha256="63235b91ff45fc4f704c25ff0d41f22fcd9e17d86a4b94907ed031eecac07d93">
+    <english>Compensation for Y axis of motor2</english>
+    <chinese>电机 2 对第 1 个罗盘 Y 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_PMOT2_Z" field="Description" versions="4.7.2,4.7.3" englishSha256="09fc7b5e6ecc9a10284adcceb42a9e40310446c605958a51f5dd0f3bfd5e451b" recordSha256="98e71791eba34f55bb1241dff27e7506a9da9e478a91d76b0475105d3b021672">
+    <english>Compensation for Z axis of motor2</english>
+    <chinese>电机 2 对第 1 个罗盘 Z 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_PMOT3_X" field="Description" versions="4.7.2,4.7.3" englishSha256="46d47d5da819e7cb9fd9842e6fae2b2cd2f9b5d120cf0fb0c0042770767aebb6" recordSha256="a59445319a7041ba3f65e95a700184b4a0a292e008b87604f71837a623d8d4cf">
+    <english>Compensation for X axis of motor3</english>
+    <chinese>电机 3 对第 1 个罗盘 X 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_PMOT3_Y" field="Description" versions="4.7.2,4.7.3" englishSha256="ce56dd5372e15a5bc43a77e2b2893e502ac0cd50e004f979924fb1469640f7f1" recordSha256="736bd50baebbe66fe5f1f04406fdeb8e6dc2df7634fca07b79d62ec3a89a2ca9">
+    <english>Compensation for Y axis of motor3</english>
+    <chinese>电机 3 对第 1 个罗盘 Y 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_PMOT3_Z" field="Description" versions="4.7.2,4.7.3" englishSha256="fdeb25fcf2a04dfd2f2a85dee854c3927796a5090270b09117a5497c0701dd8d" recordSha256="9f5b11456d405a326f8de662ea5074c83a8d392269ae9b737476d73695360f76">
+    <english>Compensation for Z axis of motor3</english>
+    <chinese>电机 3 对第 1 个罗盘 Z 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_PMOT4_X" field="Description" versions="4.7.2,4.7.3" englishSha256="432a39df59642e5d4efd51dcd30b04050dab8315776cedf1a69cd6e33b83d884" recordSha256="d064c640caf43683964f6179d27a4071fc6576c1c88c84fe4accfc4b4949c2bd">
+    <english>Compensation for X axis of motor4</english>
+    <chinese>电机 4 对第 1 个罗盘 X 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_PMOT4_Y" field="Description" versions="4.7.2,4.7.3" englishSha256="fe620a2edf9d4f163ea98e98f97e6759b4ab686f06dfa6334a8b8614e87f3e95" recordSha256="b0a4a05a03f7669e0b18536c7bc25f32922146231e68d6e5942e4c15bf775fdc">
+    <english>Compensation for Y axis of motor4</english>
+    <chinese>电机 4 对第 1 个罗盘 Y 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_PMOT4_Z" field="Description" versions="4.7.2,4.7.3" englishSha256="70da0fe6fc5122b3b82a85093b873a1815b53dff4ef64f80f3c109b9f7359add" recordSha256="9161a0b9e0e711f1a0336312cc6b78e8317338f32bc0603360147ba865d089f6">
+    <english>Compensation for Z axis of motor4</english>
+    <chinese>电机 4 对第 1 个罗盘 Z 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_PMOT_EN" field="Description" versions="4.7.2,4.7.3" englishSha256="a3bec1acee0fe504182e783b0ed34ab52cca241327caf141f5c1d46a5d6b7580" recordSha256="14efe49022590474d01db23c883e8bbcf79b3c9feca00b062d8b85c04c3e1a59">
+    <english>This enables per-motor compass corrections</english>
+    <chinese>启用按电机分别计算的罗盘干扰补偿。此补偿用于第 1 个罗盘。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_PMOT_EXP" field="Description" versions="4.7.2,4.7.3" englishSha256="053544c9529c5896893395aa7104637f564c271f7028fc6acde6d15b4f1d1133" recordSha256="9f74c779148475eca442ca3405d43fc09dc88f9923a618a1d947283130ab63f9">
+    <english>This is the exponential correction for the power output of the motor for per-motor compass correction</english>
+    <chinese>逐电机罗盘补偿中对电机输出使用的指数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_PRIO1_ID" field="Description" versions="4.7.2,4.7.3" englishSha256="540fee666df07dde9a27c566a38658a89eb8857ca337cbba33756ff661aa00de" recordSha256="517a0c7cc30342f45c968a8c7135c129f3af99dc0ab0800e9e865f5aa1b285f2">
+    <english>Compass device id with 1st order priority, set automatically if 0. Reboot required after change.</english>
+    <chinese>罗盘第 1 优先级绑定的设备编号。0 表示由固件自动分配，变更后重启生效。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_PRIO2_ID" field="Description" versions="4.7.2,4.7.3" englishSha256="385dbe279441444e125c3a970928f2c418ccb7903c24976c928871fa57dcbed0" recordSha256="9ce3f7eafa92234afa63b325eb172afd3529d702d8a18422ca3f676071c087b5">
+    <english>Compass device id with 2nd order priority, set automatically if 0. Reboot required after change.</english>
+    <chinese>罗盘第 2 优先级绑定的设备编号。0 表示由固件自动分配，变更后重启生效。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_PRIO3_ID" field="Description" versions="4.7.2,4.7.3" englishSha256="4f462788b84a254e481d8438baae3d7bd70b04db59ff98d05b615e9570170365" recordSha256="8843aa64f1860aa757752baf2df8b24a0e53edfb3320096d3edf28f215bcc34c">
+    <english>Compass device id with 3rd order priority, set automatically if 0. Reboot required after change.</english>
+    <chinese>罗盘第 3 优先级绑定的设备编号。0 表示由固件自动分配，变更后重启生效。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_SCALE" field="Description" versions="4.7.2,4.7.3" englishSha256="fc98e406e7340e624f2dc8bfc4a57e625ab5c180a6a68aca0c8d119f98a6e5c2" recordSha256="0b33e91e52140fef075ec42ac8b38c10e7fb56ff30f5333a58852e4e15dcfcaf">
+    <english>Scaling factor for first compass to compensate for sensor scaling errors. If this is 0 then no scaling is done</english>
+    <chinese>第 1 个罗盘用于补偿传感器比例误差的系数。0 表示不应用该比例校正。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_SCALE2" field="Description" versions="4.7.2,4.7.3" englishSha256="4fe656043ad9c441c598a8838ab75aa048ad738ca21dad2d5c39d0dd5c675789" recordSha256="5babe3e7bb6009c5d3b1d388f1620731c4ccca2ab5aad09c17a658a09c2ca1fc">
+    <english>Scaling factor for 2nd compass to compensate for sensor scaling errors. If this is 0 then no scaling is done</english>
+    <chinese>第 2 个罗盘用于补偿传感器比例误差的系数。0 表示不应用该比例校正。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_SCALE3" field="Description" versions="4.7.2,4.7.3" englishSha256="354db64e5d6da90ed092ba55bf6f04dcb9a66e79b415fc97f0d70a812cadf604" recordSha256="df8119f5000f9f708f05a22ea87e3ff7e61991d8195cba978f3751a250af8076">
+    <english>Scaling factor for 3rd compass to compensate for sensor scaling errors. If this is 0 then no scaling is done</english>
+    <chinese>第 3 个罗盘用于补偿传感器比例误差的系数。0 表示不应用该比例校正。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_USE" field="Description" versions="4.7.2,4.7.3" englishSha256="158367718bc81518b86f74bc15e1c8a3345a501f1e1d15a3babcf52d75e3fefa" recordSha256="179d8f6421ec3d951f4537ad6a5f93b74a63a159c458abbbb33f431d6982a761">
+    <english>Enable or disable the use of the compass (instead of the GPS) for determining heading</english>
+    <chinese>允许第 1 优先级的罗盘参与航向估计。估计器根据当前来源和罗盘状态决定是否使用。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_USE2" field="Description" versions="4.7.2,4.7.3" englishSha256="a5a3bb54fee8bb529a096b521e06a8bff8fa4caf6d62959c099c34c4e9803e8c" recordSha256="e37c58bff03b1623f0ea95b8ba06031e7d0bddf9532c3eb5fe88cfc617c332a4">
+    <english>Enable or disable the secondary compass for determining heading.</english>
+    <chinese>允许第 2 优先级的罗盘参与航向估计。估计器根据当前来源和罗盘状态决定是否使用。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_USE3" field="Description" versions="4.7.2,4.7.3" englishSha256="940b833bf78ec957b2ac96fa42d63157682d3507f26a88a86edcaced32331501" recordSha256="7ea09486af74cf796eac2bc1563e54cb0145c9ae16423fb0a64fa36065d8a760">
+    <english>Enable or disable the tertiary compass for determining heading.</english>
+    <chinese>允许第 3 优先级的罗盘参与航向估计。估计器根据当前来源和罗盘状态决定是否使用。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_AUTODEC" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="8ecfc662a348dc474a2e28c88ff7ec82bc5b3ec35456866144766ac33a3d72d1" recordSha256="c946882441da0bf956fe679551f77c5642d1a8cf89ee3499b452602f205b2228">
+    <english>Enable or disable the automatic calculation of the declination based on gps location</english>
+    <chinese>启用后根据初始定位自动计算磁偏角。官方说明中的定位来源为 GPS。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_AUTO_ROT" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="b1ff2fa292ef1ec274be19fabd36f847970642e9bfc5a323abcd68662600d7ca" recordSha256="6dc34a2b2b3bfc6be68ef94a5652fd0aa3ecbe08e43c1b59946e338005890349">
+    <english>When enabled this will automatically check the orientation of compasses on successful completion of compass calibration. If set to 2 then external compasses will have their orientation automatically corrected.</english>
+    <chinese>罗盘校准完成时检查安装方向。0 停用，1 仅检查，2 检查并自动修正外置罗盘方向。3 还允许对 45° 旋转采用同一判据。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_DEC" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="069a0c096fe9613cf168ab1ecf23f5e54ff5dfd130de104b8c69c0bb7dac1a2b" recordSha256="50ff1d4fcab60237907f5333be2f893d494ab7530b9ea32cf0e3c7360737792d">
+    <english>An angle to compensate between the true north and magnetic north</english>
+    <chinese>补偿真北与磁北之间的磁偏角，单位为弧度。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_DIA2_X" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="db77c469553defd9d942a007fa3d18f0d4e60429d1acce09e635efc5589b71d9" recordSha256="cc6d2105f111ed07f6de82600e8da21cb37453dc1e8886bb80bfb47f4f075700">
+    <english>DIA_X in the compass2 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 2 个罗盘软铁校准矩阵的 X 轴对角项。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_DIA2_Y" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="b28b9c275d8ef44118e73bdbf0443da9d0c180d758b10cca41779d4456122f31" recordSha256="edcf26231a56a9cdf9a43cb2b2cc6b99427e19f5ab5b157b910089fb25ad356d">
+    <english>DIA_Y in the compass2 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 2 个罗盘软铁校准矩阵的 Y 轴对角项。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_DIA2_Z" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="08a57da5309f02ae50d88c579205dd371fb78e8ca35f0dac09c6ff8ec0b02740" recordSha256="94ae4bdf47e76c46dc0490ab7437db6d8c77a6e364c019e640d66a3c3da078f7">
+    <english>DIA_Z in the compass2 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 2 个罗盘软铁校准矩阵的 Z 轴对角项。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_DIA3_X" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="6bddf8af16f9c4076adf2a88132e79bcee31096f53b8507cc03a86b31e21db5c" recordSha256="50db68cf78fd76064bea9b0a97adac52b13ccd998da50d6b72ba63cd548f20d6">
+    <english>DIA_X in the compass3 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 3 个罗盘软铁校准矩阵的 X 轴对角项。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_DIA3_Y" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="25cd664be41c700e69cfdc0d5f9be18aaeabf56c5331c79a8d84a48ceee701c3" recordSha256="9b97390815c5920a6be7ed1e05a76ae5bf097a2c74eed2b3f60b28d5e4573c1a">
+    <english>DIA_Y in the compass3 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 3 个罗盘软铁校准矩阵的 Y 轴对角项。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_DIA3_Z" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="47a8b790aaf0dbe9c5bf8891669c13eb839bdf0df1ea3b411026cae489c5c6d5" recordSha256="3b52e4f1209f94732f0470adbe3cc56c0c627597a29e601d25b52706d5e4c33f">
+    <english>DIA_Z in the compass3 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 3 个罗盘软铁校准矩阵的 Z 轴对角项。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_DIA_X" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="f3998b9659495ae09f00f1d62827d92da63c89ad7ac522ef78c063d4db20cf74" recordSha256="76b2744a3abb5c36b7048a2c47489bb703d15d2c71be686e218055202ee6fb4d">
+    <english>DIA_X in the compass soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 1 个罗盘软铁校准矩阵的 X 轴对角项。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_DIA_Y" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="7a80ba86ddac564c50ab0ddf8c00e3372a3b4b300264af6d9710042bc3e1f2fe" recordSha256="845e2c5903ea3a7948406bc9fc293318995716d7329a3ac9684a423f279ac462">
+    <english>DIA_Y in the compass soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 1 个罗盘软铁校准矩阵的 Y 轴对角项。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_DIA_Z" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="a40bb843169e4092e3264de9fea5e97ed333f716318be804eaed7abb25970da8" recordSha256="e6191d0a7fcfce4710c88f8e9c7a30361f60835d3fe2b2ae464e2fb2b485e9f7">
+    <english>DIA_Z in the compass soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 1 个罗盘软铁校准矩阵的 Z 轴对角项。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_ENABLE" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="5d2a8a25a9ce31b800cf861c7485d647ea4df83a96152bc0c1f67ff1a7aa070e" recordSha256="b58170136dc6b7a305c63c454f4d1b208c136ae6d8769fccfbaf58e142a08fad">
+    <english>Setting this to Enabled(1) will enable the compass. Setting this to Disabled(0) will disable the compass. Note that this is separate from COMPASS_USE. This will enable the low level senor, and will enable logging of magnetometer data. To use the compass for navigation you must also set COMPASS_USE to 1.</english>
+    <chinese>控制底层罗盘驱动和磁力计数据记录。罗盘是否参与航向估计由对应的 COMPASS_USE、COMPASS_USE2 或 COMPASS_USE3 决定。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_EXTERN2" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="5f96234f44513f7bafc888d141f7194496593c1ff6b23a81464a78bf84134b3f" recordSha256="a7951d56aeba0d5152b5b1f1dd8d1b51d217ca15e313b6f5bb0ce64b122c0d8f">
+    <english>Configure second compass so it is attached externally. This is auto-detected on most boards. If set to 0 or 1 then auto-detection by bus connection can override the value. If set to 2 then auto-detection will be disabled.</english>
+    <chinese>第 2 个罗盘的外置标识。0 为内置，1 为外置，均可由总线检测覆盖。2 为强制外置，自动检测保留该值。外置罗盘的安装方向单独处理。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_EXTERN3" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="109a1d53f24b4b2f00d738230f82ba91878d9bb955c3d07acf86b03b424e595e" recordSha256="d7d5a69bce483b18123df537edfee82ea93d82a032bcc4c0c57718654a88f6d2">
+    <english>Configure third compass so it is attached externally. This is auto-detected on most boards. If set to 0 or 1 then auto-detection by bus connection can override the value. If set to 2 then auto-detection will be disabled.</english>
+    <chinese>第 3 个罗盘的外置标识。0 为内置，1 为外置，均可由总线检测覆盖。2 为强制外置，自动检测保留该值。外置罗盘的安装方向单独处理。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_EXTERNAL" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="65b8d677f535765394c2e82410300c2c9369605bb04269dd5ac47949c1b0c748" recordSha256="b3cd675e699c6e558d4837137c5dbc027612c12e1c316e8ca1689c22e906a59e">
+    <english>Configure compass so it is attached externally. This is auto-detected on most boards. Set to 1 if the compass is externally connected. When externally connected the COMPASS_ORIENT option operates independently of the AHRS_ORIENTATION board orientation option. If set to 0 or 1 then auto-detection by bus connection can override the value. If set to 2 then auto-detection will be disabled.</english>
+    <chinese>第 1 个罗盘的外置标识。0 为内置，1 为外置，均可由总线检测覆盖。2 为强制外置，自动检测保留该值。外置罗盘的安装方向单独处理。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_FLTR_RNG" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="fdd44b5a5bcb03a446c53a7b0b86b9ea0a1d34e88c5a34550cb5c76b2079bc00" recordSha256="cad829a32ccf2217858c886a3fe78f44ab8d3ab1ef09a44bdf60ca92064e4d3c">
+    <english>This sets the range around the average value that new samples must be within to be accepted. This can help reduce the impact of noise on sensors that are on long I2C cables. The value is a percentage from the average value. A value of zero disables this filter.</english>
+    <chinese>按新样本与平均磁场强度之间的相对差异筛选样本。百分比越小，接受范围越窄。0 表示停用此滤波。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_MOT2_X" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="898684b9bd2b599ed4343d809498d717141c2cd66cbe1e188ab21397983d6c1d" recordSha256="94f0a7bf7769e28ed34554aab9917752d3b7d624da4732a97c5479e880b362b1">
+    <english>Multiplied by the current throttle and added to compass2's x-axis values to compensate for motor interference (Offset per Amp or at Full Throttle)</english>
+    <chinese>第 2 个罗盘 X 轴的电机干扰补偿系数。电流模式按每安培的补偿量解释，油门模式按满油门的补偿量解释。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_MOT2_Y" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="1be0774d56144f9ffbc2e1f58cd8563eb5c189f23156c002666213b42dfe985f" recordSha256="acbb165f992015cde94d221e54d8b63ba5d9d4ad5545f6e6b79b3edef7448551">
+    <english>Multiplied by the current throttle and added to compass2's y-axis values to compensate for motor interference (Offset per Amp or at Full Throttle)</english>
+    <chinese>第 2 个罗盘 Y 轴的电机干扰补偿系数。电流模式按每安培的补偿量解释，油门模式按满油门的补偿量解释。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_MOT2_Z" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="605e4bdf58c8f0e3cb1f71c4321b166efcafa662fa252915acf1267c630280e2" recordSha256="b6bf45572aded8e7db9c1921298c91e99c1093375e5f18bd5cd77b8548440bcd">
+    <english>Multiplied by the current throttle and added to compass2's z-axis values to compensate for motor interference (Offset per Amp or at Full Throttle)</english>
+    <chinese>第 2 个罗盘 Z 轴的电机干扰补偿系数。电流模式按每安培的补偿量解释，油门模式按满油门的补偿量解释。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_MOT3_X" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="6c7f966774363ca87c5a58791b4f00ddfa6b7ce7b2a2b49a4ba01cb489b82fea" recordSha256="744eb843166cafd3e601a6f81771c8bcfc9e09a86a5e907b6d985883a191fa8e">
+    <english>Multiplied by the current throttle and added to compass3's x-axis values to compensate for motor interference (Offset per Amp or at Full Throttle)</english>
+    <chinese>第 3 个罗盘 X 轴的电机干扰补偿系数。电流模式按每安培的补偿量解释，油门模式按满油门的补偿量解释。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_MOT3_Y" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="06d121727cb7fc30ce67bc7ab8c580d284bf0ef44620fab3aab05d747c4afdc2" recordSha256="0708193a7e33f32d2346c83dc31f89359e96b287d62b49406623f1b169fcba4c">
+    <english>Multiplied by the current throttle and added to compass3's y-axis values to compensate for motor interference (Offset per Amp or at Full Throttle)</english>
+    <chinese>第 3 个罗盘 Y 轴的电机干扰补偿系数。电流模式按每安培的补偿量解释，油门模式按满油门的补偿量解释。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_MOT3_Z" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="df397d945f417e1ff704ada09649749c3bc04bd1683724252eebf66b76f473bf" recordSha256="977ee980093cb457bb8909e508076dd4ff29f8a4e5c08452ad45e3ea45440c49">
+    <english>Multiplied by the current throttle and added to compass3's z-axis values to compensate for motor interference (Offset per Amp or at Full Throttle)</english>
+    <chinese>第 3 个罗盘 Z 轴的电机干扰补偿系数。电流模式按每安培的补偿量解释，油门模式按满油门的补偿量解释。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_MOTCT" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="d1bea6dd02d35eae9716712e73554492d8252f83981f2d14f09cbbe6edd7e176" recordSha256="7a2cc3f3b15b4b532bb072effd7f82630e5ea99a218beaf864bbe2d7becf6fd7">
+    <english>Set motor interference compensation type to disabled, throttle or current.  Do not change manually.</english>
+    <chinese>电机干扰补偿采用的模式。0 停用，1 按油门，2 按电流。原说明要求由固件流程维护此项。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_MOT_X" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="718413561247ae306e39641a7a4633534bca60a1fd4cdd4025ba3cf910087d03" recordSha256="2e352ac0b9c8448c2b45b55d21195b79b5971c3a3ea9c45887297540b6270c62">
+    <english>Multiplied by the current throttle and added to the compass's x-axis values to compensate for motor interference (Offset per Amp or at Full Throttle)</english>
+    <chinese>第 1 个罗盘 X 轴的电机干扰补偿系数。电流模式按每安培的补偿量解释，油门模式按满油门的补偿量解释。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_MOT_Y" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="a262ad1cc6cf8d6faecc3a0fcb46dfa765244129701a2cb8e1983b0b19eafd16" recordSha256="58f72349277e33c2c6a62c33afc43a7315911225709efd5eb3ba7efe67698e90">
+    <english>Multiplied by the current throttle and added to the compass's y-axis values to compensate for motor interference (Offset per Amp or at Full Throttle)</english>
+    <chinese>第 1 个罗盘 Y 轴的电机干扰补偿系数。电流模式按每安培的补偿量解释，油门模式按满油门的补偿量解释。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_MOT_Z" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="76b0c88d1012a94c66c9e6b756faf25d533f923fca7f4676817393f84ca8ea3e" recordSha256="c6f156e2f24282adb454507abf61ecd1b957a9b08e3488b9361c5b0e55cc8d83">
+    <english>Multiplied by the current throttle and added to the compass's z-axis values to compensate for motor interference (Offset per Amp or at Full Throttle)</english>
+    <chinese>第 1 个罗盘 Z 轴的电机干扰补偿系数。电流模式按每安培的补偿量解释，油门模式按满油门的补偿量解释。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_ODI2_X" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="3ee19186f705f858979f2b51b15a1a946fefc42659eb2163b37d87fa759e0d79" recordSha256="b7919687c082cb7996df986b1818d0e7229a76ac3dc8a90fa8ddc4707b75fbc5">
+    <english>ODI_X in the compass2 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 2 个罗盘软铁校准矩阵中 X–Y 对应的对称非对角项。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_ODI2_Y" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="6272e053f48000b99ec914c7d9bb561015a41a085567cca5c115a3500ca2c4f3" recordSha256="0901578483a2c49fac9da7ac6c73420fbaf8ba47b5f9245b857702153756e4e6">
+    <english>ODI_Y in the compass2 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 2 个罗盘软铁校准矩阵中 X–Z 对应的对称非对角项。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_ODI2_Z" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="93adbc0b032a7d21785e8953eb70316093670800eb1c67d54f0f8b03590351e1" recordSha256="f84d803bc15112e287147f70ed446c2c0c2c4b7c4b9a6a8a405790d18c9398c0">
+    <english>ODI_Z in the compass2 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 2 个罗盘软铁校准矩阵中 Y–Z 对应的对称非对角项。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_ODI3_X" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="f5fd6748fac2b89b1de1c84758e202847a6aa84c29761eee22568c62dbbc6c4d" recordSha256="16a4cd25d4dbbde5da208faf8f1e299a10273da73d4d6393dad12dafa48e8405">
+    <english>ODI_X in the compass3 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 3 个罗盘软铁校准矩阵中 X–Y 对应的对称非对角项。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_ODI3_Y" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="acd8fa89333bc0d086dd1f11c9d49c70aa6732ff9b35adc567443bd94b6fb7d3" recordSha256="1f905b16dc8d894daa10aa101d8626c7c6a33ae991d0d13c974b314cd1f2c54f">
+    <english>ODI_Y in the compass3 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 3 个罗盘软铁校准矩阵中 X–Z 对应的对称非对角项。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_ODI3_Z" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="acdc1b3f54f15521cb25175f930e78572b3ede26041d9fbe06c652b578050dc3" recordSha256="07fe40e79d6cf1cf235dd61b9688f77d75c6dddd866ca230483f1002c709cec4">
+    <english>ODI_Z in the compass3 soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 3 个罗盘软铁校准矩阵中 Y–Z 对应的对称非对角项。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_ODI_X" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="8b8dfe3721a6cc961b26204b2577ce5a44378dcabe16d7f6b027dd8141511dd3" recordSha256="d3dee25e12cc80641fbcb9b168d99293e78b406e4355e97e42b6f894737d39a6">
+    <english>ODI_X in the compass soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 1 个罗盘软铁校准矩阵中 X–Y 对应的对称非对角项。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_ODI_Y" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="6a39b657ea425bd9c3d461665c912a6680ab3a6871ecbd1d93cda7e94e97b2c6" recordSha256="19e19affd188dff568ba4d6627f19fbada87d8c623826706e60c13787705977b">
+    <english>ODI_Y in the compass soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 1 个罗盘软铁校准矩阵中 X–Z 对应的对称非对角项。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_ODI_Z" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="17f9ca6d4365e09b09f9b893f785e65ad693222ce5586ff429b59225a7a4a453" recordSha256="bc4265ec98b35bb4a2e65814be86697657baece035be794b0396c12bc15650f6">
+    <english>ODI_Z in the compass soft-iron calibration matrix: [[DIA_X, ODI_X, ODI_Y], [ODI_X, DIA_Y, ODI_Z], [ODI_Y, ODI_Z, DIA_Z]]</english>
+    <chinese>第 1 个罗盘软铁校准矩阵中 Y–Z 对应的对称非对角项。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_OFFS_MAX" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="888d8f8ca2d724faf2751cf296e54dd12717b3bfc0d40049a3460b068bd79fa0" recordSha256="3ff66976dc8f7ebbeef348e22c5c3969a20d3dd3aed6c87993ebc17f51b2ba16">
+    <english>This sets the maximum allowed compass offset in calibration and arming checks</english>
+    <chinese>罗盘校准和解锁前检查允许的偏移上限。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_OFS2_X" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="6f5905403e3a52f3718ac28bb13a0261cef9a0a606ea9cdba41ac5d32397bf8d" recordSha256="590f89ac5a71dd2179162b6e738de9d145ce3b3b25069aa02c3d1949d8054242">
+    <english>Offset to be added to compass2's x-axis values to compensate for metal in the frame</english>
+    <chinese>加到第 2 个罗盘 X 轴读数上的偏移量，用于补偿机架金属造成的磁场偏差。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_OFS2_Y" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="fc6c338b4f274833f597133f48baad44cf00239b247c9af99f89e9d8c63eaad6" recordSha256="e3bb9f3a2365f4184a38cc00a2c26e4cadb45684cc9f508a6374954581a4f955">
+    <english>Offset to be added to compass2's y-axis values to compensate for metal in the frame</english>
+    <chinese>加到第 2 个罗盘 Y 轴读数上的偏移量，用于补偿机架金属造成的磁场偏差。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_OFS2_Z" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="d550c1796ef9088a616df02fb4a08eda3de01e9bff673bef30591d643f5597dd" recordSha256="7f0f5709721ec23016764bbf1e82bcfae38ef62b5b6c8bc1f03abbad275f5fd2">
+    <english>Offset to be added to compass2's z-axis values to compensate for metal in the frame</english>
+    <chinese>加到第 2 个罗盘 Z 轴读数上的偏移量，用于补偿机架金属造成的磁场偏差。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_OFS3_X" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="a7cb3c4f94949473002adeb920d6d10ca13b7fa3ee08076d547160620a26eb2b" recordSha256="e1a0e44c6bf7fbbac1cf24f36072f6bd9eef09fd5c0062c64c6664cc34c26452">
+    <english>Offset to be added to compass3's x-axis values to compensate for metal in the frame</english>
+    <chinese>加到第 3 个罗盘 X 轴读数上的偏移量，用于补偿机架金属造成的磁场偏差。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_OFS3_Y" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="2e58c0aaa2ac43a6953c5093d953439e6b354fcda46831edb061374f2b2df278" recordSha256="02e8edcf06d8d12478ff69db69c383a45f97d5db49ad86b8ff51c40a00998770">
+    <english>Offset to be added to compass3's y-axis values to compensate for metal in the frame</english>
+    <chinese>加到第 3 个罗盘 Y 轴读数上的偏移量，用于补偿机架金属造成的磁场偏差。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_OFS3_Z" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="d7411e0aad0c1d7eb37558aa8b8a4292b09723f5192ab40d85ad26c4382df8b9" recordSha256="cb16ac1781c0111e72a0b19c5dc2674d37a36c90673deb2862be888d7bce669f">
+    <english>Offset to be added to compass3's z-axis values to compensate for metal in the frame</english>
+    <chinese>加到第 3 个罗盘 Z 轴读数上的偏移量，用于补偿机架金属造成的磁场偏差。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_OFS_X" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="7f961d7c654c255b5a0f534786a52652896f9ab12de31f189c51bda553f059a7" recordSha256="e7c74b2077ea6518c89a25022e81464fa49f5d39d36e2d774917a51d8a1569de">
+    <english>Offset to be added to the compass x-axis values to compensate for metal in the frame</english>
+    <chinese>加到第 1 个罗盘 X 轴读数上的偏移量，用于补偿机架金属造成的磁场偏差。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_OFS_Y" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="6624a4d83352cbef07424a7006715080d3400b68c6943ebedee3b17a62ddf131" recordSha256="d191b72a769420ce19da247c70579e80d04ecbdab9cca2f66218d24f2efe7892">
+    <english>Offset to be added to the compass y-axis values to compensate for metal in the frame</english>
+    <chinese>加到第 1 个罗盘 Y 轴读数上的偏移量，用于补偿机架金属造成的磁场偏差。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_OFS_Z" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="47e72f67e986e6860d46ed0f5a53d9d720cf5649efe49ed073db7260591308a9" recordSha256="9e7aeaf95bbd9627afb75fda6c234de772d0c9e7275534a02fd9042e7e750276">
+    <english>Offset to be added to the compass z-axis values to compensate for metal in the frame</english>
+    <chinese>加到第 1 个罗盘 Z 轴读数上的偏移量，用于补偿机架金属造成的磁场偏差。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="dbd2fa4340129d507cd6aac963dd444dda04d7ea334bf0dce2919730858a5e23" recordSha256="f7e35657b35524fc3dc89ae90d9a72462f16c5da1eb4fe7a40d795236032005f">
+    <english>This sets options to change the behaviour of the compass</english>
+    <chinese>罗盘选项位掩码。第 0 位要求校准具备 GPS 定位。第 1 位允许自动替换未检测到的 DroneCAN 罗盘，替换后的罗盘仍需校准。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_PMOT1_X" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="466f5b05420bd106afe9d0c79d92e44620f5120c49dd2ec4b74dc70b0286a6e3" recordSha256="e00814b01d957deabaa4a48b8fa8e1846a9889428de8d801c033d2312208f974">
+    <english>Compensation for X axis of motor1</english>
+    <chinese>电机 1 对第 1 个罗盘 X 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_PMOT1_Y" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="ae25e5ab170251ad9b65a22acc23ccd391050a1352604fb52e59b96d1a0be7a0" recordSha256="e36c6cd834905fe7fee0be670a5b66a2a0d5e904fda376e5df7e1721683be33a">
+    <english>Compensation for Y axis of motor1</english>
+    <chinese>电机 1 对第 1 个罗盘 Y 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_PMOT1_Z" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="9a6b594ae5ee61219995fe752e10b2ed8b5b45cf39276b0fce4d69147e44f160" recordSha256="519bbe67d9b69879c74d1b8cff40df04891063adeb9243cbcb8e2f77950b1c91">
+    <english>Compensation for Z axis of motor1</english>
+    <chinese>电机 1 对第 1 个罗盘 Z 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_PMOT2_X" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="c5ca1923fb5345d35d5b69c78c5f7f07b2f79b3fd43ef47de609eb40ebe6525f" recordSha256="1648ff9dfb94c7869bfbf6f8a09247a6239845961601652421b08212cb708467">
+    <english>Compensation for X axis of motor2</english>
+    <chinese>电机 2 对第 1 个罗盘 X 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_PMOT2_Y" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="c4c7a8861687b7c3303defaa6c88e79aeeed341f1b26b17b7b3992baf2756c2c" recordSha256="63235b91ff45fc4f704c25ff0d41f22fcd9e17d86a4b94907ed031eecac07d93">
+    <english>Compensation for Y axis of motor2</english>
+    <chinese>电机 2 对第 1 个罗盘 Y 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_PMOT2_Z" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="09fc7b5e6ecc9a10284adcceb42a9e40310446c605958a51f5dd0f3bfd5e451b" recordSha256="98e71791eba34f55bb1241dff27e7506a9da9e478a91d76b0475105d3b021672">
+    <english>Compensation for Z axis of motor2</english>
+    <chinese>电机 2 对第 1 个罗盘 Z 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_PMOT3_X" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="46d47d5da819e7cb9fd9842e6fae2b2cd2f9b5d120cf0fb0c0042770767aebb6" recordSha256="a59445319a7041ba3f65e95a700184b4a0a292e008b87604f71837a623d8d4cf">
+    <english>Compensation for X axis of motor3</english>
+    <chinese>电机 3 对第 1 个罗盘 X 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_PMOT3_Y" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="ce56dd5372e15a5bc43a77e2b2893e502ac0cd50e004f979924fb1469640f7f1" recordSha256="736bd50baebbe66fe5f1f04406fdeb8e6dc2df7634fca07b79d62ec3a89a2ca9">
+    <english>Compensation for Y axis of motor3</english>
+    <chinese>电机 3 对第 1 个罗盘 Y 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_PMOT3_Z" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="fdeb25fcf2a04dfd2f2a85dee854c3927796a5090270b09117a5497c0701dd8d" recordSha256="9f5b11456d405a326f8de662ea5074c83a8d392269ae9b737476d73695360f76">
+    <english>Compensation for Z axis of motor3</english>
+    <chinese>电机 3 对第 1 个罗盘 Z 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_PMOT4_X" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="432a39df59642e5d4efd51dcd30b04050dab8315776cedf1a69cd6e33b83d884" recordSha256="d064c640caf43683964f6179d27a4071fc6576c1c88c84fe4accfc4b4949c2bd">
+    <english>Compensation for X axis of motor4</english>
+    <chinese>电机 4 对第 1 个罗盘 X 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_PMOT4_Y" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="fe620a2edf9d4f163ea98e98f97e6759b4ab686f06dfa6334a8b8614e87f3e95" recordSha256="b0a4a05a03f7669e0b18536c7bc25f32922146231e68d6e5942e4c15bf775fdc">
+    <english>Compensation for Y axis of motor4</english>
+    <chinese>电机 4 对第 1 个罗盘 Y 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_PMOT4_Z" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="70da0fe6fc5122b3b82a85093b873a1815b53dff4ef64f80f3c109b9f7359add" recordSha256="9161a0b9e0e711f1a0336312cc6b78e8317338f32bc0603360147ba865d089f6">
+    <english>Compensation for Z axis of motor4</english>
+    <chinese>电机 4 对第 1 个罗盘 Z 轴的干扰补偿系数。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_PMOT_EN" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="a3bec1acee0fe504182e783b0ed34ab52cca241327caf141f5c1d46a5d6b7580" recordSha256="14efe49022590474d01db23c883e8bbcf79b3c9feca00b062d8b85c04c3e1a59">
+    <english>This enables per-motor compass corrections</english>
+    <chinese>启用按电机分别计算的罗盘干扰补偿。此补偿用于第 1 个罗盘。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_PMOT_EXP" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="053544c9529c5896893395aa7104637f564c271f7028fc6acde6d15b4f1d1133" recordSha256="9f74c779148475eca442ca3405d43fc09dc88f9923a618a1d947283130ab63f9">
+    <english>This is the exponential correction for the power output of the motor for per-motor compass correction</english>
+    <chinese>逐电机罗盘补偿中对电机输出使用的指数。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_PRIO1_ID" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="540fee666df07dde9a27c566a38658a89eb8857ca337cbba33756ff661aa00de" recordSha256="517a0c7cc30342f45c968a8c7135c129f3af99dc0ab0800e9e865f5aa1b285f2">
+    <english>Compass device id with 1st order priority, set automatically if 0. Reboot required after change.</english>
+    <chinese>罗盘第 1 优先级绑定的设备编号。0 表示由固件自动分配，变更后重启生效。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_PRIO2_ID" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="385dbe279441444e125c3a970928f2c418ccb7903c24976c928871fa57dcbed0" recordSha256="9ce3f7eafa92234afa63b325eb172afd3529d702d8a18422ca3f676071c087b5">
+    <english>Compass device id with 2nd order priority, set automatically if 0. Reboot required after change.</english>
+    <chinese>罗盘第 2 优先级绑定的设备编号。0 表示由固件自动分配，变更后重启生效。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_PRIO3_ID" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="4f462788b84a254e481d8438baae3d7bd70b04db59ff98d05b615e9570170365" recordSha256="8843aa64f1860aa757752baf2df8b24a0e53edfb3320096d3edf28f215bcc34c">
+    <english>Compass device id with 3rd order priority, set automatically if 0. Reboot required after change.</english>
+    <chinese>罗盘第 3 优先级绑定的设备编号。0 表示由固件自动分配，变更后重启生效。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_SCALE" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="fc98e406e7340e624f2dc8bfc4a57e625ab5c180a6a68aca0c8d119f98a6e5c2" recordSha256="0b33e91e52140fef075ec42ac8b38c10e7fb56ff30f5333a58852e4e15dcfcaf">
+    <english>Scaling factor for first compass to compensate for sensor scaling errors. If this is 0 then no scaling is done</english>
+    <chinese>第 1 个罗盘用于补偿传感器比例误差的系数。0 表示不应用该比例校正。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_SCALE2" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="4fe656043ad9c441c598a8838ab75aa048ad738ca21dad2d5c39d0dd5c675789" recordSha256="5babe3e7bb6009c5d3b1d388f1620731c4ccca2ab5aad09c17a658a09c2ca1fc">
+    <english>Scaling factor for 2nd compass to compensate for sensor scaling errors. If this is 0 then no scaling is done</english>
+    <chinese>第 2 个罗盘用于补偿传感器比例误差的系数。0 表示不应用该比例校正。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_SCALE3" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="354db64e5d6da90ed092ba55bf6f04dcb9a66e79b415fc97f0d70a812cadf604" recordSha256="df8119f5000f9f708f05a22ea87e3ff7e61991d8195cba978f3751a250af8076">
+    <english>Scaling factor for 3rd compass to compensate for sensor scaling errors. If this is 0 then no scaling is done</english>
+    <chinese>第 3 个罗盘用于补偿传感器比例误差的系数。0 表示不应用该比例校正。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_USE" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="158367718bc81518b86f74bc15e1c8a3345a501f1e1d15a3babcf52d75e3fefa" recordSha256="179d8f6421ec3d951f4537ad6a5f93b74a63a159c458abbbb33f431d6982a761">
+    <english>Enable or disable the use of the compass (instead of the GPS) for determining heading</english>
+    <chinese>允许第 1 优先级的罗盘参与航向估计。估计器根据当前来源和罗盘状态决定是否使用。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_USE2" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="a5a3bb54fee8bb529a096b521e06a8bff8fa4caf6d62959c099c34c4e9803e8c" recordSha256="e37c58bff03b1623f0ea95b8ba06031e7d0bddf9532c3eb5fe88cfc617c332a4">
+    <english>Enable or disable the secondary compass for determining heading.</english>
+    <chinese>允许第 2 优先级的罗盘参与航向估计。估计器根据当前来源和罗盘状态决定是否使用。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="COMPASS_USE3" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="940b833bf78ec957b2ac96fa42d63157682d3507f26a88a86edcaced32331501" recordSha256="7ea09486af74cf796eac2bc1563e54cb0145c9ae16423fb0a64fa36065d8a760">
+    <english>Enable or disable the tertiary compass for determining heading.</english>
+    <chinese>允许第 3 优先级的罗盘参与航向估计。估计器根据当前来源和罗盘状态决定是否使用。</chinese>
+  </translation>
   <translation family="Copter" parameter="BATT2_ARM_VOLT" field="Description" versions="4.0.8,4.1.6,4.2.4,4.3.8,4.4.4,4.5.7,4.6.3,4.7.3" englishSha256="ad07ae4ce831bf9d28ccd7a7c484858fa53d8b35ad32f4e15b946f4fde7e5aa6" recordSha256="c27b681a47207acf125405fd6a6b7171c0ee76ac200c313e676a8cf9275a0003">
     <english>Battery voltage level which is required to arm the aircraft. Set to 0 to allow arming at any voltage.</english>
     <chinese>达到此电池电压后才满足解锁的电压条件。设为 0 时跳过此项电压检查。</chinese>
@@ -35608,35 +36168,35 @@
     <english>0: sum of remaining battery monitors, If none 0 sum of specified monitors. Current will be summed and voltages averaged.</english>
     <chinese>设置参与电池汇总的监测器位掩码。为 0 时汇总其余电池监测器；若未选中任何监测器，则按指定监测器汇总。电流求和，电压取平均值。</chinese>
   </translation>
-  <translation family="Rover" parameter="COMPASS_DEV_ID" field="Description" versions="3.5.2,4.0.0,4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="373eead8c2bd89c98a654d43bb8e6bd5b6ff10597831e15e224aa42e14cd7342" recordSha256="50aef9943bbff09d7c528fa7d063c9bcd32e4bd881b3345407f3be4f694e2a41">
+  <translation family="Rover" parameter="COMPASS_DEV_ID" field="Description" versions="3.5.2,4.0.0,4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="373eead8c2bd89c98a654d43bb8e6bd5b6ff10597831e15e224aa42e14cd7342" recordSha256="50aef9943bbff09d7c528fa7d063c9bcd32e4bd881b3345407f3be4f694e2a41">
     <english>Compass device id.  Automatically detected, do not set manually</english>
     <chinese>罗盘的设备编号。自动检测，请勿手动设置。</chinese>
   </translation>
-  <translation family="Rover" parameter="COMPASS_DEV_ID2" field="Description" versions="3.5.2,4.0.0,4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="af3fbb9c4f74b52ee1b9c5773959670fb244309ea67968b6ced0b5bfab774287" recordSha256="97cb3618dbcb226abce62b43149b1dccd57def12d5347fb1e38cba2cab6926fc">
+  <translation family="Rover" parameter="COMPASS_DEV_ID2" field="Description" versions="3.5.2,4.0.0,4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="af3fbb9c4f74b52ee1b9c5773959670fb244309ea67968b6ced0b5bfab774287" recordSha256="97cb3618dbcb226abce62b43149b1dccd57def12d5347fb1e38cba2cab6926fc">
     <english>Second compass's device id.  Automatically detected, do not set manually</english>
     <chinese>2 号罗盘的设备编号。自动检测，请勿手动设置。</chinese>
   </translation>
-  <translation family="Rover" parameter="COMPASS_DEV_ID3" field="Description" versions="3.5.2,4.0.0,4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="cda47bd49a4e31ce268c2390a193d3e33c9733848e440a911aaedd8012ba6887" recordSha256="459a7dfc38c23d77411726ea819f551f2d76cfab9e203222b32f0640c53230c3">
+  <translation family="Rover" parameter="COMPASS_DEV_ID3" field="Description" versions="3.5.2,4.0.0,4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="cda47bd49a4e31ce268c2390a193d3e33c9733848e440a911aaedd8012ba6887" recordSha256="459a7dfc38c23d77411726ea819f551f2d76cfab9e203222b32f0640c53230c3">
     <english>Third compass's device id.  Automatically detected, do not set manually</english>
     <chinese>3 号罗盘的设备编号。自动检测，请勿手动设置。</chinese>
   </translation>
-  <translation family="Rover" parameter="COMPASS_DEV_ID4" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="42d8fd6aa1923cd50afde0c69ba6dc91fc87733ecf2d1954289cd5b5fc257a0e" recordSha256="578e9df82b076b00a3413b51a24eea8c1cbe1a2342bba3f17bb5326ac996e6a9">
+  <translation family="Rover" parameter="COMPASS_DEV_ID4" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="42d8fd6aa1923cd50afde0c69ba6dc91fc87733ecf2d1954289cd5b5fc257a0e" recordSha256="578e9df82b076b00a3413b51a24eea8c1cbe1a2342bba3f17bb5326ac996e6a9">
     <english>Extra 4th compass's device id.  Automatically detected, do not set manually</english>
     <chinese>附加的第 4 个罗盘的设备编号。自动检测，请勿手动设置。</chinese>
   </translation>
-  <translation family="Rover" parameter="COMPASS_DEV_ID5" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="343f6d4e16188881ec55bb6e9efef6816e903850773ef150cf379033288883e9" recordSha256="3d48860a818ad00cd145e62e040069bbf019724778f6d57face3c2f791ad9a11">
+  <translation family="Rover" parameter="COMPASS_DEV_ID5" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="343f6d4e16188881ec55bb6e9efef6816e903850773ef150cf379033288883e9" recordSha256="3d48860a818ad00cd145e62e040069bbf019724778f6d57face3c2f791ad9a11">
     <english>Extra 5th compass's device id.  Automatically detected, do not set manually</english>
     <chinese>附加的第 5 个罗盘的设备编号。自动检测，请勿手动设置。</chinese>
   </translation>
-  <translation family="Rover" parameter="COMPASS_DEV_ID6" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="f10282d12eb297d056114c9058f9a6d09fc433bc3fae42aacaa67928f43e065f" recordSha256="ce844449cc4108f5729bb0d00ec3758171b8f12505a7e9dd774dd13d827da049">
+  <translation family="Rover" parameter="COMPASS_DEV_ID6" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="f10282d12eb297d056114c9058f9a6d09fc433bc3fae42aacaa67928f43e065f" recordSha256="ce844449cc4108f5729bb0d00ec3758171b8f12505a7e9dd774dd13d827da049">
     <english>Extra 6th compass's device id.  Automatically detected, do not set manually</english>
     <chinese>附加的第 6 个罗盘的设备编号。自动检测，请勿手动设置。</chinese>
   </translation>
-  <translation family="Rover" parameter="COMPASS_DEV_ID7" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="7567d59380190d0e749c541dc3c8625ffabe6a459390cc7a9aa64cd203af2acd" recordSha256="0741aec1e1e003e218cdc5b100ca85559a074ca616e8ced0b4785207e19e0bd8">
+  <translation family="Rover" parameter="COMPASS_DEV_ID7" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="7567d59380190d0e749c541dc3c8625ffabe6a459390cc7a9aa64cd203af2acd" recordSha256="0741aec1e1e003e218cdc5b100ca85559a074ca616e8ced0b4785207e19e0bd8">
     <english>Extra 7th compass's device id.  Automatically detected, do not set manually</english>
     <chinese>附加的第 7 个罗盘的设备编号。自动检测，请勿手动设置。</chinese>
   </translation>
-  <translation family="Rover" parameter="COMPASS_DEV_ID8" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="6be3b647b48d83b449c438b4a73c4011a1bb3420c3b09c819697fcc7c268a558" recordSha256="794630b65e6943c0da86766ffce33633ed2734ee8448baa2b7f583775e5c585a">
+  <translation family="Rover" parameter="COMPASS_DEV_ID8" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="6be3b647b48d83b449c438b4a73c4011a1bb3420c3b09c819697fcc7c268a558" recordSha256="794630b65e6943c0da86766ffce33633ed2734ee8448baa2b7f583775e5c585a">
     <english>Extra 8th compass's device id.  Automatically detected, do not set manually</english>
     <chinese>附加的第 8 个罗盘的设备编号。自动检测，请勿手动设置。</chinese>
   </translation>
@@ -44092,35 +44652,35 @@
     <english>0: sum of remaining battery monitors, If none 0 sum of specified monitors. Current will be summed and voltages averaged.</english>
     <chinese>设置参与电池汇总的监测器位掩码。为 0 时汇总其余电池监测器；若未选中任何监测器，则按指定监测器汇总。电流求和，电压取平均值。</chinese>
   </translation>
-  <translation family="Tracker" parameter="COMPASS_DEV_ID" field="Description" versions="1.1.0,4.5.7,4.6.3,4.7.3" englishSha256="373eead8c2bd89c98a654d43bb8e6bd5b6ff10597831e15e224aa42e14cd7342" recordSha256="50aef9943bbff09d7c528fa7d063c9bcd32e4bd881b3345407f3be4f694e2a41">
+  <translation family="Tracker" parameter="COMPASS_DEV_ID" field="Description" versions="1.1.0,4.5.7,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="373eead8c2bd89c98a654d43bb8e6bd5b6ff10597831e15e224aa42e14cd7342" recordSha256="50aef9943bbff09d7c528fa7d063c9bcd32e4bd881b3345407f3be4f694e2a41">
     <english>Compass device id.  Automatically detected, do not set manually</english>
     <chinese>罗盘的设备编号。自动检测，请勿手动设置。</chinese>
   </translation>
-  <translation family="Tracker" parameter="COMPASS_DEV_ID2" field="Description" versions="1.1.0,4.5.7,4.6.3,4.7.3" englishSha256="af3fbb9c4f74b52ee1b9c5773959670fb244309ea67968b6ced0b5bfab774287" recordSha256="97cb3618dbcb226abce62b43149b1dccd57def12d5347fb1e38cba2cab6926fc">
+  <translation family="Tracker" parameter="COMPASS_DEV_ID2" field="Description" versions="1.1.0,4.5.7,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="af3fbb9c4f74b52ee1b9c5773959670fb244309ea67968b6ced0b5bfab774287" recordSha256="97cb3618dbcb226abce62b43149b1dccd57def12d5347fb1e38cba2cab6926fc">
     <english>Second compass's device id.  Automatically detected, do not set manually</english>
     <chinese>2 号罗盘的设备编号。自动检测，请勿手动设置。</chinese>
   </translation>
-  <translation family="Tracker" parameter="COMPASS_DEV_ID3" field="Description" versions="1.1.0,4.5.7,4.6.3,4.7.3" englishSha256="cda47bd49a4e31ce268c2390a193d3e33c9733848e440a911aaedd8012ba6887" recordSha256="459a7dfc38c23d77411726ea819f551f2d76cfab9e203222b32f0640c53230c3">
+  <translation family="Tracker" parameter="COMPASS_DEV_ID3" field="Description" versions="1.1.0,4.5.7,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="cda47bd49a4e31ce268c2390a193d3e33c9733848e440a911aaedd8012ba6887" recordSha256="459a7dfc38c23d77411726ea819f551f2d76cfab9e203222b32f0640c53230c3">
     <english>Third compass's device id.  Automatically detected, do not set manually</english>
     <chinese>3 号罗盘的设备编号。自动检测，请勿手动设置。</chinese>
   </translation>
-  <translation family="Tracker" parameter="COMPASS_DEV_ID4" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="42d8fd6aa1923cd50afde0c69ba6dc91fc87733ecf2d1954289cd5b5fc257a0e" recordSha256="578e9df82b076b00a3413b51a24eea8c1cbe1a2342bba3f17bb5326ac996e6a9">
+  <translation family="Tracker" parameter="COMPASS_DEV_ID4" field="Description" versions="4.5.7,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="42d8fd6aa1923cd50afde0c69ba6dc91fc87733ecf2d1954289cd5b5fc257a0e" recordSha256="578e9df82b076b00a3413b51a24eea8c1cbe1a2342bba3f17bb5326ac996e6a9">
     <english>Extra 4th compass's device id.  Automatically detected, do not set manually</english>
     <chinese>附加的第 4 个罗盘的设备编号。自动检测，请勿手动设置。</chinese>
   </translation>
-  <translation family="Tracker" parameter="COMPASS_DEV_ID5" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="343f6d4e16188881ec55bb6e9efef6816e903850773ef150cf379033288883e9" recordSha256="3d48860a818ad00cd145e62e040069bbf019724778f6d57face3c2f791ad9a11">
+  <translation family="Tracker" parameter="COMPASS_DEV_ID5" field="Description" versions="4.5.7,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="343f6d4e16188881ec55bb6e9efef6816e903850773ef150cf379033288883e9" recordSha256="3d48860a818ad00cd145e62e040069bbf019724778f6d57face3c2f791ad9a11">
     <english>Extra 5th compass's device id.  Automatically detected, do not set manually</english>
     <chinese>附加的第 5 个罗盘的设备编号。自动检测，请勿手动设置。</chinese>
   </translation>
-  <translation family="Tracker" parameter="COMPASS_DEV_ID6" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="f10282d12eb297d056114c9058f9a6d09fc433bc3fae42aacaa67928f43e065f" recordSha256="ce844449cc4108f5729bb0d00ec3758171b8f12505a7e9dd774dd13d827da049">
+  <translation family="Tracker" parameter="COMPASS_DEV_ID6" field="Description" versions="4.5.7,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="f10282d12eb297d056114c9058f9a6d09fc433bc3fae42aacaa67928f43e065f" recordSha256="ce844449cc4108f5729bb0d00ec3758171b8f12505a7e9dd774dd13d827da049">
     <english>Extra 6th compass's device id.  Automatically detected, do not set manually</english>
     <chinese>附加的第 6 个罗盘的设备编号。自动检测，请勿手动设置。</chinese>
   </translation>
-  <translation family="Tracker" parameter="COMPASS_DEV_ID7" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="7567d59380190d0e749c541dc3c8625ffabe6a459390cc7a9aa64cd203af2acd" recordSha256="0741aec1e1e003e218cdc5b100ca85559a074ca616e8ced0b4785207e19e0bd8">
+  <translation family="Tracker" parameter="COMPASS_DEV_ID7" field="Description" versions="4.5.7,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="7567d59380190d0e749c541dc3c8625ffabe6a459390cc7a9aa64cd203af2acd" recordSha256="0741aec1e1e003e218cdc5b100ca85559a074ca616e8ced0b4785207e19e0bd8">
     <english>Extra 7th compass's device id.  Automatically detected, do not set manually</english>
     <chinese>附加的第 7 个罗盘的设备编号。自动检测，请勿手动设置。</chinese>
   </translation>
-  <translation family="Tracker" parameter="COMPASS_DEV_ID8" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="6be3b647b48d83b449c438b4a73c4011a1bb3420c3b09c819697fcc7c268a558" recordSha256="794630b65e6943c0da86766ffce33633ed2734ee8448baa2b7f583775e5c585a">
+  <translation family="Tracker" parameter="COMPASS_DEV_ID8" field="Description" versions="4.5.7,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="6be3b647b48d83b449c438b4a73c4011a1bb3420c3b09c819697fcc7c268a558" recordSha256="794630b65e6943c0da86766ffce33633ed2734ee8448baa2b7f583775e5c585a">
     <english>Extra 8th compass's device id.  Automatically detected, do not set manually</english>
     <chinese>附加的第 8 个罗盘的设备编号。自动检测，请勿手动设置。</chinese>
   </translation>

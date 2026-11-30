@@ -196,10 +196,10 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(41950, len(descriptions))
-        self.assertEqual(10417, len({(f, p) for f, v, p in descriptions}))
+        self.assertEqual(42324, len(descriptions))
+        self.assertEqual(10557, len({(f, p) for f, v, p in descriptions}))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
-        self.assertEqual({'Copter': 1263, 'Plane': 1255, 'Rover': 1384, 'Sub': 1285, 'Tracker': 1105},
+        self.assertEqual({'Copter': 1263, 'Plane': 1255, 'Rover': 1462, 'Sub': 1285, 'Tracker': 1183},
                          descriptions_472)
         expected_serial = {f'SERIAL{port}_{field}' for port in range(7) for field in ('PROTOCOL', 'BAUD')}
         for family in descriptions_472:
@@ -290,7 +290,10 @@ class ParameterCatalogTests(unittest.TestCase):
         self.assertTrue(INS_DEVICE_ID_KEYS <= ins_keys)
         attitude_keys = {key for key in params if key.startswith(('AHRS_', 'EK3_SRC'))}
         self.assertEqual(33, len(attitude_keys))
-        self.assertEqual(authored_keys | ins_keys | battery_keys | servo_keys | attitude_keys, set(params))
+        compass_keys = {key for key in params if key.startswith('COMPASS_')}
+        self.assertEqual(78, len(compass_keys))
+        self.assertEqual(authored_keys | ins_keys | battery_keys | servo_keys | attitude_keys | compass_keys,
+                         set(params))
         for name in option_keys:
             self.assertEqual(['0', '1', '2', '3'],
                              [bit.get('code') for bit in params[name].findall('bitmask/bit')], name)
@@ -310,7 +313,7 @@ class ParameterCatalogTests(unittest.TestCase):
             self.assertEqual(units, params[name].findtext("field[@name='Units']"))
             self.assertIsNone(params[name].find('values'))
         notes = [t for t in self.catalog['translations'] if t['family'] == 'Tracker' and '4.7.1' in t['versions']
-                 and t['parameter'] not in battery_keys | servo_keys | ins_keys | attitude_keys]
+                 and t['parameter'] not in battery_keys | servo_keys | ins_keys | attitude_keys | compass_keys]
         self.assertEqual(len(authored_keys), len(notes))
         self.assertEqual(authored_keys, {t['parameter'] for t in notes})
         self.assertTrue(all(t['field'] == 'Description' for t in notes))
@@ -445,6 +448,30 @@ class ParameterCatalogTests(unittest.TestCase):
                 self.assertEqual(['0', '1', '3'], [bit.get('code') for bit in records['EK3_SRC_OPTIONS'].findall('bitmask/bit')])
                 self.assertEqual(['0', '1', '2', '3', '6', '8'], [v.get('code') for v in records['EK3_SRC1_YAW'].findall('values/value')])
                 self.assertEqual('rad', records['AHRS_TRIM_Y'].findtext("field[@name='Units']"))
+                fingerprints = {key: catalog_module.record_fingerprint(record) for key, record in records.items()}
+                if reference is None:
+                    reference = fingerprints
+                self.assertEqual(reference, fingerprints)
+
+    def test_compass_help_keeps_device_ids_offsets_and_official_choices(self):
+        held = {'COMPASS_DISBLMSK', 'COMPASS_LEARN', 'COMPASS_CAL_FIT'}
+        held.update(f'COMPASS_CUS_{axis}' for axis in ('ROLL', 'PIT', 'YAW'))
+        held.update(f'COMPASS_ORIENT{suffix}' for suffix in ('', '2', '3'))
+        reference = None
+        scopes = {'Rover': ('4.7.2', '4.7.3'), 'Tracker': ('4.7.1', '4.7.2', '4.7.3')}
+        for family, versions in scopes.items():
+            for version in versions:
+                release = self.bundle.find(f"release[@family='{family}'][@version='{version}']")
+                records = {p.get('name'): p for p in release.iter('param') if p.get('name').startswith('COMPASS_')}
+                self.assertEqual(78, len(records))
+                self.assertTrue(held.isdisjoint(records))
+                for suffix in ('', '2', '3', '4', '5', '6', '7', '8'):
+                    self.assertEqual('True', records[f'COMPASS_DEV_ID{suffix}'].findtext("field[@name='ReadOnly']"))
+                for key in ('COMPASS_EXTERNAL', 'COMPASS_EXTERN2', 'COMPASS_EXTERN3'):
+                    self.assertEqual([('0', 'Internal'), ('1', 'External'), ('2', 'ForcedExternal')],
+                                     [(v.get('code'), v.text) for v in records[key].findall('values/value')])
+                self.assertEqual('mGauss', records['COMPASS_OFS_X'].findtext("field[@name='Units']"))
+                self.assertEqual('-400 400', records['COMPASS_OFS_X'].findtext("field[@name='Range']"))
                 fingerprints = {key: catalog_module.record_fingerprint(record) for key, record in records.items()}
                 if reference is None:
                     reference = fingerprints
