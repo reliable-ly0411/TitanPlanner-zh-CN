@@ -108,7 +108,7 @@ The top-right transparent logo preserves the supplied artwork and offers indepen
 
 ## Tuning localization
 
-The enhanced Simplified Chinese basic and extended tuning screens localize the slider help, Copter TUNE choices and parameter rename warnings.
+The enhanced Simplified Chinese basic and extended tuning screens localize the slider help, current and historical Copter TUNE choices, and parameter rename warnings.
 Extended tuning explains the filters beside their respective inputs in enhanced Simplified Chinese. RC6 through RC10 show the full selected option on hover and size their lists to the available width and height in every language.
 Basic tuning rows keep native sliders fully visible at higher display scaling, and bilingual OSD color lists stay inside the screen near its horizontal edges.
 
