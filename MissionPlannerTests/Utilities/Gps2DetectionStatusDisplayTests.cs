@@ -27,8 +27,7 @@ namespace MissionPlannerTests.Utilities
                     typeof(MissionPlanner.MAVLinkInterface).Assembly.GetType(typeName, true);
                 context = Activator.CreateInstance(type, true);
                 if (autopilot.HasValue)
-                    Call("Observe", Rows, Packet(MAVLink.MAVLINK_MSG_ID.HEARTBEAT,
-                        new MAVLink.mavlink_heartbeat_t { autopilot = autopilot.Value, type = vehicle }));
+                    ObserveHeartbeat(autopilot.Value, vehicle);
                 if (hash != null)
                     Call("Observe", Rows, Packet(MAVLink.MAVLINK_MSG_ID.AUTOPILOT_VERSION,
                         new MAVLink.mavlink_autopilot_version_t {
@@ -39,6 +38,10 @@ namespace MissionPlannerTests.Utilities
 
             private MAVLink.MAVLinkMessage Packet(MAVLink.MAVLINK_MSG_ID id, object payload)
                 => new MAVLink.MAVLinkMessage(codec.GenerateMAVLinkPacket20(id, payload, sysid: 1, compid: 1));
+
+            internal void ObserveHeartbeat(byte autopilot, byte vehicle)
+                => Call("Observe", Rows, Packet(MAVLink.MAVLINK_MSG_ID.HEARTBEAT,
+                    new MAVLink.mavlink_heartbeat_t { autopilot = autopilot, type = vehicle }));
 
             private object Call(string name, params object[] values)
                 => type.GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(context, values);
@@ -105,6 +108,38 @@ namespace MissionPlannerTests.Utilities
                 raw.Substring(0, raw.Length - 1), "GPS 1: specified as u-blox",
             })
                 Assert.IsNull(fixedWing.Translate(variant, listOnly: true));
+        });
+
+        [TestMethod]
+        public void UbloxProbeSupportsTheObservedRoverAndTrackerIdentities() => InCulture("zh-CN", () =>
+        {
+            const string raw = "GPS 1: probing for u-blox at 230400 baud";
+            const string expected = "GPS 1：以 230400 baud 探测 u-blox";
+            var rover = new Fixture(vehicle: 10, hash: "fb773567", version: 0x040702ff);
+            var tracker = new Fixture(vehicle: 5, hash: "dbe79216", version: 0x040701ff);
+            Assert.AreEqual(expected, rover.Translate(raw, listOnly: true));
+            Assert.AreEqual(expected, tracker.Translate(raw, listOnly: true));
+            Assert.AreEqual("GPS 2：以 460800 baud 探测 u-blox",
+                tracker.Translate("GPS 2: probing for u-blox at 460800 baud", listOnly: true));
+            Assert.IsNull(rover.Translate(raw, severity: 4, listOnly: true));
+            Assert.IsNull(tracker.Translate(raw, id: 99, listOnly: true));
+
+            // Keep the preexisting Plane-only matcher separate from the shared catalog.
+            Assert.IsNull(rover.Translate("EKF3 IMU0 origin set"));
+            Assert.IsNull(tracker.Translate("EKF3 IMU0 origin set"));
+            rover.ObserveHeartbeat(autopilot: 3, vehicle: 5);
+            Assert.IsNull(rover.Translate(raw, listOnly: true));
+
+            foreach (var other in new[]
+            {
+                new Fixture(vehicle: 5, hash: "fb773567", version: 0x040702ff),
+                new Fixture(vehicle: 10, hash: "dbe79216", version: 0x040701ff),
+                new Fixture(vehicle: 10, hash: "fb773567", version: 0x040701ff),
+                new Fixture(vehicle: 5, hash: "dbe79217", version: 0x040701ff),
+                new Fixture(vehicle: 10, hash: "d9c5097c", version: 0x040703ff),
+                new Fixture(vehicle: 11, hash: "fb773567", version: 0x040702ff),
+            })
+                Assert.IsNull(other.Translate(raw, listOnly: true));
         });
 
         private static void InCulture(string name, Action run)
