@@ -643,7 +643,10 @@ namespace MissionPlanner
 
         private static inputboxreturn CommsBaseOnInputBoxShow(string title, string prompttext, ref string text)
         {
-            var ans = title == "Listern Port"
+            var localizeUdpClientPrompt = MainV2.comPort?.BaseStream is UdpSerialConnect &&
+                ((title == "remote host" && prompttext == "Enter host name/ip (ensure remote end is already started)") ||
+                 (title == "remote Port" && prompttext == "Enter remote port"));
+            var ans = title == "Listern Port" || localizeUdpClientPrompt
                 ? InputBox.ShowLocalized(title, prompttext, ref text)
                 : InputBox.Show(title, prompttext, ref text);
 
