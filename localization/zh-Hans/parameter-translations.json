@@ -117981,6 +117981,1114 @@
       "englishSha256": "540d4236fa7a4f64e1cee5a35767a558189e6fb199aaff0a843d65191322dd39",
       "recordSha256": "4c8d5b8ceb1c86a490d1343e6c5e1747e3ee8bd2aea975b7c98c3aa34f8dc777",
       "chinese": "设置汇总电流和电压时使用的电池监测器。为 0 时使用本实例之后编号的健康监测器；非 0 时使用按位选中的健康监测器，排除本实例。电流求和。电压默认取平均值，启用监测器的最小电压选项后取最低值。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO10_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "e3d69e964d5851f81148aa0d14b4b7f8196899ec3a0add328d83088baff46b38",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO11_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "67652b785533b921744ea0bd4ea0758715356baa751d9ccda42253a6a2238463",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO12_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "f58427767abfd60162195075b5af422903ddcfd213a46e14a239af4a95cd8358",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO13_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "efbc4df103f3d727ed38ece60e6e37e558e11f0b363df86297815ad53d97ca03",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO14_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "2b156555d916f7f6b3b5233f414e1c41028ced511983d11318a00f7c0d1564b8",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO15_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "cf48c93ddaccdc0117776dc0331026ebc99c7cdfad4ae23c08fb2ef7417ad8cc",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO16_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "3527b574b15ba9cd7b850a5e63716d375c1eddf9e0eff12a21c5a8b7cce9d6b1",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO17_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "80f75b32a2db5e9e45839d04c69366408be8c56821a2b405c50d676e8b4aa10f",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO18_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "962be4543fcd916ba025a344b86ceada5cd9b331d154a685837c102a7671759b",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO19_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "c2d8ec231249ef984fec18fced55143ad5324d485fdc6baceb87a89761dd97c7",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO1_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "f8f4c4e785a221f7f1bdda6c81ceb2480599e6c29bec320d9bc841098b368c11",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO20_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "ee3d44b45d7407ad23ba5291975bea21f7f55b978cce93a0610dad3aee84ef6e",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO21_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "dec6bb3ab3ca939925cfae4736ed70beb367e63341d403667489eca15e0b38a2",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO22_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "16e720ffc89bc5fa984f120012c606d7454bfc52c19d5d957effc702edf2fbe4",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO23_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "9b81a995a1099ca4b1cf92389f23a3db24bd1d90c83ffd9cf7079e61082aa45c",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO24_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "08ad644d2600a540e2dc4542dce0a5b4043818b00c75dbb2b9c5eac3a4d3c2a1",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO25_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "69fa8ffae0a1231d97eebf2459b4004dcd30377323ad9647a1237a09f6c399a0",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO26_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "ad137106ff79807ca800f853852b1b2cee86b92484618575791d62109b55b6c7",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO27_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "80c01c557c12e7225c4e7031e2b5306d863cfea33310f4afd8adf88a3460c28c",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO28_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "e18c982d3a00e26c8955afab99665066f8142314cbc715811ee85ac54775e4b1",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO29_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "74488f9598d35d3a683523073cea9bddce86834dcde0d61d9b6d9b8bc3631730",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO2_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "8a24950bfbb54139020d041dfaf855959cafcf139048c264916249b2e606722f",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO30_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "c0558284b16b3d5cb7b55658eeac94438da9451f45d429890e1695f6a2b08d5a",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO31_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "3ff0957149111063371c9396ae186c55fcbead4a77e53fc7989d2ce902089cc9",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO32_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "4347c91914f208c68aa001d239f1ed4410a15bc7e307b75cc24b818fe98cfa23",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO3_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "f4a5c7f23b51b444e69965dac41220e7e375db921fddc3c419acd7f1d27d88ab",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO4_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "65659b3c8037ea847a4c74becf61ba44e34801018601bbf2d259e30c681ea120",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO5_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "1cff27e7564027caa0aace9a013372e1692e69e953e76be1cde4334f53897118",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO6_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "a8cc5ec768a25ef3cf52fba9cb8b35f3844bea4956c9cef54b5a077d4bee7b5f",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO7_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "6bd3da3e598c306a28054d2d700404a7d81b893d3e8da5800d58c604a45bacc5",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO8_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "3ae3d21a3adb1b1567d6f73bf45302373450cddc17a8ba7e818af95674228754",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO9_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "566905303608e16140f12ea1ad9e1bfc036886e5a5a9326d524fc209d5038425",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO_BLH_3DMASK",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Mask of channels which are dynamically reversible. This is used to configure ESCs in '3D' mode, allowing for the motor to spin in either direction. Note that setting an ESC as reversible with this option on AM32 will result in the forward direction of the ESC changing. You can combine with parameter with the SERVO_BLH_RVMASK parameter to maintain the same direction when the ESC is in 3D mode as it has in unidirectional (non-3D) mode.",
+      "englishSha256": "bed881e4114f85f73726395884d0f2f316f566cffa5236f502f2aa0afb07df81",
+      "recordSha256": "c05f543a53b2bbcf69d1ace7f0b0df0aa76225b7bc90e75caa3251dbad715ddf",
+      "chinese": "指定支持双向旋转的电调输出通道。支持此功能的电调用 3D 模式允许两个旋转方向。官方说明指出，AM32 中启用 3D 会改变正转方向，SERVO_BLH_RVMASK 也会影响其方向定义。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO_BLH_BDMASK",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Mask of channels which support bi-directional dshot telemetry. This is used for ESCs which have firmware that supports bi-directional dshot allowing fast rpm telemetry values to be returned for the harmonic notch.",
+      "englishSha256": "b6edba7c56dced68b3c77ba0c585f53544c84691dcc21fa8f6d9ca620340a705",
+      "recordSha256": "9ccbea5bcd407da9feb31d9e7c9b6b2f45cad5b7d0231565731a430c0b2ab769",
+      "chinese": "标记支持双向 DShot 遥测的输出通道。具备相应固件的电调可返回快速转速数据，供谐波陷波功能使用。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO_BLH_MASK",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Enable of BLHeli pass-thru servo protocol support to specific channels. This mask is in addition to motors enabled using SERVO_BLH_AUTO (if any)",
+      "englishSha256": "1be8e23080571d2e4c65dcda3f4b492e61dfa7f1235710700ae54444be6e4d4f",
+      "recordSha256": "0d16d9e835d5c3ef450785c0c215166cce60c8bc5f649675cafabd35e95c7373",
+      "chinese": "为所选舵机输出通道启用 BLHeli 直通的位掩码。它补充 SERVO_BLH_AUTO 所选的通道。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO_BLH_OTYPE",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "When set to a non-zero value this overrides the output type for the output channels given by SERVO_BLH_MASK. This can be used to enable DShot on outputs that are not part of the multicopter motors group.",
+      "englishSha256": "1d3d2109dc614df8ec53a95af716882105f4536527a3afce89953a5e0f312687",
+      "recordSha256": "142b94d870520cfb54ba391740fde6a00ab876985a656d44367532be28109051",
+      "chinese": "BLHeli 所选输出通道的输出类型覆盖选项。0 表示无自定义覆盖类型，非 0 时按固件的输出协议与通道限制应用于 SERVO_BLH_MASK 所选通道。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO_BLH_PORT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "This sets the mavlink channel to use for blheli pass-thru. The channel number is determined by the number of serial ports configured to use mavlink. So 0 is always the console, 1 is the next serial port using mavlink, 2 the next after that and so on.",
+      "englishSha256": "b28cd7eb9346d578cdcdeef811933618d1fa0985eeb311d462cdd339e44842fb",
+      "recordSha256": "82bfad5cb1f89aa7e8b4bc014eada4e5020a9c53bd80ee9e58cb92266cdf694d",
+      "chinese": "用于 BLHeli 直通的 MAVLink 逻辑通道号。通道按使用 MAVLink 的串口顺序编号，官方说明以控制台为 0。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO_BLH_RVMASK",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Mask of channels which are reversed. This is used to configure ESCs to reverse motor direction. Note that when combined with SERVO_BLH_3DMASK this will change what direction is considered to be forward.",
+      "englishSha256": "29419d558954625499a5c30b4c8e0590e3592ab3adf6fab0cffed37117619c02",
+      "recordSha256": "3888d7dd2327f09d5d860796d5923c8c4066b4d5b17d4843ae8f6f2fbf4b48af",
+      "chinese": "指定采用反向旋转的电调输出通道。与 SERVO_BLH_3DMASK 同时启用时，也会改变正转方向的定义。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO_FTW_MASK",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Servo channel mask specifying FETtec ESC output.",
+      "englishSha256": "945695a105a3d4f35e9997f92e6bb6ae2591da6f979383f892966e780eb38c1d",
+      "recordSha256": "016b8f307535e35d5a600c730382badf6437df9589d652112120af05c030f03a",
+      "chinese": "选择用于 FETtec 电调输出的舵机通道位掩码。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SERVO_FTW_RVMASK",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Servo channel mask to reverse rotation of FETtec ESC outputs.",
+      "englishSha256": "db60b21d737b402060526d5e259ed32d52784b84c2e8380662c0cf9506c2f1b3",
+      "recordSha256": "d3a1bbc5e619661e2adb18687f05aa99ba71840030b4fc67055315acd9c77eeb",
+      "chinese": "FETtec 电调输出的旋转反向通道位掩码。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO10_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "e2b914cc0f287a9dbc210919f3f2340bf52336dd9f41aa7299d50a0b055013a2",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO11_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "e19d52a526aa57f53204500d8b202347f6527dfe480fc4f4aeaa00b2d580c466",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO12_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "74c620508b393231d85606202c40292af22665c47c0989af0a73e9667d855542",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO13_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "7f4010a4fdedf54e998bf7b4ea6cbbbc770bf11b751b9aabdb6e98437ff4294b",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO14_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "5b34165b7b710b13425b8d3adae97c10add39ade2dd8fd0c470973f2aa70cea9",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO15_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "fc0387bc76c591dff24d7bcd4fca7f439fd00a80d9973bb239e00c58af59f1b4",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO16_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "0f44f5b436d4b2b78193d39e0b1c48755c9d05b64121a20c67791decef640f89",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO17_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "6b81dff5c28d49aa018aa007fa00b0a1098dbdb9955297c0597d3658f71b860a",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO18_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "4e6025a567045cdfaa9003de8adf060a0f93049802d33ddbd883915bf36ebcd9",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO19_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "b3966e825b6ba96ab4f19272b1099670e5b08417226bd40e9b004d550c5c0176",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO1_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "e59815c923a65340b4b1c83a36468b04f2410e5332d1f2029da340183d38862f",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO20_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "2955593ef97c9fdbde9ed9267e9343538106519a077a8d267b23e561a593ddc9",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO21_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "7f611b48ebe0bd7b7634de6f0b9c10123be994d7293e5fc0ef5654e0813c428e",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO22_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "1655a7fed24f8e9be71f8910d90e711f2aaea95d758164fa3acf840695a3f9a8",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO23_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "7471a20ff4aa98d880d01675e77439c2b1a99ae81af4963472604d35ce069f3d",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO24_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "93cace6cff09bee8e9cff1877d1ba225caa986685780c7afdffffeecc9d3980a",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO25_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "34bf0d578116e42e651df4371490557871db07569d23515124f4fd8889d8391a",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO26_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "71e91f95539d3868112f1ef310f8b68454f345e4a0f87d4d0cfc32bda12a9f76",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO27_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "58b52471bc00ee11d73997c3dc9a25d6a6bddc23589941402eaaf41f635860d2",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO28_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "2cd30df40743eb97721f14c851e607c97441e224019aa98544ad9a33c47b5c67",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO29_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "d791a9da479a908585bdbe43cc3cb5e70f3fec8c1358e5cb6d457f23223ab116",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO2_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "c86e3aee9c2c15e3d662c5477422d5b5e71b18de33f0b82c325993419d0d8715",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO30_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "03879d6ae8d2c33eeff588a1c0ae5f87bea8767e81fa91e23217bd06d4f23a62",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO31_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "a234800a760d32456779934cdf7c27cba63cb9662a77fc949ac1aff49169d594",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO32_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "ac7997183e2c4e4ca20e0861c2298c512211f98a801e249a835a542d8d5c845a",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO3_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "72b08c35fb5e64f6bd30e6214d73d872f5724a63fc12f9b20acbe945234de682",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO4_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "21ce5814aa8a01a9fbfacd9e1871863d9f91ee4cc5fca68f2b26ede168707848",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO5_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "1dd7ea174e702ce4baa2ffe5842810ac83ba0a85b2e57cb57061f5e45ee35d50",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO6_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "c3289507e0f2a0e3755539a199c744864d8cb78e8607ffab4c7ddb9658e18acd",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO7_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "b84bb5721723fa62885443ecca27b95fc23315d7f508ebe8e89f14d2137694cd",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO8_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "5a9c003d44c3cd03c4da325401fd67f23273342f759394a5f4185e0b8b978d78",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO9_FUNCTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this servo. Setting this to Disabled(0) will setup this output for control by auto missions or MAVLink servo set commands. any other value will enable the corresponding function",
+      "englishSha256": "100efefc246d3a175b3f4aaeb3942b9152909a71925fe98ba126ca51a939847f",
+      "recordSha256": "77337a1ed2b68bd1d959848629b92d08dcb6146fcadc7e866d431bb81fe48e5e",
+      "chinese": "分配给此舵机输出通道的功能。Disabled（0）表示不分配固定功能，通道可供受支持的任务或 MAVLink 舵机命令使用。其他选项按此版本的功能表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO_BLH_3DMASK",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Mask of channels which are dynamically reversible. This is used to configure ESCs in '3D' mode, allowing for the motor to spin in either direction. Note that setting an ESC as reversible with this option on AM32 will result in the forward direction of the ESC changing. You can combine with parameter with the SERVO_BLH_RVMASK parameter to maintain the same direction when the ESC is in 3D mode as it has in unidirectional (non-3D) mode.",
+      "englishSha256": "bed881e4114f85f73726395884d0f2f316f566cffa5236f502f2aa0afb07df81",
+      "recordSha256": "c05f543a53b2bbcf69d1ace7f0b0df0aa76225b7bc90e75caa3251dbad715ddf",
+      "chinese": "指定支持双向旋转的电调输出通道。支持此功能的电调用 3D 模式允许两个旋转方向。官方说明指出，AM32 中启用 3D 会改变正转方向，SERVO_BLH_RVMASK 也会影响其方向定义。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO_BLH_BDMASK",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Mask of channels which support bi-directional dshot telemetry. This is used for ESCs which have firmware that supports bi-directional dshot allowing fast rpm telemetry values to be returned for the harmonic notch.",
+      "englishSha256": "b6edba7c56dced68b3c77ba0c585f53544c84691dcc21fa8f6d9ca620340a705",
+      "recordSha256": "9ccbea5bcd407da9feb31d9e7c9b6b2f45cad5b7d0231565731a430c0b2ab769",
+      "chinese": "标记支持双向 DShot 遥测的输出通道。具备相应固件的电调可返回快速转速数据，供谐波陷波功能使用。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO_BLH_MASK",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Enable of BLHeli pass-thru servo protocol support to specific channels. This mask is in addition to motors enabled using SERVO_BLH_AUTO (if any)",
+      "englishSha256": "1be8e23080571d2e4c65dcda3f4b492e61dfa7f1235710700ae54444be6e4d4f",
+      "recordSha256": "0d16d9e835d5c3ef450785c0c215166cce60c8bc5f649675cafabd35e95c7373",
+      "chinese": "为所选舵机输出通道启用 BLHeli 直通的位掩码。它补充 SERVO_BLH_AUTO 所选的通道。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO_BLH_OTYPE",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "When set to a non-zero value this overrides the output type for the output channels given by SERVO_BLH_MASK. This can be used to enable DShot on outputs that are not part of the multicopter motors group.",
+      "englishSha256": "1d3d2109dc614df8ec53a95af716882105f4536527a3afce89953a5e0f312687",
+      "recordSha256": "142b94d870520cfb54ba391740fde6a00ab876985a656d44367532be28109051",
+      "chinese": "BLHeli 所选输出通道的输出类型覆盖选项。0 表示无自定义覆盖类型，非 0 时按固件的输出协议与通道限制应用于 SERVO_BLH_MASK 所选通道。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO_BLH_PORT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "This sets the mavlink channel to use for blheli pass-thru. The channel number is determined by the number of serial ports configured to use mavlink. So 0 is always the console, 1 is the next serial port using mavlink, 2 the next after that and so on.",
+      "englishSha256": "b28cd7eb9346d578cdcdeef811933618d1fa0985eeb311d462cdd339e44842fb",
+      "recordSha256": "82bfad5cb1f89aa7e8b4bc014eada4e5020a9c53bd80ee9e58cb92266cdf694d",
+      "chinese": "用于 BLHeli 直通的 MAVLink 逻辑通道号。通道按使用 MAVLink 的串口顺序编号，官方说明以控制台为 0。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO_BLH_RVMASK",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Mask of channels which are reversed. This is used to configure ESCs to reverse motor direction. Note that when combined with SERVO_BLH_3DMASK this will change what direction is considered to be forward.",
+      "englishSha256": "29419d558954625499a5c30b4c8e0590e3592ab3adf6fab0cffed37117619c02",
+      "recordSha256": "3888d7dd2327f09d5d860796d5923c8c4066b4d5b17d4843ae8f6f2fbf4b48af",
+      "chinese": "指定采用反向旋转的电调输出通道。与 SERVO_BLH_3DMASK 同时启用时，也会改变正转方向的定义。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO_FTW_MASK",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Servo channel mask specifying FETtec ESC output.",
+      "englishSha256": "945695a105a3d4f35e9997f92e6bb6ae2591da6f979383f892966e780eb38c1d",
+      "recordSha256": "016b8f307535e35d5a600c730382badf6437df9589d652112120af05c030f03a",
+      "chinese": "选择用于 FETtec 电调输出的舵机通道位掩码。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO_FTW_RVMASK",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Servo channel mask to reverse rotation of FETtec ESC outputs.",
+      "englishSha256": "db60b21d737b402060526d5e259ed32d52784b84c2e8380662c0cf9506c2f1b3",
+      "recordSha256": "d3a1bbc5e619661e2adb18687f05aa99ba71840030b4fc67055315acd9c77eeb",
+      "chinese": "FETtec 电调输出的旋转反向通道位掩码。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO_PITCH_TYPE",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "This allows selection of position servos or on/off servos for pitch",
+      "englishSha256": "41a40f64dc8c7723ecece40c51414c131050c9bdf4a41f784facf399169fd4fb",
+      "recordSha256": "581e8aa36e39d17d76cbe8bfb716c7f34b52df0c9dcbaabeccb7ffea0e83fd11",
+      "chinese": "选择 Tracker 俯仰舵机的控制类型。原选项包括位置式、开关式和连续旋转式。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SERVO_YAW_TYPE",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "This allows selection of position servos or on/off servos for yaw",
+      "englishSha256": "87f34a22aee95709a9fbc4445e13e97be0e26ee41d657a2de34ca0a681d157b5",
+      "recordSha256": "5508e3cf28456cb97c04a72ba0a63fae3fa2978821e14d47acf8685c5847bb5d",
+      "chinese": "选择 Tracker 偏航舵机的控制类型。原选项包括位置式、开关式和连续旋转式。"
     }
   ],
   "descriptionReuse": [
@@ -137895,6 +139003,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "979c6d05388e05fdb3aedc6ab841f1c057ad4d476a8eb0300a6055582cf018bb",
@@ -137911,6 +139020,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "4de675f5d7e193b2374f79decc2e75476370822936315ba7b79de0170efebaa9",
@@ -137933,6 +139043,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "12e21b619a63ca57ed8f63fdc47ed49d1d77d21f01baceb81764da83941c1f7d",
@@ -137955,6 +139066,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "b8993e7543fa19b0fbd6f36310a4f632455c454ed012c8850b79351d679185dd",
@@ -137977,6 +139089,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "371f1e22cb6e9845d023c7e4d4c7cec5fef65e5dae1ec9d7825b1563b3d9bfaf",
@@ -137993,6 +139106,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "07668492260483114dac009432725977f35908515e22a02744a39cf7a7d9cd05",
@@ -138015,6 +139129,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "d8aa0e8f52fb87c691cb190e2e60f4b0cd72a01d0acc1de7109397fa8b955276",
@@ -138037,6 +139152,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "c0954c9e43cb4a96f2caf6f9da8818dd816ca3c728b29727a890d51da643814f",
@@ -138059,6 +139175,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "100ce1be4dc00b4174c87705b9fe6b2c92976e2cfc3a6dd6258a2751e8e9ba4e",
@@ -138075,6 +139192,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "37f82b10fe9dd19e73761fc0c3c26a66c190b40ec302cdefe17be510b4e95bab",
@@ -138097,6 +139215,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "db19ed9c59bdf3d102c8b0f6f7cbf045f8844d8d08219668f45062a18f49bde2",
@@ -138119,6 +139238,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "4dea5d5ec8a42919f4040e9dbe7bf24af2279bf421c8b0774af78021a61b57bc",
@@ -138141,6 +139261,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "ad112fbcfca98836f979029319fb317cf69cd3ba4be96ee0d67806ff3a833714",
@@ -138157,6 +139278,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "ba198baaf692eeefe85ee3a0b309adfa1b3d1555b7d9d49ea9b34d620216f8b3",
@@ -138179,6 +139301,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3ef3ff90a347c465e36d8b0ae81a2eba3555f9f384d305900d863e28c74cc5a3",
@@ -138201,6 +139324,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "cd5a65dafac59bdd37040b014d1fe66015798c941cf0f783dab3b68673babded",
@@ -138223,6 +139347,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "5015d9c3057dd801d3cbce6989ac7120326c687fd7cab2ff904f347efa2ad0ec",
@@ -138239,6 +139364,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "97eb8a3d24be84ff96d0c89d88c0dc2e9ade0e2dd69acb03d07acc92e154d64b",
@@ -138261,6 +139387,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "62c13759db75c049152e16967799ef052752ce6a3a57cac2afd6ddf8fdc872b2",
@@ -138283,6 +139410,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "ab912427e000ccf4a35ebea018de0aca5ae6c6eae81e8616ae530c1191db9829",
@@ -138305,6 +139433,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "6352299db2a02b537b8d2f18e1af4f1422636806d59c77bfd8f1f8e9091fc79e",
@@ -138321,6 +139450,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "b313bd8d00b7caf11a0b12c4e8447e242b11e35fe16c3e11bff2e35bbeec326c",
@@ -138343,6 +139473,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "df51e88191ca539995ae1564109d2db60b1fed4506191eed4ad86628dcc5d553",
@@ -138365,6 +139496,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "cf322a0aa02fd0590551745e520e96dfd8a0944840ebc720ea92ccf8ffd04d3e",
@@ -138387,6 +139519,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "ab54441ad88c5408022b98e44f1a7351e27d54787eacf645e6c30270aa06b3f0",
@@ -138403,6 +139536,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "8f1504bcdce8d958a247aa8d59767f7ed472369ae5cb593f5976b218ad8b045c",
@@ -138425,6 +139559,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "cb2184c913055845cc0a210627d7723402bccc627bb3edb79e27bcfa3b2e5e5c",
@@ -138447,6 +139582,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "51d17eb8857949c5ec1aedf1f5d94ffff361bc86ebb98ca75cd4e2f7251b57e0",
@@ -138462,6 +139598,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "4d710fa664da4d23ae3c621cc9ac0d046a6b8436741a907598babce3ce847d7d",
@@ -138477,6 +139614,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "233224b7abed19329c45c2061932cf7622feb6b50421ec5a724e3b27987da558",
@@ -138492,6 +139630,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "6138efda97e1ed38ce727acf8c25f88b4e1a9b04b1bd59965f0e85151ec01ebc",
@@ -138507,6 +139646,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "0a49f7b1ca05856c36717cc277972c6dd5a15e926d393309000d4c42c5b42b76",
@@ -138522,6 +139662,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "4b92f38c686315a257c4abcf10fc123620fb900e3ab47eda066b4104df91e83f",
@@ -138537,6 +139678,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "0cb6481905c2767e5f40a6c104626b18eede22a949a63cc68d05750a93f24a48",
@@ -138552,6 +139694,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "d94b146ee498fa3c1bf2029ed551f74a61e1fa5688e2ef60603e62c7ec2dc611",
@@ -138567,6 +139710,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "f9e1bb7b5ebd4fc1b933baa1b0165f741596c8a48e84c4744dccf592422e2711",
@@ -138582,6 +139726,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "4975096b509488a514b83c6cc919290af66f5e2ee7aaf9508e011d2f848694f4",
@@ -138597,6 +139742,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "5ca73989565b5f4406950925ac8dd42e46419f9c7a482367d6bb60acc14570fb",
@@ -138612,6 +139758,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "a35453d907009450d7152cecb05c9cb5ecf15692e57b16fec571df5fc4083674",
@@ -138627,6 +139774,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "828e4cc1ce49d8dec0c60d4382f9a233c530e49ceeb237f9a1252f94151dfecc",
@@ -138649,6 +139797,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "ce966e4ba7dda9ebf197d484ac66e347069200697c3cf15f5d49e810d568f41b",
@@ -138665,6 +139814,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "75a515696e8393b5b855014efc943baa87dbbd1c71c361363d2f23b8dac36c25",
@@ -138687,6 +139837,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "db258f4f91214f8ff132f7bd628d98b868dd98a2b92db20893dc1d15c679a814",
@@ -138709,6 +139860,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "e8a2cb0c538b03ffb36f8dbe0175cac1d88157c2f0cc7a5122539bb0db2e57b6",
@@ -138724,6 +139876,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "0bf6878bb82b61185ffa4788ce5c791c32cfbbd4153fafb498d111611eaa003e",
@@ -138739,6 +139892,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "8370f5cedc15d924fcdc1f39354d402c99d4a00d02759d5c19f1e82fbc109a44",
@@ -138754,6 +139908,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3b7ada4618c6637e7864c325053ce6cb3f8dd3708725bd6ac86108f94a304536",
@@ -138769,6 +139924,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "28b94dd5ef4bc174ed6acdcefeaebc32e6f643bdf3a46d03131b3cfea2907e53",
@@ -138784,6 +139940,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "034c0ef1951f14df1be892251ac0d9d7f93745d73fc7d646fdac81991c8c03b3",
@@ -138799,6 +139956,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3d6d427e3cad6b366fb0fed4cfd9f71833b0f62fc2ac0c00afafc363e03c4745",
@@ -138814,6 +139972,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "a3a54953086c4b9dbbefb3874003838b8eb4afaca7189afdee82a3a10f76b788",
@@ -138829,6 +139988,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "fda2692490bd9ebdf915240d51e6a8b95065afb2de68d9a626e662cb0727e3d5",
@@ -138844,6 +140004,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "45aa8c5a0bd01b32d82d9917e5a14d542737ffb5683e6bdfe66e97b6c9b1a931",
@@ -138859,6 +140020,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "15a236faa1212e8139791630923b661b994a4435b00b837f4e4b1783d92a18c8",
@@ -138874,6 +140036,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "642542c33a11dd3d4ff614811a3772edeeb92324d7e3ff0ef3d49f334745209a",
@@ -138889,6 +140052,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "0583fb7ef74b2cafd2683c08eabd85b838011febfca0f90b3fa23fc01d3bfde0",
@@ -138904,6 +140068,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "c90dfd0377700df49f4f5b72797475deb923211b628d08a33f247e2a2c424d3c",
@@ -138919,6 +140084,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "fd9ebdff4ded6914b7d8c85205876677cc612674c3fe00e2cfc02058aa643303",
@@ -138934,6 +140100,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "c0b95fab6da298a385c0b82f03e4686ad93210475760876507fba0844ec30a9d",
@@ -138949,6 +140116,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "406eec2a046bfb74b06514e173002ee783cc2b7d392492abb7cd022a699680e7",
@@ -138964,6 +140132,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "4c17b61e4bf14ed277b27d098b74a4da37ad817235ba1b12d72c50e0f23fcbd2",
@@ -138979,6 +140148,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "2f7e9adf2d4ec92a7fe332f1727071c6806a82c72801ce59c9c1d07ed8dc614b",
@@ -138994,6 +140164,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "bb15fea277aebb600502ac9dec6ea60ec1961ead3407212a504cc0ac34738213",
@@ -139009,6 +140180,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "d42f96e19d9829c03649507653cf7eda5262b28a107464df78453f5348f8d67e",
@@ -139024,6 +140196,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "1d2cdff58fa3280d93726b958ecdbbc3aed1e58767dc3c7452d998d0687521a5",
@@ -139039,6 +140212,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "bca16e3a9761f5b77d17e4b56e3b42907102c9891ad9209e2450f1b3e568e017",
@@ -139054,6 +140228,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "90a9541329d0574b3e27113d040ae2c1810f68e6f7c60fe82119418b2e7f9ff0",
@@ -139069,6 +140244,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "a4539a9a44207e899dbe01a375e83b120b60de90cf22a2458306cf81bd2921aa",
@@ -139084,6 +140260,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "9ea6827f07557c1b345523a71b37abff2a0407d387af65aba19deeca39672c08",
@@ -139099,6 +140276,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "da7cf75daabeb2656c11635e25f45d06024fa0aab19bd3dc3836cd6074988887",
@@ -139114,6 +140292,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "9bf4c39bcabfab4de5c8b1b3d458c13347d1236285d5c4c4035608093d03cd0b",
@@ -139129,6 +140308,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "96ec6fbc2f2c4cfce6f0d28b5f72a1d839ce0513688e5e7138ff4fcc966edc69",
@@ -139144,6 +140324,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "1ea40e3a20de2bb5cd93b512dfd143e8374d9ca9c6f0517e06ab65560e95a74e",
@@ -139159,6 +140340,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "e630e1b1853ea5291340e360ad70dec0baecfd416f84dd62192f2e5daaea2e0a",
@@ -139174,6 +140356,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "ac4bda22394f8b6e539be4ff3025fffca0ab5cf7d4e72202e115e46caa4d9f55",
@@ -139189,6 +140372,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "e0a98418b12b6d0bf910090fc7f4b4dad9c64761d136afc8be91252d158ccb95",
@@ -139204,6 +140388,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "592caf4fa7a722cf3907c4c8af0ef4177d86c2d991ca7d50cf2ce849cd062bdd",
@@ -139219,6 +140404,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "d3dfc2d977a61a68f456ecae9da445f9cc36b7d6b90bf66ce6eebb815c90d534",
@@ -139234,6 +140420,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "10e0ef864ac7b14da0a7d912084562ad6c2e741dc4fc0c3410e9e59d5d0b5dac",
@@ -139249,6 +140436,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3ef97ad340a7593d73f62d64adeae5390df0c01c02b2261b17790c58e80badac",
@@ -139264,6 +140452,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "ca660ecdb9413429a5686de8c3d0124ba8a3b0f0dc731d71ccb44c612159993c",
@@ -139279,6 +140468,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "71d3002c5a24f10a35afc43a12bbaefd86ea3839b32e13b0ab21c9fcfa449956",
@@ -139294,6 +140484,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "e4abeafc70cc7cc90fbce025a7731c186e7d78921b77bd061ed5a2668b29d8a5",
@@ -139309,6 +140500,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "abb2a2efd844ba1a74aaeb48a5bfa565e15746809f3a210712097f7fb6b9e5fd",
@@ -139331,6 +140523,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "a143b58631e5981f12d006937a9f3017e4c92af302e86237881d0fd446f082d8",
@@ -139347,6 +140540,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "150c420bd39325c8123c77720114eb9cb7c79193fe7b57d5b7872d20c2832956",
@@ -139369,6 +140563,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3f25d27998bc26ab42d36bc97c055cc7ab3b9b9c6047cb9abd01265f6f68d114",
@@ -139391,6 +140586,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "767dfea2a90e4aca616ed486d64595648c88ae3112e3d7d1213bf3a2e89fa487",
@@ -139406,6 +140602,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "0e13a2220009c7bef26798ddba43a9c7a8d3b3f9a32d6f23fc7d75dfe82805cd",
@@ -139421,6 +140618,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "b087ea5d371eca4f1ed7527f792009aecb6f863a28d2fe8afe99aaf1f8376875",
@@ -139436,6 +140634,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "b6fe590497df2ddb1addc0ebc37886f396edf356b9f26707a84df501a523db85",
@@ -139451,6 +140650,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "1f37af236e69233ba42419a6dd70b5630093af0e255233b4898a720f6e4874b5",
@@ -139466,6 +140666,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "5ed08bd5626e1cf266ea81c58c1e29f240ec7be087ce067b61963e83d1fbd577",
@@ -139481,6 +140682,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "43740130fac7dd8c71040847ab0d9e7ba0ad45dfd63598185993f42af2554036",
@@ -139496,6 +140698,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "0b15f1cdf0c05f0b909d746a3e891fe51b6600f62152e95dcbdce9b6a4de398e",
@@ -139511,6 +140714,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "1d1307c1b7bae37a0bb9d5e2c2a206f5075eca25768a9ed4796c740bc311f41e",
@@ -139526,6 +140730,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "399c90a0d68bb171a4e2a0dc8238dfd6a34d1c941e6f02d6ed412afd2470aa5b",
@@ -139541,6 +140746,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "ef49e89e9013e38c737a91496b28d87fdb0383acefe8e7df3b6394318cf8f380",
@@ -139556,6 +140762,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "756b2dfb6ee72a897d3af93a65dd76194e5c86f9534ce54e90e497d7d52e0c03",
@@ -139571,6 +140778,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "54046755175da1a05ec2f80fd6cc0f445aefaddbdccfb727457405690372a56a",
@@ -139593,6 +140801,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "2657225fa98cd8ab5dde75c5987a9b45a2c5f44e77985fc194e4b29e12eb7c89",
@@ -139609,6 +140818,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "89f8560be4bf76d03f5467e8093c588ae7cf7c89abb34ee6a3e8c34f7e53fe2c",
@@ -139631,6 +140841,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "b997ba570e28f9e71e7b6498c6d274f953f7f9e99d6be4887d7618a58f7f94fc",
@@ -139653,6 +140864,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "bbd8807b39998f1cd92c03b98ed57e07129e1e44ffe975e4f753c7dae406debb",
@@ -139675,6 +140887,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "39ec1eedaa2a7b9315deeaa533304d019c43e19ee0f8f37109f5a279d673db21",
@@ -139691,6 +140904,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "9245609278262389412a429f63c3bef8e5f926ade9d2d9e80fa94dae6ed004f0",
@@ -139713,6 +140927,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "9b491659526c6b2b3590b4a2d2f8054e866147cbb54bdc9179fe8a7c46f358db",
@@ -139735,6 +140950,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "5b43180480f615fd9ccf8747a29d3d93ffab553a494a2022c61392e918df4304",
@@ -139757,6 +140973,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "166d0f75ec2680f73139e4e41b728d8e80413d9c7835fc7eb8699c541a73322b",
@@ -139773,6 +140990,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "5b025fa562a9c70d81c5af6470e2bbef0da782724c2a95d75fb8a43362f04521",
@@ -139795,6 +141013,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "02ff8cf4fcc24370e215e131966785777b1955fd3e44f8d80fbfc8224f96089d",
@@ -139817,6 +141036,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "e6d0d15d727fd8a5a3e8b0e3edd8758b636f79d5176f05fdb4a4d315e3ce3db2",
@@ -139839,6 +141059,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "81bdb894a9b20c23298a7c6a1619abb32afa3297ad3641dfba47e6e3dd99b6ac",
@@ -139855,6 +141076,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "d1e56edd497efc10346c5272dbb4324466d7aee2d21f103eeb407bf3da33d525",
@@ -139877,6 +141099,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "16567c70d3c867d43db0545428019cb522cc7c246a8032d551eb5e22c1e97b76",
@@ -139899,6 +141122,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "fe601f673c39739af140974bc2b7e5fe19800c66e427cf60b37ec328fdfa81b8",
@@ -139921,6 +141145,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "423f83352ec3fc44dc198770f808ee19a5c14cf939b226af155da6c770d5b9af",
@@ -139937,6 +141162,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "498b7ee49ddf684a002d07ae996a0f8e25e7d5342a410bbf4195969743028db6",
@@ -139959,6 +141185,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "d36df5ca12b37480a03935871060be5fa60099036b954d23d2856829b05a4dc9",
@@ -139981,6 +141208,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "2d0e7d8839dd0b08887f97b66d0757a2f90b1025bafd3402b6b8b0815a182814",
@@ -140003,6 +141231,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "ac304335b9a658ad926afa5e87bd98043b9a6725ffa1f70c6b02665c8459eeee",
@@ -140019,6 +141248,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "cd452a5c6f1eb132a717af93b66c1bb0d7dd61b27a9df0eee18efc9628661b2c",
@@ -140041,6 +141271,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "264fade76f8d64263d51dcb8cbd77f6a5aa5ea319080e9e802674278160c445e",
@@ -140063,6 +141294,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "1fac9b19e61a0385a62b4bdea3ccd53de5f45c6d47a3a6bfaaec9bea4054341a",
@@ -140085,6 +141317,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "fe3caa6b0431e1f6cf4bcd5e2d99eb55a0444ac3bd2abec990738fcc55713bd2",
@@ -140101,6 +141334,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "d8a833e16b4b0f1ab80418d3ea31336359278f23ca3d67f7f7c9db415cb531b0",
@@ -140123,6 +141357,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "ee60a4de0ced09f3b0e266279d6a2115f0ed34aa6c8d40425bd82af3ad743520",
@@ -140145,6 +141380,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "aebee6f1e7f5fdd1837a5c33d66ee681fe15ef5ed66361f54f212836fc06739a",
@@ -140160,6 +141396,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "dffeaab407f1b19ba4d4f0ac620b94b7fc74f16d2502ebdb85a341c5478e34a5",
@@ -140176,6 +141413,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "5b8651ba98059e65534f59b4e443109b6eb11abec909bc1ab04bd81456b75a3f",
@@ -140197,6 +141435,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3e5dda09990ce25815ce82655c9fadffd3ca56cde198e9c46db0bbe030b9b5e9",
@@ -140213,6 +141452,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "89020bdff54e4e698c5e26bd82bd9a34d5f63b1776cf1a101b9e1821065e8f64",
@@ -140234,6 +141474,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "490fb08a303c16e4b6961d1953fd66214035fc4a18ad3952731be69f18def06d",
@@ -140255,6 +141496,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "b1f6bbe26d9557944836c4c404254c0740d3b2eb5e672b5c3780e3ed819dd471",
@@ -140268,6 +141510,7 @@
       "parameter": "SERVO_DSHOT_ESC",
       "versions": [
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "8e29079b98e832de3f2d633aafd32784be735e358aa969dd28c410a9b28ec6f0",
@@ -140282,6 +141525,7 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "8ac40fd7be4f7f77c996c4aae2fd8aa06a8c20321f658eceaff4d4431238e6c7",
@@ -140299,6 +141543,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "676bcc96e98da25dbd6efdc19014889486e3543a7c146c4c306e054c59a5bd8b",
@@ -140312,6 +141557,7 @@
       "parameter": "SERVO_GPIO_MASK",
       "versions": [
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "5ea0a18d34067ce04b7a4a72ff893a97289623fecdd9afb1360715789e9654e2",
@@ -140326,6 +141572,7 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "61ac4fd8086a7043908e2dbb575ba6b0257016cea5c923516b964140ca027af8",
@@ -140339,6 +141586,7 @@
       "parameter": "SERVO_RC_FS_MSK",
       "versions": [
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "4377fa136e614cf1d4eeb2fac5ce353435c1ee3a47d31d7ee25c54a7d48366a1",
@@ -140358,6 +141606,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "7d955ad31b8c9d095e61a255309649d5bffc01196426fde971f59d15a5426acd",
@@ -140377,6 +141626,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "d191ad0f874aa1f1d247dd9d7f98c99ae9f07f8fea611080508fc0d34fee8bdb",
@@ -140399,6 +141649,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3a706ac9528d4954558c64e0966eb55f1ac93d151050c3576a8cddcdb66c4b77",
@@ -140412,6 +141663,7 @@
       "parameter": "SERVO_VOLZ_RANGE",
       "versions": [
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "189ae9e29cb7a9a3c4073c9a856326d9f9ca6d231de34dc98484e69c7eabba6c",
@@ -155561,6 +156813,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "979c6d05388e05fdb3aedc6ab841f1c057ad4d476a8eb0300a6055582cf018bb",
@@ -155575,6 +156829,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "4de675f5d7e193b2374f79decc2e75476370822936315ba7b79de0170efebaa9",
@@ -155589,6 +156845,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "12e21b619a63ca57ed8f63fdc47ed49d1d77d21f01baceb81764da83941c1f7d",
@@ -155603,6 +156861,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "b8993e7543fa19b0fbd6f36310a4f632455c454ed012c8850b79351d679185dd",
@@ -155617,6 +156877,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "371f1e22cb6e9845d023c7e4d4c7cec5fef65e5dae1ec9d7825b1563b3d9bfaf",
@@ -155631,6 +156893,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "07668492260483114dac009432725977f35908515e22a02744a39cf7a7d9cd05",
@@ -155645,6 +156909,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "d8aa0e8f52fb87c691cb190e2e60f4b0cd72a01d0acc1de7109397fa8b955276",
@@ -155659,6 +156925,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "c0954c9e43cb4a96f2caf6f9da8818dd816ca3c728b29727a890d51da643814f",
@@ -155673,6 +156941,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "100ce1be4dc00b4174c87705b9fe6b2c92976e2cfc3a6dd6258a2751e8e9ba4e",
@@ -155687,6 +156957,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "37f82b10fe9dd19e73761fc0c3c26a66c190b40ec302cdefe17be510b4e95bab",
@@ -155701,6 +156973,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "db19ed9c59bdf3d102c8b0f6f7cbf045f8844d8d08219668f45062a18f49bde2",
@@ -155715,6 +156989,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "4dea5d5ec8a42919f4040e9dbe7bf24af2279bf421c8b0774af78021a61b57bc",
@@ -155729,6 +157005,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "ad112fbcfca98836f979029319fb317cf69cd3ba4be96ee0d67806ff3a833714",
@@ -155743,6 +157021,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "ba198baaf692eeefe85ee3a0b309adfa1b3d1555b7d9d49ea9b34d620216f8b3",
@@ -155757,6 +157037,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3ef3ff90a347c465e36d8b0ae81a2eba3555f9f384d305900d863e28c74cc5a3",
@@ -155771,6 +157053,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "cd5a65dafac59bdd37040b014d1fe66015798c941cf0f783dab3b68673babded",
@@ -155785,6 +157069,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "5015d9c3057dd801d3cbce6989ac7120326c687fd7cab2ff904f347efa2ad0ec",
@@ -155799,6 +157085,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "97eb8a3d24be84ff96d0c89d88c0dc2e9ade0e2dd69acb03d07acc92e154d64b",
@@ -155813,6 +157101,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "62c13759db75c049152e16967799ef052752ce6a3a57cac2afd6ddf8fdc872b2",
@@ -155827,6 +157117,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "ab912427e000ccf4a35ebea018de0aca5ae6c6eae81e8616ae530c1191db9829",
@@ -155841,6 +157133,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "6352299db2a02b537b8d2f18e1af4f1422636806d59c77bfd8f1f8e9091fc79e",
@@ -155855,6 +157149,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "b313bd8d00b7caf11a0b12c4e8447e242b11e35fe16c3e11bff2e35bbeec326c",
@@ -155869,6 +157165,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "df51e88191ca539995ae1564109d2db60b1fed4506191eed4ad86628dcc5d553",
@@ -155883,6 +157181,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "cf322a0aa02fd0590551745e520e96dfd8a0944840ebc720ea92ccf8ffd04d3e",
@@ -155897,6 +157197,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "ab54441ad88c5408022b98e44f1a7351e27d54787eacf645e6c30270aa06b3f0",
@@ -155911,6 +157213,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "8f1504bcdce8d958a247aa8d59767f7ed472369ae5cb593f5976b218ad8b045c",
@@ -155925,6 +157229,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "cb2184c913055845cc0a210627d7723402bccc627bb3edb79e27bcfa3b2e5e5c",
@@ -155939,6 +157245,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "51d17eb8857949c5ec1aedf1f5d94ffff361bc86ebb98ca75cd4e2f7251b57e0",
@@ -155953,6 +157261,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "4d710fa664da4d23ae3c621cc9ac0d046a6b8436741a907598babce3ce847d7d",
@@ -155967,6 +157277,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "233224b7abed19329c45c2061932cf7622feb6b50421ec5a724e3b27987da558",
@@ -155981,6 +157293,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "6138efda97e1ed38ce727acf8c25f88b4e1a9b04b1bd59965f0e85151ec01ebc",
@@ -155995,6 +157309,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "0a49f7b1ca05856c36717cc277972c6dd5a15e926d393309000d4c42c5b42b76",
@@ -156009,6 +157325,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "4b92f38c686315a257c4abcf10fc123620fb900e3ab47eda066b4104df91e83f",
@@ -156023,6 +157341,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "0cb6481905c2767e5f40a6c104626b18eede22a949a63cc68d05750a93f24a48",
@@ -156037,6 +157357,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "d94b146ee498fa3c1bf2029ed551f74a61e1fa5688e2ef60603e62c7ec2dc611",
@@ -156051,6 +157373,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "f9e1bb7b5ebd4fc1b933baa1b0165f741596c8a48e84c4744dccf592422e2711",
@@ -156065,6 +157389,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "4975096b509488a514b83c6cc919290af66f5e2ee7aaf9508e011d2f848694f4",
@@ -156079,6 +157405,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "5ca73989565b5f4406950925ac8dd42e46419f9c7a482367d6bb60acc14570fb",
@@ -156093,6 +157421,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "a35453d907009450d7152cecb05c9cb5ecf15692e57b16fec571df5fc4083674",
@@ -156107,6 +157437,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "828e4cc1ce49d8dec0c60d4382f9a233c530e49ceeb237f9a1252f94151dfecc",
@@ -156121,6 +157453,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "ce966e4ba7dda9ebf197d484ac66e347069200697c3cf15f5d49e810d568f41b",
@@ -156135,6 +157469,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "75a515696e8393b5b855014efc943baa87dbbd1c71c361363d2f23b8dac36c25",
@@ -156149,6 +157485,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "db258f4f91214f8ff132f7bd628d98b868dd98a2b92db20893dc1d15c679a814",
@@ -156163,6 +157501,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "e8a2cb0c538b03ffb36f8dbe0175cac1d88157c2f0cc7a5122539bb0db2e57b6",
@@ -156177,6 +157517,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "0bf6878bb82b61185ffa4788ce5c791c32cfbbd4153fafb498d111611eaa003e",
@@ -156191,6 +157533,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "8370f5cedc15d924fcdc1f39354d402c99d4a00d02759d5c19f1e82fbc109a44",
@@ -156205,6 +157549,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3b7ada4618c6637e7864c325053ce6cb3f8dd3708725bd6ac86108f94a304536",
@@ -156219,6 +157565,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "28b94dd5ef4bc174ed6acdcefeaebc32e6f643bdf3a46d03131b3cfea2907e53",
@@ -156233,6 +157581,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "034c0ef1951f14df1be892251ac0d9d7f93745d73fc7d646fdac81991c8c03b3",
@@ -156247,6 +157597,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3d6d427e3cad6b366fb0fed4cfd9f71833b0f62fc2ac0c00afafc363e03c4745",
@@ -156261,6 +157613,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "a3a54953086c4b9dbbefb3874003838b8eb4afaca7189afdee82a3a10f76b788",
@@ -156275,6 +157629,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "fda2692490bd9ebdf915240d51e6a8b95065afb2de68d9a626e662cb0727e3d5",
@@ -156289,6 +157645,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "45aa8c5a0bd01b32d82d9917e5a14d542737ffb5683e6bdfe66e97b6c9b1a931",
@@ -156303,6 +157661,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "15a236faa1212e8139791630923b661b994a4435b00b837f4e4b1783d92a18c8",
@@ -156317,6 +157677,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "642542c33a11dd3d4ff614811a3772edeeb92324d7e3ff0ef3d49f334745209a",
@@ -156331,6 +157693,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "0583fb7ef74b2cafd2683c08eabd85b838011febfca0f90b3fa23fc01d3bfde0",
@@ -156345,6 +157709,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "c90dfd0377700df49f4f5b72797475deb923211b628d08a33f247e2a2c424d3c",
@@ -156359,6 +157725,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "fd9ebdff4ded6914b7d8c85205876677cc612674c3fe00e2cfc02058aa643303",
@@ -156373,6 +157741,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "c0b95fab6da298a385c0b82f03e4686ad93210475760876507fba0844ec30a9d",
@@ -156387,6 +157757,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "406eec2a046bfb74b06514e173002ee783cc2b7d392492abb7cd022a699680e7",
@@ -156401,6 +157773,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "4c17b61e4bf14ed277b27d098b74a4da37ad817235ba1b12d72c50e0f23fcbd2",
@@ -156415,6 +157789,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "2f7e9adf2d4ec92a7fe332f1727071c6806a82c72801ce59c9c1d07ed8dc614b",
@@ -156429,6 +157805,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "bb15fea277aebb600502ac9dec6ea60ec1961ead3407212a504cc0ac34738213",
@@ -156443,6 +157821,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "d42f96e19d9829c03649507653cf7eda5262b28a107464df78453f5348f8d67e",
@@ -156457,6 +157837,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "1d2cdff58fa3280d93726b958ecdbbc3aed1e58767dc3c7452d998d0687521a5",
@@ -156471,6 +157853,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "bca16e3a9761f5b77d17e4b56e3b42907102c9891ad9209e2450f1b3e568e017",
@@ -156485,6 +157869,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "90a9541329d0574b3e27113d040ae2c1810f68e6f7c60fe82119418b2e7f9ff0",
@@ -156499,6 +157885,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "a4539a9a44207e899dbe01a375e83b120b60de90cf22a2458306cf81bd2921aa",
@@ -156513,6 +157901,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "9ea6827f07557c1b345523a71b37abff2a0407d387af65aba19deeca39672c08",
@@ -156527,6 +157917,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "da7cf75daabeb2656c11635e25f45d06024fa0aab19bd3dc3836cd6074988887",
@@ -156541,6 +157933,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "9bf4c39bcabfab4de5c8b1b3d458c13347d1236285d5c4c4035608093d03cd0b",
@@ -156555,6 +157949,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "96ec6fbc2f2c4cfce6f0d28b5f72a1d839ce0513688e5e7138ff4fcc966edc69",
@@ -156569,6 +157965,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "1ea40e3a20de2bb5cd93b512dfd143e8374d9ca9c6f0517e06ab65560e95a74e",
@@ -156583,6 +157981,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "e630e1b1853ea5291340e360ad70dec0baecfd416f84dd62192f2e5daaea2e0a",
@@ -156597,6 +157997,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "ac4bda22394f8b6e539be4ff3025fffca0ab5cf7d4e72202e115e46caa4d9f55",
@@ -156611,6 +158013,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "e0a98418b12b6d0bf910090fc7f4b4dad9c64761d136afc8be91252d158ccb95",
@@ -156625,6 +158029,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "592caf4fa7a722cf3907c4c8af0ef4177d86c2d991ca7d50cf2ce849cd062bdd",
@@ -156639,6 +158045,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "d3dfc2d977a61a68f456ecae9da445f9cc36b7d6b90bf66ce6eebb815c90d534",
@@ -156653,6 +158061,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "10e0ef864ac7b14da0a7d912084562ad6c2e741dc4fc0c3410e9e59d5d0b5dac",
@@ -156667,6 +158077,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3ef97ad340a7593d73f62d64adeae5390df0c01c02b2261b17790c58e80badac",
@@ -156681,6 +158093,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "ca660ecdb9413429a5686de8c3d0124ba8a3b0f0dc731d71ccb44c612159993c",
@@ -156695,6 +158109,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "71d3002c5a24f10a35afc43a12bbaefd86ea3839b32e13b0ab21c9fcfa449956",
@@ -156709,6 +158125,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "e4abeafc70cc7cc90fbce025a7731c186e7d78921b77bd061ed5a2668b29d8a5",
@@ -156723,6 +158141,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "abb2a2efd844ba1a74aaeb48a5bfa565e15746809f3a210712097f7fb6b9e5fd",
@@ -156737,6 +158157,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "a143b58631e5981f12d006937a9f3017e4c92af302e86237881d0fd446f082d8",
@@ -156751,6 +158173,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "150c420bd39325c8123c77720114eb9cb7c79193fe7b57d5b7872d20c2832956",
@@ -156765,6 +158189,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3f25d27998bc26ab42d36bc97c055cc7ab3b9b9c6047cb9abd01265f6f68d114",
@@ -156779,6 +158205,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "767dfea2a90e4aca616ed486d64595648c88ae3112e3d7d1213bf3a2e89fa487",
@@ -156793,6 +158221,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "0e13a2220009c7bef26798ddba43a9c7a8d3b3f9a32d6f23fc7d75dfe82805cd",
@@ -156807,6 +158237,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "b087ea5d371eca4f1ed7527f792009aecb6f863a28d2fe8afe99aaf1f8376875",
@@ -156821,6 +158253,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "b6fe590497df2ddb1addc0ebc37886f396edf356b9f26707a84df501a523db85",
@@ -156835,6 +158269,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "1f37af236e69233ba42419a6dd70b5630093af0e255233b4898a720f6e4874b5",
@@ -156849,6 +158285,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "5ed08bd5626e1cf266ea81c58c1e29f240ec7be087ce067b61963e83d1fbd577",
@@ -156863,6 +158301,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "43740130fac7dd8c71040847ab0d9e7ba0ad45dfd63598185993f42af2554036",
@@ -156877,6 +158317,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "0b15f1cdf0c05f0b909d746a3e891fe51b6600f62152e95dcbdce9b6a4de398e",
@@ -156891,6 +158333,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "1d1307c1b7bae37a0bb9d5e2c2a206f5075eca25768a9ed4796c740bc311f41e",
@@ -156905,6 +158349,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "399c90a0d68bb171a4e2a0dc8238dfd6a34d1c941e6f02d6ed412afd2470aa5b",
@@ -156919,6 +158365,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "ef49e89e9013e38c737a91496b28d87fdb0383acefe8e7df3b6394318cf8f380",
@@ -156933,6 +158381,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "756b2dfb6ee72a897d3af93a65dd76194e5c86f9534ce54e90e497d7d52e0c03",
@@ -156947,6 +158397,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "54046755175da1a05ec2f80fd6cc0f445aefaddbdccfb727457405690372a56a",
@@ -156961,6 +158413,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "2657225fa98cd8ab5dde75c5987a9b45a2c5f44e77985fc194e4b29e12eb7c89",
@@ -156975,6 +158429,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "89f8560be4bf76d03f5467e8093c588ae7cf7c89abb34ee6a3e8c34f7e53fe2c",
@@ -156989,6 +158445,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "b997ba570e28f9e71e7b6498c6d274f953f7f9e99d6be4887d7618a58f7f94fc",
@@ -157003,6 +158461,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "bbd8807b39998f1cd92c03b98ed57e07129e1e44ffe975e4f753c7dae406debb",
@@ -157017,6 +158477,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "39ec1eedaa2a7b9315deeaa533304d019c43e19ee0f8f37109f5a279d673db21",
@@ -157031,6 +158493,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "9245609278262389412a429f63c3bef8e5f926ade9d2d9e80fa94dae6ed004f0",
@@ -157045,6 +158509,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "9b491659526c6b2b3590b4a2d2f8054e866147cbb54bdc9179fe8a7c46f358db",
@@ -157059,6 +158525,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "5b43180480f615fd9ccf8747a29d3d93ffab553a494a2022c61392e918df4304",
@@ -157073,6 +158541,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "166d0f75ec2680f73139e4e41b728d8e80413d9c7835fc7eb8699c541a73322b",
@@ -157087,6 +158557,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "5b025fa562a9c70d81c5af6470e2bbef0da782724c2a95d75fb8a43362f04521",
@@ -157101,6 +158573,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "02ff8cf4fcc24370e215e131966785777b1955fd3e44f8d80fbfc8224f96089d",
@@ -157115,6 +158589,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "e6d0d15d727fd8a5a3e8b0e3edd8758b636f79d5176f05fdb4a4d315e3ce3db2",
@@ -157129,6 +158605,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "81bdb894a9b20c23298a7c6a1619abb32afa3297ad3641dfba47e6e3dd99b6ac",
@@ -157143,6 +158621,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "d1e56edd497efc10346c5272dbb4324466d7aee2d21f103eeb407bf3da33d525",
@@ -157157,6 +158637,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "16567c70d3c867d43db0545428019cb522cc7c246a8032d551eb5e22c1e97b76",
@@ -157171,6 +158653,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "fe601f673c39739af140974bc2b7e5fe19800c66e427cf60b37ec328fdfa81b8",
@@ -157185,6 +158669,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "423f83352ec3fc44dc198770f808ee19a5c14cf939b226af155da6c770d5b9af",
@@ -157199,6 +158685,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "498b7ee49ddf684a002d07ae996a0f8e25e7d5342a410bbf4195969743028db6",
@@ -157213,6 +158701,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "d36df5ca12b37480a03935871060be5fa60099036b954d23d2856829b05a4dc9",
@@ -157227,6 +158717,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "2d0e7d8839dd0b08887f97b66d0757a2f90b1025bafd3402b6b8b0815a182814",
@@ -157241,6 +158733,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "ac304335b9a658ad926afa5e87bd98043b9a6725ffa1f70c6b02665c8459eeee",
@@ -157255,6 +158749,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "cd452a5c6f1eb132a717af93b66c1bb0d7dd61b27a9df0eee18efc9628661b2c",
@@ -157269,6 +158765,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "264fade76f8d64263d51dcb8cbd77f6a5aa5ea319080e9e802674278160c445e",
@@ -157283,6 +158781,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "1fac9b19e61a0385a62b4bdea3ccd53de5f45c6d47a3a6bfaaec9bea4054341a",
@@ -157297,6 +158797,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "fe3caa6b0431e1f6cf4bcd5e2d99eb55a0444ac3bd2abec990738fcc55713bd2",
@@ -157311,6 +158813,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "d8a833e16b4b0f1ab80418d3ea31336359278f23ca3d67f7f7c9db415cb531b0",
@@ -157325,6 +158829,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "ee60a4de0ced09f3b0e266279d6a2115f0ed34aa6c8d40425bd82af3ad743520",
@@ -157339,6 +158845,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "aebee6f1e7f5fdd1837a5c33d66ee681fe15ef5ed66361f54f212836fc06739a",
@@ -157353,6 +158861,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "dffeaab407f1b19ba4d4f0ac620b94b7fc74f16d2502ebdb85a341c5478e34a5",
@@ -157367,6 +158877,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "5b8651ba98059e65534f59b4e443109b6eb11abec909bc1ab04bd81456b75a3f",
@@ -157381,6 +158893,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3e5dda09990ce25815ce82655c9fadffd3ca56cde198e9c46db0bbe030b9b5e9",
@@ -157395,6 +158909,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "89020bdff54e4e698c5e26bd82bd9a34d5f63b1776cf1a101b9e1821065e8f64",
@@ -157409,6 +158925,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "490fb08a303c16e4b6961d1953fd66214035fc4a18ad3952731be69f18def06d",
@@ -157423,6 +158941,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "b1f6bbe26d9557944836c4c404254c0740d3b2eb5e672b5c3780e3ed819dd471",
@@ -157436,6 +158956,8 @@
       "parameter": "SERVO_DSHOT_ESC",
       "versions": [
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "8e29079b98e832de3f2d633aafd32784be735e358aa969dd28c410a9b28ec6f0",
@@ -157450,6 +158972,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "8ac40fd7be4f7f77c996c4aae2fd8aa06a8c20321f658eceaff4d4431238e6c7",
@@ -157464,6 +158988,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "676bcc96e98da25dbd6efdc19014889486e3543a7c146c4c306e054c59a5bd8b",
@@ -157477,6 +159003,8 @@
       "parameter": "SERVO_GPIO_MASK",
       "versions": [
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "5ea0a18d34067ce04b7a4a72ff893a97289623fecdd9afb1360715789e9654e2",
@@ -157491,6 +159019,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "61ac4fd8086a7043908e2dbb575ba6b0257016cea5c923516b964140ca027af8",
@@ -157504,6 +159034,8 @@
       "parameter": "SERVO_RC_FS_MSK",
       "versions": [
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "4377fa136e614cf1d4eeb2fac5ce353435c1ee3a47d31d7ee25c54a7d48366a1",
@@ -157518,6 +159050,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "7d955ad31b8c9d095e61a255309649d5bffc01196426fde971f59d15a5426acd",
@@ -157532,6 +159066,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "d191ad0f874aa1f1d247dd9d7f98c99ae9f07f8fea611080508fc0d34fee8bdb",
@@ -157546,6 +159082,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3a706ac9528d4954558c64e0966eb55f1ac93d151050c3576a8cddcdb66c4b77",
@@ -157559,6 +159097,8 @@
       "parameter": "SERVO_VOLZ_RANGE",
       "versions": [
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "189ae9e29cb7a9a3c4073c9a856326d9f9ca6d231de34dc98484e69c7eabba6c",
