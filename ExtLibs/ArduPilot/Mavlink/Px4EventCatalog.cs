@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using MissionPlanner.ArduPilot.Mavlink;
+using MissionPlanner.Utilities;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using SharpCompress.Common;
@@ -17,9 +18,12 @@ namespace MissionPlanner
     // Never interpret a recorded URI as a local path or fetch it during replay.
     internal sealed class Px4EventCatalog
     {
-        internal const string ComponentUri = "mftp://etc/extras/component_general.json.xz";
-        private const string EventsUri = "mftp://etc/extras/all_events.json.xz";
-        private const int MaxArchiveSize = 2 * 1024 * 1024;
+        internal const string GeneralFile = "etc/extras/component_general.json.xz";
+        internal const string EventsFile = "etc/extras/all_events.json.xz";
+        internal const string ComponentUri = "mftp://" + GeneralFile;
+        private const string EventsUri = "mftp://" + EventsFile;
+        internal const int MaxArchiveSize = 2 * 1024 * 1024;
+        private static readonly object CacheLock = new object();
         private const int MaxJsonSize = 4 * 1024 * 1024;
         private static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
         private static readonly Regex Placeholder = new Regex(
@@ -42,10 +46,73 @@ namespace MissionPlanner
             if (logPath == null)
                 return null;
 
+            return Load(() => ReadArchive(logPath + ".px4-component.json.xz"),
+                () => ReadArchive(logPath + ".px4-events.json.xz"));
+        }
+
+        internal static Px4EventCatalog OpenCached(uint crc)
+        {
+            try
+            {
+                lock (CacheLock)
+                    return Open(CachePath(crc), crc);
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                return null;
+            }
+        }
+
+        // The cache is used after the source's recorded metadata response in both modes.
+        internal static Px4EventCatalog Fetch(uint crc, Func<string, byte[]> download, Func<bool> active)
+        {
+            var cached = OpenCached(crc);
+            if (cached != null || !active())
+                return cached;
+
+            byte[] general = null, events = null;
+            var catalog = Load(() => general = download(GeneralFile),
+                () => events = download(EventsFile), crc);
+            if (catalog == null || !active())
+                return null;
+
+            try
+            {
+                lock (CacheLock)
+                {
+                    var path = CachePath(crc);
+                    Directory.CreateDirectory(Path.GetDirectoryName(path));
+                    File.WriteAllBytes(path + ".px4-events.json.xz", events);
+                    File.WriteAllBytes(path + ".px4-component.json.xz", general);
+                }
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                // The verified catalog is still usable on this connection.
+            }
+            return catalog;
+        }
+
+        private static string CachePath(uint crc) => Path.Combine(Settings.GetUserDataDirectory(), "PX4Events",
+            crc.ToString("x8", Invariant));
+
+        private static Px4EventCatalog Open(string path, uint crc) =>
+            Load(() => ReadArchive(path + ".px4-component.json.xz"),
+                () => ReadArchive(path + ".px4-events.json.xz"), crc);
+
+        private static Px4EventCatalog Load(Func<byte[]> readGeneral, Func<byte[]> readEvents,
+            uint? expectedCrc = null)
+        {
             try
             {
                 // PX4 1.17 hashes the unpacked general JSON but the packed type-4 catalog.
-                var general = Unpack(ReadArchive(logPath + ".px4-component.json.xz"));
+                var generalArchive = readGeneral();
+                if (generalArchive == null)
+                    return null;
+                var general = Unpack(generalArchive);
+                var crc = MAVFtp.crc_crc32(0, general);
+                if (expectedCrc.HasValue && crc != expectedCrc.Value)
+                    return null;
                 var manifest = Parse(general);
                 if ((int?)manifest["version"] != 1 || !(manifest["metadataTypes"] is JArray types))
                     return null;
@@ -54,11 +121,11 @@ namespace MissionPlanner
                     !uint.TryParse((string)entry["fileCrc"], NumberStyles.None, Invariant, out var catalogCrc))
                     return null;
 
-                var bytes = ReadArchive(logPath + ".px4-events.json.xz");
-                if (MAVFtp.crc_crc32(0, bytes) != catalogCrc)
+                var bytes = readEvents();
+                if (bytes == null || MAVFtp.crc_crc32(0, bytes) != catalogCrc)
                     return null;
 
-                var catalog = new Px4EventCatalog(MAVFtp.crc_crc32(0, general));
+                var catalog = new Px4EventCatalog(crc);
                 var metadata = Parse(Unpack(bytes));
                 if ((int?)metadata["version"] != 2 || !(metadata["components"] is JObject components))
                     return null;

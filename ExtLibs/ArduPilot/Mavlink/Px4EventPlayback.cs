@@ -17,6 +17,7 @@ namespace MissionPlanner
         private readonly ConditionalWeakTable<string, string> translations = new ConditionalWeakTable<string, string>();
         private bool catalogChecked;
         private Px4EventCatalog catalog;
+        private readonly Dictionary<uint, Px4EventCatalog> cachedCatalogs = new Dictionary<uint, Px4EventCatalog>();
 
         internal Px4EventPlayback(Stream stream)
         {
@@ -83,9 +84,7 @@ namespace MissionPlanner
             switch (id)
             {
                 case MAVLink.MAVLINK_MSG_ID.HEARTBEAT:
-                    var heartbeat = packet.ToStructure<MAVLink.mavlink_heartbeat_t>();
-                    bool px4 = heartbeat.autopilot == (byte)MAVLink.MAV_AUTOPILOT.PX4 &&
-                               heartbeat.type != (byte)MAVLink.MAV_TYPE.GCS;
+                    bool px4 = IsPx4Heartbeat(packet);
                     if (source.HeartbeatSeen && source.IsPx4 != px4)
                         sources[packet.sysid] = source = new Source();
                     source.HeartbeatSeen = true;
@@ -93,10 +92,7 @@ namespace MissionPlanner
                     return default;
 
                 case MAVLink.MAVLINK_MSG_ID.COMPONENT_METADATA:
-                    var metadata = packet.ToStructure<MAVLink.mavlink_component_metadata_t>();
-                    string uri = Encoding.ASCII.GetString(metadata.uri).TrimEnd('\0');
-                    source.CatalogCrc = uri == Px4EventCatalog.ComponentUri && metadata.file_crc != 0
-                        ? (uint?)metadata.file_crc : null;
+                    source.CatalogCrc = ReadCatalogCrc(packet);
                     return default;
 
                 case MAVLink.MAVLINK_MSG_ID.CURRENT_EVENT_SEQUENCE:
@@ -119,33 +115,63 @@ namespace MissionPlanner
             MAVLink.MAVLinkMessage packet, Source source, uint gcsSystem)
         {
             var item = packet.ToStructure<MAVLink.mavlink_event_t>();
-            byte severity = (byte)(item.log_levels & 0x0f);
-            if (!source.ObserveSequence(item.sequence) || severity > (byte)MAVLink.MAV_SEVERITY.DEBUG ||
-                (source.HeartbeatSeen && !source.IsPx4) ||
-                (item.destination_system != 0 && item.destination_system != gcsSystem) ||
-                (item.destination_component != 0 &&
-                 item.destination_component != (byte)MAVLink.MAV_COMPONENT.MAV_COMP_ID_MISSIONPLANNER))
+            if (!source.ObserveSequence(item.sequence) || (source.HeartbeatSeen && !source.IsPx4))
                 return default;
 
-            var from = string.Format(CultureInfo.InvariantCulture, "{0} {1}/{2}",
-                source.IsPx4 ? "PX4" : "MAVLink", packet.sysid, packet.compid);
-            if (source.IsPx4 && source.CatalogCrc.HasValue)
+            Px4EventCatalog match = null;
+            if (source.IsPx4 && source.CatalogCrc.HasValue && IsVisible(item, gcsSystem))
             {
                 if (!catalogChecked)
                 {
                     catalogChecked = true;
                     catalog = Px4EventCatalog.Open(logPath);
                 }
+                uint crc = source.CatalogCrc.Value;
+                if (catalog?.GeneralCrc == crc)
+                    match = catalog;
+                else if (!cachedCatalogs.TryGetValue(crc, out match))
+                    cachedCatalogs[crc] = match = Px4EventCatalog.OpenCached(crc);
+            }
+            return Describe(packet, item, gcsSystem, source.IsPx4, match);
+        }
 
-                if (catalog?.GeneralCrc == source.CatalogCrc)
+        internal static bool IsPx4Heartbeat(MAVLink.MAVLinkMessage packet)
+        {
+            var heartbeat = packet.ToStructure<MAVLink.mavlink_heartbeat_t>();
+            return heartbeat.autopilot == (byte)MAVLink.MAV_AUTOPILOT.PX4 && heartbeat.type != (byte)MAVLink.MAV_TYPE.GCS;
+        }
+
+        internal static uint? ReadCatalogCrc(MAVLink.MAVLinkMessage packet)
+        {
+            var metadata = packet.ToStructure<MAVLink.mavlink_component_metadata_t>();
+            string uri = Encoding.ASCII.GetString(metadata.uri).TrimEnd('\0');
+            return uri == Px4EventCatalog.ComponentUri && metadata.file_crc != 0 ? (uint?)metadata.file_crc : null;
+        }
+
+        private static bool IsVisible(MAVLink.mavlink_event_t item, uint gcsSystem) =>
+            (item.log_levels & 0x0f) <= (byte)MAVLink.MAV_SEVERITY.DEBUG &&
+            (item.destination_system == 0 || item.destination_system == gcsSystem) &&
+            (item.destination_component == 0 ||
+             item.destination_component == (byte)MAVLink.MAV_COMPONENT.MAV_COMP_ID_MISSIONPLANNER);
+
+        internal static (string message, byte severity, string translation) Describe(
+            MAVLink.MAVLinkMessage packet, MAVLink.mavlink_event_t item, uint gcsSystem, bool isPx4,
+            Px4EventCatalog catalog)
+        {
+            if (!IsVisible(item, gcsSystem))
+                return default;
+
+            byte severity = (byte)(item.log_levels & 0x0f);
+            var from = string.Format(CultureInfo.InvariantCulture, "{0} {1}/{2}",
+                isPx4 ? "PX4" : "MAVLink", packet.sysid, packet.compid);
+            if (catalog != null)
+            {
+                var entry = catalog.Format(item.id, item.arguments);
+                if (!string.IsNullOrEmpty(entry.message))
                 {
-                    var entry = catalog.Format(item.id, item.arguments);
-                    if (!string.IsNullOrEmpty(entry.message))
-                    {
-                        string group = entry.group == "arming_check" ? " arming check" :
-                            entry.group == "health" ? " health check" : "";
-                        return ($"[{from}{group}] {entry.message}", severity, TranslationKey(entry.name, entry.message));
-                    }
+                    string group = entry.group == "arming_check" ? " arming check" :
+                        entry.group == "health" ? " health check" : "";
+                    return ($"[{from}{group}] {entry.message}", severity, TranslationKey(entry.name, entry.message));
                 }
             }
             return ($"[{from}] EVENT 0x{item.id:X8}", severity, null);
