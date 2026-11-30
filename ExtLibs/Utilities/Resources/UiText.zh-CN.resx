@@ -1029,6 +1029,10 @@
     <value>全部选项</value>
     <comment>"All Options"</comment>
   </data>
+  <data name="1dd111619921db4d93e28d94a48bc66798153792d3850629844f79c2d7b70e48" xml:space="preserve">
+    <value>所有支持的格式</value>
+    <comment>"All Supported"</comment>
+  </data>
   <data name="0b8e0b20fac9cacd91005232de99196cf2951ae0c6f09b8375f7b9591e06b486" xml:space="preserve">
     <value>所有支持的类型</value>
     <comment>"All Supported Types"</comment>

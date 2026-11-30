@@ -1586,6 +1586,7 @@
   "FENCE": "围栏 (FENCE)",
   "RALLY": "集结点 (RALLY)",
   "All Supported Types": "所有支持的类型",
+  "All Supported": "所有支持的格式",
   "Mission JSON": "任务 JSON",
   "Fence (*.fen)": "围栏文件 (*.fen)",
   "Rally (*.ral)": "集结点文件 (*.ral)",
