@@ -363,8 +363,8 @@ internal static class Program
         const string digest = "143350e5806885fd34cd9c710cfbe6f9b758bee0260c5e081bfef6eab05e91fc";
         var context = Context("Tracker", release, build);
         var snapshot = store.Bundled(context);
-        Check(snapshot != null && snapshot.Partial && snapshot.MatchesReportedBuild && snapshot.Count == 1151,
-            "Tracker exact release has reviewed statistics, device IDs, telemetry, battery, servo output, inertial sensor, estimator input and compass help");
+        Check(snapshot != null && snapshot.Partial && snapshot.MatchesReportedBuild && snapshot.Count == 1184,
+            "Tracker exact release has reviewed statistics, device IDs, telemetry, battery, servo output, inertial sensor, estimator input, compass and GPS help");
         Check(snapshot.SourceSha256 == digest && snapshot.SourceUri == context.SourceUri, "original pinned Tracker source");
         Check(snapshot.Find("STAT_RESET") == null && snapshot.Find("STAT_FLTTIME") == null, "reset and unrelated fields remain outside this slice");
         Check(store.Bundled(Context("Tracker", "4.7.0")) == null, "next Tracker release cannot inherit this subset");
@@ -651,7 +651,7 @@ internal static class Program
             ["Plane-4.7.1"] = 793,
             ["Sub-4.7.1"] = 743,
             ["Rover-4.6.3"] = 1491,
-            ["Tracker-4.7.1"] = 1151,
+            ["Tracker-4.7.1"] = 1184,
             ["Copter-4.7.2"] = 1263,
             ["Plane-4.7.2"] = 1255,
             ["Copter-4.7.3"] = 2125,
@@ -663,8 +663,8 @@ internal static class Program
             ["Plane-4.4.4"] = 862,
             ["Plane-4.3.8"] = 804,
             ["Plane-4.1.7"] = 674,
-            ["Rover-4.7.2"] = 1462,
-            ["Rover-4.7.3"] = 2475,
+            ["Rover-4.7.2"] = 1495,
+            ["Rover-4.7.3"] = 2506,
             ["Rover-4.5.7"] = 1411,
             ["Rover-4.4.0"] = 784,
             ["Rover-4.2.3"] = 642,
@@ -673,8 +673,8 @@ internal static class Program
             ["Sub-4.7.3"] = 2002,
             ["Sub-4.1.2"] = 361,
             ["Sub-4.0.3"] = 270,
-            ["Tracker-4.7.2"] = 1183,
-            ["Tracker-4.7.3"] = 1396,
+            ["Tracker-4.7.2"] = 1216,
+            ["Tracker-4.7.3"] = 1427,
             ["Tracker-4.6.3"] = 475,
             ["Tracker-4.5.7"] = 400
         };
@@ -845,6 +845,25 @@ internal static class Program
                 "changed-external-choice") == null && compassPending, "changed compass choices keep English");
             Check(metadata.Find("COMPASS_ORIENT") == null && metadata.Find("COMPASS_LEARN") == null &&
                 metadata.Find("COMPASS_DISBLMSK") == null, "unresolved compass definitions retain their original descriptions");
+        }
+        foreach (var scope in new[] { Context("Rover", "4.7.2", "fb773567"), Context("Tracker", "4.7.1", "dbe79216") })
+        {
+            var metadata = bundled.Bundled(scope);
+            var receiver = metadata.Find("GPS1_TYPE");
+            var typeHelp = catalog.Present(metadata, receiver.Name, true);
+            Check(typeHelp.SearchText.Contains("第 1 个 GPS 接收机的类型") && receiver.Values.Count == 24 &&
+                typeHelp.Options == catalog.Present(metadata, receiver.Name, false).Options,
+                "GPS receiver type keeps the official choices and order");
+            var rate = catalog.Present(metadata, "GPS1_RATE_MS", true);
+            Check(rate.Units == "ms" && rate.Options == "50 200\n100: 10Hz\n125: 8Hz\n200: 5Hz" &&
+                rate.SearchText.Contains("位置更新间隔"), "GPS rate preserves milliseconds and official choices");
+            var offset = catalog.Present(metadata, "GPS1_POS_X", true);
+            Check(offset.Units == "m" && offset.Options == "-5 5" && offset.SearchText.Contains("向前为正"),
+                "GPS X offset preserves the body axis, unit and original range");
+            Check(catalog.Chinese(scope, receiver.Name, "Description", null, receiver.English, out bool receiverPending,
+                "changed-gps-choice") == null && receiverPending, "changed receiver records retain English");
+            Check(metadata.Find("GPS_TYPE") == null && metadata.Find("GPS2_POS_X") == null &&
+                metadata.Find("GPS_NAVFILTER") == null, "legacy or unresolved GPS metadata retain their English path");
         }
         var osdTemperatureBatteryScopes = new HashSet<string>
         {

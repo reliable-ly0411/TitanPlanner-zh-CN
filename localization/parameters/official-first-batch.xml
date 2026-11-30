@@ -58950,6 +58950,286 @@
             <field name="Increment">0.01</field>
           </param>
         </parameters>
+        <parameters name="GPS1_">
+          <param humanName="Detected CAN Node ID for GPS" name="GPS1_CAN_NODEID" documentation="GPS Node id for GPS.  Detected node unless CAN_OVRIDE is set" user="Advanced">
+            <field name="ReadOnly">True</field>
+          </param>
+          <param humanName="DroneCAN GPS NODE ID" name="GPS1_CAN_OVRIDE" documentation="GPS Node id for GPS. If 0 the gps will be automatically selected on a first-come-first-GPS basis." user="Advanced">
+</param>
+          <param humanName="GPS physical COM port" name="GPS1_COM_PORT" documentation="The physical COM port on the connected device, currently only applies to SBF and GSOF GPS" user="Advanced">
+            <field name="Range">0 10</field>
+            <field name="Increment">1</field>
+            <values>
+              <value code="0">COM1(RS232) on GSOF</value>
+              <value code="1">COM2(TTL) on GSOF</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="GPS delay in milliseconds" name="GPS1_DELAY_MS" documentation="Controls the amount of GPS  measurement delay that the autopilot compensates for. Set to zero to use the default delay for the detected GPS type." user="Advanced">
+            <field name="Units">ms</field>
+            <field name="UnitText">milliseconds</field>
+            <field name="Range">0 250</field>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="GNSS system configuration" name="GPS1_GNSS_MODE" documentation="Bitmask for what GNSS system to use (all unchecked or zero to leave GPS as configured)" user="Advanced">
+            <bitmask>
+              <bit code="0">GPS</bit>
+              <bit code="1">SBAS</bit>
+              <bit code="2">Galileo</bit>
+              <bit code="3">Beidou</bit>
+              <bit code="4">IMES</bit>
+              <bit code="5">QZSS</bit>
+              <bit code="6">GLONASS</bit>
+              <bit code="7">NAVIC</bit>
+            </bitmask>
+            <field name="Bitmask">0:GPS,1:SBAS,2:Galileo,3:Beidou,4:IMES,5:QZSS,6:GLONASS,7:NAVIC</field>
+          </param>
+          <param humanName="Antenna X position offset" name="GPS1_POS_X" documentation="X position of the first GPS antenna in body frame. Positive X is forward of the origin. Use antenna phase centroid location if provided by the manufacturer." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Antenna Y position offset" name="GPS1_POS_Y" documentation="Y position of the first GPS antenna in body frame. Positive Y is to the right of the origin. Use antenna phase centroid location if provided by the manufacturer." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Antenna Z position offset" name="GPS1_POS_Z" documentation="Z position of the first GPS antenna in body frame. Positive Z is down from the origin. Use antenna phase centroid location if provided by the manufacturer." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="GPS update rate in milliseconds" name="GPS1_RATE_MS" documentation="Controls how often the GPS should provide a position update. Lowering below 5Hz(default) is not allowed. Raising the rate above 5Hz usually provides little benefit and for some GPS (eg Ublox M9N) can severely impact performance." user="Advanced">
+            <field name="Units">ms</field>
+            <field name="UnitText">milliseconds</field>
+            <values>
+              <value code="100">10Hz</value>
+              <value code="125">8Hz</value>
+              <value code="200">5Hz</value>
+            </values>
+            <field name="Range">50 200</field>
+          </param>
+          <param humanName="GPS type" name="GPS1_TYPE" documentation="GPS type" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">AUTO</value>
+              <value code="2">uBlox</value>
+              <value code="5">NMEA</value>
+              <value code="6">SiRF</value>
+              <value code="7">HIL</value>
+              <value code="8">SwiftNav</value>
+              <value code="9">DroneCAN</value>
+              <value code="10">Septentrio(SBF)</value>
+              <value code="11">Trimble(GSOF)</value>
+              <value code="13">ERB</value>
+              <value code="14">MAVLink</value>
+              <value code="15">NOVA</value>
+              <value code="16">HemisphereNMEA</value>
+              <value code="17">uBlox-MovingBaseline-Base</value>
+              <value code="18">uBlox-MovingBaseline-Rover</value>
+              <value code="19">MSP</value>
+              <value code="20">AllyStar</value>
+              <value code="21">ExternalAHRS</value>
+              <value code="22">DroneCAN-MovingBaseline-Base</value>
+              <value code="23">DroneCAN-MovingBaseline-Rover</value>
+              <value code="24">UnicoreNMEA</value>
+              <value code="25">UnicoreMovingBaselineNMEA</value>
+              <value code="26">Septentrio-DualAntenna(SBF)</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+        </parameters>
+        <parameters name="GPS1_MB_">
+          <param humanName="Base antenna X position offset" name="GPS1_MB_OFS_X" documentation="X position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive X is forward of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_X." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Base antenna Y position offset" name="GPS1_MB_OFS_Y" documentation="Y position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Y is to the right of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Y." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Base antenna Z position offset" name="GPS1_MB_OFS_Z" documentation="Z position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Z is down from the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Z." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Moving base type" name="GPS1_MB_TYPE" documentation="Controls the type of moving base used if using moving base.This is renamed in 4.6 and later to GPSx_MB_TYPE." user="Advanced">
+            <values>
+              <value code="0">Relative to alternate GPS instance</value>
+              <value code="1">RelativeToCustomBase</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+        </parameters>
+        <parameters name="GPS2_">
+          <param humanName="Detected CAN Node ID for GPS" name="GPS2_CAN_NODEID" documentation="GPS Node id for GPS.  Detected node unless CAN_OVRIDE is set" user="Advanced">
+            <field name="ReadOnly">True</field>
+          </param>
+          <param humanName="DroneCAN GPS NODE ID" name="GPS2_CAN_OVRIDE" documentation="GPS Node id for GPS. If 0 the gps will be automatically selected on a first-come-first-GPS basis." user="Advanced">
+</param>
+          <param humanName="GPS physical COM port" name="GPS2_COM_PORT" documentation="The physical COM port on the connected device, currently only applies to SBF and GSOF GPS" user="Advanced">
+            <field name="Range">0 10</field>
+            <field name="Increment">1</field>
+            <values>
+              <value code="0">COM1(RS232) on GSOF</value>
+              <value code="1">COM2(TTL) on GSOF</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="GPS delay in milliseconds" name="GPS2_DELAY_MS" documentation="Controls the amount of GPS  measurement delay that the autopilot compensates for. Set to zero to use the default delay for the detected GPS type." user="Advanced">
+            <field name="Units">ms</field>
+            <field name="UnitText">milliseconds</field>
+            <field name="Range">0 250</field>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="GNSS system configuration" name="GPS2_GNSS_MODE" documentation="Bitmask for what GNSS system to use (all unchecked or zero to leave GPS as configured)" user="Advanced">
+            <bitmask>
+              <bit code="0">GPS</bit>
+              <bit code="1">SBAS</bit>
+              <bit code="2">Galileo</bit>
+              <bit code="3">Beidou</bit>
+              <bit code="4">IMES</bit>
+              <bit code="5">QZSS</bit>
+              <bit code="6">GLONASS</bit>
+              <bit code="7">NAVIC</bit>
+            </bitmask>
+            <field name="Bitmask">0:GPS,1:SBAS,2:Galileo,3:Beidou,4:IMES,5:QZSS,6:GLONASS,7:NAVIC</field>
+          </param>
+          <param humanName="GPS update rate in milliseconds" name="GPS2_RATE_MS" documentation="Controls how often the GPS should provide a position update. Lowering below 5Hz(default) is not allowed. Raising the rate above 5Hz usually provides little benefit and for some GPS (eg Ublox M9N) can severely impact performance." user="Advanced">
+            <field name="Units">ms</field>
+            <field name="UnitText">milliseconds</field>
+            <values>
+              <value code="100">10Hz</value>
+              <value code="125">8Hz</value>
+              <value code="200">5Hz</value>
+            </values>
+            <field name="Range">50 200</field>
+          </param>
+          <param humanName="GPS type" name="GPS2_TYPE" documentation="GPS type" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">AUTO</value>
+              <value code="2">uBlox</value>
+              <value code="5">NMEA</value>
+              <value code="6">SiRF</value>
+              <value code="7">HIL</value>
+              <value code="8">SwiftNav</value>
+              <value code="9">DroneCAN</value>
+              <value code="10">Septentrio(SBF)</value>
+              <value code="11">Trimble(GSOF)</value>
+              <value code="13">ERB</value>
+              <value code="14">MAVLink</value>
+              <value code="15">NOVA</value>
+              <value code="16">HemisphereNMEA</value>
+              <value code="17">uBlox-MovingBaseline-Base</value>
+              <value code="18">uBlox-MovingBaseline-Rover</value>
+              <value code="19">MSP</value>
+              <value code="20">AllyStar</value>
+              <value code="21">ExternalAHRS</value>
+              <value code="22">DroneCAN-MovingBaseline-Base</value>
+              <value code="23">DroneCAN-MovingBaseline-Rover</value>
+              <value code="24">UnicoreNMEA</value>
+              <value code="25">UnicoreMovingBaselineNMEA</value>
+              <value code="26">Septentrio-DualAntenna(SBF)</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+        </parameters>
+        <parameters name="GPS2_MB_">
+          <param humanName="Base antenna X position offset" name="GPS2_MB_OFS_X" documentation="X position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive X is forward of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_X." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Base antenna Y position offset" name="GPS2_MB_OFS_Y" documentation="Y position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Y is to the right of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Y." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Base antenna Z position offset" name="GPS2_MB_OFS_Z" documentation="Z position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Z is down from the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Z." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Moving base type" name="GPS2_MB_TYPE" documentation="Controls the type of moving base used if using moving base.This is renamed in 4.6 and later to GPSx_MB_TYPE." user="Advanced">
+            <values>
+              <value code="0">Relative to alternate GPS instance</value>
+              <value code="1">RelativeToCustomBase</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+        </parameters>
+        <parameters name="GPS">
+          <param humanName="Automatic Switchover Setting" name="GPS_AUTO_SWITCH" documentation="Automatic switchover to GPS reporting best lock, 1:UseBest selects the GPS with highest status, if both are equal the GPS with highest satellite count is used 4:Use primary if 3D fix or better, will revert to 'UseBest' behaviour if 3D fix is lost on primary" user="Advanced">
+            <values>
+              <value code="0">Use primary</value>
+              <value code="1">UseBest</value>
+              <value code="2">Blend</value>
+              <value code="4">Use primary if 3D fix or better</value>
+            </values>
+          </param>
+          <param humanName="Multi GPS Blending Mask" name="GPS_BLEND_MASK" documentation="Determines which of the accuracy measures Horizontal position, Vertical Position and Speed are used to calculate the weighting on each GPS receiver when soft switching has been selected by setting GPS_AUTO_SWITCH to 2(Blend)" user="Advanced">
+            <bitmask>
+              <bit code="0">Horiz Pos</bit>
+              <bit code="1">Vert Pos</bit>
+              <bit code="2">Speed</bit>
+            </bitmask>
+            <field name="Bitmask">0:Horiz Pos,1:Vert Pos,2:Speed</field>
+          </param>
+          <param humanName="Destination for GPS_INJECT_DATA MAVLink packets" name="GPS_INJECT_TO" documentation="The GGS can send raw serial packets to inject data to multiple GPSes." user="Advanced">
+            <values>
+              <value code="0">send to first GPS</value>
+              <value code="1">send to 2nd GPS</value>
+              <value code="127">send to all</value>
+            </values>
+          </param>
+          <param humanName="Minimum elevation" name="GPS_MIN_ELEV" documentation="This sets the minimum elevation of satellites above the horizon for them to be used for navigation. Setting this to -100 leaves the minimum elevation set to the GPS modules default." user="Advanced">
+            <field name="Range">-100 90</field>
+            <field name="Units">deg</field>
+            <field name="UnitText">degrees</field>
+          </param>
+          <param humanName="Primary GPS" name="GPS_PRIMARY" documentation="This GPS will be used when GPS_AUTO_SWITCH is 0 and used preferentially with GPS_AUTO_SWITCH = 4." user="Advanced">
+            <field name="Increment">1</field>
+            <values>
+              <value code="0">FirstGPS</value>
+              <value code="1">SecondGPS</value>
+            </values>
+          </param>
+          <param humanName="Raw data logging" name="GPS_RAW_DATA" documentation="Handles logging raw data; on uBlox chips that support raw data this will log RXM messages into logger; on Septentrio this will log on the equipment's SD card and when set to 2, the autopilot will try to stop logging after disarming and restart after arming" user="Advanced">
+            <values>
+              <value code="0">Ignore</value>
+              <value code="1">Always log</value>
+              <value code="2">Stop logging when disarmed (SBF only)</value>
+              <value code="5">Only log every five samples (uBlox only)</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Save GPS configuration" name="GPS_SAVE_CFG" documentation="Determines whether the configuration for this GPS should be written to non-volatile memory on the GPS. Currently working for UBlox 6 series and above." user="Advanced">
+            <values>
+              <value code="0">Do not save config</value>
+              <value code="1">Save config</value>
+              <value code="2">Save only when needed</value>
+            </values>
+          </param>
+          <param humanName="SBAS Mode" name="GPS_SBAS_MODE" documentation="This sets the SBAS (satellite based augmentation system) mode if available on this GPS. If set to 2 then the SBAS mode is not changed in the GPS. Otherwise the GPS will be reconfigured to enable/disable SBAS. Disabling SBAS may be worthwhile in some parts of the world where an SBAS signal is available but the baseline is too long to be useful." user="Advanced">
+            <values>
+              <value code="0">Disabled</value>
+              <value code="1">Enabled</value>
+              <value code="2">NoChange</value>
+            </values>
+          </param>
+        </parameters>
       </libraries>
     </paramfile>
   </release>
@@ -139472,10 +139752,166 @@
           <param humanName="Detected CAN Node ID for GPS" name="GPS1_CAN_NODEID" documentation="GPS Node id for GPS.  Detected node unless CAN_OVRIDE is set" user="Advanced">
             <field name="ReadOnly">True</field>
           </param>
+          <param humanName="DroneCAN GPS NODE ID" name="GPS1_CAN_OVRIDE" documentation="GPS Node id for GPS. If 0 the gps will be automatically selected on a first-come-first-GPS basis." user="Advanced">
+</param>
+          <param humanName="GPS physical COM port" name="GPS1_COM_PORT" documentation="The physical COM port on the connected device, currently only applies to SBF and GSOF GPS" user="Advanced">
+            <field name="Range">0 10</field>
+            <field name="Increment">1</field>
+            <values>
+              <value code="0">COM1(RS232) on GSOF</value>
+              <value code="1">COM2(TTL) on GSOF</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="GPS delay in milliseconds" name="GPS1_DELAY_MS" documentation="Controls the amount of GPS  measurement delay that the autopilot compensates for. Set to zero to use the default delay for the detected GPS type." user="Advanced">
+            <field name="Units">ms</field>
+            <field name="UnitText">milliseconds</field>
+            <field name="Range">0 250</field>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="GNSS system configuration" name="GPS1_GNSS_MODE" documentation="Bitmask for what GNSS system to use (all unchecked or zero to leave GPS as configured)" user="Advanced">
+            <bitmask>
+              <bit code="0">GPS</bit>
+              <bit code="1">SBAS</bit>
+              <bit code="2">Galileo</bit>
+              <bit code="3">Beidou</bit>
+              <bit code="4">IMES</bit>
+              <bit code="5">QZSS</bit>
+              <bit code="6">GLONASS</bit>
+              <bit code="7">NAVIC</bit>
+            </bitmask>
+            <field name="Bitmask">0:GPS,1:SBAS,2:Galileo,3:Beidou,4:IMES,5:QZSS,6:GLONASS,7:NAVIC</field>
+          </param>
+          <param humanName="Antenna X position offset" name="GPS1_POS_X" documentation="X position of the first GPS antenna in body frame. Positive X is forward of the origin. Use antenna phase centroid location if provided by the manufacturer." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Antenna Y position offset" name="GPS1_POS_Y" documentation="Y position of the first GPS antenna in body frame. Positive Y is to the right of the origin. Use antenna phase centroid location if provided by the manufacturer." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Antenna Z position offset" name="GPS1_POS_Z" documentation="Z position of the first GPS antenna in body frame. Positive Z is down from the origin. Use antenna phase centroid location if provided by the manufacturer." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="GPS update rate in milliseconds" name="GPS1_RATE_MS" documentation="Controls how often the GPS should provide a position update. Lowering below 5Hz(default) is not allowed. Raising the rate above 5Hz usually provides little benefit and for some GPS (eg Ublox M9N) can severely impact performance." user="Advanced">
+            <field name="Units">ms</field>
+            <field name="UnitText">milliseconds</field>
+            <values>
+              <value code="100">10Hz</value>
+              <value code="125">8Hz</value>
+              <value code="200">5Hz</value>
+            </values>
+            <field name="Range">50 200</field>
+          </param>
+          <param humanName="GPS type" name="GPS1_TYPE" documentation="GPS type" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">AUTO</value>
+              <value code="2">uBlox</value>
+              <value code="5">NMEA</value>
+              <value code="6">SiRF</value>
+              <value code="7">HIL</value>
+              <value code="8">SwiftNav</value>
+              <value code="9">DroneCAN</value>
+              <value code="10">Septentrio(SBF)</value>
+              <value code="11">Trimble(GSOF)</value>
+              <value code="13">ERB</value>
+              <value code="14">MAVLink</value>
+              <value code="15">NOVA</value>
+              <value code="16">HemisphereNMEA</value>
+              <value code="17">uBlox-MovingBaseline-Base</value>
+              <value code="18">uBlox-MovingBaseline-Rover</value>
+              <value code="19">MSP</value>
+              <value code="20">AllyStar</value>
+              <value code="21">ExternalAHRS</value>
+              <value code="22">DroneCAN-MovingBaseline-Base</value>
+              <value code="23">DroneCAN-MovingBaseline-Rover</value>
+              <value code="24">UnicoreNMEA</value>
+              <value code="25">UnicoreMovingBaselineNMEA</value>
+              <value code="26">Septentrio-DualAntenna(SBF)</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
         </parameters>
         <parameters name="GPS2_">
           <param humanName="Detected CAN Node ID for GPS" name="GPS2_CAN_NODEID" documentation="GPS Node id for GPS.  Detected node unless CAN_OVRIDE is set" user="Advanced">
             <field name="ReadOnly">True</field>
+          </param>
+          <param humanName="DroneCAN GPS NODE ID" name="GPS2_CAN_OVRIDE" documentation="GPS Node id for GPS. If 0 the gps will be automatically selected on a first-come-first-GPS basis." user="Advanced">
+</param>
+          <param humanName="GPS physical COM port" name="GPS2_COM_PORT" documentation="The physical COM port on the connected device, currently only applies to SBF and GSOF GPS" user="Advanced">
+            <field name="Range">0 10</field>
+            <field name="Increment">1</field>
+            <values>
+              <value code="0">COM1(RS232) on GSOF</value>
+              <value code="1">COM2(TTL) on GSOF</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="GPS delay in milliseconds" name="GPS2_DELAY_MS" documentation="Controls the amount of GPS  measurement delay that the autopilot compensates for. Set to zero to use the default delay for the detected GPS type." user="Advanced">
+            <field name="Units">ms</field>
+            <field name="UnitText">milliseconds</field>
+            <field name="Range">0 250</field>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="GNSS system configuration" name="GPS2_GNSS_MODE" documentation="Bitmask for what GNSS system to use (all unchecked or zero to leave GPS as configured)" user="Advanced">
+            <bitmask>
+              <bit code="0">GPS</bit>
+              <bit code="1">SBAS</bit>
+              <bit code="2">Galileo</bit>
+              <bit code="3">Beidou</bit>
+              <bit code="4">IMES</bit>
+              <bit code="5">QZSS</bit>
+              <bit code="6">GLONASS</bit>
+              <bit code="7">NAVIC</bit>
+            </bitmask>
+            <field name="Bitmask">0:GPS,1:SBAS,2:Galileo,3:Beidou,4:IMES,5:QZSS,6:GLONASS,7:NAVIC</field>
+          </param>
+          <param humanName="GPS update rate in milliseconds" name="GPS2_RATE_MS" documentation="Controls how often the GPS should provide a position update. Lowering below 5Hz(default) is not allowed. Raising the rate above 5Hz usually provides little benefit and for some GPS (eg Ublox M9N) can severely impact performance." user="Advanced">
+            <field name="Units">ms</field>
+            <field name="UnitText">milliseconds</field>
+            <values>
+              <value code="100">10Hz</value>
+              <value code="125">8Hz</value>
+              <value code="200">5Hz</value>
+            </values>
+            <field name="Range">50 200</field>
+          </param>
+          <param humanName="GPS type" name="GPS2_TYPE" documentation="GPS type" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">AUTO</value>
+              <value code="2">uBlox</value>
+              <value code="5">NMEA</value>
+              <value code="6">SiRF</value>
+              <value code="7">HIL</value>
+              <value code="8">SwiftNav</value>
+              <value code="9">DroneCAN</value>
+              <value code="10">Septentrio(SBF)</value>
+              <value code="11">Trimble(GSOF)</value>
+              <value code="13">ERB</value>
+              <value code="14">MAVLink</value>
+              <value code="15">NOVA</value>
+              <value code="16">HemisphereNMEA</value>
+              <value code="17">uBlox-MovingBaseline-Base</value>
+              <value code="18">uBlox-MovingBaseline-Rover</value>
+              <value code="19">MSP</value>
+              <value code="20">AllyStar</value>
+              <value code="21">ExternalAHRS</value>
+              <value code="22">DroneCAN-MovingBaseline-Base</value>
+              <value code="23">DroneCAN-MovingBaseline-Rover</value>
+              <value code="24">UnicoreNMEA</value>
+              <value code="25">UnicoreMovingBaselineNMEA</value>
+              <value code="26">Septentrio-DualAntenna(SBF)</value>
+            </values>
+            <field name="RebootRequired">True</field>
           </param>
         </parameters>
         <parameters name="INS">
@@ -147092,6 +147528,120 @@
           <param humanName="per-motor exponential correction" name="COMPASS_PMOT_EXP" documentation="This is the exponential correction for the power output of the motor for per-motor compass correction" user="Advanced">
             <field name="Range">0 2</field>
             <field name="Increment">0.01</field>
+          </param>
+        </parameters>
+        <parameters name="GPS1_MB_">
+          <param humanName="Base antenna X position offset" name="GPS1_MB_OFS_X" documentation="X position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive X is forward of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_X." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Base antenna Y position offset" name="GPS1_MB_OFS_Y" documentation="Y position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Y is to the right of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Y." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Base antenna Z position offset" name="GPS1_MB_OFS_Z" documentation="Z position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Z is down from the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Z." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Moving base type" name="GPS1_MB_TYPE" documentation="Controls the type of moving base used if using moving base.This is renamed in 4.6 and later to GPSx_MB_TYPE." user="Advanced">
+            <values>
+              <value code="0">Relative to alternate GPS instance</value>
+              <value code="1">RelativeToCustomBase</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+        </parameters>
+        <parameters name="GPS2_MB_">
+          <param humanName="Base antenna X position offset" name="GPS2_MB_OFS_X" documentation="X position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive X is forward of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_X." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Base antenna Y position offset" name="GPS2_MB_OFS_Y" documentation="Y position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Y is to the right of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Y." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Base antenna Z position offset" name="GPS2_MB_OFS_Z" documentation="Z position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Z is down from the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Z." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Moving base type" name="GPS2_MB_TYPE" documentation="Controls the type of moving base used if using moving base.This is renamed in 4.6 and later to GPSx_MB_TYPE." user="Advanced">
+            <values>
+              <value code="0">Relative to alternate GPS instance</value>
+              <value code="1">RelativeToCustomBase</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+        </parameters>
+        <parameters name="GPS">
+          <param humanName="Automatic Switchover Setting" name="GPS_AUTO_SWITCH" documentation="Automatic switchover to GPS reporting best lock, 1:UseBest selects the GPS with highest status, if both are equal the GPS with highest satellite count is used 4:Use primary if 3D fix or better, will revert to 'UseBest' behaviour if 3D fix is lost on primary" user="Advanced">
+            <values>
+              <value code="0">Use primary</value>
+              <value code="1">UseBest</value>
+              <value code="2">Blend</value>
+              <value code="4">Use primary if 3D fix or better</value>
+            </values>
+          </param>
+          <param humanName="Multi GPS Blending Mask" name="GPS_BLEND_MASK" documentation="Determines which of the accuracy measures Horizontal position, Vertical Position and Speed are used to calculate the weighting on each GPS receiver when soft switching has been selected by setting GPS_AUTO_SWITCH to 2(Blend)" user="Advanced">
+            <bitmask>
+              <bit code="0">Horiz Pos</bit>
+              <bit code="1">Vert Pos</bit>
+              <bit code="2">Speed</bit>
+            </bitmask>
+            <field name="Bitmask">0:Horiz Pos,1:Vert Pos,2:Speed</field>
+          </param>
+          <param humanName="Destination for GPS_INJECT_DATA MAVLink packets" name="GPS_INJECT_TO" documentation="The GGS can send raw serial packets to inject data to multiple GPSes." user="Advanced">
+            <values>
+              <value code="0">send to first GPS</value>
+              <value code="1">send to 2nd GPS</value>
+              <value code="127">send to all</value>
+            </values>
+          </param>
+          <param humanName="Minimum elevation" name="GPS_MIN_ELEV" documentation="This sets the minimum elevation of satellites above the horizon for them to be used for navigation. Setting this to -100 leaves the minimum elevation set to the GPS modules default." user="Advanced">
+            <field name="Range">-100 90</field>
+            <field name="Units">deg</field>
+            <field name="UnitText">degrees</field>
+          </param>
+          <param humanName="Primary GPS" name="GPS_PRIMARY" documentation="This GPS will be used when GPS_AUTO_SWITCH is 0 and used preferentially with GPS_AUTO_SWITCH = 4." user="Advanced">
+            <field name="Increment">1</field>
+            <values>
+              <value code="0">FirstGPS</value>
+              <value code="1">SecondGPS</value>
+            </values>
+          </param>
+          <param humanName="Raw data logging" name="GPS_RAW_DATA" documentation="Handles logging raw data; on uBlox chips that support raw data this will log RXM messages into logger; on Septentrio this will log on the equipment's SD card and when set to 2, the autopilot will try to stop logging after disarming and restart after arming" user="Advanced">
+            <values>
+              <value code="0">Ignore</value>
+              <value code="1">Always log</value>
+              <value code="2">Stop logging when disarmed (SBF only)</value>
+              <value code="5">Only log every five samples (uBlox only)</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Save GPS configuration" name="GPS_SAVE_CFG" documentation="Determines whether the configuration for this GPS should be written to non-volatile memory on the GPS. Currently working for UBlox 6 series and above." user="Advanced">
+            <values>
+              <value code="0">Do not save config</value>
+              <value code="1">Save config</value>
+              <value code="2">Save only when needed</value>
+            </values>
+          </param>
+          <param humanName="SBAS Mode" name="GPS_SBAS_MODE" documentation="This sets the SBAS (satellite based augmentation system) mode if available on this GPS. If set to 2 then the SBAS mode is not changed in the GPS. Otherwise the GPS will be reconfigured to enable/disable SBAS. Disabling SBAS may be worthwhile in some parts of the world where an SBAS signal is available but the baseline is too long to be useful." user="Advanced">
+            <values>
+              <value code="0">Disabled</value>
+              <value code="1">Enabled</value>
+              <value code="2">NoChange</value>
+            </values>
           </param>
         </parameters>
       </libraries>
@@ -186154,10 +186704,166 @@
           <param humanName="Detected CAN Node ID for GPS" name="GPS1_CAN_NODEID" documentation="GPS Node id for GPS.  Detected node unless CAN_OVRIDE is set" user="Advanced">
             <field name="ReadOnly">True</field>
           </param>
+          <param humanName="DroneCAN GPS NODE ID" name="GPS1_CAN_OVRIDE" documentation="GPS Node id for GPS. If 0 the gps will be automatically selected on a first-come-first-GPS basis." user="Advanced">
+</param>
+          <param humanName="GPS physical COM port" name="GPS1_COM_PORT" documentation="The physical COM port on the connected device, currently only applies to SBF and GSOF GPS" user="Advanced">
+            <field name="Range">0 10</field>
+            <field name="Increment">1</field>
+            <values>
+              <value code="0">COM1(RS232) on GSOF</value>
+              <value code="1">COM2(TTL) on GSOF</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="GPS delay in milliseconds" name="GPS1_DELAY_MS" documentation="Controls the amount of GPS  measurement delay that the autopilot compensates for. Set to zero to use the default delay for the detected GPS type." user="Advanced">
+            <field name="Units">ms</field>
+            <field name="UnitText">milliseconds</field>
+            <field name="Range">0 250</field>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="GNSS system configuration" name="GPS1_GNSS_MODE" documentation="Bitmask for what GNSS system to use (all unchecked or zero to leave GPS as configured)" user="Advanced">
+            <bitmask>
+              <bit code="0">GPS</bit>
+              <bit code="1">SBAS</bit>
+              <bit code="2">Galileo</bit>
+              <bit code="3">Beidou</bit>
+              <bit code="4">IMES</bit>
+              <bit code="5">QZSS</bit>
+              <bit code="6">GLONASS</bit>
+              <bit code="7">NAVIC</bit>
+            </bitmask>
+            <field name="Bitmask">0:GPS,1:SBAS,2:Galileo,3:Beidou,4:IMES,5:QZSS,6:GLONASS,7:NAVIC</field>
+          </param>
+          <param humanName="Antenna X position offset" name="GPS1_POS_X" documentation="X position of the first GPS antenna in body frame. Positive X is forward of the origin. Use antenna phase centroid location if provided by the manufacturer." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Antenna Y position offset" name="GPS1_POS_Y" documentation="Y position of the first GPS antenna in body frame. Positive Y is to the right of the origin. Use antenna phase centroid location if provided by the manufacturer." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Antenna Z position offset" name="GPS1_POS_Z" documentation="Z position of the first GPS antenna in body frame. Positive Z is down from the origin. Use antenna phase centroid location if provided by the manufacturer." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="GPS update rate in milliseconds" name="GPS1_RATE_MS" documentation="Controls how often the GPS should provide a position update. Lowering below 5Hz(default) is not allowed. Raising the rate above 5Hz usually provides little benefit and for some GPS (eg Ublox M9N) can severely impact performance." user="Advanced">
+            <field name="Units">ms</field>
+            <field name="UnitText">milliseconds</field>
+            <values>
+              <value code="100">10Hz</value>
+              <value code="125">8Hz</value>
+              <value code="200">5Hz</value>
+            </values>
+            <field name="Range">50 200</field>
+          </param>
+          <param humanName="GPS type" name="GPS1_TYPE" documentation="GPS type" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">AUTO</value>
+              <value code="2">uBlox</value>
+              <value code="5">NMEA</value>
+              <value code="6">SiRF</value>
+              <value code="7">HIL</value>
+              <value code="8">SwiftNav</value>
+              <value code="9">DroneCAN</value>
+              <value code="10">Septentrio(SBF)</value>
+              <value code="11">Trimble(GSOF)</value>
+              <value code="13">ERB</value>
+              <value code="14">MAVLink</value>
+              <value code="15">NOVA</value>
+              <value code="16">HemisphereNMEA</value>
+              <value code="17">uBlox-MovingBaseline-Base</value>
+              <value code="18">uBlox-MovingBaseline-Rover</value>
+              <value code="19">MSP</value>
+              <value code="20">AllyStar</value>
+              <value code="21">ExternalAHRS</value>
+              <value code="22">DroneCAN-MovingBaseline-Base</value>
+              <value code="23">DroneCAN-MovingBaseline-Rover</value>
+              <value code="24">UnicoreNMEA</value>
+              <value code="25">UnicoreMovingBaselineNMEA</value>
+              <value code="26">Septentrio-DualAntenna(SBF)</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
         </parameters>
         <parameters name="GPS2_">
           <param humanName="Detected CAN Node ID for GPS" name="GPS2_CAN_NODEID" documentation="GPS Node id for GPS.  Detected node unless CAN_OVRIDE is set" user="Advanced">
             <field name="ReadOnly">True</field>
+          </param>
+          <param humanName="DroneCAN GPS NODE ID" name="GPS2_CAN_OVRIDE" documentation="GPS Node id for GPS. If 0 the gps will be automatically selected on a first-come-first-GPS basis." user="Advanced">
+</param>
+          <param humanName="GPS physical COM port" name="GPS2_COM_PORT" documentation="The physical COM port on the connected device, currently only applies to SBF and GSOF GPS" user="Advanced">
+            <field name="Range">0 10</field>
+            <field name="Increment">1</field>
+            <values>
+              <value code="0">COM1(RS232) on GSOF</value>
+              <value code="1">COM2(TTL) on GSOF</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="GPS delay in milliseconds" name="GPS2_DELAY_MS" documentation="Controls the amount of GPS  measurement delay that the autopilot compensates for. Set to zero to use the default delay for the detected GPS type." user="Advanced">
+            <field name="Units">ms</field>
+            <field name="UnitText">milliseconds</field>
+            <field name="Range">0 250</field>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="GNSS system configuration" name="GPS2_GNSS_MODE" documentation="Bitmask for what GNSS system to use (all unchecked or zero to leave GPS as configured)" user="Advanced">
+            <bitmask>
+              <bit code="0">GPS</bit>
+              <bit code="1">SBAS</bit>
+              <bit code="2">Galileo</bit>
+              <bit code="3">Beidou</bit>
+              <bit code="4">IMES</bit>
+              <bit code="5">QZSS</bit>
+              <bit code="6">GLONASS</bit>
+              <bit code="7">NAVIC</bit>
+            </bitmask>
+            <field name="Bitmask">0:GPS,1:SBAS,2:Galileo,3:Beidou,4:IMES,5:QZSS,6:GLONASS,7:NAVIC</field>
+          </param>
+          <param humanName="GPS update rate in milliseconds" name="GPS2_RATE_MS" documentation="Controls how often the GPS should provide a position update. Lowering below 5Hz(default) is not allowed. Raising the rate above 5Hz usually provides little benefit and for some GPS (eg Ublox M9N) can severely impact performance." user="Advanced">
+            <field name="Units">ms</field>
+            <field name="UnitText">milliseconds</field>
+            <values>
+              <value code="100">10Hz</value>
+              <value code="125">8Hz</value>
+              <value code="200">5Hz</value>
+            </values>
+            <field name="Range">50 200</field>
+          </param>
+          <param humanName="GPS type" name="GPS2_TYPE" documentation="GPS type" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">AUTO</value>
+              <value code="2">uBlox</value>
+              <value code="5">NMEA</value>
+              <value code="6">SiRF</value>
+              <value code="7">HIL</value>
+              <value code="8">SwiftNav</value>
+              <value code="9">DroneCAN</value>
+              <value code="10">Septentrio(SBF)</value>
+              <value code="11">Trimble(GSOF)</value>
+              <value code="13">ERB</value>
+              <value code="14">MAVLink</value>
+              <value code="15">NOVA</value>
+              <value code="16">HemisphereNMEA</value>
+              <value code="17">uBlox-MovingBaseline-Base</value>
+              <value code="18">uBlox-MovingBaseline-Rover</value>
+              <value code="19">MSP</value>
+              <value code="20">AllyStar</value>
+              <value code="21">ExternalAHRS</value>
+              <value code="22">DroneCAN-MovingBaseline-Base</value>
+              <value code="23">DroneCAN-MovingBaseline-Rover</value>
+              <value code="24">UnicoreNMEA</value>
+              <value code="25">UnicoreMovingBaselineNMEA</value>
+              <value code="26">Septentrio-DualAntenna(SBF)</value>
+            </values>
+            <field name="RebootRequired">True</field>
           </param>
         </parameters>
         <parameters name="INS">
@@ -195027,6 +195733,120 @@
           <param humanName="per-motor exponential correction" name="COMPASS_PMOT_EXP" documentation="This is the exponential correction for the power output of the motor for per-motor compass correction" user="Advanced">
             <field name="Range">0 2</field>
             <field name="Increment">0.01</field>
+          </param>
+        </parameters>
+        <parameters name="GPS1_MB_">
+          <param humanName="Base antenna X position offset" name="GPS1_MB_OFS_X" documentation="X position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive X is forward of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_X." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Base antenna Y position offset" name="GPS1_MB_OFS_Y" documentation="Y position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Y is to the right of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Y." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Base antenna Z position offset" name="GPS1_MB_OFS_Z" documentation="Z position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Z is down from the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Z." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Moving base type" name="GPS1_MB_TYPE" documentation="Controls the type of moving base used if using moving base.This is renamed in 4.6 and later to GPSx_MB_TYPE." user="Advanced">
+            <values>
+              <value code="0">Relative to alternate GPS instance</value>
+              <value code="1">RelativeToCustomBase</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+        </parameters>
+        <parameters name="GPS2_MB_">
+          <param humanName="Base antenna X position offset" name="GPS2_MB_OFS_X" documentation="X position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive X is forward of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_X." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Base antenna Y position offset" name="GPS2_MB_OFS_Y" documentation="Y position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Y is to the right of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Y." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Base antenna Z position offset" name="GPS2_MB_OFS_Z" documentation="Z position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Z is down from the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Z." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Moving base type" name="GPS2_MB_TYPE" documentation="Controls the type of moving base used if using moving base.This is renamed in 4.6 and later to GPSx_MB_TYPE." user="Advanced">
+            <values>
+              <value code="0">Relative to alternate GPS instance</value>
+              <value code="1">RelativeToCustomBase</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+        </parameters>
+        <parameters name="GPS">
+          <param humanName="Automatic Switchover Setting" name="GPS_AUTO_SWITCH" documentation="Automatic switchover to GPS reporting best lock, 1:UseBest selects the GPS with highest status, if both are equal the GPS with highest satellite count is used 4:Use primary if 3D fix or better, will revert to 'UseBest' behaviour if 3D fix is lost on primary" user="Advanced">
+            <values>
+              <value code="0">Use primary</value>
+              <value code="1">UseBest</value>
+              <value code="2">Blend</value>
+              <value code="4">Use primary if 3D fix or better</value>
+            </values>
+          </param>
+          <param humanName="Multi GPS Blending Mask" name="GPS_BLEND_MASK" documentation="Determines which of the accuracy measures Horizontal position, Vertical Position and Speed are used to calculate the weighting on each GPS receiver when soft switching has been selected by setting GPS_AUTO_SWITCH to 2(Blend)" user="Advanced">
+            <bitmask>
+              <bit code="0">Horiz Pos</bit>
+              <bit code="1">Vert Pos</bit>
+              <bit code="2">Speed</bit>
+            </bitmask>
+            <field name="Bitmask">0:Horiz Pos,1:Vert Pos,2:Speed</field>
+          </param>
+          <param humanName="Destination for GPS_INJECT_DATA MAVLink packets" name="GPS_INJECT_TO" documentation="The GGS can send raw serial packets to inject data to multiple GPSes." user="Advanced">
+            <values>
+              <value code="0">send to first GPS</value>
+              <value code="1">send to 2nd GPS</value>
+              <value code="127">send to all</value>
+            </values>
+          </param>
+          <param humanName="Minimum elevation" name="GPS_MIN_ELEV" documentation="This sets the minimum elevation of satellites above the horizon for them to be used for navigation. Setting this to -100 leaves the minimum elevation set to the GPS modules default." user="Advanced">
+            <field name="Range">-100 90</field>
+            <field name="Units">deg</field>
+            <field name="UnitText">degrees</field>
+          </param>
+          <param humanName="Primary GPS" name="GPS_PRIMARY" documentation="This GPS will be used when GPS_AUTO_SWITCH is 0 and used preferentially with GPS_AUTO_SWITCH = 4." user="Advanced">
+            <field name="Increment">1</field>
+            <values>
+              <value code="0">FirstGPS</value>
+              <value code="1">SecondGPS</value>
+            </values>
+          </param>
+          <param humanName="Raw data logging" name="GPS_RAW_DATA" documentation="Handles logging raw data; on uBlox chips that support raw data this will log RXM messages into logger; on Septentrio this will log on the equipment's SD card and when set to 2, the autopilot will try to stop logging after disarming and restart after arming" user="Advanced">
+            <values>
+              <value code="0">Ignore</value>
+              <value code="1">Always log</value>
+              <value code="2">Stop logging when disarmed (SBF only)</value>
+              <value code="5">Only log every five samples (uBlox only)</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Save GPS configuration" name="GPS_SAVE_CFG" documentation="Determines whether the configuration for this GPS should be written to non-volatile memory on the GPS. Currently working for UBlox 6 series and above." user="Advanced">
+            <values>
+              <value code="0">Do not save config</value>
+              <value code="1">Save config</value>
+              <value code="2">Save only when needed</value>
+            </values>
+          </param>
+          <param humanName="SBAS Mode" name="GPS_SBAS_MODE" documentation="This sets the SBAS (satellite based augmentation system) mode if available on this GPS. If set to 2 then the SBAS mode is not changed in the GPS. Otherwise the GPS will be reconfigured to enable/disable SBAS. Disabling SBAS may be worthwhile in some parts of the world where an SBAS signal is available but the baseline is too long to be useful." user="Advanced">
+            <values>
+              <value code="0">Disabled</value>
+              <value code="1">Enabled</value>
+              <value code="2">NoChange</value>
+            </values>
           </param>
         </parameters>
       </libraries>
@@ -404967,6 +405787,286 @@
             <field name="Increment">0.01</field>
           </param>
         </parameters>
+        <parameters name="GPS1_">
+          <param humanName="Detected CAN Node ID for GPS" name="GPS1_CAN_NODEID" documentation="GPS Node id for GPS.  Detected node unless CAN_OVRIDE is set" user="Advanced">
+            <field name="ReadOnly">True</field>
+          </param>
+          <param humanName="DroneCAN GPS NODE ID" name="GPS1_CAN_OVRIDE" documentation="GPS Node id for GPS. If 0 the gps will be automatically selected on a first-come-first-GPS basis." user="Advanced">
+</param>
+          <param humanName="GPS physical COM port" name="GPS1_COM_PORT" documentation="The physical COM port on the connected device, currently only applies to SBF and GSOF GPS" user="Advanced">
+            <field name="Range">0 10</field>
+            <field name="Increment">1</field>
+            <values>
+              <value code="0">COM1(RS232) on GSOF</value>
+              <value code="1">COM2(TTL) on GSOF</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="GPS delay in milliseconds" name="GPS1_DELAY_MS" documentation="Controls the amount of GPS  measurement delay that the autopilot compensates for. Set to zero to use the default delay for the detected GPS type." user="Advanced">
+            <field name="Units">ms</field>
+            <field name="UnitText">milliseconds</field>
+            <field name="Range">0 250</field>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="GNSS system configuration" name="GPS1_GNSS_MODE" documentation="Bitmask for what GNSS system to use (all unchecked or zero to leave GPS as configured)" user="Advanced">
+            <bitmask>
+              <bit code="0">GPS</bit>
+              <bit code="1">SBAS</bit>
+              <bit code="2">Galileo</bit>
+              <bit code="3">Beidou</bit>
+              <bit code="4">IMES</bit>
+              <bit code="5">QZSS</bit>
+              <bit code="6">GLONASS</bit>
+              <bit code="7">NAVIC</bit>
+            </bitmask>
+            <field name="Bitmask">0:GPS,1:SBAS,2:Galileo,3:Beidou,4:IMES,5:QZSS,6:GLONASS,7:NAVIC</field>
+          </param>
+          <param humanName="Antenna X position offset" name="GPS1_POS_X" documentation="X position of the first GPS antenna in body frame. Positive X is forward of the origin. Use antenna phase centroid location if provided by the manufacturer." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Antenna Y position offset" name="GPS1_POS_Y" documentation="Y position of the first GPS antenna in body frame. Positive Y is to the right of the origin. Use antenna phase centroid location if provided by the manufacturer." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Antenna Z position offset" name="GPS1_POS_Z" documentation="Z position of the first GPS antenna in body frame. Positive Z is down from the origin. Use antenna phase centroid location if provided by the manufacturer." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="GPS update rate in milliseconds" name="GPS1_RATE_MS" documentation="Controls how often the GPS should provide a position update. Lowering below 5Hz(default) is not allowed. Raising the rate above 5Hz usually provides little benefit and for some GPS (eg Ublox M9N) can severely impact performance." user="Advanced">
+            <field name="Units">ms</field>
+            <field name="UnitText">milliseconds</field>
+            <values>
+              <value code="100">10Hz</value>
+              <value code="125">8Hz</value>
+              <value code="200">5Hz</value>
+            </values>
+            <field name="Range">50 200</field>
+          </param>
+          <param humanName="GPS type" name="GPS1_TYPE" documentation="GPS type" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">AUTO</value>
+              <value code="2">uBlox</value>
+              <value code="5">NMEA</value>
+              <value code="6">SiRF</value>
+              <value code="7">HIL</value>
+              <value code="8">SwiftNav</value>
+              <value code="9">DroneCAN</value>
+              <value code="10">Septentrio(SBF)</value>
+              <value code="11">Trimble(GSOF)</value>
+              <value code="13">ERB</value>
+              <value code="14">MAVLink</value>
+              <value code="15">NOVA</value>
+              <value code="16">HemisphereNMEA</value>
+              <value code="17">uBlox-MovingBaseline-Base</value>
+              <value code="18">uBlox-MovingBaseline-Rover</value>
+              <value code="19">MSP</value>
+              <value code="20">AllyStar</value>
+              <value code="21">ExternalAHRS</value>
+              <value code="22">DroneCAN-MovingBaseline-Base</value>
+              <value code="23">DroneCAN-MovingBaseline-Rover</value>
+              <value code="24">UnicoreNMEA</value>
+              <value code="25">UnicoreMovingBaselineNMEA</value>
+              <value code="26">Septentrio-DualAntenna(SBF)</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+        </parameters>
+        <parameters name="GPS1_MB_">
+          <param humanName="Base antenna X position offset" name="GPS1_MB_OFS_X" documentation="X position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive X is forward of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_X." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Base antenna Y position offset" name="GPS1_MB_OFS_Y" documentation="Y position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Y is to the right of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Y." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Base antenna Z position offset" name="GPS1_MB_OFS_Z" documentation="Z position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Z is down from the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Z." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Moving base type" name="GPS1_MB_TYPE" documentation="Controls the type of moving base used if using moving base.This is renamed in 4.6 and later to GPSx_MB_TYPE." user="Advanced">
+            <values>
+              <value code="0">Relative to alternate GPS instance</value>
+              <value code="1">RelativeToCustomBase</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+        </parameters>
+        <parameters name="GPS2_">
+          <param humanName="Detected CAN Node ID for GPS" name="GPS2_CAN_NODEID" documentation="GPS Node id for GPS.  Detected node unless CAN_OVRIDE is set" user="Advanced">
+            <field name="ReadOnly">True</field>
+          </param>
+          <param humanName="DroneCAN GPS NODE ID" name="GPS2_CAN_OVRIDE" documentation="GPS Node id for GPS. If 0 the gps will be automatically selected on a first-come-first-GPS basis." user="Advanced">
+</param>
+          <param humanName="GPS physical COM port" name="GPS2_COM_PORT" documentation="The physical COM port on the connected device, currently only applies to SBF and GSOF GPS" user="Advanced">
+            <field name="Range">0 10</field>
+            <field name="Increment">1</field>
+            <values>
+              <value code="0">COM1(RS232) on GSOF</value>
+              <value code="1">COM2(TTL) on GSOF</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="GPS delay in milliseconds" name="GPS2_DELAY_MS" documentation="Controls the amount of GPS  measurement delay that the autopilot compensates for. Set to zero to use the default delay for the detected GPS type." user="Advanced">
+            <field name="Units">ms</field>
+            <field name="UnitText">milliseconds</field>
+            <field name="Range">0 250</field>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="GNSS system configuration" name="GPS2_GNSS_MODE" documentation="Bitmask for what GNSS system to use (all unchecked or zero to leave GPS as configured)" user="Advanced">
+            <bitmask>
+              <bit code="0">GPS</bit>
+              <bit code="1">SBAS</bit>
+              <bit code="2">Galileo</bit>
+              <bit code="3">Beidou</bit>
+              <bit code="4">IMES</bit>
+              <bit code="5">QZSS</bit>
+              <bit code="6">GLONASS</bit>
+              <bit code="7">NAVIC</bit>
+            </bitmask>
+            <field name="Bitmask">0:GPS,1:SBAS,2:Galileo,3:Beidou,4:IMES,5:QZSS,6:GLONASS,7:NAVIC</field>
+          </param>
+          <param humanName="GPS update rate in milliseconds" name="GPS2_RATE_MS" documentation="Controls how often the GPS should provide a position update. Lowering below 5Hz(default) is not allowed. Raising the rate above 5Hz usually provides little benefit and for some GPS (eg Ublox M9N) can severely impact performance." user="Advanced">
+            <field name="Units">ms</field>
+            <field name="UnitText">milliseconds</field>
+            <values>
+              <value code="100">10Hz</value>
+              <value code="125">8Hz</value>
+              <value code="200">5Hz</value>
+            </values>
+            <field name="Range">50 200</field>
+          </param>
+          <param humanName="GPS type" name="GPS2_TYPE" documentation="GPS type" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">AUTO</value>
+              <value code="2">uBlox</value>
+              <value code="5">NMEA</value>
+              <value code="6">SiRF</value>
+              <value code="7">HIL</value>
+              <value code="8">SwiftNav</value>
+              <value code="9">DroneCAN</value>
+              <value code="10">Septentrio(SBF)</value>
+              <value code="11">Trimble(GSOF)</value>
+              <value code="13">ERB</value>
+              <value code="14">MAVLink</value>
+              <value code="15">NOVA</value>
+              <value code="16">HemisphereNMEA</value>
+              <value code="17">uBlox-MovingBaseline-Base</value>
+              <value code="18">uBlox-MovingBaseline-Rover</value>
+              <value code="19">MSP</value>
+              <value code="20">AllyStar</value>
+              <value code="21">ExternalAHRS</value>
+              <value code="22">DroneCAN-MovingBaseline-Base</value>
+              <value code="23">DroneCAN-MovingBaseline-Rover</value>
+              <value code="24">UnicoreNMEA</value>
+              <value code="25">UnicoreMovingBaselineNMEA</value>
+              <value code="26">Septentrio-DualAntenna(SBF)</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+        </parameters>
+        <parameters name="GPS2_MB_">
+          <param humanName="Base antenna X position offset" name="GPS2_MB_OFS_X" documentation="X position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive X is forward of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_X." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Base antenna Y position offset" name="GPS2_MB_OFS_Y" documentation="Y position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Y is to the right of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Y." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Base antenna Z position offset" name="GPS2_MB_OFS_Z" documentation="Z position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Z is down from the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Z." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Moving base type" name="GPS2_MB_TYPE" documentation="Controls the type of moving base used if using moving base.This is renamed in 4.6 and later to GPSx_MB_TYPE." user="Advanced">
+            <values>
+              <value code="0">Relative to alternate GPS instance</value>
+              <value code="1">RelativeToCustomBase</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+        </parameters>
+        <parameters name="GPS">
+          <param humanName="Automatic Switchover Setting" name="GPS_AUTO_SWITCH" documentation="Automatic switchover to GPS reporting best lock, 1:UseBest selects the GPS with highest status, if both are equal the GPS with highest satellite count is used 4:Use primary if 3D fix or better, will revert to 'UseBest' behaviour if 3D fix is lost on primary" user="Advanced">
+            <values>
+              <value code="0">Use primary</value>
+              <value code="1">UseBest</value>
+              <value code="2">Blend</value>
+              <value code="4">Use primary if 3D fix or better</value>
+            </values>
+          </param>
+          <param humanName="Multi GPS Blending Mask" name="GPS_BLEND_MASK" documentation="Determines which of the accuracy measures Horizontal position, Vertical Position and Speed are used to calculate the weighting on each GPS receiver when soft switching has been selected by setting GPS_AUTO_SWITCH to 2(Blend)" user="Advanced">
+            <bitmask>
+              <bit code="0">Horiz Pos</bit>
+              <bit code="1">Vert Pos</bit>
+              <bit code="2">Speed</bit>
+            </bitmask>
+            <field name="Bitmask">0:Horiz Pos,1:Vert Pos,2:Speed</field>
+          </param>
+          <param humanName="Destination for GPS_INJECT_DATA MAVLink packets" name="GPS_INJECT_TO" documentation="The GGS can send raw serial packets to inject data to multiple GPSes." user="Advanced">
+            <values>
+              <value code="0">send to first GPS</value>
+              <value code="1">send to 2nd GPS</value>
+              <value code="127">send to all</value>
+            </values>
+          </param>
+          <param humanName="Minimum elevation" name="GPS_MIN_ELEV" documentation="This sets the minimum elevation of satellites above the horizon for them to be used for navigation. Setting this to -100 leaves the minimum elevation set to the GPS modules default." user="Advanced">
+            <field name="Range">-100 90</field>
+            <field name="Units">deg</field>
+            <field name="UnitText">degrees</field>
+          </param>
+          <param humanName="Primary GPS" name="GPS_PRIMARY" documentation="This GPS will be used when GPS_AUTO_SWITCH is 0 and used preferentially with GPS_AUTO_SWITCH = 4." user="Advanced">
+            <field name="Increment">1</field>
+            <values>
+              <value code="0">FirstGPS</value>
+              <value code="1">SecondGPS</value>
+            </values>
+          </param>
+          <param humanName="Raw data logging" name="GPS_RAW_DATA" documentation="Handles logging raw data; on uBlox chips that support raw data this will log RXM messages into logger; on Septentrio this will log on the equipment's SD card and when set to 2, the autopilot will try to stop logging after disarming and restart after arming" user="Advanced">
+            <values>
+              <value code="0">Ignore</value>
+              <value code="1">Always log</value>
+              <value code="2">Stop logging when disarmed (SBF only)</value>
+              <value code="5">Only log every five samples (uBlox only)</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Save GPS configuration" name="GPS_SAVE_CFG" documentation="Determines whether the configuration for this GPS should be written to non-volatile memory on the GPS. Currently working for UBlox 6 series and above." user="Advanced">
+            <values>
+              <value code="0">Do not save config</value>
+              <value code="1">Save config</value>
+              <value code="2">Save only when needed</value>
+            </values>
+          </param>
+          <param humanName="SBAS Mode" name="GPS_SBAS_MODE" documentation="This sets the SBAS (satellite based augmentation system) mode if available on this GPS. If set to 2 then the SBAS mode is not changed in the GPS. Otherwise the GPS will be reconfigured to enable/disable SBAS. Disabling SBAS may be worthwhile in some parts of the world where an SBAS signal is available but the baseline is too long to be useful." user="Advanced">
+            <values>
+              <value code="0">Disabled</value>
+              <value code="1">Enabled</value>
+              <value code="2">NoChange</value>
+            </values>
+          </param>
+        </parameters>
       </libraries>
     </paramfile>
   </release>
@@ -425243,6 +426343,286 @@
           <param humanName="per-motor exponential correction" name="COMPASS_PMOT_EXP" documentation="This is the exponential correction for the power output of the motor for per-motor compass correction" user="Advanced">
             <field name="Range">0 2</field>
             <field name="Increment">0.01</field>
+          </param>
+        </parameters>
+        <parameters name="GPS1_">
+          <param humanName="Detected CAN Node ID for GPS" name="GPS1_CAN_NODEID" documentation="GPS Node id for GPS.  Detected node unless CAN_OVRIDE is set" user="Advanced">
+            <field name="ReadOnly">True</field>
+          </param>
+          <param humanName="DroneCAN GPS NODE ID" name="GPS1_CAN_OVRIDE" documentation="GPS Node id for GPS. If 0 the gps will be automatically selected on a first-come-first-GPS basis." user="Advanced">
+</param>
+          <param humanName="GPS physical COM port" name="GPS1_COM_PORT" documentation="The physical COM port on the connected device, currently only applies to SBF and GSOF GPS" user="Advanced">
+            <field name="Range">0 10</field>
+            <field name="Increment">1</field>
+            <values>
+              <value code="0">COM1(RS232) on GSOF</value>
+              <value code="1">COM2(TTL) on GSOF</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="GPS delay in milliseconds" name="GPS1_DELAY_MS" documentation="Controls the amount of GPS  measurement delay that the autopilot compensates for. Set to zero to use the default delay for the detected GPS type." user="Advanced">
+            <field name="Units">ms</field>
+            <field name="UnitText">milliseconds</field>
+            <field name="Range">0 250</field>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="GNSS system configuration" name="GPS1_GNSS_MODE" documentation="Bitmask for what GNSS system to use (all unchecked or zero to leave GPS as configured)" user="Advanced">
+            <bitmask>
+              <bit code="0">GPS</bit>
+              <bit code="1">SBAS</bit>
+              <bit code="2">Galileo</bit>
+              <bit code="3">Beidou</bit>
+              <bit code="4">IMES</bit>
+              <bit code="5">QZSS</bit>
+              <bit code="6">GLONASS</bit>
+              <bit code="7">NAVIC</bit>
+            </bitmask>
+            <field name="Bitmask">0:GPS,1:SBAS,2:Galileo,3:Beidou,4:IMES,5:QZSS,6:GLONASS,7:NAVIC</field>
+          </param>
+          <param humanName="Antenna X position offset" name="GPS1_POS_X" documentation="X position of the first GPS antenna in body frame. Positive X is forward of the origin. Use antenna phase centroid location if provided by the manufacturer." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Antenna Y position offset" name="GPS1_POS_Y" documentation="Y position of the first GPS antenna in body frame. Positive Y is to the right of the origin. Use antenna phase centroid location if provided by the manufacturer." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Antenna Z position offset" name="GPS1_POS_Z" documentation="Z position of the first GPS antenna in body frame. Positive Z is down from the origin. Use antenna phase centroid location if provided by the manufacturer." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="GPS update rate in milliseconds" name="GPS1_RATE_MS" documentation="Controls how often the GPS should provide a position update. Lowering below 5Hz(default) is not allowed. Raising the rate above 5Hz usually provides little benefit and for some GPS (eg Ublox M9N) can severely impact performance." user="Advanced">
+            <field name="Units">ms</field>
+            <field name="UnitText">milliseconds</field>
+            <values>
+              <value code="100">10Hz</value>
+              <value code="125">8Hz</value>
+              <value code="200">5Hz</value>
+            </values>
+            <field name="Range">50 200</field>
+          </param>
+          <param humanName="GPS type" name="GPS1_TYPE" documentation="GPS type" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">AUTO</value>
+              <value code="2">uBlox</value>
+              <value code="5">NMEA</value>
+              <value code="6">SiRF</value>
+              <value code="7">HIL</value>
+              <value code="8">SwiftNav</value>
+              <value code="9">DroneCAN</value>
+              <value code="10">Septentrio(SBF)</value>
+              <value code="11">Trimble(GSOF)</value>
+              <value code="13">ERB</value>
+              <value code="14">MAVLink</value>
+              <value code="15">NOVA</value>
+              <value code="16">HemisphereNMEA</value>
+              <value code="17">uBlox-MovingBaseline-Base</value>
+              <value code="18">uBlox-MovingBaseline-Rover</value>
+              <value code="19">MSP</value>
+              <value code="20">AllyStar</value>
+              <value code="21">ExternalAHRS</value>
+              <value code="22">DroneCAN-MovingBaseline-Base</value>
+              <value code="23">DroneCAN-MovingBaseline-Rover</value>
+              <value code="24">UnicoreNMEA</value>
+              <value code="25">UnicoreMovingBaselineNMEA</value>
+              <value code="26">Septentrio-DualAntenna(SBF)</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+        </parameters>
+        <parameters name="GPS1_MB_">
+          <param humanName="Base antenna X position offset" name="GPS1_MB_OFS_X" documentation="X position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive X is forward of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_X." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Base antenna Y position offset" name="GPS1_MB_OFS_Y" documentation="Y position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Y is to the right of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Y." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Base antenna Z position offset" name="GPS1_MB_OFS_Z" documentation="Z position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Z is down from the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Z." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Moving base type" name="GPS1_MB_TYPE" documentation="Controls the type of moving base used if using moving base.This is renamed in 4.6 and later to GPSx_MB_TYPE." user="Advanced">
+            <values>
+              <value code="0">Relative to alternate GPS instance</value>
+              <value code="1">RelativeToCustomBase</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+        </parameters>
+        <parameters name="GPS2_">
+          <param humanName="Detected CAN Node ID for GPS" name="GPS2_CAN_NODEID" documentation="GPS Node id for GPS.  Detected node unless CAN_OVRIDE is set" user="Advanced">
+            <field name="ReadOnly">True</field>
+          </param>
+          <param humanName="DroneCAN GPS NODE ID" name="GPS2_CAN_OVRIDE" documentation="GPS Node id for GPS. If 0 the gps will be automatically selected on a first-come-first-GPS basis." user="Advanced">
+</param>
+          <param humanName="GPS physical COM port" name="GPS2_COM_PORT" documentation="The physical COM port on the connected device, currently only applies to SBF and GSOF GPS" user="Advanced">
+            <field name="Range">0 10</field>
+            <field name="Increment">1</field>
+            <values>
+              <value code="0">COM1(RS232) on GSOF</value>
+              <value code="1">COM2(TTL) on GSOF</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="GPS delay in milliseconds" name="GPS2_DELAY_MS" documentation="Controls the amount of GPS  measurement delay that the autopilot compensates for. Set to zero to use the default delay for the detected GPS type." user="Advanced">
+            <field name="Units">ms</field>
+            <field name="UnitText">milliseconds</field>
+            <field name="Range">0 250</field>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="GNSS system configuration" name="GPS2_GNSS_MODE" documentation="Bitmask for what GNSS system to use (all unchecked or zero to leave GPS as configured)" user="Advanced">
+            <bitmask>
+              <bit code="0">GPS</bit>
+              <bit code="1">SBAS</bit>
+              <bit code="2">Galileo</bit>
+              <bit code="3">Beidou</bit>
+              <bit code="4">IMES</bit>
+              <bit code="5">QZSS</bit>
+              <bit code="6">GLONASS</bit>
+              <bit code="7">NAVIC</bit>
+            </bitmask>
+            <field name="Bitmask">0:GPS,1:SBAS,2:Galileo,3:Beidou,4:IMES,5:QZSS,6:GLONASS,7:NAVIC</field>
+          </param>
+          <param humanName="GPS update rate in milliseconds" name="GPS2_RATE_MS" documentation="Controls how often the GPS should provide a position update. Lowering below 5Hz(default) is not allowed. Raising the rate above 5Hz usually provides little benefit and for some GPS (eg Ublox M9N) can severely impact performance." user="Advanced">
+            <field name="Units">ms</field>
+            <field name="UnitText">milliseconds</field>
+            <values>
+              <value code="100">10Hz</value>
+              <value code="125">8Hz</value>
+              <value code="200">5Hz</value>
+            </values>
+            <field name="Range">50 200</field>
+          </param>
+          <param humanName="GPS type" name="GPS2_TYPE" documentation="GPS type" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">AUTO</value>
+              <value code="2">uBlox</value>
+              <value code="5">NMEA</value>
+              <value code="6">SiRF</value>
+              <value code="7">HIL</value>
+              <value code="8">SwiftNav</value>
+              <value code="9">DroneCAN</value>
+              <value code="10">Septentrio(SBF)</value>
+              <value code="11">Trimble(GSOF)</value>
+              <value code="13">ERB</value>
+              <value code="14">MAVLink</value>
+              <value code="15">NOVA</value>
+              <value code="16">HemisphereNMEA</value>
+              <value code="17">uBlox-MovingBaseline-Base</value>
+              <value code="18">uBlox-MovingBaseline-Rover</value>
+              <value code="19">MSP</value>
+              <value code="20">AllyStar</value>
+              <value code="21">ExternalAHRS</value>
+              <value code="22">DroneCAN-MovingBaseline-Base</value>
+              <value code="23">DroneCAN-MovingBaseline-Rover</value>
+              <value code="24">UnicoreNMEA</value>
+              <value code="25">UnicoreMovingBaselineNMEA</value>
+              <value code="26">Septentrio-DualAntenna(SBF)</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+        </parameters>
+        <parameters name="GPS2_MB_">
+          <param humanName="Base antenna X position offset" name="GPS2_MB_OFS_X" documentation="X position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive X is forward of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_X." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Base antenna Y position offset" name="GPS2_MB_OFS_Y" documentation="Y position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Y is to the right of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Y." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Base antenna Z position offset" name="GPS2_MB_OFS_Z" documentation="Z position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Z is down from the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Z." user="Advanced">
+            <field name="Units">m</field>
+            <field name="UnitText">meters</field>
+            <field name="Range">-5 5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Moving base type" name="GPS2_MB_TYPE" documentation="Controls the type of moving base used if using moving base.This is renamed in 4.6 and later to GPSx_MB_TYPE." user="Advanced">
+            <values>
+              <value code="0">Relative to alternate GPS instance</value>
+              <value code="1">RelativeToCustomBase</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+        </parameters>
+        <parameters name="GPS">
+          <param humanName="Automatic Switchover Setting" name="GPS_AUTO_SWITCH" documentation="Automatic switchover to GPS reporting best lock, 1:UseBest selects the GPS with highest status, if both are equal the GPS with highest satellite count is used 4:Use primary if 3D fix or better, will revert to 'UseBest' behaviour if 3D fix is lost on primary" user="Advanced">
+            <values>
+              <value code="0">Use primary</value>
+              <value code="1">UseBest</value>
+              <value code="2">Blend</value>
+              <value code="4">Use primary if 3D fix or better</value>
+            </values>
+          </param>
+          <param humanName="Multi GPS Blending Mask" name="GPS_BLEND_MASK" documentation="Determines which of the accuracy measures Horizontal position, Vertical Position and Speed are used to calculate the weighting on each GPS receiver when soft switching has been selected by setting GPS_AUTO_SWITCH to 2(Blend)" user="Advanced">
+            <bitmask>
+              <bit code="0">Horiz Pos</bit>
+              <bit code="1">Vert Pos</bit>
+              <bit code="2">Speed</bit>
+            </bitmask>
+            <field name="Bitmask">0:Horiz Pos,1:Vert Pos,2:Speed</field>
+          </param>
+          <param humanName="Destination for GPS_INJECT_DATA MAVLink packets" name="GPS_INJECT_TO" documentation="The GGS can send raw serial packets to inject data to multiple GPSes." user="Advanced">
+            <values>
+              <value code="0">send to first GPS</value>
+              <value code="1">send to 2nd GPS</value>
+              <value code="127">send to all</value>
+            </values>
+          </param>
+          <param humanName="Minimum elevation" name="GPS_MIN_ELEV" documentation="This sets the minimum elevation of satellites above the horizon for them to be used for navigation. Setting this to -100 leaves the minimum elevation set to the GPS modules default." user="Advanced">
+            <field name="Range">-100 90</field>
+            <field name="Units">deg</field>
+            <field name="UnitText">degrees</field>
+          </param>
+          <param humanName="Primary GPS" name="GPS_PRIMARY" documentation="This GPS will be used when GPS_AUTO_SWITCH is 0 and used preferentially with GPS_AUTO_SWITCH = 4." user="Advanced">
+            <field name="Increment">1</field>
+            <values>
+              <value code="0">FirstGPS</value>
+              <value code="1">SecondGPS</value>
+            </values>
+          </param>
+          <param humanName="Raw data logging" name="GPS_RAW_DATA" documentation="Handles logging raw data; on uBlox chips that support raw data this will log RXM messages into logger; on Septentrio this will log on the equipment's SD card and when set to 2, the autopilot will try to stop logging after disarming and restart after arming" user="Advanced">
+            <values>
+              <value code="0">Ignore</value>
+              <value code="1">Always log</value>
+              <value code="2">Stop logging when disarmed (SBF only)</value>
+              <value code="5">Only log every five samples (uBlox only)</value>
+            </values>
+            <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Save GPS configuration" name="GPS_SAVE_CFG" documentation="Determines whether the configuration for this GPS should be written to non-volatile memory on the GPS. Currently working for UBlox 6 series and above." user="Advanced">
+            <values>
+              <value code="0">Do not save config</value>
+              <value code="1">Save config</value>
+              <value code="2">Save only when needed</value>
+            </values>
+          </param>
+          <param humanName="SBAS Mode" name="GPS_SBAS_MODE" documentation="This sets the SBAS (satellite based augmentation system) mode if available on this GPS. If set to 2 then the SBAS mode is not changed in the GPS. Otherwise the GPS will be reconfigured to enable/disable SBAS. Disabling SBAS may be worthwhile in some parts of the world where an SBAS signal is available but the baseline is too long to be useful." user="Advanced">
+            <values>
+              <value code="0">Disabled</value>
+              <value code="1">Enabled</value>
+              <value code="2">NoChange</value>
+            </values>
           </param>
         </parameters>
       </libraries>
