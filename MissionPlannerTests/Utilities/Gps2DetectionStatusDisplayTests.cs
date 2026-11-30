@@ -199,6 +199,31 @@ namespace MissionPlannerTests.Utilities
                 InCulture(culture, () => Assert.IsNull(new Fixture().Translate(ekf3, listOnly: true)));
         });
 
+        [TestMethod]
+        public void AirspeedCalibrationOnlyDisplaysTheObservedPlaneSensor() => InCulture("zh-CN", () =>
+        {
+            const string start = "Airspeed 1 calibration started";
+            const string complete = "Airspeed 1 calibrated";
+            foreach (var plane in new[] { new Fixture(hash: "fb773567", version: 0x040702ff), new Fixture() })
+            {
+                Assert.AreEqual("空速计 1 开始校准", plane.Translate(start, listOnly: true));
+                Assert.AreEqual("空速计 1 校准完成", plane.Translate(complete, listOnly: true));
+            }
+            Assert.IsNull(new Fixture(vehicle: 10, hash: "fb773567", version: 0x040702ff)
+                .Translate(start, listOnly: true));
+            Assert.IsNull(new Fixture(vehicle: 5, hash: "dbe79216", version: 0x040701ff)
+                .Translate(complete, listOnly: true));
+            Assert.IsNull(new Fixture(hash: "4197cedf").Translate(complete, listOnly: true));
+            Assert.IsNull(new Fixture().Translate(start, severity: 4, listOnly: true));
+            Assert.IsNull(new Fixture().Translate(complete, id: 9, listOnly: true));
+            Assert.IsNull(new Fixture().Translate(complete, packetText: complete + "\0x", listOnly: true));
+            Assert.IsNull(new Fixture().Translate("Airspeed 2 calibrated", listOnly: true));
+            Assert.IsNull(new Fixture().Translate("Airspeed 1 calibrated, offset = 35", listOnly: true));
+            Assert.IsNull(new Fixture().Translate("Airspeed 1 unhealthy", severity: 4, listOnly: true));
+            foreach (var culture in new[] { "zh-Hans", "en-US" })
+                InCulture(culture, () => Assert.IsNull(new Fixture().Translate(complete, listOnly: true)));
+        });
+
         private static void InCulture(string name, Action run)
         {
             var saved = CultureInfo.CurrentUICulture;

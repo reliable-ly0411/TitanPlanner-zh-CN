@@ -1021,6 +1021,14 @@
     <value>空速 (speed)</value>
     <comment>"Airspeed (speed)"</comment>
   </data>
+  <data name="9df4a0a9e96def1cf227f7540fbe229fc38030e73495d4efe9a737694cb3c325" xml:space="preserve">
+    <value>空速计 1 校准完成</value>
+    <comment>"Airspeed 1 calibrated"</comment>
+  </data>
+  <data name="cad6732d2c807cb3370e96e71be19235f6fce628e257f1ec1f6264e4e4ae2286" xml:space="preserve">
+    <value>空速计 1 开始校准</value>
+    <comment>"Airspeed 1 calibration started"</comment>
+  </data>
   <data name="5cbe6e2acd39ee9bff0381f37bb2161e2adeca10e7740c59a392abb353d0f033" xml:space="preserve">
     <value>空速加速度 (speed/s)</value>
     <comment>"Airspeed Accel (speed/s)"</comment>
