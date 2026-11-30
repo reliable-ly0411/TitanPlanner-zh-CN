@@ -172,6 +172,33 @@ namespace MissionPlannerTests.Utilities
                     .Translate(raw, critical, listOnly: true)));
         });
 
+        [TestMethod]
+        public void AhrsActiveBackendOnlyAddsAReviewedListSuffix() => InCulture("zh-CN", () =>
+        {
+            const string dcm = "AHRS: DCM active";
+            const string ekf3 = "AHRS: EKF3 active";
+            var sources = new[] {
+                new Fixture(vehicle: 10, hash: "fb773567", version: 0x040702ff),
+                new Fixture(vehicle: 5, hash: "dbe79216", version: 0x040701ff),
+                new Fixture(hash: "fb773567", version: 0x040702ff), new Fixture(),
+            };
+            foreach (var source in sources)
+            {
+                Assert.AreEqual("AHRS：当前使用 DCM", source.Translate(dcm, listOnly: true));
+                Assert.AreEqual("AHRS：当前使用 EKF3", source.Translate(ekf3, listOnly: true));
+            }
+            Assert.IsNull(new Fixture(vehicle: 5, hash: "fb773567", version: 0x040702ff)
+                .Translate(dcm, listOnly: true));
+            Assert.IsNull(new Fixture(hash: "4197cedf").Translate(dcm, listOnly: true));
+            Assert.IsNull(new Fixture(autopilot: null).Translate(ekf3, listOnly: true));
+            Assert.IsNull(new Fixture().Translate(dcm, severity: 4, listOnly: true));
+            Assert.IsNull(new Fixture().Translate(ekf3, id: 9, listOnly: true));
+            Assert.IsNull(new Fixture().Translate(dcm, packetText: dcm + "\0x", listOnly: true));
+            Assert.IsNull(new Fixture().Translate("AHRS: EKF2 active", listOnly: true));
+            foreach (var culture in new[] { "zh-Hans", "en-US" })
+                InCulture(culture, () => Assert.IsNull(new Fixture().Translate(ekf3, listOnly: true)));
+        });
+
         private static void InCulture(string name, Action run)
         {
             var saved = CultureInfo.CurrentUICulture;

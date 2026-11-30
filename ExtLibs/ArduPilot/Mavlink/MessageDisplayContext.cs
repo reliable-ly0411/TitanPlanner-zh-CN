@@ -35,6 +35,8 @@ namespace MissionPlanner
         private const int ArduPilot472 = 10;
         private const int Tracker471 = 11;
         private const string AccelCalibrationPreArm = "PreArm: 3D Accel calibration needed";
+        private const string AhrsDcmActive = "AHRS: DCM active";
+        private const string AhrsEkf3Active = "AHRS: EKF3 active";
         private static readonly Regex UbloxProbe = new Regex(
             @"\AGPS ([12]): probing for u-blox at (38400|57600|115200|230400|460800) baud\z",
             RegexOptions.CultureInvariant);
@@ -223,16 +225,21 @@ namespace MissionPlanner
             };
         }
 
-        // The audited Rover, Tracker and Plane builds use the same AP_Arming INS check.
-        private static Func<string> AccelCalibrationTranslation(int version, string raw, byte severity)
+        private static Func<string> ArduPilotListTranslation(int version, string raw, byte severity)
         {
-            if ((version != 1 && version != ArduPilot472 && version != Tracker471) ||
-                severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL || raw != AccelCalibrationPreArm)
+            if (version != 1 && version != ArduPilot472 && version != Tracker471)
+                return null;
+
+            // AP_AHRS reports the active backend at INFO. Review only the two observed choices.
+            bool known = (severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL && raw == AccelCalibrationPreArm) ||
+                         (severity == (byte)MAVLink.MAV_SEVERITY.INFO &&
+                          (raw == AhrsDcmActive || raw == AhrsEkf3Active));
+            if (!known)
                 return null;
 
             return () =>
             {
-                var translated = UiText.Translate(AccelCalibrationPreArm);
+                var translated = UiText.Translate(raw);
                 return translated == raw ? null : translated;
             };
         }
@@ -273,7 +280,7 @@ namespace MissionPlanner
             bool diagnostic = IsPinnedDiagnostic(s, row.message, row.severity);
             bool gps2Detection = IsPlaneGps2Detection(s.Version, row.message, row.severity);
             bool pinnedPlaneInfo = IsPinnedPlaneInfo(s.Version, row.message, row.severity);
-            var listTranslation = AccelCalibrationTranslation(s.Version, row.message, row.severity) ??
+            var listTranslation = ArduPilotListTranslation(s.Version, row.message, row.severity) ??
                                   UbloxProbeTranslation(s, row.message, row.severity);
             bool px4EstimatorNotice = IsPx4EstimatorNotice(s, row.message, row.severity);
             // PX4 assigns an ID even to a single, NUL-terminated first chunk.

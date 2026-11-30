@@ -3229,6 +3229,8 @@
   "PreArm: System not initialised": "解锁前：系统尚未初始化",
   "Arm: System not initialised": "解锁：系统尚未初始化",
   "PreArm: 3D Accel calibration needed": "解锁前：需要进行加速度计三维校准",
+  "AHRS: DCM active": "AHRS：当前使用 DCM",
+  "AHRS: EKF3 active": "AHRS：当前使用 EKF3",
   "PreArm: Interlock/E-Stop Conflict": "解锁前：电机联锁与紧急停止设置冲突",
   "Arm: Interlock/E-Stop Conflict": "解锁：电机联锁与紧急停止设置冲突",
   "PreArm: Motor Interlock Enabled": "解锁前：电机联锁已开启",
