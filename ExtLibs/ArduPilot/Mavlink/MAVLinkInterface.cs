@@ -38,6 +38,10 @@ namespace MissionPlanner
         {
             if (System.Globalization.CultureInfo.CurrentUICulture.Name != "zh-CN")
                 return null;
+            var replay = Volatile.Read(ref px4EventPlayback);
+            var eventSuffix = replay?.Translation(row.message);
+            if (eventSuffix != null && ReferenceEquals(replay, Volatile.Read(ref px4EventPlayback)))
+                return eventSuffix;
             var generation = Volatile.Read(ref messageDisplay);
             var suffix = generation.ListSuffix(source, row) ?? generation.ReviewedSuffix(source, row);
             return ReferenceEquals(generation, Volatile.Read(ref messageDisplay)) ? suffix : null;
@@ -435,6 +439,7 @@ namespace MissionPlanner
         private bool _logreadmode = false;
 
         private BinaryReader _logplaybackfile;
+        private Px4EventPlayback px4EventPlayback;
 
         public DateTime lastlogread { get; set; }
         public DateTime lastlogreadwall { get; set; }
@@ -446,9 +451,30 @@ namespace MissionPlanner
             {
                 ResetMessageDisplay();
                 _logplaybackfile = value;
+                Volatile.Write(ref px4EventPlayback,
+                    value == null ? null : new Px4EventPlayback(value.BaseStream));
                 if (_logplaybackfile != null && _logplaybackfile.BaseStream is FileStream)
                     log.Info("Logplaybackfile set " + ((FileStream)_logplaybackfile.BaseStream).Name);
                 MAVlist.Clear();
+            }
+        }
+
+        public void SeekLogPlayback(double fraction)
+        {
+            readlock.Wait();
+            try
+            {
+                var stream = logplaybackfile?.BaseStream;
+                if (stream == null)
+                    return;
+                lastlogread = DateTime.MinValue;
+                MAV.cs.ResetInternals();
+                stream.Position = (long)(stream.Length * fraction);
+                Volatile.Write(ref px4EventPlayback, new Px4EventPlayback(stream));
+            }
+            finally
+            {
+                readlock.Release();
             }
         }
 
@@ -4795,6 +4821,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 Console.WriteLine(DateTime.Now.Millisecond + " SR0 " + BaseStream?.BytesToRead);
 
             await readlock.WaitAsync().ConfigureAwait(false);
+            var eventPlayback = Volatile.Read(ref px4EventPlayback);
             MessageDisplayContext displayGeneration;
             FirmwareSpeechSourceProof speechProofGeneration;
             SpeechStatusTextAssembler speechAssemblerGeneration;
@@ -5235,6 +5262,23 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 if (buffer.Length >= 5 && (sysid == gcssysid || sysid == 253) && logreadmode) // gcs packet
                 {
                     return message;
+                }
+
+                if (logreadmode && eventPlayback != null &&
+                    ReferenceEquals(eventPlayback, Volatile.Read(ref px4EventPlayback)))
+                {
+                    var item = eventPlayback.Observe(message, gcssysid);
+                    if (item.message != null)
+                    {
+                        // This historical row follows the flight data list path.
+                        var messages = MAVlist[sysid, compid].cs.messages;
+                        lock (messages)
+                        {
+                            eventPlayback.RememberTranslation(item.message, item.translation);
+                            messages.Add((message.rxtime, item.message, item.severity));
+                            while (messages.Count > 1000) messages.RemoveAt(0);
+                        }
+                    }
                 }
 
                 // update packet loss statistics

@@ -11010,6 +11010,14 @@ Ctrl+O 从文件加载</value>
     <value>导航调参</value>
     <comment>"Navigation Tuning"</comment>
   </data>
+  <data name="67fac9d8326679e9475551c19d10c4eec674b67c5d683150cd4eefd2a8618d10" xml:space="preserve">
+    <value>导航错误：没有有效的全球位置估计</value>
+    <comment>"Navigation error: No valid global position estimate"</comment>
+  </data>
+  <data name="6c2d8c55e167db236768af1d78d681abd4f87ed78b5d711fa94450b20b3686f1" xml:space="preserve">
+    <value>导航错误：没有有效的本地位置估计</value>
+    <comment>"Navigation error: No valid position estimate"</comment>
+  </data>
   <data name="a639c6b246ac59829d78cba5f8712bee44269b85ede6f3c2d164b0f2c205bf85" xml:space="preserve">
     <value>导航目标高度</value>
     <comment>"Navigation target altitude"</comment>
@@ -11146,6 +11154,10 @@ Ctrl+O 从文件加载</value>
     <value>未选择区域</value>
     <comment>"No area selected"</comment>
   </data>
+  <data name="310dde5e285cfa5cda8a8c5700974193c287b5e0299b0b7b7dce1294f38ad0d6" xml:space="preserve">
+    <value>未连接地面站</value>
+    <comment>"No connection to the ground control station"</comment>
+  </data>
   <data name="ee1678fbbcf67603c7399abd7882bc4ce61181853cab4fc0a7aed9c5964fc86a" xml:space="preserve">
     <value>尚无现有译文</value>
     <comment>"No existing translation has been done"</comment>
@@ -11170,6 +11182,10 @@ Ctrl+O 从文件加载</value>
   <data name="7f82b7047fb155c08148d5c5db948269019be6880b0d30cecbc9614f0640b8e3" xml:space="preserve">
     <value>暂无本地计划预览</value>
     <comment>"No local plan preview"</comment>
+  </data>
+  <data name="c1630437c1be5eb17b138813083f7858db87a4c0ca63663cf12232ee2b28a50d" xml:space="preserve">
+    <value>无手动控制输入</value>
+    <comment>"No manual control input"</comment>
   </data>
   <data name="52f35a16e9d2753736c1dbe611d9909b6ca2c3e7c9b7adc83c9d06e6be5fc0eb" xml:space="preserve">
     <value>本机未安装此名称的地图源，无法显示这些瓦片。</value>
@@ -11198,6 +11214,10 @@ Ctrl+O 从文件加载</value>
   <data name="263454e6b51c179feb30733264d9fe76bc3daf475da7109a3cdc7022b3c406e6" xml:space="preserve">
     <value>航带数量：</value>
     <comment>"No of Strips:"</comment>
+  </data>
+  <data name="5d054d9619e3fabe96ed00c57dcfa1926b87d0592a857f8c4db48e80342be3df" xml:space="preserve">
+    <value>无外部控制信号</value>
+    <comment>"No offboard signal"</comment>
   </data>
   <data name="c1eb18b3aa5ed3d85a1cd46386187682ee9e01b898422e2e6e8c3dd439524cb4" xml:space="preserve">
     <value>尚无离线地图区域。
@@ -11256,6 +11276,10 @@ Ctrl+O 从文件加载</value>
   <data name="d1d74b5851a21c903d3a77976b5535394082014407aa32dcbaf33e715e1972ec" xml:space="preserve">
     <value>未从端口读取到有效心跳</value>
     <comment>"No valid heartbeats read from port"</comment>
+  </data>
+  <data name="8626f3ab69b78316ba670c7eb445d247df4e76369d5c347328a4e5e24604b9f3" xml:space="preserve">
+    <value>无有效任务</value>
+    <comment>"No valid mission available"</comment>
   </data>
   <data name="a3e3de74a9eb5bea01dffddf999f13f355061b518546650f5ea75e34c0d6835d" xml:space="preserve">
     <value>未检测到有效的 SiK 电台</value>

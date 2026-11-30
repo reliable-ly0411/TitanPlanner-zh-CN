@@ -51,6 +51,8 @@
 
 Windows 的「初始设置 → 舵机输出」可从表格空白处单指滚动到末行或末列，功能下拉按选项文字展开。简体中文 2 为与 ArduPilot 元数据精确匹配的功能名称附上中文。
 
+PX4 结构化事件可在「飞行数据 → 消息」中随 TLog 离线回放。请按[事件回放说明](docs/firmware-message-display.zh-CN.md#px4-结构化事件离线回放)放置同一构建的本地元数据。
+
 ## 界面主题
 
 新配置默认使用 Mission Planner 的绿色 `BurntKermit` 风格。已有主题设置和自定义主题保留；可在设置页的主题选项中选择 `BurntKermit`，切换为绿色风格。

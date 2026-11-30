@@ -28,7 +28,7 @@
 | `check_estimator_gnss_fusion_stopped` | `0x01E04AA7` | Info 或 Error，取决于本地位置有效性 |
 | `check_estimator_gnss_warning_spoofing` | `0x018C1577` | Alert |
 
-这些 EVENT 尚待接入消息页。后续覆盖需要按构建验证 [组件元数据及 CRC](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/src/modules/mavlink/streams/COMPONENT_METADATA.hpp#L61-L75)，并按 [事件序列与参数](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/src/modules/mavlink/mavlink_events.cpp#L183-L225) 回放。其他板型、版本、编译选项、动态消息和未匹配模板仍待盘点。
+这些 EVENT 可由下述离线回放入口显示原始正文，采用 EVENT 的对外等级。上表的 STATUSTEXT 汉化仍各自使用原有来源和等级。
 
 正文栏较窄时，已确认译文显示在同一消息的下一行。悬停可查看完整原文和译文，复制仍使用原文。
 
@@ -89,7 +89,7 @@
 
 固定来源、等级和正文同时匹配时，飞行数据消息页和现有播报共享译文。原文、顺序、时间、严重度及日志按原记录保留。数字、单位或其他附加文本照原文处理。偏置和磁干扰事件可携带轴索引、数值及阈值，GNSS 质量正文只给出原因。[PX4 Events 发送器](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/src/modules/mavlink/mavlink_events.cpp#L209-L221)
 
-当前产品的消息页和固件播报以 `STATUSTEXT` 为入口，生成的 MAVLink 表缺少 `EVENT`（410）定义。结构化消息与元数据的解码及展示留在 #41。
+这些结构化事件与同组 STATUSTEXT 各有发送路径，离线回放入口见下文。
 
 ## PX4 1.17.0 四旋翼飞行中位置告警
 
@@ -101,3 +101,16 @@
 | `Estimated position error is approaching the failsafe threshold\t` | CRIT | 估计的位置误差已接近失效保护阈值 |
 
 两个传统模板均为固定正文，末尾包含制表符。长消息由 MAVLink 2 分两片发送，沿用现有组包。飞行数据消息页保留原文、时间、顺序和等级，现有播报按原门槛使用同一译文。缺片超时、等级不一致或来源不匹配时按原路径显示和处理收到的英文，日志使用原接收正文。
+
+## PX4 结构化事件离线回放
+
+在「飞行数据 → 遥测日志」载入含 MAVLink 2 EVENT 的 TLog 并播放，再查看「消息」。若有与录制源同一次固件构建对应的 PX4 元数据，把两个文件放在 TLog 旁。以 `flight.tlog` 为例。
+
+- 将该固件的 `component_general.json.xz` 复制为 `flight.tlog.px4-component.json.xz`。
+- 将同一构建的 `all_events.json.xz` 复制为 `flight.tlog.px4-events.json.xz`。
+
+回放使用同一主飞控源在 TLog 中的 PX4 心跳和 `COMPONENT_METADATA` 校验值。两个文件都匹配时，消息显示目录正文、参数值和单位。增强简体中文为六条已核实的 PX4 1.17.0 预检诊断附中文。在元数据缺失、校验不符、截取片段缺少来源或元数据报文、事件未知或模板无法解析时，消息保留来源、事件编号、接收时间和对外级别。定位到日志中间后，回放从该处重新识别来源和元数据。健康检查和预检的协议级摘要用于协议交换，消息页显示可面向操作者的检查记录。
+
+该功能的显示范围是 TLog 中已经记录的事件。实时连接可将收到的标准帧原样写入 TLog。实时元数据发现、消息展示和请求补传尚未接入。回放从本地读取相邻文件，现有告警语音继续使用原来的入口。
+
+[PX4 1.17.0 组件元数据生成规则](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/src/lib/component_information/CMakeLists.txt#L83-L105) · [MAVLink 事件序列规范](https://mavlink.io/en/services/events.html#receiving-events)
