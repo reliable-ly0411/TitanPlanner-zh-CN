@@ -24,7 +24,7 @@ namespace MissionPlannerTests.Utilities
         {
             internal readonly List<string> Accepted = new List<string>();
             public bool speechEnable { get; set; } = true;
-            public bool IsReady => true;
+            public bool IsReady { get; set; } = true;
             public void SpeakAsync(string text) => TrySpeakAsync(text);
             public void SpeakAsyncCancelAll() { }
             public bool TrySpeakAsync(string text)
@@ -495,6 +495,58 @@ namespace MissionPlannerTests.Utilities
                 CollectionAssert.AreEqual(new byte[] { 2, 2 }, rows.Select(row => row.severity).ToArray());
                 Assert.IsNull(replay.Suffix(0));
                 Assert.IsNull(replay.Suffix(1));
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void Px4DiagnosticHudSpeechFallsBackToRawAfterTLogSeek()
+        {
+            const string raw = "EKF2_MAG_TYPE invalid, resetting to default";
+            var speaker = new SpeechQueue { IsReady = false };
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var settings = Settings.Instance;
+            var previousSettings = Settings.config;
+            var speakHighMessage = typeof(CurrentState).GetMethod("SpeakHighMessageIfChanged",
+                BindingFlags.Instance | BindingFlags.NonPublic);
+
+            try
+            {
+                MAVLinkInterface.Speech = speaker;
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                settings["speechenable"] = "True";
+                settings["severity"] = "4";
+                using (var replay = new Replay())
+                {
+                    var receiver = replay.Receiver;
+                    receiver.sysidcurrent = 1;
+                    receiver.compidcurrent = 1;
+                    receiver.speechenabled = true;
+                    replay.Prove();
+                    replay.Status(raw, MAV_SEVERITY.CRITICAL, 0);
+
+                    var state = receiver.MAV.cs;
+                    var messagesBeforeSeek = state.messages;
+                    Assert.IsTrue(receiver.logreadmode);
+                    Assert.AreEqual(raw, state.messageHigh);
+                    Assert.AreEqual(MAV_SEVERITY.CRITICAL, state.messageHighSeverity);
+                    Assert.AreNotEqual(raw, UiText.Translate(raw));
+                    Assert.AreEqual(UiText.Translate(raw), replay.Suffix(0));
+                    Assert.AreEqual(0, speaker.Accepted.Count);
+
+                    receiver.SeekLogPlayback(0);
+                    Assert.AreNotSame(messagesBeforeSeek, state.messages);
+                    speaker.IsReady = true;
+
+                    Assert.AreEqual(raw, speakHighMessage.Invoke(state, new object[] { speaker, "" }));
+                    Assert.AreEqual(raw, speakHighMessage.Invoke(state, new object[] { speaker, "" }));
+                    CollectionAssert.AreEqual(new[] { raw }, speaker.Accepted);
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                Settings.config = previousSettings;
             }
         }
 
