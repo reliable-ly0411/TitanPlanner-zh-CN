@@ -196,10 +196,10 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(40049, len(descriptions))
-        self.assertEqual(9837, len({(f, p) for f, v, p in descriptions}))
+        self.assertEqual(40687, len(descriptions))
+        self.assertEqual(9919, len({(f, p) for f, v, p in descriptions}))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
-        self.assertEqual({'Copter': 1263, 'Plane': 1255, 'Rover': 945, 'Sub': 1285, 'Tracker': 664},
+        self.assertEqual({'Copter': 1263, 'Plane': 1255, 'Rover': 1129, 'Sub': 1285, 'Tracker': 850},
                          descriptions_472)
         expected_serial = {f'SERIAL{port}_{field}' for port in range(7) for field in ('PROTOCOL', 'BAUD')}
         for family in descriptions_472:
@@ -283,7 +283,9 @@ class ParameterCatalogTests(unittest.TestCase):
         authored_keys = {'STAT_BOOTCNT', 'STAT_RUNTIME'} | rate_keys | option_keys | link_keys
         battery_keys = {key for key in params if re.fullmatch(r'BATT\d*_.+', key)}
         self.assertEqual(263, len(battery_keys))
-        self.assertEqual(authored_keys | INS_DEVICE_ID_KEYS | battery_keys, set(params))
+        servo_keys = {key for key in params if key.startswith('SERVO')}
+        self.assertEqual(186, len(servo_keys))
+        self.assertEqual(authored_keys | INS_DEVICE_ID_KEYS | battery_keys | servo_keys, set(params))
         for name in option_keys:
             self.assertEqual(['0', '1', '2', '3'],
                              [bit.get('code') for bit in params[name].findall('bitmask/bit')], name)
@@ -303,7 +305,7 @@ class ParameterCatalogTests(unittest.TestCase):
             self.assertEqual(units, params[name].findtext("field[@name='Units']"))
             self.assertIsNone(params[name].find('values'))
         notes = [t for t in self.catalog['translations'] if t['family'] == 'Tracker' and '4.7.1' in t['versions']
-                 and t['parameter'] not in battery_keys]
+                 and t['parameter'] not in battery_keys | servo_keys]
         self.assertEqual(len(authored_keys), len(notes))
         self.assertEqual(authored_keys, {t['parameter'] for t in notes})
         self.assertTrue(all(t['field'] == 'Description' for t in notes))
@@ -362,6 +364,42 @@ class ParameterCatalogTests(unittest.TestCase):
                     self.assertEqual(list(map(str, range(9))), [bit.get('code') for bit in mask.findall('bitmask/bit')])
                     self.assertIn('本实例之后编号', scoped[f'{channel}_SUM_MASK']['chinese'])
                     self.assertIn('mL', scoped[f'{channel}_CAPACITY']['chinese'])
+
+    def test_servo_help_preserves_each_firmware_option_table(self):
+        notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
+        fields = ('FUNCTION', 'MIN', 'MAX', 'TRIM', 'REVERSED')
+        core = {f'SERVO{channel}_{field}' for channel in range(1, 33) for field in fields}
+        for family, versions, count in (('Rover', ('4.7.2', '4.7.3'), 93),
+                                        ('Tracker', ('4.7.1', '4.7.2', '4.7.3'), 137)):
+            for version in versions:
+                release = self.bundle.find(f"release[@family='{family}'][@version='{version}']")
+                params = {p.get('name').rsplit(':', 1)[-1]: p for p in release.iter('param')
+                          if p.get('name').rsplit(':', 1)[-1].startswith('SERVO')}
+                descriptions = {n['parameter'] for n in notes if n['family'] == family and version in n['versions']
+                                and n['field'] == 'Description' and n['parameter'].startswith('SERVO')}
+                self.assertEqual(184 if family == 'Rover' else 186, len(params))
+                self.assertEqual(params.keys(), descriptions)
+                self.assertTrue(core <= descriptions)
+                self.assertFalse({'SERVO_VOLZ_MASK', 'SERVO_BLH_TEST'} & descriptions)
+                for channel in range(1, 33):
+                    function = params[f'SERVO{channel}_FUNCTION']
+                    options = {v.get('code'): v.text for v in function.findall('values/value')}
+                    self.assertEqual(count, len(options))
+                    self.assertEqual('Disabled', options['0'])
+                    self.assertEqual('GPIO', options['-1'])
+                    self.assertEqual('True', function.findtext("field[@name='RebootRequired']"))
+                    for name in ('MIN', 'MAX', 'TRIM'):
+                        record = params[f'SERVO{channel}_{name}']
+                        self.assertEqual('800 2200', record.findtext("field[@name='Range']"))
+                        self.assertEqual('PWM', record.findtext("field[@name='Units']"))
+                    direction = params[f'SERVO{channel}_REVERSED']
+                    self.assertEqual([('0', 'Normal'), ('1', 'Reversed')],
+                                     [(v.get('code'), v.text) for v in direction.findall('values/value')])
+                if family == 'Tracker':
+                    for axis in ('PITCH', 'YAW'):
+                        record = params[f'SERVO_{axis}_TYPE']
+                        self.assertEqual([('0', 'Position'), ('1', 'OnOff'), ('2', 'ContinuousRotation')],
+                                         [(v.get('code'), v.text) for v in record.findall('values/value')])
 
     def test_copter_catalog_additions_are_version_exact_read_only_descriptions(self):
         # Snapshot of the original accepted coverage per version. This assertion
