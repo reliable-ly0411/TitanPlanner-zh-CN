@@ -224,6 +224,49 @@ namespace MissionPlannerTests.Utilities
                 InCulture(culture, () => Assert.IsNull(new Fixture().Translate(complete, listOnly: true)));
         });
 
+        [TestMethod]
+        public void FieldHomeInfoPreservesWireNumbersInMessagesOnly() => InCulture("zh-CN", () =>
+        {
+            const string field = "Field Elevation Set: -0m";
+            const string home = "Set HOME to -12.34568 123.4568 at -19.30m";
+            var rover = new Fixture(vehicle: 10, hash: "fb773567", version: 0x040702ff);
+            var plane472 = new Fixture(hash: "fb773567", version: 0x040702ff);
+            foreach (var fixture in new[] { rover, plane472, new Fixture() })
+            {
+                Assert.AreEqual("地面高程已设置：-0m", fixture.Translate(field, listOnly: true));
+                Assert.AreEqual("地面高程已设置：584m", fixture.Translate("Field Elevation Set: 584m", listOnly: true));
+            }
+            Assert.AreEqual("返航点已设置：-12.34568 123.4568，高度 -19.30m", rover.Translate(home, listOnly: true));
+            Assert.AreEqual("返航点已设置：1.234567 -2.345678，高度 0.00m",
+                rover.Translate("Set HOME to 1.234567 -2.345678 at 0.00m", listOnly: true));
+            Assert.AreEqual("返航点已设置：90.00000 180.0000，高度 900000.0m",
+                rover.Translate("Set HOME to 90.00000 180.0000 at 900000.0m", listOnly: true));
+            Assert.IsNull(plane472.Translate(home, listOnly: true));
+            Assert.IsNull(new Fixture().Translate(home, listOnly: true));
+            Assert.IsNull(new Fixture(vehicle: 5, hash: "dbe79216", version: 0x040701ff).Translate(field, listOnly: true));
+            Assert.IsNull(new Fixture(vehicle: 10, hash: "d9c5097c", version: 0x040703ff).Translate(home, listOnly: true));
+            Assert.IsNull(new Fixture(vehicle: 10, hash: "4197cedf", version: 0x040702ff).Translate(field, listOnly: true));
+            Assert.IsNull(rover.Translate(home, severity: 4, listOnly: true));
+            Assert.IsNull(rover.Translate(home, id: 9, listOnly: true));
+            Assert.IsNull(rover.Translate(field, sequence: 1, listOnly: true));
+            Assert.IsNull(rover.Translate(home, packetText: home + "\0x", listOnly: true));
+            foreach (var invalid in new[]
+            {
+                "Field Elevation Set: +8m", "Field Elevation Set: 8.0m", "Field Elevation Set: 8ft",
+                "Failed to Set Field Elevation: Armed", home + " ",
+                home.Replace("-12.34568", "-91.00000"), home.Replace("123.4568", "180.0001"),
+                home.Replace("123.4568", "123.4567890"), home.Replace("-19.30m", "-19,30m"),
+            })
+                Assert.IsNull(rover.Translate(invalid, listOnly: true));
+            foreach (var culture in new[] { "zh-Hans", "en-US" })
+                InCulture(culture, () =>
+                {
+                    var other = new Fixture(vehicle: 10, hash: "fb773567", version: 0x040702ff);
+                    Assert.IsNull(other.Translate(field, listOnly: true));
+                    Assert.IsNull(other.Translate(home, listOnly: true));
+                });
+        });
+
         private static void InCulture(string name, Action run)
         {
             var saved = CultureInfo.CurrentUICulture;
