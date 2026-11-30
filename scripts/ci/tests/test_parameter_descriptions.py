@@ -196,7 +196,7 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(38632, len(descriptions))
+        self.assertEqual(38952, len(descriptions))
         self.assertEqual(9578, len({(f, p) for f, v, p in descriptions}))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
         self.assertEqual({'Copter': 1263, 'Plane': 1255, 'Rover': 677, 'Sub': 1285, 'Tracker': 396},
@@ -268,20 +268,33 @@ class ParameterCatalogTests(unittest.TestCase):
         reused = sum(n['family'] == 'Rover' and '4.6.3' in n['versions'] for n in self.catalog['descriptionReuse'])
         self.assertEqual(len(rover) + reused, source['parameters'])
 
-    def test_tracker_slice_is_pinned_to_read_only_statistics_and_ins_device_ids(self):
+    def test_tracker_slice_is_pinned_to_reviewed_statistics_device_ids_and_rates(self):
         release = self.bundle.find("release[@family='Tracker'][@version='4.7.1']")
         self.assertEqual('4.7.1', release.get('version'))
         self.assertEqual('143350e5806885fd34cd9c710cfbe6f9b758bee0260c5e081bfef6eab05e91fc', release.get('sourceSha256'))
         self.assertEqual('dbe792162d06cab66c3475fd5556bf7a120f119e', release.get('gitSha'))
         params = {p.get('name'): p for p in release.iter('param')}
-        self.assertEqual({'STAT_BOOTCNT', 'STAT_RUNTIME'} | INS_DEVICE_ID_KEYS, set(params))
+        rate_suffixes = ('RAW_SENS', 'EXT_STAT', 'RC_CHAN', 'RAW_CTRL', 'POSITION',
+                         'EXTRA1', 'EXTRA2', 'EXTRA3', 'PARAMS', 'ADSB')
+        rate_keys = {f'MAV{channel}_{suffix}' for channel in range(1, 33) for suffix in rate_suffixes}
+        self.assertEqual({'STAT_BOOTCNT', 'STAT_RUNTIME'} | INS_DEVICE_ID_KEYS | rate_keys, set(params))
+        reviewed_rates = {t['parameter'] for t in self.catalog['translations']
+                          if t['family'] == 'Tracker' and t['field'] == 'Description'
+                          and {'4.7.1', '4.7.2', '4.7.3'} <= set(t['versions'])
+                          and t['parameter'] in rate_keys}
+        self.assertEqual(rate_keys, reviewed_rates)
+        for name in rate_keys:
+            units = None if name.endswith('_EXTRA2') else 'Hz'
+            self.assertEqual(units, params[name].findtext("field[@name='Units']"), name)
+            self.assertEqual('0 50', params[name].findtext("field[@name='Range']"), name)
+            self.assertEqual('True', params[name].findtext("field[@name='RebootRequired']"), name)
         for name, units in [('STAT_BOOTCNT', None), ('STAT_RUNTIME', 's')]:
             self.assertEqual('True', params[name].findtext("field[@name='ReadOnly']"))
             self.assertEqual(units, params[name].findtext("field[@name='Units']"))
             self.assertIsNone(params[name].find('values'))
         notes = [t for t in self.catalog['translations'] if t['family'] == 'Tracker' and '4.7.1' in t['versions']]
-        self.assertEqual(2, len(notes))
-        self.assertEqual({'STAT_BOOTCNT', 'STAT_RUNTIME'}, {t['parameter'] for t in notes})
+        self.assertEqual(322, len(notes))
+        self.assertEqual({'STAT_BOOTCNT', 'STAT_RUNTIME'} | rate_keys, {t['parameter'] for t in notes})
         self.assertTrue(all(t['field'] == 'Description' for t in notes))
         altered = copy.deepcopy(self.bundle)
         altered.find("release[@family='Tracker'][@version='4.7.1']//param[@name='STAT_BOOTCNT']/field[@name='ReadOnly']").text = 'False'
