@@ -32,8 +32,9 @@ namespace MissionPlanner
         }
         private const string Plane444CrashDumpSaved = "Saved crash_dump.bin";
         private const string PlaneGps2UbloxDetection = "GPS 2: detected u-blox";
-        private const int Rover472 = 10;
+        private const int ArduPilot472 = 10;
         private const int Tracker471 = 11;
+        private const string AccelCalibrationPreArm = "PreArm: 3D Accel calibration needed";
         private static readonly Regex UbloxProbe = new Regex(
             @"\AGPS ([12]): probing for u-blox at (38400|57600|115200|230400|460800) baud\z",
             RegexOptions.CultureInvariant);
@@ -79,14 +80,14 @@ namespace MissionPlanner
         private static readonly UTF8Encoding StrictUtf8 = new UTF8Encoding(false, true);
 
         private static bool IsPx4(int version) => version == 2 || version == 5 || version == 6 || version == 9;
-        private static Family FamilyForVersion(int version)
+        private static bool MatchesFirmwareFamily(Family family, int version)
         {
             switch (version)
             {
-                case 0: return Family.Unknown;
-                case Rover472: return Family.Rover;
-                case Tracker471: return Family.Tracker;
-                default: return IsPx4(version) ? Family.Px4 : Family.Plane;
+                case 0: return false;
+                case ArduPilot472: return family == Family.Plane || family == Family.Rover;
+                case Tracker471: return family == Family.Tracker;
+                default: return family == (IsPx4(version) ? Family.Px4 : Family.Plane);
             }
         }
 
@@ -131,7 +132,7 @@ namespace MissionPlanner
                         else if (ver.flight_sw_version == 0x040603ff && ascii == "3fc7011a") version = 4;
                         else if (ver.flight_sw_version == 0x040404ff && ascii == "16b78382") version = 7;
                         else if (ver.flight_sw_version == 0x040507ff && ascii == "0358a9c2") version = 8;
-                        else if (ver.flight_sw_version == 0x040702ff && ascii == "fb773567") version = Rover472;
+                        else if (ver.flight_sw_version == 0x040702ff && ascii == "fb773567") version = ArduPilot472;
                         else if (ver.flight_sw_version == 0x040701ff && ascii == "dbe79216") version = Tracker471;
                         else if (ver.flight_sw_version == 0x010f04ff &&
                                  BinaryPrefix(hash, 0xff, 0x07, 0x04, 0xc4, 0x99)) version = 9;
@@ -203,10 +204,11 @@ namespace MissionPlanner
             (raw == "Barometer 1 calibration complete" || raw == "u-blox supports L5 Band");
 
         // These releases share the INFO serial probe template in AP_GPS/GPS_Backend.cpp.
-        private static Func<string> UbloxProbeTranslation(int version, string raw, byte severity)
+        private static Func<string> UbloxProbeTranslation(State state, string raw, byte severity)
         {
-            if ((version != 1 && version != Rover472 && version != Tracker471) ||
-                severity != (byte)MAVLink.MAV_SEVERITY.INFO || raw == null)
+            bool pinnedProbe = state.Version == 1 || state.Version == Tracker471 ||
+                               (state.Version == ArduPilot472 && state.Heartbeat == Family.Rover);
+            if (!pinnedProbe || severity != (byte)MAVLink.MAV_SEVERITY.INFO || raw == null)
                 return null;
 
             var match = UbloxProbe.Match(raw);
@@ -217,6 +219,20 @@ namespace MissionPlanner
             return () =>
             {
                 var translated = UiText.Format($"GPS {receiver}: probing for u-blox at {baud} baud");
+                return translated == raw ? null : translated;
+            };
+        }
+
+        // The audited Rover, Tracker and Plane builds use the same AP_Arming INS check.
+        private static Func<string> AccelCalibrationTranslation(int version, string raw, byte severity)
+        {
+            if ((version != 1 && version != ArduPilot472 && version != Tracker471) ||
+                severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL || raw != AccelCalibrationPreArm)
+                return null;
+
+            return () =>
+            {
+                var translated = UiText.Translate(AccelCalibrationPreArm);
                 return translated == raw ? null : translated;
             };
         }
@@ -257,7 +273,8 @@ namespace MissionPlanner
             bool diagnostic = IsPinnedDiagnostic(s, row.message, row.severity);
             bool gps2Detection = IsPlaneGps2Detection(s.Version, row.message, row.severity);
             bool pinnedPlaneInfo = IsPinnedPlaneInfo(s.Version, row.message, row.severity);
-            var listTranslation = UbloxProbeTranslation(s.Version, row.message, row.severity);
+            var listTranslation = AccelCalibrationTranslation(s.Version, row.message, row.severity) ??
+                                  UbloxProbeTranslation(s, row.message, row.severity);
             bool px4EstimatorNotice = IsPx4EstimatorNotice(s, row.message, row.severity);
             // PX4 assigns an ID even to a single, NUL-terminated first chunk.
             bool px4FirstChunk = s.Version == 6 && packet.header == 253 && (diagnostic || px4EstimatorNotice);
@@ -280,7 +297,7 @@ namespace MissionPlanner
             // Keep only known supported raw literals, never translated text at receive time.
             bool known = IsPx4(s.Version)
                 ? row.message == Px4BatteryText(s.Version) && row.severity == 2
-                : s.Heartbeat == Family.Plane &&
+                : s.Heartbeat == Family.Plane && s.Version != ArduPilot472 &&
                   ((row.message == "EKF3 IMU0 origin set" && (s.Version == 1 || row.severity == 6)) ||
                    (s.Version == 1 && row.message == "GPS 1: detected u-blox") ||
                    Ekf3TiltAlignmentSuffix(s.Version, row.message, row.severity) != null ||
@@ -294,8 +311,7 @@ namespace MissionPlanner
         }
 
         private bool TryGetVerifiedState(List<(DateTime time, string message, byte severity)> list, out State state)
-            => states.TryGetValue(list, out state) && state.Heartbeat != Family.Unknown &&
-               state.Heartbeat == FamilyForVersion(state.Version) && !state.Conflict;
+            => states.TryGetValue(list, out state) && MatchesFirmwareFamily(state.Heartbeat, state.Version) && !state.Conflict;
 
         private static void RememberRow(State s, (DateTime time, string message, byte severity) row,
             Func<string> listTranslation = null)

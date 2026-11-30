@@ -12553,6 +12553,10 @@ VLAN 标记</value>
     <value>预处理</value>
     <comment>"Pre-process"</comment>
   </data>
+  <data name="a7b1f6760a7fac32f6a4c0e8c41572e902d697613a19da09771e715e21749394" xml:space="preserve">
+    <value>解锁前：需要进行加速度计三维校准</value>
+    <comment>"PreArm: 3D Accel calibration needed"</comment>
+  </data>
   <data name="700d29bcd1baae3fab4ddb4f36465314ea82ea84d848ca66213e71e56e29d725" xml:space="preserve">
     <value>解锁前：检测到 ADS-B 冲突风险</value>
     <comment>"PreArm: ADSB threat detected"</comment>
