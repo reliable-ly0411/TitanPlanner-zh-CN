@@ -20,7 +20,9 @@
 | ArduPilot 4.x Sub / AntennaTracker | 深度、渗漏、推进器和测距，跟踪器位置及目标角度 | 有符号数、定点小数、长消息分片 |
 | Blimp 4.8.0 开发构建 | 官方 SITL 发布标识 6034266b 的失联保护、EKF、机架布局与共用消息 | 独立机型、DEV 标志和哈希 |
 | PX4 1.15.4、1.16.2、1.17.0、1.18.0 | 匹配正式构建的电池 STATUSTEXT。1.17.0 四旋翼另有 EKF2 磁力计参数、GNSS 融合启停、信号欺骗及 EKF2 数据缺失和估计器状态、GNSS 质量和传感器预检消息 | 报文来源证明、严重度门槛与播报去重回放 |
-| PX4 Events | 待接入事件元数据与译文。已有 STATUSTEXT 播报继续可用 | 传统消息回放 |
+| PX4 1.17.0 Events | 同源目录匹配且有已审阅文案的实时事件，沿用现有告警门槛 | 原始 SIH 报文经 Windows UDP 输入，核对语音、语言回退和补传去重 |
+
+实时 [PX4 Events](firmware-message-display.zh-CN.md#px4-结构化事件实时显示) 的已审阅告警按对外严重度和本机语音设置播报。简体中文 2 用已审阅译文，其他语言读解码原文。仅在实时路径完成序号过滤后提交。回放、编号回退及目录中尚未审阅的事件在消息页查看。
 
 PX4 1.17.0 四旋翼复用[已核对的 GNSS 正文、严重度和构建证明](firmware-message-display.zh-CN.md#px4-1170-四旋翼-gnss-消息)。融合停止（WARNING）、信号欺骗（CRITICAL）和[预检时 EKF2 缺少数据](firmware-message-display.zh-CN.md#px4-1170-四旋翼-ekf2-预检消息)（CRITICAL）符合默认的播报门槛。[估计器状态预检的六条 CRITICAL](firmware-message-display.zh-CN.md#px4-1170-四旋翼估计器状态预检)沿用同样的来源和入队条件。融合开始（INFO）在既有门槛允许 INFO 时播报。GNSS 质量预检保留 CRIT 和 WARN 两个来源等级。实时接收和高优先级消息回读共用一次成功入队，来源、等级或正文不符时沿用原文。
 

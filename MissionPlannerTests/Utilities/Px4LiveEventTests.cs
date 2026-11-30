@@ -1,9 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Reflection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MissionPlanner;
 using MissionPlanner.Comms;
+using MissionPlanner.Utilities;
 using static MAVLink;
 
 namespace MissionPlannerTests.Utilities
@@ -63,6 +66,87 @@ namespace MissionPlannerTests.Utilities
                 });
 
             public void Dispose() => Receiver.Dispose();
+        }
+
+        private sealed class Speaker : ISpeech
+        {
+            internal readonly List<string> Accepted = new List<string>();
+            public bool speechEnable { get; set; } = true;
+            public bool IsReady { get; set; } = true;
+            public void SpeakAsync(string text) => Accepted.Add(text);
+            public void SpeakAsyncCancelAll() { }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void ReviewedLiveEventSpeechUsesSelectedSourceSeverityAndLanguage()
+        {
+            const string original = "Navigation error: No valid position estimate";
+            const string row = "[PX4 1/1 arming check] " + original;
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var show = typeof(MAVLinkInterface).GetMethod("ShowPx4LiveEvent", flags);
+            var speaker = new Speaker();
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var previousCulture = CultureInfo.CurrentUICulture;
+            var settings = Settings.Instance;
+            var previousConfig = Settings.config;
+
+            try
+            {
+                Settings.config = new Dictionary<string, string>(previousConfig);
+                settings["speechenable"] = "True";
+                settings["severity"] = "4";
+                MAVLinkInterface.Speech = speaker;
+                using (var link = new Link(readOnly: true))
+                {
+                    var receiver = link.Receiver;
+                    receiver.sysidcurrent = 1;
+                    receiver.compidcurrent = 1;
+                    receiver.speechenabled = true;
+                    var context = typeof(MAVLinkInterface).GetField("px4LiveEvents", flags).GetValue(receiver);
+                    var codec = new MavlinkParse();
+
+                    void Show(byte system, byte severity, string key, string message = row)
+                    {
+                        var frame = codec.GenerateMAVLinkPacket20(MAVLINK_MSG_ID.EVENT,
+                            new mavlink_event_t { arguments = new byte[40] }, sysid: system, compid: 1);
+                        var packet = new MAVLinkMessage(frame, DateTime.UtcNow);
+                        show.Invoke(receiver, new object[] { context, packet, (message, severity, key) });
+                    }
+
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+                    Show(1, 3, original);
+                    Show(1, 6, original);
+                    Show(2, 3, original);
+                    Show(1, 3, null, "[PX4 1/1] EVENT 0x01D31BB9");
+                    speaker.IsReady = false;
+                    Show(1, 3, original);
+                    speaker.IsReady = true;
+                    receiver.speechenabled = false;
+                    Show(1, 3, original);
+                    receiver.speechenabled = true;
+                    settings["speechenable"] = "False";
+                    Show(1, 3, original);
+                    settings["speechenable"] = "True";
+
+                    foreach (var culture in new[] { "zh-Hans", "en-US" })
+                    {
+                        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+                        Show(1, 3, original);
+                    }
+
+                    CollectionAssert.AreEqual(new[] { "导航错误：没有有效的本地位置估计", original, original }, speaker.Accepted);
+                    Assert.AreEqual(row, receiver.MAV.cs.messages.First().message);
+                    Assert.AreEqual((byte)3, receiver.MAV.cs.messages.First().severity);
+                    Assert.IsTrue(string.IsNullOrEmpty(receiver.MAV.cs.messageHigh));
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                CultureInfo.CurrentUICulture = previousCulture;
+                Settings.config = previousConfig;
+            }
         }
 
         [TestMethod]
