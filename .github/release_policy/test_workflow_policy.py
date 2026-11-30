@@ -66,6 +66,28 @@ class WorkflowPolicyTests(unittest.TestCase):
         self.assertIn('cancel-in-progress: false',text)
         self.assertNotIn('workflow_run:',text)
         self.assertNotIn('gh release',text)
+    def test_titan_and_mission_reference_mirror_are_independent(self):
+        if not CONFIG['upstream'].startswith('Titan-'):
+            return
+        titan = workflow('sync-upstream.yml')
+        mission = workflow('sync-missionplanner-mirror.yml')
+        self.assertEqual(titan.count('run: python3 scripts/ci/mirror_upstreams.py'), 1)
+        self.assertIn('run: python3 scripts/ci/mirror_upstreams.py Titanmain\n', titan)
+        self.assertNotIn('missionmain', titan)
+        self.assertNotIn('sync-missionplanner-mirror.yml', titan)
+        self.assertIn('group: release-policy-development', titan)
+        self.assertIn('group: missionplanner-reference-mirror', mission)
+        self.assertIn('run: python3 scripts/ci/mirror_upstreams.py missionmain\n', mission)
+        self.assertIn('    permissions:\n      contents: write\n', mission)
+        self.assertIn("github.ref == 'refs/heads/zh-CN'", mission)
+        self.assertIn("github.repository == 'reliable-ly0411/TitanPlanner-zh-CN'", mission)
+        self.assertIn('schedule:', events('sync-missionplanner-mirror.yml'))
+        self.assertIn('workflow_dispatch:', events('sync-missionplanner-mirror.yml'))
+        for forbidden in ('needs:', 'continue-on-error:', 'release-build.yml', 'gh release',
+                          'workflow_run:', 'workflow_call:', 'push:', 'pull_request:',
+                          'release:', 'secrets.', 'pull-requests: write', 'Titanmain'):
+            self.assertNotIn(forbidden, mission)
+
     def test_exact_manual_promote_does_not_build(self):
         name='promote-release.yml' if CONFIG['upstream'].startswith('Titan-') else 'release.yml'
         text=workflow(name)
