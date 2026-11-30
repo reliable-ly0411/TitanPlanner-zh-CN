@@ -128539,6 +128539,2841 @@
       "englishSha256": "407456325b4136a077f5d2fec8b8e999db966c20a5a9d8f3fd7a726dcc46bb83",
       "recordSha256": "27e6b22b3a87a00a2e2864821f7866dc43e95d9152cb35a28d7399b9194d4cd9",
       "chinese": "支持卫星增强系统的接收机所用的 SBAS 状态。0 停用，1 启用，2 沿用接收机的现有设置。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_PC_ECU_ID",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Node ID to send ECU throttle messages to. Set to zero to disable ECU throttle messages. Set to 255 to broadcast to all ECUs.",
+      "englishSha256": "74f48b1a27067f5206c018b2f0da8049168a75786e6da5ae4d61f34ee1066928",
+      "recordSha256": "41c0ca66005da957a36152ecc50e61c4078422e9493f45e90f5ce0f71dd22e01",
+      "chinese": "Piccolo CAN 发往发动机控制单元（ECU）的油门消息目标节点编号。0 停用此类消息，255 广播给全部 ECU。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_PC_ECU_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Output rate of ECU command messages",
+      "englishSha256": "25827fa81d8d1ebd7fb7052900f62037723f7b32337a5382a1087f0b421e3a74",
+      "recordSha256": "fbf48ce3c618cf17132089ea04c39c18beaa20ee10952ac21df490c6ba0eff1c",
+      "chinese": "Piccolo CAN 发往发动机控制单元（ECU）的命令消息发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_PC_ESC_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Output rate of ESC command messages",
+      "englishSha256": "637db2efba00736a476f659409229898d34163dd1e0e2172d0fd207bddb29588",
+      "recordSha256": "34eaf1c55a56ca1bff4a6dcfe5d62543b0f144b652c12a16cfdb139f3807029b",
+      "chinese": "Piccolo CAN 电调命令消息的发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_PC_SRV_BM",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask defining which servo channels are to be transmitted over Piccolo CAN",
+      "englishSha256": "e9db02041c4dbee94184d2997085a8334db42c790482c31461cfd9e45e4a922c",
+      "recordSha256": "8ee0cbe3477cc88a1d61b8aaa1d18c1a80f563d8922c3feef310e519eafed112",
+      "chinese": "通过 Piccolo CAN 发送舵机命令的通道位掩码。各位与原舵机通道编号对应。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_PC_SRV_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Output rate of servo command messages",
+      "englishSha256": "8d95aaa05a28b049d0cd65b56aff91d04bfc5a5ecfbfc7f70204f40b36bdcbb5",
+      "recordSha256": "4a970c8206f2b330ab79ffd0dd94a54be2faacf4a79200c984871faf1e2721dd",
+      "chinese": "Piccolo CAN 舵机命令消息的发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_PROTOCOL",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Enabling this option starts selected protocol that will use this virtual driver",
+      "englishSha256": "28f8085a188dc22c5bef0c2dac6ecfd8664ae623e3a903abc9e4e7984065f813",
+      "recordSha256": "281dcaf19db113bcaee58143e77516b8e5af61c2c3af70429c766cb2dcc8f972",
+      "chinese": "第 1 个 CAN 虚拟驱动的主协议。0 停用该驱动的协议，其他协议沿用原选项，实际可用后端取决于固件构建。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_PROTOCOL2",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Secondary protocol with 11 bit CAN addressing",
+      "englishSha256": "5526460162e7ba84ff563424cab8bb982eadaa90afbfba6fb29c214aaa5ea00e",
+      "recordSha256": "d94ad3193d5dcdd665441b2694f5fb2895f32943f351dee68ca10ca348c8fbc3",
+      "chinese": "第 1 个 CAN 虚拟驱动使用的辅助协议，采用 11 位 CAN 标识。0 停用辅助协议。DroneCAN 主后端的选项可允许辅助协议发送扩展帧。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_ESC_BM",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask with one set for channel to be transmitted as a ESC command over DroneCAN",
+      "englishSha256": "581f8e8771cc905a92e9429c474028244c1e4bbec5fdd0450022e6b7b1236c23",
+      "recordSha256": "924e9ee053fc01d94f56680293213bef928be982e48ef7b5c7c6e50d7f1bc89e",
+      "chinese": "通过 DroneCAN 发送电调命令的输出通道位掩码。置位的通道按原编号发送电调命令。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_ESC_OF",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Offset for ESC numbering in DroneCAN ESC RawCommand messages. This allows for more efficient packing of ESC command messages. If your ESCs are on servo outputs 5 to 8 and you set this parameter to 4 then the ESC RawCommand will be sent with the first 4 slots filled. This can be used for more efficient usage of CAN bandwidth",
+      "englishSha256": "4c77c8dc786f11adcec4ea7347d3aa85aa32512ff7515fbd10298a1e7563d44f",
+      "recordSha256": "d4425e041edbee344e9881e805b5c512a3437e6cf5e2a3107f71080ec3ec91ad",
+      "chinese": "DroneCAN 电调 RawCommand 消息的输出通道编号偏移。偏移可缩短命令中不用的前导通道槽位，节省总线带宽。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_ESC_RV",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask with one set for each output channel that uses a reversible ESC over DroneCAN. Reversible ESCs use both positive and negative values in RawCommands, with positive commanding the forward direction and negative commanding the reverse direction.",
+      "englishSha256": "c2f3b3f9b4e8aa3202e7231e6c4990c1ca9c57b31d903ddcc29eda0edd6830e4",
+      "recordSha256": "a029c0d61352105d0a36b5df077a077040ea37ecb8132e41a083119af72abdc7",
+      "chinese": "使用可双向转动电调的 DroneCAN 输出通道位掩码。对应 RawCommand 中正值表示正向，负值表示反向。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_NODE",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "DroneCAN node ID used by the driver itself on this network",
+      "englishSha256": "d710a04f4831ae7322a45cbeb634e26914d45fae095d21e52cba477eb2dded3b",
+      "recordSha256": "fce8eb6b02290a6bc0a2e04e899fbd198f33b5a326245a8d47525b1ced879653",
+      "chinese": "第 1 个 CAN 虚拟驱动本身在该 DroneCAN 网络使用的节点编号。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_NTF_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Maximum transmit rate for Notify State Message",
+      "englishSha256": "49f66580792195c65d1f3dac0ba15832b784ce5fa7440ef971f1ed2c34e75241",
+      "recordSha256": "bcc972b9e52abc443550f6819984f84df69b59fb1a218574e18e6a69ff63c73f",
+      "chinese": "DroneCAN 通知状态（Notify State）消息的最大发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Option flags",
+      "englishSha256": "e35623b25bebe7b66f3eac46a334ea5e0fce8a93663b5aaa3325fe83858b4099",
+      "recordSha256": "001a61cf74ef78701541026f6526e4e9c81109d73716d199f16d7bf1d16b5f23",
+      "chinese": "DroneCAN 后端的选项位掩码，涉及动态节点分配、CAN FD、设备消息、统计调试和辅助协议扩展帧。各位含义沿用原标签和编号。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_POOL",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Amount of memory in bytes to allocate for the DroneCAN memory pool. More memory is needed for higher CAN bus loads",
+      "englishSha256": "0887c6f7eb129d2f3ba17b3b0be3dd8f198a5b694dd23f65630adc9dbb2ccd00",
+      "recordSha256": "f054abbfb2827cd2f2b246af398ed68271150c7702ab883967d55d3bd86ecc27",
+      "chinese": "分配给 DroneCAN 的内存池大小，单位为字节。总线负载较高时需要更多内存。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_RLY_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Maximum transmit rate for relay outputs, note that this rate is per message each message does 1 relay, so if with more relays will take longer to update at the same rate, a extra message will be sent when a relay changes state",
+      "englishSha256": "4a17c51573ce6422f791f95596f42a53397b47262551a4cd01de4d1e077a9985",
+      "recordSha256": "27fea9af487925d4abd4095d2863602dadaed73a1a178be3f2cf4aca3a5bfcf3",
+      "chinese": "DroneCAN 继电器周期消息的最大发送频率，单位为 Hz。每条消息只更新一个继电器，数量越多，轮询一遍越久。0 停用周期发送，继电器状态变更时仍会额外发送消息。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_S1_BD",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial baud rate on remote CAN node",
+      "englishSha256": "1c4352c1c5017f2bf15f269f33b6d4a4ff8751bae0469cfa3ea55b55d586a1dd",
+      "recordSha256": "64ca4e9c23c64fad7242bcdc91e907610d3dec2a1f271cb99842c298fb531543",
+      "chinese": "第 1 个 DroneCAN 虚拟串口在远端节点使用的波特率。参数编码和实际波特率的对应关系沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_S1_IDX",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial port number on remote CAN node",
+      "englishSha256": "62527f89cc7a5b5a5d80b8276840fc1cd42037d6372bc8e1d45025d7a389f30a",
+      "recordSha256": "8dd5c242c9033d7d9b02db2c6069028a84996e92e74c9cf553b60cde7b6fda41",
+      "chinese": "第 1 个 DroneCAN 虚拟串口在远端节点对应的串口编号。−1 停用该串口，端口编号以远端节点为准。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_S1_NOD",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN remote node number for serial port",
+      "englishSha256": "a67694fb4dff81d02cbc3c29a15b9b42fa521cc851999f08fc2a4ef7ba8d8172",
+      "recordSha256": "880defa079c1bd46f08362c94c042bb891eb7ef6c3ad06ba213fc763bb3354aa",
+      "chinese": "第 1 个 DroneCAN 虚拟串口所连接的远端 CAN 节点编号。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_S1_PRO",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial protocol of DroneCAN serial port",
+      "englishSha256": "06e0495b2a9d397d06c212c8718da397bc75fe4d58bf8af3eb62f3a2d6adb184",
+      "recordSha256": "6855cbe83a6e0895d890f81d626c26d249e7118eec6af8b4933da03f87b8d6a2",
+      "chinese": "第 1 个 DroneCAN 虚拟串口的串行协议。协议及编号沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_S2_BD",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial baud rate on remote CAN node",
+      "englishSha256": "1c4352c1c5017f2bf15f269f33b6d4a4ff8751bae0469cfa3ea55b55d586a1dd",
+      "recordSha256": "f36be18d072d449fc2f6973b587575cc84e8ac23ba90510226a64886f748f848",
+      "chinese": "第 2 个 DroneCAN 虚拟串口在远端节点使用的波特率。参数编码和实际波特率的对应关系沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_S2_IDX",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial port number on remote CAN node",
+      "englishSha256": "62527f89cc7a5b5a5d80b8276840fc1cd42037d6372bc8e1d45025d7a389f30a",
+      "recordSha256": "711cd6ef9bf7fddacee6f37a4570dff821a37a37c64f6e9f6e03e511eeaa1307",
+      "chinese": "第 2 个 DroneCAN 虚拟串口在远端节点对应的串口编号。−1 停用该串口，端口编号以远端节点为准。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_S2_NOD",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN remote node number for serial port",
+      "englishSha256": "a67694fb4dff81d02cbc3c29a15b9b42fa521cc851999f08fc2a4ef7ba8d8172",
+      "recordSha256": "bc1199bc60d11464b7b695b2029928cc0624b76089dc3dc33313ca5ba9ca87c6",
+      "chinese": "第 2 个 DroneCAN 虚拟串口所连接的远端 CAN 节点编号。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_S2_PRO",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial protocol of DroneCAN serial port",
+      "englishSha256": "06e0495b2a9d397d06c212c8718da397bc75fe4d58bf8af3eb62f3a2d6adb184",
+      "recordSha256": "507f5522259e511126eeaa56c4c20186183633704e9924723149f38262cd2e90",
+      "chinese": "第 2 个 DroneCAN 虚拟串口的串行协议。协议及编号沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_S3_BD",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial baud rate on remote CAN node",
+      "englishSha256": "1c4352c1c5017f2bf15f269f33b6d4a4ff8751bae0469cfa3ea55b55d586a1dd",
+      "recordSha256": "5118289b32ed779f7ad592f97c29f49ccca84f6f6d93927339328ed905842e7e",
+      "chinese": "第 3 个 DroneCAN 虚拟串口在远端节点使用的波特率。参数编码和实际波特率的对应关系沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_S3_IDX",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial port number on remote CAN node",
+      "englishSha256": "62527f89cc7a5b5a5d80b8276840fc1cd42037d6372bc8e1d45025d7a389f30a",
+      "recordSha256": "555e273353f7f233ee7fec3f36af6bb28be03e6631c577969be4fc60d8ddc97a",
+      "chinese": "第 3 个 DroneCAN 虚拟串口在远端节点对应的串口编号。−1 停用该串口，端口编号以远端节点为准。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_S3_NOD",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN node number for serial port",
+      "englishSha256": "684f31e5f4e0ba2c9c5aa59dd434e305a1f2ee748de0e545378ef959922a0b36",
+      "recordSha256": "638dcd293aea309ffaf6ce6dbabe7c189f21b53ab146964041990e7f98829f04",
+      "chinese": "第 3 个 DroneCAN 虚拟串口所连接的远端 CAN 节点编号。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_S3_PRO",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial protocol of DroneCAN serial port",
+      "englishSha256": "06e0495b2a9d397d06c212c8718da397bc75fe4d58bf8af3eb62f3a2d6adb184",
+      "recordSha256": "afaa99673d84ef2cccad5f1ad7ca8ec05edac896cd52cffc5ed3e5b6b996c662",
+      "chinese": "第 3 个 DroneCAN 虚拟串口的串行协议。协议及编号沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_SER_EN",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Enable DroneCAN virtual serial ports",
+      "englishSha256": "986b53330a797ea6711645a341bd37d0755f0df251d4c92d1117a39d4db8468c",
+      "recordSha256": "13b90fe6515c58143f8fd04a1432d04a74eba90a7ba0745cd2f32a28383ce45f",
+      "chinese": "是否启用 DroneCAN 虚拟串口。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_SRV_BM",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask with one set for channel to be transmitted as a servo command over DroneCAN",
+      "englishSha256": "1ebe72419c0620708a7e6183d20cc7275913d08825a1404d1f772eab085f1169",
+      "recordSha256": "aa9049e7cf0b8e807171a968d2b9ff568bed2eae3369413e146eb04743841d42",
+      "chinese": "通过 DroneCAN 发送舵机命令的输出通道位掩码。置位的通道按原编号发送舵机命令。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D1_UC_SRV_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Maximum transmit rate for servo outputs",
+      "englishSha256": "eccdf27ee6b8e8ef3a7d044124c9037a3eda8be6dd13629fd078ae4bb6874f3c",
+      "recordSha256": "63fde86b921fb758974288b20449ab848cf09b5d68396dbe4a999b8ee7cfcb76",
+      "chinese": "DroneCAN 舵机输出的最大发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_PC_ECU_ID",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Node ID to send ECU throttle messages to. Set to zero to disable ECU throttle messages. Set to 255 to broadcast to all ECUs.",
+      "englishSha256": "74f48b1a27067f5206c018b2f0da8049168a75786e6da5ae4d61f34ee1066928",
+      "recordSha256": "278238368b71bfa76ce18cdf683badeb6ceb5d67e160e18ea9e72a89dedcd70d",
+      "chinese": "Piccolo CAN 发往发动机控制单元（ECU）的油门消息目标节点编号。0 停用此类消息，255 广播给全部 ECU。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_PC_ECU_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Output rate of ECU command messages",
+      "englishSha256": "25827fa81d8d1ebd7fb7052900f62037723f7b32337a5382a1087f0b421e3a74",
+      "recordSha256": "69296e4e2d74b18674d5f751cc40e3db7b50ab7ca3304494a477ba0c6efabc26",
+      "chinese": "Piccolo CAN 发往发动机控制单元（ECU）的命令消息发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_PC_ESC_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Output rate of ESC command messages",
+      "englishSha256": "637db2efba00736a476f659409229898d34163dd1e0e2172d0fd207bddb29588",
+      "recordSha256": "1686d10ce4569cb76d52bd0e792134c68ac5001d08f1633f14219dc25174a63f",
+      "chinese": "Piccolo CAN 电调命令消息的发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_PC_SRV_BM",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask defining which servo channels are to be transmitted over Piccolo CAN",
+      "englishSha256": "e9db02041c4dbee94184d2997085a8334db42c790482c31461cfd9e45e4a922c",
+      "recordSha256": "6415b4f5635b92aa70ac468cc0fd8c276615b0f5c3fd8b52248336b830fef437",
+      "chinese": "通过 Piccolo CAN 发送舵机命令的通道位掩码。各位与原舵机通道编号对应。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_PC_SRV_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Output rate of servo command messages",
+      "englishSha256": "8d95aaa05a28b049d0cd65b56aff91d04bfc5a5ecfbfc7f70204f40b36bdcbb5",
+      "recordSha256": "89ffbd675427cd78ea146eb187742a4e559a593e6f73be068a70b2d097af9546",
+      "chinese": "Piccolo CAN 舵机命令消息的发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_PROTOCOL",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Enabling this option starts selected protocol that will use this virtual driver",
+      "englishSha256": "28f8085a188dc22c5bef0c2dac6ecfd8664ae623e3a903abc9e4e7984065f813",
+      "recordSha256": "16ebc55fe698e1e9022aedc197e62c2c232066c2626650963fce34d836c67746",
+      "chinese": "第 2 个 CAN 虚拟驱动的主协议。0 停用该驱动的协议，其他协议沿用原选项，实际可用后端取决于固件构建。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_PROTOCOL2",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Secondary protocol with 11 bit CAN addressing",
+      "englishSha256": "5526460162e7ba84ff563424cab8bb982eadaa90afbfba6fb29c214aaa5ea00e",
+      "recordSha256": "21461d8f76a3cf5974b7468e0f4c21fcc019a7332d8855d664932f8673b3b2c6",
+      "chinese": "第 2 个 CAN 虚拟驱动使用的辅助协议，采用 11 位 CAN 标识。0 停用辅助协议。DroneCAN 主后端的选项可允许辅助协议发送扩展帧。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_ESC_BM",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask with one set for channel to be transmitted as a ESC command over DroneCAN",
+      "englishSha256": "581f8e8771cc905a92e9429c474028244c1e4bbec5fdd0450022e6b7b1236c23",
+      "recordSha256": "3c8600ee36de07256b737fc22944fe9a75b25776b0b4dfbed3fa5c4815d444be",
+      "chinese": "通过 DroneCAN 发送电调命令的输出通道位掩码。置位的通道按原编号发送电调命令。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_ESC_OF",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Offset for ESC numbering in DroneCAN ESC RawCommand messages. This allows for more efficient packing of ESC command messages. If your ESCs are on servo outputs 5 to 8 and you set this parameter to 4 then the ESC RawCommand will be sent with the first 4 slots filled. This can be used for more efficient usage of CAN bandwidth",
+      "englishSha256": "4c77c8dc786f11adcec4ea7347d3aa85aa32512ff7515fbd10298a1e7563d44f",
+      "recordSha256": "089ad46a1160b1460154fdb1eefba78ee87a019fac0064dbe82add18f49cea83",
+      "chinese": "DroneCAN 电调 RawCommand 消息的输出通道编号偏移。偏移可缩短命令中不用的前导通道槽位，节省总线带宽。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_ESC_RV",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask with one set for each output channel that uses a reversible ESC over DroneCAN. Reversible ESCs use both positive and negative values in RawCommands, with positive commanding the forward direction and negative commanding the reverse direction.",
+      "englishSha256": "c2f3b3f9b4e8aa3202e7231e6c4990c1ca9c57b31d903ddcc29eda0edd6830e4",
+      "recordSha256": "bc3b0ae512e53403ffd201485506e219f6adeace998df68adae18f9ffa5a63db",
+      "chinese": "使用可双向转动电调的 DroneCAN 输出通道位掩码。对应 RawCommand 中正值表示正向，负值表示反向。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_NODE",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "DroneCAN node ID used by the driver itself on this network",
+      "englishSha256": "d710a04f4831ae7322a45cbeb634e26914d45fae095d21e52cba477eb2dded3b",
+      "recordSha256": "d0894ccb898c5564231fe6e3e6d5ada7da0716a6d2aeaaa94ecd54cf6deccada",
+      "chinese": "第 2 个 CAN 虚拟驱动本身在该 DroneCAN 网络使用的节点编号。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_NTF_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Maximum transmit rate for Notify State Message",
+      "englishSha256": "49f66580792195c65d1f3dac0ba15832b784ce5fa7440ef971f1ed2c34e75241",
+      "recordSha256": "5eb00150315593ed8e6db289d67832189320dfd4e4e44aa5248d06c2aeee2c56",
+      "chinese": "DroneCAN 通知状态（Notify State）消息的最大发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Option flags",
+      "englishSha256": "e35623b25bebe7b66f3eac46a334ea5e0fce8a93663b5aaa3325fe83858b4099",
+      "recordSha256": "520772d874673354dbdc029532a43fd5be4ed88453614c1007bae02d002ef45f",
+      "chinese": "DroneCAN 后端的选项位掩码，涉及动态节点分配、CAN FD、设备消息、统计调试和辅助协议扩展帧。各位含义沿用原标签和编号。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_POOL",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Amount of memory in bytes to allocate for the DroneCAN memory pool. More memory is needed for higher CAN bus loads",
+      "englishSha256": "0887c6f7eb129d2f3ba17b3b0be3dd8f198a5b694dd23f65630adc9dbb2ccd00",
+      "recordSha256": "25bcc0c3dc9c6a49403419ff14b261798dc1d8cc574d4fdf3de7b5397134c4e4",
+      "chinese": "分配给 DroneCAN 的内存池大小，单位为字节。总线负载较高时需要更多内存。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_RLY_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Maximum transmit rate for relay outputs, note that this rate is per message each message does 1 relay, so if with more relays will take longer to update at the same rate, a extra message will be sent when a relay changes state",
+      "englishSha256": "4a17c51573ce6422f791f95596f42a53397b47262551a4cd01de4d1e077a9985",
+      "recordSha256": "6a01c1250bd4975a749e76215b72884bc17d88776750bf47bb6e19388eaa7f41",
+      "chinese": "DroneCAN 继电器周期消息的最大发送频率，单位为 Hz。每条消息只更新一个继电器，数量越多，轮询一遍越久。0 停用周期发送，继电器状态变更时仍会额外发送消息。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_S1_BD",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial baud rate on remote CAN node",
+      "englishSha256": "1c4352c1c5017f2bf15f269f33b6d4a4ff8751bae0469cfa3ea55b55d586a1dd",
+      "recordSha256": "9a3c0ee47cfbcd491c0e5a845c11d076794d9b5d61d8a7fe2fd3f7d11ede0dbe",
+      "chinese": "第 1 个 DroneCAN 虚拟串口在远端节点使用的波特率。参数编码和实际波特率的对应关系沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_S1_IDX",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial port number on remote CAN node",
+      "englishSha256": "62527f89cc7a5b5a5d80b8276840fc1cd42037d6372bc8e1d45025d7a389f30a",
+      "recordSha256": "ba6fd95f1585a8d53a6856fa3da09dee9c3cd72ab46eb4b1d4354ca83f01aef3",
+      "chinese": "第 1 个 DroneCAN 虚拟串口在远端节点对应的串口编号。−1 停用该串口，端口编号以远端节点为准。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_S1_NOD",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN remote node number for serial port",
+      "englishSha256": "a67694fb4dff81d02cbc3c29a15b9b42fa521cc851999f08fc2a4ef7ba8d8172",
+      "recordSha256": "7be8329567178332963ff8baf7ad3122fef065bcf39da21cba90129234584379",
+      "chinese": "第 1 个 DroneCAN 虚拟串口所连接的远端 CAN 节点编号。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_S1_PRO",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial protocol of DroneCAN serial port",
+      "englishSha256": "06e0495b2a9d397d06c212c8718da397bc75fe4d58bf8af3eb62f3a2d6adb184",
+      "recordSha256": "3827244649546453a78716fad292bd5fc52cdd157ad6cee7f1fb34a024977360",
+      "chinese": "第 1 个 DroneCAN 虚拟串口的串行协议。协议及编号沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_S2_BD",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial baud rate on remote CAN node",
+      "englishSha256": "1c4352c1c5017f2bf15f269f33b6d4a4ff8751bae0469cfa3ea55b55d586a1dd",
+      "recordSha256": "8d315b8d068fabd75050b8407bb9599a5ddd89a6771db4e054b3185e33c9b8dd",
+      "chinese": "第 2 个 DroneCAN 虚拟串口在远端节点使用的波特率。参数编码和实际波特率的对应关系沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_S2_IDX",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial port number on remote CAN node",
+      "englishSha256": "62527f89cc7a5b5a5d80b8276840fc1cd42037d6372bc8e1d45025d7a389f30a",
+      "recordSha256": "7815a5df9378214f1687437b8be93faa2d04d3ed4e5b8615200a10a817058be0",
+      "chinese": "第 2 个 DroneCAN 虚拟串口在远端节点对应的串口编号。−1 停用该串口，端口编号以远端节点为准。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_S2_NOD",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN remote node number for serial port",
+      "englishSha256": "a67694fb4dff81d02cbc3c29a15b9b42fa521cc851999f08fc2a4ef7ba8d8172",
+      "recordSha256": "bba1be01bdcba1092e6a39bee00b05cd2d5a9603908e0ee52f50506f38b5e60b",
+      "chinese": "第 2 个 DroneCAN 虚拟串口所连接的远端 CAN 节点编号。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_S2_PRO",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial protocol of DroneCAN serial port",
+      "englishSha256": "06e0495b2a9d397d06c212c8718da397bc75fe4d58bf8af3eb62f3a2d6adb184",
+      "recordSha256": "7cbbccce35644a5c01ba08d8831caf83669d74bca6a79d0a9bcc6d4c16aaee72",
+      "chinese": "第 2 个 DroneCAN 虚拟串口的串行协议。协议及编号沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_S3_BD",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial baud rate on remote CAN node",
+      "englishSha256": "1c4352c1c5017f2bf15f269f33b6d4a4ff8751bae0469cfa3ea55b55d586a1dd",
+      "recordSha256": "95c79abff59bdd68dfc3df9df391ff8a348ee540fd3d30adc213d62e1af932aa",
+      "chinese": "第 3 个 DroneCAN 虚拟串口在远端节点使用的波特率。参数编码和实际波特率的对应关系沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_S3_IDX",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial port number on remote CAN node",
+      "englishSha256": "62527f89cc7a5b5a5d80b8276840fc1cd42037d6372bc8e1d45025d7a389f30a",
+      "recordSha256": "7387d8512c102203df3bd4ab151eb963e41d21a625054ed158e106e89c1b3dcc",
+      "chinese": "第 3 个 DroneCAN 虚拟串口在远端节点对应的串口编号。−1 停用该串口，端口编号以远端节点为准。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_S3_NOD",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN node number for serial port",
+      "englishSha256": "684f31e5f4e0ba2c9c5aa59dd434e305a1f2ee748de0e545378ef959922a0b36",
+      "recordSha256": "0ef7a00b3e68eeada343d02ae20c627456c27280d09379073fa615b679c80ec9",
+      "chinese": "第 3 个 DroneCAN 虚拟串口所连接的远端 CAN 节点编号。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_S3_PRO",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial protocol of DroneCAN serial port",
+      "englishSha256": "06e0495b2a9d397d06c212c8718da397bc75fe4d58bf8af3eb62f3a2d6adb184",
+      "recordSha256": "3a19489e30b26e9c039375ed0c77785656399ba8f17e80575ee12c167c0c4db6",
+      "chinese": "第 3 个 DroneCAN 虚拟串口的串行协议。协议及编号沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_SER_EN",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Enable DroneCAN virtual serial ports",
+      "englishSha256": "986b53330a797ea6711645a341bd37d0755f0df251d4c92d1117a39d4db8468c",
+      "recordSha256": "eb02d488736965d1e318c657371f8c8ab80fde46cb332a282683a114ca42650c",
+      "chinese": "是否启用 DroneCAN 虚拟串口。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_SRV_BM",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask with one set for channel to be transmitted as a servo command over DroneCAN",
+      "englishSha256": "1ebe72419c0620708a7e6183d20cc7275913d08825a1404d1f772eab085f1169",
+      "recordSha256": "808f8e0a8ad11c3a03cbb55904c7e379a0ccbb0a9f3711fb38bd8e2fb3303ba9",
+      "chinese": "通过 DroneCAN 发送舵机命令的输出通道位掩码。置位的通道按原编号发送舵机命令。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D2_UC_SRV_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Maximum transmit rate for servo outputs",
+      "englishSha256": "eccdf27ee6b8e8ef3a7d044124c9037a3eda8be6dd13629fd078ae4bb6874f3c",
+      "recordSha256": "72958d64be1fee45126d5f6f3df293a4afa7ef430c61c6f14c83c4f718b8a5f9",
+      "chinese": "DroneCAN 舵机输出的最大发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_PC_ECU_ID",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Node ID to send ECU throttle messages to. Set to zero to disable ECU throttle messages. Set to 255 to broadcast to all ECUs.",
+      "englishSha256": "74f48b1a27067f5206c018b2f0da8049168a75786e6da5ae4d61f34ee1066928",
+      "recordSha256": "84ba21c178963b4d9b132ac0caec48f909ddf501998c016f85d5b67eae3d3925",
+      "chinese": "Piccolo CAN 发往发动机控制单元（ECU）的油门消息目标节点编号。0 停用此类消息，255 广播给全部 ECU。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_PC_ECU_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Output rate of ECU command messages",
+      "englishSha256": "25827fa81d8d1ebd7fb7052900f62037723f7b32337a5382a1087f0b421e3a74",
+      "recordSha256": "1a4850ae0705a4631756f2822087aae577adb91bbc040078cedd4d75aaed1201",
+      "chinese": "Piccolo CAN 发往发动机控制单元（ECU）的命令消息发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_PC_ESC_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Output rate of ESC command messages",
+      "englishSha256": "637db2efba00736a476f659409229898d34163dd1e0e2172d0fd207bddb29588",
+      "recordSha256": "4b19e905b3cac638d11bec381f61407103baf381afeec085305eb4e66c6e0e4b",
+      "chinese": "Piccolo CAN 电调命令消息的发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_PC_SRV_BM",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask defining which servo channels are to be transmitted over Piccolo CAN",
+      "englishSha256": "e9db02041c4dbee94184d2997085a8334db42c790482c31461cfd9e45e4a922c",
+      "recordSha256": "8391e718aa18a97fe72c7af5ef511dffc32874cc6ff6083edda67768a79bf4d8",
+      "chinese": "通过 Piccolo CAN 发送舵机命令的通道位掩码。各位与原舵机通道编号对应。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_PC_SRV_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Output rate of servo command messages",
+      "englishSha256": "8d95aaa05a28b049d0cd65b56aff91d04bfc5a5ecfbfc7f70204f40b36bdcbb5",
+      "recordSha256": "73f2ad9ed3f7ea4e6456cd71410563b3c4444f6019f148d25f2fd861b4122ca3",
+      "chinese": "Piccolo CAN 舵机命令消息的发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_PROTOCOL",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Enabling this option starts selected protocol that will use this virtual driver",
+      "englishSha256": "28f8085a188dc22c5bef0c2dac6ecfd8664ae623e3a903abc9e4e7984065f813",
+      "recordSha256": "04029f374fac7355b16cbb95008f26e6c401a60d1ca83417c91f0117fa4cb551",
+      "chinese": "第 3 个 CAN 虚拟驱动的主协议。0 停用该驱动的协议，其他协议沿用原选项，实际可用后端取决于固件构建。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_PROTOCOL2",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Secondary protocol with 11 bit CAN addressing",
+      "englishSha256": "5526460162e7ba84ff563424cab8bb982eadaa90afbfba6fb29c214aaa5ea00e",
+      "recordSha256": "81652af489713d20fd19d594f6171070e5ca125ee6b9ee73901bce142aa2b647",
+      "chinese": "第 3 个 CAN 虚拟驱动使用的辅助协议，采用 11 位 CAN 标识。0 停用辅助协议。DroneCAN 主后端的选项可允许辅助协议发送扩展帧。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_ESC_BM",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask with one set for channel to be transmitted as a ESC command over DroneCAN",
+      "englishSha256": "581f8e8771cc905a92e9429c474028244c1e4bbec5fdd0450022e6b7b1236c23",
+      "recordSha256": "4a454561cc4de281f182a2bec73699346df7a8d644f8e47fce6cfaa946710c9d",
+      "chinese": "通过 DroneCAN 发送电调命令的输出通道位掩码。置位的通道按原编号发送电调命令。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_ESC_OF",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Offset for ESC numbering in DroneCAN ESC RawCommand messages. This allows for more efficient packing of ESC command messages. If your ESCs are on servo outputs 5 to 8 and you set this parameter to 4 then the ESC RawCommand will be sent with the first 4 slots filled. This can be used for more efficient usage of CAN bandwidth",
+      "englishSha256": "4c77c8dc786f11adcec4ea7347d3aa85aa32512ff7515fbd10298a1e7563d44f",
+      "recordSha256": "e0f1fa68fdae37f2f43eaeae968935699bd88866c54695b3588cc9bc0227932f",
+      "chinese": "DroneCAN 电调 RawCommand 消息的输出通道编号偏移。偏移可缩短命令中不用的前导通道槽位，节省总线带宽。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_ESC_RV",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask with one set for each output channel that uses a reversible ESC over DroneCAN. Reversible ESCs use both positive and negative values in RawCommands, with positive commanding the forward direction and negative commanding the reverse direction.",
+      "englishSha256": "c2f3b3f9b4e8aa3202e7231e6c4990c1ca9c57b31d903ddcc29eda0edd6830e4",
+      "recordSha256": "7c879ec985b2133809e376535effc3307d43168969e1cc1dce213aa15acd40b6",
+      "chinese": "使用可双向转动电调的 DroneCAN 输出通道位掩码。对应 RawCommand 中正值表示正向，负值表示反向。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_NODE",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "DroneCAN node ID used by the driver itself on this network",
+      "englishSha256": "d710a04f4831ae7322a45cbeb634e26914d45fae095d21e52cba477eb2dded3b",
+      "recordSha256": "b2cb93b985f3bf4710dd079eee0aa558428d3321d0f29f4a5d8f3be35d88e243",
+      "chinese": "第 3 个 CAN 虚拟驱动本身在该 DroneCAN 网络使用的节点编号。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_NTF_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Maximum transmit rate for Notify State Message",
+      "englishSha256": "49f66580792195c65d1f3dac0ba15832b784ce5fa7440ef971f1ed2c34e75241",
+      "recordSha256": "e4f7fdcef12aeaf099cc420deb2be9a57b9095c97fd5b04828e33aceda1f7127",
+      "chinese": "DroneCAN 通知状态（Notify State）消息的最大发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Option flags",
+      "englishSha256": "e35623b25bebe7b66f3eac46a334ea5e0fce8a93663b5aaa3325fe83858b4099",
+      "recordSha256": "9260968285d25a222d6a4c30197a8a86697fd048aba60d99439e5352d0c89ddc",
+      "chinese": "DroneCAN 后端的选项位掩码，涉及动态节点分配、CAN FD、设备消息、统计调试和辅助协议扩展帧。各位含义沿用原标签和编号。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_POOL",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Amount of memory in bytes to allocate for the DroneCAN memory pool. More memory is needed for higher CAN bus loads",
+      "englishSha256": "0887c6f7eb129d2f3ba17b3b0be3dd8f198a5b694dd23f65630adc9dbb2ccd00",
+      "recordSha256": "0c1986153c50fcb912bca5d14fa89fb96485c362c718ffae2243c00dcbc404af",
+      "chinese": "分配给 DroneCAN 的内存池大小，单位为字节。总线负载较高时需要更多内存。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_RLY_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Maximum transmit rate for relay outputs, note that this rate is per message each message does 1 relay, so if with more relays will take longer to update at the same rate, a extra message will be sent when a relay changes state",
+      "englishSha256": "4a17c51573ce6422f791f95596f42a53397b47262551a4cd01de4d1e077a9985",
+      "recordSha256": "985dae750c30fe8cf076e29e6185d009a6ae1cf3316015ad74a5282bcfba6adf",
+      "chinese": "DroneCAN 继电器周期消息的最大发送频率，单位为 Hz。每条消息只更新一个继电器，数量越多，轮询一遍越久。0 停用周期发送，继电器状态变更时仍会额外发送消息。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_S1_BD",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial baud rate on remote CAN node",
+      "englishSha256": "1c4352c1c5017f2bf15f269f33b6d4a4ff8751bae0469cfa3ea55b55d586a1dd",
+      "recordSha256": "952e6a78cf10d99577e3d00e14e09a175f39dc11cd7a6833089bafe2647706e3",
+      "chinese": "第 1 个 DroneCAN 虚拟串口在远端节点使用的波特率。参数编码和实际波特率的对应关系沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_S1_IDX",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial port number on remote CAN node",
+      "englishSha256": "62527f89cc7a5b5a5d80b8276840fc1cd42037d6372bc8e1d45025d7a389f30a",
+      "recordSha256": "e2655fa0219ad557881ac055de9350fea2dedf02942532c9f5ad60701e232ba3",
+      "chinese": "第 1 个 DroneCAN 虚拟串口在远端节点对应的串口编号。−1 停用该串口，端口编号以远端节点为准。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_S1_NOD",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN remote node number for serial port",
+      "englishSha256": "a67694fb4dff81d02cbc3c29a15b9b42fa521cc851999f08fc2a4ef7ba8d8172",
+      "recordSha256": "dbd3c2f1caf6f3011d12af5ded66bf492a4d9a1a931b682dfb9caf89778d829c",
+      "chinese": "第 1 个 DroneCAN 虚拟串口所连接的远端 CAN 节点编号。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_S1_PRO",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial protocol of DroneCAN serial port",
+      "englishSha256": "06e0495b2a9d397d06c212c8718da397bc75fe4d58bf8af3eb62f3a2d6adb184",
+      "recordSha256": "0a0c23464c749e760846433ef62dfdddb58099eafcb87ca67531d1b095b3db9b",
+      "chinese": "第 1 个 DroneCAN 虚拟串口的串行协议。协议及编号沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_S2_BD",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial baud rate on remote CAN node",
+      "englishSha256": "1c4352c1c5017f2bf15f269f33b6d4a4ff8751bae0469cfa3ea55b55d586a1dd",
+      "recordSha256": "7fc984d78b4ce4f167a74ce52b05283e5860374aeb380d794fefaa2af0523c2f",
+      "chinese": "第 2 个 DroneCAN 虚拟串口在远端节点使用的波特率。参数编码和实际波特率的对应关系沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_S2_IDX",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial port number on remote CAN node",
+      "englishSha256": "62527f89cc7a5b5a5d80b8276840fc1cd42037d6372bc8e1d45025d7a389f30a",
+      "recordSha256": "6cb1ea6e69b75af01b404e4db1171fba5e12e22ec8066db6f0aa7c095be94243",
+      "chinese": "第 2 个 DroneCAN 虚拟串口在远端节点对应的串口编号。−1 停用该串口，端口编号以远端节点为准。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_S2_NOD",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN remote node number for serial port",
+      "englishSha256": "a67694fb4dff81d02cbc3c29a15b9b42fa521cc851999f08fc2a4ef7ba8d8172",
+      "recordSha256": "d43f4c888c2066c642bd7316197369b4fa30a41ed80c020ebb84ed69838b9dc3",
+      "chinese": "第 2 个 DroneCAN 虚拟串口所连接的远端 CAN 节点编号。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_S2_PRO",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial protocol of DroneCAN serial port",
+      "englishSha256": "06e0495b2a9d397d06c212c8718da397bc75fe4d58bf8af3eb62f3a2d6adb184",
+      "recordSha256": "27c86000111a9415ef1e21d548837eddc1b0f8bf8775ac7abc8b34f4f52e10b5",
+      "chinese": "第 2 个 DroneCAN 虚拟串口的串行协议。协议及编号沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_S3_BD",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial baud rate on remote CAN node",
+      "englishSha256": "1c4352c1c5017f2bf15f269f33b6d4a4ff8751bae0469cfa3ea55b55d586a1dd",
+      "recordSha256": "7fbf934db151f2f16be7570abcb2d71e4cb8c24e481a601f8762fb2e54c53713",
+      "chinese": "第 3 个 DroneCAN 虚拟串口在远端节点使用的波特率。参数编码和实际波特率的对应关系沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_S3_IDX",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial port number on remote CAN node",
+      "englishSha256": "62527f89cc7a5b5a5d80b8276840fc1cd42037d6372bc8e1d45025d7a389f30a",
+      "recordSha256": "d48fb75ca406556de42eb41d573a67d17e08cdc54269b310a7ccb4e1f3f89d15",
+      "chinese": "第 3 个 DroneCAN 虚拟串口在远端节点对应的串口编号。−1 停用该串口，端口编号以远端节点为准。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_S3_NOD",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN node number for serial port",
+      "englishSha256": "684f31e5f4e0ba2c9c5aa59dd434e305a1f2ee748de0e545378ef959922a0b36",
+      "recordSha256": "4a08ec968d81a366ce84767cc266845c10836f528cd1f0364de638edbcf20742",
+      "chinese": "第 3 个 DroneCAN 虚拟串口所连接的远端 CAN 节点编号。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_S3_PRO",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial protocol of DroneCAN serial port",
+      "englishSha256": "06e0495b2a9d397d06c212c8718da397bc75fe4d58bf8af3eb62f3a2d6adb184",
+      "recordSha256": "c25a20ba51fe7460e6ca38f6e53433efd9620ea76cf3827cac507e5d5f4a6069",
+      "chinese": "第 3 个 DroneCAN 虚拟串口的串行协议。协议及编号沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_SER_EN",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Enable DroneCAN virtual serial ports",
+      "englishSha256": "986b53330a797ea6711645a341bd37d0755f0df251d4c92d1117a39d4db8468c",
+      "recordSha256": "5898a15c2d7a4e2390ed9a5eb57e93eebc5e06d2cc97a4fff2cce6233ce509dc",
+      "chinese": "是否启用 DroneCAN 虚拟串口。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_SRV_BM",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask with one set for channel to be transmitted as a servo command over DroneCAN",
+      "englishSha256": "1ebe72419c0620708a7e6183d20cc7275913d08825a1404d1f772eab085f1169",
+      "recordSha256": "1ce99206b55ed458d6cd8e903a921426fd6afaedac45b0a7a1b51562b50e0106",
+      "chinese": "通过 DroneCAN 发送舵机命令的输出通道位掩码。置位的通道按原编号发送舵机命令。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_D3_UC_SRV_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Maximum transmit rate for servo outputs",
+      "englishSha256": "eccdf27ee6b8e8ef3a7d044124c9037a3eda8be6dd13629fd078ae4bb6874f3c",
+      "recordSha256": "0fbb54bc23ad151df1e76c522cae354662c847b3d6f989bb9c556dce10e99b07",
+      "chinese": "DroneCAN 舵机输出的最大发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_LOGLEVEL",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Loglevel for recording initialisation and debug information from CAN Interface",
+      "englishSha256": "a191c6438828d438d5d8aa77b60b3a7398debff4ab8234e861b04461e6057370",
+      "recordSha256": "01c4dd9af6f25000fc735619987f405354deb2e69619cbbaf757ed1fddb73fd8",
+      "chinese": "记录 CAN 接口初始化和调试信息的详细程度。0 不记录，1 仅记录错误，2 记录警告及更严重的消息，3 再包含信息，4 记录全部。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_P1_BITRATE",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bit rate can be set up to from 10000 to 1000000",
+      "englishSha256": "4df4c378a8a18d2fa21c4919a1bca5e60f8f22023922f2b53e6713b6aaecd717",
+      "recordSha256": "9a4020fb4975738aad55fbcaf627780feed381f86e0f76d9c1c556ae7bbced1b",
+      "chinese": "第 1 个物理 CAN 接口的标称位速率，单位为位/秒。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_P1_DRIVER",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Enabling this option enables use of CAN buses.",
+      "englishSha256": "ffe7e8747b7dd23f81e68f811d8064e8b2c7605f1edb68b4051133f38547dd71",
+      "recordSha256": "1cce314f7cf23a0b896fc6570f6d5229388bcfb99bbd27f66fbb3fdd6479d8d6",
+      "chinese": "第 1 个物理 CAN 接口绑定的虚拟驱动。0 停用此接口，1、2、3 对应原编号相同的虚拟驱动。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_P1_FDBITRATE",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bit rate can be set up to from 1000000 to 8000000",
+      "englishSha256": "305bac1d2b6aee8d5b7979eee6d5621693b7c37c04223e41019d15b390059daa",
+      "recordSha256": "6bd82e93d946ac2a1951ea98f5b0e78df2c3f50f83b77ab44e332e1da7f63a45",
+      "chinese": "第 1 个物理 CAN 接口的 CAN FD 数据段位速率。原选项以 Mbit/s 标示，适用于支持 CAN FD 的接口。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_P1_OPTIONS",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN per-interface options",
+      "englishSha256": "b40d5be7410795d2254ed321c6fbd5fdf956a88484a32bf285ed634f3dca902a",
+      "recordSha256": "400b083a43e52da5c31c09d53596134823f62dabf5358591d4afa8275e49575d",
+      "chinese": "第 1 个物理 CAN 接口的选项位掩码。第 0 位启用记录该接口的全部 CAN 帧。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_P2_BITRATE",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bit rate can be set up to from 10000 to 1000000",
+      "englishSha256": "4df4c378a8a18d2fa21c4919a1bca5e60f8f22023922f2b53e6713b6aaecd717",
+      "recordSha256": "e90cb19ec42d08a97b35a8e6354fde87a13cbd87c22dea496b71976e6efbced6",
+      "chinese": "第 2 个物理 CAN 接口的标称位速率，单位为位/秒。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_P2_DRIVER",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Enabling this option enables use of CAN buses.",
+      "englishSha256": "ffe7e8747b7dd23f81e68f811d8064e8b2c7605f1edb68b4051133f38547dd71",
+      "recordSha256": "758bc3e6a99af1092dbc0f5845a6123fdba6e24c43d5f4946af52c0383f11e03",
+      "chinese": "第 2 个物理 CAN 接口绑定的虚拟驱动。0 停用此接口，1、2、3 对应原编号相同的虚拟驱动。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_P2_FDBITRATE",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bit rate can be set up to from 1000000 to 8000000",
+      "englishSha256": "305bac1d2b6aee8d5b7979eee6d5621693b7c37c04223e41019d15b390059daa",
+      "recordSha256": "0d6ed1ab28845add9182d3837da13873a08dbdbd38ced4baa3bd5c96a89dc8f2",
+      "chinese": "第 2 个物理 CAN 接口的 CAN FD 数据段位速率。原选项以 Mbit/s 标示，适用于支持 CAN FD 的接口。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_P2_OPTIONS",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN per-interface options",
+      "englishSha256": "b40d5be7410795d2254ed321c6fbd5fdf956a88484a32bf285ed634f3dca902a",
+      "recordSha256": "294154a1a2b7562083420f8c63d0148de1b45ccf245e19d0b911a119dd75d966",
+      "chinese": "第 2 个物理 CAN 接口的选项位掩码。第 0 位启用记录该接口的全部 CAN 帧。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_P3_BITRATE",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bit rate can be set up to from 10000 to 1000000",
+      "englishSha256": "4df4c378a8a18d2fa21c4919a1bca5e60f8f22023922f2b53e6713b6aaecd717",
+      "recordSha256": "1e894848c3d48354483e9554b09a9977cc22195ed2ae851e10f3f648b0946c21",
+      "chinese": "第 3 个物理 CAN 接口的标称位速率，单位为位/秒。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_P3_DRIVER",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Enabling this option enables use of CAN buses.",
+      "englishSha256": "ffe7e8747b7dd23f81e68f811d8064e8b2c7605f1edb68b4051133f38547dd71",
+      "recordSha256": "ee8f31f4b295c9bb946fbb27bda5dd18fdf842d97247afa2f664e65df56580eb",
+      "chinese": "第 3 个物理 CAN 接口绑定的虚拟驱动。0 停用此接口，1、2、3 对应原编号相同的虚拟驱动。修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_P3_FDBITRATE",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bit rate can be set up to from 1000000 to 8000000",
+      "englishSha256": "305bac1d2b6aee8d5b7979eee6d5621693b7c37c04223e41019d15b390059daa",
+      "recordSha256": "dba6c6669dbdbc3140412f8a742e480131dbf91e3d2e43b9c475b99470cc55be",
+      "chinese": "第 3 个物理 CAN 接口的 CAN FD 数据段位速率。原选项以 Mbit/s 标示，适用于支持 CAN FD 的接口。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_P3_OPTIONS",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN per-interface options",
+      "englishSha256": "b40d5be7410795d2254ed321c6fbd5fdf956a88484a32bf285ed634f3dca902a",
+      "recordSha256": "6a7d20657d8b3f1a3e506316717ff5506abbce5a8a27aba5b8dfbd659e6fa273",
+      "chinese": "第 3 个物理 CAN 接口的选项位掩码。第 0 位启用记录该接口的全部 CAN 帧。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_SLCAN_SDELAY",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Duration after which slcan starts after setting SERNUM in seconds.",
+      "englishSha256": "ac254d7b1d40fee2124aaa0e757b8fb83033b48b21b14982dada6e010fce7792",
+      "recordSha256": "be8c5e9fcf3baeef3b0cdb68a1e579256e61bfbbb7aa09bda93240c06c9eadb4",
+      "chinese": "设置 CAN_SLCAN_SERNUM 后，临时 SLCAN 接口开始工作的等待时间，单位为秒。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "CAN_SLCAN_TIMOUT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Duration of inactivity after which SLCAN is switched back to original driver in seconds.",
+      "englishSha256": "94d99b959d0bff2729be7389e8e3ecc71b2414ec5008c51988daff849e5e157d",
+      "recordSha256": "5f6064a970c80c9471382bfe81bf77d03df1318c7e20ec090cc1a71749ab060a",
+      "chinese": "临时 SLCAN 接口连续空闲多久后恢复原驱动，单位为秒。0 表示不因空闲而超时。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_PC_ECU_ID",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Node ID to send ECU throttle messages to. Set to zero to disable ECU throttle messages. Set to 255 to broadcast to all ECUs.",
+      "englishSha256": "74f48b1a27067f5206c018b2f0da8049168a75786e6da5ae4d61f34ee1066928",
+      "recordSha256": "41c0ca66005da957a36152ecc50e61c4078422e9493f45e90f5ce0f71dd22e01",
+      "chinese": "Piccolo CAN 发往发动机控制单元（ECU）的油门消息目标节点编号。0 停用此类消息，255 广播给全部 ECU。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_PC_ECU_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Output rate of ECU command messages",
+      "englishSha256": "25827fa81d8d1ebd7fb7052900f62037723f7b32337a5382a1087f0b421e3a74",
+      "recordSha256": "fbf48ce3c618cf17132089ea04c39c18beaa20ee10952ac21df490c6ba0eff1c",
+      "chinese": "Piccolo CAN 发往发动机控制单元（ECU）的命令消息发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_PC_ESC_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Output rate of ESC command messages",
+      "englishSha256": "637db2efba00736a476f659409229898d34163dd1e0e2172d0fd207bddb29588",
+      "recordSha256": "34eaf1c55a56ca1bff4a6dcfe5d62543b0f144b652c12a16cfdb139f3807029b",
+      "chinese": "Piccolo CAN 电调命令消息的发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_PC_SRV_BM",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask defining which servo channels are to be transmitted over Piccolo CAN",
+      "englishSha256": "e9db02041c4dbee94184d2997085a8334db42c790482c31461cfd9e45e4a922c",
+      "recordSha256": "8ee0cbe3477cc88a1d61b8aaa1d18c1a80f563d8922c3feef310e519eafed112",
+      "chinese": "通过 Piccolo CAN 发送舵机命令的通道位掩码。各位与原舵机通道编号对应。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_PC_SRV_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Output rate of servo command messages",
+      "englishSha256": "8d95aaa05a28b049d0cd65b56aff91d04bfc5a5ecfbfc7f70204f40b36bdcbb5",
+      "recordSha256": "4a970c8206f2b330ab79ffd0dd94a54be2faacf4a79200c984871faf1e2721dd",
+      "chinese": "Piccolo CAN 舵机命令消息的发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_PROTOCOL",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Enabling this option starts selected protocol that will use this virtual driver",
+      "englishSha256": "28f8085a188dc22c5bef0c2dac6ecfd8664ae623e3a903abc9e4e7984065f813",
+      "recordSha256": "281dcaf19db113bcaee58143e77516b8e5af61c2c3af70429c766cb2dcc8f972",
+      "chinese": "第 1 个 CAN 虚拟驱动的主协议。0 停用该驱动的协议，其他协议沿用原选项，实际可用后端取决于固件构建。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_PROTOCOL2",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Secondary protocol with 11 bit CAN addressing",
+      "englishSha256": "5526460162e7ba84ff563424cab8bb982eadaa90afbfba6fb29c214aaa5ea00e",
+      "recordSha256": "d94ad3193d5dcdd665441b2694f5fb2895f32943f351dee68ca10ca348c8fbc3",
+      "chinese": "第 1 个 CAN 虚拟驱动使用的辅助协议，采用 11 位 CAN 标识。0 停用辅助协议。DroneCAN 主后端的选项可允许辅助协议发送扩展帧。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_ESC_BM",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask with one set for channel to be transmitted as a ESC command over DroneCAN",
+      "englishSha256": "581f8e8771cc905a92e9429c474028244c1e4bbec5fdd0450022e6b7b1236c23",
+      "recordSha256": "924e9ee053fc01d94f56680293213bef928be982e48ef7b5c7c6e50d7f1bc89e",
+      "chinese": "通过 DroneCAN 发送电调命令的输出通道位掩码。置位的通道按原编号发送电调命令。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_ESC_OF",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Offset for ESC numbering in DroneCAN ESC RawCommand messages. This allows for more efficient packing of ESC command messages. If your ESCs are on servo outputs 5 to 8 and you set this parameter to 4 then the ESC RawCommand will be sent with the first 4 slots filled. This can be used for more efficient usage of CAN bandwidth",
+      "englishSha256": "4c77c8dc786f11adcec4ea7347d3aa85aa32512ff7515fbd10298a1e7563d44f",
+      "recordSha256": "d4425e041edbee344e9881e805b5c512a3437e6cf5e2a3107f71080ec3ec91ad",
+      "chinese": "DroneCAN 电调 RawCommand 消息的输出通道编号偏移。偏移可缩短命令中不用的前导通道槽位，节省总线带宽。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_ESC_RV",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask with one set for each output channel that uses a reversible ESC over DroneCAN. Reversible ESCs use both positive and negative values in RawCommands, with positive commanding the forward direction and negative commanding the reverse direction.",
+      "englishSha256": "c2f3b3f9b4e8aa3202e7231e6c4990c1ca9c57b31d903ddcc29eda0edd6830e4",
+      "recordSha256": "a029c0d61352105d0a36b5df077a077040ea37ecb8132e41a083119af72abdc7",
+      "chinese": "使用可双向转动电调的 DroneCAN 输出通道位掩码。对应 RawCommand 中正值表示正向，负值表示反向。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_NODE",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "DroneCAN node ID used by the driver itself on this network",
+      "englishSha256": "d710a04f4831ae7322a45cbeb634e26914d45fae095d21e52cba477eb2dded3b",
+      "recordSha256": "fce8eb6b02290a6bc0a2e04e899fbd198f33b5a326245a8d47525b1ced879653",
+      "chinese": "第 1 个 CAN 虚拟驱动本身在该 DroneCAN 网络使用的节点编号。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_NTF_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Maximum transmit rate for Notify State Message",
+      "englishSha256": "49f66580792195c65d1f3dac0ba15832b784ce5fa7440ef971f1ed2c34e75241",
+      "recordSha256": "bcc972b9e52abc443550f6819984f84df69b59fb1a218574e18e6a69ff63c73f",
+      "chinese": "DroneCAN 通知状态（Notify State）消息的最大发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Option flags",
+      "englishSha256": "e35623b25bebe7b66f3eac46a334ea5e0fce8a93663b5aaa3325fe83858b4099",
+      "recordSha256": "001a61cf74ef78701541026f6526e4e9c81109d73716d199f16d7bf1d16b5f23",
+      "chinese": "DroneCAN 后端的选项位掩码，涉及动态节点分配、CAN FD、设备消息、统计调试和辅助协议扩展帧。各位含义沿用原标签和编号。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_POOL",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Amount of memory in bytes to allocate for the DroneCAN memory pool. More memory is needed for higher CAN bus loads",
+      "englishSha256": "0887c6f7eb129d2f3ba17b3b0be3dd8f198a5b694dd23f65630adc9dbb2ccd00",
+      "recordSha256": "f054abbfb2827cd2f2b246af398ed68271150c7702ab883967d55d3bd86ecc27",
+      "chinese": "分配给 DroneCAN 的内存池大小，单位为字节。总线负载较高时需要更多内存。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_RLY_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Maximum transmit rate for relay outputs, note that this rate is per message each message does 1 relay, so if with more relays will take longer to update at the same rate, a extra message will be sent when a relay changes state",
+      "englishSha256": "4a17c51573ce6422f791f95596f42a53397b47262551a4cd01de4d1e077a9985",
+      "recordSha256": "27fea9af487925d4abd4095d2863602dadaed73a1a178be3f2cf4aca3a5bfcf3",
+      "chinese": "DroneCAN 继电器周期消息的最大发送频率，单位为 Hz。每条消息只更新一个继电器，数量越多，轮询一遍越久。0 停用周期发送，继电器状态变更时仍会额外发送消息。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_S1_BD",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial baud rate on remote CAN node",
+      "englishSha256": "1c4352c1c5017f2bf15f269f33b6d4a4ff8751bae0469cfa3ea55b55d586a1dd",
+      "recordSha256": "64ca4e9c23c64fad7242bcdc91e907610d3dec2a1f271cb99842c298fb531543",
+      "chinese": "第 1 个 DroneCAN 虚拟串口在远端节点使用的波特率。参数编码和实际波特率的对应关系沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_S1_IDX",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial port number on remote CAN node",
+      "englishSha256": "62527f89cc7a5b5a5d80b8276840fc1cd42037d6372bc8e1d45025d7a389f30a",
+      "recordSha256": "8dd5c242c9033d7d9b02db2c6069028a84996e92e74c9cf553b60cde7b6fda41",
+      "chinese": "第 1 个 DroneCAN 虚拟串口在远端节点对应的串口编号。−1 停用该串口，端口编号以远端节点为准。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_S1_NOD",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN remote node number for serial port",
+      "englishSha256": "a67694fb4dff81d02cbc3c29a15b9b42fa521cc851999f08fc2a4ef7ba8d8172",
+      "recordSha256": "880defa079c1bd46f08362c94c042bb891eb7ef6c3ad06ba213fc763bb3354aa",
+      "chinese": "第 1 个 DroneCAN 虚拟串口所连接的远端 CAN 节点编号。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_S1_PRO",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial protocol of DroneCAN serial port",
+      "englishSha256": "06e0495b2a9d397d06c212c8718da397bc75fe4d58bf8af3eb62f3a2d6adb184",
+      "recordSha256": "6855cbe83a6e0895d890f81d626c26d249e7118eec6af8b4933da03f87b8d6a2",
+      "chinese": "第 1 个 DroneCAN 虚拟串口的串行协议。协议及编号沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_S2_BD",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial baud rate on remote CAN node",
+      "englishSha256": "1c4352c1c5017f2bf15f269f33b6d4a4ff8751bae0469cfa3ea55b55d586a1dd",
+      "recordSha256": "f36be18d072d449fc2f6973b587575cc84e8ac23ba90510226a64886f748f848",
+      "chinese": "第 2 个 DroneCAN 虚拟串口在远端节点使用的波特率。参数编码和实际波特率的对应关系沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_S2_IDX",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial port number on remote CAN node",
+      "englishSha256": "62527f89cc7a5b5a5d80b8276840fc1cd42037d6372bc8e1d45025d7a389f30a",
+      "recordSha256": "711cd6ef9bf7fddacee6f37a4570dff821a37a37c64f6e9f6e03e511eeaa1307",
+      "chinese": "第 2 个 DroneCAN 虚拟串口在远端节点对应的串口编号。−1 停用该串口，端口编号以远端节点为准。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_S2_NOD",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN remote node number for serial port",
+      "englishSha256": "a67694fb4dff81d02cbc3c29a15b9b42fa521cc851999f08fc2a4ef7ba8d8172",
+      "recordSha256": "bc1199bc60d11464b7b695b2029928cc0624b76089dc3dc33313ca5ba9ca87c6",
+      "chinese": "第 2 个 DroneCAN 虚拟串口所连接的远端 CAN 节点编号。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_S2_PRO",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial protocol of DroneCAN serial port",
+      "englishSha256": "06e0495b2a9d397d06c212c8718da397bc75fe4d58bf8af3eb62f3a2d6adb184",
+      "recordSha256": "507f5522259e511126eeaa56c4c20186183633704e9924723149f38262cd2e90",
+      "chinese": "第 2 个 DroneCAN 虚拟串口的串行协议。协议及编号沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_S3_BD",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial baud rate on remote CAN node",
+      "englishSha256": "1c4352c1c5017f2bf15f269f33b6d4a4ff8751bae0469cfa3ea55b55d586a1dd",
+      "recordSha256": "5118289b32ed779f7ad592f97c29f49ccca84f6f6d93927339328ed905842e7e",
+      "chinese": "第 3 个 DroneCAN 虚拟串口在远端节点使用的波特率。参数编码和实际波特率的对应关系沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_S3_IDX",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial port number on remote CAN node",
+      "englishSha256": "62527f89cc7a5b5a5d80b8276840fc1cd42037d6372bc8e1d45025d7a389f30a",
+      "recordSha256": "555e273353f7f233ee7fec3f36af6bb28be03e6631c577969be4fc60d8ddc97a",
+      "chinese": "第 3 个 DroneCAN 虚拟串口在远端节点对应的串口编号。−1 停用该串口，端口编号以远端节点为准。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_S3_NOD",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN node number for serial port",
+      "englishSha256": "684f31e5f4e0ba2c9c5aa59dd434e305a1f2ee748de0e545378ef959922a0b36",
+      "recordSha256": "638dcd293aea309ffaf6ce6dbabe7c189f21b53ab146964041990e7f98829f04",
+      "chinese": "第 3 个 DroneCAN 虚拟串口所连接的远端 CAN 节点编号。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_S3_PRO",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial protocol of DroneCAN serial port",
+      "englishSha256": "06e0495b2a9d397d06c212c8718da397bc75fe4d58bf8af3eb62f3a2d6adb184",
+      "recordSha256": "afaa99673d84ef2cccad5f1ad7ca8ec05edac896cd52cffc5ed3e5b6b996c662",
+      "chinese": "第 3 个 DroneCAN 虚拟串口的串行协议。协议及编号沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_SER_EN",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Enable DroneCAN virtual serial ports",
+      "englishSha256": "986b53330a797ea6711645a341bd37d0755f0df251d4c92d1117a39d4db8468c",
+      "recordSha256": "13b90fe6515c58143f8fd04a1432d04a74eba90a7ba0745cd2f32a28383ce45f",
+      "chinese": "是否启用 DroneCAN 虚拟串口。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_SRV_BM",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask with one set for channel to be transmitted as a servo command over DroneCAN",
+      "englishSha256": "1ebe72419c0620708a7e6183d20cc7275913d08825a1404d1f772eab085f1169",
+      "recordSha256": "aa9049e7cf0b8e807171a968d2b9ff568bed2eae3369413e146eb04743841d42",
+      "chinese": "通过 DroneCAN 发送舵机命令的输出通道位掩码。置位的通道按原编号发送舵机命令。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D1_UC_SRV_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Maximum transmit rate for servo outputs",
+      "englishSha256": "eccdf27ee6b8e8ef3a7d044124c9037a3eda8be6dd13629fd078ae4bb6874f3c",
+      "recordSha256": "63fde86b921fb758974288b20449ab848cf09b5d68396dbe4a999b8ee7cfcb76",
+      "chinese": "DroneCAN 舵机输出的最大发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_PC_ECU_ID",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Node ID to send ECU throttle messages to. Set to zero to disable ECU throttle messages. Set to 255 to broadcast to all ECUs.",
+      "englishSha256": "74f48b1a27067f5206c018b2f0da8049168a75786e6da5ae4d61f34ee1066928",
+      "recordSha256": "278238368b71bfa76ce18cdf683badeb6ceb5d67e160e18ea9e72a89dedcd70d",
+      "chinese": "Piccolo CAN 发往发动机控制单元（ECU）的油门消息目标节点编号。0 停用此类消息，255 广播给全部 ECU。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_PC_ECU_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Output rate of ECU command messages",
+      "englishSha256": "25827fa81d8d1ebd7fb7052900f62037723f7b32337a5382a1087f0b421e3a74",
+      "recordSha256": "69296e4e2d74b18674d5f751cc40e3db7b50ab7ca3304494a477ba0c6efabc26",
+      "chinese": "Piccolo CAN 发往发动机控制单元（ECU）的命令消息发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_PC_ESC_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Output rate of ESC command messages",
+      "englishSha256": "637db2efba00736a476f659409229898d34163dd1e0e2172d0fd207bddb29588",
+      "recordSha256": "1686d10ce4569cb76d52bd0e792134c68ac5001d08f1633f14219dc25174a63f",
+      "chinese": "Piccolo CAN 电调命令消息的发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_PC_SRV_BM",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask defining which servo channels are to be transmitted over Piccolo CAN",
+      "englishSha256": "e9db02041c4dbee94184d2997085a8334db42c790482c31461cfd9e45e4a922c",
+      "recordSha256": "6415b4f5635b92aa70ac468cc0fd8c276615b0f5c3fd8b52248336b830fef437",
+      "chinese": "通过 Piccolo CAN 发送舵机命令的通道位掩码。各位与原舵机通道编号对应。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_PC_SRV_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Output rate of servo command messages",
+      "englishSha256": "8d95aaa05a28b049d0cd65b56aff91d04bfc5a5ecfbfc7f70204f40b36bdcbb5",
+      "recordSha256": "89ffbd675427cd78ea146eb187742a4e559a593e6f73be068a70b2d097af9546",
+      "chinese": "Piccolo CAN 舵机命令消息的发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_PROTOCOL",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Enabling this option starts selected protocol that will use this virtual driver",
+      "englishSha256": "28f8085a188dc22c5bef0c2dac6ecfd8664ae623e3a903abc9e4e7984065f813",
+      "recordSha256": "16ebc55fe698e1e9022aedc197e62c2c232066c2626650963fce34d836c67746",
+      "chinese": "第 2 个 CAN 虚拟驱动的主协议。0 停用该驱动的协议，其他协议沿用原选项，实际可用后端取决于固件构建。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_PROTOCOL2",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Secondary protocol with 11 bit CAN addressing",
+      "englishSha256": "5526460162e7ba84ff563424cab8bb982eadaa90afbfba6fb29c214aaa5ea00e",
+      "recordSha256": "21461d8f76a3cf5974b7468e0f4c21fcc019a7332d8855d664932f8673b3b2c6",
+      "chinese": "第 2 个 CAN 虚拟驱动使用的辅助协议，采用 11 位 CAN 标识。0 停用辅助协议。DroneCAN 主后端的选项可允许辅助协议发送扩展帧。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_ESC_BM",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask with one set for channel to be transmitted as a ESC command over DroneCAN",
+      "englishSha256": "581f8e8771cc905a92e9429c474028244c1e4bbec5fdd0450022e6b7b1236c23",
+      "recordSha256": "3c8600ee36de07256b737fc22944fe9a75b25776b0b4dfbed3fa5c4815d444be",
+      "chinese": "通过 DroneCAN 发送电调命令的输出通道位掩码。置位的通道按原编号发送电调命令。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_ESC_OF",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Offset for ESC numbering in DroneCAN ESC RawCommand messages. This allows for more efficient packing of ESC command messages. If your ESCs are on servo outputs 5 to 8 and you set this parameter to 4 then the ESC RawCommand will be sent with the first 4 slots filled. This can be used for more efficient usage of CAN bandwidth",
+      "englishSha256": "4c77c8dc786f11adcec4ea7347d3aa85aa32512ff7515fbd10298a1e7563d44f",
+      "recordSha256": "089ad46a1160b1460154fdb1eefba78ee87a019fac0064dbe82add18f49cea83",
+      "chinese": "DroneCAN 电调 RawCommand 消息的输出通道编号偏移。偏移可缩短命令中不用的前导通道槽位，节省总线带宽。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_ESC_RV",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask with one set for each output channel that uses a reversible ESC over DroneCAN. Reversible ESCs use both positive and negative values in RawCommands, with positive commanding the forward direction and negative commanding the reverse direction.",
+      "englishSha256": "c2f3b3f9b4e8aa3202e7231e6c4990c1ca9c57b31d903ddcc29eda0edd6830e4",
+      "recordSha256": "bc3b0ae512e53403ffd201485506e219f6adeace998df68adae18f9ffa5a63db",
+      "chinese": "使用可双向转动电调的 DroneCAN 输出通道位掩码。对应 RawCommand 中正值表示正向，负值表示反向。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_NODE",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "DroneCAN node ID used by the driver itself on this network",
+      "englishSha256": "d710a04f4831ae7322a45cbeb634e26914d45fae095d21e52cba477eb2dded3b",
+      "recordSha256": "d0894ccb898c5564231fe6e3e6d5ada7da0716a6d2aeaaa94ecd54cf6deccada",
+      "chinese": "第 2 个 CAN 虚拟驱动本身在该 DroneCAN 网络使用的节点编号。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_NTF_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Maximum transmit rate for Notify State Message",
+      "englishSha256": "49f66580792195c65d1f3dac0ba15832b784ce5fa7440ef971f1ed2c34e75241",
+      "recordSha256": "5eb00150315593ed8e6db289d67832189320dfd4e4e44aa5248d06c2aeee2c56",
+      "chinese": "DroneCAN 通知状态（Notify State）消息的最大发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Option flags",
+      "englishSha256": "e35623b25bebe7b66f3eac46a334ea5e0fce8a93663b5aaa3325fe83858b4099",
+      "recordSha256": "520772d874673354dbdc029532a43fd5be4ed88453614c1007bae02d002ef45f",
+      "chinese": "DroneCAN 后端的选项位掩码，涉及动态节点分配、CAN FD、设备消息、统计调试和辅助协议扩展帧。各位含义沿用原标签和编号。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_POOL",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Amount of memory in bytes to allocate for the DroneCAN memory pool. More memory is needed for higher CAN bus loads",
+      "englishSha256": "0887c6f7eb129d2f3ba17b3b0be3dd8f198a5b694dd23f65630adc9dbb2ccd00",
+      "recordSha256": "25bcc0c3dc9c6a49403419ff14b261798dc1d8cc574d4fdf3de7b5397134c4e4",
+      "chinese": "分配给 DroneCAN 的内存池大小，单位为字节。总线负载较高时需要更多内存。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_RLY_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Maximum transmit rate for relay outputs, note that this rate is per message each message does 1 relay, so if with more relays will take longer to update at the same rate, a extra message will be sent when a relay changes state",
+      "englishSha256": "4a17c51573ce6422f791f95596f42a53397b47262551a4cd01de4d1e077a9985",
+      "recordSha256": "6a01c1250bd4975a749e76215b72884bc17d88776750bf47bb6e19388eaa7f41",
+      "chinese": "DroneCAN 继电器周期消息的最大发送频率，单位为 Hz。每条消息只更新一个继电器，数量越多，轮询一遍越久。0 停用周期发送，继电器状态变更时仍会额外发送消息。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_S1_BD",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial baud rate on remote CAN node",
+      "englishSha256": "1c4352c1c5017f2bf15f269f33b6d4a4ff8751bae0469cfa3ea55b55d586a1dd",
+      "recordSha256": "9a3c0ee47cfbcd491c0e5a845c11d076794d9b5d61d8a7fe2fd3f7d11ede0dbe",
+      "chinese": "第 1 个 DroneCAN 虚拟串口在远端节点使用的波特率。参数编码和实际波特率的对应关系沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_S1_IDX",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial port number on remote CAN node",
+      "englishSha256": "62527f89cc7a5b5a5d80b8276840fc1cd42037d6372bc8e1d45025d7a389f30a",
+      "recordSha256": "ba6fd95f1585a8d53a6856fa3da09dee9c3cd72ab46eb4b1d4354ca83f01aef3",
+      "chinese": "第 1 个 DroneCAN 虚拟串口在远端节点对应的串口编号。−1 停用该串口，端口编号以远端节点为准。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_S1_NOD",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN remote node number for serial port",
+      "englishSha256": "a67694fb4dff81d02cbc3c29a15b9b42fa521cc851999f08fc2a4ef7ba8d8172",
+      "recordSha256": "7be8329567178332963ff8baf7ad3122fef065bcf39da21cba90129234584379",
+      "chinese": "第 1 个 DroneCAN 虚拟串口所连接的远端 CAN 节点编号。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_S1_PRO",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial protocol of DroneCAN serial port",
+      "englishSha256": "06e0495b2a9d397d06c212c8718da397bc75fe4d58bf8af3eb62f3a2d6adb184",
+      "recordSha256": "3827244649546453a78716fad292bd5fc52cdd157ad6cee7f1fb34a024977360",
+      "chinese": "第 1 个 DroneCAN 虚拟串口的串行协议。协议及编号沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_S2_BD",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial baud rate on remote CAN node",
+      "englishSha256": "1c4352c1c5017f2bf15f269f33b6d4a4ff8751bae0469cfa3ea55b55d586a1dd",
+      "recordSha256": "8d315b8d068fabd75050b8407bb9599a5ddd89a6771db4e054b3185e33c9b8dd",
+      "chinese": "第 2 个 DroneCAN 虚拟串口在远端节点使用的波特率。参数编码和实际波特率的对应关系沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_S2_IDX",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial port number on remote CAN node",
+      "englishSha256": "62527f89cc7a5b5a5d80b8276840fc1cd42037d6372bc8e1d45025d7a389f30a",
+      "recordSha256": "7815a5df9378214f1687437b8be93faa2d04d3ed4e5b8615200a10a817058be0",
+      "chinese": "第 2 个 DroneCAN 虚拟串口在远端节点对应的串口编号。−1 停用该串口，端口编号以远端节点为准。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_S2_NOD",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN remote node number for serial port",
+      "englishSha256": "a67694fb4dff81d02cbc3c29a15b9b42fa521cc851999f08fc2a4ef7ba8d8172",
+      "recordSha256": "bba1be01bdcba1092e6a39bee00b05cd2d5a9603908e0ee52f50506f38b5e60b",
+      "chinese": "第 2 个 DroneCAN 虚拟串口所连接的远端 CAN 节点编号。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_S2_PRO",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial protocol of DroneCAN serial port",
+      "englishSha256": "06e0495b2a9d397d06c212c8718da397bc75fe4d58bf8af3eb62f3a2d6adb184",
+      "recordSha256": "7cbbccce35644a5c01ba08d8831caf83669d74bca6a79d0a9bcc6d4c16aaee72",
+      "chinese": "第 2 个 DroneCAN 虚拟串口的串行协议。协议及编号沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_S3_BD",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial baud rate on remote CAN node",
+      "englishSha256": "1c4352c1c5017f2bf15f269f33b6d4a4ff8751bae0469cfa3ea55b55d586a1dd",
+      "recordSha256": "95c79abff59bdd68dfc3df9df391ff8a348ee540fd3d30adc213d62e1af932aa",
+      "chinese": "第 3 个 DroneCAN 虚拟串口在远端节点使用的波特率。参数编码和实际波特率的对应关系沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_S3_IDX",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial port number on remote CAN node",
+      "englishSha256": "62527f89cc7a5b5a5d80b8276840fc1cd42037d6372bc8e1d45025d7a389f30a",
+      "recordSha256": "7387d8512c102203df3bd4ab151eb963e41d21a625054ed158e106e89c1b3dcc",
+      "chinese": "第 3 个 DroneCAN 虚拟串口在远端节点对应的串口编号。−1 停用该串口，端口编号以远端节点为准。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_S3_NOD",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN node number for serial port",
+      "englishSha256": "684f31e5f4e0ba2c9c5aa59dd434e305a1f2ee748de0e545378ef959922a0b36",
+      "recordSha256": "0ef7a00b3e68eeada343d02ae20c627456c27280d09379073fa615b679c80ec9",
+      "chinese": "第 3 个 DroneCAN 虚拟串口所连接的远端 CAN 节点编号。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_S3_PRO",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial protocol of DroneCAN serial port",
+      "englishSha256": "06e0495b2a9d397d06c212c8718da397bc75fe4d58bf8af3eb62f3a2d6adb184",
+      "recordSha256": "3a19489e30b26e9c039375ed0c77785656399ba8f17e80575ee12c167c0c4db6",
+      "chinese": "第 3 个 DroneCAN 虚拟串口的串行协议。协议及编号沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_SER_EN",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Enable DroneCAN virtual serial ports",
+      "englishSha256": "986b53330a797ea6711645a341bd37d0755f0df251d4c92d1117a39d4db8468c",
+      "recordSha256": "eb02d488736965d1e318c657371f8c8ab80fde46cb332a282683a114ca42650c",
+      "chinese": "是否启用 DroneCAN 虚拟串口。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_SRV_BM",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask with one set for channel to be transmitted as a servo command over DroneCAN",
+      "englishSha256": "1ebe72419c0620708a7e6183d20cc7275913d08825a1404d1f772eab085f1169",
+      "recordSha256": "808f8e0a8ad11c3a03cbb55904c7e379a0ccbb0a9f3711fb38bd8e2fb3303ba9",
+      "chinese": "通过 DroneCAN 发送舵机命令的输出通道位掩码。置位的通道按原编号发送舵机命令。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D2_UC_SRV_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Maximum transmit rate for servo outputs",
+      "englishSha256": "eccdf27ee6b8e8ef3a7d044124c9037a3eda8be6dd13629fd078ae4bb6874f3c",
+      "recordSha256": "72958d64be1fee45126d5f6f3df293a4afa7ef430c61c6f14c83c4f718b8a5f9",
+      "chinese": "DroneCAN 舵机输出的最大发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_PC_ECU_ID",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Node ID to send ECU throttle messages to. Set to zero to disable ECU throttle messages. Set to 255 to broadcast to all ECUs.",
+      "englishSha256": "74f48b1a27067f5206c018b2f0da8049168a75786e6da5ae4d61f34ee1066928",
+      "recordSha256": "84ba21c178963b4d9b132ac0caec48f909ddf501998c016f85d5b67eae3d3925",
+      "chinese": "Piccolo CAN 发往发动机控制单元（ECU）的油门消息目标节点编号。0 停用此类消息，255 广播给全部 ECU。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_PC_ECU_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Output rate of ECU command messages",
+      "englishSha256": "25827fa81d8d1ebd7fb7052900f62037723f7b32337a5382a1087f0b421e3a74",
+      "recordSha256": "1a4850ae0705a4631756f2822087aae577adb91bbc040078cedd4d75aaed1201",
+      "chinese": "Piccolo CAN 发往发动机控制单元（ECU）的命令消息发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_PC_ESC_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Output rate of ESC command messages",
+      "englishSha256": "637db2efba00736a476f659409229898d34163dd1e0e2172d0fd207bddb29588",
+      "recordSha256": "4b19e905b3cac638d11bec381f61407103baf381afeec085305eb4e66c6e0e4b",
+      "chinese": "Piccolo CAN 电调命令消息的发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_PC_SRV_BM",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask defining which servo channels are to be transmitted over Piccolo CAN",
+      "englishSha256": "e9db02041c4dbee94184d2997085a8334db42c790482c31461cfd9e45e4a922c",
+      "recordSha256": "8391e718aa18a97fe72c7af5ef511dffc32874cc6ff6083edda67768a79bf4d8",
+      "chinese": "通过 Piccolo CAN 发送舵机命令的通道位掩码。各位与原舵机通道编号对应。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_PC_SRV_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Output rate of servo command messages",
+      "englishSha256": "8d95aaa05a28b049d0cd65b56aff91d04bfc5a5ecfbfc7f70204f40b36bdcbb5",
+      "recordSha256": "73f2ad9ed3f7ea4e6456cd71410563b3c4444f6019f148d25f2fd861b4122ca3",
+      "chinese": "Piccolo CAN 舵机命令消息的发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_PROTOCOL",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Enabling this option starts selected protocol that will use this virtual driver",
+      "englishSha256": "28f8085a188dc22c5bef0c2dac6ecfd8664ae623e3a903abc9e4e7984065f813",
+      "recordSha256": "04029f374fac7355b16cbb95008f26e6c401a60d1ca83417c91f0117fa4cb551",
+      "chinese": "第 3 个 CAN 虚拟驱动的主协议。0 停用该驱动的协议，其他协议沿用原选项，实际可用后端取决于固件构建。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_PROTOCOL2",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Secondary protocol with 11 bit CAN addressing",
+      "englishSha256": "5526460162e7ba84ff563424cab8bb982eadaa90afbfba6fb29c214aaa5ea00e",
+      "recordSha256": "81652af489713d20fd19d594f6171070e5ca125ee6b9ee73901bce142aa2b647",
+      "chinese": "第 3 个 CAN 虚拟驱动使用的辅助协议，采用 11 位 CAN 标识。0 停用辅助协议。DroneCAN 主后端的选项可允许辅助协议发送扩展帧。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_ESC_BM",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask with one set for channel to be transmitted as a ESC command over DroneCAN",
+      "englishSha256": "581f8e8771cc905a92e9429c474028244c1e4bbec5fdd0450022e6b7b1236c23",
+      "recordSha256": "4a454561cc4de281f182a2bec73699346df7a8d644f8e47fce6cfaa946710c9d",
+      "chinese": "通过 DroneCAN 发送电调命令的输出通道位掩码。置位的通道按原编号发送电调命令。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_ESC_OF",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Offset for ESC numbering in DroneCAN ESC RawCommand messages. This allows for more efficient packing of ESC command messages. If your ESCs are on servo outputs 5 to 8 and you set this parameter to 4 then the ESC RawCommand will be sent with the first 4 slots filled. This can be used for more efficient usage of CAN bandwidth",
+      "englishSha256": "4c77c8dc786f11adcec4ea7347d3aa85aa32512ff7515fbd10298a1e7563d44f",
+      "recordSha256": "e0f1fa68fdae37f2f43eaeae968935699bd88866c54695b3588cc9bc0227932f",
+      "chinese": "DroneCAN 电调 RawCommand 消息的输出通道编号偏移。偏移可缩短命令中不用的前导通道槽位，节省总线带宽。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_ESC_RV",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask with one set for each output channel that uses a reversible ESC over DroneCAN. Reversible ESCs use both positive and negative values in RawCommands, with positive commanding the forward direction and negative commanding the reverse direction.",
+      "englishSha256": "c2f3b3f9b4e8aa3202e7231e6c4990c1ca9c57b31d903ddcc29eda0edd6830e4",
+      "recordSha256": "7c879ec985b2133809e376535effc3307d43168969e1cc1dce213aa15acd40b6",
+      "chinese": "使用可双向转动电调的 DroneCAN 输出通道位掩码。对应 RawCommand 中正值表示正向，负值表示反向。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_NODE",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "DroneCAN node ID used by the driver itself on this network",
+      "englishSha256": "d710a04f4831ae7322a45cbeb634e26914d45fae095d21e52cba477eb2dded3b",
+      "recordSha256": "b2cb93b985f3bf4710dd079eee0aa558428d3321d0f29f4a5d8f3be35d88e243",
+      "chinese": "第 3 个 CAN 虚拟驱动本身在该 DroneCAN 网络使用的节点编号。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_NTF_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Maximum transmit rate for Notify State Message",
+      "englishSha256": "49f66580792195c65d1f3dac0ba15832b784ce5fa7440ef971f1ed2c34e75241",
+      "recordSha256": "e4f7fdcef12aeaf099cc420deb2be9a57b9095c97fd5b04828e33aceda1f7127",
+      "chinese": "DroneCAN 通知状态（Notify State）消息的最大发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Option flags",
+      "englishSha256": "e35623b25bebe7b66f3eac46a334ea5e0fce8a93663b5aaa3325fe83858b4099",
+      "recordSha256": "9260968285d25a222d6a4c30197a8a86697fd048aba60d99439e5352d0c89ddc",
+      "chinese": "DroneCAN 后端的选项位掩码，涉及动态节点分配、CAN FD、设备消息、统计调试和辅助协议扩展帧。各位含义沿用原标签和编号。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_POOL",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Amount of memory in bytes to allocate for the DroneCAN memory pool. More memory is needed for higher CAN bus loads",
+      "englishSha256": "0887c6f7eb129d2f3ba17b3b0be3dd8f198a5b694dd23f65630adc9dbb2ccd00",
+      "recordSha256": "0c1986153c50fcb912bca5d14fa89fb96485c362c718ffae2243c00dcbc404af",
+      "chinese": "分配给 DroneCAN 的内存池大小，单位为字节。总线负载较高时需要更多内存。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_RLY_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Maximum transmit rate for relay outputs, note that this rate is per message each message does 1 relay, so if with more relays will take longer to update at the same rate, a extra message will be sent when a relay changes state",
+      "englishSha256": "4a17c51573ce6422f791f95596f42a53397b47262551a4cd01de4d1e077a9985",
+      "recordSha256": "985dae750c30fe8cf076e29e6185d009a6ae1cf3316015ad74a5282bcfba6adf",
+      "chinese": "DroneCAN 继电器周期消息的最大发送频率，单位为 Hz。每条消息只更新一个继电器，数量越多，轮询一遍越久。0 停用周期发送，继电器状态变更时仍会额外发送消息。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_S1_BD",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial baud rate on remote CAN node",
+      "englishSha256": "1c4352c1c5017f2bf15f269f33b6d4a4ff8751bae0469cfa3ea55b55d586a1dd",
+      "recordSha256": "952e6a78cf10d99577e3d00e14e09a175f39dc11cd7a6833089bafe2647706e3",
+      "chinese": "第 1 个 DroneCAN 虚拟串口在远端节点使用的波特率。参数编码和实际波特率的对应关系沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_S1_IDX",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial port number on remote CAN node",
+      "englishSha256": "62527f89cc7a5b5a5d80b8276840fc1cd42037d6372bc8e1d45025d7a389f30a",
+      "recordSha256": "e2655fa0219ad557881ac055de9350fea2dedf02942532c9f5ad60701e232ba3",
+      "chinese": "第 1 个 DroneCAN 虚拟串口在远端节点对应的串口编号。−1 停用该串口，端口编号以远端节点为准。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_S1_NOD",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN remote node number for serial port",
+      "englishSha256": "a67694fb4dff81d02cbc3c29a15b9b42fa521cc851999f08fc2a4ef7ba8d8172",
+      "recordSha256": "dbd3c2f1caf6f3011d12af5ded66bf492a4d9a1a931b682dfb9caf89778d829c",
+      "chinese": "第 1 个 DroneCAN 虚拟串口所连接的远端 CAN 节点编号。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_S1_PRO",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial protocol of DroneCAN serial port",
+      "englishSha256": "06e0495b2a9d397d06c212c8718da397bc75fe4d58bf8af3eb62f3a2d6adb184",
+      "recordSha256": "0a0c23464c749e760846433ef62dfdddb58099eafcb87ca67531d1b095b3db9b",
+      "chinese": "第 1 个 DroneCAN 虚拟串口的串行协议。协议及编号沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_S2_BD",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial baud rate on remote CAN node",
+      "englishSha256": "1c4352c1c5017f2bf15f269f33b6d4a4ff8751bae0469cfa3ea55b55d586a1dd",
+      "recordSha256": "7fc984d78b4ce4f167a74ce52b05283e5860374aeb380d794fefaa2af0523c2f",
+      "chinese": "第 2 个 DroneCAN 虚拟串口在远端节点使用的波特率。参数编码和实际波特率的对应关系沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_S2_IDX",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial port number on remote CAN node",
+      "englishSha256": "62527f89cc7a5b5a5d80b8276840fc1cd42037d6372bc8e1d45025d7a389f30a",
+      "recordSha256": "6cb1ea6e69b75af01b404e4db1171fba5e12e22ec8066db6f0aa7c095be94243",
+      "chinese": "第 2 个 DroneCAN 虚拟串口在远端节点对应的串口编号。−1 停用该串口，端口编号以远端节点为准。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_S2_NOD",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN remote node number for serial port",
+      "englishSha256": "a67694fb4dff81d02cbc3c29a15b9b42fa521cc851999f08fc2a4ef7ba8d8172",
+      "recordSha256": "d43f4c888c2066c642bd7316197369b4fa30a41ed80c020ebb84ed69838b9dc3",
+      "chinese": "第 2 个 DroneCAN 虚拟串口所连接的远端 CAN 节点编号。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_S2_PRO",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial protocol of DroneCAN serial port",
+      "englishSha256": "06e0495b2a9d397d06c212c8718da397bc75fe4d58bf8af3eb62f3a2d6adb184",
+      "recordSha256": "27c86000111a9415ef1e21d548837eddc1b0f8bf8775ac7abc8b34f4f52e10b5",
+      "chinese": "第 2 个 DroneCAN 虚拟串口的串行协议。协议及编号沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_S3_BD",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial baud rate on remote CAN node",
+      "englishSha256": "1c4352c1c5017f2bf15f269f33b6d4a4ff8751bae0469cfa3ea55b55d586a1dd",
+      "recordSha256": "7fbf934db151f2f16be7570abcb2d71e4cb8c24e481a601f8762fb2e54c53713",
+      "chinese": "第 3 个 DroneCAN 虚拟串口在远端节点使用的波特率。参数编码和实际波特率的对应关系沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_S3_IDX",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial port number on remote CAN node",
+      "englishSha256": "62527f89cc7a5b5a5d80b8276840fc1cd42037d6372bc8e1d45025d7a389f30a",
+      "recordSha256": "d48fb75ca406556de42eb41d573a67d17e08cdc54269b310a7ccb4e1f3f89d15",
+      "chinese": "第 3 个 DroneCAN 虚拟串口在远端节点对应的串口编号。−1 停用该串口，端口编号以远端节点为准。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_S3_NOD",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN node number for serial port",
+      "englishSha256": "684f31e5f4e0ba2c9c5aa59dd434e305a1f2ee748de0e545378ef959922a0b36",
+      "recordSha256": "4a08ec968d81a366ce84767cc266845c10836f528cd1f0364de638edbcf20742",
+      "chinese": "第 3 个 DroneCAN 虚拟串口所连接的远端 CAN 节点编号。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_S3_PRO",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Serial protocol of DroneCAN serial port",
+      "englishSha256": "06e0495b2a9d397d06c212c8718da397bc75fe4d58bf8af3eb62f3a2d6adb184",
+      "recordSha256": "c25a20ba51fe7460e6ca38f6e53433efd9620ea76cf3827cac507e5d5f4a6069",
+      "chinese": "第 3 个 DroneCAN 虚拟串口的串行协议。协议及编号沿用原选项。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_SER_EN",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Enable DroneCAN virtual serial ports",
+      "englishSha256": "986b53330a797ea6711645a341bd37d0755f0df251d4c92d1117a39d4db8468c",
+      "recordSha256": "5898a15c2d7a4e2390ed9a5eb57e93eebc5e06d2cc97a4fff2cce6233ce509dc",
+      "chinese": "是否启用 DroneCAN 虚拟串口。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_SRV_BM",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bitmask with one set for channel to be transmitted as a servo command over DroneCAN",
+      "englishSha256": "1ebe72419c0620708a7e6183d20cc7275913d08825a1404d1f772eab085f1169",
+      "recordSha256": "1ce99206b55ed458d6cd8e903a921426fd6afaedac45b0a7a1b51562b50e0106",
+      "chinese": "通过 DroneCAN 发送舵机命令的输出通道位掩码。置位的通道按原编号发送舵机命令。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_D3_UC_SRV_RT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Maximum transmit rate for servo outputs",
+      "englishSha256": "eccdf27ee6b8e8ef3a7d044124c9037a3eda8be6dd13629fd078ae4bb6874f3c",
+      "recordSha256": "0fbb54bc23ad151df1e76c522cae354662c847b3d6f989bb9c556dce10e99b07",
+      "chinese": "DroneCAN 舵机输出的最大发送频率，单位为 Hz。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_LOGLEVEL",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Loglevel for recording initialisation and debug information from CAN Interface",
+      "englishSha256": "a191c6438828d438d5d8aa77b60b3a7398debff4ab8234e861b04461e6057370",
+      "recordSha256": "01c4dd9af6f25000fc735619987f405354deb2e69619cbbaf757ed1fddb73fd8",
+      "chinese": "记录 CAN 接口初始化和调试信息的详细程度。0 不记录，1 仅记录错误，2 记录警告及更严重的消息，3 再包含信息，4 记录全部。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_P1_BITRATE",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bit rate can be set up to from 10000 to 1000000",
+      "englishSha256": "4df4c378a8a18d2fa21c4919a1bca5e60f8f22023922f2b53e6713b6aaecd717",
+      "recordSha256": "9a4020fb4975738aad55fbcaf627780feed381f86e0f76d9c1c556ae7bbced1b",
+      "chinese": "第 1 个物理 CAN 接口的标称位速率，单位为位/秒。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_P1_DRIVER",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Enabling this option enables use of CAN buses.",
+      "englishSha256": "ffe7e8747b7dd23f81e68f811d8064e8b2c7605f1edb68b4051133f38547dd71",
+      "recordSha256": "1cce314f7cf23a0b896fc6570f6d5229388bcfb99bbd27f66fbb3fdd6479d8d6",
+      "chinese": "第 1 个物理 CAN 接口绑定的虚拟驱动。0 停用此接口，1、2、3 对应原编号相同的虚拟驱动。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_P1_FDBITRATE",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bit rate can be set up to from 1000000 to 8000000",
+      "englishSha256": "305bac1d2b6aee8d5b7979eee6d5621693b7c37c04223e41019d15b390059daa",
+      "recordSha256": "6bd82e93d946ac2a1951ea98f5b0e78df2c3f50f83b77ab44e332e1da7f63a45",
+      "chinese": "第 1 个物理 CAN 接口的 CAN FD 数据段位速率。原选项以 Mbit/s 标示，适用于支持 CAN FD 的接口。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_P1_OPTIONS",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN per-interface options",
+      "englishSha256": "b40d5be7410795d2254ed321c6fbd5fdf956a88484a32bf285ed634f3dca902a",
+      "recordSha256": "400b083a43e52da5c31c09d53596134823f62dabf5358591d4afa8275e49575d",
+      "chinese": "第 1 个物理 CAN 接口的选项位掩码。第 0 位启用记录该接口的全部 CAN 帧。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_P2_BITRATE",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bit rate can be set up to from 10000 to 1000000",
+      "englishSha256": "4df4c378a8a18d2fa21c4919a1bca5e60f8f22023922f2b53e6713b6aaecd717",
+      "recordSha256": "e90cb19ec42d08a97b35a8e6354fde87a13cbd87c22dea496b71976e6efbced6",
+      "chinese": "第 2 个物理 CAN 接口的标称位速率，单位为位/秒。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_P2_DRIVER",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Enabling this option enables use of CAN buses.",
+      "englishSha256": "ffe7e8747b7dd23f81e68f811d8064e8b2c7605f1edb68b4051133f38547dd71",
+      "recordSha256": "758bc3e6a99af1092dbc0f5845a6123fdba6e24c43d5f4946af52c0383f11e03",
+      "chinese": "第 2 个物理 CAN 接口绑定的虚拟驱动。0 停用此接口，1、2、3 对应原编号相同的虚拟驱动。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_P2_FDBITRATE",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bit rate can be set up to from 1000000 to 8000000",
+      "englishSha256": "305bac1d2b6aee8d5b7979eee6d5621693b7c37c04223e41019d15b390059daa",
+      "recordSha256": "0d6ed1ab28845add9182d3837da13873a08dbdbd38ced4baa3bd5c96a89dc8f2",
+      "chinese": "第 2 个物理 CAN 接口的 CAN FD 数据段位速率。原选项以 Mbit/s 标示，适用于支持 CAN FD 的接口。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_P2_OPTIONS",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN per-interface options",
+      "englishSha256": "b40d5be7410795d2254ed321c6fbd5fdf956a88484a32bf285ed634f3dca902a",
+      "recordSha256": "294154a1a2b7562083420f8c63d0148de1b45ccf245e19d0b911a119dd75d966",
+      "chinese": "第 2 个物理 CAN 接口的选项位掩码。第 0 位启用记录该接口的全部 CAN 帧。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_P3_BITRATE",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bit rate can be set up to from 10000 to 1000000",
+      "englishSha256": "4df4c378a8a18d2fa21c4919a1bca5e60f8f22023922f2b53e6713b6aaecd717",
+      "recordSha256": "1e894848c3d48354483e9554b09a9977cc22195ed2ae851e10f3f648b0946c21",
+      "chinese": "第 3 个物理 CAN 接口的标称位速率，单位为位/秒。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_P3_DRIVER",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Enabling this option enables use of CAN buses.",
+      "englishSha256": "ffe7e8747b7dd23f81e68f811d8064e8b2c7605f1edb68b4051133f38547dd71",
+      "recordSha256": "ee8f31f4b295c9bb946fbb27bda5dd18fdf842d97247afa2f664e65df56580eb",
+      "chinese": "第 3 个物理 CAN 接口绑定的虚拟驱动。0 停用此接口，1、2、3 对应原编号相同的虚拟驱动。修改后需重启。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_P3_FDBITRATE",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Bit rate can be set up to from 1000000 to 8000000",
+      "englishSha256": "305bac1d2b6aee8d5b7979eee6d5621693b7c37c04223e41019d15b390059daa",
+      "recordSha256": "dba6c6669dbdbc3140412f8a742e480131dbf91e3d2e43b9c475b99470cc55be",
+      "chinese": "第 3 个物理 CAN 接口的 CAN FD 数据段位速率。原选项以 Mbit/s 标示，适用于支持 CAN FD 的接口。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_P3_OPTIONS",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "CAN per-interface options",
+      "englishSha256": "b40d5be7410795d2254ed321c6fbd5fdf956a88484a32bf285ed634f3dca902a",
+      "recordSha256": "6a7d20657d8b3f1a3e506316717ff5506abbce5a8a27aba5b8dfbd659e6fa273",
+      "chinese": "第 3 个物理 CAN 接口的选项位掩码。第 0 位启用记录该接口的全部 CAN 帧。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_SLCAN_SDELAY",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Duration after which slcan starts after setting SERNUM in seconds.",
+      "englishSha256": "ac254d7b1d40fee2124aaa0e757b8fb83033b48b21b14982dada6e010fce7792",
+      "recordSha256": "be8c5e9fcf3baeef3b0cdb68a1e579256e61bfbbb7aa09bda93240c06c9eadb4",
+      "chinese": "设置 CAN_SLCAN_SERNUM 后，临时 SLCAN 接口开始工作的等待时间，单位为秒。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "CAN_SLCAN_TIMOUT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Duration of inactivity after which SLCAN is switched back to original driver in seconds.",
+      "englishSha256": "94d99b959d0bff2729be7389e8e3ecc71b2414ec5008c51988daff849e5e157d",
+      "recordSha256": "5f6064a970c80c9471382bfe81bf77d03df1318c7e20ec090cc1a71749ab060a",
+      "chinese": "临时 SLCAN 接口连续空闲多久后恢复原驱动，单位为秒。0 表示不因空闲而超时。"
     }
   ],
   "descriptionReuse": [
