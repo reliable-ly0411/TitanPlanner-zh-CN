@@ -363,8 +363,8 @@ internal static class Program
         const string digest = "143350e5806885fd34cd9c710cfbe6f9b758bee0260c5e081bfef6eab05e91fc";
         var context = Context("Tracker", release, build);
         var snapshot = store.Bundled(context);
-        Check(snapshot != null && snapshot.Partial && snapshot.MatchesReportedBuild && snapshot.Count == 332,
-            "Tracker exact release has reviewed statistics, INS device IDs and MAVLink message rates");
+        Check(snapshot != null && snapshot.Partial && snapshot.MatchesReportedBuild && snapshot.Count == 369,
+            "Tracker exact release has reviewed statistics, INS device IDs and MAVLink telemetry");
         Check(snapshot.SourceSha256 == digest && snapshot.SourceUri == context.SourceUri, "original pinned Tracker source");
         Check(snapshot.Find("STAT_RESET") == null && snapshot.Find("STAT_FLTTIME") == null, "reset and unrelated fields remain outside this slice");
         Check(store.Bundled(Context("Tracker", "4.7.0")) == null, "next Tracker release cannot inherit this subset");
@@ -384,7 +384,7 @@ internal static class Program
             position.Units == "Hz" && position.Range == "0 50", "Tracker MAVLink position rate is searchable and keeps its original fields");
         var extra = snapshot.Find("MAV2_EXTRA2");
         Check(catalog.Present(snapshot, extra.Name, true).SearchText.Contains("MAV2 附加数据 2") &&
-            extra.Units == "" && snapshot.Find("MAV1_OPTIONS") == null, "Tracker rate without a unit does not bring in link options");
+            extra.Units == "", "Tracker rate preserves its empty unit");
         if (full != null)
         {
             Check(full.Find(position.Name).Fingerprint == position.Fingerprint &&
@@ -392,6 +392,29 @@ internal static class Program
         }
         Check(catalog.Chinese(context, position.Name, "Description", null, position.English,
             out bool ratePending, "changed-fingerprint") == null && ratePending, "Tracker MAVLink rate with changed fields keeps English");
+
+        var options = snapshot.Find("MAV1_OPTIONS");
+        var channel = catalog.Present(snapshot, options.Name, true);
+        Check(channel.SearchText.Contains("MAV1 遥测选项") &&
+            channel.Options == catalog.Present(snapshot, options.Name, false).Options &&
+            options.Bits.Select(bit => bit.Code).SequenceEqual(new[] { "0", "1", "2", "3" }),
+            "Tracker channel options are searchable and keep their official bit labels and codes");
+        var upper = snapshot.Find("MAV_GCS_SYSID_HI");
+        Check(catalog.Present(snapshot, upper.Name, true).SearchText.Contains("含两端") && upper.Range == "0 255",
+            "Tracker ground-station ID upper bound keeps the official range and inclusive meaning");
+        var global = snapshot.Find("MAV_OPTIONS");
+        Check(catalog.Present(snapshot, global.Name, true).SearchText.Contains("全局行为选项") &&
+            catalog.Present(snapshot, global.Name, true).Options == catalog.Present(snapshot, global.Name, false).Options,
+            "Tracker global options keep their official bit label");
+        Check(catalog.Present(custom, options.Name, true) == null, "a custom build cannot inherit Tracker options");
+        if (full != null)
+        {
+            Check(full.Find(options.Name).Fingerprint == options.Fingerprint &&
+                full.Find(upper.Name).Fingerprint == upper.Fingerprint &&
+                full.Find(global.Name).Fingerprint == global.Fingerprint, "Tracker link help uses the complete official records");
+        }
+        Check(catalog.Chinese(context, options.Name, "Description", null, options.English,
+            out bool optionsPending, "changed-fingerprint") == null && optionsPending, "changed channel fields keep English");
 
         foreach (string name in new[] { "STAT_BOOTCNT", "STAT_RUNTIME" })
         {
@@ -627,8 +650,8 @@ internal static class Program
             ["Plane-4.6.3"] = 1579,
             ["Plane-4.7.1"] = 793,
             ["Sub-4.7.1"] = 743,
-            ["Rover-4.6.3"] = 1488,
-            ["Tracker-4.7.1"] = 332,
+            ["Rover-4.6.3"] = 1491,
+            ["Tracker-4.7.1"] = 369,
             ["Copter-4.7.2"] = 1263,
             ["Plane-4.7.2"] = 1255,
             ["Copter-4.7.3"] = 2125,
@@ -640,8 +663,8 @@ internal static class Program
             ["Plane-4.4.4"] = 862,
             ["Plane-4.3.8"] = 804,
             ["Plane-4.1.7"] = 674,
-            ["Rover-4.7.2"] = 677,
-            ["Rover-4.7.3"] = 1988,
+            ["Rover-4.7.2"] = 682,
+            ["Rover-4.7.3"] = 1993,
             ["Rover-4.5.7"] = 1411,
             ["Rover-4.4.0"] = 784,
             ["Rover-4.2.3"] = 642,
@@ -650,9 +673,9 @@ internal static class Program
             ["Sub-4.7.3"] = 2002,
             ["Sub-4.1.2"] = 361,
             ["Sub-4.0.3"] = 270,
-            ["Tracker-4.7.2"] = 396,
-            ["Tracker-4.7.3"] = 907,
-            ["Tracker-4.6.3"] = 473,
+            ["Tracker-4.7.2"] = 401,
+            ["Tracker-4.7.3"] = 912,
+            ["Tracker-4.6.3"] = 475,
             ["Tracker-4.5.7"] = 400
         };
         Check(releases.Length == expectedCounts.Count, "pinned release subsets");

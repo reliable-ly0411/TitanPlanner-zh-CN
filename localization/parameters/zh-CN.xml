@@ -19672,7 +19672,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV1 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV1_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="b56a1f22d707660ec2a25413e940b9d4cf7e9f34c3f0d97a27bb556707d02481">
+  <translation family="Tracker" parameter="MAV1_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="b56a1f22d707660ec2a25413e940b9d4cf7e9f34c3f0d97a27bb556707d02481">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV1 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -19716,7 +19716,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV2 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV2_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="c37184eb3b1408f39645a04dce898bedf7634f9f1d6f26ad1326c129d44e424a">
+  <translation family="Tracker" parameter="MAV2_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="c37184eb3b1408f39645a04dce898bedf7634f9f1d6f26ad1326c129d44e424a">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV2 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -19760,7 +19760,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV3 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV3_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="3c1d488b662455f4e6caee4aa5f14bd54e966d35e2597d07c89fc1bc06ab990b">
+  <translation family="Tracker" parameter="MAV3_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="3c1d488b662455f4e6caee4aa5f14bd54e966d35e2597d07c89fc1bc06ab990b">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV3 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -19804,7 +19804,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV4 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV4_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="ee4da1af5eeb0917d1c09f0101805715fb2433d009781e3d5a43e39b6659d64e">
+  <translation family="Tracker" parameter="MAV4_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="ee4da1af5eeb0917d1c09f0101805715fb2433d009781e3d5a43e39b6659d64e">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV4 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -19848,7 +19848,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV5 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV5_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="e98a86d089dec99a9ec1db0de8fa298b6a71baad24c20a0d5f012cba2deac7ed">
+  <translation family="Tracker" parameter="MAV5_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="e98a86d089dec99a9ec1db0de8fa298b6a71baad24c20a0d5f012cba2deac7ed">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV5 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -19892,7 +19892,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV6 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV6_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="aad3327d349501cad9dc3b975c2db5e6b7dc13b96912f2ec27068db81f1a473c">
+  <translation family="Tracker" parameter="MAV6_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="aad3327d349501cad9dc3b975c2db5e6b7dc13b96912f2ec27068db81f1a473c">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV6 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -19936,7 +19936,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV7 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV7_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="cf4e4e773590a93d2000fe094ea25cc234194f0613195d0046d1ca51cd9b185f">
+  <translation family="Tracker" parameter="MAV7_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="cf4e4e773590a93d2000fe094ea25cc234194f0613195d0046d1ca51cd9b185f">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV7 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -19980,7 +19980,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV8 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV8_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="e9d84a7d5affcc0898ef7c4c2700059d4595a4dd6aa19e8c185ef747ed43d090">
+  <translation family="Tracker" parameter="MAV8_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="e9d84a7d5affcc0898ef7c4c2700059d4595a4dd6aa19e8c185ef747ed43d090">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV8 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20024,7 +20024,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV9 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV9_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="a4c29ebfbacbbbc928fc975c0ff94e8795e5d2f700259f153399b0f831c55adc">
+  <translation family="Tracker" parameter="MAV9_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="a4c29ebfbacbbbc928fc975c0ff94e8795e5d2f700259f153399b0f831c55adc">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV9 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20068,7 +20068,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV10 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV10_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="cf11195aa161ae17ba7b0cd8f9cc49ebad41dfb8e25bbc0abf5565eadf1869ab">
+  <translation family="Tracker" parameter="MAV10_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="cf11195aa161ae17ba7b0cd8f9cc49ebad41dfb8e25bbc0abf5565eadf1869ab">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV10 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20112,7 +20112,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV11 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV11_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="5485ab9e79a02442b2040dbe35151f987efe652e97475b7fcaea94eddf5c8e14">
+  <translation family="Tracker" parameter="MAV11_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="5485ab9e79a02442b2040dbe35151f987efe652e97475b7fcaea94eddf5c8e14">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV11 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20156,7 +20156,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV12 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV12_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="96643f482d21b8521979b05bcc6e456e74c0d943547c4f87441d6ebc0d47aed4">
+  <translation family="Tracker" parameter="MAV12_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="96643f482d21b8521979b05bcc6e456e74c0d943547c4f87441d6ebc0d47aed4">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV12 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20200,7 +20200,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV13 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV13_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="4f05de3e26ab72c2d676b2df0181ad9bca133a0f7b92335adad704de5d2d870d">
+  <translation family="Tracker" parameter="MAV13_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="4f05de3e26ab72c2d676b2df0181ad9bca133a0f7b92335adad704de5d2d870d">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV13 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20244,7 +20244,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV14 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV14_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="4a1dbd85e5b4d7971a26cad50d02aa84a1108465e88d7c21a57bd5fd579f5861">
+  <translation family="Tracker" parameter="MAV14_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="4a1dbd85e5b4d7971a26cad50d02aa84a1108465e88d7c21a57bd5fd579f5861">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV14 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20288,7 +20288,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV15 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV15_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="4cd82d01a5af5f866da9c5209f82bcd97b3c54aa7e50b65f5e3abe720e638c82">
+  <translation family="Tracker" parameter="MAV15_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="4cd82d01a5af5f866da9c5209f82bcd97b3c54aa7e50b65f5e3abe720e638c82">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV15 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20332,7 +20332,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV16 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV16_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="552cf3562464d88bef7e45128abf87344f1878d13dbcc445f7d2fde52c87595c">
+  <translation family="Tracker" parameter="MAV16_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="552cf3562464d88bef7e45128abf87344f1878d13dbcc445f7d2fde52c87595c">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV16 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20376,7 +20376,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV17 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV17_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="17cbf147db360cfe5a9b6798b99b3fe0b0a8616f9919c6336702f50007f6df97">
+  <translation family="Tracker" parameter="MAV17_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="17cbf147db360cfe5a9b6798b99b3fe0b0a8616f9919c6336702f50007f6df97">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV17 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20420,7 +20420,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV18 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV18_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="84d6cbaf971660918b829ff62bf1a2ca11e9d836afc950549b8b9426ede6264e">
+  <translation family="Tracker" parameter="MAV18_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="84d6cbaf971660918b829ff62bf1a2ca11e9d836afc950549b8b9426ede6264e">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV18 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20464,7 +20464,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV19 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV19_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="21006b1a3cf2e4db29d24012290ec9b9e04a279725473004702e781c2fd6d5a8">
+  <translation family="Tracker" parameter="MAV19_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="21006b1a3cf2e4db29d24012290ec9b9e04a279725473004702e781c2fd6d5a8">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV19 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20508,7 +20508,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV20 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV20_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="2bf861c2c2f42ea6f0b051e9694b47e6899b21a84241b44a7be83139f2cc5bcb">
+  <translation family="Tracker" parameter="MAV20_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="2bf861c2c2f42ea6f0b051e9694b47e6899b21a84241b44a7be83139f2cc5bcb">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV20 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20552,7 +20552,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV21 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV21_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="eae86a4c1b47f7467acdbd183ee474a96604bf2d8db3ee41ddb23b2001980880">
+  <translation family="Tracker" parameter="MAV21_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="eae86a4c1b47f7467acdbd183ee474a96604bf2d8db3ee41ddb23b2001980880">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV21 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20596,7 +20596,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV22 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV22_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="e4d0525a2dc6ff3a16ec41c62888a2587f1216e4a1443fbf14f0f86e9670e59a">
+  <translation family="Tracker" parameter="MAV22_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="e4d0525a2dc6ff3a16ec41c62888a2587f1216e4a1443fbf14f0f86e9670e59a">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV22 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20640,7 +20640,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV23 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV23_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="bee0ddb5beb1b061b0f54b5b5011da0363d67d8de6e3e2f4ea2f2886b8868e36">
+  <translation family="Tracker" parameter="MAV23_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="bee0ddb5beb1b061b0f54b5b5011da0363d67d8de6e3e2f4ea2f2886b8868e36">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV23 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20684,7 +20684,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV24 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV24_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="36817d0464d4550f40e21b324d7c1d123cc7fbed1d3b1e55e5d2614a9ec29234">
+  <translation family="Tracker" parameter="MAV24_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="36817d0464d4550f40e21b324d7c1d123cc7fbed1d3b1e55e5d2614a9ec29234">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV24 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20728,7 +20728,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV25 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV25_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="1a0c5addca6d989dd89fc78956c9c88dd8a29bce8bee0391fe6bfc8dacd9ea62">
+  <translation family="Tracker" parameter="MAV25_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="1a0c5addca6d989dd89fc78956c9c88dd8a29bce8bee0391fe6bfc8dacd9ea62">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV25 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20772,7 +20772,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV26 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV26_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="8d9cd9bed9d54624e816942278e0447613d76bff2c49d39c5c30588b2b1b5850">
+  <translation family="Tracker" parameter="MAV26_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="8d9cd9bed9d54624e816942278e0447613d76bff2c49d39c5c30588b2b1b5850">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV26 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20816,7 +20816,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV27 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV27_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="29589dd84e4ba515a0a5ac2f7f71f737793e17ff838f7e6e424625bb4a662546">
+  <translation family="Tracker" parameter="MAV27_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="29589dd84e4ba515a0a5ac2f7f71f737793e17ff838f7e6e424625bb4a662546">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV27 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20860,7 +20860,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV28 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV28_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="708ee1d4d0819c1b99a083a36c6bfafc38af299b151a17816933b24f4781e911">
+  <translation family="Tracker" parameter="MAV28_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="708ee1d4d0819c1b99a083a36c6bfafc38af299b151a17816933b24f4781e911">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV28 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20904,7 +20904,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV29 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV29_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="fd0fc7b1ece36ba8833ec9aab7276c33e4114f41c6838a5f36fc45adc6f8dd81">
+  <translation family="Tracker" parameter="MAV29_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="fd0fc7b1ece36ba8833ec9aab7276c33e4114f41c6838a5f36fc45adc6f8dd81">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV29 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20948,7 +20948,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV30 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV30_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="5a98bd8c689e53538681b7b629a714a26f9f20b72f59c861f8c74f0d43a95d36">
+  <translation family="Tracker" parameter="MAV30_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="5a98bd8c689e53538681b7b629a714a26f9f20b72f59c861f8c74f0d43a95d36">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV30 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -20992,7 +20992,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV31 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV31_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="0a78993b2d19539f413da053d7d66f4309aafe45a6324e3ed47b9a9e9e354097">
+  <translation family="Tracker" parameter="MAV31_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="0a78993b2d19539f413da053d7d66f4309aafe45a6324e3ed47b9a9e9e354097">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV31 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -21036,7 +21036,7 @@
     <english>MAVLink ADSB stream rate</english>
     <chinese>MAV32 ADS-B：ADS-B 消息的 MAVLink 发送频率。</chinese>
   </translation>
-  <translation family="Tracker" parameter="MAV32_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="6cbf8c8d1b10ee4d3a36fbb71225d33ae7307c9808252c0366bf20ced6e68a55">
+  <translation family="Tracker" parameter="MAV32_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="13d66898c7f5bdf8e3e86002d74a8e0158dc2958ead9dc050f63becec9fe2839" recordSha256="6cbf8c8d1b10ee4d3a36fbb71225d33ae7307c9808252c0366bf20ced6e68a55">
     <english>Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action.</english>
     <chinese>MAV32 遥测选项：此位掩码用于配置当前遥测通道。若需在所有通道生效，应在各 MAVx_OPTIONS 中设置对应的位。某些选项需要重启后才生效。</chinese>
   </translation>
@@ -30599,6 +30599,58 @@
   <translation family="Plane" parameter="NTF_LED_LEN" field="Description" versions="4.7.2,4.7.3" englishSha256="7f928cb5aed7dcaad17c779bb084845e58425fde97d0fb4dfd73515b96d1ac98" recordSha256="cfa3ec653843e499c8a16ebdce35fbef68364ee160fc9f404347880889478ee4">
     <english>The number of Serial LED's to use for notifications (NeoPixel's and ProfiLED)</english>
     <chinese>用于通知的串行 LED 数量，适用于 NeoPixel 和 ProfiLED。范围为 1 到 32，修改后需重启。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GCS_PID_MASK" field="Description" versions="4.6.3,4.7.2,4.7.3" englishSha256="5fad5a59ddae606cdbdc072d3b024ac7328b4ad36e185aa1fdba6cfa7ec358fe" recordSha256="17564fbc4e1257b46ef4681949cab3d276a15aa4225ea3805b7dd3edb9fee589">
+    <english>bitmask of PIDs to send MAVLink PID_TUNING messages for</english>
+    <chinese>MAVLink PID 调试遥测位掩码，用于选择发送哪些控制回路的 PID_TUNING 消息。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MAV_GCS_SYSID" field="Description" versions="4.7.2,4.7.3" englishSha256="7410336b3f9699098e5428ac16b6e05bca80f23b6adcbcfab066555606ca11fc" recordSha256="ae4eabfbb09017c738b5e7f96f4b822f3cd7163e52ce4f66d71624eb68a2e3e4">
+    <english>This sets what MAVLink source system IDs are accepted for GCS failsafe handling, RC overrides and manual control. When MAV_GCS_SYSID_HI is less than MAV_GCS_SYSID then only this value is considered to be a GCS. When MAV_GCS_SYSID_HI is greater than or equal to MAV_GCS_SYSID then the range of values between MAV_GCS_SYSID and MAV_GCS_SYSID_HI (inclusive) are all treated as valid GCS MAVLink system IDs</english>
+    <chinese>指定地面站失效保护处理、遥控覆盖和手动控制所用的 MAVLink 来源系统 ID。上限 MAV_GCS_SYSID_HI 低于本值时，只使用本值。上限等于或高于本值时，从本值到上限（含两端）的系统 ID 都视为地面站系统 ID。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MAV_GCS_SYSID_HI" field="Description" versions="4.7.2,4.7.3" englishSha256="79c45085aa890f66ebca68790fe1bceaacf1b3f0a018f18b572dbe1461eb2605" recordSha256="640ed21054a0f776e874b7d603db11c28dda4a3f61b3b0336122fb7015fd95d5">
+    <english>Upper limit of MAVLink source system IDs considered to be from the GCS. When this is less than MAV_GCS_SYSID then only MAV_GCS_SYSID is used as GCS ID. When this is greater than or equal to MAV_GCS_SYSID then the range of values from MAV_GCS_SYSID to MAV_GCS_SYSID_HI (inclusive) is treated as a GCS ID.</english>
+    <chinese>地面站 MAVLink 来源系统 ID 的上限。低于 MAV_GCS_SYSID 时，只使用 MAV_GCS_SYSID。等于或高于 MAV_GCS_SYSID 时，从 MAV_GCS_SYSID 到本值（含两端）的系统 ID 都视为地面站系统 ID。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MAV_OPTIONS" field="Description" versions="4.7.2,4.7.3" englishSha256="e73cf65a578efafb98208577a8364c5390a88ec2d562157e8e4e4cf948fd6d17" recordSha256="cda732504ff5a89c6892b0e9af665ad1402ae6f393d873bd0d71d85e6561b774">
+    <english>Alters various behaviour of the MAVLink interface</english>
+    <chinese>MAVLink 接口全局行为选项位掩码。第 0 位配置地面站系统 ID 检查。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MAV_SYSID" field="Description" versions="4.7.2,4.7.3" englishSha256="fa6c77547e6de2f44a9c1b82b2bacfe060fe72a22bfb5c9cb29359badfdc315a" recordSha256="07793e4fa5519f9ef644de80db722d72f035e6fc2b0ceb865df1a0bd880d6ea5">
+    <english>Allows setting an individual MAVLink system id for this vehicle to distinguish it from others on the same network.</english>
+    <chinese>本载具的 MAVLink 系统 ID，用于与同一网络中的其他载具区分。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SYSID_MYGCS" field="Description" versions="4.6.3" englishSha256="cdbc9c1e66d834661cd6262d01b5b51dbcaf9a9f85f4e9ecd699ad5cbee2a737" recordSha256="a001b08a9fc4bdcba0f0a08c9006aa1f3dbab30f4bb7e08c820878118026f6fc">
+    <english>The identifier of the ground station in the MAVLink protocol. Don't change this unless you also modify the ground station to match.</english>
+    <chinese>地面站在 MAVLink 协议中的系统 ID。更改此值时，地面站的系统 ID 也需相应调整。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SYSID_THISMAV" field="Description" versions="4.6.3" englishSha256="f0e5a4c7e391500d2819de0994f7104a134803a9b23d20e9c4f81e7011ba9be2" recordSha256="f67424220e70515da0f6da0d3a9d437a7d1151639d5bc5339559386ce7b22186">
+    <english>Allows setting an individual MAVLink system id for this vehicle to distinguish it from others on the same network</english>
+    <chinese>本载具的 MAVLink 系统 ID，用于与同一网络中的其他载具区分。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GCS_PID_MASK" field="Description" versions="4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="5fad5a59ddae606cdbdc072d3b024ac7328b4ad36e185aa1fdba6cfa7ec358fe" recordSha256="2cd52c21656890ed9a7db0a975d7b8d7e287f81dc5a30077ec995e9a34d17b67">
+    <english>bitmask of PIDs to send MAVLink PID_TUNING messages for</english>
+    <chinese>MAVLink PID 调试遥测位掩码，用于选择发送哪些控制回路的 PID_TUNING 消息。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="MAV_GCS_SYSID" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="7410336b3f9699098e5428ac16b6e05bca80f23b6adcbcfab066555606ca11fc" recordSha256="ae4eabfbb09017c738b5e7f96f4b822f3cd7163e52ce4f66d71624eb68a2e3e4">
+    <english>This sets what MAVLink source system IDs are accepted for GCS failsafe handling, RC overrides and manual control. When MAV_GCS_SYSID_HI is less than MAV_GCS_SYSID then only this value is considered to be a GCS. When MAV_GCS_SYSID_HI is greater than or equal to MAV_GCS_SYSID then the range of values between MAV_GCS_SYSID and MAV_GCS_SYSID_HI (inclusive) are all treated as valid GCS MAVLink system IDs</english>
+    <chinese>指定地面站失效保护处理、遥控覆盖和手动控制所用的 MAVLink 来源系统 ID。上限 MAV_GCS_SYSID_HI 低于本值时，只使用本值。上限等于或高于本值时，从本值到上限（含两端）的系统 ID 都视为地面站系统 ID。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="MAV_GCS_SYSID_HI" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="79c45085aa890f66ebca68790fe1bceaacf1b3f0a018f18b572dbe1461eb2605" recordSha256="640ed21054a0f776e874b7d603db11c28dda4a3f61b3b0336122fb7015fd95d5">
+    <english>Upper limit of MAVLink source system IDs considered to be from the GCS. When this is less than MAV_GCS_SYSID then only MAV_GCS_SYSID is used as GCS ID. When this is greater than or equal to MAV_GCS_SYSID then the range of values from MAV_GCS_SYSID to MAV_GCS_SYSID_HI (inclusive) is treated as a GCS ID.</english>
+    <chinese>地面站 MAVLink 来源系统 ID 的上限。低于 MAV_GCS_SYSID 时，只使用 MAV_GCS_SYSID。等于或高于 MAV_GCS_SYSID 时，从 MAV_GCS_SYSID 到本值（含两端）的系统 ID 都视为地面站系统 ID。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="MAV_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="e73cf65a578efafb98208577a8364c5390a88ec2d562157e8e4e4cf948fd6d17" recordSha256="cda732504ff5a89c6892b0e9af665ad1402ae6f393d873bd0d71d85e6561b774">
+    <english>Alters various behaviour of the MAVLink interface</english>
+    <chinese>MAVLink 接口全局行为选项位掩码。第 0 位配置地面站系统 ID 检查。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="MAV_SYSID" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="fa6c77547e6de2f44a9c1b82b2bacfe060fe72a22bfb5c9cb29359badfdc315a" recordSha256="07793e4fa5519f9ef644de80db722d72f035e6fc2b0ceb865df1a0bd880d6ea5">
+    <english>Allows setting an individual MAVLink system id for this vehicle to distinguish it from others on the same network.</english>
+    <chinese>本载具的 MAVLink 系统 ID，用于与同一网络中的其他载具区分。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="SYSID_MYGCS" field="Description" versions="4.6.3" englishSha256="cdbc9c1e66d834661cd6262d01b5b51dbcaf9a9f85f4e9ecd699ad5cbee2a737" recordSha256="490f2e8309e315d124adbf84f9d9e486d94013502896f9e53d111929f3083353">
+    <english>The identifier of the ground station in the MAVLink protocol. Don't change this unless you also modify the ground station to match.</english>
+    <chinese>地面站在 MAVLink 协议中的系统 ID。更改此值时，地面站的系统 ID 也需相应调整。</chinese>
   </translation>
   <translation family="Copter" parameter="BATT2_ARM_VOLT" field="Description" versions="4.0.8,4.1.6,4.2.4,4.3.8,4.4.4,4.5.7,4.6.3,4.7.3" englishSha256="ad07ae4ce831bf9d28ccd7a7c484858fa53d8b35ad32f4e15b946f4fde7e5aa6" recordSha256="c27b681a47207acf125405fd6a6b7171c0ee76ac200c313e676a8cf9275a0003">
     <english>Battery voltage level which is required to arm the aircraft. Set to 0 to allow arming at any voltage.</english>
