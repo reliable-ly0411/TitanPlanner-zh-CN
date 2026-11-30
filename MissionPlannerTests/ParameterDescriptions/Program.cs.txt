@@ -363,8 +363,8 @@ internal static class Program
         const string digest = "143350e5806885fd34cd9c710cfbe6f9b758bee0260c5e081bfef6eab05e91fc";
         var context = Context("Tracker", release, build);
         var snapshot = store.Bundled(context);
-        Check(snapshot != null && snapshot.Partial && snapshot.MatchesReportedBuild && snapshot.Count == 1184,
-            "Tracker exact release has reviewed statistics, device IDs, telemetry, battery, servo output, inertial sensor, estimator input, compass and GPS help");
+        Check(snapshot != null && snapshot.Partial && snapshot.MatchesReportedBuild && snapshot.Count == 1289,
+            "Tracker exact release has reviewed statistics, device IDs, telemetry, battery, servo output, inertial sensor, estimator input, compass, GPS and CAN help");
         Check(snapshot.SourceSha256 == digest && snapshot.SourceUri == context.SourceUri, "original pinned Tracker source");
         Check(snapshot.Find("STAT_RESET") == null && snapshot.Find("STAT_FLTTIME") == null, "reset and unrelated fields remain outside this slice");
         Check(store.Bundled(Context("Tracker", "4.7.0")) == null, "next Tracker release cannot inherit this subset");
@@ -651,7 +651,7 @@ internal static class Program
             ["Plane-4.7.1"] = 793,
             ["Sub-4.7.1"] = 743,
             ["Rover-4.6.3"] = 1491,
-            ["Tracker-4.7.1"] = 1184,
+            ["Tracker-4.7.1"] = 1289,
             ["Copter-4.7.2"] = 1263,
             ["Plane-4.7.2"] = 1255,
             ["Copter-4.7.3"] = 2125,
@@ -663,8 +663,8 @@ internal static class Program
             ["Plane-4.4.4"] = 862,
             ["Plane-4.3.8"] = 804,
             ["Plane-4.1.7"] = 674,
-            ["Rover-4.7.2"] = 1495,
-            ["Rover-4.7.3"] = 2506,
+            ["Rover-4.7.2"] = 1600,
+            ["Rover-4.7.3"] = 2611,
             ["Rover-4.5.7"] = 1411,
             ["Rover-4.4.0"] = 784,
             ["Rover-4.2.3"] = 642,
@@ -673,8 +673,8 @@ internal static class Program
             ["Sub-4.7.3"] = 2002,
             ["Sub-4.1.2"] = 361,
             ["Sub-4.0.3"] = 270,
-            ["Tracker-4.7.2"] = 1216,
-            ["Tracker-4.7.3"] = 1427,
+            ["Tracker-4.7.2"] = 1321,
+            ["Tracker-4.7.3"] = 1532,
             ["Tracker-4.6.3"] = 475,
             ["Tracker-4.5.7"] = 400
         };
@@ -864,6 +864,30 @@ internal static class Program
                 "changed-gps-choice") == null && receiverPending, "changed receiver records retain English");
             Check(metadata.Find("GPS_TYPE") == null && metadata.Find("GPS2_POS_X") == null &&
                 metadata.Find("GPS_NAVFILTER") == null, "legacy or unresolved GPS metadata retain their English path");
+        }
+        foreach (var scope in new[] { Context("Rover", "4.7.2", "fb773567"), Context("Tracker", "4.7.1", "dbe79216") })
+        {
+            var metadata = bundled.Bundled(scope);
+            var driver = metadata.Find("CAN_P1_DRIVER");
+            var driverHelp = catalog.Present(metadata, driver.Name, true);
+            Check(driverHelp.SearchText.Contains("物理 CAN 接口绑定的虚拟驱动") &&
+                driverHelp.Options == "0: Disabled\n1: First driver\n2: Second driver\n3: Third driver" &&
+                driverHelp.Options == catalog.Present(metadata, driver.Name, false).Options,
+                "CAN driver help keeps the four official choices and their order");
+            var protocol = catalog.Present(metadata, "CAN_D1_PROTOCOL", true);
+            var auxiliary = catalog.Present(metadata, "CAN_D1_PROTOCOL2", true);
+            Check(protocol.SearchText.Contains("CAN 虚拟驱动的主协议") &&
+                protocol.Options == catalog.Present(metadata, "CAN_D1_PROTOCOL", false).Options &&
+                auxiliary.SearchText.Contains("采用 11 位 CAN 标识") &&
+                auxiliary.Options == catalog.Present(metadata, "CAN_D1_PROTOCOL2", false).Options,
+                "CAN primary and auxiliary protocol help keeps the PDEF options");
+            var rate = catalog.Present(metadata, "CAN_D1_UC_SRV_RT", true);
+            Check(rate.Units == "Hz" && rate.Options == "1 200" && rate.SearchText.Contains("最大发送频率"),
+                "DroneCAN rate preserves the source unit and range");
+            Check(catalog.Chinese(scope, driver.Name, "Description", null, driver.English, out bool driverPending,
+                "changed-can-driver-choice") == null && driverPending, "changed CAN driver choices retain English");
+            Check(metadata.Find("CAN_SLCAN_CPORT") == null && metadata.Find("CAN_SLCAN_SERNUM") == null &&
+                metadata.Find("CAN_D1_PC_ESC_BM") == null, "unresolved CAN records retain the original English path");
         }
         var osdTemperatureBatteryScopes = new HashSet<string>
         {

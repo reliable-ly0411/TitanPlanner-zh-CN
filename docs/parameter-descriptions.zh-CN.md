@@ -4,7 +4,7 @@
 
 ## 当前范围
 
-当前目录覆盖 10,619 个不同的机型参数键，按固件版本展开为 42,485 条中文说明。已登记 54 个末个正式版，另保留 9 个分版摘录。末个正式版目标范围内已译 32,470 条，仍有 86,761 个键保留英文。
+当前目录覆盖 10,829 个不同的机型参数键，按固件版本展开为 43,010 条中文说明。已登记 54 个末个正式版，另保留 9 个分版摘录。末个正式版目标范围内已译 32,680 条，仍有 86,551 个键保留英文。
 
 | 固件 | 正式版本 | 官方不同参数键 | 已有中文说明 | 未覆盖 | OSD 字体已译／全部 |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -217,6 +217,12 @@ Rover 4.7.2–4.7.3 与 Tracker 4.7.1–4.7.3 的固定官方 PDEF 各有 87 个
 Rover 4.7.2–4.7.3 与 Tracker 4.7.1–4.7.3 的固定官方 PDEF 各有 66 个 GPS 组记录，每版覆盖 33 个键。本批新增 161 条分版说明，其中 6 条复用同机型已审阅的只读 DroneCAN 节点编号。覆盖现行接收机类型、主接收机与自动切换、融合精度、第一根天线的位置、移动基线、卫星系统、测量延迟和更新间隔。原编号、顺序、单位和量程照常显示。接收机类型表的 24 个正式选项逐条核对，源码中仅供条件编译的模拟接收机编号不补入 PDEF。
 
 每版 26 个旧别名和 7 个有疑点的现行键继续显示英文。第二天线三轴说明误用第一天线的正文。导航滤波表缺少源码的 `−1`，自动配置模式 3 与驱动选项第 8 位的说明存在作用范围差异，SBP 日志掩码未在对应驱动中找到实际读用。现行实例键和旧名各自匹配固件原记录。[GPS 主组和切换](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_GPS/AP_GPS.cpp) · [实例参数](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_GPS/AP_GPS_Params.cpp) · [移动基线](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_GPS/GPS_Backend.cpp#L305-L310)
+
+### Rover 与 Tracker 4.7.x CAN 总线与后端说明
+
+Rover 4.7.2–4.7.3 与 Tracker 4.7.1–4.7.3 的五份固定官方 PDEF 各有 110 个 `CAN_` 键。同名键的参数组、原英文和完整记录指纹一致。每版登记 105 条，共新增 525 条分版说明。覆盖物理接口、虚拟驱动、主／辅协议、DroneCAN 本地和远端节点设置、Piccolo CAN 的可确认选项及两个 SLCAN 时间设置。参数表沿用原键、单位、枚举和位标签顺序，各构建按自身编译配置提供实际参数。[CAN 接口与驱动绑定](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_CANManager/AP_CANManager.cpp) · [主辅协议](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_CANManager/AP_CANManager_CANDriver_Params.cpp) · [DroneCAN 定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_DroneCAN/AP_DroneCAN.cpp)
+
+每版有五个键保留原英文。`CAN_SLCAN_CPORT` 的选项只列出前两个物理接口，`CAN_SLCAN_SERNUM` 只列到 Serial6，源码在支持的构建中还可以读取更高的编号。三个 `CAN_Dn_PC_ESC_BM` 公开位标签各有 32 项，Piccolo 电调实现只处理 16 路。[SLCAN 定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_CANManager/AP_SLCANIface.cpp) · [串口数量](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_SerialManager/AP_SerialManager_config.h) · [Piccolo 电调通道上限](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_PiccoloCAN/AP_PiccoloCAN_ESC.h)
 
 ### Copter 与 Plane 4.7.3 四屏说明
 

@@ -196,10 +196,10 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(42485, len(descriptions))
-        self.assertEqual(10619, len({(f, p) for f, v, p in descriptions}))
+        self.assertEqual(43010, len(descriptions))
+        self.assertEqual(10829, len({(f, p) for f, v, p in descriptions}))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
-        self.assertEqual({'Copter': 1263, 'Plane': 1255, 'Rover': 1495, 'Sub': 1285, 'Tracker': 1216},
+        self.assertEqual({'Copter': 1263, 'Plane': 1255, 'Rover': 1600, 'Sub': 1285, 'Tracker': 1321},
                          descriptions_472)
         expected_serial = {f'SERIAL{port}_{field}' for port in range(7) for field in ('PROTOCOL', 'BAUD')}
         for family in descriptions_472:
@@ -294,7 +294,9 @@ class ParameterCatalogTests(unittest.TestCase):
         self.assertEqual(78, len(compass_keys))
         gps_keys = {key for key in params if re.fullmatch(r'GPS\d*_.+', key)}
         self.assertEqual(33, len(gps_keys))
-        self.assertEqual(authored_keys | ins_keys | battery_keys | servo_keys | attitude_keys | compass_keys | gps_keys,
+        can_keys = {key for key in params if key.startswith('CAN_')}
+        self.assertEqual(105, len(can_keys))
+        self.assertEqual(authored_keys | ins_keys | battery_keys | servo_keys | attitude_keys | compass_keys | gps_keys | can_keys,
                          set(params))
         for name in option_keys:
             self.assertEqual(['0', '1', '2', '3'],
@@ -315,7 +317,7 @@ class ParameterCatalogTests(unittest.TestCase):
             self.assertEqual(units, params[name].findtext("field[@name='Units']"))
             self.assertIsNone(params[name].find('values'))
         notes = [t for t in self.catalog['translations'] if t['family'] == 'Tracker' and '4.7.1' in t['versions']
-                 and t['parameter'] not in battery_keys | servo_keys | ins_keys | attitude_keys | compass_keys | gps_keys]
+                 and t['parameter'] not in battery_keys | servo_keys | ins_keys | attitude_keys | compass_keys | gps_keys | can_keys]
         self.assertEqual(len(authored_keys), len(notes))
         self.assertEqual(authored_keys, {t['parameter'] for t in notes})
         self.assertTrue(all(t['field'] == 'Description' for t in notes))
@@ -499,6 +501,36 @@ class ParameterCatalogTests(unittest.TestCase):
                 self.assertEqual('m', records['GPS1_POS_X'].findtext("field[@name='Units']"))
                 self.assertEqual(['0', '1', '2', '4'],
                                  [v.get('code') for v in records['GPS_AUTO_SWITCH'].findall('values/value')])
+                fingerprints = {key: catalog_module.record_fingerprint(record) for key, record in records.items()}
+                if reference is None:
+                    reference = fingerprints
+                self.assertEqual(reference, fingerprints)
+
+    def test_can_help_preserves_official_numbering_choices_and_units(self):
+        held = {'CAN_SLCAN_CPORT', 'CAN_SLCAN_SERNUM', *(f'CAN_D{n}_PC_ESC_BM' for n in (1, 2, 3))}
+        scopes = {'Rover': ('4.7.2', '4.7.3'), 'Tracker': ('4.7.1', '4.7.2', '4.7.3')}
+        reference = None
+        for family, versions in scopes.items():
+            for version in versions:
+                release = self.bundle.find(f"release[@family='{family}'][@version='{version}']")
+                records = {p.get('name'): p for p in release.iter('param') if p.get('name').startswith('CAN_')}
+                self.assertEqual(105, len(records))
+                self.assertTrue(held.isdisjoint(records))
+                for n in (1, 2, 3):
+                    port = f'CAN_P{n}_'
+                    driver = f'CAN_D{n}_'
+                    self.assertEqual(['0', '1', '2', '3'],
+                                     [v.get('code') for v in records[port + 'DRIVER'].findall('values/value')])
+                    self.assertEqual('10000 1000000', records[port + 'BITRATE'].findtext("field[@name='Range']"))
+                    self.assertEqual('0 127', records[driver + 'UC_S3_NOD'].findtext("field[@name='Range']"))
+                    self.assertEqual('1 125', records[driver + 'UC_NODE'].findtext("field[@name='Range']"))
+                    self.assertEqual('Hz', records[driver + 'UC_SRV_RT'].findtext("field[@name='Units']"))
+                    self.assertEqual([str(bit) for bit in range(11)],
+                                     [v.get('code') for v in records[driver + 'UC_OPTION'].findall('bitmask/bit')])
+                    self.assertEqual(['0', '11', '1', '6', '8', '4', '14', '10', '12', '13', '7'],
+                                     [v.get('code') for v in records[driver + 'PROTOCOL'].findall('values/value')])
+                    self.assertEqual(['0', '11', '14', '10', '12', '13', '7'],
+                                     [v.get('code') for v in records[driver + 'PROTOCOL2'].findall('values/value')])
                 fingerprints = {key: catalog_module.record_fingerprint(record) for key, record in records.items()}
                 if reference is None:
                     reference = fingerprints
