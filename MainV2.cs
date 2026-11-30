@@ -2782,9 +2782,9 @@ namespace MissionPlanner
 
             string lastmessagehigh = "";
 
-            DateTime speechcustomtime = DateTime.Now;
+            DateTime speechcustomtime = DateTime.UtcNow;
 
-            DateTime speechlowspeedtime = DateTime.Now;
+            DateTime speechlowspeedtime = DateTime.UtcNow;
 
             DateTime linkqualitytime = DateTime.Now;
 
