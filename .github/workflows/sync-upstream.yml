@@ -51,8 +51,8 @@ jobs:
           BASE_SHA=$(sed -n 's/^base=//p' /tmp/stable-alignment.txt)
           SOURCE_SHA=$(sed -n 's/^sha=//p' /tmp/stable-alignment.txt)
           python3 scripts/ci/align_development.py publish --base "$BASE_SHA" --sha "$SOURCE_SHA"
-      - name: Refresh exact upstream mirrors without merging or force pushing
-        run: python3 scripts/ci/mirror_upstreams.py
+      - name: Refresh the exact TitanPlanner mirror without force pushing
+        run: python3 scripts/ci/mirror_upstreams.py Titanmain
       - name: Prepare source-only merge candidate
         id: candidate
         run: |
