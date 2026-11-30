@@ -5732,6 +5732,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 speechAlert = new FirmwareSpeechAlert(() =>
                 {
                     if (!MissionPlanner.ArduPilot.Common.UseEnhancedSpeech ||
+                        !ReferenceEquals(messages, hudState.messages) ||
                         !ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay))) return null;
                     if (displayPrimary && sourcePacket != null)
                     {
