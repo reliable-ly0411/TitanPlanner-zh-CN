@@ -72699,6 +72699,7 @@
       "parameter": "MAV1_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -72712,6 +72713,7 @@
       "parameter": "MAV1_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -72725,6 +72727,7 @@
       "parameter": "MAV1_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -72738,6 +72741,7 @@
       "parameter": "MAV1_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -72751,6 +72755,7 @@
       "parameter": "MAV1_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -72764,6 +72769,7 @@
       "parameter": "MAV1_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -72777,6 +72783,7 @@
       "parameter": "MAV1_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -72790,6 +72797,7 @@
       "parameter": "MAV1_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -72803,6 +72811,7 @@
       "parameter": "MAV1_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -72816,6 +72825,7 @@
       "parameter": "MAV1_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -72842,6 +72852,7 @@
       "parameter": "MAV2_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -72855,6 +72866,7 @@
       "parameter": "MAV2_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -72868,6 +72880,7 @@
       "parameter": "MAV2_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -72881,6 +72894,7 @@
       "parameter": "MAV2_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -72894,6 +72908,7 @@
       "parameter": "MAV2_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -72907,6 +72922,7 @@
       "parameter": "MAV2_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -72920,6 +72936,7 @@
       "parameter": "MAV2_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -72933,6 +72950,7 @@
       "parameter": "MAV2_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -72946,6 +72964,7 @@
       "parameter": "MAV2_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -72959,6 +72978,7 @@
       "parameter": "MAV2_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -72985,6 +73005,7 @@
       "parameter": "MAV3_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -72998,6 +73019,7 @@
       "parameter": "MAV3_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73011,6 +73033,7 @@
       "parameter": "MAV3_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73024,6 +73047,7 @@
       "parameter": "MAV3_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73037,6 +73061,7 @@
       "parameter": "MAV3_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73050,6 +73075,7 @@
       "parameter": "MAV3_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73063,6 +73089,7 @@
       "parameter": "MAV3_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73076,6 +73103,7 @@
       "parameter": "MAV3_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73089,6 +73117,7 @@
       "parameter": "MAV3_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73102,6 +73131,7 @@
       "parameter": "MAV3_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73128,6 +73158,7 @@
       "parameter": "MAV4_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73141,6 +73172,7 @@
       "parameter": "MAV4_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73154,6 +73186,7 @@
       "parameter": "MAV4_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73167,6 +73200,7 @@
       "parameter": "MAV4_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73180,6 +73214,7 @@
       "parameter": "MAV4_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73193,6 +73228,7 @@
       "parameter": "MAV4_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73206,6 +73242,7 @@
       "parameter": "MAV4_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73219,6 +73256,7 @@
       "parameter": "MAV4_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73232,6 +73270,7 @@
       "parameter": "MAV4_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73245,6 +73284,7 @@
       "parameter": "MAV4_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73271,6 +73311,7 @@
       "parameter": "MAV5_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73284,6 +73325,7 @@
       "parameter": "MAV5_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73297,6 +73339,7 @@
       "parameter": "MAV5_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73310,6 +73353,7 @@
       "parameter": "MAV5_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73323,6 +73367,7 @@
       "parameter": "MAV5_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73336,6 +73381,7 @@
       "parameter": "MAV5_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73349,6 +73395,7 @@
       "parameter": "MAV5_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73362,6 +73409,7 @@
       "parameter": "MAV5_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73375,6 +73423,7 @@
       "parameter": "MAV5_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73388,6 +73437,7 @@
       "parameter": "MAV5_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73414,6 +73464,7 @@
       "parameter": "MAV6_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73427,6 +73478,7 @@
       "parameter": "MAV6_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73440,6 +73492,7 @@
       "parameter": "MAV6_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73453,6 +73506,7 @@
       "parameter": "MAV6_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73466,6 +73520,7 @@
       "parameter": "MAV6_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73479,6 +73534,7 @@
       "parameter": "MAV6_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73492,6 +73548,7 @@
       "parameter": "MAV6_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73505,6 +73562,7 @@
       "parameter": "MAV6_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73518,6 +73576,7 @@
       "parameter": "MAV6_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73531,6 +73590,7 @@
       "parameter": "MAV6_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73557,6 +73617,7 @@
       "parameter": "MAV7_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73570,6 +73631,7 @@
       "parameter": "MAV7_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73583,6 +73645,7 @@
       "parameter": "MAV7_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73596,6 +73659,7 @@
       "parameter": "MAV7_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73609,6 +73673,7 @@
       "parameter": "MAV7_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73622,6 +73687,7 @@
       "parameter": "MAV7_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73635,6 +73701,7 @@
       "parameter": "MAV7_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73648,6 +73715,7 @@
       "parameter": "MAV7_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73661,6 +73729,7 @@
       "parameter": "MAV7_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73674,6 +73743,7 @@
       "parameter": "MAV7_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73700,6 +73770,7 @@
       "parameter": "MAV8_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73713,6 +73784,7 @@
       "parameter": "MAV8_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73726,6 +73798,7 @@
       "parameter": "MAV8_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73739,6 +73812,7 @@
       "parameter": "MAV8_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73752,6 +73826,7 @@
       "parameter": "MAV8_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73765,6 +73840,7 @@
       "parameter": "MAV8_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73778,6 +73854,7 @@
       "parameter": "MAV8_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73791,6 +73868,7 @@
       "parameter": "MAV8_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73804,6 +73882,7 @@
       "parameter": "MAV8_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73817,6 +73896,7 @@
       "parameter": "MAV8_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73843,6 +73923,7 @@
       "parameter": "MAV9_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73856,6 +73937,7 @@
       "parameter": "MAV9_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73869,6 +73951,7 @@
       "parameter": "MAV9_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73882,6 +73965,7 @@
       "parameter": "MAV9_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73895,6 +73979,7 @@
       "parameter": "MAV9_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73908,6 +73993,7 @@
       "parameter": "MAV9_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73921,6 +74007,7 @@
       "parameter": "MAV9_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73934,6 +74021,7 @@
       "parameter": "MAV9_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73947,6 +74035,7 @@
       "parameter": "MAV9_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73960,6 +74049,7 @@
       "parameter": "MAV9_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73986,6 +74076,7 @@
       "parameter": "MAV10_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73999,6 +74090,7 @@
       "parameter": "MAV10_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74012,6 +74104,7 @@
       "parameter": "MAV10_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74025,6 +74118,7 @@
       "parameter": "MAV10_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74038,6 +74132,7 @@
       "parameter": "MAV10_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74051,6 +74146,7 @@
       "parameter": "MAV10_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74064,6 +74160,7 @@
       "parameter": "MAV10_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74077,6 +74174,7 @@
       "parameter": "MAV10_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74090,6 +74188,7 @@
       "parameter": "MAV10_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74103,6 +74202,7 @@
       "parameter": "MAV10_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74129,6 +74229,7 @@
       "parameter": "MAV11_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74142,6 +74243,7 @@
       "parameter": "MAV11_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74155,6 +74257,7 @@
       "parameter": "MAV11_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74168,6 +74271,7 @@
       "parameter": "MAV11_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74181,6 +74285,7 @@
       "parameter": "MAV11_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74194,6 +74299,7 @@
       "parameter": "MAV11_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74207,6 +74313,7 @@
       "parameter": "MAV11_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74220,6 +74327,7 @@
       "parameter": "MAV11_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74233,6 +74341,7 @@
       "parameter": "MAV11_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74246,6 +74355,7 @@
       "parameter": "MAV11_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74272,6 +74382,7 @@
       "parameter": "MAV12_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74285,6 +74396,7 @@
       "parameter": "MAV12_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74298,6 +74410,7 @@
       "parameter": "MAV12_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74311,6 +74424,7 @@
       "parameter": "MAV12_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74324,6 +74438,7 @@
       "parameter": "MAV12_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74337,6 +74452,7 @@
       "parameter": "MAV12_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74350,6 +74466,7 @@
       "parameter": "MAV12_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74363,6 +74480,7 @@
       "parameter": "MAV12_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74376,6 +74494,7 @@
       "parameter": "MAV12_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74389,6 +74508,7 @@
       "parameter": "MAV12_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74415,6 +74535,7 @@
       "parameter": "MAV13_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74428,6 +74549,7 @@
       "parameter": "MAV13_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74441,6 +74563,7 @@
       "parameter": "MAV13_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74454,6 +74577,7 @@
       "parameter": "MAV13_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74467,6 +74591,7 @@
       "parameter": "MAV13_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74480,6 +74605,7 @@
       "parameter": "MAV13_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74493,6 +74619,7 @@
       "parameter": "MAV13_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74506,6 +74633,7 @@
       "parameter": "MAV13_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74519,6 +74647,7 @@
       "parameter": "MAV13_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74532,6 +74661,7 @@
       "parameter": "MAV13_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74558,6 +74688,7 @@
       "parameter": "MAV14_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74571,6 +74702,7 @@
       "parameter": "MAV14_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74584,6 +74716,7 @@
       "parameter": "MAV14_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74597,6 +74730,7 @@
       "parameter": "MAV14_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74610,6 +74744,7 @@
       "parameter": "MAV14_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74623,6 +74758,7 @@
       "parameter": "MAV14_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74636,6 +74772,7 @@
       "parameter": "MAV14_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74649,6 +74786,7 @@
       "parameter": "MAV14_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74662,6 +74800,7 @@
       "parameter": "MAV14_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74675,6 +74814,7 @@
       "parameter": "MAV14_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74701,6 +74841,7 @@
       "parameter": "MAV15_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74714,6 +74855,7 @@
       "parameter": "MAV15_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74727,6 +74869,7 @@
       "parameter": "MAV15_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74740,6 +74883,7 @@
       "parameter": "MAV15_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74753,6 +74897,7 @@
       "parameter": "MAV15_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74766,6 +74911,7 @@
       "parameter": "MAV15_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74779,6 +74925,7 @@
       "parameter": "MAV15_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74792,6 +74939,7 @@
       "parameter": "MAV15_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74805,6 +74953,7 @@
       "parameter": "MAV15_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74818,6 +74967,7 @@
       "parameter": "MAV15_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74844,6 +74994,7 @@
       "parameter": "MAV16_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74857,6 +75008,7 @@
       "parameter": "MAV16_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74870,6 +75022,7 @@
       "parameter": "MAV16_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74883,6 +75036,7 @@
       "parameter": "MAV16_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74896,6 +75050,7 @@
       "parameter": "MAV16_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74909,6 +75064,7 @@
       "parameter": "MAV16_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74922,6 +75078,7 @@
       "parameter": "MAV16_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74935,6 +75092,7 @@
       "parameter": "MAV16_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74948,6 +75106,7 @@
       "parameter": "MAV16_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74961,6 +75120,7 @@
       "parameter": "MAV16_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74987,6 +75147,7 @@
       "parameter": "MAV17_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75000,6 +75161,7 @@
       "parameter": "MAV17_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75013,6 +75175,7 @@
       "parameter": "MAV17_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75026,6 +75189,7 @@
       "parameter": "MAV17_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75039,6 +75203,7 @@
       "parameter": "MAV17_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75052,6 +75217,7 @@
       "parameter": "MAV17_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75065,6 +75231,7 @@
       "parameter": "MAV17_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75078,6 +75245,7 @@
       "parameter": "MAV17_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75091,6 +75259,7 @@
       "parameter": "MAV17_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75104,6 +75273,7 @@
       "parameter": "MAV17_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75130,6 +75300,7 @@
       "parameter": "MAV18_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75143,6 +75314,7 @@
       "parameter": "MAV18_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75156,6 +75328,7 @@
       "parameter": "MAV18_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75169,6 +75342,7 @@
       "parameter": "MAV18_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75182,6 +75356,7 @@
       "parameter": "MAV18_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75195,6 +75370,7 @@
       "parameter": "MAV18_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75208,6 +75384,7 @@
       "parameter": "MAV18_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75221,6 +75398,7 @@
       "parameter": "MAV18_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75234,6 +75412,7 @@
       "parameter": "MAV18_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75247,6 +75426,7 @@
       "parameter": "MAV18_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75273,6 +75453,7 @@
       "parameter": "MAV19_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75286,6 +75467,7 @@
       "parameter": "MAV19_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75299,6 +75481,7 @@
       "parameter": "MAV19_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75312,6 +75495,7 @@
       "parameter": "MAV19_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75325,6 +75509,7 @@
       "parameter": "MAV19_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75338,6 +75523,7 @@
       "parameter": "MAV19_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75351,6 +75537,7 @@
       "parameter": "MAV19_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75364,6 +75551,7 @@
       "parameter": "MAV19_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75377,6 +75565,7 @@
       "parameter": "MAV19_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75390,6 +75579,7 @@
       "parameter": "MAV19_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75416,6 +75606,7 @@
       "parameter": "MAV20_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75429,6 +75620,7 @@
       "parameter": "MAV20_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75442,6 +75634,7 @@
       "parameter": "MAV20_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75455,6 +75648,7 @@
       "parameter": "MAV20_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75468,6 +75662,7 @@
       "parameter": "MAV20_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75481,6 +75676,7 @@
       "parameter": "MAV20_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75494,6 +75690,7 @@
       "parameter": "MAV20_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75507,6 +75704,7 @@
       "parameter": "MAV20_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75520,6 +75718,7 @@
       "parameter": "MAV20_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75533,6 +75732,7 @@
       "parameter": "MAV20_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75559,6 +75759,7 @@
       "parameter": "MAV21_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75572,6 +75773,7 @@
       "parameter": "MAV21_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75585,6 +75787,7 @@
       "parameter": "MAV21_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75598,6 +75801,7 @@
       "parameter": "MAV21_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75611,6 +75815,7 @@
       "parameter": "MAV21_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75624,6 +75829,7 @@
       "parameter": "MAV21_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75637,6 +75843,7 @@
       "parameter": "MAV21_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75650,6 +75857,7 @@
       "parameter": "MAV21_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75663,6 +75871,7 @@
       "parameter": "MAV21_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75676,6 +75885,7 @@
       "parameter": "MAV21_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75702,6 +75912,7 @@
       "parameter": "MAV22_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75715,6 +75926,7 @@
       "parameter": "MAV22_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75728,6 +75940,7 @@
       "parameter": "MAV22_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75741,6 +75954,7 @@
       "parameter": "MAV22_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75754,6 +75968,7 @@
       "parameter": "MAV22_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75767,6 +75982,7 @@
       "parameter": "MAV22_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75780,6 +75996,7 @@
       "parameter": "MAV22_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75793,6 +76010,7 @@
       "parameter": "MAV22_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75806,6 +76024,7 @@
       "parameter": "MAV22_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75819,6 +76038,7 @@
       "parameter": "MAV22_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75845,6 +76065,7 @@
       "parameter": "MAV23_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75858,6 +76079,7 @@
       "parameter": "MAV23_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75871,6 +76093,7 @@
       "parameter": "MAV23_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75884,6 +76107,7 @@
       "parameter": "MAV23_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75897,6 +76121,7 @@
       "parameter": "MAV23_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75910,6 +76135,7 @@
       "parameter": "MAV23_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75923,6 +76149,7 @@
       "parameter": "MAV23_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75936,6 +76163,7 @@
       "parameter": "MAV23_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75949,6 +76177,7 @@
       "parameter": "MAV23_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75962,6 +76191,7 @@
       "parameter": "MAV23_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75988,6 +76218,7 @@
       "parameter": "MAV24_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76001,6 +76232,7 @@
       "parameter": "MAV24_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76014,6 +76246,7 @@
       "parameter": "MAV24_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76027,6 +76260,7 @@
       "parameter": "MAV24_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76040,6 +76274,7 @@
       "parameter": "MAV24_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76053,6 +76288,7 @@
       "parameter": "MAV24_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76066,6 +76302,7 @@
       "parameter": "MAV24_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76079,6 +76316,7 @@
       "parameter": "MAV24_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76092,6 +76330,7 @@
       "parameter": "MAV24_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76105,6 +76344,7 @@
       "parameter": "MAV24_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76131,6 +76371,7 @@
       "parameter": "MAV25_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76144,6 +76385,7 @@
       "parameter": "MAV25_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76157,6 +76399,7 @@
       "parameter": "MAV25_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76170,6 +76413,7 @@
       "parameter": "MAV25_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76183,6 +76427,7 @@
       "parameter": "MAV25_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76196,6 +76441,7 @@
       "parameter": "MAV25_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76209,6 +76455,7 @@
       "parameter": "MAV25_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76222,6 +76469,7 @@
       "parameter": "MAV25_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76235,6 +76483,7 @@
       "parameter": "MAV25_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76248,6 +76497,7 @@
       "parameter": "MAV25_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76274,6 +76524,7 @@
       "parameter": "MAV26_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76287,6 +76538,7 @@
       "parameter": "MAV26_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76300,6 +76552,7 @@
       "parameter": "MAV26_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76313,6 +76566,7 @@
       "parameter": "MAV26_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76326,6 +76580,7 @@
       "parameter": "MAV26_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76339,6 +76594,7 @@
       "parameter": "MAV26_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76352,6 +76608,7 @@
       "parameter": "MAV26_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76365,6 +76622,7 @@
       "parameter": "MAV26_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76378,6 +76636,7 @@
       "parameter": "MAV26_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76391,6 +76650,7 @@
       "parameter": "MAV26_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76417,6 +76677,7 @@
       "parameter": "MAV27_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76430,6 +76691,7 @@
       "parameter": "MAV27_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76443,6 +76705,7 @@
       "parameter": "MAV27_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76456,6 +76719,7 @@
       "parameter": "MAV27_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76469,6 +76733,7 @@
       "parameter": "MAV27_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76482,6 +76747,7 @@
       "parameter": "MAV27_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76495,6 +76761,7 @@
       "parameter": "MAV27_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76508,6 +76775,7 @@
       "parameter": "MAV27_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76521,6 +76789,7 @@
       "parameter": "MAV27_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76534,6 +76803,7 @@
       "parameter": "MAV27_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76560,6 +76830,7 @@
       "parameter": "MAV28_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76573,6 +76844,7 @@
       "parameter": "MAV28_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76586,6 +76858,7 @@
       "parameter": "MAV28_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76599,6 +76872,7 @@
       "parameter": "MAV28_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76612,6 +76886,7 @@
       "parameter": "MAV28_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76625,6 +76900,7 @@
       "parameter": "MAV28_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76638,6 +76914,7 @@
       "parameter": "MAV28_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76651,6 +76928,7 @@
       "parameter": "MAV28_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76664,6 +76942,7 @@
       "parameter": "MAV28_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76677,6 +76956,7 @@
       "parameter": "MAV28_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76703,6 +76983,7 @@
       "parameter": "MAV29_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76716,6 +76997,7 @@
       "parameter": "MAV29_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76729,6 +77011,7 @@
       "parameter": "MAV29_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76742,6 +77025,7 @@
       "parameter": "MAV29_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76755,6 +77039,7 @@
       "parameter": "MAV29_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76768,6 +77053,7 @@
       "parameter": "MAV29_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76781,6 +77067,7 @@
       "parameter": "MAV29_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76794,6 +77081,7 @@
       "parameter": "MAV29_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76807,6 +77095,7 @@
       "parameter": "MAV29_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76820,6 +77109,7 @@
       "parameter": "MAV29_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76846,6 +77136,7 @@
       "parameter": "MAV30_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76859,6 +77150,7 @@
       "parameter": "MAV30_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76872,6 +77164,7 @@
       "parameter": "MAV30_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76885,6 +77178,7 @@
       "parameter": "MAV30_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76898,6 +77192,7 @@
       "parameter": "MAV30_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76911,6 +77206,7 @@
       "parameter": "MAV30_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76924,6 +77220,7 @@
       "parameter": "MAV30_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76937,6 +77234,7 @@
       "parameter": "MAV30_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76950,6 +77248,7 @@
       "parameter": "MAV30_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76963,6 +77262,7 @@
       "parameter": "MAV30_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76989,6 +77289,7 @@
       "parameter": "MAV31_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77002,6 +77303,7 @@
       "parameter": "MAV31_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77015,6 +77317,7 @@
       "parameter": "MAV31_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77028,6 +77331,7 @@
       "parameter": "MAV31_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77041,6 +77345,7 @@
       "parameter": "MAV31_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77054,6 +77359,7 @@
       "parameter": "MAV31_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77067,6 +77373,7 @@
       "parameter": "MAV31_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77080,6 +77387,7 @@
       "parameter": "MAV31_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77093,6 +77401,7 @@
       "parameter": "MAV31_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77106,6 +77415,7 @@
       "parameter": "MAV31_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77132,6 +77442,7 @@
       "parameter": "MAV32_RAW_SENS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77145,6 +77456,7 @@
       "parameter": "MAV32_EXT_STAT",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77158,6 +77470,7 @@
       "parameter": "MAV32_RC_CHAN",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77171,6 +77484,7 @@
       "parameter": "MAV32_RAW_CTRL",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77184,6 +77498,7 @@
       "parameter": "MAV32_POSITION",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77197,6 +77512,7 @@
       "parameter": "MAV32_EXTRA1",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77210,6 +77526,7 @@
       "parameter": "MAV32_EXTRA2",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77223,6 +77540,7 @@
       "parameter": "MAV32_EXTRA3",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77236,6 +77554,7 @@
       "parameter": "MAV32_PARAMS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77249,6 +77568,7 @@
       "parameter": "MAV32_ADSB",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
