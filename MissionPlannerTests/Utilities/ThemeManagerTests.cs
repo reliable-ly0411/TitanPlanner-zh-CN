@@ -45,6 +45,22 @@ namespace MissionPlanner.Utilities.Tests
             Assert.AreEqual(savedTheme, ThemeManager.SelectStartupTheme(savedTheme, true));
         }
 
+        [TestMethod]
+        public void PlannerSelectsTheActiveThemeEvenWhenPresetFilenameCasingDiffers()
+        {
+            var match = typeof(MissionPlanner.GCSViews.ConfigurationView.ConfigPlanner).GetMethod(
+                "MatchActiveThemeFilename", BindingFlags.NonPublic | BindingFlags.Static);
+            var themes = new[] { "BurntKermit.mpsystheme", "TitanDynamics.mpsystheme",
+                                 "personal.mpusertheme", "Personal.mpusertheme" };
+
+            Assert.AreEqual("TitanDynamics.mpsystheme",
+                match.Invoke(null, new object[] { themes, "titandynamics.mpsystheme" }));
+            Assert.AreEqual("Personal.mpusertheme",
+                match.Invoke(null, new object[] { themes, "Personal.mpusertheme" }));
+            Assert.AreEqual("unknown.mpusertheme",
+                match.Invoke(null, new object[] { themes, "unknown.mpusertheme" }));
+        }
+
         [DllImport("user32.dll")]
         static extern uint GetGuiResources(IntPtr process, uint flags);
 

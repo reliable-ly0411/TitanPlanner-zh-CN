@@ -936,7 +936,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             CMB_theme.DataSource = ThemeManager.ThemeNames;
 
-            CMB_theme.SelectedItem = ThemeManager.thmColor.strThemeName;
+            CMB_theme.SelectedItem = MatchActiveThemeFilename(ThemeManager.ThemeNames, ThemeManager.thmColor.strThemeName);
 
             num_gcsid.Maximum = uint.MaxValue;
             num_gcsid.Value = MAVLinkInterface.gcssysid;
@@ -1856,6 +1856,14 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             int popupWidth = Math.Max(combo.Width, workingWidth > 0 ? Math.Min(desiredWidth, workingWidth) : desiredWidth);
             if (combo.DropDownWidth != popupWidth)
                 combo.DropDownWidth = popupWidth;
+        }
+
+        internal static string MatchActiveThemeFilename(IEnumerable<string> filenames, string activeTheme)
+        {
+            // The first-launch preset can use a different casing than the shipped filename.
+            return filenames.FirstOrDefault(filename => string.Equals(filename, activeTheme, StringComparison.Ordinal))
+                ?? filenames.FirstOrDefault(filename => string.Equals(filename, activeTheme, StringComparison.OrdinalIgnoreCase))
+                ?? activeTheme;
         }
 
         private static string FormatThemeCaption(string filename)
