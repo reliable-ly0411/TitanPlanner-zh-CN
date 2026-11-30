@@ -34660,6 +34660,254 @@
     <english>Enable or disable the tertiary compass for determining heading.</english>
     <chinese>允许第 3 优先级的罗盘参与航向估计。估计器根据当前来源和罗盘状态决定是否使用。</chinese>
   </translation>
+  <translation family="Rover" parameter="GPS1_CAN_OVRIDE" field="Description" versions="4.7.2,4.7.3" englishSha256="d042147a0bc89b50434a59f4939e69b78589de5ed59007c47f88e6ab4ee9ba7b" recordSha256="8b2368c04ea3e2b5a8abc40e10ff56900931b1bb60eacd927de5eca74b9f2ac4">
+    <english>GPS Node id for GPS. If 0 the gps will be automatically selected on a first-come-first-GPS basis.</english>
+    <chinese>分配给第 1 个 GPS 实例的 DroneCAN 节点编号。0 表示由固件按接收机发现顺序自动选择。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS1_COM_PORT" field="Description" versions="4.7.2,4.7.3" englishSha256="ccaf912ca8666be6c97279da3d1ccf07e09683b983f8dc51e06814848f8a57bd" recordSha256="f93be351052cc1681c63bbf649d297e0a4d452f6610b2c41ca5e4716fb5359aa">
+    <english>The physical COM port on the connected device, currently only applies to SBF and GSOF GPS</english>
+    <chinese>第 1 个 SBF 或 GSOF 接收机设备上的物理 COM 端口。原枚举标签列出 GSOF 的端口映射，SBF 使用相应设备的端口编号。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS1_DELAY_MS" field="Description" versions="4.7.2,4.7.3" englishSha256="d3e3ced276ac4d687a8153bc5f07fa1a44aca0929a23591d5746e7966647708b" recordSha256="4729cca72826655760f428b8c8ba9e171b4a7bb999325fd974ece1b6dfe52b81">
+    <english>Controls the amount of GPS  measurement delay that the autopilot compensates for. Set to zero to use the default delay for the detected GPS type.</english>
+    <chinese>第 1 个 GPS 测量延迟的补偿量，单位为毫秒。0 表示采用固件为已检测接收机类型定义的默认延迟。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS1_GNSS_MODE" field="Description" versions="4.7.2,4.7.3" englishSha256="cec857a10e791bcfba04f7f54fbf4fa6995caa8e97ecbd847b218b9f157cc803" recordSha256="4800e033c31acf46075820923aea2ece6a92c977787a028abd8c6153f4bb279e">
+    <english>Bitmask for what GNSS system to use (all unchecked or zero to leave GPS as configured)</english>
+    <chinese>第 1 个接收机使用的 GNSS 系统位掩码。0 表示沿用接收机配置。系统名、位编号和顺序沿用正式选项。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS1_MB_OFS_X" field="Description" versions="4.7.2,4.7.3" englishSha256="4f2601b46394b198d8db382983874bca4d08f53b6e96f21c8bd9412e586fbb22" recordSha256="35d1977f5e5886f5cee05d1de46924b35acc64fcbf5c63cc50553e0bdbea4dc8">
+    <english>X position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive X is forward of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_X.</english>
+    <chinese>移动基线自定义基站天线相对该 GPS 天线的 X 轴位移，采用机体坐标系。向前为正，单位为米。厂家提供天线相位中心时可按该点理解位置。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS1_MB_OFS_Y" field="Description" versions="4.7.2,4.7.3" englishSha256="d906873962a8db4de4ecff943ee63080fc0c159d8c879863d663ce1aa136a719" recordSha256="d57b2c5dd264b295f8c04a93cb517d4669ed42a7dc2bec62b96cf01b3164563d">
+    <english>Y position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Y is to the right of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Y.</english>
+    <chinese>移动基线自定义基站天线相对该 GPS 天线的 Y 轴位移，采用机体坐标系。向右为正，单位为米。厂家提供天线相位中心时可按该点理解位置。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS1_MB_OFS_Z" field="Description" versions="4.7.2,4.7.3" englishSha256="18c194db943bfd1c9927f460a6e7bed8de3d31b629f4d7af68372e129cd9e4d6" recordSha256="d9a62fd18192c903432b074a3b80b76768b1c3499594f4aae169e1d6fdb742fc">
+    <english>Z position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Z is down from the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Z.</english>
+    <chinese>移动基线自定义基站天线相对该 GPS 天线的 Z 轴位移，采用机体坐标系。向下为正，单位为米。厂家提供天线相位中心时可按该点理解位置。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS1_MB_TYPE" field="Description" versions="4.7.2,4.7.3" englishSha256="4f8b2928dc491c31b37cf0c829703dd58a268da7c2485741296bb1fa27d4217d" recordSha256="b5005fc953973d1b640e4364d39d2b1831574182c753399380373158a3d59cf0">
+    <english>Controls the type of moving base used if using moving base.This is renamed in 4.6 and later to GPSx_MB_TYPE.</english>
+    <chinese>第 1 个 GPS 的移动基线参考方式。0 表示相对另一个 GPS 实例，1 表示相对自定义基站位置。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS1_POS_X" field="Description" versions="4.7.2,4.7.3" englishSha256="e8077f7a7fb84eb514ff21801b987695f9709b3b96c5e35e25bdf16aeede0bbf" recordSha256="d213a229d55c59e49668b4bf3a98b4f3395abb29a23efe403ce3e31b99f40fd3">
+    <english>X position of the first GPS antenna in body frame. Positive X is forward of the origin. Use antenna phase centroid location if provided by the manufacturer.</english>
+    <chinese>第 1 个 GPS 天线在机体坐标系中的 X 轴位置。相对原点向前为正，单位为米。厂家提供天线相位中心时可按该点理解位置。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS1_POS_Y" field="Description" versions="4.7.2,4.7.3" englishSha256="e601760a8cab6119fc0aca599c78117703dd4b0819d3d14fe51e39847b3e2d74" recordSha256="44f1fa517df75c6b7521cad5374f63f825aa2fc7c10e08e2e9f90ad34916099b">
+    <english>Y position of the first GPS antenna in body frame. Positive Y is to the right of the origin. Use antenna phase centroid location if provided by the manufacturer.</english>
+    <chinese>第 1 个 GPS 天线在机体坐标系中的 Y 轴位置。相对原点向右为正，单位为米。厂家提供天线相位中心时可按该点理解位置。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS1_POS_Z" field="Description" versions="4.7.2,4.7.3" englishSha256="52861c20674ee56e5d0a6aa939a41df0bb022357e2f6b28c7aa0c6987bc7fe04" recordSha256="9501df9a8f5c1d3b0e648dda909683b74444618b06fedf27b8db83aaa787b360">
+    <english>Z position of the first GPS antenna in body frame. Positive Z is down from the origin. Use antenna phase centroid location if provided by the manufacturer.</english>
+    <chinese>第 1 个 GPS 天线在机体坐标系中的 Z 轴位置。相对原点向下为正，单位为米。厂家提供天线相位中心时可按该点理解位置。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS1_RATE_MS" field="Description" versions="4.7.2,4.7.3" englishSha256="3bed44291bcc7febe68bf3a199c713d3bdc0e9b7922272574643a122fcdd5027" recordSha256="ad920a746d9304d5d6b1e420daa22a314cceeeffb3c1407f1f3f77312af5736e">
+    <english>Controls how often the GPS should provide a position update. Lowering below 5Hz(default) is not allowed. Raising the rate above 5Hz usually provides little benefit and for some GPS (eg Ublox M9N) can severely impact performance.</english>
+    <chinese>第 1 个 GPS 请求的位置更新间隔，单位为毫秒。200 ms 对应默认的 5 Hz，125 ms 对应 8 Hz，100 ms 对应 10 Hz。原说明指出部分接收机在高于 5 Hz 时表现可能变差。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS1_TYPE" field="Description" versions="4.7.2,4.7.3" englishSha256="5d2f544bfa3ef7d2415210f748e34d65ffc2ed4318c55842314974c7d290a085" recordSha256="803180c8a0f6d01425c3fa4136ca03e695175cf044d6f7b2fc5b8b8d67268199">
+    <english>GPS type</english>
+    <chinese>第 1 个 GPS 接收机的类型。0 停用此实例，1 自动检测，其他类型沿用本正式 PDEF 公布的原选项。后端是否可用取决于固件构建。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS2_CAN_OVRIDE" field="Description" versions="4.7.2,4.7.3" englishSha256="d042147a0bc89b50434a59f4939e69b78589de5ed59007c47f88e6ab4ee9ba7b" recordSha256="d3e660d13379692f8fe8b2948c97520cbd89121f8f20696fea01c085dc67bc12">
+    <english>GPS Node id for GPS. If 0 the gps will be automatically selected on a first-come-first-GPS basis.</english>
+    <chinese>分配给第 2 个 GPS 实例的 DroneCAN 节点编号。0 表示由固件按接收机发现顺序自动选择。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS2_COM_PORT" field="Description" versions="4.7.2,4.7.3" englishSha256="ccaf912ca8666be6c97279da3d1ccf07e09683b983f8dc51e06814848f8a57bd" recordSha256="061fe676ac8727b6ad02d909d889259dcf4d24a34f185d616eaf1f6f05394308">
+    <english>The physical COM port on the connected device, currently only applies to SBF and GSOF GPS</english>
+    <chinese>第 2 个 SBF 或 GSOF 接收机设备上的物理 COM 端口。原枚举标签列出 GSOF 的端口映射，SBF 使用相应设备的端口编号。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS2_DELAY_MS" field="Description" versions="4.7.2,4.7.3" englishSha256="d3e3ced276ac4d687a8153bc5f07fa1a44aca0929a23591d5746e7966647708b" recordSha256="318dd553685b12d63aa21cf28882a6cde8733a0e66c58630cf1378e1573782cc">
+    <english>Controls the amount of GPS  measurement delay that the autopilot compensates for. Set to zero to use the default delay for the detected GPS type.</english>
+    <chinese>第 2 个 GPS 测量延迟的补偿量，单位为毫秒。0 表示采用固件为已检测接收机类型定义的默认延迟。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS2_GNSS_MODE" field="Description" versions="4.7.2,4.7.3" englishSha256="cec857a10e791bcfba04f7f54fbf4fa6995caa8e97ecbd847b218b9f157cc803" recordSha256="1ab9cf50ec82dd9f8e37323119b3e81281c7c9d3bcb2505b7decc7aa2ae6b901">
+    <english>Bitmask for what GNSS system to use (all unchecked or zero to leave GPS as configured)</english>
+    <chinese>第 2 个接收机使用的 GNSS 系统位掩码。0 表示沿用接收机配置。系统名、位编号和顺序沿用正式选项。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS2_MB_OFS_X" field="Description" versions="4.7.2,4.7.3" englishSha256="4f2601b46394b198d8db382983874bca4d08f53b6e96f21c8bd9412e586fbb22" recordSha256="62d182e96b9a51769dc58698528ce644fed338ed31b9765a47878b2bb0aeb67d">
+    <english>X position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive X is forward of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_X.</english>
+    <chinese>移动基线自定义基站天线相对该 GPS 天线的 X 轴位移，采用机体坐标系。向前为正，单位为米。厂家提供天线相位中心时可按该点理解位置。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS2_MB_OFS_Y" field="Description" versions="4.7.2,4.7.3" englishSha256="d906873962a8db4de4ecff943ee63080fc0c159d8c879863d663ce1aa136a719" recordSha256="1fe2707b954b6d702cc80498241132c2550555ba2e982035bcc232d7c41703b2">
+    <english>Y position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Y is to the right of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Y.</english>
+    <chinese>移动基线自定义基站天线相对该 GPS 天线的 Y 轴位移，采用机体坐标系。向右为正，单位为米。厂家提供天线相位中心时可按该点理解位置。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS2_MB_OFS_Z" field="Description" versions="4.7.2,4.7.3" englishSha256="18c194db943bfd1c9927f460a6e7bed8de3d31b629f4d7af68372e129cd9e4d6" recordSha256="026f4afd3bfe295a21a15bd97d33bdc8f8f671813b4ee9ba63fc5d3549e2c3aa">
+    <english>Z position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Z is down from the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Z.</english>
+    <chinese>移动基线自定义基站天线相对该 GPS 天线的 Z 轴位移，采用机体坐标系。向下为正，单位为米。厂家提供天线相位中心时可按该点理解位置。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS2_MB_TYPE" field="Description" versions="4.7.2,4.7.3" englishSha256="4f8b2928dc491c31b37cf0c829703dd58a268da7c2485741296bb1fa27d4217d" recordSha256="5648046751b5f63e7f97a5d35d248568bbe80b59b7d95e59de33a8f00b7fa94a">
+    <english>Controls the type of moving base used if using moving base.This is renamed in 4.6 and later to GPSx_MB_TYPE.</english>
+    <chinese>第 2 个 GPS 的移动基线参考方式。0 表示相对另一个 GPS 实例，1 表示相对自定义基站位置。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS2_RATE_MS" field="Description" versions="4.7.2,4.7.3" englishSha256="3bed44291bcc7febe68bf3a199c713d3bdc0e9b7922272574643a122fcdd5027" recordSha256="daddb1d170df0ff1faa70b5188ee6d0509a4dd2699955d754664bb8adceeb4a9">
+    <english>Controls how often the GPS should provide a position update. Lowering below 5Hz(default) is not allowed. Raising the rate above 5Hz usually provides little benefit and for some GPS (eg Ublox M9N) can severely impact performance.</english>
+    <chinese>第 2 个 GPS 请求的位置更新间隔，单位为毫秒。200 ms 对应默认的 5 Hz，125 ms 对应 8 Hz，100 ms 对应 10 Hz。原说明指出部分接收机在高于 5 Hz 时表现可能变差。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS2_TYPE" field="Description" versions="4.7.2,4.7.3" englishSha256="5d2f544bfa3ef7d2415210f748e34d65ffc2ed4318c55842314974c7d290a085" recordSha256="b1c3b983a65755345643844c79e71cdbd1d499ff6af929b77776364e39777d7b">
+    <english>GPS type</english>
+    <chinese>第 2 个 GPS 接收机的类型。0 停用此实例，1 自动检测，其他类型沿用本正式 PDEF 公布的原选项。后端是否可用取决于固件构建。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_AUTO_SWITCH" field="Description" versions="4.7.2,4.7.3" englishSha256="8c462f11f6802806a6176c7de6b653b422c45ae946465a9c7bbea3623b243afc" recordSha256="d9ad1a8fbbe120c6aebaea9900b1b6918c79999a577c9f4e228901fac883229e">
+    <english>Automatic switchover to GPS reporting best lock, 1:UseBest selects the GPS with highest status, if both are equal the GPS with highest satellite count is used 4:Use primary if 3D fix or better, will revert to 'UseBest' behaviour if 3D fix is lost on primary</english>
+    <chinese>双接收机的选择方式。0 使用 GPS_PRIMARY 指定的主接收机，1 优先定位状态更好的接收机，同等状态时再比较卫星数并限制切换频率。2 在可融合时按精度加权。4 优先保留达到三维定位或更高状态的主接收机，达不到时按较佳接收机规则选择。移动基线使用其专用选择逻辑。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_BLEND_MASK" field="Description" versions="4.7.2,4.7.3" englishSha256="f51e55deaa42bc90201aebeb3bd605321d1fb03ac69514d71a5a341de76c0106" recordSha256="2dad0ab378d99f92ae97937759a4796b16c54c5683f605363844952d3b0f1f94">
+    <english>Determines which of the accuracy measures Horizontal position, Vertical Position and Speed are used to calculate the weighting on each GPS receiver when soft switching has been selected by setting GPS_AUTO_SWITCH to 2(Blend)</english>
+    <chinese>融合双接收机时用于计算权重的精度项位掩码。第 0 位为水平位置精度，第 1 位为垂直位置精度，第 2 位为速度精度。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_INJECT_TO" field="Description" versions="4.7.2,4.7.3" englishSha256="df702e1e5b62527c6d5bd019d7492511a4df0d87caebc8e3219e980252516af9" recordSha256="f649deb485537cd07fe62e9b97af32218392feec8597ca49eeb2673afdbe5ce4">
+    <english>The GGS can send raw serial packets to inject data to multiple GPSes.</english>
+    <chinese>地面站原始数据要转发到的 GPS 接收机。0 对应第 1 个，1 对应第 2 个，127 对应全部接收机。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_MIN_ELEV" field="Description" versions="4.7.2,4.7.3" englishSha256="46df8432a6872ee2064c36d890436b57520d8c37ab75e4cc54cd54faadc8e29a" recordSha256="a8779f6b39cd78a511b93518556d54e32f55d85da1d63c35271324921a89207b">
+    <english>This sets the minimum elevation of satellites above the horizon for them to be used for navigation. Setting this to -100 leaves the minimum elevation set to the GPS modules default.</english>
+    <chinese>导航使用的卫星相对地平线的最小仰角，单位为度。−100 表示沿用接收机的仰角设置。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_PRIMARY" field="Description" versions="4.7.2,4.7.3" englishSha256="282fd6a2d09123e3f5d25f04fe083e386a2672904a97ec0292f11671d012547e" recordSha256="efd1b53872ac0f888849554ab10bd5ecc1a4762722f5a725482ae61bc61d4a3c">
+    <english>This GPS will be used when GPS_AUTO_SWITCH is 0 and used preferentially with GPS_AUTO_SWITCH = 4.</english>
+    <chinese>GPS_AUTO_SWITCH 为 0 时使用的主接收机，为 4 时优先使用的接收机。原选项 0、1 分别对应第 1、2 个接收机。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_RAW_DATA" field="Description" versions="4.7.2,4.7.3" englishSha256="0bfa237698796b4e4082a6875f15ef45864f071f01d864291c2ba59de31b5384" recordSha256="a617c8e8686e9540d7599de891deb970e11404109212d7c8a36a8ac7896bc315">
+    <english>Handles logging raw data; on uBlox chips that support raw data this will log RXM messages into logger; on Septentrio this will log on the equipment's SD card and when set to 2, the autopilot will try to stop logging after disarming and restart after arming</english>
+    <chinese>接收机原始数据的记录方式。支持的 u-blox 接收机将 RXM 数据写入飞控日志，原选项 5 表示每五个样本记录一次。Septentrio（SBF）把数据写入接收机的存储卡，选项 2 按解锁状态管理记录。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_SAVE_CFG" field="Description" versions="4.7.2,4.7.3" englishSha256="94505f2c241f87f38e4e5c7ab14c242a490e0f62948f067f57de43cd46431756" recordSha256="851b13e1d8cf22d6c16d5802f32ded31cba5830483a864cae26c4d8509af0528">
+    <english>Determines whether the configuration for this GPS should be written to non-volatile memory on the GPS. Currently working for UBlox 6 series and above.</english>
+    <chinese>u-blox 接收机配置的非易失存储策略。0 不保存，1 保存，2 仅在配置需要保存时写入。适用于原说明所列的第 6 代及更新型号。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_SBAS_MODE" field="Description" versions="4.7.2,4.7.3" englishSha256="407456325b4136a077f5d2fec8b8e999db966c20a5a9d8f3fd7a726dcc46bb83" recordSha256="27e6b22b3a87a00a2e2864821f7866dc43e95d9152cb35a28d7399b9194d4cd9">
+    <english>This sets the SBAS (satellite based augmentation system) mode if available on this GPS. If set to 2 then the SBAS mode is not changed in the GPS. Otherwise the GPS will be reconfigured to enable/disable SBAS. Disabling SBAS may be worthwhile in some parts of the world where an SBAS signal is available but the baseline is too long to be useful.</english>
+    <chinese>支持卫星增强系统的接收机所用的 SBAS 状态。0 停用，1 启用，2 沿用接收机的现有设置。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS1_CAN_OVRIDE" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="d042147a0bc89b50434a59f4939e69b78589de5ed59007c47f88e6ab4ee9ba7b" recordSha256="8b2368c04ea3e2b5a8abc40e10ff56900931b1bb60eacd927de5eca74b9f2ac4">
+    <english>GPS Node id for GPS. If 0 the gps will be automatically selected on a first-come-first-GPS basis.</english>
+    <chinese>分配给第 1 个 GPS 实例的 DroneCAN 节点编号。0 表示由固件按接收机发现顺序自动选择。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS1_COM_PORT" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="ccaf912ca8666be6c97279da3d1ccf07e09683b983f8dc51e06814848f8a57bd" recordSha256="f93be351052cc1681c63bbf649d297e0a4d452f6610b2c41ca5e4716fb5359aa">
+    <english>The physical COM port on the connected device, currently only applies to SBF and GSOF GPS</english>
+    <chinese>第 1 个 SBF 或 GSOF 接收机设备上的物理 COM 端口。原枚举标签列出 GSOF 的端口映射，SBF 使用相应设备的端口编号。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS1_DELAY_MS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="d3e3ced276ac4d687a8153bc5f07fa1a44aca0929a23591d5746e7966647708b" recordSha256="4729cca72826655760f428b8c8ba9e171b4a7bb999325fd974ece1b6dfe52b81">
+    <english>Controls the amount of GPS  measurement delay that the autopilot compensates for. Set to zero to use the default delay for the detected GPS type.</english>
+    <chinese>第 1 个 GPS 测量延迟的补偿量，单位为毫秒。0 表示采用固件为已检测接收机类型定义的默认延迟。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS1_GNSS_MODE" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="cec857a10e791bcfba04f7f54fbf4fa6995caa8e97ecbd847b218b9f157cc803" recordSha256="4800e033c31acf46075820923aea2ece6a92c977787a028abd8c6153f4bb279e">
+    <english>Bitmask for what GNSS system to use (all unchecked or zero to leave GPS as configured)</english>
+    <chinese>第 1 个接收机使用的 GNSS 系统位掩码。0 表示沿用接收机配置。系统名、位编号和顺序沿用正式选项。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS1_MB_OFS_X" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="4f2601b46394b198d8db382983874bca4d08f53b6e96f21c8bd9412e586fbb22" recordSha256="35d1977f5e5886f5cee05d1de46924b35acc64fcbf5c63cc50553e0bdbea4dc8">
+    <english>X position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive X is forward of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_X.</english>
+    <chinese>移动基线自定义基站天线相对该 GPS 天线的 X 轴位移，采用机体坐标系。向前为正，单位为米。厂家提供天线相位中心时可按该点理解位置。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS1_MB_OFS_Y" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="d906873962a8db4de4ecff943ee63080fc0c159d8c879863d663ce1aa136a719" recordSha256="d57b2c5dd264b295f8c04a93cb517d4669ed42a7dc2bec62b96cf01b3164563d">
+    <english>Y position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Y is to the right of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Y.</english>
+    <chinese>移动基线自定义基站天线相对该 GPS 天线的 Y 轴位移，采用机体坐标系。向右为正，单位为米。厂家提供天线相位中心时可按该点理解位置。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS1_MB_OFS_Z" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="18c194db943bfd1c9927f460a6e7bed8de3d31b629f4d7af68372e129cd9e4d6" recordSha256="d9a62fd18192c903432b074a3b80b76768b1c3499594f4aae169e1d6fdb742fc">
+    <english>Z position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Z is down from the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Z.</english>
+    <chinese>移动基线自定义基站天线相对该 GPS 天线的 Z 轴位移，采用机体坐标系。向下为正，单位为米。厂家提供天线相位中心时可按该点理解位置。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS1_MB_TYPE" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="4f8b2928dc491c31b37cf0c829703dd58a268da7c2485741296bb1fa27d4217d" recordSha256="b5005fc953973d1b640e4364d39d2b1831574182c753399380373158a3d59cf0">
+    <english>Controls the type of moving base used if using moving base.This is renamed in 4.6 and later to GPSx_MB_TYPE.</english>
+    <chinese>第 1 个 GPS 的移动基线参考方式。0 表示相对另一个 GPS 实例，1 表示相对自定义基站位置。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS1_POS_X" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="e8077f7a7fb84eb514ff21801b987695f9709b3b96c5e35e25bdf16aeede0bbf" recordSha256="d213a229d55c59e49668b4bf3a98b4f3395abb29a23efe403ce3e31b99f40fd3">
+    <english>X position of the first GPS antenna in body frame. Positive X is forward of the origin. Use antenna phase centroid location if provided by the manufacturer.</english>
+    <chinese>第 1 个 GPS 天线在机体坐标系中的 X 轴位置。相对原点向前为正，单位为米。厂家提供天线相位中心时可按该点理解位置。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS1_POS_Y" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="e601760a8cab6119fc0aca599c78117703dd4b0819d3d14fe51e39847b3e2d74" recordSha256="44f1fa517df75c6b7521cad5374f63f825aa2fc7c10e08e2e9f90ad34916099b">
+    <english>Y position of the first GPS antenna in body frame. Positive Y is to the right of the origin. Use antenna phase centroid location if provided by the manufacturer.</english>
+    <chinese>第 1 个 GPS 天线在机体坐标系中的 Y 轴位置。相对原点向右为正，单位为米。厂家提供天线相位中心时可按该点理解位置。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS1_POS_Z" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="52861c20674ee56e5d0a6aa939a41df0bb022357e2f6b28c7aa0c6987bc7fe04" recordSha256="9501df9a8f5c1d3b0e648dda909683b74444618b06fedf27b8db83aaa787b360">
+    <english>Z position of the first GPS antenna in body frame. Positive Z is down from the origin. Use antenna phase centroid location if provided by the manufacturer.</english>
+    <chinese>第 1 个 GPS 天线在机体坐标系中的 Z 轴位置。相对原点向下为正，单位为米。厂家提供天线相位中心时可按该点理解位置。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS1_RATE_MS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="3bed44291bcc7febe68bf3a199c713d3bdc0e9b7922272574643a122fcdd5027" recordSha256="ad920a746d9304d5d6b1e420daa22a314cceeeffb3c1407f1f3f77312af5736e">
+    <english>Controls how often the GPS should provide a position update. Lowering below 5Hz(default) is not allowed. Raising the rate above 5Hz usually provides little benefit and for some GPS (eg Ublox M9N) can severely impact performance.</english>
+    <chinese>第 1 个 GPS 请求的位置更新间隔，单位为毫秒。200 ms 对应默认的 5 Hz，125 ms 对应 8 Hz，100 ms 对应 10 Hz。原说明指出部分接收机在高于 5 Hz 时表现可能变差。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS1_TYPE" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="5d2f544bfa3ef7d2415210f748e34d65ffc2ed4318c55842314974c7d290a085" recordSha256="803180c8a0f6d01425c3fa4136ca03e695175cf044d6f7b2fc5b8b8d67268199">
+    <english>GPS type</english>
+    <chinese>第 1 个 GPS 接收机的类型。0 停用此实例，1 自动检测，其他类型沿用本正式 PDEF 公布的原选项。后端是否可用取决于固件构建。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS2_CAN_OVRIDE" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="d042147a0bc89b50434a59f4939e69b78589de5ed59007c47f88e6ab4ee9ba7b" recordSha256="d3e660d13379692f8fe8b2948c97520cbd89121f8f20696fea01c085dc67bc12">
+    <english>GPS Node id for GPS. If 0 the gps will be automatically selected on a first-come-first-GPS basis.</english>
+    <chinese>分配给第 2 个 GPS 实例的 DroneCAN 节点编号。0 表示由固件按接收机发现顺序自动选择。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS2_COM_PORT" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="ccaf912ca8666be6c97279da3d1ccf07e09683b983f8dc51e06814848f8a57bd" recordSha256="061fe676ac8727b6ad02d909d889259dcf4d24a34f185d616eaf1f6f05394308">
+    <english>The physical COM port on the connected device, currently only applies to SBF and GSOF GPS</english>
+    <chinese>第 2 个 SBF 或 GSOF 接收机设备上的物理 COM 端口。原枚举标签列出 GSOF 的端口映射，SBF 使用相应设备的端口编号。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS2_DELAY_MS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="d3e3ced276ac4d687a8153bc5f07fa1a44aca0929a23591d5746e7966647708b" recordSha256="318dd553685b12d63aa21cf28882a6cde8733a0e66c58630cf1378e1573782cc">
+    <english>Controls the amount of GPS  measurement delay that the autopilot compensates for. Set to zero to use the default delay for the detected GPS type.</english>
+    <chinese>第 2 个 GPS 测量延迟的补偿量，单位为毫秒。0 表示采用固件为已检测接收机类型定义的默认延迟。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS2_GNSS_MODE" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="cec857a10e791bcfba04f7f54fbf4fa6995caa8e97ecbd847b218b9f157cc803" recordSha256="1ab9cf50ec82dd9f8e37323119b3e81281c7c9d3bcb2505b7decc7aa2ae6b901">
+    <english>Bitmask for what GNSS system to use (all unchecked or zero to leave GPS as configured)</english>
+    <chinese>第 2 个接收机使用的 GNSS 系统位掩码。0 表示沿用接收机配置。系统名、位编号和顺序沿用正式选项。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS2_MB_OFS_X" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="4f2601b46394b198d8db382983874bca4d08f53b6e96f21c8bd9412e586fbb22" recordSha256="62d182e96b9a51769dc58698528ce644fed338ed31b9765a47878b2bb0aeb67d">
+    <english>X position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive X is forward of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_X.</english>
+    <chinese>移动基线自定义基站天线相对该 GPS 天线的 X 轴位移，采用机体坐标系。向前为正，单位为米。厂家提供天线相位中心时可按该点理解位置。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS2_MB_OFS_Y" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="d906873962a8db4de4ecff943ee63080fc0c159d8c879863d663ce1aa136a719" recordSha256="1fe2707b954b6d702cc80498241132c2550555ba2e982035bcc232d7c41703b2">
+    <english>Y position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Y is to the right of the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Y.</english>
+    <chinese>移动基线自定义基站天线相对该 GPS 天线的 Y 轴位移，采用机体坐标系。向右为正，单位为米。厂家提供天线相位中心时可按该点理解位置。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS2_MB_OFS_Z" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="18c194db943bfd1c9927f460a6e7bed8de3d31b629f4d7af68372e129cd9e4d6" recordSha256="026f4afd3bfe295a21a15bd97d33bdc8f8f671813b4ee9ba63fc5d3549e2c3aa">
+    <english>Z position of the base (primary) GPS antenna in body frame from the position of the 2nd antenna. Positive Z is down from the 2nd antenna. Use antenna phase centroid location if provided by the manufacturer.This is renamed in 4.6 and later to GPSx_MB_OFS_Z.</english>
+    <chinese>移动基线自定义基站天线相对该 GPS 天线的 Z 轴位移，采用机体坐标系。向下为正，单位为米。厂家提供天线相位中心时可按该点理解位置。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS2_MB_TYPE" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="4f8b2928dc491c31b37cf0c829703dd58a268da7c2485741296bb1fa27d4217d" recordSha256="5648046751b5f63e7f97a5d35d248568bbe80b59b7d95e59de33a8f00b7fa94a">
+    <english>Controls the type of moving base used if using moving base.This is renamed in 4.6 and later to GPSx_MB_TYPE.</english>
+    <chinese>第 2 个 GPS 的移动基线参考方式。0 表示相对另一个 GPS 实例，1 表示相对自定义基站位置。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS2_RATE_MS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="3bed44291bcc7febe68bf3a199c713d3bdc0e9b7922272574643a122fcdd5027" recordSha256="daddb1d170df0ff1faa70b5188ee6d0509a4dd2699955d754664bb8adceeb4a9">
+    <english>Controls how often the GPS should provide a position update. Lowering below 5Hz(default) is not allowed. Raising the rate above 5Hz usually provides little benefit and for some GPS (eg Ublox M9N) can severely impact performance.</english>
+    <chinese>第 2 个 GPS 请求的位置更新间隔，单位为毫秒。200 ms 对应默认的 5 Hz，125 ms 对应 8 Hz，100 ms 对应 10 Hz。原说明指出部分接收机在高于 5 Hz 时表现可能变差。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS2_TYPE" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="5d2f544bfa3ef7d2415210f748e34d65ffc2ed4318c55842314974c7d290a085" recordSha256="b1c3b983a65755345643844c79e71cdbd1d499ff6af929b77776364e39777d7b">
+    <english>GPS type</english>
+    <chinese>第 2 个 GPS 接收机的类型。0 停用此实例，1 自动检测，其他类型沿用本正式 PDEF 公布的原选项。后端是否可用取决于固件构建。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS_AUTO_SWITCH" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="8c462f11f6802806a6176c7de6b653b422c45ae946465a9c7bbea3623b243afc" recordSha256="d9ad1a8fbbe120c6aebaea9900b1b6918c79999a577c9f4e228901fac883229e">
+    <english>Automatic switchover to GPS reporting best lock, 1:UseBest selects the GPS with highest status, if both are equal the GPS with highest satellite count is used 4:Use primary if 3D fix or better, will revert to 'UseBest' behaviour if 3D fix is lost on primary</english>
+    <chinese>双接收机的选择方式。0 使用 GPS_PRIMARY 指定的主接收机，1 优先定位状态更好的接收机，同等状态时再比较卫星数并限制切换频率。2 在可融合时按精度加权。4 优先保留达到三维定位或更高状态的主接收机，达不到时按较佳接收机规则选择。移动基线使用其专用选择逻辑。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS_BLEND_MASK" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="f51e55deaa42bc90201aebeb3bd605321d1fb03ac69514d71a5a341de76c0106" recordSha256="2dad0ab378d99f92ae97937759a4796b16c54c5683f605363844952d3b0f1f94">
+    <english>Determines which of the accuracy measures Horizontal position, Vertical Position and Speed are used to calculate the weighting on each GPS receiver when soft switching has been selected by setting GPS_AUTO_SWITCH to 2(Blend)</english>
+    <chinese>融合双接收机时用于计算权重的精度项位掩码。第 0 位为水平位置精度，第 1 位为垂直位置精度，第 2 位为速度精度。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS_INJECT_TO" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="df702e1e5b62527c6d5bd019d7492511a4df0d87caebc8e3219e980252516af9" recordSha256="f649deb485537cd07fe62e9b97af32218392feec8597ca49eeb2673afdbe5ce4">
+    <english>The GGS can send raw serial packets to inject data to multiple GPSes.</english>
+    <chinese>地面站原始数据要转发到的 GPS 接收机。0 对应第 1 个，1 对应第 2 个，127 对应全部接收机。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS_MIN_ELEV" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="46df8432a6872ee2064c36d890436b57520d8c37ab75e4cc54cd54faadc8e29a" recordSha256="a8779f6b39cd78a511b93518556d54e32f55d85da1d63c35271324921a89207b">
+    <english>This sets the minimum elevation of satellites above the horizon for them to be used for navigation. Setting this to -100 leaves the minimum elevation set to the GPS modules default.</english>
+    <chinese>导航使用的卫星相对地平线的最小仰角，单位为度。−100 表示沿用接收机的仰角设置。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS_PRIMARY" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="282fd6a2d09123e3f5d25f04fe083e386a2672904a97ec0292f11671d012547e" recordSha256="efd1b53872ac0f888849554ab10bd5ecc1a4762722f5a725482ae61bc61d4a3c">
+    <english>This GPS will be used when GPS_AUTO_SWITCH is 0 and used preferentially with GPS_AUTO_SWITCH = 4.</english>
+    <chinese>GPS_AUTO_SWITCH 为 0 时使用的主接收机，为 4 时优先使用的接收机。原选项 0、1 分别对应第 1、2 个接收机。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS_RAW_DATA" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="0bfa237698796b4e4082a6875f15ef45864f071f01d864291c2ba59de31b5384" recordSha256="a617c8e8686e9540d7599de891deb970e11404109212d7c8a36a8ac7896bc315">
+    <english>Handles logging raw data; on uBlox chips that support raw data this will log RXM messages into logger; on Septentrio this will log on the equipment's SD card and when set to 2, the autopilot will try to stop logging after disarming and restart after arming</english>
+    <chinese>接收机原始数据的记录方式。支持的 u-blox 接收机将 RXM 数据写入飞控日志，原选项 5 表示每五个样本记录一次。Septentrio（SBF）把数据写入接收机的存储卡，选项 2 按解锁状态管理记录。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS_SAVE_CFG" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="94505f2c241f87f38e4e5c7ab14c242a490e0f62948f067f57de43cd46431756" recordSha256="851b13e1d8cf22d6c16d5802f32ded31cba5830483a864cae26c4d8509af0528">
+    <english>Determines whether the configuration for this GPS should be written to non-volatile memory on the GPS. Currently working for UBlox 6 series and above.</english>
+    <chinese>u-blox 接收机配置的非易失存储策略。0 不保存，1 保存，2 仅在配置需要保存时写入。适用于原说明所列的第 6 代及更新型号。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS_SBAS_MODE" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="407456325b4136a077f5d2fec8b8e999db966c20a5a9d8f3fd7a726dcc46bb83" recordSha256="27e6b22b3a87a00a2e2864821f7866dc43e95d9152cb35a28d7399b9194d4cd9">
+    <english>This sets the SBAS (satellite based augmentation system) mode if available on this GPS. If set to 2 then the SBAS mode is not changed in the GPS. Otherwise the GPS will be reconfigured to enable/disable SBAS. Disabling SBAS may be worthwhile in some parts of the world where an SBAS signal is available but the baseline is too long to be useful.</english>
+    <chinese>支持卫星增强系统的接收机所用的 SBAS 状态。0 停用，1 启用，2 沿用接收机的现有设置。</chinese>
+  </translation>
   <translation family="Copter" parameter="BATT2_ARM_VOLT" field="Description" versions="4.0.8,4.1.6,4.2.4,4.3.8,4.4.4,4.5.7,4.6.3,4.7.3" englishSha256="ad07ae4ce831bf9d28ccd7a7c484858fa53d8b35ad32f4e15b946f4fde7e5aa6" recordSha256="c27b681a47207acf125405fd6a6b7171c0ee76ac200c313e676a8cf9275a0003">
     <english>Battery voltage level which is required to arm the aircraft. Set to 0 to allow arming at any voltage.</english>
     <chinese>达到此电池电压后才满足解锁的电压条件。设为 0 时跳过此项电压检查。</chinese>
@@ -36204,11 +36452,11 @@
     <english>Determines how verbose the EKF3 streaming logging is. A value of 0 provides full logging(default), a value of 1 only XKF4 scaled innovations are logged, a value of 2 both XKF4 and GSF are logged, and a value of 3 disables all streaming logging of EKF3.</english>
     <chinese>决定 EKF3 流式日志的记录详略。0（默认）记录全部内容；1 仅记录 XKF4 的缩放后新息；2 记录 XKF4 和 GSF；3 关闭 EKF3 的全部流式日志记录。</chinese>
   </translation>
-  <translation family="Rover" parameter="GPS1_CAN_NODEID" field="Description" versions="4.6.3,4.7.3" englishSha256="2282c6dcc3fa5c6660877ba722b1ff324eed4a781013ed2db75f2e76e4165924" recordSha256="7359d27ef9c5b3068f6111951c09ebe317d9905768d61e49a2a680743999c16b">
+  <translation family="Rover" parameter="GPS1_CAN_NODEID" field="Description" versions="4.6.3,4.7.2,4.7.3" englishSha256="2282c6dcc3fa5c6660877ba722b1ff324eed4a781013ed2db75f2e76e4165924" recordSha256="7359d27ef9c5b3068f6111951c09ebe317d9905768d61e49a2a680743999c16b">
     <english>GPS Node id for GPS.  Detected node unless CAN_OVRIDE is set</english>
     <chinese>GPS 节点编号。除非设置了 CAN_OVRIDE，否则显示检测到的节点编号。</chinese>
   </translation>
-  <translation family="Rover" parameter="GPS2_CAN_NODEID" field="Description" versions="4.6.3,4.7.3" englishSha256="2282c6dcc3fa5c6660877ba722b1ff324eed4a781013ed2db75f2e76e4165924" recordSha256="57521736e880daa6710720ba4dc13f33eb504683f3899efa2e1a54f1278dd235">
+  <translation family="Rover" parameter="GPS2_CAN_NODEID" field="Description" versions="4.6.3,4.7.2,4.7.3" englishSha256="2282c6dcc3fa5c6660877ba722b1ff324eed4a781013ed2db75f2e76e4165924" recordSha256="57521736e880daa6710720ba4dc13f33eb504683f3899efa2e1a54f1278dd235">
     <english>GPS Node id for GPS.  Detected node unless CAN_OVRIDE is set</english>
     <chinese>GPS 节点编号。除非设置了 CAN_OVRIDE，否则显示检测到的节点编号。</chinese>
   </translation>
@@ -44688,11 +44936,11 @@
     <english>Determines how verbose the EKF3 streaming logging is. A value of 0 provides full logging(default), a value of 1 only XKF4 scaled innovations are logged, a value of 2 both XKF4 and GSF are logged, and a value of 3 disables all streaming logging of EKF3.</english>
     <chinese>决定 EKF3 流式日志的记录详略。0（默认）记录全部内容；1 仅记录 XKF4 的缩放后新息；2 记录 XKF4 和 GSF；3 关闭 EKF3 的全部流式日志记录。</chinese>
   </translation>
-  <translation family="Tracker" parameter="GPS1_CAN_NODEID" field="Description" versions="4.6.3,4.7.3" englishSha256="2282c6dcc3fa5c6660877ba722b1ff324eed4a781013ed2db75f2e76e4165924" recordSha256="7359d27ef9c5b3068f6111951c09ebe317d9905768d61e49a2a680743999c16b">
+  <translation family="Tracker" parameter="GPS1_CAN_NODEID" field="Description" versions="4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="2282c6dcc3fa5c6660877ba722b1ff324eed4a781013ed2db75f2e76e4165924" recordSha256="7359d27ef9c5b3068f6111951c09ebe317d9905768d61e49a2a680743999c16b">
     <english>GPS Node id for GPS.  Detected node unless CAN_OVRIDE is set</english>
     <chinese>GPS 节点编号。除非设置了 CAN_OVRIDE，否则显示检测到的节点编号。</chinese>
   </translation>
-  <translation family="Tracker" parameter="GPS2_CAN_NODEID" field="Description" versions="4.6.3,4.7.3" englishSha256="2282c6dcc3fa5c6660877ba722b1ff324eed4a781013ed2db75f2e76e4165924" recordSha256="57521736e880daa6710720ba4dc13f33eb504683f3899efa2e1a54f1278dd235">
+  <translation family="Tracker" parameter="GPS2_CAN_NODEID" field="Description" versions="4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="2282c6dcc3fa5c6660877ba722b1ff324eed4a781013ed2db75f2e76e4165924" recordSha256="57521736e880daa6710720ba4dc13f33eb504683f3899efa2e1a54f1278dd235">
     <english>GPS Node id for GPS.  Detected node unless CAN_OVRIDE is set</english>
     <chinese>GPS 节点编号。除非设置了 CAN_OVRIDE，否则显示检测到的节点编号。</chinese>
   </translation>
