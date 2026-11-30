@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Text.RegularExpressions;
 using MissionPlanner.Utilities;
 
 namespace MissionPlanner
@@ -28,6 +29,9 @@ namespace MissionPlanner
         }
         private const string Plane444CrashDumpSaved = "Saved crash_dump.bin";
         private const string PlaneGps2UbloxDetection = "GPS 2: detected u-blox";
+        private static readonly Regex PlaneUbloxProbe = new Regex(
+            @"\AGPS ([12]): probing for u-blox at (38400|57600|115200|230400|460800) baud\z",
+            RegexOptions.CultureInvariant);
         private const string PlaneLogFull = "Chip full, logging stopped";
         private const string Px4MagTypeInvalid = "EKF2_MAG_TYPE invalid, resetting to default";
         private const string Px4GnssFusionStarted = "GNSS data fusion started\t";
@@ -168,6 +172,24 @@ namespace MissionPlanner
             version == 1 && severity == (byte)MAVLink.MAV_SEVERITY.INFO &&
             (raw == "Barometer 1 calibration complete" || raw == "u-blox supports L5 Band");
 
+        // ArduPlane 4.7.3 (d9c5097c): serial u-blox probe for the two physical GPS receivers.
+        private static Func<string> PlaneUbloxProbeTranslation(int version, string raw, byte severity)
+        {
+            if (version != 1 || severity != (byte)MAVLink.MAV_SEVERITY.INFO || raw == null)
+                return null;
+
+            var match = PlaneUbloxProbe.Match(raw);
+            if (!match.Success) return null;
+
+            string receiver = match.Groups[1].Value;
+            string baud = match.Groups[2].Value;
+            return () =>
+            {
+                var translated = UiText.Format($"GPS {receiver}: probing for u-blox at {baud} baud");
+                return translated == raw ? null : translated;
+            };
+        }
+
         private static string Ekf3TiltAlignmentSuffix(int version, string message, byte severity)
         {
             // ArduPilot d9c5097c, AP_NavEKF3_Control.cpp, checkAttitudeAlignmentStatus():
@@ -204,6 +226,7 @@ namespace MissionPlanner
             bool diagnostic = IsPinnedDiagnostic(s, row.message, row.severity);
             bool gps2Detection = IsPlaneGps2Detection(s.Version, row.message, row.severity);
             bool pinnedPlaneInfo = IsPinnedPlaneInfo(s.Version, row.message, row.severity);
+            var listTranslation = PlaneUbloxProbeTranslation(s.Version, row.message, row.severity);
             bool px4EstimatorNotice = IsPx4EstimatorNotice(s, row.message, row.severity);
             // PX4 assigns an ID even to a single, NUL-terminated first chunk.
             bool px4FirstChunk = s.Version == 6 && packet.header == 253 && (diagnostic || px4EstimatorNotice);
@@ -212,7 +235,7 @@ namespace MissionPlanner
             var start = packet.headerlength + 1;
             var end = Array.IndexOf(packet.buffer, (byte)0, start, length);
             if (end < 0 && !(packet.header == 253 && length < 50)) return;
-            if ((diagnostic || gps2Detection || pinnedPlaneInfo || px4EstimatorNotice) && end >= 0)
+            if ((diagnostic || gps2Detection || pinnedPlaneInfo || px4EstimatorNotice || listTranslation != null) && end >= 0)
             {
                 for (int i = end + 1; i < start + length; i++)
                     if (packet.buffer[i] != 0) return;
@@ -233,22 +256,24 @@ namespace MissionPlanner
                    row.message == Plane463Imu1OriginText) ||
                   (s.Version == 7 && row.severity == 5 && row.message == Plane444CrashDumpSaved) ||
                   IsPlaneReleaseBanner(s.Version, row.message, row.severity);
-            if (!known && !diagnostic && !gps2Detection && !pinnedPlaneInfo && !px4EstimatorNotice) return;
-            RememberRow(s, row);
+            if (!known && !diagnostic && !gps2Detection && !pinnedPlaneInfo && !px4EstimatorNotice && listTranslation == null)
+                return;
+            RememberRow(s, row, listTranslation);
         }
 
         private bool TryGetVerifiedState(List<(DateTime time, string message, byte severity)> list, out State state)
             => states.TryGetValue(list, out state) && state.Heartbeat != 0 &&
                state.Heartbeat == FamilyForVersion(state.Version) && !state.Conflict;
 
-        private static void RememberRow(State s, (DateTime time, string message, byte severity) row)
+        private static void RememberRow(State s, (DateTime time, string message, byte severity) row,
+            Func<string> listTranslation = null)
         {
             if (s.Rows.TryGetValue(row.message, out var existing))
             {
                 existing.Time = DateTime.MinValue; // unexpectedly reused token
                 return;
             }
-            s.Rows.Add(row.message, new Row { Time = row.time, Severity = row.severity });
+            s.Rows.Add(row.message, new Row { Time = row.time, Severity = row.severity, Translation = listTranslation });
         }
 
         internal void RememberReviewed(List<(DateTime time, string message, byte severity)> list,
@@ -296,10 +321,11 @@ namespace MissionPlanner
 
         internal string ListSuffix(List<(DateTime time, string message, byte severity)> list,
             (DateTime time, string message, byte severity) row)
-            => GetSuffix(list, row, includePx4EstimatorNotices: true);
+            => GetSuffix(list, row, includePx4EstimatorNotices: true, includeListTranslation: true);
 
         private string GetSuffix(List<(DateTime time, string message, byte severity)> list,
-            (DateTime time, string message, byte severity) row, bool includePx4EstimatorNotices)
+            (DateTime time, string message, byte severity) row, bool includePx4EstimatorNotices,
+            bool includeListTranslation = false)
         {
             lock (list)
             {
@@ -308,6 +334,9 @@ namespace MissionPlanner
                 if (row.message == null || !states.TryGetValue(list, out s) || s.Conflict ||
                     !s.Rows.TryGetValue(row.message, out proof) || proof.Time != row.time ||
                     proof.Severity != row.severity) return null;
+
+                if (includeListTranslation && proof.Translation != null)
+                    return proof.Translation();
 
                 if (IsPinnedDiagnostic(s, row.message, row.severity) ||
                     (includePx4EstimatorNotices && IsPx4EstimatorNotice(s, row.message, row.severity)))
