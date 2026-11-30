@@ -20,8 +20,19 @@ namespace MissionPlanner.Controls
 
         public static DialogResult Show(string title, string promptText, ref int value, bool password = false)
         {
+            return ShowInteger(title, promptText, ref value, password, translateCaptions: false);
+        }
+
+        public static DialogResult ShowLocalized(string title, string promptText, ref int value)
+        {
+            return ShowInteger(title, promptText, ref value, password: false, translateCaptions: true);
+        }
+
+        private static DialogResult ShowInteger(string title, string promptText, ref int value, bool password,
+            bool translateCaptions)
+        {
             string answer = value.ToString();
-            var dialog = Show(title, promptText, ref answer, password);
+            var dialog = Show(title, promptText, ref answer, password, multiline: false, translateCaptions: translateCaptions);
             value = int.Parse(answer);
             return dialog;
         }

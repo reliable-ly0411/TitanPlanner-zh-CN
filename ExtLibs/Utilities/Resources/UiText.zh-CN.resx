@@ -1029,6 +1029,10 @@
     <value>全部选项</value>
     <comment>"All Options"</comment>
   </data>
+  <data name="92e16e11bd2d7ee2068058c0fdf377beea1d828df2b7a5ed825029775fd3acba" xml:space="preserve">
+    <value>所有文件 (*.*)</value>
+    <comment>"All files (*.*)"</comment>
+  </data>
   <data name="0e23b0cfebfc36e1c25ca587145eef9f7532ca27c63bd2a4e293a94ea3fe642d" xml:space="preserve">
     <value>全部地点</value>
     <comment>"All locations"</comment>
@@ -1203,6 +1207,19 @@
   <data name="25f403af92414141a4672a10433f46016a2554591027692efdcdd3c913d15aa1" xml:space="preserve">
     <value>日志匿名化</value>
     <comment>"Anon Log"</comment>
+  </data>
+  <data name="54f34017bb87179ba27555c4d4585fd02bb352b1a741ca1f0558a1e215a14256" xml:space="preserve">
+    <value>匿名化完成。
+
+输出文件：{0}
+
+纬度偏移量：{1:+0.000000;-0.000000}°
+经度偏移量：{2:+0.000000;-0.000000}°</value>
+    <comment>"Anonymization complete.\n\nOutput: {0}\n\nLat offset: {1:+0.000000;-0.000000}°\nLon offset: {2:+0.000000;-0.000000}°"</comment>
+  </data>
+  <data name="b7b7417e98470e07917dc740b2e227f18075d1a777e009abf48bbf080583aa18" xml:space="preserve">
+    <value>匿名化 BIN 日志</value>
+    <comment>"Anonymize Bin Log"</comment>
   </data>
   <data name="ce2904574bf8bb16c232af1c7117e4d72a3ce5f35d620d282d90aa178f62f1b0" xml:space="preserve">
     <value>匿名化 BIN 日志…</value>
@@ -1688,6 +1705,10 @@
   <data name="4f950ae7683cc20709c4596e3f9e3ad803d21885976a4dd342404111ff16f99d" xml:space="preserve">
     <value>仅告警</value>
     <comment>"BATT_FS_LOW_ACT: Warn only"</comment>
+  </data>
+  <data name="bfe011d48a70231f486ef9d283729f33ab6086082666638bcddd44df40a61879" xml:space="preserve">
+    <value>BIN 日志 (*.bin)</value>
+    <comment>"BIN logs (*.bin)"</comment>
   </data>
   <data name="a44447335b5362f19ce8fda06001322e8ca533b341d073666dc82d8d01df4830" xml:space="preserve">
     <value>更新引导程序</value>
@@ -4906,6 +4927,10 @@ Ctrl+O 从文件加载</value>
   <data name="c3b0f41b5878e20509e8acb267334e2e57de706b57a66363a5f513099217e515" xml:space="preserve">
     <value>获取参数列表失败： </value>
     <comment>"Error: getting param list "</comment>
+  </data>
+  <data name="43f78154e1d78fbb2fc864851db88cba828e5febe89d3f910aa3e10587cc377d" xml:space="preserve">
+    <value>错误：{0}</value>
+    <comment>"Error: {0}"</comment>
   </data>
   <data name="cb702378f31507efa79a2a2c6046050bc9f578f149c88e3c0a3d9532ab4b5300" xml:space="preserve">
     <value>错误</value>
@@ -8748,6 +8773,10 @@ Ctrl+O 从文件加载</value>
     <value>纬度 (dd)</value>
     <comment>"Latitude (dd)"</comment>
   </data>
+  <data name="e53c56bf7a791b2191a686342eefe195739ec8e760435da9dcd3f07e80a2360e" xml:space="preserve">
+    <value>纬度偏移量（度，留空则随机）</value>
+    <comment>"Latitude Offset (degrees, blank = random)"</comment>
+  </data>
   <data name="ac6df1891b78416f523c1860b42d2ca66a801e4f58baa982329e4d469ea70022" xml:space="preserve">
     <value>纬度2 (dd)</value>
     <comment>"Latitude2 (dd)"</comment>
@@ -9108,6 +9137,10 @@ Ctrl+O 从文件加载</value>
   <data name="b753f841dc2c80835376d50d264841c3fc79f7dbc36f51cf6e21bd05847ee84d" xml:space="preserve">
     <value>经度 (dd)</value>
     <comment>"Longitude (dd)"</comment>
+  </data>
+  <data name="f29a632d30379d71c2de38c4bdf7a2739388f85ddecd6a648a1b74400c457c1d" xml:space="preserve">
+    <value>经度偏移量（度，留空则随机）</value>
+    <comment>"Longitude Offset (degrees, blank = random)"</comment>
   </data>
   <data name="c2c686981888aee7ac0226ead593411dacc87700cfad7aeb9cd98b6a9f28b768" xml:space="preserve">
     <value>经度2 (dd)</value>
@@ -13986,6 +14019,10 @@ gps_point：跟踪单个地面点</value>
     <value>保存设置</value>
     <comment>"Save Settings"</comment>
   </data>
+  <data name="6bbb651ce6be4fbf864431c64a91e1095a9647ae3c01e009110c67aa401e7279" xml:space="preserve">
+    <value>保存匿名化日志</value>
+    <comment>"Save anonymized log"</comment>
+  </data>
   <data name="e77e151aaaf8689f08702845a58b1801265488aacb44279b8402dbe9df3dad89" xml:space="preserve">
     <value>将所选区域及其瓦片保存为 .mappack 文件</value>
     <comment>"Save the selected areas and their tiles to a .mappack file"</comment>
@@ -14117,6 +14154,10 @@ gps_point：跟踪单个地面点</value>
   <data name="48c64fe09126a18f5b6d52ebbbc3ddf0aa1b45e446d86429fddd8ac67957e06b" xml:space="preserve">
     <value>分段数</value>
     <comment>"Segments"</comment>
+  </data>
+  <data name="879e5e611e1f20239003bb3bc32f77ff85c8697f703e312dee337d3bb330e9af" xml:space="preserve">
+    <value>选择要匿名化的 ArduPilot .bin 日志</value>
+    <comment>"Select ArduPilot .bin log to anonymize"</comment>
   </data>
   <data name="b1cb1127ffc5b42cc9d1153d57dc43f91117aad29207643be2ef08d46b295c1a" xml:space="preserve">
     <value>选择自定义飞行器图标</value>
@@ -16018,6 +16059,10 @@ Acc：当前测定位置的精度
     <value>切换安全开关</value>
     <comment>"Toggle_Safety_Switch"</comment>
   </data>
+  <data name="d2089be672953d1136faa84079af1b6f3967fed8932dabffba3032d30e3c0618" xml:space="preserve">
+    <value>令牌</value>
+    <comment>"Token"</comment>
+  </data>
   <data name="f71041bb481fcfb42b6e8fd8c081fa11320ff3ce7ceae2634a285814dee860c3" xml:space="preserve">
     <value>容差</value>
     <comment>"Tolerance"</comment>
@@ -17268,6 +17313,10 @@ http://www.magnetic-declination.com/</value>
   <data name="e152337e4e85aa3e81482f0ce329aec7bfad531413fe53fef84f1f0d4165caee" xml:space="preserve">
     <value>校准</value>
     <comment>"calibration"</comment>
+  </data>
+  <data name="afede87a2e743dcdb9d487eadcf0d43021e950aba0fa29bda2c3bef358a563d1" xml:space="preserve">
+    <value>CAN 日志文件</value>
+    <comment>"can file"</comment>
   </data>
   <data name="dde0ae24897b7b38b44bedd131110bc064abf22cee15384f3ea0856c6ef699f4" xml:space="preserve">
     <value>使飞控停止响应</value>
