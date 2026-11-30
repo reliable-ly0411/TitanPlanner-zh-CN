@@ -196,10 +196,10 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(39014, len(descriptions))
-        self.assertEqual(9591, len({(f, p) for f, v, p in descriptions}))
+        self.assertEqual(40049, len(descriptions))
+        self.assertEqual(9837, len({(f, p) for f, v, p in descriptions}))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
-        self.assertEqual({'Copter': 1263, 'Plane': 1255, 'Rover': 682, 'Sub': 1285, 'Tracker': 401},
+        self.assertEqual({'Copter': 1263, 'Plane': 1255, 'Rover': 945, 'Sub': 1285, 'Tracker': 664},
                          descriptions_472)
         expected_serial = {f'SERIAL{port}_{field}' for port in range(7) for field in ('PROTOCOL', 'BAUD')}
         for family in descriptions_472:
@@ -281,7 +281,9 @@ class ParameterCatalogTests(unittest.TestCase):
         option_keys = {f'MAV{channel}_OPTIONS' for channel in range(1, 33)}
         link_keys = {'MAV_SYSID', 'MAV_GCS_SYSID', 'MAV_GCS_SYSID_HI', 'MAV_OPTIONS', 'GCS_PID_MASK'}
         authored_keys = {'STAT_BOOTCNT', 'STAT_RUNTIME'} | rate_keys | option_keys | link_keys
-        self.assertEqual(authored_keys | INS_DEVICE_ID_KEYS, set(params))
+        battery_keys = {key for key in params if re.fullmatch(r'BATT\d*_.+', key)}
+        self.assertEqual(263, len(battery_keys))
+        self.assertEqual(authored_keys | INS_DEVICE_ID_KEYS | battery_keys, set(params))
         for name in option_keys:
             self.assertEqual(['0', '1', '2', '3'],
                              [bit.get('code') for bit in params[name].findall('bitmask/bit')], name)
@@ -300,7 +302,8 @@ class ParameterCatalogTests(unittest.TestCase):
             self.assertEqual('True', params[name].findtext("field[@name='ReadOnly']"))
             self.assertEqual(units, params[name].findtext("field[@name='Units']"))
             self.assertIsNone(params[name].find('values'))
-        notes = [t for t in self.catalog['translations'] if t['family'] == 'Tracker' and '4.7.1' in t['versions']]
+        notes = [t for t in self.catalog['translations'] if t['family'] == 'Tracker' and '4.7.1' in t['versions']
+                 and t['parameter'] not in battery_keys]
         self.assertEqual(len(authored_keys), len(notes))
         self.assertEqual(authored_keys, {t['parameter'] for t in notes})
         self.assertTrue(all(t['field'] == 'Description' for t in notes))
@@ -332,6 +335,33 @@ class ParameterCatalogTests(unittest.TestCase):
                     self.assertEqual('0 255', params['MAV_GCS_SYSID_HI'].findtext("field[@name='Range']"))
                     self.assertEqual(['0'], [bit.get('code') for bit in params['MAV_OPTIONS'].findall('bitmask/bit')])
                 self.assertEqual(8 if family == 'Rover' else 2, len(params['GCS_PID_MASK'].findall('bitmask/bit')))
+
+    def test_rover_and_tracker_battery_monitor_help_keeps_original_fields(self):
+        notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
+        for family, versions in (('Rover', ('4.7.2', '4.7.3')), ('Tracker', ('4.7.1', '4.7.2', '4.7.3'))):
+            for version in versions:
+                release = self.bundle.find(f"release[@family='{family}'][@version='{version}']")
+                params = {p.get('name'): p for p in release.iter('param') if re.fullmatch(r'BATT\d*_.+', p.get('name'))}
+                scoped = {n['parameter']: n for n in notes if n['family'] == family and version in n['versions']
+                          and re.fullmatch(r'BATT\d*_.+', n['parameter'])}
+                self.assertEqual(263, len(params))
+                self.assertEqual(params.keys(), scoped.keys())
+                self.assertTrue(all(n['field'] == 'Description' for n in scoped.values()))
+                self.assertFalse({'BATT_IDX', 'BATT_WATT_MAX', 'BATT_FS_CRT_ACT', 'BATT2_VOLT_MULT'} & scoped.keys())
+                for channel in ('BATT', 'BATT2', 'BATT9'):
+                    capacity = params[f'{channel}_CAPACITY']
+                    timer = params[f'{channel}_LOW_TIMER']
+                    low = scoped[f'{channel}_LOW_VOLT']['chinese']
+                    self.assertEqual('mAh', capacity.findtext("field[@name='Units']"))
+                    self.assertEqual('s', timer.findtext("field[@name='Units']"))
+                    self.assertEqual('0 120', timer.findtext("field[@name='Range']"))
+                    self.assertIn('持续低于', low)
+                    self.assertIn(f'{channel}_LOW_TIMER', low)
+                    self.assertIn(f'{channel}_FS_LOW_ACT', low)
+                    mask = params[f'{channel}_SUM_MASK']
+                    self.assertEqual(list(map(str, range(9))), [bit.get('code') for bit in mask.findall('bitmask/bit')])
+                    self.assertIn('本实例之后编号', scoped[f'{channel}_SUM_MASK']['chinese'])
+                    self.assertIn('mL', scoped[f'{channel}_CAPACITY']['chinese'])
 
     def test_copter_catalog_additions_are_version_exact_read_only_descriptions(self):
         # Snapshot of the original accepted coverage per version. This assertion
