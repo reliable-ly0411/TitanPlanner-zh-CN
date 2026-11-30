@@ -44,7 +44,7 @@ namespace MissionPlannerTests.Utilities
                 => type.GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(context, values);
 
             internal string Translate(string raw, byte severity = 6, ushort id = 0, byte sequence = 0,
-                string packetText = null)
+                string packetText = null, bool listOnly = false)
             {
                 var bytes = new byte[50];
                 Encoding.UTF8.GetBytes(packetText ?? raw).CopyTo(bytes, 0);
@@ -55,9 +55,57 @@ namespace MissionPlannerTests.Utilities
                 Call("Mark", Rows, packet, packet.ToStructure<MAVLink.mavlink_statustext_t>(), row);
                 Assert.AreEqual(row, Rows[Rows.Count - 1]);
                 Assert.IsNull(Call("VoiceSuffix", Rows, row));
-                return (string)Call("Suffix", Rows, row);
+                var hud = (string)Call("Suffix", Rows, row);
+                if (!listOnly) return hud;
+                Assert.IsNull(hud);
+                return (string)Call("ListSuffix", Rows, row);
             }
         }
+
+        [TestMethod]
+        public void UbloxProbePreservesReceiverAndAuditedBaudInMessagesOnly() => InCulture("zh-CN", () =>
+        {
+            var fixture = new Fixture();
+            foreach (var receiver in new[] { "1", "2" })
+            {
+                foreach (var baud in new[] { "38400", "57600", "115200", "230400", "460800" })
+                {
+                    var raw = $"GPS {receiver}: probing for u-blox at {baud} baud";
+                    Assert.AreEqual($"GPS {receiver}：以 {baud} baud 探测 u-blox", fixture.Translate(raw, listOnly: true));
+                }
+            }
+            Assert.AreEqual(10, fixture.Rows.Count);
+            foreach (var culture in new[] { "zh-Hans", "en-US" })
+                InCulture(culture, () =>
+                    Assert.IsNull(new Fixture().Translate("GPS 1: probing for u-blox at 230400 baud", listOnly: true)));
+        });
+
+        [TestMethod]
+        public void UbloxProbeRequiresPinnedFirmwareAndCompleteMatchingInfo() => InCulture("zh-CN", () =>
+        {
+            const string raw = "GPS 1: probing for u-blox at 230400 baud";
+            foreach (var fixture in new[]
+            {
+                new Fixture(autopilot: null), new Fixture(autopilot: 12), new Fixture(vehicle: 2),
+                new Fixture(hash: null), new Fixture(hash: "fb773567", version: 0x040702ff),
+                new Fixture(hash: "d9c50971"),
+            })
+                Assert.IsNull(fixture.Translate(raw, listOnly: true));
+
+            var fixedWing = new Fixture();
+            Assert.IsNull(fixedWing.Translate(raw, severity: 4, listOnly: true));
+            Assert.IsNull(fixedWing.Translate(raw, id: 99, listOnly: true));
+            Assert.IsNull(fixedWing.Translate(raw, sequence: 1, listOnly: true));
+            Assert.IsNull(fixedWing.Translate(raw, packetText: raw + "\0x", listOnly: true));
+            Assert.IsNull(fixedWing.Translate(raw, packetText: raw.Substring(0, raw.Length - 1), listOnly: true));
+            foreach (var variant in new[]
+            {
+                raw.Replace("GPS 1", "GPS 3"), raw.Replace("230400", "0230400"), raw.Replace("230400", "9600"),
+                raw.Replace("u-blox", "NMEA"), raw.Replace("baud", "Bps"), raw + " ",
+                raw.Substring(0, raw.Length - 1), "GPS 1: specified as u-blox",
+            })
+                Assert.IsNull(fixedWing.Translate(variant, listOnly: true));
+        });
 
         private static void InCulture(string name, Action run)
         {

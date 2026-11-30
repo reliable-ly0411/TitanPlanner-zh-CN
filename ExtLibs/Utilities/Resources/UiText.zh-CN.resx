@@ -6157,6 +6157,10 @@ Ctrl+O 从文件加载</value>
     <value>GPS {0}：检测到 u-blox</value>
     <comment>"GPS {0}: detected u-blox"</comment>
   </data>
+  <data name="4b492d2b492f7d715084f1fc290b6afa69c94a2b233cb86beaef6332f852d796" xml:space="preserve">
+    <value>GPS {0}：以 {1} baud 探测 u-blox</value>
+    <comment>"GPS {0}: probing for u-blox at {1} baud"</comment>
+  </data>
   <data name="79e32f0972b95f41b74801a61d1330a4fb63b4342105ff5fb02b38ed5b5b2d98" xml:space="preserve">
     <value>GPS1：{0} 颗卫星，{1}</value>
     <comment>"GPS1: {0} sats, {1}"</comment>

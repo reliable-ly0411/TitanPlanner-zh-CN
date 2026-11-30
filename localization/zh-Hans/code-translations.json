@@ -2608,6 +2608,7 @@
   "GNSS signal spoofed\t": "检测到 GNSS 信号欺骗",
   "GPS 2: detected u-blox": "检测到 GPS 2：u-blox",
   "Barometer 1 calibration complete": "1 号气压计校准完成",
+  "GPS {0}: probing for u-blox at {1} baud": "GPS {0}：以 {1} baud 探测 u-blox",
   "u-blox supports L5 Band": "u-blox 支持 L5 频段",
   "HUD color: ActiveCaption": "活动窗口标题栏（ActiveCaption）",
   "HUD color compact: ActiveCaption": "活动窗口标题栏",
