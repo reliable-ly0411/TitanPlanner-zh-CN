@@ -13139,6 +13139,10 @@ VLAN 标记</value>
     <value>遥控长时失联保护已解除</value>
     <comment>"RC Long Failsafe Cleared"</comment>
   </data>
+  <data name="3ef33c0b5c849586b91afc7809053da86a0239298820e866a19b16cb469d9d7a" xml:space="preserve">
+    <value>遥控长时失联保护已触发：已切换至 {0}</value>
+    <comment>"RC Long Failsafe On: switched to {0}"</comment>
+  </data>
   <data name="2309a9992c838137177e968df539541ea13b05d1d60393a6fa61a9640b82a3e8" xml:space="preserve">
     <value>遥控选项</value>
     <comment>"RC Options"</comment>
@@ -13154,6 +13158,10 @@ VLAN 标记</value>
   <data name="44d4aa813340d05536555e04b252c9021d69d256f4ffb4a4de1cc38b37bba9dc" xml:space="preserve">
     <value>遥控短时失联保护已触发</value>
     <comment>"RC Short Failsafe On"</comment>
+  </data>
+  <data name="ec23546f08464be0f7b861f2c6f31d328954e31823c8bf0f47047655c4e3284e" xml:space="preserve">
+    <value>遥控短时失联保护：已切换至 {0}</value>
+    <comment>"RC Short Failsafe: switched to {0}"</comment>
   </data>
   <data name="54c91c485edcd36960616d57fec092f6bdfbbacbcf95407c5656080dce1adf44" xml:space="preserve">
     <value>RC 通道</value>
@@ -16113,6 +16121,14 @@ Acc：当前测定位置的精度
   <data name="c2e31c59673b63c26e946fd886d4d6c3c4541b42d61d9d107f00c459710eedf6" xml:space="preserve">
     <value>油门设置</value>
     <comment>"Throttle Settings"</comment>
+  </data>
+  <data name="e3a7f7997fd766cf5ea9cb46e04c18bb7eca1d092c09c07ab2a18a0416706b6f" xml:space="preserve">
+    <value>油门失效保护已解除</value>
+    <comment>"Throttle failsafe off"</comment>
+  </data>
+  <data name="47128849ffe2a626ee55e94fbecf277d31435ba1a5f802bffc097718d35c0dab" xml:space="preserve">
+    <value>油门失效保护已触发</value>
+    <comment>"Throttle failsafe on"</comment>
   </data>
   <data name="ab2915cc4c9098b6a084388f9316c633c496411f866f11ebf8a5957b46e4aecf" xml:space="preserve">
     <value>油门未归零</value>

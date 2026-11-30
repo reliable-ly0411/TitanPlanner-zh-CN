@@ -48,6 +48,17 @@ namespace MissionPlanner
         private static readonly Regex RoverHome = new Regex(
             @"\ASet HOME to (-?(?:0|[1-9][0-9]?)\.[0-9]{1,6}) (-?(?:0|[1-9][0-9]{0,2})\.[0-9]{1,6}) at (-?(?:0|[1-9][0-9]*)\.[0-9]{1,2})m\z",
             RegexOptions.CultureInvariant);
+        private static readonly HashSet<string> PlaneShortFailsafeModes = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "Circle", "FBWA", "FBWB", "QLand", "QRTL", "RTL",
+        };
+        private static readonly HashSet<string> PlaneLongFailsafeModes = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "Acro", "Auto", "Autoland", "Autotune", "Avoid ADSB", "Circle", "Cruise", "FBWA", "FBWB",
+            "Guided", "Initialising", "Loiter", "Loiter to QLand", "Manual", "QAcro", "QAutotune",
+            "QHover", "QLand", "QLoiter", "QRTL", "QStabilize", "RTL", "Stabilize", "Takeoff",
+            "Thermal", "Training",
+        };
         private const string PlaneLogFull = "Chip full, logging stopped";
         private const string Px4MagTypeInvalid = "EKF2_MAG_TYPE invalid, resetting to default";
         private const string Px4GnssFusionStarted = "GNSS data fusion started\t";
@@ -292,6 +303,42 @@ namespace MissionPlanner
             };
         }
 
+        // The pinned ArduPlane radio.cpp and events.cpp send these RC transitions at WARNING.
+        private static Func<string> PlaneRcFailsafeTranslation(State state, string raw, byte severity)
+        {
+            if (state.Heartbeat != Family.Plane || (state.Version != 1 && state.Version != ArduPilot472) ||
+                severity != (byte)MAVLink.MAV_SEVERITY.WARNING || raw == null)
+                return null;
+
+            if (raw == "Throttle failsafe on" || raw == "Throttle failsafe off")
+            {
+                return () =>
+                {
+                    var translated = UiText.Translate(raw);
+                    return translated == raw ? null : translated;
+                };
+            }
+
+            const string shortPrefix = "RC Short Failsafe: switched to ";
+            const string longPrefix = "RC Long Failsafe On: switched to ";
+            bool shortNotice = raw.StartsWith(shortPrefix, StringComparison.Ordinal);
+            if (!shortNotice && !raw.StartsWith(longPrefix, StringComparison.Ordinal))
+                return null;
+
+            // A short event reports a changed mode; a long event can also report the current mode.
+            var mode = raw.Substring(shortNotice ? shortPrefix.Length : longPrefix.Length);
+            if (!(shortNotice ? PlaneShortFailsafeModes : PlaneLongFailsafeModes).Contains(mode))
+                return null;
+
+            return () =>
+            {
+                var translated = shortNotice
+                    ? UiText.Format($"RC Short Failsafe: switched to {mode}")
+                    : UiText.Format($"RC Long Failsafe On: switched to {mode}");
+                return translated == raw ? null : translated;
+            };
+        }
+
         private static string Ekf3TiltAlignmentSuffix(int version, string message, byte severity)
         {
             // ArduPilot d9c5097c, AP_NavEKF3_Control.cpp, checkAttitudeAlignmentStatus():
@@ -330,6 +377,7 @@ namespace MissionPlanner
             bool pinnedPlaneInfo = IsPinnedPlaneInfo(s.Version, row.message, row.severity);
             var listTranslation = ArduPilotListTranslation(s, row.message, row.severity) ??
                                   FieldHomeTranslation(s, row.message, row.severity) ??
+                                  PlaneRcFailsafeTranslation(s, row.message, row.severity) ??
                                   UbloxProbeTranslation(s, row.message, row.severity);
             bool px4EstimatorNotice = IsPx4EstimatorNotice(s, row.message, row.severity);
             // PX4 assigns an ID even to a single, NUL-terminated first chunk.
