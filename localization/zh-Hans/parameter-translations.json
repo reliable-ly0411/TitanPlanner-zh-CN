@@ -72839,6 +72839,7 @@
       "parameter": "MAV1_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -72992,6 +72993,7 @@
       "parameter": "MAV2_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73145,6 +73147,7 @@
       "parameter": "MAV3_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73298,6 +73301,7 @@
       "parameter": "MAV4_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73451,6 +73455,7 @@
       "parameter": "MAV5_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73604,6 +73609,7 @@
       "parameter": "MAV6_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73757,6 +73763,7 @@
       "parameter": "MAV7_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -73910,6 +73917,7 @@
       "parameter": "MAV8_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74063,6 +74071,7 @@
       "parameter": "MAV9_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74216,6 +74225,7 @@
       "parameter": "MAV10_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74369,6 +74379,7 @@
       "parameter": "MAV11_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74522,6 +74533,7 @@
       "parameter": "MAV12_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74675,6 +74687,7 @@
       "parameter": "MAV13_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74828,6 +74841,7 @@
       "parameter": "MAV14_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -74981,6 +74995,7 @@
       "parameter": "MAV15_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75134,6 +75149,7 @@
       "parameter": "MAV16_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75287,6 +75303,7 @@
       "parameter": "MAV17_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75440,6 +75457,7 @@
       "parameter": "MAV18_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75593,6 +75611,7 @@
       "parameter": "MAV19_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75746,6 +75765,7 @@
       "parameter": "MAV20_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -75899,6 +75919,7 @@
       "parameter": "MAV21_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76052,6 +76073,7 @@
       "parameter": "MAV22_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76205,6 +76227,7 @@
       "parameter": "MAV23_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76358,6 +76381,7 @@
       "parameter": "MAV24_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76511,6 +76535,7 @@
       "parameter": "MAV25_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76664,6 +76689,7 @@
       "parameter": "MAV26_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76817,6 +76843,7 @@
       "parameter": "MAV27_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -76970,6 +76997,7 @@
       "parameter": "MAV28_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77123,6 +77151,7 @@
       "parameter": "MAV29_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77276,6 +77305,7 @@
       "parameter": "MAV30_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77429,6 +77459,7 @@
       "parameter": "MAV31_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -77582,6 +77613,7 @@
       "parameter": "MAV32_OPTIONS",
       "field": "Description",
       "versions": [
+        "4.7.1",
         "4.7.2",
         "4.7.3"
       ],
@@ -113969,6 +114001,179 @@
       "recordSha256": "cfa3ec653843e499c8a16ebdce35fbef68364ee160fc9f404347880889478ee4",
       "english": "The number of Serial LED's to use for notifications (NeoPixel's and ProfiLED)",
       "chinese": "用于通知的串行 LED 数量，适用于 NeoPixel 和 ProfiLED。范围为 1 到 32，修改后需重启。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "GCS_PID_MASK",
+      "field": "Description",
+      "versions": [
+        "4.6.3",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "bitmask of PIDs to send MAVLink PID_TUNING messages for",
+      "englishSha256": "5fad5a59ddae606cdbdc072d3b024ac7328b4ad36e185aa1fdba6cfa7ec358fe",
+      "recordSha256": "17564fbc4e1257b46ef4681949cab3d276a15aa4225ea3805b7dd3edb9fee589",
+      "chinese": "MAVLink PID 调试遥测位掩码，用于选择发送哪些控制回路的 PID_TUNING 消息。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "MAV_GCS_SYSID",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "This sets what MAVLink source system IDs are accepted for GCS failsafe handling, RC overrides and manual control. When MAV_GCS_SYSID_HI is less than MAV_GCS_SYSID then only this value is considered to be a GCS. When MAV_GCS_SYSID_HI is greater than or equal to MAV_GCS_SYSID then the range of values between MAV_GCS_SYSID and MAV_GCS_SYSID_HI (inclusive) are all treated as valid GCS MAVLink system IDs",
+      "englishSha256": "7410336b3f9699098e5428ac16b6e05bca80f23b6adcbcfab066555606ca11fc",
+      "recordSha256": "ae4eabfbb09017c738b5e7f96f4b822f3cd7163e52ce4f66d71624eb68a2e3e4",
+      "chinese": "指定地面站失效保护处理、遥控覆盖和手动控制所用的 MAVLink 来源系统 ID。上限 MAV_GCS_SYSID_HI 低于本值时，只使用本值。上限等于或高于本值时，从本值到上限（含两端）的系统 ID 都视为地面站系统 ID。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "MAV_GCS_SYSID_HI",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Upper limit of MAVLink source system IDs considered to be from the GCS. When this is less than MAV_GCS_SYSID then only MAV_GCS_SYSID is used as GCS ID. When this is greater than or equal to MAV_GCS_SYSID then the range of values from MAV_GCS_SYSID to MAV_GCS_SYSID_HI (inclusive) is treated as a GCS ID.",
+      "englishSha256": "79c45085aa890f66ebca68790fe1bceaacf1b3f0a018f18b572dbe1461eb2605",
+      "recordSha256": "640ed21054a0f776e874b7d603db11c28dda4a3f61b3b0336122fb7015fd95d5",
+      "chinese": "地面站 MAVLink 来源系统 ID 的上限。低于 MAV_GCS_SYSID 时，只使用 MAV_GCS_SYSID。等于或高于 MAV_GCS_SYSID 时，从 MAV_GCS_SYSID 到本值（含两端）的系统 ID 都视为地面站系统 ID。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "MAV_OPTIONS",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Alters various behaviour of the MAVLink interface",
+      "englishSha256": "e73cf65a578efafb98208577a8364c5390a88ec2d562157e8e4e4cf948fd6d17",
+      "recordSha256": "cda732504ff5a89c6892b0e9af665ad1402ae6f393d873bd0d71d85e6561b774",
+      "chinese": "MAVLink 接口全局行为选项位掩码。第 0 位配置地面站系统 ID 检查。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "MAV_SYSID",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Allows setting an individual MAVLink system id for this vehicle to distinguish it from others on the same network.",
+      "englishSha256": "fa6c77547e6de2f44a9c1b82b2bacfe060fe72a22bfb5c9cb29359badfdc315a",
+      "recordSha256": "07793e4fa5519f9ef644de80db722d72f035e6fc2b0ceb865df1a0bd880d6ea5",
+      "chinese": "本载具的 MAVLink 系统 ID，用于与同一网络中的其他载具区分。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SYSID_MYGCS",
+      "field": "Description",
+      "versions": [
+        "4.6.3"
+      ],
+      "english": "The identifier of the ground station in the MAVLink protocol. Don't change this unless you also modify the ground station to match.",
+      "englishSha256": "cdbc9c1e66d834661cd6262d01b5b51dbcaf9a9f85f4e9ecd699ad5cbee2a737",
+      "recordSha256": "a001b08a9fc4bdcba0f0a08c9006aa1f3dbab30f4bb7e08c820878118026f6fc",
+      "chinese": "地面站在 MAVLink 协议中的系统 ID。更改此值时，地面站的系统 ID 也需相应调整。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "SYSID_THISMAV",
+      "field": "Description",
+      "versions": [
+        "4.6.3"
+      ],
+      "english": "Allows setting an individual MAVLink system id for this vehicle to distinguish it from others on the same network",
+      "englishSha256": "f0e5a4c7e391500d2819de0994f7104a134803a9b23d20e9c4f81e7011ba9be2",
+      "recordSha256": "f67424220e70515da0f6da0d3a9d437a7d1151639d5bc5339559386ce7b22186",
+      "chinese": "本载具的 MAVLink 系统 ID，用于与同一网络中的其他载具区分。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "GCS_PID_MASK",
+      "field": "Description",
+      "versions": [
+        "4.6.3",
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "bitmask of PIDs to send MAVLink PID_TUNING messages for",
+      "englishSha256": "5fad5a59ddae606cdbdc072d3b024ac7328b4ad36e185aa1fdba6cfa7ec358fe",
+      "recordSha256": "2cd52c21656890ed9a7db0a975d7b8d7e287f81dc5a30077ec995e9a34d17b67",
+      "chinese": "MAVLink PID 调试遥测位掩码，用于选择发送哪些控制回路的 PID_TUNING 消息。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "MAV_GCS_SYSID",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "This sets what MAVLink source system IDs are accepted for GCS failsafe handling, RC overrides and manual control. When MAV_GCS_SYSID_HI is less than MAV_GCS_SYSID then only this value is considered to be a GCS. When MAV_GCS_SYSID_HI is greater than or equal to MAV_GCS_SYSID then the range of values between MAV_GCS_SYSID and MAV_GCS_SYSID_HI (inclusive) are all treated as valid GCS MAVLink system IDs",
+      "englishSha256": "7410336b3f9699098e5428ac16b6e05bca80f23b6adcbcfab066555606ca11fc",
+      "recordSha256": "ae4eabfbb09017c738b5e7f96f4b822f3cd7163e52ce4f66d71624eb68a2e3e4",
+      "chinese": "指定地面站失效保护处理、遥控覆盖和手动控制所用的 MAVLink 来源系统 ID。上限 MAV_GCS_SYSID_HI 低于本值时，只使用本值。上限等于或高于本值时，从本值到上限（含两端）的系统 ID 都视为地面站系统 ID。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "MAV_GCS_SYSID_HI",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Upper limit of MAVLink source system IDs considered to be from the GCS. When this is less than MAV_GCS_SYSID then only MAV_GCS_SYSID is used as GCS ID. When this is greater than or equal to MAV_GCS_SYSID then the range of values from MAV_GCS_SYSID to MAV_GCS_SYSID_HI (inclusive) is treated as a GCS ID.",
+      "englishSha256": "79c45085aa890f66ebca68790fe1bceaacf1b3f0a018f18b572dbe1461eb2605",
+      "recordSha256": "640ed21054a0f776e874b7d603db11c28dda4a3f61b3b0336122fb7015fd95d5",
+      "chinese": "地面站 MAVLink 来源系统 ID 的上限。低于 MAV_GCS_SYSID 时，只使用 MAV_GCS_SYSID。等于或高于 MAV_GCS_SYSID 时，从 MAV_GCS_SYSID 到本值（含两端）的系统 ID 都视为地面站系统 ID。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "MAV_OPTIONS",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Alters various behaviour of the MAVLink interface",
+      "englishSha256": "e73cf65a578efafb98208577a8364c5390a88ec2d562157e8e4e4cf948fd6d17",
+      "recordSha256": "cda732504ff5a89c6892b0e9af665ad1402ae6f393d873bd0d71d85e6561b774",
+      "chinese": "MAVLink 接口全局行为选项位掩码。第 0 位配置地面站系统 ID 检查。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "MAV_SYSID",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Allows setting an individual MAVLink system id for this vehicle to distinguish it from others on the same network.",
+      "englishSha256": "fa6c77547e6de2f44a9c1b82b2bacfe060fe72a22bfb5c9cb29359badfdc315a",
+      "recordSha256": "07793e4fa5519f9ef644de80db722d72f035e6fc2b0ceb865df1a0bd880d6ea5",
+      "chinese": "本载具的 MAVLink 系统 ID，用于与同一网络中的其他载具区分。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "SYSID_MYGCS",
+      "field": "Description",
+      "versions": [
+        "4.6.3"
+      ],
+      "english": "The identifier of the ground station in the MAVLink protocol. Don't change this unless you also modify the ground station to match.",
+      "englishSha256": "cdbc9c1e66d834661cd6262d01b5b51dbcaf9a9f85f4e9ecd699ad5cbee2a737",
+      "recordSha256": "490f2e8309e315d124adbf84f9d9e486d94013502896f9e53d111929f3083353",
+      "chinese": "地面站在 MAVLink 协议中的系统 ID。更改此值时，地面站的系统 ID 也需相应调整。"
     }
   ],
   "descriptionReuse": [

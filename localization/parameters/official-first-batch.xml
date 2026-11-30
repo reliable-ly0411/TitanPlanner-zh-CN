@@ -39927,6 +39927,26 @@
             <field name="Range">0 10</field>
             <field name="Increment">0.1</field>
           </param>
+          <param humanName="MAVLink system ID of this vehicle" name="Rover:SYSID_THISMAV" documentation="Allows setting an individual MAVLink system id for this vehicle to distinguish it from others on the same network" user="Advanced">
+            <field name="Range">1 255</field>
+          </param>
+          <param humanName="MAVLink ground station ID" name="Rover:SYSID_MYGCS" documentation="The identifier of the ground station in the MAVLink protocol. Don't change this unless you also modify the ground station to match." user="Advanced">
+            <field name="Range">1 255</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="GCS PID tuning mask" name="Rover:GCS_PID_MASK" documentation="bitmask of PIDs to send MAVLink PID_TUNING messages for" user="Advanced">
+            <bitmask>
+              <bit code="0">Steering</bit>
+              <bit code="1">Throttle</bit>
+              <bit code="2">Pitch</bit>
+              <bit code="3">Left Wheel</bit>
+              <bit code="4">Right Wheel</bit>
+              <bit code="5">Sailboat Heel</bit>
+              <bit code="6">Velocity North</bit>
+              <bit code="7">Velocity East</bit>
+            </bitmask>
+            <field name="Bitmask">0:Steering,1:Throttle,2:Pitch,3:Left Wheel,4:Right Wheel,5:Sailboat Heel,6:Velocity North,7:Velocity East</field>
+          </param>
         </parameters>
       </vehicles>
       <libraries>
@@ -46890,7 +46910,15 @@
     <paramfile>
       <firmware git_tag="Tracker-4.7.1" git_sha="dbe792162d06cab66c3475fd5556bf7a120f119e" />
       <vehicles>
-        <parameters name="AntennaTracker" />
+        <parameters name="AntennaTracker">
+          <param humanName="GCS PID tuning mask" name="AntennaTracker:GCS_PID_MASK" documentation="bitmask of PIDs to send MAVLink PID_TUNING messages for" user="Advanced">
+            <bitmask>
+              <bit code="0">Pitch</bit>
+              <bit code="1">Yaw</bit>
+            </bitmask>
+            <field name="Bitmask">0:Pitch,1:Yaw</field>
+          </param>
+        </parameters>
       </vehicles>
       <libraries>
         <parameters name="STAT">
@@ -47008,6 +47036,16 @@
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
           </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV1_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
+          </param>
         </parameters>
         <parameters name="MAV2">
           <param humanName="Raw sensor stream rate" name="MAV2_RAW_SENS" documentation="MAVLink Stream rate of RAW_IMU, SCALED_IMU2, SCALED_IMU3, SCALED_PRESSURE, SCALED_PRESSURE2, SCALED_PRESSURE3 and AIRSPEED" user="Advanced">
@@ -47077,6 +47115,16 @@
             <field name="Range">0 50</field>
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV2_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
           </param>
         </parameters>
         <parameters name="MAV3">
@@ -47148,6 +47196,16 @@
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
           </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV3_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
+          </param>
         </parameters>
         <parameters name="MAV4">
           <param humanName="Raw sensor stream rate" name="MAV4_RAW_SENS" documentation="MAVLink Stream rate of RAW_IMU, SCALED_IMU2, SCALED_IMU3, SCALED_PRESSURE, SCALED_PRESSURE2, SCALED_PRESSURE3 and AIRSPEED" user="Advanced">
@@ -47217,6 +47275,16 @@
             <field name="Range">0 50</field>
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV4_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
           </param>
         </parameters>
         <parameters name="MAV5">
@@ -47288,6 +47356,16 @@
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
           </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV5_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
+          </param>
         </parameters>
         <parameters name="MAV6">
           <param humanName="Raw sensor stream rate" name="MAV6_RAW_SENS" documentation="MAVLink Stream rate of RAW_IMU, SCALED_IMU2, SCALED_IMU3, SCALED_PRESSURE, SCALED_PRESSURE2, SCALED_PRESSURE3 and AIRSPEED" user="Advanced">
@@ -47357,6 +47435,16 @@
             <field name="Range">0 50</field>
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV6_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
           </param>
         </parameters>
         <parameters name="MAV7">
@@ -47428,6 +47516,16 @@
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
           </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV7_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
+          </param>
         </parameters>
         <parameters name="MAV8">
           <param humanName="Raw sensor stream rate" name="MAV8_RAW_SENS" documentation="MAVLink Stream rate of RAW_IMU, SCALED_IMU2, SCALED_IMU3, SCALED_PRESSURE, SCALED_PRESSURE2, SCALED_PRESSURE3 and AIRSPEED" user="Advanced">
@@ -47497,6 +47595,16 @@
             <field name="Range">0 50</field>
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV8_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
           </param>
         </parameters>
         <parameters name="MAV9">
@@ -47568,6 +47676,16 @@
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
           </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV9_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
+          </param>
         </parameters>
         <parameters name="MAV10">
           <param humanName="Raw sensor stream rate" name="MAV10_RAW_SENS" documentation="MAVLink Stream rate of RAW_IMU, SCALED_IMU2, SCALED_IMU3, SCALED_PRESSURE, SCALED_PRESSURE2, SCALED_PRESSURE3 and AIRSPEED" user="Advanced">
@@ -47637,6 +47755,16 @@
             <field name="Range">0 50</field>
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV10_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
           </param>
         </parameters>
         <parameters name="MAV11">
@@ -47708,6 +47836,16 @@
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
           </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV11_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
+          </param>
         </parameters>
         <parameters name="MAV12">
           <param humanName="Raw sensor stream rate" name="MAV12_RAW_SENS" documentation="MAVLink Stream rate of RAW_IMU, SCALED_IMU2, SCALED_IMU3, SCALED_PRESSURE, SCALED_PRESSURE2, SCALED_PRESSURE3 and AIRSPEED" user="Advanced">
@@ -47777,6 +47915,16 @@
             <field name="Range">0 50</field>
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV12_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
           </param>
         </parameters>
         <parameters name="MAV13">
@@ -47848,6 +47996,16 @@
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
           </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV13_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
+          </param>
         </parameters>
         <parameters name="MAV14">
           <param humanName="Raw sensor stream rate" name="MAV14_RAW_SENS" documentation="MAVLink Stream rate of RAW_IMU, SCALED_IMU2, SCALED_IMU3, SCALED_PRESSURE, SCALED_PRESSURE2, SCALED_PRESSURE3 and AIRSPEED" user="Advanced">
@@ -47917,6 +48075,16 @@
             <field name="Range">0 50</field>
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV14_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
           </param>
         </parameters>
         <parameters name="MAV15">
@@ -47988,6 +48156,16 @@
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
           </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV15_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
+          </param>
         </parameters>
         <parameters name="MAV16">
           <param humanName="Raw sensor stream rate" name="MAV16_RAW_SENS" documentation="MAVLink Stream rate of RAW_IMU, SCALED_IMU2, SCALED_IMU3, SCALED_PRESSURE, SCALED_PRESSURE2, SCALED_PRESSURE3 and AIRSPEED" user="Advanced">
@@ -48057,6 +48235,16 @@
             <field name="Range">0 50</field>
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV16_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
           </param>
         </parameters>
         <parameters name="MAV17">
@@ -48128,6 +48316,16 @@
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
           </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV17_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
+          </param>
         </parameters>
         <parameters name="MAV18">
           <param humanName="Raw sensor stream rate" name="MAV18_RAW_SENS" documentation="MAVLink Stream rate of RAW_IMU, SCALED_IMU2, SCALED_IMU3, SCALED_PRESSURE, SCALED_PRESSURE2, SCALED_PRESSURE3 and AIRSPEED" user="Advanced">
@@ -48197,6 +48395,16 @@
             <field name="Range">0 50</field>
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV18_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
           </param>
         </parameters>
         <parameters name="MAV19">
@@ -48268,6 +48476,16 @@
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
           </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV19_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
+          </param>
         </parameters>
         <parameters name="MAV20">
           <param humanName="Raw sensor stream rate" name="MAV20_RAW_SENS" documentation="MAVLink Stream rate of RAW_IMU, SCALED_IMU2, SCALED_IMU3, SCALED_PRESSURE, SCALED_PRESSURE2, SCALED_PRESSURE3 and AIRSPEED" user="Advanced">
@@ -48337,6 +48555,16 @@
             <field name="Range">0 50</field>
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV20_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
           </param>
         </parameters>
         <parameters name="MAV21">
@@ -48408,6 +48636,16 @@
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
           </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV21_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
+          </param>
         </parameters>
         <parameters name="MAV22">
           <param humanName="Raw sensor stream rate" name="MAV22_RAW_SENS" documentation="MAVLink Stream rate of RAW_IMU, SCALED_IMU2, SCALED_IMU3, SCALED_PRESSURE, SCALED_PRESSURE2, SCALED_PRESSURE3 and AIRSPEED" user="Advanced">
@@ -48477,6 +48715,16 @@
             <field name="Range">0 50</field>
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV22_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
           </param>
         </parameters>
         <parameters name="MAV23">
@@ -48548,6 +48796,16 @@
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
           </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV23_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
+          </param>
         </parameters>
         <parameters name="MAV24">
           <param humanName="Raw sensor stream rate" name="MAV24_RAW_SENS" documentation="MAVLink Stream rate of RAW_IMU, SCALED_IMU2, SCALED_IMU3, SCALED_PRESSURE, SCALED_PRESSURE2, SCALED_PRESSURE3 and AIRSPEED" user="Advanced">
@@ -48617,6 +48875,16 @@
             <field name="Range">0 50</field>
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV24_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
           </param>
         </parameters>
         <parameters name="MAV25">
@@ -48688,6 +48956,16 @@
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
           </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV25_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
+          </param>
         </parameters>
         <parameters name="MAV26">
           <param humanName="Raw sensor stream rate" name="MAV26_RAW_SENS" documentation="MAVLink Stream rate of RAW_IMU, SCALED_IMU2, SCALED_IMU3, SCALED_PRESSURE, SCALED_PRESSURE2, SCALED_PRESSURE3 and AIRSPEED" user="Advanced">
@@ -48757,6 +49035,16 @@
             <field name="Range">0 50</field>
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV26_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
           </param>
         </parameters>
         <parameters name="MAV27">
@@ -48828,6 +49116,16 @@
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
           </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV27_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
+          </param>
         </parameters>
         <parameters name="MAV28">
           <param humanName="Raw sensor stream rate" name="MAV28_RAW_SENS" documentation="MAVLink Stream rate of RAW_IMU, SCALED_IMU2, SCALED_IMU3, SCALED_PRESSURE, SCALED_PRESSURE2, SCALED_PRESSURE3 and AIRSPEED" user="Advanced">
@@ -48897,6 +49195,16 @@
             <field name="Range">0 50</field>
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV28_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
           </param>
         </parameters>
         <parameters name="MAV29">
@@ -48968,6 +49276,16 @@
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
           </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV29_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
+          </param>
         </parameters>
         <parameters name="MAV30">
           <param humanName="Raw sensor stream rate" name="MAV30_RAW_SENS" documentation="MAVLink Stream rate of RAW_IMU, SCALED_IMU2, SCALED_IMU3, SCALED_PRESSURE, SCALED_PRESSURE2, SCALED_PRESSURE3 and AIRSPEED" user="Advanced">
@@ -49037,6 +49355,16 @@
             <field name="Range">0 50</field>
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV30_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
           </param>
         </parameters>
         <parameters name="MAV31">
@@ -49108,6 +49436,16 @@
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
           </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV31_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
+          </param>
         </parameters>
         <parameters name="MAV32">
           <param humanName="Raw sensor stream rate" name="MAV32_RAW_SENS" documentation="MAVLink Stream rate of RAW_IMU, SCALED_IMU2, SCALED_IMU3, SCALED_PRESSURE, SCALED_PRESSURE2, SCALED_PRESSURE3 and AIRSPEED" user="Advanced">
@@ -49177,6 +49515,35 @@
             <field name="Range">0 50</field>
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
+          </param>
+          <param humanName="Bitmask for configuring this telemetry channel" name="MAV32_OPTIONS" documentation="Bitmask for configuring this telemetry channel. For having effect on all channels, set the relevant mask in all MAVx_OPTIONS parameters. Keep in mind that part of the flags may require a reboot to take action." user="Standard">
+            <field name="RebootRequired">True</field>
+            <bitmask>
+              <bit code="0">Accept unsigned MAVLink2 messages</bit>
+              <bit code="1">Don't forward mavlink to/from</bit>
+              <bit code="2">Ignore Streamrate</bit>
+              <bit code="3">forward mavlink packets that don't pass CRC</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept unsigned MAVLink2 messages, 1:Don't forward mavlink to/from, 2:Ignore Streamrate, 3:forward mavlink packets that don't pass CRC</field>
+          </param>
+        </parameters>
+        <parameters name="MAV">
+          <param humanName="MAVLink system ID of this vehicle" name="MAV_SYSID" documentation="Allows setting an individual MAVLink system id for this vehicle to distinguish it from others on the same network." user="Advanced">
+            <field name="Range">1 255</field>
+          </param>
+          <param humanName="My ground station number" name="MAV_GCS_SYSID" documentation="This sets what MAVLink source system IDs are accepted for GCS failsafe handling, RC overrides and manual control. When MAV_GCS_SYSID_HI is less than MAV_GCS_SYSID then only this value is considered to be a GCS. When MAV_GCS_SYSID_HI is greater than or equal to MAV_GCS_SYSID then the range of values between MAV_GCS_SYSID and MAV_GCS_SYSID_HI (inclusive) are all treated as valid GCS MAVLink system IDs" user="Advanced">
+            <field name="Range">1 255</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="ground station system ID, maximum" name="MAV_GCS_SYSID_HI" documentation="Upper limit of MAVLink source system IDs considered to be from the GCS. When this is less than MAV_GCS_SYSID then only MAV_GCS_SYSID is used as GCS ID. When this is greater than or equal to MAV_GCS_SYSID then the range of values from MAV_GCS_SYSID to MAV_GCS_SYSID_HI (inclusive) is treated as a GCS ID." user="Advanced">
+            <field name="Range">0 255</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="MAVLink Options" name="MAV_OPTIONS" documentation="Alters various behaviour of the MAVLink interface" user="Advanced">
+            <bitmask>
+              <bit code="0">Accept MAVLink only from system IDs given by MAV_SYSID_GCS and MAV_SYSID_GCS_HI</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept MAVLink only from system IDs given by MAV_SYSID_GCS and MAV_SYSID_GCS_HI</field>
           </param>
         </parameters>
       </libraries>
@@ -119496,6 +119863,19 @@
             <field name="Range">0 10</field>
             <field name="Increment">0.1</field>
           </param>
+          <param humanName="GCS PID tuning mask" name="Rover:GCS_PID_MASK" documentation="bitmask of PIDs to send MAVLink PID_TUNING messages for" user="Advanced">
+            <bitmask>
+              <bit code="0">Steering</bit>
+              <bit code="1">Throttle</bit>
+              <bit code="2">Pitch</bit>
+              <bit code="3">Left Wheel</bit>
+              <bit code="4">Right Wheel</bit>
+              <bit code="5">Sailboat Heel</bit>
+              <bit code="6">Velocity North</bit>
+              <bit code="7">Velocity East</bit>
+            </bitmask>
+            <field name="Bitmask">0:Steering,1:Throttle,2:Pitch,3:Left Wheel,4:Right Wheel,5:Sailboat Heel,6:Velocity North,7:Velocity East</field>
+          </param>
         </parameters>
       </vehicles>
       <libraries>
@@ -131334,6 +131714,25 @@
           <param humanName="Video Transmitter Frequency" name="VTX_FREQ" documentation="Video Transmitter Frequency. The frequency is derived from the setting of BAND and CHANNEL" user="Standard">
             <field name="ReadOnly">True</field>
             <field name="Range">1000 6000</field>
+          </param>
+        </parameters>
+        <parameters name="MAV">
+          <param humanName="MAVLink system ID of this vehicle" name="MAV_SYSID" documentation="Allows setting an individual MAVLink system id for this vehicle to distinguish it from others on the same network." user="Advanced">
+            <field name="Range">1 255</field>
+          </param>
+          <param humanName="My ground station number" name="MAV_GCS_SYSID" documentation="This sets what MAVLink source system IDs are accepted for GCS failsafe handling, RC overrides and manual control. When MAV_GCS_SYSID_HI is less than MAV_GCS_SYSID then only this value is considered to be a GCS. When MAV_GCS_SYSID_HI is greater than or equal to MAV_GCS_SYSID then the range of values between MAV_GCS_SYSID and MAV_GCS_SYSID_HI (inclusive) are all treated as valid GCS MAVLink system IDs" user="Advanced">
+            <field name="Range">1 255</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="ground station system ID, maximum" name="MAV_GCS_SYSID_HI" documentation="Upper limit of MAVLink source system IDs considered to be from the GCS. When this is less than MAV_GCS_SYSID then only MAV_GCS_SYSID is used as GCS ID. When this is greater than or equal to MAV_GCS_SYSID then the range of values from MAV_GCS_SYSID to MAV_GCS_SYSID_HI (inclusive) is treated as a GCS ID." user="Advanced">
+            <field name="Range">0 255</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="MAVLink Options" name="MAV_OPTIONS" documentation="Alters various behaviour of the MAVLink interface" user="Advanced">
+            <bitmask>
+              <bit code="0">Accept MAVLink only from system IDs given by MAV_SYSID_GCS and MAV_SYSID_GCS_HI</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept MAVLink only from system IDs given by MAV_SYSID_GCS and MAV_SYSID_GCS_HI</field>
           </param>
         </parameters>
       </libraries>
@@ -165447,7 +165846,15 @@
     <paramfile>
       <firmware git_tag="Tracker-4.7.3" git_sha="d9c5097c3d8333435712ffed86bca8ce00c4bb46" />
       <vehicles>
-        <parameters name="AntennaTracker" />
+        <parameters name="AntennaTracker">
+          <param humanName="GCS PID tuning mask" name="AntennaTracker:GCS_PID_MASK" documentation="bitmask of PIDs to send MAVLink PID_TUNING messages for" user="Advanced">
+            <bitmask>
+              <bit code="0">Pitch</bit>
+              <bit code="1">Yaw</bit>
+            </bitmask>
+            <field name="Bitmask">0:Pitch,1:Yaw</field>
+          </param>
+        </parameters>
       </vehicles>
       <libraries>
         <parameters name="MAV1">
@@ -171867,6 +172274,25 @@
             <field name="Range">1000 6000</field>
           </param>
         </parameters>
+        <parameters name="MAV">
+          <param humanName="MAVLink system ID of this vehicle" name="MAV_SYSID" documentation="Allows setting an individual MAVLink system id for this vehicle to distinguish it from others on the same network." user="Advanced">
+            <field name="Range">1 255</field>
+          </param>
+          <param humanName="My ground station number" name="MAV_GCS_SYSID" documentation="This sets what MAVLink source system IDs are accepted for GCS failsafe handling, RC overrides and manual control. When MAV_GCS_SYSID_HI is less than MAV_GCS_SYSID then only this value is considered to be a GCS. When MAV_GCS_SYSID_HI is greater than or equal to MAV_GCS_SYSID then the range of values between MAV_GCS_SYSID and MAV_GCS_SYSID_HI (inclusive) are all treated as valid GCS MAVLink system IDs" user="Advanced">
+            <field name="Range">1 255</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="ground station system ID, maximum" name="MAV_GCS_SYSID_HI" documentation="Upper limit of MAVLink source system IDs considered to be from the GCS. When this is less than MAV_GCS_SYSID then only MAV_GCS_SYSID is used as GCS ID. When this is greater than or equal to MAV_GCS_SYSID then the range of values from MAV_GCS_SYSID to MAV_GCS_SYSID_HI (inclusive) is treated as a GCS ID." user="Advanced">
+            <field name="Range">0 255</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="MAVLink Options" name="MAV_OPTIONS" documentation="Alters various behaviour of the MAVLink interface" user="Advanced">
+            <bitmask>
+              <bit code="0">Accept MAVLink only from system IDs given by MAV_SYSID_GCS and MAV_SYSID_GCS_HI</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept MAVLink only from system IDs given by MAV_SYSID_GCS and MAV_SYSID_GCS_HI</field>
+          </param>
+        </parameters>
       </libraries>
     </paramfile>
   </release>
@@ -171877,6 +172303,17 @@
         <parameters name="AntennaTracker">
           <param humanName="MAVLink system ID of this vehicle" name="AntennaTracker:SYSID_THISMAV" documentation="Allows setting an individual system id for this vehicle to distinguish it from others on the same network" user="Advanced">
             <field name="Range">1 255</field>
+          </param>
+          <param humanName="Ground station MAVLink system ID" name="AntennaTracker:SYSID_MYGCS" documentation="The identifier of the ground station in the MAVLink protocol. Don't change this unless you also modify the ground station to match." user="Advanced">
+            <field name="Range">1 255</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="GCS PID tuning mask" name="AntennaTracker:GCS_PID_MASK" documentation="bitmask of PIDs to send MAVLink PID_TUNING messages for" user="Advanced">
+            <bitmask>
+              <bit code="0">Pitch</bit>
+              <bit code="1">Yaw</bit>
+            </bitmask>
+            <field name="Bitmask">0:Pitch,1:Yaw</field>
           </param>
         </parameters>
       </vehicles>
@@ -368445,6 +368882,19 @@
             <field name="Range">0 10</field>
             <field name="Increment">0.1</field>
           </param>
+          <param humanName="GCS PID tuning mask" name="Rover:GCS_PID_MASK" documentation="bitmask of PIDs to send MAVLink PID_TUNING messages for" user="Advanced">
+            <bitmask>
+              <bit code="0">Steering</bit>
+              <bit code="1">Throttle</bit>
+              <bit code="2">Pitch</bit>
+              <bit code="3">Left Wheel</bit>
+              <bit code="4">Right Wheel</bit>
+              <bit code="5">Sailboat Heel</bit>
+              <bit code="6">Velocity North</bit>
+              <bit code="7">Velocity East</bit>
+            </bitmask>
+            <field name="Bitmask">0:Steering,1:Throttle,2:Pitch,3:Left Wheel,4:Right Wheel,5:Sailboat Heel,6:Velocity North,7:Velocity East</field>
+          </param>
         </parameters>
       </vehicles>
       <libraries>
@@ -373778,6 +374228,25 @@
           </param>
           <param humanName="Gyro ID" name="INS_GYR_ID" documentation="Gyro sensor ID, taking into account its type, bus and instance" user="Advanced">
             <field name="ReadOnly">True</field>
+          </param>
+        </parameters>
+        <parameters name="MAV">
+          <param humanName="MAVLink system ID of this vehicle" name="MAV_SYSID" documentation="Allows setting an individual MAVLink system id for this vehicle to distinguish it from others on the same network." user="Advanced">
+            <field name="Range">1 255</field>
+          </param>
+          <param humanName="My ground station number" name="MAV_GCS_SYSID" documentation="This sets what MAVLink source system IDs are accepted for GCS failsafe handling, RC overrides and manual control. When MAV_GCS_SYSID_HI is less than MAV_GCS_SYSID then only this value is considered to be a GCS. When MAV_GCS_SYSID_HI is greater than or equal to MAV_GCS_SYSID then the range of values between MAV_GCS_SYSID and MAV_GCS_SYSID_HI (inclusive) are all treated as valid GCS MAVLink system IDs" user="Advanced">
+            <field name="Range">1 255</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="ground station system ID, maximum" name="MAV_GCS_SYSID_HI" documentation="Upper limit of MAVLink source system IDs considered to be from the GCS. When this is less than MAV_GCS_SYSID then only MAV_GCS_SYSID is used as GCS ID. When this is greater than or equal to MAV_GCS_SYSID then the range of values from MAV_GCS_SYSID to MAV_GCS_SYSID_HI (inclusive) is treated as a GCS ID." user="Advanced">
+            <field name="Range">0 255</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="MAVLink Options" name="MAV_OPTIONS" documentation="Alters various behaviour of the MAVLink interface" user="Advanced">
+            <bitmask>
+              <bit code="0">Accept MAVLink only from system IDs given by MAV_SYSID_GCS and MAV_SYSID_GCS_HI</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept MAVLink only from system IDs given by MAV_SYSID_GCS and MAV_SYSID_GCS_HI</field>
           </param>
         </parameters>
       </libraries>
@@ -381433,7 +381902,15 @@
     <paramfile>
       <firmware git_tag="Tracker-4.7.2" git_sha="fb773567896014da007bca58358704d4a0d8516f" />
       <vehicles>
-        <parameters name="AntennaTracker" />
+        <parameters name="AntennaTracker">
+          <param humanName="GCS PID tuning mask" name="AntennaTracker:GCS_PID_MASK" documentation="bitmask of PIDs to send MAVLink PID_TUNING messages for" user="Advanced">
+            <bitmask>
+              <bit code="0">Pitch</bit>
+              <bit code="1">Yaw</bit>
+            </bitmask>
+            <field name="Bitmask">0:Pitch,1:Yaw</field>
+          </param>
+        </parameters>
       </vehicles>
       <libraries>
         <parameters name="MAV1">
@@ -384625,6 +385102,25 @@
           </param>
           <param humanName="Gyro ID" name="INS_GYR_ID" documentation="Gyro sensor ID, taking into account its type, bus and instance" user="Advanced">
             <field name="ReadOnly">True</field>
+          </param>
+        </parameters>
+        <parameters name="MAV">
+          <param humanName="MAVLink system ID of this vehicle" name="MAV_SYSID" documentation="Allows setting an individual MAVLink system id for this vehicle to distinguish it from others on the same network." user="Advanced">
+            <field name="Range">1 255</field>
+          </param>
+          <param humanName="My ground station number" name="MAV_GCS_SYSID" documentation="This sets what MAVLink source system IDs are accepted for GCS failsafe handling, RC overrides and manual control. When MAV_GCS_SYSID_HI is less than MAV_GCS_SYSID then only this value is considered to be a GCS. When MAV_GCS_SYSID_HI is greater than or equal to MAV_GCS_SYSID then the range of values between MAV_GCS_SYSID and MAV_GCS_SYSID_HI (inclusive) are all treated as valid GCS MAVLink system IDs" user="Advanced">
+            <field name="Range">1 255</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="ground station system ID, maximum" name="MAV_GCS_SYSID_HI" documentation="Upper limit of MAVLink source system IDs considered to be from the GCS. When this is less than MAV_GCS_SYSID then only MAV_GCS_SYSID is used as GCS ID. When this is greater than or equal to MAV_GCS_SYSID then the range of values from MAV_GCS_SYSID to MAV_GCS_SYSID_HI (inclusive) is treated as a GCS ID." user="Advanced">
+            <field name="Range">0 255</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="MAVLink Options" name="MAV_OPTIONS" documentation="Alters various behaviour of the MAVLink interface" user="Advanced">
+            <bitmask>
+              <bit code="0">Accept MAVLink only from system IDs given by MAV_SYSID_GCS and MAV_SYSID_GCS_HI</bit>
+            </bitmask>
+            <field name="Bitmask">0:Accept MAVLink only from system IDs given by MAV_SYSID_GCS and MAV_SYSID_GCS_HI</field>
           </param>
         </parameters>
       </libraries>

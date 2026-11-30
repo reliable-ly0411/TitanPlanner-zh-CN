@@ -196,10 +196,10 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(38952, len(descriptions))
-        self.assertEqual(9578, len({(f, p) for f, v, p in descriptions}))
+        self.assertEqual(39014, len(descriptions))
+        self.assertEqual(9591, len({(f, p) for f, v, p in descriptions}))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
-        self.assertEqual({'Copter': 1263, 'Plane': 1255, 'Rover': 677, 'Sub': 1285, 'Tracker': 396},
+        self.assertEqual({'Copter': 1263, 'Plane': 1255, 'Rover': 682, 'Sub': 1285, 'Tracker': 401},
                          descriptions_472)
         expected_serial = {f'SERIAL{port}_{field}' for port in range(7) for field in ('PROTOCOL', 'BAUD')}
         for family in descriptions_472:
@@ -249,7 +249,8 @@ class ParameterCatalogTests(unittest.TestCase):
 
     def test_rover_463_preserves_reviewed_navigation_and_osd_descriptions(self):
         rover = [n for n in self.catalog['translations'] if n['family'] == 'Rover' and '4.6.3' in n['versions']]
-        expected = {'CRUISE_SPEED', 'TURN_RADIUS', 'WP_SPEED', 'WP_RADIUS'}
+        expected = {'CRUISE_SPEED', 'TURN_RADIUS', 'WP_SPEED', 'WP_RADIUS',
+                    'SYSID_THISMAV', 'SYSID_MYGCS', 'GCS_PID_MASK'}
         expected.update(
             f'OSD{screen}_{item}_{field}'
             for screen in range(1, 5)
@@ -268,16 +269,23 @@ class ParameterCatalogTests(unittest.TestCase):
         reused = sum(n['family'] == 'Rover' and '4.6.3' in n['versions'] for n in self.catalog['descriptionReuse'])
         self.assertEqual(len(rover) + reused, source['parameters'])
 
-    def test_tracker_slice_is_pinned_to_reviewed_statistics_device_ids_and_rates(self):
+    def test_tracker_slice_is_pinned_to_reviewed_statistics_device_ids_and_telemetry(self):
         release = self.bundle.find("release[@family='Tracker'][@version='4.7.1']")
         self.assertEqual('4.7.1', release.get('version'))
         self.assertEqual('143350e5806885fd34cd9c710cfbe6f9b758bee0260c5e081bfef6eab05e91fc', release.get('sourceSha256'))
         self.assertEqual('dbe792162d06cab66c3475fd5556bf7a120f119e', release.get('gitSha'))
-        params = {p.get('name'): p for p in release.iter('param')}
+        params = {p.get('name').rsplit(':', 1)[-1]: p for p in release.iter('param')}
         rate_suffixes = ('RAW_SENS', 'EXT_STAT', 'RC_CHAN', 'RAW_CTRL', 'POSITION',
                          'EXTRA1', 'EXTRA2', 'EXTRA3', 'PARAMS', 'ADSB')
         rate_keys = {f'MAV{channel}_{suffix}' for channel in range(1, 33) for suffix in rate_suffixes}
-        self.assertEqual({'STAT_BOOTCNT', 'STAT_RUNTIME'} | INS_DEVICE_ID_KEYS | rate_keys, set(params))
+        option_keys = {f'MAV{channel}_OPTIONS' for channel in range(1, 33)}
+        link_keys = {'MAV_SYSID', 'MAV_GCS_SYSID', 'MAV_GCS_SYSID_HI', 'MAV_OPTIONS', 'GCS_PID_MASK'}
+        authored_keys = {'STAT_BOOTCNT', 'STAT_RUNTIME'} | rate_keys | option_keys | link_keys
+        self.assertEqual(authored_keys | INS_DEVICE_ID_KEYS, set(params))
+        for name in option_keys:
+            self.assertEqual(['0', '1', '2', '3'],
+                             [bit.get('code') for bit in params[name].findall('bitmask/bit')], name)
+            self.assertEqual('True', params[name].findtext("field[@name='RebootRequired']"), name)
         reviewed_rates = {t['parameter'] for t in self.catalog['translations']
                           if t['family'] == 'Tracker' and t['field'] == 'Description'
                           and {'4.7.1', '4.7.2', '4.7.3'} <= set(t['versions'])
@@ -293,13 +301,37 @@ class ParameterCatalogTests(unittest.TestCase):
             self.assertEqual(units, params[name].findtext("field[@name='Units']"))
             self.assertIsNone(params[name].find('values'))
         notes = [t for t in self.catalog['translations'] if t['family'] == 'Tracker' and '4.7.1' in t['versions']]
-        self.assertEqual(322, len(notes))
-        self.assertEqual({'STAT_BOOTCNT', 'STAT_RUNTIME'} | rate_keys, {t['parameter'] for t in notes})
+        self.assertEqual(len(authored_keys), len(notes))
+        self.assertEqual(authored_keys, {t['parameter'] for t in notes})
         self.assertTrue(all(t['field'] == 'Description' for t in notes))
         altered = copy.deepcopy(self.bundle)
         altered.find("release[@family='Tracker'][@version='4.7.1']//param[@name='STAT_BOOTCNT']/field[@name='ReadOnly']").text = 'False'
         with self.assertRaises(ValueError):
             catalog_module.resource(self.catalog, altered)
+
+    def test_link_identity_and_global_options_follow_official_scopes_and_fields(self):
+        expected_modern = {'MAV_SYSID', 'MAV_GCS_SYSID', 'MAV_GCS_SYSID_HI', 'MAV_OPTIONS', 'GCS_PID_MASK'}
+        expected_old = {'SYSID_THISMAV', 'SYSID_MYGCS', 'GCS_PID_MASK'}
+        all_notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
+        for family, modern_versions in (('Rover', ('4.7.2', '4.7.3')),
+                                        ('Tracker', ('4.7.1', '4.7.2', '4.7.3'))):
+            for version in ('4.5.7', '4.6.3') + modern_versions:
+                notes = {n['parameter']: n for n in all_notes if n['family'] == family
+                         and version in n['versions'] and n['parameter'] in expected_modern | expected_old}
+                if version == '4.5.7':
+                    self.assertFalse(set(notes) & {'SYSID_MYGCS', 'GCS_PID_MASK', 'MAV_OPTIONS'})
+                    continue
+                expected = expected_modern if version in modern_versions else expected_old
+                self.assertEqual(expected, set(notes))
+                self.assertTrue(all(n['field'] == 'Description' for n in notes.values()))
+                release = self.bundle.find(f"release[@family='{family}'][@version='{version}']")
+                params = {p.get('name').split(':')[-1]: p for p in release.iter('param')
+                          if p.get('name').split(':')[-1] in expected}
+                if version in modern_versions:
+                    self.assertEqual('1 255', params['MAV_GCS_SYSID'].findtext("field[@name='Range']"))
+                    self.assertEqual('0 255', params['MAV_GCS_SYSID_HI'].findtext("field[@name='Range']"))
+                    self.assertEqual(['0'], [bit.get('code') for bit in params['MAV_OPTIONS'].findall('bitmask/bit')])
+                self.assertEqual(8 if family == 'Rover' else 2, len(params['GCS_PID_MASK'].findall('bitmask/bit')))
 
     def test_copter_catalog_additions_are_version_exact_read_only_descriptions(self):
         # Snapshot of the original accepted coverage per version. This assertion
