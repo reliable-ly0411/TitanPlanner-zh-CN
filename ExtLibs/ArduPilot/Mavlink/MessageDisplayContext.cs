@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -41,6 +42,11 @@ namespace MissionPlanner
         private const string Airspeed1Calibrated = "Airspeed 1 calibrated";
         private static readonly Regex UbloxProbe = new Regex(
             @"\AGPS ([12]): probing for u-blox at (38400|57600|115200|230400|460800) baud\z",
+            RegexOptions.CultureInvariant);
+        private static readonly Regex FieldElevation = new Regex(
+            @"\AField Elevation Set: (-?(?:0|[1-9][0-9]*))m\z", RegexOptions.CultureInvariant);
+        private static readonly Regex RoverHome = new Regex(
+            @"\ASet HOME to (-?(?:0|[1-9][0-9]?)\.[0-9]{1,6}) (-?(?:0|[1-9][0-9]{0,2})\.[0-9]{1,6}) at (-?(?:0|[1-9][0-9]*)\.[0-9]{1,2})m\z",
             RegexOptions.CultureInvariant);
         private const string PlaneLogFull = "Chip full, logging stopped";
         private const string Px4MagTypeInvalid = "EKF2_MAG_TYPE invalid, resetting to default";
@@ -249,6 +255,43 @@ namespace MissionPlanner
             };
         }
 
+        // AP_Baro reports field elevation on the verified Plane/Rover builds; Rover reports its own HOME.
+        private static Func<string> FieldHomeTranslation(State state, string raw, byte severity)
+        {
+            if ((state.Version != 1 && state.Version != ArduPilot472) ||
+                severity != (byte)MAVLink.MAV_SEVERITY.INFO || raw == null)
+                return null;
+
+            var match = FieldElevation.Match(raw);
+            if (match.Success)
+            {
+                string elevation = match.Groups[1].Value;
+                return () =>
+                {
+                    var translated = UiText.Format($"Field Elevation Set: {elevation}m");
+                    return translated == raw ? null : translated;
+                };
+            }
+
+            if (state.Heartbeat != Family.Rover) return null;
+            match = RoverHome.Match(raw);
+            if (!match.Success) return null;
+
+            // The firmware formatter can emit fewer fractional digits than requested.
+            string latitude = match.Groups[1].Value;
+            string longitude = match.Groups[2].Value;
+            string altitude = match.Groups[3].Value;
+            if (Math.Abs(decimal.Parse(latitude, CultureInfo.InvariantCulture)) > 90m ||
+                Math.Abs(decimal.Parse(longitude, CultureInfo.InvariantCulture)) > 180m)
+                return null;
+
+            return () =>
+            {
+                var translated = UiText.Format($"Set HOME to {latitude} {longitude} at {altitude}m");
+                return translated == raw ? null : translated;
+            };
+        }
+
         private static string Ekf3TiltAlignmentSuffix(int version, string message, byte severity)
         {
             // ArduPilot d9c5097c, AP_NavEKF3_Control.cpp, checkAttitudeAlignmentStatus():
@@ -286,6 +329,7 @@ namespace MissionPlanner
             bool gps2Detection = IsPlaneGps2Detection(s.Version, row.message, row.severity);
             bool pinnedPlaneInfo = IsPinnedPlaneInfo(s.Version, row.message, row.severity);
             var listTranslation = ArduPilotListTranslation(s, row.message, row.severity) ??
+                                  FieldHomeTranslation(s, row.message, row.severity) ??
                                   UbloxProbeTranslation(s, row.message, row.severity);
             bool px4EstimatorNotice = IsPx4EstimatorNotice(s, row.message, row.severity);
             // PX4 assigns an ID even to a single, NUL-terminated first chunk.

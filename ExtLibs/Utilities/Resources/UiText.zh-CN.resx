@@ -5644,6 +5644,10 @@ Ctrl+O 从文件加载</value>
     <value>场地高程</value>
     <comment>"Field Elev"</comment>
   </data>
+  <data name="75eceb7a7ebe40b8e7e37c71da84354015669fc509c20974cafd4d54c04118cb" xml:space="preserve">
+    <value>地面高程已设置：{0}m</value>
+    <comment>"Field Elevation Set: {0}m"</comment>
+  </data>
   <data name="7da69a75ce11aa334ebbf8ab46c18cd3dcf03b15f61ca9e49a302bd2eaed1028" xml:space="preserve">
     <value>水平视场 [m]</value>
     <comment>"Field of View Horizontal [m]"</comment>
@@ -14645,6 +14649,10 @@ gps_point：跟踪单个地面点</value>
   <data name="f0080f20b9e178ead0d2ceb3e21a123e047f62281f31989fb234881bb26403ff" xml:space="preserve">
     <value>设置地面主机</value>
     <comment>"Set Ground Master"</comment>
+  </data>
+  <data name="b65050bdbdaf29413018b1d7c1582fab34c740531381b6ee4994227a1309e536" xml:space="preserve">
+    <value>返航点已设置：{0} {1}，高度 {2}m</value>
+    <comment>"Set HOME to {0} {1} at {2}m"</comment>
   </data>
   <data name="4d7d3b7f4e62a8a9bc8d79189f8c5260dc046508d69580c718e14cf014479a0f" xml:space="preserve">
     <value>设置 H_SV_MAN 失败</value>
