@@ -9106,6 +9106,10 @@ Ctrl+O 从文件加载</value>
     <value>日志</value>
     <comment>"Log Downloader"</comment>
   </data>
+  <data name="3143d2621afaec6c9a466356a428d44af109efadebe0925270efebfaa1f2e306" xml:space="preserve">
+    <value>日志文件</value>
+    <comment>"Log Files"</comment>
+  </data>
   <data name="8ad6c9a86a5bd634277afb817c46823ab040ad5999156aacda52c0803fb7dc52" xml:space="preserve">
     <value>日志数据不足</value>
     <comment>"Log does not contain enough data"</comment>

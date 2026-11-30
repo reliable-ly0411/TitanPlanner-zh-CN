@@ -1605,6 +1605,7 @@
   "Change icon Description": "修改图标说明",
   "Anonymize Bin Log...": "匿名化 BIN 日志…",
   "Token": "令牌",
+  "Log Files": "日志文件",
   "can file": "CAN 日志文件",
   "BIN logs (*.bin)": "BIN 日志 (*.bin)",
   "All files (*.*)": "所有文件 (*.*)",
