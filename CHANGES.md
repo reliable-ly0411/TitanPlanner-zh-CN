@@ -31,6 +31,8 @@ Formatting the flight controller SD card requires explicit confirmation, with Ca
 
 ## Enhanced Chinese speech
 
+Reviewed live PX4 events use the existing speech alert settings and retain the original text in the message list.
+
 The first intervals for periodic custom speech and low-speed alerts use the same clock as later announcements.
 
 Windows ground station settings offer installed Microsoft Chinese voices, automatic fallback, and a preview that yields to alerts. Enhanced Chinese speech uses localized mode vocabulary and telemetry templates, with source-matched firmware announcements, including PX4 1.17.0 quadrotor GNSS quality, sensor diagnostics and EKF2 preflight alerts, and the original MAVLink message retained in the log.

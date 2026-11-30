@@ -5646,7 +5646,18 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 rows.Add(row);
                 while (rows.Count > 1000) rows.RemoveAt(0);
             }
+
+            if (item.translation == null || packet.sysid != sysidcurrent ||
+                item.severity > (byte)Settings.Instance.GetInt32("severity", 4) || !CanSpeakFirmwareAlert())
+                return;
+
+            // A reviewed event's translation key is its original, decoded alert text.
+            Speech.SpeakAsync(MissionPlanner.ArduPilot.Common.UseEnhancedSpeech
+                ? UiText.Translate(item.translation) : item.translation);
         }
+
+        private bool CanSpeakFirmwareAlert() =>
+            Speech != null && Speech.IsReady && Settings.Instance["speechenable"] == "True" && speechenabled;
 
         private void ProcessStatusText(uint sysid, byte compid, byte severity, string logdata,
             MessageDisplayContext displayGeneration, FirmwareSpeechSourceProof speechProofGeneration,
@@ -5745,9 +5756,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
             hudState.SetFirmwareHudText(logdata, verifiedHudSuffix, speechAlert);
             hudState.messageHighSeverity = mavsev;
 
-            if (Speech == null || !Speech.IsReady || Settings.Instance["speechenable"] == null ||
-                Settings.Instance["speechenable"].ToString() != "True") return;
-            if (!speechenabled || logdata.StartsWith("PreArm:")) return;
+            if (!CanSpeakFirmwareAlert() || logdata.StartsWith("PreArm:")) return;
 
             if (speechAlert != null)
                 speechAlert.Speak(Speech, logdata);
