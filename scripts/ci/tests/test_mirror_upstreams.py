@@ -1,19 +1,122 @@
-import sys
+"""Exercise the mirror CLI against local Git remotes, without live credentials."""
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import unittest
-from unittest.mock import patch
 import subprocess
-import mirror_upstreams as mirror
+import sys
+import tempfile
+import unittest
+
+SCRIPT = Path(__file__).resolve().parents[1] / 'mirror_upstreams.py'
+
 
 class MirrorTests(unittest.TestCase):
-    def test_exact_ref_is_not_pushed(self):
-        with patch.object(mirror, 'MIRRORS', [('Titanmain', 'upstream')]), patch.object(mirror, 'git', side_effect=['', 'a', 'a refs/heads/Titanmain', '', 'a']) as git:
-            mirror.main()
-        self.assertFalse(any(call.args[0] == 'push' for call in git.call_args_list))
+    def setUp(self):
+        workspace = tempfile.TemporaryDirectory()
+        self.addCleanup(workspace.cleanup)
+        root = Path(workspace.name)
+        self.origin = root / 'origin.git'
+        titan = root / 'titan.git'
+        mission = root / 'mission.git'
+        self.work = root / 'work'
+        for remote in (self.origin, titan, mission):
+            self.git('init', '--bare', str(remote), cwd=root)
+        self.git('init', '--initial-branch=main', str(self.work), cwd=root)
+        self.git('config', 'user.name', 'Mirror test')
+        self.git('config', 'user.email', 'mirror-test@example.invalid')
+        self.git('config', 'commit.gpgsign', 'false')
+        self.git('remote', 'add', 'origin', self.origin.as_uri())
+        self.git('config', 'url.' + titan.as_uri() + '.insteadOf',
+                 'https://github.com/Titan-Dynamics/TitanPlanner.git')
+        self.git('config', 'url.' + mission.as_uri() + '.insteadOf',
+                 'https://github.com/ArduPilot/MissionPlanner.git')
+        # Distinct histories expose an accidental fetch/push of the other mirror.
+        self.titan_base = self.commit('Titan old')
+        self.git('push', 'origin', 'HEAD:refs/heads/Titanmain')
+        self.titan_head = self.commit('Titan new')
+        self.git('push', titan.as_uri(), 'HEAD:refs/heads/master')
+        self.git('checkout', '--orphan', 'mission')
+        self.mission_base = self.commit('MP old')
+        self.git('push', 'origin', 'HEAD:refs/heads/missionmain')
+        self.mission_head = self.commit('MP new')
+        self.git('push', mission.as_uri(), 'HEAD:refs/heads/master')
 
-    def test_divergence_is_not_force_pushed(self):
-        with patch.object(mirror, 'MIRRORS', [('Titanmain', 'upstream')]), patch.object(mirror, 'git', side_effect=['', 'b', 'a refs/heads/Titanmain', '', 'a']) as git, patch.object(mirror.subprocess, 'run', side_effect=subprocess.CalledProcessError(1, 'merge-base')):
-            with self.assertRaises(subprocess.CalledProcessError):
-                mirror.main()
-        self.assertFalse(any(call.args[0] == 'push' for call in git.call_args_list))
+    def git(self, *args, cwd=None):
+        result = subprocess.run(['git', '-c', 'protocol.file.allow=always', *args],
+                                cwd=cwd or self.work, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        return result.stdout.strip()
+
+    def commit(self, description):
+        self.git('commit', '--allow-empty', '-m', description)
+        return self.git('rev-parse', 'HEAD')
+
+    def remote(self, branch):
+        return self.git('ls-remote', '--refs', 'origin', 'refs/heads/' + branch).split()[0]
+
+    def mirror(self, *args):
+        return subprocess.run([sys.executable, str(SCRIPT), *args], cwd=self.work,
+                              capture_output=True, text=True)
+
+    def reject_mission_push(self):
+        hook = self.origin / 'hooks' / 'pre-receive'
+        hook.write_bytes(b"""#!/bin/sh
+while read old new ref; do
+  if [ "$ref" = refs/heads/missionmain ]; then
+    echo "simulated workflow write permission denied" >&2
+    exit 1
+  fi
+done
+""")
+        hook.chmod(0o755)
+
+    def test_mission_push_failure_is_visible_and_titan_can_still_advance(self):
+        self.reject_mission_push()
+        mission = self.mirror('missionmain')
+        self.assertNotEqual(mission.returncode, 0)
+        self.assertIn('workflow write permission denied', mission.stderr)
+        self.assertIn('missionmain:', mission.stderr)
+        self.assertEqual(self.remote('missionmain'), self.mission_base)
+        self.assertEqual(self.remote('Titanmain'), self.titan_base)
+
+        titan = self.mirror('Titanmain')
+        self.assertEqual(titan.returncode, 0, titan.stdout + titan.stderr)
+        self.assertEqual(self.remote('Titanmain'), self.titan_head)
+        self.assertEqual(self.remote('missionmain'), self.mission_base)
+
+    def test_mission_can_advance_without_changing_titan(self):
+        mission = self.mirror('missionmain')
+        self.assertEqual(mission.returncode, 0, mission.stdout + mission.stderr)
+        self.assertEqual(self.remote('missionmain'), self.mission_head)
+        self.assertEqual(self.remote('Titanmain'), self.titan_base)
+
+    def test_exact_ref_needs_no_write(self):
+        self.git('push', 'origin', 'HEAD:refs/heads/missionmain')
+        self.reject_mission_push()
+        result = self.mirror('missionmain')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('already exact', result.stdout)
+        self.assertEqual(self.remote('missionmain'), self.mission_head)
+        self.assertEqual(self.remote('Titanmain'), self.titan_base)
+
+    def test_diverged_ref_is_not_force_pushed(self):
+        self.git('checkout', '--detach', self.mission_base)
+        divergent = self.commit('Independent mirror change')
+        self.git('push', 'origin', 'HEAD:refs/heads/missionmain')
+        result = self.mirror('missionmain')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('not a fast-forward', result.stderr)
+        self.assertEqual(self.remote('missionmain'), divergent)
+        self.assertEqual(self.remote('Titanmain'), self.titan_base)
+
+    def test_legacy_sync_call_only_updates_titan(self):
+        self.reject_mission_push()
+        result = self.mirror()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(self.remote('Titanmain'), self.titan_head)
+        self.assertEqual(self.remote('missionmain'), self.mission_base)
+
+    def test_cli_rejects_unknown_or_multiple_mirrors(self):
+        for args in (('unknown',), ('Titanmain', 'missionmain')):
+            with self.subTest(args=args):
+                self.assertEqual(self.mirror(*args).returncode, 2)
+        self.assertEqual(self.remote('missionmain'), self.mission_base)
+        self.assertEqual(self.remote('Titanmain'), self.titan_base)
