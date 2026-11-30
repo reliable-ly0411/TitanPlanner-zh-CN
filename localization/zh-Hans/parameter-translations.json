@@ -119869,6 +119869,7 @@
       "parameter": "LOG_BACKEND_TYPE",
       "versions": [
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "5c7b458c3f172dfdf78ecc1e0613001c1c7d62bc5fb96a58b5487a111bf20e11",
@@ -119899,6 +119900,7 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "19cfe966d9940534e105847279e7375edcf1dc54b8536571dbb6bddba722e31c",
@@ -119914,6 +119916,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "e42c7e8ed72ea4bd72754cfdbdafdfc6ccd56716acbf5fe87640b287a6299996",
@@ -119953,6 +119956,7 @@
       "family": "Rover",
       "parameter": "LOG_FILE_BUFSIZE",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "74ba32412e8eb981db82fbb43f8c79c97026b425311df7c1c2d16e49db56cb28",
@@ -119970,6 +119974,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "81c296dc63cb2561212561f205097d80a588332be8150f1b52a82dc17194db6c",
@@ -119998,6 +120003,7 @@
       "family": "Rover",
       "parameter": "LOG_FILE_MB_FREE",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "94a586cb428507b33a2d53fd6f4edb87923e692e08b4f0959181eb9363b844e3",
@@ -120013,6 +120019,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "c0addcb9630b5a2ddda679df0625360eef5fe4fac1c9b96cbd97c322fb5d2d05",
@@ -120031,6 +120038,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "d4985805dd930ee411cd17c5ea829e3e8777ef43edc64ecf47526b48c28646bd",
@@ -120050,6 +120058,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3493e4ff3458542ee54e003e20eef455ba0e43999fd8cae302b194eab76ba4a8",
@@ -120065,6 +120074,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "a3b8ff056baa1eb8420a59ca6424a919116a8b1a0706d63bff3c820319f9c2dd",
@@ -120079,6 +120089,7 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "2d6f0930427abd8a2d4dec6d8d750c4e8a55de2326569c08cadc9ef3a2257499",
@@ -149779,6 +149790,7 @@
       "parameter": "LOG_BACKEND_TYPE",
       "versions": [
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "5c7b458c3f172dfdf78ecc1e0613001c1c7d62bc5fb96a58b5487a111bf20e11",
@@ -149805,6 +149817,7 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "19cfe966d9940534e105847279e7375edcf1dc54b8536571dbb6bddba722e31c",
@@ -149819,6 +149832,7 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "e42c7e8ed72ea4bd72754cfdbdafdfc6ccd56716acbf5fe87640b287a6299996",
@@ -149855,6 +149869,7 @@
       "family": "Tracker",
       "parameter": "LOG_FILE_BUFSIZE",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "74ba32412e8eb981db82fbb43f8c79c97026b425311df7c1c2d16e49db56cb28",
@@ -149869,6 +149884,7 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "81c296dc63cb2561212561f205097d80a588332be8150f1b52a82dc17194db6c",
@@ -149894,6 +149910,7 @@
       "family": "Tracker",
       "parameter": "LOG_FILE_MB_FREE",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "94a586cb428507b33a2d53fd6f4edb87923e692e08b4f0959181eb9363b844e3",
@@ -149908,6 +149925,7 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "c0addcb9630b5a2ddda679df0625360eef5fe4fac1c9b96cbd97c322fb5d2d05",
@@ -149922,6 +149940,7 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "d4985805dd930ee411cd17c5ea829e3e8777ef43edc64ecf47526b48c28646bd",
@@ -149936,6 +149955,7 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3493e4ff3458542ee54e003e20eef455ba0e43999fd8cae302b194eab76ba4a8",
@@ -149950,6 +149970,7 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "a3b8ff056baa1eb8420a59ca6424a919116a8b1a0706d63bff3c820319f9c2dd",
@@ -149964,6 +149985,7 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "2d6f0930427abd8a2d4dec6d8d750c4e8a55de2326569c08cadc9ef3a2257499",

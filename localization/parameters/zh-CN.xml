@@ -32264,7 +32264,7 @@
     <english>Raw logging options bitmask</english>
     <chinese>原始陀螺仪日志选项的位掩码。原选项区分仅记录主陀螺仪或记录全部陀螺仪，以及记录滤波后或同时记录滤波前后的数据。</chinese>
   </translation>
-  <translation family="Rover" parameter="LOG_BACKEND_TYPE" field="Description" versions="4.6.3,4.7.3" englishSha256="6c3ee3405c5b1b6e3fd34b0438b8a864a8df0109fd8c1de0db0e081083e50ed0" recordSha256="5c7b458c3f172dfdf78ecc1e0613001c1c7d62bc5fb96a58b5487a111bf20e11">
+  <translation family="Rover" parameter="LOG_BACKEND_TYPE" field="Description" versions="4.6.3,4.7.2,4.7.3" englishSha256="6c3ee3405c5b1b6e3fd34b0438b8a864a8df0109fd8c1de0db0e081083e50ed0" recordSha256="5c7b458c3f172dfdf78ecc1e0613001c1c7d62bc5fb96a58b5487a111bf20e11">
     <english>Bitmap of what Logger backend types to enable. Block-based logging is available on SITL and boards with dataflash chips. Multiple backends can be selected.</english>
     <chinese>用位掩码选择要启用的日志后端，可同时选择多个。SITL（软件在环仿真）和带有 DataFlash 芯片的飞控板支持块存储日志后端。</chinese>
   </translation>
@@ -32272,11 +32272,11 @@
     <english>Bitmap of what Logger backend types to enable. Block-based logging is available on SITL and boards with dataflash chips. Multiple backends can be selected.</english>
     <chinese>用位掩码选择要启用的日志后端，可同时选择多个。SITL（软件在环仿真）和带有 DataFlash 芯片的飞控板支持块存储日志后端。</chinese>
   </translation>
-  <translation family="Rover" parameter="LOG_BLK_RATEMAX" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="eaab717ef56a427be8887b9c8a60a5ca7f622b6c6dafbc290954f65d87e03acc" recordSha256="19cfe966d9940534e105847279e7375edcf1dc54b8536571dbb6bddba722e31c">
+  <translation family="Rover" parameter="LOG_BLK_RATEMAX" field="Description" versions="4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="eaab717ef56a427be8887b9c8a60a5ca7f622b6c6dafbc290954f65d87e03acc" recordSha256="19cfe966d9940534e105847279e7375edcf1dc54b8536571dbb6bddba722e31c">
     <english>This sets the maximum rate that streaming log messages will be logged to the block backend. A value of zero means that rate limiting is disabled.</english>
     <chinese>流式日志消息写入块存储后端的最高频率。设为 0 时，关闭此项限速。</chinese>
   </translation>
-  <translation family="Rover" parameter="LOG_DARM_RATEMAX" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="a8805c094c340b70572ad0b59844739748b56ee376dcfc99a669ba7ea896e61d" recordSha256="e42c7e8ed72ea4bd72754cfdbdafdfc6ccd56716acbf5fe87640b287a6299996">
+  <translation family="Rover" parameter="LOG_DARM_RATEMAX" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="a8805c094c340b70572ad0b59844739748b56ee376dcfc99a669ba7ea896e61d" recordSha256="e42c7e8ed72ea4bd72754cfdbdafdfc6ccd56716acbf5fe87640b287a6299996">
     <english>This sets the maximum rate that streaming log messages will be logged to any backend when disarmed. A value of zero means that the normal backend rate limit is applied.</english>
     <chinese>载具处于上锁状态时，各日志后端记录流式日志消息的最高频率。设为 0 时，沿用各后端通常的限速设置。</chinese>
   </translation>
@@ -32288,11 +32288,11 @@
     <english>The File and Block backends use a buffer to store data before writing to the block device.  Raising this value may reduce "gaps" in your SD card logging.  This buffer size may be reduced depending on available memory.  PixHawk requires at least 4 kilobytes.  Maximum value available here is 64 kilobytes.</english>
     <chinese>文件和块存储日志后端在写入块设备前先暂存数据。较大的缓冲区可能减少 SD 卡日志中的记录缺口，实际缓冲区可能因可用内存不足而缩小。PixHawk 至少需要 4 千字节，本版说明列出的上限为 64 千字节。</chinese>
   </translation>
-  <translation family="Rover" parameter="LOG_FILE_BUFSIZE" field="Description" versions="4.7.3" englishSha256="a8e02c5f7a4c678aaa070a803ee13979a04dd0b043ffa047dcd250312c39cb42" recordSha256="74ba32412e8eb981db82fbb43f8c79c97026b425311df7c1c2d16e49db56cb28">
+  <translation family="Rover" parameter="LOG_FILE_BUFSIZE" field="Description" versions="4.7.2,4.7.3" englishSha256="a8e02c5f7a4c678aaa070a803ee13979a04dd0b043ffa047dcd250312c39cb42" recordSha256="74ba32412e8eb981db82fbb43f8c79c97026b425311df7c1c2d16e49db56cb28">
     <english>The File and Block backends use a buffer to store data before writing to the block device.  Raising this value may reduce "gaps" in your SD card logging but increases memory usage.  This buffer size may be reduced to free up available memory</english>
     <chinese>文件和块存储日志后端在写入块设备前先暂存数据，缓冲区上限以 KiB 计。较大的缓冲区可能减少 SD 卡日志中的记录缺口，但会占用更多内存。实际缓冲区可能缩小，以腾出内存。</chinese>
   </translation>
-  <translation family="Rover" parameter="LOG_FILE_DSRMROT" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="c7a5af24d1ef0561e124a714fe4fbd21cb2a77a9655b765a478483aa29955dff" recordSha256="81c296dc63cb2561212561f205097d80a588332be8150f1b52a82dc17194db6c">
+  <translation family="Rover" parameter="LOG_FILE_DSRMROT" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="c7a5af24d1ef0561e124a714fe4fbd21cb2a77a9655b765a478483aa29955dff" recordSha256="81c296dc63cb2561212561f205097d80a588332be8150f1b52a82dc17194db6c">
     <english>When set, the current log file is closed when the vehicle is disarmed.  If LOG_DISARMED is set then a fresh log will be opened. Applies to the File and Block logging backends.</english>
     <chinese>启用后，载具从解锁转为上锁时会关闭当前日志文件。若已启用 LOG_DISARMED，则另开一份日志。适用于文件和块存储日志后端。</chinese>
   </translation>
@@ -32300,27 +32300,27 @@
     <english>Set this such that the free space is larger than your largest typical flight log</english>
     <chinese>预留的可用空间应大于通常最大的单份飞行日志。</chinese>
   </translation>
-  <translation family="Rover" parameter="LOG_FILE_MB_FREE" field="Description" versions="4.7.3" englishSha256="90f48c7ccd068da7b5ab721e3becec0d642c36d06b599f4ac33ba7f26b4ef75e" recordSha256="94a586cb428507b33a2d53fd6f4edb87923e692e08b4f0959181eb9363b844e3">
+  <translation family="Rover" parameter="LOG_FILE_MB_FREE" field="Description" versions="4.7.2,4.7.3" englishSha256="90f48c7ccd068da7b5ab721e3becec0d642c36d06b599f4ac33ba7f26b4ef75e" recordSha256="94a586cb428507b33a2d53fd6f4edb87923e692e08b4f0959181eb9363b844e3">
     <english>Set this such that the free space is larger than your largest typical flight log</english>
     <chinese>预留的可用空间应大于通常最大的单份飞行日志。</chinese>
   </translation>
-  <translation family="Rover" parameter="LOG_FILE_RATEMAX" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="2d2354ce13ec9159ffbd1baa88734c3cce0894a1506966c4ee048c6f886bbb87" recordSha256="c0addcb9630b5a2ddda679df0625360eef5fe4fac1c9b96cbd97c322fb5d2d05">
+  <translation family="Rover" parameter="LOG_FILE_RATEMAX" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="2d2354ce13ec9159ffbd1baa88734c3cce0894a1506966c4ee048c6f886bbb87" recordSha256="c0addcb9630b5a2ddda679df0625360eef5fe4fac1c9b96cbd97c322fb5d2d05">
     <english>This sets the maximum rate that streaming log messages will be logged to the file backend. A value of zero means that rate limiting is disabled.</english>
     <chinese>流式日志消息写入文件后端的最高频率。设为 0 时，关闭此项限速。</chinese>
   </translation>
-  <translation family="Rover" parameter="LOG_FILE_TIMEOUT" field="Description" versions="4.0.0,4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="55c33051b5d4f9e9757bd51949ab4d2ae0dc7e8d1c865e5b85ba905bee9cf9a9" recordSha256="d4985805dd930ee411cd17c5ea829e3e8777ef43edc64ecf47526b48c28646bd">
+  <translation family="Rover" parameter="LOG_FILE_TIMEOUT" field="Description" versions="4.0.0,4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="55c33051b5d4f9e9757bd51949ab4d2ae0dc7e8d1c865e5b85ba905bee9cf9a9" recordSha256="d4985805dd930ee411cd17c5ea829e3e8777ef43edc64ecf47526b48c28646bd">
     <english>This controls the amount of time before failing writes to a log file cause the file to be closed and logging stopped.</english>
     <chinese>日志文件持续写入失败时允许等待的时间，单位为秒。超过此时间，文件后端会关闭当前文件并停止记录。</chinese>
   </translation>
-  <translation family="Rover" parameter="LOG_MAV_BUFSIZE" field="Description" versions="3.5.2,4.0.0,4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="c516c2567e7b8eaca3409f78772780d847ab91b4804dd426e0b1d1b3846494d5" recordSha256="3493e4ff3458542ee54e003e20eef455ba0e43999fd8cae302b194eab76ba4a8">
+  <translation family="Rover" parameter="LOG_MAV_BUFSIZE" field="Description" versions="3.5.2,4.0.0,4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="c516c2567e7b8eaca3409f78772780d847ab91b4804dd426e0b1d1b3846494d5" recordSha256="3493e4ff3458542ee54e003e20eef455ba0e43999fd8cae302b194eab76ba4a8">
     <english>Maximum amount of memory to allocate to AP_Logger-over-mavlink</english>
     <chinese>MAVLink 日志后端可分配给缓冲区的最大内存。</chinese>
   </translation>
-  <translation family="Rover" parameter="LOG_MAV_RATEMAX" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="ba09aefd684ad71f4cdf1c76ed5fd12ea9e98af815363b00308856149c8e394a" recordSha256="a3b8ff056baa1eb8420a59ca6424a919116a8b1a0706d63bff3c820319f9c2dd">
+  <translation family="Rover" parameter="LOG_MAV_RATEMAX" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="ba09aefd684ad71f4cdf1c76ed5fd12ea9e98af815363b00308856149c8e394a" recordSha256="a3b8ff056baa1eb8420a59ca6424a919116a8b1a0706d63bff3c820319f9c2dd">
     <english>This sets the maximum rate that streaming log messages will be logged to the mavlink backend. A value of zero means that rate limiting is disabled.</english>
     <chinese>通过 MAVLink 日志后端记录流式日志消息的最高频率。设为 0 时，关闭此项限速。</chinese>
   </translation>
-  <translation family="Rover" parameter="LOG_MAX_FILES" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="bb01e4445510ed94c118ad2f1a62366cbb67e6150d5be05378f09916db07ac7b" recordSha256="2d6f0930427abd8a2d4dec6d8d750c4e8a55de2326569c08cadc9ef3a2257499">
+  <translation family="Rover" parameter="LOG_MAX_FILES" field="Description" versions="4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="bb01e4445510ed94c118ad2f1a62366cbb67e6150d5be05378f09916db07ac7b" recordSha256="2d6f0930427abd8a2d4dec6d8d750c4e8a55de2326569c08cadc9ef3a2257499">
     <english>This sets the maximum number of log file that will be written on dataflash or sd card before starting to rotate log number. Limit is capped at 500 logs.</english>
     <chinese>日志编号开始轮换前，DataFlash 或 SD 卡可写入的最大日志文件数，上限为 500 个。</chinese>
   </translation>
@@ -40744,7 +40744,7 @@
     <english>Raw logging options bitmask</english>
     <chinese>原始陀螺仪日志选项的位掩码。原选项区分仅记录主陀螺仪或记录全部陀螺仪，以及记录滤波后或同时记录滤波前后的数据。</chinese>
   </translation>
-  <translation family="Tracker" parameter="LOG_BACKEND_TYPE" field="Description" versions="4.6.3,4.7.3" englishSha256="6c3ee3405c5b1b6e3fd34b0438b8a864a8df0109fd8c1de0db0e081083e50ed0" recordSha256="5c7b458c3f172dfdf78ecc1e0613001c1c7d62bc5fb96a58b5487a111bf20e11">
+  <translation family="Tracker" parameter="LOG_BACKEND_TYPE" field="Description" versions="4.6.3,4.7.2,4.7.3" englishSha256="6c3ee3405c5b1b6e3fd34b0438b8a864a8df0109fd8c1de0db0e081083e50ed0" recordSha256="5c7b458c3f172dfdf78ecc1e0613001c1c7d62bc5fb96a58b5487a111bf20e11">
     <english>Bitmap of what Logger backend types to enable. Block-based logging is available on SITL and boards with dataflash chips. Multiple backends can be selected.</english>
     <chinese>用位掩码选择要启用的日志后端，可同时选择多个。SITL（软件在环仿真）和带有 DataFlash 芯片的飞控板支持块存储日志后端。</chinese>
   </translation>
@@ -40752,11 +40752,11 @@
     <english>Bitmap of what Logger backend types to enable. Block-based logging is available on SITL and boards with dataflash chips. Multiple backends can be selected.</english>
     <chinese>用位掩码选择要启用的日志后端，可同时选择多个。SITL（软件在环仿真）和带有 DataFlash 芯片的飞控板支持块存储日志后端。</chinese>
   </translation>
-  <translation family="Tracker" parameter="LOG_BLK_RATEMAX" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="eaab717ef56a427be8887b9c8a60a5ca7f622b6c6dafbc290954f65d87e03acc" recordSha256="19cfe966d9940534e105847279e7375edcf1dc54b8536571dbb6bddba722e31c">
+  <translation family="Tracker" parameter="LOG_BLK_RATEMAX" field="Description" versions="4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="eaab717ef56a427be8887b9c8a60a5ca7f622b6c6dafbc290954f65d87e03acc" recordSha256="19cfe966d9940534e105847279e7375edcf1dc54b8536571dbb6bddba722e31c">
     <english>This sets the maximum rate that streaming log messages will be logged to the block backend. A value of zero means that rate limiting is disabled.</english>
     <chinese>流式日志消息写入块存储后端的最高频率。设为 0 时，关闭此项限速。</chinese>
   </translation>
-  <translation family="Tracker" parameter="LOG_DARM_RATEMAX" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="a8805c094c340b70572ad0b59844739748b56ee376dcfc99a669ba7ea896e61d" recordSha256="e42c7e8ed72ea4bd72754cfdbdafdfc6ccd56716acbf5fe87640b287a6299996">
+  <translation family="Tracker" parameter="LOG_DARM_RATEMAX" field="Description" versions="4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="a8805c094c340b70572ad0b59844739748b56ee376dcfc99a669ba7ea896e61d" recordSha256="e42c7e8ed72ea4bd72754cfdbdafdfc6ccd56716acbf5fe87640b287a6299996">
     <english>This sets the maximum rate that streaming log messages will be logged to any backend when disarmed. A value of zero means that the normal backend rate limit is applied.</english>
     <chinese>载具处于上锁状态时，各日志后端记录流式日志消息的最高频率。设为 0 时，沿用各后端通常的限速设置。</chinese>
   </translation>
@@ -40768,11 +40768,11 @@
     <english>The File and Block backends use a buffer to store data before writing to the block device.  Raising this value may reduce "gaps" in your SD card logging.  This buffer size may be reduced depending on available memory.  PixHawk requires at least 4 kilobytes.  Maximum value available here is 64 kilobytes.</english>
     <chinese>文件和块存储日志后端在写入块设备前先暂存数据。较大的缓冲区可能减少 SD 卡日志中的记录缺口，实际缓冲区可能因可用内存不足而缩小。PixHawk 至少需要 4 千字节，本版说明列出的上限为 64 千字节。</chinese>
   </translation>
-  <translation family="Tracker" parameter="LOG_FILE_BUFSIZE" field="Description" versions="4.7.3" englishSha256="a8e02c5f7a4c678aaa070a803ee13979a04dd0b043ffa047dcd250312c39cb42" recordSha256="74ba32412e8eb981db82fbb43f8c79c97026b425311df7c1c2d16e49db56cb28">
+  <translation family="Tracker" parameter="LOG_FILE_BUFSIZE" field="Description" versions="4.7.2,4.7.3" englishSha256="a8e02c5f7a4c678aaa070a803ee13979a04dd0b043ffa047dcd250312c39cb42" recordSha256="74ba32412e8eb981db82fbb43f8c79c97026b425311df7c1c2d16e49db56cb28">
     <english>The File and Block backends use a buffer to store data before writing to the block device.  Raising this value may reduce "gaps" in your SD card logging but increases memory usage.  This buffer size may be reduced to free up available memory</english>
     <chinese>文件和块存储日志后端在写入块设备前先暂存数据，缓冲区上限以 KiB 计。较大的缓冲区可能减少 SD 卡日志中的记录缺口，但会占用更多内存。实际缓冲区可能缩小，以腾出内存。</chinese>
   </translation>
-  <translation family="Tracker" parameter="LOG_FILE_DSRMROT" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="c7a5af24d1ef0561e124a714fe4fbd21cb2a77a9655b765a478483aa29955dff" recordSha256="81c296dc63cb2561212561f205097d80a588332be8150f1b52a82dc17194db6c">
+  <translation family="Tracker" parameter="LOG_FILE_DSRMROT" field="Description" versions="4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="c7a5af24d1ef0561e124a714fe4fbd21cb2a77a9655b765a478483aa29955dff" recordSha256="81c296dc63cb2561212561f205097d80a588332be8150f1b52a82dc17194db6c">
     <english>When set, the current log file is closed when the vehicle is disarmed.  If LOG_DISARMED is set then a fresh log will be opened. Applies to the File and Block logging backends.</english>
     <chinese>启用后，载具从解锁转为上锁时会关闭当前日志文件。若已启用 LOG_DISARMED，则另开一份日志。适用于文件和块存储日志后端。</chinese>
   </translation>
@@ -40780,27 +40780,27 @@
     <english>Set this such that the free space is larger than your largest typical flight log</english>
     <chinese>预留的可用空间应大于通常最大的单份飞行日志。</chinese>
   </translation>
-  <translation family="Tracker" parameter="LOG_FILE_MB_FREE" field="Description" versions="4.7.3" englishSha256="90f48c7ccd068da7b5ab721e3becec0d642c36d06b599f4ac33ba7f26b4ef75e" recordSha256="94a586cb428507b33a2d53fd6f4edb87923e692e08b4f0959181eb9363b844e3">
+  <translation family="Tracker" parameter="LOG_FILE_MB_FREE" field="Description" versions="4.7.2,4.7.3" englishSha256="90f48c7ccd068da7b5ab721e3becec0d642c36d06b599f4ac33ba7f26b4ef75e" recordSha256="94a586cb428507b33a2d53fd6f4edb87923e692e08b4f0959181eb9363b844e3">
     <english>Set this such that the free space is larger than your largest typical flight log</english>
     <chinese>预留的可用空间应大于通常最大的单份飞行日志。</chinese>
   </translation>
-  <translation family="Tracker" parameter="LOG_FILE_RATEMAX" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="2d2354ce13ec9159ffbd1baa88734c3cce0894a1506966c4ee048c6f886bbb87" recordSha256="c0addcb9630b5a2ddda679df0625360eef5fe4fac1c9b96cbd97c322fb5d2d05">
+  <translation family="Tracker" parameter="LOG_FILE_RATEMAX" field="Description" versions="4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="2d2354ce13ec9159ffbd1baa88734c3cce0894a1506966c4ee048c6f886bbb87" recordSha256="c0addcb9630b5a2ddda679df0625360eef5fe4fac1c9b96cbd97c322fb5d2d05">
     <english>This sets the maximum rate that streaming log messages will be logged to the file backend. A value of zero means that rate limiting is disabled.</english>
     <chinese>流式日志消息写入文件后端的最高频率。设为 0 时，关闭此项限速。</chinese>
   </translation>
-  <translation family="Tracker" parameter="LOG_FILE_TIMEOUT" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="55c33051b5d4f9e9757bd51949ab4d2ae0dc7e8d1c865e5b85ba905bee9cf9a9" recordSha256="d4985805dd930ee411cd17c5ea829e3e8777ef43edc64ecf47526b48c28646bd">
+  <translation family="Tracker" parameter="LOG_FILE_TIMEOUT" field="Description" versions="4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="55c33051b5d4f9e9757bd51949ab4d2ae0dc7e8d1c865e5b85ba905bee9cf9a9" recordSha256="d4985805dd930ee411cd17c5ea829e3e8777ef43edc64ecf47526b48c28646bd">
     <english>This controls the amount of time before failing writes to a log file cause the file to be closed and logging stopped.</english>
     <chinese>日志文件持续写入失败时允许等待的时间，单位为秒。超过此时间，文件后端会关闭当前文件并停止记录。</chinese>
   </translation>
-  <translation family="Tracker" parameter="LOG_MAV_BUFSIZE" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="c516c2567e7b8eaca3409f78772780d847ab91b4804dd426e0b1d1b3846494d5" recordSha256="3493e4ff3458542ee54e003e20eef455ba0e43999fd8cae302b194eab76ba4a8">
+  <translation family="Tracker" parameter="LOG_MAV_BUFSIZE" field="Description" versions="4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="c516c2567e7b8eaca3409f78772780d847ab91b4804dd426e0b1d1b3846494d5" recordSha256="3493e4ff3458542ee54e003e20eef455ba0e43999fd8cae302b194eab76ba4a8">
     <english>Maximum amount of memory to allocate to AP_Logger-over-mavlink</english>
     <chinese>MAVLink 日志后端可分配给缓冲区的最大内存。</chinese>
   </translation>
-  <translation family="Tracker" parameter="LOG_MAV_RATEMAX" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="ba09aefd684ad71f4cdf1c76ed5fd12ea9e98af815363b00308856149c8e394a" recordSha256="a3b8ff056baa1eb8420a59ca6424a919116a8b1a0706d63bff3c820319f9c2dd">
+  <translation family="Tracker" parameter="LOG_MAV_RATEMAX" field="Description" versions="4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="ba09aefd684ad71f4cdf1c76ed5fd12ea9e98af815363b00308856149c8e394a" recordSha256="a3b8ff056baa1eb8420a59ca6424a919116a8b1a0706d63bff3c820319f9c2dd">
     <english>This sets the maximum rate that streaming log messages will be logged to the mavlink backend. A value of zero means that rate limiting is disabled.</english>
     <chinese>通过 MAVLink 日志后端记录流式日志消息的最高频率。设为 0 时，关闭此项限速。</chinese>
   </translation>
-  <translation family="Tracker" parameter="LOG_MAX_FILES" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="bb01e4445510ed94c118ad2f1a62366cbb67e6150d5be05378f09916db07ac7b" recordSha256="2d6f0930427abd8a2d4dec6d8d750c4e8a55de2326569c08cadc9ef3a2257499">
+  <translation family="Tracker" parameter="LOG_MAX_FILES" field="Description" versions="4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="bb01e4445510ed94c118ad2f1a62366cbb67e6150d5be05378f09916db07ac7b" recordSha256="2d6f0930427abd8a2d4dec6d8d750c4e8a55de2326569c08cadc9ef3a2257499">
     <english>This sets the maximum number of log file that will be written on dataflash or sd card before starting to rotate log number. Limit is capped at 500 logs.</english>
     <chinese>日志编号开始轮换前，DataFlash 或 SD 卡可写入的最大日志文件数，上限为 500 个。</chinese>
   </translation>

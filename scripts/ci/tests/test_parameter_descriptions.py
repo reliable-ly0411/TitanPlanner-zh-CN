@@ -192,10 +192,10 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(38568, len(descriptions))
+        self.assertEqual(38590, len(descriptions))
         self.assertEqual(9578, len({(f, p) for f, v, p in descriptions}))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
-        self.assertEqual({'Copter': 1263, 'Plane': 1255, 'Rover': 650, 'Sub': 1285, 'Tracker': 369},
+        self.assertEqual({'Copter': 1263, 'Plane': 1255, 'Rover': 661, 'Sub': 1285, 'Tracker': 380},
                          descriptions_472)
         expected_serial = {f'SERIAL{port}_{field}' for port in range(7) for field in ('PROTOCOL', 'BAUD')}
         for family in descriptions_472:
@@ -213,6 +213,16 @@ class ParameterCatalogTests(unittest.TestCase):
             scope = self.bundle.find(f"release[@family='{family}'][@version='4.7.2']")
             for screen in range(1, 5):
                 self.assertEqual(201, len(scope.findall(f"paramfile/libraries/parameters[@name='OSD{screen}_']/param")))
+        expected_log = {'LOG_BACKEND_TYPE', 'LOG_FILE_BUFSIZE', 'LOG_FILE_DSRMROT', 'LOG_MAV_BUFSIZE',
+                        'LOG_FILE_TIMEOUT', 'LOG_FILE_MB_FREE', 'LOG_FILE_RATEMAX', 'LOG_MAV_RATEMAX',
+                        'LOG_BLK_RATEMAX', 'LOG_DARM_RATEMAX', 'LOG_MAX_FILES'}
+        for family in ('Rover', 'Tracker'):
+            scope = self.bundle.find(f"release[@family='{family}'][@version='4.7.2']")
+            log_group = scope.findall("paramfile/libraries/parameters[@name='LOG']/param")
+            self.assertEqual(expected_log, {p.get('name') for p in log_group})
+            keys = {p for f, v, p in descriptions if f == family and v == '4.7.2'}
+            self.assertTrue(expected_log <= keys)
+            self.assertFalse({'LOG_DISARMED', 'LOG_REPLAY'} & keys)
         for note in notes:
             if '4.7.2' in note['versions']:
                 self.assertTrue(set(note['versions']) - {'4.7.2'})

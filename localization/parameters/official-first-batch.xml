@@ -371373,6 +371373,69 @@
             </values>
           </param>
         </parameters>
+        <parameters name="LOG">
+          <param humanName="AP_Logger Backend Storage type" name="LOG_BACKEND_TYPE" documentation="Bitmap of what Logger backend types to enable. Block-based logging is available on SITL and boards with dataflash chips. Multiple backends can be selected." user="Standard">
+            <bitmask>
+              <bit code="0">File</bit>
+              <bit code="1">MAVLink</bit>
+              <bit code="2">Block</bit>
+            </bitmask>
+            <field name="Bitmask">0:File,1:MAVLink,2:Block</field>
+          </param>
+          <param humanName="Maximum logging rate for block backend" name="LOG_BLK_RATEMAX" documentation="This sets the maximum rate that streaming log messages will be logged to the block backend. A value of zero means that rate limiting is disabled." user="Standard">
+            <field name="Units">Hz</field>
+            <field name="UnitText">hertz</field>
+            <field name="Range">0 1000</field>
+            <field name="Increment">0.1</field>
+          </param>
+          <param humanName="Maximum logging rate when disarmed" name="LOG_DARM_RATEMAX" documentation="This sets the maximum rate that streaming log messages will be logged to any backend when disarmed. A value of zero means that the normal backend rate limit is applied." user="Standard">
+            <field name="Units">Hz</field>
+            <field name="UnitText">hertz</field>
+            <field name="Range">0 1000</field>
+            <field name="Increment">0.1</field>
+          </param>
+          <param humanName="Logging File and Block Backend buffer size max (in kibibytes)" name="LOG_FILE_BUFSIZE" documentation="The File and Block backends use a buffer to store data before writing to the block device.  Raising this value may reduce &quot;gaps&quot; in your SD card logging but increases memory usage.  This buffer size may be reduced to free up available memory" user="Standard">
+            <field name="Units">KiB</field>
+            <field name="UnitText">kibibytes</field>
+            <field name="Range">4 200</field>
+          </param>
+          <param humanName="Stop logging to current file on disarm" name="LOG_FILE_DSRMROT" documentation="When set, the current log file is closed when the vehicle is disarmed.  If LOG_DISARMED is set then a fresh log will be opened. Applies to the File and Block logging backends." user="Standard">
+            <values>
+              <value code="0">Disabled</value>
+              <value code="1">Enabled</value>
+            </values>
+          </param>
+          <param humanName="Old logs on the SD card will be deleted to maintain this amount of free space" name="LOG_FILE_MB_FREE" documentation="Set this such that the free space is larger than your largest typical flight log" user="Standard">
+            <field name="Units">MB</field>
+            <field name="UnitText">megabyte</field>
+            <field name="Range">2 1000</field>
+          </param>
+          <param humanName="Maximum logging rate for file backend" name="LOG_FILE_RATEMAX" documentation="This sets the maximum rate that streaming log messages will be logged to the file backend. A value of zero means that rate limiting is disabled." user="Standard">
+            <field name="Units">Hz</field>
+            <field name="UnitText">hertz</field>
+            <field name="Range">0 1000</field>
+            <field name="Increment">0.1</field>
+          </param>
+          <param humanName="Timeout before giving up on file writes" name="LOG_FILE_TIMEOUT" documentation="This controls the amount of time before failing writes to a log file cause the file to be closed and logging stopped." user="Standard">
+            <field name="Units">s</field>
+            <field name="UnitText">seconds</field>
+          </param>
+          <param humanName="Maximum AP_Logger MAVLink Backend buffer size" name="LOG_MAV_BUFSIZE" documentation="Maximum amount of memory to allocate to AP_Logger-over-mavlink" user="Advanced">
+            <field name="Units">kB</field>
+            <field name="UnitText">kilobytes</field>
+          </param>
+          <param humanName="Maximum logging rate for mavlink backend" name="LOG_MAV_RATEMAX" documentation="This sets the maximum rate that streaming log messages will be logged to the mavlink backend. A value of zero means that rate limiting is disabled." user="Standard">
+            <field name="Units">Hz</field>
+            <field name="UnitText">hertz</field>
+            <field name="Range">0 1000</field>
+            <field name="Increment">0.1</field>
+          </param>
+          <param humanName="Maximum number of log files" name="LOG_MAX_FILES" documentation="This sets the maximum number of log file that will be written on dataflash or sd card before starting to rotate log number. Limit is capped at 500 logs." user="Advanced">
+            <field name="Range">2 500</field>
+            <field name="Increment">1</field>
+            <field name="RebootRequired">True</field>
+          </param>
+        </parameters>
       </libraries>
     </paramfile>
   </release>
@@ -382087,6 +382150,69 @@
               <value code="2000">2MBaud</value>
               <value code="12500000">12.5MBaud</value>
             </values>
+          </param>
+        </parameters>
+        <parameters name="LOG">
+          <param humanName="AP_Logger Backend Storage type" name="LOG_BACKEND_TYPE" documentation="Bitmap of what Logger backend types to enable. Block-based logging is available on SITL and boards with dataflash chips. Multiple backends can be selected." user="Standard">
+            <bitmask>
+              <bit code="0">File</bit>
+              <bit code="1">MAVLink</bit>
+              <bit code="2">Block</bit>
+            </bitmask>
+            <field name="Bitmask">0:File,1:MAVLink,2:Block</field>
+          </param>
+          <param humanName="Maximum logging rate for block backend" name="LOG_BLK_RATEMAX" documentation="This sets the maximum rate that streaming log messages will be logged to the block backend. A value of zero means that rate limiting is disabled." user="Standard">
+            <field name="Units">Hz</field>
+            <field name="UnitText">hertz</field>
+            <field name="Range">0 1000</field>
+            <field name="Increment">0.1</field>
+          </param>
+          <param humanName="Maximum logging rate when disarmed" name="LOG_DARM_RATEMAX" documentation="This sets the maximum rate that streaming log messages will be logged to any backend when disarmed. A value of zero means that the normal backend rate limit is applied." user="Standard">
+            <field name="Units">Hz</field>
+            <field name="UnitText">hertz</field>
+            <field name="Range">0 1000</field>
+            <field name="Increment">0.1</field>
+          </param>
+          <param humanName="Logging File and Block Backend buffer size max (in kibibytes)" name="LOG_FILE_BUFSIZE" documentation="The File and Block backends use a buffer to store data before writing to the block device.  Raising this value may reduce &quot;gaps&quot; in your SD card logging but increases memory usage.  This buffer size may be reduced to free up available memory" user="Standard">
+            <field name="Units">KiB</field>
+            <field name="UnitText">kibibytes</field>
+            <field name="Range">4 200</field>
+          </param>
+          <param humanName="Stop logging to current file on disarm" name="LOG_FILE_DSRMROT" documentation="When set, the current log file is closed when the vehicle is disarmed.  If LOG_DISARMED is set then a fresh log will be opened. Applies to the File and Block logging backends." user="Standard">
+            <values>
+              <value code="0">Disabled</value>
+              <value code="1">Enabled</value>
+            </values>
+          </param>
+          <param humanName="Old logs on the SD card will be deleted to maintain this amount of free space" name="LOG_FILE_MB_FREE" documentation="Set this such that the free space is larger than your largest typical flight log" user="Standard">
+            <field name="Units">MB</field>
+            <field name="UnitText">megabyte</field>
+            <field name="Range">2 1000</field>
+          </param>
+          <param humanName="Maximum logging rate for file backend" name="LOG_FILE_RATEMAX" documentation="This sets the maximum rate that streaming log messages will be logged to the file backend. A value of zero means that rate limiting is disabled." user="Standard">
+            <field name="Units">Hz</field>
+            <field name="UnitText">hertz</field>
+            <field name="Range">0 1000</field>
+            <field name="Increment">0.1</field>
+          </param>
+          <param humanName="Timeout before giving up on file writes" name="LOG_FILE_TIMEOUT" documentation="This controls the amount of time before failing writes to a log file cause the file to be closed and logging stopped." user="Standard">
+            <field name="Units">s</field>
+            <field name="UnitText">seconds</field>
+          </param>
+          <param humanName="Maximum AP_Logger MAVLink Backend buffer size" name="LOG_MAV_BUFSIZE" documentation="Maximum amount of memory to allocate to AP_Logger-over-mavlink" user="Advanced">
+            <field name="Units">kB</field>
+            <field name="UnitText">kilobytes</field>
+          </param>
+          <param humanName="Maximum logging rate for mavlink backend" name="LOG_MAV_RATEMAX" documentation="This sets the maximum rate that streaming log messages will be logged to the mavlink backend. A value of zero means that rate limiting is disabled." user="Standard">
+            <field name="Units">Hz</field>
+            <field name="UnitText">hertz</field>
+            <field name="Range">0 1000</field>
+            <field name="Increment">0.1</field>
+          </param>
+          <param humanName="Maximum number of log files" name="LOG_MAX_FILES" documentation="This sets the maximum number of log file that will be written on dataflash or sd card before starting to rotate log number. Limit is capped at 500 logs." user="Advanced">
+            <field name="Range">2 500</field>
+            <field name="Increment">1</field>
+            <field name="RebootRequired">True</field>
           </param>
         </parameters>
       </libraries>
