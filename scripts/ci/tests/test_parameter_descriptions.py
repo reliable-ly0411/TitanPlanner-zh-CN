@@ -14,6 +14,10 @@ LOG_STORAGE_HELP_KEYS = {'LOG_MAX_FILES', 'LOG_FILE_MB_FREE'}
 ONBOARD_DISPLAY_HELP_KEYS = {'NTF_DISPLAY_TYPE'}
 SIDEBAR_GEOMETRY_KEYS = {'OSD_SB_H_OFS', 'OSD_SB_V_EXT'}
 IMU_DIAGNOSTIC_HELP_KEYS = {'INS_LOG_BAT_CNT', 'INS_LOG_BAT_LGIN', 'INS_LOG_BAT_LGCT'}
+INS_DEVICE_ID_KEYS = (
+    {f'INS_{sensor}{instance}_ID' for sensor in ('ACC', 'GYR') for instance in ('', '2', '3')}
+    | {f'INS{instance}_{sensor}_ID' for sensor in ('ACC', 'GYR') for instance in (4, 5)}
+)
 OSD_SCREEN_FONT_KEYS = [f'OSD{screen}_FONT' for screen in range(1, 5)]
 OSD_FONT_KEYS = {'OSD_FONT', *OSD_SCREEN_FONT_KEYS}
 LOGGER_BACKEND_HELP_KEYS = {
@@ -192,10 +196,10 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(38602, len(descriptions))
+        self.assertEqual(38632, len(descriptions))
         self.assertEqual(9578, len({(f, p) for f, v, p in descriptions}))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
-        self.assertEqual({'Copter': 1263, 'Plane': 1255, 'Rover': 667, 'Sub': 1285, 'Tracker': 386},
+        self.assertEqual({'Copter': 1263, 'Plane': 1255, 'Rover': 677, 'Sub': 1285, 'Tracker': 396},
                          descriptions_472)
         expected_serial = {f'SERIAL{port}_{field}' for port in range(7) for field in ('PROTOCOL', 'BAUD')}
         for family in descriptions_472:
@@ -229,6 +233,13 @@ class ParameterCatalogTests(unittest.TestCase):
             self.assertTrue(all(p.findtext("field[@name='ReadOnly']") == 'True' for p in baro_group))
             self.assertTrue(expected_baro <= keys)
             self.assertFalse({'BARO_ALT_OFFSET', 'BARO_PRIMARY', 'BARO_OPTIONS'} & keys)
+        for family, version in (('Rover', '4.7.2'), ('Tracker', '4.7.1'), ('Tracker', '4.7.2')):
+            scope = self.bundle.find(f"release[@family='{family}'][@version='{version}']")
+            records = {p.get('name'): p for p in scope.iter('param') if p.get('name') in INS_DEVICE_ID_KEYS}
+            self.assertEqual(INS_DEVICE_ID_KEYS, records.keys())
+            self.assertTrue(all(p.findtext("field[@name='ReadOnly']") == 'True' for p in records.values()))
+            self.assertTrue(all(p.find('field[@name="Units"]') is None for p in records.values()))
+            self.assertTrue(INS_DEVICE_ID_KEYS <= {p for f, v, p in descriptions if (f, v) == (family, version)})
         for note in notes:
             if '4.7.2' in note['versions']:
                 self.assertTrue(set(note['versions']) - {'4.7.2'})
@@ -257,23 +268,23 @@ class ParameterCatalogTests(unittest.TestCase):
         reused = sum(n['family'] == 'Rover' and '4.6.3' in n['versions'] for n in self.catalog['descriptionReuse'])
         self.assertEqual(len(rover) + reused, source['parameters'])
 
-    def test_tracker_slice_is_pinned_and_contains_only_two_read_only_statistics(self):
+    def test_tracker_slice_is_pinned_to_read_only_statistics_and_ins_device_ids(self):
         release = self.bundle.find("release[@family='Tracker'][@version='4.7.1']")
         self.assertEqual('4.7.1', release.get('version'))
         self.assertEqual('143350e5806885fd34cd9c710cfbe6f9b758bee0260c5e081bfef6eab05e91fc', release.get('sourceSha256'))
         self.assertEqual('dbe792162d06cab66c3475fd5556bf7a120f119e', release.get('gitSha'))
         params = {p.get('name'): p for p in release.iter('param')}
-        self.assertEqual({'STAT_BOOTCNT', 'STAT_RUNTIME'}, set(params))
+        self.assertEqual({'STAT_BOOTCNT', 'STAT_RUNTIME'} | INS_DEVICE_ID_KEYS, set(params))
         for name, units in [('STAT_BOOTCNT', None), ('STAT_RUNTIME', 's')]:
             self.assertEqual('True', params[name].findtext("field[@name='ReadOnly']"))
             self.assertEqual(units, params[name].findtext("field[@name='Units']"))
             self.assertIsNone(params[name].find('values'))
         notes = [t for t in self.catalog['translations'] if t['family'] == 'Tracker' and '4.7.1' in t['versions']]
         self.assertEqual(2, len(notes))
-        self.assertEqual(set(params), {t['parameter'] for t in notes})
+        self.assertEqual({'STAT_BOOTCNT', 'STAT_RUNTIME'}, {t['parameter'] for t in notes})
         self.assertTrue(all(t['field'] == 'Description' for t in notes))
         altered = copy.deepcopy(self.bundle)
-        altered.find("release[@family='Tracker']//param/field[@name='ReadOnly']").text = 'False'
+        altered.find("release[@family='Tracker'][@version='4.7.1']//param[@name='STAT_BOOTCNT']/field[@name='ReadOnly']").text = 'False'
         with self.assertRaises(ValueError):
             catalog_module.resource(self.catalog, altered)
 

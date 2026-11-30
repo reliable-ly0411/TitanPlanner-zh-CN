@@ -32164,19 +32164,19 @@
     <english>GPS Node id for second-discovered GPS.</english>
     <chinese>第二个被检测到的 GPS 的节点编号。</chinese>
   </translation>
-  <translation family="Rover" parameter="INS4_ACC_ID" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="5e1c0b203b6426981579e0b6aad22eedc0217702ce5f37a20a1688b7b032106f" recordSha256="9b5450db33af1122cd6dbee27ecff642ed770588b4cc81f009851c26dfd7cba2">
+  <translation family="Rover" parameter="INS4_ACC_ID" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="5e1c0b203b6426981579e0b6aad22eedc0217702ce5f37a20a1688b7b032106f" recordSha256="9b5450db33af1122cd6dbee27ecff642ed770588b4cc81f009851c26dfd7cba2">
     <english>Accelerometer sensor ID, taking into account its type, bus and instance</english>
     <chinese>加速度计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Rover" parameter="INS4_GYR_ID" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="4099f4165d90dedaab631952345beba940e642b8feb1b52034f3a8b1f4b1cc71" recordSha256="80c1658e4ffef6969ffeead236793ceaaf1573f5418500db74a77ca0d87e7936">
+  <translation family="Rover" parameter="INS4_GYR_ID" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="4099f4165d90dedaab631952345beba940e642b8feb1b52034f3a8b1f4b1cc71" recordSha256="80c1658e4ffef6969ffeead236793ceaaf1573f5418500db74a77ca0d87e7936">
     <english>Gyro sensor ID, taking into account its type, bus and instance</english>
     <chinese>陀螺仪传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Rover" parameter="INS5_ACC_ID" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="5e1c0b203b6426981579e0b6aad22eedc0217702ce5f37a20a1688b7b032106f" recordSha256="9a4d9b47f1a1cde7aaa2c8ecf7479674faee257628d61904ed18839eb5910889">
+  <translation family="Rover" parameter="INS5_ACC_ID" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="5e1c0b203b6426981579e0b6aad22eedc0217702ce5f37a20a1688b7b032106f" recordSha256="9a4d9b47f1a1cde7aaa2c8ecf7479674faee257628d61904ed18839eb5910889">
     <english>Accelerometer sensor ID, taking into account its type, bus and instance</english>
     <chinese>加速度计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Rover" parameter="INS5_GYR_ID" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="4099f4165d90dedaab631952345beba940e642b8feb1b52034f3a8b1f4b1cc71" recordSha256="8a7d6d100b495f726820588e5e01918cab4fc62721a4f24ff4d9d51a880edaf7">
+  <translation family="Rover" parameter="INS5_GYR_ID" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="4099f4165d90dedaab631952345beba940e642b8feb1b52034f3a8b1f4b1cc71" recordSha256="8a7d6d100b495f726820588e5e01918cab4fc62721a4f24ff4d9d51a880edaf7">
     <english>Gyro sensor ID, taking into account its type, bus and instance</english>
     <chinese>陀螺仪传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
@@ -32184,7 +32184,7 @@
     <english>Accelerometer2 sensor ID, taking into account its type, bus and instance</english>
     <chinese>2 号加速度计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Rover" parameter="INS_ACC2_ID" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="ebf10446347dbe5f4b2be1de1eb3a57756d96cd55dac2a3014911f13f580b884" recordSha256="543e7fab01ad54aad2e5c94381beaaee74def1ad08d5aa36db9d0a10dd5e35b0">
+  <translation family="Rover" parameter="INS_ACC2_ID" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="ebf10446347dbe5f4b2be1de1eb3a57756d96cd55dac2a3014911f13f580b884" recordSha256="543e7fab01ad54aad2e5c94381beaaee74def1ad08d5aa36db9d0a10dd5e35b0">
     <english>Accelerometer2 sensor ID, taking into account its type, bus and instance</english>
     <chinese>2 号加速度计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
@@ -32192,7 +32192,7 @@
     <english>Accelerometer3 sensor ID, taking into account its type, bus and instance</english>
     <chinese>3 号加速度计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Rover" parameter="INS_ACC3_ID" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="8e62fefd5ae2cbbe4f7148f164a434f9285dfa0af2325fd97689590406e935d2" recordSha256="70f938bbbca98cf4f5b556b6ee09bd3e53ead7da694087f88bf2e5dc67a231ae">
+  <translation family="Rover" parameter="INS_ACC3_ID" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="8e62fefd5ae2cbbe4f7148f164a434f9285dfa0af2325fd97689590406e935d2" recordSha256="70f938bbbca98cf4f5b556b6ee09bd3e53ead7da694087f88bf2e5dc67a231ae">
     <english>Accelerometer3 sensor ID, taking into account its type, bus and instance</english>
     <chinese>3 号加速度计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
@@ -32208,7 +32208,7 @@
     <english>Accelerometer sensor ID, taking into account its type, bus and instance</english>
     <chinese>加速度计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Rover" parameter="INS_ACC_ID" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="5e1c0b203b6426981579e0b6aad22eedc0217702ce5f37a20a1688b7b032106f" recordSha256="d21016b6f6d421c430ee102c4af4d6fbcedab00044c7d309537a6150ed8de7cc">
+  <translation family="Rover" parameter="INS_ACC_ID" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="5e1c0b203b6426981579e0b6aad22eedc0217702ce5f37a20a1688b7b032106f" recordSha256="d21016b6f6d421c430ee102c4af4d6fbcedab00044c7d309537a6150ed8de7cc">
     <english>Accelerometer sensor ID, taking into account its type, bus and instance</english>
     <chinese>加速度计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
@@ -32216,7 +32216,7 @@
     <english>Gyro2 sensor ID, taking into account its type, bus and instance</english>
     <chinese>2 号陀螺仪传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Rover" parameter="INS_GYR2_ID" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="d5ddef549446c1b219ceefc6e2bc124a30cbfd4e1276f78042cf0cee2b41ea51" recordSha256="dc998ca620839e2ea97f90e725bc23dc288fb0d46f003e36a3c6abae2bbe2fec">
+  <translation family="Rover" parameter="INS_GYR2_ID" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="d5ddef549446c1b219ceefc6e2bc124a30cbfd4e1276f78042cf0cee2b41ea51" recordSha256="dc998ca620839e2ea97f90e725bc23dc288fb0d46f003e36a3c6abae2bbe2fec">
     <english>Gyro2 sensor ID, taking into account its type, bus and instance</english>
     <chinese>2 号陀螺仪传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
@@ -32224,7 +32224,7 @@
     <english>Gyro3 sensor ID, taking into account its type, bus and instance</english>
     <chinese>3 号陀螺仪传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Rover" parameter="INS_GYR3_ID" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="eafc6c5cc9b0a0e5a4d041a777dfb1b9ce1febffce2b15e56df660b23f126f1d" recordSha256="d77b15a0dd77a304741ab71b8777fc882929b21e72cbc7adedec45fd9917139d">
+  <translation family="Rover" parameter="INS_GYR3_ID" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="eafc6c5cc9b0a0e5a4d041a777dfb1b9ce1febffce2b15e56df660b23f126f1d" recordSha256="d77b15a0dd77a304741ab71b8777fc882929b21e72cbc7adedec45fd9917139d">
     <english>Gyro3 sensor ID, taking into account its type, bus and instance</english>
     <chinese>3 号陀螺仪传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
@@ -32240,7 +32240,7 @@
     <english>Gyro sensor ID, taking into account its type, bus and instance</english>
     <chinese>陀螺仪传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Rover" parameter="INS_GYR_ID" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="4099f4165d90dedaab631952345beba940e642b8feb1b52034f3a8b1f4b1cc71" recordSha256="030dfc2a5481c1c5e3cef940686d193fbe6244133b7c7dd1053f6ec1db7e580a">
+  <translation family="Rover" parameter="INS_GYR_ID" field="Description" versions="4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="4099f4165d90dedaab631952345beba940e642b8feb1b52034f3a8b1f4b1cc71" recordSha256="030dfc2a5481c1c5e3cef940686d193fbe6244133b7c7dd1053f6ec1db7e580a">
     <english>Gyro sensor ID, taking into account its type, bus and instance</english>
     <chinese>陀螺仪传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
@@ -40652,19 +40652,19 @@
     <english>GPS Node id for second-discovered GPS.</english>
     <chinese>第二个被检测到的 GPS 的节点编号。</chinese>
   </translation>
-  <translation family="Tracker" parameter="INS4_ACC_ID" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="5e1c0b203b6426981579e0b6aad22eedc0217702ce5f37a20a1688b7b032106f" recordSha256="9b5450db33af1122cd6dbee27ecff642ed770588b4cc81f009851c26dfd7cba2">
+  <translation family="Tracker" parameter="INS4_ACC_ID" field="Description" versions="4.5.7,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="5e1c0b203b6426981579e0b6aad22eedc0217702ce5f37a20a1688b7b032106f" recordSha256="9b5450db33af1122cd6dbee27ecff642ed770588b4cc81f009851c26dfd7cba2">
     <english>Accelerometer sensor ID, taking into account its type, bus and instance</english>
     <chinese>加速度计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Tracker" parameter="INS4_GYR_ID" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="4099f4165d90dedaab631952345beba940e642b8feb1b52034f3a8b1f4b1cc71" recordSha256="80c1658e4ffef6969ffeead236793ceaaf1573f5418500db74a77ca0d87e7936">
+  <translation family="Tracker" parameter="INS4_GYR_ID" field="Description" versions="4.5.7,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="4099f4165d90dedaab631952345beba940e642b8feb1b52034f3a8b1f4b1cc71" recordSha256="80c1658e4ffef6969ffeead236793ceaaf1573f5418500db74a77ca0d87e7936">
     <english>Gyro sensor ID, taking into account its type, bus and instance</english>
     <chinese>陀螺仪传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Tracker" parameter="INS5_ACC_ID" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="5e1c0b203b6426981579e0b6aad22eedc0217702ce5f37a20a1688b7b032106f" recordSha256="9a4d9b47f1a1cde7aaa2c8ecf7479674faee257628d61904ed18839eb5910889">
+  <translation family="Tracker" parameter="INS5_ACC_ID" field="Description" versions="4.5.7,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="5e1c0b203b6426981579e0b6aad22eedc0217702ce5f37a20a1688b7b032106f" recordSha256="9a4d9b47f1a1cde7aaa2c8ecf7479674faee257628d61904ed18839eb5910889">
     <english>Accelerometer sensor ID, taking into account its type, bus and instance</english>
     <chinese>加速度计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Tracker" parameter="INS5_GYR_ID" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="4099f4165d90dedaab631952345beba940e642b8feb1b52034f3a8b1f4b1cc71" recordSha256="8a7d6d100b495f726820588e5e01918cab4fc62721a4f24ff4d9d51a880edaf7">
+  <translation family="Tracker" parameter="INS5_GYR_ID" field="Description" versions="4.5.7,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="4099f4165d90dedaab631952345beba940e642b8feb1b52034f3a8b1f4b1cc71" recordSha256="8a7d6d100b495f726820588e5e01918cab4fc62721a4f24ff4d9d51a880edaf7">
     <english>Gyro sensor ID, taking into account its type, bus and instance</english>
     <chinese>陀螺仪传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
@@ -40672,7 +40672,7 @@
     <english>Accelerometer2 sensor ID, taking into account its type, bus and instance</english>
     <chinese>2 号加速度计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Tracker" parameter="INS_ACC2_ID" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="ebf10446347dbe5f4b2be1de1eb3a57756d96cd55dac2a3014911f13f580b884" recordSha256="543e7fab01ad54aad2e5c94381beaaee74def1ad08d5aa36db9d0a10dd5e35b0">
+  <translation family="Tracker" parameter="INS_ACC2_ID" field="Description" versions="4.5.7,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="ebf10446347dbe5f4b2be1de1eb3a57756d96cd55dac2a3014911f13f580b884" recordSha256="543e7fab01ad54aad2e5c94381beaaee74def1ad08d5aa36db9d0a10dd5e35b0">
     <english>Accelerometer2 sensor ID, taking into account its type, bus and instance</english>
     <chinese>2 号加速度计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
@@ -40680,7 +40680,7 @@
     <english>Accelerometer3 sensor ID, taking into account its type, bus and instance</english>
     <chinese>3 号加速度计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Tracker" parameter="INS_ACC3_ID" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="8e62fefd5ae2cbbe4f7148f164a434f9285dfa0af2325fd97689590406e935d2" recordSha256="70f938bbbca98cf4f5b556b6ee09bd3e53ead7da694087f88bf2e5dc67a231ae">
+  <translation family="Tracker" parameter="INS_ACC3_ID" field="Description" versions="4.5.7,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="8e62fefd5ae2cbbe4f7148f164a434f9285dfa0af2325fd97689590406e935d2" recordSha256="70f938bbbca98cf4f5b556b6ee09bd3e53ead7da694087f88bf2e5dc67a231ae">
     <english>Accelerometer3 sensor ID, taking into account its type, bus and instance</english>
     <chinese>3 号加速度计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
@@ -40692,7 +40692,7 @@
     <english>Accelerometer sensor ID, taking into account its type, bus and instance</english>
     <chinese>加速度计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Tracker" parameter="INS_ACC_ID" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="5e1c0b203b6426981579e0b6aad22eedc0217702ce5f37a20a1688b7b032106f" recordSha256="d21016b6f6d421c430ee102c4af4d6fbcedab00044c7d309537a6150ed8de7cc">
+  <translation family="Tracker" parameter="INS_ACC_ID" field="Description" versions="4.5.7,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="5e1c0b203b6426981579e0b6aad22eedc0217702ce5f37a20a1688b7b032106f" recordSha256="d21016b6f6d421c430ee102c4af4d6fbcedab00044c7d309537a6150ed8de7cc">
     <english>Accelerometer sensor ID, taking into account its type, bus and instance</english>
     <chinese>加速度计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
@@ -40700,7 +40700,7 @@
     <english>Gyro2 sensor ID, taking into account its type, bus and instance</english>
     <chinese>2 号陀螺仪传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Tracker" parameter="INS_GYR2_ID" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="d5ddef549446c1b219ceefc6e2bc124a30cbfd4e1276f78042cf0cee2b41ea51" recordSha256="dc998ca620839e2ea97f90e725bc23dc288fb0d46f003e36a3c6abae2bbe2fec">
+  <translation family="Tracker" parameter="INS_GYR2_ID" field="Description" versions="4.5.7,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="d5ddef549446c1b219ceefc6e2bc124a30cbfd4e1276f78042cf0cee2b41ea51" recordSha256="dc998ca620839e2ea97f90e725bc23dc288fb0d46f003e36a3c6abae2bbe2fec">
     <english>Gyro2 sensor ID, taking into account its type, bus and instance</english>
     <chinese>2 号陀螺仪传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
@@ -40708,7 +40708,7 @@
     <english>Gyro3 sensor ID, taking into account its type, bus and instance</english>
     <chinese>3 号陀螺仪传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Tracker" parameter="INS_GYR3_ID" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="eafc6c5cc9b0a0e5a4d041a777dfb1b9ce1febffce2b15e56df660b23f126f1d" recordSha256="d77b15a0dd77a304741ab71b8777fc882929b21e72cbc7adedec45fd9917139d">
+  <translation family="Tracker" parameter="INS_GYR3_ID" field="Description" versions="4.5.7,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="eafc6c5cc9b0a0e5a4d041a777dfb1b9ce1febffce2b15e56df660b23f126f1d" recordSha256="d77b15a0dd77a304741ab71b8777fc882929b21e72cbc7adedec45fd9917139d">
     <english>Gyro3 sensor ID, taking into account its type, bus and instance</english>
     <chinese>3 号陀螺仪传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
@@ -40720,7 +40720,7 @@
     <english>Gyro sensor ID, taking into account its type, bus and instance</english>
     <chinese>陀螺仪传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Tracker" parameter="INS_GYR_ID" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="4099f4165d90dedaab631952345beba940e642b8feb1b52034f3a8b1f4b1cc71" recordSha256="030dfc2a5481c1c5e3cef940686d193fbe6244133b7c7dd1053f6ec1db7e580a">
+  <translation family="Tracker" parameter="INS_GYR_ID" field="Description" versions="4.5.7,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="4099f4165d90dedaab631952345beba940e642b8feb1b52034f3a8b1f4b1cc71" recordSha256="030dfc2a5481c1c5e3cef940686d193fbe6244133b7c7dd1053f6ec1db7e580a">
     <english>Gyro sensor ID, taking into account its type, bus and instance</english>
     <chinese>陀螺仪传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>

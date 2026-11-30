@@ -363,8 +363,8 @@ internal static class Program
         const string digest = "143350e5806885fd34cd9c710cfbe6f9b758bee0260c5e081bfef6eab05e91fc";
         var context = Context("Tracker", release, build);
         var snapshot = store.Bundled(context);
-        Check(snapshot != null && snapshot.Partial && snapshot.MatchesReportedBuild && snapshot.Count == 2,
-            "only two reviewed Tracker statistics from the exact release");
+        Check(snapshot != null && snapshot.Partial && snapshot.MatchesReportedBuild && snapshot.Count == 12,
+            "Tracker exact release has two reviewed statistics and ten read-only INS device IDs");
         Check(snapshot.SourceSha256 == digest && snapshot.SourceUri == context.SourceUri, "original pinned Tracker source");
         Check(snapshot.Find("STAT_RESET") == null && snapshot.Find("STAT_FLTTIME") == null, "reset and unrelated fields remain outside this slice");
         Check(store.Bundled(Context("Tracker", "4.7.0")) == null, "next Tracker release cannot inherit this subset");
@@ -614,7 +614,7 @@ internal static class Program
             ["Plane-4.7.1"] = 793,
             ["Sub-4.7.1"] = 743,
             ["Rover-4.6.3"] = 1488,
-            ["Tracker-4.7.1"] = 2,
+            ["Tracker-4.7.1"] = 12,
             ["Copter-4.7.2"] = 1263,
             ["Plane-4.7.2"] = 1255,
             ["Copter-4.7.3"] = 2125,
@@ -626,7 +626,7 @@ internal static class Program
             ["Plane-4.4.4"] = 862,
             ["Plane-4.3.8"] = 804,
             ["Plane-4.1.7"] = 674,
-            ["Rover-4.7.2"] = 667,
+            ["Rover-4.7.2"] = 677,
             ["Rover-4.7.3"] = 1988,
             ["Rover-4.5.7"] = 1411,
             ["Rover-4.4.0"] = 784,
@@ -636,7 +636,7 @@ internal static class Program
             ["Sub-4.7.3"] = 2002,
             ["Sub-4.1.2"] = 361,
             ["Sub-4.0.3"] = 270,
-            ["Tracker-4.7.2"] = 386,
+            ["Tracker-4.7.2"] = 396,
             ["Tracker-4.7.3"] = 907,
             ["Tracker-4.6.3"] = 473,
             ["Tracker-4.5.7"] = 400
@@ -702,6 +702,20 @@ internal static class Program
             Check(device.SearchText.Contains("2 号气压计传感器的设备编号")
                 && catalog.Present(metadata472, "BARO_ALT_OFFSET", true) == null && catalog.Present(metadata472, "BARO_PRIMARY", true) == null,
                 family + " identifies the second barometer and keeps editable settings outside this description scope");
+        }
+        foreach (var context in new[] {
+            Context("Rover", "4.7.2", "fb773567"),
+            Context("Tracker", "4.7.1", "dbe79216"),
+            Context("Tracker", "4.7.2", "fb773567") })
+        {
+            var metadata = bundled.Bundled(context);
+            var gyro = catalog.Present(metadata, "INS_GYR2_ID", true);
+            var accelerometer = catalog.Present(metadata, "INS_ACC2_ID", true);
+            Check(gyro.Description.Contains("Gyro2 sensor ID") && gyro.SearchText.Contains("2 号陀螺仪传感器的设备编号")
+                && accelerometer.Description.Contains("Accelerometer2 sensor ID")
+                && accelerometer.SearchText.Contains("2 号加速度计传感器的设备编号")
+                && gyro.Units == "" && accelerometer.Units == "",
+                context.Family + " " + context.Version + " keeps the original inertial sensor ID descriptions and units");
         }
         var osdTemperatureBatteryScopes = new HashSet<string>
         {
