@@ -2174,7 +2174,10 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog fd = new OpenFileDialog())
             {
-                fd.Filter = "All Supported Types|*.txt;*.waypoints;*.shp;*.plan;*.kml";
+                var isMission = (MAVLink.MAV_MISSION_TYPE)cmb_missiontype.SelectedValue == MAVLink.MAV_MISSION_TYPE.MISSION;
+                fd.Filter = isMission
+                    ? "All Supported Types|*.txt;*.waypoints;*.shp;*.plan;*.kml"
+                    : UiText.Translate("All Supported Types") + "|*.txt;*.waypoints;*.shp;*.plan;*.kml;*.mission";
                 if (Directory.Exists(Settings.Instance["WPFileDirectory"] ?? ""))
                     fd.InitialDirectory = Settings.Instance["WPFileDirectory"];
                 DialogResult result = fd.ShowDialog();
@@ -2224,6 +2227,9 @@ namespace MissionPlanner.GCSViews
                             var format = MissionFile.ReadFile(file);
 
                             var cmds = MissionFile.ConvertToLocationwps(format);
+                            // The JSON converter prepends planned home for the ordinary mission importer.
+                            if (!isMission)
+                                cmds.RemoveAt(0);
 
                             processToScreen(cmds);
 
@@ -4698,7 +4704,7 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog fd = new OpenFileDialog())
             {
-                fd.Filter = "Fence (*.fen)|*.fen";
+                fd.Filter = UiText.Translate("Fence (*.fen)") + "|*.fen";
                 fd.ShowDialog();
                 if (File.Exists(fd.FileName))
                 {
@@ -4768,7 +4774,7 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog fd = new OpenFileDialog())
             {
-                fd.Filter = "Rally (*.ral)|*.ral";
+                fd.Filter = UiText.Translate("Rally (*.ral)") + "|*.ral";
                 fd.ShowDialog();
                 if (File.Exists(fd.FileName))
                 {
@@ -6372,7 +6378,7 @@ namespace MissionPlanner.GCSViews
 
             using (SaveFileDialog sf = new SaveFileDialog())
             {
-                sf.Filter = "Fence (*.fen)|*.fen";
+                sf.Filter = UiText.Translate("Fence (*.fen)") + "|*.fen";
                 var result = sf.ShowDialog();
                 if (sf.FileName != "" && result == DialogResult.OK)
                 {
@@ -6440,7 +6446,7 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
 
             using (SaveFileDialog sf = new SaveFileDialog())
             {
-                sf.Filter = "Rally (*.ral)|*.ral";
+                sf.Filter = UiText.Translate("Rally (*.ral)") + "|*.ral";
                 var result = sf.ShowDialog();
                 if (sf.FileName != "" && result == DialogResult.OK)
                 {
@@ -6475,7 +6481,10 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
         {
             using (SaveFileDialog fd = new SaveFileDialog())
             {
-                fd.Filter = "Mission|*.waypoints;*.txt|Mission JSON|*.mission";
+                fd.Filter = (MAVLink.MAV_MISSION_TYPE)cmb_missiontype.SelectedValue == MAVLink.MAV_MISSION_TYPE.MISSION
+                    ? "Mission|*.waypoints;*.txt|Mission JSON|*.mission"
+                    : UiText.Translate("Mission") + "|*.waypoints;*.txt|"
+                      + UiText.Translate("Mission JSON") + "|*.mission";
                 fd.DefaultExt = ".waypoints";
                 fd.InitialDirectory = Settings.Instance["WPFileDirectory"] ?? "";
                 fd.FileName = wpfilename;

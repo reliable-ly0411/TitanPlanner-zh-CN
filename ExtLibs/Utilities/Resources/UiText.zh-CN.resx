@@ -1029,6 +1029,10 @@
     <value>全部选项</value>
     <comment>"All Options"</comment>
   </data>
+  <data name="0b8e0b20fac9cacd91005232de99196cf2951ae0c6f09b8375f7b9591e06b486" xml:space="preserve">
+    <value>所有支持的类型</value>
+    <comment>"All Supported Types"</comment>
+  </data>
   <data name="92e16e11bd2d7ee2068058c0fdf377beea1d828df2b7a5ed825029775fd3acba" xml:space="preserve">
     <value>所有文件 (*.*)</value>
     <comment>"All files (*.*)"</comment>
@@ -5508,6 +5512,10 @@ Ctrl+O 从文件加载</value>
     <value>围栏</value>
     <comment>"Fence"</comment>
   </data>
+  <data name="42c0492c25fbdb6a4ae8e155259274635fa258cb85f3132dbc18cc161b62ba28" xml:space="preserve">
+    <value>围栏文件 (*.fen)</value>
+    <comment>"Fence (*.fen)"</comment>
+  </data>
   <data name="253ce27391a04a96ebf732266125616639664a12fc6f96a8df91b00729e020f4" xml:space="preserve">
     <value>启用地理围栏</value>
     <comment>"Fence Enable"</comment>
@@ -9626,6 +9634,10 @@ Ctrl+O 从文件加载</value>
     <value>任务指令</value>
     <comment>"Mission Commands"</comment>
   </data>
+  <data name="3b670e99dfa94c9f704055be6adc0561f655d8ec14d6fa30c59e65fee5002d10" xml:space="preserve">
+    <value>任务 JSON</value>
+    <comment>"Mission JSON"</comment>
+  </data>
   <data name="770a5a613e8014bbf79043bf7d031f1b922029600422f9cc8eaab01c15ea1083" xml:space="preserve">
     <value>Mission Planner（本地）</value>
     <comment>"Mission Planner (local)"</comment>
@@ -13190,6 +13202,10 @@ VLAN 标记</value>
   <data name="debfff9aeb72f58e8a5572c140459239d81fdf822a9a04d0a06feb10f41fe5b6" xml:space="preserve">
     <value>集结点</value>
     <comment>"Rally"</comment>
+  </data>
+  <data name="b45c2aa932646d95c60a3274304abec7a5aaf2651c78baa8597f0c9491e81ced" xml:space="preserve">
+    <value>集结点文件 (*.ral)</value>
+    <comment>"Rally (*.ral)"</comment>
   </data>
   <data name="da2c150f35eda36018193c8c85192c4c48a3fbff05d000802e82b7a774cd5cbf" xml:space="preserve">
     <value>集结点</value>
