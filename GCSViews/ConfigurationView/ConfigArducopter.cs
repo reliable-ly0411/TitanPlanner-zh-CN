@@ -18,11 +18,25 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private const int maximumSingleLineTooltipLength = 50;
         private static Hashtable tooltips = new Hashtable();
         private readonly Hashtable changes = new Hashtable();
+        private readonly Panel tuningContent;
         internal bool startup = true;
 
         public ConfigArducopter()
         {
             InitializeComponent();
+            // Keep version warnings in view while the tuning controls scroll independently.
+            SuspendLayout();
+            tuningContent = new Panel { Dock = DockStyle.Fill, AutoScroll = AutoScroll, TabStop = false };
+            foreach (var control in Controls.Cast<Control>().Where(control => control != lblUnitWarning).ToArray())
+                tuningContent.Controls.Add(control);
+            AutoScroll = false;
+            lblUnitWarning.Dock = DockStyle.Bottom;
+            lblUnitWarning.Padding = new Padding(4, 2, 4, 2);
+            Controls.Add(tuningContent);
+            tuningContent.BringToFront();
+            FitUnitWarning();
+            ResumeLayout();
+
             if (CultureInfo.CurrentUICulture.Name == "zh-CN")
             {
                 ConfigureOptionDisplay(TUNE, index =>
@@ -376,7 +390,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             var firmwareStr = MainV2.comPort.MAV.cs.firmware.ToString();
             var controlsToProcess = new System.Collections.Generic.List<(Control control, string paramName)>();
 
-            foreach (Control control1 in Controls)
+            foreach (Control control1 in tuningContent.Controls)
             {
                 foreach (Control control2 in control1.Controls)
                 {
@@ -702,8 +716,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void FitUnitWarning()
         {
-            int left = lblUnitWarning.Left - AutoScrollPosition.X;
-            lblUnitWarning.MaximumSize = new Size(Math.Max(1, ClientSize.Width - left - 8), 0);
+            lblUnitWarning.MaximumSize = new Size(Math.Max(1, ClientSize.Width), 0);
         }
 
         internal static string FormatUnitChangeWarning(string warning)
@@ -729,10 +742,17 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     lblUnitWarning.Text = UiText.Translate("Change in 4.7: ") + FormatUnitChangeWarning(warning);
                     lblUnitWarning.Visible = true;
                     lblUnitWarning.ForeColor = Color.Red;
+                    mnud.Leave += HideUnitWarning;
                     return;
                 }
             }
 
+            lblUnitWarning.Visible = false;
+        }
+
+        private void HideUnitWarning(object sender, EventArgs e)
+        {
+            ((Control)sender).Leave -= HideUnitWarning;
             lblUnitWarning.Visible = false;
         }
     }

@@ -290,6 +290,39 @@ namespace MissionPlannerTests.Controls
             });
         }
 
+        [TestMethod]
+        public void ExtendedTuningWarningStaysVisibleWhileTuningControlsScroll()
+        {
+            RunOnSta(() =>
+            {
+                const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+                using (var host = new Form { ClientSize = new Size(560, 380) })
+                using (var view = new ConfigArducopter { Dock = DockStyle.Fill })
+                {
+                    host.Controls.Add(view);
+                    host.Show();
+                    var type = typeof(ConfigArducopter);
+                    var warning = (Label)type.GetField("lblUnitWarning", fields).GetValue(view);
+                    var content = (Panel)type.GetField("tuningContent", fields).GetValue(view);
+
+                    warning.Text = "4.7 版本变更：ATC_ACCEL_R_MAX → ATC_ACC_R_MAX：单位由 cm/s/s 改为 m/s/s";
+                    warning.Visible = true;
+                    view.PerformLayout();
+                    var bounds = warning.Bounds;
+                    Assert.IsTrue(view.ClientRectangle.Contains(bounds));
+                    Assert.IsTrue(content.Bottom <= bounds.Top);
+
+                    content.AutoScrollPosition = new Point(100, 180);
+                    Assert.IsTrue(content.AutoScrollPosition.Y < 0);
+                    Assert.AreEqual(bounds, warning.Bounds);
+
+                    host.ClientSize = new Size(420, 300);
+                    Assert.IsTrue(view.ClientRectangle.Contains(warning.Bounds));
+                    Assert.IsTrue(content.Bottom <= warning.Top);
+                }
+            });
+        }
+
         private static void RunOnSta(Action action)
         {
             Exception failure = null;
