@@ -51,6 +51,7 @@ namespace MissionPlanner
         {
             lock (messageGenerationLock)
             {
+                Interlocked.Exchange(ref px4LiveEvents, new Px4LiveEvents()).Close();
                 firmwareSpeechProof = new FirmwareSpeechSourceProof();
                 speechStatusText = new SpeechStatusTextAssembler();
                 Volatile.Write(ref messageDisplay, new MessageDisplayContext());
@@ -440,6 +441,7 @@ namespace MissionPlanner
 
         private BinaryReader _logplaybackfile;
         private Px4EventPlayback px4EventPlayback;
+        private Px4LiveEvents px4LiveEvents = new Px4LiveEvents();
 
         public DateTime lastlogread { get; set; }
         public DateTime lastlogreadwall { get; set; }
@@ -4822,6 +4824,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
 
             await readlock.WaitAsync().ConfigureAwait(false);
             var eventPlayback = Volatile.Read(ref px4EventPlayback);
+            var liveEvents = Volatile.Read(ref px4LiveEvents);
             MessageDisplayContext displayGeneration;
             FirmwareSpeechSourceProof speechProofGeneration;
             SpeechStatusTextAssembler speechAssemblerGeneration;
@@ -5281,6 +5284,12 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                     }
                 }
 
+                if (!logreadmode && ReferenceEquals(liveEvents, Volatile.Read(ref px4LiveEvents)))
+                {
+                    bool requestEvents = _openComplete && !ReadOnly && !giveComport && sysid <= byte.MaxValue;
+                    liveEvents.Observe(message, this, requestEvents);
+                }
+
                 // update packet loss statistics
                 if (!logreadmode && MAVlist[sysid, compid].packetlosttimer.AddSeconds(5) < DateTime.UtcNow)
                 {
@@ -5604,6 +5613,39 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
             foreach (var late in assembler.TakeExpired())
                 ProcessStatusText(late.sysid, late.compid, late.severity, late.text, displayGeneration,
                     speechProofGeneration, null, default, false);
+        }
+
+        internal bool SendPx4EventRequest(Px4LiveEvents context, MAVLINK_MSG_ID id, object request, uint system, byte component)
+        {
+            if (!ReferenceEquals(context, Volatile.Read(ref px4LiveEvents)) || BaseStream?.IsOpen != true || logreadmode || ReadOnly)
+                return false;
+            try
+            {
+                generatePacket(id, request, system, component, forcemavlink2: true);
+                return true;
+            }
+            catch (Exception ex) when (ex is IOException || ex is InvalidOperationException || ex is TimeoutException)
+            {
+                log.Debug("PX4 Events request could not be sent.", ex);
+                return false;
+            }
+        }
+
+        internal void ShowPx4LiveEvent(Px4LiveEvents context, MAVLinkMessage packet,
+            (string message, byte severity, string translation) item)
+        {
+            if (item.message == null || !ReferenceEquals(context, Volatile.Read(ref px4LiveEvents)))
+                return;
+            var display = Volatile.Read(ref messageDisplay);
+            var rows = MAVlist[packet.sysid, packet.compid].cs.messages;
+            var row = (packet.rxtime.ToLocalTime(), item.message, item.severity);
+            lock (rows)
+            {
+                if (item.translation != null)
+                    display.RememberReviewed(rows, row, () => UiText.Translate(item.translation));
+                rows.Add(row);
+                while (rows.Count > 1000) rows.RemoveAt(0);
+            }
         }
 
         private void ProcessStatusText(uint sysid, byte compid, byte severity, string logdata,

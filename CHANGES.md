@@ -35,9 +35,9 @@ The first intervals for periodic custom speech and low-speed alerts use the same
 
 Windows ground station settings offer installed Microsoft Chinese voices, automatic fallback, and a preview that yields to alerts. Enhanced Chinese speech uses localized mode vocabulary and telemetry templates, with source-matched firmware announcements, including PX4 1.17.0 quadrotor GNSS quality, sensor diagnostics and EKF2 preflight alerts, and the original MAVLink message retained in the log.
 
-## PX4 event replay
+## PX4 events
 
-Flight Data Messages shows recorded PX4 events in TLogs. Matching local firmware metadata supplies the original diagnostics and values, and enhanced Simplified Chinese adds reviewed translations.
+Flight Data Messages shows live and recorded PX4 events with verified firmware metadata and reviewed Simplified Chinese annotations. Live connections can recover missing events, and cached firmware metadata is available for offline TLog playback.
 
 ## Enhanced Chinese display
 
