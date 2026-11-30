@@ -643,7 +643,9 @@ namespace MissionPlanner
 
         private static inputboxreturn CommsBaseOnInputBoxShow(string title, string prompttext, ref string text)
         {
-            var ans = InputBox.Show(title, prompttext, ref text);
+            var ans = title == "Listern Port"
+                ? InputBox.ShowLocalized(title, prompttext, ref text)
+                : InputBox.Show(title, prompttext, ref text);
 
             if (ans == DialogResult.Cancel || ans == DialogResult.Abort)
                 return inputboxreturn.Cancel;
