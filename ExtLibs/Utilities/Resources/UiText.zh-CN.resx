@@ -620,6 +620,14 @@
     <value>AHRS 自动微调</value>
     <comment>"AHRS AutoTrim"</comment>
   </data>
+  <data name="17d9eb795d390dcb7ee6a4dee4be6e2a65b2321690a53435069adc115b8292ad" xml:space="preserve">
+    <value>AHRS：当前使用 DCM</value>
+    <comment>"AHRS: DCM active"</comment>
+  </data>
+  <data name="6170f45e5c01081ae6f63eb6c6175e2ce11822486c61513510fcf249416e6f6e" xml:space="preserve">
+    <value>AHRS：当前使用 EKF3</value>
+    <comment>"AHRS: EKF3 active"</comment>
+  </data>
   <data name="3df70e58a079ab7c0ffd88c9d6f70efcd518cf9e1a8f11080a6f1fd3e599e7ec" xml:space="preserve">
     <value>无旋转</value>
     <comment>"AHRS_ORIENTATION: None"</comment>
