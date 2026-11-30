@@ -371436,6 +371436,38 @@
             <field name="RebootRequired">True</field>
           </param>
         </parameters>
+        <parameters name="BARO">
+          <param humanName="Baro ID" name="BARO1_DEVID" documentation="Barometer sensor ID, taking into account its type, bus and instance" user="Advanced">
+            <field name="ReadOnly">True</field>
+          </param>
+          <param humanName="Ground Pressure" name="BARO1_GND_PRESS" documentation="calibrated ground pressure in Pascals" user="Advanced">
+            <field name="Units">Pa</field>
+            <field name="UnitText">pascal</field>
+            <field name="Increment">1</field>
+            <field name="ReadOnly">True</field>
+            <field name="Volatile">True</field>
+          </param>
+          <param humanName="Baro ID2" name="BARO2_DEVID" documentation="Barometer2 sensor ID, taking into account its type, bus and instance" user="Advanced">
+            <field name="ReadOnly">True</field>
+          </param>
+          <param humanName="Ground Pressure" name="BARO2_GND_PRESS" documentation="calibrated ground pressure in Pascals" user="Advanced">
+            <field name="Units">Pa</field>
+            <field name="UnitText">pascal</field>
+            <field name="Increment">1</field>
+            <field name="ReadOnly">True</field>
+            <field name="Volatile">True</field>
+          </param>
+          <param humanName="Baro ID3" name="BARO3_DEVID" documentation="Barometer3 sensor ID, taking into account its type, bus and instance" user="Advanced">
+            <field name="ReadOnly">True</field>
+          </param>
+          <param humanName="Absolute Pressure" name="BARO3_GND_PRESS" documentation="calibrated ground pressure in Pascals" user="Advanced">
+            <field name="Units">Pa</field>
+            <field name="UnitText">pascal</field>
+            <field name="Increment">1</field>
+            <field name="ReadOnly">True</field>
+            <field name="Volatile">True</field>
+          </param>
+        </parameters>
       </libraries>
     </paramfile>
   </release>
@@ -382213,6 +382245,38 @@
             <field name="Range">2 500</field>
             <field name="Increment">1</field>
             <field name="RebootRequired">True</field>
+          </param>
+        </parameters>
+        <parameters name="BARO">
+          <param humanName="Baro ID" name="BARO1_DEVID" documentation="Barometer sensor ID, taking into account its type, bus and instance" user="Advanced">
+            <field name="ReadOnly">True</field>
+          </param>
+          <param humanName="Ground Pressure" name="BARO1_GND_PRESS" documentation="calibrated ground pressure in Pascals" user="Advanced">
+            <field name="Units">Pa</field>
+            <field name="UnitText">pascal</field>
+            <field name="Increment">1</field>
+            <field name="ReadOnly">True</field>
+            <field name="Volatile">True</field>
+          </param>
+          <param humanName="Baro ID2" name="BARO2_DEVID" documentation="Barometer2 sensor ID, taking into account its type, bus and instance" user="Advanced">
+            <field name="ReadOnly">True</field>
+          </param>
+          <param humanName="Ground Pressure" name="BARO2_GND_PRESS" documentation="calibrated ground pressure in Pascals" user="Advanced">
+            <field name="Units">Pa</field>
+            <field name="UnitText">pascal</field>
+            <field name="Increment">1</field>
+            <field name="ReadOnly">True</field>
+            <field name="Volatile">True</field>
+          </param>
+          <param humanName="Baro ID3" name="BARO3_DEVID" documentation="Barometer3 sensor ID, taking into account its type, bus and instance" user="Advanced">
+            <field name="ReadOnly">True</field>
+          </param>
+          <param humanName="Absolute Pressure" name="BARO3_GND_PRESS" documentation="calibrated ground pressure in Pascals" user="Advanced">
+            <field name="Units">Pa</field>
+            <field name="UnitText">pascal</field>
+            <field name="Increment">1</field>
+            <field name="ReadOnly">True</field>
+            <field name="Volatile">True</field>
           </param>
         </parameters>
       </libraries>

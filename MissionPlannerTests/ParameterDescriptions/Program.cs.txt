@@ -626,7 +626,7 @@ internal static class Program
             ["Plane-4.4.4"] = 862,
             ["Plane-4.3.8"] = 804,
             ["Plane-4.1.7"] = 674,
-            ["Rover-4.7.2"] = 661,
+            ["Rover-4.7.2"] = 667,
             ["Rover-4.7.3"] = 1988,
             ["Rover-4.5.7"] = 1411,
             ["Rover-4.4.0"] = 784,
@@ -636,7 +636,7 @@ internal static class Program
             ["Sub-4.7.3"] = 2002,
             ["Sub-4.1.2"] = 361,
             ["Sub-4.0.3"] = 270,
-            ["Tracker-4.7.2"] = 380,
+            ["Tracker-4.7.2"] = 386,
             ["Tracker-4.7.3"] = 907,
             ["Tracker-4.6.3"] = 473,
             ["Tracker-4.5.7"] = 400
@@ -685,15 +685,23 @@ internal static class Program
         }
         foreach (var family in new[] { "Rover", "Tracker" })
         {
-            var log472 = bundled.Bundled(Context(family, "4.7.2", "fb773567"));
-            var buffer = catalog.Present(log472, "LOG_FILE_BUFSIZE", true);
-            var rate = catalog.Present(log472, "LOG_DARM_RATEMAX", true);
+            var metadata472 = bundled.Bundled(Context(family, "4.7.2", "fb773567"));
+            var buffer = catalog.Present(metadata472, "LOG_FILE_BUFSIZE", true);
+            var rate = catalog.Present(metadata472, "LOG_DARM_RATEMAX", true);
             Check(buffer.Description.Contains("The File and Block backends") && buffer.SearchText.Contains("缓冲区上限以 KiB 计")
-                && log472.Find("LOG_FILE_BUFSIZE").Units == "KiB" && log472.Find("LOG_FILE_BUFSIZE").Range == "4 200",
+                && metadata472.Find("LOG_FILE_BUFSIZE").Units == "KiB" && metadata472.Find("LOG_FILE_BUFSIZE").Range == "4 200",
                 family + " wraps the reviewed logger buffer help around the original range and units");
             Check(rate.SearchText.Contains("沿用各后端通常的限速设置")
-                && catalog.Present(log472, "LOG_DISARMED", true) == null && catalog.Present(log472, "LOG_REPLAY", true) == null,
+                && catalog.Present(metadata472, "LOG_DISARMED", true) == null && catalog.Present(metadata472, "LOG_REPLAY", true) == null,
                 family + " preserves the reviewed zero-rate meaning and does not register unreviewed logger help");
+            var pressure = catalog.Present(metadata472, "BARO1_GND_PRESS", true);
+            var device = catalog.Present(metadata472, "BARO2_DEVID", true);
+            Check(pressure.Description.Contains("calibrated ground pressure in Pascals")
+                && pressure.SearchText.Contains("校准后的地面气压") && metadata472.Find("BARO1_GND_PRESS").Units == "Pa",
+                family + " preserves the calibrated ground pressure help and original unit");
+            Check(device.SearchText.Contains("2 号气压计传感器的设备编号")
+                && catalog.Present(metadata472, "BARO_ALT_OFFSET", true) == null && catalog.Present(metadata472, "BARO_PRIMARY", true) == null,
+                family + " identifies the second barometer and keeps editable settings outside this description scope");
         }
         var osdTemperatureBatteryScopes = new HashSet<string>
         {
