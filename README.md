@@ -14,7 +14,7 @@ Windows 紧凑窗口中的飞行数据操作页可使用内部滚动条查看下
 
 规划航点表按显示缩放和换行文字调整表头高度。
 
-Enhanced Chinese includes bilingual Copter and Plane/QuadPlane parameter descriptions, including OSD, telemetry and diagnostic descriptions in 4.7.2 and 4.7.3, version-scoped offline metadata, and Chinese search. Copter, Plane/QuadPlane, Rover, Sub and Tracker 4.7.2 include reviewed serial protocol and baud-rate descriptions. Rover and Tracker 4.7.2 also include bilingual log backend descriptions. See [scope, sources and validation](docs/parameter-descriptions.zh-CN.md); unsupported or changed descriptions retain English.
+Enhanced Chinese includes bilingual Copter and Plane/QuadPlane parameter descriptions, including OSD, telemetry and diagnostic descriptions in 4.7.2 and 4.7.3, version-scoped offline metadata, and Chinese search. Copter, Plane/QuadPlane, Rover, Sub and Tracker 4.7.2 include reviewed serial protocol and baud-rate descriptions. Rover and Tracker 4.7.2 also include bilingual log backend and read-only barometer descriptions. See [scope, sources and validation](docs/parameter-descriptions.zh-CN.md); unsupported or changed descriptions retain English.
 
 # TitanPlanner-zh-CN
 

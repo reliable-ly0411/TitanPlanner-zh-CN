@@ -31528,27 +31528,27 @@
     <english>Airspeed sensor ID, taking into account its type, bus and instance</english>
     <chinese>空速传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Rover" parameter="BARO1_DEVID" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="ac0c83c6f8e60a7308f0583d344d4f1307894f4eb09eeba3dd841d44ff279192" recordSha256="780e5d7ba504c9ffc440d4664348141fcf51c63725b472ed7ead2032e24d52dd">
+  <translation family="Rover" parameter="BARO1_DEVID" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="ac0c83c6f8e60a7308f0583d344d4f1307894f4eb09eeba3dd841d44ff279192" recordSha256="780e5d7ba504c9ffc440d4664348141fcf51c63725b472ed7ead2032e24d52dd">
     <english>Barometer sensor ID, taking into account its type, bus and instance</english>
     <chinese>气压计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Rover" parameter="BARO1_GND_PRESS" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="3513e9bcb8523ca39db7853c9b71b750497cb5ab7a57908200fdd27eb1ecadff" recordSha256="c52350989ef3d793e01f39ff8d52ef553224080adc78e4fdebbd65f13e6720e4">
+  <translation family="Rover" parameter="BARO1_GND_PRESS" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="3513e9bcb8523ca39db7853c9b71b750497cb5ab7a57908200fdd27eb1ecadff" recordSha256="c52350989ef3d793e01f39ff8d52ef553224080adc78e4fdebbd65f13e6720e4">
     <english>calibrated ground pressure in Pascals</english>
     <chinese>校准后的地面气压（帕）。</chinese>
   </translation>
-  <translation family="Rover" parameter="BARO2_DEVID" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="f4d6275cf88a37ee40bc121bdf9d4702448237d6a65bda0e3f3bd69c410b25d0" recordSha256="593b8362a582cd06857bf3bc9f79c79263064590defc2805a2268f71df198288">
+  <translation family="Rover" parameter="BARO2_DEVID" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="f4d6275cf88a37ee40bc121bdf9d4702448237d6a65bda0e3f3bd69c410b25d0" recordSha256="593b8362a582cd06857bf3bc9f79c79263064590defc2805a2268f71df198288">
     <english>Barometer2 sensor ID, taking into account its type, bus and instance</english>
     <chinese>2 号气压计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Rover" parameter="BARO2_GND_PRESS" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="3513e9bcb8523ca39db7853c9b71b750497cb5ab7a57908200fdd27eb1ecadff" recordSha256="fea7ab5b707cc099b008bba86787c280293aed6b4d3914007defd1d62f73344d">
+  <translation family="Rover" parameter="BARO2_GND_PRESS" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="3513e9bcb8523ca39db7853c9b71b750497cb5ab7a57908200fdd27eb1ecadff" recordSha256="fea7ab5b707cc099b008bba86787c280293aed6b4d3914007defd1d62f73344d">
     <english>calibrated ground pressure in Pascals</english>
     <chinese>校准后的地面气压（帕）。</chinese>
   </translation>
-  <translation family="Rover" parameter="BARO3_DEVID" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="c41498787095100a1632d39dfdb3cfc8cc9b90094776e8054a221e7deb851c2f" recordSha256="8d3d608b1572852b4a34db786292c7e1c29d203ba0b0cd5067e6d5edcee64451">
+  <translation family="Rover" parameter="BARO3_DEVID" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="c41498787095100a1632d39dfdb3cfc8cc9b90094776e8054a221e7deb851c2f" recordSha256="8d3d608b1572852b4a34db786292c7e1c29d203ba0b0cd5067e6d5edcee64451">
     <english>Barometer3 sensor ID, taking into account its type, bus and instance</english>
     <chinese>3 号气压计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Rover" parameter="BARO3_GND_PRESS" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.3" englishSha256="3513e9bcb8523ca39db7853c9b71b750497cb5ab7a57908200fdd27eb1ecadff" recordSha256="5c0cdb5863bceb8417d11869285a69e8da146b42677238fae1c82c6e37d50bbe">
+  <translation family="Rover" parameter="BARO3_GND_PRESS" field="Description" versions="4.1.5,4.2.3,4.4.0,4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="3513e9bcb8523ca39db7853c9b71b750497cb5ab7a57908200fdd27eb1ecadff" recordSha256="5c0cdb5863bceb8417d11869285a69e8da146b42677238fae1c82c6e37d50bbe">
     <english>calibrated ground pressure in Pascals</english>
     <chinese>校准后的地面气压（帕）。</chinese>
   </translation>
@@ -40016,27 +40016,27 @@
     <english>Airspeed sensor ID, taking into account its type, bus and instance</english>
     <chinese>空速传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Tracker" parameter="BARO1_DEVID" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="ac0c83c6f8e60a7308f0583d344d4f1307894f4eb09eeba3dd841d44ff279192" recordSha256="780e5d7ba504c9ffc440d4664348141fcf51c63725b472ed7ead2032e24d52dd">
+  <translation family="Tracker" parameter="BARO1_DEVID" field="Description" versions="4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="ac0c83c6f8e60a7308f0583d344d4f1307894f4eb09eeba3dd841d44ff279192" recordSha256="780e5d7ba504c9ffc440d4664348141fcf51c63725b472ed7ead2032e24d52dd">
     <english>Barometer sensor ID, taking into account its type, bus and instance</english>
     <chinese>气压计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Tracker" parameter="BARO1_GND_PRESS" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="3513e9bcb8523ca39db7853c9b71b750497cb5ab7a57908200fdd27eb1ecadff" recordSha256="c52350989ef3d793e01f39ff8d52ef553224080adc78e4fdebbd65f13e6720e4">
+  <translation family="Tracker" parameter="BARO1_GND_PRESS" field="Description" versions="4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="3513e9bcb8523ca39db7853c9b71b750497cb5ab7a57908200fdd27eb1ecadff" recordSha256="c52350989ef3d793e01f39ff8d52ef553224080adc78e4fdebbd65f13e6720e4">
     <english>calibrated ground pressure in Pascals</english>
     <chinese>校准后的地面气压（帕）。</chinese>
   </translation>
-  <translation family="Tracker" parameter="BARO2_DEVID" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="f4d6275cf88a37ee40bc121bdf9d4702448237d6a65bda0e3f3bd69c410b25d0" recordSha256="593b8362a582cd06857bf3bc9f79c79263064590defc2805a2268f71df198288">
+  <translation family="Tracker" parameter="BARO2_DEVID" field="Description" versions="4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="f4d6275cf88a37ee40bc121bdf9d4702448237d6a65bda0e3f3bd69c410b25d0" recordSha256="593b8362a582cd06857bf3bc9f79c79263064590defc2805a2268f71df198288">
     <english>Barometer2 sensor ID, taking into account its type, bus and instance</english>
     <chinese>2 号气压计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Tracker" parameter="BARO2_GND_PRESS" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="3513e9bcb8523ca39db7853c9b71b750497cb5ab7a57908200fdd27eb1ecadff" recordSha256="fea7ab5b707cc099b008bba86787c280293aed6b4d3914007defd1d62f73344d">
+  <translation family="Tracker" parameter="BARO2_GND_PRESS" field="Description" versions="4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="3513e9bcb8523ca39db7853c9b71b750497cb5ab7a57908200fdd27eb1ecadff" recordSha256="fea7ab5b707cc099b008bba86787c280293aed6b4d3914007defd1d62f73344d">
     <english>calibrated ground pressure in Pascals</english>
     <chinese>校准后的地面气压（帕）。</chinese>
   </translation>
-  <translation family="Tracker" parameter="BARO3_DEVID" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="c41498787095100a1632d39dfdb3cfc8cc9b90094776e8054a221e7deb851c2f" recordSha256="8d3d608b1572852b4a34db786292c7e1c29d203ba0b0cd5067e6d5edcee64451">
+  <translation family="Tracker" parameter="BARO3_DEVID" field="Description" versions="4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="c41498787095100a1632d39dfdb3cfc8cc9b90094776e8054a221e7deb851c2f" recordSha256="8d3d608b1572852b4a34db786292c7e1c29d203ba0b0cd5067e6d5edcee64451">
     <english>Barometer3 sensor ID, taking into account its type, bus and instance</english>
     <chinese>3 号气压计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
   </translation>
-  <translation family="Tracker" parameter="BARO3_GND_PRESS" field="Description" versions="4.5.7,4.6.3,4.7.3" englishSha256="3513e9bcb8523ca39db7853c9b71b750497cb5ab7a57908200fdd27eb1ecadff" recordSha256="5c0cdb5863bceb8417d11869285a69e8da146b42677238fae1c82c6e37d50bbe">
+  <translation family="Tracker" parameter="BARO3_GND_PRESS" field="Description" versions="4.5.7,4.6.3,4.7.2,4.7.3" englishSha256="3513e9bcb8523ca39db7853c9b71b750497cb5ab7a57908200fdd27eb1ecadff" recordSha256="5c0cdb5863bceb8417d11869285a69e8da146b42677238fae1c82c6e37d50bbe">
     <english>calibrated ground pressure in Pascals</english>
     <chinese>校准后的地面气压（帕）。</chinese>
   </translation>

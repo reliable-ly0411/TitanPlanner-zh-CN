@@ -192,10 +192,10 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(38590, len(descriptions))
+        self.assertEqual(38602, len(descriptions))
         self.assertEqual(9578, len({(f, p) for f, v, p in descriptions}))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
-        self.assertEqual({'Copter': 1263, 'Plane': 1255, 'Rover': 661, 'Sub': 1285, 'Tracker': 380},
+        self.assertEqual({'Copter': 1263, 'Plane': 1255, 'Rover': 667, 'Sub': 1285, 'Tracker': 386},
                          descriptions_472)
         expected_serial = {f'SERIAL{port}_{field}' for port in range(7) for field in ('PROTOCOL', 'BAUD')}
         for family in descriptions_472:
@@ -216,6 +216,7 @@ class ParameterCatalogTests(unittest.TestCase):
         expected_log = {'LOG_BACKEND_TYPE', 'LOG_FILE_BUFSIZE', 'LOG_FILE_DSRMROT', 'LOG_MAV_BUFSIZE',
                         'LOG_FILE_TIMEOUT', 'LOG_FILE_MB_FREE', 'LOG_FILE_RATEMAX', 'LOG_MAV_RATEMAX',
                         'LOG_BLK_RATEMAX', 'LOG_DARM_RATEMAX', 'LOG_MAX_FILES'}
+        expected_baro = {f'BARO{sensor}_{field}' for sensor in range(1, 4) for field in ('DEVID', 'GND_PRESS')}
         for family in ('Rover', 'Tracker'):
             scope = self.bundle.find(f"release[@family='{family}'][@version='4.7.2']")
             log_group = scope.findall("paramfile/libraries/parameters[@name='LOG']/param")
@@ -223,6 +224,11 @@ class ParameterCatalogTests(unittest.TestCase):
             keys = {p for f, v, p in descriptions if f == family and v == '4.7.2'}
             self.assertTrue(expected_log <= keys)
             self.assertFalse({'LOG_DISARMED', 'LOG_REPLAY'} & keys)
+            baro_group = scope.findall("paramfile/libraries/parameters[@name='BARO']/param")
+            self.assertEqual(expected_baro, {p.get('name') for p in baro_group})
+            self.assertTrue(all(p.findtext("field[@name='ReadOnly']") == 'True' for p in baro_group))
+            self.assertTrue(expected_baro <= keys)
+            self.assertFalse({'BARO_ALT_OFFSET', 'BARO_PRIMARY', 'BARO_OPTIONS'} & keys)
         for note in notes:
             if '4.7.2' in note['versions']:
                 self.assertTrue(set(note['versions']) - {'4.7.2'})
