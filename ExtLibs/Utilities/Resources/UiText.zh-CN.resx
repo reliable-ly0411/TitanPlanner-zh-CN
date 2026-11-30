@@ -2280,6 +2280,10 @@
     <value>按钮 </value>
     <comment>"But "</comment>
   </data>
+  <data name="d452583a74d0e772db89d8f783831098869148222427750bedecc4a1b50380b5" xml:space="preserve">
+    <value>按键</value>
+    <comment>"Buttons"</comment>
+  </data>
   <data name="bcc315bb648d9dd1211018a1fc1ed6ca723bd0ad84a6d19e5554991ac6f01a93" xml:space="preserve">
     <value>字节/秒</value>
     <comment>"Bytes/s"</comment>
@@ -8637,6 +8641,14 @@ Ctrl+O 从文件加载</value>
     <value>游戏杆</value>
     <comment>"Joystick"</comment>
   </data>
+  <data name="0a889ef3226bdc516509f58b69028e049a7541cc7442d2ee8bd739d8b2e87168" xml:space="preserve">
+    <value>游戏杆输入</value>
+    <comment>"Joystick inputs"</comment>
+  </data>
+  <data name="50be92607279dec9c89ab0685faced25df0d20bbf648bb300d56ca9220b64b6a" xml:space="preserve">
+    <value>未检测到游戏杆。请插入设备，然后在上方选择。</value>
+    <comment>"Joystick not found. Plug it in, then choose it above."</comment>
+  </data>
   <data name="cdbe4d5b385e606f80a476abc200e528a1c19f72b2e4888bb21e23cc0578a108" xml:space="preserve">
     <value>跳转到标签</value>
     <comment>"Jump To Tag"</comment>
@@ -13017,6 +13029,10 @@ VLAN 标记</value>
     <value>遥控短时失联保护已触发</value>
     <comment>"RC Short Failsafe On"</comment>
   </data>
+  <data name="54c91c485edcd36960616d57fec092f6bdfbbacbcf95407c5656080dce1adf44" xml:space="preserve">
+    <value>RC 通道</value>
+    <comment>"RC channels"</comment>
+  </data>
   <data name="c9200dfee12942557ec0e1b8e00a32d4489c01f487f1ca04083dcb0e5b64b051" xml:space="preserve">
     <value>RC 输入</value>
     <comment>"RC input"</comment>
@@ -14269,6 +14285,10 @@ gps_point：跟踪单个地面点</value>
     <value>使用 NTRIP 1.0 协议？</value>
     <comment>"Send NTRIP protocol v1.0 ?"</comment>
   </data>
+  <data name="c248bc2f0c640ae0da0a9a6f1d75550741cb39dad9938624074124f1d1d089e7" xml:space="preserve">
+    <value>发送频率 (Hz)</value>
+    <comment>"Send Rate (Hz)"</comment>
+  </data>
   <data name="51e2c6ebf432371dc18f18ccfe97866cad97082e876bfe82eea3a947aa77ccfd" xml:space="preserve">
     <value>发送消息并保存在飞行器日志中</value>
     <comment>"Send message to be saved in vehicle log"</comment>
@@ -14677,6 +14697,10 @@ gps_point：跟踪单个地面点</value>
   <data name="757a3ab6fd183396647eaecc827b19e4cc2488ecfafbc1215ffb0adb7d88f06b" xml:space="preserve">
     <value>显示参数编辑器</value>
     <comment>"Show the parameter editor"</comment>
+  </data>
+  <data name="581d3e398f9f023e7379767dbc7688519c2856b4376402e4d4f0b2ea32f44a83" xml:space="preserve">
+    <value>检测到游戏杆后显示。</value>
+    <comment>"Shown once the joystick is found."</comment>
   </data>
   <data name="0de350f12e4f282ddc0bb5a73db0ba979272231f7dd52d149610b68ed60e76d8" xml:space="preserve">
     <value>Shapefile 转多边形</value>
