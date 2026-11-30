@@ -46,7 +46,7 @@ namespace CANLogExtract
         private void but_Click(object sender, EventArgs e)
         {
             OpenFileDialog ofd = new OpenFileDialog();
-            ofd.Filter = "can file|*.can";
+            ofd.Filter = UiText.Translate("can file") + "|*.can";
 
             if (ofd.ShowDialog() == DialogResult.OK)
             {

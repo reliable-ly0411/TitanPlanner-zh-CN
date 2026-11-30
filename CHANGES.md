@@ -23,6 +23,8 @@ Enhanced Chinese field selection describes the three gimbal angles in degrees wh
 
 The HUD and tuning field pickers share the reviewed telemetry descriptions used by the QuickView editor in enhanced Chinese. Enhanced Chinese also localizes their search prompt and the tuning chart switch and tooltip. The tuning chart persists checks and removals. Column widths are measured from the original field keys in all languages.
 
+Enhanced Simplified Chinese localizes the API sharing prompts and the CAN and BIN log file pickers opened from the Flight Data map menu.
+
 ## SD card formatting confirmation
 
 Formatting the flight controller SD card requires explicit confirmation, with Cancel selected by default.
