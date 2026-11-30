@@ -109,6 +109,26 @@
     <value> - 运行 </value>
     <comment>" - Run "</comment>
   </data>
+  <data name="797ddf6cc67f8dd30d3953d639249d1535465ec0c0f8420c21874efb54595b49" xml:space="preserve">
+    <value> = 失败 - </value>
+    <comment>" = FAIL - "</comment>
+  </data>
+  <data name="8673ab278b0813902d6110c4472687e209fa00ad042222248450e8420de00298" xml:space="preserve">
+    <value> = 通过 - </value>
+    <comment>" = GOOD - "</comment>
+  </data>
+  <data name="685e008647578ac462527e94786c1ecc8b89aab7fbf62999f30011a353cb9093" xml:space="preserve">
+    <value> = 不适用 - </value>
+    <comment>" = NA - "</comment>
+  </data>
+  <data name="255072702151bd0959a2cc8eeadd358e8c8b7f1f9d30baedcaa883a1327788c4" xml:space="preserve">
+    <value> = 未知 - </value>
+    <comment>" = UNKNOWN - "</comment>
+  </data>
+  <data name="594e19495dba583d903e05fbef0c8db37dfbffb985f16fd3db5daddfd767dbfb" xml:space="preserve">
+    <value> = 警告 - </value>
+    <comment>" = WARN - "</comment>
+  </data>
   <data name="65617801f19a871ce8d3da3d8266bda2822ac412972a91532a7ce1b448ccf7c3" xml:space="preserve">
     <value> 方位角： </value>
     <comment>" AZ: "</comment>
@@ -9109,6 +9129,20 @@ Ctrl+O 从文件加载</value>
   <data name="a10960c6002f6b71bb8cf5f4d40bde0250b5c9de437aef8cf35bd9929829750f" xml:space="preserve">
     <value>日志</value>
     <comment>"Log Downloader"</comment>
+  </data>
+  <data name="a5109c5ad4128ee96c2863fcf8f269ade9cbe17484bc6f9b98b2228786d154b1" xml:space="preserve">
+    <value>日志文件：{0}
+大小（KB）：{1}
+行数：{2}
+持续时间：{3}
+机型：{4}
+固件版本：{5}
+固件哈希：{6}
+硬件类型：{7}
+可用内存：{8}
+跳过行数：{9}
+</value>
+    <comment>"Log File {0}\nSize (kb) {1}\nNo of lines {2}\nDuration {3}\nVehicletype {4}\nFirmware Version {5}\nFirmware Hash {6}\nHardware Type {7}\nFree Mem {8}\nSkipped Lines {9}\n"</comment>
   </data>
   <data name="3143d2621afaec6c9a466356a428d44af109efadebe0925270efebfaa1f2e306" xml:space="preserve">
     <value>日志文件</value>
