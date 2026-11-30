@@ -71,6 +71,8 @@ The Map & Display section in Ground Station Settings has a GDI+ option for the f
 
 ---
 
+Flight Data Messages can replay PX4 structured events with [matching local firmware metadata](docs/firmware-message-display.zh-CN.md#px4-结构化事件离线回放). An event without verified metadata appears by ID and original severity.
+
 ## Installation
 
 ### Windows (Recommended)

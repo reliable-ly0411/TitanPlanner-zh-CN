@@ -3659,5 +3659,11 @@
   "ArmDisarm (4.2 and higher)": "解锁／上锁（4.2 及以后）",
   "ArmDisarm with AirMode  (4.2 and higher)": "解锁／上锁（含零油门姿态稳定，4.2 及以后）",
   "ArmDisarm with Quadplane AirMode (4.2 and higher)": "QuadPlane 解锁／上锁（含零油门姿态稳定，4.2 及以后）",
-  "Force FS Action to FBWA": "强制将失效保护动作设为 FBWA"
+  "Force FS Action to FBWA": "强制将失效保护动作设为 FBWA",
+  "Navigation error: No valid position estimate": "导航错误：没有有效的本地位置估计",
+  "Navigation error: No valid global position estimate": "导航错误：没有有效的全球位置估计",
+  "No valid mission available": "无有效任务",
+  "No offboard signal": "无外部控制信号",
+  "No manual control input": "无手动控制输入",
+  "No connection to the ground control station": "未连接地面站"
 }
