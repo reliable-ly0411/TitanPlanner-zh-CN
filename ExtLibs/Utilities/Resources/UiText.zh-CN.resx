@@ -2159,6 +2159,10 @@
     <value>Beta 设为 </value>
     <comment>"Beta set to "</comment>
   </data>
+  <data name="1ac007fc1c9c85af8d15f33c9b32ee4ca70c6592ebf34d641e36627cecae1662" xml:space="preserve">
+    <value>二进制日志</value>
+    <comment>"Binary Log"</comment>
+  </data>
   <data name="eedf3216f00aefe908205c488fbfa1833ddb9261f883904e5492295d11bc57cc" xml:space="preserve">
     <value>幂次</value>
     <comment>"Bins"</comment>
@@ -9506,6 +9510,10 @@ Ctrl+O 从文件加载</value>
     <value>MAVLink 检查器</value>
     <comment>"Mavlink Inspector"</comment>
   </data>
+  <data name="8e177e149f342150f958713c3533d47fda537623a79f08327c7554a5eb2b9554" xml:space="preserve">
+    <value>MAVLink 日志</value>
+    <comment>"Mavlink Log"</comment>
+  </data>
   <data name="0c554a78c2b29062b962e37446c1238dd013833f263dc974e72175e5586433a0" xml:space="preserve">
     <value>MAVLink 日志图表</value>
     <comment>"Mavlink Log Graph"</comment>
@@ -15480,6 +15488,10 @@ Acc：当前测定位置的精度
   <data name="d16d536f9726ef80db3fcaae1250c1b75f3bd58eac597cd27455c420ad2cad2a" xml:space="preserve">
     <value>振动</value>
     <comment>"Telemetry group: Vibe"</comment>
+  </data>
+  <data name="9cbef55b0852998d29e0443fef5ab026437a2de220d1b3ebd76087d4ad64d601" xml:space="preserve">
+    <value>遥测日志</value>
+    <comment>"Telemetry log"</comment>
   </data>
   <data name="12aa958c7fcdeb17e8eabda4c1786c27c707b357b5e18a3226cedd165ba22d44" xml:space="preserve">
     <value>遥测接收或日志回放时间</value>
