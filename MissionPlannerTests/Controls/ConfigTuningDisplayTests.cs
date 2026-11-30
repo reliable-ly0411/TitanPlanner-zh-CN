@@ -40,6 +40,14 @@ namespace MissionPlannerTests.Controls
                             new KeyValuePair<int, string>(49, "Rate Roll kP"),
                             new KeyValuePair<int, string>(59, "PSC Angle Max"),
                             new KeyValuePair<int, string>(60, "Loiter Speed"),
+                            new KeyValuePair<int, string>(22, "Loiter Rate kP"),
+                            new KeyValuePair<int, string>(28, "Loiter Rate kI"),
+                            new KeyValuePair<int, string>(23, "Loiter Rate kD"),
+                            new KeyValuePair<int, string>(17, "OF Loiter kP"),
+                            new KeyValuePair<int, string>(18, "OF Loiter kI"),
+                            new KeyValuePair<int, string>(19, "OF Loiter kD"),
+                            new KeyValuePair<int, string>(30, "AHRS Yaw kP"),
+                            new KeyValuePair<int, string>(31, "AHRS kP"),
                             new KeyValuePair<int, string>(253, "Loiter Speed (custom)")
                         };
                         var parameters = new MAVLink.MAVLinkParamList();
@@ -56,6 +64,14 @@ namespace MissionPlannerTests.Controls
                             "横滚角速度 P 增益 (Rate Roll kP)",
                             "位置控制最大倾角 (PSC Angle Max)",
                             "悬停最大水平速度 (Loiter Speed)",
+                            "悬停水平速度 P 增益 (Loiter Rate kP)",
+                            "悬停水平速度 I 增益 (Loiter Rate kI)",
+                            "悬停水平速度 D 增益 (Loiter Rate kD)",
+                            "光流悬停 P 增益 (OF Loiter kP)",
+                            "光流悬停 I 增益 (OF Loiter kI)",
+                            "光流悬停 D 增益 (OF Loiter kD)",
+                            "AHRS 偏航 P 增益 (AHRS Yaw kP)",
+                            "AHRS 横滚／俯仰 P 增益 (AHRS kP)",
                             "Loiter Speed (custom)"
                         };
 

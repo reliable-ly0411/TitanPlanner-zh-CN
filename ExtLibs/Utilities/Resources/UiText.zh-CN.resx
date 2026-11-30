@@ -3222,6 +3222,14 @@ Ctrl+O 从文件加载</value>
     <value>多旋翼集群 - 单链路</value>
     <comment>"Copter Swarm - Single link"</comment>
   </data>
+  <data name="1af94447b1fbff0b57efbb2bbce522650cc09838808db269a83fc94803ea1591" xml:space="preserve">
+    <value>AHRS 偏航 P 增益</value>
+    <comment>"Copter TUNE: AHRS Yaw kP"</comment>
+  </data>
+  <data name="2aa194634babac989c7f79b0829972373a7f24f0337e8a3c0921ae2f6538f854" xml:space="preserve">
+    <value>AHRS 横滚／俯仰 P 增益</value>
+    <comment>"Copter TUNE: AHRS kP"</comment>
+  </data>
   <data name="45b26bbcae389dfe6dc83f713d2ee93bc6aa7115b4cb0692bfde905910dfc05a" xml:space="preserve">
     <value>特技横滚/俯仰角速度 (deg/s)</value>
     <comment>"Copter TUNE: Acro Roll/Pitch deg/s"</comment>
@@ -3262,6 +3270,18 @@ Ctrl+O 从文件加载</value>
     <value>悬停位置 P 增益</value>
     <comment>"Copter TUNE: Loiter Pos kP"</comment>
   </data>
+  <data name="b557ed96294b7affed2524246e29583ed6fb0b1044f43c90fe631e2696693c26" xml:space="preserve">
+    <value>悬停水平速度 D 增益</value>
+    <comment>"Copter TUNE: Loiter Rate kD"</comment>
+  </data>
+  <data name="006f23fc9b51856e06bab6497fa1e50c8709175cb16f95fba5d252812fc2571d" xml:space="preserve">
+    <value>悬停水平速度 I 增益</value>
+    <comment>"Copter TUNE: Loiter Rate kI"</comment>
+  </data>
+  <data name="45f230dfe37399de28dad46b298a506045b8da7f55785bdd0cac7508d1b98eba" xml:space="preserve">
+    <value>悬停水平速度 P 增益</value>
+    <comment>"Copter TUNE: Loiter Rate kP"</comment>
+  </data>
   <data name="241cf0d76adc853266eb23df83135e6717c0d0b72e4b97119166da4ad1453c23" xml:space="preserve">
     <value>悬停最大水平速度</value>
     <comment>"Copter TUNE: Loiter Speed"</comment>
@@ -3273,6 +3293,18 @@ Ctrl+O 从文件加载</value>
   <data name="e1c83d18581a7c6f2b5a0b88fe7ddd66616b85051e6a054e189789a91d3e6391" xml:space="preserve">
     <value>无</value>
     <comment>"Copter TUNE: None"</comment>
+  </data>
+  <data name="2f4ab3ac878b77c79bf66bc43ee4796d99b20c5de8bbecc1e7d3e67d3584aee0" xml:space="preserve">
+    <value>光流悬停 D 增益</value>
+    <comment>"Copter TUNE: OF Loiter kD"</comment>
+  </data>
+  <data name="02ab6c5938d99a95c67c7b9b480e04e41e82f31aa855dac1a78a1fabca60d3e9" xml:space="preserve">
+    <value>光流悬停 I 增益</value>
+    <comment>"Copter TUNE: OF Loiter kI"</comment>
+  </data>
+  <data name="543a9bd3e2bbf0d72cb521d81b6335774f3618acb90291b3afcb11e2502b7816" xml:space="preserve">
+    <value>光流悬停 P 增益</value>
+    <comment>"Copter TUNE: OF Loiter kP"</comment>
   </data>
   <data name="fc5ca3c7fa8796ca17c7be8b613e326a903ef5186dcce0e46350d8fea24388be" xml:space="preserve">
     <value>位置控制最大倾角</value>
