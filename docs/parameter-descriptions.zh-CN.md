@@ -4,7 +4,7 @@
 
 ## 当前范围
 
-当前目录覆盖 9,919 个不同的机型参数键，按固件版本展开为 40,687 条中文说明。已登记 54 个末个正式版，另保留 9 个分版摘录。末个正式版目标范围内已译 31,770 条，仍有 87,461 个键保留英文。
+当前目录覆盖 10,351 个不同的机型参数键，按固件版本展开为 41,785 条中文说明。已登记 54 个末个正式版，另保留 9 个分版摘录。末个正式版目标范围内已译 32,202 条，仍有 87,029 个键保留英文。
 
 | 固件 | 正式版本 | 官方不同参数键 | 已有中文说明 | 未覆盖 | OSD 字体已译／全部 |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -30,8 +30,8 @@
 | Rover | 4.4.0 | 3,275 | 784 | 2,491 | 1 / 5 |
 | Rover | 4.5.7 | 4,209 | 1,411 | 2,798 | 5 / 5 |
 | Rover | 4.6.3 | 4,559 | 1,491 | 3,068 | 5 / 5 |
-| Rover | 4.7.2 | 5,442 | 1,129 | 4,313 | 0 / 5 |
-| Rover | 4.7.3 | 5,446 | 2,156 | 3,290 | 5 / 5 |
+| Rover | 4.7.2 | 5,442 | 1,351 | 4,091 | 0 / 5 |
+| Rover | 4.7.3 | 5,446 | 2,372 | 3,074 | 5 / 5 |
 | Sub | 4.0.3 | 1,355 | 270 | 1,085 | 0 / 0 |
 | Sub | 4.1.2 | 1,686 | 361 | 1,325 | 0 / 0 |
 | Sub | 4.7.1 | 5,369 | 743 | 4,626 | 5 / 5 |
@@ -39,9 +39,9 @@
 | Sub | 4.7.3 | 5,373 | 2,002 | 3,371 | 5 / 5 |
 | Tracker | 4.5.7 | 2,432 | 400 | 2,032 | 0 / 0 |
 | Tracker | 4.6.3 | 2,728 | 475 | 2,253 | 0 / 0 |
-| Tracker | 4.7.1 | 3,582 | 818 | 2,764 | 0 / 0 |
-| Tracker | 4.7.2 | 3,582 | 850 | 2,732 | 0 / 0 |
-| Tracker | 4.7.3 | 3,582 | 1,077 | 2,505 | 0 / 0 |
+| Tracker | 4.7.1 | 3,582 | 1,040 | 2,542 | 0 / 0 |
+| Tracker | 4.7.2 | 3,582 | 1,072 | 2,510 | 0 / 0 |
+| Tracker | 4.7.3 | 3,582 | 1,293 | 2,289 | 0 / 0 |
 
 每行的分母是该版完整官方参数文件（PDEF）中不同的参数键数，同一键在不同版本分别计数。重名或字段冲突的键计入分母，只有与唯一原记录完全匹配的中文说明才计入已译。实际机体的参数数量取决于固件构建和硬件配置。文件地址、发布标签、源码提交和完整 SHA-256 见[来源登记](../localization/parameters/sources.json)。
 
@@ -193,6 +193,12 @@ Tracker 4.7.1 的 32 个通道各增加 10 条消息速率说明。每条都与�
 覆盖 Rover 4.7.2–4.7.3 和 Tracker 4.7.1–4.7.3。五个正式版本各有 32 路 FUNCTION、MIN、MAX、TRIM 和 REVERSED 说明，共新增 638 条，包含 432 条来源与指纹一致的审阅说明复用。各版保留原功能表、全部英文标签及顺序。Rover 的每路 FUNCTION 有 93 项，Tracker 有 137 项。输出端点沿用原 PWM 单位和 800–2200 范围，方向沿用 0／1。
 
 补齐相关输出协议选项说明和 Tracker 的俯仰、偏航舵机类型说明。BLHeli 测试触发项沿用英文，VOLZ 掩码在五份 PDEF 中均缺第 27 位的标签，按现有规则显示原文。双语范围为全部参数表的正文和搜索，原选项、数值绑定和舵机输出设置页沿用原实现。[通道定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/SRV_Channel/SRV_Channel.cpp) · [Tracker 类型定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/AntennaTracker/Parameters.cpp#L78-L92) · [VOLZ 定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_Volz_Protocol/AP_Volz_Protocol.cpp#L34-L40)
+
+### Rover 与 Tracker 4.7.x 惯性传感器说明
+
+范围为 Rover 4.7.2–4.7.3 与 Tracker 4.7.1–4.7.3。五份固定官方 PDEF 各有 242 个惯性传感器键，同名键的完整记录指纹一致。每版覆盖 232 个键，合计新增 1,098 条分版说明，其中 18 条复用同机型已审阅的滤波和日志说明。新译文涵盖加速度计和陀螺仪校准字段、IMU 配置、温度校准、谐波陷波和批量采样。已有设备编号说明保留。
+
+每版有十个键继续显示英文。第四、第五个 IMU 的 `USE` 和三轴 `POS` 记录称为第一个 IMU，与源码实例位置冲突。快速采样和批量采样掩码只列前三个 IMU 的位标签。全部参数表保留原轴向、量程、单位、位编号、英文选项及顺序。[惯性传感器定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_InertialSensor/AP_InertialSensor.cpp) · [辅助 IMU 定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_InertialSensor/AP_InertialSensor_Params.cpp) · [温度校准定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_InertialSensor/AP_InertialSensor_tempcal.cpp) · [谐波陷波定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/Filter/HarmonicNotchFilter.cpp)
 
 ### Copter 与 Plane 4.7.3 四屏说明
 

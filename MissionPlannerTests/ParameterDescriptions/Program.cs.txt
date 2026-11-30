@@ -363,8 +363,8 @@ internal static class Program
         const string digest = "143350e5806885fd34cd9c710cfbe6f9b758bee0260c5e081bfef6eab05e91fc";
         var context = Context("Tracker", release, build);
         var snapshot = store.Bundled(context);
-        Check(snapshot != null && snapshot.Partial && snapshot.MatchesReportedBuild && snapshot.Count == 818,
-            "Tracker exact release has reviewed statistics, device IDs, telemetry, battery and servo output help");
+        Check(snapshot != null && snapshot.Partial && snapshot.MatchesReportedBuild && snapshot.Count == 1040,
+            "Tracker exact release has reviewed statistics, device IDs, telemetry, battery, servo output and inertial sensor help");
         Check(snapshot.SourceSha256 == digest && snapshot.SourceUri == context.SourceUri, "original pinned Tracker source");
         Check(snapshot.Find("STAT_RESET") == null && snapshot.Find("STAT_FLTTIME") == null, "reset and unrelated fields remain outside this slice");
         Check(store.Bundled(Context("Tracker", "4.7.0")) == null, "next Tracker release cannot inherit this subset");
@@ -651,7 +651,7 @@ internal static class Program
             ["Plane-4.7.1"] = 793,
             ["Sub-4.7.1"] = 743,
             ["Rover-4.6.3"] = 1491,
-            ["Tracker-4.7.1"] = 818,
+            ["Tracker-4.7.1"] = 1040,
             ["Copter-4.7.2"] = 1263,
             ["Plane-4.7.2"] = 1255,
             ["Copter-4.7.3"] = 2125,
@@ -663,8 +663,8 @@ internal static class Program
             ["Plane-4.4.4"] = 862,
             ["Plane-4.3.8"] = 804,
             ["Plane-4.1.7"] = 674,
-            ["Rover-4.7.2"] = 1129,
-            ["Rover-4.7.3"] = 2156,
+            ["Rover-4.7.2"] = 1351,
+            ["Rover-4.7.3"] = 2372,
             ["Rover-4.5.7"] = 1411,
             ["Rover-4.4.0"] = 784,
             ["Rover-4.2.3"] = 642,
@@ -673,8 +673,8 @@ internal static class Program
             ["Sub-4.7.3"] = 2002,
             ["Sub-4.1.2"] = 361,
             ["Sub-4.0.3"] = 270,
-            ["Tracker-4.7.2"] = 850,
-            ["Tracker-4.7.3"] = 1077,
+            ["Tracker-4.7.2"] = 1072,
+            ["Tracker-4.7.3"] = 1293,
             ["Tracker-4.6.3"] = 475,
             ["Tracker-4.5.7"] = 400
         };
@@ -791,6 +791,22 @@ internal static class Program
                 "changed servo output metadata keeps English");
             Check(metadata.Find("SERVO_VOLZ_MASK") == null && metadata.Find("SERVO_BLH_TEST") == null,
                 "incomplete bitmask and hardware test command stay outside the reviewed subset");
+        }
+        foreach (var scope in new[] { Context("Rover", "4.7.2", "fb773567"), Context("Tracker", "4.7.1", "dbe79216") })
+        {
+            var metadata = bundled.Bundled(scope);
+            var filter = metadata.Find("INS_GYRO_FILTER");
+            var help = catalog.Present(metadata, filter.Name, true);
+            Check(help.Units == "Hz" && help.Options == "0 256" && help.SearchText.Contains("陀螺仪低通滤波"),
+                "gyro filter help keeps the official range and unit");
+            var imuUse = catalog.Present(metadata, "INS_USE", true);
+            Check(imuUse.Options == catalog.Present(metadata, "INS_USE", false).Options &&
+                imuUse.SearchText.Contains("使用第 1 个 IMU 估算姿态、速度和位置"), "INS use help keeps the original choices");
+            Check(catalog.Chinese(scope, filter.Name, "Description", null, filter.English,
+                out bool insPending, "changed-filter-increment") == null && insPending,
+                "changed inertial sensor metadata keeps English");
+            Check(metadata.Find("INS4_USE") == null && metadata.Find("INS_LOG_BAT_MASK") == null,
+                "inconsistent IMU indices and incomplete bit labels stay outside the reviewed subset");
         }
         var osdTemperatureBatteryScopes = new HashSet<string>
         {
