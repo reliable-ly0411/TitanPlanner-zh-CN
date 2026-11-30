@@ -196,10 +196,10 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(43010, len(descriptions))
-        self.assertEqual(10829, len({(f, p) for f, v, p in descriptions}))
+        self.assertEqual(43427, len(descriptions))
+        self.assertEqual(10944, len({(f, p) for f, v, p in descriptions}))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
-        self.assertEqual({'Copter': 1263, 'Plane': 1255, 'Rover': 1600, 'Sub': 1285, 'Tracker': 1321},
+        self.assertEqual({'Copter': 1263, 'Plane': 1255, 'Rover': 1704, 'Sub': 1285, 'Tracker': 1420},
                          descriptions_472)
         expected_serial = {f'SERIAL{port}_{field}' for port in range(7) for field in ('PROTOCOL', 'BAUD')}
         for family in descriptions_472:
@@ -296,7 +296,9 @@ class ParameterCatalogTests(unittest.TestCase):
         self.assertEqual(33, len(gps_keys))
         can_keys = {key for key in params if key.startswith('CAN_')}
         self.assertEqual(105, len(can_keys))
-        self.assertEqual(authored_keys | ins_keys | battery_keys | servo_keys | attitude_keys | compass_keys | gps_keys | can_keys,
+        rc_keys = {key for key in params if re.fullmatch(r'RC[0-9]*_.+', key)}
+        self.assertEqual(99, len(rc_keys))
+        self.assertEqual(authored_keys | ins_keys | battery_keys | servo_keys | attitude_keys | compass_keys | gps_keys | can_keys | rc_keys,
                          set(params))
         for name in option_keys:
             self.assertEqual(['0', '1', '2', '3'],
@@ -317,7 +319,7 @@ class ParameterCatalogTests(unittest.TestCase):
             self.assertEqual(units, params[name].findtext("field[@name='Units']"))
             self.assertIsNone(params[name].find('values'))
         notes = [t for t in self.catalog['translations'] if t['family'] == 'Tracker' and '4.7.1' in t['versions']
-                 and t['parameter'] not in battery_keys | servo_keys | ins_keys | attitude_keys | compass_keys | gps_keys | can_keys]
+                 and t['parameter'] not in battery_keys | servo_keys | ins_keys | attitude_keys | compass_keys | gps_keys | can_keys | rc_keys]
         self.assertEqual(len(authored_keys), len(notes))
         self.assertEqual(authored_keys, {t['parameter'] for t in notes})
         self.assertTrue(all(t['field'] == 'Description' for t in notes))
@@ -531,6 +533,40 @@ class ParameterCatalogTests(unittest.TestCase):
                                      [v.get('code') for v in records[driver + 'PROTOCOL'].findall('values/value')])
                     self.assertEqual(['0', '11', '14', '10', '12', '13', '7'],
                                      [v.get('code') for v in records[driver + 'PROTOCOL2'].findall('values/value')])
+                fingerprints = {key: catalog_module.record_fingerprint(record) for key, record in records.items()}
+                if reference is None:
+                    reference = fingerprints
+                self.assertEqual(reference, fingerprints)
+
+    def test_rc_and_rssi_help_preserve_vehicle_choices_and_held_records(self):
+        channel_fields = ('MIN', 'TRIM', 'MAX', 'DZ', 'REVERSED', 'OPTION')
+        channel_keys = {f'RC{n}_{field}' for n in range(1, 17) for field in channel_fields}
+        common = channel_keys | {'RC_OVERRIDE_TIME', 'RC_OPTIONS', 'RC_PROTOCOLS'}
+        rover_rssi = {'RSSI_TYPE', 'RSSI_ANA_PIN', 'RSSI_PIN_LOW', 'RSSI_PIN_HIGH'}
+        scopes = {'Rover': ('4.7.2', '4.7.3'), 'Tracker': ('4.7.1', '4.7.2', '4.7.3')}
+        for family, versions in scopes.items():
+            reference = None
+            for version in versions:
+                release = self.bundle.find(f"release[@family='{family}'][@version='{version}']")
+                records = {p.get('name'): p for p in release.iter('param')
+                           if re.fullmatch(r'(RC[0-9]*|RSSI)_.+', p.get('name'))}
+                expected = common | (rover_rssi | {'RC_FS_TIMEOUT'} if family == 'Rover' else set())
+                self.assertEqual(expected, set(records))
+                for n in range(1, 17):
+                    option = records[f'RC{n}_OPTION']
+                    choices = [(v.get('code'), v.text) for v in option.findall('values/value')]
+                    first = ('0', 'Do Nothing') if family == 'Rover' else ('103', 'EKF lane switch attempt')
+                    self.assertEqual(first, choices[0])
+                    self.assertEqual(102 if family == 'Rover' else 20, len(choices))
+                    for field in ('MIN', 'TRIM', 'MAX', 'DZ'):
+                        self.assertEqual('PWM', records[f'RC{n}_{field}'].findtext("field[@name='Units']"))
+                self.assertEqual([str(bit) for bit in range(14)],
+                                 [v.get('code') for v in records['RC_OPTIONS'].findall('bitmask/bit')])
+                self.assertEqual('s', records['RC_OVERRIDE_TIME'].findtext("field[@name='Units']"))
+                if family == 'Rover':
+                    self.assertEqual([str(code) for code in range(6)],
+                                     [v.get('code') for v in records['RSSI_TYPE'].findall('values/value')])
+                    self.assertEqual('V', records['RSSI_PIN_LOW'].findtext("field[@name='Units']"))
                 fingerprints = {key: catalog_module.record_fingerprint(record) for key, record in records.items()}
                 if reference is None:
                     reference = fingerprints

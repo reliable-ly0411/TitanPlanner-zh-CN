@@ -4,7 +4,7 @@
 
 ## 当前范围
 
-当前目录覆盖 10,829 个不同的机型参数键，按固件版本展开为 43,010 条中文说明。已登记 54 个末个正式版，另保留 9 个分版摘录。末个正式版目标范围内已译 32,680 条，仍有 86,551 个键保留英文。
+当前目录覆盖 10,944 个不同的机型参数键，按固件版本展开为 43,427 条中文说明。已登记 54 个末个正式版，另保留 9 个分版摘录。末个正式版目标范围内已译 32,795 条，仍有 86,436 个键保留英文。
 
 | 固件 | 正式版本 | 官方不同参数键 | 已有中文说明 | 未覆盖 | OSD 字体已译／全部 |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -223,6 +223,14 @@ Rover 4.7.2–4.7.3 与 Tracker 4.7.1–4.7.3 的固定官方 PDEF 各有 66 个
 Rover 4.7.2–4.7.3 与 Tracker 4.7.1–4.7.3 的五份固定官方 PDEF 各有 110 个 `CAN_` 键。同名键的参数组、原英文和完整记录指纹一致。每版登记 105 条，共新增 525 条分版说明。覆盖物理接口、虚拟驱动、主／辅协议、DroneCAN 本地和远端节点设置、Piccolo CAN 的可确认选项及两个 SLCAN 时间设置。参数表沿用原键、单位、枚举和位标签顺序，各构建按自身编译配置提供实际参数。[CAN 接口与驱动绑定](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_CANManager/AP_CANManager.cpp) · [主辅协议](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_CANManager/AP_CANManager_CANDriver_Params.cpp) · [DroneCAN 定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_DroneCAN/AP_DroneCAN.cpp)
 
 每版有五个键保留原英文。`CAN_SLCAN_CPORT` 的选项只列出前两个物理接口，`CAN_SLCAN_SERNUM` 只列到 Serial6，源码在支持的构建中还可以读取更高的编号。三个 `CAN_Dn_PC_ESC_BM` 公开位标签各有 32 项，Piccolo 电调实现只处理 16 路。[SLCAN 定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_CANManager/AP_SLCANIface.cpp) · [串口数量](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_SerialManager/AP_SerialManager_config.h) · [Piccolo 电调通道上限](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_PiccoloCAN/AP_PiccoloCAN_ESC.h)
+
+### Rover 与 Tracker 4.7.x 遥控接收与信号质量说明
+
+Rover 4.7.2–4.7.3 的固定官方 PDEF 每版有 107 个遥控及 RSSI 键，覆盖 104 个。Tracker 4.7.1–4.7.3 的每版有 100 个遥控键，覆盖 99 个。Tracker 的官方 PDEF 无 `RSSI_` 组。五版合计新增 418 条，撤回 1 条。覆盖 16 路遥控输入的 PWM 端点、中位、死区、反向和辅助功能，以及全局接收选项、协议掩码和覆盖超时。Rover 另有失控超时、RSSI 来源和模拟引脚及电压端点说明。[通道定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/RC_Channel/RC_Channel.cpp) · [全局定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/RC_Channel/RC_Channels_VarInfo.h) · [RSSI 实现](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_RSSI/AP_RSSI.cpp)
+
+每路 `RCx_OPTION` 沿用对应机型的原选项表，Rover 有 102 项，Tracker 有 20 项。说明复用 #39 和 #45 已审阅的辅助功能术语。两个机型的原编号、排序、绑定和参数单位均沿用各自正式记录。[共用术语审阅 #426](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/426)
+
+Tracker 的 `RC_FS_TIMEOUT` 保留英文，其实现明确固定为无遥控失控状态，已撤回 4.7.3 的旧说明。Rover 的 `RSSI_CHANNEL` 说明与实现的可用通道范围有出入，`RSSI_CHAN_LOW` 和 `RSSI_CHAN_HIGH` 对反向 PWM 的端点方向表述有冲突，这三项保留英文。[Tracker 失控判定](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/AntennaTracker/RC_Channel_Tracker.h) · [Rover 失控超时](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/Rover/radio.cpp) · [RSSI 缩放](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_RSSI/AP_RSSI.cpp)
 
 ### Copter 与 Plane 4.7.3 四屏说明
 

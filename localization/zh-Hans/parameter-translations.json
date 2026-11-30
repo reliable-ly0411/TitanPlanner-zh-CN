@@ -131374,6 +131374,1570 @@
       "englishSha256": "94d99b959d0bff2729be7389e8e3ecc71b2414ec5008c51988daff849e5e157d",
       "recordSha256": "5f6064a970c80c9471382bfe81bf77d03df1318c7e20ec090cc1a71749ab060a",
       "chinese": "临时 SLCAN 接口连续空闲多久后恢复原驱动，单位为秒。0 表示不因空闲而超时。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC10_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "90833099477d019c6b49ec0940417cc9b8a512a1d2890ae9a0b7b0c67ad98a5e",
+      "chinese": "分配给遥控输入第 10 通道的辅助功能。0 表示无操作。相机变焦等功能沿用 Rover 的原选项和编号。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC11_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "fbddecc45a3b0d77fa29498ee1a2227890d116481feca5b7e1505b5f980a348f",
+      "chinese": "分配给遥控输入第 11 通道的辅助功能。0 表示无操作。相机变焦等功能沿用 Rover 的原选项和编号。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC12_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "37dff504f7b4c6a271d4d23ef8a0496c79fbe595ce96d056284b1082cf2fe90b",
+      "chinese": "分配给遥控输入第 12 通道的辅助功能。0 表示无操作。相机变焦等功能沿用 Rover 的原选项和编号。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC13_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "5ff4599afa6570d220d05688fc045c82392906658058bd9b78c2d659ab1a451f",
+      "chinese": "分配给遥控输入第 13 通道的辅助功能。0 表示无操作。相机变焦等功能沿用 Rover 的原选项和编号。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC14_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "04dd15ade076c6aab4a696bca78043ebb9c94c28d2d9807f855787ff5c17f034",
+      "chinese": "分配给遥控输入第 14 通道的辅助功能。0 表示无操作。相机变焦等功能沿用 Rover 的原选项和编号。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC15_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "673c9c7fd2d0863410188e99736dba323f952dc577060b0ba653887eacb8fa7e",
+      "chinese": "分配给遥控输入第 15 通道的辅助功能。0 表示无操作。相机变焦等功能沿用 Rover 的原选项和编号。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC16_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "20c0d85f6d111a109059e1329a27aab9bba05f0c3397e394b968f51be73ebf04",
+      "chinese": "分配给遥控输入第 16 通道的辅助功能。0 表示无操作。相机变焦等功能沿用 Rover 的原选项和编号。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC1_DZ",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "PWM dead zone in microseconds around trim or bottom",
+      "englishSha256": "ce272e5a8a6402b6d2a4546824c3b3b2c46539395b39bd9ef3b6cdd49a3c825e",
+      "recordSha256": "837b20e3e1802e5202797652ad49e607a5814f4592e6c94b183eddbd31c8e213",
+      "chinese": "配平位置或底端附近的 PWM 死区，单位为微秒。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC1_MAX",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC maximum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "ef2ce3c0fbdb04d689a6f39755ee481898184a541a2779679c6a0ad47dfa01f3",
+      "recordSha256": "008c99c1d15be382e20424e7284e44fa5637a978f1fa8bf128749c95dbda7284",
+      "chinese": "遥控通道最大 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC1_MIN",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC minimum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "76c445579858a4a3d3a134f10318d7a87180746aea5f0a59520ee1f52b1733a6",
+      "recordSha256": "bf7ab61242cf674a2e036da1546e4ce0ff6d033f0e13fabe96e3b33b49b44c61",
+      "chinese": "遥控通道最小 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC1_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "2ff9ed0411a543435957f203d32cfccfc3d665de5e78e6768d7179d9f0b0be20",
+      "chinese": "分配给遥控输入第 1 通道的辅助功能。0 表示无操作。相机变焦等功能沿用 Rover 的原选项和编号。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC1_REVERSED",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Reverse channel input. Set to 0 for normal operation. Set to 1 to reverse this input channel.",
+      "englishSha256": "8294ea098a6eac7b818a394c70185fc7bbfc9bb74ab9aa42a066cf77036fd665",
+      "recordSha256": "529d0209133c8da7173d5b2fac66865855cd05787c3bc44db615c5b9620d8f8d",
+      "chinese": "反转通道输入。设为 0 表示正常，设为 1 表示反转此输入通道。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC1_TRIM",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC trim (neutral) PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "1e30c7c57ad47417255069bca223e09e9aaf0053bd8ae6face86724e242876c7",
+      "recordSha256": "381e821bffdc5cd7bfa8dddcb4b26c7d8c213caa93a92e9bcad899f34bad7038",
+      "chinese": "遥控通道配平（中位）PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC2_DZ",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "PWM dead zone in microseconds around trim or bottom",
+      "englishSha256": "ce272e5a8a6402b6d2a4546824c3b3b2c46539395b39bd9ef3b6cdd49a3c825e",
+      "recordSha256": "8d8f0896f9881d437d151c863ac7a4432fe48f34c6e1591346213b7cb8f0a37e",
+      "chinese": "配平位置或底端附近的 PWM 死区，单位为微秒。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC2_MAX",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC maximum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "ef2ce3c0fbdb04d689a6f39755ee481898184a541a2779679c6a0ad47dfa01f3",
+      "recordSha256": "533bd9e61978f7357618dc8ebd00e5f126090961f31d53286ce6a0b4724d0e26",
+      "chinese": "遥控通道最大 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC2_MIN",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC minimum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "76c445579858a4a3d3a134f10318d7a87180746aea5f0a59520ee1f52b1733a6",
+      "recordSha256": "944d693268be3ce7223bdb57250ebec72bc7420b639405babd54862cda67b6c8",
+      "chinese": "遥控通道最小 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC2_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "b6c70a60d966e557706d91d074fff98f0c3bb7c1d413f6c3f5e9981384ec2c48",
+      "chinese": "分配给遥控输入第 2 通道的辅助功能。0 表示无操作。相机变焦等功能沿用 Rover 的原选项和编号。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC2_REVERSED",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Reverse channel input. Set to 0 for normal operation. Set to 1 to reverse this input channel.",
+      "englishSha256": "8294ea098a6eac7b818a394c70185fc7bbfc9bb74ab9aa42a066cf77036fd665",
+      "recordSha256": "f143e43cec955ac4e0098495ec1bb749e7017803a6c30192d2594d5ea47443d9",
+      "chinese": "反转通道输入。设为 0 表示正常，设为 1 表示反转此输入通道。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC2_TRIM",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC trim (neutral) PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "1e30c7c57ad47417255069bca223e09e9aaf0053bd8ae6face86724e242876c7",
+      "recordSha256": "7a191df78e95b1a0012e720c122b353f28e2decba05bd9afa3143949f75c21a6",
+      "chinese": "遥控通道配平（中位）PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC3_DZ",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "PWM dead zone in microseconds around trim or bottom",
+      "englishSha256": "ce272e5a8a6402b6d2a4546824c3b3b2c46539395b39bd9ef3b6cdd49a3c825e",
+      "recordSha256": "e9f9cf2c6049bb0ba0c1dca9389ccc2d912521de77632b60870b1187b3044f90",
+      "chinese": "配平位置或底端附近的 PWM 死区，单位为微秒。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC3_MAX",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC maximum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "ef2ce3c0fbdb04d689a6f39755ee481898184a541a2779679c6a0ad47dfa01f3",
+      "recordSha256": "724c0334308defaadb7b49e220c0c3e46aa92d6e2a987005e2fb79ccb21af22e",
+      "chinese": "遥控通道最大 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC3_MIN",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC minimum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "76c445579858a4a3d3a134f10318d7a87180746aea5f0a59520ee1f52b1733a6",
+      "recordSha256": "5f348228d698038fa9fb37e05019c19fc925131defcc962cde3c419a8a08457b",
+      "chinese": "遥控通道最小 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC3_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "9ae293c1a67b2c55091312fb8c8fb574bd67c84e36e3f6a8a6b18a304e9c3bf7",
+      "chinese": "分配给遥控输入第 3 通道的辅助功能。0 表示无操作。相机变焦等功能沿用 Rover 的原选项和编号。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC3_REVERSED",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Reverse channel input. Set to 0 for normal operation. Set to 1 to reverse this input channel.",
+      "englishSha256": "8294ea098a6eac7b818a394c70185fc7bbfc9bb74ab9aa42a066cf77036fd665",
+      "recordSha256": "a411cf357bb9f7a6b78df135b5151fbc76befbf76d3fc4f1027828933e371543",
+      "chinese": "反转通道输入。设为 0 表示正常，设为 1 表示反转此输入通道。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC3_TRIM",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC trim (neutral) PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "1e30c7c57ad47417255069bca223e09e9aaf0053bd8ae6face86724e242876c7",
+      "recordSha256": "c6c1dfcff6dc403dec68785c9843afb6b2308c480f201b248e73e013eeb5d317",
+      "chinese": "遥控通道配平（中位）PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC4_DZ",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "PWM dead zone in microseconds around trim or bottom",
+      "englishSha256": "ce272e5a8a6402b6d2a4546824c3b3b2c46539395b39bd9ef3b6cdd49a3c825e",
+      "recordSha256": "2cd939047f94d596b61f02cfd02870425c542586725408cdba0734db3df87124",
+      "chinese": "配平位置或底端附近的 PWM 死区，单位为微秒。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC4_MAX",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC maximum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "ef2ce3c0fbdb04d689a6f39755ee481898184a541a2779679c6a0ad47dfa01f3",
+      "recordSha256": "c6eb5da55bc15857b8b3afd2ed5b980c21cfe772f96b4161ade8fb5cb251169c",
+      "chinese": "遥控通道最大 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC4_MIN",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC minimum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "76c445579858a4a3d3a134f10318d7a87180746aea5f0a59520ee1f52b1733a6",
+      "recordSha256": "05d7fd8d0efcd5865727622a10b8f705188b363f636d4f54b71a12c5f53050d5",
+      "chinese": "遥控通道最小 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC4_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "fc0882c0a2e04575bbefc84d9c844dfae5add0b7bb7d7157c81db12b9cc69813",
+      "chinese": "分配给遥控输入第 4 通道的辅助功能。0 表示无操作。相机变焦等功能沿用 Rover 的原选项和编号。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC4_REVERSED",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Reverse channel input. Set to 0 for normal operation. Set to 1 to reverse this input channel.",
+      "englishSha256": "8294ea098a6eac7b818a394c70185fc7bbfc9bb74ab9aa42a066cf77036fd665",
+      "recordSha256": "d736a336991460f2b565e9a8ec71c70e649536de549b81fb46c9c7d377ada4fe",
+      "chinese": "反转通道输入。设为 0 表示正常，设为 1 表示反转此输入通道。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC4_TRIM",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC trim (neutral) PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "1e30c7c57ad47417255069bca223e09e9aaf0053bd8ae6face86724e242876c7",
+      "recordSha256": "19260f62b54f461f82676a580648fd26ace7cec35b835c4d595c1fc4f9e35b4d",
+      "chinese": "遥控通道配平（中位）PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC5_DZ",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "PWM dead zone in microseconds around trim or bottom",
+      "englishSha256": "ce272e5a8a6402b6d2a4546824c3b3b2c46539395b39bd9ef3b6cdd49a3c825e",
+      "recordSha256": "8e56a00595585b356f58e1e26963bbff01b7b87c880da4615a51699bc057a90c",
+      "chinese": "配平位置或底端附近的 PWM 死区，单位为微秒。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC5_MAX",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC maximum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "ef2ce3c0fbdb04d689a6f39755ee481898184a541a2779679c6a0ad47dfa01f3",
+      "recordSha256": "1ab2c463880bc22efde7d2a141a7664a47a6f2e590095af4e302c168b46e815c",
+      "chinese": "遥控通道最大 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC5_MIN",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC minimum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "76c445579858a4a3d3a134f10318d7a87180746aea5f0a59520ee1f52b1733a6",
+      "recordSha256": "cec9e411de98b0ef1d76ea24d7ce3bcad517bba1ab20f0991b16fafcb9fba83c",
+      "chinese": "遥控通道最小 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC5_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "55225ff4c38dcd91e233400d3e31f6700d4d784f0a24969f588daa2cee16d4d7",
+      "chinese": "分配给遥控输入第 5 通道的辅助功能。0 表示无操作。相机变焦等功能沿用 Rover 的原选项和编号。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC5_REVERSED",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Reverse channel input. Set to 0 for normal operation. Set to 1 to reverse this input channel.",
+      "englishSha256": "8294ea098a6eac7b818a394c70185fc7bbfc9bb74ab9aa42a066cf77036fd665",
+      "recordSha256": "11c017aa5d0f11f9cd0ffea46a54d9ce098fd9d5474ef6f2c4483ac028da2cfa",
+      "chinese": "反转通道输入。设为 0 表示正常，设为 1 表示反转此输入通道。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC5_TRIM",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC trim (neutral) PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "1e30c7c57ad47417255069bca223e09e9aaf0053bd8ae6face86724e242876c7",
+      "recordSha256": "786a4bb3c7868284f7610169ed7ec98929aa96bf08d3571f039280090e006a27",
+      "chinese": "遥控通道配平（中位）PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC6_DZ",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "PWM dead zone in microseconds around trim or bottom",
+      "englishSha256": "ce272e5a8a6402b6d2a4546824c3b3b2c46539395b39bd9ef3b6cdd49a3c825e",
+      "recordSha256": "e7b8096a0c0f6c096398b30a6b184ec4bed34184f2ef0bfb9d290672c21e46e3",
+      "chinese": "配平位置或底端附近的 PWM 死区，单位为微秒。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC6_MAX",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC maximum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "ef2ce3c0fbdb04d689a6f39755ee481898184a541a2779679c6a0ad47dfa01f3",
+      "recordSha256": "8e0379c709b1579b077754ff3c7e68b0027e73e0515174524c485722b49c4cec",
+      "chinese": "遥控通道最大 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC6_MIN",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC minimum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "76c445579858a4a3d3a134f10318d7a87180746aea5f0a59520ee1f52b1733a6",
+      "recordSha256": "c7b6756e088ed6e95eae33b545f1c86037f93fa6885e503c5d2231eab041fbc6",
+      "chinese": "遥控通道最小 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC6_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "388930d477c3d8bd31dd3759929b04c8e70cb39f50fec9e7ffdfeae015a5482a",
+      "chinese": "分配给遥控输入第 6 通道的辅助功能。0 表示无操作。相机变焦等功能沿用 Rover 的原选项和编号。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC6_REVERSED",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Reverse channel input. Set to 0 for normal operation. Set to 1 to reverse this input channel.",
+      "englishSha256": "8294ea098a6eac7b818a394c70185fc7bbfc9bb74ab9aa42a066cf77036fd665",
+      "recordSha256": "a46e989032bb56ae46be0b3a06885da0bc348bcd7f672d1ffde9a89a452e42cb",
+      "chinese": "反转通道输入。设为 0 表示正常，设为 1 表示反转此输入通道。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC6_TRIM",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC trim (neutral) PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "1e30c7c57ad47417255069bca223e09e9aaf0053bd8ae6face86724e242876c7",
+      "recordSha256": "329937fd59b2713ee30c48bf98b8649433af4dca52313c0c6dc8290a4173aeeb",
+      "chinese": "遥控通道配平（中位）PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC7_DZ",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "PWM dead zone in microseconds around trim or bottom",
+      "englishSha256": "ce272e5a8a6402b6d2a4546824c3b3b2c46539395b39bd9ef3b6cdd49a3c825e",
+      "recordSha256": "435394d206f39db6b74afd49d482daba3bcf58c79bed521e16e3597d93deca85",
+      "chinese": "配平位置或底端附近的 PWM 死区，单位为微秒。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC7_MAX",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC maximum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "ef2ce3c0fbdb04d689a6f39755ee481898184a541a2779679c6a0ad47dfa01f3",
+      "recordSha256": "8c8d0cb3c0c55ba6d23b9d5cd08af5790f38f3365894261c77a88d57014c0d1a",
+      "chinese": "遥控通道最大 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC7_MIN",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC minimum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "76c445579858a4a3d3a134f10318d7a87180746aea5f0a59520ee1f52b1733a6",
+      "recordSha256": "a132d0f26812a5fc0c84ad53ed810eea10deb6777d97c87f9e13a4b76445a4eb",
+      "chinese": "遥控通道最小 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC7_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "0909feb59b17d78a3c90a5c505421e847c18d3c692f25f03e574f4e141fe7edf",
+      "chinese": "分配给遥控输入第 7 通道的辅助功能。0 表示无操作。相机变焦等功能沿用 Rover 的原选项和编号。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC7_REVERSED",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Reverse channel input. Set to 0 for normal operation. Set to 1 to reverse this input channel.",
+      "englishSha256": "8294ea098a6eac7b818a394c70185fc7bbfc9bb74ab9aa42a066cf77036fd665",
+      "recordSha256": "d05dfa2a3fe2fba6381784964800dd6d0d58fe3891d84fe5d7fd1b749b03a06b",
+      "chinese": "反转通道输入。设为 0 表示正常，设为 1 表示反转此输入通道。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC7_TRIM",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC trim (neutral) PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "1e30c7c57ad47417255069bca223e09e9aaf0053bd8ae6face86724e242876c7",
+      "recordSha256": "563d60b6d91e818aff2c2f9125aa4496faf39bbdedf660e31e77606470f7f81b",
+      "chinese": "遥控通道配平（中位）PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC8_DZ",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "PWM dead zone in microseconds around trim or bottom",
+      "englishSha256": "ce272e5a8a6402b6d2a4546824c3b3b2c46539395b39bd9ef3b6cdd49a3c825e",
+      "recordSha256": "9fa7429d5e068d5d80c1642de37e959d5b8d23512875fd5d1ec2ce1f1335a863",
+      "chinese": "配平位置或底端附近的 PWM 死区，单位为微秒。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC8_MAX",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC maximum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "ef2ce3c0fbdb04d689a6f39755ee481898184a541a2779679c6a0ad47dfa01f3",
+      "recordSha256": "2c522baba040db8f9e79ef5964d839cce2caf36a1f68dd5d6deaad25f20ddff9",
+      "chinese": "遥控通道最大 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC8_MIN",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC minimum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "76c445579858a4a3d3a134f10318d7a87180746aea5f0a59520ee1f52b1733a6",
+      "recordSha256": "79f477ef87d53347cbd6c381714e80c2f248c4bb42c72635e94de6cd69b489c5",
+      "chinese": "遥控通道最小 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC8_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "ce7d3b7646157046cc18953cca5d87abd429eaaa7c926b94f4c11fdf2f98f327",
+      "chinese": "分配给遥控输入第 8 通道的辅助功能。0 表示无操作。相机变焦等功能沿用 Rover 的原选项和编号。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC8_REVERSED",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Reverse channel input. Set to 0 for normal operation. Set to 1 to reverse this input channel.",
+      "englishSha256": "8294ea098a6eac7b818a394c70185fc7bbfc9bb74ab9aa42a066cf77036fd665",
+      "recordSha256": "65831a7e2e1cde7ec25e8cd832225920fa456cdcfda17cdd9a4f915b70c95ee3",
+      "chinese": "反转通道输入。设为 0 表示正常，设为 1 表示反转此输入通道。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC8_TRIM",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC trim (neutral) PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "1e30c7c57ad47417255069bca223e09e9aaf0053bd8ae6face86724e242876c7",
+      "recordSha256": "d7b1347d3a85c874b507808a8288d2861827c90649b4d64eaca179053744d7b2",
+      "chinese": "遥控通道配平（中位）PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RC9_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "8fcc1004818e8320f5d74e9485556e5d3ab5fb6a6eda196b23f22078006f742a",
+      "chinese": "分配给遥控输入第 9 通道的辅助功能。0 表示无操作。相机变焦等功能沿用 Rover 的原选项和编号。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RSSI_ANA_PIN",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Pin used to read the RSSI voltage or PWM value. Analog Airspeed ports can be used for Analog inputs (some autopilots provide others also), Non-IOMCU Servo/MotorOutputs can be used for PWM input when configured as \"GPIOs\". Values for some autopilots are given as examples. Search wiki for \"Analog pins\" for analog pin or \"GPIOs\", if PWM input type, to determine pin number.",
+      "englishSha256": "258f481d6105266e2e36d3d64376656266e138ba26f9af345853370fd28fb8c3",
+      "recordSha256": "3d9a8dc80bbdebda6b5c6295528d0762393c3a90e95982c6867999df4c9bd26b",
+      "chinese": "读取接收信号强度电压或 PWM 的引脚。模拟输入可用适配硬件的模拟空速等接口。非 IOMCU 的舵机或电机接口可按对应板卡配置作为 GPIO PWM 输入。原选项为部分板卡的编号示例，具体编号以板卡文档为准。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RSSI_PIN_HIGH",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RSSI pin's voltage received on the RSSI_ANA_PIN when the signal strength is the strongest. Some radio receivers put out inverted values so this value may be lower than RSSI_PIN_LOW. When using pin 103, the maximum value of the parameter is 3.3V.",
+      "englishSha256": "43f49f784eac1d2707f552aa6bfa1f6895c5bdfca407ff7b1bd331a6297af257",
+      "recordSha256": "b9a92c06b682d3878818670ee629e10e7d3007bf74c7e132404b91a2bccb815e",
+      "chinese": "接收信号最强时，RSSI_ANA_PIN 上的电压，单位为伏。反向输出的接收机可能使此值低于 RSSI_PIN_LOW。官方说明中 103 号引脚的上限为 3.3 V。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RSSI_PIN_LOW",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RSSI pin's voltage received on the RSSI_ANA_PIN when the signal strength is the weakest. Some radio receivers put out inverted values so this value may be higher than RSSI_PIN_HIGH. When using pin 103, the maximum value of the parameter is 3.3V.",
+      "englishSha256": "f1975244a162abf21fb31738a0296193685616936a730512c2bf97e9d0b3b3ac",
+      "recordSha256": "122a7db8ad75e9973c4c1e7bca6acc364f8a6fd423612121c0514ebac77280e4",
+      "chinese": "接收信号最弱时，RSSI_ANA_PIN 上的电压，单位为伏。反向输出的接收机可能使此值高于 RSSI_PIN_HIGH。官方说明中 103 号引脚的上限为 3.3 V。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "RSSI_TYPE",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Radio Receiver RSSI type. If your radio receiver supports RSSI of some kind, set it here, then set its associated RSSI_XXXXX parameters, if any.",
+      "englishSha256": "390103dded5129854ab95c9a6f22c3d5de9234e504c1335a34f0a934887a3980",
+      "recordSha256": "845c445b5ccc7bd7ce581bc4d99bfaa344f2270148fea9cc1c1dc3d5d36eba71",
+      "chinese": "接收信号强度指示（RSSI）的来源。0 停用，1 模拟电压引脚，2 遥控通道的 PWM 值，3 接收机协议报告，4 PWM 输入引脚，5 数传电台报告。所需的其他 RSSI 参数由来源决定。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC10_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "174f8653858da89f78d2d307b68826088aebba78e90c26ea40e12384afcfb390",
+      "chinese": "分配给遥控输入第 10 通道的辅助功能。尝试切换 EKF 通道等功能沿用 Tracker 的原选项和编号。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC11_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "ddfb5b5d5a6ef63d7675870f28288c7f4bcab07fa275f3845a3ef3ec3628eee6",
+      "chinese": "分配给遥控输入第 11 通道的辅助功能。尝试切换 EKF 通道等功能沿用 Tracker 的原选项和编号。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC12_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "b8df9a42dbd7efb8d0dfaf90754ec8adfd08f9054e433502d474429c92c9dfe4",
+      "chinese": "分配给遥控输入第 12 通道的辅助功能。尝试切换 EKF 通道等功能沿用 Tracker 的原选项和编号。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC13_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "56b17c61519c26ac3ff84e27be4cb3055b67f1842e21ee7067a347c6965c0813",
+      "chinese": "分配给遥控输入第 13 通道的辅助功能。尝试切换 EKF 通道等功能沿用 Tracker 的原选项和编号。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC14_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "8258d784d5801b594f2b0b291cd19bed19a9855a50dd5f6c9ce803d7b755588d",
+      "chinese": "分配给遥控输入第 14 通道的辅助功能。尝试切换 EKF 通道等功能沿用 Tracker 的原选项和编号。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC15_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "c26826958521634c1bae127db473a92e611795c4862d5e7144e4620106d93d47",
+      "chinese": "分配给遥控输入第 15 通道的辅助功能。尝试切换 EKF 通道等功能沿用 Tracker 的原选项和编号。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC16_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "96446e25cb7c2757817b1aa2479fb90fa1b45295c2f3b3133e5cdfb90e09f5cb",
+      "chinese": "分配给遥控输入第 16 通道的辅助功能。尝试切换 EKF 通道等功能沿用 Tracker 的原选项和编号。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC1_DZ",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "PWM dead zone in microseconds around trim or bottom",
+      "englishSha256": "ce272e5a8a6402b6d2a4546824c3b3b2c46539395b39bd9ef3b6cdd49a3c825e",
+      "recordSha256": "837b20e3e1802e5202797652ad49e607a5814f4592e6c94b183eddbd31c8e213",
+      "chinese": "配平位置或底端附近的 PWM 死区，单位为微秒。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC1_MAX",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC maximum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "ef2ce3c0fbdb04d689a6f39755ee481898184a541a2779679c6a0ad47dfa01f3",
+      "recordSha256": "008c99c1d15be382e20424e7284e44fa5637a978f1fa8bf128749c95dbda7284",
+      "chinese": "遥控通道最大 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC1_MIN",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC minimum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "76c445579858a4a3d3a134f10318d7a87180746aea5f0a59520ee1f52b1733a6",
+      "recordSha256": "bf7ab61242cf674a2e036da1546e4ce0ff6d033f0e13fabe96e3b33b49b44c61",
+      "chinese": "遥控通道最小 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC1_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "0ecd5b9bcd7aa414203176b0d3e3cc6b4e98d7f1e7fdccea2d09e188a4020ab1",
+      "chinese": "分配给遥控输入第 1 通道的辅助功能。尝试切换 EKF 通道等功能沿用 Tracker 的原选项和编号。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC1_REVERSED",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Reverse channel input. Set to 0 for normal operation. Set to 1 to reverse this input channel.",
+      "englishSha256": "8294ea098a6eac7b818a394c70185fc7bbfc9bb74ab9aa42a066cf77036fd665",
+      "recordSha256": "529d0209133c8da7173d5b2fac66865855cd05787c3bc44db615c5b9620d8f8d",
+      "chinese": "反转通道输入。设为 0 表示正常，设为 1 表示反转此输入通道。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC1_TRIM",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC trim (neutral) PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "1e30c7c57ad47417255069bca223e09e9aaf0053bd8ae6face86724e242876c7",
+      "recordSha256": "381e821bffdc5cd7bfa8dddcb4b26c7d8c213caa93a92e9bcad899f34bad7038",
+      "chinese": "遥控通道配平（中位）PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC2_DZ",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "PWM dead zone in microseconds around trim or bottom",
+      "englishSha256": "ce272e5a8a6402b6d2a4546824c3b3b2c46539395b39bd9ef3b6cdd49a3c825e",
+      "recordSha256": "8d8f0896f9881d437d151c863ac7a4432fe48f34c6e1591346213b7cb8f0a37e",
+      "chinese": "配平位置或底端附近的 PWM 死区，单位为微秒。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC2_MAX",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC maximum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "ef2ce3c0fbdb04d689a6f39755ee481898184a541a2779679c6a0ad47dfa01f3",
+      "recordSha256": "533bd9e61978f7357618dc8ebd00e5f126090961f31d53286ce6a0b4724d0e26",
+      "chinese": "遥控通道最大 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC2_MIN",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC minimum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "76c445579858a4a3d3a134f10318d7a87180746aea5f0a59520ee1f52b1733a6",
+      "recordSha256": "944d693268be3ce7223bdb57250ebec72bc7420b639405babd54862cda67b6c8",
+      "chinese": "遥控通道最小 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC2_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "9273dc919b7b8eff1e68e8cf6603bf052bedd570f8c2e0c1e7f8227c302e1556",
+      "chinese": "分配给遥控输入第 2 通道的辅助功能。尝试切换 EKF 通道等功能沿用 Tracker 的原选项和编号。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC2_REVERSED",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Reverse channel input. Set to 0 for normal operation. Set to 1 to reverse this input channel.",
+      "englishSha256": "8294ea098a6eac7b818a394c70185fc7bbfc9bb74ab9aa42a066cf77036fd665",
+      "recordSha256": "f143e43cec955ac4e0098495ec1bb749e7017803a6c30192d2594d5ea47443d9",
+      "chinese": "反转通道输入。设为 0 表示正常，设为 1 表示反转此输入通道。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC2_TRIM",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC trim (neutral) PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "1e30c7c57ad47417255069bca223e09e9aaf0053bd8ae6face86724e242876c7",
+      "recordSha256": "7a191df78e95b1a0012e720c122b353f28e2decba05bd9afa3143949f75c21a6",
+      "chinese": "遥控通道配平（中位）PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC3_DZ",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "PWM dead zone in microseconds around trim or bottom",
+      "englishSha256": "ce272e5a8a6402b6d2a4546824c3b3b2c46539395b39bd9ef3b6cdd49a3c825e",
+      "recordSha256": "e9f9cf2c6049bb0ba0c1dca9389ccc2d912521de77632b60870b1187b3044f90",
+      "chinese": "配平位置或底端附近的 PWM 死区，单位为微秒。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC3_MAX",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC maximum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "ef2ce3c0fbdb04d689a6f39755ee481898184a541a2779679c6a0ad47dfa01f3",
+      "recordSha256": "724c0334308defaadb7b49e220c0c3e46aa92d6e2a987005e2fb79ccb21af22e",
+      "chinese": "遥控通道最大 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC3_MIN",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC minimum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "76c445579858a4a3d3a134f10318d7a87180746aea5f0a59520ee1f52b1733a6",
+      "recordSha256": "5f348228d698038fa9fb37e05019c19fc925131defcc962cde3c419a8a08457b",
+      "chinese": "遥控通道最小 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC3_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "a730450316cfd96c3b7405e16040126a46aa626daecc63490162d75d85761544",
+      "chinese": "分配给遥控输入第 3 通道的辅助功能。尝试切换 EKF 通道等功能沿用 Tracker 的原选项和编号。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC3_REVERSED",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Reverse channel input. Set to 0 for normal operation. Set to 1 to reverse this input channel.",
+      "englishSha256": "8294ea098a6eac7b818a394c70185fc7bbfc9bb74ab9aa42a066cf77036fd665",
+      "recordSha256": "a411cf357bb9f7a6b78df135b5151fbc76befbf76d3fc4f1027828933e371543",
+      "chinese": "反转通道输入。设为 0 表示正常，设为 1 表示反转此输入通道。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC3_TRIM",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC trim (neutral) PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "1e30c7c57ad47417255069bca223e09e9aaf0053bd8ae6face86724e242876c7",
+      "recordSha256": "c6c1dfcff6dc403dec68785c9843afb6b2308c480f201b248e73e013eeb5d317",
+      "chinese": "遥控通道配平（中位）PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC4_DZ",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "PWM dead zone in microseconds around trim or bottom",
+      "englishSha256": "ce272e5a8a6402b6d2a4546824c3b3b2c46539395b39bd9ef3b6cdd49a3c825e",
+      "recordSha256": "2cd939047f94d596b61f02cfd02870425c542586725408cdba0734db3df87124",
+      "chinese": "配平位置或底端附近的 PWM 死区，单位为微秒。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC4_MAX",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC maximum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "ef2ce3c0fbdb04d689a6f39755ee481898184a541a2779679c6a0ad47dfa01f3",
+      "recordSha256": "c6eb5da55bc15857b8b3afd2ed5b980c21cfe772f96b4161ade8fb5cb251169c",
+      "chinese": "遥控通道最大 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC4_MIN",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC minimum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "76c445579858a4a3d3a134f10318d7a87180746aea5f0a59520ee1f52b1733a6",
+      "recordSha256": "05d7fd8d0efcd5865727622a10b8f705188b363f636d4f54b71a12c5f53050d5",
+      "chinese": "遥控通道最小 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC4_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "0daac53a890cd6616c3d8ce12859a23b6b1f00249a38d085c9593d1d3df08893",
+      "chinese": "分配给遥控输入第 4 通道的辅助功能。尝试切换 EKF 通道等功能沿用 Tracker 的原选项和编号。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC4_REVERSED",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Reverse channel input. Set to 0 for normal operation. Set to 1 to reverse this input channel.",
+      "englishSha256": "8294ea098a6eac7b818a394c70185fc7bbfc9bb74ab9aa42a066cf77036fd665",
+      "recordSha256": "d736a336991460f2b565e9a8ec71c70e649536de549b81fb46c9c7d377ada4fe",
+      "chinese": "反转通道输入。设为 0 表示正常，设为 1 表示反转此输入通道。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC4_TRIM",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC trim (neutral) PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "1e30c7c57ad47417255069bca223e09e9aaf0053bd8ae6face86724e242876c7",
+      "recordSha256": "19260f62b54f461f82676a580648fd26ace7cec35b835c4d595c1fc4f9e35b4d",
+      "chinese": "遥控通道配平（中位）PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC5_DZ",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "PWM dead zone in microseconds around trim or bottom",
+      "englishSha256": "ce272e5a8a6402b6d2a4546824c3b3b2c46539395b39bd9ef3b6cdd49a3c825e",
+      "recordSha256": "8e56a00595585b356f58e1e26963bbff01b7b87c880da4615a51699bc057a90c",
+      "chinese": "配平位置或底端附近的 PWM 死区，单位为微秒。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC5_MAX",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC maximum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "ef2ce3c0fbdb04d689a6f39755ee481898184a541a2779679c6a0ad47dfa01f3",
+      "recordSha256": "1ab2c463880bc22efde7d2a141a7664a47a6f2e590095af4e302c168b46e815c",
+      "chinese": "遥控通道最大 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC5_MIN",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC minimum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "76c445579858a4a3d3a134f10318d7a87180746aea5f0a59520ee1f52b1733a6",
+      "recordSha256": "cec9e411de98b0ef1d76ea24d7ce3bcad517bba1ab20f0991b16fafcb9fba83c",
+      "chinese": "遥控通道最小 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC5_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "1f7da7d73e7baea583c6f96060cab657b3fbed6cd0f71e03e5ccbecede7ad28a",
+      "chinese": "分配给遥控输入第 5 通道的辅助功能。尝试切换 EKF 通道等功能沿用 Tracker 的原选项和编号。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC5_REVERSED",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Reverse channel input. Set to 0 for normal operation. Set to 1 to reverse this input channel.",
+      "englishSha256": "8294ea098a6eac7b818a394c70185fc7bbfc9bb74ab9aa42a066cf77036fd665",
+      "recordSha256": "11c017aa5d0f11f9cd0ffea46a54d9ce098fd9d5474ef6f2c4483ac028da2cfa",
+      "chinese": "反转通道输入。设为 0 表示正常，设为 1 表示反转此输入通道。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC5_TRIM",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC trim (neutral) PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "1e30c7c57ad47417255069bca223e09e9aaf0053bd8ae6face86724e242876c7",
+      "recordSha256": "786a4bb3c7868284f7610169ed7ec98929aa96bf08d3571f039280090e006a27",
+      "chinese": "遥控通道配平（中位）PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC6_DZ",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "PWM dead zone in microseconds around trim or bottom",
+      "englishSha256": "ce272e5a8a6402b6d2a4546824c3b3b2c46539395b39bd9ef3b6cdd49a3c825e",
+      "recordSha256": "e7b8096a0c0f6c096398b30a6b184ec4bed34184f2ef0bfb9d290672c21e46e3",
+      "chinese": "配平位置或底端附近的 PWM 死区，单位为微秒。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC6_MAX",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC maximum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "ef2ce3c0fbdb04d689a6f39755ee481898184a541a2779679c6a0ad47dfa01f3",
+      "recordSha256": "8e0379c709b1579b077754ff3c7e68b0027e73e0515174524c485722b49c4cec",
+      "chinese": "遥控通道最大 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC6_MIN",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC minimum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "76c445579858a4a3d3a134f10318d7a87180746aea5f0a59520ee1f52b1733a6",
+      "recordSha256": "c7b6756e088ed6e95eae33b545f1c86037f93fa6885e503c5d2231eab041fbc6",
+      "chinese": "遥控通道最小 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC6_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "f4237d1e275e3b8bba8ff8ea0d763ff6029d4782366dd4310b10717a35698d7f",
+      "chinese": "分配给遥控输入第 6 通道的辅助功能。尝试切换 EKF 通道等功能沿用 Tracker 的原选项和编号。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC6_REVERSED",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Reverse channel input. Set to 0 for normal operation. Set to 1 to reverse this input channel.",
+      "englishSha256": "8294ea098a6eac7b818a394c70185fc7bbfc9bb74ab9aa42a066cf77036fd665",
+      "recordSha256": "a46e989032bb56ae46be0b3a06885da0bc348bcd7f672d1ffde9a89a452e42cb",
+      "chinese": "反转通道输入。设为 0 表示正常，设为 1 表示反转此输入通道。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC6_TRIM",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC trim (neutral) PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "1e30c7c57ad47417255069bca223e09e9aaf0053bd8ae6face86724e242876c7",
+      "recordSha256": "329937fd59b2713ee30c48bf98b8649433af4dca52313c0c6dc8290a4173aeeb",
+      "chinese": "遥控通道配平（中位）PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC7_DZ",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "PWM dead zone in microseconds around trim or bottom",
+      "englishSha256": "ce272e5a8a6402b6d2a4546824c3b3b2c46539395b39bd9ef3b6cdd49a3c825e",
+      "recordSha256": "435394d206f39db6b74afd49d482daba3bcf58c79bed521e16e3597d93deca85",
+      "chinese": "配平位置或底端附近的 PWM 死区，单位为微秒。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC7_MAX",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC maximum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "ef2ce3c0fbdb04d689a6f39755ee481898184a541a2779679c6a0ad47dfa01f3",
+      "recordSha256": "8c8d0cb3c0c55ba6d23b9d5cd08af5790f38f3365894261c77a88d57014c0d1a",
+      "chinese": "遥控通道最大 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC7_MIN",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC minimum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "76c445579858a4a3d3a134f10318d7a87180746aea5f0a59520ee1f52b1733a6",
+      "recordSha256": "a132d0f26812a5fc0c84ad53ed810eea10deb6777d97c87f9e13a4b76445a4eb",
+      "chinese": "遥控通道最小 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC7_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "2629d70db7280c7bc9e487c0760b12aebbc9379c509f7a100a4357cecb72761f",
+      "chinese": "分配给遥控输入第 7 通道的辅助功能。尝试切换 EKF 通道等功能沿用 Tracker 的原选项和编号。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC7_REVERSED",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Reverse channel input. Set to 0 for normal operation. Set to 1 to reverse this input channel.",
+      "englishSha256": "8294ea098a6eac7b818a394c70185fc7bbfc9bb74ab9aa42a066cf77036fd665",
+      "recordSha256": "d05dfa2a3fe2fba6381784964800dd6d0d58fe3891d84fe5d7fd1b749b03a06b",
+      "chinese": "反转通道输入。设为 0 表示正常，设为 1 表示反转此输入通道。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC7_TRIM",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC trim (neutral) PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "1e30c7c57ad47417255069bca223e09e9aaf0053bd8ae6face86724e242876c7",
+      "recordSha256": "563d60b6d91e818aff2c2f9125aa4496faf39bbdedf660e31e77606470f7f81b",
+      "chinese": "遥控通道配平（中位）PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC8_DZ",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "PWM dead zone in microseconds around trim or bottom",
+      "englishSha256": "ce272e5a8a6402b6d2a4546824c3b3b2c46539395b39bd9ef3b6cdd49a3c825e",
+      "recordSha256": "9fa7429d5e068d5d80c1642de37e959d5b8d23512875fd5d1ec2ce1f1335a863",
+      "chinese": "配平位置或底端附近的 PWM 死区，单位为微秒。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC8_MAX",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC maximum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "ef2ce3c0fbdb04d689a6f39755ee481898184a541a2779679c6a0ad47dfa01f3",
+      "recordSha256": "2c522baba040db8f9e79ef5964d839cce2caf36a1f68dd5d6deaad25f20ddff9",
+      "chinese": "遥控通道最大 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC8_MIN",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC minimum PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "76c445579858a4a3d3a134f10318d7a87180746aea5f0a59520ee1f52b1733a6",
+      "recordSha256": "79f477ef87d53347cbd6c381714e80c2f248c4bb42c72635e94de6cd69b489c5",
+      "chinese": "遥控通道最小 PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC8_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "2b06068749e176442395555d54a82518a2d09b6a90b0420a63199db248439261",
+      "chinese": "分配给遥控输入第 8 通道的辅助功能。尝试切换 EKF 通道等功能沿用 Tracker 的原选项和编号。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC8_REVERSED",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Reverse channel input. Set to 0 for normal operation. Set to 1 to reverse this input channel.",
+      "englishSha256": "8294ea098a6eac7b818a394c70185fc7bbfc9bb74ab9aa42a066cf77036fd665",
+      "recordSha256": "65831a7e2e1cde7ec25e8cd832225920fa456cdcfda17cdd9a4f915b70c95ee3",
+      "chinese": "反转通道输入。设为 0 表示正常，设为 1 表示反转此输入通道。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC8_TRIM",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "RC trim (neutral) PWM pulse width in microseconds. Typically 1000 is lower limit, 1500 is neutral and 2000 is upper limit.",
+      "englishSha256": "1e30c7c57ad47417255069bca223e09e9aaf0053bd8ae6face86724e242876c7",
+      "recordSha256": "d7b1347d3a85c874b507808a8288d2861827c90649b4d64eaca179053744d7b2",
+      "chinese": "遥控通道配平（中位）PWM 脉宽，单位为微秒。通常 1000 为下限、1500 为中位、2000 为上限。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "RC9_OPTION",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Function assigned to this RC channel",
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "recordSha256": "b9e4df01f68ec68517017ba18cf57469f0ca4c74000b3662710fc91614e94bd8",
+      "chinese": "分配给遥控输入第 9 通道的辅助功能。尝试切换 EKF 通道等功能沿用 Tracker 的原选项和编号。"
     }
   ],
   "descriptionReuse": [
@@ -150114,6 +151678,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "ac2f8f871537e526b533629ff08a6831421aaee96607ba5aaeb3f65541d2af67",
@@ -150136,6 +151701,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "2a13d53e6b653e5887bdb66d50db70534ac5eaf074c81b82e91a168243d703fb",
@@ -150158,6 +151724,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "eeaa9f1f6fa7e664b24254e1dfce6dc11e4ddf00d6fc3bf1845736c754aa01ea",
@@ -150180,6 +151747,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "b8489c8f3620e31c87b378fdd5d35fa84a9367d88f9979f51558d90232fdea31",
@@ -150202,6 +151770,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "87bb0db3583a523abff0d1a4c39bb1890c5e3d4400179cc3ef6aa70fe392c8fb",
@@ -150224,6 +151793,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "041c92a936ba539bc5a328ac403bb552937efdb83608e633223d351097764c1f",
@@ -150246,6 +151816,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "0210dafdb7d72381898fdf4aefd146787b8503b62e7b9217f99028dfd335fecd",
@@ -150268,6 +151839,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "fe0b52e1e6c010880101d31df91c1bd1b71e1df4c51535b104fb2a8b652bb987",
@@ -150290,6 +151862,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "23647daaab03a66795b771730ca902307b3ed11f27beba135482a367f66fd5fd",
@@ -150312,6 +151885,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "4085c58b324c5f074c6926e6da30fe00e2a3264e9d8ab67a0d40f5926ec06b2a",
@@ -150334,6 +151908,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "12630b9fa483f22c597598011c0465dcaa0f869e27e6641726a09af60e0a7af5",
@@ -150356,6 +151931,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "2bad4006e378dff318ca1706275789430bbafd5818dabfe99e44d0f5dbc665d2",
@@ -150378,6 +151954,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "fa9d5d8b61aab8d3128d4a07cbe4e3b029209f99d0f7898db04b52263692347c",
@@ -150400,6 +151977,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "2e22431b3c8ca417f1e685b496cbcd11326e541a361d36c8e58c0b18561cb878",
@@ -150422,6 +152000,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "72cbf0df99c227770509feddf5121cb0b8913e0fa16161b198bbc6d4df75f5c9",
@@ -150444,6 +152023,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "298082f3bbf227077c198c5b08789f79eacdb843dcf98bb7acb234555715d088",
@@ -150466,6 +152046,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "7f819e32e1ae40864122bc8a46ebc08b1470e68d1df3c3b6e322488005707e71",
@@ -150488,6 +152069,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "fccd775240fe935b2d9a81486e6357df7beb4981afe106f7e0b98bbd599aad4a",
@@ -150510,6 +152092,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "f2d1b0244099c38162882a4699daf9b3ff1633525469a259ddab279c70de68f2",
@@ -150532,6 +152115,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "cbb69855dcb15889acd886e6c181542e38dcc0e29b47091a5e03857a24cd96bf",
@@ -150554,6 +152138,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "5fbff76e5c310735263167f65537886c606b292af405e0e474c41e2c163a666b",
@@ -150576,6 +152161,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "4f559d34c73c0d20fc3327e6aff105d8e7adf2908815a08dd2f12f5bd9ef95c4",
@@ -150598,6 +152184,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "cef3abffb1f261de89a4dc769fcb8c536a1bcb78ed483fb2b1be58f98eb76481",
@@ -150620,6 +152207,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "d88331eba56153fb58ce7c60bbff65b1f9e4fa78a1d5e9cdb2552cf526e1e3dd",
@@ -150642,6 +152230,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "b745d5faba5e223ca5ee3d189738e24dced50f82c1867c8427b5344391c158b8",
@@ -150664,6 +152253,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "50231f4239c8041a40b2e8c5d68b39fda9a4e5215df9bdea6ccdebef4ef83b6b",
@@ -150686,6 +152276,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "c0b915b870e385a5620a3c08c191ba6ba300b46028b9ba0bcdcae02cd4a4967c",
@@ -150708,6 +152299,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "236d5e290f6c1475283f27bf40eddc5c4554e73efa5a64a166b212383f1d0c70",
@@ -150730,6 +152322,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "feb0b1f7a0af1203ba225c6598d5cc3a757d53eda5faefdd6a9784d424790bbd",
@@ -150752,6 +152345,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "9659c5093138d5798af45fd437a69ceda5a3b7ebee9638c0277b3d110d681f59",
@@ -150774,6 +152368,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "7961ccb882f19a33e0e3ec785ea2c7b6b813f4b0115e217b48e4af2b5db7f867",
@@ -150796,6 +152391,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "19f093b0923b9f387cfed435dc6c0f1620484844607249114c026e6b530b703e",
@@ -150818,6 +152414,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "1ff2dbf36af61d9468b9b62caebb31105119b3dcccf667d7ad5a68a40d494255",
@@ -150840,6 +152437,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "bb9fdac321fb125eddf520adc7abeb96818766bdf58a27286eb5e97ff20518a2",
@@ -150862,6 +152460,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "02024ea60cafe62c9d7c813921d1d8c82bf63ed88f476385d1a9f4fa24726f71",
@@ -150884,6 +152483,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "1bd70fd40c6f36e5cc07dc9c49e48dd1bcbdcd1d79687ea6d29b64b0585d687c",
@@ -150906,6 +152506,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3bea83782de1d003a2c1de59fa2bdf3e19dfcb2dfbea291f7aeed090df3cf94d",
@@ -150928,6 +152529,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "10051f00f8e5971aa8be3f73a59e6476860efec1129f14f32fd4d2f6097f05a9",
@@ -150950,6 +152552,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "b59aa6ff3c40364baa77e0f170f06f083629e509512db2307f63410c08978906",
@@ -150972,6 +152575,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "a1f8d60ffb448d176b75b03f517f3f07d67d6cda160e8220b3d4aeef6e1c5944",
@@ -150984,6 +152588,7 @@
       "family": "Rover",
       "parameter": "RC_FS_TIMEOUT",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "f4f676d055849e4787cf18050e5f49562fd25dcbdd6edcaad7fe0f587cdeaeb6",
@@ -150997,6 +152602,7 @@
       "parameter": "RC_OPTIONS",
       "versions": [
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "a4359c856464a5325e6467ec92740c17e0a5c6463acaf0e0836977077c52dde8",
@@ -151016,6 +152622,7 @@
         "4.4.0",
         "4.5.7",
         "4.6.3",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "10f796d3ec678ece58021a44c08307e9265616323a244d21ec5b8f294f25d39e",
@@ -151028,6 +152635,7 @@
       "family": "Rover",
       "parameter": "RC_PROTOCOLS",
       "versions": [
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "89c0434aab2a21e5a5d4a1bfe916e7b5d3b3b072cb654b068c18cff79df36c94",
@@ -168281,6 +169889,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "ac2f8f871537e526b533629ff08a6831421aaee96607ba5aaeb3f65541d2af67",
@@ -168295,6 +169905,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "2a13d53e6b653e5887bdb66d50db70534ac5eaf074c81b82e91a168243d703fb",
@@ -168309,6 +169921,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "eeaa9f1f6fa7e664b24254e1dfce6dc11e4ddf00d6fc3bf1845736c754aa01ea",
@@ -168323,6 +169937,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "b8489c8f3620e31c87b378fdd5d35fa84a9367d88f9979f51558d90232fdea31",
@@ -168337,6 +169953,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "87bb0db3583a523abff0d1a4c39bb1890c5e3d4400179cc3ef6aa70fe392c8fb",
@@ -168351,6 +169969,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "041c92a936ba539bc5a328ac403bb552937efdb83608e633223d351097764c1f",
@@ -168365,6 +169985,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "0210dafdb7d72381898fdf4aefd146787b8503b62e7b9217f99028dfd335fecd",
@@ -168379,6 +170001,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "fe0b52e1e6c010880101d31df91c1bd1b71e1df4c51535b104fb2a8b652bb987",
@@ -168393,6 +170017,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "23647daaab03a66795b771730ca902307b3ed11f27beba135482a367f66fd5fd",
@@ -168407,6 +170033,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "4085c58b324c5f074c6926e6da30fe00e2a3264e9d8ab67a0d40f5926ec06b2a",
@@ -168421,6 +170049,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "12630b9fa483f22c597598011c0465dcaa0f869e27e6641726a09af60e0a7af5",
@@ -168435,6 +170065,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "2bad4006e378dff318ca1706275789430bbafd5818dabfe99e44d0f5dbc665d2",
@@ -168449,6 +170081,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "fa9d5d8b61aab8d3128d4a07cbe4e3b029209f99d0f7898db04b52263692347c",
@@ -168463,6 +170097,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "2e22431b3c8ca417f1e685b496cbcd11326e541a361d36c8e58c0b18561cb878",
@@ -168477,6 +170113,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "72cbf0df99c227770509feddf5121cb0b8913e0fa16161b198bbc6d4df75f5c9",
@@ -168491,6 +170129,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "298082f3bbf227077c198c5b08789f79eacdb843dcf98bb7acb234555715d088",
@@ -168505,6 +170145,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "7f819e32e1ae40864122bc8a46ebc08b1470e68d1df3c3b6e322488005707e71",
@@ -168519,6 +170161,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "fccd775240fe935b2d9a81486e6357df7beb4981afe106f7e0b98bbd599aad4a",
@@ -168533,6 +170177,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "f2d1b0244099c38162882a4699daf9b3ff1633525469a259ddab279c70de68f2",
@@ -168547,6 +170193,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "cbb69855dcb15889acd886e6c181542e38dcc0e29b47091a5e03857a24cd96bf",
@@ -168561,6 +170209,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "5fbff76e5c310735263167f65537886c606b292af405e0e474c41e2c163a666b",
@@ -168575,6 +170225,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "4f559d34c73c0d20fc3327e6aff105d8e7adf2908815a08dd2f12f5bd9ef95c4",
@@ -168589,6 +170241,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "cef3abffb1f261de89a4dc769fcb8c536a1bcb78ed483fb2b1be58f98eb76481",
@@ -168603,6 +170257,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "d88331eba56153fb58ce7c60bbff65b1f9e4fa78a1d5e9cdb2552cf526e1e3dd",
@@ -168617,6 +170273,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "b745d5faba5e223ca5ee3d189738e24dced50f82c1867c8427b5344391c158b8",
@@ -168631,6 +170289,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "50231f4239c8041a40b2e8c5d68b39fda9a4e5215df9bdea6ccdebef4ef83b6b",
@@ -168645,6 +170305,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "c0b915b870e385a5620a3c08c191ba6ba300b46028b9ba0bcdcae02cd4a4967c",
@@ -168659,6 +170321,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "236d5e290f6c1475283f27bf40eddc5c4554e73efa5a64a166b212383f1d0c70",
@@ -168673,6 +170337,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "feb0b1f7a0af1203ba225c6598d5cc3a757d53eda5faefdd6a9784d424790bbd",
@@ -168687,6 +170353,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "9659c5093138d5798af45fd437a69ceda5a3b7ebee9638c0277b3d110d681f59",
@@ -168701,6 +170369,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "7961ccb882f19a33e0e3ec785ea2c7b6b813f4b0115e217b48e4af2b5db7f867",
@@ -168715,6 +170385,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "19f093b0923b9f387cfed435dc6c0f1620484844607249114c026e6b530b703e",
@@ -168729,6 +170401,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "1ff2dbf36af61d9468b9b62caebb31105119b3dcccf667d7ad5a68a40d494255",
@@ -168743,6 +170417,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "bb9fdac321fb125eddf520adc7abeb96818766bdf58a27286eb5e97ff20518a2",
@@ -168757,6 +170433,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "02024ea60cafe62c9d7c813921d1d8c82bf63ed88f476385d1a9f4fa24726f71",
@@ -168771,6 +170449,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "1bd70fd40c6f36e5cc07dc9c49e48dd1bcbdcd1d79687ea6d29b64b0585d687c",
@@ -168785,6 +170465,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "3bea83782de1d003a2c1de59fa2bdf3e19dfcb2dfbea291f7aeed090df3cf94d",
@@ -168799,6 +170481,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "10051f00f8e5971aa8be3f73a59e6476860efec1129f14f32fd4d2f6097f05a9",
@@ -168813,6 +170497,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "b59aa6ff3c40364baa77e0f170f06f083629e509512db2307f63410c08978906",
@@ -168827,6 +170513,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "a1f8d60ffb448d176b75b03f517f3f07d67d6cda160e8220b3d4aeef6e1c5944",
@@ -168837,21 +170525,11 @@
     },
     {
       "family": "Tracker",
-      "parameter": "RC_FS_TIMEOUT",
-      "versions": [
-        "4.7.3"
-      ],
-      "recordSha256": "f4f676d055849e4787cf18050e5f49562fd25dcbdd6edcaad7fe0f587cdeaeb6",
-      "from": {
-        "family": "Copter",
-        "version": "4.7.3"
-      }
-    },
-    {
-      "family": "Tracker",
       "parameter": "RC_OPTIONS",
       "versions": [
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "a4359c856464a5325e6467ec92740c17e0a5c6463acaf0e0836977077c52dde8",
@@ -168866,6 +170544,8 @@
       "versions": [
         "4.5.7",
         "4.6.3",
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "10f796d3ec678ece58021a44c08307e9265616323a244d21ec5b8f294f25d39e",
@@ -168878,6 +170558,8 @@
       "family": "Tracker",
       "parameter": "RC_PROTOCOLS",
       "versions": [
+        "4.7.1",
+        "4.7.2",
         "4.7.3"
       ],
       "recordSha256": "89c0434aab2a21e5a5d4a1bfe916e7b5d3b3b072cb654b068c18cff79df36c94",
