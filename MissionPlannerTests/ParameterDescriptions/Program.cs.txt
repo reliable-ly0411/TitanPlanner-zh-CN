@@ -363,8 +363,8 @@ internal static class Program
         const string digest = "143350e5806885fd34cd9c710cfbe6f9b758bee0260c5e081bfef6eab05e91fc";
         var context = Context("Tracker", release, build);
         var snapshot = store.Bundled(context);
-        Check(snapshot != null && snapshot.Partial && snapshot.MatchesReportedBuild && snapshot.Count == 1040,
-            "Tracker exact release has reviewed statistics, device IDs, telemetry, battery, servo output and inertial sensor help");
+        Check(snapshot != null && snapshot.Partial && snapshot.MatchesReportedBuild && snapshot.Count == 1073,
+            "Tracker exact release has reviewed statistics, device IDs, telemetry, battery, servo output, inertial sensor and estimator input help");
         Check(snapshot.SourceSha256 == digest && snapshot.SourceUri == context.SourceUri, "original pinned Tracker source");
         Check(snapshot.Find("STAT_RESET") == null && snapshot.Find("STAT_FLTTIME") == null, "reset and unrelated fields remain outside this slice");
         Check(store.Bundled(Context("Tracker", "4.7.0")) == null, "next Tracker release cannot inherit this subset");
@@ -651,7 +651,7 @@ internal static class Program
             ["Plane-4.7.1"] = 793,
             ["Sub-4.7.1"] = 743,
             ["Rover-4.6.3"] = 1491,
-            ["Tracker-4.7.1"] = 1040,
+            ["Tracker-4.7.1"] = 1073,
             ["Copter-4.7.2"] = 1263,
             ["Plane-4.7.2"] = 1255,
             ["Copter-4.7.3"] = 2125,
@@ -663,8 +663,8 @@ internal static class Program
             ["Plane-4.4.4"] = 862,
             ["Plane-4.3.8"] = 804,
             ["Plane-4.1.7"] = 674,
-            ["Rover-4.7.2"] = 1351,
-            ["Rover-4.7.3"] = 2372,
+            ["Rover-4.7.2"] = 1384,
+            ["Rover-4.7.3"] = 2405,
             ["Rover-4.5.7"] = 1411,
             ["Rover-4.4.0"] = 784,
             ["Rover-4.2.3"] = 642,
@@ -673,8 +673,8 @@ internal static class Program
             ["Sub-4.7.3"] = 2002,
             ["Sub-4.1.2"] = 361,
             ["Sub-4.0.3"] = 270,
-            ["Tracker-4.7.2"] = 1072,
-            ["Tracker-4.7.3"] = 1293,
+            ["Tracker-4.7.2"] = 1105,
+            ["Tracker-4.7.3"] = 1326,
             ["Tracker-4.6.3"] = 475,
             ["Tracker-4.5.7"] = 400
         };
@@ -807,6 +807,26 @@ internal static class Program
                 "changed inertial sensor metadata keeps English");
             Check(metadata.Find("INS4_USE") == null && metadata.Find("INS_LOG_BAT_MASK") == null,
                 "inconsistent IMU indices and incomplete bit labels stay outside the reviewed subset");
+        }
+        foreach (var scope in new[] { Context("Rover", "4.7.2", "fb773567"), Context("Tracker", "4.7.1", "dbe79216") })
+        {
+            var metadata = bundled.Bundled(scope);
+            var options = catalog.Present(metadata, "AHRS_OPTIONS", true);
+            var expectedFallback = scope.Family == "Rover" ? "Rover 的前向及非前向运动分支" : "适用于固定翼和地面载体";
+            Check(options.SearchText.Contains(expectedFallback) &&
+                options.Options == catalog.Present(metadata, "AHRS_OPTIONS", false).Options,
+                "AHRS fallback help follows the vehicle while preserving official bit labels");
+            var yaw = metadata.Find("EK3_SRC1_YAW");
+            var sourceHelp = catalog.Present(metadata, yaw.Name, true);
+            Check(sourceHelp.SearchText.Contains("第 1 组偏航来源") && yaw.Values.Count == 6 &&
+                sourceHelp.Options == catalog.Present(metadata, yaw.Name, false).Options, "EKF3 choices keep their official order and labels");
+            var trim = catalog.Present(metadata, "AHRS_TRIM_Y", true);
+            Check(trim.Units == "rad" && trim.Options == "-0.1745 +0.1745" &&
+                trim.SearchText.Contains("控制板与机架的俯仰角差"), "AHRS trim preserves the original unit and signed range");
+            Check(catalog.Chinese(scope, yaw.Name, "Description", null, yaw.English, out bool yawPending,
+                "changed-yaw-choice") == null && yawPending, "changed estimator source options keep English");
+            Check(metadata.Find("AHRS_TRIM_Z") == null && metadata.Find("AHRS_ORIENTATION") == null &&
+                metadata.Find("AHRS_CUSTOM_YAW") == null, "unresolved rotation and migration records retain original metadata");
         }
         var osdTemperatureBatteryScopes = new HashSet<string>
         {

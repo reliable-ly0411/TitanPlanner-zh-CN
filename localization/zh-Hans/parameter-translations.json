@@ -124921,6 +124921,897 @@
       "englishSha256": "65e41ad862e463829356b17fcd6925cea012683f6a4883c3d0ad12b116903a93",
       "recordSha256": "be8dabf70bc4fee870881559af7bebadb3147102c47cd7665205c62ef3622c9d",
       "chinese": "使用第 3 个 IMU 估算姿态、速度和位置。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "AHRS_COMP_BETA",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "This controls the time constant for the cross-over frequency used to fuse AHRS (airspeed and heading) and GPS data to estimate ground velocity. Time constant is 0.1/beta. A larger time constant will use GPS data less and a small time constant will use air data less.",
+      "englishSha256": "dcf00c6fe6402c1cacb607d995720b67e3a2640cda4b3b693ff1149ca568d6bf",
+      "recordSha256": "0ae12d32deb40325ff399fc5b922af4960bf19a603a8277f704503a687de6c88",
+      "chinese": "DCM 估算地速时，融合 AHRS 的空速和航向与 GPS 数据所用的时间常数系数。时间常数为 0.1／β，时间常数较大时 GPS 数据权重较低，较小时空速数据权重较低。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "AHRS_EKF_TYPE",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "This controls which NavEKF Kalman filter version is used for attitude and position estimation",
+      "englishSha256": "7ab894f4581f106eac07c51f9f5c6fb56db447d6f0c4f096763db2bbf175e1b2",
+      "recordSha256": "e241f327504374f4833455c2124ad804ba49d5484925753dd0581fc87c5ad2e1",
+      "chinese": "选择姿态和位置估计使用的估计器类型。英文选项沿用本固件 PDEF。可用估计器取决于固件构建。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "AHRS_GPS_GAIN",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "This controls how much to use the GPS to correct the attitude. This should never be set to zero for a plane as it would result in the plane losing control in turns. For a plane please use the default value of 1.0.",
+      "englishSha256": "a28c1421c7e6a4250072feadfc344b1fab2b7c174a12b2c9cfe9f9bd2b025c0f",
+      "recordSha256": "e933fffd21438b28af14547a8ec7bf09b56112877e2ed1d7d7506dd49bd04878",
+      "chinese": "DCM 姿态修正中使用 GPS 的权重。原说明对固定翼的要求是保留默认 1.0，因为设为 0 可能导致转弯时失控。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "AHRS_GPS_MINSATS",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Minimum number of satellites visible to use GPS for velocity based corrections attitude correction. This defaults to 6, which is about the point at which the velocity numbers from a GPS become too unreliable for accurate correction of the accelerometers.",
+      "englishSha256": "2d7847013b4b8acda82ae67dd722e62c0f5577a7130437d4323bee25c54b6a9e",
+      "recordSha256": "a0cdec7761d3fa109b33eb99efb2913b46cfc99751e1cd39c5f4b1082817d802",
+      "chinese": "DCM 使用 GPS 速度修正姿态所需的最少可见卫星数。默认 6 颗，卫星较少时 GPS 速度的可靠性不足以准确修正加速度计。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "AHRS_GPS_USE",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "This controls whether to use dead-reckoning or GPS based navigation. If set to 0 then the GPS won't be used for navigation, and only dead reckoning will be used. A value of zero should never be used for normal flight. Currently this affects only the DCM-based AHRS: the EKF uses GPS according to its own parameters. A value of 2 means to use GPS for height as well as position - both in DCM estimation and when determining altitude-above-home.",
+      "englishSha256": "682f75b7ec94a545f4f3625c8058aa974bac7b3fb339bf117ccebc95bdece924",
+      "recordSha256": "c36c4ee5491f481f5e10b8bdd47141917569f25951f721c8119831d39c9c7535",
+      "chinese": "DCM 估计中的 GPS 用途。原选项 0 仅使用航位推算，1 使用 GPS 估计位置，2 同时使用 GPS 估计位置和高度。选项 2 也影响相对 Home 点高度的计算。原说明指出正常飞行不使用 0。EKF 按自身的参数决定 GPS 用途。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "AHRS_OPTIONS",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "This controls optional AHRS behaviour. Setting DisableDCMFallbackFW will change the AHRS behaviour for fixed wing aircraft in fly-forward flight to not fall back to DCM when the EKF stops navigating. Setting DisableDCMFallbackVTOL will change the AHRS behaviour for fixed wing aircraft in non fly-forward (VTOL) flight to not fall back to DCM when the EKF stops navigating. Setting DontDisableAirspeedUsingEKF disables the EKF based innovation check for airspeed consistency. Setting AutoRecordOrigin will auto-save the EKF origin to parameters when it becomes valid.",
+      "englishSha256": "3be161e1e0d819be073e645fde77115540983ebc4852a655fd67d12991b190be",
+      "recordSha256": "b2339f881880d65bbdbd97d7049b76015ed4f3501ed2f45a84fe9820e6dfba2a",
+      "chinese": "AHRS 行为位掩码。第 0、1 位在 Rover 的前向及非前向运动分支控制 DCM 位置回退。EKF 姿态无法使用时，源码仍可直接回退到 DCM。第 2 位使 AHRS 在判断是否采用空速传感器时跳过基于 EKF 的一致性检查。第 3 位在 EKF 原点有效时保存原点。第 4 位允许尚无原点且未用 GPS 作为位置来源时使用已记录的原点。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "AHRS_ORIGIN_ALT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "AHRS last origin altitude in meters",
+      "englishSha256": "4635157cd324a342af44c8dbc537a473b73d7db1385fca8bb5b582a85655aa8f",
+      "recordSha256": "6085f9e012d3d93378780f08a4de8aee271ca1ad3ad42e1a31c9b8a48722839d",
+      "chinese": "AHRS 最近保存的原点高度，数值以米表示。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "AHRS_ORIGIN_LAT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "AHRS last origin latitude in degrees",
+      "englishSha256": "2e6a915d31e3936ca19229fe6f7fb36e5a67ab9e14aee7d990c8347a12082749",
+      "recordSha256": "dbe9413edc174257fbb3dc674a778e473848455e8c9ad4ae6277837693adf72c",
+      "chinese": "AHRS 最近保存的原点纬度，数值以度表示。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "AHRS_ORIGIN_LON",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "AHRS last origin longitude in degrees",
+      "englishSha256": "d8e3912051630fb264c8e9740d4739c263acd2e936124b2b161480fc70b34acd",
+      "recordSha256": "eeeb2cbf7dd64376ecafea81a6a2686420e5190823ed7e71afa73b9fd17d038a",
+      "chinese": "AHRS 最近保存的原点经度，数值以度表示。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "AHRS_ORIG_ALT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "AHRS/EKF origin will be set to this altitude (in meters above sea level) if not already set",
+      "englishSha256": "16f9b5ce45fa9af83a4b9ae601e17c5ff2ab927f83ca7d94aebd9a6036800411",
+      "recordSha256": "845a1990ce053f9c766715143f524fa1cc446c2fc4ee38d21a9dba17be649f22",
+      "chinese": "ahrs-set-origin.lua 在 AHRS／EKF 尚无原点时使用的原点海拔，数值以米表示。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "AHRS_ORIG_LAT",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "AHRS/EKF origin will be set to this latitude if not already set",
+      "englishSha256": "253141a28091374d73266473b425d1ee4cf853296e0b70dd9b88a7eae3e11ee5",
+      "recordSha256": "0b4bad2c01e712851a2e0d5ed9a95a35b227befec8a7271d0ea4fdbbc73b5ad5",
+      "chinese": "ahrs-set-origin.lua 在 AHRS／EKF 尚无原点时使用的原点纬度。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "AHRS_ORIG_LON",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "AHRS/EKF origin will be set to this longitude if not already set",
+      "englishSha256": "baa4ced2d3d22ab9ca9432a3c17c169dfefd9d80a328e639ce1562f81c16bd08",
+      "recordSha256": "e49808c4fad0f769cacff3b5dbb5c58290ce8ff3838e0a31f824ae617e4a5344",
+      "chinese": "ahrs-set-origin.lua 在 AHRS／EKF 尚无原点时使用的原点经度。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "AHRS_RP_P",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "This controls how fast the accelerometers correct the attitude",
+      "englishSha256": "8ee62701649ff13053ae7906a9d8730bbf0873fae22fa76b9569da5f94d06a05",
+      "recordSha256": "974d342cbfe798fb168c830d6b2f07993484f11d94798de74eca901f139163fe",
+      "chinese": "DCM 使用加速度计修正横滚和俯仰姿态的速度。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "AHRS_TRIM_X",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Compensates for the roll angle difference between the control board and the frame. Positive values make the vehicle roll right.",
+      "englishSha256": "d6923ccb940b115297d6dc0c9699fc71db6157630d5c9c508fcc7043932be8bb",
+      "recordSha256": "3c94ddecaf738ce16879147e271d21e4401c71393e0704478b32431cab281abd",
+      "chinese": "补偿控制板与机架的横滚角差。正值使载体向右横滚。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "AHRS_TRIM_Y",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Compensates for the pitch angle difference between the control board and the frame. Positive values make the vehicle pitch up/back.",
+      "englishSha256": "597ca46e2280e909dec05cc4d695ea22272ba5121ea459b8bcda7d5582121342",
+      "recordSha256": "b8bf718c5c78606ce5cee09266a0a39796b65419bde373903e03d85d6dbc96c9",
+      "chinese": "补偿控制板与机架的俯仰角差。正值使载体抬头。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "AHRS_WIND_MAX",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "This sets the maximum allowable difference between ground speed and airspeed. A value of zero means to use the airspeed as is. This allows the plane to cope with a failing airspeed sensor by clipping it to groundspeed plus/minus this limit. See ARSPD_OPTIONS and ARSPD_WIND_MAX to disable airspeed sensors.",
+      "englishSha256": "927e6f917f55dcca052beeaa7a3b25e9ec2b1d15c5db4f483bab0fa185192d55",
+      "recordSha256": "1e8d05c7c84b3f89a39616e5709254b1041b85a92828acd1992bbc5ef10e264d",
+      "chinese": "允许地速与空速相差的上限。0 表示直接使用空速。固定翼的空速传感器异常时，此项可将空速限制在地速加减该上限以内。与空速传感器停用相关的原参数为 ARSPD_OPTIONS 和 ARSPD_WIND_MAX。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "AHRS_YAW_P",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "This controls the weight the compass or GPS has on the heading. A higher value means the heading will track the yaw source (GPS or compass) more rapidly.",
+      "englishSha256": "8271a17ad063ea3ae49062fca7c9d3c5ab02b8f30c2357a43a50ef36ef51a79b",
+      "recordSha256": "140dff285a7c3ff1b53f840c208dc703dd09ccee876a8f816d269d3206f69f43",
+      "chinese": "DCM 航向估计中罗盘或 GPS 的修正权重。数值越大，航向估计响应所选偏航来源的速度越快。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "EK3_SRC1_POSXY",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Position Horizontal Source (Primary)",
+      "englishSha256": "7e06db1b147169ba4943dc13e694900e65069b54cffa5e13f6c4df394457d648",
+      "recordSha256": "9b9b73aeff94a0d88a794f64e161294a2baa9e12a12ead08d1883e59c75b0ac2",
+      "chinese": "EKF3 第 1 组水平位置来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "EK3_SRC1_POSZ",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Position Vertical Source",
+      "englishSha256": "489479a00686ae952a8fd232b9d8bcc29dce18e85a88f2acd8ad12abe320754e",
+      "recordSha256": "191e077707fb94f10fa276a214d03a033c52d4f77721d27b3d534b7f59a99c2f",
+      "chinese": "EKF3 第 1 组垂直位置来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "EK3_SRC1_VELXY",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Velocity Horizontal Source",
+      "englishSha256": "6d48f7583bf3be1782351ec2806437461f94530e2a0595b36fb6176391d34475",
+      "recordSha256": "62d74830ea53947a425c573828b7825bda47c69f3c87d9ffcbe3008b18e6afde",
+      "chinese": "EKF3 第 1 组水平速度来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "EK3_SRC1_VELZ",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Velocity Vertical Source",
+      "englishSha256": "5292e13dab1a9e0ce8715588280bacd9556074351c98accae064cd4a2abcc0d4",
+      "recordSha256": "01fef74e47f87910a644ab1e1a2dd0628a9319c8aee474616c780a0e2e09f696",
+      "chinese": "EKF3 第 1 组垂直速度来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "EK3_SRC1_YAW",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Yaw Source",
+      "englishSha256": "341574c917a40396a65a124e8d95e1d24d9e968231faeb234b75c1162d069b30",
+      "recordSha256": "b4ea3c0c4a35448490696584dbd38509f3f6051aea81f532884202e5aed624c6",
+      "chinese": "EKF3 第 1 组偏航来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "EK3_SRC2_POSXY",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Position Horizontal Source (Secondary)",
+      "englishSha256": "305a4a39a4238aa3f56fc7b87daf2ed616afabfee3ceb39b43f5c39d26e9aea9",
+      "recordSha256": "9bb9ec560d7f3fdb7022a7dd26f3698a090f2210a62aafe8a3daba1e683ed067",
+      "chinese": "EKF3 第 2 组水平位置来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "EK3_SRC2_POSZ",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Position Vertical Source (Secondary)",
+      "englishSha256": "4aecd3c5ec0e2f6a5305e7deceb1182872c33b1a64eb6d6184de6c1d78ff307a",
+      "recordSha256": "1e4a3d7863391f8131ddb0357003413d33d5bbefd9d9ab4f3c95a84ef94f9ce0",
+      "chinese": "EKF3 第 2 组垂直位置来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "EK3_SRC2_VELXY",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Velocity Horizontal Source (Secondary)",
+      "englishSha256": "a88bac29ce6601de09b70d5bd31c0db8549473baba01c055aae3b20dd42eaee0",
+      "recordSha256": "7e747e8efea9b7b221b9f832ddfc4396e4171da889621264a132560044ab9ebe",
+      "chinese": "EKF3 第 2 组水平速度来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "EK3_SRC2_VELZ",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Velocity Vertical Source (Secondary)",
+      "englishSha256": "f168d6e029bd867d4e37b7a65fd55a904c243c0fe56bb5c3eaffc3a520c0d355",
+      "recordSha256": "bd48dc9a4e40a3f5bcbab8715317db2a169c434f1ccebfa0dd0ce6bcf2da55b9",
+      "chinese": "EKF3 第 2 组垂直速度来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "EK3_SRC2_YAW",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Yaw Source (Secondary)",
+      "englishSha256": "4e61d68dd234469056f9bf8315b85fb825f303dbacb239a3b38379fc1ef48620",
+      "recordSha256": "31cba605448b1b2da8204d7d0b760d447820283014fdcdd2a85ed063bf4abe5d",
+      "chinese": "EKF3 第 2 组偏航来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "EK3_SRC3_POSXY",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Position Horizontal Source (Tertiary)",
+      "englishSha256": "768670c1499f2bb677664284fe0ed52115ac473b3993096fe248e3aa047ab5fc",
+      "recordSha256": "419a145f4843401585762b7cc29dcaa4d1d094aa47876c52a3013f991ac62c4e",
+      "chinese": "EKF3 第 3 组水平位置来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "EK3_SRC3_POSZ",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Position Vertical Source (Tertiary)",
+      "englishSha256": "0161c245924ad9521317d42e1931eee186dd0ea43a0f91ec30090479c0d7cc4b",
+      "recordSha256": "73c85579c73584ba0a50474b41d9d6cbeeed681d8dfe5393d20a16b8dcc1bf27",
+      "chinese": "EKF3 第 3 组垂直位置来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "EK3_SRC3_VELXY",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Velocity Horizontal Source (Tertiary)",
+      "englishSha256": "b0216aca7c20d8ae16dbc3af88eeab4b6bd04ad07fd1576c58bc27cd2792cdc6",
+      "recordSha256": "6d518f9d3325c5f48bf95bcc3b22734248fe5dc5d887ea2fbbea58482a44b5a1",
+      "chinese": "EKF3 第 3 组水平速度来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "EK3_SRC3_VELZ",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Velocity Vertical Source (Tertiary)",
+      "englishSha256": "96c5fdf54354a5cc0d3cb6730ce0f5d24604f826c565c7d9785a0261227ee3be",
+      "recordSha256": "b5019e3dbff4e22e21074bcd4e72eec6d2fd55f2a2b4d0a3588b835de37e2476",
+      "chinese": "EKF3 第 3 组垂直速度来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "EK3_SRC3_YAW",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Yaw Source (Tertiary)",
+      "englishSha256": "5eb2f3dd8c61a68d312f54a653bb2d240a098031c66d43f95e191b8151016daf",
+      "recordSha256": "681ce8381eeb40f25048c91b808bb0fc9d4cfd6528539dfd75e4dc7e8a03efea",
+      "chinese": "EKF3 第 3 组偏航来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "EK3_SRC_OPTIONS",
+      "field": "Description",
+      "versions": [
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "EKF Source Options. Bit 0: Fuse all velocity sources present in EK3_SRCx_VEL_. Bit 1: Align external navigation position when using optical flow. Bit 3: Use SRC per core. By default, EKF source selection is controlled via the EK3_SRC parameters, allowing only one source to be active at a time across all cores (switchable via MAVLink, Lua, or RC). Enabling this bit maps EKF core 1 to SRC1, core 2 to SRC2, etc., allowing each core to run independently with a dedicated source.",
+      "englishSha256": "72ad75eb1c4abce0c5e1ae410d2ce3149108903624329a03eb9356cfafb3b9e2",
+      "recordSha256": "1bb11076d67f5dbc27477b77222041fdd253dd53e1723168ae9d3c53caf51f0c",
+      "chinese": "EKF3 输入源组的位掩码。第 0 位融合各组已配置的速度来源。第 1 位让光流工作时对齐外部导航位置。第 3 位让各 EKF 核心分别使用对应的来源组，例如核心 1 对应 SRC1。第 3 位未启用时，各核心共享当前活动来源组，其选择可由 MAVLink、Lua 或遥控切换。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "AHRS_COMP_BETA",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "This controls the time constant for the cross-over frequency used to fuse AHRS (airspeed and heading) and GPS data to estimate ground velocity. Time constant is 0.1/beta. A larger time constant will use GPS data less and a small time constant will use air data less.",
+      "englishSha256": "dcf00c6fe6402c1cacb607d995720b67e3a2640cda4b3b693ff1149ca568d6bf",
+      "recordSha256": "0ae12d32deb40325ff399fc5b922af4960bf19a603a8277f704503a687de6c88",
+      "chinese": "DCM 估算地速时，融合 AHRS 的空速和航向与 GPS 数据所用的时间常数系数。时间常数为 0.1／β，时间常数较大时 GPS 数据权重较低，较小时空速数据权重较低。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "AHRS_EKF_TYPE",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "This controls which NavEKF Kalman filter version is used for attitude and position estimation",
+      "englishSha256": "7ab894f4581f106eac07c51f9f5c6fb56db447d6f0c4f096763db2bbf175e1b2",
+      "recordSha256": "e241f327504374f4833455c2124ad804ba49d5484925753dd0581fc87c5ad2e1",
+      "chinese": "选择姿态和位置估计使用的估计器类型。英文选项沿用本固件 PDEF。可用估计器取决于固件构建。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "AHRS_GPS_GAIN",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "This controls how much to use the GPS to correct the attitude. This should never be set to zero for a plane as it would result in the plane losing control in turns. For a plane please use the default value of 1.0.",
+      "englishSha256": "a28c1421c7e6a4250072feadfc344b1fab2b7c174a12b2c9cfe9f9bd2b025c0f",
+      "recordSha256": "e933fffd21438b28af14547a8ec7bf09b56112877e2ed1d7d7506dd49bd04878",
+      "chinese": "DCM 姿态修正中使用 GPS 的权重。原说明对固定翼的要求是保留默认 1.0，因为设为 0 可能导致转弯时失控。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "AHRS_GPS_MINSATS",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Minimum number of satellites visible to use GPS for velocity based corrections attitude correction. This defaults to 6, which is about the point at which the velocity numbers from a GPS become too unreliable for accurate correction of the accelerometers.",
+      "englishSha256": "2d7847013b4b8acda82ae67dd722e62c0f5577a7130437d4323bee25c54b6a9e",
+      "recordSha256": "a0cdec7761d3fa109b33eb99efb2913b46cfc99751e1cd39c5f4b1082817d802",
+      "chinese": "DCM 使用 GPS 速度修正姿态所需的最少可见卫星数。默认 6 颗，卫星较少时 GPS 速度的可靠性不足以准确修正加速度计。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "AHRS_GPS_USE",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "This controls whether to use dead-reckoning or GPS based navigation. If set to 0 then the GPS won't be used for navigation, and only dead reckoning will be used. A value of zero should never be used for normal flight. Currently this affects only the DCM-based AHRS: the EKF uses GPS according to its own parameters. A value of 2 means to use GPS for height as well as position - both in DCM estimation and when determining altitude-above-home.",
+      "englishSha256": "682f75b7ec94a545f4f3625c8058aa974bac7b3fb339bf117ccebc95bdece924",
+      "recordSha256": "c36c4ee5491f481f5e10b8bdd47141917569f25951f721c8119831d39c9c7535",
+      "chinese": "DCM 估计中的 GPS 用途。原选项 0 仅使用航位推算，1 使用 GPS 估计位置，2 同时使用 GPS 估计位置和高度。选项 2 也影响相对 Home 点高度的计算。原说明指出正常飞行不使用 0。EKF 按自身的参数决定 GPS 用途。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "AHRS_OPTIONS",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "This controls optional AHRS behaviour. Setting DisableDCMFallbackFW will change the AHRS behaviour for fixed wing aircraft in fly-forward flight to not fall back to DCM when the EKF stops navigating. Setting DisableDCMFallbackVTOL will change the AHRS behaviour for fixed wing aircraft in non fly-forward (VTOL) flight to not fall back to DCM when the EKF stops navigating. Setting DontDisableAirspeedUsingEKF disables the EKF based innovation check for airspeed consistency. Setting AutoRecordOrigin will auto-save the EKF origin to parameters when it becomes valid.",
+      "englishSha256": "3be161e1e0d819be073e645fde77115540983ebc4852a655fd67d12991b190be",
+      "recordSha256": "b2339f881880d65bbdbd97d7049b76015ed4f3501ed2f45a84fe9820e6dfba2a",
+      "chinese": "AHRS 行为位掩码。第 0、1 位的 DCM 位置回退分支适用于固定翼和地面载体，原位标签分别指前向与非前向运动。第 2 位使 AHRS 在判断是否采用空速传感器时跳过基于 EKF 的一致性检查。第 3 位在 EKF 原点有效时保存原点。第 4 位允许尚无原点且未用 GPS 作为位置来源时使用已记录的原点。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "AHRS_ORIGIN_ALT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "AHRS last origin altitude in meters",
+      "englishSha256": "4635157cd324a342af44c8dbc537a473b73d7db1385fca8bb5b582a85655aa8f",
+      "recordSha256": "6085f9e012d3d93378780f08a4de8aee271ca1ad3ad42e1a31c9b8a48722839d",
+      "chinese": "AHRS 最近保存的原点高度，数值以米表示。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "AHRS_ORIGIN_LAT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "AHRS last origin latitude in degrees",
+      "englishSha256": "2e6a915d31e3936ca19229fe6f7fb36e5a67ab9e14aee7d990c8347a12082749",
+      "recordSha256": "dbe9413edc174257fbb3dc674a778e473848455e8c9ad4ae6277837693adf72c",
+      "chinese": "AHRS 最近保存的原点纬度，数值以度表示。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "AHRS_ORIGIN_LON",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "AHRS last origin longitude in degrees",
+      "englishSha256": "d8e3912051630fb264c8e9740d4739c263acd2e936124b2b161480fc70b34acd",
+      "recordSha256": "eeeb2cbf7dd64376ecafea81a6a2686420e5190823ed7e71afa73b9fd17d038a",
+      "chinese": "AHRS 最近保存的原点经度，数值以度表示。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "AHRS_ORIG_ALT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "AHRS/EKF origin will be set to this altitude (in meters above sea level) if not already set",
+      "englishSha256": "16f9b5ce45fa9af83a4b9ae601e17c5ff2ab927f83ca7d94aebd9a6036800411",
+      "recordSha256": "845a1990ce053f9c766715143f524fa1cc446c2fc4ee38d21a9dba17be649f22",
+      "chinese": "ahrs-set-origin.lua 在 AHRS／EKF 尚无原点时使用的原点海拔，数值以米表示。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "AHRS_ORIG_LAT",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "AHRS/EKF origin will be set to this latitude if not already set",
+      "englishSha256": "253141a28091374d73266473b425d1ee4cf853296e0b70dd9b88a7eae3e11ee5",
+      "recordSha256": "0b4bad2c01e712851a2e0d5ed9a95a35b227befec8a7271d0ea4fdbbc73b5ad5",
+      "chinese": "ahrs-set-origin.lua 在 AHRS／EKF 尚无原点时使用的原点纬度。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "AHRS_ORIG_LON",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "AHRS/EKF origin will be set to this longitude if not already set",
+      "englishSha256": "baa4ced2d3d22ab9ca9432a3c17c169dfefd9d80a328e639ce1562f81c16bd08",
+      "recordSha256": "e49808c4fad0f769cacff3b5dbb5c58290ce8ff3838e0a31f824ae617e4a5344",
+      "chinese": "ahrs-set-origin.lua 在 AHRS／EKF 尚无原点时使用的原点经度。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "AHRS_RP_P",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "This controls how fast the accelerometers correct the attitude",
+      "englishSha256": "8ee62701649ff13053ae7906a9d8730bbf0873fae22fa76b9569da5f94d06a05",
+      "recordSha256": "974d342cbfe798fb168c830d6b2f07993484f11d94798de74eca901f139163fe",
+      "chinese": "DCM 使用加速度计修正横滚和俯仰姿态的速度。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "AHRS_TRIM_X",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Compensates for the roll angle difference between the control board and the frame. Positive values make the vehicle roll right.",
+      "englishSha256": "d6923ccb940b115297d6dc0c9699fc71db6157630d5c9c508fcc7043932be8bb",
+      "recordSha256": "3c94ddecaf738ce16879147e271d21e4401c71393e0704478b32431cab281abd",
+      "chinese": "补偿控制板与机架的横滚角差。正值使载体向右横滚。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "AHRS_TRIM_Y",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Compensates for the pitch angle difference between the control board and the frame. Positive values make the vehicle pitch up/back.",
+      "englishSha256": "597ca46e2280e909dec05cc4d695ea22272ba5121ea459b8bcda7d5582121342",
+      "recordSha256": "b8bf718c5c78606ce5cee09266a0a39796b65419bde373903e03d85d6dbc96c9",
+      "chinese": "补偿控制板与机架的俯仰角差。正值使载体抬头。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "AHRS_WIND_MAX",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "This sets the maximum allowable difference between ground speed and airspeed. A value of zero means to use the airspeed as is. This allows the plane to cope with a failing airspeed sensor by clipping it to groundspeed plus/minus this limit. See ARSPD_OPTIONS and ARSPD_WIND_MAX to disable airspeed sensors.",
+      "englishSha256": "927e6f917f55dcca052beeaa7a3b25e9ec2b1d15c5db4f483bab0fa185192d55",
+      "recordSha256": "1e8d05c7c84b3f89a39616e5709254b1041b85a92828acd1992bbc5ef10e264d",
+      "chinese": "允许地速与空速相差的上限。0 表示直接使用空速。固定翼的空速传感器异常时，此项可将空速限制在地速加减该上限以内。与空速传感器停用相关的原参数为 ARSPD_OPTIONS 和 ARSPD_WIND_MAX。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "AHRS_YAW_P",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "This controls the weight the compass or GPS has on the heading. A higher value means the heading will track the yaw source (GPS or compass) more rapidly.",
+      "englishSha256": "8271a17ad063ea3ae49062fca7c9d3c5ab02b8f30c2357a43a50ef36ef51a79b",
+      "recordSha256": "140dff285a7c3ff1b53f840c208dc703dd09ccee876a8f816d269d3206f69f43",
+      "chinese": "DCM 航向估计中罗盘或 GPS 的修正权重。数值越大，航向估计响应所选偏航来源的速度越快。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "EK3_SRC1_POSXY",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Position Horizontal Source (Primary)",
+      "englishSha256": "7e06db1b147169ba4943dc13e694900e65069b54cffa5e13f6c4df394457d648",
+      "recordSha256": "9b9b73aeff94a0d88a794f64e161294a2baa9e12a12ead08d1883e59c75b0ac2",
+      "chinese": "EKF3 第 1 组水平位置来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "EK3_SRC1_POSZ",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Position Vertical Source",
+      "englishSha256": "489479a00686ae952a8fd232b9d8bcc29dce18e85a88f2acd8ad12abe320754e",
+      "recordSha256": "191e077707fb94f10fa276a214d03a033c52d4f77721d27b3d534b7f59a99c2f",
+      "chinese": "EKF3 第 1 组垂直位置来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "EK3_SRC1_VELXY",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Velocity Horizontal Source",
+      "englishSha256": "6d48f7583bf3be1782351ec2806437461f94530e2a0595b36fb6176391d34475",
+      "recordSha256": "62d74830ea53947a425c573828b7825bda47c69f3c87d9ffcbe3008b18e6afde",
+      "chinese": "EKF3 第 1 组水平速度来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "EK3_SRC1_VELZ",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Velocity Vertical Source",
+      "englishSha256": "5292e13dab1a9e0ce8715588280bacd9556074351c98accae064cd4a2abcc0d4",
+      "recordSha256": "01fef74e47f87910a644ab1e1a2dd0628a9319c8aee474616c780a0e2e09f696",
+      "chinese": "EKF3 第 1 组垂直速度来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "EK3_SRC1_YAW",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Yaw Source",
+      "englishSha256": "341574c917a40396a65a124e8d95e1d24d9e968231faeb234b75c1162d069b30",
+      "recordSha256": "b4ea3c0c4a35448490696584dbd38509f3f6051aea81f532884202e5aed624c6",
+      "chinese": "EKF3 第 1 组偏航来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "EK3_SRC2_POSXY",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Position Horizontal Source (Secondary)",
+      "englishSha256": "305a4a39a4238aa3f56fc7b87daf2ed616afabfee3ceb39b43f5c39d26e9aea9",
+      "recordSha256": "9bb9ec560d7f3fdb7022a7dd26f3698a090f2210a62aafe8a3daba1e683ed067",
+      "chinese": "EKF3 第 2 组水平位置来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "EK3_SRC2_POSZ",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Position Vertical Source (Secondary)",
+      "englishSha256": "4aecd3c5ec0e2f6a5305e7deceb1182872c33b1a64eb6d6184de6c1d78ff307a",
+      "recordSha256": "1e4a3d7863391f8131ddb0357003413d33d5bbefd9d9ab4f3c95a84ef94f9ce0",
+      "chinese": "EKF3 第 2 组垂直位置来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "EK3_SRC2_VELXY",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Velocity Horizontal Source (Secondary)",
+      "englishSha256": "a88bac29ce6601de09b70d5bd31c0db8549473baba01c055aae3b20dd42eaee0",
+      "recordSha256": "7e747e8efea9b7b221b9f832ddfc4396e4171da889621264a132560044ab9ebe",
+      "chinese": "EKF3 第 2 组水平速度来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "EK3_SRC2_VELZ",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Velocity Vertical Source (Secondary)",
+      "englishSha256": "f168d6e029bd867d4e37b7a65fd55a904c243c0fe56bb5c3eaffc3a520c0d355",
+      "recordSha256": "bd48dc9a4e40a3f5bcbab8715317db2a169c434f1ccebfa0dd0ce6bcf2da55b9",
+      "chinese": "EKF3 第 2 组垂直速度来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "EK3_SRC2_YAW",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Yaw Source (Secondary)",
+      "englishSha256": "4e61d68dd234469056f9bf8315b85fb825f303dbacb239a3b38379fc1ef48620",
+      "recordSha256": "31cba605448b1b2da8204d7d0b760d447820283014fdcdd2a85ed063bf4abe5d",
+      "chinese": "EKF3 第 2 组偏航来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "EK3_SRC3_POSXY",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Position Horizontal Source (Tertiary)",
+      "englishSha256": "768670c1499f2bb677664284fe0ed52115ac473b3993096fe248e3aa047ab5fc",
+      "recordSha256": "419a145f4843401585762b7cc29dcaa4d1d094aa47876c52a3013f991ac62c4e",
+      "chinese": "EKF3 第 3 组水平位置来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "EK3_SRC3_POSZ",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Position Vertical Source (Tertiary)",
+      "englishSha256": "0161c245924ad9521317d42e1931eee186dd0ea43a0f91ec30090479c0d7cc4b",
+      "recordSha256": "73c85579c73584ba0a50474b41d9d6cbeeed681d8dfe5393d20a16b8dcc1bf27",
+      "chinese": "EKF3 第 3 组垂直位置来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "EK3_SRC3_VELXY",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Velocity Horizontal Source (Tertiary)",
+      "englishSha256": "b0216aca7c20d8ae16dbc3af88eeab4b6bd04ad07fd1576c58bc27cd2792cdc6",
+      "recordSha256": "6d518f9d3325c5f48bf95bcc3b22734248fe5dc5d887ea2fbbea58482a44b5a1",
+      "chinese": "EKF3 第 3 组水平速度来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "EK3_SRC3_VELZ",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Velocity Vertical Source (Tertiary)",
+      "englishSha256": "96c5fdf54354a5cc0d3cb6730ce0f5d24604f826c565c7d9785a0261227ee3be",
+      "recordSha256": "b5019e3dbff4e22e21074bcd4e72eec6d2fd55f2a2b4d0a3588b835de37e2476",
+      "chinese": "EKF3 第 3 组垂直速度来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "EK3_SRC3_YAW",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Yaw Source (Tertiary)",
+      "englishSha256": "5eb2f3dd8c61a68d312f54a653bb2d240a098031c66d43f95e191b8151016daf",
+      "recordSha256": "681ce8381eeb40f25048c91b808bb0fc9d4cfd6528539dfd75e4dc7e8a03efea",
+      "chinese": "EKF3 第 3 组偏航来源。可选来源按本固件的原始选项表解释。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "EK3_SRC_OPTIONS",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "EKF Source Options. Bit 0: Fuse all velocity sources present in EK3_SRCx_VEL_. Bit 1: Align external navigation position when using optical flow. Bit 3: Use SRC per core. By default, EKF source selection is controlled via the EK3_SRC parameters, allowing only one source to be active at a time across all cores (switchable via MAVLink, Lua, or RC). Enabling this bit maps EKF core 1 to SRC1, core 2 to SRC2, etc., allowing each core to run independently with a dedicated source.",
+      "englishSha256": "72ad75eb1c4abce0c5e1ae410d2ce3149108903624329a03eb9356cfafb3b9e2",
+      "recordSha256": "1bb11076d67f5dbc27477b77222041fdd253dd53e1723168ae9d3c53caf51f0c",
+      "chinese": "EKF3 输入源组的位掩码。第 0 位融合各组已配置的速度来源。第 1 位让光流工作时对齐外部导航位置。第 3 位让各 EKF 核心分别使用对应的来源组，例如核心 1 对应 SRC1。第 3 位未启用时，各核心共享当前活动来源组，其选择可由 MAVLink、Lua 或遥控切换。"
     }
   ],
   "descriptionReuse": [

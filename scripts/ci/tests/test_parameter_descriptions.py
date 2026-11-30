@@ -196,10 +196,10 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(41785, len(descriptions))
-        self.assertEqual(10351, len({(f, p) for f, v, p in descriptions}))
+        self.assertEqual(41950, len(descriptions))
+        self.assertEqual(10417, len({(f, p) for f, v, p in descriptions}))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
-        self.assertEqual({'Copter': 1263, 'Plane': 1255, 'Rover': 1351, 'Sub': 1285, 'Tracker': 1072},
+        self.assertEqual({'Copter': 1263, 'Plane': 1255, 'Rover': 1384, 'Sub': 1285, 'Tracker': 1105},
                          descriptions_472)
         expected_serial = {f'SERIAL{port}_{field}' for port in range(7) for field in ('PROTOCOL', 'BAUD')}
         for family in descriptions_472:
@@ -288,7 +288,9 @@ class ParameterCatalogTests(unittest.TestCase):
         ins_keys = {key for key in params if re.fullmatch(r'INS\d*_.+', key)}
         self.assertEqual(232, len(ins_keys))
         self.assertTrue(INS_DEVICE_ID_KEYS <= ins_keys)
-        self.assertEqual(authored_keys | ins_keys | battery_keys | servo_keys, set(params))
+        attitude_keys = {key for key in params if key.startswith(('AHRS_', 'EK3_SRC'))}
+        self.assertEqual(33, len(attitude_keys))
+        self.assertEqual(authored_keys | ins_keys | battery_keys | servo_keys | attitude_keys, set(params))
         for name in option_keys:
             self.assertEqual(['0', '1', '2', '3'],
                              [bit.get('code') for bit in params[name].findall('bitmask/bit')], name)
@@ -308,7 +310,7 @@ class ParameterCatalogTests(unittest.TestCase):
             self.assertEqual(units, params[name].findtext("field[@name='Units']"))
             self.assertIsNone(params[name].find('values'))
         notes = [t for t in self.catalog['translations'] if t['family'] == 'Tracker' and '4.7.1' in t['versions']
-                 and t['parameter'] not in battery_keys | servo_keys | ins_keys]
+                 and t['parameter'] not in battery_keys | servo_keys | ins_keys | attitude_keys]
         self.assertEqual(len(authored_keys), len(notes))
         self.assertEqual(authored_keys, {t['parameter'] for t in notes})
         self.assertTrue(all(t['field'] == 'Description' for t in notes))
@@ -425,6 +427,28 @@ class ParameterCatalogTests(unittest.TestCase):
                 self.assertEqual('-5 5', records['INS_POS3_Y'].findtext("field[@name='Range']"))
                 self.assertEqual(['0', '1', '2', '3', '4', '5', '6'],
                                  [bit.get('code') for bit in records['INS_HNTCH_OPTS'].findall('bitmask/bit')])
+
+    def test_attitude_and_ekf3_help_preserve_official_choices(self):
+        held = {'AHRS_ORIENTATION', 'AHRS_TRIM_Z', 'AHRS_CUSTOM_ROLL', 'AHRS_CUSTOM_PIT', 'AHRS_CUSTOM_YAW'}
+        input_kinds = ('POSXY', 'POSZ', 'VELXY', 'VELZ', 'YAW')
+        expected_sources = {f'EK3_SRC{group}_{kind}' for group in (1, 2, 3) for kind in input_kinds}
+        reference = None
+        scopes = {'Rover': ('4.7.2', '4.7.3'), 'Tracker': ('4.7.1', '4.7.2', '4.7.3')}
+        for family, versions in scopes.items():
+            for version in versions:
+                release = self.bundle.find(f"release[@family='{family}'][@version='{version}']")
+                records = {record.get('name'): record for record in release.iter('param')
+                           if record.get('name').startswith(('AHRS_', 'EK3_SRC'))}
+                self.assertEqual(33, len(records))
+                self.assertTrue(held.isdisjoint(records))
+                self.assertEqual(expected_sources | {'EK3_SRC_OPTIONS'}, {k for k in records if k.startswith('EK3_SRC')})
+                self.assertEqual(['0', '1', '3'], [bit.get('code') for bit in records['EK3_SRC_OPTIONS'].findall('bitmask/bit')])
+                self.assertEqual(['0', '1', '2', '3', '6', '8'], [v.get('code') for v in records['EK3_SRC1_YAW'].findall('values/value')])
+                self.assertEqual('rad', records['AHRS_TRIM_Y'].findtext("field[@name='Units']"))
+                fingerprints = {key: catalog_module.record_fingerprint(record) for key, record in records.items()}
+                if reference is None:
+                    reference = fingerprints
+                self.assertEqual(reference, fingerprints)
 
     def test_copter_catalog_additions_are_version_exact_read_only_descriptions(self):
         # Snapshot of the original accepted coverage per version. This assertion

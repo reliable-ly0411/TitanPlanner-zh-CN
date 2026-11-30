@@ -50074,6 +50074,15 @@
             </bitmask>
             <field name="Bitmask">0:LogAllFrames</field>
           </param>
+          <param humanName="AHRS/EKF Origin Altitude" name="AHRS_ORIG_ALT" documentation="AHRS/EKF origin will be set to this altitude (in meters above sea level) if not already set" user="Standard">
+            <field name="Range">0 10000</field>
+          </param>
+          <param humanName="AHRS/EKF Origin Latitude" name="AHRS_ORIG_LAT" documentation="AHRS/EKF origin will be set to this latitude if not already set" user="Standard">
+            <field name="Range">-180 180</field>
+          </param>
+          <param humanName="AHRS/EKF Origin Longitude" name="AHRS_ORIG_LON" documentation="AHRS/EKF origin will be set to this longitude if not already set" user="Standard">
+            <field name="Range">-180 180</field>
+          </param>
         </parameters>
         <parameters name="BATT2_">
           <param humanName="Battery monitoring" name="BATT2_MONITOR" documentation="Controls enabling monitoring of the battery's voltage and current" user="Standard">
@@ -58364,6 +58373,230 @@
             <field name="Units">degC</field>
             <field name="UnitText">degrees Celsius</field>
             <field name="Calibration">1</field>
+          </param>
+        </parameters>
+        <parameters name="AHRS_">
+          <param humanName="AHRS Velocity Complementary Filter Beta Coefficient" name="AHRS_COMP_BETA" documentation="This controls the time constant for the cross-over frequency used to fuse AHRS (airspeed and heading) and GPS data to estimate ground velocity. Time constant is 0.1/beta. A larger time constant will use GPS data less and a small time constant will use air data less." user="Advanced">
+            <field name="Range">0.001 0.5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Use NavEKF Kalman filter for attitude and position estimation" name="AHRS_EKF_TYPE" documentation="This controls which NavEKF Kalman filter version is used for attitude and position estimation" user="Advanced">
+            <values>
+              <value code="0">Disabled</value>
+              <value code="2">Enable EKF2</value>
+              <value code="3">Enable EKF3</value>
+              <value code="10">Sim</value>
+              <value code="11">ExternalAHRS</value>
+            </values>
+          </param>
+          <param humanName="AHRS GPS gain" name="AHRS_GPS_GAIN" documentation="This controls how much to use the GPS to correct the attitude. This should never be set to zero for a plane as it would result in the plane losing control in turns. For a plane please use the default value of 1.0." user="Advanced">
+            <field name="Range">0.0 1.0</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="AHRS GPS Minimum satellites" name="AHRS_GPS_MINSATS" documentation="Minimum number of satellites visible to use GPS for velocity based corrections attitude correction. This defaults to 6, which is about the point at which the velocity numbers from a GPS become too unreliable for accurate correction of the accelerometers." user="Advanced">
+            <field name="Range">0 10</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="AHRS use GPS for DCM navigation and position-down" name="AHRS_GPS_USE" documentation="This controls whether to use dead-reckoning or GPS based navigation. If set to 0 then the GPS won't be used for navigation, and only dead reckoning will be used. A value of zero should never be used for normal flight. Currently this affects only the DCM-based AHRS: the EKF uses GPS according to its own parameters. A value of 2 means to use GPS for height as well as position - both in DCM estimation and when determining altitude-above-home." user="Advanced">
+            <values>
+              <value code="0">Disabled</value>
+              <value code="1">Use GPS for DCM position</value>
+              <value code="2">Use GPS for DCM position and height</value>
+            </values>
+          </param>
+          <param humanName="Optional AHRS behaviour" name="AHRS_OPTIONS" documentation="This controls optional AHRS behaviour. Setting DisableDCMFallbackFW will change the AHRS behaviour for fixed wing aircraft in fly-forward flight to not fall back to DCM when the EKF stops navigating. Setting DisableDCMFallbackVTOL will change the AHRS behaviour for fixed wing aircraft in non fly-forward (VTOL) flight to not fall back to DCM when the EKF stops navigating. Setting DontDisableAirspeedUsingEKF disables the EKF based innovation check for airspeed consistency. Setting AutoRecordOrigin will auto-save the EKF origin to parameters when it becomes valid." user="Advanced">
+            <bitmask>
+              <bit code="0">DisableDCMFallbackFW</bit>
+              <bit code="1">DisableDCMFallbackVTOL</bit>
+              <bit code="2">DontDisableAirspeedUsingEKF</bit>
+              <bit code="3">RecordOrigin</bit>
+              <bit code="4">UseRecordedOriginForNonGPS</bit>
+            </bitmask>
+            <field name="Bitmask">0:DisableDCMFallbackFW, 1:DisableDCMFallbackVTOL, 2:DontDisableAirspeedUsingEKF, 3:RecordOrigin, 4:UseRecordedOriginForNonGPS</field>
+          </param>
+          <param humanName="AHRS last origin altitude" name="AHRS_ORIGIN_ALT" documentation="AHRS last origin altitude in meters" user="Advanced">
+            <field name="Range">-200 5000</field>
+          </param>
+          <param humanName="AHRS last origin latitude" name="AHRS_ORIGIN_LAT" documentation="AHRS last origin latitude in degrees" user="Advanced">
+            <field name="Range">-180 180</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="AHRS last origin longitude" name="AHRS_ORIGIN_LON" documentation="AHRS last origin longitude in degrees" user="Advanced">
+            <field name="Range">-180 180</field>
+          </param>
+          <param humanName="AHRS RP_P" name="AHRS_RP_P" documentation="This controls how fast the accelerometers correct the attitude" user="Advanced">
+            <field name="Range">0.1 0.4</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="AHRS Trim Roll" name="AHRS_TRIM_X" documentation="Compensates for the roll angle difference between the control board and the frame. Positive values make the vehicle roll right." user="Standard">
+            <field name="Units">rad</field>
+            <field name="UnitText">radians</field>
+            <field name="Range">-0.1745 +0.1745</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="AHRS Trim Pitch" name="AHRS_TRIM_Y" documentation="Compensates for the pitch angle difference between the control board and the frame. Positive values make the vehicle pitch up/back." user="Standard">
+            <field name="Units">rad</field>
+            <field name="UnitText">radians</field>
+            <field name="Range">-0.1745 +0.1745</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Maximum wind" name="AHRS_WIND_MAX" documentation="This sets the maximum allowable difference between ground speed and airspeed. A value of zero means to use the airspeed as is. This allows the plane to cope with a failing airspeed sensor by clipping it to groundspeed plus/minus this limit. See ARSPD_OPTIONS and ARSPD_WIND_MAX to disable airspeed sensors." user="Advanced">
+            <field name="Range">0 127</field>
+            <field name="Units">m/s</field>
+            <field name="UnitText">meters per second</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="Yaw P" name="AHRS_YAW_P" documentation="This controls the weight the compass or GPS has on the heading. A higher value means the heading will track the yaw source (GPS or compass) more rapidly." user="Advanced">
+            <field name="Range">0.1 0.4</field>
+            <field name="Increment">0.01</field>
+          </param>
+        </parameters>
+        <parameters name="EK3_SRC">
+          <param humanName="Position Horizontal Source (Primary)" name="EK3_SRC1_POSXY" documentation="Position Horizontal Source (Primary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Position Vertical Source" name="EK3_SRC1_POSZ" documentation="Position Vertical Source" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Baro</value>
+              <value code="2">RangeFinder</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Velocity Horizontal Source" name="EK3_SRC1_VELXY" documentation="Velocity Horizontal Source" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="5">OpticalFlow</value>
+              <value code="6">ExternalNav</value>
+              <value code="7">WheelEncoder</value>
+            </values>
+          </param>
+          <param humanName="Velocity Vertical Source" name="EK3_SRC1_VELZ" documentation="Velocity Vertical Source" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Yaw Source" name="EK3_SRC1_YAW" documentation="Yaw Source" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Compass</value>
+              <value code="2">GPS</value>
+              <value code="3">GPS with Compass Fallback</value>
+              <value code="6">ExternalNav</value>
+              <value code="8">GSF</value>
+            </values>
+          </param>
+          <param humanName="Position Horizontal Source (Secondary)" name="EK3_SRC2_POSXY" documentation="Position Horizontal Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Position Vertical Source (Secondary)" name="EK3_SRC2_POSZ" documentation="Position Vertical Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Baro</value>
+              <value code="2">RangeFinder</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Velocity Horizontal Source (Secondary)" name="EK3_SRC2_VELXY" documentation="Velocity Horizontal Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="5">OpticalFlow</value>
+              <value code="6">ExternalNav</value>
+              <value code="7">WheelEncoder</value>
+            </values>
+          </param>
+          <param humanName="Velocity Vertical Source (Secondary)" name="EK3_SRC2_VELZ" documentation="Velocity Vertical Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Yaw Source (Secondary)" name="EK3_SRC2_YAW" documentation="Yaw Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Compass</value>
+              <value code="2">GPS</value>
+              <value code="3">GPS with Compass Fallback</value>
+              <value code="6">ExternalNav</value>
+              <value code="8">GSF</value>
+            </values>
+          </param>
+          <param humanName="Position Horizontal Source (Tertiary)" name="EK3_SRC3_POSXY" documentation="Position Horizontal Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Position Vertical Source (Tertiary)" name="EK3_SRC3_POSZ" documentation="Position Vertical Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Baro</value>
+              <value code="2">RangeFinder</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Velocity Horizontal Source (Tertiary)" name="EK3_SRC3_VELXY" documentation="Velocity Horizontal Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="5">OpticalFlow</value>
+              <value code="6">ExternalNav</value>
+              <value code="7">WheelEncoder</value>
+            </values>
+          </param>
+          <param humanName="Velocity Vertical Source (Tertiary)" name="EK3_SRC3_VELZ" documentation="Velocity Vertical Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Yaw Source (Tertiary)" name="EK3_SRC3_YAW" documentation="Yaw Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Compass</value>
+              <value code="2">GPS</value>
+              <value code="3">GPS with Compass Fallback</value>
+              <value code="6">ExternalNav</value>
+              <value code="8">GSF</value>
+            </values>
+          </param>
+          <param humanName="EKF Source Options" name="EK3_SRC_OPTIONS" documentation="EKF Source Options. Bit 0: Fuse all velocity sources present in EK3_SRCx_VEL_. Bit 1: Align external navigation position when using optical flow. Bit 3: Use SRC per core. By default, EKF source selection is controlled via the EK3_SRC parameters, allowing only one source to be active at a time across all cores (switchable via MAVLink, Lua, or RC). Enabling this bit maps EKF core 1 to SRC1, core 2 to SRC2, etc., allowing each core to run independently with a dedicated source." user="Advanced">
+            <bitmask>
+              <bit code="0">FuseAllVelocities</bit>
+              <bit code="1">AlignExtNavPosWhenUsingOptFlow</bit>
+              <bit code="3">UsePerCoreEKFSources</bit>
+            </bitmask>
+            <field name="Bitmask">0:FuseAllVelocities, 1:AlignExtNavPosWhenUsingOptFlow, 3: UsePerCoreEKFSources</field>
           </param>
         </parameters>
       </libraries>
@@ -136569,6 +136802,15 @@
             </bitmask>
             <field name="Bitmask">0:LogAllFrames</field>
           </param>
+          <param humanName="AHRS/EKF Origin Altitude" name="AHRS_ORIG_ALT" documentation="AHRS/EKF origin will be set to this altitude (in meters above sea level) if not already set" user="Standard">
+            <field name="Range">0 10000</field>
+          </param>
+          <param humanName="AHRS/EKF Origin Latitude" name="AHRS_ORIG_LAT" documentation="AHRS/EKF origin will be set to this latitude if not already set" user="Standard">
+            <field name="Range">-180 180</field>
+          </param>
+          <param humanName="AHRS/EKF Origin Longitude" name="AHRS_ORIG_LON" documentation="AHRS/EKF origin will be set to this longitude if not already set" user="Standard">
+            <field name="Range">-180 180</field>
+          </param>
         </parameters>
         <parameters name="ARMING_">
           <param humanName="Accelerometer error threshold" name="ARMING_ACCTHRESH" documentation="Accelerometer error threshold used to determine inconsistent accelerometers. Compares this error range to other accelerometers to detect a hardware or calibration error. Lower value means tighter check and harder to pass arming check. Not all accelerometers are created equal." user="Advanced">
@@ -145950,6 +146192,230 @@
             <field name="Units">degC</field>
             <field name="UnitText">degrees Celsius</field>
             <field name="Calibration">1</field>
+          </param>
+        </parameters>
+        <parameters name="AHRS_">
+          <param humanName="AHRS Velocity Complementary Filter Beta Coefficient" name="AHRS_COMP_BETA" documentation="This controls the time constant for the cross-over frequency used to fuse AHRS (airspeed and heading) and GPS data to estimate ground velocity. Time constant is 0.1/beta. A larger time constant will use GPS data less and a small time constant will use air data less." user="Advanced">
+            <field name="Range">0.001 0.5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Use NavEKF Kalman filter for attitude and position estimation" name="AHRS_EKF_TYPE" documentation="This controls which NavEKF Kalman filter version is used for attitude and position estimation" user="Advanced">
+            <values>
+              <value code="0">Disabled</value>
+              <value code="2">Enable EKF2</value>
+              <value code="3">Enable EKF3</value>
+              <value code="10">Sim</value>
+              <value code="11">ExternalAHRS</value>
+            </values>
+          </param>
+          <param humanName="AHRS GPS gain" name="AHRS_GPS_GAIN" documentation="This controls how much to use the GPS to correct the attitude. This should never be set to zero for a plane as it would result in the plane losing control in turns. For a plane please use the default value of 1.0." user="Advanced">
+            <field name="Range">0.0 1.0</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="AHRS GPS Minimum satellites" name="AHRS_GPS_MINSATS" documentation="Minimum number of satellites visible to use GPS for velocity based corrections attitude correction. This defaults to 6, which is about the point at which the velocity numbers from a GPS become too unreliable for accurate correction of the accelerometers." user="Advanced">
+            <field name="Range">0 10</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="AHRS use GPS for DCM navigation and position-down" name="AHRS_GPS_USE" documentation="This controls whether to use dead-reckoning or GPS based navigation. If set to 0 then the GPS won't be used for navigation, and only dead reckoning will be used. A value of zero should never be used for normal flight. Currently this affects only the DCM-based AHRS: the EKF uses GPS according to its own parameters. A value of 2 means to use GPS for height as well as position - both in DCM estimation and when determining altitude-above-home." user="Advanced">
+            <values>
+              <value code="0">Disabled</value>
+              <value code="1">Use GPS for DCM position</value>
+              <value code="2">Use GPS for DCM position and height</value>
+            </values>
+          </param>
+          <param humanName="Optional AHRS behaviour" name="AHRS_OPTIONS" documentation="This controls optional AHRS behaviour. Setting DisableDCMFallbackFW will change the AHRS behaviour for fixed wing aircraft in fly-forward flight to not fall back to DCM when the EKF stops navigating. Setting DisableDCMFallbackVTOL will change the AHRS behaviour for fixed wing aircraft in non fly-forward (VTOL) flight to not fall back to DCM when the EKF stops navigating. Setting DontDisableAirspeedUsingEKF disables the EKF based innovation check for airspeed consistency. Setting AutoRecordOrigin will auto-save the EKF origin to parameters when it becomes valid." user="Advanced">
+            <bitmask>
+              <bit code="0">DisableDCMFallbackFW</bit>
+              <bit code="1">DisableDCMFallbackVTOL</bit>
+              <bit code="2">DontDisableAirspeedUsingEKF</bit>
+              <bit code="3">RecordOrigin</bit>
+              <bit code="4">UseRecordedOriginForNonGPS</bit>
+            </bitmask>
+            <field name="Bitmask">0:DisableDCMFallbackFW, 1:DisableDCMFallbackVTOL, 2:DontDisableAirspeedUsingEKF, 3:RecordOrigin, 4:UseRecordedOriginForNonGPS</field>
+          </param>
+          <param humanName="AHRS last origin altitude" name="AHRS_ORIGIN_ALT" documentation="AHRS last origin altitude in meters" user="Advanced">
+            <field name="Range">-200 5000</field>
+          </param>
+          <param humanName="AHRS last origin latitude" name="AHRS_ORIGIN_LAT" documentation="AHRS last origin latitude in degrees" user="Advanced">
+            <field name="Range">-180 180</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="AHRS last origin longitude" name="AHRS_ORIGIN_LON" documentation="AHRS last origin longitude in degrees" user="Advanced">
+            <field name="Range">-180 180</field>
+          </param>
+          <param humanName="AHRS RP_P" name="AHRS_RP_P" documentation="This controls how fast the accelerometers correct the attitude" user="Advanced">
+            <field name="Range">0.1 0.4</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="AHRS Trim Roll" name="AHRS_TRIM_X" documentation="Compensates for the roll angle difference between the control board and the frame. Positive values make the vehicle roll right." user="Standard">
+            <field name="Units">rad</field>
+            <field name="UnitText">radians</field>
+            <field name="Range">-0.1745 +0.1745</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="AHRS Trim Pitch" name="AHRS_TRIM_Y" documentation="Compensates for the pitch angle difference between the control board and the frame. Positive values make the vehicle pitch up/back." user="Standard">
+            <field name="Units">rad</field>
+            <field name="UnitText">radians</field>
+            <field name="Range">-0.1745 +0.1745</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Maximum wind" name="AHRS_WIND_MAX" documentation="This sets the maximum allowable difference between ground speed and airspeed. A value of zero means to use the airspeed as is. This allows the plane to cope with a failing airspeed sensor by clipping it to groundspeed plus/minus this limit. See ARSPD_OPTIONS and ARSPD_WIND_MAX to disable airspeed sensors." user="Advanced">
+            <field name="Range">0 127</field>
+            <field name="Units">m/s</field>
+            <field name="UnitText">meters per second</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="Yaw P" name="AHRS_YAW_P" documentation="This controls the weight the compass or GPS has on the heading. A higher value means the heading will track the yaw source (GPS or compass) more rapidly." user="Advanced">
+            <field name="Range">0.1 0.4</field>
+            <field name="Increment">0.01</field>
+          </param>
+        </parameters>
+        <parameters name="EK3_SRC">
+          <param humanName="Position Horizontal Source (Primary)" name="EK3_SRC1_POSXY" documentation="Position Horizontal Source (Primary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Position Vertical Source" name="EK3_SRC1_POSZ" documentation="Position Vertical Source" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Baro</value>
+              <value code="2">RangeFinder</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Velocity Horizontal Source" name="EK3_SRC1_VELXY" documentation="Velocity Horizontal Source" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="5">OpticalFlow</value>
+              <value code="6">ExternalNav</value>
+              <value code="7">WheelEncoder</value>
+            </values>
+          </param>
+          <param humanName="Velocity Vertical Source" name="EK3_SRC1_VELZ" documentation="Velocity Vertical Source" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Yaw Source" name="EK3_SRC1_YAW" documentation="Yaw Source" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Compass</value>
+              <value code="2">GPS</value>
+              <value code="3">GPS with Compass Fallback</value>
+              <value code="6">ExternalNav</value>
+              <value code="8">GSF</value>
+            </values>
+          </param>
+          <param humanName="Position Horizontal Source (Secondary)" name="EK3_SRC2_POSXY" documentation="Position Horizontal Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Position Vertical Source (Secondary)" name="EK3_SRC2_POSZ" documentation="Position Vertical Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Baro</value>
+              <value code="2">RangeFinder</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Velocity Horizontal Source (Secondary)" name="EK3_SRC2_VELXY" documentation="Velocity Horizontal Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="5">OpticalFlow</value>
+              <value code="6">ExternalNav</value>
+              <value code="7">WheelEncoder</value>
+            </values>
+          </param>
+          <param humanName="Velocity Vertical Source (Secondary)" name="EK3_SRC2_VELZ" documentation="Velocity Vertical Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Yaw Source (Secondary)" name="EK3_SRC2_YAW" documentation="Yaw Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Compass</value>
+              <value code="2">GPS</value>
+              <value code="3">GPS with Compass Fallback</value>
+              <value code="6">ExternalNav</value>
+              <value code="8">GSF</value>
+            </values>
+          </param>
+          <param humanName="Position Horizontal Source (Tertiary)" name="EK3_SRC3_POSXY" documentation="Position Horizontal Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Position Vertical Source (Tertiary)" name="EK3_SRC3_POSZ" documentation="Position Vertical Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Baro</value>
+              <value code="2">RangeFinder</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Velocity Horizontal Source (Tertiary)" name="EK3_SRC3_VELXY" documentation="Velocity Horizontal Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="5">OpticalFlow</value>
+              <value code="6">ExternalNav</value>
+              <value code="7">WheelEncoder</value>
+            </values>
+          </param>
+          <param humanName="Velocity Vertical Source (Tertiary)" name="EK3_SRC3_VELZ" documentation="Velocity Vertical Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Yaw Source (Tertiary)" name="EK3_SRC3_YAW" documentation="Yaw Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Compass</value>
+              <value code="2">GPS</value>
+              <value code="3">GPS with Compass Fallback</value>
+              <value code="6">ExternalNav</value>
+              <value code="8">GSF</value>
+            </values>
+          </param>
+          <param humanName="EKF Source Options" name="EK3_SRC_OPTIONS" documentation="EKF Source Options. Bit 0: Fuse all velocity sources present in EK3_SRCx_VEL_. Bit 1: Align external navigation position when using optical flow. Bit 3: Use SRC per core. By default, EKF source selection is controlled via the EK3_SRC parameters, allowing only one source to be active at a time across all cores (switchable via MAVLink, Lua, or RC). Enabling this bit maps EKF core 1 to SRC1, core 2 to SRC2, etc., allowing each core to run independently with a dedicated source." user="Advanced">
+            <bitmask>
+              <bit code="0">FuseAllVelocities</bit>
+              <bit code="1">AlignExtNavPosWhenUsingOptFlow</bit>
+              <bit code="3">UsePerCoreEKFSources</bit>
+            </bitmask>
+            <field name="Bitmask">0:FuseAllVelocities, 1:AlignExtNavPosWhenUsingOptFlow, 3: UsePerCoreEKFSources</field>
           </param>
         </parameters>
       </libraries>
@@ -182761,6 +183227,15 @@
             </bitmask>
             <field name="Bitmask">0:LogAllFrames</field>
           </param>
+          <param humanName="AHRS/EKF Origin Altitude" name="AHRS_ORIG_ALT" documentation="AHRS/EKF origin will be set to this altitude (in meters above sea level) if not already set" user="Standard">
+            <field name="Range">0 10000</field>
+          </param>
+          <param humanName="AHRS/EKF Origin Latitude" name="AHRS_ORIG_LAT" documentation="AHRS/EKF origin will be set to this latitude if not already set" user="Standard">
+            <field name="Range">-180 180</field>
+          </param>
+          <param humanName="AHRS/EKF Origin Longitude" name="AHRS_ORIG_LON" documentation="AHRS/EKF origin will be set to this longitude if not already set" user="Standard">
+            <field name="Range">-180 180</field>
+          </param>
         </parameters>
         <parameters name="ARSPD2_">
           <param humanName="Airspeed ID" name="ARSPD2_DEVID" documentation="Airspeed sensor ID, taking into account its type, bus and instance" user="Advanced">
@@ -193327,6 +193802,230 @@
             <field name="Units">degC</field>
             <field name="UnitText">degrees Celsius</field>
             <field name="Calibration">1</field>
+          </param>
+        </parameters>
+        <parameters name="AHRS_">
+          <param humanName="AHRS Velocity Complementary Filter Beta Coefficient" name="AHRS_COMP_BETA" documentation="This controls the time constant for the cross-over frequency used to fuse AHRS (airspeed and heading) and GPS data to estimate ground velocity. Time constant is 0.1/beta. A larger time constant will use GPS data less and a small time constant will use air data less." user="Advanced">
+            <field name="Range">0.001 0.5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Use NavEKF Kalman filter for attitude and position estimation" name="AHRS_EKF_TYPE" documentation="This controls which NavEKF Kalman filter version is used for attitude and position estimation" user="Advanced">
+            <values>
+              <value code="0">Disabled</value>
+              <value code="2">Enable EKF2</value>
+              <value code="3">Enable EKF3</value>
+              <value code="10">Sim</value>
+              <value code="11">ExternalAHRS</value>
+            </values>
+          </param>
+          <param humanName="AHRS GPS gain" name="AHRS_GPS_GAIN" documentation="This controls how much to use the GPS to correct the attitude. This should never be set to zero for a plane as it would result in the plane losing control in turns. For a plane please use the default value of 1.0." user="Advanced">
+            <field name="Range">0.0 1.0</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="AHRS GPS Minimum satellites" name="AHRS_GPS_MINSATS" documentation="Minimum number of satellites visible to use GPS for velocity based corrections attitude correction. This defaults to 6, which is about the point at which the velocity numbers from a GPS become too unreliable for accurate correction of the accelerometers." user="Advanced">
+            <field name="Range">0 10</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="AHRS use GPS for DCM navigation and position-down" name="AHRS_GPS_USE" documentation="This controls whether to use dead-reckoning or GPS based navigation. If set to 0 then the GPS won't be used for navigation, and only dead reckoning will be used. A value of zero should never be used for normal flight. Currently this affects only the DCM-based AHRS: the EKF uses GPS according to its own parameters. A value of 2 means to use GPS for height as well as position - both in DCM estimation and when determining altitude-above-home." user="Advanced">
+            <values>
+              <value code="0">Disabled</value>
+              <value code="1">Use GPS for DCM position</value>
+              <value code="2">Use GPS for DCM position and height</value>
+            </values>
+          </param>
+          <param humanName="Optional AHRS behaviour" name="AHRS_OPTIONS" documentation="This controls optional AHRS behaviour. Setting DisableDCMFallbackFW will change the AHRS behaviour for fixed wing aircraft in fly-forward flight to not fall back to DCM when the EKF stops navigating. Setting DisableDCMFallbackVTOL will change the AHRS behaviour for fixed wing aircraft in non fly-forward (VTOL) flight to not fall back to DCM when the EKF stops navigating. Setting DontDisableAirspeedUsingEKF disables the EKF based innovation check for airspeed consistency. Setting AutoRecordOrigin will auto-save the EKF origin to parameters when it becomes valid." user="Advanced">
+            <bitmask>
+              <bit code="0">DisableDCMFallbackFW</bit>
+              <bit code="1">DisableDCMFallbackVTOL</bit>
+              <bit code="2">DontDisableAirspeedUsingEKF</bit>
+              <bit code="3">RecordOrigin</bit>
+              <bit code="4">UseRecordedOriginForNonGPS</bit>
+            </bitmask>
+            <field name="Bitmask">0:DisableDCMFallbackFW, 1:DisableDCMFallbackVTOL, 2:DontDisableAirspeedUsingEKF, 3:RecordOrigin, 4:UseRecordedOriginForNonGPS</field>
+          </param>
+          <param humanName="AHRS last origin altitude" name="AHRS_ORIGIN_ALT" documentation="AHRS last origin altitude in meters" user="Advanced">
+            <field name="Range">-200 5000</field>
+          </param>
+          <param humanName="AHRS last origin latitude" name="AHRS_ORIGIN_LAT" documentation="AHRS last origin latitude in degrees" user="Advanced">
+            <field name="Range">-180 180</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="AHRS last origin longitude" name="AHRS_ORIGIN_LON" documentation="AHRS last origin longitude in degrees" user="Advanced">
+            <field name="Range">-180 180</field>
+          </param>
+          <param humanName="AHRS RP_P" name="AHRS_RP_P" documentation="This controls how fast the accelerometers correct the attitude" user="Advanced">
+            <field name="Range">0.1 0.4</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="AHRS Trim Roll" name="AHRS_TRIM_X" documentation="Compensates for the roll angle difference between the control board and the frame. Positive values make the vehicle roll right." user="Standard">
+            <field name="Units">rad</field>
+            <field name="UnitText">radians</field>
+            <field name="Range">-0.1745 +0.1745</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="AHRS Trim Pitch" name="AHRS_TRIM_Y" documentation="Compensates for the pitch angle difference between the control board and the frame. Positive values make the vehicle pitch up/back." user="Standard">
+            <field name="Units">rad</field>
+            <field name="UnitText">radians</field>
+            <field name="Range">-0.1745 +0.1745</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Maximum wind" name="AHRS_WIND_MAX" documentation="This sets the maximum allowable difference between ground speed and airspeed. A value of zero means to use the airspeed as is. This allows the plane to cope with a failing airspeed sensor by clipping it to groundspeed plus/minus this limit. See ARSPD_OPTIONS and ARSPD_WIND_MAX to disable airspeed sensors." user="Advanced">
+            <field name="Range">0 127</field>
+            <field name="Units">m/s</field>
+            <field name="UnitText">meters per second</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="Yaw P" name="AHRS_YAW_P" documentation="This controls the weight the compass or GPS has on the heading. A higher value means the heading will track the yaw source (GPS or compass) more rapidly." user="Advanced">
+            <field name="Range">0.1 0.4</field>
+            <field name="Increment">0.01</field>
+          </param>
+        </parameters>
+        <parameters name="EK3_SRC">
+          <param humanName="Position Horizontal Source (Primary)" name="EK3_SRC1_POSXY" documentation="Position Horizontal Source (Primary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Position Vertical Source" name="EK3_SRC1_POSZ" documentation="Position Vertical Source" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Baro</value>
+              <value code="2">RangeFinder</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Velocity Horizontal Source" name="EK3_SRC1_VELXY" documentation="Velocity Horizontal Source" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="5">OpticalFlow</value>
+              <value code="6">ExternalNav</value>
+              <value code="7">WheelEncoder</value>
+            </values>
+          </param>
+          <param humanName="Velocity Vertical Source" name="EK3_SRC1_VELZ" documentation="Velocity Vertical Source" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Yaw Source" name="EK3_SRC1_YAW" documentation="Yaw Source" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Compass</value>
+              <value code="2">GPS</value>
+              <value code="3">GPS with Compass Fallback</value>
+              <value code="6">ExternalNav</value>
+              <value code="8">GSF</value>
+            </values>
+          </param>
+          <param humanName="Position Horizontal Source (Secondary)" name="EK3_SRC2_POSXY" documentation="Position Horizontal Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Position Vertical Source (Secondary)" name="EK3_SRC2_POSZ" documentation="Position Vertical Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Baro</value>
+              <value code="2">RangeFinder</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Velocity Horizontal Source (Secondary)" name="EK3_SRC2_VELXY" documentation="Velocity Horizontal Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="5">OpticalFlow</value>
+              <value code="6">ExternalNav</value>
+              <value code="7">WheelEncoder</value>
+            </values>
+          </param>
+          <param humanName="Velocity Vertical Source (Secondary)" name="EK3_SRC2_VELZ" documentation="Velocity Vertical Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Yaw Source (Secondary)" name="EK3_SRC2_YAW" documentation="Yaw Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Compass</value>
+              <value code="2">GPS</value>
+              <value code="3">GPS with Compass Fallback</value>
+              <value code="6">ExternalNav</value>
+              <value code="8">GSF</value>
+            </values>
+          </param>
+          <param humanName="Position Horizontal Source (Tertiary)" name="EK3_SRC3_POSXY" documentation="Position Horizontal Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Position Vertical Source (Tertiary)" name="EK3_SRC3_POSZ" documentation="Position Vertical Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Baro</value>
+              <value code="2">RangeFinder</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Velocity Horizontal Source (Tertiary)" name="EK3_SRC3_VELXY" documentation="Velocity Horizontal Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="5">OpticalFlow</value>
+              <value code="6">ExternalNav</value>
+              <value code="7">WheelEncoder</value>
+            </values>
+          </param>
+          <param humanName="Velocity Vertical Source (Tertiary)" name="EK3_SRC3_VELZ" documentation="Velocity Vertical Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Yaw Source (Tertiary)" name="EK3_SRC3_YAW" documentation="Yaw Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Compass</value>
+              <value code="2">GPS</value>
+              <value code="3">GPS with Compass Fallback</value>
+              <value code="6">ExternalNav</value>
+              <value code="8">GSF</value>
+            </values>
+          </param>
+          <param humanName="EKF Source Options" name="EK3_SRC_OPTIONS" documentation="EKF Source Options. Bit 0: Fuse all velocity sources present in EK3_SRCx_VEL_. Bit 1: Align external navigation position when using optical flow. Bit 3: Use SRC per core. By default, EKF source selection is controlled via the EK3_SRC parameters, allowing only one source to be active at a time across all cores (switchable via MAVLink, Lua, or RC). Enabling this bit maps EKF core 1 to SRC1, core 2 to SRC2, etc., allowing each core to run independently with a dedicated source." user="Advanced">
+            <bitmask>
+              <bit code="0">FuseAllVelocities</bit>
+              <bit code="1">AlignExtNavPosWhenUsingOptFlow</bit>
+              <bit code="3">UsePerCoreEKFSources</bit>
+            </bitmask>
+            <field name="Bitmask">0:FuseAllVelocities, 1:AlignExtNavPosWhenUsingOptFlow, 3: UsePerCoreEKFSources</field>
           </param>
         </parameters>
       </libraries>
@@ -395799,6 +396498,15 @@
             </bitmask>
             <field name="Bitmask">0:LogAllFrames</field>
           </param>
+          <param humanName="AHRS/EKF Origin Altitude" name="AHRS_ORIG_ALT" documentation="AHRS/EKF origin will be set to this altitude (in meters above sea level) if not already set" user="Standard">
+            <field name="Range">0 10000</field>
+          </param>
+          <param humanName="AHRS/EKF Origin Latitude" name="AHRS_ORIG_LAT" documentation="AHRS/EKF origin will be set to this latitude if not already set" user="Standard">
+            <field name="Range">-180 180</field>
+          </param>
+          <param humanName="AHRS/EKF Origin Longitude" name="AHRS_ORIG_LON" documentation="AHRS/EKF origin will be set to this longitude if not already set" user="Standard">
+            <field name="Range">-180 180</field>
+          </param>
         </parameters>
         <parameters name="BATT2_">
           <param humanName="Battery monitoring" name="BATT2_MONITOR" documentation="Controls enabling monitoring of the battery's voltage and current" user="Standard">
@@ -402681,6 +403389,230 @@
             <field name="Units">degC</field>
             <field name="UnitText">degrees Celsius</field>
             <field name="Calibration">1</field>
+          </param>
+        </parameters>
+        <parameters name="AHRS_">
+          <param humanName="AHRS Velocity Complementary Filter Beta Coefficient" name="AHRS_COMP_BETA" documentation="This controls the time constant for the cross-over frequency used to fuse AHRS (airspeed and heading) and GPS data to estimate ground velocity. Time constant is 0.1/beta. A larger time constant will use GPS data less and a small time constant will use air data less." user="Advanced">
+            <field name="Range">0.001 0.5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Use NavEKF Kalman filter for attitude and position estimation" name="AHRS_EKF_TYPE" documentation="This controls which NavEKF Kalman filter version is used for attitude and position estimation" user="Advanced">
+            <values>
+              <value code="0">Disabled</value>
+              <value code="2">Enable EKF2</value>
+              <value code="3">Enable EKF3</value>
+              <value code="10">Sim</value>
+              <value code="11">ExternalAHRS</value>
+            </values>
+          </param>
+          <param humanName="AHRS GPS gain" name="AHRS_GPS_GAIN" documentation="This controls how much to use the GPS to correct the attitude. This should never be set to zero for a plane as it would result in the plane losing control in turns. For a plane please use the default value of 1.0." user="Advanced">
+            <field name="Range">0.0 1.0</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="AHRS GPS Minimum satellites" name="AHRS_GPS_MINSATS" documentation="Minimum number of satellites visible to use GPS for velocity based corrections attitude correction. This defaults to 6, which is about the point at which the velocity numbers from a GPS become too unreliable for accurate correction of the accelerometers." user="Advanced">
+            <field name="Range">0 10</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="AHRS use GPS for DCM navigation and position-down" name="AHRS_GPS_USE" documentation="This controls whether to use dead-reckoning or GPS based navigation. If set to 0 then the GPS won't be used for navigation, and only dead reckoning will be used. A value of zero should never be used for normal flight. Currently this affects only the DCM-based AHRS: the EKF uses GPS according to its own parameters. A value of 2 means to use GPS for height as well as position - both in DCM estimation and when determining altitude-above-home." user="Advanced">
+            <values>
+              <value code="0">Disabled</value>
+              <value code="1">Use GPS for DCM position</value>
+              <value code="2">Use GPS for DCM position and height</value>
+            </values>
+          </param>
+          <param humanName="Optional AHRS behaviour" name="AHRS_OPTIONS" documentation="This controls optional AHRS behaviour. Setting DisableDCMFallbackFW will change the AHRS behaviour for fixed wing aircraft in fly-forward flight to not fall back to DCM when the EKF stops navigating. Setting DisableDCMFallbackVTOL will change the AHRS behaviour for fixed wing aircraft in non fly-forward (VTOL) flight to not fall back to DCM when the EKF stops navigating. Setting DontDisableAirspeedUsingEKF disables the EKF based innovation check for airspeed consistency. Setting AutoRecordOrigin will auto-save the EKF origin to parameters when it becomes valid." user="Advanced">
+            <bitmask>
+              <bit code="0">DisableDCMFallbackFW</bit>
+              <bit code="1">DisableDCMFallbackVTOL</bit>
+              <bit code="2">DontDisableAirspeedUsingEKF</bit>
+              <bit code="3">RecordOrigin</bit>
+              <bit code="4">UseRecordedOriginForNonGPS</bit>
+            </bitmask>
+            <field name="Bitmask">0:DisableDCMFallbackFW, 1:DisableDCMFallbackVTOL, 2:DontDisableAirspeedUsingEKF, 3:RecordOrigin, 4:UseRecordedOriginForNonGPS</field>
+          </param>
+          <param humanName="AHRS last origin altitude" name="AHRS_ORIGIN_ALT" documentation="AHRS last origin altitude in meters" user="Advanced">
+            <field name="Range">-200 5000</field>
+          </param>
+          <param humanName="AHRS last origin latitude" name="AHRS_ORIGIN_LAT" documentation="AHRS last origin latitude in degrees" user="Advanced">
+            <field name="Range">-180 180</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="AHRS last origin longitude" name="AHRS_ORIGIN_LON" documentation="AHRS last origin longitude in degrees" user="Advanced">
+            <field name="Range">-180 180</field>
+          </param>
+          <param humanName="AHRS RP_P" name="AHRS_RP_P" documentation="This controls how fast the accelerometers correct the attitude" user="Advanced">
+            <field name="Range">0.1 0.4</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="AHRS Trim Roll" name="AHRS_TRIM_X" documentation="Compensates for the roll angle difference between the control board and the frame. Positive values make the vehicle roll right." user="Standard">
+            <field name="Units">rad</field>
+            <field name="UnitText">radians</field>
+            <field name="Range">-0.1745 +0.1745</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="AHRS Trim Pitch" name="AHRS_TRIM_Y" documentation="Compensates for the pitch angle difference between the control board and the frame. Positive values make the vehicle pitch up/back." user="Standard">
+            <field name="Units">rad</field>
+            <field name="UnitText">radians</field>
+            <field name="Range">-0.1745 +0.1745</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Maximum wind" name="AHRS_WIND_MAX" documentation="This sets the maximum allowable difference between ground speed and airspeed. A value of zero means to use the airspeed as is. This allows the plane to cope with a failing airspeed sensor by clipping it to groundspeed plus/minus this limit. See ARSPD_OPTIONS and ARSPD_WIND_MAX to disable airspeed sensors." user="Advanced">
+            <field name="Range">0 127</field>
+            <field name="Units">m/s</field>
+            <field name="UnitText">meters per second</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="Yaw P" name="AHRS_YAW_P" documentation="This controls the weight the compass or GPS has on the heading. A higher value means the heading will track the yaw source (GPS or compass) more rapidly." user="Advanced">
+            <field name="Range">0.1 0.4</field>
+            <field name="Increment">0.01</field>
+          </param>
+        </parameters>
+        <parameters name="EK3_SRC">
+          <param humanName="Position Horizontal Source (Primary)" name="EK3_SRC1_POSXY" documentation="Position Horizontal Source (Primary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Position Vertical Source" name="EK3_SRC1_POSZ" documentation="Position Vertical Source" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Baro</value>
+              <value code="2">RangeFinder</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Velocity Horizontal Source" name="EK3_SRC1_VELXY" documentation="Velocity Horizontal Source" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="5">OpticalFlow</value>
+              <value code="6">ExternalNav</value>
+              <value code="7">WheelEncoder</value>
+            </values>
+          </param>
+          <param humanName="Velocity Vertical Source" name="EK3_SRC1_VELZ" documentation="Velocity Vertical Source" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Yaw Source" name="EK3_SRC1_YAW" documentation="Yaw Source" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Compass</value>
+              <value code="2">GPS</value>
+              <value code="3">GPS with Compass Fallback</value>
+              <value code="6">ExternalNav</value>
+              <value code="8">GSF</value>
+            </values>
+          </param>
+          <param humanName="Position Horizontal Source (Secondary)" name="EK3_SRC2_POSXY" documentation="Position Horizontal Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Position Vertical Source (Secondary)" name="EK3_SRC2_POSZ" documentation="Position Vertical Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Baro</value>
+              <value code="2">RangeFinder</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Velocity Horizontal Source (Secondary)" name="EK3_SRC2_VELXY" documentation="Velocity Horizontal Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="5">OpticalFlow</value>
+              <value code="6">ExternalNav</value>
+              <value code="7">WheelEncoder</value>
+            </values>
+          </param>
+          <param humanName="Velocity Vertical Source (Secondary)" name="EK3_SRC2_VELZ" documentation="Velocity Vertical Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Yaw Source (Secondary)" name="EK3_SRC2_YAW" documentation="Yaw Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Compass</value>
+              <value code="2">GPS</value>
+              <value code="3">GPS with Compass Fallback</value>
+              <value code="6">ExternalNav</value>
+              <value code="8">GSF</value>
+            </values>
+          </param>
+          <param humanName="Position Horizontal Source (Tertiary)" name="EK3_SRC3_POSXY" documentation="Position Horizontal Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Position Vertical Source (Tertiary)" name="EK3_SRC3_POSZ" documentation="Position Vertical Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Baro</value>
+              <value code="2">RangeFinder</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Velocity Horizontal Source (Tertiary)" name="EK3_SRC3_VELXY" documentation="Velocity Horizontal Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="5">OpticalFlow</value>
+              <value code="6">ExternalNav</value>
+              <value code="7">WheelEncoder</value>
+            </values>
+          </param>
+          <param humanName="Velocity Vertical Source (Tertiary)" name="EK3_SRC3_VELZ" documentation="Velocity Vertical Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Yaw Source (Tertiary)" name="EK3_SRC3_YAW" documentation="Yaw Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Compass</value>
+              <value code="2">GPS</value>
+              <value code="3">GPS with Compass Fallback</value>
+              <value code="6">ExternalNav</value>
+              <value code="8">GSF</value>
+            </values>
+          </param>
+          <param humanName="EKF Source Options" name="EK3_SRC_OPTIONS" documentation="EKF Source Options. Bit 0: Fuse all velocity sources present in EK3_SRCx_VEL_. Bit 1: Align external navigation position when using optical flow. Bit 3: Use SRC per core. By default, EKF source selection is controlled via the EK3_SRC parameters, allowing only one source to be active at a time across all cores (switchable via MAVLink, Lua, or RC). Enabling this bit maps EKF core 1 to SRC1, core 2 to SRC2, etc., allowing each core to run independently with a dedicated source." user="Advanced">
+            <bitmask>
+              <bit code="0">FuseAllVelocities</bit>
+              <bit code="1">AlignExtNavPosWhenUsingOptFlow</bit>
+              <bit code="3">UsePerCoreEKFSources</bit>
+            </bitmask>
+            <field name="Bitmask">0:FuseAllVelocities, 1:AlignExtNavPosWhenUsingOptFlow, 3: UsePerCoreEKFSources</field>
           </param>
         </parameters>
       </libraries>
@@ -414085,6 +415017,15 @@
             </bitmask>
             <field name="Bitmask">0:LogAllFrames</field>
           </param>
+          <param humanName="AHRS/EKF Origin Altitude" name="AHRS_ORIG_ALT" documentation="AHRS/EKF origin will be set to this altitude (in meters above sea level) if not already set" user="Standard">
+            <field name="Range">0 10000</field>
+          </param>
+          <param humanName="AHRS/EKF Origin Latitude" name="AHRS_ORIG_LAT" documentation="AHRS/EKF origin will be set to this latitude if not already set" user="Standard">
+            <field name="Range">-180 180</field>
+          </param>
+          <param humanName="AHRS/EKF Origin Longitude" name="AHRS_ORIG_LON" documentation="AHRS/EKF origin will be set to this longitude if not already set" user="Standard">
+            <field name="Range">-180 180</field>
+          </param>
         </parameters>
         <parameters name="BATT2_">
           <param humanName="Battery monitoring" name="BATT2_MONITOR" documentation="Controls enabling monitoring of the battery's voltage and current" user="Standard">
@@ -422375,6 +423316,230 @@
             <field name="Units">degC</field>
             <field name="UnitText">degrees Celsius</field>
             <field name="Calibration">1</field>
+          </param>
+        </parameters>
+        <parameters name="AHRS_">
+          <param humanName="AHRS Velocity Complementary Filter Beta Coefficient" name="AHRS_COMP_BETA" documentation="This controls the time constant for the cross-over frequency used to fuse AHRS (airspeed and heading) and GPS data to estimate ground velocity. Time constant is 0.1/beta. A larger time constant will use GPS data less and a small time constant will use air data less." user="Advanced">
+            <field name="Range">0.001 0.5</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Use NavEKF Kalman filter for attitude and position estimation" name="AHRS_EKF_TYPE" documentation="This controls which NavEKF Kalman filter version is used for attitude and position estimation" user="Advanced">
+            <values>
+              <value code="0">Disabled</value>
+              <value code="2">Enable EKF2</value>
+              <value code="3">Enable EKF3</value>
+              <value code="10">Sim</value>
+              <value code="11">ExternalAHRS</value>
+            </values>
+          </param>
+          <param humanName="AHRS GPS gain" name="AHRS_GPS_GAIN" documentation="This controls how much to use the GPS to correct the attitude. This should never be set to zero for a plane as it would result in the plane losing control in turns. For a plane please use the default value of 1.0." user="Advanced">
+            <field name="Range">0.0 1.0</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="AHRS GPS Minimum satellites" name="AHRS_GPS_MINSATS" documentation="Minimum number of satellites visible to use GPS for velocity based corrections attitude correction. This defaults to 6, which is about the point at which the velocity numbers from a GPS become too unreliable for accurate correction of the accelerometers." user="Advanced">
+            <field name="Range">0 10</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="AHRS use GPS for DCM navigation and position-down" name="AHRS_GPS_USE" documentation="This controls whether to use dead-reckoning or GPS based navigation. If set to 0 then the GPS won't be used for navigation, and only dead reckoning will be used. A value of zero should never be used for normal flight. Currently this affects only the DCM-based AHRS: the EKF uses GPS according to its own parameters. A value of 2 means to use GPS for height as well as position - both in DCM estimation and when determining altitude-above-home." user="Advanced">
+            <values>
+              <value code="0">Disabled</value>
+              <value code="1">Use GPS for DCM position</value>
+              <value code="2">Use GPS for DCM position and height</value>
+            </values>
+          </param>
+          <param humanName="Optional AHRS behaviour" name="AHRS_OPTIONS" documentation="This controls optional AHRS behaviour. Setting DisableDCMFallbackFW will change the AHRS behaviour for fixed wing aircraft in fly-forward flight to not fall back to DCM when the EKF stops navigating. Setting DisableDCMFallbackVTOL will change the AHRS behaviour for fixed wing aircraft in non fly-forward (VTOL) flight to not fall back to DCM when the EKF stops navigating. Setting DontDisableAirspeedUsingEKF disables the EKF based innovation check for airspeed consistency. Setting AutoRecordOrigin will auto-save the EKF origin to parameters when it becomes valid." user="Advanced">
+            <bitmask>
+              <bit code="0">DisableDCMFallbackFW</bit>
+              <bit code="1">DisableDCMFallbackVTOL</bit>
+              <bit code="2">DontDisableAirspeedUsingEKF</bit>
+              <bit code="3">RecordOrigin</bit>
+              <bit code="4">UseRecordedOriginForNonGPS</bit>
+            </bitmask>
+            <field name="Bitmask">0:DisableDCMFallbackFW, 1:DisableDCMFallbackVTOL, 2:DontDisableAirspeedUsingEKF, 3:RecordOrigin, 4:UseRecordedOriginForNonGPS</field>
+          </param>
+          <param humanName="AHRS last origin altitude" name="AHRS_ORIGIN_ALT" documentation="AHRS last origin altitude in meters" user="Advanced">
+            <field name="Range">-200 5000</field>
+          </param>
+          <param humanName="AHRS last origin latitude" name="AHRS_ORIGIN_LAT" documentation="AHRS last origin latitude in degrees" user="Advanced">
+            <field name="Range">-180 180</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="AHRS last origin longitude" name="AHRS_ORIGIN_LON" documentation="AHRS last origin longitude in degrees" user="Advanced">
+            <field name="Range">-180 180</field>
+          </param>
+          <param humanName="AHRS RP_P" name="AHRS_RP_P" documentation="This controls how fast the accelerometers correct the attitude" user="Advanced">
+            <field name="Range">0.1 0.4</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="AHRS Trim Roll" name="AHRS_TRIM_X" documentation="Compensates for the roll angle difference between the control board and the frame. Positive values make the vehicle roll right." user="Standard">
+            <field name="Units">rad</field>
+            <field name="UnitText">radians</field>
+            <field name="Range">-0.1745 +0.1745</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="AHRS Trim Pitch" name="AHRS_TRIM_Y" documentation="Compensates for the pitch angle difference between the control board and the frame. Positive values make the vehicle pitch up/back." user="Standard">
+            <field name="Units">rad</field>
+            <field name="UnitText">radians</field>
+            <field name="Range">-0.1745 +0.1745</field>
+            <field name="Increment">0.01</field>
+          </param>
+          <param humanName="Maximum wind" name="AHRS_WIND_MAX" documentation="This sets the maximum allowable difference between ground speed and airspeed. A value of zero means to use the airspeed as is. This allows the plane to cope with a failing airspeed sensor by clipping it to groundspeed plus/minus this limit. See ARSPD_OPTIONS and ARSPD_WIND_MAX to disable airspeed sensors." user="Advanced">
+            <field name="Range">0 127</field>
+            <field name="Units">m/s</field>
+            <field name="UnitText">meters per second</field>
+            <field name="Increment">1</field>
+          </param>
+          <param humanName="Yaw P" name="AHRS_YAW_P" documentation="This controls the weight the compass or GPS has on the heading. A higher value means the heading will track the yaw source (GPS or compass) more rapidly." user="Advanced">
+            <field name="Range">0.1 0.4</field>
+            <field name="Increment">0.01</field>
+          </param>
+        </parameters>
+        <parameters name="EK3_SRC">
+          <param humanName="Position Horizontal Source (Primary)" name="EK3_SRC1_POSXY" documentation="Position Horizontal Source (Primary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Position Vertical Source" name="EK3_SRC1_POSZ" documentation="Position Vertical Source" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Baro</value>
+              <value code="2">RangeFinder</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Velocity Horizontal Source" name="EK3_SRC1_VELXY" documentation="Velocity Horizontal Source" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="5">OpticalFlow</value>
+              <value code="6">ExternalNav</value>
+              <value code="7">WheelEncoder</value>
+            </values>
+          </param>
+          <param humanName="Velocity Vertical Source" name="EK3_SRC1_VELZ" documentation="Velocity Vertical Source" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Yaw Source" name="EK3_SRC1_YAW" documentation="Yaw Source" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Compass</value>
+              <value code="2">GPS</value>
+              <value code="3">GPS with Compass Fallback</value>
+              <value code="6">ExternalNav</value>
+              <value code="8">GSF</value>
+            </values>
+          </param>
+          <param humanName="Position Horizontal Source (Secondary)" name="EK3_SRC2_POSXY" documentation="Position Horizontal Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Position Vertical Source (Secondary)" name="EK3_SRC2_POSZ" documentation="Position Vertical Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Baro</value>
+              <value code="2">RangeFinder</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Velocity Horizontal Source (Secondary)" name="EK3_SRC2_VELXY" documentation="Velocity Horizontal Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="5">OpticalFlow</value>
+              <value code="6">ExternalNav</value>
+              <value code="7">WheelEncoder</value>
+            </values>
+          </param>
+          <param humanName="Velocity Vertical Source (Secondary)" name="EK3_SRC2_VELZ" documentation="Velocity Vertical Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Yaw Source (Secondary)" name="EK3_SRC2_YAW" documentation="Yaw Source (Secondary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Compass</value>
+              <value code="2">GPS</value>
+              <value code="3">GPS with Compass Fallback</value>
+              <value code="6">ExternalNav</value>
+              <value code="8">GSF</value>
+            </values>
+          </param>
+          <param humanName="Position Horizontal Source (Tertiary)" name="EK3_SRC3_POSXY" documentation="Position Horizontal Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Position Vertical Source (Tertiary)" name="EK3_SRC3_POSZ" documentation="Position Vertical Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Baro</value>
+              <value code="2">RangeFinder</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Velocity Horizontal Source (Tertiary)" name="EK3_SRC3_VELXY" documentation="Velocity Horizontal Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="5">OpticalFlow</value>
+              <value code="6">ExternalNav</value>
+              <value code="7">WheelEncoder</value>
+            </values>
+          </param>
+          <param humanName="Velocity Vertical Source (Tertiary)" name="EK3_SRC3_VELZ" documentation="Velocity Vertical Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="3">GPS</value>
+              <value code="4">Beacon</value>
+              <value code="6">ExternalNav</value>
+            </values>
+          </param>
+          <param humanName="Yaw Source (Tertiary)" name="EK3_SRC3_YAW" documentation="Yaw Source (Tertiary)" user="Advanced">
+            <values>
+              <value code="0">None</value>
+              <value code="1">Compass</value>
+              <value code="2">GPS</value>
+              <value code="3">GPS with Compass Fallback</value>
+              <value code="6">ExternalNav</value>
+              <value code="8">GSF</value>
+            </values>
+          </param>
+          <param humanName="EKF Source Options" name="EK3_SRC_OPTIONS" documentation="EKF Source Options. Bit 0: Fuse all velocity sources present in EK3_SRCx_VEL_. Bit 1: Align external navigation position when using optical flow. Bit 3: Use SRC per core. By default, EKF source selection is controlled via the EK3_SRC parameters, allowing only one source to be active at a time across all cores (switchable via MAVLink, Lua, or RC). Enabling this bit maps EKF core 1 to SRC1, core 2 to SRC2, etc., allowing each core to run independently with a dedicated source." user="Advanced">
+            <bitmask>
+              <bit code="0">FuseAllVelocities</bit>
+              <bit code="1">AlignExtNavPosWhenUsingOptFlow</bit>
+              <bit code="3">UsePerCoreEKFSources</bit>
+            </bitmask>
+            <field name="Bitmask">0:FuseAllVelocities, 1:AlignExtNavPosWhenUsingOptFlow, 3: UsePerCoreEKFSources</field>
           </param>
         </parameters>
       </libraries>
