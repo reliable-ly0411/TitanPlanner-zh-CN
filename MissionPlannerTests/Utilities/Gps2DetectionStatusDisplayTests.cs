@@ -142,6 +142,36 @@ namespace MissionPlannerTests.Utilities
                 Assert.IsNull(other.Translate(raw, listOnly: true));
         });
 
+        [TestMethod]
+        public void AccelCalibrationPreArmIsListOnlyForTheObservedCriticalMessages() => InCulture("zh-CN", () =>
+        {
+            const string raw = "PreArm: 3D Accel calibration needed";
+            const string translation = "解锁前：需要进行加速度计三维校准";
+            const byte critical = (byte)MAVLink.MAV_SEVERITY.CRITICAL;
+            var rover = new Fixture(vehicle: 10, hash: "fb773567", version: 0x040702ff);
+            var tracker = new Fixture(vehicle: 5, hash: "dbe79216", version: 0x040701ff);
+            var plane472 = new Fixture(autopilot: null, hash: "fb773567", version: 0x040702ff);
+            plane472.ObserveHeartbeat(autopilot: 3, vehicle: 1);
+            Assert.AreEqual(translation, rover.Translate(raw, critical, listOnly: true));
+            Assert.AreEqual(translation, tracker.Translate(raw, critical, listOnly: true));
+            Assert.AreEqual(translation, plane472.Translate(raw, critical, listOnly: true));
+            Assert.AreEqual(translation, new Fixture().Translate(raw, critical, listOnly: true));
+            Assert.IsNull(plane472.Translate("EKF3 IMU0 origin set"));
+            Assert.IsNull(rover.Translate(raw, severity: 7, listOnly: true));
+            Assert.IsNull(tracker.Translate(raw, critical, id: 9, listOnly: true));
+            Assert.IsNull(tracker.Translate(raw, critical, packetText: raw + "\0x", listOnly: true));
+            Assert.IsNull(rover.Translate("Arm: 3D Accel calibration needed", critical, listOnly: true));
+            Assert.IsNull(tracker.Translate("PreArm: Compass calibration running", critical, listOnly: true));
+            Assert.IsNull(new Fixture(vehicle: 5, hash: "fb773567", version: 0x040702ff)
+                .Translate(raw, critical, listOnly: true));
+            Assert.IsNull(new Fixture(vehicle: 10, hash: "d9c5097c", version: 0x040703ff)
+                .Translate(raw, critical, listOnly: true));
+            Assert.IsNull(new Fixture(hash: "4197cedf").Translate(raw, critical, listOnly: true));
+            foreach (var culture in new[] { "zh-Hans", "en-US" })
+                InCulture(culture, () => Assert.IsNull(new Fixture(vehicle: 10, hash: "fb773567", version: 0x040702ff)
+                    .Translate(raw, critical, listOnly: true)));
+        });
+
         private static void InCulture(string name, Action run)
         {
             var saved = CultureInfo.CurrentUICulture;
