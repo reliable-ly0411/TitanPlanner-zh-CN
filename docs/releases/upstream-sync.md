@@ -6,7 +6,7 @@
 
 ### 本仓 Windows 预发布改动
 
-本次 Windows 预发布沿用程序版本 1.3.83。发布标签以经过验收的源码提交区分，构建清单和 SHA-256 校验文件随安装包和便携包提供。
+安装包和便携包随附构建清单、源码提交和 SHA-256 校验文件。
 
 - 飞行计划和模拟页按稳定地图提供器名称保存底图设置。模拟页补充经纬度输入提示、离线坐标定位及查询取消，旧查询结果不会覆盖新选择。机型卡支持整卡点击和键盘操作，新增 QuadPlane 4+1 入口。 [底图 #480](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/480) [机型卡 #483](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/483) [位置搜索 #482](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/482)
 - 增强简中补齐已核对官方来源的参数说明与飞行消息附注。参数译文按固件完整版本和参数字段匹配，消息附注按固件来源及完整报文匹配。 [参数 #487](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/487) [消息 #488](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/488) [失效保护 #475](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/475)
