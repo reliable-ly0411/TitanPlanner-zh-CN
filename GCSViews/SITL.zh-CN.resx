@@ -82,4 +82,9 @@
   <data name="cmb_model.Items27" xml:space="preserve"><value>校准</value></data>
   <data name="label2.Text" xml:space="preserve"><value>仿真速度</value></data>
   <data name="groupBox4.Text" xml:space="preserve"><value>仅限高级用户</value></data>
+  <data name="planeCard.Text" xml:space="preserve"><value>固定翼</value></data>
+  <data name="roverCard.Text" xml:space="preserve"><value>无人车</value></data>
+  <data name="copterCard.Text" xml:space="preserve"><value>多旋翼</value></data>
+  <data name="heliCard.Text" xml:space="preserve"><value>直升机</value></data>
+  <data name="quadPlaneCard.Text" xml:space="preserve"><value>QuadPlane 4+1（垂直起降）</value></data>
 </root>

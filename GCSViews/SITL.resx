@@ -2730,4 +2730,9 @@
   <data name="&gt;&gt;$this.Type" xml:space="preserve">
     <value>System.Windows.Forms.MyUserControl, MissionPlanner.Controls, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
+  <data name="planeCard.Text" xml:space="preserve"><value>Plane</value></data>
+  <data name="roverCard.Text" xml:space="preserve"><value>Rover</value></data>
+  <data name="copterCard.Text" xml:space="preserve"><value>Multirotor</value></data>
+  <data name="heliCard.Text" xml:space="preserve"><value>Helicopter</value></data>
+  <data name="quadPlaneCard.Text" xml:space="preserve"><value>QuadPlane 4+1 (VTOL)</value></data>
 </root>

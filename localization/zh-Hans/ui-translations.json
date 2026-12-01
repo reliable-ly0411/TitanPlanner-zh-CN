@@ -269,6 +269,7 @@
   "Rover": "无人车",
   "Multirotor": "多旋翼",
   "Helicopter": "直升机",
+  "QuadPlane 4+1 (VTOL)": "QuadPlane 4+1（垂直起降）",
   "Home Location - Drag Me": "起飞点位置 - 拖动我",
   "Please select a firmware to run": "请选择要运行的固件",
   "Find Location": "查找位置",

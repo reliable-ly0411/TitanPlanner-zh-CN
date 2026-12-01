@@ -3705,5 +3705,7 @@
   "Joystick not found. Plug it in, then choose it above.": "未检测到游戏杆。请插入设备，然后在上方选择。",
   "RC channels": "RC 通道",
   "Send Rate (Hz)": "发送频率 (Hz)",
-  "Shown once the joystick is found.": "检测到游戏杆后显示。"
+  "Shown once the joystick is found.": "检测到游戏杆后显示。",
+  "Could not identify the ArduPlane SITL revision.": "无法识别 ArduPlane SITL 的源码提交。",
+  "The matching QuadPlane defaults are unavailable.": "找不到与当前版本匹配的 QuadPlane 默认参数。"
 }
