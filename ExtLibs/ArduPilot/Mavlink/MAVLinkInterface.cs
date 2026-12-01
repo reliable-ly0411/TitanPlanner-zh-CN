@@ -5673,14 +5673,20 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
             var messages = hudState.messages;
             bool enhancedChineseSpeech = MissionPlanner.ArduPilot.Common.UseEnhancedSpeech;
             Func<string> reviewedSuffix = null;
+            Func<string> displayOnlySuffix = null;
             if (enhancedChineseSpeech && displayPrimary && verifiedCompleteMessage)
             {
                 string translation = speechProofGeneration.TranslateStatusText(sysid, sev, logdata);
                 if (translation != null)
-                    reviewedSuffix = () => ReferenceEquals(messages, hudState.messages) &&
-                        MissionPlanner.ArduPilot.Common.UseEnhancedSpeech &&
-                        ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay)) &&
-                        speechProofGeneration.HasConsistentIdentity(sysid) ? translation : null;
+                    reviewedSuffix = VerifiedSuffix(translation);
+                else if (sourceText.id != 0 || (sourceText.chunk_seq == 0 &&
+                    Encoding.UTF8.GetByteCount(logdata) < SpeechStatusTextAssembler.ChunkSize))
+                {
+                    // A full unfragmented field can be a truncated firmware message.
+                    string displayTranslation = speechProofGeneration.TranslateDisplayStatusText(sysid, sev, logdata);
+                    if (displayTranslation != null)
+                        displayOnlySuffix = VerifiedSuffix(displayTranslation);
+                }
             }
 
             (DateTime time, string message, byte severity) row;
@@ -5688,8 +5694,9 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
             {
                 row = (DateTime.Now, logdata, sev);
                 messages.Add(row);
-                if (reviewedSuffix != null)
-                    displayGeneration.RememberReviewed(messages, row, reviewedSuffix);
+                var listSuffix = reviewedSuffix ?? displayOnlySuffix;
+                if (listSuffix != null)
+                    displayGeneration.RememberReviewed(messages, row, listSuffix);
                 if (displayPrimary && sourcePacket != null)
                 {
                     if (verifiedCompleteMessage && logdata.Length > SpeechStatusTextAssembler.ChunkSize)
@@ -5707,8 +5714,9 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 {
                     var mirrored = (DateTime.Now, compid + " : " + logdata, sev);
                     currentMessages.Add(mirrored);
-                    if (reviewedSuffix != null)
-                        displayGeneration.RememberReviewed(currentMessages, mirrored, reviewedSuffix);
+                    var listSuffix = reviewedSuffix ?? displayOnlySuffix;
+                    if (listSuffix != null)
+                        displayGeneration.RememberReviewed(currentMessages, mirrored, listSuffix);
                 }
             }
 
@@ -5763,6 +5771,12 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 speechAlert.Speak(Speech, logdata);
             else
                 Speech.SpeakAsync(logdata);
+
+            Func<string> VerifiedSuffix(string localized) => () =>
+                ReferenceEquals(messages, hudState.messages) &&
+                MissionPlanner.ArduPilot.Common.UseEnhancedSpeech &&
+                ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay)) &&
+                speechProofGeneration.HasConsistentIdentity(sysid) ? localized : null;
         }
 
         private void ProcessMirrorStream(byte[] buffer)
