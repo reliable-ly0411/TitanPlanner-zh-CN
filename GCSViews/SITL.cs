@@ -676,35 +676,83 @@ namespace MissionPlanner.GCSViews
                                       _savedLocations.Contains(location);
         }
 
-        /// <summary>
-        /// Event handler for Find Location button - searches for a location by keyword
-        /// </summary>
-        private void findLoc_Click(object sender, EventArgs e)
+        // A single number can be a postal code. Require a coordinate separator, pair, or direction.
+        private static readonly Regex CoordinateSearch = new Regex(
+            @"\A(?=[\s\S]*(?:[,，;；°'′""″:]|\d\s*[NSEW](?![a-z0-9+-])|\d\s+[+\-−]?[\d.]))" +
+            @"(?=[\s\S]*(?:\d|NaN|Infinity|∞))" +
+            @"(?:[\d\s+.,，;；\-−°'′""″:∞]|E(?=[+-]?\d)|[NSEW](?![a-z])|NaN|Infinity)+\z",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+        private static bool TryParseSearchCoordinates(string text, out PointLatLng point)
         {
+            point = default(PointLatLng);
+            var parts = text.Split(',');
+            const NumberStyles decimalDegrees = NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint;
+            if (parts.Length != 2 ||
+                !double.TryParse(parts[0].Trim(), decimalDegrees, CultureInfo.InvariantCulture, out var latitude) ||
+                !double.TryParse(parts[1].Trim(), decimalDegrees, CultureInfo.InvariantCulture, out var longitude) ||
+                !(latitude >= -90 && latitude <= 90 && longitude >= -180 && longitude <= 180))
+                return false;
+
+            point = new PointLatLng(latitude, longitude);
+            return true;
+        }
+
+        private async void findLoc_Click(object sender, EventArgs e)
+        {
+            if (!findLoc.Enabled)
+                return;
+
+            string title = UiText.Translate("Find Location");
             string place = "";
-            if (InputBox.Show(UiText.Translate("Find Location"), UiText.Translate("Enter a location to search for:"), ref place) == DialogResult.OK)
+            if (InputBox.Show(title, UiText.Translate("Enter a location to search for:"), ref place) != DialogResult.OK ||
+                string.IsNullOrWhiteSpace(place))
+                return;
+
+            if (CoordinateSearch.IsMatch(place))
             {
-                if (string.IsNullOrWhiteSpace(place))
-                    return;
-
-                // Temporarily switch to OpenStreetMap for geocoding
-                var provider = myGMAP1.MapProvider;
-                myGMAP1.MapProvider = GMap.NET.MapProviders.GMapProviders.OpenStreetMap;
-
-                GMap.NET.GeoCoderStatusCode status = myGMAP1.SetPositionByKeywords(place);
-
-                // Restore the map provider
-                myGMAP1.MapProvider = provider;
-
-                if (status != GMap.NET.GeoCoderStatusCode.G_GEO_SUCCESS)
-                {
-                    CustomMessageBox.Show(UiText.Format($"Could not find location: '{place}'\nReason: {status}"), UiText.Translate("Location Not Found"));
-                }
+                if (TryParseSearchCoordinates(place, out var coordinates))
+                    SetManualHome(coordinates, true);
                 else
+                    CustomMessageBox.Show(UiText.Translate("Enter decimal degrees as latitude, longitude with a comma. Latitude must be from -90 to 90 and longitude from -180 to 180."), title);
+                return;
+            }
+
+            string buttonText = findLoc.Text;
+            findLoc.Text = UiText.Translate("Searching...");
+            findLoc.Enabled = false;
+            PointLatLng? point = null;
+            var status = GeoCoderStatusCode.Unknow;
+            try
+            {
+                (point, status) = await Task.Run(() =>
                 {
-                    SetManualHome(myGMAP1.Position, true);
+                    var result = GMap.NET.MapProviders.GMapProviders.OpenStreetMap.GetPoint(place, out var resultStatus);
+                    return (result, resultStatus);
+                });
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+            }
+            finally
+            {
+                if (!IsDisposed && !Disposing)
+                {
+                    findLoc.Text = buttonText;
+                    findLoc.Enabled = true;
                 }
             }
+
+            if (IsDisposed || Disposing)
+                return;
+
+            if (status == GeoCoderStatusCode.G_GEO_SUCCESS && point.HasValue)
+                SetManualHome(point.Value, true);
+            else if (status == GeoCoderStatusCode.G_GEO_UNKNOWN_ADDRESS || status == GeoCoderStatusCode.G_GEO_SUCCESS)
+                CustomMessageBox.Show(UiText.Translate("No matching location was found."), title);
+            else
+                CustomMessageBox.Show(UiText.Translate("The location search service could not complete the request."), title);
         }
 
         public void Activate()

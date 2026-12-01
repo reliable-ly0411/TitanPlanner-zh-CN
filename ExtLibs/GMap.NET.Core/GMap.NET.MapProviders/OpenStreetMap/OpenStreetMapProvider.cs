@@ -304,59 +304,57 @@ namespace GMap.NET.MapProviders
                     }
                 }
 
-                if (!string.IsNullOrEmpty(geo))
+                if (string.IsNullOrEmpty(geo) || !geo.TrimStart().StartsWith("<", StringComparison.Ordinal))
+                    return status;
+
+                XmlDocument doc = new XmlDocument();
+                doc.LoadXml(geo);
+                XmlElement results = doc.DocumentElement;
+                if (results == null || results.Name != "searchresults")
+                    return status;
+
+                XmlNodeList places = results.SelectNodes("place");
+                if (places.Count == 0 && results.SelectSingleNode("*") != null)
+                    return status;
+
+                if (cache && GMaps.Instance.UseGeocoderCache)
+                    Cache.Instance.SaveContent(url, CacheType.GeocoderCache, geo);
+
+                if (places.Count == 0)
+                    return GeoCoderStatusCode.G_GEO_UNKNOWN_ADDRESS;
+
+                pointList = new List<PointLatLng>();
+                foreach (XmlNode n in places)
                 {
-                    if (geo.StartsWith("<?xml") && geo.Contains("<place"))
-                    {
-                        if (cache && GMaps.Instance.UseGeocoderCache)
-                        {
-                            Cache.Instance.SaveContent(url, CacheType.GeocoderCache, geo);
-                        }
+                    var nn = n.Attributes["place_rank"];
 
-                        XmlDocument doc = new XmlDocument();
-                        doc.LoadXml(geo);
-                        {
-                            XmlNodeList l = doc.SelectNodes("/searchresults/place");
-                            if (l != null)
-                            {
-                                pointList = new List<PointLatLng>();
-
-                                foreach (XmlNode n in l)
-                                {
-                                    var nn = n.Attributes["place_rank"];
-
-                                    int rank = 0;
+                    int rank = 0;
 #if !PocketPC
-                                    if (nn != null && Int32.TryParse(nn.Value, out rank))
-                                    {
+                    if (nn != null && Int32.TryParse(nn.Value, out rank))
+                    {
 #else
-                           if(nn != null && !string.IsNullOrEmpty(nn.Value))
-                           {
-                              rank = int.Parse(nn.Value, NumberStyles.Integer, CultureInfo.InvariantCulture);
+                    if (nn != null && !string.IsNullOrEmpty(nn.Value))
+                    {
+                        rank = int.Parse(nn.Value, NumberStyles.Integer, CultureInfo.InvariantCulture);
 #endif
-                                        if (rank < MinExpectedRank)
-                                            continue;
-                                    }
+                        if (rank < MinExpectedRank)
+                            continue;
+                    }
 
-                                    nn = n.Attributes["lat"];
-                                    if (nn != null)
-                                    {
-                                        double lat = double.Parse(nn.Value, CultureInfo.InvariantCulture);
+                    nn = n.Attributes["lat"];
+                    if (nn != null)
+                    {
+                        double lat = double.Parse(nn.Value, CultureInfo.InvariantCulture);
 
-                                        nn = n.Attributes["lon"];
-                                        if (nn != null)
-                                        {
-                                            double lng = double.Parse(nn.Value, CultureInfo.InvariantCulture);
-                                            pointList.Add(new PointLatLng(lat, lng));
-                                        }
-                                    }
-                                }
-
-                                status = GeoCoderStatusCode.G_GEO_SUCCESS;
-                            }
+                        nn = n.Attributes["lon"];
+                        if (nn != null)
+                        {
+                            double lng = double.Parse(nn.Value, CultureInfo.InvariantCulture);
+                            pointList.Add(new PointLatLng(lat, lng));
                         }
                     }
                 }
+                status = GeoCoderStatusCode.G_GEO_SUCCESS;
             }
             catch (Exception ex)
             {

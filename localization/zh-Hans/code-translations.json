@@ -3705,5 +3705,9 @@
   "Joystick not found. Plug it in, then choose it above.": "未检测到游戏杆。请插入设备，然后在上方选择。",
   "RC channels": "RC 通道",
   "Send Rate (Hz)": "发送频率 (Hz)",
-  "Shown once the joystick is found.": "检测到游戏杆后显示。"
+  "Shown once the joystick is found.": "检测到游戏杆后显示。",
+  "Enter decimal degrees as latitude, longitude with a comma. Latitude must be from -90 to 90 and longitude from -180 to 180.": "请输入十进制度坐标，格式为「纬度, 经度」，使用英文逗号。纬度范围为 -90 至 90，经度范围为 -180 至 180。",
+  "Searching...": "正在查找…",
+  "No matching location was found.": "未找到匹配的位置。",
+  "The location search service could not complete the request.": "位置查询服务未能完成请求。"
 }
