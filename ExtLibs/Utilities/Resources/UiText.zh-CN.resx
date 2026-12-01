@@ -3468,6 +3468,10 @@ Ctrl+O 从文件加载</value>
 原因：{1}</value>
     <comment>"Could not find location: '{0}'\nReason: {1}"</comment>
   </data>
+  <data name="fb345520ae920508a711415496b2fcd31ca3eaf1129e99eb17c37cabb6be63ba" xml:space="preserve">
+    <value>无法识别 ArduPlane SITL 的源码提交。</value>
+    <comment>"Could not identify the ArduPlane SITL revision."</comment>
+  </data>
   <data name="008a8a3cd685d299bfbeccf6d412b2a6fc066f27edb80089e6dfb5e2244f6a6d" xml:space="preserve">
     <value>无法加载固件列表。重新打开此标签页可重试。</value>
     <comment>"Could not load firmware list. Reopen this tab to retry."</comment>
@@ -13055,6 +13059,10 @@ VLAN 标记</value>
     <value>四旋翼</value>
     <comment>"Quad"</comment>
   </data>
+  <data name="7c4e5faaf5665a4066a6b25299ab2e36325d48c9b38f522b6e1573e5f893b1f7" xml:space="preserve">
+    <value>QuadPlane 4+1（垂直起降）</value>
+    <comment>"QuadPlane 4+1 (VTOL)"</comment>
+  </data>
   <data name="141cb623505d9696bc28f460051a4ced0450aff55a68f23bd36a90d979a3833a" xml:space="preserve">
     <value>垂直起降零油门姿态稳定</value>
     <comment>"QuadPlane auxiliary: AirMode"</comment>
@@ -15870,6 +15878,10 @@ Acc：当前测定位置的精度
   <data name="7fdc5e6fac23f11db0a0d1a8aa9d7a145ef4b2b1579f6b031cf7eb553f197e58" xml:space="preserve">
     <value>地图中尚无可下载区域。</value>
     <comment>"The map has no area to download yet."</comment>
+  </data>
+  <data name="b7323eca4a9caf7a831a54e5f0db7d592d8fcc79f150d2fa9f71febe84bbdb4b" xml:space="preserve">
+    <value>找不到与当前版本匹配的 QuadPlane 默认参数。</value>
+    <comment>"The matching QuadPlane defaults are unavailable."</comment>
   </data>
   <data name="1ea6a743c5ec2211cb8ec8d29ba46d2f4387b40005fdf44668cb7939f902c655" xml:space="preserve">
     <value>名称“{0}”为保留名称。
