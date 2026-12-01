@@ -177,9 +177,12 @@ namespace MissionPlannerTests.Utilities
         [DataRow("mfe")]
         public void BundledArtworkIsAvailableForBothToolbarTones(string presetId)
         {
-            var preset = TopBarBrand.FromId(presetId);
-            using (var light = preset.TryLoadBundledAsset(false))
-            using (var dark = preset.TryLoadBundledAsset(true))
+            // The full test project references MissionPlanner.exe rather than compiling this internal type.
+            var type = typeof(BrandLogoLinks).Assembly.GetType("MissionPlanner.Utilities.TopBarBrand", true);
+            var preset = type.GetMethod("FromId").Invoke(null, new object[] { presetId });
+            var load = type.GetMethod("TryLoadBundledAsset");
+            using (var light = (Bitmap)load.Invoke(preset, new object[] { false }))
+            using (var dark = (Bitmap)load.Invoke(preset, new object[] { true }))
             {
                 Assert.IsNotNull(light);
                 Assert.IsNotNull(dark);
