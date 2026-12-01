@@ -345,20 +345,22 @@ class ParameterCatalogTests(unittest.TestCase):
             for version in ('4.5.7', '4.6.3') + modern_versions:
                 notes = {n['parameter']: n for n in all_notes if n['family'] == family
                          and version in n['versions'] and n['parameter'] in expected_modern | expected_old}
-                if version == '4.5.7':
-                    self.assertEqual({'SYSID_THISMAV', 'SYSID_MYGCS'}, notes.keys())
-                    for key in notes:
-                        self.assertTrue(any(n['family'] == family and n['parameter'] == key
-                                            and '4.6.3' in n['versions']
-                                            and n['recordSha256'] == notes[key]['recordSha256']
-                                            for n in all_notes))
-                    continue
                 expected = expected_modern if version in modern_versions else expected_old
                 self.assertEqual(expected, set(notes))
                 self.assertTrue(all(n['field'] == 'Description' for n in notes.values()))
                 release = self.bundle.find(f"release[@family='{family}'][@version='{version}']")
                 params = {p.get('name').split(':')[-1]: p for p in release.iter('param')
                           if p.get('name').split(':')[-1] in expected}
+                if version == '4.5.7':
+                    for key in ('SYSID_THISMAV', 'SYSID_MYGCS'):
+                        self.assertTrue(any(n['family'] == family and n['parameter'] == key
+                                            and '4.6.3' in n['versions']
+                                            and n['recordSha256'] == notes[key]['recordSha256']
+                                            for n in all_notes))
+                    legacy_bits = params['GCS_PID_MASK'].findtext("field[@name='Bitmask']", '').split(',')
+                    self.assertEqual([str(bit) for bit in range(8 if family == 'Rover' else 2)],
+                                     [bit.split(':', 1)[0] for bit in legacy_bits])
+                    continue
                 if version in modern_versions:
                     self.assertEqual('1 255', params['MAV_GCS_SYSID'].findtext("field[@name='Range']"))
                     self.assertEqual('0 255', params['MAV_GCS_SYSID_HI'].findtext("field[@name='Range']"))
