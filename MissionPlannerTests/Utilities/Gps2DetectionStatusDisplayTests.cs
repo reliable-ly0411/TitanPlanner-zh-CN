@@ -1161,7 +1161,8 @@ namespace MissionPlannerTests.Utilities
         });
 
         private static void CheckDisplayPlayback(MAVLink.MAV_TYPE vehicle, uint version, string hash,
-            (string Raw, byte Severity, byte Component, string Display)[] cases)
+            (string Raw, byte Severity, byte Component, string Display)[] cases,
+            (string Raw, string Translation) expectedSharedSpeech = default)
         {
             using (var tlog = new MemoryStream())
             {
@@ -1220,10 +1221,11 @@ namespace MissionPlannerTests.Utilities
                         Assert.AreEqual(item.Raw, row.message);
                         Assert.AreEqual(item.Severity, row.severity);
                         Assert.AreEqual(item.Display, receiver.MessagesDisplaySuffix(rows, row), item.Raw);
-                        if (item.Raw == "Calibrating barometer")
-                            Assert.AreEqual(item.Display, speech.Invoke(proof, new object[] { 1u, item.Severity, item.Raw }));
-                        else
-                            Assert.IsNull(speech.Invoke(proof, new object[] { 1u, item.Severity, item.Raw }));
+                        string expectedSpeech = item.Raw == "Calibrating barometer"
+                            ? item.Display
+                            : item.Raw == expectedSharedSpeech.Raw ? expectedSharedSpeech.Translation : null;
+                        Assert.AreEqual(expectedSpeech, speech.Invoke(proof, new object[] { 1u, item.Severity, item.Raw }),
+                            item.Raw);
                     }
                 }
             }
@@ -2388,6 +2390,723 @@ namespace MissionPlannerTests.Utilities
             {
                 ("Frame: VECTORED_6DOF", (byte)6, (byte)1, "机架：矢量六自由度"),
                 ("Frame: CUSTOM", (byte)6, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogChecksLegacyInternalErrorCallbackBounds() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040100ff, "ea559a56", new[]
+            {
+                ("PreArm: Internal errors 0x100000 l:7 flow_of_ctrl", (byte)2, (byte)1,
+                    "解锁前：内部错误（0x100000，第 7 行）：程序执行流程异常"),
+                ("PreArm: Internal errors 0x100000 l:42 flow_of_ctrl", (byte)2, (byte)1, null),
+                ("PreArm: Internal errors 0x100000 l:4200 flow_of_ctrl", (byte)2, (byte)1,
+                    "解锁前：内部错误（0x100000，第 4200 行）：程序执行流程异常"),
+                ("PreArm: Internal errors 0x100000 l:4200 flow_of", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040200ff, "67892169", new[]
+            {
+                ("PreArm: Internal errors 0x1 l:65535 mapfailure", (byte)2, (byte)1,
+                    "解锁前：内部错误（0x1，第 65535 行）：日志映射失败"),
+                ("PreArm: Internal errors 0x1 l:65536 mapfailure", (byte)2, (byte)1, null),
+                ("PreArm: Internal errors 0x1 l:65535 mapfailure", (byte)2, (byte)100, null),
+                ("Arm: Internal errors 0x1 l:65535 mapfailure", (byte)2, (byte)1, null),
+                ("PreArm: Internal errors 0x1 l:42 flow_of_ctrl", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040300ff, "93448b71", new[]
+            {
+                ("Arm: Internal errors 0x1 l:0 mapfailure", (byte)2, (byte)1,
+                    "解锁：内部错误（0x1，第 0 行）：日志映射失败"),
+                ("Arm: Internal errors 0x1 l:0 mapfailure", (byte)4, (byte)1, null),
+                ("Arm: Internal errors 0x100001 l:7 mapfailure,flow_of_ctrl", (byte)2, (byte)1, null),
+                ("Arm: Internal errors 0x40000000 l:7 unknown", (byte)2, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogMatchesBoundedPrimaryIoPreArmDiagnostics() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: RELAY2_PIN=-32768 invalid", (byte)2, (byte)1, "解锁前：RELAY2_PIN=-32768 无效"),
+                ("Arm: RELAY4_PIN=53, set SERVO12_FUNCTION=-1", (byte)2, (byte)1,
+                    "解锁：RELAY4_PIN=53，请将 SERVO12_FUNCTION 设为 -1"),
+                ("PreArm: pin conflict RELAY1_PIN = RELAY6_PIN", (byte)2, (byte)1,
+                    "解锁前：引脚冲突，RELAY1_PIN = RELAY6_PIN"),
+                ("PreArm: BTN_PIN4=-128 invalid", (byte)2, (byte)1, "解锁前：BTN_PIN4=-128 无效"),
+                ("Arm: BTN_PIN2=53, set SERVO12_FUNCTION=-1", (byte)2, (byte)1,
+                    "解锁：BTN_PIN2=53，请将 SERVO12_FUNCTION 设为 -1"),
+                ("Arm: OSD_TYPE2 not compatible with first OSD", (byte)2, (byte)1, "解锁：OSD_TYPE2 与第一个 OSD 不兼容"),
+                ("PreArm: In OSD menu", (byte)2, (byte)1, "解锁前：仍在 OSD 菜单中"),
+                ("PreArm: BTN_PIN5=12 invalid", (byte)2, (byte)1, null),
+                ("PreArm: BTN_PIN2=128 invalid", (byte)2, (byte)1, null),
+                ("PreArm: BTN_PIN2=-1 invalid", (byte)2, (byte)1, null),
+                ("PreArm: RELAY17_PIN=12 invalid", (byte)2, (byte)1, null),
+                ("PreArm: RELAY2_PIN=-32769 invalid", (byte)2, (byte)1, null),
+                ("PreArm: RELAY2_PIN=32768 invalid", (byte)2, (byte)1, null),
+                ("Arm: RELAY4_PIN=53, set SERVO12_FUNCTION=-", (byte)2, (byte)1, null),
+                ("PreArm: OSD_TYPE2 not compatible with first OSD", (byte)4, (byte)1, null),
+                ("PreArm: OSD_TYPE2 not compatible with first OSD", (byte)2, (byte)100, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040700ff, "1511f271", new[]
+            {
+                ("PreArm: OSD_TYPE2 not compatible with first OSD", (byte)2, (byte)1, "解锁前：OSD_TYPE2 与第一个 OSD 不兼容"),
+                ("PreArm: RELAY2_PIN=32767 invalid", (byte)2, (byte)1, "解锁前：RELAY2_PIN=32767 无效"),
+                ("PreArm: local callback text", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097d", new[]
+            {
+                ("PreArm: RELAY2_PIN=53 invalid", (byte)2, (byte)1, (string)null),
+            });
+            InCulture("en-US", () => CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: BTN_PIN2=53 invalid", (byte)2, (byte)1, (string)null),
+            }));
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogMatchesOfficialIoMcuBannerFields() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
+            {
+                ("IOMCU: 410 2003 411fc231", (byte)6, (byte)1, "IOMCU：设备 ID 410，修订号 2003，CPU ID 411fc231"),
+                ("IOMCU: fff ffff ffffffff", (byte)6, (byte)1, "IOMCU：设备 ID fff，修订号 ffff，CPU ID ffffffff"),
+                ("IOMCU: 0 0 0", (byte)6, (byte)1, "IOMCU：设备 ID 0，修订号 0，CPU ID 0"),
+                ("IOMCU: ffff 2003 411fc231", (byte)6, (byte)1, null),
+                ("IOMCU: 410 20030 411fc231", (byte)6, (byte)1, null),
+                ("IOMCU: 410 2003 411fc2310", (byte)6, (byte)1, null),
+                ("IOMCU: 041 2003 411fc231", (byte)6, (byte)1, null),
+                ("IOMCU: 410 2003", (byte)6, (byte)1, null),
+                ("IOMCU: 410 2003 411fc231", (byte)4, (byte)1, null),
+                ("IOMCU: 410 2003 411fc231", (byte)6, (byte)100, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040701ff, "dbe79216", new[]
+            {
+                ("IOMCU: 410 2003 411fc231", (byte)6, (byte)1, "IOMCU：设备 ID 410，修订号 2003，CPU ID 411fc231"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097d", new[]
+            {
+                ("IOMCU: 410 2003 411fc231", (byte)6, (byte)1, (string)null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogMatchesIoMcuBannerOnVerifiedLegacyBuilds() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.OCTOROTOR, 0x040500ff, "53ad2c2a", new[]
+            {
+                ("IOMCU: 410 2003 411fc231", (byte)6, (byte)1, "IOMCU：设备 ID 410，修订号 2003，CPU ID 411fc231"),
+                ("IOMCU: fff ffff ffffffff", (byte)6, (byte)1, "IOMCU：设备 ID fff，修订号 ffff，CPU ID ffffffff"),
+                ("IOMCU: 410 2003", (byte)6, (byte)1, null),
+                ("IOMCU: 410 2003 411fc231", (byte)4, (byte)1, null),
+                ("IOMCU: 410 2003 411fc231", (byte)6, (byte)100, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040603ff, "3fc7011a", new[]
+            {
+                ("IOMCU: 0 0 0", (byte)6, (byte)1, "IOMCU：设备 ID 0，修订号 0，CPU ID 0"),
+                ("IOMCU: 410 2003 411FC231", (byte)6, (byte)1, null),
+                ("IOMCU: 410 2003 411fc2310", (byte)6, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040600ff, "9cc2b9d5", new[]
+            {
+                ("IOMCU: 410 2003 411fc231", (byte)6, (byte)1, "IOMCU：设备 ID 410，修订号 2003，CPU ID 411fc231"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040507ff, "30257f01", new[]
+            {
+                ("IOMCU: 410 2003 411fc231", (byte)6, (byte)1, "IOMCU：设备 ID 410，修订号 2003，CPU ID 411fc231"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040603ff, "3fc7011b", new[]
+            {
+                ("IOMCU: 410 2003 411fc231", (byte)6, (byte)1, (string)null),
+            });
+            InCulture("zh-Hans", () => CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040603ff, "3fc7011a", new[]
+            {
+                ("IOMCU: 410 2003 411fc231", (byte)6, (byte)1, (string)null),
+            }));
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogUsesLegacyProximityInstanceBounds() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040300ff, "93448b71", new[]
+            {
+                ("PreArm: PRX1: No Data", (byte)2, (byte)1, "解锁前：PRX1：无数据"),
+                ("Arm: PRX3: Not Connected", (byte)2, (byte)1, "解锁：PRX3：未连接"),
+                ("PreArm: PRX4: No Data", (byte)2, (byte)1, null),
+                ("PreArm: PRX01: No Data", (byte)2, (byte)1, null),
+                ("PreArm: PRX1: No Data", (byte)2, (byte)100, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040400ff, "710b94a8", new[]
+            {
+                ("PreArm: PRX2: Not Connected", (byte)2, (byte)1, "解锁前：PRX2：未连接"),
+                ("Arm: PRX3: No Data", (byte)2, (byte)1, "解锁：PRX3：无数据"),
+                ("Arm: PRX4: Not Connected", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040507ff, "30257f01", new[]
+            {
+                ("PreArm: PRX3: No Data", (byte)2, (byte)1, "解锁前：PRX3：无数据"),
+                ("PreArm: PRX5: No Data", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040600ff, "9cc2b9d5", new[]
+            {
+                ("PreArm: PRX5: No Data", (byte)2, (byte)1, "解锁前：PRX5：无数据"),
+                ("Arm: PRX4: Not Connected", (byte)2, (byte)1, "解锁：PRX4：未连接"),
+                ("PreArm: PRX6: No Data", (byte)2, (byte)1, null),
+                ("PreArm: PRX5: No Data", (byte)4, (byte)1, null),
+                ("Arm: PRX4: Not Connect", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040200ff, "67892169", new[]
+            {
+                ("PreArm: PRX1: No Data", (byte)2, (byte)1, (string)null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogShowsNativeTrackerRepeatDistanceOnly() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040500ff, "7bd52436", new[]
+            {
+                ("Resume repeat dist set to 42 m", (byte)6, (byte)1, "任务恢复重走距离设为 42 m"),
+                ("Resume repeat dist set to 0 m", (byte)6, (byte)1, "任务恢复重走距离设为 0 m"),
+                ("Resume repeat dist set to -1 m", (byte)6, (byte)1, null),
+                ("Resume repeat dist set to 42", (byte)6, (byte)1, null),
+                ("Mission: Returned to interrupted WP", (byte)6, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Resume repeat dist set to 65535 m", (byte)6, (byte)1, "任务恢复重走距离设为 65535 m"),
+                ("Resume repeat dist set to 42 m", (byte)4, (byte)1, null),
+                ("Resume repeat dist set to 42 m", (byte)6, (byte)100, null),
+                ("Landing abort sequence start", (byte)6, (byte)1, null),
+                ("Return path active", (byte)6, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "d9c5097d", new[]
+            {
+                ("Resume repeat dist set to 42 m", (byte)6, (byte)1, (string)null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogMatchesOnlyFixedAvoidancePreArmBodies() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040000ff, "49693540", new[]
+            {
+                ("PreArm: BendyRuler OA requires reboot", (byte)2, (byte)1, "解锁前：BendyRuler 避障需要重启"),
+                ("PreArm: Dijkstra OA requires reboot", (byte)2, (byte)1, "解锁前：Dijkstra 避障需要重启"),
+                ("PreArm: OA requires reboot", (byte)2, (byte)1, null),
+                ("Arm: Dijkstra OA requires reboot", (byte)2, (byte)1, null),
+                ("PreArm: Check Object Avoidance", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040400ff, "9279df61", new[]
+            {
+                ("PreArm: Dijkstra OA requires reboot", (byte)2, (byte)1, "解锁前：Dijkstra 避障需要重启"),
+                ("Arm: OA requires reboot", (byte)2, (byte)1, "解锁：避障功能需要重启"),
+                ("Arm: OA requires reboot", (byte)4, (byte)1, null),
+                ("PreArm: OA requires reboot", (byte)2, (byte)100, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HEXAROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Arm: BendyRuler OA requires reboot", (byte)2, (byte)1, "解锁：BendyRuler 避障需要重启"),
+                ("PreArm: OA requires reboot", (byte)2, (byte)1, "解锁前：避障功能需要重启"),
+                ("PreArm: BendyRuler OA requires reboo", (byte)2, (byte)1, null),
+                ("PreArm: OA requires reboot now", (byte)2, (byte)1, null),
+                ("Arm: Scripting: failed to start", (byte)2, (byte)1, null),
+                ("PreArm: Scripting: external device said to reboot", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097d", new[]
+            {
+                ("PreArm: OA requires reboot", (byte)2, (byte)1, (string)null),
+            });
+            InCulture("en-US", () => CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: OA requires reboot", (byte)2, (byte)1, (string)null),
+            }));
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogMatchesVerifiedLegacyGeneratorBodies() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040100ff, "ea559a56", new[]
+            {
+                ("PreArm: Generator: Generator disabled, reboot reqired", (byte)2, (byte)1, "解锁前：发电机：已禁用，需要重启"),
+                ("PreArm: Generator: Generator disabled, reboot reqi", (byte)2, (byte)1, null),
+                ("PreArm: Generator: Generator disabled, reboot required", (byte)2, (byte)1, null),
+                ("PreArm: Generator: No backend driver", (byte)2, (byte)1, "解锁前：发电机：缺少后端驱动"),
+                ("Arm: Generator: No backend driver", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040200ff, "44735215", new[]
+            {
+                ("PreArm: Generator: Not healthy", (byte)2, (byte)1, "解锁前：发电机：工作异常"),
+                ("PreArm: Generator: Status not running", (byte)2, (byte)1, "解锁前：发电机：状态为未运行"),
+                ("PreArm: Generator: error: Overload", (byte)2, (byte)1, "解锁前：发电机：错误：过载"),
+                ("PreArm: Generator: error: LowBatteryVoltage", (byte)2, (byte)1, "解锁前：发电机：错误：电池电压低"),
+                ("PreArm: Generator: Status not running", (byte)4, (byte)1, null),
+                ("PreArm: Generator: Not healthy", (byte)2, (byte)100, null),
+                ("PreArm: Generator: error: external message", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040200ff, "ce668594", new[]
+            {
+                ("PreArm: Generator: need a servo output channel", (byte)2, (byte)1, "解锁前：发电机：需要一个舵机输出通道"),
+                ("PreArm: Generator: requested state is not RUN", (byte)2, (byte)1, "解锁前：发电机：请求状态不是 RUN"),
+                ("PreArm: Generator: not running", (byte)2, (byte)1, "解锁前：发电机：未运行"),
+                ("PreArm: Generator: requires maintenance", (byte)2, (byte)1, null),
+                ("PreArm: Generator: Fuel cell err code <12>", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040100ff, "f2af3c7e", new[]
+            {
+                ("PreArm: Generator: error: MaintenanceRequired", (byte)2, (byte)1, "解锁前：发电机：错误：需要维护"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040100ff, "ea559a57", new[]
+            {
+                ("PreArm: Generator: No backend driver", (byte)2, (byte)1, (string)null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogShowsFixedCopterAndRoverAhrsPreArmBodies() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040100ff, "ea559a56", new[]
+            {
+                ("PreArm: AHRS: Not healthy", (byte)2, (byte)1, "解锁前：AHRS：工作异常"),
+                ("PreArm: AHRS: EKF3 not started", (byte)2, (byte)1, "解锁前：AHRS：EKF3 尚未启动"),
+                ("PreArm: AHRS: EK3_MAG_CAL and EK3_SRC1_YAW inconsistent", (byte)2, (byte)1,
+                    "解锁前：AHRS：EK3_MAG_CAL 与 EK3_SRC1_YAW 不一致"),
+                ("PreArm: AHRS: not using configured AHRS type", (byte)2, (byte)1, null),
+                ("Arm: AHRS: Not healthy", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HEXAROTOR, 0x040300ff, "93448b71", new[]
+            {
+                ("PreArm: AHRS: not using configured AHRS type", (byte)2, (byte)1, null),
+                ("Arm: AHRS: EKF3 not started", (byte)2, (byte)1, "解锁：AHRS：EKF3 尚未启动"),
+                ("Arm: AHRS: invalid EKF type", (byte)2, (byte)1, null),
+                ("Arm: AHRS: no EKF3 cores", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Arm: AHRS: Not healthy", (byte)2, (byte)1, "解锁：AHRS：工作异常"),
+                ("PreArm: AHRS: not using configured AHRS type", (byte)2, (byte)1, "解锁前：AHRS：未使用配置的 AHRS 后端"),
+                ("Arm: AHRS: EK3_MAG_CAL and EK3_SRC1_YAW inconsistent", (byte)2, (byte)1,
+                    "解锁：AHRS：EK3_MAG_CAL 与 EK3_SRC1_YAW 不一致"),
+                ("PreArm: AHRS: EK3_MAG_CAL and EK3_SRC1_YAW inconsi", (byte)2, (byte)1, null),
+                ("PreArm: AHRS: EKF3 not started", (byte)4, (byte)1, null),
+                ("PreArm: AHRS: Not healthy", (byte)2, (byte)100, null),
+                ("PreArm: AHRS: external backend supplied text", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: AHRS: Not healthy", (byte)2, (byte)1, (string)null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097d", new[]
+            {
+                ("PreArm: AHRS: EKF3 not started", (byte)2, (byte)1, (string)null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogMatchesFixedCopterAndQuadPlaneMotorPreArmBodies() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040300ff, "93448b71", new[]
+            {
+                ("PreArm: Motors: Check frame class and type", (byte)2, (byte)1, "解锁前：电机：请检查机架类别和类型"),
+                ("Arm: Motors: SPIN_ARM higher than SPIN_MIN", (byte)2, (byte)1, "解锁：电机：SPIN_ARM 大于 SPIN_MIN"),
+                ("PreArm: Motors: Check MOT_PWM_MIN and MOT_PWM_MAX", (byte)2, (byte)1, null),
+                ("PreArm: Motors: no SERVOx_FUNCTION set to Motor2", (byte)2, (byte)1, null),
+                ("PreArm: Motors: Check frame class and type", (byte)4, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040300ff, "93448b71", new[]
+            {
+                ("Arm: Motors: Servo Test is still running", (byte)2, (byte)1, "解锁：电机：舵机测试仍在进行"),
+                ("PreArm: Motors: H_RSC_MODE invalid", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HEXAROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: Motors: Check MOT_PWM_MIN and MOT_PWM_MAX", (byte)2, (byte)1,
+                    "解锁前：电机：请检查 MOT_PWM_MIN 和 MOT_PWM_MAX"),
+                ("Arm: Motors: MOT_SPIN_ARM > MOT_SPIN_MIN", (byte)2, (byte)1, "解锁：电机：MOT_SPIN_ARM 大于 MOT_SPIN_MIN"),
+                ("PreArm: Motors: H_RSC_MODE invalid", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: Motors: H_RSC_MODE invalid", (byte)2, (byte)1, "解锁前：电机：H_RSC_MODE 无效"),
+                ("Arm: Motors: H_SW1_H3_PHANG out of range", (byte)2, (byte)1, "解锁：电机：H_SW1_H3_PHANG 超出范围"),
+                ("PreArm: Motors: Set H_COL_ANG_MIN to measured min blade pitch in deg", (byte)2, (byte)1,
+                    "解锁前：电机：将 H_COL_ANG_MIN 设为实测最小桨距角（度）"),
+                ("PreArm: Motors: Set H_COL_ANG_MIN to measured min ", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040500ff, "53ad2c2a", new[]
+            {
+                ("PreArm: Motors: Set H_COL_ANG_MIN to measured min blade pitch in deg", (byte)2, (byte)1, (string)null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: Motors: Check Q_M_PWM_MIN and Q_M_PWM_MAX", (byte)2, (byte)1,
+                    "解锁前：电机：请检查 Q_M_PWM_MIN 和 Q_M_PWM_MAX"),
+                ("Arm: Motors: Q_M_SPIN_ARM > Q_M_SPIN_MIN", (byte)2, (byte)1, "解锁：电机：Q_M_SPIN_ARM 大于 Q_M_SPIN_MIN"),
+                ("PreArm: Motors: Servo Test is still running", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Arm: Motors: no SERVOx_FUNCTION set to Motor7 for tail servo", (byte)2, (byte)1,
+                    "解锁：电机：未将任何 SERVOx_FUNCTION 设为尾舵机 Motor7"),
+                ("PreArm: Motors: Check MOT_PWM_MIN and MOT_PWM_MAX", (byte)2, (byte)1, null),
+                ("PreArm: Motors: Check Q_M_PWM_MIN and Q_M_PWM_MAX", (byte)2, (byte)100, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: Motors: Check frame class and type", (byte)2, (byte)1, (string)null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogShowsVerifiedGenericPreArmCallbacks() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: Pin 255 disabled (ISR flood)", (byte)2, (byte)1, "解锁前：引脚 255 已禁用（中断过于频繁）"),
+                ("PreArm: Pin 256 disabled (ISR flood)", (byte)2, (byte)1, null),
+                ("PreArm: Pin 255 disabled (ISR flood)", (byte)4, (byte)1, null),
+                ("PreArm: Pin 255 disabled (ISR flood)", (byte)2, (byte)42, null),
+                ("PreArm: Rangefinder A: Not Detected", (byte)2, (byte)1, "解锁前：测距仪 A：未检测到"),
+                ("PreArm: Rangefinder a: Not Detected", (byte)2, (byte)1, null),
+                ("PreArm: Rangefinder B: Not Detected", (byte)2, (byte)1, null),
+                ("PreArm: RNGFND10_PIN=-128 invalid", (byte)2, (byte)1, "解锁前：RNGFND10_PIN=-128 无效"),
+                ("PreArm: RNGFND10_PIN=-1 invalid", (byte)2, (byte)1, null),
+                ("PreArm: waiting for terrain data", (byte)2, (byte)1, "解锁前：正在等待地形数据"),
+                ("PreArm: Compass 2 not found", (byte)2, (byte)1, "解锁前：未找到罗盘 2"),
+                ("PreArm: Compass 4 not found", (byte)2, (byte)1, null),
+                ("Arm: FFT config MAXHZ 240Hz > 120Hz", (byte)2, (byte)1, "解锁：FFT 配置 MAXHZ 240 Hz 超过 120 Hz"),
+                ("Arm: FFT self-test failed, max error 3.125000Hz", (byte)2, (byte)1,
+                    "解锁：FFT 自检失败，最大误差为 3.125000 Hz"),
+                ("Arm: FFT self-test failed, max error NaNHz", (byte)2, (byte)1, null),
+                ("Arm: Gyro 2 rate 500Hz < loop rate*1.8 720Hz", (byte)2, (byte)1,
+                    "解锁：陀螺仪 2 的采样率 500 Hz 低于循环频率的 1.8 倍（720 Hz）"),
+                ("PreArm: GPS[2] yaw not available", (byte)2, (byte)1, "解锁前：GPS[2] 航向不可用"),
+                ("Arm: Same Node Id 12 set for multiple GPS", (byte)2, (byte)1, "解锁：多个 GPS 配置了相同的节点 ID 12"),
+                ("Arm: Same Node Id 0 set for multiple GPS", (byte)2, (byte)1, null),
+                ("Arm: Battery 9 unhealthy", (byte)2, (byte)1, "解锁：电池 9：工作异常"),
+                ("Arm: Battery 10 unhealthy", (byte)2, (byte)1, null),
+                ("PreArm: Battery 2 voltage failsafe critical >= low", (byte)2, (byte)1, null),
+                ("PreArm: IM_STB_COL_1 out of range", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: IM_STB_COL_1 out of range", (byte)2, (byte)1, "解锁前：IM_STB_COL_1 超出范围"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040600ff, "9cc2b9d5", new[]
+            {
+                ("PreArm: Vehicle breaching Max Alt and Polygon fences", (byte)2, (byte)1,
+                    "解锁前：载具正在违反最大高度围栏、多边形围栏"),
+                ("PreArm: Vehicle breaching Max Alt and Polygon fence", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040400ff, "502702df", new[]
+            {
+                ("PreArm: winch unhealthy", (byte)2, (byte)1, "解锁前：绞盘工作异常"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040000ff, "49693540", new[]
+            {
+                ("PreArm: AHRS not healthy", (byte)2, (byte)1, "解锁前：姿态航向参考系统状态异常"),
+                ("PreArm: Need 3D Fix", (byte)2, (byte)1, "解锁前：需要三维定位"),
+                ("PreArm: no EKF3 cores", (byte)2, (byte)1, "解锁前：未建立 EKF3 核心"),
+                ("PreArm: EKF3 still initialising", (byte)2, (byte)1, "解锁前：EKF3 仍在初始化"),
+                ("PreArm: EKF starting GPS checks", (byte)2, (byte)1, "解锁前：EKF 正在开始 GPS 检查"),
+                ("PreArm: Waiting for 3D fix", (byte)2, (byte)1, "解锁前：正在等待三维定位"),
+            }, ("PreArm: AHRS not healthy", "解锁前：姿态航向参考系统状态异常"));
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: waiting for terrain data", (byte)2, (byte)1, (string)null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: Pin 255 disabled (ISR flood)", (byte)2, (byte)1, (string)null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogShowsOnlyCompleteVerifiedNumericPreArmReasons() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040000ff, "49693540", new[]
+            {
+                ("PreArm: GPS drift 4.2m (needs 3.0)", (byte)2, (byte)1, "解锁前：GPS 漂移 4.2 m（要求 3.0）"),
+                ("PreArm: GPS vertical speed 1.25m/s (needs 0.30)", (byte)2, (byte)1,
+                    "解锁前：GPS 垂向速度 1.25 m/s（要求 0.30）"),
+                ("PreArm: GPS vertical speed 10.00m/s (needs 0.30", (byte)2, (byte)1, null),
+                ("PreArm: GPS horizontal speed 1.25m/s (needs 0.3", (byte)2, (byte)1, null),
+                ("PreArm: GPS horiz error 12.5m (needs 5.0)", (byte)2, (byte)1, "解锁前：GPS 水平误差 12.5 m（要求 5.0）"),
+                ("PreArm: GPS horiz error 1.0e+08m (needs 5.0)", (byte)2, (byte)1, "解锁前：GPS 水平误差 1.0e+08 m（要求 5.0）"),
+                ("PreArm: GPS horiz error 10000000.0m (needs 1000.0)", (byte)2, (byte)1, null),
+                ("PreArm: GPS vert error 12.5m (needs < 7.5)", (byte)2, (byte)1, "解锁前：GPS 垂直误差 12.5 m（要求低于 7.5）"),
+                ("PreArm: GPS speed error 1.4 (needs < 1.0)", (byte)2, (byte)1, "解锁前：GPS 速度误差 1.4（要求低于 1.0）"),
+                ("PreArm: GPS speed error 1.4 (needs 1.0)", (byte)2, (byte)1, null),
+                ("PreArm: GPS HDOP 2.5 (needs 2.5)", (byte)2, (byte)1, "解锁前：GPS 水平精度因子 2.5（要求 2.5）"),
+                ("PreArm: GPS HDOP 655.3 (needs 2.5)", (byte)2, (byte)1, "解锁前：GPS 水平精度因子 655.3（要求 2.5）"),
+                ("PreArm: GPS HDOP 655.4 (needs 2.5)", (byte)2, (byte)1, null),
+                ("PreArm: GPS numsats 5 (needs 6)", (byte)2, (byte)1, "解锁前：GPS 卫星数 5（要求 6）"),
+                ("PreArm: GPS numsats 6 (needs 6)", (byte)2, (byte)1, null),
+                ("PreArm: Mag yaw error x=1.7 y=0.8", (byte)2, (byte)1, "解锁前：磁航向误差 x=1.7 y=0.8"),
+                ("PreArm: Mag yaw error x=1000000. y=9999999.", (byte)2, (byte)1,
+                    "解锁前：磁航向误差 x=1000000. y=9999999."),
+                ("PreArm: Mag yaw error x=-9999999.0 y=-9999999.0", (byte)2, (byte)1, null),
+                ("PreArm: Mag yaw error x=1.7 y=nan", (byte)2, (byte)1, null),
+                ("PreArm: GPS numsats 5 (needs 6)", (byte)4, (byte)1, null),
+                ("PreArm: GPS numsats 5 (needs 6)", (byte)2, (byte)42, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040100ff, "ea559a56", new[]
+            {
+                ("PreArm: GPS numsats 5 (needs 6)", (byte)2, (byte)1, null),
+                ("PreArm: Generator: no messages in 2001ms", (byte)2, (byte)1, "解锁前：发电机：2001 ms 内未收到消息"),
+                ("PreArm: Generator: no messages in 2000ms", (byte)2, (byte)1, null),
+                ("PreArm: Generator: no messages in 4294967295ms", (byte)2, (byte)1, "解锁前：发电机：4294967295 ms 内未收到消息"),
+                ("PreArm: Generator: unknown error: 1U<<15", (byte)2, (byte)1, "解锁前：发电机：未知错误：1U<<15"),
+                ("PreArm: Generator: unknown error: 1U<<16", (byte)2, (byte)1, null),
+                ("PreArm: Generator: Generator warming up (78%)", (byte)2, (byte)1, "解锁前：发电机：正在预热（78%）"),
+                ("PreArm: Generator: Generator warming up (78%", (byte)2, (byte)1, null),
+                ("PreArm: Generator: Fuel cell err code <32>", (byte)2, (byte)1, "解锁前：发电机：燃料电池故障码 <32>"),
+                ("PreArm: Generator: Fuel cell err code <34>", (byte)2, (byte)1, null),
+                ("PreArm: Generator: Fuel cell err code <0x4000000>", (byte)2, (byte)1, "解锁前：发电机：燃料电池故障码 <0x4000000>"),
+                ("PreArm: Generator: Fuel cell err code <0x80000000>", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040300ff, "93448b71", new[]
+            {
+                ("Arm: Motors: no SERVOx_FUNCTION set to Motor12", (byte)2, (byte)1,
+                    "解锁：电机：未将任何 SERVOx_FUNCTION 设为 Motor12"),
+                ("Arm: Motors: no SERVOx_FUNCTION set to Motor13", (byte)2, (byte)1, null),
+                ("PreArm: Motors: SPIN_MIN too high 0.30, max 0.3", (byte)2, (byte)1, "解锁前：电机：SPIN_MIN 0.30 过高（上限 0.3）"),
+                ("PreArm: Motors: SPIN_MIN too high 0.29, max 0.3", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Arm: Motors: Q_M_SPIN_MIN too high 0.35 > 0.3", (byte)2, (byte)1, "解锁：电机：Q_M_SPIN_MIN 0.35 过高（> 0.3）"),
+                ("Arm: Motors: MOT_SPIN_MIN too high 0.35 > 0.3", (byte)2, (byte)1, null),
+                ("PreArm: Motors: no SERVOx_FUNCTION set to Motor13", (byte)2, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogShowsVerifiedControllerAndPeripheralPreArmReasons() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: Bad parameter: PSC_NE_POS_P must be > 0", (byte)2, (byte)1, "解锁前：参数无效：PSC_NE_POS_P 必须大于 0"),
+                ("Arm: Bad parameter: ATC_RAT_YAW_D must be >= 0", (byte)2, (byte)1, "解锁：参数无效：ATC_RAT_YAW_D 必须大于或等于 0"),
+                ("PreArm: Bad parameter: ATC_ANGLE_MAX must be >= 10 and <= 80", (byte)2, (byte)1,
+                    "解锁前：参数无效：ATC_ANGLE_MAX 必须大于或等于 10 且小于或等于 80"),
+                ("PreArm: Bad parameter: ATC_RAT_YAW_D must be > 0", (byte)2, (byte)1, null),
+                ("PreArm: Bad parameter: Q_P_NE_POS_P must be > 0", (byte)2, (byte)1, null),
+                ("PreArm: Failed to open APM/mission.stg", (byte)2, (byte)1, "解锁前：无法打开 APM/mission.stg"),
+                ("PreArm: Failed to open APM/unknown.stg", (byte)2, (byte)1, null),
+                ("PreArm: PiccoloCAN: Servo 16 not detected", (byte)2, (byte)1, "解锁前：PiccoloCAN：未检测到舵机 16"),
+                ("PreArm: PiccoloCAN: Servo 17 not detected", (byte)2, (byte)1, null),
+                ("PreArm: FETtec: 2 of 16 ESCs are not sending telemetry", (byte)2, (byte)1,
+                    "解锁前：FETtec：16 个电调中有 2 个未发送遥测"),
+                ("PreArm: FETtec: Invalid pole count 255", (byte)2, (byte)1, "解锁前：FETtec：极数 255 无效"),
+                ("PreArm: FETtec: Invalid pole count 2", (byte)2, (byte)1, null),
+                ("PreArm: DroneCAN: Node 125 unhealthy!", (byte)2, (byte)1, "解锁前：DroneCAN：节点 125 工作异常！"),
+                ("PreArm: DroneCAN: Node 125 unhealthy!", (byte)4, (byte)1, null),
+                ("PreArm: DroneCAN: Node 125 unhealthy!", (byte)2, (byte)42, null),
+                ("PreArm: DroneCAN: Node 126 unhealthy!", (byte)2, (byte)1, null),
+                ("PreArm: DroneCAN: Duplicate Node fixture../18!", (byte)2, (byte)1, null),
+                ("Arm: Mount: not healthy", (byte)2, (byte)1, "解锁：云台：工作异常"),
+                ("PreArm: AROT: RPM128 not enabled", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: AROT: RPM128 not enabled", (byte)2, (byte)1, "解锁前：自转降落：RPM 128 未启用"),
+                ("PreArm: AROT: RPM129 not enabled", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: Bad parameter: Q_P_NE_POS_P must be > 0", (byte)2, (byte)1, "解锁前：参数无效：Q_P_NE_POS_P 必须大于 0"),
+                ("PreArm: Bad parameter: PSC_NE_POS_P must be > 0", (byte)2, (byte)1, null),
+                ("Arm: Failed to open mission.stg", (byte)2, (byte)1, "解锁：无法打开 mission.stg"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Arm: Torqeedo: not healthy", (byte)2, (byte)1, "解锁：Torqeedo：工作异常"),
+                ("Arm: Torqeedo: not initialised", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: FETtec: No uart", (byte)2, (byte)1, (string)null),
+                ("PreArm: Failed to open APM/mission.stg", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097d", new[]
+            {
+                ("PreArm: Mount: check TYPE", (byte)2, (byte)1, (string)null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogShowsVerifiedPlaneModePreArmReasons() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040400ff, "710b94a8", new[]
+            {
+                ("PreArm: AUTO not in VTOL takeoff", (byte)2, (byte)1, "解锁前：AUTO：当前并非垂直起飞"),
+                ("Arm: AUTO missing takeoff waypoint", (byte)2, (byte)1, "解锁：AUTO：缺少起飞航点"),
+                ("PreArm: FLY_BY_WIRE_A not Q mode", (byte)2, (byte)1, "解锁前：FLY_BY_WIRE_A：当前并非 Q 模式"),
+                ("PreArm: Auto not in VTOL takeoff", (byte)2, (byte)1, null),
+                ("PreArm: QSTABILIZE not Q mode", (byte)2, (byte)1, null),
+                ("Arm: GUIDED mode not armable", (byte)2, (byte)1, null),
+                ("Arm: AUTO missing takeoff waypoint", (byte)4, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: Auto not in VTOL takeoff", (byte)2, (byte)1, "解锁前：Auto：当前并非垂直起飞"),
+                ("Arm: QRTL mode not armable", (byte)2, (byte)1, "解锁：QRTL：当前模式无法解锁"),
+                ("PreArm: FBWA not Q mode", (byte)2, (byte)1, "解锁前：FBWA：当前并非 Q 模式"),
+                ("PreArm: FLY_BY_WIRE_A not Q mode", (byte)2, (byte)1, null),
+                ("Arm: QRTL mode not armable", (byte)2, (byte)42, null),
+                ("PreArm: Custom not Q mode", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: Auto not in VTOL takeoff", (byte)2, (byte)1, (string)null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogShowsNativeAhrsSourceAndCoreReasons() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: AHRS: Check EK3_SRC3_POSXY", (byte)2, (byte)1, "解锁前：AHRS：检查 EK3_SRC3_POSXY"),
+                ("PreArm: AHRS: Check EK3_SRC4_POSXY", (byte)2, (byte)1, null),
+                ("PreArm: AHRS: Check EK3_SRC3_UNKNOWN", (byte)2, (byte)1, null),
+                ("Arm: AHRS: EK3 sources require RangeFinder", (byte)2, (byte)1, "解锁：AHRS：EK3 来源需要测距仪"),
+                ("Arm: AHRS: EK3 sources require RemoteSensor", (byte)2, (byte)1, null),
+                ("Arm: AHRS: EKF3 core 2 unhealthy", (byte)2, (byte)1, "解锁：AHRS：EKF3 核心 2 工作异常"),
+                ("Arm: AHRS: EKF3 core 3 unhealthy", (byte)2, (byte)1, null),
+                ("PreArm: AHRS: EKF3[3] vel error 2.0", (byte)2, (byte)1, "解锁前：AHRS：EKF3[3] 速度误差 2.0"),
+                ("PreArm: AHRS: EKF3[3] vel error 1.9", (byte)2, (byte)1, null),
+                ("PreArm: AHRS: EKF3[0] vel error 2.1", (byte)2, (byte)1, null),
+                ("PreArm: AHRS: GPS horiz error 12.5m (needs 5.0)", (byte)2, (byte)1,
+                    "解锁前：AHRS：GPS 水平误差 12.5 m（要求 5.0）"),
+                ("PreArm: AHRS: GPS vertical speed 1.25m/s (needs 0.30)", (byte)2, (byte)1,
+                    "解锁前：AHRS：GPS 垂向速度 1.25 m/s（要求 0.30）"),
+                ("PreArm: AHRS: GPS horizontal speed 1.25m/s (needs 0.3", (byte)2, (byte)1, null),
+                ("PreArm: AHRS: Check EK3_SRC3_POSXY", (byte)4, (byte)1, null),
+                ("PreArm: AHRS: Check EK3_SRC3_POSXY", (byte)2, (byte)42, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: AHRS: Check EK3_SRC2_YAW", (byte)2, (byte)1, "解锁前：AHRS：检查 EK3_SRC2_YAW"),
+                ("PreArm: AHRS: Check EK3_SRC2_POSXY", (byte)2, (byte)1, null),
+                ("Arm: AHRS: EK3 sources require VisualOdom", (byte)2, (byte)1, "解锁：AHRS：EK3 来源需要视觉里程计"),
+                ("Arm: AHRS: EK3 sources require RangeFinder", (byte)2, (byte)1, null),
+                ("PreArm: AHRS: EKF3[2] vel error 2.5", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040300ff, "93448b71", new[]
+            {
+                ("Arm: AHRS: AHRS: not using configured AHRS type", (byte)2, (byte)1,
+                    "解锁：AHRS：AHRS：未使用配置的 AHRS 后端"),
+                ("PreArm: AHRS: AHRS: not using configured AHRS type", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097d", new[]
+            {
+                ("PreArm: AHRS: Check EK3_SRC3_POSXY", (byte)2, (byte)1, (string)null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogScopesTrackerNativeRoutesByVersion() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040500ff, "7bd52436", new[]
+            {
+                ("EKF3 refusing set origin", (byte)4, (byte)1, "EKF3 拒绝设置原点"),
+                ("EKF3 refusing set origin", (byte)2, (byte)1, null),
+                ("EKF3 refusing set origin", (byte)4, (byte)42, null),
+                ("Gripper Released", (byte)6, (byte)1, null),
+                ("Gripper Grabbed", (byte)6, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040600ff, "9cc2b9d5", new[]
+            {
+                ("Gripper Released", (byte)6, (byte)1, "夹持器已松开"),
+                ("Gripper Grabbed", (byte)6, (byte)1, "夹持器已夹紧"),
+                ("EKF3 refusing set origin", (byte)4, (byte)1, null),
+                ("Terrain: Allocation failed", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Gripper Released", (byte)6, (byte)1, "夹持器已松开"),
+                ("Gripper Grabbed", (byte)6, (byte)42, null),
+                ("Gripper Grabbed", (byte)4, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "d9c5097d", new[]
+            {
+                ("Gripper Released", (byte)6, (byte)1, (string)null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogShowsVerifiedExternalAhrsPreArmBodies() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: AHRS: VectorNav no GPS1 lock", (byte)2, (byte)1, "解锁前：AHRS：VectorNav 未获得 GPS1 定位"),
+                ("PreArm: AHRS: VectorNav no GPS3 lock", (byte)2, (byte)1, null),
+                ("Arm: AHRS: Aeron Not Initialised", (byte)2, (byte)1, "解锁：AHRS：Aeron 尚未初始化"),
+                ("PreArm: AHRS: ExternalAHRS: Incorrect number of GPS sensors configured for EAHRS", (byte)2, (byte)1,
+                    "解锁前：AHRS：外置 AHRS：为 EAHRS 配置的 GPS 传感器数量不正确"),
+                ("PreArm: AHRS: MicroStrain7 ExternalAHRS: missing 3D GPS fix on either GPS", (byte)2, (byte)1,
+                    "解锁前：AHRS：MicroStrain7 外置 AHRS：任一 GPS 缺少三维定位"),
+                ("PreArm: AHRS: MicroStrain7 ExternalAHRS: unhealthy", (byte)2, (byte)1, null),
+                ("Arm: AHRS: MicroStrain7 ExternalAHRS: unhealthy", (byte)2, (byte)1,
+                    "解锁：AHRS：MicroStrain7 外置 AHRS：工作异常"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: AHRS: MicroStrain7 ExternalAHRS: data is stale", (byte)2, (byte)1,
+                    "解锁前：AHRS：MicroStrain7 外置 AHRS：数据已过期"),
+                ("PreArm: AHRS: MicroStrain7 ExternalAHRS: data is stal", (byte)2, (byte)1, null),
+                ("PreArm: AHRS: MicroStrain7 ExternalAHRS: missing 3D GPS fix on either GPS", (byte)2, (byte)1, null),
+                ("PreArm: AHRS: ExternalAHRS: Incorrect number of GPS sensors configured for EAHRS", (byte)2, (byte)1, null),
+                ("PreArm: AHRS: VectorNav no GPS1 lock", (byte)4, (byte)1, null),
+                ("PreArm: AHRS: VectorNav no GPS1 lock", (byte)2, (byte)42, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Arm: AHRS: GSOF ExternalAHRS: unhealthy", (byte)2, (byte)1, "解锁：AHRS：GSOF 外置 AHRS：工作异常"),
+                ("Arm: AHRS: UnregisteredDevice ExternalAHRS: unhealthy", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097d", new[]
+            {
+                ("PreArm: AHRS: VectorNav no GPS1 lock", (byte)2, (byte)1, (string)null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogMatchesVerifiedLegacyExternalAhrsBodies() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040100ff, "ea559a56", new[]
+            {
+                ("PreArm: AHRS: VectorNav unhealthy", (byte)2, (byte)1, "解锁前：AHRS：VectorNav 工作异常"),
+                ("PreArm: AHRS: VectorNav setup failed", (byte)2, (byte)1, null),
+                ("PreArm: AHRS: LORD no GPS lock", (byte)2, (byte)1, null),
+                ("Arm: AHRS: VectorNav unhealthy", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040200ff, "67892169", new[]
+            {
+                ("PreArm: AHRS: LORD no GPS lock", (byte)2, (byte)1, "解锁前：AHRS：LORD 未获得 GPS 定位"),
+                ("PreArm: AHRS: LORD no GPS lock", (byte)4, (byte)1, null),
+                ("PreArm: AHRS: LORD no GPS lock", (byte)2, (byte)42, null),
+                ("PreArm: AHRS: LORD filter not runnin", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040503ff, "548b0b2c", new[]
+            {
+                ("Arm: AHRS: MicroStrain5 no GPS lock", (byte)2, (byte)1, "解锁：AHRS：MicroStrain5 未获得 GPS 定位"),
+                ("Arm: AHRS: MicroStrain7", (byte)2, (byte)1, null),
+                ("Arm: AHRS: MicroStrain7 ExternalAHRS: filter is unhealthy", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040600ff, "9cc2b9d5", new[]
+            {
+                ("PreArm: AHRS: ExternalAHRS: Incorrect number of GPS sensors configured for EAHRS", (byte)2, (byte)1,
+                    "解锁前：AHRS：外置 AHRS：为 EAHRS 配置的 GPS 传感器数量不正确"),
+                ("Arm: AHRS: MicroStrain7 ExternalAHRS: filter is unhealthy", (byte)2, (byte)1,
+                    "解锁：AHRS：MicroStrain7 外置 AHRS：滤波器工作异常"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040603ff, "92b0cd79", new[]
+            {
+                ("PreArm: AHRS: VectorNav unhealthy", (byte)2, (byte)1, (string)null),
             });
         });
 

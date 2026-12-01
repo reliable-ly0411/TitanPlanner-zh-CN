@@ -1697,6 +1697,10 @@
     <value>解锁：ACRO 模式不允许解锁</value>
     <comment>"Arm: ACRO mode not armable"</comment>
   </data>
+  <data name="6a8ac9790a7e1c420650825d683813305dfa08888a16a334c6581d8075cf990f" xml:space="preserve">
+    <value>解锁：ACRO：当前并非 Q 模式</value>
+    <comment>"Arm: ACRO not Q mode"</comment>
+  </data>
   <data name="bed2505ee92f80559329653768a92da25290ff33ab62355ba5da830cc8c7a58f" xml:space="preserve">
     <value>解锁：ADS-B 模块内存不足</value>
     <comment>"Arm: ADSB out of memory"</comment>
@@ -1708,6 +1712,262 @@
   <data name="f842341d7137233c2fc89b6bc14ca7e8fb41f2ce1ec8e1c0b466f3636199696a" xml:space="preserve">
     <value>解锁：姿态航向参考系统状态异常</value>
     <comment>"Arm: AHRS not healthy"</comment>
+  </data>
+  <data name="ab5571379ea47931bf7e3e52f4b435c3e2ae906c6705ebe3d36ee2c68f42b75e" xml:space="preserve">
+    <value>解锁：AHRS：AHRS：未使用配置的 AHRS 后端</value>
+    <comment>"Arm: AHRS: AHRS: not using configured AHRS type"</comment>
+  </data>
+  <data name="568add0391ca9a8c8d20bab5e008eb385d33436155a4c1bcb2fc4c1099bf3248" xml:space="preserve">
+    <value>解锁：AHRS：Aeron 尚未初始化</value>
+    <comment>"Arm: AHRS: Aeron Not Initialised"</comment>
+  </data>
+  <data name="8e5a51c30ff6bd319fe94def7b46e661256848e4731f08b8daaf89408035d2da" xml:space="preserve">
+    <value>解锁：AHRS：Aeron 工作异常</value>
+    <comment>"Arm: AHRS: Aeron Unhealthy"</comment>
+  </data>
+  <data name="b9c480cef4355681802e7d61a8e1b089ee94499058225f94b0c44c90bbdb2a8a" xml:space="preserve">
+    <value>解锁：AHRS：检查 EK3_SRC{0}_POSXY</value>
+    <comment>"Arm: AHRS: Check EK3_SRC{0}_POSXY"</comment>
+  </data>
+  <data name="b87e3a84893807929182f08a15ac37346091455417940168b3d66192f1572fb0" xml:space="preserve">
+    <value>解锁：AHRS：检查 EK3_SRC{0}_POSZ</value>
+    <comment>"Arm: AHRS: Check EK3_SRC{0}_POSZ"</comment>
+  </data>
+  <data name="8215133eb7036c952626797bb07067a3150ff056682458a15297ed1a0e12d055" xml:space="preserve">
+    <value>解锁：AHRS：检查 EK3_SRC{0}_VELXY</value>
+    <comment>"Arm: AHRS: Check EK3_SRC{0}_VELXY"</comment>
+  </data>
+  <data name="8d5899d464b6ea0a6668968c9b2546e279b10e46ca9f47ce05ade1cd57f81ba7" xml:space="preserve">
+    <value>解锁：AHRS：检查 EK3_SRC{0}_VELZ</value>
+    <comment>"Arm: AHRS: Check EK3_SRC{0}_VELZ"</comment>
+  </data>
+  <data name="7a126fa0460d9ed4a50c27a1cfe5eaf6279fecd881f80c2398956e0f381fc1e9" xml:space="preserve">
+    <value>解锁：AHRS：检查 EK3_SRC{0}_YAW</value>
+    <comment>"Arm: AHRS: Check EK3_SRC{0}_YAW"</comment>
+  </data>
+  <data name="e11e0e251c86247bc4e3c86d4b0a809c3cac94adf3edf12437c488742d682fae" xml:space="preserve">
+    <value>解锁：AHRS：EK3 来源需要气压计</value>
+    <comment>"Arm: AHRS: EK3 sources require Baro"</comment>
+  </data>
+  <data name="f0504a1d6844b18ba332d86aead3fadf3309508262495b8efce778b9ce3cbd90" xml:space="preserve">
+    <value>解锁：AHRS：EK3 来源需要信标</value>
+    <comment>"Arm: AHRS: EK3 sources require Beacon"</comment>
+  </data>
+  <data name="5459933a40cf8b1f281b2597a739cd9bbfecfefc01e8a237d87f40e9b38ddea7" xml:space="preserve">
+    <value>解锁：AHRS：EK3 来源需要罗盘</value>
+    <comment>"Arm: AHRS: EK3 sources require Compass"</comment>
+  </data>
+  <data name="51ea3880b1b1d5a8e7efd172266728ca37675752178a6edc6517ad71364fe679" xml:space="preserve">
+    <value>解锁：AHRS：EK3 来源需要 GPS</value>
+    <comment>"Arm: AHRS: EK3 sources require GPS"</comment>
+  </data>
+  <data name="60e9fb1a02d3c66c5301fdc6f627d3d7681e4fd4b686b9b89e19b68ac7d6d025" xml:space="preserve">
+    <value>解锁：AHRS：EK3 来源需要光流</value>
+    <comment>"Arm: AHRS: EK3 sources require OpticalFlow"</comment>
+  </data>
+  <data name="1d94b0df0fc9787fc8cd2594d499e46dabcab19ad3ba6d7fb0821fd75c125653" xml:space="preserve">
+    <value>解锁：AHRS：EK3 来源需要测距仪</value>
+    <comment>"Arm: AHRS: EK3 sources require RangeFinder"</comment>
+  </data>
+  <data name="1f557ca260053098ac11eae5ff7dc9e240ddab796dc75928cd4ab8e20d27d760" xml:space="preserve">
+    <value>解锁：AHRS：EK3 来源需要视觉里程计</value>
+    <comment>"Arm: AHRS: EK3 sources require VisualOdom"</comment>
+  </data>
+  <data name="d554596cc5d6aeafc6b21874e597f0b9e16e439cb2d25bd0392bbe7627bc8122" xml:space="preserve">
+    <value>解锁：AHRS：EK3 来源需要车轮编码器</value>
+    <comment>"Arm: AHRS: EK3 sources require WheelEncoder"</comment>
+  </data>
+  <data name="f8020673b38bd6b97493ccf3514e4e486e5b9386e063325859adac6e9d9f0c90" xml:space="preserve">
+    <value>解锁：AHRS：EK3_MAG_CAL 与 EK3_SRC1_YAW 不一致</value>
+    <comment>"Arm: AHRS: EK3_MAG_CAL and EK3_SRC1_YAW inconsistent"</comment>
+  </data>
+  <data name="114ac34a99cd57481d055f264f6a7f7022d4f54311882b7e442c173ae93248fc" xml:space="preserve">
+    <value>解锁：AHRS：EKF 正在开始 GPS 检查</value>
+    <comment>"Arm: AHRS: EKF starting GPS checks"</comment>
+  </data>
+  <data name="15d2fbec4d9218e0080e0c915c9f977ce347f107ad491a95bec85dcfdfba3349" xml:space="preserve">
+    <value>解锁：AHRS：EKF3 核心 {0} 工作异常</value>
+    <comment>"Arm: AHRS: EKF3 core {0} unhealthy"</comment>
+  </data>
+  <data name="47b0bce5ce9709eccaf7476a5f71f35b710d738d9ea433a4bd55afda1e5a9166" xml:space="preserve">
+    <value>解锁：AHRS：EKF3 尚未启动</value>
+    <comment>"Arm: AHRS: EKF3 not started"</comment>
+  </data>
+  <data name="fc429020cbe8e1fc132a3d121480c1370e984b52011f69c7e5a94ae105af89f4" xml:space="preserve">
+    <value>解锁：AHRS：EKF3[{0}] 速度误差 {1}</value>
+    <comment>"Arm: AHRS: EKF3[{0}] vel error {1}"</comment>
+  </data>
+  <data name="021df74a24886b12189be3280b334bd92ba44c2ac96e50d54bae22fc4a8ff0cc" xml:space="preserve">
+    <value>解锁：AHRS：外置 AHRS：为 EAHRS 配置的 GPS 传感器数量不正确</value>
+    <comment>"Arm: AHRS: ExternalAHRS: Incorrect number of GPS sensors configured for EAHRS"</comment>
+  </data>
+  <data name="330283474f8694123d64278b68ed957f93e7a765b59ab5b5f4b6e5b9982e3ad8" xml:space="preserve">
+    <value>解锁：AHRS：外置 AHRS：后端无效</value>
+    <comment>"Arm: AHRS: ExternalAHRS: Invalid backend"</comment>
+  </data>
+  <data name="160f62e5e801874ec1d393ce96e14805e4f4cf03788eff3dd13518674dcc2738" xml:space="preserve">
+    <value>解锁：AHRS：外置 AHRS：未设置原点</value>
+    <comment>"Arm: AHRS: ExternalAHRS: No origin"</comment>
+  </data>
+  <data name="41b33c65cf1ff73ff6eb7eede391a6786d6aaff2a836333dc76fb73847b59e52" xml:space="preserve">
+    <value>解锁：AHRS：GPS 水平精度因子 {0}（要求 2.5）</value>
+    <comment>"Arm: AHRS: GPS HDOP {0} (needs 2.5)"</comment>
+  </data>
+  <data name="0262c4e0fefbab4bf5bf0a6a4293cbf4c2f171063a129e4059fd55580d939a87" xml:space="preserve">
+    <value>解锁：AHRS：GPS 漂移 {0} m（要求 {1}）</value>
+    <comment>"Arm: AHRS: GPS drift {0}m (needs {1})"</comment>
+  </data>
+  <data name="5cc5452805f1cab6f06d263ccef38a98e0c1774794da59150955b0017fc2fa88" xml:space="preserve">
+    <value>解锁：AHRS：GPS 水平误差 {0} m（要求 {1}）</value>
+    <comment>"Arm: AHRS: GPS horiz error {0}m (needs {1})"</comment>
+  </data>
+  <data name="b1a3e5889ff623a0c627369ad7a90e4346e8e3dcb16df93069f25f92cda313a9" xml:space="preserve">
+    <value>解锁：AHRS：GPS 卫星数 {0}（要求 6）</value>
+    <comment>"Arm: AHRS: GPS numsats {0} (needs 6)"</comment>
+  </data>
+  <data name="ddebcf52df5ff57549b55e1f01a64bf5e11cff1e1c49a17d39b6f6de7edf3dea" xml:space="preserve">
+    <value>解锁：AHRS：GPS 速度误差 {0}（要求低于 {1}）</value>
+    <comment>"Arm: AHRS: GPS speed error {0} (needs &lt; {1})"</comment>
+  </data>
+  <data name="46511b05a7067678185f5abf60ce1f1f2ac66e5aab7cee2300b71321e50902d8" xml:space="preserve">
+    <value>解锁：AHRS：GPS 垂直误差 {0} m（要求低于 {1}）</value>
+    <comment>"Arm: AHRS: GPS vert error {0}m (needs &lt; {1})"</comment>
+  </data>
+  <data name="5ac99025a77c54c33f0190a8c161fa425630fea2adbbc094c668812be7955537" xml:space="preserve">
+    <value>解锁：AHRS：GPS 垂向速度 {0} m/s（要求 {1}）</value>
+    <comment>"Arm: AHRS: GPS vertical speed {0}m/s (needs {1})"</comment>
+  </data>
+  <data name="0108b6969dbba70a9806cbb278f1bca656ea6355b0680a83bc537dce8601547c" xml:space="preserve">
+    <value>解锁：AHRS：GSOF 外置 AHRS：数据已过期</value>
+    <comment>"Arm: AHRS: GSOF ExternalAHRS: data is stale"</comment>
+  </data>
+  <data name="1becef57167fb675dc13b8fcd822cb480d6185fbc1c9814282d592928d0eb3d6" xml:space="preserve">
+    <value>解锁：AHRS：GSOF 外置 AHRS：滤波器工作异常</value>
+    <comment>"Arm: AHRS: GSOF ExternalAHRS: filter is unhealthy"</comment>
+  </data>
+  <data name="b506828a9042450a8be99ffc1d77ec62c8f4f494e0ea459b830eb1f504afa6bd" xml:space="preserve">
+    <value>解锁：AHRS：GSOF 外置 AHRS：尚未初始化</value>
+    <comment>"Arm: AHRS: GSOF ExternalAHRS: not initialised"</comment>
+  </data>
+  <data name="e8f233a87ca3e8b9f06e5d4b03ad3cb25749c26bf1a129d4c93a6ee38c248b8f" xml:space="preserve">
+    <value>解锁：AHRS：GSOF 外置 AHRS：工作异常</value>
+    <comment>"Arm: AHRS: GSOF ExternalAHRS: unhealthy"</comment>
+  </data>
+  <data name="9d45ecb52471bddb581281ecfc3a5bfcef0a1298be2cd33eaa25e754146ce7e5" xml:space="preserve">
+    <value>解锁：AHRS：InertialLabs 数据未更新</value>
+    <comment>"Arm: AHRS: InertialLabs not up to date"</comment>
+  </data>
+  <data name="329605216856a9294597d1a3d316491d41ead003cbbeb1c80ac9d9f7a3b8dc44" xml:space="preserve">
+    <value>解锁：AHRS：InertialLabs 设置失败</value>
+    <comment>"Arm: AHRS: InertialLabs setup failed"</comment>
+  </data>
+  <data name="ded02617897cadba4d5962c474a0c5bf67db5ea29d960c9fd45497ba9fed5602" xml:space="preserve">
+    <value>解锁：AHRS：InertialLabs 工作异常</value>
+    <comment>"Arm: AHRS: InertialLabs unhealthy"</comment>
+  </data>
+  <data name="429376ed61c74354301c8d41842e405cea67aff98c349f0e0fe836827f54a8d0" xml:space="preserve">
+    <value>解锁：AHRS：LORD 滤波器未运行</value>
+    <comment>"Arm: AHRS: LORD filter not running"</comment>
+  </data>
+  <data name="b3a3da5a43f4976e19509ca1334303cc0e6574a5d9d05ef33434a009d74f4bea" xml:space="preserve">
+    <value>解锁：AHRS：LORD 未获得 GPS 定位</value>
+    <comment>"Arm: AHRS: LORD no GPS lock"</comment>
+  </data>
+  <data name="8a53f948c654181c089ede03d0c33cd0526c721f9e22a63dde9d4b57c6ced482" xml:space="preserve">
+    <value>解锁：AHRS：LORD 工作异常</value>
+    <comment>"Arm: AHRS: LORD unhealthy"</comment>
+  </data>
+  <data name="2bb2b6868d095aa6f11d4a21e2e92328a63ff41c8ec9c95b734721b992c9a6ca" xml:space="preserve">
+    <value>解锁：AHRS：磁航向误差 x={0} y={1}</value>
+    <comment>"Arm: AHRS: Mag yaw error x={0} y={1}"</comment>
+  </data>
+  <data name="3126d097759c869b0a289312e44d7e7fe1d3c4b3656f97e4a8ad6e91ef0b7549" xml:space="preserve">
+    <value>解锁：AHRS：MicroStrain5 滤波器未运行</value>
+    <comment>"Arm: AHRS: MicroStrain5 filter not running"</comment>
+  </data>
+  <data name="7d11b439af0ee7d83c4244737eaa1b9ef317d129b7f5f3b412fdafab0a9696d7" xml:space="preserve">
+    <value>解锁：AHRS：MicroStrain5 未获得 GPS 定位</value>
+    <comment>"Arm: AHRS: MicroStrain5 no GPS lock"</comment>
+  </data>
+  <data name="99a7c3718c5e24fb0f5ed140936f57d12a3d5ba7dc1f9d330921e650942392aa" xml:space="preserve">
+    <value>解锁：AHRS：MicroStrain5 工作异常</value>
+    <comment>"Arm: AHRS: MicroStrain5 unhealthy"</comment>
+  </data>
+  <data name="24a8d30f17b792ebd6cbb7e8abcdaf5703bfa898f06e0d61069d8eca9a309b7b" xml:space="preserve">
+    <value>解锁：AHRS：MicroStrain7 外置 AHRS：数据已过期</value>
+    <comment>"Arm: AHRS: MicroStrain7 ExternalAHRS: data is stale"</comment>
+  </data>
+  <data name="c156da7954c12c825c71bdf822d7ccc07e528387469de4948c20f81ac63edc8c" xml:space="preserve">
+    <value>解锁：AHRS：MicroStrain7 外置 AHRS：滤波器工作异常</value>
+    <comment>"Arm: AHRS: MicroStrain7 ExternalAHRS: filter is unhealthy"</comment>
+  </data>
+  <data name="afbe16efbcf31dd5b033d281a59f1eaba3078b656f2e4d1bb27ca02fe45a7772" xml:space="preserve">
+    <value>解锁：AHRS：MicroStrain7 外置 AHRS：任一 GPS 缺少三维定位</value>
+    <comment>"Arm: AHRS: MicroStrain7 ExternalAHRS: missing 3D GPS fix on either GPS"</comment>
+  </data>
+  <data name="12cd982f08b128c1b39e7829141696c3639eda4a4350d7054950428e86584e72" xml:space="preserve">
+    <value>解锁：AHRS：MicroStrain7 外置 AHRS：尚未初始化</value>
+    <comment>"Arm: AHRS: MicroStrain7 ExternalAHRS: not initialised"</comment>
+  </data>
+  <data name="c9675999cc8301483f6459eb2c4823a02cc4f5a60fc9ed413163aff17d543852" xml:space="preserve">
+    <value>解锁：AHRS：MicroStrain7 外置 AHRS：工作异常</value>
+    <comment>"Arm: AHRS: MicroStrain7 ExternalAHRS: unhealthy"</comment>
+  </data>
+  <data name="36264f6d0bdba5d4cf5cbe8ee828691b62a3bb6d9ca816b86a13dc9e8a8cf90a" xml:space="preserve">
+    <value>解锁：AHRS：MicroStrain7 滤波器未运行</value>
+    <comment>"Arm: AHRS: MicroStrain7 filter not running"</comment>
+  </data>
+  <data name="8195a71ca92b766e030460781220421d377f1d77f9cd39c03202e4c3b551172f" xml:space="preserve">
+    <value>解锁：AHRS：MicroStrain7 未获得 GPS 定位</value>
+    <comment>"Arm: AHRS: MicroStrain7 no GPS lock"</comment>
+  </data>
+  <data name="f7f35dcb6149e75ff00e3eeeac536ac111e1d801260575de1935e6f76a50a6c9" xml:space="preserve">
+    <value>解锁：AHRS：MicroStrain7 工作异常</value>
+    <comment>"Arm: AHRS: MicroStrain7 unhealthy"</comment>
+  </data>
+  <data name="eae4ff33b3e1b5f7a37e640b074563ed6f4da2890a50f1ef25f79663dcd1c3ad" xml:space="preserve">
+    <value>解锁：AHRS：工作异常</value>
+    <comment>"Arm: AHRS: Not healthy"</comment>
+  </data>
+  <data name="82ecca1d41a6f77c5c5d8dbaf1b164db621b627c2436d781b8e2fae8f17cef88" xml:space="preserve">
+    <value>解锁：AHRS：SBG 设置失败</value>
+    <comment>"Arm: AHRS: SBG setup failed"</comment>
+  </data>
+  <data name="399e16a3fb43e3873b2e492b2828bf8ec668021b8c673a36cbf5bf8abb8cf3a3" xml:space="preserve">
+    <value>解锁：AHRS：SBG 工作异常</value>
+    <comment>"Arm: AHRS: SBG unhealthy"</comment>
+  </data>
+  <data name="2c2ffdbaa04f183ec10669516e166067bf6a74a9e5558cd4e04d5a9791197439" xml:space="preserve">
+    <value>解锁：AHRS：SensAItion 正在对准</value>
+    <comment>"Arm: AHRS: SensAItion Aligning"</comment>
+  </data>
+  <data name="554b628c090689ce9639a35be6b9f4d806625507280ef35f9e3fcd62675b2a6b" xml:space="preserve">
+    <value>解锁：AHRS：SensAItion 工作异常</value>
+    <comment>"Arm: AHRS: SensAItion Unhealthy"</comment>
+  </data>
+  <data name="9d0d025a5cc050872db4e843bd9d2b4901305969a404fcfaa1ee46ca2c4db6bb" xml:space="preserve">
+    <value>解锁：AHRS：VectorNav 未获得 GPS1 定位</value>
+    <comment>"Arm: AHRS: VectorNav no GPS1 lock"</comment>
+  </data>
+  <data name="102e594f68f045dff9eba17ad83415c6ab14c6382762d6ed8e73535dfe2a973a" xml:space="preserve">
+    <value>解锁：AHRS：VectorNav 未获得 GPS2 定位</value>
+    <comment>"Arm: AHRS: VectorNav no GPS2 lock"</comment>
+  </data>
+  <data name="0ee0e645d67d12f733868f39c0e64886f0e97a62b8c0a7516a5f0a9aaaaa7ed7" xml:space="preserve">
+    <value>解锁：AHRS：VectorNav 设置失败</value>
+    <comment>"Arm: AHRS: VectorNav setup failed"</comment>
+  </data>
+  <data name="31616a36cc321068b15fe17c4395d351ca8a739858f5fc82ff88017d5d970e6a" xml:space="preserve">
+    <value>解锁：AHRS：VectorNav 工作异常</value>
+    <comment>"Arm: AHRS: VectorNav unhealthy"</comment>
+  </data>
+  <data name="929cd41fb365af03d33de10ed2d649fad2f8e04a965f7f794ea2ade97ffefca4" xml:space="preserve">
+    <value>解锁：AHRS：正在等待三维定位</value>
+    <comment>"Arm: AHRS: Waiting for 3D fix"</comment>
+  </data>
+  <data name="34706a41fc76b7b84fc2b96ccee8df481fe6828585cfeb11aa441a14c6941591" xml:space="preserve">
+    <value>解锁：AHRS：未使用配置的 AHRS 后端</value>
+    <comment>"Arm: AHRS: not using configured AHRS type"</comment>
   </data>
   <data name="3bbf8ee2163109d73145ab16b4b958d9389352c3dfbe434cd41b5794e9bfad1c" xml:space="preserve">
     <value>解锁：AHRS 正在等待返航点</value>
@@ -1725,9 +1985,33 @@
     <value>解锁：继电器模块不可用</value>
     <comment>"Arm: AP_Relay not available"</comment>
   </data>
+  <data name="08f77b6427263ba7a0a80574edb791ae689bf3a4fe674a4afc13711263329d9d" xml:space="preserve">
+    <value>解锁：自转降落：无法访问 RPM</value>
+    <comment>"Arm: AROT: Can't access RPM"</comment>
+  </data>
+  <data name="13c7cf5b5412926dd0c3eb0c303864177a6c25d5dd3cddeb15a5d4e42fb4bf00" xml:space="preserve">
+    <value>解锁：自转降落：未配置 H_RSC_AROT_*</value>
+    <comment>"Arm: AROT: H_RSC_AROT_* not configured"</comment>
+  </data>
+  <data name="b1f5435d1e2a220419cf53b2a379da8c06af7545efcfb8cc44d6918b0aeb4bc1" xml:space="preserve">
+    <value>解锁：自转降落：RPM 实例小于 0</value>
+    <comment>"Arm: AROT: RPM instance &lt;0"</comment>
+  </data>
+  <data name="3a9f4ef88ac8d5a6008054a2df9cde1c1afcc1af17fd5555caee34ae5066853a" xml:space="preserve">
+    <value>解锁：自转降落：RPM {0} 未启用</value>
+    <comment>"Arm: AROT: RPM{0} not enabled"</comment>
+  </data>
   <data name="a06d675006087306ba89382c3fd7e8e81b645f2586b6829a81eb01abf7d19853" xml:space="preserve">
     <value>解锁：ARSPD_FBW_MIN 过低（{0} &lt; {1}）</value>
     <comment>"Arm: ARSPD_FBW_MIN too low ({0} &lt; {1})"</comment>
+  </data>
+  <data name="99b3c2c34dd3ed1f6f61c6b56c9328d6862b659c314f89c2fdaf028981756fb3" xml:space="preserve">
+    <value>解锁：AUTO：缺少起飞航点</value>
+    <comment>"Arm: AUTO missing takeoff waypoint"</comment>
+  </data>
+  <data name="28236ad4a0b0f04845367e9429aa1003c35d0570ecf8b045d0e8a35e9d0d146f" xml:space="preserve">
+    <value>解锁：AUTO：当前并非垂直起飞</value>
+    <comment>"Arm: AUTO not in VTOL takeoff"</comment>
   </data>
   <data name="b986609c592320ec6d10551256c663d9c25b7bebe1763ad6ca13991170625125" xml:space="preserve">
     <value>解锁：AUTOROTATE 模式不允许解锁</value>
@@ -1737,9 +2021,17 @@
     <value>解锁：AUTOTUNE 模式不允许解锁</value>
     <comment>"Arm: AUTOTUNE mode not armable"</comment>
   </data>
+  <data name="7765c379a45e1aba1cb21bb4618c508812e7186a5c1d1faf89d030cfbb6a5e2e" xml:space="preserve">
+    <value>解锁：AUTOTUNE：当前并非 Q 模式</value>
+    <comment>"Arm: AUTOTUNE not Q mode"</comment>
+  </data>
   <data name="f3aafda752dd69d4a49eb37f45d9800bd0c26e10b9804c881375132052510d34" xml:space="preserve">
     <value>解锁：AVOID_ADSB 模式不允许解锁</value>
     <comment>"Arm: AVOID_ADSB mode not armable"</comment>
+  </data>
+  <data name="30d4a798e74b894263210e222698f1028332d6436db38e9162e1626785fe5815" xml:space="preserve">
+    <value>解锁：AVOID_ADSB：当前并非 Q 模式</value>
+    <comment>"Arm: AVOID_ADSB not Q mode"</comment>
   </data>
   <data name="6bc01dd2e22d8e96f8a8c663624ec520e9054a545e5b06e3ae7e14ab4480b736" xml:space="preserve">
     <value>解锁：加速度计已校准，需重启飞控</value>
@@ -1756,6 +2048,10 @@
   <data name="6121a1453a8a5c73dbab327118c91b37664452cfd42bdb33b371490b01d6681b" xml:space="preserve">
     <value>解锁：Acro 模式不允许解锁</value>
     <comment>"Arm: Acro mode not armable"</comment>
+  </data>
+  <data name="b1f54c637bdda6c81feeb4a5c29511e35d1dbe12f2cc299526235eda79a92635" xml:space="preserve">
+    <value>解锁：Acro：当前并非 Q 模式</value>
+    <comment>"Arm: Acro not Q mode"</comment>
   </data>
   <data name="d45dd1d0c0ea968d24e7871f511483e826308f02ccf7fbe1c9d418d3a82a0f62" xml:space="preserve">
     <value>解锁：空速计：{0} 需要在飞行前校准</value>
@@ -1777,6 +2073,18 @@
     <value>解锁：高度估计与气压计高度相差过大</value>
     <comment>"Arm: Altitude disparity"</comment>
   </data>
+  <data name="9ebdc03805164919cef49fabd9b49343719cee0c60362290a5b4193ebd5c7f54" xml:space="preserve">
+    <value>解锁：Auto：缺少起飞航点</value>
+    <comment>"Arm: Auto missing takeoff waypoint"</comment>
+  </data>
+  <data name="8f6e33d0414b30930bd5a1c782dfc0aa6c07e8079475e19a57d43baeb62844ce" xml:space="preserve">
+    <value>解锁：Auto：当前并非垂直起飞</value>
+    <comment>"Arm: Auto not in VTOL takeoff"</comment>
+  </data>
+  <data name="503f0e40e45ddcc38e0ce8ece6c03bd7ff18052e953666cf9eddbc493a19cba0" xml:space="preserve">
+    <value>解锁：Autoland：当前并非 Q 模式</value>
+    <comment>"Arm: Autoland not Q mode"</comment>
+  </data>
   <data name="75cb8b83642f985d930a79fb85ed67cd7c2fa44ef6f5278e7648eeb5674f1895" xml:space="preserve">
     <value>解锁：Autorotate 模式不允许解锁</value>
     <comment>"Arm: Autorotate mode not armable"</comment>
@@ -1784,6 +2092,10 @@
   <data name="3d1c40f3b6d98d413588bd3959fb0e66bc9cc4051dc00b94ad6364c1b35637d8" xml:space="preserve">
     <value>解锁：Autotune 模式不允许解锁</value>
     <comment>"Arm: Autotune mode not armable"</comment>
+  </data>
+  <data name="2e9f2e6c5836c23c4d6d0338de3f8b9c9b2caf1d6ce698d359a14fdb346bd312" xml:space="preserve">
+    <value>解锁：Autotune：当前并非 Q 模式</value>
+    <comment>"Arm: Autotune not Q mode"</comment>
   </data>
   <data name="b9e1a5f1440e174d2b6439433092ff2d0b42c8df7c75697eecd8ea6cb80bd286" xml:space="preserve">
     <value>解锁：辅助解锁授权被拒绝</value>
@@ -1793,9 +2105,53 @@
     <value>解锁：Avoid ADSB 模式不允许解锁</value>
     <comment>"Arm: Avoid ADSB mode not armable"</comment>
   </data>
+  <data name="5f24f84fe1318732ec4555b743cca0a4ff124c41a24863f1ba0139996f17ca66" xml:space="preserve">
+    <value>解锁：Avoid ADSB：当前并非 Q 模式</value>
+    <comment>"Arm: Avoid ADSB not Q mode"</comment>
+  </data>
   <data name="e3b4784f67070713dd59176aec47dcea75ea9e179880cad2bded82250a050245" xml:space="preserve">
     <value>解锁：BRAKE 模式不允许解锁</value>
     <comment>"Arm: BRAKE mode not armable"</comment>
+  </data>
+  <data name="fe35205014ae6f4e15300cb9c229ef1af3303db6bcab8d08a9794d1eada9874c" xml:space="preserve">
+    <value>解锁：BTN_PIN{0}={1} 无效</value>
+    <comment>"Arm: BTN_PIN{0}={1} invalid"</comment>
+  </data>
+  <data name="5094e1aa14f33c1c4b1c1cb237465d3f80b53426b6fe2f84b988e7aba2fac483" xml:space="preserve">
+    <value>解锁：BTN_PIN{0}={1}，请将 SERVO{2}_FUNCTION 设为 -1</value>
+    <comment>"Arm: BTN_PIN{0}={1}, set SERVO{2}_FUNCTION=-1"</comment>
+  </data>
+  <data name="b2ae7153530aa8ed5906a1c2665bd57e0b73adf4e718086a26c9221ea4f573d5" xml:space="preserve">
+    <value>解锁：参数无效：ATC_ANGLE_MAX 必须大于或等于 10 且小于或等于 80</value>
+    <comment>"Arm: Bad parameter: ATC_ANGLE_MAX must be &gt;= 10 and &lt;= 80"</comment>
+  </data>
+  <data name="db38258b347ccc6fdd7d8edad54db02f21f818da36306b6d0d30ca4fe3c7c996" xml:space="preserve">
+    <value>解锁：参数无效：ATC_{0} 必须大于 0</value>
+    <comment>"Arm: Bad parameter: ATC_{0} must be &gt; 0"</comment>
+  </data>
+  <data name="b7411539d28f0585c71bf9c302ff79c95310ebc50198645675bef22f4286bddf" xml:space="preserve">
+    <value>解锁：参数无效：ATC_{0} 必须大于或等于 0</value>
+    <comment>"Arm: Bad parameter: ATC_{0} must be &gt;= 0"</comment>
+  </data>
+  <data name="41ae0967bd897cbf2f5675344a031a948cfbc67cd8d4253c5822ad16235163cb" xml:space="preserve">
+    <value>解锁：参数无效：PSC_{0} 必须大于 0</value>
+    <comment>"Arm: Bad parameter: PSC_{0} must be &gt; 0"</comment>
+  </data>
+  <data name="7fce4926c1f93edbd53c837c01c03a2588ae38e7021ad842983e290aff28743f" xml:space="preserve">
+    <value>解锁：参数无效：Q_A_ANGLE_MAX 必须大于或等于 10 且小于或等于 80</value>
+    <comment>"Arm: Bad parameter: Q_A_ANGLE_MAX must be &gt;= 10 and &lt;= 80"</comment>
+  </data>
+  <data name="9038b54793007cc790a2f9c4a933912ca37f9d61f3dca79b6a0d23e91e567695" xml:space="preserve">
+    <value>解锁：参数无效：Q_A_{0} 必须大于 0</value>
+    <comment>"Arm: Bad parameter: Q_A_{0} must be &gt; 0"</comment>
+  </data>
+  <data name="928bf7f9d93cf53a390ea3c413d4ee7ef1e9993f8960dfa5c43a8bf7f28fc887" xml:space="preserve">
+    <value>解锁：参数无效：Q_A_{0} 必须大于或等于 0</value>
+    <comment>"Arm: Bad parameter: Q_A_{0} must be &gt;= 0"</comment>
+  </data>
+  <data name="03d739a164849e9ae418aa867ea8db7a26fbf3e34eba941b8b94ac18271706c0" xml:space="preserve">
+    <value>解锁：参数无效：Q_P_{0} 必须大于 0</value>
+    <comment>"Arm: Bad parameter: Q_P_{0} must be &gt; 0"</comment>
   </data>
   <data name="b78015611abe568d52962556f1f5e79dcad02ce3bb17886f0c520f0716425149" xml:space="preserve">
     <value>解锁：气压计：GPS 高度误差 {0} m（参见 BARO_ALTERR_MAX）</value>
@@ -1813,6 +2169,50 @@
     <value>解锁：电池失效保护已触发</value>
     <comment>"Arm: Battery failsafe"</comment>
   </data>
+  <data name="5230e61c09755ca43e2ca379b72ce670231ef5a8d65c577d4ae27ccfd704b6a7" xml:space="preserve">
+    <value>解锁：电池 {0}：低于最低解锁容量</value>
+    <comment>"Arm: Battery {0} below minimum arming capacity"</comment>
+  </data>
+  <data name="10aedadf4af21b24e16716518c3a69f9497425ac635fec03dd2d144cd7bd81a8" xml:space="preserve">
+    <value>解锁：电池 {0}：低于最低解锁电压</value>
+    <comment>"Arm: Battery {0} below minimum arming voltage"</comment>
+  </data>
+  <data name="55cfdb05a05d70d93b517d75082f9452883c9749fa07715a17907cb5918a3c38" xml:space="preserve">
+    <value>解锁：电池 {0}：严重容量保护阈值大于或等于低容量保护阈值</value>
+    <comment>"Arm: Battery {0} capacity failsafe critical &gt;= low"</comment>
+  </data>
+  <data name="9318cff99a7374d72c9fcd4e404676c8c2cb70dd77d402c6d7f9a96a7b62b20b" xml:space="preserve">
+    <value>解锁：电池 {0}：触发严重低容量失效保护</value>
+    <comment>"Arm: Battery {0} critical capacity failsafe"</comment>
+  </data>
+  <data name="dbb1cd9a2842e0c3273662ebdce7f3b249a7374c95b3406e6f0ec4021b823df8" xml:space="preserve">
+    <value>解锁：电池 {0}：触发严重低电压失效保护</value>
+    <comment>"Arm: Battery {0} critical voltage failsafe"</comment>
+  </data>
+  <data name="a0c33bd0ce82d8c65a7618ff8c00d27d9e5bd140ee84d3f77f31a58462ca0e85" xml:space="preserve">
+    <value>解锁：电池 {0}：不支持 BATTERY_SUM 功能</value>
+    <comment>"Arm: Battery {0} feature BATTERY_SUM not available"</comment>
+  </data>
+  <data name="7ce4be724d07757a73ebc823759338bbc3a6bd1bbe0e1294f8c591fead751322" xml:space="preserve">
+    <value>解锁：电池 {0}：触发低容量失效保护</value>
+    <comment>"Arm: Battery {0} low capacity failsafe"</comment>
+  </data>
+  <data name="a5a5b3bbe7165362935b9c64f82aa684804c3d9af033ffb14f742e0f117963d8" xml:space="preserve">
+    <value>解锁：电池 {0}：触发低电压失效保护</value>
+    <comment>"Arm: Battery {0} low voltage failsafe"</comment>
+  </data>
+  <data name="5431179603f023b89a0703fc6ce850d51e091fc858585576498adcdbd02dd2b2" xml:space="preserve">
+    <value>解锁：电池 {0}：工作异常</value>
+    <comment>"Arm: Battery {0} unhealthy"</comment>
+  </data>
+  <data name="be5bdd7bb9db672a73dec92e0fbbbaa4ef22ab4f2838b86085e19441676eb545" xml:space="preserve">
+    <value>解锁：电池 {0}：严重电压保护阈值大于或等于低电压保护阈值</value>
+    <comment>"Arm: Battery {0} voltage failsafe critical &gt;= low"</comment>
+  </data>
+  <data name="76df435c77eee7de45380fc36e5a5e7eac2c1f46b45f63f3bb22dc80ab66cd2d" xml:space="preserve">
+    <value>解锁：BendyRuler 避障需要重启</value>
+    <comment>"Arm: BendyRuler OA requires reboot"</comment>
+  </data>
   <data name="25874ba963ddc56f9e336880468fd81933e54e5aed68bfc6c78802c01f75c31a" xml:space="preserve">
     <value>解锁：飞控板电压 {0}v 超出 {1}-{2}v 范围</value>
     <comment>"Arm: Board ({0}v) out of range {1}-{2}v"</comment>
@@ -1824,6 +2224,14 @@
   <data name="931a09c267f25225687907ed167555ac57496822d3249186a522dd4c8623e244" xml:space="preserve">
     <value>解锁：CIRCLE 模式不允许解锁</value>
     <comment>"Arm: CIRCLE mode not armable"</comment>
+  </data>
+  <data name="9b9611b6ada1fcb1eaac6313603903d75cff9ea288409a40f2d873765506a939" xml:space="preserve">
+    <value>解锁：CIRCLE：当前并非 Q 模式</value>
+    <comment>"Arm: CIRCLE not Q mode"</comment>
+  </data>
+  <data name="29d0c25967b2c74cdb761f2269d55c4eedd26467f399c112b70aa21b3e27d0dd" xml:space="preserve">
+    <value>解锁：CRUISE：当前并非 Q 模式</value>
+    <comment>"Arm: CRUISE not Q mode"</comment>
   </data>
   <data name="aef553b9abe4f4e38438cd7f8b141e8858110fb29d1182d66e3473a1cbf9eea7" xml:space="preserve">
     <value>解锁：摄像头尚未就绪</value>
@@ -1877,6 +2285,10 @@
     <value>解锁：Circle 模式不允许解锁</value>
     <comment>"Arm: Circle mode not armable"</comment>
   </data>
+  <data name="49201e424b447c3bdb2caed1c92e039746a518ef075f39c700a3be74f70fef64" xml:space="preserve">
+    <value>解锁：Circle：当前并非 Q 模式</value>
+    <comment>"Arm: Circle not Q mode"</comment>
+  </data>
   <data name="d411ea59ee92f87660d5de46f857d3bfcb19637e977669eb1171be8a5060de5a" xml:space="preserve">
     <value>解锁：总距低于失效保护阈值</value>
     <comment>"Arm: Collective below failsafe"</comment>
@@ -1893,6 +2305,10 @@
     <value>解锁：罗盘正在校准</value>
     <comment>"Arm: Compass calibration running"</comment>
   </data>
+  <data name="27c03186234ebe48f4025dbdff31d2aedd972b860737a6e0466d1a83ef406da7" xml:space="preserve">
+    <value>解锁：罗盘尚未校准</value>
+    <comment>"Arm: Compass not calibrated"</comment>
+  </data>
   <data name="dd384f2b374f54fa356e4700aefcef540e981c933c3bbc13d8ba5c224eec4912" xml:space="preserve">
     <value>解锁：罗盘状态异常</value>
     <comment>"Arm: Compass not healthy"</comment>
@@ -1900,6 +2316,14 @@
   <data name="01b141ace63604fb5bcb7d1054d8d6a39172b5800a165ca1632d15056a014922" xml:space="preserve">
     <value>解锁：罗盘偏移量过大</value>
     <comment>"Arm: Compass offsets too high"</comment>
+  </data>
+  <data name="fc1ebfeb9a4d677b1c53ad722c3d48f9f197c6f3f71147a087ecf24210e1396c" xml:space="preserve">
+    <value>解锁：更改罗盘顺序后需要重启</value>
+    <comment>"Arm: Compass order change requires reboot"</comment>
+  </data>
+  <data name="08ca68f1c769d38c4f056f36295ba74f664c3e8e4ce2e67e9886bdfca554ea8f" xml:space="preserve">
+    <value>解锁：未找到罗盘 {0}</value>
+    <comment>"Arm: Compass {0} not found"</comment>
   </data>
   <data name="f6766c4bf03212743abaac58f4df94e034ca5b59208b4dfc6a9b73b0dff91ee6" xml:space="preserve">
     <value>解锁：罗盘 {0} 状态异常</value>
@@ -1913,6 +2337,10 @@
     <value>解锁：检测到崩溃转储数据</value>
     <comment>"Arm: CrashDump data detected"</comment>
   </data>
+  <data name="a68d51be07a56ddce5d2d7ee469a1870f17fa938eaada8305361b49cf4b4c759" xml:space="preserve">
+    <value>解锁：Cruise：当前并非 Q 模式</value>
+    <comment>"Arm: Cruise not Q mode"</comment>
+  </data>
   <data name="6826ce55712908375b95c18a16d6548af9c147dddfad27a81f214b9cd3fd5eb8" xml:space="preserve">
     <value>解锁：任务含 DO_LAND_START，但 RTL_AUTOLAND 已禁用</value>
     <comment>"Arm: DO_LAND_START set and RTL_AUTOLAND disabled"</comment>
@@ -1920,6 +2348,10 @@
   <data name="c4f6ef639a65f86aab3e0cfc653ecd191db46327c1bc27d614407870708305d2" xml:space="preserve">
     <value>解锁：DRIFT 模式不允许解锁</value>
     <comment>"Arm: DRIFT mode not armable"</comment>
+  </data>
+  <data name="cd3e1fa29e8f0b4c1829981551a91a35fc068fd3fb1affd5a148e5d049c003a6" xml:space="preserve">
+    <value>解锁：Dijkstra 避障需要重启</value>
+    <comment>"Arm: Dijkstra OA requires reboot"</comment>
   </data>
   <data name="47336d1d0b4426187fe86ca8149e74946dbc0d720b17904ff850e1b7becab688" xml:space="preserve">
     <value>解锁：锁定开关已开启</value>
@@ -1932,6 +2364,10 @@
   <data name="7f8a76974147056b7d7cbc3275954a2d4f74df3f367d4881ce7d60a35aad7621" xml:space="preserve">
     <value>解锁：Drift 模式不允许解锁</value>
     <comment>"Arm: Drift mode not armable"</comment>
+  </data>
+  <data name="9d35d424db338151b5f88993567a374bf7a6a2773fee70cf36e9e79d26a64be4" xml:space="preserve">
+    <value>解锁：DroneCAN：节点 {0} 工作异常！</value>
+    <comment>"Arm: DroneCAN: Node {0} unhealthy!"</comment>
   </data>
   <data name="f5021cb726b5b7a5288be832c21114a506e42719096c0c6677359ba54c55a31d" xml:space="preserve">
     <value>解锁：辅助开关选项重复</value>
@@ -1961,6 +2397,14 @@
     <value>解锁：EKF 速度估计方差过大</value>
     <comment>"Arm: EKF velocity variance"</comment>
   </data>
+  <data name="f5905f2d14fac53b61227bfbdaabe66443184e47f7927cbf6671c44d25b07c4a" xml:space="preserve">
+    <value>解锁：FBWA：当前并非 Q 模式</value>
+    <comment>"Arm: FBWA not Q mode"</comment>
+  </data>
+  <data name="9e04a7650bb57ad8f239bbbb70667470f3273d6f61c42f37c67e3d64a809fe95" xml:space="preserve">
+    <value>解锁：FBWB：当前并非 Q 模式</value>
+    <comment>"Arm: FBWB not Q mode"</comment>
+  </data>
   <data name="50bf8764b373863a4995cafa2ab68da8055e899025c0716a91b3226d3d21842e" xml:space="preserve">
     <value>解锁：FENCE_ALT_MAX 小于 FENCE_ALT_MIN</value>
     <comment>"Arm: FENCE_ALT_MAX &lt; FENCE_ALT_MIN"</comment>
@@ -1973,6 +2417,46 @@
     <value>解锁：FENCE_MARGIN 过大</value>
     <comment>"Arm: FENCE_MARGIN too big"</comment>
   </data>
+  <data name="1f4dc21f8bfb960c54716340716250f5ae3bf7c2930b33a61fbfd7daa992d80e" xml:space="preserve">
+    <value>解锁：FETtec：电机掩码无效</value>
+    <comment>"Arm: FETtec: Invalid motor mask"</comment>
+  </data>
+  <data name="506c384125ae6ee30a5805ce3afcf7b9efb3c4304ecf325b32e57f16a8b437cd" xml:space="preserve">
+    <value>解锁：FETtec：极数 {0} 无效</value>
+    <comment>"Arm: FETtec: Invalid pole count {0}"</comment>
+  </data>
+  <data name="29f1127972d359b348785dcc4554b9e7e762ce3aafb1c7033ad8d667950c3c9c" xml:space="preserve">
+    <value>解锁：FETtec：没有 UART</value>
+    <comment>"Arm: FETtec: No uart"</comment>
+  </data>
+  <data name="d6f2c53696527bbe4a94133b97978e0b85fc9dd6253b732b7af70e1b779b2e71" xml:space="preserve">
+    <value>解锁：FETtec：尚未初始化</value>
+    <comment>"Arm: FETtec: Not initialised"</comment>
+  </data>
+  <data name="9b4783ecf48ff0571a9c48224465adf470b44731e22fb1ea6c8ec8d939ebc755" xml:space="preserve">
+    <value>解锁：FETtec：{1} 个电调中有 {0} 个未运行</value>
+    <comment>"Arm: FETtec: {0} of {1} ESCs are not running"</comment>
+  </data>
+  <data name="74385d278055ecdcd39cdd35047d19eb08171c5d53345a7770c9b8186a28ae5e" xml:space="preserve">
+    <value>解锁：FETtec：{1} 个电调中有 {0} 个未发送遥测</value>
+    <comment>"Arm: FETtec: {0} of {1} ESCs are not sending telemetry"</comment>
+  </data>
+  <data name="e04415c7717f9843a3d74265b8452b2b648b840ed64b3a832e78bba21272be47" xml:space="preserve">
+    <value>解锁：FFT 正在校准噪声</value>
+    <comment>"Arm: FFT calibrating noise"</comment>
+  </data>
+  <data name="32e5788f450c6848c464608827d4e792b6ce5647eb9ece509884954e85d4c359" xml:space="preserve">
+    <value>解锁：FFT 配置 MAXHZ {0} Hz 超过 {1} Hz</value>
+    <comment>"Arm: FFT config MAXHZ {0}Hz &gt; {1}Hz"</comment>
+  </data>
+  <data name="c765098317475d28734bc15501fc27e7f6e2f6f4e8739aa6b9f21e74c4a3f3ec" xml:space="preserve">
+    <value>解锁：FFT 自检失败，最大误差为 {0} Hz</value>
+    <comment>"Arm: FFT self-test failed, max error {0}Hz"</comment>
+  </data>
+  <data name="884745f06bfbf348345855d1a3b741c06f66982bb221a5e74d07a2153dfeb2b1" xml:space="preserve">
+    <value>解锁：FFT 仍在分析</value>
+    <comment>"Arm: FFT still analyzing"</comment>
+  </data>
   <data name="e31663453e2d92e7f5f39c463969f8d7a625f784a360414b7434f9004c061fa3" xml:space="preserve">
     <value>解锁：FLIP 模式不允许解锁</value>
     <comment>"Arm: FLIP mode not armable"</comment>
@@ -1980,6 +2464,14 @@
   <data name="7a89dae623ac260bb8987dbb1467b8dc5b62ca13e829aa70bfdf9a816db8b688" xml:space="preserve">
     <value>解锁：FLOWHOLD 模式不允许解锁</value>
     <comment>"Arm: FLOWHOLD mode not armable"</comment>
+  </data>
+  <data name="404869fedfb8a24dcb8591fc37f0d8e4708ed5ef5c2cc4d43da94bcc4c64d829" xml:space="preserve">
+    <value>解锁：FLY_BY_WIRE_A：当前并非 Q 模式</value>
+    <comment>"Arm: FLY_BY_WIRE_A not Q mode"</comment>
+  </data>
+  <data name="6afae5d2554dd0a35fa80cb9c2716fa895349b0f6b560e619d58289a2be1a76e" xml:space="preserve">
+    <value>解锁：FLY_BY_WIRE_B：当前并非 Q 模式</value>
+    <comment>"Arm: FLY_BY_WIRE_B not Q mode"</comment>
   </data>
   <data name="7ab55467257ad95bd6fb91f9e6065e5c098ff6cd0a477819a7854136fc99826b" xml:space="preserve">
     <value>解锁：FOLLOW 模式不允许解锁</value>
@@ -1993,9 +2485,17 @@
     <value>解锁：FS_LONG_TIMEOUT 小于 FS_SHORT_TIMEOUT</value>
     <comment>"Arm: FS_LONG_TIMEOUT &lt; FS_SHORT_TIMEOUT"</comment>
   </data>
+  <data name="5bfe4897dfae17a8c1278377c0fbe78f1d0df21a9d528d2cb43fd569ee9a3c87" xml:space="preserve">
+    <value>解锁：无法打开 APM/mission.stg</value>
+    <comment>"Arm: Failed to open APM/mission.stg"</comment>
+  </data>
   <data name="ee6fca2d200c7ff31db959773ff7e1bba67277ad2443daee0a6ce731e69c74a3" xml:space="preserve">
     <value>解锁：无法打开围栏存储</value>
     <comment>"Arm: Failed to open fence storage"</comment>
+  </data>
+  <data name="134ae96e1dce3c80b4e3228611093ec38446db29667fbaced1498764448a3fec" xml:space="preserve">
+    <value>解锁：无法打开 mission.stg</value>
+    <comment>"Arm: Failed to open mission.stg"</comment>
   </data>
   <data name="a49cf690bffd47a332b6906a3894fae3a22795766ab9254aff99c0a69b72f67a" xml:space="preserve">
     <value>解锁：围栏已启用，需要位置估计</value>
@@ -2033,6 +2533,10 @@
     <value>解锁：GPS 与 AHRS 位置相差 {0}m</value>
     <comment>"Arm: GPS and AHRS differ by {0}m"</comment>
   </data>
+  <data name="b26eab23fad38ce97cc8d9342150f68481fa4ee15e980aa530bc2d2cb7e1844b" xml:space="preserve">
+    <value>解锁：GPS 混合定位工作异常</value>
+    <comment>"Arm: GPS blending unhealthy"</comment>
+  </data>
   <data name="d970d216076cc578a52f6da9df2d8318f4e3a5a74ef14e0c8ec4a70ca5b6a971" xml:space="preserve">
     <value>解锁：GPS 信号异常</value>
     <comment>"Arm: GPS glitching"</comment>
@@ -2056,6 +2560,10 @@
   <data name="600727aa6da76f0e4288b6b4433fa8964aff0b67a3d8e37a3e9f01b6fb886a88" xml:space="preserve">
     <value>解锁：GPS {0} 是主接收机，但 TYPE 为 0</value>
     <comment>"Arm: GPS {0}: primary but TYPE 0"</comment>
+  </data>
+  <data name="8dccfc59972c88a8decab8af039d911a4acae015816b413e3e4f4987e411c463" xml:space="preserve">
+    <value>解锁：GPS[{0}] 航向不可用</value>
+    <comment>"Arm: GPS[{0}] yaw not available"</comment>
   </data>
   <data name="8047d293fb21a7ac68bce4a9bc3dddfa386dfe6f6fdd84a1fd309192d4c48f80" xml:space="preserve">
     <value>解锁：GPS_AUTO_SWITCH==2，但未启用 GPS 混合</value>
@@ -2085,6 +2593,10 @@
     <value>解锁：Guided 模式不允许解锁</value>
     <comment>"Arm: Guided mode not armable"</comment>
   </data>
+  <data name="8ba7ebdcd021fd50a2326f5528853d1496fc4765c0d675745ddef9904a367933" xml:space="preserve">
+    <value>解锁：陀螺仪 {0} 的采样率 {1} Hz 低于循环频率的 1.8 倍（{2} Hz）</value>
+    <comment>"Arm: Gyro {0} rate {1}Hz &lt; loop rate*1.8 {2}Hz"</comment>
+  </data>
   <data name="1c80dce18e656db50c760101338ec4b40840cde4e54f280e71d2ceab2639548d" xml:space="preserve">
     <value>解锁：陀螺仪读数不一致</value>
     <comment>"Arm: Gyros inconsistent"</comment>
@@ -2109,6 +2621,38 @@
     <value>解锁：返航点离 EKF 原点过远</value>
     <comment>"Arm: Home too far from EKF origin"</comment>
   </data>
+  <data name="605d6f6f9e98a098440c1d0a5d9d3bd2fbdbe9e1d0b3bc3193e73a7a0f86169f" xml:space="preserve">
+    <value>解锁：IM_STB_COL_1 必须小于 IM_STB_COL_2</value>
+    <comment>"Arm: IM_STB_COL_1 must be &lt; IM_STB_COL_2"</comment>
+  </data>
+  <data name="b5cda6be163fc76d1bc6b9d39e0a7ed347b084142bb4150828e12643af5569e2" xml:space="preserve">
+    <value>解锁：IM_STB_COL_1 超出范围</value>
+    <comment>"Arm: IM_STB_COL_1 out of range"</comment>
+  </data>
+  <data name="291e9b9fbd2aac449ce928dafd9678e401f84b0410ecdeb380b9b5f3271a84df" xml:space="preserve">
+    <value>解锁：IM_STB_COL_2 必须小于 IM_STB_COL_3</value>
+    <comment>"Arm: IM_STB_COL_2 must be &lt; IM_STB_COL_3"</comment>
+  </data>
+  <data name="d9ec4ddf52ee0ce7b40775c2e472c38186ec8a3a618650a8a4b985f5a08237e5" xml:space="preserve">
+    <value>解锁：IM_STB_COL_2 超出范围</value>
+    <comment>"Arm: IM_STB_COL_2 out of range"</comment>
+  </data>
+  <data name="c2ff80bb34679dfa02a73a6f27d41eb6b5e34e9a9c72ab61fa44f38675c61b04" xml:space="preserve">
+    <value>解锁：IM_STB_COL_3 必须小于 IM_STB_COL_4</value>
+    <comment>"Arm: IM_STB_COL_3 must be &lt; IM_STB_COL_4"</comment>
+  </data>
+  <data name="a5f1cb73c51d6658751fed7486cfd7353cb0b83c975c8914fab5d7fd40c8cc6d" xml:space="preserve">
+    <value>解锁：IM_STB_COL_3 超出范围</value>
+    <comment>"Arm: IM_STB_COL_3 out of range"</comment>
+  </data>
+  <data name="e6e62bf05a9042caf2947cbb64c74d5943dec48e201cda784e82138be20dd4a9" xml:space="preserve">
+    <value>解锁：IM_STB_COL_4 超出范围</value>
+    <comment>"Arm: IM_STB_COL_4 out of range"</comment>
+  </data>
+  <data name="4a5196638a571187e4050487b7137256764c91fbf75c0d0cd153975492d8f6f3" xml:space="preserve">
+    <value>解锁：INITIALISING：当前模式无法解锁</value>
+    <comment>"Arm: INITIALISING mode not armable"</comment>
+  </data>
   <data name="a78f90bcbedacbcaa42205d8a062c64d2de013661c9a93cbb18867abfc5a406d" xml:space="preserve">
     <value>解锁：I/O 微控制器状态异常</value>
     <comment>"Arm: IOMCU is unhealthy"</comment>
@@ -2120,6 +2664,10 @@
   <data name="a6be79069dd4b20ee1a6026d377c80c1551f824db69251b305c6912eb6cb8de8" xml:space="preserve">
     <value>解锁：正在执行着陆序列</value>
     <comment>"Arm: In landing sequence"</comment>
+  </data>
+  <data name="13d0142f73975eb363fe75cc428a7397a0db70e6d893a91bcd3e4dbfee631bb6" xml:space="preserve">
+    <value>解锁：Initialising：当前模式无法解锁</value>
+    <comment>"Arm: Initialising mode not armable"</comment>
   </data>
   <data name="9788e41b11cb50346b0168840063149576482aed5d7280b85fc2b9e2e6cf1198" xml:space="preserve">
     <value>解锁：电机联锁与紧急停止设置冲突</value>
@@ -2245,6 +2793,10 @@
     <value>解锁：内部错误（0x8000000，第 {0} 行）：DMA 传输失败</value>
     <comment>"Arm: Internal errors 0x8000000 l:{0} dma_fail"</comment>
   </data>
+  <data name="ba3a9c6f3a39000b82500fc343b344c784afacef1fe167cba04d736807ce69e4" xml:space="preserve">
+    <value>解锁：圆形围栏的 FENCE_RADIUS 值无效</value>
+    <comment>"Arm: Invalid Circle FENCE_RADIUS value"</comment>
+  </data>
   <data name="653d0f238d9e846c20b48c00126b1673e9711c644b463c8b931891d25e8d4a82" xml:space="preserve">
     <value>解锁：FENCE_ALT_MAX 值无效</value>
     <comment>"Arm: Invalid FENCE_ALT_MAX value"</comment>
@@ -2293,6 +2845,10 @@
     <value>解锁：LOITER 模式不允许解锁</value>
     <comment>"Arm: LOITER mode not armable"</comment>
   </data>
+  <data name="4c0d29a6f7bfaa884926eddc4e092ba1dc59ab75e74134bc8cd34e0ea737ea02" xml:space="preserve">
+    <value>解锁：LOITER：当前并非 Q 模式</value>
+    <comment>"Arm: LOITER not Q mode"</comment>
+  </data>
   <data name="39d23082e66bcdb574729c5c0e324de315943d9ce0f6e5c203ea823ad0c38f05" xml:space="preserve">
     <value>解锁：Land 模式不允许解锁</value>
     <comment>"Arm: Land mode not armable"</comment>
@@ -2313,9 +2869,29 @@
     <value>解锁：Loiter 模式不允许解锁</value>
     <comment>"Arm: Loiter mode not armable"</comment>
   </data>
+  <data name="143f27957c01561d01e86633a57203355db0fa4a57cd672e8b9441df42f0047a" xml:space="preserve">
+    <value>解锁：Loiter：当前并非 Q 模式</value>
+    <comment>"Arm: Loiter not Q mode"</comment>
+  </data>
+  <data name="88593690dfc50d62736fc6aef93c7d9fa0876f051dfbfd0561623e4f069d5f2f" xml:space="preserve">
+    <value>解锁：Loiter to QLAND：当前并非 Q 模式</value>
+    <comment>"Arm: Loiter to QLAND not Q mode"</comment>
+  </data>
+  <data name="e4a179cdb02bf6cc040f47048d79952c6fb1717b20f3ddef869010b09e119f5a" xml:space="preserve">
+    <value>解锁：Loiter to QLand：当前并非 Q 模式</value>
+    <comment>"Arm: Loiter to QLand not Q mode"</comment>
+  </data>
+  <data name="7303c2a32be2247b5ac53e4d5aab52227fc2d6d880846578304b42a5d5a9fb44" xml:space="preserve">
+    <value>解锁：MANUAL：当前并非 Q 模式</value>
+    <comment>"Arm: MANUAL not Q mode"</comment>
+  </data>
   <data name="c5bb540e1aa5bed2fd57a5ee65b8f1109666c70e494662897ad24e5f78f20aa9" xml:space="preserve">
     <value>解锁：主循环频率过低（{0}Hz &lt; {1}Hz）</value>
     <comment>"Arm: Main loop slow ({0}Hz &lt; {1}Hz)"</comment>
+  </data>
+  <data name="55b80eb8d2f2d0a61110e00c7cb0e376a330d8fde374aa1c3491d95723bebda0" xml:space="preserve">
+    <value>解锁：Manual：当前并非 Q 模式</value>
+    <comment>"Arm: Manual not Q mode"</comment>
   </data>
   <data name="c8b23bfb5c2a41e7d8b2c1d27b6907970169a66ba7ca1ad686afbfb891b38b0d" xml:space="preserve">
     <value>解锁：围栏裕度小于包含区圆半径</value>
@@ -2381,6 +2957,114 @@
     <value>解锁：电机已紧急停止</value>
     <comment>"Arm: Motors Emergency Stopped"</comment>
   </data>
+  <data name="b70b7603ddd4ccb928277b71f8eef9f3e1ac19b6e54c08f6923538d109917b5b" xml:space="preserve">
+    <value>解锁：电机：请检查 MOT_PWM_MIN 和 MOT_PWM_MAX</value>
+    <comment>"Arm: Motors: Check MOT_PWM_MIN and MOT_PWM_MAX"</comment>
+  </data>
+  <data name="678143cca98042d5ae3c3d6d932853975d59cb2d6b61c2654dfb8abcc2226746" xml:space="preserve">
+    <value>解锁：电机：请检查 Q_M_PWM_MIN 和 Q_M_PWM_MAX</value>
+    <comment>"Arm: Motors: Check Q_M_PWM_MIN and Q_M_PWM_MAX"</comment>
+  </data>
+  <data name="22f7be3b1bb43a882c2e3f62a992be100ebc42838890e079d05d0918fa1a56ce" xml:space="preserve">
+    <value>解锁：电机：请检查机架类别和类型</value>
+    <comment>"Arm: Motors: Check frame class and type"</comment>
+  </data>
+  <data name="05be1247fee41d94952f680d13ee9447bc19131306ca6e7e3db8919b37846780" xml:space="preserve">
+    <value>解锁：电机：H_GYR_GAIN 超出范围</value>
+    <comment>"Arm: Motors: H_GYR_GAIN out of range"</comment>
+  </data>
+  <data name="a3af660ae7e47118e35ec511ab643518634bf4cd74f8043f4bee410d06f32157" xml:space="preserve">
+    <value>解锁：电机：H_GYR_GAIN_ACRO 超出范围</value>
+    <comment>"Arm: Motors: H_GYR_GAIN_ACRO out of range"</comment>
+  </data>
+  <data name="fc882d58f6078db945efe95856b5fbde834c8c7e7b1538431293d7f733e025f5" xml:space="preserve">
+    <value>解锁：电机：H_RSC_CRITICAL 超出范围</value>
+    <comment>"Arm: Motors: H_RSC_CRITICAL out of range"</comment>
+  </data>
+  <data name="86eb701794d6e8c9fc8190591cc94247f1914416a31793b18404670a49286fa3" xml:space="preserve">
+    <value>解锁：电机：H_RSC_IDLE 超出范围</value>
+    <comment>"Arm: Motors: H_RSC_IDLE out of range"</comment>
+  </data>
+  <data name="0095b09b3eefd097c917e3c7fa8088c5fe01f76ecc74b0aa59e92e06fbfcad0b" xml:space="preserve">
+    <value>解锁：电机：H_RSC_MODE 无效</value>
+    <comment>"Arm: Motors: H_RSC_MODE invalid"</comment>
+  </data>
+  <data name="34426929296617dcd67ff584b808dee34406eba6a581b2e524201857e877b0a3" xml:space="preserve">
+    <value>解锁：电机：H_RSC_SETPOINT 超出范围</value>
+    <comment>"Arm: Motors: H_RSC_SETPOINT out of range"</comment>
+  </data>
+  <data name="85e4a2afe59613ebab66bc84d6824f6a394e94cc7990737e5bbc523ec3468c2d" xml:space="preserve">
+    <value>解锁：电机：H_RUNUP_TIME 过小</value>
+    <comment>"Arm: Motors: H_RUNUP_TIME too small"</comment>
+  </data>
+  <data name="2c7f2837632d8f4776b7592d26782901bee4ca4920f577b6e089fde4a453ebf4" xml:space="preserve">
+    <value>解锁：电机：H_SW1_H3_PHANG 超出范围</value>
+    <comment>"Arm: Motors: H_SW1_H3_PHANG out of range"</comment>
+  </data>
+  <data name="f05364a69070fa66b5f0198cb633f8f44549cd57117161d3b74bb07e41aae42e" xml:space="preserve">
+    <value>解锁：电机：H_SW2_H3_PHANG 超出范围</value>
+    <comment>"Arm: Motors: H_SW2_H3_PHANG out of range"</comment>
+  </data>
+  <data name="c3e7b81a606a8a17f344d0ebcc034e1ab07ec66a83504d4aff28523f8511ad1e" xml:space="preserve">
+    <value>解锁：电机：H_SW_H3_PHANG 超出范围</value>
+    <comment>"Arm: Motors: H_SW_H3_PHANG out of range"</comment>
+  </data>
+  <data name="607b2be63913ec255abc4f008c59508dbae67eb5e99d9a04e0a6b7c3d9fd09a0" xml:space="preserve">
+    <value>解锁：电机：H_TAIL_SPEED 超出范围</value>
+    <comment>"Arm: Motors: H_TAIL_SPEED out of range"</comment>
+  </data>
+  <data name="dc8663e225fd2f74d86cb4c5a5406100487bfe7d1f8e64cadc74d7792c2fbf6b" xml:space="preserve">
+    <value>解锁：电机：MOT_SPIN_ARM 大于 MOT_SPIN_MIN</value>
+    <comment>"Arm: Motors: MOT_SPIN_ARM &gt; MOT_SPIN_MIN"</comment>
+  </data>
+  <data name="18df26b2136554cde892dec9ca200c58a7a9654176fe6f56c61ee11272a6d017" xml:space="preserve">
+    <value>解锁：电机：MOT_SPIN_MIN {0} 过高（&gt; 0.3）</value>
+    <comment>"Arm: Motors: MOT_SPIN_MIN too high {0} &gt; 0.3"</comment>
+  </data>
+  <data name="b010f5f35435fb944dda18f48fd797f638e786bcb520adbb577fd45647512b61" xml:space="preserve">
+    <value>解锁：电机：Q_M_SPIN_ARM 大于 Q_M_SPIN_MIN</value>
+    <comment>"Arm: Motors: Q_M_SPIN_ARM &gt; Q_M_SPIN_MIN"</comment>
+  </data>
+  <data name="be01797a988b417bd2351eaf6069a94758e0a40f836b669b8a477075abadc469" xml:space="preserve">
+    <value>解锁：电机：Q_M_SPIN_MIN {0} 过高（&gt; 0.3）</value>
+    <comment>"Arm: Motors: Q_M_SPIN_MIN too high {0} &gt; 0.3"</comment>
+  </data>
+  <data name="9b15e8a2268a83bd78df5a6a6130aa347158915e34780797e4f53f8acc9f085e" xml:space="preserve">
+    <value>解锁：电机：SPIN_ARM 大于 SPIN_MIN</value>
+    <comment>"Arm: Motors: SPIN_ARM higher than SPIN_MIN"</comment>
+  </data>
+  <data name="db16a9ea961c5cb690f5963dbc425977094c48335ecf63df2945af49c26e5937" xml:space="preserve">
+    <value>解锁：电机：SPIN_MIN {0} 过高（上限 0.3）</value>
+    <comment>"Arm: Motors: SPIN_MIN too high {0}, max 0.3"</comment>
+  </data>
+  <data name="da0d67d80a85104e74eba64bb8abd6593bd05babb1301e15694b3b182931b783" xml:space="preserve">
+    <value>解锁：电机：舵机测试仍在进行</value>
+    <comment>"Arm: Motors: Servo Test is still running"</comment>
+  </data>
+  <data name="12347a4b921691620b81a02c0fd933de873e57f5aed67ea56dc866717cecf55c" xml:space="preserve">
+    <value>解锁：电机：将 H_COL_ANG_MAX 设为实测最大桨距角（度）</value>
+    <comment>"Arm: Motors: Set H_COL_ANG_MAX to measured max blade pitch in deg"</comment>
+  </data>
+  <data name="7657cf75786c7c42d86ebe848b0b0b7f57ef4d561b719a47410553f98d214100" xml:space="preserve">
+    <value>解锁：电机：将 H_COL_ANG_MIN 设为实测最小桨距角（度）</value>
+    <comment>"Arm: Motors: Set H_COL_ANG_MIN to measured min blade pitch in deg"</comment>
+  </data>
+  <data name="c0d5c35f9c6044032a4fba234b58a5f4832b8482681a8d704eafaa732fa36428" xml:space="preserve">
+    <value>解锁：电机：未将任何 SERVOx_FUNCTION 设为尾舵机 Motor7</value>
+    <comment>"Arm: Motors: no SERVOx_FUNCTION set to Motor7 for tail servo"</comment>
+  </data>
+  <data name="44335828190836ea07cf44bb02721412ca44baad3299ab4e7d794868f5a37cb5" xml:space="preserve">
+    <value>解锁：电机：未将任何 SERVOx_FUNCTION 设为 Motor{0}</value>
+    <comment>"Arm: Motors: no SERVOx_FUNCTION set to Motor{0}"</comment>
+  </data>
+  <data name="48a4968d1c43533e7020da9e66642a617c1066f08a801138ba9fb5ebb359dc30" xml:space="preserve">
+    <value>解锁：云台：检查 TYPE</value>
+    <comment>"Arm: Mount: check TYPE"</comment>
+  </data>
+  <data name="4b34a482791a80fa0e30965eb90eb7d8b1aaa42959f4ee4e367b8169bfd03baa" xml:space="preserve">
+    <value>解锁：云台：工作异常</value>
+    <comment>"Arm: Mount: not healthy"</comment>
+  </data>
   <data name="a0650389907d38aa92a23db56ba789b62f8405f28da28440011771cf8fe23aab" xml:space="preserve">
     <value>解锁：必须分配锁定或解锁切换按钮</value>
     <comment>"Arm: Must assign a disarm or arm_toggle button"</comment>
@@ -2417,6 +3101,14 @@
     <value>解锁：油门未归零</value>
     <comment>"Arm: Non-zero throttle"</comment>
   </data>
+  <data name="53cedf15b26b72b65ff40bd080884705e35b96afe9a07f36603fa99e300a82b6" xml:space="preserve">
+    <value>解锁：避障功能需要重启</value>
+    <comment>"Arm: OA requires reboot"</comment>
+  </data>
+  <data name="231fec965ef19aa810d2617142f4e20bdddf74a3e7d8a5e86610a38db2df7ff5" xml:space="preserve">
+    <value>解锁：OSD_TYPE2 与第一个 OSD 不兼容</value>
+    <comment>"Arm: OSD_TYPE2 not compatible with first OSD"</comment>
+  </data>
   <data name="bcd7caee56df022f1146806dcd61dd6d70567df9dca7eec31b7ffd4b58d49e4f" xml:space="preserve">
     <value>解锁：OpenDroneID：缺少 ARM_STATUS</value>
     <comment>"Arm: OpenDroneID: ARM_STATUS not available"</comment>
@@ -2440,6 +3132,30 @@
   <data name="75d860e39357c637710e4d7487a6d0a2bb68b9efc59d31796ad8bbe766395883" xml:space="preserve">
     <value>解锁：POSHOLD 模式不允许解锁</value>
     <comment>"Arm: POSHOLD mode not armable"</comment>
+  </data>
+  <data name="8792930b64a1cf1ac744c1b4a206343cc97e151060a63232df671d89f7cc89d2" xml:space="preserve">
+    <value>解锁：PRX1：无数据</value>
+    <comment>"Arm: PRX1: No Data"</comment>
+  </data>
+  <data name="6d0bbeaed05835e8355aac7c7a98b8dd24cc312ac806a7c33e7d66d3dcf5b2e8" xml:space="preserve">
+    <value>解锁：PRX1：未连接</value>
+    <comment>"Arm: PRX1: Not Connected"</comment>
+  </data>
+  <data name="0bbe38bc639582db8bfe75b70f10b91e647253616ba90d1ff75c7a52659f4c5e" xml:space="preserve">
+    <value>解锁：PRX2：无数据</value>
+    <comment>"Arm: PRX2: No Data"</comment>
+  </data>
+  <data name="49a64881400da8c78afdb104d39f699aff0f0e36e82b279f7fb0955300eeb41b" xml:space="preserve">
+    <value>解锁：PRX2：未连接</value>
+    <comment>"Arm: PRX2: Not Connected"</comment>
+  </data>
+  <data name="649d20e2426de907a8ab15c96c2cadc68b469331e9bf4d4cd78feeca075e7179" xml:space="preserve">
+    <value>解锁：PRX3：无数据</value>
+    <comment>"Arm: PRX3: No Data"</comment>
+  </data>
+  <data name="adbfcd5bcac7af4b5aeb20e1553085a46050944d67498cafe35ae49933a87cd7" xml:space="preserve">
+    <value>解锁：PRX3：未连接</value>
+    <comment>"Arm: PRX3: Not Connected"</comment>
   </data>
   <data name="ceb1fe6979f6d2ae931f538075b068f30897af56cb8b711d8bf7ae0d487cc967" xml:space="preserve">
     <value>解锁：PRX{0}：无数据</value>
@@ -2465,6 +3181,22 @@
     <value>解锁：PiccoloCAN 未启用</value>
     <comment>"Arm: PiccoloCAN not enabled"</comment>
   </data>
+  <data name="86ee02cebbc72378f5429d73f5685635fe6272ebcc4070a0072b46a50e958e1e" xml:space="preserve">
+    <value>解锁：PiccoloCAN：电调 {0} 被硬件禁止输出</value>
+    <comment>"Arm: PiccoloCAN: ESC {0} is hardware inhibited"</comment>
+  </data>
+  <data name="fc347a4565b4cd7311d2941cb058d36b0470bb18759446315949255ea5fa6ed9" xml:space="preserve">
+    <value>解锁：PiccoloCAN：未检测到电调 {0}</value>
+    <comment>"Arm: PiccoloCAN: ESC {0} not detected"</comment>
+  </data>
+  <data name="af64350c5527b76a476d61a16dacd9862e2722c128d41d735c205d5b2b41bd0a" xml:space="preserve">
+    <value>解锁：PiccoloCAN：未检测到舵机 {0}</value>
+    <comment>"Arm: PiccoloCAN: Servo {0} not detected"</comment>
+  </data>
+  <data name="ecbe9350f378c4924699ef5364c599b7aaee8050b94436a50d95e36b5ff508c1" xml:space="preserve">
+    <value>解锁：引脚 {0} 已禁用（中断过于频繁）</value>
+    <comment>"Arm: Pin {0} disabled (ISR flood)"</comment>
+  </data>
   <data name="b8b2bcf64595530a6d25d2c63cd7d378b3c1aa45af35f5a22be798248fd1bb1f" xml:space="preserve">
     <value>解锁：俯仰（RC{0}）未居中</value>
     <comment>"Arm: Pitch (RC{0}) is not neutral"</comment>
@@ -2477,6 +3209,14 @@
     <value>解锁：俯仰的遥控校准最小值过高</value>
     <comment>"Arm: Pitch radio min too high"</comment>
   </data>
+  <data name="6d8bf2335c4ddb921be980a2aed9a74cfaf3c46bff12621f02da57ffbae58178" xml:space="preserve">
+    <value>解锁：多边形围栏裕度小于包含区圆半径</value>
+    <comment>"Arm: Polygon fence margin is less than inclusion circle radius"</comment>
+  </data>
+  <data name="283d8e49443d4146f13d19299a806d066c59fd53c4075733fee1e96689a92475" xml:space="preserve">
+    <value>解锁：多边形围栏无效</value>
+    <comment>"Arm: Polygon fence(s) invalid"</comment>
+  </data>
   <data name="7078c7dace228f2eb7e60009876d9aa407854f5e78938384dbc3e300f6abba5e" xml:space="preserve">
     <value>解锁：Position Hold 模式不允许解锁</value>
     <comment>"Arm: Position Hold mode not armable"</comment>
@@ -2484,6 +3224,18 @@
   <data name="7db670a22da78048b115cb31a324f8cd2ae7a6731632d89a7a89e602d74abebc" xml:space="preserve">
     <value>解锁：方向 {0}° 有障碍物，距离 {1}m（要求大于 {2}m）</value>
     <comment>"Arm: Proximity {0} deg, {1}m (want &gt; {2}m)"</comment>
+  </data>
+  <data name="998e1c8a28c40e57b4139cd0ff0012358cd3753b585c6a8916b602b20c23f216" xml:space="preserve">
+    <value>解锁：QLAND：当前模式无法解锁</value>
+    <comment>"Arm: QLAND mode not armable"</comment>
+  </data>
+  <data name="2cbe0b07642f51eb211d5950b73a7ac63059632706b311a24e81dd287719e9a1" xml:space="preserve">
+    <value>解锁：QLand：当前模式无法解锁</value>
+    <comment>"Arm: QLand mode not armable"</comment>
+  </data>
+  <data name="4ca494ef33e97fab1a3fab1313666425b1e712343e1abd23c9f98ce7a278e810" xml:space="preserve">
+    <value>解锁：QRTL：当前模式无法解锁</value>
+    <comment>"Arm: QRTL mode not armable"</comment>
   </data>
   <data name="76ea1d0e9bee2e49027f9a9b20f8736af7e3790613d23a8500312aa6b96f2abe" xml:space="preserve">
     <value>解锁：尚未设置 Q_ASSIST_SPEED</value>
@@ -2509,6 +3261,26 @@
     <value>解锁：RC{0}_MIN 大于 RC{1}_TRIM</value>
     <comment>"Arm: RC{0}_MIN is greater than RC{1}_TRIM"</comment>
   </data>
+  <data name="8961a8eb6e92e625ab9f69e6da52304accd81a60f9a53c8bffa29066e77a1fb5" xml:space="preserve">
+    <value>解锁：RELAY{0}_PIN={1} 无效</value>
+    <comment>"Arm: RELAY{0}_PIN={1} invalid"</comment>
+  </data>
+  <data name="c900eef3dee957b7a01ea4901270d80986f505db467639a335cb114d863e064b" xml:space="preserve">
+    <value>解锁：RELAY{0}_PIN={1}，请将 SERVO{2}_FUNCTION 设为 -1</value>
+    <comment>"Arm: RELAY{0}_PIN={1}, set SERVO{2}_FUNCTION=-1"</comment>
+  </data>
+  <data name="5ef98dabc448f5b44e005b18ea688ae41e90df18e5a5c1cff159d147127448c8" xml:space="preserve">
+    <value>解锁：未设置 RNGFND{0}_PIN</value>
+    <comment>"Arm: RNGFND{0}_PIN not set"</comment>
+  </data>
+  <data name="36910981c87405e30cf2e110bcae6e917a7326f51fa09aaa3c0a11bb0a441a06" xml:space="preserve">
+    <value>解锁：RNGFND{0}_PIN={1} 无效</value>
+    <comment>"Arm: RNGFND{0}_PIN={1} invalid"</comment>
+  </data>
+  <data name="d0390d51fcd8598f75458832699ae91ad824e3238e1d11d0c4d323123a5a132f" xml:space="preserve">
+    <value>解锁：RNGFND{0}_PIN={1}，请将 SERVO{2}_FUNCTION 设为 -1</value>
+    <comment>"Arm: RNGFND{0}_PIN={1}, set SERVO{2}_FUNCTION=-1"</comment>
+  </data>
   <data name="1d734c08fc2057acbe5a1e724d5011ccb891fec17a20a74098ac808253f911ec" xml:space="preserve">
     <value>解锁：ROLL_LIMIT_DEG 过小（{0}）</value>
     <comment>"Arm: ROLL_LIMIT_DEG too small ({0})"</comment>
@@ -2532,6 +3304,18 @@
   <data name="7af84807caa4947ba43417b076041f28f3563f0466286f91249736f11898a834" xml:space="preserve">
     <value>解锁：遥控失联保护已触发</value>
     <comment>"Arm: Radio failsafe on"</comment>
+  </data>
+  <data name="372a294011611f670dfb46d274e614bd1870120cc6f496c97b0feb5f1a353886" xml:space="preserve">
+    <value>解锁：测距仪 {0}：无数据</value>
+    <comment>"Arm: Rangefinder {0}: No Data"</comment>
+  </data>
+  <data name="ab2573a9bab63ee35d66a46180f0d3f3db89fd9f3125d0368bc420f687b7e40f" xml:space="preserve">
+    <value>解锁：测距仪 {0}：未连接</value>
+    <comment>"Arm: Rangefinder {0}: Not Connected"</comment>
+  </data>
+  <data name="73ab0e62996b221c70c705211202649a8bf5383cf8eac6e8a61f9a45a23c06f1" xml:space="preserve">
+    <value>解锁：测距仪 {0}：未检测到</value>
+    <comment>"Arm: Rangefinder {0}: Not Detected"</comment>
   </data>
   <data name="ffe171856c2e468fb8b4a27b1428b870aaffb387ca17ac6b566285cc81e695ad" xml:space="preserve">
     <value>解锁：横滚（RC{0}）未居中</value>
@@ -2577,6 +3361,10 @@
     <value>解锁：STABILIZE 模式不允许解锁</value>
     <comment>"Arm: STABILIZE mode not armable"</comment>
   </data>
+  <data name="114332dbb89a109ed6ea1f7a4f11c3bb3c04e018bddf1f2d5717cc4461c3de64" xml:space="preserve">
+    <value>解锁：STABILIZE：当前并非 Q 模式</value>
+    <comment>"Arm: STABILIZE not Q mode"</comment>
+  </data>
   <data name="615a8dc55605ba92877b7e56bfcd943ef205f786ba8d2181cc09b6357530ad3b" xml:space="preserve">
     <value>解锁：SYSTEMID 模式不允许解锁</value>
     <comment>"Arm: SYSTEMID mode not armable"</comment>
@@ -2589,9 +3377,17 @@
     <value>解锁：已启用帆船功能，但未配置风向传感器</value>
     <comment>"Arm: Sailing enabled with no WindVane"</comment>
   </data>
+  <data name="c46bcdae6262e5a1c3b0463711fcb6fb12051f5baf0b9e77b79fc5609fbc8797" xml:space="preserve">
+    <value>解锁：多个 GPS 配置了相同的节点 ID {0}</value>
+    <comment>"Arm: Same Node Id {0} set for multiple GPS"</comment>
+  </data>
   <data name="a13d943b4c00c19a1806b851520304abb2e11630dfd611bbd24892b5771c939b" xml:space="preserve">
     <value>解锁：不同 CAN 端口配置了同一测距仪</value>
     <comment>"Arm: Same rfnd on different CAN ports"</comment>
+  </data>
+  <data name="2000148e8abf4ef2fd4ca83f67aac39ab10dd26bda1ccd7ddb40de18ae1325a4" xml:space="preserve">
+    <value>解锁：所选 GPS 节点 {0} 未设为实例 {1}</value>
+    <comment>"Arm: Selected GPS Node {0} not set as instance {1}"</comment>
   </data>
   <data name="35375efc8856f04991e3185b61486a19eb29dd56db309f67c420dbbb48b2c434" xml:space="preserve">
     <value>解锁：舵机供电电压过低（{0}v &lt; {1}v）</value>
@@ -2609,6 +3405,10 @@
     <value>解锁：Stabilize 模式不允许解锁</value>
     <comment>"Arm: Stabilize mode not armable"</comment>
   </data>
+  <data name="211b375426a756efc2cd8c0626710d2f1ca066e316fcc275bba2db125f968607" xml:space="preserve">
+    <value>解锁：Stabilize：当前并非 Q 模式</value>
+    <comment>"Arm: Stabilize not Q mode"</comment>
+  </data>
   <data name="1b5bc9ae2aa42cfefcf125a8519de1242579d953b1a2ad70c125d68b521559a3" xml:space="preserve">
     <value>解锁：转向的遥控校准最大值过低</value>
     <comment>"Arm: Steer radio max too low"</comment>
@@ -2625,17 +3425,41 @@
     <value>解锁：SystemID 模式不允许解锁</value>
     <comment>"Arm: SystemID mode not armable"</comment>
   </data>
+  <data name="6f78c5751e9aba49236f1a45b8b03df4c43b755f49ad7c2a68361e4d5bb98f28" xml:space="preserve">
+    <value>解锁：TAKEOFF：当前并非 Q 模式</value>
+    <comment>"Arm: TAKEOFF not Q mode"</comment>
+  </data>
+  <data name="b17f489bab80c88aa09c2edde3895fa6a9ec82e328a949fa1218df68b18dc177" xml:space="preserve">
+    <value>解锁：TERRAIN_SPACING 必须大于 0</value>
+    <comment>"Arm: TERRAIN_SPACING can't be &lt;= 0"</comment>
+  </data>
+  <data name="081df962aa7c2fe9cbce5fc8c7b1c0f70c20297d9b96bdbce8d701bff0156960" xml:space="preserve">
+    <value>解锁：THERMAL：当前并非 Q 模式</value>
+    <comment>"Arm: THERMAL not Q mode"</comment>
+  </data>
   <data name="4ad863cce501ae3177b4e866e62ed19ec7c183e03d90a05536f8997af1742e7f" xml:space="preserve">
     <value>解锁：THROW 模式不允许解锁</value>
     <comment>"Arm: THROW mode not armable"</comment>
+  </data>
+  <data name="b6f6258785d1089d6a04417690a31ce1e4afeba23e0a1061fac635d151d20e56" xml:space="preserve">
+    <value>解锁：TRAINING：当前并非 Q 模式</value>
+    <comment>"Arm: TRAINING not Q mode"</comment>
   </data>
   <data name="440fecc3ded6106f50111491409b071ce8fec229de38ca0b836dfc273d42ac34" xml:space="preserve">
     <value>解锁：TURTLE 模式不允许解锁</value>
     <comment>"Arm: TURTLE mode not armable"</comment>
   </data>
+  <data name="e67846628c007c549e50efb4279c8a25e229bf7758bf18c31429d9279921fd4e" xml:space="preserve">
+    <value>解锁：Takeoff：当前并非 Q 模式</value>
+    <comment>"Arm: Takeoff not Q mode"</comment>
+  </data>
   <data name="782d825afbb04a35c7b1b6e0314ce9353d09313824aec4e72ced384a63761dd9" xml:space="preserve">
     <value>解锁：地形模块内存不足</value>
     <comment>"Arm: Terrain out of memory"</comment>
+  </data>
+  <data name="b7130eb35d63162b9cb3a83075dd86e1727e3aefad34ba77b2fb63be158c3b77" xml:space="preserve">
+    <value>解锁：Thermal：当前并非 Q 模式</value>
+    <comment>"Arm: Thermal not Q mode"</comment>
   </data>
   <data name="61098e716e84960ebcb663f3563198b29087bd845f29a1b238dde4decb029699" xml:space="preserve">
     <value>解锁：油门（RC{0}）未居中</value>
@@ -2669,6 +3493,18 @@
     <value>解锁：辅助授权来源过多</value>
     <comment>"Arm: Too many auxiliary authorisers"</comment>
   </data>
+  <data name="73976a005221bc7a43d209f1fa52207eb1bbf3fdeb0fb2ca9a758f250718a6e4" xml:space="preserve">
+    <value>解锁：Torqeedo：工作异常</value>
+    <comment>"Arm: Torqeedo: not healthy"</comment>
+  </data>
+  <data name="cef5988c30487b73315c5850abdd2caf6846a16965b8835efc7ffa65fa0317e9" xml:space="preserve">
+    <value>解锁：Torqeedo：尚未初始化</value>
+    <comment>"Arm: Torqeedo: not initialised"</comment>
+  </data>
+  <data name="d4e61f7aca2762d9e204fe2e3c570a6c224d144d9bb268ca91d4bf39fe4e04bc" xml:space="preserve">
+    <value>解锁：Training：当前并非 Q 模式</value>
+    <comment>"Arm: Training not Q mode"</comment>
+  </data>
   <data name="e400f72d493283f48fa7a96ed4229de9d92e463fc9088193e36b06014c1dc2c7" xml:space="preserve">
     <value>解锁：Turtle 模式不允许解锁</value>
     <comment>"Arm: Turtle mode not armable"</comment>
@@ -2680,6 +3516,46 @@
   <data name="1cf68fc2bfc4b0e409af70da4786232552413d252dc05bbef779827c369e147e" xml:space="preserve">
     <value>解锁：VTOL 着陆段过短，最少需要 {0}m</value>
     <comment>"Arm: VTOL land too short, min {0}m"</comment>
+  </data>
+  <data name="9d1c27f65ea2e0aeffb7adbdeb4c2d2a612f68275e8b18c55126f8cfeeabdaa9" xml:space="preserve">
+    <value>解锁：载具正在违反圆形围栏、最低高度围栏</value>
+    <comment>"Arm: Vehicle breaching Circle and Min Alt fences"</comment>
+  </data>
+  <data name="ea6f0b46d5601f536554f8f3ce1574d3a8c94bd07904ee1071a35b593c0f930f" xml:space="preserve">
+    <value>解锁：载具正在违反圆形围栏、多边形围栏</value>
+    <comment>"Arm: Vehicle breaching Circle and Polygon fences"</comment>
+  </data>
+  <data name="077535ba22f44603a44ec2f60cacacdea0254bb9b102fe1475f7b15c27771666" xml:space="preserve">
+    <value>解锁：载具正在违反圆形围栏</value>
+    <comment>"Arm: Vehicle breaching Circle fence"</comment>
+  </data>
+  <data name="84c1b18a3a7ef4a4ea99efc0c37b7ba5241fe330aa154263cddc9d76c602051a" xml:space="preserve">
+    <value>解锁：载具正在违反最大高度围栏、圆形围栏</value>
+    <comment>"Arm: Vehicle breaching Max Alt and Circle fences"</comment>
+  </data>
+  <data name="b2fe4476553d73c81b7504a08097f49ac9733fb39dfff9f1663f56829856fd72" xml:space="preserve">
+    <value>解锁：载具正在违反最大高度围栏、最低高度围栏</value>
+    <comment>"Arm: Vehicle breaching Max Alt and Min Alt fences"</comment>
+  </data>
+  <data name="99b2e64bcd5548d17e4e64bef7d61561ff2abefc04d9b71c2df26cd489247230" xml:space="preserve">
+    <value>解锁：载具正在违反最大高度围栏、多边形围栏</value>
+    <comment>"Arm: Vehicle breaching Max Alt and Polygon fences"</comment>
+  </data>
+  <data name="d1997284131ee37cbe7c4fdea91fc3b7e994b701ab4c5a87b923bae15abcf2d0" xml:space="preserve">
+    <value>解锁：载具正在违反最大高度围栏</value>
+    <comment>"Arm: Vehicle breaching Max Alt fence"</comment>
+  </data>
+  <data name="e5fffac4538a5691d6463e6e492194d88a5d207cbec3efeae232346d59f17541" xml:space="preserve">
+    <value>解锁：载具正在违反最低高度围栏</value>
+    <comment>"Arm: Vehicle breaching Min Alt fence"</comment>
+  </data>
+  <data name="acdf29e505cd8194a0921bc8cf8a623fcb38acfed1d4253184c79b35ec5124d3" xml:space="preserve">
+    <value>解锁：载具正在违反多边形围栏、最低高度围栏</value>
+    <comment>"Arm: Vehicle breaching Polygon and Min Alt fences"</comment>
+  </data>
+  <data name="300f73bba10e8bb49c0d74ba7cbb556da42900e87143b977c963dea0aae4e34a" xml:space="preserve">
+    <value>解锁：载具正在违反多边形围栏</value>
+    <comment>"Arm: Vehicle breaching Polygon fence"</comment>
   </data>
   <data name="4ea2cfeac85da50b85a250aa31b4cb57d499900a5e018d955bcac9a7374c824e" xml:space="preserve">
     <value>解锁：载具离 EKF 原点过远</value>
@@ -2753,6 +3629,10 @@
     <value>解锁：参数存储空间已满</value>
     <comment>"Arm: parameter storage full"</comment>
   </data>
+  <data name="da6572cfb40ecfb5d35d4f5532b7ba1b34b72e0c2c7303caea16cfce83817082" xml:space="preserve">
+    <value>解锁：引脚冲突，RELAY{0}_PIN = RELAY{1}_PIN</value>
+    <comment>"Arm: pin conflict RELAY{0}_PIN = RELAY{1}_PIN"</comment>
+  </data>
   <data name="8e87ae31db96c8351717964495863ef2748490d105cd6c04447e2efaf69040ef" xml:space="preserve">
     <value>解锁：QuadPlane 要求 SCHED_LOOP_RATE &gt;= 100</value>
     <comment>"Arm: quadplane needs SCHED_LOOP_RATE &gt;= 100"</comment>
@@ -2773,6 +3653,10 @@
     <value>解锁：正在进行温度校准</value>
     <comment>"Arm: temperature cal running"</comment>
   </data>
+  <data name="1a8153e0e12545749e6e0788536e082e9ae09be4a306a922fc1ad5e16b9251b9" xml:space="preserve">
+    <value>解锁：地形数据已过期，可能存在错误</value>
+    <comment>"Arm: terrain data expired, possible errors"</comment>
+  </data>
   <data name="e5a29374e22d28b23d00db8fb7d3aa7527859b3480a5e5a7b88c7d4de1425ed3" xml:space="preserve">
     <value>解锁：地形功能已禁用</value>
     <comment>"Arm: terrain disabled"</comment>
@@ -2792,6 +3676,10 @@
   <data name="e64ad06096015c5194b3b3e0264adee924f7569807f4ee061234f951da8b3f0e" xml:space="preserve">
     <value>解锁：载具位于围栏外</value>
     <comment>"Arm: vehicle outside fence"</comment>
+  </data>
+  <data name="96b4a13fc04b90ac8f625c864d3c0d1c08ab6d7d1bc913aa47d5eaff21ad3e7f" xml:space="preserve">
+    <value>解锁：正在等待地形数据</value>
+    <comment>"Arm: waiting for terrain data"</comment>
   </data>
   <data name="40489809b3c1581947d6fb8005c6782e1168fceb091b78f939aec3419ab181c0" xml:space="preserve">
     <value>解锁：绞盘工作异常</value>
@@ -12150,6 +13038,10 @@ Ctrl+O 从文件加载</value>
     <value>I/O 协议或固件不匹配，已中止</value>
     <comment>"IO protocol/firmware mismatch, abort.\t"</comment>
   </data>
+  <data name="b4efe876dbaac8a1262c613a3998a685d6aa3946e26d85e93db4d2452a0f660f" xml:space="preserve">
+    <value>IOMCU：设备 ID {0}，修订号 {1}，CPU ID {2}</value>
+    <comment>"IOMCU: {0} {1} {2}"</comment>
+  </data>
   <data name="be84b0b38e284bee4bd5c6b7685bacd01a409f89bb53c024ff27e53e23fa8d28" xml:space="preserve">
     <value>识别信号激活</value>
     <comment>"Ident Active"</comment>
@@ -19923,6 +20815,10 @@ VLAN 标记</value>
     <value>解锁前：需要进行加速度计三维校准</value>
     <comment>"PreArm: 3D Accel calibration needed"</comment>
   </data>
+  <data name="46705e5bba01ef10abeccf1f359e50cca3e78382488a41330bbdcd35a0f8b992" xml:space="preserve">
+    <value>解锁前：ACRO：当前并非 Q 模式</value>
+    <comment>"PreArm: ACRO not Q mode"</comment>
+  </data>
   <data name="b513da0341d3278c25beffc9b2314c036368c6f2c1012248d59c474a4f64b3fb" xml:space="preserve">
     <value>解锁前：ADS-B 模块内存不足</value>
     <comment>"PreArm: ADSB out of memory"</comment>
@@ -19934,6 +20830,254 @@ VLAN 标记</value>
   <data name="52c4c9101f7282e4e9a5435cdd1f5b4d52b25a1e0cf7ce13cca759b173f1c183" xml:space="preserve">
     <value>解锁前：姿态航向参考系统状态异常</value>
     <comment>"PreArm: AHRS not healthy"</comment>
+  </data>
+  <data name="0602a282a9ba15295d17276a4d1d37ba735515df9b568dacbe1ec6996edfd2a5" xml:space="preserve">
+    <value>解锁前：AHRS：Aeron 尚未初始化</value>
+    <comment>"PreArm: AHRS: Aeron Not Initialised"</comment>
+  </data>
+  <data name="56ca72f750b66479bd7c87ff44db43fe13994f6b9c393257fbad80c394656ea6" xml:space="preserve">
+    <value>解锁前：AHRS：Aeron 工作异常</value>
+    <comment>"PreArm: AHRS: Aeron Unhealthy"</comment>
+  </data>
+  <data name="a78d41d59cee33af42aa6564a0792454e57dce6dc59dd4aded3d29fe89eafc4b" xml:space="preserve">
+    <value>解锁前：AHRS：检查 EK3_SRC{0}_POSXY</value>
+    <comment>"PreArm: AHRS: Check EK3_SRC{0}_POSXY"</comment>
+  </data>
+  <data name="872cbf0fd64a9b567af2b3ae9752fd452dd8242d835bd58228689fd9915f4f14" xml:space="preserve">
+    <value>解锁前：AHRS：检查 EK3_SRC{0}_POSZ</value>
+    <comment>"PreArm: AHRS: Check EK3_SRC{0}_POSZ"</comment>
+  </data>
+  <data name="8aebfbce15b9bf11845479c10b9fd1bf512dc246cb5e2381f8b32c4340af661c" xml:space="preserve">
+    <value>解锁前：AHRS：检查 EK3_SRC{0}_VELXY</value>
+    <comment>"PreArm: AHRS: Check EK3_SRC{0}_VELXY"</comment>
+  </data>
+  <data name="c0575894491db520c1acde87eb933b07579b66a414e8ce26a1130f8b163d9921" xml:space="preserve">
+    <value>解锁前：AHRS：检查 EK3_SRC{0}_VELZ</value>
+    <comment>"PreArm: AHRS: Check EK3_SRC{0}_VELZ"</comment>
+  </data>
+  <data name="abd575f3e0d4eb8e5aa48651fc283cb05a44e1ccf43c9aa1ee45664b92fb8638" xml:space="preserve">
+    <value>解锁前：AHRS：检查 EK3_SRC{0}_YAW</value>
+    <comment>"PreArm: AHRS: Check EK3_SRC{0}_YAW"</comment>
+  </data>
+  <data name="fb46c92b3a798e69e35dae20ea0943516bf1ff12b38aecdf7125a06b6cb743d9" xml:space="preserve">
+    <value>解锁前：AHRS：EK3 来源需要气压计</value>
+    <comment>"PreArm: AHRS: EK3 sources require Baro"</comment>
+  </data>
+  <data name="98346f0b1d1e43c44d45ce083b199617a5f8a67beedf0b705e511132f2b3a613" xml:space="preserve">
+    <value>解锁前：AHRS：EK3 来源需要信标</value>
+    <comment>"PreArm: AHRS: EK3 sources require Beacon"</comment>
+  </data>
+  <data name="710c0af086cbc056c300f4cbe592bd48787ae50870cb4dcfed7d8f95327b1834" xml:space="preserve">
+    <value>解锁前：AHRS：EK3 来源需要罗盘</value>
+    <comment>"PreArm: AHRS: EK3 sources require Compass"</comment>
+  </data>
+  <data name="e6f426bc0856417a1c683321f1eef06375d299819516da03b85e1c148bfd3a5e" xml:space="preserve">
+    <value>解锁前：AHRS：EK3 来源需要 GPS</value>
+    <comment>"PreArm: AHRS: EK3 sources require GPS"</comment>
+  </data>
+  <data name="2f7e5f876eeadcdd4be40a285be824aa39be46dc74a08fbf87e7ef731f597ebc" xml:space="preserve">
+    <value>解锁前：AHRS：EK3 来源需要光流</value>
+    <comment>"PreArm: AHRS: EK3 sources require OpticalFlow"</comment>
+  </data>
+  <data name="548f0d42094c45d0a8cb8681b82dcb1dbf0651429832c43c0c61abb6cced4a10" xml:space="preserve">
+    <value>解锁前：AHRS：EK3 来源需要测距仪</value>
+    <comment>"PreArm: AHRS: EK3 sources require RangeFinder"</comment>
+  </data>
+  <data name="33ddd9abfa352f9a9fa26c775426d8b3f28d0f8e345e4f9678b278f6421aec83" xml:space="preserve">
+    <value>解锁前：AHRS：EK3 来源需要视觉里程计</value>
+    <comment>"PreArm: AHRS: EK3 sources require VisualOdom"</comment>
+  </data>
+  <data name="31bbcc7a5a865f2915841a8d2161dc22c5fe31142980f19ca5fe77e7aa57df5e" xml:space="preserve">
+    <value>解锁前：AHRS：EK3 来源需要车轮编码器</value>
+    <comment>"PreArm: AHRS: EK3 sources require WheelEncoder"</comment>
+  </data>
+  <data name="6eff3c837f380bae568d4373e3126180106f29719b741ba5a57efae46540b2e8" xml:space="preserve">
+    <value>解锁前：AHRS：EK3_MAG_CAL 与 EK3_SRC1_YAW 不一致</value>
+    <comment>"PreArm: AHRS: EK3_MAG_CAL and EK3_SRC1_YAW inconsistent"</comment>
+  </data>
+  <data name="28938f4d8a220b4e756e6cd0d68b1820dd39167fd90416f05ad75f23885c2b1b" xml:space="preserve">
+    <value>解锁前：AHRS：EKF 正在开始 GPS 检查</value>
+    <comment>"PreArm: AHRS: EKF starting GPS checks"</comment>
+  </data>
+  <data name="5c599900020fc6b14c1845a633931009e6ffd1be5e10897b9a9c77d62a5357cf" xml:space="preserve">
+    <value>解锁前：AHRS：EKF3 核心 {0} 工作异常</value>
+    <comment>"PreArm: AHRS: EKF3 core {0} unhealthy"</comment>
+  </data>
+  <data name="42e2fea52c71b933c05cdc4f1d6d6cf12798185ea9237b046ae1295ae69b693a" xml:space="preserve">
+    <value>解锁前：AHRS：EKF3 尚未启动</value>
+    <comment>"PreArm: AHRS: EKF3 not started"</comment>
+  </data>
+  <data name="ba193b4844d73a9066097d5da6d5b813ca890ebee9d3c1a0c1332d4a0528aa92" xml:space="preserve">
+    <value>解锁前：AHRS：EKF3[{0}] 速度误差 {1}</value>
+    <comment>"PreArm: AHRS: EKF3[{0}] vel error {1}"</comment>
+  </data>
+  <data name="6b4fed3a219fd0d69fe01249a027bcdc8961c46701452063c4de5a958a6f0bc6" xml:space="preserve">
+    <value>解锁前：AHRS：外置 AHRS：为 EAHRS 配置的 GPS 传感器数量不正确</value>
+    <comment>"PreArm: AHRS: ExternalAHRS: Incorrect number of GPS sensors configured for EAHRS"</comment>
+  </data>
+  <data name="942ac8be32b05f346aa2bd8a7e8e0c39f04027748d3049824766cac23d4319b1" xml:space="preserve">
+    <value>解锁前：AHRS：外置 AHRS：后端无效</value>
+    <comment>"PreArm: AHRS: ExternalAHRS: Invalid backend"</comment>
+  </data>
+  <data name="9154bc104e3264800ed02ee7337d41036cca72b41833ba0de0fc840644f5e474" xml:space="preserve">
+    <value>解锁前：AHRS：外置 AHRS：未设置原点</value>
+    <comment>"PreArm: AHRS: ExternalAHRS: No origin"</comment>
+  </data>
+  <data name="415538fdfbdee527de1c4503a340b4c0d850102fdce2c28662d7b4686d160e0b" xml:space="preserve">
+    <value>解锁前：AHRS：GPS 水平精度因子 {0}（要求 2.5）</value>
+    <comment>"PreArm: AHRS: GPS HDOP {0} (needs 2.5)"</comment>
+  </data>
+  <data name="e12c8c0d02eb7b7473f8a59b7cb93e6a0e0ec491b33f5868eee6e63d5b581cc2" xml:space="preserve">
+    <value>解锁前：AHRS：GPS 漂移 {0} m（要求 {1}）</value>
+    <comment>"PreArm: AHRS: GPS drift {0}m (needs {1})"</comment>
+  </data>
+  <data name="ea7e86bfc4250730baad4642bdf475f2ab9046024f34b15b8ba3f81182ee44e1" xml:space="preserve">
+    <value>解锁前：AHRS：GPS 水平误差 {0} m（要求 {1}）</value>
+    <comment>"PreArm: AHRS: GPS horiz error {0}m (needs {1})"</comment>
+  </data>
+  <data name="e8b9ddd81654274756e96b9f224839b803d28426dd6c1b017e673227f61e3cee" xml:space="preserve">
+    <value>解锁前：AHRS：GPS 卫星数 {0}（要求 6）</value>
+    <comment>"PreArm: AHRS: GPS numsats {0} (needs 6)"</comment>
+  </data>
+  <data name="5a1060487cab261c5828da08bfdd6e2914be566703f18567cfa7f52179664d53" xml:space="preserve">
+    <value>解锁前：AHRS：GPS 速度误差 {0}（要求低于 {1}）</value>
+    <comment>"PreArm: AHRS: GPS speed error {0} (needs &lt; {1})"</comment>
+  </data>
+  <data name="8ac17abaaf766ec0077f570dd908f18fd58d68f0b6bbf5ba25d34c9f15500fe2" xml:space="preserve">
+    <value>解锁前：AHRS：GPS 垂直误差 {0} m（要求低于 {1}）</value>
+    <comment>"PreArm: AHRS: GPS vert error {0}m (needs &lt; {1})"</comment>
+  </data>
+  <data name="a43cbfe348a818e65964747019c99e3ffc0065dab856ba657444e6b05d7a3647" xml:space="preserve">
+    <value>解锁前：AHRS：GPS 垂向速度 {0} m/s（要求 {1}）</value>
+    <comment>"PreArm: AHRS: GPS vertical speed {0}m/s (needs {1})"</comment>
+  </data>
+  <data name="a46780a2655f479006deb6cb9b98a4d3a21f492ff5abb2191a1e4d9b6bcc9cf5" xml:space="preserve">
+    <value>解锁前：AHRS：GSOF 外置 AHRS：数据已过期</value>
+    <comment>"PreArm: AHRS: GSOF ExternalAHRS: data is stale"</comment>
+  </data>
+  <data name="faeeac7607e10fb4057f143ca9792ade86dc8a44b70ca562a1363ec8ca229a7b" xml:space="preserve">
+    <value>解锁前：AHRS：GSOF 外置 AHRS：滤波器工作异常</value>
+    <comment>"PreArm: AHRS: GSOF ExternalAHRS: filter is unhealthy"</comment>
+  </data>
+  <data name="dddc3eacaa5252a50e006dc81aaea553b1f6d3250dee32d1658af66445bd6d66" xml:space="preserve">
+    <value>解锁前：AHRS：GSOF 外置 AHRS：尚未初始化</value>
+    <comment>"PreArm: AHRS: GSOF ExternalAHRS: not initialised"</comment>
+  </data>
+  <data name="df5864f878bf25176e13c62f9d5ad25fa55ad35e9e697c97d76c2446fbf133a5" xml:space="preserve">
+    <value>解锁前：AHRS：GSOF 外置 AHRS：工作异常</value>
+    <comment>"PreArm: AHRS: GSOF ExternalAHRS: unhealthy"</comment>
+  </data>
+  <data name="d8035041dd574770c71adc1c6fe6d1ac4c31891fd30abf4f4ad822f9ef3438b9" xml:space="preserve">
+    <value>解锁前：AHRS：InertialLabs 数据未更新</value>
+    <comment>"PreArm: AHRS: InertialLabs not up to date"</comment>
+  </data>
+  <data name="88e3b2a7f8ba4d1ac06a1eefe15f1f32c2ee2448bc32d7063700fada6031dea6" xml:space="preserve">
+    <value>解锁前：AHRS：InertialLabs 设置失败</value>
+    <comment>"PreArm: AHRS: InertialLabs setup failed"</comment>
+  </data>
+  <data name="f5235f7ed0c81863ce5c2f4e046e5a87322e1c3e2cb7d46921c4d77be514d81f" xml:space="preserve">
+    <value>解锁前：AHRS：InertialLabs 工作异常</value>
+    <comment>"PreArm: AHRS: InertialLabs unhealthy"</comment>
+  </data>
+  <data name="33c154bb57eb66f5992583e956390015afb519c65791f78eb911dc35046499cb" xml:space="preserve">
+    <value>解锁前：AHRS：LORD 滤波器未运行</value>
+    <comment>"PreArm: AHRS: LORD filter not running"</comment>
+  </data>
+  <data name="fae7a98e3e03e04976a3d1a6eb00ef72cd012cca078b95756ca9b2266373d237" xml:space="preserve">
+    <value>解锁前：AHRS：LORD 未获得 GPS 定位</value>
+    <comment>"PreArm: AHRS: LORD no GPS lock"</comment>
+  </data>
+  <data name="5f4d8a3c361bd6f4cad6717ec606779f28dd287fade1f0a32e48c54affad2fae" xml:space="preserve">
+    <value>解锁前：AHRS：LORD 工作异常</value>
+    <comment>"PreArm: AHRS: LORD unhealthy"</comment>
+  </data>
+  <data name="a5edd17b3bb9340c43acdb5c671691f2752db05e886474babba154a6cec086c1" xml:space="preserve">
+    <value>解锁前：AHRS：磁航向误差 x={0} y={1}</value>
+    <comment>"PreArm: AHRS: Mag yaw error x={0} y={1}"</comment>
+  </data>
+  <data name="bf55d7a5f1424bed0bf420d681f08fe2b37ade8de103a40ae4a42576c3592893" xml:space="preserve">
+    <value>解锁前：AHRS：MicroStrain5 滤波器未运行</value>
+    <comment>"PreArm: AHRS: MicroStrain5 filter not running"</comment>
+  </data>
+  <data name="6b0d641c7ff73977f8b617d5ed79009c2db531c7979530866927ef09ffb116b4" xml:space="preserve">
+    <value>解锁前：AHRS：MicroStrain5 未获得 GPS 定位</value>
+    <comment>"PreArm: AHRS: MicroStrain5 no GPS lock"</comment>
+  </data>
+  <data name="ad875582504409ec049709835ac17982608376f605fe709bb639709c1ce3221e" xml:space="preserve">
+    <value>解锁前：AHRS：MicroStrain5 工作异常</value>
+    <comment>"PreArm: AHRS: MicroStrain5 unhealthy"</comment>
+  </data>
+  <data name="b5312342868be29db950cd8cbc802a54c63c212dbedb3a67c34cf4b570c02cd9" xml:space="preserve">
+    <value>解锁前：AHRS：MicroStrain7 外置 AHRS：数据已过期</value>
+    <comment>"PreArm: AHRS: MicroStrain7 ExternalAHRS: data is stale"</comment>
+  </data>
+  <data name="435227bb3fc80dc338cef631a9e32486f4861c8518cf348fdeefd055ddcec4e4" xml:space="preserve">
+    <value>解锁前：AHRS：MicroStrain7 外置 AHRS：滤波器工作异常</value>
+    <comment>"PreArm: AHRS: MicroStrain7 ExternalAHRS: filter is unhealthy"</comment>
+  </data>
+  <data name="78dfc1d70d5eb1927d15fbfa5c3bec608a760537205c1a4fd58f64871f6f737a" xml:space="preserve">
+    <value>解锁前：AHRS：MicroStrain7 外置 AHRS：任一 GPS 缺少三维定位</value>
+    <comment>"PreArm: AHRS: MicroStrain7 ExternalAHRS: missing 3D GPS fix on either GPS"</comment>
+  </data>
+  <data name="7e12d03242577c4cc281992204b6bcbb84948b5bfca73010cb83daf7fdd94348" xml:space="preserve">
+    <value>解锁前：AHRS：MicroStrain7 外置 AHRS：尚未初始化</value>
+    <comment>"PreArm: AHRS: MicroStrain7 ExternalAHRS: not initialised"</comment>
+  </data>
+  <data name="305136bacef18e6b7d6d89b1442795b051b67bf887d0443b75060e6c1a946758" xml:space="preserve">
+    <value>解锁前：AHRS：MicroStrain7 滤波器未运行</value>
+    <comment>"PreArm: AHRS: MicroStrain7 filter not running"</comment>
+  </data>
+  <data name="c03b8399b5736d648d010e0fd92af8b97b83d2b47b92ea2993635a7b4dbfd427" xml:space="preserve">
+    <value>解锁前：AHRS：MicroStrain7 未获得 GPS 定位</value>
+    <comment>"PreArm: AHRS: MicroStrain7 no GPS lock"</comment>
+  </data>
+  <data name="137eb395c77f81eeb39a34728a4cece3444c0dc575c6aeba986e9f5668e3f673" xml:space="preserve">
+    <value>解锁前：AHRS：MicroStrain7 工作异常</value>
+    <comment>"PreArm: AHRS: MicroStrain7 unhealthy"</comment>
+  </data>
+  <data name="92d3939034796059f825a3b3c41f5bc4abdc0e1acebe8707768e9de2a3cd17a7" xml:space="preserve">
+    <value>解锁前：AHRS：工作异常</value>
+    <comment>"PreArm: AHRS: Not healthy"</comment>
+  </data>
+  <data name="e12880b97011fc5e080f4abe569f38a41a80408ebb92fca734a9c22da96b6f6a" xml:space="preserve">
+    <value>解锁前：AHRS：SBG 设置失败</value>
+    <comment>"PreArm: AHRS: SBG setup failed"</comment>
+  </data>
+  <data name="c6803cb758a6dc08f882d7501b0ccd7478c63fcaf3fc22a3a9b0d709d8bd86e3" xml:space="preserve">
+    <value>解锁前：AHRS：SBG 工作异常</value>
+    <comment>"PreArm: AHRS: SBG unhealthy"</comment>
+  </data>
+  <data name="6b7ad74033db4359a5e95d6e39697abbdeb0e524c0394260a9b34f013b56e1bc" xml:space="preserve">
+    <value>解锁前：AHRS：SensAItion 正在对准</value>
+    <comment>"PreArm: AHRS: SensAItion Aligning"</comment>
+  </data>
+  <data name="d3851b3a2cc142a23a6b2b7e16882d04a576512ef4fe31f3a0d8bac22c9ff581" xml:space="preserve">
+    <value>解锁前：AHRS：SensAItion 工作异常</value>
+    <comment>"PreArm: AHRS: SensAItion Unhealthy"</comment>
+  </data>
+  <data name="f43f39b89c4a6300dd0948fc0def227fd6db7466c1ba7e9273f2b68e6874624a" xml:space="preserve">
+    <value>解锁前：AHRS：VectorNav 未获得 GPS1 定位</value>
+    <comment>"PreArm: AHRS: VectorNav no GPS1 lock"</comment>
+  </data>
+  <data name="00f52138c0bf2c7bdd4e4bd8a2f54795b82c4c29d5c93ca9eddd6a63c7f3a546" xml:space="preserve">
+    <value>解锁前：AHRS：VectorNav 未获得 GPS2 定位</value>
+    <comment>"PreArm: AHRS: VectorNav no GPS2 lock"</comment>
+  </data>
+  <data name="4ebde88abcd3cc1418f367fbea6104fde4f920cb8e3d331b6a541092696e8a89" xml:space="preserve">
+    <value>解锁前：AHRS：VectorNav 设置失败</value>
+    <comment>"PreArm: AHRS: VectorNav setup failed"</comment>
+  </data>
+  <data name="2b11d18ba65e6b11734cb6a2a4e844ea1ce416921db21822eeb41bd841271899" xml:space="preserve">
+    <value>解锁前：AHRS：VectorNav 工作异常</value>
+    <comment>"PreArm: AHRS: VectorNav unhealthy"</comment>
+  </data>
+  <data name="37813fa33e889fcbd7fbc645d3b45540e56cd41b1169e74e2c9b7130936d52ae" xml:space="preserve">
+    <value>解锁前：AHRS：正在等待三维定位</value>
+    <comment>"PreArm: AHRS: Waiting for 3D fix"</comment>
+  </data>
+  <data name="318bd56141876c6aba0a9e2de7f96d6eaee573aad6092fdeed13b047bb59f390" xml:space="preserve">
+    <value>解锁前：AHRS：未使用配置的 AHRS 后端</value>
+    <comment>"PreArm: AHRS: not using configured AHRS type"</comment>
   </data>
   <data name="adc9144af2ba3b43a80776658469a372cf8484276fb84bd48074631bc7fd0555" xml:space="preserve">
     <value>解锁前：AHRS 正在等待返航点</value>
@@ -19947,9 +21091,41 @@ VLAN 标记</value>
     <value>解锁前：继电器模块不可用</value>
     <comment>"PreArm: AP_Relay not available"</comment>
   </data>
+  <data name="0703d7d99aa72bd270d89da0f4b6ee6e26b8aa76c4b7a77f4434d3195d7e4b3a" xml:space="preserve">
+    <value>解锁前：自转降落：无法访问 RPM</value>
+    <comment>"PreArm: AROT: Can't access RPM"</comment>
+  </data>
+  <data name="47b7278f5a79daa565e02bf36db512bc455c38fd007f3699d25503bb3ccebbd4" xml:space="preserve">
+    <value>解锁前：自转降落：未配置 H_RSC_AROT_*</value>
+    <comment>"PreArm: AROT: H_RSC_AROT_* not configured"</comment>
+  </data>
+  <data name="e552687a15cf404e25caed4ed360b5bf34f8aa2ba3431353913bc5d2bb625699" xml:space="preserve">
+    <value>解锁前：自转降落：RPM 实例小于 0</value>
+    <comment>"PreArm: AROT: RPM instance &lt;0"</comment>
+  </data>
+  <data name="9e0d6cbaa5616c927d74321e8d6b0a7da8f53df2d5200a004ac37f55fa639010" xml:space="preserve">
+    <value>解锁前：自转降落：RPM {0} 未启用</value>
+    <comment>"PreArm: AROT: RPM{0} not enabled"</comment>
+  </data>
   <data name="c65fa9f4840938dcc6caf088600ea09bf7509c2887a00fb46bf48ee85195e63e" xml:space="preserve">
     <value>解锁前：ARSPD_FBW_MIN 过低（{0} &lt; {1}）</value>
     <comment>"PreArm: ARSPD_FBW_MIN too low ({0} &lt; {1})"</comment>
+  </data>
+  <data name="02544a927737a903949fc4ddadfddfc8dcb56ca4d22cb2bb5173bfd6c74b4904" xml:space="preserve">
+    <value>解锁前：AUTO：缺少起飞航点</value>
+    <comment>"PreArm: AUTO missing takeoff waypoint"</comment>
+  </data>
+  <data name="62fc0370177e86f456bd10d45e85f3b4c45ba7f94d93635af0d30304b77f9ec2" xml:space="preserve">
+    <value>解锁前：AUTO：当前并非垂直起飞</value>
+    <comment>"PreArm: AUTO not in VTOL takeoff"</comment>
+  </data>
+  <data name="6368b2334e11e762bc9d1225059460c4b1d7751f45e13dd5b4a1cda567ccdfe9" xml:space="preserve">
+    <value>解锁前：AUTOTUNE：当前并非 Q 模式</value>
+    <comment>"PreArm: AUTOTUNE not Q mode"</comment>
+  </data>
+  <data name="73b63423645bdbcd25a8f311bd459850ccf721e0e50032f449c1350470b50c6f" xml:space="preserve">
+    <value>解锁前：AVOID_ADSB：当前并非 Q 模式</value>
+    <comment>"PreArm: AVOID_ADSB not Q mode"</comment>
   </data>
   <data name="e1e984129c311d54d1cd700f465027e9400f931ed13e50dad52412ded95df93f" xml:space="preserve">
     <value>解锁前：加速度计已校准，需重启飞控</value>
@@ -19962,6 +21138,10 @@ VLAN 标记</value>
   <data name="7cd28548084f68e533a2ad586c69a36c185efbb7e5ce370cf7bf9fce23d4aa8f" xml:space="preserve">
     <value>解锁前：加速度计状态异常</value>
     <comment>"PreArm: Accels not healthy"</comment>
+  </data>
+  <data name="e28c14d87d2b20b2fa6058fcf9bdb4e647d4507a3e63183ce82ee49fdf574d4f" xml:space="preserve">
+    <value>解锁前：Acro：当前并非 Q 模式</value>
+    <comment>"PreArm: Acro not Q mode"</comment>
   </data>
   <data name="edf095ae238e2b94f2afc385d157a1a99a5bb92126536ddd2820a78726234f89" xml:space="preserve">
     <value>解锁前：空速计：{0} 需要在飞行前校准</value>
@@ -19979,9 +21159,69 @@ VLAN 标记</value>
     <value>解锁前：高度估计与气压计高度相差过大</value>
     <comment>"PreArm: Altitude disparity"</comment>
   </data>
+  <data name="d905d4e591fa7fd32ec1194a5ef6a42f0b2856ef4e263bdd0353b33c623e973a" xml:space="preserve">
+    <value>解锁前：Auto：缺少起飞航点</value>
+    <comment>"PreArm: Auto missing takeoff waypoint"</comment>
+  </data>
+  <data name="2b02f490011559a989e3809943fcbb9cee6cecb3de1af7fa9b7192c21ee80d10" xml:space="preserve">
+    <value>解锁前：Auto：当前并非垂直起飞</value>
+    <comment>"PreArm: Auto not in VTOL takeoff"</comment>
+  </data>
+  <data name="d8a6c12c5f3b628880ea78695ebbccf9b90d1be52074bb22626351abe8af0b12" xml:space="preserve">
+    <value>解锁前：Autoland：当前并非 Q 模式</value>
+    <comment>"PreArm: Autoland not Q mode"</comment>
+  </data>
+  <data name="97beff95e07dd8976fe91e565b714b6e3a0687f14efa64bb91fd20cecfb4ff20" xml:space="preserve">
+    <value>解锁前：Autotune：当前并非 Q 模式</value>
+    <comment>"PreArm: Autotune not Q mode"</comment>
+  </data>
   <data name="c268f9e4a8a42e80804996556d54169c6a082cc675be981fdd7b7bd2b1c9fa2a" xml:space="preserve">
     <value>解锁前：辅助解锁授权被拒绝</value>
     <comment>"PreArm: Auxiliary authorisation refused"</comment>
+  </data>
+  <data name="0d1e6a703a918f657d1f420b9ee70f7edeb4fa37d9cef4dfe35b8db66e816195" xml:space="preserve">
+    <value>解锁前：Avoid ADSB：当前并非 Q 模式</value>
+    <comment>"PreArm: Avoid ADSB not Q mode"</comment>
+  </data>
+  <data name="1be31c2091d3f8a42d94a8f5c4dbebd6eb123a59f1a7a2c4ef8589ee6b40550e" xml:space="preserve">
+    <value>解锁前：BTN_PIN{0}={1} 无效</value>
+    <comment>"PreArm: BTN_PIN{0}={1} invalid"</comment>
+  </data>
+  <data name="95bb0d784324a033030bd552fc0fba115c9d1aeda893560d139beb1a6bfa06a4" xml:space="preserve">
+    <value>解锁前：BTN_PIN{0}={1}，请将 SERVO{2}_FUNCTION 设为 -1</value>
+    <comment>"PreArm: BTN_PIN{0}={1}, set SERVO{2}_FUNCTION=-1"</comment>
+  </data>
+  <data name="89451c809e48e5fc5835ec3a6b11cbd06af462bf1e72742278a3e3e67a490e93" xml:space="preserve">
+    <value>解锁前：参数无效：ATC_ANGLE_MAX 必须大于或等于 10 且小于或等于 80</value>
+    <comment>"PreArm: Bad parameter: ATC_ANGLE_MAX must be &gt;= 10 and &lt;= 80"</comment>
+  </data>
+  <data name="657534d4065df9b9664b864818eb8d3842637b9c9e2fabc367b870e807593e77" xml:space="preserve">
+    <value>解锁前：参数无效：ATC_{0} 必须大于 0</value>
+    <comment>"PreArm: Bad parameter: ATC_{0} must be &gt; 0"</comment>
+  </data>
+  <data name="40e003d25eb9b7dc013c67fee013a2750b534a740bfb8e0dfa56af03c1c9f7d4" xml:space="preserve">
+    <value>解锁前：参数无效：ATC_{0} 必须大于或等于 0</value>
+    <comment>"PreArm: Bad parameter: ATC_{0} must be &gt;= 0"</comment>
+  </data>
+  <data name="1f0c37f0e89adf45bbd0138100ca17705f5743d147e79e2f48587dddacf95737" xml:space="preserve">
+    <value>解锁前：参数无效：PSC_{0} 必须大于 0</value>
+    <comment>"PreArm: Bad parameter: PSC_{0} must be &gt; 0"</comment>
+  </data>
+  <data name="b44c21382f8918b36c47eb91016484afac76f122924f6d7c071100c1d2ed59fc" xml:space="preserve">
+    <value>解锁前：参数无效：Q_A_ANGLE_MAX 必须大于或等于 10 且小于或等于 80</value>
+    <comment>"PreArm: Bad parameter: Q_A_ANGLE_MAX must be &gt;= 10 and &lt;= 80"</comment>
+  </data>
+  <data name="2a41709777ed1800f3809a325d8b13b8d10069b0c713857781b5a29eb2773f1c" xml:space="preserve">
+    <value>解锁前：参数无效：Q_A_{0} 必须大于 0</value>
+    <comment>"PreArm: Bad parameter: Q_A_{0} must be &gt; 0"</comment>
+  </data>
+  <data name="4aecd4d5ed4fe312eca976eef7a5e417f0aab3b92b4fc35473101ec2c01700d3" xml:space="preserve">
+    <value>解锁前：参数无效：Q_A_{0} 必须大于或等于 0</value>
+    <comment>"PreArm: Bad parameter: Q_A_{0} must be &gt;= 0"</comment>
+  </data>
+  <data name="9658708933b29a8128ab0839c30b6e4f8d3b74953fbeb95d220548ad1231deb5" xml:space="preserve">
+    <value>解锁前：参数无效：Q_P_{0} 必须大于 0</value>
+    <comment>"PreArm: Bad parameter: Q_P_{0} must be &gt; 0"</comment>
   </data>
   <data name="e5124d658a736aa8ca42ad42e58910a4f8064929cfe6d1207ccdcbbfcbf6e75f" xml:space="preserve">
     <value>解锁前：气压计：GPS 高度误差 {0} m（参见 BARO_ALTERR_MAX）</value>
@@ -19999,9 +21239,57 @@ VLAN 标记</value>
     <value>解锁前：电池失效保护已触发</value>
     <comment>"PreArm: Battery failsafe"</comment>
   </data>
+  <data name="fb2147494cf93be1c80a1a6a4c30eef1128273f68d891b4da446fa310a8b20b9" xml:space="preserve">
+    <value>解锁前：电池 {0}：低于最低解锁容量</value>
+    <comment>"PreArm: Battery {0} below minimum arming capacity"</comment>
+  </data>
+  <data name="08adc53ce3ac01bb53b409bf88c0f7aeb0b89378d79d06baead3840fbcff1313" xml:space="preserve">
+    <value>解锁前：电池 {0}：低于最低解锁电压</value>
+    <comment>"PreArm: Battery {0} below minimum arming voltage"</comment>
+  </data>
+  <data name="931dc55956d7847b4e6ab1819b080899ae265b6b939ff471cd8f7f2c0172a60d" xml:space="preserve">
+    <value>解锁前：电池 {0}：严重容量保护阈值大于或等于低容量保护阈值</value>
+    <comment>"PreArm: Battery {0} capacity failsafe critical &gt;= low"</comment>
+  </data>
+  <data name="1e5d9202871f4e7ac39d24f4250c0cc3acffbc3413298cbadc347ed311a4ea6d" xml:space="preserve">
+    <value>解锁前：电池 {0}：触发严重低容量失效保护</value>
+    <comment>"PreArm: Battery {0} critical capacity failsafe"</comment>
+  </data>
+  <data name="aa6e2c38f1d8a62a6e0ab07e3c19ba6b3dff47c64677b20d33772842dfff4f66" xml:space="preserve">
+    <value>解锁前：电池 {0}：触发严重低电压失效保护</value>
+    <comment>"PreArm: Battery {0} critical voltage failsafe"</comment>
+  </data>
+  <data name="666ffb6efe7731b07424007613e49c902278b9da56f4396dad81e33fc287488b" xml:space="preserve">
+    <value>解锁前：电池 {0}：不支持 BATTERY_SUM 功能</value>
+    <comment>"PreArm: Battery {0} feature BATTERY_SUM not available"</comment>
+  </data>
+  <data name="6a11d36de9d8a1a8c976ffe90d9be95d7737af1f2cc3aad76371ad3db37157ac" xml:space="preserve">
+    <value>解锁前：电池 {0}：触发低容量失效保护</value>
+    <comment>"PreArm: Battery {0} low capacity failsafe"</comment>
+  </data>
+  <data name="d6a565c8361903145d7d2fd75191816814c283071b073ac3788646858db58eba" xml:space="preserve">
+    <value>解锁前：电池 {0}：触发低电压失效保护</value>
+    <comment>"PreArm: Battery {0} low voltage failsafe"</comment>
+  </data>
+  <data name="f336672094aec6241abe1e14aed47c973833fe99e3de6eb78065bc4a838861dd" xml:space="preserve">
+    <value>解锁前：电池 {0}：工作异常</value>
+    <comment>"PreArm: Battery {0} unhealthy"</comment>
+  </data>
+  <data name="70f7581aae805879d2d3563b9a76d2da15651062c38bbdb1bcec229a75e0aef8" xml:space="preserve">
+    <value>解锁前：BendyRuler 避障需要重启</value>
+    <comment>"PreArm: BendyRuler OA requires reboot"</comment>
+  </data>
   <data name="e6f169ab82c571491d96e15fe0edd430eaedf4298fba8c1d330197c1266dbefe" xml:space="preserve">
     <value>解锁前：飞控板电压 {0}v 超出 {1}-{2}v 范围</value>
     <comment>"PreArm: Board ({0}v) out of range {1}-{2}v"</comment>
+  </data>
+  <data name="7beb6d5b9c0080e1585a8a5c4e6565be13741b81c0a2607747e1fecb148f3446" xml:space="preserve">
+    <value>解锁前：CIRCLE：当前并非 Q 模式</value>
+    <comment>"PreArm: CIRCLE not Q mode"</comment>
+  </data>
+  <data name="cb9b9cbcd2c22aaf22776a81ac3b7ddd482b01bb371bdff46d1c3d8347cfc481" xml:space="preserve">
+    <value>解锁前：CRUISE：当前并非 Q 模式</value>
+    <comment>"PreArm: CRUISE not Q mode"</comment>
   </data>
   <data name="2a705c675eed03796a6c109333b7a65bd89141f6635631d024a6cb6fa1c11d1f" xml:space="preserve">
     <value>解锁前：摄像头尚未就绪</value>
@@ -20055,6 +21343,14 @@ VLAN 标记</value>
     <value>解锁前：降落伞未配置继电器</value>
     <comment>"PreArm: Chute has no relay"</comment>
   </data>
+  <data name="267039f85cebbdd3ba4ef5807ad3f5fbd0015bee39e43caf98d788d9d1748a03" xml:space="preserve">
+    <value>解锁前：圆形围栏的 FENCE_MARGIN 小于 FENCE_RADIUS</value>
+    <comment>"PreArm: Circle FENCE_MARGIN is less than FENCE_RADIUS"</comment>
+  </data>
+  <data name="e75de16b42b6765a67106c4447261d0e257d902d5641e75ebff2e10f1506e700" xml:space="preserve">
+    <value>解锁前：Circle：当前并非 Q 模式</value>
+    <comment>"PreArm: Circle not Q mode"</comment>
+  </data>
   <data name="1739947d110773ce0754b9ed3a7d10758149ffbc77d20180943752649ea8e7dc" xml:space="preserve">
     <value>解锁前：总距低于失效保护阈值</value>
     <comment>"PreArm: Collective below failsafe"</comment>
@@ -20067,6 +21363,10 @@ VLAN 标记</value>
     <value>解锁前：罗盘正在校准</value>
     <comment>"PreArm: Compass calibration running"</comment>
   </data>
+  <data name="63275d730363f33acdb6f93e709b844bf6945a5bd8626a36ae18181c15010cee" xml:space="preserve">
+    <value>解锁前：罗盘尚未校准</value>
+    <comment>"PreArm: Compass not calibrated"</comment>
+  </data>
   <data name="a6cda9bd67f72cdf37f084e699b122cbc869072452779bf45330d0778f655121" xml:space="preserve">
     <value>解锁前：罗盘状态异常</value>
     <comment>"PreArm: Compass not healthy"</comment>
@@ -20074,6 +21374,14 @@ VLAN 标记</value>
   <data name="aa8d99fdd0ea104137d96722b8630fee366c40080b7d96aba470e442da45871e" xml:space="preserve">
     <value>解锁前：罗盘偏移量过大</value>
     <comment>"PreArm: Compass offsets too high"</comment>
+  </data>
+  <data name="2ca711faed599a580a45160ade7c5effcdc7053eb9e2e55d5d7298241e247db1" xml:space="preserve">
+    <value>解锁前：更改罗盘顺序后需要重启</value>
+    <comment>"PreArm: Compass order change requires reboot"</comment>
+  </data>
+  <data name="ca7883c7e06d3db1ea37efb88dadd7b2bcd99356449ac1b2623fbeb8aebc73ca" xml:space="preserve">
+    <value>解锁前：未找到罗盘 {0}</value>
+    <comment>"PreArm: Compass {0} not found"</comment>
   </data>
   <data name="fa82841a78b8b28ad8398416f72f4fba17c611d032f97b1c47c1800da74a18ed" xml:space="preserve">
     <value>解锁前：罗盘 {0} 状态异常</value>
@@ -20087,6 +21395,14 @@ VLAN 标记</value>
     <value>解锁前：检测到崩溃转储数据</value>
     <comment>"PreArm: CrashDump data detected"</comment>
   </data>
+  <data name="56b82117bc4d7929ddbc43f4e3f72fdc2ec8a615df05cc43d5ec202e48c9e630" xml:space="preserve">
+    <value>解锁前：Cruise：当前并非 Q 模式</value>
+    <comment>"PreArm: Cruise not Q mode"</comment>
+  </data>
+  <data name="fcb6d8659e3f972b24fc9fa2f15af57c188869f536031ab052037d16b888a7ec" xml:space="preserve">
+    <value>解锁前：Dijkstra 避障需要重启</value>
+    <comment>"PreArm: Dijkstra OA requires reboot"</comment>
+  </data>
   <data name="8e65b6e2aefe35636ba0ecd8025fcbf82dd2defa36c51386e00f0b6a4582c38c" xml:space="preserve">
     <value>解锁前：锁定开关已开启</value>
     <comment>"PreArm: Disarm Switch on"</comment>
@@ -20094,6 +21410,10 @@ VLAN 标记</value>
   <data name="a92d531085f42d837cd9add69a5a9b9b086d39444e0231a9fe5c7de418983d83" xml:space="preserve">
     <value>解锁前：正在下载日志</value>
     <comment>"PreArm: Downloading logs"</comment>
+  </data>
+  <data name="009c093d4634f3ceb455ac6b37fd752f6b60414ecd4861a7e04104284b7906aa" xml:space="preserve">
+    <value>解锁前：DroneCAN：节点 {0} 工作异常！</value>
+    <comment>"PreArm: DroneCAN: Node {0} unhealthy!"</comment>
   </data>
   <data name="e5a74090e09e09ef126f6976e9dc01ad070d00918a46f4a7c1b64b6014ee89e7" xml:space="preserve">
     <value>解锁前：辅助开关选项重复</value>
@@ -20119,6 +21439,10 @@ VLAN 标记</value>
     <value>解锁前：EKF 位置估计方差过大</value>
     <comment>"PreArm: EKF position variance"</comment>
   </data>
+  <data name="e761b386c6a4fef5834f3a7f54f7ba6131bbffd6f7a2203757fd2361b11f4f26" xml:space="preserve">
+    <value>解锁前：EKF 正在开始 GPS 检查</value>
+    <comment>"PreArm: EKF starting GPS checks"</comment>
+  </data>
   <data name="4e44f345825058fe8fa453e5d1c7914f6713512e50cdc379f7c22801894638f6" xml:space="preserve">
     <value>解锁前：EKF 速度估计方差过大</value>
     <comment>"PreArm: EKF velocity variance"</comment>
@@ -20126,6 +21450,18 @@ VLAN 标记</value>
   <data name="83d2deae27e12ead997c88697263a79ea6f7137b881a30aab641ca9b298c9dc8" xml:space="preserve">
     <value>解锁前：EKF 与返航点位置估计偏差过大</value>
     <comment>"PreArm: EKF-home variance"</comment>
+  </data>
+  <data name="9865058bc0fcea040dfc4d603da7bceac4b3930c3520623e73953c98e44aa122" xml:space="preserve">
+    <value>解锁前：EKF3 仍在初始化</value>
+    <comment>"PreArm: EKF3 still initialising"</comment>
+  </data>
+  <data name="6f5bce8fe10bd9f90b98fc65d7d7c62efed66ccecf6f5f68c0332a79c24811ba" xml:space="preserve">
+    <value>解锁前：FBWA：当前并非 Q 模式</value>
+    <comment>"PreArm: FBWA not Q mode"</comment>
+  </data>
+  <data name="1684763f26b68da8abd8a0acd39969d1aa30cdc8506556f9eaf3175572fc3d9b" xml:space="preserve">
+    <value>解锁前：FBWB：当前并非 Q 模式</value>
+    <comment>"PreArm: FBWB not Q mode"</comment>
   </data>
   <data name="659640f8f5bb4e78a315bbb397d2eff05cdab189ceeb4e89604e75f0792fd7c2" xml:space="preserve">
     <value>解锁前：FENCE_ALT_MAX 小于 FENCE_ALT_MIN</value>
@@ -20139,6 +21475,54 @@ VLAN 标记</value>
     <value>解锁前：FENCE_MARGIN 过大</value>
     <comment>"PreArm: FENCE_MARGIN too big"</comment>
   </data>
+  <data name="cd8a4bd1301de391e304465b1125f5f7970f2c63efa924b141fd5721d38b08cf" xml:space="preserve">
+    <value>解锁前：FETtec：电机掩码无效</value>
+    <comment>"PreArm: FETtec: Invalid motor mask"</comment>
+  </data>
+  <data name="c798d5eb1e6b63b44d4026f1b527aa1975efde99a76f30e0df9d4d0ea58817c5" xml:space="preserve">
+    <value>解锁前：FETtec：极数 {0} 无效</value>
+    <comment>"PreArm: FETtec: Invalid pole count {0}"</comment>
+  </data>
+  <data name="c0616736dc89fc0cf9ca192ed9be550625ca028837d6825af39564e4f802f00e" xml:space="preserve">
+    <value>解锁前：FETtec：没有 UART</value>
+    <comment>"PreArm: FETtec: No uart"</comment>
+  </data>
+  <data name="13166ecce335b515d999cde547d637decabf395ca3846e4248fa2e809c416da8" xml:space="preserve">
+    <value>解锁前：FETtec：尚未初始化</value>
+    <comment>"PreArm: FETtec: Not initialised"</comment>
+  </data>
+  <data name="2091f39d498841f7d4735e98dda7cfe72b8dbd84ef3404c54359e5a8c3181a58" xml:space="preserve">
+    <value>解锁前：FETtec：{1} 个电调中有 {0} 个未运行</value>
+    <comment>"PreArm: FETtec: {0} of {1} ESCs are not running"</comment>
+  </data>
+  <data name="c61081f5722962e07dbbe72ebf11d26d353845342c795785d65fd30e16effdac" xml:space="preserve">
+    <value>解锁前：FETtec：{1} 个电调中有 {0} 个未发送遥测</value>
+    <comment>"PreArm: FETtec: {0} of {1} ESCs are not sending telemetry"</comment>
+  </data>
+  <data name="eb9d8f20647852d0479003868eaae44ed29d49bd40e2012991a762a83990a3a2" xml:space="preserve">
+    <value>解锁前：FFT 正在校准噪声</value>
+    <comment>"PreArm: FFT calibrating noise"</comment>
+  </data>
+  <data name="d216a03174bdb7376920bedb0aa0d3b14d49ca19dfd953fd261e11422d11933d" xml:space="preserve">
+    <value>解锁前：FFT 配置 MAXHZ {0} Hz 超过 {1} Hz</value>
+    <comment>"PreArm: FFT config MAXHZ {0}Hz &gt; {1}Hz"</comment>
+  </data>
+  <data name="081afb91a0e9c77fbbf9407e64f41a1aebf86a180838848e772132f1c4d49c7d" xml:space="preserve">
+    <value>解锁前：FFT 自检失败，最大误差为 {0} Hz</value>
+    <comment>"PreArm: FFT self-test failed, max error {0}Hz"</comment>
+  </data>
+  <data name="4797b1c79fa6f304a9315e1d1a13c837af042823533ac1bc3a804d6ab63e7fd6" xml:space="preserve">
+    <value>解锁前：FFT 仍在分析</value>
+    <comment>"PreArm: FFT still analyzing"</comment>
+  </data>
+  <data name="2863a76c31cec2e31d57b6bd70f582344f196ae888ff5cc2cea9b10fc24063ef" xml:space="preserve">
+    <value>解锁前：FLY_BY_WIRE_A：当前并非 Q 模式</value>
+    <comment>"PreArm: FLY_BY_WIRE_A not Q mode"</comment>
+  </data>
+  <data name="8f82a3f9e1433599118ca353257a7898aaf1081b1ece79626274a7514b5114b1" xml:space="preserve">
+    <value>解锁前：FLY_BY_WIRE_B：当前并非 Q 模式</value>
+    <comment>"PreArm: FLY_BY_WIRE_B not Q mode"</comment>
+  </data>
   <data name="886d92bf886603eecb6493946dbafa60e82c958eb131c34f0fab7e0f4df7074d" xml:space="preserve">
     <value>解锁前：FS_GCS_ENABLE=2 已移除，请查看 FS_OPTIONS</value>
     <comment>"PreArm: FS_GCS_ENABLE=2 removed, see FS_OPTIONS"</comment>
@@ -20147,9 +21531,21 @@ VLAN 标记</value>
     <value>解锁前：FS_LONG_TIMEOUT 小于 FS_SHORT_TIMEOUT</value>
     <comment>"PreArm: FS_LONG_TIMEOUT &lt; FS_SHORT_TIMEOUT"</comment>
   </data>
+  <data name="23fdd7bb9eb0d036dee5c935644629f4a142c5c7389582eb2b5bfca4250cd3b8" xml:space="preserve">
+    <value>解锁前：无法打开 APM/mission.stg</value>
+    <comment>"PreArm: Failed to open APM/mission.stg"</comment>
+  </data>
   <data name="4ba39b6e5bc7bda84cffcc1424f1d1996374eb369a2a8c7d1e5edf6ab8135e0c" xml:space="preserve">
     <value>解锁前：无法打开围栏存储</value>
     <comment>"PreArm: Failed to open fence storage"</comment>
+  </data>
+  <data name="cbcccdcf632e5d58d95ee65a56cce0da7180279b471e38eb8e5387c899704086" xml:space="preserve">
+    <value>解锁前：无法打开 mission.stg</value>
+    <comment>"PreArm: Failed to open mission.stg"</comment>
+  </data>
+  <data name="6e8fc871214cf50dd960925a609497d00f34b21ee5dd6e1fadb68e6f4ab47cdf" xml:space="preserve">
+    <value>解锁前：围栏已启用，需要三维定位</value>
+    <comment>"PreArm: Fence enabled, need 3D Fix"</comment>
   </data>
   <data name="4a795bae0f21a589ebb6a83b845e5397b3bd64240c409b13bcc81b010a55f32e" xml:space="preserve">
     <value>解锁前：围栏已启用，需要位置估计</value>
@@ -20171,17 +21567,49 @@ VLAN 标记</value>
     <value>解锁前：地面站失联保护已触发</value>
     <comment>"PreArm: GCS failsafe on"</comment>
   </data>
+  <data name="c6c088dbbb7710f37dd027d753a931579473eb699e74c4d3533d098b5793af43" xml:space="preserve">
+    <value>解锁前：GPS 水平精度因子 {0}（要求 2.5）</value>
+    <comment>"PreArm: GPS HDOP {0} (needs 2.5)"</comment>
+  </data>
   <data name="60c6d5049eca393bd7ceae7d81d45c4cc74e3e13260ab7eba072e23c65277876" xml:space="preserve">
     <value>解锁前：GPS 与 AHRS 位置相差 {0}m</value>
     <comment>"PreArm: GPS and AHRS differ by {0}m"</comment>
+  </data>
+  <data name="9fb054af4724d86ae2d80802771cac673a84adf5b323294be793cb482d7a0a86" xml:space="preserve">
+    <value>解锁前：GPS 混合定位工作异常</value>
+    <comment>"PreArm: GPS blending unhealthy"</comment>
+  </data>
+  <data name="746adcd09ec9d43686ede78a2025c249e23294017258711f3d846371ec8a7aef" xml:space="preserve">
+    <value>解锁前：GPS 漂移 {0} m（要求 {1}）</value>
+    <comment>"PreArm: GPS drift {0}m (needs {1})"</comment>
   </data>
   <data name="3242e9fb152da56106203c8e7bd5ecdfbbaa0aae3ef241e323f27a0c75ffb025" xml:space="preserve">
     <value>解锁前：GPS 信号异常</value>
     <comment>"PreArm: GPS glitching"</comment>
   </data>
+  <data name="72d312a640addef3999d05108e92424211555da2cce5e81fe24878e3a1669747" xml:space="preserve">
+    <value>解锁前：GPS 水平误差 {0} m（要求 {1}）</value>
+    <comment>"PreArm: GPS horiz error {0}m (needs {1})"</comment>
+  </data>
+  <data name="6b882bffde1cf56907a3b508de6caa170a066959e4ff3fef360e7c459fc3b1d9" xml:space="preserve">
+    <value>解锁前：GPS 卫星数 {0}（要求 6）</value>
+    <comment>"PreArm: GPS numsats {0} (needs 6)"</comment>
+  </data>
   <data name="f1d12f69918b8998b2a00c6b7b0b858f44e67ed998370b81f28829b8834175e6" xml:space="preserve">
     <value>解锁前：GPS 位置相差 {0}m</value>
     <comment>"PreArm: GPS positions differ by {0}m"</comment>
+  </data>
+  <data name="2fa2742ceb297ed17cebfc0077315780bafe82804a8c2907f8ccd41545b39bcc" xml:space="preserve">
+    <value>解锁前：GPS 速度误差 {0}（要求低于 {1}）</value>
+    <comment>"PreArm: GPS speed error {0} (needs &lt; {1})"</comment>
+  </data>
+  <data name="700170c26ac67caebb2f0c3f9c7e0e5ebe5be0353ac119d9830eda0ede010431" xml:space="preserve">
+    <value>解锁前：GPS 垂直误差 {0} m（要求低于 {1}）</value>
+    <comment>"PreArm: GPS vert error {0}m (needs &lt; {1})"</comment>
+  </data>
+  <data name="b658844be8b7ff3271ed6021de231211040cf648973cfe31bb88388fd511ddbb" xml:space="preserve">
+    <value>解锁前：GPS 垂向速度 {0} m/s（要求 {1}）</value>
+    <comment>"PreArm: GPS vertical speed {0}m/s (needs {1})"</comment>
   </data>
   <data name="e7dec82ae11e68aa9a6bfcaebab974311a0d754fedc0e2d1b0ffab2f8edde56c" xml:space="preserve">
     <value>解锁前：GPS {0} 仍在配置</value>
@@ -20199,17 +21627,89 @@ VLAN 标记</value>
     <value>解锁前：GPS {0} 是主接收机，但 TYPE 为 0</value>
     <comment>"PreArm: GPS {0}: primary but TYPE 0"</comment>
   </data>
+  <data name="04a83b1f4d624912c0ee7c940994415510499531d263764ad05c19439da588e3" xml:space="preserve">
+    <value>解锁前：GPS[{0}] 航向不可用</value>
+    <comment>"PreArm: GPS[{0}] yaw not available"</comment>
+  </data>
   <data name="983be649ba41b3ffde2cd7fb28ba0ed338713a0f8ac7b047d1b5abe6469340c8" xml:space="preserve">
     <value>解锁前：GPS_AUTO_SWITCH==2，但未启用 GPS 混合</value>
     <comment>"PreArm: GPS_AUTO_SWITCH==2 but no blending"</comment>
+  </data>
+  <data name="b6cfbbf60397535b6ecb38dedc2a74dacbbac96b7f6b7263c9c0805caa0f2520" xml:space="preserve">
+    <value>解锁前：发电机：燃料电池故障码 &lt;0x{0}&gt;</value>
+    <comment>"PreArm: Generator: Fuel cell err code &lt;0x{0}&gt;"</comment>
+  </data>
+  <data name="e12709cb5b802aed79959d1a9f5ae1d21d9a97a2bbf966d5fa8d06f9d646bf94" xml:space="preserve">
+    <value>解锁前：发电机：燃料电池故障码 &lt;{0}&gt;</value>
+    <comment>"PreArm: Generator: Fuel cell err code &lt;{0}&gt;"</comment>
+  </data>
+  <data name="78f201bb6c6099362889c6f4e111077caf5e0086b885bdef5a46ca955e5c0708" xml:space="preserve">
+    <value>解锁前：发电机：已禁用，需要重启</value>
+    <comment>"PreArm: Generator: Generator disabled, reboot reqired"</comment>
   </data>
   <data name="34ce10994696717395bfade123959294074af2baa7c8a17120125ab023c0fa6d" xml:space="preserve">
     <value>解锁前：发电机：已禁用，需要重启</value>
     <comment>"PreArm: Generator: Generator disabled, reboot required"</comment>
   </data>
+  <data name="319714b7ff2f80e082634320e01baba0178e7f2b8f2916b142b286301ade5278" xml:space="preserve">
+    <value>解锁前：发电机：正在预热（{0}%）</value>
+    <comment>"PreArm: Generator: Generator warming up ({0}%)"</comment>
+  </data>
   <data name="8847f49af4f9229e6891d1c14afd89b1d94f23bd0fe1578a1b9cb54eee958e29" xml:space="preserve">
     <value>解锁前：发电机：缺少后端驱动</value>
     <comment>"PreArm: Generator: No backend driver"</comment>
+  </data>
+  <data name="f80b3a982f2389aa32dcefe270393d51eebadb605bc0d478430ad2ab091ad7b9" xml:space="preserve">
+    <value>解锁前：发电机：工作异常</value>
+    <comment>"PreArm: Generator: Not healthy"</comment>
+  </data>
+  <data name="dd1f83313e3d00e473fd38192c16c84122199fecd5e44acec3e6647533685ce7" xml:space="preserve">
+    <value>解锁前：发电机：状态为未运行</value>
+    <comment>"PreArm: Generator: Status not running"</comment>
+  </data>
+  <data name="d3499349238e8673a5eaf10b6355c7db2c190bcb966999c0cc83b99319cb6c77" xml:space="preserve">
+    <value>解锁前：发电机：错误：电池电压低</value>
+    <comment>"PreArm: Generator: error: LowBatteryVoltage"</comment>
+  </data>
+  <data name="479666d89f9e09e09070184872974c3d41c4941564e67dd353cb01ed7bfab733" xml:space="preserve">
+    <value>解锁前：发电机：错误：输出电压低</value>
+    <comment>"PreArm: Generator: error: LowVoltageOutput"</comment>
+  </data>
+  <data name="0ae11e07d95ddfcd632524c9ad76224a0bf03ce54b8f1740350928d7b4add37a" xml:space="preserve">
+    <value>解锁前：发电机：错误：需要维护</value>
+    <comment>"PreArm: Generator: error: MaintenanceRequired"</comment>
+  </data>
+  <data name="bca9f490819fe2b19fa376ec235dd57b11343a7816a3a606e352c1239d4f2322" xml:space="preserve">
+    <value>解锁前：发电机：错误：过载</value>
+    <comment>"PreArm: Generator: error: Overload"</comment>
+  </data>
+  <data name="bb8161cef0e0e9d092a5dd22614255089bac9dc2380eed137f4d982b5977c97a" xml:space="preserve">
+    <value>解锁前：发电机：错误：启动已禁用</value>
+    <comment>"PreArm: Generator: error: StartDisabled"</comment>
+  </data>
+  <data name="a1cb254b9c5f0005c12fc7f85588428bd4da984a3b9a3d689205db32d9dcf279" xml:space="preserve">
+    <value>解锁前：发电机：需要一个舵机输出通道</value>
+    <comment>"PreArm: Generator: need a servo output channel"</comment>
+  </data>
+  <data name="726b84056a608cc9b7f5b88ef4d23b9e87ca32220c8380822740232fcf05cd04" xml:space="preserve">
+    <value>解锁前：发电机：{0} ms 内未收到消息</value>
+    <comment>"PreArm: Generator: no messages in {0}ms"</comment>
+  </data>
+  <data name="1bb8491d6dabbbedb47f1e0cdbd3178544775dd8e7e31a4577a3ba61d81f69cd" xml:space="preserve">
+    <value>解锁前：发电机：未运行</value>
+    <comment>"PreArm: Generator: not running"</comment>
+  </data>
+  <data name="55c5ebca3a35c92678be6725d7b502d2500f0178c517afc1d35eb87dc0698e0a" xml:space="preserve">
+    <value>解锁前：发电机：请求状态不是 RUN</value>
+    <comment>"PreArm: Generator: requested state is not RUN"</comment>
+  </data>
+  <data name="2061676b2fd56aaefa6db892f89afe5065db67b6349c054d0c1832043c928e74" xml:space="preserve">
+    <value>解锁前：发电机：未知错误：1U&lt;&lt;{0}</value>
+    <comment>"PreArm: Generator: unknown error: 1U&lt;&lt;{0}"</comment>
+  </data>
+  <data name="54171269d3ec28978dc5c5bfc75da9320c2f0860ccc33c86ad65cff68501951b" xml:space="preserve">
+    <value>解锁前：陀螺仪 {0} 的采样率 {1} Hz 低于循环频率的 1.8 倍（{2} Hz）</value>
+    <comment>"PreArm: Gyro {0} rate {1}Hz &lt; loop rate*1.8 {2}Hz"</comment>
   </data>
   <data name="64d0874fe5a17c9a5946a0401af73a2614efe2156933175c7631ac1c46704f39" xml:space="preserve">
     <value>解锁前：陀螺仪读数不一致</value>
@@ -20235,6 +21735,38 @@ VLAN 标记</value>
     <value>解锁前：返航点离 EKF 原点过远</value>
     <comment>"PreArm: Home too far from EKF origin"</comment>
   </data>
+  <data name="3a56616033711d0f2951cdb8d37b9e370d11b1f53a0052fe77f34a0bb2567ea6" xml:space="preserve">
+    <value>解锁前：IM_STB_COL_1 必须小于 IM_STB_COL_2</value>
+    <comment>"PreArm: IM_STB_COL_1 must be &lt; IM_STB_COL_2"</comment>
+  </data>
+  <data name="c343a0ca951d16e8ead83a3081cfcb18f0b1e45bd8a0a5b82b0a234dc3f9b277" xml:space="preserve">
+    <value>解锁前：IM_STB_COL_1 超出范围</value>
+    <comment>"PreArm: IM_STB_COL_1 out of range"</comment>
+  </data>
+  <data name="6537071be4a845376e4656ddf217d8517e655f9e722fc775835ba59dbf0ff860" xml:space="preserve">
+    <value>解锁前：IM_STB_COL_2 必须小于 IM_STB_COL_3</value>
+    <comment>"PreArm: IM_STB_COL_2 must be &lt; IM_STB_COL_3"</comment>
+  </data>
+  <data name="53ddbb164e6e67fd84a9875270b9c63a7017822f1baa14775d275758c134d93e" xml:space="preserve">
+    <value>解锁前：IM_STB_COL_2 超出范围</value>
+    <comment>"PreArm: IM_STB_COL_2 out of range"</comment>
+  </data>
+  <data name="1787576dcd30538185e5e7d8bd2a3d28cfba2ecc40788726f66e2f59f5a2e852" xml:space="preserve">
+    <value>解锁前：IM_STB_COL_3 必须小于 IM_STB_COL_4</value>
+    <comment>"PreArm: IM_STB_COL_3 must be &lt; IM_STB_COL_4"</comment>
+  </data>
+  <data name="ad17a550e5c319419b3836158e518cf16200d451c44bea1e77253fc3c8b09a0a" xml:space="preserve">
+    <value>解锁前：IM_STB_COL_3 超出范围</value>
+    <comment>"PreArm: IM_STB_COL_3 out of range"</comment>
+  </data>
+  <data name="83b03edc4e912227d1294e46ef03e3403be1bd05d738f068a6288e11c75d3f35" xml:space="preserve">
+    <value>解锁前：IM_STB_COL_4 超出范围</value>
+    <comment>"PreArm: IM_STB_COL_4 out of range"</comment>
+  </data>
+  <data name="4403092096a917d0610af3c78b70e6cd70e00c72f76db9308df98ff025ef9661" xml:space="preserve">
+    <value>解锁前：INITIALISING：当前模式无法解锁</value>
+    <comment>"PreArm: INITIALISING mode not armable"</comment>
+  </data>
   <data name="d180cf5fe55fc249f2d5cd14ef33c7d9744253abd0940e7dc68e3eb7abc4a560" xml:space="preserve">
     <value>解锁前：I/O 微控制器状态异常</value>
     <comment>"PreArm: IOMCU is unhealthy"</comment>
@@ -20246,6 +21778,10 @@ VLAN 标记</value>
   <data name="2eb8bca8c27750b877a8a17618acab1ed30c0b55145f08277da5c371725a6608" xml:space="preserve">
     <value>解锁前：正在执行着陆序列</value>
     <comment>"PreArm: In landing sequence"</comment>
+  </data>
+  <data name="d7be5f492bc172467cdceb8e87994c34bf333b29bba96b631640be3aea38b52b" xml:space="preserve">
+    <value>解锁前：Initialising：当前模式无法解锁</value>
+    <comment>"PreArm: Initialising mode not armable"</comment>
   </data>
   <data name="360e61f441ae7c627041f3e14bee06f81cd6c3cc01504201b0e95bdee2f5ac13" xml:space="preserve">
     <value>解锁前：电机联锁与紧急停止设置冲突</value>
@@ -20375,6 +21911,10 @@ VLAN 标记</value>
     <value>解锁前：内部错误（0x8000000，第 {0} 行）：DMA 传输失败</value>
     <comment>"PreArm: Internal errors 0x8000000 l:{0} dma_fail"</comment>
   </data>
+  <data name="dd243a87ebf31e92ba0d4de2b72f4d0c2d2c5056fef4fd7edfe2d6b709f0cc8f" xml:space="preserve">
+    <value>解锁前：圆形围栏的 FENCE_RADIUS 值无效</value>
+    <comment>"PreArm: Invalid Circle FENCE_RADIUS value"</comment>
+  </data>
   <data name="0e4b2a100cc6a0c3e47507590a80f37399d55995d40c449cbc7daa7e18e909ce" xml:space="preserve">
     <value>解锁前：FENCE_ALT_MAX 值无效</value>
     <comment>"PreArm: Invalid FENCE_ALT_MAX value"</comment>
@@ -20415,6 +21955,10 @@ VLAN 标记</value>
     <value>解锁前：LIM_ROLL_CD 过小（{0}）</value>
     <comment>"PreArm: LIM_ROLL_CD too small ({0})"</comment>
   </data>
+  <data name="8b3f1289cb7fe4713e694ce9b71e1ff3b31e500c73c77634f5ab4b5fef0c0e9e" xml:space="preserve">
+    <value>解锁前：LOITER：当前并非 Q 模式</value>
+    <comment>"PreArm: LOITER not Q mode"</comment>
+  </data>
   <data name="02aff35bedc6a86571d1a3b399a3faa4edefa8d6f4db7b1b30519ac3904b93ec" xml:space="preserve">
     <value>解锁前：飞行器倾斜过大</value>
     <comment>"PreArm: Leaning"</comment>
@@ -20427,9 +21971,33 @@ VLAN 标记</value>
     <value>解锁前：日志记录尚未启动</value>
     <comment>"PreArm: Logging not started"</comment>
   </data>
+  <data name="93d11ea9924c8c951945d671d87c924520cfd8fd36c8345ab26f36c7df0da463" xml:space="preserve">
+    <value>解锁前：Loiter：当前并非 Q 模式</value>
+    <comment>"PreArm: Loiter not Q mode"</comment>
+  </data>
+  <data name="fd66e3b82eb93ab60dd5b6bc31e0fff4840dddc9c9a429025c206b21329188f0" xml:space="preserve">
+    <value>解锁前：Loiter to QLAND：当前并非 Q 模式</value>
+    <comment>"PreArm: Loiter to QLAND not Q mode"</comment>
+  </data>
+  <data name="28578c067771609774208ae47deb669a1ae47fa6dfe1c0437991268e7259207f" xml:space="preserve">
+    <value>解锁前：Loiter to QLand：当前并非 Q 模式</value>
+    <comment>"PreArm: Loiter to QLand not Q mode"</comment>
+  </data>
+  <data name="1645998a55ecdf29e092db1db32727b1e130e721b75a79090b4dd43aa87c4774" xml:space="preserve">
+    <value>解锁前：MANUAL：当前并非 Q 模式</value>
+    <comment>"PreArm: MANUAL not Q mode"</comment>
+  </data>
+  <data name="10304e78d320caa1b12d5ce09ff50ed24e359af76320ffe14337d4f54fa8853b" xml:space="preserve">
+    <value>解锁前：磁航向误差 x={0} y={1}</value>
+    <comment>"PreArm: Mag yaw error x={0} y={1}"</comment>
+  </data>
   <data name="c5a5a1ea53ceaf1febc7466200cb6213b3d88147c8cea98c4f6ec5e33c23390b" xml:space="preserve">
     <value>解锁前：主循环频率过低（{0}Hz &lt; {1}Hz）</value>
     <comment>"PreArm: Main loop slow ({0}Hz &lt; {1}Hz)"</comment>
+  </data>
+  <data name="6985985d6c1f1881066400ead8f458c008a0d916c809af7459d01f0af58868c6" xml:space="preserve">
+    <value>解锁前：Manual：当前并非 Q 模式</value>
+    <comment>"PreArm: Manual not Q mode"</comment>
   </data>
   <data name="9f989be89f54a76797a31afc79178b925a4003549a9963409d81d8f53dcb86af" xml:space="preserve">
     <value>解锁前：围栏裕度小于包含区圆半径</value>
@@ -20487,9 +22055,121 @@ VLAN 标记</value>
     <value>解锁前：电机已紧急停止</value>
     <comment>"PreArm: Motors Emergency Stopped"</comment>
   </data>
+  <data name="1db35c85b8fac68d1aec67144a927515c77ee9df9443487b7a8a525f2ea668b9" xml:space="preserve">
+    <value>解锁前：电机：请检查 MOT_PWM_MIN 和 MOT_PWM_MAX</value>
+    <comment>"PreArm: Motors: Check MOT_PWM_MIN and MOT_PWM_MAX"</comment>
+  </data>
+  <data name="b0a715f02182c58121f8896daf35d5d83f585a916b0d6b5306c45d266257d92c" xml:space="preserve">
+    <value>解锁前：电机：请检查 Q_M_PWM_MIN 和 Q_M_PWM_MAX</value>
+    <comment>"PreArm: Motors: Check Q_M_PWM_MIN and Q_M_PWM_MAX"</comment>
+  </data>
+  <data name="f0d235f381842468bb022fa6075c3115f0d641e4bb137007f4e8c14324b2bdcc" xml:space="preserve">
+    <value>解锁前：电机：请检查机架类别和类型</value>
+    <comment>"PreArm: Motors: Check frame class and type"</comment>
+  </data>
+  <data name="00febabd1236149af485804cb01c44b00714784b188ea85fdd164fa086c6a8bd" xml:space="preserve">
+    <value>解锁前：电机：H_GYR_GAIN 超出范围</value>
+    <comment>"PreArm: Motors: H_GYR_GAIN out of range"</comment>
+  </data>
+  <data name="645a1ffc834307f0dd10db6a9069958dc36b8d304c7a1e8c2324a6947bb4707c" xml:space="preserve">
+    <value>解锁前：电机：H_GYR_GAIN_ACRO 超出范围</value>
+    <comment>"PreArm: Motors: H_GYR_GAIN_ACRO out of range"</comment>
+  </data>
+  <data name="71e87f19278801bc38441b7acf7b27e7e9a880d1fae4aba7a8e69eddaf470344" xml:space="preserve">
+    <value>解锁前：电机：H_RSC_CRITICAL 超出范围</value>
+    <comment>"PreArm: Motors: H_RSC_CRITICAL out of range"</comment>
+  </data>
+  <data name="b50919b6132d7fd262071a215c73d2bea69ad147eb5f33909fab66e2cb567132" xml:space="preserve">
+    <value>解锁前：电机：H_RSC_IDLE 超出范围</value>
+    <comment>"PreArm: Motors: H_RSC_IDLE out of range"</comment>
+  </data>
+  <data name="3096e3347b8d2edd49794508548bae632d29c8a337f433f0c2b357a6f9821453" xml:space="preserve">
+    <value>解锁前：电机：H_RSC_MODE 无效</value>
+    <comment>"PreArm: Motors: H_RSC_MODE invalid"</comment>
+  </data>
+  <data name="71aa5c21fbe6315f20fca9581638663cb6ca974a7b52ff343ca399a87302d75a" xml:space="preserve">
+    <value>解锁前：电机：H_RSC_SETPOINT 超出范围</value>
+    <comment>"PreArm: Motors: H_RSC_SETPOINT out of range"</comment>
+  </data>
+  <data name="c3f1eccf4e163aa082e392ee1a840532a52693fa7ef19e5d365c66a884830cfe" xml:space="preserve">
+    <value>解锁前：电机：H_RUNUP_TIME 过小</value>
+    <comment>"PreArm: Motors: H_RUNUP_TIME too small"</comment>
+  </data>
+  <data name="66f8172b5f72ee1d0b87b32fe1cdbc651612999c9f1f85e0b7ba729257ca214f" xml:space="preserve">
+    <value>解锁前：电机：H_SW1_H3_PHANG 超出范围</value>
+    <comment>"PreArm: Motors: H_SW1_H3_PHANG out of range"</comment>
+  </data>
+  <data name="428cb24d2a58a353885085fecfd874d5aa510f83cdf23c29c0e6281a0d40cbe7" xml:space="preserve">
+    <value>解锁前：电机：H_SW2_H3_PHANG 超出范围</value>
+    <comment>"PreArm: Motors: H_SW2_H3_PHANG out of range"</comment>
+  </data>
+  <data name="c179c638a6cc15975a2842873043a83647affc5b8a7dd2fe02449180aa0f8383" xml:space="preserve">
+    <value>解锁前：电机：H_SW_H3_PHANG 超出范围</value>
+    <comment>"PreArm: Motors: H_SW_H3_PHANG out of range"</comment>
+  </data>
+  <data name="65db6912eaad6fb29a132b041bff55b6a82f40791f4fd85ac69f27e31212f846" xml:space="preserve">
+    <value>解锁前：电机：H_TAIL_SPEED 超出范围</value>
+    <comment>"PreArm: Motors: H_TAIL_SPEED out of range"</comment>
+  </data>
+  <data name="b9f9f23a230cc329eb2bb89137b226640d841692920581efcbb8b0cf2f7a6885" xml:space="preserve">
+    <value>解锁前：电机：MOT_SPIN_ARM 大于 MOT_SPIN_MIN</value>
+    <comment>"PreArm: Motors: MOT_SPIN_ARM &gt; MOT_SPIN_MIN"</comment>
+  </data>
+  <data name="030dfc51cf6b3d2b79f461a329ffbb03b9f05350201bb6afa3f9d51f25c160da" xml:space="preserve">
+    <value>解锁前：电机：MOT_SPIN_MIN {0} 过高（&gt; 0.3）</value>
+    <comment>"PreArm: Motors: MOT_SPIN_MIN too high {0} &gt; 0.3"</comment>
+  </data>
+  <data name="a70c58a8fc5ce6e1023e4eacd0422a71bbc17768ce41d5ab7a5cd3c733b135c2" xml:space="preserve">
+    <value>解锁前：电机：Q_M_SPIN_ARM 大于 Q_M_SPIN_MIN</value>
+    <comment>"PreArm: Motors: Q_M_SPIN_ARM &gt; Q_M_SPIN_MIN"</comment>
+  </data>
+  <data name="8194f8a161aa99701f15f87f7577d71930e14bded981251c5f5c4e4ace19d85b" xml:space="preserve">
+    <value>解锁前：电机：Q_M_SPIN_MIN {0} 过高（&gt; 0.3）</value>
+    <comment>"PreArm: Motors: Q_M_SPIN_MIN too high {0} &gt; 0.3"</comment>
+  </data>
+  <data name="4864a341110a9551eb25e81f66c11e8c95fe66174d172b7bd5bfa85bfb792f5f" xml:space="preserve">
+    <value>解锁前：电机：SPIN_ARM 大于 SPIN_MIN</value>
+    <comment>"PreArm: Motors: SPIN_ARM higher than SPIN_MIN"</comment>
+  </data>
+  <data name="1e3e7ea0ec8b87ef69a1729bf1f959ad4646d1ca42d65188e0f270c9a01eaac0" xml:space="preserve">
+    <value>解锁前：电机：SPIN_MIN {0} 过高（上限 0.3）</value>
+    <comment>"PreArm: Motors: SPIN_MIN too high {0}, max 0.3"</comment>
+  </data>
+  <data name="1d30db0a2e6874f235f6c29007ab29da95bcc691b41bfddd893514493a13b28f" xml:space="preserve">
+    <value>解锁前：电机：舵机测试仍在进行</value>
+    <comment>"PreArm: Motors: Servo Test is still running"</comment>
+  </data>
+  <data name="f60340ab8d61c19a517ced560197ac6f7adf44175221e71d4343f32d40e29499" xml:space="preserve">
+    <value>解锁前：电机：将 H_COL_ANG_MAX 设为实测最大桨距角（度）</value>
+    <comment>"PreArm: Motors: Set H_COL_ANG_MAX to measured max blade pitch in deg"</comment>
+  </data>
+  <data name="7523156c508ea082bc66af8ac2a394eb96b644d6468fefed7fc8bfa662bb6d8f" xml:space="preserve">
+    <value>解锁前：电机：将 H_COL_ANG_MIN 设为实测最小桨距角（度）</value>
+    <comment>"PreArm: Motors: Set H_COL_ANG_MIN to measured min blade pitch in deg"</comment>
+  </data>
+  <data name="af9dc00ed1fb8d484a7a5a6e324d224f36b4deda7b58e1b67059dbc51b5bc8ba" xml:space="preserve">
+    <value>解锁前：电机：未将任何 SERVOx_FUNCTION 设为尾舵机 Motor7</value>
+    <comment>"PreArm: Motors: no SERVOx_FUNCTION set to Motor7 for tail servo"</comment>
+  </data>
+  <data name="45e38774a588b1fec61e3b826fa13624f27371c5c0a8cb022dc3c74aed59a6c8" xml:space="preserve">
+    <value>解锁前：电机：未将任何 SERVOx_FUNCTION 设为 Motor{0}</value>
+    <comment>"PreArm: Motors: no SERVOx_FUNCTION set to Motor{0}"</comment>
+  </data>
+  <data name="b6a50195e8d6a57e77ab30efc1bd415ff87821d94f244c817fa91459f68405fa" xml:space="preserve">
+    <value>解锁前：云台：检查 TYPE</value>
+    <comment>"PreArm: Mount: check TYPE"</comment>
+  </data>
+  <data name="ee7e2aca15a8bc5558f314399001f9e0f5de7d7204bc42fd8bc530d1ad38181f" xml:space="preserve">
+    <value>解锁前：云台：工作异常</value>
+    <comment>"PreArm: Mount: not healthy"</comment>
+  </data>
   <data name="0f6abc666f25173ab05eba8b450bd946af747b30b338e93256f3cb27e84f8961" xml:space="preserve">
     <value>解锁前：必须分配锁定或解锁切换按钮</value>
     <comment>"PreArm: Must assign a disarm or arm_toggle button"</comment>
+  </data>
+  <data name="695681955af735e9d1239dacb9773d0f2cab2033b0cd149f910e1fec297f8cb4" xml:space="preserve">
+    <value>解锁前：需要三维定位</value>
+    <comment>"PreArm: Need 3D Fix"</comment>
   </data>
   <data name="a16339129e319b9408e0a0da7028763659ab3c31742476e333051b4dd6839813" xml:space="preserve">
     <value>解锁前：需要高度估计</value>
@@ -20523,6 +22203,14 @@ VLAN 标记</value>
     <value>解锁前：油门未归零</value>
     <comment>"PreArm: Non-zero throttle"</comment>
   </data>
+  <data name="176b238c7d735c204c00fd4b8cf804525a3fa1578865c8b5da8e7e5d22c540c5" xml:space="preserve">
+    <value>解锁前：避障功能需要重启</value>
+    <comment>"PreArm: OA requires reboot"</comment>
+  </data>
+  <data name="40c7a771c595f1a675e6ee3874d2b7136828b6745968242f2325815ebcd98bc4" xml:space="preserve">
+    <value>解锁前：OSD_TYPE2 与第一个 OSD 不兼容</value>
+    <comment>"PreArm: OSD_TYPE2 not compatible with first OSD"</comment>
+  </data>
   <data name="8fb677af0231415551ec6184727fca266f1d11eba648c53cab6b511238aa6381" xml:space="preserve">
     <value>解锁前：OpenDroneID：缺少 ARM_STATUS</value>
     <comment>"PreArm: OpenDroneID: ARM_STATUS not available"</comment>
@@ -20542,6 +22230,30 @@ VLAN 标记</value>
   <data name="ce86b66e06a1bf4ab80b5d705cf1b1599b79ed8f4a75d9d182b09dd1bea52879" xml:space="preserve">
     <value>解锁前：OpenDroneID：必须设置操作者位置</value>
     <comment>"PreArm: OpenDroneID: operator location must be set"</comment>
+  </data>
+  <data name="95d489f253ef0ae1bc1f4ab2d39a6e3572a3e243a76f838489f6325e08f71f43" xml:space="preserve">
+    <value>解锁前：PRX1：无数据</value>
+    <comment>"PreArm: PRX1: No Data"</comment>
+  </data>
+  <data name="bbf08f54894831c18a68c273f4891e46906ee2921f7ec47c8598fd038fbbeabb" xml:space="preserve">
+    <value>解锁前：PRX1：未连接</value>
+    <comment>"PreArm: PRX1: Not Connected"</comment>
+  </data>
+  <data name="458fd2fa00961fdfc09d056f1a27d858247490b22084fac1e5adaa3a6485bb45" xml:space="preserve">
+    <value>解锁前：PRX2：无数据</value>
+    <comment>"PreArm: PRX2: No Data"</comment>
+  </data>
+  <data name="9635acb29e07ee675448b1f7f2ccc0346afb2e9e09d92e071f4d43065fab605c" xml:space="preserve">
+    <value>解锁前：PRX2：未连接</value>
+    <comment>"PreArm: PRX2: Not Connected"</comment>
+  </data>
+  <data name="1ab319d8247cdaea1c8f8e1dcb03ece87139292556f744503abdc44f121415e3" xml:space="preserve">
+    <value>解锁前：PRX3：无数据</value>
+    <comment>"PreArm: PRX3: No Data"</comment>
+  </data>
+  <data name="d37a5dbc2148db2f3dce862b8960324824b922dc69eca2e1d48467fcf3f6ed58" xml:space="preserve">
+    <value>解锁前：PRX3：未连接</value>
+    <comment>"PreArm: PRX3: Not Connected"</comment>
   </data>
   <data name="b8119dcfb316fc81f9aeb7cca157a128a7d7eba0522ff2b6d2ad7d72a2726a82" xml:space="preserve">
     <value>解锁前：PRX{0}：无数据</value>
@@ -20567,6 +22279,22 @@ VLAN 标记</value>
     <value>解锁前：PiccoloCAN 未启用</value>
     <comment>"PreArm: PiccoloCAN not enabled"</comment>
   </data>
+  <data name="8c3cc51ce40e20ee326778dcde699e34c4c6050f4bd7af65557589cad7288db9" xml:space="preserve">
+    <value>解锁前：PiccoloCAN：电调 {0} 被硬件禁止输出</value>
+    <comment>"PreArm: PiccoloCAN: ESC {0} is hardware inhibited"</comment>
+  </data>
+  <data name="af63769c4f2890754220c5e6b82afff1533bf116a7d6b2222c5dfbdc1534e7fa" xml:space="preserve">
+    <value>解锁前：PiccoloCAN：未检测到电调 {0}</value>
+    <comment>"PreArm: PiccoloCAN: ESC {0} not detected"</comment>
+  </data>
+  <data name="6e856291ac042ce3de15960990b9ea6df0e2e61b6235378dc343dbd6f7e07737" xml:space="preserve">
+    <value>解锁前：PiccoloCAN：未检测到舵机 {0}</value>
+    <comment>"PreArm: PiccoloCAN: Servo {0} not detected"</comment>
+  </data>
+  <data name="4b315945be7fb2595a27192396a7322500e3c849f5086ebb48fa4114e34e47bd" xml:space="preserve">
+    <value>解锁前：引脚 {0} 已禁用（中断过于频繁）</value>
+    <comment>"PreArm: Pin {0} disabled (ISR flood)"</comment>
+  </data>
   <data name="93f37eecc06f88cc05c708db23cb1723423755e9ab5e084f42cadc204c4b13f2" xml:space="preserve">
     <value>解锁前：俯仰的遥控校准最大值过低</value>
     <comment>"PreArm: Pitch radio max too low"</comment>
@@ -20575,9 +22303,29 @@ VLAN 标记</value>
     <value>解锁前：俯仰的遥控校准最小值过高</value>
     <comment>"PreArm: Pitch radio min too high"</comment>
   </data>
+  <data name="1c2230f720c77c6b43b4e5e8d47a3452fff9f5e35d856561726bdfb669677902" xml:space="preserve">
+    <value>解锁前：多边形围栏裕度小于包含区圆半径</value>
+    <comment>"PreArm: Polygon fence margin is less than inclusion circle radius"</comment>
+  </data>
+  <data name="b8934a0a46eb16a7837395450b0228634a6c71ae581ee14a45d660686188a88c" xml:space="preserve">
+    <value>解锁前：多边形围栏无效</value>
+    <comment>"PreArm: Polygon fence(s) invalid"</comment>
+  </data>
   <data name="090a867bd5ba3358d2f4ea6923b35d099703b96eda62fbcc7fec2412bcf30c98" xml:space="preserve">
     <value>解锁前：方向 {0}° 有障碍物，距离 {1}m（要求大于 {2}m）</value>
     <comment>"PreArm: Proximity {0} deg, {1}m (want &gt; {2}m)"</comment>
+  </data>
+  <data name="a900e38af0d1bdaba9c1f32f9425c536b81e5085599bd115b38b3cf77af7b8cb" xml:space="preserve">
+    <value>解锁前：QLAND：当前模式无法解锁</value>
+    <comment>"PreArm: QLAND mode not armable"</comment>
+  </data>
+  <data name="7b6bedab4d06587232aecc9dbe4dc6a7e4c9440690bff2c65c011d19da1b5677" xml:space="preserve">
+    <value>解锁前：QLand：当前模式无法解锁</value>
+    <comment>"PreArm: QLand mode not armable"</comment>
+  </data>
+  <data name="752e73a4524073a881a5f2dba4137ea7f8cfe40d347f91238894b3941b3e819d" xml:space="preserve">
+    <value>解锁前：QRTL：当前模式无法解锁</value>
+    <comment>"PreArm: QRTL mode not armable"</comment>
   </data>
   <data name="8c4c1d3ff2a5a57cfc647c1b8568f83d46768b3790fa8a2ed65c356ae4955fe6" xml:space="preserve">
     <value>解锁前：尚未设置 Q_ASSIST_SPEED</value>
@@ -20607,6 +22355,26 @@ VLAN 标记</value>
     <value>解锁前：RC{0}_MIN 大于 RC{1}_TRIM</value>
     <comment>"PreArm: RC{0}_MIN is greater than RC{1}_TRIM"</comment>
   </data>
+  <data name="1db2bac7bcad145e7abff1fc741434b8e72960ae78a3caf46f75af04e24423ae" xml:space="preserve">
+    <value>解锁前：RELAY{0}_PIN={1} 无效</value>
+    <comment>"PreArm: RELAY{0}_PIN={1} invalid"</comment>
+  </data>
+  <data name="9e5e51439777da4a3db5458aa509556536b382029ccbb7eae80ff4945ae925fe" xml:space="preserve">
+    <value>解锁前：RELAY{0}_PIN={1}，请将 SERVO{2}_FUNCTION 设为 -1</value>
+    <comment>"PreArm: RELAY{0}_PIN={1}, set SERVO{2}_FUNCTION=-1"</comment>
+  </data>
+  <data name="891ce0cc9ec8b5cf05f3b8a3d33a76c9ebf49d71a1b48cb199972fd281067a72" xml:space="preserve">
+    <value>解锁前：未设置 RNGFND{0}_PIN</value>
+    <comment>"PreArm: RNGFND{0}_PIN not set"</comment>
+  </data>
+  <data name="41f28ca3a62b604f0399abbc4183374ab782007ab0e3026dbaee80a4caf82c82" xml:space="preserve">
+    <value>解锁前：RNGFND{0}_PIN={1} 无效</value>
+    <comment>"PreArm: RNGFND{0}_PIN={1} invalid"</comment>
+  </data>
+  <data name="268b26d8deea636d5dcaacba2a5d9a0dee14747e9ddfb1d0b095ecd545864c93" xml:space="preserve">
+    <value>解锁前：RNGFND{0}_PIN={1}，请将 SERVO{2}_FUNCTION 设为 -1</value>
+    <comment>"PreArm: RNGFND{0}_PIN={1}, set SERVO{2}_FUNCTION=-1"</comment>
+  </data>
   <data name="8121161fecebc1da89d607057503c98b5a77691628fd8c2520d7b04e1bb708f0" xml:space="preserve">
     <value>解锁前：ROLL_LIMIT_DEG 过小（{0}）</value>
     <comment>"PreArm: ROLL_LIMIT_DEG too small ({0})"</comment>
@@ -20623,9 +22391,25 @@ VLAN 标记</value>
     <value>解锁前：RPM{0}_PIN={1}，请将 SERVO{2}_FUNCTION 设为 -1</value>
     <comment>"PreArm: RPM{0}_PIN={1}, set SERVO{2}_FUNCTION=-1"</comment>
   </data>
+  <data name="9767827a017c0ef700244cf350a79145f8209e7d01d1d6ce39b1d2d028094500" xml:space="preserve">
+    <value>解锁前：RTL：当前模式无法解锁</value>
+    <comment>"PreArm: RTL mode not armable"</comment>
+  </data>
   <data name="38290f2d43d8e84925a11ef8c40c4cd517b2914ca213a54bfacbbad3de572961" xml:space="preserve">
     <value>解锁前：遥控失联保护已触发</value>
     <comment>"PreArm: Radio failsafe on"</comment>
+  </data>
+  <data name="31f24e782cb8a62bb433c73d95e62bd7b22adf993f136f1864079931dfb5170c" xml:space="preserve">
+    <value>解锁前：测距仪 {0}：无数据</value>
+    <comment>"PreArm: Rangefinder {0}: No Data"</comment>
+  </data>
+  <data name="77f8150e018a506d9014e77029eee5e7f6fbb0a3caf34209973b191c9ed631f3" xml:space="preserve">
+    <value>解锁前：测距仪 {0}：未连接</value>
+    <comment>"PreArm: Rangefinder {0}: Not Connected"</comment>
+  </data>
+  <data name="1fe27cf67b9fdf79cce75f877d05d123b6b533b407e882952651ec25932d1acc" xml:space="preserve">
+    <value>解锁前：测距仪 {0}：未检测到</value>
+    <comment>"PreArm: Rangefinder {0}: Not Detected"</comment>
   </data>
   <data name="cafb6875f5280f5545c7f8c3272855411a08fba32b743e5de223007fd364c2f3" xml:space="preserve">
     <value>解锁前：横滚的遥控校准最大值过低</value>
@@ -20663,6 +22447,10 @@ VLAN 标记</value>
     <value>解锁前：SERVO{0}_MIN 大于 SERVO{1}_TRIM</value>
     <comment>"PreArm: SERVO{0}_MIN is greater than SERVO{1}_TRIM"</comment>
   </data>
+  <data name="9c9b31ab841cbcbec0c2f79fc3ed6be78f1570d88bb67b07c2f6e2a46cc45f4e" xml:space="preserve">
+    <value>解锁前：STABILIZE：当前并非 Q 模式</value>
+    <comment>"PreArm: STABILIZE not Q mode"</comment>
+  </data>
   <data name="3dcbf9b041101a4cc6c6bbc33807b6aa12865dda49acc3071b866a125d14ad1f" xml:space="preserve">
     <value>解锁前：安全开关尚未解除</value>
     <comment>"PreArm: Safety Switch"</comment>
@@ -20671,9 +22459,17 @@ VLAN 标记</value>
     <value>解锁前：已启用帆船功能，但未配置风向传感器</value>
     <comment>"PreArm: Sailing enabled with no WindVane"</comment>
   </data>
+  <data name="edba5301e99bcd702d3185c6b022a6a564eff947417bc1bc52b67111cd3b5358" xml:space="preserve">
+    <value>解锁前：多个 GPS 配置了相同的节点 ID {0}</value>
+    <comment>"PreArm: Same Node Id {0} set for multiple GPS"</comment>
+  </data>
   <data name="ec50c44bbe2f24561998666440f93278b285b609cb61e0b56a8e7c97186f3fa0" xml:space="preserve">
     <value>解锁前：不同 CAN 端口配置了同一测距仪</value>
     <comment>"PreArm: Same rfnd on different CAN ports"</comment>
+  </data>
+  <data name="b3ac6b09a010b34eba327eb69dcf974c84e592730774b482a7222ba99dbfa74b" xml:space="preserve">
+    <value>解锁前：所选 GPS 节点 {0} 未设为实例 {1}</value>
+    <comment>"PreArm: Selected GPS Node {0} not set as instance {1}"</comment>
   </data>
   <data name="b21cc00564bc9708cd52d0832cd5cc8cf4363976ba39f543984021f6ef2c39b5" xml:space="preserve">
     <value>解锁前：舵机测试仍在运行</value>
@@ -20682,6 +22478,10 @@ VLAN 标记</value>
   <data name="91dd8439ba3dc1101ffade6420c2e61a09208400e945ecb7ed16dd39e83e1266" xml:space="preserve">
     <value>解锁前：舵机供电电压过低（{0}v &lt; {1}v）</value>
     <comment>"PreArm: Servo voltage to low ({0}v &lt; {1}v)"</comment>
+  </data>
+  <data name="83f71b4bd1be00a0aa72e8f59f03147826e00b6fb187b79d4d35887fae7c534c" xml:space="preserve">
+    <value>解锁前：Stabilize：当前并非 Q 模式</value>
+    <comment>"PreArm: Stabilize not Q mode"</comment>
   </data>
   <data name="42a59e76f030c68138c797ab08e60ed7819a72da9570b2e7cea14b482c0dab82" xml:space="preserve">
     <value>解锁前：转向的遥控校准最大值过低</value>
@@ -20695,6 +22495,10 @@ VLAN 标记</value>
     <value>解锁前：系统尚未初始化</value>
     <comment>"PreArm: System not initialised"</comment>
   </data>
+  <data name="1c15a42043b0c3440dca20bcd733655f88b15fd8ca33f359e5cd7a51acea6e51" xml:space="preserve">
+    <value>解锁前：TAKEOFF：当前并非 Q 模式</value>
+    <comment>"PreArm: TAKEOFF not Q mode"</comment>
+  </data>
   <data name="5aa3d733b030330260192b26fa77055173ce8fabd3db8813df61c99cd3025792" xml:space="preserve">
     <value>解锁前：TCAN 电调要求 MOT_PWM_MAX=2000</value>
     <comment>"PreArm: TCAN ESCs require MOT_PWM_MAX=2000"</comment>
@@ -20707,9 +22511,29 @@ VLAN 标记</value>
     <value>解锁前：TCAN 缺少 {0} 个电调，请检查 #{1}</value>
     <comment>"PreArm: TCAN missing {0} escs, check #{1}"</comment>
   </data>
+  <data name="9b03b9f3dcc8873060bf93fb55f8307abe65ec31f5e63c7290e0f4ed325f3d0b" xml:space="preserve">
+    <value>解锁前：TERRAIN_SPACING 必须大于 0</value>
+    <comment>"PreArm: TERRAIN_SPACING can't be &lt;= 0"</comment>
+  </data>
+  <data name="101f90c845b04ed96a588bfd59de48051cd5c4c9e085040e5de46db2da925bba" xml:space="preserve">
+    <value>解锁前：THERMAL：当前并非 Q 模式</value>
+    <comment>"PreArm: THERMAL not Q mode"</comment>
+  </data>
+  <data name="7bce9ceedceedc7aa6401a77824eac95437a02e4b765658fb9382aeb63d5c776" xml:space="preserve">
+    <value>解锁前：TRAINING：当前并非 Q 模式</value>
+    <comment>"PreArm: TRAINING not Q mode"</comment>
+  </data>
+  <data name="5013e62b1ee91ae93b6db751554a32547e5b8ed3a43584010302822e0eeb2d9a" xml:space="preserve">
+    <value>解锁前：Takeoff：当前并非 Q 模式</value>
+    <comment>"PreArm: Takeoff not Q mode"</comment>
+  </data>
   <data name="9c41196cca74ef6b2b6add565c1ff5d9f36e9e25a8f37d894b8f3dcffb1a3696" xml:space="preserve">
     <value>解锁前：地形模块内存不足</value>
     <comment>"PreArm: Terrain out of memory"</comment>
+  </data>
+  <data name="de861723d3a84f0b72c6052aef8ca1453dc8eccc453564862a84ace6e15d2f57" xml:space="preserve">
+    <value>解锁前：Thermal：当前并非 Q 模式</value>
+    <comment>"PreArm: Thermal not Q mode"</comment>
   </data>
   <data name="6bec1f6d94ee79eb97f51f93f1852ce34666a6a12ce7783182aecc0d78791e59" xml:space="preserve">
     <value>解锁前：油门低于失效保护阈值</value>
@@ -20735,6 +22559,18 @@ VLAN 标记</value>
     <value>解锁前：辅助授权来源过多</value>
     <comment>"PreArm: Too many auxiliary authorisers"</comment>
   </data>
+  <data name="b1e6c64eeb6e78c6561a02a2c832371e20fc973439562f31bd286754506c8471" xml:space="preserve">
+    <value>解锁前：Torqeedo：工作异常</value>
+    <comment>"PreArm: Torqeedo: not healthy"</comment>
+  </data>
+  <data name="5245f68b46595e07c75642786fcec3d4c591218045d232348fede834eb1010e2" xml:space="preserve">
+    <value>解锁前：Torqeedo：尚未初始化</value>
+    <comment>"PreArm: Torqeedo: not initialised"</comment>
+  </data>
+  <data name="76a51e22bdd5ebae8b53df6cabce80c1ce9b70d3e79b12e5443d78e59a0f8581" xml:space="preserve">
+    <value>解锁前：Training：当前并非 Q 模式</value>
+    <comment>"PreArm: Training not Q mode"</comment>
+  </data>
   <data name="de9f3e3683af5d747b55ed7fb918fec1a4e7b44dc3eb5f5db1372a556704be48" xml:space="preserve">
     <value>解锁前：VTOL 前向油门未归零</value>
     <comment>"PreArm: VTOL Fwd Throttle is not zero"</comment>
@@ -20742,6 +22578,46 @@ VLAN 标记</value>
   <data name="715314cb890dd48a64dd5fc4c0cb640b5b6fafd212020552c0b2ea85235a7fc5" xml:space="preserve">
     <value>解锁前：VTOL 着陆段过短，最少需要 {0}m</value>
     <comment>"PreArm: VTOL land too short, min {0}m"</comment>
+  </data>
+  <data name="610d07a385c6b740b37a63b7e4e981af03678f493c4afcadb3de81dde93c9344" xml:space="preserve">
+    <value>解锁前：载具正在违反圆形围栏、最低高度围栏</value>
+    <comment>"PreArm: Vehicle breaching Circle and Min Alt fences"</comment>
+  </data>
+  <data name="0190af40f146730bd4daa42d471cc1e94a885ec0057dbd5842d8cb8699ce51f7" xml:space="preserve">
+    <value>解锁前：载具正在违反圆形围栏、多边形围栏</value>
+    <comment>"PreArm: Vehicle breaching Circle and Polygon fences"</comment>
+  </data>
+  <data name="0c46a45bc9dfec42dc6d1ef2f90abd4f3a794d4434fa72341f33d0fd2c357ffc" xml:space="preserve">
+    <value>解锁前：载具正在违反圆形围栏</value>
+    <comment>"PreArm: Vehicle breaching Circle fence"</comment>
+  </data>
+  <data name="8d9cb3afbab952638667098cb05040a0ca1799fffe6edd51936a5cf0013cd910" xml:space="preserve">
+    <value>解锁前：载具正在违反最大高度围栏、圆形围栏</value>
+    <comment>"PreArm: Vehicle breaching Max Alt and Circle fences"</comment>
+  </data>
+  <data name="6d090c52bfa7faa1fa155c3d9a79e05594665f7d6e1c5cc54ff3c8bb6eb97b5f" xml:space="preserve">
+    <value>解锁前：载具正在违反最大高度围栏、最低高度围栏</value>
+    <comment>"PreArm: Vehicle breaching Max Alt and Min Alt fences"</comment>
+  </data>
+  <data name="c5d163aaf697342943454ee792b7459e6436b78d4d68fd3b22a7beafc009e824" xml:space="preserve">
+    <value>解锁前：载具正在违反最大高度围栏、多边形围栏</value>
+    <comment>"PreArm: Vehicle breaching Max Alt and Polygon fences"</comment>
+  </data>
+  <data name="230f82409450fca1027bb26834cda647eca9f6e014171f09cba570fc4568fd02" xml:space="preserve">
+    <value>解锁前：载具正在违反最大高度围栏</value>
+    <comment>"PreArm: Vehicle breaching Max Alt fence"</comment>
+  </data>
+  <data name="73bb3f2fe725d6d4e6b56564bc3cd138202a328464890a46eb8e69a165a7b56e" xml:space="preserve">
+    <value>解锁前：载具正在违反最低高度围栏</value>
+    <comment>"PreArm: Vehicle breaching Min Alt fence"</comment>
+  </data>
+  <data name="d4c4f6f58cf0e0c5e64562774b907051b23ff026c46f32fe1e8faff34ccaa805" xml:space="preserve">
+    <value>解锁前：载具正在违反多边形围栏、最低高度围栏</value>
+    <comment>"PreArm: Vehicle breaching Polygon and Min Alt fences"</comment>
+  </data>
+  <data name="bf0dcd1fbee16c7009b5a4f758f6ecc0c468808f3420844dcab413f65833d61d" xml:space="preserve">
+    <value>解锁前：载具正在违反多边形围栏</value>
+    <comment>"PreArm: Vehicle breaching Polygon fence"</comment>
   </data>
   <data name="387261c93c6745d9d7585b396f57203f84c99798637110c0d4e25d181d0ce13c" xml:space="preserve">
     <value>解锁前：载具离 EKF 原点过远</value>
@@ -20758,6 +22634,10 @@ VLAN 标记</value>
   <data name="a05e46ddc2ffa9dc3d571e2ab138c59aadbc923f3ab9b7375ec163d896d590a9" xml:space="preserve">
     <value>解锁前：WP_SPEED 过低</value>
     <comment>"PreArm: WP_SPEED too low"</comment>
+  </data>
+  <data name="1c77f3913ab14a3249395a35b164cfb285195bb8b5d5d04d42cefccbb22579ad" xml:space="preserve">
+    <value>解锁前：正在等待三维定位</value>
+    <comment>"PreArm: Waiting for 3D fix"</comment>
   </data>
   <data name="679dd127fad5282ac75e9b35cf62ce004212de1207d1dae150543ca0e41a82a6" xml:space="preserve">
     <value>解锁前：正在等待遥控信号</value>
@@ -20803,6 +22683,10 @@ VLAN 标记</value>
     <value>解锁前：缺少起飞航点</value>
     <comment>"PreArm: missing takeoff waypoint"</comment>
   </data>
+  <data name="e13c9a8d27df4f41eb4f41ea1af6a44d224d50ce392a330ddf4c5c4534b41f3d" xml:space="preserve">
+    <value>解锁前：未建立 EKF3 核心</value>
+    <comment>"PreArm: no EKF3 cores"</comment>
+  </data>
   <data name="a957f1dd7511e74cbafbb530952c573bf1afd1fc756f3d68dbd5cbfa57cc6be7" xml:space="preserve">
     <value>解锁前：当前未处于 Q 模式</value>
     <comment>"PreArm: not in Q mode"</comment>
@@ -20814,6 +22698,10 @@ VLAN 标记</value>
   <data name="803db1a0341a6c9340c71928c6310755865fdba0c9f9cff0a62b4d6a5727b20a" xml:space="preserve">
     <value>解锁前：参数存储空间已满</value>
     <comment>"PreArm: parameter storage full"</comment>
+  </data>
+  <data name="099459f2c85dd722aa802fbd72c5365f85575fb0e729540eb7b559824632641e" xml:space="preserve">
+    <value>解锁前：引脚冲突，RELAY{0}_PIN = RELAY{1}_PIN</value>
+    <comment>"PreArm: pin conflict RELAY{0}_PIN = RELAY{1}_PIN"</comment>
   </data>
   <data name="00aab49dd2f5b8fba1c96ef812f4c28c15cab1dc3754902cc94185dad4fe9c25" xml:space="preserve">
     <value>解锁前：QuadPlane 要求 SCHED_LOOP_RATE &gt;= 100</value>
@@ -20835,6 +22723,10 @@ VLAN 标记</value>
     <value>解锁前：正在进行温度校准</value>
     <comment>"PreArm: temperature cal running"</comment>
   </data>
+  <data name="c86efb4f45041818e38f6512c19755beb8caa46241cfe16e31eb1847d903b808" xml:space="preserve">
+    <value>解锁前：地形数据已过期，可能存在错误</value>
+    <comment>"PreArm: terrain data expired, possible errors"</comment>
+  </data>
   <data name="bc62c0d90b37b1762642badf3663fe8deb1134fe45e9a8f7986cc367ee26db7a" xml:space="preserve">
     <value>解锁前：地形功能已禁用</value>
     <comment>"PreArm: terrain disabled"</comment>
@@ -20854,6 +22746,10 @@ VLAN 标记</value>
   <data name="0099479671f199fd226aaf9fcaeb71e071a0663e38877587b19c2abf2d565181" xml:space="preserve">
     <value>解锁前：载具位于围栏外</value>
     <comment>"PreArm: vehicle outside fence"</comment>
+  </data>
+  <data name="46ce88c2ca4b04dc5808f8ffd38f093c9786195cd49ab7d61abc74aabf1eb7fd" xml:space="preserve">
+    <value>解锁前：正在等待地形数据</value>
+    <comment>"PreArm: waiting for terrain data"</comment>
   </data>
   <data name="99aefe4a978534daa41b016a2e524411082950cee5afbb9e47ae4263af8cdde7" xml:space="preserve">
     <value>解锁前：绞盘工作异常</value>

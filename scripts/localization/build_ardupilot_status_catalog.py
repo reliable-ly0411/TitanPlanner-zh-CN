@@ -11,10 +11,26 @@ CATALOG = ROOT / "localization/zh-Hans/ardupilot-status-catalog.json"
 OUTPUT = ROOT / "ExtLibs/ArduPilot/Mavlink/ArduPilotStatusTextCatalog.Data.cs"
 UI = ROOT / "localization/zh-Hans/code-translations.json"
 FORMAT = re.compile(r"%([-+ #0]*)(\d*)(?:\.(\d+))?(h{1,2}|l{1,2})?([diufscxX%])")
+# The old HAL formats large finite %f arguments with a scientific exponent.
+_LEGACY_EKF_DECIMAL_TENTH = r"-?(?:(?:0|[1-9][0-9]{0,5})\.[0-9]|[1-9][0-9]{6}\.|[1-9]\.[0-9]e\+(?:0[7-9]|[12][0-9]|3[0-8]))"
 FIELDS = {
     "battery": ("[1-9]", "2"),
     "compass_number": ("[1-3]", "2"),
     "arming_channel": (r"(?:[1-9]|[12][0-9]|3[0-2])", "2"),
+    "button_pin_index": ("[1-4]", "2"),
+    "relay_instance": (r"(?:1[0-6]|[1-9])", "2"),
+    "button_gpio_pin": (
+        r"(?:0|[1-9][0-9]?|1[01][0-9]|12[0-7]|-(?:[2-9][0-9]?|1[0-9]|1[01][0-9]|12[0-8]))",
+        "12",
+    ),
+    "relay_gpio_pin": (
+        r"(?!-1(?![0-9]))(?:0|[1-9][0-9]{0,3}|[12][0-9]{4}|3[01][0-9]{3}|32[0-6][0-9]{2}|327[0-5][0-9]|3276[0-7]"
+        r"|-(?:[1-9][0-9]{0,3}|[12][0-9]{4}|3[01][0-9]{3}|32[0-6][0-9]{2}|327[0-5][0-9]|3276[0-8]))",
+        "12",
+    ),
+    "iomcu_device_id": (r"(?:0|[1-9a-f][0-9a-f]{0,2})", "a"),
+    "iomcu_revision_id": (r"(?:0|[1-9a-f][0-9a-f]{0,3})", "a"),
+    "iomcu_cpu_id": (r"(?:0|[1-9a-f][0-9a-f]{0,7})", "a"),
     "gps_receiver": ("[12]", "2"),
     "proximity_instance": ("[1-5]", "2"),
     "rpm_instance": ("[12]", "2"),
@@ -38,7 +54,57 @@ FIELDS = {
     "home_latitude": (r"-?(?:(?:[0-9]|[1-8][0-9])\.[0-9]{1,6}|90\.0{1,6})", "-12.34568"),
     "home_longitude": (r"-?(?:(?:[0-9]|[1-9][0-9]|1[0-7][0-9])\.[0-9]{1,6}|180\.0{1,6})", "123.4568"),
     "home_altitude_m": (r"-?(?:0|[1-9][0-9]{0,7})\.[0-9]{1,2}", "-19.30"),
+    "rangefinder_number": (r"(?:[1-9]|10)", "2"),
+    "rangefinder_hex_number": (r"[1-9A]", "2"),
+    "prearm_gyro_index": (r"[0-4]", "1"),
+    "prearm_nonnegative_hz_six_decimals": (r"(?:0|[1-9][0-9]{0,11})\.[0-9]{6}", "12.250000"),
+    "prearm_fft_hz": (
+        r"(?:0|[1-9][0-9]{0,3}|[12][0-9]{4}|3[01][0-9]{3}|32[0-6][0-9]{2}|327[0-5][0-9]"
+        r"|3276[0-7])",
+        "120",
+    ),
+    "prearm_gyro_loop_threshold": (
+        r"(?:0|[1-9][0-9]{0,4}|1(?:0[0-9]{4}|1[0-6][0-9]{3}|17[0-8][0-9]{2}|179[0-5][0-9]"
+        r"|1796[0-3]))",
+        "720",
+    ),
+    "legacy_ekf_drift_m": (r"(?:[0-9]\.[0-9]|10\.0)", "4.2"),
+    "legacy_ekf_threshold_tenth": (r"-?(?:0|[1-9][0-9]{0,3})\.[0-9]", "3.0"),
+    "legacy_ekf_vertical_speed": (r"[0-9]\.[0-9]{2}", "1.25"),
+    "legacy_ekf_horiz_or_speed_accuracy": (r"(?=[^\r\n]{1,23}$)" + _LEGACY_EKF_DECIMAL_TENTH, "12.5"),
+    "legacy_ekf_vertical_accuracy": (r"(?=[^\r\n]{1,24}$)" + _LEGACY_EKF_DECIMAL_TENTH, "12.5"),
+    "legacy_ekf_hdop": (r"(?:2\.[5-9]|[3-9]\.[0-9]|[1-9][0-9]\.[0-9]|(?:[1-5][0-9]{2}|6[0-4][0-9]|65[0-4])\.[0-9]|655\.[0-3])", "3.4"),
+    "legacy_ekf_sat_count": (r"[0-5]", "4"),
+    "legacy_ekf_mag_first": (r"(?=[^\r\n]{1,22}$)" + _LEGACY_EKF_DECIMAL_TENTH, "1.7"),
+    "legacy_ekf_mag_second": (_LEGACY_EKF_DECIMAL_TENTH, "0.8"),
+    "generator_unknown_bit": (r"(?:[5-9]|1[0-5])", "15"),
+    "generator_heat_percent": (r"-?(?:0|[1-9][0-9]{0,6}|[1-9]e\+(?:0[7-9]|[12][0-9]|3[0-8]))", "78"),
+    "ie2400_prearm_error": (r"(?:10|11|20|21|30|31|32|33|40)", "32"),
+    "ie650_prearm_bits": (r"[1-9a-f][0-9a-f]{0,6}", "200000"),
+    "prearm_motor_output_index": (r"(?:[1-9]|1[0-2])", "12"),
+    "prearm_motor_spin_min": (
+        r"(?:(?:0\.(?:30|3[1-9]|[4-9][0-9])|[1-9][0-9]{0,6}\.[0-9]{2})|[1-9]\.[0-9]{2}e\+(?:0[7-9]"
+        r"|[12][0-9]|3[0-8]))",
+        "0.35",
+    ),
+    "prearm_pos_gain": (r"(?:NE_POS_P|D_POS_P|D_VEL_P|D_ACC_[PI])", "NE_POS_P"),
+    "prearm_attitude_gain_positive": (r"(?:ANG_(?:PIT|RLL|YAW)_P|RAT_(?:PIT|RLL|YAW)_[PI])", "RAT_RLL_P"),
+    "prearm_rate_gain_nonnegative": (r"RAT_(?:PIT|RLL|YAW)_[PID]", "RAT_YAW_D"),
+    "autorotation_rpm_instance": (r"(?:12[0-8]|1[01][0-9]|[1-9][0-9]?)", "2"),
+    "fettec_esc_count": (r"(?:2[0-4]|1[0-9]|[1-9])", "2"),
+    "fettec_invalid_pole_count": (r"(?:[01]|12[89]|1[3-9][0-9]|2[0-4][0-9]|25[0-5])", "1"),
+    "dronecan_native_node_index": (r"(?:12[0-5]|1[01][0-9]|[1-9][0-9]?)", "125"),
+    "piccolocan_actuator_index": (r"(?:1[0-6]|[1-9])", "16"),
+    "prearm_ekf_source_set": (r"[1-3]", "2"),
+    "prearm_ekf_first_three_core": (r"[0-2]", "2"),
+    "prearm_ekf_first_three_core_one_based": (r"[1-3]", "3"),
+    "prearm_ekf_horizontal_innovation": (r"(?!-|[01]\.)" + _LEGACY_EKF_DECIMAL_TENTH, "2.5"),
 }
+FIELDS["gpio_pin_number"] = FIELDS["sysid"]
+FIELDS["rangefinder_input_pin"] = FIELDS["button_gpio_pin"]
+FIELDS["prearm_uint16_hz"] = FIELDS["network_port"]
+FIELDS["prearm_nonzero_uint32"] = (r"(?!0)" + FIELDS["uint32_decimal"][0], "12")
+FIELDS["generator_delay_ms"] = (r"(?![0-9]{1,3}ms|1[0-9]{3}ms|2000ms)" + FIELDS["uint32_decimal"][0], "2001")
 FIRMWARE_TYPES = {"DEV": 0, "BETA": 128, "OFFICIAL": 255}
 
 
