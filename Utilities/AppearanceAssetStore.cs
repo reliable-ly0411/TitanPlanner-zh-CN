@@ -217,13 +217,79 @@ namespace MissionPlanner.Utilities
             return selection.Image.Length != 0;
         }
 
+        // Keep the selection stable until the matching Shell link update completes.
+        internal void WithSelectedShortcutIcon(Func<string, byte[]> readBuiltIn, Action<string> update)
+        {
+            using (OpenWriteLock())
+            {
+                var selection = ReadSelection(out var warning);
+                if (warning != null) return;
+
+                if (IsBuiltInIcon(selection.IconPreset))
+                {
+                    var bytes = readBuiltIn(selection.IconPreset);
+                    if (bytes == null) throw new InvalidDataException();
+                    Validate(AppearanceAsset.WindowIcon, ".ico", bytes);
+                    update(GetBuiltInShortcutIcon(bytes));
+                    return;
+                }
+
+                var name = StoredIconName(selection, selection.IconPreset);
+                if (name.Length == 0)
+                    update("");
+                else if (LoadSelectedAsset(AppearanceAsset.WindowIcon, selection, ref warning) != null)
+                    update(Path.Combine(directory, name));
+            }
+        }
+
+        private const string BuiltInShortcutIconPrefix = "shortcut-";
+
+        private string GetBuiltInShortcutIcon(byte[] bytes)
+        {
+            var digest = Digest(bytes);
+            var path = Path.Combine(directory, BuiltInShortcutIconPrefix + digest + ".ico");
+            if (File.Exists(path))
+            {
+                if (Digest(ReadBounded(path, MaxIconBytes)) != digest)
+                    throw new InvalidDataException();
+                return path;
+            }
+
+            var temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try
+            {
+                using (var output = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                {
+                    output.Write(bytes, 0, bytes.Length);
+                    output.Flush(true);
+                }
+                File.Move(temporary, path);
+            }
+            finally { File.Delete(temporary); }
+            return path;
+        }
+
+        internal bool IsStoredShortcutIcon(string path)
+        {
+            var name = Path.GetFileName(path);
+            return !string.IsNullOrEmpty(name) &&
+                string.Equals(path, Path.Combine(directory, name), StringComparison.OrdinalIgnoreCase) &&
+                (ValidName(name, "ico") || Regex.IsMatch(name,
+                    @"\A" + BuiltInShortcutIconPrefix + @"[0-9a-f]{64}\.ico\z", RegexOptions.CultureInvariant));
+        }
+
+        private FileStream OpenWriteLock()
+        {
+            return new FileStream(Path.Combine(directory, "settings.lock"), FileMode.OpenOrCreate,
+                FileAccess.ReadWrite, FileShare.None);
+        }
+
         private void Save(AppearanceAsset kind, byte[] bytes, string extension, string preset = "",
             bool reuseSavedImage = false, bool reusePreset = false)
         {
             Directory.CreateDirectory(directory);
             // Serializes read-modify-write between application instances. Failure preserves the old selection.
-            using (new FileStream(Path.Combine(directory, "settings.lock"), FileMode.OpenOrCreate,
-                FileAccess.ReadWrite, FileShare.None))
+            using (OpenWriteLock())
             {
                 string ignored;
                 var selection = ReadSelection(out ignored);
