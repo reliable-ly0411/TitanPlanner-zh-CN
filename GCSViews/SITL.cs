@@ -379,8 +379,7 @@ namespace MissionPlanner.GCSViews
             advanced.SetFlowBreak(chk_wipe, true);
             var swarm = new FlowLayoutPanel
             {
-                Name = "sitlSwarmRow", AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
-                WrapContents = false, Margin = Padding.Empty
+                Name = "sitlSwarmRow", WrapContents = true, Margin = Padding.Empty
             };
             foreach (Control control in new Control[] { but_swarmseq, but_swarmlink, but_swarmplane, but_swarmrover })
             {
@@ -440,7 +439,11 @@ namespace MissionPlanner.GCSViews
                     bool beside = width >= optionsWidth + 500 + gap;
                     groupBox3.SetBounds(x, y, optionsWidth, optionsHeight);
                     groupBox4.Width = beside ? width - optionsWidth - gap : width;
-                    int advancedHeight = advanced.GetPreferredSize(new System.Drawing.Size(groupBox4.DisplayRectangle.Width, 0)).Height
+                    int advancedWidth = groupBox4.DisplayRectangle.Width;
+                    var advancedSize = new System.Drawing.Size(advancedWidth, 0);
+                    // Keep the swarm controls in their own band, wrapping only when the band is narrow.
+                    swarm.Size = new System.Drawing.Size(advancedWidth, swarm.GetPreferredSize(advancedSize).Height);
+                    int advancedHeight = advanced.GetPreferredSize(advancedSize).Height
                         + groupBox4.Height - groupBox4.DisplayRectangle.Height;
                     groupBox4.SetBounds(beside ? x + optionsWidth + gap : x,
                         beside ? y : y + optionsHeight + gap, groupBox4.Width, advancedHeight);
