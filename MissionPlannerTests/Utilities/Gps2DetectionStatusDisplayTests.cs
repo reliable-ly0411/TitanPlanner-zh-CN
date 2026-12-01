@@ -3110,6 +3110,70 @@ namespace MissionPlannerTests.Utilities
             });
         });
 
+        [TestMethod]
+        public void PlaneRcFailsafeKeepsTheFirmwareModeAndWarningInMessagesOnly() => InCulture("zh-CN", () =>
+        {
+            const string on = "Throttle failsafe on";
+            const string off = "Throttle failsafe off";
+            const string shortPrefix = "RC Short Failsafe: switched to ";
+            const string longPrefix = "RC Long Failsafe On: switched to ";
+            foreach (var plane in new[] { new Fixture(hash: "fb773567", version: 0x040702ff), new Fixture() })
+            {
+                Assert.AreEqual("油门失效保护已触发", plane.Translate(on, severity: 4, listOnly: true));
+                Assert.AreEqual("油门失效保护已解除", plane.Translate(off, severity: 4, listOnly: true));
+                foreach (var mode in new[] { "Circle", "FBWA", "FBWB", "QLand", "QRTL", "RTL" })
+                    Assert.AreEqual($"遥控短时失联保护：已切换至 {mode}",
+                        plane.Translate(shortPrefix + mode, severity: 4, listOnly: true));
+                foreach (var mode in new[] { "RTL", "Loiter to QLand", "Manual", "Avoid ADSB", "Autoland" })
+                    Assert.AreEqual($"遥控长时失联保护已触发：已切换至 {mode}",
+                        plane.Translate(longPrefix + mode, severity: 4, listOnly: true));
+            }
+
+            var verified = new Fixture();
+            foreach (var raw in new[]
+            {
+                "Throttle failsafe active", off + " ", shortPrefix + "Manual", shortPrefix + "rtl",
+                longPrefix + "Loiter to", longPrefix + "FBWA ", "GCS Failsafe On: switched to RTL",
+            })
+                Assert.IsNull(verified.Translate(raw, severity: 4, listOnly: true));
+            Assert.IsNull(verified.Translate(on, severity: 6, listOnly: true));
+            Assert.IsNull(verified.Translate(off, severity: 4, id: 9, listOnly: true));
+            Assert.IsNull(verified.Translate(off, severity: 4, sequence: 1, listOnly: true));
+            Assert.IsNull(verified.TranslateAssembled(off, severity: 4));
+            Assert.IsNull(verified.Translate(off, severity: 4, packetText: off + "\0x", listOnly: true));
+
+            foreach (var other in new[]
+            {
+                new Fixture(vehicle: 10, hash: "fb773567", version: 0x040702ff),
+                new Fixture(vehicle: (byte)MAVLink.MAV_TYPE.VTOL_QUADROTOR),
+                new Fixture(vehicle: 5, hash: "dbe79216", version: 0x040701ff),
+                new Fixture(hash: "3fc7011a", version: 0x040603ff),
+                new Fixture(hash: "4197cedf"),
+                new Fixture(autopilot: null),
+            })
+                Assert.IsNull(other.Translate(off, severity: 4, listOnly: true));
+
+            foreach (var culture in new[] { "zh-Hans", "en-US" })
+                InCulture(culture, () => Assert.IsNull(new Fixture().Translate(off, severity: 4, listOnly: true)));
+        });
+
+        [TestMethod]
+        public void PlaneRcFailsafeThroughPlaybackRequiresThePrimarySource() => InCulture("zh-CN", () =>
+        {
+            var cases = new (string Raw, byte Severity, byte Component, string Display)[]
+            {
+                ("Throttle failsafe on", 4, 1, "油门失效保护已触发"),
+                ("RC Short Failsafe: switched to FBWA", 4, 1, "遥控短时失联保护：已切换至 FBWA"),
+                ("RC Long Failsafe On: switched to Loiter to QLand", 4, 1,
+                    "遥控长时失联保护已触发：已切换至 Loiter to QLand"),
+                ("Throttle failsafe off", 4, 1, "油门失效保护已解除"),
+                ("Throttle failsafe off", 4, 42, null),
+                ("Throttle failsafe off", 6, 1, null),
+            };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040702ff, "fb773567", cases);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", cases);
+        });
+
         private static void InCulture(string name, Action run)
         {
             var saved = CultureInfo.CurrentUICulture;

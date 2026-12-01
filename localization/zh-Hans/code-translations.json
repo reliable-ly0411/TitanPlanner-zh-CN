@@ -3132,6 +3132,8 @@
   "Radio Failsafe Cleared": "遥控失联保护已解除",
   "GCS Failsafe Cleared": "地面站失联保护已解除",
   "RC Failsafe": "遥控失联保护",
+  "RC Short Failsafe: switched to {0}": "遥控短时失联保护：已切换至 {0}",
+  "RC Long Failsafe On: switched to {0}": "遥控长时失联保护已触发：已切换至 {0}",
   "RC Short Failsafe On": "遥控短时失联保护已触发",
   "RC Short Failsafe Cleared": "遥控短时失联保护已解除",
   "RC Long Failsafe Cleared": "遥控长时失联保护已解除",

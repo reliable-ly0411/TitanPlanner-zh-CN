@@ -24011,6 +24011,10 @@ VLAN 标记</value>
     <value>遥控长时失效保护已触发，已切换为训练</value>
     <comment>"RC Long Failsafe On: switched to Training"</comment>
   </data>
+  <data name="3ef33c0b5c849586b91afc7809053da86a0239298820e866a19b16cb469d9d7a" xml:space="preserve">
+    <value>遥控长时失联保护已触发：已切换至 {0}</value>
+    <comment>"RC Long Failsafe On: switched to {0}"</comment>
+  </data>
   <data name="2309a9992c838137177e968df539541ea13b05d1d60393a6fa61a9640b82a3e8" xml:space="preserve">
     <value>遥控选项</value>
     <comment>"RC Options"</comment>
@@ -24138,6 +24142,10 @@ VLAN 标记</value>
   <data name="17597ca3ad193abe310e29df1fddb40631b70e07bec5ed4b3f0b7e2fa9a9f6bc" xml:space="preserve">
     <value>遥控短时失效保护：已切换为训练</value>
     <comment>"RC Short Failsafe: switched to Training"</comment>
+  </data>
+  <data name="ec23546f08464be0f7b861f2c6f31d328954e31823c8bf0f47047655c4e3284e" xml:space="preserve">
+    <value>遥控短时失联保护：已切换至 {0}</value>
+    <comment>"RC Short Failsafe: switched to {0}"</comment>
   </data>
   <data name="54c91c485edcd36960616d57fec092f6bdfbbacbcf95407c5656080dce1adf44" xml:space="preserve">
     <value>RC 通道</value>
