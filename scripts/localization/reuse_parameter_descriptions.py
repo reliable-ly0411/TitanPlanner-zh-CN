@@ -7,7 +7,8 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 from audit_parameter_coverage import audit
-from build_parameter_catalog import ROOT, expanded_descriptions, index_bundle, records_by_key, record_fingerprint, resource
+from build_parameter_catalog import (ROOT, bundle_resource, expanded_descriptions, index_bundle,
+                                     records_by_key, record_fingerprint, resource)
 
 
 def release_order(version):
@@ -115,8 +116,7 @@ def main():
     registry = json.loads((ROOT / 'localization/parameters/sources.json').read_bytes())
     bundle = ET.parse(ROOT / 'localization/parameters/official-first-batch.xml').getroot()
     generated, report = propose(catalog, registry, bundle, args.source_directory)
-    ET.indent(bundle, space='  ')
-    bundle_bytes = ET.tostring(bundle, encoding='utf-8', xml_declaration=True) + b'\n'
+    bundle_bytes = bundle_resource(bundle)
     if max(len(bundle_bytes), len(generated)) > 64 * 1024 * 1024:
         raise ValueError('Embedded parameter XML exceeds the application parser limit')
     args.proposal_directory.mkdir(parents=True, exist_ok=True)
