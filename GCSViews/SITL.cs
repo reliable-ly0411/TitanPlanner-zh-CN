@@ -998,7 +998,7 @@ namespace MissionPlanner.GCSViews
             {
                 (point, status) = await Task.Run(() =>
                 {
-                    var result = GMapProviders.OpenStreetMap.GetPoint(place, out var resultStatus, cancellationToken);
+                    var result = GMap.NET.MapProviders.GMapProviders.OpenStreetMap.GetPoint(place, out var resultStatus, cancellationToken);
                     return (result, resultStatus);
                 }, cancellationToken);
             }
