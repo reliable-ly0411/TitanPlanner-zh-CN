@@ -1841,8 +1841,4 @@
   <data name="num_simspeed.Location" type="System.Drawing.Point, System.Drawing">
     <value>83, 18</value>
   </data>
-  <data name="planeCard.Text" xml:space="preserve"><value>Літак</value></data>
-  <data name="roverCard.Text" xml:space="preserve"><value>ДКА</value></data>
-  <data name="copterCard.Text" xml:space="preserve"><value>Мультикоптер</value></data>
-  <data name="heliCard.Text" xml:space="preserve"><value>Коптер</value></data>
 </root>

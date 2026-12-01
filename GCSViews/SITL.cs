@@ -221,7 +221,10 @@ namespace MissionPlanner.GCSViews
             InitializeComponent();
 #if !LIB
             if (UsesEnhancedChinese)
+            {
                 ConfigureLocationCatalog();
+                ConfigureSimulationModelList();
+            }
             ConfigureResponsiveLayout();
 #endif
 
@@ -231,15 +234,23 @@ namespace MissionPlanner.GCSViews
             // Populate the version selection box
             var versionSelect = new Dictionary<string, APFirmware.RELEASE_TYPES?>()
             {
-                { UiText.Translate("Latest (Dev)"), APFirmware.RELEASE_TYPES.DEV },
-                { UiText.Translate("Beta"), APFirmware.RELEASE_TYPES.BETA },
-                { UiText.Translate("Stable"), APFirmware.RELEASE_TYPES.OFFICIAL },
-                { UiText.Translate("Skip Download"), null }
+                { SimulationVersionCaption("Latest (Dev)"), APFirmware.RELEASE_TYPES.DEV },
+                { SimulationVersionCaption("Beta"), APFirmware.RELEASE_TYPES.BETA },
+                { SimulationVersionCaption("Stable"), APFirmware.RELEASE_TYPES.OFFICIAL },
+                { SimulationVersionCaption("Skip Download"), null }
             };
             cmb_version.DataSource = new BindingSource(versionSelect, null);
             cmb_version.DisplayMember = "Key";
             cmb_version.ValueMember = "Value";
             cmb_version.SelectedIndex = Settings.Instance.GetInt32("sitl_download_version");
+#if !LIB
+            if (UsesEnhancedChinese)
+            {
+                int captionWidth = versionSelect.Keys.Max(caption => TextRenderer.MeasureText(caption, cmb_version.Font).Width);
+                cmb_version.Width = Math.Max(cmb_version.Width, captionWidth + SystemInformation.VerticalScrollBarWidth + 8);
+                cmb_version.DropDownWidth = cmb_version.Width;
+            }
+#endif
 
             // Load saved locations and populate dropdown
             LoadSavedLocations();
@@ -248,7 +259,51 @@ namespace MissionPlanner.GCSViews
         }
 
 
+        private static string SimulationVersionCaption(string original)
+        {
+            string translated = UiText.Translate(original);
+            return UsesEnhancedChinese ? BilingualSimulationText(original, translated) : translated;
+        }
+
+        private static string BilingualSimulationText(string original, string translated)
+        {
+            return string.IsNullOrEmpty(translated) || original == translated ? original : original + "（" + translated + "）";
+        }
+
 #if !LIB
+        private void ConfigureSimulationModelList()
+        {
+            var resources = new System.ComponentModel.ComponentResourceManager(typeof(SITL));
+            var captions = new string[cmb_model.Items.Count];
+            for (int i = 0; i < captions.Length; i++)
+            {
+                string key = "cmb_model.Items" + (i == 0 ? "" : i.ToString(CultureInfo.InvariantCulture));
+                string model = resources.GetString(key, CultureInfo.InvariantCulture);
+                cmb_model.Items[i] = model;
+                captions[i] = string.IsNullOrEmpty(model) ? model :
+                    BilingualSimulationText(model, resources.GetString(key, CultureInfo.CurrentUICulture));
+            }
+            cmb_model.DrawMode = DrawMode.OwnerDrawFixed;
+            void SetModelDropDownWidth()
+            {
+                int width = captions.Max(caption => TextRenderer.MeasureText(caption, cmb_model.Font).Width);
+                cmb_model.DropDownWidth = Math.Max(cmb_model.Width, width + SystemInformation.VerticalScrollBarWidth + 8);
+            }
+            SetModelDropDownWidth();
+            cmb_model.FontChanged += (_, __) => SetModelDropDownWidth();
+            cmb_model.DrawItem += (_, e) =>
+            {
+                if (e.Index < 0)
+                    return;
+                e.DrawBackground();
+                string text = (e.State & DrawItemState.ComboBoxEdit) != 0
+                    ? (string)cmb_model.Items[e.Index] : captions[e.Index];
+                TextRenderer.DrawText(e.Graphics, text, e.Font, e.Bounds, e.ForeColor,
+                    TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
+                e.DrawFocusRectangle();
+            };
+        }
+
         private void ConfigureLocationCatalog()
         {
             var label = new Label
@@ -308,9 +363,8 @@ namespace MissionPlanner.GCSViews
             var advanced = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = true, AutoSize = true };
             var vehicles = new TableLayoutPanel
             {
-                Dock = DockStyle.Fill, ColumnCount = 5, RowCount = 1, GrowStyle = TableLayoutPanelGrowStyle.FixedSize
+                Dock = DockStyle.Fill, GrowStyle = TableLayoutPanelGrowStyle.FixedSize
             };
-            vehicles.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
             int gap = Math.Max(6, Font.Height / 2);
             int optionsWidth = Math.Max(groupBox3.Width, groupBox3.Controls.Cast<Control>().Max(c => c.Right) + gap * 2);
             int optionsHeight = Math.Max(groupBox3.Height, groupBox3.Controls.Cast<Control>().Max(c => c.Bottom) + gap * 2);
@@ -341,48 +395,43 @@ namespace MissionPlanner.GCSViews
             {
                 control.Anchor = AnchorStyles.None;
                 control.Margin = new Padding(gap);
+                if (UsesEnhancedChinese && control is Button button)
+                {
+                    button.AutoSize = true;
+                    button.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+                }
                 swarm.Controls.Add(control);
             }
             advanced.Controls.Add(swarm);
             groupBox4.Controls.Add(advanced);
 
-            var resources = new System.ComponentModel.ComponentResourceManager(typeof(SITL));
-            var cards = new (string Name, System.Drawing.Image Image, EventHandler Click)[]
+            var quadPlaneImage = new PictureBoxMouseOver
             {
-                ("planeCard", pictureBoxplane.ImageNormal, pictureBoxplane_Click),
-                ("roverCard", pictureBoxrover.ImageNormal, pictureBoxrover_Click),
-                ("copterCard", pictureBoxquad.ImageNormal, pictureBoxquad_Click),
-                ("heliCard", pictureBoxheli.ImageNormal, pictureBoxheli_Click),
-                ("quadPlaneCard", pictureBoxplane.ImageNormal, quadPlaneCard_Click)
+                Name = "pictureBoxQuadPlane", Size = new System.Drawing.Size(144, 112),
+                TabStop = false, ImageNormal = CreateQuadPlaneImage(false), ImageOver = CreateQuadPlaneImage(true)
             };
-            int imageWidth = Font.Height * 7;
-            int imageHeight = Font.Height * 5;
-            for (int i = 0; i < cards.Length; i++)
+            quadPlaneImage.selected = false;
+            quadPlaneImage.Click += quadPlaneCard_Click;
+            quadPlaneImage.Disposed += (_, __) =>
             {
-                var entry = cards[i];
-                double scale = Math.Min((double)imageWidth / entry.Image.Width, (double)imageHeight / entry.Image.Height);
-                int width = Math.Max(1, (int)(entry.Image.Width * scale));
-                int height = Math.Max(1, (int)(entry.Image.Height * scale));
-                var image = new System.Drawing.Bitmap(imageWidth, imageHeight);
-                using (var graphics = System.Drawing.Graphics.FromImage(image))
+                quadPlaneImage.ImageNormal.Dispose();
+                quadPlaneImage.ImageOver.Dispose();
+            };
+            var quadPlaneCaption = new Label { Name = "quadPlaneCard", AutoSize = true };
+            new System.ComponentModel.ComponentResourceManager(typeof(SITL)).ApplyResources(quadPlaneCaption, quadPlaneCaption.Name);
+            var pictures = new[] { pictureBoxplane, pictureBoxrover, pictureBoxquad, pictureBoxheli, quadPlaneImage };
+            var captions = new[] { label6, label5, label4, label3, quadPlaneCaption };
+            var actions = new EventHandler[] { pictureBoxplane_Click, pictureBoxrover_Click, pictureBoxquad_Click,
+                pictureBoxheli_Click, quadPlaneCard_Click };
+            int imageHeight = pictures.Max(picture => picture.Height);
+            Action<bool> leaveCards = forward =>
+                (forward ? groupBox3 : groupBox4).SelectNextControl(null, forward, true, true, false);
+            var cards = new VehicleCard[pictures.Length];
+            for (int i = 0; i < cards.Length; i++)
+                cards[i] = new VehicleCard(pictures[i], captions[i], actions[i], leaveCards, imageHeight, gap)
                 {
-                    graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
-                    graphics.DrawImage(entry.Image, (imageWidth - width) / 2, (imageHeight - height) / 2, width, height);
-                }
-                var button = new Button
-                {
-                    Name = entry.Name, TabIndex = i, Dock = DockStyle.Fill, Margin = new Padding(gap),
-                    Image = image, ImageAlign = System.Drawing.ContentAlignment.MiddleCenter,
-                    TextAlign = System.Drawing.ContentAlignment.MiddleCenter,
-                    TextImageRelation = TextImageRelation.ImageAboveText, UseVisualStyleBackColor = true
+                    TabIndex = i, Dock = DockStyle.Fill, Margin = new Padding(gap)
                 };
-                resources.ApplyResources(button, entry.Name);
-                button.Click += entry.Click;
-                button.Disposed += (_, __) => image.Dispose();
-                vehicles.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f / cards.Length));
-                vehicles.Controls.Add(button, i, 0);
-            }
-            int cardHeight = imageHeight + Font.Height * 3 + gap * 3;
             panel1.Controls.Clear();
             groupBox2.Controls.Remove(panel1);
             groupBox2.Controls.Add(vehicles);
@@ -415,7 +464,27 @@ namespace MissionPlanner.GCSViews
                         beside ? y : y + optionsHeight + gap, groupBox4.Width, advancedHeight);
                     y = Math.Max(groupBox3.Bottom, groupBox4.Bottom) + gap;
                     groupBox2.Width = width;
-                    int vehicleHeight = cardHeight + groupBox2.Height - groupBox2.DisplayRectangle.Height;
+                    int cardWidth = cards.Max(card => card.ContentWidth) + gap * 4;
+                    int columns = Math.Max(1, Math.Min(cards.Length, groupBox2.DisplayRectangle.Width / cardWidth));
+                    int rowCount = (cards.Length + columns - 1) / columns;
+                    if (vehicles.ColumnCount != columns)
+                    {
+                        vehicles.SuspendLayout();
+                        vehicles.Controls.Clear();
+                        vehicles.ColumnStyles.Clear();
+                        vehicles.RowStyles.Clear();
+                        vehicles.ColumnCount = columns;
+                        vehicles.RowCount = rowCount;
+                        for (int column = 0; column < columns; column++)
+                            vehicles.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f / columns));
+                        for (int row = 0; row < rowCount; row++)
+                            vehicles.RowStyles.Add(new RowStyle(SizeType.Percent, 100f / rowCount));
+                        for (int i = 0; i < cards.Length; i++)
+                            vehicles.Controls.Add(cards[i], i % columns, i / columns);
+                        vehicles.ResumeLayout();
+                    }
+                    int vehicleHeight = rowCount * (cards.Max(card => card.ContentHeight) + gap * 2)
+                        + groupBox2.Height - groupBox2.DisplayRectangle.Height;
                     groupBox2.SetBounds(x, y, width, vehicleHeight);
                     host.AutoScrollMinSize = new System.Drawing.Size(optionsWidth + gap * 2,
                         groupBox2.Bottom - host.AutoScrollPosition.Y + gap);
@@ -423,6 +492,154 @@ namespace MissionPlanner.GCSViews
                 finally { arranging = false; }
             };
             host.PerformLayout();
+        }
+
+        private sealed class VehicleCard : Panel
+        {
+            private readonly PictureBoxMouseOver picture;
+            private readonly Label caption;
+            private readonly Action<bool> leaveCards;
+            private readonly int imageHeight;
+            private readonly int gap;
+
+            public VehicleCard(PictureBoxMouseOver picture, Label caption, EventHandler activate, Action<bool> leaveCards, int imageHeight, int gap)
+            {
+                this.picture = picture;
+                this.caption = caption;
+                this.leaveCards = leaveCards;
+                this.imageHeight = imageHeight;
+                this.gap = gap;
+                SetStyle(ControlStyles.Selectable | ControlStyles.SupportsTransparentBackColor, true);
+                TabStop = true;
+                BackColor = System.Drawing.Color.Transparent;
+                AccessibleRole = AccessibleRole.PushButton;
+                AccessibleName = caption.Text;
+                caption.TextChanged += (_, __) => AccessibleName = caption.Text;
+                picture.Anchor = caption.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+                Controls.Add(picture);
+                Controls.Add(caption);
+                Click += activate;
+                caption.Click += activate;
+                MouseDown += FocusCard;
+                caption.MouseDown += FocusCard;
+                // The original picture already has its launch event from the designer.
+                picture.MouseDown += FocusCard;
+            }
+
+            public int ContentWidth => Math.Max(picture.Width, caption.PreferredWidth) + gap * 2;
+            public int ContentHeight => imageHeight + caption.PreferredHeight + gap * 3;
+
+            private void FocusCard(object sender, MouseEventArgs e)
+            {
+                if (e.Button == MouseButtons.Left)
+                    Focus();
+            }
+
+            protected override void OnLayout(LayoutEventArgs e)
+            {
+                base.OnLayout(e);
+                if (picture == null)
+                    return;
+                picture.Location = new System.Drawing.Point((ClientSize.Width - picture.Width) / 2,
+                    gap + (imageHeight - picture.Height) / 2);
+                caption.Location = new System.Drawing.Point((ClientSize.Width - caption.Width) / 2,
+                    imageHeight + gap * 2);
+            }
+
+            private static bool IsTabNavigation(Keys keyData)
+            {
+                return keyData == Keys.Tab || keyData == (Keys.Shift | Keys.Tab);
+            }
+
+            protected override bool IsInputKey(Keys keyData)
+            {
+                return keyData == Keys.Enter || keyData == Keys.Space ||
+                    IsTabNavigation(keyData) || base.IsInputKey(keyData);
+            }
+
+            protected override void OnKeyDown(KeyEventArgs e)
+            {
+                if (IsTabNavigation(e.KeyData))
+                {
+                    e.SuppressKeyPress = true;
+                    bool forward = e.KeyData == Keys.Tab;
+                    var table = Parent;
+                    bool adjacent = table != null && (forward ? TabIndex < table.Controls.Count - 1 : TabIndex > 0);
+                    if (!adjacent || !table.SelectNextControl(this, forward, true, false, false))
+                        leaveCards(forward);
+                }
+                base.OnKeyDown(e);
+            }
+
+            protected override void OnKeyUp(KeyEventArgs e)
+            {
+                if (e.KeyData == Keys.Enter || e.KeyData == Keys.Space)
+                {
+                    e.Handled = true;
+                    OnClick(EventArgs.Empty);
+                }
+                base.OnKeyUp(e);
+            }
+
+            protected override void OnGotFocus(EventArgs e)
+            {
+                base.OnGotFocus(e);
+                Invalidate();
+            }
+
+            protected override void OnLostFocus(EventArgs e)
+            {
+                base.OnLostFocus(e);
+                Invalidate();
+            }
+
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                base.OnPaint(e);
+                if (Focused && ShowFocusCues)
+                {
+                    var bounds = System.Drawing.Rectangle.Union(picture.Bounds, caption.Bounds);
+                    bounds.Inflate(gap / 2, gap / 2);
+                    ControlPaint.DrawFocusRectangle(e.Graphics, bounds);
+                }
+            }
+        }
+
+        private static System.Drawing.Bitmap CreateQuadPlaneImage(bool hover)
+        {
+            // Original top-view glyph: a fixed wing with four lift rotors and a forward propeller.
+            var image = new System.Drawing.Bitmap(144, 112);
+            using (var graphics = System.Drawing.Graphics.FromImage(image))
+            using (var outline = new System.Drawing.Pen(System.Drawing.Color.FromArgb(66, 70, 76), 2))
+            using (var fill = new System.Drawing.SolidBrush(hover ? System.Drawing.Color.White : System.Drawing.Color.Silver))
+            {
+                graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                var wing = new[]
+                {
+                    new System.Drawing.Point(72, 16), new System.Drawing.Point(78, 39),
+                    new System.Drawing.Point(128, 48), new System.Drawing.Point(128, 57),
+                    new System.Drawing.Point(78, 53), new System.Drawing.Point(76, 82),
+                    new System.Drawing.Point(91, 94), new System.Drawing.Point(91, 99),
+                    new System.Drawing.Point(72, 94), new System.Drawing.Point(53, 99),
+                    new System.Drawing.Point(53, 94), new System.Drawing.Point(68, 82),
+                    new System.Drawing.Point(66, 53), new System.Drawing.Point(16, 57),
+                    new System.Drawing.Point(16, 48), new System.Drawing.Point(66, 39)
+                };
+                graphics.FillPolygon(fill, wing);
+                graphics.DrawPolygon(outline, wing);
+                graphics.DrawLine(outline, 57, 12, 87, 12);
+                foreach (int x in new[] { 39, 105 })
+                {
+                    graphics.DrawLine(outline, x, 32, x, 73);
+                    foreach (int y in new[] { 30, 76 })
+                    {
+                        graphics.FillEllipse(fill, x - 11, y - 11, 22, 22);
+                        graphics.DrawEllipse(outline, x - 11, y - 11, 22, 22);
+                        graphics.DrawLine(outline, x - 6, y + 6, x + 6, y - 6);
+                    }
+                }
+            }
+            return image;
         }
 #endif
 
