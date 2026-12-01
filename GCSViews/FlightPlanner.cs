@@ -2583,9 +2583,11 @@ namespace MissionPlanner.GCSViews
         {
             try
             {
+                if (!(comboBoxMapType.SelectedItem is GMapProvider provider))
+                    return;
+
                 // check if we are setting the initial state
-                if (MainMap.MapProvider != GMapProviders.EmptyProvider &&
-                    (GMapProvider) comboBoxMapType.SelectedItem == MapboxUser.Instance)
+                if (MainMap.MapProvider != GMapProviders.EmptyProvider && provider == MapboxUser.Instance)
                 {
                     var url = Settings.Instance["MapBoxURL", ""];
                     InputBox.Show(UiText.Translate("Enter MapBox Share URL"), UiText.Translate("Enter MapBox Share URL"), ref url);
@@ -2604,10 +2606,10 @@ namespace MissionPlanner.GCSViews
                     }
                 }
 
-                MainMap.MapProvider = (GMapProvider) comboBoxMapType.SelectedItem;
-                if(FlightData.mymap != null)
-                    FlightData.mymap.MapProvider = (GMapProvider) comboBoxMapType.SelectedItem;
-                Settings.Instance["MapType"] = comboBoxMapType.Text;
+                MainMap.MapProvider = provider;
+                if (FlightData.mymap != null)
+                    FlightData.mymap.MapProvider = provider;
+                Settings.Instance["MapType"] = MapTypeSettings.GetName(provider);
             }
             catch (Exception ex)
             {
@@ -7674,55 +7676,27 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
                 ((System.Timers.Timer) sender).Stop();
 
             string mapType = Settings.Instance["MapType"];
-            if (!string.IsNullOrEmpty(mapType))
+            try
             {
-                try
-                {
-                    var index = GMapProviders.List.FindIndex(x => (x.Name == mapType));
+                var provider = MapTypeSettings.FindProvider(mapType);
+                bool useChineseDefault = provider == null && L10N.ConfigLang.IsChildOf(CultureInfo.GetCultureInfo("zh-Hans"));
+                provider = provider ?? (useChineseDefault ? (GMapProvider)GMapProviders.BingSatelliteMap : GMapProviders.GoogleSatelliteMap);
 
-                    if (index != -1) comboBoxMapType.SelectedIndex = index;
-                }
-                catch (Exception ex)
+                int index = GMapProviders.List.IndexOf(provider);
+                if (index == -1)
+                    return;
+
+                comboBoxMapType.SelectedIndex = index;
+                if (useChineseDefault && string.IsNullOrEmpty(mapType))
                 {
-                    log.Error(ex);
+                    CustomMessageBox.Show(
+                        "默认使用必应卫星地图，可在地图类型中更改。",
+                        "默认地图");
                 }
             }
-            else
+            catch (Exception ex)
             {
-                if (L10N.ConfigLang.IsChildOf(CultureInfo.GetCultureInfo("zh-Hans")))
-                {
-                    try
-                    {
-                        var index = GMapProviders.List.FindIndex(x => x == GMapProviders.BingSatelliteMap);
-
-                        if (index != -1)
-                        {
-                            comboBoxMapType.SelectedIndex = index;
-                            CustomMessageBox.Show(
-                                "默认使用必应卫星地图，可在地图类型中更改。",
-                                "默认地图");
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        log.Error(ex);
-                    }
-                }
-                else
-                {
-                    mapType = "GoogleSatelliteMap";
-                    // set default
-                    try
-                    {
-                        var index = GMapProviders.List.FindIndex(x => (x.Name == mapType));
-
-                        if (index != -1) comboBoxMapType.SelectedIndex = index;
-                    }
-                    catch (Exception ex)
-                    {
-                        log.Error(ex);
-                    }
-                }
+                log.Error(ex);
             }
         }
 
