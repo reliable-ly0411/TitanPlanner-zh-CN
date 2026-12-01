@@ -8426,6 +8426,10 @@ Ctrl+O 从文件加载</value>
     <value>正在导入离线地图</value>
     <comment>"Importing offline maps"</comment>
   </data>
+  <data name="df48998c85425c647d8a7e9a7ded810997e00ec915c7d1220cfe044454a1e0a2" xml:space="preserve">
+    <value>正在导入启动图…</value>
+    <comment>"Importing startup image…"</comment>
+  </data>
   <data name="ea94509e38cf6d6427db3a1b5a3b5816cba1e8f89b08f9739f6077ade188163c" xml:space="preserve">
     <value>导入…</value>
     <comment>"Import…"</comment>
