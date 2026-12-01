@@ -98,6 +98,17 @@ def expanded_descriptions(catalog, releases):
     return expanded
 
 
+def bundle_resource(bundle):
+    """Serialize embedded PDEF with one line per parameter and exact leaf text."""
+    line_endings = {'release', 'paramfile', 'firmware', 'parameters', 'param'}
+    for element in bundle.iter():
+        if len(element) and element.text is not None and not element.text.strip():
+            element.text = None
+        if element.tail is None or not element.tail.strip():
+            element.tail = '\n' if element.tag in line_endings else None
+    return ET.tostring(bundle, encoding='utf-8', xml_declaration=True) + b'\n'
+
+
 def resource(catalog, bundle):
     result = ET.Element('parameterTranslations', schemaVersion='1', locale='zh-CN', license='GPL-3.0-or-later')
     releases = index_bundle(bundle)

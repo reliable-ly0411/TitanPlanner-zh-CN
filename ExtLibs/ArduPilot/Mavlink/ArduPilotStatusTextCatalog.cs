@@ -21,30 +21,44 @@ namespace MissionPlanner
             internal readonly Regex Pattern;
             internal readonly string ResourceKey;
             internal readonly int[] Builds;
+            internal readonly Vehicle? VehicleType;
 
-            internal StatusRule(string pattern, string resourceKey, int[] builds)
+            internal StatusRule(string pattern, string resourceKey, int[] builds, Vehicle? vehicleType = null)
             {
                 Pattern = new Regex(@"\A" + pattern + @"\z", RegexOptions.CultureInvariant,
                     TimeSpan.FromMilliseconds(25));
                 ResourceKey = resourceKey;
                 Builds = builds;
+                VehicleType = vehicleType;
             }
         }
 
         private static readonly Dictionary<(Family, uint, string), int> BuildIndex = CreateBuildIndex();
         private static readonly StatusRule[][] BySeverity = CreateRules();
 
-        internal static string Translate(Autopilot autopilot, Vehicle vehicle, uint version, byte[] hash,
-            byte severity, string raw)
+        private static class DisplayRules
         {
-            if (autopilot != Autopilot.ARDUPILOTMEGA || hash?.Length != 8 || severity >= BySeverity.Length ||
+            internal static readonly StatusRule[][] BySeverity = CreateDisplayRules();
+        }
+
+        internal static string Translate(Autopilot autopilot, Vehicle vehicle, uint version, byte[] hash,
+            byte severity, string raw) => MatchRules(autopilot, vehicle, version, hash, severity, raw, BySeverity);
+
+        internal static string TranslateDisplay(Autopilot autopilot, Vehicle vehicle, uint version, byte[] hash,
+            byte severity, string raw) => MatchRules(autopilot, vehicle, version, hash, severity, raw, DisplayRules.BySeverity);
+
+        private static string MatchRules(Autopilot autopilot, Vehicle vehicle, uint version, byte[] hash,
+            byte severity, string raw, StatusRule[][] rules)
+        {
+            if (autopilot != Autopilot.ARDUPILOTMEGA || hash?.Length != 8 || severity >= rules.Length ||
                 string.IsNullOrEmpty(raw) || raw.Length > 200 ||
                 !BuildIndex.TryGetValue((VehicleFamily(vehicle), version, Encoding.ASCII.GetString(hash)), out var build))
                 return null;
 
-            foreach (var rule in BySeverity[severity])
+            foreach (var rule in rules[severity])
             {
-                if (Array.BinarySearch(rule.Builds, build) < 0)
+                if ((rule.VehicleType.HasValue && rule.VehicleType.Value != vehicle) ||
+                    Array.BinarySearch(rule.Builds, build) < 0)
                     continue;
 
                 Match match;

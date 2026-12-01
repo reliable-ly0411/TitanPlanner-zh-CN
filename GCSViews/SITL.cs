@@ -7,6 +7,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
@@ -134,8 +135,13 @@ namespace MissionPlanner.GCSViews
         private SITLLocation filteredSelection;
 #endif
 
+        private static readonly CultureInfo SimulationChineseCulture = CultureInfo.GetCultureInfo("zh-CN");
+
         private static bool UsesEnhancedChinese =>
             string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase);
+
+        private static bool UsesBilingualSimulationModelList => UsesEnhancedChinese ||
+            string.Equals(CultureInfo.CurrentUICulture.Name, "zh-Hans", StringComparison.OrdinalIgnoreCase);
 
         // List of saved locations
         private List<SITLLocation> _savedLocations = new List<SITLLocation>();
@@ -222,6 +228,8 @@ namespace MissionPlanner.GCSViews
 #if !LIB
             if (UsesEnhancedChinese)
                 ConfigureLocationCatalog();
+            if (UsesBilingualSimulationModelList)
+                ConfigureSimulationModelList();
             ConfigureResponsiveLayout();
 #endif
 
@@ -248,7 +256,45 @@ namespace MissionPlanner.GCSViews
         }
 
 
+        private static string BilingualSimulationText(string original, string translated)
+        {
+            return string.IsNullOrEmpty(translated) || original == translated ? original : original + "（" + translated + "）";
+        }
+
 #if !LIB
+        private void ConfigureSimulationModelList()
+        {
+            var resources = new System.ComponentModel.ComponentResourceManager(typeof(SITL));
+            var captions = new string[cmb_model.Items.Count];
+            for (int i = 0; i < captions.Length; i++)
+            {
+                string key = "cmb_model.Items" + (i == 0 ? "" : i.ToString(CultureInfo.InvariantCulture));
+                string model = resources.GetString(key, CultureInfo.InvariantCulture);
+                cmb_model.Items[i] = model;
+                captions[i] = string.IsNullOrEmpty(model) ? model :
+                    BilingualSimulationText(model, resources.GetString(key, SimulationChineseCulture));
+            }
+            cmb_model.DrawMode = DrawMode.OwnerDrawFixed;
+            void SetModelDropDownWidth()
+            {
+                int width = captions.Max(caption => TextRenderer.MeasureText(caption, cmb_model.Font).Width);
+                cmb_model.DropDownWidth = Math.Max(cmb_model.Width, width + SystemInformation.VerticalScrollBarWidth + 8);
+            }
+            SetModelDropDownWidth();
+            cmb_model.FontChanged += (_, __) => SetModelDropDownWidth();
+            cmb_model.DrawItem += (_, e) =>
+            {
+                if (e.Index < 0)
+                    return;
+                e.DrawBackground();
+                string text = (e.State & DrawItemState.ComboBoxEdit) != 0
+                    ? (string)cmb_model.Items[e.Index] : captions[e.Index];
+                TextRenderer.DrawText(e.Graphics, text, e.Font, e.Bounds, e.ForeColor,
+                    TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
+                e.DrawFocusRectangle();
+            };
+        }
+
         private void ConfigureLocationCatalog()
         {
             var label = new Label
@@ -306,7 +352,10 @@ namespace MissionPlanner.GCSViews
         {
             var host = new Panel { Name = "sitlLayoutRoot", Dock = DockStyle.Fill, AutoScroll = true };
             var advanced = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = true, AutoSize = true };
-            var vehicles = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = true, AutoSize = true };
+            var vehicles = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill, GrowStyle = TableLayoutPanelGrowStyle.FixedSize
+            };
             int gap = Math.Max(6, Font.Height / 2);
             int optionsWidth = Math.Max(groupBox3.Width, groupBox3.Controls.Cast<Control>().Max(c => c.Right) + gap * 2);
             int optionsHeight = Math.Max(groupBox3.Height, groupBox3.Controls.Cast<Control>().Max(c => c.Bottom) + gap * 2);
@@ -324,25 +373,47 @@ namespace MissionPlanner.GCSViews
             addField(label2, num_simspeed);
             addField(label7, cmb_model);
             addField(label8, txt_cmdline);
-            foreach (Control control in new Control[] { chk_wipe, but_swarmseq, but_swarmlink, but_swarmplane, but_swarmrover })
+            chk_wipe.Anchor = AnchorStyles.None;
+            chk_wipe.Margin = new Padding(gap);
+            advanced.Controls.Add(chk_wipe);
+            advanced.SetFlowBreak(chk_wipe, true);
+            var swarm = new FlowLayoutPanel
+            {
+                Name = "sitlSwarmRow", AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                WrapContents = false, Margin = Padding.Empty
+            };
+            foreach (Control control in new Control[] { but_swarmseq, but_swarmlink, but_swarmplane, but_swarmrover })
             {
                 control.Anchor = AnchorStyles.None;
                 control.Margin = new Padding(gap);
-                advanced.Controls.Add(control);
+                swarm.Controls.Add(control);
             }
+            advanced.Controls.Add(swarm);
             groupBox4.Controls.Add(advanced);
-            Control[] pictures = { pictureBoxplane, pictureBoxrover, pictureBoxquad, pictureBoxheli };
-            Control[] captions = { label6, label5, label4, label3 };
-            for (int i = 0; i < pictures.Length; i++)
+
+            var quadPlaneImage = new PictureBoxMouseOver
             {
-                var vehicle = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
-                    FlowDirection = FlowDirection.TopDown, WrapContents = false, Margin = new Padding(gap) };
-                pictures[i].Anchor = AnchorStyles.None;
-                captions[i].Anchor = AnchorStyles.None;
-                vehicle.Controls.Add(pictures[i]);
-                vehicle.Controls.Add(captions[i]);
-                vehicles.Controls.Add(vehicle);
-            }
+                Name = "pictureBoxQuadPlane", Size = pictureBoxplane.Size, SizeMode = pictureBoxplane.SizeMode,
+                TabStop = false, ImageNormal = pictureBoxplane.ImageNormal, ImageOver = pictureBoxplane.ImageOver
+            };
+            quadPlaneImage.selected = false;
+            quadPlaneImage.Paint += PaintQuadPlaneBadge;
+            quadPlaneImage.Click += quadPlaneCard_Click;
+            var quadPlaneCaption = new Label { Name = "quadPlaneCard", AutoSize = true };
+            new System.ComponentModel.ComponentResourceManager(typeof(SITL)).ApplyResources(quadPlaneCaption, quadPlaneCaption.Name);
+            var pictures = new[] { pictureBoxplane, pictureBoxrover, pictureBoxquad, pictureBoxheli, quadPlaneImage };
+            var captions = new[] { label6, label5, label4, label3, quadPlaneCaption };
+            var actions = new EventHandler[] { pictureBoxplane_Click, pictureBoxrover_Click, pictureBoxquad_Click,
+                pictureBoxheli_Click, quadPlaneCard_Click };
+            int imageHeight = pictures.Max(picture => picture.Height);
+            Action<bool> leaveCards = forward =>
+                (forward ? groupBox3 : groupBox4).SelectNextControl(null, forward, true, true, false);
+            var cards = new VehicleCard[pictures.Length];
+            for (int i = 0; i < cards.Length; i++)
+                cards[i] = new VehicleCard(pictures[i], captions[i], actions[i], leaveCards, imageHeight, gap)
+                {
+                    TabIndex = i, Dock = DockStyle.Fill, Margin = new Padding(gap)
+                };
             panel1.Controls.Clear();
             groupBox2.Controls.Remove(panel1);
             groupBox2.Controls.Add(vehicles);
@@ -375,7 +446,26 @@ namespace MissionPlanner.GCSViews
                         beside ? y : y + optionsHeight + gap, groupBox4.Width, advancedHeight);
                     y = Math.Max(groupBox3.Bottom, groupBox4.Bottom) + gap;
                     groupBox2.Width = width;
-                    int vehicleHeight = vehicles.GetPreferredSize(new System.Drawing.Size(groupBox2.DisplayRectangle.Width, 0)).Height
+                    int cardWidth = cards.Max(card => card.ContentWidth) + gap * 4;
+                    int columns = Math.Max(1, Math.Min(cards.Length, groupBox2.DisplayRectangle.Width / cardWidth));
+                    int rowCount = (cards.Length + columns - 1) / columns;
+                    if (vehicles.ColumnCount != columns)
+                    {
+                        vehicles.SuspendLayout();
+                        vehicles.Controls.Clear();
+                        vehicles.ColumnStyles.Clear();
+                        vehicles.RowStyles.Clear();
+                        vehicles.ColumnCount = columns;
+                        vehicles.RowCount = rowCount;
+                        for (int column = 0; column < columns; column++)
+                            vehicles.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f / columns));
+                        for (int row = 0; row < rowCount; row++)
+                            vehicles.RowStyles.Add(new RowStyle(SizeType.Percent, 100f / rowCount));
+                        for (int i = 0; i < cards.Length; i++)
+                            vehicles.Controls.Add(cards[i], i % columns, i / columns);
+                        vehicles.ResumeLayout();
+                    }
+                    int vehicleHeight = rowCount * (cards.Max(card => card.ContentHeight) + gap * 2)
                         + groupBox2.Height - groupBox2.DisplayRectangle.Height;
                     groupBox2.SetBounds(x, y, width, vehicleHeight);
                     host.AutoScrollMinSize = new System.Drawing.Size(optionsWidth + gap * 2,
@@ -384,6 +474,146 @@ namespace MissionPlanner.GCSViews
                 finally { arranging = false; }
             };
             host.PerformLayout();
+        }
+
+        private sealed class VehicleCard : Panel
+        {
+            private readonly PictureBoxMouseOver picture;
+            private readonly Label caption;
+            private readonly Action<bool> leaveCards;
+            private readonly int imageHeight;
+            private readonly int gap;
+            private Keys activationKeyDown;
+
+            public VehicleCard(PictureBoxMouseOver picture, Label caption, EventHandler activate, Action<bool> leaveCards, int imageHeight, int gap)
+            {
+                this.picture = picture;
+                this.caption = caption;
+                this.leaveCards = leaveCards;
+                this.imageHeight = imageHeight;
+                this.gap = gap;
+                SetStyle(ControlStyles.Selectable | ControlStyles.SupportsTransparentBackColor, true);
+                TabStop = true;
+                BackColor = System.Drawing.Color.Transparent;
+                AccessibleRole = AccessibleRole.PushButton;
+                AccessibleName = caption.Text;
+                caption.TextChanged += (_, __) => AccessibleName = caption.Text;
+                picture.Anchor = caption.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+                Controls.Add(picture);
+                Controls.Add(caption);
+                Click += activate;
+                caption.Click += activate;
+                MouseDown += FocusCard;
+                caption.MouseDown += FocusCard;
+                // The original picture already has its launch event from the designer.
+                picture.MouseDown += FocusCard;
+            }
+
+            public int ContentWidth => Math.Max(picture.Width, caption.PreferredWidth) + gap * 2;
+            public int ContentHeight => imageHeight + caption.PreferredHeight + gap * 3;
+
+            private void FocusCard(object sender, MouseEventArgs e)
+            {
+                if (e.Button == MouseButtons.Left)
+                    Focus();
+            }
+
+            protected override void OnLayout(LayoutEventArgs e)
+            {
+                base.OnLayout(e);
+                if (picture == null)
+                    return;
+                picture.Location = new System.Drawing.Point((ClientSize.Width - picture.Width) / 2,
+                    gap + (imageHeight - picture.Height) / 2);
+                caption.Location = new System.Drawing.Point((ClientSize.Width - caption.Width) / 2,
+                    imageHeight + gap * 2);
+            }
+
+            private static bool IsTabNavigation(Keys keyData)
+            {
+                return keyData == Keys.Tab || keyData == (Keys.Shift | Keys.Tab);
+            }
+
+            private static bool IsActivationKey(Keys keyData)
+            {
+                return keyData == Keys.Enter || keyData == Keys.Space;
+            }
+
+            protected override bool IsInputKey(Keys keyData)
+            {
+                return IsActivationKey(keyData) || IsTabNavigation(keyData) || base.IsInputKey(keyData);
+            }
+
+            protected override void OnKeyDown(KeyEventArgs e)
+            {
+                if (IsActivationKey(e.KeyData))
+                {
+                    activationKeyDown = e.KeyCode;
+                    e.Handled = true;
+                }
+                else if (IsTabNavigation(e.KeyData))
+                {
+                    e.SuppressKeyPress = true;
+                    bool forward = e.KeyData == Keys.Tab;
+                    var table = Parent;
+                    bool adjacent = table != null && (forward ? TabIndex < table.Controls.Count - 1 : TabIndex > 0);
+                    if (!adjacent || !table.SelectNextControl(this, forward, true, false, false))
+                        leaveCards(forward);
+                }
+                base.OnKeyDown(e);
+            }
+
+            protected override void OnKeyUp(KeyEventArgs e)
+            {
+                if (activationKeyDown != Keys.None && e.KeyCode == activationKeyDown)
+                {
+                    activationKeyDown = Keys.None;
+                    if (Focused && IsActivationKey(e.KeyData))
+                    {
+                        e.Handled = true;
+                        OnClick(EventArgs.Empty);
+                    }
+                }
+                base.OnKeyUp(e);
+            }
+
+            protected override void OnGotFocus(EventArgs e)
+            {
+                base.OnGotFocus(e);
+                Invalidate();
+            }
+
+            protected override void OnLostFocus(EventArgs e)
+            {
+                activationKeyDown = Keys.None;
+                base.OnLostFocus(e);
+                Invalidate();
+            }
+
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                base.OnPaint(e);
+                if (Focused && ShowFocusCues)
+                {
+                    var bounds = System.Drawing.Rectangle.Union(picture.Bounds, caption.Bounds);
+                    bounds.Inflate(gap / 2, gap / 2);
+                    ControlPaint.DrawFocusRectangle(e.Graphics, bounds);
+                }
+            }
+        }
+
+        private static void PaintQuadPlaneBadge(object sender, PaintEventArgs e)
+        {
+            var picture = (PictureBox)sender;
+            const string text = "4+1";
+            const int margin = 2;
+            const TextFormatFlags flags = TextFormatFlags.SingleLine | TextFormatFlags.NoPadding;
+            var size = TextRenderer.MeasureText(e.Graphics, text, picture.Font, System.Drawing.Size.Empty, flags);
+            int width = size.Width + 2 * margin;
+            var bounds = new System.Drawing.Rectangle(picture.ClientSize.Width - width - margin, margin, width, size.Height);
+            e.Graphics.FillRectangle(System.Drawing.SystemBrushes.Highlight, bounds);
+            TextRenderer.DrawText(e.Graphics, text, picture.Font, bounds, System.Drawing.SystemColors.HighlightText,
+                flags | TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
         }
 #endif
 
@@ -682,7 +912,14 @@ namespace MissionPlanner.GCSViews
         private void findLoc_Click(object sender, EventArgs e)
         {
             string place = "";
-            if (InputBox.Show(UiText.Translate("Find Location"), UiText.Translate("Enter a location to search for:"), ref place) == DialogResult.OK)
+            // Share this new hint with the original Simplified Chinese UI.
+            var promptCulture = CultureInfo.CurrentUICulture;
+            if (promptCulture.Name == "zh-Hans")
+                promptCulture = CultureInfo.GetCultureInfo("zh-CN");
+
+            var resources = new ComponentResourceManager(typeof(SITL));
+            var prompt = resources.GetString("findLocPrompt.Text", promptCulture);
+            if (InputBox.Show(UiText.Translate("Find Location"), prompt, ref place) == DialogResult.OK)
             {
                 if (string.IsNullOrWhiteSpace(place))
                     return;
@@ -769,6 +1006,79 @@ namespace MissionPlanner.GCSViews
             {
                 CustomMessageBox.Show(UiText.Translate("Failed to download and start sitl\n") + ex.ToString());
             }
+        }
+
+        private async void quadPlaneCard_Click(object sender, EventArgs e)
+        {
+            if (!TryGetLaunchHome(out var position, out var heading))
+                return;
+
+            try
+            {
+                int speed = (int) num_simspeed.Value;
+                bool allowDownload = cmb_version.SelectedValue is APFirmware.RELEASE_TYPES;
+                var exepath = CheckandGetSITLImage("ArduPlane.elf", requireSelectedVersion: true);
+                if (exepath == null)
+                    return;
+                if (!File.Exists(exepath))
+                {
+                    CustomMessageBox.Show(Strings.Failed_to_download_the_SITL_image, Strings.ERROR);
+                    return;
+                }
+
+                var defaults = await GetQuadPlaneDefaults(exepath, allowDownload);
+                StartSITL(exepath, "quadplane",
+                    BuildHomeLocation(position, heading, await HomeAltitudeAsync(position)), "",
+                    speed, requiredDefaults: defaults);
+            }
+            catch (Exception ex)
+            {
+                CustomMessageBox.Show(UiText.Translate("Failed to download and start sitl\n") + ex.Message, Strings.ERROR);
+            }
+        }
+
+        private static readonly Regex ArduPlaneRevision = new Regex(
+            @"ArduPlane V[0-9]+\.[0-9]+\.[0-9]+[-A-Za-z0-9.]* \(([0-9a-fA-F]{7,40})\)");
+
+        internal static string ReadQuadPlaneRevision(string executable)
+        {
+            // Official SITL executables include the ArduPlane startup banner and its Git revision.
+            using (var reader = new StreamReader(executable, System.Text.Encoding.ASCII, false))
+            {
+                string line;
+                while ((line = reader.ReadLine()) != null)
+                {
+                    Match match = ArduPlaneRevision.Match(line);
+                    if (match.Success)
+                        return match.Groups[1].Value.ToLowerInvariant();
+                }
+            }
+            return null;
+        }
+
+        private async Task<string> GetQuadPlaneDefaults(string executable, bool allowDownload)
+        {
+            string revision = ReadQuadPlaneRevision(executable);
+            if (revision == null)
+                throw new InvalidDataException(UiText.Translate("Could not identify the ArduPlane SITL revision."));
+
+            string directory = Path.Combine(sitldirectory, "quadplane-defaults", revision);
+            string defaults = Path.Combine(directory, "quadplane.parm");
+            if (File.Exists(defaults) && new FileInfo(defaults).Length > 0)
+                return defaults;
+
+            if (allowDownload)
+            {
+                Directory.CreateDirectory(directory);
+                string url = "https://raw.githubusercontent.com/ArduPilot/ardupilot/" + revision +
+                    "/Tools/autotest/default_params/quadplane.parm";
+                if (await Download.getFilefromNetAsync(url, defaults).ConfigureAwait(false) &&
+                    File.Exists(defaults) && new FileInfo(defaults).Length > 0)
+                    return defaults;
+            }
+
+            throw new InvalidDataException(UiText.Translate("The matching QuadPlane defaults are unavailable.") +
+                " (" + revision + ")");
         }
 
         private async void pictureBoxrover_Click(object sender, EventArgs e)
@@ -884,7 +1194,7 @@ namespace MissionPlanner.GCSViews
         /// </summary>
         /// <param name="filename"></param>
         /// <returns></returns>
-        private string CheckandGetSITLImage(string filename)
+        private string CheckandGetSITLImage(string filename, bool requireSelectedVersion = false)
         {
             // Save the selected version for next time
             Settings.Instance["sitl_download_version"] = cmb_version.SelectedIndex.ToString();
@@ -893,6 +1203,8 @@ namespace MissionPlanner.GCSViews
             {
                 filename = filename.Replace(".elf", "");
                 var file = filename;
+                if (requireSelectedVersion && File.Exists(Path.Combine(BundledPath, file)))
+                    return Path.Combine(BundledPath, file);
                 if (!File.Exists(BundledPath + System.IO.Path.DirectorySeparatorChar + file))
                 {
                     string[] checks = new string[] { "{0}", "{0}.exe", "lib{0}.so", "{0}.so", "{0}.elf" };
@@ -917,6 +1229,9 @@ namespace MissionPlanner.GCSViews
                 return "";
             }
 
+            if (requireSelectedVersion && !release_type.HasValue && RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
+                return Path.Combine(sitldirectory, Path.GetFileNameWithoutExtension(filename));
+
             if ((RuntimeInformation.OSArchitecture == Architecture.X64 ||
               RuntimeInformation.OSArchitecture == Architecture.X86) && RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
             {
@@ -937,7 +1252,9 @@ namespace MissionPlanner.GCSViews
                     var path = sitldirectory + Path.GetFileNameWithoutExtension(filename);
                     if (release_type.HasValue)
                     {
-                        Download.getFilefromNet(fw.First().Url.AbsoluteUri, path);
+                        bool downloaded = Download.getFilefromNet(fw.First().Url.AbsoluteUri, path);
+                        if (requireSelectedVersion && !downloaded)
+                            return "";
                         try
                         {
                             int _0755 = S_IRUSR | S_IXUSR | S_IWUSR
@@ -975,7 +1292,9 @@ namespace MissionPlanner.GCSViews
                     var path = sitldirectory + Path.GetFileNameWithoutExtension(filename);
                     if (release_type.HasValue)
                     {
-                        Download.getFilefromNet(fw.First().Url.AbsoluteUri, path);
+                        bool downloaded = Download.getFilefromNet(fw.First().Url.AbsoluteUri, path);
+                        if (requireSelectedVersion && !downloaded)
+                            return "";
                         try {
                             int _0755 =            S_IRUSR | S_IXUSR | S_IWUSR
                                 | S_IRGRP | S_IXGRP
@@ -1337,7 +1656,19 @@ namespace MissionPlanner.GCSViews
             return "";
         }
 
-        private async void StartSITL(string exepath, string model, string homelocation, string extraargs = "", int speedup = 1, bool isCopter = false)
+        internal static string BuildSITLArguments(string model, string home, int speedup, string extraargs,
+            string commandLine, bool wipe, string defaults, bool fixedModel)
+        {
+            string vehicle = String.Format("-M{0} -O{1} -s{2}", model, home, speedup);
+            string config = string.IsNullOrEmpty(defaults) ? "" : @" --defaults """ + defaults + @"""";
+            string options = " " + commandLine + " " + (wipe ? " --wipe " : "");
+            return fixedModel
+                ? "--serial0 tcp:0 " + extraargs + options + vehicle + config
+                : vehicle + " --serial0 tcp:0 " + extraargs + config + options;
+        }
+
+        private async void StartSITL(string exepath, string model, string homelocation, string extraargs = "", int speedup = 1,
+            bool isCopter = false, string requiredDefaults = null)
         {
 
             //If we got null, it means that the verison selection box was canceled.
@@ -1371,14 +1702,14 @@ namespace MissionPlanner.GCSViews
             {
             }
 
-            // override default model
-            if (cmb_model.Text != "")
+            // The QuadPlane card supplies its own model and versioned defaults.
+            if (requiredDefaults == null && cmb_model.Text != "")
                 model = cmb_model.Text;
 
             string config;
             try
             {
-                config = await GetDefaultConfig(model, isCopter);
+                config = requiredDefaults ?? await GetDefaultConfig(model, isCopter);
             }
             catch (InvalidDataException ex)
             {
@@ -1388,13 +1719,8 @@ namespace MissionPlanner.GCSViews
                 return;
             }
 
-            if (!string.IsNullOrEmpty(config))
-                extraargs += @" --defaults """ + config + @"""";
-
-            extraargs += " " + txt_cmdline.Text + " ";
-
-            if (chk_wipe.Checked)
-                extraargs += " --wipe ";
+            string arguments = BuildSITLArguments(model, homelocation, speedup, extraargs,
+                txt_cmdline.Text, chk_wipe.Checked, config, requiredDefaults != null);
 
             string simdir = sitldirectory + model + Path.DirectorySeparatorChar;
 
@@ -1408,7 +1734,7 @@ namespace MissionPlanner.GCSViews
 
             ProcessStartInfo exestart = new ProcessStartInfo();
             exestart.FileName = exepath;
-            exestart.Arguments = String.Format("-M{0} -O{1} -s{2} --serial0 tcp:0 {3}", model, homelocation, speedup, extraargs);
+            exestart.Arguments = arguments;
             exestart.WorkingDirectory = simdir;
             exestart.WindowStyle = ProcessWindowStyle.Minimized;
             Console.WriteLine("sitl: {0} {1} {2}", exestart.WorkingDirectory, exestart.FileName,
