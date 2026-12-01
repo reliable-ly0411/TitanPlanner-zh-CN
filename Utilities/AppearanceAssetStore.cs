@@ -385,7 +385,7 @@ namespace MissionPlanner.Utilities
             if (!File.Exists(manifest)) return new Selection();
             try
             {
-                var xml = ReadBounded(manifest, 4096);
+                var xml = ReadBounded(manifest, 4096, FileShare.Read | FileShare.Delete);
                 var document = new XmlDocument { XmlResolver = null };
                 using (var input = new MemoryStream(xml))
                 using (var reader = XmlReader.Create(input, new XmlReaderSettings
@@ -436,9 +436,9 @@ namespace MissionPlanner.Utilities
         private static int Limit(AppearanceAsset kind)
         { return kind == AppearanceAsset.WindowIcon ? MaxIconBytes : MaxImageBytes; }
 
-        private static byte[] ReadBounded(string path, int limit)
+        private static byte[] ReadBounded(string path, int limit, FileShare share = FileShare.Read)
         {
-            using (var input = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
+            using (var input = new FileStream(path, FileMode.Open, FileAccess.Read, share))
             {
                 if (input.Length == 0 || input.Length > limit)
                     throw new InvalidDataException("Image file exceeds the size limit or is empty.");

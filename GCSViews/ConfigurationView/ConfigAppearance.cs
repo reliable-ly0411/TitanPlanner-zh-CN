@@ -3,6 +3,8 @@ using System;
 using System.Drawing;
 using System.IO;
 using System.Runtime.InteropServices;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using MissionPlanner.Controls;
 using MissionPlanner.Utilities;
@@ -17,6 +19,16 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private ComboBox iconChoices, startupChoices;
         private readonly ToolTip details = new ToolTip();
         private bool synchronizingPresets;
+        // Appearance settings share one manifest. A user can keep interacting while its writer runs.
+        private static readonly SemaphoreSlim appearanceChanges = new SemaphoreSlim(1, 1);
+        private static int startupRequest;
+        private static bool startupChangePending;
+
+        private sealed class StartupPreview
+        {
+            public Image Image;
+            public string Warning;
+        }
 
         private sealed class Preset
         {
@@ -75,6 +87,19 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             layout.Controls.Add(status);
             Controls.Add(layout);
             layout.SizeChanged += (sender, args) => WrapLabels(layout);
+            if (appearanceChanges.CurrentCount == 1)
+                InitializePreviews();
+            else
+                Load += async (sender, args) =>
+                {
+                    await appearanceChanges.WaitAsync();
+                    try { if (!IsDisposed && !Disposing) InitializePreviews(); }
+                    finally { appearanceChanges.Release(); }
+                };
+        }
+
+        private void InitializePreviews()
+        {
             // Unreadable appearance data must not prevent the settings page from opening.
             try { RefreshPreviews(); }
             catch (Exception) { status.Text = UiText.Translate("Appearance preview unavailable."); }
@@ -128,12 +153,12 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             menu.DropDown += (sender, args) => OpenPresetPopup(menu);
             // Closed-list arrow keys can change the index without raising SelectionChangeCommitted
             // (in particular on Mono). Do not apply intermediate choices in an open list.
-            menu.SelectedIndexChanged += (sender, args) =>
+            menu.SelectedIndexChanged += async (sender, args) =>
             {
                 UpdatePresetCaption(menu);
-                if (!menu.DroppedDown) SelectPreset(kind, menu.SelectedItem as Preset);
+                if (!menu.DroppedDown) await SelectPreset(kind, menu.SelectedItem as Preset);
             };
-            menu.SelectionChangeCommitted += (sender, args) => SelectPreset(kind, menu.SelectedItem as Preset);
+            menu.SelectionChangeCommitted += async (sender, args) => await SelectPreset(kind, menu.SelectedItem as Preset);
             // Mono closes an expanded list before raising KeyDown for Return/Escape,
             // and may not emit SelectionChangeCommitted for Return. Wait for the key.
             if (Type.GetType("Mono.Runtime") != null)
@@ -155,13 +180,13 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 menu.DropDownClosed += (sender, args) =>
                 {
                     closing = true;
-                    menu.BeginInvoke((Action)(() =>
+                    menu.BeginInvoke((Action)(async () =>
                     {
                         closing = false;
                         if (menu.IsDisposed || openedChoice == null) return;
                         if (escape) SetChoice(kind, openedChoice.Id);
                         else if (menu.SelectedItem != openedChoice)
-                            SelectPreset(kind, menu.SelectedItem as Preset);
+                            await SelectPreset(kind, menu.SelectedItem as Preset);
                     }));
                 };
             }
@@ -196,7 +221,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 Text = fileName, AccessibleName = fileName, AutoSize = true,
                 AutoSizeMode = AutoSizeMode.GrowAndShrink, Anchor = AnchorStyles.Left
             };
-            choose.Click += (sender, args) => ChooseLocalAsset(kind, (Preset)menu.SelectedItem, fileName);
+            choose.Click += async (sender, args) => await ChooseLocalAsset(kind, (Preset)menu.SelectedItem, fileName);
             row.Controls.Add(menu, 0, 0);
             row.Controls.Add(choose, 1, 0);
             Action fitCaption = () =>
@@ -317,13 +342,13 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
         }
 
-        private void SelectPreset(AppearanceAsset kind, Preset preset)
+        private async Task SelectPreset(AppearanceAsset kind, Preset preset)
         {
             if (synchronizingPresets || preset == null) return;
             var icon = kind == AppearanceAsset.WindowIcon;
             var store = DesktopAppearance.Store;
             var active = store.CurrentPreset(kind);
-            if (active == preset.Id) return;
+            if (active == preset.Id && (icon || !startupChangePending)) return;
             Action select;
             bool available;
             switch (preset.Id)
@@ -362,12 +387,13 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     CaptionFor(kind, active));
                 return;
             }
-            Change(select);
+            await Change(kind, select);
         }
 
-        private void ChooseLocalAsset(AppearanceAsset kind, Preset preset, string title)
+        private async Task ChooseLocalAsset(AppearanceAsset kind, Preset preset, string title)
         {
             var icon = kind == AppearanceAsset.WindowIcon;
+            string path;
             using (var dialog = new OpenFileDialog
             {
                 Filter = icon ? "ICO (*.ico)|*.ico" : "PNG / JPEG / BMP|*.png;*.jpg;*.jpeg;*.bmp",
@@ -376,22 +402,31 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             {
                 if (dialog.ShowDialog(this) != DialogResult.OK)
                 {
-                    SetChoice(kind, DesktopAppearance.Store.CurrentPreset(kind));
+                    if (icon || !startupChangePending)
+                        SetChoice(kind, DesktopAppearance.Store.CurrentPreset(kind));
                     status.Text = UiText.Translate("Cancelled; the current appearance is unchanged.");
                     return;
                 }
-                Change(() =>
-                {
-                    if (icon && preset.Id == "mission-planner")
-                        DesktopAppearance.ImportVendorIcon(ImportedVendorIcon.MissionPlanner, dialog.FileName);
-                    else if (icon && preset.Id == "titan-planner")
-                        DesktopAppearance.ImportVendorIcon(ImportedVendorIcon.TitanPlanner, dialog.FileName);
-                    else if (preset.Id == "mfe")
-                        DesktopAppearance.ImportMfe(kind, dialog.FileName);
-                    else
-                        DesktopAppearance.Import(kind, dialog.FileName);
-                });
+                path = dialog.FileName;
             }
+
+            if (!icon)
+            {
+                // Display the pending choice so an explicit default selection can supersede it.
+                SetChoice(kind, preset.Id == "mfe" ? "mfe" : "custom");
+                status.Text = UiText.Translate("Importing startup image…");
+            }
+            await Change(kind, () =>
+            {
+                if (icon && preset.Id == "mission-planner")
+                    DesktopAppearance.ImportVendorIcon(ImportedVendorIcon.MissionPlanner, path);
+                else if (icon && preset.Id == "titan-planner")
+                    DesktopAppearance.ImportVendorIcon(ImportedVendorIcon.TitanPlanner, path);
+                else if (preset.Id == "mfe")
+                    DesktopAppearance.ImportMfe(kind, path);
+                else
+                    DesktopAppearance.Import(kind, path);
+            }, importStartup: !icon);
         }
 
         private string CaptionFor(AppearanceAsset kind, string id)
@@ -417,30 +452,59 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 }
         }
 
-        private void Change(Action save)
+        private async Task Change(AppearanceAsset kind, Action save, bool importStartup = false)
         {
+            bool startup = kind == AppearanceAsset.StartupImage;
+            int request = startup ? ++startupRequest : 0;
+            if (startup) startupChangePending = true;
+
+            await appearanceChanges.WaitAsync();
+            StartupPreview prepared = null;
             try
             {
-                save();
-            }
-            catch (Exception ex)
-            {
-                SetChoice(AppearanceAsset.WindowIcon, DesktopAppearance.Store.CurrentPreset(AppearanceAsset.WindowIcon));
-                SetChoice(AppearanceAsset.StartupImage, DesktopAppearance.Store.CurrentPreset(AppearanceAsset.StartupImage));
-                status.Text = UiText.Translate("Unable to save appearance. Previous selection is unchanged.");
-                if (ex is InvalidDataException validation)
+                if (startup && request != startupRequest) return;
+                try
                 {
-                    var messageKey = AppearanceValidationMessageKey(validation.Message);
-                    if (messageKey != null)
-                        status.Text += " " + UiText.Translate(messageKey);
+                    if (importStartup)
+                        prepared = await Task.Run(() =>
+                        {
+                            save();
+                            return ReadStartupPreview();
+                        });
+                    else
+                        save();
                 }
-                return;
+                catch (Exception ex)
+                {
+                    if (IsDisposed || Disposing || (startup && request != startupRequest)) return;
+                    SetChoice(kind, DesktopAppearance.Store.CurrentPreset(kind));
+                    status.Text = UiText.Translate("Unable to save appearance. Previous selection is unchanged.");
+                    if (ex is InvalidDataException validation)
+                    {
+                        var messageKey = AppearanceValidationMessageKey(validation.Message);
+                        if (messageKey != null)
+                            status.Text += " " + UiText.Translate(messageKey);
+                    }
+                    return;
+                }
+
+                if (IsDisposed || Disposing || (startup && request != startupRequest)) return;
+                string warning;
+                try
+                {
+                    warning = UpdatePreviews(kind, prepared);
+                    prepared = null; // The PictureBox now owns the prepared image.
+                }
+                catch (Exception) { status.Text = UiText.Translate("Appearance saved; preview unavailable."); return; }
+                status.Text = UiText.Translate("Appearance saved. Window icons apply now; startup image applies on next startup.") +
+                    (warning == null ? "" : " " + UiText.Translate(warning));
             }
-            string warning;
-            try { warning = RefreshPreviews(); }
-            catch (Exception) { status.Text = UiText.Translate("Appearance saved; preview unavailable."); return; }
-            status.Text = UiText.Translate("Appearance saved. Window icons apply now; startup image applies on next startup.") +
-                (warning == null ? "" : " " + UiText.Translate(warning));
+            finally
+            {
+                prepared?.Image?.Dispose();
+                if (startup && request == startupRequest) startupChangePending = false;
+                appearanceChanges.Release();
+            }
         }
 
         private static string AppearanceValidationMessageKey(string message)
@@ -473,32 +537,59 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private string RefreshPreviews()
         {
-            // Synchronize selectors even when a thumbnail cannot be decoded or rendered.
-            SetChoice(AppearanceAsset.WindowIcon, DesktopAppearance.Store.CurrentPreset(AppearanceAsset.WindowIcon));
-            SetChoice(AppearanceAsset.StartupImage, DesktopAppearance.Store.CurrentPreset(AppearanceAsset.StartupImage));
-            string warning = null;
-            string previewWarning = null;
-            try
-            {
-                var icon = ThemeManager.FormIcon;
-                ReplacePreview(iconPreview, icon == null ? null : icon.ToBitmap());
-            }
-            catch (Exception)
-            {
-                ReplacePreview(iconPreview, null);
-                previewWarning = "Appearance preview unavailable.";
-            }
-            try { ReplacePreview(startupPreview, DesktopAppearance.CreateStartupPreview(out warning)); }
-            catch (Exception)
-            {
-                ReplacePreview(startupPreview, null);
-                previewWarning = "Appearance preview unavailable.";
-            }
-            warning = DesktopAppearance.IconWarning ?? warning ?? previewWarning;
+            string warning = UpdatePreviews(null);
             status.Text = warning == null
                 ? UiText.Translate("To supply a missing preset, select it, then choose a local file.")
                 : UiText.Translate(warning);
             return warning;
+        }
+
+        private string UpdatePreviews(AppearanceAsset? changed, StartupPreview prepared = null)
+        {
+            string warning = null;
+            string previewWarning = null;
+            if (changed != AppearanceAsset.StartupImage)
+            {
+                SetChoice(AppearanceAsset.WindowIcon, DesktopAppearance.Store.CurrentPreset(AppearanceAsset.WindowIcon));
+                try
+                {
+                    var icon = ThemeManager.FormIcon;
+                    ReplacePreview(iconPreview, icon == null ? null : icon.ToBitmap());
+                }
+                catch (Exception)
+                {
+                    ReplacePreview(iconPreview, null);
+                    previewWarning = "Appearance preview unavailable.";
+                }
+            }
+            if (changed != AppearanceAsset.WindowIcon)
+            {
+                SetChoice(AppearanceAsset.StartupImage, DesktopAppearance.Store.CurrentPreset(AppearanceAsset.StartupImage));
+                var preview = prepared ?? ReadStartupPreview();
+                ReplacePreview(startupPreview, preview.Image);
+                preview.Image = null;
+                warning = preview.Warning;
+            }
+            return DesktopAppearance.IconWarning ?? warning ?? previewWarning;
+        }
+
+        private static StartupPreview ReadStartupPreview()
+        {
+            try
+            {
+                var image = DesktopAppearance.CreateStartupPreview(out var warning);
+                if (image == null || (image.Width <= 512 && image.Height <= 128))
+                    return new StartupPreview { Image = image, Warning = warning };
+                using (image)
+                {
+                    // Fit only the thumbnail. The saved file and the actual splash retain their resolution.
+                    double scale = Math.Min(512.0 / image.Width, 128.0 / image.Height);
+                    var size = new Size(Math.Max(1, (int)Math.Round(image.Width * scale)),
+                        Math.Max(1, (int)Math.Round(image.Height * scale)));
+                    return new StartupPreview { Image = new Bitmap(image, size), Warning = warning };
+                }
+            }
+            catch (Exception) { return new StartupPreview { Warning = "Appearance preview unavailable." }; }
         }
 
         private static void ReplacePreview(PictureBox preview, Image image)
