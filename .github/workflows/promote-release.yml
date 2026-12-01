@@ -3,13 +3,17 @@ on:
   workflow_dispatch:
     inputs:
       candidate_run:
-        description: Successful manual main.yml build run ID on zh-CN (master retained during migration)
+        description: Successful manual main.yml run on this publication line
         type: string
         required: true
       source_sha:
         description: Exact 40-character tested source SHA
         type: string
         required: true
+      desktop_package_hashes:
+        description: Required on zh-CN-dev only; accepted ZIP SHA-256 and MSI SHA-256 separated by a colon
+        type: string
+        required: false
 permissions:
   contents: write
   actions: read
@@ -39,3 +43,26 @@ jobs:
           SOURCE_SHA: ${{ inputs.source_sha }}
         working-directory: source
         run: python3 ../policy/.github/release_policy/promote.py
+  publish_development:
+    if: github.repository == 'reliable-ly0411/TitanPlanner-zh-CN' && github.ref == 'refs/heads/zh-CN-dev'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: policy
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.source_sha }}
+          fetch-depth: 0
+          path: source
+          persist-credentials: false
+      - name: Verify and publish the desktop-tested development artifact without rebuilding
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_RUN_ID: ${{ inputs.candidate_run }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          DESKTOP_PACKAGE_HASHES: ${{ inputs.desktop_package_hashes }}
+        working-directory: source
+        run: python3 ../policy/.github/release_policy/promote_development.py
