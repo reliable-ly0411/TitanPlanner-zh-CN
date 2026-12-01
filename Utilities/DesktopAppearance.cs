@@ -87,6 +87,18 @@ namespace MissionPlanner.Utilities
                 ApplyWindowIcon(ThemeManager.FormIcon, MainV2.instance);
             }
             catch (Exception) { IconWarning = "Appearance saved; reopen any window whose icon did not refresh."; }
+
+            if (Environment.OSVersion.Platform != PlatformID.Win32NT) return;
+            try
+            {
+                WindowsAppearanceShortcuts.SyncInstalledIcon(Application.ExecutablePath, Store,
+                    preset => ReadBuiltInResource(preset + ".ico"));
+            }
+            catch (Exception)
+            {
+                if (IconWarning == null)
+                    IconWarning = "Window icon saved; the Start menu shortcut could not be updated.";
+            }
         }
 
         private static void ApplyWindowIcon(Icon icon, Form mainWindow)

@@ -32,7 +32,8 @@ def msi_version(run_number):
 
 def author(payload, sha, version):
     root = ET.Element('{'+NS+'}Wix')
-    product = add(root, 'Product', Id=str(uuid.uuid5(UPGRADE, sha)), Name='TitanPlanner-zh-CN',
+    product_code = str(uuid.uuid5(UPGRADE, sha))
+    product = add(root, 'Product', Id=product_code, Name='TitanPlanner-zh-CN',
                   Language='2052', Codepage='936', Version=version, Manufacturer='TitanPlanner-zh-CN contributors', UpgradeCode=str(UPGRADE))
     add(product, 'Package', InstallerVersion='500', Compressed='yes', InstallScope='perUser', Platform='x64', SummaryCodepage='936')
     add(product, 'MajorUpgrade', Schedule='afterInstallInitialize', DowngradeErrorMessage='已安装更新版本的 TitanPlanner-zh-CN。')
@@ -76,7 +77,10 @@ def author(payload, sha, version):
         add(comp, 'RegistryValue', Root='HKCU', Key=r'Software\TitanPlanner-zh-CN\Installer', Name=cid, Type='integer', Value='1', KeyPath='yes')
         add(feature, 'ComponentRef', Id=cid)
     shortcut = add(app_menu, 'Component', Id='StartMenuShortcut', Guid=str(uuid.uuid5(UPGRADE, 'startmenu')), Win64='yes')
-    add(shortcut, 'Shortcut', Id='Launch', Name='TitanPlanner-zh-CN', Target='[INSTALLFOLDER]MissionPlanner.exe', WorkingDirectory='INSTALLFOLDER')
+    # WindowsAppearanceShortcuts uses this description to recognize a link created for this product.
+    add(shortcut, 'Shortcut', Id='Launch', Name='TitanPlanner-zh-CN',
+        Target='[INSTALLFOLDER]MissionPlanner.exe', WorkingDirectory='INSTALLFOLDER',
+        Description=f'TitanPlanner-zh-CN ({product_code})')
     add(shortcut, 'RemoveFolder', Id='RemoveAppMenu', On='uninstall')
     add(shortcut, 'RemoveFolder', Id='RemoveUserPrograms', Directory='UserPrograms', On='uninstall')
     add(shortcut, 'RegistryValue', Root='HKCU', Key=r'Software\TitanPlanner-zh-CN\Installer', Name='shortcut', Type='integer', Value='1', KeyPath='yes')

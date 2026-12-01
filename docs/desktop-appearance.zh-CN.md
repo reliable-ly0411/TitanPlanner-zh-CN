@@ -10,8 +10,9 @@
 | --- | --- | --- |
 | EXE 的内嵌图标、资源管理器中的 EXE | `MissionPlanner.csproj` 的 `ApplicationIcon=mpdesktop.ico` | 设置不会改写 EXE。替换内嵌图标必须另行更换构建输入并重新编译；资源管理器还可能缓存旧图标。 |
 | 已打开的应用窗口、通常由窗口表示的任务栏图标 | `ThemeManager.FormIcon`，已有 `Program.IconFile` 来源为安装目录 `icon.png` 或内嵌 `mpdesktop` | 选择预设或导入后向当前进程已打开窗体赋值；后续经过主题入口的窗体读取同一图标。重启保留。FixedDialog、插件自行覆盖图标等不承诺统一。Windows 固定项、分组及缓存可能继续显示快捷方式图标，须原生验证。 |
-| 中文 MSI 在“应用和功能”及开始菜单的图标 | `scripts/ci/package_msi.py` 以包内 `mpdesktop.ico` 提供 `AppIcon.ico`；开始菜单快捷方式沿用目标 EXE 图标 | 设置不会修改安装器或已安装资源；需要重建并正常安装新版安装器。 |
-| 旧 WiX 安装器快捷方式、用户自行创建的快捷方式、固定任务栏项 | 旧 `wix/Program.cs` 指向 EXE；快捷方式可另存自身图标 | 不自动修改。用户可在快捷方式属性中另选自己的 ICO；或在构建/安装变更后重新创建、重新固定。单纯重建快捷方式仍指向同一 EXE 时，不会自动采用此运行时设置。 |
+| 中文 MSI 的“应用和功能”图标 | 由安装包提供默认图标 | 随安装包发布。 |
+| 中文 MSI 的开始菜单快捷方式 | 当前 MSI 在默认安装位置创建带产品标识的当前用户快捷方式 | 图标设置立即更新该快捷方式，恢复默认时重新使用 EXE 内嵌图标。便携版和没有产品标识的旧 MSI 快捷方式不在同步范围内。 |
+| 旧 WiX 安装器快捷方式、用户自行创建的快捷方式、固定任务栏项 | 旧 `wix/Program.cs` 指向 EXE；快捷方式可另存自身图标 | 旧任务栏固定项若仍显示旧图标，请取消固定，再从已更新的开始菜单重新固定。自行创建的快捷方式可在属性中选择 ICO。 |
 | 启动画面 | `Splash.Designer.cs` 的 `titanLogo.Image` 为默认图，非 `Program.SplashBG` | 下次创建启动窗体时读取所选预设或已导入的 PNG / JPEG / BMP。保持比例，完整缩放，不裁切；不会在当前会话重新弹出启动页。 |
 
 Windows 的 `Form.Icon` 决定窗体在控制框及任务栏中的表示，但并不等于改写 Shell 的快捷方式/固定项资源，见 [Microsoft Form.Icon 文档](https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.form.icon?view=netframework-4.7.2)。实际任务栏表现仍以该候选的原生操作为准。
@@ -43,6 +44,6 @@ Windows 的 `Form.Icon` 决定窗体在控制框及任务栏中的表示，但�
 
 ## 实施和验证
 
-主要实现为 `AppearanceAssetStore`（导入、验证及原子保存）、`DesktopAppearance`（运行窗口桥接）、嵌入 `ConfigPlanner` 的 `ConfigAppearance` 控件与 `Splash` 布局。窗口刷新显式包含 `MainV2.instance`，与 `Application.OpenForms` 去重，覆盖主窗口暂不在后者集合中的情况；导入与恢复默认使用同一路径。`SoftwareConfig` 继续按既有权限注册地面站设置，增强简体中文仅更改其导航标题；`ThemeManager.FormIcon` 保留原外观偏好读取。桌面控件由 `!LIB` 防护。不修改 HUD、右上角品牌入口、安装器、自动发布或系统注册表。
+主要实现为 `AppearanceAssetStore`（导入、验证及原子保存）、`DesktopAppearance`（运行窗口桥接）、嵌入 `ConfigPlanner` 的 `ConfigAppearance` 控件与 `Splash` 布局。窗口刷新显式包含 `MainV2.instance`，与 `Application.OpenForms` 去重，覆盖主窗口暂不在后者集合中的情况；导入与恢复默认使用同一路径。`SoftwareConfig` 继续按既有权限注册地面站设置，增强简体中文仅更改其导航标题；`ThemeManager.FormIcon` 保留原外观偏好读取。桌面控件由 `!LIB` 防护。已安装的开始菜单链接通过 Windows Shell Link 接口仅设置图标位置；安装器为新创建的链接记录产品标识。
 
 测试范围、复跑命令和原生待验项见 [外观测试记录](../MissionPlannerTests/Appearance/Evidence.md)。当前候选和精确 SHA 由 [Issue #22](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/22) 记录；功能分支不等于已发布安装包。

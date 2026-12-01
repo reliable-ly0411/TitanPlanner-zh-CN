@@ -82,4 +82,39 @@
   <data name="cmb_model.Items27" xml:space="preserve"><value>校准</value></data>
   <data name="label2.Text" xml:space="preserve"><value>仿真速度</value></data>
   <data name="groupBox4.Text" xml:space="preserve"><value>仅限高级用户</value></data>
+  <data name="quadPlaneCard.Text" xml:space="preserve"><value>QuadPlane 4+1（垂直起降）</value></data>
+  <data name="cmb_model.Items1" xml:space="preserve"><value>垂直起降固定翼</value></data>
+  <data name="cmb_model.Items2" xml:space="preserve"><value>X-Plane 固定翼</value></data>
+  <data name="cmb_model.Items3" xml:space="preserve"><value>X-Plane 直升机</value></data>
+  <data name="cmb_model.Items4" xml:space="preserve"><value>Firefly 垂直起降机</value></data>
+  <data name="cmb_model.Items5" xml:space="preserve"><value>十字型四旋翼</value></data>
+  <data name="cmb_model.Items6" xml:space="preserve"><value>四旋翼</value></data>
+  <data name="cmb_model.Items7" xml:space="preserve"><value>多旋翼</value></data>
+  <data name="cmb_model.Items8" xml:space="preserve"><value>X 型四旋翼</value></data>
+  <data name="cmb_model.Items9" xml:space="preserve"><value>六旋翼</value></data>
+  <data name="cmb_model.Items10" xml:space="preserve"><value>八旋翼</value></data>
+  <data name="cmb_model.Items11" xml:space="preserve"><value>三旋翼</value></data>
+  <data name="cmb_model.Items12" xml:space="preserve"><value>Y6 共轴六旋翼</value></data>
+  <data name="cmb_model.Items13" xml:space="preserve"><value>直升机</value></data>
+  <data name="cmb_model.Items14" xml:space="preserve"><value>双旋翼直升机</value></data>
+  <data name="cmb_model.Items15" xml:space="preserve"><value>复合式直升机</value></data>
+  <data name="cmb_model.Items16" xml:space="preserve"><value>单旋翼飞行器</value></data>
+  <data name="cmb_model.Items17" xml:space="preserve"><value>共轴双旋翼飞行器</value></data>
+  <data name="cmb_model.Items18" xml:space="preserve"><value>无人车</value></data>
+  <data name="cmb_model.Items19" xml:space="preserve"><value>CRRCSim 模拟器</value></data>
+  <data name="cmb_model.Items20" xml:space="preserve"><value>JSBSim 模拟器</value></data>
+  <data name="cmb_model.Items21" xml:space="preserve"><value>FlightAxis 模拟器</value></data>
+  <data name="cmb_model.Items22" xml:space="preserve"><value>Gazebo 模拟器</value></data>
+  <data name="cmb_model.Items23" xml:space="preserve"><value>last_letter 模拟器</value></data>
+  <data name="cmb_model.Items24" xml:space="preserve"><value>天线跟踪器</value></data>
+  <data name="cmb_model.Items25" xml:space="preserve"><value>气球</value></data>
+  <data name="cmb_model.Items26" xml:space="preserve"><value>固定翼</value></data>
+  <data name="cmb_model.Items28" xml:space="preserve"><value>喷气固定翼</value></data>
+  <data name="cmb_model.Items29" xml:space="preserve"><value>帆船</value></data>
+  <data name="cmb_model.Items30" xml:space="preserve"><value>机动船</value></data>
+  <data name="cmb_model.Items31" xml:space="preserve"><value>MORSE 无人车</value></data>
+  <data name="cmb_model.Items32" xml:space="preserve"><value>滑移转向无人车</value></data>
+  <data name="cmb_model.Items33" xml:space="preserve"><value>3D 特技固定翼</value></data>
+  <data name="findLocPrompt.Text" xml:space="preserve"><value>输入地名，或按「纬度, 经度」输入坐标（英文逗号）。
+例如：48.858260, 2.294499</value></data>
 </root>

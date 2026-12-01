@@ -69,7 +69,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             previews.Controls.Add(startupPreview, 1, 0);
             layout.Controls.Add(previews);
             details.SetToolTip(iconTitle, UiText.Translate("ICO: up to 4 MiB, 1-256 pixels per frame (up to 64 frames). Window icons apply now and on restart.") +
-                "\n" + UiText.Translate("EXE, installer and Explorer icons require a rebuild. Existing or pinned shortcuts keep their own icons; change or recreate them separately. Windows may retain a cached taskbar icon."));
+                "\n" + UiText.Translate("The current Windows installer’s own Start menu shortcut follows this choice. Unpin and pin again to refresh an older taskbar pin."));
             details.SetToolTip(startupTitle, UiText.Translate("PNG, JPEG or BMP: up to 16 MiB, 4096 pixels per side. The full image is fitted without cropping. Applies on next startup."));
             details.SetToolTip(status, UiText.Translate("Use images you have permission to use. Restoring defaults preserves imported copies and preference backups."));
             layout.Controls.Add(status);
