@@ -134,8 +134,13 @@ namespace MissionPlanner.GCSViews
         private SITLLocation filteredSelection;
 #endif
 
+        private static readonly CultureInfo SimulationChineseCulture = CultureInfo.GetCultureInfo("zh-CN");
+
         private static bool UsesEnhancedChinese =>
             string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase);
+
+        private static bool UsesBilingualSimulationText => UsesEnhancedChinese ||
+            string.Equals(CultureInfo.CurrentUICulture.Name, "zh-Hans", StringComparison.OrdinalIgnoreCase);
 
         // List of saved locations
         private List<SITLLocation> _savedLocations = new List<SITLLocation>();
@@ -221,10 +226,9 @@ namespace MissionPlanner.GCSViews
             InitializeComponent();
 #if !LIB
             if (UsesEnhancedChinese)
-            {
                 ConfigureLocationCatalog();
-                ConfigureSimulationModelList();
-            }
+            if (UsesBilingualSimulationText)
+                ConfigureBilingualSimulationControls();
             ConfigureResponsiveLayout();
 #endif
 
@@ -244,7 +248,7 @@ namespace MissionPlanner.GCSViews
             cmb_version.ValueMember = "Value";
             cmb_version.SelectedIndex = Settings.Instance.GetInt32("sitl_download_version");
 #if !LIB
-            if (UsesEnhancedChinese)
+            if (UsesBilingualSimulationText)
             {
                 int captionWidth = versionSelect.Keys.Max(caption => TextRenderer.MeasureText(caption, cmb_version.Font).Width);
                 cmb_version.Width = Math.Max(cmb_version.Width, captionWidth + SystemInformation.VerticalScrollBarWidth + 8);
@@ -261,8 +265,9 @@ namespace MissionPlanner.GCSViews
 
         private static string SimulationVersionCaption(string original)
         {
-            string translated = UiText.Translate(original);
-            return UsesEnhancedChinese ? BilingualSimulationText(original, translated) : translated;
+            return UsesBilingualSimulationText
+                ? BilingualSimulationText(original, UiText.TranslateForCulture(original, SimulationChineseCulture))
+                : UiText.Translate(original);
         }
 
         private static string BilingualSimulationText(string original, string translated)
@@ -271,9 +276,16 @@ namespace MissionPlanner.GCSViews
         }
 
 #if !LIB
-        private void ConfigureSimulationModelList()
+        private void ConfigureBilingualSimulationControls()
         {
             var resources = new System.ComponentModel.ComponentResourceManager(typeof(SITL));
+            if (!UsesEnhancedChinese)
+            {
+                foreach (var control in new Control[] { groupBox4, label9, label2, label7, label8, chk_wipe,
+                    but_swarmseq, but_swarmlink, but_swarmplane, but_swarmrover })
+                    control.Text = resources.GetString(control.Name + ".Text", SimulationChineseCulture);
+            }
+
             var captions = new string[cmb_model.Items.Count];
             for (int i = 0; i < captions.Length; i++)
             {
@@ -281,7 +293,7 @@ namespace MissionPlanner.GCSViews
                 string model = resources.GetString(key, CultureInfo.InvariantCulture);
                 cmb_model.Items[i] = model;
                 captions[i] = string.IsNullOrEmpty(model) ? model :
-                    BilingualSimulationText(model, resources.GetString(key, CultureInfo.CurrentUICulture));
+                    BilingualSimulationText(model, resources.GetString(key, SimulationChineseCulture));
             }
             cmb_model.DrawMode = DrawMode.OwnerDrawFixed;
             void SetModelDropDownWidth()
@@ -395,7 +407,7 @@ namespace MissionPlanner.GCSViews
             {
                 control.Anchor = AnchorStyles.None;
                 control.Margin = new Padding(gap);
-                if (UsesEnhancedChinese && control is Button button)
+                if (UsesBilingualSimulationText && control is Button button)
                 {
                     button.AutoSize = true;
                     button.AutoSizeMode = AutoSizeMode.GrowAndShrink;
