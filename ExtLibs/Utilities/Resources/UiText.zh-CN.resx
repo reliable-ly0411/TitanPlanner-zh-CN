@@ -8404,6 +8404,10 @@ Ctrl+O 从文件加载</value>
 注意：需要 GPS 定位；使用真航向，而非磁航向</value>
     <comment>"Enter current heading in degrees\nNOTE: gps lock is required. Heading is true, not magnetic"</comment>
   </data>
+  <data name="cfa8db98912d8e287b7487ab8df58d9643e8ffb39d8305b17575077284d23480" xml:space="preserve">
+    <value>请输入十进制度坐标，格式为「纬度, 经度」，使用英文逗号。纬度范围为 -90 至 90，经度范围为 -180 至 180。</value>
+    <comment>"Enter decimal degrees as latitude, longitude with a comma. Latitude must be from -90 to 90 and longitude from -180 to 180."</comment>
+  </data>
   <data name="c45dbf0a18245f1438802021793b15eac5fff4bcebd73df1783a8fb93fc422ff" xml:space="preserve">
     <value>输入盘符或路径（例如 M:\）</value>
     <comment>"Enter drive letter or path (e.g. M:\\)"</comment>
@@ -19157,6 +19161,10 @@ Ctrl+O 从文件加载</value>
     <value>未找到匹配字段</value>
     <comment>"No matching fields"</comment>
   </data>
+  <data name="010b0367910d816f195791fcfde5828f9273adf5e2880326aa444ecabc1e12ef" xml:space="preserve">
+    <value>未找到匹配的位置。</value>
+    <comment>"No matching location was found."</comment>
+  </data>
   <data name="a06faf2668c28d0b26a3d89a7cb8751f4d952bc6f38ba9e0c202218269bdc659" xml:space="preserve">
     <value>无消息</value>
     <comment>"No messages"</comment>
@@ -25737,6 +25745,10 @@ gps_point：跟踪单个地面点</value>
     <value>搜索</value>
     <comment>"Search For"</comment>
   </data>
+  <data name="78c9d9f6ace0e9b850ab68646c51dc2c990edf221c872d1c6ec389dd797c0f21" xml:space="preserve">
+    <value>正在查找…</value>
+    <comment>"Searching..."</comment>
+  </data>
   <data name="62f2ccfffcc5103eabb193172833e6d95db890898849ea1ce84b8d7843997539" xml:space="preserve">
     <value>备用</value>
     <comment>"Secondary"</comment>
@@ -29006,6 +29018,10 @@ Acc：当前测定位置的精度
   <data name="edaa545697b77a5a32d36553c15ade2fff8de73dfbcb74625176801f94d9a562" xml:space="preserve">
     <value>本地计划为空。</value>
     <comment>"The local plan is empty."</comment>
+  </data>
+  <data name="895f90c3239fb03ddda8bcb03751f7e35571af7261a4d20b730836de00004fb0" xml:space="preserve">
+    <value>位置查询服务未能完成请求。</value>
+    <comment>"The location search service could not complete the request."</comment>
   </data>
   <data name="7fdc5e6fac23f11db0a0d1a8aa9d7a145ef4b2b1579f6b031cf7eb553f197e58" xml:space="preserve">
     <value>地图中尚无可下载区域。</value>
