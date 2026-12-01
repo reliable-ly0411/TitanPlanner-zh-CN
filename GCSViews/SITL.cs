@@ -513,6 +513,7 @@ namespace MissionPlanner.GCSViews
             private readonly Action<bool> leaveCards;
             private readonly int imageHeight;
             private readonly int gap;
+            private Keys activationKeyDown;
 
             public VehicleCard(PictureBoxMouseOver picture, Label caption, EventHandler activate, Action<bool> leaveCards, int imageHeight, int gap)
             {
@@ -563,15 +564,24 @@ namespace MissionPlanner.GCSViews
                 return keyData == Keys.Tab || keyData == (Keys.Shift | Keys.Tab);
             }
 
+            private static bool IsActivationKey(Keys keyData)
+            {
+                return keyData == Keys.Enter || keyData == Keys.Space;
+            }
+
             protected override bool IsInputKey(Keys keyData)
             {
-                return keyData == Keys.Enter || keyData == Keys.Space ||
-                    IsTabNavigation(keyData) || base.IsInputKey(keyData);
+                return IsActivationKey(keyData) || IsTabNavigation(keyData) || base.IsInputKey(keyData);
             }
 
             protected override void OnKeyDown(KeyEventArgs e)
             {
-                if (IsTabNavigation(e.KeyData))
+                if (IsActivationKey(e.KeyData))
+                {
+                    activationKeyDown = e.KeyCode;
+                    e.Handled = true;
+                }
+                else if (IsTabNavigation(e.KeyData))
                 {
                     e.SuppressKeyPress = true;
                     bool forward = e.KeyData == Keys.Tab;
@@ -585,10 +595,14 @@ namespace MissionPlanner.GCSViews
 
             protected override void OnKeyUp(KeyEventArgs e)
             {
-                if (e.KeyData == Keys.Enter || e.KeyData == Keys.Space)
+                if (activationKeyDown != Keys.None && e.KeyCode == activationKeyDown)
                 {
-                    e.Handled = true;
-                    OnClick(EventArgs.Empty);
+                    activationKeyDown = Keys.None;
+                    if (Focused && IsActivationKey(e.KeyData))
+                    {
+                        e.Handled = true;
+                        OnClick(EventArgs.Empty);
+                    }
                 }
                 base.OnKeyUp(e);
             }
@@ -601,6 +615,7 @@ namespace MissionPlanner.GCSViews
 
             protected override void OnLostFocus(EventArgs e)
             {
+                activationKeyDown = Keys.None;
                 base.OnLostFocus(e);
                 Invalidate();
             }
