@@ -115,8 +115,16 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             using (var b = preset.TryLoadAsset(directory, true))
             using (var c = preset.TryLoadAsset(directory, null))
             {
-                active.Text = a != null || b != null || c != null
-                    ? TextFor("已找到本地素材", "Local artwork available")
+                if (a != null || b != null || c != null)
+                {
+                    active.Text = TextFor("已找到本地素材", "Local artwork available");
+                    return;
+                }
+            }
+            using (var bundled = preset.TryLoadBundledAsset(false) ?? preset.TryLoadBundledAsset(true))
+            {
+                active.Text = bundled != null
+                    ? TextFor("使用随软件附带的预设标志", "Using bundled preset logo")
                     : TextFor("未导入素材时使用默认标志", "No local artwork; using default logo");
             }
         }

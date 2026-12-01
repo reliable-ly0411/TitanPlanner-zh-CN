@@ -1245,6 +1245,13 @@
     <EmbeddedResource Include="Plugins\example23-switch.resx" />
     <EmbeddedResource Include="Resources\DefaultQuickViewSettings.csv" />
     <EmbeddedResource Include="Resources\LocalizedBrandLogo.png" />
+    <EmbeddedResource Include="Resources\ToolbarBrand\ArduPilot.png;Resources\ToolbarBrand\MfeLightToolbar.png;Resources\ToolbarBrand\MfeDarkToolbar.png;Resources\TD_MP_light.png;Resources\TD_MP.png">
+      <LogicalName>MissionPlanner.Resources.ToolbarBrand.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <Content Include="Resources\ToolbarBrand\NOTICE.txt">
+      <TargetPath>ToolbarBrand-NOTICE.txt</TargetPath>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Update="Properties\Resources.resx">
