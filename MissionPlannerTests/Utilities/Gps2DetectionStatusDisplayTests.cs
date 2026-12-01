@@ -47,6 +47,9 @@ namespace MissionPlannerTests.Utilities
             private object Call(string name, params object[] values)
                 => type.GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(context, values);
 
+            // Distinct wire rows must not share a timestamp just because the test runs within one clock tick.
+            private DateTime NextRowTime() => new DateTime(2026, 11, 27, 2, 0, 0, DateTimeKind.Utc).AddTicks(Rows.Count);
+
             internal string Translate(string raw, byte severity = 6, ushort id = 0, byte sequence = 0,
                 string packetText = null, bool listOnly = false)
             {
@@ -54,7 +57,7 @@ namespace MissionPlannerTests.Utilities
                 Encoding.UTF8.GetBytes(packetText ?? raw).CopyTo(bytes, 0);
                 var text = new MAVLink.mavlink_statustext_t { text = bytes, severity = severity, id = id, chunk_seq = sequence };
                 var packet = Packet(MAVLink.MAVLINK_MSG_ID.STATUSTEXT, text);
-                var row = (new DateTime(2026, 11, 27, 2, 0, Rows.Count, DateTimeKind.Utc), raw, severity);
+                var row = (NextRowTime(), raw, severity);
                 Rows.Add(row);
                 Call("Mark", Rows, packet, packet.ToStructure<MAVLink.mavlink_statustext_t>(), row);
                 Assert.AreEqual(row, Rows[Rows.Count - 1]);
@@ -67,7 +70,7 @@ namespace MissionPlannerTests.Utilities
             internal string TranslateAssembled(string raw, byte severity, ushort id = 7)
             {
                 var msg = new MAVLink.mavlink_statustext_t { severity = severity, id = id, chunk_seq = 1, text = new byte[50] };
-                var row = (DateTime.UtcNow, raw, severity);
+                var row = (NextRowTime(), raw, severity);
                 Rows.Add(row);
                 Call("MarkAssembled", Rows, Packet(MAVLink.MAVLINK_MSG_ID.STATUSTEXT, msg), msg, row);
                 Assert.IsNull(Call("VoiceSuffix", Rows, row));
@@ -422,7 +425,7 @@ namespace MissionPlannerTests.Utilities
             const string rawLong = "Arming denied: Resolve system health failures first\t";
             Assert.IsNull(px.TranslateAssembled(rawLong.Substring(5), 2));
             Assert.IsNull(px.TranslateAssembled(rawLong, 4));
-            Assert.IsNull(px.TranslateAssembled(rawLong, 2, id: 0));
+            Assert.IsNull(px.TranslateAssembled(rawLong, 2, id: 0), "An assembled status requires a non-zero message ID");
         });
 
         [TestMethod]
@@ -1552,7 +1555,13 @@ namespace MissionPlannerTests.Utilities
                 ("Landing gear was not deployed", (byte)2, (byte)1, "起落架未放下"),
                 ("Fence validation failed", (byte)4, (byte)1, "围栏验证失败"),
                 ("Parachute: Released", (byte)6, (byte)1, "降落伞已释放"),
-                ("AutoTune: Paused: Pilot Override Active", (byte)6, (byte)1, null),
+                // QuadPlane uses the same AC_AutoTune message and can advertise FIXED_WING.
+                ("AutoTune: Paused: Pilot Override Active", (byte)6, (byte)1, "AutoTune：飞手接管，已暂停"),
+                ("AutoTune: Paused: Pilot Override Active", (byte)4, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("AutoTune: Paused: Pilot Override Active", (byte)6, (byte)1, (string)null),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
             {
@@ -2693,9 +2702,11 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: AHRS: Not healthy", (byte)2, (byte)100, null),
                 ("PreArm: AHRS: external backend supplied text", (byte)2, (byte)1, null),
             });
+            // AP_Arming_Plane runs the same AHRS pre-arm check for this pinned source.
             CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
             {
-                ("PreArm: AHRS: Not healthy", (byte)2, (byte)1, (string)null),
+                ("PreArm: AHRS: Not healthy", (byte)2, (byte)1, "解锁前：AHRS：工作异常"),
+                ("PreArm: AHRS: Not healthy", (byte)2, (byte)100, null),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097d", new[]
             {
@@ -2711,7 +2722,9 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: Motors: Check frame class and type", (byte)2, (byte)1, "解锁前：电机：请检查机架类别和类型"),
                 ("Arm: Motors: SPIN_ARM higher than SPIN_MIN", (byte)2, (byte)1, "解锁：电机：SPIN_ARM 大于 SPIN_MIN"),
                 ("PreArm: Motors: Check MOT_PWM_MIN and MOT_PWM_MAX", (byte)2, (byte)1, null),
-                ("PreArm: Motors: no SERVOx_FUNCTION set to Motor2", (byte)2, (byte)1, null),
+                ("PreArm: Motors: no SERVOx_FUNCTION set to Motor2", (byte)2, (byte)1,
+                    "解锁前：电机：未将任何 SERVOx_FUNCTION 设为 Motor2"),
+                ("PreArm: Motors: no SERVOx_FUNCTION set to Motor13", (byte)2, (byte)1, null),
                 ("PreArm: Motors: Check frame class and type", (byte)4, (byte)1, null),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040300ff, "93448b71", new[]
