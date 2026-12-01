@@ -1,0 +1,93 @@
+{
+  "GCSViews/ConfigurationView/ConfigArducopter.resx": {
+    "myLabel2.Text": "遥控调参项"
+  },
+  "GCSViews/ConfigurationView/ConfigHWOSD.resx": {
+    "BUT_osdrates.Text": "改速率",
+    "label7.Text": "会改写飞控的遥测速率。\n仅在 OSD 不更新时使用。"
+  },
+  "GCSViews/ConfigurationView/ConfigBatteryMonitoring.resx": {
+    "groupBox4.Text": "监测与系数"
+  },
+  "GCSViews/InitialSetup.resx": {
+    "backstageViewPageAntTrack.Text": "跟踪器参数"
+  },
+  "GCSViews/ConfigurationView/ConfigHWRangeFinder.resx": {
+    "label4.Text": "电压 (V)"
+  },
+  "GCSViews/ConfigurationView/ConfigHWOptFlow.resx": {
+    "label4.Text": "FX 修正（‰）",
+    "label5.Text": "FY 修正（‰）",
+    "label15.Text": "固定离地高度",
+    "label16.Text": "米"
+  },
+  "Controls/Vibration.resx": {
+    "label3.Text": "X",
+    "label8.Text": "加速度计削波"
+  },
+  "GCSViews/FlightData.resx": {
+    "CB_tuning.Text": "调参",
+    "CB_tuning.ToolTip": "显示调参曲线，用于比较目标姿态与实际姿态。"
+  },
+  "GCSViews/SITL.resx": {
+    "cmb_model.Items1": "垂直起降固定翼",
+    "cmb_model.Items2": "X-Plane 固定翼",
+    "cmb_model.Items3": "X-Plane 直升机",
+    "cmb_model.Items4": "Firefly 垂直起降机",
+    "cmb_model.Items6": "四旋翼",
+    "cmb_model.Items7": "多旋翼",
+    "cmb_model.Items8": "X 型四旋翼",
+    "cmb_model.Items9": "六旋翼",
+    "cmb_model.Items10": "八旋翼",
+    "cmb_model.Items11": "三旋翼",
+    "cmb_model.Items12": "Y6 共轴六旋翼",
+    "cmb_model.Items13": "直升机",
+    "cmb_model.Items14": "双旋翼直升机",
+    "cmb_model.Items15": "复合式直升机",
+    "cmb_model.Items16": "单旋翼飞行器",
+    "cmb_model.Items17": "共轴双旋翼飞行器",
+    "cmb_model.Items18": "无人车",
+    "cmb_model.Items19": "CRRCSim 模拟器",
+    "cmb_model.Items20": "JSBSim 模拟器",
+    "cmb_model.Items21": "FlightAxis 模拟器",
+    "cmb_model.Items22": "Gazebo 模拟器",
+    "cmb_model.Items23": "last_letter 模拟器",
+    "cmb_model.Items24": "天线跟踪器",
+    "cmb_model.Items25": "气球",
+    "cmb_model.Items26": "固定翼",
+    "cmb_model.Items27": "校准",
+    "cmb_model.Items28": "喷气固定翼",
+    "cmb_model.Items29": "帆船",
+    "cmb_model.Items30": "机动船",
+    "cmb_model.Items31": "MORSE 无人车",
+    "cmb_model.Items32": "滑移转向无人车",
+    "cmb_model.Items33": "3D 特技固定翼",
+    "findLocPrompt.Text": "输入地名，或按「纬度, 经度」输入坐标（英文逗号）。\n例如：48.858260, 2.294499"
+  },
+  "GCSViews/FlightPlanner.resx": {
+    "Frame.HeaderText": "高度基准",
+    "geoFenceToolStripMenuItem.Text": "围栏",
+    "loadFromFileToolStripMenuItem1.Text": "从文件加载"
+  },
+  "GCSViews/ConfigurationView/ConfigPlanner.resx": {
+    "CHK_speechArmedOnly.Text": "仅在已解锁状态播报"
+  },
+  "GCSViews/ConfigurationView/ConfigRadioInput.resx": {
+    "BUT_BindDSMX.Text": "DSMX对频"
+  },
+  "GCSViews/ConfigurationView/ConfigRawParams.resx": {
+    "ParameterTreeRoot.Text": "全部",
+    "SearchPlaceholder.Text": "搜索"
+  },
+  "GCSViews/ConfigurationView/ConfigMount.resx": {
+    "CHK_stab_roll.Text": "横滚自稳",
+    "CHK_stab_tilt.Text": "俯仰自稳",
+    "label25.Text": "X",
+    "label30.Text": "X"
+  },
+  "GCSViews/ConfigurationView/ConfigAntennaTracker.resx": {
+    "label4.Text": "角度范围 (°)",
+    "label18.Text": "最大角度 (°)",
+    "label5.Text": "最小角度 (°)"
+  }
+}

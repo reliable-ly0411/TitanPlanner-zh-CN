@@ -1330,7 +1330,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             foreach (var pointLatLngAlt in baseposList)
             {
-                dg_basepos.Rows.Add(pointLatLngAlt.Lat.ToInvariantString(), pointLatLngAlt.Lng.ToInvariantString(), pointLatLngAlt.Alt.ToInvariantString(), pointLatLngAlt.Tag, "Use", "Delete");
+                dg_basepos.Rows.Add(pointLatLngAlt.Lat.ToInvariantString(), pointLatLngAlt.Lng.ToInvariantString(), pointLatLngAlt.Alt.ToInvariantString(), pointLatLngAlt.Tag, Use.Text, Delete.Text);
             }
 
             saveBasePosList();
@@ -1454,8 +1454,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void dg_basepos_DefaultValuesNeeded(object sender, DataGridViewRowEventArgs e)
         {
-            e.Row.Cells[Use.Index].Value = "Use";
-            e.Row.Cells[Delete.Index].Value = "Delete";
+            e.Row.Cells[Use.Index].Value = Use.Text;
+            e.Row.Cells[Delete.Index].Value = Delete.Text;
         }
 
         private void labelmsgseen_Click(object sender, EventArgs e)
@@ -1589,16 +1589,17 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             if (chk_septentriobeidou.Checked)
                 signals |= Utilities.Septentrio.RTCMSignals.Beidou;
 
-            switch (cmb_septentriortcmamount.Text)
+            // Use the same Lite, Basic, Full order as the designer and saved setting, not translated captions.
+            switch (cmb_septentriortcmamount.SelectedIndex)
             {
-                case "Lite":
+                case 0:
                     level = Utilities.Septentrio.RTCMLevel.Lite;
                     break;
-                case "Basic":
+                case 1:
                 default:
                     level = Utilities.Septentrio.RTCMLevel.Basic;
                     break;
-                case "Full":
+                case 2:
                     level = Utilities.Septentrio.RTCMLevel.Full;
                     break;
             }

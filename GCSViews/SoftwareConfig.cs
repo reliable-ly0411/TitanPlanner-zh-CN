@@ -6,6 +6,7 @@ using MissionPlanner.GCSViews.ConfigurationView;
 using MissionPlanner.Utilities;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Reflection;
 using System.Windows.Forms;
 
@@ -14,6 +15,12 @@ namespace MissionPlanner.GCSViews
     public partial class SoftwareConfig : MyUserControl, IActivate
     {
         internal static readonly ILog log = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        internal static string PlannerSettingsTitle =>
+            CultureInfo.CurrentUICulture.Name == "zh-CN"
+                ? UiText.Translate("Ground station settings")
+                : Strings.Planner;
+
         private static string lastpagename = "";
         [Flags]
         public enum pageOptions
@@ -119,6 +126,7 @@ namespace MissionPlanner.GCSViews
         public SoftwareConfig()
         {
             InitializeComponent();
+            backstageView.UseSingleDpiMenuWidth = !Program.MONO && Environment.OSVersion.Platform == PlatformID.Win32NT;
         }
 
         public void Activate()
@@ -137,6 +145,17 @@ namespace MissionPlanner.GCSViews
                 log.Error(ex);
                 return null;
             }
+        }
+
+        private BackstageViewPage AddPlannerSettingsPage()
+        {
+            var page = AddBackstageViewPage(typeof(ConfigPlanner), PlannerSettingsTitle);
+            if (page != null)
+            {
+                page.IgnoreClickWhenActive = true;
+                page.MountLayoutTarget = control => ((ConfigPlanner)control).SettingsLayoutRoot;
+            }
+            return page;
         }
 
         private void SoftwareConfig_Load(object sender, EventArgs e)
@@ -243,14 +262,14 @@ namespace MissionPlanner.GCSViews
 
                     if (MainV2.DisplayConfiguration.displayPlannerSettings)
                     {
-                        AddBackstageViewPage(typeof(ConfigPlanner), Strings.Planner);
+                        AddPlannerSettingsPage();
                     }
                 }
                 else
                 {
                     if (MainV2.DisplayConfiguration.displayPlannerSettings)
                     {
-                        start = AddBackstageViewPage(typeof(ConfigPlanner), Strings.Planner);
+                        start = AddPlannerSettingsPage();
                     }
                 }
 
@@ -297,12 +316,17 @@ namespace MissionPlanner.GCSViews
                 }
 
 
-                if (backstageView.SelectedPage == null && start != null)
+                if (backstageView.SelectedPage == null && start == null)
+                    backstageView.ShowSelectionPrompt(UiText.Translate("Select a page from the list on the left."));
+                else if (backstageView.SelectedPage == null)
                     this.BeginInvoke((Action) delegate
                     {
                         try
                         {
-                            backstageView.ActivatePage(start);
+                            // An explicit choice can arrive before the deferred default is dispatched.
+                            if (!IsDisposed && !Disposing && !backstageView.IsDisposed &&
+                                backstageView.SelectedPage == null)
+                                backstageView.ActivatePage(start);
                         }
                         catch (Exception ex)
                         {

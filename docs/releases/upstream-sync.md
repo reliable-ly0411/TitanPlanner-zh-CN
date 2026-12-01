@@ -4,6 +4,15 @@
 
 保留中文双版本及既有更新器、打包改进；修复设置页全宽快捷键区边距，扩展普通三列与全宽区回归检查；采用上游镜像、汉化开发与稳定分线。
 
+### 本仓 Windows 预发布改动
+
+安装包和便携包随附构建清单、源码提交和 SHA-256 校验文件。
+
+- 飞行计划和模拟页按稳定地图提供器名称保存底图设置。模拟页补充经纬度输入提示、离线坐标定位及查询取消，旧查询结果不会覆盖新选择。机型卡支持整卡点击和键盘操作，新增 QuadPlane 4+1 入口。 [底图 #480](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/480) [机型卡 #483](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/483) [位置搜索 #482](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/482)
+- 增强简中补齐已核对官方来源的参数说明与飞行消息附注。参数译文按固件完整版本和参数字段匹配，消息附注按固件来源及完整报文匹配。 [参数 #487](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/487) [消息 #488](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/488) [失效保护 #475](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/475)
+- 修复独立 HUD 拖边大小回弹及右下角等比缩放。顶栏增加四套可切换的内置品牌预设，PX4 继续通过本地导入使用。 [HUD #491](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/491) [顶栏品牌 #489](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/489)
+- 新版 MSI 创建的开始菜单快捷方式可跟随窗口图标设置，旧任务栏固定项需要重新固定。大开屏图在后台导入，界面可继续响应。 [快捷方式 #492](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/492) [开屏导入 #493](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/493)
+
 # 上游发行说明
 
 来源：https://github.com/Titan-Dynamics/TitanPlanner/releases/tag/TitanPlanner-1.3.9810.11050

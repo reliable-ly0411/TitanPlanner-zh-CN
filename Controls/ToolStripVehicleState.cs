@@ -23,9 +23,12 @@ namespace MissionPlanner.Controls
         private Panel _gpsPanel;
         private PictureBox _gpsIcon;
         private Label _gpsSatsLabel;
+        private readonly ToolTip _gpsSatsTip = new ToolTip();
+        private string _gpsLayoutText;
         private Label _gpsDopLabel;
         private GpsStatusPopup _gpsPopup;
         private string _lastMode = "";
+        private string _lastModeDisplayText = "";
         private bool _lastArmedState = false;
         private bool _lastConnectionState = false;
         private float _lastSatCount = -1;
@@ -38,6 +41,7 @@ namespace MissionPlanner.Controls
         private List<string> _favoriteModes = new List<string>();
         private List<string> _fltModes = new List<string>();
         // the connected vehicle's firmware and its modes: the pins the toolbar shows (RefreshVehicleModes)
+        private MAVState _modeVehicle;
         private ArduPilot.Firmwares? _vehicleFirmware;
         private bool _vehicleQuadPlane;
         private HashSet<string> _vehicleModes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -82,7 +86,7 @@ namespace MissionPlanner.Controls
             _container = (Panel)Control;
             _container.AutoSize = false;
             _container.Height = 32;
-            _container.MinimumSize = new Size(180, 32);
+            _container.MinimumSize = new Size(0, 32);
             _container.BackColor = Color.Transparent;
 
             this.AutoSize = false;
@@ -176,18 +180,23 @@ namespace MissionPlanner.Controls
             int armWidth = TextRenderer.MeasureText(_armButton.Text, _armButton.Font).Width + 24;
 
             // Calculate dropdown width (always shown)
-            int dropdownWidth = Math.Max(MinimumModeWidth, TextRenderer.MeasureText(_modeDropdown.Text, _modeDropdown.Font).Width + 24);
+            int dropdownWidth = Math.Max(MinimumModeWidth, _modeDropdown.GetPreferredSize(Size.Empty).Width);
 
             // Calculate GPS panel width
             int gpsWidth = 32; // icon width + margin
             if (_gpsSatsLabel != null && _gpsDopLabel != null)
             {
-                int satsWidth = TextRenderer.MeasureText(_gpsSatsLabel.Text, _gpsSatsLabel.Font).Width;
+                int satsWidth = TextRenderer.MeasureText(_gpsLayoutText ?? _gpsSatsLabel.Text, _gpsSatsLabel.Font).Width;
                 int dopWidth = TextRenderer.MeasureText(_gpsDopLabel.Text, _gpsDopLabel.Font).Width;
                 gpsWidth += Math.Max(satsWidth, dopWidth) + 8;
             }
 
             int basePadding = 16; // padding around controls
+
+            // The current mode uses the remaining width after the arm indicator. Its painter ellipsizes
+            // both lines inside that width, leaving the neighboring connection controls reachable.
+            dropdownWidth = Math.Min(dropdownWidth, Math.Max(0, availableWidth - basePadding - armWidth));
+            SetModeWidth(dropdownWidth);
 
             // Minimum required: arm button + dropdown
             int minRequired = basePadding + armWidth + dropdownWidth;
@@ -251,7 +260,7 @@ namespace MissionPlanner.Controls
 
             // Update width
             int totalWidth = minRequired + pinnedWidth + (showGps ? gpsWidth : 0);
-            totalWidth = Math.Max(totalWidth, Math.Min(availableWidth, minRequired)); // Don't exceed available, but at least show arm+dropdown
+            totalWidth = Math.Min(availableWidth, totalWidth);
 
             if (_container.Width != totalWidth)
             {
@@ -278,7 +287,7 @@ namespace MissionPlanner.Controls
                 Padding = new Padding(4, 1, 0, 1)
             };
             table.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize)); // Arm button
-            table.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize)); // Dropdown
+            table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 0)); // Measured, width-limited dropdown
             table.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize)); // Pinned buttons
             table.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize)); // GPS status
             table.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
@@ -303,6 +312,7 @@ namespace MissionPlanner.Controls
             _modeDropdown.FavoriteToggled += ModeDropdown_FavoriteToggled;
             _modeDropdown.PinToggled += ModeDropdown_PinToggled;
             _modeDropdown.PinAllToggled += ModeDropdown_PinAllToggled;
+            _modeDropdown.FontChanged += (sender, e) => UpdateContainerWidth();
 
             // Pinned modes panel (shows in toolbar)
             _pinnedPanel = new TableLayoutPanel
@@ -480,9 +490,9 @@ namespace MissionPlanner.Controls
             _gpsPopup = new GpsStatusPopup();
             _gpsPopup.UpdateValues(
                 (int)cs.satcount,
-                GetFixTypeString((int)cs.gpsstatus),
+                (int)cs.gpsstatus,
                 (int)cs.satcount2,
-                GetFixTypeString((int)cs.gpsstatus2),
+                (int)cs.gpsstatus2,
                 cs.gpshdop,
                 cs.gpsvdop,
                 cs.groundcourse
@@ -492,11 +502,31 @@ namespace MissionPlanner.Controls
                 _gpsPopup = null;
             };
 
-            // Position below the GPS panel
-            var screenPoint = _gpsPanel.PointToScreen(new Point(0, _gpsPanel.Height));
-            _gpsPopup.StartPosition = FormStartPosition.Manual;
-            _gpsPopup.Location = screenPoint;
-            _gpsPopup.Show(_gpsPanel.FindForm());
+            // Prefer below the GPS panel; on a narrow screen keep the translated popup visible.
+            var anchor = _gpsPanel.RectangleToScreen(_gpsPanel.ClientRectangle);
+            var popup = _gpsPopup;
+            popup.StartPosition = FormStartPosition.Manual;
+            if (MapGpsPresentation.Enhanced)
+            {
+                var area = Screen.FromControl(_gpsPanel).WorkingArea;
+                popup.Location = GetGpsPopupLocation(anchor, popup.GetPreferredSize(Size.Empty), area);
+                popup.SizeChanged += (s, args) => popup.Location = GetGpsPopupLocation(anchor, popup.Size, area);
+            }
+            else
+            {
+                popup.Location = _gpsPanel.PointToScreen(new Point(0, _gpsPanel.Height));
+            }
+            popup.Show(_gpsPanel.FindForm());
+        }
+
+        private static Point GetGpsPopupLocation(Rectangle anchor, Size popup, Rectangle area)
+        {
+            int left = Math.Max(area.Left, Math.Min(anchor.Left, area.Right - popup.Width));
+            int top = anchor.Bottom;
+            if (top + popup.Height > area.Bottom && anchor.Top - popup.Height >= area.Top)
+                top = anchor.Top - popup.Height;
+            top = Math.Max(area.Top, Math.Min(top, area.Bottom - popup.Height));
+            return new Point(left, top);
         }
 
         private void UpdateArmButtonAppearance(bool isArmed)
@@ -577,6 +607,7 @@ namespace MissionPlanner.Controls
         private void RefreshVehicleModes()
         {
             var mav = MainV2.comPort?.MAV;
+            _modeVehicle = mav;
             var firmware = mav?.cs?.firmware;
             _vehicleFirmware = firmware;
             _vehicleQuadPlane = ArduPilot.Common.IsQuadPlane(mav);
@@ -735,8 +766,11 @@ namespace MissionPlanner.Controls
             int armWidth = TextRenderer.MeasureText(_armButton.Text, _armButton.Font).Width + 24;
             _armButton.Width = armWidth;
 
-            int dropdownWidth = Math.Max(MinimumModeWidth, TextRenderer.MeasureText(_modeDropdown.Text, _modeDropdown.Font).Width + 24);
-            _modeDropdown.Width = dropdownWidth;
+            var preferredModeSize = _modeDropdown.GetPreferredSize(Size.Empty);
+            int dropdownWidth = Math.Max(MinimumModeWidth, preferredModeSize.Width);
+            SetModeWidth(dropdownWidth);
+            int availableHeight = _parentMenuStrip?.DisplayRectangle.Height ?? int.MaxValue;
+            _container.Height = Math.Max(32, Math.Min(preferredModeSize.Height + 2, availableHeight));
 
             int pinnedWidth = 0;
             foreach (ColumnStyle cs in _pinnedPanel.ColumnStyles)
@@ -749,7 +783,7 @@ namespace MissionPlanner.Controls
             int gpsWidth = 32; // icon width + margin
             if (_gpsSatsLabel != null && _gpsDopLabel != null)
             {
-                int satsWidth = TextRenderer.MeasureText(_gpsSatsLabel.Text, _gpsSatsLabel.Font).Width;
+                int satsWidth = TextRenderer.MeasureText(_gpsLayoutText ?? _gpsSatsLabel.Text, _gpsSatsLabel.Font).Width;
                 int dopWidth = TextRenderer.MeasureText(_gpsDopLabel.Text, _gpsDopLabel.Font).Width;
                 gpsWidth += Math.Max(satsWidth, dopWidth) + 8; // margin for GPS panel
             }
@@ -760,6 +794,15 @@ namespace MissionPlanner.Controls
 
             _container.Width = totalWidth;
             this.Size = new Size(totalWidth, _container.Height);
+            AdjustWidthToAvailableSpace();
+        }
+
+        private void SetModeWidth(int width)
+        {
+            _modeDropdown.Width = width;
+            var table = _modeDropdown.Parent as TableLayoutPanel;
+            if (table != null)
+                table.ColumnStyles[1].Width = width + _modeDropdown.Margin.Horizontal;
         }
 
         private void PinnedButton_Click(object sender, EventArgs e)
@@ -827,7 +870,7 @@ namespace MissionPlanner.Controls
         /// Refreshes the vehicle's configured FLTMODE1-6 (MODE1-6) list. These are shown
         /// at the top of the mode dropdown in configured order. Only updates if changed.
         /// </summary>
-        private void RefreshVehicleFltModes()
+        private void RefreshVehicleFltModes(bool refreshToolbar = true)
         {
             var vehicleModes = GetVehicleFltModes();
 
@@ -839,7 +882,7 @@ namespace MissionPlanner.Controls
             _modeDropdown.SetFltModes(_fltModes);
 
             // with Pin All the toolbar follows the configured modes
-            if (_pinAllFltModes)
+            if (refreshToolbar && _pinAllFltModes)
             {
                 _visiblePinnedCount = ToolbarModes().Count;
                 UpdatePinnedButtons();
@@ -955,18 +998,13 @@ namespace MissionPlanner.Controls
                 // Only update state if connected
                 if (isConnected)
                 {
-                    var cs = MainV2.comPort?.MAV?.cs;
+                    var mav = MainV2.comPort?.MAV;
+                    var cs = mav?.cs;
 
-                    // Another vehicle (a copter after a plane) without disconnecting, or a plane found to be a
-                    // quadplane (its parameters arriving, Q_ENABLE changed): its own modes on the toolbar
-                    if (cs != null && (cs.firmware != _vehicleFirmware ||
-                                       ArduPilot.Common.IsQuadPlane(MainV2.comPort.MAV) != _vehicleQuadPlane))
-                    {
-                        RefreshVehicleModes();
-                        _visiblePinnedCount = ToolbarModes().Count;
-                        UpdatePinnedButtons();
-                        AdjustWidthToAvailableSpace();
-                    }
+                    // The selected vehicle can change without disconnecting, even with the same firmware.
+                    if (cs != null && (!ReferenceEquals(mav, _modeVehicle) || cs.firmware != _vehicleFirmware ||
+                                       ArduPilot.Common.IsQuadPlane(mav) != _vehicleQuadPlane))
+                        RefreshVehicleModeControls();
 
                     // Update arm state
                     bool isArmed = cs?.armed ?? false;
@@ -990,18 +1028,20 @@ namespace MissionPlanner.Controls
 
                     // Update mode
                     string currentMode = cs?.mode ?? "---";
+                    string modeDisplayText = cs?.ModeDisplayText ?? currentMode;
 
-                    if (currentMode != _lastMode)
+                    if (currentMode != _lastMode || modeDisplayText != _lastModeDisplayText)
                     {
                         _lastMode = currentMode;
+                        _lastModeDisplayText = modeDisplayText;
 
                         if (_modeDropdown.InvokeRequired)
                         {
-                            _modeDropdown.BeginInvoke((Action)(() => UpdateModeDisplay(currentMode)));
+                            _modeDropdown.BeginInvoke((Action)(() => UpdateModeDisplay(currentMode, modeDisplayText)));
                         }
                         else
                         {
-                            UpdateModeDisplay(currentMode);
+                            UpdateModeDisplay(currentMode, modeDisplayText);
                         }
                     }
 
@@ -1087,19 +1127,13 @@ namespace MissionPlanner.Controls
                 _lastArmedState = isArmed;
                 UpdateArmButtonAppearance(isArmed);
 
-                // Show the user's pinned modes that this vehicle has on the toolbar
-                RefreshVehicleModes();
-                _visiblePinnedCount = ToolbarModes().Count;
-                UpdatePinnedButtons();
-
-                // Load the vehicle's configured modes (FLTMODE1-6 / MODE1-6) for dropdown ordering
-                RefreshVehicleFltModes();
-                AdjustWidthToAvailableSpace();
+                RefreshVehicleModeControls();
             }
             else
             {
                 // Reset state when disconnected
                 _lastMode = "";
+                _lastModeDisplayText = "";
                 _lastArmedState = false;
                 _lastSatCount = -1;
                 _lastGpsStatus = -1;
@@ -1110,18 +1144,31 @@ namespace MissionPlanner.Controls
                 UpdateArmButtonAppearance(false);
                 // Reset GPS display
                 _gpsSatsLabel.Text = UiText.Translate("Sats: --: ---");
+                _gpsLayoutText = null;
+                _gpsSatsLabel.AutoSize = true;
+                _gpsSatsTip.SetToolTip(_gpsSatsLabel, null);
                 _gpsDopLabel.Text = "H: -- | V: --";
                 try { _gpsSatsLabel.ForeColor = ThemeManager.TextColor; } catch { _gpsSatsLabel.ForeColor = Color.White; }
                 // Clear the vehicle FLTMODE list (pinned modes are user settings and persist)
+                _modeVehicle = null;
                 _fltModes.Clear();
                 _modeDropdown.SetFltModes(_fltModes);
                 _modeDropdown.ClosePopup();
             }
         }
 
-        private void UpdateModeDisplay(string mode)
+        private void RefreshVehicleModeControls()
         {
-            _modeDropdown.Text = string.IsNullOrEmpty(mode) ? "---" : mode;
+            RefreshVehicleModes();
+            RefreshVehicleFltModes(refreshToolbar: false);
+            _visiblePinnedCount = ToolbarModes().Count;
+            UpdatePinnedButtons();
+            AdjustWidthToAvailableSpace();
+        }
+
+        private void UpdateModeDisplay(string mode, string displayText)
+        {
+            _modeDropdown.Text = string.IsNullOrEmpty(displayText) ? "---" : displayText;
             _modeDropdown.CurrentMode = mode; // Keep original for comparison
             _modeDropdown.RefreshPopupIfOpen();
             UpdateContainerWidth();
@@ -1146,43 +1193,50 @@ namespace MissionPlanner.Controls
 
         private void UpdateGpsDisplay(float satCount, float gpsStatus, float hdop, float vdop, float satCount2 = 0, float gpsStatus2 = 0)
         {
-            string fixType = GetFixTypeString((int)gpsStatus);
-
-            // Check if GPS2 has valid data
+            int fix = (int)gpsStatus;
+            int fix2 = (int)gpsStatus2;
             bool hasGps2 = satCount2 > 0 || gpsStatus2 > 0;
+            var raw = MapGpsPresentation.LegacyFixLabel(fix);
+            var raw2 = MapGpsPresentation.LegacyFixLabel(fix2);
+            _gpsDopLabel.Text = $"H: {hdop:0.0} | V: {vdop:0.0}";
 
-            if (hasGps2)
+            // Keep the previous toolbar-width budget, even where a translated label is wider.
+            var legacy = hasGps2
+                ? $"1: {satCount:0} {UiText.Translate(raw)} | 2: {satCount2:0} {UiText.Translate(raw2)}"
+                : UiText.Format($"Sats: {satCount:0}: {raw}");
+            if (MapGpsPresentation.Enhanced)
             {
-                string fixType2 = GetFixTypeString((int)gpsStatus2);
-                _gpsSatsLabel.Text = $"1: {satCount:0} {UiText.Translate(fixType)} | 2: {satCount2:0} {UiText.Translate(fixType2)}";
+                _gpsLayoutText = legacy;
+                string name = hasGps2
+                    ? $"1: {satCount:0} {MapGpsPresentation.FixLabel(fix)} | 2: {satCount2:0} {MapGpsPresentation.FixLabel(fix2)}"
+                    : UiText.Format($"Sats: {satCount:0}: {MapGpsPresentation.FixLabel(fix)}");
+                string compact = hasGps2
+                    ? $"1:{satCount:0} {MapGpsPresentation.FixLabel(fix, true)} | 2:{satCount2:0} {MapGpsPresentation.FixLabel(fix2, true)}"
+                    : $"{satCount:0}星 {MapGpsPresentation.FixLabel(fix, true)}";
+                var size = TextRenderer.MeasureText(legacy, _gpsSatsLabel.Font);
+                int limit = Math.Max(size.Width, TextRenderer.MeasureText(_gpsDopLabel.Text, _gpsDopLabel.Font).Width);
+                _gpsSatsLabel.AutoSize = false;
+                _gpsSatsLabel.AutoEllipsis = true;
+                _gpsSatsLabel.Size = new Size(limit, size.Height);
+                _gpsSatsLabel.Text = TextRenderer.MeasureText(name, _gpsSatsLabel.Font).Width <= limit ? name : compact;
+                var title = hasGps2
+                    ? $"{name}\nGPS1: {MapGpsPresentation.RawFixHelp(fix)} | GPS2: {MapGpsPresentation.RawFixHelp(fix2)}"
+                    : $"{name}\nGPS: {MapGpsPresentation.RawFixHelp(fix)}";
+                _gpsSatsTip.SetToolTip(_gpsSatsLabel, title);
             }
             else
             {
-                _gpsSatsLabel.Text = UiText.Format($"Sats: {satCount:0}: {fixType}");
+                _gpsLayoutText = null;
+                _gpsSatsLabel.AutoSize = true;
+                _gpsSatsLabel.Text = legacy;
+                _gpsSatsTip.SetToolTip(_gpsSatsLabel, null);
             }
-
-            _gpsDopLabel.Text = $"H: {hdop:0.0} | V: {vdop:0.0}";
 
             // Update label color based on best fix quality
             int bestFix = hasGps2 ? Math.Max((int)gpsStatus, (int)gpsStatus2) : (int)gpsStatus;
             _gpsSatsLabel.ForeColor = GetFixColor(bestFix);
 
             UpdateContainerWidth();
-        }
-
-        private string GetFixTypeString(int fixType)
-        {
-            switch (fixType)
-            {
-                case 0: return "No GPS";
-                case 1: return "No Fix";
-                case 2: return "2D Fix";
-                case 3: return "3D Fix";
-                case 4: return "DGPS";
-                case 5: return "RTK Float";
-                case 6: return "RTK Fixed";
-                default: return fixType.ToString();
-            }
         }
 
         private Color GetFixColor(int fixType)
@@ -1212,6 +1266,7 @@ namespace MissionPlanner.Controls
             {
                 _updateTimer?.Stop();
                 _updateTimer?.Dispose();
+                _gpsSatsTip.Dispose();
 
                 // Unsubscribe from parent resize
                 if (_parentMenuStrip != null)
@@ -1245,6 +1300,10 @@ namespace MissionPlanner.Controls
         private List<string> _fltModes = new List<string>();
         private bool _pinAll = false;
         private string _currentMode = "---";
+        private readonly ToolTip _modeTip = new ToolTip();
+
+        private const TextFormatFlags ModeTextFlags = TextFormatFlags.SingleLine |
+            TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding;
 
         public string CurrentMode
         {
@@ -1279,6 +1338,9 @@ namespace MissionPlanner.Controls
                 if (base.Text != value)
                 {
                     base.Text = value;
+                    var display = FlightModeDisplay.FromMode(value);
+                    AccessibleName = display.AccessibleText;
+                    _modeTip?.SetToolTip(this, display.AccessibleText);
                     Invalidate();
                 }
             }
@@ -1287,6 +1349,43 @@ namespace MissionPlanner.Controls
         public void SetFavorites(List<string> favorites)
         {
             _favorites = favorites.ToList();
+        }
+
+        public override Size GetPreferredSize(Size proposedSize)
+        {
+            var display = FlightModeDisplay.FromMode(Text);
+            var primary = TextRenderer.MeasureText(display.Primary, Font, Size.Empty, ModeTextFlags);
+            using (var secondaryFont = new Font(Font.FontFamily, Font.Size * 0.72f, Font.Style, Font.Unit))
+            {
+                var secondary = display.IsBilingual
+                    ? TextRenderer.MeasureText(display.Secondary, secondaryFont, Size.Empty, ModeTextFlags)
+                    : Size.Empty;
+                return new Size(Math.Max(primary.Width, secondary.Width) + 24,
+                    Math.Max(30, primary.Height + secondary.Height + (display.IsBilingual ? 1 : 0) + 4));
+            }
+        }
+
+        private Font ModeFont(float pixels)
+        {
+            return new Font(Font.FontFamily, pixels, Font.Style, GraphicsUnit.Pixel);
+        }
+
+        private FlightModeLayout GetModeLayout(Graphics graphics)
+        {
+            return FlightModeLayout.Create(FlightModeDisplay.FromMode(Text),
+                new RectangleF(4, 2, Math.Max(0, Width - 18), Math.Max(0, Height - 4)),
+                Font.SizeInPoints * graphics.DpiY / 72f,
+                (text, pixels) => {
+                    if (text.Length == 0) return SizeF.Empty;
+                    using (var measuredFont = ModeFont(pixels))
+                        return TextRenderer.MeasureText(graphics, text, measuredFont, Size.Empty, ModeTextFlags);
+                });
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing) _modeTip.Dispose();
+            base.Dispose(disposing);
         }
 
         public void SetPinned(List<string> pinned)
@@ -1358,6 +1457,39 @@ namespace MissionPlanner.Controls
             ShowDropdown();
         }
 
+        internal static ModeMenuPresentation GetModeMenuPresentation(ArduPilot.Firmwares? firmware,
+            MAVLink.MAV_TYPE? vehicleType)
+        {
+            switch (firmware)
+            {
+                case ArduPilot.Firmwares.ArduCopter2:
+                    return ModeMenuPresentation.Hover;
+                case ArduPilot.Firmwares.ArduPlane:
+                    // QLOITER is a separate mode; LOITER operates in the fixed-wing profile.
+                    return ModeMenuPresentation.Circle;
+                case ArduPilot.Firmwares.ArduRover:
+                    return ModeMenuPresentation.Rover;
+                case ArduPilot.Firmwares.ArduTracker:
+                    return ModeMenuPresentation.Tracker;
+                case ArduPilot.Firmwares.PX4:
+                    switch (vehicleType)
+                    {
+                        case MAVLink.MAV_TYPE.FIXED_WING:
+                            return ModeMenuPresentation.Circle;
+                        case MAVLink.MAV_TYPE.QUADROTOR:
+                        case MAVLink.MAV_TYPE.COAXIAL:
+                        case MAVLink.MAV_TYPE.HELICOPTER: // PX4 helicopter Hold uses multicopter semantics.
+                        case MAVLink.MAV_TYPE.HEXAROTOR:
+                        case MAVLink.MAV_TYPE.OCTOROTOR:
+                        case MAVLink.MAV_TYPE.TRICOPTER:
+                            return ModeMenuPresentation.Hover;
+                    }
+                    break;
+            }
+            // A PX4 VTOL's type alone does not identify its current flight phase.
+            return ModeMenuPresentation.Unspecified;
+        }
+
         private void ShowDropdown()
         {
             if (_isDropdownOpen)
@@ -1395,7 +1527,9 @@ namespace MissionPlanner.Controls
             // Load modes
             try
             {
-                var modesList = ArduPilot.Common.getModesList(MainV2.comPort?.MAV);
+                var mav = MainV2.comPort?.MAV;
+                _popup.MenuPresentation = GetModeMenuPresentation(mav?.cs?.firmware, mav?.aptype);
+                var modesList = ArduPilot.Common.getModesList(mav);
                 _popup.SetModes(modesList);
             }
             catch { }
@@ -1446,12 +1580,21 @@ namespace MissionPlanner.Controls
                 e.Graphics.DrawRectangle(borderPen, 0, 0, Width - 1, Height - 1);
             }
 
-            // Draw text
-            var textSize = TextRenderer.MeasureText(Text, Font);
-            var textRect = new Rectangle(4, (Height - textSize.Height) / 2, Width - 16, textSize.Height);
-            TextRenderer.DrawText(e.Graphics, Text, Font, textRect, textColor, TextFormatFlags.Left | TextFormatFlags.VerticalCenter);
+            // The source Text / CurrentMode remain unchanged for mode selection and popup comparisons.
+            var layout = GetModeLayout(e.Graphics);
+            if (layout.PrimaryText.Length != 0)
+            {
+                using (var primaryFont = ModeFont(layout.PrimarySize))
+                    TextRenderer.DrawText(e.Graphics, layout.PrimaryText, primaryFont,
+                        Rectangle.Ceiling(layout.PrimaryBounds), textColor, ModeTextFlags);
+                if (layout.SecondaryText.Length != 0)
+                    using (var secondaryFont = ModeFont(layout.SecondarySize))
+                        TextRenderer.DrawText(e.Graphics, layout.SecondaryText, secondaryFont,
+                            Rectangle.Ceiling(layout.SecondaryBounds), textColor, ModeTextFlags);
+            }
 
             // Draw dropdown arrow
+            if (Width < 18) return;
             int arrowSize = 6;
             int arrowX = Width - 8;
             int arrowY = (Height - arrowSize / 2) / 2;
@@ -1499,6 +1642,8 @@ namespace MissionPlanner.Controls
 
         public string CurrentMode { get; set; } = "";
 
+        internal ModeMenuPresentation MenuPresentation { get; set; }
+
         public event EventHandler<string> ModeSelected;
         public event EventHandler<string> FavoriteToggled;
         public event EventHandler<string> PinToggled;
@@ -1538,7 +1683,7 @@ namespace MissionPlanner.Controls
             // "Pin All" under the configured modes: pins them all to the toolbar
             _pinAllCheck = new CheckBox
             {
-                Text = "Pin All",
+                Text = FormatMenuCaption("Pin All"),
                 AutoSize = false,
                 Width = RowWidth,
                 Height = 24,
@@ -1632,6 +1777,12 @@ namespace MissionPlanner.Controls
         {
             // Rebuild the list after the form is shown to ensure colors render properly
             RefreshModesList();
+            var rows = _modesPanel.Controls.OfType<KeyboardModeRow>().ToList();
+            var initial = rows.FirstOrDefault(row =>
+                string.Equals((string)row.Tag, CurrentMode, StringComparison.OrdinalIgnoreCase))
+                ?? rows.FirstOrDefault();
+            if (initial != null)
+                FocusModeRow(initial);
             _modesPanel.Invalidate(true);
             _scrollPanel.Invalidate(true);
             Invalidate(true);
@@ -1702,12 +1853,21 @@ namespace MissionPlanner.Controls
             _modesPanel.ResumeLayout(true);
         }
 
+        private static string FormatMenuCaption(string english)
+        {
+            string translated = UiText.Translate(english);
+            return System.Globalization.CultureInfo.CurrentUICulture.Name == "zh-CN" &&
+                !string.Equals(english, translated, StringComparison.Ordinal)
+                ? english + " · " + translated
+                : translated;
+        }
+
         private Label CreateSectionTitle(string text, bool first = false)
         {
             // the top title gets room from the popup's edge
             return new Label
             {
-                Text = text,
+                Text = FormatMenuCaption(text),
                 AutoSize = false,
                 Width = RowWidth,
                 Height = 20,
@@ -1720,10 +1880,88 @@ namespace MissionPlanner.Controls
             };
         }
 
+        private void FocusModeRow(KeyboardModeRow row)
+        {
+            if (row.Focus())
+                _scrollPanel.ScrollControlIntoView(row);
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.Escape)
+            {
+                Close();
+                return true;
+            }
+            if (keyData != Keys.Up && keyData != Keys.Down && keyData != Keys.Home
+                && keyData != Keys.End && keyData != Keys.Enter)
+                return base.ProcessCmdKey(ref msg, keyData);
+
+            var rows = _modesPanel.Controls.OfType<KeyboardModeRow>().ToList();
+            var index = rows.FindIndex(row => row.Focused);
+            if (keyData == Keys.Enter)
+            {
+                if (index < 0)
+                    return base.ProcessCmdKey(ref msg, keyData);
+                SelectModeRow(rows[index]);
+                return true;
+            }
+            if (rows.Count == 0)
+                return base.ProcessCmdKey(ref msg, keyData);
+
+            if (keyData == Keys.Home)
+                index = 0;
+            else if (keyData == Keys.End)
+                index = rows.Count - 1;
+            else if (keyData == Keys.Down)
+                index = Math.Min(index + 1, rows.Count - 1);
+            else
+                index = index < 0 ? rows.Count - 1 : Math.Max(index - 1, 0);
+
+            FocusModeRow(rows[index]);
+            return true;
+        }
+
+        private void SelectModeRow(KeyboardModeRow row)
+        {
+            ModeSelected?.Invoke(this, (string)row.Tag);
+        }
+
+        private sealed class KeyboardModeRow : Panel
+        {
+            public KeyboardModeRow()
+            {
+                SetStyle(ControlStyles.Selectable, true);
+                TabStop = true;
+            }
+
+            protected override void OnGotFocus(EventArgs e)
+            {
+                base.OnGotFocus(e);
+                Invalidate();
+            }
+
+            protected override void OnLostFocus(EventArgs e)
+            {
+                base.OnLostFocus(e);
+                Invalidate();
+            }
+
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                base.OnPaint(e);
+                if (Focused && Width > 2 && Height > 2)
+                    ControlPaint.DrawFocusRectangle(e.Graphics,
+                        new Rectangle(1, 1, Width - 2, Height - 2));
+            }
+        }
+
         private Panel CreateModeRow(KeyValuePair<int, string> mode, bool showStar, bool showPin = true)
         {
-            var row = new Panel
+            var row = new KeyboardModeRow
             {
+                Tag = mode.Value,
+                TabIndex = _modesPanel.Controls.Count,
                 Width = RowWidth,
                 Height = 28,
                 Margin = new Padding(0, 1, 0, 1),
@@ -1739,7 +1977,8 @@ namespace MissionPlanner.Controls
             // Mode name label
             var modeLabel = new Label
             {
-                Text = mode.Value,
+                Text = FlightModeDisplay.EnglishThenChinese(mode.Value, MenuPresentation),
+                UseMnemonic = false,
                 AutoSize = false,
                 Left = 0,
                 Width = 200,
@@ -1753,6 +1992,13 @@ namespace MissionPlanner.Controls
                 Tag = mode.Value // Keep original for mode setting
             };
 
+            // Preserve the existing horizontal action columns, but make the text row tall
+            // enough for the translated label to wrap rather than hide either language.
+            var textBounds = new Size(modeLabel.Width - modeLabel.Padding.Horizontal, int.MaxValue);
+            var textHeight = TextRenderer.MeasureText(modeLabel.Text, modeLabel.Font, textBounds,
+                TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix).Height;
+            row.Height = modeLabel.Height = Math.Max(row.Height, textHeight + 4);
+
             // Pin button - diamond indicator (pins the mode to the toolbar)
             var pinLabel = new Label
             {
@@ -1760,7 +2006,7 @@ namespace MissionPlanner.Controls
                 AutoSize = false,
                 Left = 208,
                 Width = 28,
-                Height = 28,
+                Height = row.Height,
                 TextAlign = ContentAlignment.MiddleCenter,
                 ForeColor = isPinned ? _greenColor : _grayColor,
                 BackColor = Color.Transparent,
@@ -1799,8 +2045,8 @@ namespace MissionPlanner.Controls
             };
 
             // Click handlers
-            row.Click += (s, e) => ModeSelected?.Invoke(this, mode.Value);
-            modeLabel.Click += (s, e) => ModeSelected?.Invoke(this, mode.Value);
+            row.Click += (s, e) => SelectModeRow(row);
+            modeLabel.Click += (s, e) => SelectModeRow(row);
             pinLabel.Click += (s, e) => {
                 PinToggled?.Invoke(this, mode.Value);
             };
@@ -1819,7 +2065,7 @@ namespace MissionPlanner.Controls
                     AutoSize = false,
                     Left = 236,
                     Width = 28,
-                    Height = 28,
+                    Height = row.Height,
                     TextAlign = ContentAlignment.MiddleCenter,
                     ForeColor = isFavorite ? _goldColor : _grayColor,
                     BackColor = Color.Transparent,
@@ -2091,9 +2337,9 @@ namespace MissionPlanner.Controls
                 {
                     UpdateValues(
                         (int)cs.satcount,
-                        GetFixTypeString((int)cs.gpsstatus),
+                        (int)cs.gpsstatus,
                         (int)cs.satcount2,
-                        GetFixTypeString((int)cs.gpsstatus2),
+                        (int)cs.gpsstatus2,
                         cs.gpshdop,
                         cs.gpsvdop,
                         cs.groundcourse
@@ -2106,26 +2352,11 @@ namespace MissionPlanner.Controls
             }
         }
 
-        private string GetFixTypeString(int fixType)
+        public void UpdateValues(int satCount, int gpsFix, int satCount2, int gpsFix2, float hdop, float vdop, float course)
         {
-            switch (fixType)
-            {
-                case 0: return "No GPS";
-                case 1: return "No Fix";
-                case 2: return "2D Fix";
-                case 3: return "3D Fix";
-                case 4: return "DGPS";
-                case 5: return "RTK Float";
-                case 6: return "RTK Fixed";
-                default: return fixType.ToString();
-            }
-        }
-
-        public void UpdateValues(int satCount, string gpsLock, int satCount2, string gpsLock2, float hdop, float vdop, float course)
-        {
-            _gps1Label.Text = UiText.Format($"GPS1: {satCount} sats, {UiText.Translate(gpsLock)}");
-            _gps2Label.Text = UiText.Format($"GPS2: {satCount2} sats, {UiText.Translate(gpsLock2)}");
-            _gps2Label.Visible = satCount2 > 0 || gpsLock2 != "No GPS";
+            _gps1Label.Text = UiText.Format($"GPS1: {satCount} sats, {MapGpsPresentation.FixLabel(gpsFix)}");
+            _gps2Label.Text = UiText.Format($"GPS2: {satCount2} sats, {MapGpsPresentation.FixLabel(gpsFix2)}");
+            _gps2Label.Visible = satCount2 > 0 || gpsFix2 != 0;
             _hdopLabel.Text = $"HDOP: {hdop:0.00}";
             _vdopLabel.Text = $"VDOP: {vdop:0.00}";
             _courseLabel.Text = UiText.Format($"Course: {course:0.0}°");

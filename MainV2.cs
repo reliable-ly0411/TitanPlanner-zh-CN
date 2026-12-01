@@ -756,13 +756,8 @@ namespace MissionPlanner
 
 
 
-            if (Settings.Instance["theme"] == null)
-            {
-                if (File.Exists($"{running_directory}custom.mpsystheme"))
-                    Settings.Instance["theme"] = "custom.mpsystheme";
-                else
-                    Settings.Instance["theme"] = "titandynamics.mpsystheme";
-            }
+            Settings.Instance["theme"] = ThemeManager.SelectStartupTheme(
+                Settings.Instance["theme"], File.Exists($"{running_directory}custom.mpsystheme"));
 
             ThemeManager.LoadTheme(Settings.Instance["theme"]);
 
@@ -1161,11 +1156,21 @@ namespace MissionPlanner
                 this.Icon = ThemeManager.FormIcon;
             }
 
+#if !LIB
+            MenuArduPilot.Click -= MenuArduPilot_Click;
+            var brandLinks = BrandLogoLinks.ConfigureUserBrand(MainMenu, MenuArduPilot, OpenBrandUrl,
+                () => Settings.Instance[TopBarBrand.SettingsKey], Settings.GetUserDataDirectory, toolStripConnectionControl, MenuConnect);
+            brandLinks.MouseLeave += (sender, args) =>
+            {
+                if (autoHideToolStripMenuItem.Checked) MainMenu_MouseLeave(sender, args);
+            };
+#else
             var logoImage = ThemeManager.IsDarkTheme
                 ? Properties.Resources.TD_MP
                 : Properties.Resources.TD_MP_light;
             MenuArduPilot.Image = new Bitmap(logoImage, (int)(200), 31);
             MenuArduPilot.Width = MenuArduPilot.Image.Width;
+#endif
 
             Application.DoEvents();
 
@@ -2777,9 +2782,9 @@ namespace MissionPlanner
 
             string lastmessagehigh = "";
 
-            DateTime speechcustomtime = DateTime.Now;
+            DateTime speechcustomtime = DateTime.UtcNow;
 
-            DateTime speechlowspeedtime = DateTime.Now;
+            DateTime speechlowspeedtime = DateTime.UtcNow;
 
             DateTime linkqualitytime = DateTime.Now;
 
@@ -2823,7 +2828,7 @@ namespace MissionPlanner
                         {
                             if (Settings.Instance.GetBoolean("speechcustomenabled"))
                             {
-                                MainV2.speechEngine.SpeakAsync(ArduPilot.Common.speechConversion(comPort.MAV,
+                                MainV2.speechEngine.SpeakAsync(ArduPilot.Common.SpeechConversionForPlayback(comPort.MAV,
                                     "" + Settings.Instance["speechcustom"]));
                             }
 
@@ -2841,7 +2846,7 @@ namespace MissionPlanner
                         {
                             if (MainV2.speechEngine.IsReady)
                             {
-                                MainV2.speechEngine.SpeakAsync(ArduPilot.Common.speechConversion(comPort.MAV,
+                                MainV2.speechEngine.SpeakAsync(ArduPilot.Common.SpeechConversionForPlayback(comPort.MAV,
                                     "" + Settings.Instance["speechbattery"]));
                             }
                         }
@@ -2853,7 +2858,7 @@ namespace MissionPlanner
                             if (MainV2.speechEngine.IsReady)
                             {
                                 MainV2.speechEngine.SpeakAsync(
-                                    ArduPilot.Common.speechConversion(comPort.MAV,
+                                    ArduPilot.Common.SpeechConversionForPlayback(comPort.MAV,
                                         "" + Settings.Instance["speechbattery"]));
                             }
                         }
@@ -2874,7 +2879,7 @@ namespace MissionPlanner
                                 if (MainV2.speechEngine.IsReady)
                                 {
                                     MainV2.speechEngine.SpeakAsync(
-                                        ArduPilot.Common.speechConversion(comPort.MAV,
+                                        ArduPilot.Common.SpeechConversionForPlayback(comPort.MAV,
                                             "" + Settings.Instance["speechlowairspeed"]));
                                     speechlowspeedtime = DateTime.UtcNow;
                                 }
@@ -2884,7 +2889,7 @@ namespace MissionPlanner
                                 if (MainV2.speechEngine.IsReady)
                                 {
                                     MainV2.speechEngine.SpeakAsync(
-                                        ArduPilot.Common.speechConversion(comPort.MAV,
+                                        ArduPilot.Common.SpeechConversionForPlayback(comPort.MAV,
                                             "" + Settings.Instance["speechlowgroundspeed"]));
                                     speechlowspeedtime = DateTime.UtcNow;
                                 }
@@ -2918,7 +2923,7 @@ namespace MissionPlanner
                                 {
                                     if (MainV2.speechEngine.IsReady)
                                         MainV2.speechEngine.SpeakAsync(
-                                            ArduPilot.Common.speechConversion(comPort.MAV,
+                                            ArduPilot.Common.SpeechConversionForPlayback(comPort.MAV,
                                                 "" + Settings.Instance["speechalt"]));
                                 }
                             }
@@ -2931,17 +2936,9 @@ namespace MissionPlanner
                         try
                         {
                             // say the latest high priority message
-                            if (MainV2.speechEngine.IsReady &&
-                                lastmessagehigh != MainV2.comPort.MAV.cs.messageHigh &&
-                                MainV2.comPort.MAV.cs.messageHigh != null)
-                            {
-                                if (!MainV2.comPort.MAV.cs.messageHigh.StartsWith("PX4v2 ") &&
-                                    !MainV2.comPort.MAV.cs.messageHigh.StartsWith("PreArm:")) // Supress audibly repeating PreArm messages
-                                {
-                                    MainV2.speechEngine.SpeakAsync(MainV2.comPort.MAV.cs.messageHigh);
-                                    lastmessagehigh = MainV2.comPort.MAV.cs.messageHigh;
-                                }
-                            }
+                            if (MainV2.speechEngine.IsReady)
+                                lastmessagehigh = MainV2.comPort.MAV.cs.SpeakHighMessageIfChanged(
+                                    MainV2.speechEngine, lastmessagehigh);
                         }
                         catch
                         {
@@ -2977,14 +2974,26 @@ namespace MissionPlanner
                         && (MainV2.comPort.logreadmode || comPort.BaseStream.IsOpen)
                         && MainV2.comPort.MAV.cs.armed)
                     {
-                        var msg = "WARNING No Data for " + (int)(DateTime.UtcNow - MainV2.comPort.MAV.lastvalidpacket).TotalSeconds + " Seconds";
+                        int seconds = (int)(DateTime.UtcNow - MainV2.comPort.MAV.lastvalidpacket).TotalSeconds;
+                        var msg = "WARNING No Data for " + seconds + " Seconds";
                         MainV2.comPort.MAV.cs.messageHigh = msg;
                         if (speechEnabled())
                         {
                             if (MainV2.speechEngine.IsReady)
                             {
-                                MainV2.speechEngine.SpeakAsync(msg);
-                                nodatawarning = DateTime.UtcNow;
+                                if (ArduPilot.Common.UseEnhancedSpeech && MainV2.speechEngine is ISpeechSubmission submission)
+                                {
+                                    if (submission.TrySpeakAsync(UiText.Format($"WARNING No Data for {seconds} Seconds")))
+                                    {
+                                        lastmessagehigh = msg;
+                                        nodatawarning = DateTime.UtcNow;
+                                    }
+                                }
+                                else
+                                {
+                                    MainV2.speechEngine.SpeakAsync(msg);
+                                    nodatawarning = DateTime.UtcNow;
+                                }
                             }
                         }
                     }
@@ -3037,7 +3046,7 @@ namespace MissionPlanner
                                 if (!string.IsNullOrEmpty(speech))
                                 {
                                     MainV2.speechEngine.SpeakAsync(
-                                        ArduPilot.Common.speechConversion(comPort.MAV, speech));
+                                        ArduPilot.Common.SpeechConversionForPlayback(comPort.MAV, speech));
                                 }
                             }
                         }
@@ -4163,6 +4172,13 @@ namespace MissionPlanner
             _usbAutoConnect?.SetEnabled(enabled);
         }
 
+        internal static bool IsFirmwareInstallationPageType(Type pageType)
+        {
+            return pageType == typeof(ConfigFirmwareDisabled) ||
+                   pageType == typeof(ConfigFirmwareManifest) ||
+                   pageType == typeof(ConfigFirmware);
+        }
+
         private bool IsOnInstallFirmwareScreen()
         {
             try
@@ -4173,8 +4189,8 @@ namespace MissionPlanner
                 if (MyView?.current?.Control is GCSViews.InitialSetup initialSetup)
                 {
                     var page = initialSetup.backstageView?.SelectedPage;
-                    if (page != null && page.Text.IndexOf("Install Firmware", StringComparison.OrdinalIgnoreCase) >= 0)
-                        return true;
+                    // PageType is the registration identity; reading Page would instantiate lazy firmware controls.
+                    return IsFirmwareInstallationPageType(page?.PageType);
                 }
             }
             catch (ObjectDisposedException)
@@ -4999,6 +5015,9 @@ namespace MissionPlanner
         {
             foreach (ToolStripItem item in MainMenu.Items)
             {
+#if !LIB
+                if (BrandLogoLinks.PreserveSurface(item)) continue;
+#endif
                 if (selected == item)
                 {
                     item.BackColor = ThemeManager.ControlBGColor;
@@ -5049,9 +5068,14 @@ namespace MissionPlanner
 
         private void MenuArduPilot_Click(object sender, EventArgs e)
         {
+            OpenBrandUrl("https://ardupilot.org");
+        }
+
+        private void OpenBrandUrl(string url)
+        {
             try
             {
-                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("https://titandynamics.aero") { UseShellExecute = true });
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true });
             }
             catch
             {

@@ -643,7 +643,12 @@ namespace MissionPlanner
 
         private static inputboxreturn CommsBaseOnInputBoxShow(string title, string prompttext, ref string text)
         {
-            var ans = InputBox.Show(title, prompttext, ref text);
+            var localizeRemoteEndpointPrompt =
+                (title == "remote host" && prompttext == "Enter host name/ip (ensure remote end is already started)") ||
+                (title == "remote Port" && prompttext == "Enter remote port");
+            var ans = title == "Listern Port" || localizeRemoteEndpointPrompt
+                ? InputBox.ShowLocalized(title, prompttext, ref text)
+                : InputBox.Show(title, prompttext, ref text);
 
             if (ans == DialogResult.Cancel || ans == DialogResult.Abort)
                 return inputboxreturn.Cancel;

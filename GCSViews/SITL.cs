@@ -7,6 +7,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
@@ -28,8 +29,119 @@ namespace MissionPlanner.GCSViews
     {
         internal static readonly ILog log = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        // Default Woodley location (always available)
+        private const string SelectedLocationKey = "sitl_explicit_location_v1";
+        private const string WoodleyId = "builtin:woodley";
         private static readonly SITLLocation WoodleyLocation = new SITLLocation("Woodley", 34.174424, -118.480992, 324);
+
+#if !LIB
+        private enum LocationCategory { All, Competition, CampusSports, OriginalAndCustom }
+
+        private sealed class PresetLocation : SITLLocation
+        {
+            internal string Id { get; }
+            internal LocationCategory Category { get; }
+
+            internal PresetLocation(string id, LocationCategory category, string name, double lat, double lng, int heading)
+                : base(name, lat, lng, heading)
+            {
+                Id = "builtin:" + id;
+                Category = category;
+            }
+        }
+
+        // See docs/sitl-location-presets.zh-CN.md for sources and geometry.
+        private static readonly PresetLocation[] ChinaPresets =
+        {
+            new PresetLocation("cn-changsha-kaihui", LocationCategory.Competition,
+                "2023 CADC 全国总决赛 · 长沙开慧通用机场", 28.59165, 113.18732, 157),
+            new PresetLocation("cn-dingzhou-shuaicun", LocationCategory.Competition,
+                "2023–2024 CUADC 全国总决赛 · 定州帅村通用机场", 38.55810, 115.14039, 51),
+            new PresetLocation("cn-bazhong-wugujie-venue-a", LocationCategory.Competition,
+                "2024 CADC 全国总决赛 · 巴中五谷街 A 场", 31.85788, 106.89635, 355),
+            new PresetLocation("cn-deqing-moganshan", LocationCategory.Competition,
+                "2025 CUADC 全国总决赛 · 德清莫干山通用机场", 30.50440, 120.10740, 258),
+            new PresetLocation("cn-hefei-luogang-dream-lawn", LocationCategory.Competition,
+                "2026 CADC 全国总决赛 · 合肥骆岗公园梦想大草坪", 31.77315, 117.30799, 315),
+            new PresetLocation("cn-zigong-fengming", LocationCategory.Competition,
+                "2026 CUADC 全国总决赛 · 自贡凤鸣通用机场", 29.37590, 104.62511, 31),
+            new PresetLocation("cn-hengyang-dapu", LocationCategory.Competition,
+                "2024 CADC 湖南站 · 衡阳大浦通用机场", 27.01817, 112.76603, 359),
+            new PresetLocation("cn-nanjing-dajiaochang-runway-park", LocationCategory.Competition,
+                "2026 CUADC 东部赛区 · 南京大校场跑道公园", 31.99643, 118.81250, 60),
+            new PresetLocation("cn-buaa-shahe-stadium", LocationCategory.CampusSports,
+                "北京航空航天大学 · 沙河校区体育场", 40.15106, 116.26993, 355),
+            new PresetLocation("cn-nuaa-tianmuhu-west-track", LocationCategory.CampusSports,
+                "南京航空航天大学 · 天目湖校区西田径场", 31.37453, 119.47493, 0),
+            new PresetLocation("cn-buaa-hangzhou-stadium", LocationCategory.CampusSports,
+                "北京航空航天大学 · 杭州国际校园体育场", 30.35945, 119.97030, 0),
+            new PresetLocation("cn-buaa-xueyuanlu-stadium", LocationCategory.CampusSports,
+                "北京航空航天大学 · 学院路校区体育场", 39.97888, 116.33979, 356),
+            new PresetLocation("cn-cafuc-guanghan-east-track", LocationCategory.CampusSports,
+                "中国民用航空飞行学院 · 广汉校区东区运动场", 30.95580, 104.30826, 1),
+            new PresetLocation("cn-cafuc-guanghan-west-track", LocationCategory.CampusSports,
+                "中国民用航空飞行学院 · 广汉校区西区运动场", 30.95332, 104.30244, 0),
+            new PresetLocation("cn-cafuc-tianfu-east-track", LocationCategory.CampusSports,
+                "中国民用航空飞行学院 · 天府校区东侧运动场", 30.29370, 104.37867, 44),
+            new PresetLocation("cn-cafuc-tianfu-south-track", LocationCategory.CampusSports,
+                "中国民用航空飞行学院 · 天府校区南侧运动场", 30.28722, 104.37606, 0),
+            new PresetLocation("cn-cafuc-tianfu-west-track", LocationCategory.CampusSports,
+                "中国民用航空飞行学院 · 天府校区西侧运动场", 30.29229, 104.36964, 0),
+            new PresetLocation("cn-cap-longquanyi-track", LocationCategory.CampusSports,
+                "成都航空职业技术大学 · 龙泉驿校区运动场", 30.53130, 104.23471, 357),
+            new PresetLocation("cn-cap-xindu-track", LocationCategory.CampusSports,
+                "成都航空职业技术大学 · 新都校区运动场", 30.71948, 104.24811, 345),
+            new PresetLocation("cn-cauc-dongli-north-track", LocationCategory.CampusSports,
+                "中国民航大学 · 东丽校区北区田径场", 39.11171, 117.34544, 299),
+            new PresetLocation("cn-cauc-dongli-south-east-track", LocationCategory.CampusSports,
+                "中国民航大学 · 东丽校区南区东田径场", 39.10389, 117.35087, 359),
+            new PresetLocation("cn-cauc-dongli-south-west-track", LocationCategory.CampusSports,
+                "中国民航大学 · 东丽校区南区西田径场", 39.10385, 117.34931, 359),
+            new PresetLocation("cn-cauc-ninghe-track", LocationCategory.CampusSports,
+                "中国民航大学 · 宁河校区田径场", 39.25735, 117.44931, 357),
+            new PresetLocation("cn-nchu-qianhu-track", LocationCategory.CampusSports,
+                "南昌航空大学 · 前湖校区田径场", 28.65745, 115.82634, 359),
+            new PresetLocation("cn-nchu-shanghailu-track", LocationCategory.CampusSports,
+                "南昌航空大学 · 上海路校区田径场", 28.66015, 115.93694, 357),
+            new PresetLocation("cn-nuaa-jiangjunlu-east-track", LocationCategory.CampusSports,
+                "南京航空航天大学 · 将军路校区东田径场", 31.93862, 118.78984, 350),
+            new PresetLocation("cn-nuaa-jiangjunlu-huiyuan-pitch", LocationCategory.CampusSports,
+                "南京航空航天大学 · 将军路校区慧园足球场", 31.94132, 118.78614, 346),
+            new PresetLocation("cn-nuaa-jiangjunlu-west-track", LocationCategory.CampusSports,
+                "南京航空航天大学 · 将军路校区西田径场", 31.94104, 118.78195, 347),
+            new PresetLocation("cn-nuaa-minggugong-track", LocationCategory.CampusSports,
+                "南京航空航天大学 · 明故宫校区田径场", 32.03468, 118.81377, 277),
+            new PresetLocation("cn-nuaa-tianmuhu-east-track", LocationCategory.CampusSports,
+                "南京航空航天大学 · 天目湖校区东田径场", 31.37164, 119.48394, 0),
+            new PresetLocation("cn-nwpu-changan-xingtianyuan-track", LocationCategory.CampusSports,
+                "西北工业大学 · 长安校区星天苑田径场", 34.03383, 108.75664, 0),
+            new PresetLocation("cn-nwpu-changan-yuntianyuan-track", LocationCategory.CampusSports,
+                "西北工业大学 · 长安校区云天苑田径场", 34.03814, 108.76436, 0),
+            new PresetLocation("cn-nwpu-taicang-stadium", LocationCategory.CampusSports,
+                "西北工业大学 · 太仓智汇港体育场", 31.48983, 121.16085, 57),
+            new PresetLocation("cn-nwpu-youyi-track", LocationCategory.CampusSports,
+                "西北工业大学 · 友谊校区田径场", 34.24800, 108.91417, 0),
+            new PresetLocation("cn-sau-south-pitch", LocationCategory.CampusSports,
+                "沈阳航空航天大学 · 南区足球场", 41.92092, 123.40056, 1),
+            new PresetLocation("cn-sau-stadium", LocationCategory.CampusSports,
+                "沈阳航空航天大学 · 体育场", 41.92632, 123.40193, 1),
+            new PresetLocation("cn-xaau-lianhu-track", LocationCategory.CampusSports,
+                "西安航空学院 · 莲湖校区田径场", 34.26450, 108.88925, 0),
+            new PresetLocation("cn-xaau-yanliang-track", LocationCategory.CampusSports,
+                "西安航空学院 · 阎良校区田径场", 34.62994, 109.20871, 355)
+        };
+
+        private ComboBox locationCategory;
+        private ToolTip locationNameTip;
+        private SITLLocation filteredSelection;
+#endif
+
+        private static readonly CultureInfo SimulationChineseCulture = CultureInfo.GetCultureInfo("zh-CN");
+
+        private static bool UsesEnhancedChinese =>
+            string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase);
+
+        private static bool UsesBilingualSimulationModelList => UsesEnhancedChinese ||
+            string.Equals(CultureInfo.CurrentUICulture.Name, "zh-Hans", StringComparison.OrdinalIgnoreCase);
 
         // List of saved locations
         private List<SITLLocation> _savedLocations = new List<SITLLocation>();
@@ -52,10 +164,9 @@ namespace MissionPlanner.GCSViews
 
         GMapOverlay markeroverlay;
 
-        GMapMarkerWP homemarker = new GMapMarkerWP(new PointLatLng(-34.98106, 117.85201), "H");
+        GMapMarkerWP homemarker;
         bool isDragging = false;
         PointLatLng MouseDownStart;
-        bool _isInitializing = false;
 
         internal static UdpClient SITLSEND;
 
@@ -114,6 +225,13 @@ namespace MissionPlanner.GCSViews
         public SITL()
         {
             InitializeComponent();
+#if !LIB
+            if (UsesEnhancedChinese)
+                ConfigureLocationCatalog();
+            if (UsesBilingualSimulationModelList)
+                ConfigureSimulationModelList();
+            ConfigureResponsiveLayout();
+#endif
 
             if (!Directory.Exists(sitldirectory))
                 Directory.CreateDirectory(sitldirectory);
@@ -121,10 +239,10 @@ namespace MissionPlanner.GCSViews
             // Populate the version selection box
             var versionSelect = new Dictionary<string, APFirmware.RELEASE_TYPES?>()
             {
-                { "Latest (Dev)", APFirmware.RELEASE_TYPES.DEV },
-                { "Beta", APFirmware.RELEASE_TYPES.BETA },
-                { "Stable", APFirmware.RELEASE_TYPES.OFFICIAL },
-                { "Skip Download", null }
+                { UiText.Translate("Latest (Dev)"), APFirmware.RELEASE_TYPES.DEV },
+                { UiText.Translate("Beta"), APFirmware.RELEASE_TYPES.BETA },
+                { UiText.Translate("Stable"), APFirmware.RELEASE_TYPES.OFFICIAL },
+                { UiText.Translate("Skip Download"), null }
             };
             cmb_version.DataSource = new BindingSource(versionSelect, null);
             cmb_version.DisplayMember = "Key";
@@ -134,7 +252,370 @@ namespace MissionPlanner.GCSViews
             // Load saved locations and populate dropdown
             LoadSavedLocations();
             PopulateLocationDropdown();
+            cmb_location.SelectionChangeCommitted += LocationSelectionCommitted;
         }
+
+
+        private static string BilingualSimulationText(string original, string translated)
+        {
+            return string.IsNullOrEmpty(translated) || original == translated ? original : original + "（" + translated + "）";
+        }
+
+#if !LIB
+        private void ConfigureSimulationModelList()
+        {
+            var resources = new System.ComponentModel.ComponentResourceManager(typeof(SITL));
+            var captions = new string[cmb_model.Items.Count];
+            for (int i = 0; i < captions.Length; i++)
+            {
+                string key = "cmb_model.Items" + (i == 0 ? "" : i.ToString(CultureInfo.InvariantCulture));
+                string model = resources.GetString(key, CultureInfo.InvariantCulture);
+                cmb_model.Items[i] = model;
+                captions[i] = string.IsNullOrEmpty(model) ? model :
+                    BilingualSimulationText(model, resources.GetString(key, SimulationChineseCulture));
+            }
+            cmb_model.DrawMode = DrawMode.OwnerDrawFixed;
+            void SetModelDropDownWidth()
+            {
+                int width = captions.Max(caption => TextRenderer.MeasureText(caption, cmb_model.Font).Width);
+                cmb_model.DropDownWidth = Math.Max(cmb_model.Width, width + SystemInformation.VerticalScrollBarWidth + 8);
+            }
+            SetModelDropDownWidth();
+            cmb_model.FontChanged += (_, __) => SetModelDropDownWidth();
+            cmb_model.DrawItem += (_, e) =>
+            {
+                if (e.Index < 0)
+                    return;
+                e.DrawBackground();
+                string text = (e.State & DrawItemState.ComboBoxEdit) != 0
+                    ? (string)cmb_model.Items[e.Index] : captions[e.Index];
+                TextRenderer.DrawText(e.Graphics, text, e.Font, e.Bounds, e.ForeColor,
+                    TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
+                e.DrawFocusRectangle();
+            };
+        }
+
+        private void ConfigureLocationCatalog()
+        {
+            var label = new Label
+            {
+                AutoSize = true,
+                Text = UiText.Translate("Location category")
+            };
+            locationCategory = new ComboBox
+            {
+                Name = "locationCategory",
+                AccessibleName = label.Text,
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                TabIndex = cmb_location.TabIndex
+            };
+            cmb_location.TabIndex++;
+            locationCategory.Items.AddRange(new object[]
+            {
+                UiText.Translate("All locations"),
+                UiText.Translate("CADC/CUADC venues"),
+                UiText.Translate("Campus sports fields"),
+                UiText.Translate("Original and custom locations")
+            });
+            locationCategory.SelectedIndex = 0;
+            int top = findLoc.Bottom + Math.Max(4, Font.Height / 3);
+            locationCategory.SetBounds(cmb_location.Left, top, cmb_location.Width, cmb_location.Height);
+            label.SetBounds(label_location.Left, top + (locationCategory.Height - label.PreferredHeight) / 2, 0, 0);
+            groupBox3.Controls.Add(label);
+            groupBox3.Controls.Add(locationCategory);
+            locationCategory.SelectedIndexChanged += (_, __) =>
+                PopulateLocationDropdown(cmb_location.SelectedItem as SITLLocation);
+
+            if (components == null)
+                components = new System.ComponentModel.Container();
+            locationNameTip = new ToolTip(components);
+            locationCategory.DropDown += (_, __) => SizeLocationList(locationCategory);
+            cmb_location.DropDown += (_, __) =>
+            {
+                var selected = cmb_location.SelectedItem as SITLLocation;
+                if (filteredSelection != null && !ReferenceEquals(selected, filteredSelection))
+                    PopulateLocationDropdown(selected);
+                SizeLocationList(cmb_location);
+            };
+        }
+
+        private static void SizeLocationList(ComboBox list)
+        {
+            int textWidth = list.Items.Cast<object>()
+                .Max(item => TextRenderer.MeasureText(list.GetItemText(item), list.Font).Width);
+            list.DropDownWidth = Math.Max(list.Width, textWidth + SystemInformation.VerticalScrollBarWidth + 8);
+        }
+
+        // Resource anchors were designed at 1853 px: anchoring the 382 px
+        // location group to both sides makes its width collapse on small windows.
+        private void ConfigureResponsiveLayout()
+        {
+            var host = new Panel { Name = "sitlLayoutRoot", Dock = DockStyle.Fill, AutoScroll = true };
+            var advanced = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = true, AutoSize = true };
+            var vehicles = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill, GrowStyle = TableLayoutPanelGrowStyle.FixedSize
+            };
+            int gap = Math.Max(6, Font.Height / 2);
+            int optionsWidth = Math.Max(groupBox3.Width, groupBox3.Controls.Cast<Control>().Max(c => c.Right) + gap * 2);
+            int optionsHeight = Math.Max(groupBox3.Height, groupBox3.Controls.Cast<Control>().Max(c => c.Bottom) + gap * 2);
+            Action<Control, Control> addField = (label, input) =>
+            {
+                var field = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                    WrapContents = false, Margin = new Padding(gap) };
+                label.Anchor = AnchorStyles.None;
+                input.Anchor = AnchorStyles.None;
+                field.Controls.Add(label);
+                field.Controls.Add(input);
+                advanced.Controls.Add(field);
+            };
+            addField(label9, cmb_version);
+            addField(label2, num_simspeed);
+            addField(label7, cmb_model);
+            addField(label8, txt_cmdline);
+            chk_wipe.Anchor = AnchorStyles.None;
+            chk_wipe.Margin = new Padding(gap);
+            advanced.Controls.Add(chk_wipe);
+            advanced.SetFlowBreak(chk_wipe, true);
+            var swarm = new FlowLayoutPanel
+            {
+                Name = "sitlSwarmRow", AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                WrapContents = false, Margin = Padding.Empty
+            };
+            foreach (Control control in new Control[] { but_swarmseq, but_swarmlink, but_swarmplane, but_swarmrover })
+            {
+                control.Anchor = AnchorStyles.None;
+                control.Margin = new Padding(gap);
+                swarm.Controls.Add(control);
+            }
+            advanced.Controls.Add(swarm);
+            groupBox4.Controls.Add(advanced);
+
+            var quadPlaneImage = new PictureBoxMouseOver
+            {
+                Name = "pictureBoxQuadPlane", Size = pictureBoxplane.Size, SizeMode = pictureBoxplane.SizeMode,
+                TabStop = false, ImageNormal = pictureBoxplane.ImageNormal, ImageOver = pictureBoxplane.ImageOver
+            };
+            quadPlaneImage.selected = false;
+            quadPlaneImage.Paint += PaintQuadPlaneBadge;
+            quadPlaneImage.Click += quadPlaneCard_Click;
+            var quadPlaneCaption = new Label { Name = "quadPlaneCard", AutoSize = true };
+            new System.ComponentModel.ComponentResourceManager(typeof(SITL)).ApplyResources(quadPlaneCaption, quadPlaneCaption.Name);
+            var pictures = new[] { pictureBoxplane, pictureBoxrover, pictureBoxquad, pictureBoxheli, quadPlaneImage };
+            var captions = new[] { label6, label5, label4, label3, quadPlaneCaption };
+            var actions = new EventHandler[] { pictureBoxplane_Click, pictureBoxrover_Click, pictureBoxquad_Click,
+                pictureBoxheli_Click, quadPlaneCard_Click };
+            int imageHeight = pictures.Max(picture => picture.Height);
+            Action<bool> leaveCards = forward =>
+                (forward ? groupBox3 : groupBox4).SelectNextControl(null, forward, true, true, false);
+            var cards = new VehicleCard[pictures.Length];
+            for (int i = 0; i < cards.Length; i++)
+                cards[i] = new VehicleCard(pictures[i], captions[i], actions[i], leaveCards, imageHeight, gap)
+                {
+                    TabIndex = i, Dock = DockStyle.Fill, Margin = new Padding(gap)
+                };
+            panel1.Controls.Clear();
+            groupBox2.Controls.Remove(panel1);
+            groupBox2.Controls.Add(vehicles);
+            foreach (Control group in new Control[] { groupBox1, groupBox3, groupBox4, groupBox2 })
+            {
+                group.Dock = DockStyle.None;
+                group.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+                host.Controls.Add(group);
+            }
+            Controls.Add(host);
+            bool arranging = false;
+            host.Layout += delegate
+            {
+                if (arranging) return;
+                arranging = true;
+                try
+                {
+                    int width = Math.Max(optionsWidth, host.ClientSize.Width - SystemInformation.VerticalScrollBarWidth - gap * 2);
+                    int x = gap + host.AutoScrollPosition.X;
+                    int y = gap + host.AutoScrollPosition.Y;
+                    int mapHeight = Math.Max(Font.Height * 10, host.ClientSize.Height / 2);
+                    groupBox1.SetBounds(x, y, width, mapHeight);
+                    y += mapHeight + gap;
+                    bool beside = width >= optionsWidth + 500 + gap;
+                    groupBox3.SetBounds(x, y, optionsWidth, optionsHeight);
+                    groupBox4.Width = beside ? width - optionsWidth - gap : width;
+                    int advancedHeight = advanced.GetPreferredSize(new System.Drawing.Size(groupBox4.DisplayRectangle.Width, 0)).Height
+                        + groupBox4.Height - groupBox4.DisplayRectangle.Height;
+                    groupBox4.SetBounds(beside ? x + optionsWidth + gap : x,
+                        beside ? y : y + optionsHeight + gap, groupBox4.Width, advancedHeight);
+                    y = Math.Max(groupBox3.Bottom, groupBox4.Bottom) + gap;
+                    groupBox2.Width = width;
+                    int cardWidth = cards.Max(card => card.ContentWidth) + gap * 4;
+                    int columns = Math.Max(1, Math.Min(cards.Length, groupBox2.DisplayRectangle.Width / cardWidth));
+                    int rowCount = (cards.Length + columns - 1) / columns;
+                    if (vehicles.ColumnCount != columns)
+                    {
+                        vehicles.SuspendLayout();
+                        vehicles.Controls.Clear();
+                        vehicles.ColumnStyles.Clear();
+                        vehicles.RowStyles.Clear();
+                        vehicles.ColumnCount = columns;
+                        vehicles.RowCount = rowCount;
+                        for (int column = 0; column < columns; column++)
+                            vehicles.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f / columns));
+                        for (int row = 0; row < rowCount; row++)
+                            vehicles.RowStyles.Add(new RowStyle(SizeType.Percent, 100f / rowCount));
+                        for (int i = 0; i < cards.Length; i++)
+                            vehicles.Controls.Add(cards[i], i % columns, i / columns);
+                        vehicles.ResumeLayout();
+                    }
+                    int vehicleHeight = rowCount * (cards.Max(card => card.ContentHeight) + gap * 2)
+                        + groupBox2.Height - groupBox2.DisplayRectangle.Height;
+                    groupBox2.SetBounds(x, y, width, vehicleHeight);
+                    host.AutoScrollMinSize = new System.Drawing.Size(optionsWidth + gap * 2,
+                        groupBox2.Bottom - host.AutoScrollPosition.Y + gap);
+                }
+                finally { arranging = false; }
+            };
+            host.PerformLayout();
+        }
+
+        private sealed class VehicleCard : Panel
+        {
+            private readonly PictureBoxMouseOver picture;
+            private readonly Label caption;
+            private readonly Action<bool> leaveCards;
+            private readonly int imageHeight;
+            private readonly int gap;
+            private Keys activationKeyDown;
+
+            public VehicleCard(PictureBoxMouseOver picture, Label caption, EventHandler activate, Action<bool> leaveCards, int imageHeight, int gap)
+            {
+                this.picture = picture;
+                this.caption = caption;
+                this.leaveCards = leaveCards;
+                this.imageHeight = imageHeight;
+                this.gap = gap;
+                SetStyle(ControlStyles.Selectable | ControlStyles.SupportsTransparentBackColor, true);
+                TabStop = true;
+                BackColor = System.Drawing.Color.Transparent;
+                AccessibleRole = AccessibleRole.PushButton;
+                AccessibleName = caption.Text;
+                caption.TextChanged += (_, __) => AccessibleName = caption.Text;
+                picture.Anchor = caption.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+                Controls.Add(picture);
+                Controls.Add(caption);
+                Click += activate;
+                caption.Click += activate;
+                MouseDown += FocusCard;
+                caption.MouseDown += FocusCard;
+                // The original picture already has its launch event from the designer.
+                picture.MouseDown += FocusCard;
+            }
+
+            public int ContentWidth => Math.Max(picture.Width, caption.PreferredWidth) + gap * 2;
+            public int ContentHeight => imageHeight + caption.PreferredHeight + gap * 3;
+
+            private void FocusCard(object sender, MouseEventArgs e)
+            {
+                if (e.Button == MouseButtons.Left)
+                    Focus();
+            }
+
+            protected override void OnLayout(LayoutEventArgs e)
+            {
+                base.OnLayout(e);
+                if (picture == null)
+                    return;
+                picture.Location = new System.Drawing.Point((ClientSize.Width - picture.Width) / 2,
+                    gap + (imageHeight - picture.Height) / 2);
+                caption.Location = new System.Drawing.Point((ClientSize.Width - caption.Width) / 2,
+                    imageHeight + gap * 2);
+            }
+
+            private static bool IsTabNavigation(Keys keyData)
+            {
+                return keyData == Keys.Tab || keyData == (Keys.Shift | Keys.Tab);
+            }
+
+            private static bool IsActivationKey(Keys keyData)
+            {
+                return keyData == Keys.Enter || keyData == Keys.Space;
+            }
+
+            protected override bool IsInputKey(Keys keyData)
+            {
+                return IsActivationKey(keyData) || IsTabNavigation(keyData) || base.IsInputKey(keyData);
+            }
+
+            protected override void OnKeyDown(KeyEventArgs e)
+            {
+                if (IsActivationKey(e.KeyData))
+                {
+                    activationKeyDown = e.KeyCode;
+                    e.Handled = true;
+                }
+                else if (IsTabNavigation(e.KeyData))
+                {
+                    e.SuppressKeyPress = true;
+                    bool forward = e.KeyData == Keys.Tab;
+                    var table = Parent;
+                    bool adjacent = table != null && (forward ? TabIndex < table.Controls.Count - 1 : TabIndex > 0);
+                    if (!adjacent || !table.SelectNextControl(this, forward, true, false, false))
+                        leaveCards(forward);
+                }
+                base.OnKeyDown(e);
+            }
+
+            protected override void OnKeyUp(KeyEventArgs e)
+            {
+                if (activationKeyDown != Keys.None && e.KeyCode == activationKeyDown)
+                {
+                    activationKeyDown = Keys.None;
+                    if (Focused && IsActivationKey(e.KeyData))
+                    {
+                        e.Handled = true;
+                        OnClick(EventArgs.Empty);
+                    }
+                }
+                base.OnKeyUp(e);
+            }
+
+            protected override void OnGotFocus(EventArgs e)
+            {
+                base.OnGotFocus(e);
+                Invalidate();
+            }
+
+            protected override void OnLostFocus(EventArgs e)
+            {
+                activationKeyDown = Keys.None;
+                base.OnLostFocus(e);
+                Invalidate();
+            }
+
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                base.OnPaint(e);
+                if (Focused && ShowFocusCues)
+                {
+                    var bounds = System.Drawing.Rectangle.Union(picture.Bounds, caption.Bounds);
+                    bounds.Inflate(gap / 2, gap / 2);
+                    ControlPaint.DrawFocusRectangle(e.Graphics, bounds);
+                }
+            }
+        }
+
+        private static void PaintQuadPlaneBadge(object sender, PaintEventArgs e)
+        {
+            var picture = (PictureBox)sender;
+            const string text = "4+1";
+            const int margin = 2;
+            const TextFormatFlags flags = TextFormatFlags.SingleLine | TextFormatFlags.NoPadding;
+            var size = TextRenderer.MeasureText(e.Graphics, text, picture.Font, System.Drawing.Size.Empty, flags);
+            int width = size.Width + 2 * margin;
+            var bounds = new System.Drawing.Rectangle(picture.ClientSize.Width - width - margin, margin, width, size.Height);
+            e.Graphics.FillRectangle(System.Drawing.SystemBrushes.Highlight, bounds);
+            TextRenderer.DrawText(e.Graphics, text, picture.Font, bounds, System.Drawing.SystemColors.HighlightText,
+                flags | TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+        }
+#endif
 
         /// <summary>
         /// Loads saved locations from Settings
@@ -174,54 +655,145 @@ namespace MissionPlanner.GCSViews
             }
         }
 
-        /// <summary>
-        /// Populates the location dropdown with Woodley (default) and saved locations
-        /// </summary>
-        private void PopulateLocationDropdown()
+        private static string LocationId(SITLLocation location)
         {
-            cmb_location.Items.Clear();
-
-            // Always add Woodley as first option (default)
-            cmb_location.Items.Add(WoodleyLocation);
-
-            // Add saved locations
-            foreach (var loc in _savedLocations)
-            {
-                cmb_location.Items.Add(loc);
-            }
-
-            // Select Woodley by default
-            cmb_location.SelectedIndex = 0;
+#if !LIB
+            if (location is PresetLocation preset)
+                return preset.Id;
+#endif
+            return ReferenceEquals(location, WoodleyLocation) ? WoodleyId : "custom:" + location.Name;
         }
 
-        /// <summary>
-        /// Event handler for location dropdown selection change - loads the selected location
-        /// </summary>
+        private static bool IsValidCoordinates(double lat, double lng) =>
+            lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
+
+        private void PopulateLocationDropdown(SITLLocation selected = null)
+        {
+            var locations = new List<SITLLocation> { WoodleyLocation };
+            locations.AddRange(_savedLocations.Where(location =>
+                location != null && !string.IsNullOrWhiteSpace(location.Name) &&
+                !location.Name.Equals(WoodleyLocation.Name, StringComparison.OrdinalIgnoreCase) &&
+                IsValidCoordinates(location.Lat, location.Lng) &&
+                location.Heading >= NUM_heading.Minimum && location.Heading <= NUM_heading.Maximum));
+
+#if !LIB
+            filteredSelection = null;
+            if (locationCategory != null)
+            {
+                var category = (LocationCategory)locationCategory.SelectedIndex;
+                locations.InsertRange(1, ChinaPresets);
+                if (category != LocationCategory.All)
+                {
+                    locations.RemoveAll(location => GetLocationCategory(location) != category);
+                    // Browsing another category must leave the active origin selected.
+                    if (selected != null && !locations.Contains(selected))
+                    {
+                        locations.Insert(0, selected);
+                        filteredSelection = selected;
+                    }
+                }
+            }
+#endif
+            cmb_location.Items.Clear();
+            cmb_location.Items.Add(UsesEnhancedChinese
+                ? "请选择仿真地点"
+                : UiText.Translate("Please set a valid home location on the map first."));
+            foreach (var location in locations)
+                cmb_location.Items.Add(location);
+            cmb_location.SelectedIndex = selected != null && cmb_location.Items.Contains(selected)
+                ? cmb_location.Items.IndexOf(selected)
+                : 0;
+            UpdateRemoveButtonState();
+        }
+
+#if !LIB
+        private static LocationCategory GetLocationCategory(SITLLocation location) =>
+            location is PresetLocation preset ? preset.Category : LocationCategory.OriginalAndCustom;
+#endif
+
         private void cmb_location_SelectedIndexChanged(object sender, EventArgs e)
         {
-            // Skip loading during initialization to avoid race conditions
-            if (_isInitializing)
-                return;
+            UpdateRemoveButtonState();
+#if !LIB
+            locationNameTip?.SetToolTip(cmb_location, cmb_location.SelectedItem is SITLLocation location ? location.Name : null);
+#endif
+        }
 
+        private void LocationSelectionCommitted(object sender, EventArgs e)
+        {
+            CancelLocationSearch();
             if (cmb_location.SelectedItem is SITLLocation location)
             {
-                var newPos = new PointLatLng(location.Lat, location.Lng);
-
-                // Update heading
-                NUM_heading.Value = location.Heading;
-
-                // Move map and marker to the new location
-                myGMAP1.Position = newPos;
-                homemarker.Position = newPos;
-                myGMAP1.Zoom = 17;
-                myGMAP1.Invalidate();
-
-                // Save last selected location
-                Settings.Instance["sitl_last_location"] = location.Name;
+                SetNamedHome(location);
             }
+            else
+            {
+                ClearHome();
+                Settings.Instance[SelectedLocationKey] = "";
+            }
+        }
 
-            // Update remove button state when selection changes
-            UpdateRemoveButtonState();
+        private void SetNamedHome(SITLLocation location, bool persist = true)
+        {
+            NUM_heading.Value = location.Heading;
+            SetHome(new PointLatLng(location.Lat, location.Lng), true);
+            if (persist)
+                Settings.Instance[SelectedLocationKey] = LocationId(location);
+        }
+
+        private void SetManualHome(PointLatLng position, bool zoom)
+        {
+            CancelLocationSearch();
+            SetHome(position, zoom);
+            cmb_location.SelectedIndex = 0;
+            Settings.Instance[SelectedLocationKey] = "";
+        }
+
+        private void SetHome(PointLatLng position, bool zoom)
+        {
+            EnsureHomeOverlay();
+            if (homemarker == null)
+            {
+                homemarker = new GMapMarkerWP(position, "H");
+                markeroverlay.Markers.Add(homemarker);
+            }
+            else
+            {
+                homemarker.Position = position;
+            }
+            if (zoom)
+            {
+                myGMAP1.Position = position;
+                myGMAP1.Zoom = 17;
+            }
+            myGMAP1.Invalidate();
+        }
+
+        private void ClearHome()
+        {
+            if (homemarker != null)
+                markeroverlay.Markers.Remove(homemarker);
+            homemarker = null;
+            myGMAP1.Invalidate();
+        }
+
+        private void EnsureHomeOverlay()
+        {
+            if (markeroverlay == null)
+            {
+                markeroverlay = new GMapOverlay("markers");
+                myGMAP1.Overlays.Add(markeroverlay);
+            }
+        }
+
+        private bool TryGetLaunchHome(out PointLatLng position, out int heading)
+        {
+            heading = (int)NUM_heading.Value;
+            position = homemarker == null ? default(PointLatLng) : homemarker.Position;
+            if (homemarker != null)
+                return true;
+            CustomMessageBox.Show(Strings.Invalid_home_location);
+            return false;
         }
 
         /// <summary>
@@ -239,16 +811,20 @@ namespace MissionPlanner.GCSViews
         /// </summary>
         private void addCustomLoc_Click(object sender, EventArgs e)
         {
-            // Get current marker position
-            var currentPos = homemarker.Position;
+            // An unset home is not implicitly the map center.
+            PointLatLng currentPos;
+            if (homemarker == null)
+            {
+                CustomMessageBox.Show(UiText.Translate("Please set a valid home location on the map first."), UiText.Translate("Invalid Location"));
+                return;
+            }
 
-            // Check if marker is off screen
+            currentPos = homemarker.Position;
             if (!IsPointOnScreen(currentPos))
             {
                 if (CustomMessageBox.Show(UiText.Translate("Place home at map center?"), UiText.Translate("Home Off Screen"), MessageBoxButtons.YesNo) == (int)DialogResult.Yes)
                 {
                     currentPos = myGMAP1.Position;
-                    homemarker.Position = currentPos;
                 }
                 else
                 {
@@ -256,7 +832,7 @@ namespace MissionPlanner.GCSViews
                 }
             }
 
-            if (currentPos.Lat == 0 && currentPos.Lng == 0)
+            if (!IsValidCoordinates(currentPos.Lat, currentPos.Lng))
             {
                 CustomMessageBox.Show(UiText.Translate("Please set a valid home location on the map first."), UiText.Translate("Invalid Location"));
                 return;
@@ -288,25 +864,19 @@ namespace MissionPlanner.GCSViews
             heading = Math.Max(0, Math.Min(360, heading));
 
             // Remove existing location with same name (if any)
-            _savedLocations.RemoveAll(l => l.Name.Equals(locationName, StringComparison.OrdinalIgnoreCase));
+            _savedLocations.RemoveAll(l => l != null && string.Equals(l.Name, locationName, StringComparison.OrdinalIgnoreCase));
 
             // Create and save the new location
             var newLocation = new SITLLocation(locationName, currentPos.Lat, currentPos.Lng, heading);
             _savedLocations.Add(newLocation);
             SaveLocations();
 
-            // Refresh dropdown and select the new location
-            PopulateLocationDropdown();
-
-            // Find and select the new location in dropdown
-            for (int i = 0; i < cmb_location.Items.Count; i++)
-            {
-                if (cmb_location.Items[i] is SITLLocation loc && loc.Name == newLocation.Name)
-                {
-                    cmb_location.SelectedIndex = i;
-                    break;
-                }
-            }
+#if !LIB
+            if (locationCategory != null)
+                locationCategory.SelectedIndex = (int)LocationCategory.OriginalAndCustom;
+#endif
+            PopulateLocationDropdown(newLocation);
+            SetNamedHome(newLocation);
 
             CustomMessageBox.Show(UiText.Format($"Location '{locationName}' saved successfully."), UiText.Translate("Location Saved"));
 
@@ -319,120 +889,177 @@ namespace MissionPlanner.GCSViews
         /// </summary>
         private void removeCustomLoc_Click(object sender, EventArgs e)
         {
-            // Only allow removal if there's more than just Woodley
-            if (cmb_location.Items.Count <= 1)
-                return;
-
-            // Don't allow removing Woodley (index 0)
-            if (cmb_location.SelectedIndex == 0)
+            if (cmb_location.SelectedItem is SITLLocation location && _savedLocations.Contains(location))
             {
-                CustomMessageBox.Show(UiText.Translate("Cannot remove the default Woodley location."), UiText.Translate("Cannot Remove"));
-                return;
-            }
-
-            if (cmb_location.SelectedItem is SITLLocation location)
-            {
-                // Confirm removal
                 if (CustomMessageBox.Show(UiText.Format($"Remove location '{location.Name}'?"), UiText.Translate("Confirm Remove"), MessageBoxButtons.YesNo) != (int)DialogResult.Yes)
                     return;
 
-                // Remove from saved locations
-                _savedLocations.RemoveAll(l => l.Name == location.Name);
+                _savedLocations.Remove(location);
                 SaveLocations();
-
-                // Refresh dropdown and select Woodley
+                Settings.Instance[SelectedLocationKey] = "";
+                ClearHome();
                 PopulateLocationDropdown();
-                cmb_location.SelectedIndex = 0;
-
-                // Update remove button state
-                UpdateRemoveButtonState();
             }
         }
 
-        /// <summary>
-        /// Updates the enabled state of the remove button based on available locations
-        /// </summary>
         private void UpdateRemoveButtonState()
         {
-            // Disable if only Woodley exists, or if Woodley is selected
-            removeCustomLoc.Enabled = cmb_location.Items.Count > 1 && cmb_location.SelectedIndex > 0;
+            removeCustomLoc.Enabled = cmb_location.SelectedItem is SITLLocation location &&
+                                      _savedLocations.Contains(location);
         }
 
-        /// <summary>
-        /// Event handler for Find Location button - searches for a location by keyword
-        /// </summary>
-        private void findLoc_Click(object sender, EventArgs e)
+        private CancellationTokenSource locationSearchRequest;
+        private string locationSearchIdleText;
+
+        // A single number can be a postal code. Require a coordinate separator, pair, or direction.
+        private static readonly Regex CoordinateSearch = new Regex(
+            @"\A(?=[\s\S]*(?:[,，;；°'′""″:]|\d\s*[NSEW](?![a-z0-9+-])|\d\s+[+\-−]?[\d.]))" +
+            @"(?=[\s\S]*(?:\d|NaN|Infinity|∞))" +
+            @"(?:[\d\s+.,，;；\-−°'′""″:∞]|E(?=[+-]?\d)|[NSEW](?![a-z])|NaN|Infinity)+\z",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+        private static bool TryParseSearchCoordinates(string text, out PointLatLng point)
         {
-            string place = "";
-            if (InputBox.Show(UiText.Translate("Find Location"), UiText.Translate("Enter a location to search for:"), ref place) == DialogResult.OK)
+            point = default(PointLatLng);
+            var parts = text.Split(',');
+            const NumberStyles decimalDegrees = NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint;
+            if (parts.Length != 2 ||
+                !double.TryParse(parts[0].Trim(), decimalDegrees, CultureInfo.InvariantCulture, out var latitude) ||
+                !double.TryParse(parts[1].Trim(), decimalDegrees, CultureInfo.InvariantCulture, out var longitude) ||
+                !(latitude >= -90 && latitude <= 90 && longitude >= -180 && longitude <= 180))
+                return false;
+
+            point = new PointLatLng(latitude, longitude);
+            return true;
+        }
+
+        private void RestoreLocationSearchButton()
+        {
+            if (locationSearchIdleText == null)
+                return;
+
+            findLoc.Text = locationSearchIdleText;
+            locationSearchIdleText = null;
+        }
+
+        private void CancelLocationSearch()
+        {
+            locationSearchRequest?.Cancel();
+            RestoreLocationSearchButton();
+        }
+
+        private async void findLoc_Click(object sender, EventArgs e)
+        {
+            // Invalidate the previous request before the modal dialog pumps UI events.
+            CancelLocationSearch();
+            using (var request = new CancellationTokenSource())
             {
-                if (string.IsNullOrWhiteSpace(place))
-                    return;
-
-                // Temporarily switch to OpenStreetMap for geocoding
-                var provider = myGMAP1.MapProvider;
-                myGMAP1.MapProvider = GMap.NET.MapProviders.GMapProviders.OpenStreetMap;
-
-                GMap.NET.GeoCoderStatusCode status = myGMAP1.SetPositionByKeywords(place);
-
-                // Restore the map provider
-                myGMAP1.MapProvider = provider;
-
-                if (status != GMap.NET.GeoCoderStatusCode.G_GEO_SUCCESS)
+                locationSearchRequest = request;
+                try
                 {
-                    CustomMessageBox.Show(UiText.Format($"Could not find location: '{place}'\nReason: {status}"), UiText.Translate("Location Not Found"));
+                    string title = UiText.Translate("Find Location");
+                    string place = "";
+                    // Share the coordinate hint with both Simplified Chinese options.
+                    var promptCulture = CultureInfo.CurrentUICulture;
+                    if (promptCulture.Name == "zh-Hans")
+                        promptCulture = CultureInfo.GetCultureInfo("zh-CN");
+                    var resources = new ComponentResourceManager(typeof(SITL));
+                    var prompt = resources.GetString("findLocPrompt.Text", promptCulture);
+                    if (InputBox.Show(title, prompt, ref place) != DialogResult.OK ||
+                        string.IsNullOrWhiteSpace(place) || request.IsCancellationRequested)
+                        return;
+
+                    if (CoordinateSearch.IsMatch(place))
+                    {
+                        if (TryParseSearchCoordinates(place, out var coordinates))
+                            SetManualHome(coordinates, true);
+                        else
+                            CustomMessageBox.Show(UiText.Translate("Enter decimal degrees as latitude, longitude with a comma. Latitude must be from -90 to 90 and longitude from -180 to 180."), title);
+                        return;
+                    }
+
+                    locationSearchIdleText = findLoc.Text;
+                    findLoc.Text = UiText.Translate("Searching...");
+                    await SearchLocation(place, title, request.Token);
                 }
-                else
+                finally
                 {
-                    myGMAP1.Zoom = 17;
-                    // Move marker to the found location
-                    homemarker.Position = myGMAP1.Position;
-                    myGMAP1.Invalidate();
+                    if (ReferenceEquals(locationSearchRequest, request))
+                        locationSearchRequest = null;
                 }
             }
+        }
+
+        private async Task SearchLocation(string place, string title, CancellationToken cancellationToken)
+        {
+            PointLatLng? point = null;
+            var status = GeoCoderStatusCode.Unknow;
+            try
+            {
+                (point, status) = await Task.Run(() =>
+                {
+                    var result = GMapProviders.OpenStreetMap.GetPoint(place, out var resultStatus, cancellationToken);
+                    return (result, resultStatus);
+                }, cancellationToken);
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                return;
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+            }
+
+            if (IsDisposed || Disposing || cancellationToken.IsCancellationRequested)
+                return;
+
+            RestoreLocationSearchButton();
+            if (status == GeoCoderStatusCode.G_GEO_SUCCESS && point.HasValue)
+                SetManualHome(point.Value, true);
+            else if (status == GeoCoderStatusCode.G_GEO_UNKNOWN_ADDRESS || status == GeoCoderStatusCode.G_GEO_SUCCESS)
+                CustomMessageBox.Show(UiText.Translate("No matching location was found."), title);
+            else
+                CustomMessageBox.Show(UiText.Translate("The location search service could not complete the request."), title);
         }
 
         public void Activate()
         {
-            _isInitializing = true;
-
-            // Load last selected location from settings
-            string lastLocationName = Settings.Instance.GetString("sitl_last_location", "Woodley");
-            SITLLocation selectedLocation = WoodleyLocation;
-            int selectedIndex = 0;
-
-            for (int i = 0; i < cmb_location.Items.Count; i++)
-            {
-                if (cmb_location.Items[i] is SITLLocation loc && loc.Name == lastLocationName)
-                {
-                    selectedLocation = loc;
-                    selectedIndex = i;
-                    break;
-                }
-            }
-
-            // Set map and marker to the selected location
-            var pos = new PointLatLng(selectedLocation.Lat, selectedLocation.Lng);
-            homemarker.Position = pos;
-            NUM_heading.Value = selectedLocation.Heading;
-            cmb_location.SelectedIndex = selectedIndex;
-
             myGMAP1.MapProvider = GCSViews.FlightData.mymap.MapProvider;
             myGMAP1.MaxZoom = 22;
-            myGMAP1.Zoom = 17;
-            myGMAP1.Position = pos;
             myGMAP1.DisableFocusOnMouseEnter = true;
+            EnsureHomeOverlay();
 
-            markeroverlay = new GMapOverlay("markers");
-            myGMAP1.Overlays.Add(markeroverlay);
+            // Keep a map-click/search home when revisiting the SITL tab.
+            if (homemarker == null)
+            {
+                var savedId = Settings.Instance.GetString(SelectedLocationKey, null);
+                var namedItems = cmb_location.Items.OfType<SITLLocation>();
+                SITLLocation selected;
+                if (savedId == null)
+                {
+                    // The old name setting conflates automatic and explicit Woodley selection.
+                    var legacy = Settings.Instance.GetString("sitl_last_location", "");
+                    var matches = namedItems.Where(item => _savedLocations.Contains(item) && item.Name == legacy).ToArray();
+                    selected = matches.Length == 1 ? matches[0] : null;
+                }
+                else
+                {
+                    var matches = namedItems.Where(item => LocationId(item) == savedId).ToArray();
+                    selected = matches.Length == 1 ? matches[0] : null;
+                }
 
-            markeroverlay.Markers.Add(homemarker);
-
-            myGMAP1.Invalidate();
-
-            _isInitializing = false;
-
-            // Update remove button state
+                if (selected != null)
+                {
+                    cmb_location.SelectedItem = selected;
+                    SetNamedHome(selected, false);
+                }
+                else
+                {
+                    myGMAP1.Position = GCSViews.FlightData.mymap.Position;
+                    myGMAP1.Zoom = GCSViews.FlightData.mymap.Zoom;
+                }
+            }
             UpdateRemoveButtonState();
 
             Utilities.ThemeManager.ApplyThemeTo(this);
@@ -443,19 +1070,15 @@ namespace MissionPlanner.GCSViews
         private async void pictureBoxplane_Click(object sender, EventArgs e)
         {
 
-            var exepath = CheckandGetSITLImage("ArduPlane.elf");
-
-            if (markeroverlay.Markers.Count == 0)
-            {
-                CustomMessageBox.Show(Strings.Invalid_home_location);
+            if (!TryGetLaunchHome(out var position, out var heading))
                 return;
-            }
 
             try
             {
-                StartSITL(await exepath, "plane",
-                    BuildHomeLocation(markeroverlay.Markers[0].Position, (int) NUM_heading.Value,
-                        await HomeAltitudeAsync(markeroverlay.Markers[0].Position)), "",
+                var exepath = CheckandGetSITLImage("ArduPlane.elf");
+                if (exepath == null) return;
+                StartSITL(exepath, "plane",
+                    BuildHomeLocation(position, heading, await HomeAltitudeAsync(position)), "",
                     (int) num_simspeed.Value);
             }
             catch (Exception ex)
@@ -464,20 +1087,90 @@ namespace MissionPlanner.GCSViews
             }
         }
 
-        private async void pictureBoxrover_Click(object sender, EventArgs e)
+        private async void quadPlaneCard_Click(object sender, EventArgs e)
         {
-            if (markeroverlay.Markers.Count == 0)
-            {
-                CustomMessageBox.Show(Strings.Invalid_home_location);
+            if (!TryGetLaunchHome(out var position, out var heading))
                 return;
-            }
 
-            var exepath = CheckandGetSITLImage("ArduRover.elf");
             try
             {
-                StartSITL(await exepath, "rover",
-                    BuildHomeLocation(markeroverlay.Markers[0].Position, (int) NUM_heading.Value,
-                        await HomeAltitudeAsync(markeroverlay.Markers[0].Position)), "",
+                int speed = (int) num_simspeed.Value;
+                bool allowDownload = cmb_version.SelectedValue is APFirmware.RELEASE_TYPES;
+                var exepath = CheckandGetSITLImage("ArduPlane.elf", requireSelectedVersion: true);
+                if (exepath == null)
+                    return;
+                if (!File.Exists(exepath))
+                {
+                    CustomMessageBox.Show(Strings.Failed_to_download_the_SITL_image, Strings.ERROR);
+                    return;
+                }
+
+                var defaults = await GetQuadPlaneDefaults(exepath, allowDownload);
+                StartSITL(exepath, "quadplane",
+                    BuildHomeLocation(position, heading, await HomeAltitudeAsync(position)), "",
+                    speed, requiredDefaults: defaults);
+            }
+            catch (Exception ex)
+            {
+                CustomMessageBox.Show(UiText.Translate("Failed to download and start sitl\n") + ex.Message, Strings.ERROR);
+            }
+        }
+
+        private static readonly Regex ArduPlaneRevision = new Regex(
+            @"ArduPlane V[0-9]+\.[0-9]+\.[0-9]+[-A-Za-z0-9.]* \(([0-9a-fA-F]{7,40})\)");
+
+        internal static string ReadQuadPlaneRevision(string executable)
+        {
+            // Official SITL executables include the ArduPlane startup banner and its Git revision.
+            using (var reader = new StreamReader(executable, System.Text.Encoding.ASCII, false))
+            {
+                string line;
+                while ((line = reader.ReadLine()) != null)
+                {
+                    Match match = ArduPlaneRevision.Match(line);
+                    if (match.Success)
+                        return match.Groups[1].Value.ToLowerInvariant();
+                }
+            }
+            return null;
+        }
+
+        private async Task<string> GetQuadPlaneDefaults(string executable, bool allowDownload)
+        {
+            string revision = ReadQuadPlaneRevision(executable);
+            if (revision == null)
+                throw new InvalidDataException(UiText.Translate("Could not identify the ArduPlane SITL revision."));
+
+            string directory = Path.Combine(sitldirectory, "quadplane-defaults", revision);
+            string defaults = Path.Combine(directory, "quadplane.parm");
+            if (File.Exists(defaults) && new FileInfo(defaults).Length > 0)
+                return defaults;
+
+            if (allowDownload)
+            {
+                Directory.CreateDirectory(directory);
+                string url = "https://raw.githubusercontent.com/ArduPilot/ardupilot/" + revision +
+                    "/Tools/autotest/default_params/quadplane.parm";
+                if (await Download.getFilefromNetAsync(url, defaults).ConfigureAwait(false) &&
+                    File.Exists(defaults) && new FileInfo(defaults).Length > 0)
+                    return defaults;
+            }
+
+            throw new InvalidDataException(UiText.Translate("The matching QuadPlane defaults are unavailable.") +
+                " (" + revision + ")");
+        }
+
+        private async void pictureBoxrover_Click(object sender, EventArgs e)
+        {
+            if (!TryGetLaunchHome(out var position, out var heading))
+                return;
+
+            try
+            {
+                var exepath = CheckandGetSITLImage("ArduRover.elf");
+                if (exepath == null) return;
+                StartSITL(exepath, "rover",
+                    BuildHomeLocation(position, heading, await HomeAltitudeAsync(position)), "",
                     (int) num_simspeed.Value);
             }
             catch (Exception ex)
@@ -488,19 +1181,16 @@ namespace MissionPlanner.GCSViews
 
         private async void pictureBoxquad_Click(object sender, EventArgs e)
         {
-            if (markeroverlay.Markers.Count == 0)
-            {
-                CustomMessageBox.Show(Strings.Invalid_home_location);
+            if (!TryGetLaunchHome(out var position, out var heading))
                 return;
-            }
 
-            var exepath = CheckandGetSITLImage("ArduCopter.elf");
             try
             {
-                StartSITL(await exepath, "+",
-                    BuildHomeLocation(markeroverlay.Markers[0].Position, (int) NUM_heading.Value,
-                        await HomeAltitudeAsync(markeroverlay.Markers[0].Position)), "",
-                    (int) num_simspeed.Value);
+                var exepath = CheckandGetSITLImage("ArduCopter.elf");
+                if (exepath == null) return;
+                StartSITL(exepath, "+",
+                    BuildHomeLocation(position, heading, await HomeAltitudeAsync(position)), "",
+                    (int) num_simspeed.Value, isCopter: true);
             }
             catch (Exception ex)
             {
@@ -510,18 +1200,15 @@ namespace MissionPlanner.GCSViews
 
         private async void pictureBoxheli_Click(object sender, EventArgs e)
         {
-            if (markeroverlay.Markers.Count == 0)
-            {
-                CustomMessageBox.Show(Strings.Invalid_home_location);
+            if (!TryGetLaunchHome(out var position, out var heading))
                 return;
-            }
 
-            var exepath = CheckandGetSITLImage("ArduHeli.elf");
             try
             {
-                StartSITL(await exepath, "heli",
-                    BuildHomeLocation(markeroverlay.Markers[0].Position, (int) NUM_heading.Value,
-                        await HomeAltitudeAsync(markeroverlay.Markers[0].Position)), "",
+                var exepath = CheckandGetSITLImage("ArduHeli.elf");
+                if (exepath == null) return;
+                StartSITL(exepath, "heli",
+                    BuildHomeLocation(position, heading, await HomeAltitudeAsync(position)), "",
                     (int) num_simspeed.Value);
             }
             catch (Exception ex)
@@ -586,7 +1273,7 @@ namespace MissionPlanner.GCSViews
         /// </summary>
         /// <param name="filename"></param>
         /// <returns></returns>
-        private async Task<string> CheckandGetSITLImage(string filename)
+        private string CheckandGetSITLImage(string filename, bool requireSelectedVersion = false)
         {
             // Save the selected version for next time
             Settings.Instance["sitl_download_version"] = cmb_version.SelectedIndex.ToString();
@@ -595,6 +1282,8 @@ namespace MissionPlanner.GCSViews
             {
                 filename = filename.Replace(".elf", "");
                 var file = filename;
+                if (requireSelectedVersion && File.Exists(Path.Combine(BundledPath, file)))
+                    return Path.Combine(BundledPath, file);
                 if (!File.Exists(BundledPath + System.IO.Path.DirectorySeparatorChar + file))
                 {
                     string[] checks = new string[] { "{0}", "{0}.exe", "lib{0}.so", "{0}.so", "{0}.elf" };
@@ -619,6 +1308,9 @@ namespace MissionPlanner.GCSViews
                 return "";
             }
 
+            if (requireSelectedVersion && !release_type.HasValue && RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
+                return Path.Combine(sitldirectory, Path.GetFileNameWithoutExtension(filename));
+
             if ((RuntimeInformation.OSArchitecture == Architecture.X64 ||
               RuntimeInformation.OSArchitecture == Architecture.X86) && RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
             {
@@ -639,7 +1331,9 @@ namespace MissionPlanner.GCSViews
                     var path = sitldirectory + Path.GetFileNameWithoutExtension(filename);
                     if (release_type.HasValue)
                     {
-                        Download.getFilefromNet(fw.First().Url.AbsoluteUri, path);
+                        bool downloaded = Download.getFilefromNet(fw.First().Url.AbsoluteUri, path);
+                        if (requireSelectedVersion && !downloaded)
+                            return "";
                         try
                         {
                             int _0755 = S_IRUSR | S_IXUSR | S_IWUSR
@@ -677,7 +1371,9 @@ namespace MissionPlanner.GCSViews
                     var path = sitldirectory + Path.GetFileNameWithoutExtension(filename);
                     if (release_type.HasValue)
                     {
-                        Download.getFilefromNet(fw.First().Url.AbsoluteUri, path);
+                        bool downloaded = Download.getFilefromNet(fw.First().Url.AbsoluteUri, path);
+                        if (requireSelectedVersion && !downloaded)
+                            return "";
                         try {
                             int _0755 =            S_IRUSR | S_IXUSR | S_IWUSR
                                 | S_IRGRP | S_IXGRP
@@ -737,45 +1433,87 @@ namespace MissionPlanner.GCSViews
                     return null;
                 }
 
-                Uri fullurl = new Uri(url, filename);
-
-                var load = Common.LoadingBox("Downloading", "Downloading sitl software");
-
-                var t1 = Download.getFilefromNetAsync(fullurl.ToString(),
-                    sitldirectory + Path.GetFileNameWithoutExtension(filename) + ".exe");
-
-                load.Refresh();
-
-                var files = new string[] {
-                    "cygatomic-1.dll",
-                    "cyggcc_s-1.dll",
-                    "cyggcc_s-seh-1.dll",
-                    "cyggomp-1.dll",
-                    "cygiconv-2.dll",
-                    "cygintl-8.dll",
-                    "cygquadmath-0.dll",
-                    "cygssp-0.dll",
-                    "cygstdc++-6.dll",
-                    "cygwin1.dll"
-                };
-
-                // dependancys
-
-                Parallel.ForEach(files, new ParallelOptions() { MaxDegreeOfParallelism = 2 }, (a, b) =>
-                {
-                    var depurl = new Uri(url, a);
-                    var t2 = Download.getFilefromNet(depurl.ToString(), sitldirectory + depurl.Segments[depurl.Segments.Length - 1]);
-                });
-
-                await t1;
-
-                load.Close();
+                return DownloadWindowsSITLImage(url, filename);
             }
 
             return sitldirectory + Path.GetFileNameWithoutExtension(filename) + ".exe";
         }
 
-        private async Task<string> GetDefaultConfig(string model)
+        private string DownloadWindowsSITLImage(Uri baseUri, string filename)
+        {
+            var image = sitldirectory + Path.GetFileNameWithoutExtension(filename) + ".exe";
+            var files = new string[] {
+                "cygatomic-1.dll",
+                "cyggcc_s-1.dll",
+                "cyggcc_s-seh-1.dll",
+                "cyggomp-1.dll",
+                "cygiconv-2.dll",
+                "cygintl-8.dll",
+                "cygquadmath-0.dll",
+                "cygssp-0.dll",
+                "cygstdc++-6.dll",
+                "cygwin1.dll"
+            };
+
+            using (var cancellation = new CancellationTokenSource())
+            using (var progress = new ProgressReporterDialogue
+            {
+                StartPosition = FormStartPosition.CenterScreen,
+                Text = UiText.Translate("Downloading")
+            })
+            {
+                bool downloaded = false;
+                progress.UpdateProgressAndStatus(-1, UiText.Translate("Downloading sitl software"));
+                progress.doWorkArgs.CancelRequestChanged += (sender, args) => cancellation.Cancel();
+                progress.DoWork += sender =>
+                {
+                    try
+                    {
+                        downloaded = DownloadWindowsSITLFiles(baseUri, filename, image, files, cancellation.Token)
+                            .GetAwaiter().GetResult();
+                    }
+                    catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+                    {
+                    }
+                    finally
+                    {
+                        sender.doWorkArgs.CancelAcknowledged = cancellation.IsCancellationRequested;
+                    }
+                };
+                ThemeManager.ApplyThemeTo(progress);
+                progress.RunBackgroundOperationAsync();
+                if (cancellation.IsCancellationRequested)
+                    return null;
+                return downloaded ? image : "";
+            }
+        }
+
+        private async Task<bool> DownloadWindowsSITLFiles(Uri baseUri, string filename, string image, string[] dependencies,
+            CancellationToken cancellationToken)
+        {
+            var binary = Download.getFilefromNetAsync(new Uri(baseUri, filename).AbsoluteUri, image, cancellationToken);
+            using (var slots = new SemaphoreSlim(2))
+            {
+                var runtime = dependencies.Select(async name =>
+                {
+                    await slots.WaitAsync(cancellationToken).ConfigureAwait(false);
+                    try
+                    {
+                        var path = sitldirectory + name;
+                        return await Download.getFilefromNetAsync(new Uri(baseUri, name).AbsoluteUri, path,
+                            cancellationToken).ConfigureAwait(false) || File.Exists(path);
+                    }
+                    finally
+                    {
+                        slots.Release();
+                    }
+                }).ToArray();
+                var results = await Task.WhenAll(new[] { binary }.Concat(runtime)).ConfigureAwait(false);
+                return results.All(ok => ok);
+            }
+        }
+
+        private async Task<string> GetLegacyDefaultConfig(string model)
         {
             if (await Download.getFilefromNetAsync(
                     "https://raw.githubusercontent.com/ArduPilot/ardupilot/master/Tools/autotest/sim_vehicle.py",
@@ -796,6 +1534,73 @@ namespace MissionPlanner.GCSViews
                 }
             }
 
+            return "";
+        }
+
+        // The menu uses a lower-case x; the ArduCopter catalog key is case-sensitive.
+        // Do not normalize the simulator token or the per-model state directory.
+        internal static string SitlCopterCatalogKey(string model, bool isCopter)
+        {
+            return isCopter && model == "x" ? "X" : model;
+        }
+
+        private async Task<string> ReadFreshCopterXDefault(string file)
+        {
+            // A never-used path avoids the downloader's Last-Modified/length cache shortcut.
+            var staged = Path.Combine(sitldirectory, Guid.NewGuid().ToString("N") + ".parm");
+            try
+            {
+                if (!await Download.getFilefromNetAsync(
+                        "https://raw.githubusercontent.com/ArduPilot/ardupilot/master/Tools/autotest/" + file,
+                        staged).ConfigureAwait(false) || !File.Exists(staged))
+                    throw new InvalidDataException("Copter X: unable to download required SITL defaults " + file +
+                        ". Check the connection and try again.");
+
+                var data = File.ReadAllText(staged);
+                if (string.IsNullOrWhiteSpace(data))
+                    throw new InvalidDataException("Copter X: downloaded SITL defaults are empty: " + file +
+                        ". Check the connection and try again.");
+                return data;
+            }
+            finally
+            {
+                try { File.Delete(staged); File.Delete(staged + ".new"); }
+                catch (IOException ex) { log.Error(ex); }
+                catch (UnauthorizedAccessException ex) { log.Error(ex); }
+            }
+        }
+
+        private async Task<string> BuildCopterXDefaults(JToken files)
+        {
+            var list = files as JArray ?? new JArray(files);
+            if (list.Count == 0)
+                throw new InvalidDataException("Copter X: the SITL catalog has an empty defaults list.");
+
+            var data = new System.Text.StringBuilder();
+            foreach (var token in list)
+            {
+                if (token.Type != JTokenType.String || string.IsNullOrWhiteSpace((string)token))
+                    throw new InvalidDataException("Copter X: the SITL catalog contains an invalid defaults entry.");
+                data.AppendLine();
+                data.Append(await ReadFreshCopterXDefault((string)token).ConfigureAwait(false));
+            }
+
+            var temp = Path.GetTempFileName();
+            File.WriteAllText(temp, data.ToString());
+            return temp;
+        }
+
+        private async Task<string> GetDefaultConfig(string model, bool isCopter = false)
+        {
+            var catalogKey = SitlCopterCatalogKey(model, isCopter);
+            var preferCopterCatalog = catalogKey != model;
+            if (!preferCopterCatalog)
+            {
+                var legacyConfig = await GetLegacyDefaultConfig(model).ConfigureAwait(false);
+                if (!string.IsNullOrEmpty(legacyConfig))
+                    return legacyConfig;
+            }
+
             if (await Download.getFilefromNetAsync(
                     "https://firmware.ardupilot.org/Tools/MissionPlanner/vehicleinfo.py",
                     sitldirectory + "vehicleinfo.py").ConfigureAwait(false) || File.Exists(sitldirectory + "vehicleinfo.py"))
@@ -811,21 +1616,28 @@ namespace MissionPlanner.GCSViews
                         var obj = (JObject) serializer.Deserialize(reader);
 
                         if (obj == null)
-                            return "";
+                            return preferCopterCatalog ? await GetLegacyDefaultConfig(model).ConfigureAwait(false) : "";
 
                         foreach (var fwtype in obj)
                         {
                             var frames = fwtype.Value["frames"];
 
-                            if (frames == null)
+                            if (frames == null || (preferCopterCatalog && fwtype.Key != "ArduCopter"))
                                 continue;
 
-                            var config = frames[model];
+                            var config = frames[catalogKey];
 
                             if (config == null)
                                 continue;
 
                             var configs = config["default_params_filename"];
+
+                            if (preferCopterCatalog)
+                            {
+                                if (configs == null)
+                                    throw new InvalidDataException("Copter X: the SITL catalog is missing its defaults list.");
+                                return await BuildCopterXDefaults(configs).ConfigureAwait(false);
+                            }
 
                             if (configs is JValue)
                             {
@@ -865,11 +1677,13 @@ namespace MissionPlanner.GCSViews
                 }
                 catch (Exception ex)
                 {
+                    if (preferCopterCatalog && ex is InvalidDataException)
+                        throw;
                     log.Error(ex);
                     Console.WriteLine(ex.ToString());
                 }
             }
-            return "";
+            return preferCopterCatalog ? await GetLegacyDefaultConfig(model).ConfigureAwait(false) : "";
         }
 
         void cleanupJson(string filename)
@@ -921,7 +1735,19 @@ namespace MissionPlanner.GCSViews
             return "";
         }
 
-        private async void StartSITL(string exepath, string model, string homelocation, string extraargs = "", int speedup = 1)
+        internal static string BuildSITLArguments(string model, string home, int speedup, string extraargs,
+            string commandLine, bool wipe, string defaults, bool fixedModel)
+        {
+            string vehicle = String.Format("-M{0} -O{1} -s{2}", model, home, speedup);
+            string config = string.IsNullOrEmpty(defaults) ? "" : @" --defaults """ + defaults + @"""";
+            string options = " " + commandLine + " " + (wipe ? " --wipe " : "");
+            return fixedModel
+                ? "--serial0 tcp:0 " + extraargs + options + vehicle + config
+                : vehicle + " --serial0 tcp:0 " + extraargs + config + options;
+        }
+
+        private async void StartSITL(string exepath, string model, string homelocation, string extraargs = "", int speedup = 1,
+            bool isCopter = false, string requiredDefaults = null)
         {
 
             //If we got null, it means that the verison selection box was canceled.
@@ -955,19 +1781,25 @@ namespace MissionPlanner.GCSViews
             {
             }
 
-            // override default model
-            if (cmb_model.Text != "")
+            // The QuadPlane card supplies its own model and versioned defaults.
+            if (requiredDefaults == null && cmb_model.Text != "")
                 model = cmb_model.Text;
 
-            var config = await GetDefaultConfig(model);
+            string config;
+            try
+            {
+                config = requiredDefaults ?? await GetDefaultConfig(model, isCopter);
+            }
+            catch (InvalidDataException ex)
+            {
+                if (!isCopter || model != "x")
+                    throw;
+                CustomMessageBox.Show(ex.Message, Strings.ERROR);
+                return;
+            }
 
-            if (!string.IsNullOrEmpty(config))
-                extraargs += @" --defaults """ + config + @"""";
-
-            extraargs += " " + txt_cmdline.Text + " ";
-
-            if (chk_wipe.Checked)
-                extraargs += " --wipe ";
+            string arguments = BuildSITLArguments(model, homelocation, speedup, extraargs,
+                txt_cmdline.Text, chk_wipe.Checked, config, requiredDefaults != null);
 
             string simdir = sitldirectory + model + Path.DirectorySeparatorChar;
 
@@ -981,7 +1813,7 @@ namespace MissionPlanner.GCSViews
 
             ProcessStartInfo exestart = new ProcessStartInfo();
             exestart.FileName = exepath;
-            exestart.Arguments = String.Format("-M{0} -O{1} -s{2} --serial0 tcp:0 {3}", model, homelocation, speedup, extraargs);
+            exestart.Arguments = arguments;
             exestart.WorkingDirectory = simdir;
             exestart.WindowStyle = ProcessWindowStyle.Minimized;
             Console.WriteLine("sitl: {0} {1} {2}", exestart.WorkingDirectory, exestart.FileName,
@@ -1110,7 +1942,7 @@ namespace MissionPlanner.GCSViews
             // Only set marker on click (not drag)
             if (!isDragging && e.Button == MouseButtons.Left)
             {
-                homemarker.Position = myGMAP1.FromLocalToLatLng(e.X, e.Y);
+                SetManualHome(myGMAP1.FromLocalToLatLng(e.X, e.Y), false);
             }
             isDragging = false;
         }
@@ -1144,6 +1976,9 @@ namespace MissionPlanner.GCSViews
 
         public async Task StartSwarmSeperate(Firmwares firmware)
         {
+            if (!TryGetLaunchHome(out var position, out var heading))
+                return;
+
             var max = 10;
 
             if (InputBox.Show(UiText.Translate("how many?"), UiText.Translate("how many?"), ref max) != DialogResult.OK)
@@ -1164,7 +1999,7 @@ namespace MissionPlanner.GCSViews
             catch
             {
             }
-            Task<string> exepath;
+            string exepath;
             string model = "";
             if (firmware == Firmwares.ArduPlane)
             {
@@ -1182,6 +2017,14 @@ namespace MissionPlanner.GCSViews
                 model = "+";
             }
 
+            if (exepath == null)
+                return;
+            if (!File.Exists(exepath))
+            {
+                CustomMessageBox.Show(Strings.Failed_to_download_the_SITL_image, Strings.ERROR);
+                return;
+            }
+
             var config = await GetDefaultConfig(model);
 
             max--;
@@ -1195,20 +2038,20 @@ namespace MissionPlanner.GCSViews
                 else
                     extra += @" --defaults ""identity.parm"" ";
 
-                var home = new PointLatLngAlt(markeroverlay.Markers[0].Position).newpos((double)NUM_heading.Value, a * 4);
+                var home = new PointLatLngAlt(position).newpos(heading, a * 4);
 
                 if (max == a)
                 {
                     extra += String.Format(
 			" -M{4} -s1 --home {3} --instance {0} --serial0 tcp:0 {1} ",
-                        a, "", a + 1, BuildHomeLocation(home, (int)NUM_heading.Value, await HomeAltitudeAsync(home)), model);
+                        a, "", a + 1, BuildHomeLocation(home, heading, await HomeAltitudeAsync(home)), model);
                 }
                 else
                 {
                     extra += String.Format(
 			" -M{4} -s1 --home {3} --instance {0} --serial0 tcp:0 {1} ",
 			a, "" /*"--serial2 tcpclient:127.0.0.1:" + (5770 + 10 * a)*/, a + 1,
-                        BuildHomeLocation(home, (int)NUM_heading.Value, await HomeAltitudeAsync(home)), model);
+                        BuildHomeLocation(home, heading, await HomeAltitudeAsync(home)), model);
                 }
 
                 string simdir = sitldirectory + model + (a + 1) + Path.DirectorySeparatorChar;
@@ -1235,7 +2078,7 @@ SIM_DRIFT_TIME=0
                 Environment.SetEnvironmentVariable("HOME", simdir, EnvironmentVariableTarget.Process);
 
                 ProcessStartInfo exestart = new ProcessStartInfo();
-                exestart.FileName = await exepath;
+                exestart.FileName = exepath;
                 exestart.Arguments = extra;
                 exestart.WorkingDirectory = simdir;
                 exestart.WindowStyle = ProcessWindowStyle.Minimized;
@@ -1308,6 +2151,9 @@ SIM_DRIFT_TIME=0
 
         public async void StartSwarmChain()
         {
+            if (!TryGetLaunchHome(out var position, out var heading))
+                return;
+
             var max = 10;
 
             if (InputBox.Show(UiText.Translate("how many?"), UiText.Translate("how many?"), ref max) != DialogResult.OK)
@@ -1332,6 +2178,14 @@ SIM_DRIFT_TIME=0
             var exepath = CheckandGetSITLImage("ArduCopter.elf");
             var model = "+";
 
+            if (exepath == null)
+                return;
+            if (!File.Exists(exepath))
+            {
+                CustomMessageBox.Show(Strings.Failed_to_download_the_SITL_image, Strings.ERROR);
+                return;
+            }
+
             var config= await GetDefaultConfig(model);
             max--;
 
@@ -1344,20 +2198,20 @@ SIM_DRIFT_TIME=0
                 else
                     extra += @" --defaults ""identity.parm"" ";
 
-                var home = new PointLatLngAlt(markeroverlay.Markers[0].Position).newpos((double)NUM_heading.Value, a * 4);
+                var home = new PointLatLngAlt(position).newpos(heading, a * 4);
 
                 if (max == a)
                 {
                     extra += String.Format(
 			" -M{4} -s1 --home {3} --instance {0} --serial0 tcp:0 {1} ",
-                        a, "", a + 1, BuildHomeLocation(home, (int)NUM_heading.Value, await HomeAltitudeAsync(home)), model);
+                        a, "", a + 1, BuildHomeLocation(home, heading, await HomeAltitudeAsync(home)), model);
                 }
                 else
                 {
                     extra += String.Format(
 			" -M{4} -s1 --home {3} --instance {0} --serial0 tcp:0 {1} ",
 			a, "--serial2 tcpclient:127.0.0.1:" + (5772 + 10 * a), a + 1,
-                        BuildHomeLocation(home, (int)NUM_heading.Value, await HomeAltitudeAsync(home)), model);
+                        BuildHomeLocation(home, heading, await HomeAltitudeAsync(home)), model);
                 }
 
                 string simdir = sitldirectory + model + (a + 1) + Path.DirectorySeparatorChar;
@@ -1384,18 +2238,18 @@ SIM_DRIFT_TIME=0
                 Environment.SetEnvironmentVariable("HOME", simdir, EnvironmentVariableTarget.Process);
 
                 ProcessStartInfo exestart = new ProcessStartInfo();
-                exestart.FileName = await exepath;
+                exestart.FileName = exepath;
                 exestart.Arguments = extra;
                 exestart.WorkingDirectory = simdir;
                 exestart.WindowStyle = ProcessWindowStyle.Minimized;
                 exestart.UseShellExecute = true;
 
                 File.AppendAllText(Settings.GetUserDataDirectory() + "sitl.bat",
-                    "mkdir " + (a + 1) + "\ncd " + (a + 1) + "\n" + @"""" + await exepath + @"""" + " " + extra + " &\n");
+                    "mkdir " + (a + 1) + "\ncd " + (a + 1) + "\n" + @"""" + exepath + @"""" + " " + extra + " &\n");
 
                 File.AppendAllText(Settings.GetUserDataDirectory() + "sitl1.sh",
                     "mkdir " + (a + 1) + "\ncd " + (a + 1) + "\n" + @"""../" +
-                    Path.GetFileName(await exepath).Replace("C:", "/mnt/c").Replace("\\", "/").Replace(".exe", ".elf") + @"""" + " " +
+                    Path.GetFileName(exepath).Replace("C:", "/mnt/c").Replace("\\", "/").Replace(".exe", ".elf") + @"""" + " " +
                     extra.Replace("C:", "/mnt/c").Replace("\\", "/") + " &\nsleep .3\ncd ..\n");
 
                 log.InfoFormat("sitl: {0} {1} {2}", exestart.WorkingDirectory, exestart.FileName, exestart.Arguments);

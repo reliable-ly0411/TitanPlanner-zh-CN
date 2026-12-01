@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using log4net;
 using MissionPlanner.Controls.BackstageView;
@@ -28,6 +29,8 @@ namespace MissionPlanner.Controls.BackstageView
 
         private readonly BackstageViewCollection _items = new BackstageViewCollection();
         private BackstageViewPage _activePage;
+        private Label selectionPrompt;
+        private ToolTip menuCaptionTip;
 
         private const int ButtonHeight = 30;
 
@@ -46,20 +49,74 @@ namespace MissionPlanner.Controls.BackstageView
         /// </summary>
         public static bool Advanced { get; set; }
 
+        private int logicalMenuWidth = 200;
+
+        // SoftwareConfig opts in; other Backstage hosts retain their existing sizing.
+        public bool UseSingleDpiMenuWidth { get; set; }
+
         public int WidthMenu
         {
-            get
-            {
-                return pnlMenu.Width;
-            }
+            get { return pnlMenu.Width; }
             set
             {
+                logicalMenuWidth = value;
+                if (UseSingleDpiMenuWidth)
+                {
+                    ApplyMenuWidth();
+                    return;
+                }
+
                 int delta = value - pnlMenu.Width;
                 pnlMenu.Width = value;
                 pnlPages.Location = new Point(pnlPages.Location.X + delta, pnlPages.Location.Y);
                 pnlPages.Width -= delta;
             }
         }
+
+        private bool menuWidthPending;
+
+        protected override void OnLayout(LayoutEventArgs e)
+        {
+            base.OnLayout(e);
+            if (!UseSingleDpiMenuWidth || pnlMenu == null || menuWidthPending || !IsHandleCreated
+                || pnlMenu.Width == DeviceMenuWidth())
+                return;
+
+            // Parent DPI scaling can still mutate a docked child within its layout pass.
+            // Reapply the authored width once after that pass, not recursively within it.
+            menuWidthPending = true;
+            BeginInvoke((MethodInvoker)(() =>
+            {
+                try { ApplyMenuWidth(); }
+                finally { menuWidthPending = false; }
+            }));
+        }
+
+        private void ApplyMenuWidth()
+        {
+            if (pnlMenu == null)
+                return;
+
+            // Recompute from the designer width instead of scaling the already laid-out panel.
+            // The sibling page fills the space left by the docked menu.
+            int width = DeviceMenuWidth();
+            if (pnlMenu.Width != width)
+                pnlMenu.Width = width;
+        }
+
+        private int DeviceMenuWidth()
+        {
+            int dpi = 96;
+            if (IsHandleCreated && Environment.OSVersion.Platform == PlatformID.Win32NT)
+            {
+                try { dpi = (int)GetDpiForWindow(Handle); }
+                catch (EntryPointNotFoundException) { }
+            }
+            return (int)Math.Round(logicalMenuWidth * Math.Max(96, dpi) / 96.0);
+        }
+
+        [DllImport("user32.dll")]
+        private static extern uint GetDpiForWindow(IntPtr hwnd);
 
         private BackstageViewPage popoutPage = null;
 
@@ -219,7 +276,7 @@ namespace MissionPlanner.Controls.BackstageView
             if (!page.Show)
                 return;
 
-            string label = page.LinkText;
+            string label = page.MenuCaption ?? page.LinkText;
             int heightextra = 0;
 
             if (child)
@@ -236,6 +293,8 @@ namespace MissionPlanner.Controls.BackstageView
                                     Top = ButtonTopPos,
                                     // Top = _items.TakeWhile(i => i != page).Sum(i => i.Spacing),
                                     Width = this.pnlMenu.Width,
+                                    FitToViewport = page.FitMenuButtonToViewport ||
+                                                    page.Parent?.FitMenuButtonToViewport == true,
                                     Height = ButtonHeight + heightextra,
                                     ContentPageColor = this.BackColor,
                                     PencilBorderColor = _buttonsAreaPencilColor,
@@ -249,11 +308,39 @@ namespace MissionPlanner.Controls.BackstageView
                                 };
 
             pnlMenu.Controls.Add(lnkButton);
+            if (lnkButton.FitToViewport)
+                RegisterMenuCaptionTip(lnkButton, lnkButton.Text);
             lnkButton.Click += this.ButtonClick;
             lnkButton.DoubleClick += lnkButton_DoubleClick;
 
             ButtonTopPos += lnkButton.Height;
             pnlMenu.Invalidate();
+        }
+
+        private void RegisterMenuCaptionTip(BackstageViewButton button, string caption)
+        {
+            if (string.IsNullOrWhiteSpace(caption))
+                return;
+
+            if (menuCaptionTip == null)
+            {
+                if (components == null)
+                    components = new Container();
+                menuCaptionTip = new ToolTip(components);
+                menuCaptionTip.Popup += (sender, args) =>
+                {
+                    if (!(args.AssociatedControl is BackstageViewButton row) || !row.IsHandleCreated)
+                    {
+                        args.Cancel = true;
+                        return;
+                    }
+
+                    using (var graphics = row.CreateGraphics())
+                        args.Cancel = !row.NeedsCaptionToolTip(graphics);
+                };
+            }
+
+            menuCaptionTip.SetToolTip(button, caption);
         }
 
         public void DrawMenu(BackstageViewPage CurrentPage, bool force = false)
@@ -271,6 +358,7 @@ namespace MissionPlanner.Controls.BackstageView
             }
 
             pnlMenu.SuspendLayout();
+            menuCaptionTip?.RemoveAll();
             pnlMenu.Controls.Clear();
 
             // reset back to 0
@@ -318,6 +406,7 @@ namespace MissionPlanner.Controls.BackstageView
                                     if (CurrentPage == childrenpage && !expanded.Contains((BackstageViewPage)page))
                                     {
                                         expanded.Add((BackstageViewPage)page);
+                                        pnlMenu.ResumeLayout(false);
                                         DrawMenu(CurrentPage, true);
                                         return;
                                     }
@@ -425,11 +514,59 @@ namespace MissionPlanner.Controls.BackstageView
             popoutPage = null;
         }
 
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if ((keyData == Keys.Enter || keyData == Keys.Space) && pnlMenu.ContainsFocus)
+            {
+                var focused = pnlMenu.Controls.OfType<BackstageViewButton>()
+                    .FirstOrDefault(button => button.FitToViewport && button.Focused);
+                if (focused != null)
+                {
+                    var page = focused.Tag;
+                    ButtonClick(focused, EventArgs.Empty);
+                    // Opening a page can rebuild the menu, replacing the focused control.
+                    pnlMenu.Controls.OfType<BackstageViewButton>()
+                        .FirstOrDefault(button => button.Tag == page)?.Focus();
+                    return true;
+                }
+            }
+
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
         private void ButtonClick(object sender, EventArgs e)
         {
             var backstageViewButton = ((BackstageViewButton)sender);
             var associatedPage = backstageViewButton.Tag as BackstageViewPage;
+            if (associatedPage != null && associatedPage == _activePage && associatedPage.IgnoreClickWhenActive &&
+                associatedPage != popoutPage && associatedPage.isPageCreated && !associatedPage.Page.IsDisposed &&
+                associatedPage.Page.Visible && associatedPage.Page.Parent == pnlPages && !PageHasChildren(associatedPage))
+                return;
+
             this.ActivatePage(associatedPage);
+        }
+
+        /// <summary>Show an inert hint when the host has pages but intentionally did not select one.</summary>
+        public void ShowSelectionPrompt(string text)
+        {
+            if (_activePage != null || selectionPrompt != null || string.IsNullOrWhiteSpace(text))
+                return;
+
+            DrawMenu(null, true);
+            if (pnlMenu.Controls.Count == 0)
+                return;
+
+            selectionPrompt = new Label
+            {
+                Dock = DockStyle.Fill,
+                Padding = new Padding(8),
+                Text = text,
+                TextAlign = System.Drawing.ContentAlignment.MiddleCenter,
+                UseMnemonic = false,
+                TabStop = false
+            };
+            pnlPages.Controls.Add(selectionPrompt);
+            selectionPrompt.BringToFront();
         }
 
         public void ActivatePage(BackstageViewPage associatedPage)
@@ -484,11 +621,20 @@ namespace MissionPlanner.Controls.BackstageView
 
             associatedPage.Page.ResumeLayout(false);
             this.ResumeLayout(false);
-            // show it
-            associatedPage.Page.Visible = true;
-
-            if (!pnlPages.Controls.Contains(associatedPage.Page))
-                this.pnlPages.Controls.Add(associatedPage.Page);
+            var pageControl = associatedPage.Page;
+            var mountLayoutTarget = associatedPage.MountLayoutTarget?.Invoke(pageControl);
+            // Showing and parenting a page can each request reflow while WinForms creates child handles.
+            mountLayoutTarget?.SuspendLayout();
+            try
+            {
+                pageControl.Visible = true;
+                if (!pnlPages.Controls.Contains(pageControl))
+                    pnlPages.Controls.Add(pageControl);
+            }
+            finally
+            {
+                mountLayoutTarget?.ResumeLayout(true);
+            }
 
             // new way of notifying activation. Goal is to get rid of BackStageViewContentPanel
             // so plain old user controls can be added
@@ -508,6 +654,15 @@ namespace MissionPlanner.Controls.BackstageView
             {
                 var newButton = this.pnlMenu.Controls.OfType<BackstageViewButton>().Single(b => b.Tag == associatedPage);
                 newButton.IsSelected = true;
+                if (newButton.FitToViewport)
+                {
+                    // Setup restores the page while WinForms is still laying out the new view.
+                    BeginInvoke((MethodInvoker)(() =>
+                    {
+                        if (newButton.Parent == pnlMenu && newButton.IsSelected)
+                            pnlMenu.ScrollControlIntoView(newButton);
+                    }));
+                }
             }
             catch (Exception ex)
             {
@@ -520,6 +675,8 @@ namespace MissionPlanner.Controls.BackstageView
                 (end - start).TotalMilliseconds);
 
             _activePage = associatedPage;
+            selectionPrompt?.Dispose();
+            selectionPrompt = null;
         }
 
         protected override void OnPaint(PaintEventArgs e)

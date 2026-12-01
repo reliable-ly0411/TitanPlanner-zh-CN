@@ -59,6 +59,12 @@ namespace MissionPlanner.GCSViews
         public InitialSetup()
         {
             InitializeComponent();
+            if (!Program.MONO && Environment.OSVersion.Platform == PlatformID.Win32NT)
+            {
+                backstageView.UseSingleDpiMenuWidth = true;
+                // Keep the short navigation labels readable beside a vertical scrollbar.
+                backstageView.WidthMenu = 192;
+            }
         }
 
         public bool isConnected
@@ -245,6 +251,8 @@ namespace MissionPlanner.GCSViews
                 AddBackstageViewPage(typeof(ConfigHWIDs), UiText.Translate("HW ID"), isConnected && gotAllParams, mand);
 
             var opt = AddBackstageViewPage(typeof(ConfigOptional), rm.GetString("backstageViewPageopt.Text"));
+            if (opt != null)
+                opt.FitMenuButtonToViewport = true;
             if (MainV2.DisplayConfiguration.displayRTKInject)
             {
                 var rtcmStr = rm.GetString("backstageViewPageSerialInjectGPS.Text");
@@ -305,7 +313,8 @@ namespace MissionPlanner.GCSViews
             }
             if (MainV2.DisplayConfiguration.displayOsd)
             {
-                AddBackstageViewPage(typeof(ConfigHWOSD), rm.GetString("backstageViewPageosd.Text"), isConnected && gotAllParams, opt);
+                var osd = AddBackstageViewPage(typeof(ConfigHWOSD), rm.GetString("backstageViewPageosd.Text"), isConnected && gotAllParams, opt);
+                SetOptionalOsdMenuCaption(osd);
             }
             if (MainV2.DisplayConfiguration.displayCameraGimbal)
             {
@@ -395,6 +404,16 @@ namespace MissionPlanner.GCSViews
             }
 
             ThemeManager.ApplyThemeTo(this);
+        }
+
+        private static void SetOptionalOsdMenuCaption(BackstageViewPage page)
+        {
+            if (page == null || !string.Equals(System.Globalization.CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.Ordinal))
+                return;
+            const string key = "Optional hardware sidebar: OSD";
+            var text = UiText.Translate(key);
+            if (text != key)
+                page.MenuCaption = text;
         }
 
         private void HardwareConfig_FormClosing(object sender, FormClosingEventArgs e)

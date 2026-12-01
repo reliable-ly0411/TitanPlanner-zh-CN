@@ -4,6 +4,7 @@ using MissionPlanner.Utilities;
 using System;
 using System.Collections;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
@@ -17,15 +18,212 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private const int maximumSingleLineTooltipLength = 50;
         private static Hashtable tooltips = new Hashtable();
         private readonly Hashtable changes = new Hashtable();
+        private readonly Panel tuningContent;
         internal bool startup = true;
 
         public ConfigArducopter()
         {
             InitializeComponent();
+            // Keep version warnings in view while the tuning controls scroll independently.
+            SuspendLayout();
+            tuningContent = new Panel { Dock = DockStyle.Fill, AutoScroll = AutoScroll, TabStop = false };
+            foreach (var control in Controls.Cast<Control>().Where(control => control != lblUnitWarning).ToArray())
+                tuningContent.Controls.Add(control);
+            AutoScroll = false;
+            lblUnitWarning.Dock = DockStyle.Bottom;
+            lblUnitWarning.Padding = new Padding(4, 2, 4, 2);
+            Controls.Add(tuningContent);
+            tuningContent.BringToFront();
+            FitUnitWarning();
+            ResumeLayout();
+
+            if (CultureInfo.CurrentUICulture.Name == "zh-CN")
+            {
+                ConfigureOptionDisplay(TUNE, index =>
+                {
+                    string raw = TUNE.GetItemText(TUNE.Items[index]);
+                    return TUNE.ParamName == "TUNE" && canPresentRcOption?.Invoke("TUNE") == true &&
+                        rcOptionFirmware == "ArduCopter2" ? FormatCopterTuneOption(raw) : raw;
+                }, true);
+            }
+            ClientSizeChanged += (sender, args) => FitUnitWarning();
+            ConfigureRcOptionDisplay(CH6_OPTION, "RC6_OPTION");
+            ConfigureRcOptionDisplay(CH7_OPTION, "RC7_OPTION");
+            ConfigureRcOptionDisplay(CH8_OPTION, "RC8_OPTION");
+            ConfigureRcOptionDisplay(CH9_OPTION, "RC9_OPTION");
+            ConfigureRcOptionDisplay(CH10_OPTION, "RC10_OPTION");
+        }
+
+        private object rcOptionOwner;
+        private Func<string, bool> canPresentRcOption;
+        private string rcOptionFirmware;
+
+        private string GetRcOptionText(MavlinkComboBox combo, int index, string modernKey)
+        {
+            var item = combo.Items[index];
+            string raw = combo.GetItemText(item);
+            if (CultureInfo.CurrentUICulture.Name != "zh-CN" ||
+                (rcOptionFirmware != "ArduCopter2" && rcOptionFirmware != "ArduPlane") ||
+                combo.ParamName != modernKey || canPresentRcOption == null ||
+                !canPresentRcOption(modernKey) ||
+                !(item is System.Collections.Generic.KeyValuePair<int, string> pair))
+                return raw;
+
+            return FlightDataActions.FormatAuxiliaryOption(rcOptionFirmware, pair.Key, raw, true);
+        }
+
+        internal static string FormatCopterTuneOption(string label)
+        {
+            string key = "Copter TUNE: " + label;
+            string translated = UiText.Translate(key);
+            if (translated == key)
+                return label;
+            return label == "None" ? translated : translated + " (" + label + ")";
+        }
+
+        private void ConfigureRcOptionDisplay(MavlinkComboBox combo, string modernKey)
+        {
+            // Fit complete rows before WinForms opens the native list.
+            combo.IntegralHeight = false;
+            ConfigureOptionDisplay(combo, index => GetRcOptionText(combo, index, modernKey),
+                CultureInfo.CurrentUICulture.Name == "zh-CN");
+            combo.DropDown += (sender, args) =>
+            {
+                var area = Screen.FromControl(combo).WorkingArea;
+                var field = combo.RectangleToScreen(combo.ClientRectangle);
+                int availableHeight = Math.Max(field.Top - area.Top, area.Bottom - field.Bottom);
+                int border = SystemInformation.BorderSize.Height * 2;
+                int itemHeight = combo.ItemHeight;
+                int rows = Math.Max(1, Math.Min(combo.Items.Count, (availableHeight - border) / itemHeight));
+                combo.DropDownHeight = rows * itemHeight + border;
+#if !LIB
+                if (Environment.OSVersion.Platform == PlatformID.Win32NT)
+                {
+                    // The native list chooses its position after DropDown returns.
+                    combo.BeginInvoke((Action)(() =>
+                    {
+                        if (!combo.IsDisposed && combo.DroppedDown)
+                            ComboBoxPopup.FitInWorkingArea(combo, preferAbove: true);
+                    }));
+                }
+#endif
+            };
+        }
+
+        private void ConfigureOptionDisplay(MavlinkComboBox combo, Func<int, string> getText, bool ownerDraw)
+        {
+            int originalWidth = combo.DropDownWidth;
+            const TextFormatFlags flags = TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine;
+            if (ownerDraw)
+            {
+                combo.DrawMode = DrawMode.OwnerDrawFixed;
+                combo.ItemHeight = Math.Max(combo.ItemHeight, combo.Font.Height + 4);
+                combo.DrawItem += (sender, args) =>
+                {
+                    args.DrawBackground();
+                    if (args.Index >= 0 && args.Index < combo.Items.Count)
+                        TextRenderer.DrawText(args.Graphics, getText(args.Index),
+                            combo.Font, args.Bounds, args.ForeColor,
+                            flags | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+                    args.DrawFocusRectangle();
+                };
+            }
+            string originalDescription = combo.AccessibleDescription;
+            Action refreshCaption = () =>
+            {
+                int index = combo.SelectedIndex;
+                string caption = index >= 0 && index < combo.Items.Count ? getText(index) : null;
+                combo.AccessibleDescription = caption ?? originalDescription;
+                toolTip1.SetToolTip(combo, caption);
+            };
+            combo.MouseEnter += (sender, args) => refreshCaption();
+            combo.GotFocus += (sender, args) => refreshCaption();
+            // Observe the standard UI event, not MavlinkComboBox's separate parameter event.
+            ((ComboBox)combo).SelectedIndexChanged += (sender, args) =>
+            {
+                if (!combo.DroppedDown)
+                    refreshCaption();
+            };
+            combo.DropDownClosed += (sender, args) => refreshCaption();
+            combo.DropDown += (sender, args) =>
+            {
+                int width = originalWidth;
+                using (var graphics = combo.CreateGraphics())
+                    for (int i = 0; i < combo.Items.Count; i++)
+                        width = Math.Max(width, TextRenderer.MeasureText(graphics,
+                            getText(i), combo.Font,
+                            new Size(int.MaxValue, int.MaxValue), flags).Width +
+                            SystemInformation.VerticalScrollBarWidth + 10);
+                combo.DropDownWidth = Math.Min(width, Screen.FromControl(combo).WorkingArea.Width);
+            };
+        }
+
+        private void UpdateFilterCaptions(Func<string, bool> hasParameter)
+        {
+            ApplyFilterCaption(label12, RATE_RLL_FILT, "RLL_FLTE", hasParameter);
+            ApplyFilterCaption(P_FLTD, ATC_RAT_RLL_FLTD, "RLL_FLTD", hasParameter);
+            ApplyFilterCaption(label28, ATC_RAT_RLL_FLTT, "RLL_FLTT", hasParameter);
+            ApplyFilterCaption(label14, RATE_PIT_FILT, "PIT_FLTE", hasParameter);
+            ApplyFilterCaption(label29, ATC_RAT_PIT_FLTD, "PIT_FLTD", hasParameter);
+            ApplyFilterCaption(label30, ATC_RAT_PIT_FLTT, "PIT_FLTT", hasParameter);
+            ApplyFilterCaption(label18, RATE_YAW_FILT, "YAW_FLTE", hasParameter);
+            ApplyFilterCaption(label32, ATC_RAT_YAW_FLTD, "YAW_FLTD", hasParameter);
+            ApplyFilterCaption(label33, ATC_RAT_YAW_FLTT, "YAW_FLTT", hasParameter);
+        }
+
+        private static string FilterCaption(string firmware, string key)
+        {
+            if (key == null || CultureInfo.CurrentUICulture.Name != "zh-CN")
+                return null;
+            var prefix = firmware == "ArduCopter2" ? "ATC_RAT_" : firmware == "ArduPlane" ? "Q_A_RAT_" : null;
+            if (prefix == null || key.Length != prefix.Length + 8 || !key.StartsWith(prefix, StringComparison.Ordinal))
+                return null;
+
+            string axis = key.Substring(prefix.Length, 4);
+            if (axis != "PIT_" && axis != "RLL_" && axis != "YAW_")
+                return null;
+
+            // ArduPilot AC_PID/AC_PID.cpp metadata: FLTE, FLTD and FLTT are distinct
+            // low-pass frequencies in Hz, never legacy _FILT labels.
+            switch (key.Substring(prefix.Length + 4))
+            {
+                case "FLTE": return "FLTE · 误差信号滤波频率 (Hz)";
+                case "FLTD": return "FLTD · 微分项滤波频率 (Hz)";
+                case "FLTT": return "FLTT · 目标信号滤波频率 (Hz)";
+                default: return null;
+            }
+        }
+
+        private void ApplyFilterCaption(Label label, MavlinkNumericUpDown value, string slot,
+            Func<string, bool> hasParameter)
+        {
+            var key = value.ParamName;
+            string detail = key != null && key.EndsWith(slot, StringComparison.Ordinal) && hasParameter(key)
+                ? FilterCaption(rcOptionFirmware, key) : null;
+            label.AccessibleName = detail;
+            toolTip1.SetToolTip(label, detail);
+            // Preserve the same explanation when the adjacent editable number has focus.
+            value.AccessibleDescription = detail;
+        }
+
+        private string WithFilterTooltipCaption(Control control, string tooltip)
+        {
+            // The parameter text comes from a background lookup. Do not append an
+            // explanation to a result for a control that has since changed bindings.
+            if (!(control is MavlinkNumericUpDown numeric) || string.IsNullOrEmpty(numeric.ParamName) ||
+                canPresentRcOption == null || !canPresentRcOption(numeric.ParamName) ||
+                !tooltip.StartsWith(numeric.ParamName + ":\n", StringComparison.Ordinal))
+                return tooltip;
+
+            var detail = FilterCaption(rcOptionFirmware, numeric.ParamName);
+            return detail == null ? tooltip : detail + "\n" + tooltip;
         }
 
         public void Activate()
         {
+            rcOptionOwner = null;
+            rcOptionFirmware = null;
+            canPresentRcOption = null;
             if (!MainV2.comPort.BaseStream.IsOpen)
             {
                 Enabled = false;
@@ -46,11 +244,16 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             changes.Clear();
 
-            // ensure the fields are populated before setting them
-            TUNE.setup(
-                ParameterMetaDataRepository
-                    .GetParameterOptionsInt("TUNE", MainV2.comPort.MAV.cs.firmware.ToString())
-                    .ToList(), "TUNE", MainV2.comPort.MAV.param);
+            var owner = MainV2.comPort.MAV;
+            var parameters = owner.param;
+            rcOptionOwner = owner;
+            rcOptionFirmware = owner.cs.firmware.ToString();
+            canPresentRcOption = key => ReferenceEquals(MainV2.comPort.MAV, rcOptionOwner) &&
+                ReferenceEquals(owner.param, parameters) && owner.cs.firmware.ToString() == rcOptionFirmware &&
+                parameters.ContainsKey(key);
+
+            TUNE.setup(ParameterMetaDataRepository.GetParameterOptionsInt("TUNE", rcOptionFirmware),
+                "TUNE", parameters);
 
             CH6_OPTION.setup(new[] { "CH6_OPT", "CH6_OPTION", "RC6_OPTION", "RC6_OPTION" }, MainV2.comPort.MAV.param);
             CH7_OPTION.setup(new[] {"CH7_OPT", "CH7_OPTION", "RC7_OPTION", "RC7_OPTION"}, MainV2.comPort.MAV.param);
@@ -180,13 +383,14 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 CHK_lockrollpitch.Checked = false;
             }
 
+            UpdateFilterCaptions(MainV2.comPort.MAV.param.ContainsKey);
             startup = false;
 
             // Add tooltips asynchronously to prevent UI freeze
             var firmwareStr = MainV2.comPort.MAV.cs.firmware.ToString();
             var controlsToProcess = new System.Collections.Generic.List<(Control control, string paramName)>();
 
-            foreach (Control control1 in Controls)
+            foreach (Control control1 in tuningContent.Controls)
             {
                 foreach (Control control2 in control1.Controls)
                 {
@@ -221,7 +425,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         {
                             try
                             {
-                                toolTip1.SetToolTip(control, tooltip);
+                                toolTip1.SetToolTip(control, WithFilterTooltipCaption(control, tooltip));
                             }
                             catch { }
                         }
@@ -510,6 +714,21 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             EEPROM_View_float_TextChanged(sender, e);
         }
 
+        private void FitUnitWarning()
+        {
+            lblUnitWarning.MaximumSize = new Size(Math.Max(1, ClientSize.Width), 0);
+        }
+
+        internal static string FormatUnitChangeWarning(string warning)
+        {
+            int separator = warning.IndexOf(": ", StringComparison.Ordinal);
+            if (separator < 0)
+                return warning;
+
+            int start = separator + 2;
+            return warning.Substring(0, start) + UiText.Translate(warning.Substring(start));
+        }
+
         private void OnEnter_NumUpDown(object sender, EventArgs e)
         {
             // show unit change warning for Copter 4.7 renamed parameters
@@ -519,13 +738,21 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 var warning = ParamChanges47.changedByNewParamWarning(mnud.ParamName);
                 if (warning != null)
                 {
-                    lblUnitWarning.Text = UiText.Translate("Change in 4.7: ") + warning;
+                    FitUnitWarning();
+                    lblUnitWarning.Text = UiText.Translate("Change in 4.7: ") + FormatUnitChangeWarning(warning);
                     lblUnitWarning.Visible = true;
                     lblUnitWarning.ForeColor = Color.Red;
+                    mnud.Leave += HideUnitWarning;
                     return;
                 }
             }
 
+            lblUnitWarning.Visible = false;
+        }
+
+        private void HideUnitWarning(object sender, EventArgs e)
+        {
+            ((Control)sender).Leave -= HideUnitWarning;
             lblUnitWarning.Visible = false;
         }
     }

@@ -43,6 +43,29 @@ class PackageTests(unittest.TestCase):
                         package(source, Path(directory)/'output2', 'a'*40)
                     (source/stale).unlink()
 
+    def test_windows_package_keeps_only_windows_skia_native_libraries(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'input'
+            destination = Path(directory) / 'output'
+            required = {
+                'MissionPlanner.exe', 'MissionPlanner.exe.config', 'MissionPlanner.Utilities.dll',
+                'zh-Hans/MissionPlanner.resources.dll', 'zh-CN/MissionPlanner.resources.dll',
+                'zh-CN/MissionPlanner.Utilities.resources.dll', 'ProDotNetZip.dll',
+            }
+            windows_skia = {f'{arch}/libSkiaSharp.dll' for arch in ('x86', 'x64', 'arm64')}
+            foreign_skia = {'libSkiaSharp.dylib', 'x64/libSkiaSharp.so', 'musl-arm64/libSkiaSharp.so'}
+            for name in required | windows_skia | foreign_skia:
+                target = source / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(b'test')
+
+            package(source, destination, 'a' * 40)
+
+            with zipfile.ZipFile(next(destination.glob('*.zip'))) as archive:
+                self.assertEqual(required | windows_skia | {'BUILD-INFO.json'}, set(archive.namelist()))
+                manifest = json.loads(archive.read('BUILD-INFO.json'))
+                self.assertEqual(required | windows_skia, {entry['path'] for entry in manifest['files']})
+
     def test_audit_accepts_windows_and_cross_platform_encodings(self):
         with tempfile.TemporaryDirectory() as directory:
             audit = Path(directory)/'audit.json'

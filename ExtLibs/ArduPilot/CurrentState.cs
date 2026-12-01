@@ -1237,6 +1237,35 @@ namespace MissionPlanner
         [DisplayText("Mode")]
         public string mode { get; set; }
 
+        private string _reportedArduSubMode;
+        public string ModeDisplayText => _reportedArduSubMode ?? mode;
+
+        // Presentation only. Exact ArduPilot c69185e3: ArduSub/mode.h Number and name().
+        // Do not populate Common.getModesList: that list is also used to send mode changes.
+        private static string ArduSubHeartbeatModeName(MAVLink.mavlink_heartbeat_t heartbeat)
+        {
+            if (heartbeat.type != (byte)MAVLink.MAV_TYPE.SUBMARINE ||
+                heartbeat.autopilot != (byte)MAVLink.MAV_AUTOPILOT.ARDUPILOTMEGA ||
+                (heartbeat.base_mode & (byte)MAVLink.MAV_MODE_FLAG.CUSTOM_MODE_ENABLED) == 0)
+                return null;
+
+            switch (heartbeat.custom_mode)
+            {
+                case 0: return "Stabilize";
+                case 1: return "Acro";
+                case 2: return "Depth Hold";
+                case 3: return "Auto";
+                case 4: return "Guided";
+                case 7: return "Circle";
+                case 9: return "Surface";
+                case 16: return "Position Hold";
+                case 19: return "Manual";
+                case 20: return "Motor Detection";
+                case 21: return "Surftrak";
+                default: return null;
+            }
+        }
+
         [DisplayFieldName("climbrate.Field")]
         [DisplayText("ClimbRate (speed)")]
         [GroupText("Position")]
@@ -1357,16 +1386,65 @@ namespace MissionPlanner
         /// <summary>
         /// a message that originates from within the gcs
         /// </summary>
+        private readonly object messageHudLock = new object();
+        private Func<string> messageHudSuffix;
+        private FirmwareSpeechAlert messageSpeechAlert;
+
+        private string RawHudText() =>
+            DateTime.Now > _messageHighTime.AddSeconds(10) ? "" : _messagehigh.TrimUnPrintable();
+
         public string messageHigh
         {
-            get { if (DateTime.Now > _messageHighTime.AddSeconds(10)) return ""; return _messagehigh.TrimUnPrintable(); }
-            set
+            get { lock (messageHudLock) return RawHudText(); }
+            set { SetHudText(value, null); }
+        }
+
+        internal string SpeakHighMessageIfChanged(ISpeech speaker, string previous)
+        {
+            string raw;
+            FirmwareSpeechAlert alert;
+            lock (messageHudLock)
             {
-                if (value == null || value == "")
-                    return;
-                // check against get
-                if (messageHigh == value)
-                    return;
+                raw = RawHudText();
+                alert = messageSpeechAlert;
+            }
+            if (raw == previous) return previous;
+            if (raw.StartsWith("PX4v2 ") || raw.StartsWith("PreArm:"))
+                return previous;
+            if (raw.Length == 0) return previous;
+            if (alert != null) return alert.Speak(speaker, raw) ? raw : previous;
+            speaker.SpeakAsync(raw);
+            return raw;
+        }
+
+        [JsonIgnore]
+        [IgnoreDataMember]
+        public string messageHighDisplay
+        {
+            get
+            {
+                lock (messageHudLock)
+                {
+                    var raw = RawHudText();
+                    if (raw.Length == 0) return raw;
+                    var suffix = messageHudSuffix?.Invoke();
+                    return string.IsNullOrEmpty(suffix) ? raw : raw + "  " + suffix;
+                }
+            }
+        }
+
+        internal void SetHudText(string value, Func<string> verifiedSuffix) =>
+            SetFirmwareHudText(value, verifiedSuffix, null);
+
+        internal void SetFirmwareHudText(string value, Func<string> verifiedSuffix, FirmwareSpeechAlert speechAlert)
+        {
+            if (string.IsNullOrEmpty(value)) return;
+            lock (messageHudLock)
+            {
+                messageSpeechAlert = speechAlert;
+                // Refresh proof for a repeated report without extending its stock HUD expiry.
+                messageHudSuffix = verifiedSuffix;
+                if (RawHudText() == value) return;
                 log.Info("messageHigh " + value);
                 _messageHighTime = DateTime.Now;
                 _messagehigh = value;
@@ -2418,7 +2496,9 @@ namespace MissionPlanner
 
         public object Clone()
         {
-            return MemberwiseClone();
+            var clone = (CurrentState)MemberwiseClone();
+            clone.messageHudSuffix = null;
+            return clone;
         }
 
         private void Parent_OnPacketReceived(object sender, MAVLink.MAVLinkMessage mavLinkMessage)
@@ -3042,6 +3122,8 @@ namespace MissionPlanner
 
                                 var oldmode = mode;
 
+                                _reportedArduSubMode = ArduSubHeartbeatModeName(hb);
+
                                 if ((hb.base_mode & (byte)MAVLink.MAV_MODE_FLAG.CUSTOM_MODE_ENABLED) != 0)
                                     // prevent running thsi unless we have to
                                     if (_mode != hb.custom_mode)
@@ -3075,7 +3157,7 @@ namespace MissionPlanner
                                         parent?.parent?.MAV?.cs == this &&
                                         Settings.Instance.GetBoolean("speechmodeenabled") &&
                                         (armed || !Settings.Instance.GetBoolean("speech_armed_only")))
-                                        Speech.SpeakAsync(Common.speechConversion(parent,
+                                        Speech.SpeakAsync(Common.SpeechConversionForPlayback(parent,
                                             "" + Settings.Instance["speechmode"]));
                                 }
                                 catch (Exception ex)
@@ -3581,7 +3663,7 @@ namespace MissionPlanner
                                     parent.parent.MAV.cs == this &&
                                     Settings.Instance.GetBoolean("speechwaypointenabled") &&
                                     (armed || !Settings.Instance.GetBoolean("speech_armed_only")))
-                                    Speech.SpeakAsync(Common.speechConversion(parent,
+                                    Speech.SpeakAsync(Common.SpeechConversionForPlayback(parent,
                                         "" + Settings.Instance["speechwaypoint"]));
                             }
                             catch (Exception ex)
@@ -4542,6 +4624,7 @@ namespace MissionPlanner
             {
                 mode = "Unknown";
                 _mode = 99999;
+                _reportedArduSubMode = null;
                 messages = new List<(DateTime time, string message, byte severity)>();
                 useLocation = false;
                 rateattitude = rateattitudebackup;
@@ -4626,6 +4709,10 @@ namespace MissionPlanner
             //props
             foreach (var field in props)
             {
+                // This property feeds UI bindings, not the telemetry field inventory.
+                if (field.Name == nameof(ModeDisplayText))
+                    continue;
+
                 if (numbersonly)
                     if (!field.PropertyType.IsNumber())
                         continue;
