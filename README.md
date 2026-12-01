@@ -63,6 +63,8 @@ This fork implements every feature we've always yearned for with considerable UI
 
 **See [CHANGES.md](CHANGES.md) for the full list of features and fixes added in this fork.**
 
+Ground Station Settings provides independent window icon and startup image controls. On supported Windows MSI installations, the Start menu shortcut follows the selected window icon.
+
 On compact Windows screens, the default flight-data HUD leaves room for Actions, Messages and Status without moving the HUD/map divider. In enhanced Simplified Chinese, the HUD shows 模式未知 above Unknown before a flight mode is available.
 
 Enhanced Simplified Chinese localizes the API sharing prompts and the CAN and BIN log file pickers opened from the Flight Data map menu.

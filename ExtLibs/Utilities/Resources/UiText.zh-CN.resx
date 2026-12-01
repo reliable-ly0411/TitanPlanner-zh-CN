@@ -8134,10 +8134,6 @@ Ctrl+O 从文件加载</value>
     <value>电调 {0}：过压</value>
     <comment>"ESC{0}: over voltage."</comment>
   </data>
-  <data name="821ad6c2da96e0e86d1413a28fb3473c27cf5ab9c746d1760b78030fcce9239a" xml:space="preserve">
-    <value>EXE、安装器与资源管理器图标需重新构建。已有或固定的快捷方式保留自身图标，需另行更换或重建；Windows 任务栏可能保留图标缓存。</value>
-    <comment>"EXE, installer and Explorer icons require a rebuild. Existing or pinned shortcuts keep their own icons; change or recreate them separately. Windows may retain a cached taskbar icon."</comment>
-  </data>
   <data name="4e2cd851cfdab8b554b71408d984989127f1db0430f647c711863c42d20f39e7" xml:space="preserve">
     <value>东向位置</value>
     <comment>"East"</comment>
@@ -28982,6 +28978,10 @@ Acc：当前测定位置的精度
     <value>采集设备未能启动： </value>
     <comment>"The capture device didn't start: "</comment>
   </data>
+  <data name="136def93c9440c05346a62462715b4232c90724c3d7bda3b0dee84e67cfdfef1" xml:space="preserve">
+    <value>由当前 Windows 安装器创建的开始菜单快捷方式会同步。若已有任务栏固定项仍显示旧图标，请取消固定后重新固定。</value>
+    <comment>"The current Windows installer’s own Start menu shortcut follows this choice. Unpin and pin again to refresh an older taskbar pin."</comment>
+  </data>
   <data name="7c87ee1e70d210fe70b9e0c86a7d6852ddb16b75884c76f29c75c462b7c59d3c" xml:space="preserve">
     <value>检测到以下图层：
  </value>
@@ -30955,6 +30955,10 @@ http://www.magnetic-declination.com/</value>
   <data name="680e0d1fb096f045c3d144856ebc424c295799760bb59b6923de9dc13ffaddf1" xml:space="preserve">
     <value>窗口图标与启动画面</value>
     <comment>"Window icon and startup image"</comment>
+  </data>
+  <data name="9debc29e987f4a5d839e1cff38b62b07b8d027339b4332c97d9d4903dac51a5e" xml:space="preserve">
+    <value>窗口图标已保存，但未能更新开始菜单快捷方式。</value>
+    <comment>"Window icon saved; the Start menu shortcut could not be updated."</comment>
   </data>
   <data name="cb67693da76ce587447244109d90a5682c89f8a2647b63f1e65d7593171adaa6" xml:space="preserve">
     <value>窗口图标不可用，已回退默认图标。</value>
