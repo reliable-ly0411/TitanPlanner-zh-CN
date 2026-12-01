@@ -225,7 +225,9 @@ namespace MissionPlanner
             Thread = Thread.CurrentThread;
 
             System.Windows.Forms.Application.EnableVisualStyles();
-            XmlConfigurator.Configure(LogManager.GetRepository(Assembly.GetCallingAssembly()));
+            // the netstandard build of log4net (used on .NET) does not read the app config file by itself
+            XmlConfigurator.Configure(LogManager.GetRepository(Assembly.GetCallingAssembly()),
+                new FileInfo(Assembly.GetEntryAssembly().Location + ".config"));
             DataFolderMigration.StartBackgroundCopy();
             if (Environment.OSVersion.Platform == PlatformID.Unix)
             {
