@@ -26,12 +26,7 @@ namespace MissionPlanner.Utilities
         public static string Translate(string english)
         {
             // 每次读取当前 UI 语言，避免切换语言后仍命中旧语言缓存。
-            return TranslateForCulture(english, CultureInfo.CurrentUICulture);
-        }
-
-        public static string TranslateForCulture(string english, CultureInfo culture)
-        {
-            return Resources.GetString(Keys.GetOrAdd(english, ResourceKey), culture) ?? english;
+            return Resources.GetString(Keys.GetOrAdd(english, ResourceKey), CultureInfo.CurrentUICulture) ?? english;
         }
 
         public static string Format(FormattableString text)

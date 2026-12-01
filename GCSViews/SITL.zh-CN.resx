@@ -71,21 +71,17 @@
   <data name="label_location.Text" xml:space="preserve"><value>位置</value></data>
   <data name="label1.Text" xml:space="preserve"><value>航向</value></data>
   <data name="groupBox3.Text" xml:space="preserve"><value>选项</value></data>
-  <data name="label9.Text" xml:space="preserve"><value>Version（版本）</value></data>
-  <data name="but_swarmrover.Text" xml:space="preserve"><value>Rover Swarm - Multilink
-无人车集群 - 多链路</value></data>
-  <data name="but_swarmplane.Text" xml:space="preserve"><value>Plane Swarm - Multilink
-固定翼集群 - 多链路</value></data>
-  <data name="but_swarmseq.Text" xml:space="preserve"><value>Copter Swarm - Single link
-多旋翼集群 - 单链路</value></data>
-  <data name="but_swarmlink.Text" xml:space="preserve"><value>Copter Swarm - Multilink
-多旋翼集群 - 多链路</value></data>
-  <data name="chk_wipe.Text" xml:space="preserve"><value>Wipe（清除）</value></data>
-  <data name="label8.Text" xml:space="preserve"><value>Extra command line（附加命令行参数）</value></data>
-  <data name="label7.Text" xml:space="preserve"><value>Model（型号）</value></data>
+  <data name="label9.Text" xml:space="preserve"><value>版本</value></data>
+  <data name="but_swarmrover.Text" xml:space="preserve"><value>无人车集群 - 多链路</value></data>
+  <data name="but_swarmplane.Text" xml:space="preserve"><value>固定翼集群 - 多链路</value></data>
+  <data name="but_swarmseq.Text" xml:space="preserve"><value>多旋翼集群 - 单链路</value></data>
+  <data name="but_swarmlink.Text" xml:space="preserve"><value>多旋翼集群 - 多链路</value></data>
+  <data name="chk_wipe.Text" xml:space="preserve"><value>清除</value></data>
+  <data name="label8.Text" xml:space="preserve"><value>附加命令行参数</value></data>
+  <data name="label7.Text" xml:space="preserve"><value>型号</value></data>
   <data name="cmb_model.Items27" xml:space="preserve"><value>校准</value></data>
-  <data name="label2.Text" xml:space="preserve"><value>Sim Speed（仿真速度）</value></data>
-  <data name="groupBox4.Text" xml:space="preserve"><value>Advanced users only（仅限高级用户）</value></data>
+  <data name="label2.Text" xml:space="preserve"><value>仿真速度</value></data>
+  <data name="groupBox4.Text" xml:space="preserve"><value>仅限高级用户</value></data>
   <data name="quadPlaneCard.Text" xml:space="preserve"><value>QuadPlane 4+1（垂直起降）</value></data>
   <data name="cmb_model.Items1" xml:space="preserve"><value>垂直起降固定翼</value></data>
   <data name="cmb_model.Items2" xml:space="preserve"><value>X-Plane 固定翼</value></data>

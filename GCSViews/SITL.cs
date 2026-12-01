@@ -139,7 +139,7 @@ namespace MissionPlanner.GCSViews
         private static bool UsesEnhancedChinese =>
             string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase);
 
-        private static bool UsesBilingualSimulationText => UsesEnhancedChinese ||
+        private static bool UsesBilingualSimulationModelList => UsesEnhancedChinese ||
             string.Equals(CultureInfo.CurrentUICulture.Name, "zh-Hans", StringComparison.OrdinalIgnoreCase);
 
         // List of saved locations
@@ -227,8 +227,8 @@ namespace MissionPlanner.GCSViews
 #if !LIB
             if (UsesEnhancedChinese)
                 ConfigureLocationCatalog();
-            if (UsesBilingualSimulationText)
-                ConfigureBilingualSimulationControls();
+            if (UsesBilingualSimulationModelList)
+                ConfigureSimulationModelList();
             ConfigureResponsiveLayout();
 #endif
 
@@ -238,23 +238,15 @@ namespace MissionPlanner.GCSViews
             // Populate the version selection box
             var versionSelect = new Dictionary<string, APFirmware.RELEASE_TYPES?>()
             {
-                { SimulationVersionCaption("Latest (Dev)"), APFirmware.RELEASE_TYPES.DEV },
-                { SimulationVersionCaption("Beta"), APFirmware.RELEASE_TYPES.BETA },
-                { SimulationVersionCaption("Stable"), APFirmware.RELEASE_TYPES.OFFICIAL },
-                { SimulationVersionCaption("Skip Download"), null }
+                { UiText.Translate("Latest (Dev)"), APFirmware.RELEASE_TYPES.DEV },
+                { UiText.Translate("Beta"), APFirmware.RELEASE_TYPES.BETA },
+                { UiText.Translate("Stable"), APFirmware.RELEASE_TYPES.OFFICIAL },
+                { UiText.Translate("Skip Download"), null }
             };
             cmb_version.DataSource = new BindingSource(versionSelect, null);
             cmb_version.DisplayMember = "Key";
             cmb_version.ValueMember = "Value";
             cmb_version.SelectedIndex = Settings.Instance.GetInt32("sitl_download_version");
-#if !LIB
-            if (UsesBilingualSimulationText)
-            {
-                int captionWidth = versionSelect.Keys.Max(caption => TextRenderer.MeasureText(caption, cmb_version.Font).Width);
-                cmb_version.Width = Math.Max(cmb_version.Width, captionWidth + SystemInformation.VerticalScrollBarWidth + 8);
-                cmb_version.DropDownWidth = cmb_version.Width;
-            }
-#endif
 
             // Load saved locations and populate dropdown
             LoadSavedLocations();
@@ -263,29 +255,15 @@ namespace MissionPlanner.GCSViews
         }
 
 
-        private static string SimulationVersionCaption(string original)
-        {
-            return UsesBilingualSimulationText
-                ? BilingualSimulationText(original, UiText.TranslateForCulture(original, SimulationChineseCulture))
-                : UiText.Translate(original);
-        }
-
         private static string BilingualSimulationText(string original, string translated)
         {
             return string.IsNullOrEmpty(translated) || original == translated ? original : original + "（" + translated + "）";
         }
 
 #if !LIB
-        private void ConfigureBilingualSimulationControls()
+        private void ConfigureSimulationModelList()
         {
             var resources = new System.ComponentModel.ComponentResourceManager(typeof(SITL));
-            if (!UsesEnhancedChinese)
-            {
-                foreach (var control in new Control[] { groupBox4, label9, label2, label7, label8, chk_wipe,
-                    but_swarmseq, but_swarmlink, but_swarmplane, but_swarmrover })
-                    control.Text = resources.GetString(control.Name + ".Text", SimulationChineseCulture);
-            }
-
             var captions = new string[cmb_model.Items.Count];
             for (int i = 0; i < captions.Length; i++)
             {
@@ -407,11 +385,6 @@ namespace MissionPlanner.GCSViews
             {
                 control.Anchor = AnchorStyles.None;
                 control.Margin = new Padding(gap);
-                if (UsesBilingualSimulationText && control is Button button)
-                {
-                    button.AutoSize = true;
-                    button.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-                }
                 swarm.Controls.Add(control);
             }
             advanced.Controls.Add(swarm);
