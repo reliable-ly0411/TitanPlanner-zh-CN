@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Reflection;
 using System.Text;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -20,7 +21,7 @@ namespace MissionPlannerTests.Utilities
                 new List<(DateTime time, string message, byte severity)>();
 
             internal Fixture(byte? autopilot = 3, byte vehicle = 1, string hash = "d9c5097c",
-                uint version = 0x040703ff)
+                uint version = 0x040703ff, byte[] binaryHash = null)
             {
                 const string typeName = "MissionPlanner.MessageDisplayContext";
                 type = typeof(Fixture).Assembly.GetType(typeName) ??
@@ -28,10 +29,10 @@ namespace MissionPlannerTests.Utilities
                 context = Activator.CreateInstance(type, true);
                 if (autopilot.HasValue)
                     ObserveHeartbeat(autopilot.Value, vehicle);
-                if (hash != null)
+                if (hash != null || binaryHash != null)
                     Call("Observe", Rows, Packet(MAVLink.MAVLINK_MSG_ID.AUTOPILOT_VERSION,
                         new MAVLink.mavlink_autopilot_version_t {
-                            flight_sw_version = version, flight_custom_version = Encoding.ASCII.GetBytes(hash),
+                            flight_sw_version = version, flight_custom_version = binaryHash ?? Encoding.ASCII.GetBytes(hash),
                             middleware_custom_version = new byte[8], os_custom_version = new byte[8], uid2 = new byte[18]
                         }));
             }
@@ -63,6 +64,17 @@ namespace MissionPlannerTests.Utilities
                 Assert.IsNull(hud);
                 return (string)Call("ListSuffix", Rows, row);
             }
+            internal string TranslateAssembled(string raw, byte severity, ushort id = 7)
+            {
+                var msg = new MAVLink.mavlink_statustext_t { severity = severity, id = id, chunk_seq = 1, text = new byte[50] };
+                var row = (DateTime.UtcNow, raw, severity);
+                Rows.Add(row);
+                Call("MarkAssembled", Rows, Packet(MAVLink.MAVLINK_MSG_ID.STATUSTEXT, msg), msg, row);
+                Assert.IsNull(Call("VoiceSuffix", Rows, row));
+                Assert.IsNull(Call("Suffix", Rows, row));
+                return (string)Call("ListSuffix", Rows, row);
+            }
+
         }
 
         [TestMethod]
@@ -265,6 +277,2118 @@ namespace MissionPlannerTests.Utilities
                     Assert.IsNull(other.Translate(field, listOnly: true));
                     Assert.IsNull(other.Translate(home, listOnly: true));
                 });
+        });
+
+        [TestMethod]
+        public void CommonArduPilotArmingFailuresAreReviewedForBothPrefixesAndBuilds() => InCulture("zh-CN", () =>
+        {
+            var bodies = new[]
+            {
+                "temperature cal running",
+                "Batch sampling requires reboot",
+                "Compass calibration running",
+                "Compass calibrated requires reboot",
+                "AHRS: waiting for home",
+                "No SD card",
+                "Downloading logs",
+                "RC calibrating",
+                "IOMCU is unhealthy",
+                "Param storage failed",
+                "parameter storage full",
+                "Terrain out of memory",
+                "ADSB out of memory",
+                "CrashDump data detected",
+                "No mission library present",
+                "No rally library present",
+                "Can't check rally without position",
+                "No sufficiently close rally point located",
+                "Mode requires mission",
+                "terrain disabled",
+                "terrain required but disabled",
+                "Failed to open fence storage",
+                "Disarm Switch on",
+                "Motors Emergency Stopped",
+                "Compass 1 not healthy", "GPS 1: primary but TYPE 0", "GPS 2: Bad fix", "GPS 2: not healthy",
+            };
+            foreach (byte vehicle in new byte[] { 1, 2 })
+            foreach (var build in new[] { ("fb773567", 0x040702ffu), ("d9c5097c", 0x040703ffu) })
+            {
+                var fixture = new Fixture(vehicle: vehicle, hash: build.Item1, version: build.Item2);
+                foreach (var prefix in new[] { "PreArm: ", "Arm: " })
+                foreach (var body in bodies)
+                {
+                    var raw = prefix + body;
+                    var translated = fixture.Translate(raw, severity: 2, listOnly: true);
+                    Assert.IsNotNull(translated, raw);
+                    StringAssert.StartsWith(translated, prefix == "PreArm: " ? "解锁前：" : "解锁：");
+                }
+            }
+
+            const string common = "PreArm: Compass calibration running";
+            Assert.AreEqual("解锁：罗盘 3 状态异常", new Fixture().Translate("Arm: Compass 3 not healthy", severity: 2, listOnly: true));
+            Assert.AreEqual("解锁前：GPS 2 定位状态不佳", new Fixture(vehicle: 2).Translate("PreArm: GPS 2: Bad fix", severity: 2, listOnly: true));
+            var copter = new Fixture(vehicle: 2);
+            Assert.IsNull(copter.Translate(common, severity: 7, listOnly: true));
+            Assert.IsNull(copter.Translate(common, severity: 2, id: 6, listOnly: true));
+            Assert.IsNull(copter.Translate(common, severity: 2, packetText: common + "\0x", listOnly: true));
+            foreach (var raw in new[] { "Arm: Compass 4 not healthy", "PreArm: GPS 0: Bad fix",
+                "PreArm: GPS 02: not healthy", "PreArm: GPS 3: Bad fix", common + " " })
+                Assert.IsNull(copter.Translate(raw, severity: 2, listOnly: true));
+            foreach (var unknown in new[] { new Fixture(vehicle: 10, hash: "fb773567", version: 0x040702ff),
+                new Fixture(vehicle: 2, hash: "4197cedf"), new Fixture(autopilot: 12, vehicle: 2), new Fixture(hash: null) })
+                Assert.IsNull(unknown.Translate(common, severity: 2, listOnly: true));
+            foreach (var culture in new[] { "zh-Hans", "en-US" })
+                InCulture(culture, () => Assert.IsNull(new Fixture().Translate(common, severity: 2, listOnly: true)));
+        });
+
+        private static Fixture Px4(byte marker = 0, byte vehicle = 2, uint version = 0x011100ff)
+            => new Fixture(autopilot: 12, vehicle: vehicle, version: version,
+                binaryHash: new byte[] { marker, 0, 0, 0xc4, 0xd1, 0x2a, 0xf1, 0xd6 });
+
+        [TestMethod]
+        public void Px4CommonPreflightRequiresPinnedSourceAndCompleteBodies() => InCulture("zh-CN", () =>
+        {
+            var cases = new[]
+            {
+                ("Arming denied: calibrating\t", 2),
+                ("Arming denied: throttle above center\t", 2),
+                ("Arming denied: high throttle\t", 2),
+                ("Arming denied: switch to manual mode first\t", 2),
+                ("Arming denied: Resolve system health failures first\t", 2),
+                ("Disarming denied: not landed\t", 2),
+                ("Preflight Fail: Flight termination active", 2),
+                ("Preflight Fail: Flying with USB is not safe", 2),
+                ("Preflight Fail: Global position estimate required", 2),
+                ("Preflight Fail: Home position required", 2),
+                ("Preflight Fail: Press safety button first", 2),
+                ("Preflight Fail: Battery unhealthy", 2),
+                ("Preflight Fail: RTL switch engaged", 2),
+                ("Preflight Fail: Kill switch engaged", 2),
+                ("Preflight Fail: Landing gear switch set in UP position", 2),
+                ("Preflight Fail: Parachute system missing", 2),
+                ("Preflight Fail: Parachute system not ready", 2),
+                ("Preflight Fail: Attitude failure (roll)", 2),
+                ("Preflight Fail: Attitude failure (pitch)", 2),
+                ("Preflight Fail: Altitude failure", 2),
+                ("Preflight Fail: triggered by external system", 2),
+                ("Preflight Fail: ESC failure detected", 2),
+                ("Preflight Fail: Imbalanced propeller detected", 2),
+                ("Preflight Fail: Motor failure detected", 2),
+                ("Preflight Fail: No CPU and RAM load information", 2),
+                ("Preflight Fail: Missing FMU SD Card", 2),
+                ("Preflight Fail: Crash dumps present on SD", 2),
+                ("Preflight Fail: Open Drone ID system missing", 2),
+                ("Preflight Fail: Open Drone ID system not ready", 2),
+                ("Preflight Fail: Power module not connected", 2),
+                ("Preflight Fail: system power unavailable", 2),
+                ("Preflight Fail: ESC telemetry missing", 2),
+                ("Preflight Fail: Geofence RTL requires valid home", 2),
+                ("Mission cannot be completed\t", 2),
+                ("Preflight Fail: No connection to the GCS", 4),
+                ("Preflight Fail: Compass Sensor 3 missing", 2),
+                ("Preflight Fail: No valid data from Compass 3", 2),
+                ("Preflight Fail: Compass 3 uncalibrated", 2),
+                ("Preflight Fail: Compass 3 fault", 2),
+                ("Preflight Fail: Accel 3 inconsistent - check cal", 2),
+                ("Preflight Fail: Gyro 3 inconsistent - check cal", 2),
+                ("Preflight Fail: Accel Sensor 3 missing", 2),
+                ("Preflight Fail: No valid data from Accel 3", 2),
+                ("Preflight Fail: Accel 3 uncalibrated", 2),
+                ("Preflight Fail: barometer 3 missing", 2),
+                ("Preflight Fail: No valid data from Baro 3", 2),
+                ("Preflight Fail: Gyro Sensor 3 missing", 2),
+                ("Preflight Fail: No valid data from Gyro 3", 2),
+                ("Preflight Fail: Gyro 3 uncalibrated", 2),
+            };
+            var px = Px4();
+            foreach (var item in cases)
+            {
+                var raw = item.Item1;
+                var severity = (byte)item.Item2;
+                var suffix = raw.Length > 50 ? px.TranslateAssembled(raw, severity) :
+                    px.Translate(raw, severity: severity, id: 8, listOnly: true);
+                Assert.IsNotNull(suffix, raw);
+            }
+
+            const string rawShort = "Preflight Fail: Gyro Sensor 0 missing";
+            Assert.AreEqual("预检失败：缺少陀螺仪传感器 0", px.Translate(rawShort, severity: 2, listOnly: true));
+            Assert.IsNull(px.Translate(rawShort, severity: 4, listOnly: true));
+            Assert.IsNull(px.Translate(rawShort, severity: 2, sequence: 2, listOnly: true));
+            Assert.IsNull(px.Translate(rawShort, severity: 2, packetText: rawShort + "\0x", listOnly: true));
+            Assert.IsNull(px.Translate("Preflight Fail: Gyro Sensor 4 missing", severity: 2, listOnly: true));
+            Assert.IsNull(px.Translate("Arming denied: calibrating", severity: 2, listOnly: true));
+            foreach (var source in new[] { new Fixture(), Px4(marker: 1), Px4(vehicle: 1), Px4(version: 0x011002ff) })
+                Assert.IsNull(source.Translate(rawShort, severity: 2, listOnly: true));
+            const string rawLong = "Arming denied: Resolve system health failures first\t";
+            Assert.IsNull(px.TranslateAssembled(rawLong.Substring(5), 2));
+            Assert.IsNull(px.TranslateAssembled(rawLong, 4));
+            Assert.IsNull(px.TranslateAssembled(rawLong, 2, id: 0));
+        });
+
+        [TestMethod]
+        public void ReviewedAlarmMessagesPreserveSourceAndWireSeverity() => InCulture("zh-CN", () =>
+        {
+            var cases = new[]
+            {
+                ("Failed to Set Field Elevation: Armed", 1, "Copter"),
+                ("Failed to Set Field Elevation: Armed", 1, "Plane"),
+                ("Compass cal requires reboot after priority change", 3, "Copter"),
+                ("Compass cal requires reboot after priority change", 3, "Plane"),
+                ("Compass cal object not initialised", 3, "Copter"),
+                ("Compass cal object not initialised", 3, "Plane"),
+                ("Compass cal requires GPS lock", 3, "Copter"),
+                ("Compass cal requires GPS lock", 3, "Plane"),
+                ("CompassCalibrator: Cannot start compass thread.", 2, "Copter"),
+                ("CompassCalibrator: Cannot start compass thread.", 2, "Plane"),
+                ("Mag: no position available", 3, "Copter"),
+                ("Mag: no position available", 3, "Plane"),
+                ("Mag: WMM table error", 3, "Copter"),
+                ("Mag: WMM table error", 3, "Plane"),
+                ("MagCal: No location, fix_radius skipped", 4, "Copter"),
+                ("MagCal: No location, fix_radius skipped", 4, "Plane"),
+                ("AP_Logger: IO thread died", 2, "Copter"),
+                ("AP_Logger: IO thread died", 2, "Plane"),
+                ("Log recovery complete", 4, "Copter"),
+                ("Log recovery complete", 4, "Plane"),
+                ("SmartRTL: lost one point", 3, "Copter"),
+                ("High latency data link lost\t", 2, "Quadrotor"),
+                ("Connection to ground station lost\t", 6, "Quadrotor"),
+                ("Connection to mission computer lost\t", 2, "Quadrotor"),
+                ("Parachute system lost", 2, "Quadrotor"),
+                ("Remote ID system lost", 2, "Quadrotor"),
+                ("Dangerously low battery! Shutting system down in 60 seconds\t", 2, "Quadrotor"),
+                ("Low battery\t", 2, "Quadrotor"),
+                ("Critical battery\t", 2, "Quadrotor"),
+                ("Emergency battery level\t", 0, "Quadrotor"),
+                ("Failsafe activated\t", 2, "Quadrotor"),
+                ("Error loading settings\t", 2, "Quadrotor"),
+                ("Error saving settings\t", 2, "Quadrotor"),
+                ("System does not support shutdown\t", 2, "Quadrotor"),
+                ("Geofence: import error\t", 2, "Quadrotor"),
+                ("Battery 3 missing\t", 2, "Quadrotor"),
+                ("Battery 3 disconnected\t", 2, "Quadrotor"),
+                ("Failsafe activated: entering Hold for 15 seconds\t", 2, "Quadrotor"),
+            };
+            foreach (var item in cases)
+            {
+                var raw = item.Item1;
+                var severity = (byte)item.Item2;
+                bool px = item.Item3 == "Quadrotor";
+                var fixture = px ? Px4() : new Fixture(vehicle: item.Item3 == "Copter" ? (byte)2 : (byte)1);
+                var suffix = raw.Length > 50 ? fixture.TranslateAssembled(raw, severity) :
+                    fixture.Translate(raw, severity: severity, id: px ? (ushort)7 : (ushort)0, listOnly: true);
+                Assert.IsNotNull(suffix, raw);
+            }
+
+            Assert.AreEqual("失效保护已触发：进入保持模式 15 秒",
+                Px4().TranslateAssembled("Failsafe activated: entering Hold for 15 seconds\t", 2));
+            Assert.IsNull(Px4().TranslateAssembled("Failsafe activated: entering Hold for -1 seconds\t", 2));
+            Assert.IsNull(Px4().Translate("Battery 4 disconnected\t", severity: 2, listOnly: true));
+            Assert.IsNull(Px4().Translate("Battery 03 missing\t", severity: 2, listOnly: true));
+            Assert.IsNull(new Fixture().Translate("Failsafe activated\t", severity: 2, listOnly: true));
+        });
+
+        [TestMethod]
+        public void ReviewedProgressMessagesPreserveSourceAndWireSeverity() => InCulture("zh-CN", () =>
+        {
+            var cases = new[]
+            {
+                ("ArduPilot Ready", 6, "Copter"),
+                ("ArduPilot Ready", 6, "Plane"),
+                ("ArduPilot Ready", 6, "Rover"),
+                ("ArduPilot Ready", 6, "Tracker"),
+                ("Ground start", 6, "Plane"),
+                ("Ground start with delay", 5, "Plane"),
+                ("Auto disarmed", 6, "Plane"),
+                ("Landing aborted via throttle", 6, "Plane"),
+                ("Loiter time complete", 6, "Plane"),
+                ("Loiter orbits complete", 6, "Plane"),
+                ("Loiter to alt complete", 6, "Plane"),
+                ("Reached altitude", 6, "Plane"),
+                ("Mission complete, changing mode to RTL", 6, "Plane"),
+                ("Started autotune", 6, "Plane"),
+                ("Stopped autotune", 6, "Plane"),
+                ("trim complete", 5, "Plane"),
+                ("Above TKOFF alt - loitering", 6, "Plane"),
+                ("Climbing to TKOFF alt then loitering", 6, "Plane"),
+                ("SIMPLE mode off", 6, "Copter"),
+                ("SIMPLE mode on", 6, "Copter"),
+                ("SUPERSIMPLE mode on", 6, "Copter"),
+                ("Stand By Enabled", 6, "Copter"),
+                ("Stand By Disabled", 6, "Copter"),
+                ("Simple heading reset", 6, "Copter"),
+                ("Trim saved", 6, "Copter"),
+                ("AutoTrim running", 6, "Copter"),
+                ("AutoTrim cancelled", 6, "Copter"),
+                ("Parachute: Landed", 6, "Copter"),
+                ("Fence breach cleared", 5, "Copter"),
+                ("Fence breach cleared", 5, "Plane"),
+                ("Baro: skipping calibration after WDG reset", 6, "Copter"),
+                ("Baro: skipping calibration after WDG reset", 6, "Plane"),
+                ("Baro: no sensors found, skipping calibration", 6, "Copter"),
+                ("Baro: no sensors found, skipping calibration", 6, "Plane"),
+                ("CompassLearn: Initialised", 6, "Copter"),
+                ("CompassLearn: Initialised", 6, "Plane"),
+                ("CompassLearn: Finished", 6, "Copter"),
+                ("CompassLearn: Finished", 6, "Plane"),
+                ("TCAL finished all IMUs", 4, "Copter"),
+                ("TCAL finished all IMUs", 4, "Plane"),
+                ("Forcing logging for watchdog reset", 6, "Copter"),
+                ("Forcing logging for watchdog reset", 6, "Plane"),
+                ("Chip erase started", 6, "Copter"),
+                ("Chip erase started", 6, "Plane"),
+                ("Chip erase complete", 6, "Copter"),
+                ("Chip erase complete", 6, "Plane"),
+                ("Arm auth: Requesting authorization...", 6, "Quadrotor"),
+                ("Returning to launch\t", 6, "Quadrotor"),
+                ("Landing at current position\t", 6, "Quadrotor"),
+                ("Precision landing\t", 6, "Quadrotor"),
+                ("Calibration: Disabling RC input\t", 6, "Quadrotor"),
+                ("Calibration: Restoring RC input\t", 6, "Quadrotor"),
+                ("Kill disengaged\t", 6, "Quadrotor"),
+                ("Landing detected\t", 6, "Quadrotor"),
+                ("Takeoff detected\t", 6, "Quadrotor"),
+                ("GCS connection regained\t", 6, "Quadrotor"),
+                ("Onboard controller regained\t", 6, "Quadrotor"),
+                ("Parachute system regained\t", 6, "Quadrotor"),
+                ("Remote ID system regained\t", 6, "Quadrotor"),
+                ("Pilot took over using sticks\t", 6, "Quadrotor"),
+                ("trim cal done\t", 6, "Quadrotor"),
+                ("Geofence imported\t", 6, "Quadrotor"),
+                ("Executing Mission\t", 6, "Quadrotor"),
+                ("Mission finished, landed\t", 6, "Quadrotor"),
+                ("Mission finished, loitering\t", 6, "Quadrotor"),
+                ("RTL: completed, loitering\t", 6, "Quadrotor"),
+                ("RTL: land at destination\t", 6, "Quadrotor"),
+            };
+            foreach (var item in cases)
+            {
+                var raw = item.Item1;
+                var severity = (byte)item.Item2;
+                bool px = item.Item3 == "Quadrotor";
+                var fixture = px ? Px4() :
+                    item.Item3 == "Copter" ? new Fixture(vehicle: 2) :
+                    item.Item3 == "Rover" ? new Fixture(vehicle: 10, hash: "fb773567", version: 0x040702ff) :
+                    item.Item3 == "Tracker" ? new Fixture(vehicle: 5, hash: "dbe79216", version: 0x040701ff) :
+                    new Fixture();
+                var suffix = raw.Length > 50 ? fixture.TranslateAssembled(raw, severity) :
+                    fixture.Translate(raw, severity: severity, id: px ? (ushort)7 : (ushort)0, listOnly: true);
+                Assert.IsNotNull(suffix, raw);
+            }
+
+            Assert.IsNull(new Fixture().Translate("Arm auth: Requesting authorization...", severity: 6, listOnly: true));
+        });
+
+        [TestMethod]
+        public void ReviewedMissionMessagesPreserveSourceAndWireSeverity() => InCulture("zh-CN", () =>
+        {
+            var cases = new[]
+            {
+                ("Need mavlink2 for item transfer", 4, "Copter"),
+                ("Need mavlink2 for item transfer", 4, "Plane"),
+                ("got MISSION_REQUEST; use MISSION_REQUEST_INT!", 4, "Copter"),
+                ("got MISSION_REQUEST; use MISSION_REQUEST_INT!", 4, "Plane"),
+                ("Flight plan update rejected", 4, "Copter"),
+                ("Flight plan update rejected", 4, "Plane"),
+                ("Out of memory for upload", 4, "Copter"),
+                ("Out of memory for upload", 4, "Plane"),
+                ("Arm auth: No response", 2, "Quadrotor"),
+                ("Arm auth: Temporarily rejected", 2, "Quadrotor"),
+                ("Arm auth: Denied by timeout in authorizer", 2, "Quadrotor"),
+                ("Arm auth: Denied because airspace is in use", 2, "Quadrotor"),
+                ("Arm auth: Denied because of bad weather", 2, "Quadrotor"),
+                ("Arm auth: Denied", 2, "Quadrotor"),
+                ("Mission storage: Unable to write to microSD\t", 2, "Quadrotor"),
+                ("Received unknown mission type, abort.\t", 2, "Quadrotor"),
+                ("ERROR: Waypoint index exceeds list capacity\t", 2, "Quadrotor"),
+                ("ERROR: wp index out of bounds\t", 2, "Quadrotor"),
+                ("Operation timeout\t", 2, "Quadrotor"),
+                ("REJ. WP CMD: partner id mismatch\t", 2, "Quadrotor"),
+                ("WPM: WP CURR CMD: Not in list\t", 2, "Quadrotor"),
+                ("WPM: IGN WP CURR CMD: Busy\t", 2, "Quadrotor"),
+                ("Mission download request ignored, already active\t", 6, "Quadrotor"),
+                ("WPM: REJ. CMD: Req. WP was unexpected\t", 2, "Quadrotor"),
+                ("WPM: REJ. CMD: Busy\t", 2, "Quadrotor"),
+                ("WPM: REJ. CMD: partner id mismatch\t", 2, "Quadrotor"),
+                ("WPM: IGN MISSION_COUNT: Busy\t", 2, "Quadrotor"),
+                ("IGN MISSION_ITEM: No transfer\t", 2, "Quadrotor"),
+                ("IGN MISSION_ITEM: Busy\t", 2, "Quadrotor"),
+                ("IGN MISSION_ITEM: Invalid item\t", 2, "Quadrotor"),
+                ("Unable to write on micro SD\t", 2, "Quadrotor"),
+                ("REJ. MIS ITEM: partner id mismatch\t", 2, "Quadrotor"),
+                ("WPM: IGN CLEAR CMD: Busy\t", 2, "Quadrotor"),
+                ("parameter_rc_channel_index out of bounds\t", 4, "Quadrotor"),
+                ("Mission rejected: Takeoff altitude below home altitude!\t", 2, "Quadrotor"),
+                ("Mission rejected: Takeoff waypoint required.\t", 2, "Quadrotor"),
+                ("Mission rejected: Landing waypoint/pattern required.\t", 2, "Quadrotor"),
+                ("Mission rejected: Takeoff or Landing item missing.\t", 2, "Quadrotor"),
+                ("Mission rejected: Landing waypoint/pattern required.", 2, "Quadrotor"),
+                ("Mission rejected: Add Landing item or remove Takeoff.\t", 2, "Quadrotor"),
+                ("Mission rejected: Add Takeoff item or remove Landing.\t", 2, "Quadrotor"),
+                ("Mission rejected: Mission contains VTOL items but vehicle is not a VTOL\t", 2, "Quadrotor"),
+                ("Geofence invalid, doesn't contain Home position\t", 2, "Quadrotor"),
+                ("Geofence invalid, doesn't contain current vehicle position\t", 2, "Quadrotor"),
+                ("Invalid mission state.\t", 2, "Quadrotor"),
+                ("No valid mission available, refusing takeoff\t", 2, "Quadrotor"),
+                ("No valid mission available, loitering\t", 2, "Quadrotor"),
+                ("Mission item could not be set.\t", 2, "Quadrotor"),
+                ("Waypoint could not be read.\t", 2, "Quadrotor"),
+                ("DO JUMP waypoint could not be written.\t", 2, "Quadrotor"),
+                ("Could not set mission closest to position.\t", 2, "Quadrotor"),
+                ("Mission could not reset jump count.\t", 2, "Quadrotor"),
+                ("Target altitude higher than max HAGL\t", 6, "Quadrotor"),
+                ("Not yet ready for mission, no position lock.\t", 6, "Quadrotor"),
+                ("Geofence requires valid home position\t", 2, "Quadrotor"),
+                ("Reposition is outside geofence\t", 2, "Quadrotor"),
+                ("Altitude change is outside geofence\t", 2, "Quadrotor"),
+                ("Orbit is outside geofence", 2, "Quadrotor"),
+                ("unable to reach heading within timeout\t", 2, "Quadrotor"),
+                ("Terrain collision risk, descent is stopped\t", 2, "Quadrotor"),
+                ("Mission land item could not be read.\t", 2, "Quadrotor"),
+                ("RTL: unsupported MAV_FRAME\t", 2, "Quadrotor"),
+                ("Already higher than takeoff altitude\t", 2, "Quadrotor"),
+            };
+            foreach (var item in cases)
+            {
+                var raw = item.Item1;
+                var severity = (byte)item.Item2;
+                bool px = item.Item3 == "Quadrotor";
+                var fixture = px ? Px4() :
+                    item.Item3 == "Copter" ? new Fixture(vehicle: 2) :
+                    item.Item3 == "Rover" ? new Fixture(vehicle: 10, hash: "fb773567", version: 0x040702ff) :
+                    item.Item3 == "Tracker" ? new Fixture(vehicle: 5, hash: "dbe79216", version: 0x040701ff) :
+                    new Fixture();
+                var suffix = raw.Length > 50 ? fixture.TranslateAssembled(raw, severity) :
+                    fixture.Translate(raw, severity: severity, id: px ? (ushort)7 : (ushort)0, listOnly: true);
+                Assert.IsNotNull(suffix, raw);
+            }
+
+            Assert.IsNull(new Fixture().Translate("Arm auth: No response", severity: 2, listOnly: true));
+        });
+
+        [TestMethod]
+        public void ReviewedHardwareMessagesPreserveSourceAndWireSeverity() => InCulture("zh-CN", () =>
+        {
+            var cases = new[]
+            {
+                ("Disarm to allow compass calibration", 5, "Copter"),
+                ("Disarm to allow compass calibration", 5, "Plane"),
+                ("Failed to allocate window for INS", 4, "Copter"),
+                ("Failed to allocate window for INS", 4, "Plane"),
+                ("Cannot calibrate with Q_TRIM_PITCH set", 6, "Copter"),
+                ("Cannot calibrate with Q_TRIM_PITCH set", 6, "Plane"),
+                ("unsupported trim rotation", 6, "Copter"),
+                ("unsupported trim rotation", 6, "Plane"),
+                ("trim over maximum of 10 degrees", 6, "Copter"),
+                ("trim over maximum of 10 degrees", 6, "Plane"),
+                ("Saved crash_dump.bin", 5, "Copter"),
+                ("Saved crash_dump.bin", 5, "Plane"),
+                ("watchdog: Bypassing arming checks", 4, "Plane"),
+                ("Autotuning not allowed in this mode!", 4, "Plane"),
+                ("No axis selected for tuning!", 6, "Plane"),
+                ("NavScriptTime timed out", 6, "Plane"),
+                ("NavScript time out", 6, "Plane"),
+                ("Aircraft in auto without a running mission", 6, "Plane"),
+                ("Failed to pause", 6, "Copter"),
+                ("Failed to resume", 6, "Copter"),
+                ("Flight Mode Pause failed", 4, "Copter"),
+                ("AutoTrim not allowed in this mode", 6, "Copter"),
+                ("Must be flying to use AUTOTRIM", 4, "Copter"),
+                ("SystemID Parameter Error", 6, "Copter"),
+                ("SystemID Stopped: Landed", 6, "Copter"),
+                ("SystemID Finished", 6, "Copter"),
+                ("SystemID Stopped: axis = 0", 6, "Copter"),
+                ("Hardware fault: Camera capture disabled\t", 4, "Quadrotor"),
+                ("Septentrio: Logging stream should be different from main stream", 4, "Quadrotor"),
+                ("Septentrio: Failed to configure receiver internal logging", 4, "Quadrotor"),
+                ("Septentrio: Device paths must be different", 2, "Quadrotor"),
+                ("Hardware fault: GPS PPS disabled\t", 4, "Quadrotor"),
+                ("Failed to communicate with IO, abort.\t", 0, "Quadrotor"),
+                ("IO protocol/firmware mismatch, abort.\t", 0, "Quadrotor"),
+                ("[IO] config read fail, abort.\t", 0, "Quadrotor"),
+                ("IO RC config upload fail\t", 2, "Quadrotor"),
+                ("Transponder Failure\t", 6, "Quadrotor"),
+                ("Transponder System Failure\t", 6, "Quadrotor"),
+                ("Unsupported auto mode\t", 2, "Quadrotor"),
+                ("Mission start denied! No valid mission\t", 2, "Quadrotor"),
+                ("Control high latency failed! Telemetry unavailable\t", 2, "Quadrotor"),
+                ("Orbit command rejected", 2, "Quadrotor"),
+                ("Figure 8 command only available for fixed wing and vtol vehicles.", 2, "Quadrotor"),
+                ("Figure 8 command not supported.", 2, "Quadrotor"),
+                ("Maximum flight time reached\t", 2, "Quadrotor"),
+                ("Geofence: exceeding maximum distance to Home", 2, "Quadrotor"),
+                ("Geofence: exceeding maximum altitude above Home", 2, "Quadrotor"),
+                ("Geofence: approaching or outside geofence", 2, "Quadrotor"),
+                ("no inputs, aborting\t", 2, "Quadrotor"),
+                ("TRIM: PARAM SET FAIL\t", 2, "Quadrotor"),
+                ("Orbit radius limit exceeded\t", 2, "Quadrotor"),
+                ("Arm stick gesture disabled if arm switch in use\t", 2, "Quadrotor"),
+                ("Yaw Airmode requires disabling the stick arm gesture\t", 2, "Quadrotor"),
+                ("Not enough bandwidth to enable log streaming\t", 2, "Quadrotor"),
+                ("SET_POSITION_TARGET_LOCAL_NED invalid\t", 2, "Quadrotor"),
+                ("SET_POSITION_TARGET_GLOBAL_INT force not supported\t", 2, "Quadrotor"),
+                ("Tilt constrained to safe value\t", 2, "Quadrotor"),
+                ("Land tilt has been constrained by max tilt\t", 2, "Quadrotor"),
+                ("Cruise speed has been constrained by max speed\t", 2, "Quadrotor"),
+                ("Manual speed has been constrained by max speed\t", 2, "Quadrotor"),
+                ("Manual backward speed has been constrained by forward speed\t", 2, "Quadrotor"),
+                ("Manual sideways speed has been constrained by forward speed\t", 2, "Quadrotor"),
+                ("Ascent speed has been constrained by max speed\t", 2, "Quadrotor"),
+                ("Descent speed has been constrained by max speed\t", 2, "Quadrotor"),
+                ("Hover thrust has been constrained by min/max\t", 2, "Quadrotor"),
+            };
+            foreach (var item in cases)
+            {
+                var raw = item.Item1;
+                var severity = (byte)item.Item2;
+                bool px = item.Item3 == "Quadrotor";
+                var fixture = px ? Px4() :
+                    item.Item3 == "Copter" ? new Fixture(vehicle: 2) :
+                    item.Item3 == "Rover" ? new Fixture(vehicle: 10, hash: "fb773567", version: 0x040702ff) :
+                    item.Item3 == "Tracker" ? new Fixture(vehicle: 5, hash: "dbe79216", version: 0x040701ff) :
+                    new Fixture();
+                var suffix = raw.Length > 50 ? fixture.TranslateAssembled(raw, severity) :
+                    fixture.Translate(raw, severity: severity, id: px ? (ushort)7 : (ushort)0, listOnly: true);
+                Assert.IsNotNull(suffix, raw);
+            }
+
+            Assert.IsNull(new Fixture().Translate("Hardware fault: Camera capture disabled\t", severity: 4, listOnly: true));
+        });
+
+        [TestMethod]
+        public void NumericStatusTextKeepsWireValuesAndUnits() => InCulture("zh-CN", () =>
+        {
+            var cases = new[]
+            {
+                (false, 2, "PreArm: GPS positions differ by 23.4m", "解锁前：GPS 位置相差 23.4m"),
+                (false, 2, "PreArm: GPS and AHRS differ by 23.4m", "解锁前：GPS 与 AHRS 位置相差 23.4m"),
+                (false, 2, "PreArm: Check mag field:  120, max 950, min 100", "解锁前：检查磁场读数  120，最大值 950，最小值 100"),
+                (false, 2, "PreArm: Check mag field (xy diff:42>30)", "解锁前：检查磁场：XY 差值 42 > 30"),
+                (false, 2, "PreArm: Check mag field (z diff:42>30)", "解锁前：检查磁场：Z 差值 42 > 30"),
+                (false, 2, "PreArm: Main loop slow (25Hz < 100Hz)", "解锁前：主循环频率过低（25Hz < 100Hz）"),
+                (false, 2, "PreArm: Board (4.3v) out of range 4.5-5.5v", "解锁前：飞控板电压 4.3v 超出 4.5-5.5v 范围"),
+                (false, 2, "PreArm: Servo voltage to low (4.25v < 4.50v)", "解锁前：舵机供电电压过低（4.25v < 4.50v）"),
+                (false, 2, "Arm: GPS positions differ by 23.4m", "解锁：GPS 位置相差 23.4m"),
+                (false, 2, "Arm: GPS and AHRS differ by 23.4m", "解锁：GPS 与 AHRS 位置相差 23.4m"),
+                (false, 2, "Arm: Check mag field:  120, max 950, min 100", "解锁：检查磁场读数  120，最大值 950，最小值 100"),
+                (false, 2, "Arm: Check mag field (xy diff:42>30)", "解锁：检查磁场：XY 差值 42 > 30"),
+                (false, 2, "Arm: Check mag field (z diff:42>30)", "解锁：检查磁场：Z 差值 42 > 30"),
+                (false, 2, "Arm: Main loop slow (25Hz < 100Hz)", "解锁：主循环频率过低（25Hz < 100Hz）"),
+                (false, 2, "Arm: Board (4.3v) out of range 4.5-5.5v", "解锁：飞控板电压 4.3v 超出 4.5-5.5v 范围"),
+                (false, 2, "Arm: Servo voltage to low (4.25v < 4.50v)", "解锁：舵机供电电压过低（4.25v < 4.50v）"),
+                (true, 2, "Preflight Fail: Avionics Power low:   4.10 Volt", "预检失败：航空电子设备供电电压过低（  4.10 Volt）"),
+                (true, 2, "Preflight Fail: Avionics Power high:   4.10 Volt", "预检失败：航空电子设备供电电压过高（  4.10 Volt）"),
+                (true, 2, "Preflight Fail: CPU load too high: 92.0%", "预检失败：CPU 负载过高（92.0%）"),
+                (true, 2, "Preflight Fail: RAM usage too high: 92.0%", "预检失败：RAM 使用率过高（92.0%）"),
+                (true, 2, "Preflight Fail: Power redundancy not met: 1 of 2", "预检失败：供电冗余不足，已有 1 路，需要 2 路"),
+                (true, 2, "Preflight Fail: Found 0 compass (required: 2)", "预检失败：找到 0 个罗盘，需要 2 个"),
+                (true, 2, "Preflight Fail: Compasses 12° inconsistent", "预检失败：罗盘读数相差 12°"),
+                (true, 2, "Preflight Fail: Distance Sensor 3 missing", "预检失败：缺少测距传感器 3"),
+                (true, 2, "Preflight Fail: No valid distance sensor 3 data", "预检失败：测距传感器 3 无有效数据"),
+                (true, 2, "Preflight Fail: RC ERROR: RC18_MIN < 0", "预检失败：遥控器错误，RC18_MIN < 0"),
+                (true, 2, "Preflight Fail: RC ERROR: RC18_MAX > 2500", "预检失败：遥控器错误，RC18_MAX > 2500"),
+                (true, 2, "Preflight Fail: RC ERROR: RC2_TRIM < MIN (1200/1500)", "预检失败：遥控器错误，RC2_TRIM 低于 MIN（1200/1500）"),
+                (true, 2, "Preflight Fail: RC ERROR: RC2_TRIM > MAX (1200/1500)", "预检失败：遥控器错误，RC2_TRIM 高于 MAX（1200/1500）"),
+                (true, 4, "Approaching max flight time (system will RTL in 19 seconds)\t", "即将达到最长飞行时间，系统将在 19 秒后返航"),
+                (true, 4, "Approaching max flight time (system will RTL in 19 minutes)\t", "即将达到最长飞行时间，系统将在 19 分钟后返航"),
+                (true, 6, "Using default takeoff altitude: 2.5 m\t", "使用默认起飞高度：2.5 m"),
+                (true, 2, "Unsupported ARM_DISARM param: -1.250\t", "不支持的 ARM_DISARM 参数：-1.250"),
+                (true, 2, "Arm auth: Denied, waypoint 9 have a invalid value", "解锁授权被拒绝：航点 9 的值无效"),
+            };
+            foreach (var item in cases)
+            {
+                var fixture = item.Item1 ? Px4() : new Fixture();
+                var suffix = item.Item3.Length > 50 ? fixture.TranslateAssembled(item.Item3, (byte)item.Item2) :
+                    fixture.Translate(item.Item3, severity: (byte)item.Item2,
+                        id: item.Item1 ? (ushort)7 : (ushort)0, listOnly: true);
+                Assert.AreEqual(item.Item4, suffix, item.Item3);
+            }
+
+            Assert.IsNull(Px4().Translate("Preflight Fail: RC ERROR: RC19_MAX > 2500", severity: 2, listOnly: true));
+            Assert.IsNull(Px4().Translate("Preflight Fail: CPU load too high: 100.1%", severity: 2, listOnly: true));
+            Assert.IsNull(new Fixture().Translate("PreArm: GPS positions differ by 23,4m", severity: 2, listOnly: true));
+        });
+
+        [TestMethod]
+        public void ReviewedFlightfeedbackMessagesPreserveSourceAndWireSeverity() => InCulture("zh-CN", () =>
+        {
+            var cases = new[]
+            {
+                ("PreArm: RC not found", 2, "Copter"),
+                ("Arm: RC not found", 2, "Copter"),
+                ("PreArm: Altitude disparity", 2, "Copter"),
+                ("Arm: Altitude disparity", 2, "Copter"),
+                ("PreArm: EKF attitude is bad", 2, "Copter"),
+                ("Arm: EKF attitude is bad", 2, "Copter"),
+                ("PreArm: Check FS_THR_VALUE", 2, "Copter"),
+                ("Arm: Check FS_THR_VALUE", 2, "Copter"),
+                ("PreArm: Check ACRO_BAL_ROLL/PITCH", 2, "Copter"),
+                ("Arm: Check ACRO_BAL_ROLL/PITCH", 2, "Copter"),
+                ("PreArm: Check PILOT_SPD_UP", 2, "Copter"),
+                ("Arm: Check PILOT_SPD_UP", 2, "Copter"),
+                ("PreArm: Motor Interlock not configured", 2, "Copter"),
+                ("Arm: Motor Interlock not configured", 2, "Copter"),
+                ("PreArm: Invalid MultiCopter FRAME_CLASS", 2, "Copter"),
+                ("Arm: Invalid MultiCopter FRAME_CLASS", 2, "Copter"),
+                ("PreArm: High GPS HDOP", 2, "Copter"),
+                ("Arm: High GPS HDOP", 2, "Copter"),
+                ("PreArm: Leaning", 2, "Copter"),
+                ("Arm: Leaning", 2, "Copter"),
+                ("PreArm: Invalid THR_FS_VALUE for rev throttle", 2, "Plane"),
+                ("Arm: Invalid THR_FS_VALUE for rev throttle", 2, "Plane"),
+                ("PreArm: In landing sequence", 2, "Plane"),
+                ("Arm: In landing sequence", 2, "Plane"),
+                ("PreArm: Duplicate Aux Switch Options", 2, "Copter"),
+                ("PreArm: Duplicate Aux Switch Options", 2, "Plane"),
+                ("Arm: Duplicate Aux Switch Options", 2, "Copter"),
+                ("Arm: Duplicate Aux Switch Options", 2, "Plane"),
+                ("PreArm: Auxiliary authorisation refused", 2, "Copter"),
+                ("PreArm: Auxiliary authorisation refused", 2, "Plane"),
+                ("Arm: Auxiliary authorisation refused", 2, "Copter"),
+                ("Arm: Auxiliary authorisation refused", 2, "Plane"),
+                ("PreArm: Waiting for auxiliary authorisation", 2, "Copter"),
+                ("PreArm: Waiting for auxiliary authorisation", 2, "Plane"),
+                ("Arm: Waiting for auxiliary authorisation", 2, "Copter"),
+                ("Arm: Waiting for auxiliary authorisation", 2, "Plane"),
+                ("PreArm: GPS_AUTO_SWITCH==2 but no blending", 2, "Copter"),
+                ("PreArm: GPS_AUTO_SWITCH==2 but no blending", 2, "Plane"),
+                ("Arm: GPS_AUTO_SWITCH==2 but no blending", 2, "Copter"),
+                ("Arm: GPS_AUTO_SWITCH==2 but no blending", 2, "Plane"),
+            };
+            foreach (var item in cases)
+            {
+                var raw = item.Item1;
+                var severity = (byte)item.Item2;
+                bool px = item.Item3 == "Quadrotor";
+                var fixture = px ? Px4() :
+                    item.Item3 == "Copter" ? new Fixture(vehicle: 2) :
+                    item.Item3 == "Rover" ? new Fixture(vehicle: 10, hash: "fb773567", version: 0x040702ff) :
+                    item.Item3 == "Tracker" ? new Fixture(vehicle: 5, hash: "dbe79216", version: 0x040701ff) :
+                    new Fixture();
+                var suffix = raw.Length > 50 ? fixture.TranslateAssembled(raw, severity) :
+                    fixture.Translate(raw, severity: severity, id: px ? (ushort)7 : (ushort)0, listOnly: true);
+                Assert.IsNotNull(suffix, raw);
+            }
+
+            Assert.IsNull(Px4().Translate("PreArm: RC not found", severity: 2, listOnly: true));
+            Assert.IsNull(new Fixture().Translate("PreArm: RC not found", severity: 2, listOnly: true));
+            Assert.IsNull(new Fixture(vehicle: 2).Translate("PreArm: RC not found", severity: 7, listOnly: true));
+        });
+
+        [TestMethod]
+        public void Px4FlightStatusTextKeepsWireValuesAndUnits() => InCulture("zh-CN", () =>
+        {
+            var cases = new[]
+            {
+                (true, 6, "Arm auth: Authorized for the next 30 seconds", "解锁授权在接下来的 30 秒内有效"),
+                (true, 2, "command denied during calibration: 245\t", "正在校准，命令 245 被拒绝"),
+                (true, 2, "Accel 2 clipping, not safe to fly!\t", "加速度计 2 读数超量程，无法安全飞行！"),
+                (true, 2, "Gyro 2 clipping, not safe to fly!\t", "陀螺仪 2 读数超量程，无法安全飞行！"),
+                (true, 2, "[logger] Not logging; SD almost full: 12 MiB\t", "[logger] 未记录日志，SD 卡空间即将用尽（12 MiB）"),
+                (true, 2, "Mission storage: Unable to read from storage, type: 2\t", "任务存储：无法读取，类型 2"),
+                (true, 2, "Mission rejected: item 4: unsupported cmd: 543\t", "任务被拒绝：第 4 项的命令 543 不受支持"),
+                (true, 2, "Geofence violation for waypoint 12\t", "航点 12 超出地理围栏"),
+                (true, 2, "First waypoint far away from home: 1250m. Correct mission loaded?\t", "首个航点距 HOME 点 1250m，距离过远。是否已加载正确的任务？"),
+                (true, 2, "Distance between waypoint and gate too close: 0 meters\t", "航点与航门距离过近：0 米"),
+                (true, 6, "Climb to 43.2 meters above home\t", "爬升至 HOME 点上方 43.2 米"),
+                (true, 6, "Holding at 30 m above landing waypoint.\t", "在着陆航点上方 30 m 保持"),
+                (true, 6, "RTL: start return at 123 m (42 m above destination)\t", "返航：从 123 m 高度开始返航（高于目的地 42 m）"),
+                (true, 6, "RTL Mission land: climb to 125 m\t", "返航任务着陆：爬升至 125 m"),
+            };
+            foreach (var item in cases)
+            {
+                var fixture = item.Item1 ? Px4() : new Fixture();
+                var suffix = item.Item3.Length > 50 ? fixture.TranslateAssembled(item.Item3, (byte)item.Item2) :
+                    fixture.Translate(item.Item3, severity: (byte)item.Item2,
+                        id: item.Item1 ? (ushort)7 : (ushort)0, listOnly: true);
+                Assert.AreEqual(item.Item4, suffix, item.Item3);
+            }
+
+            Assert.IsNull(Px4().Translate("Accel 4 clipping, not safe to fly!\t", severity: 2, listOnly: true));
+            Assert.IsNull(Px4().Translate("[logger] Not logging; SD almost full: 50 MiB\t", severity: 2, listOnly: true));
+            Assert.IsNull(new Fixture().Translate("Geofence violation for waypoint 12\t", severity: 2, listOnly: true));
+        });
+
+        [TestMethod]
+        public void ReviewedApmodesMessagesPreserveSourceAndWireSeverity() => InCulture("zh-CN", () =>
+        {
+            var cases = new[]
+            {
+                ("bad do_loiter_to_alt", 6, "Copter"),
+                ("Set FOLL_ENABLE = 1", 4, "Copter"),
+                ("No axis selected, SID_AXIS = 0", 4, "Copter"),
+                ("Aircraft must be flying", 4, "Copter"),
+                ("Axis requires manual throttle", 4, "Copter"),
+                ("Axis requires switch from Loiter", 4, "Copter"),
+                ("waiting for throw", 6, "Copter"),
+                ("throw detected - spooling motors", 6, "Copter"),
+                ("throttle is unlimited - uprighting", 6, "Copter"),
+                ("uprighted - controlling height", 6, "Copter"),
+                ("height achieved - controlling position", 6, "Copter"),
+                ("Motor Test: cancelled", 6, "Copter"),
+                ("Motor Test: cancelled", 6, "Plane"),
+                ("starting motor test", 6, "Copter"),
+                ("finished motor test", 6, "Copter"),
+                ("Locate Copter alarm", 5, "Copter"),
+                ("Crow Flaps Disabled", 6, "Plane"),
+                ("Progressive Crow Flaps", 6, "Plane"),
+                ("Normal Crow Flaps", 6, "Plane"),
+                ("In landing sequence: mission reset", 6, "Plane"),
+                ("Soaring: Outside SOAR_MAX_RADIUS, RTL", 6, "Plane"),
+                ("Must be disarmed for motor test", 6, "Plane"),
+                ("SystemID: No axis selected", 4, "Plane"),
+                ("SystemID: Axis not supported in Plane", 4, "Plane"),
+                ("SystemID: must be armed", 4, "Plane"),
+                ("SystemID stopped", 6, "Plane"),
+                ("QAssist: Force enabled", 6, "Plane"),
+                ("QAssist: Enabled", 6, "Plane"),
+                ("QAssist: Disabled", 6, "Plane"),
+                ("Starting VTOL land approach path", 6, "Plane"),
+                ("Transition FW done", 6, "Plane"),
+                ("Transition airspeed wait", 6, "Plane"),
+                ("Transition done", 6, "Plane"),
+                ("VTOL not available", 5, "Plane"),
+                ("VTOL transition only in AUTO", 5, "Plane"),
+                ("Entered VTOL mode", 5, "Plane"),
+                ("Exited VTOL mode", 5, "Plane"),
+                ("Invalid VTOL mode", 5, "Plane"),
+                ("Land descend started", 6, "Plane"),
+                ("Land final started", 6, "Plane"),
+                ("Transition VTOL done, zero throttle", 6, "Plane"),
+                ("Transition VTOL done", 6, "Plane"),
+                ("User Takeoff only in GUIDED mode", 6, "Plane"),
+                ("Must be armed for takeoff", 6, "Plane"),
+                ("Already flying - no takeoff", 6, "Plane"),
+            };
+            foreach (var item in cases)
+            {
+                var raw = item.Item1;
+                var severity = (byte)item.Item2;
+                bool px = item.Item3 == "Quadrotor";
+                var fixture = px ? Px4() :
+                    item.Item3 == "Copter" ? new Fixture(vehicle: 2) :
+                    item.Item3 == "Rover" ? new Fixture(vehicle: 10, hash: "fb773567", version: 0x040702ff) :
+                    item.Item3 == "Tracker" ? new Fixture(vehicle: 5, hash: "dbe79216", version: 0x040701ff) :
+                    new Fixture();
+                var suffix = raw.Length > 50 ? fixture.TranslateAssembled(raw, severity) :
+                    fixture.Translate(raw, severity: severity, id: px ? (ushort)7 : (ushort)0, listOnly: true);
+                Assert.IsNotNull(suffix, raw);
+            }
+
+            Assert.IsNull(Px4().Translate("bad do_loiter_to_alt", severity: 6, listOnly: true));
+        });
+
+        [TestMethod]
+        public void Px4FeedbackKeepsKnownStatesAndProtocolValues() => InCulture("zh-CN", () =>
+        {
+            var cases = new[]
+            {
+                (true, 2, "Obstacle message received in unsupported frame 9\t", "收到使用不受支持坐标系 9 的障碍物消息"),
+                (true, 2, "SET_POSITION_TARGET_LOCAL_NED coordinate frame 15 unsupported\t", "SET_POSITION_TARGET_LOCAL_NED 使用了不受支持的坐标系 15"),
+                (true, 2, "SET_POSITION_TARGET_GLOBAL_INT invalid coordinate frame 12\t", "SET_POSITION_TARGET_GLOBAL_INT 的坐标系 12 无效"),
+                (true, 2, "ODOMETRY: estimator_type 9 unsupported\t", "ODOMETRY 不支持估计器类型 estimator_type 9"),
+                (true, 2, "Landing target: coordinate frame 12 unsupported\t", "着陆目标使用了不受支持的坐标系 12"),
+                (true, 2, "Mission rejected: No home pos, WP 9 uses rel alt\t", "任务被拒绝：HOME 点未设置，航点 9 使用相对高度"),
+                (true, 2, "Mission rejected: starts with landing\t", "任务被拒绝：第一项为着陆"),
+                (true, 2, "Switching to Hold is currently not available\t", "当前无法切换到 Hold 模式"),
+                (true, 6, "Kill engaged\t", "电机急停已启用"),
+                (true, 2, "Kill engaged\t", "电机急停已启用"),
+                (true, 2, "[cal] calibration cancelled", "[cal] 校准已取消"),
+                (true, 6, "Armed by Stick gesture\t", "因摇杆手势而解锁"),
+                (true, 6, "Disarmed by Stick gesture\t", "因摇杆手势而上锁"),
+                (true, 6, "Armed by RC switch\t", "因遥控器开关而解锁"),
+                (true, 6, "Disarmed by RC switch\t", "因遥控器开关而上锁"),
+                (true, 6, "Armed by internal command\t", "因内部命令而解锁"),
+                (true, 6, "Disarmed by internal command\t", "因内部命令而上锁"),
+                (true, 6, "Armed by external command\t", "因外部命令而解锁"),
+                (true, 6, "Disarmed by external command\t", "因外部命令而上锁"),
+                (true, 6, "Armed by RC (button)\t", "因遥控器按钮而解锁"),
+                (true, 6, "Disarmed by RC (button)\t", "因遥控器按钮而上锁"),
+                (true, 6, "Armed by mission start\t", "因任务启动而解锁"),
+                (true, 6, "Disarmed by landing\t", "因着陆而上锁"),
+                (true, 6, "Disarmed by auto preflight disarming\t", "因预检自动上锁而上锁"),
+                (true, 6, "Disarmed by kill-switch\t", "因电机急停开关而上锁"),
+                (true, 6, "Disarmed by lockdown\t", "因锁定状态而上锁"),
+                (true, 6, "Disarmed by failsafe\t", "因失效保护而上锁"),
+            };
+            foreach (var item in cases)
+            {
+                var fixture = item.Item1 ? Px4() : new Fixture();
+                var suffix = item.Item3.Length > 50 ? fixture.TranslateAssembled(item.Item3, (byte)item.Item2) :
+                    fixture.Translate(item.Item3, severity: (byte)item.Item2,
+                        id: item.Item1 ? (ushort)7 : (ushort)0, listOnly: true);
+                Assert.AreEqual(item.Item4, suffix, item.Item3);
+            }
+
+            Assert.IsNull(Px4().Translate("ODOMETRY: estimator_type 256 unsupported\t", severity: 2, listOnly: true));
+            Assert.IsNull(Px4().Translate("Switching to Unlisted is currently not available\t", severity: 2, listOnly: true));
+            Assert.IsNull(Px4().Translate("Armed by landing\t", severity: 6, listOnly: true));
+            Assert.IsNull(Px4().Translate("Kill engaged\t", severity: 7, listOnly: true));
+            Assert.IsNull(new Fixture().Translate("Kill engaged\t", severity: 2, listOnly: true));
+        });
+
+        [TestMethod]
+        public void Px4LocalEstimatorPreservesSeverityPaddingAndValues() => InCulture("zh-CN", () =>
+        {
+            var cases = new[]
+            {
+                (true, 6, "[lpe] Downward-facing Lidar detected with ID 2", "[lpe] 检测到向下的激光测距仪，编号 2"),
+                (true, 6, "[lpe] Downward-facing Sonar detected with ID 2", "[lpe] 检测到向下的超声波测距仪，编号 2"),
+                (true, 6, "[lpe] reinit x, x(3) not finite", "[lpe] 重新初始化状态向量 x，x(3) 不是有限值"),
+                (true, 6, "[lpe] reinit x", "[lpe] 重新初始化状态向量 x"),
+                (true, 6, "[lpe] reinit P (3, 2) not finite", "[lpe] 重新初始化协方差矩阵 P，P(3, 2) 不是有限值"),
+                (true, 6, "[lpe] reinit P (3, 2) negative", "[lpe] 重新初始化协方差矩阵 P，P(3, 2) 为负数"),
+                (true, 6, "[lpe] delayed data old:   0.5625", "[lpe] 延迟数据过旧：  0.5625 s"),
+                (true, 6, "[lpe] global origin init (parameter) : lat  12.34 lon  34.56 alt  55.2 m", "[lpe] 使用参数初始化全局原点：纬度  12.34，经度  34.56，高度  55.2 m"),
+                (true, 6, "[lpe] global origin init (gps) : lat  12.34 lon  34.56 alt  55.2 m", "[lpe] 使用GPS初始化全局原点：纬度  12.34，经度  34.56，高度  55.2 m"),
+                (true, 6, "[lpe] global origin init (mocap) : lat  12.34 lon  34.56 alt  55.2 m", "[lpe] 使用动作捕捉初始化全局原点：纬度  12.34，经度  34.56，高度  55.2 m"),
+                (true, 6, "[lpe] global origin init (vision) : lat  12.34 lon  34.56 alt  55.2 m", "[lpe] 使用视觉初始化全局原点：纬度  12.34，经度  34.56，高度  55.2 m"),
+                (true, 6, "[lpe] baro init 250 m std 40 cm", "[lpe] 气压计初始化：250 m，标准差 40 cm"),
+                (true, 2, "[lpe] baro fault, r  2.20 m, beta 32.45", "[lpe] 气压计故障：残差 r  2.20 m，beta 32.45"),
+                (true, 6, "[lpe] flow init: quality 112 std 12", "[lpe] 光流初始化：质量 112，标准差 12"),
+                (true, 6, "[lpe] lidar init: mean 112 cm stddev 12 cm", "[lpe] 激光测距初始化：平均值 112 cm，标准差 12 cm"),
+                (true, 6, "[lpe] flow fault,  beta  2.20", "[lpe] 光流故障，beta  2.20"),
+                (true, 6, "[lpe] land fault,  beta  2.20", "[lpe] 着陆检测故障，beta  2.20"),
+                (true, 6, "[lpe] lidar fault,  beta  2.20", "[lpe] 激光测距故障，beta  2.20"),
+                (true, 6, "[lpe] sonar fault,  beta  2.20", "[lpe] 超声波测距故障，beta  2.20"),
+                (true, 6, "[lpe] vision position fault, beta  2.20", "[lpe] 视觉定位故障，beta  2.20"),
+                (true, 6, "Landing target fault, beta  2.20", "着陆目标数据异常，beta  2.20"),
+                (true, 6, "[lpe] baro OK", "[lpe] 气压计恢复正常"),
+                (true, 6, "[lpe] flow OK", "[lpe] 光流恢复正常"),
+                (true, 6, "[lpe] GPS OK", "[lpe] GPS恢复正常"),
+                (true, 6, "[lpe] land OK", "[lpe] 着陆检测恢复正常"),
+                (true, 6, "[lpe] lidar OK", "[lpe] 激光测距恢复正常"),
+                (true, 6, "[lpe] vision position OK", "[lpe] 视觉定位恢复正常"),
+                (true, 6, "[lpe] baro timeout ", "[lpe] 气压计数据超时"),
+                (true, 2, "[lpe] flow timeout ", "[lpe] 光流数据超时"),
+                (true, 2, "[lpe] GPS timeout ", "[lpe] GPS数据超时"),
+                (true, 6, "[lpe] land timeout ", "[lpe] 着陆检测数据超时"),
+                (true, 6, "[lpe] lidar timeout ", "[lpe] 激光测距数据超时"),
+                (true, 6, "[lpe] mocap timeout ", "[lpe] 动作捕捉数据超时"),
+                (true, 6, "[lpe] sonar timeout ", "[lpe] 超声波测距数据超时"),
+                (true, 2, "[lpe] vision position timeout ", "[lpe] 视觉定位数据超时"),
+                (true, 6, "[lpe] land init", "[lpe] 初始化着陆检测"),
+                (true, 6, "[lpe] sonar init std > min", "[lpe] 超声波测距初始化：标准差大于最小值"),
+                (true, 6, "[lpe] sonar init timeout ", "[lpe] 超声波测距初始化超时"),
+                (true, 6, "Landing target init", "初始化着陆目标"),
+                (true, 6, "Landing target OK", "着陆目标数据恢复正常"),
+                (true, 6, "Landing target timeout", "着陆目标数据超时"),
+                (true, 6, "[lpe] mocap position init:  2.20,  2.20,  2.20 m std  2.20,  2.20,  2.20 m", "[lpe] 初始化动作捕捉位置： 2.20,  2.20,  2.20 m，标准差  2.20,  2.20,  2.20 m"),
+                (true, 6, "[lpe] mocap data invalid. eph: 1.234567 epv: 2.345678", "[lpe] 动作捕捉数据无效：eph 1.234567，epv 2.345678"),
+                (true, 6, "[lpe] vision position init:  2.20  2.20  2.20 m std  2.20  2.20  2.20 m", "[lpe] 初始化视觉位置： 2.20  2.20  2.20 m，标准差  2.20  2.20  2.20 m"),
+                (true, 6, "[lpe] vision data invalid. eph: 1.234567 epv: 2.345678", "[lpe] 视觉数据无效：eph 1.234567，epv 2.345678"),
+                (true, 2, "[lpe] gps fault   3   3   3   3   3   3", "[lpe] GPS 故障：  3   3   3   3   3   3"),
+            };
+            foreach (var item in cases)
+            {
+                var fixture = item.Item1 ? Px4() : new Fixture();
+                var suffix = item.Item3.Length > 50 ? fixture.TranslateAssembled(item.Item3, (byte)item.Item2) :
+                    fixture.Translate(item.Item3, severity: (byte)item.Item2,
+                        id: item.Item1 ? (ushort)7 : (ushort)0, listOnly: true);
+                Assert.AreEqual(item.Item4, suffix, item.Item3);
+            }
+
+            Assert.IsNull(Px4().Translate("[lpe] baro OK", severity: 2, listOnly: true));
+            Assert.IsNull(Px4().Translate("[lpe] baro timeout", severity: 6, listOnly: true));
+            Assert.IsNull(Px4().Translate("[lpe] Downward-facing Lidar detected with ID 4", severity: 6, listOnly: true));
+            Assert.IsNull(new Fixture().Translate("[lpe] baro OK", severity: 6, listOnly: true));
+        });
+
+        [TestMethod]
+        public void ReviewedArduPilotFramesKeepDedicatedListScope() => InCulture("zh-CN", () =>
+        {
+            const string copter = "PreArm: RC not found";
+            const string plane = "Transition FW done";
+            const string oldPlane = "GPS 1: probing for u-blox at 230400 baud";
+            foreach (var type in new[] { MAVLink.MAV_TYPE.TRICOPTER, MAVLink.MAV_TYPE.HEXAROTOR, MAVLink.MAV_TYPE.OCTOROTOR })
+            {
+                var fixture = new Fixture(vehicle: (byte)type);
+                Assert.AreEqual("解锁前：未检测到遥控输入", fixture.Translate(copter, severity: 2, listOnly: true));
+                Assert.IsNull(fixture.Translate(plane, listOnly: true));
+            }
+
+            foreach (var type in new[] { MAVLink.MAV_TYPE.VTOL_DUOROTOR, MAVLink.MAV_TYPE.VTOL_QUADROTOR,
+                MAVLink.MAV_TYPE.VTOL_TILTROTOR })
+            {
+                var fixture = new Fixture(vehicle: (byte)type, hash: "fb773567", version: 0x040702ff);
+                Assert.AreEqual("已完成向固定翼的转换", fixture.Translate(plane, listOnly: true));
+                Assert.IsNull(fixture.Translate(copter, severity: 2, listOnly: true));
+                Assert.IsNull(new Fixture(vehicle: (byte)type).Translate(oldPlane, listOnly: true));
+            }
+
+            var conflicting = new Fixture(vehicle: (byte)MAVLink.MAV_TYPE.HEXAROTOR);
+            conflicting.ObserveHeartbeat(autopilot: 3, vehicle: (byte)MAVLink.MAV_TYPE.OCTOROTOR);
+            Assert.IsNull(conflicting.Translate(copter, severity: 2, listOnly: true));
+            Assert.IsNull(new Fixture(vehicle: (byte)MAVLink.MAV_TYPE.HEXAROTOR, hash: "dbe79216", version: 0x040701ff)
+                .Translate(copter, severity: 2, listOnly: true));
+            Assert.IsNull(new Fixture(vehicle: (byte)MAVLink.MAV_TYPE.HELICOPTER).Translate(copter, severity: 2, listOnly: true));
+            Assert.IsNull(new Fixture(autopilot: 12, vehicle: (byte)MAVLink.MAV_TYPE.HEXAROTOR)
+                .Translate(copter, severity: 2, listOnly: true));
+        });
+
+        [TestMethod]
+        public void DisplayCatalogUsesExactIdentityAndKeepsSpeechScope() => InCulture("zh-CN", () =>
+        {
+            const string plane = "PreArm: Quadplane enabled but not running";
+            const string copter = "Arm: Safety Switch";
+            const string proximity = "PreArm: Proximity 17 deg, 0.42m (want > 0.6m)";
+            const string airspeed = "Arm: AIRSPEED_MIN too low (1 < 5)";
+            const string oldShared = "Calibrating barometer";
+            var identity = MAVLink.MAV_TYPE.VTOL_QUADROTOR;
+            var planeCases = new[]
+            {
+                (plane, (byte)2, (byte)1, "解锁前：已启用 QuadPlane，但其功能未运行"),
+                (airspeed, (byte)2, (byte)1, "解锁：AIRSPEED_MIN 过低（1 < 5）"),
+                (plane, (byte)7, (byte)1, null),
+                (plane, (byte)2, (byte)2, null),
+                (copter, (byte)2, (byte)1, null),
+                (oldShared, (byte)6, (byte)1, "正在校准气压计"),
+            };
+            CheckDisplayPlayback(identity, 0x040703ff, "d9c5097c", planeCases);
+            CheckDisplayPlayback(identity, 0x040703ff, "d9c5097d",
+                new[] { (plane, (byte)2, (byte)1, (string)null) });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HEXAROTOR, 0x040702ff, "fb773567", new[]
+            {
+                (copter, (byte)2, (byte)1, "解锁：安全开关尚未解除"),
+                (proximity, (byte)2, (byte)1, "解锁前：方向 17° 有障碍物，距离 0.42m（要求大于 0.6m）"),
+                (proximity.Replace("0.42", "0,42"), (byte)2, (byte)1, null),
+                ("PreArm: Safety Switch", (byte)2, (byte)1, null),
+            });
+            InCulture("zh-Hans", () => CheckDisplayPlayback(identity, 0x040703ff, "d9c5097c",
+                new[] { (plane, (byte)2, (byte)1, (string)null) }));
+            InCulture("en-US", () => CheckDisplayPlayback(identity, 0x040703ff, "d9c5097c",
+                new[] { (plane, (byte)2, (byte)1, (string)null) }));
+        });
+
+        private static void CheckDisplayPlayback(MAVLink.MAV_TYPE vehicle, uint version, string hash,
+            (string Raw, byte Severity, byte Component, string Display)[] cases)
+        {
+            using (var tlog = new MemoryStream())
+            {
+                var codec = new MAVLink.MavlinkParse();
+                long micros = 1700000000000000;
+                void Write(MAVLink.MAVLINK_MSG_ID id, object payload, byte component = 1)
+                {
+                    var stamp = BitConverter.GetBytes(micros++);
+                    if (BitConverter.IsLittleEndian)
+                        Array.Reverse(stamp);
+                    tlog.Write(stamp, 0, stamp.Length);
+                    var bytes = codec.GenerateMAVLinkPacket20(id, payload, sysid: 1, compid: component);
+                    tlog.Write(bytes, 0, bytes.Length);
+                }
+
+                Write(MAVLink.MAVLINK_MSG_ID.HEARTBEAT, new MAVLink.mavlink_heartbeat_t { autopilot = 3, type = (byte)vehicle });
+                Write(MAVLink.MAVLINK_MSG_ID.AUTOPILOT_VERSION, new MAVLink.mavlink_autopilot_version_t
+                {
+                    flight_sw_version = version, flight_custom_version = Encoding.ASCII.GetBytes(hash),
+                    middleware_custom_version = new byte[8], os_custom_version = new byte[8], uid2 = new byte[18]
+                });
+                var frameCounts = new Queue<int>();
+                ushort nextId = 1;
+                foreach (var item in cases)
+                {
+                    var encoded = Encoding.UTF8.GetBytes(item.Raw);
+                    ushort id = encoded.Length > 50 ? nextId++ : (ushort)0;
+                    int count = id == 0 ? 1 : encoded.Length / 50 + 1;
+                    frameCounts.Enqueue(count);
+                    for (byte seq = 0; seq < count; seq++)
+                    {
+                        var content = new byte[50];
+                        Array.Copy(encoded, seq * 50, content, 0, Math.Min(content.Length, encoded.Length - seq * 50));
+                        Write(MAVLink.MAVLINK_MSG_ID.STATUSTEXT, new MAVLink.mavlink_statustext_t
+                        {
+                            text = content, severity = item.Severity, id = id, chunk_seq = seq
+                        }, item.Component);
+                    }
+                }
+
+                tlog.Position = 0;
+                using (var receiver = new MissionPlanner.MAVLinkInterface(tlog))
+                {
+                    const BindingFlags privateInstance = BindingFlags.Instance | BindingFlags.NonPublic;
+                    var proof = receiver.GetType().GetField("firmwareSpeechProof", privateInstance).GetValue(receiver);
+                    var speech = proof.GetType().GetMethod("TranslateStatusText", privateInstance);
+                    receiver.readPacket();
+                    receiver.readPacket();
+                    foreach (var item in cases)
+                    {
+                        int frames = frameCounts.Dequeue();
+                        for (int i = 0; i < frames; i++)
+                            receiver.readPacket();
+                        var rows = receiver.MAVlist[1, item.Component].cs.messages;
+                        var row = rows[rows.Count - 1];
+                        Assert.AreEqual(item.Raw, row.message);
+                        Assert.AreEqual(item.Severity, row.severity);
+                        Assert.AreEqual(item.Display, receiver.MessagesDisplaySuffix(rows, row), item.Raw);
+                        if (item.Raw == "Calibrating barometer")
+                            Assert.AreEqual(item.Display, speech.Invoke(proof, new object[] { 1u, item.Severity, item.Raw }));
+                        else
+                            Assert.IsNull(speech.Invoke(proof, new object[] { 1u, item.Severity, item.Raw }));
+                    }
+                }
+            }
+        }
+
+        [TestMethod]
+        public void DisplayCatalogKeepsPlaneAndCopterFlightProgressValues() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Reached waypoint #17 dist 3m", (byte)6, (byte)1, "已到达航点 #17，距离 3m"),
+                ("Holding course 1700 at 7.4m/s (-3.2)", (byte)6, (byte)1,
+                    "保持航向 1700（百分之一度），地速 7.4m/s，航向误差 -3.2°"),
+                ("Landing aborted, climbing to 25m", (byte)5, (byte)1, "着陆已中止，正在爬升至 25m"),
+                ("Land complete", (byte)6, (byte)1, "着陆完成"),
+                ("Reached waypoint #17 dist -3m", (byte)6, (byte)1, (string)null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_TILTROTOR, 0x040702ff, "fb773567", new[]
+            {
+                ("VTOL approach d=45.2", (byte)6, (byte)1, "VTOL 进近，距离 d=45.2"),
+                ("Mission: starting circle 1/3", (byte)6, (byte)1, (string)null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.TRICOPTER, 0x040702ff, "fb773567", new[]
+            {
+                ("Mission: starting circle 1/3", (byte)6, (byte)1, "任务：开始第 1/3 圈"),
+                ("SystemID Starting: axis=3", (byte)6, (byte)1, "系统辨识开始：轴编号 3"),
+                ("Land complete", (byte)6, (byte)1, (string)null),
+            });
+        });
+
+        [TestMethod]
+        public void DisplayCatalogKeepsHardwareCalibrationAndFaultScope() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("ESC calibration: Auto calibration", (byte)6, (byte)1, "电调校准：自动校准"),
+                ("LTC2946: Failed to configure device", (byte)4, (byte)1, "LTC2946：设备配置失败"),
+                ("u-blox supports L5 Band", (byte)6, (byte)1, "u-blox 支持 L5 频段"),
+                ("TFS20L: No response from sensor", (byte)4, (byte)1, (string)null),
+                ("Failed", (byte)5, (byte)1, (string)null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_DUOROTOR, 0x040702ff, "fb773567", new[]
+            {
+                ("Starting ESC calibration", (byte)6, (byte)1, "正在开始电调校准"),
+                ("PreArm: VTOL Fwd Throttle is not zero", (byte)2, (byte)1, "解锁前：VTOL 前向油门未归零"),
+                ("ESC calibration: Auto calibration", (byte)6, (byte)1, (string)null),
+            });
+        });
+
+        [TestMethod]
+        public void DisplayCatalogKeepsSharedMissionAndConnectionScope() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Landing abort sequence start", (byte)6, (byte)1, "已启动着陆中止序列"),
+                ("Passthru timed out", (byte)6, (byte)1, "串口直通已超时"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040702ff, "fb773567", new[]
+            {
+                ("Clearing Mission", (byte)6, (byte)1, "正在清除任务"),
+                ("Landing abort sequence start", (byte)6, (byte)1, (string)null),
+                ("Passthru timed out", (byte)6, (byte)1, "串口直通已超时"),
+            });
+        });
+
+        [TestMethod]
+        public void DisplayCatalogKeepsRoverAndSubMessageFamiliesSeparate() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Crash: Going to HOLD", (byte)0, (byte)1, "已触发碰撞保护：正在切换至 HOLD"),
+                ("Reached waypoint #8. Loiter for 12 seconds", (byte)6, (byte)1, "已到达航点 #8，将在此驻留 12 秒"),
+                ("Reached waypoint #-8", (byte)6, (byte)1, (string)null),
+                ("#Input Hold Set", (byte)6, (byte)1, (string)null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097c", new[]
+            {
+                ("#Input Hold Set", (byte)6, (byte)1, "#输入保持已设置"),
+                ("bad throttle type 2.25", (byte)4, (byte)1, "油门类型 2.25 无效"),
+                ("Reached waypoint #8", (byte)6, (byte)1, (string)null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("#Input Hold Set", (byte)6, (byte)1, (string)null),
+                ("Reached waypoint #8", (byte)6, (byte)1, (string)null),
+            });
+        });
+
+        [TestMethod]
+        public void DisplayCatalogReusesVerifiedEarlierArduPilotSenders() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040507ff, "a6c06e8b", new[]
+            {
+                ("Pressure alt delta=-12.125000", (byte)6, (byte)1, "气压高度差：-12.125000"),
+                ("Pressure alt delta=-12.125", (byte)6, (byte)1, (string)null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040701ff, "dbe79216", new[]
+            {
+                ("Pressure alt delta=-12.125000", (byte)6, (byte)1, (string)null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040701ff, "dbe79216", new[]
+            {
+                ("Rangefinder engaged at 8.25m", (byte)6, (byte)1, "测距仪已介入，测距为 8.25m"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040700ff, "1511f271", new[]
+            {
+                ("Dock: Docking complete", (byte)6, (byte)1, "靠泊：已完成"),
+                ("Dock: Docking complete", (byte)5, (byte)1, (string)null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040507ff, "30257f01", new[]
+            {
+                ("Bad thrust read, trying to push the other way...", (byte)6, (byte)1,
+                    "推力读数异常，正在尝试向另一方向施力……"),
+            });
+        });
+
+        [TestMethod]
+        public void OtherPx4ReleasesUsePinnedSeveritySourceAndCompleteBody() => InCulture("zh-CN", () =>
+        {
+            const string oldGcs = "Preflight Fail: No connection to the ground control station\t";
+            const string newGcs = "Preflight Fail: No connection to the GCS";
+            const string pos = "Preflight Fail: horizontal position unstable";
+            const string high = "High ESC temperature. Reduce throttle!";
+            var v1154 = new byte[] { 0, 0, 0, 0xff, 0x07, 0x04, 0xc4, 0x99 };
+            var v1162 = new byte[] { 0, 0, 0, 0xfc, 0x5f, 0x45, 0xf0, 0x54 };
+            var v1180 = new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 };
+            var old = new Fixture(autopilot: 12, vehicle: 2, version: 0x010f04ff, binaryHash: v1154);
+            Assert.AreEqual("预检失败：未连接地面站", old.TranslateAssembled(oldGcs, 4));
+            Assert.IsNull(old.Translate(newGcs, severity: 4, id: 7, listOnly: true));
+            Assert.IsNull(old.Translate(pos, severity: 2, id: 7, listOnly: true));
+            Assert.IsNull(old.Translate(oldGcs.Substring(0, 50), severity: 4, id: 7, listOnly: true));
+
+            var middle = new Fixture(autopilot: 12, vehicle: 2, version: 0x011002ff, binaryHash: v1162);
+            Assert.IsNotNull(middle.Translate(pos, severity: 2, id: 7, listOnly: true));
+            Assert.IsNotNull(middle.Translate("Low battery\t", severity: 0, id: 7, listOnly: true));
+            Assert.IsNull(middle.Translate("Low battery\t", severity: 2, id: 7, listOnly: true));
+
+            var recent = new Fixture(autopilot: 12, vehicle: 2, version: 0x011200ff, binaryHash: v1180);
+            Assert.IsNotNull(recent.Translate(newGcs, severity: 4, id: 7, listOnly: true));
+            Assert.AreEqual("电调温度过高。请降低油门！", recent.Translate(high, severity: 4, id: 7, listOnly: true));
+            Assert.IsNull(recent.Translate(high, severity: 2, id: 7, listOnly: true));
+            Assert.IsNull(new Fixture(autopilot: 12, vehicle: 1, version: 0x011200ff, binaryHash: v1180)
+                .Translate(high, severity: 4, id: 7, listOnly: true));
+            var vendor = (byte[])v1180.Clone();
+            vendor[0] = 7;
+            Assert.IsNull(new Fixture(autopilot: 12, vehicle: 2, version: 0x011200ff, binaryHash: vendor)
+                .Translate(high, severity: 4, id: 7, listOnly: true));
+        });
+
+        [TestMethod]
+        public void DisplayCatalogAcceptsCompleteQuadPlaneChunksAndKeepsFullSingleFieldRaw() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("VTOL position1 v=24.5 d=1200000.5 h=45000.2 dc=22.1", (byte)6, (byte)1,
+                    "VTOL 定位阶段 1：地速 24.5，距离 1200000.5，对地高度 45000.2，目标接近速度 22.1"),
+                ("VTOL position1 v=24.5 d=120000.5 h=45000.2 dc=22.1", (byte)6, (byte)1, (string)null),
+                ("Pullup level roll bad r=-45.0 p=30.0", (byte)1, (byte)1,
+                    "拉起改平时横滚异常：横滚 -45.0°，俯仰 30.0°"),
+            });
+        });
+
+        [TestMethod]
+        public void DisplayCatalogUsesTheArmingPrefixActuallyEmittedByEachRelease() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040000ff, "49693540", new[]
+            {
+                ("PreArm: Safety Switch", (byte)2, (byte)1, "解锁前：安全开关尚未解除"),
+                ("PreArm: EKF compass variance", (byte)2, (byte)1, "解锁前：EKF 罗盘估计方差过大"),
+                ("Arm: Safety Switch", (byte)2, (byte)1, (string)null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.OCTOROTOR, 0x040404ff, "db53a28f", new[]
+            {
+                ("Arm: Safety Switch", (byte)2, (byte)1, "解锁：安全开关尚未解除"),
+                ("PreArm: Safety Switch", (byte)2, (byte)1, (string)null),
+                ("Arm: EKF position variance", (byte)2, (byte)1, "解锁：EKF 位置估计方差过大"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040507ff, "0358a9c2", new[]
+            {
+                ("PreArm: FS_LONG_TIMEOUT < FS_SHORT_TIMEOUT", (byte)2, (byte)1,
+                    "解锁前：FS_LONG_TIMEOUT 小于 FS_SHORT_TIMEOUT"),
+            });
+        });
+
+        [TestMethod]
+        public void DisplayCatalogReusesEarlierCopterAndPlaneFlightSenders() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040000ff, "49693540", new[]
+            {
+                ("Stand By Enabled", (byte)6, (byte)1, "待机已开启"),
+                ("Reached waypoint #3 dist 12m", (byte)6, (byte)1, (string)null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040404ff, "db53a28f", new[]
+            {
+                ("Autorotation initiated", (byte)6, (byte)1, "已开始自转降落"),
+                ("Autorotation initiated", (byte)4, (byte)1, (string)null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040507ff, "0358a9c2", new[]
+            {
+                ("Reached waypoint #3 dist 12m", (byte)6, (byte)1, "已到达航点 #3，距离 12m"),
+                ("Transition done", (byte)6, (byte)1, "已完成模式转换"),
+            });
+        });
+
+        [TestMethod]
+        public void DisplayCatalogRestrictsSkyViperMessagesToRegisteredQuadrotorBodies() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Tmode: WiFi reset", (byte)6, (byte)1, "Tmode：正在重置 Wi-Fi"),
+                ("Tmode: action 5", (byte)6, (byte)1, "Tmode：操作编号 5"),
+                ("Tmode: load_test on", (byte)6, (byte)1, (string)null),
+                ("Tmode: trim 1 2 3 4", (byte)3, (byte)1, "Tmode：微调值 1 2 3 4"),
+                ("Tmode: trim 1 2 3", (byte)3, (byte)1, (string)null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Tmode: WiFi reset", (byte)6, (byte)1, (string)null),
+            });
+        });
+
+        [TestMethod]
+        public void DisplayCatalogRecognizesEarlierRoverAndSubBuilds() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040100ff, "60a7194b", new[]
+            {
+                ("Reached waypoint #12", (byte)6, (byte)1, "已到达航点 #12"),
+                ("Cruise Learning started", (byte)2, (byte)1, "巡航学习已启动"),
+                ("Cruise Learning started", (byte)6, (byte)1, (string)null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040507ff, "30257f01", new[]
+            {
+                ("#Input Hold Set", (byte)6, (byte)1, "#输入保持已设置"),
+                ("Video Toggle: Source 2", (byte)6, (byte)1, "视频已切换至信号源 2"),
+                ("Reached waypoint #12", (byte)6, (byte)1, (string)null),
+            });
+        });
+
+        [TestMethod]
+        public void DisplayCatalogKeepsEarlierFailsafeLevelsAndVariables() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040507ff, "0358a9c2", new[]
+            {
+                ("Short Failsafe Cleared", (byte)4, (byte)1, "短时失效保护已解除"),
+                ("Short Failsafe Cleared", (byte)6, (byte)1, (string)null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040000ff, "49693540", new[]
+            {
+                ("GCS Failsafe - Continuing Auto Mode", (byte)4, (byte)1, "地面站失效保护：继续 AUTO 模式"),
+                ("Short Failsafe Cleared", (byte)4, (byte)1, (string)null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040507ff, "30257f01", new[]
+            {
+                ("MYGCS: 255, heartbeat lost", (byte)4, (byte)1, "MYGCS：255，已丢失心跳"),
+                ("MYGCS: X, heartbeat lost", (byte)4, (byte)1, (string)null),
+            });
+        });
+
+        [TestMethod]
+        public void OtherPx4ReleaseSensorChecksKeepAuditedInstanceLimits() => InCulture("zh-CN", () =>
+        {
+            var v1154 = new byte[] { 0, 0, 0, 0xff, 0x07, 0x04, 0xc4, 0x99 };
+            var v1180 = new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 };
+            var older = new Fixture(autopilot: 12, vehicle: 2, version: 0x010f04ff, binaryHash: v1154);
+            Assert.AreEqual("预检失败：陀螺仪 2 无有效数据",
+                older.Translate("Preflight Fail: No valid data from Gyro 2", severity: 2, id: 23, listOnly: true));
+            Assert.AreEqual("预检失败：缺少 FMU 的 SD 卡",
+                older.Translate("Preflight Fail: Missing FMU SD Card", severity: 2, id: 23, listOnly: true));
+            Assert.IsNull(older.Translate("Preflight Fail: No valid data from Gyro 4",
+                severity: 2, id: 23, listOnly: true));
+            Assert.IsNull(older.Translate("Preflight Fail: No valid data from Gyro 02",
+                severity: 2, id: 23, listOnly: true));
+            var newer = new Fixture(autopilot: 12, vehicle: 2, version: 0x011200ff, binaryHash: v1180);
+            Assert.AreEqual("预检失败：罗盘 3 未校准",
+                newer.Translate("Preflight Fail: Compass 3 uncalibrated", severity: 2, id: 23, listOnly: true));
+            Assert.IsNull(newer.Translate("Preflight Fail: Compass 3 uncalibrated", severity: 4, id: 23, listOnly: true));
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogShowsConfirmedLegacyDirectSenders() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040102ff, "20416b38", new[]
+            {
+                ("Takeoff skipped - circling", (byte)6, (byte)1, "已跳过起飞，正在盘旋"),
+                ("Invalid coord frame in SET_POSTION_TARGET_GLOBAL_INT", (byte)4, (byte)1,
+                    "SET_POSTION_TARGET_GLOBAL_INT 中的坐标系无效"),
+                ("Invalid coord frame in SET_POSTION_TARGET_GLOBAL_INT", (byte)6, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040000ff, "799ac6f7", new[]
+            {
+                ("Arming motors", (byte)6, (byte)1, "电机正在解锁"),
+                ("Initialising APM", (byte)6, (byte)1, "正在初始化 APM"),
+                ("Initialising APM", (byte)6, (byte)100, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040000ff, "49693540", new[]
+            {
+                ("Initialising APM", (byte)6, (byte)1, "正在初始化 APM"),
+                ("Current", (byte)6, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogUsesActualArmingPrefixAndNumericFormat() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040102ff, "20416b38", new[]
+            {
+                ("PreArm: LIM_ROLL_CD too small (200)", (byte)2, (byte)1, "解锁前：LIM_ROLL_CD 过小（200）"),
+                ("Arm: LIM_ROLL_CD too small (200)", (byte)2, (byte)1, null),
+                ("PreArm: LIM_ROLL_CD too small (-200)", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040300ff, "4f0932b7", new[]
+            {
+                ("Arm: LIM_PITCH_MIN too large (4294967196)", (byte)2, (byte)1,
+                    "解锁：LIM_PITCH_MIN 过大（4294967196）"),
+                ("PreArm: LIM_ROLL_CD too small (200)", (byte)4, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogShowsPinnedSafetySubsystems() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Landing gear was not deployed", (byte)2, (byte)1, "起落架未放下"),
+                ("Fence validation failed", (byte)4, (byte)1, "围栏验证失败"),
+                ("Parachute: Released", (byte)6, (byte)1, "降落伞已释放"),
+                ("AutoTune: Paused: Pilot Override Active", (byte)6, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("AutoTune: Paused: Pilot Override Active", (byte)6, (byte)1, "AutoTune：飞手接管，已暂停"),
+                ("Landing gear was not deployed", (byte)2, (byte)1, null),
+                ("Fence validation failed", (byte)6, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogShowsPinnedNavigationBackends() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("GPS 2: was not found", (byte)6, (byte)1, "GPS 2：未找到"),
+                ("GPS 1: u-blox configured", (byte)6, (byte)1, "GPS 1：u-blox 配置完成"),
+                ("Compass cal requires GPS lock", (byte)3, (byte)1, "罗盘校准需要 GPS 定位"),
+                ("GPS 2: was not found", (byte)4, (byte)1, null),
+                ("GPS 2: was not found", (byte)6, (byte)100, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040000ff, "799ac6f7", new[]
+            {
+                ("NavEKF3: lane switch 1", (byte)2, (byte)1, "NavEKF3：已切换至通道 1"),
+                ("NavEKF3: lane switch -1", (byte)2, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogShowsPinnedMissionProgress() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Mission: 5 Jump 2/7", (byte)6, (byte)1, "任务 5：跳转 2/7"),
+                ("Mission: Returned to interrupted WP", (byte)6, (byte)1, "任务：已返回中断时的航点"),
+                ("Mission: 5 Jump now", (byte)6, (byte)1, null),
+                ("Mission: 5 Jump 2/7", (byte)6, (byte)100, null),
+            });
+        });
+
+        [TestMethod]
+        public void Px4AirspeedMessagesRequireFixedWingOrReviewedVtolHeartbeat() => InCulture("zh-CN", () =>
+        {
+            const string preflight = "Preflight Fail: Airspeed too high";
+            const string failure = "Airspeed sensor failure detected. Check connection and reboot.\t";
+            const string switchSource = "Airspeed sensor healthy, start using again (-1, 3)\t";
+            var fixedWing = Px4(vehicle: (byte)MAVLink.MAV_TYPE.FIXED_WING);
+            Assert.AreEqual("预检失败：空速过高", fixedWing.Translate(preflight, severity: 2, id: 9, listOnly: true));
+            Assert.AreEqual("检测到空速传感器故障，请检查连接并重启", fixedWing.TranslateAssembled(failure, severity: 2));
+            Assert.AreEqual("空速传感器已恢复，重新使用（-1, 3）", fixedWing.TranslateAssembled(switchSource, severity: 2));
+            Assert.AreEqual("空速传感器 1 的 ASPD_SCALE 已更新：0.9000 → 1.0200", fixedWing.TranslateAssembled(
+                "Airspeed sensor Nr. 1 ASPD_SCALE updated: 0.9000 --> 1.0200", severity: 6));
+            Assert.IsNull(fixedWing.Translate("Airspeed sensor failure detected. Check connecti", severity: 2, id: 9, listOnly: true));
+            Assert.IsNull(fixedWing.TranslateAssembled(switchSource.Replace("3)", "5)"), severity: 2));
+            Assert.IsNull(fixedWing.Translate(preflight, severity: 4, listOnly: true));
+
+            foreach (var vehicle in new[] { MAVLink.MAV_TYPE.VTOL_DUOROTOR, MAVLink.MAV_TYPE.VTOL_TILTROTOR, MAVLink.MAV_TYPE.VTOL_RESERVED2 })
+                Assert.AreEqual("预检失败：空速过高", Px4(vehicle: (byte)vehicle).Translate(preflight, severity: 2, listOnly: true));
+
+            Assert.IsNull(Px4().Translate(preflight, severity: 2, listOnly: true));
+            Assert.IsNull(Px4(marker: 1, vehicle: 1).Translate(preflight, severity: 2, listOnly: true));
+            fixedWing.ObserveHeartbeat(12, (byte)MAVLink.MAV_TYPE.VTOL_TILTROTOR);
+            Assert.IsNull(fixedWing.Translate(preflight, severity: 2, listOnly: true));
+        });
+
+        [TestMethod]
+        public void LegacyRoverHomeUsesVerifiedCoordinatesAndAltitude() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040100ff, "60a7194b", new[]
+            {
+                ("Set HOME to -12.34568 123.4568 at -19.30m", (byte)6, (byte)1,
+                    "返航点已设置：-12.34568 123.4568，高度 -19.30m"),
+                ("Set HOME to 90.001 123.4568 at -19.30m", (byte)6, (byte)1, null),
+                ("Set HOME to -12.34568 180.02 at -19.30m", (byte)6, (byte)1, null),
+                ("Set HOME to -12.34568 123.4568 at -19.30m", (byte)6, (byte)100, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogKeepsPinnedSensorDiagnosticsTyped() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Failed to register gyro id 123456", (byte)4, (byte)1, "陀螺仪 ID 123456 注册失败"),
+                ("TCAL[1]: failed fit", (byte)4, (byte)1, "温度校准[1]：拟合失败"),
+                ("Failed to register gyro id -1", (byte)4, (byte)1, null),
+                ("TCAL[1]: failed fit", (byte)6, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogLimitsEkf2ToAuditedLegacyBuilds() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040000ff, "799ac6f7", new[]
+            {
+                ("NavEKF2: lane switch 1", (byte)2, (byte)1, "NavEKF2：已切换至通道 1"),
+                ("EKF2 IMU0 is using GPS", (byte)6, (byte)1, "EKF2 IMU0 正在使用 GPS"),
+                ("NavEKF2: lane switch -1", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097c", new[]
+            {
+                ("NavEKF2: lane switch 1", (byte)2, (byte)1, (string)null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogShowsPinnedTelemetryDiagnostics() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Need mavlink2 for item transfer", (byte)4, (byte)1, "传输任务项需要 MAVLink 2"),
+                ("Unknown mavlink coordinate frame 19", (byte)6, (byte)1, "未知的 MAVLink 坐标系 19"),
+                ("Need mavlink2 for item transfer", (byte)6, (byte)1, null),
+                ("Unknown mavlink coordinate frame 19", (byte)6, (byte)100, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogShowsPinnedOptionalComponents() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Restored watchdog attitude -4 3 90", (byte)6, (byte)1, "已恢复看门狗复位前的姿态 -4 3 90"),
+                ("Scripting: failed to start", (byte)3, (byte)1, "脚本：启动失败"),
+                ("VisOdom: reset", (byte)4, (byte)1, "视觉里程计：已重置"),
+                ("Scripting: failed to start", (byte)4, (byte)1, null),
+                ("Scripting: file execution failed", (byte)3, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogKeepsConfirmedEarlyCopterArmingMessages() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040000ff, "49693540", new[]
+            {
+                ("Arm: Motor Emergency Stopped", (byte)2, (byte)1, "解锁：电机处于急停状态"),
+                ("Arm: Motor Emergency Stopped", (byte)6, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040700ff, "1511f271", new[]
+            {
+                ("Arm: Compass 2 not healthy", (byte)2, (byte)1, "解锁：罗盘 2 状态异常"),
+                ("Arm: Compass 4 not healthy", (byte)2, (byte)1, null),
+                ("Arm: Altitude disparity", (byte)2, (byte)1, "解锁：高度估计与气压计高度相差过大"),
+            });
+        });
+
+        [TestMethod]
+        public void SharedArduPilotArmingCatalogUsesVerifiedReleasePhases() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040000ff, "49693540", new[]
+            {
+                ("PreArm: Compass calibration running", (byte)2, (byte)1, "解锁前：罗盘正在校准"),
+                ("Arm: Compass calibration running", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: IOMCU is unhealthy", (byte)2, (byte)1, "解锁前：I/O 微控制器状态异常"),
+                ("Arm: Compass calibration running", (byte)2, (byte)1, "解锁：罗盘正在校准"),
+                ("Arm: Compass calibration running", (byte)7, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void Px4AirspeedMessagesKeepReleaseSpecificBodyAndSeverity() => InCulture("zh-CN", () =>
+        {
+            const string legacyHigh = "Preflight Fail: Airspeed too high - check airspeed calibration";
+            const string currentHigh = "Preflight Fail: Airspeed too high";
+            const string legacyRecovered = "Airspeed sensor healthy, start using again (-2, 3)\t";
+            foreach (var vehicle in new byte[] { 1, 21 })
+            {
+                var earlier = new[]
+                {
+                    new Fixture(12, vehicle, version: 0x010f04ff, binaryHash: new byte[] { 0, 0, 0, 0xff, 0x07, 0x04, 0xc4, 0x99 }),
+                    new Fixture(12, vehicle, version: 0x011002ff, binaryHash: new byte[] { 0, 0, 0, 0xfc, 0x5f, 0x45, 0xf0, 0x54 }),
+                };
+                foreach (var fixture in earlier)
+                {
+                    Assert.AreEqual("预检失败：空速过高，请检查空速校准", fixture.TranslateAssembled(legacyHigh, severity: 2));
+                    Assert.AreEqual("空速传感器已恢复，重新使用（-2, 3）", fixture.TranslateAssembled(legacyRecovered, severity: 6));
+                    Assert.IsNull(fixture.TranslateAssembled(legacyRecovered, severity: 2));
+                    Assert.IsNull(fixture.Translate(currentHigh, severity: 2, listOnly: true));
+                }
+            }
+
+            var latest = new Fixture(12, 22, version: 0x011200ff, binaryHash: new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 });
+            Assert.AreEqual("预检失败：空速过高", latest.Translate(currentHigh, severity: 2, listOnly: true));
+            Assert.AreEqual("空速传感器已恢复，重新使用（0, 4）", latest.TranslateAssembled(
+                "Airspeed sensor healthy, start using again (0, 4)\t", severity: 2));
+            Assert.IsNull(latest.TranslateAssembled(legacyHigh, severity: 2));
+            Assert.IsNull(latest.TranslateAssembled(legacyRecovered, severity: 6));
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogPreservesPinnedHexadecimalFields() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("GPS 2: SBF error changed (0x0000000a/0x0102b4ff)", (byte)6, (byte)1,
+                    "GPS 2：SBF 错误状态已变化（0x0000000a/0x0102b4ff）"),
+                ("GPS 2: Found unexpected valget key 0x103100a4 reset required", (byte)4, (byte)1,
+                    "GPS 2：发现非预期的 VALGET 键 0x103100a4，需要重置"),
+                ("GPS 2: SBF error changed (0x0a/0x0102b4ff)", (byte)6, (byte)1, null),
+                ("GPS 2: SBF error changed (0x0000000A/0x0102b4ff)", (byte)6, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogShowsVerifiedFenceAndPrecisionLandingDiagnostics() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Received incorrect vertex type (want=2 got=3)", (byte)4, (byte)1, "收到的围栏顶点类型不符（预期 2，收到 3）"),
+                ("Invalid fence point, index past total (12 >= 5)", (byte)4, (byte)1, "围栏点无效，索引超出总数（12 >= 5）"),
+                ("Received incorrect vertex type (want=2 got=3)", (byte)6, (byte)1, null),
+                ("PrecLand: Target Lost", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PrecLand: Target Lost", (byte)2, (byte)1, "精确着陆：目标丢失"),
+                ("PrecLand: Target Found", (byte)6, (byte)1, "精确着陆：已找到目标"),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogPreservesVerifiedTerrainAndSensorBackendValues() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Unexpected state 63", (byte)6, (byte)1, "出现非预期的状态 63"),
+                ("Unexpected state 63", (byte)6, (byte)100, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040000ff, "49693540", new[]
+            {
+                ("RangeFinder_PWM: Failed to attach to pin 24", (byte)4, (byte)1, "PWM 测距仪：无法绑定引脚 24"),
+                ("RangeFinder_PWM: Failed to attach to pin -1", (byte)4, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040200ff, "67892169", new[]
+            {
+                ("Terrain: clamping offset -401 to -300", (byte)4, (byte)1, "地形数据：偏移由 -401 限制为 -300"),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogShowsVerifiedAdsbAndProximityComponents() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
+            {
+                ("ADSB: RF Mode: ON-ALT", (byte)6, (byte)1, "ADSB：射频模式为开启并报告高度（ON-ALT）"),
+                ("ADSB: RF Mode: TEST", (byte)6, (byte)1, null),
+                ("ODID: lost transmitter", (byte)4, (byte)1, "ODID：发射器失联"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("RPLidar A2M12 hw=5 fw=27.2", (byte)6, (byte)1, "RPLidar A2M12：硬件版本 5，固件版本 27.2"),
+                ("RPLidar A9 hw=5 fw=27.2", (byte)6, (byte)1, null),
+                ("ADSB: RF Mode: ON-ALT", (byte)6, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogUsesVerifiedCameraAndMountStates() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("RunCam initialized, features 0x040A, 5-key OSD", (byte)6, (byte)1, "RunCam 已初始化，功能位 0x040A，5 键 OSD"),
+                ("RunCam initialized, features 0x040A, 4-key OSD", (byte)6, (byte)1, null),
+                ("Mount: Topotek tracking unsupported lens", (byte)6, (byte)1, "云台：Topotek 跟踪所用镜头不受支持"),
+                ("Xacti: time not set", (byte)6, (byte)1, "Xacti：时间尚未设置"),
+                ("Xacti: recording UNKNOWN", (byte)6, (byte)1, null),
+                ("Viewpro: tracking Lost", (byte)6, (byte)100, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogKeepsReviewedIpv4AndPortValues() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("NET: IP      192.0.2.1", (byte)6, (byte)1, "网络：IP 地址 192.0.2.1"),
+                ("TCP[1]: connection from 198.51.100.1:65535", (byte)6, (byte)1, "TCP[1]：收到来自 198.51.100.1:65535 的连接"),
+                ("TCP[1]: connection from 198.51.100.1:65536", (byte)6, (byte)1, null),
+                ("TCP[1]: connection from 198.51.100.256:14550", (byte)6, (byte)1, null),
+                ("UDP[1]: bound to localhost:14550", (byte)6, (byte)1, null),
+                ("CAN_MCAST[1]: failed to register", (byte)3, (byte)1, "CAN_MCAST[1]：注册失败"),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogShowsVerifiedCalibrationStatesAndAxes() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("AutoTune: Roll complete", (byte)5, (byte)1, "自动调参：横滚调参完成"),
+                ("AutoTune: Yaw(E) Rate D Up 75%", (byte)6, (byte)1, "自动调参：Yaw(E)，Rate D Up，进度 75%"),
+                ("AutoTune: Yaw(E) Unrecognized 75%", (byte)6, (byte)1, null),
+                ("AutoTune: Yaw(E) Rate D Up 101%", (byte)6, (byte)1, null),
+                ("AutoTune: Dwell", (byte)6, (byte)1, null),
+                ("FlowCal: x:30% y:75%", (byte)6, (byte)1, "光流校准：x 轴 30% y 轴 75%"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("AutoTune: Dwell", (byte)6, (byte)1, "自动调参：保持测试频率"),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogKeepsVerifiedBoatAndWinchStatePairs() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Torqeedo: err:5 propeller blocked", (byte)2, (byte)1, "Torqeedo：错误 5，螺旋桨卡住"),
+                ("Torqeedo: err:6 propeller blocked", (byte)2, (byte)1, null),
+                ("Torqeedo: err:99", (byte)2, (byte)1, "Torqeedo：错误代码 99"),
+                ("Winch: raising", (byte)6, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Winch: raising", (byte)6, (byte)1, "绞盘：正在收缆"),
+                ("Winch: lowering 12.5m to 32.0m", (byte)6, (byte)1, "绞盘：放缆 12.5m，目标 32.0m"),
+                ("Winch: lowering 12.5m to 32.0m", (byte)4, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void Px4PowertrainMessagesKeepPinnedFaultReasonsAndSeverity() => InCulture("zh-CN", () =>
+        {
+            var fixture = Px4();
+            Assert.AreEqual("3 号电池：欠压。请立即着陆", fixture.Translate(
+                "Battery 3: under voltage. Land now! \t", severity: 0, id: 9, listOnly: true));
+            Assert.AreEqual("电调 12：电机温度过高。请降低油门", fixture.Translate(
+                "ESC12: motor over temperature. Reduce throttle \t", severity: 0, id: 9, listOnly: true));
+            Assert.AreEqual("ESC1 ESC12 离线。请立即着陆", fixture.Translate(
+                "ESC1 ESC12 offline. Land now!\t", severity: 2, id: 9, listOnly: true));
+            Assert.IsNull(fixture.Translate("Battery 4: under voltage. Land now! \t", severity: 0, listOnly: true));
+            Assert.IsNull(fixture.Translate("ESC1: unknown. Land now! \t", severity: 0, listOnly: true));
+            Assert.IsNull(fixture.Translate("ESC1: motor stall. Reduce throttle \t", severity: 0, listOnly: true));
+            Assert.IsNull(fixture.Translate("ESC1: motor stall. Land now! \t", severity: 2, listOnly: true));
+            Assert.IsNull(Px4(vehicle: 1).Translate("ESC1: motor stall. Land now! \t", severity: 0, listOnly: true));
+            InCulture("en-US", () => Assert.IsNull(Px4().Translate(
+                "Battery 3: under voltage. Land now! \t", severity: 0, id: 9, listOnly: true)));
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogKeepsVerifiedBackendEnumAndNumericValues() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Battery 2: powering OFF Retry", (byte)6, (byte)1, "电池 2：正在关闭 MPPT 输出（重试）"),
+                ("Battery 2: powering DEFERRED Retry", (byte)6, (byte)1, null),
+                ("GPS 2: Requesting all config (BBR) pos=128", (byte)6, (byte)1, "GPS 2：正在从 BBR 请求全部配置，位置=128"),
+                ("GPS 2: Requesting all config (RAM) pos=128", (byte)6, (byte)1, null),
+                ("RangeFinder: MCU Temperature alert", (byte)4, (byte)1, "测距仪：MCU 温度告警"),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogUsesReleaseSpecificMissionCommandLabels() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Mission: 18 WP", (byte)6, (byte)1, "任务 18：航点"),
+                ("Mission: 18 ArcWP", (byte)6, (byte)1, "任务 18：圆弧航点"),
+                ("Mission: 18 JumpToTag 32", (byte)6, (byte)1, "任务 18：跳转至标签 32"),
+                ("Mission: 18 JumpToTag", (byte)6, (byte)1, null),
+                ("Mission: 18 ?", (byte)6, (byte)1, null),
+                ("Mission: 18 ArcWP", (byte)4, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040000ff, "49693540", new[]
+            {
+                ("Mission: 18 WP", (byte)6, (byte)1, "任务 18：航点"),
+                ("Mission: 18 ArcWP", (byte)6, (byte)1, null),
+                ("Mission: 18 WP", (byte)6, (byte)100, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogKeepsVerifiedArmingChannelAndPhaseValues() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: SERVO2_MAX is less than SERVO2_TRIM", (byte)2, (byte)1, "解锁前：SERVO2_MAX 小于 SERVO2_TRIM"),
+                ("Arm: SERVO12_MIN is greater than SERVO12_TRIM", (byte)2, (byte)1, "解锁：SERVO12_MIN 大于 SERVO12_TRIM"),
+                ("PreArm: SERVO2_MAX is less than SERVO3_TRIM", (byte)2, (byte)1, null),
+                ("PreArm: SERVO2_MAX is less than SERVO2_TRIM", (byte)7, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040000ff, "49693540", new[]
+            {
+                ("PreArm: SERVO2 maximum is less than trim", (byte)2, (byte)1, "解锁前：舵机通道 2 的最大值小于中位值"),
+                ("Arm: SERVO2 maximum is less than trim", (byte)2, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogKeepsVerifiedPlaneQuicktuneLabelsAndValues() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_TILTROTOR, 0x040702ff, "fb773567", new[]
+            {
+                ("Starting Pitch tune", (byte)6, (byte)1, "快速调参：开始调整俯仰轴"),
+                ("Adjusting Roll P 0.133 -> 0.140", (byte)6, (byte)1, "快速调参：调整 横滚 P，0.133 → 0.140"),
+                ("Quicktune: Yaw done", (byte)5, (byte)1, "快速调参：偏航轴已完成"),
+                ("Quicktune: Yaw done", (byte)6, (byte)1, null),
+                ("Adjusting UNKNOWN 0.133 -> 0.140", (byte)6, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Starting Pitch tune", (byte)6, (byte)1, (string)null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogShowsVerifiedFirmwareAndProtocolDiagnostics() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Bootloader not signed", (byte)3, (byte)1, "引导程序未签名"),
+                ("Refusing DFU for secure firmware", (byte)3, (byte)1, "安全固件拒绝进入 DFU 模式"),
+                ("Sending unknown message (1234)", (byte)7, (byte)1, "正在发送未知消息（1234）"),
+                ("Unsupported FTP: 12", (byte)7, (byte)1, "不支持的 FTP 操作码：12"),
+                ("Unsupported FTP: 12", (byte)7, (byte)100, null),
+                ("Magic not set", (byte)6, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogShowsVerifiedAutomaticFenceStates() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040400ff, "9279df61", new[]
+            {
+                ("Fence: auto-enabled", (byte)6, (byte)1, "围栏：已自动启用"),
+                ("Fence: auto-enabled", (byte)4, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Min Alt fence enabled (auto enable)", (byte)5, (byte)1, "最低高度围栏已自动启用"),
+                ("Min Alt fence enabled (auto enable)", (byte)5, (byte)100, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogKeepsVerifiedVehicleStateLabels() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("ZigZag: moving to forward", (byte)6, (byte)1, "ZigZag：正在移向前方"),
+                ("ZigZag: moving to unknown", (byte)6, (byte)1, null),
+                ("Takeoff blocked: CPU overload (92.6%)", (byte)2, (byte)1, "起飞受阻：CPU 过载（92.6%）"),
+                ("Takeoff blocked: CPU overload (92.6%)", (byte)4, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
+            {
+                ("QFwdThr: ON", (byte)6, (byte)1, "QuadPlane 前向油门已启用"),
+                ("QFwdThr: UNKNOWN", (byte)6, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogKeepsVerifiedSharedComponentStates() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("GPS 2: u-blox PVT rate configuration 0x80", (byte)6, (byte)1, "GPS 2：u-blox PVT 速率配置未完成（0x80）"),
+                ("GPS 2: u-blox unknown configuration 0x80", (byte)6, (byte)1, null),
+                ("Battery 1: over voltage", (byte)6, (byte)1, "电池 1：过压"),
+                ("Battery 1: vendor message", (byte)6, (byte)1, null),
+                ("Param write denied (EK3_ENABLE)", (byte)4, (byte)1, "参数 EK3_ENABLE 的写入请求被拒绝"),
+                ("Param write denied (arbitrary value)", (byte)4, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogKeepsVerifiedFlightModeReportingNames() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Dead Reckoning timeout", (byte)2, (byte)1, "航位推算已超时"),
+                ("EKF Failsafe: changed to Altitude Hold Mode", (byte)2, (byte)1, "EKF 失效保护：已切换为定高模式"),
+                ("EKF Failsafe: changed to Beta Mode", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Flight mode RTL restored", (byte)6, (byte)1, "飞行模式已恢复为返航"),
+                ("Flight mode RTL restored", (byte)4, (byte)1, null),
+                ("Flight mode RTL restored", (byte)6, (byte)100, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogKeepsVerifiedArmingLabelsAndFixedPhase() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Arm: Roll (RC1) is not neutral", (byte)2, (byte)1, "解锁：横滚（RC1）未居中"),
+                ("PreArm: Roll (RC1) is not neutral", (byte)2, (byte)1, null),
+                ("Arm: Auxiliary (RC1) is not neutral", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040000ff, "49693540", new[]
+            {
+                ("PreArm: Internal errors (0x8ab)", (byte)2, (byte)1, "解锁前：内部错误（0x8ab）"),
+                ("Arm: Internal errors (0x8ab)", (byte)2, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void Px4DriverMessagesKeepVerifiedBoardFormatsAndSensorFlags() => InCulture("zh-CN", () =>
+        {
+            var fixture = Px4();
+            Assert.AreEqual("电调 3 的板卡版本为 1a", fixture.Translate("esc_id 3 found board revision: 1a", severity: 6, id: 9, listOnly: true));
+            Assert.IsNull(fixture.Translate("esc_id 8 found board revision: 1a", severity: 6, id: 9, listOnly: true));
+            Assert.AreEqual("磁力计 #3 失效：超时、错误次数过多！", fixture.Translate("MAG #3 failed:  TIMEOUT ERR CNT!\t", severity: 0, id: 9, listOnly: true));
+            Assert.IsNull(fixture.Translate("MAG #3 failed:  ERR CNT TIMEOUT!\t", severity: 0, id: 9, listOnly: true));
+            Assert.IsNull(fixture.Translate("MAG #3 failed:  TIMEOUT ERR CNT!\t", severity: 2, id: 9, listOnly: true));
+            Assert.IsNull(fixture.Translate("BARO #4 failed:  STALE!\t", severity: 0, id: 9, listOnly: true));
+            Assert.AreEqual("Septentrio：不支持波特率 123456，改用默认值 230400", fixture.TranslateAssembled(
+                "Septentrio: Baud rate 123456 is unsupported, falling back to default 230400", severity: 2));
+            Assert.IsNull(fixture.TranslateAssembled(
+                "Septentrio: Baud rate 123456 is unsupported, falling back to default 230401", severity: 2));
+            Assert.IsNull(Px4(vehicle: 1).Translate("esc_id 3 found board revision: 1a", severity: 6, id: 9, listOnly: true));
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogUsesVerifiedSkyViperModeCodes() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040000ff, "49693540", new[]
+            {
+                ("Tmode: mode ALTH", (byte)6, (byte)1, "玩具模式：飞行模式为定高"),
+                ("Tmode: mode ZZZZ", (byte)6, (byte)1, null),
+                ("Tmode: mode ALTH", (byte)4, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Tmode: mode ALTH", (byte)6, (byte)1, (string)null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogKeepsNewModeLabelsOutsideExistingDraftScope() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040701ff, "dbe79216", new[]
+            {
+                ("RC Short Failsafe: switched to QHover", (byte)4, (byte)1, "遥控短时失效保护：已切换为垂直悬停"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
+            {
+                ("RC Short Failsafe: switched to QHover", (byte)4, (byte)1, (string)null),
+                ("Flight mode RTL restored", (byte)6, (byte)1, "飞行模式已恢复为返航"),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogUsesFiniteNestedArmingFailures() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: PRX2: No Data", (byte)2, (byte)1, "解锁前：PRX2：无数据"),
+                ("Arm: PRX5: Not Connected", (byte)2, (byte)1, "解锁：PRX5：未连接"),
+                ("PreArm: PRX0: No Data", (byte)2, (byte)1, null),
+                ("Arm: PRX6: Not Connected", (byte)2, (byte)1, null),
+                ("PreArm: RPM2_PIN=38, set SERVO12_FUNCTION=-1", (byte)2, (byte)1,
+                    "解锁前：RPM2_PIN=38，请将 SERVO12_FUNCTION 设为 -1"),
+                ("PreArm: RPM3_PIN not set", (byte)2, (byte)1, null),
+                ("PreArm: OpenDroneID: DID_ENABLE must be 1", (byte)2, (byte)1,
+                    "解锁前：OpenDroneID：DID_ENABLE 必须为 1"),
+                ("PreArm: OpenDroneID: external device diagnostic", (byte)2, (byte)1, null),
+                ("PreArm: Camera not ready", (byte)2, (byte)100, null),
+                ("Arm: FENCE_ALT_MAX < FENCE_ALT_MIN", (byte)2, (byte)1,
+                    "解锁：FENCE_ALT_MAX 小于 FENCE_ALT_MIN"),
+                ("PreArm: Invalid FENCE_MARGIN value", (byte)4, (byte)1, null),
+                ("PreArm: Baro: GPS alt error 126m (see BARO_ALTERR_MAX)", (byte)2, (byte)1,
+                    "解锁前：气压计：GPS 高度误差 126 m（参见 BARO_ALTERR_MAX）"),
+                ("PreArm: Baro: GPS alt error 126m", (byte)2, (byte)1, null),
+                ("PreArm: SERIAL2_OPTIONS bit 10 ('no forward mavlink') must not be set; use MAVn_OPTIONS bit 1 instead",
+                    (byte)2, (byte)1, "解锁前：SERIAL2_OPTIONS 的第 10 位（不转发 MAVLink）必须清除，请改用 MAVn_OPTIONS 的第 1 位"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: Airspeed: 2 need pre-flight calibration", (byte)2, (byte)1,
+                    "解锁前：空速计：2 需要在飞行前校准"),
+                ("PreArm: Airspeed: 0 need pre-flight calibration", (byte)2, (byte)1, null),
+                ("Arm: Missing mission item: vtol land", (byte)2, (byte)1, "解锁：缺少任务项：VTOL 着陆"),
+                ("Arm: Missing mission item: custom", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "unknown", new[]
+            {
+                ("PreArm: PRX2: No Data", (byte)2, (byte)1, (string)null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogKeepsAuditedHardwarePreArmVariants() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040507ff, "0358a9c2", new[]
+            {
+                ("PreArm: vehicle outside fence", (byte)2, (byte)1, "解锁前：载具位于围栏外"),
+                ("Arm: Invalid FENCE_ALT_MAX value", (byte)2, (byte)1, "解锁：FENCE_ALT_MAX 值无效"),
+                ("PreArm: vehicle outside fence", (byte)2, (byte)100, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040100ff, "ea559a56", new[]
+            {
+                ("PreArm: winch unhealthy", (byte)2, (byte)1, "解锁前：绞盘工作异常"),
+                ("Arm: winch unhealthy", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Arm: Generator: Generator disabled, reboot required", (byte)2, (byte)1,
+                    "解锁：发电机：已禁用，需要重启"),
+                ("PreArm: Generator: No backend driver", (byte)2, (byte)1, "解锁前：发电机：缺少后端驱动"),
+                ("PreArm: Generator: external controller status", (byte)2, (byte)1, null),
+                ("PreArm: SERIAL10_OPTIONS bit 10 ('no forward mavlink') must not be set; use MAVn_OPTIONS bit 1 instead",
+                    (byte)2, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogUsesTrackerMissionSelectionJumpProvenance() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040500ff, "7bd52436", new[]
+            {
+                ("Mission: 7 Jump 2/4", (byte)6, (byte)1, "任务 7：跳转 2/4"),
+                ("Mission: 7 Jump 2/unlimited", (byte)6, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Mission: 18 Jump 10/12", (byte)6, (byte)1, "任务 18：跳转 10/12"),
+                ("Mission: 18 Jump 11/unlimited", (byte)6, (byte)1, "任务 18：跳转 11/不限次数"),
+                ("Mission: 18 Jump 11/unlimited", (byte)6, (byte)100, null),
+                ("Mission: 18 Jump 11/unlimited", (byte)4, (byte)1, null),
+                ("Mission: 18 Jump 11/unknown", (byte)6, (byte)1, null),
+                ("Mission: Returned to interrupted WP", (byte)6, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogUsesExactFlightStateValues() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Mode change to Loiter failed: requires position", (byte)4, (byte)1,
+                    "切换为盘旋模式失败：需要有效位置"),
+                ("Mode change to Unsupported failed: requires position", (byte)4, (byte)1, null),
+                ("Mode change to Loiter failed: external condition", (byte)4, (byte)1, null),
+                ("Radio Failsafe - Continuing Guided Mode", (byte)4, (byte)1,
+                    "遥控链路失效保护：继续 GUIDED 模式"),
+                ("Radio Failsafe - Continuing Guided Mode", (byte)4, (byte)100, null),
+                ("PayloadPlace: Manual release", (byte)6, (byte)1, "载荷放置：手动释放"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040603ff, "92b0cd78", new[]
+            {
+                ("ZIGZAG: point A stored", (byte)6, (byte)1, "折线航行：已保存 A 点"),
+                ("ZIGZAG: moving to nowhere", (byte)6, (byte)1, null),
+                ("EKF Failsafe: changed to LAND Mode", (byte)2, (byte)1, "EKF 失效保护：已切换为着陆模式"),
+                ("EKF Failsafe: changed to ACRO Mode", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Autotuning roll pitch yaw", (byte)6, (byte)1, "正在自动调参：横滚、俯仰、偏航"),
+                ("Autotuning yaw roll", (byte)6, (byte)1, null),
+                ("Soaring: Reached SOAR_ALT_MAX, restoring Cruise", (byte)6, (byte)1,
+                    "滑翔：已达到 SOAR_ALT_MAX，正在恢复巡航模式"),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogChecksArmingValuesAndKnownInternalFlags() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: Internal errors 0x100000 l:7 flow_of_ctrl", (byte)2, (byte)1,
+                    "解锁前：内部错误（0x100000，第 7 行）：程序执行流程异常"),
+                ("PreArm: Internal errors 0x100000 l:42 flow_of_ctrl", (byte)2, (byte)1, null),
+                ("PreArm: Internal errors 0x100000 l:4200 flow_of_ctrl", (byte)2, (byte)1,
+                    "解锁前：内部错误（0x100000，第 4200 行）：程序执行流程异常"),
+                ("Arm: Internal errors 0x1 l:65535 mapfailure", (byte)2, (byte)1,
+                    "解锁：内部错误（0x1，第 65535 行）：日志映射失败"),
+                ("Arm: Internal errors 0x1 l:65536 mapfailure", (byte)2, (byte)1, null),
+                ("PreArm: Internal errors 0x1 l:42 flow_of_ctrl", (byte)2, (byte)1, null),
+                ("PreArm: Internal errors 0x100001 l:7 mapfailure,flow_of_ctrl", (byte)2, (byte)1, null),
+                ("PreArm: Internal errors 0x100000 l:42 flow_of", (byte)2, (byte)1, null),
+                ("PreArm: Pitch radio max too low", (byte)2, (byte)1, "解锁前：俯仰的遥控校准最大值过低"),
+                ("PreArm: Steer radio max too low", (byte)2, (byte)1, null),
+                ("Arm: Collective too high", (byte)2, (byte)1, null),
+                ("PreArm: Throttle below failsafe", (byte)2, (byte)1, "解锁前：油门低于失效保护阈值"),
+                ("PreArm: EKF velocity variance", (byte)2, (byte)1, "解锁前：EKF 速度估计方差过大"),
+                ("PreArm: Internal errors 0x1 l:2 mapfailure", (byte)2, (byte)100, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Arm: Collective too high", (byte)2, (byte)1, "解锁：总距过高"),
+                ("PreArm: Collective too high", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("PreArm: Compass 2 not healthy", (byte)2, (byte)1, "解锁前：罗盘 2 状态异常"),
+                ("PreArm: Compass 4 not healthy", (byte)2, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogKeepsOfficialGcsDiagnosticBoundaries() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040000ff, "49693540", new[]
+            {
+                ("No ap_message for mavlink id (420)", (byte)6, (byte)1,
+                    "没有与 MAVLink 消息 ID 420 对应的内部消息"),
+                ("No ap_message for mavlink id (4294967295)", (byte)6, (byte)1,
+                    "没有与 MAVLink 消息 ID 4294967295 对应的内部消息"),
+                ("No ap_message for mavlink id (4294967296)", (byte)6, (byte)1, null),
+                ("No ap_message for mavlink id (420)", (byte)6, (byte)100, null),
+                ("No ap_message for mavlink id (420)", (byte)4, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040300ff, "93448b71", new[]
+            {
+                ("Received message (MOUNT_CONFIGURE) is deprecated", (byte)4, (byte)1,
+                    "收到的消息（MOUNT_CONFIGURE）已弃用"),
+                ("Received message (UNKNOWN_MESSAGE) is deprecated", (byte)4, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Ignoring SET_POSITION_TARGET_LOCAL_NED; set ACC_IGNORE in mask", (byte)6, (byte)1,
+                    "已忽略 SET_POSITION_TARGET_LOCAL_NED，请在掩码中设置 ACC_IGNORE"),
+                ("Ignoring SET_POSITION_TARGET_LOCAL; set ACC_IGNORE in mask", (byte)6, (byte)1, null),
+                ("No ap_message for mavlink id (420)", (byte)6, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogKeepsFiniteFirmwareLabelsAndBounds() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Configure PRX2_MIN and PRX2_MAX", (byte)2, (byte)1, "请配置 PRX2_MIN 和 PRX2_MAX"),
+                ("Configure PRX2_MIN and PRX1_MAX", (byte)2, (byte)1, null),
+                ("Configure PRX5_MIN and PRX5_MAX", (byte)2, (byte)1, null),
+                ("Circle and Polygon fences in 7.5m", (byte)5, (byte)1, "圆形、多边形围栏：距离边界 7.5 m"),
+                ("Circle and Polygon fences in -7.5m", (byte)5, (byte)1, null),
+                ("Circle fence active", (byte)5, (byte)1, "圆形围栏：已启用"),
+                ("RCInput: decoding SBUS (Bytes)", (byte)7, (byte)1, "遥控输入：正在解码 SBUS（串口字节）"),
+                ("RCInput: decoding SBUS (Unknown)", (byte)7, (byte)1, null),
+                ("AHRS: External active", (byte)6, (byte)1, "AHRS：外部姿态航向参考系统已启用"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("AutoTune: Saved gains for Yaw(E)", (byte)5, (byte)1, "自动调参：已保存偏航（E）增益"),
+                ("AutoTune: Roll Rate D Up", (byte)6, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("AutoTune: Roll Rate D Up", (byte)6, (byte)1, "自动调参：横滚，提高角速度 D"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040000ff, "49693540", new[]
+            {
+                ("Frame: QUAD", (byte)6, (byte)1, "机架：四旋翼"),
+                ("Frame: CUSTOM", (byte)6, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
+            {
+                ("QuadPlane initialised, Frame: QUAD/X", (byte)6, (byte)1, "QuadPlane 已初始化，机架：四旋翼/X"),
+                ("QuadPlane initialised, Frame: QUAD/custom", (byte)6, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogUsesReviewedFailurePhaseAndVariant() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Arm: VTOL Fwd Throttle is not zero", (byte)2, (byte)1, "解锁：VTOL 前向油门未归零"),
+                ("PreArm: VTOL Fwd Throttle is not zero", (byte)2, (byte)1, null),
+                ("Arm: winch unhealthy", (byte)2, (byte)1, "解锁：绞盘工作异常"),
+                ("PreArm: Airspeed: 2 need pre-flight calibration", (byte)2, (byte)1,
+                    "解锁前：空速计：2 需要在飞行前校准"),
+                ("PreArm: Airspeed: 0 need pre-flight calibration", (byte)2, (byte)1, null),
+                ("Motor Test: Check frame class and type", (byte)2, (byte)1, "电机测试：请检查机架类别和类型"),
+                ("Motor Test: Disabled on heli", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", new[]
+            {
+                ("Motor Test: Disabled on heli", (byte)2, (byte)1, "电机测试：直升机不支持此功能"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040000ff, "49693540", new[]
+            {
+                ("PreArm: Check fence", (byte)2, (byte)1, "解锁前：请检查围栏"),
+                ("Arm: Check fence", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040603ff, "3fc7011a", new[]
+            {
+                ("Soaring: Thermal detected, entering THERMAL", (byte)6, (byte)1,
+                    "滑翔：探测到热气流，正在进入热气流盘旋模式"),
+                ("Soaring: Thermal detected, entering EXTERNAL", (byte)6, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void StatusTextCatalogUsesRecoveredLegacyProviderValues() => InCulture("zh-CN", () =>
+        {
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040000ff, "49693540", new[]
+            {
+                ("PreArm: fence requires position", (byte)2, (byte)1, "解锁前：围栏需要有效位置"),
+                ("PreArm: Fences invalid", (byte)2, (byte)1, "解锁前：围栏无效"),
+                ("PreArm: custom fence failure", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040400ff, "502702df", new[]
+            {
+                ("Arm: winch unhealthy", (byte)2, (byte)1, "解锁：绞盘工作异常"),
+                ("Arm: winch unhealthy", (byte)2, (byte)100, null),
+            });
+            const string deprecated = "Received message (MAVLINK_MSG_ID_SET_HOME_POSITION) is deprecated";
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040200ff, "67892169", new[]
+            {
+                (deprecated, (byte)4, (byte)1, "收到的消息（MAVLINK_MSG_ID_SET_HOME_POSITION）已弃用"),
+                ("Received message (MAVLINK_MSG_ID_SET_HOME_POSITION)", (byte)4, (byte)1, null),
+                ("Received message (SET_HOME_POSITION) is deprecated", (byte)4, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040200ff, "ce668594", new[]
+            {
+                (deprecated, (byte)4, (byte)1, (string)null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040102ff, "20416b38", new[]
+            {
+                ("QuadPlane initialised, class: QUAD, type: X", (byte)6, (byte)1, "QuadPlane 已初始化，机架类别：四旋翼，类型：X"),
+                ("QuadPlane initialised, class: QUAD, type: CUSTOM", (byte)6, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040200ff, "44735215", new[]
+            {
+                ("QuadPlane initialised, Frame: QUAD/X", (byte)6, (byte)1, "QuadPlane 已初始化，机架：四旋翼/X"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040500ff, "53ad2c2a", new[]
+            {
+                ("Motor Test: Check frame class and type", (byte)2, (byte)1, "电机测试：请检查机架类别和类型"),
+                ("Motor Test: Disabled on heli", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040500ff, "53ad2c2a", new[]
+            {
+                ("Motor Test: Disabled on heli", (byte)2, (byte)1, "电机测试：直升机不支持此功能"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040100ff, "f2af3c7e", new[]
+            {
+                ("Frame: VECTORED_6DOF", (byte)6, (byte)1, "机架：矢量六自由度"),
+                ("Frame: CUSTOM", (byte)6, (byte)1, null),
+            });
         });
 
         private static void InCulture(string name, Action run)
