@@ -4801,7 +4801,7 @@ Ctrl+O 从文件加载</value>
     <comment>"Enter herelink ip address"</comment>
   </data>
   <data name="8685cbbfbc076ccb00f6e571ac775931e1d65fea218424e49972e4e0c566ca97" xml:space="preserve">
-    <value>请输入远端主机名或 IP 地址（请确保远端已启动）</value>
+    <value>请输入主机名或 IP 地址，并确认远端服务已启动。</value>
     <comment>"Enter host name/ip (ensure remote end is already started)"</comment>
   </data>
   <data name="8dd7a8b64dd14e418d3255808e2dfdeea3d87af8f5348c4308e437862ab12f3f" xml:space="preserve">
@@ -4842,7 +4842,7 @@ Ctrl+O 从文件加载</value>
     <comment>"Enter point #"</comment>
   </data>
   <data name="7cfcb9233540be505b23d8bbdc738897eb4b1a2dc180347c24c997c14bf1ec8c" xml:space="preserve">
-    <value>请输入远端端口</value>
+    <value>请输入远程端口号</value>
     <comment>"Enter remote port"</comment>
   </data>
   <data name="b6e1e6583433d68e674ef5707edb1d6967df3eff219cc9cb71b468ce6a098dc3" xml:space="preserve">
@@ -17997,11 +17997,11 @@ http://www.magnetic-declination.com/</value>
     <comment>"regstart"</comment>
   </data>
   <data name="d7b19cfad6dc9e022e8ce42a9f6736153e649fa07268a7826ca3ee6cf7d699bc" xml:space="preserve">
-    <value>远端端口</value>
+    <value>远程端口</value>
     <comment>"remote Port"</comment>
   </data>
   <data name="2be8521b49de8eefae4d92848c69e89b1ca7afc79293cf1d2916a589482d4148" xml:space="preserve">
-    <value>远端地址</value>
+    <value>远程主机</value>
     <comment>"remote host"</comment>
   </data>
   <data name="a6a98bb3fc24deb3646c49c41abb08d77680d074fb49e5803e042265f9233ce3" xml:space="preserve">
