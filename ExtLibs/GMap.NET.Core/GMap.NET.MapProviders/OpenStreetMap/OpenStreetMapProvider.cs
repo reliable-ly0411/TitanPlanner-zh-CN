@@ -5,6 +5,7 @@ namespace GMap.NET.MapProviders
     using System.Collections.Generic;
     using System.Diagnostics;
     using System.Globalization;
+    using System.Threading;
     using System.Xml;
     using GMap.NET.Internals;
     using GMap.NET.Projections;
@@ -17,6 +18,10 @@ namespace GMap.NET.MapProviders
             RefererUrl = "https://www.openstreetmap.org/";
             Copyright = string.Format("© OpenStreetMap - Map data ©{0} OpenStreetMap", DateTime.Today.Year);
         }
+
+        private static readonly SemaphoreSlim GeocoderGate = new SemaphoreSlim(1);
+        private static readonly Stopwatch GeocoderClock = Stopwatch.StartNew();
+        private static long nextGeocoderRequest;
 
         public readonly string ServerLetters = "abc";
         public int MinExpectedRank = 0;
@@ -179,8 +184,12 @@ namespace GMap.NET.MapProviders
 
         public PointLatLng? GetPoint(string keywords, out GeoCoderStatusCode status)
         {
-            List<PointLatLng> pointList;
-            status = GetPoints(keywords, out pointList);
+            return GetPoint(keywords, out status, CancellationToken.None);
+        }
+
+        public PointLatLng? GetPoint(string keywords, out GeoCoderStatusCode status, CancellationToken cancellationToken)
+        {
+            status = GetLatLngFromGeocoderUrl(MakeGeocoderUrl(keywords), out var pointList, cancellationToken);
             return pointList != null && pointList.Count > 0 ? pointList[0] : (PointLatLng?)null;
         }
 
@@ -283,86 +292,121 @@ namespace GMap.NET.MapProviders
             return string.Format(CultureInfo.InvariantCulture, ReverseGeocoderUrlFormat, pt.Lat, pt.Lng);
         }
 
-        GeoCoderStatusCode GetLatLngFromGeocoderUrl(string url, out List<PointLatLng> pointList)
+        private string GetGeocoderContent(string url, CancellationToken cancellationToken)
         {
-            var status = GeoCoderStatusCode.Unknow;
+            GeocoderGate.Wait(cancellationToken);
+            try
+            {
+                long delay = nextGeocoderRequest - GeocoderClock.ElapsedMilliseconds;
+                if (delay > 0)
+                    cancellationToken.WaitHandle.WaitOne((int)delay);
+                cancellationToken.ThrowIfCancellationRequested();
+
+                try
+                {
+                    return GetContentUsingHttp(url);
+                }
+                finally
+                {
+                    // Both search and reverse lookups use the same public endpoint.
+                    nextGeocoderRequest = GeocoderClock.ElapsedMilliseconds + 1000;
+                }
+            }
+            finally
+            {
+                GeocoderGate.Release();
+            }
+        }
+
+        GeoCoderStatusCode GetLatLngFromGeocoderUrl(string url, out List<PointLatLng> pointList,
+            CancellationToken cancellationToken = default(CancellationToken))
+        {
             pointList = null;
 
             try
             {
-                string geo = GMaps.Instance.UseGeocoderCache ? Cache.Instance.GetContent(url, CacheType.GeocoderCache) : string.Empty;
-
-                bool cache = false;
-
-                if (string.IsNullOrEmpty(geo))
+                bool useCache = GMaps.Instance.UseGeocoderCache;
+                if (useCache)
                 {
-                    geo = GetContentUsingHttp(url);
-
-                    if (!string.IsNullOrEmpty(geo))
+                    string cached = Cache.Instance.GetContent(url, CacheType.GeocoderCache);
+                    if (!string.IsNullOrEmpty(cached))
                     {
-                        cache = true;
+                        var cachedStatus = ParseGeocoderSearchResults(cached, out pointList);
+                        if (cachedStatus != GeoCoderStatusCode.G_GEO_UNKNOWN_ADDRESS &&
+                            (cachedStatus != GeoCoderStatusCode.G_GEO_SUCCESS || pointList.Count > 0))
+                            return cachedStatus;
                     }
                 }
 
-                if (string.IsNullOrEmpty(geo) || !geo.TrimStart().StartsWith("<", StringComparison.Ordinal))
-                    return status;
-
-                XmlDocument doc = new XmlDocument();
-                doc.LoadXml(geo);
-                XmlElement results = doc.DocumentElement;
-                if (results == null || results.Name != "searchresults")
-                    return status;
-
-                XmlNodeList places = results.SelectNodes("place");
-                if (places.Count == 0 && results.SelectSingleNode("*") != null)
-                    return status;
-
-                if (cache && GMaps.Instance.UseGeocoderCache)
+                string geo = GetGeocoderContent(url, cancellationToken);
+                var status = ParseGeocoderSearchResults(geo, out pointList);
+                if (useCache && status == GeoCoderStatusCode.G_GEO_SUCCESS && pointList.Count > 0)
                     Cache.Instance.SaveContent(url, CacheType.GeocoderCache, geo);
 
-                if (places.Count == 0)
-                    return GeoCoderStatusCode.G_GEO_UNKNOWN_ADDRESS;
-
-                pointList = new List<PointLatLng>();
-                foreach (XmlNode n in places)
-                {
-                    var nn = n.Attributes["place_rank"];
-
-                    int rank = 0;
-#if !PocketPC
-                    if (nn != null && Int32.TryParse(nn.Value, out rank))
-                    {
-#else
-                    if (nn != null && !string.IsNullOrEmpty(nn.Value))
-                    {
-                        rank = int.Parse(nn.Value, NumberStyles.Integer, CultureInfo.InvariantCulture);
-#endif
-                        if (rank < MinExpectedRank)
-                            continue;
-                    }
-
-                    nn = n.Attributes["lat"];
-                    if (nn != null)
-                    {
-                        double lat = double.Parse(nn.Value, CultureInfo.InvariantCulture);
-
-                        nn = n.Attributes["lon"];
-                        if (nn != null)
-                        {
-                            double lng = double.Parse(nn.Value, CultureInfo.InvariantCulture);
-                            pointList.Add(new PointLatLng(lat, lng));
-                        }
-                    }
-                }
-                status = GeoCoderStatusCode.G_GEO_SUCCESS;
+                return status;
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
             }
             catch (Exception ex)
             {
-                status = GeoCoderStatusCode.ExceptionInCode;
                 Debug.WriteLine("GetLatLngFromGeocoderUrl: " + ex);
+                return GeoCoderStatusCode.ExceptionInCode;
             }
+        }
 
-            return status;
+        private GeoCoderStatusCode ParseGeocoderSearchResults(string geo, out List<PointLatLng> pointList)
+        {
+            pointList = null;
+            if (string.IsNullOrEmpty(geo) || !geo.TrimStart().StartsWith("<", StringComparison.Ordinal))
+                return GeoCoderStatusCode.Unknow;
+
+            XmlDocument doc = new XmlDocument();
+            doc.LoadXml(geo);
+            XmlElement results = doc.DocumentElement;
+            if (results == null || results.Name != "searchresults")
+                return GeoCoderStatusCode.Unknow;
+
+            XmlNodeList places = results.SelectNodes("place");
+            if (places.Count == 0 && results.SelectSingleNode("*") != null)
+                return GeoCoderStatusCode.Unknow;
+
+            if (places.Count == 0)
+                return GeoCoderStatusCode.G_GEO_UNKNOWN_ADDRESS;
+
+            pointList = new List<PointLatLng>();
+            foreach (XmlNode n in places)
+            {
+                var nn = n.Attributes["place_rank"];
+
+                int rank = 0;
+#if !PocketPC
+                if (nn != null && Int32.TryParse(nn.Value, out rank))
+                {
+#else
+                if (nn != null && !string.IsNullOrEmpty(nn.Value))
+                {
+                    rank = int.Parse(nn.Value, NumberStyles.Integer, CultureInfo.InvariantCulture);
+#endif
+                    if (rank < MinExpectedRank)
+                        continue;
+                }
+
+                nn = n.Attributes["lat"];
+                if (nn != null)
+                {
+                    double lat = double.Parse(nn.Value, CultureInfo.InvariantCulture);
+
+                    nn = n.Attributes["lon"];
+                    if (nn != null)
+                    {
+                        double lng = double.Parse(nn.Value, CultureInfo.InvariantCulture);
+                        pointList.Add(new PointLatLng(lat, lng));
+                    }
+                }
+            }
+            return GeoCoderStatusCode.G_GEO_SUCCESS;
         }
 
         Placemark? GetPlacemarkFromReverseGeocoderUrl(string url, out GeoCoderStatusCode status)
@@ -378,7 +422,7 @@ namespace GMap.NET.MapProviders
 
                 if (string.IsNullOrEmpty(geo))
                 {
-                    geo = GetContentUsingHttp(url);
+                    geo = GetGeocoderContent(url, CancellationToken.None);
 
                     if (!string.IsNullOrEmpty(geo))
                     {

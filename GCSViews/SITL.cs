@@ -491,6 +491,7 @@ namespace MissionPlanner.GCSViews
 
         private void LocationSelectionCommitted(object sender, EventArgs e)
         {
+            CancelLocationSearch();
             if (cmb_location.SelectedItem is SITLLocation location)
             {
                 SetNamedHome(location);
@@ -512,6 +513,7 @@ namespace MissionPlanner.GCSViews
 
         private void SetManualHome(PointLatLng position, bool zoom)
         {
+            CancelLocationSearch();
             SetHome(position, zoom);
             cmb_location.SelectedIndex = 0;
             Settings.Instance[SelectedLocationKey] = "";
@@ -676,6 +678,9 @@ namespace MissionPlanner.GCSViews
                                       _savedLocations.Contains(location);
         }
 
+        private CancellationTokenSource locationSearchRequest;
+        private string locationSearchIdleText;
+
         // A single number can be a postal code. Require a coordinate separator, pair, or direction.
         private static readonly Regex CoordinateSearch = new Regex(
             @"\A(?=[\s\S]*(?:[,，;；°'′""″:]|\d\s*[NSEW](?![a-z0-9+-])|\d\s+[+\-−]?[\d.]))" +
@@ -698,55 +703,82 @@ namespace MissionPlanner.GCSViews
             return true;
         }
 
+        private void RestoreLocationSearchButton()
+        {
+            if (locationSearchIdleText == null)
+                return;
+
+            findLoc.Text = locationSearchIdleText;
+            locationSearchIdleText = null;
+        }
+
+        private void CancelLocationSearch()
+        {
+            locationSearchRequest?.Cancel();
+            RestoreLocationSearchButton();
+        }
+
         private async void findLoc_Click(object sender, EventArgs e)
         {
-            if (!findLoc.Enabled)
-                return;
-
-            string title = UiText.Translate("Find Location");
-            string place = "";
-            if (InputBox.Show(title, UiText.Translate("Enter a location to search for:"), ref place) != DialogResult.OK ||
-                string.IsNullOrWhiteSpace(place))
-                return;
-
-            if (CoordinateSearch.IsMatch(place))
+            // Invalidate the previous request before the modal dialog pumps UI events.
+            CancelLocationSearch();
+            using (var request = new CancellationTokenSource())
             {
-                if (TryParseSearchCoordinates(place, out var coordinates))
-                    SetManualHome(coordinates, true);
-                else
-                    CustomMessageBox.Show(UiText.Translate("Enter decimal degrees as latitude, longitude with a comma. Latitude must be from -90 to 90 and longitude from -180 to 180."), title);
-                return;
-            }
+                locationSearchRequest = request;
+                try
+                {
+                    string title = UiText.Translate("Find Location");
+                    string place = "";
+                    if (InputBox.Show(title, UiText.Translate("Enter a location to search for:"), ref place) != DialogResult.OK ||
+                        string.IsNullOrWhiteSpace(place) || request.IsCancellationRequested)
+                        return;
 
-            string buttonText = findLoc.Text;
-            findLoc.Text = UiText.Translate("Searching...");
-            findLoc.Enabled = false;
+                    if (CoordinateSearch.IsMatch(place))
+                    {
+                        if (TryParseSearchCoordinates(place, out var coordinates))
+                            SetManualHome(coordinates, true);
+                        else
+                            CustomMessageBox.Show(UiText.Translate("Enter decimal degrees as latitude, longitude with a comma. Latitude must be from -90 to 90 and longitude from -180 to 180."), title);
+                        return;
+                    }
+
+                    locationSearchIdleText = findLoc.Text;
+                    findLoc.Text = UiText.Translate("Searching...");
+                    await SearchLocation(place, title, request.Token);
+                }
+                finally
+                {
+                    if (ReferenceEquals(locationSearchRequest, request))
+                        locationSearchRequest = null;
+                }
+            }
+        }
+
+        private async Task SearchLocation(string place, string title, CancellationToken cancellationToken)
+        {
             PointLatLng? point = null;
             var status = GeoCoderStatusCode.Unknow;
             try
             {
                 (point, status) = await Task.Run(() =>
                 {
-                    var result = GMap.NET.MapProviders.GMapProviders.OpenStreetMap.GetPoint(place, out var resultStatus);
+                    var result = GMapProviders.OpenStreetMap.GetPoint(place, out var resultStatus, cancellationToken);
                     return (result, resultStatus);
-                });
+                }, cancellationToken);
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                return;
             }
             catch (Exception ex)
             {
                 log.Error(ex);
             }
-            finally
-            {
-                if (!IsDisposed && !Disposing)
-                {
-                    findLoc.Text = buttonText;
-                    findLoc.Enabled = true;
-                }
-            }
 
-            if (IsDisposed || Disposing)
+            if (IsDisposed || Disposing || cancellationToken.IsCancellationRequested)
                 return;
 
+            RestoreLocationSearchButton();
             if (status == GeoCoderStatusCode.G_GEO_SUCCESS && point.HasValue)
                 SetManualHome(point.Value, true);
             else if (status == GeoCoderStatusCode.G_GEO_UNKNOWN_ADDRESS || status == GeoCoderStatusCode.G_GEO_SUCCESS)
