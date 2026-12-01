@@ -2061,6 +2061,10 @@
   <data name="findLoc.TabIndex" type="System.Int32, mscorlib">
     <value>9</value>
   </data>
+  <data name="findLocPrompt.Text" xml:space="preserve">
+    <value>Enter a place name or coordinates as latitude, longitude (use a comma).
+For example, 48.858260, 2.294499</value>
+  </data>
   <data name="findLoc.Text" xml:space="preserve">
     <value>Find Location</value>
   </data>

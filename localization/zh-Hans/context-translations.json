@@ -61,7 +61,8 @@
     "cmb_model.Items30": "机动船",
     "cmb_model.Items31": "MORSE 无人车",
     "cmb_model.Items32": "滑移转向无人车",
-    "cmb_model.Items33": "3D 特技固定翼"
+    "cmb_model.Items33": "3D 特技固定翼",
+    "findLocPrompt.Text": "输入地名，或按「纬度, 经度」输入坐标（英文逗号）。\n例如：48.858260, 2.294499"
   },
   "GCSViews/FlightPlanner.resx": {
     "Frame.HeaderText": "高度基准",

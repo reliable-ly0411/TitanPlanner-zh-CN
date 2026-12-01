@@ -1,5 +1,6 @@
 ﻿using MissionPlanner.Utilities;
 using System;
+using System.Linq;
 using System.Windows.Forms;
 
 namespace MissionPlanner.Controls
@@ -70,17 +71,29 @@ namespace MissionPlanner.Controls
         {
             const int pad = 10, gap = 8;
             var workArea = Screen.FromControl(this).WorkingArea;
-            int width = Math.Min(ClientSize.Width, Math.Max(240, workArea.Width - 36));
+            var overlayRows = new[]
+            {
+                (Left: chk_ele, Right: chk_homedist),
+                (Left: chk_terrain, Right: chk_dronedist),
+                (Left: chk_rf, Right: chk_setalt)
+            };
+            int rightColumn = Math.Max(chk_homedist.Left, pad + overlayRows.Max(row => row.Left.PreferredSize.Width) + gap);
+            int overlayWidth = rightColumn + overlayRows.Max(row => row.Right.PreferredSize.Width) + pad;
+            int width = Math.Min(Math.Max(ClientSize.Width, overlayWidth), Math.Max(240, workArea.Width - 36));
             SuspendLayout();
             groupBox1.SuspendLayout();
             try
             {
-                int y = PlaceSettingsRows(this, width, pad, new[]
+                int y = pad;
+                foreach (var row in overlayRows)
                 {
-                    new[] { new Control[] { chk_ele, chk_homedist } },
-                    new[] { new Control[] { chk_terrain, chk_dronedist } },
-                    new[] { new Control[] { chk_rf, chk_setalt } }
-                }, pad, gap);
+                    var leftSize = row.Left.PreferredSize;
+                    var rightSize = row.Right.PreferredSize;
+                    row.Left.SetBounds(pad, y, leftSize.Width, leftSize.Height);
+                    row.Right.SetBounds(rightColumn, y, rightSize.Width, rightSize.Height);
+                    y += Math.Max(leftSize.Height, rightSize.Height) + gap;
+                }
+                y += pad;
                 int groupWidth = width - 2 * pad;
                 int groupHeight = PlaceSettingsRows(groupBox1, groupWidth, groupBox1.Font.Height + pad, new[]
                 {

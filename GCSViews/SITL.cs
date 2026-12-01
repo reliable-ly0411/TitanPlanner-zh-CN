@@ -7,6 +7,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
@@ -911,7 +912,14 @@ namespace MissionPlanner.GCSViews
         private void findLoc_Click(object sender, EventArgs e)
         {
             string place = "";
-            if (InputBox.Show(UiText.Translate("Find Location"), UiText.Translate("Enter a location to search for:"), ref place) == DialogResult.OK)
+            // Share this new hint with the original Simplified Chinese UI.
+            var promptCulture = CultureInfo.CurrentUICulture;
+            if (promptCulture.Name == "zh-Hans")
+                promptCulture = CultureInfo.GetCultureInfo("zh-CN");
+
+            var resources = new ComponentResourceManager(typeof(SITL));
+            var prompt = resources.GetString("findLocPrompt.Text", promptCulture);
+            if (InputBox.Show(UiText.Translate("Find Location"), prompt, ref place) == DialogResult.OK)
             {
                 if (string.IsNullOrWhiteSpace(place))
                     return;

@@ -115,4 +115,6 @@
   <data name="cmb_model.Items31" xml:space="preserve"><value>MORSE 无人车</value></data>
   <data name="cmb_model.Items32" xml:space="preserve"><value>滑移转向无人车</value></data>
   <data name="cmb_model.Items33" xml:space="preserve"><value>3D 特技固定翼</value></data>
+  <data name="findLocPrompt.Text" xml:space="preserve"><value>输入地名，或按「纬度, 经度」输入坐标（英文逗号）。
+例如：48.858260, 2.294499</value></data>
 </root>
