@@ -128,6 +128,8 @@ Tornado and Proton aircraft are the default rendered icons for plane and copter 
 
 # HUD Overhaul
 
+On Windows, double-click the flight-data HUD to open a separate window. Drag a side to resize with black bars as needed, or drag the bottom-right corner to keep the current HUD aspect ratio.
+
 Ground Station Settings offers the legacy GDI+ switch for the flight-data HUD under Map & Display. The renderer choice takes effect after a restart.
 
 ## Layout & Typography
