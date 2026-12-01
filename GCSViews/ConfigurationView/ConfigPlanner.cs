@@ -148,10 +148,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 layoutRoot.Controls.Add(CreateConfigurationGroup());
 #if !LIB
                 layoutRoot.Controls.Add(CreateDesktopAppearanceGroup());
-                var toolbarBrand = CreateGroupBox(CultureInfo.CurrentUICulture.Name.StartsWith("zh-", StringComparison.Ordinal)
-                    ? "顶栏品牌标志" : "Toolbar brand");
-                toolbarBrand.Controls.Add(new ConfigToolbarBrand());
-                layoutRoot.Controls.Add(toolbarBrand);
+                layoutRoot.Controls.Add(new ToolbarBrandGroupBox
+                {
+                    Text = UiText.Translate(CultureInfo.CurrentUICulture.Name.StartsWith("zh-", StringComparison.Ordinal)
+                        ? "顶栏品牌标志" : "Toolbar brand")
+                });
 #endif
                 layoutRoot.Controls.Add(CreateKeyboardShortcutsGroup());
 
@@ -394,6 +395,30 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             group.Name = "desktopAppearanceGroup";
             group.Controls.Add(new ConfigAppearance(embedded: true));
             return group;
+        }
+
+        private sealed class ToolbarBrandGroupBox : GroupBox
+        {
+            private readonly ConfigToolbarBrand brand = new ConfigToolbarBrand();
+
+            public ToolbarBrandGroupBox()
+            {
+                AutoSize = true;
+                AutoSizeMode = AutoSizeMode.GrowAndShrink;
+                Padding = new Padding(10);
+                Margin = new Padding(5);
+                Controls.Add(brand);
+            }
+
+            public override Size GetPreferredSize(Size proposedSize)
+            {
+                var size = base.GetPreferredSize(proposedSize);
+                var content = DisplayRectangle;
+                // The column width is pinned before measuring the group. Include any wrapped rows.
+                var brandSize = brand.GetPreferredSize(new Size(Math.Max(1, content.Width), 0));
+                size.Height = content.Top + brandSize.Height + Padding.Bottom;
+                return size;
+            }
         }
 #endif
 
