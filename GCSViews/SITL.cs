@@ -419,16 +419,12 @@ namespace MissionPlanner.GCSViews
 
             var quadPlaneImage = new PictureBoxMouseOver
             {
-                Name = "pictureBoxQuadPlane", Size = new System.Drawing.Size(144, 112),
-                TabStop = false, ImageNormal = CreateQuadPlaneImage(false), ImageOver = CreateQuadPlaneImage(true)
+                Name = "pictureBoxQuadPlane", Size = pictureBoxplane.Size, SizeMode = pictureBoxplane.SizeMode,
+                TabStop = false, ImageNormal = pictureBoxplane.ImageNormal, ImageOver = pictureBoxplane.ImageOver
             };
             quadPlaneImage.selected = false;
+            quadPlaneImage.Paint += PaintQuadPlaneBadge;
             quadPlaneImage.Click += quadPlaneCard_Click;
-            quadPlaneImage.Disposed += (_, __) =>
-            {
-                quadPlaneImage.ImageNormal.Dispose();
-                quadPlaneImage.ImageOver.Dispose();
-            };
             var quadPlaneCaption = new Label { Name = "quadPlaneCard", AutoSize = true };
             new System.ComponentModel.ComponentResourceManager(typeof(SITL)).ApplyResources(quadPlaneCaption, quadPlaneCaption.Name);
             var pictures = new[] { pictureBoxplane, pictureBoxrover, pictureBoxquad, pictureBoxheli, quadPlaneImage };
@@ -632,41 +628,18 @@ namespace MissionPlanner.GCSViews
             }
         }
 
-        private static System.Drawing.Bitmap CreateQuadPlaneImage(bool hover)
+        private static void PaintQuadPlaneBadge(object sender, PaintEventArgs e)
         {
-            // Original top-view glyph: a fixed wing with four lift rotors and a forward propeller.
-            var image = new System.Drawing.Bitmap(144, 112);
-            using (var graphics = System.Drawing.Graphics.FromImage(image))
-            using (var outline = new System.Drawing.Pen(System.Drawing.Color.FromArgb(66, 70, 76), 2))
-            using (var fill = new System.Drawing.SolidBrush(hover ? System.Drawing.Color.White : System.Drawing.Color.Silver))
-            {
-                graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-                var wing = new[]
-                {
-                    new System.Drawing.Point(72, 16), new System.Drawing.Point(78, 39),
-                    new System.Drawing.Point(128, 48), new System.Drawing.Point(128, 57),
-                    new System.Drawing.Point(78, 53), new System.Drawing.Point(76, 82),
-                    new System.Drawing.Point(91, 94), new System.Drawing.Point(91, 99),
-                    new System.Drawing.Point(72, 94), new System.Drawing.Point(53, 99),
-                    new System.Drawing.Point(53, 94), new System.Drawing.Point(68, 82),
-                    new System.Drawing.Point(66, 53), new System.Drawing.Point(16, 57),
-                    new System.Drawing.Point(16, 48), new System.Drawing.Point(66, 39)
-                };
-                graphics.FillPolygon(fill, wing);
-                graphics.DrawPolygon(outline, wing);
-                graphics.DrawLine(outline, 57, 12, 87, 12);
-                foreach (int x in new[] { 39, 105 })
-                {
-                    graphics.DrawLine(outline, x, 32, x, 73);
-                    foreach (int y in new[] { 30, 76 })
-                    {
-                        graphics.FillEllipse(fill, x - 11, y - 11, 22, 22);
-                        graphics.DrawEllipse(outline, x - 11, y - 11, 22, 22);
-                        graphics.DrawLine(outline, x - 6, y + 6, x + 6, y - 6);
-                    }
-                }
-            }
-            return image;
+            var picture = (PictureBox)sender;
+            const string text = "4+1";
+            const int margin = 2;
+            const TextFormatFlags flags = TextFormatFlags.SingleLine | TextFormatFlags.NoPadding;
+            var size = TextRenderer.MeasureText(e.Graphics, text, picture.Font, System.Drawing.Size.Empty, flags);
+            int width = size.Width + 2 * margin;
+            var bounds = new System.Drawing.Rectangle(picture.ClientSize.Width - width - margin, margin, width, size.Height);
+            e.Graphics.FillRectangle(System.Drawing.SystemBrushes.Highlight, bounds);
+            TextRenderer.DrawText(e.Graphics, text, picture.Font, bounds, System.Drawing.SystemColors.HighlightText,
+                flags | TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
         }
 #endif
 
