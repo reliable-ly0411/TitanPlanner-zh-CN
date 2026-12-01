@@ -12,6 +12,9 @@
     <Compile Include="../Utilities/BrandLogoPaintTests.cs" Link="BrandLogoPaintTests.cs" />
     <Compile Include="../Utilities/BrandLogoDesktopFrame.cs" Link="BrandLogoDesktopFrame.cs" />
     <EmbeddedResource Include="../../Resources/LocalizedBrandLogo.png" LogicalName="MissionPlanner.Resources.LocalizedBrandLogo.png" />
+    <EmbeddedResource Include="../../Resources/ToolbarBrand/ArduPilot.png;../../Resources/ToolbarBrand/MfeLightToolbar.png;../../Resources/ToolbarBrand/MfeDarkToolbar.png;../../Resources/TD_MP_light.png;../../Resources/TD_MP.png">
+      <LogicalName>MissionPlanner.Resources.ToolbarBrand.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Drawing" />
     <Reference Include="Accessibility" />

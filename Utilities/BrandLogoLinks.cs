@@ -152,6 +152,7 @@ namespace MissionPlanner.Utilities
             private readonly Bitmap source;
             private readonly Bitmap inkSupport;
             private Bitmap lightAsset, darkAsset, neutralAsset;
+            private Bitmap bundledLightAsset, bundledDarkAsset;
             private TopBarBrand brand = TopBarBrand.Localized;
             private readonly Button left;
             private readonly Button right;
@@ -204,29 +205,36 @@ namespace MissionPlanner.Utilities
 
             public void UpdateBrand(TopBarBrand preset, string directory)
             {
-                lightAsset?.Dispose();
-                darkAsset?.Dispose();
-                neutralAsset?.Dispose();
+                DisposeAssets();
                 brand = preset;
                 lightAsset = brand.TryLoadAsset(directory, false);
                 darkAsset = brand.TryLoadAsset(directory, true);
                 neutralAsset = brand.TryLoadAsset(directory, null);
+                bundledLightAsset = brand.TryLoadBundledAsset(false);
+                bundledDarkAsset = brand.TryLoadBundledAsset(true);
                 RefreshTheme();
                 Invalidate(true);
+            }
+
+            private Bitmap SelectArtwork(bool dark)
+            {
+                return (dark ? darkAsset : lightAsset) ?? neutralAsset ??
+                    (dark ? bundledDarkAsset : bundledLightAsset) ?? source;
             }
 
             public void RefreshTheme()
             {
                 if (left == null || IsDisposed) return;
-                bool hasAsset = neutralAsset != null || ((lightAsset != null || darkAsset != null) &&
-                    (NeedsInkSupport() ? darkAsset : lightAsset) != null);
+                bool hasAsset = !ReferenceEquals(SelectArtwork(NeedsInkSupport()), source);
                 var url = hasAsset ? brand.Url : ArduPilotUrl;
                 var name = hasAsset ? brand.TargetName : "ArduPilot";
                 if (url == left.AccessibleDescription && name == left.AccessibleName) return;
                 left.Text = left.AccessibleName = name;
                 left.AccessibleDescription = url;
+                bool hasUrl = !string.IsNullOrEmpty(url);
+                left.Enabled = hasUrl;
                 AccessibleName = left.AccessibleName + " / " + right.AccessibleName;
-                toolTip.SetToolTip(left, left.AccessibleName + "\n" + left.AccessibleDescription);
+                toolTip.SetToolTip(left, hasUrl ? name + "\n" + url : null);
             }
 
             public Size SizeForToolbar(int height)
@@ -340,7 +348,7 @@ namespace MissionPlanner.Utilities
             private void PaintLogo(Graphics graphics)
             {
                 bool dark = NeedsInkSupport();
-                var selected = (dark ? darkAsset : lightAsset) ?? neutralAsset ?? source;
+                var selected = SelectArtwork(dark);
                 int maxHeight = Math.Max(1, Height * 2 / 3);
                 double ratio = Math.Min(Width / (double)selected.Width, maxHeight / (double)selected.Height);
                 var imageBounds = new Rectangle(0, 0, Math.Max(1, (int)Math.Round(selected.Width * ratio)), Math.Max(1, (int)Math.Round(selected.Height * ratio)));
@@ -372,13 +380,20 @@ namespace MissionPlanner.Utilities
                 graphics.Restore(state);
             }
 
+            private void DisposeAssets()
+            {
+                lightAsset?.Dispose();
+                darkAsset?.Dispose();
+                neutralAsset?.Dispose();
+                bundledLightAsset?.Dispose();
+                bundledDarkAsset?.Dispose();
+            }
+
             protected override void Dispose(bool disposing)
             {
                 if (disposing)
                 {
-                    lightAsset?.Dispose();
-                    darkAsset?.Dispose();
-                    neutralAsset?.Dispose();
+                    DisposeAssets();
                     toolTip.Dispose();
                     inkSupport.Dispose();
                     source.Dispose();

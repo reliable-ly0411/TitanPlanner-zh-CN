@@ -171,6 +171,21 @@ namespace MissionPlannerTests.Utilities
             });
         }
 
+        [DataTestMethod]
+        [DataRow("ardupilot")]
+        [DataRow("titan-planner")]
+        [DataRow("mfe")]
+        public void BundledArtworkIsAvailableForBothToolbarTones(string presetId)
+        {
+            var preset = TopBarBrand.FromId(presetId);
+            using (var light = preset.TryLoadBundledAsset(false))
+            using (var dark = preset.TryLoadBundledAsset(true))
+            {
+                Assert.IsNotNull(light);
+                Assert.IsNotNull(dark);
+            }
+        }
+
         private static void SaveFixture(string path, Color color)
         {
             using (var bitmap = new Bitmap(20, 20))

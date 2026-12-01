@@ -15,12 +15,14 @@ namespace MissionPlanner.Utilities
         private const int MaxBytes = 4 * 1024 * 1024;
 
         public static readonly TopBarBrand Localized = new TopBarBrand(DefaultId, "可靠的 ly0411", "ArduPilot", BrandLogoLinks.ArduPilotUrl);
-        public static readonly TopBarBrand ArduPilot = new TopBarBrand("ardupilot", "ArduPilot", "ArduPilot", BrandLogoLinks.ArduPilotUrl);
-        public static readonly TopBarBrand Titan = new TopBarBrand("titan-planner", "TitanPlanner", "Titan Dynamics", "https://titandynamics.aero");
+        public static readonly TopBarBrand ArduPilot = new TopBarBrand("ardupilot", "ArduPilot", "ArduPilot",
+            BrandLogoLinks.ArduPilotUrl, "ArduPilot.png");
+        public static readonly TopBarBrand Titan = new TopBarBrand("titan-planner", "TitanPlanner", "Titan Dynamics",
+            "https://titandynamics.aero", "TD_MP_light.png", "TD_MP.png");
         public static readonly TopBarBrand Px4 = new TopBarBrand("px4", "PX4", "PX4", "https://px4.io/");
-        // Verified in the original VTOL Survey 4.4.4 MainV2.MenuArduPilot_Click.
+        // The left URL comes from the original VTOL Survey 4.4.4 MenuArduPilot_Click.
         public static readonly TopBarBrand Mfe = new TopBarBrand("mfe", "MakeFlyEasy", "ArduPilot",
-            "https://ardupilot.org/?utm_source=Menu&utm_campaign=MP");
+            "https://ardupilot.org/?utm_source=Menu&utm_campaign=MP", "MfeLightToolbar.png", "MfeDarkToolbar.png");
 
         public static TopBarBrand[] Choices => new[] { Localized, ArduPilot, Titan, Px4, Mfe };
 
@@ -29,12 +31,18 @@ namespace MissionPlanner.Utilities
         public string TargetName { get; }
         public string Url { get; }
 
-        private TopBarBrand(string id, string title, string targetName, string url)
+        private readonly string bundledLight;
+        private readonly string bundledDark;
+
+        private TopBarBrand(string id, string title, string targetName, string url,
+            string bundledLight = null, string bundledDark = null)
         {
             Id = id;
             Title = title;
             TargetName = targetName;
             Url = url;
+            this.bundledLight = bundledLight;
+            this.bundledDark = bundledDark ?? bundledLight;
         }
 
         public static TopBarBrand FromId(string id)
@@ -53,9 +61,20 @@ namespace MissionPlanner.Utilities
 
         public Bitmap TryLoadAsset(string dataDirectory, bool? dark)
         {
-            if (string.IsNullOrEmpty(dataDirectory) || Url == null)
+            if (string.IsNullOrEmpty(dataDirectory))
                 return null;
             return TryLoadPng(GetAssetPath(dataDirectory, dark));
+        }
+
+        public Bitmap TryLoadBundledAsset(bool dark)
+        {
+            var name = dark ? bundledDark : bundledLight;
+            if (name == null)
+                return null;
+
+            using (var stream = typeof(TopBarBrand).Assembly.GetManifestResourceStream(
+                "MissionPlanner.Resources.ToolbarBrand." + name))
+                return stream == null ? null : TryReadPng(stream);
         }
 
         private static Bitmap TryLoadPng(string file)
@@ -63,31 +82,39 @@ namespace MissionPlanner.Utilities
             try
             {
                 using (var stream = File.OpenRead(file))
-                {
-                    if (stream.Length < 24 || stream.Length > MaxBytes)
-                        return null;
-                    // Reject oversized IHDRs before invoking the native decoder.
-                    var header = new byte[24];
-                    if (stream.Read(header, 0, header.Length) != header.Length ||
-                        header[0] != 137 || header[1] != 80 || header[2] != 78 || header[3] != 71 ||
-                        header[4] != 13 || header[5] != 10 || header[6] != 26 || header[7] != 10 ||
-                        ReadUInt(header, 8) != 13 || ReadUInt(header, 12) != 0x49484452)
-                        return null;
-                    uint width = ReadUInt(header, 16);
-                    uint height = ReadUInt(header, 20);
-                    if (width == 0 || height == 0 || width > MaxSide || height > MaxSide)
-                        return null;
-                    stream.Position = 0;
-                    using (var image = Image.FromStream(stream, false, true))
-                    {
-                        if (image.RawFormat.Guid != ImageFormat.Png.Guid || image.Width != width || image.Height != height)
-                            return null;
-                        return new Bitmap(image);
-                    }
-                }
+                    return TryReadPng(stream);
             }
             catch (IOException) { return null; }
             catch (UnauthorizedAccessException) { return null; }
+            catch (ArgumentException) { return null; }
+        }
+
+        private static Bitmap TryReadPng(Stream stream)
+        {
+            try
+            {
+                if (stream.Length < 24 || stream.Length > MaxBytes)
+                    return null;
+                // Reject oversized IHDRs before invoking the native decoder.
+                var header = new byte[24];
+                if (stream.Read(header, 0, header.Length) != header.Length ||
+                    header[0] != 137 || header[1] != 80 || header[2] != 78 || header[3] != 71 ||
+                    header[4] != 13 || header[5] != 10 || header[6] != 26 || header[7] != 10 ||
+                    ReadUInt(header, 8) != 13 || ReadUInt(header, 12) != 0x49484452)
+                    return null;
+                uint width = ReadUInt(header, 16);
+                uint height = ReadUInt(header, 20);
+                if (width == 0 || height == 0 || width > MaxSide || height > MaxSide)
+                    return null;
+                stream.Position = 0;
+                using (var image = Image.FromStream(stream, false, true))
+                {
+                    if (image.RawFormat.Guid != ImageFormat.Png.Guid || image.Width != width || image.Height != height)
+                        return null;
+                    return new Bitmap(image);
+                }
+            }
+            catch (IOException) { return null; }
             catch (ArgumentException) { return null; }
             catch (OutOfMemoryException) { return null; } // GDI+ also reports malformed PNGs this way.
         }
