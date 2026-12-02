@@ -62,6 +62,12 @@ namespace MissionPlanner.Maps
             elevation = bmp;
         }
 
+        internal void DisposeUnpublishedBitmap()
+        {
+            elevation?.Dispose();
+            elevation = null;
+        }
+
         static GMapMarkerElevation()
         {
             var bmp = new Bitmap(1, 1, PixelFormat.Format8bppIndexed);

@@ -357,20 +357,29 @@ namespace MissionPlanner.Maps
                                 ScaleAvailableWidth = scaleAvailableWidth
                             };
 
-                            if (!ele_enabled)
-                                return;
-
-                            if (rasterSettings.elevation) gMapMarkerElevation.setScale(rasterSettings.scale, 0, (int)rasterSettings.clearance,"Rel to Terrain");
-                            else if (rasterSettings.terrain) gMapMarkerElevation.setScale(rasterSettings.scale, (int)max_alt, (int)min_alt, "Elevation (AMSL)");
-
+                            bool addedToOverlay = false;
                             try
                             {
+                                if (!ele_enabled)
+                                    return;
+
+                                if (rasterSettings.elevation) gMapMarkerElevation.setScale(rasterSettings.scale, 0, (int)rasterSettings.clearance,"Rel to Terrain");
+                                else if (rasterSettings.terrain) gMapMarkerElevation.setScale(rasterSettings.scale, (int)max_alt, (int)min_alt, "Elevation (AMSL)");
+
                                 gMapControl1.Invoke((Action) delegate
                                 {
                                     if (!ele_enabled || !rasterSettings.Equals(ReadRasterSettings()))
                                         return;
 
-                                    elevationoverlay.Markers.Add(gMapMarkerElevation);
+                                    try
+                                    {
+                                        elevationoverlay.Markers.Add(gMapMarkerElevation);
+                                    }
+                                    finally
+                                    {
+                                        // Collection notifications can throw after the marker has been added.
+                                        addedToOverlay = elevationoverlay.Markers.Contains(gMapMarkerElevation);
+                                    }
                                     if (elevationoverlay.Markers.Count > 1) elevationoverlay.Markers.RemoveAt(0);
 
                                     // Only a displayed image can make this settings key current.
@@ -385,6 +394,11 @@ namespace MissionPlanner.Maps
                             catch (InvalidOperationException)
                             {
                                 // The view may not be ready yet. Keep the previous key so the next tick retries.
+                            }
+                            finally
+                            {
+                                if (!addedToOverlay)
+                                    gMapMarkerElevation.DisposeUnpublishedBitmap();
                             }
                         }
                     }
