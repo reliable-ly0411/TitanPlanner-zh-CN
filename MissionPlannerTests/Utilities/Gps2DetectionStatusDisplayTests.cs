@@ -420,7 +420,11 @@ namespace MissionPlannerTests.Utilities
             Assert.IsNull(px.Translate(rawShort, severity: 2, packetText: rawShort + "\0x", listOnly: true));
             Assert.IsNull(px.Translate("Preflight Fail: Gyro Sensor 4 missing", severity: 2, listOnly: true));
             Assert.IsNull(px.Translate("Arming denied: calibrating", severity: 2, listOnly: true));
-            foreach (var source in new[] { new Fixture(), Px4(marker: 1), Px4(vehicle: 1), Px4(version: 0x011002ff) })
+            var fixedWing = Px4(vehicle: (byte)MAVLink.MAV_TYPE.FIXED_WING);
+            Assert.AreEqual("预检失败：缺少陀螺仪传感器 0", fixedWing.Translate(rawShort, severity: 2, listOnly: true));
+
+            var unreviewedVehicle = Px4(vehicle: (byte)MAVLink.MAV_TYPE.VTOL_DUOROTOR);
+            foreach (var source in new[] { new Fixture(), Px4(marker: 1), unreviewedVehicle, Px4(version: 0x011002ff) })
                 Assert.IsNull(source.Translate(rawShort, severity: 2, listOnly: true));
             const string rawLong = "Arming denied: Resolve system health failures first\t";
             Assert.IsNull(px.TranslateAssembled(rawLong.Substring(5), 2));
