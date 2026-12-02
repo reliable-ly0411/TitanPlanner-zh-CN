@@ -229,6 +229,49 @@ namespace MissionPlannerTests.Utilities
             });
         }
 
+        [DataTestMethod]
+        [DataRow(1231, 1.0)]
+        [DataRow(1231, 1.25)]
+        [DataRow(1920, 1.0)]
+        public void BundledTitanMatchesOriginalVisibleScale(int width, double scale)
+        {
+            InSta(() =>
+            {
+                string preset = null;
+                using (var fixture = new ToolbarFixture(scale, width, true, () => preset))
+                {
+                    fixture.Menu.BackColor = Color.WhiteSmoke;
+                    var defaultSize = fixture.Brand.Size;
+                    var connection = fixture.Connection.Bounds;
+                    var connect = fixture.Connect.Bounds;
+
+                    preset = "titan-planner";
+                    BrandLogoLinks.NotifyUserBrandChanged();
+                    Application.DoEvents();
+
+                    int height = fixture.Menu.DisplayRectangle.Height;
+                    int visibleHeight = (int)Math.Round(height * (31.0 * 61 / 79) / 58);
+                    Assert.AreEqual((int)Math.Round(visibleHeight * 331.0 / 61), fixture.Brand.Width);
+                    Assert.AreEqual(ToolStripItemPlacement.Main, fixture.Brand.Placement);
+                    Assert.AreEqual(connection, fixture.Connection.Bounds);
+                    Assert.AreEqual(connect, fixture.Connect.Bounds);
+                    Assert.IsTrue(fixture.Brand.Bounds.Right < connection.Left);
+                    AssertPartition(fixture.Brand.Control);
+
+                    var lightBounds = fixture.Brand.Bounds;
+                    fixture.Menu.BackColor = Color.FromArgb(38, 38, 38);
+                    Application.DoEvents();
+                    Assert.AreEqual(lightBounds, fixture.Brand.Bounds);
+
+                    preset = null;
+                    BrandLogoLinks.NotifyUserBrandChanged();
+                    Application.DoEvents();
+                    Assert.AreEqual(defaultSize, fixture.Brand.Size);
+                    Assert.AreEqual(connection, fixture.Connection.Bounds);
+                }
+            });
+        }
+
         private static void SaveFixture(string path, Color color)
         {
             using (var bitmap = new Bitmap(20, 20))
