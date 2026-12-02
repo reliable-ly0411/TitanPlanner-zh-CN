@@ -158,6 +158,15 @@ namespace MissionPlanner
                 [(Family.Tracker, 0x040701ffu, "dbe79216")] = 147, // Tracker-4.7.1
                 [(Family.Tracker, 0x040702ffu, "fb773567")] = 148, // Tracker-4.7.2
                 [(Family.Tracker, 0x040703ffu, "d9c5097c")] = 149, // Tracker-4.7.3
+                [(Family.Copter, 0x040703ffu, "7881f752")] = 150, // MissionPlanner Windows SITL 4.7.3
+                [(Family.Copter, 0x04080000u, "fe7540b4")] = 151, // MissionPlanner Windows SITL 4.8.0-dev
+                [(Family.Plane, 0x040703ffu, "7881f752")] = 152, // MissionPlanner Windows SITL 4.7.3
+                [(Family.Plane, 0x04080000u, "fe7540b4")] = 153, // MissionPlanner Windows SITL 4.8.0-dev
+                [(Family.Rover, 0x040703ffu, "7881f752")] = 154, // MissionPlanner Windows SITL 4.7.3
+                [(Family.Rover, 0x04080000u, "fe7540b4")] = 155, // MissionPlanner Windows SITL 4.8.0-dev
+                [(Family.Copter, 0x04080000u, "373b86e8")] = 156, // MissionPlanner Linux/ARM SITL 4.8.0-dev
+                [(Family.Plane, 0x04080000u, "373b86e8")] = 157, // MissionPlanner Linux/ARM SITL 4.8.0-dev
+                [(Family.Rover, 0x04080000u, "373b86e8")] = 158, // MissionPlanner Linux/ARM SITL 4.8.0-dev
             };
 
         private static StatusRule[][] CreateRules()
@@ -761,6 +770,12 @@ namespace MissionPlanner
             var builds259 = new[] { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 47, 48, 49, 50, 85, 86, 87, 88, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 130, 131, 132, 133 };
             var builds260 = new[] { 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 96, 97, 98, 99, 100 };
             var builds261 = new[] { 9, 10, 11, 12, 13, 14, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 47, 48, 49, 50, 85, 86, 87, 88, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 130, 131, 132, 133 };
+            var builds262 = new[] { 150, 151 };
+            var builds263 = new[] { 152, 153 };
+            var builds264 = new[] { 154, 155 };
+            var builds265 = new[] { 156 };
+            var builds266 = new[] { 157 };
+            var builds267 = new[] { 158 };
             return new[]
             {
                 new[]
@@ -1815,6 +1830,87 @@ namespace MissionPlanner
                     new StatusRule("PreArm:\\ AHRS:\\ MicroStrain7\\ filter\\ not\\ running", "PreArm: AHRS: MicroStrain7 filter not running", builds257),
                     new StatusRule("PreArm:\\ AHRS:\\ MicroStrain7\\ no\\ GPS\\ lock", "PreArm: AHRS: MicroStrain7 no GPS lock", builds257),
                     new StatusRule("PreArm:\\ AHRS:\\ MicroStrain7\\ unhealthy", "PreArm: AHRS: MicroStrain7 unhealthy", builds257),
+                    new StatusRule("PreArm:\\ 3D\\ Accel\\ calibration\\ needed", "PreArm: 3D Accel calibration needed", builds262, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ 3D\\ Accel\\ calibration\\ needed", "PreArm: 3D Accel calibration needed", builds262, MAVLink.MAV_TYPE.HELICOPTER),
+                    new StatusRule("PreArm:\\ 3D\\ Accel\\ calibration\\ needed", "PreArm: 3D Accel calibration needed", builds263, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("PreArm:\\ 3D\\ Accel\\ calibration\\ needed", "PreArm: 3D Accel calibration needed", builds264, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("PreArm:\\ 3D\\ Accel\\ calibration\\ needed", "PreArm: 3D Accel calibration needed", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AP_Logger:\\ stuck\\ thread\\ \\(((?:disk_space_avail|write|close|fsync))\\)", "AP_Logger: stuck thread ({0})", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ 3D\\ Accel\\ calibration\\ needed", "PreArm: 3D Accel calibration needed", builds265, MAVLink.MAV_TYPE.HELICOPTER),
+                    new StatusRule("AP_Logger:\\ stuck\\ thread\\ \\(((?:disk_space_avail|write|close|fsync))\\)", "AP_Logger: stuck thread ({0})", builds265, MAVLink.MAV_TYPE.HELICOPTER),
+                    new StatusRule("PreArm:\\ 3D\\ Accel\\ calibration\\ needed", "PreArm: 3D Accel calibration needed", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("AP_Logger:\\ stuck\\ thread\\ \\(((?:disk_space_avail|write|close|fsync))\\)", "AP_Logger: stuck thread ({0})", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("PreArm:\\ 3D\\ Accel\\ calibration\\ needed", "PreArm: 3D Accel calibration needed", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("AP_Logger:\\ stuck\\ thread\\ \\(((?:disk_space_avail|write|close|fsync))\\)", "AP_Logger: stuck thread ({0})", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("PreArm:\\ Gyros\\ not\\ healthy", "PreArm: Gyros not healthy", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Arm:\\ Gyros\\ not\\ healthy", "Arm: Gyros not healthy", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ Gyros\\ not\\ calibrated", "PreArm: Gyros not calibrated", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Arm:\\ Gyros\\ not\\ calibrated", "Arm: Gyros not calibrated", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ Accels\\ not\\ healthy", "PreArm: Accels not healthy", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Arm:\\ Accels\\ not\\ healthy", "Arm: Accels not healthy", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ Accels\\ calibrated\\ requires\\ reboot", "PreArm: Accels calibrated requires reboot", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Arm:\\ Accels\\ calibrated\\ requires\\ reboot", "Arm: Accels calibrated requires reboot", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ Accels\\ inconsistent", "PreArm: Accels inconsistent", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Arm:\\ Accels\\ inconsistent", "Arm: Accels inconsistent", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ Gyros\\ inconsistent", "PreArm: Gyros inconsistent", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Arm:\\ Gyros\\ inconsistent", "Arm: Gyros inconsistent", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ temperature\\ cal\\ running", "PreArm: temperature cal running", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Arm:\\ temperature\\ cal\\ running", "Arm: temperature cal running", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ Batch\\ sampling\\ requires\\ reboot", "PreArm: Batch sampling requires reboot", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Arm:\\ Batch\\ sampling\\ requires\\ reboot", "Arm: Batch sampling requires reboot", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ Logging\\ failed", "PreArm: Logging failed", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Arm:\\ Logging\\ failed", "Arm: Logging failed", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ No\\ SD\\ card", "PreArm: No SD card", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Arm:\\ No\\ SD\\ card", "Arm: No SD card", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ Downloading\\ logs", "PreArm: Downloading logs", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Arm:\\ Downloading\\ logs", "Arm: Downloading logs", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Arm:\\ 3D\\ Accel\\ calibration\\ needed", "Arm: 3D Accel calibration needed", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ Gyros\\ not\\ healthy", "PreArm: Gyros not healthy", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Arm:\\ Gyros\\ not\\ healthy", "Arm: Gyros not healthy", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("PreArm:\\ Gyros\\ not\\ calibrated", "PreArm: Gyros not calibrated", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Arm:\\ Gyros\\ not\\ calibrated", "Arm: Gyros not calibrated", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("PreArm:\\ Accels\\ not\\ healthy", "PreArm: Accels not healthy", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Arm:\\ Accels\\ not\\ healthy", "Arm: Accels not healthy", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("PreArm:\\ Accels\\ calibrated\\ requires\\ reboot", "PreArm: Accels calibrated requires reboot", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Arm:\\ Accels\\ calibrated\\ requires\\ reboot", "Arm: Accels calibrated requires reboot", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("PreArm:\\ Accels\\ inconsistent", "PreArm: Accels inconsistent", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Arm:\\ Accels\\ inconsistent", "Arm: Accels inconsistent", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("PreArm:\\ Gyros\\ inconsistent", "PreArm: Gyros inconsistent", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Arm:\\ Gyros\\ inconsistent", "Arm: Gyros inconsistent", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("PreArm:\\ temperature\\ cal\\ running", "PreArm: temperature cal running", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Arm:\\ temperature\\ cal\\ running", "Arm: temperature cal running", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("PreArm:\\ Batch\\ sampling\\ requires\\ reboot", "PreArm: Batch sampling requires reboot", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Arm:\\ Batch\\ sampling\\ requires\\ reboot", "Arm: Batch sampling requires reboot", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("PreArm:\\ Logging\\ failed", "PreArm: Logging failed", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Arm:\\ Logging\\ failed", "Arm: Logging failed", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("PreArm:\\ No\\ SD\\ card", "PreArm: No SD card", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Arm:\\ No\\ SD\\ card", "Arm: No SD card", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("PreArm:\\ Downloading\\ logs", "PreArm: Downloading logs", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Arm:\\ Downloading\\ logs", "Arm: Downloading logs", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Arm:\\ 3D\\ Accel\\ calibration\\ needed", "Arm: 3D Accel calibration needed", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("PreArm:\\ Gyros\\ not\\ healthy", "PreArm: Gyros not healthy", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Arm:\\ Gyros\\ not\\ healthy", "Arm: Gyros not healthy", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("PreArm:\\ Gyros\\ not\\ calibrated", "PreArm: Gyros not calibrated", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Arm:\\ Gyros\\ not\\ calibrated", "Arm: Gyros not calibrated", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("PreArm:\\ Accels\\ not\\ healthy", "PreArm: Accels not healthy", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Arm:\\ Accels\\ not\\ healthy", "Arm: Accels not healthy", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("PreArm:\\ Accels\\ calibrated\\ requires\\ reboot", "PreArm: Accels calibrated requires reboot", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Arm:\\ Accels\\ calibrated\\ requires\\ reboot", "Arm: Accels calibrated requires reboot", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("PreArm:\\ Accels\\ inconsistent", "PreArm: Accels inconsistent", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Arm:\\ Accels\\ inconsistent", "Arm: Accels inconsistent", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("PreArm:\\ Gyros\\ inconsistent", "PreArm: Gyros inconsistent", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Arm:\\ Gyros\\ inconsistent", "Arm: Gyros inconsistent", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("PreArm:\\ temperature\\ cal\\ running", "PreArm: temperature cal running", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Arm:\\ temperature\\ cal\\ running", "Arm: temperature cal running", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("PreArm:\\ Batch\\ sampling\\ requires\\ reboot", "PreArm: Batch sampling requires reboot", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Arm:\\ Batch\\ sampling\\ requires\\ reboot", "Arm: Batch sampling requires reboot", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("PreArm:\\ Logging\\ failed", "PreArm: Logging failed", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Arm:\\ Logging\\ failed", "Arm: Logging failed", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("PreArm:\\ No\\ SD\\ card", "PreArm: No SD card", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Arm:\\ No\\ SD\\ card", "Arm: No SD card", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("PreArm:\\ Downloading\\ logs", "PreArm: Downloading logs", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Arm:\\ Downloading\\ logs", "Arm: Downloading logs", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Arm:\\ 3D\\ Accel\\ calibration\\ needed", "Arm: 3D Accel calibration needed", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
                 },
                 new[]
                 {
@@ -4007,6 +4103,34 @@ namespace MissionPlanner
                     new StatusRule("QuadPlane\\ initialised,\\ class:\\ Y6,\\ type:\\ Y6F", "QuadPlane initialised, class: Y6, type: Y6F", builds78),
                     new StatusRule("QuadPlane\\ initialised,\\ class:\\ Y6,\\ type:\\ default", "QuadPlane initialised, class: Y6, type: default", builds78),
                     new StatusRule("IOMCU:\\ ((?:0|[1-9a-f][0-9a-f]{0,2}))\\ ((?:0|[1-9a-f][0-9a-f]{0,3}))\\ ((?:0|[1-9a-f][0-9a-f]{0,7}))", "IOMCU: {0} {1} {2}", builds133),
+                    new StatusRule("Calibrating\\ barometer", "Calibrating barometer", builds262, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Barometer\\ ([1-3])\\ calibration\\ complete", "Barometer {0} calibration complete", builds262, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Calibrating\\ barometer", "Calibrating barometer", builds262, MAVLink.MAV_TYPE.HELICOPTER),
+                    new StatusRule("Barometer\\ ([1-3])\\ calibration\\ complete", "Barometer {0} calibration complete", builds262, MAVLink.MAV_TYPE.HELICOPTER),
+                    new StatusRule("Calibrating\\ barometer", "Calibrating barometer", builds263, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Barometer\\ ([1-3])\\ calibration\\ complete", "Barometer {0} calibration complete", builds263, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Calibrating\\ barometer", "Calibrating barometer", builds264, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Barometer\\ ([1-3])\\ calibration\\ complete", "Barometer {0} calibration complete", builds264, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Calibrating\\ barometer", "Calibrating barometer", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Barometer\\ ([1-3])\\ calibration\\ complete", "Barometer {0} calibration complete", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Baro:\\ skipping\\ calibration\\ after\\ WDG\\ reset", "Baro: skipping calibration after WDG reset", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AHRS:\\ DCM\\ active", "AHRS: DCM active", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AHRS:\\ EKF3\\ active", "AHRS: EKF3 active", builds265, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Calibrating\\ barometer", "Calibrating barometer", builds265, MAVLink.MAV_TYPE.HELICOPTER),
+                    new StatusRule("Barometer\\ ([1-3])\\ calibration\\ complete", "Barometer {0} calibration complete", builds265, MAVLink.MAV_TYPE.HELICOPTER),
+                    new StatusRule("Baro:\\ skipping\\ calibration\\ after\\ WDG\\ reset", "Baro: skipping calibration after WDG reset", builds265, MAVLink.MAV_TYPE.HELICOPTER),
+                    new StatusRule("AHRS:\\ DCM\\ active", "AHRS: DCM active", builds265, MAVLink.MAV_TYPE.HELICOPTER),
+                    new StatusRule("AHRS:\\ EKF3\\ active", "AHRS: EKF3 active", builds265, MAVLink.MAV_TYPE.HELICOPTER),
+                    new StatusRule("Calibrating\\ barometer", "Calibrating barometer", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Barometer\\ ([1-3])\\ calibration\\ complete", "Barometer {0} calibration complete", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Baro:\\ skipping\\ calibration\\ after\\ WDG\\ reset", "Baro: skipping calibration after WDG reset", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("AHRS:\\ DCM\\ active", "AHRS: DCM active", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("AHRS:\\ EKF3\\ active", "AHRS: EKF3 active", builds266, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Calibrating\\ barometer", "Calibrating barometer", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Barometer\\ ([1-3])\\ calibration\\ complete", "Barometer {0} calibration complete", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Baro:\\ skipping\\ calibration\\ after\\ WDG\\ reset", "Baro: skipping calibration after WDG reset", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("AHRS:\\ DCM\\ active", "AHRS: DCM active", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("AHRS:\\ EKF3\\ active", "AHRS: EKF3 active", builds267, MAVLink.MAV_TYPE.GROUND_ROVER),
                 },
                 new[]
                 {

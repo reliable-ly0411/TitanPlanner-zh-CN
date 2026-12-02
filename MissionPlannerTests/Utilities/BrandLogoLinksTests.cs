@@ -229,6 +229,76 @@ namespace MissionPlannerTests.Utilities
             });
         }
 
+        [DataTestMethod]
+        [DataRow(1231, 1.0, ToolStripItemPlacement.Main)]
+        // The connected 125% fixture already overflows the default brand at this width.
+        [DataRow(1231, 1.25, ToolStripItemPlacement.Overflow)]
+        [DataRow(1920, 1.0, ToolStripItemPlacement.Main)]
+        [DataRow(1920, 1.25, ToolStripItemPlacement.Main)]
+        public void BundledTitanMatchesOriginalVisibleScale(int width, double scale, ToolStripItemPlacement placement)
+        {
+            InSta(() =>
+            {
+                string preset = null;
+                using (var fixture = new ToolbarFixture(scale, width, true, () => preset))
+                {
+                    fixture.Menu.BackColor = Color.WhiteSmoke;
+                    Assert.AreEqual(width, fixture.Menu.Width);
+                    Assert.AreEqual(placement, fixture.Brand.Placement, "Default brand placement in this fixture");
+                    var defaultSize = fixture.Brand.Size;
+                    var connection = fixture.Connection.Bounds;
+                    var connect = fixture.Connect.Bounds;
+
+                    preset = "titan-planner";
+                    BrandLogoLinks.NotifyUserBrandChanged();
+                    Application.DoEvents();
+
+                    int height = fixture.Menu.DisplayRectangle.Height;
+                    int visibleHeight = (int)Math.Round(height * (31.0 * 61 / 79) / 58);
+                    Assert.AreEqual((int)Math.Round(visibleHeight * 331.0 / 61), fixture.Brand.Width);
+                    Assert.AreEqual(placement, fixture.Brand.Placement);
+                    Assert.AreEqual(ToolStripItemPlacement.Main, fixture.Connection.Placement);
+                    Assert.AreEqual(ToolStripItemPlacement.Main, fixture.Connect.Placement);
+                    Assert.AreEqual(connection, fixture.Connection.Bounds);
+                    Assert.AreEqual(connect, fixture.Connect.Bounds);
+
+                    var lightBounds = fixture.Brand.Bounds;
+                    fixture.Menu.BackColor = Color.FromArgb(38, 38, 38);
+                    Application.DoEvents();
+                    Assert.AreEqual(placement, fixture.Brand.Placement);
+                    Assert.AreEqual(lightBounds, fixture.Brand.Bounds);
+
+                    if (placement == ToolStripItemPlacement.Main)
+                    {
+                        Assert.IsTrue(fixture.Menu.ClientRectangle.Contains(fixture.Brand.Bounds));
+                        Assert.AreEqual(fixture.Brand.Margin.Right, connection.Left - fixture.Brand.Bounds.Right);
+                        AssertPartition(fixture.Brand.Control);
+                    }
+                    else
+                    {
+                        fixture.Menu.OverflowButton.ShowDropDown();
+                        try
+                        {
+                            Application.DoEvents();
+                            Assert.IsTrue(fixture.Brand.Control.Visible, "Brand is reachable in overflow");
+                            Assert.IsTrue(fixture.Brand.GetCurrentParent().ClientRectangle.Contains(fixture.Brand.Control.Bounds),
+                                "Overflow contains the complete brand");
+                            AssertPartition(fixture.Brand.Control);
+                        }
+                        finally { fixture.Menu.OverflowButton.HideDropDown(); }
+                    }
+
+                    preset = null;
+                    BrandLogoLinks.NotifyUserBrandChanged();
+                    Application.DoEvents();
+                    Assert.AreEqual(defaultSize, fixture.Brand.Size);
+                    Assert.AreEqual(placement, fixture.Brand.Placement);
+                    Assert.AreEqual(connection, fixture.Connection.Bounds);
+                    Assert.AreEqual(connect, fixture.Connect.Bounds);
+                }
+            });
+        }
+
         private static void SaveFixture(string path, Color color)
         {
             using (var bitmap = new Bitmap(20, 20))

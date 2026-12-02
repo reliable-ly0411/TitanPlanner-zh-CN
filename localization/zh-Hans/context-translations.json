@@ -89,5 +89,8 @@
     "label4.Text": "角度范围 (°)",
     "label18.Text": "最大角度 (°)",
     "label5.Text": "最小角度 (°)"
+  },
+  "temp.resx": {
+    "label49.Text": "打开序列集群编辑器。"
   }
 }

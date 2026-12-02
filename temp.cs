@@ -74,6 +74,86 @@ namespace MissionPlanner
 
         private void temp_Load(object sender, EventArgs e)
         {
+            ApplyReadableToolsLayout();
+            if (components == null)
+                components = new System.ComponentModel.Container();
+            var sequenceToolTip = new ToolTip(components);
+            sequenceToolTip.SetToolTip(but_trimble, label49.Text);
+            sequenceToolTip.SetToolTip(label49, label49.Text);
+        }
+
+        private void ApplyReadableToolsLayout()
+        {
+            SuspendLayout();
+            tableLayoutPanel1.SuspendLayout();
+            try
+            {
+                AutoScroll = true;
+                var columnWidths = tableLayoutPanel1.GetColumnWidths();
+                var rowHeights = new int[tableLayoutPanel1.RowCount];
+                var toolsFont = new Font(Font.FontFamily, Math.Max(10, Font.SizeInPoints), Font.Style);
+                Disposed += (sender, args) => toolsFont.Dispose();
+                int horizontalPadding = Math.Max(6, toolsFont.Height / 2);
+                int buttonPadding = Math.Max(4, toolsFont.Height / 3);
+
+                // A longer button caption can grow its column. Descriptions wrap within
+                // their own columns, and both halves share the height of each tool row.
+                foreach (Control control in tableLayoutPanel1.Controls)
+                {
+                    control.Font = toolsFont;
+                    int column = tableLayoutPanel1.GetColumn(control);
+                    if (control is MyButton)
+                    {
+                        int captionWidth = TextRenderer.MeasureText(control.Text, toolsFont).Width;
+                        columnWidths[column] = Math.Max(columnWidths[column],
+                            captionWidth + control.Margin.Horizontal + 2 * horizontalPadding);
+                    }
+                }
+
+                for (int column = 0; column < columnWidths.Length; column++)
+                {
+                    var style = tableLayoutPanel1.ColumnStyles[column];
+                    style.SizeType = SizeType.Absolute;
+                    style.Width = columnWidths[column];
+                }
+
+                foreach (Control control in tableLayoutPanel1.Controls)
+                {
+                    int column = tableLayoutPanel1.GetColumn(control);
+                    int row = tableLayoutPanel1.GetRow(control);
+                    int width = Math.Max(1, columnWidths[column] - control.Margin.Horizontal);
+                    int contentHeight = control is Label
+                        ? TextRenderer.MeasureText(control.Text, toolsFont, new System.Drawing.Size(width, int.MaxValue),
+                            TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix).Height
+                        : toolsFont.Height + buttonPadding;
+                    rowHeights[row] = Math.Max(rowHeights[row],
+                        Math.Max(toolsFont.Height + buttonPadding, contentHeight) + control.Margin.Vertical);
+                    control.AutoSize = false;
+                    control.Dock = DockStyle.Fill;
+                    if (control is Label description)
+                        description.TextAlign = ContentAlignment.MiddleLeft;
+                }
+
+                for (int row = 0; row < rowHeights.Length; row++)
+                {
+                    var style = tableLayoutPanel1.RowStyles[row];
+                    style.SizeType = SizeType.Absolute;
+                    style.Height = rowHeights[row];
+                }
+
+                tableLayoutPanel1.Size = new System.Drawing.Size(columnWidths.Sum(), rowHeights.Sum());
+                controlSensorsStatus1.Location = new System.Drawing.Point(
+                    tableLayoutPanel1.Right + horizontalPadding, tableLayoutPanel1.Top);
+                controlSensorsStatus1.UseReadableLayout(toolsFont,
+                    CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "zh");
+                AutoScrollMinSize = new System.Drawing.Size(controlSensorsStatus1.Right + horizontalPadding,
+                    Math.Max(tableLayoutPanel1.Bottom, controlSensorsStatus1.Bottom) + horizontalPadding);
+            }
+            finally
+            {
+                tableLayoutPanel1.ResumeLayout(true);
+                ResumeLayout(true);
+            }
         }
 
         private void BUT_geinjection_Click(object sender, EventArgs e)

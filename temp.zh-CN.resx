@@ -168,4 +168,5 @@
   <data name="label57.Text" xml:space="preserve"><value>恢复参数后将加速度计标记为已校准</value></data>
   <data name="label58.Text" xml:space="preserve"><value>恢复参数后将罗盘标记为已校准</value></data>
   <data name="$this.Text" xml:space="preserve"><value>工具</value></data>
+  <data name="label49.Text" xml:space="preserve"><value>打开序列集群编辑器。</value></data>
 </root>

@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Net.Http;
 using System.Security.Cryptography;
@@ -138,7 +140,21 @@ namespace MissionPlanner.Utilities
             this.records = records;
         }
 
+        internal static Stream OpenDescriptionStream(byte[] bytes, bool embedded)
+        {
+            var stream = new MemoryStream(bytes, writable: false);
+            if (embedded && bytes.Length >= 2 && bytes[0] == 0x1f && bytes[1] == 0x8b)
+                return new GZipStream(stream, CompressionMode.Decompress);
+            return stream;
+        }
+
         internal static XDocument ReadXml(byte[] bytes, bool embedded = false)
+        {
+            using (var stream = OpenDescriptionStream(bytes, embedded))
+            using (var reader = OpenXmlReader(stream, embedded)) return XDocument.Load(reader);
+        }
+
+        internal static XmlReader OpenXmlReader(Stream stream, bool embedded)
         {
             // The embedded registry holds many releases. Network data remains limited per document.
             var settings = new XmlReaderSettings
@@ -147,8 +163,7 @@ namespace MissionPlanner.Utilities
                 XmlResolver = null,
                 MaxCharactersInDocument = (embedded ? 64 : 24) * 1024 * 1024
             };
-            using (var stream = new MemoryStream(bytes))
-            using (var reader = XmlReader.Create(stream, settings)) return XDocument.Load(reader);
+            return XmlReader.Create(stream, settings);
         }
 
         public static ParameterDescriptionSnapshot Parse(byte[] bytes, ParameterDescriptionContext context, bool partial = false, string sourceSha = null, string bundledGitSha = null)
@@ -333,11 +348,59 @@ namespace MissionPlanner.Utilities
         }
     }
 
+    public sealed class Px4ParameterDescriptionCatalog
+    {
+        public sealed class Release
+        {
+            private readonly XElement source;
+
+            internal Release(XElement source) { this.source = source; }
+
+            public string Key => (string)source.Attribute("tag") + "/" + (string)source.Attribute("target") + "/"
+                + (string)source.Attribute("git");
+
+            public ParameterDescriptionText Present(string name, bool chinese)
+            {
+                var record = source.Elements("param").FirstOrDefault(p => (string)p.Attribute("name") == name);
+                if (record == null) return null;
+                var description = (string)record.Element("english");
+                if (chinese) description += "\n\n中文说明：\n" + (string)record.Element("chinese");
+                return new ParameterDescriptionText(description, (string)record.Attribute("units"),
+                    (string)record.Element("options"), Key + "\n" + (string)source.Attribute("sourceUrl")
+                    + "\n参数元数据 SHA-256: " + (string)source.Attribute("metadataSha256"));
+            }
+        }
+
+        private readonly XElement[] releases;
+
+        public Px4ParameterDescriptionCatalog(byte[] metadata)
+        {
+            releases = ParameterDescriptionSnapshot.ReadXml(metadata).Root.Elements("release").ToArray();
+        }
+
+        public Release Identify(uint flightVersion, byte[] build, ushort vendor, ushort product,
+            uint boardVersion, string metadataUri, uint metadataCrc)
+        {
+            if (build == null || build.Length != 8 || build[0] != 0 || build[1] != 0 || build[2] != 0 ||
+                metadataCrc == 0 || metadataUri != "mftp://etc/extras/component_general.json.xz")
+                return null;
+            // Official NuttX builds report the first five Git bytes in reverse order after the vendor version.
+            var prefix = BitConverter.ToString(build.Skip(3).Reverse().ToArray()).Replace("-", "");
+            var match = releases.SingleOrDefault(r => (uint)r.Attribute("versionCode") == flightVersion &&
+                (uint)r.Attribute("vendorId") == vendor && (uint)r.Attribute("productId") == product &&
+                (uint)r.Attribute("boardVersion") == boardVersion && (uint)r.Attribute("generalCrc") == metadataCrc &&
+                ((string)r.Attribute("git")).StartsWith(prefix, StringComparison.OrdinalIgnoreCase));
+            return match == null ? null : new Release(match);
+        }
+    }
+
     /// <summary>Version-scoped, validated disk cache. Network failure keeps the previous good file.</summary>
     public sealed class ParameterDescriptionStore
     {
         private readonly string directory;
-        private readonly Lazy<XElement> bundle;
+        private readonly byte[] bundle;
+        private readonly ConcurrentDictionary<Tuple<string, string>, Lazy<XElement>> bundledReleases =
+            new ConcurrentDictionary<Tuple<string, string>, Lazy<XElement>>();
         private readonly Func<Uri, CancellationToken, Task<byte[]>> fetch;
         private readonly Func<DateTime> utcNow;
         private readonly SemaphoreSlim gate = new SemaphoreSlim(1, 1);
@@ -346,7 +409,7 @@ namespace MissionPlanner.Utilities
         public ParameterDescriptionStore(string directory, byte[] bundle, Func<Uri, CancellationToken, Task<byte[]>> fetch = null, Func<DateTime> utcNow = null)
         {
             this.directory = directory;
-            this.bundle = new Lazy<XElement>(() => bundle == null ? null : ParameterDescriptionSnapshot.ReadXml(bundle, embedded: true).Root);
+            this.bundle = bundle;
             this.fetch = fetch ?? Download;
             this.utcNow = utcNow ?? (() => DateTime.UtcNow);
         }
@@ -373,8 +436,40 @@ namespace MissionPlanner.Utilities
 
         private XElement FindRelease(ParameterDescriptionContext context)
         {
-            return context == null ? null : bundle.Value?.Elements("release").FirstOrDefault(r =>
-                (string)r.Attribute("family") == context.Family && (string)r.Attribute("version") == context.Version);
+            if (context == null || bundle == null) return null;
+
+            return bundledReleases.GetOrAdd(Tuple.Create(context.Family, context.Version),
+                scope => new Lazy<XElement>(() => ReadRelease(scope.Item1, scope.Item2))).Value;
+        }
+
+        private XElement ReadRelease(string family, string version)
+        {
+            XElement release = null;
+            using (var stream = ParameterDescriptionSnapshot.OpenDescriptionStream(bundle, embedded: true))
+            using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(stream, embedded: true))
+            {
+                reader.MoveToContent();
+                while (!reader.EOF)
+                {
+                    if (reader.NodeType != XmlNodeType.Element || reader.Depth != 1)
+                    {
+                        reader.Read();
+                        continue;
+                    }
+
+                    if (release == null && reader.LocalName == "release" && reader.NamespaceURI.Length == 0
+                        && reader.GetAttribute("family") == family && reader.GetAttribute("version") == version)
+                    {
+                        using (var subtree = reader.ReadSubtree())
+                            release = XElement.Load(subtree);
+                    }
+
+                    // Validate the whole XML document, but materialize only the requested release.
+                    reader.Skip();
+                }
+            }
+
+            return release;
         }
 
         public ParameterDescriptionContext IdentifyFirmware(string firmware, string banner, Version version, byte[] reportedBuild)

@@ -156,6 +156,37 @@ namespace MissionPlanner.Maps
             }
         }
 
+        private static (bool elevation, bool terrain, bool scale, int resolution, bool fixedRange, float low, float high, float clearance)
+            ReadRasterSettings()
+        {
+            return (ele_run, ter_run, showScale, Settings.Instance.GetInt32("Propagation_Resolution", 4),
+                set_alt_min_max, Settings.Instance.GetFloat("Propagation_Minalt"),
+                Settings.Instance.GetFloat("Propagation_Maxalt"), Settings.Instance.GetFloat("Propagation_Clearance", 5));
+        }
+
+        private static (float range, float clearance, float baseHeight, double rotational) ReadRadioSettings()
+        {
+            return (Settings.Instance.GetFloat("Propagation_Range", 2.0f),
+                Settings.Instance.GetFloat("Propagation_Clearance", 5),
+                Settings.Instance.GetFloat("Propagation_Height", 2.0f), SightGen.AzimuthStep);
+        }
+
+        private void ClearDisabledOverlays()
+        {
+            var clearElevation = !ele_run && !ter_run && elevationoverlay.Markers.Count > 0;
+            var clearRadio = !rf_run && LineOfSight.Polygons.Count > 0;
+            if (!clearElevation && !clearRadio)
+                return;
+
+            gMapControl1.Invoke((Action)delegate
+            {
+                if (clearElevation && !ele_run && !ter_run)
+                    elevationoverlay.Markers.Clear();
+                if (clearRadio && !rf_run)
+                    LineOfSight.Polygons.Clear();
+            });
+        }
+
         private async void elevation_calc()
         {
             ele_enabled = true;
@@ -171,8 +202,7 @@ namespace MissionPlanner.Maps
                     //
                     // Color gradient
                     //
-                    if (ele_run == false && ter_run == false && elevationoverlay.Markers.Count > 0)
-                        elevationoverlay.Markers.RemoveAt(0);
+                    ClearDisabledOverlays();
 
                     if (center == PointLatLngAlt.Zero)
                     {
@@ -183,10 +213,8 @@ namespace MissionPlanner.Maps
 
                     if (connected && ele_run || ter_run)
                     {
-                        var res = Settings.Instance.GetInt32("Propagation_Resolution", 4);
-                        var rasterSettings = (elevation: ele_run, terrain: ter_run, scale: showScale, resolution: res,
-                            fixedRange: set_alt_min_max, low: Settings.Instance.GetFloat("Propagation_Minalt"),
-                            high: Settings.Instance.GetFloat("Propagation_Maxalt"), clearance: Settings.Instance.GetFloat("Propagation_Clearance", 5));
+                        var rasterSettings = ReadRasterSettings();
+                        var res = rasterSettings.resolution;
                         var settingsChanged = !rasterSettings.Equals(previousRasterSettings);
                         var width = gMapControl1.Width;
                         var height = gMapControl1.Height;
@@ -329,31 +357,48 @@ namespace MissionPlanner.Maps
                                 ScaleAvailableWidth = scaleAvailableWidth
                             };
 
-                            if (!ele_enabled)
-                                return;
-
-                            if (rasterSettings.elevation) gMapMarkerElevation.setScale(rasterSettings.scale, 0, (int)rasterSettings.clearance,"Rel to Terrain");
-                            else if (rasterSettings.terrain) gMapMarkerElevation.setScale(rasterSettings.scale, (int)max_alt, (int)min_alt, "Elevation (AMSL)");
-
+                            bool addedToOverlay = false;
                             try
                             {
+                                if (!ele_enabled)
+                                    return;
+
+                                if (rasterSettings.elevation) gMapMarkerElevation.setScale(rasterSettings.scale, 0, (int)rasterSettings.clearance,"Rel to Terrain");
+                                else if (rasterSettings.terrain) gMapMarkerElevation.setScale(rasterSettings.scale, (int)max_alt, (int)min_alt, "Elevation (AMSL)");
+
                                 gMapControl1.Invoke((Action) delegate
                                 {
-                                    elevationoverlay.Markers.Add(gMapMarkerElevation);
-                                    if (elevationoverlay.Markers.Count > 1) elevationoverlay.Markers.RemoveAt(0);
-                                });
+                                    if (!ele_enabled || !rasterSettings.Equals(ReadRasterSettings()))
+                                        return;
 
-                                // Publish the input key only after the overlay accepted the image.
-                                prev_position = center;
-                                prev_alt = alt;
-                                prev_height = height;
-                                prev_width = width;
-                                prev_zoom = zoom;
-                                previousRasterSettings = rasterSettings;
+                                    try
+                                    {
+                                        elevationoverlay.Markers.Add(gMapMarkerElevation);
+                                    }
+                                    finally
+                                    {
+                                        // Collection notifications can throw after the marker has been added.
+                                        addedToOverlay = elevationoverlay.Markers.Contains(gMapMarkerElevation);
+                                    }
+                                    if (elevationoverlay.Markers.Count > 1) elevationoverlay.Markers.RemoveAt(0);
+
+                                    // Only a displayed image can make this settings key current.
+                                    prev_position = center;
+                                    prev_alt = alt;
+                                    prev_height = height;
+                                    prev_width = width;
+                                    prev_zoom = zoom;
+                                    previousRasterSettings = rasterSettings;
+                                });
                             }
                             catch (InvalidOperationException)
                             {
                                 // The view may not be ready yet. Keep the previous key so the next tick retries.
+                            }
+                            finally
+                            {
+                                if (!addedToOverlay)
+                                    gMapMarkerElevation.DisposeUnpublishedBitmap();
                             }
                         }
                     }
@@ -361,8 +406,6 @@ namespace MissionPlanner.Maps
                     //
                     // Propagation
                     //
-                    if (rf_run == false && LineOfSight.Polygons.Count > 0) LineOfSight.Polygons.RemoveAt(0);
-
                     if (rf_run && connected && DateTime.Now >= rf_hold)
                     {
                         start3 = DateTime.Now;
@@ -370,14 +413,12 @@ namespace MissionPlanner.Maps
                         // read once, the UI thread updates these while this runs
                         var home = HomeLocation;
                         var aircraftalt = altasl;
-                        var range = Settings.Instance.GetFloat("Propagation_Range", 2.0f);
-                        var clearance = Settings.Instance.GetFloat("Propagation_Clearance", 5);
-                        var base_height = Settings.Instance.GetFloat("Propagation_Height", 2.0f);
-                        var rotational = SightGen.AzimuthStep;
+                        var radioSettings = ReadRadioSettings();
 
                         if (prev_home != home || need_rf_redraw || DateTime.Now > rf_retry ||
-                            prev_range != range || prev_alt2 != aircraftalt || prev_clearance != clearance ||
-                            prev_base_height != base_height || prev_rotational != rotational)
+                            prev_range != radioSettings.range || prev_alt2 != aircraftalt ||
+                            prev_clearance != radioSettings.clearance || prev_base_height != radioSettings.baseHeight ||
+                            prev_rotational != radioSettings.rotational)
                         {
                             need_rf_redraw = false;
                             var pointslist = new List<PointLatLng>();
@@ -391,6 +432,12 @@ namespace MissionPlanner.Maps
                             {
                                 gMapControl1.Invoke((Action) delegate
                                 {
+                                    if (!ele_enabled || !rf_run || !connected || !radioSettings.Equals(ReadRadioSettings()))
+                                    {
+                                        need_rf_redraw = true;
+                                        return;
+                                    }
+
                                     LineOfSight.Polygons.Add(new GMapPolygon(pointslist.Cast<PointLatLng>().ToList(), "LOS")
                                     {
                                         Fill = Brushes.Transparent,
@@ -398,15 +445,15 @@ namespace MissionPlanner.Maps
                                     });
 
                                     if (LineOfSight.Polygons.Count > 1) LineOfSight.Polygons.RemoveAt(0);
-                                });
 
-                                // a copy, so a home that is changed in place still differs next time
-                                prev_home = new PointLatLngAlt(home);
-                                prev_range = range;
-                                prev_alt2 = aircraftalt;
-                                prev_clearance = clearance;
-                                prev_base_height = base_height;
-                                prev_rotational = rotational;
+                                    // A copy, so a home changed in place still differs next time.
+                                    prev_home = new PointLatLngAlt(home);
+                                    prev_range = radioSettings.range;
+                                    prev_alt2 = aircraftalt;
+                                    prev_clearance = radioSettings.clearance;
+                                    prev_base_height = radioSettings.baseHeight;
+                                    prev_rotational = radioSettings.rotational;
+                                });
                             }
                             catch (InvalidOperationException)
                             {
