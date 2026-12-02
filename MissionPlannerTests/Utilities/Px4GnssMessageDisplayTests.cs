@@ -1018,6 +1018,75 @@ namespace MissionPlannerTests.Utilities
             }
         }
 
+        [TestMethod]
+        [DoNotParallelize]
+        public void TLogMessageListKeepsVerifiedCaptionsThroughPauseAndEndOfFile()
+        {
+            using (var replay = new Replay())
+            {
+                const string distance = "Preflight Fail: Distance Sensor 0 missing";
+                const string mission = "Mission storage: Unable to read from storage, type: 2\t";
+                var hash = new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 };
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0x011200ff, hash: hash);
+                var receiver = replay.Receiver;
+                var rows = receiver.MAV.cs.messages;
+                replay.Status(distance, MAV_SEVERITY.CRITICAL, 2430);
+                var first = rows[0];
+                Assert.AreEqual("预检失败：缺少测距传感器 0", replay.Suffix(0));
+
+                receiver.logreadmode = false;
+                Assert.AreEqual("预检失败：缺少测距传感器 0", replay.Suffix(0));
+                Assert.AreEqual(first, rows[0]);
+                receiver.logreadmode = true;
+
+                replay.Status(mission.Substring(0, 50), MAV_SEVERITY.CRITICAL, 2431);
+                Assert.AreEqual(1, rows.Count);
+                replay.Status(mission.Substring(50), MAV_SEVERITY.CRITICAL, 2431, sequence: 1);
+                replay.Status("Preflight Fail: No valid distance sensor 3 data", MAV_SEVERITY.CRITICAL, 2432, component: 42);
+                Assert.AreEqual("任务存储：无法读取，类型 2", replay.Suffix(1));
+                Assert.AreEqual(mission, rows[1].message);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                Assert.IsNull(replay.Suffix(2));
+
+                var beforeEnd = rows.ToArray();
+                receiver.logreadmode = false;
+                CollectionAssert.AreEqual(beforeEnd, rows.ToArray());
+                Assert.AreEqual("预检失败：缺少测距传感器 0", replay.Suffix(0));
+                Assert.AreEqual("任务存储：无法读取，类型 2", replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+
+                receiver.SeekLogPlayback(0);
+                Assert.AreNotSame(rows, receiver.MAV.cs.messages);
+                Assert.IsNull(receiver.MessagesDisplaySuffix(rows, first));
+            }
+
+            using (var replay = new Replay())
+            {
+                const string warning = "Battery 2 is low 14.25V used 382 mAh";
+                const string chinese = "电池 2电量低，电压 14.25 伏，已用 382 毫安时";
+                replay.Prove(autopilot: MAV_AUTOPILOT.ARDUPILOTMEGA, vehicle: MAV_TYPE.FIXED_WING,
+                    version: 0x040703ff, hash: Encoding.ASCII.GetBytes("d9c5097c"));
+                var receiver = replay.Receiver;
+                var state = receiver.MAV.cs;
+                replay.Status(warning, MAV_SEVERITY.WARNING, 0);
+                var rows = state.messages;
+                var first = rows[0];
+                Assert.AreEqual(chinese, replay.Suffix(0));
+                Assert.AreEqual(warning + "  " + chinese, state.messageHighDisplay);
+
+                receiver.logreadmode = false;
+                Assert.AreEqual(chinese, replay.Suffix(0));
+                Assert.AreEqual(warning, state.messageHighDisplay);
+                Assert.AreEqual(first, rows[0]);
+
+                using (var nextLog = new BinaryReader(new MemoryStream()))
+                {
+                    receiver.logplaybackfile = nextLog;
+                    Assert.IsNull(receiver.MessagesDisplaySuffix(rows, first));
+                }
+            }
+        }
+
         private static void AssertPx4ReplayNotices((string Raw, MAV_SEVERITY Level, string Chinese)[] notices,
             MAV_TYPE nonReplayType = MAV_TYPE.TRICOPTER)
         {
