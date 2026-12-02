@@ -2,6 +2,12 @@
 
 基于 Titan-Dynamics/TitanPlanner，在保留原项目许可和署名的基础上维护简体中文体验、Windows 构建及自动上游同步。见 [COPYING.txt](COPYING.txt)、[上游说明](README.md)。
 
+## 当前开发线的桌面改进
+
+`zh-CN-dev` 包含赛场年份倒排、长双语 HUD 消息换行、工具窗说明与悬停、地图叠加设置刷新和顶栏品牌比例调整。已核实的参数说明与离线消息持续补充；参数目录和已保存开屏图的预览在后台读取。模拟器 Dev、Beta、Stable 使用独立缓存，显式本地包入口保留。
+
+这些改动随开发候选集中测试。DataFlash 字段缓存已有独立修正，GPD 上日志数据表卡死的 [#505](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/505) 仍未解决；测试与已知限制以对应 Issue 为准。
+
 ## 双上游差异
 
 `ahead` / `behind`：汉化分支相对上游镜像领先 / 落后的提交数。
@@ -63,7 +69,7 @@ Windows 简体中文 2 的「配置/调试 → 地理围栏」在 Copter 围栏�
 
 ## 获取和更新
 
-“配置/调试 → 地面站设置”内的“窗口图标与启动画面”分组提供 Mission Planner、TitanPlanner 和奋斗者的内置外观预设，也可导入 ICO 和 PNG / JPEG / BMP 图片，分别恢复默认。窗口图标立即应用，启动图片下次启动生效；素材副本与外观设置单独保存，保留原图及个人配置。此设置不改写 EXE、安装器或已有/固定快捷方式图标，Windows 任务栏也可能使用缓存图标。输入限制、生效范围、备份及验收说明见 [外观定制说明](docs/desktop-appearance.zh-CN.md)。
+“配置/调试 → 地面站设置”内的“窗口图标与启动画面”分组提供 Mission Planner、TitanPlanner 和奋斗者的内置外观预设，也可导入 ICO 和 PNG / JPEG / BMP 图片，分别恢复默认。窗口图标立即应用，启动图片下次启动生效；素材副本与外观设置单独保存，保留原图及个人配置。此设置不改写 EXE 或安装器；本安装创建且目标匹配的开始菜单快捷方式可跟随窗口图标，旧任务栏固定项需手动重新固定，其他快捷方式保持原样。输入限制、生效范围、备份及验收说明见 [外观定制说明](docs/desktop-appearance.zh-CN.md)。
 
 本仓库 [Releases](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases) 提供 Windows 安装版和便携版。优先核对具体发布的源码提交、附件与已知限制；历史发布可能同时存在正式/预发布标记，不能仅凭 Latest 标记认定已完成实机验收。
 

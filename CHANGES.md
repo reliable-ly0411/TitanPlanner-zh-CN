@@ -1,3 +1,12 @@
+## Desktop display and offline browsing
+
+- Simulation venues show the most recent year first while retaining the selected location. Dev, Beta and Stable downloads use separate caches; explicit local packages remain available.
+- Long bilingual HUD messages wrap within their display area. Windows QuickView titles support saved Chinese names in the English interface, and tool windows provide readable descriptions and hover text.
+- Map propagation overlays follow the current settings. Bundled TitanPlanner artwork uses the upstream visible proportions and stays beside the connection controls when space permits.
+- Parameter descriptions load in the background for the identified firmware. Reviewed Chinese notes and offline message annotations keep their original identifiers, values and source matching.
+- Saved startup images preview in the background when opening settings or selecting them again.
+- DataFlash field lookups use distinct message and field keys, with instance columns scoped to each log.
+
 Flight Data Status groups fill top to bottom and continue to the right, with native horizontal scrolling as in upstream.
 
 Flight Data Status keeps neighboring columns close and steady for ordinary values while preserving full hover names and values.
