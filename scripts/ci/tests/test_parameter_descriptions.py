@@ -196,10 +196,34 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(151325, len(descriptions))
-        self.assertEqual(25508, len({(f, p) for f, v, p in descriptions}))
+        self.assertEqual(174342, len(descriptions))
+        self.assertEqual(25521, len({(f, p) for f, v, p in descriptions}))
+        new_readonly_scopes = {
+            **{('Copter', f'4.1.{patch}'): 31 for patch in range(6)},
+            **{('Plane', f'4.1.{patch}'): 28 for patch in range(2, 7)},
+            **{('Rover', f'4.1.{patch}'): 27 for patch in range(5)},
+            ('Sub', '4.1.0'): 25,
+            **{('Copter', f'4.2.{patch}'): 33 for patch in range(4)},
+            **{('Plane', f'4.2.{patch}'): 30 for patch in range(3)},
+            **{('Rover', f'4.2.{patch}'): 29 for patch in range(3)},
+            **{('Copter', f'4.3.{patch}'): 33 for patch in range(8)},
+            **{('Plane', f'4.3.{patch}'): 30 for patch in (*range(6), 7)},
+            **{('Copter', f'4.4.{patch}'): 37 for patch in range(4)},
+            **{('Plane', f'4.4.{patch}'): 34 for patch in range(4)},
+            ('Rover', '4.7.1'): 41,
+        }
+        for (family, version), count in new_readonly_scopes.items():
+            with self.subTest(family=family, version=version):
+                release = self.bundle.find(f"release[@family='{family}'][@version='{version}']")
+                records = list(release.iter('param'))
+                names = {p.get('name').rsplit(':', 1)[-1] for p in records}
+                self.assertEqual(count, len(names))
+                self.assertTrue(all(p.findtext("field[@name='ReadOnly']") == 'True' for p in records))
+                self.assertNotIn('STAT_RESET', names)
+                self.assertEqual(names, {p for f, v, p in descriptions if (f, v) == (family, version)})
+        self.assertIsNone(self.bundle.find("release[@family='Plane'][@version='4.3.6']"))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
-        self.assertEqual({'Copter': 4916, 'Plane': 5015, 'Rover': 4762, 'Sub': 4680, 'Tracker': 2962},
+        self.assertEqual({'Copter': 4916, 'Plane': 5015, 'Rover': 4763, 'Sub': 4680, 'Tracker': 2964},
                          descriptions_472)
         expected_serial = {f'SERIAL{port}_{field}' for port in (*range(7), 8, 9)
                            for field in ('PROTOCOL', 'BAUD')}
@@ -287,7 +311,7 @@ class ParameterCatalogTests(unittest.TestCase):
         rate_keys = {f'MAV{channel}_{suffix}' for channel in range(1, 33) for suffix in rate_suffixes}
         option_keys = {f'MAV{channel}_OPTIONS' for channel in range(1, 33)}
         link_keys = {'MAV_SYSID', 'MAV_GCS_SYSID', 'MAV_GCS_SYSID_HI', 'MAV_OPTIONS', 'GCS_PID_MASK'}
-        authored_keys = {'STAT_BOOTCNT', 'STAT_RUNTIME'} | rate_keys | option_keys | link_keys
+        authored_keys = {'STAT_BOOTCNT', 'STAT_RUNTIME', 'STAT_FLTCNT', 'STAT_FLTTIME'} | rate_keys | option_keys | link_keys
         battery_keys = {key for key in params if re.fullmatch(r'BATT\d*_.+', key)}
         self.assertEqual(281, len(battery_keys))
         servo_keys = {key for key in params if key.startswith('SERVO')}
@@ -322,7 +346,7 @@ class ParameterCatalogTests(unittest.TestCase):
             self.assertEqual(units, params[name].findtext("field[@name='Units']"), name)
             self.assertEqual('0 50', params[name].findtext("field[@name='Range']"), name)
             self.assertEqual('True', params[name].findtext("field[@name='RebootRequired']"), name)
-        for name, units in [('STAT_BOOTCNT', None), ('STAT_RUNTIME', 's')]:
+        for name, units in [('STAT_BOOTCNT', None), ('STAT_RUNTIME', 's'), ('STAT_FLTCNT', None), ('STAT_FLTTIME', 's')]:
             self.assertEqual('True', params[name].findtext("field[@name='ReadOnly']"))
             self.assertEqual(units, params[name].findtext("field[@name='Units']"))
             self.assertIsNone(params[name].find('values'))
