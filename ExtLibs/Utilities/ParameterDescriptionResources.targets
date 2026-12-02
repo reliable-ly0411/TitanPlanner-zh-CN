@@ -1,0 +1,56 @@
+<Project>
+  <ItemGroup>
+    <_ParameterDescriptionXml Include="$(MSBuildThisFileDirectory)../../localization/parameters/official-first-batch.xml"
+                              LogicalName="MissionPlanner.Utilities.ParameterDescriptions.official.xml" WithCulture="false" />
+    <_ParameterDescriptionXml Include="$(MSBuildThisFileDirectory)../../localization/parameters/zh-CN.xml"
+                              LogicalName="MissionPlanner.Utilities.ParameterDescriptions.zh-CN.xml" WithCulture="false" />
+  </ItemGroup>
+
+  <UsingTask TaskName="CompressParameterDescriptionResource"
+             TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <SourceFile ParameterType="System.String" Required="true" />
+      <DestinationFile ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.IO.Compression" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        var temporary = DestinationFile + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
+        {
+            using (var input = File.OpenRead(SourceFile))
+            using (var output = File.Create(temporary))
+            using (var compressed = new GZipStream(output, CompressionLevel.Optimal))
+                input.CopyTo(compressed);
+
+            if (File.Exists(DestinationFile))
+                File.Replace(temporary, DestinationFile, null);
+            else
+                File.Move(temporary, DestinationFile);
+        }
+        finally
+        {
+            File.Delete(temporary);
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="_CompressParameterDescriptionResources"
+          Inputs="@(_ParameterDescriptionXml);$(MSBuildThisFileFullPath)"
+          Outputs="@(_ParameterDescriptionXml->'$(IntermediateOutputPath)parameter-descriptions/%(Filename)%(Extension).gz')">
+    <MakeDir Directories="$(IntermediateOutputPath)parameter-descriptions" />
+    <CompressParameterDescriptionResource SourceFile="%(_ParameterDescriptionXml.FullPath)"
+          DestinationFile="$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'parameter-descriptions', '%(_ParameterDescriptionXml.Filename)%(_ParameterDescriptionXml.Extension).gz'))" />
+  </Target>
+
+  <Target Name="_EmbedParameterDescriptionResources" BeforeTargets="AssignTargetPaths"
+          DependsOnTargets="_CompressParameterDescriptionResources">
+    <ItemGroup>
+      <EmbeddedResource Include="@(_ParameterDescriptionXml->'$(IntermediateOutputPath)parameter-descriptions/%(Filename)%(Extension).gz')" />
+      <FileWrites Include="@(_ParameterDescriptionXml->'$(IntermediateOutputPath)parameter-descriptions/%(Filename)%(Extension).gz')" />
+    </ItemGroup>
+  </Target>
+</Project>

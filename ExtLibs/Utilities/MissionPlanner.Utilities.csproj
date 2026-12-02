@@ -19,10 +19,7 @@
     <DefineConstants />
   </PropertyGroup>
 
-  <ItemGroup>
-    <EmbeddedResource Include="../../localization/parameters/zh-CN.xml" LogicalName="MissionPlanner.Utilities.ParameterDescriptions.zh-CN.xml" />
-    <EmbeddedResource Include="../../localization/parameters/official-first-batch.xml" LogicalName="MissionPlanner.Utilities.ParameterDescriptions.official.xml" />
-  </ItemGroup>
+  <Import Project="ParameterDescriptionResources.targets" />
 
   <ItemGroup>
     <Compile Remove="UAVCAN\**" />

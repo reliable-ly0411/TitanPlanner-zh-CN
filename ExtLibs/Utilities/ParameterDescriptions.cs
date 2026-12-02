@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Net.Http;
 using System.Security.Cryptography;
@@ -139,9 +140,17 @@ namespace MissionPlanner.Utilities
             this.records = records;
         }
 
+        internal static Stream OpenDescriptionStream(byte[] bytes, bool embedded)
+        {
+            var stream = new MemoryStream(bytes, writable: false);
+            if (embedded && bytes.Length >= 2 && bytes[0] == 0x1f && bytes[1] == 0x8b)
+                return new GZipStream(stream, CompressionMode.Decompress);
+            return stream;
+        }
+
         internal static XDocument ReadXml(byte[] bytes, bool embedded = false)
         {
-            using (var stream = new MemoryStream(bytes))
+            using (var stream = OpenDescriptionStream(bytes, embedded))
             using (var reader = OpenXmlReader(stream, embedded)) return XDocument.Load(reader);
         }
 
@@ -390,7 +399,7 @@ namespace MissionPlanner.Utilities
         private XElement ReadRelease(string family, string version)
         {
             XElement release = null;
-            using (var stream = new MemoryStream(bundle, writable: false))
+            using (var stream = ParameterDescriptionSnapshot.OpenDescriptionStream(bundle, embedded: true))
             using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(stream, embedded: true))
             {
                 reader.MoveToContent();
