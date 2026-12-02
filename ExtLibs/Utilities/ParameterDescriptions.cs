@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -140,6 +141,12 @@ namespace MissionPlanner.Utilities
 
         internal static XDocument ReadXml(byte[] bytes, bool embedded = false)
         {
+            using (var stream = new MemoryStream(bytes))
+            using (var reader = OpenXmlReader(stream, embedded)) return XDocument.Load(reader);
+        }
+
+        internal static XmlReader OpenXmlReader(Stream stream, bool embedded)
+        {
             // The embedded registry holds many releases. Network data remains limited per document.
             var settings = new XmlReaderSettings
             {
@@ -147,8 +154,7 @@ namespace MissionPlanner.Utilities
                 XmlResolver = null,
                 MaxCharactersInDocument = (embedded ? 64 : 24) * 1024 * 1024
             };
-            using (var stream = new MemoryStream(bytes))
-            using (var reader = XmlReader.Create(stream, settings)) return XDocument.Load(reader);
+            return XmlReader.Create(stream, settings);
         }
 
         public static ParameterDescriptionSnapshot Parse(byte[] bytes, ParameterDescriptionContext context, bool partial = false, string sourceSha = null, string bundledGitSha = null)
@@ -337,7 +343,9 @@ namespace MissionPlanner.Utilities
     public sealed class ParameterDescriptionStore
     {
         private readonly string directory;
-        private readonly Lazy<XElement> bundle;
+        private readonly byte[] bundle;
+        private readonly ConcurrentDictionary<Tuple<string, string>, Lazy<XElement>> bundledReleases =
+            new ConcurrentDictionary<Tuple<string, string>, Lazy<XElement>>();
         private readonly Func<Uri, CancellationToken, Task<byte[]>> fetch;
         private readonly Func<DateTime> utcNow;
         private readonly SemaphoreSlim gate = new SemaphoreSlim(1, 1);
@@ -346,7 +354,7 @@ namespace MissionPlanner.Utilities
         public ParameterDescriptionStore(string directory, byte[] bundle, Func<Uri, CancellationToken, Task<byte[]>> fetch = null, Func<DateTime> utcNow = null)
         {
             this.directory = directory;
-            this.bundle = new Lazy<XElement>(() => bundle == null ? null : ParameterDescriptionSnapshot.ReadXml(bundle, embedded: true).Root);
+            this.bundle = bundle;
             this.fetch = fetch ?? Download;
             this.utcNow = utcNow ?? (() => DateTime.UtcNow);
         }
@@ -373,8 +381,40 @@ namespace MissionPlanner.Utilities
 
         private XElement FindRelease(ParameterDescriptionContext context)
         {
-            return context == null ? null : bundle.Value?.Elements("release").FirstOrDefault(r =>
-                (string)r.Attribute("family") == context.Family && (string)r.Attribute("version") == context.Version);
+            if (context == null || bundle == null) return null;
+
+            return bundledReleases.GetOrAdd(Tuple.Create(context.Family, context.Version),
+                scope => new Lazy<XElement>(() => ReadRelease(scope.Item1, scope.Item2))).Value;
+        }
+
+        private XElement ReadRelease(string family, string version)
+        {
+            XElement release = null;
+            using (var stream = new MemoryStream(bundle, writable: false))
+            using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(stream, embedded: true))
+            {
+                reader.MoveToContent();
+                while (!reader.EOF)
+                {
+                    if (reader.NodeType != XmlNodeType.Element || reader.Depth != 1)
+                    {
+                        reader.Read();
+                        continue;
+                    }
+
+                    if (release == null && reader.LocalName == "release" && reader.NamespaceURI.Length == 0
+                        && reader.GetAttribute("family") == family && reader.GetAttribute("version") == version)
+                    {
+                        using (var subtree = reader.ReadSubtree())
+                            release = XElement.Load(subtree);
+                    }
+
+                    // Validate the whole XML document, but materialize only the requested release.
+                    reader.Skip();
+                }
+            }
+
+            return release;
         }
 
         public ParameterDescriptionContext IdentifyFirmware(string firmware, string banner, Version version, byte[] reportedBuild)
