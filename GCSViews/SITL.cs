@@ -1336,7 +1336,7 @@ namespace MissionPlanner.GCSViews
                     if (!isWindows || source != null)
                     {
                         var path = Path.Combine(SITLDownloadDirectory(sitldirectory, platform, cached, source), imageName);
-                        if (File.Exists(path))
+                        if (CanUseSITLSkipCache(path, filename, platform, SITLChannelName(cached), source))
                         {
                             channel = SITLChannelName(cached);
                             return path;
@@ -1376,7 +1376,7 @@ namespace MissionPlanner.GCSViews
             }
             else
             {
-                string cacheKey = platform + "/" + selectedChannel + "/" + imageName;
+                string cacheKey = LinuxSITLCacheKey(platform, selectedChannel, imageName);
                 APFirmware.GetList();
                 if (APFirmware.Manifest?.Firmware == null)
                 {
@@ -1472,21 +1472,43 @@ namespace MissionPlanner.GCSViews
             }
         }
 
+        private static readonly string[] WindowsSITLRuntimeFiles =
+        {
+            "cygatomic-1.dll",
+            "cyggcc_s-1.dll",
+            "cyggcc_s-seh-1.dll",
+            "cyggomp-1.dll",
+            "cygiconv-2.dll",
+            "cygintl-8.dll",
+            "cygquadmath-0.dll",
+            "cygssp-0.dll",
+            "cygstdc++-6.dll",
+            "cygwin1.dll"
+        };
+
+        private static string LinuxSITLCacheKey(string platform, string channel, string imageName)
+            => platform + "/" + channel + "/" + imageName;
+
+        private static bool CanUseSITLSkipCache(string path, string filename, string platform, string channel, Uri source)
+        {
+            if (!File.Exists(path))
+                return false;
+
+            // Explicit Skip still supports legacy files. A managed receipt must match its cache.
+            if (!Download.SITLFileHasReceipt(path))
+                return true;
+
+            if (source == null)
+                return Download.HasVerifiedSITLFile(path, LinuxSITLCacheKey(platform, channel, Path.GetFileName(path)));
+
+            var directory = Path.GetDirectoryName(path);
+            return Download.HasVerifiedSITLFile(path, filename, new Uri(source, filename)) &&
+                   WindowsSITLRuntimeFiles.All(name =>
+                       Download.HasVerifiedSITLFile(Path.Combine(directory, name), name, new Uri(source, name)));
+        }
+
         private string DownloadWindowsSITLImage(Uri baseUri, string filename, string image)
         {
-            var files = new string[] {
-                "cygatomic-1.dll",
-                "cyggcc_s-1.dll",
-                "cyggcc_s-seh-1.dll",
-                "cyggomp-1.dll",
-                "cygiconv-2.dll",
-                "cygintl-8.dll",
-                "cygquadmath-0.dll",
-                "cygssp-0.dll",
-                "cygstdc++-6.dll",
-                "cygwin1.dll"
-            };
-
             using (var cancellation = new CancellationTokenSource())
             using (var progress = new ProgressReporterDialogue
             {
@@ -1501,7 +1523,7 @@ namespace MissionPlanner.GCSViews
                 {
                     try
                     {
-                        downloaded = DownloadWindowsSITLFiles(baseUri, filename, image, files, cancellation.Token)
+                        downloaded = DownloadWindowsSITLFiles(baseUri, filename, image, WindowsSITLRuntimeFiles, cancellation.Token)
                             .GetAwaiter().GetResult();
                     }
                     catch (OperationCanceledException) when (cancellation.IsCancellationRequested)

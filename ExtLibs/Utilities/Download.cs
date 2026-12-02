@@ -501,6 +501,8 @@ namespace MissionPlanner.Utilities
             public int Count;
         }
 
+        public static bool SITLFileHasReceipt(string path) => File.Exists(path + ".verified");
+
         public static bool HasVerifiedSITLFile(string path, string cacheKey, Uri source = null)
         {
             lock (SITLCachePublication)
