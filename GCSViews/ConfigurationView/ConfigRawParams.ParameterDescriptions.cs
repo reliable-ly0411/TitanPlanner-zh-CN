@@ -17,7 +17,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private sealed class DescriptionSession
         {
             internal object Vehicle;
-            internal string Identity;
+            internal object Request;
+            internal (string Firmware, string Banner, Version Version, string Build, string Culture) Identity;
             internal bool Chinese;
             internal ParameterDescriptionContext Context;
             internal ParameterDescriptionSnapshot Snapshot;
@@ -46,6 +47,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private void InitializeParameterDescriptions()
         {
 #if !LIB
+            HandleCreated += (sender, e) =>
+            {
+                if (UseEnhancedParameterDescriptions) ScheduleVisibleMetadataLoad();
+            };
+            HandleDestroyed += (sender, e) => _descriptionSession = null;
             if (!UseEnhancedParameterDescriptions) return;
             Desc.HeaderText += "（双击或 F1 展开）";
             Params.CellDoubleClick += (sender, e) =>
@@ -139,40 +145,67 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 }
                 return;
             }
+            if (!IsHandleCreated) return;
             var vehicle = MainV2.comPort.MAV;
-            var identity = ReadDescriptionIdentity(vehicle, out var context);
-            if (_descriptionSession != null && ReferenceEquals(_descriptionSession.Vehicle, vehicle) && _descriptionSession.Identity == identity) return;
+            var identity = ReadDescriptionIdentity(vehicle, out var build);
+            if (_descriptionSession != null && ReferenceEquals(_descriptionSession.Vehicle, vehicle)
+                && _descriptionSession.Identity.Equals(identity)) return;
+
             var session = new DescriptionSession
             {
-                Vehicle = vehicle, Identity = identity, Chinese = true,
-                Context = context
+                Vehicle = vehicle, Request = new object(), Identity = identity, Chinese = true
             };
-            try { session.Snapshot = DescriptionStore.Value.Bundled(session.Context); }
-            catch (Exception ex) { log.Error("Bundled parameter descriptions", ex); }
             _descriptionSession = session;
             ResetParameterDescriptionRows();
-            if (session.Context == null) return;
             Task.Run(async () =>
             {
                 try
                 {
-                    var snapshot = await DescriptionStore.Value.LoadAsync(session.Context).ConfigureAwait(false);
-                    if (IsDisposed || !IsHandleCreated) return;
-                    BeginInvoke((Action)(() =>
+                    if (!ReferenceEquals(_descriptionSession?.Request, session.Request)) return;
+                    var store = DescriptionStore.Value;
+                    var context = store.IdentifyFirmware(identity.Firmware, identity.Banner, identity.Version, build);
+                    if (context == null) return;
+
+                    try
                     {
-                        if (!IsCurrentDescriptionSession(session) || IsDisposed) return;
-                        _descriptionSession = new DescriptionSession
-                        {
-                            Vehicle = session.Vehicle, Identity = session.Identity, Chinese = session.Chinese,
-                            Context = session.Context, Snapshot = snapshot
-                        };
-                        _metadataLoaded.Clear();
-                        filterList(txt_search.Text);
-                        ScheduleVisibleMetadataLoad();
-                    }));
+                        // Show the embedded description before waiting for the versioned cache or network.
+                        PostDescriptionSnapshot(session, context, store.Bundled(context));
+                    }
+                    catch (Exception ex) { log.Error("Bundled parameter descriptions", ex); }
+
+                    if (!ReferenceEquals(_descriptionSession?.Request, session.Request)) return;
+                    var snapshot = await store.LoadAsync(context).ConfigureAwait(false);
+                    PostDescriptionSnapshot(session, context, snapshot);
                 }
                 catch (Exception ex) { log.Error("Versioned parameter descriptions", ex); }
             });
+        }
+
+        private void PostDescriptionSnapshot(DescriptionSession request, ParameterDescriptionContext context,
+            ParameterDescriptionSnapshot snapshot)
+        {
+            if (snapshot == null || IsDisposed || !ReferenceEquals(_descriptionSession?.Request, request.Request)) return;
+
+            // Warm the shared catalogue here so a first search does not parse it on the UI thread.
+            if (snapshot.MatchesFirmware)
+                _ = DescriptionCatalog.Value;
+
+            if (!IsHandleCreated) return;
+            BeginInvoke((Action)(() =>
+            {
+                var current = _descriptionSession;
+                if (IsDisposed || !ReferenceEquals(current?.Request, request.Request)
+                    || !IsCurrentDescriptionSession(current)) return;
+
+                _descriptionSession = new DescriptionSession
+                {
+                    Vehicle = request.Vehicle, Request = request.Request, Identity = request.Identity,
+                    Chinese = request.Chinese, Context = context, Snapshot = snapshot
+                };
+                _metadataLoaded.Clear();
+                filterList(txt_search.Text);
+                ScheduleVisibleMetadataLoad();
+            }));
         }
 
         private void ResetParameterDescriptionRows()
@@ -195,15 +228,16 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private bool IsCurrentDescriptionSession(DescriptionSession session)
         {
             if (!UseEnhancedParameterDescriptions || session == null || !ReferenceEquals(_descriptionSession, session) || !ReferenceEquals(MainV2.comPort.MAV, session.Vehicle)) return false;
-            return session.Identity == ReadDescriptionIdentity(MainV2.comPort.MAV, out _);
+            return session.Identity.Equals(ReadDescriptionIdentity(MainV2.comPort.MAV, out _));
         }
 
-        private static string ReadDescriptionIdentity(MAVState vehicle, out ParameterDescriptionContext context)
+        private static (string Firmware, string Banner, Version Version, string Build, string Culture)
+            ReadDescriptionIdentity(MAVState vehicle, out byte[] build)
         {
             var firmware = vehicle.cs.firmware.ToString();
             var banner = vehicle.VersionString;
             var version = vehicle.cs.version;
-            byte[] build = null;
+            build = null;
             var packet = vehicle.getPacketLast((uint)MAVLink.MAVLINK_MSG_ID.AUTOPILOT_VERSION);
             if (packet != null)
             {
@@ -213,13 +247,13 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     (int)((number >> 8) & 255), (int)(number & 255));
                 build = reported.flight_custom_version;
             }
-            context = DescriptionStore.Value.IdentifyFirmware(firmware, banner, version, build);
-            return firmware + "|" + banner + "|" + version + "|" + context?.Key + "|" + CultureInfo.CurrentUICulture.Name;
+            return (firmware, banner, version, build == null ? null : Convert.ToBase64String(build),
+                CultureInfo.CurrentUICulture.Name);
         }
 
         private ParameterDescriptionText ExactDescription(string name, DescriptionSession session)
         {
-            if (!UseEnhancedParameterDescriptions || session == null || !session.Chinese || session.Snapshot == null) return null;
+            if (!UseEnhancedParameterDescriptions || session?.Snapshot?.MatchesFirmware != true || !session.Chinese) return null;
             ParameterDescriptionText value;
             if (session.Text.TryGetValue(name, out value)) return value;
             value = DescriptionCatalog.Value.Present(session.Snapshot, name, session.Chinese);
