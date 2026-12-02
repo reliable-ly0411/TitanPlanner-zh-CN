@@ -9,7 +9,7 @@
 | 可靠的 ly0411 | 原有本地化标志 | ArduPilot |
 | ArduPilot | 官方普通标志，浅／深共用 | ArduPilot |
 | TitanPlanner | 原版浅／深顶栏 PNG | Titan Dynamics |
-| PX4 | 可导入本地 PNG | PX4 |
+| PX4 | QGroundControl 随附的原版 PX4 标志 | PX4 |
 | 奋斗者 MFE | 厂商 2021 年公开源码中的浅／深标志 | V4.4.4 原程序的 ArduPilot 跳转 |
 
 右侧始终跳到 `https://github.com/reliable-ly0411`。品牌选择与设备连接互相独立。
@@ -17,6 +17,6 @@
 - ArduPilot 使用 [官方文档库的原图](https://github.com/ArduPilot/ardupilot_wiki/blob/master/images/ardupilot_logo_large.png)，按该仓库的 [CC BY-SA 3.0](https://github.com/ArduPilot/ardupilot_wiki/blob/master/LICENSE) 著录。此可选跳转指向 ArduPilot 项目。商标使用条件见 [ArduPilot 商标说明](https://ardupilot.org/dev/docs/trademark.html)。
 - TitanPlanner 复用仓库已有的 `TD_MP.png` 与 `TD_MP_light.png`。对应 [Titan Dynamics 原版顶栏取图](https://github.com/Titan-Dynamics/TitanPlanner/blob/399939a98eaf9f31ee2ae1d003f918419838025b/MainV2.cs#L1162) 和 [GPL-3.0](https://github.com/Titan-Dynamics/TitanPlanner/blob/399939a98eaf9f31ee2ae1d003f918419838025b/COPYING.txt)。
 - MFE 标志来自 [厂商 2021-08-25 公开源码的 Resources 目录](https://github.com/makeflyeasy/Mission_Planner_VTOL_Survey/tree/0778602583a7993ca531a85eff8c1135dec68ae6/Resources)，按该项目的 [GPL-3.0](https://github.com/makeflyeasy/Mission_Planner_VTOL_Survey/blob/0778602583a7993ca531a85eff8c1135dec68ae6/COPYING.txt) 著录。浅色工具栏用较深的 `MFE1_暗.png`，深色工具栏用较亮的 `MFE1_亮.png`。两张 PNG 内容均与公开源码一致。
-- PX4 的 [官方素材库](https://github.com/PX4/PX4-graphics) 和 [品牌指南](https://px4.io/brand-guidelines/) 有黑白原图及外观规则。随应用分发该图的依据尚待核实。导入时使用拥有使用权的本地素材。
+- PX4 标志采用 [QGroundControl 的原始 `resources/firmware/px4.png`](https://github.com/mavlink/qgroundcontrol/blob/a92f2b33d456820572ad98b09f80aedd8aa6329b/resources/firmware/px4.png)，按该地面站提供的 [GPL-3.0 许可选项](https://github.com/mavlink/qgroundcontrol/blob/a92f2b33d456820572ad98b09f80aedd8aa6329b/.github/COPYING.md) 著录。内置 PNG 与原文件逐字节一致，保留原图的白色底板与比例，浅色、深色工具栏共用原图；用户导入的对应主题素材仍优先。
 
 MFE 链接来自另行核对的 [厂商 VTOL Survey V4.4.4 原包](https://fw.makeflyeasy.com/Mission_Planner_VTOL_Survey/)。安装包 SHA-256 为 `7b165c4965633e82785122afdfba7951d21bb43a85fd986e0eaeff2e59690c9e`，主程序 SHA-256 为 `9ba4db652ef9fc2058010310f7159412e809c69bd871f94a6ea94c4bf2b96ab0`。静态查证 `MainV2.MenuArduPilot_Click` 跳转为 `https://ardupilot.org/?utm_source=Menu&utm_campaign=MP`。V4.4.4 顶栏图片未与 2021 年源码中的 PNG 比对。逐图来源和许可见随包附带的 `ToolbarBrand-NOTICE.txt`。

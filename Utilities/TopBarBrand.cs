@@ -19,7 +19,7 @@ namespace MissionPlanner.Utilities
             BrandLogoLinks.ArduPilotUrl, "ArduPilot.png");
         public static readonly TopBarBrand Titan = new TopBarBrand("titan-planner", "TitanPlanner", "Titan Dynamics",
             "https://titandynamics.aero", "TD_MP_light.png", "TD_MP.png");
-        public static readonly TopBarBrand Px4 = new TopBarBrand("px4", "PX4", "PX4", "https://px4.io/");
+        public static readonly TopBarBrand Px4 = new TopBarBrand("px4", "PX4", "PX4", "https://px4.io/", "Px4.png");
         // The left URL comes from the original VTOL Survey 4.4.4 MenuArduPilot_Click.
         public static readonly TopBarBrand Mfe = new TopBarBrand("mfe", "MakeFlyEasy", "ArduPilot",
             "https://ardupilot.org/?utm_source=Menu&utm_campaign=MP", "MfeLightToolbar.png", "MfeDarkToolbar.png");
