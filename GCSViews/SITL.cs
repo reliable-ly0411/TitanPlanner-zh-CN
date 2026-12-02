@@ -1376,12 +1376,23 @@ namespace MissionPlanner.GCSViews
             }
             else
             {
-                var firmware = APFirmware.GetOptions(new DeviceInfo { board = "", hardwareid = "" },
-                    release, LinuxSITLVehicleType(filename)).FirstOrDefault(item => item.Platform == platform &&
-                        string.Equals(item.Format, "ELF", StringComparison.OrdinalIgnoreCase));
-                // A missing build does not fall through to the Windows source or another channel.
-                if (firmware == null || !Download.getFilefromNet(firmware.Url.AbsoluteUri, image))
-                    return "";
+                string cacheKey = platform + "/" + selectedChannel + "/" + imageName;
+                APFirmware.GetList();
+                if (APFirmware.Manifest?.Firmware == null)
+                {
+                    if (!Download.HasVerifiedSITLFile(image, cacheKey))
+                        return "";
+                }
+                else
+                {
+                    var firmware = APFirmware.GetOptions(new DeviceInfo { board = "", hardwareid = "" },
+                        release, LinuxSITLVehicleType(filename)).FirstOrDefault(item => item.Platform == platform &&
+                            string.Equals(item.Format, "ELF", StringComparison.OrdinalIgnoreCase));
+                    // A reachable manifest without this build is a definitive miss.
+                    if (firmware == null || !Download.GetVerifiedSITLFileAsync(firmware.Url, image, cacheKey,
+                            CancellationToken.None, TimeSpan.FromSeconds(30)).GetAwaiter().GetResult())
+                        return "";
+                }
                 try
                 {
                     int mode = S_IRUSR | S_IXUSR | S_IWUSR | S_IRGRP | S_IXGRP | S_IROTH | S_IXOTH;
@@ -1513,7 +1524,7 @@ namespace MissionPlanner.GCSViews
             CancellationToken cancellationToken)
         {
             var directory = Path.GetDirectoryName(image);
-            var binary = Download.getFilefromNetAsync(new Uri(baseUri, filename).AbsoluteUri, image, cancellationToken);
+            var binary = Download.GetVerifiedSITLFileAsync(new Uri(baseUri, filename), image, filename, cancellationToken);
             using (var slots = new SemaphoreSlim(2))
             {
                 var runtime = dependencies.Select(async name =>
@@ -1522,8 +1533,8 @@ namespace MissionPlanner.GCSViews
                     try
                     {
                         var path = Path.Combine(directory, name);
-                        return await Download.getFilefromNetAsync(new Uri(baseUri, name).AbsoluteUri, path,
-                            cancellationToken).ConfigureAwait(false) || File.Exists(path);
+                        return await Download.GetVerifiedSITLFileAsync(new Uri(baseUri, name), path, name,
+                            cancellationToken).ConfigureAwait(false);
                     }
                     finally
                     {
