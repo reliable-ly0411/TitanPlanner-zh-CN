@@ -122,7 +122,11 @@ namespace MissionPlanner.Controls
 
         private void OnPaintSurface(object sender, SKPaintSurfaceEventArgs e2)
         {
+#if NETFRAMEWORK
+            var e = new SkiaGraphics(e2.Surface, useTypefaceFallback: true);
+#else
             var e = new SkiaGraphics(e2.Surface);
+#endif
             var canvas = e2.Surface.Canvas;
             canvas.Clear();
 
