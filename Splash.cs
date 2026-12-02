@@ -73,14 +73,30 @@ namespace MissionPlanner
                           "Build baseline " + buildVersion + " · Modified by: lyy0405" };
         }
 
-        private static Rectangle Fit(Size image, Rectangle canvas)
+        protected override void OnLoad(EventArgs e)
         {
-            if (image.Width <= 0 || image.Height <= 0 || canvas.Width <= 0 || canvas.Height <= 0)
-                return Rectangle.Empty;
-            float scale = Math.Min(canvas.Width / (float)image.Width, canvas.Height / (float)image.Height);
-            int width = (int)(image.Width * scale), height = (int)(image.Height * scale);
-            return new Rectangle(canvas.X + (canvas.Width - width) / 2,
-                canvas.Y + (canvas.Height - height) / 2, width, height);
+            if (titanLogo.Image != null)
+            {
+                Rectangle workArea = Screen.FromPoint(Cursor.Position).WorkingArea;
+                var limit = new Size(Math.Min(ClientSize.Width, workArea.Width),
+                    Math.Min(ClientSize.Height, workArea.Height));
+                StartPosition = FormStartPosition.Manual;
+                ClientSize = FitArtwork(titanLogo.Image.Size, limit);
+                Location = new Point(workArea.Left + (workArea.Width - Width) / 2,
+                    workArea.Top + (workArea.Height - Height) / 2);
+                // The client area already follows the image ratio. Another Zoom pass can
+                // leave a strip of background pixels when the dimensions have been rounded.
+                titanLogo.SizeMode = PictureBoxSizeMode.StretchImage;
+            }
+
+            base.OnLoad(e);
+        }
+
+        private static Size FitArtwork(Size image, Size limit)
+        {
+            double scale = Math.Min(limit.Width / (double)image.Width, limit.Height / (double)image.Height);
+            return new Size(Math.Max(1, (int)Math.Round(image.Width * scale)),
+                Math.Max(1, (int)Math.Round(image.Height * scale)));
         }
 
         private static Rectangle DrawCredits(Graphics graphics, PictureBox picture, string[] lines,
@@ -89,7 +105,7 @@ namespace MissionPlanner
             rows = new Rectangle[0];
             fontPx = 0;
             if (picture.Image == null) return Rectangle.Empty;
-            Rectangle image = Fit(picture.Image.Size, picture.ClientRectangle);
+            Rectangle layout = picture.ClientRectangle;
             int pad = Math.Max(5, (int)Math.Round(graphics.DpiY / 16.0));
             int stroke = Math.Max(1, Math.Min(3, (int)Math.Round(graphics.DpiY / 72.0)));
             const TextFormatFlags flags = TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix |
@@ -97,11 +113,9 @@ namespace MissionPlanner
             FontStyle style = picture.Font.Style | FontStyle.Bold;
             if (!picture.Font.FontFamily.IsStyleAvailable(style)) style = picture.Font.Style;
             float preferred = picture.Font.SizeInPoints;
-            // Prefer the lower half of the artwork, then its full height. Use the splash
-            // canvas only when the artwork cannot hold the credits at a readable size.
-            for (int pass = 0; pass < 3; pass++)
+            // Prefer the lower half of the artwork, then its full height.
+            for (int pass = 0; pass < 2; pass++)
             {
-                Rectangle layout = pass == 2 ? picture.ClientRectangle : image;
                 int maxWidth = layout.Width - 2 * pad;
                 int maxHeight = pass == 0 ? layout.Height / 2 : layout.Height;
                 if (maxWidth <= 0 || maxHeight <= 2 * pad) continue;
