@@ -44,6 +44,7 @@ namespace MissionPlanner.Log
         private static string lastLogDir;
 
         DFLogBuffer logdata;
+        private volatile bool closingLogWindow;
         Hashtable logdatafilter = new Hashtable();
 
         List<TextObj> ModeCache = new List<TextObj>();
@@ -777,7 +778,7 @@ namespace MissionPlanner.Log
 
         private void dataGridView1_RowEnter(object sender, DataGridViewCellEventArgs e)
         {
-            if (dataGridView1.ColumnCount < typecoloum)
+            if (closingLogWindow || dflog == null || dataGridView1.ColumnCount <= typecoloum)
                 return;
 
             try
@@ -1586,7 +1587,7 @@ main()
                 a++;
             }
 
-            Invoke((Action)delegate { GraphItem_AddCurve(list1, type, fieldname, left, instance, false, extra_label); });
+            PostLogWindowUpdate(() => GraphItem_AddCurve(list1, type, fieldname, left, instance, false, extra_label));
         }
 
         Color pickColour()
@@ -1753,7 +1754,7 @@ main()
                     foreach (var item in ErrorCache)
                     {
                         item.Location.Y = zg1.GraphPane.YAxis.Scale.Max;
-                        this.BeginInvokeIfRequired(() => zg1.GraphPane.GraphObjList.Add(item));
+                        PostLogWindowUpdate(() => zg1.GraphPane.GraphObjList.Add(item));
                     }
 
                     return;
@@ -1807,7 +1808,7 @@ main()
                                 AlignH.Left, AlignV.Top);
                             temp.FontSpec.Fill.Color = Color.Red;
                             ErrorCache.Add(temp);
-                            this.BeginInvokeIfRequired(() => zg1.GraphPane.GraphObjList.Add(temp));
+                            PostLogWindowUpdate(() => zg1.GraphPane.GraphObjList.Add(temp));
                         }
                         else
                         {
@@ -1815,7 +1816,7 @@ main()
                                 AlignH.Left, AlignV.Bottom);
                             temp.FontSpec.Fill.Color = Color.Red;
                             ErrorCache.Add(temp);
-                            this.BeginInvokeIfRequired(() => zg1.GraphPane.GraphObjList.Add(temp));
+                            PostLogWindowUpdate(() => zg1.GraphPane.GraphObjList.Add(temp));
                         }
 
                         top = !top;
@@ -1841,7 +1842,7 @@ main()
                     foreach (var item in EVCache)
                     {
                         item.Location.Y = zg1.GraphPane.YAxis.Scale.Max;
-                        this.BeginInvokeIfRequired(() => zg1.GraphPane.GraphObjList.Add(item));
+                        PostLogWindowUpdate(() => zg1.GraphPane.GraphObjList.Add(item));
                     }
 
                     return;
@@ -1887,7 +1888,7 @@ main()
                                 AlignH.Left, AlignV.Top);
                             temp.FontSpec.Fill.Color = Color.Red;
                             EVCache.Add(temp);
-                            this.BeginInvokeIfRequired(() => zg1.GraphPane.GraphObjList.Add(temp));
+                            PostLogWindowUpdate(() => zg1.GraphPane.GraphObjList.Add(temp));
                         }
                         else
                         {
@@ -1895,7 +1896,7 @@ main()
                                 AlignH.Left, AlignV.Bottom);
                             temp.FontSpec.Fill.Color = Color.Red;
                             EVCache.Add(temp);
-                            this.BeginInvokeIfRequired(() => zg1.GraphPane.GraphObjList.Add(temp));
+                            PostLogWindowUpdate(() => zg1.GraphPane.GraphObjList.Add(temp));
                         }
 
                         top = !top;
@@ -1980,21 +1981,21 @@ main()
 
                         // only draw if our start position is less than the graph max and our end position is > our start (dont draw offscreen elements)
                         if (prevx < zg1.GraphPane.XAxis.Scale.Max && a > zg1.GraphPane.XAxis.Scale.Min)
-                            this.BeginInvokeIfRequired(() => zg1.GraphPane.GraphObjList.Add(poly));
+                            PostLogWindowUpdate(() => zg1.GraphPane.GraphObjList.Add(poly));
 
                         if (top)
                         {
                             var temp = new TextObj(mode, a, zg1.GraphPane.YAxis.Scale.Min, CoordType.AxisXYScale,
                                 AlignH.Left, AlignV.Top);
                             ModeCache.Add(temp);
-                            this.BeginInvokeIfRequired(() => zg1.GraphPane.GraphObjList.Add(temp));
+                            PostLogWindowUpdate(() => zg1.GraphPane.GraphObjList.Add(temp));
                         }
                         else
                         {
                             var temp = new TextObj(mode, a, zg1.GraphPane.YAxis.Scale.Min, CoordType.AxisXYScale,
                                 AlignH.Left, AlignV.Bottom);
                             ModeCache.Add(temp);
-                            this.BeginInvokeIfRequired(() => zg1.GraphPane.GraphObjList.Add(temp));
+                            PostLogWindowUpdate(() => zg1.GraphPane.GraphObjList.Add(temp));
                         }
 
                         top = !top;
@@ -2019,7 +2020,7 @@ main()
                         ZOrder = ZOrder.E_BehindCurves
                     };
 
-                    this.BeginInvokeIfRequired(() =>
+                    PostLogWindowUpdate(() =>
                     {
                         zg1.GraphPane.GraphObjList.Add(poly2);
                         zg1.Invalidate();
@@ -2042,7 +2043,7 @@ main()
                     foreach (var item in MSGCache)
                     {
                         item.Location.Y = zg1.GraphPane.YAxis.Scale.Min;
-                        this.BeginInvokeIfRequired(() => zg1.GraphPane.GraphObjList.Add(item));
+                        PostLogWindowUpdate(() => zg1.GraphPane.GraphObjList.Add(item));
                     }
 
                     return;
@@ -2080,14 +2081,14 @@ main()
                             var temp = new TextObj(mode, a, zg1.GraphPane.YAxis.Scale.Min, CoordType.AxisXYScale,
                                 AlignH.Left, AlignV.Top);
                             MSGCache.Add(temp);
-                            this.BeginInvokeIfRequired(() => zg1.GraphPane.GraphObjList.Add(temp));
+                            PostLogWindowUpdate(() => zg1.GraphPane.GraphObjList.Add(temp));
                         }
                         else
                         {
                             var temp = new TextObj(mode, a, zg1.GraphPane.YAxis.Scale.Min, CoordType.AxisXYScale,
                                 AlignH.Left, AlignV.Bottom);
                             MSGCache.Add(temp);
-                            this.BeginInvokeIfRequired(() => zg1.GraphPane.GraphObjList.Add(temp));
+                            PostLogWindowUpdate(() => zg1.GraphPane.GraphObjList.Add(temp));
                         }
 
                         top = !top;
@@ -2122,7 +2123,7 @@ main()
                     foreach (var item in TimeCache)
                     {
                         item.Location.Y = zg1.GraphPane.YAxis.Scale.Max;
-                        this.BeginInvokeIfRequired(() => zg1.GraphPane.GraphObjList.Add(item));
+                        PostLogWindowUpdate(() => zg1.GraphPane.GraphObjList.Add(item));
                     }
 
                     return;
@@ -2180,7 +2181,7 @@ main()
                                 var temp = new TextObj(span.TotalMinutes.ToString("0") + " min", b,
                                     zg1.GraphPane.YAxis.Scale.Max, CoordType.AxisXYScale, AlignH.Left, AlignV.Top);
                                 TimeCache.Add(temp);
-                                this.BeginInvokeIfRequired(() => zg1.GraphPane.GraphObjList.Add(temp));
+                                PostLogWindowUpdate(() => zg1.GraphPane.GraphObjList.Add(temp));
                                 lastdrawn = workingtime;
                             }
                         }
@@ -2531,7 +2532,7 @@ main()
 
 
                     rtcnt++;
-                    this.BeginInvokeIfRequired(() =>
+                    PostLogWindowUpdate(() =>
                     {
                         if (rtcnt > 0)
                             myGMAP1.RoutesEnabled = true;
@@ -2922,9 +2923,14 @@ main()
 
         private async void zg1_ZoomEvent(ZedGraphControl sender, ZoomState oldState, ZoomState newState)
         {
+            if (closingLogWindow)
+                return;
+
             try
             {
                 await zg1LabelSemaphoreSlim.WaitAsync();
+                if (closingLogWindow)
+                    return;
 
                 sender.GraphPane.GraphObjList.Clear();
 
@@ -2983,7 +2989,8 @@ main()
                 if (f != null)
                     await f.ConfigureAwait(true);
 
-                zg1.Invalidate();
+                if (!closingLogWindow)
+                    zg1.Invalidate();
             }
             catch
             {
@@ -3208,26 +3215,67 @@ main()
             }
         }
 
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            log.Debug("LogBrowse close requested");
+            base.OnFormClosing(e);
+            if (e.Cancel)
+                return;
+
+            closingLogWindow = true;
+            // The table is virtual and unbound. Nulling DataSource does not stop it
+            // asking for cell values while WinForms tears down the visible controls.
+            dataGridView1.CellValueNeeded -= dataGridView1_CellValueNeeded;
+            dataGridView1.RowEnter -= dataGridView1_RowEnter;
+            log.Debug("LogBrowse table callbacks detached");
+        }
+
         private void LogBrowse_FormClosed(object sender, FormClosedEventArgs e)
         {
-            if (logdata != null)
-                logdata.Clear();
+            closingLogWindow = true;
+            var buffer = logdata;
             logdata = null;
-            dataGridView1.DataSource = null;
             mapoverlay = null;
-            GC.Collect();
+            buffer?.Clear();
+            // Let the runtime collect naturally rather than pausing every window
+            // on the UI thread when a log is closed.
+            log.Debug("LogBrowse buffer released");
+        }
+
+        private void PostLogWindowUpdate(Action update)
+        {
+            if (closingLogWindow || !IsHandleCreated || IsDisposed || Disposing)
+                return;
+
+            void ApplyWhileOpen()
+            {
+                if (!closingLogWindow && !IsDisposed && !Disposing)
+                    update();
+            }
+
+            // A plotting worker must not wait for a window that is being closed.
+            try
+            {
+                if (InvokeRequired)
+                    BeginInvoke((Action)ApplyWhileOpen);
+                else
+                    ApplyWhileOpen();
+            }
+            catch (InvalidOperationException) when (closingLogWindow || IsDisposed || Disposing)
+            {
+                // The handle can disappear between the initial check and BeginInvoke.
+            }
         }
 
         private void dataGridView1_CellValueNeeded(object sender, DataGridViewCellValueEventArgs e)
         {
+            var buffer = logdata;
+            if (closingLogWindow || buffer == null || e.RowIndex < 0 || e.RowIndex >= buffer.Count)
+                return;
+
             try
             {
-                if (e.RowIndex >= logdata.Count)
-                    return;
-
-                //var item2 = logdata[e.RowIndex];
-
-                var item = logdata[(long)e.RowIndex];// dflog.GetDFItemFromLine(item2, e.RowIndex);
+                var item = buffer[(long)e.RowIndex];
 
                 if (logdatafilter.Count > 0)
                 {
@@ -3687,6 +3735,8 @@ main()
 
                         dataGridView1.RowPrePaint += (sender, args) =>
                         {
+                            if (closingLogWindow || logdata == null)
+                                return;
                             VBar.Maximum = logdata.Count;
                             populateRowData(rowstartoffset, args.RowIndex, args.RowIndex);
                         };
