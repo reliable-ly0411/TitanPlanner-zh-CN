@@ -55,9 +55,13 @@ namespace MissionPlanner.Utilities
             {
                 Action refresh = () =>
                 {
+                    int height = menu.DisplayRectangle.Height;
+                    var previousSize = links.SizeForToolbar(height);
                     var id = readPreset();
                     links.UpdateBrand(TopBarBrand.FromId(id), string.IsNullOrEmpty(id) ? null : dataDirectory());
                     host.AccessibleName = links.AccessibleName;
+                    if (host.Owner == menu && links.SizeForToolbar(height) != previousSize)
+                        menu.PerformLayout();
                 };
                 EventHandler refreshTheme = (sender, args) =>
                 {
@@ -153,6 +157,7 @@ namespace MissionPlanner.Utilities
             private readonly Bitmap inkSupport;
             private Bitmap lightAsset, darkAsset, neutralAsset;
             private Bitmap bundledLightAsset, bundledDarkAsset;
+            private Rectangle arduPilotArtworkBounds;
             private TopBarBrand brand = TopBarBrand.Localized;
             private readonly Button left;
             private readonly Button right;
@@ -212,6 +217,12 @@ namespace MissionPlanner.Utilities
                 neutralAsset = brand.TryLoadAsset(directory, null);
                 bundledLightAsset = brand.TryLoadBundledAsset(false);
                 bundledDarkAsset = brand.TryLoadBundledAsset(true);
+                // Both bundled tones share the original ArduPilot PNG. Keep existing
+                // dimensions for imported artwork and do not resize when the theme flips.
+                arduPilotArtworkBounds = ReferenceEquals(brand, TopBarBrand.ArduPilot) &&
+                    lightAsset == null && darkAsset == null && neutralAsset == null &&
+                    bundledLightAsset != null && bundledDarkAsset != null
+                    ? FindVisibleBounds(bundledLightAsset) : Rectangle.Empty;
                 RefreshTheme();
                 Invalidate(true);
             }
@@ -237,11 +248,36 @@ namespace MissionPlanner.Utilities
                 toolTip.SetToolTip(left, hasUrl ? name + "\n" + url : null);
             }
 
+            private static Rectangle FindVisibleBounds(Bitmap bitmap)
+            {
+                int left = bitmap.Width, top = bitmap.Height, right = 0, bottom = 0;
+                for (int y = 0; y < bitmap.Height; y++)
+                for (int x = 0; x < bitmap.Width; x++)
+                {
+                    if (bitmap.GetPixel(x, y).A == 0) continue;
+                    left = Math.Min(left, x);
+                    top = Math.Min(top, y);
+                    right = Math.Max(right, x + 1);
+                    bottom = Math.Max(bottom, y + 1);
+                }
+                return right > left && bottom > top
+                    ? Rectangle.FromLTRB(left, top, right, bottom) : Rectangle.Empty;
+            }
+
+            private int ArtworkHeightForToolbar(int height)
+            {
+                // The original Mission Planner toolbar used a 31 px high ArduPilot
+                // wordmark at the standard 58 px toolbar height.
+                return Math.Max(1, arduPilotArtworkBounds.IsEmpty
+                    ? height * 2 / 3 : (int)Math.Round(height * 31.0 / 58));
+            }
+
             public Size SizeForToolbar(int height)
             {
                 height = Math.Max(1, height);
-                int imageHeight = Math.Max(1, height * 2 / 3);
-                int width = Math.Max(2, (int)Math.Round(imageHeight * (double)source.Width / source.Height));
+                var artworkSize = arduPilotArtworkBounds.IsEmpty ? source.Size : arduPilotArtworkBounds.Size;
+                var width = Math.Max(2, (int)Math.Round(ArtworkHeightForToolbar(height) *
+                    (double)artworkSize.Width / artworkSize.Height));
                 return new Size(width, height);
             }
 
@@ -349,9 +385,12 @@ namespace MissionPlanner.Utilities
             {
                 bool dark = NeedsInkSupport();
                 var selected = SelectArtwork(dark);
-                int maxHeight = Math.Max(1, Height * 2 / 3);
-                double ratio = Math.Min(Width / (double)selected.Width, maxHeight / (double)selected.Height);
-                var imageBounds = new Rectangle(0, 0, Math.Max(1, (int)Math.Round(selected.Width * ratio)), Math.Max(1, (int)Math.Round(selected.Height * ratio)));
+                int maxHeight = ArtworkHeightForToolbar(Height);
+                var artwork = arduPilotArtworkBounds.IsEmpty
+                    ? new Rectangle(Point.Empty, selected.Size) : arduPilotArtworkBounds;
+                double ratio = Math.Min(Width / (double)artwork.Width, maxHeight / (double)artwork.Height);
+                var imageBounds = new Rectangle(0, 0, Math.Max(1, (int)Math.Round(artwork.Width * ratio)),
+                    Math.Max(1, (int)Math.Round(artwork.Height * ratio)));
                 imageBounds.Offset((Width - imageBounds.Width) / 2, (Height - imageBounds.Height) / 2);
                 graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
                 graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
@@ -368,7 +407,10 @@ namespace MissionPlanner.Utilities
                     }
                 }
                 // The exact original RGBA image is always the final foreground layer.
-                graphics.DrawImage(selected, imageBounds);
+                if (arduPilotArtworkBounds.IsEmpty)
+                    graphics.DrawImage(selected, imageBounds);
+                else
+                    graphics.DrawImage(selected, imageBounds, artwork, GraphicsUnit.Pixel);
             }
 
             public void PaintLinkSurface(Graphics graphics, Point location)
