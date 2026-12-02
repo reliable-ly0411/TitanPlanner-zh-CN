@@ -442,7 +442,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     DesktopAppearance.ImportMfe(kind, path);
                 else
                     DesktopAppearance.Import(kind, path);
-            }, importStartup: !icon);
+            });
         }
 
         private string CaptionFor(AppearanceAsset kind, string id)
@@ -468,7 +468,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 }
         }
 
-        private async Task Change(AppearanceAsset kind, Action save, bool importStartup = false)
+        private async Task Change(AppearanceAsset kind, Action save)
         {
             bool startup = kind == AppearanceAsset.StartupImage;
             int request = startup ? ++startupRequest : 0;
@@ -481,7 +481,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (startup && request != startupRequest) return;
                 try
                 {
-                    if (importStartup)
+                    if (startup)
                         prepared = await Task.Run(() =>
                         {
                             save();
