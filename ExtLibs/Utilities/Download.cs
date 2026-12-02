@@ -489,8 +489,13 @@ namespace MissionPlanner.Utilities
             }
         }
 
+        private static readonly object SITLCachePublication = new object();
+
         public static bool HasVerifiedSITLFile(string path, string cacheKey, Uri source = null)
-            => ReadVerifiedSITLReceipt(path, cacheKey, source) != null;
+        {
+            lock (SITLCachePublication)
+                return ReadVerifiedSITLReceipt(path, cacheKey, source) != null;
+        }
 
         private static string[] ReadVerifiedSITLReceipt(string path, string cacheKey, Uri source)
         {
@@ -540,10 +545,13 @@ namespace MissionPlanner.Utilities
                         var headers = response.Content.Headers;
                         etag = response.Headers.ETag?.ToString() ?? "";
                         lastModified = headers.LastModified?.UtcDateTime.ToString("O") ?? "";
-                        var cached = ReadVerifiedSITLReceipt(path, cacheKey, source);
-                        if (cached != null && headers.ContentLength == new FileInfo(path).Length &&
-                            (etag.Length > 0 ? etag == cached[3] : lastModified.Length > 0 && lastModified == cached[4]))
-                            return true;
+                        lock (SITLCachePublication)
+                        {
+                            var cached = ReadVerifiedSITLReceipt(path, cacheKey, source);
+                            if (cached != null && headers.ContentLength == new FileInfo(path).Length &&
+                                (etag.Length > 0 ? etag == cached[3] : lastModified.Length > 0 && lastModified == cached[4]))
+                                return true;
+                        }
 
                         using (var input = await response.Content.ReadAsStreamAsync().ConfigureAwait(false))
                         using (var output = new FileStream(temporary, FileMode.CreateNew))
@@ -559,8 +567,7 @@ namespace MissionPlanner.Utilities
 
                     File.WriteAllLines(temporaryReceipt, new[]
                         { cacheKey, source.AbsoluteUri, SITLFileDigest(temporary), etag, lastModified });
-                    ReplaceSITLCacheFile(temporary, path);
-                    ReplaceSITLCacheFile(temporaryReceipt, receipt);
+                    PublishVerifiedSITLCache(temporary, path, temporaryReceipt, receipt);
                     return true;
                 }
             }
@@ -608,6 +615,35 @@ namespace MissionPlanner.Utilities
                     return false;
                 stream.Position = offset;
                 return reader.ReadUInt32() == 0x00004550; // PE signature
+            }
+        }
+
+        private static void PublishVerifiedSITLCache(string temporary, string path, string temporaryReceipt, string receipt)
+        {
+            lock (SITLCachePublication)
+            {
+                string previous = temporary + ".previous";
+                bool hadPayload = File.Exists(path);
+                if (hadPayload)
+                    File.Replace(temporary, path, previous);
+                else
+                    File.Move(temporary, path);
+
+                try
+                {
+                    ReplaceSITLCacheFile(temporaryReceipt, receipt);
+                }
+                catch
+                {
+                    // A failed receipt update must leave the previously verified payload usable.
+                    if (hadPayload)
+                        File.Replace(previous, path, null);
+                    else
+                        File.Delete(path);
+                    throw;
+                }
+
+                DeleteSITLTemporaryFile(previous);
             }
         }
 
