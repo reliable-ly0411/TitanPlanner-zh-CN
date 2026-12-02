@@ -32,28 +32,49 @@ namespace MissionPlanner
         private MessageDisplayContext messageDisplay = new MessageDisplayContext();
         private FirmwareSpeechSourceProof firmwareSpeechProof = new FirmwareSpeechSourceProof();
         private SpeechStatusTextAssembler speechStatusText = new SpeechStatusTextAssembler();
+        private PlaybackStatusTextDisplay playbackStatusTextDisplay;
+
+        private sealed class PlaybackStatusTextDisplay
+        {
+            internal readonly MessageDisplayContext Messages = new MessageDisplayContext();
+            internal readonly FirmwareSpeechSourceProof Sources = new FirmwareSpeechSourceProof();
+        }
 
         public string MessagesDisplaySuffix(List<(DateTime time, string message, byte severity)> source,
             (DateTime time, string message, byte severity) row)
+            => StatusTextDisplaySuffix(source, row, includePlaybackList: true);
+
+        private string StatusTextDisplaySuffix(List<(DateTime time, string message, byte severity)> source,
+            (DateTime time, string message, byte severity) row, bool includePlaybackList)
         {
-            if (System.Globalization.CultureInfo.CurrentUICulture.Name != "zh-CN")
+            if (!MissionPlanner.ArduPilot.Common.UseEnhancedSpeech)
                 return null;
             var replay = Volatile.Read(ref px4EventPlayback);
             var eventSuffix = replay?.Translation(row.message);
             if (eventSuffix != null && ReferenceEquals(replay, Volatile.Read(ref px4EventPlayback)))
                 return eventSuffix;
+            var playback = includePlaybackList ? Volatile.Read(ref playbackStatusTextDisplay) : null;
+            if (playback != null)
+            {
+                var list = playback.Messages;
+                var playbackSuffix = list.ListSuffix(source, row) ?? list.ReviewedSuffix(source, row);
+                return ReferenceEquals(playback, Volatile.Read(ref playbackStatusTextDisplay)) ? playbackSuffix : null;
+            }
+
             var generation = Volatile.Read(ref messageDisplay);
             var suffix = generation.ListSuffix(source, row) ?? generation.ReviewedSuffix(source, row);
             return ReferenceEquals(generation, Volatile.Read(ref messageDisplay)) ? suffix : null;
         }
 
-        private void ResetMessageDisplay()
+        private void ResetMessageDisplay(bool keepPlaybackList = false)
         {
             lock (messageGenerationLock)
             {
                 Interlocked.Exchange(ref px4LiveEvents, new Px4LiveEvents()).Close();
                 firmwareSpeechProof = new FirmwareSpeechSourceProof();
                 speechStatusText = new SpeechStatusTextAssembler();
+                if (!keepPlaybackList)
+                    Volatile.Write(ref playbackStatusTextDisplay, null);
                 Volatile.Write(ref messageDisplay, new MessageDisplayContext());
             }
         }
@@ -427,7 +448,8 @@ namespace MissionPlanner
             get { return _logreadmode; }
             set
             {
-                if (_logreadmode != value) ResetMessageDisplay();
+                // Pausing, resuming and reaching EOF keep the same file and its displayed rows.
+                if (_logreadmode != value) ResetMessageDisplay(keepPlaybackList: true);
                 _logreadmode = value;
             }
         }
@@ -453,6 +475,7 @@ namespace MissionPlanner
             {
                 ResetMessageDisplay();
                 _logplaybackfile = value;
+                Volatile.Write(ref playbackStatusTextDisplay, value == null ? null : new PlaybackStatusTextDisplay());
                 Volatile.Write(ref px4EventPlayback,
                     value == null ? null : new Px4EventPlayback(value.BaseStream));
                 if (_logplaybackfile != null && _logplaybackfile.BaseStream is FileStream)
@@ -470,6 +493,7 @@ namespace MissionPlanner
                 if (stream == null)
                     return;
                 lastlogread = DateTime.MinValue;
+                Volatile.Write(ref playbackStatusTextDisplay, new PlaybackStatusTextDisplay());
                 MAV.cs.ResetInternals();
                 stream.Position = (long)(stream.Length * fraction);
                 Volatile.Write(ref px4EventPlayback, new Px4EventPlayback(stream));
@@ -4829,11 +4853,13 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
             MessageDisplayContext displayGeneration;
             FirmwareSpeechSourceProof speechProofGeneration;
             SpeechStatusTextAssembler speechAssemblerGeneration;
+            PlaybackStatusTextDisplay playbackDisplayGeneration;
             lock (messageGenerationLock)
             {
                 displayGeneration = messageDisplay;
                 speechProofGeneration = firmwareSpeechProof;
                 speechAssemblerGeneration = speechStatusText;
+                playbackDisplayGeneration = playbackStatusTextDisplay;
             }
             
             try
@@ -5558,13 +5584,19 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
 
                     bool displayPrimary = compid == 1 &&
                         ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay));
-                    if (compid == 1 && ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay)) &&
-                        (msgid == (uint)MAVLINK_MSG_ID.HEARTBEAT ||
-                         msgid == (uint)MAVLINK_MSG_ID.AUTOPILOT_VERSION))
-                        speechProofGeneration.Observe(sysid, compid, message);
                     if (displayPrimary && (msgid == (uint)MAVLINK_MSG_ID.HEARTBEAT ||
                                            msgid == (uint)MAVLINK_MSG_ID.AUTOPILOT_VERSION))
-                        displayGeneration.Observe(MAVlist[sysid, compid].cs.messages, message);
+                    {
+                        var rows = MAVlist[sysid, compid].cs.messages;
+                        speechProofGeneration.Observe(sysid, compid, message);
+                        displayGeneration.Observe(rows, message);
+                        if (fromLogPlayback && playbackDisplayGeneration != null &&
+                            ReferenceEquals(playbackDisplayGeneration, Volatile.Read(ref playbackStatusTextDisplay)))
+                        {
+                            playbackDisplayGeneration.Sources.Observe(sysid, compid, message);
+                            playbackDisplayGeneration.Messages.Observe(rows, message);
+                        }
+                    }
 
                     if (msgid == (byte)MAVLINK_MSG_ID.STATUSTEXT) // status text
                     {
@@ -5573,7 +5605,8 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                         ProcessExpiredStatusText(displayGeneration, speechProofGeneration, speechAssemblerGeneration);
                         if (completeText != null)
                             ProcessStatusText(sysid, compid, msg.severity, completeText, displayGeneration,
-                                speechProofGeneration, message, msg, consistent, fromLogPlayback);
+                                speechProofGeneration, message, msg, consistent, fromLogPlayback,
+                                fromLogPlayback ? playbackDisplayGeneration : null);
                     }
                     else if (speechAssemblerGeneration.HasPending)
                         ProcessExpiredStatusText(displayGeneration, speechProofGeneration, speechAssemblerGeneration);
@@ -5664,7 +5697,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
         private void ProcessStatusText(uint sysid, byte compid, byte severity, string logdata,
             MessageDisplayContext displayGeneration, FirmwareSpeechSourceProof speechProofGeneration,
             MAVLinkMessage sourcePacket, mavlink_statustext_t sourceText, bool verifiedCompleteMessage,
-            bool fromLogPlayback = false)
+            bool fromLogPlayback = false, PlaybackStatusTextDisplay playbackDisplay = null)
         {
             if (!ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay))) return;
             bool displayPrimary = compid == 1 &&
@@ -5682,11 +5715,9 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 string translation = speechProofGeneration.TranslateStatusText(sysid, sev, logdata);
                 if (translation != null)
                     reviewedSuffix = VerifiedSuffix(translation);
-                else if (sourceText.id != 0 || (sourceText.chunk_seq == 0 &&
-                    Encoding.UTF8.GetByteCount(logdata) < SpeechStatusTextAssembler.ChunkSize))
+                else
                 {
-                    // A full unfragmented field can be a truncated firmware message.
-                    string displayTranslation = speechProofGeneration.TranslateDisplayStatusText(sysid, sev, logdata);
+                    string displayTranslation = DisplayOnlyTranslation(speechProofGeneration);
                     if (displayTranslation != null)
                         displayOnlySuffix = VerifiedSuffix(displayTranslation);
                 }
@@ -5702,10 +5733,21 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                     displayGeneration.RememberReviewed(messages, row, listSuffix);
                 if (displayPrimary && sourcePacket != null)
                 {
-                    if (verifiedCompleteMessage && logdata.Length > SpeechStatusTextAssembler.ChunkSize)
-                        displayGeneration.MarkAssembled(messages, sourcePacket, sourceText, row, fromLogPlayback);
-                    else if (sourceText.chunk_seq == 0)
-                        displayGeneration.Mark(messages, sourcePacket, sourceText, row, fromLogPlayback);
+                    MarkStatusText(displayGeneration, fromLogPlayback);
+                    if (playbackDisplay != null &&
+                        ReferenceEquals(playbackDisplay, Volatile.Read(ref playbackStatusTextDisplay)))
+                    {
+                        MarkStatusText(playbackDisplay.Messages, true);
+                        if (enhancedChineseSpeech && verifiedCompleteMessage)
+                        {
+                            var proof = playbackDisplay.Sources;
+                            var translation = proof.TranslateStatusText(sysid, sev, logdata) ?? DisplayOnlyTranslation(proof);
+                            if (translation != null)
+                                playbackDisplay.Messages.RememberReviewed(messages, row, () =>
+                                    ReferenceEquals(messages, hudState.messages) && proof.HasConsistentIdentity(sysid)
+                                        ? translation : null);
+                        }
+                    }
                 }
                 while (messages.Count > 1000) messages.RemoveAt(0);
             }
@@ -5764,7 +5806,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
             if (displayPrimary && sourcePacket != null && sourceText.chunk_seq == 0 &&
                 displayGeneration.Suffix(messages, row) != null)
                 verifiedHudSuffix = () => ReferenceEquals(messages, hudState.messages)
-                    ? MessagesDisplaySuffix(messages, row) : null;
+                    ? StatusTextDisplaySuffix(messages, row, includePlaybackList: false) : null;
             hudState.SetFirmwareHudText(logdata, verifiedHudSuffix, speechAlert);
             hudState.messageHighSeverity = mavsev;
 
@@ -5774,6 +5816,22 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 speechAlert.Speak(Speech, logdata);
             else
                 Speech.SpeakAsync(logdata);
+
+            string DisplayOnlyTranslation(FirmwareSpeechSourceProof proof)
+            {
+                // A full unfragmented field can be a truncated firmware message.
+                return sourceText.id != 0 || (sourceText.chunk_seq == 0 &&
+                    Encoding.UTF8.GetByteCount(logdata) < SpeechStatusTextAssembler.ChunkSize)
+                    ? proof.TranslateDisplayStatusText(sysid, sev, logdata) : null;
+            }
+
+            void MarkStatusText(MessageDisplayContext context, bool replaying)
+            {
+                if (verifiedCompleteMessage && logdata.Length > SpeechStatusTextAssembler.ChunkSize)
+                    context.MarkAssembled(messages, sourcePacket, sourceText, row, replaying);
+                else if (sourceText.chunk_seq == 0)
+                    context.Mark(messages, sourcePacket, sourceText, row, replaying);
+            }
 
             Func<string> VerifiedSuffix(string localized) => () =>
                 ReferenceEquals(messages, hudState.messages) &&
