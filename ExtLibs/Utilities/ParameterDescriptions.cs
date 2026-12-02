@@ -247,7 +247,7 @@ namespace MissionPlanner.Utilities
                 .GroupBy(c => c.Code + "\0" + c.English, StringComparer.Ordinal).Select(g => g.First()).ToList().AsReadOnly();
         }
 
-        private static string DefinitionSignature(XElement p)
+        internal static string DefinitionSignature(XElement p)
         {
             return string.Join("\0", p.Attributes().OrderBy(a => a.Name.LocalName, StringComparer.Ordinal).Select(a => "attr:" + a.Name.LocalName + "\u001f" + a.Value)
                 .Concat(p.Elements("field").OrderBy(f => (string)f.Attribute("name"), StringComparer.Ordinal).Select(f => "field:" + (string)f.Attribute("name") + "\u001f" + f.Value))

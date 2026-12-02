@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<apPeriphParameterDescriptions family="AP_Periph" version="4.7.3" platform="CubeNode" boardId="1079" gitSha="d9c5097c3d8333435712ffed86bca8ce00c4bb46" imageCrc="42776332b11752dd" imageSha256="e98514625c89d64d74ac65630f6b2c47a31861965bc4c1184b397a472bd5c241" imageUrl="https://firmware.ardupilot.org/AP_Periph/stable/CubeNode/AP_Periph.bin" sourceSha256="f7ca6da2cf105caa6ada2efe51489a2030358f6c92310baf90227b6d7393b078" sourceXmlSha256="6c0a57b4809ed10cc9396da2da7e9c1b649b6b74760fa8a5b41ab7dc596f6a9c" sourceUrl="https://firmware.ardupilot.org/AP_Periph/stable/__METADATA__/apm.pdef.xml.xz">
+  <paramfile>
+    <libraries>
+      <parameters name="INS">
+        <param humanName="Gyro ID" name="INS_GYR_ID" documentation="Gyro sensor ID, taking into account its type, bus and instance" user="Advanced">
+          <field name="ReadOnly">True</field>
+        </param>
+        <param humanName="Accelerometer ID" name="INS_ACC_ID" documentation="Accelerometer sensor ID, taking into account its type, bus and instance" user="Advanced">
+          <field name="ReadOnly">True</field>
+        </param>
+      </parameters>
+    </libraries>
+  </paramfile>
+  <parameterTranslations schemaVersion="1" locale="zh-CN" license="GPL-3.0-or-later">
+    <translation family="AP_Periph" parameter="INS_GYR_ID" field="Description" versions="4.7.3" englishSha256="4099f4165d90dedaab631952345beba940e642b8feb1b52034f3a8b1f4b1cc71" recordSha256="030dfc2a5481c1c5e3cef940686d193fbe6244133b7c7dd1053f6ec1db7e580a">
+      <english>Gyro sensor ID, taking into account its type, bus and instance</english>
+      <chinese>陀螺仪传感器的设备编号，由类型、总线和实例共同确定。</chinese>
+    </translation>
+    <translation family="AP_Periph" parameter="INS_ACC_ID" field="Description" versions="4.7.3" englishSha256="5e1c0b203b6426981579e0b6aad22eedc0217702ce5f37a20a1688b7b032106f" recordSha256="d21016b6f6d421c430ee102c4af4d6fbcedab00044c7d309537a6150ed8de7cc">
+      <english>Accelerometer sensor ID, taking into account its type, bus and instance</english>
+      <chinese>加速度计传感器的设备编号，由类型、总线和实例共同确定。</chinese>
+    </translation>
+  </parameterTranslations>
+</apPeriphParameterDescriptions>

@@ -5,6 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -14,6 +15,8 @@ using System.Threading.Tasks;
 using System.Timers;
 using System.Windows.Forms;
 using DroneCAN;
+using DroneCanSoftwareVersion = DroneCAN.DroneCAN.uavcan_protocol_SoftwareVersion;
+using DroneCanParameterValueType = DroneCAN.DroneCAN.uavcan_protocol_param_Value.uavcan_protocol_param_Value_type_t;
 
 namespace MissionPlanner.Controls
 {
@@ -92,6 +95,22 @@ namespace MissionPlanner.Controls
             }
         }
 
+        private ApPeriphParameterDescriptions GetParameterDescriptions()
+        {
+            if (CultureInfo.CurrentUICulture.Name != "zh-CN" || !_can.NodeInfo.TryGetValue(_node, out var node))
+                return null;
+
+            var version = node.software_version;
+            const byte requiredFields =
+                (byte)DroneCanSoftwareVersion.UAVCAN_PROTOCOL_SOFTWAREVERSION_OPTIONAL_FIELD_FLAG_VCS_COMMIT |
+                (byte)DroneCanSoftwareVersion.UAVCAN_PROTOCOL_SOFTWAREVERSION_OPTIONAL_FIELD_FLAG_IMAGE_CRC;
+            if ((version.optional_field_flags & requiredFields) != requiredFields) return null;
+
+            var hardware = node.hardware_version;
+            return ApPeriphParameterDescriptions.ForNode((hardware.major << 8) | hardware.minor,
+                version.major, version.minor, version.vcs_commit, version.image_crc);
+        }
+
         internal void processToScreen()
         {
             toolTip1.RemoveAll();
@@ -104,6 +123,7 @@ namespace MissionPlanner.Controls
                 list.Add(item);
 
             var rowlist = new List<DataGridViewRow>();
+            var descriptions = GetParameterDescriptions();
 
             // process hashdefines and update display
             Parallel.ForEach(list, value =>
@@ -115,15 +135,15 @@ namespace MissionPlanner.Controls
                 lock (rowlist)
                     rowlist.Add(row);
                 row.CreateCells(Params);
+                var parameter = _paramlist.First(a => ASCIIEncoding.ASCII.GetString(a.name, 0, a.name_len) == value);
                 row.Cells[Command.Index].Value = value;
-                row.Cells[Value.Index].Value = _paramlist
-                    .First(a => ASCIIEncoding.ASCII.GetString(a.name, 0, a.name_len) == value).value.GetValue();
-                row.Cells[Min.Index].Value = _paramlist
-                    .First(a => ASCIIEncoding.ASCII.GetString(a.name, 0, a.name_len) == value).min_value.GetValue();
-                row.Cells[Max.Index].Value = _paramlist
-                    .First(a => ASCIIEncoding.ASCII.GetString(a.name, 0, a.name_len) == value).max_value.GetValue();
-                row.Cells[Default.Index].Value = _paramlist
-                    .First(a => ASCIIEncoding.ASCII.GetString(a.name, 0, a.name_len) == value).default_value.GetValue();
+                row.Cells[Value.Index].Value = parameter.value.GetValue();
+                row.Cells[Min.Index].Value = parameter.min_value.GetValue();
+                row.Cells[Max.Index].Value = parameter.max_value.GetValue();
+                row.Cells[Default.Index].Value = parameter.default_value.GetValue();
+                if (descriptions != null && parameter.value.uavcan_protocol_param_Value_Type ==
+                    DroneCanParameterValueType.UAVCAN_PROTOCOL_PARAM_VALUE_TYPE_INTEGER_VALUE)
+                    row.Cells[Command.Index].ToolTipText = descriptions.Describe(value) ?? "";
                 var fav_params = Settings.Instance.GetList("fav_params");
                 row.Cells[Fav.Index].Value = fav_params.Contains(value);
 
@@ -491,7 +511,8 @@ namespace MissionPlanner.Controls
                 {
                     foreach (DataGridViewCell cell in row.Cells)
                     {
-                        if (cell.Value != null && filter.IsMatch(cell.Value.ToString()))
+                        if ((cell.Value != null && filter.IsMatch(cell.Value.ToString())) ||
+                            (cell.ColumnIndex == Command.Index && cell.ToolTipText.Length > 0 && filter.IsMatch(cell.ToolTipText)))
                         {
                             row.Visible = true;
                             break;

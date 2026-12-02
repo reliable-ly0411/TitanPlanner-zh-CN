@@ -144,6 +144,20 @@ def resource(catalog, bundle):
     return ET.tostring(result, encoding='utf-8', xml_declaration=True) + b'\n'
 
 
+def ap_periph_resource():
+    directory = ROOT / 'localization/parameters'
+    release = ET.parse(directory / 'ap-periph-cubenode-4.7.3.xml').getroot()
+    catalog = json.loads((ROOT / 'localization/zh-Hans/ap-periph-parameter-translations.json')
+                         .read_text(encoding='utf-8'))
+    bundle = ET.Element('releases')
+    bundle.append(release)
+    output = ET.Element('apPeriphParameterDescriptions', release.attrib)
+    output.append(release.find('paramfile'))
+    output.append(ET.fromstring(resource(catalog, bundle)))
+    ET.indent(output, space='  ')
+    return ET.tostring(output, encoding='utf-8', xml_declaration=True) + b'\n'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -152,11 +166,16 @@ def main():
     bundle = ET.parse(ROOT / 'localization/parameters/official-first-batch.xml').getroot()
     expected = resource(catalog, bundle)
     output = ROOT / 'localization/parameters/zh-CN.xml'
+    periph = ap_periph_resource()
+    periph_output = ROOT / 'localization/parameters/ap-periph-cubenode.zh-CN.xml'
     if args.check:
         if not generated_matches(output.read_bytes(), expected):
             raise SystemExit('Parameter translation resource needs regeneration')
+        if not generated_matches(periph_output.read_bytes(), periph):
+            raise SystemExit('AP_Periph parameter translation resource needs regeneration')
     else:
         output.write_bytes(expected)
+        periph_output.write_bytes(periph)
     print(f'Parameter catalog: {len(catalog["translations"])} authored entries, '
           f'{len(catalog.get("descriptionReuse", ()))} reuse entries. '
           + ('Check passed' if args.check else 'Generated'))
