@@ -87,22 +87,38 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             layout.Controls.Add(status);
             Controls.Add(layout);
             layout.SizeChanged += (sender, args) => WrapLabels(layout);
-            if (appearanceChanges.CurrentCount == 1)
-                InitializePreviews();
-            else
-                Load += async (sender, args) =>
-                {
-                    await appearanceChanges.WaitAsync();
-                    try { if (!IsDisposed && !Disposing) InitializePreviews(); }
-                    finally { appearanceChanges.Release(); }
-                };
+            Load += async (sender, args) => await InitializePreviews();
         }
 
-        private void InitializePreviews()
+        private async Task InitializePreviews()
         {
-            // Unreadable appearance data must not prevent the settings page from opening.
-            try { RefreshPreviews(); }
-            catch (Exception) { status.Text = UiText.Translate("Appearance preview unavailable."); }
+            await appearanceChanges.WaitAsync();
+            var request = startupRequest;
+            StartupPreview prepared = null;
+            try
+            {
+                if (IsDisposed || Disposing) return;
+                string iconWarning = UpdatePreviews(AppearanceAsset.WindowIcon);
+                SetChoice(AppearanceAsset.StartupImage, DesktopAppearance.Store.CurrentPreset(AppearanceAsset.StartupImage));
+
+                prepared = await Task.Run(ReadStartupPreview);
+                if (IsDisposed || Disposing || request != startupRequest) return;
+
+                string warning = UpdatePreviews(AppearanceAsset.StartupImage, prepared) ?? iconWarning;
+                status.Text = warning == null
+                    ? UiText.Translate("To supply a missing preset, select it, then choose a local file.")
+                    : UiText.Translate(warning);
+            }
+            catch (Exception)
+            {
+                if (!IsDisposed && !Disposing && request == startupRequest)
+                    status.Text = UiText.Translate("Appearance preview unavailable.");
+            }
+            finally
+            {
+                prepared?.Image?.Dispose();
+                appearanceChanges.Release();
+            }
         }
 
         private static Label AddText(TableLayoutPanel layout, string text)
@@ -533,15 +549,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 default:
                     return null;
             }
-        }
-
-        private string RefreshPreviews()
-        {
-            string warning = UpdatePreviews(null);
-            status.Text = warning == null
-                ? UiText.Translate("To supply a missing preset, select it, then choose a local file.")
-                : UiText.Translate(warning);
-            return warning;
         }
 
         private string UpdatePreviews(AppearanceAsset? changed, StartupPreview prepared = null)
