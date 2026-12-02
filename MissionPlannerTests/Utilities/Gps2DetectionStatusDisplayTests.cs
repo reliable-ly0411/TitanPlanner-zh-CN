@@ -59,7 +59,7 @@ namespace MissionPlannerTests.Utilities
                 var packet = Packet(MAVLink.MAVLINK_MSG_ID.STATUSTEXT, text);
                 var row = (NextRowTime(), raw, severity);
                 Rows.Add(row);
-                Call("Mark", Rows, packet, packet.ToStructure<MAVLink.mavlink_statustext_t>(), row);
+                Call("Mark", Rows, packet, packet.ToStructure<MAVLink.mavlink_statustext_t>(), row, false);
                 Assert.AreEqual(row, Rows[Rows.Count - 1]);
                 Assert.IsNull(Call("VoiceSuffix", Rows, row));
                 var hud = (string)Call("Suffix", Rows, row);
@@ -72,7 +72,7 @@ namespace MissionPlannerTests.Utilities
                 var msg = new MAVLink.mavlink_statustext_t { severity = severity, id = id, chunk_seq = 1, text = new byte[50] };
                 var row = (NextRowTime(), raw, severity);
                 Rows.Add(row);
-                Call("MarkAssembled", Rows, Packet(MAVLink.MAVLINK_MSG_ID.STATUSTEXT, msg), msg, row);
+                Call("MarkAssembled", Rows, Packet(MAVLink.MAVLINK_MSG_ID.STATUSTEXT, msg), msg, row, false);
                 Assert.IsNull(Call("VoiceSuffix", Rows, row));
                 Assert.IsNull(Call("Suffix", Rows, row));
                 return (string)Call("ListSuffix", Rows, row);
@@ -1163,9 +1163,130 @@ namespace MissionPlannerTests.Utilities
                 new[] { (plane, (byte)2, (byte)1, (string)null) }));
         });
 
+        [TestMethod]
+        public void MissionPlannerSimulatorStatusDisplayUsesTheEmbeddedBuildIdentity() => InCulture("zh-CN", () =>
+        {
+            var builds = new[] { (Version: 0x040703ffu, Hash: "7881f752"), (Version: 0x04080000u, Hash: "fe7540b4") };
+            (string Raw, byte Severity, byte Component, string Display)[] cases =
+            {
+                ("Calibrating barometer", 6, 1, "正在校准气压计"),
+                ("Barometer 1 calibration complete", 6, 1, "气压计 1 校准完成"),
+                ("Barometer 3 calibration complete", 6, 1, "气压计 3 校准完成"),
+                ("PreArm: 3D Accel calibration needed", 2, 1, "解锁前：需要进行加速度计三维校准"),
+                ("Barometer 4 calibration complete", 6, 1, null),
+                ("PreArm: 3D Accel calibration needed", 7, 1, null),
+                ("Calibrating barometer", 6, 42, null),
+            };
+            var vehicles = new[]
+            {
+                MAVLink.MAV_TYPE.QUADROTOR, MAVLink.MAV_TYPE.HELICOPTER,
+                MAVLink.MAV_TYPE.FIXED_WING, MAVLink.MAV_TYPE.GROUND_ROVER,
+            };
+            foreach (var build in builds)
+                foreach (var vehicle in vehicles)
+                    CheckDisplayPlayback(vehicle, build.Version, build.Hash, cases, verifySharedBarometer: false);
+
+            (string Raw, byte Severity, byte Component, string Display)[] raw =
+                { ("PreArm: 3D Accel calibration needed", 2, 1, null) };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HEXAROTOR, 0x040703ff, "7881f752", raw);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "7881f752", raw);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x04070380, "7881f752", raw);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x04080000, "fe7540b5", raw);
+        });
+
+        [TestMethod]
+        public void MissionPlannerLinuxSimulatorShowsReviewedSensorsAndLogOperations() => InCulture("zh-CN", () =>
+        {
+            const uint dev = 0x04080000;
+            const string hash = "373b86e8";
+            (string Raw, byte Severity, byte Component, string Display)[] cases =
+            {
+                ("Calibrating barometer", 6, 1, "正在校准气压计"),
+                ("Barometer 1 calibration complete", 6, 1, "气压计 1 校准完成"),
+                ("Barometer 2 calibration complete", 6, 1, "气压计 2 校准完成"),
+                ("Barometer 3 calibration complete", 6, 1, "气压计 3 校准完成"),
+                ("Baro: skipping calibration after WDG reset", 6, 1, "气压计：看门狗复位后跳过校准"),
+                ("PreArm: 3D Accel calibration needed", 2, 1, "解锁前：需要进行加速度计三维校准"),
+                ("AHRS: DCM active", 6, 1, "AHRS：当前使用 DCM"),
+                ("AHRS: EKF3 active", 6, 1, "AHRS：当前使用 EKF3"),
+                ("AP_Logger: stuck thread (disk_space_avail)", 2, 1, "AP_Logger：I/O 线程卡住（disk_space_avail）"),
+                ("AP_Logger: stuck thread (write)", 2, 1, "AP_Logger：I/O 线程卡住（write）"),
+                ("AP_Logger: stuck thread (close)", 2, 1, "AP_Logger：I/O 线程卡住（close）"),
+                ("AP_Logger: stuck thread (fsync)", 2, 1, "AP_Logger：I/O 线程卡住（fsync）"),
+                ("AP_Logger: stuck thread ()", 2, 1, null),
+                ("AP_Logger: stuck thread (unlink)", 2, 1, null),
+                ("AP_Logger: stuck thread (write)", 4, 1, null),
+                ("AP_Logger: stuck thread (write)", 2, 42, null),
+                ("Baro: no sensors found, skipping calibration", 6, 1, null),
+                ("Barometer 4 calibration complete", 6, 1, null),
+                ("AHRS: External active", 6, 1, null),
+            };
+            foreach (var vehicle in new[]
+            {
+                MAVLink.MAV_TYPE.QUADROTOR, MAVLink.MAV_TYPE.HELICOPTER,
+                MAVLink.MAV_TYPE.FIXED_WING, MAVLink.MAV_TYPE.GROUND_ROVER,
+            })
+                CheckDisplayPlayback(vehicle, dev, hash, cases, verifySharedBarometer: false);
+
+            (string Raw, byte Severity, byte Component, string Display)[] unmatched =
+                { ("AP_Logger: stuck thread (write)", 2, 1, null) };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x04080080, hash, unmatched);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, dev, "373b86e9", unmatched);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SURFACE_BOAT, dev, hash, unmatched);
+        });
+
+        [TestMethod]
+        public void LinuxSimulatorShowsNativeImuAndLoggingCheckDiagnostics() => InCulture("zh-CN", () =>
+        {
+            const uint dev = 0x04080000;
+            const string hash = "373b86e8";
+            (string Raw, byte Severity, byte Component, string Display)[] cases =
+            {
+                ("PreArm: Gyros not healthy", 2, 1, "解锁前：陀螺仪状态异常"),
+                ("Arm: Gyros not healthy", 2, 1, "解锁：陀螺仪状态异常"),
+                ("PreArm: Gyros not calibrated", 2, 1, "解锁前：陀螺仪未校准"),
+                ("Arm: Gyros not calibrated", 2, 1, "解锁：陀螺仪未校准"),
+                ("PreArm: Accels not healthy", 2, 1, "解锁前：加速度计状态异常"),
+                ("Arm: Accels not healthy", 2, 1, "解锁：加速度计状态异常"),
+                ("PreArm: Accels calibrated requires reboot", 2, 1, "解锁前：加速度计已校准，需重启飞控"),
+                ("Arm: Accels calibrated requires reboot", 2, 1, "解锁：加速度计已校准，需重启飞控"),
+                ("PreArm: Accels inconsistent", 2, 1, "解锁前：加速度计读数不一致"),
+                ("Arm: Accels inconsistent", 2, 1, "解锁：加速度计读数不一致"),
+                ("PreArm: Gyros inconsistent", 2, 1, "解锁前：陀螺仪读数不一致"),
+                ("Arm: Gyros inconsistent", 2, 1, "解锁：陀螺仪读数不一致"),
+                ("PreArm: temperature cal running", 2, 1, "解锁前：正在进行温度校准"),
+                ("Arm: temperature cal running", 2, 1, "解锁：正在进行温度校准"),
+                ("PreArm: Batch sampling requires reboot", 2, 1, "解锁前：批量采样需要重启飞控"),
+                ("Arm: Batch sampling requires reboot", 2, 1, "解锁：批量采样需要重启飞控"),
+                ("PreArm: Logging failed", 2, 1, "解锁前：日志记录失败"),
+                ("Arm: Logging failed", 2, 1, "解锁：日志记录失败"),
+                ("PreArm: No SD card", 2, 1, "解锁前：未检测到 SD 卡"),
+                ("Arm: No SD card", 2, 1, "解锁：未检测到 SD 卡"),
+                ("PreArm: Downloading logs", 2, 1, "解锁前：正在下载日志"),
+                ("Arm: Downloading logs", 2, 1, "解锁：正在下载日志"),
+                ("Arm: 3D Accel calibration needed", 2, 1, "解锁：需要进行三轴加速度计校准"),
+                ("PreArm: Gyros not healthy", 7, 1, null),
+                ("Arm: Logging failed", 4, 1, null),
+                ("PreArm: Accels not healthy", 2, 42, null),
+                ("PreArm: Gyros not healthy now", 2, 1, null),
+                ("PreArm: Barometer not healthy", 2, 1, null),
+            };
+            foreach (var vehicle in new[]
+            {
+                MAVLink.MAV_TYPE.QUADROTOR, MAVLink.MAV_TYPE.FIXED_WING, MAVLink.MAV_TYPE.GROUND_ROVER,
+            })
+                CheckDisplayPlayback(vehicle, dev, hash, cases, verifySharedBarometer: false);
+
+            (string Raw, byte Severity, byte Component, string Display)[] unmatched =
+                { ("PreArm: Gyros not healthy", 2, 1, null) };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, dev, hash, unmatched);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x04080080, hash, unmatched);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, dev, "373b86e9", unmatched);
+        });
+
         private static void CheckDisplayPlayback(MAVLink.MAV_TYPE vehicle, uint version, string hash,
             (string Raw, byte Severity, byte Component, string Display)[] cases,
-            (string Raw, string Translation) expectedSharedSpeech = default)
+            (string Raw, string Translation) expectedSharedSpeech = default, bool verifySharedBarometer = true)
         {
             using (var tlog = new MemoryStream())
             {
@@ -1224,7 +1345,7 @@ namespace MissionPlannerTests.Utilities
                         Assert.AreEqual(item.Raw, row.message);
                         Assert.AreEqual(item.Severity, row.severity);
                         Assert.AreEqual(item.Display, receiver.MessagesDisplaySuffix(rows, row), item.Raw);
-                        string expectedSpeech = item.Raw == "Calibrating barometer"
+                        string expectedSpeech = verifySharedBarometer && item.Raw == "Calibrating barometer"
                             ? item.Display
                             : item.Raw == expectedSharedSpeech.Raw ? expectedSharedSpeech.Translation : null;
                         Assert.AreEqual(expectedSpeech, speech.Invoke(proof, new object[] { 1u, item.Severity, item.Raw }),

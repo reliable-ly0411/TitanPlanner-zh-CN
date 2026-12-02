@@ -4809,6 +4809,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
             int readcount = 0;
             MAVLinkMessage message = null;
             bool skipheader = false;
+            bool fromLogPlayback = false;
 
             //These need to be function wide, because of the extension of ReadLock try/catch
             uint sysid;
@@ -4852,7 +4853,8 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                         }
 
                         readcount++;
-                        if (logreadmode)
+                        fromLogPlayback = logreadmode;
+                        if (fromLogPlayback)
                         {
                             message = readlogPacketMavlink();
                             buffer = message.buffer;
@@ -5571,7 +5573,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                         ProcessExpiredStatusText(displayGeneration, speechProofGeneration, speechAssemblerGeneration);
                         if (completeText != null)
                             ProcessStatusText(sysid, compid, msg.severity, completeText, displayGeneration,
-                                speechProofGeneration, message, msg, consistent);
+                                speechProofGeneration, message, msg, consistent, fromLogPlayback);
                     }
                     else if (speechAssemblerGeneration.HasPending)
                         ProcessExpiredStatusText(displayGeneration, speechProofGeneration, speechAssemblerGeneration);
@@ -5661,7 +5663,8 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
 
         private void ProcessStatusText(uint sysid, byte compid, byte severity, string logdata,
             MessageDisplayContext displayGeneration, FirmwareSpeechSourceProof speechProofGeneration,
-            MAVLinkMessage sourcePacket, mavlink_statustext_t sourceText, bool verifiedCompleteMessage)
+            MAVLinkMessage sourcePacket, mavlink_statustext_t sourceText, bool verifiedCompleteMessage,
+            bool fromLogPlayback = false)
         {
             if (!ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay))) return;
             bool displayPrimary = compid == 1 &&
@@ -5700,9 +5703,9 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 if (displayPrimary && sourcePacket != null)
                 {
                     if (verifiedCompleteMessage && logdata.Length > SpeechStatusTextAssembler.ChunkSize)
-                        displayGeneration.MarkAssembled(messages, sourcePacket, sourceText, row);
+                        displayGeneration.MarkAssembled(messages, sourcePacket, sourceText, row, fromLogPlayback);
                     else if (sourceText.chunk_seq == 0)
-                        displayGeneration.Mark(messages, sourcePacket, sourceText, row);
+                        displayGeneration.Mark(messages, sourcePacket, sourceText, row, fromLogPlayback);
                 }
                 while (messages.Count > 1000) messages.RemoveAt(0);
             }

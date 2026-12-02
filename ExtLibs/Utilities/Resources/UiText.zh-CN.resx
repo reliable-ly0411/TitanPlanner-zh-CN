@@ -804,6 +804,10 @@
     <value>AP_Logger：I/O 线程已停止</value>
     <comment>"AP_Logger: IO thread died"</comment>
   </data>
+  <data name="ceaa3bb386a5be61b323164e6e678c412dd8089914893b602bfa52d2559a5b10" xml:space="preserve">
+    <value>AP_Logger：I/O 线程卡住（{0}）</value>
+    <comment>"AP_Logger: stuck thread ({0})"</comment>
+  </data>
   <data name="31d06f4528e60c19b72ead6784008d628cd1b01a37e35d0a9ebf74b2dce8206f" xml:space="preserve">
     <value>已解锁</value>
     <comment>"ARMED"</comment>
@@ -5039,6 +5043,10 @@
     <value>{0} 号电池：电芯故障</value>
     <comment>"Battery {0}: cell fault."</comment>
   </data>
+  <data name="796b78f31b6190163dd404cf70c805c8801e60364e71541cade577b37cd67b6e" xml:space="preserve">
+    <value>{0} 号电池：温度达到临界值</value>
+    <comment>"Battery {0}: critical temperature."</comment>
+  </data>
   <data name="587cea2f0359828a82680a6c206cca1e09ada3f194007518ee522086fbb78ef8" xml:space="preserve">
     <value>{0} 号电池：解锁失败</value>
     <comment>"Battery {0}: failed to arm."</comment>
@@ -5054,6 +5062,10 @@
   <data name="d823005c0b7439269e946913d0cc4b462453a4aa62175d90dfee692d532f1d40" xml:space="preserve">
     <value>{0} 号电池：型号不兼容</value>
     <comment>"Battery {0}: incompatible model."</comment>
+  </data>
+  <data name="981f3d78d92067932d310608c2557cbc0340b1a0b65e8dd257fa360e81fd749d" xml:space="preserve">
+    <value>{0} 号电池：温度接近上限</value>
+    <comment>"Battery {0}: near temperature limit."</comment>
   </data>
   <data name="5f4e75caab4aa50855cfe649f3df3daf5bc72522d080608c9c4ec5311466fde8" xml:space="preserve">
     <value>电池 {0}：过流</value>
@@ -8045,6 +8057,10 @@ Ctrl+O 从文件加载</value>
   <data name="8ade767596e91475722f1fcf3f4832b398d78d0b2dddf90288be09bcc07b0876" xml:space="preserve">
     <value>错误：飞行器解锁时无法设置签名</value>
     <comment>"ERROR: Won't setup signing when armed"</comment>
+  </data>
+  <data name="3fdf01b57ccd6673ef9482efa08bca4b1fbfc1ad0454ef42638d83db13f364ab" xml:space="preserve">
+    <value>错误：无法打开校准存储</value>
+    <comment>"ERROR: cannot open calibration storage"</comment>
   </data>
   <data name="fc395e414d5187eeec29b165b95b3d835e89382127385d6e4c2eccf6eac4e038" xml:space="preserve">
     <value>错误：航点编号越界</value>
@@ -23019,6 +23035,10 @@ VLAN 标记</value>
     <value>预检失败：暂无 CPU 和 RAM 负载信息</value>
     <comment>"Preflight Fail: No CPU and RAM load information"</comment>
   </data>
+  <data name="c5f29a555d0721e747dec3fe928d0f8665de3e2d10eeca02c35316ff52857fc5" xml:space="preserve">
+    <value>预检失败：暂无 CPU 负载信息</value>
+    <comment>"Preflight Fail: No CPU load information"</comment>
+  </data>
   <data name="4dbd0a80ece5fbe135d3994ee9c615323ac10cb349bdd9931063b0cff19f2287" xml:space="preserve">
     <value>预检失败：未连接到地面站</value>
     <comment>"Preflight Fail: No connection to the GCS"</comment>
@@ -31528,6 +31548,10 @@ http://www.magnetic-declination.com/</value>
     <value>[cal] 校准已取消</value>
     <comment>"[cal] calibration cancelled"</comment>
   </data>
+  <data name="c15f7feaf2ca3662dfda88f792da39b40673e7cc442a498d4b672212a6e9b9fe" xml:space="preserve">
+    <value>[cal] 校准失败：保存校准数据失败</value>
+    <comment>"[cal] calibration failed: calibration save failed"</comment>
+  </data>
   <data name="adcf0f8127b5b520fa252337575254f48519cb5844f7da73cc3221adbd69b888" xml:space="preserve">
     <value>[link;https://discuss.ardupilot.org/tags/stable-release;发行说明]</value>
     <comment>"[link;https://discuss.ardupilot.org/tags/stable-release;Release Notes]"</comment>
@@ -31535,6 +31559,14 @@ http://www.magnetic-declination.com/</value>
   <data name="7de3a70ea83cc507983cc06caf42d2d7ffa9d523f460f356fc6a76bd1cc952cc" xml:space="preserve">
     <value>[logger] 未记录日志，SD 卡空间即将用尽（{0} MiB）</value>
     <comment>"[logger] Not logging; SD almost full: {0} MiB\t"</comment>
+  </data>
+  <data name="3536fb0312784e8094ebc7132637f0c8b9e1d500141cc93e0dfbf2bcf6d3e887" xml:space="preserve">
+    <value>[logger] 存储空间已满，剩余 0 MiB</value>
+    <comment>"[logger] Storage full: 0 MiB free\t"</comment>
+  </data>
+  <data name="d4c02c56b7decb1f87a7f37da4bb030594b9c87797148b68147ab20f1a533995" xml:space="preserve">
+    <value>[logger] 准备打开日志文件：{0}</value>
+    <comment>"[logger] {0}\t"</comment>
   </data>
   <data name="a906d7cf9bca5aba944e93876067f773465df0a982e588afe927c5c44ab20747" xml:space="preserve">
     <value>[lpe] 检测到向下的激光测距仪，编号 {0}</value>
@@ -31787,6 +31819,10 @@ http://www.magnetic-declination.com/</value>
   <data name="e152337e4e85aa3e81482f0ce329aec7bfad531413fe53fef84f1f0d4165caee" xml:space="preserve">
     <value>校准</value>
     <comment>"calibration"</comment>
+  </data>
+  <data name="b5d59a39d9201b169707cc312b0491b0b621f53d901ed46f89dd5c262bda8fa6" xml:space="preserve">
+    <value>保存校准数据失败</value>
+    <comment>"calibration save failed"</comment>
   </data>
   <data name="afede87a2e743dcdb9d487eadcf0d43021e950aba0fa29bda2c3bef358a563d1" xml:space="preserve">
     <value>CAN 日志文件</value>

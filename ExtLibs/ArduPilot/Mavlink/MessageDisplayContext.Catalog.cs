@@ -42,7 +42,10 @@ namespace MissionPlanner
 
         private static Func<string> ReviewedStatusTextTranslation(State state, string raw, byte severity)
             => ArduPilotArmingTranslation(state, raw, severity) ?? Px4PreflightTranslation(state, raw, severity) ??
-               Px4AirspeedTranslation(state, raw, severity) ?? Px4PowertrainTranslation(state, raw, severity) ??
+               Px4SystemHealthTranslation(state, raw, severity) ??
+               Px4EstimatorPreflightListTranslation(state, raw, severity) ??
+               Px4AirspeedTranslation(state, raw, severity) ?? Px4BatteryListTranslation(state, raw, severity) ??
+               Px4PowertrainTranslation(state, raw, severity) ??
                Px4DriverDiagnosticsTranslation(state, raw, severity) ??
                AlarmTranslation(state, raw, severity) ??
                ProgressTranslation(state, raw, severity) ??
@@ -142,9 +145,11 @@ namespace MissionPlanner
             if (severity == (byte)MAVLink.MAV_SEVERITY.WARNING && raw == "Preflight Fail: No connection to the GCS")
                 return () => ReviewedLiteral(raw);
             if (severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL) return null;
-            if (Px4PreflightCritical.Contains(raw))
-                return () => ReviewedLiteral(raw);
+            return Px4PreflightCritical.Contains(raw) ? () => ReviewedLiteral(raw) : Px4NumberedSensorTranslation(raw);
+        }
 
+        private static Func<string> Px4NumberedSensorTranslation(string raw)
+        {
             foreach (var rule in Px4PreflightNumbered)
             {
                 var match = rule.Pattern.Match(raw);
@@ -155,9 +160,339 @@ namespace MissionPlanner
             return null;
         }
 
-        // PX4 v1.17.0 batteryCheck.cpp and escCheck.cpp emit these finite fault names.
+        private const string Px4LoggerStorageKey = "[logger] Not logging; SD almost full: {0} MiB\t";
+        private static readonly Regex Px4LoggerStorage = new Regex(
+            @"\A\[logger\] Not logging; SD almost full: ([0-9]|[1-4][0-9]) MiB\t\z", RegexOptions.CultureInvariant);
+
+        private static bool IsEarlierPx4DiagnosticSource(State state)
+            => !state.UnconfirmedVoiceVendor && !state.Px4VehicleConflict &&
+               (state.HeartbeatType == (byte)MAVLink.MAV_TYPE.FIXED_WING ||
+                state.HeartbeatType == (byte)MAVLink.MAV_TYPE.QUADROTOR);
+
+        private const string Px4RamUsageKey = "Preflight Fail: RAM usage too high: {0}%";
+        private const string Px4PowerRedundancyKey = "Preflight Fail: Power redundancy not met: {0} of {1}";
+        private static readonly Regex Px4LegacyPowerRedundancy = new Regex(
+            @"\APreflight Fail: Power redundancy not met: (0|[1-9][0-9]{0,8}) instead of (0|[1-9][0-9]{0,8})\z",
+            RegexOptions.CultureInvariant);
+        private static readonly (Regex Pattern, string Key)[] Px4SystemHealthNumeric =
+        {
+            (new Regex("\\APreflight\\ Fail:\\ Avionics\\ Power\\ low:\\ ((?: {2}[0-9]\\.[0-9]{2}| (?:[1-9][0-9]|-[0-9])\\.[0-9]{2}|(?:-?[1-9][0-9]{2,4}|-[1-9][0-9])\\.[0-9]{2}))\\ Volt\\z", RegexOptions.CultureInvariant), "Preflight Fail: Avionics Power low: {0} Volt"),
+            (new Regex("\\APreflight\\ Fail:\\ Avionics\\ Power\\ high:\\ ((?: {2}[0-9]\\.[0-9]{2}| (?:[1-9][0-9]|-[0-9])\\.[0-9]{2}|(?:-?[1-9][0-9]{2,4}|-[1-9][0-9])\\.[0-9]{2}))\\ Volt\\z", RegexOptions.CultureInvariant), "Preflight Fail: Avionics Power high: {0} Volt"),
+            (new Regex("\\APreflight\\ Fail:\\ CPU\\ load\\ too\\ high:\\ ((?:[0-9]|[1-9][0-9])\\.[0-9]|100\\.0)%\\z", RegexOptions.CultureInvariant), "Preflight Fail: CPU load too high: {0}%"),
+            (new Regex("\\APreflight\\ Fail:\\ RAM\\ usage\\ too\\ high:\\ ((?:[0-9]|[1-9][0-9])\\.[0-9]|100\\.0)%\\z", RegexOptions.CultureInvariant), Px4RamUsageKey),
+            (new Regex("\\APreflight\\ Fail:\\ Power\\ redundancy\\ not\\ met:\\ ((?:0|[1-9][0-9]{0,8}))\\ of\\ ((?:0|[1-9][0-9]{0,8}))\\z", RegexOptions.CultureInvariant), Px4PowerRedundancyKey),
+            (new Regex("\\APreflight\\ Fail:\\ Found\\ ([0-4])\\ compass\\ \\(required:\\ ([1-4])\\)\\z", RegexOptions.CultureInvariant), "Preflight Fail: Found {0} compass (required: {1})"),
+            (new Regex("\\APreflight\\ Fail:\\ Compasses\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))°\\ inconsistent\\z", RegexOptions.CultureInvariant), "Preflight Fail: Compasses {0}° inconsistent"),
+        };
+
+        private static bool IsPx4SystemHealthSource(State state)
+        {
+            if (state.UnconfirmedVoiceVendor || state.Px4VehicleConflict)
+                return false;
+
+            if (state.Version == Px4Release1133)
+                return IsEarlierPx4DiagnosticSource(state);
+            if (!IsEarlierPx4HealthCheckRelease(state.Version) && state.Version != 6 && state.Version != 2)
+                return false;
+
+            // These stock airframes share the verified v6X checks and emit these MAV_TYPE values.
+            switch ((MAVLink.MAV_TYPE)state.HeartbeatType)
+            {
+                case MAVLink.MAV_TYPE.FIXED_WING:
+                case MAVLink.MAV_TYPE.QUADROTOR:
+                case MAVLink.MAV_TYPE.HEXAROTOR:
+                case MAVLink.MAV_TYPE.OCTOROTOR:
+                case MAVLink.MAV_TYPE.TRICOPTER:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        private static Func<string> Px4SystemHealthTranslation(State state, string raw, byte severity)
+        {
+            if (state.Heartbeat != Family.Px4 || raw == null || severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL ||
+                !IsPx4SystemHealthSource(state))
+                return null;
+
+            var translation = Px4SystemHealthText(state.Version, raw);
+            if (translation == null)
+                return null;
+            return () => IsPx4SystemHealthSource(state) ? translation() : null;
+        }
+
+        private static Func<string> Px4SystemHealthText(int version, string raw)
+        {
+            if (version == 2) // 1.18.0 reports full storage at less than 1 MiB.
+            {
+                if (raw == "[logger] Storage full: 0 MiB free\t")
+                    return () => ReviewedLiteral(raw);
+            }
+            else
+            {
+                var storage = Px4LoggerStorage.Match(raw);
+                if (storage.Success)
+                    return ReviewedFormat(Px4LoggerStorageKey, storage.Groups[1].Value);
+            }
+            if (version == Px4Release1133)
+                return null;
+
+            bool cpuOnly = version == Px4Release1150;
+            switch (raw)
+            {
+                case "Preflight Fail: Missing FMU SD Card":
+                case "Preflight Fail: Crash dumps present on SD":
+                case "Preflight Fail: Power module not connected":
+                case "Preflight Fail: system power unavailable":
+                    return () => ReviewedLiteral(raw);
+                case "Preflight Fail: No CPU load information" when cpuOnly:
+                case "Preflight Fail: No CPU and RAM load information" when !cpuOnly:
+                    return () => ReviewedLiteral(raw);
+            }
+
+            foreach (var rule in Px4SystemHealthNumeric)
+            {
+                if (cpuOnly && rule.Key == Px4RamUsageKey)
+                    continue;
+                var pattern = rule.Key == Px4PowerRedundancyKey && IsEarlierPx4HealthCheckRelease(version)
+                    ? Px4LegacyPowerRedundancy
+                    : rule.Pattern;
+                var match = pattern.Match(raw);
+                if (match.Success)
+                    return ReviewedNumericFormat(rule.Key, match);
+            }
+
+            return Px4NumberedSensorTranslation(raw);
+        }
+
+        // The shared estimator checks in these v6X releases also run on the reviewed stock airframes.
+        private static Func<string> Px4EstimatorPreflightListTranslation(State state, string raw, byte severity)
+        {
+            if (state.Heartbeat != Family.Px4 || (state.Version != 6 && state.Version != 2) ||
+                state.HeartbeatType == (byte)MAVLink.MAV_TYPE.QUADROTOR ||
+                severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL || !IsPx4SystemHealthSource(state))
+                return null;
+
+            switch (raw)
+            {
+                case "Preflight Fail: ekf2 missing data":
+                case "Preflight Fail: horizontal velocity unstable":
+                case "Preflight Fail: vertical velocity unstable":
+                case "Preflight Fail: horizontal position unstable":
+                case "Preflight Fail: height estimate not stable":
+                case "Preflight Fail: High Accelerometer Bias":
+                case "Preflight Fail: High Gyro Bias":
+                case "Preflight Fail: heading estimate not stable" when state.Version == 6: // 1.17.0
+                case "Preflight Fail: Strong magnetic interference" when state.Version == 6:
+                case "Preflight Fail: heading estimate invalid" when state.Version == 2: // 1.18.0
+                case "Preflight Fail: no heading reference" when state.Version == 2:
+                    return () => IsPx4SystemHealthSource(state) ? ReviewedLiteral(raw) : null;
+                default:
+                    return null;
+            }
+        }
+
+        private static readonly (Regex Pattern, string Key) Px4MissingDistanceSensor =
+            (new Regex("\\APreflight\\ Fail:\\ Distance\\ Sensor\\ ([0-9])\\ missing\\z", RegexOptions.CultureInvariant), "Preflight Fail: Distance Sensor {0} missing");
+
+        private static readonly (Regex Pattern, string Key) Px4InvalidDistanceSensorData =
+            (new Regex("\\APreflight\\ Fail:\\ No\\ valid\\ distance\\ sensor\\ ([0-9])\\ data\\z", RegexOptions.CultureInvariant), "Preflight Fail: No valid distance sensor {0} data");
+
+        private static readonly (Regex Pattern, string Key) Px4AccelerometerClipping =
+            (new Regex("\\AAccel\\ ([0-3])\\ clipping,\\ not\\ safe\\ to\\ fly!\\\t\\z", RegexOptions.CultureInvariant), "Accel {0} clipping, not safe to fly!\t");
+
+        private static readonly (Regex Pattern, string Key) Px4GyroscopeClipping =
+            (new Regex("\\AGyro\\ ([0-3])\\ clipping,\\ not\\ safe\\ to\\ fly!\\\t\\z", RegexOptions.CultureInvariant), "Gyro {0} clipping, not safe to fly!\t");
+
+        private static readonly (Regex Pattern, string Key)[] Px4ReplaySensorDiagnostics =
+        {
+            Px4MissingDistanceSensor,
+            Px4InvalidDistanceSensorData,
+            Px4AccelerometerClipping,
+            Px4GyroscopeClipping,
+        };
+
+        private const string Px4LogFilePathKey = "[logger] {0}\t";
+        private static readonly Regex Px4LogFilePath = new Regex(
+            @"\A\[logger\] (?<path>/fs/microsd/log/(?:" +
+            @"[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])/(?:[01][0-9]|2[0-3])_[0-5][0-9]_(?:[0-5][0-9]|60)" +
+            @"|sess(?<session>[0-9]{3}|[1-9][0-9]{3,4})/log[1-9][0-9]{2})\.ulg)\t\z",
+            RegexOptions.CultureInvariant);
+
+        private static Func<string> Px4LogFileReplayTranslation(State state, string raw)
+        {
+            var match = Px4LogFilePath.Match(raw);
+            if (!match.Success)
+                return null;
+
+            var session = match.Groups["session"];
+            if (session.Success && !ushort.TryParse(session.Value, NumberStyles.None, CultureInfo.InvariantCulture, out _))
+                return null;
+
+            var translation = ReviewedFormat(Px4LogFilePathKey, match.Groups["path"].Value);
+            return () => IsPx4SystemHealthSource(state) ? translation() : null;
+        }
+
+        private static Func<string> Px4StockReplayListTranslation(State state, string raw, byte severity)
+        {
+            if (severity == (byte)MAVLink.MAV_SEVERITY.EMERGENCY)
+                return Px4SensorVoterReplayTranslation(state, raw, severity) ??
+                    Px4HardwareStorageReplayTranslation(state, raw, severity);
+
+            if (state.Heartbeat != Family.Px4 || (state.Version != 6 && state.Version != 2) ||
+                raw == null || !IsPx4SystemHealthSource(state))
+                return null;
+
+            if (severity == (byte)MAVLink.MAV_SEVERITY.INFO && raw.StartsWith("[logger] ", StringComparison.Ordinal))
+                return Px4LogFileReplayTranslation(state, raw);
+
+            var septentrio = Px4SeptentrioReplayTranslation(state, raw, severity);
+            if (septentrio != null)
+                return septentrio;
+
+            var hardwareStorage = Px4HardwareStorageReplayTranslation(state, raw, severity);
+            if (hardwareStorage != null)
+                return hardwareStorage;
+
+            if (severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL &&
+                (raw == "ERROR: cannot open calibration storage" ||
+                 raw == "calibration save failed" ||
+                 raw == "[cal] calibration failed: calibration save failed"))
+                return () => IsPx4SystemHealthSource(state) ? ReviewedLiteral(raw) : null;
+
+            bool quadrotor = state.HeartbeatType == (byte)MAVLink.MAV_TYPE.QUADROTOR;
+            bool fusionNotice = (raw == Px4GnssFusionStarted && severity == (byte)MAVLink.MAV_SEVERITY.INFO) ||
+                                (raw == Px4GnssFusionStopped && severity == (byte)MAVLink.MAV_SEVERITY.WARNING);
+            if (fusionNotice && (!quadrotor || state.Version == 2))
+                return () => IsPx4SystemHealthSource(state) ? ReviewedLiteral(raw) : null;
+            if (quadrotor && state.Version != 2)
+                return null;
+
+            if (!quadrotor)
+            {
+                switch (raw)
+                {
+                    case "Preflight Fail: No connection to the GCS" when severity == (byte)MAVLink.MAV_SEVERITY.WARNING:
+                    case "Connection to ground station lost\t" when severity == (byte)MAVLink.MAV_SEVERITY.INFO:
+                    case "GCS connection regained\t" when severity == (byte)MAVLink.MAV_SEVERITY.INFO:
+                    case "Connection to mission computer lost\t" when severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL:
+                    case "Onboard controller regained\t" when severity == (byte)MAVLink.MAV_SEVERITY.INFO:
+                    case "High latency data link lost\t" when severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL:
+                    case "Takeoff detected\t" when severity == (byte)MAVLink.MAV_SEVERITY.INFO:
+                    case "Landing detected\t" when severity == (byte)MAVLink.MAV_SEVERITY.INFO:
+                        return () => IsPx4SystemHealthSource(state) ? ReviewedLiteral(raw) : null;
+                }
+            }
+
+            if (severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL)
+                return null;
+            foreach (var rule in Px4ReplaySensorDiagnostics)
+            {
+                var match = rule.Pattern.Match(raw);
+                if (!match.Success)
+                    continue;
+                var translation = ReviewedNumericFormat(rule.Key, match);
+                return () => IsPx4SystemHealthSource(state) ? translation() : null;
+            }
+
+            return null;
+        }
+
+        private const string Px4CameraCaptureDisabled = "Hardware fault: Camera capture disabled\t";
+        private const string Px4IoCommunicationFailed = "Failed to communicate with IO, abort.\t";
+        private const string Px4IoProtocolMismatch = "IO protocol/firmware mismatch, abort.\t";
+        private const string Px4IoConfigReadFailed = "[IO] config read fail, abort.\t";
+        private const string Px4MissionStorageWriteFailed = "Mission storage: Unable to write to microSD\t";
+        private const string Px4MicroSdWriteFailed = "Unable to write on micro SD\t";
+        private const string Px4LogStreamBandwidthInsufficient = "Not enough bandwidth to enable log streaming\t";
+        private static readonly (Regex Pattern, string Key) Px4MissionStorageReadFailed =
+            (new Regex(@"\AMission storage: Unable to read from storage, type: ([0-2])\t\z", RegexOptions.CultureInvariant),
+                "Mission storage: Unable to read from storage, type: {0}\t");
+
+        private static Func<string> Px4HardwareStorageReplayTranslation(State state, string raw, byte severity)
+        {
+            if (raw == null || state.Heartbeat != Family.Px4 || (state.Version != 6 && state.Version != 2) ||
+                !IsPx4SystemHealthSource(state))
+                return null;
+
+            switch (raw)
+            {
+                case Px4CameraCaptureDisabled when severity == (byte)MAVLink.MAV_SEVERITY.WARNING:
+                case Px4IoCommunicationFailed when severity == (byte)MAVLink.MAV_SEVERITY.EMERGENCY:
+                case Px4IoProtocolMismatch when severity == (byte)MAVLink.MAV_SEVERITY.EMERGENCY:
+                case Px4IoConfigReadFailed when severity == (byte)MAVLink.MAV_SEVERITY.EMERGENCY:
+                case Px4MissionStorageWriteFailed when severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL:
+                case Px4MicroSdWriteFailed when severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL:
+                case Px4LogStreamBandwidthInsufficient when severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL:
+                    return () => IsPx4SystemHealthSource(state) ? ReviewedLiteral(raw) : null;
+            }
+
+            if (severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL)
+                return null;
+
+            var read = Px4MissionStorageReadFailed.Pattern.Match(raw);
+            if (!read.Success)
+                return null;
+
+            var translation = ReviewedNumericFormat(Px4MissionStorageReadFailed.Key, read);
+            return () => IsPx4SystemHealthSource(state) ? translation() : null;
+        }
+
+        private static readonly Regex Px4BatteryConnection = new Regex(
+            @"\ABattery ([1-4]) (missing|disconnected)\t\z", RegexOptions.CultureInvariant);
+
+        private static bool UsesCombinedPx4BatteryWarning(int version) => version == 9 || version == Px4Release1150;
+
+        // Commander BatteryChecks emits the numbered connection notices at CRITICAL.
+        // PX4 1.15 combines discharge notices, while 1.16 sends low and critical at EMERGENCY.
+        private static Func<string> Px4BatteryListTranslation(State state, string raw, byte severity)
+        {
+            bool earlierBatteryRelease = IsEarlierPx4HealthCheckRelease(state.Version);
+            bool supportedType = state.HeartbeatType == (byte)MAVLink.MAV_TYPE.FIXED_WING ||
+                                 (earlierBatteryRelease && state.HeartbeatType == (byte)MAVLink.MAV_TYPE.QUADROTOR);
+            if (state.Heartbeat != Family.Px4 || (!IsPx4(state.Version) && !earlierBatteryRelease) ||
+                raw == null || !supportedType || state.UnconfirmedVoiceVendor || state.Px4VehicleConflict)
+                return null;
+
+            const byte critical = (byte)MAVLink.MAV_SEVERITY.CRITICAL;
+            const byte emergency = (byte)MAVLink.MAV_SEVERITY.EMERGENCY;
+            Func<string> translation = severity == critical ? Px4BatteryConnectionTranslation(state.Version, raw) : null;
+            if (translation == null)
+            {
+                byte dischargeSeverity = state.Version == 5 || state.Version == Px4Release1160 ? emergency : critical;
+                bool warning = UsesCombinedPx4BatteryWarning(state.Version)
+                    ? severity == emergency && raw == "Low battery level\t"
+                    : (severity == dischargeSeverity && (raw == "Low battery\t" || raw == "Critical battery\t")) ||
+                      (severity == emergency && raw == "Emergency battery level\t");
+                if (!warning && !(severity == critical && raw == "Preflight Fail: Battery unhealthy"))
+                    return null;
+                translation = () => ReviewedLiteral(raw);
+            }
+
+            return () => (state.Px4VehicleConflict || state.UnconfirmedVoiceVendor) ? null : translation();
+        }
+
+        private static Func<string> Px4BatteryConnectionTranslation(int version, string raw)
+        {
+            var connection = Px4BatteryConnection.Match(raw);
+            if (!connection.Success)
+                return null;
+
+            string index = connection.Groups[1].Value;
+            bool missing = connection.Groups[2].Value == "missing";
+            bool combinedWarning = UsesCombinedPx4BatteryWarning(version);
+            bool hasFourth = combinedWarning || version == 5 || version == Px4Release1160;
+            // Battery 1 has a separate HUD and speech path in the previously supported releases.
+            if ((index == "4" && !hasFourth) || (missing && combinedWarning) ||
+                (index == "1" && IsPx4(version) && (missing || combinedWarning)))
+                return null;
+            return ReviewedFormat(missing ? "Battery {0} missing\t" : "Battery {0} disconnected\t", index);
+        }
+
+        // Commander BatteryChecks emits these faults in 1.15.0, 1.16.0 and 1.17.0.
+        // The ESC fault and offline notices in this catalog are from 1.17.0.
         private static readonly Regex Px4PowertrainFault = new Regex(
-            @"\A(?:Battery (?<battery>[1-3])|ESC(?<esc>[1-9]|1[0-2])): (?<reason>[A-Za-z ]+)\. (?<action>Land now!|Reduce throttle)? \t\z",
+            @"\A(?:Battery (?<battery>[1-4])|ESC(?<esc>[1-9]|1[0-2])): (?<reason>[A-Za-z ]+)\. (?<action>Land now!|Reduce throttle)? \t\z",
             RegexOptions.CultureInvariant);
         private static readonly Regex Px4EscOffline = new Regex(
             @"\A(ESC(?:[1-9]|1[0-2])(?: ESC(?:[1-9]|1[0-2])){0,7}) offline\. (Land now!)?\t\z",
@@ -192,12 +527,27 @@ namespace MissionPlanner
             "critical temperature",
         };
 
+        private static bool IsPx4BatteryFaultReason(int version, string reason)
+        {
+            if (version == Px4Release1150)
+            {
+                if (reason == "critical temperature" || reason == "near temperature limit")
+                    return true;
+                if (reason == "over temperature" || reason == "failed to arm")
+                    return false;
+            }
+
+            return Px4BatteryFaultReasons.Contains(reason);
+        }
+
         private static Func<string> Px4PowertrainTranslation(State state, string raw, byte severity)
         {
-            if (raw == null || state.Heartbeat != Family.Px4 || !IsPinnedPx4Quadrotor(state))
+            bool earlierRelease = IsEarlierPx4HealthCheckRelease(state.Version);
+            if (raw == null || state.Heartbeat != Family.Px4 ||
+                (earlierRelease ? !IsEarlierPx4DiagnosticSource(state) : !IsPinnedPx4Quadrotor(state)))
                 return null;
 
-            if (severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL)
+            if (!earlierRelease && severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL)
             {
                 var offline = Px4EscOffline.Match(raw);
                 if (!offline.Success)
@@ -214,8 +564,12 @@ namespace MissionPlanner
                 return null;
 
             bool battery = fault.Groups["battery"].Success;
+            string index = fault.Groups[battery ? "battery" : "esc"].Value;
+            if (earlierRelease ? !battery : battery && index == "4")
+                return null;
+
             string reason = fault.Groups["reason"].Value;
-            if (!(battery ? Px4BatteryFaultReasons : Px4EscFaultReasons).Contains(reason))
+            if (!(battery ? IsPx4BatteryFaultReason(state.Version, reason) : Px4EscFaultReasons.Contains(reason)))
                 return null;
 
             string action = fault.Groups["action"].Value;
@@ -227,8 +581,10 @@ namespace MissionPlanner
             }
 
             string key = (battery ? "Battery {0}: " : "ESC{0}: ") + reason + ".";
-            var text = ReviewedFormat(key, fault.Groups[battery ? "battery" : "esc"].Value);
-            return AppendPx4FaultAction(text, action);
+            var translation = AppendPx4FaultAction(ReviewedFormat(key, index), action);
+            if (earlierRelease)
+                return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
+            return translation;
         }
 
         private static Func<string> AppendPx4FaultAction(Func<string> translate, string action)
@@ -261,6 +617,9 @@ namespace MissionPlanner
             (new Regex(@"\Aesc_id ([0-7]) check CRC is different,will upload tap esc firmware \z", RegexOptions.CultureInvariant),
                 "esc_id {0} check CRC is different,will upload tap esc firmware "),
         };
+        private const string Px4SeptentrioLoggingStream = "Septentrio: Logging stream should be different from main stream";
+        private const string Px4SeptentrioInternalLogging = "Septentrio: Failed to configure receiver internal logging";
+        private const string Px4SeptentrioDevicePaths = "Septentrio: Device paths must be different";
         private static readonly Regex Px4SeptentrioBaud = new Regex(
             @"\ASeptentrio: Baud rate (-?(?:0|[1-9][0-9]{0,9})) is unsupported, falling back to default (230400)\z",
             RegexOptions.CultureInvariant);
@@ -282,14 +641,7 @@ namespace MissionPlanner
                 return null;
 
             if (severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL)
-            {
-                var baud = Px4SeptentrioBaud.Match(raw);
-                return baud.Success && int.TryParse(baud.Groups[1].Value, NumberStyles.AllowLeadingSign,
-                    CultureInfo.InvariantCulture, out _)
-                    ? ReviewedFormat("Septentrio: Baud rate {0} is unsupported, falling back to default {1}",
-                        baud.Groups[1].Value, baud.Groups[2].Value)
-                    : null;
-            }
+                return Px4SeptentrioBaudTranslation(raw);
 
             if (severity == (byte)MAVLink.MAV_SEVERITY.INFO)
             {
@@ -303,9 +655,55 @@ namespace MissionPlanner
                 return null;
             }
 
-            if (severity != (byte)MAVLink.MAV_SEVERITY.EMERGENCY)
+            return severity == (byte)MAVLink.MAV_SEVERITY.EMERGENCY ? Px4SensorVoterTranslation(raw) : null;
+        }
+
+        private static Func<string> Px4SeptentrioBaudTranslation(string raw)
+        {
+            var baud = Px4SeptentrioBaud.Match(raw);
+            return baud.Success && int.TryParse(baud.Groups[1].Value, NumberStyles.AllowLeadingSign,
+                CultureInfo.InvariantCulture, out _)
+                ? ReviewedFormat("Septentrio: Baud rate {0} is unsupported, falling back to default {1}",
+                    baud.Groups[1].Value, baud.Groups[2].Value)
+                : null;
+        }
+
+        private static Func<string> Px4SeptentrioReplayTranslation(State state, string raw, byte severity)
+        {
+            if (raw == null || !raw.StartsWith("Septentrio: ", StringComparison.Ordinal) ||
+                state.Heartbeat != Family.Px4 || (state.Version != 6 && state.Version != 2) ||
+                !IsPx4SystemHealthSource(state))
                 return null;
 
+            switch (raw)
+            {
+                case Px4SeptentrioLoggingStream when severity == (byte)MAVLink.MAV_SEVERITY.WARNING:
+                case Px4SeptentrioInternalLogging when severity == (byte)MAVLink.MAV_SEVERITY.WARNING:
+                case Px4SeptentrioDevicePaths when severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL:
+                    return () => IsPx4SystemHealthSource(state) ? ReviewedLiteral(raw) : null;
+            }
+
+            var translation = severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL ? Px4SeptentrioBaudTranslation(raw) : null;
+            if (translation == null)
+                return null;
+            return () => IsPx4SystemHealthSource(state) ? translation() : null;
+        }
+
+        private static Func<string> Px4SensorVoterReplayTranslation(State state, string raw, byte severity)
+        {
+            if (severity != (byte)MAVLink.MAV_SEVERITY.EMERGENCY || raw == null ||
+                state.Heartbeat != Family.Px4 || (state.Version != 6 && state.Version != 2) ||
+                !IsPx4SystemHealthSource(state))
+                return null;
+
+            var translation = Px4SensorVoterTranslation(raw);
+            if (translation == null)
+                return null;
+            return () => IsPx4SystemHealthSource(state) ? translation() : null;
+        }
+
+        private static Func<string> Px4SensorVoterTranslation(string raw)
+        {
             var fault = Px4SensorVoterFault.Match(raw);
             if (!fault.Success || fault.Groups[5].Length == 0)
                 return null;
@@ -575,7 +973,7 @@ namespace MissionPlanner
             (2, Family.Px4, "Arm auth: Denied because airspace is in use"),
             (2, Family.Px4, "Arm auth: Denied because of bad weather"),
             (2, Family.Px4, "Arm auth: Denied"),
-            (2, Family.Px4, "Mission storage: Unable to write to microSD\t"),
+            (2, Family.Px4, Px4MissionStorageWriteFailed),
             (2, Family.Px4, "Received unknown mission type, abort.\t"),
             (2, Family.Px4, "ERROR: Waypoint index exceeds list capacity\t"),
             (2, Family.Px4, "ERROR: wp index out of bounds\t"),
@@ -591,7 +989,7 @@ namespace MissionPlanner
             (2, Family.Px4, "IGN MISSION_ITEM: No transfer\t"),
             (2, Family.Px4, "IGN MISSION_ITEM: Busy\t"),
             (2, Family.Px4, "IGN MISSION_ITEM: Invalid item\t"),
-            (2, Family.Px4, "Unable to write on micro SD\t"),
+            (2, Family.Px4, Px4MicroSdWriteFailed),
             (2, Family.Px4, "REJ. MIS ITEM: partner id mismatch\t"),
             (2, Family.Px4, "WPM: IGN CLEAR CMD: Busy\t"),
             (4, Family.Px4, "parameter_rc_channel_index out of bounds\t"),
@@ -670,14 +1068,14 @@ namespace MissionPlanner
             (6, Family.Copter, "SystemID Stopped: Landed"),
             (6, Family.Copter, "SystemID Finished"),
             (6, Family.Copter, "SystemID Stopped: axis = 0"),
-            (4, Family.Px4, "Hardware fault: Camera capture disabled\t"),
-            (4, Family.Px4, "Septentrio: Logging stream should be different from main stream"),
-            (4, Family.Px4, "Septentrio: Failed to configure receiver internal logging"),
-            (2, Family.Px4, "Septentrio: Device paths must be different"),
+            (4, Family.Px4, Px4CameraCaptureDisabled),
+            (4, Family.Px4, Px4SeptentrioLoggingStream),
+            (4, Family.Px4, Px4SeptentrioInternalLogging),
+            (2, Family.Px4, Px4SeptentrioDevicePaths),
             (4, Family.Px4, "Hardware fault: GPS PPS disabled\t"),
-            (0, Family.Px4, "Failed to communicate with IO, abort.\t"),
-            (0, Family.Px4, "IO protocol/firmware mismatch, abort.\t"),
-            (0, Family.Px4, "[IO] config read fail, abort.\t"),
+            (0, Family.Px4, Px4IoCommunicationFailed),
+            (0, Family.Px4, Px4IoProtocolMismatch),
+            (0, Family.Px4, Px4IoConfigReadFailed),
             (2, Family.Px4, "IO RC config upload fail\t"),
             (6, Family.Px4, "Transponder Failure\t"),
             (6, Family.Px4, "Transponder System Failure\t"),
@@ -696,7 +1094,7 @@ namespace MissionPlanner
             (2, Family.Px4, "Orbit radius limit exceeded\t"),
             (2, Family.Px4, "Arm stick gesture disabled if arm switch in use\t"),
             (2, Family.Px4, "Yaw Airmode requires disabling the stick arm gesture\t"),
-            (2, Family.Px4, "Not enough bandwidth to enable log streaming\t"),
+            (2, Family.Px4, Px4LogStreamBandwidthInsufficient),
             (2, Family.Px4, "SET_POSITION_TARGET_LOCAL_NED invalid\t"),
             (2, Family.Px4, "SET_POSITION_TARGET_GLOBAL_INT force not supported\t"),
             (2, Family.Px4, "Tilt constrained to safe value\t"),
@@ -750,15 +1148,8 @@ namespace MissionPlanner
             (false, 2, new Regex("\\AArm:\\ Main\\ loop\\ slow\\ \\(((?:0|[1-9][0-9]{0,8}))Hz\\ <\\ ((?:0|[1-9][0-9]{0,8}))Hz\\)\\z", RegexOptions.CultureInvariant), "Arm: Main loop slow ({0}Hz < {1}Hz)"),
             (false, 2, new Regex("\\AArm:\\ Board\\ \\((-?(?:0|[1-9][0-9]{0,4})\\.[0-9])v\\)\\ out\\ of\\ range\\ (-?(?:0|[1-9][0-9]{0,4})\\.[0-9])\\-(-?(?:0|[1-9][0-9]{0,4})\\.[0-9])v\\z", RegexOptions.CultureInvariant), "Arm: Board ({0}v) out of range {1}-{2}v"),
             (false, 2, new Regex("\\AArm:\\ Servo\\ voltage\\ to\\ low\\ \\((-?(?:0|[1-9][0-9]{0,4})\\.[0-9]{2})v\\ <\\ (-?(?:0|[1-9][0-9]{0,4})\\.[0-9]{2})v\\)\\z", RegexOptions.CultureInvariant), "Arm: Servo voltage to low ({0}v < {1}v)"),
-            (true, 2, new Regex("\\APreflight\\ Fail:\\ Avionics\\ Power\\ low:\\ ((?: {2}[0-9]\\.[0-9]{2}| (?:[1-9][0-9]|-[0-9])\\.[0-9]{2}|(?:-?[1-9][0-9]{2,4}|-[1-9][0-9])\\.[0-9]{2}))\\ Volt\\z", RegexOptions.CultureInvariant), "Preflight Fail: Avionics Power low: {0} Volt"),
-            (true, 2, new Regex("\\APreflight\\ Fail:\\ Avionics\\ Power\\ high:\\ ((?: {2}[0-9]\\.[0-9]{2}| (?:[1-9][0-9]|-[0-9])\\.[0-9]{2}|(?:-?[1-9][0-9]{2,4}|-[1-9][0-9])\\.[0-9]{2}))\\ Volt\\z", RegexOptions.CultureInvariant), "Preflight Fail: Avionics Power high: {0} Volt"),
-            (true, 2, new Regex("\\APreflight\\ Fail:\\ CPU\\ load\\ too\\ high:\\ ((?:[0-9]|[1-9][0-9])\\.[0-9]|100\\.0)%\\z", RegexOptions.CultureInvariant), "Preflight Fail: CPU load too high: {0}%"),
-            (true, 2, new Regex("\\APreflight\\ Fail:\\ RAM\\ usage\\ too\\ high:\\ ((?:[0-9]|[1-9][0-9])\\.[0-9]|100\\.0)%\\z", RegexOptions.CultureInvariant), "Preflight Fail: RAM usage too high: {0}%"),
-            (true, 2, new Regex("\\APreflight\\ Fail:\\ Power\\ redundancy\\ not\\ met:\\ ((?:0|[1-9][0-9]{0,8}))\\ of\\ ((?:0|[1-9][0-9]{0,8}))\\z", RegexOptions.CultureInvariant), "Preflight Fail: Power redundancy not met: {0} of {1}"),
-            (true, 2, new Regex("\\APreflight\\ Fail:\\ Found\\ ([0-4])\\ compass\\ \\(required:\\ ([1-4])\\)\\z", RegexOptions.CultureInvariant), "Preflight Fail: Found {0} compass (required: {1})"),
-            (true, 2, new Regex("\\APreflight\\ Fail:\\ Compasses\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))°\\ inconsistent\\z", RegexOptions.CultureInvariant), "Preflight Fail: Compasses {0}° inconsistent"),
-            (true, 2, new Regex("\\APreflight\\ Fail:\\ Distance\\ Sensor\\ ([0-9])\\ missing\\z", RegexOptions.CultureInvariant), "Preflight Fail: Distance Sensor {0} missing"),
-            (true, 2, new Regex("\\APreflight\\ Fail:\\ No\\ valid\\ distance\\ sensor\\ ([0-9])\\ data\\z", RegexOptions.CultureInvariant), "Preflight Fail: No valid distance sensor {0} data"),
+            (true, 2, Px4MissingDistanceSensor.Pattern, Px4MissingDistanceSensor.Key),
+            (true, 2, Px4InvalidDistanceSensorData.Pattern, Px4InvalidDistanceSensorData.Key),
             (true, 2, new Regex("\\APreflight\\ Fail:\\ RC\\ ERROR:\\ RC((?:[1-9]|1[0-8]))_MIN\\ <\\ (0)\\z", RegexOptions.CultureInvariant), "Preflight Fail: RC ERROR: RC{0}_MIN < {1}"),
             (true, 2, new Regex("\\APreflight\\ Fail:\\ RC\\ ERROR:\\ RC((?:[1-9]|1[0-8]))_MAX\\ >\\ (2500)\\z", RegexOptions.CultureInvariant), "Preflight Fail: RC ERROR: RC{0}_MAX > {1}"),
             (true, 2, new Regex("\\APreflight\\ Fail:\\ RC\\ ERROR:\\ RC((?:[1-9]|1[0-8]))_TRIM\\ <\\ MIN\\ \\((-?(?:0|[1-9][0-9]{0,8}))/(-?(?:0|[1-9][0-9]{0,8}))\\)\\z", RegexOptions.CultureInvariant), "Preflight Fail: RC ERROR: RC{0}_TRIM < MIN ({1}/{2})"),
@@ -770,10 +1161,9 @@ namespace MissionPlanner
             (true, 2, new Regex("\\AArm\\ auth:\\ Denied,\\ waypoint\\ (-?(?:0|[1-9][0-9]{0,8}))\\ have\\ a\\ invalid\\ value\\z", RegexOptions.CultureInvariant), "Arm auth: Denied, waypoint {0} have a invalid value"),
             (true, 6, new Regex("\\AArm\\ auth:\\ Authorized\\ for\\ the\\ next\\ ((?:0|[1-9][0-9]{0,8}))\\ seconds\\z", RegexOptions.CultureInvariant), "Arm auth: Authorized for the next {0} seconds"),
             (true, 2, new Regex("\\Acommand\\ denied\\ during\\ calibration:\\ ((?:0|[1-9][0-9]{0,8}))\\\t\\z", RegexOptions.CultureInvariant), "command denied during calibration: {0}\t"),
-            (true, 2, new Regex("\\AAccel\\ ([0-3])\\ clipping,\\ not\\ safe\\ to\\ fly!\\\t\\z", RegexOptions.CultureInvariant), "Accel {0} clipping, not safe to fly!\t"),
-            (true, 2, new Regex("\\AGyro\\ ([0-3])\\ clipping,\\ not\\ safe\\ to\\ fly!\\\t\\z", RegexOptions.CultureInvariant), "Gyro {0} clipping, not safe to fly!\t"),
-            (true, 2, new Regex("\\A\\[logger\\]\\ Not\\ logging;\\ SD\\ almost\\ full:\\ ((?:[0-9]|[1-4][0-9]))\\ MiB\\\t\\z", RegexOptions.CultureInvariant), "[logger] Not logging; SD almost full: {0} MiB\t"),
-            (true, 2, new Regex("\\AMission\\ storage:\\ Unable\\ to\\ read\\ from\\ storage,\\ type:\\ ([0-2])\\\t\\z", RegexOptions.CultureInvariant), "Mission storage: Unable to read from storage, type: {0}\t"),
+            (true, 2, Px4AccelerometerClipping.Pattern, Px4AccelerometerClipping.Key),
+            (true, 2, Px4GyroscopeClipping.Pattern, Px4GyroscopeClipping.Key),
+            (true, 2, Px4MissionStorageReadFailed.Pattern, Px4MissionStorageReadFailed.Key),
             (true, 2, new Regex("\\AMission\\ rejected:\\ item\\ ((?:0|[1-9][0-9]{0,8})):\\ unsupported\\ cmd:\\ ((?:0|[1-9][0-9]{0,8}))\\\t\\z", RegexOptions.CultureInvariant), "Mission rejected: item {0}: unsupported cmd: {1}\t"),
             (true, 2, new Regex("\\AGeofence\\ violation\\ for\\ waypoint\\ ([1-9][0-9]{0,5})\\\t\\z", RegexOptions.CultureInvariant), "Geofence violation for waypoint {0}\t"),
             (true, 2, new Regex("\\AFirst\\ waypoint\\ far\\ away\\ from\\ home:\\ ((?:0|[1-9][0-9]{0,8}))m\\.\\ Correct\\ mission\\ loaded\\?\\\t\\z", RegexOptions.CultureInvariant), "First waypoint far away from home: {0}m. Correct mission loaded?\t"),
@@ -870,13 +1260,18 @@ namespace MissionPlanner
                 if (rule.Px4 != px4 || rule.Severity != severity) continue;
                 var result = rule.Pattern.Match(raw);
                 if (!result.Success) continue;
-                var values = new string[result.Groups.Count - 1];
-                for (int i = 0; i < values.Length; i++)
-                    values[i] = result.Groups[i + 1].Value;
-                return ReviewedFormat(rule.Key, values);
+                return ReviewedNumericFormat(rule.Key, result);
             }
 
             return null;
+        }
+
+        private static Func<string> ReviewedNumericFormat(string key, Match match)
+        {
+            var values = new string[match.Groups.Count - 1];
+            for (int i = 0; i < values.Length; i++)
+                values[i] = match.Groups[i + 1].Value;
+            return ReviewedFormat(key, values);
         }
 
         private static readonly (byte Severity, Family Vehicle, string Raw)[] FlightfeedbackText =

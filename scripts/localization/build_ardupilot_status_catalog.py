@@ -16,6 +16,8 @@ _LEGACY_EKF_DECIMAL_TENTH = r"-?(?:(?:0|[1-9][0-9]{0,5})\.[0-9]|[1-9][0-9]{6}\.|
 FIELDS = {
     "battery": ("[1-9]", "2"),
     "compass_number": ("[1-3]", "2"),
+    "barometer_instance": ("[1-3]", "2"),
+    "log_file_io_operation": (r"(?:disk_space_avail|write|close|fsync)", "write"),
     "arming_channel": (r"(?:[1-9]|[12][0-9]|3[0-2])", "2"),
     "button_pin_index": ("[1-4]", "2"),
     "relay_instance": (r"(?:1[0-6]|[1-9])", "2"),
