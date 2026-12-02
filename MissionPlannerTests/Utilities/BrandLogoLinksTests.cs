@@ -202,6 +202,7 @@ namespace MissionPlannerTests.Utilities
                 using (var fixture = new ToolbarFixture(1, width, true, () => preset))
                 {
                     fixture.Menu.BackColor = dark ? Color.FromArgb(38, 38, 38) : Color.WhiteSmoke;
+                    Assert.AreEqual(width, fixture.Menu.Width);
                     var originalSize = fixture.Brand.Size;
                     var connection = fixture.Connection.Bounds;
                     var connect = fixture.Connect.Bounds;
@@ -484,6 +485,13 @@ namespace MissionPlannerTests.Utilities
             {
                 Form = new Form { AutoScaleMode = AutoScaleMode.None, ClientSize = new Size(width, 250), StartPosition = FormStartPosition.Manual, Location = Point.Empty };
                 Menu = new MenuStrip { AutoSize = false, Height = (int)Math.Round(58 * scale), Padding = Padding.Empty, BackColor = Color.FromArgb(64, 64, 64) };
+                if (preset != null)
+                {
+                    // Headless Windows runners clamp the outer window near 1024 px.
+                    // Give only the test strip the requested width; the product is unmodified.
+                    Menu.Dock = DockStyle.None;
+                    Menu.Width = width;
+                }
                 Form.Controls.Add(Menu);
                 for (int index = 0; index < 6; index++)
                     Menu.Items.Add(new ToolStripButton { Name = "Navigation" + index, Text = "Tab " + index,
