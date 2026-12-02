@@ -22,6 +22,16 @@ class SitlVersionLabelsTest(unittest.TestCase):
         self.assertIn('cmb_version.ValueMember = "Value";', source)
         self.assertIn('cmb_version.SelectedIndex = Settings.Instance.GetInt32("sitl_download_version");', source)
 
+    def test_quadplane_uses_matching_binary_cache_and_revision(self):
+        source = (ROOT / 'GCSViews/SITL.cs').read_text(encoding='utf-8-sig')
+        self.assertIn('CheckandGetSITLImage("ArduPlane.elf", out var channel, requireSelectedVersion: true)', source)
+        self.assertIn('GetQuadPlaneDefaults(exepath, allowDownload)', source)
+        self.assertIn('requiredDefaults: defaults, quadPlaneChannel: channel', source)
+        self.assertIn('Path.GetDirectoryName(image)', source)
+        self.assertIn('var path = Path.Combine(directory, name);', source)
+        self.assertIn('Path.Combine(sitldirectory, "quadplane-defaults", revision)', source)
+        self.assertIn('SITLModelStateDirectory(sitldirectory, model, quadPlaneChannel)', source)
+
 
 if __name__ == '__main__':
     unittest.main()
