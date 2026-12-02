@@ -20,19 +20,8 @@ namespace MissionPlanner.Controls
 
         public static DialogResult Show(string title, string promptText, ref int value, bool password = false)
         {
-            return ShowInteger(title, promptText, ref value, password, translateCaptions: false);
-        }
-
-        public static DialogResult ShowLocalized(string title, string promptText, ref int value)
-        {
-            return ShowInteger(title, promptText, ref value, password: false, translateCaptions: true);
-        }
-
-        private static DialogResult ShowInteger(string title, string promptText, ref int value, bool password,
-            bool translateCaptions)
-        {
             string answer = value.ToString();
-            var dialog = Show(title, promptText, ref answer, password, multiline: false, translateCaptions: translateCaptions);
+            var dialog = Show(title, promptText, ref answer, password);
             value = int.Parse(answer);
             return dialog;
         }
@@ -47,18 +36,6 @@ namespace MissionPlanner.Controls
         //from http://www.csharp-examples.net/inputbox/
         public static DialogResult Show(string title, string promptText, ref string value, bool password = false, bool multiline = false)
         {
-            return Show(title, promptText, ref value, password, multiline, translateCaptions: false);
-        }
-
-        /// <summary>Translates the visible captions using the original text for input history.</summary>
-        public static DialogResult ShowLocalized(string title, string promptText, ref string value)
-        {
-            return Show(title, promptText, ref value, password: false, multiline: false, translateCaptions: true);
-        }
-
-        private static DialogResult Show(string title, string promptText, ref string value, bool password, bool multiline,
-            bool translateCaptions)
-        {
             DialogResult answer = DialogResult.Cancel;
 
             InputBox.value = value;
@@ -69,12 +46,12 @@ namespace MissionPlanner.Controls
             {
                 Application.OpenForms[0].Invoke((MethodInvoker)delegate
                 {
-                    answer = ShowUI(title, promptText, passin, password, multiline, translateCaptions);
+                    answer = ShowUI(title, promptText, passin, password, multiline);
                 });
             }
             else
             {
-                answer = ShowUI(title, promptText, passin, password, multiline, translateCaptions);
+                answer = ShowUI(title, promptText, passin, password, multiline);
             }
 
             value = InputBox.value;
@@ -82,8 +59,7 @@ namespace MissionPlanner.Controls
             return answer;
         }
 
-        static DialogResult ShowUI(string title, string promptText, string value, bool password, bool multiline,
-            bool translateCaptions)
+        static DialogResult ShowUI(string title, string promptText, string value, bool password = false, bool multiline = false)
         {
             Form form = new Form();
             Label label = new Label();
@@ -131,7 +107,7 @@ namespace MissionPlanner.Controls
             label.AutoSize = true;
             label.Location = new Point(9, y);
             label.Size = new Size(372, 13);
-            label.Text = translateCaptions ? UiText.Translate(promptText) : promptText;
+            label.Text = promptText;
             label.MaximumSize = new Size(372, 0);
 
             //
@@ -165,7 +141,7 @@ namespace MissionPlanner.Controls
             //
             form.TopMost = true;
             form.TopLevel = true;
-            form.Text = translateCaptions ? UiText.Translate(title) : title;
+            form.Text = title;
             form.ClientSize = new Size(396, 107);
             form.Controls.AddRange(new Control[] { label, textBox, buttonOk, buttonCancel });
             form.FormBorderStyle = FormBorderStyle.FixedSingle;

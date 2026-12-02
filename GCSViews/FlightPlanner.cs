@@ -64,44 +64,8 @@ namespace MissionPlanner.GCSViews
         public FlightPlanner()
         {
             InitializeComponent();
-            Commands.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            // Configure the column before its first data source. Items.Count caches a
-            // CurrencyManager on the template; setting members again after that can
-            // dereference the template's missing DataGridView during startup/reload.
-            Command.DisplayMember = "Value";
-            Command.ValueMember = "Key";
             Init();
-#if !LIB
-            InitializeLocalPlanPreview();
-            Commands.DpiChangedAfterParent += (sender, args) => FitCompactEnglishHeaders();
-#endif
         }
-
-#if !LIB
-        protected override void OnLoad(EventArgs e)
-        {
-            base.OnLoad(e);
-            BeginInvoke((MethodInvoker)FitCompactEnglishHeaders);
-        }
-
-        private void FitCompactEnglishHeaders()
-        {
-            if (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName != "en" || Commands.IsDisposed)
-                return;
-
-            using (var graphics = Commands.CreateGraphics())
-            {
-                foreach (var column in new DataGridViewColumn[] { Delete, Grad, Angle, Dist, AZ })
-                {
-                    var style = column.HeaderCell.InheritedStyle;
-                    int textWidth = TextRenderer.MeasureText(graphics, column.HeaderText,
-                        style.Font ?? Commands.Font, Size.Empty,
-                        TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix).Width;
-                    column.MinimumWidth = Math.Max(column.MinimumWidth, textWidth + style.Padding.Horizontal + 4);
-                }
-            }
-        }
-#endif
 
 
         private void but_mincommands_Click(object sender, System.EventArgs e)
@@ -284,26 +248,14 @@ namespace MissionPlanner.GCSViews
 
             CMB_altmode.DisplayMember = "Value";
             CMB_altmode.ValueMember = "Key";
-            CMB_altmode.DataSource = EnumTranslator.EnumToList<altmode>()
-                .Select(item => new KeyValuePair<int, string>(item.Key, UiText.Translate(item.Value))).ToList();
+            CMB_altmode.DataSource = EnumTranslator.EnumToList<altmode>();
 
             //set default
-            CMB_altmode.SelectedValue = (int)altmode.Relative;
+            CMB_altmode.SelectedItem = altmode.Relative;
 
             cmb_missiontype.DataSource = new List<MAVLink.MAV_MISSION_TYPE>()
                 {MAVLink.MAV_MISSION_TYPE.MISSION, MAVLink.MAV_MISSION_TYPE.FENCE, MAVLink.MAV_MISSION_TYPE.RALLY};
 
-            cmb_missiontype.FormattingEnabled = true;
-            cmb_missiontype.Format += (sender, args) => args.Value = UiText.Translate(args.ListItem.ToString());
-
-            Commands.CellMouseEnter += (sender, e) =>
-            {
-                if (e.RowIndex >= 0 && e.ColumnIndex == Command.Index)
-                {
-                    var cell = Commands[Command.Index, e.RowIndex];
-                    cell.ToolTipText = MissionCommandDisplay.CommandName(cell.Value as string);
-                }
-            };
             updateCMDParams();
 
             foreach (DataGridViewColumn commandsColumn in Commands.Columns)
@@ -315,8 +267,7 @@ namespace MissionPlanner.GCSViews
             Commands.Columns[Delete.Index].CellTemplate.Value = "X";
             Frame.DisplayMember = "Value";
             Frame.ValueMember = "Key";
-            Frame.DataSource = EnumTranslator.EnumToList<altmode>()
-                .Select(item => new KeyValuePair<int, string>(item.Key, UiText.Translate(item.Value))).ToList();
+            Frame.DataSource = EnumTranslator.EnumToList<altmode>();
 
             updateMapType(null, null);
 
@@ -487,6 +438,23 @@ namespace MissionPlanner.GCSViews
         private void ShortcutGdi()
         {
             GMapControl.GDI = !GMapControl.GDI;
+        }
+
+        [KeyboardShortcut(Keys.Control | Keys.M, "Take the plan as the vehicle's mission here, without writing it")]
+        private void ShortcutPlanAsMission()
+        {
+            // get the command list from the datagrid
+            var commandlist = GetCommandList();
+            MainV2.comPort.MAV.wps[0] = new Locationwp().Set(MainV2.comPort.MAV.cs.PlannedHomeLocation.Lat,
+                MainV2.comPort.MAV.cs.PlannedHomeLocation.Lng, MainV2.comPort.MAV.cs.PlannedHomeLocation.Alt, 0);
+            int a = 1;
+            commandlist.ForEach(i =>
+            {
+                MAVLink.mavlink_mission_item_int_t item = i;
+                item.seq = (ushort) a;
+                MainV2.comPort.MAV.wps[a] = item;
+                a++;
+            });
         }
 
         // the write and read keys go on to the focused control too
@@ -1202,7 +1170,7 @@ namespace MissionPlanner.GCSViews
 
 
             DataGridViewTextBoxCell cell;
-            if (alt == -2 && RawColumnHeader(Alt.Index).StartsWith("Alt"))
+            if (alt == -2 && Commands.Columns[Alt.Index].HeaderText.ToString().StartsWith("Alt"))
             {
                 if (CHK_verifyheight.Checked &&
                     (altmode) CMB_altmode.SelectedValue != altmode.Terrain) //Drag with verifyheight // use srtm data
@@ -1231,21 +1199,21 @@ namespace MissionPlanner.GCSViews
                 }
             }
 
-            if (RawColumnHeader(Lat.Index).Equals("Lat"))
+            if (Commands.Columns[Lat.Index].HeaderText.Equals("Lat"))
             {
                 cell = Commands.Rows[selectedrow].Cells[Lat.Index] as DataGridViewTextBoxCell;
                 cell.Value = lat.ToString("0.0000000");
                 cell.DataGridView.EndEdit();
             }
 
-            if (RawColumnHeader(Lon.Index).Equals("Long"))
+            if (Commands.Columns[Lon.Index].HeaderText.Equals("Long"))
             {
                 cell = Commands.Rows[selectedrow].Cells[Lon.Index] as DataGridViewTextBoxCell;
                 cell.Value = lng.ToString("0.0000000");
                 cell.DataGridView.EndEdit();
             }
 
-            if (alt != -1 && alt != -2 && RawColumnHeader(Alt.Index).StartsWith("Alt"))
+            if (alt != -1 && alt != -2 && Commands.Columns[Alt.Index].HeaderText.ToString().StartsWith("Alt"))
             {
                 cell = Commands.Rows[selectedrow].Cells[Alt.Index] as DataGridViewTextBoxCell;
 
@@ -1332,7 +1300,7 @@ namespace MissionPlanner.GCSViews
             convertFromGeographic(lat, lng);
 
             // Add more for other params
-            if (RawColumnHeader(Param1.Index).Equals("Delay") && p1 != -1)
+            if (Commands.Columns[Param1.Index].HeaderText.Equals("Delay") && p1 != -1)
             {
                 cell = Commands.Rows[selectedrow].Cells[Param1.Index] as DataGridViewTextBoxCell;
                 cell.Value = p1;
@@ -2174,10 +2142,7 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog fd = new OpenFileDialog())
             {
-                var isMission = (MAVLink.MAV_MISSION_TYPE)cmb_missiontype.SelectedValue == MAVLink.MAV_MISSION_TYPE.MISSION;
-                fd.Filter = isMission
-                    ? "All Supported Types|*.txt;*.waypoints;*.shp;*.plan;*.kml"
-                    : UiText.Translate("All Supported Types") + "|*.txt;*.waypoints;*.shp;*.plan;*.kml;*.mission";
+                fd.Filter = "All Supported Types|*.txt;*.waypoints;*.shp;*.plan;*.kml";
                 if (Directory.Exists(Settings.Instance["WPFileDirectory"] ?? ""))
                     fd.InitialDirectory = Settings.Instance["WPFileDirectory"];
                 DialogResult result = fd.ShowDialog();
@@ -2227,9 +2192,6 @@ namespace MissionPlanner.GCSViews
                             var format = MissionFile.ReadFile(file);
 
                             var cmds = MissionFile.ConvertToLocationwps(format);
-                            // The JSON converter prepends planned home for the ordinary mission importer.
-                            if (!isMission)
-                                cmds.RemoveAt(0);
 
                             processToScreen(cmds);
 
@@ -2399,28 +2361,17 @@ namespace MissionPlanner.GCSViews
         {
             try
             {
-                string[] names;
-                cmdParamNames.TryGetValue(command, out names);
-                for (int i = 1; i <= 7; i++)
-                {
-                    var rawHeader = names == null ? "setme" : names[i - 1] ?? "";
-                    var column = Commands.Columns[i];
-                    // Map editing must use the canonical metadata, never the translated header.
-                    column.Tag = rawHeader;
-                    column.HeaderText = MissionCommandDisplay.ParameterHeader(rawHeader);
-                    column.ToolTipText = column.HeaderText == rawHeader
-                        ? rawHeader : column.HeaderText + "\n" + rawHeader;
-                }
+                if (cmdParamNames.ContainsKey(command))
+                    for (int i = 1; i <= 7; i++)
+                        Commands.Columns[i].HeaderText = cmdParamNames[command][i - 1];
+                else
+                    for (int i = 1; i <= 7; i++)
+                        Commands.Columns[i].HeaderText = "setme";
             }
             catch (Exception ex)
             {
                 CustomMessageBox.Show(ex.ToString());
             }
-        }
-
-        private string RawColumnHeader(int columnIndex)
-        {
-            return Commands.Columns[columnIndex].Tag as string ?? "";
         }
 
         public void chk_grid_CheckedChanged(object sender, EventArgs e)
@@ -2583,11 +2534,9 @@ namespace MissionPlanner.GCSViews
         {
             try
             {
-                if (!(comboBoxMapType.SelectedItem is GMapProvider provider))
-                    return;
-
                 // check if we are setting the initial state
-                if (MainMap.MapProvider != GMapProviders.EmptyProvider && provider == MapboxUser.Instance)
+                if (MainMap.MapProvider != GMapProviders.EmptyProvider &&
+                    (GMapProvider) comboBoxMapType.SelectedItem == MapboxUser.Instance)
                 {
                     var url = Settings.Instance["MapBoxURL", ""];
                     InputBox.Show(UiText.Translate("Enter MapBox Share URL"), UiText.Translate("Enter MapBox Share URL"), ref url);
@@ -2606,10 +2555,10 @@ namespace MissionPlanner.GCSViews
                     }
                 }
 
-                MainMap.MapProvider = provider;
-                if (FlightData.mymap != null)
-                    FlightData.mymap.MapProvider = provider;
-                Settings.Instance["MapType"] = MapTypeSettings.GetName(provider);
+                MainMap.MapProvider = (GMapProvider) comboBoxMapType.SelectedItem;
+                if(FlightData.mymap != null)
+                    FlightData.mymap.MapProvider = (GMapProvider) comboBoxMapType.SelectedItem;
+                Settings.Instance["MapType"] = comboBoxMapType.Text;
             }
             catch (Exception ex)
             {
@@ -2734,12 +2683,6 @@ namespace MissionPlanner.GCSViews
                 ((ComboBox) e.Control).SelectionChangeCommitted += Commands_SelectionChangeCommitted;
                 ((ComboBox) e.Control).ForeColor = Color.White;
                 ((ComboBox) e.Control).BackColor = Color.FromArgb(0x43, 0x44, 0x45);
-#if !LIB
-                if (Commands.CurrentCell.ColumnIndex == Command.Index)
-                    MissionCommandDropDown.Configure(temp, (DataGridViewComboBoxCell)Commands.CurrentCell);
-                else
-                    MissionCommandDropDown.Detach(temp);
-#endif
                 Debug.WriteLine("Setting event handle");
             }
         }
@@ -2756,9 +2699,21 @@ namespace MissionPlanner.GCSViews
             try
             {
                 selectedrow = e.RowIndex;
-                var cmd = Commands[Command.Index, selectedrow].Value as string;
-                if (cmd == null)
-                    return;
+                string option = Commands[Command.Index, selectedrow].EditedFormattedValue.ToString();
+                string cmd;
+                try
+                {
+                    if (Commands[Command.Index, selectedrow].Value != null)
+                        cmd = Commands[Command.Index, selectedrow].Value.ToString();
+                    else
+                        cmd = option;
+                }
+                catch
+                {
+                    cmd = option;
+                }
+
+                //Console.WriteLine("editformat " + option + " value " + cmd);
                 ChangeColumnHeader(cmd);
 
                 if (cmd == "WAYPOINT")
@@ -2789,6 +2744,7 @@ namespace MissionPlanner.GCSViews
             if (cell.Value == null)
             {
                 cell.Value = "WAYPOINT";
+                cell.DropDownWidth = 200;
                 Commands.Rows[e.RowIndex].Cells[Delete.Index].Value = "X";
                 if (!quickadd)
                 {
@@ -2864,21 +2820,18 @@ namespace MissionPlanner.GCSViews
 
         private void Commands_SelectionChangeCommitted(object sender, EventArgs e)
         {
-            var command = ((ComboBox)sender).SelectedValue as string;
-            if (command == null) // Frame is also a combo box; its values are numeric.
-                return;
-            // Only the bound key participates in command logic.
+            // update row headers
             ((ComboBox) sender).ForeColor = Color.White;
-            ChangeColumnHeader(command);
+            ChangeColumnHeader(((ComboBox) sender).Text);
                 try
             {
                 //Put cmdID to a TAG, in case user delete the command from the list and it must change back to UNKNOWN
-                if (command != "UNKNOWN")
+                if (((ComboBox)sender).Text != "UNKNOWN")
                 {
-                    Commands.Rows[selectedrow].Cells[Command.Index].Tag = getCmdID(command);
+                    Commands.Rows[selectedrow].Cells[Command.Index].Tag = getCmdID(((ComboBox)sender).Text);
                 }
                 // default takeoff to non 0 alt
-                if (command == "TAKEOFF")
+                if (((ComboBox) sender).Text == "TAKEOFF")
                 {
                     if (Commands.Rows[selectedrow].Cells[Alt.Index].Value != null &&
                         Commands.Rows[selectedrow].Cells[Alt.Index].Value.ToString() == "0")
@@ -2894,21 +2847,21 @@ namespace MissionPlanner.GCSViews
                 }
 
                 // default land to 0
-                if (command == "LAND")
+                if (((ComboBox) sender).Text == "LAND")
                 {
                     if (Commands.Rows[selectedrow].Cells[Alt.Index].Value != null)
                         Commands.Rows[selectedrow].Cells[Alt.Index].Value = "0";
                 }
 
                 // default to take shot
-                if (command == "DO_DIGICAM_CONTROL")
+                if (((ComboBox) sender).Text == "DO_DIGICAM_CONTROL")
                 {
                     if (Commands.Rows[selectedrow].Cells[Lat.Index].Value != null &&
                         Commands.Rows[selectedrow].Cells[Lat.Index].Value.ToString() == "0")
                         Commands.Rows[selectedrow].Cells[Lat.Index].Value = (1).ToString();
                 }
 
-                if (command == "UNKNOWN")
+                if (((ComboBox) sender).Text == "UNKNOWN")
                 {
                     string cmdid = "-1";
                     if (InputBox.Show(UiText.Translate("Mavlink ID"), UiText.Translate("Please enter the command ID"), ref cmdid) == DialogResult.OK)
@@ -4493,7 +4446,7 @@ namespace MissionPlanner.GCSViews
             using (OpenFileDialog fd = new OpenFileDialog())
             {
                 fd.Filter =
-                    UiText.Translate("All Supported") + "|*.kml;*.kmz;*.dxf;*.gpkg|Google Earth KML|*.kml;*.kmz|AutoCad DXF|*.dxf|GeoPackage|*.gpkg";
+                    "All Supported|*.kml;*.kmz;*.dxf;*.gpkg|Google Earth KML|*.kml;*.kmz|AutoCad DXF|*.dxf|GeoPackage|*.gpkg";
                 DialogResult result = fd.ShowDialog();
                 string file = fd.FileName;
                 if (file != "")
@@ -4706,7 +4659,7 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog fd = new OpenFileDialog())
             {
-                fd.Filter = UiText.Translate("Fence (*.fen)") + "|*.fen";
+                fd.Filter = "Fence (*.fen)|*.fen";
                 fd.ShowDialog();
                 if (File.Exists(fd.FileName))
                 {
@@ -4776,7 +4729,7 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog fd = new OpenFileDialog())
             {
-                fd.Filter = UiText.Translate("Rally (*.ral)") + "|*.ral";
+                fd.Filter = "Rally (*.ral)|*.ral";
                 fd.ShowDialog();
                 if (File.Exists(fd.FileName))
                 {
@@ -5903,9 +5856,6 @@ namespace MissionPlanner.GCSViews
         /// </summary>
         private void processToScreen(List<Locationwp> cmds, bool append = false)
         {
-#if !LIB
-            InvalidateLocalPlanPreview();
-#endif
             quickadd = true;
 
 
@@ -6380,7 +6330,7 @@ namespace MissionPlanner.GCSViews
 
             using (SaveFileDialog sf = new SaveFileDialog())
             {
-                sf.Filter = UiText.Translate("Fence (*.fen)") + "|*.fen";
+                sf.Filter = "Fence (*.fen)|*.fen";
                 var result = sf.ShowDialog();
                 if (sf.FileName != "" && result == DialogResult.OK)
                 {
@@ -6448,7 +6398,7 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
 
             using (SaveFileDialog sf = new SaveFileDialog())
             {
-                sf.Filter = UiText.Translate("Rally (*.ral)") + "|*.ral";
+                sf.Filter = "Rally (*.ral)|*.ral";
                 var result = sf.ShowDialog();
                 if (sf.FileName != "" && result == DialogResult.OK)
                 {
@@ -6483,10 +6433,7 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
         {
             using (SaveFileDialog fd = new SaveFileDialog())
             {
-                fd.Filter = (MAVLink.MAV_MISSION_TYPE)cmb_missiontype.SelectedValue == MAVLink.MAV_MISSION_TYPE.MISSION
-                    ? "Mission|*.waypoints;*.txt|Mission JSON|*.mission"
-                    : UiText.Translate("Mission") + "|*.waypoints;*.txt|"
-                      + UiText.Translate("Mission JSON") + "|*.mission";
+                fd.Filter = "Mission|*.waypoints;*.txt|Mission JSON|*.mission";
                 fd.DefaultExt = ".waypoints";
                 fd.InitialDirectory = Settings.Instance["WPFileDirectory"] ?? "";
                 fd.FileName = wpfilename;
@@ -6516,7 +6463,7 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
                             list.Insert(0, home);
 
                             var format =
-                                MissionFile.ConvertFromLocationwpsPreservingFrames(list);
+                                MissionFile.ConvertFromLocationwps(list, (byte) (altmode) CMB_altmode.SelectedValue);
 
                             MissionFile.WriteFile(file, format);
                             return;
@@ -6553,12 +6500,6 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
                                 mode = getCmdID(Commands.Rows[a].Cells[Command.Index].Value.ToString());
                             }
 
-                            // Match the importer and .mission exporter for this optional position field.
-                            var altMultiplier = mode == (ushort) MAVLink.MAV_CMD.DO_RETURN_PATH_START
-                                ? (cmdParamMultipliers.TryGetValue(nameof(MAVLink.MAV_CMD.DO_RETURN_PATH_START), out var multipliers)
-                                    ? multipliers[6] : 1.0)
-                                : CurrentState.multiplieralt;
-
                             sw.Write((a + 1)); // seq
                             sw.Write("\t" + 0); // current
                             sw.Write("\t" + ((int) Commands.Rows[a].Cells[Frame.Index].Value).ToString()); //frame
@@ -6583,7 +6524,7 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
                                          .ToString("0.00000000", new CultureInfo("en-US")));
                             sw.Write("\t" +
                                      (double.Parse(Commands.Rows[a].Cells[Alt.Index].Value.ToString()) /
-                                      altMultiplier).ToString("0.000000", new CultureInfo("en-US")));
+                                      CurrentState.multiplieralt).ToString("0.000000", new CultureInfo("en-US")));
                             sw.Write("\t" + 1);
                             sw.WriteLine("");
                         }
@@ -7595,7 +7536,7 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
 
             cmds.Add("UNKNOWN");
 
-            Command.DataSource = MissionCommandDisplay.CreateOptions(cmds);
+            Command.DataSource = cmds;
 
             log.InfoFormat("Command item count {0} orig list {1}", Command.Items.Count, cmds.Count);
 
@@ -7676,27 +7617,53 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
                 ((System.Timers.Timer) sender).Stop();
 
             string mapType = Settings.Instance["MapType"];
-            try
+            if (!string.IsNullOrEmpty(mapType))
             {
-                var provider = MapTypeSettings.FindProvider(mapType);
-                bool useChineseDefault = provider == null && L10N.ConfigLang.IsChildOf(CultureInfo.GetCultureInfo("zh-Hans"));
-                provider = provider ?? (useChineseDefault ? (GMapProvider)GMapProviders.BingSatelliteMap : GMapProviders.GoogleSatelliteMap);
-
-                int index = GMapProviders.List.IndexOf(provider);
-                if (index == -1)
-                    return;
-
-                comboBoxMapType.SelectedIndex = index;
-                if (useChineseDefault && string.IsNullOrEmpty(mapType))
+                try
                 {
-                    CustomMessageBox.Show(
-                        "默认使用必应卫星地图，可在地图类型中更改。",
-                        "默认地图");
+                    var index = GMapProviders.List.FindIndex(x => (x.Name == mapType));
+
+                    if (index != -1) comboBoxMapType.SelectedIndex = index;
+                }
+                catch (Exception ex)
+                {
+                    log.Error(ex);
                 }
             }
-            catch (Exception ex)
+            else
             {
-                log.Error(ex);
+                if (L10N.ConfigLang.IsChildOf(CultureInfo.GetCultureInfo("zh-Hans")))
+                {
+                    CustomMessageBox.Show(
+                        "亲爱的中国用户，为保证地图使用正常，已为您将默认地图自动切换到具有中国特色的【谷歌中国卫星地图】！\r\n与默认【谷歌卫星地图】的区别：使用.cn服务器，加入火星坐标修正\r\n如果您所在的地区仍然无法使用，天书同时推荐必应或高德地图，其它地图由于没有加入坐标修正功能，为确保飞行安全，请谨慎选择",
+                        "默认地图已被切换");
+
+                    try
+                    {
+                        var index = GMapProviders.List.FindIndex(x => (x.Name == "谷歌中国卫星地图"));
+
+                        if (index != -1) comboBoxMapType.SelectedIndex = index;
+                    }
+                    catch (Exception ex)
+                    {
+                        log.Error(ex);
+                    }
+                }
+                else
+                {
+                    mapType = "GoogleSatelliteMap";
+                    // set default
+                    try
+                    {
+                        var index = GMapProviders.List.FindIndex(x => (x.Name == mapType));
+
+                        if (index != -1) comboBoxMapType.SelectedIndex = index;
+                    }
+                    catch (Exception ex)
+                    {
+                        log.Error(ex);
+                    }
+                }
             }
         }
 

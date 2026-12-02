@@ -582,8 +582,12 @@
   <data name="CB_tuning.Size" type="System.Drawing.Size, System.Drawing">
     <value>48, 16</value>
   </data>
-  <data name="CB_tuning.Text" xml:space="preserve"><value>调参</value></data>
-  <data name="CB_tuning.ToolTip" xml:space="preserve"><value>显示调参曲线，用于比较目标姿态与实际姿态。</value></data>
+  <data name="CB_tuning.Text" xml:space="preserve">
+    <value>调试</value>
+  </data>
+  <data name="CB_tuning.ToolTip" xml:space="preserve">
+    <value>显示调试图表，咬合目标高度和实际高度</value>
+  </data>
   <data name="panel1.Location" type="System.Drawing.Point, System.Drawing">
     <value>1, 429</value>
   </data>

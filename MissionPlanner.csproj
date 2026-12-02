@@ -810,16 +810,6 @@
     <Content Include="mavextra.py">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <EmbeddedResource Include="Resources\Appearance\built-in-mission-planner.ico;Resources\Appearance\built-in-titan-planner.ico;Resources\Appearance\built-in-mfe.ico;Resources\Appearance\built-in-mfe.jpg">
-      <LogicalName>MissionPlanner.Appearance.%(Filename)%(Extension)</LogicalName>
-    </EmbeddedResource>
-    <Content Include="Resources\Appearance\NOTICE.txt">
-      <TargetPath>Appearance-NOTICE.txt</TargetPath>
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="COPYING.txt">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
     <Content Include="mpdesktop.ico">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
@@ -1244,14 +1234,6 @@
   <ItemGroup>
     <EmbeddedResource Include="Plugins\example23-switch.resx" />
     <EmbeddedResource Include="Resources\DefaultQuickViewSettings.csv" />
-    <EmbeddedResource Include="Resources\LocalizedBrandLogo.png" />
-    <EmbeddedResource Include="Resources\ToolbarBrand\ArduPilot.png;Resources\ToolbarBrand\MfeLightToolbar.png;Resources\ToolbarBrand\MfeDarkToolbar.png;Resources\TD_MP_light.png;Resources\TD_MP.png">
-      <LogicalName>MissionPlanner.Resources.ToolbarBrand.%(Filename)%(Extension)</LogicalName>
-    </EmbeddedResource>
-    <Content Include="Resources\ToolbarBrand\NOTICE.txt">
-      <TargetPath>ToolbarBrand-NOTICE.txt</TargetPath>
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Update="Properties\Resources.resx">

@@ -21,7 +21,6 @@ namespace MissionPlanner.Controls
 
         private MAVLinkInterface _mav;
         private MAVFtp _mavftp;
-        private int directoryListingRequest;
 
         public MavFTPUI() : this(MainV2.comPort)
         {
@@ -91,7 +90,7 @@ namespace MissionPlanner.Controls
                 rootNode = new TreeNode(info.Name, 0, 0);
                 rootNode.Tag = info;
                 rootDirs = await info.GetDirectories().ConfigureAwait(true);
-                PopulateDirectories(rootDirs, rootNode);
+                await PopulateDirectories(rootDirs, rootNode).ConfigureAwait(true);
                 treeView1.Nodes.Add(rootNode);
             }
             /*
@@ -100,7 +99,7 @@ namespace MissionPlanner.Controls
             {
                 rootNode = new TreeNode("@ROMFS", 0, 0);
                 rootNode.Tag = info;
-                PopulateDirectories(await info.GetDirectories().ConfigureAwait(true), rootNode);
+                await PopulateDirectories(await info.GetDirectories().ConfigureAwait(true), rootNode).ConfigureAwait(true);
                 treeView1.Nodes.Add(rootNode);
             }
             */
@@ -110,7 +109,7 @@ namespace MissionPlanner.Controls
             {
                 rootNode = new TreeNode("@SYS", 0, 0);
                 rootNode.Tag = info;
-                PopulateDirectories(await info.GetDirectories().ConfigureAwait(true), rootNode);
+                await PopulateDirectories(await info.GetDirectories().ConfigureAwait(true), rootNode).ConfigureAwait(true);
                 treeView1.Nodes.Add(rootNode);
             }
             
@@ -128,14 +127,18 @@ namespace MissionPlanner.Controls
             TreeView1_NodeMouseClick(this, new TreeNodeMouseClickEventArgs(rootNode, MouseButtons.Left, 1, 1, 1));
         }
 
-        private void PopulateDirectories(DirectoryInfo[] subDirs, TreeNode nodeToAddTo)
+        private async Task PopulateDirectories(DirectoryInfo[] subDirs,
+            TreeNode nodeToAddTo)
         {
+            List<TreeNode> info = new List<TreeNode>();
+            TreeNode aNode;
             foreach (DirectoryInfo subDir in subDirs)
             {
-                var node = new TreeNode(subDir.Name, 0, 0);
-                node.Tag = subDir;
-                node.ImageKey = "folder";
-                nodeToAddTo.Nodes.Add(node);
+                aNode = new TreeNode(subDir.Name, 0, 0);
+                aNode.Tag = subDir;
+                aNode.ImageKey = "folder";
+                nodeToAddTo.Nodes.Add(aNode);
+                info.Add(aNode);
             }
         }
 
@@ -153,7 +156,6 @@ namespace MissionPlanner.Controls
             if (e.Node == null)
                 return;
 
-            int request = ++directoryListingRequest;
             TreeNode newSelected = e.Node;
             listView1.Items.Clear();
             DirectoryInfo nodeDirInfo = (DirectoryInfo)newSelected.Tag;
@@ -161,21 +163,17 @@ namespace MissionPlanner.Controls
             ListViewItem item = null;
 
             var dirs = await nodeDirInfo.GetDirectories().ConfigureAwait(true);
-            var files = await nodeDirInfo.GetFiles().ConfigureAwait(true);
-
-            // A newer selection owns the tree and file list, even if an older listing finishes later.
-            if (request != directoryListingRequest || IsDisposed || Disposing)
-                return;
 
             newSelected.Nodes.Clear();
-            PopulateDirectories(dirs, newSelected);
+
+            await PopulateDirectories(dirs, newSelected).ConfigureAwait(true);
 
             foreach (DirectoryInfo dir in dirs)
             {
                 item = new ListViewItem(dir.Name, 0);
                 subItems = new ListViewItem.ListViewSubItem[]
                 {
-                    new ListViewItem.ListViewSubItem(item, UiText.Translate("Directory")),
+                    new ListViewItem.ListViewSubItem(item, "Directory"),
                     new ListViewItem.ListViewSubItem(item, "".ToString()),
                     new ListViewItem.ListViewSubItem(item, ModifiedString(dir.ModifiedUtc))
                 };
@@ -184,12 +182,12 @@ namespace MissionPlanner.Controls
                 listView1.Items.Add(item);
             }
 
-            foreach (var file in files)
+            foreach (var file in await nodeDirInfo.GetFiles())
             {
                 item = new ListViewItem(file.Name, 1);
                 subItems = new ListViewItem.ListViewSubItem[]
                 {
-                    new ListViewItem.ListViewSubItem(item, UiText.Translate("File")),
+                    new ListViewItem.ListViewSubItem(item, "File"),
                     new ListViewItem.ListViewSubItem(item, file.Size.ToSizeUnits()),
                     new ListViewItem.ListViewSubItem(item, ModifiedString(file.ModifiedUtc))
                 };
@@ -732,33 +730,33 @@ namespace MissionPlanner.Controls
                 try
                 {
                     MavFtpDokan.Unmount(DefaultMountPoint);
-                    btnMountFuse.Text = UiText.Translate("Mount as Drive");
-                    toolStripStatusLabel1.Text = UiText.Translate("FUSE drive unmounted");
+                    btnMountFuse.Text = "Mount as Drive";
+                    toolStripStatusLabel1.Text = "FUSE drive unmounted";
                 }
                 catch (Exception ex)
                 {
                     log.Error("Unmount error", ex);
-                    CustomMessageBox.Show(UiText.Translate("Failed to unmount: ") + ex.Message);
+                    CustomMessageBox.Show("Failed to unmount: " + ex.Message);
                 }
             }
             else
             {
                 // Ask user for mount point
                 string mountPoint = DefaultMountPoint;
-                var dr = InputBox.Show(UiText.Translate("Mount Point"), UiText.Translate("Enter drive letter or path (e.g. M:\\)"), ref mountPoint);
+                var dr = InputBox.Show("Mount Point", "Enter drive letter or path (e.g. M:\\)", ref mountPoint);
                 if (dr != DialogResult.OK)
                     return;
 
                 try
                 {
                     MavFtpDokan.Mount(_mavftp, mountPoint);
-                    btnMountFuse.Text = UiText.Translate("Unmount Drive");
-                    toolStripStatusLabel1.Text = UiText.Translate("FUSE drive mounted at ") + mountPoint;
+                    btnMountFuse.Text = "Unmount Drive";
+                    toolStripStatusLabel1.Text = "FUSE drive mounted at " + mountPoint;
                 }
                 catch (Exception ex)
                 {
                     log.Error("Mount error", ex);
-                    CustomMessageBox.Show(UiText.Translate("Failed to mount: ") + ex.Message + UiText.Translate("\n\nMake sure Dokan driver is installed."));
+                    CustomMessageBox.Show("Failed to mount: " + ex.Message + "\n\nMake sure Dokan driver is installed.");
                 }
             }
         }

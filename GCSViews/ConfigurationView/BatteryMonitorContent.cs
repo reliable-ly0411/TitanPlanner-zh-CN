@@ -1,7 +1,6 @@
 using MissionPlanner.Controls;
 using MissionPlanner.Utilities;
 using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows.Forms;
@@ -44,21 +43,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             startup = true;
 
-            var monitorOptions = ParameterMetaDataRepository.GetParameterOptionsInt(monParam,
-                MainV2.comPort.MAV.cs.firmware.ToString());
-            var displayOptions = monitorOptions.Select(option =>
-            {
-                switch (option.Value)
-                {
-                    case "Analog Current Only":
-                    case "Analog Voltage Only":
-                    case "Analog Voltage and Current":
-                        return new KeyValuePair<int, string>(option.Key, UiText.Translate(option.Value));
-                    default:
-                        return option;
-                }
-            }).ToList();
-            CMB_batmontype.setup(displayOptions, monParam, MainV2.comPort.MAV.param);
+            CMB_batmontype.setup(
+                ParameterMetaDataRepository.GetParameterOptionsInt(monParam,
+                    MainV2.comPort.MAV.cs.firmware.ToString()), monParam, MainV2.comPort.MAV.param);
 
             var capParam = P("CAPACITY");
             if (MainV2.comPort.MAV.param[capParam] != null)
@@ -69,14 +56,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             // BATT2 layout: reuse Battery1 positions for pin combos
             if (_prefix == "BATT2")
             {
+                // Create mAh label for BM2 at same position as label2 in BM1 (316, 47)
                 if (_b2MahLabel == null)
                 {
-                    // Place the current pin label before moving the hardware version label to the voltage row.
-                    label2.Location = label1.Location;
-                    label1.Location = label47.Location;
-                    label1.AutoSize = true;
-                    label2.AutoSize = true;
-
                     _b2MahLabel = new Label
                     {
                         Text = "mAh",
@@ -90,26 +72,72 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                 // hide MP Low Batt Alert for BM2 if no functional diff
                 if (CHK_speechbattery != null) CHK_speechbattery.Visible = false;
-                label47.Visible = false;
-                label1.Text = UiText.Translate("Volt Pin:");
-                label1.Visible = true;
-                label2.Text = UiText.Translate("Curr Pin:");
-                label2.Visible = true;
+                // Hide sensor type UI (not used by BATT2) but reuse its position
+                if (CMB_batmonsensortype != null) CMB_batmonsensortype.Visible = false;
+                var sensorLabelLoc = label47 != null ? label47.Location : new System.Drawing.Point(0, 0);
+                if (label47 != null) label47.Visible = false;
 
+                // Capture original HW Ver label position before reassigning
+                var hwVerLabelLoc = label1 != null ? label1.Location : new System.Drawing.Point(0, 0);
+
+                // Assign Volt Pin label at Sensor label position
+                if (label1 != null)
+                {
+                    label1.Text = UiText.Translate("Volt Pin:");
+                    label1.Location = sensorLabelLoc;
+                    label1.Visible = true;
+                }
+                // Assign Curr Pin label at HW Ver label position
+                if (label2 != null)
+                {
+                    label2.Text = UiText.Translate("Curr Pin:");
+                    label2.Location = hwVerLabelLoc;
+                    label2.Visible = true;
+                }
+
+                // Prepare BATT2 volt pin combo positioned exactly where HW Version sits
                 if (_b2VoltPin == null)
                 {
-                    _b2VoltPin = new MavlinkComboBox();
-                    Controls.Add(_b2VoltPin);
+                    _b2VoltPin = new MavlinkComboBox
+                    {
+                        DropDownStyle = ComboBoxStyle.DropDownList,
+                        DropDownWidth = 200,
+                        Width = 180
+                    };
+                    this.Controls.Add(_b2VoltPin);
                 }
-                if (_b2CurrPin == null)
+                if (CMB_batmonsensortype != null)
                 {
-                    _b2CurrPin = new MavlinkComboBox();
-                    Controls.Add(_b2CurrPin);
+                    // Place Volt Pin combo where Sensor Type combo was
+                    _b2VoltPin.Location = CMB_batmonsensortype.Location;
+                    _b2VoltPin.Size = CMB_batmonsensortype.Size;
+                    _b2VoltPin.Anchor = CMB_batmonsensortype.Anchor;
+                }
+                if (CMB_HWVersion != null)
+                {
+                    // Place Curr Pin combo where HW Version combo was
+                    _b2CurrPin.Location = CMB_HWVersion.Location;
+                    _b2CurrPin.Size = CMB_HWVersion.Size;
+                    _b2CurrPin.Anchor = CMB_HWVersion.Anchor;
+                    CMB_HWVersion.Visible = false;
                 }
 
-                var labelRight = Math.Max(label1.Right + label1.Margin.Right, label2.Right + label2.Margin.Right);
-                SetupBatteryPinCombo(_b2VoltPin, CMB_batmonsensortype, labelRight, P("VOLT_PIN"));
-                SetupBatteryPinCombo(_b2CurrPin, CMB_HWVersion, labelRight, P("CURR_PIN"));
+                // Prepare BATT2 curr pin combo positioned exactly where Sensor Type combo sits
+                if (_b2CurrPin == null)
+                {
+                    _b2CurrPin = new MavlinkComboBox
+                    {
+                        DropDownStyle = ComboBoxStyle.DropDownList,
+                        DropDownWidth = 200,
+                        Width = 180
+                    };
+                    this.Controls.Add(_b2CurrPin);
+                }
+                // CMB_batmonsensortype already hidden above
+
+                // bind to params
+                _b2VoltPin.setup(ParameterMetaDataRepository.GetParameterOptionsInt(P("VOLT_PIN"), MainV2.comPort.MAV.cs.firmware.ToString()), P("VOLT_PIN"), MainV2.comPort.MAV.param);
+                _b2CurrPin.setup(ParameterMetaDataRepository.GetParameterOptionsInt(P("CURR_PIN"), MainV2.comPort.MAV.cs.firmware.ToString()), P("CURR_PIN"), MainV2.comPort.MAV.param);
             }
 
             // preferred names
@@ -209,22 +237,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 CMB_batmonsensortype_SelectedIndexChanged(null, null);
 
             timer1.Start();
-        }
-
-        private void SetupBatteryPinCombo(MavlinkComboBox combo, ComboBox slot, int labelRight, string parameter)
-        {
-            var left = Math.Max(slot.Left, labelRight);
-            combo.SetBounds(left, slot.Top, slot.Right - left, slot.Height);
-            combo.Anchor = slot.Anchor;
-            slot.Visible = false;
-
-            var options = ParameterMetaDataRepository.GetParameterOptionsInt(parameter,
-                MainV2.comPort.MAV.cs.firmware.ToString());
-            combo.setup(options, parameter, MainV2.comPort.MAV.param);
-
-            var widestItem = options.Select(option => TextRenderer.MeasureText(option.Value, combo.Font).Width)
-                .DefaultIfEmpty(0).Max();
-            combo.DropDownWidth = Math.Max(combo.Width, widestItem + SystemInformation.VerticalScrollBarWidth);
         }
 
         public void Deactivate()
@@ -573,8 +585,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             if (startup)
                 return;
 
-            if (!ConfigBatteryMonitoring.TryGetBatteryHardwareSelection(CMB_HWVersion.SelectedItem, CMB_HWVersion.SelectedIndex, out var selection))
-                return;
+            var selection = int.Parse(CMB_HWVersion.Text.Substring(0, 2).Replace(":", ""));
 
             try
             {

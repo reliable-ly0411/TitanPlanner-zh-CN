@@ -88,9 +88,6 @@ namespace MissionPlanner.Utilities
             public string desc = "";
             public int k_format_version;
 
-            // All list-entry fields are values or immutable strings.
-            internal software CopyForLegacyListView() => (software)MemberwiseClone();
-
             public override string ToString()
             {
                 return this.ToJSON();
@@ -257,10 +254,9 @@ namespace MissionPlanner.Utilities
             }
         }
 
-        // The version cache is shared across loader instances; same-key waiters remain per instance.
-        private static readonly object urlcachelock = new object();
-        private readonly Dictionary<string, SemaphoreSlim> urlcacheSem = new Dictionary<string, SemaphoreSlim>();
-        private static readonly Dictionary<string, string> urlcache = new Dictionary<string, string>();
+        object urlcachelock = new object();
+        Dictionary<string, SemaphoreSlim> urlcacheSem = new Dictionary<string, SemaphoreSlim>();
+        static Dictionary<string, string> urlcache = new Dictionary<string, string>();
 
         /// <summary>
         /// Get fw version from firmeware.diydrones.com
@@ -310,27 +306,20 @@ namespace MissionPlanner.Utilities
 
         public string GetAPMVERSIONFile(Uri url)
         {
-            var key = url.AbsoluteUri;
-            SemaphoreSlim semaphore;
             lock (urlcachelock)
-            {
-                if (!urlcacheSem.TryGetValue(key, out semaphore))
-                    urlcacheSem[key] = semaphore = new SemaphoreSlim(1, 1);
-            }
+                if (!urlcacheSem.ContainsKey(url.AbsoluteUri))
+                    urlcacheSem[url.AbsoluteUri] = new SemaphoreSlim(1, 1);
 
-            semaphore.Wait();
+            urlcacheSem[url.AbsoluteUri].Wait();
 
             try
             {
-                string cached;
-                bool hasCached;
                 lock (urlcachelock)
-                    hasCached = urlcache.TryGetValue(key, out cached);
-                if (hasCached)
-                {
-                    log.Info("GetAPMVERSIONFile: using cache " + key);
-                    return cached;
-                }
+                    if (urlcache.ContainsKey(url.AbsoluteUri))
+                    {
+                        log.Info("GetAPMVERSIONFile: using cache " + url.AbsoluteUri);
+                        return urlcache[url.AbsoluteUri];
+                    }
 
                 var client = new HttpClient();
                 client.DefaultRequestHeaders.Add("User-Agent", Settings.Instance.UserAgent);
@@ -348,7 +337,7 @@ namespace MissionPlanner.Utilities
                             log.Info(line);
 
                             lock (urlcachelock)
-                                urlcache[key] = line;
+                                urlcache[url.AbsoluteUri] = line;
 
                             return line;
                         }
@@ -357,7 +346,7 @@ namespace MissionPlanner.Utilities
             }
             finally
             {
-                semaphore.Release();
+                urlcacheSem[url.AbsoluteUri].Release();
             }
 
             throw new TimeoutException();

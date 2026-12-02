@@ -18,197 +18,115 @@ namespace MissionPlanner.Controls
             InitializeComponent();
         }
 
-        private static bool TryGetMonoPcm16Data(Stream stream, out long dataStart, out long dataEnd)
-        {
-            dataStart = dataEnd = 0;
-            long original = stream.Position;
-            try
-            {
-                if (stream.Length - original < 12)
-                    return false;
-
-                using (var reader = new BinaryReader(stream, System.Text.Encoding.ASCII, true))
-                {
-                    const uint Riff = 0x46464952, Wave = 0x45564157, Format = 0x20746D66, Data = 0x61746164;
-                    if (reader.ReadUInt32() != Riff)
-                        return false;
-                    long containerEnd = original + 8L + reader.ReadUInt32();
-                    if (containerEnd < original + 12 || containerEnd > stream.Length || reader.ReadUInt32() != Wave)
-                        return false;
-
-                    bool formatFound = false, dataFound = false;
-                    long first = 0, last = 0;
-                    while (stream.Position < containerEnd)
-                    {
-                        if (containerEnd - stream.Position < 8)
-                            return false;
-                        uint kind = reader.ReadUInt32();
-                        long length = reader.ReadUInt32();
-                        long payload = stream.Position;
-                        long paddedLength = length + (length & 1);
-                        if (paddedLength > containerEnd - payload)
-                            return false;
-
-                        if (kind == Format)
-                        {
-                            if (formatFound || length < 16 || reader.ReadUInt16() != 1 || reader.ReadUInt16() != 1)
-                                return false; // Preserve the historical path for anything other than PCM mono.
-                            uint sampleRate = reader.ReadUInt32(), byteRate = reader.ReadUInt32();
-                            if (sampleRate == 0 || byteRate != 2L * sampleRate ||
-                                reader.ReadUInt16() != 2 || reader.ReadUInt16() != 16)
-                                return false;
-                            if (length != 16 && (length < 18 || reader.ReadUInt16() > length - 18))
-                                return false;
-                            formatFound = true;
-                        }
-                        else if (kind == Data)
-                        {
-                            if (dataFound || (length & 1) != 0)
-                                return false;
-                            first = payload;
-                            last = payload + length;
-                            dataFound = true;
-                        }
-
-                        stream.Position = payload + paddedLength;
-                    }
-
-                    if (!formatFound || !dataFound)
-                        return false;
-                    dataStart = first;
-                    dataEnd = last;
-                    return true;
-                }
-            }
-            catch (EndOfStreamException)
-            {
-                return false;
-            }
-            finally
-            {
-                stream.Position = original;
-            }
-        }
-
         private void BUT_runwav_Click(object sender, EventArgs e)
         {
+            Utilities.FFT2 fft = new FFT2();
+
             using (OpenFileDialog ofd = new OpenFileDialog())
             {
                 ofd.Filter = "*.wav|*.wav";
 
-                if (ofd.ShowDialog() != DialogResult.OK || !File.Exists(ofd.FileName))
+                ofd.ShowDialog();
+
+                if (!File.Exists(ofd.FileName))
                     return;
+
+                var st = File.OpenRead(ofd.FileName);
+
+                int bins = (int)NUM_bins.Value;
+
+                List<double[]> avg = new List<double[]>
+                {
+                    new double[1 << bins]
+                };
+                Color[] color = new Color[]
+                    { Color.Red, Color.Green, Color.Black, Color.Violet, Color.Blue, Color.Orange };
 
                 int hz = 8000;
-                if (InputBox.Show(UiText.Translate("fft sample rate"), UiText.Translate("nter source file sample rate"), ref hz) != DialogResult.OK)
-                    return;
+                InputBox.Show(UiText.Translate("fft sample rate"), UiText.Translate("nter source file sample rate"), ref hz);
 
-                Utilities.FFT2 fft = new FFT2();
-                using (var st = File.OpenRead(ofd.FileName))
+                double[] buffer = new double[1 << bins];
+
+                int a = 0;
+                int samples = 0;
+
+                while (st.Position < st.Length)
                 {
-                    bool monoPcm = TryGetMonoPcm16Data(st, out long dataStart, out long dataEnd);
-                    if (monoPcm)
-                        st.Position = dataStart;
-                    else
-                        dataEnd = st.Length; // Keep the existing raw path for unrecognized input.
+                    byte[] temp = new byte[2];
+                    var read = st.Read(temp, 0, temp.Length);
 
-                    int bins = (int)NUM_bins.Value;
+                    var val = (double)BitConverter.ToInt16(temp, 0);
 
-                    List<double[]> avg = new List<double[]>
+                    buffer[a] = val;
+
+                    a++;
+
+                    if (a == (1 << bins))
                     {
-                        new double[1 << bins]
-                    };
-                    Color[] color = new Color[]
-                        { Color.Red, Color.Green, Color.Black, Color.Violet, Color.Blue, Color.Orange };
+                        samples++;
 
-                    double[] buffer = new double[1 << bins];
+                        var fftanswer = fft.rin(buffer, (uint)bins, indB);
 
-                    int a = 0;
-                    int samples = 0;
+                        var freqt = fft.FreqTable(buffer.Length, hz);
 
-                    while (st.Position < dataEnd)
-                    {
-                        byte[] temp = new byte[2];
-                        var read = st.Read(temp, 0, temp.Length);
-                        if (monoPcm && read != temp.Length)
-                            break;
+                        ZedGraph.PointPairList ppl = new ZedGraph.PointPairList();
 
-                        var val = (double)BitConverter.ToInt16(temp, 0);
-
-                        buffer[a] = val;
-
-                        a++;
-
-                        if (a == (1 << bins))
+                        for (int b = 0; b < fftanswer.Length; b++)
                         {
-                            samples++;
-
-                            var fftanswer = fft.rin(buffer, (uint)bins, indB);
-
-                            var freqt = fft.FreqTable(buffer.Length, hz);
-
-                            ZedGraph.PointPairList ppl = new ZedGraph.PointPairList();
-
-                            for (int b = 0; b < fftanswer.Length; b++)
-                            {
-                                ppl.Add(freqt[b], fftanswer[b]);
-                            }
-
-                            double xMin, xMax, yMin, yMax;
-
-                            var curve = new LineItem("FFT", ppl, Color.Red, SymbolType.Diamond);
-
-                            curve.GetRange(out xMin, out xMax, out yMin, out yMax, true, false, zedGraphControl1.GraphPane);
-
-                            zedGraphControl1.GraphPane.XAxis.Title.Text = UiText.Translate("Freq Hz");
-                            zedGraphControl1.GraphPane.YAxis.Title.Text = UiText.Translate("Amplitude");
-                            zedGraphControl1.GraphPane.Title.Text = "FFT - " + hz;
-                            zedGraphControl1.GraphPane.Y2Axis.IsVisible = true;
-                            zedGraphControl1.GraphPane.CurveList.Clear();
-                            zedGraphControl1.GraphPane.CurveList.Add(curve);
-
-                            for (int b = 0; b < (1 << bins) / 2; b++)
-                            {
-                                avg[0][b] = avg[0][b] * (1.0 - (1.0 / samples)) + fftanswer[b] * (1.0 / samples);
-                            }
-
-                            // 0 out all data befor cutoff
-                            for (int b = 0; b < 1 << bins / 2; b++)
-                            {
-                                if (freqt[b] < (double)NUM_startfreq.Value)
-                                {
-                                    avg[0][b] = 0;
-                                    continue;
-                                }
-
-                                break;
-                            }
-
-                            ppl = new ZedGraph.PointPairList(freqt, avg[0]);
-                            curve = new LineItem("Avg", ppl, color[1], SymbolType.None) { IsY2Axis = true };
-                            zedGraphControl1.GraphPane.CurveList.Add(curve);
-
-                            zedGraphControl1.AxisChange();
-                            zedGraphControl1.Invalidate();
-
-                            zedGraphControl1.Refresh();
-
-                            // 50% overlap
-                            int rewind = (1 << bins) / 2;
-                            if (monoPcm)
-                                rewind -= rewind & 1; // A PCM16 frame is two bytes.
-                            st.Seek(-rewind, SeekOrigin.Current);
-                            a = 0;
-                            buffer = new double[buffer.Length];
+                            ppl.Add(freqt[b], fftanswer[b]);
                         }
-                    }
 
-                    tableLayoutPanel1.Controls.Add(zedGraphControl1);
-                    SetScale(new[]
-                    {
-                        zedGraphControl1
-                    });
+                        double xMin, xMax, yMin, yMax;
+
+                        var curve = new LineItem("FFT", ppl, Color.Red, SymbolType.Diamond);
+
+                        curve.GetRange(out xMin, out xMax, out yMin, out yMax, true, false, zedGraphControl1.GraphPane);
+
+                        zedGraphControl1.GraphPane.XAxis.Title.Text = UiText.Translate("Freq Hz");
+                        zedGraphControl1.GraphPane.YAxis.Title.Text = UiText.Translate("Amplitude");
+                        zedGraphControl1.GraphPane.Title.Text = "FFT - " + hz;
+                        zedGraphControl1.GraphPane.Y2Axis.IsVisible = true;
+                        zedGraphControl1.GraphPane.CurveList.Clear();
+                        zedGraphControl1.GraphPane.CurveList.Add(curve);
+
+                        for (int b = 0; b < (1 << bins) / 2; b++)
+                        {
+                            avg[0][b] = avg[0][b] * (1.0 - (1.0 / samples)) + fftanswer[b] * (1.0 / samples);
+                        }
+
+                        // 0 out all data befor cutoff
+                        for (int b = 0; b < 1 << bins / 2; b++)
+                        {
+                            if (freqt[b] < (double)NUM_startfreq.Value)
+                            {
+                                avg[0][b] = 0;
+                                continue;
+                            }
+
+                            break;
+                        }
+
+                        ppl = new ZedGraph.PointPairList(freqt, avg[0]);
+                        curve = new LineItem("Avg", ppl, color[1], SymbolType.None) { IsY2Axis = true };
+                        zedGraphControl1.GraphPane.CurveList.Add(curve);
+
+                        zedGraphControl1.AxisChange();
+                        zedGraphControl1.Invalidate();
+
+                        zedGraphControl1.Refresh();
+
+                        // 50% overlap
+                        st.Seek(-(1 << bins) / 2, SeekOrigin.Current);
+                        a = 0;
+                        buffer = new double[buffer.Length];
+                    }
                 }
+
+                tableLayoutPanel1.Controls.Add(zedGraphControl1);
+                SetScale(new[]
+                {
+                    zedGraphControl1
+                });
             }
         }
 

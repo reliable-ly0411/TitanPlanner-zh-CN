@@ -164,7 +164,7 @@ namespace MissionPlanner.Joystick
             label14.Text += " " + MainV2.comPort.MAV.cs.firmware.ToString();
 
             // how often the joystick is read and sent, for every joystick, taking effect at once
-            rateLabel = new Label { AutoSize = true, Text = UiText.Translate("Send Rate (Hz)") };
+            rateLabel = new Label { AutoSize = true, Text = "Send Rate (Hz)" };
             rateBox = new NumericUpDown
             {
                 Minimum = JoystickBase.MinRateHz,
@@ -181,20 +181,20 @@ namespace MissionPlanner.Joystick
             Controls.AddRange(new Control[] { rateLabel, rateBox });
 
             // the groups, filled before they go on the page so it lays them out once
-            inputsGroup = CreateGroup(UiText.Translate("Joystick inputs"));
+            inputsGroup = CreateGroup("Joystick inputs");
             inputsInfo = new Label { AutoSize = true, Location = new Point(8, 20) };
-            inputsButtonsLabel = new Label { AutoSize = true, Text = UiText.Translate("Buttons") };
+            inputsButtonsLabel = new Label { AutoSize = true, Text = "Buttons" };
             inputsButtons = new ButtonGrid();
             inputsGroup.Controls.AddRange(new Control[] { inputsInfo, inputsButtonsLabel, inputsButtons });
 
-            channelsGroup = CreateGroup(UiText.Translate("RC channels"));
+            channelsGroup = CreateGroup("RC channels");
 
-            buttonsGroup = CreateGroup(UiText.Translate("Buttons"));
+            buttonsGroup = CreateGroup("Buttons");
             buttonsInfo = new Label
             {
                 AutoSize = true,
                 Location = new Point(ButtonNameX, 20),
-                Text = UiText.Translate("Shown once the joystick is found.")
+                Text = "Shown once the joystick is found."
             };
             buttonsHeadings = new[]
             {
@@ -376,7 +376,7 @@ namespace MissionPlanner.Joystick
             inputsInfo.MaximumSize = new Size(rowWidth, 0);
             inputsInfo.Text = reader != null
                 ? "Move a control to see which input it is. Choose the name in brackets for an RC channel."
-                : UiText.Translate("Joystick not found. Plug it in, then choose it above.");
+                : "Joystick not found. Plug it in, then choose it above.";
 
             var y = inputsInfo.Top + inputsInfo.PreferredSize.Height + 8;
             var axes = new List<KeyValuePair<joystickaxis, string>>();

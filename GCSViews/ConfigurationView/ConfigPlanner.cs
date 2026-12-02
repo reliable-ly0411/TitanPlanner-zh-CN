@@ -26,8 +26,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private GroupColumnsPanel layoutRoot;
         private readonly CheckBox CHK_startFullscreen;
 
-        internal Control SettingsLayoutRoot => layoutRoot;
-
         public ConfigPlanner()
         {
             startup = true;
@@ -41,33 +39,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             CHK_startFullscreen.CheckedChanged += CHK_startFullscreen_CheckedChanged;
 
             InitializeComponent();
-            AddCustomSpeechTemplateHelp(CHK_speechcustom);
-            CMB_distunits.Format += FormatUnit;
-            CMB_speedunits.Format += FormatUnit;
-            CMB_altunits.Format += FormatUnit;
-            CMB_theme.Format += (sender, e) =>
-            {
-                if (e.ListItem is string filename)
-                    e.Value = FormatThemeCaption(filename);
-            };
-            CMB_theme.DropDown += (sender, e) =>
-            {
-                SizeThemeDropDown(CMB_theme);
-                PlaceDropDownWithinWorkingArea(CMB_theme);
-            };
-            CMB_osdcolor.DropDown += (sender, e) =>
-            {
-                if (CultureInfo.CurrentUICulture.Name != "zh-CN")
-                    return;
-
-                SizeHudColorDropDown(CMB_osdcolor);
-                PlaceDropDownWithinWorkingArea(CMB_osdcolor);
-            };
-            CMB_mapCache.Format += (sender, e) =>
-            {
-                if (e.ListItem is string key)
-                    e.Value = UiText.Translate(key);
-            };
             // Format display text only; SelectedItem remains the original enum.
             CMB_Layout.Format += (sender, e) => e.Value = UiText.Translate(e.ListItem.ToString());
             CMB_severity.Format += (sender, e) => e.Value = UiText.Translate(e.ListItem.ToString());
@@ -95,18 +66,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             CMB_severity.Items.Add(SeverityLevel.Info);
             CMB_severity.Items.Add(SeverityLevel.Debug);
 
-            if (string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.Ordinal))
-                cmb_secondarydisplaystyle.Format += (sender, e) =>
-                {
-                    switch (e.ListItem as string)
-                    {
-                        case "Normal": e.Value = "\u6b63\u5e38\u663e\u793a"; break;
-                        case "Transparent": e.Value = "\u534a\u900f\u660e\u663e\u793a"; break;
-                        case "Hidden": e.Value = "\u9690\u85cf"; break;
-                    }
-                };
             cmb_secondarydisplaystyle.DataSource = Enum.GetNames(typeof(Maps.GMapMarkerBase.InactiveDisplayStyleEnum));
-            cmb_secondarydisplaystyle.SelectedItem = Maps.GMapMarkerBase.InactiveDisplayStyle.ToString();
+            cmb_secondarydisplaystyle.Text = Maps.GMapMarkerBase.InactiveDisplayStyle.ToString();
 
             BuildLayout();
         }
@@ -114,18 +75,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private void BuildLayout()
         {
             SuspendLayout();
-            try
-            {
-                BuildLayoutContents();
-            }
-            finally
-            {
-                ResumeLayout(true);
-            }
-        }
 
-        private void BuildLayoutContents()
-        {
             layoutRoot = new GroupColumnsPanel
             {
                 Name = "layoutRoot",
@@ -135,51 +85,21 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 Margin = new Padding(0)
             };
 
-            layoutRoot.SuspendLayout();
-            try
-            {
-                layoutRoot.Controls.Add(CreateConnectivityGroup());
-                layoutRoot.Controls.Add(CreateLayoutAndAppearanceGroup());
-                layoutRoot.Controls.Add(CreateMapAndDisplayGroup());
-                layoutRoot.Controls.Add(CreateTelemetryGroup());
-                layoutRoot.Controls.Add(CreateUnitsGroup());
-                layoutRoot.Controls.Add(CreateSpeechAndAudioGroup());
-                layoutRoot.Controls.Add(CreateUpdatesGroup());
-                layoutRoot.Controls.Add(CreateConfigurationGroup());
-#if !LIB
-                layoutRoot.Controls.Add(CreateDesktopAppearanceGroup());
-                layoutRoot.Controls.Add(new ToolbarBrandGroupBox
-                {
-                    Text = UiText.Translate(CultureInfo.CurrentUICulture.Name.StartsWith("zh-", StringComparison.Ordinal)
-                        ? "顶栏品牌标志" : "Toolbar brand")
-                });
-#endif
-                layoutRoot.Controls.Add(CreateKeyboardShortcutsGroup());
+            layoutRoot.Controls.Add(CreateConnectivityGroup());
+            layoutRoot.Controls.Add(CreateLayoutAndAppearanceGroup());
+            layoutRoot.Controls.Add(CreateMapAndDisplayGroup());
+            layoutRoot.Controls.Add(CreateTelemetryGroup());
+            layoutRoot.Controls.Add(CreateUnitsGroup());
+            layoutRoot.Controls.Add(CreateSpeechAndAudioGroup());
+            layoutRoot.Controls.Add(CreateUpdatesGroup());
+            layoutRoot.Controls.Add(CreateConfigurationGroup());
+            layoutRoot.Controls.Add(CreateKeyboardShortcutsGroup());
 
-                PrepareLayoutControls(layoutRoot);
-                Controls.Clear();
-                Controls.Add(layoutRoot);
-            }
-            finally
-            {
-                layoutRoot.ResumeLayout(true);
-            }
-        }
+            PrepareLayoutControls(layoutRoot);
+            Controls.Clear();
+            Controls.Add(layoutRoot);
 
-        private void ReloadSettingsLayout()
-        {
-            bool wasStartingUp = startup;
-            startup = true;
-            try
-            {
-                // The page host owns visibility. Rebuilding controls must not leave the active tab hidden.
-                BuildLayout();
-                ThemeManager.ApplyThemeTo(this);
-            }
-            finally
-            {
-                startup = wasStartingUp;
-            }
+            ResumeLayout(true);
         }
 
         /// <summary>
@@ -256,30 +176,18 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private static void PrepareLayoutControls(Control parent)
         {
-            if (!parent.HasChildren)
-                return;
-
-            // Apply sibling sizing and anchoring before laying out their parent.
-            parent.SuspendLayout();
-            try
+            foreach (Control child in parent.Controls)
             {
-                foreach (Control child in parent.Controls)
+                if (child is Label || child is CheckBox || child is RadioButton)
+                    child.AutoSize = true;
+                if (child is Button button)
                 {
-                    if (child is Label || child is CheckBox || child is RadioButton)
-                        child.AutoSize = true;
-                    if (child is Button button)
-                    {
-                        button.AutoSize = true;
-                        button.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-                    }
-                    if (child is ComboBox || child is TextBox)
-                        child.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-                    PrepareLayoutControls(child);
+                    button.AutoSize = true;
+                    button.AutoSizeMode = AutoSizeMode.GrowAndShrink;
                 }
-            }
-            finally
-            {
-                parent.ResumeLayout(true);
+                if (child is ComboBox || child is TextBox)
+                    child.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+                PrepareLayoutControls(child);
             }
         }
 
@@ -337,90 +245,45 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             var group = CreateGroupBox($"{label5.Text} / {label4.Text}");
             var table = CreateTableLayout(3);
-            // Measure the option rows at their own preferred height, not at the previous filled height.
-            table.Dock = DockStyle.Top;
 
-            table.SuspendLayout();
-            try
-            {
-                table.Controls.Add(label5, 0, 0);
-                table.Controls.Add(CMB_Layout, 1, 0);
-                table.SetColumnSpan(CMB_Layout, 2);
+            table.Controls.Add(label5, 0, 0);
+            table.Controls.Add(CMB_Layout, 1, 0);
+            table.SetColumnSpan(CMB_Layout, 2);
 
-                table.Controls.Add(label4, 0, 1);
-                table.Controls.Add(CMB_theme, 1, 1);
-                table.Controls.Add(BUT_themecustom, 2, 1);
+            table.Controls.Add(label4, 0, 1);
+            table.Controls.Add(CMB_theme, 1, 1);
+            table.Controls.Add(BUT_themecustom, 2, 1);
 
-                table.Controls.Add(label93, 0, 2);
-                table.Controls.Add(CMB_language, 1, 2);
-                table.SetColumnSpan(CMB_language, 2);
+            table.Controls.Add(label93, 0, 2);
+            table.Controls.Add(CMB_language, 1, 2);
+            table.SetColumnSpan(CMB_language, 2);
 
-                table.Controls.Add(label94, 0, 3);
-                table.Controls.Add(CMB_osdcolor, 1, 3);
-                table.SetColumnSpan(CMB_osdcolor, 2);
+            table.Controls.Add(label94, 0, 3);
+            table.Controls.Add(CMB_osdcolor, 1, 3);
+            table.SetColumnSpan(CMB_osdcolor, 2);
 
-                var severityLabel = new Label { AutoSize = true, Text = UiText.Translate("Severity") };
-                table.Controls.Add(severityLabel, 0, 4);
-                table.Controls.Add(CMB_severity, 1, 4);
-                table.SetColumnSpan(CMB_severity, 2);
+            var severityLabel = new Label { AutoSize = true, Text = UiText.Translate("Severity") };
+            table.Controls.Add(severityLabel, 0, 4);
+            table.Controls.Add(CMB_severity, 1, 4);
+            table.SetColumnSpan(CMB_severity, 2);
 
-                table.Controls.Add(label8, 0, 5);
-                table.SetColumnSpan(label8, 3);
+            table.Controls.Add(label8, 0, 5);
+            table.SetColumnSpan(label8, 3);
 
-                var optionsFlow = CreateWrapFlow();
-                optionsFlow.Controls.Add(chk_analytics);
-                optionsFlow.Controls.Add(CHK_beta);
-                optionsFlow.Controls.Add(CHK_Password);
-                optionsFlow.Controls.Add(CHK_params_bg);
-                optionsFlow.Controls.Add(CHK_AutoParamCommit);
-                optionsFlow.Controls.Add(chk_slowMachine);
-                optionsFlow.Controls.Add(CHK_startFullscreen);
-                optionsFlow.Controls.Add(FirmwareListSettings.CreateToggle());
-                table.Controls.Add(optionsFlow, 0, 6);
-                table.SetColumnSpan(optionsFlow, 3);
-            }
-            finally
-            {
-                table.ResumeLayout(true);
-            }
+            var optionsFlow = CreateWrapFlow();
+            optionsFlow.Controls.Add(chk_analytics);
+            optionsFlow.Controls.Add(CHK_beta);
+            optionsFlow.Controls.Add(CHK_Password);
+            optionsFlow.Controls.Add(CHK_params_bg);
+            optionsFlow.Controls.Add(CHK_AutoParamCommit);
+            optionsFlow.Controls.Add(chk_slowMachine);
+            optionsFlow.Controls.Add(CHK_startFullscreen);
+            table.Controls.Add(optionsFlow, 0, 6);
+            table.SetColumnSpan(optionsFlow, 3);
 
             group.Controls.Add(table);
             return group;
         }
-
-#if !LIB
-        private Control CreateDesktopAppearanceGroup()
-        {
-            var group = CreateGroupBox("Window icon and startup image");
-            group.Name = "desktopAppearanceGroup";
-            group.Controls.Add(new ConfigAppearance(embedded: true));
-            return group;
-        }
-
-        private sealed class ToolbarBrandGroupBox : GroupBox
-        {
-            private readonly ConfigToolbarBrand brand = new ConfigToolbarBrand();
-
-            public ToolbarBrandGroupBox()
-            {
-                AutoSize = true;
-                AutoSizeMode = AutoSizeMode.GrowAndShrink;
-                Padding = new Padding(10);
-                Margin = new Padding(5);
-                Controls.Add(brand);
-            }
-
-            public override Size GetPreferredSize(Size proposedSize)
-            {
-                var size = base.GetPreferredSize(proposedSize);
-                var content = DisplayRectangle;
-                // The column width is pinned before measuring the group. Include any wrapped rows.
-                var brandSize = brand.GetPreferredSize(new Size(Math.Max(1, content.Width), 0));
-                size.Height = content.Top + brandSize.Height + Padding.Bottom;
-                return size;
-            }
-        }
-#endif
 
         private Control CreateConfigurationGroup()
         {
@@ -453,161 +316,43 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         /// The keyboard shortcuts, by where they work, read from their [KeyboardShortcut] declarations: a shortcut
         /// added or changed in the code shows here as it is.
         /// </summary>
-        private static readonly Dictionary<string, string> ShortcutHelpChinese = new Dictionary<string, string>(StringComparer.Ordinal)
-        {
-            ["Keyboard Shortcuts"] = "键盘快捷键",
-            ["Everywhere"] = "全局",
-            ["FLY screen"] = "飞行数据页",
-            ["PLAN screen"] = "航线规划页",
-            ["Parameter pages"] = "参数页",
-            ["SIMULATION screen"] = "仿真页",
-            ["Install Firmware"] = "固件安装页",
-            ["Survey (Grid)"] = "测绘（网格）",
-            ["Log Browser"] = "日志浏览器",
-            ["Open the FLY screen"] = "打开飞行数据页",
-            ["Open the PLAN screen"] = "打开航线规划页",
-            ["Open the CONFIG screen"] = "打开配置／调试页",
-            ["Download the parameters again and reload the screen"] = "重新读取参数并刷新页面",
-            ["Connect or disconnect"] = "连接或断开",
-            ["Open the Tools window"] = "打开工具窗口",
-            ["Send the vehicle's position out as NMEA"] = "打开 NMEA 输出设置窗口",
-            ["Open the DevOps tools"] = "打开开发运维工具",
-            ["Open the spectrogram"] = "打开频谱图",
-            ["Open the plugin manager"] = "打开插件管理器",
-            ["Reboot the autopilot"] = "重启飞控",
-            ["Open the connection without downloading the parameters"] = "连接但不下载参数",
-            ["Open the propagation settings"] = "打开地图叠加层设置",
-            ["Open the map cache"] = "打开地图缓存",
-            ["Have the autopilot save its parameters to storage"] = "让飞控将参数写入存储",
-            ["Ask the camera for its information and start its video stream"] = "读取相机信息并启动视频流",
-            ["Play or pause the log being played back"] = "播放或暂停当前日志",
-            ["Speed the log playback up"] = "加快日志回放",
-            ["Slow the log playback down"] = "减慢日志回放",
-            ["Open the tab at that place along the tabs (0 for the tenth)"] = "打开对应序号的标签页（0 对应第十项）",
-            ["Swap the 3D map between FPV and the chase view"] = "在第一人称与跟随视角之间切换 3D 地图",
-            ["Show or hide the HUD over the video (the Video tab's HUD Overlay)"] = "显示或隐藏视频上的抬头显示（视频页的 HUD 叠加）",
-            ["Preview the local plan in 2D and 3D"] = "预览本地计划的二维与三维视图",
-            ["Switch the maps' GDI drawing on or off"] = "切换地图 GDI 绘制",
-            ["Load a mission file"] = "打开任务文件",
-            ["Save the mission to a file"] = "将任务保存为文件",
-            ["Undo the last change to the plan"] = "撤销上一次规划更改",
-            ["Write the mission to the vehicle, fast"] = "快速写入任务到飞行器",
-            ["Read the mission from the vehicle"] = "从飞行器读取任务",
-            ["Write the mission to the vehicle"] = "将任务写入飞行器",
-            ["Write the changed parameters"] = "写入更改过的参数",
-            ["Start a swarm of separate simulated copters"] = "启动相互独立的多旋翼编队仿真",
-            ["Start a swarm of simulated vehicles, each following the one before"] = "启动逐一跟随前机的编队仿真",
-            ["Install the PX4 firmware"] = "安装 PX4 固件",
-            ["List the development (latest) firmware"] = "列出最新开发版固件",
-            ["Load a survey grid"] = "打开测绘网格",
-            ["Save the survey grid"] = "保存测绘网格",
-            ["Go to a line"] = "跳转到指定行",
-        };
-
-        private static string ShortcutHelpText(string source, bool enhancedChinese, string separator)
-        {
-            if (!enhancedChinese)
-                return UiText.Translate(source);
-            return ShortcutHelpChinese.TryGetValue(source, out var translated) ? translated + separator + source : source;
-        }
-
         private Control CreateKeyboardShortcutsGroup()
         {
-            bool enhancedChinese = string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.Ordinal);
-            var group = CreateGroupBox("Keyboard Shortcuts");
-            group.Text = ShortcutHelpText("Keyboard Shortcuts", enhancedChinese, " / ");
+            var group = CreateGroupBox(UiText.Translate("Keyboard Shortcuts"));
             group.Tag = GroupColumnsPanel.FullWidth;
             var table = CreateTableLayout(2);
-            // Let the parent grow to the table's preferred height, not the previous filled height.
-            table.Dock = DockStyle.Top;
-            var descriptions = new List<Label>();
-            var keysLabels = new List<Label>();
 
-            // Fill the detached table before measuring it. Each cell add and header span
-            // would otherwise lay out the rows already in the table.
-            table.SuspendLayout();
-            try
+            string scope = null;
+            int row = 0;
+            foreach (var shortcut in KeyboardShortcuts.All)
             {
-                string scope = null;
-                int row = 0;
-                foreach (var shortcut in KeyboardShortcuts.All)
+                if (shortcut.Scope != scope)
                 {
-                    if (shortcut.Scope != scope)
-                    {
-                        scope = shortcut.Scope;
-                        var header = new Label
-                        {
-                            AutoSize = true,
-                            Text = ShortcutHelpText(scope, enhancedChinese, " / "),
-                            Margin = new Padding(3, row == 0 ? 3 : 12, 3, 3)
-                        };
-                        header.Font = new Font(header.Font, FontStyle.Bold);
-                        table.Controls.Add(header, 0, row);
-                        table.SetColumnSpan(header, 2);
-                        row++;
-                    }
-
-                    var keys = new Label
+                    scope = shortcut.Scope;
+                    var header = new Label
                     {
                         AutoSize = true,
-                        Text = shortcut.KeysText,
-                        Margin = new Padding(15, 3, 20, 3)
+                        Text = UiText.Translate(scope),
+                        Margin = new Padding(3, row == 0 ? 3 : 12, 3, 3)
                     };
-                    var description = new Label
-                    {
-                        AutoSize = true,
-                        Text = ShortcutHelpText(shortcut.Description, enhancedChinese, Environment.NewLine)
-                    };
-                    keysLabels.Add(keys);
-                    descriptions.Add(description);
-                    table.Controls.Add(keys, 0, row);
-                    table.Controls.Add(description, 1, row);
+                    header.Font = new Font(header.Font, FontStyle.Bold);
+                    table.Controls.Add(header, 0, row);
+                    table.SetColumnSpan(header, 2);
                     row++;
                 }
-            }
-            finally
-            {
-                table.ResumeLayout(true);
+
+                table.Controls.Add(new Label
+                {
+                    AutoSize = true,
+                    Text = shortcut.KeysText,
+                    Margin = new Padding(15, 3, 20, 3)
+                }, 0, row);
+                table.Controls.Add(new Label { AutoSize = true, Text = UiText.Translate(shortcut.Description) }, 1, row);
+                row++;
             }
 
             group.Controls.Add(table);
-            // All languages must measure long descriptions within the visible settings width.
-            Action constrainDescriptions = () =>
-            {
-                if (group.ClientSize.Width <= 0)
-                    return;
-                int keysWidth = keysLabels.Count == 0 ? 0 : keysLabels.Max(label => label.PreferredWidth + label.Margin.Horizontal);
-                int width = Math.Max(1, group.ClientSize.Width - group.Padding.Horizontal - table.Margin.Horizontal - keysWidth - 6);
-                int firstChanged = descriptions.FindIndex(description => description.MaximumSize.Width != width);
-                if (firstChanged < 0)
-                    return;
-
-                // Avoid laying out the whole shortcut table for each changed description.
-                table.SuspendLayout();
-                try
-                {
-                    for (int i = firstChanged; i < descriptions.Count; i++)
-                        if (descriptions[i].MaximumSize.Width != width)
-                            descriptions[i].MaximumSize = new Size(width, 0);
-                }
-                finally
-                {
-                    table.ResumeLayout(true);
-                }
-            };
-            group.SizeChanged += (sender, args) => constrainDescriptions();
-            constrainDescriptions();
             return group;
-        }
-
-        private static void AddCustomSpeechTemplateHelp(CheckBox control)
-        {
-            if (!string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.Ordinal))
-                return;
-            var tip = new ToolTip();
-            tip.SetToolTip(control, UiText.Translate(
-                "Template variables: {wpn} waypoint, {alt} altitude, {gsp} ground speed. Keep the braces and variable names unchanged."));
-            control.Disposed += (sender, args) => tip.Dispose();
         }
 
         private Control CreateSpeechAndAudioGroup()
@@ -629,18 +374,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             speechFlow.Controls.Add(CHK_speechadsb);
             table.Controls.Add(speechFlow, 0, 1);
 
-            int audioRow = 2;
-#if !LIB
-            if (Environment.OSVersion.Platform == PlatformID.Win32NT &&
-                Type.GetType("Mono.Runtime") == null && Speech.EnhancedSpeechLanguage)
-            {
-                AddChineseVoiceSettings(group, table);
-                audioRow = 4;
-            }
-#endif
             var audioFlow = CreateWrapFlow();
             audioFlow.Controls.Add(BUT_Vario);
-            table.Controls.Add(audioFlow, 0, audioRow);
+            table.Controls.Add(audioFlow, 0, 2);
 
             group.Controls.Add(table);
 
@@ -815,63 +551,52 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             var group = CreateGroupBox("Map & Display");
             var table = CreateTableLayout(3);
 
-            table.SuspendLayout();
-            try
-            {
-                table.Controls.Add(label1, 0, 0);
-                table.Controls.Add(CHK_maprotation, 1, 0);
-                table.SetColumnSpan(CHK_maprotation, 2);
+            table.Controls.Add(label1, 0, 0);
+            table.Controls.Add(CHK_maprotation, 1, 0);
+            table.SetColumnSpan(CHK_maprotation, 2);
 
-                table.Controls.Add(label2, 0, 1);
-                table.Controls.Add(CHK_disttohomeflightdata, 1, 1);
-                table.SetColumnSpan(CHK_disttohomeflightdata, 2);
+            table.Controls.Add(label2, 0, 1);
+            table.Controls.Add(CHK_disttohomeflightdata, 1, 1);
+            table.SetColumnSpan(CHK_disttohomeflightdata, 2);
 
-                table.Controls.Add(label23, 0, 2);
-                table.Controls.Add(NUM_tracklength, 1, 2);
-                table.SetColumnSpan(NUM_tracklength, 2);
+            table.Controls.Add(label23, 0, 2);
+            table.Controls.Add(NUM_tracklength, 1, 2);
+            table.SetColumnSpan(NUM_tracklength, 2);
 
-                table.Controls.Add(label11, 0, 3);
-                table.Controls.Add(num_linelength, 1, 3);
-                table.SetColumnSpan(num_linelength, 2);
+            table.Controls.Add(label11, 0, 3);
+            table.Controls.Add(num_linelength, 1, 3);
+            table.SetColumnSpan(num_linelength, 2);
 
-                table.Controls.Add(label13, 0, 4);
-                table.Controls.Add(CMB_mapCache, 1, 4);
-                table.Controls.Add(BUT_mapCacheDir, 2, 4);
+            table.Controls.Add(label13, 0, 4);
+            table.Controls.Add(CMB_mapCache, 1, 4);
+            table.Controls.Add(BUT_mapCacheDir, 2, 4);
 
-                table.Controls.Add(label9, 0, 5);
-                table.Controls.Add(cmb_secondarydisplaystyle, 1, 5);
-                table.SetColumnSpan(cmb_secondarydisplaystyle, 2);
+            table.Controls.Add(label9, 0, 5);
+            table.Controls.Add(cmb_secondarydisplaystyle, 1, 5);
+            table.SetColumnSpan(cmb_secondarydisplaystyle, 2);
 
-                table.Controls.Add(label10, 0, 6);
-                var iconFlow = CreateWrapFlow();
-                iconFlow.Controls.Add(chk_displaycog);
-                iconFlow.Controls.Add(chk_displayheading);
-                iconFlow.Controls.Add(chk_displaynavbearing);
-                iconFlow.Controls.Add(chk_displayradius);
-                iconFlow.Controls.Add(chk_displaytarget);
-                iconFlow.Controls.Add(chk_displaytooltip);
-                table.Controls.Add(iconFlow, 1, 6);
-                table.SetColumnSpan(iconFlow, 2);
+            table.Controls.Add(label10, 0, 6);
+            var iconFlow = CreateWrapFlow();
+            iconFlow.Controls.Add(chk_displaycog);
+            iconFlow.Controls.Add(chk_displayheading);
+            iconFlow.Controls.Add(chk_displaynavbearing);
+            iconFlow.Controls.Add(chk_displayradius);
+            iconFlow.Controls.Add(chk_displaytarget);
+            iconFlow.Controls.Add(chk_displaytooltip);
+            table.Controls.Add(iconFlow, 1, 6);
+            table.SetColumnSpan(iconFlow, 2);
 
-                var overlaysFlow = CreateWrapFlow();
-                overlaysFlow.Controls.Add(CHK_showairports);
-                overlaysFlow.Controls.Add(chk_shownofly);
-                overlaysFlow.Controls.Add(chk_ADSB);
-                overlaysFlow.Controls.Add(chk_tfr);
-                overlaysFlow.Controls.Add(chk_temp);
-                table.Controls.Add(overlaysFlow, 0, 7);
-                table.SetColumnSpan(overlaysFlow, 3);
+            var overlaysFlow = CreateWrapFlow();
+            overlaysFlow.Controls.Add(CHK_showairports);
+            overlaysFlow.Controls.Add(chk_shownofly);
+            overlaysFlow.Controls.Add(chk_ADSB);
+            overlaysFlow.Controls.Add(chk_tfr);
+            overlaysFlow.Controls.Add(chk_temp);
+            table.Controls.Add(overlaysFlow, 0, 7);
+            table.SetColumnSpan(overlaysFlow, 3);
 
-                table.Controls.Add(label_customicon, 0, 8);
-                table.Controls.Add(BUT_customicon, 1, 8);
-
-                table.Controls.Add(CHK_GDIPlus, 0, 9);
-                table.SetColumnSpan(CHK_GDIPlus, 3);
-            }
-            finally
-            {
-                table.ResumeLayout(true);
-            }
+            table.Controls.Add(label_customicon, 0, 8);
+            table.Controls.Add(BUT_customicon, 1, 8);
 
             group.Controls.Add(table);
             return group;
@@ -949,10 +674,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
 
             CMB_osdcolor.DataSource = Enum.GetNames(typeof(KnownColor));
-            if (CultureInfo.CurrentUICulture.Name == "zh-CN")
-            {
-                SizeHudColorDropDown(CMB_osdcolor);
-            }
 
             // set distance/speed unit states
             CMB_distunits.DataSource = Enum.GetNames(typeof(distances));
@@ -961,7 +682,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             CMB_theme.DataSource = ThemeManager.ThemeNames;
 
-            CMB_theme.SelectedItem = MatchActiveThemeFilename(ThemeManager.ThemeNames, ThemeManager.thmColor.strThemeName);
+            CMB_theme.Text = ThemeManager.thmColor.strThemeName;
 
             num_gcsid.Maximum = uint.MaxValue;
             num_gcsid.Value = MAVLinkInterface.gcssysid;
@@ -1002,9 +723,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             SetCheckboxFromConfig("speecharmenabled", CHK_speecharmdisarm);
             SetCheckboxFromConfig("speechlowspeedenabled", CHK_speechlowspeed);
             SetCheckboxFromConfig("speechadsbenabled", CHK_speechadsb);
-#if !LIB
-            RefreshChineseVoiceSettings();
-#endif
             SetCheckboxFromConfig("beta_updates", CHK_beta);
             SetCheckboxFromConfig("password_protect", CHK_Password);
             SetCheckboxFromConfig("showairports", CHK_showairports);
@@ -1059,9 +777,12 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
 
 
-            RestoreUnitSelection(CMB_distunits, Settings.Instance["distunits"]);
-            RestoreUnitSelection(CMB_speedunits, Settings.Instance["speedunits"]);
-            RestoreUnitSelection(CMB_altunits, Settings.Instance["altunits"]);
+            if (Settings.Instance["distunits"] != null)
+                CMB_distunits.Text = Settings.Instance["distunits"].ToString();
+            if (Settings.Instance["speedunits"] != null)
+                CMB_speedunits.Text = Settings.Instance["speedunits"].ToString();
+            if (Settings.Instance["altunits"] != null)
+                CMB_altunits.Text = Settings.Instance["altunits"].ToString();
 
             try
             {
@@ -1267,10 +988,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private void CHK_enablespeech_CheckedChanged(object sender, EventArgs e)
         {
             MainV2.speechEnable = CHK_enablespeech.Checked;
-#if !LIB
-            if (voicePreview != null)
-                voicePreview.Enabled = CHK_enablespeech.Checked && MainV2.speechEngine is Speech;
-#endif
             Settings.Instance["speechenable"] = CHK_enablespeech.Checked.ToString();
             if (MainV2.speechEngine != null)
                 MainV2.speechEngine.SpeakAsyncCancelAll();
@@ -1390,7 +1107,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (((CheckBox)sender).Checked)
             {
-                var speechstring = UiText.Translate("Heading to Waypoint {wpn}");
+                var speechstring = "Heading to Waypoint {wpn}";
                 if (Settings.Instance["speechwaypoint"] != null)
                     speechstring = Settings.Instance["speechwaypoint"].ToString();
                 if (DialogResult.Cancel ==
@@ -1408,7 +1125,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (((CheckBox)sender).Checked)
             {
-                var speechstring = UiText.Translate("Mode changed to {mode}");
+                var speechstring = "Mode changed to {mode}";
                 if (Settings.Instance["speechmode"] != null)
                     speechstring = Settings.Instance["speechmode"].ToString();
                 if (DialogResult.Cancel ==
@@ -1416,11 +1133,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     return;
                 Settings.Instance["speechmode"] = speechstring;
             }
-        }
-
-        private static string PeriodicSpeechEditorDefault(string saved)
-        {
-            return saved ?? UiText.Translate("Heading to Waypoint {wpn}, altitude is {alt}, Ground speed is {gsp} ");
         }
 
         private void CHK_speechcustom_CheckedChanged(object sender, EventArgs e)
@@ -1431,7 +1143,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (((CheckBox)sender).Checked)
             {
-                var speechstring = PeriodicSpeechEditorDefault(Settings.Instance["speechcustom"]);
+                var speechstring = "Heading to Waypoint {wpn}, altitude is {alt}, Ground speed is {gsp} ";
+                if (Settings.Instance["speechcustom"] != null)
+                    speechstring = Settings.Instance["speechcustom"].ToString();
                 if (DialogResult.Cancel ==
                     InputBox.Show(UiText.Translate("Notification"), UiText.Translate("What do you want it to say?"), ref speechstring))
                     return;
@@ -1469,7 +1183,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (((CheckBox)sender).Checked)
             {
-                var speechstring = UiText.Translate("WARNING, Battery at {batv} Volt, {batp} percent");
+                var speechstring = "WARNING, Battery at {batv} Volt, {batp} percent";
                 if (Settings.Instance["speechbattery"] != null)
                     speechstring = Settings.Instance["speechbattery"].ToString();
                 if (DialogResult.Cancel ==
@@ -1500,39 +1214,19 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             new JoystickSetup().ShowUserControl();
         }
 
-        private static void FormatUnit(object sender, ListControlConvertEventArgs e)
-        {
-            if (e.ListItem is string key)
-                e.Value = UiText.Translate(key);
-        }
-
-        private static void RestoreUnitSelection(ComboBox combo, string savedKey)
-        {
-            if (savedKey == null)
-                return;
-            for (int i = 0; i < combo.Items.Count; i++)
-            {
-                if (string.Equals(combo.Items[i] as string, savedKey, StringComparison.OrdinalIgnoreCase))
-                {
-                    combo.SelectedIndex = i;
-                    return;
-                }
-            }
-        }
-
         private void CMB_distunits_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (startup || !(CMB_distunits.SelectedItem is string key))
+            if (startup)
                 return;
-            Settings.Instance["distunits"] = key;
+            Settings.Instance["distunits"] = CMB_distunits.Text;
             MainV2.instance.ChangeUnits();
         }
 
         private void CMB_speedunits_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (startup || !(CMB_speedunits.SelectedItem is string key))
+            if (startup)
                 return;
-            Settings.Instance["speedunits"] = key;
+            Settings.Instance["speedunits"] = CMB_speedunits.Text;
             MainV2.instance.ChangeUnits();
         }
 
@@ -1631,7 +1325,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (((CheckBox)sender).Checked)
             {
-                var speechstring = UiText.Translate("WARNING, low altitude {alt}");
+                var speechstring = "WARNING, low altitude {alt}";
                 if (Settings.Instance["speechalt"] != null)
                     speechstring = Settings.Instance["speechalt"].ToString();
                 if (DialogResult.Cancel ==
@@ -1675,36 +1369,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
         }
 
-        internal static void SizeHudColorDropDown(ComboBox combo)
-        {
-            var width = Enum.GetNames(typeof(KnownColor))
-                .Select(key => TextRenderer.MeasureText(FormatHudColorCaption(key), combo.Font).Width)
-                .Max();
-            int desiredWidth = width + 35 + SystemInformation.VerticalScrollBarWidth;
-            int workingWidth = Screen.FromControl(combo).WorkingArea.Width;
-            combo.DropDownWidth = Math.Max(combo.Width, Math.Min(desiredWidth, workingWidth));
-        }
-
-        internal static string FormatHudColorCaption(string key)
-        {
-            if (CultureInfo.CurrentUICulture.Name != "zh-CN")
-                return key;
-
-            var resource = "HUD color: " + key;
-            var caption = UiText.Translate(resource);
-            return caption == resource ? key : caption;
-        }
-
-        internal static string CompactHudColorCaption(string key)
-        {
-            if (CultureInfo.CurrentUICulture.Name != "zh-CN")
-                return null;
-
-            var resource = "HUD color compact: " + key;
-            var caption = UiText.Translate(resource);
-            return caption == resource ? null : caption;
-        }
-
         private void CMB_osdcolor_DrawItem(object sender, DrawItemEventArgs e)
         {
             if (e.Index < 0)
@@ -1730,26 +1394,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 brush = new SolidBrush(CMB_osdcolor.ForeColor);
             else
                 brush = SystemBrushes.HighlightText;
-            var key = (string)CMB_osdcolor.Items[e.Index];
-            var caption = FormatHudColorCaption(key);
-            var font = CMB_osdcolor.Font;
-            int x = rect.X + 35, y = rect.Bottom - font.Height;
-            var compact = (e.State & DrawItemState.ComboBoxEdit) != 0 ? CompactHudColorCaption(key) : null;
-            if (compact != null && g.MeasureString(caption, font).Width > rect.Right - x)
-            {
-                if (rect.Right > x)
-                {
-                    using (var format = new StringFormat(StringFormat.GenericTypographic)
-                    {
-                        FormatFlags = StringFormatFlags.NoWrap,
-                        Trimming = StringTrimming.EllipsisCharacter
-                    })
-                        g.DrawString(compact, font, brush, new RectangleF(x, y, rect.Right - x, font.Height + 1), format);
-                }
-                return;
-            }
-
-            g.DrawString(caption, font, brush, x, y);
+            g.DrawString(CMB_osdcolor.Items[e.Index].ToString(),
+                CMB_osdcolor.Font, brush, rect.X + 35, rect.Top + rect.Height - CMB_osdcolor.Font.Height);
         }
 
         private void CMB_videosources_Click(object sender, EventArgs e)
@@ -1807,103 +1453,12 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
         }
 
-        private static void PlaceDropDownWithinWorkingArea(ComboBox combo)
-        {
-            if (Environment.OSVersion.Platform != PlatformID.Win32NT || !combo.IsHandleCreated)
-                return;
-
-            // The native list gets its final rectangle after the DropDown event returns.
-            IntPtr handle = combo.Handle;
-            combo.BeginInvoke((Action)(() =>
-            {
-                if (combo.IsDisposed || !combo.IsHandleCreated || combo.Handle != handle || !combo.DroppedDown)
-                    return;
-
-                var info = new NativeComboBoxInfo { Size = Marshal.SizeOf(typeof(NativeComboBoxInfo)) };
-                if (!GetComboBoxInfo(handle, ref info) || info.List == IntPtr.Zero ||
-                    !GetWindowRect(info.List, out var list))
-                    return;
-
-                var area = Screen.FromControl(combo).WorkingArea;
-                int x = FitPopupLeft(list.Left, list.Right, area.Left, area.Right);
-                if (x != list.Left)
-                {
-                    const uint moveOnly = 0x0001 | 0x0004 | 0x0010; // NOSIZE | NOZORDER | NOACTIVATE
-                    SetWindowPos(info.List, IntPtr.Zero, x, list.Top, 0, 0, moveOnly);
-                }
-            }));
-        }
-
-        private static int FitPopupLeft(int left, int right, int areaLeft, int areaRight)
-        {
-            int width = right - left;
-            if (width <= 0 || width > areaRight - areaLeft)
-                return left;
-
-            return Math.Max(areaLeft, Math.Min(left, areaRight - width));
-        }
-
-        [StructLayout(LayoutKind.Sequential)]
-        private struct NativePopupRect
-        {
-            internal int Left, Top, Right, Bottom;
-        }
-
-        [StructLayout(LayoutKind.Sequential)]
-        private struct NativeComboBoxInfo
-        {
-            internal int Size;
-            internal NativePopupRect Item, Button;
-            internal int ButtonState;
-            internal IntPtr Combo, Edit, List;
-        }
-
-        [DllImport("user32.dll")]
-        private static extern bool GetComboBoxInfo(IntPtr combo, ref NativeComboBoxInfo info);
-        [DllImport("user32.dll")]
-        private static extern bool GetWindowRect(IntPtr window, out NativePopupRect rectangle);
-        [DllImport("user32.dll")]
-        private static extern bool SetWindowPos(IntPtr window, IntPtr insertAfter, int x, int y, int width, int height, uint flags);
-
-        private static void SizeThemeDropDown(ComboBox combo)
-        {
-            // Measure the same formatted text the native popup will display, on demand.
-            int widest = 0;
-            foreach (var item in combo.Items)
-            {
-                int width = TextRenderer.MeasureText(combo.GetItemText(item), combo.Font, Size.Empty,
-                    TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix).Width;
-                widest = Math.Max(widest, width);
-            }
-
-            int workingWidth = Screen.FromControl(combo).WorkingArea.Width;
-            int desiredWidth = widest + SystemInformation.VerticalScrollBarWidth + 8;
-            int popupWidth = Math.Max(combo.Width, workingWidth > 0 ? Math.Min(desiredWidth, workingWidth) : desiredWidth);
-            if (combo.DropDownWidth != popupWidth)
-                combo.DropDownWidth = popupWidth;
-        }
-
-        internal static string MatchActiveThemeFilename(IEnumerable<string> filenames, string activeTheme)
-        {
-            // The first-launch preset can use a different casing than the shipped filename.
-            return filenames.FirstOrDefault(filename => string.Equals(filename, activeTheme, StringComparison.Ordinal))
-                ?? filenames.FirstOrDefault(filename => string.Equals(filename, activeTheme, StringComparison.OrdinalIgnoreCase))
-                ?? activeTheme;
-        }
-
-        private static string FormatThemeCaption(string filename)
-        {
-            var key = "Theme file: " + filename;
-            var translated = UiText.Translate(key);
-            return translated == key ? filename : translated + " (" + filename + ")";
-        }
-
         private void CMB_theme_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (startup || !(CMB_theme.SelectedItem is string filename))
+            if (startup)
                 return;
 
-            ThemeManager.LoadTheme(filename);
+            ThemeManager.LoadTheme(CMB_theme.Text);
             ThemeManager.ApplyThemeTo(MainV2.instance);
             CustomMessageBox.Show(UiText.Translate("You may need to select another tab or restart to see the full effect."));
         }
@@ -2162,9 +1717,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void CMB_altunits_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (startup || !(CMB_altunits.SelectedItem is string key))
+            if (startup)
                 return;
-            Settings.Instance["altunits"] = key;
+            Settings.Instance["altunits"] = CMB_altunits.Text;
             MainV2.instance.ChangeUnits();
         }
 
@@ -2259,10 +1814,10 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             {
                 return;
             }
-            if (cmb_secondarydisplaystyle.SelectedItem is string key &&
-                Enum.TryParse(key, out Maps.GMapMarkerBase.InactiveDisplayStyleEnum result))
+            if (Enum.TryParse(cmb_secondarydisplaystyle.Text,
+                              out Maps.GMapMarkerBase.InactiveDisplayStyleEnum result))
             {
-                Settings.Instance["GMapMarkerBase_InactiveStyle"] = key;
+                Settings.Instance["GMapMarkerBase_InactiveStyle"] = cmb_secondarydisplaystyle.Text;
                 Maps.GMapMarkerBase.InactiveDisplayStyle = result;
             }
             else
@@ -2274,11 +1829,10 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void CMB_mapCache_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (startup || !(CMB_mapCache.SelectedItem is string key) ||
-                !Enum.TryParse(key, out GMap.NET.AccessMode mode))
+            if (startup)
                 return;
-            Settings.Instance["mapCache"] = key;
-            GMap.NET.GMaps.Instance.Mode = mode;
+            Settings.Instance["mapCache"] = CMB_mapCache.Text;
+            GMap.NET.GMaps.Instance.Mode = (GMap.NET.AccessMode)Enum.Parse(typeof(GMap.NET.AccessMode), Settings.Instance["mapCache"].ToString());
         }
 
         private void BUT_mapCacheDir_Click(object sender, EventArgs e)
@@ -2426,8 +1980,16 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         ThemeManager.ApplyThemeTo(MainV2.instance);
                     }
 
-                    // Reload ConfigPlanner to reflect new settings.
-                    ReloadSettingsLayout();
+                    // Reload ConfigPlanner to reflect new settings
+                    startup = true;
+                    Visible = false;
+                    SuspendLayout();
+                    BuildLayout();
+                    ResumeLayout(true);
+                    // Apply theme to the newly created controls
+                    ThemeManager.ApplyThemeTo(this);
+                    Visible = true;
+                    startup = false;
                 }
             }
         }

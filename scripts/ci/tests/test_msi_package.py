@@ -28,20 +28,6 @@ class MsiTests(unittest.TestCase):
             self.assertEqual([c.attrib['Guid'] for c in tree.findall('.//w:Component', ns)], [c.attrib['Guid'] for c in again.findall('.//w:Component', ns)])
             self.assertNotEqual(tree.find('.//w:Product', ns).attrib['Id'], again.find('.//w:Product', ns).attrib['Id'])
 
-    def test_installer_uses_the_icon_file_and_shortcut_uses_the_target_icon(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            (root / 'mpdesktop.ico').write_bytes(b'icon')
-            tree = author(root, 'a' * 40, '1.0.2')
-            ns = {'w': NS}
-            icon = tree.find('.//w:Icon', ns)
-            arp = tree.find('.//w:Property[@Id="ARPPRODUCTICON"]', ns)
-            shortcut = tree.find('.//w:Shortcut', ns)
-            self.assertEqual(root / 'mpdesktop.ico', Path(icon.attrib['SourceFile']))
-            self.assertEqual(icon.attrib['Id'], arp.attrib['Value'])
-            self.assertEqual('[INSTALLFOLDER]MissionPlanner.exe', shortcut.attrib['Target'])
-            self.assertNotIn('Icon', shortcut.attrib)
-
     def test_version_monotonic_and_bounded(self):
         self.assertEqual('1.0.1', msi_version(1))
         self.assertEqual('1.1.0', msi_version(65536))

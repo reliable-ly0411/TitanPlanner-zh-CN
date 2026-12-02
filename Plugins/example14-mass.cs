@@ -41,23 +41,14 @@ namespace mass
             return true;
         }
 
-        private static string MapMenuText(string original)
-        {
-            if (System.Globalization.CultureInfo.CurrentUICulture.Name != "zh-CN")
-                return original;
-            string key = "Flight Data mass menu: " + original;
-            string text = UiText.Translate(key);
-            return text == key ? original : text;
-        }
-
         public override bool Loaded()
         {
-            var rootbut = new ToolStripMenuItem(MissionPlanner.Utilities.UiText.Translate("Mass"));
+            var rootbut = new ToolStripMenuItem("Mass");
             //rootbut.Click += but_Click;
             ToolStripItemCollection col = Host.FDMenuMap.Items;
             col.Add(rootbut);
 
-            var but = new ToolStripMenuItem(MapMenuText("Arm"));
+            var but = new ToolStripMenuItem("Arm");
             but.Click += (s, e) => {
                 Parallel.ForEach(MainV2.Comports, mav =>
                 {
@@ -70,7 +61,7 @@ namespace mass
             };
             rootbut.DropDownItems.Add(but);
 
-            but = new ToolStripMenuItem(MapMenuText("Arm(Force)"));
+            but = new ToolStripMenuItem("Arm(Force)");
             but.Click += (s, e) => {
                 Parallel.ForEach(MainV2.Comports, mav => {
                     try
@@ -81,7 +72,7 @@ namespace mass
             };
             rootbut.DropDownItems.Add(but);
 
-            but = new ToolStripMenuItem(MapMenuText("GUIDED"));
+            but = new ToolStripMenuItem("GUIDED");
             but.Click += (s, e) => {
                 Parallel.ForEach(MainV2.Comports, mav => {
                     try
@@ -93,7 +84,7 @@ namespace mass
             };
             rootbut.DropDownItems.Add(but);
 
-            but = new ToolStripMenuItem(MapMenuText("AUTO"));
+            but = new ToolStripMenuItem("AUTO");
             but.Click += (s, e) => {
                 Parallel.ForEach(MainV2.Comports, mav => {
                     try
@@ -105,7 +96,7 @@ namespace mass
             };
             rootbut.DropDownItems.Add(but);
 
-            but = new ToolStripMenuItem(MapMenuText("TAKEOFF"));
+            but = new ToolStripMenuItem("TAKEOFF");
             but.Click += (s, e) => {
                 Parallel.ForEach(MainV2.Comports, mav => {
                     try
@@ -117,7 +108,7 @@ namespace mass
             };
             rootbut.DropDownItems.Add(but);
 
-            but = new ToolStripMenuItem(MapMenuText("TakeOff (2m)"));
+            but = new ToolStripMenuItem("TakeOff (2m)");
             but.Click += (s, e) => {
                 Parallel.ForEach(MainV2.Comports, mav => {
                     try
@@ -130,7 +121,7 @@ namespace mass
             };
             rootbut.DropDownItems.Add(but);
 
-            but = new ToolStripMenuItem(MapMenuText("Fly To"));
+            but = new ToolStripMenuItem("Fly To");
             but.Click += (s, e) => {
                 Parallel.ForEach(MainV2.Comports, mav => {
                     try

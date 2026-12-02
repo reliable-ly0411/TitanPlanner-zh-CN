@@ -22,9 +22,6 @@ namespace MissionPlanner.Maps
         private  int scaleLow;
         private string scaleText;
 
-        // Query the current layout during painting, including after the map has been resized.
-        internal Func<int> ScaleAvailableWidth { get; set; }
-
         public GMapMarkerElevation(byte [,] imageData, int idx, int idy, RectLatLng rect, PointLatLng currentloc)
         : base(currentloc)
         {
@@ -137,39 +134,31 @@ namespace MissionPlanner.Maps
 
             if (showScale)
             {
-                const int nominalScaleWidth = 300;
-                int scaleWidth = MissionPlanner.Utilities.MapGpsPresentation.Enhanced
-                    ? Math.Max(1, Math.Min(nominalScaleWidth, ScaleAvailableWidth?.Invoke() ?? Overlay.Control.Width))
-                    : nominalScaleWidth;
-                bool compact = scaleWidth < nominalScaleWidth;
-                int rasterWidth = compact ? scaleWidth : 255;
-                Bitmap test = new Bitmap(rasterWidth, 20);
+                Bitmap test = new Bitmap(255, 20);
                 //fill the image with the rainbow palette
-                for (int i = 0; i < rasterWidth; i++)
+                for (int i = 0; i < 255; i++)
                 {
                     using (Graphics g2 = Graphics.FromImage(test))
                     {
 
-                        Color c = Color.FromArgb(255, Rainbow(i / (float)rasterWidth));
+                        Color c = Color.FromArgb(255, Rainbow(i / 255.0f));
                         g2.FillRectangle(new SolidBrush(c), i, 0, 1, 20);
                     }
                 }
                 //write the text "200" to the image
                 using (Graphics g2 = Graphics.FromImage(test))
                 {
-                    g2.DrawRectangle(new Pen(Color.Black), 0, 0, rasterWidth, 20);
+                    g2.DrawRectangle(new Pen(Color.Black), 0, 0, 255, 20);
                     g2.DrawString(scaleHigh.ToString() + "m", new Font("Arial", 8), new SolidBrush(Color.White), 1, 0);
                     int len = (int)g2.MeasureString(scaleLow.ToString() + "m", new Font("Arial", 8)).Width;
-                    int rightInset = compact ? 5 : -2;
-                    g2.DrawString(scaleLow.ToString() + "m", new Font("Arial", 8), new SolidBrush(Color.White), rasterWidth - len - rightInset, 0);
+                    g2.DrawString(scaleLow.ToString() + "m", new Font("Arial", 8), new SolidBrush(Color.White), 255 - len + 2, 0);
                     //Write text at center
-                    var title = MissionPlanner.Utilities.MapGpsPresentation.ScaleTitle(scaleText);
-                    len = (int)g2.MeasureString(title, new Font("Arial", 7)).Width;
-                    g2.DrawString(title, new Font("Arial", 7), new SolidBrush(Color.Black), rasterWidth / 2 - len / 2, 0);
+                    len = (int)g2.MeasureString(scaleText, new Font("Arial", 7)).Width;
+                    g2.DrawString(scaleText, new Font("Arial", 7), new SolidBrush(Color.Black), 127 - len / 2, 0);
 
                 }
 
-                g.DrawImage(test, 0, 60, scaleWidth, 20);
+                g.DrawImage(test, 0, 60, 300, 20);
             }
             g.Transform = old;
         }

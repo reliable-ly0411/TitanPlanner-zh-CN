@@ -5,7 +5,6 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
-using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
 using System.Xml;
@@ -16,21 +15,23 @@ namespace MissionPlanner.GCSViews.ConfigurationView
     {
         internal static readonly ILog log = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private List<configitem> piditems = new List<configitem>();
-        private bool arrangingRanges;
+        private int y = 10;
 
         public ConfigSimplePids()
         {
             InitializeComponent();
-            panel1.AutoScroll = true;
-            panel1.ClientSizeChanged += (sender, args) => ArrangeRanges();
         }
 
         public void Activate()
         {
-            foreach (Control control in panel1.Controls.Cast<Control>().ToArray())
-                control.Dispose();
+            // prevent memory leak
+            foreach (Control ctl in panel1.Controls)
+            {
+                ctl.Dispose();
+            }
 
-            panel1.AutoScrollPosition = Point.Empty;
+            y = 10;
+
             LoadXML(Settings.GetRunningDirectory() + "acsimplepids.xml");
         }
 
@@ -116,38 +117,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     }
                 }
             }
-
-            ArrangeRanges();
-        }
-
-        private void ArrangeRanges()
-        {
-            if (arrangingRanges)
-                return;
-
-            arrangingRanges = true;
-            panel1.SuspendLayout();
-            try
-            {
-                const int margin = 10;
-                // Reserve scrollbar space whether or not all rows fit at the current size.
-                int width = Math.Max(180, panel1.ClientSize.Width - 2 * margin -
-                    (panel1.VerticalScroll.Visible ? 0 : SystemInformation.VerticalScrollBarWidth));
-                int x = margin + panel1.AutoScrollPosition.X;
-                int y = margin + panel1.AutoScrollPosition.Y;
-                foreach (var range in panel1.Controls.OfType<RangeControl>())
-                {
-                    range.Location = new Point(x, y);
-                    range.Width = width;
-                    range.FitTextAboveInputs();
-                    y += range.Height;
-                }
-            }
-            finally
-            {
-                panel1.ResumeLayout();
-                arrangingRanges = false;
-            }
         }
 
         private void ProcessItem(configitem item)
@@ -181,10 +150,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (increment.Length > 0)
                     float.TryParse(increment, NumberStyles.Float, CultureInfo.InvariantCulture, out incrementf);
 
-                var RNG = new RangeControl(item.paramname, UiText.Translate(item.desc ?? string.Empty),
-                    UiText.Translate(item.title ?? string.Empty), incrementf, 1, item.min, item.max, value.ToString());
+                var RNG = new RangeControl(item.paramname, item.desc, item.title, incrementf, 1, item.min, item.max,
+                    value.ToString());
                 RNG.Tag = item;
-                RNG.FontChanged += (sender, args) => ArrangeRanges();
+
+                RNG.Location = new Point(10, y);
 
                 RNG.AttachEvents();
 
@@ -193,6 +163,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 ThemeManager.ApplyThemeTo(RNG);
 
                 panel1.Controls.Add(RNG);
+
+                y += RNG.Height;
             }
             catch (Exception ex)
             {

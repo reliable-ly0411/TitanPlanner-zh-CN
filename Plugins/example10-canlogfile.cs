@@ -33,7 +33,7 @@ namespace CANLogExtract
 
         public override bool Init()
         {
-            var but = new ToolStripMenuItem(MissionPlanner.Utilities.UiText.Translate("CAN Log Extract"));
+            var but = new ToolStripMenuItem("CAN Log Extract");
             but.Click += but_Click;
             ToolStripItemCollection col = Host.FDMenuMap.Items;
             
@@ -46,7 +46,7 @@ namespace CANLogExtract
         private void but_Click(object sender, EventArgs e)
         {
             OpenFileDialog ofd = new OpenFileDialog();
-            ofd.Filter = UiText.Translate("can file") + "|*.can";
+            ofd.Filter = "can file|*.can";
 
             if (ofd.ShowDialog() == DialogResult.OK)
             {
