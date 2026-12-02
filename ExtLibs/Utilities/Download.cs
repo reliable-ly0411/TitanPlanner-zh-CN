@@ -490,6 +490,16 @@ namespace MissionPlanner.Utilities
         }
 
         private static readonly object SITLCachePublication = new object();
+        private static readonly Dictionary<string, SITLCacheRequests> ActiveSITLCacheRequests =
+            new Dictionary<string, SITLCacheRequests>(
+                Path.DirectorySeparatorChar == '\\' ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
+
+        private sealed class SITLCacheRequests
+        {
+            public long Next;
+            public long LastPublished;
+            public int Count;
+        }
 
         public static bool HasVerifiedSITLFile(string path, string cacheKey, Uri source = null)
         {
@@ -519,6 +529,21 @@ namespace MissionPlanner.Utilities
             string temporary = path + "." + Guid.NewGuid().ToString("N") + ".new";
             string receipt = path + ".verified";
             string temporaryReceipt = temporary + ".verified";
+            string cachePath = Path.GetFullPath(path);
+            SITLCacheRequests requests;
+            long requestOrder;
+            lock (SITLCachePublication)
+            {
+                if (!ActiveSITLCacheRequests.TryGetValue(cachePath, out requests))
+                {
+                    requests = new SITLCacheRequests();
+                    ActiveSITLCacheRequests.Add(cachePath, requests);
+                }
+
+                requestOrder = ++requests.Next;
+                requests.Count++;
+            }
+
             try
             {
                 using (var transfer = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
@@ -567,8 +592,8 @@ namespace MissionPlanner.Utilities
 
                     File.WriteAllLines(temporaryReceipt, new[]
                         { cacheKey, source.AbsoluteUri, SITLFileDigest(temporary), etag, lastModified });
-                    PublishVerifiedSITLCache(temporary, path, temporaryReceipt, receipt);
-                    return true;
+                    return PublishVerifiedSITLCache(temporary, path, temporaryReceipt, receipt, cacheKey, source,
+                        requests, requestOrder);
                 }
             }
             catch (Exception ex) when (ex is HttpRequestException || ex is IOException ||
@@ -584,6 +609,11 @@ namespace MissionPlanner.Utilities
             {
                 DeleteSITLTemporaryFile(temporary);
                 DeleteSITLTemporaryFile(temporaryReceipt);
+                lock (SITLCachePublication)
+                {
+                    if (--requests.Count == 0)
+                        ActiveSITLCacheRequests.Remove(cachePath);
+                }
             }
         }
 
@@ -618,10 +648,19 @@ namespace MissionPlanner.Utilities
             }
         }
 
-        private static void PublishVerifiedSITLCache(string temporary, string path, string temporaryReceipt, string receipt)
+        private static bool PublishVerifiedSITLCache(string temporary, string path, string temporaryReceipt, string receipt,
+            string cacheKey, Uri source, SITLCacheRequests requests, long requestOrder)
         {
             lock (SITLCachePublication)
             {
+                if (requestOrder < requests.LastPublished)
+                {
+                    // Keep the newer pair if it remains verified for this cache.
+                    var published = ReadVerifiedSITLReceipt(path, cacheKey, null);
+                    if (published != null)
+                        return published[1] == source.AbsoluteUri;
+                }
+
                 string previous = temporary + ".previous";
                 bool hadPayload = File.Exists(path);
                 if (hadPayload)
@@ -643,7 +682,9 @@ namespace MissionPlanner.Utilities
                     throw;
                 }
 
+                requests.LastPublished = Math.Max(requests.LastPublished, requestOrder);
                 DeleteSITLTemporaryFile(previous);
+                return true;
             }
         }
 
