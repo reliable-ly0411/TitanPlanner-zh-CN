@@ -1102,7 +1102,7 @@ namespace MissionPlanner.GCSViews
             {
                 int speed = (int) num_simspeed.Value;
                 bool allowDownload = cmb_version.SelectedValue is APFirmware.RELEASE_TYPES;
-                var exepath = CheckandGetSITLImage("ArduPlane.elf", requireSelectedVersion: true);
+                var exepath = CheckandGetSITLImage("ArduPlane.elf", out var channel, requireSelectedVersion: true);
                 if (exepath == null)
                     return;
                 if (!File.Exists(exepath))
@@ -1114,7 +1114,7 @@ namespace MissionPlanner.GCSViews
                 var defaults = await GetQuadPlaneDefaults(exepath, allowDownload);
                 StartSITL(exepath, "quadplane",
                     BuildHomeLocation(position, heading, await HomeAltitudeAsync(position)), "",
-                    speed, requiredDefaults: defaults);
+                    speed, requiredDefaults: defaults, quadPlaneChannel: channel);
             }
             catch (Exception ex)
             {
@@ -1279,13 +1279,23 @@ namespace MissionPlanner.GCSViews
         /// </summary>
         /// <param name="filename"></param>
         /// <returns></returns>
-        private string CheckandGetSITLImage(string filename, bool requireSelectedVersion = false)
+        private string CheckandGetSITLImage(string filename)
+            => CheckandGetSITLImage(filename, out _);
+
+        private string CheckandGetSITLImage(string filename, out string channel, bool requireSelectedVersion = false)
         {
-            // Save the selected version for next time
+            channel = null;
+            // Snapshot the choice before the progress dialog processes UI events.
             Settings.Instance["sitl_download_version"] = cmb_version.SelectedIndex.ToString();
-            var release_type = cmb_version.SelectedValue as APFirmware.RELEASE_TYPES?;
+            var release = cmb_version.SelectedValue as APFirmware.RELEASE_TYPES?;
+
             if (BundledPath != "")
             {
+                // An installed bundle has no official source channel. For the
+                // fixed 4+1 card it remains available in Skip Download mode.
+                if (requireSelectedVersion && release.HasValue)
+                    return "";
+
                 filename = filename.Replace(".elf", "");
                 var file = filename;
                 if (requireSelectedVersion && File.Exists(Path.Combine(BundledPath, file)))
@@ -1314,153 +1324,194 @@ namespace MissionPlanner.GCSViews
                 return "";
             }
 
-            if (requireSelectedVersion && !release_type.HasValue && RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
-                return Path.Combine(sitldirectory, Path.GetFileNameWithoutExtension(filename));
-
-            if ((RuntimeInformation.OSArchitecture == Architecture.X64 ||
-              RuntimeInformation.OSArchitecture == Architecture.X86) && RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
+            var isWindows = RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
+            string platform = isWindows ? "windows" : GetLinuxSITLPlatform();
+            string imageName = Path.GetFileNameWithoutExtension(filename) + (RuntimeInformation.IsOSPlatform(OSPlatform.Linux) ? "" : ".exe");
+            string lastChannelSetting = "sitl_cached_" + platform + "_" + imageName;
+            if (!release.HasValue)
             {
-                var type = APFirmware.MAV_TYPE.Copter;
-                if (filename.ToLower().Contains("copter"))
-                    type = APFirmware.MAV_TYPE.Copter;
-                if (filename.ToLower().Contains("plane"))
-                    type = APFirmware.MAV_TYPE.FIXED_WING;
-                if (filename.ToLower().Contains("rover"))
-                    type = APFirmware.MAV_TYPE.GROUND_ROVER;
-                if (filename.ToLower().Contains("heli"))
-                    type = APFirmware.MAV_TYPE.HELICOPTER;
-
-                var fw = APFirmware.GetOptions(new DeviceInfo() { board = "", hardwareid = "" }, release_type, type);
-                fw = fw.Where(a => a.Platform == "SITL_x86_64_linux_gnu").ToList();
-                if (fw.Count > 0)
+                // Preserve offline use of a previously downloaded image. Older
+                // installs and manual binaries still have the original location.
+                if (platform != null && Enum.TryParse(Settings.Instance[lastChannelSetting], out APFirmware.RELEASE_TYPES cached) &&
+                    SITLChannelName(cached) != null)
                 {
-                    var path = sitldirectory + Path.GetFileNameWithoutExtension(filename);
-                    if (release_type.HasValue)
+                    var source = isWindows ? GetWindowsSITLSource(filename, cached) : null;
+                    if (!isWindows || source != null)
                     {
-                        bool downloaded = Download.getFilefromNet(fw.First().Url.AbsoluteUri, path);
-                        if (requireSelectedVersion && !downloaded)
-                            return "";
-                        try
+                        var path = Path.Combine(SITLDownloadDirectory(sitldirectory, platform, cached, source), imageName);
+                        if (CanUseSITLSkipCache(path, filename, platform, SITLChannelName(cached), source))
                         {
-                            int _0755 = S_IRUSR | S_IXUSR | S_IWUSR
-                                | S_IRGRP | S_IXGRP
-                                | S_IROTH | S_IXOTH;
-
-                            chmod(path, _0755);
-                        }
-                        catch (Exception ex)
-                        {
-                            log.Error(ex);
+                            channel = SITLChannelName(cached);
+                            return path;
                         }
                     }
-                    return path;
                 }
+
+                return Path.Combine(sitldirectory, imageName);
             }
 
-            if (RuntimeInformation.OSArchitecture == Architecture.Arm ||
-               RuntimeInformation.OSArchitecture == Architecture.Arm64)
+            var selectedChannel = SITLChannelName(release.Value);
+            if (platform == null || selectedChannel == null)
+                return "";
+
+            var windowsSource = isWindows ? GetWindowsSITLSource(filename, release.Value) : null;
+            if (isWindows && windowsSource == null)
+                return "";
+
+            var directory = SITLDownloadDirectory(sitldirectory, platform, release.Value, windowsSource);
+            string image = Path.Combine(directory, imageName);
+            Directory.CreateDirectory(directory);
+
+            if (isWindows)
             {
-                var type = APFirmware.MAV_TYPE.Copter;
-                if (filename.ToLower().Contains("copter"))
-                    type = APFirmware.MAV_TYPE.Copter;
-                if (filename.ToLower().Contains("plane"))
-                    type = APFirmware.MAV_TYPE.FIXED_WING;
-                if (filename.ToLower().Contains("rover"))
-                    type = APFirmware.MAV_TYPE.GROUND_ROVER;
-                if (filename.ToLower().Contains("heli"))
-                    type = APFirmware.MAV_TYPE.HELICOPTER;
-
-                var fw = APFirmware.GetOptions(new DeviceInfo() { board = "", hardwareid="" }, release_type, type);
-                fw = fw.Where(a => a.Platform == "SITL_arm_linux_gnueabihf").ToList();
-                if (fw.Count > 0)
-                {
-                    var path = sitldirectory + Path.GetFileNameWithoutExtension(filename);
-                    if (release_type.HasValue)
-                    {
-                        bool downloaded = Download.getFilefromNet(fw.First().Url.AbsoluteUri, path);
-                        if (requireSelectedVersion && !downloaded)
-                            return "";
-                        try {
-                            int _0755 =            S_IRUSR | S_IXUSR | S_IWUSR
-                                | S_IRGRP | S_IXGRP
-                                | S_IROTH | S_IXOTH;
-
-                            chmod(path, _0755);
-                        }
-                        catch (Exception ex)
-                        {
-                            log.Error(ex);
-                        }
-                    }
-                    return path;
-                }
-            }
-
-            if (release_type.HasValue)
-            {
-                // kill old session - so we can overwrite if needed
+                // Existing sessions must not hold files open during a refresh.
                 try
                 {
-                    simulator.ForEach(a =>
+                    simulator.ForEach(process =>
                     {
-                        try
-                        {
-                            a.Kill();
-                        }
+                        try { process.Kill(); }
                         catch { }
                     });
                 }
-                catch
-                {
-                }
+                catch { }
 
-                var url = sitlmasterurl;
-
-                if (release_type == APFirmware.RELEASE_TYPES.DEV)
+                image = DownloadWindowsSITLImage(windowsSource, filename, image);
+            }
+            else
+            {
+                string cacheKey = LinuxSITLCacheKey(platform, selectedChannel, imageName);
+                APFirmware.GetList();
+                if (APFirmware.Manifest?.Firmware == null)
                 {
-                    // master by default
+                    if (!Download.HasVerifiedSITLFile(image, cacheKey))
+                        return "";
                 }
-                else if (release_type == APFirmware.RELEASE_TYPES.BETA)
+                else
                 {
-                    url = sitlbetaurl;
+                    var firmware = APFirmware.GetOptions(new DeviceInfo { board = "", hardwareid = "" },
+                        release, LinuxSITLVehicleType(filename)).FirstOrDefault(item => item.Platform == platform &&
+                            string.Equals(item.Format, "ELF", StringComparison.OrdinalIgnoreCase));
+                    // A reachable manifest without this build is a definitive miss.
+                    if (firmware == null || !Download.GetVerifiedSITLFileAsync(firmware.Url, image, cacheKey,
+                            CancellationToken.None, TimeSpan.FromSeconds(30)).GetAwaiter().GetResult())
+                        return "";
                 }
-                else if (release_type == APFirmware.RELEASE_TYPES.OFFICIAL)
+                try
                 {
-                    if (filename.ToLower().Contains("copter"))
-                        url = sitlcopterstableurl;
-                    if (filename.ToLower().Contains("rover"))
-                        url = sitlroverstableurl;
-                    if (filename.ToLower().Contains("plane"))
-                        url = sitlplanestableurl;
-                    if (filename.ToLower().Contains("heli"))
-                        url = sitlcopterstableurl;
-                } else
-                {
-                    return null;
+                    int mode = S_IRUSR | S_IXUSR | S_IWUSR | S_IRGRP | S_IXGRP | S_IROTH | S_IXOTH;
+                    chmod(image, mode);
                 }
-
-                return DownloadWindowsSITLImage(url, filename);
+                catch (Exception ex)
+                {
+                    log.Error(ex);
+                }
             }
 
-            return sitldirectory + Path.GetFileNameWithoutExtension(filename) + ".exe";
+            if (!string.IsNullOrEmpty(image))
+            {
+                Settings.Instance[lastChannelSetting] = release.Value.ToString();
+                channel = selectedChannel;
+            }
+
+            return image;
         }
 
-        private string DownloadWindowsSITLImage(Uri baseUri, string filename)
+        internal static string SITLChannelName(APFirmware.RELEASE_TYPES release)
         {
-            var image = sitldirectory + Path.GetFileNameWithoutExtension(filename) + ".exe";
-            var files = new string[] {
-                "cygatomic-1.dll",
-                "cyggcc_s-1.dll",
-                "cyggcc_s-seh-1.dll",
-                "cyggomp-1.dll",
-                "cygiconv-2.dll",
-                "cygintl-8.dll",
-                "cygquadmath-0.dll",
-                "cygssp-0.dll",
-                "cygstdc++-6.dll",
-                "cygwin1.dll"
-            };
+            switch (release)
+            {
+                case APFirmware.RELEASE_TYPES.DEV: return "dev";
+                case APFirmware.RELEASE_TYPES.BETA: return "beta";
+                case APFirmware.RELEASE_TYPES.OFFICIAL: return "stable";
+                default: return null;
+            }
+        }
 
+        private Uri GetWindowsSITLSource(string filename, APFirmware.RELEASE_TYPES release)
+        {
+            if (release == APFirmware.RELEASE_TYPES.DEV) return sitlmasterurl;
+            if (release == APFirmware.RELEASE_TYPES.BETA) return sitlbetaurl;
+            if (release != APFirmware.RELEASE_TYPES.OFFICIAL) return null;
+
+            switch (Path.GetFileNameWithoutExtension(filename).ToLowerInvariant())
+            {
+                case "arducopter":
+                case "arduheli": return sitlcopterstableurl;
+                case "ardurover": return sitlroverstableurl;
+                case "arduplane": return sitlplanestableurl;
+                default: return null;
+            }
+        }
+
+        internal static string SITLDownloadDirectory(string root, string platform, APFirmware.RELEASE_TYPES release,
+            Uri windowsSource = null)
+        {
+            var directory = Path.Combine(root, "download-cache", platform, SITLChannelName(release));
+            // The Windows stable families come from separate build directories, including their DLLs.
+            return windowsSource != null && release == APFirmware.RELEASE_TYPES.OFFICIAL
+                ? Path.Combine(directory, windowsSource.Segments.Last().TrimEnd('/')) : directory;
+        }
+
+        private static string GetLinuxSITLPlatform()
+        {
+            if (!RuntimeInformation.IsOSPlatform(OSPlatform.Linux)) return null;
+            switch (RuntimeInformation.OSArchitecture)
+            {
+                case Architecture.X64: return "SITL_x86_64_linux_gnu";
+                case Architecture.Arm:
+                case Architecture.Arm64: return "SITL_arm_linux_gnueabihf";
+                default: return null;
+            }
+        }
+
+        private static APFirmware.MAV_TYPE LinuxSITLVehicleType(string filename)
+        {
+            switch (Path.GetFileNameWithoutExtension(filename).ToLowerInvariant())
+            {
+                case "arduplane": return APFirmware.MAV_TYPE.FIXED_WING;
+                case "ardurover": return APFirmware.MAV_TYPE.GROUND_ROVER;
+                case "arduheli": return APFirmware.MAV_TYPE.HELICOPTER;
+                default: return APFirmware.MAV_TYPE.Copter;
+            }
+        }
+
+        private static readonly string[] WindowsSITLRuntimeFiles =
+        {
+            "cygatomic-1.dll",
+            "cyggcc_s-1.dll",
+            "cyggcc_s-seh-1.dll",
+            "cyggomp-1.dll",
+            "cygiconv-2.dll",
+            "cygintl-8.dll",
+            "cygquadmath-0.dll",
+            "cygssp-0.dll",
+            "cygstdc++-6.dll",
+            "cygwin1.dll"
+        };
+
+        private static string LinuxSITLCacheKey(string platform, string channel, string imageName)
+            => platform + "/" + channel + "/" + imageName;
+
+        private static bool CanUseSITLSkipCache(string path, string filename, string platform, string channel, Uri source)
+        {
+            if (!File.Exists(path))
+                return false;
+
+            // Explicit Skip still supports legacy files. A managed receipt must match its cache.
+            if (!Download.SITLFileHasReceipt(path))
+                return true;
+
+            if (source == null)
+                return Download.HasVerifiedSITLFile(path, LinuxSITLCacheKey(platform, channel, Path.GetFileName(path)));
+
+            var directory = Path.GetDirectoryName(path);
+            return Download.HasVerifiedSITLFile(path, filename, new Uri(source, filename)) &&
+                   WindowsSITLRuntimeFiles.All(name =>
+                       Download.HasVerifiedSITLFile(Path.Combine(directory, name), name, new Uri(source, name)));
+        }
+
+        private string DownloadWindowsSITLImage(Uri baseUri, string filename, string image)
+        {
             using (var cancellation = new CancellationTokenSource())
             using (var progress = new ProgressReporterDialogue
             {
@@ -1475,7 +1526,7 @@ namespace MissionPlanner.GCSViews
                 {
                     try
                     {
-                        downloaded = DownloadWindowsSITLFiles(baseUri, filename, image, files, cancellation.Token)
+                        downloaded = DownloadWindowsSITLFiles(baseUri, filename, image, WindowsSITLRuntimeFiles, cancellation.Token)
                             .GetAwaiter().GetResult();
                     }
                     catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
@@ -1497,7 +1548,8 @@ namespace MissionPlanner.GCSViews
         private async Task<bool> DownloadWindowsSITLFiles(Uri baseUri, string filename, string image, string[] dependencies,
             CancellationToken cancellationToken)
         {
-            var binary = Download.getFilefromNetAsync(new Uri(baseUri, filename).AbsoluteUri, image, cancellationToken);
+            var directory = Path.GetDirectoryName(image);
+            var binary = Download.GetVerifiedSITLFileAsync(new Uri(baseUri, filename), image, filename, cancellationToken);
             using (var slots = new SemaphoreSlim(2))
             {
                 var runtime = dependencies.Select(async name =>
@@ -1505,9 +1557,9 @@ namespace MissionPlanner.GCSViews
                     await slots.WaitAsync(cancellationToken).ConfigureAwait(false);
                     try
                     {
-                        var path = sitldirectory + name;
-                        return await Download.getFilefromNetAsync(new Uri(baseUri, name).AbsoluteUri, path,
-                            cancellationToken).ConfigureAwait(false) || File.Exists(path);
+                        var path = Path.Combine(directory, name);
+                        return await Download.GetVerifiedSITLFileAsync(new Uri(baseUri, name), path, name,
+                            cancellationToken).ConfigureAwait(false);
                     }
                     finally
                     {
@@ -1752,8 +1804,15 @@ namespace MissionPlanner.GCSViews
                 : vehicle + " --serial0 tcp:0 " + extraargs + config + options;
         }
 
+        internal static string SITLModelStateDirectory(string root, string model, string channel)
+        {
+            var directory = Path.Combine(root, model);
+            // Leave manual/local runs and all other models at their original paths.
+            return string.IsNullOrEmpty(channel) ? directory : Path.Combine(directory, channel);
+        }
+
         private async void StartSITL(string exepath, string model, string homelocation, string extraargs = "", int speedup = 1,
-            bool isCopter = false, string requiredDefaults = null)
+            bool isCopter = false, string requiredDefaults = null, string quadPlaneChannel = null)
         {
 
             //If we got null, it means that the verison selection box was canceled.
@@ -1807,7 +1866,7 @@ namespace MissionPlanner.GCSViews
             string arguments = BuildSITLArguments(model, homelocation, speedup, extraargs,
                 txt_cmdline.Text, chk_wipe.Checked, config, requiredDefaults != null);
 
-            string simdir = sitldirectory + model + Path.DirectorySeparatorChar;
+            string simdir = SITLModelStateDirectory(sitldirectory, model, quadPlaneChannel) + Path.DirectorySeparatorChar;
 
             Directory.CreateDirectory(simdir);
 
