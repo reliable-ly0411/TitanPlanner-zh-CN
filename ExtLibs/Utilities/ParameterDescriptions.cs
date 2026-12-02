@@ -348,6 +348,52 @@ namespace MissionPlanner.Utilities
         }
     }
 
+    public sealed class Px4ParameterDescriptionCatalog
+    {
+        public sealed class Release
+        {
+            private readonly XElement source;
+
+            internal Release(XElement source) { this.source = source; }
+
+            public string Key => (string)source.Attribute("tag") + "/" + (string)source.Attribute("target") + "/"
+                + (string)source.Attribute("git");
+
+            public ParameterDescriptionText Present(string name, bool chinese)
+            {
+                var record = source.Elements("param").FirstOrDefault(p => (string)p.Attribute("name") == name);
+                if (record == null) return null;
+                var description = (string)record.Element("english");
+                if (chinese) description += "\n\n中文说明：\n" + (string)record.Element("chinese");
+                return new ParameterDescriptionText(description, (string)record.Attribute("units"),
+                    (string)record.Element("options"), Key + "\n" + (string)source.Attribute("sourceUrl")
+                    + "\n参数元数据 SHA-256: " + (string)source.Attribute("metadataSha256"));
+            }
+        }
+
+        private readonly XElement[] releases;
+
+        public Px4ParameterDescriptionCatalog(byte[] metadata)
+        {
+            releases = ParameterDescriptionSnapshot.ReadXml(metadata).Root.Elements("release").ToArray();
+        }
+
+        public Release Identify(uint flightVersion, byte[] build, ushort vendor, ushort product,
+            uint boardVersion, string metadataUri, uint metadataCrc)
+        {
+            if (build == null || build.Length != 8 || build[0] != 0 || build[1] != 0 || build[2] != 0 ||
+                metadataCrc == 0 || metadataUri != "mftp://etc/extras/component_general.json.xz")
+                return null;
+            // Official NuttX builds report the first five Git bytes in reverse order after the vendor version.
+            var prefix = BitConverter.ToString(build.Skip(3).Reverse().ToArray()).Replace("-", "");
+            var match = releases.SingleOrDefault(r => (uint)r.Attribute("versionCode") == flightVersion &&
+                (uint)r.Attribute("vendorId") == vendor && (uint)r.Attribute("productId") == product &&
+                (uint)r.Attribute("boardVersion") == boardVersion && (uint)r.Attribute("generalCrc") == metadataCrc &&
+                ((string)r.Attribute("git")).StartsWith(prefix, StringComparison.OrdinalIgnoreCase));
+            return match == null ? null : new Release(match);
+        }
+    }
+
     /// <summary>Version-scoped, validated disk cache. Network failure keeps the previous good file.</summary>
     public sealed class ParameterDescriptionStore
     {

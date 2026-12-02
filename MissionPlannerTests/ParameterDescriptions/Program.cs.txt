@@ -90,10 +90,10 @@ internal static class Program
             && fallback.Description == temperature.English + "\n\n[中文说明待复核：英文或关联字段已变化]"
             && fallback.Options == "0 59" && fallback.Units == "" && !fallback.SearchText.Contains(temperature.Chinese),
             "synthetic fingerprint withdraws Chinese and preserves English and range");
-        var unknown = Context("Copter", "4.7.0");
+        var unknown = Context("Copter", "4.7.99");
         Check(unknown != null && store.Bundled(unknown)?.Find(temperature.Key) == null
             && catalog.Chinese(unknown, temperature.Key, "Description", null, temperature.English, out bool pending, temperature.Fingerprint) == null
-            && !pending, "unregistered 4.7.0 OSD records cannot borrow reviewed Chinese");
+            && !pending, "unregistered 4.7.99 OSD records cannot borrow reviewed Chinese");
     }
 
     private static void CheckOsdScreenInfo(XElement[] releases, ParameterDescriptionStore store, ParameterDescriptionCatalog catalog)
@@ -154,11 +154,11 @@ internal static class Program
             && catalog.Present(snapshot, mode.Key, true).Description == mode.English + bilingualHeading + mode.Chinese,
             "untouched clock record and original flight-mode record still match");
 
-        var unknown = Context("Copter", "4.7.0");
+        var unknown = Context("Copter", "4.7.99");
         bool pending;
         Check(unknown != null && store.Bundled(unknown)?.Find(mode.Key) == null
             && catalog.Chinese(unknown, mode.Key, "Description", null, mode.English, out pending, mode.Fingerprint) == null
-            && !pending, "unregistered 4.7.0 OSD records cannot borrow reviewed Chinese");
+            && !pending, "unregistered 4.7.99 OSD records cannot borrow reviewed Chinese");
     }
 
     private static void CheckOsdDisplayFormat(XElement[] releases, ParameterDescriptionStore store, ParameterDescriptionCatalog catalog)
@@ -229,10 +229,10 @@ internal static class Program
             Check(bilingual.Units == row.Units && english.Units == row.Units && bilingual.Options == expectedOptions
                 && english.Options == expectedOptions, location + " unchanged displayed fields and option order");
         }
-        var unknown = Context("Copter", "4.7.0");
+        var unknown = Context("Copter", "4.7.99");
         bool pending;
         Check(store.Bundled(unknown)?.Find(rows[0].Key) == null && catalog.Chinese(unknown, rows[0].Key, "Description", null,
-            rows[0].English, out pending, optionsFingerprint) == null && !pending, "unregistered 4.7.0 OSD options keep their fallback");
+            rows[0].English, out pending, optionsFingerprint) == null && !pending, "unregistered 4.7.99 OSD options keep their fallback");
 
         var donor = releases.Single(r => (string)r.Attribute("family") == "Copter" && (string)r.Attribute("version") == "4.5.7");
         var altered = new XElement(copter.Element("paramfile"));
@@ -269,8 +269,8 @@ internal static class Program
         };
         foreach (var family in new[] { "Copter", "Plane", "Sub" })
         {
-            var unknown = Context(family, "4.7.0");
-            Check(store.Bundled(unknown) == null, family + " 4.7.0 has no bundled metadata");
+            var unknown = Context(family, "4.7.99");
+            Check(store.Bundled(unknown) == null, family + " 4.7.99 has no bundled metadata");
             var versions = family == "Sub" ? new[] { "4.7.1" } : new[] { "4.5.7", "4.6.3", "4.7.1" };
             foreach (var version in versions)
             {
@@ -319,7 +319,7 @@ internal static class Program
         foreach (var family in new[] { "Copter", "Plane", "Sub" })
         {
             var versions = family == "Sub" ? new[] { "4.7.1" } : new[] { "4.5.7", "4.6.3", "4.7.1" };
-            var unknown = Context(family, "4.7.0");
+            var unknown = Context(family, "4.7.99");
             Check(store.Bundled(unknown) == null, family + " unregistered version");
             foreach (var version in versions)
             {
@@ -373,7 +373,7 @@ internal static class Program
             "the newer range fingerprint cannot authorize the older OSD position");
         Check(catalog.Chinese(Context("Copter", "4.4.3"), key, "Description", null, olderRow.English,
                 out needsReview, olderRow.Fingerprint) == null && !needsReview,
-            "an unregistered release cannot inherit OSD position help");
+            "a release without reviewed OSD position help cannot inherit it");
         var mspRow = catalog.Present(older, "OSD1_HOMEDIST_X", true);
         Check(mspRow.SearchText.Contains("仅适用于 MSP OSD") && mspRow.Options == "0 29",
             "the official MSP-only qualifier remains searchable");
@@ -2995,6 +2995,124 @@ internal static class Program
         }
     }
 
+    private static async Task CheckSub403GroundPressure(ParameterDescriptionStore store, ParameterDescriptionCatalog catalog,
+        byte[] bundle, string sourceFile)
+    {
+        const string build = "96882ed0aeeb822dd80575312b782fe47c352b25";
+        const string digest = "637c5417404c53216450ec8f3133da9a041cd0e3a7b5960c787bb9c0183a79c9";
+        const string english = "calibrated ground pressure in Pascals";
+        var context = Context("Sub", "4.0.3", build);
+        var offline = store.Bundled(context);
+        Check(offline != null && offline.Partial && offline.MatchesReportedBuild && offline.SourceSha256 == digest,
+            "Sub 4.0.3 uses the pinned official source");
+        var snapshots = new List<ParameterDescriptionSnapshot> { offline };
+        if (sourceFile != null)
+        {
+            byte[] bytes = File.ReadAllBytes(sourceFile);
+            Check(ParameterDescriptionCatalog.Hash(bytes) == digest, "exact original Sub 4.0.3 PDEF bytes");
+            string cache = Path.Combine(Path.GetTempPath(), "param-sub403-ground-pressure-" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                var loader = new ParameterDescriptionStore(cache, bundle, (uri, token) =>
+                    uri == context.SourceUri ? Task.FromResult(bytes)
+                        : Task.FromException<byte[]>(new InvalidOperationException("Unexpected metadata request")));
+                var full = await loader.LoadAsync(context);
+                Check(full != null && !full.Partial && full.MatchesReportedBuild && full.GitSha == build
+                    && full.SourceSha256 == digest && full.SourceUri == context.SourceUri,
+                    "the regular loader accepts the digest-pinned legacy PDEF");
+                snapshots.Add(full);
+            }
+            finally { if (Directory.Exists(cache)) Directory.Delete(cache, true); }
+        }
+        foreach (var snapshot in snapshots)
+        {
+            for (int sensor = 2; sensor <= 3; sensor++)
+            {
+                string key = "GND_ABS_PRESS" + sensor;
+                string chinese = "第 " + sensor + " 个气压计校准后的地面气压（Pa）。";
+                var record = snapshot.Find(key);
+                Check(record != null && !record.Ambiguous && record.English == english
+                    && record.Units == "Pa" && record.Range == "" && record.Fingerprint == offline.Find(key).Fingerprint,
+                    key + " keeps the original field identity and Pa units");
+                var text = catalog.Present(snapshot, key, true);
+                Check(text.Description == english + "\n\n中文说明：\n" + chinese
+                    && text.SearchText.Contains(chinese) && text.Units == "Pa" && text.Options == "",
+                    key + " displays the calibrated ground pressure for the correct sensor");
+                var original = catalog.Present(snapshot, key, false);
+                Check(original.Description == english && !original.SearchText.Contains(chinese) && original.Units == "Pa",
+                    key + " still displays the original English on request");
+                var other = Context("Sub", "4.1.2");
+                Check(catalog.Chinese(other, key, "Description", null, english, out bool review, record.Fingerprint) == null
+                    && !review, key + " does not inherit the translation in another version");
+                Check(catalog.Chinese(context, key, "Description", null, english, out review, "changed-record") == null
+                    && review, key + " retains the field-fingerprint review fallback");
+            }
+        }
+        var wrong = store.Bundled(Context("Sub", "4.0.3", "deadbeef"));
+        Check(!wrong.MatchesReportedBuild && catalog.Present(wrong, "GND_ABS_PRESS2", true) == null,
+            "another build cannot borrow the registered translation");
+    }
+
+    private static void CheckReadonlyStatistics(ParameterDescriptionStore store, ParameterDescriptionCatalog catalog,
+        string sourceDirectory)
+    {
+        const string flightCount = "STAT_FLTCNT";
+        const string flightTime = "STAT_FLTTIME";
+        var scopes = new[]
+        {
+            new { Family = "Rover", Version = "4.7.2", Build = "fb773567" },
+            new { Family = "Rover", Version = "4.7.3", Build = "d9c5097c" },
+            new { Family = "Tracker", Version = "4.7.1", Build = "dbe79216" },
+            new { Family = "Tracker", Version = "4.7.2", Build = "fb773567" },
+            new { Family = "Tracker", Version = "4.7.3", Build = "d9c5097c" },
+        };
+        foreach (var scope in scopes)
+        {
+            var context = Context(scope.Family, scope.Version, scope.Build);
+            var bundled = store.Bundled(context);
+            Check(bundled != null && bundled.HasReleaseProvenance && bundled.MatchesReportedBuild,
+                scope.Family + " " + scope.Version + " uses the registered official statistics source");
+            Check(bundled.Find("STAT_RESET") == null, "the statistics reset trigger stays out of the offline subset");
+
+            ParameterDescriptionSnapshot full = null;
+            if (sourceDirectory != null)
+            {
+                var bytes = File.ReadAllBytes(Path.Combine(sourceDirectory, scope.Family + "-" + scope.Version + ".xml"));
+                Check(ParameterDescriptionCatalog.Hash(bytes) == bundled.SourceSha256, "original complete statistics PDEF digest");
+                full = ParameterDescriptionSnapshot.Parse(bytes, context);
+                Check(full.MatchesReportedBuild && full.GitSha == bundled.GitSha, "official firmware identity");
+                var reset = catalog.Present(full, "STAT_RESET", true);
+                Check(reset.Description == full.Find("STAT_RESET").English + "\n\n[暂无已审阅的中文说明，保留英文]",
+                    "the complete source also keeps the unreviewed reset trigger in English");
+            }
+
+            foreach (var key in scope.Family == "Rover" ? new[] { flightCount } : new[] { flightCount, flightTime })
+            {
+                string english = key == flightTime ? "Total FlightTime (seconds)" : "Total number of flights";
+                string chinese = key == flightTime ? "累计飞行时间（秒）。" : "累计飞行次数。";
+                string units = key == flightTime ? "s" : "";
+                var record = bundled.Find(key);
+                var description = catalog.Present(bundled, key, true);
+                Check(record != null && !record.Ambiguous && description.Description == english + "\n\n中文说明：\n" + chinese
+                    && description.SearchText.Contains(chinese) && description.Units == units && description.Options == "",
+                    scope.Family + " " + scope.Version + " " + key + ": bilingual display and Chinese search with original units");
+                var original = catalog.Present(bundled, key, false);
+                Check(original.Description == english && !original.SearchText.Contains(chinese) && original.Units == units,
+                    key + " original language stays unchanged");
+                Check(catalog.Chinese(context, key, "Description", null, english, out bool review, "changed-record") == null && review,
+                    key + " does not reuse Chinese after associated fields change");
+                if (full != null)
+                    Check(full.Find(key).Fingerprint == record.Fingerprint &&
+                        catalog.Present(full, key, true).Description == description.Description,
+                        key + " complete PDEF and offline subset resolve the same display");
+            }
+        }
+        Check(store.Bundled(Context("Tracker", "4.7.99")) == null, "unregistered release cannot borrow statistics");
+        var otherBuild = store.Bundled(Context("Tracker", "4.7.3", "deadbeef"));
+        Check(!otherBuild.MatchesReportedBuild && catalog.Present(otherBuild, flightTime, true) == null,
+            "another build cannot borrow the registered translation");
+    }
+
     private static void CheckTrackerSlice(ParameterDescriptionStore store, ParameterDescriptionCatalog catalog,
         byte[] officialSource = null)
     {
@@ -3009,8 +3127,8 @@ internal static class Program
         var scheduler = catalog.Present(snapshot, "SCHED_DEBUG", true);
         Check(scheduler.SearchText.Contains("调度器调试消息") && scheduler.Options == catalog.Present(snapshot, "SCHED_DEBUG", false).Options,
             "Tracker scheduler reuses reviewed search text while preserving the official options");
-        Check(snapshot.Find("STAT_RESET") == null && snapshot.Find("STAT_FLTTIME") == null, "reset and unrelated fields remain outside this slice");
-        Check(store.Bundled(Context("Tracker", "4.7.0")) == null, "next Tracker release cannot inherit this subset");
+        Check(snapshot.Find("STAT_RESET") == null, "the reset trigger remains outside this slice");
+        Check(store.Bundled(Context("Tracker", "4.7.99")) == null, "next Tracker release cannot inherit this subset");
         var custom = store.Bundled(Context("Tracker", release, "deadbeef0123456789"));
         Check(!custom.MatchesReportedBuild && catalog.Present(custom, "STAT_BOOTCNT", true) == null,
             "a mismatching custom build cannot reuse the official translation");
@@ -3072,7 +3190,7 @@ internal static class Program
                 display.Units == units, "only bilingual display/search added: " + name);
             Check(catalog.Present(snapshot, name, false).Description == english, "stock descriptions unchanged: " + name);
             bool pending;
-            Check(catalog.Chinese(Context("Tracker", "4.7.0"), name, "Description", null, english,
+            Check(catalog.Chinese(Context("Tracker", "4.7.99"), name, "Description", null, english,
                 out pending, record.Fingerprint) == null && !pending, "same fingerprint cannot leak to another release");
             Check(catalog.Chinese(Context("Rover", release, build), name, "Description", null, english,
                 out pending, record.Fingerprint) == null && !pending, "same fingerprint cannot leak to an unregistered vehicle release");
@@ -3209,7 +3327,7 @@ internal static class Program
             packetVersion, new byte[8])?.ReportedGitSha == "", "an empty packet build preserves the version-only context");
         Check(ParameterDescriptionContext.TryCreateWithBuild("ArduPlane", null,
             packetVersion, Bytes("not-a-sha")) == null, "nonempty malformed build cannot imply a stable match");
-        Check(store.Bundled(Context("Plane", "4.2.2")) == null, "another patch cannot inherit 4.2.3");
+        Check(store.Bundled(Context("Plane", "4.2.2"))?.Find("SCHED_DEBUG") == null, "another patch cannot inherit the 4.2.3 debug option");
         foreach (var text in new[] { "ArduPlane V4.2.3-rc1", "ArduCopter V4.2.3", "ArduPlane V4.2.3-custom" })
             Check(ParameterDescriptionContext.TryCreate("ArduPlane", text, null) == null, "different family or unstable identity");
         Check(ParameterDescriptionContext.TryCreate("ArduPlane", "ArduPlane V4.2.3", new Version(4, 2, 2, 255)) == null,
@@ -3226,10 +3344,617 @@ internal static class Program
 
     }
 
+    private static void CheckHistoricalPressureAndLogging(ParameterDescriptionStore store, ParameterDescriptionCatalog catalog)
+    {
+        foreach (var item in new[]
+        {
+            ("Copter", "3.5.7", "pascals"), ("Copter", "3.6.12", "Pa"), ("Copter", "4.0.8", "Pa"),
+            ("Plane", "3.8.5", "Pa"), ("Plane", "3.9.11", "Pa"), ("Plane", "4.0.9", "Pa"),
+            ("Rover", "3.2.3", "Pa"), ("Rover", "3.3.0", "Pa"), ("Rover", "3.4.2", "Pa"),
+            ("Rover", "3.5.2", "Pa"), ("Rover", "4.0.0", "Pa"), ("Sub", "3.5.4", "pascals"),
+            ("Tracker", "1.1.0", "Pa"),
+        })
+        {
+            var snapshot = store.Bundled(Context(item.Item1, item.Item2));
+            foreach (int sensor in new[] { 2, 3 })
+            {
+                string key = "GND_ABS_PRESS" + sensor;
+                const string english = "calibrated ground pressure in Pascals";
+                string chinese = "第 " + sensor + " 个气压计校准后的地面气压（Pa）。";
+                var record = snapshot.Find(key);
+                var note = catalog.Present(snapshot, key, true);
+                Check(!record.Ambiguous && record.English == english && record.Units == item.Item3 &&
+                      note.SearchText.Contains(chinese) && note.Units == item.Item3 && note.Options == "",
+                      item.Item1 + " " + item.Item2 + " " + key + " keeps the release's original unit and sensor number");
+                Check(catalog.Present(snapshot, key, false).Description == english, "original ground pressure description");
+                Check(catalog.Chinese(snapshot.Context, key, "Description", null, english, out bool review,
+                    "changed-record") == null && review, "changed pressure record stays in English");
+            }
+        }
+
+        foreach (var item in new[] { ("Rover", "4.7.3", "d9c5097c"), ("Tracker", "4.7.1", "dbe79216"),
+                     ("Tracker", "4.7.3", "d9c5097c") })
+        {
+            var snapshot = store.Bundled(Context(item.Item1, item.Item2, item.Item3));
+            var wrong = store.Bundled(Context(item.Item1, item.Item2, "deadbeef"));
+            foreach (var field in new[] { ("LOG_DISARMED", "下次启动时丢弃", new[] { "0", "1", "2", "3" }),
+                         ("LOG_REPLAY", "飞行前数据", new[] { "0", "1" }) })
+            {
+                var note = catalog.Present(snapshot, field.Item1, true);
+                var original = catalog.Present(snapshot, field.Item1, false);
+                Check(snapshot.MatchesReportedBuild && note.SearchText.Contains(field.Item2) &&
+                      note.Description.StartsWith(original.Description + "\n\n中文说明：\n", StringComparison.Ordinal) &&
+                      note.Options == original.Options && note.Options.Split('\n').Select(v => v.Split(':')[0]).SequenceEqual(field.Item3),
+                      item.Item1 + " " + item.Item2 + " " + field.Item1 + " keeps original option codes and English");
+                Check(!wrong.MatchesReportedBuild && catalog.Present(wrong, field.Item1, true) == null,
+                      "another build cannot borrow the logging description");
+            }
+        }
+    }
+
+    private static async Task CheckOfficial456DisplayHelp(ParameterDescriptionStore store,
+        ParameterDescriptionCatalog catalog, byte[] bundle, string sourceDirectory)
+    {
+        const string version = "4.5.6";
+        const string key = "NTF_LED_BRIGHT";
+        foreach (var release in new[]
+        {
+            ("Copter", "7ce11b4194f6c6b77d8e1f2bd5f14c0466d5e696"),
+            ("Plane", "bbf0b066e4baa04b5a746f22de642a25905cd52d"),
+            ("Rover", "c61efecb0460e3e56c8f298517b0a3f7903e9a7e"),
+            ("Tracker", "eade8be796f7601dd8f128c2a75585ec80bad3be"),
+        })
+        {
+            var context = Context(release.Item1, version, release.Item2);
+            var offline = store.Bundled(context);
+            var original = catalog.Present(offline, key, false);
+            var translated = catalog.Present(offline, key, true);
+            Check(offline.Partial && offline.MatchesReportedBuild && offline.GitSha == release.Item2 &&
+                translated.SearchText.Contains("亮度") && translated.Description.StartsWith(original.Description, StringComparison.Ordinal) &&
+                translated.Options == original.Options && translated.Units == original.Units,
+                release.Item1 + " 4.5.6 selects its own build and preserves the original notification field");
+
+            var wrong = store.Bundled(Context(release.Item1, version, "deadbeef"));
+            Check(!wrong.MatchesReportedBuild && catalog.Present(wrong, key, true) == null,
+                "an unknown build cannot borrow the notification help");
+            Check(catalog.Chinese(context, key, "Description", null, original.Description, out bool review,
+                "changed-record") == null && review, "changed notification record requires review");
+
+            if (sourceDirectory == null) continue;
+            byte[] raw = File.ReadAllBytes(Path.Combine(sourceDirectory, release.Item1 + "-4.5.6.xml"));
+            Check(ParameterDescriptionCatalog.Hash(raw) == offline.SourceSha256, "exact official PDEF digest");
+            string directory = Path.Combine(Path.GetTempPath(), "param-official-456-" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                var loader = new ParameterDescriptionStore(directory, bundle, (uri, token) =>
+                    uri == context.SourceUri ? Task.FromResult(raw)
+                        : Task.FromException<byte[]>(new InvalidOperationException("Unexpected metadata request")));
+                var complete = await loader.LoadAsync(context);
+                var other = catalog.Present(complete, key, true);
+                Check(!complete.Partial && complete.MatchesReportedBuild && complete.GitSha == release.Item2 &&
+                    complete.Find(key).Fingerprint == offline.Find(key).Fingerprint &&
+                    other.SearchText == translated.SearchText && other.Options == original.Options,
+                    "the production loader presents the same official field and matching help");
+                if (release.Item1 == "Rover")
+                {
+                    var unreviewed = catalog.Present(complete, "OSD1_FONT", true);
+                    Check(unreviewed.Description.Contains("保留英文") && !unreviewed.Description.Contains("中文说明："),
+                        "a field without an exact reviewed record keeps its English help");
+                }
+            }
+            finally { if (Directory.Exists(directory)) Directory.Delete(directory, true); }
+        }
+        Check(store.Bundled(Context("Sub", version)) == null, "Sub without a complete source remains unregistered");
+    }
+
+    private static void CheckPx4SdLoggingHelp()
+    {
+        const ushort vendor = 0x3185, board = 53;
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        var v117 = new byte[] { 0, 0, 0, 0xc4, 0xd1, 0x2a, 0xf1, 0xd6 };
+        var v118 = new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 };
+        var release117 = catalog.Identify(0x011100ffu, v117, vendor, board, board, uri, 997200813u);
+        var release118 = catalog.Identify(0x011200ffu, v118, vendor, board, board, uri, 3085213349u);
+        Check(release117.Key.Contains("v1.17.0/px4_fmu-v6x_default/d6f12ad1") &&
+            release118.Key.Contains("v1.18.0/px4_fmu-v6x_default/935addf1"), "each published FMUv6X target is identified");
+        foreach (var release in new[] { release117, release118 })
+        {
+            foreach (var name in new[] { "SDLOG_BACKEND", "SDLOG_BOOT_BAT", "SDLOG_DIRS_MAX", "SDLOG_MISSION",
+                         "SDLOG_MODE", "SDLOG_UTC_OFFSET", "SDLOG_UUID" })
+            {
+                var row = release.Present(name, true);
+                var original = release.Present(name, false);
+                Check(row.Description.StartsWith(original.Description + "\n\n中文说明：\n", StringComparison.Ordinal) &&
+                    row.Options == original.Options && row.Units == original.Units, name + " preserves original English and fields");
+            }
+            var offset = release.Present("SDLOG_UTC_OFFSET", true);
+            Check(offset.Units == "min" && offset.Options == "-1000 1000" &&
+                offset.SearchText.Contains("协调世界时"), "UTC offset uses the original range and unit");
+            Check(release.Present("SDLOG_BACKEND", true).Options == "0 3\nbit 0: SD card logging\nbit 1: Mavlink logging" &&
+                release.Present("SDLOG_MODE", true).Options.Split('\n').Select(v => v.Split(':')[0])
+                    .SequenceEqual(new[] { "0", "1", "2", "3", "4" }), "original bits and enum order are preserved");
+            Check(release.Present("SDLOG_PROFILE", true) == null, "an unreviewed field uses the original app's English");
+        }
+        Check(release117.Present("SDLOG_DIRS_MAX", true).SearchText.Contains("300 MB") &&
+            release118.Present("SDLOG_DIRS_MAX", true).SearchText.Contains("每次开始记日志"),
+            "directory cleanup text follows the actual release");
+        Check(release117.Present("SDLOG_MAX_SIZE", true) == null &&
+            release118.Present("SDLOG_MAX_SIZE", true).Units == "MiB" &&
+            release118.Present("SDLOG_ROTATE", true).Options == "0 100", "new fields are version-specific");
+        Check(catalog.Identify(0x011100ffu, v118, vendor, board, board, uri, 997200813u) == null &&
+            catalog.Identify(0x01120000u, v118, vendor, board, board, uri, 3085213349u) == null &&
+            catalog.Identify(0x011201ffu, v118, vendor, board, board, uri, 3085213349u) == null,
+            "a wrong build, prerelease, or wrong patch uses the original English path");
+        Check(catalog.Identify(0x011200ffu, v118, vendor, 54, board, uri, 3085213349u) == null &&
+            catalog.Identify(0x011200ffu, v118, vendor, board, 54, uri, 3085213349u) == null &&
+            catalog.Identify(0x011200ffu, v118, 0, board, board, uri, 3085213349u) == null &&
+            catalog.Identify(0x011200ffu, v118, vendor, board, board, uri, 997200813u) == null &&
+            catalog.Identify(0x011200ffu, v118, vendor, board, board, uri, 0u) == null &&
+            catalog.Identify(0x011200ffu, v118, vendor, board, board, "mftp://wrong", 3085213349u) == null,
+            "wrong board, wrong manifest, or missing identity uses the original English path");
+    }
+
+    private static async Task CheckOfficial470DisplayHelp(ParameterDescriptionStore store,
+        ParameterDescriptionCatalog catalog, byte[] bundle, string sourceDirectory)
+    {
+        const string version = "4.7.0";
+        const string build = "1511f27194f1dcc3728270883047bdf022b3fd53";
+        foreach (var row in new[]
+        {
+            ("Copter", "NTF_LED_BRIGHT", "亮度"),
+            ("Plane", "NTF_LED_BRIGHT", "亮度"),
+            ("Rover", "NTF_LED_BRIGHT", "亮度"),
+            ("Sub", "NTF_LED_BRIGHT", "亮度"),
+            ("Tracker", "NTF_LED_BRIGHT", "亮度"),
+        })
+        {
+            var context = Context(row.Item1, version, build);
+            var offline = store.Bundled(context);
+            var original = catalog.Present(offline, row.Item2, false);
+            var translated = catalog.Present(offline, row.Item2, true);
+            Check(offline.MatchesReportedBuild && offline.GitSha == build && translated.SearchText.Contains(row.Item3) &&
+                translated.Description.StartsWith(original.Description, StringComparison.Ordinal) &&
+                translated.Options == original.Options && translated.Units == original.Units,
+                row.Item1 + " 4.7.0 uses the exact original display record");
+            var wrong = store.Bundled(Context(row.Item1, version, "7881f752"));
+            Check(!wrong.MatchesReportedBuild && catalog.Present(wrong, row.Item2, true) == null,
+                "the Windows simulator build cannot borrow a note for another build");
+            Check(catalog.Chinese(context, row.Item2, "Description", null, original.Description, out bool review,
+                    "changed-record") == null && review, "changed full record stays in English");
+
+            if (sourceDirectory == null) continue;
+            byte[] raw = File.ReadAllBytes(Path.Combine(sourceDirectory, row.Item1 + "-4.7.0.xml"));
+            Check(ParameterDescriptionCatalog.Hash(raw) == offline.SourceSha256, "exact published PDEF digest");
+            string directory = Path.Combine(Path.GetTempPath(), "param-official-470-" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                var loader = new ParameterDescriptionStore(directory, bundle, (uri, token) =>
+                    uri == context.SourceUri ? Task.FromResult(raw)
+                        : Task.FromException<byte[]>(new InvalidOperationException("Unexpected metadata request")));
+                var complete = await loader.LoadAsync(context);
+                var full = catalog.Present(complete, row.Item2, true);
+                Check(!complete.Partial && complete.MatchesReportedBuild && complete.GitSha == build &&
+                    complete.Find(row.Item2).Fingerprint == offline.Find(row.Item2).Fingerprint &&
+                    full.SearchText == translated.SearchText && full.Options == original.Options,
+                    "full published source and offline subset present the same exact description");
+            }
+            finally { if (Directory.Exists(directory)) Directory.Delete(directory, true); }
+        }
+    }
+
+    private static async Task CheckOfficial45SeriesHelp(ParameterDescriptionStore store,
+        ParameterDescriptionCatalog catalog, byte[] bundle, string sourceDirectory)
+    {
+        var cases = new[]
+        {
+            ("Copter", "4.5.0", "53ad2c2a2c7e7ae220cd140013510459c4c2e6a4", "NTF_LED_BRIGHT", "亮度"),
+            ("Copter", "4.5.1", "71a2f169b7c5a99c15ccc4f8985b3e4d641913a1", "NTF_LED_BRIGHT", "亮度"),
+            ("Copter", "4.5.2", "291be84828041815142e31374de15ba5bcf1bba0", "NTF_LED_BRIGHT", "亮度"),
+            ("Copter", "4.5.3", "ee14ff3822161368ec403700bf96d02b84def06c", "NTF_LED_BRIGHT", "亮度"),
+            ("Copter", "4.5.4", "fd1bcc6182bf7527643ca1a4648c3b68ca016ce4", "NTF_LED_BRIGHT", "亮度"),
+            ("Copter", "4.5.5", "142aece2da56146d94dcad0f6b539af6960538f6", "NTF_LED_BRIGHT", "亮度"),
+            ("Plane", "4.5.0", "233f344a37e177343f372bec31cb2cc5890a26ee", "NTF_LED_BRIGHT", "亮度"),
+            ("Plane", "4.5.1", "91d4ca6315693fd5fb9fd985ed985c22e888fbad", "NTF_LED_BRIGHT", "亮度"),
+            ("Plane", "4.5.2", "4327a381d033819b6483e7476bb332d6821ebd30", "NTF_LED_BRIGHT", "亮度"),
+            ("Plane", "4.5.3", "6cedbcb0e5fc14a99742a50a37117ac537be4fe8", "NTF_LED_BRIGHT", "亮度"),
+            ("Plane", "4.5.4", "e8f937aad532b19e5dfed1d55fa7c85b238bca9a", "NTF_LED_BRIGHT", "亮度"),
+            ("Plane", "4.5.5", "d6ebfc21844e2bc0ab28c8c688b8dae94abccf5a", "NTF_LED_BRIGHT", "亮度"),
+            ("Rover", "4.5.0", "53ad2c2a2c7e7ae220cd140013510459c4c2e6a4", "NTF_LED_BRIGHT", "亮度"),
+            ("Rover", "4.5.1", "71a2f169b7c5a99c15ccc4f8985b3e4d641913a1", "NTF_LED_BRIGHT", "亮度"),
+            ("Rover", "4.5.2", "291be84828041815142e31374de15ba5bcf1bba0", "NTF_LED_BRIGHT", "亮度"),
+            ("Rover", "4.5.3", "548b0b2c3260cd0cff42e2093537066431a3620b", "NTF_LED_BRIGHT", "亮度"),
+            ("Rover", "4.5.4", "fe4831dd2ecdf9c68769c629566bf9833ec55f54", "NTF_LED_BRIGHT", "亮度"),
+            ("Rover", "4.5.5", "9064e22695992593b12e71a2b2ad25faba2f7277", "NTF_LED_BRIGHT", "亮度"),
+            ("Sub", "4.5.1", "ed138794685eaf43b8fadb1a01ec429b85d0b398", "NTF_LED_BRIGHT", "亮度"),
+            ("Sub", "4.5.3", "80e8c23a7a07d0653fc1ce6b6a55ee17889c77af", "NTF_LED_BRIGHT", "亮度"),
+            ("Tracker", "4.5.0", "7bd5243607bc36d6e843e5285c879a7990fd48c1", "NTF_LED_BRIGHT", "亮度"),
+            ("Tracker", "4.5.1", "58e2fb1ea75e18b6ab6f29701358101a7c89ae1c", "NTF_LED_BRIGHT", "亮度"),
+            ("Tracker", "4.5.2", "d7321ab6d43d4b36a54a683a336c59829dad0fba", "NTF_LED_BRIGHT", "亮度"),
+            ("Tracker", "4.5.3", "bec947e32530d5b3b3ce9a4c1c59dfacea61ca1d", "NTF_LED_BRIGHT", "亮度"),
+            ("Tracker", "4.5.4", "f677461ad2f970e0c66a229c9008334bafedd2d8", "NTF_LED_BRIGHT", "亮度"),
+            ("Tracker", "4.5.5", "096c637e0b3371484b34a6eedbf909c3b4e7b4b7", "NTF_LED_BRIGHT", "亮度"),
+        };
+        await CheckPublishedDisplayHelp(store, catalog, bundle, sourceDirectory, cases);
+    }
+
+    private static async Task CheckOfficial46SeriesHelp(ParameterDescriptionStore store,
+        ParameterDescriptionCatalog catalog, byte[] bundle, string sourceDirectory)
+    {
+        var cases = new[]
+        {
+            ("Copter", "4.6.0", "9cc2b9d59a54868be94e53bd45fc4279e33f6b9f", "NTF_LED_BRIGHT", "亮度"),
+            ("Copter", "4.6.1", "57591cb8235973a00004459ae441865fdb5afaf7", "NTF_LED_BRIGHT", "亮度"),
+            ("Copter", "4.6.2", "1ebd4d996e8b6bbeb1462a9655c00aa861d5beef", "NTF_LED_BRIGHT", "亮度"),
+            ("Plane", "4.6.0", "9cc2b9d59a54868be94e53bd45fc4279e33f6b9f", "NTF_LED_BRIGHT", "亮度"),
+            ("Plane", "4.6.1", "57591cb8235973a00004459ae441865fdb5afaf7", "NTF_LED_BRIGHT", "亮度"),
+            ("Plane", "4.6.2", "1ebd4d996e8b6bbeb1462a9655c00aa861d5beef", "NTF_LED_BRIGHT", "亮度"),
+            ("Rover", "4.6.0", "9cc2b9d59a54868be94e53bd45fc4279e33f6b9f", "NTF_LED_BRIGHT", "亮度"),
+            ("Rover", "4.6.1", "57591cb8235973a00004459ae441865fdb5afaf7", "NTF_LED_BRIGHT", "亮度"),
+            ("Rover", "4.6.2", "1ebd4d996e8b6bbeb1462a9655c00aa861d5beef", "NTF_LED_BRIGHT", "亮度"),
+            ("Tracker", "4.6.0", "9cc2b9d59a54868be94e53bd45fc4279e33f6b9f", "NTF_LED_BRIGHT", "亮度"),
+            ("Tracker", "4.6.1", "57591cb8235973a00004459ae441865fdb5afaf7", "NTF_LED_BRIGHT", "亮度"),
+            ("Tracker", "4.6.2", "1ebd4d996e8b6bbeb1462a9655c00aa861d5beef", "NTF_LED_BRIGHT", "亮度"),
+        };
+        await CheckPublishedDisplayHelp(store, catalog, bundle, sourceDirectory, cases);
+    }
+
+    private static async Task CheckOfficialSub40Help(ParameterDescriptionStore store,
+        ParameterDescriptionCatalog catalog, byte[] bundle, string sourceDirectory)
+    {
+        var cases = new[]
+        {
+            ("Sub", "4.0.0", "799ac6f741ea3ac6a2271c1bc749058cd9ca45e4", "NTF_LED_BRIGHT", "亮度"),
+            ("Sub", "4.0.1", "a8b440d6f1dc27b67d4a716127d70836b7b827bc", "NTF_LED_BRIGHT", "亮度"),
+            ("Sub", "4.0.2", "947bd98caaf6f3a1c86986ecff1f3c5a589f934f", "NTF_LED_BRIGHT", "亮度"),
+        };
+        await CheckPublishedDisplayHelp(store, catalog, bundle, sourceDirectory, cases);
+    }
+
+    private static async Task CheckReviewedReadOnlyHelp(ParameterDescriptionStore store,
+        ParameterDescriptionCatalog catalog, byte[] bundle, string sourceDirectory)
+    {
+        var cases = new[]
+        {
+            ("Copter", "4.5.0", "53ad2c2a2c7e7ae220cd140013510459c4c2e6a4", "INS_ACC_ID", "加速度计传感器的设备"),
+            ("Plane", "4.5.0", "233f344a37e177343f372bec31cb2cc5890a26ee", "INS_ACC_ID", "加速度计传感器的设备"),
+            ("Rover", "4.5.0", "53ad2c2a2c7e7ae220cd140013510459c4c2e6a4", "ARSPD2_DEVID", "空速传感器的设备编号"),
+            ("Sub", "4.5.1", "ed138794685eaf43b8fadb1a01ec429b85d0b398", "INS_ACC_ID", "加速度计传感器的设备"),
+            ("Tracker", "4.5.0", "7bd5243607bc36d6e843e5285c879a7990fd48c1", "ARSPD2_DEVID", "空速传感器的设备编号"),
+        };
+        await CheckPublishedDisplayHelp(store, catalog, bundle, sourceDirectory, cases);
+    }
+
+    private static async Task CheckDirectReadOnlyReview(ParameterDescriptionStore store,
+        ParameterDescriptionCatalog catalog, byte[] bundle, string sourceDirectory)
+    {
+        var cases = new[]
+        {
+            ("Copter", "4.6.0", "9cc2b9d59a54868be94e53bd45fc4279e33f6b9f", "GPS_CAN_NODEID1", "改名为 GPS1_CAN_NODEID"),
+            ("Plane", "4.6.0", "9cc2b9d59a54868be94e53bd45fc4279e33f6b9f", "GPS_CAN_NODEID2", "改名为 GPS2_CAN_NODEID"),
+            ("Rover", "4.5.0", "53ad2c2a2c7e7ae220cd140013510459c4c2e6a4", "BARO1_GND_PRESS", "地面气压"),
+            ("Rover", "4.6.2", "1ebd4d996e8b6bbeb1462a9655c00aa861d5beef", "GPS1_CAN_NODEID", "检测到的节点编号"),
+            ("Sub", "4.5.1", "ed138794685eaf43b8fadb1a01ec429b85d0b398", "FORMAT_VERSION", "EEPROM 存储格式版本号"),
+            ("Tracker", "4.5.0", "7bd5243607bc36d6e843e5285c879a7990fd48c1", "COMPASS_DEV_ID3", "固件自动检测"),
+            ("Tracker", "4.5.0", "7bd5243607bc36d6e843e5285c879a7990fd48c1", "INS5_GYR_ID", "第 5 个陀螺仪"),
+        };
+        await CheckPublishedDisplayHelp(store, catalog, bundle, sourceDirectory, cases);
+
+        const string groundPressure = "BARO1_GND_PRESS";
+        var rover = Context("Rover", "4.5.0", "53ad2c2a2c7e7ae220cd140013510459c4c2e6a4");
+        var pressure = catalog.Present(store.Bundled(rover), groundPressure, true);
+        Check(pressure.Units == "Pa" && pressure.Options == "", "read-only pressure keeps the original unit and options");
+
+        if (sourceDirectory == null) return;
+        var tracker = Context("Tracker", "4.5.0", "7bd5243607bc36d6e843e5285c879a7990fd48c1");
+        var rawRover = File.ReadAllBytes(Path.Combine(sourceDirectory, "Rover-4.5.0.xml"));
+        var rawTracker = File.ReadAllBytes(Path.Combine(sourceDirectory, "Tracker-4.5.0.xml"));
+        var originalRover = ParameterDescriptionSnapshot.Parse(rawRover, rover, bundledGitSha: "53ad2c2a2c7e7ae220cd140013510459c4c2e6a4");
+        var originalTracker = ParameterDescriptionSnapshot.Parse(rawTracker, tracker, bundledGitSha: "7bd5243607bc36d6e843e5285c879a7990fd48c1");
+        foreach (var held in new[] { (originalRover, "STAT_RESET"), (originalTracker, "STAT_FLTTIME") })
+        {
+            var english = catalog.Present(held.Item1, held.Item2, false);
+            var fallback = catalog.Present(held.Item1, held.Item2, true);
+            Check(held.Item1.MatchesReportedBuild && fallback.Description.StartsWith(english.Description, StringComparison.Ordinal) &&
+                fallback.Description.Contains("暂无已审阅的中文说明") && fallback.Options == english.Options &&
+                fallback.Units == english.Units, held.Item2 + " retains its official English display");
+        }
+
+        var changedXml = ParameterDescriptionSnapshot.ReadXml(rawRover);
+        var field = changedXml.Descendants("param").Single(p => (string)p.Attribute("name") == groundPressure)
+            .Elements("field").Single(f => (string)f.Attribute("name") == "Increment");
+        field.Value = "2";
+        var changed = ParameterDescriptionSnapshot.Parse(Bytes(changedXml.ToString()), rover, bundledGitSha: "53ad2c2a2c7e7ae220cd140013510459c4c2e6a4");
+        var changedDisplay = catalog.Present(changed, groundPressure, true);
+        Check(changed.MatchesReportedBuild && changed.Find(groundPressure).Fingerprint != originalRover.Find(groundPressure).Fingerprint &&
+            changedDisplay.Description.StartsWith(originalRover.Find(groundPressure).English, StringComparison.Ordinal) &&
+            changedDisplay.Description.Contains("中文说明待复核") && !changedDisplay.SearchText.Contains("地面气压") &&
+            changedDisplay.Units == pressure.Units, "a single changed metadata field removes the Chinese search hit");
+    }
+
+    private static async Task CheckNewOfficialReadOnlyHelp(ParameterDescriptionStore store,
+        ParameterDescriptionCatalog catalog, byte[] bundle, string sourceDirectory)
+    {
+        var cases = new[]
+        {
+            ("Copter", "4.4.0", "502702df62572519b56971fe9fed5b2883640879", "BARO1_GND_PRESS", "地面气压"),
+            ("Copter", "4.4.1", "e010f97906087a3a1975e1c4fcc1f88a249599ce", "COMPASS_DEV_ID3", "罗盘"),
+            ("Copter", "4.4.2", "656c12a5654edc48a4ea85a24ee2fa98891e95be", "TCAL_BARO_EXP", "温度"),
+            ("Copter", "4.4.3", "b44b804bcf3f93f35b6facbe7f31efdaf2f9b44b", "FORMAT_VERSION", "EEPROM"),
+            ("Plane", "4.4.0", "710b94a8851d723a3293cc459b2bfa7d74e1759d", "INS_ACC_ID", "加速度计"),
+            ("Plane", "4.4.1", "4ccbfb1fada4e67efe3f6a994d5be6e0c1b91912", "GPS_CAN_NODEID1", "节点编号"),
+            ("Plane", "4.4.2", "def89ea600e9165ac9d7286758c741d03aac4020", "ARSPD2_DEVID", "空速传感器"),
+            ("Plane", "4.4.3", "8305ba60090b333468c5d9463ae9c54f91dece15", "SYS_NUM_RESETS", "复位"),
+            ("Rover", "4.7.1", "dbe792162d06cab66c3475fd5556bf7a120f119e", "BARO1_GND_PRESS", "地面气压"),
+            ("Rover", "4.7.1", "dbe792162d06cab66c3475fd5556bf7a120f119e", "GPS1_CAN_NODEID", "检测到的节点编号"),
+        };
+        await CheckPublishedDisplayHelp(store, catalog, bundle, sourceDirectory, cases);
+
+        var rover = Context("Rover", "4.7.1", "dbe792162d06cab66c3475fd5556bf7a120f119e");
+        var snapshot = store.Bundled(rover);
+        const string pressureKey = "BARO1_GND_PRESS";
+        var pressure = catalog.Present(snapshot, pressureKey, true);
+        Check(pressure.Units == "Pa" && pressure.Options == "", "calibrated ground pressure retains its official unit and options");
+        Check(snapshot.Find("STAT_RESET") == null && store.Bundled(Context("Copter", "4.4.99")) == null,
+            "the partial metadata only publishes reviewed records from an exact release");
+
+        if (sourceDirectory == null) return;
+        var original = File.ReadAllBytes(Path.Combine(sourceDirectory, "Rover-4.7.1.xml"));
+        var official = ParameterDescriptionSnapshot.Parse(original, rover);
+        var reset = catalog.Present(official, "STAT_RESET", true);
+        Check(official.MatchesReportedBuild && reset.Description.StartsWith(official.Find("STAT_RESET").English, StringComparison.Ordinal) &&
+            reset.Description.Contains("暂无已审阅的中文说明"), "the statistics reset record remains English");
+
+        var variant = ParameterDescriptionSnapshot.ReadXml(original);
+        variant.Descendants("param").Single(p => (string)p.Attribute("name") == pressureKey)
+            .Elements("field").Single(f => (string)f.Attribute("name") == "Increment").Value = "2";
+        var changed = ParameterDescriptionSnapshot.Parse(Bytes(variant.ToString()), rover);
+        var fallback = catalog.Present(changed, pressureKey, true);
+        Check(changed.MatchesReportedBuild && changed.Find(pressureKey).Fingerprint != snapshot.Find(pressureKey).Fingerprint &&
+            fallback.Description.StartsWith(snapshot.Find(pressureKey).English, StringComparison.Ordinal) &&
+            fallback.Description.Contains("中文说明待复核") && !fallback.SearchText.Contains("地面气压") &&
+            fallback.Units == pressure.Units && fallback.Options == pressure.Options,
+            "one changed field keeps the original description and removes the Chinese search result");
+    }
+
+    private static async Task CheckOfficialLegacy43ReadOnlyHelp(ParameterDescriptionStore store,
+        ParameterDescriptionCatalog catalog, byte[] bundle, string sourceDirectory)
+    {
+        var cases = new[]
+        {
+            ("Copter", "4.3.0", "93448b71380c417644c9082b7b23e80fb982b626", "BARO1_GND_PRESS", "地面气压"),
+            ("Copter", "4.3.1", "22f45675693991bf0021d5e55697dc611770c27a", "COMPASS_DEV_ID3", "罗盘"),
+            ("Copter", "4.3.2", "fcef79e79ede303b19960dae9450cf9bccc02249", "TCAL_BARO_EXP", "温度"),
+            ("Copter", "4.3.3", "34e8e02c48d2982d722b982e1bfac5581d4401ae", "FORMAT_VERSION", "EEPROM"),
+            ("Copter", "4.3.4", "43447be86613734c522a580e63dfc869faba2ceb", "BARO2_DEVID", "气压计"),
+            ("Copter", "4.3.5", "02ff7ea394a07393c8bb67789f4e098f0369323b", "INS_GYR_ID", "陀螺仪"),
+            ("Copter", "4.3.6", "0c5e999c44785b0b8f53e7758856ceea614ef01b", "STAT_BOOTCNT", "启动次数"),
+            ("Copter", "4.3.7", "c8506ed4782f3867dc544c8dae845a976cf9b853", "GPS_CAN_NODEID1", "节点编号"),
+            ("Plane", "4.3.0", "4f0932b7ae9b344c4d806a2893a609710f1ef4f0", "INS_ACC_ID", "加速度计"),
+            ("Plane", "4.3.1", "7d0c6e4dcf1de990641e954400ce08a9db199d6f", "GPS_CAN_NODEID2", "节点编号"),
+            ("Plane", "4.3.2", "cafc7b9119f307be9cc990468a1c58e418e112ba", "ARSPD2_DEVID", "空速传感器"),
+            ("Plane", "4.3.3", "d808133aedc39a650a2492cd01da07a4b76b3df7", "SYS_NUM_RESETS", "复位"),
+            ("Plane", "4.3.4", "f73e812f6d8313b97c7e8dd71166c8904ed6cfcf", "BARO3_GND_PRESS", "地面气压"),
+            ("Plane", "4.3.5", "3bf6d7ace8e96017a191f7dbe25d090de1aceef0", "COMPASS_DEV_ID8", "罗盘"),
+            ("Plane", "4.3.7", "2d1a8a28bd00a4e83a9f0e98cd94780273089440", "BARO1_GND_PRESS", "地面气压"),
+        };
+        await CheckPublishedDisplayHelp(store, catalog, bundle, sourceDirectory, cases);
+
+        const string pressureKey = "BARO1_GND_PRESS";
+        const string build = "2d1a8a28bd00a4e83a9f0e98cd94780273089440";
+        var plane = Context("Plane", "4.3.7", build);
+        var pinned = store.Bundled(plane);
+        var pressure = catalog.Present(pinned, pressureKey, true);
+        Check(pressure.Units == "Pa" && pressure.Options == "", "ground pressure keeps its original display unit and options");
+        Check(store.Bundled(Context("Plane", "4.3.6")) == null && pinned.Find("STAT_RESET") == null,
+            "the missing 4.3.6 identity and the writable reset have no offline translation");
+
+        if (sourceDirectory == null) return;
+        var raw = File.ReadAllBytes(Path.Combine(sourceDirectory, "Plane-4.3.7.xml"));
+        var original = ParameterDescriptionSnapshot.Parse(raw, plane, bundledGitSha: build);
+        var englishReset = catalog.Present(original, "STAT_RESET", false);
+        var resetFallback = catalog.Present(original, "STAT_RESET", true);
+        Check(resetFallback.Description.StartsWith(englishReset.Description, StringComparison.Ordinal) &&
+            resetFallback.Description.Contains("暂无已审阅的中文说明") && resetFallback.Units == "s",
+            "the full source keeps the writable reset description and unit in English");
+
+        var changedXml = ParameterDescriptionSnapshot.ReadXml(raw);
+        changedXml.Descendants("param").Single(p => (string)p.Attribute("name") == pressureKey)
+            .Elements("field").Single(f => (string)f.Attribute("name") == "Increment").Value = "2";
+        var changed = ParameterDescriptionSnapshot.Parse(Bytes(changedXml.ToString()), plane, bundledGitSha: build);
+        var changedPressure = catalog.Present(changed, pressureKey, true);
+        Check(changed.MatchesReportedBuild && changed.Find(pressureKey).Fingerprint != pinned.Find(pressureKey).Fingerprint &&
+            changedPressure.Description.StartsWith(original.Find(pressureKey).English, StringComparison.Ordinal) &&
+            changedPressure.Description.Contains("中文说明待复核") && !changedPressure.SearchText.Contains("地面气压") &&
+            changedPressure.Units == pressure.Units && changedPressure.Options == pressure.Options,
+            "the correct build with one changed metadata field falls back to the original English");
+    }
+
+    private static async Task CheckPublishedDisplayHelp(ParameterDescriptionStore store,
+        ParameterDescriptionCatalog catalog, byte[] bundle, string sourceDirectory,
+        IEnumerable<(string family, string version, string build, string parameter, string keyword)> cases)
+    {
+        foreach (var row in cases)
+        {
+            string family = row.Item1, version = row.Item2, build = row.Item3, key = row.Item4;
+            var context = Context(family, version, build);
+            var local = store.Bundled(context);
+            var original = catalog.Present(local, key, false);
+            var translated = catalog.Present(local, key, true);
+            Check(local.MatchesReportedBuild && local.GitSha == build && translated.SearchText.Contains(row.Item5) &&
+                translated.Description.StartsWith(original.Description, StringComparison.Ordinal) &&
+                translated.Options == original.Options && translated.Units == original.Units,
+                family + " " + version + " preserves the official display record");
+            var wrong = store.Bundled(Context(family, version, "deadbeef"));
+            Check(!wrong.MatchesReportedBuild && catalog.Present(wrong, key, true) == null,
+                "custom build cannot borrow a historical note");
+            Check(catalog.Chinese(context, key, "Description", null, original.Description, out bool review,
+                "changed-record") == null && review, "original field change is kept in English");
+
+            if (sourceDirectory == null) continue;
+            byte[] raw = File.ReadAllBytes(Path.Combine(sourceDirectory, family + "-" + version + ".xml"));
+            Check(ParameterDescriptionCatalog.Hash(raw) == local.SourceSha256, "pinned original PDEF digest");
+            string path = Path.Combine(Path.GetTempPath(), "param-official-45-" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                var importer = new ParameterDescriptionStore(path, bundle, (uri, token) =>
+                    uri == context.SourceUri ? Task.FromResult(raw)
+                        : Task.FromException<byte[]>(new InvalidOperationException("Unexpected metadata request")));
+                var complete = await importer.LoadAsync(context);
+                Check(!complete.Partial && complete.MatchesReportedBuild && complete.GitSha == build &&
+                    complete.Find(key).Fingerprint == local.Find(key).Fingerprint &&
+                    catalog.Present(complete, key, true).SearchText == translated.SearchText,
+                    "full official PDEF and bundled subset have identical displayed metadata");
+            }
+            finally { if (Directory.Exists(path)) Directory.Delete(path, true); }
+        }
+    }
+
+    private static void CheckPx4BoardStatusExtension()
+    {
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        foreach (var item in new[]
+        {
+            ("v1.16.0", "px4_fmu-v6x_default", 17826047u, new byte[] { 0, 0, 0, 0x57, 0x91, 0x53, 0xa3, 0x6e }, (ushort)12677, (ushort)53, 53u, 2464412558u),
+            ("v1.17.0", "px4_fmu-v6x_default", 17891583u, new byte[] { 0, 0, 0, 0xc4, 0xd1, 0x2a, 0xf1, 0xd6 }, (ushort)12677, (ushort)53, 53u, 997200813u),
+            ("v1.18.0", "px4_fmu-v6c_default", 17957119u, new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 }, (ushort)12677, (ushort)56, 56u, 4220802728u),
+            ("v1.18.0", "px4_fmu-v6x_default", 17957119u, new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 }, (ushort)12677, (ushort)53, 53u, 3085213349u),
+        })
+        {
+            var release = catalog.Identify(item.Item3, item.Item4, item.Item5, item.Item6, item.Item7, uri, item.Item8);
+            Check(release != null && release.Key.StartsWith(item.Item1 + "/" + item.Item2 + "/", StringComparison.Ordinal),
+                "exact PX4 release and board match");
+            var flight = release.Present("COM_FLIGHT_UUID", true);
+            var light = release.Present("SYS_RGB_MAXBRT", true);
+            Check(flight.SearchText.Contains("自动递增") && flight.Options == "Min: 0" &&
+                flight.Description.StartsWith(release.Present("COM_FLIGHT_UUID", false).Description, StringComparison.Ordinal),
+                "the volatile flight counter retains its official minimum and English");
+            Check(light.SearchText.Contains("最高亮度") && light.Options == "" &&
+                light.Description.StartsWith(release.Present("SYS_RGB_MAXBRT", false).Description, StringComparison.Ordinal),
+                "RGB indicator brightness keeps the original English and has no invented range");
+            Check(catalog.Identify(item.Item3, item.Item4, item.Item5, 65535, item.Item7, uri, item.Item8) == null &&
+                catalog.Identify(item.Item3, item.Item4, item.Item5, item.Item6, item.Item7, uri, 0) == null &&
+                catalog.Identify(item.Item3 + 256, item.Item4, item.Item5, item.Item6, item.Item7, uri, item.Item8) == null,
+                "wrong board, wrong version or missing metadata returns to English");
+            if (item.Item1 == "v1.18.0")
+            {
+                ushort otherBoard = item.Item6 == 53 ? (ushort)56 : (ushort)53;
+                Check(catalog.Identify(item.Item3, item.Item4, item.Item5, otherBoard, otherBoard, uri, item.Item8) == null,
+                    "same PX4 version and Git prefix cannot mix the FMUv6X and FMUv6C metadata");
+            }
+            if (item.Item1 == "v1.16.0")
+            {
+                Check(release.Present("SDLOG_MODE", true).SearchText.Contains("在上锁时停止") &&
+                    release.Present("SDLOG_BACKEND", true) == null &&
+                    release.Present("SDLOG_UTC_OFFSET", true).Options == "-1000 1000",
+                    "legacy PX4 uses its own logging note and skips absent fields");
+            }
+        }
+    }
+
     private static async Task MainAsync(string[] args)
     {
+        if (args.Length == 1 && args[0] == "--px4-board-status-extension")
+        {
+            CheckPx4BoardStatusExtension();
+            Console.WriteLine("PX4 board logging and status extension: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 1 && args[0] == "--px4-sd-logging")
+        {
+            CheckPx4SdLoggingHelp();
+            Console.WriteLine("PX4 FMUv6X SD logging help: " + assertions + " assertions passed.");
+            return;
+        }
         var bundle = Resource("official"); var catalog = new ParameterDescriptionCatalog(Resource("zh-CN"));
         var bundled = new ParameterDescriptionStore("unused", bundle);
+        if (args.Length == 2 && args[0] == "--official-legacy-43")
+        {
+            await CheckOfficialLegacy43ReadOnlyHelp(bundled, catalog, bundle, args[1]);
+            Console.WriteLine("Official ArduPilot 4.3 read-only help: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 2 && args[0] == "--new-official-readonly")
+        {
+            await CheckNewOfficialReadOnlyHelp(bundled, catalog, bundle, args[1]);
+            Console.WriteLine("New official ArduPilot read-only help: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 2 && args[0] == "--direct-readonly-review")
+        {
+            await CheckDirectReadOnlyReview(bundled, catalog, bundle, args[1]);
+            Console.WriteLine("Direct ArduPilot read-only review: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 2 && args[0] == "--reviewed-readonly")
+        {
+            await CheckReviewedReadOnlyHelp(bundled, catalog, bundle, args[1]);
+            Console.WriteLine("Reviewed ArduPilot read-only help: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 2 && args[0] == "--official-sub40")
+        {
+            await CheckOfficialSub40Help(bundled, catalog, bundle, args[1]);
+            Console.WriteLine("Official Sub 4.0 display and logging: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 2 && args[0] == "--official-46-series")
+        {
+            await CheckOfficial46SeriesHelp(bundled, catalog, bundle, args[1]);
+            Console.WriteLine("Official 4.6 series display and logging: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 2 && args[0] == "--official-45-series")
+        {
+            await CheckOfficial45SeriesHelp(bundled, catalog, bundle, args[1]);
+            Console.WriteLine("Official 4.5 series display and logging: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 2 && args[0] == "--official-470-display")
+        {
+            await CheckOfficial470DisplayHelp(bundled, catalog, bundle, args[1]);
+            Console.WriteLine("Official 4.7.0 display and logging: " + assertions + " assertions passed.");
+            return;
+        }
+        CheckPx4SdLoggingHelp();
+        CheckPx4BoardStatusExtension();
+        await CheckOfficial470DisplayHelp(bundled, catalog, bundle, null);
+        await CheckOfficial45SeriesHelp(bundled, catalog, bundle, null);
+        await CheckOfficial46SeriesHelp(bundled, catalog, bundle, null);
+        await CheckOfficialSub40Help(bundled, catalog, bundle, null);
+        await CheckReviewedReadOnlyHelp(bundled, catalog, bundle, null);
+        await CheckDirectReadOnlyReview(bundled, catalog, bundle, null);
+        await CheckNewOfficialReadOnlyHelp(bundled, catalog, bundle, null);
+        await CheckOfficialLegacy43ReadOnlyHelp(bundled, catalog, bundle, null);
+        if (args.Length == 2 && args[0] == "--sub403-ground-pressure")
+        {
+            await CheckSub403GroundPressure(bundled, catalog, bundle, args[1]);
+            Console.WriteLine("Sub 4.0.3 ground pressure: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 2 && args[0] == "--readonly-statistics")
+        {
+            CheckReadonlyStatistics(bundled, catalog, args[1]);
+            Console.WriteLine("Read-only statistics: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 1 && args[0] == "--historical-pressure-and-logging")
+        {
+            CheckHistoricalPressureAndLogging(bundled, catalog);
+            Console.WriteLine("Historical pressure and logging: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 2 && args[0] == "--official-456-display")
+        {
+            await CheckOfficial456DisplayHelp(bundled, catalog, bundle, args[1]);
+            Console.WriteLine("Official 4.5.6 display and logging: " + assertions + " assertions passed.");
+            return;
+        }
+        await CheckOfficial456DisplayHelp(bundled, catalog, bundle, null);
+        CheckHistoricalPressureAndLogging(bundled, catalog);
+        await CheckSub403GroundPressure(bundled, catalog, bundle, null);
+        CheckReadonlyStatistics(bundled, catalog, null);
         var allReleases = XDocument.Parse(Encoding.UTF8.GetString(bundle)).Root.Elements("release").ToArray();
         var releases = allReleases.Where(r => r.Attribute("sourceKind") == null).ToArray();
         if (args.Length == 2 && args[0] == "--tracker-only")
@@ -3429,12 +4154,114 @@ internal static class Program
         Check(catalog.Present(roverSnapshot, "WP_RADIUS", true).SearchText.Contains("航点到达"), "Rover Chinese is searchable before a row renders");
         Check(!catalog.Present(roverSnapshot, "WP_RADIUS", false).SearchText.Contains("航点到达"), "Rover Chinese does not leak to other languages");
         Check(roverSnapshot.Find("WP_SPEED").Units == "m/s" && roverSnapshot.Find("WP_RADIUS").Units == "m", "Rover official waypoint units stay unchanged");
-        Check(bundled.Bundled(Context("Rover", "4.6.2")) == null && bundled.Bundled(Context("Rover", "4.7.1")) == null, "Rover translations do not cross versions");
+        Check(bundled.Bundled(Context("Rover", "4.6.2")).Find("WP_RADIUS") == null &&
+            bundled.Bundled(Context("Rover", "4.7.1")).Find("WP_RADIUS") == null, "Rover waypoint help stays scoped to its reviewed versions");
         Check(ParameterDescriptionContext.TryCreate("ArduRover", "Rover V4.6.3-rc1", null) == null, "Rover pre-release stays untranslated");
         Check(catalog.Present(bundled.Bundled(Context("Rover", "4.6.3", "deadbeef12345678")), "WP_RADIUS", true) == null, "Rover custom build remains untranslated");
         CheckCopterLoggerBits(bundled, catalog);
         var expectedCounts = new Dictionary<string, int>
         {
+            ["Copter-4.1.0"] = 31,
+            ["Copter-4.1.1"] = 31,
+            ["Copter-4.1.2"] = 31,
+            ["Copter-4.1.3"] = 31,
+            ["Copter-4.1.4"] = 31,
+            ["Copter-4.1.5"] = 31,
+            ["Plane-4.1.2"] = 28,
+            ["Plane-4.1.3"] = 28,
+            ["Plane-4.1.4"] = 28,
+            ["Plane-4.1.5"] = 28,
+            ["Plane-4.1.6"] = 28,
+            ["Rover-4.1.0"] = 27,
+            ["Rover-4.1.1"] = 27,
+            ["Rover-4.1.2"] = 27,
+            ["Rover-4.1.3"] = 27,
+            ["Rover-4.1.4"] = 27,
+            ["Sub-4.1.0"] = 25,
+            ["Copter-4.2.0"] = 33,
+            ["Copter-4.2.1"] = 33,
+            ["Copter-4.2.2"] = 33,
+            ["Copter-4.2.3"] = 33,
+            ["Plane-4.2.0"] = 30,
+            ["Plane-4.2.1"] = 30,
+            ["Plane-4.2.2"] = 30,
+            ["Rover-4.2.0"] = 29,
+            ["Rover-4.2.1"] = 29,
+            ["Rover-4.2.2"] = 29,
+            ["Copter-4.3.0"] = 33,
+            ["Copter-4.3.1"] = 33,
+            ["Copter-4.3.2"] = 33,
+            ["Copter-4.3.3"] = 33,
+            ["Copter-4.3.4"] = 33,
+            ["Copter-4.3.5"] = 33,
+            ["Copter-4.3.6"] = 33,
+            ["Copter-4.3.7"] = 33,
+            ["Plane-4.3.0"] = 30,
+            ["Plane-4.3.1"] = 30,
+            ["Plane-4.3.2"] = 30,
+            ["Plane-4.3.3"] = 30,
+            ["Plane-4.3.4"] = 30,
+            ["Plane-4.3.5"] = 30,
+            ["Plane-4.3.7"] = 30,
+            ["Copter-4.4.0"] = 37,
+            ["Copter-4.4.1"] = 37,
+            ["Copter-4.4.2"] = 37,
+            ["Copter-4.4.3"] = 37,
+            ["Plane-4.4.0"] = 34,
+            ["Plane-4.4.1"] = 34,
+            ["Plane-4.4.2"] = 34,
+            ["Plane-4.4.3"] = 34,
+            ["Rover-4.7.1"] = 41,
+            ["Sub-4.0.0"] = 32,
+            ["Sub-4.0.1"] = 32,
+            ["Sub-4.0.2"] = 32,
+            ["Copter-4.6.0"] = 893,
+            ["Copter-4.6.1"] = 893,
+            ["Copter-4.6.2"] = 893,
+            ["Plane-4.6.0"] = 890,
+            ["Plane-4.6.1"] = 890,
+            ["Plane-4.6.2"] = 890,
+            ["Rover-4.6.0"] = 107,
+            ["Rover-4.6.1"] = 107,
+            ["Rover-4.6.2"] = 107,
+            ["Tracker-4.6.0"] = 45,
+            ["Tracker-4.6.1"] = 45,
+            ["Tracker-4.6.2"] = 45,
+            ["Copter-4.5.0"] = 823,
+            ["Copter-4.5.1"] = 823,
+            ["Copter-4.5.2"] = 823,
+            ["Copter-4.5.3"] = 823,
+            ["Copter-4.5.4"] = 823,
+            ["Copter-4.5.5"] = 890,
+            ["Plane-4.5.0"] = 819,
+            ["Plane-4.5.1"] = 819,
+            ["Plane-4.5.2"] = 819,
+            ["Plane-4.5.3"] = 819,
+            ["Plane-4.5.4"] = 819,
+            ["Plane-4.5.5"] = 886,
+            ["Rover-4.5.0"] = 112,
+            ["Rover-4.5.1"] = 112,
+            ["Rover-4.5.2"] = 112,
+            ["Rover-4.5.3"] = 112,
+            ["Rover-4.5.4"] = 112,
+            ["Rover-4.5.5"] = 102,
+            ["Sub-4.5.1"] = 54,
+            ["Sub-4.5.3"] = 54,
+            ["Tracker-4.5.0"] = 43,
+            ["Tracker-4.5.1"] = 43,
+            ["Tracker-4.5.2"] = 43,
+            ["Tracker-4.5.3"] = 43,
+            ["Tracker-4.5.4"] = 43,
+            ["Tracker-4.5.5"] = 43,
+            ["Copter-4.7.0"] = 859,
+            ["Plane-4.7.0"] = 859,
+            ["Rover-4.7.0"] = 76,
+            ["Sub-4.7.0"] = 859,
+            ["Tracker-4.7.0"] = 15,
+            ["Copter-4.5.6"] = 856,
+            ["Plane-4.5.6"] = 856,
+            ["Rover-4.5.6"] = 72,
+            ["Tracker-4.5.6"] = 14,
             ["Copter-4.5.7"] = 4148,
             ["Copter-4.6.3"] = 4402,
             ["Copter-4.7.1"] = 4914,
@@ -3443,7 +4270,7 @@ internal static class Program
             ["Plane-4.7.1"] = 5012,
             ["Sub-4.7.1"] = 4680,
             ["Rover-4.6.3"] = 4224,
-            ["Tracker-4.7.1"] = 2960,
+            ["Tracker-4.7.1"] = 2964,
             ["Copter-4.7.2"] = 4916,
             ["Plane-4.7.2"] = 5015,
             ["Copter-4.7.3"] = 4993,
@@ -3455,8 +4282,8 @@ internal static class Program
             ["Plane-4.4.4"] = 3392,
             ["Plane-4.3.8"] = 3164,
             ["Plane-4.1.7"] = 2894,
-            ["Rover-4.7.2"] = 4762,
-            ["Rover-4.7.3"] = 4764,
+            ["Rover-4.7.2"] = 4763,
+            ["Rover-4.7.3"] = 4767,
             ["Rover-4.5.7"] = 3969,
             ["Rover-4.4.0"] = 3147,
             ["Rover-4.2.3"] = 2707,
@@ -3464,9 +4291,9 @@ internal static class Program
             ["Sub-4.7.2"] = 4680,
             ["Sub-4.7.3"] = 4684,
             ["Sub-4.1.2"] = 1662,
-            ["Sub-4.0.3"] = 1305,
-            ["Tracker-4.7.2"] = 2962,
-            ["Tracker-4.7.3"] = 2960,
+            ["Sub-4.0.3"] = 1307,
+            ["Tracker-4.7.2"] = 2964,
+            ["Tracker-4.7.3"] = 2964,
             ["Tracker-4.6.3"] = 2401,
             ["Tracker-4.5.7"] = 2190
         };
@@ -3837,15 +4664,15 @@ internal static class Program
             "Sub bundled source SHA is the original release XML digest");
         Check(offlineSub.Find("STAT_RESET") == null, "the writable reset trigger is intentionally outside this statistics slice");
         Check(catalog.Present(offlineSub, "STAT_BOOTCNT", true).SearchText.Contains("启动次数"), "Sub Chinese searchable before display");
-        Check(bundled.Bundled(Context("Sub", "4.7.0")) == null, "another Sub release cannot inherit the bundled statistics");
+        Check(bundled.Bundled(Context("Sub", "4.7.99")) == null, "another Sub release cannot inherit the bundled statistics");
         bool subPending;
         var boot = offlineSub.Find("STAT_BOOTCNT");
         var screenFont = offlineSub.Find("OSD1_FONT");
         Check(catalog.Present(offlineSub, screenFont.Name, true).SearchText.Contains("字体"), "screen font searchable in Chinese");
-        Check(catalog.Chinese(Context("Sub", "4.7.0"), screenFont.Name, "Description", null,
+        Check(catalog.Chinese(Context("Sub", "4.7.99"), screenFont.Name, "Description", null,
             screenFont.English, out subPending, screenFont.Fingerprint) == null && !subPending,
             "identical screen font text and fields cannot authorize another release");
-        Check(catalog.Chinese(Context("Sub", "4.7.0"), boot.Name, "Description", null, boot.English, out subPending, boot.Fingerprint) == null && !subPending,
+        Check(catalog.Chinese(Context("Sub", "4.7.99"), boot.Name, "Description", null, boot.English, out subPending, boot.Fingerprint) == null && !subPending,
             "Sub statistics translations require the declared release even when both fingerprints agree");
         var planeStats = bundled.Bundled(Context("Plane", "4.7.1", "dbe792162d06cab66c3475fd5556bf7a120f119e"));
         var planeBoot = planeStats.Find("STAT_BOOTCNT");
@@ -3853,7 +4680,7 @@ internal static class Program
               && planeStats.SourceSha256 != offlineSub.SourceSha256 && planeBoot.English == boot.English
               && planeBoot.Fingerprint == boot.Fingerprint && catalog.Present(planeStats, planeBoot.Name, true).SearchText.Contains("启动次数"),
             "Plane and Sub independently acquired matching official boot fields and their own translations");
-        var unregistered = ParameterDescriptionContext.TryCreate("ArduRover", "Rover V4.7.0", new Version("4.7.0.255"));
+        var unregistered = ParameterDescriptionContext.TryCreate("ArduRover", "Rover V4.7.99", new Version("4.7.99.255"));
         Check(unregistered != null && catalog.Chinese(unregistered, boot.Name, "Description", null, boot.English, out subPending, boot.Fingerprint) == null && !subPending,
             "A matching field cannot create a translation in an unregistered family and release");
 
@@ -3863,7 +4690,7 @@ internal static class Program
         Check(baro.Description.Contains("气压计传感器的设备编号") && baro.Units == "" && baro.Options == "",
             "verified Plane 4.6.3 barometer ID adds only a description");
         Check(bundled.Bundled(plane).Find("ARSPD3_DEVID") == null &&
-              bundled.Bundled(Context("Plane", "4.7.0")) == null,
+              bundled.Bundled(Context("Plane", "4.7.99")) == null,
             "same parameter key is not inferred on another family or version");
         Check(bundled.Bundled(copter).Find("RTL_ALT").Range == "30 300000", "4.6 Copter range remains original centimeters");
         Check(bundled.Bundled(Context("Copter", "4.7.1")).Find("RTL_ALT_M").Range == "0.30 3000", "4.7 renamed parameter retains meters");
@@ -3905,7 +4732,7 @@ internal static class Program
                 && changedLength.Description.Contains("待复核") && !changedLength.SearchText.Contains("串行 LED 数量"),
                 family + " a changed LED range retains English without the reviewed Chinese query");
         }
-        Check(bundled.Bundled(Context("Copter", "4.4.3")) == null, "unsupported version has no invented bundle");
+        Check(bundled.Bundled(Context("Copter", "4.4.99")) == null, "unsupported version has no invented bundle");
         foreach (var family in new[] { "Copter", "Plane" })
         {
             var stable = bundled.Bundled(Context(family, "4.7.3", "d9c5097c3d8333435712ffed86bca8ce00c4bb46"));
@@ -3920,7 +4747,7 @@ internal static class Program
             var fallbackSource = new XElement(releases.Single(r => (string)r.Attribute("family") == family
                 && (string)r.Attribute("version") == "4.7.3").Element("paramfile"));
             fallbackSource.Element("firmware").Remove();
-            var fallbackSnapshot = ParameterDescriptionSnapshot.Parse(Bytes(fallbackSource.ToString()), Context(family, "4.7.0"));
+            var fallbackSnapshot = ParameterDescriptionSnapshot.Parse(Bytes(fallbackSource.ToString()), Context(family, "4.7.99"));
             CheckOsdTemperatureAndBatterySearch(fallbackSnapshot, catalog, false);
         }
         var data = releases.First(r => (string)r.Attribute("family") == "Copter" && (string)r.Attribute("version") == "4.6.3").Element("paramfile").ToString();
@@ -3962,7 +4789,7 @@ internal static class Program
             Check(ParameterDescriptionCatalog.Hash(File.ReadAllBytes(path)) == goodHash, "invalid response never replaces good XML");
             Check((await offline.LoadAsync(plane)).Partial, "cold offline Plane uses its own subset");
             Check(await offline.LoadAsync(null) == null, "unknown firmware does not fetch");
-            Check(await offline.LoadAsync(Context("Copter", "4.4.3")) == null, "unsupported cold offline version remains English");
+            Check(await offline.LoadAsync(Context("Copter", "4.4.99")) == null, "unsupported cold offline version remains English");
             var reported473 = Context("Copter", "4.7.3");
             var wrongStable = new ParameterDescriptionStore(temp, null, (uri, token) =>
             {
