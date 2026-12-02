@@ -17,6 +17,35 @@ class SitlLayoutProbe {
    CheckChildren(child);
   }
  }
+ static void CheckChannelPaths(Control view,string root) {
+  var type=view.GetType(); const BindingFlags hidden=BindingFlags.NonPublic;
+  var select=type.GetMethod("GetWindowsSITLSource",hidden|BindingFlags.Instance);
+  var download=type.GetMethod("SITLDownloadDirectory",hidden|BindingFlags.Static);
+  var state=type.GetMethod("SITLModelStateDirectory",hidden|BindingFlags.Static);
+  var release=select.GetParameters()[1].ParameterType;
+  var names=new[]{"DEV","BETA","OFFICIAL"};
+  var slugs=new[]{"dev","beta","stable"};
+  var upstreamFolders=new[]{"","Beta/","PlaneStable/"};
+  var windows=new string[names.Length]; var linux=new string[names.Length];
+  var planeStates=new string[names.Length];
+  for(int i=0;i<names.Length;i++) {
+   object value=Enum.Parse(release,names[i]);
+   var uri=(Uri)select.Invoke(view,new object[]{"ArduPlane.elf",value});
+   Check(uri.AbsoluteUri=="https://firmware.ardupilot.org/Tools/MissionPlanner/sitl/"+upstreamFolders[i],
+     "4+1 official Windows source mismatch for "+names[i]);
+   windows[i]=(string)download.Invoke(null,new object[]{root,"windows",value,uri});
+   linux[i]=(string)download.Invoke(null,new object[]{root,"SITL_x86_64_linux_gnu",value,null});
+   planeStates[i]=(string)state.Invoke(null,new object[]{root,"quadplane",slugs[i]});
+   Check(planeStates[i]==Path.Combine(root,"quadplane",slugs[i]),"4+1 state must match resolved channel");
+  }
+  Check(windows.Concat(linux).Distinct().Count()==6,"different platform and channel binaries share a cache");
+  var stable=Enum.Parse(release,"OFFICIAL");
+  var copter=(Uri)select.Invoke(view,new object[]{"ArduCopter.elf",stable});
+  Check(windows[2]!=(string)download.Invoke(null,new object[]{root,"windows",stable,copter}),
+    "Windows stable vehicle families must not share runtime DLLs");
+  Check((string)state.Invoke(null,new object[]{root,"quadplane",null})==Path.Combine(root,"quadplane"),
+    "legacy local 4+1 state moved");
+ }
  [STAThread] static int Main(string[] args) {
   try {
    Check(Environment.GetEnvironmentVariable("CI")=="true" || System.Diagnostics.Process.GetCurrentProcess().SessionId==0,"Use an isolated test session");
@@ -28,6 +57,7 @@ class SitlLayoutProbe {
    Assembly main=Assembly.LoadFrom(Path.Combine(root,"MissionPlanner.exe"));
    Application.EnableVisualStyles();
    using(var form=new Form()) using(var view=(Control)Activator.CreateInstance(main.GetType("MissionPlanner.GCSViews.SITL",true))) {
+    CheckChannelPaths(view,output);
     form.AutoScaleMode=AutoScaleMode.None; view.Dock=DockStyle.Fill; form.Controls.Add(view); form.Show();
     var host=(ScrollableControl)Find(view,"sitlLayoutRoot"); Check(host!=null&&host.AutoScroll,"scrollable SITL root missing");
     var options=Find(view,"groupBox3");var advanced=Find(view,"groupBox4");var vehicles=Find(view,"groupBox2");
