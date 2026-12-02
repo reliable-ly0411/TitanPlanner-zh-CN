@@ -189,6 +189,45 @@ namespace MissionPlannerTests.Utilities
             }
         }
 
+        [DataTestMethod]
+        [DataRow(1231, false)]
+        [DataRow(1231, true)]
+        [DataRow(1920, false)]
+        [DataRow(1920, true)]
+        public void BundledArduPilotUsesOriginalToolbarScale(int width, bool dark)
+        {
+            InSta(() =>
+            {
+                string preset = null;
+                using (var fixture = new ToolbarFixture(1, width, true, () => preset))
+                {
+                    fixture.Menu.BackColor = dark ? Color.FromArgb(38, 38, 38) : Color.WhiteSmoke;
+                    var originalSize = fixture.Brand.Size;
+                    var connection = fixture.Connection.Bounds;
+                    var connect = fixture.Connect.Bounds;
+                    preset = "ardupilot";
+                    BrandLogoLinks.NotifyUserBrandChanged();
+                    Application.DoEvents();
+
+                    int logoHeight = (int)Math.Round(fixture.Menu.DisplayRectangle.Height * 31.0 / 58);
+                    Assert.AreEqual((int)Math.Round(logoHeight * 632.0 / 103), fixture.Brand.Width);
+                    Assert.IsTrue(fixture.Brand.Width > originalSize.Width);
+                    Assert.AreEqual(ToolStripItemPlacement.Main, fixture.Brand.Placement);
+                    Assert.AreEqual(connection, fixture.Connection.Bounds);
+                    Assert.AreEqual(connect, fixture.Connect.Bounds);
+                    Assert.IsTrue(fixture.Brand.Bounds.Right < connection.Left);
+                    AssertPartition(fixture.Brand.Control);
+                    fixture.SaveScreenshot("ardupilot-" + (dark ? "dark-" : "light-") + width);
+
+                    preset = null;
+                    BrandLogoLinks.NotifyUserBrandChanged();
+                    Application.DoEvents();
+                    Assert.AreEqual(originalSize, fixture.Brand.Size);
+                    Assert.AreEqual(connection, fixture.Connection.Bounds);
+                }
+            });
+        }
+
         private static void SaveFixture(string path, Color color)
         {
             using (var bitmap = new Bitmap(20, 20))
@@ -441,7 +480,7 @@ namespace MissionPlannerTests.Utilities
             public readonly ToolStripButton Original;
             public readonly List<string> Opened = new List<string>();
 
-            public ToolbarFixture(double scale, int width, bool connected)
+            public ToolbarFixture(double scale, int width, bool connected, Func<string> preset = null)
             {
                 Form = new Form { AutoScaleMode = AutoScaleMode.None, ClientSize = new Size(width, 250), StartPosition = FormStartPosition.Manual, Location = Point.Empty };
                 Menu = new MenuStrip { AutoSize = false, Height = (int)Math.Round(58 * scale), Padding = Padding.Empty, BackColor = Color.FromArgb(64, 64, 64) };
@@ -465,7 +504,10 @@ namespace MissionPlannerTests.Utilities
                 Original = new ToolStripButton { Name = "MenuArduPilot", Alignment = ToolStripItemAlignment.Right,
                     AutoSize = false, Size = new Size(255, 40), Margin = Padding.Empty };
                 Menu.Items.Add(Original);
-                Brand = BrandLogoLinks.Configure(Menu, Original, Opened.Add, Connection, Connect);
+                Brand = preset == null
+                    ? BrandLogoLinks.Configure(Menu, Original, Opened.Add, Connection, Connect)
+                    : BrandLogoLinks.ConfigureUserBrand(Menu, Original, Opened.Add,
+                        preset, () => null, Connection, Connect);
                 Form.Show();
                 Menu.PerformLayout();
                 Application.DoEvents();

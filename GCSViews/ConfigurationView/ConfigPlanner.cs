@@ -403,6 +403,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             public ToolbarBrandGroupBox()
             {
+                Name = "toolbarBrandGroup";
+                Tag = ThemeManager.StandardGroupBoxTheme;
                 AutoSize = true;
                 AutoSizeMode = AutoSizeMode.GrowAndShrink;
                 Padding = new Padding(10);

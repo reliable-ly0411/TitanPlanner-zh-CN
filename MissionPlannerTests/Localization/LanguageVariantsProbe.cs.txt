@@ -59,6 +59,26 @@ class SettingsUiProbe {
    startup.SetValue(view,wasStarting);
   }
  }
+ static void CheckToolbarBrandTheme(Assembly main, Control layout) {
+  var brand=(GroupBox)Find(layout,"toolbarBrandGroup");
+  var neighbor=layout.Controls.OfType<GroupBox>().First(c=>c.GetType()==typeof(GroupBox));
+  Check(brand!=null,"Toolbar brand group missing");
+  var theme=main.GetType("MissionPlanner.Utilities.ThemeManager",true);
+  var bg=theme.GetField("BGColor"); var fg=theme.GetField("TextColor");
+  var apply=theme.GetMethod("ApplyThemeTo",new[]{typeof(Control)});
+  object oldBg=bg.GetValue(null), oldFg=fg.GetValue(null);
+  try {
+   foreach(var palette in new[]{new[]{Color.FromArgb(38,38,38),Color.Gainsboro},new[]{Color.WhiteSmoke,Color.Black}}) {
+    bg.SetValue(null,palette[0]); fg.SetValue(null,palette[1]);
+    apply.Invoke(null,new object[]{layout}); Application.DoEvents();
+    Check(brand.ForeColor==neighbor.ForeColor && brand.ForeColor==palette[1],"Toolbar brand title differs from the theme");
+    Check(brand.BackColor==neighbor.BackColor && brand.BackColor==palette[0],"Toolbar brand group background differs from the theme");
+   }
+  } finally {
+   bg.SetValue(null,oldBg); fg.SetValue(null,oldFg);
+   apply.Invoke(null,new object[]{layout});
+  }
+ }
  [STAThread] static int Main(string[] args) {
   try {
    Check(Environment.GetEnvironmentVariable("CI") == "true" || System.Diagnostics.Process.GetCurrentProcess().SessionId == 0,"Run this isolated UI probe through the Guest Agent, not on the active desktop.");
@@ -84,6 +104,7 @@ class SettingsUiProbe {
     Control layout=Find(view,"layoutRoot");
     Check(layout!=null,"layout root missing");
     Check(layout is ScrollableControl && ((ScrollableControl)layout).AutoScroll,"settings layout must support scrolling");
+    CheckToolbarBrandTheme(main,layout);
     ComboBox voice=(ComboBox)Find(view,"CMB_speechVoice");
     Control preview=Find(view,"BUT_previewVoice");
     if(enhanced) {
