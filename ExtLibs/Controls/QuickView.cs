@@ -111,7 +111,7 @@ namespace MissionPlanner.Controls
             DoubleBuffered = true;
 
             // Initialize blink timer (2Hz = 250ms interval for on/off cycle)
-            _blinkTimer = new Timer(components);
+            _blinkTimer = new Timer();
             _blinkTimer.Interval = 250;
             _blinkTimer.Tick += (s, e) =>
             {

@@ -240,11 +240,6 @@ namespace MissionPlanner.Log
 
         private void LogBrowse_Load(object sender, EventArgs e)
         {
-            ResetAndLoadLogs();
-        }
-
-        private void ResetAndLoadLogs(string[] selectedFiles = null)
-        {
             mapoverlay.Clear();
             markeroverlay.Clear();
 
@@ -275,35 +270,49 @@ namespace MissionPlanner.Log
 
             chk_time_CheckedChanged(null, null);
 
-            if (selectedFiles != null || !File.Exists(logfilename))
+            if (!File.Exists(logfilename))
             {
-                var files = selectedFiles ?? SelectLogFiles();
-                if (files == null)
+                using (OpenFileDialog openFileDialog1 = new OpenFileDialog())
                 {
-                    this.BeginInvoke((Action)delegate { this.Close(); });
-                    return;
-                }
+                    openFileDialog1.Filter = "Log Files|*.log;*.bin;*.BIN;*.LOG";
+                    openFileDialog1.FilterIndex = 2;
+                    openFileDialog1.Multiselect = true;
+                    openFileDialog1.InitialDirectory = lastLogDir ?? Settings.Instance.LogDir;
 
-                int a = 0;
-                foreach (var fileName in files)
-                {
-                    Loading.ShowLoading(fileName, this);
-
-                    if (a == 0)
+                    if (openFileDialog1.ShowDialog() == DialogResult.OK)
                     {
-                        // load first file
-                        logfilename = fileName;
-                        ThreadPool.QueueUserWorkItem(o => LoadLog(logfilename));
-                    }
-                    else if (File.Exists(fileName))
-                    {
-                        // load additional files in new windows
-                        LogBrowse browse = new LogBrowse();
-                        browse.logfilename = fileName;
-                        browse.Show(this);
-                    }
+                        lastLogDir = Path.GetDirectoryName(openFileDialog1.FileName);
 
-                    a++;
+                        int a = 0;
+                        foreach (var fileName in openFileDialog1.FileNames)
+                        {
+                            Loading.ShowLoading(fileName, this);
+
+                            if (a == 0)
+                            {
+                                // load first file
+                                logfilename = fileName;
+                                ThreadPool.QueueUserWorkItem(o => LoadLog(logfilename));
+                            }
+                            else
+                            {
+                                // load additional files in new windows
+                                if (File.Exists(fileName))
+                                {
+                                    LogBrowse browse = new LogBrowse();
+                                    browse.logfilename = fileName;
+                                    browse.Show(this);
+                                }
+                            }
+
+                            a++;
+                        }
+                    }
+                    else
+                    {
+                        this.BeginInvoke((Action)delegate { this.Close(); });
+                        return;
+                    }
                 }
             }
             else
@@ -314,23 +323,6 @@ namespace MissionPlanner.Log
             zg1.ContextMenuBuilder += Zg1_ContextMenuBuilder;
 
             log.Info("LogBrowse_Load Done");
-        }
-
-        private static string[] SelectLogFiles()
-        {
-            using (OpenFileDialog openFileDialog1 = new OpenFileDialog())
-            {
-                openFileDialog1.Filter = UiText.Translate("Log Files") + "|*.log;*.bin;*.BIN;*.LOG";
-                openFileDialog1.FilterIndex = 2;
-                openFileDialog1.Multiselect = true;
-                openFileDialog1.InitialDirectory = lastLogDir ?? Settings.Instance.LogDir;
-
-                if (openFileDialog1.ShowDialog() != DialogResult.OK)
-                    return null;
-
-                lastLogDir = Path.GetDirectoryName(openFileDialog1.FileName);
-                return openFileDialog1.FileNames;
-            }
         }
 
         private void Zg1_ContextMenuBuilder(ZedGraphControl sender, ContextMenuStrip menuStrip, Point mousePt, ZedGraphControl.ContextMenuObjectState objState)
@@ -2821,17 +2813,12 @@ main()
 
         private void BUT_loadlog_Click(object sender, EventArgs e)
         {
-            // Cancel keeps the current log and its view intact.
-            var selectedFiles = SelectLogFiles();
-            if (selectedFiles == null)
-                return;
-
             // clear existing lists
             zg1.GraphPane.CurveList.Clear();
             // reset logname
             logfilename = "";
             // reload
-            ResetAndLoadLogs(selectedFiles);
+            LogBrowse_Load(sender, e);
         }
 
         private void dataGridView1_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
@@ -3076,11 +3063,11 @@ main()
                     dataModifer_str = initialDataModifier.commandString;
             }
 
-            string title = UiText.Format($"Apply scaler and offset to {nodeName}");
+            string title = "Apply scaler and offset to " + nodeName;
             string instructions =
-                UiText.Translate("Enter modifer then value, they are applied in the order you provide. Modifiers are x + - /\n");
+                "Enter modifer then value, they are applied in the order you provide. Modifiers are x + - /\n";
             instructions +=
-                UiText.Translate("Example: Convert cm to to m with an offset of 50: '/100 +50' or 'x0.01 +50' or '*0.01,+50'");
+                "Example: Convert cm to to m with an offset of 50: '/100 +50' or 'x0.01 +50' or '*0.01,+50'";
             InputBox.Show(title, instructions, ref dataModifer_str);
 
             // if it's already there, remove it.

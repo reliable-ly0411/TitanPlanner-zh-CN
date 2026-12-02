@@ -35,8 +35,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             CHK_airspeeduse.setup(1, 0, "ARSPD_USE", MainV2.comPort.MAV.param);
             CHK_enableairspeed.setup(1, 0, "ARSPD_ENABLE", MainV2.comPort.MAV.param);
 
-            mavlinkComboBoxARSPD_TYPE.setup(SetupParameterOptions.FromMetadata("ARSPD_TYPE",
-                MainV2.comPort.MAV.cs.firmware), "ARSPD_TYPE", MainV2.comPort.MAV.param);
+            mavlinkComboBoxARSPD_TYPE.setup(ParameterMetaDataRepository.GetParameterOptionsInt("ARSPD_TYPE",
+                MainV2.comPort.MAV.cs.firmware.ToString()), "ARSPD_TYPE", MainV2.comPort.MAV.param);
 
             var options = new List<KeyValuePair<int, string>>();
             options.Add(new KeyValuePair<int, string>(0, "APM 2 analog pin 0"));

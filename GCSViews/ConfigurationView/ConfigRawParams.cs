@@ -59,7 +59,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         public ConfigRawParams()
         {
             InitializeComponent();
-            InitializeParameterDescriptions();
             _metadataLoadTimer.Elapsed += MetadataLoadTimerOnElapsed;
             Params.Sorted += (s, e) => ScheduleVisibleMetadataLoad();
 
@@ -594,7 +593,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         internal void processToScreen()
         {
-            PrepareParameterDescriptions();
             toolTip1.RemoveAll();
             Params.Rows.Clear();
             log.Info("processToScreen");
@@ -717,7 +715,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             if (Params == null || Params.IsDisposed || Params.Rows.Count == 0)
                 return;
 
-            PrepareParameterDescriptions();
             string firmware;
             try { firmware = MainV2.comPort.MAV.cs.firmware.ToString(); }
             catch { return; }
@@ -744,13 +741,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (rowsToLoad.Count == 0) return;
 
-            if (!UseEnhancedParameterDescriptions)
-            {
-                Task.Run(() => LoadMetadataAndUpdateCells(rowsToLoad, firmware));
-                return;
-            }
-            var session = _descriptionSession;
-            Task.Run(() => LoadEnhancedMetadataAndUpdateCells(rowsToLoad, firmware, session));
+            Task.Run(() => LoadMetadataAndUpdateCells(rowsToLoad, firmware));
         }
 
         private void LoadMetadataAndUpdateCells(
@@ -812,49 +803,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 {
                     Params.BeginInvoke((Action)(() =>
                     {
-                        if (UseEnhancedParameterDescriptions) return;
-                        foreach (var u in updates) u();
-                    }));
-                }
-            }
-            catch { }
-        }
-
-        private void LoadEnhancedMetadataAndUpdateCells(
-            List<KeyValuePair<DataGridViewRow, string>> rowsToLoad, string firmware, DescriptionSession session)
-        {
-            // Build the cell-update closures off the UI thread, then apply in one batch.
-            var updates = new List<Action>(rowsToLoad.Count);
-            foreach (var kvp in rowsToLoad)
-            {
-                var row = kvp.Key;
-                var name = kvp.Value;
-                try
-                {
-                    var text = ReadParameterDescription(name, firmware, session);
-                    var capturedRow = row;
-                    updates.Add(() =>
-                    {
-                        if (!IsCurrentDescriptionSession(session)
-                            || capturedRow.DataGridView != Params || capturedRow.Cells[Command.Index].Value?.ToString() != name) return;
-                        ApplyParameterDescriptionToRow(capturedRow, text);
-                    });
-                }
-                catch (Exception ex)
-                {
-                    log.Error(ex);
-                }
-            }
-
-            if (updates.Count == 0) return;
-
-            try
-            {
-                if (Params.IsHandleCreated && !Params.IsDisposed)
-                {
-                    Params.BeginInvoke((Action)(() =>
-                    {
-                        if (IsDisposed || Params.IsDisposed || !IsCurrentDescriptionSession(session)) return;
                         foreach (var u in updates) u();
                     }));
                 }
@@ -865,8 +813,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private void BuildTree()
         {
             treeView1.Nodes.Clear();
-            var labels = new ComponentResourceManager(typeof(ConfigRawParams));
-            var currentNode = treeView1.Nodes.Add(labels.GetString("ParameterTreeRoot.Text") ?? "All");
+            var currentNode = treeView1.Nodes.Add("All");
             string currentPrefix = "";
 
             // Get command names from the gridview
@@ -1039,11 +986,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             DateTime start = DateTime.Now;
             Params.Visible = false;
-            if (searchfor.Length >= 2 || searchfor.Length == 0 || UseEnhancedParameterDescriptions)
+            if (searchfor.Length >= 2 || searchfor.Length == 0)
             {
-                Regex filter;
-                try { filter = new Regex(searchfor.Replace("*", ".*").Replace("..*", ".*"), RegexOptions.IgnoreCase | RegexOptions.Compiled | RegexOptions.Singleline); }
-                catch (ArgumentException) { filter = new Regex(Regex.Escape(searchfor), RegexOptions.IgnoreCase | RegexOptions.Singleline); }
+                Regex filter = new Regex(searchfor.Replace("*", ".*").Replace("..*", ".*"), RegexOptions.IgnoreCase | RegexOptions.Compiled | RegexOptions.Singleline);
 
                 foreach (DataGridViewRow row in Params.Rows)
                 {
@@ -1051,12 +996,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     if (name != filterPrefix.TrimEnd('_') && !name.StartsWith(filterPrefix))
                     {
                         row.Visible = false;
-                        continue;
-                    }
-                    // Search the complete versioned metadata, including rows that have never been scrolled into view.
-                    if (UseEnhancedParameterDescriptions && MatchesParameterDescription(name, filter))
-                    {
-                        row.Visible = true;
                         continue;
                     }
                     foreach (DataGridViewCell cell in row.Cells)
@@ -1142,7 +1081,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             _filterTimer.Stop();
             Invoke((Action)delegate
            {
-               PrepareParameterDescriptions();
                filterList(txt_search.Text);
                optionsControlUpateBounds();
                ScheduleVisibleMetadataLoad();
@@ -1243,7 +1181,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void BUT_refreshTable_Click(object sender, EventArgs e)
         {
-            _descriptionSession = null;
             startup = true;
             processToScreen();
             startup = false;
@@ -1251,8 +1188,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void treeView1_AfterSelect(object sender, TreeViewEventArgs e)
         {
-            // Root identity is independent of its localized caption. Child names remain raw parameter prefixes.
-            filterPrefix = e.Node.Parent == null ? "" : e.Node.Text + "_";
+            string txt = treeView1.SelectedNode.Text + "_";
+            if (txt == "All_") txt = "";
+            filterPrefix = txt;
             FilterTimerOnElapsed(null, null);
         }
 
@@ -1289,26 +1227,21 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         }
 
         Control optionsControl;
-        private static void ClearParameterOptionsControl(Control host, ref Control optionsControl)
-        {
-            if (optionsControl != null)
-            {
-                try
-                {
-                    host.Controls.Remove(optionsControl);
-                    optionsControl.Dispose();
-                } catch { }
-                optionsControl = null;
-            }
-        }
-
         // Create and place the relevant control in the options column when a row is entered
         private void Params_RowEnter(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
                 return;
 
-            ClearParameterOptionsControl(Params, ref optionsControl);
+            if (optionsControl != null)
+            {
+                try
+                {
+                    Params.Controls.Remove(optionsControl);
+                    optionsControl.Dispose();
+                } catch { }
+                optionsControl = null;
+            }
 
             string param_name = Params[Command.Index, e.RowIndex].Value.ToString();
             string vehicle = MainV2.comPort.MAV.cs.firmware.ToString();
@@ -1333,7 +1266,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                     list.Add(new MAVLink.MAVLinkParam(param_name, double.Parse(Params[Value.Index, e.RowIndex].Value.ToString(), CultureInfo.InvariantCulture),
                         type));
-                    mcb.setup(param_name, list, ParameterBitmaskLabel(param_name));
+                    mcb.setup(param_name, list);
                     mcb.ValueChanged += (o, x, value) =>
                     {
                         Params.CurrentRow.Cells[Value.Index].Value = value;
@@ -1353,7 +1286,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             {
                 ComboBox cmb = new ComboBox() { Dock = DockStyle.Fill };
                 cmb.DropDownStyle = ComboBoxStyle.DropDownList;
-                cmb.DataSource = UseEnhancedParameterDescriptions ? BilingualParameterOptions(param_name, options) : options;
+                cmb.DataSource = options;
                 cmb.DisplayMember = "Value";
                 cmb.ValueMember = "Key";
 
@@ -1402,9 +1335,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 {
                     cmb.SelectedIndex = -1;
                 }
-
-                if (UseEnhancedParameterDescriptions)
-                    ConfigureCompactParameterOptions(cmb, options);
 
                 // When the combo box selection changes, update the cell value
                 cmb.SelectedIndexChanged += (s, a) =>
@@ -1493,8 +1423,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void Params_RowHeightChanged(object sender, DataGridViewRowEventArgs e)
         {
-            var currentRow = Params.CurrentRow;
-            if (currentRow != null && (e.Row == currentRow || e.Row.Index + 1 == currentRow.Index))
+            if(e.Row == Params.CurrentRow || e.Row.Index + 1 == Params.CurrentRow.Index)
             {
                 optionsControlUpateBounds();
             }

@@ -47,8 +47,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             // Doing new-style panel from here onwards
 
-            DROP_optflowtype.setup(SetupParameterOptions.FromMetadata("FLOW_TYPE",
-                MainV2.comPort.MAV.cs.firmware), "FLOW_TYPE", MainV2.comPort.MAV.param);
+            DROP_optflowtype.setup(ParameterMetaDataRepository.GetParameterOptionsInt("FLOW_TYPE",
+                MainV2.comPort.MAV.cs.firmware.ToString()), "FLOW_TYPE", MainV2.comPort.MAV.param);
 
             mavlinkNumericUpDown_yaw.setup(-179000, 180000, 100, 1, "FLOW_ORIENT_YAW", MainV2.comPort.MAV.param);
             mavlinkNumericUpDown_yaw.Maximum = 180;

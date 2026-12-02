@@ -29,8 +29,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         public ConfigSerial()
         {
             InitializeComponent();
-            if (string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase))
-                myLabel2.Text = "波特率";
         }
 
         //This is a long function, but I did not extract methods that are used once only
@@ -261,21 +259,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                 //Protocol setting combobox
                 string protParamName = portName + "_PROTOCOL";
-                var firmware = MainV2.comPort.MAV.cs.firmware;
-                var protOptions = ParameterMetaDataRepository.GetParameterOptionsInt(protParamName, firmware.ToString());
+                var protOptions = ParameterMetaDataRepository.GetParameterOptionsInt(protParamName, MainV2.comPort.MAV.cs.firmware.ToString());
                 if (protOptions.Count > 0)
                 {
-                    if ((firmware == Firmwares.ArduCopter2 || firmware == Firmwares.ArduPlane) &&
-                        string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase))
-                    {
-                        protOptions = protOptions.Select(option =>
-                        {
-                            var key = "SERIAL_PROTOCOL " + option.Key.ToString(CultureInfo.InvariantCulture) + ":" + option.Value;
-                            var caption = UiText.Translate(key);
-                            return caption == key ? option : new KeyValuePair<int, string>(option.Key, caption);
-                        }).ToList();
-                    }
-
                     ComboBox cmb = new ComboBox()
                     {
                         Dock = DockStyle.Fill,

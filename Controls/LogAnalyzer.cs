@@ -10,11 +10,17 @@ namespace MissionPlanner.Controls
         {
             InitializeComponent();
 
-            var start = String.Format(UiText.Translate(
-                "Log File {0}\nSize (kb) {1}\nNo of lines {2}\nDuration {3}\n" +
-                "Vehicletype {4}\nFirmware Version {5}\nFirmware Hash {6}\nHardware Type {7}\n" +
-                "Free Mem {8}\nSkipped Lines {9}\n"),
-                analysis.logfile, analysis.sizekb, analysis.sizelines, analysis.duration, analysis.vehicletype,
+            var start = String.Format(@"Log File {0}
+Size (kb) {1}
+No of lines {2}
+Duration {3}
+Vehicletype {4}
+Firmware Version {5}
+Firmware Hash {6}
+Hardware Type {7}
+Free Mem {8}
+Skipped Lines {9}
+", analysis.logfile, analysis.sizekb, analysis.sizelines, analysis.duration, analysis.vehicletype,
                 analysis.firmwareversion, analysis.firmwarehash, analysis.hardwaretype, analysis.freemem,
                 analysis.skippedlines).Replace("\n", Environment.NewLine);
 
@@ -22,23 +28,7 @@ namespace MissionPlanner.Controls
 
             foreach (var item in analysis.results)
             {
-                textBox1.Text += UiText.Translate("Test: ") + item.name + FormatStatus(item.status) + item.message + "\r\n";
-            }
-        }
-
-        private static string FormatStatus(string status)
-        {
-            var text = " = " + status + " - ";
-            switch (status)
-            {
-                case "GOOD":
-                case "FAIL":
-                case "WARN":
-                case "UNKNOWN":
-                case "NA":
-                    return UiText.Translate(text);
-                default:
-                    return text;
+                textBox1.Text += UiText.Translate("Test: ") + item.name + " = " + item.status + " - " + item.message + "\r\n";
             }
         }
     }

@@ -23,7 +23,7 @@ namespace MissionPlanner.Controls
         {
             InitializeComponent();
 
-            zedGraphControl1.MasterPane[0].Title.Text = "X";
+            zedGraphControl1.MasterPane[0].Title.Text = UiText.Translate("X");
             zedGraphControl1.MasterPane[0].XAxis.Title.Text = "T";
             zedGraphControl1.MasterPane[0].YAxis.Title.Text = UiText.Translate("Frequency");
 
@@ -67,10 +67,6 @@ namespace MissionPlanner.Controls
 
         private void cmb_sensor_SelectedIndexChanged(object sender, EventArgs e)
         {
-            // The analysis requires a loaded log; controls can change before the file is chosen.
-            if (file == null)
-                return;
-
             var field = new string[] {"AccX", "AccY", "AccZ"};
 
             if (cmb_sensor.Text.Contains("GYR"))
@@ -86,26 +82,12 @@ namespace MissionPlanner.Controls
                 min: (int) num_min.Value, max: (int) num_max.Value))
             using (var img2 = Spectrogram.GenerateImage(file, out freqt, out allfftdata, cmb_sensor.Text, field[1],
                 min: (int) num_min.Value, max: (int) num_max.Value))
-            using (var img3 = Spectrogram.GenerateImage(file, out freqt, out allfftdata,
-                out var singleBatchWindowSeconds, cmb_sensor.Text, field[2],
+            using (var img3 = Spectrogram.GenerateImage(file, out freqt, out allfftdata, cmb_sensor.Text, field[2],
                 min: (int) num_min.Value, max: (int) num_max.Value))
             {
-                if (img1 == null || img2 == null || img3 == null)
-                {
-                    // An empty selection must not display the previous sensor's image.
-                    for (int i = 0; i < 3; i++)
-                        zedGraphControl1.MasterPane[i].GraphObjList.Clear();
-                    zedGraphControl1.Invalidate();
-                    return;
-                }
 
                 var mintime = allfftdata.Min(a => a.timeus)  / 1000000.0;
                 var maxtime = allfftdata.Max(a => a.timeus)  / 1000000.0;
-
-                // A single batch column still spans a full FFT window. Anchor it to the
-                // original plotted timestamp, and give the image and axis the same right edge.
-                if (img3.Width == 1 && singleBatchWindowSeconds > 0)
-                    maxtime = mintime + singleBatchWindowSeconds;
 
                 var tdelta = (maxtime - mintime);
 

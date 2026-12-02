@@ -97,16 +97,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 }
             }
 
-            CMB_shuttertype.Format += (sender, args) =>
-            {
-                var option = (string)args.ListItem;
-                var key = "Camera shutter: " + option;
-                var caption = UiText.Translate(key);
-                if (caption != key)
-                    args.Value = caption + "（" + option + "）";
-            };
-            SetupParameterOptions.FitDropDown(CMB_shuttertype);
-
             CMB_mnt_type.setup(ParameterMetaDataRepository.GetParameterOptionsInt(ParamHead + "TYPE",
                 MainV2.comPort.MAV.cs.firmware.ToString()), ParamHead + "TYPE", MainV2.comPort.MAV.param);
         }
@@ -123,23 +113,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             startup = true;
 
-            // The trigger type and output channels share some enum numbers, so read the type by name.
-            var triggerType = (ChannelCameraShutter)(int)MainV2.comPort.MAV.param["CAM_TRIGG_TYPE"];
-            switch (triggerType)
-            {
-                case ChannelCameraShutter.Disable:
-                    CMB_shuttertype.SelectedItem = nameof(ChannelCameraShutter.Disable);
-                    break;
-                case ChannelCameraShutter.Relay:
-                    CMB_shuttertype.SelectedItem = nameof(ChannelCameraShutter.Relay);
-                    break;
-                case ChannelCameraShutter.Transistor:
-                    CMB_shuttertype.SelectedItem = nameof(ChannelCameraShutter.Transistor);
-                    break;
-                default:
-                    CMB_shuttertype.SelectedIndex = -1;
-                    break;
-            }
+            CMB_shuttertype.SelectedItem = Enum.GetName(typeof(ChannelCameraShutter),
+                (Int32)MainV2.comPort.MAV.param["CAM_TRIGG_TYPE"]);
 
             foreach (string item in copy.Keys)
             {
@@ -156,10 +131,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         case "8":
                             mavlinkComboBoxRoll.Text = item.Replace("_FUNCTION", "");
                             break;
-                        case "10" when triggerType == ChannelCameraShutter.Disable:
-                            var shutterOutput = item.Replace("_FUNCTION", "");
-                            if (CMB_shuttertype.Items.Contains(shutterOutput))
-                                CMB_shuttertype.SelectedItem = shutterOutput;
+                        case "10":
+                            CMB_shuttertype.Text = item.Replace("_FUNCTION", "");
                             break;
                         default:
                             break;
@@ -171,9 +144,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             try
             {
-                if (CMB_shuttertype.SelectedItem is string shutter)
-                    BindShutterFields(shutter);
-
+                updateShutter();
                 updatePitch();
                 updateRoll();
                 updateYaw();
@@ -218,18 +189,18 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void updateShutter()
         {
-            var shutter = CMB_shuttertype.SelectedItem as string;
-            if (string.IsNullOrEmpty(shutter))
+            // shutter
+            if (CMB_shuttertype.Text == "")
                 return;
 
-            if (shutter != nameof(ChannelCameraShutter.Disable))
+            if (CMB_shuttertype.Text != "Disable")
             {
-                if (shutter == nameof(ChannelCameraShutter.Relay))
+                if (CMB_shuttertype.Text == ChannelCameraShutter.Relay.ToString())
                 {
                     ensureDisabled(CMB_shuttertype, 10);
                     MainV2.comPort.setParam(MainV2.comPort.sysidcurrent, (byte)MainV2.comPort.compidcurrent, "CAM_TRIGG_TYPE", 1);
                 }
-                else if (shutter == nameof(ChannelCameraShutter.Transistor))
+                else if (CMB_shuttertype.Text == ChannelCameraShutter.Transistor.ToString())
                 {
                     ensureDisabled(CMB_shuttertype, 10);
                     MainV2.comPort.setParam(MainV2.comPort.sysidcurrent, (byte)MainV2.comPort.compidcurrent, "CAM_TRIGG_TYPE", 4);
@@ -237,7 +208,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 else
                 {
                     ensureDisabled(CMB_shuttertype, 10);
-                    MainV2.comPort.setParam(shutter + "_FUNCTION", 10);
+                    MainV2.comPort.setParam(CMB_shuttertype.Text + "_FUNCTION", 10);
                     // servo
                     MainV2.comPort.setParam(MainV2.comPort.sysidcurrent, (byte)MainV2.comPort.compidcurrent, "CAM_TRIGG_TYPE", 0);
                 }
@@ -249,13 +220,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 ensureDisabled(CMB_shuttertype, 10);
             }
 
-            BindShutterFields(shutter);
-        }
 
-        private void BindShutterFields(string shutter)
-        {
-            mavlinkNumericUpDownShutM.setup(800, 2200, 1, 1, shutter + "_MIN", MainV2.comPort.MAV.param);
-            mavlinkNumericUpDownShutMX.setup(800, 2200, 1, 1, shutter + "_MAX", MainV2.comPort.MAV.param);
+            mavlinkNumericUpDownShutM.setup(800, 2200, 1, 1, CMB_shuttertype.Text + "_MIN", MainV2.comPort.MAV.param);
+            mavlinkNumericUpDownShutMX.setup(800, 2200, 1, 1, CMB_shuttertype.Text + "_MAX", MainV2.comPort.MAV.param);
 
             mavlinkNumericUpDownshut_pushed.setup(800, 2200, 1, 1, "CAM_SERVO_ON", MainV2.comPort.MAV.param);
             mavlinkNumericUpDownshut_notpushed.setup(800, 2200, 1, 1, "CAM_SERVO_OFF", MainV2.comPort.MAV.param);
@@ -392,8 +359,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (MainV2.comPort.MAV.param.ContainsKey(ParamHead + "MODE"))
                     MainV2.comPort.setParam(ParamHead + "MODE", 3);
 
-                if (cmb == CMB_shuttertype)
-                    updateShutter();
+                updateShutter();
                 updatePitch();
                 updateRoll();
                 updateYaw();

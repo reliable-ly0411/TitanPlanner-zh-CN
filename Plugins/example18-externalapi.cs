@@ -34,7 +34,7 @@ namespace MissionPlanner.plugins
 
         public override bool Init()
         {
-            var rootbut = new ToolStripMenuItem(MissionPlanner.Utilities.UiText.Translate("Share to API"));
+            var rootbut = new ToolStripMenuItem("Share to API");
             rootbut.Click += but_Click;
             ToolStripItemCollection col = Host.FDMenuMap.Items;
             col.Add(rootbut);
@@ -44,17 +44,17 @@ namespace MissionPlanner.plugins
 
         private void but_Click(object sender2, EventArgs e)
         {
-            if (InputBox.ShowLocalized("Server", "Server", ref address) != DialogResult.OK)
+            if (InputBox.Show("Server", "Server", ref address) != DialogResult.OK)
                 return;
-            if (InputBox.ShowLocalized("Server port", "Server port", ref port) != DialogResult.OK)
+            if (InputBox.Show("Server port", "Server port", ref port) != DialogResult.OK)
                 return;
 
             string username = Settings.Instance.GetString("ex_api_username");
             string token = Settings.Instance.GetString("ex_api_psk");
 
-            if (InputBox.ShowLocalized("Username", "Username", ref username) != DialogResult.OK)
+            if (InputBox.Show("Username", "Username", ref username) != DialogResult.OK)
                 return;
-            if (InputBox.ShowLocalized("Token", "Token", ref token) != DialogResult.OK)
+            if (InputBox.Show("Token", "Token", ref token) != DialogResult.OK)
                 return;
 
             Settings.Instance["ex_api_address"] = address;

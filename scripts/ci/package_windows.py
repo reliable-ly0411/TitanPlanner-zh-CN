@@ -35,9 +35,6 @@ def package(source, destination, sha, version=None):
                 continue
             if path.name.lower() in EXCLUDED_NAMES or path.name.lower().startswith('config_') or lower.endswith(('.log', '.tlog', '.binlog')):
                 continue
-            # SkiaSharp's NuGet targets also copy Linux and macOS binaries into the build output.
-            if path.name.lower() in {'libskiasharp.so', 'libskiasharp.dylib'}:
-                continue
             # Removed vulnerable assemblies must never survive incremental builds.
             if path.name.lower() in {'dotnetzip.dll', 'ionic.zip.dll', 'ionic.zip.netstandard.dll', 'sixlabors.imagesharp.dll'}:
                 raise ValueError('Stale vulnerable assembly in output: ' + str(relative))

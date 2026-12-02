@@ -290,11 +290,6 @@ public partial class MAVLink
         new message_info(387, "CANFD_FRAME", 4, 72, 72, typeof( mavlink_canfd_frame_t )),
         new message_info(388, "CAN_FILTER_MODIFY", 8, 37, 37, typeof( mavlink_can_filter_modify_t )),
         new message_info(390, "ONBOARD_COMPUTER_STATUS", 156, 238, 240, typeof( mavlink_onboard_computer_status_t )),
-        new message_info(397, "COMPONENT_METADATA", 182, 108, 108, typeof( mavlink_component_metadata_t )),
-        new message_info(410, "EVENT", 160, 53, 53, typeof( mavlink_event_t )),
-        new message_info(411, "CURRENT_EVENT_SEQUENCE", 106, 3, 3, typeof( mavlink_current_event_sequence_t )),
-        new message_info(412, "REQUEST_EVENT", 33, 6, 6, typeof( mavlink_request_event_t )),
-        new message_info(413, "RESPONSE_EVENT_ERROR", 77, 7, 7, typeof( mavlink_response_event_error_t )),
         new message_info(420, "RADIO_RC_CHANNELS", 20, 9, 73, typeof( mavlink_radio_rc_channels_t )),
         new message_info(435, "AVAILABLE_MODES", 134, 46, 46, typeof( mavlink_available_modes_t )),
         new message_info(436, "CURRENT_MODE", 193, 9, 9, typeof( mavlink_current_mode_t )),
@@ -687,11 +682,6 @@ public partial class MAVLink
         CANFD_FRAME = 387,
         CAN_FILTER_MODIFY = 388,
         ONBOARD_COMPUTER_STATUS = 390,
-        COMPONENT_METADATA = 397,
-        EVENT = 410,
-        CURRENT_EVENT_SEQUENCE = 411,
-        REQUEST_EVENT = 412,
-        RESPONSE_EVENT_ERROR = 413,
         RADIO_RC_CHANNELS = 420,
         AVAILABLE_MODES = 435,
         CURRENT_MODE = 436,
@@ -28366,68 +28356,6 @@ public partial class MAVLink
     };
 
     
-    // PX4 v1.17.0 MAVLink definitions (33af200d25ec6f0925b49b1ba82bbf1294ea5f72).
-    public enum MAV_EVENT_ERROR_REASON : byte
-    {
-        UNAVAILABLE = 0,
-    }
-
-    [Flags]
-    public enum MAV_EVENT_CURRENT_SEQUENCE_FLAGS : byte
-    {
-        RESET = 1,
-    }
-
-    [StructLayout(LayoutKind.Sequential, Pack = 1, Size = 108)]
-    public struct mavlink_component_metadata_t
-    {
-        [Units("ms")]
-        public uint time_boot_ms;
-        public uint file_crc;
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 100)]
-        public byte[] uri;
-    }
-
-    [StructLayout(LayoutKind.Sequential, Pack = 1, Size = 53)]
-    public struct mavlink_event_t
-    {
-        public uint id;
-        [Units("ms")]
-        public uint event_time_boot_ms;
-        public ushort sequence;
-        public byte destination_component;
-        public byte destination_system;
-        public byte log_levels;
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 40)]
-        public byte[] arguments;
-    }
-
-    [StructLayout(LayoutKind.Sequential, Pack = 1, Size = 3)]
-    public struct mavlink_current_event_sequence_t
-    {
-        public ushort sequence;
-        public byte flags;
-    }
-
-    [StructLayout(LayoutKind.Sequential, Pack = 1, Size = 6)]
-    public struct mavlink_request_event_t
-    {
-        public ushort first_sequence;
-        public ushort last_sequence;
-        public byte target_system;
-        public byte target_component;
-    }
-
-    [StructLayout(LayoutKind.Sequential, Pack = 1, Size = 7)]
-    public struct mavlink_response_event_error_t
-    {
-        public ushort sequence;
-        public ushort sequence_oldest_available;
-        public byte target_system;
-        public byte target_component;
-        public byte reason;
-    }
-
     /// extensions_start 2
     [StructLayout(LayoutKind.Sequential,Pack=1,Size=54)]
     ///<summary> Status text message. These messages are printed in yellow in the COMM console of QGroundControl. WARNING: They consume quite some bandwidth, so use only for important status and error messages. If implemented wisely, these messages are buffered on the MCU and sent only at a limited rate (e.g. 10 Hz). </summary>

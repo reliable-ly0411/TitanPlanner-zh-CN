@@ -21,17 +21,6 @@ namespace MissionPlanner.Controls.BackstageView
 
         public bool Advanced { get; set; }
 
-        // Opt in for this menu row and its immediate children only.
-        public bool FitMenuButtonToViewport { get; set; }
-
-        /// <summary>Keep a visible selected leaf open on a repeated navigation click.</summary>
-        public bool IgnoreClickWhenActive { get; set; }
-
-        /// <summary>Selects the child whose layout is batched while this page is shown and parented.</summary>
-        [Browsable(false)]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public Func<UserControl, Control> MountLayoutTarget { get; set; }
-
         [Bindable(true)]
         public bool Show { get; set; }
 
@@ -88,11 +77,6 @@ namespace MissionPlanner.Controls.BackstageView
         /// The text to go in the 'tab header'
         /// </summary>
         public string LinkText { get; set; }
-
-        /// <summary>Optional sidebar text; LinkText remains the page's selection/restore identity.</summary>
-        [Browsable(false)]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public string MenuCaption { get; set; }
 
         [EditorAttribute(
             "System.ComponentModel.Design.MultilineStringEditor, System.Design",

@@ -29,7 +29,7 @@ namespace MapIconDesc
 
         public override bool Init()
         {
-            var but = new ToolStripMenuItem(MissionPlanner.Utilities.UiText.Translate("Change icon Description"));
+            var but = new ToolStripMenuItem("Change icon Description");
             but.Click += but_Click;
             ToolStripItemCollection col = Host.FDMenuMap.Items;
             col.Add(but);
@@ -45,7 +45,7 @@ namespace MapIconDesc
             if (Settings.Instance["mapicondesc"] != null && Settings.Instance["mapicondesc"] != "")
                     descstring = Settings.Instance["mapicondesc"].ToString();
                 if (DialogResult.Cancel ==
-                    InputBox.ShowLocalized("Description", "What do you want it to show?", ref descstring))
+                    InputBox.Show("Description", "What do you want it to show?", ref descstring))
                     return;
 
             //ArduPilot.Common.speechConversion(comPort.MAV, "" + Settings.Instance["mapicondesc"])

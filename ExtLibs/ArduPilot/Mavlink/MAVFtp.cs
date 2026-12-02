@@ -42,9 +42,7 @@ namespace MissionPlanner.ArduPilot.Mavlink
         /// incremented anytime its not a retransmit
         private uint16_t seq_no = 0;
 
-        private static readonly System.Collections.Concurrent.ConcurrentDictionary<(uint, int), object> locker =
-            new System.Collections.Concurrent.ConcurrentDictionary<(uint, int), object>();
-        private readonly object transferLock;
+        static Dictionary<(uint, int), object> locker = new Dictionary<(uint, int), object>();
 
         /// set once the vehicle has NAKed ListDirectoryWithTime, so later listings skip straight to ListDirectory
         private bool listDirectoryWithTimeUnsupported = false;
@@ -55,7 +53,8 @@ namespace MissionPlanner.ArduPilot.Mavlink
             _sysid = sysid;
             _compid = compid;
 
-            transferLock = locker.GetOrAdd((sysid, compid), key => new object());
+            if (!locker.ContainsKey((sysid, compid)))
+                locker[(sysid, compid)] = new object();
         }
 
         public enum errno
@@ -560,12 +559,6 @@ namespace MissionPlanner.ArduPilot.Mavlink
 
         public MemoryStream GetFile(string file, CancellationTokenSource cancel, bool burst = true, byte readsize = rwSize)
         {
-            lock (transferLock)
-                return GetFileCore(file, cancel, burst, readsize);
-        }
-
-        private MemoryStream GetFileCore(string file, CancellationTokenSource cancel, bool burst, byte readsize)
-        {
             log.InfoFormat("GetFile {0}-{1} {2}", _sysid, _compid, file);
             Progress?.Invoke("Opening file " + file, -1);
             kCmdResetSessions();
@@ -580,57 +573,22 @@ namespace MissionPlanner.ArduPilot.Mavlink
             return answer;
         }
 
-        // Automatic metadata reads must not reset an FTP session already in use.
-        internal MemoryStream GetFileWithoutReset(string file, CancellationTokenSource cancel, int limit)
-        {
-            lock (transferLock)
-            {
-                if (cancel.IsCancellationRequested)
-                    return null;
-                if (seq_no == 0)
-                    seq_no = unchecked((ushort)(0x4000 | (Environment.TickCount & 0x3fff)));
-                if (!OpenFile(file, out var size, cancel, resetIfBusy: false))
-                    return null;
-                try
-                {
-                    if (size <= 0 || size > limit || cancel.IsCancellationRequested)
-                        return null;
-                    var result = kCmdBurstReadFile(file, size, cancel);
-                    if (!cancel.IsCancellationRequested && result?.Length == size)
-                        return result;
-                    result?.Dispose();
-                    return null;
-                }
-                finally
-                {
-                    if (!cancel.IsCancellationRequested)
-                        TerminateSession(cancel);
-                }
-            }
-        }
-
         public void UploadFile(string file, string srcfile, CancellationTokenSource cancel)
         {
-            lock (transferLock)
-            {
-                var size = 0;
-                kCmdResetSessions();
-                kCmdCreateFile(file, ref size, cancel);
-                kCmdWriteFile(srcfile, cancel);
-                kCmdResetSessions();
-            }
+            var size = 0;
+            kCmdResetSessions();
+            kCmdCreateFile(file, ref size, cancel);
+            kCmdWriteFile(srcfile, cancel);
+            kCmdResetSessions();
         }
 
         public void UploadFile(string file, Stream srcfile, CancellationTokenSource cancel)
         {
-            lock (transferLock)
-            {
-                var size = 0;
-                kCmdResetSessions();
-                kCmdCreateFile(file, ref size, cancel);
-                kCmdWriteFile(srcfile, Path.GetFileName(file), cancel);
-                kCmdResetSessions();
-            }
+            var size = 0;
+            kCmdResetSessions();
+            kCmdCreateFile(file, ref size, cancel);
+            kCmdWriteFile(srcfile, Path.GetFileName(file), cancel);
+            kCmdResetSessions();
         }
 
         /// <summary>
@@ -672,10 +630,7 @@ namespace MissionPlanner.ArduPilot.Mavlink
             return kCmdRemoveDirectory(dir, cancel);
         }
 
-        public bool kCmdOpenFileRO(string file, out int size, CancellationTokenSource cancel) =>
-            OpenFile(file, out size, cancel, resetIfBusy: true);
-
-        private bool OpenFile(string file, out int size, CancellationTokenSource cancel, bool resetIfBusy)
+        public bool kCmdOpenFileRO(string file, out int size, CancellationTokenSource cancel)
         {
             fileTransferProtocol.target_system = (byte)(_sysid);
             fileTransferProtocol.target_component = _compid;
@@ -704,9 +659,6 @@ namespace MissionPlanner.ArduPilot.Mavlink
 
                 var msg = (MAVLink.mavlink_file_transfer_protocol_t) message.data;
                 FTPPayloadHeader ftphead = msg.payload;
-                if (!resetIfBusy && (payload.opcode != ftphead.req_opcode ||
-                    unchecked((ushort)(payload.seq_number + 1)) != ftphead.seq_number))
-                    return true;
                 // error at far end
                 if (ftphead.opcode == FTPOpcode.kRspNak)
                 {
@@ -740,13 +692,8 @@ namespace MissionPlanner.ArduPilot.Mavlink
 
                     if (errorcode == FTPErrorCode.kErrNoSessionsAvailable)
                     {
-                        if (resetIfBusy)
-                        {
-                            kCmdResetSessions();
-                            timeout.RetriesCurrent = 0;
-                        }
-                        else
-                            timeout.Retries = 0;
+                        kCmdResetSessions();
+                        timeout.RetriesCurrent = 0;
                     }
 
                     return true;
@@ -2052,9 +1999,7 @@ namespace MissionPlanner.ArduPilot.Mavlink
             return ans;
         }
 
-        public bool kCmdTerminateSession() => TerminateSession(null);
-
-        private bool TerminateSession(CancellationTokenSource cancel)
+        public bool kCmdTerminateSession()
         {
             var payload = new FTPPayloadHeader()
             {
@@ -2100,13 +2045,7 @@ namespace MissionPlanner.ArduPilot.Mavlink
                 timeout.Complete = true;
                 return true;
             }, _sysid, _compid);
-            timeout.WorkToDo = () =>
-            {
-                if (cancel?.IsCancellationRequested == true)
-                    timeout.RetriesCurrent = timeout.Retries;
-                else
-                    _mavint.sendPacket(fileTransferProtocol, _sysid, _compid);
-            };
+            timeout.WorkToDo = () => _mavint.sendPacket(fileTransferProtocol, _sysid, _compid);
             log.Info(payload.opcode);
             var ans = timeout.DoWork();
             _mavint.UnSubscribeToPacketType(sub);

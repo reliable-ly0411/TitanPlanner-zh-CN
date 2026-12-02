@@ -24,47 +24,6 @@ namespace MissionPlanner.Controls
 
         public string DescriptionText;
 
-        private int measuredDescriptionHeight;
-        private int fittedTitleHeight;
-        private int fittedDescriptionHeight;
-
-        public void FitTextAboveInputs()
-        {
-            int available = Math.Max(1, ClientSize.Width - 6);
-            using (var graphics = CreateGraphics())
-            {
-                fittedTitleHeight = (int)Math.Ceiling(graphics.MeasureString(LabelText, FontLabel, available).Height);
-                fittedDescriptionHeight = (int)Math.Ceiling(graphics.MeasureString(DescriptionText, Font, available).Height);
-            }
-
-            int textBottom = fittedTitleHeight + fittedDescriptionHeight + 4;
-            int defaultTop = (int)Math.Ceiling(58 * DeviceDpi / 96.0);
-            int targetTop = Math.Max(defaultTop, textBottom);
-
-            // The native trackbar can grow beyond the original bottom anchor at high DPI.
-            trackBar1.CreateControl();
-            Control[] inputs = { trackBar1, numericUpDown1, LBL_min, LBL_max };
-            int offset = targetTop - trackBar1.Top;
-            int[] positions = inputs.Select(input => input.Top + offset).ToArray();
-            int inputBottom = inputs.Max(input => input.Bottom);
-            int padding = Math.Max(5, ClientSize.Height - inputBottom);
-            ClientSize = new Size(ClientSize.Width, inputBottom + offset + padding);
-            for (int i = 0; i < inputs.Length; i++)
-                inputs[i].Top = positions[i];
-            Invalidate();
-        }
-
-        // Opt-in GDI+ measurement for ADS-B; the input controls remain bottom-anchored.
-        public void SetMeasuredDescription(string text)
-        {
-            DescriptionText = text;
-            int previous = Math.Max(39, measuredDescriptionHeight);
-            int available = Math.Max(1, ClientSize.Width - 6);
-            using (var g = CreateGraphics())
-                measuredDescriptionHeight = Math.Max(previous, (int)Math.Ceiling(g.MeasureString(text, Font, available).Height));
-            Height += measuredDescriptionHeight - previous;
-        }
-
         public string LabelText;
 
         public TrackBar TrackBarControl
@@ -111,7 +70,7 @@ namespace MissionPlanner.Controls
         private float _minrange = 0;
         private float _maxrange = 10;
         private float _increment = 1;
-        private bool updatingControls;
+        private bool intrackbarchange = false;
 
         #region Interface Properties
 
@@ -203,23 +162,10 @@ namespace MissionPlanner.Controls
                 numericUpDown1.Visible = true;
             base.OnPaint(e);
 
-            using (var brush = new SolidBrush(Parent.ForeColor))
-            {
-                if (fittedTitleHeight > 0)
-                {
-                    int available = Math.Max(1, ClientSize.Width - 6);
-                    e.Graphics.DrawString(LabelText, FontLabel, brush, new RectangleF(3, 0, available, fittedTitleHeight));
-                    e.Graphics.DrawString(DescriptionText, Font, brush,
-                        new RectangleF(3, fittedTitleHeight, available, fittedDescriptionHeight));
-                }
-                else
-                {
-                    e.Graphics.DrawString(LabelText, FontLabel, brush, 3, 0);
-                    e.Graphics.DrawString(DescriptionText, Font, brush,
-                        new RectangleF(3, 15, measuredDescriptionHeight == 0 ? Width : Math.Max(1, ClientSize.Width - 6),
-                            measuredDescriptionHeight == 0 ? 39 : measuredDescriptionHeight));
-                }
-            }
+            e.Graphics.DrawString(LabelText, FontLabel, new SolidBrush(this.Parent.ForeColor), 3, 0);
+
+            e.Graphics.DrawString(DescriptionText, this.Font, new SolidBrush(this.Parent.ForeColor),
+                new RectangleF(3, 15, this.Width, 39));
             /*
             e.Graphics.DrawString(LBL_min, this.Font, new SolidBrush(this.Parent.ForeColor),
                 new RectangleF(trackBar1.Left, trackBar1.Bottom - this.Font.Height, 100, this.Font.Height));
@@ -233,7 +179,6 @@ namespace MissionPlanner.Controls
 
         public void AttachEvents()
         {
-            DeAttachEvents();
             numericUpDown1.ValueChanged += numericUpDown1_ValueChanged;
             trackBar1.ValueChanged += trackBar1_ValueChanged;
         }
@@ -255,20 +200,10 @@ namespace MissionPlanner.Controls
 
         protected void numericUpDown1_ValueChanged(object sender, EventArgs e)
         {
-            if (!updatingControls)
-            {
-                updatingControls = true;
-                try
-                {
-                    // The slider position is approximate. Keep the exact numeric entry.
-                    trackBar1.Value =
-                        (int) map(numericUpDown1.Value, numericUpDown1.Minimum, numericUpDown1.Maximum, 0, 1000);
-                }
-                finally
-                {
-                    updatingControls = false;
-                }
-            }
+            // update trackbar value
+            if (!intrackbarchange)
+                trackBar1.Value =
+                    (int) map(numericUpDown1.Value, numericUpDown1.Minimum, numericUpDown1.Maximum, 0, 1000);
 
             // if the increment is divisible by one, always round to an int
             if ((Increment % 1) == 0)
@@ -292,18 +227,9 @@ namespace MissionPlanner.Controls
 
         protected void trackBar1_ValueChanged(object sender, EventArgs e)
         {
-            if (updatingControls)
-                return;
-
-            updatingControls = true;
-            try
-            {
-                numericUpDown1.Value = map(trackBar1.Value, 0, 1000, numericUpDown1.Minimum, numericUpDown1.Maximum);
-            }
-            finally
-            {
-                updatingControls = false;
-            }
+            intrackbarchange = true;
+            numericUpDown1.Value = map(trackBar1.Value, 0, 1000, numericUpDown1.Minimum, numericUpDown1.Maximum);
+            intrackbarchange = false;
         }
 
         #endregion

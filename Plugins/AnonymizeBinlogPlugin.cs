@@ -1,6 +1,5 @@
 using MissionPlanner;
 using MissionPlanner.Plugin;
-using MissionPlanner.Utilities;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -28,7 +27,7 @@ namespace AnonymizeBinlog
 
         public override bool Loaded()
         {
-            Host.FDMenuMap.Items.Add(new ToolStripMenuItem(MissionPlanner.Utilities.UiText.Translate("Anonymize Bin Log..."), null, OnAnonymizeBinlog));
+            Host.FDMenuMap.Items.Add(new ToolStripMenuItem("Anonymize Bin Log...", null, OnAnonymizeBinlog));
             return true;
         }
 
@@ -44,13 +43,11 @@ namespace AnonymizeBinlog
 
         private void OnAnonymizeBinlog(object sender, EventArgs e)
         {
-            string fileFilter = UiText.Translate("BIN logs (*.bin)") + "|*.bin|" +
-                UiText.Translate("All files (*.*)") + "|*.*";
             string inputPath;
             using (var ofd = new OpenFileDialog())
             {
-                ofd.Title = UiText.Translate("Select ArduPilot .bin log to anonymize");
-                ofd.Filter = fileFilter;
+                ofd.Title = "Select ArduPilot .bin log to anonymize";
+                ofd.Filter = "BIN logs (*.bin)|*.bin|All files (*.*)|*.*";
                 ofd.RestoreDirectory = true;
                 if (ofd.ShowDialog() != DialogResult.OK)
                     return;
@@ -64,8 +61,8 @@ namespace AnonymizeBinlog
             string outputPath;
             using (var sfd = new SaveFileDialog())
             {
-                sfd.Title = UiText.Translate("Save anonymized log");
-                sfd.Filter = fileFilter;
+                sfd.Title = "Save anonymized log";
+                sfd.Filter = "BIN logs (*.bin)|*.bin|All files (*.*)|*.*";
                 sfd.FileName = Path.GetFileName(defaultOutput);
                 sfd.InitialDirectory = Path.GetDirectoryName(inputPath);
                 sfd.RestoreDirectory = true;
@@ -90,15 +87,14 @@ namespace AnonymizeBinlog
             {
                 Anonymizer.Anonymize(inputPath, outputPath, offsetLat, offsetLon);
                 MessageBox.Show(
-                    UiText.Format($"Anonymization complete.\n\nOutput: {outputPath}\n\nLat offset: {offsetLat:+0.000000;-0.000000}\u00B0\nLon offset: {offsetLon:+0.000000;-0.000000}\u00B0"),
-                    UiText.Translate("Anonymize Bin Log"),
+                    $"Anonymization complete.\n\nOutput: {outputPath}\n\nLat offset: {offsetLat:+0.000000;-0.000000}°\nLon offset: {offsetLon:+0.000000;-0.000000}°",
+                    "Anonymize Bin Log",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show(UiText.Format($"Error: {ex.Message}"), UiText.Translate("Anonymize Bin Log"),
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error: " + ex.Message, "Anonymize Bin Log", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -111,11 +107,11 @@ namespace AnonymizeBinlog
 
         private static DialogResult InputBox(string prompt, ref string value)
         {
-            var form = new Form { Text = UiText.Translate("Anonymize Bin Log"), Width = 360, Height = 140, FormBorderStyle = FormBorderStyle.FixedDialog, StartPosition = FormStartPosition.CenterParent, MaximizeBox = false, MinimizeBox = false };
-            var label = new Label { Left = 10, Top = 10, Width = 330, Text = UiText.Translate(prompt) };
+            var form = new Form { Text = "Anonymize Bin Log", Width = 360, Height = 140, FormBorderStyle = FormBorderStyle.FixedDialog, StartPosition = FormStartPosition.CenterParent, MaximizeBox = false, MinimizeBox = false };
+            var label = new Label { Left = 10, Top = 10, Width = 330, Text = prompt };
             var textBox = new TextBox { Left = 10, Top = 35, Width = 330, Text = value };
-            var ok = new Button { Text = UiText.Translate("OK"), Left = 170, Top = 65, Width = 80, DialogResult = DialogResult.OK };
-            var cancel = new Button { Text = UiText.Translate("Cancel"), Left = 260, Top = 65, Width = 80, DialogResult = DialogResult.Cancel };
+            var ok = new Button { Text = "OK", Left = 170, Top = 65, Width = 80, DialogResult = DialogResult.OK };
+            var cancel = new Button { Text = "Cancel", Left = 260, Top = 65, Width = 80, DialogResult = DialogResult.Cancel };
             form.Controls.AddRange(new Control[] { label, textBox, ok, cancel });
             form.AcceptButton = ok;
             form.CancelButton = cancel;

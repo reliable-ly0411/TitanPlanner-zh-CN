@@ -23,14 +23,6 @@ internal static class Program
         foreach (var language in new[] { "zh-CN" })
         {
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
-            Equal("相对高度", UiText.Translate("Relative"));
-            Equal("海拔高度", UiText.Translate("Absolute"));
-            Equal("离地高度", UiText.Translate("Terrain"));
-            Equal("任务 (MISSION)", UiText.Translate("MISSION"));
-            Equal("电池功率 (W)", UiText.Translate("Bat Watts"));
-            Equal("已用电量 (mAh)", UiText.Translate("Bat used (mah)"));
-            Equal("提取 CAN 日志", UiText.Translate("CAN Log Extract"));
-            Equal("battery_usedmah", UiText.Translate("battery_usedmah"));
             Equal("3D 地图设置", UiText.Translate("3D Map Settings"));
             Equal("清空消息", UiText.Translate("Clear Messages"));
             Equal("是", UiText.Translate("Yes"));
@@ -47,9 +39,6 @@ internal static class Program
             Equal("单位与测量", UiText.Translate("Units & Measurement"));
             Equal("地图与显示", UiText.Translate("Map & Display"));
             Equal("更新", UiText.Translate("Updates"));
-            Equal("X", UiText.Translate("X"));
-            Equal("Y", UiText.Translate("Y"));
-            Equal("Z", UiText.Translate("Z"));
             Equal("紧急", UiText.Translate("Emergency"));
             Equal("基础", UiText.Translate("Basic"));
             Equal("[untranslated]", UiText.Translate("[untranslated]"));
@@ -65,27 +54,6 @@ internal static class Program
             Equal("12 m at 30 m", UiText.Format($"{"12 m"} at {"30 m"}"));
             Equal("TERRAIN PROFILE", UiText.Translate("TERRAIN PROFILE"));
         }
-        const string output = @"C:\QA\合成 {flight}_anon.bin";
-        const string diagnostic = "Invalid record {0}: é";
-        const double latitudeOffset = 12.3456784;
-        const double longitudeOffset = -0.125;
-        foreach (var language in new[] { "zh-CN", "zh-Hans", "en-US" })
-        {
-            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
-            bool enhanced = language == "zh-CN";
-            Equal(enhanced ? "匿名化 BIN 日志" : "Anonymize Bin Log", UiText.Translate("Anonymize Bin Log"));
-            Equal(enhanced ? "纬度偏移量（度，留空则随机）" : "Latitude Offset (degrees, blank = random)",
-                UiText.Translate("Latitude Offset (degrees, blank = random)"));
-            Equal(enhanced ? "经度偏移量（度，留空则随机）" : "Longitude Offset (degrees, blank = random)",
-                UiText.Translate("Longitude Offset (degrees, blank = random)"));
-            Equal(enhanced ? "确定" : "OK", UiText.Translate("OK"));
-            Equal(enhanced ? "取消" : "Cancel", UiText.Translate("Cancel"));
-            Equal(enhanced
-                ? "匿名化完成。\n\n输出文件：" + output + "\n\n纬度偏移量：+12.345678°\n经度偏移量：-0.125000°"
-                : "Anonymization complete.\n\nOutput: " + output + "\n\nLat offset: +12.345678°\nLon offset: -0.125000°",
-                UiText.Format($"Anonymization complete.\n\nOutput: {output}\n\nLat offset: {latitudeOffset:+0.000000;-0.000000}\u00B0\nLon offset: {longitudeOffset:+0.000000;-0.000000}\u00B0"));
-            Equal((enhanced ? "错误：" : "Error: ") + diagnostic, UiText.Format($"Error: {diagnostic}"));
-        }
         CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
         // 逐条读取真实编译资源，检查换行、大小写键、中文编码及资源覆盖。
         var entries = new Dictionary<string, string>();
@@ -97,7 +65,6 @@ internal static class Program
             Equal(entry.Value, UiText.Translate(entry.Key));
         Equal("暂停", UiText.Translate("Pause"));
         Equal("播放", UiText.Translate("Play"));
-        assertions += MissionCommandChecks.Run();
         Console.WriteLine($"Localization runtime: {assertions} assertions passed.");
     }
 }

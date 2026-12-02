@@ -130,8 +130,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             {
                 // set the default items
                 var orient_param = MainV2.comPort.MAV.param[new[] { "COMPASS_ORIENT", "COMPASS1_ORIENT"}];
-                var source = SetupParameterOptions.CompassOrientations(orient_param.Name,
-                        MainV2.comPort.MAV.cs.firmware)
+                var source = ParameterMetaDataRepository.GetParameterOptionsInt(orient_param.Name,
+                        MainV2.comPort.MAV.cs.firmware.ToString())
                     .Select(a => new KeyValuePair<string, string>(a.Key.ToString(), a.Value)).ToList();
                 Orientation.DataSource = source;
                 Orientation.DisplayMember = "Value";

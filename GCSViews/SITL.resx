@@ -2061,10 +2061,6 @@
   <data name="findLoc.TabIndex" type="System.Int32, mscorlib">
     <value>9</value>
   </data>
-  <data name="findLocPrompt.Text" xml:space="preserve">
-    <value>Enter a place name or coordinates as latitude, longitude (use a comma).
-For example, 48.858260, 2.294499</value>
-  </data>
   <data name="findLoc.Text" xml:space="preserve">
     <value>Find Location</value>
   </data>
@@ -2734,5 +2730,4 @@ For example, 48.858260, 2.294499</value>
   <data name="&gt;&gt;$this.Type" xml:space="preserve">
     <value>System.Windows.Forms.MyUserControl, MissionPlanner.Controls, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
-  <data name="quadPlaneCard.Text" xml:space="preserve"><value>QuadPlane 4+1 (VTOL)</value></data>
 </root>
