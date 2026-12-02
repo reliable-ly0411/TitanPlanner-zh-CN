@@ -5,6 +5,7 @@ using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -21,6 +22,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             internal bool Chinese;
             internal ParameterDescriptionContext Context;
             internal ParameterDescriptionSnapshot Snapshot;
+            internal Px4ParameterDescriptionCatalog.Release Px4;
             internal readonly ConcurrentDictionary<string, ParameterDescriptionText> Text = new ConcurrentDictionary<string, ParameterDescriptionText>(StringComparer.Ordinal);
         }
 
@@ -29,6 +31,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.Ordinal);
         private static readonly Lazy<ParameterDescriptionCatalog> DescriptionCatalog = new Lazy<ParameterDescriptionCatalog>(() =>
             new ParameterDescriptionCatalog(ReadDescriptionResource("ParameterDescriptions.zh-CN.xml")));
+        private static readonly Lazy<Px4ParameterDescriptionCatalog> Px4DescriptionCatalog = new Lazy<Px4ParameterDescriptionCatalog>(() =>
+            new Px4ParameterDescriptionCatalog(ReadDescriptionResource("ParameterDescriptions.px4.xml")));
         private static readonly Lazy<ParameterDescriptionStore> DescriptionStore = new Lazy<ParameterDescriptionStore>(() =>
             new ParameterDescriptionStore(Path.Combine(Settings.GetUserDataDirectory(), "ParameterDescriptions"), ReadDescriptionResource("ParameterDescriptions.official.xml")));
 
@@ -140,14 +144,14 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 return;
             }
             var vehicle = MainV2.comPort.MAV;
-            var identity = ReadDescriptionIdentity(vehicle, out var context);
+            var identity = ReadDescriptionIdentity(vehicle, out var context, out var px4);
             if (_descriptionSession != null && ReferenceEquals(_descriptionSession.Vehicle, vehicle) && _descriptionSession.Identity == identity) return;
             var session = new DescriptionSession
             {
                 Vehicle = vehicle, Identity = identity, Chinese = true,
-                Context = context
+                Context = context, Px4 = px4
             };
-            try { session.Snapshot = DescriptionStore.Value.Bundled(session.Context); }
+            try { if (context != null) session.Snapshot = DescriptionStore.Value.Bundled(context); }
             catch (Exception ex) { log.Error("Bundled parameter descriptions", ex); }
             _descriptionSession = session;
             ResetParameterDescriptionRows();
@@ -195,15 +199,17 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private bool IsCurrentDescriptionSession(DescriptionSession session)
         {
             if (!UseEnhancedParameterDescriptions || session == null || !ReferenceEquals(_descriptionSession, session) || !ReferenceEquals(MainV2.comPort.MAV, session.Vehicle)) return false;
-            return session.Identity == ReadDescriptionIdentity(MainV2.comPort.MAV, out _);
+            return session.Identity == ReadDescriptionIdentity(MainV2.comPort.MAV, out _, out _);
         }
 
-        private static string ReadDescriptionIdentity(MAVState vehicle, out ParameterDescriptionContext context)
+        private static string ReadDescriptionIdentity(MAVState vehicle, out ParameterDescriptionContext context,
+            out Px4ParameterDescriptionCatalog.Release px4)
         {
             var firmware = vehicle.cs.firmware.ToString();
             var banner = vehicle.VersionString;
             var version = vehicle.cs.version;
             byte[] build = null;
+            px4 = null;
             var packet = vehicle.getPacketLast((uint)MAVLink.MAVLINK_MSG_ID.AUTOPILOT_VERSION);
             if (packet != null)
             {
@@ -212,17 +218,32 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 version = new Version((int)(number >> 24), (int)((number >> 16) & 255),
                     (int)((number >> 8) & 255), (int)(number & 255));
                 build = reported.flight_custom_version;
+                if (firmware == "PX4" && packet.compid == (byte)MAVLink.MAV_COMPONENT.MAV_COMP_ID_AUTOPILOT1)
+                {
+                    // Use the component manifest already received for this vehicle. Parameter help is passive.
+                    var metadata = vehicle.getPacketLast((uint)MAVLink.MAVLINK_MSG_ID.COMPONENT_METADATA);
+                    if (metadata != null && metadata.compid == packet.compid && metadata.sysid == packet.sysid)
+                    {
+                        var component = metadata.ToStructure<MAVLink.mavlink_component_metadata_t>();
+                        if (component.uri != null)
+                            px4 = Px4DescriptionCatalog.Value.Identify(number, build, reported.vendor_id,
+                                reported.product_id, reported.board_version,
+                                Encoding.ASCII.GetString(component.uri).TrimEnd('\0'), component.file_crc);
+                    }
+                }
             }
-            context = DescriptionStore.Value.IdentifyFirmware(firmware, banner, version, build);
-            return firmware + "|" + banner + "|" + version + "|" + context?.Key + "|" + CultureInfo.CurrentUICulture.Name;
+            context = firmware == "PX4" ? null : DescriptionStore.Value.IdentifyFirmware(firmware, banner, version, build);
+            return firmware + "|" + banner + "|" + version + "|" + (px4?.Key ?? context?.Key) + "|" + CultureInfo.CurrentUICulture.Name;
         }
 
         private ParameterDescriptionText ExactDescription(string name, DescriptionSession session)
         {
-            if (!UseEnhancedParameterDescriptions || session == null || !session.Chinese || session.Snapshot == null) return null;
+            if (!UseEnhancedParameterDescriptions || session == null || !session.Chinese ||
+                (session.Snapshot == null && session.Px4 == null)) return null;
             ParameterDescriptionText value;
             if (session.Text.TryGetValue(name, out value)) return value;
-            value = DescriptionCatalog.Value.Present(session.Snapshot, name, session.Chinese);
+            value = session.Px4 != null ? session.Px4.Present(name, session.Chinese)
+                : DescriptionCatalog.Value.Present(session.Snapshot, name, session.Chinese);
             if (value != null) session.Text.TryAdd(name, value);
             return value;
         }

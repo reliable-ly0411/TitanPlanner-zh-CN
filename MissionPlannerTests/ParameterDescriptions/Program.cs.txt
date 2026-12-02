@@ -3447,6 +3447,54 @@ internal static class Program
         Check(store.Bundled(Context("Sub", version)) == null, "Sub without a complete source remains unregistered");
     }
 
+    private static void CheckPx4SdLoggingHelp()
+    {
+        const ushort vendor = 0x3185, board = 53;
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        var v117 = new byte[] { 0, 0, 0, 0xc4, 0xd1, 0x2a, 0xf1, 0xd6 };
+        var v118 = new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 };
+        var release117 = catalog.Identify(0x011100ffu, v117, vendor, board, board, uri, 997200813u);
+        var release118 = catalog.Identify(0x011200ffu, v118, vendor, board, board, uri, 3085213349u);
+        Check(release117.Key.Contains("v1.17.0/px4_fmu-v6x_default/d6f12ad1") &&
+            release118.Key.Contains("v1.18.0/px4_fmu-v6x_default/935addf1"), "each published FMUv6X target is identified");
+        foreach (var release in new[] { release117, release118 })
+        {
+            foreach (var name in new[] { "SDLOG_BACKEND", "SDLOG_BOOT_BAT", "SDLOG_DIRS_MAX", "SDLOG_MISSION",
+                         "SDLOG_MODE", "SDLOG_UTC_OFFSET", "SDLOG_UUID" })
+            {
+                var row = release.Present(name, true);
+                var original = release.Present(name, false);
+                Check(row.Description.StartsWith(original.Description + "\n\n中文说明：\n", StringComparison.Ordinal) &&
+                    row.Options == original.Options && row.Units == original.Units, name + " preserves original English and fields");
+            }
+            var offset = release.Present("SDLOG_UTC_OFFSET", true);
+            Check(offset.Units == "min" && offset.Options == "-1000 1000" &&
+                offset.SearchText.Contains("协调世界时"), "UTC offset uses the original range and unit");
+            Check(release.Present("SDLOG_BACKEND", true).Options == "0 3\nbit 0: SD card logging\nbit 1: Mavlink logging" &&
+                release.Present("SDLOG_MODE", true).Options.Split('\n').Select(v => v.Split(':')[0])
+                    .SequenceEqual(new[] { "0", "1", "2", "3", "4" }), "original bits and enum order are preserved");
+            Check(release.Present("SDLOG_PROFILE", true) == null, "an unreviewed field uses the original app's English");
+        }
+        Check(release117.Present("SDLOG_DIRS_MAX", true).SearchText.Contains("300 MB") &&
+            release118.Present("SDLOG_DIRS_MAX", true).SearchText.Contains("每次开始记日志"),
+            "directory cleanup text follows the actual release");
+        Check(release117.Present("SDLOG_MAX_SIZE", true) == null &&
+            release118.Present("SDLOG_MAX_SIZE", true).Units == "MiB" &&
+            release118.Present("SDLOG_ROTATE", true).Options == "0 100", "new fields are version-specific");
+        Check(catalog.Identify(0x011100ffu, v118, vendor, board, board, uri, 997200813u) == null &&
+            catalog.Identify(0x01120000u, v118, vendor, board, board, uri, 3085213349u) == null &&
+            catalog.Identify(0x011201ffu, v118, vendor, board, board, uri, 3085213349u) == null,
+            "a wrong build, prerelease, or wrong patch uses the original English path");
+        Check(catalog.Identify(0x011200ffu, v118, vendor, 54, board, uri, 3085213349u) == null &&
+            catalog.Identify(0x011200ffu, v118, vendor, board, 54, uri, 3085213349u) == null &&
+            catalog.Identify(0x011200ffu, v118, 0, board, board, uri, 3085213349u) == null &&
+            catalog.Identify(0x011200ffu, v118, vendor, board, board, uri, 997200813u) == null &&
+            catalog.Identify(0x011200ffu, v118, vendor, board, board, uri, 0u) == null &&
+            catalog.Identify(0x011200ffu, v118, vendor, board, board, "mftp://wrong", 3085213349u) == null,
+            "wrong board, wrong manifest, or missing identity uses the original English path");
+    }
+
     private static async Task CheckOfficial470DisplayHelp(ParameterDescriptionStore store,
         ParameterDescriptionCatalog catalog, byte[] bundle, string sourceDirectory)
     {
@@ -3762,8 +3810,63 @@ internal static class Program
         }
     }
 
+    private static void CheckPx4BoardStatusExtension()
+    {
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        foreach (var item in new[]
+        {
+            ("v1.16.0", "px4_fmu-v6x_default", 17826047u, new byte[] { 0, 0, 0, 0x57, 0x91, 0x53, 0xa3, 0x6e }, (ushort)12677, (ushort)53, 53u, 2464412558u),
+            ("v1.17.0", "px4_fmu-v6x_default", 17891583u, new byte[] { 0, 0, 0, 0xc4, 0xd1, 0x2a, 0xf1, 0xd6 }, (ushort)12677, (ushort)53, 53u, 997200813u),
+            ("v1.18.0", "px4_fmu-v6c_default", 17957119u, new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 }, (ushort)12677, (ushort)56, 56u, 4220802728u),
+            ("v1.18.0", "px4_fmu-v6x_default", 17957119u, new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 }, (ushort)12677, (ushort)53, 53u, 3085213349u),
+        })
+        {
+            var release = catalog.Identify(item.Item3, item.Item4, item.Item5, item.Item6, item.Item7, uri, item.Item8);
+            Check(release != null && release.Key.StartsWith(item.Item1 + "/" + item.Item2 + "/", StringComparison.Ordinal),
+                "exact PX4 release and board match");
+            var flight = release.Present("COM_FLIGHT_UUID", true);
+            var light = release.Present("SYS_RGB_MAXBRT", true);
+            Check(flight.SearchText.Contains("自动递增") && flight.Options == "Min: 0" &&
+                flight.Description.StartsWith(release.Present("COM_FLIGHT_UUID", false).Description, StringComparison.Ordinal),
+                "the volatile flight counter retains its official minimum and English");
+            Check(light.SearchText.Contains("最高亮度") && light.Options == "" &&
+                light.Description.StartsWith(release.Present("SYS_RGB_MAXBRT", false).Description, StringComparison.Ordinal),
+                "RGB indicator brightness keeps the original English and has no invented range");
+            Check(catalog.Identify(item.Item3, item.Item4, item.Item5, 65535, item.Item7, uri, item.Item8) == null &&
+                catalog.Identify(item.Item3, item.Item4, item.Item5, item.Item6, item.Item7, uri, 0) == null &&
+                catalog.Identify(item.Item3 + 256, item.Item4, item.Item5, item.Item6, item.Item7, uri, item.Item8) == null,
+                "wrong board, wrong version or missing metadata returns to English");
+            if (item.Item1 == "v1.18.0")
+            {
+                ushort otherBoard = item.Item6 == 53 ? (ushort)56 : (ushort)53;
+                Check(catalog.Identify(item.Item3, item.Item4, item.Item5, otherBoard, otherBoard, uri, item.Item8) == null,
+                    "same PX4 version and Git prefix cannot mix the FMUv6X and FMUv6C metadata");
+            }
+            if (item.Item1 == "v1.16.0")
+            {
+                Check(release.Present("SDLOG_MODE", true).SearchText.Contains("在上锁时停止") &&
+                    release.Present("SDLOG_BACKEND", true) == null &&
+                    release.Present("SDLOG_UTC_OFFSET", true).Options == "-1000 1000",
+                    "legacy PX4 uses its own logging note and skips absent fields");
+            }
+        }
+    }
+
     private static async Task MainAsync(string[] args)
     {
+        if (args.Length == 1 && args[0] == "--px4-board-status-extension")
+        {
+            CheckPx4BoardStatusExtension();
+            Console.WriteLine("PX4 board logging and status extension: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 1 && args[0] == "--px4-sd-logging")
+        {
+            CheckPx4SdLoggingHelp();
+            Console.WriteLine("PX4 FMUv6X SD logging help: " + assertions + " assertions passed.");
+            return;
+        }
         var bundle = Resource("official"); var catalog = new ParameterDescriptionCatalog(Resource("zh-CN"));
         var bundled = new ParameterDescriptionStore("unused", bundle);
         if (args.Length == 2 && args[0] == "--official-legacy-43")
@@ -3814,6 +3917,8 @@ internal static class Program
             Console.WriteLine("Official 4.7.0 display and logging: " + assertions + " assertions passed.");
             return;
         }
+        CheckPx4SdLoggingHelp();
+        CheckPx4BoardStatusExtension();
         await CheckOfficial470DisplayHelp(bundled, catalog, bundle, null);
         await CheckOfficial45SeriesHelp(bundled, catalog, bundle, null);
         await CheckOfficial46SeriesHelp(bundled, catalog, bundle, null);

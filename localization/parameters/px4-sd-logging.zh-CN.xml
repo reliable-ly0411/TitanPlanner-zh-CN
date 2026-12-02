@@ -1,0 +1,273 @@
+<?xml version='1.0' encoding='utf-8'?>
+<px4ParameterDescriptions schemaVersion="1">
+  <release tag="v1.17.0" git="d6f12ad1c4f70ad3230afd7d86e971421e02fef4" target="px4_fmu-v6x_default" versionCode="17891583" vendorId="12677" productId="53" boardVersion="53" generalCrc="997200813" parameterCrc="1543364988" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.17.0/px4_fmu-v6x_default.px4" metadataSha256="edd9a8fe0107b6f0560b80261ad49d1820605a0518d2b303a33cd2914379aadf">
+    <param name="SDLOG_BACKEND" recordSha256="9a8b614977a926f2c2168fb4c6333f64f331f750dc5fd359ab8312dc2f7a6610" units="">
+      <english>If no logging is set the logger will not be started. Set bits true to enable: 0: SD card logging 1: Mavlink logging</english>
+      <chinese>选择日志后端。第 0 位为 SD 卡日志，第 1 位为 MAVLink 日志。两项都未启用时，日志记录器不会启动。</chinese>
+      <options>0 3
+bit 0: SD card logging
+bit 1: Mavlink logging</options>
+    </param>
+    <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
+      <english>When enabled, logging will not start from boot if battery power is not detected (e.g. powered via USB on a test bench). This prevents extraneous flight logs from being created during bench testing. Note that this only applies to log-from-boot modes. This has no effect on arm-based modes.</english>
+      <chinese>启用后，未检测到电池供电时，开机即记录的模式不会开始写日志，例如台架上仅使用 USB 供电时。按解锁状态开始记录的模式不受影响。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SDLOG_DIRS_MAX" recordSha256="2e30ff2efa533c5f0f4218304c2b5d04f16f326aa019ac9282638988dc7d2156" units="">
+      <english>If there are more log directories than this value, the system will delete the oldest directories during startup. In addition, the system will delete old logs if there is not enough free space left. The minimum amount is 300 MB. If this is set to 0, old directories will only be removed if the free space falls below the minimum. Note: this does not apply to mission log files.</english>
+      <chinese>日志目录超过此数量时，系统在启动时删除最旧的目录。可用空间不足 300 MB 时也会清理旧日志。设为 0 时仅按可用空间清理。此规则不适用于任务日志文件。</chinese>
+      <options>0 1000</options>
+    </param>
+    <param name="SDLOG_MISSION" recordSha256="1d07aaebc20ea0ce61005428afacfe2602ad3cc548e70d7d30eb4b2aef6f2263" units="">
+      <english>If enabled, a small additional "mission" log file will be written to the SD card. The log contains just those messages that are useful for tasks like generating flight statistics and geotagging. The different modes can be used to further reduce the logged data (and thus the log file size). For example, choose geotagging mode to only log data required for geotagging. Note that the normal/full log is still created, and contains all the data in the mission log (and more).</english>
+      <chinese>在 SD 卡上额外写入较小的任务日志，用于生成飞行统计、地理标记等。可以只记录地理标记所需的数据。正常的完整日志仍会生成，包含任务日志数据及其他数据。</chinese>
+      <options>0: Disabled
+1: All mission messages
+2: Geotagging messages</options>
+    </param>
+    <param name="SDLOG_MODE" recordSha256="ab812f60bd8b388830e819b875c0733e3122136379e0a23421652b1e00a0b838" units="">
+      <english>Determines when to start and stop logging. By default, logging is started when arming the system, and stopped when disarming. Note: The logging start/end points that can be configured here only apply to SD logging. The mavlink backend is started/stopped independently of these points.</english>
+      <chinese>设置 SD 卡日志何时开始和结束。默认从解锁开始记录，到上锁时停止。MAVLink 日志后端独立启停。</chinese>
+      <options>0: when armed until disarm (default)
+1: from boot until disarm
+2: from boot until shutdown
+3: while manual input AUX1 &gt;30%
+4: from 1st armed until shutdown</options>
+    </param>
+    <param name="SDLOG_UTC_OFFSET" recordSha256="7a9f27c027026709c875afa5791693d96cbed0b88fa821a37f71f42fa14463c7" units="min">
+      <english>the difference in hours and minutes from Coordinated Universal Time (UTC) for a your place and date. for example, In case of South Korea(UTC+09:00), UTC offset is 540 min (9*60) refer to https://en.wikipedia.org/wiki/List_of_UTC_time_offsets</english>
+      <chinese>当地时间相对于协调世界时（UTC）的偏移，以分钟为单位。例如 UTC+09:00 对应 540 分钟。</chinese>
+      <options>-1000 1000</options>
+    </param>
+    <param name="SDLOG_UUID" recordSha256="9433358ed13fbbb2b4db6c5784881e3352cee8b2f195db85296949f6650d9298" units="">
+      <english>If set to 1, add an ID to the log, which uniquely identifies the vehicle</english>
+      <chinese>设为 1 时，日志中会加入唯一标识该载具的 ID。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="COM_FLIGHT_UUID" recordSha256="1502dcebcc376559eddc3a51ef1286d375775ff210c95eaf3047106073033ae7" units="">
+      <english>This number is incremented automatically after every flight on
+disarming in order to remember the next flight UUID.
+The first flight is 0.</english>
+      <chinese>下一次飞行的编号（UUID）。首次飞行编号为 0。每次飞行结束上锁后，固件会自动递增此编号。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="SYS_RGB_MAXBRT" recordSha256="aa74d0815ab6df75fc15a46bf7b3ca0fb20cffbb4a3307a12e2bb9f07d596134" units="%">
+      <english>Set to 0 to disable, 1 for maximum brightness</english>
+      <chinese>RGB 状态指示灯的最大亮度。设为 0 时关闭指示灯，设为 1 时使用最高亮度。</chinese>
+      <options />
+    </param>
+  </release>
+  <release tag="v1.18.0" git="935addf1d6bec6e955b155494a52e7eb4b750eb3" target="px4_fmu-v6x_default" versionCode="17957119" vendorId="12677" productId="53" boardVersion="53" generalCrc="3085213349" parameterCrc="3710241865" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/px4_fmu-v6x_default.px4" metadataSha256="78179f55e5adf8645061cf8f828d72bf832bfff7ea18dfe21158990c1ff19bdf">
+    <param name="SDLOG_BACKEND" recordSha256="3177a780ef8d937696d8d26369880d4353481e2350017971848643ac470195fd" units="">
+      <english>If no logging is set the logger will not be started. Set bits true to enable: 0: SD card logging 1: Mavlink logging
+</english>
+      <chinese>选择日志后端。第 0 位为 SD 卡日志，第 1 位为 MAVLink 日志。两项都未启用时，日志记录器不会启动。</chinese>
+      <options>0 3
+bit 0: SD card logging
+bit 1: Mavlink logging</options>
+    </param>
+    <param name="SDLOG_BOOT_BAT" recordSha256="a82a62f1afa5c7049f2823af3cd62c9a020038c2a0d7339aa9469eccdb970ac8" units="">
+      <english>When enabled, logging will not start from boot if battery power is not detected (e.g. powered via USB on a test bench). This prevents extraneous flight logs from being created during bench testing. Note that this only applies to log-from-boot modes. This has no effect on arm-based modes.
+</english>
+      <chinese>启用后，未检测到电池供电时，开机即记录的模式不会开始写日志，例如台架上仅使用 USB 供电时。按解锁状态开始记录的模式不受影响。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SDLOG_DIRS_MAX" recordSha256="5cc91157e2116961d5da7b73ea2770fb15e1d5adb9644f84ce2c3a3b095cbab5" units="">
+      <english>If greater than 0, the oldest log directories are deleted at log start to keep the total directory count at or below this value. This cleanup is orthogonal to the free-space cleanup driven by SDLOG_ROTATE and SDLOG_MAX_SIZE, and is useful for capping log usage by count independent of available disk size (e.g. in SITL). A value of 0 disables this count-based cleanup.
+</english>
+      <chinese>大于 0 时，每次开始记日志会删除最旧的日志目录，使目录数量不超过此值。此规则与按 SDLOG_ROTATE 和 SDLOG_MAX_SIZE 进行的空间清理独立。设为 0 时禁用按目录数量清理。</chinese>
+      <options>0 1000</options>
+    </param>
+    <param name="SDLOG_MAX_SIZE" recordSha256="31a47bff9e48d78b7ea25ae5a755688030591f8b12a435580b3a7e3cec11fbfe" units="MiB">
+      <english>Maximum size of a single log file in mebibytes (1 MiB = 1024 * 1024 bytes). When reached, the log file is closed and a new one is started. This value is also added to the cleanup threshold (see SDLOG_ROTATE) to reserve headroom for the next log file. A value of 0 disables both file rotation and the cleanup reservation. Must stay below the FAT32 file size limit of 4 GiB.
+</english>
+      <chinese>单个日志文件的最大大小，单位为 MiB。达到上限会关闭当前文件并开启新文件。文件大小也计入 SDLOG_ROTATE 的清理阈值，为下一份日志预留空间。设为 0 时停用文件轮转及这项空间预留。上限须低于 FAT32 单文件限制 4 GiB。</chinese>
+      <options>0 4095</options>
+    </param>
+    <param name="SDLOG_MISSION" recordSha256="34a3796bddc1dd653004909dc790f8437ff3f78f060a9eb530ec1bec908540a9" units="">
+      <english>If enabled, a small additional "mission" log file will be written to the SD card. The log contains just those messages that are useful for tasks like generating flight statistics and geotagging. The different modes can be used to further reduce the logged data (and thus the log file size). For example, choose geotagging mode to only log data required for geotagging. Note that the normal/full log is still created, and contains all the data in the mission log (and more).
+</english>
+      <chinese>在 SD 卡上额外写入较小的任务日志，用于生成飞行统计、地理标记等。可以只记录地理标记所需的数据。正常的完整日志仍会生成，包含任务日志数据及其他数据。</chinese>
+      <options>0: Disabled
+1: All mission messages
+2: Geotagging messages</options>
+    </param>
+    <param name="SDLOG_MODE" recordSha256="0184b5816640a0c92fbc88a763820a393fc039b679aaae11ee68424ac672c1c8" units="">
+      <english>Determines when to start and stop logging. By default, logging is started when arming the system, and stopped when disarming. Note: The logging start/end points that can be configured here only apply to SD logging. The mavlink backend is started/stopped independently of these points.
+</english>
+      <chinese>设置 SD 卡日志何时开始和结束。默认从解锁开始记录，到上锁时停止。MAVLink 日志后端独立启停。</chinese>
+      <options>0: when armed until disarm (default)
+1: from boot until disarm
+2: from boot until shutdown
+3: while manual input AUX1 &gt;30%
+4: from 1st armed until shutdown</options>
+    </param>
+    <param name="SDLOG_ROTATE" recordSha256="d3e033ca37024935df8d7115ca91084c441cd68948131b675836c4a4154d39e9" units="">
+      <english>Maximum percentage of disk space that logs may occupy during operation, including while writing a new log file. For example, a value of 90 means at least 10% of disk is always kept free, even while writing. A value of 100 lets logs fill the disk completely. A value of 0 disables space-based cleanup entirely. At log start, oldest logs are deleted as needed to maintain this guarantee, accounting for the next file write of up to SDLOG_MAX_SIZE. Cleanup always happens at log start (not boot) so logs can be downloaded via FTP before deletion.
+</english>
+      <chinese>运行期间允许日志占用的最大磁盘百分比，包括写入新文件时。例如设置为 90，至少保留 10% 的可用空间。100 允许日志占满磁盘，0 关闭按空间清理。每次开始记日志时，按需删除最旧日志，并为大小可达 SDLOG_MAX_SIZE 的下一份日志预留空间。清理在日志开始时执行，开机后可先通过 FTP 下载旧日志。</chinese>
+      <options>0 100</options>
+    </param>
+    <param name="SDLOG_UTC_OFFSET" recordSha256="b4b84a6c510d9e4505e753c4709bfee6d7b158446fe409bbc2661f4040f0bf95" units="min">
+      <english>the difference in hours and minutes from Coordinated Universal Time (UTC) for a your place and date. for example, In case of South Korea(UTC+09:00), UTC offset is 540 min (9*60) refer to https://en.wikipedia.org/wiki/List_of_UTC_time_offsets
+</english>
+      <chinese>当地时间相对于协调世界时（UTC）的偏移，以分钟为单位。例如 UTC+09:00 对应 540 分钟。</chinese>
+      <options>-1000 1000</options>
+    </param>
+    <param name="SDLOG_UUID" recordSha256="c8e914894503231e0ae112aa3e58af5ccee1fba262e8954676f5ad16cd85ccb1" units="">
+      <english>If set to 1, add an ID to the log, which uniquely identifies the vehicle
+</english>
+      <chinese>设为 1 时，日志中会加入唯一标识该载具的 ID。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="COM_FLIGHT_UUID" recordSha256="1124b125b1a4dc22f3f0dc9db49bcd76c7eb4eb2cb52ade71a0505c19c0b1f32" units="">
+      <english>This number is incremented automatically after every flight on
+disarming in order to remember the next flight UUID.
+The first flight is 0.
+</english>
+      <chinese>下一次飞行的编号（UUID）。首次飞行编号为 0。每次飞行结束上锁后，固件会自动递增此编号。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="SYS_RGB_MAXBRT" recordSha256="19ec0c929b42755d5e06df30c999d8e7941f91a37cd2c7336cadd2ed49210b55" units="%">
+      <english>Set to 0 to disable, 1 for maximum brightness
+</english>
+      <chinese>RGB 状态指示灯的最大亮度。设为 0 时关闭指示灯，设为 1 时使用最高亮度。</chinese>
+      <options />
+    </param>
+  </release>
+  <release tag="v1.16.0" git="6ea3539157ca358c70a515878b77077af7d4611d" target="px4_fmu-v6x_default" versionCode="17826047" vendorId="12677" productId="53" boardVersion="53" generalCrc="2464412558" parameterCrc="3642004195" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.0/px4_fmu-v6x_default.px4" metadataSha256="d62b945690588f361296b95161b76f3929360a2dd7cd65164bd1db85b8095347">
+    <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
+      <english>When enabled, logging will not start from boot if battery power is not detected (e.g. powered via USB on a test bench). This prevents extraneous flight logs from being created during bench testing. Note that this only applies to log-from-boot modes. This has no effect on arm-based modes.</english>
+      <chinese>启用后，未检测到电池供电时，开机即记录的模式不会开始写日志，例如台架上仅使用 USB 供电时。按解锁状态开始记录的模式不受影响。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SDLOG_DIRS_MAX" recordSha256="2e30ff2efa533c5f0f4218304c2b5d04f16f326aa019ac9282638988dc7d2156" units="">
+      <english>If there are more log directories than this value, the system will delete the oldest directories during startup. In addition, the system will delete old logs if there is not enough free space left. The minimum amount is 300 MB. If this is set to 0, old directories will only be removed if the free space falls below the minimum. Note: this does not apply to mission log files.</english>
+      <chinese>日志目录超过此数量时，系统在启动时删除最旧的目录。可用空间不足 300 MB 时也会清理旧日志。设为 0 时仅按可用空间清理。此规则不适用于任务日志文件。</chinese>
+      <options>0 1000</options>
+    </param>
+    <param name="SDLOG_MISSION" recordSha256="1d07aaebc20ea0ce61005428afacfe2602ad3cc548e70d7d30eb4b2aef6f2263" units="">
+      <english>If enabled, a small additional "mission" log file will be written to the SD card. The log contains just those messages that are useful for tasks like generating flight statistics and geotagging. The different modes can be used to further reduce the logged data (and thus the log file size). For example, choose geotagging mode to only log data required for geotagging. Note that the normal/full log is still created, and contains all the data in the mission log (and more).</english>
+      <chinese>在 SD 卡上额外写入较小的任务日志，用于生成飞行统计、地理标记等。可以只记录地理标记所需的数据。正常的完整日志仍会生成，包含任务日志数据及其他数据。</chinese>
+      <options>0: Disabled
+1: All mission messages
+2: Geotagging messages</options>
+    </param>
+    <param name="SDLOG_MODE" recordSha256="6cba380124db025e617f13530635423fdfa948446340562b9795440df38ea880" units="">
+      <english>Determines when to start and stop logging. By default, logging is started when arming the system, and stopped when disarming.</english>
+      <chinese>设置日志开始和结束的时点。默认在解锁时开始记录，在上锁时停止。</chinese>
+      <options>-1: disabled
+0: when armed until disarm (default)
+1: from boot until disarm
+2: from boot until shutdown
+3: while manual input AUX1 &gt;30%
+4: from 1st armed until shutdown</options>
+    </param>
+    <param name="SDLOG_UTC_OFFSET" recordSha256="7a9f27c027026709c875afa5791693d96cbed0b88fa821a37f71f42fa14463c7" units="min">
+      <english>the difference in hours and minutes from Coordinated Universal Time (UTC) for a your place and date. for example, In case of South Korea(UTC+09:00), UTC offset is 540 min (9*60) refer to https://en.wikipedia.org/wiki/List_of_UTC_time_offsets</english>
+      <chinese>当地时间相对于协调世界时（UTC）的偏移，以分钟为单位。例如 UTC+09:00 对应 540 分钟。</chinese>
+      <options>-1000 1000</options>
+    </param>
+    <param name="SDLOG_UUID" recordSha256="9433358ed13fbbb2b4db6c5784881e3352cee8b2f195db85296949f6650d9298" units="">
+      <english>If set to 1, add an ID to the log, which uniquely identifies the vehicle</english>
+      <chinese>设为 1 时，日志中会加入唯一标识该载具的 ID。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="COM_FLIGHT_UUID" recordSha256="626c65519ce13b0cfa582a4212c9a62a54c40b56672ad47abde0faa0561e7cd9" units="">
+      <english>This number is incremented automatically after every flight on disarming in order to remember the next flight UUID. The first flight is 0.</english>
+      <chinese>下一次飞行的编号（UUID）。首次飞行编号为 0。每次飞行结束上锁后，固件会自动递增此编号。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="SYS_RGB_MAXBRT" recordSha256="aa74d0815ab6df75fc15a46bf7b3ca0fb20cffbb4a3307a12e2bb9f07d596134" units="%">
+      <english>Set to 0 to disable, 1 for maximum brightness</english>
+      <chinese>RGB 状态指示灯的最大亮度。设为 0 时关闭指示灯，设为 1 时使用最高亮度。</chinese>
+      <options />
+    </param>
+  </release>
+  <release tag="v1.18.0" git="935addf1d6bec6e955b155494a52e7eb4b750eb3" target="px4_fmu-v6c_default" versionCode="17957119" vendorId="12677" productId="56" boardVersion="56" generalCrc="4220802728" parameterCrc="3640931104" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/px4_fmu-v6c_default.px4" metadataSha256="5e12bebd38c8648acf40b76f7e0cbecb86b51d4ea62570ced374a9bcf50bc8e8">
+    <param name="SDLOG_BACKEND" recordSha256="3177a780ef8d937696d8d26369880d4353481e2350017971848643ac470195fd" units="">
+      <english>If no logging is set the logger will not be started. Set bits true to enable: 0: SD card logging 1: Mavlink logging
+</english>
+      <chinese>选择日志后端。第 0 位为 SD 卡日志，第 1 位为 MAVLink 日志。两项都未启用时，日志记录器不会启动。</chinese>
+      <options>0 3
+bit 0: SD card logging
+bit 1: Mavlink logging</options>
+    </param>
+    <param name="SDLOG_BOOT_BAT" recordSha256="a82a62f1afa5c7049f2823af3cd62c9a020038c2a0d7339aa9469eccdb970ac8" units="">
+      <english>When enabled, logging will not start from boot if battery power is not detected (e.g. powered via USB on a test bench). This prevents extraneous flight logs from being created during bench testing. Note that this only applies to log-from-boot modes. This has no effect on arm-based modes.
+</english>
+      <chinese>启用后，未检测到电池供电时，开机即记录的模式不会开始写日志，例如台架上仅使用 USB 供电时。按解锁状态开始记录的模式不受影响。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SDLOG_DIRS_MAX" recordSha256="5cc91157e2116961d5da7b73ea2770fb15e1d5adb9644f84ce2c3a3b095cbab5" units="">
+      <english>If greater than 0, the oldest log directories are deleted at log start to keep the total directory count at or below this value. This cleanup is orthogonal to the free-space cleanup driven by SDLOG_ROTATE and SDLOG_MAX_SIZE, and is useful for capping log usage by count independent of available disk size (e.g. in SITL). A value of 0 disables this count-based cleanup.
+</english>
+      <chinese>大于 0 时，每次开始记日志会删除最旧的日志目录，使目录数量不超过此值。此规则与按 SDLOG_ROTATE 和 SDLOG_MAX_SIZE 进行的空间清理独立。设为 0 时禁用按目录数量清理。</chinese>
+      <options>0 1000</options>
+    </param>
+    <param name="SDLOG_MAX_SIZE" recordSha256="31a47bff9e48d78b7ea25ae5a755688030591f8b12a435580b3a7e3cec11fbfe" units="MiB">
+      <english>Maximum size of a single log file in mebibytes (1 MiB = 1024 * 1024 bytes). When reached, the log file is closed and a new one is started. This value is also added to the cleanup threshold (see SDLOG_ROTATE) to reserve headroom for the next log file. A value of 0 disables both file rotation and the cleanup reservation. Must stay below the FAT32 file size limit of 4 GiB.
+</english>
+      <chinese>单个日志文件的最大大小，单位为 MiB。达到上限会关闭当前文件并开启新文件。文件大小也计入 SDLOG_ROTATE 的清理阈值，为下一份日志预留空间。设为 0 时停用文件轮转及这项空间预留。上限须低于 FAT32 单文件限制 4 GiB。</chinese>
+      <options>0 4095</options>
+    </param>
+    <param name="SDLOG_MISSION" recordSha256="34a3796bddc1dd653004909dc790f8437ff3f78f060a9eb530ec1bec908540a9" units="">
+      <english>If enabled, a small additional "mission" log file will be written to the SD card. The log contains just those messages that are useful for tasks like generating flight statistics and geotagging. The different modes can be used to further reduce the logged data (and thus the log file size). For example, choose geotagging mode to only log data required for geotagging. Note that the normal/full log is still created, and contains all the data in the mission log (and more).
+</english>
+      <chinese>在 SD 卡上额外写入较小的任务日志，用于生成飞行统计、地理标记等。可以只记录地理标记所需的数据。正常的完整日志仍会生成，包含任务日志数据及其他数据。</chinese>
+      <options>0: Disabled
+1: All mission messages
+2: Geotagging messages</options>
+    </param>
+    <param name="SDLOG_MODE" recordSha256="0184b5816640a0c92fbc88a763820a393fc039b679aaae11ee68424ac672c1c8" units="">
+      <english>Determines when to start and stop logging. By default, logging is started when arming the system, and stopped when disarming. Note: The logging start/end points that can be configured here only apply to SD logging. The mavlink backend is started/stopped independently of these points.
+</english>
+      <chinese>设置 SD 卡日志何时开始和结束。默认从解锁开始记录，到上锁时停止。MAVLink 日志后端独立启停。</chinese>
+      <options>0: when armed until disarm (default)
+1: from boot until disarm
+2: from boot until shutdown
+3: while manual input AUX1 &gt;30%
+4: from 1st armed until shutdown</options>
+    </param>
+    <param name="SDLOG_ROTATE" recordSha256="d3e033ca37024935df8d7115ca91084c441cd68948131b675836c4a4154d39e9" units="">
+      <english>Maximum percentage of disk space that logs may occupy during operation, including while writing a new log file. For example, a value of 90 means at least 10% of disk is always kept free, even while writing. A value of 100 lets logs fill the disk completely. A value of 0 disables space-based cleanup entirely. At log start, oldest logs are deleted as needed to maintain this guarantee, accounting for the next file write of up to SDLOG_MAX_SIZE. Cleanup always happens at log start (not boot) so logs can be downloaded via FTP before deletion.
+</english>
+      <chinese>运行期间允许日志占用的最大磁盘百分比，包括写入新文件时。例如设置为 90，至少保留 10% 的可用空间。100 允许日志占满磁盘，0 关闭按空间清理。每次开始记日志时，按需删除最旧日志，并为大小可达 SDLOG_MAX_SIZE 的下一份日志预留空间。清理在日志开始时执行，开机后可先通过 FTP 下载旧日志。</chinese>
+      <options>0 100</options>
+    </param>
+    <param name="SDLOG_UTC_OFFSET" recordSha256="b4b84a6c510d9e4505e753c4709bfee6d7b158446fe409bbc2661f4040f0bf95" units="min">
+      <english>the difference in hours and minutes from Coordinated Universal Time (UTC) for a your place and date. for example, In case of South Korea(UTC+09:00), UTC offset is 540 min (9*60) refer to https://en.wikipedia.org/wiki/List_of_UTC_time_offsets
+</english>
+      <chinese>当地时间相对于协调世界时（UTC）的偏移，以分钟为单位。例如 UTC+09:00 对应 540 分钟。</chinese>
+      <options>-1000 1000</options>
+    </param>
+    <param name="SDLOG_UUID" recordSha256="c8e914894503231e0ae112aa3e58af5ccee1fba262e8954676f5ad16cd85ccb1" units="">
+      <english>If set to 1, add an ID to the log, which uniquely identifies the vehicle
+</english>
+      <chinese>设为 1 时，日志中会加入唯一标识该载具的 ID。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="COM_FLIGHT_UUID" recordSha256="1124b125b1a4dc22f3f0dc9db49bcd76c7eb4eb2cb52ade71a0505c19c0b1f32" units="">
+      <english>This number is incremented automatically after every flight on
+disarming in order to remember the next flight UUID.
+The first flight is 0.
+</english>
+      <chinese>下一次飞行的编号（UUID）。首次飞行编号为 0。每次飞行结束上锁后，固件会自动递增此编号。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="SYS_RGB_MAXBRT" recordSha256="19ec0c929b42755d5e06df30c999d8e7941f91a37cd2c7336cadd2ed49210b55" units="%">
+      <english>Set to 0 to disable, 1 for maximum brightness
+</english>
+      <chinese>RGB 状态指示灯的最大亮度。设为 0 时关闭指示灯，设为 1 时使用最高亮度。</chinese>
+      <options />
+    </param>
+  </release>
+</px4ParameterDescriptions>

@@ -12,9 +12,11 @@ namespace MissionPlanner {
  public class State { public string firmware = "ArduPlane"; public Version version = new Version(4,6,3,255); }
 }
 public partial class MAVLink {
- public enum MAVLINK_MSG_ID { AUTOPILOT_VERSION }
- public class MAVLinkMessage { public T ToStructure<T>() { return default(T); } }
- public struct mavlink_autopilot_version_t { public uint flight_sw_version; public byte[] flight_custom_version; }
+ public enum MAVLINK_MSG_ID { AUTOPILOT_VERSION, COMPONENT_METADATA }
+ public enum MAV_COMPONENT { MAV_COMP_ID_AUTOPILOT1 = 1 }
+ public class MAVLinkMessage { public byte sysid, compid; public T ToStructure<T>() { return default(T); } }
+ public struct mavlink_autopilot_version_t { public uint flight_sw_version, board_version; public byte[] flight_custom_version; public ushort vendor_id, product_id; }
+ public struct mavlink_component_metadata_t { public uint file_crc; public byte[] uri; }
 }
 namespace MissionPlanner.Utilities {
  public static class Settings { public static string GetUserDataDirectory() { return "/tmp/unused"; } }
