@@ -30,11 +30,12 @@ def sync(branch):
         print(branch, current, 'already exact')
         return
 
-    git('fetch', '--no-tags', upstream, UPSTREAM_REF)
+    # The mirror advances the superproject ref; it does not fetch submodule objects.
+    git('fetch', '--no-tags', '--no-recurse-submodules', upstream, UPSTREAM_REF)
     target = git('rev-parse', 'FETCH_HEAD')
     if current:
         # Re-read the tip after fetching; the normal push also protects against a race later.
-        git('fetch', '--no-tags', 'origin', ref)
+        git('fetch', '--no-tags', '--no-recurse-submodules', 'origin', ref)
         old = git('rev-parse', 'FETCH_HEAD')
         if old == target:
             print(branch, target, 'already exact')
