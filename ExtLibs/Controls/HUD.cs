@@ -3484,7 +3484,7 @@ namespace MissionPlanner.Controls
                     else if (messageSeverity <= MAVLink.MAV_SEVERITY.WARNING)
                         brush = Brushes.Yellow;
 
-                    drawstring(message, font, fontsize * 1.25f, (SolidBrush) brush, 0, halfheight / 3, true);
+                    DrawStatusMessage(fontsize, (SolidBrush)brush, halfheight / 3);
                 }
 
                 graphicsObject.ResetTransform();
@@ -3724,7 +3724,7 @@ namespace MissionPlanner.Controls
             if (_flightModeLayout == null || !_flightModeLayoutKey.Equals(key))
             {
                 _flightModeLayout = FlightModeLayout.Create(FlightModeDisplay.ForHud(_mode), textArea,
-                    fontsize, MeasureModeText);
+                    fontsize, MeasureHudText);
                 _flightModeLayoutKey = key;
             }
             var layout = _flightModeLayout;
@@ -3746,7 +3746,74 @@ namespace MissionPlanner.Controls
                 drawstring(layout.SecondaryText, font, layout.SecondarySize, _whiteBrush, center, layout.SecondaryBounds.Top + 1, true);
         }
 
-        private SizeF MeasureModeText(string text, float fontsize)
+        private (string Text, int Width, int Height) _statusLayoutKey;
+        private List<string> _statusLines;
+
+        private void DrawStatusMessage(int fontsize, SolidBrush brush, float y)
+        {
+            float messageSize = fontsize * 1.25f;
+            float lineHeight = messageSize + 3;
+            var key = (message, Width, Height);
+            if (_statusLines == null || !_statusLayoutKey.Equals(key))
+            {
+                // Leave the bottom flight-mode and readout area free.
+                float availableHeight = Height / 2f - y - 2.4f * fontsize;
+                int lineCount = (int)(availableHeight / lineHeight);
+                _statusLines = WrapStatusMessage(message, messageSize, Width - 2 * fontsize, lineCount);
+                _statusLayoutKey = key;
+            }
+
+            for (int i = 0; i < _statusLines.Count; i++)
+                drawstring(_statusLines[i], font, messageSize, brush, 0, y + i * lineHeight, true);
+        }
+
+        private List<string> WrapStatusMessage(string text, float fontsize, float width, int lineCount)
+        {
+            var lines = new List<string>();
+            while (text.Length != 0 && lines.Count < lineCount)
+            {
+                if (MeasureHudText(text, fontsize).Width <= width)
+                {
+                    lines.Add(text);
+                    break;
+                }
+
+                bool lastLine = lines.Count == lineCount - 1;
+                string suffix = lastLine ? "…" : "";
+                var elements = System.Globalization.StringInfo.ParseCombiningCharacters(text);
+                int low = 0, high = elements.Length - 1;
+                while (low < high)
+                {
+                    int middle = (low + high + 1) / 2;
+                    if (MeasureHudText(text.Substring(0, elements[middle]).TrimEnd() + suffix, fontsize).Width <= width)
+                        low = middle;
+                    else
+                        high = middle - 1;
+                }
+
+                if (low == 0)
+                {
+                    if (lastLine && MeasureHudText(suffix, fontsize).Width <= width)
+                        lines.Add(suffix);
+                    break;
+                }
+
+                int end = elements[low];
+                if (!lastLine)
+                {
+                    // Preserve Latin words when there is a nearby space. CJK text can break at a character boundary.
+                    int lastSpace = text.LastIndexOf(' ', end);
+                    if (lastSpace > end / 2)
+                        end = lastSpace;
+                }
+
+                lines.Add(text.Substring(0, end).TrimEnd() + suffix);
+                text = text.Substring(end).TrimStart();
+            }
+            return lines;
+        }
+
+        private SizeF MeasureHudText(string text, float fontsize)
         {
             if (string.IsNullOrEmpty(text)) return SizeF.Empty;
             float width = 0, bottom = 0;
