@@ -1278,13 +1278,16 @@ namespace MissionPlanner.Log
 
                 ThreadPool.QueueUserWorkItem(o =>
                 {
+                    if (closingLogWindow)
+                        return;
+
                     try
                     {
                         GraphItem_GetList(fieldname, type, dflog, dataModifier, left, instance, extra_label);
                     }
                     catch (Exception ex)
                     {
-                        CustomMessageBox.Show(UiText.Translate("Failed to graph item: ") + ex.Message, Strings.ERROR);
+                        PostLogWindowUpdate(() => ShowLogGraphError(ex));
                     }
                 });
             }
@@ -1500,6 +1503,10 @@ main()
 
         void GraphItem_GetList(string fieldname, string type, DFLog dflog, DataModifer dataModifier, bool left, string instance, string extra_label)
         {
+            var buffer = logdata;
+            if (closingLogWindow || buffer == null)
+                return;
+
             log.Info("GraphItem_GetList " + type + " " + fieldname + " " + instance);
             int col = dflog.FindMessageOffset(type, fieldname);
 
@@ -1518,13 +1525,16 @@ main()
             double b = 0;
             DateTime screenupdate = DateTime.MinValue;
 
-            foreach (var item in logdata.GetEnumeratorType(type))
+            foreach (var item in buffer.GetEnumeratorType(type))
             {
+                if (closingLogWindow)
+                    return;
+
                 b = item.lineno;
 
                 if (screenupdate.Second != DateTime.Now.Second)
                 {
-                    Console.Write(b + " of " + logdata.Count + "     \r");
+                    Console.Write(b + " of " + buffer.Count + "     \r");
                     screenupdate = DateTime.Now;
                 }
 
@@ -1578,7 +1588,7 @@ main()
                         log.Info("Bad Data : " + type + " " + col + " " + a);
                         if (error >= 500)
                         {
-                            CustomMessageBox.Show(UiText.Translate("There is to much bad data - failing"));
+                            PostLogWindowUpdate(() => CustomMessageBox.Show(UiText.Translate("There is to much bad data - failing")));
                             break;
                         }
                     }
@@ -1587,7 +1597,22 @@ main()
                 a++;
             }
 
-            PostLogWindowUpdate(() => GraphItem_AddCurve(list1, type, fieldname, left, instance, false, extra_label));
+            PostLogWindowUpdate(() =>
+            {
+                try
+                {
+                    GraphItem_AddCurve(list1, type, fieldname, left, instance, false, extra_label);
+                }
+                catch (Exception ex)
+                {
+                    ShowLogGraphError(ex);
+                }
+            });
+        }
+
+        private static void ShowLogGraphError(Exception exception)
+        {
+            CustomMessageBox.Show(UiText.Translate("Failed to graph item: ") + exception.Message, Strings.ERROR);
         }
 
         Color pickColour()
