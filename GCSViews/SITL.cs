@@ -40,12 +40,15 @@ namespace MissionPlanner.GCSViews
         {
             internal string Id { get; }
             internal LocationCategory Category { get; }
+            internal int LatestCompetitionYear { get; }
 
-            internal PresetLocation(string id, LocationCategory category, string name, double lat, double lng, int heading)
+            internal PresetLocation(string id, LocationCategory category, string name, double lat, double lng,
+                int heading, int latestCompetitionYear = 0)
                 : base(name, lat, lng, heading)
             {
                 Id = "builtin:" + id;
                 Category = category;
+                LatestCompetitionYear = latestCompetitionYear;
             }
         }
 
@@ -53,21 +56,21 @@ namespace MissionPlanner.GCSViews
         private static readonly PresetLocation[] ChinaPresets =
         {
             new PresetLocation("cn-changsha-kaihui", LocationCategory.Competition,
-                "2023 CADC 全国总决赛 · 长沙开慧通用机场", 28.59165, 113.18732, 157),
+                "2023 CADC 全国总决赛 · 长沙开慧通用机场", 28.59165, 113.18732, 157, latestCompetitionYear: 2023),
             new PresetLocation("cn-dingzhou-shuaicun", LocationCategory.Competition,
-                "2023–2024 CUADC 全国总决赛 · 定州帅村通用机场", 38.55810, 115.14039, 51),
+                "2023–2024 CUADC 全国总决赛 · 定州帅村通用机场", 38.55810, 115.14039, 51, latestCompetitionYear: 2024),
             new PresetLocation("cn-bazhong-wugujie-venue-a", LocationCategory.Competition,
-                "2024 CADC 全国总决赛 · 巴中五谷街 A 场", 31.85788, 106.89635, 355),
+                "2024 CADC 全国总决赛 · 巴中五谷街 A 场", 31.85788, 106.89635, 355, latestCompetitionYear: 2024),
             new PresetLocation("cn-deqing-moganshan", LocationCategory.Competition,
-                "2025 CUADC 全国总决赛 · 德清莫干山通用机场", 30.50440, 120.10740, 258),
+                "2025 CUADC 全国总决赛 · 德清莫干山通用机场", 30.50440, 120.10740, 258, latestCompetitionYear: 2025),
             new PresetLocation("cn-hefei-luogang-dream-lawn", LocationCategory.Competition,
-                "2026 CADC 全国总决赛 · 合肥骆岗公园梦想大草坪", 31.77315, 117.30799, 315),
+                "2026 CADC 全国总决赛 · 合肥骆岗公园梦想大草坪", 31.77315, 117.30799, 315, latestCompetitionYear: 2026),
             new PresetLocation("cn-zigong-fengming", LocationCategory.Competition,
-                "2026 CUADC 全国总决赛 · 自贡凤鸣通用机场", 29.37590, 104.62511, 31),
+                "2026 CUADC 全国总决赛 · 自贡凤鸣通用机场", 29.37590, 104.62511, 31, latestCompetitionYear: 2026),
             new PresetLocation("cn-hengyang-dapu", LocationCategory.Competition,
-                "2024 CADC 湖南站 · 衡阳大浦通用机场", 27.01817, 112.76603, 359),
+                "2024 CADC 湖南站 · 衡阳大浦通用机场", 27.01817, 112.76603, 359, latestCompetitionYear: 2024),
             new PresetLocation("cn-nanjing-dajiaochang-runway-park", LocationCategory.Competition,
-                "2026 CUADC 东部赛区 · 南京大校场跑道公园", 31.99643, 118.81250, 60),
+                "2026 CUADC 东部赛区 · 南京大校场跑道公园", 31.99643, 118.81250, 60, latestCompetitionYear: 2026),
             new PresetLocation("cn-buaa-shahe-stadium", LocationCategory.CampusSports,
                 "北京航空航天大学 · 沙河校区体育场", 40.15106, 116.26993, 355),
             new PresetLocation("cn-nuaa-tianmuhu-west-track", LocationCategory.CampusSports,
@@ -684,7 +687,7 @@ namespace MissionPlanner.GCSViews
             if (locationCategory != null)
             {
                 var category = (LocationCategory)locationCategory.SelectedIndex;
-                locations.InsertRange(1, ChinaPresets);
+                locations.InsertRange(1, ChinaPresets.OrderByDescending(preset => preset.LatestCompetitionYear));
                 if (category != LocationCategory.All)
                 {
                     locations.RemoveAll(location => GetLocationCategory(location) != category);
