@@ -52,7 +52,8 @@ namespace MissionPlannerTests.Utilities
                 var packet = Packet(MAVLink.MAVLINK_MSG_ID.STATUSTEXT, text);
                 var row = (new DateTime(2026, 11, 27, 2, 0, Rows.Count, DateTimeKind.Utc), raw, severity);
                 Rows.Add(row);
-                Call("Mark", Rows, packet, packet.ToStructure<MAVLink.mavlink_statustext_t>(), row);
+                const bool fromLogPlayback = false;
+                Call("Mark", Rows, packet, packet.ToStructure<MAVLink.mavlink_statustext_t>(), row, fromLogPlayback);
                 Assert.AreEqual(row, Rows[Rows.Count - 1]);
                 Assert.IsNull(Call("VoiceSuffix", Rows, row));
                 return (string)Call("Suffix", Rows, row);

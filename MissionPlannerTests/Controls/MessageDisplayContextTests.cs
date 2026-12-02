@@ -51,7 +51,8 @@ namespace MissionPlannerTests.Controls
                     new MAVLink.mavlink_statustext_t { severity = severity, text = bytes, id = id, chunk_seq = chunk });
                 var row = (new DateTime(2026, 1, 8, 9, 10, 11, DateTimeKind.Utc), text, severity);
                 Rows.Add(row);
-                Call("Mark", Rows, packet, packet.ToStructure<MAVLink.mavlink_statustext_t>(), row);
+                const bool fromLogPlayback = false;
+                Call("Mark", Rows, packet, packet.ToStructure<MAVLink.mavlink_statustext_t>(), row, fromLogPlayback);
                 return row;
             }
 
