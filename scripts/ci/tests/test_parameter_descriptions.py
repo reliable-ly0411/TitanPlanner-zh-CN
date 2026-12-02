@@ -938,8 +938,14 @@ class ParameterCatalogTests(unittest.TestCase):
         self.assertIn('string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.Ordinal)', overlay)
         prepare = overlay.split('private void PrepareParameterDescriptions()', 1)[1].split('private void ResetParameterDescriptionRows()', 1)[0]
         self.assertLess(prepare.index('if (!UseEnhancedParameterDescriptions)'), prepare.index('var vehicle'))
-        self.assertLess(prepare.index('return;'), prepare.index('DescriptionStore.Value.Bundled'))
-        self.assertLess(prepare.index('return;'), prepare.index('DescriptionStore.Value.LoadAsync'))
+        # Neither lazy catalogue construction nor cache/network reads may block the UI.
+        background = prepare.index('Task.Run(async () =>')
+        self.assertLess(prepare.index('return;'), background)
+        self.assertLess(background, prepare.index('var store = DescriptionStore.Value;'))
+        self.assertLess(prepare.index('store.Bundled(context)'), prepare.index('await store.LoadAsync(context)'))
+        post = overlay.split('private void PostDescriptionSnapshot(', 1)[1].split('private void ResetParameterDescriptionRows()', 1)[0]
+        self.assertLess(post.index('BeginInvoke'), post.index('filterList(txt_search.Text)'))
+        self.assertLess(post.index('!IsCurrentDescriptionSession(current)'), post.index('filterList(txt_search.Text)'))
         exact = overlay.split('private ParameterDescriptionText ExactDescription(', 1)[1].split('private ParameterDescriptionText ReadParameterDescription(', 1)[0]
         self.assertLess(exact.index('if (!UseEnhancedParameterDescriptions'), exact.index('DescriptionCatalog.Value.Present'))
         choice = overlay.split('private List<KeyValuePair<int, string>> BilingualParameterOptions(', 1)[1]
