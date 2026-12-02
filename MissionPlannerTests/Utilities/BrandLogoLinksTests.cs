@@ -155,7 +155,9 @@ namespace MissionPlannerTests.Utilities
                         VerifyTone(strip, host.Control, Color.Black, Color.Fuchsia);
                         id = "px4";
                         BrandLogoLinks.NotifyUserBrandChanged();
-                        Assert.AreEqual(BrandLogoLinks.ArduPilotUrl, left.AccessibleDescription);
+                        Assert.AreEqual("https://px4.io/", left.AccessibleDescription);
+                        left.PerformClick();
+                        Assert.AreEqual("https://px4.io/", clicked[clicked.Count - 1]);
                         id = "../../titan-planner";
                         BrandLogoLinks.NotifyUserBrandChanged();
                         Assert.AreEqual(BrandLogoLinks.ArduPilotUrl, left.AccessibleDescription);
@@ -175,6 +177,7 @@ namespace MissionPlannerTests.Utilities
         [DataRow("ardupilot")]
         [DataRow("titan-planner")]
         [DataRow("mfe")]
+        [DataRow("px4")]
         public void BundledArtworkIsAvailableForBothToolbarTones(string presetId)
         {
             // The full test project references MissionPlanner.exe rather than compiling this internal type.

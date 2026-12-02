@@ -113,6 +113,8 @@ Enhanced Simplified Chinese Simulation offers sourced offline presets for nation
 
 ## Localized brand links
 
+The PX4 toolbar preset includes QGroundControl's original PX4 artwork for both toolbar tones, with user-imported images taking priority.
+
 The top-right transparent logo preserves the supplied artwork and offers independent ArduPilot and GitHub links with keyboard access. Keyboard focus is indicated below the active half, keeping the artwork continuous during interaction. It stays visible as pages, menu visibility and window sizes change. Dark toolbar backgrounds use a thin neutral contour around the original black ink, with proportional gaps beside the connection button and window edge. Narrow windows keep the logo together in the menu overflow and retain the connection controls on the toolbar.
 
 ## Tuning localization
