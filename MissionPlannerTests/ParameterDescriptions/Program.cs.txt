@@ -4166,6 +4166,42 @@ internal static class Program
         }
     }
 
+    private static void CheckLegacyPx4StockParameterHelp()
+    {
+        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        var oldWire = new byte[] { 0x3d, 0x12, 0x77, 0x52, 0xcd, 0xba, 0x3b, 0xf1 };
+        var laterWire = new byte[] { 0, 0, 0, 0xed, 0xc5, 0x4b, 0x27, 0xa6 };
+        var old = catalog.IdentifyLegacy(0x010802ff, oldWire, 9900, 50, 50);
+        var later = catalog.IdentifyLegacy(0x010b03ff, laterWire, 12677, 53, 53);
+        var qnh = old?.Present("SENS_BARO_QNH", true);
+        Check(qnh?.SearchText.Contains("海平面修正气压") == true && qnh.Units == "hPa" && qnh.Options == "500 1500" &&
+            old.Key.Contains("px4fmu-v5_default"), "eight-byte legacy identity selects published FMUv5 XML");
+        var logger = later?.Present("SDLOG_MODE", true);
+        Check(logger?.SearchText.Contains("在上锁时停止") == true &&
+            logger.Options.Contains("3: depending on AUX1 RC channel") && later.Key.Contains("px4_fmu-v6x_default"),
+            "legacy FMUv6X notes preserve their native enum");
+        Check(catalog.IdentifyLegacy(0x010802ff, oldWire, 9900, 50, 0) == null &&
+            catalog.IdentifyLegacy(0x010802ff, oldWire, 12677, 50, 50) == null &&
+            catalog.IdentifyLegacy(0x010802ff, oldWire, 9900, 53, 50) == null,
+            "legacy matching requires the wire board version, vendor and product");
+        Check(catalog.IdentifyLegacy(0x010801ff, oldWire, 9900, 50, 50) == null &&
+            catalog.IdentifyLegacy(0x010802ff, oldWire.Take(7).ToArray(), 9900, 50, 50) == null &&
+            catalog.IdentifyLegacy(0x010802ff, oldWire.Reverse().ToArray(), 9900, 50, 50) == null,
+            "legacy matching requires exact patch version and complete wire byte order");
+        var variantWire = new byte[] { 0, 0, 0, 0xb3, 0xc2, 0x16, 0xf0, 0xe0 };
+        var published = catalog.IdentifyLegacy(0x010a01ff, variantWire, 9900, 50, 50);
+        Check(published?.Present("SENS_BARO_QNH", true)?.SearchText.Contains("海平面修正气压") == true &&
+            published.Present("SENS_BARO_QNH", true).Options == "500 1500" &&
+            published.Present("NOT_REGISTERED", true) == null,
+            "stock firmware with published board variants keeps its original range and skips unknown keys");
+        variantWire[0] = 1;
+        Check(catalog.IdentifyLegacy(0x010a01ff, variantWire, 9900, 50, 50) == null,
+            "a different legacy vendor build cannot use help from the stock fingerprint");
+        Check(catalog.IdentifyLegacy(0x010c03ff, new byte[] { 0, 0, 0, 102, 218, 24, 137, 46 }, 12677, 53, 53) == null &&
+            catalog.Identify(0x010b03ff, laterWire, 12677, 53, 53, "mftp://etc/extras/component_general.json.xz", 42) == null,
+            "old and component-metadata registries cannot match each other's protocol");
+    }
+
     private static async Task CheckSimulatorParameterHelp()
     {
         var stable = new Version(4, 7, 3, 255);
@@ -4363,8 +4399,11 @@ internal static class Program
                 old.Present("NAV_RCL_ACT", true).Options.Contains("6: Lockdown"),
                 "historical manual loss help retains its native mask and action enum");
             var legacyUsb = old.Present("CBRK_USB_CHK", true);
-            Check(old.Present("RC_CHAN_CNT", true) == null && legacyUsb.Options == "0 197848" &&
-                legacyUsb.SearchText.Contains("USB 连接检查") && !legacyUsb.SearchText.Contains("重新启动"),
+            var legacyChannelCount = old.Present("RC_CHAN_CNT", true);
+            Check(legacyChannelCount.SearchText.Contains("保存本次使用的通道数") && !legacyChannelCount.SearchText.Contains("至少有一项已映射"),
+                "legacy RC channel count explains the ground-station calibration consumer");
+            Check(legacyUsb.Options == "0 197848" && legacyUsb.SearchText.Contains("USB 连接检查") &&
+                !legacyUsb.SearchText.Contains("重新启动"),
                 "exact reused safety wording keeps native range and adds no reboot claim");
             if (board112)
             {
@@ -4424,6 +4463,12 @@ internal static class Program
 
     private static async Task MainAsync(string[] args)
     {
+        if (args.Length == 1 && args[0] == "--px4-stock-legacy-parameter-help")
+        {
+            CheckLegacyPx4StockParameterHelp();
+            Console.WriteLine("Legacy PX4 stock parameter help: " + assertions + " assertions passed.");
+            return;
+        }
         if (args.Length == 1 && args[0] == "--simulator-parameter-help")
         {
             await CheckSimulatorParameterHelp();
@@ -4523,6 +4568,7 @@ internal static class Program
         CheckPx4CrossReleaseDescriptionReuse();
         CheckPx4Official1150Help();
         await CheckSimulatorParameterHelp();
+        CheckLegacyPx4StockParameterHelp();
         await CheckOfficial470DisplayHelp(bundled, catalog, bundle, null);
         await CheckOfficial45SeriesHelp(bundled, catalog, bundle, null);
         await CheckOfficial46SeriesHelp(bundled, catalog, bundle, null);

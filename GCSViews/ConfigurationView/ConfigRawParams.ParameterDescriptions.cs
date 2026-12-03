@@ -258,12 +258,17 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 version = new Version((int)(number >> 24), (int)((number >> 16) & 255),
                     (int)((number >> 8) & 255), (int)(number & 255));
                 build = reported.flight_custom_version;
-                if (firmware == "PX4" && packet.compid == (byte)MAVLink.MAV_COMPONENT.MAV_COMP_ID_AUTOPILOT1)
+                if (firmware == "PX4" && primaryVersionMessage)
                 {
                     // Use the component manifest already received for this vehicle. Parameter help is passive.
                     var metadata = vehicle.getPacketLast((uint)MAVLink.MAVLINK_MSG_ID.COMPONENT_METADATA)
                         ?? vehicle.getPacketLast((uint)MAVLink.MAVLINK_MSG_ID.COMPONENT_INFORMATION);
-                    if (metadata != null && metadata.compid == packet.compid && metadata.sysid == packet.sysid)
+                    if (metadata == null)
+                    {
+                        px4 = Px4DescriptionCatalog.Value.IdentifyLegacy(number, build, reported.vendor_id,
+                            reported.product_id, reported.board_version);
+                    }
+                    else if (metadata.compid == packet.compid && metadata.sysid == packet.sysid)
                     {
                         byte[] uri;
                         uint crc;

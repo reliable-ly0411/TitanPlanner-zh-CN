@@ -415,10 +415,26 @@ namespace MissionPlanner.Utilities
                 return null;
             // Official NuttX builds report the first five Git bytes in reverse order after the vendor version.
             var prefix = BitConverter.ToString(build.Skip(3).Reverse().ToArray()).Replace("-", "");
-            var match = releases.SingleOrDefault(r => (uint)r.Attribute("versionCode") == flightVersion &&
-                (uint)r.Attribute("vendorId") == vendor && (uint)r.Attribute("productId") == product &&
-                (uint)r.Attribute("boardVersion") == boardVersion && (uint)r.Attribute("generalCrc") == metadataCrc &&
+            var match = releases.SingleOrDefault(r => r.Attribute("autopilotVersionBytes") == null &&
+                (uint)r.Attribute("versionCode") == flightVersion && (uint)r.Attribute("vendorId") == vendor &&
+                (uint)r.Attribute("productId") == product && (uint)r.Attribute("boardVersion") == boardVersion &&
+                (uint)r.Attribute("generalCrc") == metadataCrc &&
                 ((string)r.Attribute("git")).StartsWith(prefix, StringComparison.OrdinalIgnoreCase));
+            return match == null ? null : new Release(match);
+        }
+
+        public Release IdentifyLegacy(uint flightVersion, byte[] build, ushort vendor, ushort product, uint boardVersion)
+        {
+            if (build == null || build.Length != 8 || vendor == 0 || product == 0 || boardVersion == 0)
+                return null;
+
+            // These stock boards predate component metadata. Admit only their exact published
+            // identity, including all eight bytes in the wire layout used by that release.
+            var wire = BitConverter.ToString(build).Replace("-", "");
+            var match = releases.SingleOrDefault(r => r.Attribute("autopilotVersionBytes") != null &&
+                (uint)r.Attribute("versionCode") == flightVersion && (uint)r.Attribute("vendorId") == vendor &&
+                (uint)r.Attribute("productId") == product && (uint)r.Attribute("boardVersion") == boardVersion &&
+                string.Equals((string)r.Attribute("autopilotVersionBytes"), wire, StringComparison.OrdinalIgnoreCase));
             return match == null ? null : new Release(match);
         }
     }
