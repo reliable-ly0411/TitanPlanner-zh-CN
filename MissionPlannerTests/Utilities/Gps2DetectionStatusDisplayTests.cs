@@ -3612,6 +3612,24 @@ namespace MissionPlannerTests.Utilities
         });
 
         [TestMethod]
+        public void PublishedSub450ArchiveUsesItsOwnEkf2BuildIdentity() => InCulture("zh-CN", () =>
+        {
+            const uint version = 0x040500ff;
+            const string actualArchive = "03c12698";
+            var cases = Ekf2DiagnosticRows.Concat(new[]
+            {
+                ("EKF2 IMU0 origin set", (byte)4, (byte)1, (string)null),
+                ("EKF2 IMU0 origin set", (byte)6, (byte)42, (string)null),
+                ("EKF2 IMU0 tilt alignment complet", (byte)6, (byte)1, (string)null),
+            }).ToArray();
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, version, actualArchive, cases);
+
+            var english = Ekf2DiagnosticRows.Select(row => (row.Raw, row.Severity, row.Component, (string)null)).ToArray();
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x04050080, actualArchive, english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, version, actualArchive, english);
+        });
+
+        [TestMethod]
         public void OfficialSoloCameraStatusUsesExactFirmwareAndCompleteInfoText() => InCulture("zh-CN", () =>
         {
             const uint stable = 0x040703ff;
