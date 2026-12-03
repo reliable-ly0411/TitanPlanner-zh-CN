@@ -4190,6 +4190,15 @@ internal static class Program
                 "camera help retains the older firmware's native interface label");
             Check(wheelGain.SearchText.Contains("稳态误差") && wheelGain.Options == "0.005 0.5",
                 "shared wheel-gain wording retains the older firmware's distinct range");
+            var pwmTrim = old.Present("PWM_AUX_TRIM1", true);
+            Check(pwmTrim.SearchText.Contains("归一化偏移量") && pwmTrim.Options == "-0.2 0.2",
+                "legacy PWM trim keeps the original normalized adjustment range");
+            var pwmFailsafe = old.Present("PWM_EXTRA_FAIL1", true);
+            Check(pwmFailsafe.Units == "us" && pwmFailsafe.Options == "0 2150" &&
+                pwmFailsafe.SearchText.Contains("电机 900 µs，舵机 1500 µs"),
+                "legacy failsafe help preserves the exact pulse units, range and source values");
+            Check(old.Present("MOT_SLEW_MAX", true) == null && old.Present("PWM_EXTRA_RATE1", true) == null,
+                "legacy records with unresolved output semantics still use English");
             var offset = old.Present("CAL_ACC0_XOFF", true);
             var expectedOffsetUnit = build.Item1 == 17564671u ? "" : "m";
             Check(offset.SearchText.Contains("加速度计") && offset.SearchText.Contains("X 轴偏移量") &&
