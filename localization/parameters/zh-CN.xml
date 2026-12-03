@@ -154700,6 +154700,294 @@
     <english>Gyro sensor ID, taking into account its type, bus and instance</english>
     <chinese>第 1 个陀螺仪的设备编号，用以区分传感器类型、总线和实例。</chinese>
   </translation>
+  <translation family="Plane" parameter="GPS_NAVFILTER" field="Description" versions="4.7.3" englishSha256="db851a757914dd979cc7c26d21cfcecc714b99eaa3ee1ad10f724c5753bf7fd5" recordSha256="91f5ce5be9c6539a79451779f0b982ed2dc8650aed3e2f6030747750a7f6dd22">
+    <english>Navigation filter engine setting</english>
+    <chinese>导航滤波器引擎设置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_SBP_LOGMASK" field="Description" versions="4.7.3" englishSha256="54014c88aaf1fcb18d54f0476c509e2dc7551d4d34ee2f9447f7d33e6d1f7591" recordSha256="c1fb5cffb8f1256233f8ef4d52678e000b251aa1eb2c04a0007924255e5e281a">
+    <english>Masked with the SBP msg_type field to determine whether SBR1/SBR2 data is logged</english>
+    <chinese>与 SBP 消息的 msg_type 字段按位与，以决定是否记录 SBR1/SBR2 数据。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_AUTO_CONFIG" field="Description" versions="4.7.3" englishSha256="ad3a14a8e749731a6b7ce15e108db5b81292288dd0b3376bd0bf705bde2d45fb" recordSha256="7d274c674697b3f5b3e6b5defc0f896b05fb7a224df6f4301b5fbfe154c0402e">
+    <english>Controls if the autopilot should automatically configure the GPS based on the parameters and default settings</english>
+    <chinese>控制自动驾驶仪是否根据参数和默认设置自动配置 GPS。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_DRV_OPTIONS" field="Description" versions="4.7.3" englishSha256="b6b5563ab4b98ffad5c1fa03fc0bf7eeb9552542969efa31dd890ca4bae5f426" recordSha256="847806e82931c2d3290c968c0ef5c945393d90f485a29b56a13cd05693260422">
+    <english>Additional backend specific options</english>
+    <chinese>后端专用的附加选项。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_TYPE" field="Description" versions="4.7.3" englishSha256="0bf893e794fa1d760efbccbb74582838624e79c4f629d579489ef183f2a29c19" recordSha256="c0dfb727484863650e681f6fa27a6d947ec88d6dda878ec82c40b8c6e9768552">
+    <english>GPS type of 1st GPS.Renamed in 4.6 and later to GPS1_TYPE</english>
+    <chinese>第一个 GPS 的类型。在 4.6 及更高版本中更名为 GPS1_TYPE。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_TYPE2" field="Description" versions="4.7.3" englishSha256="25bf390329768ce99a2be5cc15c9ac0f98bd43e5b5a0365d389cb800c26e0f0b" recordSha256="9234c60c511767d831ba0619d232207ce9dd6d0b50e0f9f03b53d39455afc4cf">
+    <english>GPS type of 2nd GPS</english>
+    <chinese>第二个 GPS 的类型。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_GNSS_MODE" field="Description" versions="4.7.3" englishSha256="324f800891e4df2fb6be312a14c2bdf65b506783834f82f9029159c27c8fdf39" recordSha256="a31014f7f92dc5ae7cc32922897482da731d14fd79f825c9997a5f21b2b46b78">
+    <english>Bitmask for what GNSS system to use on the first GPS (all unchecked or zero to leave GPS as configured).Renamed in 4.6 and later to GPS1_GNSS_MODE.</english>
+    <chinese>选择第一个 GPS 使用的 GNSS 系统的位掩码（全部不选或设为 0 时保留 GPS 原有配置）。在 4.6 及更高版本中更名为 GPS1_GNSS_MODE。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_GNSS_MODE2" field="Description" versions="4.7.3" englishSha256="33224f613dc1ba410eff94d71417e369b01a5e3bc39e4b2a4ea06a3838aa0b62" recordSha256="1dbd961ca4b9daa8ffad474682afe4c5c8d37a2068bdb4bb7428a1151fb8463f">
+    <english>Bitmask for what GNSS system to use on the second GPS (all unchecked or zero to leave GPS as configured). Renamed in 4.6 and later to GPS2_GNSS_MODE</english>
+    <chinese>选择第二个 GPS 使用的 GNSS 系统的位掩码（全部不选或设为 0 时保留 GPS 原有配置）。在 4.6 及更高版本中更名为 GPS2_GNSS_MODE。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_RATE_MS" field="Description" versions="4.7.3" englishSha256="05c5606deab0c076b0d115a8be8f2911de3d11bdb2c448e855fbebe5aaef8fc9" recordSha256="95ac299f05f38b4a15dbda83aead46e0ff3a49c040778e0d2bf3f538369a91f9">
+    <english>Controls how often the GPS should provide a position update. Lowering below 5Hz(default) is not allowed. Raising the rate above 5Hz usually provides little benefit and for some GPS (eg Ublox M9N) can severely impact performance.Renamed in 4.6 and later to GPS1_RATE_MS</english>
+    <chinese>控制 GPS 提供位置更新的频率。不允许低于 5 Hz（默认值）。高于 5 Hz 通常收益很小，并可能严重影响某些 GPS（如 Ublox M9N）的性能。在 4.6 及更高版本中更名为 GPS1_RATE_MS。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_RATE_MS2" field="Description" versions="4.7.3" englishSha256="ae1027bae8a0b0233b1906bd9f65b2a8bcfdbcbca714651d8e0539093f1476b1" recordSha256="237318b7b1b1c2df5b3a26dab2bd5037ffde639bbfa93ea0b8fe3b34ac1f5c5f">
+    <english>Controls how often the GPS should provide a position update. Lowering below 5Hz(default) is not allowed. Raising the rate above 5Hz usually provides little benefit and for some GPS (eg Ublox M9N) can severely impact performance.Renamed in 4.6 and later to GPS2_RATE_MS</english>
+    <chinese>控制 GPS 提供位置更新的频率。不允许低于 5 Hz（默认值）。高于 5 Hz 通常收益很小，并可能严重影响某些 GPS（如 Ublox M9N）的性能。在 4.6 及更高版本中更名为 GPS2_RATE_MS。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_POS1_X" field="Description" versions="4.7.3" englishSha256="84efa0e753531ea0924ed065343baa20e9e2ba6915dd1b0edf6dcc81a5372ad1" recordSha256="ef117d58c56f1c51320b0417ca5668f96d4f1ded7320fac890a6b2a678990bd7">
+    <english>X position of the first GPS antenna in body frame. Positive X is forward of the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS1_POS_X.</english>
+    <chinese>第一个 GPS 天线在机体坐标系中的 X 位置。正 X 位于原点前方。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS1_POS_X。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_POS1_Y" field="Description" versions="4.7.3" englishSha256="4486da96e6b292415ec24c71003f320cf9839d2011fd487298cf89224c1673ad" recordSha256="7cb3eac4eb12cb52f045045cdd09937091140bc49bf70320773cb52746d04ff4">
+    <english>Y position of the first GPS antenna in body frame. Positive Y is to the right of the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS1_POS_Y.</english>
+    <chinese>第一个 GPS 天线在机体坐标系中的 Y 位置。正 Y 位于原点右侧。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS1_POS_Y。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_POS1_Z" field="Description" versions="4.7.3" englishSha256="320e6987fe7a3328d92e06ba71e567d5ee2b2a69b8dd46083e7890503917166d" recordSha256="dc710739594b543b2a2312a08c1552944222f7827b0de2d22facce8b30c417f3">
+    <english>Z position of the first GPS antenna in body frame. Positive Z is down from the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS1_POS_Z.</english>
+    <chinese>第一个 GPS 天线在机体坐标系中的 Z 位置。正 Z 位于原点下方。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS1_POS_Z。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_POS2_X" field="Description" versions="4.7.3" englishSha256="d08fc53377f9ef12adcfca43b666326e4c0b2de9dc7a0b864604296e3d8e57d6" recordSha256="4c04cfa87b74648738e5f443c38405564546a994edf3d278711f3d7c5a8a9311">
+    <english>X position of the second GPS antenna in body frame. Positive X is forward of the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS2_POS_X.</english>
+    <chinese>第二个 GPS 天线在机体坐标系中的 X 位置。正 X 位于原点前方。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS2_POS_X。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_POS2_Y" field="Description" versions="4.7.3" englishSha256="8d0af9e4febb5017a69f57c423fdbcc350f4f77d6d4101e887ee5140b1a6c5e9" recordSha256="6ae8618a25e425b79a30e2d5571099a95d36e41dd6870e31733b801504bde9bb">
+    <english>Y position of the second GPS antenna in body frame. Positive Y is to the right of the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS2_POS_Y.</english>
+    <chinese>第二个 GPS 天线在机体坐标系中的 Y 位置。正 Y 位于原点右侧。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS2_POS_Y。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_POS2_Z" field="Description" versions="4.7.3" englishSha256="117e49ab29481ae408ac8cb2929f30da13805df90ac54a7535f9245b804d48f4" recordSha256="2e129540d9410411ca259901c1a467db98f7e337ec55fad6349321e6ff286bea">
+    <english>Z position of the second GPS antenna in body frame. Positive Z is down from the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS2_POS_Z.</english>
+    <chinese>第二个 GPS 天线在机体坐标系中的 Z 位置。正 Z 位于原点下方。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS2_POS_Z。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_DELAY_MS" field="Description" versions="4.7.3" englishSha256="1b6cf52949514950330f79a4cd8000762b52ee7ad3eccaef760ce5068f79d812" recordSha256="3e10032b5675b9187fe4ed76d3d966fec539e7b1ffa3949f6099398f188b706b">
+    <english>Controls the amount of GPS  measurement delay that the autopilot compensates for. Set to zero to use the default delay for the detected GPS type.Renamed in 4.6 and later to GPS1_DELAY_MS.</english>
+    <chinese>控制自动驾驶仪补偿的 GPS 测量延迟。设为 0 使用所检测 GPS 类型的默认延迟。在 4.6 及更高版本中更名为 GPS1_DELAY_MS。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_DELAY_MS2" field="Description" versions="4.7.3" englishSha256="910cced4ccecd9fe95bc207d237603efe962f620c91b72c4ddaa1eed85fc659c" recordSha256="c68f2b8d4ea8d5d85ff4a8eba4e9b7398486575845fcc8af91f065036e913bbf">
+    <english>Controls the amount of GPS  measurement delay that the autopilot compensates for. Set to zero to use the default delay for the detected GPS type.Renamed in 4.6 and later to GPS2_DELAY_MS.</english>
+    <chinese>控制自动驾驶仪补偿的 GPS 测量延迟。设为 0 使用所检测 GPS 类型的默认延迟。在 4.6 及更高版本中更名为 GPS2_DELAY_MS。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_COM_PORT" field="Description" versions="4.7.3" englishSha256="96e9aafe3097c4e69ba75f31109164a0ac14f492201e00cd8f1278a55373700a" recordSha256="30af68db514e9c4b3a8d4218037248868c67e70a340e52572f769ed3ffdf628e">
+    <english>The physical COM port on the connected device, currently only applies to SBF and GSOF GPS,Renamed in 4.6 and later to GPS1_COM_PORT.</english>
+    <chinese>连接设备上的物理 COM 端口，目前仅适用于 SBF 和 GSOF GPS。在 4.6 及更高版本中更名为 GPS1_COM_PORT。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_CAN_NODEID1" field="Description" versions="4.7.3" englishSha256="24a4ca0b05a13619a15106c787b41fe2e9ad5c2787150ca2861cf77798f63699" recordSha256="7fc23c7fc84615d88e4341fb03d1def2c94d028b4bb9e5c3ddff03f1fc28a7c4">
+    <english>GPS Node id for first-discovered GPS.Renamed in 4.6 and later to GPS1_CAN_NODEID.</english>
+    <chinese>第一个被发现的 GPS 的节点 ID。在 4.6 及更高版本中更名为 GPS1_CAN_NODEID。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_CAN_NODEID2" field="Description" versions="4.7.3" englishSha256="0d44fe6fa9bc3af50c73356e74a273a7c2b3e1297327929fe71e5975d3a49301" recordSha256="a8b8b4d918544c3a0fb16f849cd458e1ffc46b2637824772ae429d40b9ecb0e3">
+    <english>GPS Node id for second-discovered GPS.Renamed in 4.6 and later to GPS2_CAN_NODEID.</english>
+    <chinese>第二个被发现的 GPS 的节点 ID。在 4.6 及更高版本中更名为 GPS2_CAN_NODEID。</chinese>
+  </translation>
+  <translation family="Copter" parameter="GPS_COM_PORT" field="Description" versions="4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="96e9aafe3097c4e69ba75f31109164a0ac14f492201e00cd8f1278a55373700a" recordSha256="30af68db514e9c4b3a8d4218037248868c67e70a340e52572f769ed3ffdf628e">
+    <english>The physical COM port on the connected device, currently only applies to SBF and GSOF GPS,Renamed in 4.6 and later to GPS1_COM_PORT.</english>
+    <chinese>连接设备上的物理 COM 端口，目前仅适用于 SBF 和 GSOF GPS。在 4.6 及更高版本中更名为 GPS1_COM_PORT。</chinese>
+  </translation>
+  <translation family="Copter" parameter="GPS_DELAY_MS" field="Description" versions="4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="1b6cf52949514950330f79a4cd8000762b52ee7ad3eccaef760ce5068f79d812" recordSha256="3e10032b5675b9187fe4ed76d3d966fec539e7b1ffa3949f6099398f188b706b">
+    <english>Controls the amount of GPS  measurement delay that the autopilot compensates for. Set to zero to use the default delay for the detected GPS type.Renamed in 4.6 and later to GPS1_DELAY_MS.</english>
+    <chinese>控制自动驾驶仪补偿的 GPS 测量延迟。设为 0 使用所检测 GPS 类型的默认延迟。在 4.6 及更高版本中更名为 GPS1_DELAY_MS。</chinese>
+  </translation>
+  <translation family="Copter" parameter="GPS_DELAY_MS2" field="Description" versions="4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="910cced4ccecd9fe95bc207d237603efe962f620c91b72c4ddaa1eed85fc659c" recordSha256="c68f2b8d4ea8d5d85ff4a8eba4e9b7398486575845fcc8af91f065036e913bbf">
+    <english>Controls the amount of GPS  measurement delay that the autopilot compensates for. Set to zero to use the default delay for the detected GPS type.Renamed in 4.6 and later to GPS2_DELAY_MS.</english>
+    <chinese>控制自动驾驶仪补偿的 GPS 测量延迟。设为 0 使用所检测 GPS 类型的默认延迟。在 4.6 及更高版本中更名为 GPS2_DELAY_MS。</chinese>
+  </translation>
+  <translation family="Copter" parameter="GPS_DRV_OPTIONS" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="b6b5563ab4b98ffad5c1fa03fc0bf7eeb9552542969efa31dd890ca4bae5f426" recordSha256="847806e82931c2d3290c968c0ef5c945393d90f485a29b56a13cd05693260422">
+    <english>Additional backend specific options</english>
+    <chinese>后端专用的附加选项。</chinese>
+  </translation>
+  <translation family="Copter" parameter="GPS_GNSS_MODE" field="Description" versions="4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="324f800891e4df2fb6be312a14c2bdf65b506783834f82f9029159c27c8fdf39" recordSha256="a31014f7f92dc5ae7cc32922897482da731d14fd79f825c9997a5f21b2b46b78">
+    <english>Bitmask for what GNSS system to use on the first GPS (all unchecked or zero to leave GPS as configured).Renamed in 4.6 and later to GPS1_GNSS_MODE.</english>
+    <chinese>选择第一个 GPS 使用的 GNSS 系统的位掩码（全部不选或设为 0 时保留 GPS 原有配置）。在 4.6 及更高版本中更名为 GPS1_GNSS_MODE。</chinese>
+  </translation>
+  <translation family="Copter" parameter="GPS_GNSS_MODE2" field="Description" versions="4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="33224f613dc1ba410eff94d71417e369b01a5e3bc39e4b2a4ea06a3838aa0b62" recordSha256="1dbd961ca4b9daa8ffad474682afe4c5c8d37a2068bdb4bb7428a1151fb8463f">
+    <english>Bitmask for what GNSS system to use on the second GPS (all unchecked or zero to leave GPS as configured). Renamed in 4.6 and later to GPS2_GNSS_MODE</english>
+    <chinese>选择第二个 GPS 使用的 GNSS 系统的位掩码（全部不选或设为 0 时保留 GPS 原有配置）。在 4.6 及更高版本中更名为 GPS2_GNSS_MODE。</chinese>
+  </translation>
+  <translation family="Copter" parameter="GPS_NAVFILTER" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.7,4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="db851a757914dd979cc7c26d21cfcecc714b99eaa3ee1ad10f724c5753bf7fd5" recordSha256="91f5ce5be9c6539a79451779f0b982ed2dc8650aed3e2f6030747750a7f6dd22">
+    <english>Navigation filter engine setting</english>
+    <chinese>导航滤波器引擎设置。</chinese>
+  </translation>
+  <translation family="Copter" parameter="GPS_POS1_X" field="Description" versions="4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="84efa0e753531ea0924ed065343baa20e9e2ba6915dd1b0edf6dcc81a5372ad1" recordSha256="ef117d58c56f1c51320b0417ca5668f96d4f1ded7320fac890a6b2a678990bd7">
+    <english>X position of the first GPS antenna in body frame. Positive X is forward of the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS1_POS_X.</english>
+    <chinese>第一个 GPS 天线在机体坐标系中的 X 位置。正 X 位于原点前方。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS1_POS_X。</chinese>
+  </translation>
+  <translation family="Copter" parameter="GPS_POS1_Y" field="Description" versions="4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="4486da96e6b292415ec24c71003f320cf9839d2011fd487298cf89224c1673ad" recordSha256="7cb3eac4eb12cb52f045045cdd09937091140bc49bf70320773cb52746d04ff4">
+    <english>Y position of the first GPS antenna in body frame. Positive Y is to the right of the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS1_POS_Y.</english>
+    <chinese>第一个 GPS 天线在机体坐标系中的 Y 位置。正 Y 位于原点右侧。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS1_POS_Y。</chinese>
+  </translation>
+  <translation family="Copter" parameter="GPS_POS1_Z" field="Description" versions="4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="320e6987fe7a3328d92e06ba71e567d5ee2b2a69b8dd46083e7890503917166d" recordSha256="dc710739594b543b2a2312a08c1552944222f7827b0de2d22facce8b30c417f3">
+    <english>Z position of the first GPS antenna in body frame. Positive Z is down from the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS1_POS_Z.</english>
+    <chinese>第一个 GPS 天线在机体坐标系中的 Z 位置。正 Z 位于原点下方。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS1_POS_Z。</chinese>
+  </translation>
+  <translation family="Copter" parameter="GPS_POS2_X" field="Description" versions="4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="d08fc53377f9ef12adcfca43b666326e4c0b2de9dc7a0b864604296e3d8e57d6" recordSha256="4c04cfa87b74648738e5f443c38405564546a994edf3d278711f3d7c5a8a9311">
+    <english>X position of the second GPS antenna in body frame. Positive X is forward of the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS2_POS_X.</english>
+    <chinese>第二个 GPS 天线在机体坐标系中的 X 位置。正 X 位于原点前方。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS2_POS_X。</chinese>
+  </translation>
+  <translation family="Copter" parameter="GPS_POS2_Y" field="Description" versions="4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="8d0af9e4febb5017a69f57c423fdbcc350f4f77d6d4101e887ee5140b1a6c5e9" recordSha256="6ae8618a25e425b79a30e2d5571099a95d36e41dd6870e31733b801504bde9bb">
+    <english>Y position of the second GPS antenna in body frame. Positive Y is to the right of the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS2_POS_Y.</english>
+    <chinese>第二个 GPS 天线在机体坐标系中的 Y 位置。正 Y 位于原点右侧。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS2_POS_Y。</chinese>
+  </translation>
+  <translation family="Copter" parameter="GPS_POS2_Z" field="Description" versions="4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="117e49ab29481ae408ac8cb2929f30da13805df90ac54a7535f9245b804d48f4" recordSha256="2e129540d9410411ca259901c1a467db98f7e337ec55fad6349321e6ff286bea">
+    <english>Z position of the second GPS antenna in body frame. Positive Z is down from the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS2_POS_Z.</english>
+    <chinese>第二个 GPS 天线在机体坐标系中的 Z 位置。正 Z 位于原点下方。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS2_POS_Z。</chinese>
+  </translation>
+  <translation family="Copter" parameter="GPS_RATE_MS" field="Description" versions="4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="05c5606deab0c076b0d115a8be8f2911de3d11bdb2c448e855fbebe5aaef8fc9" recordSha256="95ac299f05f38b4a15dbda83aead46e0ff3a49c040778e0d2bf3f538369a91f9">
+    <english>Controls how often the GPS should provide a position update. Lowering below 5Hz(default) is not allowed. Raising the rate above 5Hz usually provides little benefit and for some GPS (eg Ublox M9N) can severely impact performance.Renamed in 4.6 and later to GPS1_RATE_MS</english>
+    <chinese>控制 GPS 提供位置更新的频率。不允许低于 5 Hz（默认值）。高于 5 Hz 通常收益很小，并可能严重影响某些 GPS（如 Ublox M9N）的性能。在 4.6 及更高版本中更名为 GPS1_RATE_MS。</chinese>
+  </translation>
+  <translation family="Copter" parameter="GPS_RATE_MS2" field="Description" versions="4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="ae1027bae8a0b0233b1906bd9f65b2a8bcfdbcbca714651d8e0539093f1476b1" recordSha256="237318b7b1b1c2df5b3a26dab2bd5037ffde639bbfa93ea0b8fe3b34ac1f5c5f">
+    <english>Controls how often the GPS should provide a position update. Lowering below 5Hz(default) is not allowed. Raising the rate above 5Hz usually provides little benefit and for some GPS (eg Ublox M9N) can severely impact performance.Renamed in 4.6 and later to GPS2_RATE_MS</english>
+    <chinese>控制 GPS 提供位置更新的频率。不允许低于 5 Hz（默认值）。高于 5 Hz 通常收益很小，并可能严重影响某些 GPS（如 Ublox M9N）的性能。在 4.6 及更高版本中更名为 GPS2_RATE_MS。</chinese>
+  </translation>
+  <translation family="Copter" parameter="GPS_TYPE" field="Description" versions="4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="0bf893e794fa1d760efbccbb74582838624e79c4f629d579489ef183f2a29c19" recordSha256="c0dfb727484863650e681f6fa27a6d947ec88d6dda878ec82c40b8c6e9768552">
+    <english>GPS type of 1st GPS.Renamed in 4.6 and later to GPS1_TYPE</english>
+    <chinese>第一个 GPS 的类型。在 4.6 及更高版本中更名为 GPS1_TYPE。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_COM_PORT" field="Description" versions="4.6.0,4.6.3,4.7.1" englishSha256="96e9aafe3097c4e69ba75f31109164a0ac14f492201e00cd8f1278a55373700a" recordSha256="30af68db514e9c4b3a8d4218037248868c67e70a340e52572f769ed3ffdf628e">
+    <english>The physical COM port on the connected device, currently only applies to SBF and GSOF GPS,Renamed in 4.6 and later to GPS1_COM_PORT.</english>
+    <chinese>连接设备上的物理 COM 端口，目前仅适用于 SBF 和 GSOF GPS。在 4.6 及更高版本中更名为 GPS1_COM_PORT。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_DELAY_MS" field="Description" versions="4.6.0,4.6.3,4.7.1" englishSha256="1b6cf52949514950330f79a4cd8000762b52ee7ad3eccaef760ce5068f79d812" recordSha256="3e10032b5675b9187fe4ed76d3d966fec539e7b1ffa3949f6099398f188b706b">
+    <english>Controls the amount of GPS  measurement delay that the autopilot compensates for. Set to zero to use the default delay for the detected GPS type.Renamed in 4.6 and later to GPS1_DELAY_MS.</english>
+    <chinese>控制自动驾驶仪补偿的 GPS 测量延迟。设为 0 使用所检测 GPS 类型的默认延迟。在 4.6 及更高版本中更名为 GPS1_DELAY_MS。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_DELAY_MS2" field="Description" versions="4.6.0,4.6.3,4.7.1" englishSha256="910cced4ccecd9fe95bc207d237603efe962f620c91b72c4ddaa1eed85fc659c" recordSha256="c68f2b8d4ea8d5d85ff4a8eba4e9b7398486575845fcc8af91f065036e913bbf">
+    <english>Controls the amount of GPS  measurement delay that the autopilot compensates for. Set to zero to use the default delay for the detected GPS type.Renamed in 4.6 and later to GPS2_DELAY_MS.</english>
+    <chinese>控制自动驾驶仪补偿的 GPS 测量延迟。设为 0 使用所检测 GPS 类型的默认延迟。在 4.6 及更高版本中更名为 GPS2_DELAY_MS。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_DRV_OPTIONS" field="Description" versions="4.7.1" englishSha256="b6b5563ab4b98ffad5c1fa03fc0bf7eeb9552542969efa31dd890ca4bae5f426" recordSha256="847806e82931c2d3290c968c0ef5c945393d90f485a29b56a13cd05693260422">
+    <english>Additional backend specific options</english>
+    <chinese>后端专用的附加选项。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_GNSS_MODE" field="Description" versions="4.6.0,4.6.3,4.7.1" englishSha256="324f800891e4df2fb6be312a14c2bdf65b506783834f82f9029159c27c8fdf39" recordSha256="a31014f7f92dc5ae7cc32922897482da731d14fd79f825c9997a5f21b2b46b78">
+    <english>Bitmask for what GNSS system to use on the first GPS (all unchecked or zero to leave GPS as configured).Renamed in 4.6 and later to GPS1_GNSS_MODE.</english>
+    <chinese>选择第一个 GPS 使用的 GNSS 系统的位掩码（全部不选或设为 0 时保留 GPS 原有配置）。在 4.6 及更高版本中更名为 GPS1_GNSS_MODE。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_GNSS_MODE2" field="Description" versions="4.6.0,4.6.3,4.7.1" englishSha256="33224f613dc1ba410eff94d71417e369b01a5e3bc39e4b2a4ea06a3838aa0b62" recordSha256="1dbd961ca4b9daa8ffad474682afe4c5c8d37a2068bdb4bb7428a1151fb8463f">
+    <english>Bitmask for what GNSS system to use on the second GPS (all unchecked or zero to leave GPS as configured). Renamed in 4.6 and later to GPS2_GNSS_MODE</english>
+    <chinese>选择第二个 GPS 使用的 GNSS 系统的位掩码（全部不选或设为 0 时保留 GPS 原有配置）。在 4.6 及更高版本中更名为 GPS2_GNSS_MODE。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_NAVFILTER" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.7,4.6.0,4.6.3,4.7.1" englishSha256="db851a757914dd979cc7c26d21cfcecc714b99eaa3ee1ad10f724c5753bf7fd5" recordSha256="91f5ce5be9c6539a79451779f0b982ed2dc8650aed3e2f6030747750a7f6dd22">
+    <english>Navigation filter engine setting</english>
+    <chinese>导航滤波器引擎设置。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_POS1_X" field="Description" versions="4.6.0,4.6.3,4.7.1" englishSha256="84efa0e753531ea0924ed065343baa20e9e2ba6915dd1b0edf6dcc81a5372ad1" recordSha256="ef117d58c56f1c51320b0417ca5668f96d4f1ded7320fac890a6b2a678990bd7">
+    <english>X position of the first GPS antenna in body frame. Positive X is forward of the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS1_POS_X.</english>
+    <chinese>第一个 GPS 天线在机体坐标系中的 X 位置。正 X 位于原点前方。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS1_POS_X。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_POS1_Y" field="Description" versions="4.6.0,4.6.3,4.7.1" englishSha256="4486da96e6b292415ec24c71003f320cf9839d2011fd487298cf89224c1673ad" recordSha256="7cb3eac4eb12cb52f045045cdd09937091140bc49bf70320773cb52746d04ff4">
+    <english>Y position of the first GPS antenna in body frame. Positive Y is to the right of the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS1_POS_Y.</english>
+    <chinese>第一个 GPS 天线在机体坐标系中的 Y 位置。正 Y 位于原点右侧。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS1_POS_Y。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_POS1_Z" field="Description" versions="4.6.0,4.6.3,4.7.1" englishSha256="320e6987fe7a3328d92e06ba71e567d5ee2b2a69b8dd46083e7890503917166d" recordSha256="dc710739594b543b2a2312a08c1552944222f7827b0de2d22facce8b30c417f3">
+    <english>Z position of the first GPS antenna in body frame. Positive Z is down from the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS1_POS_Z.</english>
+    <chinese>第一个 GPS 天线在机体坐标系中的 Z 位置。正 Z 位于原点下方。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS1_POS_Z。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_POS2_X" field="Description" versions="4.6.0,4.6.3,4.7.1" englishSha256="d08fc53377f9ef12adcfca43b666326e4c0b2de9dc7a0b864604296e3d8e57d6" recordSha256="4c04cfa87b74648738e5f443c38405564546a994edf3d278711f3d7c5a8a9311">
+    <english>X position of the second GPS antenna in body frame. Positive X is forward of the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS2_POS_X.</english>
+    <chinese>第二个 GPS 天线在机体坐标系中的 X 位置。正 X 位于原点前方。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS2_POS_X。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_POS2_Y" field="Description" versions="4.6.0,4.6.3,4.7.1" englishSha256="8d0af9e4febb5017a69f57c423fdbcc350f4f77d6d4101e887ee5140b1a6c5e9" recordSha256="6ae8618a25e425b79a30e2d5571099a95d36e41dd6870e31733b801504bde9bb">
+    <english>Y position of the second GPS antenna in body frame. Positive Y is to the right of the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS2_POS_Y.</english>
+    <chinese>第二个 GPS 天线在机体坐标系中的 Y 位置。正 Y 位于原点右侧。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS2_POS_Y。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_POS2_Z" field="Description" versions="4.6.0,4.6.3,4.7.1" englishSha256="117e49ab29481ae408ac8cb2929f30da13805df90ac54a7535f9245b804d48f4" recordSha256="2e129540d9410411ca259901c1a467db98f7e337ec55fad6349321e6ff286bea">
+    <english>Z position of the second GPS antenna in body frame. Positive Z is down from the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS2_POS_Z.</english>
+    <chinese>第二个 GPS 天线在机体坐标系中的 Z 位置。正 Z 位于原点下方。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS2_POS_Z。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_RATE_MS" field="Description" versions="4.6.0,4.6.3,4.7.1" englishSha256="05c5606deab0c076b0d115a8be8f2911de3d11bdb2c448e855fbebe5aaef8fc9" recordSha256="95ac299f05f38b4a15dbda83aead46e0ff3a49c040778e0d2bf3f538369a91f9">
+    <english>Controls how often the GPS should provide a position update. Lowering below 5Hz(default) is not allowed. Raising the rate above 5Hz usually provides little benefit and for some GPS (eg Ublox M9N) can severely impact performance.Renamed in 4.6 and later to GPS1_RATE_MS</english>
+    <chinese>控制 GPS 提供位置更新的频率。不允许低于 5 Hz（默认值）。高于 5 Hz 通常收益很小，并可能严重影响某些 GPS（如 Ublox M9N）的性能。在 4.6 及更高版本中更名为 GPS1_RATE_MS。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_RATE_MS2" field="Description" versions="4.6.0,4.6.3,4.7.1" englishSha256="ae1027bae8a0b0233b1906bd9f65b2a8bcfdbcbca714651d8e0539093f1476b1" recordSha256="237318b7b1b1c2df5b3a26dab2bd5037ffde639bbfa93ea0b8fe3b34ac1f5c5f">
+    <english>Controls how often the GPS should provide a position update. Lowering below 5Hz(default) is not allowed. Raising the rate above 5Hz usually provides little benefit and for some GPS (eg Ublox M9N) can severely impact performance.Renamed in 4.6 and later to GPS2_RATE_MS</english>
+    <chinese>控制 GPS 提供位置更新的频率。不允许低于 5 Hz（默认值）。高于 5 Hz 通常收益很小，并可能严重影响某些 GPS（如 Ublox M9N）的性能。在 4.6 及更高版本中更名为 GPS2_RATE_MS。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_TYPE" field="Description" versions="4.6.0,4.6.3,4.7.1" englishSha256="0bf893e794fa1d760efbccbb74582838624e79c4f629d579489ef183f2a29c19" recordSha256="c0dfb727484863650e681f6fa27a6d947ec88d6dda878ec82c40b8c6e9768552">
+    <english>GPS type of 1st GPS.Renamed in 4.6 and later to GPS1_TYPE</english>
+    <chinese>第一个 GPS 的类型。在 4.6 及更高版本中更名为 GPS1_TYPE。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_COM_PORT" field="Description" versions="4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="96e9aafe3097c4e69ba75f31109164a0ac14f492201e00cd8f1278a55373700a" recordSha256="30af68db514e9c4b3a8d4218037248868c67e70a340e52572f769ed3ffdf628e">
+    <english>The physical COM port on the connected device, currently only applies to SBF and GSOF GPS,Renamed in 4.6 and later to GPS1_COM_PORT.</english>
+    <chinese>连接设备上的物理 COM 端口，目前仅适用于 SBF 和 GSOF GPS。在 4.6 及更高版本中更名为 GPS1_COM_PORT。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_DELAY_MS" field="Description" versions="4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="1b6cf52949514950330f79a4cd8000762b52ee7ad3eccaef760ce5068f79d812" recordSha256="3e10032b5675b9187fe4ed76d3d966fec539e7b1ffa3949f6099398f188b706b">
+    <english>Controls the amount of GPS  measurement delay that the autopilot compensates for. Set to zero to use the default delay for the detected GPS type.Renamed in 4.6 and later to GPS1_DELAY_MS.</english>
+    <chinese>控制自动驾驶仪补偿的 GPS 测量延迟。设为 0 使用所检测 GPS 类型的默认延迟。在 4.6 及更高版本中更名为 GPS1_DELAY_MS。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_DELAY_MS2" field="Description" versions="4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="910cced4ccecd9fe95bc207d237603efe962f620c91b72c4ddaa1eed85fc659c" recordSha256="c68f2b8d4ea8d5d85ff4a8eba4e9b7398486575845fcc8af91f065036e913bbf">
+    <english>Controls the amount of GPS  measurement delay that the autopilot compensates for. Set to zero to use the default delay for the detected GPS type.Renamed in 4.6 and later to GPS2_DELAY_MS.</english>
+    <chinese>控制自动驾驶仪补偿的 GPS 测量延迟。设为 0 使用所检测 GPS 类型的默认延迟。在 4.6 及更高版本中更名为 GPS2_DELAY_MS。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_DRV_OPTIONS" field="Description" versions="4.7.1,4.7.3" englishSha256="b6b5563ab4b98ffad5c1fa03fc0bf7eeb9552542969efa31dd890ca4bae5f426" recordSha256="847806e82931c2d3290c968c0ef5c945393d90f485a29b56a13cd05693260422">
+    <english>Additional backend specific options</english>
+    <chinese>后端专用的附加选项。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_GNSS_MODE" field="Description" versions="4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="324f800891e4df2fb6be312a14c2bdf65b506783834f82f9029159c27c8fdf39" recordSha256="a31014f7f92dc5ae7cc32922897482da731d14fd79f825c9997a5f21b2b46b78">
+    <english>Bitmask for what GNSS system to use on the first GPS (all unchecked or zero to leave GPS as configured).Renamed in 4.6 and later to GPS1_GNSS_MODE.</english>
+    <chinese>选择第一个 GPS 使用的 GNSS 系统的位掩码（全部不选或设为 0 时保留 GPS 原有配置）。在 4.6 及更高版本中更名为 GPS1_GNSS_MODE。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_GNSS_MODE2" field="Description" versions="4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="33224f613dc1ba410eff94d71417e369b01a5e3bc39e4b2a4ea06a3838aa0b62" recordSha256="1dbd961ca4b9daa8ffad474682afe4c5c8d37a2068bdb4bb7428a1151fb8463f">
+    <english>Bitmask for what GNSS system to use on the second GPS (all unchecked or zero to leave GPS as configured). Renamed in 4.6 and later to GPS2_GNSS_MODE</english>
+    <chinese>选择第二个 GPS 使用的 GNSS 系统的位掩码（全部不选或设为 0 时保留 GPS 原有配置）。在 4.6 及更高版本中更名为 GPS2_GNSS_MODE。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_NAVFILTER" field="Description" versions="4.4.0,4.5.0,4.5.7,4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="db851a757914dd979cc7c26d21cfcecc714b99eaa3ee1ad10f724c5753bf7fd5" recordSha256="91f5ce5be9c6539a79451779f0b982ed2dc8650aed3e2f6030747750a7f6dd22">
+    <english>Navigation filter engine setting</english>
+    <chinese>导航滤波器引擎设置。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_POS1_X" field="Description" versions="4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="84efa0e753531ea0924ed065343baa20e9e2ba6915dd1b0edf6dcc81a5372ad1" recordSha256="ef117d58c56f1c51320b0417ca5668f96d4f1ded7320fac890a6b2a678990bd7">
+    <english>X position of the first GPS antenna in body frame. Positive X is forward of the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS1_POS_X.</english>
+    <chinese>第一个 GPS 天线在机体坐标系中的 X 位置。正 X 位于原点前方。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS1_POS_X。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_POS1_Y" field="Description" versions="4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="4486da96e6b292415ec24c71003f320cf9839d2011fd487298cf89224c1673ad" recordSha256="7cb3eac4eb12cb52f045045cdd09937091140bc49bf70320773cb52746d04ff4">
+    <english>Y position of the first GPS antenna in body frame. Positive Y is to the right of the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS1_POS_Y.</english>
+    <chinese>第一个 GPS 天线在机体坐标系中的 Y 位置。正 Y 位于原点右侧。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS1_POS_Y。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_POS1_Z" field="Description" versions="4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="320e6987fe7a3328d92e06ba71e567d5ee2b2a69b8dd46083e7890503917166d" recordSha256="dc710739594b543b2a2312a08c1552944222f7827b0de2d22facce8b30c417f3">
+    <english>Z position of the first GPS antenna in body frame. Positive Z is down from the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS1_POS_Z.</english>
+    <chinese>第一个 GPS 天线在机体坐标系中的 Z 位置。正 Z 位于原点下方。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS1_POS_Z。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_POS2_X" field="Description" versions="4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="d08fc53377f9ef12adcfca43b666326e4c0b2de9dc7a0b864604296e3d8e57d6" recordSha256="4c04cfa87b74648738e5f443c38405564546a994edf3d278711f3d7c5a8a9311">
+    <english>X position of the second GPS antenna in body frame. Positive X is forward of the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS2_POS_X.</english>
+    <chinese>第二个 GPS 天线在机体坐标系中的 X 位置。正 X 位于原点前方。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS2_POS_X。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_POS2_Y" field="Description" versions="4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="8d0af9e4febb5017a69f57c423fdbcc350f4f77d6d4101e887ee5140b1a6c5e9" recordSha256="6ae8618a25e425b79a30e2d5571099a95d36e41dd6870e31733b801504bde9bb">
+    <english>Y position of the second GPS antenna in body frame. Positive Y is to the right of the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS2_POS_Y.</english>
+    <chinese>第二个 GPS 天线在机体坐标系中的 Y 位置。正 Y 位于原点右侧。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS2_POS_Y。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_POS2_Z" field="Description" versions="4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="117e49ab29481ae408ac8cb2929f30da13805df90ac54a7535f9245b804d48f4" recordSha256="2e129540d9410411ca259901c1a467db98f7e337ec55fad6349321e6ff286bea">
+    <english>Z position of the second GPS antenna in body frame. Positive Z is down from the origin. Use antenna phase centroid location if provided by the manufacturer.Renamed in 4.6 and later to GPS2_POS_Z.</english>
+    <chinese>第二个 GPS 天线在机体坐标系中的 Z 位置。正 Z 位于原点下方。如果制造商提供天线相位中心位置，请使用该位置。在 4.6 及更高版本中更名为 GPS2_POS_Z。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_RATE_MS" field="Description" versions="4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="05c5606deab0c076b0d115a8be8f2911de3d11bdb2c448e855fbebe5aaef8fc9" recordSha256="95ac299f05f38b4a15dbda83aead46e0ff3a49c040778e0d2bf3f538369a91f9">
+    <english>Controls how often the GPS should provide a position update. Lowering below 5Hz(default) is not allowed. Raising the rate above 5Hz usually provides little benefit and for some GPS (eg Ublox M9N) can severely impact performance.Renamed in 4.6 and later to GPS1_RATE_MS</english>
+    <chinese>控制 GPS 提供位置更新的频率。不允许低于 5 Hz（默认值）。高于 5 Hz 通常收益很小，并可能严重影响某些 GPS（如 Ublox M9N）的性能。在 4.6 及更高版本中更名为 GPS1_RATE_MS。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_RATE_MS2" field="Description" versions="4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="ae1027bae8a0b0233b1906bd9f65b2a8bcfdbcbca714651d8e0539093f1476b1" recordSha256="237318b7b1b1c2df5b3a26dab2bd5037ffde639bbfa93ea0b8fe3b34ac1f5c5f">
+    <english>Controls how often the GPS should provide a position update. Lowering below 5Hz(default) is not allowed. Raising the rate above 5Hz usually provides little benefit and for some GPS (eg Ublox M9N) can severely impact performance.Renamed in 4.6 and later to GPS2_RATE_MS</english>
+    <chinese>控制 GPS 提供位置更新的频率。不允许低于 5 Hz（默认值）。高于 5 Hz 通常收益很小，并可能严重影响某些 GPS（如 Ublox M9N）的性能。在 4.6 及更高版本中更名为 GPS2_RATE_MS。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_TYPE" field="Description" versions="4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="0bf893e794fa1d760efbccbb74582838624e79c4f629d579489ef183f2a29c19" recordSha256="c0dfb727484863650e681f6fa27a6d947ec88d6dda878ec82c40b8c6e9768552">
+    <english>GPS type of 1st GPS.Renamed in 4.6 and later to GPS1_TYPE</english>
+    <chinese>第一个 GPS 的类型。在 4.6 及更高版本中更名为 GPS1_TYPE。</chinese>
+  </translation>
+  <translation family="Copter" parameter="INS_LOG_BAT_MASK" field="Description" versions="4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="8f2c1a6262b6bade1551a8d4fb21c2cb0cae2eda039b829b9da07174e074c0e5" recordSha256="4b2a8e259bb2d00b714706d946da0968d2b5d76ea653431b6a050660f7c6467d">
+    <english>Bitmap of which IMUs to log batch data for. This option takes effect on the next reboot.</english>
+    <chinese>选择哪些 IMU 记录批量数据的位掩码。此选项在下次重启时生效。</chinese>
+  </translation>
+  <translation family="Plane" parameter="INS_LOG_BAT_MASK" field="Description" versions="4.6.0,4.6.3,4.7.1,4.7.3" englishSha256="8f2c1a6262b6bade1551a8d4fb21c2cb0cae2eda039b829b9da07174e074c0e5" recordSha256="4b2a8e259bb2d00b714706d946da0968d2b5d76ea653431b6a050660f7c6467d">
+    <english>Bitmap of which IMUs to log batch data for. This option takes effect on the next reboot.</english>
+    <chinese>选择哪些 IMU 记录批量数据的位掩码。此选项在下次重启时生效。</chinese>
+  </translation>
+  <translation family="Rover" parameter="INS_LOG_BAT_MASK" field="Description" versions="4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="8f2c1a6262b6bade1551a8d4fb21c2cb0cae2eda039b829b9da07174e074c0e5" recordSha256="4b2a8e259bb2d00b714706d946da0968d2b5d76ea653431b6a050660f7c6467d">
+    <english>Bitmap of which IMUs to log batch data for. This option takes effect on the next reboot.</english>
+    <chinese>选择哪些 IMU 记录批量数据的位掩码。此选项在下次重启时生效。</chinese>
+  </translation>
   <translation family="Copter" parameter="BATT2_ARM_VOLT" field="Description" versions="4.0.8,4.1.6,4.2.4,4.3.8,4.4.4,4.5.7,4.6.3,4.7.3" englishSha256="ad07ae4ce831bf9d28ccd7a7c484858fa53d8b35ad32f4e15b946f4fde7e5aa6" recordSha256="c27b681a47207acf125405fd6a6b7171c0ee76ac200c313e676a8cf9275a0003">
     <english>Battery voltage level which is required to arm the aircraft. Set to 0 to allow arming at any voltage.</english>
     <chinese>达到此电池电压后才满足解锁的电压条件。设为 0 时跳过此项电压检查。</chinese>

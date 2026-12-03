@@ -177,7 +177,10 @@ for row in rows:
         identity = commit, family, section, group, key, digest
         if identity in reviewed_wording:
             english_hash, reviewed_chinese, basis = reviewed_wording[identity]
-            assert status == basis and sha(english) == english_hash
+            # The review is tied to this target record even if new official donors change its classification.
+            assert status in {'exact_record', 'exact_common_library_record', 'same_description_different_fields',
+                              'different_reviewed_translations', 'dependent_or_changed_fields', 'unreviewed_documentation'}
+            assert sha(english) == english_hash
             chinese = reviewed_chinese
             status = 'reviewed_original_description' if basis == 'unreviewed_documentation' else 'reviewed_wording'
             matched_wording.add(identity)

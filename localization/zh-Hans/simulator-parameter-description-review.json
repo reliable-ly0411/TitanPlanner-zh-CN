@@ -46383,6 +46383,31 @@
           "recordSha256": "cf0c7061c3b2754e08aa1a11609d5a2d2d629686b7c7ed851d3b0213645bc6ae"
         }
       ]
+    },
+    {
+      "groupId": 687,
+      "originalReviewId": 236,
+      "englishSha256": "d1481880d47d84e0511793877e3a540fad47425a1591aeecbe13e70bd7102b1b",
+      "chinese": "启用油门输入失控保护。油门通道 PWM 达到或低于 FS_THR_VALUE，或有效遥控帧中断超过 RC_FS_TIMEOUT，都会被判为失控条件。失控条件持续超过 FS_TIMEOUT 后，根据当前模式和设定执行相应动作。选择在 Auto 模式继续任务时，油门失控保护不会改变该模式。",
+      "fromOfficialSource": true,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "vehicles",
+          "group": "Rover",
+          "key": "FS_THR_ENABLE",
+          "recordSha256": "4f28ed78f1c903a90be24fded51262a1fd1a2287cd2e418afe5ce7462756df17"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "vehicles",
+          "group": "Rover",
+          "key": "FS_THR_ENABLE",
+          "recordSha256": "4f28ed78f1c903a90be24fded51262a1fd1a2287cd2e418afe5ce7462756df17"
+        }
+      ]
     }
   ],
   "directSourceEvidence": {
@@ -47453,6 +47478,38 @@
           "match": "throttle_pwm <= g.failsafe_throttle_value"
         }
       ]
+    },
+    {
+      "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+      "path": "Rover/failsafe.cpp",
+      "blob": "2d4964dcad4b43582dba4b4a51da5e257c57ce92",
+      "sha256": "ab6e423f30149185d906305495c9c7e3ccfee643ce2a8271125362c66ae3ec0b",
+      "lines": [
+        {
+          "line": 72,
+          "match": "(millis() - failsafe.start_time > g.fs_timeout * 1000) &&"
+        },
+        {
+          "line": 82,
+          "match": "((failsafe_type == FAILSAFE_EVENT_THROTTLE && g.fs_throttle_enabled == FS_THR_ENABLED_CONTINUE_MISSION) ||"
+        }
+      ]
+    },
+    {
+      "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+      "path": "Rover/failsafe.cpp",
+      "blob": "2d4964dcad4b43582dba4b4a51da5e257c57ce92",
+      "sha256": "ab6e423f30149185d906305495c9c7e3ccfee643ce2a8271125362c66ae3ec0b",
+      "lines": [
+        {
+          "line": 72,
+          "match": "(millis() - failsafe.start_time > g.fs_timeout * 1000) &&"
+        },
+        {
+          "line": 82,
+          "match": "((failsafe_type == FAILSAFE_EVENT_THROTTLE && g.fs_throttle_enabled == FS_THR_ENABLED_CONTINUE_MISSION) ||"
+        }
+      ]
     }
   ],
   "originalDescriptionReview": {
@@ -47492,11 +47549,6 @@
       {
         "originalReviewId": 234,
         "reason": "两个 4.8 固定构建的 Plane 短失控保护分支另受紧急着陆开关、着陆序列和更多模式约束，原文清单不完整。",
-        "targets": 2
-      },
-      {
-        "originalReviewId": 236,
-        "reason": "已核 Rover 低油门比较符及遥控帧超时。FS_TIMEOUT 动作计时消费者仍待完整证据。",
         "targets": 2
       }
     ]
