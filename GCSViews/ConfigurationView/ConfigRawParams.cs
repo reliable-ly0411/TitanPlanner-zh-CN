@@ -62,6 +62,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             InitializeParameterDescriptions();
             _metadataLoadTimer.Elapsed += MetadataLoadTimerOnElapsed;
             Params.Sorted += (s, e) => ScheduleVisibleMetadataLoad();
+            Params.SortCompare += OnParamsOnSortCompare;
 
             // Reset (to defaults) is the one destructive button: apart from the others at the toolbar's right edge, and
             // plain (Activate styles it). The toolbar keeps room for it, so its buttons wrap before they reach it.
@@ -669,8 +670,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             Params.Rows.AddRange(rowlist.ToArray());
 
             log.Info("about to sort");
-
-            Params.SortCompare += OnParamsOnSortCompare;
 
             Params.Sort(Params.Columns[Command.Index], ListSortDirection.Ascending);
 
