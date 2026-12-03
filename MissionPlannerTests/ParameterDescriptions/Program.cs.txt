@@ -3856,9 +3856,10 @@ internal static class Program
             Check(rate.Units == "B/s" && rate.Options == "Min: 0" && rate.SearchText.Contains("最大发送速率") &&
                 rate.Description.StartsWith(release.Present("MAV_0_RATE", false).Description, StringComparison.Ordinal),
                 "MAVLink rate exposes Chinese search and preserves the official B/s unit and minimum");
+            var forwarding = release.Present("MAV_FWDEXTSP", true);
             Check(baud.SearchText.Contains("波特率") && baud.Options.StartsWith("0: Auto\n50: 50 8N1", StringComparison.Ordinal) &&
-                release.Present("MAV_FWDEXTSP", true) == null,
-                "serial help preserves native option order and leaves external setpoint forwarding outside this batch");
+                forwarding.Options == "0: Disabled\n1: Enabled" && forwarding.SearchText.Contains("Offboard 机外控制模式"),
+                "serial and forwarding help preserve official choices and mode scope");
             var capacity = release.Present("BAT1_CAPACITY", true);
             var battery = release.Present("BAT1_SOURCE", true);
             Check(capacity.Units == "mAh" && capacity.SearchText.Contains("电池 1 的容量"),
@@ -3895,6 +3896,31 @@ internal static class Program
             Check(canFailsafe.Options == "-1 8191" && canFailsafe.SearchText.Contains("UAVCAN_EC_FUNC1") &&
                 canFailsafe.Description.StartsWith(release.Present("UAVCAN_EC_FAIL1", false).Description, StringComparison.Ordinal),
                 "CAN channel help preserves the original range, function link and English");
+            var period = release.Present("NPFG_UB_PERIOD", true);
+            var throttleMinimum = release.Present("FW_THR_MIN", true);
+            Check(period.Options == "0: Disabled\n1: Enabled" && period.SearchText.Contains("变化的风况和路径曲率") &&
+                throttleMinimum.Units == "norm" && throttleMinimum.Options == "0.0 1.0" &&
+                throttleMinimum.SearchText.Contains("提高可实现的下降率"),
+                "fixed-wing notes preserve the authoritative source wording, unit and range");
+            var downSpeed = release.Present("MPC_Z_VEL_MAX_DN", true);
+            var hoverError = release.Present("HTE_HT_ERR_INIT", true);
+            Check(downSpeed.Units == "m/s" && downSpeed.Options == "0.5 4.0" &&
+                downSpeed.SearchText.Contains("MPC_Z_V_AUTO_DN") &&
+                downSpeed.Description.StartsWith(release.Present("MPC_Z_VEL_MAX_DN", false).Description, StringComparison.Ordinal) &&
+                hoverError.Units == "normalized_thrust" && hoverError.SearchText.Contains("初始标准差"),
+                "source-reviewed multicopter notes keep the original units and identify the correct reference");
+            var logKey = release.Present("SDLOG_KEY", true);
+            Check(item.Item1 == "v1.16.0" || item.Item1 == "v1.16.2"
+                ? logKey != null && logKey.Description.Contains("SDLOG_EXCHANGE_KEY") &&
+                    logKey.SearchText.Contains("SDLOG_EXCH_KEY 指定") && logKey.Options == "0 255"
+                : logKey == null,
+                "logging help preserves the original English key and supplies the actual referenced parameter");
+            var failure = release.Present("FD_ACT_MOT_C2T", true);
+            var trigger = release.Present("TRIG_INTERVAL", true);
+            Check((item.Item1 == "v1.18.0" ? failure == null :
+                failure != null && failure.Units == "A/%" && failure.SearchText.Contains("油门值与本阈值的乘积")) &&
+                trigger.Units == "ms" && trigger.Options == "4.0 10000.0",
+                "diagnostic and camera notes preserve their version-specific records and original units");
             var rotorPosition = release.Present("CA_ROTOR0_PY", true);
             var rotorAxis = release.Present("CA_ROTOR0_AZ", true);
             var rotorMoment = release.Present("CA_ROTOR0_KM", true);
