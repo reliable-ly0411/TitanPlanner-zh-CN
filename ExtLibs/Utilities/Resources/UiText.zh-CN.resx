@@ -5388,6 +5388,14 @@
     <value>CAN_MCAST[{0}]：注册失败</value>
     <comment>"CAN_MCAST[{0}]: failed to register"</comment>
   </data>
+  <data name="26e40b53c3546db3014c197159157d83aec59ebb39a2f2852b4523897d43b6f2" xml:space="preserve">
+    <value>注意：航空电子设备供电电压偏高（{0} Volt）</value>
+    <comment>"CAUTION: Avionics Power high: {0} Volt"</comment>
+  </data>
+  <data name="edcd32f29e821b10a9d39daa8435bae7ac324515afcc8b8e56e49230a18c29a2" xml:space="preserve">
+    <value>注意：航空电子设备供电电压偏低（{0} Volt）</value>
+    <comment>"CAUTION: Avionics Power low: {0} Volt"</comment>
+  </data>
   <data name="c2d1e77e5f39e053ff73fddcdef9c9f51f2bf6cb9cbf9ecc5d2c62f8d11feb73" xml:space="preserve">
     <value>绕圈</value>
     <comment>"CIRCLE"</comment>

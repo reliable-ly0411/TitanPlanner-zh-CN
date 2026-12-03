@@ -3523,6 +3523,8 @@
   "Arm: Main loop slow ({0}Hz < {1}Hz)": "解锁：主循环频率过低（{0}Hz < {1}Hz）",
   "Arm: Board ({0}v) out of range {1}-{2}v": "解锁：飞控板电压 {0}v 超出 {1}-{2}v 范围",
   "Arm: Servo voltage to low ({0}v < {1}v)": "解锁：舵机供电电压过低（{0}v < {1}v）",
+  "CAUTION: Avionics Power low: {0} Volt": "注意：航空电子设备供电电压偏低（{0} Volt）",
+  "CAUTION: Avionics Power high: {0} Volt": "注意：航空电子设备供电电压偏高（{0} Volt）",
   "Preflight Fail: Avionics Power low: {0} Volt": "预检失败：航空电子设备供电电压过低（{0} Volt）",
   "Preflight Fail: Avionics Power high: {0} Volt": "预检失败：航空电子设备供电电压过高（{0} Volt）",
   "Preflight Fail: CPU load too high: {0}%": "预检失败：CPU 负载过高（{0}%）",

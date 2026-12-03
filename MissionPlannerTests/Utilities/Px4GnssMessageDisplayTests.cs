@@ -1067,6 +1067,118 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void Px4HistoricalElectricalNoticesKeepExactWordingAndFieldFormatsInReplay()
+        {
+            var builds = new (uint Version, string Hash, int Group)[]
+            {
+                (0x010800ffu, "aeade3f33c3b4496", 0), // v1.8.0
+                (0x010801ffu, "2193a2fcad24aa82", 0), // v1.8.1
+                (0x010802ffu, "3d127752cdba3bf1", 0), // v1.8.2
+                (0x010900ffu, "0000007049cd48ea", 1), // v1.9.0
+                (0x010901ffu, "000000d05086dbf8", 1), // v1.9.1
+                (0x010902ffu, "0000001d87056910", 1), // v1.9.2
+                (0x010a00ffu, "000000c8c2aa6f4f", 1), // v1.10.0
+                (0x010a01ffu, "000000b3c216f0e0", 1), // v1.10.1
+                (0x010a02ffu, "000000b29dc635b1", 1), // v1.10.2
+                (0x010b00ffu, "000000a90309db71", 2), // v1.11.0
+                (0x010b01ffu, "000000828df1cb9f", 2), // v1.11.1
+                (0x010b02ffu, "000000ed7782ab97", 2), // v1.11.2
+                (0x010b03ffu, "000000edc54b27a6", 2), // v1.11.3
+                (0x010c00ffu, "00000003ece82495", 2), // v1.12.0
+                (0x010c01ffu, "0000007156fd8216", 2), // v1.12.1
+                (0x010c02ffu, "0000000d2f510bba", 2), // v1.12.2
+                (0x010c03ffu, "00000066da18892e", 2), // v1.12.3
+                (0x010d00ffu, "00000014c4cb2368", 2), // v1.13.0
+                (0x010d01ffu, "000000ece2297fdc", 2), // v1.13.1
+                (0x010d02ffu, "000000bf092aa146", 2), // v1.13.2
+                (0x010d03ffu, "000000d7a0b28a1c", 2), // v1.13.3
+                (0x010e00ffu, "00000072dd41c5b8", 3), // v1.14.0
+                (0x010e01ffu, "0000002baf34b8be", 3), // v1.14.1
+                (0x010e02ffu, "0000007847328796", 3), // v1.14.2
+                (0x010e03ffu, "000000efcdb4ac1d", 3), // v1.14.3
+                (0x010e04ffu, "00000022bdf25515", 3), // v1.14.4
+                (0x010f01ffu, "00000087c7f0ee93", 3), // v1.15.1
+                (0x010f02ffu, "0000008a61c01748", 3), // v1.15.2
+                (0x010f03ffu, "0000006559131780", 3), // v1.15.3
+                (0x010f04ffu, "000000ff0704c499", 3), // v1.15.4
+                (0x011001ffu, "000000791220cb94", 3), // v1.16.1
+                (0x011001c0u, "000000791220cb94", 3), // v1.16.1-rc2
+                (0x011002ffu, "000000fc5f45f054", 3), // v1.16.2
+
+            };
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const string lowValue = "  4.25";
+            const string highValue = "  5.60";
+            const string modernLow = "Preflight Fail: Avionics Power low: " + lowValue + " Volt";
+            const string initialLow = "PREFLIGHT FAIL: Avionics power low: " + lowValue + " Volt";
+            const string modernHigh = "Preflight Fail: Avionics Power high: " + highValue + " Volt";
+            const string lowCaution = "CAUTION: Avionics Power low: " + lowValue + " Volt";
+            const string highCaution = "CAUTION: Avionics Power high: " + highValue + " Volt";
+            const string oldRedundancy = "Power redundancy not met: 1 instead of 2";
+            const string redundancyZh = "预检失败：供电冗余不足，已有 1 路，需要 2 路";
+
+            int accepted = 0;
+            foreach (var build in builds)
+            foreach (var vehicle in new[] { MAV_TYPE.FIXED_WING, MAV_TYPE.QUADROTOR })
+            using (var replay = new Replay(build.Group == 0))
+            {
+                var hash = Enumerable.Range(0, 8).Select(i =>
+                    byte.Parse(build.Hash.Substring(i * 2, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture)).ToArray();
+                replay.Prove(vehicle: vehicle, version: build.Version, hash: hash);
+                bool initial = build.Group == 0;
+                bool legacyChecks = build.Group == 2;
+                bool modern = build.Group == 3;
+                var cases = new (string Raw, MAV_SEVERITY Severity, string Chinese)[]
+                {
+                    (initial ? initialLow : modernLow, critical, "预检失败：航空电子设备供电电压过低（" + lowValue + " Volt）"),
+                    (initial ? lowCaution.Replace("Power", "power") : lowCaution, critical,
+                        modern ? null : "注意：航空电子设备供电电压偏低（" + lowValue + " Volt）"),
+                    (initial ? highCaution.Replace("Power", "power") : highCaution, critical,
+                        modern ? null : "注意：航空电子设备供电电压偏高（" + highValue + " Volt）"),
+                    (modernHigh, critical, modern ? "预检失败：航空电子设备供电电压过高（" + highValue + " Volt）" : null),
+                    ("Preflight Fail: Power module not connected", critical, modern ? "预检失败：电源模块未连接" : null),
+                    (modern ? "Preflight Fail: " + oldRedundancy : oldRedundancy, critical,
+                        legacyChecks || modern ? redundancyZh : null),
+                    (modern ? "Preflight Fail: system power unavailable" : "system power unavailable", critical,
+                        legacyChecks || modern ? "预检失败：系统供电不可用" : null),
+                    (initial ? modernLow : initialLow, critical, null),
+                    ("Preflight Fail: Avionics Power low: 4.25 Volt", critical, null),
+                    ("Preflight Fail: Power module not connected", MAV_SEVERITY.WARNING, null),
+                    (modern ? "Preflight Fail: Power redundancy not met: 2 instead of 2" :
+                        "Power redundancy not met: 2 instead of 2", critical, null),
+                };
+
+                for (int i = 0; i < cases.Length; i++)
+                {
+                    var row = cases[i];
+                    if (build.Group == 0 && Encoding.UTF8.GetByteCount(row.Raw) >= 50)
+                        continue;
+
+                    var state = replay.Receiver.MAVlist[1, 1].cs;
+                    int before = state.messages.Count;
+                    replay.CompleteStatusText(row.Raw, row.Severity, (ushort)(i + 1));
+                    Assert.AreEqual(row.Raw, state.messages[before].message);
+                    Assert.AreEqual((byte)row.Severity, state.messages[before].severity);
+                    Assert.AreEqual(row.Chinese, replay.Suffix(before), $"{build.Version:X8} {vehicle}: {row.Raw}");
+                    if (row.Chinese != null) accepted++;
+                }
+
+                var display = replay.Receiver.MAVlist[1, 1].cs;
+                Assert.AreEqual(display.messageHigh, display.messageHighDisplay);
+            }
+            Assert.AreEqual(294, accepted);
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010e00ff, hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 });
+                replay.CompleteStatusText("Preflight Fail: " + oldRedundancy, critical, 40, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                replay.Status(("Preflight Fail: " + oldRedundancy).Substring(0, 50), critical, 41);
+                Assert.AreEqual(1, replay.Receiver.MAVlist[1, 1].cs.messages.Count);
+            }
+        }
+
+        [TestMethod]
         public void Px4EarlierReleaseSensorAndStorageDiagnosticsStayListOnly()
         {
             const string sd = "Preflight Fail: Missing FMU SD Card";

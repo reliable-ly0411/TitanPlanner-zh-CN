@@ -186,10 +186,15 @@ namespace MissionPlanner
         private static readonly (Regex Pattern, string Key) Px4RamUsage =
             (new Regex("\\APreflight\\ Fail:\\ RAM\\ usage\\ too\\ high:\\ ((?:[0-9]|[1-9][0-9])\\.[0-9]|100\\.0)%\\z", RegexOptions.CultureInvariant), Px4RamUsageKey);
 
+        private static readonly (Regex Pattern, string Key) Px4AvionicsPowerLow =
+            (new Regex("\\APreflight\\ Fail:\\ Avionics\\ Power\\ low:\\ ((?: {2}[0-9]\\.[0-9]{2}| (?:[1-9][0-9]|-[0-9])\\.[0-9]{2}|(?:-?[1-9][0-9]{2,4}|-[1-9][0-9])\\.[0-9]{2}))\\ Volt\\z", RegexOptions.CultureInvariant), "Preflight Fail: Avionics Power low: {0} Volt");
+        private static readonly (Regex Pattern, string Key) Px4AvionicsPowerHigh =
+            (new Regex("\\APreflight\\ Fail:\\ Avionics\\ Power\\ high:\\ ((?: {2}[0-9]\\.[0-9]{2}| (?:[1-9][0-9]|-[0-9])\\.[0-9]{2}|(?:-?[1-9][0-9]{2,4}|-[1-9][0-9])\\.[0-9]{2}))\\ Volt\\z", RegexOptions.CultureInvariant), "Preflight Fail: Avionics Power high: {0} Volt");
+
         private static readonly (Regex Pattern, string Key)[] Px4SystemHealthNumeric =
         {
-            (new Regex("\\APreflight\\ Fail:\\ Avionics\\ Power\\ low:\\ ((?: {2}[0-9]\\.[0-9]{2}| (?:[1-9][0-9]|-[0-9])\\.[0-9]{2}|(?:-?[1-9][0-9]{2,4}|-[1-9][0-9])\\.[0-9]{2}))\\ Volt\\z", RegexOptions.CultureInvariant), "Preflight Fail: Avionics Power low: {0} Volt"),
-            (new Regex("\\APreflight\\ Fail:\\ Avionics\\ Power\\ high:\\ ((?: {2}[0-9]\\.[0-9]{2}| (?:[1-9][0-9]|-[0-9])\\.[0-9]{2}|(?:-?[1-9][0-9]{2,4}|-[1-9][0-9])\\.[0-9]{2}))\\ Volt\\z", RegexOptions.CultureInvariant), "Preflight Fail: Avionics Power high: {0} Volt"),
+            Px4AvionicsPowerLow,
+            Px4AvionicsPowerHigh,
             Px4CpuLoad,
             Px4RamUsage,
             (new Regex("\\APreflight\\ Fail:\\ Power\\ redundancy\\ not\\ met:\\ ((?:0|[1-9][0-9]{0,8}))\\ of\\ ((?:0|[1-9][0-9]{0,8}))\\z", RegexOptions.CultureInvariant), Px4PowerRedundancyKey),
@@ -912,6 +917,137 @@ namespace MissionPlanner
             }
         }
 
+        private enum Px4ElectricalFormat
+        {
+            None,
+            CapitalizedVoltage,
+            Voltage,
+            LegacyPowerChecks,
+            ModernPowerChecks,
+        }
+
+        private static Px4ElectricalFormat HistoricalPx4ElectricalFormat(int release)
+        {
+            switch (release)
+            {
+                case Px4Release180:
+                case Px4Release181:
+                case Px4Release182:
+                    return Px4ElectricalFormat.CapitalizedVoltage;
+                case Px4Release190:
+                case Px4Release191:
+                case Px4Release192:
+                case Px4Release1100:
+                case Px4Release1101:
+                    return Px4ElectricalFormat.Voltage;
+                case Px4Release1110:
+                case Px4Release1111:
+                case Px4Release1112:
+                case Px4Release1113:
+                case Px4Release121:
+                case Px4Release122:
+                case Px4Release123:
+                case Px4Release1130:
+                case Px4Release1131:
+                case Px4Release1132:
+                case Px4Release1133:
+                    return Px4ElectricalFormat.LegacyPowerChecks;
+                case 9: // 1.15.4
+                case 5: // 1.16.2
+                    return Px4ElectricalFormat.ModernPowerChecks;
+            }
+
+            if (!IsPx4SourcePinnedRelease(release))
+                return Px4ElectricalFormat.None;
+
+            switch (Px4SourcePinnedBuilds[release - FirstPx4SourcePinnedRelease].Version)
+            {
+                case 0x010a02ff: // 1.10.2
+                    return Px4ElectricalFormat.Voltage;
+                case 0x010c00ff: // 1.12.0
+                    return Px4ElectricalFormat.LegacyPowerChecks;
+                case 0x010e00ff:
+                case 0x010e01ff:
+                case 0x010e02ff:
+                case 0x010e03ff:
+                case 0x010e04ff:
+                case 0x010f01ff:
+                case 0x010f02ff:
+                case 0x010f03ff:
+                case 0x011001ff:
+                case 0x011001c0:
+                    return Px4ElectricalFormat.ModernPowerChecks;
+                default:
+                    return Px4ElectricalFormat.None;
+            }
+        }
+
+        private static Func<string> HistoricalPx4ElectricalReplayTranslation(State state, string raw, byte severity)
+        {
+            if (raw == null || state.Heartbeat != Family.Px4 || severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL ||
+                !IsEarlierPx4DiagnosticSource(state))
+                return null;
+
+            var format = HistoricalPx4ElectricalFormat(state.Version);
+            if (format == Px4ElectricalFormat.None)
+                return null;
+
+            var translation = HistoricalPx4ElectricalText(format, raw);
+            if (translation == null)
+                return null;
+            return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
+        }
+
+        private static Func<string> HistoricalPx4ElectricalText(Px4ElectricalFormat format, string raw)
+        {
+            const string preflightPrefix = "Preflight Fail: ";
+            const string cautionPrefix = "CAUTION: ";
+            bool legacyChecks = format == Px4ElectricalFormat.LegacyPowerChecks;
+            bool modernChecks = format == Px4ElectricalFormat.ModernPowerChecks;
+
+            if (legacyChecks && raw == "system power unavailable")
+                return () => ReviewedLiteral("Preflight Fail: system power unavailable");
+
+            if (modernChecks && (raw == "Preflight Fail: system power unavailable" ||
+                                 raw == "Preflight Fail: Power module not connected"))
+                return () => ReviewedLiteral(raw);
+
+            if (legacyChecks || modernChecks)
+            {
+                var redundancy = Px4LegacyPowerRedundancy.Match(legacyChecks ? preflightPrefix + raw : raw);
+                if (redundancy.Success &&
+                    int.Parse(redundancy.Groups[1].Value, CultureInfo.InvariantCulture) <
+                    int.Parse(redundancy.Groups[2].Value, CultureInfo.InvariantCulture))
+                    return ReviewedNumericFormat(Px4PowerRedundancyKey, redundancy);
+            }
+
+            bool caution = !modernChecks && raw.StartsWith(cautionPrefix, StringComparison.Ordinal);
+            if (format == Px4ElectricalFormat.CapitalizedVoltage)
+            {
+                string sourcePrefix = caution ? "CAUTION: Avionics power " : "PREFLIGHT FAIL: Avionics power low: ";
+                if (!raw.StartsWith(sourcePrefix, StringComparison.Ordinal))
+                    return null;
+
+                string canonicalPrefix = caution ? "Preflight Fail: Avionics Power " : "Preflight Fail: Avionics Power low: ";
+                raw = canonicalPrefix + raw.Substring(sourcePrefix.Length);
+            }
+            else if (caution)
+            {
+                raw = preflightPrefix + raw.Substring(cautionPrefix.Length);
+            }
+
+            var low = Px4AvionicsPowerLow.Pattern.Match(raw);
+            if (low.Success)
+                return ReviewedNumericFormat(caution ? "CAUTION: Avionics Power low: {0} Volt" : Px4AvionicsPowerLow.Key, low);
+
+            if (!modernChecks && !caution)
+                return null;
+
+            var high = Px4AvionicsPowerHigh.Pattern.Match(raw);
+            return high.Success ? ReviewedNumericFormat(caution ? "CAUTION: Avionics Power high: {0} Volt" :
+                Px4AvionicsPowerHigh.Key, high) : null;
+        }
+
         private static Func<string> Px4StockReplayListTranslation(State state, string raw, byte severity)
         {
             if (state.Heartbeat == Family.Px4 && raw != null && severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL &&
@@ -923,9 +1059,10 @@ namespace MissionPlanner
                     return () => IsEarlierPx4DiagnosticSource(state) ? diagnostic() : null;
             }
 
-            var sdCard = HistoricalPx4SdCardReplayTranslation(state, raw, severity);
-            if (sdCard != null)
-                return sdCard;
+            var diagnosticNotice = HistoricalPx4SdCardReplayTranslation(state, raw, severity) ??
+                HistoricalPx4ElectricalReplayTranslation(state, raw, severity);
+            if (diagnosticNotice != null)
+                return diagnosticNotice;
 
             if (IsPx4SourcePinnedRelease(state.Version))
                 return Px4SourcePinnedReplayTranslation(state, raw, severity);
