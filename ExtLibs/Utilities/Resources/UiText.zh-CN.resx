@@ -14972,6 +14972,14 @@ Ctrl+O 从文件加载</value>
     <value>手动</value>
     <comment>"MANUAL"</comment>
   </data>
+  <data name="215aaeacf0cea8e2dd4806c9475ebebc1ce69782565aa3dadb02cbbe64ea3a69" xml:space="preserve">
+    <value>手动控制信号已丢失（t={0} ms）</value>
+    <comment>"MANUAL CONTROL LOST (at t={0}ms)"</comment>
+  </data>
+  <data name="73071daa5267fc6788402227717c3eaa318f70b4308106584842dd17ddbb69c3" xml:space="preserve">
+    <value>手动控制信号已恢复，中断 {0} ms</value>
+    <comment>"MANUAL CONTROL REGAINED after {0}ms"</comment>
+  </data>
   <data name="800bfdbc9e58a812550f4e5697f1135aa29fb60337df99670ad4f92c2fd38345" xml:space="preserve">
     <value>手动紧急停止开关已开启</value>
     <comment>"MANUAL KILL SWITCH ENGAGED"</comment>
@@ -15223,6 +15231,18 @@ Ctrl+O 从文件加载</value>
   <data name="7fe842b7ae9b44c65cd71ca5a6e8f6a7b13881cfc5be3e99f3ab936f0dda127a" xml:space="preserve">
     <value>手动控制已丢失，正在切换至保持模式</value>
     <comment>"Manual control lost: switching to Hold\t"</comment>
+  </data>
+  <data name="4e8dde707f45e0ff6a256cc5e2db185195a36fb0ea84fccce03d962a6c17072f" xml:space="preserve">
+    <value>手动控制信号已恢复，中断 {0} ms</value>
+    <comment>"Manual control regained after {0}ms"</comment>
+  </data>
+  <data name="9efad537428d4624297231030ff6c6368daf822b92a6e3769a2c7f5895a56665" xml:space="preserve">
+    <value>手动控制信号已恢复，中断 {0} s</value>
+    <comment>"Manual control regained after {0}s"</comment>
+  </data>
+  <data name="bb49c10e589be12e902b4202a51066cf9722fb7249a164393bbb766e26209559" xml:space="preserve">
+    <value>手动控制信号已恢复，中断 {0} s</value>
+    <comment>"Manual control regained after {0}s\t"</comment>
   </data>
   <data name="b53b634fda27ebad13d66a69aded57366464de8aa042ec758506c771893a7951" xml:space="preserve">
     <value>手动下载（GitHub 发布页）</value>
@@ -23827,6 +23847,10 @@ VLAN 标记</value>
     <value>预检失败：RAM 使用率过高（{0}%）</value>
     <comment>"Preflight Fail: RAM usage too high: {0}%"</comment>
   </data>
+  <data name="f6c1a01b6674c606e3fcdf50f71c93beb8dacedacc0cfec7e9e65fc2bada5e37" xml:space="preserve">
+    <value>预检失败：遥控通道 RC{0}_DZ 大于 {1}</value>
+    <comment>"Preflight Fail: RC ERROR: RC{0}_DZ &gt; {1}"</comment>
+  </data>
   <data name="631e1234c146d1907ab57f4c3d4da0932ad23ccbd0b5aebec42513765fb2edd2" xml:space="preserve">
     <value>预检失败：遥控器错误，RC{0}_MAX &gt; {1}</value>
     <comment>"Preflight Fail: RC ERROR: RC{0}_MAX &gt; {1}"</comment>
@@ -24675,6 +24699,26 @@ VLAN 标记</value>
     <value>遥控</value>
     <comment>"RC"</comment>
   </data>
+  <data name="27b54ac7c09bb50185f8edb4e17c1813710ae0dad1dd01b93f0b53f3a2650d91" xml:space="preserve">
+    <value>遥控通道 RC{0}_DZ 大于 {1}</value>
+    <comment>"RC ERROR: RC{0}_DZ &gt; {1}."</comment>
+  </data>
+  <data name="e4f8c23d467cc19ce992f97b6b47ddf1fe3a607efa0be70d9b8bf44246ac957f" xml:space="preserve">
+    <value>遥控通道 RC{0}_MAX 大于 {1}</value>
+    <comment>"RC ERROR: RC{0}_MAX &gt; {1}."</comment>
+  </data>
+  <data name="2d336bed45f65b5e5202e722e723ac4cbfdb32a21a4c86e359781a4cda6170b7" xml:space="preserve">
+    <value>遥控通道 RC{0}_MIN 小于 {1}</value>
+    <comment>"RC ERROR: RC{0}_MIN &lt; {1}."</comment>
+  </data>
+  <data name="3d186de3dd6e75e50a9bd4d9d0afeab694be2d5c47f573a9718d266bec5d66e6" xml:space="preserve">
+    <value>遥控通道 RC{0}_TRIM 小于最小值（{1}/{2}）</value>
+    <comment>"RC ERROR: RC{0}_TRIM &lt; MIN ({1}/{2})."</comment>
+  </data>
+  <data name="ed0f433e6c53eb365f3ba1453c577896f781c60b7a21fce8c04e2fec0f12608b" xml:space="preserve">
+    <value>遥控通道 RC{0}_TRIM 大于最大值（{1}/{2}）</value>
+    <comment>"RC ERROR: RC{0}_TRIM &gt; MAX ({1}/{2})."</comment>
+  </data>
   <data name="21c63ae7477b79a5151a52edd31ca802ea43e2fad6d86c72615c547550a952b6" xml:space="preserve">
     <value>遥控失联保护</value>
     <comment>"RC Failsafe"</comment>
@@ -24822,6 +24866,14 @@ VLAN 标记</value>
   <data name="fa00d668e80b8292535b03df6c0346050452ae16a43e8d0cb3020b5a60bc1363" xml:space="preserve">
     <value>允许覆盖遥控输入</value>
     <comment>"RC Override Enable"</comment>
+  </data>
+  <data name="165be509fb42a7aba9501d5692e8a5cc75880a58d004807216835ea3f9a2680f" xml:space="preserve">
+    <value>遥控信号已丢失（t={0} ms）</value>
+    <comment>"RC SIGNAL LOST (at t={0}ms)"</comment>
+  </data>
+  <data name="42030799884aff54ec79db9b756829dfd034d513bb2c24f7ea1903ceabab8067" xml:space="preserve">
+    <value>遥控信号已恢复，中断 {0} ms</value>
+    <comment>"RC SIGNAL REGAINED after {0}ms"</comment>
   </data>
   <data name="4c2c8226ed4283ce2a995da415b0a67d556177240af6e32d7dec636e6f0b949d" xml:space="preserve">
     <value>遥控短时失联保护已解除</value>
@@ -32692,6 +32744,10 @@ http://www.magnetic-declination.com/</value>
     <value>[logger] 存储空间已满，剩余 0 MiB</value>
     <comment>"[logger] Storage full: 0 MiB free\t"</comment>
   </data>
+  <data name="2de02bbdb06bfb8bce7a8ba444cd1465afc075778af7d3a67515bd31120cb489" xml:space="preserve">
+    <value>[logger] 存储空间已满，剩余 {0} MiB</value>
+    <comment>"[logger] Storage full: {0} MiB free\t"</comment>
+  </data>
   <data name="d4c02c56b7decb1f87a7f37da4bb030594b9c87797148b68147ab20f1a533995" xml:space="preserve">
     <value>[logger] 准备打开日志文件：{0}</value>
     <comment>"[logger] {0}\t"</comment>
@@ -34133,6 +34189,10 @@ http://www.magnetic-declination.com/</value>
   <data name="384221c1cbb3ea87e192b5abe8b8d17cc9bb9ce5469924f79c883210b148f232" xml:space="preserve">
     <value>暂停 {0} 秒</value>
     <comment>"{0} sec Pause"</comment>
+  </data>
+  <data name="9b0a985af6b6e4f390c446df073c9e637993ad3e04f2f48d7112ab3e64e3a109" xml:space="preserve">
+    <value>{0} 面已完成校准</value>
+    <comment>"{0} side already completed"</comment>
   </data>
   <data name="82b5325728316d7379c85de67184a1b8831d0337b76f74a6b6862e2a3f44fbd8" xml:space="preserve">
     <value>{0}已复制 {1:N0} 个瓦片，{2:N0} 个已存在。

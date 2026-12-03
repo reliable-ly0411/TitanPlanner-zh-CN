@@ -1343,6 +1343,31 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void Px4HistoricalRcProofRespectsSourceThresholdAndRange()
+        {
+            const string valid = "RC ERROR: RC18_MIN < 500.";
+            const string wrongThreshold = "RC ERROR: RC18_MIN < 0.";
+            const string wrongChannel = "RC ERROR: RC19_MIN < 500.";
+            const string wrongWidth = "RC ERROR: RC018_MIN < 500.";
+            var exactHash = new byte[] { 0, 0, 0, 0xa9, 0x03, 0x09, 0xdb, 0x71 };
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010b00ff, hash: exactHash);
+                replay.Status(valid, MAV_SEVERITY.CRITICAL, 1);
+                replay.Status(wrongThreshold, MAV_SEVERITY.CRITICAL, 2);
+                replay.Status(wrongChannel, MAV_SEVERITY.CRITICAL, 3);
+                replay.Status(wrongWidth, MAV_SEVERITY.CRITICAL, 4);
+
+                Assert.AreEqual("遥控通道 RC18_MIN 小于 500", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+                Assert.IsNull(replay.Suffix(3));
+                CollectionAssert.AreEqual(new[] { valid, wrongThreshold, wrongChannel, wrongWidth },
+                    replay.Receiver.MAVlist[1, 1].cs.messages.Select(row => row.message).ToArray());
+            }
+        }
+
+        [TestMethod]
         public void Px4HistoricalTypedNoticesPreserveWireSpellingAndSource()
         {
             const string origin = "[lpe] global origin init (parameter) : lat  -3.25 lon -123.45 alt  -4.5 m";

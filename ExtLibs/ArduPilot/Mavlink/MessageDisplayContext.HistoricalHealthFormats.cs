@@ -23,6 +23,9 @@ namespace MissionPlanner
         private const string UnsignedInt = "(?:0|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4]|4294967295)";
         private const string UnsignedLong = "(?:0|[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]{1}|1844674407370955161[0-4]|18446744073709551615)";
 
+        private const string ElapsedSeconds = "(?:0|[1-9][0-9]*)\\.[0-9]";
+        private const string RcChannel = "(?:[1-9]|1[0-8])";
+
         private static readonly (uint[] Tags, (byte Severity, Regex Pattern, string Key)[] Formats)[]
             HistoricalPx4FormattedScopes =
         {
@@ -357,6 +360,112 @@ namespace MissionPlanner
             {
                 (2, ExactHistoricalFormat(@"command denied during calibration: (" + UnsignedInt + @")\t"),
                     "command denied during calibration: {0}\t"),
+            }),
+            (new uint[]
+            {
+                0x010000, 0x010001,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"RC SIGNAL LOST \(at t=(" + UnsignedLong + @")ms\)"),
+                    "RC SIGNAL LOST (at t={0}ms)"),
+                (6, ExactHistoricalFormat(@"RC SIGNAL REGAINED after (" + UnsignedLong + @")ms"),
+                    "RC SIGNAL REGAINED after {0}ms"),
+            }),
+            (new uint[]
+            {
+                0x010000, 0x010001, 0x010100, 0x010101, 0x010102, 0x010103, 0x010200,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"(" + CalibrationOrientation + @") side already completed"),
+                    "{0} side already completed"),
+            }),
+            (new uint[]
+            {
+                0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301, 0x010303, 0x010304,
+                0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501, 0x010502, 0x010504,
+                0x010505, 0x010602, 0x010603, 0x010604, 0x010605, 0x010700, 0x010701, 0x010702,
+                0x010703, 0x010800, 0x010801, 0x010802,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"MANUAL CONTROL LOST \(at t=(" + UnsignedLong + @")ms\)"),
+                    "MANUAL CONTROL LOST (at t={0}ms)"),
+                (6, ExactHistoricalFormat(@"MANUAL CONTROL REGAINED after (" + UnsignedLong + @")ms"),
+                    "MANUAL CONTROL REGAINED after {0}ms"),
+            }),
+            (new uint[]
+            {
+                0x010900, 0x010901, 0x010902, 0x010a00, 0x010a01, 0x010a02,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"Manual control regained after (" + UnsignedLong + @")ms"),
+                    "Manual control regained after {0}ms"),
+            }),
+            (new uint[]
+            {
+                0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"RC ERROR: RC(" + RcChannel + @")_MIN < (500)\."),
+                    "RC ERROR: RC{0}_MIN < {1}."),
+                (6, ExactHistoricalFormat(@"Manual control regained after (" + ElapsedSeconds + @")s"),
+                    "Manual control regained after {0}s"),
+            }),
+            (new uint[]
+            {
+                0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03,
+                0x010d00, 0x010d01, 0x010d02, 0x010d03,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"RC ERROR: RC(" + RcChannel + @")_DZ > (500)\."),
+                    "RC ERROR: RC{0}_DZ > {1}."),
+                (2, ExactHistoricalFormat(@"RC ERROR: RC(" + RcChannel + @")_MAX > (2500)\."),
+                    "RC ERROR: RC{0}_MAX > {1}."),
+                (2, ExactHistoricalFormat(@"RC ERROR: RC(" + RcChannel + @")_TRIM < MIN \((" + SignedInt + @")/(" + SignedInt + @")\)\."),
+                    "RC ERROR: RC{0}_TRIM < MIN ({1}/{2})."),
+                (2, ExactHistoricalFormat(@"RC ERROR: RC(" + RcChannel + @")_TRIM > MAX \((" + SignedInt + @")/(" + SignedInt + @")\)\."),
+                    "RC ERROR: RC{0}_TRIM > MAX ({1}/{2})."),
+            }),
+            (new uint[]
+            {
+                0x010d00, 0x010d01, 0x010d02, 0x010d03,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"RC ERROR: RC(" + RcChannel + @")_MIN < (0)\."),
+                    "RC ERROR: RC{0}_MIN < {1}."),
+                (6, ExactHistoricalFormat(@"Manual control regained after (" + ElapsedSeconds + @")s\t"),
+                    "Manual control regained after {0}s\t"),
+            }),
+            (new uint[]
+            {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00, 0x010f01, 0x010f02,
+                0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"Preflight Fail: RC ERROR: RC(" + RcChannel + @")_DZ > (500)"),
+                    "Preflight Fail: RC ERROR: RC{0}_DZ > {1}"),
+            }),
+            (new uint[]
+            {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00, 0x010f01, 0x010f02,
+                0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002, 0x011100, 0x011200,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"Preflight Fail: RC ERROR: RC(" + RcChannel + @")_MAX > (2500)"),
+                    "Preflight Fail: RC ERROR: RC{0}_MAX > {1}"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: RC ERROR: RC(" + RcChannel + @")_MIN < (0)"),
+                    "Preflight Fail: RC ERROR: RC{0}_MIN < {1}"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: RC ERROR: RC(" + RcChannel + @")_TRIM < MIN \((" + SignedInt + @")/(" + SignedInt + @")\)"),
+                    "Preflight Fail: RC ERROR: RC{0}_TRIM < MIN ({1}/{2})"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: RC ERROR: RC(" + RcChannel + @")_TRIM > MAX \((" + SignedInt + @")/(" + SignedInt + @")\)"),
+                    "Preflight Fail: RC ERROR: RC{0}_TRIM > MAX ({1}/{2})"),
+            }),
+            (new uint[]
+            {
+                0x011200,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"\[logger\] Storage full: (0) MiB free\t"),
+                    "[logger] Storage full: {0} MiB free\t"),
             }),
         };
 
