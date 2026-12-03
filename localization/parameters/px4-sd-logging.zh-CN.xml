@@ -665,6 +665,294 @@ Note: certain drivers such as the GPS can determine the Baudrate automatically.<
 2000000: 2000000 8N1
 3000000: 3000000 8N1</options>
     </param>
+    <param name="BAT1_A_PER_V" recordSha256="70b35bf4591c64363dc5d07618b3654af37b63ded83788345a8acc5528bfc1b1" units="">
+      <english>The voltage seen by the ADC multiplied by this factor
+will determine the battery current. A value of -1 means to use
+the board default.</english>
+      <chinese>将 ADC 采样电压乘以此系数，得到电池电流。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_CAPACITY" recordSha256="b510f100d22a03a8d6560e7941b25eaa6ac766d8bc41ad689ad31b8513a71b31" units="mAh">
+      <english>Defines the capacity of battery 1 in mAh.</english>
+      <chinese>电池 1 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT1_I_CHANNEL" recordSha256="1f69ecf39b5d05eb305acb3a7908174e724d0682ae15b4efd4d563d23cd36847" units="">
+      <english>This parameter specifies the ADC channel used to monitor current of main power battery.
+A value of -1 means to use the board default.</english>
+      <chinese>用于监测主电源电池电流的 ADC 通道。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_I_OVERWRITE" recordSha256="9a251d7e3e0edf23fe79f6f3132516f04a21a00df80fe5c12ae2f3a891163f18" units="">
+      <english>This parameter allows to overwrite the current measured during
+idle (unarmed) state with a user-defined constant value (expressed in amperes).
+When the system is armed, the measured current is used. This is useful
+because on certain ESCs current measurements are inaccurate in case of no load.
+Negative values are ignored and will cause the measured current to be used.
+The default value of 0 disables the overwrite, in which case the measured value
+is always used.</english>
+      <chinese>空闲且未解锁时，可以用设定的恒定电流（单位为安培）替代实测值。解锁后使用实测电流。这适用于部分电调在空载时测量不准的情况。负值会被忽略，仍使用实测值。默认值 0 关闭替代，始终使用实测值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_N_CELLS" recordSha256="7a82e28634b879c722467b550de317cd0e89a7b338fec908814261e5a496928b" units="">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT1_R_INTERNAL" recordSha256="c1cee300dc132dbe1817cbf4d96b844a3edd9a5fa959025801e6277b2d390b7c" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT1_SOURCE" recordSha256="462cbc1a4b0c73a12d8cf620bf55df94f562af67ee7a009714ba4498de745f00" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module'
+means that measurements are expected to come from a power module. If the value is set to
+'External' then the system expects to receive mavlink battery status messages.
+If the value is set to 'ESCs', the battery information are taken from the esc_status message.
+This requires the ESC to provide both voltage as well as current.</english>
+      <chinese>选择电池数据来源。电源模块（Power Module）使用电源模块的测量值。外部（External）接收 MAVLink 电池状态消息。电调（ESCs）从 esc_status 消息获取电池信息，要求电调同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT1_V_CHANNEL" recordSha256="e086f921009e2cf3a9a8d09d956bc0f03a451c566e867ca7f3a535ebc30a59f0" units="">
+      <english>This parameter specifies the ADC channel used to monitor voltage of main power battery.
+A value of -1 means to use the board default. A value of -2 disables analog monitoring.
+This is useful when the FMU supports both analog and digital voltage monitoring and you want
+to use digital monitoring exclusively.</english>
+      <chinese>用于监测主电源电池电压的 ADC 通道。值为 -1 时使用板卡默认值，为 -2 时关闭模拟量监测。若 FMU 同时支持模拟和数字电压监测，这可用于只采用数字监测。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_CHARGED" recordSha256="a2799b50cd73cb73c5569ca37d36b92783dee2ba5d4df1a0dbd272dff4f72410" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full.
+For a more accurate estimate set this below the nominal voltage of e.g. 4.2V</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_DIV" recordSha256="d32afa4a7c3998d4caf6bf7baeefb1ce064c3f7ab7af771dd189e0edcd07d867" units="">
+      <english>This is the divider from battery 1 voltage to ADC voltage.
+If using e.g. Mauch power modules the value from the datasheet
+can be applied straight here. A value of -1 means to use
+the board default.</english>
+      <chinese>电池 1 电压到 ADC 输入电压的分压比。使用 Mauch 等电源模块时，可直接采用数据手册给出的值。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_EMPTY" recordSha256="63f97c81bff15529435566390137840ffe03c403f28e07200c7b3f8b04aa2bc8" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty.
+The voltage should be chosen above the steep dropoff at 3.5V. A typical
+lithium battery can only be discharged under high load down to 10% before
+it drops off to a voltage level damaging the cells.</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_A_PER_V" recordSha256="c7c269804f379456131d82c90531b968e5e37bf16daac2d52d041bceab359a38" units="">
+      <english>The voltage seen by the ADC multiplied by this factor
+will determine the battery current. A value of -1 means to use
+the board default.</english>
+      <chinese>将 ADC 采样电压乘以此系数，得到电池电流。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_CAPACITY" recordSha256="b8437b58d433cbaaad31f012158b259e7470384c3a0e1bd2a9151b44a52694ba" units="mAh">
+      <english>Defines the capacity of battery 2 in mAh.</english>
+      <chinese>电池 2 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT2_I_CHANNEL" recordSha256="da0c5bb7c57027a52eb4efc2fe6ddb54d41c27e92fd4fc80815cf553d9908866" units="">
+      <english>This parameter specifies the ADC channel used to monitor current of main power battery.
+A value of -1 means to use the board default.</english>
+      <chinese>用于监测主电源电池电流的 ADC 通道。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_I_OVERWRITE" recordSha256="d6195178ddd32e9bd6e33ae811f8ac13954395e1d2192b42f57fce3099ad5140" units="">
+      <english>This parameter allows to overwrite the current measured during
+idle (unarmed) state with a user-defined constant value (expressed in amperes).
+When the system is armed, the measured current is used. This is useful
+because on certain ESCs current measurements are inaccurate in case of no load.
+Negative values are ignored and will cause the measured current to be used.
+The default value of 0 disables the overwrite, in which case the measured value
+is always used.</english>
+      <chinese>空闲且未解锁时，可以用设定的恒定电流（单位为安培）替代实测值。解锁后使用实测电流。这适用于部分电调在空载时测量不准的情况。负值会被忽略，仍使用实测值。默认值 0 关闭替代，始终使用实测值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_N_CELLS" recordSha256="324df8113805385f937fd6c5943290808cc958b4b63c8382ec84e3a7ef758741" units="">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT2_R_INTERNAL" recordSha256="70b8e3b4632f59d9cf6396c8662e7d0cfd1bd7855498ba8ed2dc54f9b8032137" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT2_SOURCE" recordSha256="791b213d0730be95f05a90d446d4b2ea6ceed6f5f977440fd08da60a95af2482" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module'
+means that measurements are expected to come from a power module. If the value is set to
+'External' then the system expects to receive mavlink battery status messages.
+If the value is set to 'ESCs', the battery information are taken from the esc_status message.
+This requires the ESC to provide both voltage as well as current.</english>
+      <chinese>选择电池数据来源。电源模块（Power Module）使用电源模块的测量值。外部（External）接收 MAVLink 电池状态消息。电调（ESCs）从 esc_status 消息获取电池信息，要求电调同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT2_V_CHANNEL" recordSha256="1eb400f8d359766c0a89d3ce47514727362cd3224adee386c313cb6d3809bd62" units="">
+      <english>This parameter specifies the ADC channel used to monitor voltage of main power battery.
+A value of -1 means to use the board default. A value of -2 disables analog monitoring.
+This is useful when the FMU supports both analog and digital voltage monitoring and you want
+to use digital monitoring exclusively.</english>
+      <chinese>用于监测主电源电池电压的 ADC 通道。值为 -1 时使用板卡默认值，为 -2 时关闭模拟量监测。若 FMU 同时支持模拟和数字电压监测，这可用于只采用数字监测。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_CHARGED" recordSha256="f281043362736e91622775c822339a25da853fbee6d4606a893065bd1b76fa67" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full.
+For a more accurate estimate set this below the nominal voltage of e.g. 4.2V</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_DIV" recordSha256="a924c3afdd530611040cbc02019208d7ed022f066f2a13f2c9e1b04acb48b218" units="">
+      <english>This is the divider from battery 2 voltage to ADC voltage.
+If using e.g. Mauch power modules the value from the datasheet
+can be applied straight here. A value of -1 means to use
+the board default.</english>
+      <chinese>电池 2 电压到 ADC 输入电压的分压比。使用 Mauch 等电源模块时，可直接采用数据手册给出的值。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_EMPTY" recordSha256="d4ba6958aeb9b9e794329f92e139f6210c366c23e8b8e0d279e98dc539316251" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty.
+The voltage should be chosen above the steep dropoff at 3.5V. A typical
+lithium battery can only be discharged under high load down to 10% before
+it drops off to a voltage level damaging the cells.</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT3_CAPACITY" recordSha256="1b29a76c93c59159c334e655036104148a575cd5575b2cc0659ec4383f03e66a" units="mAh">
+      <english>Defines the capacity of battery 3 in mAh.</english>
+      <chinese>电池 3 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT3_N_CELLS" recordSha256="05ed8a71dc9eeaa6135478fe55c0b41a6d1d2b0b53b9ae109ac32d48dd6098d9" units="">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT3_R_INTERNAL" recordSha256="e56f8d961f3a8b4a73be0753fda746c4b6496e21d87fe6b785783698df452e15" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT3_SOURCE" recordSha256="99f2c75abdaa1c4062d254fca8f797b66f4f5a956159d3fcd72a6a3693dee8e1" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module'
+means that measurements are expected to come from a power module. If the value is set to
+'External' then the system expects to receive mavlink battery status messages.
+If the value is set to 'ESCs', the battery information are taken from the esc_status message.
+This requires the ESC to provide both voltage as well as current.</english>
+      <chinese>选择电池数据来源。电源模块（Power Module）使用电源模块的测量值。外部（External）接收 MAVLink 电池状态消息。电调（ESCs）从 esc_status 消息获取电池信息，要求电调同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT3_V_CHARGED" recordSha256="8bc0546a2d74513fd70e74394a576765af47b9b7cd010657a312875056e02d48" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full.
+For a more accurate estimate set this below the nominal voltage of e.g. 4.2V</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT3_V_EMPTY" recordSha256="878904afa7273efef11745a85a534e8eefa740b0b938a24b3a91e65d79381fb8" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty.
+The voltage should be chosen above the steep dropoff at 3.5V. A typical
+lithium battery can only be discharged under high load down to 10% before
+it drops off to a voltage level damaging the cells.</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT_ADC_CHANNEL" recordSha256="551fc81d919d425d2b0489280b8b414157b0736756fae58870e84a7ec2070be3" units="">
+      <english>This parameter is deprecated. Please use BAT1_I_CHANNEL</english>
+      <chinese>此参数已弃用，请使用 BAT1_I_CHANNEL。</chinese>
+      <options />
+    </param>
+    <param name="BAT_AVRG_CURRENT" recordSha256="bc610d1f9fe3272c0d259bc5cbc64f5297d271ba734daedbf6daa7d85a3b05b9" units="A">
+      <english>This value is used to initialize the in-flight average current estimation,
+which in turn is used for estimating remaining flight time and RTL triggering.</english>
+      <chinese>用此值初始化飞行中的平均电流估计，后续用于估算剩余飞行时间和判断是否触发返航（RTL）。</chinese>
+      <options>0.0 500.0</options>
+    </param>
+    <param name="BAT_CRIT_THR" recordSha256="10766c8519ab7ab1e52e0ba88cde19d9877ab301aa2525bbb14eb5724aae99d4" units="norm">
+      <english>Sets the threshold when the battery will be reported as critically low.
+This has to be lower than the low threshold. This threshold commonly
+will trigger RTL.</english>
+      <chinese>设置报告电量严重偏低的阈值。须低于低电量阈值，达到此阈值通常会触发返航（RTL）。</chinese>
+      <options>0.05 0.5</options>
+    </param>
+    <param name="BAT_EMERGEN_THR" recordSha256="5c263fb17534963274b99b9a0ad92a679151f228003382e0a52001a6177fd32e" units="norm">
+      <english>Sets the threshold when the battery will be reported as dangerously low.
+This has to be lower than the critical threshold. This threshold commonly
+will trigger landing.</english>
+      <chinese>设置报告电量危险偏低的阈值。须低于严重低电量阈值，达到此阈值通常会触发降落。</chinese>
+      <options>0.03 0.5</options>
+    </param>
+    <param name="BAT_LOW_THR" recordSha256="17c7a2962f2006f3a2663f6b6b872a78f05d641267c380dc5332d9401bb89496" units="norm">
+      <english>Sets the threshold when the battery will be reported as low.
+This has to be higher than the critical threshold.</english>
+      <chinese>设置报告电量偏低的阈值。须高于严重低电量阈值。</chinese>
+      <options>0.12 0.5</options>
+    </param>
+    <param name="BAT_V_OFFS_CURR" recordSha256="2639ea3b00cce9a677ecf2470f09f4c5a146cfd46c9daa4b7c34ff2c5729b86b" units="">
+      <english>This offset will be subtracted before calculating the battery
+current based on the voltage.</english>
+      <chinese>根据电压计算电池电流前，会先减去此偏移量。</chinese>
+      <options />
+    </param>
   </release>
   <release tag="v1.18.0" git="935addf1d6bec6e955b155494a52e7eb4b750eb3" target="px4_fmu-v6x_default" versionCode="17957119" vendorId="12677" productId="53" boardVersion="53" generalCrc="3085213349" parameterCrc="3710241865" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/px4_fmu-v6x_default.px4" metadataSha256="78179f55e5adf8645061cf8f828d72bf832bfff7ea18dfe21158990c1ff19bdf">
     <param name="SDLOG_BACKEND" recordSha256="3177a780ef8d937696d8d26369880d4353481e2350017971848643ac470195fd" units="">
@@ -1466,6 +1754,402 @@ Note: certain drivers such as the GPS can determine the Baudrate automatically.
 2000000: 2000000 8N1
 3000000: 3000000 8N1</options>
     </param>
+    <param name="BAT1_A_PER_V" recordSha256="af4556cafa2098f7c376366d8f0065c0e1e75dd8701274b2c4ca292b13891725" units="">
+      <english>The voltage seen by the ADC multiplied by this factor
+will determine the battery current. A value of -1 means to use
+the board default.
+
+</english>
+      <chinese>将 ADC 采样电压乘以此系数，得到电池电流。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_CAPACITY" recordSha256="def5380569792e3306b85c8d9a304f99deffb2c34d595540ce49fcb7808ce3b6" units="mAh">
+      <english>Defines the capacity of battery 1 in mAh.
+
+</english>
+      <chinese>电池 1 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT1_I_FILT" recordSha256="ff07efb9bd3267af645a5e6c133ccc04c5d39da4d906cd60952c9c0ac12a4801" units="s">
+      <english>Low-pass filter time constant for the battery current ADC reading (in seconds).
+A higher value results in more smoothing and less noise, but slower response.
+A value of 0 disables the filter.
+
+</english>
+      <chinese>电池电流 ADC 读数的低通滤波时间常数，单位为秒。值越大，读数越平滑、噪声越低，但响应越慢。值为 0 时关闭滤波。</chinese>
+      <options>0.0 5.0</options>
+    </param>
+    <param name="BAT1_I_OVERWRITE" recordSha256="be6acf053de5431b1d2bafeb12595dc4aa1a7babaeb3bf40e4dbfbcf80bfb810" units="">
+      <english>This parameter allows to overwrite the current measured during
+idle (unarmed) state with a user-defined constant value (expressed in amperes).
+When the system is armed, the measured current is used. This is useful
+because on certain ESCs current measurements are inaccurate in case of no load.
+Negative values are ignored and will cause the measured current to be used.
+The default value of 0 disables the overwrite, in which case the measured value
+is always used.
+
+</english>
+      <chinese>空闲且未解锁时，可以用设定的恒定电流（单位为安培）替代实测值。解锁后使用实测电流。这适用于部分电调在空载时测量不准的情况。负值会被忽略，仍使用实测值。默认值 0 关闭替代，始终使用实测值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_N_CELLS" recordSha256="86f6c4fa26c8fe3af7d0cdcb63ce2f239b8a1ba3ca7772a942c3576de3082d60" units="">
+      <english>Defines the number of cells the attached battery consists of.
+
+</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT1_R_INTERNAL" recordSha256="d299b13a290154bfb284b89f61564b3a0deaea280067db94c0ba5614eeb468cb" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.
+
+</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT1_SOURCE" recordSha256="f72632f950a22b631dc6374899245293a8426697068297258801dcbdd2ffd015" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module / Analog'
+means that measurements are expected to come from either analog (ADC) inputs
+or an I2C power monitor (e.g. INA226). Analog inputs are voltage and current
+measurements read from the board's ADC channels, typically from an onboard
+voltage divider and current shunt, or an external analog power module.
+I2C power monitors are digital sensors on the I2C bus.
+If the value is set to 'External' then the system expects to receive MAVLink
+or CAN battery status messages, or the battery data is published by an external driver.
+If the value is set to 'ESCs', the battery information are taken from the esc_status message.
+This requires the ESC to provide both voltage as well as current (via ESC telemetry).
+
+</english>
+      <chinese>选择电池数据来源。电源模块／模拟量（Power Module / Analog）使用模拟输入（ADC）或 I2C 电源监测器（例如 INA226）。模拟输入由板卡 ADC 通道读取电压和电流，通常来自板载分压器和分流电阻，或外接模拟电源模块。I2C 电源监测器是 I2C 总线上的数字传感器。外部（External）接收 MAVLink 或 CAN 电池状态消息，或使用外部驱动发布的数据。电调（ESCs）从 esc_status 消息获取信息，要求电调通过遥测同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module / Analog
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT1_V_CHANNEL" recordSha256="471ce9bcc2a7f406e8a4c552bb0f214d675e2b3f7867c10fc70ebfb713f6d599" units="">
+      <english>This parameter specifies the ADC channel used to monitor voltage of main power battery.
+A value of -1 means to use the board default. A value of -2 disables analog monitoring.
+This is useful when the FMU supports both analog and digital voltage monitoring and you want
+to use digital monitoring exclusively.
+
+</english>
+      <chinese>用于监测主电源电池电压的 ADC 通道。值为 -1 时使用板卡默认值，为 -2 时关闭模拟量监测。若 FMU 同时支持模拟和数字电压监测，这可用于只采用数字监测。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_CHARGED" recordSha256="ff47def43f3414ca0c9769e88540a7b53c22afbb08ba1a6905ef2c4c64ad2442" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full.
+For a more accurate estimate set this below the nominal voltage of e.g. 4.2V
+
+</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_DIV" recordSha256="c9bdc9c932f335855c5169e270ff2a5bbc5621d037d74823a063425eb4be498d" units="">
+      <english>This is the divider from battery 1 voltage to ADC voltage.
+If using e.g. Mauch power modules the value from the datasheet
+can be applied straight here. A value of -1 means to use
+the board default.
+
+</english>
+      <chinese>电池 1 电压到 ADC 输入电压的分压比。使用 Mauch 等电源模块时，可直接采用数据手册给出的值。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_EMPTY" recordSha256="dab4680d46e5036587710dee0562af61f1959e74474681cec9546f4c4e1aaba2" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty.
+The voltage should be chosen above the steep dropoff at 3.5V. A typical
+lithium battery can only be discharged under high load down to 10% before
+it drops off to a voltage level damaging the cells.
+
+</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_FILT" recordSha256="f47ba6cc08705deda9c163fca85bcaaf4e1cc1c759136146e939c21119f99668" units="s">
+      <english>Low-pass filter time constant for the battery voltage ADC reading (in seconds).
+A higher value results in more smoothing and less noise, but slower response.
+A value of 0 disables the filter.
+
+</english>
+      <chinese>电池电压 ADC 读数的低通滤波时间常数，单位为秒。值越大，读数越平滑、噪声越低，但响应越慢。值为 0 时关闭滤波。</chinese>
+      <options>0.0 5.0</options>
+    </param>
+    <param name="BAT2_A_PER_V" recordSha256="5720a951f3077b35c29d35b2d4a06ec0acc5adc6ea1040ae85306bf089749ee7" units="">
+      <english>The voltage seen by the ADC multiplied by this factor
+will determine the battery current. A value of -1 means to use
+the board default.
+
+</english>
+      <chinese>将 ADC 采样电压乘以此系数，得到电池电流。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_CAPACITY" recordSha256="dbf070db92ccecb5df18f7319106d31c7bf088fb68dfb95a63b780a33180f5cf" units="mAh">
+      <english>Defines the capacity of battery 2 in mAh.
+
+</english>
+      <chinese>电池 2 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT2_I_FILT" recordSha256="77eed10307bc9b2c73a2c76896dc43257b7241a61f24b9093483eae9afaefdb4" units="s">
+      <english>Low-pass filter time constant for the battery current ADC reading (in seconds).
+A higher value results in more smoothing and less noise, but slower response.
+A value of 0 disables the filter.
+
+</english>
+      <chinese>电池电流 ADC 读数的低通滤波时间常数，单位为秒。值越大，读数越平滑、噪声越低，但响应越慢。值为 0 时关闭滤波。</chinese>
+      <options>0.0 5.0</options>
+    </param>
+    <param name="BAT2_I_OVERWRITE" recordSha256="35db83e9f9eeef007cc3073c9d504ed0c0e07fb38f19edc0539ff7fce1ce7995" units="">
+      <english>This parameter allows to overwrite the current measured during
+idle (unarmed) state with a user-defined constant value (expressed in amperes).
+When the system is armed, the measured current is used. This is useful
+because on certain ESCs current measurements are inaccurate in case of no load.
+Negative values are ignored and will cause the measured current to be used.
+The default value of 0 disables the overwrite, in which case the measured value
+is always used.
+
+</english>
+      <chinese>空闲且未解锁时，可以用设定的恒定电流（单位为安培）替代实测值。解锁后使用实测电流。这适用于部分电调在空载时测量不准的情况。负值会被忽略，仍使用实测值。默认值 0 关闭替代，始终使用实测值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_N_CELLS" recordSha256="ffec534dca84aeea611cfa53519a7e1ee7046eac7e109760bcab8d88fc276fc6" units="">
+      <english>Defines the number of cells the attached battery consists of.
+
+</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT2_R_INTERNAL" recordSha256="c0027d7b4636b3f4f489ed23d82bb55b1256a26f0871d60a71325677c6db843d" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.
+
+</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT2_SOURCE" recordSha256="5f1f23e6f7604ddd2f9531c55a527e9085ffaa86421fa280b57ff792325721e3" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module / Analog'
+means that measurements are expected to come from either analog (ADC) inputs
+or an I2C power monitor (e.g. INA226). Analog inputs are voltage and current
+measurements read from the board's ADC channels, typically from an onboard
+voltage divider and current shunt, or an external analog power module.
+I2C power monitors are digital sensors on the I2C bus.
+If the value is set to 'External' then the system expects to receive MAVLink
+or CAN battery status messages, or the battery data is published by an external driver.
+If the value is set to 'ESCs', the battery information are taken from the esc_status message.
+This requires the ESC to provide both voltage as well as current (via ESC telemetry).
+
+</english>
+      <chinese>选择电池数据来源。电源模块／模拟量（Power Module / Analog）使用模拟输入（ADC）或 I2C 电源监测器（例如 INA226）。模拟输入由板卡 ADC 通道读取电压和电流，通常来自板载分压器和分流电阻，或外接模拟电源模块。I2C 电源监测器是 I2C 总线上的数字传感器。外部（External）接收 MAVLink 或 CAN 电池状态消息，或使用外部驱动发布的数据。电调（ESCs）从 esc_status 消息获取信息，要求电调通过遥测同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module / Analog
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT2_V_CHANNEL" recordSha256="3920ac8a85d556f1ee8f38cd16c00e1780c22e59d5eda2f78b2f6f8ece8d8893" units="">
+      <english>This parameter specifies the ADC channel used to monitor voltage of main power battery.
+A value of -1 means to use the board default. A value of -2 disables analog monitoring.
+This is useful when the FMU supports both analog and digital voltage monitoring and you want
+to use digital monitoring exclusively.
+
+</english>
+      <chinese>用于监测主电源电池电压的 ADC 通道。值为 -1 时使用板卡默认值，为 -2 时关闭模拟量监测。若 FMU 同时支持模拟和数字电压监测，这可用于只采用数字监测。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_CHARGED" recordSha256="e5f217500939954545e1b6ca31cc6d349b5b491ac7eb6c55f15ab4b8c912af30" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full.
+For a more accurate estimate set this below the nominal voltage of e.g. 4.2V
+
+</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_DIV" recordSha256="96ab212662ffa2fcbaa687cb4399c0df69bb10f1c1661ccc018d94d8be40f305" units="">
+      <english>This is the divider from battery 2 voltage to ADC voltage.
+If using e.g. Mauch power modules the value from the datasheet
+can be applied straight here. A value of -1 means to use
+the board default.
+
+</english>
+      <chinese>电池 2 电压到 ADC 输入电压的分压比。使用 Mauch 等电源模块时，可直接采用数据手册给出的值。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_EMPTY" recordSha256="afea0f064245c4cdd2bc45fdc47370d06334585f16e1981adb40fc22b2ae0b22" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty.
+The voltage should be chosen above the steep dropoff at 3.5V. A typical
+lithium battery can only be discharged under high load down to 10% before
+it drops off to a voltage level damaging the cells.
+
+</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_FILT" recordSha256="95e068341f29b1b43abff31ea850a5b8e1f8f2ea179c801b0097bb096f2374dc" units="s">
+      <english>Low-pass filter time constant for the battery voltage ADC reading (in seconds).
+A higher value results in more smoothing and less noise, but slower response.
+A value of 0 disables the filter.
+
+</english>
+      <chinese>电池电压 ADC 读数的低通滤波时间常数，单位为秒。值越大，读数越平滑、噪声越低，但响应越慢。值为 0 时关闭滤波。</chinese>
+      <options>0.0 5.0</options>
+    </param>
+    <param name="BAT3_CAPACITY" recordSha256="c78587ee34b6b3c21dd38fd99f0873cfea02d105fe39800f6f24bc7b11fecc91" units="mAh">
+      <english>Defines the capacity of battery 3 in mAh.
+
+</english>
+      <chinese>电池 3 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT3_I_OVERWRITE" recordSha256="97ac3d011ec5350aaaeaccf19b251ab46dcca3b0e495324912b7fecf0a3289d9" units="">
+      <english>This parameter allows to overwrite the current measured during
+idle (unarmed) state with a user-defined constant value (expressed in amperes).
+When the system is armed, the measured current is used. This is useful
+because on certain ESCs current measurements are inaccurate in case of no load.
+Negative values are ignored and will cause the measured current to be used.
+The default value of 0 disables the overwrite, in which case the measured value
+is always used.
+
+</english>
+      <chinese>空闲且未解锁时，可以用设定的恒定电流（单位为安培）替代实测值。解锁后使用实测电流。这适用于部分电调在空载时测量不准的情况。负值会被忽略，仍使用实测值。默认值 0 关闭替代，始终使用实测值。</chinese>
+      <options />
+    </param>
+    <param name="BAT3_N_CELLS" recordSha256="d52f18329eeba3c9eada700822a2c55f5fcc881717321f506c9bb5cb2aae2218" units="">
+      <english>Defines the number of cells the attached battery consists of.
+
+</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT3_R_INTERNAL" recordSha256="2c3203ef74003c2ff1b8641edd1a9de01bd00222ffe7b6ab6c3639dcf6d6bdef" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.
+
+</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT3_SOURCE" recordSha256="e12a56fb799945a007907c2a1857f9bbc80d569f4cdc6bfea4387f2fb27cbe09" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module / Analog'
+means that measurements are expected to come from either analog (ADC) inputs
+or an I2C power monitor (e.g. INA226). Analog inputs are voltage and current
+measurements read from the board's ADC channels, typically from an onboard
+voltage divider and current shunt, or an external analog power module.
+I2C power monitors are digital sensors on the I2C bus.
+If the value is set to 'External' then the system expects to receive MAVLink
+or CAN battery status messages, or the battery data is published by an external driver.
+If the value is set to 'ESCs', the battery information are taken from the esc_status message.
+This requires the ESC to provide both voltage as well as current (via ESC telemetry).
+
+</english>
+      <chinese>选择电池数据来源。电源模块／模拟量（Power Module / Analog）使用模拟输入（ADC）或 I2C 电源监测器（例如 INA226）。模拟输入由板卡 ADC 通道读取电压和电流，通常来自板载分压器和分流电阻，或外接模拟电源模块。I2C 电源监测器是 I2C 总线上的数字传感器。外部（External）接收 MAVLink 或 CAN 电池状态消息，或使用外部驱动发布的数据。电调（ESCs）从 esc_status 消息获取信息，要求电调通过遥测同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module / Analog
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT3_V_CHARGED" recordSha256="d5c502d759a2779b1b8029edae8e9a9305e59742e5180aa9ee42e84871b0c9af" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full.
+For a more accurate estimate set this below the nominal voltage of e.g. 4.2V
+
+</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT3_V_EMPTY" recordSha256="34e8cd8deb0159e48ba9fffe77917fff84c1f23038811e47c7d38b4a3d5ba15d" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty.
+The voltage should be chosen above the steep dropoff at 3.5V. A typical
+lithium battery can only be discharged under high load down to 10% before
+it drops off to a voltage level damaging the cells.
+
+</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT_AVRG_CURRENT" recordSha256="1b6168697430c833230d18949112848b6c46e1c238df01b881dbe6bc3262bb47" units="A">
+      <english>This value is used to initialize the in-flight average current estimation,
+which in turn is used for estimating remaining flight time and RTL triggering.
+
+</english>
+      <chinese>用此值初始化飞行中的平均电流估计，后续用于估算剩余飞行时间和判断是否触发返航（RTL）。</chinese>
+      <options>0.0 500.0</options>
+    </param>
+    <param name="BAT_CRIT_THR" recordSha256="a8c0d33e22819cd6543c60521c6f012f27bdae82a7c8f6f9beb1980f2006d8aa" units="norm">
+      <english>Sets the threshold when the battery will be reported as critically low.
+This has to be lower than the low threshold. This threshold commonly
+will trigger RTL.
+
+</english>
+      <chinese>设置报告电量严重偏低的阈值。须低于低电量阈值，达到此阈值通常会触发返航（RTL）。</chinese>
+      <options>0.05 0.5</options>
+    </param>
+    <param name="BAT_EMERGEN_THR" recordSha256="4839f4cc749e0cdd654262f8fd824d72ae705f4bc94c125c590c1d64c54db3ec" units="norm">
+      <english>Sets the threshold when the battery will be reported as dangerously low.
+This has to be lower than the critical threshold. This threshold commonly
+will trigger landing.
+
+</english>
+      <chinese>设置报告电量危险偏低的阈值。须低于严重低电量阈值，达到此阈值通常会触发降落。</chinese>
+      <options>0.03 0.5</options>
+    </param>
+    <param name="BAT_LOW_THR" recordSha256="aaddf5488e2ce645b2a4159d42d41e4e827efb5838ab440f55fd8cc87a0bac45" units="norm">
+      <english>Sets the threshold when the battery will be reported as low.
+This has to be higher than the critical threshold.
+
+</english>
+      <chinese>设置报告电量偏低的阈值。须高于严重低电量阈值。</chinese>
+      <options>0.12 0.5</options>
+    </param>
+    <param name="BAT_V_OFFS_CURR" recordSha256="7ce3cd9b1220c529ac4b481ee02bb3a312a6cd7304d6f1ce623d0e9f95229bfa" units="">
+      <english>This offset will be subtracted before calculating the battery
+current based on the voltage.
+</english>
+      <chinese>根据电压计算电池电流前，会先减去此偏移量。</chinese>
+      <options />
+    </param>
   </release>
   <release tag="v1.16.0" git="6ea3539157ca358c70a515878b77077af7d4611d" target="px4_fmu-v6x_default" versionCode="17826047" vendorId="12677" productId="53" boardVersion="53" generalCrc="2464412558" parameterCrc="3642004195" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.0/px4_fmu-v6x_default.px4" metadataSha256="d62b945690588f361296b95161b76f3929360a2dd7cd65164bd1db85b8095347">
     <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
@@ -1968,6 +2652,233 @@ Note: certain drivers such as the GPS can determine the Baudrate automatically.
 1500000: 1500000 8N1
 2000000: 2000000 8N1
 3000000: 3000000 8N1</options>
+    </param>
+    <param name="BAT1_A_PER_V" recordSha256="226ae9e953a62d60585f25dce7b25ce127918e092ed060a91bb5eee4990739fe" units="">
+      <english>The voltage seen by the ADC multiplied by this factor will determine the battery current. A value of -1 means to use the board default.</english>
+      <chinese>将 ADC 采样电压乘以此系数，得到电池电流。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_CAPACITY" recordSha256="b510f100d22a03a8d6560e7941b25eaa6ac766d8bc41ad689ad31b8513a71b31" units="mAh">
+      <english>Defines the capacity of battery 1 in mAh.</english>
+      <chinese>电池 1 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT1_I_CHANNEL" recordSha256="16f3e30678fceb8153bb5d03136e691e1df0d0be3d49e79b9cf43ad61c6cb7ab" units="">
+      <english>This parameter specifies the ADC channel used to monitor current of main power battery. A value of -1 means to use the board default.</english>
+      <chinese>用于监测主电源电池电流的 ADC 通道。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_I_OVERWRITE" recordSha256="2e926068f36e001a7b013e4343a090c5ffd92be9fde1fa44e8c34c7d75909675" units="">
+      <english>This parameter allows to overwrite the current measured during idle (unarmed) state with a user-defined constant value (expressed in amperes). When the system is armed, the measured current is used. This is useful because on certain ESCs current measurements are inaccurate in case of no load. Negative values are ignored and will cause the measured current to be used. The default value of 0 disables the overwrite, in which case the measured value is always used.</english>
+      <chinese>空闲且未解锁时，可以用设定的恒定电流（单位为安培）替代实测值。解锁后使用实测电流。这适用于部分电调在空载时测量不准的情况。负值会被忽略，仍使用实测值。默认值 0 关闭替代，始终使用实测值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_N_CELLS" recordSha256="7a82e28634b879c722467b550de317cd0e89a7b338fec908814261e5a496928b" units="">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT1_R_INTERNAL" recordSha256="c1cee300dc132dbe1817cbf4d96b844a3edd9a5fa959025801e6277b2d390b7c" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT1_SOURCE" recordSha256="6683f532817765452844d813933bb811ef226fcfbad339384d2ebf72ed1f7a23" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages. If the value is set to 'ESCs', the battery information are taken from the esc_status message. This requires the ESC to provide both voltage as well as current.</english>
+      <chinese>选择电池数据来源。电源模块（Power Module）使用电源模块的测量值。外部（External）接收 MAVLink 电池状态消息。电调（ESCs）从 esc_status 消息获取电池信息，要求电调同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT1_V_CHANNEL" recordSha256="a47c9e7dc16d41483536eee5eda0d470e5c5dabcdd8cb61a90f5e376b8de73b8" units="">
+      <english>This parameter specifies the ADC channel used to monitor voltage of main power battery. A value of -1 means to use the board default.</english>
+      <chinese>用于监测主电源电池电压的 ADC 通道。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_CHARGED" recordSha256="100bcf140a3c9f398e162ede1e32ae9583f6928299a5f9687794de662ab6ef9b" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full. For a more accurate estimate set this below the nominal voltage of e.g. 4.2V</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_DIV" recordSha256="c18fc13eb512242ec19d9fbbf6ec5c2f79f448c98e8e38142a9fe50ab82dacb8" units="">
+      <english>This is the divider from battery 1 voltage to ADC voltage. If using e.g. Mauch power modules the value from the datasheet can be applied straight here. A value of -1 means to use the board default.</english>
+      <chinese>电池 1 电压到 ADC 输入电压的分压比。使用 Mauch 等电源模块时，可直接采用数据手册给出的值。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_EMPTY" recordSha256="54e6daa3a9246cf63988718680a98967dd879335507abc0a39219046baa63460" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen above the steep dropoff at 3.5V. A typical lithium battery can only be discharged under high load down to 10% before it drops off to a voltage level damaging the cells.</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_A_PER_V" recordSha256="17da2c9784f3df8115783d2d25361a951227e09747671b7356683a5db4704075" units="">
+      <english>The voltage seen by the ADC multiplied by this factor will determine the battery current. A value of -1 means to use the board default.</english>
+      <chinese>将 ADC 采样电压乘以此系数，得到电池电流。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_CAPACITY" recordSha256="b8437b58d433cbaaad31f012158b259e7470384c3a0e1bd2a9151b44a52694ba" units="mAh">
+      <english>Defines the capacity of battery 2 in mAh.</english>
+      <chinese>电池 2 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT2_I_CHANNEL" recordSha256="0d394fa5608bc89ca41b86899a052862b2f4deec29ac1092d741131115741c0b" units="">
+      <english>This parameter specifies the ADC channel used to monitor current of main power battery. A value of -1 means to use the board default.</english>
+      <chinese>用于监测主电源电池电流的 ADC 通道。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_I_OVERWRITE" recordSha256="8e8388ecee87c75d72f9459714ce172360fee05345ddbb037a9cc14fe6856d46" units="">
+      <english>This parameter allows to overwrite the current measured during idle (unarmed) state with a user-defined constant value (expressed in amperes). When the system is armed, the measured current is used. This is useful because on certain ESCs current measurements are inaccurate in case of no load. Negative values are ignored and will cause the measured current to be used. The default value of 0 disables the overwrite, in which case the measured value is always used.</english>
+      <chinese>空闲且未解锁时，可以用设定的恒定电流（单位为安培）替代实测值。解锁后使用实测电流。这适用于部分电调在空载时测量不准的情况。负值会被忽略，仍使用实测值。默认值 0 关闭替代，始终使用实测值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_N_CELLS" recordSha256="324df8113805385f937fd6c5943290808cc958b4b63c8382ec84e3a7ef758741" units="">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT2_R_INTERNAL" recordSha256="70b8e3b4632f59d9cf6396c8662e7d0cfd1bd7855498ba8ed2dc54f9b8032137" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT2_SOURCE" recordSha256="e0866374d7344a82664739329612fa8eeaf44ba00b0194f55d2c7e6180d4888e" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages. If the value is set to 'ESCs', the battery information are taken from the esc_status message. This requires the ESC to provide both voltage as well as current.</english>
+      <chinese>选择电池数据来源。电源模块（Power Module）使用电源模块的测量值。外部（External）接收 MAVLink 电池状态消息。电调（ESCs）从 esc_status 消息获取电池信息，要求电调同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT2_V_CHANNEL" recordSha256="81f56b404b6018587f30e3923e945969797f57b472216d1683206333356073f6" units="">
+      <english>This parameter specifies the ADC channel used to monitor voltage of main power battery. A value of -1 means to use the board default.</english>
+      <chinese>用于监测主电源电池电压的 ADC 通道。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_CHARGED" recordSha256="1b46f7b542d44908bacbde8d0fd39124d24d70858866b1418ed3a7615c3156ac" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full. For a more accurate estimate set this below the nominal voltage of e.g. 4.2V</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_DIV" recordSha256="3ccb436b61b49b71bd3f075a58679592688830fa608e865a810be5b998fe8344" units="">
+      <english>This is the divider from battery 2 voltage to ADC voltage. If using e.g. Mauch power modules the value from the datasheet can be applied straight here. A value of -1 means to use the board default.</english>
+      <chinese>电池 2 电压到 ADC 输入电压的分压比。使用 Mauch 等电源模块时，可直接采用数据手册给出的值。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_EMPTY" recordSha256="56cc7ba3ec82b73640aa47f5a1a09cb9545452db0bc173fc1d97d3697273ca11" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen above the steep dropoff at 3.5V. A typical lithium battery can only be discharged under high load down to 10% before it drops off to a voltage level damaging the cells.</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT3_CAPACITY" recordSha256="1b29a76c93c59159c334e655036104148a575cd5575b2cc0659ec4383f03e66a" units="mAh">
+      <english>Defines the capacity of battery 3 in mAh.</english>
+      <chinese>电池 3 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT3_N_CELLS" recordSha256="05ed8a71dc9eeaa6135478fe55c0b41a6d1d2b0b53b9ae109ac32d48dd6098d9" units="">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT3_R_INTERNAL" recordSha256="e56f8d961f3a8b4a73be0753fda746c4b6496e21d87fe6b785783698df452e15" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT3_SOURCE" recordSha256="1c0c8032399f20822e290ff37e31602007eb6536da3a9ff7ba0bed2a664651c5" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages. If the value is set to 'ESCs', the battery information are taken from the esc_status message. This requires the ESC to provide both voltage as well as current.</english>
+      <chinese>选择电池数据来源。电源模块（Power Module）使用电源模块的测量值。外部（External）接收 MAVLink 电池状态消息。电调（ESCs）从 esc_status 消息获取电池信息，要求电调同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT3_V_CHARGED" recordSha256="c8d25180e30ed5a3798381c927df30f03c41d5b94412fad5c59bf1ab6bec28bf" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full. For a more accurate estimate set this below the nominal voltage of e.g. 4.2V</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT3_V_EMPTY" recordSha256="e28fd5ac3234dca34aeadc36a3ee70b4bd929ababfa2ce40f3af7e85e03d1bd1" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen above the steep dropoff at 3.5V. A typical lithium battery can only be discharged under high load down to 10% before it drops off to a voltage level damaging the cells.</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT_ADC_CHANNEL" recordSha256="551fc81d919d425d2b0489280b8b414157b0736756fae58870e84a7ec2070be3" units="">
+      <english>This parameter is deprecated. Please use BAT1_I_CHANNEL</english>
+      <chinese>此参数已弃用，请使用 BAT1_I_CHANNEL。</chinese>
+      <options />
+    </param>
+    <param name="BAT_AVRG_CURRENT" recordSha256="6243215d81b06a3cfe2ce27daf4f52c92b640560c70eca106e5c079ccb7cdce1" units="A">
+      <english>This value is used to initialize the in-flight average current estimation, which in turn is used for estimating remaining flight time and RTL triggering.</english>
+      <chinese>用此值初始化飞行中的平均电流估计，后续用于估算剩余飞行时间和判断是否触发返航（RTL）。</chinese>
+      <options>0.0 500.0</options>
+    </param>
+    <param name="BAT_CRIT_THR" recordSha256="c05a76a687f539bd186658d4dd2c56c2d96b7af36bb7032f3c056ac2bf75b6ab" units="norm">
+      <english>Sets the threshold when the battery will be reported as critically low. This has to be lower than the low threshold. This threshold commonly will trigger RTL.</english>
+      <chinese>设置报告电量严重偏低的阈值。须低于低电量阈值，达到此阈值通常会触发返航（RTL）。</chinese>
+      <options>0.05 0.5</options>
+    </param>
+    <param name="BAT_EMERGEN_THR" recordSha256="45905fe5f05eaad9ed98d60afcf7fde52e2bd2b99a3871c57416113fec2f0dcc" units="norm">
+      <english>Sets the threshold when the battery will be reported as dangerously low. This has to be lower than the critical threshold. This threshold commonly will trigger landing.</english>
+      <chinese>设置报告电量危险偏低的阈值。须低于严重低电量阈值，达到此阈值通常会触发降落。</chinese>
+      <options>0.03 0.5</options>
+    </param>
+    <param name="BAT_LOW_THR" recordSha256="0653a385e31bc7eae7b393bd88981f57ad0095d07c1edf9bb0edd140b0db3c30" units="norm">
+      <english>Sets the threshold when the battery will be reported as low. This has to be higher than the critical threshold.</english>
+      <chinese>设置报告电量偏低的阈值。须高于严重低电量阈值。</chinese>
+      <options>0.12 0.5</options>
+    </param>
+    <param name="BAT_V_OFFS_CURR" recordSha256="36200f007b322df98edab90d333e166a07b07b73e7eb2f635ff7c0eb161771c8" units="">
+      <english>This offset will be subtracted before calculating the battery current based on the voltage.</english>
+      <chinese>根据电压计算电池电流前，会先减去此偏移量。</chinese>
+      <options />
     </param>
   </release>
   <release tag="v1.18.0" git="935addf1d6bec6e955b155494a52e7eb4b750eb3" target="px4_fmu-v6c_default" versionCode="17957119" vendorId="12677" productId="56" boardVersion="56" generalCrc="4220802728" parameterCrc="3640931104" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/px4_fmu-v6c_default.px4" metadataSha256="5e12bebd38c8648acf40b76f7e0cbecb86b51d4ea62570ced374a9bcf50bc8e8">
@@ -2590,6 +3501,402 @@ Note: certain drivers such as the GPS can determine the Baudrate automatically.
 201: GPS 1
 202: GPS 2</options>
     </param>
+    <param name="BAT1_A_PER_V" recordSha256="af4556cafa2098f7c376366d8f0065c0e1e75dd8701274b2c4ca292b13891725" units="">
+      <english>The voltage seen by the ADC multiplied by this factor
+will determine the battery current. A value of -1 means to use
+the board default.
+
+</english>
+      <chinese>将 ADC 采样电压乘以此系数，得到电池电流。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_CAPACITY" recordSha256="def5380569792e3306b85c8d9a304f99deffb2c34d595540ce49fcb7808ce3b6" units="mAh">
+      <english>Defines the capacity of battery 1 in mAh.
+
+</english>
+      <chinese>电池 1 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT1_I_FILT" recordSha256="ff07efb9bd3267af645a5e6c133ccc04c5d39da4d906cd60952c9c0ac12a4801" units="s">
+      <english>Low-pass filter time constant for the battery current ADC reading (in seconds).
+A higher value results in more smoothing and less noise, but slower response.
+A value of 0 disables the filter.
+
+</english>
+      <chinese>电池电流 ADC 读数的低通滤波时间常数，单位为秒。值越大，读数越平滑、噪声越低，但响应越慢。值为 0 时关闭滤波。</chinese>
+      <options>0.0 5.0</options>
+    </param>
+    <param name="BAT1_I_OVERWRITE" recordSha256="be6acf053de5431b1d2bafeb12595dc4aa1a7babaeb3bf40e4dbfbcf80bfb810" units="">
+      <english>This parameter allows to overwrite the current measured during
+idle (unarmed) state with a user-defined constant value (expressed in amperes).
+When the system is armed, the measured current is used. This is useful
+because on certain ESCs current measurements are inaccurate in case of no load.
+Negative values are ignored and will cause the measured current to be used.
+The default value of 0 disables the overwrite, in which case the measured value
+is always used.
+
+</english>
+      <chinese>空闲且未解锁时，可以用设定的恒定电流（单位为安培）替代实测值。解锁后使用实测电流。这适用于部分电调在空载时测量不准的情况。负值会被忽略，仍使用实测值。默认值 0 关闭替代，始终使用实测值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_N_CELLS" recordSha256="86f6c4fa26c8fe3af7d0cdcb63ce2f239b8a1ba3ca7772a942c3576de3082d60" units="">
+      <english>Defines the number of cells the attached battery consists of.
+
+</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT1_R_INTERNAL" recordSha256="d299b13a290154bfb284b89f61564b3a0deaea280067db94c0ba5614eeb468cb" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.
+
+</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT1_SOURCE" recordSha256="f72632f950a22b631dc6374899245293a8426697068297258801dcbdd2ffd015" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module / Analog'
+means that measurements are expected to come from either analog (ADC) inputs
+or an I2C power monitor (e.g. INA226). Analog inputs are voltage and current
+measurements read from the board's ADC channels, typically from an onboard
+voltage divider and current shunt, or an external analog power module.
+I2C power monitors are digital sensors on the I2C bus.
+If the value is set to 'External' then the system expects to receive MAVLink
+or CAN battery status messages, or the battery data is published by an external driver.
+If the value is set to 'ESCs', the battery information are taken from the esc_status message.
+This requires the ESC to provide both voltage as well as current (via ESC telemetry).
+
+</english>
+      <chinese>选择电池数据来源。电源模块／模拟量（Power Module / Analog）使用模拟输入（ADC）或 I2C 电源监测器（例如 INA226）。模拟输入由板卡 ADC 通道读取电压和电流，通常来自板载分压器和分流电阻，或外接模拟电源模块。I2C 电源监测器是 I2C 总线上的数字传感器。外部（External）接收 MAVLink 或 CAN 电池状态消息，或使用外部驱动发布的数据。电调（ESCs）从 esc_status 消息获取信息，要求电调通过遥测同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module / Analog
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT1_V_CHANNEL" recordSha256="471ce9bcc2a7f406e8a4c552bb0f214d675e2b3f7867c10fc70ebfb713f6d599" units="">
+      <english>This parameter specifies the ADC channel used to monitor voltage of main power battery.
+A value of -1 means to use the board default. A value of -2 disables analog monitoring.
+This is useful when the FMU supports both analog and digital voltage monitoring and you want
+to use digital monitoring exclusively.
+
+</english>
+      <chinese>用于监测主电源电池电压的 ADC 通道。值为 -1 时使用板卡默认值，为 -2 时关闭模拟量监测。若 FMU 同时支持模拟和数字电压监测，这可用于只采用数字监测。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_CHARGED" recordSha256="ff47def43f3414ca0c9769e88540a7b53c22afbb08ba1a6905ef2c4c64ad2442" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full.
+For a more accurate estimate set this below the nominal voltage of e.g. 4.2V
+
+</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_DIV" recordSha256="c9bdc9c932f335855c5169e270ff2a5bbc5621d037d74823a063425eb4be498d" units="">
+      <english>This is the divider from battery 1 voltage to ADC voltage.
+If using e.g. Mauch power modules the value from the datasheet
+can be applied straight here. A value of -1 means to use
+the board default.
+
+</english>
+      <chinese>电池 1 电压到 ADC 输入电压的分压比。使用 Mauch 等电源模块时，可直接采用数据手册给出的值。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_EMPTY" recordSha256="dab4680d46e5036587710dee0562af61f1959e74474681cec9546f4c4e1aaba2" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty.
+The voltage should be chosen above the steep dropoff at 3.5V. A typical
+lithium battery can only be discharged under high load down to 10% before
+it drops off to a voltage level damaging the cells.
+
+</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_FILT" recordSha256="f47ba6cc08705deda9c163fca85bcaaf4e1cc1c759136146e939c21119f99668" units="s">
+      <english>Low-pass filter time constant for the battery voltage ADC reading (in seconds).
+A higher value results in more smoothing and less noise, but slower response.
+A value of 0 disables the filter.
+
+</english>
+      <chinese>电池电压 ADC 读数的低通滤波时间常数，单位为秒。值越大，读数越平滑、噪声越低，但响应越慢。值为 0 时关闭滤波。</chinese>
+      <options>0.0 5.0</options>
+    </param>
+    <param name="BAT2_A_PER_V" recordSha256="5720a951f3077b35c29d35b2d4a06ec0acc5adc6ea1040ae85306bf089749ee7" units="">
+      <english>The voltage seen by the ADC multiplied by this factor
+will determine the battery current. A value of -1 means to use
+the board default.
+
+</english>
+      <chinese>将 ADC 采样电压乘以此系数，得到电池电流。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_CAPACITY" recordSha256="dbf070db92ccecb5df18f7319106d31c7bf088fb68dfb95a63b780a33180f5cf" units="mAh">
+      <english>Defines the capacity of battery 2 in mAh.
+
+</english>
+      <chinese>电池 2 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT2_I_FILT" recordSha256="77eed10307bc9b2c73a2c76896dc43257b7241a61f24b9093483eae9afaefdb4" units="s">
+      <english>Low-pass filter time constant for the battery current ADC reading (in seconds).
+A higher value results in more smoothing and less noise, but slower response.
+A value of 0 disables the filter.
+
+</english>
+      <chinese>电池电流 ADC 读数的低通滤波时间常数，单位为秒。值越大，读数越平滑、噪声越低，但响应越慢。值为 0 时关闭滤波。</chinese>
+      <options>0.0 5.0</options>
+    </param>
+    <param name="BAT2_I_OVERWRITE" recordSha256="35db83e9f9eeef007cc3073c9d504ed0c0e07fb38f19edc0539ff7fce1ce7995" units="">
+      <english>This parameter allows to overwrite the current measured during
+idle (unarmed) state with a user-defined constant value (expressed in amperes).
+When the system is armed, the measured current is used. This is useful
+because on certain ESCs current measurements are inaccurate in case of no load.
+Negative values are ignored and will cause the measured current to be used.
+The default value of 0 disables the overwrite, in which case the measured value
+is always used.
+
+</english>
+      <chinese>空闲且未解锁时，可以用设定的恒定电流（单位为安培）替代实测值。解锁后使用实测电流。这适用于部分电调在空载时测量不准的情况。负值会被忽略，仍使用实测值。默认值 0 关闭替代，始终使用实测值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_N_CELLS" recordSha256="ffec534dca84aeea611cfa53519a7e1ee7046eac7e109760bcab8d88fc276fc6" units="">
+      <english>Defines the number of cells the attached battery consists of.
+
+</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT2_R_INTERNAL" recordSha256="c0027d7b4636b3f4f489ed23d82bb55b1256a26f0871d60a71325677c6db843d" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.
+
+</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT2_SOURCE" recordSha256="5f1f23e6f7604ddd2f9531c55a527e9085ffaa86421fa280b57ff792325721e3" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module / Analog'
+means that measurements are expected to come from either analog (ADC) inputs
+or an I2C power monitor (e.g. INA226). Analog inputs are voltage and current
+measurements read from the board's ADC channels, typically from an onboard
+voltage divider and current shunt, or an external analog power module.
+I2C power monitors are digital sensors on the I2C bus.
+If the value is set to 'External' then the system expects to receive MAVLink
+or CAN battery status messages, or the battery data is published by an external driver.
+If the value is set to 'ESCs', the battery information are taken from the esc_status message.
+This requires the ESC to provide both voltage as well as current (via ESC telemetry).
+
+</english>
+      <chinese>选择电池数据来源。电源模块／模拟量（Power Module / Analog）使用模拟输入（ADC）或 I2C 电源监测器（例如 INA226）。模拟输入由板卡 ADC 通道读取电压和电流，通常来自板载分压器和分流电阻，或外接模拟电源模块。I2C 电源监测器是 I2C 总线上的数字传感器。外部（External）接收 MAVLink 或 CAN 电池状态消息，或使用外部驱动发布的数据。电调（ESCs）从 esc_status 消息获取信息，要求电调通过遥测同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module / Analog
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT2_V_CHANNEL" recordSha256="3920ac8a85d556f1ee8f38cd16c00e1780c22e59d5eda2f78b2f6f8ece8d8893" units="">
+      <english>This parameter specifies the ADC channel used to monitor voltage of main power battery.
+A value of -1 means to use the board default. A value of -2 disables analog monitoring.
+This is useful when the FMU supports both analog and digital voltage monitoring and you want
+to use digital monitoring exclusively.
+
+</english>
+      <chinese>用于监测主电源电池电压的 ADC 通道。值为 -1 时使用板卡默认值，为 -2 时关闭模拟量监测。若 FMU 同时支持模拟和数字电压监测，这可用于只采用数字监测。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_CHARGED" recordSha256="e5f217500939954545e1b6ca31cc6d349b5b491ac7eb6c55f15ab4b8c912af30" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full.
+For a more accurate estimate set this below the nominal voltage of e.g. 4.2V
+
+</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_DIV" recordSha256="96ab212662ffa2fcbaa687cb4399c0df69bb10f1c1661ccc018d94d8be40f305" units="">
+      <english>This is the divider from battery 2 voltage to ADC voltage.
+If using e.g. Mauch power modules the value from the datasheet
+can be applied straight here. A value of -1 means to use
+the board default.
+
+</english>
+      <chinese>电池 2 电压到 ADC 输入电压的分压比。使用 Mauch 等电源模块时，可直接采用数据手册给出的值。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_EMPTY" recordSha256="afea0f064245c4cdd2bc45fdc47370d06334585f16e1981adb40fc22b2ae0b22" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty.
+The voltage should be chosen above the steep dropoff at 3.5V. A typical
+lithium battery can only be discharged under high load down to 10% before
+it drops off to a voltage level damaging the cells.
+
+</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_FILT" recordSha256="95e068341f29b1b43abff31ea850a5b8e1f8f2ea179c801b0097bb096f2374dc" units="s">
+      <english>Low-pass filter time constant for the battery voltage ADC reading (in seconds).
+A higher value results in more smoothing and less noise, but slower response.
+A value of 0 disables the filter.
+
+</english>
+      <chinese>电池电压 ADC 读数的低通滤波时间常数，单位为秒。值越大，读数越平滑、噪声越低，但响应越慢。值为 0 时关闭滤波。</chinese>
+      <options>0.0 5.0</options>
+    </param>
+    <param name="BAT3_CAPACITY" recordSha256="c78587ee34b6b3c21dd38fd99f0873cfea02d105fe39800f6f24bc7b11fecc91" units="mAh">
+      <english>Defines the capacity of battery 3 in mAh.
+
+</english>
+      <chinese>电池 3 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT3_I_OVERWRITE" recordSha256="97ac3d011ec5350aaaeaccf19b251ab46dcca3b0e495324912b7fecf0a3289d9" units="">
+      <english>This parameter allows to overwrite the current measured during
+idle (unarmed) state with a user-defined constant value (expressed in amperes).
+When the system is armed, the measured current is used. This is useful
+because on certain ESCs current measurements are inaccurate in case of no load.
+Negative values are ignored and will cause the measured current to be used.
+The default value of 0 disables the overwrite, in which case the measured value
+is always used.
+
+</english>
+      <chinese>空闲且未解锁时，可以用设定的恒定电流（单位为安培）替代实测值。解锁后使用实测电流。这适用于部分电调在空载时测量不准的情况。负值会被忽略，仍使用实测值。默认值 0 关闭替代，始终使用实测值。</chinese>
+      <options />
+    </param>
+    <param name="BAT3_N_CELLS" recordSha256="d52f18329eeba3c9eada700822a2c55f5fcc881717321f506c9bb5cb2aae2218" units="">
+      <english>Defines the number of cells the attached battery consists of.
+
+</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT3_R_INTERNAL" recordSha256="2c3203ef74003c2ff1b8641edd1a9de01bd00222ffe7b6ab6c3639dcf6d6bdef" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.
+
+</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT3_SOURCE" recordSha256="e12a56fb799945a007907c2a1857f9bbc80d569f4cdc6bfea4387f2fb27cbe09" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module / Analog'
+means that measurements are expected to come from either analog (ADC) inputs
+or an I2C power monitor (e.g. INA226). Analog inputs are voltage and current
+measurements read from the board's ADC channels, typically from an onboard
+voltage divider and current shunt, or an external analog power module.
+I2C power monitors are digital sensors on the I2C bus.
+If the value is set to 'External' then the system expects to receive MAVLink
+or CAN battery status messages, or the battery data is published by an external driver.
+If the value is set to 'ESCs', the battery information are taken from the esc_status message.
+This requires the ESC to provide both voltage as well as current (via ESC telemetry).
+
+</english>
+      <chinese>选择电池数据来源。电源模块／模拟量（Power Module / Analog）使用模拟输入（ADC）或 I2C 电源监测器（例如 INA226）。模拟输入由板卡 ADC 通道读取电压和电流，通常来自板载分压器和分流电阻，或外接模拟电源模块。I2C 电源监测器是 I2C 总线上的数字传感器。外部（External）接收 MAVLink 或 CAN 电池状态消息，或使用外部驱动发布的数据。电调（ESCs）从 esc_status 消息获取信息，要求电调通过遥测同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module / Analog
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT3_V_CHARGED" recordSha256="d5c502d759a2779b1b8029edae8e9a9305e59742e5180aa9ee42e84871b0c9af" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full.
+For a more accurate estimate set this below the nominal voltage of e.g. 4.2V
+
+</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT3_V_EMPTY" recordSha256="34e8cd8deb0159e48ba9fffe77917fff84c1f23038811e47c7d38b4a3d5ba15d" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty.
+The voltage should be chosen above the steep dropoff at 3.5V. A typical
+lithium battery can only be discharged under high load down to 10% before
+it drops off to a voltage level damaging the cells.
+
+</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT_AVRG_CURRENT" recordSha256="1b6168697430c833230d18949112848b6c46e1c238df01b881dbe6bc3262bb47" units="A">
+      <english>This value is used to initialize the in-flight average current estimation,
+which in turn is used for estimating remaining flight time and RTL triggering.
+
+</english>
+      <chinese>用此值初始化飞行中的平均电流估计，后续用于估算剩余飞行时间和判断是否触发返航（RTL）。</chinese>
+      <options>0.0 500.0</options>
+    </param>
+    <param name="BAT_CRIT_THR" recordSha256="a8c0d33e22819cd6543c60521c6f012f27bdae82a7c8f6f9beb1980f2006d8aa" units="norm">
+      <english>Sets the threshold when the battery will be reported as critically low.
+This has to be lower than the low threshold. This threshold commonly
+will trigger RTL.
+
+</english>
+      <chinese>设置报告电量严重偏低的阈值。须低于低电量阈值，达到此阈值通常会触发返航（RTL）。</chinese>
+      <options>0.05 0.5</options>
+    </param>
+    <param name="BAT_EMERGEN_THR" recordSha256="4839f4cc749e0cdd654262f8fd824d72ae705f4bc94c125c590c1d64c54db3ec" units="norm">
+      <english>Sets the threshold when the battery will be reported as dangerously low.
+This has to be lower than the critical threshold. This threshold commonly
+will trigger landing.
+
+</english>
+      <chinese>设置报告电量危险偏低的阈值。须低于严重低电量阈值，达到此阈值通常会触发降落。</chinese>
+      <options>0.03 0.5</options>
+    </param>
+    <param name="BAT_LOW_THR" recordSha256="aaddf5488e2ce645b2a4159d42d41e4e827efb5838ab440f55fd8cc87a0bac45" units="norm">
+      <english>Sets the threshold when the battery will be reported as low.
+This has to be higher than the critical threshold.
+
+</english>
+      <chinese>设置报告电量偏低的阈值。须高于严重低电量阈值。</chinese>
+      <options>0.12 0.5</options>
+    </param>
+    <param name="BAT_V_OFFS_CURR" recordSha256="7ce3cd9b1220c529ac4b481ee02bb3a312a6cd7304d6f1ce623d0e9f95229bfa" units="">
+      <english>This offset will be subtracted before calculating the battery
+current based on the voltage.
+</english>
+      <chinese>根据电压计算电池电流前，会先减去此偏移量。</chinese>
+      <options />
+    </param>
   </release>
   <release tag="v1.16.0" git="6ea3539157ca358c70a515878b77077af7d4611d" target="px4_fmu-v6c_default" versionCode="17826047" vendorId="12677" productId="56" boardVersion="56" generalCrc="1348826035" parameterCrc="3124866315" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.0/px4_fmu-v6c_default.px4" metadataSha256="aae550f5ac41a265fd1c3538942475ddb9d892bcc32d0d935a1d8cb583368481">
     <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
@@ -3020,6 +4327,233 @@ Note: certain drivers such as the GPS can determine the Baudrate automatically.
 103: TELEM 3
 201: GPS 1
 202: GPS 2</options>
+    </param>
+    <param name="BAT1_A_PER_V" recordSha256="226ae9e953a62d60585f25dce7b25ce127918e092ed060a91bb5eee4990739fe" units="">
+      <english>The voltage seen by the ADC multiplied by this factor will determine the battery current. A value of -1 means to use the board default.</english>
+      <chinese>将 ADC 采样电压乘以此系数，得到电池电流。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_CAPACITY" recordSha256="b510f100d22a03a8d6560e7941b25eaa6ac766d8bc41ad689ad31b8513a71b31" units="mAh">
+      <english>Defines the capacity of battery 1 in mAh.</english>
+      <chinese>电池 1 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT1_I_CHANNEL" recordSha256="16f3e30678fceb8153bb5d03136e691e1df0d0be3d49e79b9cf43ad61c6cb7ab" units="">
+      <english>This parameter specifies the ADC channel used to monitor current of main power battery. A value of -1 means to use the board default.</english>
+      <chinese>用于监测主电源电池电流的 ADC 通道。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_I_OVERWRITE" recordSha256="2e926068f36e001a7b013e4343a090c5ffd92be9fde1fa44e8c34c7d75909675" units="">
+      <english>This parameter allows to overwrite the current measured during idle (unarmed) state with a user-defined constant value (expressed in amperes). When the system is armed, the measured current is used. This is useful because on certain ESCs current measurements are inaccurate in case of no load. Negative values are ignored and will cause the measured current to be used. The default value of 0 disables the overwrite, in which case the measured value is always used.</english>
+      <chinese>空闲且未解锁时，可以用设定的恒定电流（单位为安培）替代实测值。解锁后使用实测电流。这适用于部分电调在空载时测量不准的情况。负值会被忽略，仍使用实测值。默认值 0 关闭替代，始终使用实测值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_N_CELLS" recordSha256="7a82e28634b879c722467b550de317cd0e89a7b338fec908814261e5a496928b" units="">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT1_R_INTERNAL" recordSha256="c1cee300dc132dbe1817cbf4d96b844a3edd9a5fa959025801e6277b2d390b7c" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT1_SOURCE" recordSha256="6683f532817765452844d813933bb811ef226fcfbad339384d2ebf72ed1f7a23" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages. If the value is set to 'ESCs', the battery information are taken from the esc_status message. This requires the ESC to provide both voltage as well as current.</english>
+      <chinese>选择电池数据来源。电源模块（Power Module）使用电源模块的测量值。外部（External）接收 MAVLink 电池状态消息。电调（ESCs）从 esc_status 消息获取电池信息，要求电调同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT1_V_CHANNEL" recordSha256="a47c9e7dc16d41483536eee5eda0d470e5c5dabcdd8cb61a90f5e376b8de73b8" units="">
+      <english>This parameter specifies the ADC channel used to monitor voltage of main power battery. A value of -1 means to use the board default.</english>
+      <chinese>用于监测主电源电池电压的 ADC 通道。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_CHARGED" recordSha256="100bcf140a3c9f398e162ede1e32ae9583f6928299a5f9687794de662ab6ef9b" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full. For a more accurate estimate set this below the nominal voltage of e.g. 4.2V</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_DIV" recordSha256="c18fc13eb512242ec19d9fbbf6ec5c2f79f448c98e8e38142a9fe50ab82dacb8" units="">
+      <english>This is the divider from battery 1 voltage to ADC voltage. If using e.g. Mauch power modules the value from the datasheet can be applied straight here. A value of -1 means to use the board default.</english>
+      <chinese>电池 1 电压到 ADC 输入电压的分压比。使用 Mauch 等电源模块时，可直接采用数据手册给出的值。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_EMPTY" recordSha256="54e6daa3a9246cf63988718680a98967dd879335507abc0a39219046baa63460" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen above the steep dropoff at 3.5V. A typical lithium battery can only be discharged under high load down to 10% before it drops off to a voltage level damaging the cells.</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_A_PER_V" recordSha256="17da2c9784f3df8115783d2d25361a951227e09747671b7356683a5db4704075" units="">
+      <english>The voltage seen by the ADC multiplied by this factor will determine the battery current. A value of -1 means to use the board default.</english>
+      <chinese>将 ADC 采样电压乘以此系数，得到电池电流。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_CAPACITY" recordSha256="b8437b58d433cbaaad31f012158b259e7470384c3a0e1bd2a9151b44a52694ba" units="mAh">
+      <english>Defines the capacity of battery 2 in mAh.</english>
+      <chinese>电池 2 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT2_I_CHANNEL" recordSha256="0d394fa5608bc89ca41b86899a052862b2f4deec29ac1092d741131115741c0b" units="">
+      <english>This parameter specifies the ADC channel used to monitor current of main power battery. A value of -1 means to use the board default.</english>
+      <chinese>用于监测主电源电池电流的 ADC 通道。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_I_OVERWRITE" recordSha256="8e8388ecee87c75d72f9459714ce172360fee05345ddbb037a9cc14fe6856d46" units="">
+      <english>This parameter allows to overwrite the current measured during idle (unarmed) state with a user-defined constant value (expressed in amperes). When the system is armed, the measured current is used. This is useful because on certain ESCs current measurements are inaccurate in case of no load. Negative values are ignored and will cause the measured current to be used. The default value of 0 disables the overwrite, in which case the measured value is always used.</english>
+      <chinese>空闲且未解锁时，可以用设定的恒定电流（单位为安培）替代实测值。解锁后使用实测电流。这适用于部分电调在空载时测量不准的情况。负值会被忽略，仍使用实测值。默认值 0 关闭替代，始终使用实测值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_N_CELLS" recordSha256="324df8113805385f937fd6c5943290808cc958b4b63c8382ec84e3a7ef758741" units="">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT2_R_INTERNAL" recordSha256="70b8e3b4632f59d9cf6396c8662e7d0cfd1bd7855498ba8ed2dc54f9b8032137" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT2_SOURCE" recordSha256="e0866374d7344a82664739329612fa8eeaf44ba00b0194f55d2c7e6180d4888e" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages. If the value is set to 'ESCs', the battery information are taken from the esc_status message. This requires the ESC to provide both voltage as well as current.</english>
+      <chinese>选择电池数据来源。电源模块（Power Module）使用电源模块的测量值。外部（External）接收 MAVLink 电池状态消息。电调（ESCs）从 esc_status 消息获取电池信息，要求电调同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT2_V_CHANNEL" recordSha256="81f56b404b6018587f30e3923e945969797f57b472216d1683206333356073f6" units="">
+      <english>This parameter specifies the ADC channel used to monitor voltage of main power battery. A value of -1 means to use the board default.</english>
+      <chinese>用于监测主电源电池电压的 ADC 通道。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_CHARGED" recordSha256="1b46f7b542d44908bacbde8d0fd39124d24d70858866b1418ed3a7615c3156ac" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full. For a more accurate estimate set this below the nominal voltage of e.g. 4.2V</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_DIV" recordSha256="3ccb436b61b49b71bd3f075a58679592688830fa608e865a810be5b998fe8344" units="">
+      <english>This is the divider from battery 2 voltage to ADC voltage. If using e.g. Mauch power modules the value from the datasheet can be applied straight here. A value of -1 means to use the board default.</english>
+      <chinese>电池 2 电压到 ADC 输入电压的分压比。使用 Mauch 等电源模块时，可直接采用数据手册给出的值。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_EMPTY" recordSha256="56cc7ba3ec82b73640aa47f5a1a09cb9545452db0bc173fc1d97d3697273ca11" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen above the steep dropoff at 3.5V. A typical lithium battery can only be discharged under high load down to 10% before it drops off to a voltage level damaging the cells.</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT3_CAPACITY" recordSha256="1b29a76c93c59159c334e655036104148a575cd5575b2cc0659ec4383f03e66a" units="mAh">
+      <english>Defines the capacity of battery 3 in mAh.</english>
+      <chinese>电池 3 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT3_N_CELLS" recordSha256="05ed8a71dc9eeaa6135478fe55c0b41a6d1d2b0b53b9ae109ac32d48dd6098d9" units="">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT3_R_INTERNAL" recordSha256="e56f8d961f3a8b4a73be0753fda746c4b6496e21d87fe6b785783698df452e15" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT3_SOURCE" recordSha256="1c0c8032399f20822e290ff37e31602007eb6536da3a9ff7ba0bed2a664651c5" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages. If the value is set to 'ESCs', the battery information are taken from the esc_status message. This requires the ESC to provide both voltage as well as current.</english>
+      <chinese>选择电池数据来源。电源模块（Power Module）使用电源模块的测量值。外部（External）接收 MAVLink 电池状态消息。电调（ESCs）从 esc_status 消息获取电池信息，要求电调同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT3_V_CHARGED" recordSha256="c8d25180e30ed5a3798381c927df30f03c41d5b94412fad5c59bf1ab6bec28bf" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full. For a more accurate estimate set this below the nominal voltage of e.g. 4.2V</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT3_V_EMPTY" recordSha256="e28fd5ac3234dca34aeadc36a3ee70b4bd929ababfa2ce40f3af7e85e03d1bd1" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen above the steep dropoff at 3.5V. A typical lithium battery can only be discharged under high load down to 10% before it drops off to a voltage level damaging the cells.</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT_ADC_CHANNEL" recordSha256="551fc81d919d425d2b0489280b8b414157b0736756fae58870e84a7ec2070be3" units="">
+      <english>This parameter is deprecated. Please use BAT1_I_CHANNEL</english>
+      <chinese>此参数已弃用，请使用 BAT1_I_CHANNEL。</chinese>
+      <options />
+    </param>
+    <param name="BAT_AVRG_CURRENT" recordSha256="6243215d81b06a3cfe2ce27daf4f52c92b640560c70eca106e5c079ccb7cdce1" units="A">
+      <english>This value is used to initialize the in-flight average current estimation, which in turn is used for estimating remaining flight time and RTL triggering.</english>
+      <chinese>用此值初始化飞行中的平均电流估计，后续用于估算剩余飞行时间和判断是否触发返航（RTL）。</chinese>
+      <options>0.0 500.0</options>
+    </param>
+    <param name="BAT_CRIT_THR" recordSha256="c05a76a687f539bd186658d4dd2c56c2d96b7af36bb7032f3c056ac2bf75b6ab" units="norm">
+      <english>Sets the threshold when the battery will be reported as critically low. This has to be lower than the low threshold. This threshold commonly will trigger RTL.</english>
+      <chinese>设置报告电量严重偏低的阈值。须低于低电量阈值，达到此阈值通常会触发返航（RTL）。</chinese>
+      <options>0.05 0.5</options>
+    </param>
+    <param name="BAT_EMERGEN_THR" recordSha256="45905fe5f05eaad9ed98d60afcf7fde52e2bd2b99a3871c57416113fec2f0dcc" units="norm">
+      <english>Sets the threshold when the battery will be reported as dangerously low. This has to be lower than the critical threshold. This threshold commonly will trigger landing.</english>
+      <chinese>设置报告电量危险偏低的阈值。须低于严重低电量阈值，达到此阈值通常会触发降落。</chinese>
+      <options>0.03 0.5</options>
+    </param>
+    <param name="BAT_LOW_THR" recordSha256="0653a385e31bc7eae7b393bd88981f57ad0095d07c1edf9bb0edd140b0db3c30" units="norm">
+      <english>Sets the threshold when the battery will be reported as low. This has to be higher than the critical threshold.</english>
+      <chinese>设置报告电量偏低的阈值。须高于严重低电量阈值。</chinese>
+      <options>0.12 0.5</options>
+    </param>
+    <param name="BAT_V_OFFS_CURR" recordSha256="36200f007b322df98edab90d333e166a07b07b73e7eb2f635ff7c0eb161771c8" units="">
+      <english>This offset will be subtracted before calculating the battery current based on the voltage.</english>
+      <chinese>根据电压计算电池电流前，会先减去此偏移量。</chinese>
+      <options />
     </param>
   </release>
   <release tag="v1.17.0" git="d6f12ad1c4f70ad3230afd7d86e971421e02fef4" target="px4_fmu-v6c_default" versionCode="17891583" vendorId="12677" productId="56" boardVersion="56" generalCrc="2178446244" parameterCrc="340718562" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.17.0/px4_fmu-v6c_default.px4" metadataSha256="8127425bb9b8d2a7f873661742f80633ba808270cc689eef0d0a57a1bd52ded8">
@@ -3530,6 +5064,294 @@ Note: certain drivers such as the GPS can determine the Baudrate automatically.<
 201: GPS 1
 202: GPS 2</options>
     </param>
+    <param name="BAT1_A_PER_V" recordSha256="70b35bf4591c64363dc5d07618b3654af37b63ded83788345a8acc5528bfc1b1" units="">
+      <english>The voltage seen by the ADC multiplied by this factor
+will determine the battery current. A value of -1 means to use
+the board default.</english>
+      <chinese>将 ADC 采样电压乘以此系数，得到电池电流。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_CAPACITY" recordSha256="b510f100d22a03a8d6560e7941b25eaa6ac766d8bc41ad689ad31b8513a71b31" units="mAh">
+      <english>Defines the capacity of battery 1 in mAh.</english>
+      <chinese>电池 1 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT1_I_CHANNEL" recordSha256="1f69ecf39b5d05eb305acb3a7908174e724d0682ae15b4efd4d563d23cd36847" units="">
+      <english>This parameter specifies the ADC channel used to monitor current of main power battery.
+A value of -1 means to use the board default.</english>
+      <chinese>用于监测主电源电池电流的 ADC 通道。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_I_OVERWRITE" recordSha256="9a251d7e3e0edf23fe79f6f3132516f04a21a00df80fe5c12ae2f3a891163f18" units="">
+      <english>This parameter allows to overwrite the current measured during
+idle (unarmed) state with a user-defined constant value (expressed in amperes).
+When the system is armed, the measured current is used. This is useful
+because on certain ESCs current measurements are inaccurate in case of no load.
+Negative values are ignored and will cause the measured current to be used.
+The default value of 0 disables the overwrite, in which case the measured value
+is always used.</english>
+      <chinese>空闲且未解锁时，可以用设定的恒定电流（单位为安培）替代实测值。解锁后使用实测电流。这适用于部分电调在空载时测量不准的情况。负值会被忽略，仍使用实测值。默认值 0 关闭替代，始终使用实测值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_N_CELLS" recordSha256="7a82e28634b879c722467b550de317cd0e89a7b338fec908814261e5a496928b" units="">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT1_R_INTERNAL" recordSha256="c1cee300dc132dbe1817cbf4d96b844a3edd9a5fa959025801e6277b2d390b7c" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT1_SOURCE" recordSha256="462cbc1a4b0c73a12d8cf620bf55df94f562af67ee7a009714ba4498de745f00" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module'
+means that measurements are expected to come from a power module. If the value is set to
+'External' then the system expects to receive mavlink battery status messages.
+If the value is set to 'ESCs', the battery information are taken from the esc_status message.
+This requires the ESC to provide both voltage as well as current.</english>
+      <chinese>选择电池数据来源。电源模块（Power Module）使用电源模块的测量值。外部（External）接收 MAVLink 电池状态消息。电调（ESCs）从 esc_status 消息获取电池信息，要求电调同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT1_V_CHANNEL" recordSha256="e086f921009e2cf3a9a8d09d956bc0f03a451c566e867ca7f3a535ebc30a59f0" units="">
+      <english>This parameter specifies the ADC channel used to monitor voltage of main power battery.
+A value of -1 means to use the board default. A value of -2 disables analog monitoring.
+This is useful when the FMU supports both analog and digital voltage monitoring and you want
+to use digital monitoring exclusively.</english>
+      <chinese>用于监测主电源电池电压的 ADC 通道。值为 -1 时使用板卡默认值，为 -2 时关闭模拟量监测。若 FMU 同时支持模拟和数字电压监测，这可用于只采用数字监测。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_CHARGED" recordSha256="a2799b50cd73cb73c5569ca37d36b92783dee2ba5d4df1a0dbd272dff4f72410" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full.
+For a more accurate estimate set this below the nominal voltage of e.g. 4.2V</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_DIV" recordSha256="d32afa4a7c3998d4caf6bf7baeefb1ce064c3f7ab7af771dd189e0edcd07d867" units="">
+      <english>This is the divider from battery 1 voltage to ADC voltage.
+If using e.g. Mauch power modules the value from the datasheet
+can be applied straight here. A value of -1 means to use
+the board default.</english>
+      <chinese>电池 1 电压到 ADC 输入电压的分压比。使用 Mauch 等电源模块时，可直接采用数据手册给出的值。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_EMPTY" recordSha256="63f97c81bff15529435566390137840ffe03c403f28e07200c7b3f8b04aa2bc8" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty.
+The voltage should be chosen above the steep dropoff at 3.5V. A typical
+lithium battery can only be discharged under high load down to 10% before
+it drops off to a voltage level damaging the cells.</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_A_PER_V" recordSha256="c7c269804f379456131d82c90531b968e5e37bf16daac2d52d041bceab359a38" units="">
+      <english>The voltage seen by the ADC multiplied by this factor
+will determine the battery current. A value of -1 means to use
+the board default.</english>
+      <chinese>将 ADC 采样电压乘以此系数，得到电池电流。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_CAPACITY" recordSha256="b8437b58d433cbaaad31f012158b259e7470384c3a0e1bd2a9151b44a52694ba" units="mAh">
+      <english>Defines the capacity of battery 2 in mAh.</english>
+      <chinese>电池 2 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT2_I_CHANNEL" recordSha256="da0c5bb7c57027a52eb4efc2fe6ddb54d41c27e92fd4fc80815cf553d9908866" units="">
+      <english>This parameter specifies the ADC channel used to monitor current of main power battery.
+A value of -1 means to use the board default.</english>
+      <chinese>用于监测主电源电池电流的 ADC 通道。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_I_OVERWRITE" recordSha256="d6195178ddd32e9bd6e33ae811f8ac13954395e1d2192b42f57fce3099ad5140" units="">
+      <english>This parameter allows to overwrite the current measured during
+idle (unarmed) state with a user-defined constant value (expressed in amperes).
+When the system is armed, the measured current is used. This is useful
+because on certain ESCs current measurements are inaccurate in case of no load.
+Negative values are ignored and will cause the measured current to be used.
+The default value of 0 disables the overwrite, in which case the measured value
+is always used.</english>
+      <chinese>空闲且未解锁时，可以用设定的恒定电流（单位为安培）替代实测值。解锁后使用实测电流。这适用于部分电调在空载时测量不准的情况。负值会被忽略，仍使用实测值。默认值 0 关闭替代，始终使用实测值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_N_CELLS" recordSha256="324df8113805385f937fd6c5943290808cc958b4b63c8382ec84e3a7ef758741" units="">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT2_R_INTERNAL" recordSha256="70b8e3b4632f59d9cf6396c8662e7d0cfd1bd7855498ba8ed2dc54f9b8032137" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT2_SOURCE" recordSha256="791b213d0730be95f05a90d446d4b2ea6ceed6f5f977440fd08da60a95af2482" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module'
+means that measurements are expected to come from a power module. If the value is set to
+'External' then the system expects to receive mavlink battery status messages.
+If the value is set to 'ESCs', the battery information are taken from the esc_status message.
+This requires the ESC to provide both voltage as well as current.</english>
+      <chinese>选择电池数据来源。电源模块（Power Module）使用电源模块的测量值。外部（External）接收 MAVLink 电池状态消息。电调（ESCs）从 esc_status 消息获取电池信息，要求电调同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT2_V_CHANNEL" recordSha256="1eb400f8d359766c0a89d3ce47514727362cd3224adee386c313cb6d3809bd62" units="">
+      <english>This parameter specifies the ADC channel used to monitor voltage of main power battery.
+A value of -1 means to use the board default. A value of -2 disables analog monitoring.
+This is useful when the FMU supports both analog and digital voltage monitoring and you want
+to use digital monitoring exclusively.</english>
+      <chinese>用于监测主电源电池电压的 ADC 通道。值为 -1 时使用板卡默认值，为 -2 时关闭模拟量监测。若 FMU 同时支持模拟和数字电压监测，这可用于只采用数字监测。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_CHARGED" recordSha256="f281043362736e91622775c822339a25da853fbee6d4606a893065bd1b76fa67" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full.
+For a more accurate estimate set this below the nominal voltage of e.g. 4.2V</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_DIV" recordSha256="a924c3afdd530611040cbc02019208d7ed022f066f2a13f2c9e1b04acb48b218" units="">
+      <english>This is the divider from battery 2 voltage to ADC voltage.
+If using e.g. Mauch power modules the value from the datasheet
+can be applied straight here. A value of -1 means to use
+the board default.</english>
+      <chinese>电池 2 电压到 ADC 输入电压的分压比。使用 Mauch 等电源模块时，可直接采用数据手册给出的值。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_EMPTY" recordSha256="d4ba6958aeb9b9e794329f92e139f6210c366c23e8b8e0d279e98dc539316251" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty.
+The voltage should be chosen above the steep dropoff at 3.5V. A typical
+lithium battery can only be discharged under high load down to 10% before
+it drops off to a voltage level damaging the cells.</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT3_CAPACITY" recordSha256="1b29a76c93c59159c334e655036104148a575cd5575b2cc0659ec4383f03e66a" units="mAh">
+      <english>Defines the capacity of battery 3 in mAh.</english>
+      <chinese>电池 3 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT3_N_CELLS" recordSha256="05ed8a71dc9eeaa6135478fe55c0b41a6d1d2b0b53b9ae109ac32d48dd6098d9" units="">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT3_R_INTERNAL" recordSha256="e56f8d961f3a8b4a73be0753fda746c4b6496e21d87fe6b785783698df452e15" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT3_SOURCE" recordSha256="99f2c75abdaa1c4062d254fca8f797b66f4f5a956159d3fcd72a6a3693dee8e1" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module'
+means that measurements are expected to come from a power module. If the value is set to
+'External' then the system expects to receive mavlink battery status messages.
+If the value is set to 'ESCs', the battery information are taken from the esc_status message.
+This requires the ESC to provide both voltage as well as current.</english>
+      <chinese>选择电池数据来源。电源模块（Power Module）使用电源模块的测量值。外部（External）接收 MAVLink 电池状态消息。电调（ESCs）从 esc_status 消息获取电池信息，要求电调同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT3_V_CHARGED" recordSha256="8bc0546a2d74513fd70e74394a576765af47b9b7cd010657a312875056e02d48" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full.
+For a more accurate estimate set this below the nominal voltage of e.g. 4.2V</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT3_V_EMPTY" recordSha256="878904afa7273efef11745a85a534e8eefa740b0b938a24b3a91e65d79381fb8" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty.
+The voltage should be chosen above the steep dropoff at 3.5V. A typical
+lithium battery can only be discharged under high load down to 10% before
+it drops off to a voltage level damaging the cells.</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT_ADC_CHANNEL" recordSha256="551fc81d919d425d2b0489280b8b414157b0736756fae58870e84a7ec2070be3" units="">
+      <english>This parameter is deprecated. Please use BAT1_I_CHANNEL</english>
+      <chinese>此参数已弃用，请使用 BAT1_I_CHANNEL。</chinese>
+      <options />
+    </param>
+    <param name="BAT_AVRG_CURRENT" recordSha256="bc610d1f9fe3272c0d259bc5cbc64f5297d271ba734daedbf6daa7d85a3b05b9" units="A">
+      <english>This value is used to initialize the in-flight average current estimation,
+which in turn is used for estimating remaining flight time and RTL triggering.</english>
+      <chinese>用此值初始化飞行中的平均电流估计，后续用于估算剩余飞行时间和判断是否触发返航（RTL）。</chinese>
+      <options>0.0 500.0</options>
+    </param>
+    <param name="BAT_CRIT_THR" recordSha256="10766c8519ab7ab1e52e0ba88cde19d9877ab301aa2525bbb14eb5724aae99d4" units="norm">
+      <english>Sets the threshold when the battery will be reported as critically low.
+This has to be lower than the low threshold. This threshold commonly
+will trigger RTL.</english>
+      <chinese>设置报告电量严重偏低的阈值。须低于低电量阈值，达到此阈值通常会触发返航（RTL）。</chinese>
+      <options>0.05 0.5</options>
+    </param>
+    <param name="BAT_EMERGEN_THR" recordSha256="5c263fb17534963274b99b9a0ad92a679151f228003382e0a52001a6177fd32e" units="norm">
+      <english>Sets the threshold when the battery will be reported as dangerously low.
+This has to be lower than the critical threshold. This threshold commonly
+will trigger landing.</english>
+      <chinese>设置报告电量危险偏低的阈值。须低于严重低电量阈值，达到此阈值通常会触发降落。</chinese>
+      <options>0.03 0.5</options>
+    </param>
+    <param name="BAT_LOW_THR" recordSha256="17c7a2962f2006f3a2663f6b6b872a78f05d641267c380dc5332d9401bb89496" units="norm">
+      <english>Sets the threshold when the battery will be reported as low.
+This has to be higher than the critical threshold.</english>
+      <chinese>设置报告电量偏低的阈值。须高于严重低电量阈值。</chinese>
+      <options>0.12 0.5</options>
+    </param>
+    <param name="BAT_V_OFFS_CURR" recordSha256="2639ea3b00cce9a677ecf2470f09f4c5a146cfd46c9daa4b7c34ff2c5729b86b" units="">
+      <english>This offset will be subtracted before calculating the battery
+current based on the voltage.</english>
+      <chinese>根据电压计算电池电流前，会先减去此偏移量。</chinese>
+      <options />
+    </param>
   </release>
   <release tag="v1.16.2" git="54f0455ffcd755534539a7cf33a09a20bf71d29d" target="px4_fmu-v6c_default" versionCode="17826559" vendorId="12677" productId="56" boardVersion="56" generalCrc="1348826035" parameterCrc="3124866315" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.2/px4_fmu-v6c_default.px4" metadataSha256="aae550f5ac41a265fd1c3538942475ddb9d892bcc32d0d935a1d8cb583368481">
     <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
@@ -3960,6 +5782,233 @@ Note: certain drivers such as the GPS can determine the Baudrate automatically.<
 103: TELEM 3
 201: GPS 1
 202: GPS 2</options>
+    </param>
+    <param name="BAT1_A_PER_V" recordSha256="226ae9e953a62d60585f25dce7b25ce127918e092ed060a91bb5eee4990739fe" units="">
+      <english>The voltage seen by the ADC multiplied by this factor will determine the battery current. A value of -1 means to use the board default.</english>
+      <chinese>将 ADC 采样电压乘以此系数，得到电池电流。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_CAPACITY" recordSha256="b510f100d22a03a8d6560e7941b25eaa6ac766d8bc41ad689ad31b8513a71b31" units="mAh">
+      <english>Defines the capacity of battery 1 in mAh.</english>
+      <chinese>电池 1 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT1_I_CHANNEL" recordSha256="16f3e30678fceb8153bb5d03136e691e1df0d0be3d49e79b9cf43ad61c6cb7ab" units="">
+      <english>This parameter specifies the ADC channel used to monitor current of main power battery. A value of -1 means to use the board default.</english>
+      <chinese>用于监测主电源电池电流的 ADC 通道。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_I_OVERWRITE" recordSha256="2e926068f36e001a7b013e4343a090c5ffd92be9fde1fa44e8c34c7d75909675" units="">
+      <english>This parameter allows to overwrite the current measured during idle (unarmed) state with a user-defined constant value (expressed in amperes). When the system is armed, the measured current is used. This is useful because on certain ESCs current measurements are inaccurate in case of no load. Negative values are ignored and will cause the measured current to be used. The default value of 0 disables the overwrite, in which case the measured value is always used.</english>
+      <chinese>空闲且未解锁时，可以用设定的恒定电流（单位为安培）替代实测值。解锁后使用实测电流。这适用于部分电调在空载时测量不准的情况。负值会被忽略，仍使用实测值。默认值 0 关闭替代，始终使用实测值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_N_CELLS" recordSha256="7a82e28634b879c722467b550de317cd0e89a7b338fec908814261e5a496928b" units="">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT1_R_INTERNAL" recordSha256="c1cee300dc132dbe1817cbf4d96b844a3edd9a5fa959025801e6277b2d390b7c" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT1_SOURCE" recordSha256="6683f532817765452844d813933bb811ef226fcfbad339384d2ebf72ed1f7a23" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages. If the value is set to 'ESCs', the battery information are taken from the esc_status message. This requires the ESC to provide both voltage as well as current.</english>
+      <chinese>选择电池数据来源。电源模块（Power Module）使用电源模块的测量值。外部（External）接收 MAVLink 电池状态消息。电调（ESCs）从 esc_status 消息获取电池信息，要求电调同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT1_V_CHANNEL" recordSha256="a47c9e7dc16d41483536eee5eda0d470e5c5dabcdd8cb61a90f5e376b8de73b8" units="">
+      <english>This parameter specifies the ADC channel used to monitor voltage of main power battery. A value of -1 means to use the board default.</english>
+      <chinese>用于监测主电源电池电压的 ADC 通道。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_CHARGED" recordSha256="100bcf140a3c9f398e162ede1e32ae9583f6928299a5f9687794de662ab6ef9b" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full. For a more accurate estimate set this below the nominal voltage of e.g. 4.2V</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_DIV" recordSha256="c18fc13eb512242ec19d9fbbf6ec5c2f79f448c98e8e38142a9fe50ab82dacb8" units="">
+      <english>This is the divider from battery 1 voltage to ADC voltage. If using e.g. Mauch power modules the value from the datasheet can be applied straight here. A value of -1 means to use the board default.</english>
+      <chinese>电池 1 电压到 ADC 输入电压的分压比。使用 Mauch 等电源模块时，可直接采用数据手册给出的值。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_EMPTY" recordSha256="54e6daa3a9246cf63988718680a98967dd879335507abc0a39219046baa63460" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen above the steep dropoff at 3.5V. A typical lithium battery can only be discharged under high load down to 10% before it drops off to a voltage level damaging the cells.</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_A_PER_V" recordSha256="17da2c9784f3df8115783d2d25361a951227e09747671b7356683a5db4704075" units="">
+      <english>The voltage seen by the ADC multiplied by this factor will determine the battery current. A value of -1 means to use the board default.</english>
+      <chinese>将 ADC 采样电压乘以此系数，得到电池电流。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_CAPACITY" recordSha256="b8437b58d433cbaaad31f012158b259e7470384c3a0e1bd2a9151b44a52694ba" units="mAh">
+      <english>Defines the capacity of battery 2 in mAh.</english>
+      <chinese>电池 2 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT2_I_CHANNEL" recordSha256="0d394fa5608bc89ca41b86899a052862b2f4deec29ac1092d741131115741c0b" units="">
+      <english>This parameter specifies the ADC channel used to monitor current of main power battery. A value of -1 means to use the board default.</english>
+      <chinese>用于监测主电源电池电流的 ADC 通道。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_I_OVERWRITE" recordSha256="8e8388ecee87c75d72f9459714ce172360fee05345ddbb037a9cc14fe6856d46" units="">
+      <english>This parameter allows to overwrite the current measured during idle (unarmed) state with a user-defined constant value (expressed in amperes). When the system is armed, the measured current is used. This is useful because on certain ESCs current measurements are inaccurate in case of no load. Negative values are ignored and will cause the measured current to be used. The default value of 0 disables the overwrite, in which case the measured value is always used.</english>
+      <chinese>空闲且未解锁时，可以用设定的恒定电流（单位为安培）替代实测值。解锁后使用实测电流。这适用于部分电调在空载时测量不准的情况。负值会被忽略，仍使用实测值。默认值 0 关闭替代，始终使用实测值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_N_CELLS" recordSha256="324df8113805385f937fd6c5943290808cc958b4b63c8382ec84e3a7ef758741" units="">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT2_R_INTERNAL" recordSha256="70b8e3b4632f59d9cf6396c8662e7d0cfd1bd7855498ba8ed2dc54f9b8032137" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT2_SOURCE" recordSha256="e0866374d7344a82664739329612fa8eeaf44ba00b0194f55d2c7e6180d4888e" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages. If the value is set to 'ESCs', the battery information are taken from the esc_status message. This requires the ESC to provide both voltage as well as current.</english>
+      <chinese>选择电池数据来源。电源模块（Power Module）使用电源模块的测量值。外部（External）接收 MAVLink 电池状态消息。电调（ESCs）从 esc_status 消息获取电池信息，要求电调同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT2_V_CHANNEL" recordSha256="81f56b404b6018587f30e3923e945969797f57b472216d1683206333356073f6" units="">
+      <english>This parameter specifies the ADC channel used to monitor voltage of main power battery. A value of -1 means to use the board default.</english>
+      <chinese>用于监测主电源电池电压的 ADC 通道。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_CHARGED" recordSha256="1b46f7b542d44908bacbde8d0fd39124d24d70858866b1418ed3a7615c3156ac" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full. For a more accurate estimate set this below the nominal voltage of e.g. 4.2V</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_DIV" recordSha256="3ccb436b61b49b71bd3f075a58679592688830fa608e865a810be5b998fe8344" units="">
+      <english>This is the divider from battery 2 voltage to ADC voltage. If using e.g. Mauch power modules the value from the datasheet can be applied straight here. A value of -1 means to use the board default.</english>
+      <chinese>电池 2 电压到 ADC 输入电压的分压比。使用 Mauch 等电源模块时，可直接采用数据手册给出的值。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_EMPTY" recordSha256="56cc7ba3ec82b73640aa47f5a1a09cb9545452db0bc173fc1d97d3697273ca11" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen above the steep dropoff at 3.5V. A typical lithium battery can only be discharged under high load down to 10% before it drops off to a voltage level damaging the cells.</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT3_CAPACITY" recordSha256="1b29a76c93c59159c334e655036104148a575cd5575b2cc0659ec4383f03e66a" units="mAh">
+      <english>Defines the capacity of battery 3 in mAh.</english>
+      <chinese>电池 3 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT3_N_CELLS" recordSha256="05ed8a71dc9eeaa6135478fe55c0b41a6d1d2b0b53b9ae109ac32d48dd6098d9" units="">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT3_R_INTERNAL" recordSha256="e56f8d961f3a8b4a73be0753fda746c4b6496e21d87fe6b785783698df452e15" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT3_SOURCE" recordSha256="1c0c8032399f20822e290ff37e31602007eb6536da3a9ff7ba0bed2a664651c5" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages. If the value is set to 'ESCs', the battery information are taken from the esc_status message. This requires the ESC to provide both voltage as well as current.</english>
+      <chinese>选择电池数据来源。电源模块（Power Module）使用电源模块的测量值。外部（External）接收 MAVLink 电池状态消息。电调（ESCs）从 esc_status 消息获取电池信息，要求电调同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT3_V_CHARGED" recordSha256="c8d25180e30ed5a3798381c927df30f03c41d5b94412fad5c59bf1ab6bec28bf" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full. For a more accurate estimate set this below the nominal voltage of e.g. 4.2V</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT3_V_EMPTY" recordSha256="e28fd5ac3234dca34aeadc36a3ee70b4bd929ababfa2ce40f3af7e85e03d1bd1" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen above the steep dropoff at 3.5V. A typical lithium battery can only be discharged under high load down to 10% before it drops off to a voltage level damaging the cells.</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT_ADC_CHANNEL" recordSha256="551fc81d919d425d2b0489280b8b414157b0736756fae58870e84a7ec2070be3" units="">
+      <english>This parameter is deprecated. Please use BAT1_I_CHANNEL</english>
+      <chinese>此参数已弃用，请使用 BAT1_I_CHANNEL。</chinese>
+      <options />
+    </param>
+    <param name="BAT_AVRG_CURRENT" recordSha256="6243215d81b06a3cfe2ce27daf4f52c92b640560c70eca106e5c079ccb7cdce1" units="A">
+      <english>This value is used to initialize the in-flight average current estimation, which in turn is used for estimating remaining flight time and RTL triggering.</english>
+      <chinese>用此值初始化飞行中的平均电流估计，后续用于估算剩余飞行时间和判断是否触发返航（RTL）。</chinese>
+      <options>0.0 500.0</options>
+    </param>
+    <param name="BAT_CRIT_THR" recordSha256="c05a76a687f539bd186658d4dd2c56c2d96b7af36bb7032f3c056ac2bf75b6ab" units="norm">
+      <english>Sets the threshold when the battery will be reported as critically low. This has to be lower than the low threshold. This threshold commonly will trigger RTL.</english>
+      <chinese>设置报告电量严重偏低的阈值。须低于低电量阈值，达到此阈值通常会触发返航（RTL）。</chinese>
+      <options>0.05 0.5</options>
+    </param>
+    <param name="BAT_EMERGEN_THR" recordSha256="45905fe5f05eaad9ed98d60afcf7fde52e2bd2b99a3871c57416113fec2f0dcc" units="norm">
+      <english>Sets the threshold when the battery will be reported as dangerously low. This has to be lower than the critical threshold. This threshold commonly will trigger landing.</english>
+      <chinese>设置报告电量危险偏低的阈值。须低于严重低电量阈值，达到此阈值通常会触发降落。</chinese>
+      <options>0.03 0.5</options>
+    </param>
+    <param name="BAT_LOW_THR" recordSha256="0653a385e31bc7eae7b393bd88981f57ad0095d07c1edf9bb0edd140b0db3c30" units="norm">
+      <english>Sets the threshold when the battery will be reported as low. This has to be higher than the critical threshold.</english>
+      <chinese>设置报告电量偏低的阈值。须高于严重低电量阈值。</chinese>
+      <options>0.12 0.5</options>
+    </param>
+    <param name="BAT_V_OFFS_CURR" recordSha256="36200f007b322df98edab90d333e166a07b07b73e7eb2f635ff7c0eb161771c8" units="">
+      <english>This offset will be subtracted before calculating the battery current based on the voltage.</english>
+      <chinese>根据电压计算电池电流前，会先减去此偏移量。</chinese>
+      <options />
     </param>
   </release>
   <release tag="v1.16.2" git="54f0455ffcd755534539a7cf33a09a20bf71d29d" target="px4_fmu-v6x_default" versionCode="17826559" vendorId="12677" productId="53" boardVersion="53" generalCrc="2464412558" parameterCrc="3642004195" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.2/px4_fmu-v6x_default.px4" metadataSha256="d62b945690588f361296b95161b76f3929360a2dd7cd65164bd1db85b8095347">
@@ -4463,6 +6512,233 @@ Note: certain drivers such as the GPS can determine the Baudrate automatically.<
 1500000: 1500000 8N1
 2000000: 2000000 8N1
 3000000: 3000000 8N1</options>
+    </param>
+    <param name="BAT1_A_PER_V" recordSha256="226ae9e953a62d60585f25dce7b25ce127918e092ed060a91bb5eee4990739fe" units="">
+      <english>The voltage seen by the ADC multiplied by this factor will determine the battery current. A value of -1 means to use the board default.</english>
+      <chinese>将 ADC 采样电压乘以此系数，得到电池电流。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_CAPACITY" recordSha256="b510f100d22a03a8d6560e7941b25eaa6ac766d8bc41ad689ad31b8513a71b31" units="mAh">
+      <english>Defines the capacity of battery 1 in mAh.</english>
+      <chinese>电池 1 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT1_I_CHANNEL" recordSha256="16f3e30678fceb8153bb5d03136e691e1df0d0be3d49e79b9cf43ad61c6cb7ab" units="">
+      <english>This parameter specifies the ADC channel used to monitor current of main power battery. A value of -1 means to use the board default.</english>
+      <chinese>用于监测主电源电池电流的 ADC 通道。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_I_OVERWRITE" recordSha256="2e926068f36e001a7b013e4343a090c5ffd92be9fde1fa44e8c34c7d75909675" units="">
+      <english>This parameter allows to overwrite the current measured during idle (unarmed) state with a user-defined constant value (expressed in amperes). When the system is armed, the measured current is used. This is useful because on certain ESCs current measurements are inaccurate in case of no load. Negative values are ignored and will cause the measured current to be used. The default value of 0 disables the overwrite, in which case the measured value is always used.</english>
+      <chinese>空闲且未解锁时，可以用设定的恒定电流（单位为安培）替代实测值。解锁后使用实测电流。这适用于部分电调在空载时测量不准的情况。负值会被忽略，仍使用实测值。默认值 0 关闭替代，始终使用实测值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_N_CELLS" recordSha256="7a82e28634b879c722467b550de317cd0e89a7b338fec908814261e5a496928b" units="">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT1_R_INTERNAL" recordSha256="c1cee300dc132dbe1817cbf4d96b844a3edd9a5fa959025801e6277b2d390b7c" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT1_SOURCE" recordSha256="6683f532817765452844d813933bb811ef226fcfbad339384d2ebf72ed1f7a23" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages. If the value is set to 'ESCs', the battery information are taken from the esc_status message. This requires the ESC to provide both voltage as well as current.</english>
+      <chinese>选择电池数据来源。电源模块（Power Module）使用电源模块的测量值。外部（External）接收 MAVLink 电池状态消息。电调（ESCs）从 esc_status 消息获取电池信息，要求电调同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT1_V_CHANNEL" recordSha256="a47c9e7dc16d41483536eee5eda0d470e5c5dabcdd8cb61a90f5e376b8de73b8" units="">
+      <english>This parameter specifies the ADC channel used to monitor voltage of main power battery. A value of -1 means to use the board default.</english>
+      <chinese>用于监测主电源电池电压的 ADC 通道。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_CHARGED" recordSha256="100bcf140a3c9f398e162ede1e32ae9583f6928299a5f9687794de662ab6ef9b" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full. For a more accurate estimate set this below the nominal voltage of e.g. 4.2V</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_DIV" recordSha256="c18fc13eb512242ec19d9fbbf6ec5c2f79f448c98e8e38142a9fe50ab82dacb8" units="">
+      <english>This is the divider from battery 1 voltage to ADC voltage. If using e.g. Mauch power modules the value from the datasheet can be applied straight here. A value of -1 means to use the board default.</english>
+      <chinese>电池 1 电压到 ADC 输入电压的分压比。使用 Mauch 等电源模块时，可直接采用数据手册给出的值。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT1_V_EMPTY" recordSha256="54e6daa3a9246cf63988718680a98967dd879335507abc0a39219046baa63460" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen above the steep dropoff at 3.5V. A typical lithium battery can only be discharged under high load down to 10% before it drops off to a voltage level damaging the cells.</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_A_PER_V" recordSha256="17da2c9784f3df8115783d2d25361a951227e09747671b7356683a5db4704075" units="">
+      <english>The voltage seen by the ADC multiplied by this factor will determine the battery current. A value of -1 means to use the board default.</english>
+      <chinese>将 ADC 采样电压乘以此系数，得到电池电流。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_CAPACITY" recordSha256="b8437b58d433cbaaad31f012158b259e7470384c3a0e1bd2a9151b44a52694ba" units="mAh">
+      <english>Defines the capacity of battery 2 in mAh.</english>
+      <chinese>电池 2 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT2_I_CHANNEL" recordSha256="0d394fa5608bc89ca41b86899a052862b2f4deec29ac1092d741131115741c0b" units="">
+      <english>This parameter specifies the ADC channel used to monitor current of main power battery. A value of -1 means to use the board default.</english>
+      <chinese>用于监测主电源电池电流的 ADC 通道。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_I_OVERWRITE" recordSha256="8e8388ecee87c75d72f9459714ce172360fee05345ddbb037a9cc14fe6856d46" units="">
+      <english>This parameter allows to overwrite the current measured during idle (unarmed) state with a user-defined constant value (expressed in amperes). When the system is armed, the measured current is used. This is useful because on certain ESCs current measurements are inaccurate in case of no load. Negative values are ignored and will cause the measured current to be used. The default value of 0 disables the overwrite, in which case the measured value is always used.</english>
+      <chinese>空闲且未解锁时，可以用设定的恒定电流（单位为安培）替代实测值。解锁后使用实测电流。这适用于部分电调在空载时测量不准的情况。负值会被忽略，仍使用实测值。默认值 0 关闭替代，始终使用实测值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_N_CELLS" recordSha256="324df8113805385f937fd6c5943290808cc958b4b63c8382ec84e3a7ef758741" units="">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT2_R_INTERNAL" recordSha256="70b8e3b4632f59d9cf6396c8662e7d0cfd1bd7855498ba8ed2dc54f9b8032137" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT2_SOURCE" recordSha256="e0866374d7344a82664739329612fa8eeaf44ba00b0194f55d2c7e6180d4888e" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages. If the value is set to 'ESCs', the battery information are taken from the esc_status message. This requires the ESC to provide both voltage as well as current.</english>
+      <chinese>选择电池数据来源。电源模块（Power Module）使用电源模块的测量值。外部（External）接收 MAVLink 电池状态消息。电调（ESCs）从 esc_status 消息获取电池信息，要求电调同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT2_V_CHANNEL" recordSha256="81f56b404b6018587f30e3923e945969797f57b472216d1683206333356073f6" units="">
+      <english>This parameter specifies the ADC channel used to monitor voltage of main power battery. A value of -1 means to use the board default.</english>
+      <chinese>用于监测主电源电池电压的 ADC 通道。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_CHARGED" recordSha256="1b46f7b542d44908bacbde8d0fd39124d24d70858866b1418ed3a7615c3156ac" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full. For a more accurate estimate set this below the nominal voltage of e.g. 4.2V</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_DIV" recordSha256="3ccb436b61b49b71bd3f075a58679592688830fa608e865a810be5b998fe8344" units="">
+      <english>This is the divider from battery 2 voltage to ADC voltage. If using e.g. Mauch power modules the value from the datasheet can be applied straight here. A value of -1 means to use the board default.</english>
+      <chinese>电池 2 电压到 ADC 输入电压的分压比。使用 Mauch 等电源模块时，可直接采用数据手册给出的值。值为 -1 时使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT2_V_EMPTY" recordSha256="56cc7ba3ec82b73640aa47f5a1a09cb9545452db0bc173fc1d97d3697273ca11" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen above the steep dropoff at 3.5V. A typical lithium battery can only be discharged under high load down to 10% before it drops off to a voltage level damaging the cells.</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT3_CAPACITY" recordSha256="1b29a76c93c59159c334e655036104148a575cd5575b2cc0659ec4383f03e66a" units="mAh">
+      <english>Defines the capacity of battery 3 in mAh.</english>
+      <chinese>电池 3 的容量，单位为 mAh。</chinese>
+      <options>-1.0 100000.0</options>
+    </param>
+    <param name="BAT3_N_CELLS" recordSha256="05ed8a71dc9eeaa6135478fe55c0b41a6d1d2b0b53b9ae109ac32d48dd6098d9" units="">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>所连接电池的电芯数。</chinese>
+      <options>0: Unknown
+1: 1S Battery
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT3_R_INTERNAL" recordSha256="e56f8d961f3a8b4a73be0753fda746c4b6496e21d87fe6b785783698df452e15" units="Ohm">
+      <english>If non-negative, then this will be used instead of the online estimated internal resistance.</english>
+      <chinese>值为非负数时，用该值代替实时估算的内阻。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT3_SOURCE" recordSha256="1c0c8032399f20822e290ff37e31602007eb6536da3a9ff7ba0bed2a664651c5" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages. If the value is set to 'ESCs', the battery information are taken from the esc_status message. This requires the ESC to provide both voltage as well as current.</english>
+      <chinese>选择电池数据来源。电源模块（Power Module）使用电源模块的测量值。外部（External）接收 MAVLink 电池状态消息。电调（ESCs）从 esc_status 消息获取电池信息，要求电调同时提供电压和电流。</chinese>
+      <options>-1: Disabled
+0: Power Module
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT3_V_CHARGED" recordSha256="c8d25180e30ed5a3798381c927df30f03c41d5b94412fad5c59bf1ab6bec28bf" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full. For a more accurate estimate set this below the nominal voltage of e.g. 4.2V</english>
+      <chinese>设定视为充满时的电池单节电压。原说明建议将此值设在标称电压（例如 4.2 V）以下，以改善估算。</chinese>
+      <options />
+    </param>
+    <param name="BAT3_V_EMPTY" recordSha256="e28fd5ac3234dca34aeadc36a3ee70b4bd929ababfa2ce40f3af7e85e03d1bd1" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen above the steep dropoff at 3.5V. A typical lithium battery can only be discharged under high load down to 10% before it drops off to a voltage level damaging the cells.</english>
+      <chinese>设定视为空电时的电池单节电压。此值应高于 3.5 V 处的陡降点。典型锂电池在高负载下只能放电至 10%，之后电压会迅速降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="BAT_ADC_CHANNEL" recordSha256="551fc81d919d425d2b0489280b8b414157b0736756fae58870e84a7ec2070be3" units="">
+      <english>This parameter is deprecated. Please use BAT1_I_CHANNEL</english>
+      <chinese>此参数已弃用，请使用 BAT1_I_CHANNEL。</chinese>
+      <options />
+    </param>
+    <param name="BAT_AVRG_CURRENT" recordSha256="6243215d81b06a3cfe2ce27daf4f52c92b640560c70eca106e5c079ccb7cdce1" units="A">
+      <english>This value is used to initialize the in-flight average current estimation, which in turn is used for estimating remaining flight time and RTL triggering.</english>
+      <chinese>用此值初始化飞行中的平均电流估计，后续用于估算剩余飞行时间和判断是否触发返航（RTL）。</chinese>
+      <options>0.0 500.0</options>
+    </param>
+    <param name="BAT_CRIT_THR" recordSha256="c05a76a687f539bd186658d4dd2c56c2d96b7af36bb7032f3c056ac2bf75b6ab" units="norm">
+      <english>Sets the threshold when the battery will be reported as critically low. This has to be lower than the low threshold. This threshold commonly will trigger RTL.</english>
+      <chinese>设置报告电量严重偏低的阈值。须低于低电量阈值，达到此阈值通常会触发返航（RTL）。</chinese>
+      <options>0.05 0.5</options>
+    </param>
+    <param name="BAT_EMERGEN_THR" recordSha256="45905fe5f05eaad9ed98d60afcf7fde52e2bd2b99a3871c57416113fec2f0dcc" units="norm">
+      <english>Sets the threshold when the battery will be reported as dangerously low. This has to be lower than the critical threshold. This threshold commonly will trigger landing.</english>
+      <chinese>设置报告电量危险偏低的阈值。须低于严重低电量阈值，达到此阈值通常会触发降落。</chinese>
+      <options>0.03 0.5</options>
+    </param>
+    <param name="BAT_LOW_THR" recordSha256="0653a385e31bc7eae7b393bd88981f57ad0095d07c1edf9bb0edd140b0db3c30" units="norm">
+      <english>Sets the threshold when the battery will be reported as low. This has to be higher than the critical threshold.</english>
+      <chinese>设置报告电量偏低的阈值。须高于严重低电量阈值。</chinese>
+      <options>0.12 0.5</options>
+    </param>
+    <param name="BAT_V_OFFS_CURR" recordSha256="36200f007b322df98edab90d333e166a07b07b73e7eb2f635ff7c0eb161771c8" units="">
+      <english>This offset will be subtracted before calculating the battery current based on the voltage.</english>
+      <chinese>根据电压计算电池电流前，会先减去此偏移量。</chinese>
+      <options />
     </param>
   </release>
 </px4ParameterDescriptions>

@@ -3859,6 +3859,14 @@ internal static class Program
             Check(baud.SearchText.Contains("波特率") && baud.Options.StartsWith("0: Auto\n50: 50 8N1", StringComparison.Ordinal) &&
                 release.Present("MAV_FWDEXTSP", true) == null,
                 "serial help preserves native option order and leaves external setpoint forwarding outside this batch");
+            var capacity = release.Present("BAT1_CAPACITY", true);
+            var battery = release.Present("BAT1_SOURCE", true);
+            Check(capacity.Units == "mAh" && capacity.SearchText.Contains("电池 1 的容量"),
+                "battery capacity is searchable in Chinese and keeps the official unit");
+            Check(battery.SearchText.Contains("电池数据来源") &&
+                battery.SearchText.Contains("INA226") == (item.Item1 == "v1.18.0") &&
+                battery.Description.StartsWith(release.Present("BAT1_SOURCE", false).Description, StringComparison.Ordinal),
+                "battery sources use the exact build and retain the older and modern source meanings");
             if (item.Item1 == "v1.16.0" || item.Item1 == "v1.16.2")
             {
                 Check(release.Present("SDLOG_MODE", true).SearchText.Contains("在上锁时停止") &&
