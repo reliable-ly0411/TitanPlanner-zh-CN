@@ -3017,7 +3017,9 @@ namespace MissionPlannerTests.Utilities
             {
                 ("Arm: Motors: Q_M_SPIN_MIN too high 0.35 > 0.3", (byte)2, (byte)1, "解锁：电机：Q_M_SPIN_MIN 0.35 过高（> 0.3）"),
                 ("Arm: Motors: MOT_SPIN_MIN too high 0.35 > 0.3", (byte)2, (byte)1, null),
-                ("PreArm: Motors: no SERVOx_FUNCTION set to Motor13", (byte)2, (byte)1, null),
+                ("PreArm: Motors: no SERVOx_FUNCTION set to Motor13", (byte)2, (byte)1,
+                    "解锁前：电机：未将任何 SERVOx_FUNCTION 设为 Motor13"),
+                ("PreArm: Motors: no SERVOx_FUNCTION set to Motor33", (byte)2, (byte)1, null),
             });
         });
 
@@ -3627,6 +3629,46 @@ namespace MissionPlannerTests.Utilities
             var english = Ekf2DiagnosticRows.Select(row => (row.Raw, row.Severity, row.Component, (string)null)).ToArray();
             CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x04050080, actualArchive, english);
             CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, version, actualArchive, english);
+        });
+
+        [TestMethod]
+        public void HigherMotorNumbersUseOnlyTheVerifiedArduPilot47Builds() => InCulture("zh-CN", () =>
+        {
+            const string raw = "Motors: no SERVOx_FUNCTION set to Motor";
+            const string caption = "电机：未将任何 SERVOx_FUNCTION 设为 Motor";
+            var positives = new[] { 13, 20, 29, 32 }.SelectMany(i => new[]
+            {
+                ("PreArm: " + raw + i, (byte)2, (byte)1, "解锁前：" + caption + i),
+                ("Arm: " + raw + i, (byte)2, (byte)1, "解锁：" + caption + i),
+            });
+            var negatives = new[]
+            {
+                ("PreArm: " + raw + "33", (byte)2, (byte)1, (string)null),
+                ("Arm: " + raw + "0", (byte)2, (byte)1, (string)null),
+                ("Arm: " + raw + "013", (byte)2, (byte)1, (string)null),
+                ("PreArm: " + raw, (byte)2, (byte)1, (string)null),
+                ("Arm: " + raw + "13", (byte)4, (byte)1, (string)null),
+                ("PreArm: " + raw + "32", (byte)2, (byte)42, (string)null),
+            };
+            var cases = positives.Concat(negatives).ToArray();
+            var builds = new (uint Version, string Hash)[]
+            {
+                (0x040700ff, "1511f271"),
+                (0x040701ff, "dbe79216"),
+                (0x040702ff, "fb773567"),
+                (0x040703ff, "d9c5097c"),
+            };
+            foreach (var build in builds)
+            {
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, build.Version, build.Hash, cases);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, build.Version, build.Hash, cases);
+            }
+
+            var english = positives.Select(row => (row.Item1, row.Item2, row.Item3, (string)null)).ToArray();
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040602ff, "1ebd4d99", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040703ff, "d9c5097d", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x04070380, "d9c5097c", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", english);
         });
 
         [TestMethod]
