@@ -45,6 +45,102 @@ internal static class ParameterTableProbe
             locale + ": stock view did not open enhanced resources or create exact-version store");
     }
 
+    static object WireBody(Assembly wire, string type, params object[] fields)
+    {
+        var definition = wire.GetType("MAVLink+" + type, true);
+        var body = Activator.CreateInstance(definition);
+        for (int i = 0; i < fields.Length; i += 2)
+            definition.GetField((string)fields[i]).SetValue(body, fields[i + 1]);
+        return body;
+    }
+
+    static object WirePacket(Assembly wire, object codec, string name, object data, uint system, byte component)
+    {
+        var id = Enum.Parse(wire.GetType("MAVLink+MAVLINK_MSG_ID", true), name);
+        var bytes = (byte[])codec.GetType().GetMethod("GenerateMAVLinkPacket20").Invoke(codec,
+            new object[] { id, data, false, system, component, -1, null, (byte)0 });
+        using (var stream = new MemoryStream(bytes))
+        {
+            var packet = codec.GetType().GetMethod("ReadPacket").Invoke(codec, new object[] { stream });
+            Check(packet != null, "MAVLink decoder accepts " + name);
+            if (name == "COMPONENT_INFORMATION")
+            {
+                Check(bytes[7] == 139 && bytes[8] == 1 && bytes[9] == 0 &&
+                    System.Text.Encoding.ASCII.GetString(bytes, 22, "mftp://etc/extras/component_general.json.xz".Length)
+                        == "mftp://etc/extras/component_general.json.xz",
+                    "legacy message 395 keeps the official URI payload offset");
+            }
+            return packet;
+        }
+    }
+
+    static object MatchedPx4Description(MethodInfo readIdentity, object vehicle)
+    {
+        var args = new object[] { vehicle, null, null };
+        readIdentity.Invoke(null, args);
+        return args[2];
+    }
+
+    static void CheckLegacyPx4Metadata(string root, Type viewType)
+    {
+        var wire = Assembly.LoadFrom(Path.Combine(root, "MAVLink.dll"));
+        var codec = Activator.CreateInstance(wire.GetType("MAVLink+MavlinkParse", true));
+        var readIdentity = viewType.GetMethod("ReadDescriptionIdentity", BindingFlags.Static | BindingFlags.NonPublic);
+        var vehicleType = readIdentity.GetParameters()[0].ParameterType;
+        var add = vehicleType.GetMethod("addPacket");
+        var uri = new byte[100];
+        System.Text.Encoding.ASCII.GetBytes("mftp://etc/extras/component_general.json.xz").CopyTo(uri, 0);
+        var identity = new[]
+        {
+            Tuple.Create("v1.12.1", 17564159u, new byte[] { 0, 0, 0, 113, 86, 253, 130, 22 }, 2507002820u),
+            Tuple.Create("v1.12.2", 17564415u, new byte[] { 0, 0, 0, 13, 47, 81, 11, 186 }, 374758088u),
+            Tuple.Create("v1.12.3", 17564671u, new byte[] { 0, 0, 0, 102, 218, 24, 137, 46 }, 1565369812u)
+        };
+        foreach (var build in identity)
+        {
+            using (var vehicle = (IDisposable)Activator.CreateInstance(vehicleType, new object[] { null, 0u, (byte)0 }))
+            {
+                var state = vehicleType.GetField("cs").GetValue(vehicle);
+                var firmware = state.GetType().GetField("firmware");
+                firmware.SetValue(state, Enum.Parse(firmware.FieldType, "PX4"));
+                var version = WireBody(wire, "mavlink_autopilot_version_t",
+                    "flight_sw_version", build.Item2, "flight_custom_version", build.Item3,
+                    "board_version", 53u, "vendor_id", (ushort)12677, "product_id", (ushort)53,
+                    "os_custom_version", new byte[8], "middleware_custom_version", new byte[8], "uid2", new byte[18]);
+                add.Invoke(vehicle, new[] { WirePacket(wire, codec, "AUTOPILOT_VERSION", version, 31, 1) });
+                Check(MatchedPx4Description(readIdentity, vehicle) == null, build.Item1 + ": absent metadata keeps English");
+                var metadata = WireBody(wire, "mavlink_component_information_t",
+                    "general_metadata_file_crc", build.Item4, "general_metadata_uri", uri,
+                    "peripherals_metadata_uri", new byte[100]);
+                var wrongComponent = WirePacket(wire, codec, "COMPONENT_INFORMATION", metadata, 31, 2);
+                add.Invoke(vehicle, new[] { wrongComponent });
+                Check(MatchedPx4Description(readIdentity, vehicle) == null, build.Item1 + ": wrong component keeps English");
+                var match = WirePacket(wire, codec, "COMPONENT_INFORMATION", metadata, 31, 1);
+                add.Invoke(vehicle, new[] { match });
+                var release = MatchedPx4Description(readIdentity, vehicle);
+                Check(release != null && ((string)Property(release, "Key")).StartsWith(build.Item1 + "/"),
+                    build.Item1 + ": exact legacy metadata selects the catalog");
+                var row = release.GetType().GetMethod("Present").Invoke(release, new object[] { "SDLOG_UTC_OFFSET", true });
+                Check(((string)Property(row, "SearchText")).Contains("协调世界时") &&
+                    (string)Property(row, "Units") == "min" && (string)Property(row, "Options") == "-1000 1000",
+                    build.Item1 + ": bilingual help retains its official unit and range");
+                metadata.GetType().GetField("general_metadata_file_crc").SetValue(metadata, build.Item4 ^ 1u);
+                add.Invoke(vehicle, new[] { WirePacket(wire, codec, "COMPONENT_INFORMATION", metadata, 31, 1) });
+                Check(MatchedPx4Description(readIdentity, vehicle) == null, build.Item1 + ": wrong CRC keeps English");
+                add.Invoke(vehicle, new[] { match });
+                version.GetType().GetField("flight_sw_version").SetValue(version, build.Item2 ^ 0x100u);
+                add.Invoke(vehicle, new[] { WirePacket(wire, codec, "AUTOPILOT_VERSION", version, 31, 1) });
+                Check(MatchedPx4Description(readIdentity, vehicle) == null, build.Item1 + ": wrong patch keeps English");
+                version.GetType().GetField("flight_sw_version").SetValue(version, build.Item2);
+                add.Invoke(vehicle, new[] { WirePacket(wire, codec, "AUTOPILOT_VERSION", version, 31, 1) });
+                var current = WireBody(wire, "mavlink_component_metadata_t",
+                    "file_crc", build.Item4 ^ 1u, "uri", uri);
+                add.Invoke(vehicle, new[] { WirePacket(wire, codec, "COMPONENT_METADATA", current, 31, 1) });
+                Check(MatchedPx4Description(readIdentity, vehicle) == null, build.Item1 + ": newer metadata retains precedence");
+            }
+        }
+    }
+
     [STAThread]
     static int Main(string[] args)
     {
@@ -75,6 +171,7 @@ internal static class ParameterTableProbe
             var viewType = main.GetType("MissionPlanner.GCSViews.ConfigurationView.ConfigRawParams", true);
             foreach (var locale in new[] { "en-US", "zh-Hans", "zh-TW", "zh-SG", "ja-JP" })
                 CheckStockLocale(viewType, locale);
+            CheckLegacyPx4Metadata(root, viewType);
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
             using (var form = new Form()) using (var view = (Control)Activator.CreateInstance(viewType))
             {
