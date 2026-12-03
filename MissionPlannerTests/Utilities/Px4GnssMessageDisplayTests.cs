@@ -1672,6 +1672,36 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void Px4ModernArmDisarmParameterDisplayRequiresCompleteSourceText()
+        {
+            const string raw = "Unsupported ARM_DISARM param: -2.125\t";
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            var hash = new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 };
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0x010e00ff, hash: hash);
+                replay.CompleteStatusText(raw, critical, 3250);
+                replay.CompleteStatusText(raw.TrimEnd('\t'), critical, 3251);
+                replay.CompleteStatusText(raw.Replace("2.125", "2.12"), critical, 3252);
+                replay.CompleteStatusText(raw.Replace("2.125", "3.125"), MAV_SEVERITY.WARNING, 3253);
+                replay.CompleteStatusText(raw, critical, 3254, component: 42);
+                Assert.AreEqual("不支持的 ARM_DISARM 参数：-2.125", replay.Suffix(0));
+                for (int i = 1; i <= 3; i++)
+                    Assert.IsNull(replay.Suffix(i));
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                Assert.AreEqual(raw, replay.Receiver.MAVlist[1, 1].cs.messages[0].message);
+            }
+
+            using (var replay = new Replay())
+            {
+                hash[7] ^= 1;
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0x010e00ff, hash: hash);
+                replay.CompleteStatusText(raw, critical, 3250);
+                Assert.IsNull(replay.Suffix(0));
+            }
+        }
+
+        [TestMethod]
         public void Px4HistoricalFixedCivilianNoticesRetainSourceSpellingAndFullFrames()
         {
             const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;

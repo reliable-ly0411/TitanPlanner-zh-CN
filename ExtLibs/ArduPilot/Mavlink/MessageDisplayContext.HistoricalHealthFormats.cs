@@ -1132,6 +1132,16 @@ namespace MissionPlanner
                 (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): over voltage\. Land now! \t"),
                     "ESC{0}: over voltage. Land now! \t"),
             }),
+            // Commander emits CRITICAL with three fractional digits and a trailing tab.
+            (new uint[]
+            {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00, 0x010f01, 0x010f02,
+                0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002, 0x011100, 0x011200,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"Unsupported ARM_DISARM param: (-?(?:0|[1-9][0-9]*)\.[0-9]{3})\t"),
+                    "Unsupported ARM_DISARM param: {0}\t"),
+            }),
         };
 
         private static Regex ExactHistoricalFormat(string pattern)
