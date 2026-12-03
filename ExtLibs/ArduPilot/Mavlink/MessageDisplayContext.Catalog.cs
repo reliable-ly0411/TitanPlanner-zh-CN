@@ -1195,6 +1195,7 @@ namespace MissionPlanner
                 HistoricalPx4LinkReplayTranslation(state, raw, severity) ??
                 HistoricalPx4LpeReplayTranslation(state, raw, severity) ??
                 HistoricalPx4EstimatorReplayTranslation(state, raw, severity) ??
+                Px4SensorVoterReplayTranslation(state, raw, severity) ??
                 HistoricalPx4HealthReplayTranslation(state, raw, severity);
             if (diagnosticNotice != null)
                 return diagnosticNotice;
@@ -1213,8 +1214,7 @@ namespace MissionPlanner
                     Px413DistanceReplayTranslation(state, raw, severity);
 
             if (severity == (byte)MAVLink.MAV_SEVERITY.EMERGENCY)
-                return Px4SensorVoterReplayTranslation(state, raw, severity) ??
-                    Px4HardwareStorageReplayTranslation(state, raw, severity);
+                return Px4HardwareStorageReplayTranslation(state, raw, severity);
 
             if (state.Heartbeat != Family.Px4 || (state.Version != 6 && state.Version != 2) ||
                 raw == null || !IsPx4SystemHealthSource(state))
@@ -1497,6 +1497,7 @@ namespace MissionPlanner
         private const string Px4SeptentrioLoggingStream = "Septentrio: Logging stream should be different from main stream";
         private const string Px4SeptentrioInternalLogging = "Septentrio: Failed to configure receiver internal logging";
         private const string Px4SeptentrioDevicePaths = "Septentrio: Device paths must be different";
+        private const string Px4SeptentrioBaudKey = "Septentrio: Baud rate {0} is unsupported, falling back to default {1}";
         private static readonly Regex Px4SeptentrioBaud = new Regex(
             @"\ASeptentrio: Baud rate (-?(?:0|[1-9][0-9]{0,9})) is unsupported, falling back to default (230400)\z",
             RegexOptions.CultureInvariant);
@@ -1540,8 +1541,7 @@ namespace MissionPlanner
             var baud = Px4SeptentrioBaud.Match(raw);
             return baud.Success && int.TryParse(baud.Groups[1].Value, NumberStyles.AllowLeadingSign,
                 CultureInfo.InvariantCulture, out _)
-                ? ReviewedFormat("Septentrio: Baud rate {0} is unsupported, falling back to default {1}",
-                    baud.Groups[1].Value, baud.Groups[2].Value)
+                ? ReviewedFormat(Px4SeptentrioBaudKey, baud.Groups[1].Value, baud.Groups[2].Value)
                 : null;
         }
 

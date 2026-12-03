@@ -198,7 +198,10 @@ namespace MissionPlannerTests.Utilities
                     ("Critical battery\t", release.Level, release.Legacy ? null : "电池电量极低"),
                     ("Emergency battery level\t", MAV_SEVERITY.EMERGENCY,
                         release.Legacy ? null : "电池电量已达到紧急水平"),
-                    ("Battery 1 disconnected\t", MAV_SEVERITY.CRITICAL, release.Legacy ? null : "1 号电池已断开"),
+                    // 1.15.4 BatteryChecks sends the same complete CRITICAL body for battery 1.
+                    ("Battery 1 disconnected\t", MAV_SEVERITY.CRITICAL, "1 号电池已断开"),
+                    ("Battery 1 disconnected", MAV_SEVERITY.CRITICAL, null),
+                    ("Battery 1 disconnected\t", MAV_SEVERITY.WARNING, null),
                     ("Battery 2 disconnected\t", MAV_SEVERITY.CRITICAL, "2 号电池已断开"),
                     ("Battery 3 disconnected\t", MAV_SEVERITY.CRITICAL, "3 号电池已断开"),
                     ("Battery 4 disconnected\t", MAV_SEVERITY.CRITICAL, release.HasFourth ? "4 号电池已断开" : null),
@@ -375,12 +378,27 @@ namespace MissionPlannerTests.Utilities
 
             const string low = "Low battery\t";
             var rcHash = new byte[] { 0, 0, 0, 0x79, 0x12, 0x20, 0xcb, 0x94 };
+            // RC2 and the clean 1.16.1 build share the fixed BatteryChecks source.
+            foreach (uint version in new[] { 0x011001c0u, 0x011001ffu })
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: version, hash: rcHash);
+                replay.Status(low, MAV_SEVERITY.EMERGENCY, 1247);
+                replay.Status(low, MAV_SEVERITY.CRITICAL, 1248);
+                replay.Status(low.TrimEnd('\t'), MAV_SEVERITY.EMERGENCY, 1249);
+                Assert.AreEqual("电池电量低", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+            }
+
             var vendorHash = (byte[])hash1160.Clone();
             vendorHash[0] = 1;
             var unsupportedSources = new[]
             {
-                (MAV_AUTOPILOT.PX4, MAV_TYPE.FIXED_WING, 0x011001c0u, rcHash),
-                (MAV_AUTOPILOT.PX4, MAV_TYPE.FIXED_WING, 0x011001ffu, rcHash),
+                (MAV_AUTOPILOT.PX4, MAV_TYPE.FIXED_WING, 0x01100180u, rcHash),
+                (MAV_AUTOPILOT.PX4, MAV_TYPE.FIXED_WING, 0x011001c0u, hash1160),
                 (MAV_AUTOPILOT.PX4, MAV_TYPE.FIXED_WING, 0x011000ffu, rcHash),
                 (MAV_AUTOPILOT.PX4, MAV_TYPE.FIXED_WING, 0x011000ffu, vendorHash),
                 (MAV_AUTOPILOT.PX4, MAV_TYPE.VTOL_DUOROTOR, 0x011000ffu, hash1160),
@@ -2049,7 +2067,11 @@ namespace MissionPlannerTests.Utilities
                         ("Battery 4: under voltage. \t", MAV_SEVERITY.EMERGENCY, null),
                         ("Battery 4: under voltage. Reduce throttle \t", MAV_SEVERITY.EMERGENCY, null),
                         ("Battery 4: unknown.  \t", MAV_SEVERITY.EMERGENCY, null),
-                        ("ESC1: over current.  \t", MAV_SEVERITY.EMERGENCY, null),
+                        // Both releases emit two spaces with an empty ESC action before the final tab.
+                        ("ESC1: over current.  \t", MAV_SEVERITY.EMERGENCY, "电调 1：过流。"),
+                        ("ESC1: over current. \t", MAV_SEVERITY.EMERGENCY, null),
+                        ("ESC1: over current.  ", MAV_SEVERITY.EMERGENCY, null),
+                        ("ESC1: over current.  \t", MAV_SEVERITY.WARNING, null),
                     };
                     foreach (var fault in faults)
                     for (int battery = 1; battery <= 4; battery++)
@@ -2319,6 +2341,17 @@ namespace MissionPlannerTests.Utilities
                 (Raw: "[logger] " + path + "\t", Level: MAV_SEVERITY.INFO,
                     Chinese: "[logger] 准备打开日志文件：" + path)).ToArray(), nonReplayType: MAV_TYPE.QUADROTOR);
 
+            // The source-pinned logger fallback admits the encrypted or replayed suffixes on the reviewed airframes.
+            var fallbackPaths = new[]
+            {
+                "/fs/microsd/log/sess001/log100.ulge",
+                "/fs/microsd/log/sess001/log100_replayed.ulg",
+            };
+            AssertPx4ReplayNotices(fallbackPaths.Select(path =>
+                (Raw: "[logger] " + path + "\t", Level: MAV_SEVERITY.INFO,
+                    Chinese: "[logger] 准备打开日志文件：" + path)).ToArray(), nonReplayType: MAV_TYPE.QUADROTOR,
+                replayTypes: new[] { MAV_TYPE.FIXED_WING, MAV_TYPE.QUADROTOR });
+
             using (var replay = new Replay())
             {
                 replay.Prove();
@@ -2328,9 +2361,9 @@ namespace MissionPlannerTests.Utilities
                     "/fs/microsd/log/sess00001/log100.ulg",
                     "/fs/microsd/log/sess65536/log100.ulg",
                     "/fs/microsd/log/sess001/log099.ulg",
-                    "/fs/microsd/log/sess001/log100.ulge",
+                    "/fs/microsd/log/sess001/log100.ulgef",
                     "/fs/microsd/log/sess001/notice.ulg",
-                    "/fs/microsd/log/sess001/log100_replayed.ulg",
+                    "/fs/microsd/log/sess001/log100_replay.ulg",
                 };
                 var rows = replay.Receiver.MAVlist[1, 1].cs.messages;
                 for (int i = 0; i < unknownPaths.Length; i++)
@@ -2611,14 +2644,14 @@ namespace MissionPlannerTests.Utilities
         }
 
         private static void AssertPx4ReplayNotices((string Raw, MAV_SEVERITY Level, string Chinese)[] notices,
-            MAV_TYPE nonReplayType = MAV_TYPE.TRICOPTER)
+            MAV_TYPE nonReplayType = MAV_TYPE.TRICOPTER, MAV_TYPE[] replayTypes = null)
         {
             var releases = new[]
             {
                 (Version: 0x011100ffu, Hash: Px4Hash),
                 (Version: 0x011200ffu, Hash: new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 }),
             };
-            var types = new[]
+            var types = replayTypes ?? new[]
             {
                 MAV_TYPE.FIXED_WING, MAV_TYPE.QUADROTOR, MAV_TYPE.HEXAROTOR, MAV_TYPE.OCTOROTOR, MAV_TYPE.TRICOPTER,
             };
@@ -2938,13 +2971,16 @@ namespace MissionPlannerTests.Utilities
                     (string.Format(CultureInfo.InvariantCulture, angle, -1), critical),
                     (string.Format(CultureInfo.InvariantCulture, angle, "045"), critical),
                     (string.Format(CultureInfo.InvariantCulture, angle, 45), MAV_SEVERITY.WARNING),
-                    ("Please check orientations and recalibrate", critical),
+                    ("Please check orientations and recalibrate", MAV_SEVERITY.WARNING),
+                    ("Please check orientations and recalibrate.", critical),
                 };
                 for (int index = 0; index < rejected.Length; index++)
                 {
                     replay.CompleteStatusText(rejected[index].Item1, rejected[index].Item2, (ushort)(3090 + index));
-                    Assert.IsNull(replay.Suffix(index + 1));
+                    Assert.IsNull(replay.Suffix(index + 1), rejected[index].Item1);
                 }
+                replay.Status("Please check orientations and recalibrate", critical, 3099);
+                Assert.AreEqual("请检查罗盘安装方向并重新校准", replay.Suffix(rows.Count - 1));
                 replay.CompleteStatusText(longText, critical, 3100, component: 42);
                 Assert.IsNull(replay.Suffix(0, component: 42));
                 replay.CompleteStatusText(longText, critical, 3101, system: 2);
@@ -2977,7 +3013,8 @@ namespace MissionPlannerTests.Utilities
                     (string.Format(CultureInfo.InvariantCulture, angle, 45), critical, "预检失败：罗盘读数相差 45°"),
                     (string.Format(CultureInfo.InvariantCulture, angle, 180), critical, "预检失败：罗盘读数相差 180°"),
                     (string.Format(CultureInfo.InvariantCulture, angle, 181), critical, null),
-                    ("Please check orientations and recalibrate", critical, null),
+                    ("Please check orientations and recalibrate", critical, "请检查罗盘安装方向并重新校准"),
+                    ("Please check orientations and recalibrate", info, null),
                     ("Preflight Fail: distance sensor 0 missing", critical, null),
                     ("Preflight Fail: no valid data from distance sensor 0", critical, null),
                     ("Preflight Fail: Compass 0 fault", critical, null),
@@ -3008,6 +3045,16 @@ namespace MissionPlannerTests.Utilities
                 Assert.IsNull(replay.Suffix(0, component: 42));
             }
 
+            var hash120 = new byte[] { 0, 0, 0, 0x03, 0xec, 0xe8, 0x24, 0x95 };
+            // The newly pinned 1.12.0 build already emits this CRITICAL magnetometerCheck notice.
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010c00ff, hash: hash120);
+                replay.Status(compassFault, critical, 3231);
+                replay.Status(compassFault, info, 3232);
+                Assert.AreEqual("预检失败：罗盘 0 故障", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+            }
             var exact = releases[2];
             var vendorHash = (byte[])exact.Hash.Clone();
             vendorHash[0] = 1;
@@ -3018,7 +3065,7 @@ namespace MissionPlannerTests.Utilities
             {
                 badHash.Prove(version: exact.Version, hash: releases[0].Hash);
                 vendor.Prove(version: exact.Version, hash: vendorHash);
-                unverifiedRelease.Prove(version: 0x010c00ff, hash: new byte[] { 0, 0, 0, 0x03, 0xec, 0xe8, 0x24, 0x95 });
+                unverifiedRelease.Prove(version: 0x010c00c0, hash: hash120);
                 unsupportedAirframe.Prove(vehicle: MAV_TYPE.HEXAROTOR, version: exact.Version, hash: exact.Hash);
                 foreach (var replay in new[] { badHash, vendor, unverifiedRelease, unsupportedAirframe })
                 {
@@ -3076,7 +3123,7 @@ namespace MissionPlannerTests.Utilities
                     ("Primary compass not found", critical, "未找到主罗盘"),
                     ("Primary accelerometer not found", critical, "未找到主加速度计"),
                     ("Primary gyro not found", critical, "未找到主陀螺仪"),
-                    (primaryBaro, critical, null),
+                    (primaryBaro, critical, release.Series <= 10 ? "主气压计无法工作" : null),
                     (numberedCompass, critical, release.CompassHasDevice ? null : "预检失败：罗盘 3 未校准"),
                     (deviceCompass, critical, release.CompassHasDevice ? "预检失败：罗盘 3（设备 ID 1601050）未校准" : null),
                     (compassGeneric, critical, release.Series == 9 ? "预检失败：罗盘传感器读数不一致" : null),
@@ -3088,7 +3135,8 @@ namespace MissionPlannerTests.Utilities
                     ("Preflight Fail: Compass #3 0601050 uncalibrated", critical, null),
                     ("Preflight Fail: Compasses 181° inconsistent", critical, null),
                     ("Preflight Fail: Accel Sensor 0 missing", critical, null),
-                    ("Please check orientations and recalibrate", critical, null),
+                    ("Please check orientations and recalibrate", critical,
+                        release.Series >= 10 ? "请检查罗盘安装方向并重新校准" : null),
                     ("Preflight Advice: Gyros inconsistent - Check Cal", critical, null),
                 };
                 for (int index = 0; index < cases.Length; index++)
@@ -3531,6 +3579,7 @@ namespace MissionPlannerTests.Utilities
         {
             const string missing = "Preflight Fail: ekf2 missing data";
             const string missingChinese = "飞行前检查失败：EKF2 缺少数据";
+            const string strongInterference = "Preflight Fail: Strong magnetic interference";
             var common = new[]
             {
                 (Raw: missing, Chinese: missingChinese),
@@ -3546,7 +3595,7 @@ namespace MissionPlannerTests.Utilities
                 (Version: 0x011100ffu, Hash: Px4Hash, Extra: new[]
                 {
                     (Raw: "Preflight Fail: heading estimate not stable", Chinese: "飞行前检查失败：航向估计不稳定"),
-                    (Raw: "Preflight Fail: Strong magnetic interference", Chinese: "飞行前检查失败：强磁干扰"),
+                    (Raw: strongInterference, Chinese: "飞行前检查失败：强磁干扰"),
                 }),
                 (Version: 0x011200ffu, Hash: new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 }, Extra: new[]
                 {
@@ -3578,7 +3627,11 @@ namespace MissionPlannerTests.Utilities
                     foreach (var other in releases[1 - version].Extra)
                     {
                         replay.Status(other.Raw, MAV_SEVERITY.CRITICAL, (ushort)(2020 + state.messages.Count));
-                        Assert.IsNull(replay.Suffix(state.messages.Count - 1));
+                        // The 1.18.0 source still emits this CRITICAL variant. Of these airframes, fixed wing has the new replay fallback.
+                        bool coveredByReplayFallback = release.Version == 0x011200ffu &&
+                            vehicle == MAV_TYPE.FIXED_WING && other.Raw == strongInterference;
+                        Assert.AreEqual(coveredByReplayFallback ? other.Chinese : null,
+                            replay.Suffix(state.messages.Count - 1), $"{release.Version:X8}/{vehicle}: {other.Raw}");
                     }
                     CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-Hans");
                     Assert.IsNull(replay.Suffix(0));
@@ -3832,7 +3885,15 @@ namespace MissionPlannerTests.Utilities
                     replay.Prove(vehicle: MAV_TYPE.FIXED_WING, system: 2);
                     replay.Status(head, MAV_SEVERITY.CRITICAL, 363, system: 2);
                     replay.Status(tail, MAV_SEVERITY.CRITICAL, 363, sequence: 1, system: 2);
-                    Assert.IsNull(replay.Suffix(0, system: 2));
+                    // The separately proven stock fixed wing uses the display-only estimator fallback.
+                    Assert.AreEqual(thresholdTranslation, replay.Suffix(0, system: 2));
+                    var otherState = replay.Receiver.MAVlist[2, 1].cs;
+                    Assert.AreEqual(otherState.messageHigh, otherState.messageHighDisplay);
+                    replay.Prove(vehicle: MAV_TYPE.FIXED_WING, system: 3, sendVersion: false);
+                    replay.Status(head, MAV_SEVERITY.CRITICAL, 364, system: 3);
+                    replay.Status(tail, MAV_SEVERITY.CRITICAL, 364, sequence: 1, system: 3);
+                    Assert.IsNull(replay.Suffix(0, system: 3));
+                    Assert.IsFalse(speaker.Accepted.Skip(4).Contains(thresholdTranslation));
                     replay.Status(head, MAV_SEVERITY.CRITICAL, 364, component: 2);
                     replay.Status(tail, MAV_SEVERITY.CRITICAL, 364, sequence: 1, component: 2);
                     Assert.IsNull(replay.Suffix(0, component: 2));

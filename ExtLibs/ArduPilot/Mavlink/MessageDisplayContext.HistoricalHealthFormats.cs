@@ -816,7 +816,7 @@ namespace MissionPlanner
             }, new (byte, Regex, string)[]
             {
                 (2, ExactHistoricalFormat(@"Septentrio: Baud rate ((?!(?:0|38400|57600|115200|230400|460800|500000|576000|921600|1000000|1500000) is unsupported)(?:0|-?[1-9][0-9]{0,9})) is unsupported, falling back to default (230400)"),
-                    "Septentrio: Baud rate {0} is unsupported, falling back to default {1}"),
+                    Px4SeptentrioBaudKey),
             }),
             (new uint[]
             {
@@ -1179,7 +1179,12 @@ namespace MissionPlanner
                     var match = format.Pattern.Match(raw);
                     if (match.Success)
                     {
-                        var translation = ReviewedNumericFormat(format.Key, match);
+                        // The sender formats a signed int. The lexical rule also excludes supported rates.
+                        var translation = format.Key == Px4SeptentrioBaudKey
+                            ? Px4SeptentrioBaudTranslation(raw)
+                            : ReviewedNumericFormat(format.Key, match);
+                        if (translation == null)
+                            return null;
                         return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
                     }
                 }
