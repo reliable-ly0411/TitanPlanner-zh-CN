@@ -554468,8 +554468,7 @@
       "parameter": "TECS_HDEM_TCONST",
       "field": "Description",
       "versions": [
-        "4.7.1",
-        "4.7.3"
+        "4.7.1"
       ],
       "english": "This sets the time constant of the low pass filter that is applied to the height demand input when bit 0 of TECS_OPTIONS is not selected.",
       "englishSha256": "714f5f0369731b4ccf11cae121fd826108b79695c7635823c60db112db91054d",
@@ -714755,8 +714754,7 @@
         "4.4.0",
         "4.4.1",
         "4.4.2",
-        "4.4.3",
-        "4.4.4"
+        "4.4.3"
       ],
       "english": "This is the altitude below which the wings are held level for TAKEOFF and AUTO modes. Below this altitude, roll demand is restricted to LEVEL_ROLL_LIMIT. Normal-flight roll restriction resumes above TKOFF_LVL_ALT*2 or TKOFF_ALT, whichever is lower. Roll limits are scaled while between those altitudes for a smooth transition.",
       "englishSha256": "bf8e7ee3d77918b64dadf33792c418dead60a98f0d90734259e73aff558bbdc4",
@@ -739817,8 +739815,7 @@
         "4.5.7",
         "4.6.2",
         "4.6.3",
-        "4.7.1",
-        "4.7.3"
+        "4.7.1"
       ],
       "english": "Enable ground control station telemetry failsafe. When enabled the Rover will execute the FS_ACTION when it fails to receive MAVLink heartbeat packets for FS_TIMEOUT seconds.",
       "englishSha256": "629e7425bd32fe478aab51572eeecb9ab1d95c5fd4ab18440c33ce657e686a55",
@@ -793631,8 +793628,7 @@
       "parameter": "RCMAP_FORWARD",
       "field": "Description",
       "versions": [
-        "4.7.1",
-        "4.7.3"
+        "4.7.1"
       ],
       "english": "Forward channel number. This is useful when you have a RC transmitter that can't change the channel order easily. Forward is normally on channel 5, but you can move it to any channel with this parameter. Reboot is required for changes to take effect.",
       "englishSha256": "d9b6911162202e2979b39b6075a485dc9c29b955af820724f1c40ac7fd08c4b9",
@@ -793644,8 +793640,7 @@
       "parameter": "RCMAP_LATERAL",
       "field": "Description",
       "versions": [
-        "4.7.1",
-        "4.7.3"
+        "4.7.1"
       ],
       "english": "Lateral channel number. This is useful when you have a RC transmitter that can't change the channel order easily. Lateral is normally on channel 6, but you can move it to any channel with this parameter. Reboot is required for changes to take effect.",
       "englishSha256": "784f2948993af9c346f1813e1863a24a800ac70f4f283d6f2fb7a8ae3a992841",
