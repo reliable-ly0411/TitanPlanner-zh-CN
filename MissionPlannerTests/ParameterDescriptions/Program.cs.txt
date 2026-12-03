@@ -3476,7 +3476,14 @@ internal static class Program
             Check(release.Present("SDLOG_BACKEND", true).Options == "0 3\nbit 0: SD card logging\nbit 1: Mavlink logging" &&
                 release.Present("SDLOG_MODE", true).Options.Split('\n').Select(v => v.Split(':')[0])
                     .SequenceEqual(new[] { "0", "1", "2", "3", "4" }), "original bits and enum order are preserved");
-            Check(release.Present("SDLOG_PROFILE", true) == null, "an unreviewed field uses the original app's English");
+            var profile = release.Present("SDLOG_PROFILE", true);
+            var originalProfile = release.Present("SDLOG_PROFILE", false);
+            Check(profile.SearchText.Contains("日志分析") &&
+                profile.Description.StartsWith(originalProfile.Description + "\n\n中文说明：\n", StringComparison.Ordinal) &&
+                profile.Options == originalProfile.Options && profile.Options.StartsWith("0 4095\n", StringComparison.Ordinal) &&
+                profile.Options.EndsWith("bit 11: High rate sensors", StringComparison.Ordinal),
+                "reviewed logging profiles preserve English, the range and the complete original bit list");
+            Check(release.Present("MIS_COMMAND_TOUT", true) == null, "held parameter help follows the original English path");
         }
         Check(release117.Present("SDLOG_DIRS_MAX", true).SearchText.Contains("300 MB") &&
             release118.Present("SDLOG_DIRS_MAX", true).SearchText.Contains("每次开始记日志"),
