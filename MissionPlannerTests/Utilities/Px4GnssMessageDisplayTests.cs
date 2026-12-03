@@ -702,8 +702,55 @@ namespace MissionPlannerTests.Utilities
             }
             using (var replay = new Replay(mavlink1: true))
             {
-                replay.Prove(version: 0x011001c0, hash: modernHash);
+                replay.Prove(version: 0x011001c1, hash: modernHash);
                 replay.Status("Preflight Fail: Gyro Sensor 0 missing", critical, 0);
+                Assert.IsNull(replay.Suffix(0));
+            }
+        }
+
+        [TestMethod]
+        public void Px4Published1161ReleaseCandidateMatchesItsActualIdentityInReplay()
+        {
+            const string raw = "Preflight Fail: Gyro Sensor 0 missing";
+            const string suffix = "预检失败：缺少陀螺仪传感器 0";
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            var hash = new byte[] { 0, 0, 0, 0x79, 0x12, 0x20, 0xcb, 0x94 };
+
+            foreach (var version in new[] { 0x011001c0u, 0x011001ffu })
+            foreach (var airframe in new[] { MAV_TYPE.QUADROTOR, MAV_TYPE.FIXED_WING })
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: airframe, version: version, hash: hash);
+                replay.Status(raw, critical, 1);
+                replay.Status(raw, critical, 2, component: 42);
+                replay.Status(raw, MAV_SEVERITY.WARNING, 3);
+                replay.Status("Preflight Fail: Gyro Sensor 0", critical, 4);
+                Assert.AreEqual(suffix, replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                Assert.AreEqual(raw, state.messages[0].message);
+                Assert.AreEqual((byte)critical, state.messages[0].severity);
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+            }
+
+            var wrongCommit = (byte[])hash.Clone();
+            wrongCommit[7] ^= 1;
+            var vendor = (byte[])hash.Clone();
+            vendor[0] = 1;
+            foreach (var (version, fingerprint) in new[]
+            {
+                (0x011001c0u, wrongCommit),
+                (0x011001c0u, vendor),
+                (0x011001c1u, hash),
+                (0x01100100u, hash),
+            })
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: version, hash: fingerprint);
+                replay.Status(raw, critical, 5);
                 Assert.IsNull(replay.Suffix(0));
             }
         }

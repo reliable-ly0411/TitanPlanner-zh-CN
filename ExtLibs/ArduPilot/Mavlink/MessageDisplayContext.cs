@@ -191,7 +191,8 @@ namespace MissionPlanner
             (0x010f01ffu, 0x93eef0c787000000UL, Px4SourceSensorProfile.Modern), // 1.15.1
             (0x010f02ffu, 0x4817c0618a000000UL, Px4SourceSensorProfile.Modern), // 1.15.2
             (0x010f03ffu, 0x8017135965000000UL, Px4SourceSensorProfile.Modern), // 1.15.3
-            (0x011001ffu, 0x94cb201279000000UL, Px4SourceSensorProfile.Modern), // 1.16.1
+            (0x011001ffu, 0x94cb201279000000UL, Px4SourceSensorProfile.Modern), // 1.16.1 (clean tagged build)
+            (0x011001c0u, 0x94cb201279000000UL, Px4SourceSensorProfile.Modern), // 1.16.1-rc2 (published FMUv6C/FMUv6X artifacts)
         };
 
         private static int FindPx4SourcePinnedRelease(uint version, byte[] hash)
