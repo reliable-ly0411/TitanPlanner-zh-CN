@@ -1241,6 +1241,32 @@ namespace MissionPlannerTests.Utilities
         });
 
         [TestMethod]
+        public void OfficialCopterAndPlaneImuArmingFailuresAreListOnly() => InCulture("zh-CN", () =>
+        {
+            (string Raw, byte Severity, byte Component, string Display)[] cases =
+            {
+                ("PreArm: Gyros not healthy", 2, 1, "解锁前：陀螺仪状态异常"),
+                ("Arm: Gyros not healthy", 2, 1, "解锁：陀螺仪状态异常"),
+                ("PreArm: Gyros not calibrated", 2, 1, "解锁前：陀螺仪未校准"),
+                ("Arm: Gyros not calibrated", 2, 1, "解锁：陀螺仪未校准"),
+                ("PreArm: Accels not healthy", 2, 1, "解锁前：加速度计状态异常"),
+                ("Arm: Accels not healthy", 2, 1, "解锁：加速度计状态异常"),
+                ("PreArm: Accels calibrated requires reboot", 2, 1, "解锁前：加速度计已校准，需重启飞控"),
+                ("Arm: Accels calibrated requires reboot", 2, 1, "解锁：加速度计已校准，需重启飞控"),
+                ("PreArm: Gyros not healthy", 7, 1, null),
+                ("Arm: Accels not healthy", 2, 42, null),
+                ("Arm: Gyros not calibrated.", 2, 1, null),
+            };
+            foreach (var vehicle in new[] { MAVLink.MAV_TYPE.QUADROTOR, MAVLink.MAV_TYPE.FIXED_WING })
+            {
+                CheckDisplayPlayback(vehicle, 0x040702ff, "fb773567", cases);
+                CheckDisplayPlayback(vehicle, 0x040703ff, "d9c5097c", cases);
+            }
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097d",
+                new[] { ("Arm: Gyros not healthy", (byte)2, (byte)1, (string)null) });
+        });
+
+        [TestMethod]
         public void LinuxSimulatorShowsNativeImuAndLoggingCheckDiagnostics() => InCulture("zh-CN", () =>
         {
             const uint dev = 0x04080000;
