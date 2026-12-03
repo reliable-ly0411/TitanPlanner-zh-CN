@@ -1241,6 +1241,81 @@ namespace MissionPlannerTests.Utilities
         });
 
         [TestMethod]
+        public void SimulatorDisplayReusesSourceMatchedStatusOnRegisteredIdentities() => InCulture("zh-CN", () =>
+        {
+            const string raw = "LTC2946: Failed to configure device";
+            (string Raw, byte Severity, byte Component, string Display)[] cases =
+            {
+                (raw, 4, 1, "LTC2946：设备配置失败"),
+                (raw, 2, 1, null),
+                (raw, 4, 42, null),
+            };
+            var builds = new[] { (0x040703ffu, "7881f752"), (0x04080000u, "fe7540b4"), (0x04080000u, "373b86e8") };
+            foreach (var (version, hash) in builds)
+            foreach (var vehicle in new[]
+            {
+                MAVLink.MAV_TYPE.QUADROTOR, MAVLink.MAV_TYPE.HELICOPTER,
+                MAVLink.MAV_TYPE.FIXED_WING, MAVLink.MAV_TYPE.GROUND_ROVER,
+            })
+                CheckDisplayPlayback(vehicle, version, hash, cases);
+
+            var untranslated = new[] { (raw, (byte)4, (byte)1, (string)null) };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x04080000, "373b86e9", untranslated);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x04080080, "fe7540b4", untranslated);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "7881f752", untranslated);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x04080000, "fe7540b4", new[]
+            {
+                ("Arm: Gyros not healthy", (byte)2, (byte)1, "解锁：陀螺仪状态异常"),
+            });
+            InCulture("zh-Hans", () =>
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "7881f752", untranslated));
+        });
+
+        [TestMethod]
+        public void HelicopterDisplayUsesNativeRotorAndAutotuneStatusOnly() => InCulture("zh-CN", () =>
+        {
+            const string overspeed = "Governor Fault: Rotor Overspeed";
+            const string dwell = "AutoTune: Dwell";
+            const string oldFeedForward = "AutoTune: ff=0.250000";
+            const MAVLink.MAV_TYPE heli = MAVLink.MAV_TYPE.HELICOPTER;
+            (string Raw, byte Severity, byte Component, string Display)[] early =
+            {
+                ("Autorotation Stopped", 2, 1, "自转已结束"),
+                (oldFeedForward, 6, 1, "自动调参：前馈增益=0.250000"),
+                (overspeed, 4, 1, "调速器故障：旋翼转速过高"),
+                (overspeed, 2, 1, null),
+                (overspeed, 4, 42, null),
+            };
+            CheckDisplayPlayback(heli, 0x040400ff, "502702df", early);
+
+            (string Raw, byte Severity, byte Component, string Display)[] current =
+            {
+                (dwell, 6, 1, "自动调参：保持测试频率"),
+                ("AutoTune: Roll Rate D Up", 6, 1, "自动调参：横滚，提高角速度 D"),
+                (overspeed, 4, 1, "调速器故障：旋翼转速过高"),
+                ("Runup Complete", 5, 1, "旋翼升速完成"),
+                (oldFeedForward, 6, 1, null),
+            };
+            CheckDisplayPlayback(heli, 0x040702ff, "fb773567", current);
+            CheckDisplayPlayback(heli, 0x040703ff, "7881f752", current);
+            CheckDisplayPlayback(heli, 0x04080000, "fe7540b4", current);
+            CheckDisplayPlayback(heli, 0x04080000, "373b86e8", current);
+            CheckDisplayPlayback(heli, 0x04080000, "fe7540b4", new[]
+            {
+                ("AROT: Entry Phase", (byte)6, (byte)1, "自转降落：进入阶段"),
+                ("PreArm: AROT: RPM1 not enabled", (byte)2, (byte)1, "解锁前：自转降落：RPM 1 未启用"),
+                ("Arm: Motors: H_RSC_AROT_RUNUP must be > H_RSC_AROT_RAMP",
+                    (byte)2, (byte)1, "解锁：电机：H_RSC_AROT_RUNUP 必须大于 H_RSC_AROT_RAMP"),
+                ("Motor Test: Disabled on heli", (byte)2, (byte)1, "电机测试：直升机不支持此功能"),
+            });
+
+            var untranslated = new[] { (overspeed, (byte)4, (byte)1, (string)null) };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "7881f752", untranslated);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "7881f752", untranslated);
+            CheckDisplayPlayback(heli, 0x040703ff, "7881f753", untranslated);
+        });
+
+        [TestMethod]
         public void OfficialCopterAndPlaneImuArmingFailuresAreListOnly() => InCulture("zh-CN", () =>
         {
             (string Raw, byte Severity, byte Component, string Display)[] cases =
@@ -1804,7 +1879,7 @@ namespace MissionPlannerTests.Utilities
         });
 
         [TestMethod]
-        public void StatusTextCatalogLimitsEkf2ToAuditedLegacyBuilds() => InCulture("zh-CN", () =>
+        public void StatusTextCatalogLimitsEkf2ToAuditedSubBuilds() => InCulture("zh-CN", () =>
         {
             CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040000ff, "799ac6f7", new[]
             {
@@ -1813,6 +1888,10 @@ namespace MissionPlannerTests.Utilities
                 ("NavEKF2: lane switch -1", (byte)2, (byte)1, null),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097c", new[]
+            {
+                ("NavEKF2: lane switch 1", (byte)2, (byte)1, "NavEKF2：已切换至通道 1"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097d", new[]
             {
                 ("NavEKF2: lane switch 1", (byte)2, (byte)1, (string)null),
             });

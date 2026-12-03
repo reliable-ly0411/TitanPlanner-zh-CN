@@ -860,6 +860,14 @@
     <value>解锁原因：模式设置命令</value>
     <comment>"ARMED by set mode command"</comment>
   </data>
+  <data name="41b1d28f8e80161d90f99a012aae9dcc7b7b98f5bea1ce79808a00c6fb07301c" xml:space="preserve">
+    <value>自转降落：进入阶段</value>
+    <comment>"AROT: Entry Phase"</comment>
+  </data>
+  <data name="999acc4e1ea760c6eade6611b4aa3f98ff24e294afc9cace423c6ac41ad4026e" xml:space="preserve">
+    <value>自转降落：滑翔阶段</value>
+    <comment>"AROT: Glide Phase"</comment>
+  </data>
   <data name="fe544888c0bc13104c061daf68011e1a91373b5147e11b61d295a0ad24623c2c" xml:space="preserve">
     <value>AROT：已着陆</value>
     <comment>"AROT: Landed"</comment>
@@ -3117,6 +3125,10 @@
     <value>解锁：电机：H_GYR_GAIN_ACRO 超出范围</value>
     <comment>"Arm: Motors: H_GYR_GAIN_ACRO out of range"</comment>
   </data>
+  <data name="a4e9886829558a1121f0763a52ee4b3cb73f2bfe42399ee0b44fa02d23da0576" xml:space="preserve">
+    <value>解锁：电机：H_RSC_AROT_RUNUP 必须大于 H_RSC_AROT_RAMP</value>
+    <comment>"Arm: Motors: H_RSC_AROT_RUNUP must be &gt; H_RSC_AROT_RAMP"</comment>
+  </data>
   <data name="fc882d58f6078db945efe95856b5fbde834c8c7e7b1538431293d7f733e025f5" xml:space="preserve">
     <value>解锁：电机：H_RSC_CRITICAL 超出范围</value>
     <comment>"Arm: Motors: H_RSC_CRITICAL out of range"</comment>
@@ -4626,6 +4638,10 @@
     <value>自动调参：角度 P={0} 调参加速度={1} 最大加速度={2}</value>
     <comment>"AutoTune: angle_p={0} tune_accel={1} max_accel={2}"</comment>
   </data>
+  <data name="0d6d7b89f43726a390ea54962003e3deebaece9cf24cfaa8c46e8c0238aeac10" xml:space="preserve">
+    <value>自动调参：前馈增益={0}</value>
+    <comment>"AutoTune: ff={0}"</comment>
+  </data>
   <data name="8fbdcd84888dc7231f2a50f3b50d1859df20ec81ff795119d99d54dff1c77c72" xml:space="preserve">
     <value>自动调参：频率={0} 增益={1}</value>
     <comment>"AutoTune: freq={0} gain={1}"</comment>
@@ -4677,6 +4693,10 @@
   <data name="6e7ea81c79b6476ce67ea7347f17fba6cac1238eaf47a78eab254e1f08b01827" xml:space="preserve">
     <value>自动调参：角速度 P={0}</value>
     <comment>"AutoTune: rate_p={0}"</comment>
+  </data>
+  <data name="a654002de368b7d2d25313a1e15536e458ab24278ebdd33c9ea654e481bfc0d4" xml:space="preserve">
+    <value>自动调参：目标角速度={0} 实际角速度={1} 指令={2}</value>
+    <comment>"AutoTune: target={0} rotation={1} command={2}"</comment>
   </data>
   <data name="f09fd45b892d8e9461cbe3d7e9123cea0f158df07655db312283106de2c5f1f4" xml:space="preserve">
     <value>自动调参：未知步骤</value>
@@ -4769,6 +4789,14 @@
   <data name="720d7d63c5dfa12702e8ca26dc6c2491d6616b987d911c03d1270350a29bbb84" xml:space="preserve">
     <value>直升机自转降落</value>
     <comment>"Autorotate"</comment>
+  </data>
+  <data name="6b528ecbbc9bcd54b7a283e07ed670e4de03b59538dbf2b1fa28fa5ce94dc019" xml:space="preserve">
+    <value>自转</value>
+    <comment>"Autorotation"</comment>
+  </data>
+  <data name="fb973c915c71540f0f59d56f9eaab301e7e6c4b3e80279ae53c3fdd3a46069f4" xml:space="preserve">
+    <value>自转已结束</value>
+    <comment>"Autorotation Stopped"</comment>
   </data>
   <data name="b225c65f5bed7e9dfddc1ce9291a09243ae9f2b34b2c1f50446d0b406cdcff7b" xml:space="preserve">
     <value>已开始自转降落</value>
@@ -12108,6 +12136,22 @@ Ctrl+O 从文件加载</value>
   <data name="fd2a7ffde8d5e260fed2aa2a860f0d407b65af269488b202cba37bb68668e961" xml:space="preserve">
     <value>GoPro 正在录像，无法切换模式</value>
     <comment>"GoPro recording, can't change modes"</comment>
+  </data>
+  <data name="b4aa70a5a8ef474f2e5b84ce43637e09283dbbec4fd29c8ad91dcd16267c0967" xml:space="preserve">
+    <value>调速器已接合</value>
+    <comment>"Governor Engaged"</comment>
+  </data>
+  <data name="6a7eb163f2490d032f7efd2dabae479c1b146e9fd96ebfe1c2cff6a2535d737e" xml:space="preserve">
+    <value>旋翼升速结束时调速器未能接合</value>
+    <comment>"Governor Failed to Engage when Runup Completed"</comment>
+  </data>
+  <data name="0ee277cca95ff8dd30c5eb740102d2352782e0f8f0293689e3d4d43f4d270f48" xml:space="preserve">
+    <value>调速器故障：旋翼转速过高</value>
+    <comment>"Governor Fault: Rotor Overspeed"</comment>
+  </data>
+  <data name="8d4a2b379d09b03168d5342c21e908782f74cfadf50c2cc12e56a32b03a579d2" xml:space="preserve">
+    <value>调速器故障：旋翼转速过低</value>
+    <comment>"Governor Fault: Rotor Underspeed"</comment>
   </data>
   <data name="a4968cf388a5a76d852f92c47dfc381048a65f3524d6c0360fbf86685d41907e" xml:space="preserve">
     <value>调速器设置</value>
@@ -23527,6 +23571,10 @@ VLAN 标记</value>
     <value>解锁前：电机：H_GYR_GAIN_ACRO 超出范围</value>
     <comment>"PreArm: Motors: H_GYR_GAIN_ACRO out of range"</comment>
   </data>
+  <data name="09bcf388e8ce2eda5445f47dcd368badb427ff37d7f96a2350c4c16dac3ca08e" xml:space="preserve">
+    <value>解锁前：电机：H_RSC_AROT_RUNUP 必须大于 H_RSC_AROT_RAMP</value>
+    <comment>"PreArm: Motors: H_RSC_AROT_RUNUP must be &gt; H_RSC_AROT_RAMP"</comment>
+  </data>
   <data name="71e87f19278801bc38441b7acf7b27e7e9a880d1fae4aba7a8e69eddaf470344" xml:space="preserve">
     <value>解锁前：电机：H_RSC_CRITICAL 超出范围</value>
     <comment>"PreArm: Motors: H_RSC_CRITICAL out of range"</comment>
@@ -26039,6 +26087,18 @@ VLAN 标记</value>
     <value>转速传感器 2 读数（rpm）</value>
     <comment>"RPM sensor 2 speed (rpm)"</comment>
   </data>
+  <data name="545f270ee78fc6c031302eb1e16e1a3971385ee453f9ca7b094ca5669121f4b0" xml:space="preserve">
+    <value>旋翼调速：自转已结束</value>
+    <comment>"RSC: Autorotation Stopped"</comment>
+  </data>
+  <data name="a52c869de64a09fae6f73e1c8e1020a1a3835d656be231c70eac611cd13cc072" xml:space="preserve">
+    <value>旋翼调速：正在退出自转</value>
+    <comment>"RSC: Bailing Out"</comment>
+  </data>
+  <data name="0f112e3174757be757e637d9b12a81cd295a04fd06ddccd8a63e6abb4d3e8ef6" xml:space="preserve">
+    <value>旋翼调速：正在自转</value>
+    <comment>"RSC: In Autorotation"</comment>
+  </data>
   <data name="6228ad50af741992aa0b3884bf63944e9c33d7088976ac728540daca4d75f7a0" xml:space="preserve">
     <value>RTCM 基站 </value>
     <comment>"RTCM Base "</comment>
@@ -27128,6 +27188,10 @@ gps_point：跟踪单个地面点</value>
   <data name="59598999e35f744b10573aba810bcd2e8b5080acd562c22961040625231ec731" xml:space="preserve">
     <value>正在运行中文分支 {0}。请到本分支发布页面检查更新。</value>
     <comment>"Running Chinese fork {0}. Check this fork’s Releases for updates."</comment>
+  </data>
+  <data name="9d8fbfbdd7cfa96a69fec9885612397aa781ddbe40d555ab26f8c1ca0fce5eab" xml:space="preserve">
+    <value>旋翼升速完成</value>
+    <comment>"Runup Complete"</comment>
   </data>
   <data name="802868b4f1cea84991a0f7f5625b8a21fd431e9fee8f2e90a7ca15f2466fdf6f" xml:space="preserve">
     <value>加速至工作转速（秒）</value>
@@ -31954,6 +32018,10 @@ Acc：当前测定位置的精度
     <value>启动直升机涡轮发动机</value>
     <comment>"Turbine Start(heli)"</comment>
   </data>
+  <data name="f91bb87e613217a3757b2edecbe3bb607eec65fa63667c5b62c5fb568781d129" xml:space="preserve">
+    <value>涡轮发动机正在启动</value>
+    <comment>"Turbine startup"</comment>
+  </data>
   <data name="42451242dcab506de4cdd06093a94bab34e6cb045abcf86a6d4608f9f1b8d004" xml:space="preserve">
     <value>转弯直径（45 度倾斜）：</value>
     <comment>"Turn Dia (at 45d):"</comment>
@@ -34267,6 +34335,10 @@ http://www.magnetic-declination.com/</value>
   <data name="40fe1c398c79766543a4263b34c11830078db1debcf8cf83fafdf29007ff5116" xml:space="preserve">
     <value>油门类型 {0} 无效</value>
     <comment>"bad throttle type {0}"</comment>
+  </data>
+  <data name="7a17a96c1a2840a2ab4a491654a28d50198a91c25b3b229201d3d8d2a3313597" xml:space="preserve">
+    <value>正在退出自转</value>
+    <comment>"bailing_out"</comment>
   </data>
   <data name="41764411e56ede37a7d147fb1d4e5b8a6bacf18b65268d7cd9d5d2dd81acd1fc" xml:space="preserve">
     <value>气压计故障</value>
