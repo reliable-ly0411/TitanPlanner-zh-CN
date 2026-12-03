@@ -18,6 +18,7 @@ FIELDS = {
     "compass_number": ("[1-3]", "2"),
     "barometer_instance": ("[1-3]", "2"),
     "log_file_io_operation": (r"(?:disk_space_avail|write|close|fsync)", "write"),
+    "rc_aux_channel": (r"(?:[1-9]|1[0-6])", "8"),
     "arming_channel": (r"(?:[1-9]|[12][0-9]|3[0-2])", "2"),
     "button_pin_index": ("[1-4]", "2"),
     "relay_instance": (r"(?:1[0-6]|[1-9])", "2"),

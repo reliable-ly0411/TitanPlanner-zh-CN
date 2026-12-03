@@ -886,7 +886,8 @@
     [47, 48, 49, 50, 150, 151, 156],
     [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 150, 151, 156],
     [150, 151, 156],
-    [30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 150, 151, 156]
+    [30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 150, 151, 156],
+    [42]
   ],
   "display_rules": [
     {"severity": 2, "format": "Arm: Safety Switch", "build_set": 291, "sources": ["ArduCopter/AP_Arming.cpp", "ArduCopter/AP_Arming_Copter.cpp"]},
@@ -4290,6 +4291,25 @@
     {"severity": 6, "format": "AROT: Landed", "build_set": 411, "sources": ["ArduCopter/mode_autorotate.cpp"], "vehicle_type": "HELICOPTER"},
     {"severity": 6, "format": "AutoTune: ff=%f", "build_set": 217, "sources": ["libraries/AC_AutoTune/AC_AutoTune_Heli.cpp"], "vehicle_type": "HELICOPTER"},
     {"severity": 6, "format": "AutoTune: target=%f rotation=%f command=%f", "build_set": 217, "sources": ["libraries/AC_AutoTune/AC_AutoTune_Heli.cpp"], "vehicle_type": "HELICOPTER"},
-    {"severity": 6, "format": "Turbine startup", "build_set": 407, "sources": ["libraries/AP_Motors/AP_MotorsHeli_RSC.cpp"], "vehicle_type": "HELICOPTER"}
+    {"severity": 6, "format": "Turbine startup", "build_set": 407, "sources": ["libraries/AP_Motors/AP_MotorsHeli_RSC.cpp"], "vehicle_type": "HELICOPTER"},
+    {"severity": 6, "format": "Initialising ArduPilot", "build_set": 413, "sources": ["libraries/AP_Vehicle/AP_Vehicle.cpp"], "vehicle_type": "QUADROTOR"},
+    {"severity": 6, "format": "ArduPilot Ready", "build_set": 413, "sources": ["libraries/AP_Vehicle/AP_Vehicle.cpp"], "vehicle_type": "QUADROTOR"},
+    {"severity": 2, "format": "PreArm: AHRS: waiting for home", "build_set": 413, "sources": ["libraries/AP_Arming/AP_Arming.cpp"], "vehicle_type": "QUADROTOR"},
+    {"severity": 2, "format": "PreArm: waiting for terrain data", "build_set": 413, "sources": ["libraries/AP_Arming/AP_Arming.cpp"], "vehicle_type": "QUADROTOR"},
+    {"severity": 2, "format": "PreArm: Gyros inconsistent", "build_set": 413, "sources": ["libraries/AP_Arming/AP_Arming.cpp"], "vehicle_type": "QUADROTOR"},
+    {"severity": 6, "format": "Calibrating barometer", "build_set": 413, "sources": ["libraries/AP_Baro/AP_Baro.cpp"], "vehicle_type": "QUADROTOR"},
+    {"severity": 6, "format": "Barometer %u calibration complete", "build_set": 413, "sources": ["libraries/AP_Baro/AP_Baro.cpp"], "fields": ["barometer_instance"], "vehicle_type": "QUADROTOR"},
+    {"severity": 6, "format": "Field Elevation Set: %.0fm", "build_set": 413, "sources": ["libraries/AP_Baro/AP_Baro.cpp"], "vehicle_type": "QUADROTOR"},
+    {"severity": 6, "format": "AHRS: %s active", "build_set": 413, "sources": ["libraries/AP_AHRS/AP_AHRS.cpp"], "fields": ["=DCM"], "vehicle_type": "QUADROTOR"},
+    {"severity": 6, "format": "AHRS: %s active", "build_set": 413, "sources": ["libraries/AP_AHRS/AP_AHRS.cpp"], "fields": ["=EKF3"], "vehicle_type": "QUADROTOR"},
+    {"severity": 6, "format": "IMU0: fast sampling enabled %.1fkHz", "build_set": 413, "sources": ["libraries/GCS_MAVLink/GCS_Common.cpp"], "vehicle_type": "QUADROTOR"},
+    {"severity": 6, "format": "GPS %d: specified as DroneCAN1-%u", "build_set": 413, "sources": ["libraries/AP_GPS/GPS_Backend.cpp"], "fields": ["gps_receiver", "dronecan_native_node_index"], "vehicle_type": "QUADROTOR"},
+    {"severity": 6, "format": "RC%i: %s %s", "build_set": 413, "sources": ["libraries/RC_Channel/RC_Channel.cpp"], "fields": ["rc_aux_channel", "=AvoidProximity", "=LOW"], "vehicle_type": "QUADROTOR"},
+    {"severity": 6, "format": "RC%i: %s %s", "build_set": 413, "sources": ["libraries/RC_Channel/RC_Channel.cpp"], "fields": ["rc_aux_channel", "=AvoidProximity", "=MIDDLE"], "vehicle_type": "QUADROTOR"},
+    {"severity": 6, "format": "RC%i: %s %s", "build_set": 413, "sources": ["libraries/RC_Channel/RC_Channel.cpp"], "fields": ["rc_aux_channel", "=AvoidProximity", "=HIGH"], "vehicle_type": "QUADROTOR"},
+    {"severity": 6, "format": "RC%i: %s %s", "build_set": 413, "sources": ["libraries/RC_Channel/RC_Channel.cpp"], "fields": ["rc_aux_channel", "=Camera Record Video", "=LOW"], "vehicle_type": "QUADROTOR"},
+    {"severity": 6, "format": "RC%i: %s %s", "build_set": 413, "sources": ["libraries/RC_Channel/RC_Channel.cpp"], "fields": ["rc_aux_channel", "=Camera Record Video", "=HIGH"], "vehicle_type": "QUADROTOR"},
+    {"severity": 6, "format": "RC%i: %s %s", "build_set": 413, "sources": ["libraries/RC_Channel/RC_Channel.cpp"], "fields": ["rc_aux_channel", "=CameraTrigger", "=LOW"], "vehicle_type": "QUADROTOR"},
+    {"severity": 6, "format": "RC%i: %s %s", "build_set": 413, "sources": ["libraries/RC_Channel/RC_Channel.cpp"], "fields": ["rc_aux_channel", "=Camera Zoom", "=MIDDLE"], "vehicle_type": "QUADROTOR"}
   ]
 }

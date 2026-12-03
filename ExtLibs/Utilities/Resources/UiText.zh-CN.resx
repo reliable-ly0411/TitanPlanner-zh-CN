@@ -11729,6 +11729,10 @@ Ctrl+O 从文件加载</value>
     <value>GPS {0}：以 {1} baud 探测 u-blox</value>
     <comment>"GPS {0}: probing for u-blox at {1} baud"</comment>
   </data>
+  <data name="4edad18b74553069869abb99ca481f7671ea56bc85f93f8e11fb6af4f9f8d5b1" xml:space="preserve">
+    <value>GPS {0}：已指定为 DroneCAN1-{1}</value>
+    <comment>"GPS {0}: specified as DroneCAN1-{1}"</comment>
+  </data>
   <data name="03c271b041f550fd83f88eaaebaaecb96650064cfb10ae69e3fecf12e1d3d120" xml:space="preserve">
     <value>GPS {0}：u-blox F9配置未完成（0x{1}）</value>
     <comment>"GPS {0}: u-blox F9 configuration 0x{1}"</comment>
@@ -14162,6 +14166,10 @@ Ctrl+O 从文件加载</value>
     <value>IMU 批量采样</value>
     <comment>"IMU Batch Sample"</comment>
   </data>
+  <data name="240888cffa9a131ad319c13d3fed21f7cda336c025854695b5787ccbc7a7eb1e" xml:space="preserve">
+    <value>IMU0：已启用快速采样，频率 {0}kHz</value>
+    <comment>"IMU0: fast sampling enabled {0}kHz"</comment>
+  </data>
   <data name="ea754e999f1616253efa8a1b584bfccddb789f4842a3bbdb4731496b238d485e" xml:space="preserve">
     <value>IMU1 温度</value>
     <comment>"IMU1 Temperature"</comment>
@@ -14384,6 +14392,10 @@ Ctrl+O 从文件加载</value>
   <data name="95178110eb1745fa2923d9705a605b4c2b66790c23c62c6db61843907371c9a1" xml:space="preserve">
     <value>正在初始化 APM</value>
     <comment>"Initialising APM"</comment>
+  </data>
+  <data name="8617008ebb0bd72ce57be0e884b02463c051a33c78615466e97d49804e1c8ba6" xml:space="preserve">
+    <value>正在初始化 ArduPilot</value>
+    <comment>"Initialising ArduPilot"</comment>
   </data>
   <data name="2abae3baffd7f951431031d4974059d83fe3d453e7cef38aa9892bf35414078f" xml:space="preserve">
     <value>初始化</value>
@@ -25986,6 +25998,34 @@ VLAN 标记</value>
   <data name="7d18c60a372b41ec57a5203bd8f8c08c51b94174a6c53da63a969bd1aba84cef" xml:space="preserve">
     <value>缺少 RC_MAP_TRANS_SW 参数。</value>
     <comment>"RC_MAP_TRANS_SW PARAMETER MISSING."</comment>
+  </data>
+  <data name="32a46021eb84d9a34d771edc5dc1f6ebe0ac34c319a1aef3d4006bba16108954" xml:space="preserve">
+    <value>遥控通道 {0}：近距避障开关在高位</value>
+    <comment>"RC{0}: AvoidProximity HIGH"</comment>
+  </data>
+  <data name="233d1c9b30bde3da05be79112629b4a64dddabf36d3095ffee271d88f9522e45" xml:space="preserve">
+    <value>遥控通道 {0}：近距避障开关在低位</value>
+    <comment>"RC{0}: AvoidProximity LOW"</comment>
+  </data>
+  <data name="5a00d546eb82daf29561a4a8ddbaa39f0334b4e98c01ee48aad60d562ddd4c5e" xml:space="preserve">
+    <value>遥控通道 {0}：近距避障开关在中位</value>
+    <comment>"RC{0}: AvoidProximity MIDDLE"</comment>
+  </data>
+  <data name="702f40ee218a4111b04860a651f6812d23263e549ab3e1e3a11848cf30a4daeb" xml:space="preserve">
+    <value>遥控通道 {0}：相机录像开关在高位</value>
+    <comment>"RC{0}: Camera Record Video HIGH"</comment>
+  </data>
+  <data name="1f9e7d0ec5492548481ff3eb55c4e706e66e2e87605e474c99685261829ad940" xml:space="preserve">
+    <value>遥控通道 {0}：相机录像开关在低位</value>
+    <comment>"RC{0}: Camera Record Video LOW"</comment>
+  </data>
+  <data name="0108469f2e1da295bd36de8e8b6e3442f6597db48dd3a332f625f99023ec8194" xml:space="preserve">
+    <value>遥控通道 {0}：相机变焦开关在中位</value>
+    <comment>"RC{0}: Camera Zoom MIDDLE"</comment>
+  </data>
+  <data name="ecdc32c3f12f89ac55f056807e02a8b797344d1847e271fec81dc1e702f93a8b" xml:space="preserve">
+    <value>遥控通道 {0}：相机触发开关在低位</value>
+    <comment>"RC{0}: CameraTrigger LOW"</comment>
   </data>
   <data name="87e7a3a21c8180462d139526cf5b26700f113487f9dd316d47b9f2e0a8c47344" xml:space="preserve">
     <value>拒绝任务项：对端 ID 不匹配</value>

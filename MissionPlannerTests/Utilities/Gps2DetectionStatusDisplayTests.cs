@@ -1316,6 +1316,55 @@ namespace MissionPlannerTests.Utilities
         });
 
         [TestMethod]
+        public void Copter457NativeMessagesUseObservedSourcesAndFiniteFields() => InCulture("zh-CN", () =>
+        {
+            const MAVLink.MAV_TYPE copter = MAVLink.MAV_TYPE.QUADROTOR;
+            (string Raw, byte Severity, byte Component, string Display)[] cases =
+            {
+                ("IMU0: fast sampling enabled 3.2kHz", 6, 1, "IMU0：已启用快速采样，频率 3.2kHz"),
+                ("RC8: AvoidProximity MIDDLE", 6, 1, "遥控通道 8：近距避障开关在中位"),
+                ("RC8: AvoidProximity HIGH", 6, 1, "遥控通道 8：近距避障开关在高位"),
+                ("PreArm: AHRS: waiting for home", 2, 1, "解锁前：AHRS 正在等待返航点"),
+                ("PreArm: waiting for terrain data", 2, 1, "解锁前：正在等待地形数据"),
+                ("RC8: AvoidProximity LOW", 6, 1, "遥控通道 8：近距避障开关在低位"),
+                ("Initialising ArduPilot", 6, 1, "正在初始化 ArduPilot"),
+                ("Calibrating barometer", 6, 1, "正在校准气压计"),
+                ("Barometer 1 calibration complete", 6, 1, "气压计 1 校准完成"),
+                ("Barometer 2 calibration complete", 6, 1, "气压计 2 校准完成"),
+                ("ArduPilot Ready", 6, 1, "ArduPilot 已就绪"),
+                ("AHRS: DCM active", 6, 1, "AHRS：当前使用 DCM"),
+                ("GPS 1: specified as DroneCAN1-125", 6, 1, "GPS 1：已指定为 DroneCAN1-125"),
+                ("RC9: Camera Record Video LOW", 6, 1, "遥控通道 9：相机录像开关在低位"),
+                ("RC10: CameraTrigger LOW", 6, 1, "遥控通道 10：相机触发开关在低位"),
+                ("RC13: Camera Zoom MIDDLE", 6, 1, "遥控通道 13：相机变焦开关在中位"),
+                ("AHRS: EKF3 active", 6, 1, "AHRS：当前使用 EKF3"),
+                ("RC9: Camera Record Video HIGH", 6, 1, "遥控通道 9：相机录像开关在高位"),
+                ("PreArm: Gyros inconsistent", 2, 1, "解锁前：陀螺仪读数不一致"),
+                ("Field Elevation Set: 22m", 6, 1, "地面高程已设置：22m"),
+                ("RC16: Camera Zoom MIDDLE", 6, 1, "遥控通道 16：相机变焦开关在中位"),
+                ("RC17: Camera Zoom MIDDLE", 6, 1, null),
+                ("RC8: AvoidProximity UNKNOWN", 6, 1, null),
+                ("RC8: Camera Manual Focus MIDDLE", 6, 1, null),
+                ("PreArm: Gyros inconsistent", 4, 1, null),
+                ("Barometer 4 calibration complete", 6, 1, null),
+                ("AHRS: External active", 6, 1, null),
+                ("GPS 1: specified as any device", 6, 1, null),
+                ("IMU1: fast, high-resolution sampling enabled 3.2k", 6, 1, null),
+                ("IMU2: fast, high-resolution sampling enabled 3.2k", 6, 1, null),
+                ("ArduPilot Ready", 6, 42, null),
+            };
+            CheckDisplayPlayback(copter, 0x040507ff, "2a3dc4b7", cases, verifySharedBarometer: false);
+
+            var unmatched = new[]
+            {
+                ("RC8: AvoidProximity MIDDLE", (byte)6, (byte)1, (string)null),
+                ("Initialising ArduPilot", (byte)6, (byte)1, (string)null),
+            };
+            CheckDisplayPlayback(copter, 0x040507ff, "2a3dc4b8", unmatched);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040507ff, "2a3dc4b7", unmatched);
+        });
+
+        [TestMethod]
         public void OfficialCopterAndPlaneImuArmingFailuresAreListOnly() => InCulture("zh-CN", () =>
         {
             (string Raw, byte Severity, byte Component, string Display)[] cases =

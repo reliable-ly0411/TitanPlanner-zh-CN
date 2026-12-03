@@ -922,6 +922,7 @@ namespace MissionPlanner
             var builds410 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 150, 151, 156 };
             var builds411 = new[] { 150, 151, 156 };
             var builds412 = new[] { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 150, 151, 156 };
+            var builds413 = new[] { 42 };
             return new[]
             {
                 new[]
@@ -2067,6 +2068,9 @@ namespace MissionPlanner
                     new StatusRule("Governor\\ Failed\\ to\\ Engage\\ when\\ Runup\\ Completed", "Governor Failed to Engage when Runup Completed", builds409, MAVLink.MAV_TYPE.HELICOPTER),
                     new StatusRule("PreArm:\\ Motors:\\ H_RSC_AROT_RUNUP\\ must\\ be\\ >\\ H_RSC_AROT_RAMP", "PreArm: Motors: H_RSC_AROT_RUNUP must be > H_RSC_AROT_RAMP", builds411, MAVLink.MAV_TYPE.HELICOPTER),
                     new StatusRule("bailing_out", "bailing_out", builds217, MAVLink.MAV_TYPE.HELICOPTER),
+                    new StatusRule("PreArm:\\ AHRS:\\ waiting\\ for\\ home", "PreArm: AHRS: waiting for home", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ waiting\\ for\\ terrain\\ data", "PreArm: waiting for terrain data", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ Gyros\\ inconsistent", "PreArm: Gyros inconsistent", builds413, MAVLink.MAV_TYPE.QUADROTOR),
                 },
                 new[]
                 {
@@ -4304,6 +4308,22 @@ namespace MissionPlanner
                     new StatusRule("AutoTune:\\ ff=(-?[0-9]{1,12}\\.[0-9]{6})", "AutoTune: ff={0}", builds217, MAVLink.MAV_TYPE.HELICOPTER),
                     new StatusRule("AutoTune:\\ target=(-?[0-9]{1,12}\\.[0-9]{6})\\ rotation=(-?[0-9]{1,12}\\.[0-9]{6})\\ command=(-?[0-9]{1,12}\\.[0-9]{6})", "AutoTune: target={0} rotation={1} command={2}", builds217, MAVLink.MAV_TYPE.HELICOPTER),
                     new StatusRule("Turbine\\ startup", "Turbine startup", builds407, MAVLink.MAV_TYPE.HELICOPTER),
+                    new StatusRule("Initialising\\ ArduPilot", "Initialising ArduPilot", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("ArduPilot\\ Ready", "ArduPilot Ready", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Calibrating\\ barometer", "Calibrating barometer", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Barometer\\ ([1-3])\\ calibration\\ complete", "Barometer {0} calibration complete", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Field\\ Elevation\\ Set:\\ (-?[0-9]{1,12})m", "Field Elevation Set: {0}m", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AHRS:\\ DCM\\ active", "AHRS: DCM active", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AHRS:\\ EKF3\\ active", "AHRS: EKF3 active", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("IMU0:\\ fast\\ sampling\\ enabled\\ (-?[0-9]{1,12}\\.[0-9]{1})kHz", "IMU0: fast sampling enabled {0}kHz", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("GPS\\ ([12]):\\ specified\\ as\\ DroneCAN1\\-((?:12[0-5]|1[01][0-9]|[1-9][0-9]?))", "GPS {0}: specified as DroneCAN1-{1}", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("RC((?:[1-9]|1[0-6])):\\ AvoidProximity\\ LOW", "RC{0}: AvoidProximity LOW", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("RC((?:[1-9]|1[0-6])):\\ AvoidProximity\\ MIDDLE", "RC{0}: AvoidProximity MIDDLE", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("RC((?:[1-9]|1[0-6])):\\ AvoidProximity\\ HIGH", "RC{0}: AvoidProximity HIGH", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("RC((?:[1-9]|1[0-6])):\\ Camera\\ Record\\ Video\\ LOW", "RC{0}: Camera Record Video LOW", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("RC((?:[1-9]|1[0-6])):\\ Camera\\ Record\\ Video\\ HIGH", "RC{0}: Camera Record Video HIGH", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("RC((?:[1-9]|1[0-6])):\\ CameraTrigger\\ LOW", "RC{0}: CameraTrigger LOW", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("RC((?:[1-9]|1[0-6])):\\ Camera\\ Zoom\\ MIDDLE", "RC{0}: Camera Zoom MIDDLE", builds413, MAVLink.MAV_TYPE.QUADROTOR),
                 },
                 new[]
                 {
