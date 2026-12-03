@@ -3672,6 +3672,111 @@ namespace MissionPlannerTests.Utilities
         });
 
         [TestMethod]
+        public void OfficialAhrsEkf2StartupPreservesExactPreArmAndArmStages() => InCulture("zh-CN", () =>
+        {
+            const string preArm = "PreArm: AHRS: EKF2 not started";
+            const string arm = "Arm: AHRS: EKF2 not started";
+            var cases = new[]
+            {
+                (preArm, (byte)2, (byte)1, "解锁前：AHRS：EKF2 尚未启动"),
+                (arm, (byte)2, (byte)1, "解锁：AHRS：EKF2 尚未启动"),
+                (preArm, (byte)7, (byte)1, (string)null),
+                (arm, (byte)2, (byte)42, (string)null),
+                ("PreArm: AHRS: EKF2 not starte", (byte)2, (byte)1, (string)null),
+                ("Arm: AHRS: EKF2", (byte)2, (byte)1, (string)null),
+            };
+            var builds = new (MAVLink.MAV_TYPE Vehicle, uint Version, string Hash, bool HasArmStage)[]
+            {
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040100ff, "ea559a56", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040101ff, "01d1aa1e", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040102ff, "03bf772a", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040103ff, "2fb939a1", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040104ff, "6fa4bfec", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040105ff, "1002fd6e", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040106ff, "7898097b", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040200ff, "67892169", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040201ff, "c8b6b674", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040202ff, "4fcfa4b2", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040203ff, "a480c0a7", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040204ff, "245996c8", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040300ff, "93448b71", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040301ff, "22f45675", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040302ff, "fcef79e7", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040303ff, "34e8e02c", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040304ff, "43447be8", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040305ff, "02ff7ea3", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040306ff, "0c5e999c", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040307ff, "c8506ed4", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040308ff, "60ebf6fb", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040400ff, "502702df", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040401ff, "e010f979", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040402ff, "656c12a5", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040403ff, "b44b804b", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040404ff, "db53a28f", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040500ff, "53ad2c2a", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040501ff, "71a2f169", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040502ff, "291be848", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040503ff, "ee14ff38", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040504ff, "fd1bcc61", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040505ff, "142aece2", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040506ff, "7ce11b41", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040507ff, "2a3dc4b7", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040600ff, "9cc2b9d5", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040601ff, "57591cb8", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040602ff, "1ebd4d99", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040603ff, "92b0cd78", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040700ff, "1511f271", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040701ff, "dbe79216", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040702ff, "fb773567", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", true),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040700ff, "1511f271", true),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040701ff, "dbe79216", true),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040702ff, "fb773567", true),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040100ff, "60a7194b", false),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040101ff, "7b9f15d8", false),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040102ff, "34cab60f", false),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040103ff, "718a8061", false),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040104ff, "ceb1e903", false),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040105ff, "3ef2b3f4", false),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040200ff, "ce668594", false),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040201ff, "fbf719b2", false),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040202ff, "712b9bc2", false),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040203ff, "2172cfb3", false),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040400ff, "9279df61", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040500ff, "53ad2c2a", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040501ff, "71a2f169", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040502ff, "291be848", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040503ff, "548b0b2c", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040504ff, "fe4831dd", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040505ff, "9064e226", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040506ff, "c61efecb", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040507ff, "52bed8d5", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040600ff, "9cc2b9d5", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040601ff, "57591cb8", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040602ff, "1ebd4d99", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040603ff, "3fc7011a", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040700ff, "1511f271", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040701ff, "dbe79216", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040702ff, "fb773567", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", true),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040700ff, "1511f271", true),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040701ff, "dbe79216", true),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040702ff, "fb773567", true),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097c", true),
+            };
+            var preArmOnly = cases.Select(row =>
+                (row.Item1, row.Item2, row.Item3, row.Item1 == arm ? null : row.Item4)).ToArray();
+            foreach (var build in builds)
+                CheckDisplayPlayback(build.Vehicle, build.Version, build.Hash, build.HasArmStage ? cases : preArmOnly);
+
+            var english = new[] { (preArm, (byte)2, (byte)1, (string)null), (arm, (byte)2, (byte)1, (string)null) };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "d9c5097c", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097d", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x04070380, "d9c5097c", english);
+        });
+
+        [TestMethod]
         public void OfficialSoloCameraStatusUsesExactFirmwareAndCompleteInfoText() => InCulture("zh-CN", () =>
         {
             const uint stable = 0x040703ff;

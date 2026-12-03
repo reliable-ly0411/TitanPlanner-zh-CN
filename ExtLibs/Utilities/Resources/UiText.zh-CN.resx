@@ -1789,6 +1789,10 @@
     <value>解锁：AHRS：EKF 正在开始 GPS 检查</value>
     <comment>"Arm: AHRS: EKF starting GPS checks"</comment>
   </data>
+  <data name="98e533a436d29e05f086b6094b3dd0ac02485e8a91ef5a3376c4ea323ec91405" xml:space="preserve">
+    <value>解锁：AHRS：EKF2 尚未启动</value>
+    <comment>"Arm: AHRS: EKF2 not started"</comment>
+  </data>
   <data name="15d2fbec4d9218e0080e0c915c9f977ce347f107ad491a95bec85dcfdfba3349" xml:space="preserve">
     <value>解锁：AHRS：EKF3 核心 {0} 工作异常</value>
     <comment>"Arm: AHRS: EKF3 core {0} unhealthy"</comment>
@@ -20942,6 +20946,10 @@ VLAN 标记</value>
   <data name="28938f4d8a220b4e756e6cd0d68b1820dd39167fd90416f05ad75f23885c2b1b" xml:space="preserve">
     <value>解锁前：AHRS：EKF 正在开始 GPS 检查</value>
     <comment>"PreArm: AHRS: EKF starting GPS checks"</comment>
+  </data>
+  <data name="c042708a73a66bbd8f5ebeec16e6acad3b03c921b4df3d6f5ad81ae97b533354" xml:space="preserve">
+    <value>解锁前：AHRS：EKF2 尚未启动</value>
+    <comment>"PreArm: AHRS: EKF2 not started"</comment>
   </data>
   <data name="5c599900020fc6b14c1845a633931009e6ffd1be5e10897b9a9c77d62a5357cf" xml:space="preserve">
     <value>解锁前：AHRS：EKF3 核心 {0} 工作异常</value>
