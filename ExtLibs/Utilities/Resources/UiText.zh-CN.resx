@@ -764,6 +764,10 @@
     <value>全部</value>
     <comment>"ALL"</comment>
   </data>
+  <data name="0b8433237d96654d676468b4dab3f7b70d83259847c0735cfb17e388e2bdb02b" xml:space="preserve">
+    <value>所有数据链路均已断开</value>
+    <comment>"ALL DATA LINKS LOST"</comment>
+  </data>
   <data name="c8b33fbc6e56a0e3ab37708d3d12d3d6390006e950b89b4cb2ac20178f7607fb" xml:space="preserve">
     <value>高度</value>
     <comment>"ALT"</comment>
@@ -7016,6 +7020,14 @@ Ctrl+O 从文件加载</value>
   <data name="39a2650870c8daff53adb502ef5b82a28e45097f3069169f579b018e7ec88e6a" xml:space="preserve">
     <value>数据表</value>
     <comment>"Data Table"</comment>
+  </data>
+  <data name="78a5ca56e92470893d046529e3f58f26adb6400be923d4241a775c68a141c904" xml:space="preserve">
+    <value>数据链路已断开</value>
+    <comment>"Data link lost"</comment>
+  </data>
+  <data name="134cf8210c754d3829eee03cd7f4b1db562d641649757d4a9583a91ead7eece3" xml:space="preserve">
+    <value>数据链路已恢复</value>
+    <comment>"Data link regained"</comment>
   </data>
   <data name="0e298d58fb760ebca29ff8d7eb580f2906783293a3335f402c149698fcf69b5c" xml:space="preserve">
     <value>数据闪存日志</value>
@@ -19540,6 +19552,10 @@ Ctrl+O 从文件加载</value>
     <value>机载 OSD</value>
     <comment>"Onboard OSD"</comment>
   </data>
+  <data name="f98da88b33f1fc78713cb26fa94482c4adb779e3d11f6150954bab8bead14eff" xml:space="preserve">
+    <value>机载控制器连接已断开</value>
+    <comment>"Onboard controller lost"</comment>
+  </data>
   <data name="2f0bf857acb8117efdd931eee35fb70091d36342ff4d064b35c1234cdb5a0a0b" xml:space="preserve">
     <value>机载控制器连接已恢复</value>
     <comment>"Onboard controller regained\t"</comment>
@@ -32039,6 +32055,14 @@ http://www.magnetic-declination.com/</value>
   <data name="027e477c2aa0c9e08f334ea59ccc035612c6e70660047b0c1b95e3a62c02837b" xml:space="preserve">
     <value>为目录中的所有 TLog 日志生成地图 JPG</value>
     <comment>"create map JPGs for all TLogs in a dir"</comment>
+  </data>
+  <data name="d5d67e87f1107feec762302149e749c441c9806ddd9bfa8d0fd64ecb86fbdbf6" xml:space="preserve">
+    <value>数据链路 #{0} 已断开</value>
+    <comment>"data link #{0} lost"</comment>
+  </data>
+  <data name="3a9325fa27ccdcfaf9f2e12118d8eb3a6638d8ddc9eeafe0a4ac5b8e4d6eacae" xml:space="preserve">
+    <value>数据链路 #{0} 已恢复</value>
+    <comment>"data link #{0} regained"</comment>
   </data>
   <data name="8b41ee8758283f18b8f4bd74b81df8b8c75fda65f4839ad579f36bf447eda210" xml:space="preserve">
     <value>调试十六进制 MAVLink 数据包</value>

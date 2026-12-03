@@ -1179,6 +1179,170 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void Px4HistoricalDataLinkNoticesUseSourceGenerationSeverityAndCompleteWireText()
+        {
+            var builds = new (uint Version, string Hash, int Group)[]
+            {
+                (0x00000000u, "6b27637f67351d40", 0), // v1.0.0
+                (0x00000000u, "e05a215501ac8085", 0), // v1.0.1
+                (0x00000000u, "12f9d9fbb375a13d", 0), // v1.1.0
+                (0x00000000u, "a5b3072bdd87ad01", 0), // v1.1.1
+                (0x00000000u, "5aded28db328af01", 0), // v1.1.2
+                (0x00000000u, "142d09e85b33e335", 0), // v1.1.3
+                (0x00000000u, "289e3e01fb0afe5e", 0), // v1.2.0
+                (0x19df7b8fu, "436aaa5111012490", 0), // v1.3.1
+                (0x00000000u, "7700b28dec6e1f03", 0), // v1.3.3
+                (0x00000000u, "39926af6088052b1", 0), // v1.3.4
+                (0xffffffffu, "b91fe944a0fdc876", 0), // v1.4.1
+                (0xffffffffu, "e4d89764672f1545", 0), // v1.4.2
+                (0xffffffffu, "dfc9e00568a02add", 0), // v1.4.3
+                (0xffffffffu, "b41ceefe65a12a0c", 0), // v1.4.4
+                (0xffffffffu, "2eb161928f108251", 0), // v1.5.0
+                (0x010501ffu, "706f54591738b6c2", 0), // v1.5.1
+                (0x010502ffu, "400fead55652eeb0", 0), // v1.5.2
+                (0x010504ffu, "0f94541fe32f4040", 0), // v1.5.4
+                (0x010505ffu, "abb5036dd74a3300", 0), // v1.5.5
+                (0x010602ffu, "19bc193b63aaba5c", 0), // v1.6.2
+                (0x010603ffu, "695fec9596829b33", 0), // v1.6.3
+                (0x010604ffu, "8e97430d1661be48", 0), // v1.6.4
+                (0x010605ffu, "cc9d0bf43d7460f1", 0), // v1.6.5
+                (0x010700ffu, "eac10961bb08dbcb", 0), // v1.7.0
+                (0x010701ffu, "fa9961fe8a4f62e8", 0), // v1.7.1
+                (0x010702ffu, "b4c02780435dab7d", 0), // v1.7.2
+                (0x010703ffu, "caaef1538f14bd50", 0), // v1.7.3
+                (0x010800ffu, "aeade3f33c3b4496", 0), // v1.8.0
+                (0x010801ffu, "2193a2fcad24aa82", 0), // v1.8.1
+                (0x010802ffu, "3d127752cdba3bf1", 0), // v1.8.2
+                (0x010900ffu, "0000007049cd48ea", 1), // v1.9.0
+                (0x010901ffu, "000000d05086dbf8", 1), // v1.9.1
+                (0x010902ffu, "0000001d87056910", 1), // v1.9.2
+                (0x010a00ffu, "000000c8c2aa6f4f", 1), // v1.10.0
+                (0x010a01ffu, "000000b3c216f0e0", 1), // v1.10.1
+                (0x010a02ffu, "000000b29dc635b1", 1), // v1.10.2
+                (0x010b00ffu, "000000a90309db71", 2), // v1.11.0
+                (0x010b01ffu, "000000828df1cb9f", 2), // v1.11.1
+                (0x010b02ffu, "000000ed7782ab97", 2), // v1.11.2
+                (0x010b03ffu, "000000edc54b27a6", 2), // v1.11.3
+                (0x010c00ffu, "00000003ece82495", 3), // v1.12.0
+                (0x010c01ffu, "0000007156fd8216", 3), // v1.12.1
+                (0x010c02ffu, "0000000d2f510bba", 3), // v1.12.2
+                (0x010c03ffu, "00000066da18892e", 3), // v1.12.3
+                (0x010d00ffu, "00000014c4cb2368", 4), // v1.13.0
+                (0x010d01ffu, "000000ece2297fdc", 4), // v1.13.1
+                (0x010d02ffu, "000000bf092aa146", 4), // v1.13.2
+                (0x010e00ffu, "00000072dd41c5b8", 5), // v1.14.0
+                (0x010e01ffu, "0000002baf34b8be", 5), // v1.14.1
+                (0x010e02ffu, "0000007847328796", 5), // v1.14.2
+                (0x010e03ffu, "000000efcdb4ac1d", 5), // v1.14.3
+                (0x010e04ffu, "00000022bdf25515", 5), // v1.14.4
+                (0x010f01ffu, "00000087c7f0ee93", 5), // v1.15.1
+                (0x010f02ffu, "0000008a61c01748", 5), // v1.15.2
+                (0x010f03ffu, "0000006559131780", 5), // v1.15.3
+                (0x010f04ffu, "000000ff0704c499", 5), // v1.15.4
+                (0x011001ffu, "000000791220cb94", 5), // v1.16.1
+                (0x011001c0u, "000000791220cb94", 5), // v1.16.1-rc2
+                (0x011002ffu, "000000fc5f45f054", 5), // v1.16.2
+                (0x010d03ffu, "000000d7a0b28a1c", 4), // v1.13.3
+                (0x010f00ffu, "00000078b663e730", 5), // v1.15.0
+                (0x011000ffu, "000000579153a36e", 5), // v1.16.0
+                (0x011100ffu, "000000c4d12af1d6", 6), // v1.17.0
+                (0x011200ffu, "000000d6f1dd5a93", 6), // v1.18.0
+
+            };
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const MAV_SEVERITY warning = MAV_SEVERITY.WARNING;
+            const string onboard = "Onboard controller regained";
+            const string stationLost = "Connection to ground station lost";
+            const string companion = "Connection to mission computer lost";
+            const string delayed = "High latency data link lost";
+            const string cannotControl = "Control high latency failed! Telemetry unavailable";
+            const string stationRequired = "Preflight Fail: No connection to the ground control station	";
+
+            int accepted = 0;
+            foreach (var build in builds)
+            foreach (var aircraft in new[] { MAV_TYPE.FIXED_WING, MAV_TYPE.QUADROTOR })
+            using (var replay = new Replay(build.Group == 0))
+            {
+                var hash = Enumerable.Range(0, 8).Select(i =>
+                    byte.Parse(build.Hash.Substring(i * 2, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture)).ToArray();
+                replay.Prove(vehicle: aircraft, version: build.Version, hash: hash);
+                var rows = new List<(string Raw, MAV_SEVERITY Severity, string Chinese)>();
+                if (build.Group == 0)
+                {
+                    rows.Add(("data link #3 lost", info, "数据链路 #3 已断开"));
+                    rows.Add(("data link #0 regained", info, "数据链路 #0 已恢复"));
+                    rows.Add(("ALL DATA LINKS LOST", critical, "所有数据链路均已断开"));
+                    rows.Add(("data link #4 lost", info, null));
+                    rows.Add(("data link #0 lost", warning, null));
+                }
+                else if (build.Group <= 3)
+                {
+                    rows.Add(("Data link regained", info, "数据链路已恢复"));
+                    rows.Add((onboard, info, "机载控制器连接已恢复"));
+                    rows.Add((delayed, critical, "高延迟数据链路已断开"));
+                    rows.Add((delayed + "	", critical, null));
+                    if (build.Group == 1)
+                    {
+                        rows.Add(("Data link lost", critical, "数据链路已断开"));
+                        rows.Add(("Onboard controller lost", critical, "机载控制器连接已断开"));
+                    }
+                    else
+                    {
+                        var severity = build.Group == 2 ? critical : info;
+                        rows.Add((stationLost, severity, "与地面站的连接已断开"));
+                        rows.Add((stationLost, severity == info ? critical : info, null));
+                        rows.Add((companion, critical, "与任务计算机的连接已断开"));
+                    }
+                }
+                else
+                {
+                    rows.Add((cannotControl + "	", critical, "高延迟控制失败：遥测不可用"));
+                    rows.Add((cannotControl + "?", critical, null));
+                    if (build.Group != 6)
+                    {
+                        rows.Add((onboard + "	", info, "机载控制器连接已恢复"));
+                        rows.Add((stationLost + "	", info, "与地面站的连接已断开"));
+                        rows.Add((companion + "	", critical, "与任务计算机的连接已断开"));
+                        rows.Add((delayed + "	", critical, "高延迟数据链路已断开"));
+                        if (build.Group == 4)
+                        {
+                            rows.Add(("Data link regained	", info, "数据链路已恢复"));
+                            rows.Add(("GCS connection regained	", info, null));
+                        }
+                        else
+                        {
+                            rows.Add(("GCS connection regained	", info, "地面站连接已恢复"));
+                            rows.Add((stationRequired, warning, "预检失败：未连接地面站"));
+                        }
+                    }
+                }
+
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                for (int index = 0; index < rows.Count; index++)
+                {
+                    var row = rows[index];
+                    replay.CompleteStatusText(row.Raw, row.Severity, (ushort)(index + 1));
+                    Assert.AreEqual(row.Raw, state.messages[index].message);
+                    Assert.AreEqual((byte)row.Severity, state.messages[index].severity);
+                    Assert.AreEqual(row.Chinese, replay.Suffix(index), $"{build.Version:X8} {aircraft} {row.Raw}");
+                    if (row.Chinese != null) accepted++;
+                }
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+            }
+            Assert.AreEqual(568, accepted);
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010e00ff, hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 });
+                replay.Status(cannotControl, critical, 100);
+                Assert.AreEqual(0, replay.Receiver.MAVlist[1, 1].cs.messages.Count);
+                replay.CompleteStatusText(stationRequired, warning, 101, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+        }
+
+        [TestMethod]
         public void Px4EarlierReleaseSensorAndStorageDiagnosticsStayListOnly()
         {
             const string sd = "Preflight Fail: Missing FMU SD Card";

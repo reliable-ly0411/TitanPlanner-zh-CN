@@ -1048,6 +1048,137 @@ namespace MissionPlanner
                 Px4AvionicsPowerHigh.Key, high) : null;
         }
 
+        [Flags]
+        private enum Px4LinkFormat
+        {
+            None = 0,
+            Numbered = 1,
+            Legacy = 2,
+            LegacyCriticalGround = 4,
+            LegacyInfoGround = 8,
+            TabbedData = 16,
+            TabbedGcs = 32,
+            Current = 64,
+        }
+
+        private const Px4LinkFormat NamedLink = Px4LinkFormat.Legacy | Px4LinkFormat.LegacyCriticalGround | Px4LinkFormat.LegacyInfoGround;
+        private const Px4LinkFormat TabbedLink = Px4LinkFormat.TabbedData | Px4LinkFormat.TabbedGcs;
+        private const string Px4NumberedLinkLost = "data link #{0} lost";
+        private const string Px4NumberedLinkRegained = "data link #{0} regained";
+        private static readonly Regex Px4NumberedLink = new Regex(@"\Adata link #([0-3]) (lost|regained)\z",
+            RegexOptions.CultureInvariant);
+
+        private static readonly Dictionary<(byte Severity, string Raw), (Px4LinkFormat Formats, string Key)> HistoricalPx4LinkLiterals =
+            new Dictionary<(byte, string), (Px4LinkFormat, string)>
+            {
+                [(2, "ALL DATA LINKS LOST")] = (Px4LinkFormat.Numbered, null),
+                [(6, "Data link regained")] = (NamedLink, null),
+                [(6, "Onboard controller regained")] = (NamedLink, "Onboard controller regained\t"),
+                [(2, "High latency data link lost")] = (NamedLink, "High latency data link lost\t"),
+                [(2, "Data link lost")] = (Px4LinkFormat.Legacy, null),
+                [(2, "Onboard controller lost")] = (Px4LinkFormat.Legacy, null),
+                [(2, "Connection to ground station lost")] = (Px4LinkFormat.LegacyCriticalGround, "Connection to ground station lost\t"),
+                [(6, "Connection to ground station lost")] = (Px4LinkFormat.LegacyInfoGround, "Connection to ground station lost\t"),
+                [(2, "Connection to mission computer lost")] = (Px4LinkFormat.LegacyCriticalGround | Px4LinkFormat.LegacyInfoGround,
+                    "Connection to mission computer lost\t"),
+                [(6, "Data link regained\t")] = (Px4LinkFormat.TabbedData, "Data link regained"),
+                [(6, "Onboard controller regained\t")] = (TabbedLink, null),
+                [(6, "Connection to ground station lost\t")] = (TabbedLink, null),
+                [(2, "Connection to mission computer lost\t")] = (TabbedLink, null),
+                [(2, "High latency data link lost\t")] = (TabbedLink, null),
+                [(2, "Control high latency failed! Telemetry unavailable\t")] = (TabbedLink | Px4LinkFormat.Current, null),
+                [(6, "GCS connection regained\t")] = (Px4LinkFormat.TabbedGcs, null),
+                [(4, "Preflight Fail: No connection to the ground control station\t")] = (Px4LinkFormat.TabbedGcs, null),
+            };
+
+        private static Px4LinkFormat HistoricalPx4LinkFormat(int release)
+        {
+            if (IsPx4FullFingerprintRelease(release))
+                return Px4LinkFormat.Numbered;
+            if (IsPx413SensorRelease(release))
+                return Px4LinkFormat.TabbedData;
+            if (IsEarlierPx4HealthCheckRelease(release) || release == 9 || release == 5)
+                return Px4LinkFormat.TabbedGcs;
+            if (release == 6 || release == 2)
+                return Px4LinkFormat.Current;
+
+            switch (release)
+            {
+                case Px4Release190:
+                case Px4Release191:
+                case Px4Release192:
+                case Px4Release1100:
+                case Px4Release1101:
+                    return Px4LinkFormat.Legacy;
+                case Px4Release1110:
+                case Px4Release1111:
+                case Px4Release1112:
+                case Px4Release1113:
+                    return Px4LinkFormat.LegacyCriticalGround;
+                case Px4Release121:
+                case Px4Release122:
+                case Px4Release123:
+                    return Px4LinkFormat.LegacyInfoGround;
+            }
+
+            if (!IsPx4SourcePinnedRelease(release))
+                return Px4LinkFormat.None;
+
+            var pin = Px4SourcePinnedBuilds[release - FirstPx4SourcePinnedRelease];
+            switch (pin.Version)
+            {
+                case 0x010a02ff:
+                    return Px4LinkFormat.Legacy;
+                case 0x010c00ff:
+                    return Px4LinkFormat.LegacyInfoGround;
+                case 0x010e00ff:
+                case 0x010e01ff:
+                case 0x010e02ff:
+                case 0x010e03ff:
+                case 0x010e04ff:
+                case 0x010f01ff:
+                case 0x010f02ff:
+                case 0x010f03ff:
+                case 0x011001ff:
+                case 0x011001c0:
+                    return Px4LinkFormat.TabbedGcs;
+            }
+
+            switch (pin.Profile)
+            {
+                case Px4SourceSensorProfile.FirstSelfTest:
+                case Px4SourceSensorProfile.FirstSelfTestWithPrimary:
+                case Px4SourceSensorProfile.AccelTestWithResult:
+                case Px4SourceSensorProfile.ImuBias:
+                case Px4SourceSensorProfile.ImuConsistency:
+                case Px4SourceSensorProfile.CompassConsistency:
+                    return Px4LinkFormat.Numbered;
+                default:
+                    return Px4LinkFormat.None;
+            }
+        }
+
+        private static Func<string> HistoricalPx4LinkReplayTranslation(State state, string raw, byte severity)
+        {
+            if (raw == null || state.Heartbeat != Family.Px4 || !IsEarlierPx4DiagnosticSource(state))
+                return null;
+
+            var format = HistoricalPx4LinkFormat(state.Version);
+            if (HistoricalPx4LinkLiterals.TryGetValue((severity, raw), out var rule) && (rule.Formats & format) != 0)
+                return () => IsEarlierPx4DiagnosticSource(state) ? ReviewedLiteral(rule.Key ?? raw) : null;
+
+            if (format != Px4LinkFormat.Numbered || severity != (byte)MAVLink.MAV_SEVERITY.INFO)
+                return null;
+
+            var link = Px4NumberedLink.Match(raw);
+            if (!link.Success)
+                return null;
+
+            var translation = ReviewedFormat(link.Groups[2].Value == "lost" ? Px4NumberedLinkLost : Px4NumberedLinkRegained,
+                link.Groups[1].Value);
+            return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
+        }
+
         private static Func<string> Px4StockReplayListTranslation(State state, string raw, byte severity)
         {
             if (state.Heartbeat == Family.Px4 && raw != null && severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL &&
@@ -1060,7 +1191,8 @@ namespace MissionPlanner
             }
 
             var diagnosticNotice = HistoricalPx4SdCardReplayTranslation(state, raw, severity) ??
-                HistoricalPx4ElectricalReplayTranslation(state, raw, severity);
+                HistoricalPx4ElectricalReplayTranslation(state, raw, severity) ??
+                HistoricalPx4LinkReplayTranslation(state, raw, severity);
             if (diagnosticNotice != null)
                 return diagnosticNotice;
 
