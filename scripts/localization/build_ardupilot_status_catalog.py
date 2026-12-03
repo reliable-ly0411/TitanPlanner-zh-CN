@@ -18,6 +18,7 @@ FIELDS = {
     "compass_number": ("[1-3]", "2"),
     "barometer_instance": ("[1-3]", "2"),
     "log_file_io_operation": (r"(?:disk_space_avail|write|close|fsync)", "write"),
+    "rc_aux_channel": (r"(?:[1-9]|1[0-6])", "8"),
     "arming_channel": (r"(?:[1-9]|[12][0-9]|3[0-2])", "2"),
     "button_pin_index": ("[1-4]", "2"),
     "relay_instance": (r"(?:1[0-6]|[1-9])", "2"),
@@ -84,6 +85,7 @@ FIELDS = {
     "ie2400_prearm_error": (r"(?:10|11|20|21|30|31|32|33|40)", "32"),
     "ie650_prearm_bits": (r"[1-9a-f][0-9a-f]{0,6}", "200000"),
     "prearm_motor_output_index": (r"(?:[1-9]|1[0-2])", "12"),
+    "prearm_extended_motor_output_index": (r"(?:1[3-9]|2[0-9]|3[0-2])", "32"),
     "prearm_motor_spin_min": (
         r"(?:(?:0\.(?:30|3[1-9]|[4-9][0-9])|[1-9][0-9]{0,6}\.[0-9]{2})|[1-9]\.[0-9]{2}e\+(?:0[7-9]"
         r"|[12][0-9]|3[0-8]))",
