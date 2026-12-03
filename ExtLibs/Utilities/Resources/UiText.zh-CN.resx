@@ -32724,6 +32724,10 @@ http://www.magnetic-declination.com/</value>
     <value>[blackbox] 无法创建日志目录</value>
     <comment>"[blackbox] error creating log dir"</comment>
   </data>
+  <data name="2958cec1855a06655d42c17d526919ed3906b1f3b84c5854c78a1b532a644a20" xml:space="preserve">
+    <value>[blackbox] 无法打开日志文件：{0}</value>
+    <comment>"[blackbox] failed: {0}"</comment>
+  </data>
   <data name="9fc9508a29e0b4c1e5bdaa79072f15d275e3166fe33e35db41daab6292b0d012" xml:space="preserve">
     <value>[blackbox] 未检测到 microSD 卡，已停用日志记录</value>
     <comment>"[blackbox] no microSD card, disabling logging"</comment>
@@ -32736,6 +32740,10 @@ http://www.magnetic-declination.com/</value>
     <value>[blackbox] 记录已停止</value>
     <comment>"[blackbox] recording stopped"</comment>
   </data>
+  <data name="1be5d91b58c03df0935c6ed8fe99e32f9e6b510b0152b892b7a67413d0c91056" xml:space="preserve">
+    <value>[blackbox] 开始记录到日志文件：{0}</value>
+    <comment>"[blackbox] recording: {0}"</comment>
+  </data>
   <data name="e45a4b5321d1fef43bcbf62074cdc06ffb87405bcb963ca1dff302985a04ae79" xml:space="preserve">
     <value>[blackbox] microSD 卡剩余空间偏低（剩余 {0} MiB）</value>
     <comment>"[blackbox] space on MicroSD low: {0} MiB"</comment>
@@ -32747,6 +32755,10 @@ http://www.magnetic-declination.com/</value>
   <data name="6fb59e9ab8ed8550ffaa0004022cdce0431c39d48da922d769d096951f031c2d" xml:space="preserve">
     <value>[blackbox] 已写入 {0} 条消息，已跳过 {1} 条</value>
     <comment>"[blackbox] wrote {0} msgs, skipped {1} msgs"</comment>
+  </data>
+  <data name="14d6cd0bec2c83a9d858dd2e9d87ebf17c6edad72861f69cfd325d6b6574f6d1" xml:space="preserve">
+    <value>[blackbox] 日志目录：{0}</value>
+    <comment>"[blackbox] {0}"</comment>
   </data>
   <data name="e61ffda83903a8bda8b2063900179bb12062309679bfb03d392cbb4bb3941b79" xml:space="preserve">
     <value>[cal] 电池已连接</value>
@@ -32908,6 +32920,14 @@ http://www.magnetic-declination.com/</value>
     <value>[log] 无法创建日志目录</value>
     <comment>"[log] error creating log dir"</comment>
   </data>
+  <data name="cc89e17eddbe296048b1d5e2f58361ecc4df86700a68ad19df320f9b371b121a" xml:space="preserve">
+    <value>[log] 无法打开日志文件：{0}</value>
+    <comment>"[log] failed: {0}"</comment>
+  </data>
+  <data name="09eda5b60421e463bd6b0af8494d5ab0791dae2a1a357c70a0a646f8d939f94d" xml:space="preserve">
+    <value>[log] 日志目录：{0}</value>
+    <comment>"[log] log dir: {0}"</comment>
+  </data>
   <data name="0bf9d340b6cd17663ff2580c580d7ca6b9211d08bf61e30a309f4de0ec6b8e04" xml:space="preserve">
     <value>[log] 日志记录已停止</value>
     <comment>"[log] logging stopped"</comment>
@@ -32919,6 +32939,10 @@ http://www.magnetic-declination.com/</value>
   <data name="de9036711298cedf665450cb9255a1bcb77838c40ddf36c0e6907f8fe819963c" xml:space="preserve">
     <value>[log] microSD 卡剩余空间偏低（剩余 {0} MiB）</value>
     <comment>"[log] space on MicroSD low: {0} MiB"</comment>
+  </data>
+  <data name="766a05ee73c53ee04ba9664cc3dce110d53cce15716debd19c7d4ba3a5f51c83" xml:space="preserve">
+    <value>[log] 开始记录到日志文件：{0}</value>
+    <comment>"[log] start: {0}"</comment>
   </data>
   <data name="b382ce31b5493fbb173328626cbccf86370928f186052e110b8644a500c12df1" xml:space="preserve">
     <value>[log] 已写入 {0} 条消息，已跳过 {1} 条</value>
@@ -32935,6 +32959,14 @@ http://www.magnetic-declination.com/</value>
   <data name="2de02bbdb06bfb8bce7a8ba444cd1465afc075778af7d3a67515bd31120cb489" xml:space="preserve">
     <value>[logger] 存储空间已满，剩余 {0} MiB</value>
     <comment>"[logger] Storage full: {0} MiB free\t"</comment>
+  </data>
+  <data name="befe1e434770ac4d3b6ea945973c691caef82fae008256aa4557c3a1f7247b13" xml:space="preserve">
+    <value>[logger] 日志文件：{0}</value>
+    <comment>"[logger] file: {0}"</comment>
+  </data>
+  <data name="ebab632ec26efbf7fe40b362839665b89ba9efe2ac79e2106637899a263e9d9d" xml:space="preserve">
+    <value>[logger] 日志文件：{0}</value>
+    <comment>"[logger] {0}"</comment>
   </data>
   <data name="d4c02c56b7decb1f87a7f37da4bb030594b9c87797148b68147ab20f1a533995" xml:space="preserve">
     <value>[logger] 准备打开日志文件：{0}</value>
@@ -33256,6 +33288,14 @@ http://www.magnetic-declination.com/</value>
     <value>[sdlog2] 无法创建日志目录</value>
     <comment>"[sdlog2] error creating log dir"</comment>
   </data>
+  <data name="b75a8e088f4dcd023e1cc630577bb28a22eb795e0f65d2f6efa73b86483c6c1e" xml:space="preserve">
+    <value>[sdlog2] 无法打开日志文件：{0}</value>
+    <comment>"[sdlog2] failed opening: {0}"</comment>
+  </data>
+  <data name="62f9668fcb0996b34b0f4bd5efbe38f6d2288dbc534a79832d834713f384bb08" xml:space="preserve">
+    <value>[sdlog2] 日志目录：{0}</value>
+    <comment>"[sdlog2] log dir: {0}"</comment>
+  </data>
   <data name="9d5ee769d3e77dc06aef60c13151fa93c3e6cabd4ae804ecadb3318f51df87b0" xml:space="preserve">
     <value>[sdlog2] 日志记录已停止</value>
     <comment>"[sdlog2] logging stopped"</comment>
@@ -33267,6 +33307,10 @@ http://www.magnetic-declination.com/</value>
   <data name="64c72cdfccf01cd2ad2b3672a3aaaee7d742c6ddaf878fe641e1f978b11926be" xml:space="preserve">
     <value>[sdlog2] microSD 卡剩余空间偏低（剩余 {0} MiB）</value>
     <comment>"[sdlog2] space on MicroSD low: {0} MiB"</comment>
+  </data>
+  <data name="dc29fa84edbeedc980f7e32f14e90b663c22d77efff553946662d63ac18c83f1" xml:space="preserve">
+    <value>[sdlog2] 开始记录到日志文件：{0}</value>
+    <comment>"[sdlog2] starting: {0}"</comment>
   </data>
   <data name="2d36146840108eb0e537fca1324fa5602eaeac6347324fd078962cef5554cda0" xml:space="preserve">
     <value>[sdlog2] 已写入 {0} 条消息，已跳过 {1} 条</value>

@@ -1343,6 +1343,24 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void Px4HistoricalLogPathsRequireTheOriginalStorageFormat()
+        {
+            const string session = "[logger] file: /fs/microsd/log/sess001/log001.ulg";
+            const string foreign = "[logger] file: /tmp/sess001/log001.ulg";
+            const string historicalDate = "[logger] file: /fs/microsd/log/2026-12-03/00_00_00.ulg";
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(version: uint.MaxValue, hash: new byte[] { 0xb9, 0x1f, 0xe9, 0x44, 0xa0, 0xfd, 0xc8, 0x76 });
+                replay.Status(session, MAV_SEVERITY.INFO, 0);
+                replay.Status(foreign, MAV_SEVERITY.INFO, 0);
+                replay.Status(historicalDate.Substring(0, 50), MAV_SEVERITY.INFO, 0);
+                Assert.AreEqual("[logger] 日志文件：/fs/microsd/log/sess001/log001.ulg", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+            }
+        }
+
+        [TestMethod]
         public void Px4HistoricalEquipmentMatchesFiniteBatteryModes()
         {
             const string supported = "Battery 4 is in auto discharging mode!\t";
