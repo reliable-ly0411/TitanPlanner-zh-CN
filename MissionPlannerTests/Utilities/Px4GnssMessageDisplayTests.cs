@@ -85,12 +85,13 @@ namespace MissionPlannerTests.Utilities
 
             internal void Prove(MAV_AUTOPILOT autopilot = MAV_AUTOPILOT.PX4,
                 MAV_TYPE vehicle = MAV_TYPE.QUADROTOR, uint version = 0x011100ff,
-                byte[] hash = null, byte system = 1)
+                byte[] hash = null, byte system = 1, bool sendVersion = true)
             {
                 Send(MAVLINK_MSG_ID.HEARTBEAT, new mavlink_heartbeat_t
                 {
                     autopilot = (byte)autopilot, type = (byte)vehicle, mavlink_version = 3,
                 }, system);
+                if (!sendVersion) return;
                 Send(MAVLINK_MSG_ID.AUTOPILOT_VERSION, new mavlink_autopilot_version_t
                 {
                     flight_sw_version = version, flight_custom_version = hash ?? Px4Hash,
@@ -404,6 +405,1503 @@ namespace MissionPlannerTests.Utilities
                 Assert.IsNull(replay.Suffix(0));
                 Assert.IsNull(replay.Suffix(0, component: 2));
                 Assert.IsNull(replay.Suffix(0, system: 2));
+            }
+        }
+
+        [TestMethod]
+        public void Px4SourcePinnedAdjacentTagsTranslateOnlyVerifiedSensorDiagnosticsInReplay()
+        {
+            var builds = new[]
+            {
+                (0x010e00ffu, new byte[] { 0x00, 0x00, 0x00, 0x72, 0xdd, 0x41, 0xc5, 0xb8 }), // 1.14.0
+                (0x010e01ffu, new byte[] { 0x00, 0x00, 0x00, 0x2b, 0xaf, 0x34, 0xb8, 0xbe }), // 1.14.1
+                (0x010e02ffu, new byte[] { 0x00, 0x00, 0x00, 0x78, 0x47, 0x32, 0x87, 0x96 }), // 1.14.2
+                (0x010e03ffu, new byte[] { 0x00, 0x00, 0x00, 0xef, 0xcd, 0xb4, 0xac, 0x1d }), // 1.14.3
+                (0x010e04ffu, new byte[] { 0x00, 0x00, 0x00, 0x22, 0xbd, 0xf2, 0x55, 0x15 }), // 1.14.4
+                (0x010f01ffu, new byte[] { 0x00, 0x00, 0x00, 0x87, 0xc7, 0xf0, 0xee, 0x93 }), // 1.15.1
+                (0x010f02ffu, new byte[] { 0x00, 0x00, 0x00, 0x8a, 0x61, 0xc0, 0x17, 0x48 }), // 1.15.2
+                (0x010f03ffu, new byte[] { 0x00, 0x00, 0x00, 0x65, 0x59, 0x13, 0x17, 0x80 }), // 1.15.3
+            };
+            var notices = NumberedHealthNotices
+                .SelectMany(format => Enumerable.Range(0, 4).Select(index =>
+                    (Raw: string.Format(CultureInfo.InvariantCulture, format.Raw, index),
+                        Chinese: string.Format(CultureInfo.InvariantCulture, format.Chinese, index))))
+                .Concat(new[]
+                {
+                    (Raw: "Preflight Fail: Found 1 compass (required: 2)", Chinese: "预检失败：找到 1 个罗盘，需要 2 个"),
+                    (Raw: "Preflight Fail: Compasses 37° inconsistent", Chinese: "预检失败：罗盘读数相差 37°"),
+                }).ToArray();
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+
+            foreach (var (version, hash) in builds)
+            foreach (var vehicle in new[] { MAV_TYPE.QUADROTOR, MAV_TYPE.FIXED_WING })
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: vehicle, version: version, hash: hash);
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                for (int i = 0; i < notices.Length; i++)
+                {
+                    replay.Status(notices[i].Raw, critical, (ushort)(2500 + i));
+                    Assert.AreEqual(notices[i].Chinese, replay.Suffix(i), $"{version:X8}/{vehicle}: {notices[i].Raw}");
+                    Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+                }
+
+                CollectionAssert.AreEqual(notices.Select(n => n.Raw).ToArray(), state.messages.Select(r => r.message).ToArray());
+                Assert.IsTrue(state.messages.All(r => r.severity == (byte)critical));
+            }
+
+            var (exactVersion, exactHash) = builds[0];
+            var vendorHash = (byte[])exactHash.Clone();
+            vendorHash[0] = 1;
+            foreach (var (autopilot, vehicle, version, hash) in new[]
+            {
+                (MAV_AUTOPILOT.PX4, MAV_TYPE.QUADROTOR, 0u, exactHash),
+                (MAV_AUTOPILOT.PX4, MAV_TYPE.QUADROTOR, exactVersion & ~0xffu, exactHash),
+                (MAV_AUTOPILOT.PX4, MAV_TYPE.QUADROTOR, exactVersion, vendorHash),
+                (MAV_AUTOPILOT.PX4, MAV_TYPE.QUADROTOR, exactVersion, builds[1].Item2),
+                (MAV_AUTOPILOT.PX4, MAV_TYPE.VTOL_DUOROTOR, exactVersion, exactHash),
+                (MAV_AUTOPILOT.ARDUPILOTMEGA, MAV_TYPE.QUADROTOR, exactVersion, exactHash),
+            })
+            using (var replay = new Replay())
+            {
+                replay.Prove(autopilot, vehicle, version, hash);
+                replay.Status(notices[0].Raw, critical, 2560);
+                Assert.IsNull(replay.Suffix(0));
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: exactVersion, hash: exactHash);
+                string representative = notices[0].Raw;
+                replay.Status(representative, critical, 2561, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                replay.Status(representative, critical, 2562, system: 2);
+                Assert.IsNull(replay.Suffix(0, system: 2));
+
+                var rejects = new[]
+                {
+                    (representative, MAV_SEVERITY.WARNING),
+                    (representative + "\0more", critical),
+                    ("Preflight Fail: Compass Sensor 4 missing", critical),
+                    ("Preflight Fail: Found 2 compass (required: 1)", critical),
+                    ("Preflight Fail: Compasses 181° inconsistent", critical),
+                    ("Preflight Fail: Missing FMU SD Card", critical),
+                };
+                for (int i = 0; i < rejects.Length; i++)
+                {
+                    replay.Status(rejects[i].Item1, rejects[i].Item2, (ushort)(2563 + i));
+                    Assert.IsNull(replay.Suffix(i));
+                }
+
+                replay.Status(representative, critical, 2570);
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-Hans");
+                Assert.IsNull(replay.Suffix(rejects.Length));
+            }
+        }
+
+        [TestMethod]
+        public void Px4SourcePinnedVintageTagsRequireExactV1IdentityAndSensorText()
+        {
+            var builds = new[]
+            {
+                (0x00000000u, new byte[] { 0x6b, 0x27, 0x63, 0x7f, 0x67, 0x35, 0x1d, 0x40 }, 0), // 1.0.0
+                (0x00000000u, new byte[] { 0xe0, 0x5a, 0x21, 0x55, 0x01, 0xac, 0x80, 0x85 }, 0), // 1.0.1
+                (0x00000000u, new byte[] { 0x12, 0xf9, 0xd9, 0xfb, 0xb3, 0x75, 0xa1, 0x3d }, 1), // 1.1.0
+                (0x00000000u, new byte[] { 0xa5, 0xb3, 0x07, 0x2b, 0xdd, 0x87, 0xad, 0x01 }, 1), // 1.1.1
+                (0x00000000u, new byte[] { 0x5a, 0xde, 0xd2, 0x8d, 0xb3, 0x28, 0xaf, 0x01 }, 1), // 1.1.2
+                (0x00000000u, new byte[] { 0x14, 0x2d, 0x09, 0xe8, 0x5b, 0x33, 0xe3, 0x35 }, 1), // 1.1.3
+                (0x00000000u, new byte[] { 0x28, 0x9e, 0x3e, 0x01, 0xfb, 0x0a, 0xfe, 0x5e }, 2), // 1.2.0
+                (0x19df7b8fu, new byte[] { 0x43, 0x6a, 0xaa, 0x51, 0x11, 0x01, 0x24, 0x90 }, 2), // 1.3.1
+                (0x00000000u, new byte[] { 0x77, 0x00, 0xb2, 0x8d, 0xec, 0x6e, 0x1f, 0x03 }, 2), // 1.3.3
+                (0x00000000u, new byte[] { 0x39, 0x92, 0x6a, 0xf6, 0x08, 0x80, 0x52, 0xb1 }, 2), // 1.3.4
+                (0xffffffffu, new byte[] { 0xb9, 0x1f, 0xe9, 0x44, 0xa0, 0xfd, 0xc8, 0x76 }, 2), // 1.4.1
+                (0xffffffffu, new byte[] { 0xe4, 0xd8, 0x97, 0x64, 0x67, 0x2f, 0x15, 0x45 }, 2), // 1.4.2
+                (0xffffffffu, new byte[] { 0xdf, 0xc9, 0xe0, 0x05, 0x68, 0xa0, 0x2a, 0xdd }, 2), // 1.4.3
+                (0xffffffffu, new byte[] { 0xb4, 0x1c, 0xee, 0xfe, 0x65, 0xa1, 0x2a, 0x0c }, 2), // 1.4.4
+                (0xffffffffu, new byte[] { 0x2e, 0xb1, 0x61, 0x92, 0x8f, 0x10, 0x82, 0x51 }, 2), // 1.5.0
+                (0x010501ffu, new byte[] { 0x70, 0x6f, 0x54, 0x59, 0x17, 0x38, 0xb6, 0xc2 }, 3), // 1.5.1
+                (0x010502ffu, new byte[] { 0x40, 0x0f, 0xea, 0xd5, 0x56, 0x52, 0xee, 0xb0 }, 3), // 1.5.2
+                (0x010504ffu, new byte[] { 0x0f, 0x94, 0x54, 0x1f, 0xe3, 0x2f, 0x40, 0x40 }, 3), // 1.5.4
+                (0x010505ffu, new byte[] { 0xab, 0xb5, 0x03, 0x6d, 0xd7, 0x4a, 0x33, 0x00 }, 3), // 1.5.5
+                (0x010602ffu, new byte[] { 0x19, 0xbc, 0x19, 0x3b, 0x63, 0xaa, 0xba, 0x5c }, 4), // 1.6.2
+                (0x010603ffu, new byte[] { 0x69, 0x5f, 0xec, 0x95, 0x96, 0x82, 0x9b, 0x33 }, 4), // 1.6.3
+                (0x010604ffu, new byte[] { 0x8e, 0x97, 0x43, 0x0d, 0x16, 0x61, 0xbe, 0x48 }, 4), // 1.6.4
+                (0x010605ffu, new byte[] { 0xcc, 0x9d, 0x0b, 0xf4, 0x3d, 0x74, 0x60, 0xf1 }, 4), // 1.6.5
+                (0x010701ffu, new byte[] { 0xfa, 0x99, 0x61, 0xfe, 0x8a, 0x4f, 0x62, 0xe8 }, 5), // 1.7.1
+                (0x010702ffu, new byte[] { 0xb4, 0xc0, 0x27, 0x80, 0x43, 0x5d, 0xab, 0x7d }, 5), // 1.7.2
+                (0x010703ffu, new byte[] { 0xca, 0xae, 0xf1, 0x53, 0x8f, 0x14, 0xbd, 0x50 }, 5), // 1.7.3
+            };
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const string missing = "PREFLIGHT FAIL: NO MAG SENSOR #0";
+            const string accelSelfTest = "PREFLIGHT FAIL: ACCEL #2 SELFTEST FAILED";
+            const string accelResult = "PREFLIGHT FAIL: ACCEL #2 TEST FAILED: -2147483648";
+            const string primaryCompass = "Warning: Primary compass not found";
+            const string accelBias = "PREFLIGHT FAIL: EKF HIGH IMU ACCEL BIAS";
+            const string gyroBias = "PREFLIGHT FAIL: EKF HIGH IMU GYRO BIAS";
+            const string accelInconsistent = "PREFLIGHT FAIL: ACCELS INCONSISTENT - CHECK CAL";
+            const string gyroInconsistent = "PREFLIGHT FAIL: GYROS INCONSISTENT - CHECK CAL";
+            const string accelAdvice = "PREFLIGHT ADVICE: ACCELS INCONSISTENT - CHECK CAL";
+            const string gyroAdvice = "PREFLIGHT ADVICE: GYROS INCONSISTENT - CHECK CAL";
+
+            foreach (var (version, hash, series) in builds)
+            foreach (var vehicle in new[] { MAV_TYPE.QUADROTOR, MAV_TYPE.FIXED_WING })
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(vehicle: vehicle, version: version, hash: hash);
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                var cases = new (string Raw, MAV_SEVERITY Level, string Chinese)[]
+                {
+                    (missing, critical, "预检失败：缺少罗盘传感器 0"),
+                    ("PREFLIGHT FAIL: MAG #2 UNCALIBRATED", critical, "预检失败：罗盘 2 未校准"),
+                    ("PREFLIGHT FAIL: MAG #3 UNCALIBRATED", critical, series >= 4 ? "预检失败：罗盘 3 未校准" : null),
+                    ("PREFLIGHT FAIL: MAG #2 SELFTEST FAILED", critical, "预检失败：罗盘 2 自检失败"),
+                    ("PREFLIGHT FAIL: NO ACCEL SENSOR #0", critical, "预检失败：缺少加速度计传感器 0"),
+                    ("PREFLIGHT FAIL: ACCEL #2 UNCALIBRATED", critical, "预检失败：加速度计 2 未校准"),
+                    (accelSelfTest, critical, series <= 1 ? "预检失败：加速度计 2 自检失败" : null),
+                    (accelResult, critical, series >= 2 ? "预检失败：加速度计 2 自检失败（返回值 -2147483648）" : null),
+                    ("PREFLIGHT FAIL: NO GYRO SENSOR #0", critical, "预检失败：缺少陀螺仪传感器 0"),
+                    ("PREFLIGHT FAIL: GYRO #2 UNCALIBRATED", critical, "预检失败：陀螺仪 2 未校准"),
+                    ("PREFLIGHT FAIL: GYRO #2 SELFTEST FAILED", critical, "预检失败：陀螺仪 2 自检失败"),
+                    ("PREFLIGHT FAIL: NO BARO SENSOR #0", critical, "预检失败：缺少气压计 0"),
+                    ("PREFLIGHT FAIL: ACCEL RANGE, hold still on arming", critical, "预检失败：加速度计读数超出范围，解锁时请保持静止"),
+                    ("PREFLIGHT FAIL: ACCEL READ", critical, "预检失败：无法读取加速度计"),
+                    (primaryCompass, critical, series >= 1 ? "警告：未找到主罗盘" : null),
+                    ("Warning: Primary accelerometer not found", critical, series >= 1 ? "警告：未找到主加速度计" : null),
+                    ("Warning: Primary gyro not found", critical, series >= 1 ? "警告：未找到主陀螺仪" : null),
+                    ("warning: primary barometer not operational", critical, series >= 1 ? "警告：主气压计无法工作" : null),
+                    (accelBias, critical, series >= 3 ? "预检失败：加速度计偏置过大" : null),
+                    (gyroBias, critical, series >= 3 ? "预检失败：陀螺仪偏置过大" : null),
+                    (accelInconsistent, critical, series >= 4 ? "预检失败：加速度计读数不一致，请检查校准" : null),
+                    (gyroInconsistent, critical, series >= 4 ? "预检失败：陀螺仪读数不一致，请检查校准" : null),
+                    (accelAdvice, info, series >= 4 ? "预检提示：加速度计读数不一致，请检查校准" : null),
+                    (gyroAdvice, info, series >= 4 ? "预检提示：陀螺仪读数不一致，请检查校准" : null),
+                    ("PREFLIGHT FAIL: MAG SENSORS INCONSISTENT", critical, series == 5 ? "预检失败：罗盘传感器读数不一致" : null),
+                    ("PREFLIGHT FAIL: ACCEL SENSORS INCONSISTENT - CHECK CALIBRATION".Substring(0, 50), critical, null),
+                    ("PREFLIGHT FAIL: ACCEL #2 TEST FAILED: 2147483648", critical, null),
+                    ("PREFLIGHT FAIL: ACCEL #2 SELFTEST", critical, null),
+                    (missing, MAV_SEVERITY.WARNING, null),
+                };
+                for (int index = 0; index < cases.Length; index++)
+                {
+                    var row = cases[index];
+                    replay.Status(row.Raw, row.Level, 0);
+                    Assert.AreEqual(row.Chinese, replay.Suffix(index), $"{version:X8}/{hash[0]:X2}/{vehicle}: {row.Raw}");
+                }
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+                CollectionAssert.AreEqual(cases.Select(n => n.Raw).ToArray(), state.messages.Select(r => r.message).ToArray());
+                CollectionAssert.AreEqual(cases.Select(n => (byte)n.Level).ToArray(), state.messages.Select(r => r.severity).ToArray());
+            }
+
+            var zeroHash = builds[0].Item2;
+            var changedLowByte = (byte[])zeroHash.Clone();
+            changedLowByte[0] ^= 1;
+            var changedHighByte = (byte[])zeroHash.Clone();
+            changedHighByte[7] ^= 1;
+            var wrong = new[]
+            {
+                (0u, new byte[8], true),
+                (0u, zeroHash, false),
+                (0u, changedLowByte, true),
+                (0u, changedHighByte, true),
+                (0x010000ffu, zeroHash, true),
+                (0u, new byte[] { 0xf2, 0x8b, 0x5d, 0x55, 0x08, 0xa3, 0xe2, 0xa5 }, true), // 1.3.2 parser is undefined
+                (0x01060500u, new byte[] { 0x3c, 0x55, 0x68, 0x91, 0x7c, 0xc7, 0x98, 0x30 }, true), // published 1.6.5 assets sampled
+            };
+            foreach (var (version, hash, sendVersion) in wrong)
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(version: version, hash: hash, sendVersion: sendVersion);
+                replay.Status(missing, critical, 0);
+                Assert.IsNull(replay.Suffix(0));
+            }
+
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(version: 0, hash: zeroHash);
+                replay.Status(missing, critical, 0, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+        }
+
+        [TestMethod]
+        public void Px4SourcePinnedTransitionalTagsKeepTheirExactSensorWording()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            var (earlyVersion, earlyHash) = (0x010a02ffu, new byte[] { 0x00, 0x00, 0x00, 0xb2, 0x9d, 0xc6, 0x35, 0xb1 });
+            var (splitVersion, splitHash) = (0x010c00ffu, new byte[] { 0x00, 0x00, 0x00, 0x03, 0xec, 0xe8, 0x24, 0x95 });
+            var (modernVersion, modernHash) = (0x011001ffu, new byte[] { 0x00, 0x00, 0x00, 0x79, 0x12, 0x20, 0xcb, 0x94 });
+            var early = new (string Raw, MAV_SEVERITY Level, string Chinese)[]
+            {
+                ("Preflight Fail: Accel Sensor #0 missing", critical, "预检失败：缺少加速度计传感器 0"),
+                ("Preflight Fail: no valid data from Accel #2", critical, "预检失败：加速度计 2 无有效数据"),
+                ("Preflight Fail: Accel #2 uncalibrated", critical, "预检失败：加速度计 2 未校准"),
+                ("Preflight Fail: Gyro Sensor #0 missing", critical, "预检失败：缺少陀螺仪传感器 0"),
+                ("Preflight Fail: no valid data from Gyro #2", critical, "预检失败：陀螺仪 2 无有效数据"),
+                ("Preflight Fail: Gyro #2 uncalibrated", critical, "预检失败：陀螺仪 2 未校准"),
+                ("Preflight Fail: Compass Sensor #0 missing", critical, "预检失败：缺少罗盘传感器 0"),
+                ("Preflight Fail: no valid data from Compass #3", critical, "预检失败：罗盘 3 无有效数据"),
+                ("Preflight Fail: Compass #3 uncalibrated", critical, "预检失败：罗盘 3 未校准"),
+                ("Preflight Fail: Baro Sensor #0 missing", critical, "预检失败：缺少气压计 0"),
+                ("Preflight Fail: no valid data from Baro #0", critical, "预检失败：气压计 0 无有效数据"),
+                ("Preflight Fail: Compasses 37° inconsistent", critical, "预检失败：罗盘读数相差 37°"),
+                ("Preflight Fail: High Accelerometer Bias", critical, "预检失败：加速度计偏置过大"),
+                ("Preflight Fail: High Gyro Bias", critical, "预检失败：陀螺仪偏置过大"),
+                ("Preflight Fail: Accel Range, hold still on arming", critical, "预检失败：加速度计读数超出范围，解锁时请保持静止"),
+                ("Preflight Fail: Accels inconsistent - Check Cal", critical, "预检失败：加速度计读数不一致，请检查校准"),
+                ("Preflight Fail: Gyros inconsistent - Check Cal", critical, "预检失败：陀螺仪读数不一致，请检查校准"),
+                ("Preflight Advice: Accels inconsistent - Check Cal", info, "预检提示：加速度计读数不一致，请检查校准"),
+                ("Preflight Advice: Gyros inconsistent - Check Cal", info, "预检提示：陀螺仪读数不一致，请检查校准"),
+                ("Primary compass not found", critical, "未找到主罗盘"),
+                ("Primary accelerometer not found", critical, "未找到主加速度计"),
+                ("Primary gyro not found", critical, "未找到主陀螺仪"),
+                ("Primary barometer not operational", critical, "主气压计无法工作"),
+                ("Preflight Fail: Compass Sensor 0 missing", critical, null),
+            };
+            var split = NumberedHealthNotices.Select(n =>
+                    (Raw: string.Format(CultureInfo.InvariantCulture, LegacyNumberedHealthAliases.TryGetValue(n.Raw, out var alias) ? alias : n.Raw, 0),
+                     Level: critical, Chinese: string.Format(CultureInfo.InvariantCulture, n.Chinese, 0)))
+                .Concat(new (string Raw, MAV_SEVERITY Level, string Chinese)[]
+                {
+                    ("Preflight Fail: Compasses 37° inconsistent", critical, "预检失败：罗盘读数相差 37°"),
+                    ("Preflight Fail: Accel Range, hold still on arming", critical, "预检失败：加速度计读数超出范围，解锁时请保持静止"),
+                    ("Preflight Advice: Gyro 0 inconsistent - Check Cal", info, "预检提示：陀螺仪 0 读数不一致，请检查校准"),
+                    ("Preflight Advice: Accel 0 inconsistent - Check Cal", info, null),
+                    ("Preflight Fail: Compass Sensor #0 missing", critical, null),
+                }).ToArray();
+            var modern = NumberedHealthNotices.Select(n =>
+                    (Raw: string.Format(CultureInfo.InvariantCulture, n.Raw, 0),
+                     Level: critical, Chinese: string.Format(CultureInfo.InvariantCulture, n.Chinese, 0)))
+                .Concat(new (string Raw, MAV_SEVERITY Level, string Chinese)[]
+                {
+                    ("Preflight Fail: Compasses 37° inconsistent", critical, "预检失败：罗盘读数相差 37°"),
+                    ("Preflight Fail: Found 1 compass (required: 2)", critical, "预检失败：找到 1 个罗盘，需要 2 个"),
+                    ("Preflight Fail: Compass Sensor #0 missing", critical, null),
+                }).ToArray();
+
+            foreach (var (version, hash, cases) in new[] { (earlyVersion, earlyHash, early), (splitVersion, splitHash, split), (modernVersion, modernHash, modern) })
+            foreach (var vehicle in new[] { MAV_TYPE.QUADROTOR, MAV_TYPE.FIXED_WING })
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(vehicle: vehicle, version: version, hash: hash);
+                for (int index = 0; index < cases.Length; index++)
+                {
+                    var row = cases[index];
+                    replay.Status(row.Raw, row.Level, 0);
+                    Assert.AreEqual(row.Chinese, replay.Suffix(index), $"{version:X8}/{vehicle}: {row.Raw}");
+                }
+            }
+
+            using (var replay = new Replay(mavlink1: true))
+            {
+                // Some archived 1.12.0 downloads actually report 1.11.2. Their older wording retains its own rules.
+                replay.Prove(version: 0x010b02ff, hash: new byte[] { 0, 0, 0, 0x7e, 0x27, 0x82, 0xab, 0x97 });
+                replay.Status("Preflight Fail: Gyro Sensor 0 missing", critical, 0);
+                Assert.IsNull(replay.Suffix(0));
+            }
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(version: 0x011001c1, hash: modernHash);
+                replay.Status("Preflight Fail: Gyro Sensor 0 missing", critical, 0);
+                Assert.IsNull(replay.Suffix(0));
+            }
+        }
+
+        [TestMethod]
+        public void Px4Published1161ReleaseCandidateMatchesItsActualIdentityInReplay()
+        {
+            const string raw = "Preflight Fail: Gyro Sensor 0 missing";
+            const string suffix = "预检失败：缺少陀螺仪传感器 0";
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            var hash = new byte[] { 0, 0, 0, 0x79, 0x12, 0x20, 0xcb, 0x94 };
+
+            foreach (var version in new[] { 0x011001c0u, 0x011001ffu })
+            foreach (var airframe in new[] { MAV_TYPE.QUADROTOR, MAV_TYPE.FIXED_WING })
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: airframe, version: version, hash: hash);
+                replay.Status(raw, critical, 1);
+                replay.Status(raw, critical, 2, component: 42);
+                replay.Status(raw, MAV_SEVERITY.WARNING, 3);
+                replay.Status("Preflight Fail: Gyro Sensor 0", critical, 4);
+                Assert.AreEqual(suffix, replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                Assert.AreEqual(raw, state.messages[0].message);
+                Assert.AreEqual((byte)critical, state.messages[0].severity);
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+            }
+
+            var wrongCommit = (byte[])hash.Clone();
+            wrongCommit[7] ^= 1;
+            var vendor = (byte[])hash.Clone();
+            vendor[0] = 1;
+            foreach (var (version, fingerprint) in new[]
+            {
+                (0x011001c0u, wrongCommit),
+                (0x011001c0u, vendor),
+                (0x011001c1u, hash),
+                (0x01100100u, hash),
+            })
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: version, hash: fingerprint);
+                replay.Status(raw, critical, 5);
+                Assert.IsNull(replay.Suffix(0));
+            }
+        }
+
+        [TestMethod]
+        public void Px4HistoricalStorageUsesExactReplayIdentityFormatAndSeverity()
+        {
+            var builds = new (uint Version, string Hash, int Formats, bool Mavlink1)[]
+            {
+                (0x00000000u, "6b27637f67351d40", 0x01, true), // v1.0.0
+                (0x00000000u, "e05a215501ac8085", 0x01, true), // v1.0.1
+                (0x00000000u, "12f9d9fbb375a13d", 0x02, true), // v1.1.0
+                (0x00000000u, "a5b3072bdd87ad01", 0x02, true), // v1.1.1
+                (0x00000000u, "5aded28db328af01", 0x02, true), // v1.1.2
+                (0x00000000u, "142d09e85b33e335", 0x02, true), // v1.1.3
+                (0x00000000u, "289e3e01fb0afe5e", 0x04, true), // v1.2.0
+                (0x19df7b8fu, "436aaa5111012490", 0x04, true), // v1.3.1
+                (0x00000000u, "7700b28dec6e1f03", 0x04, true), // v1.3.3
+                (0x00000000u, "39926af6088052b1", 0x04, true), // v1.3.4
+                (0xffffffffu, "b91fe944a0fdc876", 0x14, true), // v1.4.1
+                (0xffffffffu, "e4d89764672f1545", 0x14, true), // v1.4.2
+                (0xffffffffu, "dfc9e00568a02add", 0x14, true), // v1.4.3
+                (0xffffffffu, "b41ceefe65a12a0c", 0x14, true), // v1.4.4
+                (0xffffffffu, "2eb161928f108251", 0x14, true), // v1.5.0
+                (0x010501ffu, "706f54591738b6c2", 0x1c, true), // v1.5.1
+                (0x010502ffu, "400fead55652eeb0", 0x1c, true), // v1.5.2
+                (0x010504ffu, "0f94541fe32f4040", 0x1c, true), // v1.5.4
+                (0x010505ffu, "abb5036dd74a3300", 0x1c, true), // v1.5.5
+                (0x010602ffu, "19bc193b63aaba5c", 0x1c, true), // v1.6.2
+                (0x010603ffu, "695fec9596829b33", 0x1c, true), // v1.6.3
+                (0x010604ffu, "8e97430d1661be48", 0x1c, true), // v1.6.4
+                (0x010605ffu, "cc9d0bf43d7460f1", 0x1c, true), // v1.6.5
+                (0x010700ffu, "eac10961bb08dbcb", 0x1c, true), // v1.7.0
+                (0x010701ffu, "fa9961fe8a4f62e8", 0x1c, true), // v1.7.1
+                (0x010702ffu, "b4c02780435dab7d", 0x1c, true), // v1.7.2
+                (0x010703ffu, "caaef1538f14bd50", 0x1c, true), // v1.7.3
+                (0x010800ffu, "aeade3f33c3b4496", 0x1c, true), // v1.8.0
+                (0x010801ffu, "2193a2fcad24aa82", 0x1c, true), // v1.8.1
+                (0x010802ffu, "3d127752cdba3bf1", 0x1c, true), // v1.8.2
+                (0x010900ffu, "0000007049cd48ea", 0x10, false), // v1.9.0
+                (0x010901ffu, "000000d05086dbf8", 0x10, false), // v1.9.1
+                (0x010902ffu, "0000001d87056910", 0x10, false), // v1.9.2
+                (0x010a00ffu, "000000c8c2aa6f4f", 0x10, false), // v1.10.0
+                (0x010a01ffu, "000000b3c216f0e0", 0x10, false), // v1.10.1
+                (0x010a02ffu, "000000b29dc635b1", 0x10, false), // v1.10.2
+                (0x010b00ffu, "000000a90309db71", 0x10, false), // v1.11.0
+                (0x010b01ffu, "000000828df1cb9f", 0x10, false), // v1.11.1
+                (0x010b02ffu, "000000ed7782ab97", 0x10, false), // v1.11.2
+                (0x010b03ffu, "000000edc54b27a6", 0x10, false), // v1.11.3
+                (0x010c00ffu, "00000003ece82495", 0x10, false), // v1.12.0
+                (0x010c01ffu, "0000007156fd8216", 0x10, false), // v1.12.1
+                (0x010c02ffu, "0000000d2f510bba", 0x10, false), // v1.12.2
+                (0x010c03ffu, "00000066da18892e", 0x10, false), // v1.12.3
+                (0x010d00ffu, "00000014c4cb2368", 0x20, false), // v1.13.0
+                (0x010d01ffu, "000000ece2297fdc", 0x20, false), // v1.13.1
+                (0x010d02ffu, "000000bf092aa146", 0x20, false), // v1.13.2
+                (0x010e00ffu, "00000072dd41c5b8", 0x20, false), // v1.14.0
+                (0x010e01ffu, "0000002baf34b8be", 0x20, false), // v1.14.1
+                (0x010e02ffu, "0000007847328796", 0x20, false), // v1.14.2
+                (0x010e03ffu, "000000efcdb4ac1d", 0x20, false), // v1.14.3
+                (0x010e04ffu, "00000022bdf25515", 0x20, false), // v1.14.4
+                (0x010f01ffu, "00000087c7f0ee93", 0x20, false), // v1.15.1
+                (0x010f02ffu, "0000008a61c01748", 0x20, false), // v1.15.2
+                (0x010f03ffu, "0000006559131780", 0x20, false), // v1.15.3
+                (0x010f04ffu, "000000ff0704c499", 0x20, false), // v1.15.4
+                (0x011001ffu, "000000791220cb94", 0x20, false), // v1.16.1
+                (0x011001c0u, "000000791220cb94", 0x20, false), // v1.16.1-rc2
+                (0x011002ffu, "000000fc5f45f054", 0x20, false), // v1.16.2
+            };
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            var prefixes = new[] { "[sdlog2] ", "[log] ", "[blackbox] " };
+            var all = new List<(string Raw, string Chinese, int Mask)>();
+            for (int i = 0; i < prefixes.Length; i++)
+            {
+                string prefix = prefixes[i];
+                int mask = 1 << i;
+                all.Add((prefix + "ERR: max files 999", prefix + "日志文件数已达上限（999 个）", mask));
+                all.Add((prefix + "error creating log dir", prefix + "无法创建日志目录", mask));
+                all.Add((prefix + "no space on MicroSD: 49 MiB", prefix + "microSD 卡空间不足（剩余 49 MiB）", mask));
+                all.Add((prefix + "space on MicroSD low: 99 MiB", prefix + "microSD 卡剩余空间偏低（剩余 99 MiB）", mask));
+                all.Add((prefix + "no space on MicroSD: 50 MiB", null, 0));
+                all.Add((prefix + "space on MicroSD low: 100 MiB", null, 0));
+                all.Add((prefix + "ERR: max files 998", null, 0));
+            }
+            all.Add(("[blackbox] no microSD card, disabling logging", "[blackbox] 未检测到 microSD 卡，已停用日志记录", 0x08));
+            const string logger = "[logger] Not logging; SD almost full: 0 MiB";
+            const string loggerChinese = "[logger] 未记录日志，SD 卡空间即将用尽（0 MiB）";
+            all.Add((logger, loggerChinese, 0x10));
+            all.Add((logger + "\t", loggerChinese, 0x20));
+            all.Add(("[blackbox] failed: opaque error", null, 0));
+            all.Add(("[logger] Not logging; SD almost full: 50 MiB\t", null, 0));
+            all.Add(("[logger] Not logging; SD almost full: 01 MiB", null, 0));
+            all.Add(("[logger] Not logging; SD almost full: 0 MiB?", null, 0));
+
+            int positives = 0;
+            foreach (var build in builds)
+            foreach (var vehicle in new[] { MAV_TYPE.FIXED_WING, MAV_TYPE.QUADROTOR })
+            using (var replay = new Replay(build.Mavlink1))
+            {
+                var hash = Enumerable.Range(0, 8).Select(i =>
+                    byte.Parse(build.Hash.Substring(i * 2, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture)).ToArray();
+                replay.Prove(vehicle: vehicle, version: build.Version, hash: hash);
+                for (int i = 0; i < all.Count; i++)
+                {
+                    var (raw, chinese, mask) = all[i];
+                    string expected = (mask & build.Formats) == 0 ? null : chinese;
+                    if (expected != null) positives++;
+                    replay.Status(raw, critical, (ushort)(i + 1));
+                    Assert.AreEqual(expected, replay.Suffix(i), $"{build.Version:X8}/{build.Hash} {vehicle}: {raw}");
+                }
+
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                CollectionAssert.AreEqual(all.Select(n => n.Raw).ToArray(), state.messages.Select(n => n.message).ToArray());
+                Assert.IsTrue(state.messages.All(n => n.severity == (byte)critical));
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+            }
+            Assert.AreEqual(368, positives); // 183 stable-tag pairs plus the RC2 pair, each on two airframes.
+
+            var exactHash = new byte[] { 0x6b, 0x27, 0x63, 0x7f, 0x67, 0x35, 0x1d, 0x40 };
+            const string sdlog2 = "[sdlog2] ERR: max files 999";
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(version: 0, hash: exactHash);
+                replay.Status(sdlog2, MAV_SEVERITY.WARNING, 0);
+                replay.Status(sdlog2, critical, 0, component: 42);
+                replay.Status(sdlog2, critical, 0, system: 2);
+                replay.Status(sdlog2 + "\0suffix", critical, 0);
+                Assert.IsNull(replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                Assert.IsNull(replay.Suffix(0, system: 2));
+                Assert.IsNull(replay.Suffix(1));
+            }
+
+            foreach (var vehicle in new[] { MAV_TYPE.FIXED_WING, MAV_TYPE.HEXAROTOR })
+            using (var replay = new Replay(mavlink1: true))
+            {
+                var hash = (byte[])exactHash.Clone();
+                if (vehicle == MAV_TYPE.FIXED_WING) hash[7] ^= 1;
+                replay.Prove(vehicle: vehicle, version: 0, hash: hash);
+                replay.Status(sdlog2, critical, 0);
+                Assert.IsNull(replay.Suffix(0));
+            }
+        }
+
+        [TestMethod]
+        public void Px4HistoricalLoadNoticesUseExactSourceAndReplaySpelling()
+        {
+            var builds = new (uint Version, string Hash, bool Legacy, bool HasRam)[]
+            {
+                (0x010b00ffu, "000000a90309db71", true, false), // v1.11.0
+                (0x010b01ffu, "000000828df1cb9f", true, false), // v1.11.1
+                (0x010b02ffu, "000000ed7782ab97", true, false), // v1.11.2
+                (0x010b03ffu, "000000edc54b27a6", true, false), // v1.11.3
+                (0x010c00ffu, "00000003ece82495", true, false), // v1.12.0
+                (0x010c01ffu, "0000007156fd8216", true, false), // v1.12.1
+                (0x010c02ffu, "0000000d2f510bba", true, false), // v1.12.2
+                (0x010c03ffu, "00000066da18892e", true, false), // v1.12.3
+                (0x010d00ffu, "00000014c4cb2368", true, false), // v1.13.0
+                (0x010d01ffu, "000000ece2297fdc", true, false), // v1.13.1
+                (0x010d02ffu, "000000bf092aa146", true, false), // v1.13.2
+                (0x010d03ffu, "000000d7a0b28a1c", true, false), // v1.13.3
+                (0x010e00ffu, "00000072dd41c5b8", false, false), // v1.14.0
+                (0x010e01ffu, "0000002baf34b8be", false, false), // v1.14.1
+                (0x010e02ffu, "0000007847328796", false, false), // v1.14.2
+                (0x010e03ffu, "000000efcdb4ac1d", false, false), // v1.14.3
+                (0x010e04ffu, "00000022bdf25515", false, false), // v1.14.4
+                (0x010f01ffu, "00000087c7f0ee93", false, false), // v1.15.1
+                (0x010f02ffu, "0000008a61c01748", false, false), // v1.15.2
+                (0x010f03ffu, "0000006559131780", false, false), // v1.15.3
+                (0x010f04ffu, "000000ff0704c499", false, false), // v1.15.4
+                (0x011001ffu, "000000791220cb94", false, true), // v1.16.1
+                (0x011001c0u, "000000791220cb94", false, true), // v1.16.1-rc2
+                (0x011002ffu, "000000fc5f45f054", false, true), // v1.16.2
+
+            };
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const string cpuValue = "CPU load too high: 100.0%";
+            const string cpuMissing = "No CPU load information";
+            const string bothMissing = "No CPU and RAM load information";
+            const string ramValue = "RAM usage too high: 92.7%";
+            int positives = 0;
+            foreach (var build in builds)
+            foreach (var vehicle in new[] { MAV_TYPE.FIXED_WING, MAV_TYPE.QUADROTOR })
+            using (var replay = new Replay())
+            {
+                var hash = Enumerable.Range(0, 8).Select(i =>
+                    byte.Parse(build.Hash.Substring(i * 2, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture)).ToArray();
+                replay.Prove(vehicle: vehicle, version: build.Version, hash: hash);
+                string prefix = build.Legacy ? "Fail: " : "Preflight Fail: ";
+                string wrongPrefix = build.Legacy ? "Preflight Fail: " : "Fail: ";
+                var cases = new (string Raw, MAV_SEVERITY Severity, string Chinese)[]
+                {
+                    (prefix + cpuValue, critical, "预检失败：CPU 负载过高（100.0%）"),
+                    (prefix + cpuMissing, critical, build.HasRam ? null : "预检失败：暂无 CPU 负载信息"),
+                    (prefix + bothMissing, critical, build.HasRam ? "预检失败：暂无 CPU 和 RAM 负载信息" : null),
+                    (prefix + ramValue, critical, build.HasRam ? "预检失败：RAM 使用率过高（92.7%）" : null),
+                    (prefix + "CPU load too high: 100.1%", critical, null),
+                    (prefix + "CPU load too high: 92,7%", critical, null),
+                    (prefix + "CPU load too high: 92.70%", critical, null),
+                    (prefix + "CPU load too high: nan%", critical, null),
+                    (prefix + "CPU load too high: 20.0", critical, null),
+                    (wrongPrefix + cpuValue, critical, null),
+                    (prefix + "CPU load too high: 81.0%", MAV_SEVERITY.WARNING, null),
+                };
+
+                for (int i = 0; i < cases.Length; i++)
+                {
+                    var (raw, severity, chinese) = cases[i];
+                    replay.Status(raw, severity, (ushort)(i + 1));
+                    Assert.AreEqual(chinese, replay.Suffix(i), $"{build.Version:X8} {vehicle}: {raw}");
+                    if (chinese != null) positives++;
+                }
+
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                CollectionAssert.AreEqual(cases.Select(n => n.Raw).ToArray(), state.messages.Select(n => n.message).ToArray());
+                CollectionAssert.AreEqual(cases.Select(n => (byte)n.Severity).ToArray(), state.messages.Select(n => n.severity).ToArray());
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+
+                replay.Receiver.sysidcurrent = 1;
+                replay.Receiver.compidcurrent = 1;
+                replay.Status(prefix + cpuValue, critical, 50, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                Assert.AreEqual("42 : " + prefix + cpuValue, state.messages[cases.Length].message);
+                Assert.IsNull(replay.Suffix(cases.Length));
+            }
+            Assert.AreEqual(102, positives);
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x011001c0, hash: new byte[] { 1, 0, 0, 0x79, 0x12, 0x20, 0xcb, 0x94 });
+                replay.Status("Preflight Fail: " + cpuValue, critical, 0);
+                Assert.IsNull(replay.Suffix(0));
+            }
+        }
+
+        [TestMethod]
+        public void Px4HistoricalFmuSdCardNoticesRequireCompleteReplayAndExactSpelling()
+        {
+            var builds = new (uint Version, string Hash, int Group)[]
+            {
+                (0x010c00ffu, "00000003ece82495", 0), // v1.12.0
+                (0x010c01ffu, "0000007156fd8216", 0), // v1.12.1
+                (0x010c02ffu, "0000000d2f510bba", 0), // v1.12.2
+                (0x010c03ffu, "00000066da18892e", 0), // v1.12.3
+                (0x010d00ffu, "00000014c4cb2368", 0), // v1.13.0
+                (0x010d01ffu, "000000ece2297fdc", 0), // v1.13.1
+                (0x010d02ffu, "000000bf092aa146", 0), // v1.13.2
+                (0x010d03ffu, "000000d7a0b28a1c", 0), // v1.13.3
+                (0x010e00ffu, "00000072dd41c5b8", 1), // v1.14.0
+                (0x010e01ffu, "0000002baf34b8be", 1), // v1.14.1
+                (0x010e02ffu, "0000007847328796", 1), // v1.14.2
+                (0x010e03ffu, "000000efcdb4ac1d", 1), // v1.14.3
+                (0x010e04ffu, "00000022bdf25515", 1), // v1.14.4
+                (0x010f01ffu, "00000087c7f0ee93", 2), // v1.15.1
+                (0x010f02ffu, "0000008a61c01748", 2), // v1.15.2
+                (0x010f03ffu, "0000006559131780", 2), // v1.15.3
+                (0x010f04ffu, "000000ff0704c499", 2), // v1.15.4
+                (0x011001ffu, "000000791220cb94", 2), // v1.16.1
+                (0x011001c0u, "000000791220cb94", 2), // v1.16.1-rc2
+                (0x011002ffu, "000000fc5f45f054", 2), // v1.16.2
+                (0x011200ffu, "000000d6f1dd5a93", 3), // v1.18.0
+
+            };
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const string legacyMissing = "Warning! Missing FMU SD Card.";
+            const string missing = "Preflight Fail: Missing FMU SD Card";
+            const string shortCrash = "Preflight Fail: Crash dumps present on SD";
+            const string longCrash = "Preflight Fail: Crash dumps present on SD, vehicle needs service";
+            const string watchdog = "Preflight Fail: Task watchdog dumps present on SD";
+            int positives = 0;
+            foreach (var build in builds)
+            foreach (var vehicle in new[] { MAV_TYPE.FIXED_WING, MAV_TYPE.QUADROTOR })
+            using (var replay = new Replay())
+            {
+                var hash = Enumerable.Range(0, 8).Select(i =>
+                    byte.Parse(build.Hash.Substring(i * 2, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture)).ToArray();
+                replay.Prove(vehicle: vehicle, version: build.Version, hash: hash);
+                var cases = new List<(string Raw, MAV_SEVERITY Severity, string Chinese)>
+                {
+                    (legacyMissing, critical, build.Group == 0 ? "警告：缺少 FMU 的 SD 卡" : null),
+                    (longCrash, critical, build.Group == 1 ? "预检失败：SD 卡上有崩溃转储，飞行器需要检修" : null),
+                    (watchdog, critical, build.Group == 3 ? "预检失败：SD 卡上有任务看门狗转储" : null),
+                    (missing, MAV_SEVERITY.WARNING, null),
+                };
+                if (build.Group != 3)
+                {
+                    cases.Add((missing, critical, build.Group != 0 ? "预检失败：缺少 FMU 的 SD 卡" : null));
+                    cases.Add((shortCrash, critical, build.Group == 2 ? "预检失败：SD 卡上有崩溃转储" : null));
+                }
+
+                for (int i = 0; i < cases.Count; i++)
+                {
+                    var row = cases[i];
+                    replay.CompleteStatusText(row.Raw, row.Severity, (ushort)(i + 1));
+                    Assert.AreEqual(row.Chinese, replay.Suffix(i), $"{build.Version:X8} {vehicle}: {row.Raw}");
+                    if (row.Chinese != null) positives++;
+                }
+
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                CollectionAssert.AreEqual(cases.Select(n => n.Raw).ToArray(), state.messages.Select(n => n.message).ToArray());
+                CollectionAssert.AreEqual(cases.Select(n => (byte)n.Severity).ToArray(), state.messages.Select(n => n.severity).ToArray());
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+            }
+            Assert.AreEqual(66, positives);
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010e00ff, hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 });
+                replay.Status(longCrash.Substring(0, 50), critical, 55);
+                Assert.AreEqual(0, replay.Receiver.MAVlist[1, 1].cs.messages.Count);
+                replay.CompleteStatusText(longCrash, critical, 56, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+        }
+
+        [TestMethod]
+        public void Px4HistoricalElectricalNoticesKeepExactWordingAndFieldFormatsInReplay()
+        {
+            var builds = new (uint Version, string Hash, int Group)[]
+            {
+                (0x010800ffu, "aeade3f33c3b4496", 0), // v1.8.0
+                (0x010801ffu, "2193a2fcad24aa82", 0), // v1.8.1
+                (0x010802ffu, "3d127752cdba3bf1", 0), // v1.8.2
+                (0x010900ffu, "0000007049cd48ea", 1), // v1.9.0
+                (0x010901ffu, "000000d05086dbf8", 1), // v1.9.1
+                (0x010902ffu, "0000001d87056910", 1), // v1.9.2
+                (0x010a00ffu, "000000c8c2aa6f4f", 1), // v1.10.0
+                (0x010a01ffu, "000000b3c216f0e0", 1), // v1.10.1
+                (0x010a02ffu, "000000b29dc635b1", 1), // v1.10.2
+                (0x010b00ffu, "000000a90309db71", 2), // v1.11.0
+                (0x010b01ffu, "000000828df1cb9f", 2), // v1.11.1
+                (0x010b02ffu, "000000ed7782ab97", 2), // v1.11.2
+                (0x010b03ffu, "000000edc54b27a6", 2), // v1.11.3
+                (0x010c00ffu, "00000003ece82495", 2), // v1.12.0
+                (0x010c01ffu, "0000007156fd8216", 2), // v1.12.1
+                (0x010c02ffu, "0000000d2f510bba", 2), // v1.12.2
+                (0x010c03ffu, "00000066da18892e", 2), // v1.12.3
+                (0x010d00ffu, "00000014c4cb2368", 2), // v1.13.0
+                (0x010d01ffu, "000000ece2297fdc", 2), // v1.13.1
+                (0x010d02ffu, "000000bf092aa146", 2), // v1.13.2
+                (0x010d03ffu, "000000d7a0b28a1c", 2), // v1.13.3
+                (0x010e00ffu, "00000072dd41c5b8", 3), // v1.14.0
+                (0x010e01ffu, "0000002baf34b8be", 3), // v1.14.1
+                (0x010e02ffu, "0000007847328796", 3), // v1.14.2
+                (0x010e03ffu, "000000efcdb4ac1d", 3), // v1.14.3
+                (0x010e04ffu, "00000022bdf25515", 3), // v1.14.4
+                (0x010f01ffu, "00000087c7f0ee93", 3), // v1.15.1
+                (0x010f02ffu, "0000008a61c01748", 3), // v1.15.2
+                (0x010f03ffu, "0000006559131780", 3), // v1.15.3
+                (0x010f04ffu, "000000ff0704c499", 3), // v1.15.4
+                (0x011001ffu, "000000791220cb94", 3), // v1.16.1
+                (0x011001c0u, "000000791220cb94", 3), // v1.16.1-rc2
+                (0x011002ffu, "000000fc5f45f054", 3), // v1.16.2
+
+            };
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const string lowValue = "  4.25";
+            const string highValue = "  5.60";
+            const string modernLow = "Preflight Fail: Avionics Power low: " + lowValue + " Volt";
+            const string initialLow = "PREFLIGHT FAIL: Avionics power low: " + lowValue + " Volt";
+            const string modernHigh = "Preflight Fail: Avionics Power high: " + highValue + " Volt";
+            const string lowCaution = "CAUTION: Avionics Power low: " + lowValue + " Volt";
+            const string highCaution = "CAUTION: Avionics Power high: " + highValue + " Volt";
+            const string oldRedundancy = "Power redundancy not met: 1 instead of 2";
+            const string redundancyZh = "预检失败：供电冗余不足，已有 1 路，需要 2 路";
+
+            int accepted = 0;
+            foreach (var build in builds)
+            foreach (var vehicle in new[] { MAV_TYPE.FIXED_WING, MAV_TYPE.QUADROTOR })
+            using (var replay = new Replay(build.Group == 0))
+            {
+                var hash = Enumerable.Range(0, 8).Select(i =>
+                    byte.Parse(build.Hash.Substring(i * 2, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture)).ToArray();
+                replay.Prove(vehicle: vehicle, version: build.Version, hash: hash);
+                bool initial = build.Group == 0;
+                bool legacyChecks = build.Group == 2;
+                bool modern = build.Group == 3;
+                var cases = new (string Raw, MAV_SEVERITY Severity, string Chinese)[]
+                {
+                    (initial ? initialLow : modernLow, critical, "预检失败：航空电子设备供电电压过低（" + lowValue + " Volt）"),
+                    (initial ? lowCaution.Replace("Power", "power") : lowCaution, critical,
+                        modern ? null : "注意：航空电子设备供电电压偏低（" + lowValue + " Volt）"),
+                    (initial ? highCaution.Replace("Power", "power") : highCaution, critical,
+                        modern ? null : "注意：航空电子设备供电电压偏高（" + highValue + " Volt）"),
+                    (modernHigh, critical, modern ? "预检失败：航空电子设备供电电压过高（" + highValue + " Volt）" : null),
+                    ("Preflight Fail: Power module not connected", critical, modern ? "预检失败：电源模块未连接" : null),
+                    (modern ? "Preflight Fail: " + oldRedundancy : oldRedundancy, critical,
+                        legacyChecks || modern ? redundancyZh : null),
+                    (modern ? "Preflight Fail: system power unavailable" : "system power unavailable", critical,
+                        legacyChecks || modern ? "预检失败：系统供电不可用" : null),
+                    (initial ? modernLow : initialLow, critical, null),
+                    ("Preflight Fail: Avionics Power low: 4.25 Volt", critical, null),
+                    ("Preflight Fail: Power module not connected", MAV_SEVERITY.WARNING, null),
+                    (modern ? "Preflight Fail: Power redundancy not met: 2 instead of 2" :
+                        "Power redundancy not met: 2 instead of 2", critical, null),
+                };
+
+                for (int i = 0; i < cases.Length; i++)
+                {
+                    var row = cases[i];
+                    if (build.Group == 0 && Encoding.UTF8.GetByteCount(row.Raw) >= 50)
+                        continue;
+
+                    var state = replay.Receiver.MAVlist[1, 1].cs;
+                    int before = state.messages.Count;
+                    replay.CompleteStatusText(row.Raw, row.Severity, (ushort)(i + 1));
+                    Assert.AreEqual(row.Raw, state.messages[before].message);
+                    Assert.AreEqual((byte)row.Severity, state.messages[before].severity);
+                    Assert.AreEqual(row.Chinese, replay.Suffix(before), $"{build.Version:X8} {vehicle}: {row.Raw}");
+                    if (row.Chinese != null) accepted++;
+                }
+
+                var display = replay.Receiver.MAVlist[1, 1].cs;
+                Assert.AreEqual(display.messageHigh, display.messageHighDisplay);
+            }
+            Assert.AreEqual(294, accepted);
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010e00ff, hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 });
+                replay.CompleteStatusText("Preflight Fail: " + oldRedundancy, critical, 40, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                replay.Status(("Preflight Fail: " + oldRedundancy).Substring(0, 50), critical, 41);
+                Assert.AreEqual(1, replay.Receiver.MAVlist[1, 1].cs.messages.Count);
+            }
+        }
+
+        [TestMethod]
+        public void Px4HistoricalDataLinkNoticesUseSourceGenerationSeverityAndCompleteWireText()
+        {
+            var builds = new (uint Version, string Hash, int Group)[]
+            {
+                (0x00000000u, "6b27637f67351d40", 0), // v1.0.0
+                (0x00000000u, "e05a215501ac8085", 0), // v1.0.1
+                (0x00000000u, "12f9d9fbb375a13d", 0), // v1.1.0
+                (0x00000000u, "a5b3072bdd87ad01", 0), // v1.1.1
+                (0x00000000u, "5aded28db328af01", 0), // v1.1.2
+                (0x00000000u, "142d09e85b33e335", 0), // v1.1.3
+                (0x00000000u, "289e3e01fb0afe5e", 0), // v1.2.0
+                (0x19df7b8fu, "436aaa5111012490", 0), // v1.3.1
+                (0x00000000u, "7700b28dec6e1f03", 0), // v1.3.3
+                (0x00000000u, "39926af6088052b1", 0), // v1.3.4
+                (0xffffffffu, "b91fe944a0fdc876", 0), // v1.4.1
+                (0xffffffffu, "e4d89764672f1545", 0), // v1.4.2
+                (0xffffffffu, "dfc9e00568a02add", 0), // v1.4.3
+                (0xffffffffu, "b41ceefe65a12a0c", 0), // v1.4.4
+                (0xffffffffu, "2eb161928f108251", 0), // v1.5.0
+                (0x010501ffu, "706f54591738b6c2", 0), // v1.5.1
+                (0x010502ffu, "400fead55652eeb0", 0), // v1.5.2
+                (0x010504ffu, "0f94541fe32f4040", 0), // v1.5.4
+                (0x010505ffu, "abb5036dd74a3300", 0), // v1.5.5
+                (0x010602ffu, "19bc193b63aaba5c", 0), // v1.6.2
+                (0x010603ffu, "695fec9596829b33", 0), // v1.6.3
+                (0x010604ffu, "8e97430d1661be48", 0), // v1.6.4
+                (0x010605ffu, "cc9d0bf43d7460f1", 0), // v1.6.5
+                (0x010700ffu, "eac10961bb08dbcb", 0), // v1.7.0
+                (0x010701ffu, "fa9961fe8a4f62e8", 0), // v1.7.1
+                (0x010702ffu, "b4c02780435dab7d", 0), // v1.7.2
+                (0x010703ffu, "caaef1538f14bd50", 0), // v1.7.3
+                (0x010800ffu, "aeade3f33c3b4496", 0), // v1.8.0
+                (0x010801ffu, "2193a2fcad24aa82", 0), // v1.8.1
+                (0x010802ffu, "3d127752cdba3bf1", 0), // v1.8.2
+                (0x010900ffu, "0000007049cd48ea", 1), // v1.9.0
+                (0x010901ffu, "000000d05086dbf8", 1), // v1.9.1
+                (0x010902ffu, "0000001d87056910", 1), // v1.9.2
+                (0x010a00ffu, "000000c8c2aa6f4f", 1), // v1.10.0
+                (0x010a01ffu, "000000b3c216f0e0", 1), // v1.10.1
+                (0x010a02ffu, "000000b29dc635b1", 1), // v1.10.2
+                (0x010b00ffu, "000000a90309db71", 2), // v1.11.0
+                (0x010b01ffu, "000000828df1cb9f", 2), // v1.11.1
+                (0x010b02ffu, "000000ed7782ab97", 2), // v1.11.2
+                (0x010b03ffu, "000000edc54b27a6", 2), // v1.11.3
+                (0x010c00ffu, "00000003ece82495", 3), // v1.12.0
+                (0x010c01ffu, "0000007156fd8216", 3), // v1.12.1
+                (0x010c02ffu, "0000000d2f510bba", 3), // v1.12.2
+                (0x010c03ffu, "00000066da18892e", 3), // v1.12.3
+                (0x010d00ffu, "00000014c4cb2368", 4), // v1.13.0
+                (0x010d01ffu, "000000ece2297fdc", 4), // v1.13.1
+                (0x010d02ffu, "000000bf092aa146", 4), // v1.13.2
+                (0x010e00ffu, "00000072dd41c5b8", 5), // v1.14.0
+                (0x010e01ffu, "0000002baf34b8be", 5), // v1.14.1
+                (0x010e02ffu, "0000007847328796", 5), // v1.14.2
+                (0x010e03ffu, "000000efcdb4ac1d", 5), // v1.14.3
+                (0x010e04ffu, "00000022bdf25515", 5), // v1.14.4
+                (0x010f01ffu, "00000087c7f0ee93", 5), // v1.15.1
+                (0x010f02ffu, "0000008a61c01748", 5), // v1.15.2
+                (0x010f03ffu, "0000006559131780", 5), // v1.15.3
+                (0x010f04ffu, "000000ff0704c499", 5), // v1.15.4
+                (0x011001ffu, "000000791220cb94", 5), // v1.16.1
+                (0x011001c0u, "000000791220cb94", 5), // v1.16.1-rc2
+                (0x011002ffu, "000000fc5f45f054", 5), // v1.16.2
+                (0x010d03ffu, "000000d7a0b28a1c", 4), // v1.13.3
+                (0x010f00ffu, "00000078b663e730", 5), // v1.15.0
+                (0x011000ffu, "000000579153a36e", 5), // v1.16.0
+                (0x011100ffu, "000000c4d12af1d6", 6), // v1.17.0
+                (0x011200ffu, "000000d6f1dd5a93", 6), // v1.18.0
+
+            };
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const MAV_SEVERITY warning = MAV_SEVERITY.WARNING;
+            const string onboard = "Onboard controller regained";
+            const string stationLost = "Connection to ground station lost";
+            const string companion = "Connection to mission computer lost";
+            const string delayed = "High latency data link lost";
+            const string cannotControl = "Control high latency failed! Telemetry unavailable";
+            const string stationRequired = "Preflight Fail: No connection to the ground control station	";
+
+            int accepted = 0;
+            foreach (var build in builds)
+            foreach (var aircraft in new[] { MAV_TYPE.FIXED_WING, MAV_TYPE.QUADROTOR })
+            using (var replay = new Replay(build.Group == 0))
+            {
+                var hash = Enumerable.Range(0, 8).Select(i =>
+                    byte.Parse(build.Hash.Substring(i * 2, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture)).ToArray();
+                replay.Prove(vehicle: aircraft, version: build.Version, hash: hash);
+                var rows = new List<(string Raw, MAV_SEVERITY Severity, string Chinese)>();
+                if (build.Group == 0)
+                {
+                    rows.Add(("data link #3 lost", info, "数据链路 #3 已断开"));
+                    rows.Add(("data link #0 regained", info, "数据链路 #0 已恢复"));
+                    rows.Add(("ALL DATA LINKS LOST", critical, "所有数据链路均已断开"));
+                    rows.Add(("data link #4 lost", info, null));
+                    rows.Add(("data link #0 lost", warning, null));
+                }
+                else if (build.Group <= 3)
+                {
+                    rows.Add(("Data link regained", info, "数据链路已恢复"));
+                    rows.Add((onboard, info, "机载控制器连接已恢复"));
+                    rows.Add((delayed, critical, "高延迟数据链路已断开"));
+                    rows.Add((delayed + "	", critical, null));
+                    if (build.Group == 1)
+                    {
+                        rows.Add(("Data link lost", critical, "数据链路已断开"));
+                        rows.Add(("Onboard controller lost", critical, "机载控制器连接已断开"));
+                    }
+                    else
+                    {
+                        var severity = build.Group == 2 ? critical : info;
+                        rows.Add((stationLost, severity, "与地面站的连接已断开"));
+                        rows.Add((stationLost, severity == info ? critical : info, null));
+                        rows.Add((companion, critical, "与任务计算机的连接已断开"));
+                    }
+                }
+                else
+                {
+                    rows.Add((cannotControl + "	", critical, "高延迟控制失败：遥测不可用"));
+                    rows.Add((cannotControl + "?", critical, null));
+                    if (build.Group != 6)
+                    {
+                        rows.Add((onboard + "	", info, "机载控制器连接已恢复"));
+                        rows.Add((stationLost + "	", info, "与地面站的连接已断开"));
+                        rows.Add((companion + "	", critical, "与任务计算机的连接已断开"));
+                        rows.Add((delayed + "	", critical, "高延迟数据链路已断开"));
+                        if (build.Group == 4)
+                        {
+                            rows.Add(("Data link regained	", info, "数据链路已恢复"));
+                            rows.Add(("GCS connection regained	", info, null));
+                        }
+                        else
+                        {
+                            rows.Add(("GCS connection regained	", info, "地面站连接已恢复"));
+                            rows.Add((stationRequired, warning, "预检失败：未连接地面站"));
+                        }
+                    }
+                }
+
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                for (int index = 0; index < rows.Count; index++)
+                {
+                    var row = rows[index];
+                    replay.CompleteStatusText(row.Raw, row.Severity, (ushort)(index + 1));
+                    Assert.AreEqual(row.Raw, state.messages[index].message);
+                    Assert.AreEqual((byte)row.Severity, state.messages[index].severity);
+                    Assert.AreEqual(row.Chinese, replay.Suffix(index), $"{build.Version:X8} {aircraft} {row.Raw}");
+                    if (row.Chinese != null) accepted++;
+                }
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+            }
+            Assert.AreEqual(568, accepted);
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010e00ff, hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 });
+                replay.Status(cannotControl, critical, 100);
+                Assert.AreEqual(0, replay.Receiver.MAVlist[1, 1].cs.messages.Count);
+                replay.CompleteStatusText(stationRequired, warning, 101, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+        }
+
+        [TestMethod]
+        public void Px4HistoricalFiniteSummariesRequireTheSenderSpelling()
+        {
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010b00ff, hash: new byte[] { 0, 0, 0, 0xa9, 0x03, 0x09, 0xdb, 0x71 });
+                replay.Status("1 config error for 1 RC channel.", MAV_SEVERITY.CRITICAL, 1);
+                replay.Status("1 config errors for 1 RC channel.", MAV_SEVERITY.CRITICAL, 2);
+                Assert.AreEqual("遥控校验：1 个通道共有 1 项配置错误", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x011200ff, hash: new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 });
+                replay.Status("ESC1 ESC12 offline. Land now!\t", MAV_SEVERITY.CRITICAL, 3);
+                replay.Status("ESC12 ESC1 offline. Land now!\t", MAV_SEVERITY.CRITICAL, 4);
+                Assert.AreEqual("ESC1 ESC12 已离线，请立即降落！", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+            }
+        }
+
+        [TestMethod]
+        public void Px4HistoricalOrdinaryDiagnosticsPreserveReceiverFallback()
+        {
+            const string oldBaud = "Septentrio: Baud rate 9600 is unsupported, falling back to default 230400";
+            const string wrongDefault = "Septentrio: Baud rate 9600 is unsupported, falling back to default 115200";
+            const string supportedBaud = "Septentrio: Baud rate 230400 is unsupported, falling back to default 230400";
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x011002ff, hash: new byte[] { 0, 0, 0, 0xfc, 0x5f, 0x45, 0xf0, 0x54 });
+                replay.CompleteStatusText(oldBaud, MAV_SEVERITY.CRITICAL, 1);
+                replay.CompleteStatusText(wrongDefault, MAV_SEVERITY.CRITICAL, 2);
+                replay.CompleteStatusText(supportedBaud, MAV_SEVERITY.CRITICAL, 3);
+                Assert.AreEqual("Septentrio：不支持波特率 9600，改用默认值 230400", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+                Assert.AreEqual(oldBaud, replay.Receiver.MAVlist[1, 1].cs.messages[0].message);
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010900ff, hash: new byte[] { 0, 0, 0, 0x70, 0x49, 0xcd, 0x48, 0xea });
+                replay.Status("ASPD DATA FAULTY  - stopping use, RTL in 12 sec", MAV_SEVERITY.CRITICAL, 4);
+                replay.CompleteStatusText("[lpe] gps fault 1.23456 1.23456 1.23456 1.23456 1.23456 1.23456", MAV_SEVERITY.CRITICAL, 5);
+                Assert.AreEqual("空速数据异常，已停用该数据，返航延时 12 秒", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+            }
+        }
+
+        [TestMethod]
+        public void Px4HistoricalLogPathsRequireTheOriginalStorageFormat()
+        {
+            const string session = "[logger] file: /fs/microsd/log/sess001/log001.ulg";
+            const string foreign = "[logger] file: /tmp/sess001/log001.ulg";
+            const string historicalDate = "[logger] file: /fs/microsd/log/2026-12-03/00_00_00.ulg";
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(version: uint.MaxValue, hash: new byte[] { 0xb9, 0x1f, 0xe9, 0x44, 0xa0, 0xfd, 0xc8, 0x76 });
+                replay.Status(session, MAV_SEVERITY.INFO, 0);
+                replay.Status(foreign, MAV_SEVERITY.INFO, 0);
+                replay.Status(historicalDate.Substring(0, 50), MAV_SEVERITY.INFO, 0);
+                Assert.AreEqual("[logger] 日志文件：/fs/microsd/log/sess001/log001.ulg", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+            }
+        }
+
+        [TestMethod]
+        public void Px4HistoricalEquipmentMatchesFiniteBatteryModes()
+        {
+            const string supported = "Battery 4 is in auto discharging mode!\t";
+            const string unknownMode = "Battery 4 is in undisclosed mode!\t";
+            const string numberOutsideSource = "Battery 5 is in auto discharging mode!\t";
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010e00ff, hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 });
+                replay.Status(supported, MAV_SEVERITY.CRITICAL, 1);
+                replay.Status(unknownMode, MAV_SEVERITY.CRITICAL, 2);
+                replay.Status(numberOutsideSource, MAV_SEVERITY.CRITICAL, 3);
+                replay.Status(supported, MAV_SEVERITY.WARNING, 4);
+
+                Assert.AreEqual("4 号电池处于自动放电模式！", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+                Assert.IsNull(replay.Suffix(3));
+            }
+        }
+
+        [TestMethod]
+        public void Px4HistoricalRcProofRespectsSourceThresholdAndRange()
+        {
+            const string valid = "RC ERROR: RC18_MIN < 500.";
+            const string wrongThreshold = "RC ERROR: RC18_MIN < 0.";
+            const string wrongChannel = "RC ERROR: RC19_MIN < 500.";
+            const string wrongWidth = "RC ERROR: RC018_MIN < 500.";
+            var exactHash = new byte[] { 0, 0, 0, 0xa9, 0x03, 0x09, 0xdb, 0x71 };
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010b00ff, hash: exactHash);
+                replay.Status(valid, MAV_SEVERITY.CRITICAL, 1);
+                replay.Status(wrongThreshold, MAV_SEVERITY.CRITICAL, 2);
+                replay.Status(wrongChannel, MAV_SEVERITY.CRITICAL, 3);
+                replay.Status(wrongWidth, MAV_SEVERITY.CRITICAL, 4);
+
+                Assert.AreEqual("遥控通道 RC18_MIN 小于 500", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+                Assert.IsNull(replay.Suffix(3));
+                CollectionAssert.AreEqual(new[] { valid, wrongThreshold, wrongChannel, wrongWidth },
+                    replay.Receiver.MAVlist[1, 1].cs.messages.Select(row => row.message).ToArray());
+            }
+        }
+
+        [TestMethod]
+        public void Px4HistoricalTypedNoticesPreserveWireSpellingAndSource()
+        {
+            const string origin = "[lpe] global origin init (parameter) : lat  -3.25 lon -123.45 alt  -4.5 m";
+            const string invalidPadding = "[lpe] global origin init (parameter) : lat -3.25 lon -123.45 alt  -4.5 m";
+            const string migration = "EKF2 optical flow use EKF2_OF_CTRL instead of EKF2_AID_MASK\n";
+            const string missingTerminator = "ESC calibration denied! Press safety button first\t";
+            var exactHash = new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 };
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010e00ff, hash: exactHash);
+                replay.CompleteStatusText(origin, MAV_SEVERITY.INFO, 1);
+                replay.CompleteStatusText(invalidPadding, MAV_SEVERITY.INFO, 2);
+                replay.CompleteStatusText(migration, MAV_SEVERITY.CRITICAL, 3);
+                replay.Status(missingTerminator, MAV_SEVERITY.CRITICAL, 4);
+                replay.Status("[lpe] Downward-facing Lidar detected with ID 4", MAV_SEVERITY.INFO, 5);
+
+                Assert.AreEqual("[lpe] 使用参数初始化全局原点：纬度  -3.25，经度 -123.45，高度  -4.5 m", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.AreEqual("EKF2 光流请改用 EKF2_OF_CTRL，原参数为 EKF2_AID_MASK", replay.Suffix(2));
+                Assert.AreEqual(origin, replay.Receiver.MAVlist[1, 1].cs.messages[0].message);
+                Assert.AreEqual((byte)MAV_SEVERITY.INFO, replay.Receiver.MAVlist[1, 1].cs.messages[0].severity);
+                Assert.AreEqual(migration, replay.Receiver.MAVlist[1, 1].cs.messages[2].message);
+                Assert.IsNull(replay.Suffix(replay.Receiver.MAVlist[1, 1].cs.messages.Count - 1));
+                replay.CompleteStatusText(origin, MAV_SEVERITY.INFO, 6, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010e00ff, hash: exactHash);
+                replay.Status(origin.Substring(0, 50), MAV_SEVERITY.INFO, 7);
+                Assert.AreEqual(0, replay.Receiver.MAVlist[1, 1].cs.messages.Count);
+                replay.CompleteStatusText(origin, MAV_SEVERITY.WARNING, 8);
+                Assert.IsNull(replay.Suffix(0));
+            }
+
+            exactHash[7] ^= 1;
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010e00ff, hash: exactHash);
+                replay.CompleteStatusText(origin, MAV_SEVERITY.INFO, 9);
+                Assert.IsNull(replay.Suffix(0));
+            }
+        }
+
+        [TestMethod]
+        public void Px4HistoricalLpeNoticesKeepFixedBodyReleaseAndSeverity()
+        {
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const string gpsTimeout = "[lpe] GPS timeout ";
+            const string visionTimeout = "[lpe] vision position timeout ";
+            const string flowInvalid = "[lpe] bad flow data ";
+            const string lidarTimeout = "[lpe] lidar timeout ";
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(version: 0, hash: new byte[] { 0x12, 0xf9, 0xd9, 0xfb, 0xb3, 0x75, 0xa1, 0x3d });
+                replay.Status(flowInvalid, info, 0);
+                replay.Status(visionTimeout, info, 0);
+                replay.Status(gpsTimeout, info, 0);
+                Assert.AreEqual("[lpe] 光流数据无效", replay.Suffix(0));
+                Assert.AreEqual("[lpe] 视觉定位数据超时", replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+            }
+
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(version: 0x19df7b8f, hash: new byte[] { 0x43, 0x6a, 0xaa, 0x51, 0x11, 0x01, 0x24, 0x90 });
+                replay.Status(gpsTimeout, critical, 0);
+                replay.Status(gpsTimeout, info, 0);
+                replay.Status("[lpe] reinit P", info, 0);
+                Assert.IsNull(replay.Suffix(0));
+                Assert.AreEqual("[lpe] GPS数据超时", replay.Suffix(1));
+                Assert.AreEqual("[lpe] 重新初始化协方差矩阵 P", replay.Suffix(2));
+            }
+
+            using (var replay = new Replay())
+            {
+                var hash = new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 };
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0x010e00ff, hash: hash);
+                replay.Status(lidarTimeout, info, 1);
+                replay.Status(gpsTimeout, info, 2);
+                replay.Status(gpsTimeout, critical, 3);
+                replay.Status(gpsTimeout.TrimEnd(), critical, 4);
+                replay.Status(flowInvalid, info, 5);
+                Assert.AreEqual("[lpe] 激光测距数据超时", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.AreEqual("[lpe] GPS数据超时", replay.Suffix(2));
+                Assert.IsNull(replay.Suffix(3));
+                Assert.IsNull(replay.Suffix(4));
+
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                CollectionAssert.AreEqual(new[] { lidarTimeout, gpsTimeout, gpsTimeout, gpsTimeout.TrimEnd(), flowInvalid },
+                    state.messages.Select(row => row.message).ToArray());
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+                replay.Status(gpsTimeout, critical, 6, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(version: 0, hash: new byte[] { 0xf2, 0x8b, 0x5d, 0x55, 0x08, 0xa3, 0xe2, 0xa5 });
+                replay.Status(gpsTimeout, info, 0);
+                Assert.IsNull(replay.Suffix(0));
+            }
+        }
+
+        [TestMethod]
+        public void Px4HistoricalEstimatorPreflightNoticesRequireTheSourceSpellingAndCompleteFrames()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const string oldHeight = "Preflight Fail: Height estimate error";
+            const string newHeight = "Preflight Fail: height estimate error";
+            const string longVelocity = "Preflight Fail: horizontal velocity estimate not stable";
+            const string shortVelocity = "Preflight Fail: horizontal velocity unstable";
+            const string headingInvalid = "Preflight Fail: heading estimate invalid";
+            const string bias = "Preflight Fail: High Gyro Bias";
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0x010b00ff,
+                    hash: new byte[] { 0, 0, 0, 0xa9, 0x03, 0x09, 0xdb, 0x71 });
+                replay.Status(longVelocity.Substring(0, 50), critical, 100);
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                Assert.AreEqual(0, state.messages.Count);
+                replay.CompleteStatusText(longVelocity, critical, 101);
+                replay.Status(oldHeight, critical, 102);
+                replay.Status(newHeight, critical, 103);
+                replay.Status(shortVelocity, critical, 104);
+                replay.CompleteStatusText(longVelocity, MAV_SEVERITY.WARNING, 105);
+                Assert.AreEqual("预检失败：水平速度估计不稳定", replay.Suffix(0));
+                Assert.AreEqual("预检失败：高度估计异常", replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+                Assert.IsNull(replay.Suffix(3));
+                Assert.IsNull(replay.Suffix(4));
+                CollectionAssert.AreEqual(new[] { longVelocity, oldHeight, newHeight, shortVelocity, longVelocity },
+                    state.messages.Select(row => row.message).ToArray());
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.QUADROTOR, version: 0x010e00ff,
+                    hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 });
+                replay.Status(newHeight, critical, 1);
+                replay.Status(oldHeight, critical, 2);
+                replay.Status(shortVelocity, critical, 3);
+                replay.CompleteStatusText(longVelocity, critical, 4);
+                replay.Status(headingInvalid, critical, 5);
+                replay.Status(bias, critical, 6, component: 42);
+                Assert.AreEqual("预检失败：高度估计异常", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.AreEqual("飞行前检查失败：水平速度不稳定", replay.Suffix(2));
+                Assert.IsNull(replay.Suffix(3));
+                Assert.IsNull(replay.Suffix(4));
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0x011200ff,
+                    hash: new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 });
+                replay.Status(headingInvalid, critical, 1);
+                Assert.AreEqual("预检失败：航向估计无效", replay.Suffix(0));
+            }
+        }
+
+        [TestMethod]
+        public void Px4HistoricalPassiveHealthNoticesUseFixedSourcesAndCompleteMessages()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const MAV_SEVERITY warning = MAV_SEVERITY.WARNING;
+            const string streams = "Septentrio: Logging stream should be different from main stream";
+            const string esc = "Preflight Fail: ESC telemetry missing";
+            const string gnss = "GNSS data fusion started	";
+            const string settings = "Error loading settings	";
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0x010f01ff,
+                    hash: new byte[] { 0, 0, 0, 0x87, 0xc7, 0xf0, 0xee, 0x93 });
+                replay.Status(streams.Substring(0, 50), warning, 100);
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                Assert.AreEqual(0, state.messages.Count);
+                replay.CompleteStatusText(streams, warning, 101);
+                replay.Status(esc, critical, 102);
+                replay.Status(gnss, info, 103);
+                replay.Status(settings, critical, 104);
+                replay.Status(gnss, critical, 105);
+                replay.Status(gnss.TrimEnd(), info, 106);
+                Assert.AreEqual("Septentrio：日志数据流应与主数据流分开", replay.Suffix(0));
+                Assert.AreEqual("预检失败：缺少电调遥测", replay.Suffix(1));
+                Assert.AreEqual("GNSS 数据融合已开始", replay.Suffix(2));
+                Assert.AreEqual("加载设置失败", replay.Suffix(3));
+                Assert.IsNull(replay.Suffix(4));
+                Assert.IsNull(replay.Suffix(5));
+                CollectionAssert.AreEqual(new[] { streams, esc, gnss, settings, gnss, gnss.TrimEnd() },
+                    state.messages.Select(row => row.message).ToArray());
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+                replay.CompleteStatusText(streams, warning, 107, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.QUADROTOR, version: 0x010e00ff,
+                    hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 });
+                replay.CompleteStatusText(streams, warning, 1);
+                replay.Status(esc, critical, 2);
+                Assert.IsNull(replay.Suffix(0));
+                Assert.AreEqual("预检失败：缺少电调遥测", replay.Suffix(1));
+            }
+        }
+
+        [TestMethod]
+        public void Px4ModernCommanderIndirectDisplayKeepsReleaseTextAndSeverity()
+        {
+            const string cancel = "[cal] calibration cancelled";
+            const string kill = "Kill-switch engaged\t";
+            const string newKill = "Kill engaged\t";
+            const string fix = "Preflight: GPS fix too low";
+            const string jam = "Preflight Fail: GPS signal jammed";
+            const string horizontal = "Preflight Fail: GPS Horizontal Pos Error too high";
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY warning = MAV_SEVERITY.WARNING;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010e00ff, hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 });
+                replay.CompleteStatusText(cancel, critical, 3280);
+                replay.CompleteStatusText(kill, info, 3281);
+                replay.CompleteStatusText(fix, critical, 3282);
+                Assert.AreEqual("[cal] 校准已取消", replay.Suffix(0));
+                Assert.AreEqual("紧急停止开关已开启", replay.Suffix(1));
+                Assert.AreEqual("预检提示：GPS 定位等级过低", replay.Suffix(2));
+
+                replay.CompleteStatusText(newKill, info, 3283);
+                replay.CompleteStatusText(jam, critical, 3284);
+                replay.CompleteStatusText(kill.TrimEnd(), info, 3285);
+                replay.CompleteStatusText(fix, warning, 3286);
+                replay.CompleteStatusText(cancel, critical, 3287, component: 42);
+                for (int i = 3; i <= 6; i++)
+                    Assert.IsNull(replay.Suffix(i));
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                Assert.AreEqual(kill, replay.Receiver.MAVlist[1, 1].cs.messages[1].message);
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.QUADROTOR, version: 0x011200ff,
+                    hash: new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 });
+                replay.CompleteStatusText(newKill, critical, 3288);
+                replay.CompleteStatusText(jam, critical, 3289);
+                replay.CompleteStatusText("Preflight: Strong magnetic interference", warning, 3290);
+                replay.CompleteStatusText(fix, warning, 3291);
+                replay.CompleteStatusText(horizontal, critical, 3292);
+                Assert.AreEqual("电机急停已启用", replay.Suffix(0));
+                Assert.AreEqual("预检失败：GPS 信号受到干扰", replay.Suffix(1));
+                Assert.AreEqual("预检提示：强磁干扰", replay.Suffix(2));
+                Assert.AreEqual("预检提示：GPS 定位等级过低", replay.Suffix(3));
+                Assert.AreEqual("预检失败：GPS 水平位置误差过大", replay.Suffix(4));
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010e00ff, hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb9 });
+                replay.CompleteStatusText(cancel, critical, 3293);
+                Assert.IsNull(replay.Suffix(0));
+            }
+        }
+
+        [TestMethod]
+        public void Px4ModernIridiumStatusTranslatesOnlyTheUnambiguousStockDevice()
+        {
+            const string enabled = "Enable transmitting with IRIDIUM mavlink on device /dev/iridium\t";
+            const string disabled = "Disable transmitting with IRIDIUM mavlink on device /dev/iridium\t";
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010e00ff, hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 });
+                replay.Status(enabled.Substring(0, 50), info, 3270);
+                Assert.AreEqual(0, replay.Receiver.MAVlist[1, 1].cs.messages.Count);
+
+                replay.CompleteStatusText(enabled, info, 3271);
+                replay.CompleteStatusText(disabled, info, 3272);
+                Assert.AreEqual("设备 /dev/iridium 的 IRIDIUM MAVLink 发送已启用", replay.Suffix(0));
+                Assert.AreEqual("设备 /dev/iridium 的 IRIDIUM MAVLink 发送已停用", replay.Suffix(1));
+                replay.CompleteStatusText(enabled.Replace("/dev/iridium", "/dev/ttyS2"), info, 3273);
+                replay.CompleteStatusText(enabled.Replace("\t", " by command\t"), info, 3274);
+                replay.CompleteStatusText(disabled, MAV_SEVERITY.WARNING, 3275);
+                replay.CompleteStatusText(enabled, info, 3276, component: 42);
+                for (int i = 2; i <= 4; i++)
+                    Assert.IsNull(replay.Suffix(i));
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                Assert.AreEqual(enabled, replay.Receiver.MAVlist[1, 1].cs.messages[0].message);
+            }
+        }
+
+        [TestMethod]
+        public void Px4ModernEscDisplayKeepsMotorNumbersAndRequiresKnownFaultAndCompleteFrame()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY emergency = MAV_SEVERITY.EMERGENCY;
+            const string offline = "ESC12 ESC2 ESC11 ESC5 ESC1 ESC3 ESC8 ESC10 offline. Land now!\t";
+            const string fault = "ESC12: motor over temperature. Reduce throttle \t";
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.QUADROTOR, version: 0x010e00ff,
+                    hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 });
+                replay.Status(offline.Substring(0, 50), critical, 3260);
+                Assert.AreEqual(0, replay.Receiver.MAVlist[1, 1].cs.messages.Count);
+
+                replay.CompleteStatusText(offline, critical, 3261);
+                replay.CompleteStatusText(fault, emergency, 3262);
+                replay.Status("ESC13 offline. \t", critical, 3263);
+                replay.Status("ESC2: motor over temperature. Land now! \t", emergency, 3264);
+                replay.Status("ESC2: over voltage.  \t", critical, 3265);
+                replay.Status("ESC2: over RPM. Reduce throttle \t", emergency, 3266);
+                replay.CompleteStatusText(fault, emergency, 3267, component: 42);
+                Assert.IsNotNull(replay.Suffix(0));
+                StringAssert.Contains(replay.Suffix(0), "ESC12 ESC2 ESC11 ESC5 ESC1 ESC3 ESC8 ESC10");
+                Assert.IsNotNull(replay.Suffix(1));
+                StringAssert.Contains(replay.Suffix(1), "减小油门");
+                for (int i = 2; i <= 5; i++)
+                    Assert.IsNull(replay.Suffix(i));
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                Assert.AreEqual(offline, replay.Receiver.MAVlist[1, 1].cs.messages[0].message);
+            }
+        }
+
+        [TestMethod]
+        public void Px4ModernArmDisarmParameterDisplayRequiresCompleteSourceText()
+        {
+            const string raw = "Unsupported ARM_DISARM param: -2.125\t";
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            var hash = new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 };
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0x010e00ff, hash: hash);
+                replay.CompleteStatusText(raw, critical, 3250);
+                replay.CompleteStatusText(raw.TrimEnd('\t'), critical, 3251);
+                replay.CompleteStatusText(raw.Replace("2.125", "2.12"), critical, 3252);
+                replay.CompleteStatusText(raw.Replace("2.125", "3.125"), MAV_SEVERITY.WARNING, 3253);
+                replay.CompleteStatusText(raw, critical, 3254, component: 42);
+                Assert.AreEqual("不支持的 ARM_DISARM 参数：-2.125", replay.Suffix(0));
+                for (int i = 1; i <= 3; i++)
+                    Assert.IsNull(replay.Suffix(i));
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                Assert.AreEqual(raw, replay.Receiver.MAVlist[1, 1].cs.messages[0].message);
+            }
+
+            using (var replay = new Replay())
+            {
+                hash[7] ^= 1;
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0x010e00ff, hash: hash);
+                replay.CompleteStatusText(raw, critical, 3250);
+                Assert.IsNull(replay.Suffix(0));
+            }
+        }
+
+        [TestMethod]
+        public void Px4HistoricalFixedCivilianNoticesRetainSourceSpellingAndFullFrames()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const string airspeed = "PREFLIGHT FAIL: AIRSPEED SENSOR MISSING";
+            const string settings = "settings loaded";
+            const string retired = "CASA Outback Challenge rules (NAV_DLL_ACT = 4) retired";
+            const string landing = "Landing detected	";
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0,
+                    hash: new byte[] { 0x6b, 0x27, 0x63, 0x7f, 0x67, 0x35, 0x1d, 0x40 });
+                replay.Status(airspeed, critical, 0);
+                replay.Status(settings, info, 0);
+                replay.Status(airspeed, info, 0);
+                replay.Status("Continue mission cmd", critical, 0);
+                Assert.AreEqual("预检失败：缺少空速传感器", replay.Suffix(0));
+                Assert.AreEqual("设置已加载", replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+                Assert.AreEqual("继续航线指令", replay.Suffix(3));
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010b00ff,
+                    hash: new byte[] { 0, 0, 0, 0xa9, 0x03, 0x09, 0xdb, 0x71 });
+                replay.Status(retired.Substring(0, 50), critical, 100);
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                Assert.AreEqual(0, state.messages.Count);
+                replay.CompleteStatusText(retired, critical, 101);
+                replay.Status("Error loading settings", critical, 102);
+                replay.Status(airspeed, critical, 103);
+                Assert.AreEqual("CASA Outback Challenge 规则（NAV_DLL_ACT = 4）已停用", replay.Suffix(0));
+                Assert.AreEqual("加载设置失败", replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+                CollectionAssert.AreEqual(new[] { retired, "Error loading settings", airspeed },
+                    state.messages.Select(row => row.message).ToArray());
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0x010e00ff,
+                    hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 });
+                replay.Status(landing, info, 1);
+                replay.Status(landing.TrimEnd(), info, 2);
+                Assert.AreEqual("检测到着陆", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                replay.Status(landing, info, 3, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+        }
+
+        [TestMethod]
+        public void Px4CivilianNavigationStatusPreservesRawSeverityAndSourceFallback()
+        {
+            const string failure = "Critical failure detected: lockdown\t";
+            const string denied = "Takeoff denied! Please disarm and retry\t";
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010d03ff,
+                    hash: new byte[] { 0, 0, 0, 0xd7, 0xa0, 0xb2, 0x8a, 0x1c });
+                replay.Status(failure, MAV_SEVERITY.EMERGENCY, 1);
+                replay.Status(failure, MAV_SEVERITY.CRITICAL, 2);
+                replay.Status(failure.TrimEnd(), MAV_SEVERITY.EMERGENCY, 3);
+                replay.Status(denied, MAV_SEVERITY.CRITICAL, 4);
+                Assert.AreEqual("检测到严重故障：进入锁定保护", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+                Assert.AreEqual("起飞被拒绝！请先上锁再重试", replay.Suffix(3));
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                CollectionAssert.AreEqual(new[] { failure, failure, failure.TrimEnd(), denied },
+                    state.messages.Select(row => row.message).ToArray());
+                Assert.AreEqual((byte)MAV_SEVERITY.EMERGENCY, state.messages[0].severity);
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+                replay.Status(denied, MAV_SEVERITY.CRITICAL, 5, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010d03ff, hash: new byte[8]);
+                replay.Status(denied, MAV_SEVERITY.CRITICAL, 1);
+                Assert.IsNull(replay.Suffix(0));
             }
         }
 
