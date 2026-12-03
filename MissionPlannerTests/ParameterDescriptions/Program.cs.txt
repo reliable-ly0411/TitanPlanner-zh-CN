@@ -3896,6 +3896,21 @@ internal static class Program
             Check(canFailsafe.Options == "-1 8191" && canFailsafe.SearchText.Contains("UAVCAN_EC_FUNC1") &&
                 canFailsafe.Description.StartsWith(release.Present("UAVCAN_EC_FAIL1", false).Description, StringComparison.Ordinal),
                 "CAN channel help preserves the original range, function link and English");
+            var fence = release.Present("GF_MAX_HOR_DIST", true);
+            var rcLoss = release.Present("NAV_RCL_ACT", true);
+            var currentOffset = release.Present("MOTFAIL_OFF", true);
+            Check(fence.Units == "m" && fence.Options == "0.0 10000.0" &&
+                fence.SearchText.Contains("最大水平距离"),
+                "geofence help retains the stock unit and bounds");
+            Check(rcLoss.Options.Contains("7: Hold mode (no failsafe)") == (item.Item1 == "v1.18.0") &&
+                rcLoss.SearchText.Contains("COM_RC_LOSS_T"),
+                "radio loss help retains the version-specific original Hold option");
+            Check(item.Item1 == "v1.18.0"
+                ? currentOffset != null && currentOffset.Units == "A" && currentOffset.Options == "0.0 30.0" &&
+                    currentOffset.SearchText.Contains("MOTFAIL_C2T * thrust") &&
+                    currentOffset.Description.StartsWith(release.Present("MOTFAIL_OFF", false).Description, StringComparison.Ordinal)
+                : currentOffset == null,
+                "ESC diagnostic help uses the verified formula only on the admitted version");
             var period = release.Present("NPFG_UB_PERIOD", true);
             var throttleMinimum = release.Present("FW_THR_MIN", true);
             Check(period.Options == "0: Disabled\n1: Enabled" && period.SearchText.Contains("变化的风况和路径曲率") &&
