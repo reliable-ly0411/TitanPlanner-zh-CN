@@ -3875,6 +3875,20 @@ internal static class Program
             Check(magnetometer.SearchText.Contains("CAL_MAG3_ROLL") && magnetometer.SearchText.Contains("大于或等于零") &&
                 !magnetometer.SearchText.Contains("CAL_MAG0_ROLL"),
                 "custom compass rotation keeps the correct instance and threshold");
+            var qnh = release.Present("SENS_BARO_QNH", true);
+            var flow = release.Present("SENS_FLOW_RATE", true);
+            var rangefinder = release.Present("SENS_EN_LL40LS", true);
+            var rotation = release.Present("SENS_FLOW_ROT", true);
+            Check(qnh.Units == "hPa" && qnh.Options == "500.0 1500.0" &&
+                qnh.SearchText.Contains("海平面修正气压（QNH）"),
+                "barometer help preserves the official pressure unit and range");
+            Check(flow.Units == "Hz" && flow.SearchText.Contains("光流数据的最大发布频率") &&
+                rotation.Options.StartsWith("0: No rotation\n1: Yaw 45°\n2: Yaw 90°", StringComparison.Ordinal) &&
+                rotation.SearchText.Contains("光流板 X 轴朝向机体前方"),
+                "optical flow retains the official measurement rate and axis enum");
+            Check(rangefinder.Options == "0 2\n0: Disabled\n1: PWM\n2: I2C" &&
+                rangefinder.SearchText.Contains("激光测距仪"),
+                "rangefinder help preserves the original interface enum in order");
             var thermalStart = release.Present("SYS_CAL_ACCEL", true);
             var thermalRise = release.Present("SYS_CAL_TDEL", true);
             Check(thermalStart.SearchText.Contains("加速度计温度校准") && thermalStart.Options == "0 1" &&

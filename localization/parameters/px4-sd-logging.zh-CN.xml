@@ -3787,6 +3787,186 @@ If the temperature rise is insufficient, the calibration will continue indefinit
       <options>0: Disabled
 1: Enabled</options>
     </param>
+    <param name="SENS_BARO_QNH" recordSha256="f2e0ac3c7591c0409a0dffb5e4dc32f28b90547444157cbe526a153c810a3d65" units="hPa">
+      <english>QNH for barometer</english>
+      <chinese>气压计使用的海平面修正气压（QNH）。</chinese>
+      <options>500.0 1500.0</options>
+    </param>
+    <param name="SENS_BARO_RATE" recordSha256="1db7deae68ac43518b3ddea9255c808da9071b3dc6e823b062ae21042d2697d3" units="Hz">
+      <english>Barometric air data maximum publication rate. This is an upper bound,
+actual barometric data rate is still dependent on the sensor.</english>
+      <chinese>气压数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_BAR_AUTOCAL" recordSha256="87d423c7e555fa4807219696e2e8ccf909c8c10a9a93ff7a8e1e36a2173e8eb1" units="">
+      <english>Automatically calibrate barometer based on the GNSS height</english>
+      <chinese>根据 GNSS 高度自动校准气压计。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_AUAVX" recordSha256="6a73bec8c141ed7ceead1dd846cb4905af57871dec7eef747af24a5c11809f09" units="">
+      <english>Amphenol AUAV differential / absolute pressure sensor (external I2C)</english>
+      <chinese>Amphenol AUAV 差压／绝对压力传感器（外部 I2C）。</chinese>
+      <options>0: Sensor disabled, when explicitly started treated as AUAV L05D
+1: AUAV L05D
+2: AUAV L10D
+3: AUAV L30D</options>
+    </param>
+    <param name="SENS_EN_LL40LS" recordSha256="3785074b074d2db2f9dd8a1cfb577e6cb6949a448343131b357777d11415eefb" units="">
+      <english>Lidar-Lite (LL40LS)</english>
+      <chinese>Lidar-Lite（LL40LS）激光测距仪。</chinese>
+      <options>0 2
+0: Disabled
+1: PWM
+2: I2C</options>
+    </param>
+    <param name="SENS_EN_MS4525DO" recordSha256="250d20fe15e774497c70029416f5a857bb2f02d29175e185f480ad051cf99797" units="">
+      <english>TE MS4525DO differential pressure sensor (external I2C)</english>
+      <chinese>TE MS4525DO 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_MS5525DS" recordSha256="ce20e32db0d14962ef8dc04d8359146cedd5822301a3c5a01e146f9c43dfb095" units="">
+      <english>TE MS5525DSO differential pressure sensor (external I2C)</english>
+      <chinese>TE MS5525DSO 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_SDP3X" recordSha256="1edc056367abcbd2925f5f794db84f8be2e98bf77c5895159e3f0f0486082182" units="">
+      <english>Sensirion SDP3X differential pressure sensor (external I2C)</english>
+      <chinese>Sensirion SDP3X 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_SF0X" recordSha256="515817fa1d3c39a556fa25559f93cbb8fba85efbfb72e7d023e955622448e0fc" units="">
+      <english>Lightware Laser Rangefinder hardware model (serial)</english>
+      <chinese>Lightware 激光测距仪的硬件型号（串口）。</chinese>
+      <options>1: SF02
+2: SF10/a
+3: SF10/b
+4: SF10/c
+5: SF11/c
+6: SF30/b
+7: SF30/c
+8: LW20/c</options>
+    </param>
+    <param name="SENS_EN_SF1XX" recordSha256="872977843cec578242d04968aaa7527d62511ac26c03cf65e97cbd11c0a8b503" units="">
+      <english>Lightware SF1xx/SF20/LW20 laser rangefinder (i2c)</english>
+      <chinese>Lightware SF1xx／SF20／LW20 激光测距仪（I2C）。</chinese>
+      <options>0 7
+0: Disabled
+1: SF10/a
+2: SF10/b
+3: SF10/c
+4: SF11/c
+5: SF/LW20/b
+6: SF/LW20/c
+7: SF/LW30/d</options>
+    </param>
+    <param name="SENS_EN_TF02PRO" recordSha256="0c9f47175f7cb7857d3cc37e84e136b90f91f1090ac4e876e90a7482a9d739f3" units="">
+      <english>TF02 Pro Distance Sensor (i2c)</english>
+      <chinese>TF02 Pro 测距传感器（I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_VL53L0X" recordSha256="ddacb70d0b43149b6e7e75e24444fcc7894e4e9e60d1d7c578d982a2a82ccea9" units="">
+      <english>VL53L0X Distance Sensor</english>
+      <chinese>VL53L0X 测距传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_VL53L1X" recordSha256="476fb556f7909407f11cf90b48da0971ae835fc9b648d897dabb502853fef090" units="">
+      <english>VL53L1X Distance Sensor</english>
+      <chinese>VL53L1X 测距传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EXT_I2C_PRB" recordSha256="0b5f2143da0cbf59efb896d0331f462aee70130868c9b2710f3cc7bf13bdfcbe" units="">
+      <english>Probe for optional external I2C devices.</english>
+      <chinese>探测可选的外部 I2C 设备。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_FLOW_RATE" recordSha256="6eede70a5368d180896f0d4d5e94cacfacbc27d2982375e44805f6f1b47decd7" units="Hz">
+      <english>Optical flow data maximum publication rate. This is an upper bound,
+actual optical flow data rate is still dependent on the sensor.</english>
+      <chinese>光流数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_FLOW_ROT" recordSha256="65db4302f6837676d8c57ac8e949b4b874b1f0a966df25502f1047734dff0f98" units="">
+      <english>This parameter defines the yaw rotation of the optical flow relative to the vehicle body frame.
+Zero rotation is defined as X on flow board pointing towards front of vehicle.</english>
+      <chinese>光流板相对于机体坐标系的偏航安装角。光流板 X 轴朝向机体前方时，角度为零。</chinese>
+      <options>0: No rotation
+1: Yaw 45°
+2: Yaw 90°
+3: Yaw 135°
+4: Yaw 180°
+5: Yaw 225°
+6: Yaw 270°
+7: Yaw 315°</options>
+    </param>
+    <param name="SENS_FLOW_SCALE" recordSha256="4de230920cadf79d01845c657f23d37b0d85f8395a50fca5c9910d8961426df4" units="">
+      <english>Optical flow scale factor</english>
+      <chinese>光流比例系数。</chinese>
+      <options>0.5 1.5</options>
+    </param>
+    <param name="SENS_INT_BARO_EN" recordSha256="afffb12f9e6f171bebb0f290971879a6d9d2022f180f01393f8ede4a1c340f10" units="">
+      <english>For systems with an external barometer, this should be set to false to make sure that the external is used.</english>
+      <chinese>已接入外部气压计时，关闭内部气压计可确保系统使用外部气压计。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_MAG_RATE" recordSha256="89c79e22597a433ad9b5a9d20ba145c359a8a8f50eeeff40fdf3704d8062fe71" units="Hz">
+      <english>Magnetometer data maximum publication rate. This is an upper bound,
+actual magnetometer data rate is still dependent on the sensor.</english>
+      <chinese>磁力计数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_SF0X_CFG" recordSha256="ab90305c9faae0bbd96fd454dd47587511e2da458db78e8318daffce4f23845f" units="">
+      <english>Configure on which serial port to run Lightware Laser Rangefinder (serial).</english>
+      <chinese>选择串口型 Lightware 激光测距仪使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2</options>
+    </param>
+    <param name="SENS_TFMINI_CFG" recordSha256="1cc2c6d1daafc613fdb87c9093502a1c307e24f26a75ce0de1749d7a75cb9aa5" units="">
+      <english>Configure on which serial port to run Benewake TFmini Rangefinder.</english>
+      <chinese>选择 Benewake TFmini 测距仪使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2</options>
+    </param>
+    <param name="SENS_TFMINI_HW" recordSha256="3502cce504d380be29d3d601fa5d11946b65a92f0c58714bd321ed6e0a86ca15" units="">
+      <english>Models differ in range and FoV.</english>
+      <chinese>不同型号的测距范围和视场角不同。</chinese>
+      <options>1 3
+1: TFMINI
+2: ISTRA24
+3: ISTRA24_100m</options>
+    </param>
+    <param name="SENS_ULAND_CFG" recordSha256="0aabaaf780d231ab72e1f484965b7a7860f3eb92145ad240eb851af8b50aa12a" units="">
+      <english>Configure on which serial port to run uLanding Radar.</english>
+      <chinese>选择 uLanding 雷达使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2</options>
+    </param>
   </release>
   <release tag="v1.18.0" git="935addf1d6bec6e955b155494a52e7eb4b750eb3" target="px4_fmu-v6x_default" versionCode="17957119" vendorId="12677" productId="53" boardVersion="53" generalCrc="3085213349" parameterCrc="3710241865" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/px4_fmu-v6x_default.px4" metadataSha256="78179f55e5adf8645061cf8f828d72bf832bfff7ea18dfe21158990c1ff19bdf">
     <param name="SDLOG_BACKEND" recordSha256="3177a780ef8d937696d8d26369880d4353481e2350017971848643ac470195fd" units="">
@@ -6837,6 +7017,197 @@ If the temperature rise is insufficient, the calibration will continue indefinit
 </english>
       <chinese>温度校准时，各传感器温度低于 SYS_CAL_TMIN 的数据会被忽略。</chinese>
       <options />
+    </param>
+    <param name="SENS_BARO_QNH" recordSha256="f2e0ac3c7591c0409a0dffb5e4dc32f28b90547444157cbe526a153c810a3d65" units="hPa">
+      <english>QNH for barometer</english>
+      <chinese>气压计使用的海平面修正气压（QNH）。</chinese>
+      <options>500.0 1500.0</options>
+    </param>
+    <param name="SENS_BARO_RATE" recordSha256="d63f0ae4e4d69b7af64efab057904d69edd785f7e263d3118094bbdbbfdf798a" units="Hz">
+      <english>Barometric air data maximum publication rate. This is an upper bound,
+actual barometric data rate is still dependent on the sensor.
+</english>
+      <chinese>气压数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_BAR_AUTOCAL" recordSha256="04ad86176513a2c7f36d516c50c36db04dc8d23bcae90b9316d80a84c2059e02" units="">
+      <english>Automatically calibrate barometer based on the GNSS height
+</english>
+      <chinese>根据 GNSS 高度自动校准气压计。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_LL40LS" recordSha256="3785074b074d2db2f9dd8a1cfb577e6cb6949a448343131b357777d11415eefb" units="">
+      <english>Lidar-Lite (LL40LS)</english>
+      <chinese>Lidar-Lite（LL40LS）激光测距仪。</chinese>
+      <options>0 2
+0: Disabled
+1: PWM
+2: I2C</options>
+    </param>
+    <param name="SENS_EN_MS4525DO" recordSha256="250d20fe15e774497c70029416f5a857bb2f02d29175e185f480ad051cf99797" units="">
+      <english>TE MS4525DO differential pressure sensor (external I2C)</english>
+      <chinese>TE MS4525DO 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_MS5525DS" recordSha256="ce20e32db0d14962ef8dc04d8359146cedd5822301a3c5a01e146f9c43dfb095" units="">
+      <english>TE MS5525DSO differential pressure sensor (external I2C)</english>
+      <chinese>TE MS5525DSO 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_SDP3X" recordSha256="1edc056367abcbd2925f5f794db84f8be2e98bf77c5895159e3f0f0486082182" units="">
+      <english>Sensirion SDP3X differential pressure sensor (external I2C)</english>
+      <chinese>Sensirion SDP3X 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_SF0X" recordSha256="515817fa1d3c39a556fa25559f93cbb8fba85efbfb72e7d023e955622448e0fc" units="">
+      <english>Lightware Laser Rangefinder hardware model (serial)</english>
+      <chinese>Lightware 激光测距仪的硬件型号（串口）。</chinese>
+      <options>1: SF02
+2: SF10/a
+3: SF10/b
+4: SF10/c
+5: SF11/c
+6: SF30/b
+7: SF30/c
+8: LW20/c</options>
+    </param>
+    <param name="SENS_EN_SF1XX" recordSha256="6d362af8ea61b7d68039f6b3316a29eb8fc23f1d7fb9418699a962fe6364268e" units="">
+      <english>Lightware laser rangefinder (i2c)</english>
+      <chinese>Lightware 激光测距仪（I2C）。</chinese>
+      <options>0 9
+0: Disabled
+1: SF10/a
+2: SF10/b
+3: SF10/c
+4: SF11/c
+5: SF/LW20/b
+6: SF/LW20/c
+7: SF/LW30/d
+8: GRF250
+9: GRF500</options>
+    </param>
+    <param name="SENS_EN_TF02PRO" recordSha256="0c9f47175f7cb7857d3cc37e84e136b90f91f1090ac4e876e90a7482a9d739f3" units="">
+      <english>TF02 Pro Distance Sensor (i2c)</english>
+      <chinese>TF02 Pro 测距传感器（I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_VL53L0X" recordSha256="ddacb70d0b43149b6e7e75e24444fcc7894e4e9e60d1d7c578d982a2a82ccea9" units="">
+      <english>VL53L0X Distance Sensor</english>
+      <chinese>VL53L0X 测距传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_VL53L1X" recordSha256="476fb556f7909407f11cf90b48da0971ae835fc9b648d897dabb502853fef090" units="">
+      <english>VL53L1X Distance Sensor</english>
+      <chinese>VL53L1X 测距传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EXT_I2C_PRB" recordSha256="e08f7f69bf60332e1ae66abaea83c6120508005aceb799e3002d65fd36e3edd8" units="">
+      <english>Probe for optional external I2C devices.
+</english>
+      <chinese>探测可选的外部 I2C 设备。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_FLOW_RATE" recordSha256="e716c601d6f069786a1d560864db9be43193a8449b7cfa34e4b2aba3ad7042f0" units="Hz">
+      <english>Optical flow data maximum publication rate. This is an upper bound,
+actual optical flow data rate is still dependent on the sensor.
+</english>
+      <chinese>光流数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_FLOW_ROT" recordSha256="0236ef375b346233d512d55248767de6637a3f87fc76ece6bc4d0caeab02ccaf" units="">
+      <english>This parameter defines the yaw rotation of the optical flow relative to the vehicle body frame.
+Zero rotation is defined as X on flow board pointing towards front of vehicle.
+</english>
+      <chinese>光流板相对于机体坐标系的偏航安装角。光流板 X 轴朝向机体前方时，角度为零。</chinese>
+      <options>0: No rotation
+1: Yaw 45°
+2: Yaw 90°
+3: Yaw 135°
+4: Yaw 180°
+5: Yaw 225°
+6: Yaw 270°
+7: Yaw 315°</options>
+    </param>
+    <param name="SENS_FLOW_SCALE" recordSha256="4de230920cadf79d01845c657f23d37b0d85f8395a50fca5c9910d8961426df4" units="">
+      <english>Optical flow scale factor</english>
+      <chinese>光流比例系数。</chinese>
+      <options>0.5 1.5</options>
+    </param>
+    <param name="SENS_INT_BARO_EN" recordSha256="548ea5a09b1636df1b1fad9f008d84099f3ce4a0d349173bd49959230df64a2a" units="">
+      <english>For systems with an external barometer, this should be set to false to make sure that the external is used.
+</english>
+      <chinese>已接入外部气压计时，关闭内部气压计可确保系统使用外部气压计。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_MAG_RATE" recordSha256="ddab68891ee055a003a016dd5e273efe04b9320320e70c348666cfd0ba19a2d5" units="Hz">
+      <english>Magnetometer data maximum publication rate. This is an upper bound,
+actual magnetometer data rate is still dependent on the sensor.
+</english>
+      <chinese>磁力计数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_SF0X_CFG" recordSha256="eb72843f84e03816aaafff47a218077daffa79089c37eb5c05ad76c57c63edc4" units="">
+      <english>Configure on which serial port to run Lightware Laser Rangefinder (serial).
+
+
+</english>
+      <chinese>选择串口型 Lightware 激光测距仪使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2</options>
+    </param>
+    <param name="SENS_TFMINI_CFG" recordSha256="7dd0e86d1da175a79dadaba33c0c5880c38280d4c8896535fbe4bd6baf03846e" units="">
+      <english>Configure on which serial port to run Benewake TFmini Rangefinder.
+
+
+</english>
+      <chinese>选择 Benewake TFmini 测距仪使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2</options>
+    </param>
+    <param name="SENS_TFMINI_HW" recordSha256="8b5c2e62705ce0de6977f46bc4822a57c322b1ef95f54cf3f346b6d33ffdee1f" units="">
+      <english>Models differ in range and FoV.
+</english>
+      <chinese>不同型号的测距范围和视场角不同。</chinese>
+      <options>1 3
+1: TFMINI
+2: ISTRA24
+3: ISTRA24_100m</options>
+    </param>
+    <param name="SENS_ULAND_CFG" recordSha256="23b9e2c7c9ff1557e3e8ff92f18c9f09fe179bec9d8f14f722cac34ad526d7ed" units="">
+      <english>Configure on which serial port to run uLanding Radar.
+
+
+</english>
+      <chinese>选择 uLanding 雷达使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2</options>
     </param>
   </release>
   <release tag="v1.16.0" git="6ea3539157ca358c70a515878b77077af7d4611d" target="px4_fmu-v6x_default" versionCode="17826047" vendorId="12677" productId="53" boardVersion="53" generalCrc="2464412558" parameterCrc="3642004195" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.0/px4_fmu-v6x_default.px4" metadataSha256="d62b945690588f361296b95161b76f3929360a2dd7cd65164bd1db85b8095347">
@@ -10269,6 +10640,197 @@ bit 5: Enable I2C output protocol RTCM3X</options>
       <options>0: Disabled
 1: Enabled</options>
     </param>
+    <param name="SENS_BARO_QNH" recordSha256="f2e0ac3c7591c0409a0dffb5e4dc32f28b90547444157cbe526a153c810a3d65" units="hPa">
+      <english>QNH for barometer</english>
+      <chinese>气压计使用的海平面修正气压（QNH）。</chinese>
+      <options>500.0 1500.0</options>
+    </param>
+    <param name="SENS_BARO_RATE" recordSha256="6a4c307d6d898e7641e12ea41a2f562fe2cd36d0c3b98f63598b5a0d6c42219a" units="Hz">
+      <english>Barometric air data maximum publication rate. This is an upper bound, actual barometric data rate is still dependent on the sensor.</english>
+      <chinese>气压数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_CM8JL65_CFG" recordSha256="4a9932a0b2be203f9cff9c465be19e57a9dd5a4e5499ffc90da6517fb18ec8fd" units="">
+      <english>Configure on which serial port to run Lanbao PSK-CM8JL65-CC5.</english>
+      <chinese>选择 Lanbao PSK-CM8JL65-CC5 测距仪使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2</options>
+    </param>
+    <param name="SENS_CM8JL65_R_0" recordSha256="ee1f4d5685081bc14e3448348ab6b61ccb99ceeaedbdcb0708cdd7d3f48109e4" units="">
+      <english>Distance Sensor Rotation as MAV_SENSOR_ORIENTATION enum</english>
+      <chinese>测距传感器的安装方向，使用 MAV_SENSOR_ORIENTATION 枚举。</chinese>
+      <options>0: ROTATION_FORWARD_FACING
+2: ROTATION_RIGHT_FACING
+4: ROTATION_BACKWARD_FACING
+6: ROTATION_LEFT_FACING
+24: ROTATION_UPWARD_FACING
+25: ROTATION_DOWNWARD_FACING</options>
+    </param>
+    <param name="SENS_EN_LL40LS" recordSha256="3785074b074d2db2f9dd8a1cfb577e6cb6949a448343131b357777d11415eefb" units="">
+      <english>Lidar-Lite (LL40LS)</english>
+      <chinese>Lidar-Lite（LL40LS）激光测距仪。</chinese>
+      <options>0 2
+0: Disabled
+1: PWM
+2: I2C</options>
+    </param>
+    <param name="SENS_EN_MS4525DO" recordSha256="250d20fe15e774497c70029416f5a857bb2f02d29175e185f480ad051cf99797" units="">
+      <english>TE MS4525DO differential pressure sensor (external I2C)</english>
+      <chinese>TE MS4525DO 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_MS5525DS" recordSha256="ce20e32db0d14962ef8dc04d8359146cedd5822301a3c5a01e146f9c43dfb095" units="">
+      <english>TE MS5525DSO differential pressure sensor (external I2C)</english>
+      <chinese>TE MS5525DSO 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_SDP3X" recordSha256="1edc056367abcbd2925f5f794db84f8be2e98bf77c5895159e3f0f0486082182" units="">
+      <english>Sensirion SDP3X differential pressure sensor (external I2C)</english>
+      <chinese>Sensirion SDP3X 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_SF0X" recordSha256="515817fa1d3c39a556fa25559f93cbb8fba85efbfb72e7d023e955622448e0fc" units="">
+      <english>Lightware Laser Rangefinder hardware model (serial)</english>
+      <chinese>Lightware 激光测距仪的硬件型号（串口）。</chinese>
+      <options>1: SF02
+2: SF10/a
+3: SF10/b
+4: SF10/c
+5: SF11/c
+6: SF30/b
+7: SF30/c
+8: LW20/c</options>
+    </param>
+    <param name="SENS_EN_SF1XX" recordSha256="a948e2fc1af0ccbb51ae18a7fabc75477fe0a016b8a0020d75d1ad01204bae42" units="">
+      <english>Lightware SF1xx/SF20/LW20 laser rangefinder (i2c)</english>
+      <chinese>Lightware SF1xx／SF20／LW20 激光测距仪（I2C）。</chinese>
+      <options>0 6
+0: Disabled
+1: SF10/a
+2: SF10/b
+3: SF10/c
+4: SF11/c
+5: SF/LW20/b
+6: SF/LW20/c
+7: SF/LW30/d</options>
+    </param>
+    <param name="SENS_EN_TF02PRO" recordSha256="0c9f47175f7cb7857d3cc37e84e136b90f91f1090ac4e876e90a7482a9d739f3" units="">
+      <english>TF02 Pro Distance Sensor (i2c)</english>
+      <chinese>TF02 Pro 测距传感器（I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_TRANGER" recordSha256="700628cae0f14f00037ae743d8a1580acdaf596f0ac6fd5f3a544f309460c20b" units="">
+      <english>TeraRanger Rangefinder (i2c)</english>
+      <chinese>TeraRanger 测距仪（I2C）。</chinese>
+      <options>0 3
+0: Disabled
+1: Autodetect
+2: TROne
+3: TREvo60m
+4: TREvo600Hz
+5: TREvo3m</options>
+    </param>
+    <param name="SENS_EN_VL53L0X" recordSha256="ddacb70d0b43149b6e7e75e24444fcc7894e4e9e60d1d7c578d982a2a82ccea9" units="">
+      <english>VL53L0X Distance Sensor</english>
+      <chinese>VL53L0X 测距传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_VL53L1X" recordSha256="476fb556f7909407f11cf90b48da0971ae835fc9b648d897dabb502853fef090" units="">
+      <english>VL53L1X Distance Sensor</english>
+      <chinese>VL53L1X 测距传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EXT_I2C_PRB" recordSha256="0b5f2143da0cbf59efb896d0331f462aee70130868c9b2710f3cc7bf13bdfcbe" units="">
+      <english>Probe for optional external I2C devices.</english>
+      <chinese>探测可选的外部 I2C 设备。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_FLOW_RATE" recordSha256="975d446a382227ce26f9b9cecd65453276faf920f069ccaf3caf4f4fc14a0912" units="Hz">
+      <english>Optical flow data maximum publication rate. This is an upper bound, actual optical flow data rate is still dependent on the sensor.</english>
+      <chinese>光流数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_FLOW_ROT" recordSha256="fad560e99f9a5b62268f16baacfd003c03ae0a2d9ac653dd739adeaa733ca45f" units="">
+      <english>This parameter defines the yaw rotation of the optical flow relative to the vehicle body frame. Zero rotation is defined as X on flow board pointing towards front of vehicle.</english>
+      <chinese>光流板相对于机体坐标系的偏航安装角。光流板 X 轴朝向机体前方时，角度为零。</chinese>
+      <options>0: No rotation
+1: Yaw 45°
+2: Yaw 90°
+3: Yaw 135°
+4: Yaw 180°
+5: Yaw 225°
+6: Yaw 270°
+7: Yaw 315°</options>
+    </param>
+    <param name="SENS_FLOW_SCALE" recordSha256="4de230920cadf79d01845c657f23d37b0d85f8395a50fca5c9910d8961426df4" units="">
+      <english>Optical flow scale factor</english>
+      <chinese>光流比例系数。</chinese>
+      <options>0.5 1.5</options>
+    </param>
+    <param name="SENS_INT_BARO_EN" recordSha256="afffb12f9e6f171bebb0f290971879a6d9d2022f180f01393f8ede4a1c340f10" units="">
+      <english>For systems with an external barometer, this should be set to false to make sure that the external is used.</english>
+      <chinese>已接入外部气压计时，关闭内部气压计可确保系统使用外部气压计。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_MAG_RATE" recordSha256="47acf49eac50caa5b4793c896eb56cd6d3bd7dae0215fcb22dbc73b5f1ac0593" units="Hz">
+      <english>Magnetometer data maximum publication rate. This is an upper bound, actual magnetometer data rate is still dependent on the sensor.</english>
+      <chinese>磁力计数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_SF0X_CFG" recordSha256="84f24479e9b8c3b69a1a450854132094ea0695a2d7475409a8c59b91557dc766" units="">
+      <english>Configure on which serial port to run Lightware Laser Rangefinder (serial).</english>
+      <chinese>选择串口型 Lightware 激光测距仪使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2</options>
+    </param>
+    <param name="SENS_TFMINI_CFG" recordSha256="8ce47de8d6c09ae8cf764f07a65d2db7c7229ee053e2400404e724d70115f9fb" units="">
+      <english>Configure on which serial port to run Benewake TFmini Rangefinder.</english>
+      <chinese>选择 Benewake TFmini 测距仪使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2</options>
+    </param>
+    <param name="SENS_TFMINI_HW" recordSha256="3502cce504d380be29d3d601fa5d11946b65a92f0c58714bd321ed6e0a86ca15" units="">
+      <english>Models differ in range and FoV.</english>
+      <chinese>不同型号的测距范围和视场角不同。</chinese>
+      <options>1 3
+1: TFMINI
+2: ISTRA24
+3: ISTRA24_100m</options>
+    </param>
+    <param name="SENS_ULAND_CFG" recordSha256="5020d6a922e3405689c996a7ed32f6a6a4fdee53d990a3cff4a4f671cdf2a80f" units="">
+      <english>Configure on which serial port to run uLanding Radar.</english>
+      <chinese>选择 uLanding 雷达使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2</options>
+    </param>
   </release>
   <release tag="v1.18.0" git="935addf1d6bec6e955b155494a52e7eb4b750eb3" target="px4_fmu-v6c_default" versionCode="17957119" vendorId="12677" productId="56" boardVersion="56" generalCrc="4220802728" parameterCrc="3640931104" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/px4_fmu-v6c_default.px4" metadataSha256="5e12bebd38c8648acf40b76f7e0cbecb86b51d4ea62570ced374a9bcf50bc8e8">
     <param name="SDLOG_BACKEND" recordSha256="3177a780ef8d937696d8d26369880d4353481e2350017971848643ac470195fd" units="">
@@ -13135,6 +13697,191 @@ If the temperature rise is insufficient, the calibration will continue indefinit
 </english>
       <chinese>温度校准时，各传感器温度低于 SYS_CAL_TMIN 的数据会被忽略。</chinese>
       <options />
+    </param>
+    <param name="SENS_BARO_QNH" recordSha256="f2e0ac3c7591c0409a0dffb5e4dc32f28b90547444157cbe526a153c810a3d65" units="hPa">
+      <english>QNH for barometer</english>
+      <chinese>气压计使用的海平面修正气压（QNH）。</chinese>
+      <options>500.0 1500.0</options>
+    </param>
+    <param name="SENS_BARO_RATE" recordSha256="d63f0ae4e4d69b7af64efab057904d69edd785f7e263d3118094bbdbbfdf798a" units="Hz">
+      <english>Barometric air data maximum publication rate. This is an upper bound,
+actual barometric data rate is still dependent on the sensor.
+</english>
+      <chinese>气压数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_BAR_AUTOCAL" recordSha256="04ad86176513a2c7f36d516c50c36db04dc8d23bcae90b9316d80a84c2059e02" units="">
+      <english>Automatically calibrate barometer based on the GNSS height
+</english>
+      <chinese>根据 GNSS 高度自动校准气压计。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_LL40LS" recordSha256="3785074b074d2db2f9dd8a1cfb577e6cb6949a448343131b357777d11415eefb" units="">
+      <english>Lidar-Lite (LL40LS)</english>
+      <chinese>Lidar-Lite（LL40LS）激光测距仪。</chinese>
+      <options>0 2
+0: Disabled
+1: PWM
+2: I2C</options>
+    </param>
+    <param name="SENS_EN_MS4525DO" recordSha256="250d20fe15e774497c70029416f5a857bb2f02d29175e185f480ad051cf99797" units="">
+      <english>TE MS4525DO differential pressure sensor (external I2C)</english>
+      <chinese>TE MS4525DO 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_MS5525DS" recordSha256="ce20e32db0d14962ef8dc04d8359146cedd5822301a3c5a01e146f9c43dfb095" units="">
+      <english>TE MS5525DSO differential pressure sensor (external I2C)</english>
+      <chinese>TE MS5525DSO 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_SDP3X" recordSha256="1edc056367abcbd2925f5f794db84f8be2e98bf77c5895159e3f0f0486082182" units="">
+      <english>Sensirion SDP3X differential pressure sensor (external I2C)</english>
+      <chinese>Sensirion SDP3X 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_SF0X" recordSha256="515817fa1d3c39a556fa25559f93cbb8fba85efbfb72e7d023e955622448e0fc" units="">
+      <english>Lightware Laser Rangefinder hardware model (serial)</english>
+      <chinese>Lightware 激光测距仪的硬件型号（串口）。</chinese>
+      <options>1: SF02
+2: SF10/a
+3: SF10/b
+4: SF10/c
+5: SF11/c
+6: SF30/b
+7: SF30/c
+8: LW20/c</options>
+    </param>
+    <param name="SENS_EN_SF1XX" recordSha256="6d362af8ea61b7d68039f6b3316a29eb8fc23f1d7fb9418699a962fe6364268e" units="">
+      <english>Lightware laser rangefinder (i2c)</english>
+      <chinese>Lightware 激光测距仪（I2C）。</chinese>
+      <options>0 9
+0: Disabled
+1: SF10/a
+2: SF10/b
+3: SF10/c
+4: SF11/c
+5: SF/LW20/b
+6: SF/LW20/c
+7: SF/LW30/d
+8: GRF250
+9: GRF500</options>
+    </param>
+    <param name="SENS_EN_TF02PRO" recordSha256="0c9f47175f7cb7857d3cc37e84e136b90f91f1090ac4e876e90a7482a9d739f3" units="">
+      <english>TF02 Pro Distance Sensor (i2c)</english>
+      <chinese>TF02 Pro 测距传感器（I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_VL53L0X" recordSha256="ddacb70d0b43149b6e7e75e24444fcc7894e4e9e60d1d7c578d982a2a82ccea9" units="">
+      <english>VL53L0X Distance Sensor</english>
+      <chinese>VL53L0X 测距传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_VL53L1X" recordSha256="476fb556f7909407f11cf90b48da0971ae835fc9b648d897dabb502853fef090" units="">
+      <english>VL53L1X Distance Sensor</english>
+      <chinese>VL53L1X 测距传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EXT_I2C_PRB" recordSha256="e08f7f69bf60332e1ae66abaea83c6120508005aceb799e3002d65fd36e3edd8" units="">
+      <english>Probe for optional external I2C devices.
+</english>
+      <chinese>探测可选的外部 I2C 设备。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_FLOW_RATE" recordSha256="e716c601d6f069786a1d560864db9be43193a8449b7cfa34e4b2aba3ad7042f0" units="Hz">
+      <english>Optical flow data maximum publication rate. This is an upper bound,
+actual optical flow data rate is still dependent on the sensor.
+</english>
+      <chinese>光流数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_FLOW_ROT" recordSha256="0236ef375b346233d512d55248767de6637a3f87fc76ece6bc4d0caeab02ccaf" units="">
+      <english>This parameter defines the yaw rotation of the optical flow relative to the vehicle body frame.
+Zero rotation is defined as X on flow board pointing towards front of vehicle.
+</english>
+      <chinese>光流板相对于机体坐标系的偏航安装角。光流板 X 轴朝向机体前方时，角度为零。</chinese>
+      <options>0: No rotation
+1: Yaw 45°
+2: Yaw 90°
+3: Yaw 135°
+4: Yaw 180°
+5: Yaw 225°
+6: Yaw 270°
+7: Yaw 315°</options>
+    </param>
+    <param name="SENS_FLOW_SCALE" recordSha256="4de230920cadf79d01845c657f23d37b0d85f8395a50fca5c9910d8961426df4" units="">
+      <english>Optical flow scale factor</english>
+      <chinese>光流比例系数。</chinese>
+      <options>0.5 1.5</options>
+    </param>
+    <param name="SENS_INT_BARO_EN" recordSha256="548ea5a09b1636df1b1fad9f008d84099f3ce4a0d349173bd49959230df64a2a" units="">
+      <english>For systems with an external barometer, this should be set to false to make sure that the external is used.
+</english>
+      <chinese>已接入外部气压计时，关闭内部气压计可确保系统使用外部气压计。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_MAG_RATE" recordSha256="ddab68891ee055a003a016dd5e273efe04b9320320e70c348666cfd0ba19a2d5" units="Hz">
+      <english>Magnetometer data maximum publication rate. This is an upper bound,
+actual magnetometer data rate is still dependent on the sensor.
+</english>
+      <chinese>磁力计数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_SF0X_CFG" recordSha256="560117d885a0f5708a3076c47b60f0a9914a5eb17306f1408799de24452a2ad9" units="">
+      <english>Configure on which serial port to run Lightware Laser Rangefinder (serial).
+
+
+</english>
+      <chinese>选择串口型 Lightware 激光测距仪使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SENS_TFMINI_CFG" recordSha256="8df02368b04ffca9ee77aefefb5840aab54ddc3714b6a5264fe50f732d06c519" units="">
+      <english>Configure on which serial port to run Benewake TFmini Rangefinder.
+
+
+</english>
+      <chinese>选择 Benewake TFmini 测距仪使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SENS_TFMINI_HW" recordSha256="8b5c2e62705ce0de6977f46bc4822a57c322b1ef95f54cf3f346b6d33ffdee1f" units="">
+      <english>Models differ in range and FoV.
+</english>
+      <chinese>不同型号的测距范围和视场角不同。</chinese>
+      <options>1 3
+1: TFMINI
+2: ISTRA24
+3: ISTRA24_100m</options>
+    </param>
+    <param name="SENS_ULAND_CFG" recordSha256="a396a8f2ae7e0546db74626445bd03470633ce36216a16b99319ecedb8030358" units="">
+      <english>Configure on which serial port to run uLanding Radar.
+
+
+</english>
+      <chinese>选择 uLanding 雷达使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
     </param>
   </release>
   <release tag="v1.16.0" git="6ea3539157ca358c70a515878b77077af7d4611d" target="px4_fmu-v6c_default" versionCode="17826047" vendorId="12677" productId="56" boardVersion="56" generalCrc="1348826035" parameterCrc="3124866315" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.0/px4_fmu-v6c_default.px4" metadataSha256="aae550f5ac41a265fd1c3538942475ddb9d892bcc32d0d935a1d8cb583368481">
@@ -16492,6 +17239,237 @@ bit 5: Enable I2C output protocol RTCM3X</options>
       <chinese>磁力计温度补偿。</chinese>
       <options>0: Disabled
 1: Enabled</options>
+    </param>
+    <param name="SENS_BARO_QNH" recordSha256="f2e0ac3c7591c0409a0dffb5e4dc32f28b90547444157cbe526a153c810a3d65" units="hPa">
+      <english>QNH for barometer</english>
+      <chinese>气压计使用的海平面修正气压（QNH）。</chinese>
+      <options>500.0 1500.0</options>
+    </param>
+    <param name="SENS_BARO_RATE" recordSha256="6a4c307d6d898e7641e12ea41a2f562fe2cd36d0c3b98f63598b5a0d6c42219a" units="Hz">
+      <english>Barometric air data maximum publication rate. This is an upper bound, actual barometric data rate is still dependent on the sensor.</english>
+      <chinese>气压数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_CM8JL65_CFG" recordSha256="148c8df443ba48444456bb28e3be4b2c37930a0642add3493230fddf268706f7" units="">
+      <english>Configure on which serial port to run Lanbao PSK-CM8JL65-CC5.</english>
+      <chinese>选择 Lanbao PSK-CM8JL65-CC5 测距仪使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SENS_CM8JL65_R_0" recordSha256="ee1f4d5685081bc14e3448348ab6b61ccb99ceeaedbdcb0708cdd7d3f48109e4" units="">
+      <english>Distance Sensor Rotation as MAV_SENSOR_ORIENTATION enum</english>
+      <chinese>测距传感器的安装方向，使用 MAV_SENSOR_ORIENTATION 枚举。</chinese>
+      <options>0: ROTATION_FORWARD_FACING
+2: ROTATION_RIGHT_FACING
+4: ROTATION_BACKWARD_FACING
+6: ROTATION_LEFT_FACING
+24: ROTATION_UPWARD_FACING
+25: ROTATION_DOWNWARD_FACING</options>
+    </param>
+    <param name="SENS_EN_LL40LS" recordSha256="3785074b074d2db2f9dd8a1cfb577e6cb6949a448343131b357777d11415eefb" units="">
+      <english>Lidar-Lite (LL40LS)</english>
+      <chinese>Lidar-Lite（LL40LS）激光测距仪。</chinese>
+      <options>0 2
+0: Disabled
+1: PWM
+2: I2C</options>
+    </param>
+    <param name="SENS_EN_MS4525DO" recordSha256="250d20fe15e774497c70029416f5a857bb2f02d29175e185f480ad051cf99797" units="">
+      <english>TE MS4525DO differential pressure sensor (external I2C)</english>
+      <chinese>TE MS4525DO 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_MS5525DS" recordSha256="ce20e32db0d14962ef8dc04d8359146cedd5822301a3c5a01e146f9c43dfb095" units="">
+      <english>TE MS5525DSO differential pressure sensor (external I2C)</english>
+      <chinese>TE MS5525DSO 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_PAA3905" recordSha256="6d31bee8d4e04faa808f3672b71f7c1bf7bc56a3bf5297ec84a42f415b41219a" units="">
+      <english>PAA3905 Optical Flow</english>
+      <chinese>PAA3905 光流传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_PAW3902" recordSha256="0f2193c3f354dd1e668954386bfb1d826bee6084fff2da45ac3df6495c19ff82" units="">
+      <english>PAW3902/PAW3903 Optical Flow</english>
+      <chinese>PAW3902／PAW3903 光流传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_PMW3901" recordSha256="91569039222d046496ac6e1fc46f267d93e9a6120d84d95f5bd8714514d0c85c" units="">
+      <english>PMW3901 Optical Flow</english>
+      <chinese>PMW3901 光流传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_PX4FLOW" recordSha256="af3b7b7632db6de15596625262714d6b848c4a88171b0dfc200e013e30a55d59" units="">
+      <english>PX4 Flow Optical Flow</english>
+      <chinese>PX4 Flow 光流传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_SDP3X" recordSha256="1edc056367abcbd2925f5f794db84f8be2e98bf77c5895159e3f0f0486082182" units="">
+      <english>Sensirion SDP3X differential pressure sensor (external I2C)</english>
+      <chinese>Sensirion SDP3X 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_SF0X" recordSha256="515817fa1d3c39a556fa25559f93cbb8fba85efbfb72e7d023e955622448e0fc" units="">
+      <english>Lightware Laser Rangefinder hardware model (serial)</english>
+      <chinese>Lightware 激光测距仪的硬件型号（串口）。</chinese>
+      <options>1: SF02
+2: SF10/a
+3: SF10/b
+4: SF10/c
+5: SF11/c
+6: SF30/b
+7: SF30/c
+8: LW20/c</options>
+    </param>
+    <param name="SENS_EN_SF1XX" recordSha256="a948e2fc1af0ccbb51ae18a7fabc75477fe0a016b8a0020d75d1ad01204bae42" units="">
+      <english>Lightware SF1xx/SF20/LW20 laser rangefinder (i2c)</english>
+      <chinese>Lightware SF1xx／SF20／LW20 激光测距仪（I2C）。</chinese>
+      <options>0 6
+0: Disabled
+1: SF10/a
+2: SF10/b
+3: SF10/c
+4: SF11/c
+5: SF/LW20/b
+6: SF/LW20/c
+7: SF/LW30/d</options>
+    </param>
+    <param name="SENS_EN_TF02PRO" recordSha256="0c9f47175f7cb7857d3cc37e84e136b90f91f1090ac4e876e90a7482a9d739f3" units="">
+      <english>TF02 Pro Distance Sensor (i2c)</english>
+      <chinese>TF02 Pro 测距传感器（I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_TRANGER" recordSha256="700628cae0f14f00037ae743d8a1580acdaf596f0ac6fd5f3a544f309460c20b" units="">
+      <english>TeraRanger Rangefinder (i2c)</english>
+      <chinese>TeraRanger 测距仪（I2C）。</chinese>
+      <options>0 3
+0: Disabled
+1: Autodetect
+2: TROne
+3: TREvo60m
+4: TREvo600Hz
+5: TREvo3m</options>
+    </param>
+    <param name="SENS_EN_VL53L0X" recordSha256="ddacb70d0b43149b6e7e75e24444fcc7894e4e9e60d1d7c578d982a2a82ccea9" units="">
+      <english>VL53L0X Distance Sensor</english>
+      <chinese>VL53L0X 测距传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_VL53L1X" recordSha256="476fb556f7909407f11cf90b48da0971ae835fc9b648d897dabb502853fef090" units="">
+      <english>VL53L1X Distance Sensor</english>
+      <chinese>VL53L1X 测距传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EXT_I2C_PRB" recordSha256="0b5f2143da0cbf59efb896d0331f462aee70130868c9b2710f3cc7bf13bdfcbe" units="">
+      <english>Probe for optional external I2C devices.</english>
+      <chinese>探测可选的外部 I2C 设备。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_FLOW_RATE" recordSha256="975d446a382227ce26f9b9cecd65453276faf920f069ccaf3caf4f4fc14a0912" units="Hz">
+      <english>Optical flow data maximum publication rate. This is an upper bound, actual optical flow data rate is still dependent on the sensor.</english>
+      <chinese>光流数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_FLOW_ROT" recordSha256="fad560e99f9a5b62268f16baacfd003c03ae0a2d9ac653dd739adeaa733ca45f" units="">
+      <english>This parameter defines the yaw rotation of the optical flow relative to the vehicle body frame. Zero rotation is defined as X on flow board pointing towards front of vehicle.</english>
+      <chinese>光流板相对于机体坐标系的偏航安装角。光流板 X 轴朝向机体前方时，角度为零。</chinese>
+      <options>0: No rotation
+1: Yaw 45°
+2: Yaw 90°
+3: Yaw 135°
+4: Yaw 180°
+5: Yaw 225°
+6: Yaw 270°
+7: Yaw 315°</options>
+    </param>
+    <param name="SENS_FLOW_SCALE" recordSha256="4de230920cadf79d01845c657f23d37b0d85f8395a50fca5c9910d8961426df4" units="">
+      <english>Optical flow scale factor</english>
+      <chinese>光流比例系数。</chinese>
+      <options>0.5 1.5</options>
+    </param>
+    <param name="SENS_INT_BARO_EN" recordSha256="afffb12f9e6f171bebb0f290971879a6d9d2022f180f01393f8ede4a1c340f10" units="">
+      <english>For systems with an external barometer, this should be set to false to make sure that the external is used.</english>
+      <chinese>已接入外部气压计时，关闭内部气压计可确保系统使用外部气压计。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_MAG_RATE" recordSha256="47acf49eac50caa5b4793c896eb56cd6d3bd7dae0215fcb22dbc73b5f1ac0593" units="Hz">
+      <english>Magnetometer data maximum publication rate. This is an upper bound, actual magnetometer data rate is still dependent on the sensor.</english>
+      <chinese>磁力计数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_SF0X_CFG" recordSha256="0b08c954ea5d654b209e63c42f67041f8cbea1b1c7b751f098a850bc53460fde" units="">
+      <english>Configure on which serial port to run Lightware Laser Rangefinder (serial).</english>
+      <chinese>选择串口型 Lightware 激光测距仪使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SENS_TFLOW_CFG" recordSha256="35a22041bdbd14a826c1203027d41f0289c71387a8c070840f4bed04cc3c4c30" units="">
+      <english>Configure on which serial port to run ThoneFlow-3901U optical flow sensor.</english>
+      <chinese>选择 ThoneFlow-3901U 光流传感器使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SENS_TFMINI_CFG" recordSha256="02012359f196e826b7d07f63624c6590bc0c819e792a1b7def76a97daa516d5e" units="">
+      <english>Configure on which serial port to run Benewake TFmini Rangefinder.</english>
+      <chinese>选择 Benewake TFmini 测距仪使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SENS_TFMINI_HW" recordSha256="3502cce504d380be29d3d601fa5d11946b65a92f0c58714bd321ed6e0a86ca15" units="">
+      <english>Models differ in range and FoV.</english>
+      <chinese>不同型号的测距范围和视场角不同。</chinese>
+      <options>1 3
+1: TFMINI
+2: ISTRA24
+3: ISTRA24_100m</options>
+    </param>
+    <param name="SENS_ULAND_CFG" recordSha256="1cd706dd90de589e70229a3b2b97e122232939effaf9d9058851b27d2b34cc78" units="">
+      <english>Configure on which serial port to run uLanding Radar.</english>
+      <chinese>选择 uLanding 雷达使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SENS_VN_CFG" recordSha256="cec9ae68636499ccfc02b2965f58c4ffbb0cdd648587836e2ad7c6b5a8908550" units="">
+      <english>Configure on which serial port to run VectorNav (VN-100, VN-200, VN-300).</english>
+      <chinese>选择 VectorNav（VN-100、VN-200、VN-300）使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
     </param>
   </release>
   <release tag="v1.17.0" git="d6f12ad1c4f70ad3230afd7d86e971421e02fef4" target="px4_fmu-v6c_default" versionCode="17891583" vendorId="12677" productId="56" boardVersion="56" generalCrc="2178446244" parameterCrc="340718562" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.17.0/px4_fmu-v6c_default.px4" metadataSha256="8127425bb9b8d2a7f873661742f80633ba808270cc689eef0d0a57a1bd52ded8">
@@ -20120,6 +21098,206 @@ If the temperature rise is insufficient, the calibration will continue indefinit
       <options>0: Disabled
 1: Enabled</options>
     </param>
+    <param name="SENS_BARO_QNH" recordSha256="f2e0ac3c7591c0409a0dffb5e4dc32f28b90547444157cbe526a153c810a3d65" units="hPa">
+      <english>QNH for barometer</english>
+      <chinese>气压计使用的海平面修正气压（QNH）。</chinese>
+      <options>500.0 1500.0</options>
+    </param>
+    <param name="SENS_BARO_RATE" recordSha256="1db7deae68ac43518b3ddea9255c808da9071b3dc6e823b062ae21042d2697d3" units="Hz">
+      <english>Barometric air data maximum publication rate. This is an upper bound,
+actual barometric data rate is still dependent on the sensor.</english>
+      <chinese>气压数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_BAR_AUTOCAL" recordSha256="87d423c7e555fa4807219696e2e8ccf909c8c10a9a93ff7a8e1e36a2173e8eb1" units="">
+      <english>Automatically calibrate barometer based on the GNSS height</english>
+      <chinese>根据 GNSS 高度自动校准气压计。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_LL40LS" recordSha256="3785074b074d2db2f9dd8a1cfb577e6cb6949a448343131b357777d11415eefb" units="">
+      <english>Lidar-Lite (LL40LS)</english>
+      <chinese>Lidar-Lite（LL40LS）激光测距仪。</chinese>
+      <options>0 2
+0: Disabled
+1: PWM
+2: I2C</options>
+    </param>
+    <param name="SENS_EN_MS4525DO" recordSha256="250d20fe15e774497c70029416f5a857bb2f02d29175e185f480ad051cf99797" units="">
+      <english>TE MS4525DO differential pressure sensor (external I2C)</english>
+      <chinese>TE MS4525DO 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_MS5525DS" recordSha256="ce20e32db0d14962ef8dc04d8359146cedd5822301a3c5a01e146f9c43dfb095" units="">
+      <english>TE MS5525DSO differential pressure sensor (external I2C)</english>
+      <chinese>TE MS5525DSO 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_PAA3905" recordSha256="6d31bee8d4e04faa808f3672b71f7c1bf7bc56a3bf5297ec84a42f415b41219a" units="">
+      <english>PAA3905 Optical Flow</english>
+      <chinese>PAA3905 光流传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_PAW3902" recordSha256="0f2193c3f354dd1e668954386bfb1d826bee6084fff2da45ac3df6495c19ff82" units="">
+      <english>PAW3902/PAW3903 Optical Flow</english>
+      <chinese>PAW3902／PAW3903 光流传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_PMW3901" recordSha256="91569039222d046496ac6e1fc46f267d93e9a6120d84d95f5bd8714514d0c85c" units="">
+      <english>PMW3901 Optical Flow</english>
+      <chinese>PMW3901 光流传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_PX4FLOW" recordSha256="af3b7b7632db6de15596625262714d6b848c4a88171b0dfc200e013e30a55d59" units="">
+      <english>PX4 Flow Optical Flow</english>
+      <chinese>PX4 Flow 光流传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_SDP3X" recordSha256="1edc056367abcbd2925f5f794db84f8be2e98bf77c5895159e3f0f0486082182" units="">
+      <english>Sensirion SDP3X differential pressure sensor (external I2C)</english>
+      <chinese>Sensirion SDP3X 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_SF0X" recordSha256="515817fa1d3c39a556fa25559f93cbb8fba85efbfb72e7d023e955622448e0fc" units="">
+      <english>Lightware Laser Rangefinder hardware model (serial)</english>
+      <chinese>Lightware 激光测距仪的硬件型号（串口）。</chinese>
+      <options>1: SF02
+2: SF10/a
+3: SF10/b
+4: SF10/c
+5: SF11/c
+6: SF30/b
+7: SF30/c
+8: LW20/c</options>
+    </param>
+    <param name="SENS_EN_SF1XX" recordSha256="872977843cec578242d04968aaa7527d62511ac26c03cf65e97cbd11c0a8b503" units="">
+      <english>Lightware SF1xx/SF20/LW20 laser rangefinder (i2c)</english>
+      <chinese>Lightware SF1xx／SF20／LW20 激光测距仪（I2C）。</chinese>
+      <options>0 7
+0: Disabled
+1: SF10/a
+2: SF10/b
+3: SF10/c
+4: SF11/c
+5: SF/LW20/b
+6: SF/LW20/c
+7: SF/LW30/d</options>
+    </param>
+    <param name="SENS_EN_TF02PRO" recordSha256="0c9f47175f7cb7857d3cc37e84e136b90f91f1090ac4e876e90a7482a9d739f3" units="">
+      <english>TF02 Pro Distance Sensor (i2c)</english>
+      <chinese>TF02 Pro 测距传感器（I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_VL53L0X" recordSha256="ddacb70d0b43149b6e7e75e24444fcc7894e4e9e60d1d7c578d982a2a82ccea9" units="">
+      <english>VL53L0X Distance Sensor</english>
+      <chinese>VL53L0X 测距传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_VL53L1X" recordSha256="476fb556f7909407f11cf90b48da0971ae835fc9b648d897dabb502853fef090" units="">
+      <english>VL53L1X Distance Sensor</english>
+      <chinese>VL53L1X 测距传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EXT_I2C_PRB" recordSha256="0b5f2143da0cbf59efb896d0331f462aee70130868c9b2710f3cc7bf13bdfcbe" units="">
+      <english>Probe for optional external I2C devices.</english>
+      <chinese>探测可选的外部 I2C 设备。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_FLOW_RATE" recordSha256="6eede70a5368d180896f0d4d5e94cacfacbc27d2982375e44805f6f1b47decd7" units="Hz">
+      <english>Optical flow data maximum publication rate. This is an upper bound,
+actual optical flow data rate is still dependent on the sensor.</english>
+      <chinese>光流数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_FLOW_ROT" recordSha256="65db4302f6837676d8c57ac8e949b4b874b1f0a966df25502f1047734dff0f98" units="">
+      <english>This parameter defines the yaw rotation of the optical flow relative to the vehicle body frame.
+Zero rotation is defined as X on flow board pointing towards front of vehicle.</english>
+      <chinese>光流板相对于机体坐标系的偏航安装角。光流板 X 轴朝向机体前方时，角度为零。</chinese>
+      <options>0: No rotation
+1: Yaw 45°
+2: Yaw 90°
+3: Yaw 135°
+4: Yaw 180°
+5: Yaw 225°
+6: Yaw 270°
+7: Yaw 315°</options>
+    </param>
+    <param name="SENS_FLOW_SCALE" recordSha256="4de230920cadf79d01845c657f23d37b0d85f8395a50fca5c9910d8961426df4" units="">
+      <english>Optical flow scale factor</english>
+      <chinese>光流比例系数。</chinese>
+      <options>0.5 1.5</options>
+    </param>
+    <param name="SENS_INT_BARO_EN" recordSha256="afffb12f9e6f171bebb0f290971879a6d9d2022f180f01393f8ede4a1c340f10" units="">
+      <english>For systems with an external barometer, this should be set to false to make sure that the external is used.</english>
+      <chinese>已接入外部气压计时，关闭内部气压计可确保系统使用外部气压计。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_MAG_RATE" recordSha256="89c79e22597a433ad9b5a9d20ba145c359a8a8f50eeeff40fdf3704d8062fe71" units="Hz">
+      <english>Magnetometer data maximum publication rate. This is an upper bound,
+actual magnetometer data rate is still dependent on the sensor.</english>
+      <chinese>磁力计数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_SF0X_CFG" recordSha256="0b08c954ea5d654b209e63c42f67041f8cbea1b1c7b751f098a850bc53460fde" units="">
+      <english>Configure on which serial port to run Lightware Laser Rangefinder (serial).</english>
+      <chinese>选择串口型 Lightware 激光测距仪使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SENS_TFLOW_CFG" recordSha256="35a22041bdbd14a826c1203027d41f0289c71387a8c070840f4bed04cc3c4c30" units="">
+      <english>Configure on which serial port to run ThoneFlow-3901U optical flow sensor.</english>
+      <chinese>选择 ThoneFlow-3901U 光流传感器使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SENS_TFMINI_CFG" recordSha256="02012359f196e826b7d07f63624c6590bc0c819e792a1b7def76a97daa516d5e" units="">
+      <english>Configure on which serial port to run Benewake TFmini Rangefinder.</english>
+      <chinese>选择 Benewake TFmini 测距仪使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SENS_TFMINI_HW" recordSha256="3502cce504d380be29d3d601fa5d11946b65a92f0c58714bd321ed6e0a86ca15" units="">
+      <english>Models differ in range and FoV.</english>
+      <chinese>不同型号的测距范围和视场角不同。</chinese>
+      <options>1 3
+1: TFMINI
+2: ISTRA24
+3: ISTRA24_100m</options>
+    </param>
+    <param name="SENS_ULAND_CFG" recordSha256="1cd706dd90de589e70229a3b2b97e122232939effaf9d9058851b27d2b34cc78" units="">
+      <english>Configure on which serial port to run uLanding Radar.</english>
+      <chinese>选择 uLanding 雷达使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
   </release>
   <release tag="v1.16.2" git="54f0455ffcd755534539a7cf33a09a20bf71d29d" target="px4_fmu-v6c_default" versionCode="17826559" vendorId="12677" productId="56" boardVersion="56" generalCrc="1348826035" parameterCrc="3124866315" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.2/px4_fmu-v6c_default.px4" metadataSha256="aae550f5ac41a265fd1c3538942475ddb9d892bcc32d0d935a1d8cb583368481">
     <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
@@ -23476,6 +24654,237 @@ bit 5: Enable I2C output protocol RTCM3X</options>
       <chinese>磁力计温度补偿。</chinese>
       <options>0: Disabled
 1: Enabled</options>
+    </param>
+    <param name="SENS_BARO_QNH" recordSha256="f2e0ac3c7591c0409a0dffb5e4dc32f28b90547444157cbe526a153c810a3d65" units="hPa">
+      <english>QNH for barometer</english>
+      <chinese>气压计使用的海平面修正气压（QNH）。</chinese>
+      <options>500.0 1500.0</options>
+    </param>
+    <param name="SENS_BARO_RATE" recordSha256="6a4c307d6d898e7641e12ea41a2f562fe2cd36d0c3b98f63598b5a0d6c42219a" units="Hz">
+      <english>Barometric air data maximum publication rate. This is an upper bound, actual barometric data rate is still dependent on the sensor.</english>
+      <chinese>气压数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_CM8JL65_CFG" recordSha256="148c8df443ba48444456bb28e3be4b2c37930a0642add3493230fddf268706f7" units="">
+      <english>Configure on which serial port to run Lanbao PSK-CM8JL65-CC5.</english>
+      <chinese>选择 Lanbao PSK-CM8JL65-CC5 测距仪使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SENS_CM8JL65_R_0" recordSha256="ee1f4d5685081bc14e3448348ab6b61ccb99ceeaedbdcb0708cdd7d3f48109e4" units="">
+      <english>Distance Sensor Rotation as MAV_SENSOR_ORIENTATION enum</english>
+      <chinese>测距传感器的安装方向，使用 MAV_SENSOR_ORIENTATION 枚举。</chinese>
+      <options>0: ROTATION_FORWARD_FACING
+2: ROTATION_RIGHT_FACING
+4: ROTATION_BACKWARD_FACING
+6: ROTATION_LEFT_FACING
+24: ROTATION_UPWARD_FACING
+25: ROTATION_DOWNWARD_FACING</options>
+    </param>
+    <param name="SENS_EN_LL40LS" recordSha256="3785074b074d2db2f9dd8a1cfb577e6cb6949a448343131b357777d11415eefb" units="">
+      <english>Lidar-Lite (LL40LS)</english>
+      <chinese>Lidar-Lite（LL40LS）激光测距仪。</chinese>
+      <options>0 2
+0: Disabled
+1: PWM
+2: I2C</options>
+    </param>
+    <param name="SENS_EN_MS4525DO" recordSha256="250d20fe15e774497c70029416f5a857bb2f02d29175e185f480ad051cf99797" units="">
+      <english>TE MS4525DO differential pressure sensor (external I2C)</english>
+      <chinese>TE MS4525DO 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_MS5525DS" recordSha256="ce20e32db0d14962ef8dc04d8359146cedd5822301a3c5a01e146f9c43dfb095" units="">
+      <english>TE MS5525DSO differential pressure sensor (external I2C)</english>
+      <chinese>TE MS5525DSO 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_PAA3905" recordSha256="6d31bee8d4e04faa808f3672b71f7c1bf7bc56a3bf5297ec84a42f415b41219a" units="">
+      <english>PAA3905 Optical Flow</english>
+      <chinese>PAA3905 光流传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_PAW3902" recordSha256="0f2193c3f354dd1e668954386bfb1d826bee6084fff2da45ac3df6495c19ff82" units="">
+      <english>PAW3902/PAW3903 Optical Flow</english>
+      <chinese>PAW3902／PAW3903 光流传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_PMW3901" recordSha256="91569039222d046496ac6e1fc46f267d93e9a6120d84d95f5bd8714514d0c85c" units="">
+      <english>PMW3901 Optical Flow</english>
+      <chinese>PMW3901 光流传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_PX4FLOW" recordSha256="af3b7b7632db6de15596625262714d6b848c4a88171b0dfc200e013e30a55d59" units="">
+      <english>PX4 Flow Optical Flow</english>
+      <chinese>PX4 Flow 光流传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_SDP3X" recordSha256="1edc056367abcbd2925f5f794db84f8be2e98bf77c5895159e3f0f0486082182" units="">
+      <english>Sensirion SDP3X differential pressure sensor (external I2C)</english>
+      <chinese>Sensirion SDP3X 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_SF0X" recordSha256="515817fa1d3c39a556fa25559f93cbb8fba85efbfb72e7d023e955622448e0fc" units="">
+      <english>Lightware Laser Rangefinder hardware model (serial)</english>
+      <chinese>Lightware 激光测距仪的硬件型号（串口）。</chinese>
+      <options>1: SF02
+2: SF10/a
+3: SF10/b
+4: SF10/c
+5: SF11/c
+6: SF30/b
+7: SF30/c
+8: LW20/c</options>
+    </param>
+    <param name="SENS_EN_SF1XX" recordSha256="a948e2fc1af0ccbb51ae18a7fabc75477fe0a016b8a0020d75d1ad01204bae42" units="">
+      <english>Lightware SF1xx/SF20/LW20 laser rangefinder (i2c)</english>
+      <chinese>Lightware SF1xx／SF20／LW20 激光测距仪（I2C）。</chinese>
+      <options>0 6
+0: Disabled
+1: SF10/a
+2: SF10/b
+3: SF10/c
+4: SF11/c
+5: SF/LW20/b
+6: SF/LW20/c
+7: SF/LW30/d</options>
+    </param>
+    <param name="SENS_EN_TF02PRO" recordSha256="0c9f47175f7cb7857d3cc37e84e136b90f91f1090ac4e876e90a7482a9d739f3" units="">
+      <english>TF02 Pro Distance Sensor (i2c)</english>
+      <chinese>TF02 Pro 测距传感器（I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_TRANGER" recordSha256="700628cae0f14f00037ae743d8a1580acdaf596f0ac6fd5f3a544f309460c20b" units="">
+      <english>TeraRanger Rangefinder (i2c)</english>
+      <chinese>TeraRanger 测距仪（I2C）。</chinese>
+      <options>0 3
+0: Disabled
+1: Autodetect
+2: TROne
+3: TREvo60m
+4: TREvo600Hz
+5: TREvo3m</options>
+    </param>
+    <param name="SENS_EN_VL53L0X" recordSha256="ddacb70d0b43149b6e7e75e24444fcc7894e4e9e60d1d7c578d982a2a82ccea9" units="">
+      <english>VL53L0X Distance Sensor</english>
+      <chinese>VL53L0X 测距传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_VL53L1X" recordSha256="476fb556f7909407f11cf90b48da0971ae835fc9b648d897dabb502853fef090" units="">
+      <english>VL53L1X Distance Sensor</english>
+      <chinese>VL53L1X 测距传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EXT_I2C_PRB" recordSha256="0b5f2143da0cbf59efb896d0331f462aee70130868c9b2710f3cc7bf13bdfcbe" units="">
+      <english>Probe for optional external I2C devices.</english>
+      <chinese>探测可选的外部 I2C 设备。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_FLOW_RATE" recordSha256="975d446a382227ce26f9b9cecd65453276faf920f069ccaf3caf4f4fc14a0912" units="Hz">
+      <english>Optical flow data maximum publication rate. This is an upper bound, actual optical flow data rate is still dependent on the sensor.</english>
+      <chinese>光流数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_FLOW_ROT" recordSha256="fad560e99f9a5b62268f16baacfd003c03ae0a2d9ac653dd739adeaa733ca45f" units="">
+      <english>This parameter defines the yaw rotation of the optical flow relative to the vehicle body frame. Zero rotation is defined as X on flow board pointing towards front of vehicle.</english>
+      <chinese>光流板相对于机体坐标系的偏航安装角。光流板 X 轴朝向机体前方时，角度为零。</chinese>
+      <options>0: No rotation
+1: Yaw 45°
+2: Yaw 90°
+3: Yaw 135°
+4: Yaw 180°
+5: Yaw 225°
+6: Yaw 270°
+7: Yaw 315°</options>
+    </param>
+    <param name="SENS_FLOW_SCALE" recordSha256="4de230920cadf79d01845c657f23d37b0d85f8395a50fca5c9910d8961426df4" units="">
+      <english>Optical flow scale factor</english>
+      <chinese>光流比例系数。</chinese>
+      <options>0.5 1.5</options>
+    </param>
+    <param name="SENS_INT_BARO_EN" recordSha256="afffb12f9e6f171bebb0f290971879a6d9d2022f180f01393f8ede4a1c340f10" units="">
+      <english>For systems with an external barometer, this should be set to false to make sure that the external is used.</english>
+      <chinese>已接入外部气压计时，关闭内部气压计可确保系统使用外部气压计。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_MAG_RATE" recordSha256="47acf49eac50caa5b4793c896eb56cd6d3bd7dae0215fcb22dbc73b5f1ac0593" units="Hz">
+      <english>Magnetometer data maximum publication rate. This is an upper bound, actual magnetometer data rate is still dependent on the sensor.</english>
+      <chinese>磁力计数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_SF0X_CFG" recordSha256="0b08c954ea5d654b209e63c42f67041f8cbea1b1c7b751f098a850bc53460fde" units="">
+      <english>Configure on which serial port to run Lightware Laser Rangefinder (serial).</english>
+      <chinese>选择串口型 Lightware 激光测距仪使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SENS_TFLOW_CFG" recordSha256="35a22041bdbd14a826c1203027d41f0289c71387a8c070840f4bed04cc3c4c30" units="">
+      <english>Configure on which serial port to run ThoneFlow-3901U optical flow sensor.</english>
+      <chinese>选择 ThoneFlow-3901U 光流传感器使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SENS_TFMINI_CFG" recordSha256="02012359f196e826b7d07f63624c6590bc0c819e792a1b7def76a97daa516d5e" units="">
+      <english>Configure on which serial port to run Benewake TFmini Rangefinder.</english>
+      <chinese>选择 Benewake TFmini 测距仪使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SENS_TFMINI_HW" recordSha256="3502cce504d380be29d3d601fa5d11946b65a92f0c58714bd321ed6e0a86ca15" units="">
+      <english>Models differ in range and FoV.</english>
+      <chinese>不同型号的测距范围和视场角不同。</chinese>
+      <options>1 3
+1: TFMINI
+2: ISTRA24
+3: ISTRA24_100m</options>
+    </param>
+    <param name="SENS_ULAND_CFG" recordSha256="1cd706dd90de589e70229a3b2b97e122232939effaf9d9058851b27d2b34cc78" units="">
+      <english>Configure on which serial port to run uLanding Radar.</english>
+      <chinese>选择 uLanding 雷达使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SENS_VN_CFG" recordSha256="cec9ae68636499ccfc02b2965f58c4ffbb0cdd648587836e2ad7c6b5a8908550" units="">
+      <english>Configure on which serial port to run VectorNav (VN-100, VN-200, VN-300).</english>
+      <chinese>选择 VectorNav（VN-100、VN-200、VN-300）使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
     </param>
   </release>
   <release tag="v1.16.2" git="54f0455ffcd755534539a7cf33a09a20bf71d29d" target="px4_fmu-v6x_default" versionCode="17826559" vendorId="12677" productId="53" boardVersion="53" generalCrc="2464412558" parameterCrc="3642004195" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.2/px4_fmu-v6x_default.px4" metadataSha256="d62b945690588f361296b95161b76f3929360a2dd7cd65164bd1db85b8095347">
@@ -26907,6 +28316,197 @@ bit 5: Enable I2C output protocol RTCM3X</options>
       <chinese>磁力计温度补偿。</chinese>
       <options>0: Disabled
 1: Enabled</options>
+    </param>
+    <param name="SENS_BARO_QNH" recordSha256="f2e0ac3c7591c0409a0dffb5e4dc32f28b90547444157cbe526a153c810a3d65" units="hPa">
+      <english>QNH for barometer</english>
+      <chinese>气压计使用的海平面修正气压（QNH）。</chinese>
+      <options>500.0 1500.0</options>
+    </param>
+    <param name="SENS_BARO_RATE" recordSha256="6a4c307d6d898e7641e12ea41a2f562fe2cd36d0c3b98f63598b5a0d6c42219a" units="Hz">
+      <english>Barometric air data maximum publication rate. This is an upper bound, actual barometric data rate is still dependent on the sensor.</english>
+      <chinese>气压数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_CM8JL65_CFG" recordSha256="4a9932a0b2be203f9cff9c465be19e57a9dd5a4e5499ffc90da6517fb18ec8fd" units="">
+      <english>Configure on which serial port to run Lanbao PSK-CM8JL65-CC5.</english>
+      <chinese>选择 Lanbao PSK-CM8JL65-CC5 测距仪使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2</options>
+    </param>
+    <param name="SENS_CM8JL65_R_0" recordSha256="ee1f4d5685081bc14e3448348ab6b61ccb99ceeaedbdcb0708cdd7d3f48109e4" units="">
+      <english>Distance Sensor Rotation as MAV_SENSOR_ORIENTATION enum</english>
+      <chinese>测距传感器的安装方向，使用 MAV_SENSOR_ORIENTATION 枚举。</chinese>
+      <options>0: ROTATION_FORWARD_FACING
+2: ROTATION_RIGHT_FACING
+4: ROTATION_BACKWARD_FACING
+6: ROTATION_LEFT_FACING
+24: ROTATION_UPWARD_FACING
+25: ROTATION_DOWNWARD_FACING</options>
+    </param>
+    <param name="SENS_EN_LL40LS" recordSha256="3785074b074d2db2f9dd8a1cfb577e6cb6949a448343131b357777d11415eefb" units="">
+      <english>Lidar-Lite (LL40LS)</english>
+      <chinese>Lidar-Lite（LL40LS）激光测距仪。</chinese>
+      <options>0 2
+0: Disabled
+1: PWM
+2: I2C</options>
+    </param>
+    <param name="SENS_EN_MS4525DO" recordSha256="250d20fe15e774497c70029416f5a857bb2f02d29175e185f480ad051cf99797" units="">
+      <english>TE MS4525DO differential pressure sensor (external I2C)</english>
+      <chinese>TE MS4525DO 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_MS5525DS" recordSha256="ce20e32db0d14962ef8dc04d8359146cedd5822301a3c5a01e146f9c43dfb095" units="">
+      <english>TE MS5525DSO differential pressure sensor (external I2C)</english>
+      <chinese>TE MS5525DSO 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_SDP3X" recordSha256="1edc056367abcbd2925f5f794db84f8be2e98bf77c5895159e3f0f0486082182" units="">
+      <english>Sensirion SDP3X differential pressure sensor (external I2C)</english>
+      <chinese>Sensirion SDP3X 差压传感器（外部 I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_SF0X" recordSha256="515817fa1d3c39a556fa25559f93cbb8fba85efbfb72e7d023e955622448e0fc" units="">
+      <english>Lightware Laser Rangefinder hardware model (serial)</english>
+      <chinese>Lightware 激光测距仪的硬件型号（串口）。</chinese>
+      <options>1: SF02
+2: SF10/a
+3: SF10/b
+4: SF10/c
+5: SF11/c
+6: SF30/b
+7: SF30/c
+8: LW20/c</options>
+    </param>
+    <param name="SENS_EN_SF1XX" recordSha256="a948e2fc1af0ccbb51ae18a7fabc75477fe0a016b8a0020d75d1ad01204bae42" units="">
+      <english>Lightware SF1xx/SF20/LW20 laser rangefinder (i2c)</english>
+      <chinese>Lightware SF1xx／SF20／LW20 激光测距仪（I2C）。</chinese>
+      <options>0 6
+0: Disabled
+1: SF10/a
+2: SF10/b
+3: SF10/c
+4: SF11/c
+5: SF/LW20/b
+6: SF/LW20/c
+7: SF/LW30/d</options>
+    </param>
+    <param name="SENS_EN_TF02PRO" recordSha256="0c9f47175f7cb7857d3cc37e84e136b90f91f1090ac4e876e90a7482a9d739f3" units="">
+      <english>TF02 Pro Distance Sensor (i2c)</english>
+      <chinese>TF02 Pro 测距传感器（I2C）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_TRANGER" recordSha256="700628cae0f14f00037ae743d8a1580acdaf596f0ac6fd5f3a544f309460c20b" units="">
+      <english>TeraRanger Rangefinder (i2c)</english>
+      <chinese>TeraRanger 测距仪（I2C）。</chinese>
+      <options>0 3
+0: Disabled
+1: Autodetect
+2: TROne
+3: TREvo60m
+4: TREvo600Hz
+5: TREvo3m</options>
+    </param>
+    <param name="SENS_EN_VL53L0X" recordSha256="ddacb70d0b43149b6e7e75e24444fcc7894e4e9e60d1d7c578d982a2a82ccea9" units="">
+      <english>VL53L0X Distance Sensor</english>
+      <chinese>VL53L0X 测距传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_VL53L1X" recordSha256="476fb556f7909407f11cf90b48da0971ae835fc9b648d897dabb502853fef090" units="">
+      <english>VL53L1X Distance Sensor</english>
+      <chinese>VL53L1X 测距传感器。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EXT_I2C_PRB" recordSha256="0b5f2143da0cbf59efb896d0331f462aee70130868c9b2710f3cc7bf13bdfcbe" units="">
+      <english>Probe for optional external I2C devices.</english>
+      <chinese>探测可选的外部 I2C 设备。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_FLOW_RATE" recordSha256="975d446a382227ce26f9b9cecd65453276faf920f069ccaf3caf4f4fc14a0912" units="Hz">
+      <english>Optical flow data maximum publication rate. This is an upper bound, actual optical flow data rate is still dependent on the sensor.</english>
+      <chinese>光流数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_FLOW_ROT" recordSha256="fad560e99f9a5b62268f16baacfd003c03ae0a2d9ac653dd739adeaa733ca45f" units="">
+      <english>This parameter defines the yaw rotation of the optical flow relative to the vehicle body frame. Zero rotation is defined as X on flow board pointing towards front of vehicle.</english>
+      <chinese>光流板相对于机体坐标系的偏航安装角。光流板 X 轴朝向机体前方时，角度为零。</chinese>
+      <options>0: No rotation
+1: Yaw 45°
+2: Yaw 90°
+3: Yaw 135°
+4: Yaw 180°
+5: Yaw 225°
+6: Yaw 270°
+7: Yaw 315°</options>
+    </param>
+    <param name="SENS_FLOW_SCALE" recordSha256="4de230920cadf79d01845c657f23d37b0d85f8395a50fca5c9910d8961426df4" units="">
+      <english>Optical flow scale factor</english>
+      <chinese>光流比例系数。</chinese>
+      <options>0.5 1.5</options>
+    </param>
+    <param name="SENS_INT_BARO_EN" recordSha256="afffb12f9e6f171bebb0f290971879a6d9d2022f180f01393f8ede4a1c340f10" units="">
+      <english>For systems with an external barometer, this should be set to false to make sure that the external is used.</english>
+      <chinese>已接入外部气压计时，关闭内部气压计可确保系统使用外部气压计。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_MAG_RATE" recordSha256="47acf49eac50caa5b4793c896eb56cd6d3bd7dae0215fcb22dbc73b5f1ac0593" units="Hz">
+      <english>Magnetometer data maximum publication rate. This is an upper bound, actual magnetometer data rate is still dependent on the sensor.</english>
+      <chinese>磁力计数据的最大发布频率。该值为上限，实际发布频率仍取决于传感器。</chinese>
+      <options>1.0 200.0</options>
+    </param>
+    <param name="SENS_SF0X_CFG" recordSha256="84f24479e9b8c3b69a1a450854132094ea0695a2d7475409a8c59b91557dc766" units="">
+      <english>Configure on which serial port to run Lightware Laser Rangefinder (serial).</english>
+      <chinese>选择串口型 Lightware 激光测距仪使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2</options>
+    </param>
+    <param name="SENS_TFMINI_CFG" recordSha256="8ce47de8d6c09ae8cf764f07a65d2db7c7229ee053e2400404e724d70115f9fb" units="">
+      <english>Configure on which serial port to run Benewake TFmini Rangefinder.</english>
+      <chinese>选择 Benewake TFmini 测距仪使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2</options>
+    </param>
+    <param name="SENS_TFMINI_HW" recordSha256="3502cce504d380be29d3d601fa5d11946b65a92f0c58714bd321ed6e0a86ca15" units="">
+      <english>Models differ in range and FoV.</english>
+      <chinese>不同型号的测距范围和视场角不同。</chinese>
+      <options>1 3
+1: TFMINI
+2: ISTRA24
+3: ISTRA24_100m</options>
+    </param>
+    <param name="SENS_ULAND_CFG" recordSha256="5020d6a922e3405689c996a7ed32f6a6a4fdee53d990a3cff4a4f671cdf2a80f" units="">
+      <english>Configure on which serial port to run uLanding Radar.</english>
+      <chinese>选择 uLanding 雷达使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2</options>
     </param>
   </release>
 </px4ParameterDescriptions>
