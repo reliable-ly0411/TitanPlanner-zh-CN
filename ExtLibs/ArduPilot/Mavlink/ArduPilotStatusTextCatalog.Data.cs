@@ -167,6 +167,7 @@ namespace MissionPlanner
                 [(Family.Copter, 0x04080000u, "373b86e8")] = 156, // MissionPlanner Linux/ARM SITL 4.8.0-dev
                 [(Family.Plane, 0x04080000u, "373b86e8")] = 157, // MissionPlanner Linux/ARM SITL 4.8.0-dev
                 [(Family.Rover, 0x04080000u, "373b86e8")] = 158, // MissionPlanner Linux/ARM SITL 4.8.0-dev
+                [(Family.Sub, 0x040500ffu, "03c12698")] = 159, // ArduSub stable-4.5.0 CubeOrange archive
             };
 
         private static StatusRule[][] CreateRules()
@@ -777,7 +778,7 @@ namespace MissionPlanner
             var builds266 = new[] { 157 };
             var builds267 = new[] { 158 };
             var builds268 = new[] { 43, 44, 45, 47, 48, 81, 82, 83, 84, 85, 86, 109, 110, 111, 112, 113, 114, 115, 116, 130, 131, 132, 133, 142, 143, 144, 145, 146, 147, 148, 149 };
-            var builds269 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 125, 126, 127, 128, 130, 131, 132, 133 };
+            var builds269 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 125, 126, 127, 128, 130, 131, 132, 133, 159 };
             return new[]
             {
                 new[]

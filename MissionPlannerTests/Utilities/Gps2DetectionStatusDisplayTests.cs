@@ -3377,6 +3377,23 @@ namespace MissionPlannerTests.Utilities
         });
 
         [TestMethod]
+        public void Sub450SoloNoticeMatchesThePublishedArchiveIdentity() => InCulture("zh-CN", () =>
+        {
+            const string raw = "GoPro in Solo gimbal detected";
+            var cases = new[]
+            {
+                (raw, (byte)5, (byte)1, "检测到 Solo 云台中的 GoPro"),
+                (raw, (byte)5, (byte)42, (string)null),
+                ("GoPro in Solo gimbal detecte", (byte)5, (byte)1, (string)null),
+            };
+            var original = new[] { (raw, (byte)5, (byte)1, (string)null) };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040500ff, "03c12698", cases);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040500ff, "cb15fd0a", original);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x04050080, "03c12698", original);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040500ff, "03c12698", original);
+        });
+
+        [TestMethod]
         public void PlaneRcFailsafeKeepsTheFirmwareModeAndWarningInMessagesOnly() => InCulture("zh-CN", () =>
         {
             const string on = "Throttle failsafe on";
