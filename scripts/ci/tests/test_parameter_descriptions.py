@@ -116,9 +116,31 @@ class FormalBundlePackingTests(unittest.TestCase):
 
 
 class ParameterCatalogTests(unittest.TestCase):
-    def setUp(self):
-        self.catalog = json.loads((ROOT / 'localization/zh-Hans/parameter-translations.json').read_text(encoding='utf-8'))
-        self.bundle = catalog_module.read_formal_bundle()
+    @classmethod
+    def setUpClass(cls):
+        # Reuse the parsed read-only inputs. Mutation tests load or copy their own input.
+        cls.catalog = json.loads((ROOT / 'localization/zh-Hans/parameter-translations.json').read_text(encoding='utf-8'))
+        cls.bundle = catalog_module.read_formal_bundle()
+        fixture = Path(__file__).with_name('fixtures') / 'parameter_expanded_review.json'
+        cls.expanded_review = json.loads(fixture.read_text(encoding='utf-8'))['groups']
+
+    def original_review_records(self, group, release, records):
+        """Check both source-verified scopes before applying the original targeted assertions."""
+        scope = f"{release.get('family')}/{release.get('version')}"
+        expected = self.expanded_review[group][scope]
+        added_keys = set(expected['additionalKeys'])
+        self.assertLessEqual(added_keys, records.keys(), (group, scope))
+        original_records = {key: record for key, record in records.items() if key not in added_keys}
+        added_records = {key: records[key] for key in added_keys}
+
+        for selected, digest in ((original_records, expected['existingFingerprintSet']),
+                                 (added_records, expected['additionalFingerprintSet'])):
+            fingerprints = '\n'.join(
+                f'{key}:{catalog_module.record_fingerprint(record)}'
+                for key, record in sorted(selected.items())
+            )
+            self.assertEqual(digest, catalog_module.sha(fingerprints), (group, scope))
+        return original_records
 
     def test_committed_resource_is_current_and_scoped(self):
         self.assertTrue(catalog_module.generated_matches((ROOT / 'localization/parameters/zh-CN.xml').read_bytes(), catalog_module.resource(self.catalog, self.bundle)))
@@ -317,8 +339,15 @@ class ParameterCatalogTests(unittest.TestCase):
         for field in ('version', 'sourceUrl', 'sourceSha256', 'gitSha'):
             self.assertEqual(snapshot.get(field), source[field])
         self.assertEqual(source['gitSha'], snapshot.find('paramfile/firmware').get('git_sha'))
-        reused = sum(n['family'] == 'Rover' and '4.6.3' in n['versions'] for n in self.catalog['descriptionReuse'])
-        self.assertEqual(len(rover) + reused, source['parameters'])
+        records = catalog_module.records_by_key(snapshot.find('paramfile'))
+        authored = {note['parameter'] for note in rover}
+        reused = [note['parameter'] for note in self.catalog['descriptionReuse']
+                  if note['family'] == 'Rover' and '4.6.3' in note['versions']]
+        self.assertEqual(len(rover), len(authored))
+        self.assertCountEqual([*authored, *reused], records.keys())
+        self.assertEqual(source['parameters'], sum(map(len, records.values())))
+        self.assertTrue(all(catalog_module.equivalent_record(definitions) is not None
+                            for definitions in records.values()))
 
     def test_tracker_slice_is_pinned_to_reviewed_statistics_device_ids_and_telemetry(self):
         release = self.bundle.find("release[@family='Tracker'][@version='4.7.1']")
@@ -332,25 +361,18 @@ class ParameterCatalogTests(unittest.TestCase):
         option_keys = {f'MAV{channel}_OPTIONS' for channel in range(1, 33)}
         link_keys = {'MAV_SYSID', 'MAV_GCS_SYSID', 'MAV_GCS_SYSID_HI', 'MAV_OPTIONS', 'GCS_PID_MASK'}
         authored_keys = {'STAT_BOOTCNT', 'STAT_RUNTIME', 'STAT_FLTCNT', 'STAT_FLTTIME'} | rate_keys | option_keys | link_keys
-        battery_keys = {key for key in params if re.fullmatch(r'BATT\d*_.+', key)}
-        self.assertEqual(281, len(battery_keys))
-        servo_keys = {key for key in params if key.startswith('SERVO')}
-        self.assertEqual(186, len(servo_keys))
-        ins_keys = {key for key in params if re.fullmatch(r'INS\d*_.+', key)}
-        self.assertEqual(232, len(ins_keys))
-        self.assertTrue(INS_DEVICE_ID_KEYS <= ins_keys)
-        attitude_keys = {key for key in params if key.startswith(('AHRS_', 'EK3_SRC'))}
-        self.assertEqual(33, len(attitude_keys))
-        compass_keys = {key for key in params if key.startswith('COMPASS_')}
-        self.assertEqual(78, len(compass_keys))
-        gps_keys = {key for key in params if re.fullmatch(r'GPS\d*_.+', key)}
-        self.assertEqual(41, len(gps_keys))
-        can_keys = {key for key in params if key.startswith('CAN_')}
-        self.assertEqual(105, len(can_keys))
-        rc_keys = {key for key in params if re.fullmatch(r'RC[0-9]*_.+', key)}
-        self.assertEqual(99, len(rc_keys))
-        self.assertTrue(authored_keys | ins_keys | battery_keys | servo_keys | attitude_keys | compass_keys | gps_keys | can_keys | rc_keys
-                        <= params.keys())
+        reviewed_groups = (
+            ('battery', r'BATT\d*_.+', 281), ('servo', r'SERVO.*', 186),
+            ('ins', r'INS\d*_.+', 232), ('attitude', r'(AHRS_|EK3_SRC).*', 33),
+            ('compass', r'COMPASS_.*', 78), ('gps', r'GPS\d*_.+', 41),
+            ('can', r'CAN_.*', 105), ('rc', r'RC[0-9]*_.+', 99),
+        )
+        for group, pattern, historical_count in reviewed_groups:
+            records = {key: record for key, record in params.items() if re.fullmatch(pattern, key)}
+            historical = self.original_review_records(group, release, records)
+            self.assertEqual(historical_count, len(historical), group)
+        self.assertTrue(INS_DEVICE_ID_KEYS <= params.keys())
+        self.assertTrue(authored_keys <= params.keys())
         self.assertEqual('SCHED_DEBUG', params['SCHED_DEBUG'].get('name'))
         for name in option_keys:
             self.assertEqual(['0', '1', '2', '3'],
@@ -419,9 +441,10 @@ class ParameterCatalogTests(unittest.TestCase):
                 params = {p.get('name'): p for p in release.iter('param') if re.fullmatch(r'BATT\d*_.+', p.get('name'))}
                 scoped = {n['parameter']: n for n in notes if n['family'] == family and version in n['versions']
                           and re.fullmatch(r'BATT\d*_.+', n['parameter'])}
-                self.assertEqual(281, len(params))
                 self.assertEqual(params.keys(), scoped.keys())
                 self.assertTrue(all(n['field'] == 'Description' for n in scoped.values()))
+                params = self.original_review_records('battery', release, params)
+                self.assertEqual(281, len(params))
                 self.assertFalse({'BATT_IDX', 'BATT_WATT_MAX', 'BATT2_VOLT_MULT'} & scoped.keys())
                 for channel in ('BATT', 'BATT2', 'BATT9'):
                     capacity = params[f'{channel}_CAPACITY']
@@ -455,10 +478,11 @@ class ParameterCatalogTests(unittest.TestCase):
                           if p.get('name').rsplit(':', 1)[-1].startswith('SERVO')}
                 descriptions = {n['parameter'] for n in notes if n['family'] == family and version in n['versions']
                                 and n['field'] == 'Description' and n['parameter'].startswith('SERVO')}
-                self.assertEqual(184 if family == 'Rover' else 186, len(params))
                 self.assertEqual(params.keys(), descriptions)
-                self.assertTrue(core <= descriptions)
-                self.assertFalse({'SERVO_VOLZ_MASK', 'SERVO_BLH_TEST'} & descriptions)
+                params = self.original_review_records('servo', release, params)
+                self.assertEqual(184 if family == 'Rover' else 186, len(params))
+                self.assertTrue(core <= params.keys())
+                self.assertFalse({'SERVO_VOLZ_MASK', 'SERVO_BLH_TEST'} & params.keys())
                 for channel in range(1, 33):
                     function = params[f'SERVO{channel}_FUNCTION']
                     options = {v.get('code'): v.text for v in function.findall('values/value')}
@@ -489,6 +513,7 @@ class ParameterCatalogTests(unittest.TestCase):
                 release = self.bundle.find(f"release[@family='{family}'][@version='{version}']")
                 records = {record.get('name'): record for record in release.iter('param')
                            if re.fullmatch(r'INS\d*_.+', record.get('name'))}
+                records = self.original_review_records('ins', release, records)
                 self.assertEqual(232, len(records))
                 self.assertTrue(held.isdisjoint(records))
                 fingerprints = {key: catalog_module.record_fingerprint(record) for key, record in records.items()}
@@ -512,6 +537,7 @@ class ParameterCatalogTests(unittest.TestCase):
                 release = self.bundle.find(f"release[@family='{family}'][@version='{version}']")
                 records = {record.get('name'): record for record in release.iter('param')
                            if record.get('name').startswith(('AHRS_', 'EK3_SRC'))}
+                records = self.original_review_records('attitude', release, records)
                 self.assertEqual(33, len(records))
                 self.assertTrue(held.isdisjoint(records))
                 self.assertEqual(expected_sources | {'EK3_SRC_OPTIONS'}, {k for k in records if k.startswith('EK3_SRC')})
@@ -533,6 +559,7 @@ class ParameterCatalogTests(unittest.TestCase):
             for version in versions:
                 release = self.bundle.find(f"release[@family='{family}'][@version='{version}']")
                 records = {p.get('name'): p for p in release.iter('param') if p.get('name').startswith('COMPASS_')}
+                records = self.original_review_records('compass', release, records)
                 self.assertEqual(78, len(records))
                 self.assertTrue(held.isdisjoint(records))
                 for suffix in ('', '2', '3', '4', '5', '6', '7', '8'):
@@ -557,6 +584,7 @@ class ParameterCatalogTests(unittest.TestCase):
             for version in versions:
                 release = self.bundle.find(f"release[@family='{family}'][@version='{version}']")
                 records = {p.get('name'): p for p in release.iter('param') if re.fullmatch(r'GPS\d*_.+', p.get('name'))}
+                records = self.original_review_records('gps', release, records)
                 self.assertEqual(41, len(records))
                 for legacy in ('GPS_MB1', 'GPS_MB2'):
                     self.assertEqual('m', records[f'{legacy}_OFS_X'].findtext("field[@name='Units']"))
@@ -582,6 +610,7 @@ class ParameterCatalogTests(unittest.TestCase):
             for version in versions:
                 release = self.bundle.find(f"release[@family='{family}'][@version='{version}']")
                 records = {p.get('name'): p for p in release.iter('param') if p.get('name').startswith('CAN_')}
+                records = self.original_review_records('can', release, records)
                 self.assertEqual(105, len(records))
                 self.assertTrue(held.isdisjoint(records))
                 for n in (1, 2, 3):
@@ -617,6 +646,7 @@ class ParameterCatalogTests(unittest.TestCase):
                 records = {p.get('name'): p for p in release.iter('param')
                            if re.fullmatch(r'(RC[0-9]*|RSSI)_.+', p.get('name'))}
                 expected = common | (rover_rssi | {'RC_FS_TIMEOUT'} if family == 'Rover' else set())
+                records = self.original_review_records('rc', release, records)
                 self.assertEqual(expected, set(records))
                 for n in range(1, 17):
                     option = records[f'RC{n}_OPTION']
@@ -651,11 +681,16 @@ class ParameterCatalogTests(unittest.TestCase):
                        and not is_display_or_log_help_key(r.get('name').rsplit(':', 1)[-1])
                        and not re.match(r'(?:RC[\d_]|SERVO|SERIAL|BATT|FS_|ARMING_|OSD_|RNGFND|TEMP\d)', r.get('name').rsplit(':', 1)[-1])}
             readonly = {k: r for k, r in records.items() if r.findtext("field[@name='ReadOnly']") == 'True'}
-            self.assertEqual(reviewed_counts[v], len(readonly))
+            historical = self.original_review_records('read-only', release, readonly)
+            self.assertEqual(reviewed_counts[v], len(historical))
             self.assertNotIn('STAT_RESET', readonly)
             selected, held = pairs if v == '4.5.7' else pairs[::-1]
-            self.assertTrue(set(selected) <= readonly.keys())
-            self.assertFalse(set(held) & readonly.keys())
+            self.assertTrue(set(selected) <= historical.keys())
+            self.assertFalse(set(held) & historical.keys())
+            if v == '4.5.7':
+                self.assertTrue(set(held).isdisjoint(readonly))
+            else:
+                self.assertLessEqual(set(held), readonly.keys())
             for key, record in readonly.items():
                 notes = [n for n in self.catalog['translations'] if n['family'] == 'Copter'
                          and n['parameter'] == key and v in n['versions']]
@@ -673,10 +708,12 @@ class ParameterCatalogTests(unittest.TestCase):
             authored = {n['parameter'] for n in self.catalog['translations'] if n['family'] == 'Plane' and v in n['versions']}
             selected = {r.get('name'): r for r in release.iter('param')
                         if r.get('name') in authored and r.findtext("field[@name='ReadOnly']") == 'True'}
-            self.assertEqual(expected[v], len(selected))
-            self.assertIn('BARO1_DEVID', selected)
-            self.assertEqual(v == '4.7.1', 'ARSPD3_DEVID' in selected)
-            self.assertEqual(v == '4.5.7', 'GPS_CAN_NODEID1' in selected)
+            historical = self.original_review_records('read-only', release, selected)
+            self.assertEqual(expected[v], len(historical))
+            self.assertIn('BARO1_DEVID', historical)
+            self.assertEqual(v == '4.7.1', 'ARSPD3_DEVID' in historical)
+            self.assertEqual(v == '4.5.7', 'GPS_CAN_NODEID1' in historical)
+            self.assertTrue({'GPS_CAN_NODEID1', 'GPS_CAN_NODEID2'} <= selected.keys())
             self.assertNotIn('STAT_RESET', selected)
             for key, record in selected.items():
                 notes = [n for n in self.catalog['translations'] if n['family'] == 'Plane'
@@ -975,9 +1012,10 @@ class ParameterCatalogTests(unittest.TestCase):
             catalog_module.resource(catalog, bundle)
 
     def test_duplicate_scope_requires_review(self):
-        self.catalog['translations'].append(self.catalog['translations'][0])
+        translations = [*self.catalog['translations'], self.catalog['translations'][0]]
+        catalog = dict(self.catalog, translations=translations)
         with self.assertRaises(ValueError):
-            catalog_module.resource(self.catalog, self.bundle)
+            catalog_module.resource(catalog, self.bundle)
 
     def test_stock_ui_dispatch_and_overlay_are_strictly_scoped(self):
         view = (ROOT / 'GCSViews/ConfigurationView/ConfigRawParams.cs').read_text(encoding='utf-8')
