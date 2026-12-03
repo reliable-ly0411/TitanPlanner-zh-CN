@@ -4197,8 +4197,20 @@ internal static class Program
             Check(pwmFailsafe.Units == "us" && pwmFailsafe.Options == "0 2150" &&
                 pwmFailsafe.SearchText.Contains("电机 900 µs，舵机 1500 µs"),
                 "legacy failsafe help preserves the exact pulse units, range and source values");
-            Check(old.Present("MOT_SLEW_MAX", true) == null && old.Present("PWM_EXTRA_RATE1", true) == null,
-                "legacy records with unresolved output semantics still use English");
+            var slew = old.Present("MOT_SLEW_MAX", true);
+            var extraRate = old.Present("PWM_EXTRA_RATE1", true);
+            Check(slew.SearchText.Contains("至少需要 x 秒") && slew.Units == "s/(1000*PWM)" &&
+                slew.Options == "Min: 0.0" && slew.Description.Contains("maximum x seconds") == (build.Item1 == 17564671u),
+                "fixed motor slew source disambiguates the historical English without changing the native record");
+            Check(extraRate.SearchText.Contains("PWM EXTRA 1") && extraRate.Units == "Hz" && extraRate.Options == "0 400" &&
+                extraRate.Description.StartsWith(old.Present("PWM_EXTRA_RATE1", false).Description, StringComparison.Ordinal),
+                "extra bank label matches the native parameter and retains its published source text");
+            var acceleration = old.Present("MPC_ACC_HOR_MAX", true);
+            var pitchLimit = old.Present("FW_P_RMAX_NEG", true);
+            Check(acceleration.SearchText.Contains("为 4 时仅用于加速") && acceleration.Units == "m/s^2" &&
+                acceleration.Options == "2.0 15.0", "older multicopter wording keeps the published mode distinctions");
+            Check(pitchLimit.SearchText.Contains("最大下俯角速度") && pitchLimit.Units == "deg/s" && pitchLimit.Options == "0.0 90.0",
+                "fixed-wing nose-down limit uses the record's direction and published range");
             var offset = old.Present("CAL_ACC0_XOFF", true);
             var expectedOffsetUnit = build.Item1 == 17564671u ? "" : "m";
             Check(offset.SearchText.Contains("加速度计") && offset.SearchText.Contains("X 轴偏移量") &&
