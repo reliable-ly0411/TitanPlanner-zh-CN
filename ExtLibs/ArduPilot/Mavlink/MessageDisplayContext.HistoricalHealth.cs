@@ -1364,6 +1364,73 @@ namespace MissionPlanner
                 (6, "Disable transmitting with IRIDIUM mavlink on device /dev/iridium\t"),
                 (6, "Enable transmitting with IRIDIUM mavlink on device /dev/iridium\t"));
 
+            // The commander resolves these variables and macros to a finite set of texts.
+            Add(new uint[] { 0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04 },
+                (2, "Kill-switch engaged\t"),
+                (6, "Kill-switch engaged\t"));
+            Add(new uint[]
+            {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00, 0x010f01, 0x010f02,
+                0x010f03, 0x010f04,
+            },
+                (2, "Preflight: Estimator not using GPS"),
+                (2, "Preflight: GPS Hor Speed Drift too high"),
+                (2, "Preflight: GPS Horizontal Pos Drift too high"),
+                (2, "Preflight: GPS Horizontal Pos Error too high"),
+                (2, "Preflight: GPS PDOP too high"),
+                (2, "Preflight: GPS Speed Accuracy too low"),
+                (2, "Preflight: GPS Vert Speed Drift too high"),
+                (2, "Preflight: GPS Vertical Pos Drift too high"),
+                (2, "Preflight: GPS Vertical Pos Error too high"),
+                (2, "Preflight: GPS fix too low"),
+                (2, "Preflight: Poor GPS Quality"),
+                (2, "Preflight: not enough GPS Satellites"));
+            Add(new uint[]
+            {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00, 0x010f01, 0x010f02,
+                0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002, 0x011100, 0x011200,
+            },
+                (2, "Preflight Fail: Estimator not using GPS"),
+                (2, "Preflight Fail: GPS Hor Speed Drift too high"),
+                (2, "Preflight Fail: GPS Horizontal Pos Drift too high"),
+                (2, "Preflight Fail: GPS Horizontal Pos Error too high"),
+                (2, "Preflight Fail: GPS PDOP too high"),
+                (2, "Preflight Fail: GPS Speed Accuracy too low"),
+                (2, "Preflight Fail: GPS Vert Speed Drift too high"),
+                (2, "Preflight Fail: GPS Vertical Pos Drift too high"),
+                (2, "Preflight Fail: GPS Vertical Pos Error too high"),
+                (2, "Preflight Fail: GPS fix too low"),
+                (2, "Preflight Fail: Poor GPS Quality"),
+                (2, "Preflight Fail: not enough GPS Satellites"),
+                (2, "[cal] calibration cancelled"));
+            Add(new uint[]
+            {
+                0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002,
+                0x011100, 0x011200,
+            },
+                (2, "Kill engaged\t"),
+                (6, "Kill engaged\t"));
+            Add(new uint[] { 0x011000, 0x011001, 0x011002, 0x011100, 0x011200 },
+                (2, "Preflight Fail: GPS signal spoofed"),
+                (4, "Preflight: Estimator not using GPS"),
+                (4, "Preflight: GPS Hor Speed Drift too high"),
+                (4, "Preflight: GPS Horizontal Pos Drift too high"),
+                (4, "Preflight: GPS Horizontal Pos Error too high"),
+                (4, "Preflight: GPS PDOP too high"),
+                (4, "Preflight: GPS Speed Accuracy too low"),
+                (4, "Preflight: GPS Vert Speed Drift too high"),
+                (4, "Preflight: GPS Vertical Pos Drift too high"),
+                (4, "Preflight: GPS Vertical Pos Error too high"),
+                (4, "Preflight: GPS fix too low"),
+                (4, "Preflight: GPS signal spoofed"),
+                (4, "Preflight: Poor GPS Quality"),
+                (4, "Preflight: not enough GPS Satellites"));
+            Add(new uint[] { 0x011200 },
+                (2, "Preflight Fail: GPS signal jammed"),
+                (2, "Preflight Fail: Strong magnetic interference"),
+                (4, "Preflight: GPS signal jammed"),
+                (4, "Preflight: Strong magnetic interference"));
+
             return result;
 
             void Add(uint[] tags, params (byte Severity, string Raw)[] notices)

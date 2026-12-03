@@ -14865,6 +14865,10 @@ Ctrl+O 从文件加载</value>
     <value>紧急停止开关已解除</value>
     <comment>"Kill-switch disengaged\t"</comment>
   </data>
+  <data name="195f2da58109f13a5f0d9266fb9839a55f9bd58b6bea310ef7fd0969a63c4106" xml:space="preserve">
+    <value>紧急停止开关已开启</value>
+    <comment>"Kill-switch engaged\t"</comment>
+  </data>
   <data name="2e834dcc8cca53f00886387eabce86e513418da35424d4cf9257a1324841fd76" xml:space="preserve">
     <value>禁用 IMU 1</value>
     <comment>"KillIMU1"</comment>
@@ -24463,6 +24467,10 @@ VLAN 标记</value>
     <value>预检失败：GPS 定位等级过低</value>
     <comment>"Preflight Fail: GPS fix too low"</comment>
   </data>
+  <data name="e241748da56423331e66c5d2fb0501827ae4bcb230dad6a3bd15d130530eda22" xml:space="preserve">
+    <value>预检失败：GPS 信号受到干扰</value>
+    <comment>"Preflight Fail: GPS signal jammed"</comment>
+  </data>
   <data name="7f8463d97a79a522841d8deb99a1f89e0f858384fed66c80a5592f16376c5e25" xml:space="preserve">
     <value>预检失败：GPS 信号遭欺骗</value>
     <comment>"Preflight Fail: GPS signal spoofed"</comment>
@@ -24787,6 +24795,10 @@ VLAN 标记</value>
     <value>预检提示：GPS 定位等级过低</value>
     <comment>"Preflight: GPS fix too low"</comment>
   </data>
+  <data name="db6cf7ef4e114a744ddc4e9d80e980f9470368307be7bfdd282c0f2a22320c05" xml:space="preserve">
+    <value>预检提示：GPS 信号受到干扰</value>
+    <comment>"Preflight: GPS signal jammed"</comment>
+  </data>
   <data name="4ee6bfae0db0e60d9dbb72ee43c99ad571cdd8079cb196dca61fb67b12e1de64" xml:space="preserve">
     <value>预检提示：GPS 信号遭欺骗</value>
     <comment>"Preflight: GPS signal spoofed"</comment>
@@ -24794,6 +24806,10 @@ VLAN 标记</value>
   <data name="83e41df27426f90cc20e38178850f6c92bc84d9f2559e2186ddca0316abe2f1e" xml:space="preserve">
     <value>预检提示：GPS 信号质量差</value>
     <comment>"Preflight: Poor GPS Quality"</comment>
+  </data>
+  <data name="1d9a9e21430ededf0c8838cbc163969e4f6d96d0c7c0e99b7b6f13cf61b8b128" xml:space="preserve">
+    <value>预检提示：强磁干扰</value>
+    <comment>"Preflight: Strong magnetic interference"</comment>
   </data>
   <data name="54ac501021f193eb81b73755649eb0d7b52abd0d77fdd10b75b87445d82a093d" xml:space="preserve">
     <value>预检提示：GPS 卫星数量不足</value>

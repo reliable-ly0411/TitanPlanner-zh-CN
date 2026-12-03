@@ -1672,6 +1672,63 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void Px4ModernCommanderIndirectDisplayKeepsReleaseTextAndSeverity()
+        {
+            const string cancel = "[cal] calibration cancelled";
+            const string kill = "Kill-switch engaged\t";
+            const string newKill = "Kill engaged\t";
+            const string fix = "Preflight: GPS fix too low";
+            const string jam = "Preflight Fail: GPS signal jammed";
+            const string horizontal = "Preflight Fail: GPS Horizontal Pos Error too high";
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY warning = MAV_SEVERITY.WARNING;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010e00ff, hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 });
+                replay.CompleteStatusText(cancel, critical, 3280);
+                replay.CompleteStatusText(kill, info, 3281);
+                replay.CompleteStatusText(fix, critical, 3282);
+                Assert.AreEqual("[cal] 校准已取消", replay.Suffix(0));
+                Assert.AreEqual("紧急停止开关已开启", replay.Suffix(1));
+                Assert.AreEqual("预检提示：GPS 定位等级过低", replay.Suffix(2));
+
+                replay.CompleteStatusText(newKill, info, 3283);
+                replay.CompleteStatusText(jam, critical, 3284);
+                replay.CompleteStatusText(kill.TrimEnd(), info, 3285);
+                replay.CompleteStatusText(fix, warning, 3286);
+                replay.CompleteStatusText(cancel, critical, 3287, component: 42);
+                for (int i = 3; i <= 6; i++)
+                    Assert.IsNull(replay.Suffix(i));
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                Assert.AreEqual(kill, replay.Receiver.MAVlist[1, 1].cs.messages[1].message);
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.QUADROTOR, version: 0x011200ff,
+                    hash: new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 });
+                replay.CompleteStatusText(newKill, critical, 3288);
+                replay.CompleteStatusText(jam, critical, 3289);
+                replay.CompleteStatusText("Preflight: Strong magnetic interference", warning, 3290);
+                replay.CompleteStatusText(fix, warning, 3291);
+                replay.CompleteStatusText(horizontal, critical, 3292);
+                Assert.AreEqual("电机急停已启用", replay.Suffix(0));
+                Assert.AreEqual("预检失败：GPS 信号受到干扰", replay.Suffix(1));
+                Assert.AreEqual("预检提示：强磁干扰", replay.Suffix(2));
+                Assert.AreEqual("预检提示：GPS 定位等级过低", replay.Suffix(3));
+                Assert.AreEqual("预检失败：GPS 水平位置误差过大", replay.Suffix(4));
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010e00ff, hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb9 });
+                replay.CompleteStatusText(cancel, critical, 3293);
+                Assert.IsNull(replay.Suffix(0));
+            }
+        }
+
+        [TestMethod]
         public void Px4ModernIridiumStatusTranslatesOnlyTheUnambiguousStockDevice()
         {
             const string enabled = "Enable transmitting with IRIDIUM mavlink on device /dev/iridium\t";
