@@ -3896,6 +3896,18 @@ internal static class Program
             Check(canFailsafe.Options == "-1 8191" && canFailsafe.SearchText.Contains("UAVCAN_EC_FUNC1") &&
                 canFailsafe.Description.StartsWith(release.Present("UAVCAN_EC_FAIL1", false).Description, StringComparison.Ordinal),
                 "CAN channel help preserves the original range, function link and English");
+            var vtolPitch = release.Present("VT_PITCH_MIN", true);
+            var flare = release.Present("FW_LND_FLALT", true);
+            var tune = release.Present("FW_AT_START", true);
+            Check(vtolPitch.Units == "deg" && vtolPitch.Options == "-10.0 45.0" &&
+                vtolPitch.SearchText.Contains("启用 VT_FWD_THRUST_EN") &&
+                vtolPitch.Description.StartsWith(release.Present("VT_PITCH_MIN", false).Description, StringComparison.Ordinal),
+                "transition help cites the actual source parameter and keeps the published English");
+            Check(flare.Units == "m" && flare.Options == "Min: 0.0" &&
+                flare.SearchText.Contains("max(FW_LND_FLALT, FW_LND_FL_TIME * |z-velocity|)") &&
+                (item.Item1 == "v1.18.0" ? tune == null :
+                    tune.SearchText.Contains("警告") && tune.Options == "0: Disabled\n1: Enabled"),
+                "landing and autotune notes retain the original formula, warnings and version scope");
             var fence = release.Present("GF_MAX_HOR_DIST", true);
             var rcLoss = release.Present("NAV_RCL_ACT", true);
             var currentOffset = release.Present("MOTFAIL_OFF", true);
