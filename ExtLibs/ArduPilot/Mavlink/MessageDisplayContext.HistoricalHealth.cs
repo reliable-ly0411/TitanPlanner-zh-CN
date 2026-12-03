@@ -1157,6 +1157,48 @@ namespace MissionPlanner
             },
                 (2, "Switching to Guided Course is currently not available\t"));
 
+            Add(new uint[]
+            {
+                0x010000, 0x010001, 0x010100, 0x010101, 0x010102, 0x010103, 0x010200,
+            },
+                (2, "REJECT ALTCTL"),
+                (2, "REJECT AUTO_LOITER"),
+                (2, "REJECT AUTO_RTL"),
+                (2, "REJECT POSCTL"));
+
+            Add(new uint[]
+            {
+                0x010000, 0x010001, 0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301,
+                0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501,
+                0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605, 0x010700,
+                0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802, 0x010900, 0x010901,
+                0x010902, 0x010a00, 0x010a01, 0x010a02, 0x010b00, 0x010b01, 0x010b02, 0x010b03,
+            },
+                (2, "REJECT OFFBOARD"));
+
+            Add(new uint[]
+            {
+                0x010301, 0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500,
+                0x010501, 0x010502, 0x010504, 0x010505,
+            },
+                (2, "REJECT AUTO PAUSE"));
+
+            Add(new uint[]
+            {
+                0x010301, 0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500,
+                0x010501, 0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605,
+                0x010700, 0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802, 0x010900,
+                0x010901, 0x010902, 0x010a00, 0x010a01, 0x010a02, 0x010b00, 0x010b01, 0x010b02,
+                0x010b03,
+            },
+                (2, "REJECT ALTITUDE CONTROL"),
+                (2, "REJECT AUTO HOLD"),
+                (2, "REJECT AUTO LAND"),
+                (2, "REJECT AUTO RTL"),
+                (2, "REJECT AUTO TAKEOFF"),
+                (2, "REJECT POSITION CONTROL"),
+                (2, "REJECT STABILIZED"));
+
             return result;
 
             void Add(uint[] tags, params (byte Severity, string Raw)[] notices)

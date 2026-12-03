@@ -976,6 +976,162 @@ namespace MissionPlanner
                 (2, ExactHistoricalFormat(@"((?=ESC)(?:ESC1 )?(?:ESC2 )?(?:ESC3 )?(?:ESC4 )?(?:ESC5 )?(?:ESC6 )?(?:ESC7 )?(?:ESC8 )?(?:ESC9 )?(?:ESC10 )?(?:ESC11 )?(?:ESC12 )?)offline\. \t"),
                     "{0}offline. \t"),
             }),
+            (new uint[]
+            {
+                0x010602, 0x010603, 0x010604, 0x010605, 0x010700, 0x010701, 0x010702,
+            }, new (byte, Regex, string)[]
+            {
+                (0, ExactHistoricalFormat(@"Accel #([0-2]) fail: ((?= )(?: OFF)?(?: STALE)?(?: TOUT)?(?: ECNT)?(?: EDNST)?)!"),
+                    "Accel #{0} fail: {1}!"),
+                (0, ExactHistoricalFormat(@"Baro #([0-2]) fail: ((?= )(?: OFF)?(?: STALE)?(?: TOUT)?(?: ECNT)?(?: EDNST)?)!"),
+                    "Baro #{0} fail: {1}!"),
+                (0, ExactHistoricalFormat(@"Gyro #([0-2]) fail: ((?= )(?: OFF)?(?: STALE)?(?: TOUT)?(?: ECNT)?(?: EDNST)?)!"),
+                    "Gyro #{0} fail: {1}!"),
+                (0, ExactHistoricalFormat(@"Mag #([0-3]) fail: ((?= )(?: OFF)?(?: STALE)?(?: TOUT)?(?: ECNT)?(?: EDNST)?)!"),
+                    "Mag #{0} fail: {1}!"),
+            }),
+            (new uint[]
+            {
+                0x010703, 0x010800, 0x010801, 0x010802, 0x010900, 0x010901, 0x010902, 0x010a00,
+                0x010a01, 0x010a02,
+            }, new (byte, Regex, string)[]
+            {
+                (0, ExactHistoricalFormat(@"Baro #([0-2]) fail: ((?= )(?: OFF)?(?: STALE)?(?: TIMEOUT)?(?: ERR CNT)?(?: ERR DNST)?)!"),
+                    "Baro #{0} fail: {1}!"),
+            }),
+            (new uint[]
+            {
+                0x010703, 0x010800, 0x010801, 0x010802, 0x010900, 0x010901, 0x010902, 0x010a00,
+                0x010a01, 0x010a02, 0x010b00, 0x010b01, 0x010b02, 0x010b03,
+            }, new (byte, Regex, string)[]
+            {
+                (0, ExactHistoricalFormat(@"Accel #([0-2]) fail: ((?= )(?: OFF)?(?: STALE)?(?: TIMEOUT)?(?: ERR CNT)?(?: ERR DNST)?)!"),
+                    "Accel #{0} fail: {1}!"),
+                (0, ExactHistoricalFormat(@"Gyro #([0-2]) fail: ((?= )(?: OFF)?(?: STALE)?(?: TIMEOUT)?(?: ERR CNT)?(?: ERR DNST)?)!"),
+                    "Gyro #{0} fail: {1}!"),
+                (0, ExactHistoricalFormat(@"Mag #([0-3]) fail: ((?= )(?: OFF)?(?: STALE)?(?: TIMEOUT)?(?: ERR CNT)?(?: ERR DNST)?)!"),
+                    "Mag #{0} fail: {1}!"),
+            }),
+            (new uint[]
+            {
+                0x010c00, 0x010c01, 0x010c02, 0x010c03,
+            }, new (byte, Regex, string)[]
+            {
+                (0, ExactHistoricalFormat(@"Accel #([0-3]) fail: ((?= )(?: OFF)?(?: STALE)?(?: TIMEOUT)?(?: ERR CNT)?(?: ERR DNST)?)!"),
+                    "Accel #{0} fail: {1}!"),
+                (0, ExactHistoricalFormat(@"Gyro #([0-3]) fail: ((?= )(?: OFF)?(?: STALE)?(?: TIMEOUT)?(?: ERR CNT)?(?: ERR DNST)?)!"),
+                    "Gyro #{0} fail: {1}!"),
+                (0, ExactHistoricalFormat(@"MAG #([0-3]) failed: ((?= )(?: OFF)?(?: STALE)?(?: TIMEOUT)?(?: ERR CNT)?(?: ERR DNST)?)!"),
+                    "MAG #{0} failed: {1}!"),
+            }),
+            (new uint[]
+            {
+                0x010d00, 0x010d01, 0x010d02, 0x010d03,
+            }, new (byte, Regex, string)[]
+            {
+                (0, ExactHistoricalFormat(@"ESC([1-8]): control failure\.  \t"),
+                    "ESC{0}: control failure.  \t"),
+                (0, ExactHistoricalFormat(@"ESC([1-8]): control failure\. Land now! \t"),
+                    "ESC{0}: control failure. Land now! \t"),
+                (0, ExactHistoricalFormat(@"ESC([1-8]): critical temperature\.  \t"),
+                    "ESC{0}: critical temperature.  \t"),
+                (0, ExactHistoricalFormat(@"ESC([1-8]): critical temperature\. Land now! \t"),
+                    "ESC{0}: critical temperature. Land now! \t"),
+                (0, ExactHistoricalFormat(@"ESC([1-8]): hardware failure\.  \t"),
+                    "ESC{0}: hardware failure.  \t"),
+                (0, ExactHistoricalFormat(@"ESC([1-8]): hardware failure\. Land now! \t"),
+                    "ESC{0}: hardware failure. Land now! \t"),
+                (0, ExactHistoricalFormat(@"ESC([1-8]): motor critical temperature\.  \t"),
+                    "ESC{0}: motor critical temperature.  \t"),
+                (0, ExactHistoricalFormat(@"ESC([1-8]): motor critical temperature\. Land now! \t"),
+                    "ESC{0}: motor critical temperature. Land now! \t"),
+                (0, ExactHistoricalFormat(@"ESC([1-8]): motor over temperature\.  \t"),
+                    "ESC{0}: motor over temperature.  \t"),
+                (0, ExactHistoricalFormat(@"ESC([1-8]): motor over temperature\. Reduce throttle \t"),
+                    "ESC{0}: motor over temperature. Reduce throttle \t"),
+                (0, ExactHistoricalFormat(@"ESC([1-8]): motor stall\.  \t"),
+                    "ESC{0}: motor stall.  \t"),
+                (0, ExactHistoricalFormat(@"ESC([1-8]): motor stall\. Land now! \t"),
+                    "ESC{0}: motor stall. Land now! \t"),
+                (0, ExactHistoricalFormat(@"ESC([1-8]): over RPM\.  \t"),
+                    "ESC{0}: over RPM.  \t"),
+                (0, ExactHistoricalFormat(@"ESC([1-8]): over RPM\. Land now! \t"),
+                    "ESC{0}: over RPM. Land now! \t"),
+                (0, ExactHistoricalFormat(@"ESC([1-8]): over current\.  \t"),
+                    "ESC{0}: over current.  \t"),
+                (0, ExactHistoricalFormat(@"ESC([1-8]): over current\. Land now! \t"),
+                    "ESC{0}: over current. Land now! \t"),
+                (0, ExactHistoricalFormat(@"ESC([1-8]): over temperature\.  \t"),
+                    "ESC{0}: over temperature.  \t"),
+                (0, ExactHistoricalFormat(@"ESC([1-8]): over temperature\. Reduce throttle \t"),
+                    "ESC{0}: over temperature. Reduce throttle \t"),
+                (0, ExactHistoricalFormat(@"ESC([1-8]): over voltage\.  \t"),
+                    "ESC{0}: over voltage.  \t"),
+                (0, ExactHistoricalFormat(@"ESC([1-8]): over voltage\. Land now! \t"),
+                    "ESC{0}: over voltage. Land now! \t"),
+            }),
+            (new uint[]
+            {
+                0x010d00, 0x010d01, 0x010d02, 0x010d03, 0x010e00, 0x010e01, 0x010e02, 0x010e03,
+                0x010e04, 0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04, 0x011000, 0x011001,
+                0x011002, 0x011100, 0x011200,
+            }, new (byte, Regex, string)[]
+            {
+                (0, ExactHistoricalFormat(@"Accel #([0-3]) fail: ((?= )(?: OFF)?(?: STALE)?(?: TIMEOUT)?(?: ERR CNT)?(?: ERR DNST)?)!\t"),
+                    "Accel #{0} fail: {1}!\t"),
+                (0, ExactHistoricalFormat(@"BARO #([0-3]) failed: ((?= )(?: OFF)?(?: STALE)?(?: TIMEOUT)?(?: ERR CNT)?(?: ERR DNST)?)!\t"),
+                    "BARO #{0} failed: {1}!\t"),
+                (0, ExactHistoricalFormat(@"Gyro #([0-3]) fail: ((?= )(?: OFF)?(?: STALE)?(?: TIMEOUT)?(?: ERR CNT)?(?: ERR DNST)?)!\t"),
+                    "Gyro #{0} fail: {1}!\t"),
+                (0, ExactHistoricalFormat(@"MAG #([0-3]) failed: ((?= )(?: OFF)?(?: STALE)?(?: TIMEOUT)?(?: ERR CNT)?(?: ERR DNST)?)!\t"),
+                    "MAG #{0} failed: {1}!\t"),
+            }),
+            (new uint[]
+            {
+                0x011200,
+            }, new (byte, Regex, string)[]
+            {
+                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): control failure\.  \t"),
+                    "ESC{0}: control failure.  \t"),
+                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): control failure\. Land now! \t"),
+                    "ESC{0}: control failure. Land now! \t"),
+                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): critical temperature\.  \t"),
+                    "ESC{0}: critical temperature.  \t"),
+                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): critical temperature\. Land now! \t"),
+                    "ESC{0}: critical temperature. Land now! \t"),
+                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): hardware failure\.  \t"),
+                    "ESC{0}: hardware failure.  \t"),
+                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): hardware failure\. Land now! \t"),
+                    "ESC{0}: hardware failure. Land now! \t"),
+                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): motor critical temperature\.  \t"),
+                    "ESC{0}: motor critical temperature.  \t"),
+                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): motor critical temperature\. Land now! \t"),
+                    "ESC{0}: motor critical temperature. Land now! \t"),
+                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): motor over temperature\.  \t"),
+                    "ESC{0}: motor over temperature.  \t"),
+                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): motor over temperature\. Reduce throttle \t"),
+                    "ESC{0}: motor over temperature. Reduce throttle \t"),
+                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): motor stall\.  \t"),
+                    "ESC{0}: motor stall.  \t"),
+                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): motor stall\. Land now! \t"),
+                    "ESC{0}: motor stall. Land now! \t"),
+                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): over RPM\.  \t"),
+                    "ESC{0}: over RPM.  \t"),
+                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): over RPM\. Reduce throttle \t"),
+                    "ESC{0}: over RPM. Reduce throttle \t"),
+                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): over current\.  \t"),
+                    "ESC{0}: over current.  \t"),
+                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): over current\. Land now! \t"),
+                    "ESC{0}: over current. Land now! \t"),
+                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): over temperature\.  \t"),
+                    "ESC{0}: over temperature.  \t"),
+                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): over temperature\. Reduce throttle \t"),
+                    "ESC{0}: over temperature. Reduce throttle \t"),
+                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): over voltage\.  \t"),
+                    "ESC{0}: over voltage.  \t"),
+                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): over voltage\. Land now! \t"),
+                    "ESC{0}: over voltage. Land now! \t"),
+            }),
         };
 
         private static Regex ExactHistoricalFormat(string pattern)

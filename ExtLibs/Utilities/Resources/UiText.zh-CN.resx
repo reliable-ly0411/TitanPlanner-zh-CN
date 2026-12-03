@@ -1024,6 +1024,10 @@
     <value>加速度计 #{0} 失效：{1}！</value>
     <comment>"Accel #{0} fail: {1}!"</comment>
   </data>
+  <data name="5be69e638ad3fd828af9227ef7af036b92eb0302b948b420401df50d9e3ba8aa" xml:space="preserve">
+    <value>加速度计 {0} 故障（状态标志{1}）</value>
+    <comment>"Accel #{0} fail: {1}!\t"</comment>
+  </data>
   <data name="eda27217111aa91e2a4d90876bde751dbfa8722edb4b57594746511e9cc80751" xml:space="preserve">
     <value>最大加速度 (m/s/s)</value>
     <comment>"Accel Max (m/s/s)"</comment>
@@ -4874,6 +4878,10 @@
     <value>气压计 #{0} 失效：{1}！</value>
     <comment>"BARO #{0} failed: {1}!"</comment>
   </data>
+  <data name="524482ce907d3e94d46a379b8fef8d1196ced8f142c4c2e364a3f0a9fc01a278" xml:space="preserve">
+    <value>气压计 {0} 故障（状态标志{1}）</value>
+    <comment>"BARO #{0} failed: {1}!\t"</comment>
+  </data>
   <data name="d4566add8e83c6a13107aa5f1046da9cb5cc504d6a010b7c8f22674088550535" xml:space="preserve">
     <value>自动降落（AUTOLAND）或返航</value>
     <comment>"BATT_FS_LOW_ACT: AUTOLAND or RTL"</comment>
@@ -5138,6 +5146,10 @@
   <data name="bec749e6fb9e598139fd34ac0e1640be1b94f25032546e73441bd502762c2c67" xml:space="preserve">
     <value>带宽</value>
     <comment>"Bandwidth"</comment>
+  </data>
+  <data name="ed66c9658e277cfddcc61cd2d46df3bdd9a95ece1b785352157b410197be0007" xml:space="preserve">
+    <value>气压计 {0} 故障（状态标志{1}）</value>
+    <comment>"Baro #{0} fail: {1}!"</comment>
   </data>
   <data name="6c227b4fc662f82e2208d7a432f656afdd8549c31f41534c5e63f20d2f625c96" xml:space="preserve">
     <value>EKF2_HGT_REF 已启用气压计</value>
@@ -8858,9 +8870,25 @@ Ctrl+O 从文件加载</value>
     <value>电调 {0}：控制故障</value>
     <comment>"ESC{0}: control failure."</comment>
   </data>
+  <data name="39b621fcb434f98e079904d168e95c4ec55ad94d5ea72e8553091cf3f885c845" xml:space="preserve">
+    <value>电调 {0}：控制异常。</value>
+    <comment>"ESC{0}: control failure.  \t"</comment>
+  </data>
+  <data name="4b9f0179871d7b09a135a940a4b111f52e9651048d2a02eea69fb2fe06aa2a98" xml:space="preserve">
+    <value>电调 {0}：控制异常，请立即降落！</value>
+    <comment>"ESC{0}: control failure. Land now! \t"</comment>
+  </data>
   <data name="71dda4398e149e5d75d6b9182cdeba095d7cae8e00a19b1ae89a6b9aab9154be" xml:space="preserve">
     <value>电调 {0}：温度达到临界值</value>
     <comment>"ESC{0}: critical temperature."</comment>
+  </data>
+  <data name="873291a8c11033126f45a70c815f74fd6b5c0b64a59ad662e79cb096fcc8398d" xml:space="preserve">
+    <value>电调 {0}：温度达到临界值。</value>
+    <comment>"ESC{0}: critical temperature.  \t"</comment>
+  </data>
+  <data name="90f848730415a036c98d900a7953585cd0a8cf9b14b1c7e9a270c6b0ee94e125" xml:space="preserve">
+    <value>电调 {0}：温度达到临界值，请立即降落！</value>
+    <comment>"ESC{0}: critical temperature. Land now! \t"</comment>
   </data>
   <data name="5dcaeb2929df327614c6ac916453e6adef62611c70a2773540989545e247f803" xml:space="preserve">
     <value>电调 {0}：一般故障，代码 {1}</value>
@@ -8870,17 +8898,49 @@ Ctrl+O 从文件加载</value>
     <value>电调 {0}：硬件故障</value>
     <comment>"ESC{0}: hardware failure."</comment>
   </data>
+  <data name="0b835ac7adcf54589a4ded2b60c4a5ae8625cfe91c29a23842af9de3ea2a2e93" xml:space="preserve">
+    <value>电调 {0}：硬件故障。</value>
+    <comment>"ESC{0}: hardware failure.  \t"</comment>
+  </data>
+  <data name="621266cb2ddce5fa5b713a69fa26f48f4332b428eaf316a08056fb9282d2c2ed" xml:space="preserve">
+    <value>电调 {0}：硬件故障，请立即降落！</value>
+    <comment>"ESC{0}: hardware failure. Land now! \t"</comment>
+  </data>
   <data name="4492214d01df010890696de066fbd2d4cfe14a2ea5453c34762f6b1d91cdfe60" xml:space="preserve">
     <value>电调 {0}：电机温度达到临界值</value>
     <comment>"ESC{0}: motor critical temperature."</comment>
+  </data>
+  <data name="58a818fc5cfb56cb3f53226d61d7e88862dc11ffa44dd0c0ccbbe64379e92b44" xml:space="preserve">
+    <value>电调 {0}：电机温度达到临界值。</value>
+    <comment>"ESC{0}: motor critical temperature.  \t"</comment>
+  </data>
+  <data name="1da21faeb9699e08c979f280dab6b0f974c5676fb0d123afe9df8b5034c76dff" xml:space="preserve">
+    <value>电调 {0}：电机温度达到临界值，请立即降落！</value>
+    <comment>"ESC{0}: motor critical temperature. Land now! \t"</comment>
   </data>
   <data name="2d5e10c0e141e5503c5311e490c61f7a38b2efb128c141b5d3a7af52798b76c0" xml:space="preserve">
     <value>电调 {0}：电机温度过高</value>
     <comment>"ESC{0}: motor over temperature."</comment>
   </data>
+  <data name="38baa04adf863bc38ba82b7148fb9702c6ec99ea017e05651b56592003eba1af" xml:space="preserve">
+    <value>电调 {0}：电机过温。</value>
+    <comment>"ESC{0}: motor over temperature.  \t"</comment>
+  </data>
+  <data name="9bb19a2d34eec61d4651ec798bb546df7868ba4e8dfc0f8547075644a8d5b2f1" xml:space="preserve">
+    <value>电调 {0}：电机过温，请减小油门</value>
+    <comment>"ESC{0}: motor over temperature. Reduce throttle \t"</comment>
+  </data>
   <data name="1fde28850a8e69c2b45b5c302c7daf5eb28854213ca5d0b62f07c88b4bd52537" xml:space="preserve">
     <value>电调 {0}：电机堵转</value>
     <comment>"ESC{0}: motor stall."</comment>
+  </data>
+  <data name="7c00779a4aa4457c8c2f7e067e97f6135178e92b50dea2ebb65864f8cf1001ab" xml:space="preserve">
+    <value>电调 {0}：电机堵转。</value>
+    <comment>"ESC{0}: motor stall.  \t"</comment>
+  </data>
+  <data name="9e557706e223c2fddd3eb171a108fbd089aa94b4559c6250d775d7b99ddb310e" xml:space="preserve">
+    <value>电调 {0}：电机堵转，请立即降落！</value>
+    <comment>"ESC{0}: motor stall. Land now! \t"</comment>
   </data>
   <data name="02ef82cbec2b54d77ceaf6c358e15537a5b88f38f80ed990ae019e3928846449" xml:space="preserve">
     <value>电调 {0}：电机堵转</value>
@@ -8894,6 +8954,18 @@ Ctrl+O 从文件加载</value>
     <value>电调 {0}：转速过高</value>
     <comment>"ESC{0}: over RPM."</comment>
   </data>
+  <data name="12526ed184c3511d88d898a46d95627838da7af62d1cb97edf9fef629519a5ca" xml:space="preserve">
+    <value>电调 {0}：转速过高。</value>
+    <comment>"ESC{0}: over RPM.  \t"</comment>
+  </data>
+  <data name="e554d2c81949deecbb555b85ca7ebb6e50f42d0d2e5597b45d1501c6635aa241" xml:space="preserve">
+    <value>电调 {0}：转速过高，请立即降落！</value>
+    <comment>"ESC{0}: over RPM. Land now! \t"</comment>
+  </data>
+  <data name="0a7adf1864530b271181ad110b256d7a3ef530ef267be9fa96fa6088d1df3a12" xml:space="preserve">
+    <value>电调 {0}：转速过高，请减小油门</value>
+    <comment>"ESC{0}: over RPM. Reduce throttle \t"</comment>
+  </data>
   <data name="8ca8a6c3de4c32f4010ab2fd9beba7e4667dffcaca3d2bc15c706b4c16e19cf0" xml:space="preserve">
     <value>电调 {0}：过流</value>
     <comment>"ESC{0}: over current"</comment>
@@ -8901,6 +8973,14 @@ Ctrl+O 从文件加载</value>
   <data name="8ddc03e52e0c54ebbcddaf897916502cc00d9bc7c92d31b48b40abc8acf22eaf" xml:space="preserve">
     <value>电调 {0}：过流</value>
     <comment>"ESC{0}: over current."</comment>
+  </data>
+  <data name="dfcd2288c2bec6c6f04d971be9968f5b3130a128ab160ba84af547e789fee483" xml:space="preserve">
+    <value>电调 {0}：过流。</value>
+    <comment>"ESC{0}: over current.  \t"</comment>
+  </data>
+  <data name="88991101c8febbe0146a118190b2c781c2a2e89ac6c7918689ae842430b68a1a" xml:space="preserve">
+    <value>电调 {0}：过流，请立即降落！</value>
+    <comment>"ESC{0}: over current. Land now! \t"</comment>
   </data>
   <data name="b6525030434eba570a9c10d31b3c159dac1945a9606605006d39b61b353d7ae3" xml:space="preserve">
     <value>电调 {0}：过温</value>
@@ -8910,6 +8990,14 @@ Ctrl+O 从文件加载</value>
     <value>电调 {0}：温度过高</value>
     <comment>"ESC{0}: over temperature."</comment>
   </data>
+  <data name="949214fa8f5d93f3bf148c71931edb0d7f947d69f939a20d03e9acf74649b1fb" xml:space="preserve">
+    <value>电调 {0}：过温。</value>
+    <comment>"ESC{0}: over temperature.  \t"</comment>
+  </data>
+  <data name="8761b2844f818f15d89be57a36e27322d1f416977b606907c666ff5723101968" xml:space="preserve">
+    <value>电调 {0}：过温，请减小油门</value>
+    <comment>"ESC{0}: over temperature. Reduce throttle \t"</comment>
+  </data>
   <data name="aac2a0d7a1ed2a80a6c6ddef5963b2b3e4a5f94bc3ddb28a43e450d865491e00" xml:space="preserve">
     <value>电调 {0}：过压</value>
     <comment>"ESC{0}: over voltage"</comment>
@@ -8917,6 +9005,14 @@ Ctrl+O 从文件加载</value>
   <data name="1fc06c9b72d1aea1ad8a84fcb7457262d6099c593091adbba8aafac74efca2b8" xml:space="preserve">
     <value>电调 {0}：过压</value>
     <comment>"ESC{0}: over voltage."</comment>
+  </data>
+  <data name="ed08dde7f07a4bc0743063902a69ebddc253a5903953f23245ed984862abaad4" xml:space="preserve">
+    <value>电调 {0}：过压。</value>
+    <comment>"ESC{0}: over voltage.  \t"</comment>
+  </data>
+  <data name="8c61116f105f777f83b3bc707fe8f9760d79bfd96bb8fa7c7f890fd7042a93f1" xml:space="preserve">
+    <value>电调 {0}：过压，请立即降落！</value>
+    <comment>"ESC{0}: over voltage. Land now! \t"</comment>
   </data>
   <data name="bdd42d44275cd691bc8238fbf45df6753e18c75b46a4dbbb1bb1c8a1be5832fc" xml:space="preserve">
     <value>EKF2_HGT_REF 已启用外部视觉垂直位置</value>
@@ -12120,6 +12216,10 @@ Ctrl+O 从文件加载</value>
   <data name="21df58f6e95e8eb44db99dc1f7f71fca30a2d8005617a7b1ed7ab2d3d42e7794" xml:space="preserve">
     <value>陀螺仪 #{0} 失效：{1}！</value>
     <comment>"Gyro #{0} fail: {1}!"</comment>
+  </data>
+  <data name="3c2f7e376d223829e4124f5d61b2c8f4407411c96810999ef07d920add93413b" xml:space="preserve">
+    <value>陀螺仪 {0} 故障（状态标志{1}）</value>
+    <comment>"Gyro #{0} fail: {1}!\t"</comment>
   </data>
   <data name="83930a3130284ecb3dc470612e0069526f09d62ed2cfba806be1330915592da3" xml:space="preserve">
     <value>陀螺仪合量</value>
@@ -15504,6 +15604,10 @@ Ctrl+O 从文件加载</value>
     <value>磁力计 #{0} 失效：{1}！</value>
     <comment>"MAG #{0} failed: {1}!"</comment>
   </data>
+  <data name="8316bff48343431a72a34933c6ecd4193fd15fc8d78a832cfe62f27bacac293e" xml:space="preserve">
+    <value>罗盘 {0} 故障（状态标志{1}）</value>
+    <comment>"MAG #{0} failed: {1}!\t"</comment>
+  </data>
   <data name="7c8107bd5c185722e9bd48bc83c92683214422556edb9604fa01c3d52f54564c" xml:space="preserve">
     <value>手动</value>
     <comment>"MANUAL"</comment>
@@ -15599,6 +15703,10 @@ Ctrl+O 从文件加载</value>
   <data name="d30d669aa36d3e404d7b307ff9adca557a97c39467dca8309237404400b00bbb" xml:space="preserve">
     <value>罗盘</value>
     <comment>"Mag"</comment>
+  </data>
+  <data name="b05fa89da228f7cc0a3e4697f0d84154b11d7ccdb3c9e63f8e732716268f4948" xml:space="preserve">
+    <value>罗盘 {0} 故障（状态标志{1}）</value>
+    <comment>"Mag #{0} fail: {1}!"</comment>
   </data>
   <data name="19d006998bac4e0221450e50271e79919d05960d26db2c8ee10e3d63e548d542" xml:space="preserve">
     <value>罗盘 1</value>
@@ -25710,6 +25818,58 @@ VLAN 标记</value>
   <data name="ec4142c2046141c0f49c088aa869b7fd1de142fdb3fb32b1af97d60b07daf798" xml:space="preserve">
     <value>拒绝航点命令：对端 ID 不匹配</value>
     <comment>"REJ. WP CMD: partner id mismatch\t"</comment>
+  </data>
+  <data name="dfe14713983a475bf088526b0b0a7f1cc65c66f011a89c88c38c7ca9369aa4a0" xml:space="preserve">
+    <value>拒绝切换到定高模式</value>
+    <comment>"REJECT ALTCTL"</comment>
+  </data>
+  <data name="62421d9bf1c68f6668293938c581612042da1db04aa8623ec6bcf740eca0ea52" xml:space="preserve">
+    <value>拒绝切换到定高模式</value>
+    <comment>"REJECT ALTITUDE CONTROL"</comment>
+  </data>
+  <data name="cb954f406422f76a9be1ec8dc3b2d4cab0944fd7a02c181d1e8040c6f681b801" xml:space="preserve">
+    <value>拒绝切换到等待模式</value>
+    <comment>"REJECT AUTO HOLD"</comment>
+  </data>
+  <data name="b10826fff506c89f3a281348455ddb7966a4a16797ffde751aa1109e1291f19d" xml:space="preserve">
+    <value>拒绝切换到降落模式</value>
+    <comment>"REJECT AUTO LAND"</comment>
+  </data>
+  <data name="562b1257252fc9fd5455d8e8cab474277f72c3816f4393db4d5882e759343337" xml:space="preserve">
+    <value>拒绝切换到自动暂停模式</value>
+    <comment>"REJECT AUTO PAUSE"</comment>
+  </data>
+  <data name="72d8ffb9717ef31bb780ccb054ac6a3858edb84636ba80861c6628f49a56880d" xml:space="preserve">
+    <value>拒绝切换到返航模式</value>
+    <comment>"REJECT AUTO RTL"</comment>
+  </data>
+  <data name="1f9db4d029c55284b1021dbe1765baa0ab2279d7edaba898262390bd2d5ff4de" xml:space="preserve">
+    <value>拒绝切换到起飞模式</value>
+    <comment>"REJECT AUTO TAKEOFF"</comment>
+  </data>
+  <data name="1296a8a5387d755776eb17cd37c681388cbc2dcc59d025cce98c34d0667d97f7" xml:space="preserve">
+    <value>拒绝切换到等待模式</value>
+    <comment>"REJECT AUTO_LOITER"</comment>
+  </data>
+  <data name="c225c3e49be295f06d0b7d17dda0870b653d39aa820aecb279944dceb909a032" xml:space="preserve">
+    <value>拒绝切换到返航模式</value>
+    <comment>"REJECT AUTO_RTL"</comment>
+  </data>
+  <data name="6f7fdeae74a6aa988dfe78423a6768792da5c9d85c990e80a2183ea57d82c378" xml:space="preserve">
+    <value>拒绝切换到机外控制模式</value>
+    <comment>"REJECT OFFBOARD"</comment>
+  </data>
+  <data name="c0e3440a91b4e5f4dddc070f2d769dd50cc0ddf0793836a6be7aba0fdef57422" xml:space="preserve">
+    <value>拒绝切换到定点模式</value>
+    <comment>"REJECT POSCTL"</comment>
+  </data>
+  <data name="1806bb1db03519a91eb0f37e02256c89520fe63ba79d1d49af009df67e4cdc26" xml:space="preserve">
+    <value>拒绝切换到定点模式</value>
+    <comment>"REJECT POSITION CONTROL"</comment>
+  </data>
+  <data name="d03f4172c1b1d93b5d7c1370f39c79733231d6b67f85fe11208d5da9b8eb006f" xml:space="preserve">
+    <value>拒绝切换到自稳模式</value>
+    <comment>"REJECT STABILIZED"</comment>
   </data>
   <data name="d1c728ff665c164cefd0d2746dc53f9607153b78168a536fd2840f31946dcaff" xml:space="preserve">
     <value>组件发出的解锁命令被拒绝</value>
