@@ -3896,6 +3896,21 @@ internal static class Program
             Check(canFailsafe.Options == "-1 8191" && canFailsafe.SearchText.Contains("UAVCAN_EC_FUNC1") &&
                 canFailsafe.Description.StartsWith(release.Present("UAVCAN_EC_FAIL1", false).Description, StringComparison.Ordinal),
                 "CAN channel help preserves the original range, function link and English");
+            var waypointWarning = release.Present("MIS_DIST_1WP", true);
+            Check(waypointWarning.SearchText.Contains("不影响航线有效性") && waypointWarning.Units == "m" &&
+                waypointWarning.Options == "-1.0 100000.0" && release.Present("MIS_COMMAND_TOUT", true) == null,
+                "ordinary waypoint warning keeps its published range and excluded payload wording falls back");
+            var returnHeight = release.Present("RTL_RETURN_ALT", true);
+            Check(returnHeight.SearchText.Contains("RTL_CONE_ANG") && returnHeight.Units == "m" &&
+                returnHeight.Options == "Min: 0.0", "return-height help retains its unit and original minimum");
+            var groundPeriod = release.Present("GND_L1_PERIOD", true);
+            bool olderRover = item.Item2 == "px4_fmu-v6c_default" &&
+                (item.Item1 == "v1.16.0" || item.Item1 == "v1.16.2");
+            Check(olderRover
+                ? groundPeriod != null && groundPeriod.SearchText.Contains("固定源码按秒使用") &&
+                    groundPeriod.Units == "m" && groundPeriod.Options == "0.5 50.0" &&
+                    groundPeriod.Description.StartsWith(release.Present("GND_L1_PERIOD", false).Description, StringComparison.Ordinal)
+                : groundPeriod == null, "older Rover note identifies its upstream discrepancy and retains the raw unit");
             var vtolPitch = release.Present("VT_PITCH_MIN", true);
             var flare = release.Present("FW_LND_FLALT", true);
             var tune = release.Present("FW_AT_START", true);
@@ -4175,6 +4190,13 @@ internal static class Program
                 "camera help retains the older firmware's native interface label");
             Check(wheelGain.SearchText.Contains("稳态误差") && wheelGain.Options == "0.005 0.5",
                 "shared wheel-gain wording retains the older firmware's distinct range");
+            var transition = old.Present("VT_F_TRANS_DUR", true);
+            Check(transition.SearchText.Contains("过渡所用的时间") && transition.Units == "s" &&
+                transition.Options == "0.0 20.0", "transition wording keeps the target firmware's distinct minimum and unit");
+            var runway = old.Present("RWTO_TKOFF", true);
+            var expectedRunwayOptions = build.Item1 == 17564671u ? "" : "0: Disabled\n1: Enabled";
+            Check(runway.SearchText.Contains("使用起落架") && runway.Options == expectedRunwayOptions,
+                "identical launch documentation preserves the older firmware's published choices");
             Check(old.Present("COM_RCL_EXCEPT", true) == null && old.Present("RC_CHAN_CNT", true) == null,
                 "a legacy record with unverified consumer semantics still falls back");
         }
@@ -4183,6 +4205,9 @@ internal static class Program
         var can = rc2.Present("UAVCAN_BITRATE", true);
         Check(can.SearchText.Contains("CAN 总线比特率") && can.Units == "bit/s" && can.Options == "20000 1000000",
             "exact RC2 record now receives the audited source description");
+        var callsign = rc2.Present("ADSB_CALLSIGN_1", true);
+        Check(callsign.SearchText.Contains("呼号的前 4 个字符") && rc2.Present("ADSB_CALLSIGN_1", false).Description.Contains("1347957792"),
+            "reused transponder help retains the exact source example");
         var algorithm = rc2.Present("SDLOG_ALGORITHM", true);
         Check(algorithm.SearchText.Contains("选择日志文件加密算法") &&
             algorithm.Options == "0: Disabled\n2: XChaCha20",
