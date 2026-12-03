@@ -1,11 +1,14 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Net.Http;
 using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
@@ -3817,7 +3820,11 @@ internal static class Program
         foreach (var item in new[]
         {
             ("v1.16.0", "px4_fmu-v6x_default", 17826047u, new byte[] { 0, 0, 0, 0x57, 0x91, 0x53, 0xa3, 0x6e }, (ushort)12677, (ushort)53, 53u, 2464412558u),
+            ("v1.16.2", "px4_fmu-v6c_default", 17826559u, new byte[] { 0, 0, 0, 0xfc, 0x5f, 0x45, 0xf0, 0x54 }, (ushort)12677, (ushort)56, 56u, 1348826035u),
+            ("v1.16.2", "px4_fmu-v6x_default", 17826559u, new byte[] { 0, 0, 0, 0xfc, 0x5f, 0x45, 0xf0, 0x54 }, (ushort)12677, (ushort)53, 53u, 2464412558u),
             ("v1.17.0", "px4_fmu-v6x_default", 17891583u, new byte[] { 0, 0, 0, 0xc4, 0xd1, 0x2a, 0xf1, 0xd6 }, (ushort)12677, (ushort)53, 53u, 997200813u),
+            ("v1.16.0", "px4_fmu-v6c_default", 17826047u, new byte[] { 0, 0, 0, 0x57, 0x91, 0x53, 0xa3, 0x6e }, (ushort)12677, (ushort)56, 56u, 1348826035u),
+            ("v1.17.0", "px4_fmu-v6c_default", 17891583u, new byte[] { 0, 0, 0, 0xc4, 0xd1, 0x2a, 0xf1, 0xd6 }, (ushort)12677, (ushort)56, 56u, 2178446244u),
             ("v1.18.0", "px4_fmu-v6c_default", 17957119u, new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 }, (ushort)12677, (ushort)56, 56u, 4220802728u),
             ("v1.18.0", "px4_fmu-v6x_default", 17957119u, new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 }, (ushort)12677, (ushort)53, 53u, 3085213349u),
         })
@@ -3837,13 +3844,267 @@ internal static class Program
                 catalog.Identify(item.Item3, item.Item4, item.Item5, item.Item6, item.Item7, uri, 0) == null &&
                 catalog.Identify(item.Item3 + 256, item.Item4, item.Item5, item.Item6, item.Item7, uri, item.Item8) == null,
                 "wrong board, wrong version or missing metadata returns to English");
+            ushort otherBoard = item.Item6 == 53 ? (ushort)56 : (ushort)53;
+            var wrongBuild = (byte[])item.Item4.Clone();
+            wrongBuild[3] ^= 1;
+            Check(catalog.Identify(item.Item3, item.Item4, item.Item5, otherBoard, otherBoard, uri, item.Item8) == null &&
+                catalog.Identify(item.Item3, item.Item4, item.Item5, item.Item6, item.Item7, uri, item.Item8 ^ 1u) == null &&
+                catalog.Identify(item.Item3, wrongBuild, item.Item5, item.Item6, item.Item7, uri, item.Item8) == null,
+                "same version cannot mix board metadata, component CRCs or build prefixes");
+            var utc = release.Present("SDLOG_UTC_OFFSET", true);
+            Check(utc.Units == "min" && utc.Options == "-1000 1000",
+                "logging UTC offset retains the official unit and range on both boards");
+            var rate = release.Present("MAV_0_RATE", true);
+            var baud = release.Present("SER_TEL1_BAUD", true);
+            Check(rate.Units == "B/s" && rate.Options == "Min: 0" && rate.SearchText.Contains("最大发送速率") &&
+                rate.Description.StartsWith(release.Present("MAV_0_RATE", false).Description, StringComparison.Ordinal),
+                "MAVLink rate exposes Chinese search and preserves the official B/s unit and minimum");
+            var forwarding = release.Present("MAV_FWDEXTSP", true);
+            Check(baud.SearchText.Contains("波特率") && baud.Options.StartsWith("0: Auto\n50: 50 8N1", StringComparison.Ordinal) &&
+                forwarding.Options == "0: Disabled\n1: Enabled" && forwarding.SearchText.Contains("Offboard 机外控制模式"),
+                "serial and forwarding help preserve official choices and mode scope");
+            var capacity = release.Present("BAT1_CAPACITY", true);
+            var battery = release.Present("BAT1_SOURCE", true);
+            Check(capacity.Units == "mAh" && capacity.SearchText.Contains("电池 1 的容量"),
+                "battery capacity is searchable in Chinese and keeps the official unit");
+            Check(battery.SearchText.Contains("电池数据来源") &&
+                battery.SearchText.Contains("INA226") == (item.Item1 == "v1.18.0") &&
+                battery.Description.StartsWith(release.Present("BAT1_SOURCE", false).Description, StringComparison.Ordinal),
+                "battery sources use the exact build and retain the older and modern source meanings");
+            var accelerometer = release.Present("CAL_ACC0_ID", true);
+            var magnetometer = release.Present("CAL_MAG3_ROT", true);
+            Check(accelerometer.SearchText.Contains("加速度计设备 ID") &&
+                accelerometer.Description.StartsWith(release.Present("CAL_ACC0_ID", false).Description, StringComparison.Ordinal),
+                "sensor device ID help keeps the exact original and is searchable in Chinese");
+            Check(magnetometer.SearchText.Contains("CAL_MAG3_ROLL") && magnetometer.SearchText.Contains("大于或等于零") &&
+                !magnetometer.SearchText.Contains("CAL_MAG0_ROLL"),
+                "custom compass rotation keeps the correct instance and threshold");
+            var pwm = release.Present("PWM_MAIN_MIN1", true);
+            var dshot = release.Present("DSHOT_3D_DEAD_H", true);
+            var dshotMinimum = release.Present("DSHOT_MIN", true);
+            Check(pwm.Options == "800 1400" && pwm.SearchText.Contains("最小输出值") &&
+                pwm.Description.StartsWith(release.Present("PWM_MAIN_MIN1", false).Description, StringComparison.Ordinal),
+                "PWM MAIN channel preserves its original lower limit description and range");
+            Check(dshot.Options == "1000 1999" && dshot.SearchText.Contains("包含两端") == (item.Item1 == "v1.18.0") &&
+                dshot.SearchText.Contains("mixer_module"),
+                "DShot dead-zone description retains the exact per-version boundary wording");
+            Check(dshotMinimum.Units == release.Present("DSHOT_MIN", false).Units &&
+                dshotMinimum.Options == "0.0 1.0",
+                "DShot minimum keeps the target record unit and range");
+            var canRate = release.Present("UAVCAN_BITRATE", true);
+            var canFailsafe = release.Present("UAVCAN_EC_FAIL1", true);
+            Check(canRate.Units == "bit/s" && canRate.Options == "20000 1000000" &&
+                canRate.SearchText.Contains("CAN 总线比特率"),
+                "CAN help preserves the official bit rate unit and limits");
+            Check(canFailsafe.Options == "-1 8191" && canFailsafe.SearchText.Contains("UAVCAN_EC_FUNC1") &&
+                canFailsafe.Description.StartsWith(release.Present("UAVCAN_EC_FAIL1", false).Description, StringComparison.Ordinal),
+                "CAN channel help preserves the original range, function link and English");
+            var waypointWarning = release.Present("MIS_DIST_1WP", true);
+            Check(waypointWarning.SearchText.Contains("不影响航线有效性") && waypointWarning.Units == "m" &&
+                waypointWarning.Options == "-1.0 100000.0" && release.Present("MIS_COMMAND_TOUT", true) == null,
+                "ordinary waypoint warning keeps its published range and excluded payload wording falls back");
+            var returnHeight = release.Present("RTL_RETURN_ALT", true);
+            Check(returnHeight.SearchText.Contains("RTL_CONE_ANG") && returnHeight.Units == "m" &&
+                returnHeight.Options == "Min: 0.0", "return-height help retains its unit and original minimum");
+            var groundPeriod = release.Present("GND_L1_PERIOD", true);
+            bool olderRover = item.Item2 == "px4_fmu-v6c_default" &&
+                (item.Item1 == "v1.16.0" || item.Item1 == "v1.16.2");
+            Check(olderRover
+                ? groundPeriod != null && groundPeriod.SearchText.Contains("固定源码按秒使用") &&
+                    groundPeriod.Units == "m" && groundPeriod.Options == "0.5 50.0" &&
+                    groundPeriod.Description.StartsWith(release.Present("GND_L1_PERIOD", false).Description, StringComparison.Ordinal)
+                : groundPeriod == null, "older Rover note identifies its upstream discrepancy and retains the raw unit");
+            var vtolPitch = release.Present("VT_PITCH_MIN", true);
+            var flare = release.Present("FW_LND_FLALT", true);
+            var tune = release.Present("FW_AT_START", true);
+            Check(vtolPitch.Units == "deg" && vtolPitch.Options == "-10.0 45.0" &&
+                vtolPitch.SearchText.Contains("启用 VT_FWD_THRUST_EN") &&
+                vtolPitch.Description.StartsWith(release.Present("VT_PITCH_MIN", false).Description, StringComparison.Ordinal),
+                "transition help cites the actual source parameter and keeps the published English");
+            Check(flare.Units == "m" && flare.Options == "Min: 0.0" &&
+                flare.SearchText.Contains("max(FW_LND_FLALT, FW_LND_FL_TIME * |z-velocity|)") &&
+                (item.Item1 == "v1.18.0" ? tune == null :
+                    tune.SearchText.Contains("警告") && tune.Options == "0: Disabled\n1: Enabled"),
+                "landing and autotune notes retain the original formula, warnings and version scope");
+            var fence = release.Present("GF_MAX_HOR_DIST", true);
+            var rcLoss = release.Present("NAV_RCL_ACT", true);
+            var currentOffset = release.Present("MOTFAIL_OFF", true);
+            Check(fence.Units == "m" && fence.Options == "0.0 10000.0" &&
+                fence.SearchText.Contains("最大水平距离"),
+                "geofence help retains the stock unit and bounds");
+            Check(rcLoss.Options.Contains("7: Hold mode (no failsafe)") == (item.Item1 == "v1.18.0") &&
+                rcLoss.SearchText.Contains("COM_RC_LOSS_T"),
+                "radio loss help retains the version-specific original Hold option");
+            Check(item.Item1 == "v1.18.0"
+                ? currentOffset != null && currentOffset.Units == "A" && currentOffset.Options == "0.0 30.0" &&
+                    currentOffset.SearchText.Contains("MOTFAIL_C2T * thrust") &&
+                    currentOffset.Description.StartsWith(release.Present("MOTFAIL_OFF", false).Description, StringComparison.Ordinal)
+                : currentOffset == null,
+                "ESC diagnostic help uses the verified formula only on the admitted version");
+            var period = release.Present("NPFG_UB_PERIOD", true);
+            var throttleMinimum = release.Present("FW_THR_MIN", true);
+            Check(period.Options == "0: Disabled\n1: Enabled" && period.SearchText.Contains("变化的风况和路径曲率") &&
+                throttleMinimum.Units == "norm" && throttleMinimum.Options == "0.0 1.0" &&
+                throttleMinimum.SearchText.Contains("提高可实现的下降率"),
+                "fixed-wing notes preserve the authoritative source wording, unit and range");
+            var downSpeed = release.Present("MPC_Z_VEL_MAX_DN", true);
+            var hoverError = release.Present("HTE_HT_ERR_INIT", true);
+            Check(downSpeed.Units == "m/s" && downSpeed.Options == "0.5 4.0" &&
+                downSpeed.SearchText.Contains("MPC_Z_V_AUTO_DN") &&
+                downSpeed.Description.StartsWith(release.Present("MPC_Z_VEL_MAX_DN", false).Description, StringComparison.Ordinal) &&
+                hoverError.Units == "normalized_thrust" && hoverError.SearchText.Contains("初始标准差"),
+                "source-reviewed multicopter notes keep the original units and identify the correct reference");
+            var logKey = release.Present("SDLOG_KEY", true);
+            Check(item.Item1 == "v1.16.0" || item.Item1 == "v1.16.2"
+                ? logKey != null && logKey.Description.Contains("SDLOG_EXCHANGE_KEY") &&
+                    logKey.SearchText.Contains("SDLOG_EXCH_KEY 指定") && logKey.Options == "0 255"
+                : logKey == null,
+                "logging help preserves the original English key and supplies the actual referenced parameter");
+            var failure = release.Present("FD_ACT_MOT_C2T", true);
+            var trigger = release.Present("TRIG_INTERVAL", true);
+            Check((item.Item1 == "v1.18.0" ? failure == null :
+                failure != null && failure.Units == "A/%" && failure.SearchText.Contains("油门值与本阈值的乘积")) &&
+                trigger.Units == "ms" && trigger.Options == "4.0 10000.0",
+                "diagnostic and camera notes preserve their version-specific records and original units");
+            var rotorPosition = release.Present("CA_ROTOR0_PY", true);
+            var rotorAxis = release.Present("CA_ROTOR0_AZ", true);
+            var rotorMoment = release.Present("CA_ROTOR0_KM", true);
+            Check(rotorPosition.Units == "m" && rotorPosition.Options == "-100.0 100.0" &&
+                rotorPosition.SearchText.Contains("旋翼 0") && rotorPosition.SearchText.Contains("机体系 Y 轴") &&
+                rotorAxis.SearchText.Contains("矢量会被归一化"),
+                "geometry help retains the rotor number, body axis, original unit and vector direction");
+            Check(rotorMoment.SearchText.Contains("Torque = KM * Thrust") && rotorMoment.Options == "-1.0 1.0" &&
+                rotorMoment.Description.StartsWith(release.Present("CA_ROTOR0_KM", false).Description, StringComparison.Ordinal),
+                "the rotor sign convention retains the exact formula and original limits");
+            var airspeed = release.Present("ASPD_DO_CHECKS", true);
+            var gpsPrimary = release.Present("SENS_GPS_PRIME", true);
+            Check(airspeed.Options.StartsWith("0 31\nbit 0: Only data missing check", StringComparison.Ordinal) &&
+                airspeed.SearchText.Contains("始终隐式启用") == (item.Item1 == "v1.17.0" || item.Item1 == "v1.18.0"),
+                "airspeed validity help preserves the original bit order and precise version semantics");
+            Check(gpsPrimary.Options == (item.Item1 == "v1.18.0" ? "-1 127" : "-1 1") &&
+                gpsPrimary.SearchText.Contains("DroneCAN GPS") == (item.Item1 == "v1.18.0"),
+                "GPS priority note retains the version-specific official selector range");
+            var flightMode = release.Present("RC_MAP_FLTMODE", true);
+            Check(flightMode.Options.StartsWith("0 18\n0: Unassigned\n1: Channel 1", StringComparison.Ordinal) &&
+                flightMode.SearchText.Contains("六个槽位"),
+                "radio switch help preserves physical channel numbering and original values");
+            var persistence = release.Present("SYS_DM_BACKEND", true);
+            var inputLoss = release.Present("COM_RCL_EXCEPT", true);
+            var lowBattery = release.Present("COM_LOW_BAT_ACT", true);
+            Check(persistence.Options == "-1: Dataman disabled\n0: Default storage\n1: RAM storage" &&
+                persistence.SearchText.Contains("DATAMAN_PERSISTENT_STORAGE"),
+                "storage help retains the original backend values and KConfig gate");
+            bool latest = item.Item1 == "v1.18.0";
+            Check(inputLoss.Options.Contains(latest ? "bit 1: Auto modes" : "bit 1: Hold") &&
+                inputLoss.SearchText.Contains("自动模式包括") == latest,
+                "RC input loss keeps the correct version-specific interpretation and bit order");
+            Check(lowBattery.Options.StartsWith("0: Warning\n2: Land mode", StringComparison.Ordinal) &&
+                lowBattery.SearchText.Contains("对于剩余飞行时间不足这一条件，其他选项仅警告") == latest &&
+                lowBattery.Description.StartsWith(release.Present("COM_LOW_BAT_ACT", false).Description, StringComparison.Ordinal),
+                "remaining flight time warning stays confined to the applicable official version and condition");
+            var septentrio = release.Present("SEP_OUTP_HZ", true);
+            var constellations = release.Present("SEP_CONST_USAGE", true);
+            var heading = release.Present("SEP_YAW_OFFS", true);
+            Check(septentrio.Options == "0 3\n0: 5 Hz\n1: 10 Hz\n2: 20 Hz\n3: 25 Hz" &&
+                septentrio.SearchText.Contains("主要 SBF 数据块的频率") &&
+                constellations.Options.StartsWith("0 63\nbit 0: GPS\nbit 1: GLONASS", StringComparison.Ordinal),
+                "Septentrio output rate and constellation bits preserve the published option order");
+            Check(heading.Units == "deg" && heading.Options == "-360.0 360.0" &&
+                heading.SearchText.Contains("顺时针") &&
+                heading.Description.StartsWith(release.Present("SEP_YAW_OFFS", false).Description, StringComparison.Ordinal),
+                "Septentrio heading note keeps the sign, original wording and angle unit");
+            var externalX = release.Present("EKF2_EV_POS_X", true);
+            var externalY = release.Present("EKF2_EV_POS_Y", true);
+            var externalZ = release.Present("EKF2_EV_POS_Z", true);
+            Check(externalX.SearchText.Contains("前向轴位置") && externalY.SearchText.Contains("Y 轴位置（向右为正）") &&
+                externalZ.SearchText.Contains("Z 轴位置（向下为正）") && externalY.Units == "m" &&
+                externalY.Description.StartsWith(release.Present("EKF2_EV_POS_Y", false).Description, StringComparison.Ordinal),
+                "shared original wording does not collapse the three official FRD axes");
+            var terrainHeight = release.Present("EKF2_RNG_A_HMAX", true);
+            Check(terrainHeight.Options == "1.0 10.0" && terrainHeight.Units == "m" &&
+                terrainHeight.SearchText.Contains("最大离地高度") &&
+                terrainHeight.Description.StartsWith(release.Present("EKF2_RNG_A_HMAX", false).Description, StringComparison.Ordinal),
+                "range aid help uses height above ground while preserving the published English and limits");
+            var imuRate = release.Present("IMU_INTEG_RATE", true);
+            var accelBias = release.Present("EKF2_ABIAS_INIT", true);
+            var baroFusion = release.Present("EKF2_BARO_CTRL", true);
+            Check(imuRate.Units == "Hz" && imuRate.Options.StartsWith("100 1000\n100: 100 Hz\n200: 200 Hz", StringComparison.Ordinal) &&
+                imuRate.SearchText.Contains("角度增量和速度增量"),
+                "IMU integration retains the official unit and option order");
+            Check(accelBias.Units == "m/s^2" && accelBias.Options == "0.0 0.5" &&
+                accelBias.SearchText.Contains("加速度计上电零偏") &&
+                baroFusion.Options == "0: Disabled\n1: Enabled" &&
+                baroFusion.SearchText.Contains("气压高度测量"),
+                "estimator labels preserve the exact original units and choices");
+            var radio = release.Present("RC18_MIN", true);
+            var radioReverse = release.Present("RC1_REV", true);
+            var rssi = release.Present("RC_RSSI_PWM_CHAN", true);
+            Check(radio.Units == "us" && radio.Options == "800.0 1500.0" &&
+                radio.SearchText.Contains("遥控通道 18 的最小值"),
+                "RC input keeps the channel number, original pulse unit and range");
+            Check(radioReverse.Options == (item.Item1 == "v1.18.0" ? "-1 1" : "-1.0 1.0\n-1.0: Reverse\n1.0: Normal") &&
+                radioReverse.SearchText.Contains("反转遥控通道 1"),
+                "RC reverse keeps the original option values and order");
+            Check(rssi.Options.StartsWith("0 18\n0: Unassigned\n1: Channel 1", StringComparison.Ordinal) &&
+                rssi.SearchText.Contains("从指定通道读取 RSSI"),
+                "RSSI search leaves the receiver channel enum unchanged");
+            var channelCount = release.Present("RC_CHAN_CNT", true);
+            Check(channelCount.Options == "0 18" &&
+                channelCount.SearchText.Contains(item.Item1 == "v1.18.0" ? "检测到的通道数" : "至少一个通道已分配") &&
+                channelCount.Description.StartsWith(release.Present("RC_CHAN_CNT", false).Description, StringComparison.Ordinal),
+                "channel count help retains original English and follows each version's reviewed condition");
+            var qnh = release.Present("SENS_BARO_QNH", true);
+            var flow = release.Present("SENS_FLOW_RATE", true);
+            var rangefinder = release.Present("SENS_EN_LL40LS", true);
+            var rotation = release.Present("SENS_FLOW_ROT", true);
+            Check(qnh.Units == "hPa" && qnh.Options == "500.0 1500.0" &&
+                qnh.SearchText.Contains("海平面修正气压（QNH）"),
+                "barometer help preserves the official pressure unit and range");
+            Check(flow.Units == "Hz" && flow.SearchText.Contains("光流数据的最大发布频率") &&
+                rotation.Options.StartsWith("0: No rotation\n1: Yaw 45°\n2: Yaw 90°", StringComparison.Ordinal) &&
+                rotation.SearchText.Contains("光流板 X 轴朝向机体前方"),
+                "optical flow retains the official measurement rate and axis enum");
+            Check(rangefinder.Options == "0 2\n0: Disabled\n1: PWM\n2: I2C" &&
+                rangefinder.SearchText.Contains("激光测距仪"),
+                "rangefinder help preserves the original interface enum in order");
+            var thermalStart = release.Present("SYS_CAL_ACCEL", true);
+            var thermalRise = release.Present("SYS_CAL_TDEL", true);
+            Check(thermalStart.SearchText.Contains("加速度计温度校准") && thermalStart.Options == "0 1" &&
+                thermalRise.Units == "celcius" && thermalRise.Options == "Min: 10" &&
+                thermalRise.SearchText.Contains("温升超过 SYS_CAL_TDEL"),
+                "thermal calibration keeps the original startup values and temperature unit");
+            var accelThermal = release.Present("TC_A0_X3_2", true);
+            var baroThermal = release.Present("TC_B0_X5", true);
+            var gyroThermal = release.Present("TC_G_ENABLE", true);
             if (item.Item1 == "v1.18.0")
             {
-                ushort otherBoard = item.Item6 == 53 ? (ushort)56 : (ushort)53;
-                Check(catalog.Identify(item.Item3, item.Item4, item.Item5, otherBoard, otherBoard, uri, item.Item8) == null,
-                    "same PX4 version and Git prefix cannot mix the FMUv6X and FMUv6C metadata");
+                Check(accelThermal == null && baroThermal == null && gyroThermal == null,
+                    "firmware without individual thermal slots does not borrow older records");
             }
-            if (item.Item1 == "v1.16.0")
+            else
+            {
+                Check(accelThermal.SearchText.Contains("Z 轴偏移量温度多项式的 3 次项") &&
+                    baroThermal.SearchText.Contains("气压计偏移量温度多项式的 5 次项") &&
+                    accelThermal.Description.StartsWith(release.Present("TC_A0_X3_2", false).Description, StringComparison.Ordinal),
+                    "thermal coefficient help preserves the official axis and polynomial order");
+                Check(gyroThermal.Options == "0: Disabled\n1: Enabled" && gyroThermal.SearchText.Contains("陀螺仪温度补偿"),
+                    "thermal compensation keeps the original enable options in order");
+            }
+            var batteryEmpty = release.Present("BAT1_V_EMPTY", true);
+            var batteryDivider = release.Present("BAT1_V_DIV", true);
+            Check(batteryEmpty.Units == "V" && batteryEmpty.SearchText.Contains("剩余电量约 10%") &&
+                batteryDivider.SearchText.Contains("电池 1 电压与 ADC 输入电压的比值（分压系数）") &&
+                batteryDivider.Description.StartsWith(release.Present("BAT1_V_DIV", false).Description, StringComparison.Ordinal),
+                "battery help states remaining charge and the confirmed divider direction");
+            var gnss = release.Present("GPS_1_GNSS", true);
+            var protocol = release.Present("GPS_1_PROTOCOL", true);
+            Check(gnss.SearchText.Contains("第 3 位为北斗") &&
+                gnss.Description.StartsWith(release.Present("GPS_1_GNSS", false).Description, StringComparison.Ordinal),
+                "GNSS options retain the original bit order and bilingual search");
+            Check(protocol.SearchText.Contains("GPS 协议") && protocol.Options.Length > 0 &&
+                (release.Present("GPS_UBX_RATE", true) != null) == (item.Item1 == "v1.18.0"),
+                "GPS serial protocol keeps the official options and new output rate is not shared backwards");
+            if (item.Item1 == "v1.16.0" || item.Item1 == "v1.16.2")
             {
                 Check(release.Present("SDLOG_MODE", true).SearchText.Contains("在上锁时停止") &&
                     release.Present("SDLOG_BACKEND", true) == null &&
@@ -3853,8 +4114,635 @@ internal static class Program
         }
     }
 
+    private static void CheckPx4PublishedRc2Help()
+    {
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        const uint rc2 = 0x011001c0, final = 0x011001ff;
+        var build = new byte[] { 0, 0, 0, 0x79, 0x12, 0x20, 0xcb, 0x94 };
+        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        foreach (var board in new[] { ((ushort)53, 2464412558u), ((ushort)56, 1348826035u) })
+        {
+            var release = catalog.Identify(rc2, build, 12677, board.Item1, board.Item1, uri, board.Item2);
+            Check(release != null && release.Key.StartsWith("v1.16.1-rc2/", StringComparison.Ordinal),
+                "the official v1.16.1 asset applies only to its actual RC2 wire identity");
+            var desc = release.Present("SENS_BARO_QNH", true);
+            var source = release.Present("SENS_BARO_QNH", false);
+            Check(desc.SearchText.Contains("海平面修正气压") && desc.Description.StartsWith(source.Description, StringComparison.Ordinal) &&
+                desc.Source.Contains("/releases/download/v1.16.1/") && desc.Units == "hPa" && desc.Options == "500.0 1500.0",
+                "the RC2 note retains the distinct release URL and the original record");
+            Check(catalog.Identify(final, build, 12677, board.Item1, board.Item1, uri, board.Item2) == null,
+                "a final wire version cannot borrow the RC2 note");
+            Check(catalog.Identify(rc2, build, 12677, board.Item1, 0, uri, board.Item2) == null &&
+                catalog.Identify(rc2, build, 12677, board.Item1, board.Item1, uri, board.Item2 ^ 1) == null &&
+                catalog.Identify(rc2, build, 0, board.Item1, board.Item1, uri, board.Item2) == null,
+                "the RC2 identity requires its verified vendor, board and full component metadata CRC");
+        }
+    }
+
+    private static void CheckPx4Official113Help()
+    {
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        foreach (var build in new[]
+        {
+            ("v1.13.0", 17629439u, new byte[] { 0, 0, 0, 20, 196, 203, 35, 104 }, 3117021182u),
+            ("v1.13.1", 17629695u, new byte[] { 0, 0, 0, 236, 226, 41, 127, 220 }, 1057798913u),
+            ("v1.13.2", 17629951u, new byte[] { 0, 0, 0, 191, 9, 42, 161, 70 }, 1476933978u),
+            ("v1.13.3", 17630207u, new byte[] { 0, 0, 0, 215, 160, 178, 138, 28 }, 2161211678u),
+        })
+        {
+            var release = catalog.Identify(build.Item2, build.Item3, 12677, 53, 53, uri, build.Item4);
+            Check(release != null && release.Key.StartsWith(build.Item1 + "/px4_fmu-v6x_default/", StringComparison.Ordinal),
+                "older stock board with exact modern-format metadata matches");
+            var barometer = release.Present("SENS_BARO_QNH", true);
+            var logging = release.Present("SDLOG_UTC_OFFSET", true);
+            Check(barometer.SearchText.Contains("海平面修正气压") && barometer.Units == "hPa" &&
+                barometer.Description.StartsWith(release.Present("SENS_BARO_QNH", false).Description, StringComparison.Ordinal),
+                "legacy bilingual barometer help keeps original text and unit");
+            Check(logging.Units == "min" && logging.Options == "-1000 1000" &&
+                release.Present("RC_CHAN_CNT", true) == null,
+                "legacy logging range is exact and a changed radio description still falls back");
+            Check(catalog.Identify(build.Item2, build.Item3, 12677, 53, 53, uri, build.Item4 ^ 1) == null &&
+                catalog.Identify(build.Item2, build.Item3, 12677, 56, 56, uri, build.Item4) == null &&
+                catalog.Identify(build.Item2 ^ 0x100, build.Item3, 12677, 53, 53, uri, build.Item4) == null,
+                "older PX4 metadata still requires the exact CRC, board and patch version");
+        }
+    }
+
+    private static void CheckLegacyPx4StockParameterHelp()
+    {
+        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        var oldWire = new byte[] { 0x3d, 0x12, 0x77, 0x52, 0xcd, 0xba, 0x3b, 0xf1 };
+        var laterWire = new byte[] { 0, 0, 0, 0xed, 0xc5, 0x4b, 0x27, 0xa6 };
+        var old = catalog.IdentifyLegacy(0x010802ff, oldWire, 9900, 50, 50);
+        var later = catalog.IdentifyLegacy(0x010b03ff, laterWire, 12677, 53, 53);
+        var qnh = old?.Present("SENS_BARO_QNH", true);
+        Check(qnh?.SearchText.Contains("海平面修正气压") == true && qnh.Units == "hPa" && qnh.Options == "500 1500" &&
+            old.Key.Contains("px4fmu-v5_default"), "eight-byte legacy identity selects published FMUv5 XML");
+        var logger = later?.Present("SDLOG_MODE", true);
+        Check(logger?.SearchText.Contains("在上锁时停止") == true &&
+            logger.Options.Contains("3: depending on AUX1 RC channel") && later.Key.Contains("px4_fmu-v6x_default"),
+            "legacy FMUv6X notes preserve their native enum");
+        var battery = old.Present("BAT_V_EMPTY", true);
+        var earlyLogger = old.Present("SDLOG_MODE", true);
+        Check(battery?.SearchText.Contains("剩余电量约 10%") == true && battery.Units == "V" &&
+            earlyLogger?.SearchText.Contains("此参数仅适用于新日志记录器（SYS_LOGGER=1）") == true,
+            "old stock documentation preserves battery and logger semantics unique to the published XML");
+        Check(catalog.IdentifyLegacy(0x010802ff, oldWire, 9900, 50, 0) == null &&
+            catalog.IdentifyLegacy(0x010802ff, oldWire, 12677, 50, 50) == null &&
+            catalog.IdentifyLegacy(0x010802ff, oldWire, 9900, 53, 50) == null,
+            "legacy matching requires the wire board version, vendor and product");
+        Check(catalog.IdentifyLegacy(0x010801ff, oldWire, 9900, 50, 50) == null &&
+            catalog.IdentifyLegacy(0x010802ff, oldWire.Take(7).ToArray(), 9900, 50, 50) == null &&
+            catalog.IdentifyLegacy(0x010802ff, oldWire.Reverse().ToArray(), 9900, 50, 50) == null,
+            "legacy matching requires exact patch version and complete wire byte order");
+        var variantWire = new byte[] { 0, 0, 0, 0xb3, 0xc2, 0x16, 0xf0, 0xe0 };
+        var published = catalog.IdentifyLegacy(0x010a01ff, variantWire, 9900, 50, 50);
+        Check(published?.Present("SENS_BARO_QNH", true)?.SearchText.Contains("海平面修正气压") == true &&
+            published.Present("SENS_BARO_QNH", true).Options == "500 1500" &&
+            published.Present("NOT_REGISTERED", true) == null,
+            "stock firmware with published board variants keeps its original range and skips unknown keys");
+        variantWire[0] = 1;
+        Check(catalog.IdentifyLegacy(0x010a01ff, variantWire, 9900, 50, 50) == null,
+            "a different legacy vendor build cannot use help from the stock fingerprint");
+        Check(catalog.IdentifyLegacy(0x010c03ff, new byte[] { 0, 0, 0, 102, 218, 24, 137, 46 }, 12677, 53, 53) == null &&
+            catalog.Identify(0x010b03ff, laterWire, 12677, 53, 53, "mftp://etc/extras/component_general.json.xz", 42) == null,
+            "old and component-metadata registries cannot match each other's protocol");
+    }
+
+    private static void CheckOfficialReviewedReuse(string proposalPath)
+    {
+        using (var proposal = JsonDocument.Parse(File.ReadAllBytes(proposalPath)))
+        {
+            var store = new ParameterDescriptionStore("unused", Resource("official"));
+            var catalog = new ParameterDescriptionCatalog(Resource("zh-CN"));
+            var groups = proposal.RootElement.GetProperty("candidates").EnumerateArray()
+                .GroupBy(row => (row.GetProperty("family").GetString(), row.GetProperty("version").GetString()));
+            foreach (var group in groups)
+            {
+                var snapshot = store.Bundled(Context(group.Key.Item1, group.Key.Item2));
+                var digest = group.First().GetProperty("officialSourceSha256").GetString();
+                Check(snapshot?.MatchesReportedBuild == true && snapshot.Origin == "bundled" &&
+                    snapshot.SourceSha256 == digest, group.Key + " fixed official source");
+                foreach (var row in group)
+                {
+                    var key = row.GetProperty("parameter").GetString();
+                    var original = catalog.Present(snapshot, key, false);
+                    var translated = catalog.Present(snapshot, key, true);
+                    var chinese = row.GetProperty("chinese").GetString();
+                    var record = snapshot.Find(key);
+                    Check(record != null && !record.Ambiguous && record.Fingerprint == row.GetProperty("recordSha256").GetString() &&
+                        original.Description == row.GetProperty("english").GetString(), key + " full source fingerprint");
+                    Check(translated.Description == original.Description + "\n\n中文说明：\n" + chinese &&
+                        translated.SearchText.Contains(chinese) && translated.Options == original.Options && translated.Units == original.Units,
+                        key + " Chinese search with original fields");
+                    Check(catalog.Chinese(snapshot.Context, key, "Description", null, original.Description, out var needsReview,
+                        new string('0', 64)) == null && needsReview, key + " incompatible fingerprint fallback");
+                }
+            }
+        }
+    }
+
+    private static void CheckPlane473OfficialGps()
+    {
+        var store = new ParameterDescriptionStore("unused", Resource("official"));
+        var catalog = new ParameterDescriptionCatalog(Resource("zh-CN"));
+        var context = Context("Plane", "4.7.3", "d9c5097c");
+        var snapshot = store.Bundled(context);
+        Check(snapshot?.MatchesReportedBuild == true && snapshot.Origin == "bundled" &&
+            snapshot.SourceSha256 == "d7304d0a6aa9f4d2fd8a57adfcc09b55743abb2fb9fb24e5decf8b1bbf3d4286",
+            "Plane 4.7.3 uses the fixed authoritative GPS metadata");
+        var keys = new[]
+        {
+            "GPS_NAVFILTER", "GPS_SBP_LOGMASK", "GPS_AUTO_CONFIG", "GPS_DRV_OPTIONS",
+            "GPS_TYPE", "GPS_TYPE2", "GPS_GNSS_MODE", "GPS_GNSS_MODE2",
+            "GPS_RATE_MS", "GPS_RATE_MS2", "GPS_POS1_X", "GPS_POS1_Y",
+            "GPS_POS1_Z", "GPS_POS2_X", "GPS_POS2_Y", "GPS_POS2_Z",
+            "GPS_DELAY_MS", "GPS_DELAY_MS2", "GPS_COM_PORT", "GPS_CAN_NODEID1",
+            "GPS_CAN_NODEID2"
+        };
+        foreach (var key in keys)
+        {
+            var row = snapshot.Find(key);
+            var official = catalog.Present(snapshot, key, false);
+            var translated = catalog.Present(snapshot, key, true);
+            Check(row != null && !row.Ambiguous && official.Description == row.English &&
+                translated.Description.StartsWith(official.Description + "\n\n中文说明：\n", StringComparison.Ordinal) &&
+                official.Options == translated.Options && official.Units == translated.Units, key + " official note and fields");
+            Check(catalog.Chinese(context, key, "Description", null, row.English, out var needsReview,
+                new string('0', 64)) == null && needsReview, key + " changed fingerprint fallback");
+        }
+        Check(catalog.Present(snapshot, "GPS_POS2_X", true).SearchText.Contains("第二个 GPS 天线") &&
+            catalog.Present(snapshot, "GPS_COM_PORT", true).SearchText.Contains("GPS1_COM_PORT") &&
+            snapshot.Find("GPS_COM_PORT2") == null, "verified antennas and COM keys keep their version scope");
+        Check(catalog.Present(store.Bundled(Context("Plane", "4.7.3", "12345678")), keys[0], true) == null,
+            "mismatched Plane builds cannot select the reviewed notes");
+    }
+
+    private static void CheckReviewedSimulatorTargets(string reviewPath, int start)
+    {
+        using (var review = JsonDocument.Parse(File.ReadAllBytes(reviewPath)))
+        {
+            var entries = review.RootElement.GetProperty("entries");
+            Check(start >= 0 && start < entries.GetArrayLength(), "at least one new reviewed group");
+            var store = new ParameterDescriptionStore("unused", Resource("official"), null, null, Resource("simulator"));
+            var catalog = new ParameterDescriptionCatalog(Resource("zh-CN"));
+            var snapshots = new Dictionary<string, ParameterDescriptionSnapshot>();
+            foreach (var entry in entries.EnumerateArray().Skip(start))
+            {
+                string chinese = entry.GetProperty("chinese").GetString();
+                string englishHash = entry.GetProperty("englishSha256").GetString();
+                foreach (var target in entry.GetProperty("targets").EnumerateArray())
+                {
+                    string commit = target.GetProperty("commit").GetString();
+                    string family = target.GetProperty("family").GetString();
+                    string scope = commit + "/" + family;
+                    string key = target.GetProperty("key").GetString();
+                    string fingerprint = target.GetProperty("recordSha256").GetString();
+                    if (!snapshots.TryGetValue(scope, out var snapshot))
+                    {
+                        var version = commit.StartsWith("7881f752", StringComparison.Ordinal)
+                            ? new Version(4, 7, 3, 255) : new Version(4, 8, 0, 0);
+                        var context = store.IdentifyFirmware(Firmware(family), null, version, Bytes(commit.Substring(0, 8)), true);
+                        snapshot = store.Bundled(context);
+                        Check(snapshot?.Origin == "simulator-from-source" && snapshot.GitSha == commit, scope + " matches the fixed build");
+                        var wrong = store.IdentifyFirmware(Firmware(family), null, version, Bytes("12345678"), true);
+                        Check(store.Bundled(wrong)?.Origin != "simulator-from-source", scope + " rejects an unregistered build");
+                        snapshots.Add(scope, snapshot);
+                    }
+                    string location = scope + "/" + key;
+                    var record = snapshot.Find(key);
+                    Check(record != null && !record.Ambiguous && record.Fingerprint == fingerprint &&
+                        ParameterDescriptionCatalog.Hash(Bytes(record.English)) == englishHash, location + " exact source record");
+                    var original = catalog.Present(snapshot, key, false);
+                    var translated = catalog.Present(snapshot, key, true);
+                    Check(original.Description == record.English &&
+                        translated.Description == original.Description + "\n\n中文说明：\n" + chinese &&
+                        translated.SearchText.Contains(chinese), location + " bilingual display and Chinese search");
+                    Check(original.Units == translated.Units && original.Options == translated.Options, location + " original units and options");
+                    Check(snapshot.SourceTranslations.Chinese(snapshot.Context, key, "Description", null,
+                        record.English, out var needsReview, new string('0', 64)) == null && needsReview,
+                        location + " rejects an altered record fingerprint");
+                }
+            }
+        }
+    }
+
+    private static async Task CheckSimulatorParameterHelp()
+    {
+        var stable = new Version(4, 7, 3, 255);
+        var development = new Version(4, 8, 0, 0);
+        var official = Resource("official");
+        var simulator = Resource("simulator");
+        var networkCalls = 0;
+        var store = new ParameterDescriptionStore("unused", official, (uri, token) =>
+        {
+            networkCalls++;
+            throw new InvalidOperationException("Pinned simulator metadata must be loaded locally.");
+        }, null, simulator);
+        var catalog = new ParameterDescriptionCatalog(Resource("zh-CN"));
+
+        var windowsStable = store.IdentifyFirmware("ArduCopter2", "ArduCopter V4.7.3 (7881f752)",
+            stable, Bytes("7881f752"), true);
+        var snapshot = store.Bundled(windowsStable);
+        Check(snapshot?.MatchesReportedBuild == true && snapshot.Context.Version == "4.7.3" &&
+            snapshot.GitSha == "7881f7523ec89641bd8b12da40573f7bf38ea9d1", "Windows stable simulator uses its own fixed source");
+        var boot = catalog.Present(snapshot, "STAT_BOOTCNT", true);
+        Check(boot.SearchText.Contains("累计启动次数") && boot.Source.Contains("simulator-from-source"),
+            "simulator description uses reviewed Chinese and reports the fixed source");
+        var gps = catalog.Present(snapshot, "GPS_AUTO_CONFIG", true);
+        Check(gps.SearchText.Contains("自动配置 GPS 接收机") &&
+            gps.Options.Split('\n').Last() == "3: Clear all configurations not set by ardupilot (UBlox only)",
+            "reviewed text can be reused while preserving the simulator's own option list");
+        var gpsRecord = snapshot.Find("GPS_AUTO_CONFIG");
+        Check(snapshot.SourceTranslations.Chinese(snapshot.Context, "GPS_AUTO_CONFIG", "Description", null,
+            gpsRecord.English, out _, new string('0', 64)) == null,
+            "reuse still rejects a different target fingerprint");
+        var rangefinder = catalog.Present(snapshot, "RNGFND1_TYPE", true);
+        Check(rangefinder.SearchText.Contains("选择连接的测距仪类型。") &&
+            rangefinder.Options.Split('\n').Take(3).SequenceEqual(new[] { "0: None", "42: Ainstein_LR_D1", "1: Analog" }),
+            "manual wording review preserves the target detector choices and source order");
+        Check(catalog.Present(snapshot, "SIM_IMUT1_ACC2_X", true)?.SearchText.Contains("IMU 1 的加速度计 X 轴温漂多项式 2 阶") == true &&
+            catalog.Present(snapshot, "SIM_IMUT2_GYR1_Y", true)?.SearchText.Contains("IMU 2 的陀螺仪 Y 轴温漂多项式 1 阶") == true,
+            "simulated inertial descriptions preserve IMU index, polynomial order and axis");
+        var orientation = catalog.Present(snapshot, "AHRS_ORIENTATION", true);
+        Check(orientation?.SearchText.Contains("整体安装方向") == true && orientation.Options == catalog.Present(snapshot, "AHRS_ORIENTATION", false).Options,
+            "source-audited board orientation keeps its original option order");
+        Check(ReferenceEquals(snapshot, await store.LoadAsync(windowsStable)) && networkCalls == 0,
+            "a verified simulator entry remains local and does not refresh the stable-server cache");
+
+        var winDev = store.IdentifyFirmware("ArduCopter2", "ArduCopter V4.8.0-dev (fe7540b4)",
+            development, Bytes("fe7540b4"), true);
+        var linuxDev = store.IdentifyFirmware("ArduCopter2", "ArduCopter V4.8.0-dev (373b86e8)",
+            development, Bytes("373b86e8"), true);
+        var winSnapshot = store.Bundled(winDev);
+        var linuxSnapshot = store.Bundled(linuxDev);
+        Check(winSnapshot?.MatchesReportedBuild == true && linuxSnapshot?.MatchesReportedBuild == true &&
+            winSnapshot.Context.Version == linuxSnapshot.Context.Version && winSnapshot.GitSha != linuxSnapshot.GitSha &&
+            winSnapshot.SourceSha256 != linuxSnapshot.SourceSha256, "simulator cache distinguishes equal versions from different builds");
+        var windowsThrottle = winSnapshot.Find("FS_THR_ENABLE");
+        var linuxThrottle = linuxSnapshot.Find("FS_THR_ENABLE");
+        Check(catalog.Present(winSnapshot, "FS_THR_ENABLE", true)?.SearchText.Contains("遥控油门输入") == true &&
+            catalog.Present(linuxSnapshot, "FS_THR_ENABLE", true)?.Description.Contains("中文说明：") == true &&
+            windowsThrottle.Fingerprint != linuxThrottle.Fingerprint &&
+            winSnapshot.SourceTranslations.Chinese(winSnapshot.Context, "FS_THR_ENABLE", "Description", null,
+                windowsThrottle.English, out var needsReview, linuxThrottle.Fingerprint) == null && needsReview,
+            "both simulator builds use their own reviewed throttle record");
+        var plane = store.IdentifyFirmware("ArduPlane", null, development, Bytes("373b86e8"), true);
+        var rover = store.IdentifyFirmware("ArduRover", null, stable, Bytes("7881f752"), true);
+        var roverSnapshot = store.Bundled(rover);
+        var font = catalog.Present(roverSnapshot, "OSD_FONT", true);
+        var rssi = catalog.Present(roverSnapshot, "OSD_W_RSSI", true);
+        Check(font.SearchText.Contains("编号从 0 开始") && rssi.SearchText.Contains("-100 dBm") &&
+            font.Options == catalog.Present(roverSnapshot, "OSD_FONT", false).Options &&
+            rssi.Units == catalog.Present(roverSnapshot, "OSD_W_RSSI", false).Units,
+            "consolidated display wording preserves target options, signed thresholds and units");
+        Check(catalog.Present(store.Bundled(plane), "STAT_RUNTIME", true).SearchText.Contains("累计运行时间") &&
+            catalog.Present(store.Bundled(rover), "STAT_BOOTCNT", true).SearchText.Contains("飞控板"),
+            "Plane and Rover use the matching vehicle group for their fixed simulator build");
+
+        Check(store.IdentifyFirmware("ArduCopter2", null, development, Bytes("fe7540b4"), false) == null &&
+            store.IdentifyFirmware("ArduCopter2", null, development, Bytes("fe7540b5"), true) == null &&
+            store.IdentifyFirmware("ArduCopter2", null, new Version(4, 8, 0, 192), Bytes("fe7540b4"), true) == null &&
+            store.IdentifyFirmware("ArduCopter2", "ArduPlane V4.8.0-dev (fe7540b4)", development, Bytes("fe7540b4"), true) == null,
+            "unverified component, build, release type and family cannot use simulator notes");
+        var hardware = store.IdentifyFirmware("ArduCopter2", null, stable, Bytes("d9c5097c"), true);
+        var hardwareSnapshot = store.Bundled(hardware);
+        Check(hardwareSnapshot?.MatchesFirmware == true && hardwareSnapshot.Origin == "bundled",
+            "the previous stable ArduPilot registry still handles its own firmware");
+    }
+
+    private static void CheckPx4CrossReleaseDescriptionReuse()
+    {
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        foreach (var build in new[]
+        {
+            (17564671u, new byte[] { 0, 0, 0, 102, 218, 24, 137, 46 }, 1565369812u),
+            (17630207u, new byte[] { 0, 0, 0, 215, 160, 178, 138, 28 }, 2161211678u),
+        })
+        {
+            var old = catalog.Identify(build.Item1, build.Item2, 12677, 53, 53, uri, build.Item3);
+            var threshold = old.Present("BAT_CRIT_THR", true);
+            var port = old.Present("MAV_0_CONFIG", true);
+            Check(threshold.SearchText.Contains("电量严重偏低") && threshold.Options == "0.05 0.25" &&
+                threshold.Units == "norm", "reused threshold wording keeps the target range and original unit");
+            Check(port.Options == "0: Disabled\n101: TELEM 1\n102: TELEM 2\n103: TELEM 3\n201: GPS 1\n202: GPS 2\n1000: Ethernet" &&
+                port.SearchText.Contains("运行 MAVLink 的串口"), "reused port wording keeps only the target's published enum");
+            var camera = old.Present("TRIG_INTERFACE", true);
+            var wheelGain = old.Present("FW_WR_I", true);
+            Check(camera.SearchText.Contains("选择相机触发接口") &&
+                camera.Options.Contains("3: MAVLink (forward via MAV_CMD_IMAGE_START_CAPTURE)"),
+                "camera help retains the older firmware's native interface label");
+            Check(wheelGain.SearchText.Contains("稳态误差") && wheelGain.Options == "0.005 0.5",
+                "shared wheel-gain wording retains the older firmware's distinct range");
+            var pwmTrim = old.Present("PWM_AUX_TRIM1", true);
+            Check(pwmTrim.SearchText.Contains("归一化偏移量") && pwmTrim.Options == "-0.2 0.2",
+                "legacy PWM trim keeps the original normalized adjustment range");
+            var pwmFailsafe = old.Present("PWM_EXTRA_FAIL1", true);
+            Check(pwmFailsafe.Units == "us" && pwmFailsafe.Options == "0 2150" &&
+                pwmFailsafe.SearchText.Contains("电机 900 µs，舵机 1500 µs"),
+                "legacy failsafe help preserves the exact pulse units, range and source values");
+            var slew = old.Present("MOT_SLEW_MAX", true);
+            var extraRate = old.Present("PWM_EXTRA_RATE1", true);
+            Check(slew.SearchText.Contains("至少需要 x 秒") && slew.Units == "s/(1000*PWM)" &&
+                slew.Options == "Min: 0.0" && slew.Description.Contains("maximum x seconds") == (build.Item1 == 17564671u),
+                "fixed motor slew source disambiguates the historical English without changing the native record");
+            Check(extraRate.SearchText.Contains("PWM EXTRA 1") && extraRate.Units == "Hz" && extraRate.Options == "0 400" &&
+                extraRate.Description.StartsWith(old.Present("PWM_EXTRA_RATE1", false).Description, StringComparison.Ordinal),
+                "extra bank label matches the native parameter and retains its published source text");
+            var marker = old.Present("LTEST_SCALE_X", true);
+            var logProfile = old.Present("SDLOG_PROFILE", true);
+            var pwmFunction = old.Present("PWM_MAIN_FUNC1", true);
+            var pitchTrim = old.Present("FW_DTRIM_P_VMAX", true);
+            var modeSlot = old.Present("COM_FLTMODE1", true);
+            var earliestBoard = build.Item1 == 17564671u;
+            Check(marker.SearchText.Contains("降落标记") && marker.Options == "Min: 0.01",
+                "identical marker help binds to the older group label using the target range");
+            Check(logProfile.SearchText.Contains("位 10") == !earliestBoard &&
+                logProfile.Options.Contains("bit 10:") == !earliestBoard,
+                "logging mask help keeps the target firmware's bit layout");
+            Check(earliestBoard ? pwmFunction == null :
+                pwmFunction.SearchText.Contains("MAIN 1 的输出功能") &&
+                pwmFunction.Options.Contains("301: Offboard Actuator Set 1") && !pwmFunction.Options.Contains("430: Gripper"),
+                "reused actuator wording retains added or absent firmware choices");
+            Check(pitchTrim.SearchText.Contains("FW_AIRSPD_MAX") && pitchTrim.Options == "-0.25 0.25",
+                "trim explanation keeps the older narrower limits instead of the donor range");
+            Check(modeSlot.SearchText.Contains("主开关通道") && modeSlot.Options.Contains("3: Mission") &&
+                !modeSlot.Options.Contains("External Mode"),
+                "flight-mode slot wording applies while old source mode values remain native");
+            var fuelRatio = old.Present("COM_EF_C2T", true);
+            var trackingPeriod = old.Present("FW_L1_PERIOD", true);
+            var batteryDrop = old.Present("BAT2_V_LOAD_DROP", true);
+            var simLatitude = old.Present("SIH_LOC_LAT0", true);
+            var board112 = build.Item1 == 17564671u;
+            Check(fuelRatio.SearchText.Contains("电池电流与油门的比值") &&
+                fuelRatio.Units == "A/%" && fuelRatio.Options == "0.0 50.0",
+                "legacy engine status help keeps its native ratio and range");
+            Check(trackingPeriod.SearchText.Contains("18 至 25 秒") &&
+                trackingPeriod.Units == (board112 ? "m" : "s") &&
+                trackingPeriod.Options == (board112 ? "12.0 50.0" : "7.0 50.0"),
+                "fixed L1 source clarifies the old published unit discrepancy without rewriting the record");
+            Check(batteryDrop.SearchText.Contains("电池 2") && batteryDrop.SearchText.Contains("BAT2_R_INTERNAL") &&
+                batteryDrop.Units == "V" && batteryDrop.Options == "0.07 0.5",
+                "historical battery notes keep the second battery binding and original range");
+            Check(simLatitude.SearchText.Contains("450000000") && simLatitude.Units == "deg*1e7" &&
+                simLatitude.Options == "-850000000 850000000",
+                "legacy simulator latitude retains the integer representation");
+            var rangeAid = old.Present("EKF2_RNG_A_HMAX", true);
+            var opticNoise = old.Present("EKF2_OF_N_MAX", true);
+            var visionAxis = old.Present("EKF2_EV_POS_Y", true);
+            Check(rangeAid.SearchText.Contains("离地高度") && rangeAid.Units == "m" && rangeAid.Options == "1.0 10.0",
+                "stock legacy range fusion describes height above ground without changing the published range");
+            Check(opticNoise.SearchText.Contains("EKF2_OF_N_MAX >= EKF2_OF_N_MIN") &&
+                old.Present("EKF2_OF_N_MAX", false).Description.Contains("EKF2_OF_N_MAXN") && opticNoise.Units == "rad/s",
+                "legacy optical flow help preserves the official text and clarifies its mistyped parameter reference");
+            Check(visionAxis.SearchText.Contains("向右为正") && visionAxis.Units == "m",
+                "legacy vision position help uses the actual body axis");
+            var normalizedPwm = old.Present("RC1_TRIM", true);
+            var manualSwitch = old.Present("RC_MAP_MAN_SW", true);
+            Check(normalizedPwm.SearchText.Contains("油门通道的中点与最小值相同") &&
+                normalizedPwm.Units == "us" && normalizedPwm.Options == "800.0 2200.0",
+                "legacy radio midpoint keeps its source throttle meaning, unit and bounds");
+            Check(manualSwitch.SearchText.Contains("已弃用") == (build.Item1 == 17630207u) &&
+                manualSwitch.Options.Contains("18: Channel 18"),
+                "radio switch description keeps per-release deprecation and channel numbering");
+            var forwardActuation = old.Present("VT_FWD_THRUST_EN", true);
+            var pitchParameter = build.Item1 == 17564671u ? "VT_DWN_PITCH_MAX" : "VT_PTCH_MIN";
+            Check(forwardActuation.SearchText.Contains(pitchParameter) &&
+                forwardActuation.Options.Contains("0: Disable FW forward actuation in hover."),
+                "legacy VTOL descriptions preserve release-specific parameter names and original modes");
+            var acceleration = old.Present("MPC_ACC_HOR_MAX", true);
+            var pitchLimit = old.Present("FW_P_RMAX_NEG", true);
+            Check(acceleration.SearchText.Contains("为 4 时仅用于加速") && acceleration.Units == "m/s^2" &&
+                acceleration.Options == "2.0 15.0", "older multicopter wording keeps the published mode distinctions");
+            Check(pitchLimit.SearchText.Contains("最大下俯角速度") && pitchLimit.Units == "deg/s" && pitchLimit.Options == "0.0 90.0",
+                "fixed-wing nose-down limit uses the record's direction and published range");
+            var offset = old.Present("CAL_ACC0_XOFF", true);
+            var expectedOffsetUnit = build.Item1 == 17564671u ? "" : "m";
+            Check(offset.SearchText.Contains("加速度计") && offset.SearchText.Contains("X 轴偏移量") &&
+                offset.Units == expectedOffsetUnit &&
+                offset.Description.StartsWith(old.Present("CAL_ACC0_XOFF", false).Description, StringComparison.Ordinal),
+                "historical sensor offset keeps each version's distinct source wording and published unit");
+            var barometerRate = old.Present("SENS_BARO_RATE", true);
+            Check(barometerRate.SearchText.Contains("最大发布速率") && barometerRate.Units == "Hz" &&
+                barometerRate.Options == "1.0 200.0", "older sensor timing help preserves the native range");
+            var rangefinderRotation = old.Present("SENS_MB12_0_ROT", true);
+            Check(rangefinderRotation.SearchText.Contains("传感器相对于平台的旋转方向") &&
+                rangefinderRotation.Options.StartsWith("0 7\n0:", StringComparison.Ordinal) &&
+                rangefinderRotation.Options.Split('\n').Length == 9,
+                "rangefinder installation help keeps the target record's eight native choices");
+            var transition = old.Present("VT_F_TRANS_DUR", true);
+            Check(transition.SearchText.Contains("过渡所用的时间") && transition.Units == "s" &&
+                transition.Options == "0.0 20.0", "transition wording keeps the target firmware's distinct minimum and unit");
+            var runway = old.Present("RWTO_TKOFF", true);
+            var expectedRunwayOptions = build.Item1 == 17564671u ? "" : "0: Disabled\n1: Enabled";
+            Check(runway.SearchText.Contains("使用起落架") && runway.Options == expectedRunwayOptions,
+                "identical launch documentation preserves the older firmware's published choices");
+            var hoverError = old.Present("HTE_HT_ERR_INIT", true);
+            Check(hoverError.SearchText.Contains("初始标准差") && hoverError.Units == "normalized_thrust" &&
+                old.Present("HTE_HT_ERR_INIT", false).Description.Contains("innovation consistency test"),
+                "historical hover estimator note keeps official text and describes its source consumer");
+            var roverPeriod = old.Present("GND_L1_PERIOD", true);
+            Check(roverPeriod.SearchText.Contains("固定源码按秒读取") && roverPeriod.Units == "m" &&
+                roverPeriod.Options == "0.5 50.0", "Rover keeps published unit and limits alongside its actual time semantics");
+            var radioException = old.Present("COM_RCL_EXCEPT", true);
+            Check(radioException.SearchText.Contains("忽略遥控信号丢失") &&
+                radioException.Options == "0 31\nbit 0: Mission\nbit 1: Hold\nbit 2: Offboard" &&
+                old.Present("NAV_RCL_ACT", true).Options.Contains("6: Lockdown"),
+                "historical manual loss help retains its native mask and action enum");
+            var legacyUsb = old.Present("CBRK_USB_CHK", true);
+            var legacyChannelCount = old.Present("RC_CHAN_CNT", true);
+            Check(legacyChannelCount.SearchText.Contains("保存本次使用的通道数") && !legacyChannelCount.SearchText.Contains("至少有一项已映射"),
+                "legacy RC channel count explains the ground-station calibration consumer");
+            Check(legacyUsb.Options == "0 197848" && legacyUsb.SearchText.Contains("USB 连接检查") &&
+                !legacyUsb.SearchText.Contains("重新启动"),
+                "exact reused safety wording keeps native range and adds no reboot claim");
+            if (board112)
+            {
+                var failureFlag = old.Present("SYS_FAILURE_EN", true);
+                Check(failureFlag.SearchText.Contains("警告") && !failureFlag.Options.Contains("1: Enabled"),
+                    "legacy fault-injection warning does not import the later option labels");
+            }
+        }
+        var rc2 = catalog.Identify(0x011001c0, new byte[] { 0, 0, 0, 0x79, 0x12, 0x20, 0xcb, 0x94 }, 12677,
+            53, 53, uri, 2464412558);
+        var rcCount = rc2.Present("RC_CHAN_CNT", true);
+        Check(rcCount.SearchText.Contains("至少有一项已映射") &&
+            rc2.Present("RC_CHAN_CNT", false).Description.Contains("only meant for ground station use"),
+            "the RC2 count keeps the old English while explaining its fixed source validity check");
+        var can = rc2.Present("UAVCAN_BITRATE", true);
+        Check(can.SearchText.Contains("CAN 总线比特率") && can.Units == "bit/s" && can.Options == "20000 1000000",
+            "exact RC2 record now receives the audited source description");
+        var callsign = rc2.Present("ADSB_CALLSIGN_1", true);
+        Check(callsign.SearchText.Contains("呼号的前 4 个字符") && rc2.Present("ADSB_CALLSIGN_1", false).Description.Contains("1347957792"),
+            "reused transponder help retains the exact source example");
+        var rangeAidRc = rc2.Present("EKF2_RNG_A_HMAX", true);
+        var gpsZ = rc2.Present("EKF2_GPS_POS_Z", true);
+        Check(rangeAidRc.SearchText.Contains("最大离地高度") && rangeAidRc.Options == "1.0 10.0" &&
+            gpsZ.SearchText.Contains("向下为正") && rc2.Present("EKF2_GPS_POS_Z", false).Description.Contains("Forward axis"),
+            "fixed RC2 range and position consumers disambiguate two incorrect English descriptions");
+        Check(rc2.Present("SDLOG_KEY", true).SearchText.Contains("SDLOG_EXCH_KEY") &&
+            rc2.Present("SDLOG_KEY", false).Description.Contains("SDLOG_EXCHANGE_KEY"),
+            "logger help preserves original English while referencing the key from the actual source");
+        var algorithm = rc2.Present("SDLOG_ALGORITHM", true);
+        Check(algorithm.SearchText.Contains("选择日志文件加密算法") &&
+            algorithm.Options == "0: Disabled\n2: XChaCha20",
+            "RC2 logging note keeps the official choices for its actual build");
+    }
+
+    private static void CheckPx4Official1150Help()
+    {
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        const uint version = 0x010f00ff;
+        var build = new byte[] { 0, 0, 0, 120, 182, 99, 231, 48 };
+        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        foreach (var board in new[] { ((ushort)56, 1675308166u), ((ushort)53, 3585568916u) })
+        {
+            var exact = catalog.Identify(version, build, 12677, board.Item1, board.Item1, uri, board.Item2);
+            Check(exact != null && exact.Key.StartsWith("v1.15.0/", StringComparison.Ordinal),
+                "exact published PX4 1.15.0 board identity");
+            var note = exact.Present("SENS_BARO_QNH", true);
+            Check(note.SearchText.Contains("海平面修正气压") && note.Units == "hPa" &&
+                note.Options == "500.0 1500.0" &&
+                note.Description.StartsWith(exact.Present("SENS_BARO_QNH", false).Description, StringComparison.Ordinal),
+                "the stock 1.15.0 note keeps its bilingual source, unit and range");
+            Check(catalog.Identify(version, build, 12677, board.Item1, board.Item1, uri, board.Item2 ^ 1u) == null &&
+                catalog.Identify(version, build, 12677, board.Item1 == 56 ? (ushort)53 : (ushort)56,
+                    board.Item1 == 56 ? 53u : 56u, uri, board.Item2) == null,
+                "same firmware cannot borrow the other board's metadata");
+        }
+    }
+
+    private static byte[] PadXml(byte[] document, int padding)
+    {
+        // Keep the XML declaration first, when present. Padding is a valid ASCII comment.
+        var declarationEnd = document[0] == (byte)'<' && document[1] == (byte)'?'
+            ? Array.IndexOf(document, (byte)'\n') + 1 : 0;
+        var padded = new byte[document.Length + padding + 7];
+        Buffer.BlockCopy(document, 0, padded, 0, declarationEnd);
+        Buffer.BlockCopy(Bytes("<!--"), 0, padded, declarationEnd, 4);
+        Array.Fill(padded, (byte)' ', declarationEnd + 4, padding);
+        Buffer.BlockCopy(Bytes("-->"), 0, padded, declarationEnd + 4 + padding, 3);
+        Buffer.BlockCopy(document, declarationEnd, padded, declarationEnd + padding + 7,
+            document.Length - declarationEnd);
+        return padded;
+    }
+
+    private static ParameterDescriptionSnapshot ReadFormalBudgetSample(byte[] xml, string label)
+    {
+        using (var compressed = new MemoryStream())
+        {
+            using (var gzip = new GZipStream(compressed, CompressionLevel.Fastest, leaveOpen: true))
+                gzip.Write(xml, 0, xml.Length);
+            var store = new ParameterDescriptionStore("unused", compressed.ToArray());
+            var before = GC.GetTotalMemory(false);
+            var timer = Stopwatch.StartNew();
+            var context = Context("Plane", "4.6.0", "9cc2b9d59a54868be94e53bd45fc4279e33f6b9f");
+            var snapshot = store.Bundled(context);
+            timer.Stop();
+            Check(snapshot?.MatchesReportedBuild == true && snapshot.Origin == "bundled" &&
+                snapshot.SourceSha256 == "a6ec70e181353a9d125a8ee33d589e01a19399a3dea6d54eb9d93b25fa9b30f0" &&
+                snapshot.Find("FORMAT_VERSION")?.English ==
+                    "This value is incremented when changes are made to the eeprom format",
+                label + " reads the pinned Plane 4.6.0 record");
+            using (var process = Process.GetCurrentProcess())
+                Console.WriteLine("{0}: {1:F1} ms; managed heap before/after {2}/{3} bytes; process peak RSS {4} bytes",
+                    label, timer.Elapsed.TotalMilliseconds, before, GC.GetTotalMemory(false), process.PeakWorkingSet64);
+            return snapshot;
+        }
+    }
+
+    private static void CheckFormalBundleBudget(string expandedPath)
+    {
+        const int oldLimit = 64 * 1024 * 1024;
+        const int externalLimit = 24 * 1024 * 1024;
+        var original = Resource("official");
+        var originalRecord = ReadFormalBudgetSample(original, "Official bundle").Find("FORMAT_VERSION");
+        var expanded = expandedPath == null
+            ? PadXml(original, Math.Max(0, oldLimit + 1 - Encoding.UTF8.GetCharCount(original)))
+            : File.ReadAllBytes(expandedPath);
+        Check(Encoding.UTF8.GetCharCount(expanded) > oldLimit, "extended fixture exceeds the former XML limit");
+        var expandedRecord = ReadFormalBudgetSample(expanded, "Extended official bundle").Find("FORMAT_VERSION");
+        Check(expandedRecord.Fingerprint == originalRecord.Fingerprint,
+            "larger bundle keeps the original record fingerprint");
+
+        var pdef = Bytes("<paramfile><vehicles><parameters name='ArduPlane'><param name='ArduPlane:FORMAT_VERSION' " +
+            "documentation='This value is incremented when changes are made to the eeprom format' /></parameters></vehicles></paramfile>");
+        var context = Context("Plane", "4.6.0");
+        Check(ParameterDescriptionSnapshot.Parse(PadXml(pdef, externalLimit - pdef.Length - 7), context)
+            .Find("FORMAT_VERSION") != null, "external XML at 24 Mi characters is accepted");
+        Rejects(() => ParameterDescriptionSnapshot.Parse(PadXml(pdef, externalLimit + 1 - pdef.Length - 7), context),
+            "external XML above 24 Mi characters is rejected");
+        var dtd = Bytes("<!DOCTYPE parameterDescriptionBundle [<!ENTITY extra 'blocked'>]>" +
+            "<parameterDescriptionBundle>&extra;</parameterDescriptionBundle>");
+        Rejects(() => new ParameterDescriptionStore("unused", dtd).Bundled(context),
+            "official bundle still prohibits DTDs");
+    }
+
     private static async Task MainAsync(string[] args)
     {
+        if ((args.Length == 1 || args.Length == 2) && args[0] == "--formal-bundle-budget")
+        {
+            CheckFormalBundleBudget(args.Length == 2 ? args[1] : null);
+            Console.WriteLine("Formal parameter bundle budget: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 0) CheckFormalBundleBudget(null);
+        if (args.Length == 1 && args[0] == "--px4-stock-legacy-parameter-help")
+        {
+            CheckLegacyPx4StockParameterHelp();
+            Console.WriteLine("Legacy PX4 stock parameter help: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 2 && args[0] == "--official-reviewed-reuse")
+        {
+            CheckOfficialReviewedReuse(args[1]);
+            Console.WriteLine("Official parameter reuse: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 1 && args[0] == "--plane-473-official-gps")
+        {
+            CheckPlane473OfficialGps();
+            Console.WriteLine("Plane 4.7.3 official GPS: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 3 && args[0] == "--simulator-reviewed-targets")
+        {
+            CheckReviewedSimulatorTargets(args[1], int.Parse(args[2], System.Globalization.CultureInfo.InvariantCulture));
+            Console.WriteLine("Reviewed ArduPilot simulator targets: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 1 && args[0] == "--simulator-parameter-help")
+        {
+            await CheckSimulatorParameterHelp();
+            Console.WriteLine("ArduPilot simulator parameter help: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 1 && args[0] == "--px4-official-1150")
+        {
+            CheckPx4Official1150Help();
+            Console.WriteLine("Official PX4 1.15.0 board assets: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 1 && args[0] == "--px4-cross-release-description-reuse")
+        {
+            CheckPx4CrossReleaseDescriptionReuse();
+            Console.WriteLine("PX4 cross-release description reuse: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 1 && args[0] == "--px4-official-113")
+        {
+            CheckPx4Official113Help();
+            Console.WriteLine("Official PX4 1.13 board assets: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 1 && args[0] == "--px4-published-rc2")
+        {
+            CheckPx4PublishedRc2Help();
+            Console.WriteLine("Official PX4 RC2 board assets: " + assertions + " assertions passed.");
+            return;
+        }
         if (args.Length == 1 && args[0] == "--px4-board-status-extension")
         {
             CheckPx4BoardStatusExtension();
@@ -3919,6 +4807,12 @@ internal static class Program
         }
         CheckPx4SdLoggingHelp();
         CheckPx4BoardStatusExtension();
+        CheckPx4PublishedRc2Help();
+        CheckPx4Official113Help();
+        CheckPx4CrossReleaseDescriptionReuse();
+        CheckPx4Official1150Help();
+        await CheckSimulatorParameterHelp();
+        CheckLegacyPx4StockParameterHelp();
         await CheckOfficial470DisplayHelp(bundled, catalog, bundle, null);
         await CheckOfficial45SeriesHelp(bundled, catalog, bundle, null);
         await CheckOfficial46SeriesHelp(bundled, catalog, bundle, null);
@@ -4203,43 +5097,43 @@ internal static class Program
             ["Plane-4.3.4"] = 30,
             ["Plane-4.3.5"] = 30,
             ["Plane-4.3.7"] = 30,
-            ["Copter-4.4.0"] = 37,
-            ["Copter-4.4.1"] = 37,
-            ["Copter-4.4.2"] = 37,
-            ["Copter-4.4.3"] = 37,
-            ["Plane-4.4.0"] = 34,
-            ["Plane-4.4.1"] = 34,
-            ["Plane-4.4.2"] = 34,
-            ["Plane-4.4.3"] = 34,
-            ["Rover-4.7.1"] = 41,
+            ["Copter-4.4.0"] = 3333,
+            ["Copter-4.4.1"] = 3333,
+            ["Copter-4.4.2"] = 3333,
+            ["Copter-4.4.3"] = 3333,
+            ["Plane-4.4.0"] = 3393,
+            ["Plane-4.4.1"] = 3393,
+            ["Plane-4.4.2"] = 3393,
+            ["Plane-4.4.3"] = 3393,
+            ["Rover-4.7.1"] = 4903,
             ["Sub-4.0.0"] = 32,
             ["Sub-4.0.1"] = 32,
             ["Sub-4.0.2"] = 32,
-            ["Copter-4.6.0"] = 893,
+            ["Copter-4.6.0"] = 4412,
             ["Copter-4.6.1"] = 893,
             ["Copter-4.6.2"] = 893,
-            ["Plane-4.6.0"] = 890,
+            ["Plane-4.6.0"] = 4510,
             ["Plane-4.6.1"] = 890,
             ["Plane-4.6.2"] = 890,
             ["Rover-4.6.0"] = 107,
             ["Rover-4.6.1"] = 107,
-            ["Rover-4.6.2"] = 107,
+            ["Rover-4.6.2"] = 4227,
             ["Tracker-4.6.0"] = 45,
             ["Tracker-4.6.1"] = 45,
             ["Tracker-4.6.2"] = 45,
-            ["Copter-4.5.0"] = 823,
+            ["Copter-4.5.0"] = 4068,
             ["Copter-4.5.1"] = 823,
             ["Copter-4.5.2"] = 823,
             ["Copter-4.5.3"] = 823,
             ["Copter-4.5.4"] = 823,
             ["Copter-4.5.5"] = 890,
-            ["Plane-4.5.0"] = 819,
+            ["Plane-4.5.0"] = 4160,
             ["Plane-4.5.1"] = 819,
             ["Plane-4.5.2"] = 819,
             ["Plane-4.5.3"] = 819,
             ["Plane-4.5.4"] = 819,
             ["Plane-4.5.5"] = 886,
-            ["Rover-4.5.0"] = 112,
+            ["Rover-4.5.0"] = 3883,
             ["Rover-4.5.1"] = 112,
             ["Rover-4.5.2"] = 112,
             ["Rover-4.5.3"] = 112,
@@ -4262,40 +5156,40 @@ internal static class Program
             ["Plane-4.5.6"] = 856,
             ["Rover-4.5.6"] = 72,
             ["Tracker-4.5.6"] = 14,
-            ["Copter-4.5.7"] = 4148,
-            ["Copter-4.6.3"] = 4402,
-            ["Copter-4.7.1"] = 4914,
-            ["Plane-4.5.7"] = 4250,
-            ["Plane-4.6.3"] = 4515,
-            ["Plane-4.7.1"] = 5012,
-            ["Sub-4.7.1"] = 4680,
-            ["Rover-4.6.3"] = 4224,
-            ["Tracker-4.7.1"] = 2964,
-            ["Copter-4.7.2"] = 4916,
+            ["Copter-4.5.7"] = 4209,
+            ["Copter-4.6.3"] = 4482,
+            ["Copter-4.7.1"] = 5184,
+            ["Plane-4.5.7"] = 4296,
+            ["Plane-4.6.3"] = 4584,
+            ["Plane-4.7.1"] = 5267,
+            ["Sub-4.7.1"] = 4896,
+            ["Rover-4.6.3"] = 4297,
+            ["Tracker-4.7.1"] = 3138,
+            ["Copter-4.7.2"] = 5184,
             ["Plane-4.7.2"] = 5015,
-            ["Copter-4.7.3"] = 4993,
-            ["Plane-4.7.3"] = 5063,
-            ["Copter-4.4.4"] = 3331,
+            ["Copter-4.7.3"] = 5214,
+            ["Plane-4.7.3"] = 5274,
+            ["Copter-4.4.4"] = 3379,
             ["Copter-4.3.8"] = 3089,
             ["Copter-4.2.4"] = 2904,
             ["Copter-4.1.6"] = 2765,
-            ["Plane-4.4.4"] = 3392,
+            ["Plane-4.4.4"] = 3436,
             ["Plane-4.3.8"] = 3164,
             ["Plane-4.1.7"] = 2894,
             ["Rover-4.7.2"] = 4763,
-            ["Rover-4.7.3"] = 4767,
-            ["Rover-4.5.7"] = 3969,
-            ["Rover-4.4.0"] = 3147,
+            ["Rover-4.7.3"] = 4986,
+            ["Rover-4.5.7"] = 4023,
+            ["Rover-4.4.0"] = 3197,
             ["Rover-4.2.3"] = 2707,
             ["Rover-4.1.5"] = 2609,
             ["Sub-4.7.2"] = 4680,
-            ["Sub-4.7.3"] = 4684,
+            ["Sub-4.7.3"] = 4927,
             ["Sub-4.1.2"] = 1662,
             ["Sub-4.0.3"] = 1307,
             ["Tracker-4.7.2"] = 2964,
-            ["Tracker-4.7.3"] = 2964,
-            ["Tracker-4.6.3"] = 2401,
-            ["Tracker-4.5.7"] = 2190
+            ["Tracker-4.7.3"] = 3138,
+            ["Tracker-4.6.3"] = 2473,
+            ["Tracker-4.5.7"] = 2239
         };
         Check(releases.Length == expectedCounts.Count, "pinned release subsets");
         await CheckReconstructed(allReleases.Where(r => (string)r.Attribute("sourceKind") == "reconstructed").ToArray(),

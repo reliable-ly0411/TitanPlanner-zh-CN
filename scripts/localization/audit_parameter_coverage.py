@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Report exact description coverage against a locally supplied, pinned release PDEF."""
 import argparse
-from collections import defaultdict
 import hashlib
 import json
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 
-from build_parameter_catalog import ROOT, expanded_descriptions, index_bundle, record_fingerprint, sha
+from build_parameter_catalog import (ROOT, equivalent_record, expanded_descriptions, index_bundle,
+                                     record_fingerprint, records_by_key, sha)
 
 
 def audit(raw, family, version, source, notes, groups=()):
@@ -48,26 +48,24 @@ def audit(raw, family, version, source, notes, groups=()):
         stamp = source.get('legacySourceStamp', f"Generated from git tag {source['gitTag']} ({source['gitSha']})")
         if f"<!-- {stamp} -->".encode() not in raw:
             raise ValueError('Missing exact release/build source stamp')
-    official = defaultdict(list)
-    for record in root.iter('param'):
-        official[record.attrib['name'].rsplit(':', 1)[-1]].append(record)
+    official = records_by_key(root)
     reviewed = set()
     for note in notes:
         if (note['family'] != family or version not in note['versions']
                 or note['field'] != 'Description'):
             continue
         key = note['parameter']
-        matches = official[key] if key in official else []
-        if (key in reviewed or len(matches) != 1
-                or record_fingerprint(matches[0]) != note['recordSha256']
-                or matches[0].get('documentation') != note['english']
+        match = equivalent_record(official.get(key, ()))
+        if (key in reviewed or match is None
+                or record_fingerprint(match[2]) != note['recordSha256']
+                or match[2].get('documentation') != note['english']
                 or sha(note['english']) != note['englishSha256']):
             raise ValueError(f'Unverified/ambiguous translation claim: {key}')
         reviewed.add(key)
     if source.get('sourceKind') == 'reconstructed' and len(official) != source['reconstruction']['uniqueKeys']:
         raise ValueError('Reconstructed unique parameter count changed')
     duplicates = [k for k, records in official.items() if len(records) > 1]
-    conflicts = [k for k in duplicates if len({record_fingerprint(r) for r in official[k]}) > 1]
+    conflicts = [k for k in duplicates if equivalent_record(official[k]) is None]
     report = dict(
         family=family, version=version, source_sha256=source['sourceSha256'],
         source_kind=source.get('sourceKind', 'official'),
@@ -90,7 +88,7 @@ def audit(raw, family, version, source, notes, groups=()):
                 duplicate_keys=sorted(group_duplicates), conflicting_record_keys=sorted(keys.intersection(conflicts)),
                 untranslated_unique_read_only=sorted(
                     k for k in keys - reviewed - group_duplicates
-                    if official[k][0].findtext("field[@name='ReadOnly']") == 'True'
+                    if official[k][0][2].findtext("field[@name='ReadOnly']") == 'True'
                 ),
             )
     return report

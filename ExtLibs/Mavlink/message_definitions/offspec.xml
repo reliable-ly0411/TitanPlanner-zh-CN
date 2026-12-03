@@ -4,6 +4,15 @@
 	<dialect>0</dialect>
 
 	<messages>
+		<message id="395" name="COMPONENT_INFORMATION">
+			<deprecated since="2022-04" replaced_by="COMPONENT_METADATA"/>
+			<description>Legacy component metadata advertisement used by PX4 1.12.</description>
+			<field type="uint32_t" name="time_boot_ms" units="ms">Time since system boot.</field>
+			<field type="uint32_t" name="general_metadata_file_crc">CRC32 of the general metadata file.</field>
+			<field type="char[100]" name="general_metadata_uri">URI of the general metadata file.</field>
+			<field type="uint32_t" name="peripherals_metadata_file_crc">CRC32 of the peripheral metadata file.</field>
+			<field type="char[100]" name="peripherals_metadata_uri">Optional URI of the peripheral metadata file.</field>
+		</message>
 		<message id="26900" name="zVIDEO_STREAM_INFORMATION">
 			<wip/>
 			<!-- This message is work-in-progress and it can therefore change. It should NOT be used in stable production environments. -->
