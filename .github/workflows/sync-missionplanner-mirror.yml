@@ -12,13 +12,28 @@ jobs:
   mirror:
     if: github.repository == 'reliable-ly0411/TitanPlanner-zh-CN' && github.ref == 'refs/heads/zh-CN'
     runs-on: ubuntu-24.04
-    permissions:
-      contents: write
+    environment: missionplanner-mirror
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.workflow_sha }}
           sparse-checkout: scripts/ci/mirror_upstreams.py
           sparse-checkout-cone-mode: false
+          persist-credentials: false
       - name: Refresh missionmain without merging or force pushing
-        run: python3 scripts/ci/mirror_upstreams.py missionmain
+        shell: bash
+        env:
+          MIRROR_TOKEN: ${{ secrets.MISSIONPLANNER_MIRROR_TOKEN }}
+        run: |
+          if [[ -z "$MIRROR_TOKEN" ]]; then
+            echo "::error::Configure MISSIONPLANNER_MIRROR_TOKEN in the missionplanner-mirror environment."
+            exit 1
+          fi
+          basic_auth="$(printf 'x-access-token:%s' "$MIRROR_TOKEN" | base64 -w0)"
+          echo "::add-mask::$basic_auth"
+          unset MIRROR_TOKEN
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/reliable-ly0411/TitanPlanner-zh-CN.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $basic_auth"
+          unset basic_auth
+          python3 scripts/ci/mirror_upstreams.py missionmain
