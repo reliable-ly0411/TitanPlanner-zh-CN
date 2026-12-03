@@ -3875,6 +3875,25 @@ internal static class Program
             Check(magnetometer.SearchText.Contains("CAL_MAG3_ROLL") && magnetometer.SearchText.Contains("大于或等于零") &&
                 !magnetometer.SearchText.Contains("CAL_MAG0_ROLL"),
                 "custom compass rotation keeps the correct instance and threshold");
+            var canRate = release.Present("UAVCAN_BITRATE", true);
+            var canFailsafe = release.Present("UAVCAN_EC_FAIL1", true);
+            Check(canRate.Units == "bit/s" && canRate.Options == "20000 1000000" &&
+                canRate.SearchText.Contains("CAN 总线比特率"),
+                "CAN help preserves the official bit rate unit and limits");
+            Check(canFailsafe.Options == "-1 8191" && canFailsafe.SearchText.Contains("UAVCAN_EC_FUNC1") &&
+                canFailsafe.Description.StartsWith(release.Present("UAVCAN_EC_FAIL1", false).Description, StringComparison.Ordinal),
+                "CAN channel help preserves the original range, function link and English");
+            var imuRate = release.Present("IMU_INTEG_RATE", true);
+            var accelBias = release.Present("EKF2_ABIAS_INIT", true);
+            var baroFusion = release.Present("EKF2_BARO_CTRL", true);
+            Check(imuRate.Units == "Hz" && imuRate.Options.StartsWith("100 1000\n100: 100 Hz\n200: 200 Hz", StringComparison.Ordinal) &&
+                imuRate.SearchText.Contains("角度增量和速度增量"),
+                "IMU integration retains the official unit and option order");
+            Check(accelBias.Units == "m/s^2" && accelBias.Options == "0.0 0.5" &&
+                accelBias.SearchText.Contains("加速度计上电零偏") &&
+                baroFusion.Options == "0: Disabled\n1: Enabled" &&
+                baroFusion.SearchText.Contains("气压高度测量"),
+                "estimator labels preserve the exact original units and choices");
             var radio = release.Present("RC18_MIN", true);
             var radioReverse = release.Present("RC1_REV", true);
             var rssi = release.Present("RC_RSSI_PWM_CHAN", true);
