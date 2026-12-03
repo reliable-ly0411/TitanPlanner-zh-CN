@@ -3895,6 +3895,18 @@ internal static class Program
             Check(canFailsafe.Options == "-1 8191" && canFailsafe.SearchText.Contains("UAVCAN_EC_FUNC1") &&
                 canFailsafe.Description.StartsWith(release.Present("UAVCAN_EC_FAIL1", false).Description, StringComparison.Ordinal),
                 "CAN channel help preserves the original range, function link and English");
+            var externalX = release.Present("EKF2_EV_POS_X", true);
+            var externalY = release.Present("EKF2_EV_POS_Y", true);
+            var externalZ = release.Present("EKF2_EV_POS_Z", true);
+            Check(externalX.SearchText.Contains("前向轴位置") && externalY.SearchText.Contains("Y 轴位置（向右为正）") &&
+                externalZ.SearchText.Contains("Z 轴位置（向下为正）") && externalY.Units == "m" &&
+                externalY.Description.StartsWith(release.Present("EKF2_EV_POS_Y", false).Description, StringComparison.Ordinal),
+                "shared original wording does not collapse the three official FRD axes");
+            var terrainHeight = release.Present("EKF2_RNG_A_HMAX", true);
+            Check(terrainHeight.Options == "1.0 10.0" && terrainHeight.Units == "m" &&
+                terrainHeight.SearchText.Contains("最大离地高度") &&
+                terrainHeight.Description.StartsWith(release.Present("EKF2_RNG_A_HMAX", false).Description, StringComparison.Ordinal),
+                "range aid help uses height above ground while preserving the published English and limits");
             var imuRate = release.Present("IMU_INTEG_RATE", true);
             var accelBias = release.Present("EKF2_ABIAS_INIT", true);
             var baroFusion = release.Present("EKF2_BARO_CTRL", true);

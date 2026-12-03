@@ -8543,6 +8543,51 @@ armed.</english>
       <options>0: Disabled
 1: Enabled</options>
     </param>
+    <param name="EKF2_EV_POS_Y" recordSha256="a281af33325a6554ff586da0f240f35ca1d3a35d092d8b98852f88ecee34074e" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_EV_POS_Z" recordSha256="7339272ffc363365ac532b690ee00781062201ae9aa0e8ad97f042247f60c3cc" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_IMU_POS_Y" recordSha256="afe842a2119fa8a8ac9620008315d638fcfbddea8f74fafd13487192a14d2809" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_IMU_POS_Z" recordSha256="90af6d681b32f528bb460605812d063296d9c145d9542a01e569377364d7cdbf" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_OF_POS_Y" recordSha256="3de02308275f1fa76f65fac472b0c71de8256bdb5cf296fbc709e69f31aa7fd8" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_OF_POS_Z" recordSha256="101d61bf30081bf666410e24aa18432c57cbe27bae81c326e294188b4eb347de" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_RNG_A_HMAX" recordSha256="3eed23707c59915b25a59793f48b040a7fa24f0465bda4e4b7c3cee8e3ff6d3c" units="m">
+      <english>If the vehicle absolute altitude exceeds this value then the estimator will not fuse range measurements to estimate its height. This only applies when conditional range aid mode is activated (EKF2_RNG_CTRL = 1).</english>
+      <chinese>条件式测距辅助的最大离地高度。离地高度超过此值时，估计器不再融合测距数据来估计高度。仅在条件式测距辅助模式启用时适用（EKF2_RNG_CTRL = 1）。</chinese>
+      <options>1.0 10.0</options>
+    </param>
+    <param name="EKF2_RNG_POS_Y" recordSha256="2c2d327bec50c849ddee931b5e164a65a562ee38b1204e8f7514298e6c0a96c7" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_RNG_POS_Z" recordSha256="69f8f45de538ee79bd3c25a99bdaa1ac34a807217a5f25b55ac21d72ec847380" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
   </release>
   <release tag="v1.18.0" git="935addf1d6bec6e955b155494a52e7eb4b750eb3" target="px4_fmu-v6x_default" versionCode="17957119" vendorId="12677" productId="53" boardVersion="53" generalCrc="3085213349" parameterCrc="3710241865" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/px4_fmu-v6x_default.px4" metadataSha256="78179f55e5adf8645061cf8f828d72bf832bfff7ea18dfe21158990c1ff19bdf">
     <param name="SDLOG_BACKEND" recordSha256="3177a780ef8d937696d8d26369880d4353481e2350017971848643ac470195fd" units="">
@@ -18747,6 +18792,60 @@ Typical motors for 5 inch props have 14 poles.
       <options>0: Disabled
 1: Enabled</options>
     </param>
+    <param name="EKF2_EV_POS_Y" recordSha256="7fc70014f579b143218f4a11ae16f12cf4f64a27cf96f8fbf0c91c7d5d24cdf0" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity
+</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_EV_POS_Z" recordSha256="eb64d0a4559c22dbce84c4b8e53bf850f0a2edc20fe7fedc8dd01bfab07dd1a7" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity
+</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_IMU_POS_Y" recordSha256="f604cf8eeae7cfc8b15355dda04e61644214b06dff14601402f7938634d6b73e" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity
+</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_IMU_POS_Z" recordSha256="938c26c916ec693843476b5070f1ccd2dc090a5c9e45902ae9795de6dadff129" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity
+</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_OF_POS_Y" recordSha256="94f50bfa29ee3b3577c1b102fccd8caab7c2d5f9ebbcc7bc5b60ed46f3d79ce0" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity
+</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_OF_POS_Z" recordSha256="b12d5fdde5c6fdddcb4a122afdaa1a0842626d07f42e2cfe54d2d93a946af9d7" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity
+</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_RNG_A_HMAX" recordSha256="9873eb160ac4063de0c245db6952daaa1cd15c4d37be399bbfa105aa05589f2e" units="m">
+      <english>If the vehicle absolute altitude exceeds this value then the estimator will not fuse range measurements to estimate its height. This only applies when conditional range aid mode is activated (EKF2_RNG_CTRL = 1).
+</english>
+      <chinese>条件式测距辅助的最大离地高度。离地高度超过此值时，估计器不再融合测距数据来估计高度。仅在条件式测距辅助模式启用时适用（EKF2_RNG_CTRL = 1）。</chinese>
+      <options>1.0 10.0</options>
+    </param>
+    <param name="EKF2_RNG_POS_Y" recordSha256="b956f34451c4c977d785aa397ba76188b1ba00141df1d88c4c853ca0a6f7c2a4" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity
+</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_RNG_POS_Z" recordSha256="e17f924a87e1731a72f50cdc62d61ecce88f64fc94ea320d30bb34a30463c5c1" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity
+</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
   </release>
   <release tag="v1.16.0" git="6ea3539157ca358c70a515878b77077af7d4611d" target="px4_fmu-v6x_default" versionCode="17826047" vendorId="12677" productId="53" boardVersion="53" generalCrc="2464412558" parameterCrc="3642004195" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.0/px4_fmu-v6x_default.px4" metadataSha256="d62b945690588f361296b95161b76f3929360a2dd7cd65164bd1db85b8095347">
     <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
@@ -26576,6 +26675,61 @@ bit 7: MAIN 8</options>
       <chinese>设为 1 时，将该输出从 RSSI 切换为 S.BUS 第 1 版输出。</chinese>
       <options>0: Disabled
 1: Enabled</options>
+    </param>
+    <param name="EKF2_EV_POS_Y" recordSha256="a281af33325a6554ff586da0f240f35ca1d3a35d092d8b98852f88ecee34074e" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_EV_POS_Z" recordSha256="7339272ffc363365ac532b690ee00781062201ae9aa0e8ad97f042247f60c3cc" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_GPS_POS_Y" recordSha256="b1c792d448638fe58a0c359ef5c42b3e8aa7c40c3554e8d7ab2b3c06050171d0" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_GPS_POS_Z" recordSha256="3d1c04bc8d68348b0d2e9542973159971797fbacb329993cdc3193e769a54220" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_IMU_POS_Y" recordSha256="afe842a2119fa8a8ac9620008315d638fcfbddea8f74fafd13487192a14d2809" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_IMU_POS_Z" recordSha256="90af6d681b32f528bb460605812d063296d9c145d9542a01e569377364d7cdbf" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_OF_POS_Y" recordSha256="3de02308275f1fa76f65fac472b0c71de8256bdb5cf296fbc709e69f31aa7fd8" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_OF_POS_Z" recordSha256="101d61bf30081bf666410e24aa18432c57cbe27bae81c326e294188b4eb347de" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_RNG_A_HMAX" recordSha256="3eed23707c59915b25a59793f48b040a7fa24f0465bda4e4b7c3cee8e3ff6d3c" units="m">
+      <english>If the vehicle absolute altitude exceeds this value then the estimator will not fuse range measurements to estimate its height. This only applies when conditional range aid mode is activated (EKF2_RNG_CTRL = 1).</english>
+      <chinese>条件式测距辅助的最大离地高度。离地高度超过此值时，估计器不再融合测距数据来估计高度。仅在条件式测距辅助模式启用时适用（EKF2_RNG_CTRL = 1）。</chinese>
+      <options>1.0 10.0</options>
+    </param>
+    <param name="EKF2_RNG_POS_Y" recordSha256="2c2d327bec50c849ddee931b5e164a65a562ee38b1204e8f7514298e6c0a96c7" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_RNG_POS_Z" recordSha256="69f8f45de538ee79bd3c25a99bdaa1ac34a807217a5f25b55ac21d72ec847380" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
     </param>
   </release>
   <release tag="v1.18.0" git="935addf1d6bec6e955b155494a52e7eb4b750eb3" target="px4_fmu-v6c_default" versionCode="17957119" vendorId="12677" productId="56" boardVersion="56" generalCrc="4220802728" parameterCrc="3640931104" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/px4_fmu-v6c_default.px4" metadataSha256="5e12bebd38c8648acf40b76f7e0cbecb86b51d4ea62570ced374a9bcf50bc8e8">
@@ -36461,6 +36615,60 @@ Typical motors for 5 inch props have 14 poles.
       <options>0: Disabled
 1: Enabled</options>
     </param>
+    <param name="EKF2_EV_POS_Y" recordSha256="7fc70014f579b143218f4a11ae16f12cf4f64a27cf96f8fbf0c91c7d5d24cdf0" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity
+</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_EV_POS_Z" recordSha256="eb64d0a4559c22dbce84c4b8e53bf850f0a2edc20fe7fedc8dd01bfab07dd1a7" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity
+</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_IMU_POS_Y" recordSha256="f604cf8eeae7cfc8b15355dda04e61644214b06dff14601402f7938634d6b73e" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity
+</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_IMU_POS_Z" recordSha256="938c26c916ec693843476b5070f1ccd2dc090a5c9e45902ae9795de6dadff129" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity
+</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_OF_POS_Y" recordSha256="94f50bfa29ee3b3577c1b102fccd8caab7c2d5f9ebbcc7bc5b60ed46f3d79ce0" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity
+</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_OF_POS_Z" recordSha256="b12d5fdde5c6fdddcb4a122afdaa1a0842626d07f42e2cfe54d2d93a946af9d7" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity
+</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_RNG_A_HMAX" recordSha256="9873eb160ac4063de0c245db6952daaa1cd15c4d37be399bbfa105aa05589f2e" units="m">
+      <english>If the vehicle absolute altitude exceeds this value then the estimator will not fuse range measurements to estimate its height. This only applies when conditional range aid mode is activated (EKF2_RNG_CTRL = 1).
+</english>
+      <chinese>条件式测距辅助的最大离地高度。离地高度超过此值时，估计器不再融合测距数据来估计高度。仅在条件式测距辅助模式启用时适用（EKF2_RNG_CTRL = 1）。</chinese>
+      <options>1.0 10.0</options>
+    </param>
+    <param name="EKF2_RNG_POS_Y" recordSha256="b956f34451c4c977d785aa397ba76188b1ba00141df1d88c4c853ca0a6f7c2a4" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity
+</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_RNG_POS_Z" recordSha256="e17f924a87e1731a72f50cdc62d61ecce88f64fc94ea320d30bb34a30463c5c1" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity
+</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
   </release>
   <release tag="v1.16.0" git="6ea3539157ca358c70a515878b77077af7d4611d" target="px4_fmu-v6c_default" versionCode="17826047" vendorId="12677" productId="56" boardVersion="56" generalCrc="1348826035" parameterCrc="3124866315" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.0/px4_fmu-v6c_default.px4" metadataSha256="aae550f5ac41a265fd1c3538942475ddb9d892bcc32d0d935a1d8cb583368481">
     <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
@@ -44166,6 +44374,61 @@ bit 7: MAIN 8</options>
       <chinese>设为 1 时，将该输出从 RSSI 切换为 S.BUS 第 1 版输出。</chinese>
       <options>0: Disabled
 1: Enabled</options>
+    </param>
+    <param name="EKF2_EV_POS_Y" recordSha256="a281af33325a6554ff586da0f240f35ca1d3a35d092d8b98852f88ecee34074e" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_EV_POS_Z" recordSha256="7339272ffc363365ac532b690ee00781062201ae9aa0e8ad97f042247f60c3cc" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_GPS_POS_Y" recordSha256="b1c792d448638fe58a0c359ef5c42b3e8aa7c40c3554e8d7ab2b3c06050171d0" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_GPS_POS_Z" recordSha256="3d1c04bc8d68348b0d2e9542973159971797fbacb329993cdc3193e769a54220" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_IMU_POS_Y" recordSha256="afe842a2119fa8a8ac9620008315d638fcfbddea8f74fafd13487192a14d2809" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_IMU_POS_Z" recordSha256="90af6d681b32f528bb460605812d063296d9c145d9542a01e569377364d7cdbf" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_OF_POS_Y" recordSha256="3de02308275f1fa76f65fac472b0c71de8256bdb5cf296fbc709e69f31aa7fd8" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_OF_POS_Z" recordSha256="101d61bf30081bf666410e24aa18432c57cbe27bae81c326e294188b4eb347de" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_RNG_A_HMAX" recordSha256="3eed23707c59915b25a59793f48b040a7fa24f0465bda4e4b7c3cee8e3ff6d3c" units="m">
+      <english>If the vehicle absolute altitude exceeds this value then the estimator will not fuse range measurements to estimate its height. This only applies when conditional range aid mode is activated (EKF2_RNG_CTRL = 1).</english>
+      <chinese>条件式测距辅助的最大离地高度。离地高度超过此值时，估计器不再融合测距数据来估计高度。仅在条件式测距辅助模式启用时适用（EKF2_RNG_CTRL = 1）。</chinese>
+      <options>1.0 10.0</options>
+    </param>
+    <param name="EKF2_RNG_POS_Y" recordSha256="2c2d327bec50c849ddee931b5e164a65a562ee38b1204e8f7514298e6c0a96c7" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_RNG_POS_Z" recordSha256="69f8f45de538ee79bd3c25a99bdaa1ac34a807217a5f25b55ac21d72ec847380" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
     </param>
   </release>
   <release tag="v1.17.0" git="d6f12ad1c4f70ad3230afd7d86e971421e02fef4" target="px4_fmu-v6c_default" versionCode="17891583" vendorId="12677" productId="56" boardVersion="56" generalCrc="2178446244" parameterCrc="340718562" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.17.0/px4_fmu-v6c_default.px4" metadataSha256="8127425bb9b8d2a7f873661742f80633ba808270cc689eef0d0a57a1bd52ded8">
@@ -52465,6 +52728,51 @@ armed.</english>
       <options>0: Disabled
 1: Enabled</options>
     </param>
+    <param name="EKF2_EV_POS_Y" recordSha256="a281af33325a6554ff586da0f240f35ca1d3a35d092d8b98852f88ecee34074e" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_EV_POS_Z" recordSha256="7339272ffc363365ac532b690ee00781062201ae9aa0e8ad97f042247f60c3cc" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_IMU_POS_Y" recordSha256="afe842a2119fa8a8ac9620008315d638fcfbddea8f74fafd13487192a14d2809" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_IMU_POS_Z" recordSha256="90af6d681b32f528bb460605812d063296d9c145d9542a01e569377364d7cdbf" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_OF_POS_Y" recordSha256="3de02308275f1fa76f65fac472b0c71de8256bdb5cf296fbc709e69f31aa7fd8" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_OF_POS_Z" recordSha256="101d61bf30081bf666410e24aa18432c57cbe27bae81c326e294188b4eb347de" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_RNG_A_HMAX" recordSha256="3eed23707c59915b25a59793f48b040a7fa24f0465bda4e4b7c3cee8e3ff6d3c" units="m">
+      <english>If the vehicle absolute altitude exceeds this value then the estimator will not fuse range measurements to estimate its height. This only applies when conditional range aid mode is activated (EKF2_RNG_CTRL = 1).</english>
+      <chinese>条件式测距辅助的最大离地高度。离地高度超过此值时，估计器不再融合测距数据来估计高度。仅在条件式测距辅助模式启用时适用（EKF2_RNG_CTRL = 1）。</chinese>
+      <options>1.0 10.0</options>
+    </param>
+    <param name="EKF2_RNG_POS_Y" recordSha256="2c2d327bec50c849ddee931b5e164a65a562ee38b1204e8f7514298e6c0a96c7" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_RNG_POS_Z" recordSha256="69f8f45de538ee79bd3c25a99bdaa1ac34a807217a5f25b55ac21d72ec847380" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
   </release>
   <release tag="v1.16.2" git="54f0455ffcd755534539a7cf33a09a20bf71d29d" target="px4_fmu-v6c_default" versionCode="17826559" vendorId="12677" productId="56" boardVersion="56" generalCrc="1348826035" parameterCrc="3124866315" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.2/px4_fmu-v6c_default.px4" metadataSha256="aae550f5ac41a265fd1c3538942475ddb9d892bcc32d0d935a1d8cb583368481">
     <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
@@ -60170,6 +60478,61 @@ bit 7: MAIN 8</options>
       <chinese>设为 1 时，将该输出从 RSSI 切换为 S.BUS 第 1 版输出。</chinese>
       <options>0: Disabled
 1: Enabled</options>
+    </param>
+    <param name="EKF2_EV_POS_Y" recordSha256="a281af33325a6554ff586da0f240f35ca1d3a35d092d8b98852f88ecee34074e" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_EV_POS_Z" recordSha256="7339272ffc363365ac532b690ee00781062201ae9aa0e8ad97f042247f60c3cc" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_GPS_POS_Y" recordSha256="b1c792d448638fe58a0c359ef5c42b3e8aa7c40c3554e8d7ab2b3c06050171d0" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_GPS_POS_Z" recordSha256="3d1c04bc8d68348b0d2e9542973159971797fbacb329993cdc3193e769a54220" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_IMU_POS_Y" recordSha256="afe842a2119fa8a8ac9620008315d638fcfbddea8f74fafd13487192a14d2809" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_IMU_POS_Z" recordSha256="90af6d681b32f528bb460605812d063296d9c145d9542a01e569377364d7cdbf" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_OF_POS_Y" recordSha256="3de02308275f1fa76f65fac472b0c71de8256bdb5cf296fbc709e69f31aa7fd8" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_OF_POS_Z" recordSha256="101d61bf30081bf666410e24aa18432c57cbe27bae81c326e294188b4eb347de" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_RNG_A_HMAX" recordSha256="3eed23707c59915b25a59793f48b040a7fa24f0465bda4e4b7c3cee8e3ff6d3c" units="m">
+      <english>If the vehicle absolute altitude exceeds this value then the estimator will not fuse range measurements to estimate its height. This only applies when conditional range aid mode is activated (EKF2_RNG_CTRL = 1).</english>
+      <chinese>条件式测距辅助的最大离地高度。离地高度超过此值时，估计器不再融合测距数据来估计高度。仅在条件式测距辅助模式启用时适用（EKF2_RNG_CTRL = 1）。</chinese>
+      <options>1.0 10.0</options>
+    </param>
+    <param name="EKF2_RNG_POS_Y" recordSha256="2c2d327bec50c849ddee931b5e164a65a562ee38b1204e8f7514298e6c0a96c7" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_RNG_POS_Z" recordSha256="69f8f45de538ee79bd3c25a99bdaa1ac34a807217a5f25b55ac21d72ec847380" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
     </param>
   </release>
   <release tag="v1.16.2" git="54f0455ffcd755534539a7cf33a09a20bf71d29d" target="px4_fmu-v6x_default" versionCode="17826559" vendorId="12677" productId="53" boardVersion="53" generalCrc="2464412558" parameterCrc="3642004195" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.2/px4_fmu-v6x_default.px4" metadataSha256="d62b945690588f361296b95161b76f3929360a2dd7cd65164bd1db85b8095347">
@@ -68000,6 +68363,61 @@ bit 7: MAIN 8</options>
       <chinese>设为 1 时，将该输出从 RSSI 切换为 S.BUS 第 1 版输出。</chinese>
       <options>0: Disabled
 1: Enabled</options>
+    </param>
+    <param name="EKF2_EV_POS_Y" recordSha256="a281af33325a6554ff586da0f240f35ca1d3a35d092d8b98852f88ecee34074e" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_EV_POS_Z" recordSha256="7339272ffc363365ac532b690ee00781062201ae9aa0e8ad97f042247f60c3cc" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_GPS_POS_Y" recordSha256="b1c792d448638fe58a0c359ef5c42b3e8aa7c40c3554e8d7ab2b3c06050171d0" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_GPS_POS_Z" recordSha256="3d1c04bc8d68348b0d2e9542973159971797fbacb329993cdc3193e769a54220" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_IMU_POS_Y" recordSha256="afe842a2119fa8a8ac9620008315d638fcfbddea8f74fafd13487192a14d2809" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_IMU_POS_Z" recordSha256="90af6d681b32f528bb460605812d063296d9c145d9542a01e569377364d7cdbf" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_OF_POS_Y" recordSha256="3de02308275f1fa76f65fac472b0c71de8256bdb5cf296fbc709e69f31aa7fd8" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_OF_POS_Z" recordSha256="101d61bf30081bf666410e24aa18432c57cbe27bae81c326e294188b4eb347de" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_RNG_A_HMAX" recordSha256="3eed23707c59915b25a59793f48b040a7fa24f0465bda4e4b7c3cee8e3ff6d3c" units="m">
+      <english>If the vehicle absolute altitude exceeds this value then the estimator will not fuse range measurements to estimate its height. This only applies when conditional range aid mode is activated (EKF2_RNG_CTRL = 1).</english>
+      <chinese>条件式测距辅助的最大离地高度。离地高度超过此值时，估计器不再融合测距数据来估计高度。仅在条件式测距辅助模式启用时适用（EKF2_RNG_CTRL = 1）。</chinese>
+      <options>1.0 10.0</options>
+    </param>
+    <param name="EKF2_RNG_POS_Y" recordSha256="2c2d327bec50c849ddee931b5e164a65a562ee38b1204e8f7514298e6c0a96c7" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Y 轴位置（向右为正）。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_RNG_POS_Z" recordSha256="69f8f45de538ee79bd3c25a99bdaa1ac34a807217a5f25b55ac21d72ec847380" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
+      <options />
     </param>
   </release>
   <release tag="v1.16.1-rc2" git="94cb2012792b2ae89f0b147cfee53ee31ae550be" target="px4_fmu-v6c_default" versionCode="17826240" vendorId="12677" productId="56" boardVersion="56" generalCrc="1348826035" parameterCrc="3124866315" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.1/px4_fmu-v6c_default.px4" metadataSha256="aae550f5ac41a265fd1c3538942475ddb9d892bcc32d0d935a1d8cb583368481">
