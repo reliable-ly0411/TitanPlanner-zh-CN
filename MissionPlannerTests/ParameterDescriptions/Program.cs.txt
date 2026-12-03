@@ -4205,6 +4205,24 @@ internal static class Program
             Check(extraRate.SearchText.Contains("PWM EXTRA 1") && extraRate.Units == "Hz" && extraRate.Options == "0 400" &&
                 extraRate.Description.StartsWith(old.Present("PWM_EXTRA_RATE1", false).Description, StringComparison.Ordinal),
                 "extra bank label matches the native parameter and retains its published source text");
+            var fuelRatio = old.Present("COM_EF_C2T", true);
+            var trackingPeriod = old.Present("FW_L1_PERIOD", true);
+            var batteryDrop = old.Present("BAT2_V_LOAD_DROP", true);
+            var simLatitude = old.Present("SIH_LOC_LAT0", true);
+            var board112 = build.Item1 == 17564671u;
+            Check(fuelRatio.SearchText.Contains("电池电流与油门的比值") &&
+                fuelRatio.Units == "A/%" && fuelRatio.Options == "0.0 50.0",
+                "legacy engine status help keeps its native ratio and range");
+            Check(trackingPeriod.SearchText.Contains("18 至 25 秒") &&
+                trackingPeriod.Units == (board112 ? "m" : "s") &&
+                trackingPeriod.Options == (board112 ? "12.0 50.0" : "7.0 50.0"),
+                "fixed L1 source clarifies the old published unit discrepancy without rewriting the record");
+            Check(batteryDrop.SearchText.Contains("电池 2") && batteryDrop.SearchText.Contains("BAT2_R_INTERNAL") &&
+                batteryDrop.Units == "V" && batteryDrop.Options == "0.07 0.5",
+                "historical battery notes keep the second battery binding and original range");
+            Check(simLatitude.SearchText.Contains("450000000") && simLatitude.Units == "deg*1e7" &&
+                simLatitude.Options == "-850000000 850000000",
+                "legacy simulator latitude retains the integer representation");
             var rangeAid = old.Present("EKF2_RNG_A_HMAX", true);
             var opticNoise = old.Present("EKF2_OF_N_MAX", true);
             var visionAxis = old.Present("EKF2_EV_POS_Y", true);
@@ -4260,6 +4278,10 @@ internal static class Program
         }
         var rc2 = catalog.Identify(0x011001c0, new byte[] { 0, 0, 0, 0x79, 0x12, 0x20, 0xcb, 0x94 }, 12677,
             53, 53, uri, 2464412558);
+        var rcCount = rc2.Present("RC_CHAN_CNT", true);
+        Check(rcCount.SearchText.Contains("至少有一项已映射") &&
+            rc2.Present("RC_CHAN_CNT", false).Description.Contains("only meant for ground station use"),
+            "the RC2 count keeps the old English while explaining its fixed source validity check");
         var can = rc2.Present("UAVCAN_BITRATE", true);
         Check(can.SearchText.Contains("CAN 总线比特率") && can.Units == "bit/s" && can.Options == "20000 1000000",
             "exact RC2 record now receives the audited source description");
