@@ -3875,6 +3875,35 @@ internal static class Program
             Check(magnetometer.SearchText.Contains("CAL_MAG3_ROLL") && magnetometer.SearchText.Contains("大于或等于零") &&
                 !magnetometer.SearchText.Contains("CAL_MAG0_ROLL"),
                 "custom compass rotation keeps the correct instance and threshold");
+            var thermalStart = release.Present("SYS_CAL_ACCEL", true);
+            var thermalRise = release.Present("SYS_CAL_TDEL", true);
+            Check(thermalStart.SearchText.Contains("加速度计温度校准") && thermalStart.Options == "0 1" &&
+                thermalRise.Units == "celcius" && thermalRise.Options == "Min: 10" &&
+                thermalRise.SearchText.Contains("温升超过 SYS_CAL_TDEL"),
+                "thermal calibration keeps the original startup values and temperature unit");
+            var accelThermal = release.Present("TC_A0_X3_2", true);
+            var baroThermal = release.Present("TC_B0_X5", true);
+            var gyroThermal = release.Present("TC_G_ENABLE", true);
+            if (item.Item1 == "v1.18.0")
+            {
+                Check(accelThermal == null && baroThermal == null && gyroThermal == null,
+                    "firmware without individual thermal slots does not borrow older records");
+            }
+            else
+            {
+                Check(accelThermal.SearchText.Contains("Z 轴偏移量温度多项式的 3 次项") &&
+                    baroThermal.SearchText.Contains("气压计偏移量温度多项式的 5 次项") &&
+                    accelThermal.Description.StartsWith(release.Present("TC_A0_X3_2", false).Description, StringComparison.Ordinal),
+                    "thermal coefficient help preserves the official axis and polynomial order");
+                Check(gyroThermal.Options == "0: Disabled\n1: Enabled" && gyroThermal.SearchText.Contains("陀螺仪温度补偿"),
+                    "thermal compensation keeps the original enable options in order");
+            }
+            var batteryEmpty = release.Present("BAT1_V_EMPTY", true);
+            var batteryDivider = release.Present("BAT1_V_DIV", true);
+            Check(batteryEmpty.Units == "V" && batteryEmpty.SearchText.Contains("剩余电量约 10%") &&
+                batteryDivider.SearchText.Contains("电池 1 电压与 ADC 输入电压的比值（分压系数）") &&
+                batteryDivider.Description.StartsWith(release.Present("BAT1_V_DIV", false).Description, StringComparison.Ordinal),
+                "battery help states remaining charge and the confirmed divider direction");
             var gnss = release.Present("GPS_1_GNSS", true);
             var protocol = release.Present("GPS_1_PROTOCOL", true);
             Check(gnss.SearchText.Contains("第 3 位为北斗") &&
