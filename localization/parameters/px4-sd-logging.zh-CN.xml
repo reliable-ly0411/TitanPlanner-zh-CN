@@ -9994,6 +9994,771 @@ ORIENTATION_RIGHTSIDE_UP = 32</english>
       <chinese>需要调节温度的目标 IMU 设备 ID。</chinese>
       <options />
     </param>
+    <param name="MAN_ARM_GESTURE" recordSha256="abc2f68f9d0f885e28e184925452f5870eedb96d046c632d69665ba6af4cba70" units="">
+      <english>This determines if moving the left stick to the lower right
+arms and to the lower left disarms the vehicle.</english>
+      <chinese>决定是否通过将左摇杆移至右下角来解锁、移至左下角来上锁。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAN_DEADZONE" recordSha256="50b36bcf83f1f9c02ef6da9360605d2253f4a832907f7bf3fc97718659bbfb17" units="">
+      <english>Range around stick center ignored to prevent
+vehicle drift from stick hardware inaccuracy.
+Does not apply to any precise constant input like
+throttle and attitude or rate piloting.</english>
+      <chinese>忽略摇杆中心附近此范围内的输入，防止摇杆硬件误差导致飞行器漂移。不用于油门、姿态或角速度操纵等需要精确恒定输入的情况。</chinese>
+      <options>0.0 1.0</options>
+    </param>
+    <param name="MAN_KILL_GEST_T" recordSha256="638b281117933c12b1587bcbcc75442054224952dd934ea46a5c1bdbf9d5154b" units="s">
+      <english>The timeout for holding the left stick to the lower left
+and the right stick to the lower right at the same time until the gesture
+kills the actuators one-way.
+A negative value disables the feature.</english>
+      <chinese>同时保持左摇杆在左下角、右摇杆在右下角，达到此持续时间后，手势将单向停止执行器。负值禁用此功能。</chinese>
+      <options>-1.0 15.0</options>
+    </param>
+    <param name="RC_CRSF_TEL_EN" recordSha256="dce4966e1466bb1f20525a0656ed9e0ccf56d6db433b845151c6a4734700b749" units="">
+      <english>Crossfire telemetry enable</english>
+      <chinese>启用 Crossfire 遥测。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="RC_GHST_TEL_EN" recordSha256="f16a8bf62c102e5221da04a0fc2bd0c990bdfa081deab24f9415cdfad1d20afa" units="">
+      <english>Ghost telemetry enable</english>
+      <chinese>启用 Ghost 遥测。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="RC_CHAN_CNT" recordSha256="e593834ad5f640368d6dd66e946b28ac26ea9f4cbbb838a9abbf656685d5307b" units="">
+      <english>This parameter is used by Ground Station software to save the number
+of channels which were used during RC calibration. It is only meant
+for ground station use.</english>
+      <chinese>遥控校准时使用的通道数。系统要接受遥控手动输入，该值必须大于 0，且油门、横滚、俯仰或偏航中至少一个通道已分配。</chinese>
+      <options>0 18</options>
+    </param>
+    <param name="RC_FAILS_THR" recordSha256="d76b4d439710372b3dd74333d9fb633c06eab760f753192de16349d91ed1005b" units="us">
+      <english>Use RC_MAP_FAILSAFE to specify which channel is used to indicate RC loss via this threshold.
+By default this is the throttle channel.
+Set to a PWM value slightly above the PWM value for the channel (e.g. throttle) in a failsafe event,
+but below the minimum PWM value for the channel during normal operation.
+Note: The default value of 0 disables the feature (it is below the expected range).</english>
+      <chinese>使用 RC_MAP_FAILSAFE 指定通过此阈值判断遥控失联的通道，默认是油门通道。阈值应略高于失联时该通道（例如油门）的 PWM 输出值，同时低于正常工作时的最低 PWM 值。默认值 0 低于预期范围，表示禁用此功能。</chinese>
+      <options>0 2200</options>
+    </param>
+    <param name="RC_MAP_AUX1" recordSha256="e21a30797f6097ba2e4c3b7089a3fdd9ac951415c4415d5de861b2cd41d79b5a" units="">
+      <english>AUX1 Passthrough RC channel</english>
+      <chinese>用于 AUX1 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX2" recordSha256="48d8ad026b4d0e5309e28a0842f3f8d47d84f162b9ca7b06252c88d229b0c706" units="">
+      <english>AUX2 Passthrough RC channel</english>
+      <chinese>用于 AUX2 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX3" recordSha256="d625be064b63a7296832805d5116818f8baaf158d10849c347caef2346d244f9" units="">
+      <english>AUX3 Passthrough RC channel</english>
+      <chinese>用于 AUX3 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX4" recordSha256="b0f58c1bf030978b10feba594e93a7f048e08536e8accd46484b785b18e9a401" units="">
+      <english>AUX4 Passthrough RC channel</english>
+      <chinese>用于 AUX4 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX5" recordSha256="b96d2a14c517ccfc2bd08121d56b13436a12b6a2b4925d3f14db551b64f3675b" units="">
+      <english>AUX5 Passthrough RC channel</english>
+      <chinese>用于 AUX5 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX6" recordSha256="2bd5ec967fae673e627d164ed6582780c6ec3b5a36006968beb47871ac83954f" units="">
+      <english>AUX6 Passthrough RC channel</english>
+      <chinese>用于 AUX6 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_ENG_MOT" recordSha256="d99fceed3373fe08ba319a148df36634ce75ff86027fe33d907a75e8f0bc01ba" units="">
+      <english>RC channel to engage the main motor (for helicopters)</english>
+      <chinese>用于接合主电机的遥控通道（直升机）。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FAILSAFE" recordSha256="c3aa76d0369cc62ca4d3d9d45d43b3e7a19c850189cd53725fb986bb51efa7b6" units="">
+      <english>Configures which RC channel is used by the receiver to indicate the signal was lost
+(on receivers that use output a fixed signal value to report lost signal).
+If set to 0, the channel mapped to throttle is used.
+Use RC_FAILS_THR to set the threshold indicating lost signal. By default it's below
+the expected range and hence disabled.</english>
+      <chinese>指定接收机用于表示信号丢失的遥控通道，适用于以固定输出值报告失联的接收机。设为 0 时使用映射到油门的通道。用 RC_FAILS_THR 设置表示失联的阈值；该阈值默认低于预期范围，因此默认禁用此功能。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM1" recordSha256="edf238191bf9a5cc5957bd0dfc67b40091424c48a4a6561454fd6380a800e6c7" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 1st parameter channel.
+Set to 0 to deactivate *</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 1 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM2" recordSha256="eca9258760436f97afbfccd5dfd3e22e59aa6cb0798f6300decad7dd81128f8c" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 2nd parameter channel.
+Set to 0 to deactivate *</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 2 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM3" recordSha256="35aaa0687f15f06d1fe7067499b7c0726fa2eefa510457ededd3301aed78455b" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 3th parameter channel.
+Set to 0 to deactivate *</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 3 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="TRIM_PITCH" recordSha256="a5061f04cf9b5d0be535d15a9c989728ddfe465dd07b40fa6d8694d9081e9c9f" units="">
+      <english>The trim value is the actuator control value the system needs
+for straight and level flight.</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="TRIM_ROLL" recordSha256="b94e0c9a468fe7635474010aa30ba6ce442fe8d3653cb08274d72261a55f59b2" units="">
+      <english>The trim value is the actuator control value the system needs
+for straight and level flight.</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="TRIM_YAW" recordSha256="aa32f5680ae765fd3a89e788083545a4f3522cee747831570ef800818433d10f" units="">
+      <english>The trim value is the actuator control value the system needs
+for straight and level flight.</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="RC_ARMSWITCH_TH" recordSha256="67365fac3c4a1d8f758ed7a2bc212822936a68141f2aade36bb0f608af6cfe69" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_ENG_MOT_TH" recordSha256="fd188fc93cd7ee0d2443d00dc13e57dd6644509769dfc1ac24ca6522fbe7227e" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_GEAR_TH" recordSha256="5bf8c5833aa529ec8afe918fa4c00cc8d3ba4c0b7199d1cbacf82250670e0650" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_KILLSWITCH_TH" recordSha256="e120b4773c8be3af062057b5b5586009cbd4ce53fea9a64108c0f3c87a5f0c58" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_LOITER_TH" recordSha256="ec959078515e6b29b97fc66dcef9e230b430d0cb30ce1a84c5151c9e12a09f10" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_MAP_ARM_SW" recordSha256="ed0e276321a395431d5dad4d06ef80f17c43f0adc7daed983daef0a302e3a817" units="">
+      <english>Use it to arm/disarm via switch instead of default throttle stick. If this is
+assigned, arming and disarming via stick is disabled.</english>
+      <chinese>使用开关解锁／上锁，替代默认的油门摇杆操作。分配此通道后，将禁用摇杆解锁／上锁。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLAPS" recordSha256="608461f346b3979bbe438643e24fa359210668040b92b0babe5c94c42d0ae027" units="">
+      <english>Flaps channel</english>
+      <chinese>襟翼通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLTMODE" recordSha256="f67782ca13993b145ec13558eb3be855576cf360200c2be9f58dbb3860c800ae" units="">
+      <english>If this parameter is non-zero, flight modes are only selected
+by this channel and are assigned to six slots.</english>
+      <chinese>此参数非零时，仅通过该通道选择飞行模式，并将模式分配到六个槽位。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLTM_BTN" recordSha256="669f4cea0ae7225688c581691e348f2eee9662bbabb6528fe0b2ada3812b5a13" units="">
+      <english>This bitmask allows to specify multiple channels for changing flight modes using
+momentary buttons. Each channel is assigned to a mode slot ((lowest channel = slot 1).
+The resulting modes for each slot X is defined by the COM_FLTMODEX parameters.
+The functionality can be used only if RC_MAP_FLTMODE is disabled.
+The maximum number of available slots and hence bits set in the mask is 6.</english>
+      <chinese>此位掩码可指定多个通道，通过瞬时按钮切换飞行模式。各通道依次对应模式槽位，编号最小的通道对应槽位 1；槽位 X 的模式由 COM_FLTMODEX 参数定义。仅在禁用 RC_MAP_FLTMODE 时可用。最多支持 6 个槽位，因此掩码最多置 6 位。</chinese>
+      <options>0 258048
+bit 0: Mask Channel 1 as a mode button
+bit 1: Mask Channel 2 as a mode button
+bit 2: Mask Channel 3 as a mode button
+bit 3: Mask Channel 4 as a mode button
+bit 4: Mask Channel 5 as a mode button
+bit 5: Mask Channel 6 as a mode button
+bit 6: Mask Channel 7 as a mode button
+bit 7: Mask Channel 8 as a mode button
+bit 8: Mask Channel 9 as a mode button
+bit 9: Mask Channel 10 as a mode button
+bit 10: Mask Channel 11 as a mode button
+bit 11: Mask Channel 12 as a mode button
+bit 12: Mask Channel 13 as a mode button
+bit 13: Mask Channel 14 as a mode button
+bit 14: Mask Channel 15 as a mode button
+bit 15: Mask Channel 16 as a mode button
+bit 16: Mask Channel 17 as a mode button
+bit 17: Mask Channel 18 as a mode button</options>
+    </param>
+    <param name="RC_MAP_GEAR_SW" recordSha256="6c06c92928b305ca50519fbea802c46ab071a258cc3bc4f43c7dbe2f1d10caae" units="">
+      <english>Landing gear switch channel</english>
+      <chinese>起落架开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_KILL_SW" recordSha256="eae16137266c567f26529fcdc097766d451cee707f481ef34a90d1933ee2de81" units="">
+      <english>This channel immediately sets all outputs to their disarmed values, parachutes are NOT deployed.
+Unlike termination this can be undone. Quickly flipping the switch back restores control.
+System auto-disarms after COM_KILL_DISARM seconds, preflight checks and re-arming are then required.</english>
+      <chinese>此通道立即将所有输出设为未解锁值，不会展开降落伞。它与飞行终止不同，可以撤销；迅速拨回开关可恢复控制。系统会在 COM_KILL_DISARM 秒后自动上锁，此后需要重新通过飞行前检查并解锁。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_LOITER_SW" recordSha256="3d2abf1d5efba45c3aaad96d617678aa0d651478030d6723c219e5cb889518a9" units="">
+      <english>Loiter switch channel</english>
+      <chinese>盘旋开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_MODE_SW" recordSha256="a003ee0d299ae419cd69ddbadddb106abf7b453fe3de147d64caacff9e910a5f" units="">
+      <english>This is the main flight mode selector.
+The channel index (starting from 1 for channel 1) indicates
+which channel should be used for deciding about the main mode.
+A value of zero indicates the switch is not assigned.</english>
+      <chinese>主飞行模式选择器。通道编号从 1 开始，用于指定决定主模式的通道；0 表示未分配此开关。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_OFFB_SW" recordSha256="7ed0ebe07363ed43bf654896a3bb47be833a7121e84da56d703d19f1c48c1c80" units="">
+      <english>Offboard switch channel</english>
+      <chinese>Offboard 机外控制开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PAY_SW" recordSha256="ec00870351bf122e098e550d794d054da2bfc07c60e0d719e65a9ec971e2ee97" units="">
+      <english>Payload Power Switch RC channel</english>
+      <chinese>载荷电源开关的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_RETURN_SW" recordSha256="b4fe5a39cc912387ce8b7a50c7ec087901ddd008cf0459d05944ae1697903d7f" units="">
+      <english>Return switch channel</english>
+      <chinese>返航开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_TERM_SW" recordSha256="b85b8d8680d32fff1b1506996f2011840d9bbf7954aabbd89011f5471f88484c" units="">
+      <english>This channel triggers irreversible flight termination:
+All outputs are disabled and set to their failsafe values (disarmed by default)
+and MAVLink parachutes are triggered.
+Unlike a kill switch, this cannot be undone until system reboot. Use with caution.</english>
+      <chinese>此通道触发不可逆的飞行终止：禁用所有输出并将其设为失效保护值（默认是未解锁值），同时触发 MAVLink 降落伞。它与紧急停止开关不同，只有重启系统才能解除，请谨慎使用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_TRANS_SW" recordSha256="d11b1c7a7b99355d3ad9454c309877ce43fb1ab2acf07c4cff0dd1dc8204f367" units="">
+      <english>VTOL transition switch channel mapping</english>
+      <chinese>垂直起降机过渡开关的通道映射。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_OFFB_TH" recordSha256="b7cfd8199cf883409cce56b686e422b773c4e3c137b78195db5c5297c6dc9a04" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_PAYLOAD_MIDTH" recordSha256="e77aeb2311096fb95effde13b033d98bfe071f9dbd0050616a7a20fad5e9586d" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_PAYLOAD_TH" recordSha256="aa10c11ee51d2b0a9d9f99c1caa4f6a90cdba11b55368bb132652d1f7887b9bd" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_RETURN_TH" recordSha256="d78cb83614f4a0ae550d5b2c840fb87f69710d8c58bfe640df959c66511635fe" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_TRANS_TH" recordSha256="f6284061df46f41a0ab7d3d17bbf3a2c16a7b8fcfff8fee778a30d07c27c4e63" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
   </release>
   <release tag="v1.18.0" git="935addf1d6bec6e955b155494a52e7eb4b750eb3" target="px4_fmu-v6x_default" versionCode="17957119" vendorId="12677" productId="53" boardVersion="53" generalCrc="3085213349" parameterCrc="3710241865" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/px4_fmu-v6x_default.px4" metadataSha256="78179f55e5adf8645061cf8f828d72bf832bfff7ea18dfe21158990c1ff19bdf">
     <param name="SDLOG_BACKEND" recordSha256="3177a780ef8d937696d8d26369880d4353481e2350017971848643ac470195fd" units="">
@@ -22081,6 +22846,808 @@ Applies to all models supported by SENS_EN_SF1XX.
 24: Upward
 25: Downward</options>
     </param>
+    <param name="MAN_ARM_GESTURE" recordSha256="cd71521d3bca22c8c5dd193511705fcadcb3e6db7d01a0bf2d994239fb487923" units="">
+      <english>This determines if moving the left stick to the lower right
+arms and to the lower left disarms the vehicle.
+</english>
+      <chinese>决定是否通过将左摇杆移至右下角来解锁、移至左下角来上锁。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAN_DEADZONE" recordSha256="8be8836378f5975ed6e9c583a95f64a7130cbf9bd4d25546c83d05967253ddd1" units="">
+      <english>Range around stick center ignored to prevent
+vehicle drift from stick hardware inaccuracy.
+
+Does not apply to any precise constant input like
+throttle and attitude or rate piloting.
+</english>
+      <chinese>忽略摇杆中心附近此范围内的输入，防止摇杆硬件误差导致飞行器漂移。不用于油门、姿态或角速度操纵等需要精确恒定输入的情况。</chinese>
+      <options>0.0 1.0</options>
+    </param>
+    <param name="MAN_KILL_GEST_T" recordSha256="ca7936fc39b92090b54dc98871de6ec61f065bb219d830a151e85b6b795b1dd2" units="s">
+      <english>The timeout for holding the left stick to the lower left
+and the right stick to the lower right at the same time until the gesture
+kills the actuators one-way.
+
+A negative value disables the feature.
+</english>
+      <chinese>同时保持左摇杆在左下角、右摇杆在右下角，达到此持续时间后，手势将单向停止执行器。负值禁用此功能。</chinese>
+      <options>-1.0 15.0</options>
+    </param>
+    <param name="MAN_OVERRIDE_SPD" recordSha256="256d5c7915cab460d7116c425abb3ae19d6d388c6c23c2d74f3fdb77db7be26e" units="1/s">
+      <english>Stick velocity above which the pilot regains control by switching to Position mode (or Altitude if position is unavailable). Unit: normalized stick travel per second — at 1.0, moving a stick half its range in ~0.5s triggers it. A negative value disables the feature. Only applies to multicopters and VTOLs in MC mode.
+</english>
+      <chinese>摇杆移动速度超过此值时，切换到位置模式（位置不可用时切换到高度模式），让操作者重新取得控制。单位为每秒归一化摇杆行程；设为 1.0 时，在约 0.5 秒内移动半个行程即可触发。负值禁用此功能。仅适用于多旋翼，以及处于多旋翼模式的垂直起降机。</chinese>
+      <options>-1.0 10.0</options>
+    </param>
+    <param name="RC_CRSF_TEL_EN" recordSha256="f99d12f4072487c00d450cbd62f247e511aff582956b34d3dcd52815bfea48dc" units="">
+      <english>Crossfire telemetry enable
+
+</english>
+      <chinese>启用 Crossfire 遥测。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="RC_GHST_TEL_EN" recordSha256="ba6c91e189a2dd51c771b7e00f15321424ddd61fd60b90bba625b4f2440916a8" units="">
+      <english>Ghost telemetry enable
+
+</english>
+      <chinese>启用 Ghost 遥测。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="RC_FAILS_THR" recordSha256="22ca803992e8118c3f0b74218c3e54e89001646a35919c5c219e5b6126b123b0" units="us">
+      <english>Use RC_MAP_FAILSAFE to specify which channel is used to indicate RC loss via this threshold.
+By default this is the throttle channel.
+
+Set to a PWM value slightly above the PWM value for the channel (e.g. throttle) in a failsafe event,
+but below the minimum PWM value for the channel during normal operation.
+
+Note: The default value of 0 disables the feature (it is below the expected range).
+</english>
+      <chinese>使用 RC_MAP_FAILSAFE 指定通过此阈值判断遥控失联的通道，默认是油门通道。阈值应略高于失联时该通道（例如油门）的 PWM 输出值，同时低于正常工作时的最低 PWM 值。默认值 0 低于预期范围，表示禁用此功能。</chinese>
+      <options>0 2200</options>
+    </param>
+    <param name="RC_MAP_AUX1" recordSha256="e21a30797f6097ba2e4c3b7089a3fdd9ac951415c4415d5de861b2cd41d79b5a" units="">
+      <english>AUX1 Passthrough RC channel</english>
+      <chinese>用于 AUX1 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX2" recordSha256="48d8ad026b4d0e5309e28a0842f3f8d47d84f162b9ca7b06252c88d229b0c706" units="">
+      <english>AUX2 Passthrough RC channel</english>
+      <chinese>用于 AUX2 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX3" recordSha256="d625be064b63a7296832805d5116818f8baaf158d10849c347caef2346d244f9" units="">
+      <english>AUX3 Passthrough RC channel</english>
+      <chinese>用于 AUX3 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX4" recordSha256="b0f58c1bf030978b10feba594e93a7f048e08536e8accd46484b785b18e9a401" units="">
+      <english>AUX4 Passthrough RC channel</english>
+      <chinese>用于 AUX4 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX5" recordSha256="b96d2a14c517ccfc2bd08121d56b13436a12b6a2b4925d3f14db551b64f3675b" units="">
+      <english>AUX5 Passthrough RC channel</english>
+      <chinese>用于 AUX5 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX6" recordSha256="2bd5ec967fae673e627d164ed6582780c6ec3b5a36006968beb47871ac83954f" units="">
+      <english>AUX6 Passthrough RC channel</english>
+      <chinese>用于 AUX6 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_ENG_MOT" recordSha256="d99fceed3373fe08ba319a148df36634ce75ff86027fe33d907a75e8f0bc01ba" units="">
+      <english>RC channel to engage the main motor (for helicopters)</english>
+      <chinese>用于接合主电机的遥控通道（直升机）。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FAILSAFE" recordSha256="eb6dc31e8f55582ea3970c03fb3b8421d928d4f02a90841fd656237e717a677a" units="">
+      <english>Configures which RC channel is used by the receiver to indicate the signal was lost
+(on receivers that use output a fixed signal value to report lost signal).
+If set to 0, the channel mapped to throttle is used.
+
+Use RC_FAILS_THR to set the threshold indicating lost signal. By default it's below
+the expected range and hence disabled.
+</english>
+      <chinese>指定接收机用于表示信号丢失的遥控通道，适用于以固定输出值报告失联的接收机。设为 0 时使用映射到油门的通道。用 RC_FAILS_THR 设置表示失联的阈值；该阈值默认低于预期范围，因此默认禁用此功能。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM1" recordSha256="37ccd92c4ee08becacf5682a8d67d615c801781bacfc4577a1a635dc04322065" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 1st parameter channel.
+Set to 0 to deactivate *
+</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 1 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM2" recordSha256="cf4945bcae174787bc768ae36fd33adefc6b570466a8bb1f5857d1aacec8ae76" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 2nd parameter channel.
+Set to 0 to deactivate *
+</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 2 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM3" recordSha256="a7789adffd96f26f5d13ecb22e1bcacda19fc749e57f267ab72c62c02a72bebc" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 3th parameter channel.
+Set to 0 to deactivate *
+</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 3 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="TRIM_PITCH" recordSha256="05c24b8aff855d067ea120338110d34585dde83a586368745b277339303d848f" units="">
+      <english>The trim value is the actuator control value the system needs
+for straight and level flight.
+</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="TRIM_ROLL" recordSha256="c4138a30a5c54db2df62cb31646d76fcbcfd1d0006f7711db690c448de1e73b3" units="">
+      <english>The trim value is the actuator control value the system needs
+for straight and level flight.
+</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="TRIM_YAW" recordSha256="43541a99ffcaf210a40ec072aa69a8b1c817bf3fb117a52990f45bdac169953d" units="">
+      <english>The trim value is the actuator control value the system needs
+for straight and level flight.
+</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="RC_ARMSWITCH_TH" recordSha256="cfe8ba434ae5f35fd510e7123ce8ee06442b1e89440762801561dc020cf4ddf9" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th
+</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_ENG_MOT_TH" recordSha256="ec737dc32caf41164d11faad39b778833b7b5274890ded629c922d47731ba3e2" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th
+</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_GEAR_TH" recordSha256="1800c6154a467b3aea6bcb85f2db441677320a8baae959711a9cfe55e6ff0cd4" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th
+</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_KILLSWITCH_TH" recordSha256="87ef7d930065700686d978c1b118193d5dd3b62990716c33c36edfb4fd2e5723" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th
+</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_LOITER_TH" recordSha256="417430aac7332647fea4b28a0df067c68ef3f7dcbae079109345f9e5467396a3" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th
+</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_MAP_ARM_SW" recordSha256="01ce5644744de520a76c0def4b904bf89b13d8f94458e7fc297b65c0ddee161a" units="">
+      <english>Use it to arm/disarm via switch instead of default throttle stick. If this is
+assigned, arming and disarming via stick is disabled.
+</english>
+      <chinese>使用开关解锁／上锁，替代默认的油门摇杆操作。分配此通道后，将禁用摇杆解锁／上锁。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLAPS" recordSha256="608461f346b3979bbe438643e24fa359210668040b92b0babe5c94c42d0ae027" units="">
+      <english>Flaps channel</english>
+      <chinese>襟翼通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLTMODE" recordSha256="1ef99ed28c74ec96cd65508fdbe3771d92b8a9ae170af0fdfc220de27ea17db3" units="">
+      <english>If this parameter is non-zero, flight modes are only selected
+by this channel and are assigned to six slots.
+</english>
+      <chinese>此参数非零时，仅通过该通道选择飞行模式，并将模式分配到六个槽位。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLTM_BTN" recordSha256="725e480c43213a31c5b8d19456a8666a65f31c5592de9be14998165c5fbd7d0d" units="">
+      <english>This bitmask allows to specify multiple channels for changing flight modes using
+momentary buttons. Each channel is assigned to a mode slot ((lowest channel = slot 1).
+The resulting modes for each slot X is defined by the COM_FLTMODEX parameters.
+The functionality can be used only if RC_MAP_FLTMODE is disabled.
+
+The maximum number of available slots and hence bits set in the mask is 6.
+</english>
+      <chinese>此位掩码可指定多个通道，通过瞬时按钮切换飞行模式。各通道依次对应模式槽位，编号最小的通道对应槽位 1；槽位 X 的模式由 COM_FLTMODEX 参数定义。仅在禁用 RC_MAP_FLTMODE 时可用。最多支持 6 个槽位，因此掩码最多置 6 位。</chinese>
+      <options>0 258048
+bit 0: Mask Channel 1 as a mode button
+bit 1: Mask Channel 2 as a mode button
+bit 2: Mask Channel 3 as a mode button
+bit 3: Mask Channel 4 as a mode button
+bit 4: Mask Channel 5 as a mode button
+bit 5: Mask Channel 6 as a mode button
+bit 6: Mask Channel 7 as a mode button
+bit 7: Mask Channel 8 as a mode button
+bit 8: Mask Channel 9 as a mode button
+bit 9: Mask Channel 10 as a mode button
+bit 10: Mask Channel 11 as a mode button
+bit 11: Mask Channel 12 as a mode button
+bit 12: Mask Channel 13 as a mode button
+bit 13: Mask Channel 14 as a mode button
+bit 14: Mask Channel 15 as a mode button
+bit 15: Mask Channel 16 as a mode button
+bit 16: Mask Channel 17 as a mode button
+bit 17: Mask Channel 18 as a mode button</options>
+    </param>
+    <param name="RC_MAP_GEAR_SW" recordSha256="6c06c92928b305ca50519fbea802c46ab071a258cc3bc4f43c7dbe2f1d10caae" units="">
+      <english>Landing gear switch channel</english>
+      <chinese>起落架开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_KILL_SW" recordSha256="0ec79e8afb737b544a7c0b786a06d02e4bd6b20110b37f335ab0654937be59f1" units="">
+      <english>This channel immediately sets all outputs to their disarmed values, parachutes are NOT deployed.
+Unlike termination this can be undone. Quickly flipping the switch back restores control.
+System auto-disarms after 5 seconds, preflight checks and re-arming are then required.
+</english>
+      <chinese>此通道立即将所有输出设为未解锁值，不会展开降落伞。它与飞行终止不同，可以撤销；迅速拨回开关可恢复控制。系统会在 5 秒后自动上锁，此后需要重新通过飞行前检查并解锁。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_LOITER_SW" recordSha256="3d2abf1d5efba45c3aaad96d617678aa0d651478030d6723c219e5cb889518a9" units="">
+      <english>Loiter switch channel</english>
+      <chinese>盘旋开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_MODE_SW" recordSha256="78d298192ca6e98bc6911f5ed65114f64cb1e21dd61db22225461a5ae4d065ac" units="">
+      <english>This is the main flight mode selector.
+The channel index (starting from 1 for channel 1) indicates
+which channel should be used for deciding about the main mode.
+A value of zero indicates the switch is not assigned.
+</english>
+      <chinese>主飞行模式选择器。通道编号从 1 开始，用于指定决定主模式的通道；0 表示未分配此开关。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_OFFB_SW" recordSha256="7ed0ebe07363ed43bf654896a3bb47be833a7121e84da56d703d19f1c48c1c80" units="">
+      <english>Offboard switch channel</english>
+      <chinese>Offboard 机外控制开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PAY_SW" recordSha256="ec00870351bf122e098e550d794d054da2bfc07c60e0d719e65a9ec971e2ee97" units="">
+      <english>Payload Power Switch RC channel</english>
+      <chinese>载荷电源开关的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_RETURN_SW" recordSha256="b4fe5a39cc912387ce8b7a50c7ec087901ddd008cf0459d05944ae1697903d7f" units="">
+      <english>Return switch channel</english>
+      <chinese>返航开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_TERM_SW" recordSha256="a0de0d174de36434a4d48c686a945f881b6d0aee58b8da344ee14b123f01f92b" units="">
+      <english>This channel triggers irreversible flight termination:
+All outputs are disabled and set to their failsafe values (disarmed by default)
+and MAVLink parachutes are triggered.
+
+Unlike a kill switch, this cannot be undone until system reboot. Use with caution.
+</english>
+      <chinese>此通道触发不可逆的飞行终止：禁用所有输出并将其设为失效保护值（默认是未解锁值），同时触发 MAVLink 降落伞。它与紧急停止开关不同，只有重启系统才能解除，请谨慎使用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_TRANS_SW" recordSha256="d11b1c7a7b99355d3ad9454c309877ce43fb1ab2acf07c4cff0dd1dc8204f367" units="">
+      <english>VTOL transition switch channel mapping</english>
+      <chinese>垂直起降机过渡开关的通道映射。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_OFFB_TH" recordSha256="0f8686791e291eb694a7eff4d8bf7a139c115b3170ba5c5077a8b094bc053db3" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th
+</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_PAYLOAD_MIDTH" recordSha256="651ad62a1c7912d900dba752b3da405df5ba64aea33e833605d18b1dabbb501e" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th
+</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_PAYLOAD_TH" recordSha256="78b389044fc15eaf3c757c2d40e3c89c319cfd8e4b772035c9206a79b8b71beb" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th
+</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_RETURN_TH" recordSha256="31fe7f5f5a4048ed6d12fed1460a296ce35a1946aaa77370d1869881983dab47" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th
+</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_TRANS_TH" recordSha256="7a75fe29d2a13c2f2c5c279b2f195b77dcfbbaf0349bd8c6aa5061bd50f00ea4" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th
+</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
   </release>
   <release tag="v1.16.0" git="6ea3539157ca358c70a515878b77077af7d4611d" target="px4_fmu-v6x_default" versionCode="17826047" vendorId="12677" productId="53" boardVersion="53" generalCrc="2464412558" parameterCrc="3642004195" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.0/px4_fmu-v6x_default.px4" metadataSha256="d62b945690588f361296b95161b76f3929360a2dd7cd65164bd1db85b8095347">
     <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
@@ -31134,6 +32701,652 @@ bit 2: use vpos accuracy</options>
       <english>Target IMU device ID to regulate temperature</english>
       <chinese>需要调节温度的目标 IMU 设备 ID。</chinese>
       <options />
+    </param>
+    <param name="MAN_ARM_GESTURE" recordSha256="9b803181b2ea3b0de1479d6817cab84438b12d2e3ab2b4ce05db079fa29ca331" units="">
+      <english>This determines if moving the left stick to the lower right arms and to the lower left disarms the vehicle.</english>
+      <chinese>决定是否通过将左摇杆移至右下角来解锁、移至左下角来上锁。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAN_KILL_GEST_T" recordSha256="a107f2681050910cad26f48f180567695ffb7a29f8c476de979a3ae09cd2e26f" units="s">
+      <english>The timeout for holding the left stick to the lower left and the right stick to the lower right at the same time until the gesture kills the actuators one-way. A negative value disables the feature.</english>
+      <chinese>同时保持左摇杆在左下角、右摇杆在右下角，达到此持续时间后，手势将单向停止执行器。负值禁用此功能。</chinese>
+      <options>-1.0 15.0</options>
+    </param>
+    <param name="RC_INPUT_PROTO" recordSha256="a5b21ae969f33d6f14b46aa2f1c4b3e5eee08e03eb3488629ac49436a8d7c6bd" units="">
+      <english>Select your RC input protocol or auto to scan.</english>
+      <chinese>选择遥控输入协议，或选择自动扫描。</chinese>
+      <options>-1 7
+-1: Auto
+0: None
+1: PPM
+2: SBUS
+3: DSM
+4: ST24
+5: SUMD
+6: CRSF
+7: GHST</options>
+    </param>
+    <param name="RC_CHAN_CNT" recordSha256="f6188fe6bf7070c3b49dc2b59ae4ac20212d9db63def5770d7bf04f034bad734" units="">
+      <english>This parameter is used by Ground Station software to save the number of channels which were used during RC calibration. It is only meant for ground station use.</english>
+      <chinese>遥控校准时使用的通道数。系统要接受遥控手动输入，该值必须大于 0，且油门、横滚、俯仰或偏航中至少一个通道已分配。</chinese>
+      <options>0 18</options>
+    </param>
+    <param name="RC_FAILS_THR" recordSha256="884823a37eebc7c9d3beebaf3478e79951da995ffeb83d4d8483c8c2ec8df68d" units="us">
+      <english>Use RC_MAP_FAILSAFE to specify which channel is used to indicate RC loss via this threshold. By default this is the throttle channel. Set to a PWM value slightly above the PWM value for the channel (e.g. throttle) in a failsafe event, but below the minimum PWM value for the channel during normal operation. Note: The default value of 0 disables the feature (it is below the expected range).</english>
+      <chinese>使用 RC_MAP_FAILSAFE 指定通过此阈值判断遥控失联的通道，默认是油门通道。阈值应略高于失联时该通道（例如油门）的 PWM 输出值，同时低于正常工作时的最低 PWM 值。默认值 0 低于预期范围，表示禁用此功能。</chinese>
+      <options>0 2200</options>
+    </param>
+    <param name="RC_MAP_AUX1" recordSha256="e21a30797f6097ba2e4c3b7089a3fdd9ac951415c4415d5de861b2cd41d79b5a" units="">
+      <english>AUX1 Passthrough RC channel</english>
+      <chinese>用于 AUX1 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX2" recordSha256="48d8ad026b4d0e5309e28a0842f3f8d47d84f162b9ca7b06252c88d229b0c706" units="">
+      <english>AUX2 Passthrough RC channel</english>
+      <chinese>用于 AUX2 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX3" recordSha256="d625be064b63a7296832805d5116818f8baaf158d10849c347caef2346d244f9" units="">
+      <english>AUX3 Passthrough RC channel</english>
+      <chinese>用于 AUX3 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX4" recordSha256="b0f58c1bf030978b10feba594e93a7f048e08536e8accd46484b785b18e9a401" units="">
+      <english>AUX4 Passthrough RC channel</english>
+      <chinese>用于 AUX4 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX5" recordSha256="b96d2a14c517ccfc2bd08121d56b13436a12b6a2b4925d3f14db551b64f3675b" units="">
+      <english>AUX5 Passthrough RC channel</english>
+      <chinese>用于 AUX5 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX6" recordSha256="2bd5ec967fae673e627d164ed6582780c6ec3b5a36006968beb47871ac83954f" units="">
+      <english>AUX6 Passthrough RC channel</english>
+      <chinese>用于 AUX6 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_ENG_MOT" recordSha256="d99fceed3373fe08ba319a148df36634ce75ff86027fe33d907a75e8f0bc01ba" units="">
+      <english>RC channel to engage the main motor (for helicopters)</english>
+      <chinese>用于接合主电机的遥控通道（直升机）。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FAILSAFE" recordSha256="d5eab76c42c2de07b84eb7500a94e73ab72c5186cc4705bd2cc0ffa280ae9839" units="">
+      <english>Configures which RC channel is used by the receiver to indicate the signal was lost (on receivers that use output a fixed signal value to report lost signal). If set to 0, the channel mapped to throttle is used. Use RC_FAILS_THR to set the threshold indicating lost signal. By default it's below the expected range and hence disabled.</english>
+      <chinese>指定接收机用于表示信号丢失的遥控通道，适用于以固定输出值报告失联的接收机。设为 0 时使用映射到油门的通道。用 RC_FAILS_THR 设置表示失联的阈值；该阈值默认低于预期范围，因此默认禁用此功能。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM1" recordSha256="056b842fdda7a118bc142cf5e6d79d95a4d6c83d57acd374ad0e522959d81650" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 1st parameter channel. Set to 0 to deactivate *</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 1 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM2" recordSha256="bb6dc158177722d475c560136e41dbe86632cf992c99200d27fb75e99617563f" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 2nd parameter channel. Set to 0 to deactivate *</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 2 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM3" recordSha256="98dba7c0a1b0a7ce06c97c7eab5ec5ffbb76ff4bbbdcc3ede31e45193055b259" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 3th parameter channel. Set to 0 to deactivate *</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 3 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="TRIM_PITCH" recordSha256="6871ff6513ac2a84ac1e0223d80cdf760ae251c80e4b1c020337730c46540cb0" units="">
+      <english>The trim value is the actuator control value the system needs for straight and level flight.</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="TRIM_ROLL" recordSha256="cdb5dce9d10ea6d7aa4d48a7959d57506d8187b5e380c92ce9cc11cf92b9a07a" units="">
+      <english>The trim value is the actuator control value the system needs for straight and level flight.</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="TRIM_YAW" recordSha256="7d91aea49e6ed1ef605b5c17885d77e236fb4f0a88091085f6b4d0d312f0ff2a" units="">
+      <english>The trim value is the actuator control value the system needs for straight and level flight.</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="RC_ARMSWITCH_TH" recordSha256="f1b2d80fd883f333bb7fdf5d8ea00587be39869d0df347b206142f1b0fb9c6ab" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_ENG_MOT_TH" recordSha256="55715399491a6cb0fb0b6faebc7f0c8953039c7672b971f0654c4e962f2b4a8e" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_GEAR_TH" recordSha256="d9727f1202567aecfdbf14dc294b053a9cd4cf990f982d2108f9cce2e951685a" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_KILLSWITCH_TH" recordSha256="052a26b982a183a399ed86712300fc8415f46036f86a3d9e2b4d5df6c5da7b29" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_LOITER_TH" recordSha256="514b1cca3fc8fb764664c789c9df11e93381b2202c34f5e439dba461d5b3c3a2" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_MAP_ARM_SW" recordSha256="6d132f8e2a8b829bdf4e043381232d9b6d2bfe5c5aded24da1e59b9c165d1cd8" units="">
+      <english>Use it to arm/disarm via switch instead of default throttle stick. If this is assigned, arming and disarming via stick is disabled.</english>
+      <chinese>使用开关解锁／上锁，替代默认的油门摇杆操作。分配此通道后，将禁用摇杆解锁／上锁。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLAPS" recordSha256="608461f346b3979bbe438643e24fa359210668040b92b0babe5c94c42d0ae027" units="">
+      <english>Flaps channel</english>
+      <chinese>襟翼通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLTMODE" recordSha256="f60830d6de8a659f42a82d9a4daf78c14715dd9f3b4cfbd9f1b4be151cf6305c" units="">
+      <english>If this parameter is non-zero, flight modes are only selected by this channel and are assigned to six slots.</english>
+      <chinese>此参数非零时，仅通过该通道选择飞行模式，并将模式分配到六个槽位。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLTM_BTN" recordSha256="f3c3ee745e568d46e5f0bfbb0ff0488892bceb37c9141efbebb8480953532249" units="">
+      <english>This bitmask allows to specify multiple channels for changing flight modes using momentary buttons. Each channel is assigned to a mode slot ((lowest channel = slot 1). The resulting modes for each slot X is defined by the COM_FLTMODEX parameters. The functionality can be used only if RC_MAP_FLTMODE is disabled. The maximum number of available slots and hence bits set in the mask is 6.</english>
+      <chinese>此位掩码可指定多个通道，通过瞬时按钮切换飞行模式。各通道依次对应模式槽位，编号最小的通道对应槽位 1；槽位 X 的模式由 COM_FLTMODEX 参数定义。仅在禁用 RC_MAP_FLTMODE 时可用。最多支持 6 个槽位，因此掩码最多置 6 位。</chinese>
+      <options>0 258048
+bit 0: Mask Channel 1 as a mode button
+bit 1: Mask Channel 2 as a mode button
+bit 2: Mask Channel 3 as a mode button
+bit 3: Mask Channel 4 as a mode button
+bit 4: Mask Channel 5 as a mode button
+bit 5: Mask Channel 6 as a mode button
+bit 6: Mask Channel 7 as a mode button
+bit 7: Mask Channel 8 as a mode button
+bit 8: Mask Channel 9 as a mode button
+bit 9: Mask Channel 10 as a mode button
+bit 10: Mask Channel 11 as a mode button
+bit 11: Mask Channel 12 as a mode button
+bit 12: Mask Channel 13 as a mode button
+bit 13: Mask Channel 14 as a mode button
+bit 14: Mask Channel 15 as a mode button
+bit 15: Mask Channel 16 as a mode button
+bit 16: Mask Channel 17 as a mode button
+bit 17: Mask Channel 18 as a mode button</options>
+    </param>
+    <param name="RC_MAP_GEAR_SW" recordSha256="6c06c92928b305ca50519fbea802c46ab071a258cc3bc4f43c7dbe2f1d10caae" units="">
+      <english>Landing gear switch channel</english>
+      <chinese>起落架开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_KILL_SW" recordSha256="c39c7951410e2e49eabfd0fc3d8551e5bf35543dd70afbc85f88bf151f98713f" units="">
+      <english>Emergency Kill switch channel</english>
+      <chinese>紧急停止开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_LOITER_SW" recordSha256="3d2abf1d5efba45c3aaad96d617678aa0d651478030d6723c219e5cb889518a9" units="">
+      <english>Loiter switch channel</english>
+      <chinese>盘旋开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_MODE_SW" recordSha256="85c75604e648eb7da3bd4a34b35725c4dac27237133c1b26ef9cf3f33835c024" units="">
+      <english>This is the main flight mode selector. The channel index (starting from 1 for channel 1) indicates which channel should be used for deciding about the main mode. A value of zero indicates the switch is not assigned.</english>
+      <chinese>主飞行模式选择器。通道编号从 1 开始，用于指定决定主模式的通道；0 表示未分配此开关。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_OFFB_SW" recordSha256="7ed0ebe07363ed43bf654896a3bb47be833a7121e84da56d703d19f1c48c1c80" units="">
+      <english>Offboard switch channel</english>
+      <chinese>Offboard 机外控制开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PAY_SW" recordSha256="ec00870351bf122e098e550d794d054da2bfc07c60e0d719e65a9ec971e2ee97" units="">
+      <english>Payload Power Switch RC channel</english>
+      <chinese>载荷电源开关的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_RETURN_SW" recordSha256="b4fe5a39cc912387ce8b7a50c7ec087901ddd008cf0459d05944ae1697903d7f" units="">
+      <english>Return switch channel</english>
+      <chinese>返航开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_TRANS_SW" recordSha256="d11b1c7a7b99355d3ad9454c309877ce43fb1ab2acf07c4cff0dd1dc8204f367" units="">
+      <english>VTOL transition switch channel mapping</english>
+      <chinese>垂直起降机过渡开关的通道映射。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_OFFB_TH" recordSha256="af6eaeedb6ae3948a5b03498fa2e0446a8f9f83befa73fbafb5144644d7d837c" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_PAYLOAD_TH" recordSha256="f6974606be3639299ce0b58538e7699a54941c2c07b63194382afd1195f55d00" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_RETURN_TH" recordSha256="904c91bdaba0e2ffc5ebe29d44aeae6fa90233ef2262892197026d0dc3ba299b" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_TRANS_TH" recordSha256="3076ea73060c4f6a4977135f11387aa2cd9dcc8e983d5c6da5763071e717682d" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
     </param>
   </release>
   <release tag="v1.18.0" git="935addf1d6bec6e955b155494a52e7eb4b750eb3" target="px4_fmu-v6c_default" versionCode="17957119" vendorId="12677" productId="56" boardVersion="56" generalCrc="4220802728" parameterCrc="3640931104" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/px4_fmu-v6c_default.px4" metadataSha256="5e12bebd38c8648acf40b76f7e0cbecb86b51d4ea62570ced374a9bcf50bc8e8">
@@ -42922,6 +45135,792 @@ Applies to all models supported by SENS_EN_SF1XX.
 24: Upward
 25: Downward</options>
     </param>
+    <param name="MAN_ARM_GESTURE" recordSha256="cd71521d3bca22c8c5dd193511705fcadcb3e6db7d01a0bf2d994239fb487923" units="">
+      <english>This determines if moving the left stick to the lower right
+arms and to the lower left disarms the vehicle.
+</english>
+      <chinese>决定是否通过将左摇杆移至右下角来解锁、移至左下角来上锁。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAN_DEADZONE" recordSha256="8be8836378f5975ed6e9c583a95f64a7130cbf9bd4d25546c83d05967253ddd1" units="">
+      <english>Range around stick center ignored to prevent
+vehicle drift from stick hardware inaccuracy.
+
+Does not apply to any precise constant input like
+throttle and attitude or rate piloting.
+</english>
+      <chinese>忽略摇杆中心附近此范围内的输入，防止摇杆硬件误差导致飞行器漂移。不用于油门、姿态或角速度操纵等需要精确恒定输入的情况。</chinese>
+      <options>0.0 1.0</options>
+    </param>
+    <param name="MAN_KILL_GEST_T" recordSha256="ca7936fc39b92090b54dc98871de6ec61f065bb219d830a151e85b6b795b1dd2" units="s">
+      <english>The timeout for holding the left stick to the lower left
+and the right stick to the lower right at the same time until the gesture
+kills the actuators one-way.
+
+A negative value disables the feature.
+</english>
+      <chinese>同时保持左摇杆在左下角、右摇杆在右下角，达到此持续时间后，手势将单向停止执行器。负值禁用此功能。</chinese>
+      <options>-1.0 15.0</options>
+    </param>
+    <param name="MAN_OVERRIDE_SPD" recordSha256="256d5c7915cab460d7116c425abb3ae19d6d388c6c23c2d74f3fdb77db7be26e" units="1/s">
+      <english>Stick velocity above which the pilot regains control by switching to Position mode (or Altitude if position is unavailable). Unit: normalized stick travel per second — at 1.0, moving a stick half its range in ~0.5s triggers it. A negative value disables the feature. Only applies to multicopters and VTOLs in MC mode.
+</english>
+      <chinese>摇杆移动速度超过此值时，切换到位置模式（位置不可用时切换到高度模式），让操作者重新取得控制。单位为每秒归一化摇杆行程；设为 1.0 时，在约 0.5 秒内移动半个行程即可触发。负值禁用此功能。仅适用于多旋翼，以及处于多旋翼模式的垂直起降机。</chinese>
+      <options>-1.0 10.0</options>
+    </param>
+    <param name="RC_FAILS_THR" recordSha256="22ca803992e8118c3f0b74218c3e54e89001646a35919c5c219e5b6126b123b0" units="us">
+      <english>Use RC_MAP_FAILSAFE to specify which channel is used to indicate RC loss via this threshold.
+By default this is the throttle channel.
+
+Set to a PWM value slightly above the PWM value for the channel (e.g. throttle) in a failsafe event,
+but below the minimum PWM value for the channel during normal operation.
+
+Note: The default value of 0 disables the feature (it is below the expected range).
+</english>
+      <chinese>使用 RC_MAP_FAILSAFE 指定通过此阈值判断遥控失联的通道，默认是油门通道。阈值应略高于失联时该通道（例如油门）的 PWM 输出值，同时低于正常工作时的最低 PWM 值。默认值 0 低于预期范围，表示禁用此功能。</chinese>
+      <options>0 2200</options>
+    </param>
+    <param name="RC_MAP_AUX1" recordSha256="e21a30797f6097ba2e4c3b7089a3fdd9ac951415c4415d5de861b2cd41d79b5a" units="">
+      <english>AUX1 Passthrough RC channel</english>
+      <chinese>用于 AUX1 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX2" recordSha256="48d8ad026b4d0e5309e28a0842f3f8d47d84f162b9ca7b06252c88d229b0c706" units="">
+      <english>AUX2 Passthrough RC channel</english>
+      <chinese>用于 AUX2 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX3" recordSha256="d625be064b63a7296832805d5116818f8baaf158d10849c347caef2346d244f9" units="">
+      <english>AUX3 Passthrough RC channel</english>
+      <chinese>用于 AUX3 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX4" recordSha256="b0f58c1bf030978b10feba594e93a7f048e08536e8accd46484b785b18e9a401" units="">
+      <english>AUX4 Passthrough RC channel</english>
+      <chinese>用于 AUX4 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX5" recordSha256="b96d2a14c517ccfc2bd08121d56b13436a12b6a2b4925d3f14db551b64f3675b" units="">
+      <english>AUX5 Passthrough RC channel</english>
+      <chinese>用于 AUX5 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX6" recordSha256="2bd5ec967fae673e627d164ed6582780c6ec3b5a36006968beb47871ac83954f" units="">
+      <english>AUX6 Passthrough RC channel</english>
+      <chinese>用于 AUX6 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_ENG_MOT" recordSha256="d99fceed3373fe08ba319a148df36634ce75ff86027fe33d907a75e8f0bc01ba" units="">
+      <english>RC channel to engage the main motor (for helicopters)</english>
+      <chinese>用于接合主电机的遥控通道（直升机）。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FAILSAFE" recordSha256="eb6dc31e8f55582ea3970c03fb3b8421d928d4f02a90841fd656237e717a677a" units="">
+      <english>Configures which RC channel is used by the receiver to indicate the signal was lost
+(on receivers that use output a fixed signal value to report lost signal).
+If set to 0, the channel mapped to throttle is used.
+
+Use RC_FAILS_THR to set the threshold indicating lost signal. By default it's below
+the expected range and hence disabled.
+</english>
+      <chinese>指定接收机用于表示信号丢失的遥控通道，适用于以固定输出值报告失联的接收机。设为 0 时使用映射到油门的通道。用 RC_FAILS_THR 设置表示失联的阈值；该阈值默认低于预期范围，因此默认禁用此功能。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM1" recordSha256="37ccd92c4ee08becacf5682a8d67d615c801781bacfc4577a1a635dc04322065" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 1st parameter channel.
+Set to 0 to deactivate *
+</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 1 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM2" recordSha256="cf4945bcae174787bc768ae36fd33adefc6b570466a8bb1f5857d1aacec8ae76" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 2nd parameter channel.
+Set to 0 to deactivate *
+</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 2 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM3" recordSha256="a7789adffd96f26f5d13ecb22e1bcacda19fc749e57f267ab72c62c02a72bebc" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 3th parameter channel.
+Set to 0 to deactivate *
+</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 3 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="TRIM_PITCH" recordSha256="05c24b8aff855d067ea120338110d34585dde83a586368745b277339303d848f" units="">
+      <english>The trim value is the actuator control value the system needs
+for straight and level flight.
+</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="TRIM_ROLL" recordSha256="c4138a30a5c54db2df62cb31646d76fcbcfd1d0006f7711db690c448de1e73b3" units="">
+      <english>The trim value is the actuator control value the system needs
+for straight and level flight.
+</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="TRIM_YAW" recordSha256="43541a99ffcaf210a40ec072aa69a8b1c817bf3fb117a52990f45bdac169953d" units="">
+      <english>The trim value is the actuator control value the system needs
+for straight and level flight.
+</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="RC_ARMSWITCH_TH" recordSha256="cfe8ba434ae5f35fd510e7123ce8ee06442b1e89440762801561dc020cf4ddf9" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th
+</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_ENG_MOT_TH" recordSha256="ec737dc32caf41164d11faad39b778833b7b5274890ded629c922d47731ba3e2" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th
+</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_GEAR_TH" recordSha256="1800c6154a467b3aea6bcb85f2db441677320a8baae959711a9cfe55e6ff0cd4" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th
+</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_KILLSWITCH_TH" recordSha256="87ef7d930065700686d978c1b118193d5dd3b62990716c33c36edfb4fd2e5723" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th
+</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_LOITER_TH" recordSha256="417430aac7332647fea4b28a0df067c68ef3f7dcbae079109345f9e5467396a3" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th
+</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_MAP_ARM_SW" recordSha256="01ce5644744de520a76c0def4b904bf89b13d8f94458e7fc297b65c0ddee161a" units="">
+      <english>Use it to arm/disarm via switch instead of default throttle stick. If this is
+assigned, arming and disarming via stick is disabled.
+</english>
+      <chinese>使用开关解锁／上锁，替代默认的油门摇杆操作。分配此通道后，将禁用摇杆解锁／上锁。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLAPS" recordSha256="608461f346b3979bbe438643e24fa359210668040b92b0babe5c94c42d0ae027" units="">
+      <english>Flaps channel</english>
+      <chinese>襟翼通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLTMODE" recordSha256="1ef99ed28c74ec96cd65508fdbe3771d92b8a9ae170af0fdfc220de27ea17db3" units="">
+      <english>If this parameter is non-zero, flight modes are only selected
+by this channel and are assigned to six slots.
+</english>
+      <chinese>此参数非零时，仅通过该通道选择飞行模式，并将模式分配到六个槽位。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLTM_BTN" recordSha256="725e480c43213a31c5b8d19456a8666a65f31c5592de9be14998165c5fbd7d0d" units="">
+      <english>This bitmask allows to specify multiple channels for changing flight modes using
+momentary buttons. Each channel is assigned to a mode slot ((lowest channel = slot 1).
+The resulting modes for each slot X is defined by the COM_FLTMODEX parameters.
+The functionality can be used only if RC_MAP_FLTMODE is disabled.
+
+The maximum number of available slots and hence bits set in the mask is 6.
+</english>
+      <chinese>此位掩码可指定多个通道，通过瞬时按钮切换飞行模式。各通道依次对应模式槽位，编号最小的通道对应槽位 1；槽位 X 的模式由 COM_FLTMODEX 参数定义。仅在禁用 RC_MAP_FLTMODE 时可用。最多支持 6 个槽位，因此掩码最多置 6 位。</chinese>
+      <options>0 258048
+bit 0: Mask Channel 1 as a mode button
+bit 1: Mask Channel 2 as a mode button
+bit 2: Mask Channel 3 as a mode button
+bit 3: Mask Channel 4 as a mode button
+bit 4: Mask Channel 5 as a mode button
+bit 5: Mask Channel 6 as a mode button
+bit 6: Mask Channel 7 as a mode button
+bit 7: Mask Channel 8 as a mode button
+bit 8: Mask Channel 9 as a mode button
+bit 9: Mask Channel 10 as a mode button
+bit 10: Mask Channel 11 as a mode button
+bit 11: Mask Channel 12 as a mode button
+bit 12: Mask Channel 13 as a mode button
+bit 13: Mask Channel 14 as a mode button
+bit 14: Mask Channel 15 as a mode button
+bit 15: Mask Channel 16 as a mode button
+bit 16: Mask Channel 17 as a mode button
+bit 17: Mask Channel 18 as a mode button</options>
+    </param>
+    <param name="RC_MAP_GEAR_SW" recordSha256="6c06c92928b305ca50519fbea802c46ab071a258cc3bc4f43c7dbe2f1d10caae" units="">
+      <english>Landing gear switch channel</english>
+      <chinese>起落架开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_KILL_SW" recordSha256="0ec79e8afb737b544a7c0b786a06d02e4bd6b20110b37f335ab0654937be59f1" units="">
+      <english>This channel immediately sets all outputs to their disarmed values, parachutes are NOT deployed.
+Unlike termination this can be undone. Quickly flipping the switch back restores control.
+System auto-disarms after 5 seconds, preflight checks and re-arming are then required.
+</english>
+      <chinese>此通道立即将所有输出设为未解锁值，不会展开降落伞。它与飞行终止不同，可以撤销；迅速拨回开关可恢复控制。系统会在 5 秒后自动上锁，此后需要重新通过飞行前检查并解锁。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_LOITER_SW" recordSha256="3d2abf1d5efba45c3aaad96d617678aa0d651478030d6723c219e5cb889518a9" units="">
+      <english>Loiter switch channel</english>
+      <chinese>盘旋开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_MODE_SW" recordSha256="78d298192ca6e98bc6911f5ed65114f64cb1e21dd61db22225461a5ae4d065ac" units="">
+      <english>This is the main flight mode selector.
+The channel index (starting from 1 for channel 1) indicates
+which channel should be used for deciding about the main mode.
+A value of zero indicates the switch is not assigned.
+</english>
+      <chinese>主飞行模式选择器。通道编号从 1 开始，用于指定决定主模式的通道；0 表示未分配此开关。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_OFFB_SW" recordSha256="7ed0ebe07363ed43bf654896a3bb47be833a7121e84da56d703d19f1c48c1c80" units="">
+      <english>Offboard switch channel</english>
+      <chinese>Offboard 机外控制开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PAY_SW" recordSha256="ec00870351bf122e098e550d794d054da2bfc07c60e0d719e65a9ec971e2ee97" units="">
+      <english>Payload Power Switch RC channel</english>
+      <chinese>载荷电源开关的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_RETURN_SW" recordSha256="b4fe5a39cc912387ce8b7a50c7ec087901ddd008cf0459d05944ae1697903d7f" units="">
+      <english>Return switch channel</english>
+      <chinese>返航开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_TERM_SW" recordSha256="a0de0d174de36434a4d48c686a945f881b6d0aee58b8da344ee14b123f01f92b" units="">
+      <english>This channel triggers irreversible flight termination:
+All outputs are disabled and set to their failsafe values (disarmed by default)
+and MAVLink parachutes are triggered.
+
+Unlike a kill switch, this cannot be undone until system reboot. Use with caution.
+</english>
+      <chinese>此通道触发不可逆的飞行终止：禁用所有输出并将其设为失效保护值（默认是未解锁值），同时触发 MAVLink 降落伞。它与紧急停止开关不同，只有重启系统才能解除，请谨慎使用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_TRANS_SW" recordSha256="d11b1c7a7b99355d3ad9454c309877ce43fb1ab2acf07c4cff0dd1dc8204f367" units="">
+      <english>VTOL transition switch channel mapping</english>
+      <chinese>垂直起降机过渡开关的通道映射。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_OFFB_TH" recordSha256="0f8686791e291eb694a7eff4d8bf7a139c115b3170ba5c5077a8b094bc053db3" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th
+</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_PAYLOAD_MIDTH" recordSha256="651ad62a1c7912d900dba752b3da405df5ba64aea33e833605d18b1dabbb501e" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th
+</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_PAYLOAD_TH" recordSha256="78b389044fc15eaf3c757c2d40e3c89c319cfd8e4b772035c9206a79b8b71beb" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th
+</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_RETURN_TH" recordSha256="31fe7f5f5a4048ed6d12fed1460a296ce35a1946aaa77370d1869881983dab47" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th
+</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_TRANS_TH" recordSha256="7a75fe29d2a13c2f2c5c279b2f195b77dcfbbaf0349bd8c6aa5061bd50f00ea4" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th
+</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
   </release>
   <release tag="v1.16.0" git="6ea3539157ca358c70a515878b77077af7d4611d" target="px4_fmu-v6c_default" versionCode="17826047" vendorId="12677" productId="56" boardVersion="56" generalCrc="1348826035" parameterCrc="3124866315" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.0/px4_fmu-v6c_default.px4" metadataSha256="aae550f5ac41a265fd1c3538942475ddb9d892bcc32d0d935a1d8cb583368481">
     <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
@@ -51889,6 +54888,638 @@ bit 2: use vpos accuracy</options>
       <chinese>惯性导航系统（INS）或传感器模式。</chinese>
       <options>0: Sensors Only (default)
 1: INS</options>
+    </param>
+    <param name="MAN_ARM_GESTURE" recordSha256="9b803181b2ea3b0de1479d6817cab84438b12d2e3ab2b4ce05db079fa29ca331" units="">
+      <english>This determines if moving the left stick to the lower right arms and to the lower left disarms the vehicle.</english>
+      <chinese>决定是否通过将左摇杆移至右下角来解锁、移至左下角来上锁。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAN_KILL_GEST_T" recordSha256="a107f2681050910cad26f48f180567695ffb7a29f8c476de979a3ae09cd2e26f" units="s">
+      <english>The timeout for holding the left stick to the lower left and the right stick to the lower right at the same time until the gesture kills the actuators one-way. A negative value disables the feature.</english>
+      <chinese>同时保持左摇杆在左下角、右摇杆在右下角，达到此持续时间后，手势将单向停止执行器。负值禁用此功能。</chinese>
+      <options>-1.0 15.0</options>
+    </param>
+    <param name="RC_CHAN_CNT" recordSha256="f6188fe6bf7070c3b49dc2b59ae4ac20212d9db63def5770d7bf04f034bad734" units="">
+      <english>This parameter is used by Ground Station software to save the number of channels which were used during RC calibration. It is only meant for ground station use.</english>
+      <chinese>遥控校准时使用的通道数。系统要接受遥控手动输入，该值必须大于 0，且油门、横滚、俯仰或偏航中至少一个通道已分配。</chinese>
+      <options>0 18</options>
+    </param>
+    <param name="RC_FAILS_THR" recordSha256="884823a37eebc7c9d3beebaf3478e79951da995ffeb83d4d8483c8c2ec8df68d" units="us">
+      <english>Use RC_MAP_FAILSAFE to specify which channel is used to indicate RC loss via this threshold. By default this is the throttle channel. Set to a PWM value slightly above the PWM value for the channel (e.g. throttle) in a failsafe event, but below the minimum PWM value for the channel during normal operation. Note: The default value of 0 disables the feature (it is below the expected range).</english>
+      <chinese>使用 RC_MAP_FAILSAFE 指定通过此阈值判断遥控失联的通道，默认是油门通道。阈值应略高于失联时该通道（例如油门）的 PWM 输出值，同时低于正常工作时的最低 PWM 值。默认值 0 低于预期范围，表示禁用此功能。</chinese>
+      <options>0 2200</options>
+    </param>
+    <param name="RC_MAP_AUX1" recordSha256="e21a30797f6097ba2e4c3b7089a3fdd9ac951415c4415d5de861b2cd41d79b5a" units="">
+      <english>AUX1 Passthrough RC channel</english>
+      <chinese>用于 AUX1 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX2" recordSha256="48d8ad026b4d0e5309e28a0842f3f8d47d84f162b9ca7b06252c88d229b0c706" units="">
+      <english>AUX2 Passthrough RC channel</english>
+      <chinese>用于 AUX2 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX3" recordSha256="d625be064b63a7296832805d5116818f8baaf158d10849c347caef2346d244f9" units="">
+      <english>AUX3 Passthrough RC channel</english>
+      <chinese>用于 AUX3 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX4" recordSha256="b0f58c1bf030978b10feba594e93a7f048e08536e8accd46484b785b18e9a401" units="">
+      <english>AUX4 Passthrough RC channel</english>
+      <chinese>用于 AUX4 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX5" recordSha256="b96d2a14c517ccfc2bd08121d56b13436a12b6a2b4925d3f14db551b64f3675b" units="">
+      <english>AUX5 Passthrough RC channel</english>
+      <chinese>用于 AUX5 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX6" recordSha256="2bd5ec967fae673e627d164ed6582780c6ec3b5a36006968beb47871ac83954f" units="">
+      <english>AUX6 Passthrough RC channel</english>
+      <chinese>用于 AUX6 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_ENG_MOT" recordSha256="d99fceed3373fe08ba319a148df36634ce75ff86027fe33d907a75e8f0bc01ba" units="">
+      <english>RC channel to engage the main motor (for helicopters)</english>
+      <chinese>用于接合主电机的遥控通道（直升机）。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FAILSAFE" recordSha256="d5eab76c42c2de07b84eb7500a94e73ab72c5186cc4705bd2cc0ffa280ae9839" units="">
+      <english>Configures which RC channel is used by the receiver to indicate the signal was lost (on receivers that use output a fixed signal value to report lost signal). If set to 0, the channel mapped to throttle is used. Use RC_FAILS_THR to set the threshold indicating lost signal. By default it's below the expected range and hence disabled.</english>
+      <chinese>指定接收机用于表示信号丢失的遥控通道，适用于以固定输出值报告失联的接收机。设为 0 时使用映射到油门的通道。用 RC_FAILS_THR 设置表示失联的阈值；该阈值默认低于预期范围，因此默认禁用此功能。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM1" recordSha256="056b842fdda7a118bc142cf5e6d79d95a4d6c83d57acd374ad0e522959d81650" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 1st parameter channel. Set to 0 to deactivate *</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 1 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM2" recordSha256="bb6dc158177722d475c560136e41dbe86632cf992c99200d27fb75e99617563f" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 2nd parameter channel. Set to 0 to deactivate *</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 2 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM3" recordSha256="98dba7c0a1b0a7ce06c97c7eab5ec5ffbb76ff4bbbdcc3ede31e45193055b259" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 3th parameter channel. Set to 0 to deactivate *</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 3 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="TRIM_PITCH" recordSha256="6871ff6513ac2a84ac1e0223d80cdf760ae251c80e4b1c020337730c46540cb0" units="">
+      <english>The trim value is the actuator control value the system needs for straight and level flight.</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="TRIM_ROLL" recordSha256="cdb5dce9d10ea6d7aa4d48a7959d57506d8187b5e380c92ce9cc11cf92b9a07a" units="">
+      <english>The trim value is the actuator control value the system needs for straight and level flight.</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="TRIM_YAW" recordSha256="7d91aea49e6ed1ef605b5c17885d77e236fb4f0a88091085f6b4d0d312f0ff2a" units="">
+      <english>The trim value is the actuator control value the system needs for straight and level flight.</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="RC_ARMSWITCH_TH" recordSha256="f1b2d80fd883f333bb7fdf5d8ea00587be39869d0df347b206142f1b0fb9c6ab" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_ENG_MOT_TH" recordSha256="55715399491a6cb0fb0b6faebc7f0c8953039c7672b971f0654c4e962f2b4a8e" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_GEAR_TH" recordSha256="d9727f1202567aecfdbf14dc294b053a9cd4cf990f982d2108f9cce2e951685a" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_KILLSWITCH_TH" recordSha256="052a26b982a183a399ed86712300fc8415f46036f86a3d9e2b4d5df6c5da7b29" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_LOITER_TH" recordSha256="514b1cca3fc8fb764664c789c9df11e93381b2202c34f5e439dba461d5b3c3a2" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_MAP_ARM_SW" recordSha256="6d132f8e2a8b829bdf4e043381232d9b6d2bfe5c5aded24da1e59b9c165d1cd8" units="">
+      <english>Use it to arm/disarm via switch instead of default throttle stick. If this is assigned, arming and disarming via stick is disabled.</english>
+      <chinese>使用开关解锁／上锁，替代默认的油门摇杆操作。分配此通道后，将禁用摇杆解锁／上锁。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLAPS" recordSha256="608461f346b3979bbe438643e24fa359210668040b92b0babe5c94c42d0ae027" units="">
+      <english>Flaps channel</english>
+      <chinese>襟翼通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLTMODE" recordSha256="f60830d6de8a659f42a82d9a4daf78c14715dd9f3b4cfbd9f1b4be151cf6305c" units="">
+      <english>If this parameter is non-zero, flight modes are only selected by this channel and are assigned to six slots.</english>
+      <chinese>此参数非零时，仅通过该通道选择飞行模式，并将模式分配到六个槽位。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLTM_BTN" recordSha256="f3c3ee745e568d46e5f0bfbb0ff0488892bceb37c9141efbebb8480953532249" units="">
+      <english>This bitmask allows to specify multiple channels for changing flight modes using momentary buttons. Each channel is assigned to a mode slot ((lowest channel = slot 1). The resulting modes for each slot X is defined by the COM_FLTMODEX parameters. The functionality can be used only if RC_MAP_FLTMODE is disabled. The maximum number of available slots and hence bits set in the mask is 6.</english>
+      <chinese>此位掩码可指定多个通道，通过瞬时按钮切换飞行模式。各通道依次对应模式槽位，编号最小的通道对应槽位 1；槽位 X 的模式由 COM_FLTMODEX 参数定义。仅在禁用 RC_MAP_FLTMODE 时可用。最多支持 6 个槽位，因此掩码最多置 6 位。</chinese>
+      <options>0 258048
+bit 0: Mask Channel 1 as a mode button
+bit 1: Mask Channel 2 as a mode button
+bit 2: Mask Channel 3 as a mode button
+bit 3: Mask Channel 4 as a mode button
+bit 4: Mask Channel 5 as a mode button
+bit 5: Mask Channel 6 as a mode button
+bit 6: Mask Channel 7 as a mode button
+bit 7: Mask Channel 8 as a mode button
+bit 8: Mask Channel 9 as a mode button
+bit 9: Mask Channel 10 as a mode button
+bit 10: Mask Channel 11 as a mode button
+bit 11: Mask Channel 12 as a mode button
+bit 12: Mask Channel 13 as a mode button
+bit 13: Mask Channel 14 as a mode button
+bit 14: Mask Channel 15 as a mode button
+bit 15: Mask Channel 16 as a mode button
+bit 16: Mask Channel 17 as a mode button
+bit 17: Mask Channel 18 as a mode button</options>
+    </param>
+    <param name="RC_MAP_GEAR_SW" recordSha256="6c06c92928b305ca50519fbea802c46ab071a258cc3bc4f43c7dbe2f1d10caae" units="">
+      <english>Landing gear switch channel</english>
+      <chinese>起落架开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_KILL_SW" recordSha256="c39c7951410e2e49eabfd0fc3d8551e5bf35543dd70afbc85f88bf151f98713f" units="">
+      <english>Emergency Kill switch channel</english>
+      <chinese>紧急停止开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_LOITER_SW" recordSha256="3d2abf1d5efba45c3aaad96d617678aa0d651478030d6723c219e5cb889518a9" units="">
+      <english>Loiter switch channel</english>
+      <chinese>盘旋开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_MODE_SW" recordSha256="85c75604e648eb7da3bd4a34b35725c4dac27237133c1b26ef9cf3f33835c024" units="">
+      <english>This is the main flight mode selector. The channel index (starting from 1 for channel 1) indicates which channel should be used for deciding about the main mode. A value of zero indicates the switch is not assigned.</english>
+      <chinese>主飞行模式选择器。通道编号从 1 开始，用于指定决定主模式的通道；0 表示未分配此开关。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_OFFB_SW" recordSha256="7ed0ebe07363ed43bf654896a3bb47be833a7121e84da56d703d19f1c48c1c80" units="">
+      <english>Offboard switch channel</english>
+      <chinese>Offboard 机外控制开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PAY_SW" recordSha256="ec00870351bf122e098e550d794d054da2bfc07c60e0d719e65a9ec971e2ee97" units="">
+      <english>Payload Power Switch RC channel</english>
+      <chinese>载荷电源开关的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_RETURN_SW" recordSha256="b4fe5a39cc912387ce8b7a50c7ec087901ddd008cf0459d05944ae1697903d7f" units="">
+      <english>Return switch channel</english>
+      <chinese>返航开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_TRANS_SW" recordSha256="d11b1c7a7b99355d3ad9454c309877ce43fb1ab2acf07c4cff0dd1dc8204f367" units="">
+      <english>VTOL transition switch channel mapping</english>
+      <chinese>垂直起降机过渡开关的通道映射。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_OFFB_TH" recordSha256="af6eaeedb6ae3948a5b03498fa2e0446a8f9f83befa73fbafb5144644d7d837c" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_PAYLOAD_TH" recordSha256="f6974606be3639299ce0b58538e7699a54941c2c07b63194382afd1195f55d00" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_RETURN_TH" recordSha256="904c91bdaba0e2ffc5ebe29d44aeae6fa90233ef2262892197026d0dc3ba299b" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_TRANS_TH" recordSha256="3076ea73060c4f6a4977135f11387aa2cd9dcc8e983d5c6da5763071e717682d" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
     </param>
   </release>
   <release tag="v1.17.0" git="d6f12ad1c4f70ad3230afd7d86e971421e02fef4" target="px4_fmu-v6c_default" versionCode="17891583" vendorId="12677" productId="56" boardVersion="56" generalCrc="2178446244" parameterCrc="340718562" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.17.0/px4_fmu-v6c_default.px4" metadataSha256="8127425bb9b8d2a7f873661742f80633ba808270cc689eef0d0a57a1bd52ded8">
@@ -61661,6 +65292,759 @@ ORIENTATION_RIGHTSIDE_UP = 32</english>
       <chinese>需要调节温度的目标 IMU 设备 ID。</chinese>
       <options />
     </param>
+    <param name="MAN_ARM_GESTURE" recordSha256="abc2f68f9d0f885e28e184925452f5870eedb96d046c632d69665ba6af4cba70" units="">
+      <english>This determines if moving the left stick to the lower right
+arms and to the lower left disarms the vehicle.</english>
+      <chinese>决定是否通过将左摇杆移至右下角来解锁、移至左下角来上锁。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAN_DEADZONE" recordSha256="50b36bcf83f1f9c02ef6da9360605d2253f4a832907f7bf3fc97718659bbfb17" units="">
+      <english>Range around stick center ignored to prevent
+vehicle drift from stick hardware inaccuracy.
+Does not apply to any precise constant input like
+throttle and attitude or rate piloting.</english>
+      <chinese>忽略摇杆中心附近此范围内的输入，防止摇杆硬件误差导致飞行器漂移。不用于油门、姿态或角速度操纵等需要精确恒定输入的情况。</chinese>
+      <options>0.0 1.0</options>
+    </param>
+    <param name="MAN_KILL_GEST_T" recordSha256="638b281117933c12b1587bcbcc75442054224952dd934ea46a5c1bdbf9d5154b" units="s">
+      <english>The timeout for holding the left stick to the lower left
+and the right stick to the lower right at the same time until the gesture
+kills the actuators one-way.
+A negative value disables the feature.</english>
+      <chinese>同时保持左摇杆在左下角、右摇杆在右下角，达到此持续时间后，手势将单向停止执行器。负值禁用此功能。</chinese>
+      <options>-1.0 15.0</options>
+    </param>
+    <param name="RC_CHAN_CNT" recordSha256="e593834ad5f640368d6dd66e946b28ac26ea9f4cbbb838a9abbf656685d5307b" units="">
+      <english>This parameter is used by Ground Station software to save the number
+of channels which were used during RC calibration. It is only meant
+for ground station use.</english>
+      <chinese>遥控校准时使用的通道数。系统要接受遥控手动输入，该值必须大于 0，且油门、横滚、俯仰或偏航中至少一个通道已分配。</chinese>
+      <options>0 18</options>
+    </param>
+    <param name="RC_FAILS_THR" recordSha256="d76b4d439710372b3dd74333d9fb633c06eab760f753192de16349d91ed1005b" units="us">
+      <english>Use RC_MAP_FAILSAFE to specify which channel is used to indicate RC loss via this threshold.
+By default this is the throttle channel.
+Set to a PWM value slightly above the PWM value for the channel (e.g. throttle) in a failsafe event,
+but below the minimum PWM value for the channel during normal operation.
+Note: The default value of 0 disables the feature (it is below the expected range).</english>
+      <chinese>使用 RC_MAP_FAILSAFE 指定通过此阈值判断遥控失联的通道，默认是油门通道。阈值应略高于失联时该通道（例如油门）的 PWM 输出值，同时低于正常工作时的最低 PWM 值。默认值 0 低于预期范围，表示禁用此功能。</chinese>
+      <options>0 2200</options>
+    </param>
+    <param name="RC_MAP_AUX1" recordSha256="e21a30797f6097ba2e4c3b7089a3fdd9ac951415c4415d5de861b2cd41d79b5a" units="">
+      <english>AUX1 Passthrough RC channel</english>
+      <chinese>用于 AUX1 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX2" recordSha256="48d8ad026b4d0e5309e28a0842f3f8d47d84f162b9ca7b06252c88d229b0c706" units="">
+      <english>AUX2 Passthrough RC channel</english>
+      <chinese>用于 AUX2 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX3" recordSha256="d625be064b63a7296832805d5116818f8baaf158d10849c347caef2346d244f9" units="">
+      <english>AUX3 Passthrough RC channel</english>
+      <chinese>用于 AUX3 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX4" recordSha256="b0f58c1bf030978b10feba594e93a7f048e08536e8accd46484b785b18e9a401" units="">
+      <english>AUX4 Passthrough RC channel</english>
+      <chinese>用于 AUX4 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX5" recordSha256="b96d2a14c517ccfc2bd08121d56b13436a12b6a2b4925d3f14db551b64f3675b" units="">
+      <english>AUX5 Passthrough RC channel</english>
+      <chinese>用于 AUX5 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX6" recordSha256="2bd5ec967fae673e627d164ed6582780c6ec3b5a36006968beb47871ac83954f" units="">
+      <english>AUX6 Passthrough RC channel</english>
+      <chinese>用于 AUX6 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_ENG_MOT" recordSha256="d99fceed3373fe08ba319a148df36634ce75ff86027fe33d907a75e8f0bc01ba" units="">
+      <english>RC channel to engage the main motor (for helicopters)</english>
+      <chinese>用于接合主电机的遥控通道（直升机）。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FAILSAFE" recordSha256="c3aa76d0369cc62ca4d3d9d45d43b3e7a19c850189cd53725fb986bb51efa7b6" units="">
+      <english>Configures which RC channel is used by the receiver to indicate the signal was lost
+(on receivers that use output a fixed signal value to report lost signal).
+If set to 0, the channel mapped to throttle is used.
+Use RC_FAILS_THR to set the threshold indicating lost signal. By default it's below
+the expected range and hence disabled.</english>
+      <chinese>指定接收机用于表示信号丢失的遥控通道，适用于以固定输出值报告失联的接收机。设为 0 时使用映射到油门的通道。用 RC_FAILS_THR 设置表示失联的阈值；该阈值默认低于预期范围，因此默认禁用此功能。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM1" recordSha256="edf238191bf9a5cc5957bd0dfc67b40091424c48a4a6561454fd6380a800e6c7" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 1st parameter channel.
+Set to 0 to deactivate *</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 1 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM2" recordSha256="eca9258760436f97afbfccd5dfd3e22e59aa6cb0798f6300decad7dd81128f8c" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 2nd parameter channel.
+Set to 0 to deactivate *</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 2 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM3" recordSha256="35aaa0687f15f06d1fe7067499b7c0726fa2eefa510457ededd3301aed78455b" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 3th parameter channel.
+Set to 0 to deactivate *</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 3 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="TRIM_PITCH" recordSha256="a5061f04cf9b5d0be535d15a9c989728ddfe465dd07b40fa6d8694d9081e9c9f" units="">
+      <english>The trim value is the actuator control value the system needs
+for straight and level flight.</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="TRIM_ROLL" recordSha256="b94e0c9a468fe7635474010aa30ba6ce442fe8d3653cb08274d72261a55f59b2" units="">
+      <english>The trim value is the actuator control value the system needs
+for straight and level flight.</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="TRIM_YAW" recordSha256="aa32f5680ae765fd3a89e788083545a4f3522cee747831570ef800818433d10f" units="">
+      <english>The trim value is the actuator control value the system needs
+for straight and level flight.</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="RC_ARMSWITCH_TH" recordSha256="67365fac3c4a1d8f758ed7a2bc212822936a68141f2aade36bb0f608af6cfe69" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_ENG_MOT_TH" recordSha256="fd188fc93cd7ee0d2443d00dc13e57dd6644509769dfc1ac24ca6522fbe7227e" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_GEAR_TH" recordSha256="5bf8c5833aa529ec8afe918fa4c00cc8d3ba4c0b7199d1cbacf82250670e0650" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_KILLSWITCH_TH" recordSha256="e120b4773c8be3af062057b5b5586009cbd4ce53fea9a64108c0f3c87a5f0c58" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_LOITER_TH" recordSha256="ec959078515e6b29b97fc66dcef9e230b430d0cb30ce1a84c5151c9e12a09f10" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_MAP_ARM_SW" recordSha256="ed0e276321a395431d5dad4d06ef80f17c43f0adc7daed983daef0a302e3a817" units="">
+      <english>Use it to arm/disarm via switch instead of default throttle stick. If this is
+assigned, arming and disarming via stick is disabled.</english>
+      <chinese>使用开关解锁／上锁，替代默认的油门摇杆操作。分配此通道后，将禁用摇杆解锁／上锁。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLAPS" recordSha256="608461f346b3979bbe438643e24fa359210668040b92b0babe5c94c42d0ae027" units="">
+      <english>Flaps channel</english>
+      <chinese>襟翼通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLTMODE" recordSha256="f67782ca13993b145ec13558eb3be855576cf360200c2be9f58dbb3860c800ae" units="">
+      <english>If this parameter is non-zero, flight modes are only selected
+by this channel and are assigned to six slots.</english>
+      <chinese>此参数非零时，仅通过该通道选择飞行模式，并将模式分配到六个槽位。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLTM_BTN" recordSha256="669f4cea0ae7225688c581691e348f2eee9662bbabb6528fe0b2ada3812b5a13" units="">
+      <english>This bitmask allows to specify multiple channels for changing flight modes using
+momentary buttons. Each channel is assigned to a mode slot ((lowest channel = slot 1).
+The resulting modes for each slot X is defined by the COM_FLTMODEX parameters.
+The functionality can be used only if RC_MAP_FLTMODE is disabled.
+The maximum number of available slots and hence bits set in the mask is 6.</english>
+      <chinese>此位掩码可指定多个通道，通过瞬时按钮切换飞行模式。各通道依次对应模式槽位，编号最小的通道对应槽位 1；槽位 X 的模式由 COM_FLTMODEX 参数定义。仅在禁用 RC_MAP_FLTMODE 时可用。最多支持 6 个槽位，因此掩码最多置 6 位。</chinese>
+      <options>0 258048
+bit 0: Mask Channel 1 as a mode button
+bit 1: Mask Channel 2 as a mode button
+bit 2: Mask Channel 3 as a mode button
+bit 3: Mask Channel 4 as a mode button
+bit 4: Mask Channel 5 as a mode button
+bit 5: Mask Channel 6 as a mode button
+bit 6: Mask Channel 7 as a mode button
+bit 7: Mask Channel 8 as a mode button
+bit 8: Mask Channel 9 as a mode button
+bit 9: Mask Channel 10 as a mode button
+bit 10: Mask Channel 11 as a mode button
+bit 11: Mask Channel 12 as a mode button
+bit 12: Mask Channel 13 as a mode button
+bit 13: Mask Channel 14 as a mode button
+bit 14: Mask Channel 15 as a mode button
+bit 15: Mask Channel 16 as a mode button
+bit 16: Mask Channel 17 as a mode button
+bit 17: Mask Channel 18 as a mode button</options>
+    </param>
+    <param name="RC_MAP_GEAR_SW" recordSha256="6c06c92928b305ca50519fbea802c46ab071a258cc3bc4f43c7dbe2f1d10caae" units="">
+      <english>Landing gear switch channel</english>
+      <chinese>起落架开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_KILL_SW" recordSha256="eae16137266c567f26529fcdc097766d451cee707f481ef34a90d1933ee2de81" units="">
+      <english>This channel immediately sets all outputs to their disarmed values, parachutes are NOT deployed.
+Unlike termination this can be undone. Quickly flipping the switch back restores control.
+System auto-disarms after COM_KILL_DISARM seconds, preflight checks and re-arming are then required.</english>
+      <chinese>此通道立即将所有输出设为未解锁值，不会展开降落伞。它与飞行终止不同，可以撤销；迅速拨回开关可恢复控制。系统会在 COM_KILL_DISARM 秒后自动上锁，此后需要重新通过飞行前检查并解锁。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_LOITER_SW" recordSha256="3d2abf1d5efba45c3aaad96d617678aa0d651478030d6723c219e5cb889518a9" units="">
+      <english>Loiter switch channel</english>
+      <chinese>盘旋开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_MODE_SW" recordSha256="a003ee0d299ae419cd69ddbadddb106abf7b453fe3de147d64caacff9e910a5f" units="">
+      <english>This is the main flight mode selector.
+The channel index (starting from 1 for channel 1) indicates
+which channel should be used for deciding about the main mode.
+A value of zero indicates the switch is not assigned.</english>
+      <chinese>主飞行模式选择器。通道编号从 1 开始，用于指定决定主模式的通道；0 表示未分配此开关。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_OFFB_SW" recordSha256="7ed0ebe07363ed43bf654896a3bb47be833a7121e84da56d703d19f1c48c1c80" units="">
+      <english>Offboard switch channel</english>
+      <chinese>Offboard 机外控制开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PAY_SW" recordSha256="ec00870351bf122e098e550d794d054da2bfc07c60e0d719e65a9ec971e2ee97" units="">
+      <english>Payload Power Switch RC channel</english>
+      <chinese>载荷电源开关的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_RETURN_SW" recordSha256="b4fe5a39cc912387ce8b7a50c7ec087901ddd008cf0459d05944ae1697903d7f" units="">
+      <english>Return switch channel</english>
+      <chinese>返航开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_TERM_SW" recordSha256="b85b8d8680d32fff1b1506996f2011840d9bbf7954aabbd89011f5471f88484c" units="">
+      <english>This channel triggers irreversible flight termination:
+All outputs are disabled and set to their failsafe values (disarmed by default)
+and MAVLink parachutes are triggered.
+Unlike a kill switch, this cannot be undone until system reboot. Use with caution.</english>
+      <chinese>此通道触发不可逆的飞行终止：禁用所有输出并将其设为失效保护值（默认是未解锁值），同时触发 MAVLink 降落伞。它与紧急停止开关不同，只有重启系统才能解除，请谨慎使用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_TRANS_SW" recordSha256="d11b1c7a7b99355d3ad9454c309877ce43fb1ab2acf07c4cff0dd1dc8204f367" units="">
+      <english>VTOL transition switch channel mapping</english>
+      <chinese>垂直起降机过渡开关的通道映射。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_OFFB_TH" recordSha256="b7cfd8199cf883409cce56b686e422b773c4e3c137b78195db5c5297c6dc9a04" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_PAYLOAD_MIDTH" recordSha256="e77aeb2311096fb95effde13b033d98bfe071f9dbd0050616a7a20fad5e9586d" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_PAYLOAD_TH" recordSha256="aa10c11ee51d2b0a9d9f99c1caa4f6a90cdba11b55368bb132652d1f7887b9bd" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_RETURN_TH" recordSha256="d78cb83614f4a0ae550d5b2c840fb87f69710d8c58bfe640df959c66511635fe" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_TRANS_TH" recordSha256="f6284061df46f41a0ab7d3d17bbf3a2c16a7b8fcfff8fee778a30d07c27c4e63" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits
+0 : min
+1 : max
+sign indicates polarity of comparison
+positive : true when channel&gt;th
+negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
   </release>
   <release tag="v1.16.2" git="54f0455ffcd755534539a7cf33a09a20bf71d29d" target="px4_fmu-v6c_default" versionCode="17826559" vendorId="12677" productId="56" boardVersion="56" generalCrc="1348826035" parameterCrc="3124866315" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.2/px4_fmu-v6c_default.px4" metadataSha256="aae550f5ac41a265fd1c3538942475ddb9d892bcc32d0d935a1d8cb583368481">
     <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
@@ -70628,6 +75012,638 @@ bit 2: use vpos accuracy</options>
       <chinese>惯性导航系统（INS）或传感器模式。</chinese>
       <options>0: Sensors Only (default)
 1: INS</options>
+    </param>
+    <param name="MAN_ARM_GESTURE" recordSha256="9b803181b2ea3b0de1479d6817cab84438b12d2e3ab2b4ce05db079fa29ca331" units="">
+      <english>This determines if moving the left stick to the lower right arms and to the lower left disarms the vehicle.</english>
+      <chinese>决定是否通过将左摇杆移至右下角来解锁、移至左下角来上锁。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAN_KILL_GEST_T" recordSha256="a107f2681050910cad26f48f180567695ffb7a29f8c476de979a3ae09cd2e26f" units="s">
+      <english>The timeout for holding the left stick to the lower left and the right stick to the lower right at the same time until the gesture kills the actuators one-way. A negative value disables the feature.</english>
+      <chinese>同时保持左摇杆在左下角、右摇杆在右下角，达到此持续时间后，手势将单向停止执行器。负值禁用此功能。</chinese>
+      <options>-1.0 15.0</options>
+    </param>
+    <param name="RC_CHAN_CNT" recordSha256="f6188fe6bf7070c3b49dc2b59ae4ac20212d9db63def5770d7bf04f034bad734" units="">
+      <english>This parameter is used by Ground Station software to save the number of channels which were used during RC calibration. It is only meant for ground station use.</english>
+      <chinese>遥控校准时使用的通道数。系统要接受遥控手动输入，该值必须大于 0，且油门、横滚、俯仰或偏航中至少一个通道已分配。</chinese>
+      <options>0 18</options>
+    </param>
+    <param name="RC_FAILS_THR" recordSha256="884823a37eebc7c9d3beebaf3478e79951da995ffeb83d4d8483c8c2ec8df68d" units="us">
+      <english>Use RC_MAP_FAILSAFE to specify which channel is used to indicate RC loss via this threshold. By default this is the throttle channel. Set to a PWM value slightly above the PWM value for the channel (e.g. throttle) in a failsafe event, but below the minimum PWM value for the channel during normal operation. Note: The default value of 0 disables the feature (it is below the expected range).</english>
+      <chinese>使用 RC_MAP_FAILSAFE 指定通过此阈值判断遥控失联的通道，默认是油门通道。阈值应略高于失联时该通道（例如油门）的 PWM 输出值，同时低于正常工作时的最低 PWM 值。默认值 0 低于预期范围，表示禁用此功能。</chinese>
+      <options>0 2200</options>
+    </param>
+    <param name="RC_MAP_AUX1" recordSha256="e21a30797f6097ba2e4c3b7089a3fdd9ac951415c4415d5de861b2cd41d79b5a" units="">
+      <english>AUX1 Passthrough RC channel</english>
+      <chinese>用于 AUX1 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX2" recordSha256="48d8ad026b4d0e5309e28a0842f3f8d47d84f162b9ca7b06252c88d229b0c706" units="">
+      <english>AUX2 Passthrough RC channel</english>
+      <chinese>用于 AUX2 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX3" recordSha256="d625be064b63a7296832805d5116818f8baaf158d10849c347caef2346d244f9" units="">
+      <english>AUX3 Passthrough RC channel</english>
+      <chinese>用于 AUX3 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX4" recordSha256="b0f58c1bf030978b10feba594e93a7f048e08536e8accd46484b785b18e9a401" units="">
+      <english>AUX4 Passthrough RC channel</english>
+      <chinese>用于 AUX4 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX5" recordSha256="b96d2a14c517ccfc2bd08121d56b13436a12b6a2b4925d3f14db551b64f3675b" units="">
+      <english>AUX5 Passthrough RC channel</english>
+      <chinese>用于 AUX5 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX6" recordSha256="2bd5ec967fae673e627d164ed6582780c6ec3b5a36006968beb47871ac83954f" units="">
+      <english>AUX6 Passthrough RC channel</english>
+      <chinese>用于 AUX6 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_ENG_MOT" recordSha256="d99fceed3373fe08ba319a148df36634ce75ff86027fe33d907a75e8f0bc01ba" units="">
+      <english>RC channel to engage the main motor (for helicopters)</english>
+      <chinese>用于接合主电机的遥控通道（直升机）。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FAILSAFE" recordSha256="d5eab76c42c2de07b84eb7500a94e73ab72c5186cc4705bd2cc0ffa280ae9839" units="">
+      <english>Configures which RC channel is used by the receiver to indicate the signal was lost (on receivers that use output a fixed signal value to report lost signal). If set to 0, the channel mapped to throttle is used. Use RC_FAILS_THR to set the threshold indicating lost signal. By default it's below the expected range and hence disabled.</english>
+      <chinese>指定接收机用于表示信号丢失的遥控通道，适用于以固定输出值报告失联的接收机。设为 0 时使用映射到油门的通道。用 RC_FAILS_THR 设置表示失联的阈值；该阈值默认低于预期范围，因此默认禁用此功能。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM1" recordSha256="056b842fdda7a118bc142cf5e6d79d95a4d6c83d57acd374ad0e522959d81650" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 1st parameter channel. Set to 0 to deactivate *</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 1 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM2" recordSha256="bb6dc158177722d475c560136e41dbe86632cf992c99200d27fb75e99617563f" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 2nd parameter channel. Set to 0 to deactivate *</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 2 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM3" recordSha256="98dba7c0a1b0a7ce06c97c7eab5ec5ffbb76ff4bbbdcc3ede31e45193055b259" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 3th parameter channel. Set to 0 to deactivate *</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 3 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="TRIM_PITCH" recordSha256="6871ff6513ac2a84ac1e0223d80cdf760ae251c80e4b1c020337730c46540cb0" units="">
+      <english>The trim value is the actuator control value the system needs for straight and level flight.</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="TRIM_ROLL" recordSha256="cdb5dce9d10ea6d7aa4d48a7959d57506d8187b5e380c92ce9cc11cf92b9a07a" units="">
+      <english>The trim value is the actuator control value the system needs for straight and level flight.</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="TRIM_YAW" recordSha256="7d91aea49e6ed1ef605b5c17885d77e236fb4f0a88091085f6b4d0d312f0ff2a" units="">
+      <english>The trim value is the actuator control value the system needs for straight and level flight.</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="RC_ARMSWITCH_TH" recordSha256="f1b2d80fd883f333bb7fdf5d8ea00587be39869d0df347b206142f1b0fb9c6ab" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_ENG_MOT_TH" recordSha256="55715399491a6cb0fb0b6faebc7f0c8953039c7672b971f0654c4e962f2b4a8e" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_GEAR_TH" recordSha256="d9727f1202567aecfdbf14dc294b053a9cd4cf990f982d2108f9cce2e951685a" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_KILLSWITCH_TH" recordSha256="052a26b982a183a399ed86712300fc8415f46036f86a3d9e2b4d5df6c5da7b29" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_LOITER_TH" recordSha256="514b1cca3fc8fb764664c789c9df11e93381b2202c34f5e439dba461d5b3c3a2" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_MAP_ARM_SW" recordSha256="6d132f8e2a8b829bdf4e043381232d9b6d2bfe5c5aded24da1e59b9c165d1cd8" units="">
+      <english>Use it to arm/disarm via switch instead of default throttle stick. If this is assigned, arming and disarming via stick is disabled.</english>
+      <chinese>使用开关解锁／上锁，替代默认的油门摇杆操作。分配此通道后，将禁用摇杆解锁／上锁。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLAPS" recordSha256="608461f346b3979bbe438643e24fa359210668040b92b0babe5c94c42d0ae027" units="">
+      <english>Flaps channel</english>
+      <chinese>襟翼通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLTMODE" recordSha256="f60830d6de8a659f42a82d9a4daf78c14715dd9f3b4cfbd9f1b4be151cf6305c" units="">
+      <english>If this parameter is non-zero, flight modes are only selected by this channel and are assigned to six slots.</english>
+      <chinese>此参数非零时，仅通过该通道选择飞行模式，并将模式分配到六个槽位。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLTM_BTN" recordSha256="f3c3ee745e568d46e5f0bfbb0ff0488892bceb37c9141efbebb8480953532249" units="">
+      <english>This bitmask allows to specify multiple channels for changing flight modes using momentary buttons. Each channel is assigned to a mode slot ((lowest channel = slot 1). The resulting modes for each slot X is defined by the COM_FLTMODEX parameters. The functionality can be used only if RC_MAP_FLTMODE is disabled. The maximum number of available slots and hence bits set in the mask is 6.</english>
+      <chinese>此位掩码可指定多个通道，通过瞬时按钮切换飞行模式。各通道依次对应模式槽位，编号最小的通道对应槽位 1；槽位 X 的模式由 COM_FLTMODEX 参数定义。仅在禁用 RC_MAP_FLTMODE 时可用。最多支持 6 个槽位，因此掩码最多置 6 位。</chinese>
+      <options>0 258048
+bit 0: Mask Channel 1 as a mode button
+bit 1: Mask Channel 2 as a mode button
+bit 2: Mask Channel 3 as a mode button
+bit 3: Mask Channel 4 as a mode button
+bit 4: Mask Channel 5 as a mode button
+bit 5: Mask Channel 6 as a mode button
+bit 6: Mask Channel 7 as a mode button
+bit 7: Mask Channel 8 as a mode button
+bit 8: Mask Channel 9 as a mode button
+bit 9: Mask Channel 10 as a mode button
+bit 10: Mask Channel 11 as a mode button
+bit 11: Mask Channel 12 as a mode button
+bit 12: Mask Channel 13 as a mode button
+bit 13: Mask Channel 14 as a mode button
+bit 14: Mask Channel 15 as a mode button
+bit 15: Mask Channel 16 as a mode button
+bit 16: Mask Channel 17 as a mode button
+bit 17: Mask Channel 18 as a mode button</options>
+    </param>
+    <param name="RC_MAP_GEAR_SW" recordSha256="6c06c92928b305ca50519fbea802c46ab071a258cc3bc4f43c7dbe2f1d10caae" units="">
+      <english>Landing gear switch channel</english>
+      <chinese>起落架开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_KILL_SW" recordSha256="c39c7951410e2e49eabfd0fc3d8551e5bf35543dd70afbc85f88bf151f98713f" units="">
+      <english>Emergency Kill switch channel</english>
+      <chinese>紧急停止开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_LOITER_SW" recordSha256="3d2abf1d5efba45c3aaad96d617678aa0d651478030d6723c219e5cb889518a9" units="">
+      <english>Loiter switch channel</english>
+      <chinese>盘旋开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_MODE_SW" recordSha256="85c75604e648eb7da3bd4a34b35725c4dac27237133c1b26ef9cf3f33835c024" units="">
+      <english>This is the main flight mode selector. The channel index (starting from 1 for channel 1) indicates which channel should be used for deciding about the main mode. A value of zero indicates the switch is not assigned.</english>
+      <chinese>主飞行模式选择器。通道编号从 1 开始，用于指定决定主模式的通道；0 表示未分配此开关。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_OFFB_SW" recordSha256="7ed0ebe07363ed43bf654896a3bb47be833a7121e84da56d703d19f1c48c1c80" units="">
+      <english>Offboard switch channel</english>
+      <chinese>Offboard 机外控制开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PAY_SW" recordSha256="ec00870351bf122e098e550d794d054da2bfc07c60e0d719e65a9ec971e2ee97" units="">
+      <english>Payload Power Switch RC channel</english>
+      <chinese>载荷电源开关的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_RETURN_SW" recordSha256="b4fe5a39cc912387ce8b7a50c7ec087901ddd008cf0459d05944ae1697903d7f" units="">
+      <english>Return switch channel</english>
+      <chinese>返航开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_TRANS_SW" recordSha256="d11b1c7a7b99355d3ad9454c309877ce43fb1ab2acf07c4cff0dd1dc8204f367" units="">
+      <english>VTOL transition switch channel mapping</english>
+      <chinese>垂直起降机过渡开关的通道映射。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_OFFB_TH" recordSha256="af6eaeedb6ae3948a5b03498fa2e0446a8f9f83befa73fbafb5144644d7d837c" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_PAYLOAD_TH" recordSha256="f6974606be3639299ce0b58538e7699a54941c2c07b63194382afd1195f55d00" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_RETURN_TH" recordSha256="904c91bdaba0e2ffc5ebe29d44aeae6fa90233ef2262892197026d0dc3ba299b" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_TRANS_TH" recordSha256="3076ea73060c4f6a4977135f11387aa2cd9dcc8e983d5c6da5763071e717682d" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
     </param>
   </release>
   <release tag="v1.16.2" git="54f0455ffcd755534539a7cf33a09a20bf71d29d" target="px4_fmu-v6x_default" versionCode="17826559" vendorId="12677" productId="53" boardVersion="53" generalCrc="2464412558" parameterCrc="3642004195" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.2/px4_fmu-v6x_default.px4" metadataSha256="d62b945690588f361296b95161b76f3929360a2dd7cd65164bd1db85b8095347">
@@ -79682,6 +84698,652 @@ bit 2: use vpos accuracy</options>
       <english>Target IMU device ID to regulate temperature</english>
       <chinese>需要调节温度的目标 IMU 设备 ID。</chinese>
       <options />
+    </param>
+    <param name="MAN_ARM_GESTURE" recordSha256="9b803181b2ea3b0de1479d6817cab84438b12d2e3ab2b4ce05db079fa29ca331" units="">
+      <english>This determines if moving the left stick to the lower right arms and to the lower left disarms the vehicle.</english>
+      <chinese>决定是否通过将左摇杆移至右下角来解锁、移至左下角来上锁。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAN_KILL_GEST_T" recordSha256="a107f2681050910cad26f48f180567695ffb7a29f8c476de979a3ae09cd2e26f" units="s">
+      <english>The timeout for holding the left stick to the lower left and the right stick to the lower right at the same time until the gesture kills the actuators one-way. A negative value disables the feature.</english>
+      <chinese>同时保持左摇杆在左下角、右摇杆在右下角，达到此持续时间后，手势将单向停止执行器。负值禁用此功能。</chinese>
+      <options>-1.0 15.0</options>
+    </param>
+    <param name="RC_INPUT_PROTO" recordSha256="a5b21ae969f33d6f14b46aa2f1c4b3e5eee08e03eb3488629ac49436a8d7c6bd" units="">
+      <english>Select your RC input protocol or auto to scan.</english>
+      <chinese>选择遥控输入协议，或选择自动扫描。</chinese>
+      <options>-1 7
+-1: Auto
+0: None
+1: PPM
+2: SBUS
+3: DSM
+4: ST24
+5: SUMD
+6: CRSF
+7: GHST</options>
+    </param>
+    <param name="RC_CHAN_CNT" recordSha256="f6188fe6bf7070c3b49dc2b59ae4ac20212d9db63def5770d7bf04f034bad734" units="">
+      <english>This parameter is used by Ground Station software to save the number of channels which were used during RC calibration. It is only meant for ground station use.</english>
+      <chinese>遥控校准时使用的通道数。系统要接受遥控手动输入，该值必须大于 0，且油门、横滚、俯仰或偏航中至少一个通道已分配。</chinese>
+      <options>0 18</options>
+    </param>
+    <param name="RC_FAILS_THR" recordSha256="884823a37eebc7c9d3beebaf3478e79951da995ffeb83d4d8483c8c2ec8df68d" units="us">
+      <english>Use RC_MAP_FAILSAFE to specify which channel is used to indicate RC loss via this threshold. By default this is the throttle channel. Set to a PWM value slightly above the PWM value for the channel (e.g. throttle) in a failsafe event, but below the minimum PWM value for the channel during normal operation. Note: The default value of 0 disables the feature (it is below the expected range).</english>
+      <chinese>使用 RC_MAP_FAILSAFE 指定通过此阈值判断遥控失联的通道，默认是油门通道。阈值应略高于失联时该通道（例如油门）的 PWM 输出值，同时低于正常工作时的最低 PWM 值。默认值 0 低于预期范围，表示禁用此功能。</chinese>
+      <options>0 2200</options>
+    </param>
+    <param name="RC_MAP_AUX1" recordSha256="e21a30797f6097ba2e4c3b7089a3fdd9ac951415c4415d5de861b2cd41d79b5a" units="">
+      <english>AUX1 Passthrough RC channel</english>
+      <chinese>用于 AUX1 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX2" recordSha256="48d8ad026b4d0e5309e28a0842f3f8d47d84f162b9ca7b06252c88d229b0c706" units="">
+      <english>AUX2 Passthrough RC channel</english>
+      <chinese>用于 AUX2 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX3" recordSha256="d625be064b63a7296832805d5116818f8baaf158d10849c347caef2346d244f9" units="">
+      <english>AUX3 Passthrough RC channel</english>
+      <chinese>用于 AUX3 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX4" recordSha256="b0f58c1bf030978b10feba594e93a7f048e08536e8accd46484b785b18e9a401" units="">
+      <english>AUX4 Passthrough RC channel</english>
+      <chinese>用于 AUX4 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX5" recordSha256="b96d2a14c517ccfc2bd08121d56b13436a12b6a2b4925d3f14db551b64f3675b" units="">
+      <english>AUX5 Passthrough RC channel</english>
+      <chinese>用于 AUX5 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_AUX6" recordSha256="2bd5ec967fae673e627d164ed6582780c6ec3b5a36006968beb47871ac83954f" units="">
+      <english>AUX6 Passthrough RC channel</english>
+      <chinese>用于 AUX6 直通的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_ENG_MOT" recordSha256="d99fceed3373fe08ba319a148df36634ce75ff86027fe33d907a75e8f0bc01ba" units="">
+      <english>RC channel to engage the main motor (for helicopters)</english>
+      <chinese>用于接合主电机的遥控通道（直升机）。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FAILSAFE" recordSha256="d5eab76c42c2de07b84eb7500a94e73ab72c5186cc4705bd2cc0ffa280ae9839" units="">
+      <english>Configures which RC channel is used by the receiver to indicate the signal was lost (on receivers that use output a fixed signal value to report lost signal). If set to 0, the channel mapped to throttle is used. Use RC_FAILS_THR to set the threshold indicating lost signal. By default it's below the expected range and hence disabled.</english>
+      <chinese>指定接收机用于表示信号丢失的遥控通道，适用于以固定输出值报告失联的接收机。设为 0 时使用映射到油门的通道。用 RC_FAILS_THR 设置表示失联的阈值；该阈值默认低于预期范围，因此默认禁用此功能。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM1" recordSha256="056b842fdda7a118bc142cf5e6d79d95a4d6c83d57acd374ad0e522959d81650" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 1st parameter channel. Set to 0 to deactivate *</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 1 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM2" recordSha256="bb6dc158177722d475c560136e41dbe86632cf992c99200d27fb75e99617563f" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 2nd parameter channel. Set to 0 to deactivate *</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 2 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PARAM3" recordSha256="98dba7c0a1b0a7ce06c97c7eab5ec5ffbb76ff4bbbdcc3ede31e45193055b259" units="">
+      <english>Can be used for parameter tuning with the RC. This one is further referenced as the 3th parameter channel. Set to 0 to deactivate *</english>
+      <chinese>可用于通过遥控器调节参数，后文称为第 3 个参数通道。设为 0 可停用。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="TRIM_PITCH" recordSha256="6871ff6513ac2a84ac1e0223d80cdf760ae251c80e4b1c020337730c46540cb0" units="">
+      <english>The trim value is the actuator control value the system needs for straight and level flight.</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="TRIM_ROLL" recordSha256="cdb5dce9d10ea6d7aa4d48a7959d57506d8187b5e380c92ce9cc11cf92b9a07a" units="">
+      <english>The trim value is the actuator control value the system needs for straight and level flight.</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="TRIM_YAW" recordSha256="7d91aea49e6ed1ef605b5c17885d77e236fb4f0a88091085f6b4d0d312f0ff2a" units="">
+      <english>The trim value is the actuator control value the system needs for straight and level flight.</english>
+      <chinese>配平值是系统维持平直飞行所需的执行器控制量。</chinese>
+      <options>-0.5 0.5</options>
+    </param>
+    <param name="RC_ARMSWITCH_TH" recordSha256="f1b2d80fd883f333bb7fdf5d8ea00587be39869d0df347b206142f1b0fb9c6ab" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_ENG_MOT_TH" recordSha256="55715399491a6cb0fb0b6faebc7f0c8953039c7672b971f0654c4e962f2b4a8e" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_GEAR_TH" recordSha256="d9727f1202567aecfdbf14dc294b053a9cd4cf990f982d2108f9cce2e951685a" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_KILLSWITCH_TH" recordSha256="052a26b982a183a399ed86712300fc8415f46036f86a3d9e2b4d5df6c5da7b29" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_LOITER_TH" recordSha256="514b1cca3fc8fb764664c789c9df11e93381b2202c34f5e439dba461d5b3c3a2" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_MAP_ARM_SW" recordSha256="6d132f8e2a8b829bdf4e043381232d9b6d2bfe5c5aded24da1e59b9c165d1cd8" units="">
+      <english>Use it to arm/disarm via switch instead of default throttle stick. If this is assigned, arming and disarming via stick is disabled.</english>
+      <chinese>使用开关解锁／上锁，替代默认的油门摇杆操作。分配此通道后，将禁用摇杆解锁／上锁。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLAPS" recordSha256="608461f346b3979bbe438643e24fa359210668040b92b0babe5c94c42d0ae027" units="">
+      <english>Flaps channel</english>
+      <chinese>襟翼通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLTMODE" recordSha256="f60830d6de8a659f42a82d9a4daf78c14715dd9f3b4cfbd9f1b4be151cf6305c" units="">
+      <english>If this parameter is non-zero, flight modes are only selected by this channel and are assigned to six slots.</english>
+      <chinese>此参数非零时，仅通过该通道选择飞行模式，并将模式分配到六个槽位。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_FLTM_BTN" recordSha256="f3c3ee745e568d46e5f0bfbb0ff0488892bceb37c9141efbebb8480953532249" units="">
+      <english>This bitmask allows to specify multiple channels for changing flight modes using momentary buttons. Each channel is assigned to a mode slot ((lowest channel = slot 1). The resulting modes for each slot X is defined by the COM_FLTMODEX parameters. The functionality can be used only if RC_MAP_FLTMODE is disabled. The maximum number of available slots and hence bits set in the mask is 6.</english>
+      <chinese>此位掩码可指定多个通道，通过瞬时按钮切换飞行模式。各通道依次对应模式槽位，编号最小的通道对应槽位 1；槽位 X 的模式由 COM_FLTMODEX 参数定义。仅在禁用 RC_MAP_FLTMODE 时可用。最多支持 6 个槽位，因此掩码最多置 6 位。</chinese>
+      <options>0 258048
+bit 0: Mask Channel 1 as a mode button
+bit 1: Mask Channel 2 as a mode button
+bit 2: Mask Channel 3 as a mode button
+bit 3: Mask Channel 4 as a mode button
+bit 4: Mask Channel 5 as a mode button
+bit 5: Mask Channel 6 as a mode button
+bit 6: Mask Channel 7 as a mode button
+bit 7: Mask Channel 8 as a mode button
+bit 8: Mask Channel 9 as a mode button
+bit 9: Mask Channel 10 as a mode button
+bit 10: Mask Channel 11 as a mode button
+bit 11: Mask Channel 12 as a mode button
+bit 12: Mask Channel 13 as a mode button
+bit 13: Mask Channel 14 as a mode button
+bit 14: Mask Channel 15 as a mode button
+bit 15: Mask Channel 16 as a mode button
+bit 16: Mask Channel 17 as a mode button
+bit 17: Mask Channel 18 as a mode button</options>
+    </param>
+    <param name="RC_MAP_GEAR_SW" recordSha256="6c06c92928b305ca50519fbea802c46ab071a258cc3bc4f43c7dbe2f1d10caae" units="">
+      <english>Landing gear switch channel</english>
+      <chinese>起落架开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_KILL_SW" recordSha256="c39c7951410e2e49eabfd0fc3d8551e5bf35543dd70afbc85f88bf151f98713f" units="">
+      <english>Emergency Kill switch channel</english>
+      <chinese>紧急停止开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_LOITER_SW" recordSha256="3d2abf1d5efba45c3aaad96d617678aa0d651478030d6723c219e5cb889518a9" units="">
+      <english>Loiter switch channel</english>
+      <chinese>盘旋开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_MODE_SW" recordSha256="85c75604e648eb7da3bd4a34b35725c4dac27237133c1b26ef9cf3f33835c024" units="">
+      <english>This is the main flight mode selector. The channel index (starting from 1 for channel 1) indicates which channel should be used for deciding about the main mode. A value of zero indicates the switch is not assigned.</english>
+      <chinese>主飞行模式选择器。通道编号从 1 开始，用于指定决定主模式的通道；0 表示未分配此开关。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_OFFB_SW" recordSha256="7ed0ebe07363ed43bf654896a3bb47be833a7121e84da56d703d19f1c48c1c80" units="">
+      <english>Offboard switch channel</english>
+      <chinese>Offboard 机外控制开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_PAY_SW" recordSha256="ec00870351bf122e098e550d794d054da2bfc07c60e0d719e65a9ec971e2ee97" units="">
+      <english>Payload Power Switch RC channel</english>
+      <chinese>载荷电源开关的遥控通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_RETURN_SW" recordSha256="b4fe5a39cc912387ce8b7a50c7ec087901ddd008cf0459d05944ae1697903d7f" units="">
+      <english>Return switch channel</english>
+      <chinese>返航开关通道。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_MAP_TRANS_SW" recordSha256="d11b1c7a7b99355d3ad9454c309877ce43fb1ab2acf07c4cff0dd1dc8204f367" units="">
+      <english>VTOL transition switch channel mapping</english>
+      <chinese>垂直起降机过渡开关的通道映射。</chinese>
+      <options>0 18
+0: Unassigned
+1: Channel 1
+2: Channel 2
+3: Channel 3
+4: Channel 4
+5: Channel 5
+6: Channel 6
+7: Channel 7
+8: Channel 8
+9: Channel 9
+10: Channel 10
+11: Channel 11
+12: Channel 12
+13: Channel 13
+14: Channel 14
+15: Channel 15
+16: Channel 16
+17: Channel 17
+18: Channel 18</options>
+    </param>
+    <param name="RC_OFFB_TH" recordSha256="af6eaeedb6ae3948a5b03498fa2e0446a8f9f83befa73fbafb5144644d7d837c" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_PAYLOAD_TH" recordSha256="f6974606be3639299ce0b58538e7699a54941c2c07b63194382afd1195f55d00" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_RETURN_TH" recordSha256="904c91bdaba0e2ffc5ebe29d44aeae6fa90233ef2262892197026d0dc3ba299b" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
+    </param>
+    <param name="RC_TRANS_TH" recordSha256="3076ea73060c4f6a4977135f11387aa2cd9dcc8e983d5c6da5763071e717682d" units="">
+      <english>0-1 indicate where in the full channel range the threshold sits 0 : min 1 : max sign indicates polarity of comparison positive : true when channel&gt;th negative : true when channel&lt;th</english>
+      <chinese>阈值在完整通道范围内的位置用 0 至 1 表示：0 为最小值，1 为最大值。符号表示比较方向：正值在通道值大于阈值时为真，负值在通道值小于阈值时为真。</chinese>
+      <options>-1.0 1.0</options>
     </param>
   </release>
   <release tag="v1.16.1-rc2" git="94cb2012792b2ae89f0b147cfee53ee31ae550be" target="px4_fmu-v6c_default" versionCode="17826240" vendorId="12677" productId="56" boardVersion="56" generalCrc="1348826035" parameterCrc="3124866315" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.1/px4_fmu-v6c_default.px4" metadataSha256="aae550f5ac41a265fd1c3538942475ddb9d892bcc32d0d935a1d8cb583368481">

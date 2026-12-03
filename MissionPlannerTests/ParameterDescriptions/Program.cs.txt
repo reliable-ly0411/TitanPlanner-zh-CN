@@ -3895,6 +3895,18 @@ internal static class Program
             Check(canFailsafe.Options == "-1 8191" && canFailsafe.SearchText.Contains("UAVCAN_EC_FUNC1") &&
                 canFailsafe.Description.StartsWith(release.Present("UAVCAN_EC_FAIL1", false).Description, StringComparison.Ordinal),
                 "CAN channel help preserves the original range, function link and English");
+            var airspeed = release.Present("ASPD_DO_CHECKS", true);
+            var gpsPrimary = release.Present("SENS_GPS_PRIME", true);
+            Check(airspeed.Options.StartsWith("0 31\nbit 0: Only data missing check", StringComparison.Ordinal) &&
+                airspeed.SearchText.Contains("始终隐式启用") == (item.Item1 == "v1.17.0" || item.Item1 == "v1.18.0"),
+                "airspeed validity help preserves the original bit order and precise version semantics");
+            Check(gpsPrimary.Options == (item.Item1 == "v1.18.0" ? "-1 127" : "-1 1") &&
+                gpsPrimary.SearchText.Contains("DroneCAN GPS") == (item.Item1 == "v1.18.0"),
+                "GPS priority note retains the version-specific official selector range");
+            var flightMode = release.Present("RC_MAP_FLTMODE", true);
+            Check(flightMode.Options.StartsWith("0 18\n0: Unassigned\n1: Channel 1", StringComparison.Ordinal) &&
+                flightMode.SearchText.Contains("六个槽位"),
+                "radio switch help preserves physical channel numbering and original values");
             var persistence = release.Present("SYS_DM_BACKEND", true);
             var inputLoss = release.Present("COM_RCL_EXCEPT", true);
             var lowBattery = release.Present("COM_LOW_BAT_ACT", true);
@@ -3956,10 +3968,10 @@ internal static class Program
                 rssi.SearchText.Contains("从指定通道读取 RSSI"),
                 "RSSI search leaves the receiver channel enum unchanged");
             var channelCount = release.Present("RC_CHAN_CNT", true);
-            Check(item.Item1 == "v1.18.0"
-                ? channelCount != null && channelCount.SearchText.Contains("检测到的通道数") && channelCount.Options == "0 18"
-                : channelCount == null,
-                "the older conflicting channel-count description stays on the existing English fallback");
+            Check(channelCount.Options == "0 18" &&
+                channelCount.SearchText.Contains(item.Item1 == "v1.18.0" ? "检测到的通道数" : "至少一个通道已分配") &&
+                channelCount.Description.StartsWith(release.Present("RC_CHAN_CNT", false).Description, StringComparison.Ordinal),
+                "channel count help retains original English and follows each version's reviewed condition");
             var qnh = release.Present("SENS_BARO_QNH", true);
             var flow = release.Present("SENS_FLOW_RATE", true);
             var rangefinder = release.Present("SENS_EN_LL40LS", true);
