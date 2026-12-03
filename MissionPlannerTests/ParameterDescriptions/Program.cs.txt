@@ -3875,6 +3875,18 @@ internal static class Program
             Check(magnetometer.SearchText.Contains("CAL_MAG3_ROLL") && magnetometer.SearchText.Contains("大于或等于零") &&
                 !magnetometer.SearchText.Contains("CAL_MAG0_ROLL"),
                 "custom compass rotation keeps the correct instance and threshold");
+            var pwm = release.Present("PWM_MAIN_MIN1", true);
+            var dshot = release.Present("DSHOT_3D_DEAD_H", true);
+            var dshotMinimum = release.Present("DSHOT_MIN", true);
+            Check(pwm.Options == "800 1400" && pwm.SearchText.Contains("最小输出值") &&
+                pwm.Description.StartsWith(release.Present("PWM_MAIN_MIN1", false).Description, StringComparison.Ordinal),
+                "PWM MAIN channel preserves its original lower limit description and range");
+            Check(dshot.Options == "1000 1999" && dshot.SearchText.Contains("包含两端") == (item.Item1 == "v1.18.0") &&
+                dshot.SearchText.Contains("mixer_module"),
+                "DShot dead-zone description retains the exact per-version boundary wording");
+            Check(dshotMinimum.Units == release.Present("DSHOT_MIN", false).Units &&
+                dshotMinimum.Options == "0.0 1.0",
+                "DShot minimum keeps the target record unit and range");
             var canRate = release.Present("UAVCAN_BITRATE", true);
             var canFailsafe = release.Present("UAVCAN_EC_FAIL1", true);
             Check(canRate.Units == "bit/s" && canRate.Options == "20000 1000000" &&
