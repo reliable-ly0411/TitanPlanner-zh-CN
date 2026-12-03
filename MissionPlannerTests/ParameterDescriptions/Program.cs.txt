@@ -3867,6 +3867,14 @@ internal static class Program
                 battery.SearchText.Contains("INA226") == (item.Item1 == "v1.18.0") &&
                 battery.Description.StartsWith(release.Present("BAT1_SOURCE", false).Description, StringComparison.Ordinal),
                 "battery sources use the exact build and retain the older and modern source meanings");
+            var accelerometer = release.Present("CAL_ACC0_ID", true);
+            var magnetometer = release.Present("CAL_MAG3_ROT", true);
+            Check(accelerometer.SearchText.Contains("加速度计设备 ID") &&
+                accelerometer.Description.StartsWith(release.Present("CAL_ACC0_ID", false).Description, StringComparison.Ordinal),
+                "sensor device ID help keeps the exact original and is searchable in Chinese");
+            Check(magnetometer.SearchText.Contains("CAL_MAG3_ROLL") && magnetometer.SearchText.Contains("大于或等于零") &&
+                !magnetometer.SearchText.Contains("CAL_MAG0_ROLL"),
+                "custom compass rotation keeps the correct instance and threshold");
             if (item.Item1 == "v1.16.0" || item.Item1 == "v1.16.2")
             {
                 Check(release.Present("SDLOG_MODE", true).SearchText.Contains("在上锁时停止") &&
