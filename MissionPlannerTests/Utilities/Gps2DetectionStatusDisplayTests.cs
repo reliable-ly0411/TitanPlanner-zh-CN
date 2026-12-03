@@ -3512,6 +3512,35 @@ namespace MissionPlannerTests.Utilities
         });
 
         [TestMethod]
+        public void OfficialSoloCameraStatusUsesExactFirmwareAndCompleteInfoText() => InCulture("zh-CN", () =>
+        {
+            const uint stable = 0x040703ff;
+            const string origin = "d9c5097c";
+            var known = new (string Raw, byte Severity, byte Component, string Display)[]
+            {
+                ("GoPro Photo Trigger", 6, 1, "GoPro 已触发拍照"),
+                ("GoPro Recording Stop", 6, 1, "GoPro 已停止录像"),
+                ("GoPro Recording Start", 6, 1, "GoPro 已开始录像"),
+                ("GoPro recording, can't change modes", 6, 1, "GoPro 正在录像，无法切换模式"),
+                ("GoPro changing to mode photo", 6, 1, "GoPro 正在切换至拍照模式"),
+                ("GoPro changing to mode video", 6, 1, "GoPro 正在切换至录像模式"),
+            };
+            var cases = known.Concat(new[]
+            {
+                ("GoPro Recording Stop", (byte)5, (byte)1, (string)null),
+                ("GoPro Recording Start", (byte)6, (byte)42, (string)null),
+                ("GoPro changing to mode vide", (byte)6, (byte)1, (string)null),
+            }).ToArray();
+            foreach (var vehicle in new[] { MAVLink.MAV_TYPE.FIXED_WING, MAVLink.MAV_TYPE.GROUND_ROVER, MAVLink.MAV_TYPE.SUBMARINE })
+                CheckDisplayPlayback(vehicle, stable, origin, cases);
+
+            var english = known.Select(row => (row.Raw, row.Severity, row.Component, (string)null)).ToArray();
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, stable, origin, english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040702ff, "fb773567", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, stable, "d9c5097d", english);
+        });
+
+        [TestMethod]
         public void PlaneRcFailsafeKeepsTheFirmwareModeAndWarningInMessagesOnly() => InCulture("zh-CN", () =>
         {
             const string on = "Throttle failsafe on";
