@@ -50,6 +50,10 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (e.ListItem is string filename)
                     e.Value = FormatThemeCaption(filename);
             };
+            var themeCaptionTip = new ToolTip();
+            CMB_theme.SelectedIndexChanged += (sender, e) =>
+                themeCaptionTip.SetToolTip(CMB_theme, CMB_theme.GetItemText(CMB_theme.SelectedItem));
+            CMB_theme.Disposed += (sender, e) => themeCaptionTip.Dispose();
             CMB_theme.DropDown += (sender, e) =>
             {
                 SizeThemeDropDown(CMB_theme);

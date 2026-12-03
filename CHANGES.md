@@ -5,6 +5,7 @@
 - Map propagation overlays follow the current settings. Bundled TitanPlanner artwork uses the upstream visible proportions and stays beside the connection controls when space permits.
 - Parameter descriptions load in the background for the identified firmware. Reviewed Chinese notes and offline message annotations keep their original identifiers, values and source matching.
 - Saved startup images preview in the background when opening settings or selecting them again.
+- The selected theme shows its full display name and filename on hover in ground station settings.
 - DataFlash field lookups use distinct message and field keys, with instance columns scoped to each log.
 
 Flight Data Status groups fill top to bottom and continue to the right, with native horizontal scrolling as in upstream.
