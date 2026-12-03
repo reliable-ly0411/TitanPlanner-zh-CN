@@ -19917,6 +19917,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
     <value>PPP[{0}]：已启动</value>
     <comment>"PPP[{0}]: started"</comment>
   </data>
+  <data name="4a19bcba18b24df339f59b33870040a0971b72ba6a93f669dd1bbfb99c3995ec" xml:space="preserve">
+    <value>预检失败：加速度计 {0} 自检失败</value>
+    <comment>"PREFLIGHT FAIL: ACCEL #{0} SELFTEST FAILED"</comment>
+  </data>
   <data name="2c10516d4f377b90a47f48c037441a4e7efc51530188fbedf0aa710c7999c32c" xml:space="preserve">
     <value>预检失败：加速度计 {0} 自检失败（返回值 {1}）</value>
     <comment>"PREFLIGHT FAIL: ACCEL #{0} TEST FAILED: {1}"</comment>

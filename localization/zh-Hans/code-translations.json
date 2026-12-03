@@ -3275,6 +3275,7 @@
   "PREFLIGHT FAIL: MAG #{0} SELFTEST FAILED": "预检失败：罗盘 {0} 自检失败",
   "PREFLIGHT FAIL: GYRO #{0} SELFTEST FAILED": "预检失败：陀螺仪 {0} 自检失败",
   "PREFLIGHT FAIL: ACCEL #{0} TEST FAILED: {1}": "预检失败：加速度计 {0} 自检失败（返回值 {1}）",
+  "PREFLIGHT FAIL: ACCEL #{0} SELFTEST FAILED": "预检失败：加速度计 {0} 自检失败",
   "PREFLIGHT FAIL: ACCEL READ": "预检失败：无法读取加速度计",
   "Warning: Primary compass not found": "警告：未找到主罗盘",
   "Warning: Primary accelerometer not found": "警告：未找到主加速度计",

@@ -566,43 +566,124 @@ namespace MissionPlanner
                     return () => ReviewedLiteral(raw);
             }
 
-            var failure = Px4UppercaseAccelSelfTest.Match(raw);
-            if (failure.Success && int.TryParse(failure.Groups[2].Value, NumberStyles.AllowLeadingSign,
-                    CultureInfo.InvariantCulture, out _))
-                return ReviewedNumericFormat(Px4UppercaseAccelSelfTestKey, failure);
+            return Px4UppercaseAccelWithResult(raw) ?? Px4SharedUppercaseSensorText(raw, '3');
+        }
 
+        private static Func<string> Px4UppercaseAccelWithResult(string raw)
+        {
+            var failure = Px4UppercaseAccelSelfTest.Match(raw);
+            return failure.Success && int.TryParse(failure.Groups[2].Value, NumberStyles.AllowLeadingSign,
+                    CultureInfo.InvariantCulture, out _)
+                ? ReviewedNumericFormat(Px4UppercaseAccelSelfTestKey, failure) : null;
+        }
+
+        private static Func<string> Px4SharedUppercaseSensorText(string raw, char highestIndex)
+        {
             foreach (var rule in Px4UppercaseSensorFailures)
             {
                 var match = rule.Pattern.Match(raw);
-                if (match.Success)
+                if (match.Success && match.Groups[1].Value[0] <= highestIndex)
                     return ReviewedNumericFormat(rule.Key, match);
             }
             return null;
         }
 
-        // The fixed 1.14 and 1.15 source tags share these CRITICAL sensor checks.
-        private static Func<string> Px4SourcePinnedReplayTranslation(State state, string raw, byte severity)
+        private const string Px4FirstAccelSelfTestKey = "PREFLIGHT FAIL: ACCEL #{0} SELFTEST FAILED";
+        private static readonly Regex Px4FirstAccelSelfTest = new Regex(
+            @"\APREFLIGHT FAIL: ACCEL #([0-2]) SELFTEST FAILED\z", RegexOptions.CultureInvariant);
+
+        private static Func<string> Px4SourcePinnedUppercaseText(Px4SourceSensorProfile profile, string raw, byte severity)
         {
-            if (state.Heartbeat != Family.Px4 || !IsEarlierPx4DiagnosticSource(state) || raw == null ||
-                severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL)
+            bool hasImuConsistency = profile == Px4SourceSensorProfile.ImuConsistency ||
+                                     profile == Px4SourceSensorProfile.CompassConsistency;
+            if (severity == (byte)MAVLink.MAV_SEVERITY.INFO && hasImuConsistency)
+            {
+                if (raw == "PREFLIGHT ADVICE: ACCELS INCONSISTENT - CHECK CAL")
+                    return () => ReviewedLiteral("Preflight Advice: Accels inconsistent - Check Cal");
+                if (raw == "PREFLIGHT ADVICE: GYROS INCONSISTENT - CHECK CAL")
+                    return () => ReviewedLiteral("Preflight Advice: Gyros inconsistent - Check Cal");
+            }
+
+            if (severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL)
                 return null;
 
-            var translation = Px4NumberedSensorTranslation(raw);
-            if (translation == null)
+            switch (raw)
             {
-                var count = Px4CompassCount.Pattern.Match(raw);
-                if (count.Success && count.Groups[1].Value[0] < count.Groups[2].Value[0])
-                    translation = ReviewedNumericFormat(Px4CompassCount.Key, count);
-                else
-                {
-                    var angle = Px4CompassInconsistency.Pattern.Match(raw);
-                    if (angle.Success)
-                        translation = ReviewedNumericFormat(Px4CompassInconsistency.Key, angle);
-                }
+                case "PREFLIGHT FAIL: ACCEL RANGE, hold still on arming":
+                    return () => ReviewedLiteral(Px4LegacyAccelRange);
+                case "PREFLIGHT FAIL: ACCEL READ":
+                    return () => ReviewedLiteral(raw);
+                case "Warning: Primary compass not found" when profile != Px4SourceSensorProfile.FirstSelfTest:
+                case "Warning: Primary accelerometer not found" when profile != Px4SourceSensorProfile.FirstSelfTest:
+                case "Warning: Primary gyro not found" when profile != Px4SourceSensorProfile.FirstSelfTest:
+                case "warning: primary barometer not operational" when profile != Px4SourceSensorProfile.FirstSelfTest:
+                    return () => ReviewedLiteral(raw);
+                case "PREFLIGHT FAIL: ACCELS INCONSISTENT - CHECK CAL" when hasImuConsistency:
+                    return () => ReviewedLiteral("Preflight Fail: Accels inconsistent - Check Cal");
+                case "PREFLIGHT FAIL: GYROS INCONSISTENT - CHECK CAL" when hasImuConsistency:
+                    return () => ReviewedLiteral("Preflight Fail: Gyros inconsistent - Check Cal");
+                case "PREFLIGHT FAIL: MAG SENSORS INCONSISTENT" when profile == Px4SourceSensorProfile.CompassConsistency:
+                    return () => ReviewedLiteral("Preflight Fail: Compass Sensors inconsistent");
+                case "PREFLIGHT FAIL: EKF HIGH IMU ACCEL BIAS" when hasImuConsistency || profile == Px4SourceSensorProfile.ImuBias:
+                    return () => ReviewedLiteral("Preflight Fail: High Accelerometer Bias");
+                case "PREFLIGHT FAIL: EKF HIGH IMU GYRO BIAS" when hasImuConsistency || profile == Px4SourceSensorProfile.ImuBias:
+                    return () => ReviewedLiteral("Preflight Fail: High Gyro Bias");
+            }
+
+            var common = Px4SharedUppercaseSensorText(raw, hasImuConsistency ? '3' : '2');
+            if (common != null)
+                return common;
+
+            if (profile != Px4SourceSensorProfile.FirstSelfTest && profile != Px4SourceSensorProfile.FirstSelfTestWithPrimary)
+                return Px4UppercaseAccelWithResult(raw);
+
+            var failure = Px4FirstAccelSelfTest.Match(raw);
+            return failure.Success ? ReviewedNumericFormat(Px4FirstAccelSelfTestKey, failure) : null;
+        }
+
+        private static Func<string> Px4SourcePinnedReplayTranslation(State state, string raw, byte severity)
+        {
+            if (state.Heartbeat != Family.Px4 || !IsEarlierPx4DiagnosticSource(state) || raw == null)
+                return null;
+
+            var profile = Px4SourcePinnedBuilds[state.Version - FirstPx4SourcePinnedRelease].Profile;
+            Func<string> translation;
+            switch (profile)
+            {
+                case Px4SourceSensorProfile.Modern:
+                    translation = severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL ? Px4SourcePinnedModernSensorText(raw) : null;
+                    break;
+                case Px4SourceSensorProfile.HashNumbered:
+                    // 1.10.2 shares the same PreflightCheck source object as 1.10.1.
+                    translation = Px4EarlySensorText(Px4Release1101, raw, severity);
+                    if (translation == null && severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL &&
+                        (raw == "Primary barometer not operational" || raw == "Preflight Fail: High Accelerometer Bias" ||
+                         raw == "Preflight Fail: High Gyro Bias"))
+                        translation = () => ReviewedLiteral(raw);
+                    break;
+                case Px4SourceSensorProfile.SplitSensorChecks:
+                    return Px4LegacySensorReplayTranslation(state, raw, severity);
+                default:
+                    translation = Px4SourcePinnedUppercaseText(profile, raw, severity);
+                    break;
             }
 
             if (translation == null) return null;
             return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
+        }
+
+        private static Func<string> Px4SourcePinnedModernSensorText(string raw)
+        {
+            var translation = Px4NumberedSensorTranslation(raw);
+            if (translation != null)
+                return translation;
+
+            var count = Px4CompassCount.Pattern.Match(raw);
+            if (count.Success && count.Groups[1].Value[0] < count.Groups[2].Value[0])
+                return ReviewedNumericFormat(Px4CompassCount.Key, count);
+
+            var angle = Px4CompassInconsistency.Pattern.Match(raw);
+            return angle.Success ? ReviewedNumericFormat(Px4CompassInconsistency.Key, angle) : null;
         }
 
         private static Func<string> Px4StockReplayListTranslation(State state, string raw, byte severity)

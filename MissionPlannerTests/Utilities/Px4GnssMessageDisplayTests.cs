@@ -85,12 +85,13 @@ namespace MissionPlannerTests.Utilities
 
             internal void Prove(MAV_AUTOPILOT autopilot = MAV_AUTOPILOT.PX4,
                 MAV_TYPE vehicle = MAV_TYPE.QUADROTOR, uint version = 0x011100ff,
-                byte[] hash = null, byte system = 1)
+                byte[] hash = null, byte system = 1, bool sendVersion = true)
             {
                 Send(MAVLINK_MSG_ID.HEARTBEAT, new mavlink_heartbeat_t
                 {
                     autopilot = (byte)autopilot, type = (byte)vehicle, mavlink_version = 3,
                 }, system);
+                if (!sendVersion) return;
                 Send(MAVLINK_MSG_ID.AUTOPILOT_VERSION, new mavlink_autopilot_version_t
                 {
                     flight_sw_version = version, flight_custom_version = hash ?? Px4Hash,
@@ -495,6 +496,215 @@ namespace MissionPlannerTests.Utilities
                 replay.Status(representative, critical, 2570);
                 CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-Hans");
                 Assert.IsNull(replay.Suffix(rejects.Length));
+            }
+        }
+
+        [TestMethod]
+        public void Px4SourcePinnedVintageTagsRequireExactV1IdentityAndSensorText()
+        {
+            var builds = new[]
+            {
+                (0x00000000u, new byte[] { 0x6b, 0x27, 0x63, 0x7f, 0x67, 0x35, 0x1d, 0x40 }, 0), // 1.0.0
+                (0x00000000u, new byte[] { 0xe0, 0x5a, 0x21, 0x55, 0x01, 0xac, 0x80, 0x85 }, 0), // 1.0.1
+                (0x00000000u, new byte[] { 0x12, 0xf9, 0xd9, 0xfb, 0xb3, 0x75, 0xa1, 0x3d }, 1), // 1.1.0
+                (0x00000000u, new byte[] { 0xa5, 0xb3, 0x07, 0x2b, 0xdd, 0x87, 0xad, 0x01 }, 1), // 1.1.1
+                (0x00000000u, new byte[] { 0x5a, 0xde, 0xd2, 0x8d, 0xb3, 0x28, 0xaf, 0x01 }, 1), // 1.1.2
+                (0x00000000u, new byte[] { 0x14, 0x2d, 0x09, 0xe8, 0x5b, 0x33, 0xe3, 0x35 }, 1), // 1.1.3
+                (0x00000000u, new byte[] { 0x28, 0x9e, 0x3e, 0x01, 0xfb, 0x0a, 0xfe, 0x5e }, 2), // 1.2.0
+                (0x19df7b8fu, new byte[] { 0x43, 0x6a, 0xaa, 0x51, 0x11, 0x01, 0x24, 0x90 }, 2), // 1.3.1
+                (0x00000000u, new byte[] { 0x77, 0x00, 0xb2, 0x8d, 0xec, 0x6e, 0x1f, 0x03 }, 2), // 1.3.3
+                (0x00000000u, new byte[] { 0x39, 0x92, 0x6a, 0xf6, 0x08, 0x80, 0x52, 0xb1 }, 2), // 1.3.4
+                (0xffffffffu, new byte[] { 0xb9, 0x1f, 0xe9, 0x44, 0xa0, 0xfd, 0xc8, 0x76 }, 2), // 1.4.1
+                (0xffffffffu, new byte[] { 0xe4, 0xd8, 0x97, 0x64, 0x67, 0x2f, 0x15, 0x45 }, 2), // 1.4.2
+                (0xffffffffu, new byte[] { 0xdf, 0xc9, 0xe0, 0x05, 0x68, 0xa0, 0x2a, 0xdd }, 2), // 1.4.3
+                (0xffffffffu, new byte[] { 0xb4, 0x1c, 0xee, 0xfe, 0x65, 0xa1, 0x2a, 0x0c }, 2), // 1.4.4
+                (0xffffffffu, new byte[] { 0x2e, 0xb1, 0x61, 0x92, 0x8f, 0x10, 0x82, 0x51 }, 2), // 1.5.0
+                (0x010501ffu, new byte[] { 0x70, 0x6f, 0x54, 0x59, 0x17, 0x38, 0xb6, 0xc2 }, 3), // 1.5.1
+                (0x010502ffu, new byte[] { 0x40, 0x0f, 0xea, 0xd5, 0x56, 0x52, 0xee, 0xb0 }, 3), // 1.5.2
+                (0x010504ffu, new byte[] { 0x0f, 0x94, 0x54, 0x1f, 0xe3, 0x2f, 0x40, 0x40 }, 3), // 1.5.4
+                (0x010505ffu, new byte[] { 0xab, 0xb5, 0x03, 0x6d, 0xd7, 0x4a, 0x33, 0x00 }, 3), // 1.5.5
+                (0x010602ffu, new byte[] { 0x19, 0xbc, 0x19, 0x3b, 0x63, 0xaa, 0xba, 0x5c }, 4), // 1.6.2
+                (0x010603ffu, new byte[] { 0x69, 0x5f, 0xec, 0x95, 0x96, 0x82, 0x9b, 0x33 }, 4), // 1.6.3
+                (0x010604ffu, new byte[] { 0x8e, 0x97, 0x43, 0x0d, 0x16, 0x61, 0xbe, 0x48 }, 4), // 1.6.4
+                (0x010605ffu, new byte[] { 0xcc, 0x9d, 0x0b, 0xf4, 0x3d, 0x74, 0x60, 0xf1 }, 4), // 1.6.5
+                (0x010701ffu, new byte[] { 0xfa, 0x99, 0x61, 0xfe, 0x8a, 0x4f, 0x62, 0xe8 }, 5), // 1.7.1
+                (0x010702ffu, new byte[] { 0xb4, 0xc0, 0x27, 0x80, 0x43, 0x5d, 0xab, 0x7d }, 5), // 1.7.2
+                (0x010703ffu, new byte[] { 0xca, 0xae, 0xf1, 0x53, 0x8f, 0x14, 0xbd, 0x50 }, 5), // 1.7.3
+            };
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const string missing = "PREFLIGHT FAIL: NO MAG SENSOR #0";
+            const string accelSelfTest = "PREFLIGHT FAIL: ACCEL #2 SELFTEST FAILED";
+            const string accelResult = "PREFLIGHT FAIL: ACCEL #2 TEST FAILED: -2147483648";
+            const string primaryCompass = "Warning: Primary compass not found";
+            const string accelBias = "PREFLIGHT FAIL: EKF HIGH IMU ACCEL BIAS";
+            const string gyroBias = "PREFLIGHT FAIL: EKF HIGH IMU GYRO BIAS";
+            const string accelInconsistent = "PREFLIGHT FAIL: ACCELS INCONSISTENT - CHECK CAL";
+            const string gyroInconsistent = "PREFLIGHT FAIL: GYROS INCONSISTENT - CHECK CAL";
+            const string accelAdvice = "PREFLIGHT ADVICE: ACCELS INCONSISTENT - CHECK CAL";
+            const string gyroAdvice = "PREFLIGHT ADVICE: GYROS INCONSISTENT - CHECK CAL";
+
+            foreach (var (version, hash, series) in builds)
+            foreach (var vehicle in new[] { MAV_TYPE.QUADROTOR, MAV_TYPE.FIXED_WING })
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(vehicle: vehicle, version: version, hash: hash);
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                var cases = new (string Raw, MAV_SEVERITY Level, string Chinese)[]
+                {
+                    (missing, critical, "预检失败：缺少罗盘传感器 0"),
+                    ("PREFLIGHT FAIL: MAG #2 UNCALIBRATED", critical, "预检失败：罗盘 2 未校准"),
+                    ("PREFLIGHT FAIL: MAG #3 UNCALIBRATED", critical, series >= 4 ? "预检失败：罗盘 3 未校准" : null),
+                    ("PREFLIGHT FAIL: MAG #2 SELFTEST FAILED", critical, "预检失败：罗盘 2 自检失败"),
+                    ("PREFLIGHT FAIL: NO ACCEL SENSOR #0", critical, "预检失败：缺少加速度计传感器 0"),
+                    ("PREFLIGHT FAIL: ACCEL #2 UNCALIBRATED", critical, "预检失败：加速度计 2 未校准"),
+                    (accelSelfTest, critical, series <= 1 ? "预检失败：加速度计 2 自检失败" : null),
+                    (accelResult, critical, series >= 2 ? "预检失败：加速度计 2 自检失败（返回值 -2147483648）" : null),
+                    ("PREFLIGHT FAIL: NO GYRO SENSOR #0", critical, "预检失败：缺少陀螺仪传感器 0"),
+                    ("PREFLIGHT FAIL: GYRO #2 UNCALIBRATED", critical, "预检失败：陀螺仪 2 未校准"),
+                    ("PREFLIGHT FAIL: GYRO #2 SELFTEST FAILED", critical, "预检失败：陀螺仪 2 自检失败"),
+                    ("PREFLIGHT FAIL: NO BARO SENSOR #0", critical, "预检失败：缺少气压计 0"),
+                    ("PREFLIGHT FAIL: ACCEL RANGE, hold still on arming", critical, "预检失败：加速度计读数超出范围，解锁时请保持静止"),
+                    ("PREFLIGHT FAIL: ACCEL READ", critical, "预检失败：无法读取加速度计"),
+                    (primaryCompass, critical, series >= 1 ? "警告：未找到主罗盘" : null),
+                    ("Warning: Primary accelerometer not found", critical, series >= 1 ? "警告：未找到主加速度计" : null),
+                    ("Warning: Primary gyro not found", critical, series >= 1 ? "警告：未找到主陀螺仪" : null),
+                    ("warning: primary barometer not operational", critical, series >= 1 ? "警告：主气压计无法工作" : null),
+                    (accelBias, critical, series >= 3 ? "预检失败：加速度计偏置过大" : null),
+                    (gyroBias, critical, series >= 3 ? "预检失败：陀螺仪偏置过大" : null),
+                    (accelInconsistent, critical, series >= 4 ? "预检失败：加速度计读数不一致，请检查校准" : null),
+                    (gyroInconsistent, critical, series >= 4 ? "预检失败：陀螺仪读数不一致，请检查校准" : null),
+                    (accelAdvice, info, series >= 4 ? "预检提示：加速度计读数不一致，请检查校准" : null),
+                    (gyroAdvice, info, series >= 4 ? "预检提示：陀螺仪读数不一致，请检查校准" : null),
+                    ("PREFLIGHT FAIL: MAG SENSORS INCONSISTENT", critical, series == 5 ? "预检失败：罗盘传感器读数不一致" : null),
+                    ("PREFLIGHT FAIL: ACCEL SENSORS INCONSISTENT - CHECK CALIBRATION".Substring(0, 50), critical, null),
+                    ("PREFLIGHT FAIL: ACCEL #2 TEST FAILED: 2147483648", critical, null),
+                    ("PREFLIGHT FAIL: ACCEL #2 SELFTEST", critical, null),
+                    (missing, MAV_SEVERITY.WARNING, null),
+                };
+                for (int index = 0; index < cases.Length; index++)
+                {
+                    var row = cases[index];
+                    replay.Status(row.Raw, row.Level, 0);
+                    Assert.AreEqual(row.Chinese, replay.Suffix(index), $"{version:X8}/{hash[0]:X2}/{vehicle}: {row.Raw}");
+                }
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+                CollectionAssert.AreEqual(cases.Select(n => n.Raw).ToArray(), state.messages.Select(r => r.message).ToArray());
+                CollectionAssert.AreEqual(cases.Select(n => (byte)n.Level).ToArray(), state.messages.Select(r => r.severity).ToArray());
+            }
+
+            var zeroHash = builds[0].Item2;
+            var changedLowByte = (byte[])zeroHash.Clone();
+            changedLowByte[0] ^= 1;
+            var changedHighByte = (byte[])zeroHash.Clone();
+            changedHighByte[7] ^= 1;
+            var wrong = new[]
+            {
+                (0u, new byte[8], true),
+                (0u, zeroHash, false),
+                (0u, changedLowByte, true),
+                (0u, changedHighByte, true),
+                (0x010000ffu, zeroHash, true),
+                (0u, new byte[] { 0xf2, 0x8b, 0x5d, 0x55, 0x08, 0xa3, 0xe2, 0xa5 }, true), // 1.3.2 parser is undefined
+                (0x01060500u, new byte[] { 0x3c, 0x55, 0x68, 0x91, 0x7c, 0xc7, 0x98, 0x30 }, true), // published 1.6.5 assets sampled
+            };
+            foreach (var (version, hash, sendVersion) in wrong)
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(version: version, hash: hash, sendVersion: sendVersion);
+                replay.Status(missing, critical, 0);
+                Assert.IsNull(replay.Suffix(0));
+            }
+
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(version: 0, hash: zeroHash);
+                replay.Status(missing, critical, 0, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+        }
+
+        [TestMethod]
+        public void Px4SourcePinnedTransitionalTagsKeepTheirExactSensorWording()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            var (earlyVersion, earlyHash) = (0x010a02ffu, new byte[] { 0x00, 0x00, 0x00, 0xb2, 0x9d, 0xc6, 0x35, 0xb1 });
+            var (splitVersion, splitHash) = (0x010c00ffu, new byte[] { 0x00, 0x00, 0x00, 0x03, 0xec, 0xe8, 0x24, 0x95 });
+            var (modernVersion, modernHash) = (0x011001ffu, new byte[] { 0x00, 0x00, 0x00, 0x79, 0x12, 0x20, 0xcb, 0x94 });
+            var early = new (string Raw, MAV_SEVERITY Level, string Chinese)[]
+            {
+                ("Preflight Fail: Accel Sensor #0 missing", critical, "预检失败：缺少加速度计传感器 0"),
+                ("Preflight Fail: no valid data from Accel #2", critical, "预检失败：加速度计 2 无有效数据"),
+                ("Preflight Fail: Accel #2 uncalibrated", critical, "预检失败：加速度计 2 未校准"),
+                ("Preflight Fail: Gyro Sensor #0 missing", critical, "预检失败：缺少陀螺仪传感器 0"),
+                ("Preflight Fail: no valid data from Gyro #2", critical, "预检失败：陀螺仪 2 无有效数据"),
+                ("Preflight Fail: Gyro #2 uncalibrated", critical, "预检失败：陀螺仪 2 未校准"),
+                ("Preflight Fail: Compass Sensor #0 missing", critical, "预检失败：缺少罗盘传感器 0"),
+                ("Preflight Fail: no valid data from Compass #3", critical, "预检失败：罗盘 3 无有效数据"),
+                ("Preflight Fail: Compass #3 uncalibrated", critical, "预检失败：罗盘 3 未校准"),
+                ("Preflight Fail: Baro Sensor #0 missing", critical, "预检失败：缺少气压计 0"),
+                ("Preflight Fail: no valid data from Baro #0", critical, "预检失败：气压计 0 无有效数据"),
+                ("Preflight Fail: Compasses 37° inconsistent", critical, "预检失败：罗盘读数相差 37°"),
+                ("Preflight Fail: High Accelerometer Bias", critical, "预检失败：加速度计偏置过大"),
+                ("Preflight Fail: High Gyro Bias", critical, "预检失败：陀螺仪偏置过大"),
+                ("Preflight Fail: Accel Range, hold still on arming", critical, "预检失败：加速度计读数超出范围，解锁时请保持静止"),
+                ("Preflight Fail: Accels inconsistent - Check Cal", critical, "预检失败：加速度计读数不一致，请检查校准"),
+                ("Preflight Fail: Gyros inconsistent - Check Cal", critical, "预检失败：陀螺仪读数不一致，请检查校准"),
+                ("Preflight Advice: Accels inconsistent - Check Cal", info, "预检提示：加速度计读数不一致，请检查校准"),
+                ("Preflight Advice: Gyros inconsistent - Check Cal", info, "预检提示：陀螺仪读数不一致，请检查校准"),
+                ("Primary compass not found", critical, "未找到主罗盘"),
+                ("Primary accelerometer not found", critical, "未找到主加速度计"),
+                ("Primary gyro not found", critical, "未找到主陀螺仪"),
+                ("Primary barometer not operational", critical, "主气压计无法工作"),
+                ("Preflight Fail: Compass Sensor 0 missing", critical, null),
+            };
+            var split = NumberedHealthNotices.Select(n =>
+                    (Raw: string.Format(CultureInfo.InvariantCulture, LegacyNumberedHealthAliases.TryGetValue(n.Raw, out var alias) ? alias : n.Raw, 0),
+                     Level: critical, Chinese: string.Format(CultureInfo.InvariantCulture, n.Chinese, 0)))
+                .Concat(new (string Raw, MAV_SEVERITY Level, string Chinese)[]
+                {
+                    ("Preflight Fail: Compasses 37° inconsistent", critical, "预检失败：罗盘读数相差 37°"),
+                    ("Preflight Fail: Accel Range, hold still on arming", critical, "预检失败：加速度计读数超出范围，解锁时请保持静止"),
+                    ("Preflight Advice: Gyro 0 inconsistent - Check Cal", info, "预检提示：陀螺仪 0 读数不一致，请检查校准"),
+                    ("Preflight Advice: Accel 0 inconsistent - Check Cal", info, null),
+                    ("Preflight Fail: Compass Sensor #0 missing", critical, null),
+                }).ToArray();
+            var modern = NumberedHealthNotices.Select(n =>
+                    (Raw: string.Format(CultureInfo.InvariantCulture, n.Raw, 0),
+                     Level: critical, Chinese: string.Format(CultureInfo.InvariantCulture, n.Chinese, 0)))
+                .Concat(new (string Raw, MAV_SEVERITY Level, string Chinese)[]
+                {
+                    ("Preflight Fail: Compasses 37° inconsistent", critical, "预检失败：罗盘读数相差 37°"),
+                    ("Preflight Fail: Found 1 compass (required: 2)", critical, "预检失败：找到 1 个罗盘，需要 2 个"),
+                    ("Preflight Fail: Compass Sensor #0 missing", critical, null),
+                }).ToArray();
+
+            foreach (var (version, hash, cases) in new[] { (earlyVersion, earlyHash, early), (splitVersion, splitHash, split), (modernVersion, modernHash, modern) })
+            foreach (var vehicle in new[] { MAV_TYPE.QUADROTOR, MAV_TYPE.FIXED_WING })
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(vehicle: vehicle, version: version, hash: hash);
+                for (int index = 0; index < cases.Length; index++)
+                {
+                    var row = cases[index];
+                    replay.Status(row.Raw, row.Level, 0);
+                    Assert.AreEqual(row.Chinese, replay.Suffix(index), $"{version:X8}/{vehicle}: {row.Raw}");
+                }
+            }
+
+            using (var replay = new Replay(mavlink1: true))
+            {
+                // Some archived 1.12.0 downloads actually report 1.11.2. Their older wording retains its own rules.
+                replay.Prove(version: 0x010b02ff, hash: new byte[] { 0, 0, 0, 0x7e, 0x27, 0x82, 0xab, 0x97 });
+                replay.Status("Preflight Fail: Gyro Sensor 0 missing", critical, 0);
+                Assert.IsNull(replay.Suffix(0));
+            }
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(version: 0x011001c0, hash: modernHash);
+                replay.Status("Preflight Fail: Gyro Sensor 0 missing", critical, 0);
+                Assert.IsNull(replay.Suffix(0));
             }
         }
 
