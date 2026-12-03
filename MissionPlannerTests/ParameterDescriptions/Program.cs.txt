@@ -3875,6 +3875,23 @@ internal static class Program
             Check(magnetometer.SearchText.Contains("CAL_MAG3_ROLL") && magnetometer.SearchText.Contains("大于或等于零") &&
                 !magnetometer.SearchText.Contains("CAL_MAG0_ROLL"),
                 "custom compass rotation keeps the correct instance and threshold");
+            var radio = release.Present("RC18_MIN", true);
+            var radioReverse = release.Present("RC1_REV", true);
+            var rssi = release.Present("RC_RSSI_PWM_CHAN", true);
+            Check(radio.Units == "us" && radio.Options == "800.0 1500.0" &&
+                radio.SearchText.Contains("遥控通道 18 的最小值"),
+                "RC input keeps the channel number, original pulse unit and range");
+            Check(radioReverse.Options == (item.Item1 == "v1.18.0" ? "-1 1" : "-1.0 1.0\n-1.0: Reverse\n1.0: Normal") &&
+                radioReverse.SearchText.Contains("反转遥控通道 1"),
+                "RC reverse keeps the original option values and order");
+            Check(rssi.Options.StartsWith("0 18\n0: Unassigned\n1: Channel 1", StringComparison.Ordinal) &&
+                rssi.SearchText.Contains("从指定通道读取 RSSI"),
+                "RSSI search leaves the receiver channel enum unchanged");
+            var channelCount = release.Present("RC_CHAN_CNT", true);
+            Check(item.Item1 == "v1.18.0"
+                ? channelCount != null && channelCount.SearchText.Contains("检测到的通道数") && channelCount.Options == "0 18"
+                : channelCount == null,
+                "the older conflicting channel-count description stays on the existing English fallback");
             var qnh = release.Present("SENS_BARO_QNH", true);
             var flow = release.Present("SENS_FLOW_RATE", true);
             var rangefinder = release.Present("SENS_EN_LL40LS", true);
