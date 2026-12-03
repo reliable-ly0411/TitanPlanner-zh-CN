@@ -840,6 +840,26 @@ namespace MissionPlanner
             },
                 (2, "Arming denied: throttle not in safe position\t"));
 
+            Add(new uint[]
+            {
+                0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501, 0x010502, 0x010504,
+                0x010505, 0x010602, 0x010603, 0x010604, 0x010605, 0x010700, 0x010701, 0x010702,
+                0x010703, 0x010800, 0x010801, 0x010802, 0x010900, 0x010901, 0x010902, 0x010a00,
+                0x010a01, 0x010a02,
+            },
+                (6, "Freefall detected"));
+
+            Add(new uint[]
+            {
+                0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501, 0x010502, 0x010504,
+                0x010505, 0x010602, 0x010603, 0x010604, 0x010605, 0x010700, 0x010701, 0x010702,
+                0x010703, 0x010800, 0x010801, 0x010802, 0x010900, 0x010901, 0x010902, 0x010a00,
+                0x010a01, 0x010a02, 0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00, 0x010c01,
+                0x010c02, 0x010c03,
+            },
+                (6, "Landing detected"),
+                (6, "Takeoff detected"));
+
             return result;
 
             void Add(uint[] tags, params (byte Severity, string Raw)[] notices)

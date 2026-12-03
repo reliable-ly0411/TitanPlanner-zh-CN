@@ -948,6 +948,10 @@
     <value>加速度计 Z轴</value>
     <comment>"Accel Z"</comment>
   </data>
+  <data name="bacca15bb972623fee96900b439fdc75e1e3f2ccbe718c87ede4693cc27f78e5" xml:space="preserve">
+    <value>加速度计 {0} 信号削顶，继续飞行不安全！</value>
+    <comment>"Accel {0} clipping, not safe to fly!"</comment>
+  </data>
   <data name="40d3db73ef30e15736ab1ed9389a2a9a46efd731eb6a4d52ec07ebcd8bbf51d5" xml:space="preserve">
     <value>加速度计 {0} 读数超量程，无法安全飞行！</value>
     <comment>"Accel {0} clipping, not safe to fly!\t"</comment>
@@ -5147,9 +5151,37 @@
     <value>{0} 号电池已断开</value>
     <comment>"Battery {0} disconnected\t"</comment>
   </data>
+  <data name="37f4aa2a6bff4d89bc862e43ac29f2b9fb67f742a158f5f539fd3c6b337486bc" xml:space="preserve">
+    <value>{0} 号电池已断开，请立即降落！</value>
+    <comment>"Battery {0} disconnected. Land now! \t"</comment>
+  </data>
   <data name="e3c973ba5c30d3e04c6bdaa1d934b1b60c623b98996cb2dc6b1f7e419c0496c4" xml:space="preserve">
     <value>电池 {0}电量危急，电压 {1} 伏，已用 {2} 毫安时</value>
     <comment>"Battery {0} is critical {1}V used {2} mAh"</comment>
+  </data>
+  <data name="2ff2ead630d3dc7b622e2883e34cfd0badb3f623b7d890cb0250e1a3adf51b7e" xml:space="preserve">
+    <value>{0} 号电池处于自动放电模式！</value>
+    <comment>"Battery {0} is in auto discharging mode!\t"</comment>
+  </data>
+  <data name="5e539fa69bea0eb78a43add287a9fbd039989e25606e102775f84df8ba3261c9" xml:space="preserve">
+    <value>{0} 号电池处于自动放电模式！</value>
+    <comment>"Battery {0} is in auto discharging mode! \t"</comment>
+  </data>
+  <data name="6a5f8e5fb7abab5ae89d06fcfac71a1425fc014c6cef70a656a3abef44a884d2" xml:space="preserve">
+    <value>{0} 号电池处于热插拔模式！</value>
+    <comment>"Battery {0} is in hot-swap mode!\t"</comment>
+  </data>
+  <data name="270ca2ca6e42a007097df337dbbf87f746f738d1e510b17a64c71a004a8c2c2b" xml:space="preserve">
+    <value>{0} 号电池处于热插拔模式！</value>
+    <comment>"Battery {0} is in hot-swap mode! \t"</comment>
+  </data>
+  <data name="94cf25cc3a6cb8b74e5646aac20012f31c068863d87110c5ed4815bd372078f4" xml:space="preserve">
+    <value>{0} 号电池处于未知模式！</value>
+    <comment>"Battery {0} is in unknown mode!\t"</comment>
+  </data>
+  <data name="99f6868a00c3cb549d8b16233f48663d120177fc962ef3191399401414c780c5" xml:space="preserve">
+    <value>{0} 号电池处于未知模式！</value>
+    <comment>"Battery {0} is in unknown mode! \t"</comment>
   </data>
   <data name="b171479833c6c6d17dcd4b685fc47301ad44b0488314d5603ca1e5375a468406" xml:space="preserve">
     <value>电池 {0}电量低，电压 {1} 伏，已用 {2} 毫安时</value>
@@ -5175,29 +5207,85 @@
     <value>{0} 号电池：电芯故障</value>
     <comment>"Battery {0}: cell fault."</comment>
   </data>
+  <data name="4cc3c18b0d973efd61af2d1c77a3cee216ce6e1f3b9595fb916e0ba9e75c98e1" xml:space="preserve">
+    <value>{0} 号电池：电芯故障。</value>
+    <comment>"Battery {0}: cell fault.  \t"</comment>
+  </data>
+  <data name="bfe6ed6af9605b06f6dadb60ba444db3a2761bb68d561887a1b98cc88b63adce" xml:space="preserve">
+    <value>{0} 号电池：电芯故障，请立即降落！</value>
+    <comment>"Battery {0}: cell fault. Land now! \t"</comment>
+  </data>
   <data name="796b78f31b6190163dd404cf70c805c8801e60364e71541cade577b37cd67b6e" xml:space="preserve">
     <value>{0} 号电池：温度达到临界值</value>
     <comment>"Battery {0}: critical temperature."</comment>
+  </data>
+  <data name="e3d4b9b3dd833843eee1b33c3292f6852e502fe82438f17e7f1195afffea6be8" xml:space="preserve">
+    <value>{0} 号电池：温度达到临界值。</value>
+    <comment>"Battery {0}: critical temperature.  \t"</comment>
+  </data>
+  <data name="26935c4a72f65ffa1f87b96d743fb4303acff46c54be17455bb54399bc788fe5" xml:space="preserve">
+    <value>{0} 号电池：温度达到临界值，请立即降落！</value>
+    <comment>"Battery {0}: critical temperature. Land now! \t"</comment>
   </data>
   <data name="587cea2f0359828a82680a6c206cca1e09ada3f194007518ee522086fbb78ef8" xml:space="preserve">
     <value>{0} 号电池：解锁失败</value>
     <comment>"Battery {0}: failed to arm."</comment>
   </data>
+  <data name="49a5f7aa403d0b88713dd6ad3bc23870a034ff6472556e9ae03ac89ec6c47484" xml:space="preserve">
+    <value>{0} 号电池：解锁失败。</value>
+    <comment>"Battery {0}: failed to arm.  \t"</comment>
+  </data>
+  <data name="b33e04d9435438dbee2f62eab2a4015baf0ab17ea11040bf108169023f6fe3fc" xml:space="preserve">
+    <value>{0} 号电池：解锁失败，请立即降落！</value>
+    <comment>"Battery {0}: failed to arm. Land now! \t"</comment>
+  </data>
   <data name="8ff696b57e76ac9beacfe3a3e538af636f012f29488a108ec6e2dc7d34f555cb" xml:space="preserve">
     <value>{0} 号电池：硬件故障</value>
     <comment>"Battery {0}: hardware fault."</comment>
+  </data>
+  <data name="1217cd53bacc05ae033cea9836c42b792a84ef45780aa1ba0fedc307c79e28d8" xml:space="preserve">
+    <value>{0} 号电池：硬件故障。</value>
+    <comment>"Battery {0}: hardware fault.  \t"</comment>
+  </data>
+  <data name="6c2bfa45096bf71954f46ec4050d219b8bd1ba7c724f05f01cf0fcff30172ccf" xml:space="preserve">
+    <value>{0} 号电池：硬件故障，请立即降落！</value>
+    <comment>"Battery {0}: hardware fault. Land now! \t"</comment>
   </data>
   <data name="ef3b4ea0f06a0c040b20f4fd84011cf932d46ce5537ca6a53e7c4766cd48821e" xml:space="preserve">
     <value>{0} 号电池：固件不兼容</value>
     <comment>"Battery {0}: incompatible firmware."</comment>
   </data>
+  <data name="2004da8df1dc7b7f81a453a34ad33ad7b1831b76b78c0dbf46de2ed9c50e4ece" xml:space="preserve">
+    <value>{0} 号电池：固件不兼容。</value>
+    <comment>"Battery {0}: incompatible firmware.  \t"</comment>
+  </data>
+  <data name="70f357da10baaedc26fcedd467fd9bf441479f3a99a579dda904b9f9a3a875ce" xml:space="preserve">
+    <value>{0} 号电池：固件不兼容，请立即降落！</value>
+    <comment>"Battery {0}: incompatible firmware. Land now! \t"</comment>
+  </data>
   <data name="d823005c0b7439269e946913d0cc4b462453a4aa62175d90dfee692d532f1d40" xml:space="preserve">
     <value>{0} 号电池：型号不兼容</value>
     <comment>"Battery {0}: incompatible model."</comment>
   </data>
+  <data name="876dadaf01b05c2078b68c683aee1c2398490d34cfaf2a9b65bee0e4825cd72c" xml:space="preserve">
+    <value>{0} 号电池：型号不兼容。</value>
+    <comment>"Battery {0}: incompatible model.  \t"</comment>
+  </data>
+  <data name="241b0d0242bdc4c8d4043611b4b166100e9d8d0dea55774af60020e91e075cff" xml:space="preserve">
+    <value>{0} 号电池：型号不兼容，请立即降落！</value>
+    <comment>"Battery {0}: incompatible model. Land now! \t"</comment>
+  </data>
   <data name="981f3d78d92067932d310608c2557cbc0340b1a0b65e8dd257fa360e81fd749d" xml:space="preserve">
     <value>{0} 号电池：温度接近上限</value>
     <comment>"Battery {0}: near temperature limit."</comment>
+  </data>
+  <data name="8fbd3a108fcb0f5f52ad5f9e5d14f908bed20f1423a837d55f26d12feddf47d4" xml:space="preserve">
+    <value>{0} 号电池：接近温度限制。</value>
+    <comment>"Battery {0}: near temperature limit.  \t"</comment>
+  </data>
+  <data name="e5310e6c8bbb72daec937f890cd446b978129e460faeabcac9149b6079995d83" xml:space="preserve">
+    <value>{0} 号电池：接近温度限制，请立即降落！</value>
+    <comment>"Battery {0}: near temperature limit. Land now! \t"</comment>
   </data>
   <data name="5f4e75caab4aa50855cfe649f3df3daf5bc72522d080608c9c4ec5311466fde8" xml:space="preserve">
     <value>电池 {0}：过流</value>
@@ -5207,6 +5295,14 @@
     <value>{0} 号电池：过流</value>
     <comment>"Battery {0}: over current."</comment>
   </data>
+  <data name="4fd0aa66ccbfc035b4d3212081e622dcaa0fd68a988252dadaa433ac9d47d7e2" xml:space="preserve">
+    <value>{0} 号电池：过流。</value>
+    <comment>"Battery {0}: over current.  \t"</comment>
+  </data>
+  <data name="ea2d4f84467d7de29cb98301756d0e9c198fa627173e021d2d8020624ecc734c" xml:space="preserve">
+    <value>{0} 号电池：过流，请立即降落！</value>
+    <comment>"Battery {0}: over current. Land now! \t"</comment>
+  </data>
   <data name="49fb5acc15b57eed0932e58ebd9d18209f46f4cf064c8894d523d449145912a2" xml:space="preserve">
     <value>电池 {0}：过温</value>
     <comment>"Battery {0}: over temp"</comment>
@@ -5215,6 +5311,14 @@
     <value>{0} 号电池：温度过高</value>
     <comment>"Battery {0}: over temperature."</comment>
   </data>
+  <data name="19e2e0a870722eb3923d80969b8b6460a650e3262a91a8385b740cb14dedb0a2" xml:space="preserve">
+    <value>{0} 号电池：过温。</value>
+    <comment>"Battery {0}: over temperature.  \t"</comment>
+  </data>
+  <data name="85ee83abbe010b91e35d7fc5ba2a7575258d852f64787fd3192e2d251ce2c37a" xml:space="preserve">
+    <value>{0} 号电池：过温，请立即降落！</value>
+    <comment>"Battery {0}: over temperature. Land now! \t"</comment>
+  </data>
   <data name="a6b7a8c829b334170ce24a306d0e9e231e0f7761db44e2fab75f611b9ab93a1a" xml:space="preserve">
     <value>电池 {0}：过压</value>
     <comment>"Battery {0}: over voltage"</comment>
@@ -5222,6 +5326,14 @@
   <data name="5b4f300041f0a357c26b20bea3ece207a45e6f635a24f976845e46d065202c83" xml:space="preserve">
     <value>{0} 号电池：过压</value>
     <comment>"Battery {0}: over voltage."</comment>
+  </data>
+  <data name="4d2015f5dade3f74f8f5f4cd843a4e7141c48f6a87d89b7a3eacb449f36f77a7" xml:space="preserve">
+    <value>{0} 号电池：过压。</value>
+    <comment>"Battery {0}: over voltage.  \t"</comment>
+  </data>
+  <data name="f9aafd6595732e109db7b89acacbe008e3bedb0076deec3ff1a7f51bbe8f1145" xml:space="preserve">
+    <value>{0} 号电池：过压，请立即降落！</value>
+    <comment>"Battery {0}: over voltage. Land now! \t"</comment>
   </data>
   <data name="eb9da6be033c79451312af7578537d814135862bd364a45b736c3d58cc8bdbf3" xml:space="preserve">
     <value>电池 {0}：正在关闭 MPPT 输出</value>
@@ -5243,6 +5355,14 @@
     <value>{0} 号电池：温度过低</value>
     <comment>"Battery {0}: under temperature."</comment>
   </data>
+  <data name="369d289e5af32450442652d4453b8f122386e2aedcb97142b45bcff1a1a2756c" xml:space="preserve">
+    <value>{0} 号电池：温度过低。</value>
+    <comment>"Battery {0}: under temperature.  \t"</comment>
+  </data>
+  <data name="fed1d3ba98a8ef1bf18e0876c403d7c90660979a91c5efe039e2991375c40347" xml:space="preserve">
+    <value>{0} 号电池：温度过低，请立即降落！</value>
+    <comment>"Battery {0}: under temperature. Land now! \t"</comment>
+  </data>
   <data name="08d1c59b94ebed91b3ab0125d5a0264a75f9ddffa158b42194d24cce3205d501" xml:space="preserve">
     <value>电池 {0}：欠压</value>
     <comment>"Battery {0}: under voltage"</comment>
@@ -5251,6 +5371,14 @@
     <value>{0} 号电池：欠压</value>
     <comment>"Battery {0}: under voltage."</comment>
   </data>
+  <data name="0a7a98bd0e546eb565bea4ab14ce9410d420527bcebca174d1efeeddd41c6d67" xml:space="preserve">
+    <value>{0} 号电池：欠压。</value>
+    <comment>"Battery {0}: under voltage.  \t"</comment>
+  </data>
+  <data name="2aabd986dc051a62844e45e20c78b6e3aeabd87c6102817a007c41d03bffc1b0" xml:space="preserve">
+    <value>{0} 号电池：欠压，请立即降落！</value>
+    <comment>"Battery {0}: under voltage. Land now! \t"</comment>
+  </data>
   <data name="03c44d9659eaaec9e28d9cd44f4f18e1cfdfa76581cf1542940e106943fad2a8" xml:space="preserve">
     <value>电池 {0}：未知故障</value>
     <comment>"Battery {0}: unknown"</comment>
@@ -5258,6 +5386,14 @@
   <data name="4a6f9647041b05362f5eafcf4c8e8c8764a3fcbef4bf1087c6ab4c47a7487333" xml:space="preserve">
     <value>{0} 号电池：电压不匹配</value>
     <comment>"Battery {0}: voltage mismatch."</comment>
+  </data>
+  <data name="95956bdeea0cb38c74d07c3fba672d8b4568d62098c07d1272de8b17497d33a4" xml:space="preserve">
+    <value>{0} 号电池：电压不匹配。</value>
+    <comment>"Battery {0}: voltage mismatch.  \t"</comment>
+  </data>
+  <data name="1ca09b15ecbf54f84c452892cf99a2ed70f714cf0379f7af5820c6e6a6a7d1b3" xml:space="preserve">
+    <value>{0} 号电池：电压不匹配，请立即降落！</value>
+    <comment>"Battery {0}: voltage mismatch. Land now! \t"</comment>
   </data>
   <data name="c91aa07ca9cd8e4fcae827cac655ca0e9ba9a7c76bb88eda447839df6a96995c" xml:space="preserve">
     <value>重置电池</value>
@@ -8418,6 +8554,10 @@ Ctrl+O 从文件加载</value>
     <value>电调遥测超时</value>
     <comment>"ESCs telemetry timeout\t"</comment>
   </data>
+  <data name="b605dcc0e7305f2a7c5dbb4967959039d7a5e57754e436f18d47b605e6ae59a4" xml:space="preserve">
+    <value>电调 {0}：命令不一致</value>
+    <comment>"ESC{0}: command inconsistency"</comment>
+  </data>
   <data name="c54cd4b079b5c134aefa93d88472d0183f4048c68b78773263c25474217b713b" xml:space="preserve">
     <value>电调 {0}：控制故障</value>
     <comment>"ESC{0}: control failure."</comment>
@@ -8425,6 +8565,10 @@ Ctrl+O 从文件加载</value>
   <data name="71dda4398e149e5d75d6b9182cdeba095d7cae8e00a19b1ae89a6b9aab9154be" xml:space="preserve">
     <value>电调 {0}：温度达到临界值</value>
     <comment>"ESC{0}: critical temperature."</comment>
+  </data>
+  <data name="5dcaeb2929df327614c6ac916453e6adef62611c70a2773540989545e247f803" xml:space="preserve">
+    <value>电调 {0}：一般故障，代码 {1}</value>
+    <comment>"ESC{0}: generic failure - code {1}"</comment>
   </data>
   <data name="bad96c49e036c5cff0f15f43a2345392c554fe0c9bb8a926d7fad202e10a068b" xml:space="preserve">
     <value>电调 {0}：硬件故障</value>
@@ -8442,17 +8586,37 @@ Ctrl+O 从文件加载</value>
     <value>电调 {0}：电机堵转</value>
     <comment>"ESC{0}: motor stall."</comment>
   </data>
+  <data name="02ef82cbec2b54d77ceaf6c358e15537a5b88f38f80ed990ae019e3928846449" xml:space="preserve">
+    <value>电调 {0}：电机堵转</value>
+    <comment>"ESC{0}: motor stuck"</comment>
+  </data>
+  <data name="e95ee81d2a9191012f24b2c9b37a972452e298f1988e76651007f1d194872aef" xml:space="preserve">
+    <value>电调 {0}：转速过高</value>
+    <comment>"ESC{0}: over RPM"</comment>
+  </data>
   <data name="de412a8722bbdbf4508a790b2d616321712694dac27f23e072eebf6bc42f521d" xml:space="preserve">
     <value>电调 {0}：转速过高</value>
     <comment>"ESC{0}: over RPM."</comment>
+  </data>
+  <data name="8ca8a6c3de4c32f4010ab2fd9beba7e4667dffcaca3d2bc15c706b4c16e19cf0" xml:space="preserve">
+    <value>电调 {0}：过流</value>
+    <comment>"ESC{0}: over current"</comment>
   </data>
   <data name="8ddc03e52e0c54ebbcddaf897916502cc00d9bc7c92d31b48b40abc8acf22eaf" xml:space="preserve">
     <value>电调 {0}：过流</value>
     <comment>"ESC{0}: over current."</comment>
   </data>
+  <data name="b6525030434eba570a9c10d31b3c159dac1945a9606605006d39b61b353d7ae3" xml:space="preserve">
+    <value>电调 {0}：过温</value>
+    <comment>"ESC{0}: over temperature"</comment>
+  </data>
   <data name="efdf43b5715c936e9454779a55bc9906f52ef633079073e4766626a454346f37" xml:space="preserve">
     <value>电调 {0}：温度过高</value>
     <comment>"ESC{0}: over temperature."</comment>
+  </data>
+  <data name="aac2a0d7a1ed2a80a6c6ddef5963b2b3e4a5f94bc3ddb28a43e450d865491e00" xml:space="preserve">
+    <value>电调 {0}：过压</value>
+    <comment>"ESC{0}: over voltage"</comment>
   </data>
   <data name="1fc06c9b72d1aea1ad8a84fcb7457262d6099c593091adbba8aafac74efca2b8" xml:space="preserve">
     <value>电调 {0}：过压</value>
@@ -10557,6 +10721,10 @@ Ctrl+O 从文件加载</value>
     <value>数传发送缓冲区剩余（%）</value>
     <comment>"Free radio transmit buffer (%)"</comment>
   </data>
+  <data name="f25609353ab0148b5748d65121458eb0703219b728eb4a1aceb4f89afcebe587" xml:space="preserve">
+    <value>检测到自由落体</value>
+    <comment>"Freefall detected"</comment>
+  </data>
   <data name="ee6d63ad5e8e5b6cdcbefb40b1abcdcd6da95ef943363ca6177e67690db3ea1e" xml:space="preserve">
     <value>频率 Hz</value>
     <comment>"Freq Hz"</comment>
@@ -11668,6 +11836,10 @@ Ctrl+O 从文件加载</value>
   <data name="c4ca2e2279597adfe2c3a0d958ff28e14742ec5b3b309b068c337b8220cf05c0" xml:space="preserve">
     <value>水平/垂直精度因子（HDOP/VDOP）</value>
     <comment>"HDOP/VDOP"</comment>
+  </data>
+  <data name="d9d2c44d32e70a0d61da2aa0668630e3b8cdf800cab943698de091bf306112eb" xml:space="preserve">
+    <value>振动过高！陀螺仪 {0}，加速度计 {1}，罗盘 {2}</value>
+    <comment>"HIGH VIBRATION! g: {0} a: {1} m: {2}"</comment>
   </data>
   <data name="ee8f3287e95e0cbbc6df3457401bcf04006ca39caa68b541a554936b22caff04" xml:space="preserve">
     <value>硬件在环平台：请先连接模拟器再解锁</value>
@@ -13253,6 +13425,10 @@ Ctrl+O 从文件加载</value>
     <value>高延迟数据链路已断开</value>
     <comment>"High latency data link lost\t"</comment>
   </data>
+  <data name="9e5b683bcb4abbef038d9c6f7e1cf680ec914fc9a6491cbc7a7c2f2cd55c61a5" xml:space="preserve">
+    <value>检测到强风（{0} m/s），建议降落</value>
+    <comment>"High wind speed detected ({0} m/s), landing advised\t"</comment>
+  </data>
   <data name="b57ed98e17d0f30f75d47bff8c0f5fd6a895fb78b4bd40c6e060616451864135" xml:space="preserve">
     <value>禁用高延迟通信</value>
     <comment>"HighLatency_Disable"</comment>
@@ -14356,6 +14532,10 @@ Ctrl+O 从文件加载</value>
   <data name="cbaf90ed3dac64870ffe7e8e2c831a02a95ab3d91d8df82bc7c9d67009d19d2b" xml:space="preserve">
     <value>降落请求被拒绝，请手动降落。</value>
     <comment>"Landing denied, land manually."</comment>
+  </data>
+  <data name="89b12a16722a26ffb66ea62c94f3c846a6652183b7cd4177ff7865bfbd708fd3" xml:space="preserve">
+    <value>检测到着陆</value>
+    <comment>"Landing detected"</comment>
   </data>
   <data name="6393cb3f8e559a103472c53e380cc6dec340981fbec67355e1b50559baaa03c6" xml:space="preserve">
     <value>检测到着陆</value>
@@ -23943,6 +24123,10 @@ VLAN 标记</value>
     <value>预检失败：缺少航向参考</value>
     <comment>"Preflight Fail: no heading reference"</comment>
   </data>
+  <data name="51bf8f85dc44fc2c783659371af6bf3f018c149922e233f59dc9dae677e9c231" xml:space="preserve">
+    <value>预检失败：测距传感器 {0} 无有效数据</value>
+    <comment>"Preflight Fail: no valid data from distance sensor {0}"</comment>
+  </data>
   <data name="fd711ea2cf5a691e52555be24cc74ad215a44a6f38892ef16c5ad9ae7386aba4" xml:space="preserve">
     <value>预检失败：GPS 卫星数量不足</value>
     <comment>"Preflight Fail: not enough GPS Satellites"</comment>
@@ -29506,6 +29690,10 @@ Acc：当前测定位置的精度
   <data name="a163bc658dc789584e35d59342fc39744ca4f6b567179060e0b9d41e0fc75502" xml:space="preserve">
     <value>起飞完成，距离 {0}</value>
     <comment>"Takeoff complete dist={0}"</comment>
+  </data>
+  <data name="e45748ad48f96a2ca275da0f5b51f485812c2a086533ecd785897b46780c1955" xml:space="preserve">
+    <value>检测到起飞</value>
+    <comment>"Takeoff detected"</comment>
   </data>
   <data name="daa19e3fa61cd8fd3054714d285ee41ea97ce02f4f53f34440b304b6fc9703f3" xml:space="preserve">
     <value>检测到起飞</value>

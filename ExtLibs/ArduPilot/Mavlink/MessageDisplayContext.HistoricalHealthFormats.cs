@@ -467,6 +467,230 @@ namespace MissionPlanner
                 (2, ExactHistoricalFormat(@"\[logger\] Storage full: (0) MiB free\t"),
                     "[logger] Storage full: {0} MiB free\t"),
             }),
+            (new uint[]
+            {
+                0x010602, 0x010603, 0x010604, 0x010605,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"HIGH VIBRATION! g: ((?:0|-?[1-9][0-9]{0,9})) a: ((?:0|-?[1-9][0-9]{0,9})) m: ((?:0|-?[1-9][0-9]{0,9}))"),
+                    "HIGH VIBRATION! g: {0} a: {1} m: {2}"),
+            }),
+            (new uint[]
+            {
+                0x010c00, 0x010c01, 0x010c02, 0x010c03,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"Accel ([0-3]) clipping, not safe to fly!"),
+                    "Accel {0} clipping, not safe to fly!"),
+                (2, ExactHistoricalFormat(@"ESC([1-8]): command inconsistency"),
+                    "ESC{0}: command inconsistency"),
+                (2, ExactHistoricalFormat(@"ESC([1-8]): generic failure - code ((?:[0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]))"),
+                    "ESC{0}: generic failure - code {1}"),
+                (2, ExactHistoricalFormat(@"ESC([1-8]): motor stuck"),
+                    "ESC{0}: motor stuck"),
+                (2, ExactHistoricalFormat(@"ESC([1-8]): over RPM"),
+                    "ESC{0}: over RPM"),
+                (2, ExactHistoricalFormat(@"ESC([1-8]): over current"),
+                    "ESC{0}: over current"),
+                (2, ExactHistoricalFormat(@"ESC([1-8]): over temperature"),
+                    "ESC{0}: over temperature"),
+                (2, ExactHistoricalFormat(@"ESC([1-8]): over voltage"),
+                    "ESC{0}: over voltage"),
+            }),
+            (new uint[]
+            {
+                0x010d00, 0x010d01, 0x010d02, 0x010d03,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"Battery ([1-4]) disconnected\. Land now! \t"),
+                    "Battery {0} disconnected. Land now! \t"),
+                (2, ExactHistoricalFormat(@"Battery ([1-4]) is in auto discharging mode! \t"),
+                    "Battery {0} is in auto discharging mode! \t"),
+                (2, ExactHistoricalFormat(@"Battery ([1-4]) is in hot-swap mode! \t"),
+                    "Battery {0} is in hot-swap mode! \t"),
+                (2, ExactHistoricalFormat(@"Battery ([1-4]) is in unknown mode! \t"),
+                    "Battery {0} is in unknown mode! \t"),
+                (2, ExactHistoricalFormat(@"High wind speed detected \(((?:0|[1-9][0-9]*)\.[0-9]) m/s\), landing advised\t"),
+                    "High wind speed detected ({0} m/s), landing advised\t"),
+            }),
+            (new uint[]
+            {
+                0x010d00, 0x010d01, 0x010d02, 0x010d03, 0x010e00, 0x010e01, 0x010e02, 0x010e03,
+                0x010e04, 0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04,
+            }, new (byte, Regex, string)[]
+            {
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): critical temperature\.  \t"),
+                    "Battery {0}: critical temperature.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): critical temperature\. Land now! \t"),
+                    "Battery {0}: critical temperature. Land now! \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): near temperature limit\.  \t"),
+                    "Battery {0}: near temperature limit.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): near temperature limit\. Land now! \t"),
+                    "Battery {0}: near temperature limit. Land now! \t"),
+            }),
+            (new uint[]
+            {
+                0x010d00, 0x010d01, 0x010d02, 0x010d03, 0x010e00, 0x010e01, 0x010e02, 0x010e03,
+                0x010e04, 0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04, 0x011000, 0x011001,
+                0x011002,
+            }, new (byte, Regex, string)[]
+            {
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): cell fault\.  \t"),
+                    "Battery {0}: cell fault.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): cell fault\. Land now! \t"),
+                    "Battery {0}: cell fault. Land now! \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): hardware fault\.  \t"),
+                    "Battery {0}: hardware fault.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): hardware fault\. Land now! \t"),
+                    "Battery {0}: hardware fault. Land now! \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): incompatible firmware\.  \t"),
+                    "Battery {0}: incompatible firmware.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): incompatible firmware\. Land now! \t"),
+                    "Battery {0}: incompatible firmware. Land now! \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): incompatible model\.  \t"),
+                    "Battery {0}: incompatible model.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): incompatible model\. Land now! \t"),
+                    "Battery {0}: incompatible model. Land now! \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): over current\.  \t"),
+                    "Battery {0}: over current.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): over current\. Land now! \t"),
+                    "Battery {0}: over current. Land now! \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): over voltage\.  \t"),
+                    "Battery {0}: over voltage.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): over voltage\. Land now! \t"),
+                    "Battery {0}: over voltage. Land now! \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): under temperature\.  \t"),
+                    "Battery {0}: under temperature.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): under temperature\. Land now! \t"),
+                    "Battery {0}: under temperature. Land now! \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): under voltage\.  \t"),
+                    "Battery {0}: under voltage.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): under voltage\. Land now! \t"),
+                    "Battery {0}: under voltage. Land now! \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): voltage mismatch\.  \t"),
+                    "Battery {0}: voltage mismatch.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): voltage mismatch\. Land now! \t"),
+                    "Battery {0}: voltage mismatch. Land now! \t"),
+                (2, ExactHistoricalFormat(@"Accel ([0-3]) clipping, not safe to fly!\t"),
+                    "Accel {0} clipping, not safe to fly!\t"),
+            }),
+            (new uint[]
+            {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00, 0x010f01, 0x010f02,
+                0x010f03, 0x010f04,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"Battery ([1-4]) is in auto discharging mode!\t"),
+                    "Battery {0} is in auto discharging mode!\t"),
+                (2, ExactHistoricalFormat(@"Battery ([1-4]) is in hot-swap mode!\t"),
+                    "Battery {0} is in hot-swap mode!\t"),
+                (2, ExactHistoricalFormat(@"Battery ([1-4]) is in unknown mode!\t"),
+                    "Battery {0} is in unknown mode!\t"),
+            }),
+            (new uint[]
+            {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00, 0x010f01, 0x010f02,
+                0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"Gyro ([0-3]) clipping, not safe to fly!\t"),
+                    "Gyro {0} clipping, not safe to fly!\t"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: Distance Sensor ([0-9]) missing"),
+                    "Preflight Fail: Distance Sensor {0} missing"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: no valid data from distance sensor ([0-9])"),
+                    "Preflight Fail: no valid data from distance sensor {0}"),
+            }),
+            (new uint[]
+            {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f01, 0x010f02, 0x010f03,
+                0x010f04, 0x011001, 0x011002,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"Battery ([1-4]) disconnected\t"),
+                    "Battery {0} disconnected\t"),
+            }),
+            (new uint[]
+            {
+                0x011000, 0x011001, 0x011002,
+            }, new (byte, Regex, string)[]
+            {
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): failed to arm\.  \t"),
+                    "Battery {0}: failed to arm.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): failed to arm\. Land now! \t"),
+                    "Battery {0}: failed to arm. Land now! \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): over temperature\.  \t"),
+                    "Battery {0}: over temperature.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-4]): over temperature\. Land now! \t"),
+                    "Battery {0}: over temperature. Land now! \t"),
+            }),
+            (new uint[]
+            {
+                0x011001, 0x011002,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"Battery ([1-4]) missing\t"),
+                    "Battery {0} missing\t"),
+            }),
+            (new uint[]
+            {
+                0x011100, 0x011200,
+            }, new (byte, Regex, string)[]
+            {
+                (0, ExactHistoricalFormat(@"Battery ([1-3]): cell fault\.  \t"),
+                    "Battery {0}: cell fault.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-3]): cell fault\. Land now! \t"),
+                    "Battery {0}: cell fault. Land now! \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-3]): failed to arm\.  \t"),
+                    "Battery {0}: failed to arm.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-3]): failed to arm\. Land now! \t"),
+                    "Battery {0}: failed to arm. Land now! \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-3]): hardware fault\.  \t"),
+                    "Battery {0}: hardware fault.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-3]): hardware fault\. Land now! \t"),
+                    "Battery {0}: hardware fault. Land now! \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-3]): incompatible firmware\.  \t"),
+                    "Battery {0}: incompatible firmware.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-3]): incompatible firmware\. Land now! \t"),
+                    "Battery {0}: incompatible firmware. Land now! \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-3]): incompatible model\.  \t"),
+                    "Battery {0}: incompatible model.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-3]): incompatible model\. Land now! \t"),
+                    "Battery {0}: incompatible model. Land now! \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-3]): over current\.  \t"),
+                    "Battery {0}: over current.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-3]): over current\. Land now! \t"),
+                    "Battery {0}: over current. Land now! \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-3]): over temperature\.  \t"),
+                    "Battery {0}: over temperature.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-3]): over temperature\. Land now! \t"),
+                    "Battery {0}: over temperature. Land now! \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-3]): over voltage\.  \t"),
+                    "Battery {0}: over voltage.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-3]): over voltage\. Land now! \t"),
+                    "Battery {0}: over voltage. Land now! \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-3]): under temperature\.  \t"),
+                    "Battery {0}: under temperature.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-3]): under temperature\. Land now! \t"),
+                    "Battery {0}: under temperature. Land now! \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-3]): under voltage\.  \t"),
+                    "Battery {0}: under voltage.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-3]): under voltage\. Land now! \t"),
+                    "Battery {0}: under voltage. Land now! \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-3]): voltage mismatch\.  \t"),
+                    "Battery {0}: voltage mismatch.  \t"),
+                (0, ExactHistoricalFormat(@"Battery ([1-3]): voltage mismatch\. Land now! \t"),
+                    "Battery {0}: voltage mismatch. Land now! \t"),
+                (2, ExactHistoricalFormat(@"Battery ([1-3]) missing\t"),
+                    "Battery {0} missing\t"),
+            }),
+            (new uint[]
+            {
+                0x011200,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"Battery ([1-3]) disconnected\t"),
+                    "Battery {0} disconnected\t"),
+            }),
         };
 
         private static Regex ExactHistoricalFormat(string pattern)

@@ -1343,6 +1343,27 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void Px4HistoricalEquipmentMatchesFiniteBatteryModes()
+        {
+            const string supported = "Battery 4 is in auto discharging mode!\t";
+            const string unknownMode = "Battery 4 is in undisclosed mode!\t";
+            const string numberOutsideSource = "Battery 5 is in auto discharging mode!\t";
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010e00ff, hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 });
+                replay.Status(supported, MAV_SEVERITY.CRITICAL, 1);
+                replay.Status(unknownMode, MAV_SEVERITY.CRITICAL, 2);
+                replay.Status(numberOutsideSource, MAV_SEVERITY.CRITICAL, 3);
+                replay.Status(supported, MAV_SEVERITY.WARNING, 4);
+
+                Assert.AreEqual("4 号电池处于自动放电模式！", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+                Assert.IsNull(replay.Suffix(3));
+            }
+        }
+
+        [TestMethod]
         public void Px4HistoricalRcProofRespectsSourceThresholdAndRange()
         {
             const string valid = "RC ERROR: RC18_MIN < 500.";
