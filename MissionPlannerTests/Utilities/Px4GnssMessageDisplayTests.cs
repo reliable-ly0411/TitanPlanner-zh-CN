@@ -1672,6 +1672,38 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void Px4ModernEscDisplayKeepsMotorNumbersAndRequiresKnownFaultAndCompleteFrame()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY emergency = MAV_SEVERITY.EMERGENCY;
+            const string offline = "ESC12 ESC2 ESC11 ESC5 ESC1 ESC3 ESC8 ESC10 offline. Land now!\t";
+            const string fault = "ESC12: motor over temperature. Reduce throttle \t";
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.QUADROTOR, version: 0x010e00ff,
+                    hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 });
+                replay.Status(offline.Substring(0, 50), critical, 3260);
+                Assert.AreEqual(0, replay.Receiver.MAVlist[1, 1].cs.messages.Count);
+
+                replay.CompleteStatusText(offline, critical, 3261);
+                replay.CompleteStatusText(fault, emergency, 3262);
+                replay.Status("ESC13 offline. \t", critical, 3263);
+                replay.Status("ESC2: motor over temperature. Land now! \t", emergency, 3264);
+                replay.Status("ESC2: over voltage.  \t", critical, 3265);
+                replay.Status("ESC2: over RPM. Reduce throttle \t", emergency, 3266);
+                replay.CompleteStatusText(fault, emergency, 3267, component: 42);
+                Assert.IsNotNull(replay.Suffix(0));
+                StringAssert.Contains(replay.Suffix(0), "ESC12 ESC2 ESC11 ESC5 ESC1 ESC3 ESC8 ESC10");
+                Assert.IsNotNull(replay.Suffix(1));
+                StringAssert.Contains(replay.Suffix(1), "减小油门");
+                for (int i = 2; i <= 5; i++)
+                    Assert.IsNull(replay.Suffix(i));
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                Assert.AreEqual(offline, replay.Receiver.MAVlist[1, 1].cs.messages[0].message);
+            }
+        }
+
+        [TestMethod]
         public void Px4ModernArmDisarmParameterDisplayRequiresCompleteSourceText()
         {
             const string raw = "Unsupported ARM_DISARM param: -2.125\t";

@@ -975,6 +975,8 @@ namespace MissionPlanner
                     "{0}offline. Land now!\t"),
                 (2, ExactHistoricalFormat(@"((?=ESC)(?:ESC1 )?(?:ESC2 )?(?:ESC3 )?(?:ESC4 )?(?:ESC5 )?(?:ESC6 )?(?:ESC7 )?(?:ESC8 )?(?:ESC9 )?(?:ESC10 )?(?:ESC11 )?(?:ESC12 )?)offline\. \t"),
                     "{0}offline. \t"),
+                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): over RPM\. Reduce throttle \t"),
+                    "ESC{0}: over RPM. Reduce throttle \t"),
             }),
             (new uint[]
             {
@@ -1086,8 +1088,24 @@ namespace MissionPlanner
                 (0, ExactHistoricalFormat(@"MAG #([0-3]) failed: ((?= )(?: OFF)?(?: STALE)?(?: TIMEOUT)?(?: ERR CNT)?(?: ERR DNST)?)!\t"),
                     "MAG #{0} failed: {1}!\t"),
             }),
+            // PX4 1.14–1.17 reports up to eight ESCs in channel order.
             (new uint[]
             {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00, 0x010f01, 0x010f02,
+                0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002, 0x011100,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"((?:ESC(?:[1-9]|1[0-2]) ){1,8})offline\. Land now!\t"),
+                    "{0}offline. Land now!\t"),
+                (2, ExactHistoricalFormat(@"((?:ESC(?:[1-9]|1[0-2]) ){1,8})offline\. \t"),
+                    "{0}offline. \t"),
+                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): over RPM\. Land now! \t"),
+                    "ESC{0}: over RPM. Land now! \t"),
+            }),
+            (new uint[]
+            {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00, 0x010f01, 0x010f02,
+                0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002, 0x011100,
                 0x011200,
             }, new (byte, Regex, string)[]
             {
@@ -1117,8 +1135,6 @@ namespace MissionPlanner
                     "ESC{0}: motor stall. Land now! \t"),
                 (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): over RPM\.  \t"),
                     "ESC{0}: over RPM.  \t"),
-                (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): over RPM\. Reduce throttle \t"),
-                    "ESC{0}: over RPM. Reduce throttle \t"),
                 (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): over current\.  \t"),
                     "ESC{0}: over current.  \t"),
                 (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): over current\. Land now! \t"),
