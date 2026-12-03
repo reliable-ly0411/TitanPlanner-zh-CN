@@ -4098,8 +4098,41 @@ internal static class Program
         }
     }
 
+    private static void CheckPx4CrossReleaseDescriptionReuse()
+    {
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        foreach (var build in new[]
+        {
+            (17564671u, new byte[] { 0, 0, 0, 102, 218, 24, 137, 46 }, 1565369812u),
+            (17630207u, new byte[] { 0, 0, 0, 215, 160, 178, 138, 28 }, 2161211678u),
+        })
+        {
+            var old = catalog.Identify(build.Item1, build.Item2, 12677, 53, 53, uri, build.Item3);
+            var threshold = old.Present("BAT_CRIT_THR", true);
+            var port = old.Present("MAV_0_CONFIG", true);
+            Check(threshold.SearchText.Contains("电量严重偏低") && threshold.Options == "0.05 0.25" &&
+                threshold.Units == "norm", "reused threshold wording keeps the target range and original unit");
+            Check(port.Options == "0: Disabled\n101: TELEM 1\n102: TELEM 2\n103: TELEM 3\n201: GPS 1\n202: GPS 2\n1000: Ethernet" &&
+                port.SearchText.Contains("运行 MAVLink 的串口"), "reused port wording keeps only the target's published enum");
+            Check(old.Present("COM_RCL_EXCEPT", true) == null && old.Present("RC_CHAN_CNT", true) == null,
+                "a legacy record with unverified consumer semantics still falls back");
+        }
+        var rc2 = catalog.Identify(0x011001c0, new byte[] { 0, 0, 0, 0x79, 0x12, 0x20, 0xcb, 0x94 }, 12677,
+            53, 53, uri, 2464412558);
+        var can = rc2.Present("UAVCAN_BITRATE", true);
+        Check(can.SearchText.Contains("CAN 总线比特率") && can.Units == "bit/s" && can.Options == "20000 1000000",
+            "exact RC2 record now receives the audited source description");
+    }
+
     private static async Task MainAsync(string[] args)
     {
+        if (args.Length == 1 && args[0] == "--px4-cross-release-description-reuse")
+        {
+            CheckPx4CrossReleaseDescriptionReuse();
+            Console.WriteLine("PX4 cross-release description reuse: " + assertions + " assertions passed.");
+            return;
+        }
         if (args.Length == 1 && args[0] == "--px4-official-113")
         {
             CheckPx4Official113Help();
@@ -4178,6 +4211,7 @@ internal static class Program
         CheckPx4BoardStatusExtension();
         CheckPx4PublishedRc2Help();
         CheckPx4Official113Help();
+        CheckPx4CrossReleaseDescriptionReuse();
         await CheckOfficial470DisplayHelp(bundled, catalog, bundle, null);
         await CheckOfficial45SeriesHelp(bundled, catalog, bundle, null);
         await CheckOfficial46SeriesHelp(bundled, catalog, bundle, null);
