@@ -14,7 +14,7 @@ class WorkflowPolicyTests(unittest.TestCase):
     def test_release_callers_pass_only_required_read_permissions(self):
         # GitHub validates reusable-workflow permissions before evaluating job if.
         # Keep Actions access on the callers, not the source-sync workflow default.
-        text = workflow('build-upstream-release.yml' if CONFIG['upstream'].startswith('Titan-') else 'sync-upstream.yml')
+        text = workflow('sync-upstream.yml')
         default = re.search(r'^permissions:\n((?:  [^\n]+\n)+)', text, re.M)
         self.assertIsNotNone(default)
         self.assertEqual(default.group(1), '  contents: read\n')
@@ -61,17 +61,6 @@ class WorkflowPolicyTests(unittest.TestCase):
         self.assertIn("python -m unittest discover -s .github/release_policy -p 'test_policy.py' -v",text)
     def test_daily_sync_default_manual_sync_and_no_cancel(self):
         text=workflow('sync-upstream.yml')
-        if CONFIG['upstream'].startswith('Titan-'):
-            self.assertIn('schedule:', events('sync-upstream.yml'))
-            self.assertIn('workflow_dispatch:', events('sync-upstream.yml'))
-            for token in ('mirror_upstreams.py', 'release-build.yml', 'policy.py prepare'):
-                self.assertNotIn(token, text)
-            build = 'build-upstream-release.yml'
-            self.assertIn('workflow_dispatch:', events(build))
-            for token in ('push:', 'schedule:', 'workflow_run:'):
-                self.assertNotIn(token, events(build))
-            self.assertNotIn('scripts/ci/upstream.py', workflow(build))
-            return
         self.assertIn('default: sync',text)
         self.assertIn("github.event_name == 'schedule' || inputs.action == 'check-releases'",text)
         self.assertIn('cancel-in-progress: false',text)
@@ -82,7 +71,8 @@ class WorkflowPolicyTests(unittest.TestCase):
             return
         titan = workflow('sync-upstream.yml')
         mission = workflow('sync-missionplanner-mirror.yml')
-        self.assertNotIn('mirror_upstreams.py', titan)
+        self.assertEqual(titan.count('run: python3 scripts/ci/mirror_upstreams.py'), 1)
+        self.assertIn('run: python3 scripts/ci/mirror_upstreams.py Titanmain\n', titan)
         self.assertNotIn('missionmain', titan)
         self.assertNotIn('sync-missionplanner-mirror.yml', titan)
         self.assertIn('group: release-policy-development', titan)
