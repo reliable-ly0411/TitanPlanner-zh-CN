@@ -108,23 +108,24 @@ Copter 4.2.0–4.2.3、Plane／QuadPlane 4.2.0–4.2.2 和 Rover 4.2.0–4.2.2 �
 
 Copter 4.1.0–4.1.5、Plane／QuadPlane 4.1.2–4.1.6、Rover 4.1.0–4.1.4 和 Sub 4.1.0 增加 486 条只读诊断说明。各条复用同机型原英文和完整记录指纹一致的已审译文。可写入清零的 `STAT_RESET` 保留英文。Plane 4.1.0／4.1.1 缺少正式版本 PDEF 索引条目，Sub 4.1.1 的 PDEF 源码标签与正式发布构建不一致，这三个版本沿用现有英文路径。
 
-### PX4 板卡日志与状态显示
+### PX4 分版参数说明
 
-已登记官方 PX4 [1.17.0](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.17.0) 与 [1.18.0](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.18.0) 的 `px4_fmu-v6x_default` 参数元数据，共 16 条说明。正式版本、二进制构建前缀、板卡身份和组件清单校验值需同时符合对应发布包。参数页读取当前主飞控组件已收到的帧。缺少任一身份、构建不符或未审阅的键沿用原英文。原范围、位序、枚举及参数读写沿用现有设置流程。
+参数页使用当前主飞控组件已经收到的固件版本、构建指纹、厂商和板卡身份，以及组件元数据地址与完整 CRC 匹配官方板包。中文说明按对应板包的完整参数记录登记，并显示原英文、单位、范围和选项顺序。身份不足、构建不符或记录尚未审核时，显示现有英文说明。
 
-本批按官方板包和参数元数据身份新增 23 条。FMUv6X 1.16.0 和 FMUv6C 1.18.0 登记该版普通 SD 日志说明。FMUv6X 1.16.0–1.18.0 与 FMUv6C 1.18.0 补充固件自动累计的飞行编号和 RGB 指示灯亮度说明。不同板型、构建或组件元数据标记不符时沿用现有英文。
+| 板包实际版本 | 已登记板型 | 参数页使用的组件身份 |
+| --- | --- | --- |
+| 1.12.1–1.12.3 | FMUv6X | 旧版 COMPONENT_INFORMATION（395） |
+| 1.13.0–1.13.3 | FMUv6X | COMPONENT_METADATA（397） |
+| 1.15.0、1.16.0、1.16.2、1.17.0、1.18.0 | FMUv6C、FMUv6X | COMPONENT_METADATA（397） |
+| 1.16.1-rc2 | FMUv6C、FMUv6X | COMPONENT_METADATA（397），按实际 RC2 版本码匹配 |
 
-FMUv6C 1.16.0 与 1.17.0 各补 8 条和 9 条说明，完整官方板包分别有 2,086 和 2,038 个参数。两版均复用同版本 FMUv6X 中原英文及完整记录指纹一致的审阅译文，以各自板型和组件清单 CRC 选择。[PX4 1.16.0](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.16.0) · [PX4 1.17.0](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.17.0)
+官方 1.16.1 发布页上的这两个附件使用内嵌 RC2 标识，实际版本码为 `0x011001c0`。正式版码 `0x011001ff` 无法匹配这两个 RC2 目录。组件身份来自已收到的帧。PX4 1.12 系列使用旧报文时也沿用相同的板卡与 CRC 匹配条件。1.7.0–1.11.3 的若干官方板包保留了原始参数 XML，目前参数页的通用英文 XML 入口尚未将原件绑定到这些正式板包。[PX4 1.12.3](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.12.3) · [PX4 1.15.0](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.15.0) · [PX4 1.16.1](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.16.1)
 
-FMUv6C 与 FMUv6X 的 [PX4 1.16.2](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.16.2) 各补 8 条，完整官方板包分别有 2,086 和 1,933 个参数。两板型采用各自的 1.16.2 构建身份，说明记录与对应 1.16.0 完整相同。[1.16.1 发布页](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.16.1) 的这两个板包内含 v1.16.1-rc2 构建标签，保留现有英文。PX4 目前登记 4 个正式版本、8 个版与板型组合、72 条说明。
+说明已覆盖部分日志、状态、电池、通信、传感器、遥控、估计器和接口设置。同键同原文在语境一致时可以复用中文，每个目标继续保留自己的完整记录指纹与原始字段。19 个已登记板包的官方元数据共有 35,461 个展开参数，译文范围以[当前分版目录](../localization/parameters/px4-sd-logging.zh-CN.xml)为准。
 
-同一批 8 个已登记板卡构建新增串口、遥测和普通 MAVLink 说明 336 条，按完整英文语义去重复核 40 条。每条按所属板包记录固定身份，保留原单位、范围、枚举、选项顺序和占位。外部设定值转发、HIL GPS 输入和机架类型留待各自入口处理。8 个板包共有 15,759 个参数，累计提供 408 条说明；其他有固定原件但尚未审核的记录仍显示英文。
+### ArduPilot 直升机共用说明
 
-同一批八个固定板包再补 276 条电池校准与电量监测说明，覆盖本组 24 种原英文。1.18.0 的电源模块／模拟量来源和较早版本的电源模块来源分别审核，保留 ADC、I2C、CAN、电调来源差异及各自的阈值和单位。八个板包累计提供 684 条说明。
-
-同一批八个固定板包各补 151 条传感器校准说明，共 1,208 条。保留加速度计、陀螺仪、气压计和磁力计的原实例及轴名，并核对差压、光流、校准优先级、内置传感器旋转限制和原倾角选项。八个板包累计提供 1,892 条说明。
-
-同一批八个板包再补 GPS 组 120 条，覆盖 19 种原英文。保留主副接收机、GNSS 位序及串口协议。1.18.0 的接收机速率等新增设置依各自记录显示。八个板包累计提供 2,012 条说明。
+直升机的心跳机型仍由原连接识别。对已证实共用文档的正式构建，现有参数页按同一构建的 Copter PDEF 匹配实际收到的键。4.7.2 与 4.7.3 的官方分发直接关联共用 PDEF，另 38 个正式构建由固定官方生成器、直升机构建入口及现存 PDEF 互相印证。共用目录可能包含某些板型未编译的键。重复定义、未登记构建和历史重建保留各自的原准入与英文回退。[Copter 4.7.3 官方参数原件](https://firmware.ardupilot.org/Copter/stable-4.7.3/__METADATA__/apm.pdef.xml)
 
 ### 复用已审阅说明
 
@@ -634,7 +635,7 @@ Copter、Plane／QuadPlane、Rover、Sub、Tracker 的正式 4.7.2 分别新增 
 
 七份完整 PDEF 中的 OSD 字体键均为 `OSD_FONT`、`OSD1_FONT`、`OSD2_FONT`、`OSD3_FONT` 和 `OSD4_FONT`，各版从 0/5 增至 5/5。通用字体编号从 0 开始，上限取决于可用字体，元数据标注需重启。四个分屏键分别选择第 1 至第 4 屏的字体，仅适用于 MSP DisplayPort，原范围均为 0 至 21。五个键均无单位或枚举选项。[通用字体定义](https://github.com/ArduPilot/ardupilot/blob/dbe792162d06cab66c3475fd5556bf7a120f119e/libraries/AP_OSD/AP_OSD.cpp#L92-L97) · [分屏字体定义](https://github.com/ArduPilot/ardupilot/blob/dbe792162d06cab66c3475fd5556bf7a120f119e/libraries/AP_OSD/AP_OSD_Screen.cpp#L1071-L1085)
 
-PX4 v1.16.0 的参数参考、MSP 和 ATXXXX 两个 OSD 驱动均未列出这五个键。上表只统计已登记的 ArduPilot 固件，PX4 各构建的完整参数分母尚未核实。[PX4 固定版本参数参考](https://github.com/PX4/PX4-Autopilot/blob/6ea3539157ca358c70a515878b77077af7d4611d/docs/en/advanced_config/parameter_reference.md) · [MSP 驱动参数](https://github.com/PX4/PX4-Autopilot/blob/6ea3539157ca358c70a515878b77077af7d4611d/src/drivers/osd/msp_osd/module.yaml) · [ATXXXX 驱动参数](https://github.com/PX4/PX4-Autopilot/blob/6ea3539157ca358c70a515878b77077af7d4611d/src/drivers/osd/atxxxx/params.c)
+PX4 v1.16.0 的参数参考、MSP 和 ATXXXX 两个 OSD 驱动均未列出这五个键。上表统计已登记的 ArduPilot 固件。PX4 各板包的参数分母见前面的 PX4 分版参数说明。[PX4 固定版本参数参考](https://github.com/PX4/PX4-Autopilot/blob/6ea3539157ca358c70a515878b77077af7d4611d/docs/en/advanced_config/parameter_reference.md) · [MSP 驱动参数](https://github.com/PX4/PX4-Autopilot/blob/6ea3539157ca358c70a515878b77077af7d4611d/src/drivers/osd/msp_osd/module.yaml) · [ATXXXX 驱动参数](https://github.com/PX4/PX4-Autopilot/blob/6ea3539157ca358c70a515878b77077af7d4611d/src/drivers/osd/atxxxx/params.c)
 
 ### IMU 诊断日志帮助
 
