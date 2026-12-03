@@ -47,6 +47,19 @@ namespace MissionPlanner
         private const int Px4Release123 = 18;
         private const int Px4Release122 = 19;
         private const int Px4Release121 = 20;
+        private const int Px4Release190 = 21;
+        private const int Px4Release191 = 22;
+        private const int Px4Release192 = 23;
+        private const int Px4Release1100 = 24;
+        private const int Px4Release1101 = 25;
+        private const int Px4Release1110 = 26;
+        private const int Px4Release1111 = 27;
+        private const int Px4Release1112 = 28;
+        private const int Px4Release1113 = 29;
+        private const int Px4Release170 = 30;
+        private const int Px4Release180 = 31;
+        private const int Px4Release181 = 32;
+        private const int Px4Release182 = 33;
         private const string AccelCalibrationPreArm = "PreArm: 3D Accel calibration needed";
         private const string AhrsDcmActive = "AHRS: DCM active";
         private const string AhrsEkf3Active = "AHRS: EKF3 active";
@@ -120,8 +133,13 @@ namespace MissionPlanner
         private static bool IsPx4LegacySensorRelease(int version)
             => IsPx413SensorRelease(version) || version == Px4Release121 ||
                version == Px4Release122 || version == Px4Release123;
+        private static bool IsPx4EarlySensorRelease(int version)
+            => version >= Px4Release190 && version <= Px4Release1113;
+        private static bool IsPx4FullFingerprintRelease(int version)
+            => version >= Px4Release170 && version <= Px4Release182;
         private static bool IsPx4DisplayRelease(int version) => IsPx4(version) || IsEarlierPx4HealthCheckRelease(version) ||
-                                                               IsPx4LegacySensorRelease(version);
+                                                               IsPx4LegacySensorRelease(version) ||
+                                                               IsPx4EarlySensorRelease(version) || IsPx4FullFingerprintRelease(version);
         private static bool MatchesFirmwareFamily(Family family, int version)
         {
             switch (version)
@@ -223,8 +241,36 @@ namespace MissionPlanner
                                  BinaryPrefix(hash, 0x0d, 0x2f, 0x51, 0x0b, 0xba)) version = Px4Release122;
                         else if (ver.flight_sw_version == 0x010c01ff &&
                                  BinaryPrefix(hash, 0x71, 0x56, 0xfd, 0x82, 0x16)) version = Px4Release121;
+                        else if (ver.flight_sw_version == 0x010900ff &&
+                                 BinaryPrefix(hash, 0x70, 0x49, 0xcd, 0x48, 0xea)) version = Px4Release190;
+                        else if (ver.flight_sw_version == 0x010901ff &&
+                                 BinaryPrefix(hash, 0xd0, 0x50, 0x86, 0xdb, 0xf8)) version = Px4Release191;
+                        else if (ver.flight_sw_version == 0x010902ff &&
+                                 BinaryPrefix(hash, 0x1d, 0x87, 0x05, 0x69, 0x10)) version = Px4Release192;
+                        else if (ver.flight_sw_version == 0x010a00ff &&
+                                 BinaryPrefix(hash, 0xc8, 0xc2, 0xaa, 0x6f, 0x4f)) version = Px4Release1100;
+                        else if (ver.flight_sw_version == 0x010a01ff &&
+                                 BinaryPrefix(hash, 0xb3, 0xc2, 0x16, 0xf0, 0xe0)) version = Px4Release1101;
+                        else if (ver.flight_sw_version == 0x010b00ff &&
+                                 BinaryPrefix(hash, 0xa9, 0x03, 0x09, 0xdb, 0x71)) version = Px4Release1110;
+                        else if (ver.flight_sw_version == 0x010b01ff &&
+                                 BinaryPrefix(hash, 0x82, 0x8d, 0xf1, 0xcb, 0x9f)) version = Px4Release1111;
+                        else if (ver.flight_sw_version == 0x010b02ff &&
+                                 BinaryPrefix(hash, 0xed, 0x77, 0x82, 0xab, 0x97)) version = Px4Release1112;
+                        else if (ver.flight_sw_version == 0x010b03ff &&
+                                 BinaryPrefix(hash, 0xed, 0xc5, 0x4b, 0x27, 0xa6)) version = Px4Release1113;
+                        else if (ver.flight_sw_version == 0x010700ff &&
+                                 FullBinaryFingerprint(hash, 0xea, 0xc1, 0x09, 0x61, 0xbb, 0x08, 0xdb, 0xcb)) version = Px4Release170;
+                        else if (ver.flight_sw_version == 0x010800ff &&
+                                 FullBinaryFingerprint(hash, 0xae, 0xad, 0xe3, 0xf3, 0x3c, 0x3b, 0x44, 0x96)) version = Px4Release180;
+                        else if (ver.flight_sw_version == 0x010801ff &&
+                                 FullBinaryFingerprint(hash, 0x21, 0x93, 0xa2, 0xfc, 0xad, 0x24, 0xaa, 0x82)) version = Px4Release181;
+                        else if (ver.flight_sw_version == 0x010802ff &&
+                                 FullBinaryFingerprint(hash, 0x3d, 0x12, 0x77, 0x52, 0xcd, 0xba, 0x3b, 0xf1)) version = Px4Release182;
                     }
-                    if (IsPx4DisplayRelease(version) && (hash[0] != 0 || hash[1] != 0 || hash[2] != 0))
+                    // These early releases use all eight bytes for the verified commit, without vendor bytes.
+                    if (IsPx4DisplayRelease(version) && !IsPx4FullFingerprintRelease(version) &&
+                        (hash[0] != 0 || hash[1] != 0 || hash[2] != 0))
                         s.UnconfirmedVoiceVendor = true;
                     if (version == 0 || (s.Version != 0 && s.Version != version)) s.Conflict = true;
                     else s.Version = version;
@@ -234,6 +280,9 @@ namespace MissionPlanner
 
         private static bool BinaryPrefix(byte[] hash, byte b3, byte b4, byte b5, byte b6, byte b7)
             => hash[3] == b3 && hash[4] == b4 && hash[5] == b5 && hash[6] == b6 && hash[7] == b7;
+
+        private static bool FullBinaryFingerprint(byte[] hash, byte b0, byte b1, byte b2, byte b3, byte b4, byte b5, byte b6, byte b7)
+            => hash[0] == b0 && hash[1] == b1 && hash[2] == b2 && BinaryPrefix(hash, b3, b4, b5, b6, b7);
 
         // ArduPlane 4.6.3 (3fc7011a), AP_NavEKF3_Control.cpp sends INFO with the active IMU index.
         private const string Plane463Imu1OriginText = "EKF3 IMU1 origin set";

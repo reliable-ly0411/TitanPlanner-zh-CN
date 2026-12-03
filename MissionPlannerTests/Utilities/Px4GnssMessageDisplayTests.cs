@@ -38,18 +38,37 @@ namespace MissionPlannerTests.Utilities
         {
             private readonly MemoryStream log = new MemoryStream();
             private readonly MavlinkParse codec = new MavlinkParse();
+            private readonly bool mavlink1;
             private readonly CultureInfo originalCulture = CultureInfo.CurrentUICulture;
             internal readonly MAVLinkInterface Receiver;
 
-            internal Replay()
+            internal Replay(bool mavlink1 = false)
             {
+                this.mavlink1 = mavlink1;
                 CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
                 Receiver = new MAVLinkInterface(log);
             }
 
             private void Send(MAVLINK_MSG_ID id, object payload, byte system = 1, byte component = 1)
             {
-                var frame = codec.GenerateMAVLinkPacket20(id, payload, sysid: system, compid: component);
+                var frame = mavlink1
+                    ? codec.GenerateMAVLinkPacket10(id, payload, sysid: system, compid: component)
+                    : codec.GenerateMAVLinkPacket20(id, payload, sysid: system, compid: component);
+                if (mavlink1)
+                {
+                    var info = MAVLINK_MESSAGE_INFOS.GetMessageInfo((uint)id);
+                    if (frame[1] != info.minlength)
+                    {
+                        // The fixture encoder serializes the managed struct including v2 extension fields.
+                        int payloadEnd = 1 + MAVLINK_CORE_HEADER_MAVLINK1_LEN + (int)info.minlength;
+                        Array.Resize(ref frame, payloadEnd + MAVLINK_NUM_CHECKSUM_BYTES);
+                        frame[1] = (byte)info.minlength;
+                        ushort crc = MavlinkCRC.crc_accumulate(info.crc, MavlinkCRC.crc_calculate(frame, payloadEnd));
+                        frame[payloadEnd] = (byte)crc;
+                        frame[payloadEnd + 1] = (byte)(crc >> 8);
+                    }
+                }
+
                 var timestamp = BitConverter.GetBytes((ulong)1789574400000000);
                 Array.Reverse(timestamp);
                 var start = log.Position;
@@ -1500,6 +1519,203 @@ namespace MissionPlannerTests.Utilities
                 foreach (var replay in new[] { badHash, vendor, unverifiedRelease, unsupportedAirframe })
                 {
                     replay.Status(compassFault, critical, 3231);
+                    Assert.IsNull(replay.Suffix(0));
+                }
+            }
+        }
+
+        [TestMethod]
+        public void Px4EarlySensorPreflightUsesExactOfficialReleasesAndSourceBounds()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const string deviceCompass = "Preflight Fail: Compass #3 1601050 uncalibrated";
+            const string numberedCompass = "Preflight Fail: Compass #3 uncalibrated";
+            const string compassAngle = "Preflight Fail: Compasses 180° inconsistent";
+            const string compassGeneric = "Preflight Fail: Compass Sensors inconsistent";
+            const string primaryBaro = "Primary barometer not operational";
+            var releases = new[]
+            {
+                (Version: 0x010900ffu, Hash: new byte[] { 0, 0, 0, 0x70, 0x49, 0xcd, 0x48, 0xea }, Series: 9, CompassHasDevice: false),
+                (Version: 0x010901ffu, Hash: new byte[] { 0, 0, 0, 0xd0, 0x50, 0x86, 0xdb, 0xf8 }, Series: 9, CompassHasDevice: false),
+                (Version: 0x010902ffu, Hash: new byte[] { 0, 0, 0, 0x1d, 0x87, 0x05, 0x69, 0x10 }, Series: 9, CompassHasDevice: false),
+                (Version: 0x010a00ffu, Hash: new byte[] { 0, 0, 0, 0xc8, 0xc2, 0xaa, 0x6f, 0x4f }, Series: 10, CompassHasDevice: false),
+                (Version: 0x010a01ffu, Hash: new byte[] { 0, 0, 0, 0xb3, 0xc2, 0x16, 0xf0, 0xe0 }, Series: 10, CompassHasDevice: false),
+                (Version: 0x010b00ffu, Hash: new byte[] { 0, 0, 0, 0xa9, 0x03, 0x09, 0xdb, 0x71 }, Series: 11, CompassHasDevice: true),
+                (Version: 0x010b01ffu, Hash: new byte[] { 0, 0, 0, 0x82, 0x8d, 0xf1, 0xcb, 0x9f }, Series: 11, CompassHasDevice: true),
+                (Version: 0x010b02ffu, Hash: new byte[] { 0, 0, 0, 0xed, 0x77, 0x82, 0xab, 0x97 }, Series: 11, CompassHasDevice: false),
+                (Version: 0x010b03ffu, Hash: new byte[] { 0, 0, 0, 0xed, 0xc5, 0x4b, 0x27, 0xa6 }, Series: 11, CompassHasDevice: false),
+            };
+            foreach (var release in releases)
+            foreach (var vehicle in new[] { MAV_TYPE.FIXED_WING, MAV_TYPE.QUADROTOR })
+            using (var replay = new Replay(mavlink1: release.Series <= 10))
+            {
+                replay.Prove(vehicle: vehicle, version: release.Version, hash: release.Hash);
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                var cases = new (string Raw, MAV_SEVERITY Level, string Chinese)[]
+                {
+                    ("Preflight Fail: Accel Sensor #0 missing", critical, "预检失败：缺少加速度计传感器 0"),
+                    ("Preflight Fail: no valid data from Accel #2", critical, "预检失败：加速度计 2 无有效数据"),
+                    ("Preflight Fail: Accel #2 uncalibrated", critical, "预检失败：加速度计 2 未校准"),
+                    ("Preflight Fail: Gyro Sensor #0 missing", critical, "预检失败：缺少陀螺仪传感器 0"),
+                    ("Preflight Fail: no valid data from Gyro #2", critical, "预检失败：陀螺仪 2 无有效数据"),
+                    ("Preflight Fail: Gyro #2 uncalibrated", critical, "预检失败：陀螺仪 2 未校准"),
+                    ("Preflight Fail: Compass Sensor #0 missing", critical, "预检失败：缺少罗盘传感器 0"),
+                    ("Preflight Fail: no valid data from Compass #3", critical, "预检失败：罗盘 3 无有效数据"),
+                    ("Preflight Fail: Baro Sensor #0 missing", critical, "预检失败：缺少气压计 0"),
+                    ("Preflight Fail: no valid data from Baro #0", critical, "预检失败：气压计 0 无有效数据"),
+                    ("Preflight Fail: Accel Range, hold still on arming", critical, "预检失败：加速度计读数超出范围，解锁时请保持静止"),
+                    ("Preflight Fail: Accels inconsistent - Check Cal", critical, "预检失败：加速度计读数不一致，请检查校准"),
+                    ("Preflight Fail: Gyros inconsistent - Check Cal", critical, "预检失败：陀螺仪读数不一致，请检查校准"),
+                    ("Preflight Advice: Accels inconsistent - Check Cal", info, "预检提示：加速度计读数不一致，请检查校准"),
+                    ("Preflight Advice: Gyros inconsistent - Check Cal", info, "预检提示：陀螺仪读数不一致，请检查校准"),
+                    ("Primary compass not found", critical, "未找到主罗盘"),
+                    ("Primary accelerometer not found", critical, "未找到主加速度计"),
+                    ("Primary gyro not found", critical, "未找到主陀螺仪"),
+                    (primaryBaro, critical, null),
+                    (numberedCompass, critical, release.CompassHasDevice ? null : "预检失败：罗盘 3 未校准"),
+                    (deviceCompass, critical, release.CompassHasDevice ? "预检失败：罗盘 3（设备 ID 1601050）未校准" : null),
+                    (compassGeneric, critical, release.Series == 9 ? "预检失败：罗盘传感器读数不一致" : null),
+                    (compassAngle, critical, release.Series >= 10 ? "预检失败：罗盘读数相差 180°" : null),
+                    ("Preflight Fail: Accel Sensor #1 missing", critical, null),
+                    ("Preflight Fail: no valid data from Gyro #3", critical, null),
+                    ("Preflight Fail: no valid data from Baro #1", critical, null),
+                    ("Preflight Fail: Compass #4 uncalibrated", critical, null),
+                    ("Preflight Fail: Compass #3 0601050 uncalibrated", critical, null),
+                    ("Preflight Fail: Compasses 181° inconsistent", critical, null),
+                    ("Preflight Fail: Accel Sensor 0 missing", critical, null),
+                    ("Please check orientations and recalibrate", critical, null),
+                    ("Preflight Advice: Gyros inconsistent - Check Cal", critical, null),
+                };
+                for (int index = 0; index < cases.Length; index++)
+                {
+                    var notice = cases[index];
+                    ushort id = release.Series <= 10 ? (ushort)0 : (ushort)(3300 + index);
+                    replay.Status(notice.Raw, notice.Level, id);
+                    Assert.AreEqual(notice.Chinese, replay.Suffix(index), $"{release.Version:X8}/{vehicle}: {notice.Raw}");
+                    Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+                }
+                CollectionAssert.AreEqual(cases.Select(item => item.Raw).ToArray(), state.messages.Select(row => row.message).ToArray());
+                CollectionAssert.AreEqual(cases.Select(item => (byte)item.Level).ToArray(), state.messages.Select(row => row.severity).ToArray());
+                replay.Status(numberedCompass, critical, 3390, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+
+            var exact = releases[5];
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: exact.Version, hash: exact.Hash);
+                const string fullChunk = "Preflight Fail: Compass #0 4294967295 uncalibrated";
+                Assert.AreEqual(50, Encoding.UTF8.GetByteCount(fullChunk));
+                replay.Status(fullChunk, critical, 0);
+                Assert.IsNull(replay.Suffix(0));
+            }
+
+            var vendorHash = (byte[])exact.Hash.Clone();
+            vendorHash[0] = 1;
+            using (var badHash = new Replay())
+            using (var vendor = new Replay())
+            using (var prerelease = new Replay())
+            using (var airframe = new Replay())
+            {
+                badHash.Prove(version: exact.Version, hash: releases[0].Hash);
+                vendor.Prove(version: exact.Version, hash: vendorHash);
+                prerelease.Prove(version: 0x010b0080u, hash: exact.Hash);
+                airframe.Prove(vehicle: MAV_TYPE.HEXAROTOR, version: exact.Version, hash: exact.Hash);
+                foreach (var replay in new[] { badHash, vendor, prerelease, airframe })
+                {
+                    replay.Status(deviceCompass, critical, 3391);
+                    Assert.IsNull(replay.Suffix(0));
+                }
+            }
+        }
+
+        [TestMethod]
+        public void Px4EarlyV1ReplayRequiresAllEightFingerprintBytes()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const string compass = "PREFLIGHT FAIL: MAG #3 UNCALIBRATED";
+            var releases = new[]
+            {
+                (Version: 0x010700ffu, Hash: new byte[] { 0xea, 0xc1, 0x09, 0x61, 0xbb, 0x08, 0xdb, 0xcb }, PrimaryWarn: true),
+                (Version: 0x010800ffu, Hash: new byte[] { 0xae, 0xad, 0xe3, 0xf3, 0x3c, 0x3b, 0x44, 0x96 }, PrimaryWarn: false),
+                (Version: 0x010801ffu, Hash: new byte[] { 0x21, 0x93, 0xa2, 0xfc, 0xad, 0x24, 0xaa, 0x82 }, PrimaryWarn: false),
+                (Version: 0x010802ffu, Hash: new byte[] { 0x3d, 0x12, 0x77, 0x52, 0xcd, 0xba, 0x3b, 0xf1 }, PrimaryWarn: false),
+            };
+            foreach (var release in releases)
+            foreach (var vehicle in new[] { MAV_TYPE.FIXED_WING, MAV_TYPE.QUADROTOR })
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(vehicle: vehicle, version: release.Version, hash: release.Hash);
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                var cases = new (string Raw, MAV_SEVERITY Level, string Chinese)[]
+                {
+                    ("PREFLIGHT FAIL: NO MAG SENSOR #0", critical, "预检失败：缺少罗盘传感器 0"),
+                    (compass, critical, "预检失败：罗盘 3 未校准"),
+                    ("PREFLIGHT FAIL: MAG #3 SELFTEST FAILED", critical, "预检失败：罗盘 3 自检失败"),
+                    ("PREFLIGHT FAIL: NO ACCEL SENSOR #0", critical, "预检失败：缺少加速度计传感器 0"),
+                    ("PREFLIGHT FAIL: ACCEL #2 UNCALIBRATED", critical, "预检失败：加速度计 2 未校准"),
+                    ("PREFLIGHT FAIL: ACCEL #2 TEST FAILED: -2147483648", critical, "预检失败：加速度计 2 自检失败（返回值 -2147483648）"),
+                    ("PREFLIGHT FAIL: NO GYRO SENSOR #0", critical, "预检失败：缺少陀螺仪传感器 0"),
+                    ("PREFLIGHT FAIL: GYRO #2 UNCALIBRATED", critical, "预检失败：陀螺仪 2 未校准"),
+                    ("PREFLIGHT FAIL: GYRO #2 SELFTEST FAILED", critical, "预检失败：陀螺仪 2 自检失败"),
+                    ("PREFLIGHT FAIL: NO BARO SENSOR #0", critical, "预检失败：缺少气压计 0"),
+                    ("PREFLIGHT FAIL: ACCELS INCONSISTENT - CHECK CAL", critical, "预检失败：加速度计读数不一致，请检查校准"),
+                    ("PREFLIGHT FAIL: GYROS INCONSISTENT - CHECK CAL", critical, "预检失败：陀螺仪读数不一致，请检查校准"),
+                    ("PREFLIGHT ADVICE: ACCELS INCONSISTENT - CHECK CAL", info, "预检提示：加速度计读数不一致，请检查校准"),
+                    ("PREFLIGHT ADVICE: GYROS INCONSISTENT - CHECK CAL", info, "预检提示：陀螺仪读数不一致，请检查校准"),
+                    ("PREFLIGHT FAIL: MAG SENSORS INCONSISTENT", critical, "预检失败：罗盘传感器读数不一致"),
+                    ("PREFLIGHT FAIL: ACCEL RANGE, hold still on arming", critical, "预检失败：加速度计读数超出范围，解锁时请保持静止"),
+                    ("PREFLIGHT FAIL: ACCEL READ", critical, "预检失败：无法读取加速度计"),
+                    ("Primary compass not found", critical, release.PrimaryWarn ? null : "未找到主罗盘"),
+                    ("Primary accelerometer not found", critical, release.PrimaryWarn ? null : "未找到主加速度计"),
+                    ("Primary gyro not found", critical, release.PrimaryWarn ? null : "未找到主陀螺仪"),
+                    ("Primary barometer not operational", critical, release.PrimaryWarn ? null : "主气压计无法工作"),
+                    ("Warning: Primary compass not found", critical, release.PrimaryWarn ? "警告：未找到主罗盘" : null),
+                    ("Warning: Primary accelerometer not found", critical, release.PrimaryWarn ? "警告：未找到主加速度计" : null),
+                    ("Warning: Primary gyro not found", critical, release.PrimaryWarn ? "警告：未找到主陀螺仪" : null),
+                    ("warning: primary barometer not operational", critical, release.PrimaryWarn ? "警告：主气压计无法工作" : null),
+                    ("PREFLIGHT FAIL: ACCEL #2 TEST FAILED: 2147483648", critical, null),
+                    ("PREFLIGHT FAIL: ACCEL #2 TEST FAILED: -01", critical, null),
+                    ("PREFLIGHT FAIL: ACCEL #2 TEST FAILED: 0", critical, null),
+                    ("PREFLIGHT FAIL: ACCEL #3 TEST FAILED: -1", critical, null),
+                    ("PREFLIGHT FAIL: NO GYRO SENSOR #1", critical, null),
+                    ("PREFLIGHT FAIL: MAG #4 UNCALIBRATED", critical, null),
+                    ("PREFLIGHT FAIL: ACCEL #2 TEST FAILED:", critical, null),
+                    ("Preflight Fail: Accel Sensor #0 missing", critical, null),
+                    (compass, MAV_SEVERITY.WARNING, null),
+                };
+                for (int index = 0; index < cases.Length; index++)
+                {
+                    var notice = cases[index];
+                    replay.Status(notice.Raw, notice.Level, 0);
+                    Assert.AreEqual(notice.Chinese, replay.Suffix(index), $"{release.Version:X8}/{vehicle}: {notice.Raw}");
+                    Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+                }
+                CollectionAssert.AreEqual(cases.Select(x => x.Raw).ToArray(), state.messages.Select(row => row.message).ToArray());
+                CollectionAssert.AreEqual(cases.Select(x => (byte)x.Level).ToArray(), state.messages.Select(row => row.severity).ToArray());
+                replay.Status(compass, critical, 0, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+
+            var exact = releases[3];
+            var wrongFingerprint = (byte[])exact.Hash.Clone();
+            wrongFingerprint[0] ^= 1;
+            var fiveBytesOnly = (byte[])exact.Hash.Clone();
+            Array.Clear(fiveBytesOnly, 0, 3);
+            using (var badHash = new Replay(mavlink1: true))
+            using (var partialHash = new Replay(mavlink1: true))
+            using (var prerelease = new Replay(mavlink1: true))
+            using (var airframe = new Replay(mavlink1: true))
+            {
+                badHash.Prove(version: exact.Version, hash: wrongFingerprint);
+                partialHash.Prove(version: exact.Version, hash: fiveBytesOnly);
+                prerelease.Prove(version: 0x01080280u, hash: exact.Hash);
+                airframe.Prove(vehicle: MAV_TYPE.HEXAROTOR, version: exact.Version, hash: exact.Hash);
+                foreach (var replay in new[] { badHash, partialHash, prerelease, airframe })
+                {
+                    replay.Status(compass, critical, 0);
                     Assert.IsNull(replay.Suffix(0));
                 }
             }
