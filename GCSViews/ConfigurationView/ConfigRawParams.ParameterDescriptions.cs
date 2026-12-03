@@ -19,7 +19,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             internal object Vehicle;
             internal object Request;
-            internal (string Firmware, string Banner, Version Version, string Build, string Culture, string Px4Key) Identity;
+            internal (string Firmware, string Banner, Version Version, string Build, string Culture, string Px4Key, bool PrimaryVersionMessage) Identity;
             internal bool Chinese;
             internal ParameterDescriptionContext Context;
             internal ParameterDescriptionSnapshot Snapshot;
@@ -35,7 +35,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private static readonly Lazy<Px4ParameterDescriptionCatalog> Px4DescriptionCatalog = new Lazy<Px4ParameterDescriptionCatalog>(() =>
             new Px4ParameterDescriptionCatalog(ReadDescriptionResource("ParameterDescriptions.px4.xml")));
         private static readonly Lazy<ParameterDescriptionStore> DescriptionStore = new Lazy<ParameterDescriptionStore>(() =>
-            new ParameterDescriptionStore(Path.Combine(Settings.GetUserDataDirectory(), "ParameterDescriptions"), ReadDescriptionResource("ParameterDescriptions.official.xml")));
+            new ParameterDescriptionStore(Path.Combine(Settings.GetUserDataDirectory(), "ParameterDescriptions"),
+                ReadDescriptionResource("ParameterDescriptions.official.xml"), fetch: null, utcNow: null,
+                simulatorBundle: ReadDescriptionResource("ParameterDescriptions.simulator.xml")));
 
         private static byte[] ReadDescriptionResource(string name)
         {
@@ -169,7 +171,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 {
                     if (!ReferenceEquals(_descriptionSession?.Request, session.Request)) return;
                     var store = DescriptionStore.Value;
-                    var context = store.IdentifyFirmware(identity.Firmware, identity.Banner, identity.Version, build);
+                    var context = store.IdentifyFirmware(identity.Firmware, identity.Banner, identity.Version, build,
+                        identity.PrimaryVersionMessage);
                     if (context == null) return;
 
                     try
@@ -237,7 +240,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             return session.Identity.Equals(ReadDescriptionIdentity(MainV2.comPort.MAV, out _, out _));
         }
 
-        private static (string Firmware, string Banner, Version Version, string Build, string Culture, string Px4Key)
+        private static (string Firmware, string Banner, Version Version, string Build, string Culture, string Px4Key, bool PrimaryVersionMessage)
             ReadDescriptionIdentity(MAVState vehicle, out byte[] build, out Px4ParameterDescriptionCatalog.Release px4)
         {
             var firmware = vehicle.cs.firmware.ToString();
@@ -246,6 +249,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             build = null;
             px4 = null;
             var packet = vehicle.getPacketLast((uint)MAVLink.MAVLINK_MSG_ID.AUTOPILOT_VERSION);
+            var primaryVersionMessage = packet != null && packet.compid == (byte)MAVLink.MAV_COMPONENT.MAV_COMP_ID_AUTOPILOT1
+                && packet.sysid == vehicle.sysid;
             if (packet != null)
             {
                 var reported = packet.ToStructure<MAVLink.mavlink_autopilot_version_t>();
@@ -282,7 +287,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 }
             }
             return (firmware, banner, version, build == null ? null : Convert.ToBase64String(build),
-                CultureInfo.CurrentUICulture.Name, px4?.Key);
+                CultureInfo.CurrentUICulture.Name, px4?.Key, primaryVersionMessage);
         }
 
         private ParameterDescriptionText ExactDescription(string name, DescriptionSession session)

@@ -231281,6 +231281,31 @@ bit 2: Offboard</options>
       <chinese>标识飞控板是否配备气压计。若板卡无气压计，例如某些 Omnibus F4 SD 型号，则飞行前检查按无气压计的硬件配置处理。</chinese>
       <options />
     </param>
+    <param name="CBRK_IO_SAFETY" recordSha256="f1c510b9523a04c8f0e40ff11a81c89a584eea772cf1d305c9c74641f2ca4047" units="">
+      <english>Setting this parameter to 22027 will disable IO safety. WARNING: ENABLING THIS CIRCUIT BREAKER IS AT OWN RISK</english>
+      <chinese>设为 22027 时，禁用 IO 安全机制。警告：启用此旁路开关须自行承担风险。</chinese>
+      <options>0 22027</options>
+    </param>
+    <param name="CBRK_SUPPLY_CHK" recordSha256="61a6555bc0b761fbb0c0b314ce5945ad03ec8e921fe6ad70c4dd43ab57041d14" units="">
+      <english>Setting this parameter to 894281 will disable the power valid checks in the commander. WARNING: ENABLING THIS CIRCUIT BREAKER IS AT OWN RISK</english>
+      <chinese>设为 894281 时，禁用 commander 的电源有效性检查。警告：启用此旁路开关须自行承担风险。</chinese>
+      <options>0 894281</options>
+    </param>
+    <param name="CBRK_USB_CHK" recordSha256="98636b1f1db0ca2e5374aa5a7c176ada2d5a79c01c6f1dab440ae0921e250e30" units="">
+      <english>Setting this parameter to 197848 will disable the USB connected checks in the commander, setting it to 0 keeps them enabled (recommended). We are generally recommending to not fly with the USB link connected and production vehicles should set this parameter to zero to prevent users from flying USB powered. However, for R&amp;D purposes it has proven over the years to work just fine.</english>
+      <chinese>设为 197848 时，禁用 commander 的 USB 连接检查；设为 0 则保持检查启用（推荐）。通常不建议在连接 USB 时飞行；正式使用的飞行器应设为 0，防止用户依靠 USB 供电飞行。不过原说明也指出，多年的研发使用中，这种连接方式可以正常工作。</chinese>
+      <options>0 197848</options>
+    </param>
+    <param name="CBRK_VTOLARMING" recordSha256="8773e9780583a554113b06be0959672a2f2c8a944a6c5031fbef5d268093bcc4" units="">
+      <english>Setting this parameter to 159753 will enable arming in fixed-wing mode for VTOLs. WARNING: ENABLING THIS CIRCUIT BREAKER IS AT OWN RISK</english>
+      <chinese>设为 159753 时，允许垂直起降机在固定翼模式解锁。警告：启用此旁路开关须自行承担风险。</chinese>
+      <options>0 159753</options>
+    </param>
+    <param name="SYS_FAILURE_EN" recordSha256="7c0eafc66de663ea0cbfe622f1504018ae6e7a06bcf3c88e69a913724c0c429e" units="">
+      <english>If enabled allows MAVLink INJECT_FAILURE commands. WARNING: the failures can easily cause crashes and are to be used with caution!</english>
+      <chinese>启用后允许 MAVLink INJECT_FAILURE 命令。警告：注入的故障很容易导致坠机，必须谨慎使用。</chinese>
+      <options />
+    </param>
   </release>
   <release tag="v1.12.2" git="ba0b512f0d39df673655995b9c8277eb608283e4" target="px4_fmu-v6x_default" versionCode="17564415" vendorId="12677" productId="53" boardVersion="53" generalCrc="374758088" parameterCrc="3919779478" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.12.2/px4_fmu-v6x_default.px4" metadataSha256="1bbd605e331f7a5f0cf79cc1f57c4a788f9ab1bb62861ccdce7bab553753a7dc">
     <param name="BAT1_CAPACITY" recordSha256="b510f100d22a03a8d6560e7941b25eaa6ac766d8bc41ad689ad31b8513a71b31" units="mAh">
@@ -241004,6 +241029,31 @@ bit 2: Offboard</options>
       <chinese>标识系统是否配备 GPS。禁用时传感器中枢不处理 sensor_gps，系统无法使用 GPS。</chinese>
       <options />
     </param>
+    <param name="CBRK_IO_SAFETY" recordSha256="f1c510b9523a04c8f0e40ff11a81c89a584eea772cf1d305c9c74641f2ca4047" units="">
+      <english>Setting this parameter to 22027 will disable IO safety. WARNING: ENABLING THIS CIRCUIT BREAKER IS AT OWN RISK</english>
+      <chinese>设为 22027 时，禁用 IO 安全机制。警告：启用此旁路开关须自行承担风险。</chinese>
+      <options>0 22027</options>
+    </param>
+    <param name="CBRK_SUPPLY_CHK" recordSha256="61a6555bc0b761fbb0c0b314ce5945ad03ec8e921fe6ad70c4dd43ab57041d14" units="">
+      <english>Setting this parameter to 894281 will disable the power valid checks in the commander. WARNING: ENABLING THIS CIRCUIT BREAKER IS AT OWN RISK</english>
+      <chinese>设为 894281 时，禁用 commander 的电源有效性检查。警告：启用此旁路开关须自行承担风险。</chinese>
+      <options>0 894281</options>
+    </param>
+    <param name="CBRK_USB_CHK" recordSha256="98636b1f1db0ca2e5374aa5a7c176ada2d5a79c01c6f1dab440ae0921e250e30" units="">
+      <english>Setting this parameter to 197848 will disable the USB connected checks in the commander, setting it to 0 keeps them enabled (recommended). We are generally recommending to not fly with the USB link connected and production vehicles should set this parameter to zero to prevent users from flying USB powered. However, for R&amp;D purposes it has proven over the years to work just fine.</english>
+      <chinese>设为 197848 时，禁用 commander 的 USB 连接检查；设为 0 则保持检查启用（推荐）。通常不建议在连接 USB 时飞行；正式使用的飞行器应设为 0，防止用户依靠 USB 供电飞行。不过原说明也指出，多年的研发使用中，这种连接方式可以正常工作。</chinese>
+      <options>0 197848</options>
+    </param>
+    <param name="CBRK_VTOLARMING" recordSha256="8773e9780583a554113b06be0959672a2f2c8a944a6c5031fbef5d268093bcc4" units="">
+      <english>Setting this parameter to 159753 will enable arming in fixed-wing mode for VTOLs. WARNING: ENABLING THIS CIRCUIT BREAKER IS AT OWN RISK</english>
+      <chinese>设为 159753 时，允许垂直起降机在固定翼模式解锁。警告：启用此旁路开关须自行承担风险。</chinese>
+      <options>0 159753</options>
+    </param>
+    <param name="SYS_FAILURE_EN" recordSha256="7c0eafc66de663ea0cbfe622f1504018ae6e7a06bcf3c88e69a913724c0c429e" units="">
+      <english>If enabled allows MAVLink INJECT_FAILURE commands. WARNING: the failures can easily cause crashes and are to be used with caution!</english>
+      <chinese>启用后允许 MAVLink INJECT_FAILURE 命令。警告：注入的故障很容易导致坠机，必须谨慎使用。</chinese>
+      <options />
+    </param>
   </release>
   <release tag="v1.12.3" git="2e8918da66af37922ededee1cc2d2efffec4cfb2" target="px4_fmu-v6x_default" versionCode="17564671" vendorId="12677" productId="53" boardVersion="53" generalCrc="1565369812" parameterCrc="3919779478" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.12.3/px4_fmu-v6x_default.px4" metadataSha256="1bbd605e331f7a5f0cf79cc1f57c4a788f9ab1bb62861ccdce7bab553753a7dc">
     <param name="BAT1_CAPACITY" recordSha256="b510f100d22a03a8d6560e7941b25eaa6ac766d8bc41ad689ad31b8513a71b31" units="mAh">
@@ -250725,6 +250775,31 @@ bit 2: Offboard</options>
     <param name="SYS_HAS_GPS" recordSha256="7dccf25d666cf38d65e11cfed82059cbfe49e0e5aa332491e7bae627f042e29f" units="">
       <english>Disable this if the system has no GPS. If disabled, the sensors hub will not process sensor_gps, and GPS will not be available for the rest of the system.</english>
       <chinese>标识系统是否配备 GPS。禁用时传感器中枢不处理 sensor_gps，系统无法使用 GPS。</chinese>
+      <options />
+    </param>
+    <param name="CBRK_IO_SAFETY" recordSha256="f1c510b9523a04c8f0e40ff11a81c89a584eea772cf1d305c9c74641f2ca4047" units="">
+      <english>Setting this parameter to 22027 will disable IO safety. WARNING: ENABLING THIS CIRCUIT BREAKER IS AT OWN RISK</english>
+      <chinese>设为 22027 时，禁用 IO 安全机制。警告：启用此旁路开关须自行承担风险。</chinese>
+      <options>0 22027</options>
+    </param>
+    <param name="CBRK_SUPPLY_CHK" recordSha256="61a6555bc0b761fbb0c0b314ce5945ad03ec8e921fe6ad70c4dd43ab57041d14" units="">
+      <english>Setting this parameter to 894281 will disable the power valid checks in the commander. WARNING: ENABLING THIS CIRCUIT BREAKER IS AT OWN RISK</english>
+      <chinese>设为 894281 时，禁用 commander 的电源有效性检查。警告：启用此旁路开关须自行承担风险。</chinese>
+      <options>0 894281</options>
+    </param>
+    <param name="CBRK_USB_CHK" recordSha256="98636b1f1db0ca2e5374aa5a7c176ada2d5a79c01c6f1dab440ae0921e250e30" units="">
+      <english>Setting this parameter to 197848 will disable the USB connected checks in the commander, setting it to 0 keeps them enabled (recommended). We are generally recommending to not fly with the USB link connected and production vehicles should set this parameter to zero to prevent users from flying USB powered. However, for R&amp;D purposes it has proven over the years to work just fine.</english>
+      <chinese>设为 197848 时，禁用 commander 的 USB 连接检查；设为 0 则保持检查启用（推荐）。通常不建议在连接 USB 时飞行；正式使用的飞行器应设为 0，防止用户依靠 USB 供电飞行。不过原说明也指出，多年的研发使用中，这种连接方式可以正常工作。</chinese>
+      <options>0 197848</options>
+    </param>
+    <param name="CBRK_VTOLARMING" recordSha256="8773e9780583a554113b06be0959672a2f2c8a944a6c5031fbef5d268093bcc4" units="">
+      <english>Setting this parameter to 159753 will enable arming in fixed-wing mode for VTOLs. WARNING: ENABLING THIS CIRCUIT BREAKER IS AT OWN RISK</english>
+      <chinese>设为 159753 时，允许垂直起降机在固定翼模式解锁。警告：启用此旁路开关须自行承担风险。</chinese>
+      <options>0 159753</options>
+    </param>
+    <param name="SYS_FAILURE_EN" recordSha256="7c0eafc66de663ea0cbfe622f1504018ae6e7a06bcf3c88e69a913724c0c429e" units="">
+      <english>If enabled allows MAVLink INJECT_FAILURE commands. WARNING: the failures can easily cause crashes and are to be used with caution!</english>
+      <chinese>启用后允许 MAVLink INJECT_FAILURE 命令。警告：注入的故障很容易导致坠机，必须谨慎使用。</chinese>
       <options />
     </param>
   </release>

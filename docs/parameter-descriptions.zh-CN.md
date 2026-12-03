@@ -108,6 +108,12 @@ Copter 4.2.0–4.2.3、Plane／QuadPlane 4.2.0–4.2.2 和 Rover 4.2.0–4.2.2 �
 
 Copter 4.1.0–4.1.5、Plane／QuadPlane 4.1.2–4.1.6、Rover 4.1.0–4.1.4 和 Sub 4.1.0 增加 486 条只读诊断说明。各条复用同机型原英文和完整记录指纹一致的已审译文。可写入清零的 `STAT_RESET` 保留英文。Plane 4.1.0／4.1.1 缺少正式版本 PDEF 索引条目，Sub 4.1.1 的 PDEF 源码标签与正式发布构建不一致，这三个版本沿用现有英文路径。
 
+### ArduPilot 模拟器的固定源码说明
+
+Windows Stable/Beta 的 ArduPilot 4.7.3 使用已发布模拟器构建 `7881f752`。Windows 和 Linux 的 4.8.0-dev 分别匹配 `fe7540b4`、`373b86e8`。每个构建的参数文档由对应提交的原版生成器和校验过的输入生成，分别保留 Copter、Plane 和 Rover 的完整记录。Heli 使用其构建对应的 Copter 共用文档。主组件报告的版本类型和构建指纹须同时匹配，方可读取本地资源。[Windows Stable/Beta 源码](https://github.com/ArduPilot/ardupilot/tree/7881f7523ec89641bd8b12da40573f7bf38ea9d1) · [Windows Dev 源码](https://github.com/ArduPilot/ardupilot/tree/fe7540b4117ba6d4a7e56a2fa1969888643f27c3) · [Linux Dev 源码](https://github.com/ArduPilot/ardupilot/tree/373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a)
+
+九份原文档共含 53,549 条发布记录，其中 41,274 条同机型、同字段、同完整指纹的记录复用既有审阅译文。重复定义和未匹配字段继续显示原英文。固定模拟器目录作为单独资源保留每文档现有限制，未登记的身份仍沿用原说明入口。[模拟器资源](../localization/parameters/simulator-first-batch.xml) · [生成脚本](../scripts/localization/build_simulator_parameter_catalog.py)
+
 ### PX4 分版参数说明
 
 参数页使用当前主飞控组件已经收到的固件版本、构建指纹、厂商和板卡身份，以及组件元数据地址与完整 CRC 匹配官方板包。中文说明按对应板包的完整参数记录登记，并显示原英文、单位、范围和选项顺序。身份不足、构建不符或记录尚未审核时，显示现有英文说明。

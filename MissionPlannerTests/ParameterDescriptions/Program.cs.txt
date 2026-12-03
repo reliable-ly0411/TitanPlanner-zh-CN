@@ -4166,6 +4166,63 @@ internal static class Program
         }
     }
 
+    private static async Task CheckSimulatorParameterHelp()
+    {
+        var stable = new Version(4, 7, 3, 255);
+        var development = new Version(4, 8, 0, 0);
+        var official = Resource("official");
+        var simulator = Resource("simulator");
+        var networkCalls = 0;
+        var store = new ParameterDescriptionStore("unused", official, (uri, token) =>
+        {
+            networkCalls++;
+            throw new InvalidOperationException("Pinned simulator metadata must be loaded locally.");
+        }, null, simulator);
+        var catalog = new ParameterDescriptionCatalog(Resource("zh-CN"));
+
+        var windowsStable = store.IdentifyFirmware("ArduCopter2", "ArduCopter V4.7.3 (7881f752)",
+            stable, Bytes("7881f752"), true);
+        var snapshot = store.Bundled(windowsStable);
+        Check(snapshot?.MatchesReportedBuild == true && snapshot.Context.Version == "4.7.3" &&
+            snapshot.GitSha == "7881f7523ec89641bd8b12da40573f7bf38ea9d1", "Windows stable simulator uses its own fixed source");
+        var boot = catalog.Present(snapshot, "STAT_BOOTCNT", true);
+        Check(boot.SearchText.Contains("累计启动次数") && boot.Source.Contains("simulator-from-source"),
+            "simulator description uses reviewed Chinese and reports the fixed source");
+        var orientation = catalog.Present(snapshot, "AHRS_ORIENTATION", true);
+        Check(orientation != null && !orientation.Description.Contains("中文说明："),
+            "simulator fields without a matching complete reviewed record keep English");
+        Check(ReferenceEquals(snapshot, await store.LoadAsync(windowsStable)) && networkCalls == 0,
+            "a verified simulator entry remains local and does not refresh the stable-server cache");
+
+        var winDev = store.IdentifyFirmware("ArduCopter2", "ArduCopter V4.8.0-dev (fe7540b4)",
+            development, Bytes("fe7540b4"), true);
+        var linuxDev = store.IdentifyFirmware("ArduCopter2", "ArduCopter V4.8.0-dev (373b86e8)",
+            development, Bytes("373b86e8"), true);
+        var winSnapshot = store.Bundled(winDev);
+        var linuxSnapshot = store.Bundled(linuxDev);
+        Check(winSnapshot?.MatchesReportedBuild == true && linuxSnapshot?.MatchesReportedBuild == true &&
+            winSnapshot.Context.Version == linuxSnapshot.Context.Version && winSnapshot.GitSha != linuxSnapshot.GitSha &&
+            winSnapshot.SourceSha256 != linuxSnapshot.SourceSha256, "simulator cache distinguishes equal versions from different builds");
+        Check(catalog.Present(winSnapshot, "FS_THR_ENABLE", true)?.Description.Contains("中文说明：") == false &&
+            catalog.Present(linuxSnapshot, "FS_THR_ENABLE", true)?.Description.Contains("中文说明：") == true,
+            "same-version simulator builds do not borrow a translation from a changed record");
+        var plane = store.IdentifyFirmware("ArduPlane", null, development, Bytes("373b86e8"), true);
+        var rover = store.IdentifyFirmware("ArduRover", null, stable, Bytes("7881f752"), true);
+        Check(catalog.Present(store.Bundled(plane), "STAT_RUNTIME", true).SearchText.Contains("累计运行时间") &&
+            catalog.Present(store.Bundled(rover), "STAT_BOOTCNT", true).SearchText.Contains("飞控板"),
+            "Plane and Rover use the matching vehicle group for their fixed simulator build");
+
+        Check(store.IdentifyFirmware("ArduCopter2", null, development, Bytes("fe7540b4"), false) == null &&
+            store.IdentifyFirmware("ArduCopter2", null, development, Bytes("fe7540b5"), true) == null &&
+            store.IdentifyFirmware("ArduCopter2", null, new Version(4, 8, 0, 192), Bytes("fe7540b4"), true) == null &&
+            store.IdentifyFirmware("ArduCopter2", "ArduPlane V4.8.0-dev (fe7540b4)", development, Bytes("fe7540b4"), true) == null,
+            "unverified component, build, release type and family cannot use simulator notes");
+        var hardware = store.IdentifyFirmware("ArduCopter2", null, stable, Bytes("d9c5097c"), true);
+        var hardwareSnapshot = store.Bundled(hardware);
+        Check(hardwareSnapshot?.MatchesFirmware == true && hardwareSnapshot.Origin == "bundled",
+            "the previous stable ArduPilot registry still handles its own firmware");
+    }
+
     private static void CheckPx4CrossReleaseDescriptionReuse()
     {
         const string uri = "mftp://etc/extras/component_general.json.xz";
@@ -4305,9 +4362,16 @@ internal static class Program
                 radioException.Options == "0 31\nbit 0: Mission\nbit 1: Hold\nbit 2: Offboard" &&
                 old.Present("NAV_RCL_ACT", true).Options.Contains("6: Lockdown"),
                 "historical manual loss help retains its native mask and action enum");
-            Check(old.Present("RC_CHAN_CNT", true) == null &&
-                (old.Present("CBRK_USB_CHK", true) == null) == board112,
-                "unverified legacy consumers and reboot differences do not inherit a translation");
+            var legacyUsb = old.Present("CBRK_USB_CHK", true);
+            Check(old.Present("RC_CHAN_CNT", true) == null && legacyUsb.Options == "0 197848" &&
+                legacyUsb.SearchText.Contains("USB 连接检查") && !legacyUsb.SearchText.Contains("重新启动"),
+                "exact reused safety wording keeps native range and adds no reboot claim");
+            if (board112)
+            {
+                var failureFlag = old.Present("SYS_FAILURE_EN", true);
+                Check(failureFlag.SearchText.Contains("警告") && !failureFlag.Options.Contains("1: Enabled"),
+                    "legacy fault-injection warning does not import the later option labels");
+            }
         }
         var rc2 = catalog.Identify(0x011001c0, new byte[] { 0, 0, 0, 0x79, 0x12, 0x20, 0xcb, 0x94 }, 12677,
             53, 53, uri, 2464412558);
@@ -4360,6 +4424,12 @@ internal static class Program
 
     private static async Task MainAsync(string[] args)
     {
+        if (args.Length == 1 && args[0] == "--simulator-parameter-help")
+        {
+            await CheckSimulatorParameterHelp();
+            Console.WriteLine("ArduPilot simulator parameter help: " + assertions + " assertions passed.");
+            return;
+        }
         if (args.Length == 1 && args[0] == "--px4-official-1150")
         {
             CheckPx4Official1150Help();
@@ -4452,6 +4522,7 @@ internal static class Program
         CheckPx4Official113Help();
         CheckPx4CrossReleaseDescriptionReuse();
         CheckPx4Official1150Help();
+        await CheckSimulatorParameterHelp();
         await CheckOfficial470DisplayHelp(bundled, catalog, bundle, null);
         await CheckOfficial45SeriesHelp(bundled, catalog, bundle, null);
         await CheckOfficial46SeriesHelp(bundled, catalog, bundle, null);
