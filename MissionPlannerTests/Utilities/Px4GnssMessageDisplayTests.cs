@@ -1343,6 +1343,34 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void Px4HistoricalOrdinaryDiagnosticsPreserveReceiverFallback()
+        {
+            const string oldBaud = "Septentrio: Baud rate 9600 is unsupported, falling back to default 230400";
+            const string wrongDefault = "Septentrio: Baud rate 9600 is unsupported, falling back to default 115200";
+            const string supportedBaud = "Septentrio: Baud rate 230400 is unsupported, falling back to default 230400";
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x011002ff, hash: new byte[] { 0, 0, 0, 0xfc, 0x5f, 0x45, 0xf0, 0x54 });
+                replay.CompleteStatusText(oldBaud, MAV_SEVERITY.CRITICAL, 1);
+                replay.CompleteStatusText(wrongDefault, MAV_SEVERITY.CRITICAL, 2);
+                replay.CompleteStatusText(supportedBaud, MAV_SEVERITY.CRITICAL, 3);
+                Assert.AreEqual("Septentrio：不支持波特率 9600，改用默认值 230400", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+                Assert.AreEqual(oldBaud, replay.Receiver.MAVlist[1, 1].cs.messages[0].message);
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010900ff, hash: new byte[] { 0, 0, 0, 0x70, 0x49, 0xcd, 0x48, 0xea });
+                replay.Status("ASPD DATA FAULTY  - stopping use, RTL in 12 sec", MAV_SEVERITY.CRITICAL, 4);
+                replay.CompleteStatusText("[lpe] gps fault 1.23456 1.23456 1.23456 1.23456 1.23456 1.23456", MAV_SEVERITY.CRITICAL, 5);
+                Assert.AreEqual("空速数据异常，已停用该数据，返航延时 12 秒", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+            }
+        }
+
+        [TestMethod]
         public void Px4HistoricalLogPathsRequireTheOriginalStorageFormat()
         {
             const string session = "[logger] file: /fs/microsd/log/sess001/log001.ulg";

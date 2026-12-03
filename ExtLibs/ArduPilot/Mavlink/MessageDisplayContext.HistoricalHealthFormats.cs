@@ -765,6 +765,129 @@ namespace MissionPlanner
                 (6, ExactHistoricalFormat(@"\[logger\] (/fs/microsd/log/(?:sess(?:[0-9]{3}|(?:[1-9][0-9]{3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5]))/log[1-9][0-9]{2}|[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])/(?:[01][0-9]|2[0-3])_[0-5][0-9]_(?:[0-5][0-9]|60))(?:_replayed)?\.ulg[e]?)\t"),
                     "[logger] {0}\t"),
             }),
+            (new uint[]
+            {
+                0x010000, 0x010001,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"\[cmd\] home: (-?(?:(?:[0-9]|[1-8][0-9])\.[0-9]{7}|90\.0000000)), (-?(?:(?:[0-9]|[1-9][0-9]|1[0-7][0-9])\.[0-9]{7}|180\.0000000)), (-?(?:0|[1-9][0-9]*)\.[0-9]{2})"),
+                    "[cmd] home: {0}, {1}, {2}"),
+            }),
+            (new uint[]
+            {
+                0x010000, 0x010001, 0x010100, 0x010101, 0x010102, 0x010103,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"home: (-?(?:(?:[0-9]|[1-8][0-9])\.[0-9]{7}|90\.0000000)), (-?(?:(?:[0-9]|[1-9][0-9]|1[0-7][0-9])\.[0-9]{7}|180\.0000000)), (-?(?:0|[1-9][0-9]*)\.[0-9]{2})"),
+                    "home: {0}, {1}, {2}"),
+            }),
+            (new uint[]
+            {
+                0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301, 0x010303, 0x010304,
+                0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501, 0x010502, 0x010504,
+                0x010505, 0x010602, 0x010603, 0x010604, 0x010605, 0x010700, 0x010701,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"Home position: (-?(?:(?:[0-9]|[1-8][0-9])\.[0-9]{7}|90\.0000000)), (-?(?:(?:[0-9]|[1-9][0-9]|1[0-7][0-9])\.[0-9]{7}|180\.0000000)), (-?(?:0|[1-9][0-9]*)\.[0-9]{2})"),
+                    "Home position: {0}, {1}, {2}"),
+            }),
+            (new uint[]
+            {
+                0x010900, 0x010901, 0x010902, 0x010a00, 0x010a01, 0x010a02,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"ASPD DATA FAULTY  - stopping use, RTL in ([1-9][0-9]{0,3}) sec"),
+                    "ASPD DATA FAULTY  - stopping use, RTL in {0} sec"),
+                (2, ExactHistoricalFormat(@"ASPD DATA MISSING - stopping use, RTL in ([1-9][0-9]{0,3}) sec"),
+                    "ASPD DATA MISSING - stopping use, RTL in {0} sec"),
+            }),
+            (new uint[]
+            {
+                0x010c00, 0x010c01, 0x010c02, 0x010c03, 0x010d00, 0x010d01, 0x010d02, 0x010d03,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"Preflight Advice: Accel ([0-3]) inconsistent - Check Cal"),
+                    "Preflight Advice: Accel {0} inconsistent - Check Cal"),
+            }),
+            (new uint[]
+            {
+                0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002,
+                0x011100, 0x011200,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"Septentrio: Baud rate ((?!(?:0|38400|57600|115200|230400|460800|500000|576000|921600|1000000|1500000) is unsupported)(?:0|-?[1-9][0-9]{0,9})) is unsupported, falling back to default (230400)"),
+                    "Septentrio: Baud rate {0} is unsupported, falling back to default {1}"),
+            }),
+            (new uint[]
+            {
+                0x010f04, 0x011002,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"Preflight Fail: Accel ([0-3]) inconsistent - check cal"),
+                    "Preflight Fail: Accel {0} inconsistent - check cal"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: Accel ([0-3]) uncalibrated"),
+                    "Preflight Fail: Accel {0} uncalibrated"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: Accel Sensor ([0-3]) missing"),
+                    "Preflight Fail: Accel Sensor {0} missing"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: Compass ([0-3]) fault"),
+                    "Preflight Fail: Compass {0} fault"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: Compass ([0-3]) uncalibrated"),
+                    "Preflight Fail: Compass {0} uncalibrated"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: Compass Sensor ([0-3]) missing"),
+                    "Preflight Fail: Compass Sensor {0} missing"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: Compasses ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))° inconsistent"),
+                    "Preflight Fail: Compasses {0}° inconsistent"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: Found (0) compass \(required: (1)\)"),
+                    "Preflight Fail: Found {0} compass (required: {1})"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: Found (0) compass \(required: (2)\)"),
+                    "Preflight Fail: Found {0} compass (required: {1})"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: Found (0) compass \(required: (3)\)"),
+                    "Preflight Fail: Found {0} compass (required: {1})"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: Found (0) compass \(required: (4)\)"),
+                    "Preflight Fail: Found {0} compass (required: {1})"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: Found (1) compass \(required: (2)\)"),
+                    "Preflight Fail: Found {0} compass (required: {1})"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: Found (1) compass \(required: (3)\)"),
+                    "Preflight Fail: Found {0} compass (required: {1})"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: Found (1) compass \(required: (4)\)"),
+                    "Preflight Fail: Found {0} compass (required: {1})"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: Found (2) compass \(required: (3)\)"),
+                    "Preflight Fail: Found {0} compass (required: {1})"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: Found (2) compass \(required: (4)\)"),
+                    "Preflight Fail: Found {0} compass (required: {1})"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: Found (3) compass \(required: (4)\)"),
+                    "Preflight Fail: Found {0} compass (required: {1})"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: Gyro ([0-3]) inconsistent - check cal"),
+                    "Preflight Fail: Gyro {0} inconsistent - check cal"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: Gyro ([0-3]) uncalibrated"),
+                    "Preflight Fail: Gyro {0} uncalibrated"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: Gyro Sensor ([0-3]) missing"),
+                    "Preflight Fail: Gyro Sensor {0} missing"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: No valid data from Accel ([0-3])"),
+                    "Preflight Fail: No valid data from Accel {0}"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: No valid data from Baro ([0-3])"),
+                    "Preflight Fail: No valid data from Baro {0}"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: No valid data from Compass ([0-3])"),
+                    "Preflight Fail: No valid data from Compass {0}"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: No valid data from Gyro ([0-3])"),
+                    "Preflight Fail: No valid data from Gyro {0}"),
+                (2, ExactHistoricalFormat(@"Preflight Fail: barometer ([0-3]) missing"),
+                    "Preflight Fail: barometer {0} missing"),
+            }),
+            (new uint[]
+            {
+                0x011200,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"Motor failure: Motor ((?:[1-9]|1[0-2])) overcurrent detected"),
+                    "Motor failure: Motor {0} overcurrent detected"),
+                (2, ExactHistoricalFormat(@"Motor failure: Motor ((?:[1-9]|1[0-2])) undercurrent detected"),
+                    "Motor failure: Motor {0} undercurrent detected"),
+                (4, ExactHistoricalFormat(@"CAN node (10[0-5]) blocked by MAV camera \(reassign ID\)\t"),
+                    "CAN node {0} blocked by MAV camera (reassign ID)\t"),
+                (4, ExactHistoricalFormat(@"MAVLink signing: SETUP_SIGNING for ((?:[0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]))/((?:[0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])) not forwarded"),
+                    "MAVLink signing: SETUP_SIGNING for {0}/{1} not forwarded"),
+            }),
         };
 
         private static Regex ExactHistoricalFormat(string pattern)

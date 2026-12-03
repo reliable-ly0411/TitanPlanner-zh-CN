@@ -860,6 +860,134 @@ namespace MissionPlanner
                 (6, "Landing detected"),
                 (6, "Takeoff detected"));
 
+            Add(new uint[]
+            {
+                0x010900, 0x010901, 0x010902, 0x010a00, 0x010a01, 0x010a02,
+            },
+                (2, "ASPD DATA FAULTY "),
+                (2, "ASPD DATA FAULTY   - stopping use"),
+                (2, "ASPD DATA FAULTY  - stopping use"),
+                (2, "ASPD DATA FAULTY  - stopping use and returning"),
+                (2, "ASPD DATA FAULTY  - stopping use, return failed"),
+                (2, "ASPD DATA MISSING"),
+                (2, "ASPD DATA MISSING  - stopping use"),
+                (2, "ASPD DATA MISSING - stopping use"),
+                (2, "ASPD DATA MISSING - stopping use and returning"),
+                (2, "ASPD DATA MISSING - stopping use, return failed"),
+                (2, "ASPD DATA STILL FAULTY  - return failed"),
+                (2, "ASPD DATA STILL FAULTY  - returning"),
+                (2, "ASPD DATA STILL MISSING - return failed"),
+                (2, "ASPD DATA STILL MISSING - returning"),
+                (6, "ASPD DATA FAULTY "),
+                (6, "ASPD DATA MISSING"));
+
+            Add(new uint[]
+            {
+                0x010c00, 0x010c01, 0x010c02, 0x010c03,
+            },
+                (6, "Armed by RC"),
+                (6, "Armed by RC (switch)"),
+                (6, "Armed by auto preflight disarming"),
+                (6, "Armed by external command"),
+                (6, "Armed by failure detector"),
+                (6, "Armed by internal command"),
+                (6, "Armed by kill-switch"),
+                (6, "Armed by landing"),
+                (6, "Armed by lockdown"),
+                (6, "Armed by safety button"),
+                (6, "Armed by shutdown request"),
+                (6, "Disarmed by RC"),
+                (6, "Disarmed by RC (switch)"),
+                (6, "Disarmed by auto preflight disarming"),
+                (6, "Disarmed by external command"),
+                (6, "Disarmed by failure detector"),
+                (6, "Disarmed by internal command"),
+                (6, "Disarmed by kill-switch"),
+                (6, "Disarmed by landing"),
+                (6, "Disarmed by lockdown"),
+                (6, "Disarmed by safety button"),
+                (6, "Disarmed by shutdown request"));
+
+            Add(new uint[]
+            {
+                0x010d00, 0x010d01, 0x010d02, 0x010d03,
+            },
+                (6, "Armed by safety button\t"),
+                (6, "Disarmed by safety button\t"));
+
+            Add(new uint[]
+            {
+                0x010d00, 0x010d01, 0x010d02, 0x010d03, 0x010e00, 0x010e01, 0x010e02, 0x010e03,
+                0x010e04, 0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04,
+            },
+                (6, "Armed by RC\t"),
+                (6, "Armed by RC (switch)\t"),
+                (6, "Disarmed by RC\t"),
+                (6, "Disarmed by RC (switch)\t"));
+
+            Add(new uint[]
+            {
+                0x010d00, 0x010d01, 0x010d02, 0x010d03, 0x010e00, 0x010e01, 0x010e02, 0x010e03,
+                0x010e04, 0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04, 0x011000, 0x011001,
+                0x011002, 0x011100,
+            },
+                (6, "Armed by RC (button)\t"),
+                (6, "Armed by failure detector\t"),
+                (6, "Armed by lockdown\t"),
+                (6, "Armed by shutdown request\t"),
+                (6, "Disarmed by RC (button)\t"),
+                (6, "Disarmed by failure detector\t"),
+                (6, "Disarmed by lockdown\t"),
+                (6, "Disarmed by shutdown request\t"));
+
+            Add(new uint[]
+            {
+                0x010d00, 0x010d01, 0x010d02, 0x010d03, 0x010e00, 0x010e01, 0x010e02, 0x010e03,
+                0x010e04, 0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04, 0x011000, 0x011001,
+                0x011002, 0x011100, 0x011200,
+            },
+                (6, "Armed by auto preflight disarming\t"),
+                (6, "Armed by external command\t"),
+                (6, "Armed by internal command\t"),
+                (6, "Armed by kill-switch\t"),
+                (6, "Armed by landing\t"),
+                (6, "Disarmed by auto preflight disarming\t"),
+                (6, "Disarmed by external command\t"),
+                (6, "Disarmed by internal command\t"),
+                (6, "Disarmed by kill-switch\t"),
+                (6, "Disarmed by landing\t"));
+
+            Add(new uint[]
+            {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00, 0x010f01, 0x010f02,
+                0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002, 0x011100, 0x011200,
+            },
+                (6, "Armed by failsafe\t"),
+                (6, "Disarmed by failsafe\t"));
+
+            Add(new uint[]
+            {
+                0x011000, 0x011001, 0x011002, 0x011100,
+            },
+                (6, "Armed by Stick gesture\t"),
+                (6, "Disarmed by Stick gesture\t"));
+
+            Add(new uint[]
+            {
+                0x011000, 0x011001, 0x011002, 0x011100, 0x011200,
+            },
+                (6, "Armed by RC switch\t"),
+                (6, "Disarmed by RC switch\t"));
+
+            Add(new uint[]
+            {
+                0x011200,
+            },
+                (6, "Armed by RC button\t"),
+                (6, "Armed by stick gesture\t"),
+                (6, "Disarmed by RC button\t"),
+                (6, "Disarmed by stick gesture\t"));
+
             return result;
 
             void Add(uint[] tags, params (byte Severity, string Raw)[] notices)
@@ -874,8 +1002,13 @@ namespace MissionPlanner
             if (raw == null || state.Heartbeat != Family.Px4 || !IsEarlierPx4DiagnosticSource(state))
                 return null;
 
+            var sourceTag = HistoricalPx4SourceTag(state.Version);
+            // These senders stop at one STATUSTEXT payload and cannot terminate a full field.
+            if (sourceTag < 0x010b00 && StrictUtf8.GetByteCount(raw) >= 50)
+                return null;
+
             if (HistoricalPx4HealthScopes.TryGetValue((severity, raw), out var tags) &&
-                Array.IndexOf(tags, HistoricalPx4SourceTag(state.Version)) >= 0)
+                Array.IndexOf(tags, sourceTag) >= 0)
                 return () => IsEarlierPx4DiagnosticSource(state) ? ReviewedLiteral(raw) : null;
 
             return HistoricalPx4FormattedReplayTranslation(state, raw, severity);

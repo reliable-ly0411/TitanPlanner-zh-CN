@@ -860,6 +860,30 @@
     <value>脚本</value>
     <comment>"ARSPD_TYPE: Scripting"</comment>
   </data>
+  <data name="fc08a654e630aa33a42df256bd53598d374f8d6c13b8485a4fe0edf680e72e2d" xml:space="preserve">
+    <value>空速数据异常</value>
+    <comment>"ASPD DATA FAULTY "</comment>
+  </data>
+  <data name="65d1d772c43da19277436e9ff46c706fdeacaa28d3cf1a3eea4f15748a727a31" xml:space="preserve">
+    <value>空速数据异常，已停用该数据</value>
+    <comment>"ASPD DATA FAULTY   - stopping use"</comment>
+  </data>
+  <data name="27abe32a23cdb9c68055b06a2a30638df98407eeae58a5a1b022bd846d975010" xml:space="preserve">
+    <value>空速数据异常，已停用该数据</value>
+    <comment>"ASPD DATA FAULTY  - stopping use"</comment>
+  </data>
+  <data name="30744f4de575be41ce98347813c310c6952b8c8b52fce7855dde205435b7623a" xml:space="preserve">
+    <value>空速数据异常，已停用该数据并开始返航</value>
+    <comment>"ASPD DATA FAULTY  - stopping use and returning"</comment>
+  </data>
+  <data name="14b458e7e73d260fd276e22f8da996639cfc6d2b734a4e881aee1e93db01e87a" xml:space="preserve">
+    <value>空速数据异常，已停用该数据，返航延时 {0} 秒</value>
+    <comment>"ASPD DATA FAULTY  - stopping use, RTL in {0} sec"</comment>
+  </data>
+  <data name="fecd9e3e470d427cc2ba41b00e351235bcfad9cdf06c6fdd04d8743d6b375677" xml:space="preserve">
+    <value>空速数据异常，已停用该数据，返航失败</value>
+    <comment>"ASPD DATA FAULTY  - stopping use, return failed"</comment>
+  </data>
   <data name="ac981d9fb9967ce0ee33952c64d4f4fc61fc7bff2b3c05c45a34a072396aeed4" xml:space="preserve">
     <value>空速数据正常</value>
     <comment>"ASPD DATA GOOD"</comment>
@@ -867,6 +891,46 @@
   <data name="3db9bc01edc037df162aa460a5adf0afbbbed65d54feae1cf6449a1d3edb32fb" xml:space="preserve">
     <value>空速数据正常，已恢复使用</value>
     <comment>"ASPD DATA GOOD - restarting use"</comment>
+  </data>
+  <data name="b313019ca2f2f80b1f2c9d53ae7800490b9c55317d57c616f3d51fb7d64d8e32" xml:space="preserve">
+    <value>空速数据缺失</value>
+    <comment>"ASPD DATA MISSING"</comment>
+  </data>
+  <data name="87e1dc30a6cb76de43958fb1cba23a53924ad537ba754da51592b7e67c7b4817" xml:space="preserve">
+    <value>空速数据缺失，已停用该数据</value>
+    <comment>"ASPD DATA MISSING  - stopping use"</comment>
+  </data>
+  <data name="2118106fa6451ec3056d2506641a03cc75eb6540a90e2fc3c7a7953102c10bdb" xml:space="preserve">
+    <value>空速数据缺失，已停用该数据</value>
+    <comment>"ASPD DATA MISSING - stopping use"</comment>
+  </data>
+  <data name="809a2ccf43b65c21f684720950e18ce7846b71955d05a8a439e86141ca004628" xml:space="preserve">
+    <value>空速数据缺失，已停用该数据并开始返航</value>
+    <comment>"ASPD DATA MISSING - stopping use and returning"</comment>
+  </data>
+  <data name="c7bff57078c64229d35141450483cafa2fb97a8b0b98711415d9b4f0b665a4fc" xml:space="preserve">
+    <value>空速数据缺失，已停用该数据，返航延时 {0} 秒</value>
+    <comment>"ASPD DATA MISSING - stopping use, RTL in {0} sec"</comment>
+  </data>
+  <data name="4732f361bfd64a4ff262599081148999e04c56fdb0aa99d031dfecbd47dd220a" xml:space="preserve">
+    <value>空速数据缺失，已停用该数据，返航失败</value>
+    <comment>"ASPD DATA MISSING - stopping use, return failed"</comment>
+  </data>
+  <data name="f2789ae7fb71d9d793622f691c55293d26a862fe9f90994dec7d3f1c5edd3773" xml:space="preserve">
+    <value>空速数据仍然异常，返航失败</value>
+    <comment>"ASPD DATA STILL FAULTY  - return failed"</comment>
+  </data>
+  <data name="5db32d7c893e0f92870c93be79830e7ce142dfe2445985c40b73c9fdb37bda45" xml:space="preserve">
+    <value>空速数据仍然异常，正在返航</value>
+    <comment>"ASPD DATA STILL FAULTY  - returning"</comment>
+  </data>
+  <data name="0aae34f73b86ef7058f4f84018626796fbd1090f53c0dc054cc0f3549c52e2d0" xml:space="preserve">
+    <value>空速数据仍然缺失，返航失败</value>
+    <comment>"ASPD DATA STILL MISSING - return failed"</comment>
+  </data>
+  <data name="7cbb592a0bd9e7f7c37363e40f9c13a158a02b93d5794f4e8d3b452a9a5bb977" xml:space="preserve">
+    <value>空速数据仍然缺失，正在返航</value>
+    <comment>"ASPD DATA STILL MISSING - returning"</comment>
   </data>
   <data name="cbd9d99c8c0f85cf54fdf1561b081ac5a07e5ed03c9d3e690327bd13eec09a73" xml:space="preserve">
     <value>着陆后自动上锁</value>
@@ -3757,9 +3821,29 @@
     <value>自动起飞已就绪，纵向加速度 {0} m/s/s，等待 {1} 秒</value>
     <comment>"Armed AUTO, xaccel = {0} m/s/s, waiting {1} sec"</comment>
   </data>
+  <data name="c709b2fb953e215749ef21d951049b5e6c31ffc235c30da0a5fbc0f2dd675711" xml:space="preserve">
+    <value>解锁原因：遥控器</value>
+    <comment>"Armed by RC"</comment>
+  </data>
+  <data name="e725615948ba71b0ac10d6fd86d896738c18c8e31a9ce6eaa5a89fcda4e74987" xml:space="preserve">
+    <value>解锁原因：遥控器</value>
+    <comment>"Armed by RC\t"</comment>
+  </data>
   <data name="245c88d28cfb98d10edd6c261b6de9edf5444918abd2cfcafd991fe4b2c00953" xml:space="preserve">
     <value>因遥控器按钮而解锁</value>
     <comment>"Armed by RC (button)\t"</comment>
+  </data>
+  <data name="f307d907ac745087cf3ca9784ad330b3b7940d4fe4e43f7557cc4111586b66ff" xml:space="preserve">
+    <value>解锁原因：遥控开关</value>
+    <comment>"Armed by RC (switch)"</comment>
+  </data>
+  <data name="6fa4ca1edfb6a81db080a82aba9c40461fe4598df82c3989b1d74a1611d39ecc" xml:space="preserve">
+    <value>解锁原因：遥控开关</value>
+    <comment>"Armed by RC (switch)\t"</comment>
+  </data>
+  <data name="c3f7ff6a5aae8d8a0d83a8ae98dba68c8b621b6d27741e7c7b6c8bd2067dad18" xml:space="preserve">
+    <value>解锁原因：遥控按钮</value>
+    <comment>"Armed by RC button\t"</comment>
   </data>
   <data name="54cea142e26fdcf1708186df83985ca3b6e8dd08b718ecb6ea0b9dc147d3d95f" xml:space="preserve">
     <value>因遥控器开关而解锁</value>
@@ -3769,17 +3853,89 @@
     <value>因摇杆手势而解锁</value>
     <comment>"Armed by Stick gesture\t"</comment>
   </data>
+  <data name="00935ee7efe839e9896d9e1b43b3228d5c4e7c313c71b517d723325f7d9ea55a" xml:space="preserve">
+    <value>解锁原因：飞行前自动上锁</value>
+    <comment>"Armed by auto preflight disarming"</comment>
+  </data>
+  <data name="ce106a11d37a6e94bca7a9476582be479872fa5a179c6c1bc1b1aa846fd95811" xml:space="preserve">
+    <value>解锁原因：飞行前自动上锁</value>
+    <comment>"Armed by auto preflight disarming\t"</comment>
+  </data>
+  <data name="ff9463aa79139deba46ce2cd14e91d0c03af89cbe9ee5e2f68946b3e6dc06567" xml:space="preserve">
+    <value>解锁原因：外部命令</value>
+    <comment>"Armed by external command"</comment>
+  </data>
   <data name="e4c3aab643674076b97c50bc8bd5a67d590cbdcd76ae6a7c5a41bb3ca8ad0eb6" xml:space="preserve">
     <value>因外部命令而解锁</value>
     <comment>"Armed by external command\t"</comment>
+  </data>
+  <data name="6c8d07c981aa20bdbb84a8430dcaa28d55d3d9caa2ec5cecf8876e7804b3090e" xml:space="preserve">
+    <value>解锁原因：失效保护</value>
+    <comment>"Armed by failsafe\t"</comment>
+  </data>
+  <data name="51395788753a5ad74af07e5ab90f3f1078f6ef00a6644da7b0b608df9e5f781a" xml:space="preserve">
+    <value>解锁原因：故障检测</value>
+    <comment>"Armed by failure detector"</comment>
+  </data>
+  <data name="6d6791a8fcef01774f797e55fa7c09ebabe13a176978c20ee7e4aecdf6bae12d" xml:space="preserve">
+    <value>解锁原因：故障检测</value>
+    <comment>"Armed by failure detector\t"</comment>
+  </data>
+  <data name="96a9d9219133e732365cb4caa3f43b3abdb812d7df474f47dba3cf067f1170db" xml:space="preserve">
+    <value>解锁原因：内部命令</value>
+    <comment>"Armed by internal command"</comment>
   </data>
   <data name="6947222bd040bfad5ecae9ee3a7450cf74ac466665c22f32c8e1c5def0f6b9fe" xml:space="preserve">
     <value>因内部命令而解锁</value>
     <comment>"Armed by internal command\t"</comment>
   </data>
+  <data name="53457f9b26c8aacabca3af6a4fd89a8b21dbc262c903eddd6b08031dd6df5cb6" xml:space="preserve">
+    <value>解锁原因：紧急停止开关</value>
+    <comment>"Armed by kill-switch"</comment>
+  </data>
+  <data name="6ed52b41bc3a635e903ffcfe7cb70bb444739cd2682eaf56220a6aa2f8e26b71" xml:space="preserve">
+    <value>解锁原因：紧急停止开关</value>
+    <comment>"Armed by kill-switch\t"</comment>
+  </data>
+  <data name="056bccd8793edf07af9027fc8ba26f1a2fb0d4043152415c9c70d69217401f46" xml:space="preserve">
+    <value>解锁原因：检测到着陆</value>
+    <comment>"Armed by landing"</comment>
+  </data>
+  <data name="c2c069add370f246218f6184da6ef4372f51051467518f2e418148c9d29143da" xml:space="preserve">
+    <value>解锁原因：检测到着陆</value>
+    <comment>"Armed by landing\t"</comment>
+  </data>
+  <data name="a1a8823d4818ffbd8509c15154c22485c453294a879ea92b9b17aa812067d7f8" xml:space="preserve">
+    <value>解锁原因：锁定保护</value>
+    <comment>"Armed by lockdown"</comment>
+  </data>
+  <data name="a6931f5710a89e0d7950fa11a9f8ba647fa5fe1ecf0cc40ad5dba23f78bcefc7" xml:space="preserve">
+    <value>解锁原因：锁定保护</value>
+    <comment>"Armed by lockdown\t"</comment>
+  </data>
   <data name="36979d74cc3c743de111087ffae3611801a902f3c9504a5b024eae09dd17a859" xml:space="preserve">
     <value>因任务启动而解锁</value>
     <comment>"Armed by mission start\t"</comment>
+  </data>
+  <data name="2ce09559f6a93c9c2f78414e0a9a76403971467978f9689152f711c8bd56b3ad" xml:space="preserve">
+    <value>解锁原因：安全按钮</value>
+    <comment>"Armed by safety button"</comment>
+  </data>
+  <data name="83d622aaa63160c7479d1753e1cec66ff5af3271505e78ad58e41261320a0f02" xml:space="preserve">
+    <value>解锁原因：安全按钮</value>
+    <comment>"Armed by safety button\t"</comment>
+  </data>
+  <data name="e66eab712af2b8128e66a6a2acdacfd23e2b41cbde114c4c63e5b1a3010c4c26" xml:space="preserve">
+    <value>解锁原因：关机请求</value>
+    <comment>"Armed by shutdown request"</comment>
+  </data>
+  <data name="b054a5766dc0a1f9d333835cc6cec00688a5f78e7520d0b087a71eabc4621d8a" xml:space="preserve">
+    <value>解锁原因：关机请求</value>
+    <comment>"Armed by shutdown request\t"</comment>
+  </data>
+  <data name="892d04c9ca92f900f54d870118f081e72ea944ac0ebd7bb52c8732f2a6236df8" xml:space="preserve">
+    <value>解锁原因：摇杆手势</value>
+    <comment>"Armed by stick gesture\t"</comment>
   </data>
   <data name="56530ad185a6f253ee56bdcc5698ab188e172754762760a010dcc83752d3267c" xml:space="preserve">
     <value>拒绝解锁：手动油门不为零。</value>
@@ -5635,6 +5791,10 @@
   <data name="07be0313615e6f6d50dd45a4f905f6144f12eafd256f628cb3aab8bf8c99c03f" xml:space="preserve">
     <value>提取 CAN 日志</value>
     <comment>"CAN Log Extract"</comment>
+  </data>
+  <data name="ad84a654f36ed50778b11120a274726a01ad1005c68cb45bede614fbbe44c194" xml:space="preserve">
+    <value>CAN 节点 {0} 与 MAVLink 相机编号冲突，请重新分配编号</value>
+    <comment>"CAN node {0} blocked by MAV camera (reassign ID)\t"</comment>
   </data>
   <data name="f68d6d1b786baf717754b122db3cdf57b8f665c2067db6234bec4cc29bab6904" xml:space="preserve">
     <value>Here3+/4 CAN 透传</value>
@@ -7625,9 +7785,29 @@ Ctrl+O 从文件加载</value>
     <value>已锁定</value>
     <comment>"Disarmed"</comment>
   </data>
+  <data name="2c8729bcccfea41155646e9fafed0defb6e548c6b15769ef60d7dfc18abdf336" xml:space="preserve">
+    <value>上锁原因：遥控器</value>
+    <comment>"Disarmed by RC"</comment>
+  </data>
+  <data name="4d42d6d6655c2e1e2bfbbc8ebd33dee9b2bcf2439ae6138a004e2331cef284b2" xml:space="preserve">
+    <value>上锁原因：遥控器</value>
+    <comment>"Disarmed by RC\t"</comment>
+  </data>
   <data name="711a59562cb540e00750bd04dce0ee07ec380318e88081ffd9287950aaa10773" xml:space="preserve">
     <value>因遥控器按钮而上锁</value>
     <comment>"Disarmed by RC (button)\t"</comment>
+  </data>
+  <data name="0633b8d2be6ec71bdde1c07cc4ddc042782f34d149dfcd5aed01a49ab06ffc0c" xml:space="preserve">
+    <value>上锁原因：遥控开关</value>
+    <comment>"Disarmed by RC (switch)"</comment>
+  </data>
+  <data name="8c6e9621a5e88c43a768fc3b799b57c0591f283e6f7351fba5ca262c54b69f60" xml:space="preserve">
+    <value>上锁原因：遥控开关</value>
+    <comment>"Disarmed by RC (switch)\t"</comment>
+  </data>
+  <data name="784d9ab56fc29dc6291bb61dfd01aebf4ceab13d8edb8285d1b95b9773748f21" xml:space="preserve">
+    <value>上锁原因：遥控按钮</value>
+    <comment>"Disarmed by RC button\t"</comment>
   </data>
   <data name="3d819834f161806f071db4729ed08f7c147482f6e4e1ca7602e687216e1b0d6b" xml:space="preserve">
     <value>因遥控器开关而上锁</value>
@@ -7637,9 +7817,17 @@ Ctrl+O 从文件加载</value>
     <value>因摇杆手势而上锁</value>
     <comment>"Disarmed by Stick gesture\t"</comment>
   </data>
+  <data name="b60e4cad1417cb55d4d507836108252d65720f37de9b15f3b23eb589cc6f4519" xml:space="preserve">
+    <value>上锁原因：飞行前自动上锁</value>
+    <comment>"Disarmed by auto preflight disarming"</comment>
+  </data>
   <data name="0d387865288e192f27502d1a368a56d4fed86ce58da477c03b7ba64502932f92" xml:space="preserve">
     <value>因预检自动上锁而上锁</value>
     <comment>"Disarmed by auto preflight disarming\t"</comment>
+  </data>
+  <data name="fa944e0287a46b80922de4ae17836d054c5dad42d23036916997071bd518f3e7" xml:space="preserve">
+    <value>上锁原因：外部命令</value>
+    <comment>"Disarmed by external command"</comment>
   </data>
   <data name="94b0a7c8947a47c3b7fc65feffc66838259bd537f559f4d3e2e8a439b6b1e7bc" xml:space="preserve">
     <value>因外部命令而上锁</value>
@@ -7649,21 +7837,65 @@ Ctrl+O 从文件加载</value>
     <value>因失效保护而上锁</value>
     <comment>"Disarmed by failsafe\t"</comment>
   </data>
+  <data name="2e91f5365b1cbc6daff9c1779f50767d108b9d507a1d308b8444bd2f419ecb95" xml:space="preserve">
+    <value>上锁原因：故障检测</value>
+    <comment>"Disarmed by failure detector"</comment>
+  </data>
+  <data name="9034812fdbc877f034859c6786fec32f2552bd2198538205c3f348d6b420408f" xml:space="preserve">
+    <value>上锁原因：故障检测</value>
+    <comment>"Disarmed by failure detector\t"</comment>
+  </data>
+  <data name="c0877e27997bdefacb1cefc12804067aa2709b8c27dcef6713f13e776a6a8853" xml:space="preserve">
+    <value>上锁原因：内部命令</value>
+    <comment>"Disarmed by internal command"</comment>
+  </data>
   <data name="56cccc3e45f59579e6df5faf260743e66c43ea7e55a7101911c1630d73064025" xml:space="preserve">
     <value>因内部命令而上锁</value>
     <comment>"Disarmed by internal command\t"</comment>
+  </data>
+  <data name="91af151f48c4026d0f3158e0d3fc1d2d01528cd6278a1e12f08e6b0660e9eaca" xml:space="preserve">
+    <value>上锁原因：紧急停止开关</value>
+    <comment>"Disarmed by kill-switch"</comment>
   </data>
   <data name="7d39ce85df489d11104282dcc5c6d7f8922a3b3dc6f3ce95aa8dd284bbb8f76e" xml:space="preserve">
     <value>因电机急停开关而上锁</value>
     <comment>"Disarmed by kill-switch\t"</comment>
   </data>
+  <data name="fd66121c45b9fb943a1ebd1977e708f3caa4fc73683e69c084365d90dffd6cf5" xml:space="preserve">
+    <value>上锁原因：检测到着陆</value>
+    <comment>"Disarmed by landing"</comment>
+  </data>
   <data name="a5b89410c6a9208b2363f1759d1f483e59e0aab7d2e3a5c6c1e31d19ffc48b39" xml:space="preserve">
     <value>因着陆而上锁</value>
     <comment>"Disarmed by landing\t"</comment>
   </data>
+  <data name="0141cadda9cbda2a3e5d55af95ef97238310259a10dfe2b225bafff4a4d0bc38" xml:space="preserve">
+    <value>上锁原因：锁定保护</value>
+    <comment>"Disarmed by lockdown"</comment>
+  </data>
   <data name="62ebbb444e45894c915520c0b5c54f18bde7bc1974a6e993f784f548170a4404" xml:space="preserve">
     <value>因锁定状态而上锁</value>
     <comment>"Disarmed by lockdown\t"</comment>
+  </data>
+  <data name="51a8081c9d8a39d0508bad62c46ae1043e13eba498751d29932231cd6d8ea87a" xml:space="preserve">
+    <value>上锁原因：安全按钮</value>
+    <comment>"Disarmed by safety button"</comment>
+  </data>
+  <data name="208660697face2864fd2594eb300413dc87335a08a164e39cf84ae6234251812" xml:space="preserve">
+    <value>上锁原因：安全按钮</value>
+    <comment>"Disarmed by safety button\t"</comment>
+  </data>
+  <data name="e0f9924813b848eed6864b2fcc151f84c43210bbb530f70dcd1d1f9ba3dc813a" xml:space="preserve">
+    <value>上锁原因：关机请求</value>
+    <comment>"Disarmed by shutdown request"</comment>
+  </data>
+  <data name="410affb854d8de61da21affd29d827f35f68f19388e7e4ff3f07b305fbb91b7e" xml:space="preserve">
+    <value>上锁原因：关机请求</value>
+    <comment>"Disarmed by shutdown request\t"</comment>
+  </data>
+  <data name="aed3b73880514e9e0d689ed5fb132e01cffa96d086b505abe648412b393db392" xml:space="preserve">
+    <value>上锁原因：摇杆手势</value>
+    <comment>"Disarmed by stick gesture\t"</comment>
   </data>
   <data name="08fea8ebc679b6a18381655c4860bef96664b9d81b2f35eb7375859ef73344dd" xml:space="preserve">
     <value>拒绝上锁：飞行器尚未着陆</value>
@@ -13485,6 +13717,10 @@ Ctrl+O 从文件加载</value>
     <value>返航点高度</value>
     <comment>"Home location altitude"</comment>
   </data>
+  <data name="32ea105a3a419f0321abb981e0bec69bf327ec01538b2b03256a29d99f656348" xml:space="preserve">
+    <value>HOME 点：纬度 {0}，经度 {1}，高度 {2} m</value>
+    <comment>"Home position: {0}, {1}, {2}"</comment>
+  </data>
   <data name="b3cd46aff2c492fe410fc7b8f6b8357325a543cf659628fb9680dc5db0daf244" xml:space="preserve">
     <value>距地平线距离 (dist)</value>
     <comment>"Horizon Dist (dist)"</comment>
@@ -15195,6 +15431,10 @@ Ctrl+O 从文件加载</value>
   <data name="2aadef5029b17506a77157a5e3d43eccc59585effb0c3675aa749ff38fef072d" xml:space="preserve">
     <value>MAVLink 签名密钥已接受</value>
     <comment>"MAVLink signing key accepted"</comment>
+  </data>
+  <data name="390295a01904e8877fa751a859472f4794c8ec27a243aa81e3b7cf4384721740" xml:space="preserve">
+    <value>MAVLink 签名：发往 {0}/{1} 的 SETUP_SIGNING 未转发</value>
+    <comment>"MAVLink signing: SETUP_SIGNING for {0}/{1} not forwarded"</comment>
   </data>
   <data name="fcff8d632aea97b0dae45417a2e5ddde9b6cec574796e7bcb5bfa254a78616ca" xml:space="preserve">
     <value>MAVLink 签名：空密钥被拒绝</value>
@@ -19257,6 +19497,14 @@ Ctrl+O 从文件加载</value>
   <data name="e0d4d6973e2517d11758eaeb0db26226cfcc17884a8a085cdd28c082b8995b68" xml:space="preserve">
     <value>电机转向检测完成。</value>
     <comment>"Motor direction detection is complete."</comment>
+  </data>
+  <data name="bbc88bc6f57ba8c584f3f078faef38dd607fd79a044b7bc3578cb0d7964a30d7" xml:space="preserve">
+    <value>电机故障：检测到 {0} 号电机过流</value>
+    <comment>"Motor failure: Motor {0} overcurrent detected"</comment>
+  </data>
+  <data name="f4d706aaee9abe9f4055ac8ac9365f8cd53448e02686991d4dac10ceafce16b6" xml:space="preserve">
+    <value>电机故障：检测到 {0} 号电机电流过低</value>
+    <comment>"Motor failure: Motor {0} undercurrent detected"</comment>
   </data>
   <data name="63b91c7c6ca659db6e874484d160763a5027e9d86fefbd1de22d40a079b70a2a" xml:space="preserve">
     <value>电机测试超时！</value>
@@ -23686,6 +23934,10 @@ VLAN 标记</value>
   <data name="c76bca618f65ebf045725dd374be131034f843e72527929de9713f0acb05c7f0" xml:space="preserve">
     <value>精度：</value>
     <comment>"Precision:"</comment>
+  </data>
+  <data name="c44a7017467e4b0d179359f7a43cb0d697020237eecf42dd18f6611857a6de70" xml:space="preserve">
+    <value>预检提示：加速度计 {0} 读数不一致，请检查校准</value>
+    <comment>"Preflight Advice: Accel {0} inconsistent - Check Cal"</comment>
   </data>
   <data name="bc60777b4c2228b5680f25b07e1649d0c75b33a33273680d1f28e25f859ea720" xml:space="preserve">
     <value>预检提示：加速度计读数不一致，请检查校准</value>
@@ -32908,6 +33160,10 @@ http://www.magnetic-declination.com/</value>
     <value>[cal] {0} 面校准完成，请转到另一面</value>
     <comment>"[cal] {0} side done, rotate to a different side"</comment>
   </data>
+  <data name="c4e68564e83a54a93537a3a4dc97ac208b078d5a8ba28d93be2d090e66d5dd5a" xml:space="preserve">
+    <value>[cmd] HOME 点：纬度 {0}，经度 {1}，高度 {2} m</value>
+    <comment>"[cmd] home: {0}, {1}, {2}"</comment>
+  </data>
   <data name="adcf0f8127b5b520fa252337575254f48519cb5844f7da73cc3221adbd69b888" xml:space="preserve">
     <value>[link;https://discuss.ardupilot.org/tags/stable-release;发行说明]</value>
     <comment>"[link;https://discuss.ardupilot.org/tags/stable-release;Release Notes]"</comment>
@@ -33683,6 +33939,10 @@ http://www.magnetic-declination.com/</value>
   <data name="489282360a0022f4ab2ed060b485a7a16900ece54d56a639a2b5867c6f141533" xml:space="preserve">
     <value>十六进制 MAVLink 解码</value>
     <comment>"hex Mavlink decode"</comment>
+  </data>
+  <data name="6f4c331d1d5cda74d11954bb12773b0f685c0ccbdbcb079ed3fb2bf98af0c8b9" xml:space="preserve">
+    <value>HOME 点：纬度 {0}，经度 {1}，高度 {2} m</value>
+    <comment>"home: {0}, {1}, {2}"</comment>
   </data>
   <data name="e340563d26577fbf93f028aa03cf9c6afe31a2204a5c015b06bd74036f59f3d2" xml:space="preserve">
     <value>悬停油门差值：{0}</value>
