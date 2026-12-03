@@ -337,12 +337,12 @@ namespace MissionPlanner
             return () => IsPx4SystemHealthSource(state) ? translation() : null;
         }
 
-        // The v1.13.0-v1.13.3 Commander checks share these wire spellings and v6X board evidence.
-        private const string Px413AccelRange = "Preflight Fail: Accel Range, hold still on arming";
-        private const string Px413GyroAdviceKey = "Preflight Advice: Gyro {0} inconsistent - Check Cal";
-        private static readonly Regex Px413GyroAdvice = new Regex(
+        // Official v6X builds v1.12.1-v1.12.3 and v1.13.0-v1.13.3 share these Commander wire spellings.
+        private const string Px4LegacyAccelRange = "Preflight Fail: Accel Range, hold still on arming";
+        private const string Px4LegacyGyroAdviceKey = "Preflight Advice: Gyro {0} inconsistent - Check Cal";
+        private static readonly Regex Px4LegacyGyroAdvice = new Regex(
             @"\APreflight Advice: Gyro ([0-3]) inconsistent - Check Cal\z", RegexOptions.CultureInvariant);
-        private static readonly (Regex Pattern, string Key)[] Px413SensorFailures =
+        private static readonly (Regex Pattern, string Key)[] Px4LegacySensorFailures =
         {
             (new Regex(@"\APreflight Fail: Accel Sensor ([0-3]) missing\z", RegexOptions.CultureInvariant), "Preflight Fail: Accel Sensor {0} missing"),
             (new Regex(@"\APreflight Fail: no valid data from Accel ([0-3])\z", RegexOptions.CultureInvariant), "Preflight Fail: No valid data from Accel {0}"),
@@ -361,7 +361,7 @@ namespace MissionPlanner
             Px4CompassInconsistency,
         };
 
-        private static Func<string> Px413SensorReplayTranslation(State state, string raw, byte severity)
+        private static Func<string> Px4LegacySensorReplayTranslation(State state, string raw, byte severity)
         {
             if (state.Heartbeat != Family.Px4 || raw == null || !IsEarlierPx4DiagnosticSource(state))
                 return null;
@@ -369,19 +369,19 @@ namespace MissionPlanner
             // The Accel advisory occupies all 50 bytes and this old sender emits no terminal chunk.
             if (severity == (byte)MAVLink.MAV_SEVERITY.INFO)
             {
-                var advice = Px413GyroAdvice.Match(raw);
+                var advice = Px4LegacyGyroAdvice.Match(raw);
                 if (!advice.Success)
                     return null;
-                var translation = ReviewedNumericFormat(Px413GyroAdviceKey, advice);
+                var translation = ReviewedNumericFormat(Px4LegacyGyroAdviceKey, advice);
                 return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
             }
             if (severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL)
                 return null;
 
-            if (raw == Px413AccelRange)
+            if (raw == Px4LegacyAccelRange)
                 return () => IsEarlierPx4DiagnosticSource(state) ? ReviewedLiteral(raw) : null;
 
-            foreach (var rule in Px413SensorFailures)
+            foreach (var rule in Px4LegacySensorFailures)
             {
                 var match = rule.Pattern.Match(raw);
                 if (match.Success)
@@ -423,8 +423,8 @@ namespace MissionPlanner
 
         private static Func<string> Px4StockReplayListTranslation(State state, string raw, byte severity)
         {
-            if (IsPx413SensorRelease(state.Version))
-                return Px413SensorReplayTranslation(state, raw, severity) ??
+            if (IsPx4LegacySensorRelease(state.Version))
+                return Px4LegacySensorReplayTranslation(state, raw, severity) ??
                     Px413DistanceReplayTranslation(state, raw, severity);
 
             if (severity == (byte)MAVLink.MAV_SEVERITY.EMERGENCY)
