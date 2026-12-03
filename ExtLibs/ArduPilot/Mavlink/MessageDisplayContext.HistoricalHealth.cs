@@ -851,12 +851,14 @@ namespace MissionPlanner
 
         private static Func<string> HistoricalPx4HealthReplayTranslation(State state, string raw, byte severity)
         {
-            if (raw == null || state.Heartbeat != Family.Px4 || !IsEarlierPx4DiagnosticSource(state) ||
-                !HistoricalPx4HealthScopes.TryGetValue((severity, raw), out var tags) ||
-                Array.IndexOf(tags, HistoricalPx4SourceTag(state.Version)) < 0)
+            if (raw == null || state.Heartbeat != Family.Px4 || !IsEarlierPx4DiagnosticSource(state))
                 return null;
 
-            return () => IsEarlierPx4DiagnosticSource(state) ? ReviewedLiteral(raw) : null;
+            if (HistoricalPx4HealthScopes.TryGetValue((severity, raw), out var tags) &&
+                Array.IndexOf(tags, HistoricalPx4SourceTag(state.Version)) >= 0)
+                return () => IsEarlierPx4DiagnosticSource(state) ? ReviewedLiteral(raw) : null;
+
+            return HistoricalPx4FormattedReplayTranslation(state, raw, severity);
         }
     }
 }

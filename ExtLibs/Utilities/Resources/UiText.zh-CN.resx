@@ -32500,6 +32500,14 @@ http://www.magnetic-declination.com/</value>
     <value>[blackbox] microSD 卡剩余空间偏低（剩余 {0} MiB）</value>
     <comment>"[blackbox] space on MicroSD low: {0} MiB"</comment>
   </data>
+  <data name="456678c4f961a427c4fe301cb9527b3e93395db7951be2295e99455e014dddca" xml:space="preserve">
+    <value>[blackbox] 记录已停止（丢弃 {0} 条消息）</value>
+    <comment>"[blackbox] stopped ({0} drops)"</comment>
+  </data>
+  <data name="6fb59e9ab8ed8550ffaa0004022cdce0431c39d48da922d769d096951f031c2d" xml:space="preserve">
+    <value>[blackbox] 已写入 {0} 条消息，已跳过 {1} 条</value>
+    <comment>"[blackbox] wrote {0} msgs, skipped {1} msgs"</comment>
+  </data>
   <data name="e61ffda83903a8bda8b2063900179bb12062309679bfb03d392cbb4bb3941b79" xml:space="preserve">
     <value>[cal] 电池已连接</value>
     <comment>"[cal] Battery connected"</comment>
@@ -32508,17 +32516,37 @@ http://www.magnetic-declination.com/</value>
     <value>[cal] 现在请连接电池</value>
     <comment>"[cal] Connect battery now"</comment>
   </data>
+  <data name="c8389a9e5053214840e13715b671f367a46ea32cb0a92097ea27284d0f9700a3" xml:space="preserve">
+    <value>[cal] 请继续转动 {0} 秒</value>
+    <comment>"[cal] Continue rotation for {0} seconds"</comment>
+  </data>
+  <data name="9e3b75fc0a8d5805ab2cc9113f7692e9ed2bb1b9bea6841733725cc6680b3151" xml:space="preserve">
+    <value>[cal] 请施加气压！当前 {0} Pa，要求 50 Pa</value>
+    <comment>"[cal] Create air pressure! (got {0}, wanted: 50 Pa)"</comment>
+  </data>
   <data name="c0f77cbc6e70441f6ca8e6abf37fa6d55e187f9c74263ebf7a8fc78834365085" xml:space="preserve">
     <value>[cal] 现在请施加气流</value>
     <comment>"[cal] Create airflow now"</comment>
+  </data>
+  <data name="5014e97cc3be71de1d724c0c59dfaddcdb8ac216e4edccf53f934020ed81ae08" xml:space="preserve">
+    <value>[cal] 错误：罗盘 {0} 偏移过大</value>
+    <comment>"[cal] ERROR: Excessive offset for mag #{0}"</comment>
   </data>
   <data name="c6f1540cff418244abce5676a1cf1efee200e0ebd0c6b967e9adc10aeed8f7eb" xml:space="preserve">
     <value>[cal] 错误：校准期间检测到移动</value>
     <comment>"[cal] ERROR: Motion during calibration"</comment>
   </data>
+  <data name="4ab9293795f5d6e006080d767cfdeb93e2a9edc5ec997ff9f74f7b9c2b3ee247" xml:space="preserve">
+    <value>[cal] 错误：罗盘 {0} 球面拟合结果为 NaN</value>
+    <comment>"[cal] ERROR: NaN in sphere fit for mag #{0}"</comment>
+  </data>
   <data name="b3b0e026c3738d9af8f72e9494e35170f6b184eee58af9f663091f00c04923b5" xml:space="preserve">
     <value>[cal] 错误：校准计算出错</value>
     <comment>"[cal] ERROR: calibration calculation error"</comment>
+  </data>
+  <data name="c77ddbce9996cbd9936291429b74f07b4c57bf86e70058820a68853182114c29" xml:space="preserve">
+    <value>[cal] 错误：无法读取罗盘 {0} 当前校准值</value>
+    <comment>"[cal] ERROR: failed to get current calibration #{0}"</comment>
   </data>
   <data name="064be1b608b928ade30765c974157bc51b95af98de79d700eab62577cd2c2156" xml:space="preserve">
     <value>[cal] 错误：无法写入偏移参数</value>
@@ -32528,17 +32556,53 @@ http://www.magnetic-declination.com/</value>
     <value>[cal] 错误：姿态无效</value>
     <comment>"[cal] ERROR: invalid orientation"</comment>
   </data>
+  <data name="e5dcf473c037f005ca771d801c51552f7e5d8c0d07adca9765972757b0f0b00b" xml:space="preserve">
+    <value>[cal] 错误：传感器 {0} 缺少数据</value>
+    <comment>"[cal] ERROR: missing data, sensor {0}"</comment>
+  </data>
   <data name="2f7583fbb3840592621dafe61f1a3b3250031738a7079cffd853d6a750110a68" xml:space="preserve">
     <value>[cal] 错误：内存不足</value>
     <comment>"[cal] ERROR: out of memory"</comment>
+  </data>
+  <data name="02ec72c9fe16b2a730b57de799a3a0cf4485a001cf7a1f1b568a9d4d74c041e1" xml:space="preserve">
+    <value>[cal] 错误：无法打开罗盘设备 {0}</value>
+    <comment>"[cal] ERROR: unable to open mag device #{0}"</comment>
   </data>
   <data name="1c5670382cb5e89b53fabfadb18954f34e569280f1ab9e7e67ce1d650058e2d2" xml:space="preserve">
     <value>[cal] 请确保传感器未测到气流</value>
     <comment>"[cal] Ensure sensor is not measuring wind"</comment>
   </data>
+  <data name="e8e336075bf7f9d78299101f93142b8160bd5a0aec0e58ef6fe7787102897418" xml:space="preserve">
+    <value>[cal] 请保持静止，正在测量 {0} 面</value>
+    <comment>"[cal] Hold still, measuring {0} side"</comment>
+  </data>
+  <data name="c18e953e123004563ffc41b0039740322cff32dba4e6440aa4986a3273ae2a1e" xml:space="preserve">
+    <value>[cal] 未找到罗盘 {0}，已中止</value>
+    <comment>"[cal] Mag #{0} not found, abort"</comment>
+  </data>
+  <data name="5e5547c090f9e40396ab45ae088a3a5cfa6eebb31e5a2f778523bb927121d95a" xml:space="preserve">
+    <value>[cal] 偏移量为 {0} Pa</value>
+    <comment>"[cal] Offset of {0} Pascal"</comment>
+  </data>
+  <data name="02f55ed150865e98838d8c3fadf549caa48fbb9191b5f99f0f57d04a7e0da214" xml:space="preserve">
+    <value>[cal] 正压差正常（{0} Pa）</value>
+    <comment>"[cal] Positive pressure: OK ({0} Pa)"</comment>
+  </data>
+  <data name="c0b29945e5887a175c6a324624cc955cf15cbc6cda4aac252c9f844bd2629021" xml:space="preserve">
+    <value>[cal] 已跳过传感器 {0} 的比例校准</value>
+    <comment>"[cal] Skipped scale calibration, sensor {0}"</comment>
+  </data>
   <data name="c0b25e6ebdc48ba1c54e41b2bd505fe0ef4ce2b5edd25f0dec391bdafd9b4ccf" xml:space="preserve">
     <value>[cal] 请对调静压口和动压口！</value>
     <comment>"[cal] Swap static and dynamic ports!"</comment>
+  </data>
+  <data name="b4a1ad31c8f08fa92e3f60b0c8e8c800dd6c5ac090b7cfa31469cfb43651d3d7" xml:space="preserve">
+    <value>[cal] 无法重置 CAL_GYRO{0}_ID</value>
+    <comment>"[cal] Unable to reset CAL_GYRO{0}_ID"</comment>
+  </data>
+  <data name="b725a6d1b1132266a448818a2f792bb4b6a642f8c627a47ea4d11a94188f9de6" xml:space="preserve">
+    <value>[cal] 无法重置 CAL_MAG{0}_ID</value>
+    <comment>"[cal] Unable to reset CAL_MAG{0}_ID"</comment>
   </data>
   <data name="59c674d25ef5a5d6790176f03df2be6edeb813f2500c9105340dd22072061d9f" xml:space="preserve">
     <value>[cal] 空速偏移更新失败</value>
@@ -32568,9 +32632,29 @@ http://www.magnetic-declination.com/</value>
     <value>[cal] 请将飞行器置于尚未校准的一面并保持静止</value>
     <comment>"[cal] hold vehicle still on a pending side"</comment>
   </data>
+  <data name="e1bb1895c7e7006ff675e7dc639506b9f32ec743179b0a25aa5e27872b160e2b" xml:space="preserve">
+    <value>[cal] 罗盘 {0} 偏移：x:{1} y:{2} z:{3} Ga</value>
+    <comment>"[cal] mag #{0} off: x:{1} y:{2} z:{3} Ga"</comment>
+  </data>
+  <data name="e4149ee4b122a37b811155b29841e56feb8fb97c4ed263b2c2e2ad36cfc2d80f" xml:space="preserve">
+    <value>[cal] 罗盘 {0} 比例：x:{1} y:{2} z:{3}</value>
+    <comment>"[cal] mag #{0} scale: x:{1} y:{2} z:{3}"</comment>
+  </data>
   <data name="c166b52ff00acf565fceb198a169dbd29cdf5a7a126cf706f371f9c7fb466e77" xml:space="preserve">
     <value>[cal] 检测到移动，正在重试…</value>
     <comment>"[cal] motion, retrying.."</comment>
+  </data>
+  <data name="316333ae7e086e29e36e3bdd9c71a1a35a539a9e75fd447d9e93bcf7900184c5" xml:space="preserve">
+    <value>[cal] 待校准的面：{0}</value>
+    <comment>"[cal] pending:{0}"</comment>
+  </data>
+  <data name="59e53a5db4ae481d5ed9766e22b50e4f26420b78990ebe353fa12460064a6210" xml:space="preserve">
+    <value>[cal] 正在校准 {0} 面，进度 &lt;{1}&gt;</value>
+    <comment>"[cal] {0} side calibration: progress &lt;{1}&gt;"</comment>
+  </data>
+  <data name="d2ab1f1f397c230a6bd7e083a8c18360362893cb95a66610ef6bcd82c6ae9953" xml:space="preserve">
+    <value>[cal] {0} 面校准完成，请转到另一面</value>
+    <comment>"[cal] {0} side done, rotate to a different side"</comment>
   </data>
   <data name="adcf0f8127b5b520fa252337575254f48519cb5844f7da73cc3221adbd69b888" xml:space="preserve">
     <value>[link;https://discuss.ardupilot.org/tags/stable-release;发行说明]</value>
@@ -32595,6 +32679,10 @@ http://www.magnetic-declination.com/</value>
   <data name="de9036711298cedf665450cb9255a1bcb77838c40ddf36c0e6907f8fe819963c" xml:space="preserve">
     <value>[log] microSD 卡剩余空间偏低（剩余 {0} MiB）</value>
     <comment>"[log] space on MicroSD low: {0} MiB"</comment>
+  </data>
+  <data name="b382ce31b5493fbb173328626cbccf86370928f186052e110b8644a500c12df1" xml:space="preserve">
+    <value>[log] 已写入 {0} 条消息，已跳过 {1} 条</value>
+    <comment>"[log] wrote {0} msgs, skipped {1} msgs"</comment>
   </data>
   <data name="7de3a70ea83cc507983cc06caf42d2d7ffa9d523f460f356fc6a76bd1cc952cc" xml:space="preserve">
     <value>[logger] 未记录日志，SD 卡空间即将用尽（{0} MiB）</value>
@@ -32624,6 +32712,18 @@ http://www.magnetic-declination.com/</value>
     <value>[lpe] GPS数据超时</value>
     <comment>"[lpe] GPS timeout "</comment>
   </data>
+  <data name="bb1e8f13c32f7999e7c4d7fb9e2f3dadf62558a73a751a0c54f9f0a2a5aeae6d" xml:space="preserve">
+    <value>[lpe] 检测到激光测距仪，编号 {0}</value>
+    <comment>"[lpe] Lidar detected with ID {0}"</comment>
+  </data>
+  <data name="9d251b25be21ca2852f983c90fd5a34cf96fa4003106b35e923ddc0c519fc8d2" xml:space="preserve">
+    <value>[lpe] S_I 矩阵对角线：{0} {1} {2} {3} {4} {5}</value>
+    <comment>"[lpe] S_I: {0} {1} {2} {3} {4} {5}"</comment>
+  </data>
+  <data name="3d8421583289c64111acd1e0aafddff04c35fc96a2e3cbb2ca5b071f91d80e17" xml:space="preserve">
+    <value>[lpe] 检测到超声波测距仪，编号 {0}</value>
+    <comment>"[lpe] Sonar detected with ID {0}"</comment>
+  </data>
   <data name="45db9b7b3c31c243dbb60bd5459c38493f5a0ba28aadf84a693080d0681b5e82" xml:space="preserve">
     <value>[lpe] 光流数据无效</value>
     <comment>"[lpe] bad flow data "</comment>
@@ -32631,6 +32731,10 @@ http://www.magnetic-declination.com/</value>
   <data name="df72e338414b056bad1a936cd3dbda550c9f7781f03955755068b60f99efac9a" xml:space="preserve">
     <value>[lpe] 气压计恢复正常</value>
     <comment>"[lpe] baro OK"</comment>
+  </data>
+  <data name="8165b9be2e959419df7fd5b12dcb36f036ef21b264c73ff4d8f87bd4ce408dc5" xml:space="preserve">
+    <value>[lpe] 气压计故障，beta {0}</value>
+    <comment>"[lpe] baro fault, beta {0}"</comment>
   </data>
   <data name="8503bc0bfc143768535f7f3d37983c0550324223c274c4c47e3b6427d2018d7a" xml:space="preserve">
     <value>[lpe] 气压计故障：残差 r {0} m，beta {1}</value>
@@ -32640,6 +32744,10 @@ http://www.magnetic-declination.com/</value>
     <value>[lpe] 气压计初始化：{0} m，标准差 {1} cm</value>
     <comment>"[lpe] baro init {0} m std {1} cm"</comment>
   </data>
+  <data name="9ebf7d55b78a29bf593530a6518dd7864a3651ac4d3beab973553f9dcf80bb8e" xml:space="preserve">
+    <value>[lpe] 气压计偏移：{0} m</value>
+    <comment>"[lpe] baro offs: {0} m"</comment>
+  </data>
   <data name="c8c232183a5cd140c82ff27162bb4090c5e2d3f357b15d7adc1e1b6d8e639bbe" xml:space="preserve">
     <value>[lpe] 气压计数据超时</value>
     <comment>"[lpe] baro timeout "</comment>
@@ -32648,6 +32756,10 @@ http://www.magnetic-declination.com/</value>
     <value>[lpe] 延迟数据过旧：{0} s</value>
     <comment>"[lpe] delayed data old: {0}"</comment>
   </data>
+  <data name="e4c06b6527a1f75fb340ea2b502015ea77099d096cc4dd74adc36f42acd763bd" xml:space="preserve">
+    <value>[lpe] 延迟数据过旧：{0} s</value>
+    <comment>"[lpe] delayed data too old: {0}"</comment>
+  </data>
   <data name="711ae67a61413296ef2523befa4240b1c592d49d9c4d3af8a9ed74a3c0c23c6f" xml:space="preserve">
     <value>[lpe] 光流恢复正常</value>
     <comment>"[lpe] flow OK"</comment>
@@ -32655,6 +32767,10 @@ http://www.magnetic-declination.com/</value>
   <data name="f504f6654dabd2814546d23f948cfda827727a056233d8b4f9249b57229207af" xml:space="preserve">
     <value>[lpe] 光流故障，beta {0}</value>
     <comment>"[lpe] flow fault,  beta {0}"</comment>
+  </data>
+  <data name="ad3747945e78177a102aec9b83b972c797f8a42c0ca13827a115c221682c6a08" xml:space="preserve">
+    <value>[lpe] 光流初始化：质量 {0}</value>
+    <comment>"[lpe] flow init: quality {0}"</comment>
   </data>
   <data name="5f0e6d1aa224fba0635786f2e3bcc7dfd8d69f03098b01c1149bc168159fd30a" xml:space="preserve">
     <value>[lpe] 光流初始化：质量 {0}，标准差 {1}</value>
@@ -32684,9 +32800,37 @@ http://www.magnetic-declination.com/</value>
     <value>[lpe] 使用视觉初始化全局原点：纬度 {0}，经度 {1}，高度 {2} m</value>
     <comment>"[lpe] global origin init (vision) : lat {0} lon {1} alt {2} m"</comment>
   </data>
+  <data name="b46deab687344b769db62adfe9b7f1acef1ff67826df407d7f55b57a6f5f6557" xml:space="preserve">
+    <value>[lpe] GPS 延迟数据过旧：{0} s</value>
+    <comment>"[lpe] gps delayed data too old: {0}"</comment>
+  </data>
+  <data name="e08b34c134a695bd0272bb9c9938223469b3401979f431621b552e6cbc5bac5b" xml:space="preserve">
+    <value>[lpe] GPS 故障：卫星数 {0}，eph {1}</value>
+    <comment>"[lpe] gps fault nSat: {0} eph: {1}"</comment>
+  </data>
   <data name="7fe8ceafae9254ba81bf385330391da44c09d6082cdfe946241e9819cc566e48" xml:space="preserve">
     <value>[lpe] GPS 故障：{0} {1} {2} {3} {4} {5}</value>
     <comment>"[lpe] gps fault {0} {1} {2} {3} {4} {5}"</comment>
+  </data>
+  <data name="15770a4258a9b595bcf43c0f160a87b96e6a1be2084f791b3340e645a1a3765b" xml:space="preserve">
+    <value>[lpe] GPS 故障，beta {0}</value>
+    <comment>"[lpe] gps fault, beta: {0}"</comment>
+  </data>
+  <data name="689dfff4062acc5cc971362a19838fc9ccaf43e3833c6529d4fa52837ce7f8c3" xml:space="preserve">
+    <value>[lpe] GPS 初始化：纬度 {0}，经度 {1}，高度 {2} m</value>
+    <comment>"[lpe] gps init lat {0} lon {1} alt {2} m"</comment>
+  </data>
+  <data name="71f905fadb3afb012c4763780f43e731357508ce86ea64ee70872f19f3519bd6" xml:space="preserve">
+    <value>[lpe] GPS 初始化：纬度 {0}，经度 {1}，高度 {2} m</value>
+    <comment>"[lpe] gps init: lat {0}, lon {1}, alt {2} m"</comment>
+  </data>
+  <data name="24aa61aad53d9742cfb8b278434f490c923ab5aa51756637067cee00f965caf7" xml:space="preserve">
+    <value>[lpe] HOME 点：纬度 {0}，经度 {1}，高度 {2} m</value>
+    <comment>"[lpe] home lat {0} lon {1} alt {2} m"</comment>
+  </data>
+  <data name="cf2c21d291f78277a5bbc1f8cb7cc2ba072c1c1797a8853f79c695c31bd2fc44" xml:space="preserve">
+    <value>[lpe] HOME 点：纬度 {0}，经度 {1}，高度 {2}</value>
+    <comment>"[lpe] home: lat {0}, lon {1}, alt {2}"</comment>
   </data>
   <data name="46eee88e200678cd34d06a3db50e630fcb47da6f3e31c894e4952fa21c89e505" xml:space="preserve">
     <value>[lpe] 着陆检测恢复正常</value>
@@ -32712,6 +32856,14 @@ http://www.magnetic-declination.com/</value>
     <value>[lpe] 激光测距故障，beta {0}</value>
     <comment>"[lpe] lidar fault,  beta {0}"</comment>
   </data>
+  <data name="f5e103550b686f43272f73de67c31c2e0acb335c37bf45454ee673da4fd8c00a" xml:space="preserve">
+    <value>[lpe] 激光测距故障，beta {0}</value>
+    <comment>"[lpe] lidar fault, beta {0}"</comment>
+  </data>
+  <data name="382396fd45beab30ac6167c16b01d661d2241a71c33fd7372131125028eb7973" xml:space="preserve">
+    <value>[lpe] 激光测距初始化：高度 {0} cm</value>
+    <comment>"[lpe] lidar init: alt {0} cm"</comment>
+  </data>
   <data name="6b0896e36c7b0e832bdc0f4a2f8c51af9a5ed6e6669beb077f38eeae87386f6a" xml:space="preserve">
     <value>[lpe] 激光测距初始化：平均值 {0} cm，标准差 {1} cm</value>
     <comment>"[lpe] lidar init: mean {0} cm stddev {1} cm"</comment>
@@ -32732,6 +32884,14 @@ http://www.magnetic-declination.com/</value>
     <value>[lpe] 动作捕捉数据无效：eph {0}，epv {1}</value>
     <comment>"[lpe] mocap data invalid. eph: {0} epv: {1}"</comment>
   </data>
+  <data name="685f08a8f3480fe473d006fe4309a5187722a1c5aa60333873b876a5f5368180" xml:space="preserve">
+    <value>[lpe] 动作捕捉故障，beta {0}</value>
+    <comment>"[lpe] mocap fault, beta {0}"</comment>
+  </data>
+  <data name="f2880f5965937082189f89eb98250913fc745ef4aa206f979da31164045352b5" xml:space="preserve">
+    <value>[lpe] 动作捕捉初始化：{0}，{1}，{2} m</value>
+    <comment>"[lpe] mocap init: {0}, {1}, {2} m"</comment>
+  </data>
   <data name="5b702c2a8aa8f44c1826638349f6deb86fd96783d6c91fdf73ebd95f3c01693c" xml:space="preserve">
     <value>[lpe] 初始化动作捕捉位置：{0}, {1}, {2} m，标准差 {3}, {4}, {5} m</value>
     <comment>"[lpe] mocap position init: {0}, {1}, {2} m std {3}, {4}, {5} m"</comment>
@@ -32743,6 +32903,10 @@ http://www.magnetic-declination.com/</value>
   <data name="275e8ea7b6d08331ef2d1fce7cddea8b0e529a7e84ae514953043ab72fd4f0da" xml:space="preserve">
     <value>[lpe] 不支持短距离红外传感器</value>
     <comment>"[lpe] no support to short-range infrared sensors "</comment>
+  </data>
+  <data name="f2cd796da3952a53dd2ac30d2799a1a0759861faae53bf4ef0f431f1cb6ac992" xml:space="preserve">
+    <value>[lpe] 残差向量 r：{0} {1} {2} {3} {4} {5}</value>
+    <comment>"[lpe] r: {0} {1} {2} {3} {4} {5}"</comment>
   </data>
   <data name="e4671195b88f0c573123d33f258230358e28308009b723764cdcdca849954568" xml:space="preserve">
     <value>[lpe] 重新初始化协方差矩阵 P</value>
@@ -32772,6 +32936,10 @@ http://www.magnetic-declination.com/</value>
     <value>[lpe] 超声波测距故障，beta {0}</value>
     <comment>"[lpe] sonar fault,  beta {0}"</comment>
   </data>
+  <data name="2667ab382e54c5aca64fb4917ec677f0f4a8e02f2ddc9a78fe3be7371b898868" xml:space="preserve">
+    <value>[lpe] 超声波测距初始化：平均值 {0} cm，标准差 {1} cm</value>
+    <comment>"[lpe] sonar init mean {0} cm std {1} cm"</comment>
+  </data>
   <data name="dc49ef6d43ac641ba3d605884c1195a7cb9456028f57766f282fbf518b930e67" xml:space="preserve">
     <value>[lpe] 超声波测距初始化：标准差大于最小值</value>
     <comment>"[lpe] sonar init std &gt; min"</comment>
@@ -32779,6 +32947,10 @@ http://www.magnetic-declination.com/</value>
   <data name="fec67a9c8ba2535d41b72d5959fe6b092bc9ef31a16838f573b3c1a27542d829" xml:space="preserve">
     <value>[lpe] 超声波测距初始化超时</value>
     <comment>"[lpe] sonar init timeout "</comment>
+  </data>
+  <data name="1a81e41305be8ddc1025d67a04a926c5470be0679bd77a28ff94821c13f7e662" xml:space="preserve">
+    <value>[lpe] 超声波测距初始化：高度 {0} cm</value>
+    <comment>"[lpe] sonar init: alt {0} cm"</comment>
   </data>
   <data name="12ad8596dea0a85f17cde561a8d5aca3bc475f5a7d8704d67d1a6bf330dc31b5" xml:space="preserve">
     <value>[lpe] 超声波测距超出量程</value>
@@ -32851,6 +33023,10 @@ http://www.magnetic-declination.com/</value>
   <data name="64c72cdfccf01cd2ad2b3672a3aaaee7d742c6ddaf878fe641e1f978b11926be" xml:space="preserve">
     <value>[sdlog2] microSD 卡剩余空间偏低（剩余 {0} MiB）</value>
     <comment>"[sdlog2] space on MicroSD low: {0} MiB"</comment>
+  </data>
+  <data name="2d36146840108eb0e537fca1324fa5602eaeac6347324fd078962cef5554cda0" xml:space="preserve">
+    <value>[sdlog2] 已写入 {0} 条消息，已跳过 {1} 条</value>
+    <comment>"[sdlog2] wrote {0} msgs, skipped {1} msgs"</comment>
   </data>
   <data name="4352480435c184dc549dda926b62c51ce40b1480fc7add0301abe306f7725e0d" xml:space="preserve">
     <value>向 Mission Planner 添加自定义影像</value>
@@ -32959,6 +33135,10 @@ http://www.magnetic-declination.com/</value>
   <data name="1d53d6852675ca84f1c449d694b5762904c2acfd2fa4cc7a183f3ceb9111180e" xml:space="preserve">
     <value>厘米/像素</value>
     <comment>"cm/pixel"</comment>
+  </data>
+  <data name="be368f0654cd1fb7e03fb6312875f3f566b6532888f7b079279b0ef469062eee" xml:space="preserve">
+    <value>校准期间拒绝命令：{0}</value>
+    <comment>"command denied during calibration: {0}"</comment>
   </data>
   <data name="e43b2f6f38dd97b1f873f0032b1c59d2b56429665150a27916715805e6b7d2c5" xml:space="preserve">
     <value>正在校准，命令 {0} 被拒绝</value>

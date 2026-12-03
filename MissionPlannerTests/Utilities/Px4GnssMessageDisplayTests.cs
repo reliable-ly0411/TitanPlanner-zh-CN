@@ -1343,6 +1343,52 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void Px4HistoricalTypedNoticesPreserveWireSpellingAndSource()
+        {
+            const string origin = "[lpe] global origin init (parameter) : lat  -3.25 lon -123.45 alt  -4.5 m";
+            const string invalidPadding = "[lpe] global origin init (parameter) : lat -3.25 lon -123.45 alt  -4.5 m";
+            const string migration = "EKF2 optical flow use EKF2_OF_CTRL instead of EKF2_AID_MASK\n";
+            const string missingTerminator = "ESC calibration denied! Press safety button first\t";
+            var exactHash = new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 };
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010e00ff, hash: exactHash);
+                replay.CompleteStatusText(origin, MAV_SEVERITY.INFO, 1);
+                replay.CompleteStatusText(invalidPadding, MAV_SEVERITY.INFO, 2);
+                replay.CompleteStatusText(migration, MAV_SEVERITY.CRITICAL, 3);
+                replay.Status(missingTerminator, MAV_SEVERITY.CRITICAL, 4);
+                replay.Status("[lpe] Downward-facing Lidar detected with ID 4", MAV_SEVERITY.INFO, 5);
+
+                Assert.AreEqual("[lpe] 使用参数初始化全局原点：纬度  -3.25，经度 -123.45，高度  -4.5 m", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.AreEqual("EKF2 光流请改用 EKF2_OF_CTRL，原参数为 EKF2_AID_MASK", replay.Suffix(2));
+                Assert.AreEqual(origin, replay.Receiver.MAVlist[1, 1].cs.messages[0].message);
+                Assert.AreEqual((byte)MAV_SEVERITY.INFO, replay.Receiver.MAVlist[1, 1].cs.messages[0].severity);
+                Assert.AreEqual(migration, replay.Receiver.MAVlist[1, 1].cs.messages[2].message);
+                Assert.IsNull(replay.Suffix(replay.Receiver.MAVlist[1, 1].cs.messages.Count - 1));
+                replay.CompleteStatusText(origin, MAV_SEVERITY.INFO, 6, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010e00ff, hash: exactHash);
+                replay.Status(origin.Substring(0, 50), MAV_SEVERITY.INFO, 7);
+                Assert.AreEqual(0, replay.Receiver.MAVlist[1, 1].cs.messages.Count);
+                replay.CompleteStatusText(origin, MAV_SEVERITY.WARNING, 8);
+                Assert.IsNull(replay.Suffix(0));
+            }
+
+            exactHash[7] ^= 1;
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010e00ff, hash: exactHash);
+                replay.CompleteStatusText(origin, MAV_SEVERITY.INFO, 9);
+                Assert.IsNull(replay.Suffix(0));
+            }
+        }
+
+        [TestMethod]
         public void Px4HistoricalLpeNoticesKeepFixedBodyReleaseAndSeverity()
         {
             const MAV_SEVERITY info = MAV_SEVERITY.INFO;

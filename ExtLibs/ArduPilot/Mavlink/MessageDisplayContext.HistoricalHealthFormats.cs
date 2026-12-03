@@ -1,0 +1,390 @@
+using System;
+using System.Text.RegularExpressions;
+
+namespace MissionPlanner
+{
+    internal sealed partial class MessageDisplayContext
+    {
+        // Complete C printf fields from the reviewed fixed PX4 senders.
+        private const string CalibrationOrientation = "(?:back|front|left|right|up|down)";
+        private const string DecimalWidth0Precision2 = "(?:(?:0|[1-9][0-9]*)|-(?:0|[1-9][0-9]*))\\.[0-9]{2}";
+        private const string DecimalWidth0Precision6 = "(?:(?:0|[1-9][0-9]*)|-(?:0|[1-9][0-9]*))\\.[0-9]{6}";
+        private const string DecimalWidth5Precision0 = "(?:    [0-9]|   [1-9][0-9]{1}|  [1-9][0-9]{2}| [1-9][0-9]{3}|[1-9][0-9]{4,}|   -[0-9]|  -[1-9][0-9]{1}| -[1-9][0-9]{2}|-[1-9][0-9]{3,})";
+        private const string DecimalWidth5Precision1 = "(?:  [0-9]| [1-9][0-9]{1}|[1-9][0-9]{2,}| -[0-9]|-[1-9][0-9]{1,})\\.[0-9]{1}";
+        private const string DecimalWidth5Precision2 = "(?: [0-9]|[1-9][0-9]{1,}|-(?:0|[1-9][0-9]*))\\.[0-9]{2}";
+        private const string DecimalWidth6Precision2 = "(?:  [0-9]| [1-9][0-9]{1}|[1-9][0-9]{2,}| -[0-9]|-[1-9][0-9]{1,})\\.[0-9]{2}";
+        private const string DecimalWidth8Precision4 = "(?:  [0-9]| [1-9][0-9]{1}|[1-9][0-9]{2,}| -[0-9]|-[1-9][0-9]{1,})\\.[0-9]{4}";
+        private const string GeneralWidthThree = "(?:  [0-9]| (?:-[0-9]|[1-9][0-9])|-[1-9][0-9]|-?[1-9][0-9]{2,5}|-?(?:0\\.0{0,3}(?:[1-9]|[1-9][0-9]{0,4}[1-9])|[1-9][0-9]{0}\\.[0-9]{0,4}[1-9]|[1-9][0-9]{1}\\.[0-9]{0,3}[1-9]|[1-9][0-9]{2}\\.[0-9]{0,2}[1-9]|[1-9][0-9]{3}\\.[0-9]{0,1}[1-9]|[1-9][0-9]{4}\\.[0-9]{0,0}[1-9])|-?[1-9](?:\\.[0-9]{0,4}[1-9])?e(?:\\+(?:0[6-9]|[1-9][0-9]{1,2})|-(?:0[5-9]|[1-9][0-9]{1,2})))";
+        private const string IndexBelow10 = "[0-9]";
+        private const string IndexBelow4 = "[0-3]";
+        private const string NonnegativeInt = "(?:0|[1-9][0-9]{0,8}|1[0-9]{9}|20[0-9]{8}|21[0-3][0-9]{7}|214[0-6][0-9]{6}|2147[0-3][0-9]{5}|21474[0-7][0-9]{4}|214748[0-2][0-9]{3}|2147483[0-5][0-9]{2}|21474836[0-3][0-9]{1}|214748364[0-6]|2147483647)";
+        private const string PendingOrientations = "(?: back)?(?: front)?(?: left)?(?: right)?(?: up)?(?: down)?";
+        private const string SignedInt = "(?:(?:0|[1-9][0-9]{0,8}|1[0-9]{9}|20[0-9]{8}|21[0-3][0-9]{7}|214[0-6][0-9]{6}|2147[0-3][0-9]{5}|21474[0-7][0-9]{4}|214748[0-2][0-9]{3}|2147483[0-5][0-9]{2}|21474836[0-3][0-9]{1}|214748364[0-6]|2147483647)|-(?!0)(?:0|[1-9][0-9]{0,8}|1[0-9]{9}|20[0-9]{8}|21[0-3][0-9]{7}|214[0-6][0-9]{6}|2147[0-3][0-9]{5}|21474[0-7][0-9]{4}|214748[0-2][0-9]{3}|2147483[0-5][0-9]{2}|21474836[0-3][0-9]{1}|214748364[0-7]|2147483648))";
+        private const string UnsignedInt = "(?:0|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[0-1][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[0-1][0-9]{2}|42949672[0-8][0-9]{1}|429496729[0-4]|4294967295)";
+        private const string UnsignedLong = "(?:0|[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]{1}|1844674407370955161[0-4]|18446744073709551615)";
+
+        private static readonly (uint[] Tags, (byte Severity, Regex Pattern, string Key)[] Formats)[]
+            HistoricalPx4FormattedScopes =
+        {
+            (new uint[]
+            {
+                0x010000, 0x010001,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"\[sdlog2\] wrote (" + UnsignedLong + @") msgs, skipped (" + UnsignedLong + @") msgs"),
+                    "[sdlog2] wrote {0} msgs, skipped {1} msgs"),
+            }),
+            (new uint[]
+            {
+                0x010000, 0x010001, 0x010100, 0x010101, 0x010102, 0x010103, 0x010200,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"\[cal\] ERROR: NaN in sphere fit for mag #(" + UnsignedInt + @")"),
+                    "[cal] ERROR: NaN in sphere fit for mag #{0}"),
+                (2, ExactHistoricalFormat(@"\[cal\] ERROR: failed to get current calibration #(" + UnsignedInt + @")"),
+                    "[cal] ERROR: failed to get current calibration #{0}"),
+                (2, ExactHistoricalFormat(@"\[cal\] ERROR: missing data, sensor (" + NonnegativeInt + @")"),
+                    "[cal] ERROR: missing data, sensor {0}"),
+                (2, ExactHistoricalFormat(@"\[cal\] ERROR: unable to open mag device #(" + UnsignedInt + @")"),
+                    "[cal] ERROR: unable to open mag device #{0}"),
+                (2, ExactHistoricalFormat(@"\[cal\] Mag #(" + UnsignedInt + @") not found, abort"),
+                    "[cal] Mag #{0} not found, abort"),
+                (2, ExactHistoricalFormat(@"\[cal\] Offset of (" + SignedInt + @") Pascal"),
+                    "[cal] Offset of {0} Pascal"),
+                (2, ExactHistoricalFormat(@"\[cal\] Unable to reset CAL_GYRO(" + UnsignedInt + @")_ID"),
+                    "[cal] Unable to reset CAL_GYRO{0}_ID"),
+                (6, ExactHistoricalFormat(@"\[cal\] (" + CalibrationOrientation + @") side calibration: progress <(" + UnsignedInt + @")>"),
+                    "[cal] {0} side calibration: progress <{1}>"),
+                (6, ExactHistoricalFormat(@"\[cal\] (" + CalibrationOrientation + @") side done, rotate to a different side"),
+                    "[cal] {0} side done, rotate to a different side"),
+                (6, ExactHistoricalFormat(@"\[cal\] Continue rotation for (" + UnsignedInt + @") seconds"),
+                    "[cal] Continue rotation for {0} seconds"),
+                (6, ExactHistoricalFormat(@"\[cal\] Create air pressure! \(got (" + SignedInt + @"), wanted: 50 Pa\)"),
+                    "[cal] Create air pressure! (got {0}, wanted: 50 Pa)"),
+                (6, ExactHistoricalFormat(@"\[cal\] Hold still, measuring (" + CalibrationOrientation + @") side"),
+                    "[cal] Hold still, measuring {0} side"),
+                (6, ExactHistoricalFormat(@"\[cal\] Positive pressure: OK \((" + SignedInt + @") Pa\)"),
+                    "[cal] Positive pressure: OK ({0} Pa)"),
+                (6, ExactHistoricalFormat(@"\[cal\] Skipped scale calibration, sensor (" + UnsignedInt + @")"),
+                    "[cal] Skipped scale calibration, sensor {0}"),
+                (6, ExactHistoricalFormat(@"\[cal\] Unable to reset CAL_MAG(" + UnsignedInt + @")_ID"),
+                    "[cal] Unable to reset CAL_MAG{0}_ID"),
+                (6, ExactHistoricalFormat(@"\[cal\] mag #(" + UnsignedInt + @") off: x:(" + DecimalWidth0Precision2 + @") y:(" + DecimalWidth0Precision2 + @") z:(" + DecimalWidth0Precision2 + @") Ga"),
+                    "[cal] mag #{0} off: x:{1} y:{2} z:{3} Ga"),
+                (6, ExactHistoricalFormat(@"\[cal\] mag #(" + UnsignedInt + @") scale: x:(" + DecimalWidth0Precision2 + @") y:(" + DecimalWidth0Precision2 + @") z:(" + DecimalWidth0Precision2 + @")"),
+                    "[cal] mag #{0} scale: x:{1} y:{2} z:{3}"),
+                (6, ExactHistoricalFormat(@"\[cal\] pending:(" + PendingOrientations + @")"),
+                    "[cal] pending:{0}"),
+            }),
+            (new uint[]
+            {
+                0x010000, 0x010001, 0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301,
+                0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501,
+                0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605, 0x010700,
+                0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802, 0x010900, 0x010901,
+                0x010902, 0x010a00, 0x010a01, 0x010a02, 0x010b00, 0x010b01, 0x010b02, 0x010b03,
+                0x010c00, 0x010c01, 0x010c02, 0x010c03,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"command denied during calibration: (" + UnsignedInt + @")"),
+                    "command denied during calibration: {0}"),
+            }),
+            (new uint[]
+            {
+                0x010100, 0x010101, 0x010102, 0x010103,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"\[log\] wrote (" + UnsignedLong + @") msgs, skipped (" + UnsignedLong + @") msgs"),
+                    "[log] wrote {0} msgs, skipped {1} msgs"),
+            }),
+            (new uint[]
+            {
+                0x010100, 0x010101, 0x010102, 0x010103, 0x010200,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"\[lpe\] S_I: (" + DecimalWidth5Precision2 + @") (" + DecimalWidth5Precision2 + @") (" + DecimalWidth5Precision2 + @") (" + DecimalWidth5Precision2 + @") (" + DecimalWidth5Precision2 + @") (" + DecimalWidth5Precision2 + @")"),
+                    "[lpe] S_I: {0} {1} {2} {3} {4} {5}"),
+                (6, ExactHistoricalFormat(@"\[lpe\] baro fault, beta (" + DecimalWidth5Precision2 + @")"),
+                    "[lpe] baro fault, beta {0}"),
+                (6, ExactHistoricalFormat(@"\[lpe\] baro offs: (" + SignedInt + @") m"),
+                    "[lpe] baro offs: {0} m"),
+                (6, ExactHistoricalFormat(@"\[lpe\] flow init: quality (" + SignedInt + @")"),
+                    "[lpe] flow init: quality {0}"),
+                (6, ExactHistoricalFormat(@"\[lpe\] gps fault nSat: (" + SignedInt + @") eph: (" + DecimalWidth5Precision2 + @")"),
+                    "[lpe] gps fault nSat: {0} eph: {1}"),
+                (6, ExactHistoricalFormat(@"\[lpe\] gps fault, beta: (" + DecimalWidth5Precision2 + @")"),
+                    "[lpe] gps fault, beta: {0}"),
+                (6, ExactHistoricalFormat(@"\[lpe\] gps init: lat (" + SignedInt + @"), lon (" + SignedInt + @"), alt (" + SignedInt + @") m"),
+                    "[lpe] gps init: lat {0}, lon {1}, alt {2} m"),
+                (6, ExactHistoricalFormat(@"\[lpe\] home: lat (" + DecimalWidth5Precision0 + @"), lon (" + DecimalWidth5Precision0 + @"), alt (" + DecimalWidth5Precision0 + @")"),
+                    "[lpe] home: lat {0}, lon {1}, alt {2}"),
+                (6, ExactHistoricalFormat(@"\[lpe\] lidar fault, beta (" + DecimalWidth5Precision2 + @")"),
+                    "[lpe] lidar fault, beta {0}"),
+                (6, ExactHistoricalFormat(@"\[lpe\] lidar init: alt (" + SignedInt + @") cm"),
+                    "[lpe] lidar init: alt {0} cm"),
+                (6, ExactHistoricalFormat(@"\[lpe\] mocap fault, beta (" + DecimalWidth5Precision2 + @")"),
+                    "[lpe] mocap fault, beta {0}"),
+                (6, ExactHistoricalFormat(@"\[lpe\] mocap init: (" + DecimalWidth0Precision6 + @"), (" + DecimalWidth0Precision6 + @"), (" + DecimalWidth0Precision6 + @") m"),
+                    "[lpe] mocap init: {0}, {1}, {2} m"),
+                (6, ExactHistoricalFormat(@"\[lpe\] r: (" + DecimalWidth5Precision2 + @") (" + DecimalWidth5Precision2 + @") (" + DecimalWidth5Precision2 + @") (" + DecimalWidth5Precision2 + @") (" + DecimalWidth5Precision2 + @") (" + DecimalWidth5Precision2 + @")"),
+                    "[lpe] r: {0} {1} {2} {3} {4} {5}"),
+                (6, ExactHistoricalFormat(@"\[lpe\] sonar init: alt (" + SignedInt + @") cm"),
+                    "[lpe] sonar init: alt {0} cm"),
+            }),
+            (new uint[]
+            {
+                0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010602, 0x010603, 0x010604,
+                0x010605, 0x010700, 0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802,
+                0x010900, 0x010901, 0x010902, 0x010a00, 0x010a01, 0x010a02, 0x010b00, 0x010b01,
+                0x010b02, 0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03, 0x010d00, 0x010d01,
+                0x010d02, 0x010d03, 0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00,
+                0x010f01, 0x010f02, 0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002, 0x011100,
+                0x011200,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"\[lpe\] flow fault,  beta (" + DecimalWidth5Precision2 + @")"),
+                    "[lpe] flow fault,  beta {0}"),
+                (6, ExactHistoricalFormat(@"\[lpe\] sonar fault,  beta (" + DecimalWidth5Precision2 + @")"),
+                    "[lpe] sonar fault,  beta {0}"),
+                (6, ExactHistoricalFormat(@"\[lpe\] vision position fault, beta (" + DecimalWidth5Precision2 + @")"),
+                    "[lpe] vision position fault, beta {0}"),
+            }),
+            (new uint[]
+            {
+                0x010101, 0x010102, 0x010103, 0x010200,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"\[cal\] ERROR: Excessive offset for mag #(" + UnsignedInt + @")"),
+                    "[cal] ERROR: Excessive offset for mag #{0}"),
+            }),
+            (new uint[]
+            {
+                0x010200, 0x010301, 0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404,
+                0x010500, 0x010501, 0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604,
+                0x010605, 0x010700, 0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"\[blackbox\] wrote (" + UnsignedLong + @") msgs, skipped (" + UnsignedLong + @") msgs"),
+                    "[blackbox] wrote {0} msgs, skipped {1} msgs"),
+            }),
+            (new uint[]
+            {
+                0x010301, 0x010303, 0x010304,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"\[lpe\] gps init lat (" + DecimalWidth6Precision2 + @") lon (" + DecimalWidth6Precision2 + @") alt (" + DecimalWidth5Precision1 + @") m"),
+                    "[lpe] gps init lat {0} lon {1} alt {2} m"),
+                (6, ExactHistoricalFormat(@"\[lpe\] home lat (" + DecimalWidth6Precision2 + @") lon (" + DecimalWidth6Precision2 + @") alt (" + DecimalWidth5Precision1 + @") m"),
+                    "[lpe] home lat {0} lon {1} alt {2} m"),
+                (6, ExactHistoricalFormat(@"\[lpe\] sonar init mean (" + SignedInt + @") cm std (" + SignedInt + @") cm"),
+                    "[lpe] sonar init mean {0} cm std {1} cm"),
+            }),
+            (new uint[]
+            {
+                0x010301, 0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"\[lpe\] gps delayed data too old: (" + DecimalWidth8Precision4 + @")"),
+                    "[lpe] gps delayed data too old: {0}"),
+            }),
+            (new uint[]
+            {
+                0x010301, 0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500,
+                0x010501, 0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"\[lpe\] Lidar detected with ID (" + IndexBelow4 + @")"),
+                    "[lpe] Lidar detected with ID {0}"),
+                (6, ExactHistoricalFormat(@"\[lpe\] Sonar detected with ID (" + IndexBelow4 + @")"),
+                    "[lpe] Sonar detected with ID {0}"),
+            }),
+            (new uint[]
+            {
+                0x010301, 0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500,
+                0x010501, 0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605,
+                0x010700, 0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"\[blackbox\] stopped \((" + UnsignedLong + @") drops\)"),
+                    "[blackbox] stopped ({0} drops)"),
+            }),
+            (new uint[]
+            {
+                0x010301, 0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500,
+                0x010501, 0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605,
+                0x010700, 0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802, 0x010900,
+                0x010901, 0x010902, 0x010a00, 0x010a01, 0x010a02, 0x010b00, 0x010b01, 0x010b02,
+                0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03, 0x010d00, 0x010d01, 0x010d02,
+                0x010d03, 0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00, 0x010f01,
+                0x010f02, 0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002, 0x011100, 0x011200,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"\[lpe\] baro init (" + SignedInt + @") m std (" + SignedInt + @") cm"),
+                    "[lpe] baro init {0} m std {1} cm"),
+                (6, ExactHistoricalFormat(@"\[lpe\] flow init: quality (" + SignedInt + @") std (" + SignedInt + @")"),
+                    "[lpe] flow init: quality {0} std {1}"),
+                (6, ExactHistoricalFormat(@"\[lpe\] lidar fault,  beta (" + DecimalWidth5Precision2 + @")"),
+                    "[lpe] lidar fault,  beta {0}"),
+                (6, ExactHistoricalFormat(@"\[lpe\] lidar init: mean (" + SignedInt + @") cm stddev (" + SignedInt + @") cm"),
+                    "[lpe] lidar init: mean {0} cm stddev {1} cm"),
+            }),
+            (new uint[]
+            {
+                0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501, 0x010502, 0x010504,
+                0x010505, 0x010602, 0x010603, 0x010604, 0x010605, 0x010700, 0x010701, 0x010702,
+                0x010703, 0x010800, 0x010801, 0x010802, 0x010900, 0x010901, 0x010902, 0x010a00,
+                0x010a01, 0x010a02, 0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00, 0x010c01,
+                0x010c02, 0x010c03, 0x010d00, 0x010d01, 0x010d02, 0x010d03, 0x010e00, 0x010e01,
+                0x010e02, 0x010e03, 0x010e04, 0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04,
+                0x011000, 0x011001, 0x011002, 0x011100, 0x011200,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"\[lpe\] baro fault, r (" + DecimalWidth5Precision2 + @") m, beta (" + DecimalWidth5Precision2 + @")"),
+                    "[lpe] baro fault, r {0} m, beta {1}"),
+                (2, ExactHistoricalFormat(@"\[lpe\] gps fault (" + GeneralWidthThree + @") (" + GeneralWidthThree + @") (" + GeneralWidthThree + @") (" + GeneralWidthThree + @") (" + GeneralWidthThree + @") (" + GeneralWidthThree + @")"),
+                    "[lpe] gps fault {0} {1} {2} {3} {4} {5}"),
+            }),
+            (new uint[]
+            {
+                0x010501, 0x010502, 0x010504, 0x010505,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"\[lpe\] delayed data too old: (" + DecimalWidth8Precision4 + @")"),
+                    "[lpe] delayed data too old: {0}"),
+            }),
+            (new uint[]
+            {
+                0x010501, 0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605,
+                0x010700, 0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"\[lpe\] reinit P \((" + IndexBelow10 + @"), (" + IndexBelow10 + @")\) negative"),
+                    "[lpe] reinit P ({0}, {1}) negative"),
+                (6, ExactHistoricalFormat(@"\[lpe\] reinit P \((" + IndexBelow10 + @"), (" + IndexBelow10 + @")\) not finite"),
+                    "[lpe] reinit P ({0}, {1}) not finite"),
+                (6, ExactHistoricalFormat(@"\[lpe\] reinit x, x\((" + IndexBelow10 + @")\) not finite"),
+                    "[lpe] reinit x, x({0}) not finite"),
+            }),
+            (new uint[]
+            {
+                0x010501, 0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605,
+                0x010700, 0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802, 0x010900,
+                0x010901, 0x010902, 0x010a00, 0x010a01, 0x010a02, 0x010b00, 0x010b01, 0x010b02,
+                0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03, 0x010d00, 0x010d01, 0x010d02,
+                0x010d03, 0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00, 0x010f01,
+                0x010f02, 0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002, 0x011100, 0x011200,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"\[lpe\] land fault,  beta (" + DecimalWidth5Precision2 + @")"),
+                    "[lpe] land fault,  beta {0}"),
+            }),
+            (new uint[]
+            {
+                0x010602, 0x010603, 0x010604, 0x010605, 0x010700, 0x010701, 0x010702, 0x010703,
+                0x010800, 0x010801, 0x010802, 0x010900, 0x010901, 0x010902, 0x010a00, 0x010a01,
+                0x010a02, 0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00, 0x010c01, 0x010c02,
+                0x010c03, 0x010d00, 0x010d01, 0x010d02, 0x010d03, 0x010e00, 0x010e01, 0x010e02,
+                0x010e03, 0x010e04, 0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04, 0x011000,
+                0x011001, 0x011002, 0x011100, 0x011200,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"\[lpe\] delayed data old: (" + DecimalWidth8Precision4 + @")"),
+                    "[lpe] delayed data old: {0}"),
+                (6, ExactHistoricalFormat(@"\[lpe\] reinit x"),
+                    "[lpe] reinit x"),
+            }),
+            (new uint[]
+            {
+                0x010700, 0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"\[lpe\] Downward-facing Lidar detected with ID (" + IndexBelow4 + @")"),
+                    "[lpe] Downward-facing Lidar detected with ID {0}"),
+                (6, ExactHistoricalFormat(@"\[lpe\] Downward-facing Sonar detected with ID (" + IndexBelow4 + @")"),
+                    "[lpe] Downward-facing Sonar detected with ID {0}"),
+            }),
+            (new uint[]
+            {
+                0x010900, 0x010901, 0x010902, 0x010a00, 0x010a01, 0x010a02, 0x010b00, 0x010b01,
+                0x010b02, 0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03, 0x010d00, 0x010d01,
+                0x010d02, 0x010d03, 0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00,
+                0x010f01, 0x010f02, 0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002, 0x011100,
+                0x011200,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"\[lpe\] Downward-facing Lidar detected with ID (" + IndexBelow4 + @")"),
+                    "[lpe] Downward-facing Lidar detected with ID {0}"),
+                (6, ExactHistoricalFormat(@"\[lpe\] Downward-facing Sonar detected with ID (" + IndexBelow4 + @")"),
+                    "[lpe] Downward-facing Sonar detected with ID {0}"),
+                (6, ExactHistoricalFormat(@"\[lpe\] reinit P \((" + IndexBelow10 + @"), (" + IndexBelow10 + @")\) negative"),
+                    "[lpe] reinit P ({0}, {1}) negative"),
+                (6, ExactHistoricalFormat(@"\[lpe\] reinit P \((" + IndexBelow10 + @"), (" + IndexBelow10 + @")\) not finite"),
+                    "[lpe] reinit P ({0}, {1}) not finite"),
+                (6, ExactHistoricalFormat(@"\[lpe\] reinit x, x\((" + IndexBelow10 + @")\) not finite"),
+                    "[lpe] reinit x, x({0}) not finite"),
+            }),
+            (new uint[]
+            {
+                0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03,
+                0x010d00, 0x010d01, 0x010d02, 0x010d03, 0x010e00, 0x010e01, 0x010e02, 0x010e03,
+                0x010e04, 0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04, 0x011000, 0x011001,
+                0x011002, 0x011100, 0x011200,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"\[lpe\] global origin init \(gps\) : lat (" + DecimalWidth6Precision2 + @") lon (" + DecimalWidth6Precision2 + @") alt (" + DecimalWidth5Precision1 + @") m"),
+                    "[lpe] global origin init (gps) : lat {0} lon {1} alt {2} m"),
+                (6, ExactHistoricalFormat(@"\[lpe\] global origin init \(mocap\) : lat (" + DecimalWidth6Precision2 + @") lon (" + DecimalWidth6Precision2 + @") alt (" + DecimalWidth5Precision1 + @") m"),
+                    "[lpe] global origin init (mocap) : lat {0} lon {1} alt {2} m"),
+                (6, ExactHistoricalFormat(@"\[lpe\] global origin init \(parameter\) : lat (" + DecimalWidth6Precision2 + @") lon (" + DecimalWidth6Precision2 + @") alt (" + DecimalWidth5Precision1 + @") m"),
+                    "[lpe] global origin init (parameter) : lat {0} lon {1} alt {2} m"),
+                (6, ExactHistoricalFormat(@"\[lpe\] global origin init \(vision\) : lat (" + DecimalWidth6Precision2 + @") lon (" + DecimalWidth6Precision2 + @") alt (" + DecimalWidth5Precision1 + @") m"),
+                    "[lpe] global origin init (vision) : lat {0} lon {1} alt {2} m"),
+                (6, ExactHistoricalFormat(@"\[lpe\] mocap data invalid\. eph: (" + DecimalWidth0Precision6 + @") epv: (" + DecimalWidth0Precision6 + @")"),
+                    "[lpe] mocap data invalid. eph: {0} epv: {1}"),
+                (6, ExactHistoricalFormat(@"\[lpe\] mocap position init: (" + DecimalWidth5Precision2 + @"), (" + DecimalWidth5Precision2 + @"), (" + DecimalWidth5Precision2 + @") m std (" + DecimalWidth5Precision2 + @"), (" + DecimalWidth5Precision2 + @"), (" + DecimalWidth5Precision2 + @") m"),
+                    "[lpe] mocap position init: {0}, {1}, {2} m std {3}, {4}, {5} m"),
+                (6, ExactHistoricalFormat(@"\[lpe\] vision data invalid\. eph: (" + DecimalWidth0Precision6 + @") epv: (" + DecimalWidth0Precision6 + @")"),
+                    "[lpe] vision data invalid. eph: {0} epv: {1}"),
+                (6, ExactHistoricalFormat(@"\[lpe\] vision position init: (" + DecimalWidth5Precision2 + @") (" + DecimalWidth5Precision2 + @") (" + DecimalWidth5Precision2 + @") m std (" + DecimalWidth5Precision2 + @") (" + DecimalWidth5Precision2 + @") (" + DecimalWidth5Precision2 + @") m"),
+                    "[lpe] vision position init: {0} {1} {2} m std {3} {4} {5} m"),
+            }),
+            (new uint[]
+            {
+                0x010d00, 0x010d01, 0x010d02, 0x010d03, 0x010e00, 0x010e01, 0x010e02, 0x010e03,
+                0x010e04, 0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04, 0x011000, 0x011001,
+                0x011002, 0x011100, 0x011200,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"command denied during calibration: (" + UnsignedInt + @")\t"),
+                    "command denied during calibration: {0}\t"),
+            }),
+        };
+
+        private static Regex ExactHistoricalFormat(string pattern)
+            => new Regex(@"\A" + pattern + @"\z", RegexOptions.CultureInvariant);
+
+        private static Func<string> HistoricalPx4FormattedReplayTranslation(State state, string raw, byte severity)
+        {
+            var tag = HistoricalPx4SourceTag(state.Version);
+            foreach (var scope in HistoricalPx4FormattedScopes)
+            {
+                if (Array.IndexOf(scope.Tags, tag) < 0)
+                    continue;
+
+                foreach (var format in scope.Formats)
+                {
+                    if (format.Severity != severity)
+                        continue;
+
+                    var match = format.Pattern.Match(raw);
+                    if (match.Success)
+                    {
+                        var translation = ReviewedNumericFormat(format.Key, match);
+                        return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
+                    }
+                }
+            }
+            return null;
+        }
+    }
+}
