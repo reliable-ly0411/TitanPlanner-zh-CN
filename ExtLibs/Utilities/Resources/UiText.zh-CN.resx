@@ -19913,6 +19913,22 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
     <value>PPP[{0}]：已启动</value>
     <comment>"PPP[{0}]: started"</comment>
   </data>
+  <data name="2c10516d4f377b90a47f48c037441a4e7efc51530188fbedf0aa710c7999c32c" xml:space="preserve">
+    <value>预检失败：加速度计 {0} 自检失败（返回值 {1}）</value>
+    <comment>"PREFLIGHT FAIL: ACCEL #{0} TEST FAILED: {1}"</comment>
+  </data>
+  <data name="1129590aed0cff7bfe58c9ad21cc041d1024f5186c453f55dc18f870b0a38959" xml:space="preserve">
+    <value>预检失败：无法读取加速度计</value>
+    <comment>"PREFLIGHT FAIL: ACCEL READ"</comment>
+  </data>
+  <data name="e89e0f3ee1aa157fdb459bc4c8ec3adb30d6ba973851ee9de487f7eba7443475" xml:space="preserve">
+    <value>预检失败：陀螺仪 {0} 自检失败</value>
+    <comment>"PREFLIGHT FAIL: GYRO #{0} SELFTEST FAILED"</comment>
+  </data>
+  <data name="12250033b5881ca9d37e23f2235b2108ddb8ff2f82aeff8d5a067e45acdddcc6" xml:space="preserve">
+    <value>预检失败：罗盘 {0} 自检失败</value>
+    <comment>"PREFLIGHT FAIL: MAG #{0} SELFTEST FAILED"</comment>
+  </data>
   <data name="c3b1dd323584b0ce0b70983e81ec0957ed646b162598f97d1366d43c34598aed" xml:space="preserve">
     <value>进度…20 / 20</value>
     <comment>"PROGRESS... 20 of 20"</comment>
@@ -22835,9 +22851,17 @@ VLAN 标记</value>
     <value>精度：</value>
     <comment>"Precision:"</comment>
   </data>
+  <data name="bc60777b4c2228b5680f25b07e1649d0c75b33a33273680d1f28e25f859ea720" xml:space="preserve">
+    <value>预检提示：加速度计读数不一致，请检查校准</value>
+    <comment>"Preflight Advice: Accels inconsistent - Check Cal"</comment>
+  </data>
   <data name="6e9df5678aaa6391be1256b77403dc5df86c48339b38009f1da915d820067ea2" xml:space="preserve">
     <value>预检提示：陀螺仪 {0} 读数不一致，请检查校准</value>
     <comment>"Preflight Advice: Gyro {0} inconsistent - Check Cal"</comment>
+  </data>
+  <data name="e9d692545fee43f0c39aa0ccfc2ab5cc3c58e4e4a96b6d57abe785e7ee55ac89" xml:space="preserve">
+    <value>预检提示：陀螺仪读数不一致，请检查校准</value>
+    <comment>"Preflight Advice: Gyros inconsistent - Check Cal"</comment>
   </data>
   <data name="7fa7fba30dad227f42fedacb3a000dc6e1ed4e15c52596fd09c4411dfd03c5c3" xml:space="preserve">
     <value>预检失败：加速度计读数超出范围，解锁时请保持静止</value>
@@ -22854,6 +22878,10 @@ VLAN 标记</value>
   <data name="6e776140d02c61d9b2ae50de48fa43f6887b9e39387b7a61e60047130176b1b7" xml:space="preserve">
     <value>预检失败：加速度计 {0} 未校准</value>
     <comment>"Preflight Fail: Accel {0} uncalibrated"</comment>
+  </data>
+  <data name="d51117c40cef5804de12b47b6e2df667cd777ade9399807ab4a491d1a1cbada8" xml:space="preserve">
+    <value>预检失败：加速度计读数不一致，请检查校准</value>
+    <comment>"Preflight Fail: Accels inconsistent - Check Cal"</comment>
   </data>
   <data name="0db84fb5c2aa6d3e2c506b5f3cf3fe36456f3091a4d297cac7ea73f1925d5893" xml:space="preserve">
     <value>预检失败：空速无效</value>
@@ -22899,9 +22927,17 @@ VLAN 标记</value>
     <value>预检失败：CPU 负载过高（{0}%）</value>
     <comment>"Preflight Fail: CPU load too high: {0}%"</comment>
   </data>
+  <data name="e3e9a0b790747eaf1c124b42dce1014614c0ef0ee9042be7a4af2522596398dd" xml:space="preserve">
+    <value>预检失败：罗盘 {0}（设备 ID {1}）未校准</value>
+    <comment>"Preflight Fail: Compass #{0} {1} uncalibrated"</comment>
+  </data>
   <data name="62205e5c83dc4fe629a53f48da32378400f89e192f7db9e1d49b4d06191657ed" xml:space="preserve">
     <value>预检失败：缺少罗盘传感器 {0}</value>
     <comment>"Preflight Fail: Compass Sensor {0} missing"</comment>
+  </data>
+  <data name="4ba26b64d727a38b679fafe42571a90512fd14fd5b42529aa1fec5e85cb09896" xml:space="preserve">
+    <value>预检失败：罗盘传感器读数不一致</value>
+    <comment>"Preflight Fail: Compass Sensors inconsistent"</comment>
   </data>
   <data name="d4f32b43597e259bcf421d49aea9aeefc6fa508647cbeab276a5dc4188a1bc2f" xml:space="preserve">
     <value>预检失败：罗盘 {0} 故障</value>
@@ -23006,6 +23042,10 @@ VLAN 标记</value>
   <data name="c09a1a88c2bd6ee6a70d81002f2b8d33f78068dafeb34ec1918b6b1f48fbe435" xml:space="preserve">
     <value>预检失败：陀螺仪 {0} 未校准</value>
     <comment>"Preflight Fail: Gyro {0} uncalibrated"</comment>
+  </data>
+  <data name="b7e826e1af3043ceba0cd3523c92c7980fb800f3b50127c9b3511c3bb90e18ea" xml:space="preserve">
+    <value>预检失败：陀螺仪读数不一致，请检查校准</value>
+    <comment>"Preflight Fail: Gyros inconsistent - Check Cal"</comment>
   </data>
   <data name="5772aa1d6575576801935d6ea902a90c4f71dc92ea8469fc6aacb19b1d013af8" xml:space="preserve">
     <value>预检失败：加速度计偏置过大</value>
@@ -23311,6 +23351,10 @@ VLAN 标记</value>
     <value>主 GPS 速度不确定度（m/s）</value>
     <comment>"Primary GPS speed uncertainty (m/s)"</comment>
   </data>
+  <data name="eabb9e13ca869b12e7a37cdd83d51baa78b0e4fa8bf177904fbf2cdbd7cc7a17" xml:space="preserve">
+    <value>未找到主加速度计</value>
+    <comment>"Primary accelerometer not found"</comment>
+  </data>
   <data name="89feaf683bb787fcd77c613d15760e40a18d94d0a87f8e9a771c7ac5a34a67a3" xml:space="preserve">
     <value>主空速传感器编号超过已连接数量，已选用最后一个传感器</value>
     <comment>"Primary airspeed index bigger than number connected sensors. Take last sensor.\t"</comment>
@@ -23319,9 +23363,21 @@ VLAN 标记</value>
     <value>主空速温度读数（单位随消息来源）</value>
     <comment>"Primary airspeed temperature reading (units depend on source)"</comment>
   </data>
+  <data name="11d26760b83dc3d7449a3aacf4d8a2a0e351ed8a4059fb19c7bcb1f92e32e24b" xml:space="preserve">
+    <value>主气压计无法工作</value>
+    <comment>"Primary barometer not operational"</comment>
+  </data>
   <data name="352e2b4d7ce6985a8f0b61b5107f9e9449e31cd22f6dfc828db719b41be76da8" xml:space="preserve">
     <value>主电池第 {0} 节电压 (V)</value>
     <comment>"Primary battery cell {0} voltage (V)"</comment>
+  </data>
+  <data name="6a0ac2771bcf5db0f2fb8a0ae78572b4299759fbcf61e95400a5037580943e31" xml:space="preserve">
+    <value>未找到主罗盘</value>
+    <comment>"Primary compass not found"</comment>
+  </data>
+  <data name="2f64006bd87ba0cd5ceb882581faceec092157270aef0cd19f6b584af507eb56" xml:space="preserve">
+    <value>未找到主陀螺仪</value>
+    <comment>"Primary gyro not found"</comment>
   </data>
   <data name="d60dbba079223254d4c49c230a515bc107a997e69f811365da2387f8557b9cec" xml:space="preserve">
     <value>优先级</value>
@@ -30863,6 +30919,18 @@ Acc：当前测定位置的精度
     <value>警告：转速传感器状态不佳</value>
     <comment>"Warning: Poor RPM Sensor Health"</comment>
   </data>
+  <data name="229c5dc41ffae400c9b08af707163289ad05dcc13ac280eba92e52d74116c82f" xml:space="preserve">
+    <value>警告：未找到主加速度计</value>
+    <comment>"Warning: Primary accelerometer not found"</comment>
+  </data>
+  <data name="1e3c40fd61c7d5ed18e5b881d8745a1f1a520251cc7d029c5186b3e3e4e8d768" xml:space="preserve">
+    <value>警告：未找到主罗盘</value>
+    <comment>"Warning: Primary compass not found"</comment>
+  </data>
+  <data name="c93665ac56e8f6a598561739d521bf5f7e72963a323eaedcfd5d6a5e42301110" xml:space="preserve">
+    <value>警告：未找到主陀螺仪</value>
+    <comment>"Warning: Primary gyro not found"</comment>
+  </data>
   <data name="90522e57bba35fb397ad26f5f48d38528dab49b0dca4fd5a4a207c8152c75145" xml:space="preserve">
     <value>警告：本机未安装以下地图源：</value>
     <comment>"Warning: this computer has no map source named "</comment>
@@ -32699,6 +32767,10 @@ http://www.magnetic-declination.com/</value>
   <data name="ee1253083ce40c1b0fb27f6056b98d2339d41dbbbc301a91dc8946c77012d12e" xml:space="preserve">
     <value>等待抛投</value>
     <comment>"waiting for throw"</comment>
+  </data>
+  <data name="d631c5e63fe79bc51f47780cd79e83237bae8ae1e03322c3bf10b4a48529ee4a" xml:space="preserve">
+    <value>警告：主气压计无法工作</value>
+    <comment>"warning: primary barometer not operational"</comment>
   </data>
   <data name="1ebc36b42c3b48461ea7b2b695d5270f40dc58be210847a4bb52422a16eba0bb" xml:space="preserve">
     <value>看门狗：本次跳过解锁检查</value>

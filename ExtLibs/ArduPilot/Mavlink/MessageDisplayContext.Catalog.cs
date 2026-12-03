@@ -421,8 +421,170 @@ namespace MissionPlanner
             return null;
         }
 
+        private const string Px4CompassDeviceUncalibratedKey = "Preflight Fail: Compass #{0} {1} uncalibrated";
+        private const string Px4CompassUncalibratedKey = "Preflight Fail: Compass {0} uncalibrated";
+        private static readonly Regex Px4CompassDeviceUncalibrated = new Regex(
+            @"\APreflight Fail: Compass #([0-3]) (0|[1-9][0-9]{0,8}) uncalibrated\z", RegexOptions.CultureInvariant);
+        private static readonly Regex Px4CompassHashUncalibrated = new Regex(
+            @"\APreflight Fail: Compass #([0-3]) uncalibrated\z", RegexOptions.CultureInvariant);
+        private static readonly (Regex Pattern, string Key)[] Px4EarlySensorFailures =
+        {
+            (new Regex(@"\APreflight Fail: Accel Sensor #(0) missing\z", RegexOptions.CultureInvariant), "Preflight Fail: Accel Sensor {0} missing"),
+            (new Regex(@"\APreflight Fail: no valid data from Accel #([0-2])\z", RegexOptions.CultureInvariant), "Preflight Fail: No valid data from Accel {0}"),
+            (new Regex(@"\APreflight Fail: Accel #([0-2]) uncalibrated\z", RegexOptions.CultureInvariant), "Preflight Fail: Accel {0} uncalibrated"),
+            (new Regex(@"\APreflight Fail: Gyro Sensor #(0) missing\z", RegexOptions.CultureInvariant), "Preflight Fail: Gyro Sensor {0} missing"),
+            (new Regex(@"\APreflight Fail: no valid data from Gyro #([0-2])\z", RegexOptions.CultureInvariant), "Preflight Fail: No valid data from Gyro {0}"),
+            (new Regex(@"\APreflight Fail: Gyro #([0-2]) uncalibrated\z", RegexOptions.CultureInvariant), "Preflight Fail: Gyro {0} uncalibrated"),
+            (new Regex(@"\APreflight Fail: Compass Sensor #(0) missing\z", RegexOptions.CultureInvariant), "Preflight Fail: Compass Sensor {0} missing"),
+            (new Regex(@"\APreflight Fail: no valid data from Compass #([0-3])\z", RegexOptions.CultureInvariant), "Preflight Fail: No valid data from Compass {0}"),
+            (new Regex(@"\APreflight Fail: Baro Sensor #(0) missing\z", RegexOptions.CultureInvariant), "Preflight Fail: barometer {0} missing"),
+            (new Regex(@"\APreflight Fail: no valid data from Baro #(0)\z", RegexOptions.CultureInvariant), "Preflight Fail: No valid data from Baro {0}"),
+        };
+
+        private static Func<string> Px4EarlySensorReplayTranslation(State state, string raw, byte severity)
+        {
+            if (state.Heartbeat != Family.Px4 || raw == null || !IsEarlierPx4DiagnosticSource(state))
+                return null;
+
+            var translation = Px4EarlySensorText(state.Version, raw, severity);
+            if (translation == null)
+                return null;
+            return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
+        }
+
+        // These Commander versions number sensor instances with '#'. Only instance zero is mandatory.
+        private static Func<string> Px4EarlySensorText(int version, string raw, byte severity)
+        {
+            if (severity == (byte)MAVLink.MAV_SEVERITY.INFO)
+            {
+                if (raw == "Preflight Advice: Accels inconsistent - Check Cal" ||
+                    raw == "Preflight Advice: Gyros inconsistent - Check Cal")
+                    return () => ReviewedLiteral(raw);
+                return null;
+            }
+            if (severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL)
+                return null;
+
+            switch (raw)
+            {
+                case Px4LegacyAccelRange:
+                case "Preflight Fail: Accels inconsistent - Check Cal":
+                case "Preflight Fail: Gyros inconsistent - Check Cal":
+                case "Primary compass not found":
+                case "Primary accelerometer not found":
+                case "Primary gyro not found":
+                case "Preflight Fail: Compass Sensors inconsistent" when version <= Px4Release192:
+                    return () => ReviewedLiteral(raw);
+            }
+
+            // These two builds append a decimal device ID. Ten digits fill all 50 bytes,
+            // and the old sender does not transmit a terminal chunk for that length.
+            bool compassReportsDevice = version == Px4Release1110 || version == Px4Release1111;
+            var compass = (compassReportsDevice ? Px4CompassDeviceUncalibrated : Px4CompassHashUncalibrated).Match(raw);
+            if (compass.Success)
+                return ReviewedNumericFormat(compassReportsDevice ? Px4CompassDeviceUncalibratedKey : Px4CompassUncalibratedKey, compass);
+
+            if (version >= Px4Release1100)
+            {
+                var angle = Px4CompassInconsistency.Pattern.Match(raw);
+                if (angle.Success)
+                    return ReviewedNumericFormat(Px4CompassInconsistency.Key, angle);
+            }
+
+            foreach (var rule in Px4EarlySensorFailures)
+            {
+                var match = rule.Pattern.Match(raw);
+                if (match.Success)
+                    return ReviewedNumericFormat(rule.Key, match);
+            }
+            return null;
+        }
+
+        private const string Px4UppercaseAccelSelfTestKey = "PREFLIGHT FAIL: ACCEL #{0} TEST FAILED: {1}";
+        private static readonly Regex Px4UppercaseAccelSelfTest = new Regex(
+            @"\APREFLIGHT FAIL: ACCEL #([0-2]) TEST FAILED: (-?[1-9][0-9]{0,9})\z", RegexOptions.CultureInvariant);
+        private static readonly (Regex Pattern, string Key)[] Px4UppercaseSensorFailures =
+        {
+            (new Regex(@"\APREFLIGHT FAIL: NO MAG SENSOR #(0)\z", RegexOptions.CultureInvariant), "Preflight Fail: Compass Sensor {0} missing"),
+            (new Regex(@"\APREFLIGHT FAIL: MAG #([0-3]) UNCALIBRATED\z", RegexOptions.CultureInvariant), "Preflight Fail: Compass {0} uncalibrated"),
+            (new Regex(@"\APREFLIGHT FAIL: MAG #([0-3]) SELFTEST FAILED\z", RegexOptions.CultureInvariant), "PREFLIGHT FAIL: MAG #{0} SELFTEST FAILED"),
+            (new Regex(@"\APREFLIGHT FAIL: NO ACCEL SENSOR #(0)\z", RegexOptions.CultureInvariant), "Preflight Fail: Accel Sensor {0} missing"),
+            (new Regex(@"\APREFLIGHT FAIL: ACCEL #([0-2]) UNCALIBRATED\z", RegexOptions.CultureInvariant), "Preflight Fail: Accel {0} uncalibrated"),
+            (new Regex(@"\APREFLIGHT FAIL: NO GYRO SENSOR #(0)\z", RegexOptions.CultureInvariant), "Preflight Fail: Gyro Sensor {0} missing"),
+            (new Regex(@"\APREFLIGHT FAIL: GYRO #([0-2]) UNCALIBRATED\z", RegexOptions.CultureInvariant), "Preflight Fail: Gyro {0} uncalibrated"),
+            (new Regex(@"\APREFLIGHT FAIL: GYRO #([0-2]) SELFTEST FAILED\z", RegexOptions.CultureInvariant), "PREFLIGHT FAIL: GYRO #{0} SELFTEST FAILED"),
+            (new Regex(@"\APREFLIGHT FAIL: NO BARO SENSOR #(0)\z", RegexOptions.CultureInvariant), "Preflight Fail: barometer {0} missing"),
+        };
+
+        private static Func<string> Px4UppercaseSensorReplayTranslation(State state, string raw, byte severity)
+        {
+            if (state.Heartbeat != Family.Px4 || raw == null || !IsEarlierPx4DiagnosticSource(state))
+                return null;
+            var translation = Px4UppercaseSensorText(state.Version, raw, severity);
+            if (translation == null)
+                return null;
+            return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
+        }
+
+        private static Func<string> Px4UppercaseSensorText(int version, string raw, byte severity)
+        {
+            if (severity == (byte)MAVLink.MAV_SEVERITY.INFO)
+            {
+                switch (raw)
+                {
+                    case "PREFLIGHT ADVICE: ACCELS INCONSISTENT - CHECK CAL":
+                        return () => ReviewedLiteral("Preflight Advice: Accels inconsistent - Check Cal");
+                    case "PREFLIGHT ADVICE: GYROS INCONSISTENT - CHECK CAL":
+                        return () => ReviewedLiteral("Preflight Advice: Gyros inconsistent - Check Cal");
+                }
+            }
+            if (severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL)
+                return null;
+
+            switch (raw)
+            {
+                case "PREFLIGHT FAIL: ACCELS INCONSISTENT - CHECK CAL":
+                    return () => ReviewedLiteral("Preflight Fail: Accels inconsistent - Check Cal");
+                case "PREFLIGHT FAIL: GYROS INCONSISTENT - CHECK CAL":
+                    return () => ReviewedLiteral("Preflight Fail: Gyros inconsistent - Check Cal");
+                case "PREFLIGHT FAIL: MAG SENSORS INCONSISTENT":
+                    return () => ReviewedLiteral("Preflight Fail: Compass Sensors inconsistent");
+                case "PREFLIGHT FAIL: ACCEL RANGE, hold still on arming":
+                    return () => ReviewedLiteral(Px4LegacyAccelRange);
+                case "PREFLIGHT FAIL: ACCEL READ":
+                case "Warning: Primary compass not found" when version == Px4Release170:
+                case "Warning: Primary accelerometer not found" when version == Px4Release170:
+                case "Warning: Primary gyro not found" when version == Px4Release170:
+                case "warning: primary barometer not operational" when version == Px4Release170:
+                case "Primary compass not found" when version != Px4Release170:
+                case "Primary accelerometer not found" when version != Px4Release170:
+                case "Primary gyro not found" when version != Px4Release170:
+                case "Primary barometer not operational" when version != Px4Release170:
+                    return () => ReviewedLiteral(raw);
+            }
+
+            var failure = Px4UppercaseAccelSelfTest.Match(raw);
+            if (failure.Success && int.TryParse(failure.Groups[2].Value, NumberStyles.AllowLeadingSign,
+                    CultureInfo.InvariantCulture, out _))
+                return ReviewedNumericFormat(Px4UppercaseAccelSelfTestKey, failure);
+
+            foreach (var rule in Px4UppercaseSensorFailures)
+            {
+                var match = rule.Pattern.Match(raw);
+                if (match.Success)
+                    return ReviewedNumericFormat(rule.Key, match);
+            }
+            return null;
+        }
+
         private static Func<string> Px4StockReplayListTranslation(State state, string raw, byte severity)
         {
+            if (IsPx4FullFingerprintRelease(state.Version))
+                return Px4UppercaseSensorReplayTranslation(state, raw, severity);
+
+            if (IsPx4EarlySensorRelease(state.Version))
+                return Px4EarlySensorReplayTranslation(state, raw, severity);
+
             if (IsPx4LegacySensorRelease(state.Version))
                 return Px4LegacySensorReplayTranslation(state, raw, severity) ??
                     Px413DistanceReplayTranslation(state, raw, severity);
