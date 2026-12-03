@@ -50430,6 +50430,302 @@
           "recordSha256": "43464a514c50ce990d1cfbf09c8b242f05b1f94b4ab4cb358f52820d5b1ee191"
         }
       ]
+    },
+    {
+      "englishSha256": "45103bc1ea2b74a1e897e7fabcf594475b8fdc7e74946599118f5b84478951e1",
+      "chinese": "飞控板安装的自定义俯仰角。正值表示抬头，负值表示低头；仅在本版朝向为 CUSTOM 时使用。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "AHRS_",
+          "key": "AHRS_CUSTOM_PIT",
+          "recordSha256": "e1856196f3860c03d359b6cd3bb7a87eec3647c3dbaca859c8e021d65cfa9e52"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "AHRS_",
+          "key": "AHRS_CUSTOM_PIT",
+          "recordSha256": "e1856196f3860c03d359b6cd3bb7a87eec3647c3dbaca859c8e021d65cfa9e52"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "AHRS_",
+          "key": "AHRS_CUSTOM_PIT",
+          "recordSha256": "e1856196f3860c03d359b6cd3bb7a87eec3647c3dbaca859c8e021d65cfa9e52"
+        }
+      ],
+      "reason": "保留固定源码模拟器记录已验证的措辞。正式目录新增了同原文的独立审译。"
+    },
+    {
+      "englishSha256": "ebcadd37e0a36e78f3c854ff1529b768c49fd6fdd9dc64a519423a518e64263e",
+      "chinese": "飞控板安装的自定义横滚角。正值表示向右滚转，负值表示向左滚转；仅在本版朝向为 CUSTOM 时使用。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "AHRS_",
+          "key": "AHRS_CUSTOM_ROLL",
+          "recordSha256": "333f3d0b51aaf2b6d40d60eeb500e32433d79b34d6bfd9e7dd8004e054154e6e"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "AHRS_",
+          "key": "AHRS_CUSTOM_ROLL",
+          "recordSha256": "333f3d0b51aaf2b6d40d60eeb500e32433d79b34d6bfd9e7dd8004e054154e6e"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "AHRS_",
+          "key": "AHRS_CUSTOM_ROLL",
+          "recordSha256": "333f3d0b51aaf2b6d40d60eeb500e32433d79b34d6bfd9e7dd8004e054154e6e"
+        }
+      ],
+      "reason": "保留固定源码模拟器记录已验证的措辞。正式目录新增了同原文的独立审译。"
+    },
+    {
+      "englishSha256": "87487147c4a0b24f2554f348003cf830a016db6df807b04c15979ad5a4578e9b",
+      "chinese": "飞控板安装的自定义偏航角。正值表示向右偏航，负值表示向左偏航；仅在本版朝向为 CUSTOM 时使用。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "AHRS_",
+          "key": "AHRS_CUSTOM_YAW",
+          "recordSha256": "0d4c7c9e04a2aef324049065db975ce29db43c3ad0f549110f4cb5535a5366eb"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "AHRS_",
+          "key": "AHRS_CUSTOM_YAW",
+          "recordSha256": "0d4c7c9e04a2aef324049065db975ce29db43c3ad0f549110f4cb5535a5366eb"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "AHRS_",
+          "key": "AHRS_CUSTOM_YAW",
+          "recordSha256": "0d4c7c9e04a2aef324049065db975ce29db43c3ad0f549110f4cb5535a5366eb"
+        }
+      ],
+      "reason": "保留固定源码模拟器记录已验证的措辞。正式目录新增了同原文的独立审译。"
+    },
+    {
+      "englishSha256": "f46f884d7cf091e7667c1913a87393c7453c8642251c665338f4f62df2ecf3da",
+      "chinese": "罗盘安装的自定义俯仰偏移角。正值表示抬头，负值表示低头；仅在对应罗盘朝向选择 CUSTOM 时使用。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_CUS_PIT",
+          "recordSha256": "b1d5e984f4aa292e8f18e9e46c6db00e3c9d5d0c404c12785d69c82019528ab5"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_CUS_PIT",
+          "recordSha256": "b1d5e984f4aa292e8f18e9e46c6db00e3c9d5d0c404c12785d69c82019528ab5"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_CUS_PIT",
+          "recordSha256": "b1d5e984f4aa292e8f18e9e46c6db00e3c9d5d0c404c12785d69c82019528ab5"
+        }
+      ],
+      "reason": "保留固定源码模拟器记录已验证的措辞。正式目录新增了同原文的独立审译。"
+    },
+    {
+      "englishSha256": "387721145973f9ab57ccee1a9d647970eabb9b5fc934391f41f8f8352930e941",
+      "chinese": "罗盘安装的自定义横滚偏移角。正值表示向右滚转，负值表示向左滚转；仅在对应罗盘朝向选择 CUSTOM 时使用。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_CUS_ROLL",
+          "recordSha256": "43241a9c8d2943cad75d2e8d99786c4d00a2727a41b5f8caf2db7674fef8b53c"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_CUS_ROLL",
+          "recordSha256": "43241a9c8d2943cad75d2e8d99786c4d00a2727a41b5f8caf2db7674fef8b53c"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_CUS_ROLL",
+          "recordSha256": "43241a9c8d2943cad75d2e8d99786c4d00a2727a41b5f8caf2db7674fef8b53c"
+        }
+      ],
+      "reason": "保留固定源码模拟器记录已验证的措辞。正式目录新增了同原文的独立审译。"
+    },
+    {
+      "englishSha256": "1a7a351d63de43c159e299335908fc66d9045316c2275770076efcfb2db376ee",
+      "chinese": "罗盘安装的自定义偏航偏移角。正值表示向右偏航，负值表示向左偏航；仅在对应罗盘朝向选择 CUSTOM 时使用。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_CUS_YAW",
+          "recordSha256": "2edba73b60f634994c58a6722582f3295549c4eb775fbe23f4d6816782897cf9"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_CUS_YAW",
+          "recordSha256": "2edba73b60f634994c58a6722582f3295549c4eb775fbe23f4d6816782897cf9"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_CUS_YAW",
+          "recordSha256": "2edba73b60f634994c58a6722582f3295549c4eb775fbe23f4d6816782897cf9"
+        }
+      ],
+      "reason": "保留固定源码模拟器记录已验证的措辞。正式目录新增了同原文的独立审译。"
+    },
+    {
+      "englishSha256": "629e7425bd32fe478aab51572eeecb9ab1d95c5fd4ab18440c33ce657e686a55",
+      "chinese": "启用地面站遥测失效保护。连续 FS_TIMEOUT 秒未收到 MAVLink 心跳时，按选定模式和 FS_ACTION 处理。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Rover",
+          "section": "vehicles",
+          "group": "Rover",
+          "key": "FS_GCS_ENABLE",
+          "recordSha256": "959a445c2d1f5025850602cc18e46776d1f34eafa198c3f306a17531dc183e95"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "vehicles",
+          "group": "Rover",
+          "key": "FS_GCS_ENABLE",
+          "recordSha256": "959a445c2d1f5025850602cc18e46776d1f34eafa198c3f306a17531dc183e95"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "vehicles",
+          "group": "Rover",
+          "key": "FS_GCS_ENABLE",
+          "recordSha256": "959a445c2d1f5025850602cc18e46776d1f34eafa198c3f306a17531dc183e95"
+        }
+      ],
+      "reason": "保留固定源码模拟器记录已验证的措辞。正式目录新增了同原文的独立审译。"
+    },
+    {
+      "englishSha256": "41427c53555b538b7b5930a38592eaa72cbf6b19b23238b1b8a79d640cdfbb07",
+      "chinese": "为选定通道启用 Volz 舵机协议的位掩码。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "SERVO_VOLZ_",
+          "key": "SERVO_VOLZ_MASK",
+          "recordSha256": "8fc15e1688c46b3f7dee67b5cf6d59fe4eb2f6b8330ee6de913472dfd8294f41"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERVO_VOLZ_",
+          "key": "SERVO_VOLZ_MASK",
+          "recordSha256": "8fc15e1688c46b3f7dee67b5cf6d59fe4eb2f6b8330ee6de913472dfd8294f41"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "SERVO_VOLZ_",
+          "key": "SERVO_VOLZ_MASK",
+          "recordSha256": "8fc15e1688c46b3f7dee67b5cf6d59fe4eb2f6b8330ee6de913472dfd8294f41"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "SERVO_VOLZ_",
+          "key": "SERVO_VOLZ_MASK",
+          "recordSha256": "8fc15e1688c46b3f7dee67b5cf6d59fe4eb2f6b8330ee6de913472dfd8294f41"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERVO_VOLZ_",
+          "key": "SERVO_VOLZ_MASK",
+          "recordSha256": "8fc15e1688c46b3f7dee67b5cf6d59fe4eb2f6b8330ee6de913472dfd8294f41"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "SERVO_VOLZ_",
+          "key": "SERVO_VOLZ_MASK",
+          "recordSha256": "8fc15e1688c46b3f7dee67b5cf6d59fe4eb2f6b8330ee6de913472dfd8294f41"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "SERVO_VOLZ_",
+          "key": "SERVO_VOLZ_MASK",
+          "recordSha256": "8fc15e1688c46b3f7dee67b5cf6d59fe4eb2f6b8330ee6de913472dfd8294f41"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERVO_VOLZ_",
+          "key": "SERVO_VOLZ_MASK",
+          "recordSha256": "8fc15e1688c46b3f7dee67b5cf6d59fe4eb2f6b8330ee6de913472dfd8294f41"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "SERVO_VOLZ_",
+          "key": "SERVO_VOLZ_MASK",
+          "recordSha256": "8fc15e1688c46b3f7dee67b5cf6d59fe4eb2f6b8330ee6de913472dfd8294f41"
+        }
+      ],
+      "reason": "保留固定源码模拟器记录已验证的措辞。正式目录新增了同原文的独立审译。"
     }
   ],
   "directSourceEvidence": {
