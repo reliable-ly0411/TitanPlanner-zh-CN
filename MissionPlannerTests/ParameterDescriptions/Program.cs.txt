@@ -4205,6 +4205,16 @@ internal static class Program
             Check(extraRate.SearchText.Contains("PWM EXTRA 1") && extraRate.Units == "Hz" && extraRate.Options == "0 400" &&
                 extraRate.Description.StartsWith(old.Present("PWM_EXTRA_RATE1", false).Description, StringComparison.Ordinal),
                 "extra bank label matches the native parameter and retains its published source text");
+            var rangeAid = old.Present("EKF2_RNG_A_HMAX", true);
+            var opticNoise = old.Present("EKF2_OF_N_MAX", true);
+            var visionAxis = old.Present("EKF2_EV_POS_Y", true);
+            Check(rangeAid.SearchText.Contains("离地高度") && rangeAid.Units == "m" && rangeAid.Options == "1.0 10.0",
+                "stock legacy range fusion describes height above ground without changing the published range");
+            Check(opticNoise.SearchText.Contains("EKF2_OF_N_MAX >= EKF2_OF_N_MIN") &&
+                old.Present("EKF2_OF_N_MAX", false).Description.Contains("EKF2_OF_N_MAXN") && opticNoise.Units == "rad/s",
+                "legacy optical flow help preserves the official text and clarifies its mistyped parameter reference");
+            Check(visionAxis.SearchText.Contains("向右为正") && visionAxis.Units == "m",
+                "legacy vision position help uses the actual body axis");
             var normalizedPwm = old.Present("RC1_TRIM", true);
             var manualSwitch = old.Present("RC_MAP_MAN_SW", true);
             Check(normalizedPwm.SearchText.Contains("油门通道的中点与最小值相同") &&
