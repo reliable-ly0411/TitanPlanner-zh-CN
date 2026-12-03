@@ -8,6 +8,8 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
+# Match ParameterDescriptionSnapshot.MaxFormalBundleCharacters in the application.
+MAX_FORMAL_BUNDLE_CHARACTERS = 128 * 1024 * 1024
 
 
 def sha(text):
@@ -98,6 +100,14 @@ def expanded_descriptions(catalog, releases):
     return expanded
 
 
+def check_formal_bundle_size(data):
+    # XmlReader counts UTF-16 code units, not bytes or Unicode code points.
+    characters = len(data.decode('utf-8').encode('utf-16-le')) // 2
+    if characters > MAX_FORMAL_BUNDLE_CHARACTERS:
+        raise ValueError(f'Embedded official parameter XML is {characters:,} UTF-16 code units; '
+                         f'limit is {MAX_FORMAL_BUNDLE_CHARACTERS:,}')
+
+
 def bundle_resource(bundle):
     """Serialize embedded PDEF with one line per parameter and exact leaf text."""
     line_endings = {'release', 'paramfile', 'firmware', 'parameters', 'param'}
@@ -163,7 +173,9 @@ def main():
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     catalog = json.loads((ROOT / 'localization/zh-Hans/parameter-translations.json').read_text(encoding='utf-8'))
-    bundle = ET.parse(ROOT / 'localization/parameters/official-first-batch.xml').getroot()
+    formal_bundle = (ROOT / 'localization/parameters/official-first-batch.xml').read_bytes()
+    check_formal_bundle_size(formal_bundle)
+    bundle = ET.fromstring(formal_bundle)
     expected = resource(catalog, bundle)
     output = ROOT / 'localization/parameters/zh-CN.xml'
     periph = ap_periph_resource()

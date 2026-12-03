@@ -178,14 +178,19 @@ namespace MissionPlanner.Utilities
             using (var reader = OpenXmlReader(stream, embedded)) return XDocument.Load(reader);
         }
 
+        // Only the compiled-in official registry uses this budget. Keep in sync with build_parameter_catalog.py.
+        internal const int MaxFormalBundleCharacters = 128 * 1024 * 1024;
+
         internal static XmlReader OpenXmlReader(Stream stream, bool embedded)
+            => OpenXmlReader(stream, (embedded ? 64 : 24) * 1024 * 1024);
+
+        internal static XmlReader OpenXmlReader(Stream stream, int maxCharactersInDocument)
         {
-            // The embedded registry holds many releases. Network data remains limited per document.
             var settings = new XmlReaderSettings
             {
                 DtdProcessing = DtdProcessing.Prohibit,
                 XmlResolver = null,
-                MaxCharactersInDocument = (embedded ? 64 : 24) * 1024 * 1024
+                MaxCharactersInDocument = maxCharactersInDocument
             };
             return XmlReader.Create(stream, settings);
         }
@@ -510,7 +515,9 @@ namespace MissionPlanner.Utilities
         {
             XElement release = null;
             using (var stream = ParameterDescriptionSnapshot.OpenDescriptionStream(data, embedded: true))
-            using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(stream, embedded: true))
+            using (var reader = firmwareType.HasValue
+                ? ParameterDescriptionSnapshot.OpenXmlReader(stream, embedded: true)
+                : ParameterDescriptionSnapshot.OpenXmlReader(stream, ParameterDescriptionSnapshot.MaxFormalBundleCharacters))
             {
                 reader.MoveToContent();
                 while (!reader.EOF)
