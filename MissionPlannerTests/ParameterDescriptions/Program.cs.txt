@@ -3895,6 +3895,17 @@ internal static class Program
             Check(canFailsafe.Options == "-1 8191" && canFailsafe.SearchText.Contains("UAVCAN_EC_FUNC1") &&
                 canFailsafe.Description.StartsWith(release.Present("UAVCAN_EC_FAIL1", false).Description, StringComparison.Ordinal),
                 "CAN channel help preserves the original range, function link and English");
+            var septentrio = release.Present("SEP_OUTP_HZ", true);
+            var constellations = release.Present("SEP_CONST_USAGE", true);
+            var heading = release.Present("SEP_YAW_OFFS", true);
+            Check(septentrio.Options == "0 3\n0: 5 Hz\n1: 10 Hz\n2: 20 Hz\n3: 25 Hz" &&
+                septentrio.SearchText.Contains("主要 SBF 数据块的频率") &&
+                constellations.Options.StartsWith("0 63\nbit 0: GPS\nbit 1: GLONASS", StringComparison.Ordinal),
+                "Septentrio output rate and constellation bits preserve the published option order");
+            Check(heading.Units == "deg" && heading.Options == "-360.0 360.0" &&
+                heading.SearchText.Contains("顺时针") &&
+                heading.Description.StartsWith(release.Present("SEP_YAW_OFFS", false).Description, StringComparison.Ordinal),
+                "Septentrio heading note keeps the sign, original wording and angle unit");
             var externalX = release.Present("EKF2_EV_POS_X", true);
             var externalY = release.Present("EKF2_EV_POS_Y", true);
             var externalZ = release.Present("EKF2_EV_POS_Z", true);

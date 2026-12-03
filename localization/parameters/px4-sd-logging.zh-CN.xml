@@ -8588,6 +8588,145 @@ armed.</english>
       <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
       <options />
     </param>
+    <param name="SEP_AUTO_CONFIG" recordSha256="8bda348946da08738843656a5a198b07e8377b35c1a53679276c882d83b25064" units="">
+      <english>By default, the receiver is automatically configured. Sometimes it may be used for multiple purposes.
+If the offered parameters aren't sufficient, this parameter can be disabled to have full control of the receiver configuration.
+A good way to use this is to enable automatic configuration, let the receiver be configured, and then disable it to make manual adjustments.</english>
+      <chinese>默认自动配置接收机。接收机兼作其他用途且提供的参数不足时，可关闭自动配置以手动管理接收机。也可先由系统完成自动配置，再关闭此项进行手动调整。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_CONST_USAGE" recordSha256="65400e7080c35cbd5259b4ec7c76f40e1684475121fcc36b5b37299d7acd9bae" units="">
+      <english>Choice of which constellations the receiver should use for PVT computation.
+When this is 0, the constellation usage isn't changed.</english>
+      <chinese>选择接收机计算位置、速度和时间（PVT）使用的卫星星座。设为 0 时保留接收机当前的星座设置。</chinese>
+      <options>0 63
+bit 0: GPS
+bit 1: GLONASS
+bit 2: Galileo
+bit 3: SBAS
+bit 4: BeiDou</options>
+    </param>
+    <param name="SEP_DUMP_COMM" recordSha256="4348e596c598f8fde2dbaace869a335ddacedfb31fb14bf3ad03380e8b5e748d" units="">
+      <english>Log raw communication between the driver and connected receivers.
+For example, "To receiver" will log all commands and corrections sent by the driver to the receiver.</english>
+      <chinese>记录驱动与已连接接收机之间的原始通信。例如选择“To receiver”（发往接收机）可记录驱动向接收机发送的所有命令和校正数据。</chinese>
+      <options>0 3
+0: Disabled
+1: From receiver
+2: To receiver
+3: Both</options>
+    </param>
+    <param name="SEP_HARDW_SETUP" recordSha256="a6088332efd5adf2da88155c596bf65fd23d6d626fc3260e07592d7e84d23c8c" units="">
+      <english>Setup and expected use of the hardware.
+- Default: Use two receivers as completely separate instances.
+- Moving base: Use two receivers in a rover &amp; moving base setup for heading.</english>
+      <chinese>选择硬件连接及用途。默认模式将两台接收机作为独立实例。移动基站模式中，一台用作移动站，另一台用作移动基站，用于确定航向。</chinese>
+      <options>0 1
+0: Default
+1: Moving base</options>
+    </param>
+    <param name="SEP_LOG_FORCE" recordSha256="c6ceb016617ead744cc80fedd36229a50c511a7570b1f3e35ca73f12c54f77d6" units="">
+      <english>When the receiver is already set up to log data, this decides whether extra logged data should be added or overwrite existing data.</english>
+      <chinese>接收机已配置日志时，选择在现有记录基础上增记数据，还是覆盖现有记录。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_LOG_HZ" recordSha256="fd551851829f7b3261368581ab306bbd3c52d392366607fa7c5977e2cdfa72ef" units="">
+      <english>Select the frequency at which the connected receiver should log data to its internal storage.</english>
+      <chinese>选择已连接接收机将数据记录到内部存储的频率。</chinese>
+      <options>0 10
+0: Disabled
+1: 0.1 Hz
+2: 0.2 Hz
+3: 0.5 Hz
+4: 1 Hz
+5: 2 Hz
+6: 5 Hz
+7: 10 Hz
+8: 20 Hz
+9: 25 Hz
+10: 50 Hz</options>
+    </param>
+    <param name="SEP_LOG_LEVEL" recordSha256="cc74d13ffb64e85b6eda115d27786721d77882c1f388bd4dbb3cb5be8849f615" units="">
+      <english>Select the level of detail that needs to be logged by the receiver.</english>
+      <chinese>选择接收机记录数据的详细程度。</chinese>
+      <options>0 3
+0: Lite
+1: Basic
+2: Default
+3: Full</options>
+    </param>
+    <param name="SEP_OUTP_HZ" recordSha256="26fa15b1c4b56a516fc986d4e2315685041e8ccdce4788dd69bb1945968ec5cc" units="">
+      <english>The output frequency of the main SBF blocks needed for PVT information.</english>
+      <chinese>输出位置、速度和时间（PVT）所需主要 SBF 数据块的频率。</chinese>
+      <options>0 3
+0: 5 Hz
+1: 10 Hz
+2: 20 Hz
+3: 25 Hz</options>
+    </param>
+    <param name="SEP_PITCH_OFFS" recordSha256="d547cc5511c0af8ccc71f0bf296cbac7b704425edd7dd91edc309c13e0018eba" units="deg">
+      <english>Vertical offsets can be compensated for by adjusting the Pitch offset.
+Note that this can be interpreted as the "roll" angle in case the antennas are aligned along the perpendicular axis.
+This occurs in situations where the two antenna ARPs may not be exactly at the same height in the vehicle reference frame.
+Since pitch is defined as the right-handed rotation about the vehicle Y axis,
+a situation where the main antenna is mounted lower than the aux antenna (assuming the default antenna setup) will result in a positive pitch.</english>
+      <chinese>俯仰偏移用于补偿高度差。当两天线沿垂直于机体纵轴的方向排列时，该角可理解为横滚角。若两个天线参考点（ARP）在机体坐标系中高度不同，就会出现此偏移。俯仰角定义为绕机体 Y 轴的右手旋转。在默认天线布局下，主天线低于辅助天线时俯仰角为正。</chinese>
+      <options>-90.0 90.0</options>
+    </param>
+    <param name="SEP_PORT1_CFG" recordSha256="08a8e408bf154b1542d7f4bfffebcc8d4c6c840ac1b90b151539092c6fef9675" units="">
+      <english>Configure on which serial port to run GPS Port.</english>
+      <chinese>选择主 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2</options>
+    </param>
+    <param name="SEP_PORT2_CFG" recordSha256="11b908b8bd1ebf661bbf59db1240106d84a02b68934e31651dcfa4e62c8d4f29" units="">
+      <english>Configure on which serial port to run Secondary GPS port.</english>
+      <chinese>选择副 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2</options>
+    </param>
+    <param name="SEP_SAT_INFO" recordSha256="e68b9bdab69e48af410ea8a383069ea64aeb78721a27f7b99d619bcb09120ed6" units="">
+      <english>Enable publication of satellite info (ORB_ID(satellite_info)) if possible.</english>
+      <chinese>在接收机支持时发布卫星信息（ORB_ID(satellite_info)）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_STREAM_LOG" recordSha256="1cbca5f18b054f26ed53b97cd696af60debe58a1c6e279a1cfc5424f8b923a0f" units="">
+      <english>The stream the autopilot sets up on the receiver to output the logging data.
+Set this to another value if the default stream is already used for another purpose.</english>
+      <chinese>飞控在接收机上设置用于输出日志数据的流编号。如果默认流已作他用，可选择其他流编号。</chinese>
+      <options>1 10</options>
+    </param>
+    <param name="SEP_STREAM_MAIN" recordSha256="dac2bfb669ffbe240de266d7107ec8042c849b9689d566a7550f8f59de10f49a" units="">
+      <english>The stream the autopilot sets up on the receiver to output the main data.
+Set this to another value if the default stream is already used for another purpose.</english>
+      <chinese>飞控在接收机上设置用于输出主要数据的流编号。如果默认流已作他用，可选择其他流编号。</chinese>
+      <options>1 10</options>
+    </param>
+    <param name="SEP_YAW_OFFS" recordSha256="01c0effb8a09741bc4c55852abe66ac643bb33f54df27a1f2c3b781f92431626" units="deg">
+      <english>Heading offset angle for dual antenna GPS setups that support heading estimation.
+Set this to 0 if the antennas are parallel to the forward-facing direction
+of the vehicle and the rover antenna is in front.
+The offset angle increases clockwise.
+Set this to 90 if the rover antenna is placed on the
+right side of the vehicle and the moving base antenna is on the left side.</english>
+      <chinese>支持航向估算的双天线 GPS 的航向偏移角。两天线沿机体前向排列、移动站天线在前时，该角为 0。顺时针为偏移角增大方向。移动站天线在机体右侧、移动基站天线在左侧时，该角为 90。</chinese>
+      <options>-360.0 360.0</options>
+    </param>
   </release>
   <release tag="v1.18.0" git="935addf1d6bec6e955b155494a52e7eb4b750eb3" target="px4_fmu-v6x_default" versionCode="17957119" vendorId="12677" productId="53" boardVersion="53" generalCrc="3085213349" parameterCrc="3710241865" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/px4_fmu-v6x_default.px4" metadataSha256="78179f55e5adf8645061cf8f828d72bf832bfff7ea18dfe21158990c1ff19bdf">
     <param name="SDLOG_BACKEND" recordSha256="3177a780ef8d937696d8d26369880d4353481e2350017971848643ac470195fd" units="">
@@ -18846,6 +18985,185 @@ Typical motors for 5 inch props have 14 poles.
       <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
       <options />
     </param>
+    <param name="SEP_AUTO_CONFIG" recordSha256="378a733906b50955d128ac3d8fd6f41daf518a499ff6f453c82955c43619f954" units="">
+      <english>By default, the receiver is automatically configured. Sometimes it may be used for multiple purposes.
+If the offered parameters aren't sufficient, this parameter can be disabled to have full control of the receiver configuration.
+A good way to use this is to enable automatic configuration, let the receiver be configured, and then disable it to make manual adjustments.
+
+</english>
+      <chinese>默认自动配置接收机。接收机兼作其他用途且提供的参数不足时，可关闭自动配置以手动管理接收机。也可先由系统完成自动配置，再关闭此项进行手动调整。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_CONST_USAGE" recordSha256="9f5a117e9a287d29174a69c567b9ea18bf00aabd76a15e152132c307a333426e" units="">
+      <english>Choice of which constellations the receiver should use for PVT computation.
+
+When this is 0, the constellation usage isn't changed.
+
+</english>
+      <chinese>选择接收机计算位置、速度和时间（PVT）使用的卫星星座。设为 0 时保留接收机当前的星座设置。</chinese>
+      <options>0 63
+bit 0: GPS
+bit 1: GLONASS
+bit 2: Galileo
+bit 3: SBAS
+bit 4: BeiDou</options>
+    </param>
+    <param name="SEP_DUMP_COMM" recordSha256="b29803a405678e381fed5ebcc8b3fb35d31345ae7bb671dc6a1092956ddb4f7a" units="">
+      <english>Log raw communication between the driver and connected receivers.
+For example, "To receiver" will log all commands and corrections sent by the driver to the receiver.
+
+</english>
+      <chinese>记录驱动与已连接接收机之间的原始通信。例如选择“To receiver”（发往接收机）可记录驱动向接收机发送的所有命令和校正数据。</chinese>
+      <options>0 3
+0: Disabled
+1: From receiver
+2: To receiver
+3: Both</options>
+    </param>
+    <param name="SEP_HARDW_SETUP" recordSha256="e649bae2f57d56c7c1f41cd0907c5be9ade4015ddd304457e57ab92ed78ff676" units="">
+      <english>Setup and expected use of the hardware.
+
+- Default: Use two receivers as completely separate instances.
+- Moving base: Use two receivers in a rover &amp; moving base setup for heading.
+
+</english>
+      <chinese>选择硬件连接及用途。默认模式将两台接收机作为独立实例。移动基站模式中，一台用作移动站，另一台用作移动基站，用于确定航向。</chinese>
+      <options>0 1
+0: Default
+1: Moving base</options>
+    </param>
+    <param name="SEP_LOG_FORCE" recordSha256="978989ed6bace64360c75c2867f3d71cb61b12d46aeadeb05d0f0efddd58fdfd" units="">
+      <english>When the receiver is already set up to log data, this decides whether extra logged data should be added or overwrite existing data.
+
+</english>
+      <chinese>接收机已配置日志时，选择在现有记录基础上增记数据，还是覆盖现有记录。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_LOG_HZ" recordSha256="96d63ff909bd2ae80901dff36ec25df68a7eaf8e4fa88d945556bef0b71c693b" units="">
+      <english>Select the frequency at which the connected receiver should log data to its internal storage.
+
+</english>
+      <chinese>选择已连接接收机将数据记录到内部存储的频率。</chinese>
+      <options>0 10
+0: Disabled
+1: 0.1 Hz
+2: 0.2 Hz
+3: 0.5 Hz
+4: 1 Hz
+5: 2 Hz
+6: 5 Hz
+7: 10 Hz
+8: 20 Hz
+9: 25 Hz
+10: 50 Hz</options>
+    </param>
+    <param name="SEP_LOG_LEVEL" recordSha256="23516eb064faeb72e57fe614259f048173b216d542fdfcfd008bb40fa4aae04c" units="">
+      <english>Select the level of detail that needs to be logged by the receiver.
+
+</english>
+      <chinese>选择接收机记录数据的详细程度。</chinese>
+      <options>0 3
+0: Lite
+1: Basic
+2: Default
+3: Full</options>
+    </param>
+    <param name="SEP_OUTP_HZ" recordSha256="acff7c575c69180f5e24f4233baaae8460b87307fa6b2f4a1ca98850032961de" units="">
+      <english>The output frequency of the main SBF blocks needed for PVT information.
+
+</english>
+      <chinese>输出位置、速度和时间（PVT）所需主要 SBF 数据块的频率。</chinese>
+      <options>0 3
+0: 5 Hz
+1: 10 Hz
+2: 20 Hz
+3: 25 Hz</options>
+    </param>
+    <param name="SEP_PITCH_OFFS" recordSha256="184138b491959f738b5609744a078a64758960f7592d7345cb97c7f049dbfc38" units="deg">
+      <english>Vertical offsets can be compensated for by adjusting the Pitch offset.
+
+Note that this can be interpreted as the "roll" angle in case the antennas are aligned along the perpendicular axis.
+This occurs in situations where the two antenna ARPs may not be exactly at the same height in the vehicle reference frame.
+Since pitch is defined as the right-handed rotation about the vehicle Y axis,
+a situation where the main antenna is mounted lower than the aux antenna (assuming the default antenna setup) will result in a positive pitch.
+
+</english>
+      <chinese>俯仰偏移用于补偿高度差。当两天线沿垂直于机体纵轴的方向排列时，该角可理解为横滚角。若两个天线参考点（ARP）在机体坐标系中高度不同，就会出现此偏移。俯仰角定义为绕机体 Y 轴的右手旋转。在默认天线布局下，主天线低于辅助天线时俯仰角为正。</chinese>
+      <options>-90.0 90.0</options>
+    </param>
+    <param name="SEP_PORT1_CFG" recordSha256="61b45e973ee64403398ca4a86aa4c1e0bf0373d5b22a1cc38fc68faec07159fb" units="">
+      <english>Configure on which serial port to run GPS Port.
+
+
+</english>
+      <chinese>选择主 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2</options>
+    </param>
+    <param name="SEP_PORT2_CFG" recordSha256="b58740b04a9edf85cf5a5a8e32acb005fa9ad5f0022101a321e530d58d04ae57" units="">
+      <english>Configure on which serial port to run Secondary GPS port.
+
+
+</english>
+      <chinese>选择副 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2</options>
+    </param>
+    <param name="SEP_SAT_INFO" recordSha256="514eef827355125a0b6c18b65887f3157bb3eae8db7fd98ae254ba83eb6effbd" units="">
+      <english>Enable publication of satellite info (ORB_ID(satellite_info)) if possible.
+
+</english>
+      <chinese>在接收机支持时发布卫星信息（ORB_ID(satellite_info)）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_STREAM_LOG" recordSha256="ec86900fde027659378dfd05d5e7f105a27171deb35e62c7d6589ead4b0f9676" units="">
+      <english>The stream the autopilot sets up on the receiver to output the logging data.
+
+Set this to another value if the default stream is already used for another purpose.
+
+</english>
+      <chinese>飞控在接收机上设置用于输出日志数据的流编号。如果默认流已作他用，可选择其他流编号。</chinese>
+      <options>1 10</options>
+    </param>
+    <param name="SEP_STREAM_MAIN" recordSha256="52f3e1b7027b35cb5eb7db72e33d9a216dba4c3005da7adc96e927edfbd46daf" units="">
+      <english>The stream the autopilot sets up on the receiver to output the main data.
+
+Set this to another value if the default stream is already used for another purpose.
+
+</english>
+      <chinese>飞控在接收机上设置用于输出主要数据的流编号。如果默认流已作他用，可选择其他流编号。</chinese>
+      <options>1 10</options>
+    </param>
+    <param name="SEP_YAW_OFFS" recordSha256="292955fede34f7fb64ea8a7ab22fa32f7780fa33e35c3e12f079bad62e204744" units="deg">
+      <english>Heading offset angle for dual antenna GPS setups that support heading estimation.
+
+Set this to 0 if the antennas are parallel to the forward-facing direction
+of the vehicle and the rover antenna is in front.
+
+The offset angle increases clockwise.
+
+Set this to 90 if the rover antenna is placed on the
+right side of the vehicle and the moving base antenna is on the left side.
+
+</english>
+      <chinese>支持航向估算的双天线 GPS 的航向偏移角。两天线沿机体前向排列、移动站天线在前时，该角为 0。顺时针为偏移角增大方向。移动站天线在机体右侧、移动基站天线在左侧时，该角为 90。</chinese>
+      <options>-360.0 360.0</options>
+    </param>
   </release>
   <release tag="v1.16.0" git="6ea3539157ca358c70a515878b77077af7d4611d" target="px4_fmu-v6x_default" versionCode="17826047" vendorId="12677" productId="53" boardVersion="53" generalCrc="2464412558" parameterCrc="3642004195" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.0/px4_fmu-v6x_default.px4" metadataSha256="d62b945690588f361296b95161b76f3929360a2dd7cd65164bd1db85b8095347">
     <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
@@ -26730,6 +27048,126 @@ bit 7: MAIN 8</options>
       <english>Forward axis with origin relative to vehicle centre of gravity</english>
       <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
       <options />
+    </param>
+    <param name="SEP_AUTO_CONFIG" recordSha256="e6dbe1e9d8d79cca4008922c1e6042bc318e16374ef3f4d9cf789f59090a8f6e" units="">
+      <english>By default, the receiver is automatically configured. Sometimes it may be used for multiple purposes. If the offered parameters aren't sufficient, this parameter can be disabled to have full control of the receiver configuration. A good way to use this is to enable automatic configuration, let the receiver be configured, and then disable it to make manual adjustments.</english>
+      <chinese>默认自动配置接收机。接收机兼作其他用途且提供的参数不足时，可关闭自动配置以手动管理接收机。也可先由系统完成自动配置，再关闭此项进行手动调整。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_CONST_USAGE" recordSha256="c1032be31d3c4fae6bfd3f0901d377e4a4cc22c0028f7339cb6fad53f8b20643" units="">
+      <english>Choice of which constellations the receiver should use for PVT computation. When this is 0, the constellation usage isn't changed.</english>
+      <chinese>选择接收机计算位置、速度和时间（PVT）使用的卫星星座。设为 0 时保留接收机当前的星座设置。</chinese>
+      <options>0 63
+bit 0: GPS
+bit 1: GLONASS
+bit 2: Galileo
+bit 3: SBAS
+bit 4: BeiDou</options>
+    </param>
+    <param name="SEP_DUMP_COMM" recordSha256="0e14a4e2479ac3410947a43e1dd5b8d19edf2d1e1efa7761924e9c3569ecbab4" units="">
+      <english>Log raw communication between the driver and connected receivers. For example, "To receiver" will log all commands and corrections sent by the driver to the receiver.</english>
+      <chinese>记录驱动与已连接接收机之间的原始通信。例如选择“To receiver”（发往接收机）可记录驱动向接收机发送的所有命令和校正数据。</chinese>
+      <options>0 3
+0: Disabled
+1: From receiver
+2: To receiver
+3: Both</options>
+    </param>
+    <param name="SEP_HARDW_SETUP" recordSha256="451313907be1d300e09c7f1ce7c6bf6ff53fb080490fa3391d8027824df30484" units="">
+      <english>Setup and expected use of the hardware. - Default: Use two receivers as completely separate instances. - Moving base: Use two receivers in a rover &amp; moving base setup for heading.</english>
+      <chinese>选择硬件连接及用途。默认模式将两台接收机作为独立实例。移动基站模式中，一台用作移动站，另一台用作移动基站，用于确定航向。</chinese>
+      <options>0 1
+0: Default
+1: Moving base</options>
+    </param>
+    <param name="SEP_LOG_FORCE" recordSha256="c6ceb016617ead744cc80fedd36229a50c511a7570b1f3e35ca73f12c54f77d6" units="">
+      <english>When the receiver is already set up to log data, this decides whether extra logged data should be added or overwrite existing data.</english>
+      <chinese>接收机已配置日志时，选择在现有记录基础上增记数据，还是覆盖现有记录。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_LOG_HZ" recordSha256="fd551851829f7b3261368581ab306bbd3c52d392366607fa7c5977e2cdfa72ef" units="">
+      <english>Select the frequency at which the connected receiver should log data to its internal storage.</english>
+      <chinese>选择已连接接收机将数据记录到内部存储的频率。</chinese>
+      <options>0 10
+0: Disabled
+1: 0.1 Hz
+2: 0.2 Hz
+3: 0.5 Hz
+4: 1 Hz
+5: 2 Hz
+6: 5 Hz
+7: 10 Hz
+8: 20 Hz
+9: 25 Hz
+10: 50 Hz</options>
+    </param>
+    <param name="SEP_LOG_LEVEL" recordSha256="cc74d13ffb64e85b6eda115d27786721d77882c1f388bd4dbb3cb5be8849f615" units="">
+      <english>Select the level of detail that needs to be logged by the receiver.</english>
+      <chinese>选择接收机记录数据的详细程度。</chinese>
+      <options>0 3
+0: Lite
+1: Basic
+2: Default
+3: Full</options>
+    </param>
+    <param name="SEP_OUTP_HZ" recordSha256="26fa15b1c4b56a516fc986d4e2315685041e8ccdce4788dd69bb1945968ec5cc" units="">
+      <english>The output frequency of the main SBF blocks needed for PVT information.</english>
+      <chinese>输出位置、速度和时间（PVT）所需主要 SBF 数据块的频率。</chinese>
+      <options>0 3
+0: 5 Hz
+1: 10 Hz
+2: 20 Hz
+3: 25 Hz</options>
+    </param>
+    <param name="SEP_PITCH_OFFS" recordSha256="41f6c7843186cb0f1675f997c4c2aef8a17fbcc0cc7d6d8d52adef8a957d301a" units="deg">
+      <english>Vertical offsets can be compensated for by adjusting the Pitch offset. Note that this can be interpreted as the "roll" angle in case the antennas are aligned along the perpendicular axis. This occurs in situations where the two antenna ARPs may not be exactly at the same height in the vehicle reference frame. Since pitch is defined as the right-handed rotation about the vehicle Y axis, a situation where the main antenna is mounted lower than the aux antenna (assuming the default antenna setup) will result in a positive pitch.</english>
+      <chinese>俯仰偏移用于补偿高度差。当两天线沿垂直于机体纵轴的方向排列时，该角可理解为横滚角。若两个天线参考点（ARP）在机体坐标系中高度不同，就会出现此偏移。俯仰角定义为绕机体 Y 轴的右手旋转。在默认天线布局下，主天线低于辅助天线时俯仰角为正。</chinese>
+      <options>-90.0 90.0</options>
+    </param>
+    <param name="SEP_PORT1_CFG" recordSha256="32e26533b89515f078de94ef497404481e7e8a33ae3cc6dce5116befe8723399" units="">
+      <english>Configure on which serial port to run GPS Port.</english>
+      <chinese>选择主 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2</options>
+    </param>
+    <param name="SEP_PORT2_CFG" recordSha256="6c8936702c978c14cb1376248438e1c76c14d7472bdee16200c6d116603d020f" units="">
+      <english>Configure on which serial port to run Secondary GPS port.</english>
+      <chinese>选择副 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2</options>
+    </param>
+    <param name="SEP_SAT_INFO" recordSha256="e68b9bdab69e48af410ea8a383069ea64aeb78721a27f7b99d619bcb09120ed6" units="">
+      <english>Enable publication of satellite info (ORB_ID(satellite_info)) if possible.</english>
+      <chinese>在接收机支持时发布卫星信息（ORB_ID(satellite_info)）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_STREAM_LOG" recordSha256="47fc6ea6e32de115f1ab4d3f9fef450b1532dbff8a18bc4275bb7ea7dc747b54" units="">
+      <english>The stream the autopilot sets up on the receiver to output the logging data. Set this to another value if the default stream is already used for another purpose.</english>
+      <chinese>飞控在接收机上设置用于输出日志数据的流编号。如果默认流已作他用，可选择其他流编号。</chinese>
+      <options>1 10</options>
+    </param>
+    <param name="SEP_STREAM_MAIN" recordSha256="4eba00ff5c2e42f1ca97900b5ebfc58125642d2bf1b6090863b186676396948f" units="">
+      <english>The stream the autopilot sets up on the receiver to output the main data. Set this to another value if the default stream is already used for another purpose.</english>
+      <chinese>飞控在接收机上设置用于输出主要数据的流编号。如果默认流已作他用，可选择其他流编号。</chinese>
+      <options>1 10</options>
+    </param>
+    <param name="SEP_YAW_OFFS" recordSha256="9971fe578fc793086ac030b56f74178fba390ec67dd393deb96d8773a09d32fb" units="deg">
+      <english>Heading offset angle for dual antenna GPS setups that support heading estimation. Set this to 0 if the antennas are parallel to the forward-facing direction of the vehicle and the rover antenna is in front. The offset angle increases clockwise. Set this to 90 if the rover antenna is placed on the right side of the vehicle and the moving base antenna is on the left side.</english>
+      <chinese>支持航向估算的双天线 GPS 的航向偏移角。两天线沿机体前向排列、移动站天线在前时，该角为 0。顺时针为偏移角增大方向。移动站天线在机体右侧、移动基站天线在左侧时，该角为 90。</chinese>
+      <options>-360.0 360.0</options>
     </param>
   </release>
   <release tag="v1.18.0" git="935addf1d6bec6e955b155494a52e7eb4b750eb3" target="px4_fmu-v6c_default" versionCode="17957119" vendorId="12677" productId="56" boardVersion="56" generalCrc="4220802728" parameterCrc="3640931104" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/px4_fmu-v6c_default.px4" metadataSha256="5e12bebd38c8648acf40b76f7e0cbecb86b51d4ea62570ced374a9bcf50bc8e8">
@@ -36669,6 +37107,181 @@ Typical motors for 5 inch props have 14 poles.
       <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
       <options />
     </param>
+    <param name="SEP_AUTO_CONFIG" recordSha256="378a733906b50955d128ac3d8fd6f41daf518a499ff6f453c82955c43619f954" units="">
+      <english>By default, the receiver is automatically configured. Sometimes it may be used for multiple purposes.
+If the offered parameters aren't sufficient, this parameter can be disabled to have full control of the receiver configuration.
+A good way to use this is to enable automatic configuration, let the receiver be configured, and then disable it to make manual adjustments.
+
+</english>
+      <chinese>默认自动配置接收机。接收机兼作其他用途且提供的参数不足时，可关闭自动配置以手动管理接收机。也可先由系统完成自动配置，再关闭此项进行手动调整。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_CONST_USAGE" recordSha256="9f5a117e9a287d29174a69c567b9ea18bf00aabd76a15e152132c307a333426e" units="">
+      <english>Choice of which constellations the receiver should use for PVT computation.
+
+When this is 0, the constellation usage isn't changed.
+
+</english>
+      <chinese>选择接收机计算位置、速度和时间（PVT）使用的卫星星座。设为 0 时保留接收机当前的星座设置。</chinese>
+      <options>0 63
+bit 0: GPS
+bit 1: GLONASS
+bit 2: Galileo
+bit 3: SBAS
+bit 4: BeiDou</options>
+    </param>
+    <param name="SEP_DUMP_COMM" recordSha256="b29803a405678e381fed5ebcc8b3fb35d31345ae7bb671dc6a1092956ddb4f7a" units="">
+      <english>Log raw communication between the driver and connected receivers.
+For example, "To receiver" will log all commands and corrections sent by the driver to the receiver.
+
+</english>
+      <chinese>记录驱动与已连接接收机之间的原始通信。例如选择“To receiver”（发往接收机）可记录驱动向接收机发送的所有命令和校正数据。</chinese>
+      <options>0 3
+0: Disabled
+1: From receiver
+2: To receiver
+3: Both</options>
+    </param>
+    <param name="SEP_HARDW_SETUP" recordSha256="e649bae2f57d56c7c1f41cd0907c5be9ade4015ddd304457e57ab92ed78ff676" units="">
+      <english>Setup and expected use of the hardware.
+
+- Default: Use two receivers as completely separate instances.
+- Moving base: Use two receivers in a rover &amp; moving base setup for heading.
+
+</english>
+      <chinese>选择硬件连接及用途。默认模式将两台接收机作为独立实例。移动基站模式中，一台用作移动站，另一台用作移动基站，用于确定航向。</chinese>
+      <options>0 1
+0: Default
+1: Moving base</options>
+    </param>
+    <param name="SEP_LOG_FORCE" recordSha256="978989ed6bace64360c75c2867f3d71cb61b12d46aeadeb05d0f0efddd58fdfd" units="">
+      <english>When the receiver is already set up to log data, this decides whether extra logged data should be added or overwrite existing data.
+
+</english>
+      <chinese>接收机已配置日志时，选择在现有记录基础上增记数据，还是覆盖现有记录。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_LOG_HZ" recordSha256="96d63ff909bd2ae80901dff36ec25df68a7eaf8e4fa88d945556bef0b71c693b" units="">
+      <english>Select the frequency at which the connected receiver should log data to its internal storage.
+
+</english>
+      <chinese>选择已连接接收机将数据记录到内部存储的频率。</chinese>
+      <options>0 10
+0: Disabled
+1: 0.1 Hz
+2: 0.2 Hz
+3: 0.5 Hz
+4: 1 Hz
+5: 2 Hz
+6: 5 Hz
+7: 10 Hz
+8: 20 Hz
+9: 25 Hz
+10: 50 Hz</options>
+    </param>
+    <param name="SEP_LOG_LEVEL" recordSha256="23516eb064faeb72e57fe614259f048173b216d542fdfcfd008bb40fa4aae04c" units="">
+      <english>Select the level of detail that needs to be logged by the receiver.
+
+</english>
+      <chinese>选择接收机记录数据的详细程度。</chinese>
+      <options>0 3
+0: Lite
+1: Basic
+2: Default
+3: Full</options>
+    </param>
+    <param name="SEP_OUTP_HZ" recordSha256="acff7c575c69180f5e24f4233baaae8460b87307fa6b2f4a1ca98850032961de" units="">
+      <english>The output frequency of the main SBF blocks needed for PVT information.
+
+</english>
+      <chinese>输出位置、速度和时间（PVT）所需主要 SBF 数据块的频率。</chinese>
+      <options>0 3
+0: 5 Hz
+1: 10 Hz
+2: 20 Hz
+3: 25 Hz</options>
+    </param>
+    <param name="SEP_PITCH_OFFS" recordSha256="184138b491959f738b5609744a078a64758960f7592d7345cb97c7f049dbfc38" units="deg">
+      <english>Vertical offsets can be compensated for by adjusting the Pitch offset.
+
+Note that this can be interpreted as the "roll" angle in case the antennas are aligned along the perpendicular axis.
+This occurs in situations where the two antenna ARPs may not be exactly at the same height in the vehicle reference frame.
+Since pitch is defined as the right-handed rotation about the vehicle Y axis,
+a situation where the main antenna is mounted lower than the aux antenna (assuming the default antenna setup) will result in a positive pitch.
+
+</english>
+      <chinese>俯仰偏移用于补偿高度差。当两天线沿垂直于机体纵轴的方向排列时，该角可理解为横滚角。若两个天线参考点（ARP）在机体坐标系中高度不同，就会出现此偏移。俯仰角定义为绕机体 Y 轴的右手旋转。在默认天线布局下，主天线低于辅助天线时俯仰角为正。</chinese>
+      <options>-90.0 90.0</options>
+    </param>
+    <param name="SEP_PORT1_CFG" recordSha256="2aef7c9c6ec6b151f6e9764be5f76bf003f9e20e4ba365b3eb3cd5637c3ebdcf" units="">
+      <english>Configure on which serial port to run GPS Port.
+
+
+</english>
+      <chinese>选择主 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SEP_PORT2_CFG" recordSha256="f0a02d5f0a751ed9203cc81138613b4e1d2486c8858865d172b68e6ad7a6633a" units="">
+      <english>Configure on which serial port to run Secondary GPS port.
+
+
+</english>
+      <chinese>选择副 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SEP_SAT_INFO" recordSha256="514eef827355125a0b6c18b65887f3157bb3eae8db7fd98ae254ba83eb6effbd" units="">
+      <english>Enable publication of satellite info (ORB_ID(satellite_info)) if possible.
+
+</english>
+      <chinese>在接收机支持时发布卫星信息（ORB_ID(satellite_info)）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_STREAM_LOG" recordSha256="ec86900fde027659378dfd05d5e7f105a27171deb35e62c7d6589ead4b0f9676" units="">
+      <english>The stream the autopilot sets up on the receiver to output the logging data.
+
+Set this to another value if the default stream is already used for another purpose.
+
+</english>
+      <chinese>飞控在接收机上设置用于输出日志数据的流编号。如果默认流已作他用，可选择其他流编号。</chinese>
+      <options>1 10</options>
+    </param>
+    <param name="SEP_STREAM_MAIN" recordSha256="52f3e1b7027b35cb5eb7db72e33d9a216dba4c3005da7adc96e927edfbd46daf" units="">
+      <english>The stream the autopilot sets up on the receiver to output the main data.
+
+Set this to another value if the default stream is already used for another purpose.
+
+</english>
+      <chinese>飞控在接收机上设置用于输出主要数据的流编号。如果默认流已作他用，可选择其他流编号。</chinese>
+      <options>1 10</options>
+    </param>
+    <param name="SEP_YAW_OFFS" recordSha256="292955fede34f7fb64ea8a7ab22fa32f7780fa33e35c3e12f079bad62e204744" units="deg">
+      <english>Heading offset angle for dual antenna GPS setups that support heading estimation.
+
+Set this to 0 if the antennas are parallel to the forward-facing direction
+of the vehicle and the rover antenna is in front.
+
+The offset angle increases clockwise.
+
+Set this to 90 if the rover antenna is placed on the
+right side of the vehicle and the moving base antenna is on the left side.
+
+</english>
+      <chinese>支持航向估算的双天线 GPS 的航向偏移角。两天线沿机体前向排列、移动站天线在前时，该角为 0。顺时针为偏移角增大方向。移动站天线在机体右侧、移动基站天线在左侧时，该角为 90。</chinese>
+      <options>-360.0 360.0</options>
+    </param>
   </release>
   <release tag="v1.16.0" git="6ea3539157ca358c70a515878b77077af7d4611d" target="px4_fmu-v6c_default" versionCode="17826047" vendorId="12677" productId="56" boardVersion="56" generalCrc="1348826035" parameterCrc="3124866315" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.0/px4_fmu-v6c_default.px4" metadataSha256="aae550f5ac41a265fd1c3538942475ddb9d892bcc32d0d935a1d8cb583368481">
     <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
@@ -44429,6 +45042,124 @@ bit 7: MAIN 8</options>
       <english>Forward axis with origin relative to vehicle centre of gravity</english>
       <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
       <options />
+    </param>
+    <param name="SEP_AUTO_CONFIG" recordSha256="e6dbe1e9d8d79cca4008922c1e6042bc318e16374ef3f4d9cf789f59090a8f6e" units="">
+      <english>By default, the receiver is automatically configured. Sometimes it may be used for multiple purposes. If the offered parameters aren't sufficient, this parameter can be disabled to have full control of the receiver configuration. A good way to use this is to enable automatic configuration, let the receiver be configured, and then disable it to make manual adjustments.</english>
+      <chinese>默认自动配置接收机。接收机兼作其他用途且提供的参数不足时，可关闭自动配置以手动管理接收机。也可先由系统完成自动配置，再关闭此项进行手动调整。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_CONST_USAGE" recordSha256="c1032be31d3c4fae6bfd3f0901d377e4a4cc22c0028f7339cb6fad53f8b20643" units="">
+      <english>Choice of which constellations the receiver should use for PVT computation. When this is 0, the constellation usage isn't changed.</english>
+      <chinese>选择接收机计算位置、速度和时间（PVT）使用的卫星星座。设为 0 时保留接收机当前的星座设置。</chinese>
+      <options>0 63
+bit 0: GPS
+bit 1: GLONASS
+bit 2: Galileo
+bit 3: SBAS
+bit 4: BeiDou</options>
+    </param>
+    <param name="SEP_DUMP_COMM" recordSha256="0e14a4e2479ac3410947a43e1dd5b8d19edf2d1e1efa7761924e9c3569ecbab4" units="">
+      <english>Log raw communication between the driver and connected receivers. For example, "To receiver" will log all commands and corrections sent by the driver to the receiver.</english>
+      <chinese>记录驱动与已连接接收机之间的原始通信。例如选择“To receiver”（发往接收机）可记录驱动向接收机发送的所有命令和校正数据。</chinese>
+      <options>0 3
+0: Disabled
+1: From receiver
+2: To receiver
+3: Both</options>
+    </param>
+    <param name="SEP_HARDW_SETUP" recordSha256="451313907be1d300e09c7f1ce7c6bf6ff53fb080490fa3391d8027824df30484" units="">
+      <english>Setup and expected use of the hardware. - Default: Use two receivers as completely separate instances. - Moving base: Use two receivers in a rover &amp; moving base setup for heading.</english>
+      <chinese>选择硬件连接及用途。默认模式将两台接收机作为独立实例。移动基站模式中，一台用作移动站，另一台用作移动基站，用于确定航向。</chinese>
+      <options>0 1
+0: Default
+1: Moving base</options>
+    </param>
+    <param name="SEP_LOG_FORCE" recordSha256="c6ceb016617ead744cc80fedd36229a50c511a7570b1f3e35ca73f12c54f77d6" units="">
+      <english>When the receiver is already set up to log data, this decides whether extra logged data should be added or overwrite existing data.</english>
+      <chinese>接收机已配置日志时，选择在现有记录基础上增记数据，还是覆盖现有记录。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_LOG_HZ" recordSha256="fd551851829f7b3261368581ab306bbd3c52d392366607fa7c5977e2cdfa72ef" units="">
+      <english>Select the frequency at which the connected receiver should log data to its internal storage.</english>
+      <chinese>选择已连接接收机将数据记录到内部存储的频率。</chinese>
+      <options>0 10
+0: Disabled
+1: 0.1 Hz
+2: 0.2 Hz
+3: 0.5 Hz
+4: 1 Hz
+5: 2 Hz
+6: 5 Hz
+7: 10 Hz
+8: 20 Hz
+9: 25 Hz
+10: 50 Hz</options>
+    </param>
+    <param name="SEP_LOG_LEVEL" recordSha256="cc74d13ffb64e85b6eda115d27786721d77882c1f388bd4dbb3cb5be8849f615" units="">
+      <english>Select the level of detail that needs to be logged by the receiver.</english>
+      <chinese>选择接收机记录数据的详细程度。</chinese>
+      <options>0 3
+0: Lite
+1: Basic
+2: Default
+3: Full</options>
+    </param>
+    <param name="SEP_OUTP_HZ" recordSha256="26fa15b1c4b56a516fc986d4e2315685041e8ccdce4788dd69bb1945968ec5cc" units="">
+      <english>The output frequency of the main SBF blocks needed for PVT information.</english>
+      <chinese>输出位置、速度和时间（PVT）所需主要 SBF 数据块的频率。</chinese>
+      <options>0 3
+0: 5 Hz
+1: 10 Hz
+2: 20 Hz
+3: 25 Hz</options>
+    </param>
+    <param name="SEP_PITCH_OFFS" recordSha256="41f6c7843186cb0f1675f997c4c2aef8a17fbcc0cc7d6d8d52adef8a957d301a" units="deg">
+      <english>Vertical offsets can be compensated for by adjusting the Pitch offset. Note that this can be interpreted as the "roll" angle in case the antennas are aligned along the perpendicular axis. This occurs in situations where the two antenna ARPs may not be exactly at the same height in the vehicle reference frame. Since pitch is defined as the right-handed rotation about the vehicle Y axis, a situation where the main antenna is mounted lower than the aux antenna (assuming the default antenna setup) will result in a positive pitch.</english>
+      <chinese>俯仰偏移用于补偿高度差。当两天线沿垂直于机体纵轴的方向排列时，该角可理解为横滚角。若两个天线参考点（ARP）在机体坐标系中高度不同，就会出现此偏移。俯仰角定义为绕机体 Y 轴的右手旋转。在默认天线布局下，主天线低于辅助天线时俯仰角为正。</chinese>
+      <options>-90.0 90.0</options>
+    </param>
+    <param name="SEP_PORT1_CFG" recordSha256="5be44b81aafe60aed65e040901400286d26c5c2b34fef76921837f8f346a2044" units="">
+      <english>Configure on which serial port to run GPS Port.</english>
+      <chinese>选择主 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SEP_PORT2_CFG" recordSha256="c15a71418975fee51a15f623fd2e69528cb6e7641d6f6bf6224e602d161b0cad" units="">
+      <english>Configure on which serial port to run Secondary GPS port.</english>
+      <chinese>选择副 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SEP_SAT_INFO" recordSha256="e68b9bdab69e48af410ea8a383069ea64aeb78721a27f7b99d619bcb09120ed6" units="">
+      <english>Enable publication of satellite info (ORB_ID(satellite_info)) if possible.</english>
+      <chinese>在接收机支持时发布卫星信息（ORB_ID(satellite_info)）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_STREAM_LOG" recordSha256="47fc6ea6e32de115f1ab4d3f9fef450b1532dbff8a18bc4275bb7ea7dc747b54" units="">
+      <english>The stream the autopilot sets up on the receiver to output the logging data. Set this to another value if the default stream is already used for another purpose.</english>
+      <chinese>飞控在接收机上设置用于输出日志数据的流编号。如果默认流已作他用，可选择其他流编号。</chinese>
+      <options>1 10</options>
+    </param>
+    <param name="SEP_STREAM_MAIN" recordSha256="4eba00ff5c2e42f1ca97900b5ebfc58125642d2bf1b6090863b186676396948f" units="">
+      <english>The stream the autopilot sets up on the receiver to output the main data. Set this to another value if the default stream is already used for another purpose.</english>
+      <chinese>飞控在接收机上设置用于输出主要数据的流编号。如果默认流已作他用，可选择其他流编号。</chinese>
+      <options>1 10</options>
+    </param>
+    <param name="SEP_YAW_OFFS" recordSha256="9971fe578fc793086ac030b56f74178fba390ec67dd393deb96d8773a09d32fb" units="deg">
+      <english>Heading offset angle for dual antenna GPS setups that support heading estimation. Set this to 0 if the antennas are parallel to the forward-facing direction of the vehicle and the rover antenna is in front. The offset angle increases clockwise. Set this to 90 if the rover antenna is placed on the right side of the vehicle and the moving base antenna is on the left side.</english>
+      <chinese>支持航向估算的双天线 GPS 的航向偏移角。两天线沿机体前向排列、移动站天线在前时，该角为 0。顺时针为偏移角增大方向。移动站天线在机体右侧、移动基站天线在左侧时，该角为 90。</chinese>
+      <options>-360.0 360.0</options>
     </param>
   </release>
   <release tag="v1.17.0" git="d6f12ad1c4f70ad3230afd7d86e971421e02fef4" target="px4_fmu-v6c_default" versionCode="17891583" vendorId="12677" productId="56" boardVersion="56" generalCrc="2178446244" parameterCrc="340718562" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.17.0/px4_fmu-v6c_default.px4" metadataSha256="8127425bb9b8d2a7f873661742f80633ba808270cc689eef0d0a57a1bd52ded8">
@@ -52773,6 +53504,141 @@ armed.</english>
       <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
       <options />
     </param>
+    <param name="SEP_AUTO_CONFIG" recordSha256="8bda348946da08738843656a5a198b07e8377b35c1a53679276c882d83b25064" units="">
+      <english>By default, the receiver is automatically configured. Sometimes it may be used for multiple purposes.
+If the offered parameters aren't sufficient, this parameter can be disabled to have full control of the receiver configuration.
+A good way to use this is to enable automatic configuration, let the receiver be configured, and then disable it to make manual adjustments.</english>
+      <chinese>默认自动配置接收机。接收机兼作其他用途且提供的参数不足时，可关闭自动配置以手动管理接收机。也可先由系统完成自动配置，再关闭此项进行手动调整。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_CONST_USAGE" recordSha256="65400e7080c35cbd5259b4ec7c76f40e1684475121fcc36b5b37299d7acd9bae" units="">
+      <english>Choice of which constellations the receiver should use for PVT computation.
+When this is 0, the constellation usage isn't changed.</english>
+      <chinese>选择接收机计算位置、速度和时间（PVT）使用的卫星星座。设为 0 时保留接收机当前的星座设置。</chinese>
+      <options>0 63
+bit 0: GPS
+bit 1: GLONASS
+bit 2: Galileo
+bit 3: SBAS
+bit 4: BeiDou</options>
+    </param>
+    <param name="SEP_DUMP_COMM" recordSha256="4348e596c598f8fde2dbaace869a335ddacedfb31fb14bf3ad03380e8b5e748d" units="">
+      <english>Log raw communication between the driver and connected receivers.
+For example, "To receiver" will log all commands and corrections sent by the driver to the receiver.</english>
+      <chinese>记录驱动与已连接接收机之间的原始通信。例如选择“To receiver”（发往接收机）可记录驱动向接收机发送的所有命令和校正数据。</chinese>
+      <options>0 3
+0: Disabled
+1: From receiver
+2: To receiver
+3: Both</options>
+    </param>
+    <param name="SEP_HARDW_SETUP" recordSha256="a6088332efd5adf2da88155c596bf65fd23d6d626fc3260e07592d7e84d23c8c" units="">
+      <english>Setup and expected use of the hardware.
+- Default: Use two receivers as completely separate instances.
+- Moving base: Use two receivers in a rover &amp; moving base setup for heading.</english>
+      <chinese>选择硬件连接及用途。默认模式将两台接收机作为独立实例。移动基站模式中，一台用作移动站，另一台用作移动基站，用于确定航向。</chinese>
+      <options>0 1
+0: Default
+1: Moving base</options>
+    </param>
+    <param name="SEP_LOG_FORCE" recordSha256="c6ceb016617ead744cc80fedd36229a50c511a7570b1f3e35ca73f12c54f77d6" units="">
+      <english>When the receiver is already set up to log data, this decides whether extra logged data should be added or overwrite existing data.</english>
+      <chinese>接收机已配置日志时，选择在现有记录基础上增记数据，还是覆盖现有记录。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_LOG_HZ" recordSha256="fd551851829f7b3261368581ab306bbd3c52d392366607fa7c5977e2cdfa72ef" units="">
+      <english>Select the frequency at which the connected receiver should log data to its internal storage.</english>
+      <chinese>选择已连接接收机将数据记录到内部存储的频率。</chinese>
+      <options>0 10
+0: Disabled
+1: 0.1 Hz
+2: 0.2 Hz
+3: 0.5 Hz
+4: 1 Hz
+5: 2 Hz
+6: 5 Hz
+7: 10 Hz
+8: 20 Hz
+9: 25 Hz
+10: 50 Hz</options>
+    </param>
+    <param name="SEP_LOG_LEVEL" recordSha256="cc74d13ffb64e85b6eda115d27786721d77882c1f388bd4dbb3cb5be8849f615" units="">
+      <english>Select the level of detail that needs to be logged by the receiver.</english>
+      <chinese>选择接收机记录数据的详细程度。</chinese>
+      <options>0 3
+0: Lite
+1: Basic
+2: Default
+3: Full</options>
+    </param>
+    <param name="SEP_OUTP_HZ" recordSha256="26fa15b1c4b56a516fc986d4e2315685041e8ccdce4788dd69bb1945968ec5cc" units="">
+      <english>The output frequency of the main SBF blocks needed for PVT information.</english>
+      <chinese>输出位置、速度和时间（PVT）所需主要 SBF 数据块的频率。</chinese>
+      <options>0 3
+0: 5 Hz
+1: 10 Hz
+2: 20 Hz
+3: 25 Hz</options>
+    </param>
+    <param name="SEP_PITCH_OFFS" recordSha256="d547cc5511c0af8ccc71f0bf296cbac7b704425edd7dd91edc309c13e0018eba" units="deg">
+      <english>Vertical offsets can be compensated for by adjusting the Pitch offset.
+Note that this can be interpreted as the "roll" angle in case the antennas are aligned along the perpendicular axis.
+This occurs in situations where the two antenna ARPs may not be exactly at the same height in the vehicle reference frame.
+Since pitch is defined as the right-handed rotation about the vehicle Y axis,
+a situation where the main antenna is mounted lower than the aux antenna (assuming the default antenna setup) will result in a positive pitch.</english>
+      <chinese>俯仰偏移用于补偿高度差。当两天线沿垂直于机体纵轴的方向排列时，该角可理解为横滚角。若两个天线参考点（ARP）在机体坐标系中高度不同，就会出现此偏移。俯仰角定义为绕机体 Y 轴的右手旋转。在默认天线布局下，主天线低于辅助天线时俯仰角为正。</chinese>
+      <options>-90.0 90.0</options>
+    </param>
+    <param name="SEP_PORT1_CFG" recordSha256="5be44b81aafe60aed65e040901400286d26c5c2b34fef76921837f8f346a2044" units="">
+      <english>Configure on which serial port to run GPS Port.</english>
+      <chinese>选择主 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SEP_PORT2_CFG" recordSha256="c15a71418975fee51a15f623fd2e69528cb6e7641d6f6bf6224e602d161b0cad" units="">
+      <english>Configure on which serial port to run Secondary GPS port.</english>
+      <chinese>选择副 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SEP_SAT_INFO" recordSha256="e68b9bdab69e48af410ea8a383069ea64aeb78721a27f7b99d619bcb09120ed6" units="">
+      <english>Enable publication of satellite info (ORB_ID(satellite_info)) if possible.</english>
+      <chinese>在接收机支持时发布卫星信息（ORB_ID(satellite_info)）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_STREAM_LOG" recordSha256="1cbca5f18b054f26ed53b97cd696af60debe58a1c6e279a1cfc5424f8b923a0f" units="">
+      <english>The stream the autopilot sets up on the receiver to output the logging data.
+Set this to another value if the default stream is already used for another purpose.</english>
+      <chinese>飞控在接收机上设置用于输出日志数据的流编号。如果默认流已作他用，可选择其他流编号。</chinese>
+      <options>1 10</options>
+    </param>
+    <param name="SEP_STREAM_MAIN" recordSha256="dac2bfb669ffbe240de266d7107ec8042c849b9689d566a7550f8f59de10f49a" units="">
+      <english>The stream the autopilot sets up on the receiver to output the main data.
+Set this to another value if the default stream is already used for another purpose.</english>
+      <chinese>飞控在接收机上设置用于输出主要数据的流编号。如果默认流已作他用，可选择其他流编号。</chinese>
+      <options>1 10</options>
+    </param>
+    <param name="SEP_YAW_OFFS" recordSha256="01c0effb8a09741bc4c55852abe66ac643bb33f54df27a1f2c3b781f92431626" units="deg">
+      <english>Heading offset angle for dual antenna GPS setups that support heading estimation.
+Set this to 0 if the antennas are parallel to the forward-facing direction
+of the vehicle and the rover antenna is in front.
+The offset angle increases clockwise.
+Set this to 90 if the rover antenna is placed on the
+right side of the vehicle and the moving base antenna is on the left side.</english>
+      <chinese>支持航向估算的双天线 GPS 的航向偏移角。两天线沿机体前向排列、移动站天线在前时，该角为 0。顺时针为偏移角增大方向。移动站天线在机体右侧、移动基站天线在左侧时，该角为 90。</chinese>
+      <options>-360.0 360.0</options>
+    </param>
   </release>
   <release tag="v1.16.2" git="54f0455ffcd755534539a7cf33a09a20bf71d29d" target="px4_fmu-v6c_default" versionCode="17826559" vendorId="12677" productId="56" boardVersion="56" generalCrc="1348826035" parameterCrc="3124866315" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.2/px4_fmu-v6c_default.px4" metadataSha256="aae550f5ac41a265fd1c3538942475ddb9d892bcc32d0d935a1d8cb583368481">
     <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
@@ -60533,6 +61399,124 @@ bit 7: MAIN 8</options>
       <english>Forward axis with origin relative to vehicle centre of gravity</english>
       <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
       <options />
+    </param>
+    <param name="SEP_AUTO_CONFIG" recordSha256="e6dbe1e9d8d79cca4008922c1e6042bc318e16374ef3f4d9cf789f59090a8f6e" units="">
+      <english>By default, the receiver is automatically configured. Sometimes it may be used for multiple purposes. If the offered parameters aren't sufficient, this parameter can be disabled to have full control of the receiver configuration. A good way to use this is to enable automatic configuration, let the receiver be configured, and then disable it to make manual adjustments.</english>
+      <chinese>默认自动配置接收机。接收机兼作其他用途且提供的参数不足时，可关闭自动配置以手动管理接收机。也可先由系统完成自动配置，再关闭此项进行手动调整。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_CONST_USAGE" recordSha256="c1032be31d3c4fae6bfd3f0901d377e4a4cc22c0028f7339cb6fad53f8b20643" units="">
+      <english>Choice of which constellations the receiver should use for PVT computation. When this is 0, the constellation usage isn't changed.</english>
+      <chinese>选择接收机计算位置、速度和时间（PVT）使用的卫星星座。设为 0 时保留接收机当前的星座设置。</chinese>
+      <options>0 63
+bit 0: GPS
+bit 1: GLONASS
+bit 2: Galileo
+bit 3: SBAS
+bit 4: BeiDou</options>
+    </param>
+    <param name="SEP_DUMP_COMM" recordSha256="0e14a4e2479ac3410947a43e1dd5b8d19edf2d1e1efa7761924e9c3569ecbab4" units="">
+      <english>Log raw communication between the driver and connected receivers. For example, "To receiver" will log all commands and corrections sent by the driver to the receiver.</english>
+      <chinese>记录驱动与已连接接收机之间的原始通信。例如选择“To receiver”（发往接收机）可记录驱动向接收机发送的所有命令和校正数据。</chinese>
+      <options>0 3
+0: Disabled
+1: From receiver
+2: To receiver
+3: Both</options>
+    </param>
+    <param name="SEP_HARDW_SETUP" recordSha256="451313907be1d300e09c7f1ce7c6bf6ff53fb080490fa3391d8027824df30484" units="">
+      <english>Setup and expected use of the hardware. - Default: Use two receivers as completely separate instances. - Moving base: Use two receivers in a rover &amp; moving base setup for heading.</english>
+      <chinese>选择硬件连接及用途。默认模式将两台接收机作为独立实例。移动基站模式中，一台用作移动站，另一台用作移动基站，用于确定航向。</chinese>
+      <options>0 1
+0: Default
+1: Moving base</options>
+    </param>
+    <param name="SEP_LOG_FORCE" recordSha256="c6ceb016617ead744cc80fedd36229a50c511a7570b1f3e35ca73f12c54f77d6" units="">
+      <english>When the receiver is already set up to log data, this decides whether extra logged data should be added or overwrite existing data.</english>
+      <chinese>接收机已配置日志时，选择在现有记录基础上增记数据，还是覆盖现有记录。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_LOG_HZ" recordSha256="fd551851829f7b3261368581ab306bbd3c52d392366607fa7c5977e2cdfa72ef" units="">
+      <english>Select the frequency at which the connected receiver should log data to its internal storage.</english>
+      <chinese>选择已连接接收机将数据记录到内部存储的频率。</chinese>
+      <options>0 10
+0: Disabled
+1: 0.1 Hz
+2: 0.2 Hz
+3: 0.5 Hz
+4: 1 Hz
+5: 2 Hz
+6: 5 Hz
+7: 10 Hz
+8: 20 Hz
+9: 25 Hz
+10: 50 Hz</options>
+    </param>
+    <param name="SEP_LOG_LEVEL" recordSha256="cc74d13ffb64e85b6eda115d27786721d77882c1f388bd4dbb3cb5be8849f615" units="">
+      <english>Select the level of detail that needs to be logged by the receiver.</english>
+      <chinese>选择接收机记录数据的详细程度。</chinese>
+      <options>0 3
+0: Lite
+1: Basic
+2: Default
+3: Full</options>
+    </param>
+    <param name="SEP_OUTP_HZ" recordSha256="26fa15b1c4b56a516fc986d4e2315685041e8ccdce4788dd69bb1945968ec5cc" units="">
+      <english>The output frequency of the main SBF blocks needed for PVT information.</english>
+      <chinese>输出位置、速度和时间（PVT）所需主要 SBF 数据块的频率。</chinese>
+      <options>0 3
+0: 5 Hz
+1: 10 Hz
+2: 20 Hz
+3: 25 Hz</options>
+    </param>
+    <param name="SEP_PITCH_OFFS" recordSha256="41f6c7843186cb0f1675f997c4c2aef8a17fbcc0cc7d6d8d52adef8a957d301a" units="deg">
+      <english>Vertical offsets can be compensated for by adjusting the Pitch offset. Note that this can be interpreted as the "roll" angle in case the antennas are aligned along the perpendicular axis. This occurs in situations where the two antenna ARPs may not be exactly at the same height in the vehicle reference frame. Since pitch is defined as the right-handed rotation about the vehicle Y axis, a situation where the main antenna is mounted lower than the aux antenna (assuming the default antenna setup) will result in a positive pitch.</english>
+      <chinese>俯仰偏移用于补偿高度差。当两天线沿垂直于机体纵轴的方向排列时，该角可理解为横滚角。若两个天线参考点（ARP）在机体坐标系中高度不同，就会出现此偏移。俯仰角定义为绕机体 Y 轴的右手旋转。在默认天线布局下，主天线低于辅助天线时俯仰角为正。</chinese>
+      <options>-90.0 90.0</options>
+    </param>
+    <param name="SEP_PORT1_CFG" recordSha256="5be44b81aafe60aed65e040901400286d26c5c2b34fef76921837f8f346a2044" units="">
+      <english>Configure on which serial port to run GPS Port.</english>
+      <chinese>选择主 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SEP_PORT2_CFG" recordSha256="c15a71418975fee51a15f623fd2e69528cb6e7641d6f6bf6224e602d161b0cad" units="">
+      <english>Configure on which serial port to run Secondary GPS port.</english>
+      <chinese>选择副 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="SEP_SAT_INFO" recordSha256="e68b9bdab69e48af410ea8a383069ea64aeb78721a27f7b99d619bcb09120ed6" units="">
+      <english>Enable publication of satellite info (ORB_ID(satellite_info)) if possible.</english>
+      <chinese>在接收机支持时发布卫星信息（ORB_ID(satellite_info)）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_STREAM_LOG" recordSha256="47fc6ea6e32de115f1ab4d3f9fef450b1532dbff8a18bc4275bb7ea7dc747b54" units="">
+      <english>The stream the autopilot sets up on the receiver to output the logging data. Set this to another value if the default stream is already used for another purpose.</english>
+      <chinese>飞控在接收机上设置用于输出日志数据的流编号。如果默认流已作他用，可选择其他流编号。</chinese>
+      <options>1 10</options>
+    </param>
+    <param name="SEP_STREAM_MAIN" recordSha256="4eba00ff5c2e42f1ca97900b5ebfc58125642d2bf1b6090863b186676396948f" units="">
+      <english>The stream the autopilot sets up on the receiver to output the main data. Set this to another value if the default stream is already used for another purpose.</english>
+      <chinese>飞控在接收机上设置用于输出主要数据的流编号。如果默认流已作他用，可选择其他流编号。</chinese>
+      <options>1 10</options>
+    </param>
+    <param name="SEP_YAW_OFFS" recordSha256="9971fe578fc793086ac030b56f74178fba390ec67dd393deb96d8773a09d32fb" units="deg">
+      <english>Heading offset angle for dual antenna GPS setups that support heading estimation. Set this to 0 if the antennas are parallel to the forward-facing direction of the vehicle and the rover antenna is in front. The offset angle increases clockwise. Set this to 90 if the rover antenna is placed on the right side of the vehicle and the moving base antenna is on the left side.</english>
+      <chinese>支持航向估算的双天线 GPS 的航向偏移角。两天线沿机体前向排列、移动站天线在前时，该角为 0。顺时针为偏移角增大方向。移动站天线在机体右侧、移动基站天线在左侧时，该角为 90。</chinese>
+      <options>-360.0 360.0</options>
     </param>
   </release>
   <release tag="v1.16.2" git="54f0455ffcd755534539a7cf33a09a20bf71d29d" target="px4_fmu-v6x_default" versionCode="17826559" vendorId="12677" productId="53" boardVersion="53" generalCrc="2464412558" parameterCrc="3642004195" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.2/px4_fmu-v6x_default.px4" metadataSha256="d62b945690588f361296b95161b76f3929360a2dd7cd65164bd1db85b8095347">
@@ -68418,6 +69402,126 @@ bit 7: MAIN 8</options>
       <english>Forward axis with origin relative to vehicle centre of gravity</english>
       <chinese>以飞行器重心为原点的机体系 Z 轴位置（向下为正）。</chinese>
       <options />
+    </param>
+    <param name="SEP_AUTO_CONFIG" recordSha256="e6dbe1e9d8d79cca4008922c1e6042bc318e16374ef3f4d9cf789f59090a8f6e" units="">
+      <english>By default, the receiver is automatically configured. Sometimes it may be used for multiple purposes. If the offered parameters aren't sufficient, this parameter can be disabled to have full control of the receiver configuration. A good way to use this is to enable automatic configuration, let the receiver be configured, and then disable it to make manual adjustments.</english>
+      <chinese>默认自动配置接收机。接收机兼作其他用途且提供的参数不足时，可关闭自动配置以手动管理接收机。也可先由系统完成自动配置，再关闭此项进行手动调整。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_CONST_USAGE" recordSha256="c1032be31d3c4fae6bfd3f0901d377e4a4cc22c0028f7339cb6fad53f8b20643" units="">
+      <english>Choice of which constellations the receiver should use for PVT computation. When this is 0, the constellation usage isn't changed.</english>
+      <chinese>选择接收机计算位置、速度和时间（PVT）使用的卫星星座。设为 0 时保留接收机当前的星座设置。</chinese>
+      <options>0 63
+bit 0: GPS
+bit 1: GLONASS
+bit 2: Galileo
+bit 3: SBAS
+bit 4: BeiDou</options>
+    </param>
+    <param name="SEP_DUMP_COMM" recordSha256="0e14a4e2479ac3410947a43e1dd5b8d19edf2d1e1efa7761924e9c3569ecbab4" units="">
+      <english>Log raw communication between the driver and connected receivers. For example, "To receiver" will log all commands and corrections sent by the driver to the receiver.</english>
+      <chinese>记录驱动与已连接接收机之间的原始通信。例如选择“To receiver”（发往接收机）可记录驱动向接收机发送的所有命令和校正数据。</chinese>
+      <options>0 3
+0: Disabled
+1: From receiver
+2: To receiver
+3: Both</options>
+    </param>
+    <param name="SEP_HARDW_SETUP" recordSha256="451313907be1d300e09c7f1ce7c6bf6ff53fb080490fa3391d8027824df30484" units="">
+      <english>Setup and expected use of the hardware. - Default: Use two receivers as completely separate instances. - Moving base: Use two receivers in a rover &amp; moving base setup for heading.</english>
+      <chinese>选择硬件连接及用途。默认模式将两台接收机作为独立实例。移动基站模式中，一台用作移动站，另一台用作移动基站，用于确定航向。</chinese>
+      <options>0 1
+0: Default
+1: Moving base</options>
+    </param>
+    <param name="SEP_LOG_FORCE" recordSha256="c6ceb016617ead744cc80fedd36229a50c511a7570b1f3e35ca73f12c54f77d6" units="">
+      <english>When the receiver is already set up to log data, this decides whether extra logged data should be added or overwrite existing data.</english>
+      <chinese>接收机已配置日志时，选择在现有记录基础上增记数据，还是覆盖现有记录。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_LOG_HZ" recordSha256="fd551851829f7b3261368581ab306bbd3c52d392366607fa7c5977e2cdfa72ef" units="">
+      <english>Select the frequency at which the connected receiver should log data to its internal storage.</english>
+      <chinese>选择已连接接收机将数据记录到内部存储的频率。</chinese>
+      <options>0 10
+0: Disabled
+1: 0.1 Hz
+2: 0.2 Hz
+3: 0.5 Hz
+4: 1 Hz
+5: 2 Hz
+6: 5 Hz
+7: 10 Hz
+8: 20 Hz
+9: 25 Hz
+10: 50 Hz</options>
+    </param>
+    <param name="SEP_LOG_LEVEL" recordSha256="cc74d13ffb64e85b6eda115d27786721d77882c1f388bd4dbb3cb5be8849f615" units="">
+      <english>Select the level of detail that needs to be logged by the receiver.</english>
+      <chinese>选择接收机记录数据的详细程度。</chinese>
+      <options>0 3
+0: Lite
+1: Basic
+2: Default
+3: Full</options>
+    </param>
+    <param name="SEP_OUTP_HZ" recordSha256="26fa15b1c4b56a516fc986d4e2315685041e8ccdce4788dd69bb1945968ec5cc" units="">
+      <english>The output frequency of the main SBF blocks needed for PVT information.</english>
+      <chinese>输出位置、速度和时间（PVT）所需主要 SBF 数据块的频率。</chinese>
+      <options>0 3
+0: 5 Hz
+1: 10 Hz
+2: 20 Hz
+3: 25 Hz</options>
+    </param>
+    <param name="SEP_PITCH_OFFS" recordSha256="41f6c7843186cb0f1675f997c4c2aef8a17fbcc0cc7d6d8d52adef8a957d301a" units="deg">
+      <english>Vertical offsets can be compensated for by adjusting the Pitch offset. Note that this can be interpreted as the "roll" angle in case the antennas are aligned along the perpendicular axis. This occurs in situations where the two antenna ARPs may not be exactly at the same height in the vehicle reference frame. Since pitch is defined as the right-handed rotation about the vehicle Y axis, a situation where the main antenna is mounted lower than the aux antenna (assuming the default antenna setup) will result in a positive pitch.</english>
+      <chinese>俯仰偏移用于补偿高度差。当两天线沿垂直于机体纵轴的方向排列时，该角可理解为横滚角。若两个天线参考点（ARP）在机体坐标系中高度不同，就会出现此偏移。俯仰角定义为绕机体 Y 轴的右手旋转。在默认天线布局下，主天线低于辅助天线时俯仰角为正。</chinese>
+      <options>-90.0 90.0</options>
+    </param>
+    <param name="SEP_PORT1_CFG" recordSha256="32e26533b89515f078de94ef497404481e7e8a33ae3cc6dce5116befe8723399" units="">
+      <english>Configure on which serial port to run GPS Port.</english>
+      <chinese>选择主 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2</options>
+    </param>
+    <param name="SEP_PORT2_CFG" recordSha256="6c8936702c978c14cb1376248438e1c76c14d7472bdee16200c6d116603d020f" units="">
+      <english>Configure on which serial port to run Secondary GPS port.</english>
+      <chinese>选择副 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2</options>
+    </param>
+    <param name="SEP_SAT_INFO" recordSha256="e68b9bdab69e48af410ea8a383069ea64aeb78721a27f7b99d619bcb09120ed6" units="">
+      <english>Enable publication of satellite info (ORB_ID(satellite_info)) if possible.</english>
+      <chinese>在接收机支持时发布卫星信息（ORB_ID(satellite_info)）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SEP_STREAM_LOG" recordSha256="47fc6ea6e32de115f1ab4d3f9fef450b1532dbff8a18bc4275bb7ea7dc747b54" units="">
+      <english>The stream the autopilot sets up on the receiver to output the logging data. Set this to another value if the default stream is already used for another purpose.</english>
+      <chinese>飞控在接收机上设置用于输出日志数据的流编号。如果默认流已作他用，可选择其他流编号。</chinese>
+      <options>1 10</options>
+    </param>
+    <param name="SEP_STREAM_MAIN" recordSha256="4eba00ff5c2e42f1ca97900b5ebfc58125642d2bf1b6090863b186676396948f" units="">
+      <english>The stream the autopilot sets up on the receiver to output the main data. Set this to another value if the default stream is already used for another purpose.</english>
+      <chinese>飞控在接收机上设置用于输出主要数据的流编号。如果默认流已作他用，可选择其他流编号。</chinese>
+      <options>1 10</options>
+    </param>
+    <param name="SEP_YAW_OFFS" recordSha256="9971fe578fc793086ac030b56f74178fba390ec67dd393deb96d8773a09d32fb" units="deg">
+      <english>Heading offset angle for dual antenna GPS setups that support heading estimation. Set this to 0 if the antennas are parallel to the forward-facing direction of the vehicle and the rover antenna is in front. The offset angle increases clockwise. Set this to 90 if the rover antenna is placed on the right side of the vehicle and the moving base antenna is on the left side.</english>
+      <chinese>支持航向估算的双天线 GPS 的航向偏移角。两天线沿机体前向排列、移动站天线在前时，该角为 0。顺时针为偏移角增大方向。移动站天线在机体右侧、移动基站天线在左侧时，该角为 90。</chinese>
+      <options>-360.0 360.0</options>
     </param>
   </release>
   <release tag="v1.16.1-rc2" git="94cb2012792b2ae89f0b147cfee53ee31ae550be" target="px4_fmu-v6c_default" versionCode="17826240" vendorId="12677" productId="56" boardVersion="56" generalCrc="1348826035" parameterCrc="3124866315" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.1/px4_fmu-v6c_default.px4" metadataSha256="aae550f5ac41a265fd1c3538942475ddb9d892bcc32d0d935a1d8cb583368481">
