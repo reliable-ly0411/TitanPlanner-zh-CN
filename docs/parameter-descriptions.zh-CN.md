@@ -112,7 +112,7 @@ Copter 4.1.0–4.1.5、Plane／QuadPlane 4.1.2–4.1.6、Rover 4.1.0–4.1.4 和
 
 Windows Stable/Beta 的 ArduPilot 4.7.3 使用已发布模拟器构建 `7881f752`。Windows 和 Linux 的 4.8.0-dev 分别匹配 `fe7540b4`、`373b86e8`。每个构建的参数文档由对应提交的原版生成器和校验过的输入生成，分别保留 Copter、Plane 和 Rover 的完整记录。Heli 使用其构建对应的 Copter 共用文档。主组件报告的版本类型和构建指纹须同时匹配，方可读取本地资源。[Windows Stable/Beta 源码](https://github.com/ArduPilot/ardupilot/tree/7881f7523ec89641bd8b12da40573f7bf38ea9d1) · [Windows Dev 源码](https://github.com/ArduPilot/ardupilot/tree/fe7540b4117ba6d4a7e56a2fa1969888643f27c3) · [Linux Dev 源码](https://github.com/ArduPilot/ardupilot/tree/373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a)
 
-九份原文档共含 53,549 条原始记录，按构建、机型与原键计为 51,596 项。已复用 41,274 条同机型完整记录和 88 条机型间完全相同的库记录。另有 152 条的中文说明与已审记录一致，只复制说明文字，继续使用目标版本自己的范围、选项、重启标记和完整记录指纹。重复定义、未审核的动态脚本文档及仍需复核的记录沿用英文。固定模拟器目录作为单独资源保留每文档现有限制，未登记的身份仍沿用原说明入口。[模拟器资源](../localization/parameters/simulator-first-batch.xml) · [生成脚本](../scripts/localization/build_simulator_parameter_catalog.py)
+九份原文档共含 53,549 条原始记录，按构建、机型与原键计为 51,596 项。已复用 41,274 条同机型完整记录和 88 条机型间完全相同的库记录。另有 152 条的中文说明与已审记录一致，只复制说明文字，继续使用目标版本自己的范围、选项、重启标记和完整记录指纹。另有 1,054 条按人工审定的措辞与目标指纹登记。另补齐 810 条模拟惯导温漂系数。固定实现区分 IMU 实例、轴向和多项式阶次，原英文照常显示。重复定义、未审核的动态脚本文档及仍需复核的记录沿用英文。固定模拟器目录作为单独资源保留每文档现有限制，未登记的身份仍沿用原说明入口。[模拟器资源](../localization/parameters/simulator-first-batch.xml) · [生成脚本](../scripts/localization/build_simulator_parameter_catalog.py)
 
 ### PX4 分版参数说明
 

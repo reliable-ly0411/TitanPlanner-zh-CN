@@ -4237,6 +4237,13 @@ internal static class Program
         Check(snapshot.SourceTranslations.Chinese(snapshot.Context, "GPS_AUTO_CONFIG", "Description", null,
             gpsRecord.English, out _, new string('0', 64)) == null,
             "reuse still rejects a different target fingerprint");
+        var rangefinder = catalog.Present(snapshot, "RNGFND1_TYPE", true);
+        Check(rangefinder.SearchText.Contains("选择连接的测距仪类型。") &&
+            rangefinder.Options.Split('\n').Take(3).SequenceEqual(new[] { "0: None", "42: Ainstein_LR_D1", "1: Analog" }),
+            "manual wording review preserves the target detector choices and source order");
+        Check(catalog.Present(snapshot, "SIM_IMUT1_ACC2_X", true)?.SearchText.Contains("IMU 1 的加速度计 X 轴温漂多项式 2 阶") == true &&
+            catalog.Present(snapshot, "SIM_IMUT2_GYR1_Y", true)?.SearchText.Contains("IMU 2 的陀螺仪 Y 轴温漂多项式 1 阶") == true,
+            "simulated inertial descriptions preserve IMU index, polynomial order and axis");
         var orientation = catalog.Present(snapshot, "AHRS_ORIENTATION", true);
         Check(orientation != null && !orientation.Description.Contains("中文说明："),
             "simulator fields without a matching complete reviewed record keep English");

@@ -27,6 +27,16 @@ translations = ET.parse(params/'zh-CN.xml').getroot()
 directory = {}
 eligible = defaultdict(lambda: defaultdict(dict))
 library_notes = defaultdict(set)
+wording = json.loads((args.checkout/'localization/zh-Hans/simulator-parameter-description-review.json').read_text())
+assert wording['schema'] == 1
+reviewed_wording = {}
+for item in wording['entries']:
+    for target in item['targets']:
+        identity = tuple(target[name] for name in ('commit','family','section','group','key','recordSha256'))
+        assert identity not in reviewed_wording
+        basis = 'unreviewed_documentation' if item.get('fromOfficialSource') else 'different_reviewed_translations'
+        reviewed_wording[identity] = item['englishSha256'], item['chinese'], basis
+
 
 numeral = re.compile(r'(?<!\w)[+-]?\d+(?:\.\d+)?(?!\w)')
 reboot = re.compile(r'\b(?:reboot|restart|boot)\b|重启|重新启动|上电', re.IGNORECASE)
@@ -126,6 +136,7 @@ assert len(rows) == 9
 output = ET.Element('releases')
 report = []
 keys = []
+matched_wording = set()
 for row in rows:
     assert row['status'] == 0
     commit, family = row['git'], row['vehicle']
@@ -163,6 +174,13 @@ for row in rows:
         digest = record_fingerprint(record)
         status, chinese, fields = find_note(family, key, section, group, digest, english, record) if english else (
             'missing_english', None, [])
+        identity = commit, family, section, group, key, digest
+        if identity in reviewed_wording:
+            english_hash, reviewed_chinese, basis = reviewed_wording[identity]
+            assert status == basis and sha(english) == english_hash
+            chinese = reviewed_chinese
+            status = 'reviewed_original_description' if basis == 'unreviewed_documentation' else 'reviewed_wording'
+            matched_wording.add(identity)
         statuses[status] += 1
         if status != 'exact_record':
             keys.append(dict(scope, status=status, section=section, group=group,
@@ -180,6 +198,7 @@ for row in rows:
                    'statusCounts': dict(sorted(statuses.items())), 'sourceSha256': row['sha256'],
                    'inputClosureSha256': row['inputClosureSha256']})
 assert len({(x['commit'],x['family']) for x in report}) == 9
+assert matched_wording == reviewed_wording.keys()
 
 data=bundle_resource(output)
 assert len(data.decode()) < 64 * 1024 * 1024
