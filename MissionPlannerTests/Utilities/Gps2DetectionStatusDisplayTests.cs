@@ -3479,8 +3479,36 @@ namespace MissionPlannerTests.Utilities
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x04070380, origin, english);
             CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, stable, origin, english);
             CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, stable, origin, english);
-            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x04080000, "373b86e8", english);
-            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x04080000, "fe7540b4", english);
+        });
+
+        [TestMethod]
+        public void SimulatorEkf2DevUsesOnlyTheTwoDatedBuildIdentities() => InCulture("zh-CN", () =>
+        {
+            const uint dev = 0x04080000;
+            var negatives = new[]
+            {
+                ("EKF2 IMU0 tilt alignment complete", (byte)4, (byte)1, (string)null),
+                ("EKF2 IMU0 tilt alignment complete", (byte)6, (byte)42, (string)null),
+                ("EKF2 IMU0 initial pos NED = -3.5,2.0,-1.2 (m", (byte)6, (byte)1, (string)null),
+                ("EKF2 IMU0 initial pos NED = -3.5,2,-1.2 (m)", (byte)6, (byte)1, (string)null),
+            };
+            var cases = SimulatorEkf2Rows.Concat(negatives).ToArray();
+            foreach (var hash in new[] { "fe7540b4", "373b86e8" })
+                foreach (var vehicle in new[]
+                {
+                    MAVLink.MAV_TYPE.QUADROTOR,
+                    MAVLink.MAV_TYPE.HELICOPTER,
+                    MAVLink.MAV_TYPE.FIXED_WING,
+                    MAVLink.MAV_TYPE.VTOL_QUADROTOR,
+                    MAVLink.MAV_TYPE.GROUND_ROVER,
+                })
+                    CheckDisplayPlayback(vehicle, dev, hash, cases);
+
+            var english = SimulatorEkf2Rows.Select(row => (row.Raw, row.Severity, row.Component, (string)null)).ToArray();
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, dev, "da4c6314", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, dev, "4d74c387", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x04080080, "373b86e8", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, dev, "fe7540b4", english);
         });
 
         [TestMethod]
