@@ -2379,6 +2379,189 @@ The sensor may be usable below this height, but accuracy will progressively redu
       <chinese>光流传感器可靠工作的最小离地距离。低于此距离时传感器可能仍可用，但精度会逐渐下降，直至失焦。</chinese>
       <options>0.0 1.0</options>
     </param>
+    <param name="GPS_1_CONFIG" recordSha256="60d99feeae9f657dae696a9fa6cb031b8fe42575bd19f80e4808d0311891bd15" units="">
+      <english>Configure on which serial port to run Main GPS.</english>
+      <chinese>选择主 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2</options>
+    </param>
+    <param name="GPS_1_GNSS" recordSha256="1e1ae229c1926ae454b40a90b363394c6428b81cfb007d4d118f7322f56360b2" units="">
+      <english>This integer bitmask controls the set of GNSS systems used by the receiver. Check your
+receiver's documentation on how many systems are supported to be used in parallel.
+Currently this functionality is just implemented for u-blox receivers.
+When no bits are set, the receiver's default configuration should be used.
+Set bits true to enable:
+0 : Use GPS (with QZSS)
+1 : Use SBAS (multiple GPS augmentation systems)
+2 : Use Galileo
+3 : Use BeiDou
+4 : Use GLONASS
+5 : Use NAVIC</english>
+      <chinese>此整数位掩码选择接收机使用的 GNSS 系统。可同时使用的系统数量请查阅接收机文档。目前仅 u-blox 接收机实现此功能。所有位均未置位时使用接收机默认配置。第 0 位为 GPS（含 QZSS），第 1 位为 SBAS（多种 GPS 增强系统），第 2 位为 Galileo，第 3 位为北斗，第 4 位为 GLONASS，第 5 位为 NAVIC。</chinese>
+      <options>0 63
+bit 0: GPS (with QZSS)
+bit 1: SBAS
+bit 2: Galileo
+bit 3: BeiDou
+bit 4: GLONASS
+bit 5: NAVIC</options>
+    </param>
+    <param name="GPS_1_PROTOCOL" recordSha256="0e7465d32f46d4aed6a5244302a535ebe4547adbe5229e18bb044279830ec9e9" units="">
+      <english>Select the GPS protocol over serial.
+Auto-detection will probe all protocols, and thus is a bit slower.</english>
+      <chinese>选择串口传输使用的 GPS 协议。自动检测会探测所有协议，因此稍慢。</chinese>
+      <options>0 7
+0: Auto detect
+1: u-blox
+2: MTK
+3: Ashtech / Trimble
+4: Emlid Reach
+5: Femtomes
+6: NMEA (generic)</options>
+    </param>
+    <param name="GPS_2_CONFIG" recordSha256="a1ed46c44064bfbc9b1aef81fdd2a12049a701fd208ce8f607625595f4de4725" units="">
+      <english>Configure on which serial port to run Secondary GPS.</english>
+      <chinese>选择副 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2</options>
+    </param>
+    <param name="GPS_2_GNSS" recordSha256="e11a0ce468007d22d92cd072a1594c821fc745f1b5184931b5e8a225f94ed654" units="">
+      <english>This integer bitmask controls the set of GNSS systems used by the receiver. Check your
+receiver's documentation on how many systems are supported to be used in parallel.
+Currently this functionality is just implemented for u-blox receivers.
+When no bits are set, the receiver's default configuration should be used.
+Set bits true to enable:
+0 : Use GPS (with QZSS)
+1 : Use SBAS (multiple GPS augmentation systems)
+2 : Use Galileo
+3 : Use BeiDou
+4 : Use GLONASS
+5 : Use NAVIC</english>
+      <chinese>此整数位掩码选择接收机使用的 GNSS 系统。可同时使用的系统数量请查阅接收机文档。目前仅 u-blox 接收机实现此功能。所有位均未置位时使用接收机默认配置。第 0 位为 GPS（含 QZSS），第 1 位为 SBAS（多种 GPS 增强系统），第 2 位为 Galileo，第 3 位为北斗，第 4 位为 GLONASS，第 5 位为 NAVIC。</chinese>
+      <options>0 63
+bit 0: GPS (with QZSS)
+bit 1: SBAS
+bit 2: Galileo
+bit 3: BeiDou
+bit 4: GLONASS
+bit 5: NAVIC</options>
+    </param>
+    <param name="GPS_2_PROTOCOL" recordSha256="6bcc1ed209577d32c115849215f69933afa96f8cf5a0f5dcfb63a6da3c4d8f5b" units="">
+      <english>Select the GPS protocol over serial.
+Auto-detection will probe all protocols, and thus is a bit slower.</english>
+      <chinese>选择串口传输使用的 GPS 协议。自动检测会探测所有协议，因此稍慢。</chinese>
+      <options>0 6
+0: Auto detect
+1: u-blox
+2: MTK
+3: Ashtech / Trimble
+4: Emlid Reach
+5: Femtomes
+6: NMEA (generic)</options>
+    </param>
+    <param name="GPS_CFG_WIPE" recordSha256="d511d8dc74e9122a23bd97063008e44f9048580b28bb52d9d9da7b5f9f9e9adf" units="">
+      <english>Some UBX modules have a FLASH that allows to store persistent configuration that will be loaded on start.
+PX4 does override all configuration parameters it needs in RAM, which takes precedence over the values in FLASH.
+However, configuration parameters that are not overriden by PX4 can still cause unexpected problems during flight.
+To avoid these kind of problems a clean config can be reached by wiping the FLASH on boot.
+Note: Currently only supported on UBX.</english>
+      <chinese>部分 UBX 模块会从闪存加载持久配置。PX4 在 RAM 中覆盖自身所需的设置，RAM 设置优先于闪存中的值。PX4 未覆盖的设置仍可能导致飞行中出现意外问题。可通过开机清除闪存取得干净的配置。当前仅 UBX 支持。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="GPS_DUMP_COMM" recordSha256="93aa510616838416f7f8e1c6ca4d29805241c512af1badc387042cc80eeb3cfa" units="">
+      <english>If this is set to 1, all GPS communication data will be published via uORB,
+and written to the log file as gps_dump message.
+If this is set to 2, the main GPS is configured to output RTCM data,
+which is then logged as gps_dump and can be used for PPK.</english>
+      <chinese>值为 1 时，所有 GPS 通信数据经 uORB 发布，并作为 gps_dump 消息写入日志。值为 2 时，主 GPS 输出 RTCM 数据，这些数据以 gps_dump 记录，可供 PPK 使用。</chinese>
+      <options>0 2
+0: Disable
+1: Full communication
+2: RTCM output (PPK)</options>
+    </param>
+    <param name="GPS_SAT_INFO" recordSha256="1b1085b9a74aa9a195e8ef56e6a9d0a4ad96e963197d13b613ac54c9a3db443e" units="">
+      <english>Enable publication of satellite info (ORB_ID(satellite_info)) if possible.
+Not available on MTK.</english>
+      <chinese>在支持的情况下发布卫星信息（ORB_ID(satellite_info)）。MTK 不支持。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="GPS_UBX_BAUD2" recordSha256="979d3e3a3800446b2015000ce34b53894c87f4ba227f08f745b50ec0a0297d13" units="B/s">
+      <english>Select a baudrate for the F9P's UART2 port.
+In GPS_UBX_MODE 1, 2, and 3, the F9P's UART2 port is configured to send/receive RTCM corrections.
+Set this to 57600 if you want to attach a telemetry radio on UART2.</english>
+      <chinese>选择 F9P 的 UART2 串口波特率。GPS_UBX_MODE 为 1、2 或 3 时，F9P 通过 UART2 收发 RTCM 校正数据。在 UART2 接入数传电台时，原说明使用 57600。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="GPS_UBX_CFG_INTF" recordSha256="8eea46bc4c773a9e0eaa292e6b4886bfb54c2f5c91162e569878d54fe9195f35" units="">
+      <english>u-blox protocol configuration for interfaces</english>
+      <chinese>配置各接口使用的 u-blox 协议。</chinese>
+      <options>0 32
+bit 0: Enable I2C input protocol UBX
+bit 1: Enable I2C input protocol NMEA
+bit 2: Enable I2C input protocol RTCM3X
+bit 3: Enable I2C output protocol UBX
+bit 4: Enable I2C output protocol NMEA
+bit 5: Enable I2C output protocol RTCM3X</options>
+    </param>
+    <param name="GPS_UBX_DYNMODEL" recordSha256="9415f07aafdfbb67b9ab5686682a3c346f7523905a13cef953b1292b881db76e" units="">
+      <english>u-blox receivers support different dynamic platform models to adjust the navigation engine to
+the expected application environment.</english>
+      <chinese>u-blox 接收机支持多种动态平台模型，用于使导航引擎适应预期使用环境。</chinese>
+      <options>0 9
+2: stationary
+4: automotive
+6: airborne with &lt;1g acceleration
+7: airborne with &lt;2g acceleration
+8: airborne with &lt;4g acceleration</options>
+    </param>
+    <param name="GPS_UBX_MODE" recordSha256="7a9497378ef1f5229daa17787c5137d1b59d500b7318dfd16e41a8e5f3219a07" units="">
+      <english>Select the u-blox configuration setup. Most setups will use the default, including RTK and
+dual GPS without heading.
+If rover has RTCM corrections from a static base (or other static correction source) coming in on UART2, then select Mode 5.
+The Heading mode requires 2 F9P devices to be attached. The main GPS will act as rover and output
+heading information, whereas the secondary will act as moving base.
+Modes 1 and 2 require each F9P UART1 to be connected to the Autopilot. In addition, UART2 on the
+F9P units are connected to each other.
+Modes 3 and 4 only require UART1 on each F9P connected to the Autopilot or Can Node. UART RX DMA is required.
+RTK is still possible with this setup.
+Mode 6 is intended for use with a ground control station (not necessarily an RTK correction base).</english>
+      <chinese>选择 u-blox 的配置模式。大多数配置使用默认模式，包括 RTK 和无航向输出的双 GPS。若移动站通过 UART2 接收固定基站或其他固定校正源的 RTCM 数据，则选择模式 5。航向模式需要接入两台 F9P。主 GPS 担任移动站并输出航向，副 GPS 担任移动基站。模式 1 和 2 要求两台 F9P 的 UART1 均接到飞控，两台 F9P 的 UART2 相互连接。模式 3 和 4 只要求每台 F9P 的 UART1 接到飞控或 CAN 节点，并要求 UART 接收支持 DMA。此配置仍可使用 RTK。 模式 6 面向地面站使用，地面站无需充当 RTK 校正基站。</chinese>
+      <options>0 1
+0: Default
+1: Heading (Rover With Moving Base UART1 Connected To Autopilot, UART2 Connected To Moving Base)
+2: Moving Base (UART1 Connected To Autopilot, UART2 Connected To Rover)
+3: Heading (Rover With Moving Base UART1 Connected to Autopilot Or Can Node At 921600)
+4: Moving Base (Moving Base UART1 Connected to Autopilot Or Can Node At 921600)
+5: Rover with Static Base on UART2 (similar to Default, except coming in on UART2)
+6: Ground Control Station (UART2 outputs NMEA)</options>
+    </param>
+    <param name="GPS_YAW_OFFSET" recordSha256="38f8c79b94d0e47f70615140aed696867acc889d742b21f78574916707e7739f" units="deg">
+      <english>Heading offset angle for dual antenna GPS setups that support heading estimation.
+Set this to 0 if the antennas are parallel to the forward-facing direction
+of the vehicle and the rover (or Unicore primary) antenna is in front.
+The offset angle increases clockwise.
+Set this to 90 if the rover (or Unicore primary, or Septentrio Mosaic Aux)
+antenna is placed on the right side of the vehicle and the moving base
+antenna is on the left side.
+(Note: the Unicore primary antenna is the one connected on the right as seen
+from the top).</english>
+      <chinese>支持航向估算的双天线 GPS 的航向偏移角。天线排列与飞行器前向平行且移动站天线（或 Unicore 主天线）在前时，该角为 0。顺时针为偏移角增大方向。移动站天线（或 Unicore 主天线、Septentrio Mosaic Aux 天线）位于右侧且移动基站天线位于左侧时，该角为 90。俯视时，Unicore 主天线接在右边。</chinese>
+      <options>0.0 360.0</options>
+    </param>
   </release>
   <release tag="v1.18.0" git="935addf1d6bec6e955b155494a52e7eb4b750eb3" target="px4_fmu-v6x_default" versionCode="17957119" vendorId="12677" productId="53" boardVersion="53" generalCrc="3085213349" parameterCrc="3710241865" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/px4_fmu-v6x_default.px4" metadataSha256="78179f55e5adf8645061cf8f828d72bf832bfff7ea18dfe21158990c1ff19bdf">
     <param name="SDLOG_BACKEND" recordSha256="3177a780ef8d937696d8d26369880d4353481e2350017971848643ac470195fd" units="">
@@ -5111,6 +5294,269 @@ The sensor may be usable below this height, but accuracy will progressively redu
       <chinese>光流传感器可靠工作的最小离地距离。低于此距离时传感器可能仍可用，但精度会逐渐下降，直至失焦。</chinese>
       <options>0.0 1.0</options>
     </param>
+    <param name="GPS_1_CONFIG" recordSha256="68ad22192f9b76f5c0bcfd59a70bcad7576bc2a20e43ecac23f71f98d915e603" units="">
+      <english>Configure on which serial port to run Main GPS.
+
+
+</english>
+      <chinese>选择主 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2</options>
+    </param>
+    <param name="GPS_1_GNSS" recordSha256="20dd4886c96261ae67b07be5d789c851cae1bf530443a94091711a6ef49722bf" units="">
+      <english>This integer bitmask controls the set of GNSS systems used by the receiver. Check your
+receiver's documentation on how many systems are supported to be used in parallel.
+
+Currently this functionality is just implemented for u-blox receivers.
+
+When no bits are set, the receiver's default configuration should be used.
+
+Set bits true to enable:
+0 : Use GPS (with QZSS)
+1 : Use SBAS (multiple GPS augmentation systems)
+2 : Use Galileo
+3 : Use BeiDou
+4 : Use GLONASS
+5 : Use NAVIC
+</english>
+      <chinese>此整数位掩码选择接收机使用的 GNSS 系统。可同时使用的系统数量请查阅接收机文档。目前仅 u-blox 接收机实现此功能。所有位均未置位时使用接收机默认配置。第 0 位为 GPS（含 QZSS），第 1 位为 SBAS（多种 GPS 增强系统），第 2 位为 Galileo，第 3 位为北斗，第 4 位为 GLONASS，第 5 位为 NAVIC。</chinese>
+      <options>0 63
+bit 0: GPS (with QZSS)
+bit 1: SBAS
+bit 2: Galileo
+bit 3: BeiDou
+bit 4: GLONASS
+bit 5: NAVIC</options>
+    </param>
+    <param name="GPS_1_PROTOCOL" recordSha256="1576f7b86108dfcf34d91965a6b2c9bceaee495ec760cc45706bb7abf9b69646" units="">
+      <english>Select the GPS protocol over serial.
+
+Auto-detection will probe all protocols, and thus is a bit slower.
+</english>
+      <chinese>选择串口传输使用的 GPS 协议。自动检测会探测所有协议，因此稍慢。</chinese>
+      <options>0 7
+0: Auto detect
+1: u-blox
+2: MTK
+3: Ashtech / Trimble
+4: Emlid Reach
+5: Femtomes
+6: NMEA (generic)</options>
+    </param>
+    <param name="GPS_2_CONFIG" recordSha256="b9c88102098d83828d9b757555eb738a528a4ee9034de7bd1959f231dccc9a1d" units="">
+      <english>Configure on which serial port to run Secondary GPS.
+
+
+</english>
+      <chinese>选择副 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2</options>
+    </param>
+    <param name="GPS_2_GNSS" recordSha256="d4c49aa29107697b4486447e7133b2223c4cee4841d303c81fc6101b8e534706" units="">
+      <english>This integer bitmask controls the set of GNSS systems used by the receiver. Check your
+receiver's documentation on how many systems are supported to be used in parallel.
+
+Currently this functionality is just implemented for u-blox receivers.
+
+When no bits are set, the receiver's default configuration should be used.
+
+Set bits true to enable:
+0 : Use GPS (with QZSS)
+1 : Use SBAS (multiple GPS augmentation systems)
+2 : Use Galileo
+3 : Use BeiDou
+4 : Use GLONASS
+5 : Use NAVIC
+</english>
+      <chinese>此整数位掩码选择接收机使用的 GNSS 系统。可同时使用的系统数量请查阅接收机文档。目前仅 u-blox 接收机实现此功能。所有位均未置位时使用接收机默认配置。第 0 位为 GPS（含 QZSS），第 1 位为 SBAS（多种 GPS 增强系统），第 2 位为 Galileo，第 3 位为北斗，第 4 位为 GLONASS，第 5 位为 NAVIC。</chinese>
+      <options>0 63
+bit 0: GPS (with QZSS)
+bit 1: SBAS
+bit 2: Galileo
+bit 3: BeiDou
+bit 4: GLONASS
+bit 5: NAVIC</options>
+    </param>
+    <param name="GPS_2_PROTOCOL" recordSha256="78e3a298831b6909654264a755c4c6f350c0d780522b47c76f6506c40d62d17b" units="">
+      <english>Select the GPS protocol over serial.
+
+Auto-detection will probe all protocols, and thus is a bit slower.
+</english>
+      <chinese>选择串口传输使用的 GPS 协议。自动检测会探测所有协议，因此稍慢。</chinese>
+      <options>0 6
+0: Auto detect
+1: u-blox
+2: MTK
+3: Ashtech / Trimble
+4: Emlid Reach
+5: Femtomes
+6: NMEA (generic)</options>
+    </param>
+    <param name="GPS_CFG_WIPE" recordSha256="d2962fbff2c04bb962382bbe9fcf1d7cb3b47937f92c7ef4c76e99aae47b3943" units="">
+      <english>Some UBX modules have a FLASH that allows to store persistent configuration that will be loaded on start.
+PX4 does override all configuration parameters it needs in RAM, which takes precedence over the values in FLASH.
+However, configuration parameters that are not overriden by PX4 can still cause unexpected problems during flight.
+To avoid these kind of problems a clean config can be reached by wiping the FLASH on boot.
+
+Note: Currently only supported on UBX.
+</english>
+      <chinese>部分 UBX 模块会从闪存加载持久配置。PX4 在 RAM 中覆盖自身所需的设置，RAM 设置优先于闪存中的值。PX4 未覆盖的设置仍可能导致飞行中出现意外问题。可通过开机清除闪存取得干净的配置。当前仅 UBX 支持。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="GPS_DUMP_COMM" recordSha256="c6cabade276fc6a6bcecde939d28560fca8bb937b0da52a935679670dc502a1e" units="">
+      <english>If this is set to 1, all GPS communication data will be published via uORB,
+and written to the log file as gps_dump message.
+
+If this is set to 2, the main GPS is configured to output RTCM data,
+which is then logged as gps_dump and can be used for PPK.
+</english>
+      <chinese>值为 1 时，所有 GPS 通信数据经 uORB 发布，并作为 gps_dump 消息写入日志。值为 2 时，主 GPS 输出 RTCM 数据，这些数据以 gps_dump 记录，可供 PPK 使用。</chinese>
+      <options>0 2
+0: Disable
+1: Full communication
+2: RTCM output (PPK)</options>
+    </param>
+    <param name="GPS_SAT_INFO" recordSha256="2f6277e752acef9dd1ab2ae99dff084199043f6d2708c2827fe954bdca543384" units="">
+      <english>Enable publication of satellite info (ORB_ID(satellite_info)) if possible.
+Not available on MTK.
+</english>
+      <chinese>在支持的情况下发布卫星信息（ORB_ID(satellite_info)）。MTK 不支持。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="GPS_UBX_BAUD2" recordSha256="0e457442ddbf19fe1151e7fe8a7fe1634552e8a3b329228208fed87911e13cd9" units="B/s">
+      <english>Select a baudrate for the F9P's UART2 port.
+In GPS_UBX_MODE 1, 2, and 3, the F9P's UART2 port is configured to send/receive RTCM corrections.
+Set this to 57600 if you want to attach a telemetry radio on UART2.
+</english>
+      <chinese>选择 F9P 的 UART2 串口波特率。GPS_UBX_MODE 为 1、2 或 3 时，F9P 通过 UART2 收发 RTCM 校正数据。在 UART2 接入数传电台时，原说明使用 57600。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="GPS_UBX_CFG_INTF" recordSha256="8eea46bc4c773a9e0eaa292e6b4886bfb54c2f5c91162e569878d54fe9195f35" units="">
+      <english>u-blox protocol configuration for interfaces</english>
+      <chinese>配置各接口使用的 u-blox 协议。</chinese>
+      <options>0 32
+bit 0: Enable I2C input protocol UBX
+bit 1: Enable I2C input protocol NMEA
+bit 2: Enable I2C input protocol RTCM3X
+bit 3: Enable I2C output protocol UBX
+bit 4: Enable I2C output protocol NMEA
+bit 5: Enable I2C output protocol RTCM3X</options>
+    </param>
+    <param name="GPS_UBX_DGNSS_TO" recordSha256="cce4e693462df9e6fd8b3ec29b0101929ece6235c2fba3e147709472e47f75be" units="s">
+      <english>When set to 0 (default), default DGNSS timeout set by u-blox will be used.
+</english>
+      <chinese>设为 0（默认值）时使用 u-blox 的默认 DGNSS 超时时间。</chinese>
+      <options>0 255</options>
+    </param>
+    <param name="GPS_UBX_DYNMODEL" recordSha256="25bc837e3c8cf7af58a8297416df8af2489120f1c22fab260ea19e73437ac0de" units="">
+      <english>u-blox receivers support different dynamic platform models to adjust the navigation engine to
+the expected application environment.
+</english>
+      <chinese>u-blox 接收机支持多种动态平台模型，用于使导航引擎适应预期使用环境。</chinese>
+      <options>0 9
+2: stationary
+4: automotive
+6: airborne with &lt;1g acceleration
+7: airborne with &lt;2g acceleration
+8: airborne with &lt;4g acceleration</options>
+    </param>
+    <param name="GPS_UBX_JAM_DET" recordSha256="79a327da2461e1b6368887b6e2e0493fb28bca4ca16fbd2ca9f35a14307bdc7f" units="">
+      <english>Enables or disables the high sensitivity mode for the u-blox jamming detection
+(CFG-SEC-JAMDET_SENSITIVITY_HI). When enabled, the receiver uses a
+more sensitive algorithm to detect jamming. Disabling this may reduce false
+positives in electrically noisy environments.
+</english>
+      <chinese>启用或关闭 u-blox 干扰检测的高灵敏度模式（CFG-SEC-JAMDET_SENSITIVITY_HI）。启用后接收机使用更灵敏的检测算法；关闭后可能减少电气噪声环境中的误报。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="GPS_UBX_MIN_CNO" recordSha256="fda9d7e09cb014bce302bc985eff7f4ed239daaee1888e2a72375a69cacd6694" units="dBHz">
+      <english>When set to 0 (default), default minimum satellite signal level set by u-blox wll be used.
+</english>
+      <chinese>设为 0（默认值）时使用 u-blox 默认的最低卫星信号电平。</chinese>
+      <options>0 255</options>
+    </param>
+    <param name="GPS_UBX_MIN_ELEV" recordSha256="381e7bbf4649f4060d38d10fafdc0a374e0d1a4c3bd9eb0a1c8057cbf5719171" units="deg">
+      <english>u-blox GPS minimum elevation for a GNSS satellite to be used in navigation
+
+When set to 0 (default), default minimum elevation set by u-blox will be used.
+</english>
+      <chinese>u-blox GPS 将 GNSS 卫星用于导航所要求的最低仰角。设为 0（默认值）时使用 u-blox 的默认最低仰角。</chinese>
+      <options>0 127</options>
+    </param>
+    <param name="GPS_UBX_MODE" recordSha256="f4c5aa4c4a550572b2e230a36ba8d396424d306c58856c37a1f31d70a4d69519" units="">
+      <english>Select the u-blox configuration setup. Most setups will use the default, including RTK and
+dual GPS without heading.
+
+If rover has RTCM corrections from a static base (or other static correction source) coming in on UART2, then select Mode 5.
+The Heading mode requires 2 F9P devices to be attached. The main GPS will act as rover and output
+heading information, whereas the secondary will act as moving base.
+Modes 1 and 2 require each F9P UART1 to be connected to the Autopilot. In addition, UART2 on the
+F9P units are connected to each other.
+Modes 3 and 4 only require UART1 on each F9P connected to the Autopilot or Can Node. UART RX DMA is required.
+RTK is still possible with this setup.
+Mode 6 is intended for use with a ground control station (not necessarily an RTK correction base).
+</english>
+      <chinese>选择 u-blox 的配置模式。大多数配置使用默认模式，包括 RTK 和无航向输出的双 GPS。若移动站通过 UART2 接收固定基站或其他固定校正源的 RTCM 数据，则选择模式 5。航向模式需要接入两台 F9P。主 GPS 担任移动站并输出航向，副 GPS 担任移动基站。模式 1 和 2 要求两台 F9P 的 UART1 均接到飞控，两台 F9P 的 UART2 相互连接。模式 3 和 4 只要求每台 F9P 的 UART1 接到飞控或 CAN 节点，并要求 UART 接收支持 DMA。此配置仍可使用 RTK。 模式 6 面向地面站使用，地面站无需充当 RTK 校正基站。</chinese>
+      <options>0 6
+0: Default
+1: Heading (Rover With Moving Base UART1 Connected To Autopilot, UART2 Connected To Moving Base)
+2: Moving Base (UART1 Connected To Autopilot, UART2 Connected To Rover)
+3: Heading (Rover With Moving Base UART1 Connected to Autopilot Or Can Node At 921600)
+4: Moving Base (Moving Base UART1 Connected to Autopilot Or Can Node At 921600)
+5: Rover with Static Base on UART2 (similar to Default, except coming in on UART2)
+6: Ground Control Station (UART2 outputs NMEA)</options>
+    </param>
+    <param name="GPS_UBX_PPK" recordSha256="8f8e789f68b0a73e895db91ae41a83de0f72faad7c13ef37738782567ac7f156" units="">
+      <english>Enable MSM7 message output for PPK workflow</english>
+      <chinese>启用供 PPK 处理使用的 MSM7 消息输出。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="GPS_UBX_RATE" recordSha256="2f96b049aff91c1412d19210c990b12a62892eb485e6dcc061164799129d73ff" units="Hz">
+      <english>Configure the output rate of u-blox GPS receivers (protocol v27+).
+When set to 0, automatic rate selection is used based on the receiver model.
+Default rates: M9N=8Hz, F9P L1L2=5Hz, F9P L1L5=5Hz, Others=10Hz.
+
+Note: Higher rates reduce satellite count (e.g., &gt;8Hz limits to 16 SVs on M9N).
+Max rates vary by model and RTK mode: F9P L1L2=5-7Hz, F9P L1L5=7-8Hz, X20=25Hz.
+High rates at 115200 baud may cause dropouts.
+</english>
+      <chinese>设置 u-blox GPS 接收机的输出速率（协议 v27 及以上）。设为 0 时按接收机型号自动选择。默认速率为 M9N 8 Hz、F9P L1L2 5 Hz、F9P L1L5 5 Hz，其他型号 10 Hz。速率较高时，可用卫星数会减少，例如 M9N 超过 8 Hz 时最多使用 16 颗卫星。最高速率随型号和 RTK 模式变化，F9P L1L2 为 5–7 Hz，F9P L1L5 为 7–8 Hz，X20 为 25 Hz。在 115200 波特下使用较高输出速率可能丢数据。</chinese>
+      <options>0 25</options>
+    </param>
+    <param name="GPS_YAW_OFFSET" recordSha256="fa05e5e04fb1f1c658db1590c720b5d9a99b7a405451b236361d7d6c8249657f" units="deg">
+      <english>Heading offset angle for dual antenna GPS setups that support heading estimation.
+
+Set this to 0 if the antennas are parallel to the forward-facing direction
+of the vehicle and the rover (or Unicore primary) antenna is in front.
+
+The offset angle increases clockwise.
+
+Set this to 90 if the rover (or Unicore primary, or Septentrio Mosaic Aux)
+antenna is placed on the right side of the vehicle and the moving base
+antenna is on the left side.
+
+(Note: the Unicore primary antenna is the one connected on the right as seen
+from the top).
+</english>
+      <chinese>支持航向估算的双天线 GPS 的航向偏移角。天线排列与飞行器前向平行且移动站天线（或 Unicore 主天线）在前时，该角为 0。顺时针为偏移角增大方向。移动站天线（或 Unicore 主天线、Septentrio Mosaic Aux 天线）位于右侧且移动基站天线位于左侧时，该角为 90。俯视时，Unicore 主天线接在右边。</chinese>
+      <options>0.0 360.0</options>
+    </param>
   </release>
   <release tag="v1.16.0" git="6ea3539157ca358c70a515878b77077af7d4611d" target="px4_fmu-v6x_default" versionCode="17826047" vendorId="12677" productId="53" boardVersion="53" generalCrc="2464412558" parameterCrc="3642004195" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.0/px4_fmu-v6x_default.px4" metadataSha256="d62b945690588f361296b95161b76f3929360a2dd7cd65164bd1db85b8095347">
     <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
@@ -7203,6 +7649,130 @@ The sensor may be usable below this height, but accuracy will progressively redu
       <english>This parameter defines the minimum distance from ground at which the optical flow sensor operates reliably. The sensor may be usable below this height, but accuracy will progressively reduce to loss of focus.</english>
       <chinese>光流传感器可靠工作的最小离地距离。低于此距离时传感器可能仍可用，但精度会逐渐下降，直至失焦。</chinese>
       <options>0.0 1.0</options>
+    </param>
+    <param name="GPS_1_CONFIG" recordSha256="fff0c75391bac134ce7716bf0dfed17cca172b3c57096d9aef0f53c6191aefd3" units="">
+      <english>Configure on which serial port to run Main GPS.</english>
+      <chinese>选择主 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2</options>
+    </param>
+    <param name="GPS_1_GNSS" recordSha256="317d6259d20cf823a3694d006745293c6857242dba2d5837839503b00624d4bf" units="">
+      <english>This integer bitmask controls the set of GNSS systems used by the receiver. Check your receiver's documentation on how many systems are supported to be used in parallel. Currently this functionality is just implemented for u-blox receivers. When no bits are set, the receiver's default configuration should be used. Set bits true to enable: 0 : Use GPS (with QZSS) 1 : Use SBAS (multiple GPS augmentation systems) 2 : Use Galileo 3 : Use BeiDou 4 : Use GLONASS 5 : Use NAVIC</english>
+      <chinese>此整数位掩码选择接收机使用的 GNSS 系统。可同时使用的系统数量请查阅接收机文档。目前仅 u-blox 接收机实现此功能。所有位均未置位时使用接收机默认配置。第 0 位为 GPS（含 QZSS），第 1 位为 SBAS（多种 GPS 增强系统），第 2 位为 Galileo，第 3 位为北斗，第 4 位为 GLONASS，第 5 位为 NAVIC。</chinese>
+      <options>0 63
+bit 0: GPS (with QZSS)
+bit 1: SBAS
+bit 2: Galileo
+bit 3: BeiDou
+bit 4: GLONASS
+bit 5: NAVIC</options>
+    </param>
+    <param name="GPS_1_PROTOCOL" recordSha256="68b3bb2cea002d10b1eeb2f179e0cd99ef2865ffaff92fb19f1e6139d3ea5d29" units="">
+      <english>Select the GPS protocol over serial. Auto-detection will probe all protocols, and thus is a bit slower.</english>
+      <chinese>选择串口传输使用的 GPS 协议。自动检测会探测所有协议，因此稍慢。</chinese>
+      <options>0 7
+0: Auto detect
+1: u-blox
+2: MTK
+3: Ashtech / Trimble
+4: Emlid Reach
+5: Femtomes
+6: NMEA (generic)</options>
+    </param>
+    <param name="GPS_2_CONFIG" recordSha256="74bdf28ec785016bdc2cee02cb138981f9eb6c116f777d11cec2744ac503c3a5" units="">
+      <english>Configure on which serial port to run Secondary GPS.</english>
+      <chinese>选择副 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2</options>
+    </param>
+    <param name="GPS_2_GNSS" recordSha256="c865a88e9cd2227fb8edecdc6ebcb9537084813b00f92c516c64d5ccb03674f2" units="">
+      <english>This integer bitmask controls the set of GNSS systems used by the receiver. Check your receiver's documentation on how many systems are supported to be used in parallel. Currently this functionality is just implemented for u-blox receivers. When no bits are set, the receiver's default configuration should be used. Set bits true to enable: 0 : Use GPS (with QZSS) 1 : Use SBAS (multiple GPS augmentation systems) 2 : Use Galileo 3 : Use BeiDou 4 : Use GLONASS 5 : Use NAVIC</english>
+      <chinese>此整数位掩码选择接收机使用的 GNSS 系统。可同时使用的系统数量请查阅接收机文档。目前仅 u-blox 接收机实现此功能。所有位均未置位时使用接收机默认配置。第 0 位为 GPS（含 QZSS），第 1 位为 SBAS（多种 GPS 增强系统），第 2 位为 Galileo，第 3 位为北斗，第 4 位为 GLONASS，第 5 位为 NAVIC。</chinese>
+      <options>0 63
+bit 0: GPS (with QZSS)
+bit 1: SBAS
+bit 2: Galileo
+bit 3: BeiDou
+bit 4: GLONASS
+bit 5: NAVIC</options>
+    </param>
+    <param name="GPS_2_PROTOCOL" recordSha256="efb792742171de4553180c9d029c1856b918e4d575134f4da1c76820ab16a914" units="">
+      <english>Select the GPS protocol over serial. Auto-detection will probe all protocols, and thus is a bit slower.</english>
+      <chinese>选择串口传输使用的 GPS 协议。自动检测会探测所有协议，因此稍慢。</chinese>
+      <options>0 6
+0: Auto detect
+1: u-blox
+2: MTK
+3: Ashtech / Trimble
+4: Emlid Reach
+5: Femtomes
+6: NMEA (generic)</options>
+    </param>
+    <param name="GPS_DUMP_COMM" recordSha256="0b07d852bd3552f395ae0479c7db0566a981d1d294c477bf8a1f930ff4e47e41" units="">
+      <english>If this is set to 1, all GPS communication data will be published via uORB, and written to the log file as gps_dump message. If this is set to 2, the main GPS is configured to output RTCM data, which is then logged as gps_dump and can be used for PPK.</english>
+      <chinese>值为 1 时，所有 GPS 通信数据经 uORB 发布，并作为 gps_dump 消息写入日志。值为 2 时，主 GPS 输出 RTCM 数据，这些数据以 gps_dump 记录，可供 PPK 使用。</chinese>
+      <options>0 2
+0: Disable
+1: Full communication
+2: RTCM output (PPK)</options>
+    </param>
+    <param name="GPS_SAT_INFO" recordSha256="92b42da00ca780fe81c2d192c651ba73b3e5842080ddc41271a1761fd9e6edf8" units="">
+      <english>Enable publication of satellite info (ORB_ID(satellite_info)) if possible. Not available on MTK.</english>
+      <chinese>在支持的情况下发布卫星信息（ORB_ID(satellite_info)）。MTK 不支持。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="GPS_UBX_BAUD2" recordSha256="560ab070d265f044537fd9f06a6fe034868d80ce40afdb6f64202e1067c55e71" units="B/s">
+      <english>Select a baudrate for the F9P's UART2 port. In GPS_UBX_MODE 1, 2, and 3, the F9P's UART2 port is configured to send/receive RTCM corrections. Set this to 57600 if you want to attach a telemetry radio on UART2.</english>
+      <chinese>选择 F9P 的 UART2 串口波特率。GPS_UBX_MODE 为 1、2 或 3 时，F9P 通过 UART2 收发 RTCM 校正数据。在 UART2 接入数传电台时，原说明使用 57600。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="GPS_UBX_CFG_INTF" recordSha256="8eea46bc4c773a9e0eaa292e6b4886bfb54c2f5c91162e569878d54fe9195f35" units="">
+      <english>u-blox protocol configuration for interfaces</english>
+      <chinese>配置各接口使用的 u-blox 协议。</chinese>
+      <options>0 32
+bit 0: Enable I2C input protocol UBX
+bit 1: Enable I2C input protocol NMEA
+bit 2: Enable I2C input protocol RTCM3X
+bit 3: Enable I2C output protocol UBX
+bit 4: Enable I2C output protocol NMEA
+bit 5: Enable I2C output protocol RTCM3X</options>
+    </param>
+    <param name="GPS_UBX_DYNMODEL" recordSha256="573fc0d117109f25ca544b796be0b61eebb193de2fd040261e2a3d16331e8155" units="">
+      <english>u-blox receivers support different dynamic platform models to adjust the navigation engine to the expected application environment.</english>
+      <chinese>u-blox 接收机支持多种动态平台模型，用于使导航引擎适应预期使用环境。</chinese>
+      <options>0 9
+2: stationary
+4: automotive
+6: airborne with &lt;1g acceleration
+7: airborne with &lt;2g acceleration
+8: airborne with &lt;4g acceleration</options>
+    </param>
+    <param name="GPS_UBX_MODE" recordSha256="4ebf32e4dd466e5c9c710142b48c70f7241462cdf466e3b027f4fdec3ae4b01a" units="">
+      <english>Select the u-blox configuration setup. Most setups will use the default, including RTK and dual GPS without heading. If rover has RTCM corrections from a static base (or other static correction source) coming in on UART2, then select Mode 5. The Heading mode requires 2 F9P devices to be attached. The main GPS will act as rover and output heading information, whereas the secondary will act as moving base. Modes 1 and 2 require each F9P UART1 to be connected to the Autopilot. In addition, UART2 on the F9P units are connected to each other. Modes 3 and 4 only require UART1 on each F9P connected to the Autopilot or Can Node. UART RX DMA is required. RTK is still possible with this setup.</english>
+      <chinese>选择 u-blox 的配置模式。大多数配置使用默认模式，包括 RTK 和无航向输出的双 GPS。若移动站通过 UART2 接收固定基站或其他固定校正源的 RTCM 数据，则选择模式 5。航向模式需要接入两台 F9P。主 GPS 担任移动站并输出航向，副 GPS 担任移动基站。模式 1 和 2 要求两台 F9P 的 UART1 均接到飞控，两台 F9P 的 UART2 相互连接。模式 3 和 4 只要求每台 F9P 的 UART1 接到飞控或 CAN 节点，并要求 UART 接收支持 DMA。此配置仍可使用 RTK。</chinese>
+      <options>0 1
+0: Default
+1: Heading (Rover With Moving Base UART1 Connected To Autopilot, UART2 Connected To Moving Base)
+2: Moving Base (UART1 Connected To Autopilot, UART2 Connected To Rover)
+3: Heading (Rover With Moving Base UART1 Connected to Autopilot Or Can Node At 921600)
+4: Moving Base (Moving Base UART1 Connected to Autopilot Or Can Node At 921600)
+5: Rover with Static Base on UART2 (similar to Default, except coming in on UART2)</options>
+    </param>
+    <param name="GPS_YAW_OFFSET" recordSha256="533bc135861768469284cff683e4d28680958806c731b2e99448e840ff48de9a" units="deg">
+      <english>Heading offset angle for dual antenna GPS setups that support heading estimation. Set this to 0 if the antennas are parallel to the forward-facing direction of the vehicle and the rover (or Unicore primary) antenna is in front. The offset angle increases clockwise. Set this to 90 if the rover (or Unicore primary, or Septentrio Mosaic Aux) antenna is placed on the right side of the vehicle and the moving base antenna is on the left side. (Note: the Unicore primary antenna is the one connected on the right as seen from the top).</english>
+      <chinese>支持航向估算的双天线 GPS 的航向偏移角。天线排列与飞行器前向平行且移动站天线（或 Unicore 主天线）在前时，该角为 0。顺时针为偏移角增大方向。移动站天线（或 Unicore 主天线、Septentrio Mosaic Aux 天线）位于右侧且移动基站天线位于左侧时，该角为 90。俯视时，Unicore 主天线接在右边。</chinese>
+      <options>0.0 360.0</options>
     </param>
   </release>
   <release tag="v1.18.0" git="935addf1d6bec6e955b155494a52e7eb4b750eb3" target="px4_fmu-v6c_default" versionCode="17957119" vendorId="12677" productId="56" boardVersion="56" generalCrc="4220802728" parameterCrc="3640931104" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/px4_fmu-v6c_default.px4" metadataSha256="5e12bebd38c8648acf40b76f7e0cbecb86b51d4ea62570ced374a9bcf50bc8e8">
@@ -9756,6 +10326,265 @@ The sensor may be usable below this height, but accuracy will progressively redu
       <chinese>光流传感器可靠工作的最小离地距离。低于此距离时传感器可能仍可用，但精度会逐渐下降，直至失焦。</chinese>
       <options>0.0 1.0</options>
     </param>
+    <param name="GPS_1_CONFIG" recordSha256="226958d6755718ec47c7726b1a85ec675a23696de6b524772308e914fb7adc65" units="">
+      <english>Configure on which serial port to run Main GPS.
+
+
+</english>
+      <chinese>选择主 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="GPS_1_GNSS" recordSha256="20dd4886c96261ae67b07be5d789c851cae1bf530443a94091711a6ef49722bf" units="">
+      <english>This integer bitmask controls the set of GNSS systems used by the receiver. Check your
+receiver's documentation on how many systems are supported to be used in parallel.
+
+Currently this functionality is just implemented for u-blox receivers.
+
+When no bits are set, the receiver's default configuration should be used.
+
+Set bits true to enable:
+0 : Use GPS (with QZSS)
+1 : Use SBAS (multiple GPS augmentation systems)
+2 : Use Galileo
+3 : Use BeiDou
+4 : Use GLONASS
+5 : Use NAVIC
+</english>
+      <chinese>此整数位掩码选择接收机使用的 GNSS 系统。可同时使用的系统数量请查阅接收机文档。目前仅 u-blox 接收机实现此功能。所有位均未置位时使用接收机默认配置。第 0 位为 GPS（含 QZSS），第 1 位为 SBAS（多种 GPS 增强系统），第 2 位为 Galileo，第 3 位为北斗，第 4 位为 GLONASS，第 5 位为 NAVIC。</chinese>
+      <options>0 63
+bit 0: GPS (with QZSS)
+bit 1: SBAS
+bit 2: Galileo
+bit 3: BeiDou
+bit 4: GLONASS
+bit 5: NAVIC</options>
+    </param>
+    <param name="GPS_1_PROTOCOL" recordSha256="1576f7b86108dfcf34d91965a6b2c9bceaee495ec760cc45706bb7abf9b69646" units="">
+      <english>Select the GPS protocol over serial.
+
+Auto-detection will probe all protocols, and thus is a bit slower.
+</english>
+      <chinese>选择串口传输使用的 GPS 协议。自动检测会探测所有协议，因此稍慢。</chinese>
+      <options>0 7
+0: Auto detect
+1: u-blox
+2: MTK
+3: Ashtech / Trimble
+4: Emlid Reach
+5: Femtomes
+6: NMEA (generic)</options>
+    </param>
+    <param name="GPS_2_CONFIG" recordSha256="1b76f7dbed3f571a44e16e9e1abad45f2d1255612f3be24bdd23529cac9e9c77" units="">
+      <english>Configure on which serial port to run Secondary GPS.
+
+
+</english>
+      <chinese>选择副 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="GPS_2_GNSS" recordSha256="d4c49aa29107697b4486447e7133b2223c4cee4841d303c81fc6101b8e534706" units="">
+      <english>This integer bitmask controls the set of GNSS systems used by the receiver. Check your
+receiver's documentation on how many systems are supported to be used in parallel.
+
+Currently this functionality is just implemented for u-blox receivers.
+
+When no bits are set, the receiver's default configuration should be used.
+
+Set bits true to enable:
+0 : Use GPS (with QZSS)
+1 : Use SBAS (multiple GPS augmentation systems)
+2 : Use Galileo
+3 : Use BeiDou
+4 : Use GLONASS
+5 : Use NAVIC
+</english>
+      <chinese>此整数位掩码选择接收机使用的 GNSS 系统。可同时使用的系统数量请查阅接收机文档。目前仅 u-blox 接收机实现此功能。所有位均未置位时使用接收机默认配置。第 0 位为 GPS（含 QZSS），第 1 位为 SBAS（多种 GPS 增强系统），第 2 位为 Galileo，第 3 位为北斗，第 4 位为 GLONASS，第 5 位为 NAVIC。</chinese>
+      <options>0 63
+bit 0: GPS (with QZSS)
+bit 1: SBAS
+bit 2: Galileo
+bit 3: BeiDou
+bit 4: GLONASS
+bit 5: NAVIC</options>
+    </param>
+    <param name="GPS_2_PROTOCOL" recordSha256="78e3a298831b6909654264a755c4c6f350c0d780522b47c76f6506c40d62d17b" units="">
+      <english>Select the GPS protocol over serial.
+
+Auto-detection will probe all protocols, and thus is a bit slower.
+</english>
+      <chinese>选择串口传输使用的 GPS 协议。自动检测会探测所有协议，因此稍慢。</chinese>
+      <options>0 6
+0: Auto detect
+1: u-blox
+2: MTK
+3: Ashtech / Trimble
+4: Emlid Reach
+5: Femtomes
+6: NMEA (generic)</options>
+    </param>
+    <param name="GPS_CFG_WIPE" recordSha256="d2962fbff2c04bb962382bbe9fcf1d7cb3b47937f92c7ef4c76e99aae47b3943" units="">
+      <english>Some UBX modules have a FLASH that allows to store persistent configuration that will be loaded on start.
+PX4 does override all configuration parameters it needs in RAM, which takes precedence over the values in FLASH.
+However, configuration parameters that are not overriden by PX4 can still cause unexpected problems during flight.
+To avoid these kind of problems a clean config can be reached by wiping the FLASH on boot.
+
+Note: Currently only supported on UBX.
+</english>
+      <chinese>部分 UBX 模块会从闪存加载持久配置。PX4 在 RAM 中覆盖自身所需的设置，RAM 设置优先于闪存中的值。PX4 未覆盖的设置仍可能导致飞行中出现意外问题。可通过开机清除闪存取得干净的配置。当前仅 UBX 支持。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="GPS_DUMP_COMM" recordSha256="c6cabade276fc6a6bcecde939d28560fca8bb937b0da52a935679670dc502a1e" units="">
+      <english>If this is set to 1, all GPS communication data will be published via uORB,
+and written to the log file as gps_dump message.
+
+If this is set to 2, the main GPS is configured to output RTCM data,
+which is then logged as gps_dump and can be used for PPK.
+</english>
+      <chinese>值为 1 时，所有 GPS 通信数据经 uORB 发布，并作为 gps_dump 消息写入日志。值为 2 时，主 GPS 输出 RTCM 数据，这些数据以 gps_dump 记录，可供 PPK 使用。</chinese>
+      <options>0 2
+0: Disable
+1: Full communication
+2: RTCM output (PPK)</options>
+    </param>
+    <param name="GPS_SAT_INFO" recordSha256="2f6277e752acef9dd1ab2ae99dff084199043f6d2708c2827fe954bdca543384" units="">
+      <english>Enable publication of satellite info (ORB_ID(satellite_info)) if possible.
+Not available on MTK.
+</english>
+      <chinese>在支持的情况下发布卫星信息（ORB_ID(satellite_info)）。MTK 不支持。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="GPS_UBX_BAUD2" recordSha256="0e457442ddbf19fe1151e7fe8a7fe1634552e8a3b329228208fed87911e13cd9" units="B/s">
+      <english>Select a baudrate for the F9P's UART2 port.
+In GPS_UBX_MODE 1, 2, and 3, the F9P's UART2 port is configured to send/receive RTCM corrections.
+Set this to 57600 if you want to attach a telemetry radio on UART2.
+</english>
+      <chinese>选择 F9P 的 UART2 串口波特率。GPS_UBX_MODE 为 1、2 或 3 时，F9P 通过 UART2 收发 RTCM 校正数据。在 UART2 接入数传电台时，原说明使用 57600。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="GPS_UBX_CFG_INTF" recordSha256="8eea46bc4c773a9e0eaa292e6b4886bfb54c2f5c91162e569878d54fe9195f35" units="">
+      <english>u-blox protocol configuration for interfaces</english>
+      <chinese>配置各接口使用的 u-blox 协议。</chinese>
+      <options>0 32
+bit 0: Enable I2C input protocol UBX
+bit 1: Enable I2C input protocol NMEA
+bit 2: Enable I2C input protocol RTCM3X
+bit 3: Enable I2C output protocol UBX
+bit 4: Enable I2C output protocol NMEA
+bit 5: Enable I2C output protocol RTCM3X</options>
+    </param>
+    <param name="GPS_UBX_DGNSS_TO" recordSha256="cce4e693462df9e6fd8b3ec29b0101929ece6235c2fba3e147709472e47f75be" units="s">
+      <english>When set to 0 (default), default DGNSS timeout set by u-blox will be used.
+</english>
+      <chinese>设为 0（默认值）时使用 u-blox 的默认 DGNSS 超时时间。</chinese>
+      <options>0 255</options>
+    </param>
+    <param name="GPS_UBX_DYNMODEL" recordSha256="25bc837e3c8cf7af58a8297416df8af2489120f1c22fab260ea19e73437ac0de" units="">
+      <english>u-blox receivers support different dynamic platform models to adjust the navigation engine to
+the expected application environment.
+</english>
+      <chinese>u-blox 接收机支持多种动态平台模型，用于使导航引擎适应预期使用环境。</chinese>
+      <options>0 9
+2: stationary
+4: automotive
+6: airborne with &lt;1g acceleration
+7: airborne with &lt;2g acceleration
+8: airborne with &lt;4g acceleration</options>
+    </param>
+    <param name="GPS_UBX_JAM_DET" recordSha256="79a327da2461e1b6368887b6e2e0493fb28bca4ca16fbd2ca9f35a14307bdc7f" units="">
+      <english>Enables or disables the high sensitivity mode for the u-blox jamming detection
+(CFG-SEC-JAMDET_SENSITIVITY_HI). When enabled, the receiver uses a
+more sensitive algorithm to detect jamming. Disabling this may reduce false
+positives in electrically noisy environments.
+</english>
+      <chinese>启用或关闭 u-blox 干扰检测的高灵敏度模式（CFG-SEC-JAMDET_SENSITIVITY_HI）。启用后接收机使用更灵敏的检测算法；关闭后可能减少电气噪声环境中的误报。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="GPS_UBX_MIN_CNO" recordSha256="fda9d7e09cb014bce302bc985eff7f4ed239daaee1888e2a72375a69cacd6694" units="dBHz">
+      <english>When set to 0 (default), default minimum satellite signal level set by u-blox wll be used.
+</english>
+      <chinese>设为 0（默认值）时使用 u-blox 默认的最低卫星信号电平。</chinese>
+      <options>0 255</options>
+    </param>
+    <param name="GPS_UBX_MIN_ELEV" recordSha256="381e7bbf4649f4060d38d10fafdc0a374e0d1a4c3bd9eb0a1c8057cbf5719171" units="deg">
+      <english>u-blox GPS minimum elevation for a GNSS satellite to be used in navigation
+
+When set to 0 (default), default minimum elevation set by u-blox will be used.
+</english>
+      <chinese>u-blox GPS 将 GNSS 卫星用于导航所要求的最低仰角。设为 0（默认值）时使用 u-blox 的默认最低仰角。</chinese>
+      <options>0 127</options>
+    </param>
+    <param name="GPS_UBX_MODE" recordSha256="f4c5aa4c4a550572b2e230a36ba8d396424d306c58856c37a1f31d70a4d69519" units="">
+      <english>Select the u-blox configuration setup. Most setups will use the default, including RTK and
+dual GPS without heading.
+
+If rover has RTCM corrections from a static base (or other static correction source) coming in on UART2, then select Mode 5.
+The Heading mode requires 2 F9P devices to be attached. The main GPS will act as rover and output
+heading information, whereas the secondary will act as moving base.
+Modes 1 and 2 require each F9P UART1 to be connected to the Autopilot. In addition, UART2 on the
+F9P units are connected to each other.
+Modes 3 and 4 only require UART1 on each F9P connected to the Autopilot or Can Node. UART RX DMA is required.
+RTK is still possible with this setup.
+Mode 6 is intended for use with a ground control station (not necessarily an RTK correction base).
+</english>
+      <chinese>选择 u-blox 的配置模式。大多数配置使用默认模式，包括 RTK 和无航向输出的双 GPS。若移动站通过 UART2 接收固定基站或其他固定校正源的 RTCM 数据，则选择模式 5。航向模式需要接入两台 F9P。主 GPS 担任移动站并输出航向，副 GPS 担任移动基站。模式 1 和 2 要求两台 F9P 的 UART1 均接到飞控，两台 F9P 的 UART2 相互连接。模式 3 和 4 只要求每台 F9P 的 UART1 接到飞控或 CAN 节点，并要求 UART 接收支持 DMA。此配置仍可使用 RTK。 模式 6 面向地面站使用，地面站无需充当 RTK 校正基站。</chinese>
+      <options>0 6
+0: Default
+1: Heading (Rover With Moving Base UART1 Connected To Autopilot, UART2 Connected To Moving Base)
+2: Moving Base (UART1 Connected To Autopilot, UART2 Connected To Rover)
+3: Heading (Rover With Moving Base UART1 Connected to Autopilot Or Can Node At 921600)
+4: Moving Base (Moving Base UART1 Connected to Autopilot Or Can Node At 921600)
+5: Rover with Static Base on UART2 (similar to Default, except coming in on UART2)
+6: Ground Control Station (UART2 outputs NMEA)</options>
+    </param>
+    <param name="GPS_UBX_PPK" recordSha256="8f8e789f68b0a73e895db91ae41a83de0f72faad7c13ef37738782567ac7f156" units="">
+      <english>Enable MSM7 message output for PPK workflow</english>
+      <chinese>启用供 PPK 处理使用的 MSM7 消息输出。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="GPS_UBX_RATE" recordSha256="2f96b049aff91c1412d19210c990b12a62892eb485e6dcc061164799129d73ff" units="Hz">
+      <english>Configure the output rate of u-blox GPS receivers (protocol v27+).
+When set to 0, automatic rate selection is used based on the receiver model.
+Default rates: M9N=8Hz, F9P L1L2=5Hz, F9P L1L5=5Hz, Others=10Hz.
+
+Note: Higher rates reduce satellite count (e.g., &gt;8Hz limits to 16 SVs on M9N).
+Max rates vary by model and RTK mode: F9P L1L2=5-7Hz, F9P L1L5=7-8Hz, X20=25Hz.
+High rates at 115200 baud may cause dropouts.
+</english>
+      <chinese>设置 u-blox GPS 接收机的输出速率（协议 v27 及以上）。设为 0 时按接收机型号自动选择。默认速率为 M9N 8 Hz、F9P L1L2 5 Hz、F9P L1L5 5 Hz，其他型号 10 Hz。速率较高时，可用卫星数会减少，例如 M9N 超过 8 Hz 时最多使用 16 颗卫星。最高速率随型号和 RTK 模式变化，F9P L1L2 为 5–7 Hz，F9P L1L5 为 7–8 Hz，X20 为 25 Hz。在 115200 波特下使用较高输出速率可能丢数据。</chinese>
+      <options>0 25</options>
+    </param>
+    <param name="GPS_YAW_OFFSET" recordSha256="fa05e5e04fb1f1c658db1590c720b5d9a99b7a405451b236361d7d6c8249657f" units="deg">
+      <english>Heading offset angle for dual antenna GPS setups that support heading estimation.
+
+Set this to 0 if the antennas are parallel to the forward-facing direction
+of the vehicle and the rover (or Unicore primary) antenna is in front.
+
+The offset angle increases clockwise.
+
+Set this to 90 if the rover (or Unicore primary, or Septentrio Mosaic Aux)
+antenna is placed on the right side of the vehicle and the moving base
+antenna is on the left side.
+
+(Note: the Unicore primary antenna is the one connected on the right as seen
+from the top).
+</english>
+      <chinese>支持航向估算的双天线 GPS 的航向偏移角。天线排列与飞行器前向平行且移动站天线（或 Unicore 主天线）在前时，该角为 0。顺时针为偏移角增大方向。移动站天线（或 Unicore 主天线、Septentrio Mosaic Aux 天线）位于右侧且移动基站天线位于左侧时，该角为 90。俯视时，Unicore 主天线接在右边。</chinese>
+      <options>0.0 360.0</options>
+    </param>
   </release>
   <release tag="v1.16.0" git="6ea3539157ca358c70a515878b77077af7d4611d" target="px4_fmu-v6c_default" versionCode="17826047" vendorId="12677" productId="56" boardVersion="56" generalCrc="1348826035" parameterCrc="3124866315" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.0/px4_fmu-v6c_default.px4" metadataSha256="aae550f5ac41a265fd1c3538942475ddb9d892bcc32d0d935a1d8cb583368481">
     <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
@@ -11776,6 +12605,128 @@ The sensor may be usable below this height, but accuracy will progressively redu
       <english>This parameter defines the minimum distance from ground at which the optical flow sensor operates reliably. The sensor may be usable below this height, but accuracy will progressively reduce to loss of focus.</english>
       <chinese>光流传感器可靠工作的最小离地距离。低于此距离时传感器可能仍可用，但精度会逐渐下降，直至失焦。</chinese>
       <options>0.0 1.0</options>
+    </param>
+    <param name="GPS_1_CONFIG" recordSha256="367d60364bd465de50147c03a65df0236c786735b6f365db4527a9261f1bd06a" units="">
+      <english>Configure on which serial port to run Main GPS.</english>
+      <chinese>选择主 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="GPS_1_GNSS" recordSha256="317d6259d20cf823a3694d006745293c6857242dba2d5837839503b00624d4bf" units="">
+      <english>This integer bitmask controls the set of GNSS systems used by the receiver. Check your receiver's documentation on how many systems are supported to be used in parallel. Currently this functionality is just implemented for u-blox receivers. When no bits are set, the receiver's default configuration should be used. Set bits true to enable: 0 : Use GPS (with QZSS) 1 : Use SBAS (multiple GPS augmentation systems) 2 : Use Galileo 3 : Use BeiDou 4 : Use GLONASS 5 : Use NAVIC</english>
+      <chinese>此整数位掩码选择接收机使用的 GNSS 系统。可同时使用的系统数量请查阅接收机文档。目前仅 u-blox 接收机实现此功能。所有位均未置位时使用接收机默认配置。第 0 位为 GPS（含 QZSS），第 1 位为 SBAS（多种 GPS 增强系统），第 2 位为 Galileo，第 3 位为北斗，第 4 位为 GLONASS，第 5 位为 NAVIC。</chinese>
+      <options>0 63
+bit 0: GPS (with QZSS)
+bit 1: SBAS
+bit 2: Galileo
+bit 3: BeiDou
+bit 4: GLONASS
+bit 5: NAVIC</options>
+    </param>
+    <param name="GPS_1_PROTOCOL" recordSha256="68b3bb2cea002d10b1eeb2f179e0cd99ef2865ffaff92fb19f1e6139d3ea5d29" units="">
+      <english>Select the GPS protocol over serial. Auto-detection will probe all protocols, and thus is a bit slower.</english>
+      <chinese>选择串口传输使用的 GPS 协议。自动检测会探测所有协议，因此稍慢。</chinese>
+      <options>0 7
+0: Auto detect
+1: u-blox
+2: MTK
+3: Ashtech / Trimble
+4: Emlid Reach
+5: Femtomes
+6: NMEA (generic)</options>
+    </param>
+    <param name="GPS_2_CONFIG" recordSha256="fd860e22e345365b66b896dffc9adffc46f61954db576fd9e5cb6a24d74a1e40" units="">
+      <english>Configure on which serial port to run Secondary GPS.</english>
+      <chinese>选择副 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="GPS_2_GNSS" recordSha256="c865a88e9cd2227fb8edecdc6ebcb9537084813b00f92c516c64d5ccb03674f2" units="">
+      <english>This integer bitmask controls the set of GNSS systems used by the receiver. Check your receiver's documentation on how many systems are supported to be used in parallel. Currently this functionality is just implemented for u-blox receivers. When no bits are set, the receiver's default configuration should be used. Set bits true to enable: 0 : Use GPS (with QZSS) 1 : Use SBAS (multiple GPS augmentation systems) 2 : Use Galileo 3 : Use BeiDou 4 : Use GLONASS 5 : Use NAVIC</english>
+      <chinese>此整数位掩码选择接收机使用的 GNSS 系统。可同时使用的系统数量请查阅接收机文档。目前仅 u-blox 接收机实现此功能。所有位均未置位时使用接收机默认配置。第 0 位为 GPS（含 QZSS），第 1 位为 SBAS（多种 GPS 增强系统），第 2 位为 Galileo，第 3 位为北斗，第 4 位为 GLONASS，第 5 位为 NAVIC。</chinese>
+      <options>0 63
+bit 0: GPS (with QZSS)
+bit 1: SBAS
+bit 2: Galileo
+bit 3: BeiDou
+bit 4: GLONASS
+bit 5: NAVIC</options>
+    </param>
+    <param name="GPS_2_PROTOCOL" recordSha256="efb792742171de4553180c9d029c1856b918e4d575134f4da1c76820ab16a914" units="">
+      <english>Select the GPS protocol over serial. Auto-detection will probe all protocols, and thus is a bit slower.</english>
+      <chinese>选择串口传输使用的 GPS 协议。自动检测会探测所有协议，因此稍慢。</chinese>
+      <options>0 6
+0: Auto detect
+1: u-blox
+2: MTK
+3: Ashtech / Trimble
+4: Emlid Reach
+5: Femtomes
+6: NMEA (generic)</options>
+    </param>
+    <param name="GPS_DUMP_COMM" recordSha256="0b07d852bd3552f395ae0479c7db0566a981d1d294c477bf8a1f930ff4e47e41" units="">
+      <english>If this is set to 1, all GPS communication data will be published via uORB, and written to the log file as gps_dump message. If this is set to 2, the main GPS is configured to output RTCM data, which is then logged as gps_dump and can be used for PPK.</english>
+      <chinese>值为 1 时，所有 GPS 通信数据经 uORB 发布，并作为 gps_dump 消息写入日志。值为 2 时，主 GPS 输出 RTCM 数据，这些数据以 gps_dump 记录，可供 PPK 使用。</chinese>
+      <options>0 2
+0: Disable
+1: Full communication
+2: RTCM output (PPK)</options>
+    </param>
+    <param name="GPS_SAT_INFO" recordSha256="92b42da00ca780fe81c2d192c651ba73b3e5842080ddc41271a1761fd9e6edf8" units="">
+      <english>Enable publication of satellite info (ORB_ID(satellite_info)) if possible. Not available on MTK.</english>
+      <chinese>在支持的情况下发布卫星信息（ORB_ID(satellite_info)）。MTK 不支持。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="GPS_UBX_BAUD2" recordSha256="560ab070d265f044537fd9f06a6fe034868d80ce40afdb6f64202e1067c55e71" units="B/s">
+      <english>Select a baudrate for the F9P's UART2 port. In GPS_UBX_MODE 1, 2, and 3, the F9P's UART2 port is configured to send/receive RTCM corrections. Set this to 57600 if you want to attach a telemetry radio on UART2.</english>
+      <chinese>选择 F9P 的 UART2 串口波特率。GPS_UBX_MODE 为 1、2 或 3 时，F9P 通过 UART2 收发 RTCM 校正数据。在 UART2 接入数传电台时，原说明使用 57600。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="GPS_UBX_CFG_INTF" recordSha256="8eea46bc4c773a9e0eaa292e6b4886bfb54c2f5c91162e569878d54fe9195f35" units="">
+      <english>u-blox protocol configuration for interfaces</english>
+      <chinese>配置各接口使用的 u-blox 协议。</chinese>
+      <options>0 32
+bit 0: Enable I2C input protocol UBX
+bit 1: Enable I2C input protocol NMEA
+bit 2: Enable I2C input protocol RTCM3X
+bit 3: Enable I2C output protocol UBX
+bit 4: Enable I2C output protocol NMEA
+bit 5: Enable I2C output protocol RTCM3X</options>
+    </param>
+    <param name="GPS_UBX_DYNMODEL" recordSha256="573fc0d117109f25ca544b796be0b61eebb193de2fd040261e2a3d16331e8155" units="">
+      <english>u-blox receivers support different dynamic platform models to adjust the navigation engine to the expected application environment.</english>
+      <chinese>u-blox 接收机支持多种动态平台模型，用于使导航引擎适应预期使用环境。</chinese>
+      <options>0 9
+2: stationary
+4: automotive
+6: airborne with &lt;1g acceleration
+7: airborne with &lt;2g acceleration
+8: airborne with &lt;4g acceleration</options>
+    </param>
+    <param name="GPS_UBX_MODE" recordSha256="4ebf32e4dd466e5c9c710142b48c70f7241462cdf466e3b027f4fdec3ae4b01a" units="">
+      <english>Select the u-blox configuration setup. Most setups will use the default, including RTK and dual GPS without heading. If rover has RTCM corrections from a static base (or other static correction source) coming in on UART2, then select Mode 5. The Heading mode requires 2 F9P devices to be attached. The main GPS will act as rover and output heading information, whereas the secondary will act as moving base. Modes 1 and 2 require each F9P UART1 to be connected to the Autopilot. In addition, UART2 on the F9P units are connected to each other. Modes 3 and 4 only require UART1 on each F9P connected to the Autopilot or Can Node. UART RX DMA is required. RTK is still possible with this setup.</english>
+      <chinese>选择 u-blox 的配置模式。大多数配置使用默认模式，包括 RTK 和无航向输出的双 GPS。若移动站通过 UART2 接收固定基站或其他固定校正源的 RTCM 数据，则选择模式 5。航向模式需要接入两台 F9P。主 GPS 担任移动站并输出航向，副 GPS 担任移动基站。模式 1 和 2 要求两台 F9P 的 UART1 均接到飞控，两台 F9P 的 UART2 相互连接。模式 3 和 4 只要求每台 F9P 的 UART1 接到飞控或 CAN 节点，并要求 UART 接收支持 DMA。此配置仍可使用 RTK。</chinese>
+      <options>0 1
+0: Default
+1: Heading (Rover With Moving Base UART1 Connected To Autopilot, UART2 Connected To Moving Base)
+2: Moving Base (UART1 Connected To Autopilot, UART2 Connected To Rover)
+3: Heading (Rover With Moving Base UART1 Connected to Autopilot Or Can Node At 921600)
+4: Moving Base (Moving Base UART1 Connected to Autopilot Or Can Node At 921600)
+5: Rover with Static Base on UART2 (similar to Default, except coming in on UART2)</options>
+    </param>
+    <param name="GPS_YAW_OFFSET" recordSha256="533bc135861768469284cff683e4d28680958806c731b2e99448e840ff48de9a" units="deg">
+      <english>Heading offset angle for dual antenna GPS setups that support heading estimation. Set this to 0 if the antennas are parallel to the forward-facing direction of the vehicle and the rover (or Unicore primary) antenna is in front. The offset angle increases clockwise. Set this to 90 if the rover (or Unicore primary, or Septentrio Mosaic Aux) antenna is placed on the right side of the vehicle and the moving base antenna is on the left side. (Note: the Unicore primary antenna is the one connected on the right as seen from the top).</english>
+      <chinese>支持航向估算的双天线 GPS 的航向偏移角。天线排列与飞行器前向平行且移动站天线（或 Unicore 主天线）在前时，该角为 0。顺时针为偏移角增大方向。移动站天线（或 Unicore 主天线、Septentrio Mosaic Aux 天线）位于右侧且移动基站天线位于左侧时，该角为 90。俯视时，Unicore 主天线接在右边。</chinese>
+      <options>0.0 360.0</options>
     </param>
   </release>
   <release tag="v1.17.0" git="d6f12ad1c4f70ad3230afd7d86e971421e02fef4" target="px4_fmu-v6c_default" versionCode="17891583" vendorId="12677" productId="56" boardVersion="56" generalCrc="2178446244" parameterCrc="340718562" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.17.0/px4_fmu-v6c_default.px4" metadataSha256="8127425bb9b8d2a7f873661742f80633ba808270cc689eef0d0a57a1bd52ded8">
@@ -14000,6 +14951,185 @@ The sensor may be usable below this height, but accuracy will progressively redu
       <chinese>光流传感器可靠工作的最小离地距离。低于此距离时传感器可能仍可用，但精度会逐渐下降，直至失焦。</chinese>
       <options>0.0 1.0</options>
     </param>
+    <param name="GPS_1_CONFIG" recordSha256="367d60364bd465de50147c03a65df0236c786735b6f365db4527a9261f1bd06a" units="">
+      <english>Configure on which serial port to run Main GPS.</english>
+      <chinese>选择主 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="GPS_1_GNSS" recordSha256="1e1ae229c1926ae454b40a90b363394c6428b81cfb007d4d118f7322f56360b2" units="">
+      <english>This integer bitmask controls the set of GNSS systems used by the receiver. Check your
+receiver's documentation on how many systems are supported to be used in parallel.
+Currently this functionality is just implemented for u-blox receivers.
+When no bits are set, the receiver's default configuration should be used.
+Set bits true to enable:
+0 : Use GPS (with QZSS)
+1 : Use SBAS (multiple GPS augmentation systems)
+2 : Use Galileo
+3 : Use BeiDou
+4 : Use GLONASS
+5 : Use NAVIC</english>
+      <chinese>此整数位掩码选择接收机使用的 GNSS 系统。可同时使用的系统数量请查阅接收机文档。目前仅 u-blox 接收机实现此功能。所有位均未置位时使用接收机默认配置。第 0 位为 GPS（含 QZSS），第 1 位为 SBAS（多种 GPS 增强系统），第 2 位为 Galileo，第 3 位为北斗，第 4 位为 GLONASS，第 5 位为 NAVIC。</chinese>
+      <options>0 63
+bit 0: GPS (with QZSS)
+bit 1: SBAS
+bit 2: Galileo
+bit 3: BeiDou
+bit 4: GLONASS
+bit 5: NAVIC</options>
+    </param>
+    <param name="GPS_1_PROTOCOL" recordSha256="0e7465d32f46d4aed6a5244302a535ebe4547adbe5229e18bb044279830ec9e9" units="">
+      <english>Select the GPS protocol over serial.
+Auto-detection will probe all protocols, and thus is a bit slower.</english>
+      <chinese>选择串口传输使用的 GPS 协议。自动检测会探测所有协议，因此稍慢。</chinese>
+      <options>0 7
+0: Auto detect
+1: u-blox
+2: MTK
+3: Ashtech / Trimble
+4: Emlid Reach
+5: Femtomes
+6: NMEA (generic)</options>
+    </param>
+    <param name="GPS_2_CONFIG" recordSha256="fd860e22e345365b66b896dffc9adffc46f61954db576fd9e5cb6a24d74a1e40" units="">
+      <english>Configure on which serial port to run Secondary GPS.</english>
+      <chinese>选择副 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="GPS_2_GNSS" recordSha256="e11a0ce468007d22d92cd072a1594c821fc745f1b5184931b5e8a225f94ed654" units="">
+      <english>This integer bitmask controls the set of GNSS systems used by the receiver. Check your
+receiver's documentation on how many systems are supported to be used in parallel.
+Currently this functionality is just implemented for u-blox receivers.
+When no bits are set, the receiver's default configuration should be used.
+Set bits true to enable:
+0 : Use GPS (with QZSS)
+1 : Use SBAS (multiple GPS augmentation systems)
+2 : Use Galileo
+3 : Use BeiDou
+4 : Use GLONASS
+5 : Use NAVIC</english>
+      <chinese>此整数位掩码选择接收机使用的 GNSS 系统。可同时使用的系统数量请查阅接收机文档。目前仅 u-blox 接收机实现此功能。所有位均未置位时使用接收机默认配置。第 0 位为 GPS（含 QZSS），第 1 位为 SBAS（多种 GPS 增强系统），第 2 位为 Galileo，第 3 位为北斗，第 4 位为 GLONASS，第 5 位为 NAVIC。</chinese>
+      <options>0 63
+bit 0: GPS (with QZSS)
+bit 1: SBAS
+bit 2: Galileo
+bit 3: BeiDou
+bit 4: GLONASS
+bit 5: NAVIC</options>
+    </param>
+    <param name="GPS_2_PROTOCOL" recordSha256="6bcc1ed209577d32c115849215f69933afa96f8cf5a0f5dcfb63a6da3c4d8f5b" units="">
+      <english>Select the GPS protocol over serial.
+Auto-detection will probe all protocols, and thus is a bit slower.</english>
+      <chinese>选择串口传输使用的 GPS 协议。自动检测会探测所有协议，因此稍慢。</chinese>
+      <options>0 6
+0: Auto detect
+1: u-blox
+2: MTK
+3: Ashtech / Trimble
+4: Emlid Reach
+5: Femtomes
+6: NMEA (generic)</options>
+    </param>
+    <param name="GPS_CFG_WIPE" recordSha256="d511d8dc74e9122a23bd97063008e44f9048580b28bb52d9d9da7b5f9f9e9adf" units="">
+      <english>Some UBX modules have a FLASH that allows to store persistent configuration that will be loaded on start.
+PX4 does override all configuration parameters it needs in RAM, which takes precedence over the values in FLASH.
+However, configuration parameters that are not overriden by PX4 can still cause unexpected problems during flight.
+To avoid these kind of problems a clean config can be reached by wiping the FLASH on boot.
+Note: Currently only supported on UBX.</english>
+      <chinese>部分 UBX 模块会从闪存加载持久配置。PX4 在 RAM 中覆盖自身所需的设置，RAM 设置优先于闪存中的值。PX4 未覆盖的设置仍可能导致飞行中出现意外问题。可通过开机清除闪存取得干净的配置。当前仅 UBX 支持。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="GPS_DUMP_COMM" recordSha256="93aa510616838416f7f8e1c6ca4d29805241c512af1badc387042cc80eeb3cfa" units="">
+      <english>If this is set to 1, all GPS communication data will be published via uORB,
+and written to the log file as gps_dump message.
+If this is set to 2, the main GPS is configured to output RTCM data,
+which is then logged as gps_dump and can be used for PPK.</english>
+      <chinese>值为 1 时，所有 GPS 通信数据经 uORB 发布，并作为 gps_dump 消息写入日志。值为 2 时，主 GPS 输出 RTCM 数据，这些数据以 gps_dump 记录，可供 PPK 使用。</chinese>
+      <options>0 2
+0: Disable
+1: Full communication
+2: RTCM output (PPK)</options>
+    </param>
+    <param name="GPS_SAT_INFO" recordSha256="1b1085b9a74aa9a195e8ef56e6a9d0a4ad96e963197d13b613ac54c9a3db443e" units="">
+      <english>Enable publication of satellite info (ORB_ID(satellite_info)) if possible.
+Not available on MTK.</english>
+      <chinese>在支持的情况下发布卫星信息（ORB_ID(satellite_info)）。MTK 不支持。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="GPS_UBX_BAUD2" recordSha256="979d3e3a3800446b2015000ce34b53894c87f4ba227f08f745b50ec0a0297d13" units="B/s">
+      <english>Select a baudrate for the F9P's UART2 port.
+In GPS_UBX_MODE 1, 2, and 3, the F9P's UART2 port is configured to send/receive RTCM corrections.
+Set this to 57600 if you want to attach a telemetry radio on UART2.</english>
+      <chinese>选择 F9P 的 UART2 串口波特率。GPS_UBX_MODE 为 1、2 或 3 时，F9P 通过 UART2 收发 RTCM 校正数据。在 UART2 接入数传电台时，原说明使用 57600。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="GPS_UBX_CFG_INTF" recordSha256="8eea46bc4c773a9e0eaa292e6b4886bfb54c2f5c91162e569878d54fe9195f35" units="">
+      <english>u-blox protocol configuration for interfaces</english>
+      <chinese>配置各接口使用的 u-blox 协议。</chinese>
+      <options>0 32
+bit 0: Enable I2C input protocol UBX
+bit 1: Enable I2C input protocol NMEA
+bit 2: Enable I2C input protocol RTCM3X
+bit 3: Enable I2C output protocol UBX
+bit 4: Enable I2C output protocol NMEA
+bit 5: Enable I2C output protocol RTCM3X</options>
+    </param>
+    <param name="GPS_UBX_DYNMODEL" recordSha256="9415f07aafdfbb67b9ab5686682a3c346f7523905a13cef953b1292b881db76e" units="">
+      <english>u-blox receivers support different dynamic platform models to adjust the navigation engine to
+the expected application environment.</english>
+      <chinese>u-blox 接收机支持多种动态平台模型，用于使导航引擎适应预期使用环境。</chinese>
+      <options>0 9
+2: stationary
+4: automotive
+6: airborne with &lt;1g acceleration
+7: airborne with &lt;2g acceleration
+8: airborne with &lt;4g acceleration</options>
+    </param>
+    <param name="GPS_UBX_MODE" recordSha256="7a9497378ef1f5229daa17787c5137d1b59d500b7318dfd16e41a8e5f3219a07" units="">
+      <english>Select the u-blox configuration setup. Most setups will use the default, including RTK and
+dual GPS without heading.
+If rover has RTCM corrections from a static base (or other static correction source) coming in on UART2, then select Mode 5.
+The Heading mode requires 2 F9P devices to be attached. The main GPS will act as rover and output
+heading information, whereas the secondary will act as moving base.
+Modes 1 and 2 require each F9P UART1 to be connected to the Autopilot. In addition, UART2 on the
+F9P units are connected to each other.
+Modes 3 and 4 only require UART1 on each F9P connected to the Autopilot or Can Node. UART RX DMA is required.
+RTK is still possible with this setup.
+Mode 6 is intended for use with a ground control station (not necessarily an RTK correction base).</english>
+      <chinese>选择 u-blox 的配置模式。大多数配置使用默认模式，包括 RTK 和无航向输出的双 GPS。若移动站通过 UART2 接收固定基站或其他固定校正源的 RTCM 数据，则选择模式 5。航向模式需要接入两台 F9P。主 GPS 担任移动站并输出航向，副 GPS 担任移动基站。模式 1 和 2 要求两台 F9P 的 UART1 均接到飞控，两台 F9P 的 UART2 相互连接。模式 3 和 4 只要求每台 F9P 的 UART1 接到飞控或 CAN 节点，并要求 UART 接收支持 DMA。此配置仍可使用 RTK。 模式 6 面向地面站使用，地面站无需充当 RTK 校正基站。</chinese>
+      <options>0 1
+0: Default
+1: Heading (Rover With Moving Base UART1 Connected To Autopilot, UART2 Connected To Moving Base)
+2: Moving Base (UART1 Connected To Autopilot, UART2 Connected To Rover)
+3: Heading (Rover With Moving Base UART1 Connected to Autopilot Or Can Node At 921600)
+4: Moving Base (Moving Base UART1 Connected to Autopilot Or Can Node At 921600)
+5: Rover with Static Base on UART2 (similar to Default, except coming in on UART2)
+6: Ground Control Station (UART2 outputs NMEA)</options>
+    </param>
+    <param name="GPS_YAW_OFFSET" recordSha256="38f8c79b94d0e47f70615140aed696867acc889d742b21f78574916707e7739f" units="deg">
+      <english>Heading offset angle for dual antenna GPS setups that support heading estimation.
+Set this to 0 if the antennas are parallel to the forward-facing direction
+of the vehicle and the rover (or Unicore primary) antenna is in front.
+The offset angle increases clockwise.
+Set this to 90 if the rover (or Unicore primary, or Septentrio Mosaic Aux)
+antenna is placed on the right side of the vehicle and the moving base
+antenna is on the left side.
+(Note: the Unicore primary antenna is the one connected on the right as seen
+from the top).</english>
+      <chinese>支持航向估算的双天线 GPS 的航向偏移角。天线排列与飞行器前向平行且移动站天线（或 Unicore 主天线）在前时，该角为 0。顺时针为偏移角增大方向。移动站天线（或 Unicore 主天线、Septentrio Mosaic Aux 天线）位于右侧且移动基站天线位于左侧时，该角为 90。俯视时，Unicore 主天线接在右边。</chinese>
+      <options>0.0 360.0</options>
+    </param>
   </release>
   <release tag="v1.16.2" git="54f0455ffcd755534539a7cf33a09a20bf71d29d" target="px4_fmu-v6c_default" versionCode="17826559" vendorId="12677" productId="56" boardVersion="56" generalCrc="1348826035" parameterCrc="3124866315" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.2/px4_fmu-v6c_default.px4" metadataSha256="aae550f5ac41a265fd1c3538942475ddb9d892bcc32d0d935a1d8cb583368481">
     <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
@@ -16020,6 +17150,128 @@ The sensor may be usable below this height, but accuracy will progressively redu
       <english>This parameter defines the minimum distance from ground at which the optical flow sensor operates reliably. The sensor may be usable below this height, but accuracy will progressively reduce to loss of focus.</english>
       <chinese>光流传感器可靠工作的最小离地距离。低于此距离时传感器可能仍可用，但精度会逐渐下降，直至失焦。</chinese>
       <options>0.0 1.0</options>
+    </param>
+    <param name="GPS_1_CONFIG" recordSha256="367d60364bd465de50147c03a65df0236c786735b6f365db4527a9261f1bd06a" units="">
+      <english>Configure on which serial port to run Main GPS.</english>
+      <chinese>选择主 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="GPS_1_GNSS" recordSha256="317d6259d20cf823a3694d006745293c6857242dba2d5837839503b00624d4bf" units="">
+      <english>This integer bitmask controls the set of GNSS systems used by the receiver. Check your receiver's documentation on how many systems are supported to be used in parallel. Currently this functionality is just implemented for u-blox receivers. When no bits are set, the receiver's default configuration should be used. Set bits true to enable: 0 : Use GPS (with QZSS) 1 : Use SBAS (multiple GPS augmentation systems) 2 : Use Galileo 3 : Use BeiDou 4 : Use GLONASS 5 : Use NAVIC</english>
+      <chinese>此整数位掩码选择接收机使用的 GNSS 系统。可同时使用的系统数量请查阅接收机文档。目前仅 u-blox 接收机实现此功能。所有位均未置位时使用接收机默认配置。第 0 位为 GPS（含 QZSS），第 1 位为 SBAS（多种 GPS 增强系统），第 2 位为 Galileo，第 3 位为北斗，第 4 位为 GLONASS，第 5 位为 NAVIC。</chinese>
+      <options>0 63
+bit 0: GPS (with QZSS)
+bit 1: SBAS
+bit 2: Galileo
+bit 3: BeiDou
+bit 4: GLONASS
+bit 5: NAVIC</options>
+    </param>
+    <param name="GPS_1_PROTOCOL" recordSha256="68b3bb2cea002d10b1eeb2f179e0cd99ef2865ffaff92fb19f1e6139d3ea5d29" units="">
+      <english>Select the GPS protocol over serial. Auto-detection will probe all protocols, and thus is a bit slower.</english>
+      <chinese>选择串口传输使用的 GPS 协议。自动检测会探测所有协议，因此稍慢。</chinese>
+      <options>0 7
+0: Auto detect
+1: u-blox
+2: MTK
+3: Ashtech / Trimble
+4: Emlid Reach
+5: Femtomes
+6: NMEA (generic)</options>
+    </param>
+    <param name="GPS_2_CONFIG" recordSha256="fd860e22e345365b66b896dffc9adffc46f61954db576fd9e5cb6a24d74a1e40" units="">
+      <english>Configure on which serial port to run Secondary GPS.</english>
+      <chinese>选择副 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="GPS_2_GNSS" recordSha256="c865a88e9cd2227fb8edecdc6ebcb9537084813b00f92c516c64d5ccb03674f2" units="">
+      <english>This integer bitmask controls the set of GNSS systems used by the receiver. Check your receiver's documentation on how many systems are supported to be used in parallel. Currently this functionality is just implemented for u-blox receivers. When no bits are set, the receiver's default configuration should be used. Set bits true to enable: 0 : Use GPS (with QZSS) 1 : Use SBAS (multiple GPS augmentation systems) 2 : Use Galileo 3 : Use BeiDou 4 : Use GLONASS 5 : Use NAVIC</english>
+      <chinese>此整数位掩码选择接收机使用的 GNSS 系统。可同时使用的系统数量请查阅接收机文档。目前仅 u-blox 接收机实现此功能。所有位均未置位时使用接收机默认配置。第 0 位为 GPS（含 QZSS），第 1 位为 SBAS（多种 GPS 增强系统），第 2 位为 Galileo，第 3 位为北斗，第 4 位为 GLONASS，第 5 位为 NAVIC。</chinese>
+      <options>0 63
+bit 0: GPS (with QZSS)
+bit 1: SBAS
+bit 2: Galileo
+bit 3: BeiDou
+bit 4: GLONASS
+bit 5: NAVIC</options>
+    </param>
+    <param name="GPS_2_PROTOCOL" recordSha256="efb792742171de4553180c9d029c1856b918e4d575134f4da1c76820ab16a914" units="">
+      <english>Select the GPS protocol over serial. Auto-detection will probe all protocols, and thus is a bit slower.</english>
+      <chinese>选择串口传输使用的 GPS 协议。自动检测会探测所有协议，因此稍慢。</chinese>
+      <options>0 6
+0: Auto detect
+1: u-blox
+2: MTK
+3: Ashtech / Trimble
+4: Emlid Reach
+5: Femtomes
+6: NMEA (generic)</options>
+    </param>
+    <param name="GPS_DUMP_COMM" recordSha256="0b07d852bd3552f395ae0479c7db0566a981d1d294c477bf8a1f930ff4e47e41" units="">
+      <english>If this is set to 1, all GPS communication data will be published via uORB, and written to the log file as gps_dump message. If this is set to 2, the main GPS is configured to output RTCM data, which is then logged as gps_dump and can be used for PPK.</english>
+      <chinese>值为 1 时，所有 GPS 通信数据经 uORB 发布，并作为 gps_dump 消息写入日志。值为 2 时，主 GPS 输出 RTCM 数据，这些数据以 gps_dump 记录，可供 PPK 使用。</chinese>
+      <options>0 2
+0: Disable
+1: Full communication
+2: RTCM output (PPK)</options>
+    </param>
+    <param name="GPS_SAT_INFO" recordSha256="92b42da00ca780fe81c2d192c651ba73b3e5842080ddc41271a1761fd9e6edf8" units="">
+      <english>Enable publication of satellite info (ORB_ID(satellite_info)) if possible. Not available on MTK.</english>
+      <chinese>在支持的情况下发布卫星信息（ORB_ID(satellite_info)）。MTK 不支持。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="GPS_UBX_BAUD2" recordSha256="560ab070d265f044537fd9f06a6fe034868d80ce40afdb6f64202e1067c55e71" units="B/s">
+      <english>Select a baudrate for the F9P's UART2 port. In GPS_UBX_MODE 1, 2, and 3, the F9P's UART2 port is configured to send/receive RTCM corrections. Set this to 57600 if you want to attach a telemetry radio on UART2.</english>
+      <chinese>选择 F9P 的 UART2 串口波特率。GPS_UBX_MODE 为 1、2 或 3 时，F9P 通过 UART2 收发 RTCM 校正数据。在 UART2 接入数传电台时，原说明使用 57600。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="GPS_UBX_CFG_INTF" recordSha256="8eea46bc4c773a9e0eaa292e6b4886bfb54c2f5c91162e569878d54fe9195f35" units="">
+      <english>u-blox protocol configuration for interfaces</english>
+      <chinese>配置各接口使用的 u-blox 协议。</chinese>
+      <options>0 32
+bit 0: Enable I2C input protocol UBX
+bit 1: Enable I2C input protocol NMEA
+bit 2: Enable I2C input protocol RTCM3X
+bit 3: Enable I2C output protocol UBX
+bit 4: Enable I2C output protocol NMEA
+bit 5: Enable I2C output protocol RTCM3X</options>
+    </param>
+    <param name="GPS_UBX_DYNMODEL" recordSha256="573fc0d117109f25ca544b796be0b61eebb193de2fd040261e2a3d16331e8155" units="">
+      <english>u-blox receivers support different dynamic platform models to adjust the navigation engine to the expected application environment.</english>
+      <chinese>u-blox 接收机支持多种动态平台模型，用于使导航引擎适应预期使用环境。</chinese>
+      <options>0 9
+2: stationary
+4: automotive
+6: airborne with &lt;1g acceleration
+7: airborne with &lt;2g acceleration
+8: airborne with &lt;4g acceleration</options>
+    </param>
+    <param name="GPS_UBX_MODE" recordSha256="4ebf32e4dd466e5c9c710142b48c70f7241462cdf466e3b027f4fdec3ae4b01a" units="">
+      <english>Select the u-blox configuration setup. Most setups will use the default, including RTK and dual GPS without heading. If rover has RTCM corrections from a static base (or other static correction source) coming in on UART2, then select Mode 5. The Heading mode requires 2 F9P devices to be attached. The main GPS will act as rover and output heading information, whereas the secondary will act as moving base. Modes 1 and 2 require each F9P UART1 to be connected to the Autopilot. In addition, UART2 on the F9P units are connected to each other. Modes 3 and 4 only require UART1 on each F9P connected to the Autopilot or Can Node. UART RX DMA is required. RTK is still possible with this setup.</english>
+      <chinese>选择 u-blox 的配置模式。大多数配置使用默认模式，包括 RTK 和无航向输出的双 GPS。若移动站通过 UART2 接收固定基站或其他固定校正源的 RTCM 数据，则选择模式 5。航向模式需要接入两台 F9P。主 GPS 担任移动站并输出航向，副 GPS 担任移动基站。模式 1 和 2 要求两台 F9P 的 UART1 均接到飞控，两台 F9P 的 UART2 相互连接。模式 3 和 4 只要求每台 F9P 的 UART1 接到飞控或 CAN 节点，并要求 UART 接收支持 DMA。此配置仍可使用 RTK。</chinese>
+      <options>0 1
+0: Default
+1: Heading (Rover With Moving Base UART1 Connected To Autopilot, UART2 Connected To Moving Base)
+2: Moving Base (UART1 Connected To Autopilot, UART2 Connected To Rover)
+3: Heading (Rover With Moving Base UART1 Connected to Autopilot Or Can Node At 921600)
+4: Moving Base (Moving Base UART1 Connected to Autopilot Or Can Node At 921600)
+5: Rover with Static Base on UART2 (similar to Default, except coming in on UART2)</options>
+    </param>
+    <param name="GPS_YAW_OFFSET" recordSha256="533bc135861768469284cff683e4d28680958806c731b2e99448e840ff48de9a" units="deg">
+      <english>Heading offset angle for dual antenna GPS setups that support heading estimation. Set this to 0 if the antennas are parallel to the forward-facing direction of the vehicle and the rover (or Unicore primary) antenna is in front. The offset angle increases clockwise. Set this to 90 if the rover (or Unicore primary, or Septentrio Mosaic Aux) antenna is placed on the right side of the vehicle and the moving base antenna is on the left side. (Note: the Unicore primary antenna is the one connected on the right as seen from the top).</english>
+      <chinese>支持航向估算的双天线 GPS 的航向偏移角。天线排列与飞行器前向平行且移动站天线（或 Unicore 主天线）在前时，该角为 0。顺时针为偏移角增大方向。移动站天线（或 Unicore 主天线、Septentrio Mosaic Aux 天线）位于右侧且移动基站天线位于左侧时，该角为 90。俯视时，Unicore 主天线接在右边。</chinese>
+      <options>0.0 360.0</options>
     </param>
   </release>
   <release tag="v1.16.2" git="54f0455ffcd755534539a7cf33a09a20bf71d29d" target="px4_fmu-v6x_default" versionCode="17826559" vendorId="12677" productId="53" boardVersion="53" generalCrc="2464412558" parameterCrc="3642004195" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.2/px4_fmu-v6x_default.px4" metadataSha256="d62b945690588f361296b95161b76f3929360a2dd7cd65164bd1db85b8095347">
@@ -18113,6 +19365,130 @@ The sensor may be usable below this height, but accuracy will progressively redu
       <english>This parameter defines the minimum distance from ground at which the optical flow sensor operates reliably. The sensor may be usable below this height, but accuracy will progressively reduce to loss of focus.</english>
       <chinese>光流传感器可靠工作的最小离地距离。低于此距离时传感器可能仍可用，但精度会逐渐下降，直至失焦。</chinese>
       <options>0.0 1.0</options>
+    </param>
+    <param name="GPS_1_CONFIG" recordSha256="fff0c75391bac134ce7716bf0dfed17cca172b3c57096d9aef0f53c6191aefd3" units="">
+      <english>Configure on which serial port to run Main GPS.</english>
+      <chinese>选择主 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2</options>
+    </param>
+    <param name="GPS_1_GNSS" recordSha256="317d6259d20cf823a3694d006745293c6857242dba2d5837839503b00624d4bf" units="">
+      <english>This integer bitmask controls the set of GNSS systems used by the receiver. Check your receiver's documentation on how many systems are supported to be used in parallel. Currently this functionality is just implemented for u-blox receivers. When no bits are set, the receiver's default configuration should be used. Set bits true to enable: 0 : Use GPS (with QZSS) 1 : Use SBAS (multiple GPS augmentation systems) 2 : Use Galileo 3 : Use BeiDou 4 : Use GLONASS 5 : Use NAVIC</english>
+      <chinese>此整数位掩码选择接收机使用的 GNSS 系统。可同时使用的系统数量请查阅接收机文档。目前仅 u-blox 接收机实现此功能。所有位均未置位时使用接收机默认配置。第 0 位为 GPS（含 QZSS），第 1 位为 SBAS（多种 GPS 增强系统），第 2 位为 Galileo，第 3 位为北斗，第 4 位为 GLONASS，第 5 位为 NAVIC。</chinese>
+      <options>0 63
+bit 0: GPS (with QZSS)
+bit 1: SBAS
+bit 2: Galileo
+bit 3: BeiDou
+bit 4: GLONASS
+bit 5: NAVIC</options>
+    </param>
+    <param name="GPS_1_PROTOCOL" recordSha256="68b3bb2cea002d10b1eeb2f179e0cd99ef2865ffaff92fb19f1e6139d3ea5d29" units="">
+      <english>Select the GPS protocol over serial. Auto-detection will probe all protocols, and thus is a bit slower.</english>
+      <chinese>选择串口传输使用的 GPS 协议。自动检测会探测所有协议，因此稍慢。</chinese>
+      <options>0 7
+0: Auto detect
+1: u-blox
+2: MTK
+3: Ashtech / Trimble
+4: Emlid Reach
+5: Femtomes
+6: NMEA (generic)</options>
+    </param>
+    <param name="GPS_2_CONFIG" recordSha256="74bdf28ec785016bdc2cee02cb138981f9eb6c116f777d11cec2744ac503c3a5" units="">
+      <english>Configure on which serial port to run Secondary GPS.</english>
+      <chinese>选择副 GPS 使用的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2</options>
+    </param>
+    <param name="GPS_2_GNSS" recordSha256="c865a88e9cd2227fb8edecdc6ebcb9537084813b00f92c516c64d5ccb03674f2" units="">
+      <english>This integer bitmask controls the set of GNSS systems used by the receiver. Check your receiver's documentation on how many systems are supported to be used in parallel. Currently this functionality is just implemented for u-blox receivers. When no bits are set, the receiver's default configuration should be used. Set bits true to enable: 0 : Use GPS (with QZSS) 1 : Use SBAS (multiple GPS augmentation systems) 2 : Use Galileo 3 : Use BeiDou 4 : Use GLONASS 5 : Use NAVIC</english>
+      <chinese>此整数位掩码选择接收机使用的 GNSS 系统。可同时使用的系统数量请查阅接收机文档。目前仅 u-blox 接收机实现此功能。所有位均未置位时使用接收机默认配置。第 0 位为 GPS（含 QZSS），第 1 位为 SBAS（多种 GPS 增强系统），第 2 位为 Galileo，第 3 位为北斗，第 4 位为 GLONASS，第 5 位为 NAVIC。</chinese>
+      <options>0 63
+bit 0: GPS (with QZSS)
+bit 1: SBAS
+bit 2: Galileo
+bit 3: BeiDou
+bit 4: GLONASS
+bit 5: NAVIC</options>
+    </param>
+    <param name="GPS_2_PROTOCOL" recordSha256="efb792742171de4553180c9d029c1856b918e4d575134f4da1c76820ab16a914" units="">
+      <english>Select the GPS protocol over serial. Auto-detection will probe all protocols, and thus is a bit slower.</english>
+      <chinese>选择串口传输使用的 GPS 协议。自动检测会探测所有协议，因此稍慢。</chinese>
+      <options>0 6
+0: Auto detect
+1: u-blox
+2: MTK
+3: Ashtech / Trimble
+4: Emlid Reach
+5: Femtomes
+6: NMEA (generic)</options>
+    </param>
+    <param name="GPS_DUMP_COMM" recordSha256="0b07d852bd3552f395ae0479c7db0566a981d1d294c477bf8a1f930ff4e47e41" units="">
+      <english>If this is set to 1, all GPS communication data will be published via uORB, and written to the log file as gps_dump message. If this is set to 2, the main GPS is configured to output RTCM data, which is then logged as gps_dump and can be used for PPK.</english>
+      <chinese>值为 1 时，所有 GPS 通信数据经 uORB 发布，并作为 gps_dump 消息写入日志。值为 2 时，主 GPS 输出 RTCM 数据，这些数据以 gps_dump 记录，可供 PPK 使用。</chinese>
+      <options>0 2
+0: Disable
+1: Full communication
+2: RTCM output (PPK)</options>
+    </param>
+    <param name="GPS_SAT_INFO" recordSha256="92b42da00ca780fe81c2d192c651ba73b3e5842080ddc41271a1761fd9e6edf8" units="">
+      <english>Enable publication of satellite info (ORB_ID(satellite_info)) if possible. Not available on MTK.</english>
+      <chinese>在支持的情况下发布卫星信息（ORB_ID(satellite_info)）。MTK 不支持。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="GPS_UBX_BAUD2" recordSha256="560ab070d265f044537fd9f06a6fe034868d80ce40afdb6f64202e1067c55e71" units="B/s">
+      <english>Select a baudrate for the F9P's UART2 port. In GPS_UBX_MODE 1, 2, and 3, the F9P's UART2 port is configured to send/receive RTCM corrections. Set this to 57600 if you want to attach a telemetry radio on UART2.</english>
+      <chinese>选择 F9P 的 UART2 串口波特率。GPS_UBX_MODE 为 1、2 或 3 时，F9P 通过 UART2 收发 RTCM 校正数据。在 UART2 接入数传电台时，原说明使用 57600。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="GPS_UBX_CFG_INTF" recordSha256="8eea46bc4c773a9e0eaa292e6b4886bfb54c2f5c91162e569878d54fe9195f35" units="">
+      <english>u-blox protocol configuration for interfaces</english>
+      <chinese>配置各接口使用的 u-blox 协议。</chinese>
+      <options>0 32
+bit 0: Enable I2C input protocol UBX
+bit 1: Enable I2C input protocol NMEA
+bit 2: Enable I2C input protocol RTCM3X
+bit 3: Enable I2C output protocol UBX
+bit 4: Enable I2C output protocol NMEA
+bit 5: Enable I2C output protocol RTCM3X</options>
+    </param>
+    <param name="GPS_UBX_DYNMODEL" recordSha256="573fc0d117109f25ca544b796be0b61eebb193de2fd040261e2a3d16331e8155" units="">
+      <english>u-blox receivers support different dynamic platform models to adjust the navigation engine to the expected application environment.</english>
+      <chinese>u-blox 接收机支持多种动态平台模型，用于使导航引擎适应预期使用环境。</chinese>
+      <options>0 9
+2: stationary
+4: automotive
+6: airborne with &lt;1g acceleration
+7: airborne with &lt;2g acceleration
+8: airborne with &lt;4g acceleration</options>
+    </param>
+    <param name="GPS_UBX_MODE" recordSha256="4ebf32e4dd466e5c9c710142b48c70f7241462cdf466e3b027f4fdec3ae4b01a" units="">
+      <english>Select the u-blox configuration setup. Most setups will use the default, including RTK and dual GPS without heading. If rover has RTCM corrections from a static base (or other static correction source) coming in on UART2, then select Mode 5. The Heading mode requires 2 F9P devices to be attached. The main GPS will act as rover and output heading information, whereas the secondary will act as moving base. Modes 1 and 2 require each F9P UART1 to be connected to the Autopilot. In addition, UART2 on the F9P units are connected to each other. Modes 3 and 4 only require UART1 on each F9P connected to the Autopilot or Can Node. UART RX DMA is required. RTK is still possible with this setup.</english>
+      <chinese>选择 u-blox 的配置模式。大多数配置使用默认模式，包括 RTK 和无航向输出的双 GPS。若移动站通过 UART2 接收固定基站或其他固定校正源的 RTCM 数据，则选择模式 5。航向模式需要接入两台 F9P。主 GPS 担任移动站并输出航向，副 GPS 担任移动基站。模式 1 和 2 要求两台 F9P 的 UART1 均接到飞控，两台 F9P 的 UART2 相互连接。模式 3 和 4 只要求每台 F9P 的 UART1 接到飞控或 CAN 节点，并要求 UART 接收支持 DMA。此配置仍可使用 RTK。</chinese>
+      <options>0 1
+0: Default
+1: Heading (Rover With Moving Base UART1 Connected To Autopilot, UART2 Connected To Moving Base)
+2: Moving Base (UART1 Connected To Autopilot, UART2 Connected To Rover)
+3: Heading (Rover With Moving Base UART1 Connected to Autopilot Or Can Node At 921600)
+4: Moving Base (Moving Base UART1 Connected to Autopilot Or Can Node At 921600)
+5: Rover with Static Base on UART2 (similar to Default, except coming in on UART2)</options>
+    </param>
+    <param name="GPS_YAW_OFFSET" recordSha256="533bc135861768469284cff683e4d28680958806c731b2e99448e840ff48de9a" units="deg">
+      <english>Heading offset angle for dual antenna GPS setups that support heading estimation. Set this to 0 if the antennas are parallel to the forward-facing direction of the vehicle and the rover (or Unicore primary) antenna is in front. The offset angle increases clockwise. Set this to 90 if the rover (or Unicore primary, or Septentrio Mosaic Aux) antenna is placed on the right side of the vehicle and the moving base antenna is on the left side. (Note: the Unicore primary antenna is the one connected on the right as seen from the top).</english>
+      <chinese>支持航向估算的双天线 GPS 的航向偏移角。天线排列与飞行器前向平行且移动站天线（或 Unicore 主天线）在前时，该角为 0。顺时针为偏移角增大方向。移动站天线（或 Unicore 主天线、Septentrio Mosaic Aux 天线）位于右侧且移动基站天线位于左侧时，该角为 90。俯视时，Unicore 主天线接在右边。</chinese>
+      <options>0.0 360.0</options>
     </param>
   </release>
 </px4ParameterDescriptions>

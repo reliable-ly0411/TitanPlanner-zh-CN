@@ -3875,6 +3875,14 @@ internal static class Program
             Check(magnetometer.SearchText.Contains("CAL_MAG3_ROLL") && magnetometer.SearchText.Contains("大于或等于零") &&
                 !magnetometer.SearchText.Contains("CAL_MAG0_ROLL"),
                 "custom compass rotation keeps the correct instance and threshold");
+            var gnss = release.Present("GPS_1_GNSS", true);
+            var protocol = release.Present("GPS_1_PROTOCOL", true);
+            Check(gnss.SearchText.Contains("第 3 位为北斗") &&
+                gnss.Description.StartsWith(release.Present("GPS_1_GNSS", false).Description, StringComparison.Ordinal),
+                "GNSS options retain the original bit order and bilingual search");
+            Check(protocol.SearchText.Contains("GPS 协议") && protocol.Options.Length > 0 &&
+                (release.Present("GPS_UBX_RATE", true) != null) == (item.Item1 == "v1.18.0"),
+                "GPS serial protocol keeps the official options and new output rate is not shared backwards");
             if (item.Item1 == "v1.16.0" || item.Item1 == "v1.16.2")
             {
                 Check(release.Present("SDLOG_MODE", true).SearchText.Contains("在上锁时停止") &&
