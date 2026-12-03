@@ -2224,6 +2224,9 @@ namespace MissionPlanner.ArduPilot.Mavlink
 
                     var msg = (MAVLink.mavlink_file_transfer_protocol_t) message.data;
                     FTPPayloadHeader ftphead = msg.payload;
+                    // not for us or bad seq no - checked before a NAK too, so a reply to another request can't abort this write
+                    if (payload.opcode != ftphead.req_opcode || payload.seq_number + 1 != ftphead.seq_number)
+                        return true;
                     // error at far end
                     if (ftphead.opcode == FTPOpcode.kRspNak)
                     {
@@ -2251,9 +2254,6 @@ namespace MissionPlanner.ArduPilot.Mavlink
                         return true;
                     }
 
-                    // not for us or bad seq no
-                    if (payload.opcode != ftphead.req_opcode || payload.seq_number + 1 != ftphead.seq_number)
-                        return true;
                     // only ack's
                     if (ftphead.opcode != FTPOpcode.kRspAck)
                         return true;
@@ -2296,7 +2296,8 @@ namespace MissionPlanner.ArduPilot.Mavlink
                     _mavint.sendPacket(fileTransferProtocol, _sysid, _compid);
                 };
                 var ans = timeout.DoWork();
-                Progress?.Invoke(friendlyname, 100);
+                if (ans && ex == null)
+                    Progress?.Invoke(friendlyname, 100);
                 _mavint.UnSubscribeToPacketType(sub);
                 if (ex != null)
                     throw ex;
