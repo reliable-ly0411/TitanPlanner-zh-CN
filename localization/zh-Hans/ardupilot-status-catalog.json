@@ -741,7 +741,8 @@
     [156],
     [157],
     [158],
-    [43, 44, 45, 47, 48, 81, 82, 83, 84, 85, 86, 109, 110, 111, 112, 113, 114, 115, 116, 130, 131, 132, 133, 142, 143, 144, 145, 146, 147, 148, 149]
+    [43, 44, 45, 47, 48, 81, 82, 83, 84, 85, 86, 109, 110, 111, 112, 113, 114, 115, 116, 130, 131, 132, 133, 142, 143, 144, 145, 146, 147, 148, 149],
+    [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 125, 126, 127, 128, 130, 131, 132, 133]
   ],
   "display_rules": [
     {"severity": 2, "format": "Arm: Safety Switch", "build_set": 36, "sources": ["ArduCopter/AP_Arming.cpp", "ArduCopter/AP_Arming_Copter.cpp"]},
@@ -875,7 +876,7 @@
     {"severity": 4, "format": "ERROR: Won't setup signing when armed", "build_set": 115, "sources": ["libraries/GCS_MAVLink/GCS_Signing.cpp"]},
     {"severity": 4, "format": "ERROR: Failed to save signing key", "build_set": 115, "sources": ["libraries/GCS_MAVLink/GCS_Signing.cpp"]},
     {"severity": 4, "format": "Signing is not enabled in this firmware", "build_set": 140, "sources": ["libraries/GCS_MAVLink/GCS_Signing.cpp"]},
-    {"severity": 5, "format": "GoPro in Solo gimbal detected", "build_set": 178, "sources": ["libraries/GCS_MAVLink/MAVLink_routing.cpp"]},
+    {"severity": 5, "format": "GoPro in Solo gimbal detected", "build_set": 269, "sources": ["libraries/GCS_MAVLink/MAVLink_routing.cpp"]},
     {"severity": 2, "format": "PreArm: EKF failsafe", "build_set": 41, "sources": ["Rover/AP_Arming.cpp", "Rover/AP_Arming_Rover.cpp"]},
     {"severity": 2, "format": "Arm: EKF failsafe", "build_set": 26, "sources": ["Rover/AP_Arming.cpp", "Rover/AP_Arming_Rover.cpp"]},
     {"severity": 2, "format": "PreArm: Sailing enabled with no WindVane", "build_set": 41, "sources": ["Rover/AP_Arming.cpp", "Rover/AP_Arming_Rover.cpp"]},
@@ -1581,11 +1582,11 @@
     {"severity": 6, "format": "RPLidar A2M12 hw=%u fw=%u.%u", "build_set": 166, "sources": ["libraries/AP_Proximity/AP_Proximity_RPLidarA2.cpp"]},
     {"severity": 6, "format": "RPLidar C1 hw=%u fw=%u.%u", "build_set": 166, "sources": ["libraries/AP_Proximity/AP_Proximity_RPLidarA2.cpp"]},
     {"severity": 6, "format": "RPLidar S1 hw=%u fw=%u.%u", "build_set": 166, "sources": ["libraries/AP_Proximity/AP_Proximity_RPLidarA2.cpp"]},
-    {"severity": 3, "format": "GoPro Not Available", "build_set": 111, "sources": ["libraries/AP_Camera/AP_Camera_SoloGimbal.cpp"]},
+    {"severity": 3, "format": "GoPro Not Available", "build_set": 113, "sources": ["libraries/AP_Camera/AP_Camera_SoloGimbal.cpp"]},
     {"severity": 6, "format": "GoPro Photo Trigger", "build_set": 111, "sources": ["libraries/AP_Camera/AP_Camera_SoloGimbal.cpp"]},
     {"severity": 6, "format": "GoPro Recording Stop", "build_set": 111, "sources": ["libraries/AP_Camera/AP_Camera_SoloGimbal.cpp"]},
     {"severity": 6, "format": "GoPro Recording Start", "build_set": 111, "sources": ["libraries/AP_Camera/AP_Camera_SoloGimbal.cpp"]},
-    {"severity": 3, "format": "GoPro Unsupported Capture Mode", "build_set": 111, "sources": ["libraries/AP_Camera/AP_Camera_SoloGimbal.cpp"]},
+    {"severity": 3, "format": "GoPro Unsupported Capture Mode", "build_set": 113, "sources": ["libraries/AP_Camera/AP_Camera_SoloGimbal.cpp"]},
     {"severity": 6, "format": "GoPro recording, can't change modes", "build_set": 111, "sources": ["libraries/AP_Camera/AP_Camera_SoloGimbal.cpp"]},
     {"severity": 6, "format": "GoPro changing to mode photo", "build_set": 111, "sources": ["libraries/AP_Camera/AP_Camera_SoloGimbal.cpp"]},
     {"severity": 6, "format": "GoPro changing to mode video", "build_set": 111, "sources": ["libraries/AP_Camera/AP_Camera_SoloGimbal.cpp"]},

@@ -777,6 +777,7 @@ namespace MissionPlanner
             var builds266 = new[] { 157 };
             var builds267 = new[] { 158 };
             var builds268 = new[] { 43, 44, 45, 47, 48, 81, 82, 83, 84, 85, 86, 109, 110, 111, 112, 113, 114, 115, 116, 130, 131, 132, 133, 142, 143, 144, 145, 146, 147, 148, 149 };
+            var builds269 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 125, 126, 127, 128, 130, 131, 132, 133 };
             return new[]
             {
                 new[]
@@ -1961,8 +1962,8 @@ namespace MissionPlanner
                     new StatusRule("Scripting:\\ saved\\ checksums", "Scripting: saved checksums", builds113),
                     new StatusRule("No\\ last\\ page\\ of\\ log\\ (-?[0-9]{1,10})\\ at\\ top=([0-9A-F]{1,8})\\ or\\ bot=([0-9A-F]{1,8})", "No last page of log {0} at top={1} or bot={2}", builds173),
                     new StatusRule("ADSB:\\ Transceiver\\ heartbeat\\ timed\\ out", "ADSB: Transceiver heartbeat timed out", builds112),
-                    new StatusRule("GoPro\\ Not\\ Available", "GoPro Not Available", builds111),
-                    new StatusRule("GoPro\\ Unsupported\\ Capture\\ Mode", "GoPro Unsupported Capture Mode", builds111),
+                    new StatusRule("GoPro\\ Not\\ Available", "GoPro Not Available", builds113),
+                    new StatusRule("GoPro\\ Unsupported\\ Capture\\ Mode", "GoPro Unsupported Capture Mode", builds113),
                     new StatusRule("Mount:\\ failed\\ to\\ start\\ POI\\ thread", "Mount: failed to start POI thread", builds113),
                     new StatusRule("Mount:\\ Siyi\\ failed\\ to\\ take\\ picture", "Mount: Siyi failed to take picture", builds113),
                     new StatusRule("Mount:\\ Siyi\\ failed\\ to\\ record\\ video", "Mount: Siyi failed to record video", builds113),
@@ -2690,7 +2691,7 @@ namespace MissionPlanner
                     new StatusRule("FBWA\\ tdrag\\ off", "FBWA tdrag off", builds55),
                     new StatusRule("Disarm\\ to\\ allow\\ calibration", "Disarm to allow calibration", builds130),
                     new StatusRule("Rejecting\\ RTL:\\ closer\\ land\\ if\\ mis\\ continued", "Rejecting RTL: closer land if mis continued", builds55),
-                    new StatusRule("GoPro\\ in\\ Solo\\ gimbal\\ detected", "GoPro in Solo gimbal detected", builds178),
+                    new StatusRule("GoPro\\ in\\ Solo\\ gimbal\\ detected", "GoPro in Solo gimbal detected", builds269),
                     new StatusRule("SaveWP:\\ Mission\\ cleared!", "SaveWP: Mission cleared!", builds26),
                     new StatusRule("No\\ Mission\\.\\ Can't\\ set\\ AUTO\\.", "No Mission. Can't set AUTO.", builds41),
                     new StatusRule("Mission\\ Complete", "Mission Complete", builds41),

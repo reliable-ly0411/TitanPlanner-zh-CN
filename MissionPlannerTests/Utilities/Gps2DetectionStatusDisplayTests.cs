@@ -3290,6 +3290,93 @@ namespace MissionPlannerTests.Utilities
         });
 
         [TestMethod]
+        public void OfficialSoloDiagnosticsRequireTheOriginalSenderSeverityAndBody() => InCulture("zh-CN", () =>
+        {
+            const string detected = "GoPro in Solo gimbal detected";
+            const string unavailable = "GoPro Not Available";
+            const string unsupported = "GoPro Unsupported Capture Mode";
+            var detectionCases = new[]
+            {
+                (detected, (byte)5, (byte)1, "检测到 Solo 云台中的 GoPro"),
+                (detected, (byte)6, (byte)1, (string)null),
+                (detected, (byte)5, (byte)42, (string)null),
+                ("GoPro in Solo gimbal detecte", (byte)5, (byte)1, (string)null),
+            };
+            var detectionBuilds = new (MAVLink.MAV_TYPE Vehicle, uint Version, string Hash)[]
+            {
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040500ff, "233f344a"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040501ff, "91d4ca63"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040502ff, "4327a381"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040503ff, "6cedbcb0"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040504ff, "e8f937aa"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040505ff, "d6ebfc21"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040506ff, "bbf0b066"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040507ff, "0358a9c2"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040600ff, "9cc2b9d5"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040601ff, "57591cb8"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040602ff, "1ebd4d99"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040603ff, "3fc7011a"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040500ff, "53ad2c2a"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040501ff, "71a2f169"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040502ff, "291be848"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040503ff, "548b0b2c"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040504ff, "fe4831dd"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040505ff, "9064e226"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040506ff, "c61efecb"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040507ff, "52bed8d5"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040600ff, "9cc2b9d5"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040601ff, "57591cb8"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040602ff, "1ebd4d99"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040603ff, "3fc7011a"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040700ff, "1511f271"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040701ff, "dbe79216"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040702ff, "fb773567"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040501ff, "ed138794"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040503ff, "80e8c23a"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040505ff, "f0d55140"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040506ff, "1a196cab"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040700ff, "1511f271"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040701ff, "dbe79216"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040702ff, "fb773567"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097c"),
+            };
+            foreach (var build in detectionBuilds)
+                CheckDisplayPlayback(build.Vehicle, build.Version, build.Hash, detectionCases);
+
+            var errorCases = new[]
+            {
+                (unavailable, (byte)3, (byte)1, "GoPro 不可用"),
+                (unsupported, (byte)3, (byte)1, "GoPro 采集模式不受支持"),
+                (unavailable, (byte)4, (byte)1, (string)null),
+                (unsupported, (byte)4, (byte)1, (string)null),
+                (unavailable, (byte)3, (byte)42, (string)null),
+                (unsupported, (byte)3, (byte)42, (string)null),
+                ("GoPro Not Availabl", (byte)3, (byte)1, (string)null),
+                ("GoPro Unsupported Capture Mod", (byte)3, (byte)1, (string)null),
+            };
+            var errorBuilds = new (MAVLink.MAV_TYPE Vehicle, uint Version, string Hash)[]
+            {
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097c"),
+            };
+            foreach (var build in errorBuilds)
+                CheckDisplayPlayback(build.Vehicle, build.Version, build.Hash, errorCases);
+
+            var original = new[]
+            {
+                (detected, (byte)5, (byte)1, (string)null),
+                (unavailable, (byte)3, (byte)1, (string)null),
+                (unsupported, (byte)3, (byte)1, (string)null),
+            };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "d9c5097c", original);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040500ff, "cb15fd0a", original);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040507ff, "30257f01", original);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040600ff, "9cc2b9d6", original);
+        });
+
+        [TestMethod]
         public void PlaneRcFailsafeKeepsTheFirmwareModeAndWarningInMessagesOnly() => InCulture("zh-CN", () =>
         {
             const string on = "Throttle failsafe on";
