@@ -152060,6 +152060,137 @@ bit 1: Enable airspeed setpoint via sticks in altitude and position flight mode<
       <chinese>记录遥控校准使用的通道数。固件将通道数大于 0 且油门、横滚、俯仰、偏航中至少有一项已映射，作为手动遥控输入有效的必要条件。</chinese>
       <options>0 18</options>
     </param>
+    <param name="COM_LOW_BAT_ACT" recordSha256="bd2a61d20111e1378cdfc31b41da4f86e2e10bf7459d3c0d44e8ae0e57931cd8" units="">
+      <english>Action the system takes at critical battery. See also BAT_CRIT_THR and BAT_EMERGEN_THR for definition of battery states.</english>
+      <chinese>电池达到严重低电量或紧急低电量状态时，系统根据所选模式采取相应动作。电池状态门限见 BAT_CRIT_THR 和 BAT_EMERGEN_THR。</chinese>
+      <options>0: Warning
+2: Land mode
+3: Return at critical level, land at emergency level</options>
+    </param>
+    <param name="COM_RCL_EXCEPT" recordSha256="0eddb770a05909ff09d7d13ebe0ce4c7cd6e5dbbd226bfd55da753dc94206924" units="">
+      <english>Specify modes in which RC loss is ignored and the failsafe action not triggered.</english>
+      <chinese>选择忽略遥控信号丢失的模式。此位掩码只列出该固件公开的模式例外。</chinese>
+      <options>0 7
+bit 0: Mission
+bit 1: Hold
+bit 2: Offboard</options>
+    </param>
+    <param name="HTE_HT_ERR_INIT" recordSha256="c1b10af6e9277cb15522c06733d7e63e1eb5cc6e311317903dff02e754dd0213" units="normalized_thrust">
+      <english>Sets the number of standard deviations used by the innovation consistency test.</english>
+      <chinese>悬停推力估计的初始标准差，以归一化推力表示，用于初始化估计器。原文误写为新息一致性检验。</chinese>
+      <options>0.0 1.0</options>
+    </param>
+    <param name="NAV_RCL_ACT" recordSha256="267a2fbe5ab904e1a5e43f4fb68a78dac591ceef3a04f68cab1be62c61c97a2f" units="">
+      <english>The RC loss failsafe will only be entered after a timeout, set by COM_RC_LOSS_T in seconds. If RC input checks have been disabled by setting the COM_RC_IN_MODE param it will not be triggered.</english>
+      <chinese>选择遥控信号丢失后的失效保护动作。遥控信号丢失达到 COM_RC_LOSS_T 指定的等待时间后才触发。通过 COM_RC_IN_MODE 禁用遥控输入检查时，此失效保护不触发。</chinese>
+      <options>1 6
+1: Hold mode
+2: Return mode
+3: Land mode
+5: Terminate
+6: Disarm</options>
+    </param>
+    <param name="NPFG_UB_PERIOD" recordSha256="e440ab2a6ed50061d74c992d4514f2c79271632ac26e64aff995dd59334d1145" units="">
+      <english>Adapts period to maintain track keeping in variable winds and path curvature.</english>
+      <chinese>启用周期上限调节，使固定翼在风况和航迹曲率变化时保持航迹跟踪。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SDLOG_KEY" recordSha256="ab4ae312c7adb8d46e3d0307ebe8add95fc0bfd328ba0a39942b7832bd9d791a" units="">
+      <english>Selects the key in keystore, used for encrypting the log. When using a symmetric encryption algorithm, the key is generated at logging start and kept stored in this index. For symmetric algorithms, the key is volatile and valid only for the duration of logging. The key is stored in encrypted format on the sdcard alongside the logfile, using an RSA2048 key defined by the SDLOG_EXCHANGE_KEY</english>
+      <chinese>用于日志加密的密钥库索引。使用对称算法时，在日志开始时生成密钥并存入所选索引，仅对当前记录有效。该密钥由 SDLOG_EXCH_KEY 所指的 RSA2048 密钥加密后随日志保存在 SD 卡。原文将键名误写为 SDLOG_EXCHANGE_KEY。</chinese>
+      <options>0 255</options>
+    </param>
+    <param name="ASPD_DO_CHECKS" recordSha256="0cf200227ec7b55d8b0733b2169cd246fa9e6f58f20387191501f95357cee497" units="">
+      <english>Controls which checks are run to check airspeed data for validity. Only applied if ASPD_PRIMARY &gt; 0.</english>
+      <chinese>选择判断空速数据有效性时使用的检查项。仅在 ASPD_PRIMARY &gt; 0 时应用。</chinese>
+      <options>0 31
+bit 0: Only data missing check (triggers if more than 1s no data)
+bit 1: Data stuck (triggers if data is exactly constant for 2s in FW mode)
+bit 2: Innovation check (see ASPD_FS_INNOV)
+bit 3: Load factor check (triggers if measurement is below stall speed)
+bit 4: First principle check (airspeed change vs. throttle and pitch)</options>
+    </param>
+    <param name="FD_ACT_MOT_C2T" recordSha256="ae866e4a53ee10dba6830323a51adce1af231fe9b299960753bbc9b671c75c22" units="A/%">
+      <english>Motor failure triggers only below this current value</english>
+      <chinese>电机故障检测的电流与油门比值阈值。检测器比较电调电流与当前油门乘以此阈值所得的电流。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MPC_Z_VEL_MAX_DN" recordSha256="232972316f9efbdb1973f5c0f1675edb5b7d211456b193646f919764a8ee9415" units="m/s">
+      <english>Absolute maximum for all climb rate controlled modes. In manually piloted modes full stick deflection commands this velocity. For default autonomous velocity see MPC_Z_V_AUTO_UP</english>
+      <chinese>升降速度控制模式的下降速度绝对上限。手动模式下，摇杆的最大下降行程对应此速度。自动下降速度参见 MPC_Z_V_AUTO_DN。原文误引用 MPC_Z_V_AUTO_UP。</chinese>
+      <options>0.5 4.0</options>
+    </param>
+    <param name="EKF2_EV_POS_Y" recordSha256="a281af33325a6554ff586da0f240f35ca1d3a35d092d8b98852f88ecee34074e" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>视觉惯性传感器焦点相对机体重心沿 Y 轴的位置，向右为正，单位为米。原文误写为向前。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_EV_POS_Z" recordSha256="7339272ffc363365ac532b690ee00781062201ae9aa0e8ad97f042247f60c3cc" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>视觉惯性传感器焦点相对机体重心沿 Z 轴的位置，向下为正，单位为米。原文误写为向前。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_GPS_POS_Y" recordSha256="b1c792d448638fe58a0c359ef5c42b3e8aa7c40c3554e8d7ab2b3c06050171d0" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>GPS 天线相对机体重心沿 Y 轴的位置，向右为正，单位为米。原文误写为向前。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_GPS_POS_Z" recordSha256="3d1c04bc8d68348b0d2e9542973159971797fbacb329993cdc3193e769a54220" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>GPS 天线相对机体重心沿 Z 轴的位置，向下为正，单位为米。原文误写为向前。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_IMU_POS_Y" recordSha256="afe842a2119fa8a8ac9620008315d638fcfbddea8f74fafd13487192a14d2809" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>IMU相对机体重心沿 Y 轴的位置，向右为正，单位为米。原文误写为向前。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_IMU_POS_Z" recordSha256="90af6d681b32f528bb460605812d063296d9c145d9542a01e569377364d7cdbf" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>IMU相对机体重心沿 Z 轴的位置，向下为正，单位为米。原文误写为向前。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_OF_POS_Y" recordSha256="3de02308275f1fa76f65fac472b0c71de8256bdb5cf296fbc709e69f31aa7fd8" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>光流传感器焦点相对机体重心沿 Y 轴的位置，向右为正，单位为米。原文误写为向前。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_OF_POS_Z" recordSha256="101d61bf30081bf666410e24aa18432c57cbe27bae81c326e294188b4eb347de" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>光流传感器焦点相对机体重心沿 Z 轴的位置，向下为正，单位为米。原文误写为向前。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_RNG_A_HMAX" recordSha256="3eed23707c59915b25a59793f48b040a7fa24f0465bda4e4b7c3cee8e3ff6d3c" units="m">
+      <english>If the vehicle absolute altitude exceeds this value then the estimator will not fuse range measurements to estimate its height. This only applies when conditional range aid mode is activated (EKF2_RNG_CTRL = 1).</english>
+      <chinese>条件式测距辅助允许的最大离地高度。超过此高度时不融合测距数据来估计高度。仅在条件式测距辅助模式启用时适用（EKF2_RNG_CTRL = 1）。</chinese>
+      <options>1.0 10.0</options>
+    </param>
+    <param name="EKF2_RNG_POS_Y" recordSha256="2c2d327bec50c849ddee931b5e164a65a562ee38b1204e8f7514298e6c0a96c7" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>测距仪原点相对机体重心沿 Y 轴的位置，向右为正，单位为米。原文误写为向前。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_RNG_POS_Z" recordSha256="69f8f45de538ee79bd3c25a99bdaa1ac34a807217a5f25b55ac21d72ec847380" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>测距仪原点相对机体重心沿 Z 轴的位置，向下为正，单位为米。原文误写为向前。</chinese>
+      <options />
+    </param>
+    <param name="FW_THR_MIN" recordSha256="be6b0413550de8197cd2915452ba6590244cde3276e86ac576f361cb250a407c" units="norm">
+      <english>Applies in any altitude controlled flight mode. Usually set to 0 but can be increased to prevent the motor from stopping when descending, which can increase achievable descent rates.</english>
+      <chinese>高度受控飞行模式下的最小油门，通常为 0。增大此值可避免下降时电机停转。</chinese>
+      <options>0.0 1.0</options>
+    </param>
+    <param name="VT_PITCH_MIN" recordSha256="4e0b4a416f90c1ee38e55c5f86305ad7114f9a93d58532cf933fb736b0d2c4d8" units="deg">
+      <english>Any pitch setpoint below this value is translated to a forward force by the fixed-wing forward actuation if VT_FWD_TRHUST_EN is set.</english>
+      <chinese>允许使用固定翼前向推力控制时的最小俯仰角设定值。低于该值的俯仰需求可由前向执行器提供的力补偿。实际启用键为 VT_FWD_THRUST_EN，原文拼写有误。</chinese>
+      <options>-10.0 45.0</options>
+    </param>
+    <param name="GND_L1_PERIOD" recordSha256="63174fecddfb04d52fb6081c7bb7fcf8dc0f85ac840ddb6a82862ba03f72ff3c" units="m">
+      <english>This is the L1 distance and defines the tracking point ahead of the rover it's following. Use values around 2-5m for a 0.3m wheel base. Tuning instructions: Shorten slowly during tuning until response is sharp without oscillation.</english>
+      <chinese>L1 跟踪周期。固定源码按秒读取该周期，并用它计算车辆前方的跟踪距离。原说明将周期写成距离，示例也采用距离单位。</chinese>
+      <options>0.5 50.0</options>
+    </param>
   </release>
   <release tag="v1.16.1-rc2" git="94cb2012792b2ae89f0b147cfee53ee31ae550be" target="px4_fmu-v6x_default" versionCode="17826240" vendorId="12677" productId="53" boardVersion="53" generalCrc="2464412558" parameterCrc="3642004195" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.1/px4_fmu-v6x_default.px4" metadataSha256="d62b945690588f361296b95161b76f3929360a2dd7cd65164bd1db85b8095347">
     <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
@@ -166090,6 +166221,132 @@ bit 1: Enable airspeed setpoint via sticks in altitude and position flight mode<
       <chinese>记录遥控校准使用的通道数。固件将通道数大于 0 且油门、横滚、俯仰、偏航中至少有一项已映射，作为手动遥控输入有效的必要条件。</chinese>
       <options>0 18</options>
     </param>
+    <param name="COM_LOW_BAT_ACT" recordSha256="bd2a61d20111e1378cdfc31b41da4f86e2e10bf7459d3c0d44e8ae0e57931cd8" units="">
+      <english>Action the system takes at critical battery. See also BAT_CRIT_THR and BAT_EMERGEN_THR for definition of battery states.</english>
+      <chinese>电池达到严重低电量或紧急低电量状态时，系统根据所选模式采取相应动作。电池状态门限见 BAT_CRIT_THR 和 BAT_EMERGEN_THR。</chinese>
+      <options>0: Warning
+2: Land mode
+3: Return at critical level, land at emergency level</options>
+    </param>
+    <param name="COM_RCL_EXCEPT" recordSha256="0eddb770a05909ff09d7d13ebe0ce4c7cd6e5dbbd226bfd55da753dc94206924" units="">
+      <english>Specify modes in which RC loss is ignored and the failsafe action not triggered.</english>
+      <chinese>选择忽略遥控信号丢失的模式。此位掩码只列出该固件公开的模式例外。</chinese>
+      <options>0 7
+bit 0: Mission
+bit 1: Hold
+bit 2: Offboard</options>
+    </param>
+    <param name="HTE_HT_ERR_INIT" recordSha256="c1b10af6e9277cb15522c06733d7e63e1eb5cc6e311317903dff02e754dd0213" units="normalized_thrust">
+      <english>Sets the number of standard deviations used by the innovation consistency test.</english>
+      <chinese>悬停推力估计的初始标准差，以归一化推力表示，用于初始化估计器。原文误写为新息一致性检验。</chinese>
+      <options>0.0 1.0</options>
+    </param>
+    <param name="NAV_RCL_ACT" recordSha256="267a2fbe5ab904e1a5e43f4fb68a78dac591ceef3a04f68cab1be62c61c97a2f" units="">
+      <english>The RC loss failsafe will only be entered after a timeout, set by COM_RC_LOSS_T in seconds. If RC input checks have been disabled by setting the COM_RC_IN_MODE param it will not be triggered.</english>
+      <chinese>选择遥控信号丢失后的失效保护动作。遥控信号丢失达到 COM_RC_LOSS_T 指定的等待时间后才触发。通过 COM_RC_IN_MODE 禁用遥控输入检查时，此失效保护不触发。</chinese>
+      <options>1 6
+1: Hold mode
+2: Return mode
+3: Land mode
+5: Terminate
+6: Disarm</options>
+    </param>
+    <param name="NPFG_UB_PERIOD" recordSha256="e440ab2a6ed50061d74c992d4514f2c79271632ac26e64aff995dd59334d1145" units="">
+      <english>Adapts period to maintain track keeping in variable winds and path curvature.</english>
+      <chinese>启用周期上限调节，使固定翼在风况和航迹曲率变化时保持航迹跟踪。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SDLOG_KEY" recordSha256="ab4ae312c7adb8d46e3d0307ebe8add95fc0bfd328ba0a39942b7832bd9d791a" units="">
+      <english>Selects the key in keystore, used for encrypting the log. When using a symmetric encryption algorithm, the key is generated at logging start and kept stored in this index. For symmetric algorithms, the key is volatile and valid only for the duration of logging. The key is stored in encrypted format on the sdcard alongside the logfile, using an RSA2048 key defined by the SDLOG_EXCHANGE_KEY</english>
+      <chinese>用于日志加密的密钥库索引。使用对称算法时，在日志开始时生成密钥并存入所选索引，仅对当前记录有效。该密钥由 SDLOG_EXCH_KEY 所指的 RSA2048 密钥加密后随日志保存在 SD 卡。原文将键名误写为 SDLOG_EXCHANGE_KEY。</chinese>
+      <options>0 255</options>
+    </param>
+    <param name="ASPD_DO_CHECKS" recordSha256="0cf200227ec7b55d8b0733b2169cd246fa9e6f58f20387191501f95357cee497" units="">
+      <english>Controls which checks are run to check airspeed data for validity. Only applied if ASPD_PRIMARY &gt; 0.</english>
+      <chinese>选择判断空速数据有效性时使用的检查项。仅在 ASPD_PRIMARY &gt; 0 时应用。</chinese>
+      <options>0 31
+bit 0: Only data missing check (triggers if more than 1s no data)
+bit 1: Data stuck (triggers if data is exactly constant for 2s in FW mode)
+bit 2: Innovation check (see ASPD_FS_INNOV)
+bit 3: Load factor check (triggers if measurement is below stall speed)
+bit 4: First principle check (airspeed change vs. throttle and pitch)</options>
+    </param>
+    <param name="FD_ACT_MOT_C2T" recordSha256="ae866e4a53ee10dba6830323a51adce1af231fe9b299960753bbc9b671c75c22" units="A/%">
+      <english>Motor failure triggers only below this current value</english>
+      <chinese>电机故障检测的电流与油门比值阈值。检测器比较电调电流与当前油门乘以此阈值所得的电流。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MPC_Z_VEL_MAX_DN" recordSha256="232972316f9efbdb1973f5c0f1675edb5b7d211456b193646f919764a8ee9415" units="m/s">
+      <english>Absolute maximum for all climb rate controlled modes. In manually piloted modes full stick deflection commands this velocity. For default autonomous velocity see MPC_Z_V_AUTO_UP</english>
+      <chinese>升降速度控制模式的下降速度绝对上限。手动模式下，摇杆的最大下降行程对应此速度。自动下降速度参见 MPC_Z_V_AUTO_DN。原文误引用 MPC_Z_V_AUTO_UP。</chinese>
+      <options>0.5 4.0</options>
+    </param>
+    <param name="EKF2_EV_POS_Y" recordSha256="a281af33325a6554ff586da0f240f35ca1d3a35d092d8b98852f88ecee34074e" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>视觉惯性传感器焦点相对机体重心沿 Y 轴的位置，向右为正，单位为米。原文误写为向前。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_EV_POS_Z" recordSha256="7339272ffc363365ac532b690ee00781062201ae9aa0e8ad97f042247f60c3cc" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>视觉惯性传感器焦点相对机体重心沿 Z 轴的位置，向下为正，单位为米。原文误写为向前。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_GPS_POS_Y" recordSha256="b1c792d448638fe58a0c359ef5c42b3e8aa7c40c3554e8d7ab2b3c06050171d0" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>GPS 天线相对机体重心沿 Y 轴的位置，向右为正，单位为米。原文误写为向前。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_GPS_POS_Z" recordSha256="3d1c04bc8d68348b0d2e9542973159971797fbacb329993cdc3193e769a54220" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>GPS 天线相对机体重心沿 Z 轴的位置，向下为正，单位为米。原文误写为向前。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_IMU_POS_Y" recordSha256="afe842a2119fa8a8ac9620008315d638fcfbddea8f74fafd13487192a14d2809" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>IMU相对机体重心沿 Y 轴的位置，向右为正，单位为米。原文误写为向前。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_IMU_POS_Z" recordSha256="90af6d681b32f528bb460605812d063296d9c145d9542a01e569377364d7cdbf" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>IMU相对机体重心沿 Z 轴的位置，向下为正，单位为米。原文误写为向前。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_OF_POS_Y" recordSha256="3de02308275f1fa76f65fac472b0c71de8256bdb5cf296fbc709e69f31aa7fd8" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>光流传感器焦点相对机体重心沿 Y 轴的位置，向右为正，单位为米。原文误写为向前。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_OF_POS_Z" recordSha256="101d61bf30081bf666410e24aa18432c57cbe27bae81c326e294188b4eb347de" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>光流传感器焦点相对机体重心沿 Z 轴的位置，向下为正，单位为米。原文误写为向前。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_RNG_A_HMAX" recordSha256="3eed23707c59915b25a59793f48b040a7fa24f0465bda4e4b7c3cee8e3ff6d3c" units="m">
+      <english>If the vehicle absolute altitude exceeds this value then the estimator will not fuse range measurements to estimate its height. This only applies when conditional range aid mode is activated (EKF2_RNG_CTRL = 1).</english>
+      <chinese>条件式测距辅助允许的最大离地高度。超过此高度时不融合测距数据来估计高度。仅在条件式测距辅助模式启用时适用（EKF2_RNG_CTRL = 1）。</chinese>
+      <options>1.0 10.0</options>
+    </param>
+    <param name="EKF2_RNG_POS_Y" recordSha256="2c2d327bec50c849ddee931b5e164a65a562ee38b1204e8f7514298e6c0a96c7" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>测距仪原点相对机体重心沿 Y 轴的位置，向右为正，单位为米。原文误写为向前。</chinese>
+      <options />
+    </param>
+    <param name="EKF2_RNG_POS_Z" recordSha256="69f8f45de538ee79bd3c25a99bdaa1ac34a807217a5f25b55ac21d72ec847380" units="m">
+      <english>Forward axis with origin relative to vehicle centre of gravity</english>
+      <chinese>测距仪原点相对机体重心沿 Z 轴的位置，向下为正，单位为米。原文误写为向前。</chinese>
+      <options />
+    </param>
+    <param name="FW_THR_MIN" recordSha256="be6b0413550de8197cd2915452ba6590244cde3276e86ac576f361cb250a407c" units="norm">
+      <english>Applies in any altitude controlled flight mode. Usually set to 0 but can be increased to prevent the motor from stopping when descending, which can increase achievable descent rates.</english>
+      <chinese>高度受控飞行模式下的最小油门，通常为 0。增大此值可避免下降时电机停转。</chinese>
+      <options>0.0 1.0</options>
+    </param>
+    <param name="VT_PITCH_MIN" recordSha256="4e0b4a416f90c1ee38e55c5f86305ad7114f9a93d58532cf933fb736b0d2c4d8" units="deg">
+      <english>Any pitch setpoint below this value is translated to a forward force by the fixed-wing forward actuation if VT_FWD_TRHUST_EN is set.</english>
+      <chinese>允许使用固定翼前向推力控制时的最小俯仰角设定值。低于该值的俯仰需求可由前向执行器提供的力补偿。实际启用键为 VT_FWD_THRUST_EN，原文拼写有误。</chinese>
+      <options>-10.0 45.0</options>
+    </param>
   </release>
   <release tag="v1.13.0" git="6823cbc4140e29568f00e1211ae60e057adb1a1f" target="px4_fmu-v6x_default" versionCode="17629439" vendorId="12677" productId="53" boardVersion="53" generalCrc="3117021182" parameterCrc="893139886" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.13.0/px4_fmu-v6x_default.px4" metadataSha256="8c2ad27330546e511a19f1d9a782014a789fb1a3631737ce34eca102f2815598">
     <param name="BAT1_CAPACITY" recordSha256="b510f100d22a03a8d6560e7941b25eaa6ac766d8bc41ad689ad31b8513a71b31" units="mAh">
@@ -179823,6 +180080,67 @@ bit 10: Mavlink tunnel message logging</options>
       <chinese>启用后，后续传感器校准结果将保存到 /fs/mtd_caldata。注意：仅支持具有独立校准存储区 /fs/mtd_caldata 的飞控板。</chinese>
       <options>0: Disabled
 1: Enabled</options>
+    </param>
+    <param name="COM_LOW_BAT_ACT" recordSha256="0498e296fda7073629a350a846c7f2a1b9138f939f8090ffd63948f08bfa21c3" units="">
+      <english>Action the system takes at critical battery. See also BAT_CRIT_THR and BAT_EMERGEN_THR for definition of battery states.</english>
+      <chinese>电池达到严重低电量或紧急低电量状态时，系统根据所选模式采取相应动作。电池状态门限见 BAT_CRIT_THR 和 BAT_EMERGEN_THR。</chinese>
+      <options>0: Warning
+2: Land mode
+3: Return at critical level, land at emergency level</options>
+    </param>
+    <param name="COM_RCL_EXCEPT" recordSha256="a568dbea8e0ba067df0b5e4e6d0dd2148227fd13636389ee075f88a61e6ecea4" units="">
+      <english>Specify modes in which RC loss is ignored and the failsafe action not triggered.</english>
+      <chinese>选择忽略遥控信号丢失的模式。此位掩码只列出该固件公开的模式例外。</chinese>
+      <options>0 31
+bit 0: Mission
+bit 1: Hold
+bit 2: Offboard</options>
+    </param>
+    <param name="HTE_HT_ERR_INIT" recordSha256="c1b10af6e9277cb15522c06733d7e63e1eb5cc6e311317903dff02e754dd0213" units="normalized_thrust">
+      <english>Sets the number of standard deviations used by the innovation consistency test.</english>
+      <chinese>悬停推力估计的初始标准差，以归一化推力表示，用于初始化估计器。原文误写为新息一致性检验。</chinese>
+      <options>0.0 1.0</options>
+    </param>
+    <param name="NAV_RCL_ACT" recordSha256="1e0239625d0ef5883a4ec4d727318ccc659767557f84ba635e7e52e696bd22ef" units="">
+      <english>The RC loss failsafe will only be entered after a timeout, set by COM_RC_LOSS_T in seconds. If RC input checks have been disabled by setting the COM_RC_IN_MODE param it will not be triggered.</english>
+      <chinese>选择遥控信号丢失后的失效保护动作。遥控信号丢失达到 COM_RC_LOSS_T 指定的等待时间后才触发。通过 COM_RC_IN_MODE 禁用遥控输入检查时，此失效保护不触发。</chinese>
+      <options>1 6
+1: Hold mode
+2: Return mode
+3: Land mode
+5: Terminate
+6: Lockdown</options>
+    </param>
+    <param name="GND_L1_PERIOD" recordSha256="213a7be7855f116ffddf104aa5226d7eb483a0a526d5c7d963fc80878d8c5f0e" units="m">
+      <english>This is the L1 distance and defines the tracking point ahead of the rover it's following. Use values around 2-5m for a 0.3m wheel base. Tuning instructions: Shorten slowly during tuning until response is sharp without oscillation.</english>
+      <chinese>L1 跟踪周期。固定源码按秒读取该周期，并用它计算车辆前方的跟踪距离。原说明将周期写成距离，示例也采用距离单位。</chinese>
+      <options>0.5 50.0</options>
+    </param>
+    <param name="NPFG_UB_PERIOD" recordSha256="e440ab2a6ed50061d74c992d4514f2c79271632ac26e64aff995dd59334d1145" units="">
+      <english>Adapts period to maintain track keeping in variable winds and path curvature.</english>
+      <chinese>启用周期上限调节，使固定翼在风况和航迹曲率变化时保持航迹跟踪。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SDLOG_KEY" recordSha256="ab4ae312c7adb8d46e3d0307ebe8add95fc0bfd328ba0a39942b7832bd9d791a" units="">
+      <english>Selects the key in keystore, used for encrypting the log. When using a symmetric encryption algorithm, the key is generated at logging start and kept stored in this index. For symmetric algorithms, the key is volatile and valid only for the duration of logging. The key is stored in encrypted format on the sdcard alongside the logfile, using an RSA2048 key defined by the SDLOG_EXCHANGE_KEY</english>
+      <chinese>用于日志加密的密钥库索引。使用对称算法时，在日志开始时生成密钥并存入所选索引，仅对当前记录有效。该密钥由 SDLOG_EXCH_KEY 所指的 RSA2048 密钥加密后随日志保存在 SD 卡。原文将键名误写为 SDLOG_EXCHANGE_KEY。</chinese>
+      <options>0 255</options>
+    </param>
+    <param name="FD_FAIL_P" recordSha256="7edd2452163c257ecae003f3295f0ca2008d8fd6c1d6a239c6a3eda350f55b5f" units="deg">
+      <english>Maximum pitch angle before FailureDetector triggers the attitude_failure flag. The flag triggers flight termination (if @CBRK_FLIGHTTERM = 0), which sets outputs to their failsafe values. On takeoff the flag triggers lockdown (irrespective of @CBRK_FLIGHTTERM), which disarms motors but does not set outputs to failsafe values. Setting this parameter to 0 disables the check</english>
+      <chinese>故障检测器触发姿态异常标志 attitude_failure 的最大俯仰角。飞行中该标志可触发飞行终止并采用失效保护输出。起飞阶段触发锁定和上锁。原说明中的零值代表跳过此轴检查。</chinese>
+      <options>60 180</options>
+    </param>
+    <param name="FD_FAIL_R" recordSha256="5a5c47dbe1d48949972139710a69fc5abc2b95205fcb61797d6965118ad3e470" units="deg">
+      <english>Maximum roll angle before FailureDetector triggers the attitude_failure flag. The flag triggers flight termination (if @CBRK_FLIGHTTERM = 0), which sets outputs to their failsafe values. On takeoff the flag triggers lockdown (irrespective of @CBRK_FLIGHTTERM), which disarms motors but does not set outputs to failsafe values. Setting this parameter to 0 disables the check</english>
+      <chinese>故障检测器触发姿态异常标志 attitude_failure 的最大横滚角。飞行中该标志可触发飞行终止并采用失效保护输出。起飞阶段触发锁定和上锁。原说明中的零值代表跳过此轴检查。</chinese>
+      <options>60 180</options>
+    </param>
+    <param name="LNDFW_VEL_XY_MAX" recordSha256="27449239590ced5cbe36102086efee0716437175023a39f23b18c8d21888ce94" units="m/s">
+      <english>Maximum horizontal velocity allowed in the landed state. A factor of 0.7 is applied in case of airspeed-less flying (either because no sensor is present or sensor data got invalid in flight).</english>
+      <chinese>判定为已着陆状态时允许的最大水平速度。没有安装空速传感器或飞行中空速数据失效时，此阈值乘以 0.7。</chinese>
+      <options>0.5 10.0</options>
     </param>
   </release>
   <release tag="v1.13.1" git="dc7f29e2ec7a47a3e425d960af1ee8070fc15ed9" target="px4_fmu-v6x_default" versionCode="17629695" vendorId="12677" productId="53" boardVersion="53" generalCrc="1057798913" parameterCrc="1885418546" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.13.1/px4_fmu-v6x_default.px4" metadataSha256="cd8cad832041f3a89a264b25092c5b18c58223ed2cb13654a7f2f89e73730c9f">
@@ -193570,6 +193888,67 @@ bit 10: Mavlink tunnel message logging</options>
       <options>0: Disabled
 1: Enabled</options>
     </param>
+    <param name="COM_LOW_BAT_ACT" recordSha256="0498e296fda7073629a350a846c7f2a1b9138f939f8090ffd63948f08bfa21c3" units="">
+      <english>Action the system takes at critical battery. See also BAT_CRIT_THR and BAT_EMERGEN_THR for definition of battery states.</english>
+      <chinese>电池达到严重低电量或紧急低电量状态时，系统根据所选模式采取相应动作。电池状态门限见 BAT_CRIT_THR 和 BAT_EMERGEN_THR。</chinese>
+      <options>0: Warning
+2: Land mode
+3: Return at critical level, land at emergency level</options>
+    </param>
+    <param name="COM_RCL_EXCEPT" recordSha256="a568dbea8e0ba067df0b5e4e6d0dd2148227fd13636389ee075f88a61e6ecea4" units="">
+      <english>Specify modes in which RC loss is ignored and the failsafe action not triggered.</english>
+      <chinese>选择忽略遥控信号丢失的模式。此位掩码只列出该固件公开的模式例外。</chinese>
+      <options>0 31
+bit 0: Mission
+bit 1: Hold
+bit 2: Offboard</options>
+    </param>
+    <param name="HTE_HT_ERR_INIT" recordSha256="c1b10af6e9277cb15522c06733d7e63e1eb5cc6e311317903dff02e754dd0213" units="normalized_thrust">
+      <english>Sets the number of standard deviations used by the innovation consistency test.</english>
+      <chinese>悬停推力估计的初始标准差，以归一化推力表示，用于初始化估计器。原文误写为新息一致性检验。</chinese>
+      <options>0.0 1.0</options>
+    </param>
+    <param name="NAV_RCL_ACT" recordSha256="1e0239625d0ef5883a4ec4d727318ccc659767557f84ba635e7e52e696bd22ef" units="">
+      <english>The RC loss failsafe will only be entered after a timeout, set by COM_RC_LOSS_T in seconds. If RC input checks have been disabled by setting the COM_RC_IN_MODE param it will not be triggered.</english>
+      <chinese>选择遥控信号丢失后的失效保护动作。遥控信号丢失达到 COM_RC_LOSS_T 指定的等待时间后才触发。通过 COM_RC_IN_MODE 禁用遥控输入检查时，此失效保护不触发。</chinese>
+      <options>1 6
+1: Hold mode
+2: Return mode
+3: Land mode
+5: Terminate
+6: Lockdown</options>
+    </param>
+    <param name="GND_L1_PERIOD" recordSha256="213a7be7855f116ffddf104aa5226d7eb483a0a526d5c7d963fc80878d8c5f0e" units="m">
+      <english>This is the L1 distance and defines the tracking point ahead of the rover it's following. Use values around 2-5m for a 0.3m wheel base. Tuning instructions: Shorten slowly during tuning until response is sharp without oscillation.</english>
+      <chinese>L1 跟踪周期。固定源码按秒读取该周期，并用它计算车辆前方的跟踪距离。原说明将周期写成距离，示例也采用距离单位。</chinese>
+      <options>0.5 50.0</options>
+    </param>
+    <param name="NPFG_UB_PERIOD" recordSha256="e440ab2a6ed50061d74c992d4514f2c79271632ac26e64aff995dd59334d1145" units="">
+      <english>Adapts period to maintain track keeping in variable winds and path curvature.</english>
+      <chinese>启用周期上限调节，使固定翼在风况和航迹曲率变化时保持航迹跟踪。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SDLOG_KEY" recordSha256="ab4ae312c7adb8d46e3d0307ebe8add95fc0bfd328ba0a39942b7832bd9d791a" units="">
+      <english>Selects the key in keystore, used for encrypting the log. When using a symmetric encryption algorithm, the key is generated at logging start and kept stored in this index. For symmetric algorithms, the key is volatile and valid only for the duration of logging. The key is stored in encrypted format on the sdcard alongside the logfile, using an RSA2048 key defined by the SDLOG_EXCHANGE_KEY</english>
+      <chinese>用于日志加密的密钥库索引。使用对称算法时，在日志开始时生成密钥并存入所选索引，仅对当前记录有效。该密钥由 SDLOG_EXCH_KEY 所指的 RSA2048 密钥加密后随日志保存在 SD 卡。原文将键名误写为 SDLOG_EXCHANGE_KEY。</chinese>
+      <options>0 255</options>
+    </param>
+    <param name="FD_FAIL_P" recordSha256="7edd2452163c257ecae003f3295f0ca2008d8fd6c1d6a239c6a3eda350f55b5f" units="deg">
+      <english>Maximum pitch angle before FailureDetector triggers the attitude_failure flag. The flag triggers flight termination (if @CBRK_FLIGHTTERM = 0), which sets outputs to their failsafe values. On takeoff the flag triggers lockdown (irrespective of @CBRK_FLIGHTTERM), which disarms motors but does not set outputs to failsafe values. Setting this parameter to 0 disables the check</english>
+      <chinese>故障检测器触发姿态异常标志 attitude_failure 的最大俯仰角。飞行中该标志可触发飞行终止并采用失效保护输出。起飞阶段触发锁定和上锁。原说明中的零值代表跳过此轴检查。</chinese>
+      <options>60 180</options>
+    </param>
+    <param name="FD_FAIL_R" recordSha256="5a5c47dbe1d48949972139710a69fc5abc2b95205fcb61797d6965118ad3e470" units="deg">
+      <english>Maximum roll angle before FailureDetector triggers the attitude_failure flag. The flag triggers flight termination (if @CBRK_FLIGHTTERM = 0), which sets outputs to their failsafe values. On takeoff the flag triggers lockdown (irrespective of @CBRK_FLIGHTTERM), which disarms motors but does not set outputs to failsafe values. Setting this parameter to 0 disables the check</english>
+      <chinese>故障检测器触发姿态异常标志 attitude_failure 的最大横滚角。飞行中该标志可触发飞行终止并采用失效保护输出。起飞阶段触发锁定和上锁。原说明中的零值代表跳过此轴检查。</chinese>
+      <options>60 180</options>
+    </param>
+    <param name="LNDFW_VEL_XY_MAX" recordSha256="27449239590ced5cbe36102086efee0716437175023a39f23b18c8d21888ce94" units="m/s">
+      <english>Maximum horizontal velocity allowed in the landed state. A factor of 0.7 is applied in case of airspeed-less flying (either because no sensor is present or sensor data got invalid in flight).</english>
+      <chinese>判定为已着陆状态时允许的最大水平速度。没有安装空速传感器或飞行中空速数据失效时，此阈值乘以 0.7。</chinese>
+      <options>0.5 10.0</options>
+    </param>
   </release>
   <release tag="v1.13.2" git="46a12a09bf11c8cbafc5ad905996645b4fe1a9df" target="px4_fmu-v6x_default" versionCode="17629951" vendorId="12677" productId="53" boardVersion="53" generalCrc="1476933978" parameterCrc="1885418546" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.13.2/px4_fmu-v6x_default.px4" metadataSha256="cd8cad832041f3a89a264b25092c5b18c58223ed2cb13654a7f2f89e73730c9f">
     <param name="BAT1_CAPACITY" recordSha256="b510f100d22a03a8d6560e7941b25eaa6ac766d8bc41ad689ad31b8513a71b31" units="mAh">
@@ -207315,6 +207694,67 @@ bit 10: Mavlink tunnel message logging</options>
       <chinese>启用后，后续传感器校准结果将保存到 /fs/mtd_caldata。注意：仅支持具有独立校准存储区 /fs/mtd_caldata 的飞控板。</chinese>
       <options>0: Disabled
 1: Enabled</options>
+    </param>
+    <param name="COM_LOW_BAT_ACT" recordSha256="0498e296fda7073629a350a846c7f2a1b9138f939f8090ffd63948f08bfa21c3" units="">
+      <english>Action the system takes at critical battery. See also BAT_CRIT_THR and BAT_EMERGEN_THR for definition of battery states.</english>
+      <chinese>电池达到严重低电量或紧急低电量状态时，系统根据所选模式采取相应动作。电池状态门限见 BAT_CRIT_THR 和 BAT_EMERGEN_THR。</chinese>
+      <options>0: Warning
+2: Land mode
+3: Return at critical level, land at emergency level</options>
+    </param>
+    <param name="COM_RCL_EXCEPT" recordSha256="a568dbea8e0ba067df0b5e4e6d0dd2148227fd13636389ee075f88a61e6ecea4" units="">
+      <english>Specify modes in which RC loss is ignored and the failsafe action not triggered.</english>
+      <chinese>选择忽略遥控信号丢失的模式。此位掩码只列出该固件公开的模式例外。</chinese>
+      <options>0 31
+bit 0: Mission
+bit 1: Hold
+bit 2: Offboard</options>
+    </param>
+    <param name="HTE_HT_ERR_INIT" recordSha256="c1b10af6e9277cb15522c06733d7e63e1eb5cc6e311317903dff02e754dd0213" units="normalized_thrust">
+      <english>Sets the number of standard deviations used by the innovation consistency test.</english>
+      <chinese>悬停推力估计的初始标准差，以归一化推力表示，用于初始化估计器。原文误写为新息一致性检验。</chinese>
+      <options>0.0 1.0</options>
+    </param>
+    <param name="NAV_RCL_ACT" recordSha256="1e0239625d0ef5883a4ec4d727318ccc659767557f84ba635e7e52e696bd22ef" units="">
+      <english>The RC loss failsafe will only be entered after a timeout, set by COM_RC_LOSS_T in seconds. If RC input checks have been disabled by setting the COM_RC_IN_MODE param it will not be triggered.</english>
+      <chinese>选择遥控信号丢失后的失效保护动作。遥控信号丢失达到 COM_RC_LOSS_T 指定的等待时间后才触发。通过 COM_RC_IN_MODE 禁用遥控输入检查时，此失效保护不触发。</chinese>
+      <options>1 6
+1: Hold mode
+2: Return mode
+3: Land mode
+5: Terminate
+6: Lockdown</options>
+    </param>
+    <param name="GND_L1_PERIOD" recordSha256="213a7be7855f116ffddf104aa5226d7eb483a0a526d5c7d963fc80878d8c5f0e" units="m">
+      <english>This is the L1 distance and defines the tracking point ahead of the rover it's following. Use values around 2-5m for a 0.3m wheel base. Tuning instructions: Shorten slowly during tuning until response is sharp without oscillation.</english>
+      <chinese>L1 跟踪周期。固定源码按秒读取该周期，并用它计算车辆前方的跟踪距离。原说明将周期写成距离，示例也采用距离单位。</chinese>
+      <options>0.5 50.0</options>
+    </param>
+    <param name="NPFG_UB_PERIOD" recordSha256="e440ab2a6ed50061d74c992d4514f2c79271632ac26e64aff995dd59334d1145" units="">
+      <english>Adapts period to maintain track keeping in variable winds and path curvature.</english>
+      <chinese>启用周期上限调节，使固定翼在风况和航迹曲率变化时保持航迹跟踪。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SDLOG_KEY" recordSha256="ab4ae312c7adb8d46e3d0307ebe8add95fc0bfd328ba0a39942b7832bd9d791a" units="">
+      <english>Selects the key in keystore, used for encrypting the log. When using a symmetric encryption algorithm, the key is generated at logging start and kept stored in this index. For symmetric algorithms, the key is volatile and valid only for the duration of logging. The key is stored in encrypted format on the sdcard alongside the logfile, using an RSA2048 key defined by the SDLOG_EXCHANGE_KEY</english>
+      <chinese>用于日志加密的密钥库索引。使用对称算法时，在日志开始时生成密钥并存入所选索引，仅对当前记录有效。该密钥由 SDLOG_EXCH_KEY 所指的 RSA2048 密钥加密后随日志保存在 SD 卡。原文将键名误写为 SDLOG_EXCHANGE_KEY。</chinese>
+      <options>0 255</options>
+    </param>
+    <param name="FD_FAIL_P" recordSha256="7edd2452163c257ecae003f3295f0ca2008d8fd6c1d6a239c6a3eda350f55b5f" units="deg">
+      <english>Maximum pitch angle before FailureDetector triggers the attitude_failure flag. The flag triggers flight termination (if @CBRK_FLIGHTTERM = 0), which sets outputs to their failsafe values. On takeoff the flag triggers lockdown (irrespective of @CBRK_FLIGHTTERM), which disarms motors but does not set outputs to failsafe values. Setting this parameter to 0 disables the check</english>
+      <chinese>故障检测器触发姿态异常标志 attitude_failure 的最大俯仰角。飞行中该标志可触发飞行终止并采用失效保护输出。起飞阶段触发锁定和上锁。原说明中的零值代表跳过此轴检查。</chinese>
+      <options>60 180</options>
+    </param>
+    <param name="FD_FAIL_R" recordSha256="5a5c47dbe1d48949972139710a69fc5abc2b95205fcb61797d6965118ad3e470" units="deg">
+      <english>Maximum roll angle before FailureDetector triggers the attitude_failure flag. The flag triggers flight termination (if @CBRK_FLIGHTTERM = 0), which sets outputs to their failsafe values. On takeoff the flag triggers lockdown (irrespective of @CBRK_FLIGHTTERM), which disarms motors but does not set outputs to failsafe values. Setting this parameter to 0 disables the check</english>
+      <chinese>故障检测器触发姿态异常标志 attitude_failure 的最大横滚角。飞行中该标志可触发飞行终止并采用失效保护输出。起飞阶段触发锁定和上锁。原说明中的零值代表跳过此轴检查。</chinese>
+      <options>60 180</options>
+    </param>
+    <param name="LNDFW_VEL_XY_MAX" recordSha256="27449239590ced5cbe36102086efee0716437175023a39f23b18c8d21888ce94" units="m/s">
+      <english>Maximum horizontal velocity allowed in the landed state. A factor of 0.7 is applied in case of airspeed-less flying (either because no sensor is present or sensor data got invalid in flight).</english>
+      <chinese>判定为已着陆状态时允许的最大水平速度。没有安装空速传感器或飞行中空速数据失效时，此阈值乘以 0.7。</chinese>
+      <options>0.5 10.0</options>
     </param>
   </release>
   <release tag="v1.13.3" git="1c8ab2a0d7db2d14a6f320ebd8766b5ffaea28fa" target="px4_fmu-v6x_default" versionCode="17630207" vendorId="12677" productId="53" boardVersion="53" generalCrc="2161211678" parameterCrc="1885418546" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.13.3/px4_fmu-v6x_default.px4" metadataSha256="cd8cad832041f3a89a264b25092c5b18c58223ed2cb13654a7f2f89e73730c9f">
@@ -221062,6 +221502,67 @@ bit 10: Mavlink tunnel message logging</options>
       <options>0: Disabled
 1: Enabled</options>
     </param>
+    <param name="COM_LOW_BAT_ACT" recordSha256="0498e296fda7073629a350a846c7f2a1b9138f939f8090ffd63948f08bfa21c3" units="">
+      <english>Action the system takes at critical battery. See also BAT_CRIT_THR and BAT_EMERGEN_THR for definition of battery states.</english>
+      <chinese>电池达到严重低电量或紧急低电量状态时，系统根据所选模式采取相应动作。电池状态门限见 BAT_CRIT_THR 和 BAT_EMERGEN_THR。</chinese>
+      <options>0: Warning
+2: Land mode
+3: Return at critical level, land at emergency level</options>
+    </param>
+    <param name="COM_RCL_EXCEPT" recordSha256="a568dbea8e0ba067df0b5e4e6d0dd2148227fd13636389ee075f88a61e6ecea4" units="">
+      <english>Specify modes in which RC loss is ignored and the failsafe action not triggered.</english>
+      <chinese>选择忽略遥控信号丢失的模式。此位掩码只列出该固件公开的模式例外。</chinese>
+      <options>0 31
+bit 0: Mission
+bit 1: Hold
+bit 2: Offboard</options>
+    </param>
+    <param name="HTE_HT_ERR_INIT" recordSha256="c1b10af6e9277cb15522c06733d7e63e1eb5cc6e311317903dff02e754dd0213" units="normalized_thrust">
+      <english>Sets the number of standard deviations used by the innovation consistency test.</english>
+      <chinese>悬停推力估计的初始标准差，以归一化推力表示，用于初始化估计器。原文误写为新息一致性检验。</chinese>
+      <options>0.0 1.0</options>
+    </param>
+    <param name="NAV_RCL_ACT" recordSha256="1e0239625d0ef5883a4ec4d727318ccc659767557f84ba635e7e52e696bd22ef" units="">
+      <english>The RC loss failsafe will only be entered after a timeout, set by COM_RC_LOSS_T in seconds. If RC input checks have been disabled by setting the COM_RC_IN_MODE param it will not be triggered.</english>
+      <chinese>选择遥控信号丢失后的失效保护动作。遥控信号丢失达到 COM_RC_LOSS_T 指定的等待时间后才触发。通过 COM_RC_IN_MODE 禁用遥控输入检查时，此失效保护不触发。</chinese>
+      <options>1 6
+1: Hold mode
+2: Return mode
+3: Land mode
+5: Terminate
+6: Lockdown</options>
+    </param>
+    <param name="GND_L1_PERIOD" recordSha256="213a7be7855f116ffddf104aa5226d7eb483a0a526d5c7d963fc80878d8c5f0e" units="m">
+      <english>This is the L1 distance and defines the tracking point ahead of the rover it's following. Use values around 2-5m for a 0.3m wheel base. Tuning instructions: Shorten slowly during tuning until response is sharp without oscillation.</english>
+      <chinese>L1 跟踪周期。固定源码按秒读取该周期，并用它计算车辆前方的跟踪距离。原说明将周期写成距离，示例也采用距离单位。</chinese>
+      <options>0.5 50.0</options>
+    </param>
+    <param name="NPFG_UB_PERIOD" recordSha256="e440ab2a6ed50061d74c992d4514f2c79271632ac26e64aff995dd59334d1145" units="">
+      <english>Adapts period to maintain track keeping in variable winds and path curvature.</english>
+      <chinese>启用周期上限调节，使固定翼在风况和航迹曲率变化时保持航迹跟踪。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SDLOG_KEY" recordSha256="ab4ae312c7adb8d46e3d0307ebe8add95fc0bfd328ba0a39942b7832bd9d791a" units="">
+      <english>Selects the key in keystore, used for encrypting the log. When using a symmetric encryption algorithm, the key is generated at logging start and kept stored in this index. For symmetric algorithms, the key is volatile and valid only for the duration of logging. The key is stored in encrypted format on the sdcard alongside the logfile, using an RSA2048 key defined by the SDLOG_EXCHANGE_KEY</english>
+      <chinese>用于日志加密的密钥库索引。使用对称算法时，在日志开始时生成密钥并存入所选索引，仅对当前记录有效。该密钥由 SDLOG_EXCH_KEY 所指的 RSA2048 密钥加密后随日志保存在 SD 卡。原文将键名误写为 SDLOG_EXCHANGE_KEY。</chinese>
+      <options>0 255</options>
+    </param>
+    <param name="FD_FAIL_P" recordSha256="7edd2452163c257ecae003f3295f0ca2008d8fd6c1d6a239c6a3eda350f55b5f" units="deg">
+      <english>Maximum pitch angle before FailureDetector triggers the attitude_failure flag. The flag triggers flight termination (if @CBRK_FLIGHTTERM = 0), which sets outputs to their failsafe values. On takeoff the flag triggers lockdown (irrespective of @CBRK_FLIGHTTERM), which disarms motors but does not set outputs to failsafe values. Setting this parameter to 0 disables the check</english>
+      <chinese>故障检测器触发姿态异常标志 attitude_failure 的最大俯仰角。飞行中该标志可触发飞行终止并采用失效保护输出。起飞阶段触发锁定和上锁。原说明中的零值代表跳过此轴检查。</chinese>
+      <options>60 180</options>
+    </param>
+    <param name="FD_FAIL_R" recordSha256="5a5c47dbe1d48949972139710a69fc5abc2b95205fcb61797d6965118ad3e470" units="deg">
+      <english>Maximum roll angle before FailureDetector triggers the attitude_failure flag. The flag triggers flight termination (if @CBRK_FLIGHTTERM = 0), which sets outputs to their failsafe values. On takeoff the flag triggers lockdown (irrespective of @CBRK_FLIGHTTERM), which disarms motors but does not set outputs to failsafe values. Setting this parameter to 0 disables the check</english>
+      <chinese>故障检测器触发姿态异常标志 attitude_failure 的最大横滚角。飞行中该标志可触发飞行终止并采用失效保护输出。起飞阶段触发锁定和上锁。原说明中的零值代表跳过此轴检查。</chinese>
+      <options>60 180</options>
+    </param>
+    <param name="LNDFW_VEL_XY_MAX" recordSha256="27449239590ced5cbe36102086efee0716437175023a39f23b18c8d21888ce94" units="m/s">
+      <english>Maximum horizontal velocity allowed in the landed state. A factor of 0.7 is applied in case of airspeed-less flying (either because no sensor is present or sensor data got invalid in flight).</english>
+      <chinese>判定为已着陆状态时允许的最大水平速度。没有安装空速传感器或飞行中空速数据失效时，此阈值乘以 0.7。</chinese>
+      <options>0.5 10.0</options>
+    </param>
   </release>
   <release tag="v1.12.1" git="1682fd5671421ea52120c17aa2ed73dbd2457921" target="px4_fmu-v6x_default" versionCode="17564159" vendorId="12677" productId="53" boardVersion="53" generalCrc="2507002820" parameterCrc="2479324080" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.12.1/px4_fmu-v6x_default.px4" metadataSha256="36c115634c354dff0b0a76b14a52472b68bd564f31144058181d9d707c8ca6e9">
     <param name="BAT1_CAPACITY" recordSha256="b510f100d22a03a8d6560e7941b25eaa6ac766d8bc41ad689ad31b8513a71b31" units="mAh">
@@ -230693,6 +231194,91 @@ bit 9: Raw FIFO high-rate IMU (Accel)</options>
     <param name="SDLOG_UUID" recordSha256="456293707f37f7b42f675e28276d57e3902993e7a9f8c098133a5ff742fdb6a8" units="">
       <english>If set to 1, add an ID to the log, which uniquely identifies the vehicle</english>
       <chinese>设为 1 时，日志中会加入唯一标识该载具的 ID。</chinese>
+      <options />
+    </param>
+    <param name="COM_LOW_BAT_ACT" recordSha256="0498e296fda7073629a350a846c7f2a1b9138f939f8090ffd63948f08bfa21c3" units="">
+      <english>Action the system takes at critical battery. See also BAT_CRIT_THR and BAT_EMERGEN_THR for definition of battery states.</english>
+      <chinese>电池达到严重低电量或紧急低电量状态时，系统根据所选模式采取相应动作。电池状态门限见 BAT_CRIT_THR 和 BAT_EMERGEN_THR。</chinese>
+      <options>0: Warning
+2: Land mode
+3: Return at critical level, land at emergency level</options>
+    </param>
+    <param name="COM_RCL_EXCEPT" recordSha256="a568dbea8e0ba067df0b5e4e6d0dd2148227fd13636389ee075f88a61e6ecea4" units="">
+      <english>Specify modes in which RC loss is ignored and the failsafe action not triggered.</english>
+      <chinese>选择忽略遥控信号丢失的模式。此位掩码只列出该固件公开的模式例外。</chinese>
+      <options>0 31
+bit 0: Mission
+bit 1: Hold
+bit 2: Offboard</options>
+    </param>
+    <param name="HTE_HT_ERR_INIT" recordSha256="c1b10af6e9277cb15522c06733d7e63e1eb5cc6e311317903dff02e754dd0213" units="normalized_thrust">
+      <english>Sets the number of standard deviations used by the innovation consistency test.</english>
+      <chinese>悬停推力估计的初始标准差，以归一化推力表示，用于初始化估计器。原文误写为新息一致性检验。</chinese>
+      <options>0.0 1.0</options>
+    </param>
+    <param name="NAV_RCL_ACT" recordSha256="1e0239625d0ef5883a4ec4d727318ccc659767557f84ba635e7e52e696bd22ef" units="">
+      <english>The RC loss failsafe will only be entered after a timeout, set by COM_RC_LOSS_T in seconds. If RC input checks have been disabled by setting the COM_RC_IN_MODE param it will not be triggered.</english>
+      <chinese>选择遥控信号丢失后的失效保护动作。遥控信号丢失达到 COM_RC_LOSS_T 指定的等待时间后才触发。通过 COM_RC_IN_MODE 禁用遥控输入检查时，此失效保护不触发。</chinese>
+      <options>1 6
+1: Hold mode
+2: Return mode
+3: Land mode
+5: Terminate
+6: Lockdown</options>
+    </param>
+    <param name="GND_L1_PERIOD" recordSha256="213a7be7855f116ffddf104aa5226d7eb483a0a526d5c7d963fc80878d8c5f0e" units="m">
+      <english>This is the L1 distance and defines the tracking point ahead of the rover it's following. Use values around 2-5m for a 0.3m wheel base. Tuning instructions: Shorten slowly during tuning until response is sharp without oscillation.</english>
+      <chinese>L1 跟踪周期。固定源码按秒读取该周期，并用它计算车辆前方的跟踪距离。原说明将周期写成距离，示例也采用距离单位。</chinese>
+      <options>0.5 50.0</options>
+    </param>
+    <param name="FD_FAIL_P" recordSha256="7edd2452163c257ecae003f3295f0ca2008d8fd6c1d6a239c6a3eda350f55b5f" units="deg">
+      <english>Maximum pitch angle before FailureDetector triggers the attitude_failure flag. The flag triggers flight termination (if @CBRK_FLIGHTTERM = 0), which sets outputs to their failsafe values. On takeoff the flag triggers lockdown (irrespective of @CBRK_FLIGHTTERM), which disarms motors but does not set outputs to failsafe values. Setting this parameter to 0 disables the check</english>
+      <chinese>故障检测器触发姿态异常标志 attitude_failure 的最大俯仰角。飞行中该标志可触发飞行终止并采用失效保护输出。起飞阶段触发锁定和上锁。原说明中的零值代表跳过此轴检查。</chinese>
+      <options>60 180</options>
+    </param>
+    <param name="FD_FAIL_R" recordSha256="5a5c47dbe1d48949972139710a69fc5abc2b95205fcb61797d6965118ad3e470" units="deg">
+      <english>Maximum roll angle before FailureDetector triggers the attitude_failure flag. The flag triggers flight termination (if @CBRK_FLIGHTTERM = 0), which sets outputs to their failsafe values. On takeoff the flag triggers lockdown (irrespective of @CBRK_FLIGHTTERM), which disarms motors but does not set outputs to failsafe values. Setting this parameter to 0 disables the check</english>
+      <chinese>故障检测器触发姿态异常标志 attitude_failure 的最大横滚角。飞行中该标志可触发飞行终止并采用失效保护输出。起飞阶段触发锁定和上锁。原说明中的零值代表跳过此轴检查。</chinese>
+      <options>60 180</options>
+    </param>
+    <param name="COM_ARM_SWISBTN" recordSha256="869142a08f257c88b7771868a0f014ef8b76b23a87da251206fc3d8035743eae" units="">
+      <english>0: Arming/disarming triggers on switch transition. 1: Arming/disarming triggers when holding the momentary button down for COM_RC_ARM_HYST like the stick gesture.</english>
+      <chinese>选择用遥控开关切换触发解锁／上锁（0），或用瞬时按钮按住 COM_RC_ARM_HYST 所设时长后触发（1）。</chinese>
+      <options />
+    </param>
+    <param name="DSHOT_3D_ENABLE" recordSha256="445320551633bb4884940d42aaad04fe199f4558477423468f5fff974e24ead8" units="">
+      <english>WARNING: ESC must be configured for 3D mode, and DSHOT_MIN set to 0. This splits the throttle ranges in two. Direction 1) 48 is the slowest, 1047 is the fastest. Direction 2) 1049 is the slowest, 2047 is the fastest. When mixer outputs 1000 or value inside DSHOT 3D deadband, DShot 0 is sent.</english>
+      <chinese>双向 DShot 模式。电调必须支持并配置为 3D，且 DSHOT_MIN 为 0。方向 1 的低、高端分别为 48 和 1047，方向 2 分别为 1049 和 2047。原说明给出了输出中点及死区条件。</chinese>
+      <options />
+    </param>
+    <param name="FD_ESCS_EN" recordSha256="d594b5aae98ae4af8304810c369fc1b1cc520bfcca6ce5e7a17f559b9c129e29" units="">
+      <english>If enabled, failure detector will verify that all the ESCs have successfully armed when the vehicle has transitioned to the armed state. Timeout for receiving an acknowledgement from the ESCs is 0.3s, if no feedback is received the failure detector will auto disarm the vehicle.</english>
+      <chinese>启用后，故障检测器在解锁状态下检查是否所有电调都已确认解锁。连续 0.3 秒未确认全部电调解锁时，触发电调解锁故障。</chinese>
+      <options />
+    </param>
+    <param name="FD_EXT_ATS_EN" recordSha256="ce5a3974c3be99f99056114d4248b3969f3b2920ec8699b0bc72f2119e43a00e" units="">
+      <english>Enabled on either AUX5 or MAIN5 depending on board. External ATS is required by ASTM F3322-18.</english>
+      <chinese>启用外部自动触发系统（ATS）的监测。原说明指出，根据板卡使用 AUX5 或 MAIN5，并引用 ASTM F3322-18 对外部 ATS 的要求。</chinese>
+      <options />
+    </param>
+    <param name="MAV_FWDEXTSP" recordSha256="7e48eed3b7911ecaae6a8f7d69be3cf812d4296482a7915371630b27326eeda2" units="">
+      <english>If set to 1 incoming external setpoint messages will be directly forwarded to the controllers if in offboard control mode</english>
+      <chinese>设为 1 且当前处于机外控制模式时，将收到的外部设定值消息转交给控制器。</chinese>
+      <options />
+    </param>
+    <param name="MAV_USEHILGPS" recordSha256="fdd2d1d8c6c2d3e1e7a718f56fcc210b744934bf4fbcb3706fa2f5aecac9e9e2" units="">
+      <english>If set to 1 incoming HIL GPS messages are parsed.</english>
+      <chinese>启用后解析收到的 HIL GPS 仿真消息。原定义使用 1 表示启用。</chinese>
+      <options />
+    </param>
+    <param name="SYS_BL_UPDATE" recordSha256="f97235a80a18040a7dadadd26467ca9f3e41363856d2c5e5ecbc34ad9bf2e113" units="">
+      <english>If enabled, update the bootloader on the next boot. WARNING: do not cut the power during an update process, otherwise you will have to recover using some alternative method (e.g. JTAG). Instructions: - Insert an SD card - Enable this parameter - Reboot the board (plug the power or send a reboot command) - Wait until the board comes back up (or at least 2 minutes) - If it does not come back, check the file bootlog.txt on the SD card</english>
+      <chinese>启用后，在下次启动时更新引导程序。更新期间须保持供电。具体操作和恢复方式见原说明。</chinese>
+      <options />
+    </param>
+    <param name="SYS_HAS_BARO" recordSha256="f2e3c55536dec79bb7571e023e6afeb81725c6eee922ea123a268b510b4f16dd" units="">
+      <english>Disable this if the board has no barometer, such as some of the Omnibus F4 SD variants. If disabled, the preflight checks will not check for the presence of a barometer.</english>
+      <chinese>标识飞控板是否配备气压计。若板卡无气压计，例如某些 Omnibus F4 SD 型号，则飞行前检查按无气压计的硬件配置处理。</chinese>
       <options />
     </param>
   </release>
@@ -240328,6 +240914,96 @@ bit 9: Raw FIFO high-rate IMU (Accel)</options>
       <chinese>设为 1 时，日志中会加入唯一标识该载具的 ID。</chinese>
       <options />
     </param>
+    <param name="COM_LOW_BAT_ACT" recordSha256="0498e296fda7073629a350a846c7f2a1b9138f939f8090ffd63948f08bfa21c3" units="">
+      <english>Action the system takes at critical battery. See also BAT_CRIT_THR and BAT_EMERGEN_THR for definition of battery states.</english>
+      <chinese>电池达到严重低电量或紧急低电量状态时，系统根据所选模式采取相应动作。电池状态门限见 BAT_CRIT_THR 和 BAT_EMERGEN_THR。</chinese>
+      <options>0: Warning
+2: Land mode
+3: Return at critical level, land at emergency level</options>
+    </param>
+    <param name="COM_RCL_EXCEPT" recordSha256="a568dbea8e0ba067df0b5e4e6d0dd2148227fd13636389ee075f88a61e6ecea4" units="">
+      <english>Specify modes in which RC loss is ignored and the failsafe action not triggered.</english>
+      <chinese>选择忽略遥控信号丢失的模式。此位掩码只列出该固件公开的模式例外。</chinese>
+      <options>0 31
+bit 0: Mission
+bit 1: Hold
+bit 2: Offboard</options>
+    </param>
+    <param name="HTE_HT_ERR_INIT" recordSha256="c1b10af6e9277cb15522c06733d7e63e1eb5cc6e311317903dff02e754dd0213" units="normalized_thrust">
+      <english>Sets the number of standard deviations used by the innovation consistency test.</english>
+      <chinese>悬停推力估计的初始标准差，以归一化推力表示，用于初始化估计器。原文误写为新息一致性检验。</chinese>
+      <options>0.0 1.0</options>
+    </param>
+    <param name="NAV_RCL_ACT" recordSha256="1e0239625d0ef5883a4ec4d727318ccc659767557f84ba635e7e52e696bd22ef" units="">
+      <english>The RC loss failsafe will only be entered after a timeout, set by COM_RC_LOSS_T in seconds. If RC input checks have been disabled by setting the COM_RC_IN_MODE param it will not be triggered.</english>
+      <chinese>选择遥控信号丢失后的失效保护动作。遥控信号丢失达到 COM_RC_LOSS_T 指定的等待时间后才触发。通过 COM_RC_IN_MODE 禁用遥控输入检查时，此失效保护不触发。</chinese>
+      <options>1 6
+1: Hold mode
+2: Return mode
+3: Land mode
+5: Terminate
+6: Lockdown</options>
+    </param>
+    <param name="GND_L1_PERIOD" recordSha256="213a7be7855f116ffddf104aa5226d7eb483a0a526d5c7d963fc80878d8c5f0e" units="m">
+      <english>This is the L1 distance and defines the tracking point ahead of the rover it's following. Use values around 2-5m for a 0.3m wheel base. Tuning instructions: Shorten slowly during tuning until response is sharp without oscillation.</english>
+      <chinese>L1 跟踪周期。固定源码按秒读取该周期，并用它计算车辆前方的跟踪距离。原说明将周期写成距离，示例也采用距离单位。</chinese>
+      <options>0.5 50.0</options>
+    </param>
+    <param name="FD_FAIL_P" recordSha256="7edd2452163c257ecae003f3295f0ca2008d8fd6c1d6a239c6a3eda350f55b5f" units="deg">
+      <english>Maximum pitch angle before FailureDetector triggers the attitude_failure flag. The flag triggers flight termination (if @CBRK_FLIGHTTERM = 0), which sets outputs to their failsafe values. On takeoff the flag triggers lockdown (irrespective of @CBRK_FLIGHTTERM), which disarms motors but does not set outputs to failsafe values. Setting this parameter to 0 disables the check</english>
+      <chinese>故障检测器触发姿态异常标志 attitude_failure 的最大俯仰角。飞行中该标志可触发飞行终止并采用失效保护输出。起飞阶段触发锁定和上锁。原说明中的零值代表跳过此轴检查。</chinese>
+      <options>60 180</options>
+    </param>
+    <param name="FD_FAIL_R" recordSha256="5a5c47dbe1d48949972139710a69fc5abc2b95205fcb61797d6965118ad3e470" units="deg">
+      <english>Maximum roll angle before FailureDetector triggers the attitude_failure flag. The flag triggers flight termination (if @CBRK_FLIGHTTERM = 0), which sets outputs to their failsafe values. On takeoff the flag triggers lockdown (irrespective of @CBRK_FLIGHTTERM), which disarms motors but does not set outputs to failsafe values. Setting this parameter to 0 disables the check</english>
+      <chinese>故障检测器触发姿态异常标志 attitude_failure 的最大横滚角。飞行中该标志可触发飞行终止并采用失效保护输出。起飞阶段触发锁定和上锁。原说明中的零值代表跳过此轴检查。</chinese>
+      <options>60 180</options>
+    </param>
+    <param name="COM_ARM_SWISBTN" recordSha256="869142a08f257c88b7771868a0f014ef8b76b23a87da251206fc3d8035743eae" units="">
+      <english>0: Arming/disarming triggers on switch transition. 1: Arming/disarming triggers when holding the momentary button down for COM_RC_ARM_HYST like the stick gesture.</english>
+      <chinese>选择用遥控开关切换触发解锁／上锁（0），或用瞬时按钮按住 COM_RC_ARM_HYST 所设时长后触发（1）。</chinese>
+      <options />
+    </param>
+    <param name="DSHOT_3D_ENABLE" recordSha256="445320551633bb4884940d42aaad04fe199f4558477423468f5fff974e24ead8" units="">
+      <english>WARNING: ESC must be configured for 3D mode, and DSHOT_MIN set to 0. This splits the throttle ranges in two. Direction 1) 48 is the slowest, 1047 is the fastest. Direction 2) 1049 is the slowest, 2047 is the fastest. When mixer outputs 1000 or value inside DSHOT 3D deadband, DShot 0 is sent.</english>
+      <chinese>双向 DShot 模式。电调必须支持并配置为 3D，且 DSHOT_MIN 为 0。方向 1 的低、高端分别为 48 和 1047，方向 2 分别为 1049 和 2047。原说明给出了输出中点及死区条件。</chinese>
+      <options />
+    </param>
+    <param name="FD_ESCS_EN" recordSha256="d594b5aae98ae4af8304810c369fc1b1cc520bfcca6ce5e7a17f559b9c129e29" units="">
+      <english>If enabled, failure detector will verify that all the ESCs have successfully armed when the vehicle has transitioned to the armed state. Timeout for receiving an acknowledgement from the ESCs is 0.3s, if no feedback is received the failure detector will auto disarm the vehicle.</english>
+      <chinese>启用后，故障检测器在解锁状态下检查是否所有电调都已确认解锁。连续 0.3 秒未确认全部电调解锁时，触发电调解锁故障。</chinese>
+      <options />
+    </param>
+    <param name="FD_EXT_ATS_EN" recordSha256="ce5a3974c3be99f99056114d4248b3969f3b2920ec8699b0bc72f2119e43a00e" units="">
+      <english>Enabled on either AUX5 or MAIN5 depending on board. External ATS is required by ASTM F3322-18.</english>
+      <chinese>启用外部自动触发系统（ATS）的监测。原说明指出，根据板卡使用 AUX5 或 MAIN5，并引用 ASTM F3322-18 对外部 ATS 的要求。</chinese>
+      <options />
+    </param>
+    <param name="MAV_FWDEXTSP" recordSha256="7e48eed3b7911ecaae6a8f7d69be3cf812d4296482a7915371630b27326eeda2" units="">
+      <english>If set to 1 incoming external setpoint messages will be directly forwarded to the controllers if in offboard control mode</english>
+      <chinese>设为 1 且当前处于机外控制模式时，将收到的外部设定值消息转交给控制器。</chinese>
+      <options />
+    </param>
+    <param name="MAV_USEHILGPS" recordSha256="fdd2d1d8c6c2d3e1e7a718f56fcc210b744934bf4fbcb3706fa2f5aecac9e9e2" units="">
+      <english>If set to 1 incoming HIL GPS messages are parsed.</english>
+      <chinese>启用后解析收到的 HIL GPS 仿真消息。原定义使用 1 表示启用。</chinese>
+      <options />
+    </param>
+    <param name="SYS_BL_UPDATE" recordSha256="f97235a80a18040a7dadadd26467ca9f3e41363856d2c5e5ecbc34ad9bf2e113" units="">
+      <english>If enabled, update the bootloader on the next boot. WARNING: do not cut the power during an update process, otherwise you will have to recover using some alternative method (e.g. JTAG). Instructions: - Insert an SD card - Enable this parameter - Reboot the board (plug the power or send a reboot command) - Wait until the board comes back up (or at least 2 minutes) - If it does not come back, check the file bootlog.txt on the SD card</english>
+      <chinese>启用后，在下次启动时更新引导程序。更新期间须保持供电。具体操作和恢复方式见原说明。</chinese>
+      <options />
+    </param>
+    <param name="SYS_HAS_BARO" recordSha256="f2e3c55536dec79bb7571e023e6afeb81725c6eee922ea123a268b510b4f16dd" units="">
+      <english>Disable this if the board has no barometer, such as some of the Omnibus F4 SD variants. If disabled, the preflight checks will not check for the presence of a barometer.</english>
+      <chinese>标识飞控板是否配备气压计。若板卡无气压计，例如某些 Omnibus F4 SD 型号，则飞行前检查按无气压计的硬件配置处理。</chinese>
+      <options />
+    </param>
+    <param name="SYS_HAS_GPS" recordSha256="7dccf25d666cf38d65e11cfed82059cbfe49e0e5aa332491e7bae627f042e29f" units="">
+      <english>Disable this if the system has no GPS. If disabled, the sensors hub will not process sensor_gps, and GPS will not be available for the rest of the system.</english>
+      <chinese>标识系统是否配备 GPS。禁用时传感器中枢不处理 sensor_gps，系统无法使用 GPS。</chinese>
+      <options />
+    </param>
   </release>
   <release tag="v1.12.3" git="2e8918da66af37922ededee1cc2d2efffec4cfb2" target="px4_fmu-v6x_default" versionCode="17564671" vendorId="12677" productId="53" boardVersion="53" generalCrc="1565369812" parameterCrc="3919779478" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.12.3/px4_fmu-v6x_default.px4" metadataSha256="1bbd605e331f7a5f0cf79cc1f57c4a788f9ab1bb62861ccdce7bab553753a7dc">
     <param name="BAT1_CAPACITY" recordSha256="b510f100d22a03a8d6560e7941b25eaa6ac766d8bc41ad689ad31b8513a71b31" units="mAh">
@@ -249959,6 +250635,96 @@ bit 9: Raw FIFO high-rate IMU (Accel)</options>
     <param name="SDLOG_UUID" recordSha256="456293707f37f7b42f675e28276d57e3902993e7a9f8c098133a5ff742fdb6a8" units="">
       <english>If set to 1, add an ID to the log, which uniquely identifies the vehicle</english>
       <chinese>设为 1 时，日志中会加入唯一标识该载具的 ID。</chinese>
+      <options />
+    </param>
+    <param name="COM_LOW_BAT_ACT" recordSha256="0498e296fda7073629a350a846c7f2a1b9138f939f8090ffd63948f08bfa21c3" units="">
+      <english>Action the system takes at critical battery. See also BAT_CRIT_THR and BAT_EMERGEN_THR for definition of battery states.</english>
+      <chinese>电池达到严重低电量或紧急低电量状态时，系统根据所选模式采取相应动作。电池状态门限见 BAT_CRIT_THR 和 BAT_EMERGEN_THR。</chinese>
+      <options>0: Warning
+2: Land mode
+3: Return at critical level, land at emergency level</options>
+    </param>
+    <param name="COM_RCL_EXCEPT" recordSha256="a568dbea8e0ba067df0b5e4e6d0dd2148227fd13636389ee075f88a61e6ecea4" units="">
+      <english>Specify modes in which RC loss is ignored and the failsafe action not triggered.</english>
+      <chinese>选择忽略遥控信号丢失的模式。此位掩码只列出该固件公开的模式例外。</chinese>
+      <options>0 31
+bit 0: Mission
+bit 1: Hold
+bit 2: Offboard</options>
+    </param>
+    <param name="HTE_HT_ERR_INIT" recordSha256="c1b10af6e9277cb15522c06733d7e63e1eb5cc6e311317903dff02e754dd0213" units="normalized_thrust">
+      <english>Sets the number of standard deviations used by the innovation consistency test.</english>
+      <chinese>悬停推力估计的初始标准差，以归一化推力表示，用于初始化估计器。原文误写为新息一致性检验。</chinese>
+      <options>0.0 1.0</options>
+    </param>
+    <param name="NAV_RCL_ACT" recordSha256="1e0239625d0ef5883a4ec4d727318ccc659767557f84ba635e7e52e696bd22ef" units="">
+      <english>The RC loss failsafe will only be entered after a timeout, set by COM_RC_LOSS_T in seconds. If RC input checks have been disabled by setting the COM_RC_IN_MODE param it will not be triggered.</english>
+      <chinese>选择遥控信号丢失后的失效保护动作。遥控信号丢失达到 COM_RC_LOSS_T 指定的等待时间后才触发。通过 COM_RC_IN_MODE 禁用遥控输入检查时，此失效保护不触发。</chinese>
+      <options>1 6
+1: Hold mode
+2: Return mode
+3: Land mode
+5: Terminate
+6: Lockdown</options>
+    </param>
+    <param name="GND_L1_PERIOD" recordSha256="213a7be7855f116ffddf104aa5226d7eb483a0a526d5c7d963fc80878d8c5f0e" units="m">
+      <english>This is the L1 distance and defines the tracking point ahead of the rover it's following. Use values around 2-5m for a 0.3m wheel base. Tuning instructions: Shorten slowly during tuning until response is sharp without oscillation.</english>
+      <chinese>L1 跟踪周期。固定源码按秒读取该周期，并用它计算车辆前方的跟踪距离。原说明将周期写成距离，示例也采用距离单位。</chinese>
+      <options>0.5 50.0</options>
+    </param>
+    <param name="FD_FAIL_P" recordSha256="7edd2452163c257ecae003f3295f0ca2008d8fd6c1d6a239c6a3eda350f55b5f" units="deg">
+      <english>Maximum pitch angle before FailureDetector triggers the attitude_failure flag. The flag triggers flight termination (if @CBRK_FLIGHTTERM = 0), which sets outputs to their failsafe values. On takeoff the flag triggers lockdown (irrespective of @CBRK_FLIGHTTERM), which disarms motors but does not set outputs to failsafe values. Setting this parameter to 0 disables the check</english>
+      <chinese>故障检测器触发姿态异常标志 attitude_failure 的最大俯仰角。飞行中该标志可触发飞行终止并采用失效保护输出。起飞阶段触发锁定和上锁。原说明中的零值代表跳过此轴检查。</chinese>
+      <options>60 180</options>
+    </param>
+    <param name="FD_FAIL_R" recordSha256="5a5c47dbe1d48949972139710a69fc5abc2b95205fcb61797d6965118ad3e470" units="deg">
+      <english>Maximum roll angle before FailureDetector triggers the attitude_failure flag. The flag triggers flight termination (if @CBRK_FLIGHTTERM = 0), which sets outputs to their failsafe values. On takeoff the flag triggers lockdown (irrespective of @CBRK_FLIGHTTERM), which disarms motors but does not set outputs to failsafe values. Setting this parameter to 0 disables the check</english>
+      <chinese>故障检测器触发姿态异常标志 attitude_failure 的最大横滚角。飞行中该标志可触发飞行终止并采用失效保护输出。起飞阶段触发锁定和上锁。原说明中的零值代表跳过此轴检查。</chinese>
+      <options>60 180</options>
+    </param>
+    <param name="COM_ARM_SWISBTN" recordSha256="869142a08f257c88b7771868a0f014ef8b76b23a87da251206fc3d8035743eae" units="">
+      <english>0: Arming/disarming triggers on switch transition. 1: Arming/disarming triggers when holding the momentary button down for COM_RC_ARM_HYST like the stick gesture.</english>
+      <chinese>选择用遥控开关切换触发解锁／上锁（0），或用瞬时按钮按住 COM_RC_ARM_HYST 所设时长后触发（1）。</chinese>
+      <options />
+    </param>
+    <param name="DSHOT_3D_ENABLE" recordSha256="445320551633bb4884940d42aaad04fe199f4558477423468f5fff974e24ead8" units="">
+      <english>WARNING: ESC must be configured for 3D mode, and DSHOT_MIN set to 0. This splits the throttle ranges in two. Direction 1) 48 is the slowest, 1047 is the fastest. Direction 2) 1049 is the slowest, 2047 is the fastest. When mixer outputs 1000 or value inside DSHOT 3D deadband, DShot 0 is sent.</english>
+      <chinese>双向 DShot 模式。电调必须支持并配置为 3D，且 DSHOT_MIN 为 0。方向 1 的低、高端分别为 48 和 1047，方向 2 分别为 1049 和 2047。原说明给出了输出中点及死区条件。</chinese>
+      <options />
+    </param>
+    <param name="FD_ESCS_EN" recordSha256="d594b5aae98ae4af8304810c369fc1b1cc520bfcca6ce5e7a17f559b9c129e29" units="">
+      <english>If enabled, failure detector will verify that all the ESCs have successfully armed when the vehicle has transitioned to the armed state. Timeout for receiving an acknowledgement from the ESCs is 0.3s, if no feedback is received the failure detector will auto disarm the vehicle.</english>
+      <chinese>启用后，故障检测器在解锁状态下检查是否所有电调都已确认解锁。连续 0.3 秒未确认全部电调解锁时，触发电调解锁故障。</chinese>
+      <options />
+    </param>
+    <param name="FD_EXT_ATS_EN" recordSha256="ce5a3974c3be99f99056114d4248b3969f3b2920ec8699b0bc72f2119e43a00e" units="">
+      <english>Enabled on either AUX5 or MAIN5 depending on board. External ATS is required by ASTM F3322-18.</english>
+      <chinese>启用外部自动触发系统（ATS）的监测。原说明指出，根据板卡使用 AUX5 或 MAIN5，并引用 ASTM F3322-18 对外部 ATS 的要求。</chinese>
+      <options />
+    </param>
+    <param name="MAV_FWDEXTSP" recordSha256="7e48eed3b7911ecaae6a8f7d69be3cf812d4296482a7915371630b27326eeda2" units="">
+      <english>If set to 1 incoming external setpoint messages will be directly forwarded to the controllers if in offboard control mode</english>
+      <chinese>设为 1 且当前处于机外控制模式时，将收到的外部设定值消息转交给控制器。</chinese>
+      <options />
+    </param>
+    <param name="MAV_USEHILGPS" recordSha256="fdd2d1d8c6c2d3e1e7a718f56fcc210b744934bf4fbcb3706fa2f5aecac9e9e2" units="">
+      <english>If set to 1 incoming HIL GPS messages are parsed.</english>
+      <chinese>启用后解析收到的 HIL GPS 仿真消息。原定义使用 1 表示启用。</chinese>
+      <options />
+    </param>
+    <param name="SYS_BL_UPDATE" recordSha256="f97235a80a18040a7dadadd26467ca9f3e41363856d2c5e5ecbc34ad9bf2e113" units="">
+      <english>If enabled, update the bootloader on the next boot. WARNING: do not cut the power during an update process, otherwise you will have to recover using some alternative method (e.g. JTAG). Instructions: - Insert an SD card - Enable this parameter - Reboot the board (plug the power or send a reboot command) - Wait until the board comes back up (or at least 2 minutes) - If it does not come back, check the file bootlog.txt on the SD card</english>
+      <chinese>启用后，在下次启动时更新引导程序。更新期间须保持供电。具体操作和恢复方式见原说明。</chinese>
+      <options />
+    </param>
+    <param name="SYS_HAS_BARO" recordSha256="f2e3c55536dec79bb7571e023e6afeb81725c6eee922ea123a268b510b4f16dd" units="">
+      <english>Disable this if the board has no barometer, such as some of the Omnibus F4 SD variants. If disabled, the preflight checks will not check for the presence of a barometer.</english>
+      <chinese>标识飞控板是否配备气压计。若板卡无气压计，例如某些 Omnibus F4 SD 型号，则飞行前检查按无气压计的硬件配置处理。</chinese>
+      <options />
+    </param>
+    <param name="SYS_HAS_GPS" recordSha256="7dccf25d666cf38d65e11cfed82059cbfe49e0e5aa332491e7bae627f042e29f" units="">
+      <english>Disable this if the system has no GPS. If disabled, the sensors hub will not process sensor_gps, and GPS will not be available for the rest of the system.</english>
+      <chinese>标识系统是否配备 GPS。禁用时传感器中枢不处理 sensor_gps，系统无法使用 GPS。</chinese>
       <options />
     </param>
   </release>
@@ -264715,6 +265481,81 @@ bit 10: Mavlink tunnel message logging</options>
 1: Enabled
 2: Disabled during VTOL fast forward flight</options>
     </param>
+    <param name="COM_LOW_BAT_ACT" recordSha256="bd2a61d20111e1378cdfc31b41da4f86e2e10bf7459d3c0d44e8ae0e57931cd8" units="">
+      <english>Action the system takes at critical battery. See also BAT_CRIT_THR and BAT_EMERGEN_THR for definition of battery states.</english>
+      <chinese>电池达到严重低电量或紧急低电量状态时，系统根据所选模式采取相应动作。电池状态门限见 BAT_CRIT_THR 和 BAT_EMERGEN_THR。</chinese>
+      <options>0: Warning
+2: Land mode
+3: Return at critical level, land at emergency level</options>
+    </param>
+    <param name="COM_RCL_EXCEPT" recordSha256="a568dbea8e0ba067df0b5e4e6d0dd2148227fd13636389ee075f88a61e6ecea4" units="">
+      <english>Specify modes in which RC loss is ignored and the failsafe action not triggered.</english>
+      <chinese>选择忽略遥控信号丢失的模式。此位掩码只列出该固件公开的模式例外。</chinese>
+      <options>0 31
+bit 0: Mission
+bit 1: Hold
+bit 2: Offboard</options>
+    </param>
+    <param name="HTE_HT_ERR_INIT" recordSha256="c1b10af6e9277cb15522c06733d7e63e1eb5cc6e311317903dff02e754dd0213" units="normalized_thrust">
+      <english>Sets the number of standard deviations used by the innovation consistency test.</english>
+      <chinese>悬停推力估计的初始标准差，以归一化推力表示，用于初始化估计器。原文误写为新息一致性检验。</chinese>
+      <options>0.0 1.0</options>
+    </param>
+    <param name="NAV_RCL_ACT" recordSha256="267a2fbe5ab904e1a5e43f4fb68a78dac591ceef3a04f68cab1be62c61c97a2f" units="">
+      <english>The RC loss failsafe will only be entered after a timeout, set by COM_RC_LOSS_T in seconds. If RC input checks have been disabled by setting the COM_RC_IN_MODE param it will not be triggered.</english>
+      <chinese>选择遥控信号丢失后的失效保护动作。遥控信号丢失达到 COM_RC_LOSS_T 指定的等待时间后才触发。通过 COM_RC_IN_MODE 禁用遥控输入检查时，此失效保护不触发。</chinese>
+      <options>1 6
+1: Hold mode
+2: Return mode
+3: Land mode
+5: Terminate
+6: Disarm</options>
+    </param>
+    <param name="GND_L1_PERIOD" recordSha256="213a7be7855f116ffddf104aa5226d7eb483a0a526d5c7d963fc80878d8c5f0e" units="m">
+      <english>This is the L1 distance and defines the tracking point ahead of the rover it's following. Use values around 2-5m for a 0.3m wheel base. Tuning instructions: Shorten slowly during tuning until response is sharp without oscillation.</english>
+      <chinese>L1 跟踪周期。固定源码按秒读取该周期，并用它计算车辆前方的跟踪距离。原说明将周期写成距离，示例也采用距离单位。</chinese>
+      <options>0.5 50.0</options>
+    </param>
+    <param name="NPFG_UB_PERIOD" recordSha256="e440ab2a6ed50061d74c992d4514f2c79271632ac26e64aff995dd59334d1145" units="">
+      <english>Adapts period to maintain track keeping in variable winds and path curvature.</english>
+      <chinese>启用周期上限调节，使固定翼在风况和航迹曲率变化时保持航迹跟踪。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SDLOG_KEY" recordSha256="ab4ae312c7adb8d46e3d0307ebe8add95fc0bfd328ba0a39942b7832bd9d791a" units="">
+      <english>Selects the key in keystore, used for encrypting the log. When using a symmetric encryption algorithm, the key is generated at logging start and kept stored in this index. For symmetric algorithms, the key is volatile and valid only for the duration of logging. The key is stored in encrypted format on the sdcard alongside the logfile, using an RSA2048 key defined by the SDLOG_EXCHANGE_KEY</english>
+      <chinese>用于日志加密的密钥库索引。使用对称算法时，在日志开始时生成密钥并存入所选索引，仅对当前记录有效。该密钥由 SDLOG_EXCH_KEY 所指的 RSA2048 密钥加密后随日志保存在 SD 卡。原文将键名误写为 SDLOG_EXCHANGE_KEY。</chinese>
+      <options>0 255</options>
+    </param>
+    <param name="LNDFW_VEL_XY_MAX" recordSha256="27449239590ced5cbe36102086efee0716437175023a39f23b18c8d21888ce94" units="m/s">
+      <english>Maximum horizontal velocity allowed in the landed state. A factor of 0.7 is applied in case of airspeed-less flying (either because no sensor is present or sensor data got invalid in flight).</english>
+      <chinese>判定为已着陆状态时允许的最大水平速度。没有安装空速传感器或飞行中空速数据失效时，此阈值乘以 0.7。</chinese>
+      <options>0.5 10.0</options>
+    </param>
+    <param name="ASPD_DO_CHECKS" recordSha256="d6ba3204305415f687e32101ab8ebc6da96e7fd84fef5ddeadbaa6f2b24a9b83" units="">
+      <english>Controls which checks are run to check airspeed data for validity. Only applied if ASPD_PRIMARY &gt; 0.</english>
+      <chinese>选择判断空速数据有效性时使用的检查项。仅在 ASPD_PRIMARY &gt; 0 时应用。</chinese>
+      <options>0 15
+bit 0: Only data missing check (triggers if more than 1s no data)
+bit 1: Data stuck (triggers if data is exactly constant for 2s in FW mode)
+bit 2: Innovation check (see ASPD_FS_INNOV)
+bit 3: Load factor check (triggers if measurement is below stall speed)</options>
+    </param>
+    <param name="FD_ACT_MOT_C2T" recordSha256="ae866e4a53ee10dba6830323a51adce1af231fe9b299960753bbc9b671c75c22" units="A/%">
+      <english>Motor failure triggers only below this current value</english>
+      <chinese>电机故障检测的电流与油门比值阈值。检测器比较电调电流与当前油门乘以此阈值所得的电流。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MPC_Z_VEL_MAX_DN" recordSha256="232972316f9efbdb1973f5c0f1675edb5b7d211456b193646f919764a8ee9415" units="m/s">
+      <english>Absolute maximum for all climb rate controlled modes. In manually piloted modes full stick deflection commands this velocity. For default autonomous velocity see MPC_Z_V_AUTO_UP</english>
+      <chinese>升降速度控制模式的下降速度绝对上限。手动模式下，摇杆的最大下降行程对应此速度。自动下降速度参见 MPC_Z_V_AUTO_DN。原文误引用 MPC_Z_V_AUTO_UP。</chinese>
+      <options>0.5 4.0</options>
+    </param>
+    <param name="EKF2_RNG_A_HMAX" recordSha256="b661cfc34c81537cbaa129f5e601ced649f19fb9fcfdb524542cbcece4553097" units="m">
+      <english>If the vehicle absolute altitude exceeds this value then the estimator will not fuse range measurements to estimate its height. This only applies when conditional range aid mode is activated (EKF2_RNG_CTRL = 1).</english>
+      <chinese>条件式测距辅助允许的最大离地高度。超过此高度时不融合测距数据来估计高度。仅在条件式测距辅助模式启用时适用（EKF2_RNG_CTRL = 1）。</chinese>
+      <options>1.0 10.0</options>
+    </param>
   </release>
   <release tag="v1.15.0" git="30e763b6780061d70a14894e3e8b06e6a656f9b8" target="px4_fmu-v6x_default" versionCode="17760511" vendorId="12677" productId="53" boardVersion="53" generalCrc="3585568916" parameterCrc="2134723142" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.15.0/px4_fmu-v6x_default.px4" metadataSha256="7140eed80abd57301e4727fdcd235152e84fd9191301b6add9466d396df4181e">
     <param name="PWM_AUX_DIS1" recordSha256="58b9328c2f324fe5f7a814db72d817cfaa264ee4d51bab99bd7caf68352d7f63" units="">
@@ -278564,6 +279405,76 @@ bit 10: Mavlink tunnel message logging</options>
 0: Disabled
 1: Enabled
 2: Disabled during VTOL fast forward flight</options>
+    </param>
+    <param name="COM_LOW_BAT_ACT" recordSha256="bd2a61d20111e1378cdfc31b41da4f86e2e10bf7459d3c0d44e8ae0e57931cd8" units="">
+      <english>Action the system takes at critical battery. See also BAT_CRIT_THR and BAT_EMERGEN_THR for definition of battery states.</english>
+      <chinese>电池达到严重低电量或紧急低电量状态时，系统根据所选模式采取相应动作。电池状态门限见 BAT_CRIT_THR 和 BAT_EMERGEN_THR。</chinese>
+      <options>0: Warning
+2: Land mode
+3: Return at critical level, land at emergency level</options>
+    </param>
+    <param name="COM_RCL_EXCEPT" recordSha256="a568dbea8e0ba067df0b5e4e6d0dd2148227fd13636389ee075f88a61e6ecea4" units="">
+      <english>Specify modes in which RC loss is ignored and the failsafe action not triggered.</english>
+      <chinese>选择忽略遥控信号丢失的模式。此位掩码只列出该固件公开的模式例外。</chinese>
+      <options>0 31
+bit 0: Mission
+bit 1: Hold
+bit 2: Offboard</options>
+    </param>
+    <param name="HTE_HT_ERR_INIT" recordSha256="c1b10af6e9277cb15522c06733d7e63e1eb5cc6e311317903dff02e754dd0213" units="normalized_thrust">
+      <english>Sets the number of standard deviations used by the innovation consistency test.</english>
+      <chinese>悬停推力估计的初始标准差，以归一化推力表示，用于初始化估计器。原文误写为新息一致性检验。</chinese>
+      <options>0.0 1.0</options>
+    </param>
+    <param name="NAV_RCL_ACT" recordSha256="267a2fbe5ab904e1a5e43f4fb68a78dac591ceef3a04f68cab1be62c61c97a2f" units="">
+      <english>The RC loss failsafe will only be entered after a timeout, set by COM_RC_LOSS_T in seconds. If RC input checks have been disabled by setting the COM_RC_IN_MODE param it will not be triggered.</english>
+      <chinese>选择遥控信号丢失后的失效保护动作。遥控信号丢失达到 COM_RC_LOSS_T 指定的等待时间后才触发。通过 COM_RC_IN_MODE 禁用遥控输入检查时，此失效保护不触发。</chinese>
+      <options>1 6
+1: Hold mode
+2: Return mode
+3: Land mode
+5: Terminate
+6: Disarm</options>
+    </param>
+    <param name="NPFG_UB_PERIOD" recordSha256="e440ab2a6ed50061d74c992d4514f2c79271632ac26e64aff995dd59334d1145" units="">
+      <english>Adapts period to maintain track keeping in variable winds and path curvature.</english>
+      <chinese>启用周期上限调节，使固定翼在风况和航迹曲率变化时保持航迹跟踪。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SDLOG_KEY" recordSha256="ab4ae312c7adb8d46e3d0307ebe8add95fc0bfd328ba0a39942b7832bd9d791a" units="">
+      <english>Selects the key in keystore, used for encrypting the log. When using a symmetric encryption algorithm, the key is generated at logging start and kept stored in this index. For symmetric algorithms, the key is volatile and valid only for the duration of logging. The key is stored in encrypted format on the sdcard alongside the logfile, using an RSA2048 key defined by the SDLOG_EXCHANGE_KEY</english>
+      <chinese>用于日志加密的密钥库索引。使用对称算法时，在日志开始时生成密钥并存入所选索引，仅对当前记录有效。该密钥由 SDLOG_EXCH_KEY 所指的 RSA2048 密钥加密后随日志保存在 SD 卡。原文将键名误写为 SDLOG_EXCHANGE_KEY。</chinese>
+      <options>0 255</options>
+    </param>
+    <param name="LNDFW_VEL_XY_MAX" recordSha256="27449239590ced5cbe36102086efee0716437175023a39f23b18c8d21888ce94" units="m/s">
+      <english>Maximum horizontal velocity allowed in the landed state. A factor of 0.7 is applied in case of airspeed-less flying (either because no sensor is present or sensor data got invalid in flight).</english>
+      <chinese>判定为已着陆状态时允许的最大水平速度。没有安装空速传感器或飞行中空速数据失效时，此阈值乘以 0.7。</chinese>
+      <options>0.5 10.0</options>
+    </param>
+    <param name="ASPD_DO_CHECKS" recordSha256="d6ba3204305415f687e32101ab8ebc6da96e7fd84fef5ddeadbaa6f2b24a9b83" units="">
+      <english>Controls which checks are run to check airspeed data for validity. Only applied if ASPD_PRIMARY &gt; 0.</english>
+      <chinese>选择判断空速数据有效性时使用的检查项。仅在 ASPD_PRIMARY &gt; 0 时应用。</chinese>
+      <options>0 15
+bit 0: Only data missing check (triggers if more than 1s no data)
+bit 1: Data stuck (triggers if data is exactly constant for 2s in FW mode)
+bit 2: Innovation check (see ASPD_FS_INNOV)
+bit 3: Load factor check (triggers if measurement is below stall speed)</options>
+    </param>
+    <param name="FD_ACT_MOT_C2T" recordSha256="ae866e4a53ee10dba6830323a51adce1af231fe9b299960753bbc9b671c75c22" units="A/%">
+      <english>Motor failure triggers only below this current value</english>
+      <chinese>电机故障检测的电流与油门比值阈值。检测器比较电调电流与当前油门乘以此阈值所得的电流。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MPC_Z_VEL_MAX_DN" recordSha256="232972316f9efbdb1973f5c0f1675edb5b7d211456b193646f919764a8ee9415" units="m/s">
+      <english>Absolute maximum for all climb rate controlled modes. In manually piloted modes full stick deflection commands this velocity. For default autonomous velocity see MPC_Z_V_AUTO_UP</english>
+      <chinese>升降速度控制模式的下降速度绝对上限。手动模式下，摇杆的最大下降行程对应此速度。自动下降速度参见 MPC_Z_V_AUTO_DN。原文误引用 MPC_Z_V_AUTO_UP。</chinese>
+      <options>0.5 4.0</options>
+    </param>
+    <param name="EKF2_RNG_A_HMAX" recordSha256="b661cfc34c81537cbaa129f5e601ced649f19fb9fcfdb524542cbcece4553097" units="m">
+      <english>If the vehicle absolute altitude exceeds this value then the estimator will not fuse range measurements to estimate its height. This only applies when conditional range aid mode is activated (EKF2_RNG_CTRL = 1).</english>
+      <chinese>条件式测距辅助允许的最大离地高度。超过此高度时不融合测距数据来估计高度。仅在条件式测距辅助模式启用时适用（EKF2_RNG_CTRL = 1）。</chinese>
+      <options>1.0 10.0</options>
     </param>
   </release>
 </px4ParameterDescriptions>

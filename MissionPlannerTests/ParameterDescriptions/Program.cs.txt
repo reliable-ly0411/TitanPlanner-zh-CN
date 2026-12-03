@@ -4293,8 +4293,21 @@ internal static class Program
             var expectedRunwayOptions = build.Item1 == 17564671u ? "" : "0: Disabled\n1: Enabled";
             Check(runway.SearchText.Contains("使用起落架") && runway.Options == expectedRunwayOptions,
                 "identical launch documentation preserves the older firmware's published choices");
-            Check(old.Present("COM_RCL_EXCEPT", true) == null && old.Present("RC_CHAN_CNT", true) == null,
-                "a legacy record with unverified consumer semantics still falls back");
+            var hoverError = old.Present("HTE_HT_ERR_INIT", true);
+            Check(hoverError.SearchText.Contains("初始标准差") && hoverError.Units == "normalized_thrust" &&
+                old.Present("HTE_HT_ERR_INIT", false).Description.Contains("innovation consistency test"),
+                "historical hover estimator note keeps official text and describes its source consumer");
+            var roverPeriod = old.Present("GND_L1_PERIOD", true);
+            Check(roverPeriod.SearchText.Contains("固定源码按秒读取") && roverPeriod.Units == "m" &&
+                roverPeriod.Options == "0.5 50.0", "Rover keeps published unit and limits alongside its actual time semantics");
+            var radioException = old.Present("COM_RCL_EXCEPT", true);
+            Check(radioException.SearchText.Contains("忽略遥控信号丢失") &&
+                radioException.Options == "0 31\nbit 0: Mission\nbit 1: Hold\nbit 2: Offboard" &&
+                old.Present("NAV_RCL_ACT", true).Options.Contains("6: Lockdown"),
+                "historical manual loss help retains its native mask and action enum");
+            Check(old.Present("RC_CHAN_CNT", true) == null &&
+                (old.Present("CBRK_USB_CHK", true) == null) == board112,
+                "unverified legacy consumers and reboot differences do not inherit a translation");
         }
         var rc2 = catalog.Identify(0x011001c0, new byte[] { 0, 0, 0, 0x79, 0x12, 0x20, 0xcb, 0x94 }, 12677,
             53, 53, uri, 2464412558);
@@ -4308,6 +4321,14 @@ internal static class Program
         var callsign = rc2.Present("ADSB_CALLSIGN_1", true);
         Check(callsign.SearchText.Contains("呼号的前 4 个字符") && rc2.Present("ADSB_CALLSIGN_1", false).Description.Contains("1347957792"),
             "reused transponder help retains the exact source example");
+        var rangeAidRc = rc2.Present("EKF2_RNG_A_HMAX", true);
+        var gpsZ = rc2.Present("EKF2_GPS_POS_Z", true);
+        Check(rangeAidRc.SearchText.Contains("最大离地高度") && rangeAidRc.Options == "1.0 10.0" &&
+            gpsZ.SearchText.Contains("向下为正") && rc2.Present("EKF2_GPS_POS_Z", false).Description.Contains("Forward axis"),
+            "fixed RC2 range and position consumers disambiguate two incorrect English descriptions");
+        Check(rc2.Present("SDLOG_KEY", true).SearchText.Contains("SDLOG_EXCH_KEY") &&
+            rc2.Present("SDLOG_KEY", false).Description.Contains("SDLOG_EXCHANGE_KEY"),
+            "logger help preserves original English while referencing the key from the actual source");
         var algorithm = rc2.Present("SDLOG_ALGORITHM", true);
         Check(algorithm.SearchText.Contains("选择日志文件加密算法") &&
             algorithm.Options == "0: Disabled\n2: XChaCha20",
