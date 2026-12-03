@@ -141,7 +141,7 @@ namespace MissionPlanner.Controls
                 row.Cells[Min.Index].Value = parameter.min_value.GetValue();
                 row.Cells[Max.Index].Value = parameter.max_value.GetValue();
                 row.Cells[Default.Index].Value = parameter.default_value.GetValue();
-                if (descriptions != null && parameter.value.uavcan_protocol_param_Value_Type ==
+                if (descriptions != null && parameter.value.uavcan_protocol_param_Value_type ==
                     DroneCanParameterValueType.UAVCAN_PROTOCOL_PARAM_VALUE_TYPE_INTEGER_VALUE)
                     row.Cells[Command.Index].ToolTipText = descriptions.Describe(value) ?? "";
                 var fav_params = Settings.Instance.GetList("fav_params");
