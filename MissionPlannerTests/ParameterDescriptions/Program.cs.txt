@@ -4141,6 +4141,13 @@ internal static class Program
                 threshold.Units == "norm", "reused threshold wording keeps the target range and original unit");
             Check(port.Options == "0: Disabled\n101: TELEM 1\n102: TELEM 2\n103: TELEM 3\n201: GPS 1\n202: GPS 2\n1000: Ethernet" &&
                 port.SearchText.Contains("运行 MAVLink 的串口"), "reused port wording keeps only the target's published enum");
+            var camera = old.Present("TRIG_INTERFACE", true);
+            var wheelGain = old.Present("FW_WR_I", true);
+            Check(camera.SearchText.Contains("选择相机触发接口") &&
+                camera.Options.Contains("3: MAVLink (forward via MAV_CMD_IMAGE_START_CAPTURE)"),
+                "camera help retains the older firmware's native interface label");
+            Check(wheelGain.SearchText.Contains("稳态误差") && wheelGain.Options == "0.005 0.5",
+                "shared wheel-gain wording retains the older firmware's distinct range");
             Check(old.Present("COM_RCL_EXCEPT", true) == null && old.Present("RC_CHAN_CNT", true) == null,
                 "a legacy record with unverified consumer semantics still falls back");
         }
@@ -4149,6 +4156,10 @@ internal static class Program
         var can = rc2.Present("UAVCAN_BITRATE", true);
         Check(can.SearchText.Contains("CAN 总线比特率") && can.Units == "bit/s" && can.Options == "20000 1000000",
             "exact RC2 record now receives the audited source description");
+        var algorithm = rc2.Present("SDLOG_ALGORITHM", true);
+        Check(algorithm.SearchText.Contains("选择日志文件加密算法") &&
+            algorithm.Options == "0: Disabled\n2: XChaCha20",
+            "RC2 logging note keeps the official choices for its actual build");
     }
 
     private static void CheckPx4Official1150Help()
