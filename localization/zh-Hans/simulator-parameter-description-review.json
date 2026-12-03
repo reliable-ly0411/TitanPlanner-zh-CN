@@ -46408,6 +46408,4028 @@
           "recordSha256": "4f28ed78f1c903a90be24fded51262a1fd1a2287cd2e418afe5ce7462756df17"
         }
       ]
+    },
+    {
+      "groupId": 688,
+      "englishSha256": "78d060a0d2edee314e6501423e59889be04823c3c06ef9941b268e4d89695d35",
+      "chinese": "分配给此遥控通道的功能。",
+      "fromOfficialSource": true,
+      "residualReviewId": 1,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC10_",
+          "key": "RC10_OPTION",
+          "recordSha256": "4771f2d72bbcc222eaa4c6ac55ef2d1427ca5d60536b020daa959f94225bea8f"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC11_",
+          "key": "RC11_OPTION",
+          "recordSha256": "0dfe6a20bf9dbd5b47f20c3879d023c9e39b3df4b541eff2082d0e08ee0bb106"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC12_",
+          "key": "RC12_OPTION",
+          "recordSha256": "31722132653d1ffa41167a08f5625502a7e30cac56bd6c752bf046da00ca24c4"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC13_",
+          "key": "RC13_OPTION",
+          "recordSha256": "5513d35cf522e6be2777a1daad105e1e81d14bae6eba28778734515be2c33d69"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC14_",
+          "key": "RC14_OPTION",
+          "recordSha256": "6c2c1ecfba306625920254e7da6327d7ef8959ab1bf2b10c4dee619c02197356"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC15_",
+          "key": "RC15_OPTION",
+          "recordSha256": "7ab959e854df9f907ec4e5e896b0658acc3769bff144f26ea296e945b34485ae"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC16_",
+          "key": "RC16_OPTION",
+          "recordSha256": "7eafe0a734455ca292c122302e4017a693dc187ab2ce4e2551692fdbf7d89f7b"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC1_",
+          "key": "RC1_OPTION",
+          "recordSha256": "cb8366fdf1301427822f0c320c2e60d6b57ad446efe405d279847cd3faf9e2db"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC2_",
+          "key": "RC2_OPTION",
+          "recordSha256": "11cf63ab00930ddb92a48f63697c5c8cb38c68df0d1b081cbbaa0e68533057f2"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC3_",
+          "key": "RC3_OPTION",
+          "recordSha256": "d7a2000220ec64d6aade6975660db455f710cc0882bf9cb4fea66bfeb26c2b85"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC4_",
+          "key": "RC4_OPTION",
+          "recordSha256": "ab6388215ad7ea6442b0b1bfe75f4b30856f269be2925037855f6c594589568c"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC5_",
+          "key": "RC5_OPTION",
+          "recordSha256": "d6e8cae3d62a1eca335aecd40d5597bb435ef538bfa45ed809dcfea21bb510e3"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC6_",
+          "key": "RC6_OPTION",
+          "recordSha256": "628a9c09c131a5b2be88ab22a9018a521c1ff0f35408789c15b1ed6da2dd6dc6"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC7_",
+          "key": "RC7_OPTION",
+          "recordSha256": "b8171d4e7675e00a2e6df3ff7493bf1a371989b5c008b19eef4ea2d8a1622e4b"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC8_",
+          "key": "RC8_OPTION",
+          "recordSha256": "0fc21125d63e3528bf69d4f6d253eb582b1115aeb2288c7dbb796675492a50b0"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC9_",
+          "key": "RC9_OPTION",
+          "recordSha256": "de5873a2d13481d36ae9d51952887c240b113ebf0d3765485eb7e89daddf377c"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC10_",
+          "key": "RC10_OPTION",
+          "recordSha256": "43c828c7fe1fa83b1130c8689ab59cb76fbc08e2a78cbead1c9b2970e6412584"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC11_",
+          "key": "RC11_OPTION",
+          "recordSha256": "f232c5de2c2948336036482cf855a17bd490ffa4d75a60ca7f7af589b267ffcd"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC12_",
+          "key": "RC12_OPTION",
+          "recordSha256": "751af56c1056335fdb692746f1fdb83e8808b74d4891a848fd052fa886726078"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC13_",
+          "key": "RC13_OPTION",
+          "recordSha256": "2f13c45cab16d6fa3ac55f4554a5ea76bfd5b66a145015eb01047605fd750d80"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC14_",
+          "key": "RC14_OPTION",
+          "recordSha256": "2c0e7ccf0490be2985a6c823b0d61f5adc9e30a61f53a6ebdc0ce898b5254ec1"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC15_",
+          "key": "RC15_OPTION",
+          "recordSha256": "5f9e04f574acfbdfa2662be2daf44f25bfb46a14cab3d0c5418434dc681afbf3"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC16_",
+          "key": "RC16_OPTION",
+          "recordSha256": "b3e6c9f989f915a1b9d81e9f1a0abe7373cc376d904c1a7b0b73f5abeed29804"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC1_",
+          "key": "RC1_OPTION",
+          "recordSha256": "b63b8769cf97490379a09feeae92b76094d45128d95a541d7611e7d24008ef7c"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC2_",
+          "key": "RC2_OPTION",
+          "recordSha256": "a5a262ba6bb4ddc93e021ba4e1876a3057b99a2e67cec72c18ddf0e78a911a5b"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC3_",
+          "key": "RC3_OPTION",
+          "recordSha256": "b385959ad729f3d1e3d5507b4e6bd6efcc4d79698d1900477c1c75b9f849f209"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC4_",
+          "key": "RC4_OPTION",
+          "recordSha256": "3b4de2ae5573896a19625f431451f33edce6c3c07bf4a7e59e9e309f1d3fbc37"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC5_",
+          "key": "RC5_OPTION",
+          "recordSha256": "2892a955619071f032fec5c319660693f6c44b1f32063d9d54ffbf71a95450a0"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC6_",
+          "key": "RC6_OPTION",
+          "recordSha256": "feb5f8439bd4724976e401e0f9ea1e347956339aaba6b47fdc4270a9454c74a3"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC7_",
+          "key": "RC7_OPTION",
+          "recordSha256": "9de7d79e48fcd7c4ccb7cf25e97c11bdb8f9294d56352c70008d9d45c9ea65ec"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC8_",
+          "key": "RC8_OPTION",
+          "recordSha256": "fff46ebb5cd40ec794b51a3076c643c1d39f3394511f33d688ab075b88dd5211"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC9_",
+          "key": "RC9_OPTION",
+          "recordSha256": "9cb43acfb366da9362805a3e63687041694ee5ed28fafd9c340e28c081e6cc1f"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC10_",
+          "key": "RC10_OPTION",
+          "recordSha256": "a7ec148631202e6790e2aea04592da9b3aff3b340d260ced253d66e4cb438dd3"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC11_",
+          "key": "RC11_OPTION",
+          "recordSha256": "56a9c9698a852b3c738f037568c33134e82f8b8e341030b0e6e03fcc5b128e9e"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC12_",
+          "key": "RC12_OPTION",
+          "recordSha256": "84be9cd54377f1af7882d177f3470cd5fb01516083d37ed22eca7fbb0a604dcb"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC13_",
+          "key": "RC13_OPTION",
+          "recordSha256": "f33274c0c3a4a15a174a0315aab03214f64523e054832295e334d34de4e45492"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC14_",
+          "key": "RC14_OPTION",
+          "recordSha256": "15951b4c96a0581d5c02fa7b9cc5a3325d1c36629776c5cfa569dac483567041"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC15_",
+          "key": "RC15_OPTION",
+          "recordSha256": "f1de1e1d99765a31f993a40c3962981b589891c540abf8c3cf0939128a1562a8"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC16_",
+          "key": "RC16_OPTION",
+          "recordSha256": "3fc26d1dde54dd76b4fad303d2118c0da8a3d3c106e142ec82a83fea6ddcabd4"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC1_",
+          "key": "RC1_OPTION",
+          "recordSha256": "447a7cc5946e7eefac3c1f96584baf23411880309607f638a23ee201b797a787"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC2_",
+          "key": "RC2_OPTION",
+          "recordSha256": "7dd254523657b6d0471855992c6c4436ef2b2329ffdc3a20a3a96f18daa1524f"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC3_",
+          "key": "RC3_OPTION",
+          "recordSha256": "f663b3ba9880aa27fcce457b8f760f8eba5b77e29d42a799076ca0909a7adce9"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC4_",
+          "key": "RC4_OPTION",
+          "recordSha256": "cf1b56b8b74a2ae94486de0efc351a4bda1de427629f5935733ecd41c0fd0233"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC5_",
+          "key": "RC5_OPTION",
+          "recordSha256": "472ca175c55835dd14e7934b826026df41d9eae8b20d4fbd6129416921e65613"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC6_",
+          "key": "RC6_OPTION",
+          "recordSha256": "dcb8a221bd7850feb9c8a39e218bfebf172761bf61f25e63beed31611edfa862"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC7_",
+          "key": "RC7_OPTION",
+          "recordSha256": "e0aa91454f38d378600b625ded0f17d2c20e0d3094dd49348df438d5313590f7"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC8_",
+          "key": "RC8_OPTION",
+          "recordSha256": "9dbafa30486c135b96001b6151c7ad085500630232d35f2a0e4a9fe95c2ad43a"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC9_",
+          "key": "RC9_OPTION",
+          "recordSha256": "e938889d5a4fab30874a1c20f44e78154c79098fe5c6319572af45ee9e7ddf25"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC10_",
+          "key": "RC10_OPTION",
+          "recordSha256": "4771f2d72bbcc222eaa4c6ac55ef2d1427ca5d60536b020daa959f94225bea8f"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC11_",
+          "key": "RC11_OPTION",
+          "recordSha256": "0dfe6a20bf9dbd5b47f20c3879d023c9e39b3df4b541eff2082d0e08ee0bb106"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC12_",
+          "key": "RC12_OPTION",
+          "recordSha256": "31722132653d1ffa41167a08f5625502a7e30cac56bd6c752bf046da00ca24c4"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC13_",
+          "key": "RC13_OPTION",
+          "recordSha256": "5513d35cf522e6be2777a1daad105e1e81d14bae6eba28778734515be2c33d69"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC14_",
+          "key": "RC14_OPTION",
+          "recordSha256": "6c2c1ecfba306625920254e7da6327d7ef8959ab1bf2b10c4dee619c02197356"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC15_",
+          "key": "RC15_OPTION",
+          "recordSha256": "7ab959e854df9f907ec4e5e896b0658acc3769bff144f26ea296e945b34485ae"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC16_",
+          "key": "RC16_OPTION",
+          "recordSha256": "7eafe0a734455ca292c122302e4017a693dc187ab2ce4e2551692fdbf7d89f7b"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC1_",
+          "key": "RC1_OPTION",
+          "recordSha256": "cb8366fdf1301427822f0c320c2e60d6b57ad446efe405d279847cd3faf9e2db"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC2_",
+          "key": "RC2_OPTION",
+          "recordSha256": "11cf63ab00930ddb92a48f63697c5c8cb38c68df0d1b081cbbaa0e68533057f2"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC3_",
+          "key": "RC3_OPTION",
+          "recordSha256": "d7a2000220ec64d6aade6975660db455f710cc0882bf9cb4fea66bfeb26c2b85"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC4_",
+          "key": "RC4_OPTION",
+          "recordSha256": "ab6388215ad7ea6442b0b1bfe75f4b30856f269be2925037855f6c594589568c"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC5_",
+          "key": "RC5_OPTION",
+          "recordSha256": "d6e8cae3d62a1eca335aecd40d5597bb435ef538bfa45ed809dcfea21bb510e3"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC6_",
+          "key": "RC6_OPTION",
+          "recordSha256": "628a9c09c131a5b2be88ab22a9018a521c1ff0f35408789c15b1ed6da2dd6dc6"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC7_",
+          "key": "RC7_OPTION",
+          "recordSha256": "b8171d4e7675e00a2e6df3ff7493bf1a371989b5c008b19eef4ea2d8a1622e4b"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC8_",
+          "key": "RC8_OPTION",
+          "recordSha256": "0fc21125d63e3528bf69d4f6d253eb582b1115aeb2288c7dbb796675492a50b0"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RC9_",
+          "key": "RC9_OPTION",
+          "recordSha256": "de5873a2d13481d36ae9d51952887c240b113ebf0d3765485eb7e89daddf377c"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC10_",
+          "key": "RC10_OPTION",
+          "recordSha256": "43c828c7fe1fa83b1130c8689ab59cb76fbc08e2a78cbead1c9b2970e6412584"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC11_",
+          "key": "RC11_OPTION",
+          "recordSha256": "f232c5de2c2948336036482cf855a17bd490ffa4d75a60ca7f7af589b267ffcd"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC12_",
+          "key": "RC12_OPTION",
+          "recordSha256": "751af56c1056335fdb692746f1fdb83e8808b74d4891a848fd052fa886726078"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC13_",
+          "key": "RC13_OPTION",
+          "recordSha256": "2f13c45cab16d6fa3ac55f4554a5ea76bfd5b66a145015eb01047605fd750d80"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC14_",
+          "key": "RC14_OPTION",
+          "recordSha256": "2c0e7ccf0490be2985a6c823b0d61f5adc9e30a61f53a6ebdc0ce898b5254ec1"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC15_",
+          "key": "RC15_OPTION",
+          "recordSha256": "5f9e04f574acfbdfa2662be2daf44f25bfb46a14cab3d0c5418434dc681afbf3"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC16_",
+          "key": "RC16_OPTION",
+          "recordSha256": "b3e6c9f989f915a1b9d81e9f1a0abe7373cc376d904c1a7b0b73f5abeed29804"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC1_",
+          "key": "RC1_OPTION",
+          "recordSha256": "b63b8769cf97490379a09feeae92b76094d45128d95a541d7611e7d24008ef7c"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC2_",
+          "key": "RC2_OPTION",
+          "recordSha256": "a5a262ba6bb4ddc93e021ba4e1876a3057b99a2e67cec72c18ddf0e78a911a5b"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC3_",
+          "key": "RC3_OPTION",
+          "recordSha256": "b385959ad729f3d1e3d5507b4e6bd6efcc4d79698d1900477c1c75b9f849f209"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC4_",
+          "key": "RC4_OPTION",
+          "recordSha256": "3b4de2ae5573896a19625f431451f33edce6c3c07bf4a7e59e9e309f1d3fbc37"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC5_",
+          "key": "RC5_OPTION",
+          "recordSha256": "2892a955619071f032fec5c319660693f6c44b1f32063d9d54ffbf71a95450a0"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC6_",
+          "key": "RC6_OPTION",
+          "recordSha256": "feb5f8439bd4724976e401e0f9ea1e347956339aaba6b47fdc4270a9454c74a3"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC7_",
+          "key": "RC7_OPTION",
+          "recordSha256": "9de7d79e48fcd7c4ccb7cf25e97c11bdb8f9294d56352c70008d9d45c9ea65ec"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC8_",
+          "key": "RC8_OPTION",
+          "recordSha256": "fff46ebb5cd40ec794b51a3076c643c1d39f3394511f33d688ab075b88dd5211"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RC9_",
+          "key": "RC9_OPTION",
+          "recordSha256": "9cb43acfb366da9362805a3e63687041694ee5ed28fafd9c340e28c081e6cc1f"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC10_",
+          "key": "RC10_OPTION",
+          "recordSha256": "a7ec148631202e6790e2aea04592da9b3aff3b340d260ced253d66e4cb438dd3"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC11_",
+          "key": "RC11_OPTION",
+          "recordSha256": "56a9c9698a852b3c738f037568c33134e82f8b8e341030b0e6e03fcc5b128e9e"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC12_",
+          "key": "RC12_OPTION",
+          "recordSha256": "84be9cd54377f1af7882d177f3470cd5fb01516083d37ed22eca7fbb0a604dcb"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC13_",
+          "key": "RC13_OPTION",
+          "recordSha256": "f33274c0c3a4a15a174a0315aab03214f64523e054832295e334d34de4e45492"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC14_",
+          "key": "RC14_OPTION",
+          "recordSha256": "15951b4c96a0581d5c02fa7b9cc5a3325d1c36629776c5cfa569dac483567041"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC15_",
+          "key": "RC15_OPTION",
+          "recordSha256": "f1de1e1d99765a31f993a40c3962981b589891c540abf8c3cf0939128a1562a8"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC16_",
+          "key": "RC16_OPTION",
+          "recordSha256": "3fc26d1dde54dd76b4fad303d2118c0da8a3d3c106e142ec82a83fea6ddcabd4"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC1_",
+          "key": "RC1_OPTION",
+          "recordSha256": "447a7cc5946e7eefac3c1f96584baf23411880309607f638a23ee201b797a787"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC2_",
+          "key": "RC2_OPTION",
+          "recordSha256": "7dd254523657b6d0471855992c6c4436ef2b2329ffdc3a20a3a96f18daa1524f"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC3_",
+          "key": "RC3_OPTION",
+          "recordSha256": "f663b3ba9880aa27fcce457b8f760f8eba5b77e29d42a799076ca0909a7adce9"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC4_",
+          "key": "RC4_OPTION",
+          "recordSha256": "cf1b56b8b74a2ae94486de0efc351a4bda1de427629f5935733ecd41c0fd0233"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC5_",
+          "key": "RC5_OPTION",
+          "recordSha256": "472ca175c55835dd14e7934b826026df41d9eae8b20d4fbd6129416921e65613"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC6_",
+          "key": "RC6_OPTION",
+          "recordSha256": "dcb8a221bd7850feb9c8a39e218bfebf172761bf61f25e63beed31611edfa862"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC7_",
+          "key": "RC7_OPTION",
+          "recordSha256": "e0aa91454f38d378600b625ded0f17d2c20e0d3094dd49348df438d5313590f7"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC8_",
+          "key": "RC8_OPTION",
+          "recordSha256": "9dbafa30486c135b96001b6151c7ad085500630232d35f2a0e4a9fe95c2ad43a"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RC9_",
+          "key": "RC9_OPTION",
+          "recordSha256": "e938889d5a4fab30874a1c20f44e78154c79098fe5c6319572af45ee9e7ddf25"
+        }
+      ]
+    },
+    {
+      "groupId": 689,
+      "englishSha256": "1e5c3cc58271d6b503d1671297581256ca63c6f1f528b67d147f59f609ee660b",
+      "chinese": "选择由此温度传感器的数据替代哪个设备的温度报告。设为 0（None）时，温度数据只在日志中提供。原注释还预留了直接上报电机温度的功能。",
+      "fromOfficialSource": true,
+      "residualReviewId": 2,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP10_",
+          "key": "TEMP10_SRC",
+          "recordSha256": "266fa811c62858f0641e037018700978fea286600f969954070efb9a8e47420f"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP11_",
+          "key": "TEMP11_SRC",
+          "recordSha256": "697e2bf195f37ce06fac20d19e9d02e00aa9d197b32c3d6eefc4db1198311fd7"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP12_",
+          "key": "TEMP12_SRC",
+          "recordSha256": "c4b8a56f3261ebb19ce5202b5512f892da3a5cd5b2490c1c891c744eba011be8"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP13_",
+          "key": "TEMP13_SRC",
+          "recordSha256": "c4d76206f07892dbfb0fb758421c5f62837525f86f52a26070bcbfdf16740178"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP14_",
+          "key": "TEMP14_SRC",
+          "recordSha256": "784a9ddab33914001250b86e64172cf206454ecaa94330dee0b7fccc97571d7d"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP15_",
+          "key": "TEMP15_SRC",
+          "recordSha256": "b7844ffbcbf01c896d78510f4c6a0b21af303258c3b63a4d0544ebbdcf402c54"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP1_",
+          "key": "TEMP1_SRC",
+          "recordSha256": "dbc4f64776d22560f29ec09ffbdd541afbac081c8dd03e6e778da50198c71a0c"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP2_",
+          "key": "TEMP2_SRC",
+          "recordSha256": "bc761c2b579d13f594bcc73b8e03f993b2acbe1ba1a58e180a5684eaf1f3fff3"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP3_",
+          "key": "TEMP3_SRC",
+          "recordSha256": "03b9401da0832f4333abd12da959a18829500f8de005eb499493317628a7df4a"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP4_",
+          "key": "TEMP4_SRC",
+          "recordSha256": "e873b75b9b8de17e0332ddfeadde4251a944aff1ebd00475763a894a46e0d0a8"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP5_",
+          "key": "TEMP5_SRC",
+          "recordSha256": "fb8343096eb9df394ae3fe28dc5019da6f54c56302d6b0be167fa232c19dafa2"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP6_",
+          "key": "TEMP6_SRC",
+          "recordSha256": "f0d2d0536834a1cc2b821a13b3f43d5c0fae5db6ab5e7cd6ebeacc90cc80d554"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP7_",
+          "key": "TEMP7_SRC",
+          "recordSha256": "ab88963d3b7039a61882e801acf0e86f377fc4aab4d9cce9406b75a4ca496122"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP8_",
+          "key": "TEMP8_SRC",
+          "recordSha256": "6d43232561eeb4baf2b2c45b4b9ceffa32153d8f24a9d092d9d94984e7b735a6"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP9_",
+          "key": "TEMP9_SRC",
+          "recordSha256": "c6d4dee75a45ecd074e3e9478b3224821e5bd5dd0c695e9d06094b8ad36bb992"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP10_",
+          "key": "TEMP10_SRC",
+          "recordSha256": "266fa811c62858f0641e037018700978fea286600f969954070efb9a8e47420f"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP11_",
+          "key": "TEMP11_SRC",
+          "recordSha256": "697e2bf195f37ce06fac20d19e9d02e00aa9d197b32c3d6eefc4db1198311fd7"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP12_",
+          "key": "TEMP12_SRC",
+          "recordSha256": "c4b8a56f3261ebb19ce5202b5512f892da3a5cd5b2490c1c891c744eba011be8"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP13_",
+          "key": "TEMP13_SRC",
+          "recordSha256": "c4d76206f07892dbfb0fb758421c5f62837525f86f52a26070bcbfdf16740178"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP14_",
+          "key": "TEMP14_SRC",
+          "recordSha256": "784a9ddab33914001250b86e64172cf206454ecaa94330dee0b7fccc97571d7d"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP15_",
+          "key": "TEMP15_SRC",
+          "recordSha256": "b7844ffbcbf01c896d78510f4c6a0b21af303258c3b63a4d0544ebbdcf402c54"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP1_",
+          "key": "TEMP1_SRC",
+          "recordSha256": "dbc4f64776d22560f29ec09ffbdd541afbac081c8dd03e6e778da50198c71a0c"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP2_",
+          "key": "TEMP2_SRC",
+          "recordSha256": "bc761c2b579d13f594bcc73b8e03f993b2acbe1ba1a58e180a5684eaf1f3fff3"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP3_",
+          "key": "TEMP3_SRC",
+          "recordSha256": "03b9401da0832f4333abd12da959a18829500f8de005eb499493317628a7df4a"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP4_",
+          "key": "TEMP4_SRC",
+          "recordSha256": "e873b75b9b8de17e0332ddfeadde4251a944aff1ebd00475763a894a46e0d0a8"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP5_",
+          "key": "TEMP5_SRC",
+          "recordSha256": "fb8343096eb9df394ae3fe28dc5019da6f54c56302d6b0be167fa232c19dafa2"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP6_",
+          "key": "TEMP6_SRC",
+          "recordSha256": "f0d2d0536834a1cc2b821a13b3f43d5c0fae5db6ab5e7cd6ebeacc90cc80d554"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP7_",
+          "key": "TEMP7_SRC",
+          "recordSha256": "ab88963d3b7039a61882e801acf0e86f377fc4aab4d9cce9406b75a4ca496122"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP8_",
+          "key": "TEMP8_SRC",
+          "recordSha256": "6d43232561eeb4baf2b2c45b4b9ceffa32153d8f24a9d092d9d94984e7b735a6"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP9_",
+          "key": "TEMP9_SRC",
+          "recordSha256": "c6d4dee75a45ecd074e3e9478b3224821e5bd5dd0c695e9d06094b8ad36bb992"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP10_",
+          "key": "TEMP10_SRC",
+          "recordSha256": "266fa811c62858f0641e037018700978fea286600f969954070efb9a8e47420f"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP11_",
+          "key": "TEMP11_SRC",
+          "recordSha256": "697e2bf195f37ce06fac20d19e9d02e00aa9d197b32c3d6eefc4db1198311fd7"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP12_",
+          "key": "TEMP12_SRC",
+          "recordSha256": "c4b8a56f3261ebb19ce5202b5512f892da3a5cd5b2490c1c891c744eba011be8"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP13_",
+          "key": "TEMP13_SRC",
+          "recordSha256": "c4d76206f07892dbfb0fb758421c5f62837525f86f52a26070bcbfdf16740178"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP14_",
+          "key": "TEMP14_SRC",
+          "recordSha256": "784a9ddab33914001250b86e64172cf206454ecaa94330dee0b7fccc97571d7d"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP15_",
+          "key": "TEMP15_SRC",
+          "recordSha256": "b7844ffbcbf01c896d78510f4c6a0b21af303258c3b63a4d0544ebbdcf402c54"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP1_",
+          "key": "TEMP1_SRC",
+          "recordSha256": "dbc4f64776d22560f29ec09ffbdd541afbac081c8dd03e6e778da50198c71a0c"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP2_",
+          "key": "TEMP2_SRC",
+          "recordSha256": "bc761c2b579d13f594bcc73b8e03f993b2acbe1ba1a58e180a5684eaf1f3fff3"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP3_",
+          "key": "TEMP3_SRC",
+          "recordSha256": "03b9401da0832f4333abd12da959a18829500f8de005eb499493317628a7df4a"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP4_",
+          "key": "TEMP4_SRC",
+          "recordSha256": "e873b75b9b8de17e0332ddfeadde4251a944aff1ebd00475763a894a46e0d0a8"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP5_",
+          "key": "TEMP5_SRC",
+          "recordSha256": "fb8343096eb9df394ae3fe28dc5019da6f54c56302d6b0be167fa232c19dafa2"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP6_",
+          "key": "TEMP6_SRC",
+          "recordSha256": "f0d2d0536834a1cc2b821a13b3f43d5c0fae5db6ab5e7cd6ebeacc90cc80d554"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP7_",
+          "key": "TEMP7_SRC",
+          "recordSha256": "ab88963d3b7039a61882e801acf0e86f377fc4aab4d9cce9406b75a4ca496122"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP8_",
+          "key": "TEMP8_SRC",
+          "recordSha256": "6d43232561eeb4baf2b2c45b4b9ceffa32153d8f24a9d092d9d94984e7b735a6"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP9_",
+          "key": "TEMP9_SRC",
+          "recordSha256": "c6d4dee75a45ecd074e3e9478b3224821e5bd5dd0c695e9d06094b8ad36bb992"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP10_",
+          "key": "TEMP10_SRC",
+          "recordSha256": "266fa811c62858f0641e037018700978fea286600f969954070efb9a8e47420f"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP11_",
+          "key": "TEMP11_SRC",
+          "recordSha256": "697e2bf195f37ce06fac20d19e9d02e00aa9d197b32c3d6eefc4db1198311fd7"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP12_",
+          "key": "TEMP12_SRC",
+          "recordSha256": "c4b8a56f3261ebb19ce5202b5512f892da3a5cd5b2490c1c891c744eba011be8"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP13_",
+          "key": "TEMP13_SRC",
+          "recordSha256": "c4d76206f07892dbfb0fb758421c5f62837525f86f52a26070bcbfdf16740178"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP14_",
+          "key": "TEMP14_SRC",
+          "recordSha256": "784a9ddab33914001250b86e64172cf206454ecaa94330dee0b7fccc97571d7d"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP15_",
+          "key": "TEMP15_SRC",
+          "recordSha256": "b7844ffbcbf01c896d78510f4c6a0b21af303258c3b63a4d0544ebbdcf402c54"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP1_",
+          "key": "TEMP1_SRC",
+          "recordSha256": "dbc4f64776d22560f29ec09ffbdd541afbac081c8dd03e6e778da50198c71a0c"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP2_",
+          "key": "TEMP2_SRC",
+          "recordSha256": "bc761c2b579d13f594bcc73b8e03f993b2acbe1ba1a58e180a5684eaf1f3fff3"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP3_",
+          "key": "TEMP3_SRC",
+          "recordSha256": "03b9401da0832f4333abd12da959a18829500f8de005eb499493317628a7df4a"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP4_",
+          "key": "TEMP4_SRC",
+          "recordSha256": "e873b75b9b8de17e0332ddfeadde4251a944aff1ebd00475763a894a46e0d0a8"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP5_",
+          "key": "TEMP5_SRC",
+          "recordSha256": "fb8343096eb9df394ae3fe28dc5019da6f54c56302d6b0be167fa232c19dafa2"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP6_",
+          "key": "TEMP6_SRC",
+          "recordSha256": "f0d2d0536834a1cc2b821a13b3f43d5c0fae5db6ab5e7cd6ebeacc90cc80d554"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP7_",
+          "key": "TEMP7_SRC",
+          "recordSha256": "ab88963d3b7039a61882e801acf0e86f377fc4aab4d9cce9406b75a4ca496122"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP8_",
+          "key": "TEMP8_SRC",
+          "recordSha256": "6d43232561eeb4baf2b2c45b4b9ceffa32153d8f24a9d092d9d94984e7b735a6"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TEMP9_",
+          "key": "TEMP9_SRC",
+          "recordSha256": "c6d4dee75a45ecd074e3e9478b3224821e5bd5dd0c695e9d06094b8ad36bb992"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP10_",
+          "key": "TEMP10_SRC",
+          "recordSha256": "266fa811c62858f0641e037018700978fea286600f969954070efb9a8e47420f"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP11_",
+          "key": "TEMP11_SRC",
+          "recordSha256": "697e2bf195f37ce06fac20d19e9d02e00aa9d197b32c3d6eefc4db1198311fd7"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP12_",
+          "key": "TEMP12_SRC",
+          "recordSha256": "c4b8a56f3261ebb19ce5202b5512f892da3a5cd5b2490c1c891c744eba011be8"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP13_",
+          "key": "TEMP13_SRC",
+          "recordSha256": "c4d76206f07892dbfb0fb758421c5f62837525f86f52a26070bcbfdf16740178"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP14_",
+          "key": "TEMP14_SRC",
+          "recordSha256": "784a9ddab33914001250b86e64172cf206454ecaa94330dee0b7fccc97571d7d"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP15_",
+          "key": "TEMP15_SRC",
+          "recordSha256": "b7844ffbcbf01c896d78510f4c6a0b21af303258c3b63a4d0544ebbdcf402c54"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP1_",
+          "key": "TEMP1_SRC",
+          "recordSha256": "dbc4f64776d22560f29ec09ffbdd541afbac081c8dd03e6e778da50198c71a0c"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP2_",
+          "key": "TEMP2_SRC",
+          "recordSha256": "bc761c2b579d13f594bcc73b8e03f993b2acbe1ba1a58e180a5684eaf1f3fff3"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP3_",
+          "key": "TEMP3_SRC",
+          "recordSha256": "03b9401da0832f4333abd12da959a18829500f8de005eb499493317628a7df4a"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP4_",
+          "key": "TEMP4_SRC",
+          "recordSha256": "e873b75b9b8de17e0332ddfeadde4251a944aff1ebd00475763a894a46e0d0a8"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP5_",
+          "key": "TEMP5_SRC",
+          "recordSha256": "fb8343096eb9df394ae3fe28dc5019da6f54c56302d6b0be167fa232c19dafa2"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP6_",
+          "key": "TEMP6_SRC",
+          "recordSha256": "f0d2d0536834a1cc2b821a13b3f43d5c0fae5db6ab5e7cd6ebeacc90cc80d554"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP7_",
+          "key": "TEMP7_SRC",
+          "recordSha256": "ab88963d3b7039a61882e801acf0e86f377fc4aab4d9cce9406b75a4ca496122"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP8_",
+          "key": "TEMP8_SRC",
+          "recordSha256": "6d43232561eeb4baf2b2c45b4b9ceffa32153d8f24a9d092d9d94984e7b735a6"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TEMP9_",
+          "key": "TEMP9_SRC",
+          "recordSha256": "c6d4dee75a45ecd074e3e9478b3224821e5bd5dd0c695e9d06094b8ad36bb992"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP10_",
+          "key": "TEMP10_SRC",
+          "recordSha256": "266fa811c62858f0641e037018700978fea286600f969954070efb9a8e47420f"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP11_",
+          "key": "TEMP11_SRC",
+          "recordSha256": "697e2bf195f37ce06fac20d19e9d02e00aa9d197b32c3d6eefc4db1198311fd7"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP12_",
+          "key": "TEMP12_SRC",
+          "recordSha256": "c4b8a56f3261ebb19ce5202b5512f892da3a5cd5b2490c1c891c744eba011be8"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP13_",
+          "key": "TEMP13_SRC",
+          "recordSha256": "c4d76206f07892dbfb0fb758421c5f62837525f86f52a26070bcbfdf16740178"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP14_",
+          "key": "TEMP14_SRC",
+          "recordSha256": "784a9ddab33914001250b86e64172cf206454ecaa94330dee0b7fccc97571d7d"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP15_",
+          "key": "TEMP15_SRC",
+          "recordSha256": "b7844ffbcbf01c896d78510f4c6a0b21af303258c3b63a4d0544ebbdcf402c54"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP1_",
+          "key": "TEMP1_SRC",
+          "recordSha256": "dbc4f64776d22560f29ec09ffbdd541afbac081c8dd03e6e778da50198c71a0c"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP2_",
+          "key": "TEMP2_SRC",
+          "recordSha256": "bc761c2b579d13f594bcc73b8e03f993b2acbe1ba1a58e180a5684eaf1f3fff3"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP3_",
+          "key": "TEMP3_SRC",
+          "recordSha256": "03b9401da0832f4333abd12da959a18829500f8de005eb499493317628a7df4a"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP4_",
+          "key": "TEMP4_SRC",
+          "recordSha256": "e873b75b9b8de17e0332ddfeadde4251a944aff1ebd00475763a894a46e0d0a8"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP5_",
+          "key": "TEMP5_SRC",
+          "recordSha256": "fb8343096eb9df394ae3fe28dc5019da6f54c56302d6b0be167fa232c19dafa2"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP6_",
+          "key": "TEMP6_SRC",
+          "recordSha256": "f0d2d0536834a1cc2b821a13b3f43d5c0fae5db6ab5e7cd6ebeacc90cc80d554"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP7_",
+          "key": "TEMP7_SRC",
+          "recordSha256": "ab88963d3b7039a61882e801acf0e86f377fc4aab4d9cce9406b75a4ca496122"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP8_",
+          "key": "TEMP8_SRC",
+          "recordSha256": "6d43232561eeb4baf2b2c45b4b9ceffa32153d8f24a9d092d9d94984e7b735a6"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP9_",
+          "key": "TEMP9_SRC",
+          "recordSha256": "c6d4dee75a45ecd074e3e9478b3224821e5bd5dd0c695e9d06094b8ad36bb992"
+        }
+      ]
+    },
+    {
+      "groupId": 690,
+      "englishSha256": "b34e49e88dbc0e5b42a58a18dda9577298aec00dc047a84410081bad64f6434d",
+      "chinese": "选择所连接的测距仪类型。",
+      "fromOfficialSource": true,
+      "residualReviewId": 3,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RNGFND1_",
+          "key": "RNGFND1_TYPE",
+          "recordSha256": "e6cbf621fce7c107ca494609139bd7f07718a702e161fa7c123b9c19e2441a79"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RNGFND2_",
+          "key": "RNGFND2_TYPE",
+          "recordSha256": "423e897eb839f74e31866731e485e900ce72084a577f1c72f4734c410c864cbe"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RNGFND3_",
+          "key": "RNGFND3_TYPE",
+          "recordSha256": "b51b7885654f4cb85a35ff32fdb3e369cef3247d13f905b46189ee514ad6e10b"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RNGFND4_",
+          "key": "RNGFND4_TYPE",
+          "recordSha256": "fb1bfce050c9eb9d5d3cc171e2f34e3ec33a2c7d18bd8a7dd197443e3c915c8b"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RNGFND5_",
+          "key": "RNGFND5_TYPE",
+          "recordSha256": "68f4c8f418fdc7040c043e3b01d355094e769b28b2238d2250d95b7846827bbb"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RNGFND6_",
+          "key": "RNGFND6_TYPE",
+          "recordSha256": "815d95a1487cb06c24ed7117dac306cd64572707d74fd4bcdd7ac15a522e76df"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RNGFND7_",
+          "key": "RNGFND7_TYPE",
+          "recordSha256": "d5556c42ba150763574e933d149b464a3dd4a7a77c2f56055fa44b7c12e33b99"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RNGFND8_",
+          "key": "RNGFND8_TYPE",
+          "recordSha256": "571a53853a47c01b4393ca1c613d699daa0ce974c6a0165adb74635bd4be24ea"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RNGFND9_",
+          "key": "RNGFND9_TYPE",
+          "recordSha256": "cf99f9cf762d5a334d6cd8287fdad6ca4a804ce3d6a6669bd328fcc1e19e1e7c"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RNGFNDA_",
+          "key": "RNGFNDA_TYPE",
+          "recordSha256": "2280cd629e07e06779c4be004d5cf2a0d7fd0eeeec6571f9d856408a8a3b50a2"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RNGFND1_",
+          "key": "RNGFND1_TYPE",
+          "recordSha256": "e6cbf621fce7c107ca494609139bd7f07718a702e161fa7c123b9c19e2441a79"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RNGFND2_",
+          "key": "RNGFND2_TYPE",
+          "recordSha256": "423e897eb839f74e31866731e485e900ce72084a577f1c72f4734c410c864cbe"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RNGFND3_",
+          "key": "RNGFND3_TYPE",
+          "recordSha256": "b51b7885654f4cb85a35ff32fdb3e369cef3247d13f905b46189ee514ad6e10b"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RNGFND4_",
+          "key": "RNGFND4_TYPE",
+          "recordSha256": "fb1bfce050c9eb9d5d3cc171e2f34e3ec33a2c7d18bd8a7dd197443e3c915c8b"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RNGFND5_",
+          "key": "RNGFND5_TYPE",
+          "recordSha256": "68f4c8f418fdc7040c043e3b01d355094e769b28b2238d2250d95b7846827bbb"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RNGFND6_",
+          "key": "RNGFND6_TYPE",
+          "recordSha256": "815d95a1487cb06c24ed7117dac306cd64572707d74fd4bcdd7ac15a522e76df"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RNGFND7_",
+          "key": "RNGFND7_TYPE",
+          "recordSha256": "d5556c42ba150763574e933d149b464a3dd4a7a77c2f56055fa44b7c12e33b99"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RNGFND8_",
+          "key": "RNGFND8_TYPE",
+          "recordSha256": "571a53853a47c01b4393ca1c613d699daa0ce974c6a0165adb74635bd4be24ea"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RNGFND9_",
+          "key": "RNGFND9_TYPE",
+          "recordSha256": "cf99f9cf762d5a334d6cd8287fdad6ca4a804ce3d6a6669bd328fcc1e19e1e7c"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RNGFNDA_",
+          "key": "RNGFNDA_TYPE",
+          "recordSha256": "2280cd629e07e06779c4be004d5cf2a0d7fd0eeeec6571f9d856408a8a3b50a2"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RNGFND1_",
+          "key": "RNGFND1_TYPE",
+          "recordSha256": "e6cbf621fce7c107ca494609139bd7f07718a702e161fa7c123b9c19e2441a79"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RNGFND2_",
+          "key": "RNGFND2_TYPE",
+          "recordSha256": "423e897eb839f74e31866731e485e900ce72084a577f1c72f4734c410c864cbe"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RNGFND3_",
+          "key": "RNGFND3_TYPE",
+          "recordSha256": "b51b7885654f4cb85a35ff32fdb3e369cef3247d13f905b46189ee514ad6e10b"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RNGFND4_",
+          "key": "RNGFND4_TYPE",
+          "recordSha256": "fb1bfce050c9eb9d5d3cc171e2f34e3ec33a2c7d18bd8a7dd197443e3c915c8b"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RNGFND5_",
+          "key": "RNGFND5_TYPE",
+          "recordSha256": "68f4c8f418fdc7040c043e3b01d355094e769b28b2238d2250d95b7846827bbb"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RNGFND6_",
+          "key": "RNGFND6_TYPE",
+          "recordSha256": "815d95a1487cb06c24ed7117dac306cd64572707d74fd4bcdd7ac15a522e76df"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RNGFND7_",
+          "key": "RNGFND7_TYPE",
+          "recordSha256": "d5556c42ba150763574e933d149b464a3dd4a7a77c2f56055fa44b7c12e33b99"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RNGFND8_",
+          "key": "RNGFND8_TYPE",
+          "recordSha256": "571a53853a47c01b4393ca1c613d699daa0ce974c6a0165adb74635bd4be24ea"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RNGFND9_",
+          "key": "RNGFND9_TYPE",
+          "recordSha256": "cf99f9cf762d5a334d6cd8287fdad6ca4a804ce3d6a6669bd328fcc1e19e1e7c"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RNGFNDA_",
+          "key": "RNGFNDA_TYPE",
+          "recordSha256": "2280cd629e07e06779c4be004d5cf2a0d7fd0eeeec6571f9d856408a8a3b50a2"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RNGFND1_",
+          "key": "RNGFND1_TYPE",
+          "recordSha256": "e6cbf621fce7c107ca494609139bd7f07718a702e161fa7c123b9c19e2441a79"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RNGFND2_",
+          "key": "RNGFND2_TYPE",
+          "recordSha256": "423e897eb839f74e31866731e485e900ce72084a577f1c72f4734c410c864cbe"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RNGFND3_",
+          "key": "RNGFND3_TYPE",
+          "recordSha256": "b51b7885654f4cb85a35ff32fdb3e369cef3247d13f905b46189ee514ad6e10b"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RNGFND4_",
+          "key": "RNGFND4_TYPE",
+          "recordSha256": "fb1bfce050c9eb9d5d3cc171e2f34e3ec33a2c7d18bd8a7dd197443e3c915c8b"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RNGFND5_",
+          "key": "RNGFND5_TYPE",
+          "recordSha256": "68f4c8f418fdc7040c043e3b01d355094e769b28b2238d2250d95b7846827bbb"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RNGFND6_",
+          "key": "RNGFND6_TYPE",
+          "recordSha256": "815d95a1487cb06c24ed7117dac306cd64572707d74fd4bcdd7ac15a522e76df"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RNGFND7_",
+          "key": "RNGFND7_TYPE",
+          "recordSha256": "d5556c42ba150763574e933d149b464a3dd4a7a77c2f56055fa44b7c12e33b99"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RNGFND8_",
+          "key": "RNGFND8_TYPE",
+          "recordSha256": "571a53853a47c01b4393ca1c613d699daa0ce974c6a0165adb74635bd4be24ea"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RNGFND9_",
+          "key": "RNGFND9_TYPE",
+          "recordSha256": "cf99f9cf762d5a334d6cd8287fdad6ca4a804ce3d6a6669bd328fcc1e19e1e7c"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "RNGFNDA_",
+          "key": "RNGFNDA_TYPE",
+          "recordSha256": "2280cd629e07e06779c4be004d5cf2a0d7fd0eeeec6571f9d856408a8a3b50a2"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RNGFND1_",
+          "key": "RNGFND1_TYPE",
+          "recordSha256": "e6cbf621fce7c107ca494609139bd7f07718a702e161fa7c123b9c19e2441a79"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RNGFND2_",
+          "key": "RNGFND2_TYPE",
+          "recordSha256": "423e897eb839f74e31866731e485e900ce72084a577f1c72f4734c410c864cbe"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RNGFND3_",
+          "key": "RNGFND3_TYPE",
+          "recordSha256": "b51b7885654f4cb85a35ff32fdb3e369cef3247d13f905b46189ee514ad6e10b"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RNGFND4_",
+          "key": "RNGFND4_TYPE",
+          "recordSha256": "fb1bfce050c9eb9d5d3cc171e2f34e3ec33a2c7d18bd8a7dd197443e3c915c8b"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RNGFND5_",
+          "key": "RNGFND5_TYPE",
+          "recordSha256": "68f4c8f418fdc7040c043e3b01d355094e769b28b2238d2250d95b7846827bbb"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RNGFND6_",
+          "key": "RNGFND6_TYPE",
+          "recordSha256": "815d95a1487cb06c24ed7117dac306cd64572707d74fd4bcdd7ac15a522e76df"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RNGFND7_",
+          "key": "RNGFND7_TYPE",
+          "recordSha256": "d5556c42ba150763574e933d149b464a3dd4a7a77c2f56055fa44b7c12e33b99"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RNGFND8_",
+          "key": "RNGFND8_TYPE",
+          "recordSha256": "571a53853a47c01b4393ca1c613d699daa0ce974c6a0165adb74635bd4be24ea"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RNGFND9_",
+          "key": "RNGFND9_TYPE",
+          "recordSha256": "cf99f9cf762d5a334d6cd8287fdad6ca4a804ce3d6a6669bd328fcc1e19e1e7c"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "RNGFNDA_",
+          "key": "RNGFNDA_TYPE",
+          "recordSha256": "2280cd629e07e06779c4be004d5cf2a0d7fd0eeeec6571f9d856408a8a3b50a2"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RNGFND1_",
+          "key": "RNGFND1_TYPE",
+          "recordSha256": "e6cbf621fce7c107ca494609139bd7f07718a702e161fa7c123b9c19e2441a79"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RNGFND2_",
+          "key": "RNGFND2_TYPE",
+          "recordSha256": "423e897eb839f74e31866731e485e900ce72084a577f1c72f4734c410c864cbe"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RNGFND3_",
+          "key": "RNGFND3_TYPE",
+          "recordSha256": "b51b7885654f4cb85a35ff32fdb3e369cef3247d13f905b46189ee514ad6e10b"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RNGFND4_",
+          "key": "RNGFND4_TYPE",
+          "recordSha256": "fb1bfce050c9eb9d5d3cc171e2f34e3ec33a2c7d18bd8a7dd197443e3c915c8b"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RNGFND5_",
+          "key": "RNGFND5_TYPE",
+          "recordSha256": "68f4c8f418fdc7040c043e3b01d355094e769b28b2238d2250d95b7846827bbb"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RNGFND6_",
+          "key": "RNGFND6_TYPE",
+          "recordSha256": "815d95a1487cb06c24ed7117dac306cd64572707d74fd4bcdd7ac15a522e76df"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RNGFND7_",
+          "key": "RNGFND7_TYPE",
+          "recordSha256": "d5556c42ba150763574e933d149b464a3dd4a7a77c2f56055fa44b7c12e33b99"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RNGFND8_",
+          "key": "RNGFND8_TYPE",
+          "recordSha256": "571a53853a47c01b4393ca1c613d699daa0ce974c6a0165adb74635bd4be24ea"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RNGFND9_",
+          "key": "RNGFND9_TYPE",
+          "recordSha256": "cf99f9cf762d5a334d6cd8287fdad6ca4a804ce3d6a6669bd328fcc1e19e1e7c"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "RNGFNDA_",
+          "key": "RNGFNDA_TYPE",
+          "recordSha256": "2280cd629e07e06779c4be004d5cf2a0d7fd0eeeec6571f9d856408a8a3b50a2"
+        }
+      ]
+    },
+    {
+      "groupId": 691,
+      "englishSha256": "614e8e9fa372c93b72f8a7eabeb71523caeb90f4c6f3852787cfc6abfbb50535",
+      "chinese": "指定引脚状态变化时执行的遥控辅助功能。",
+      "fromOfficialSource": true,
+      "residualReviewId": 4,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC1",
+          "recordSha256": "43c6cc000a2d71c90337edc478a2d35a8ea7faaf112dc1b8e846f68b08dc1883"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC2",
+          "recordSha256": "2f47942765da5fcdae745cc89a45b74969ab1fbdfac222854c081b99ff9bf443"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC3",
+          "recordSha256": "3a4b9baa31c114e51659d78dfef16622b0545a690d9fabe42529b04e4f8f1e8e"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC4",
+          "recordSha256": "77f1f297cda2a824fc1685ec13386e771c0b7c50744824b716472ca55b338cec"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC1",
+          "recordSha256": "c94cdd5e2dc64cd1329bd42cec68a26befa1b51f63506d31b00694b8579c9407"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC2",
+          "recordSha256": "ebbb003cb4573959a4ad769136eff2d28feaa812c38cc10d8447bfb326f0d51c"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC3",
+          "recordSha256": "be26b7ff0effbca97539ffb07225cff7662f92154d52f6ba5354672bcde79d25"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC4",
+          "recordSha256": "902b30a542318366221e56b026d26333685daf0a526c73064196100e848b136c"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC1",
+          "recordSha256": "a5a3b13025dc7abea23addb5ccbf99bc631e1b76bc22d1cc93a9066dd818ce00"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC2",
+          "recordSha256": "318eeb4fb120d5de09b159b915a6a60801b6d60c6c159c0b35aa2dd9aa670f11"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC3",
+          "recordSha256": "c04c69dbe0e88b5e5a335c7db8f9996a9fb423fad8e43b4d534c97d60a21768e"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC4",
+          "recordSha256": "edee40acfcefe509653505e103681ff902165881d9463403e6efb9e1eb1a6145"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC1",
+          "recordSha256": "43c6cc000a2d71c90337edc478a2d35a8ea7faaf112dc1b8e846f68b08dc1883"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC2",
+          "recordSha256": "2f47942765da5fcdae745cc89a45b74969ab1fbdfac222854c081b99ff9bf443"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC3",
+          "recordSha256": "3a4b9baa31c114e51659d78dfef16622b0545a690d9fabe42529b04e4f8f1e8e"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC4",
+          "recordSha256": "77f1f297cda2a824fc1685ec13386e771c0b7c50744824b716472ca55b338cec"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC1",
+          "recordSha256": "c94cdd5e2dc64cd1329bd42cec68a26befa1b51f63506d31b00694b8579c9407"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC2",
+          "recordSha256": "ebbb003cb4573959a4ad769136eff2d28feaa812c38cc10d8447bfb326f0d51c"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC3",
+          "recordSha256": "be26b7ff0effbca97539ffb07225cff7662f92154d52f6ba5354672bcde79d25"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC4",
+          "recordSha256": "902b30a542318366221e56b026d26333685daf0a526c73064196100e848b136c"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC1",
+          "recordSha256": "a5a3b13025dc7abea23addb5ccbf99bc631e1b76bc22d1cc93a9066dd818ce00"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC2",
+          "recordSha256": "318eeb4fb120d5de09b159b915a6a60801b6d60c6c159c0b35aa2dd9aa670f11"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC3",
+          "recordSha256": "c04c69dbe0e88b5e5a335c7db8f9996a9fb423fad8e43b4d534c97d60a21768e"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BTN_",
+          "key": "BTN_FUNC4",
+          "recordSha256": "edee40acfcefe509653505e103681ff902165881d9463403e6efb9e1eb1a6145"
+        }
+      ]
+    },
+    {
+      "groupId": 692,
+      "englishSha256": "d59d1d229ea63d6e011dfdfc468ea5874c04985a567e3bac236fab305bf3bb4a",
+      "chinese": "配置模拟 GPS 选项的位掩码。",
+      "fromOfficialSource": true,
+      "residualReviewId": 5,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "SIM_GPS1_",
+          "key": "SIM_GPS1_OPTIONS",
+          "recordSha256": "30910099d18d32cceaa5b8f57b066d11b628fcc94201bcd01543d128c8ce806b"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "SIM_GPS2_",
+          "key": "SIM_GPS2_OPTIONS",
+          "recordSha256": "aa211414a94a4b439dd9b999ce30ca02527d3bda578291c9fb74aa2dcdd4ebbc"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "SIM_GPS3_",
+          "key": "SIM_GPS3_OPTIONS",
+          "recordSha256": "f2f096b1f281439a559f29aa920462223dc9e32938039578051cb5b0d29953de"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "SIM_GPS4_",
+          "key": "SIM_GPS4_OPTIONS",
+          "recordSha256": "04f005f1b4d48b92974dde14ce0eff42ec349b737ebd3bd9067247956561ed12"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SIM_GPS1_",
+          "key": "SIM_GPS1_OPTIONS",
+          "recordSha256": "30910099d18d32cceaa5b8f57b066d11b628fcc94201bcd01543d128c8ce806b"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SIM_GPS2_",
+          "key": "SIM_GPS2_OPTIONS",
+          "recordSha256": "aa211414a94a4b439dd9b999ce30ca02527d3bda578291c9fb74aa2dcdd4ebbc"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SIM_GPS3_",
+          "key": "SIM_GPS3_OPTIONS",
+          "recordSha256": "f2f096b1f281439a559f29aa920462223dc9e32938039578051cb5b0d29953de"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SIM_GPS4_",
+          "key": "SIM_GPS4_OPTIONS",
+          "recordSha256": "04f005f1b4d48b92974dde14ce0eff42ec349b737ebd3bd9067247956561ed12"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "SIM_GPS1_",
+          "key": "SIM_GPS1_OPTIONS",
+          "recordSha256": "30910099d18d32cceaa5b8f57b066d11b628fcc94201bcd01543d128c8ce806b"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "SIM_GPS2_",
+          "key": "SIM_GPS2_OPTIONS",
+          "recordSha256": "aa211414a94a4b439dd9b999ce30ca02527d3bda578291c9fb74aa2dcdd4ebbc"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "SIM_GPS3_",
+          "key": "SIM_GPS3_OPTIONS",
+          "recordSha256": "f2f096b1f281439a559f29aa920462223dc9e32938039578051cb5b0d29953de"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "SIM_GPS4_",
+          "key": "SIM_GPS4_OPTIONS",
+          "recordSha256": "04f005f1b4d48b92974dde14ce0eff42ec349b737ebd3bd9067247956561ed12"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "SIM_GPS1_",
+          "key": "SIM_GPS1_OPTIONS",
+          "recordSha256": "30910099d18d32cceaa5b8f57b066d11b628fcc94201bcd01543d128c8ce806b"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "SIM_GPS2_",
+          "key": "SIM_GPS2_OPTIONS",
+          "recordSha256": "aa211414a94a4b439dd9b999ce30ca02527d3bda578291c9fb74aa2dcdd4ebbc"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "SIM_GPS3_",
+          "key": "SIM_GPS3_OPTIONS",
+          "recordSha256": "f2f096b1f281439a559f29aa920462223dc9e32938039578051cb5b0d29953de"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "SIM_GPS4_",
+          "key": "SIM_GPS4_OPTIONS",
+          "recordSha256": "04f005f1b4d48b92974dde14ce0eff42ec349b737ebd3bd9067247956561ed12"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SIM_GPS1_",
+          "key": "SIM_GPS1_OPTIONS",
+          "recordSha256": "30910099d18d32cceaa5b8f57b066d11b628fcc94201bcd01543d128c8ce806b"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SIM_GPS2_",
+          "key": "SIM_GPS2_OPTIONS",
+          "recordSha256": "aa211414a94a4b439dd9b999ce30ca02527d3bda578291c9fb74aa2dcdd4ebbc"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SIM_GPS3_",
+          "key": "SIM_GPS3_OPTIONS",
+          "recordSha256": "f2f096b1f281439a559f29aa920462223dc9e32938039578051cb5b0d29953de"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SIM_GPS4_",
+          "key": "SIM_GPS4_OPTIONS",
+          "recordSha256": "04f005f1b4d48b92974dde14ce0eff42ec349b737ebd3bd9067247956561ed12"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "SIM_GPS1_",
+          "key": "SIM_GPS1_OPTIONS",
+          "recordSha256": "30910099d18d32cceaa5b8f57b066d11b628fcc94201bcd01543d128c8ce806b"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "SIM_GPS2_",
+          "key": "SIM_GPS2_OPTIONS",
+          "recordSha256": "aa211414a94a4b439dd9b999ce30ca02527d3bda578291c9fb74aa2dcdd4ebbc"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "SIM_GPS3_",
+          "key": "SIM_GPS3_OPTIONS",
+          "recordSha256": "f2f096b1f281439a559f29aa920462223dc9e32938039578051cb5b0d29953de"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "SIM_GPS4_",
+          "key": "SIM_GPS4_OPTIONS",
+          "recordSha256": "04f005f1b4d48b92974dde14ce0eff42ec349b737ebd3bd9067247956561ed12"
+        }
+      ]
+    },
+    {
+      "groupId": 693,
+      "englishSha256": "f5f547074809a75c06b1d48abe81e3b3e823cef491812b16a345fb281ef964ab",
+      "chinese": "触发严重电池失效保护时飞行器应执行的操作。",
+      "fromOfficialSource": true,
+      "residualReviewId": 6,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT2_",
+          "key": "BATT2_FS_CRT_ACT",
+          "recordSha256": "41322caa3303d6ebb6cc4b07b28c2d2f9ee27ac044dec49809222e88a59789ed"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT3_",
+          "key": "BATT3_FS_CRT_ACT",
+          "recordSha256": "7b31cf4d7cd177ab669050a3302eb28b63776c65e4aabd51c0b071139b3124a4"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT4_",
+          "key": "BATT4_FS_CRT_ACT",
+          "recordSha256": "7c7ce4a2228fcfe9724b44d160a7f8fab1497571d69b22e9aa1d85580ff5a33a"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT5_",
+          "key": "BATT5_FS_CRT_ACT",
+          "recordSha256": "fd3902ae7b9ee7c5bc1547439749b1a2dcff9a9b809dbffd6d25702aa85644c7"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT6_",
+          "key": "BATT6_FS_CRT_ACT",
+          "recordSha256": "ae7ac50c8485195321a5784ee2ab59922ba5897583856772f77f97b25bd49d19"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT7_",
+          "key": "BATT7_FS_CRT_ACT",
+          "recordSha256": "5697a8558c88e36873cb83ad50e7f84a0a43c759da19d72273b53e9e3f4ca019"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT8_",
+          "key": "BATT8_FS_CRT_ACT",
+          "recordSha256": "19c43c25cecfd981a6691e5872f1a4fda53abc5f1aa66f5fc57274f4ec8b8d6e"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT9_",
+          "key": "BATT9_FS_CRT_ACT",
+          "recordSha256": "f85f7137c5aff858b950fe988536bf46dfebe213ae0146ca611bc33efa28c4fb"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATTA_",
+          "key": "BATTA_FS_CRT_ACT",
+          "recordSha256": "d4c062670e26746a879928b82bbc2b3f71a133e8d6af654f4d16d467bf42c654"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATTB_",
+          "key": "BATTB_FS_CRT_ACT",
+          "recordSha256": "7309883f20531de6cf20028bfef928098fb92cabfe3af30532b33d4a1f0c117a"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATTC_",
+          "key": "BATTC_FS_CRT_ACT",
+          "recordSha256": "70d8ba632d88bf8db956f3997e633ef629e7b82738bf400f04c4ca3ece6569fd"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATTD_",
+          "key": "BATTD_FS_CRT_ACT",
+          "recordSha256": "b761179fc2a5194e9238987dca90f5a893812b8a50078c5c1de89d2713968052"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATTE_",
+          "key": "BATTE_FS_CRT_ACT",
+          "recordSha256": "6d2a946f4ae94463bd2b217507a5637b1c86b9a4584b28786d82573525bf6d75"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATTF_",
+          "key": "BATTF_FS_CRT_ACT",
+          "recordSha256": "069b56ea33cf1c863d0a45546c079bd94182ffcb9594ba05ed71a644c63145fb"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATTG_",
+          "key": "BATTG_FS_CRT_ACT",
+          "recordSha256": "37160ef542f435f21cf7277be6f700738187550d6f76835658c67119fc49bc57"
+        }
+      ]
+    },
+    {
+      "groupId": 694,
+      "englishSha256": "f5f547074809a75c06b1d48abe81e3b3e823cef491812b16a345fb281ef964ab",
+      "chinese": "选择电池达到严重状态、触发相应失效保护时执行的动作。",
+      "fromOfficialSource": true,
+      "residualReviewId": 6,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT_",
+          "key": "BATT_FS_CRT_ACT",
+          "recordSha256": "4515ec5e81c9f145a4cdeb3921520b57fb656e736933c606426b4b79a0189705"
+        }
+      ]
+    },
+    {
+      "groupId": 695,
+      "englishSha256": "ea522d3c8adad78007d0fa9f291d9cc7bbbf10e1fff38c69da0578697204e23c",
+      "chinese": "触发低电量失效保护时飞行器应执行的操作。",
+      "fromOfficialSource": true,
+      "residualReviewId": 7,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT2_",
+          "key": "BATT2_FS_LOW_ACT",
+          "recordSha256": "9f365ab6c2b8054d4d43605446cede590f708f8f90060c95cf02904d2dce2ece"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT3_",
+          "key": "BATT3_FS_LOW_ACT",
+          "recordSha256": "add3e9ffc64f5f703850ca58e126c80e425c68517071eaa6c4df892e821d8420"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT4_",
+          "key": "BATT4_FS_LOW_ACT",
+          "recordSha256": "abe721e76af2735edc84653b76151659503a0b2567f7cc7f9283237ead5020df"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT5_",
+          "key": "BATT5_FS_LOW_ACT",
+          "recordSha256": "0f2cf8428e591722be1037b6d404d592721e908d6b78d66b41098643ebbf9e0e"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT6_",
+          "key": "BATT6_FS_LOW_ACT",
+          "recordSha256": "100641e117e957faeb049d5386aa222f6e668c623cad572bc04a412521ea107a"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT7_",
+          "key": "BATT7_FS_LOW_ACT",
+          "recordSha256": "88e7c96d7786d1f6bce44e99b9c50e590102a1e0590967a09711454991cadeae"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT8_",
+          "key": "BATT8_FS_LOW_ACT",
+          "recordSha256": "7b81b614ccc02acadd19d7b9ee3aa1b137bb0f7b6fbf1f5afe6e1c015726c0d0"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT9_",
+          "key": "BATT9_FS_LOW_ACT",
+          "recordSha256": "11693d9215c252aec538332d904b2172b0af84de592530349f7b9a094052b223"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATTA_",
+          "key": "BATTA_FS_LOW_ACT",
+          "recordSha256": "afcbe858cc62077f42dfdfbb5fe5fec41d5e9e6a2ca236437d6a73b8f700ab6e"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATTB_",
+          "key": "BATTB_FS_LOW_ACT",
+          "recordSha256": "f163ae6dcb0ea1a79e635ea755ac2fb17ec7997de06209e3be3f5924aecf427f"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATTC_",
+          "key": "BATTC_FS_LOW_ACT",
+          "recordSha256": "dd95a0d7969bd0d01fba31d62785b5c5bcbb22c70f08dd88266a9c51318a2bc0"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATTD_",
+          "key": "BATTD_FS_LOW_ACT",
+          "recordSha256": "459f83542cb735baa240c9e4c9b9d84ae2c1d85fe783271c1a3a1c8cfc2086bf"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATTE_",
+          "key": "BATTE_FS_LOW_ACT",
+          "recordSha256": "1dbd8c4c712dad9cab1fbfc245fa4b5ce9d33ed84c3b6902e7ec58097ec2e299"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATTF_",
+          "key": "BATTF_FS_LOW_ACT",
+          "recordSha256": "7023e5a92f6da656d4152397498d19726b45bb3ee736e3f1a7c0527b7cde3dab"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATTG_",
+          "key": "BATTG_FS_LOW_ACT",
+          "recordSha256": "b85ad01dfa3c9e781a094af0072520e02c568d88188102fa57a18bcd2dec6c38"
+        }
+      ]
+    },
+    {
+      "groupId": 696,
+      "englishSha256": "ea522d3c8adad78007d0fa9f291d9cc7bbbf10e1fff38c69da0578697204e23c",
+      "chinese": "选择电池达到低电池状态、触发相应失效保护时执行的动作。",
+      "fromOfficialSource": true,
+      "residualReviewId": 7,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT_",
+          "key": "BATT_FS_LOW_ACT",
+          "recordSha256": "5e3fcfbe7a5f2e5b1e91eb6fc815873e9b2d56e3f89d8b4578098a8894b6e818"
+        }
+      ]
+    },
+    {
+      "groupId": 697,
+      "englishSha256": "3c1147b953a476177c4391ca5bcd7515b5b013a4bc36feed49de146c15729eb3",
+      "chinese": "角速度控制器的微分前馈增益，输出与目标变化率成正比。",
+      "fromOfficialSource": true,
+      "residualReviewId": 8,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_PIT_D_FF",
+          "recordSha256": "d5efe12643500fcf463b7e6a3162255492d0fa2c738719e1fc819cc3de929a76"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_RLL_D_FF",
+          "recordSha256": "297e730040c1e05361a5041d76a29b7382bb0e50b6e5e41b3cc526de4f3de06b"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_YAW_D_FF",
+          "recordSha256": "e32494d70e3a4ed5c569791d8d0c248c0bc988813b99d0750ac3b0bbf16e5354"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_PIT_D_FF",
+          "recordSha256": "d5efe12643500fcf463b7e6a3162255492d0fa2c738719e1fc819cc3de929a76"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_RLL_D_FF",
+          "recordSha256": "297e730040c1e05361a5041d76a29b7382bb0e50b6e5e41b3cc526de4f3de06b"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_YAW_D_FF",
+          "recordSha256": "e32494d70e3a4ed5c569791d8d0c248c0bc988813b99d0750ac3b0bbf16e5354"
+        }
+      ]
+    },
+    {
+      "groupId": 698,
+      "englishSha256": "961f46395deea34fdef7971cbc075d2ed7777e59e92e92265c9771b2949d0edf",
+      "chinese": "跟随目标的 MAVLink 系统 ID。0 表示尚未选择目标，跟随尚未启用。",
+      "fromOfficialSource": true,
+      "residualReviewId": 9,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "FOLL",
+          "key": "FOLL_SYSID",
+          "recordSha256": "ac53d6fb418cd5a21345eaf99debd46b64f4af32f58088232aae59ee6231bc2e"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "FOLL",
+          "key": "FOLL_SYSID",
+          "recordSha256": "ac53d6fb418cd5a21345eaf99debd46b64f4af32f58088232aae59ee6231bc2e"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "FOLL",
+          "key": "FOLL_SYSID",
+          "recordSha256": "ac53d6fb418cd5a21345eaf99debd46b64f4af32f58088232aae59ee6231bc2e"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "FOLL",
+          "key": "FOLL_SYSID",
+          "recordSha256": "ac53d6fb418cd5a21345eaf99debd46b64f4af32f58088232aae59ee6231bc2e"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "FOLL",
+          "key": "FOLL_SYSID",
+          "recordSha256": "ac53d6fb418cd5a21345eaf99debd46b64f4af32f58088232aae59ee6231bc2e"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "FOLL",
+          "key": "FOLL_SYSID",
+          "recordSha256": "ac53d6fb418cd5a21345eaf99debd46b64f4af32f58088232aae59ee6231bc2e"
+        }
+      ]
+    },
+    {
+      "groupId": 699,
+      "englishSha256": "e6c5606473de8e31a102b628a36c6c23e3cbccdefaa64304e4a6a3f88ef8fdcd",
+      "chinese": "用于选择 PX4 或 VRBRAIN 板卡类型。PX4 板卡设为 0 时自动检测。",
+      "fromOfficialSource": true,
+      "residualReviewId": 10,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BRD_",
+          "key": "BRD_TYPE",
+          "recordSha256": "00cabe009b43052d276c83d697f2209c5a6f157686536fbb73d969a7db37452e"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BRD_",
+          "key": "BRD_TYPE",
+          "recordSha256": "00cabe009b43052d276c83d697f2209c5a6f157686536fbb73d969a7db37452e"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BRD_",
+          "key": "BRD_TYPE",
+          "recordSha256": "00cabe009b43052d276c83d697f2209c5a6f157686536fbb73d969a7db37452e"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BRD_",
+          "key": "BRD_TYPE",
+          "recordSha256": "00cabe009b43052d276c83d697f2209c5a6f157686536fbb73d969a7db37452e"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BRD_",
+          "key": "BRD_TYPE",
+          "recordSha256": "00cabe009b43052d276c83d697f2209c5a6f157686536fbb73d969a7db37452e"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BRD_",
+          "key": "BRD_TYPE",
+          "recordSha256": "00cabe009b43052d276c83d697f2209c5a6f157686536fbb73d969a7db37452e"
+        }
+      ]
+    },
+    {
+      "groupId": 700,
+      "englishSha256": "75949a9578087192f9f15158f24ebe8a03d35f19c0e07802e19d97f15820899c",
+      "chinese": "高度测量噪声的均方根值。增大该值会降低气压计测量的权重，使滤波器对气压计测量误差响应较慢，也更容易受到 GPS 和加速度计误差影响。当 EK3_SRCx_POSZ 为 0 时，可能需要增大该值。此时该值也是合成零高度测量的噪声。",
+      "fromOfficialSource": true,
+      "residualReviewId": 11,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "EK3_",
+          "key": "EK3_ALT_M_NSE",
+          "recordSha256": "a4326b3ebf484cf24fa9ec546213e5964aea5c32c5d57df0406beae0c61d2c52"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "EK3_",
+          "key": "EK3_ALT_M_NSE",
+          "recordSha256": "a4326b3ebf484cf24fa9ec546213e5964aea5c32c5d57df0406beae0c61d2c52"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "EK3_",
+          "key": "EK3_ALT_M_NSE",
+          "recordSha256": "a4326b3ebf484cf24fa9ec546213e5964aea5c32c5d57df0406beae0c61d2c52"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "EK3_",
+          "key": "EK3_ALT_M_NSE",
+          "recordSha256": "a4326b3ebf484cf24fa9ec546213e5964aea5c32c5d57df0406beae0c61d2c52"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "EK3_",
+          "key": "EK3_ALT_M_NSE",
+          "recordSha256": "a4326b3ebf484cf24fa9ec546213e5964aea5c32c5d57df0406beae0c61d2c52"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "EK3_",
+          "key": "EK3_ALT_M_NSE",
+          "recordSha256": "a4326b3ebf484cf24fa9ec546213e5964aea5c32c5d57df0406beae0c61d2c52"
+        }
+      ]
+    },
+    {
+      "groupId": 701,
+      "englishSha256": "cb7adc37b48933c303d5c38aa75bd9ab254d5d4057b8fc70c88c216e96ab2c66",
+      "chinese": "设置两路串口直通连接的一端。两端都设置后，在任一端口收到的数据都会传到另一端口。",
+      "fromOfficialSource": true,
+      "residualReviewId": 12,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL_PASS1",
+          "recordSha256": "4ca08fa7aec2a6d7392ae7929c5f29beee72f1b354bd5f5a930e2afe6eb90871"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL_PASS1",
+          "recordSha256": "4ca08fa7aec2a6d7392ae7929c5f29beee72f1b354bd5f5a930e2afe6eb90871"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL_PASS1",
+          "recordSha256": "4ca08fa7aec2a6d7392ae7929c5f29beee72f1b354bd5f5a930e2afe6eb90871"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL_PASS1",
+          "recordSha256": "4ca08fa7aec2a6d7392ae7929c5f29beee72f1b354bd5f5a930e2afe6eb90871"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL_PASS1",
+          "recordSha256": "4ca08fa7aec2a6d7392ae7929c5f29beee72f1b354bd5f5a930e2afe6eb90871"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL_PASS1",
+          "recordSha256": "4ca08fa7aec2a6d7392ae7929c5f29beee72f1b354bd5f5a930e2afe6eb90871"
+        }
+      ]
+    },
+    {
+      "groupId": 702,
+      "englishSha256": "450e53261c116c307b65833dee5ec300ecb07c9606e45c87db3ce545ff212816",
+      "chinese": "设置两路串口直通连接的一端。两端都设置后，在任一端口收到的数据都会传到另一端口。通常重启后此值回到 -1，以关闭直通。SERIAL_PASSTIMO 为 -1 时保留此设置。",
+      "fromOfficialSource": true,
+      "residualReviewId": 13,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL_PASS2",
+          "recordSha256": "e27fb04445365b151f7e660a9e92db6b9df86f1110c0c52c8dc84e526abe3f78"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL_PASS2",
+          "recordSha256": "e27fb04445365b151f7e660a9e92db6b9df86f1110c0c52c8dc84e526abe3f78"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL_PASS2",
+          "recordSha256": "e27fb04445365b151f7e660a9e92db6b9df86f1110c0c52c8dc84e526abe3f78"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL_PASS2",
+          "recordSha256": "e27fb04445365b151f7e660a9e92db6b9df86f1110c0c52c8dc84e526abe3f78"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL_PASS2",
+          "recordSha256": "e27fb04445365b151f7e660a9e92db6b9df86f1110c0c52c8dc84e526abe3f78"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL_PASS2",
+          "recordSha256": "e27fb04445365b151f7e660a9e92db6b9df86f1110c0c52c8dc84e526abe3f78"
+        }
+      ]
+    },
+    {
+      "groupId": 703,
+      "englishSha256": "3ee4fb6227f348086ae81090aec2ca65010e03e58f0e45db5efb6ca37bfbd530",
+      "chinese": "保留在内存中的 32×28 地形缓存块数量。每块约占 1,800 字节。",
+      "fromOfficialSource": true,
+      "residualReviewId": 14,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TERRAIN_",
+          "key": "TERRAIN_CACHE_SZ",
+          "recordSha256": "0227795d549830b5ec68ffd74bced09f6c647d020ea2def71c6d3df7bd9277b8"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TERRAIN_",
+          "key": "TERRAIN_CACHE_SZ",
+          "recordSha256": "0227795d549830b5ec68ffd74bced09f6c647d020ea2def71c6d3df7bd9277b8"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "TERRAIN_",
+          "key": "TERRAIN_CACHE_SZ",
+          "recordSha256": "0227795d549830b5ec68ffd74bced09f6c647d020ea2def71c6d3df7bd9277b8"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "TERRAIN_",
+          "key": "TERRAIN_CACHE_SZ",
+          "recordSha256": "0227795d549830b5ec68ffd74bced09f6c647d020ea2def71c6d3df7bd9277b8"
+        }
+      ]
+    },
+    {
+      "groupId": 704,
+      "englishSha256": "24a4ca0b05a13619a15106c787b41fe2e9ad5c2787150ca2861cf77798f63699",
+      "chinese": "第一个发现的 GPS 接收机的节点 ID。在 4.6 及更高版本中更名为 GPS1_CAN_NODEID。",
+      "fromOfficialSource": true,
+      "residualReviewId": 15,
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "GPS",
+          "key": "GPS_CAN_NODEID1",
+          "recordSha256": "7fc23c7fc84615d88e4341fb03d1def2c94d028b4bb9e5c3ddff03f1fc28a7c4"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "GPS",
+          "key": "GPS_CAN_NODEID1",
+          "recordSha256": "7fc23c7fc84615d88e4341fb03d1def2c94d028b4bb9e5c3ddff03f1fc28a7c4"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "GPS",
+          "key": "GPS_CAN_NODEID1",
+          "recordSha256": "7fc23c7fc84615d88e4341fb03d1def2c94d028b4bb9e5c3ddff03f1fc28a7c4"
+        }
+      ]
+    },
+    {
+      "groupId": 705,
+      "englishSha256": "0d44fe6fa9bc3af50c73356e74a273a7c2b3e1297327929fe71e5975d3a49301",
+      "chinese": "第二个发现的 GPS 接收机的节点 ID。在 4.6 及更高版本中更名为 GPS2_CAN_NODEID。",
+      "fromOfficialSource": true,
+      "residualReviewId": 16,
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "GPS",
+          "key": "GPS_CAN_NODEID2",
+          "recordSha256": "a8b8b4d918544c3a0fb16f849cd458e1ffc46b2637824772ae429d40b9ecb0e3"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "GPS",
+          "key": "GPS_CAN_NODEID2",
+          "recordSha256": "a8b8b4d918544c3a0fb16f849cd458e1ffc46b2637824772ae429d40b9ecb0e3"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "GPS",
+          "key": "GPS_CAN_NODEID2",
+          "recordSha256": "a8b8b4d918544c3a0fb16f849cd458e1ffc46b2637824772ae429d40b9ecb0e3"
+        }
+      ]
+    },
+    {
+      "groupId": 706,
+      "englishSha256": "54014c88aaf1fcb18d54f0476c509e2dc7551d4d34ee2f9447f7d33e6d1f7591",
+      "chinese": "与 SBP 消息的 msg_type 字段按位与，以决定是否记录 SBR1 和 SBR2 数据。",
+      "fromOfficialSource": true,
+      "residualReviewId": 17,
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "GPS",
+          "key": "GPS_SBP_LOGMASK",
+          "recordSha256": "c1fb5cffb8f1256233f8ef4d52678e000b251aa1eb2c04a0007924255e5e281a"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "GPS",
+          "key": "GPS_SBP_LOGMASK",
+          "recordSha256": "c1fb5cffb8f1256233f8ef4d52678e000b251aa1eb2c04a0007924255e5e281a"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "GPS",
+          "key": "GPS_SBP_LOGMASK",
+          "recordSha256": "c1fb5cffb8f1256233f8ef4d52678e000b251aa1eb2c04a0007924255e5e281a"
+        }
+      ]
+    },
+    {
+      "groupId": 707,
+      "englishSha256": "85aa9664e99741e9fe5dbc374be0dbe4a842902028eb00b588f51379e64637eb",
+      "chinese": "EEPROM 格式发生变化时递增此值。",
+      "fromOfficialSource": true,
+      "residualReviewId": 18,
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Copter",
+          "section": "vehicles",
+          "group": "ArduCopter",
+          "key": "FORMAT_VERSION",
+          "recordSha256": "c2f7763141e5bfb4ad024233b43959a4bc8c25515a04e456bf2ae10ed0d9c16f"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "vehicles",
+          "group": "ArduCopter",
+          "key": "FORMAT_VERSION",
+          "recordSha256": "c2f7763141e5bfb4ad024233b43959a4bc8c25515a04e456bf2ae10ed0d9c16f"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "vehicles",
+          "group": "ArduCopter",
+          "key": "FORMAT_VERSION",
+          "recordSha256": "c2f7763141e5bfb4ad024233b43959a4bc8c25515a04e456bf2ae10ed0d9c16f"
+        }
+      ]
+    },
+    {
+      "groupId": 708,
+      "englishSha256": "50bf0dd278b33206eb0ab3595cb371a0d7ae36f6b180018cbb967c59907c9947",
+      "chinese": "限制地面站选择飞行模式的位掩码。置位的模式仍可由遥控器或失控保护进入。",
+      "fromOfficialSource": true,
+      "residualReviewId": 19,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "VEHICLE",
+          "key": "FLTMODE_GCSBLOCK",
+          "recordSha256": "fc0e21e7c879f5b48a3064e93b63834201a07f690e6b606c286aedb8abfe78a8"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "VEHICLE",
+          "key": "FLTMODE_GCSBLOCK",
+          "recordSha256": "fc0e21e7c879f5b48a3064e93b63834201a07f690e6b606c286aedb8abfe78a8"
+        }
+      ]
+    },
+    {
+      "groupId": 709,
+      "englishSha256": "f41835db2cc4a813185aec6fc36e5742a2c512490fbb8a414ed1a0b8c3c6de7f",
+      "chinese": "定义 Home 上方用于确定最大爬升高度的锥体。",
+      "fromOfficialSource": true,
+      "residualReviewId": 20,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "vehicles",
+          "group": "ArduCopter",
+          "key": "RTL_CONE_SLOPE",
+          "recordSha256": "cb8d547c459d2f976e8868543a757832f8f1ac69fc438818719ac9ded22f5cbd"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "vehicles",
+          "group": "ArduCopter",
+          "key": "RTL_CONE_SLOPE",
+          "recordSha256": "cb8d547c459d2f976e8868543a757832f8f1ac69fc438818719ac9ded22f5cbd"
+        }
+      ]
+    },
+    {
+      "groupId": 710,
+      "englishSha256": "a9b63afb2f8927c658cbc0263823afc5501b58ec8f1bde2874f3214dc61035c8",
+      "chinese": "飞行模式开关第 1 档对应的模式。当前固定构建把经过有效性检查且低于 1,231 微秒的输入判为第 1 档。",
+      "fromOfficialSource": true,
+      "residualReviewId": 21,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "vehicles",
+          "group": "ArduPlane",
+          "key": "FLTMODE1",
+          "recordSha256": "ce2799d4f38701a6d3edbabedbe72d1c122eda3bcbf23637939f78e7361ec3fa"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "vehicles",
+          "group": "ArduPlane",
+          "key": "FLTMODE1",
+          "recordSha256": "ce2799d4f38701a6d3edbabedbe72d1c122eda3bcbf23637939f78e7361ec3fa"
+        }
+      ]
+    },
+    {
+      "groupId": 711,
+      "englishSha256": "c2c4c8b1c823ca8f17fb8a6df2222674d28e95162a9ae896745569986d7e2a72",
+      "chinese": "飞行模式开关第 2 档对应的模式，输入为 1,231 至 1,360 微秒。",
+      "fromOfficialSource": true,
+      "residualReviewId": 22,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "vehicles",
+          "group": "ArduPlane",
+          "key": "FLTMODE2",
+          "recordSha256": "b6334216d461724d533994a146139c6da7360991f8f4ff75dc8084fcea107587"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "vehicles",
+          "group": "ArduPlane",
+          "key": "FLTMODE2",
+          "recordSha256": "b6334216d461724d533994a146139c6da7360991f8f4ff75dc8084fcea107587"
+        }
+      ]
+    },
+    {
+      "groupId": 712,
+      "englishSha256": "20beef0d30047a9e7a7d4f1e055644920812147b6e5f468bd250aa44a4510c2d",
+      "chinese": "飞行模式开关第 3 档对应的模式，输入为 1,361 至 1,490 微秒。",
+      "fromOfficialSource": true,
+      "residualReviewId": 23,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "vehicles",
+          "group": "ArduPlane",
+          "key": "FLTMODE3",
+          "recordSha256": "16678864efae6c219c2653d1b3c0403b7d0c23c3170852ba027e68da3da54a7c"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "vehicles",
+          "group": "ArduPlane",
+          "key": "FLTMODE3",
+          "recordSha256": "16678864efae6c219c2653d1b3c0403b7d0c23c3170852ba027e68da3da54a7c"
+        }
+      ]
+    },
+    {
+      "groupId": 713,
+      "englishSha256": "6e397b2b6bc772dc9cf0e2c16f812b12a42850a0ff7bac5ddf484ff97626c674",
+      "chinese": "飞行模式开关第 4 档对应的模式，输入为 1,491 至 1,620 微秒。",
+      "fromOfficialSource": true,
+      "residualReviewId": 24,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "vehicles",
+          "group": "ArduPlane",
+          "key": "FLTMODE4",
+          "recordSha256": "0dc830937bbaa692be32d498c2b387cb6c9f8aeccddc58d6ff9518d8ff9029d6"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "vehicles",
+          "group": "ArduPlane",
+          "key": "FLTMODE4",
+          "recordSha256": "0dc830937bbaa692be32d498c2b387cb6c9f8aeccddc58d6ff9518d8ff9029d6"
+        }
+      ]
+    },
+    {
+      "groupId": 714,
+      "englishSha256": "db7d4c4e76ebfd7e364065552bbed8aed943a0fab545f8b10dc3134bc5afd3ce",
+      "chinese": "飞行模式开关第 5 档对应的模式，输入为 1,621 至 1,749 微秒。",
+      "fromOfficialSource": true,
+      "residualReviewId": 25,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "vehicles",
+          "group": "ArduPlane",
+          "key": "FLTMODE5",
+          "recordSha256": "5f7b380f7f59989ddc42c83eb944ffce5d639c4f880a9c33341d1be02a2ef894"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "vehicles",
+          "group": "ArduPlane",
+          "key": "FLTMODE5",
+          "recordSha256": "5f7b380f7f59989ddc42c83eb944ffce5d639c4f880a9c33341d1be02a2ef894"
+        }
+      ]
+    },
+    {
+      "groupId": 715,
+      "englishSha256": "724f725924ef329b8f8e385d1fa00b9ffd70f5f9c8359219948e40d6545a4404",
+      "chinese": "飞行模式开关第 6 档对应的模式。当前固定构建把经过有效性检查且达到或超过 1,750 微秒的输入判为第 6 档。",
+      "fromOfficialSource": true,
+      "residualReviewId": 26,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "vehicles",
+          "group": "ArduPlane",
+          "key": "FLTMODE6",
+          "recordSha256": "93e2e9315ddd50829b712546ba95521009099e8332caee8d3ca04c58b5619b6f"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "vehicles",
+          "group": "ArduPlane",
+          "key": "FLTMODE6",
+          "recordSha256": "93e2e9315ddd50829b712546ba95521009099e8332caee8d3ca04c58b5619b6f"
+        }
+      ]
+    },
+    {
+      "groupId": 716,
+      "englishSha256": "0f7c952b7fa5cb8a8c836a9c5e73f971e7d39b1948c17a4b001c4eb846d1e948",
+      "chinese": "油门输出每秒允许变化的最大百分比。文档以每个主回路 1 微秒的舵机脉宽变化估算可实现的下限，约为 SCHED_LOOP_RATE 除以 10。",
+      "fromOfficialSource": true,
+      "residualReviewId": 27,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "vehicles",
+          "group": "ArduPlane",
+          "key": "THR_SLEWRATE",
+          "recordSha256": "b07971243cf8a0439fe514fbb86bf061c1baec34dfb63e753acf44dc15d705ed"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "vehicles",
+          "group": "ArduPlane",
+          "key": "THR_SLEWRATE",
+          "recordSha256": "b07971243cf8a0439fe514fbb86bf061c1baec34dfb63e753acf44dc15d705ed"
+        }
+      ]
+    },
+    {
+      "groupId": 717,
+      "englishSha256": "bf327dacc51ac51ff2937e0845ecc6d574ca6759e5fab4c964812feddb9818a3",
+      "chinese": "俯仰角速度控制器的 D 增益，用于补偿目标与实际俯仰角速度之差的短期变化。",
+      "fromOfficialSource": true,
+      "residualReviewId": 28,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_PIT_D",
+          "recordSha256": "a198f0029fd2c0aac9037314074c84c1242c23e453fcf7d90e16e0283b255a9f"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_PIT_D",
+          "recordSha256": "a198f0029fd2c0aac9037314074c84c1242c23e453fcf7d90e16e0283b255a9f"
+        }
+      ]
+    },
+    {
+      "groupId": 718,
+      "englishSha256": "b9601456956594e590d4d9ad6db1ae62b5cdabd0599f58cd6b919a0d56afd8fc",
+      "chinese": "俯仰角速度控制器的 I 增益，用于修正目标与实际俯仰角速度之间的长期偏差。",
+      "fromOfficialSource": true,
+      "residualReviewId": 29,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_PIT_I",
+          "recordSha256": "530198ced6e2216cda96a0628b80c15106fac0f4bd71b3faa8710bec6822f037"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_PIT_I",
+          "recordSha256": "530198ced6e2216cda96a0628b80c15106fac0f4bd71b3faa8710bec6822f037"
+        }
+      ]
+    },
+    {
+      "groupId": 719,
+      "englishSha256": "a5897e3a39e68b06e76b85d2a562795f191de3484639b230a7afe223a1e4ae9a",
+      "chinese": "俯仰角速度控制器的 P 增益，输出与目标和实际俯仰角速度之差成正比。",
+      "fromOfficialSource": true,
+      "residualReviewId": 30,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_PIT_P",
+          "recordSha256": "78a429d06dde886ff067d27ed5cc81ce5970e333afa35de52b35e80193cfc1a9"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_PIT_P",
+          "recordSha256": "78a429d06dde886ff067d27ed5cc81ce5970e333afa35de52b35e80193cfc1a9"
+        }
+      ]
+    },
+    {
+      "groupId": 720,
+      "englishSha256": "7c98eceae3b3246bdecf1d6e05c9c1d8d1c9e4a00705d29e146905f977378d6e",
+      "chinese": "俯仰角速度控制器的前馈增益。",
+      "fromOfficialSource": true,
+      "residualReviewId": 31,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_PIT_FF",
+          "recordSha256": "08af278e1a632ca917f056d2e64ef1cdb1abd8841aa1b218e39ab3a9de6a6ad4"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_PIT_FF",
+          "recordSha256": "08af278e1a632ca917f056d2e64ef1cdb1abd8841aa1b218e39ab3a9de6a6ad4"
+        }
+      ]
+    },
+    {
+      "groupId": 721,
+      "englishSha256": "13981ffdb037a883f6ab9e3ee202d540cbcad86db0a7741ef74b6fc5077060eb",
+      "chinese": "设置热气流盘旋期间允许离 Home 的最大水平距离。若进入盘旋前的模式并非 Auto，且距离超过此值，固件请求切换到 RTL。-1 表示停用此距离检查。",
+      "fromOfficialSource": true,
+      "residualReviewId": 32,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SOAR_",
+          "key": "SOAR_MAX_RADIUS",
+          "recordSha256": "14d4f4d4b3bfabce0a1f63a25321fc82753c03b9080cf6891a51845f518bc8e3"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SOAR_",
+          "key": "SOAR_MAX_RADIUS",
+          "recordSha256": "14d4f4d4b3bfabce0a1f63a25321fc82753c03b9080cf6891a51845f518bc8e3"
+        }
+      ]
+    },
+    {
+      "groupId": 722,
+      "englishSha256": "acfcbd1b6e9e974c5f00dcb689e66f8c0dd0f9726fcc6e257b2124b9410fda1b",
+      "chinese": "横滚角速度控制器的 D 增益，用于补偿目标与实际横滚角速度之差的短期变化。",
+      "fromOfficialSource": true,
+      "residualReviewId": 33,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_RLL_D",
+          "recordSha256": "a70635e25104faa41ddebeac2d682d538c478c0ab196bbac562f7632e44a59a8"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_RLL_D",
+          "recordSha256": "a70635e25104faa41ddebeac2d682d538c478c0ab196bbac562f7632e44a59a8"
+        }
+      ]
+    },
+    {
+      "groupId": 723,
+      "englishSha256": "9beb1d626e98824506efa77df8d06a4f491fa7fd0ccb9d0f13791196d2cf315d",
+      "chinese": "横滚角速度控制器的 I 增益，用于修正目标与实际横滚角速度之间的长期偏差。",
+      "fromOfficialSource": true,
+      "residualReviewId": 34,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_RLL_I",
+          "recordSha256": "42604f1616f3c2aa402a47f1c86bea30057c4141ebfee6318fb143817cce7a2b"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_RLL_I",
+          "recordSha256": "42604f1616f3c2aa402a47f1c86bea30057c4141ebfee6318fb143817cce7a2b"
+        }
+      ]
+    },
+    {
+      "groupId": 724,
+      "englishSha256": "213fac8a44de68ea9c67873291e94e4d955c64ec4055aac8cf030cffeb07089d",
+      "chinese": "横滚角速度控制器的 P 增益，输出与目标和实际横滚角速度之差成正比。",
+      "fromOfficialSource": true,
+      "residualReviewId": 35,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_RLL_P",
+          "recordSha256": "00d445ce1cf0d9ae68ca5e008a85d9eeccb2e02f0db508a41264a0924415acbd"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_RLL_P",
+          "recordSha256": "00d445ce1cf0d9ae68ca5e008a85d9eeccb2e02f0db508a41264a0924415acbd"
+        }
+      ]
+    },
+    {
+      "groupId": 725,
+      "englishSha256": "14e1bb3f132b088b8761cfa3e531ddb811d7563464e11ecc2fe887d81d0025d0",
+      "chinese": "横滚角速度控制器的前馈增益。",
+      "fromOfficialSource": true,
+      "residualReviewId": 36,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_RLL_FF",
+          "recordSha256": "87b7f7d7d8d507e9a95120833360ccace16d8bf52377fdc34acafd83b83cb533"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_RLL_FF",
+          "recordSha256": "87b7f7d7d8d507e9a95120833360ccace16d8bf52377fdc34acafd83b83cb533"
+        }
+      ]
+    },
+    {
+      "groupId": 726,
+      "englishSha256": "f9a5b73de414882b091878cbd0664546a42d90884abe646bdcf657dbfe38ba01",
+      "chinese": "选择由 RC 发射机旋钮调节的参数（通常为 PID 增益）。通过将 RCx_OPTION 设为 219 指定所用的 RC 输入通道。",
+      "fromOfficialSource": true,
+      "residualReviewId": 37,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "vehicles",
+          "group": "ArduCopter",
+          "key": "TUNE",
+          "recordSha256": "0a763ce1eea860f2decc6d566da716d8c51aa2d24234efd4286c39621c4b9935"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "vehicles",
+          "group": "ArduCopter",
+          "key": "TUNE",
+          "recordSha256": "0a763ce1eea860f2decc6d566da716d8c51aa2d24234efd4286c39621c4b9935"
+        }
+      ]
+    },
+    {
+      "groupId": 727,
+      "englishSha256": "562a7aaf0e54bbda95b84b0eb82136deab2d63707cba244946d6a700c8c21920",
+      "chinese": "选择由 RC 发射机旋钮调节的参数（通常为 PID 增益）。通过将 RCx_OPTION 设为 220 指定所用的 RC 输入通道。",
+      "fromOfficialSource": true,
+      "residualReviewId": 38,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "vehicles",
+          "group": "ArduCopter",
+          "key": "TUNE2",
+          "recordSha256": "ff9e1e6b39fa5ad6b59ff9ff378fb95a3be845ad0ad02126fa46f18988310f47"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "vehicles",
+          "group": "ArduCopter",
+          "key": "TUNE2",
+          "recordSha256": "ff9e1e6b39fa5ad6b59ff9ff378fb95a3be845ad0ad02126fa46f18988310f47"
+        }
+      ]
+    },
+    {
+      "groupId": 728,
+      "englishSha256": "50959f39cdbbe67d14b78e549fe9783a1c9d3f934d8b7135764707af5f4163df",
+      "chinese": "选择在电机联锁启用（油门保持关闭）时，用于确定 HeliRSC 舵机通道油门输出的旋翼转速控制类型。RC 直通会将 RC 电机联锁通道的输入作为油门输出。External Gov SetPoint 会将 RSC SetPoint 参数值作为油门输出。Throttle Curve 会根据总距输出，使用 5 点油门曲线确定油门输出。AutoThrottle 要求有旋翼转速传感器，包含高级自动油门调速器，主要用于活塞和涡轮发动机。警告：使用 AutoThrottle 前，必须在 Throttle Curve 模式下正确调校油门斜坡时间和油门曲线。",
+      "fromOfficialSource": true,
+      "residualReviewId": 39,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "H_RSC_",
+          "key": "H_RSC_MODE",
+          "recordSha256": "cd0845d9a5097aa9f9cdb8e50ec141172da874277bf54f51d4b7c1e48a5ea0bf"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "H_RSC_",
+          "key": "H_RSC_MODE",
+          "recordSha256": "cd0845d9a5097aa9f9cdb8e50ec141172da874277bf54f51d4b7c1e48a5ea0bf"
+        }
+      ]
+    },
+    {
+      "groupId": 729,
+      "englishSha256": "ade56af7502b29f05a8b19414d9c7b9cf2719e66924aa7ba8eb07042bc8f2164",
+      "chinese": "尾部类型选择。Servo Only 使用尾桨总距提供偏航控制（包括稳定），并通过分配给 Motor4 的输出实现。Servo with External Gyro 使用外部陀螺仪通过舵机控制尾桨总距。无稳定的偏航控制通过分配给 Motor4 的输出传递给外部陀螺仪。Direct Drive Variable Pitch（DDVP）用于尾部电机 ESC 连接到功能为 HeliTailRSC 的输出的机型。尾桨总距仍由分配为 Motor4 功能的输出上的舵机实现。Direct Drive Fixed Pitch（DDFP）CW 用于从上方看旋翼顺时针旋转、且电机 ESC 由功能为 Motor4 的输出控制的尾部。Direct Drive Fixed Pitch（DDFP）CCW 用于从上方看旋翼逆时针旋转、且电机 ESC 由功能为 Motor4 的输出控制的尾部。在两种 DDFP 情况下，尾部不使用舵机，而是使用 Motor4 输出上的尾部电机 ESC，通过电机转速控制偏航轴。",
+      "fromOfficialSource": true,
+      "residualReviewId": 40,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "H_",
+          "key": "H_TAIL_TYPE",
+          "recordSha256": "b83a15a4d449b74cc816515d2fba543aeb3a589221c040182636b09555a8d06f"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "H_",
+          "key": "H_TAIL_TYPE",
+          "recordSha256": "b83a15a4d449b74cc816515d2fba543aeb3a589221c040182636b09555a8d06f"
+        }
+      ]
+    },
+    {
+      "groupId": 730,
+      "englishSha256": "98723b473642daa86af18c85195d656584136def24903a3daa20b0fbd88fcb4a",
+      "chinese": "设置热气流盘旋的漂移阈值。没有可用任务航段时，以热气流中心到开始盘旋位置的水平距离判定。有任务航段时，判定横向和逆向偏移，也检查是否已越过下一航点。漂移超限后恢复先前模式。-1 停用此检查。",
+      "fromOfficialSource": true,
+      "residualReviewId": 41,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SOAR_",
+          "key": "SOAR_MAX_DRIFT",
+          "recordSha256": "c59bfa8851905addb0274e3e64c1960986ab40200354ad3c211658900c9f6dc8"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SOAR_",
+          "key": "SOAR_MAX_DRIFT",
+          "recordSha256": "c59bfa8851905addb0274e3e64c1960986ab40200354ad3c211658900c9f6dc8"
+        }
+      ]
+    },
+    {
+      "groupId": 731,
+      "englishSha256": "d8645b12e35626ce2ab67ecea7a168b6cdd17f773cb156dc435078ae531c2af1",
+      "chinese": "自动降落期间每秒允许的油门变化百分比。0 沿用 THR_SLEWRATE。设为 20 表示油门从 0 到 100% 约需 5 秒。原文不建议低于 50，因为空速较低时油门增加过慢可能造成失速。",
+      "fromOfficialSource": true,
+      "residualReviewId": 42,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "LAND_",
+          "key": "LAND_THR_SLEW",
+          "recordSha256": "4b64cdc6f046f49fc6715f75d47ef4a62d2a51b64f7855a866859e14bdac41c0"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "LAND_",
+          "key": "LAND_THR_SLEW",
+          "recordSha256": "4b64cdc6f046f49fc6715f75d47ef4a62d2a51b64f7855a866859e14bdac41c0"
+        }
+      ]
+    },
+    {
+      "groupId": 732,
+      "englishSha256": "faa27bbfd0854d889d37282f923f670a6cba729ad591b8012e9cd77a6897c83c",
+      "chinese": "自动起飞期间每秒允许的油门变化百分比。0 沿用 THR_SLEWRATE。滑跑起飞时，较低的速率可减缓加速，便于地面转向。设为 20 表示油门从 0 到 100% 约需 5 秒。原文不建议低于 20，因为飞机可能在油门不足时开始爬升。-1 表示不限起飞油门变化速率。",
+      "fromOfficialSource": true,
+      "residualReviewId": 43,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "vehicles",
+          "group": "ArduPlane",
+          "key": "TKOFF_THR_SLEW",
+          "recordSha256": "a75571fe6e8b05eccb1c54721fd55b2d542a4302a000c9adf6692f4efee166e3"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "vehicles",
+          "group": "ArduPlane",
+          "key": "TKOFF_THR_SLEW",
+          "recordSha256": "a75571fe6e8b05eccb1c54721fd55b2d542a4302a000c9adf6692f4efee166e3"
+        }
+      ]
+    },
+    {
+      "groupId": 733,
+      "englishSha256": "fbb3758f6eafba3b91b2ce111039960eb3edc4a4dc2a4d7452d3c755990e6500",
+      "chinese": "用于碰撞检测的 X 轴减速度阈值。越过阈值会标记可能的冲击，以便检测碰撞后及时上锁。数值越高，越强的冲击才会触发。原文建议对照飞行日志的 IMU X 轴数据，将阈值设得明显高于正常飞行中的减速度。原文以振动较小的电动飞机为例给出 25 m/s²（约 2.5 g），燃油机可能需要更高的值。0 停用这一轴向的冲击判定。",
+      "fromOfficialSource": true,
+      "residualReviewId": 44,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "vehicles",
+          "group": "ArduPlane",
+          "key": "CRASH_ACC_THRESH",
+          "recordSha256": "d3308fb0b2b9166f7fd5604e470528dfd34a1c7b6978ef89537127a4ef07f730"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "vehicles",
+          "group": "ArduPlane",
+          "key": "CRASH_ACC_THRESH",
+          "recordSha256": "d3308fb0b2b9166f7fd5604e470528dfd34a1c7b6978ef89537127a4ef07f730"
+        }
+      ]
+    },
+    {
+      "groupId": 734,
+      "englishSha256": "b93590340b4bd6a2fc30de54093c31c0d41fde97f12a25edf469c4b732d36359",
+      "chinese": "偏航角速度控制器的 D 增益，用于补偿目标与实际偏航角速度之差的短期变化。",
+      "fromOfficialSource": true,
+      "residualReviewId": 45,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_YAW_D",
+          "recordSha256": "bf2f20d83af722142f3d0e6f8f582f7e6e24abdf11c7a60fa0cb2afce974cf63"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_YAW_D",
+          "recordSha256": "bf2f20d83af722142f3d0e6f8f582f7e6e24abdf11c7a60fa0cb2afce974cf63"
+        }
+      ]
+    },
+    {
+      "groupId": 735,
+      "englishSha256": "0be11ff465576b18f126357cb6d252089d4335d39f723bc1089a1d6352fa616e",
+      "chinese": "偏航角速度控制器的 I 增益，用于修正目标与实际偏航角速度之间的长期偏差。",
+      "fromOfficialSource": true,
+      "residualReviewId": 46,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_YAW_I",
+          "recordSha256": "7ceb535f7f7f2363186725bb4efecbebf780895e327b39ca62341510361aa095"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_YAW_I",
+          "recordSha256": "7ceb535f7f7f2363186725bb4efecbebf780895e327b39ca62341510361aa095"
+        }
+      ]
+    },
+    {
+      "groupId": 736,
+      "englishSha256": "bab429ba2b8e15fa59a9b4152a50cef02c2f663c2648a2aeb8541bcad037338f",
+      "chinese": "偏航角速度控制器的 P 增益，输出与目标和实际偏航角速度之差成正比。",
+      "fromOfficialSource": true,
+      "residualReviewId": 47,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_YAW_P",
+          "recordSha256": "efab59da0c07472230fe14b05f11a96d063fd3ada33dc6ca9d91e49eed0b5612"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_YAW_P",
+          "recordSha256": "efab59da0c07472230fe14b05f11a96d063fd3ada33dc6ca9d91e49eed0b5612"
+        }
+      ]
+    },
+    {
+      "groupId": 737,
+      "englishSha256": "55f09476353ae6a4847c125f77ec1dc139541a0f80fcdbae63fc14f4af9e7c1e",
+      "chinese": "偏航角速度控制器的前馈增益。",
+      "fromOfficialSource": true,
+      "residualReviewId": 48,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_YAW_FF",
+          "recordSha256": "44a978109ef3b12bcb3ddf83ef8dfb0b387394a50bf88cc16088409620ce154e"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "Q_A_",
+          "key": "Q_A_RAT_YAW_FF",
+          "recordSha256": "44a978109ef3b12bcb3ddf83ef8dfb0b387394a50bf88cc16088409620ce154e"
+        }
+      ]
+    },
+    {
+      "groupId": 738,
+      "englishSha256": "3dac42a97720a0fc6a3cf9d03385f7a94a994fd5d02f9d3e82f7f12735f97114",
+      "chinese": "设置已连接的地面站持续失联后是否触发失效保护，以及触发后的动作。对应地面站的心跳中断时间超过 FS_GCS_TIMEOUT（默认 5 秒）时满足失联条件。额外动作及允许继续任务的情形见 FS_OPTIONS。",
+      "fromOfficialSource": true,
+      "residualReviewId": 49,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "vehicles",
+          "group": "ArduCopter",
+          "key": "FS_GCS_ENABLE",
+          "recordSha256": "5ff14016fb571bb6361140f7fbe50f9f2b04e58a5e3f487bde2678a03ad20f27"
+        }
+      ]
+    },
+    {
+      "groupId": 739,
+      "englishSha256": "d3bad4cb6bf8350e6ec93c5be80daaa5b5309c5618fcf636042359391ea55526",
+      "chinese": "航位推算开始时立即采取的失效保护操作。航位推算在 EKF 丢失位置和速度源、仅依靠风估计时开始。",
+      "fromOfficialSource": true,
+      "residualReviewId": 50,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "vehicles",
+          "group": "ArduCopter",
+          "key": "FS_DR_ENABLE",
+          "recordSha256": "294a5e6c5533e36d5541a87ac10006a5c6c7ba19cd58c72d7ee189fd6a6a631f"
+        }
+      ]
+    },
+    {
+      "groupId": 740,
+      "englishSha256": "31d0e9480895a7b449100852861349278cb58b736c224a7573ac2b8a23c44933",
+      "chinese": "设置是否启用由遥控油门输入触发的失控保护。适用动作见当前固件的原选项。",
+      "fromOfficialSource": true,
+      "residualReviewId": 51,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "vehicles",
+          "group": "ArduCopter",
+          "key": "FS_THR_ENABLE",
+          "recordSha256": "81829a10cae2c2ab854c342c6bdda4be8df2a3c568a122f8c34f63e63895667a"
+        }
+      ]
+    },
+    {
+      "groupId": 741,
+      "englishSha256": "51f93ce4cf8babe4cc5d3cceb3730c007660bb5b29953a23c55d48a6787c9685",
+      "chinese": "围栏被突破时应采取的操作。",
+      "fromOfficialSource": true,
+      "residualReviewId": 52,
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "FENCE_",
+          "key": "FENCE_ACTION",
+          "recordSha256": "43464a514c50ce990d1cfbf09c8b242f05b1f94b4ab4cb358f52820d5b1ee191"
+        }
+      ]
     }
   ],
   "directSourceEvidence": {
@@ -47552,5 +51574,109 @@
         "targets": 2
       }
     ]
+  },
+  "residualReview": {
+    "base": "7f993a32120993a561af50eddf04a6be50011e3d",
+    "queueSha256": "207c9b0a2cd61a36ec2611d4156aa6541ea422f7e7abbcd18968cb2eaf250d2b",
+    "sources": [
+      {
+        "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+        "path": "ArduPlane/servos.cpp",
+        "blob": "0977fc5a84b9240be2fb862d850431e9c95d10a1",
+        "sha256": "b326b41700bea01ccceee22c64b28972003739fa9ffb4434588b77b171b75c80"
+      },
+      {
+        "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+        "path": "ArduPlane/soaring.cpp",
+        "blob": "df5ef049101e6a68765934ab735e6a58c5e3cec5",
+        "sha256": "6dfcd2817e6739d34e8edc6e9a8d585c5c850d10d89277bb7a09e02c730cafce"
+      },
+      {
+        "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+        "path": "ArduPlane/is_flying.cpp",
+        "blob": "de56e5242135afae0fc63f61ed2862283826534b",
+        "sha256": "a39f16a9edf5642632cbf8403e3ae348c6a380ebec957dc678241d13168e44e9"
+      },
+      {
+        "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+        "path": "ArduPlane/servos.cpp",
+        "blob": "0977fc5a84b9240be2fb862d850431e9c95d10a1",
+        "sha256": "b326b41700bea01ccceee22c64b28972003739fa9ffb4434588b77b171b75c80"
+      },
+      {
+        "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+        "path": "ArduPlane/soaring.cpp",
+        "blob": "df5ef049101e6a68765934ab735e6a58c5e3cec5",
+        "sha256": "6dfcd2817e6739d34e8edc6e9a8d585c5c850d10d89277bb7a09e02c730cafce"
+      },
+      {
+        "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+        "path": "ArduPlane/is_flying.cpp",
+        "blob": "de56e5242135afae0fc63f61ed2862283826534b",
+        "sha256": "a39f16a9edf5642632cbf8403e3ae348c6a380ebec957dc678241d13168e44e9"
+      },
+      {
+        "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+        "path": "ArduCopter/events.cpp",
+        "blob": "161556013724e4deb30fbf03c7a53874b0a843bf",
+        "sha256": "d899b0ed9277de638a2ea084b7fde0332845689de08e54b1bf57afc2188abf15"
+      },
+      {
+        "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+        "path": "ArduPlane/mode_thermal.cpp",
+        "blob": "7e0cdcc209d33ed378a7f93dec901f348208f452",
+        "sha256": "e563330958a307baf07c802d8018333f20b1c85f7093782b1c873b760b516106"
+      },
+      {
+        "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+        "path": "ArduCopter/events.cpp",
+        "blob": "161556013724e4deb30fbf03c7a53874b0a843bf",
+        "sha256": "d899b0ed9277de638a2ea084b7fde0332845689de08e54b1bf57afc2188abf15"
+      },
+      {
+        "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+        "path": "ArduPlane/mode_thermal.cpp",
+        "blob": "7e0cdcc209d33ed378a7f93dec901f348208f452",
+        "sha256": "e563330958a307baf07c802d8018333f20b1c85f7093782b1c873b760b516106"
+      },
+      {
+        "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+        "path": "libraries/RC_Channel/RC_Channel.cpp",
+        "blob": "d17128adb9feda75c10ec1b40c5cbc2c897e9fb4",
+        "sha256": "dc74e9d823b7da651cb953b7722342a6bd50e46daf5d115194f79e78b22f501e"
+      },
+      {
+        "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+        "path": "libraries/AP_Soaring/AP_Soaring.cpp",
+        "blob": "7fe6316bcf27bdd6acab800d3c75dc07fd84ac9f",
+        "sha256": "7d1f91428c5727a01f3b83a986a53dff744ad493e663d3e6bf4f5237c5e80b97"
+      },
+      {
+        "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+        "path": "ArduCopter/Parameters.cpp",
+        "blob": "8db9c9d663618862646ebe7aeecae0ebdb17b3fc",
+        "sha256": "48112efcbb6045f2d547a4764513a883be0ab83a9b6928bf5283e67c930e254e"
+      },
+      {
+        "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+        "path": "libraries/RC_Channel/RC_Channel.cpp",
+        "blob": "d17128adb9feda75c10ec1b40c5cbc2c897e9fb4",
+        "sha256": "dc74e9d823b7da651cb953b7722342a6bd50e46daf5d115194f79e78b22f501e"
+      },
+      {
+        "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+        "path": "libraries/AP_Soaring/AP_Soaring.cpp",
+        "blob": "7fe6316bcf27bdd6acab800d3c75dc07fd84ac9f",
+        "sha256": "7d1f91428c5727a01f3b83a986a53dff744ad493e663d3e6bf4f5237c5e80b97"
+      },
+      {
+        "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+        "path": "ArduCopter/Parameters.cpp",
+        "blob": "a347ce6ab1202cc92ed4ea8065fefbf156d87d48",
+        "sha256": "e7664c3be422710f34d964216138e378e4a30498ee7b5f66a5457070ad1bae5a"
+      }
+    ],
+    "groups": 54,
+    "targets": 442
   }
 }

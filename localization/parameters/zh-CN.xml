@@ -154988,6 +154988,278 @@
     <english>Bitmap of which IMUs to log batch data for. This option takes effect on the next reboot.</english>
     <chinese>选择哪些 IMU 记录批量数据的位掩码。此选项在下次重启时生效。</chinese>
   </translation>
+  <translation family="Copter" parameter="ADSB_SQUAWK" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.7,4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="ab402762d9e893b8fb54cb23c572ba690a9a45845817ffd27a3f710cb213e262" recordSha256="94093579f2f88784b46222f707d85fa3bbf9753e5843d411eaae19af2ecca3bb">
+    <english>VFR squawk (Mode 3/A) code is a pre-programmed default code when the pilot is flying VFR and not in contact with ATC. In the USA, the VFR squawk code is octal 1200 (hex 0x280, decimal 640) and in most parts of Europe the VFR squawk code is octal 7000. If an invalid octal number is set then it will be reset to 1200.</english>
+    <chinese>VFR 应答机（Mode 3/A）代码：飞行员执行目视飞行规则且未与空中交通管制联系时使用的预编程默认代码。在美国，VFR 应答机代码为八进制 1200（十六进制 0x280，十进制 640）。欧洲大多数地区为八进制 7000。若设置了无效的八进制数，则重置为 1200。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AHRS_TRIM_Z" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.7,4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="945b69dcd9b6571d8e7749a966a49d06750fcb0b1a2f0cb18f61285d97f378c7" recordSha256="11842c11e677d24bfadeffacb7e65fbac9981de3d6d042c35605ef1ee39f6141">
+    <english>Not Used</english>
+    <chinese>未使用。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AROT_FWD_SP_TARG" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="86ab8205de0be396c12e089e052e27cd50f97991aae1ec46e493d3d70a71c565" recordSha256="b5973e3372484bdd62b93752face7262c103bb3df56da7da85f5965287ed6be5">
+    <english>Target ground speed in cm/s for the autorotation controller to try and achieve/ maintain during the glide phase.</english>
+    <chinese>自动旋转控制器在滑翔阶段尝试达到或保持的目标地速（cm/s）。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AROT_HS_SENSOR" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="8edce60cd7f794ba0f0b1a1ee2ad95df41e4e7b0d4e963411f56f7bca41522ae" recordSha256="e64902647c9a54a66cd97103ac0716e8fdecf0300d95ebe0f1bd03f0906f73e7">
+    <english>Allocate the RPM sensor instance to use for measuring head speed. RPM1 = 0.  RPM2 = 1.</english>
+    <chinese>分配用于测量主旋翼转速的 RPM 传感器实例。RPM1 = 0，RPM2 = 1。</chinese>
+  </translation>
+  <translation family="Copter" parameter="COMPASS_DISBLMSK" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="38f7e444a48dbd8e4789ce2b7dec4b90fed46dff4f54c39cc9916ba59dcb9b5a" recordSha256="b49ccab6ffee220806d4528e563cf244ac84d1eacc3fb1ab9fc2fc29a0b836b7">
+    <english>This is a bitmask of driver types to disable. If a driver type is set in this mask then that driver will not try to find a sensor at startup</english>
+    <chinese>禁用驱动类型的位掩码。如果某驱动类型在此掩码中被选中，该驱动在启动时不会尝试查找传感器。</chinese>
+  </translation>
+  <translation family="Copter" parameter="COMPASS_LEARN" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="ed272a96aa6895deaf7c50ee8a25abfe92477deac04f6c8d3eba4ded170662ea" recordSha256="fc1c0f715fe8481818c377cc8b706c8130143e81c766594eccddcf17580d9081">
+    <english>Enable or disable the automatic learning of compass offsets. You can enable learning either using a compass-only method that is suitable only for fixed wing aircraft or using the offsets learnt by the active EKF state estimator. If this option is enabled then the learnt offsets are saved when you disarm the vehicle. If InFlight learning is enabled then the compass with automatically start learning once a flight starts (must be armed). While InFlight learning is running you cannot use position control modes.</english>
+    <chinese>启用或禁用罗盘偏移量自动学习。可选择仅适用于固定翼的罗盘方式，或使用活动 EKF 状态估计器学习的偏移量。启用后，解除武装时保存学习到的偏移量。启用 InFlight 学习后，飞行开始时自动开始学习（必须已解锁）。InFlight 学习运行时不能使用位置控制模式。</chinese>
+  </translation>
+  <translation family="Copter" parameter="INS_FAST_SAMPLE" field="Description" versions="4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="4214a62c2e9f1eb36fad6bbbd3a64af651d34650c7a5cd1020e222bae9d8cf37" recordSha256="4678696a9c0d3c6b38b659bcbfad30dbb4865e2800f566fdb1c71c46e36d529a">
+    <english>Mask of IMUs to enable fast sampling on, if available</english>
+    <chinese>选择启用快速采样的 IMU 的掩码（如果支持）。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OA_BR_CONT_RATIO" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="1b17f4c1bd577868fde189a41fa8e1fc3fe87048e342dc18ebec279cbc0f9316" recordSha256="a560409bd4f43dbe85c31907901183c09eada88eb494849cf5dcda430af61187">
+    <english>BendyRuler will avoid changing bearing unless ratio of previous margin from obstacle (or fence) to present calculated margin is atleast this much.</english>
+    <chinese>BendyRuler 只有在障碍物（或围栏）的先前余量与当前计算余量之比至少达到此值时，才会改变航向。</chinese>
+  </translation>
+  <translation family="Copter" parameter="OA_MARGIN_MAX" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.7,4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="90b684888841c65a8795b5239bc4002cca1a5155630ec44c5f8def940dc20986" recordSha256="60cc19427a1b8e013687f231a6a0cf97e1251cbff131ec7667d8650a92707475">
+    <english>Object Avoidance will ignore objects more than this many meters from vehicle</english>
+    <chinese>对象避障将忽略距离车辆超过此值（米）的对象。</chinese>
+  </translation>
+  <translation family="Copter" parameter="PSC_D_ACC_PDMX" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="154ea6c44dca08be1d5b60940cb699bcd5a3b928869ee70c0019b07e65275084" recordSha256="4ea896d76f699c28b1ad2de3133ea58e55d4dde47e042d50a159c5f068000949">
+    <english>Acceleration (vertical) controller PD sum maximum. The maximum/minimum value that the sum of the P and D term can output. If upgrading from 4.6 this is _ACCZ_P * 0.1.</english>
+    <chinese>垂直加速度控制器 PD 和的最大值，即 P 项与 D 项之和可输出的最大/最小限值。若从 4.6 升级，该值为 _ACCZ_P × 0.1。</chinese>
+  </translation>
+  <translation family="Copter" parameter="PSC_D_POS_P" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="53fe9430e300dedcc3de6443afc6519de567676071f731a99c045d322080f002" recordSha256="36cd6e417a5d073c443fbaa3cd5ebb5a3105d4c827a53428049f787d4c80a9bd">
+    <english>Position (vertical) controller P gain. Converts the difference between the desired altitude and actual altitude into a climb or descent rate which is passed to the throttle rate controller. Previously _POSZ_P.</english>
+    <chinese>垂直位置控制器 P 增益。将目标高度与实际高度之差转换为爬升或下降速率，并传递给油门速率控制器。此前名称为 _POSZ_P。</chinese>
+  </translation>
+  <translation family="Copter" parameter="PSC_NE_POS_P" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="d978a38c9a9e9a18516154fa6747f7aa7dfed70af7cb8a7697ad586b7fba9212" recordSha256="9cba8e3a1c06f724c1311c93d4d73416af0483046ed540c1ead4644f539bedc3">
+    <english>Position controller P gain. Converts the distance (in the latitude direction) to the target location into a desired speed which is then passed to the loiter latitude rate controller. Previously _POSXY_P.</english>
+    <chinese>位置控制器 P 增益。将目标位置纬度方向的距离转换为目标速度，再传递给悬停纬度速率控制器。此前名称为 _POSXY_P。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SERVO_BLH_TEST" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.7,4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="5fcecfb8133070d58f25930b8bf40f2defb772659d192d01822edb50f557f8a6" recordSha256="e929d17eef1c7f2d1bc75a4a51d2f636c46470510633494fbec06d93ba12b841">
+    <english>Setting SERVO_BLH_TEST to a motor number enables an internal test of the BLHeli ESC protocol to the corresponding ESC. The debug output is displayed on the USB console.</english>
+    <chinese>将 SERVO_BLH_TEST 设为电机编号，可对对应电调启用 BLHeli 电调协议的内部测试。调试输出显示在 USB 控制台。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SIM_IE24_ERROR" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="c4bf07615a2f7c7d95e61ce846855bf384741d60376be8755681959030c979eb" recordSha256="68919ef3b29a4a46168de2fb0682725276eae18f82b7582b206a72c7760102b1">
+    <english>Explicitly specify an error code to send to the generator</english>
+    <chinese>显式指定要发送给发电机的错误代码。</chinese>
+  </translation>
+  <translation family="Copter" parameter="THROW_MOT_START" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.7,4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="6fa238d445bda6243c390c1256c0c5a1b8188478bf71afae8c150a5448f37365" recordSha256="19095ca228955d6300975d35831c725a84940a16e6b816eafaaff44cbfde842f">
+    <english>Used by Throw mode. Controls whether motors will run at the speed set by MOT_SPIN_MIN or will be stopped when armed and waiting for the throw.</english>
+    <chinese>用于 Throw 模式。控制电机在解锁并等待投掷时以 MOT_SPIN_MIN 设定的速度运行，还是保持停止。</chinese>
+  </translation>
+  <translation family="Copter" parameter="TKOFF_RPM_MAX" field="Description" versions="4.5.0,4.5.7,4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="eb965326e8527cbf8188a0533264a37a5b6370d9ad1b353891ff848c6248fdad" recordSha256="fdbd55954ffe929e83d0a0bc55143895f45c4cb0a45fbd5ad78eb9470690e150">
+    <english>Takeoff is not permitted until motors report no more than this RPM.  Set to zero to disable check</english>
+    <chinese>只有当电机报告的转速不超过此 RPM 时才允许起飞。设为 0 可禁用检查。</chinese>
+  </translation>
+  <translation family="Copter" parameter="TKOFF_RPM_MIN" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.7,4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="140df60f0000662528904b083ea02b7564de4819ee41d72a0d5769cc305b4c46" recordSha256="a8babecae600cbd2ec3a50beacd21ffd0437ff535dec3bcbb0f00d2b60922ffe">
+    <english>Takeoff is not permitted until motors report at least this RPM.  Set to zero to disable check</english>
+    <chinese>只有当电机报告的转速至少达到此 RPM 时才允许起飞。设为 0 可禁用检查。</chinese>
+  </translation>
+  <translation family="Copter" parameter="TMODE_LOAD_FILT" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.7,4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="2ddc4fd76d94c61461ea0bef53d328cdf44438ac45cec7de75bff34928417a23" recordSha256="77dca034d31e3e117a401771c7d42500dde0428e570057015119627f653dddab">
+    <english>This filters the load test output. A value of 1 means no filter. 2 means values are repeated once. 3 means values are repeated 3 times, etc</english>
+    <chinese>此参数对负载测试输出进行滤波。值为 1 表示不滤波。2 表示每个值重复一次。3 表示每个值重复 3 次，依此类推。</chinese>
+  </translation>
+  <translation family="Copter" parameter="TMODE_VMIN" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.7,4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="cfda0c71aa100cc63ed8bc5fa1dcd5b058b4edc120c470230e1fa36aab9201d1" recordSha256="66c1bdcd99da5502bf70be86921ccd702c0d750615ee635905a58559d2343156">
+    <english>This is the battery voltage below which no output limiting is done</english>
+    <chinese>电池电压低于此值时不执行输出限制。</chinese>
+  </translation>
+  <translation family="Plane" parameter="ADSB_SQUAWK" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.7,4.6.0,4.6.3,4.7.1,4.7.3" englishSha256="ab402762d9e893b8fb54cb23c572ba690a9a45845817ffd27a3f710cb213e262" recordSha256="94093579f2f88784b46222f707d85fa3bbf9753e5843d411eaae19af2ecca3bb">
+    <english>VFR squawk (Mode 3/A) code is a pre-programmed default code when the pilot is flying VFR and not in contact with ATC. In the USA, the VFR squawk code is octal 1200 (hex 0x280, decimal 640) and in most parts of Europe the VFR squawk code is octal 7000. If an invalid octal number is set then it will be reset to 1200.</english>
+    <chinese>VFR 应答机（Mode 3/A）代码：飞行员执行目视飞行规则且未与空中交通管制联系时使用的预编程默认代码。在美国，VFR 应答机代码为八进制 1200（十六进制 0x280，十进制 640）。欧洲大多数地区为八进制 7000。若设置了无效的八进制数，则重置为 1200。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AHRS_TRIM_Z" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.7,4.6.0,4.6.3,4.7.1,4.7.3" englishSha256="945b69dcd9b6571d8e7749a966a49d06750fcb0b1a2f0cb18f61285d97f378c7" recordSha256="11842c11e677d24bfadeffacb7e65fbac9981de3d6d042c35605ef1ee39f6141">
+    <english>Not Used</english>
+    <chinese>未使用。</chinese>
+  </translation>
+  <translation family="Plane" parameter="COMPASS_DISBLMSK" field="Description" versions="4.7.1,4.7.3" englishSha256="38f7e444a48dbd8e4789ce2b7dec4b90fed46dff4f54c39cc9916ba59dcb9b5a" recordSha256="b49ccab6ffee220806d4528e563cf244ac84d1eacc3fb1ab9fc2fc29a0b836b7">
+    <english>This is a bitmask of driver types to disable. If a driver type is set in this mask then that driver will not try to find a sensor at startup</english>
+    <chinese>禁用驱动类型的位掩码。如果某驱动类型在此掩码中被选中，该驱动在启动时不会尝试查找传感器。</chinese>
+  </translation>
+  <translation family="Plane" parameter="COMPASS_LEARN" field="Description" versions="4.7.1,4.7.3" englishSha256="ed272a96aa6895deaf7c50ee8a25abfe92477deac04f6c8d3eba4ded170662ea" recordSha256="fc1c0f715fe8481818c377cc8b706c8130143e81c766594eccddcf17580d9081">
+    <english>Enable or disable the automatic learning of compass offsets. You can enable learning either using a compass-only method that is suitable only for fixed wing aircraft or using the offsets learnt by the active EKF state estimator. If this option is enabled then the learnt offsets are saved when you disarm the vehicle. If InFlight learning is enabled then the compass with automatically start learning once a flight starts (must be armed). While InFlight learning is running you cannot use position control modes.</english>
+    <chinese>启用或禁用罗盘偏移量自动学习。可选择仅适用于固定翼的罗盘方式，或使用活动 EKF 状态估计器学习的偏移量。启用后，解除武装时保存学习到的偏移量。启用 InFlight 学习后，飞行开始时自动开始学习（必须已解锁）。InFlight 学习运行时不能使用位置控制模式。</chinese>
+  </translation>
+  <translation family="Plane" parameter="DSPOILER_OPTS" field="Description" versions="4.6.0,4.6.3,4.7.1,4.7.3" englishSha256="0f044d8ab95068998ec99a4aee23553f57e2193d275fc53b1f97602337d52e4b" recordSha256="b153702dc1f621d3aed9e8ec044bd3deb8cd97cd687b73b7cc48b3b3f638be4d">
+    <english>Differential spoiler and crow flaps options.  Progressive crow flaps only first (0-50% flap in) then crow flaps (50 - 100% flap in).</english>
+    <chinese>差速扰流板和 crow 襟翼选项。先使用渐进式 crow 襟翼（襟翼输入 0–50%），再使用 crow 襟翼（襟翼输入 50–100%）。</chinese>
+  </translation>
+  <translation family="Plane" parameter="FBWB_ELEV_REV" field="Description" versions="4.7.1,4.7.3" englishSha256="4f47acf7a2aa3d1b479e4f996927e6a617828e3fe0d3cdc44ea1ea710cb347a5" recordSha256="191a7d43a15908853638fa4c97ae59ee886fb2d2f0eddd442f73f1efbde3a4f7">
+    <english>Reverse sense of elevator in FBWB and CRUISE modes. When set to 0 up elevator (pulling back on the stick) means to raise altitude. When set to 1, up elevator means to lower altitude.</english>
+    <chinese>反转 FBWB 和 CRUISE 模式的升降舵方向。设为 0 时，抬升升降舵（向后拉杆）表示提高高度。设为 1 时，抬升升降舵表示降低高度。</chinese>
+  </translation>
+  <translation family="Plane" parameter="FORMAT_VERSION" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.7,4.6.0,4.6.3,4.7.1,4.7.3" englishSha256="85aa9664e99741e9fe5dbc374be0dbe4a842902028eb00b588f51379e64637eb" recordSha256="72f415749338b2c3411f46efaaa7b932b04e8110e5a360963238151305a5993b">
+    <english>This value is incremented when changes are made to the eeprom format</english>
+    <chinese>EEPROM 格式发生变化时递增此值。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GUIDED_FF" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.7,4.6.0,4.6.3,4.7.1,4.7.3" englishSha256="e823906ef2142e9b71b86a90efb4e4d1da9b86603fa1e6973ea58988a049f892" recordSha256="88f62f60e24086efbffeb7564563c6ded1157b87fb3d0189ef3ae3f80b0f82a5">
+    <english>FF Gain which produces an output value that is proportional to the demanded input</english>
+    <chinese>FF 增益。产生与需求输入成正比的输出值。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GUIDED_FLTT" field="Description" versions="4.7.1,4.7.3" englishSha256="5b68e2ea0bcf34c6e020de751f9eeadf7256bd3136ddf2fd6c93c91463d38ac3" recordSha256="d475b3f5654e23173e221998fd194250acce6249acb36ade5f9f49c064344656">
+    <english>Low-pass filter frequency applied to the target input (Hz)</english>
+    <chinese>施加于目标输入的低通滤波器频率（Hz）。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GUIDED_NTF" field="Description" versions="4.7.1,4.7.3" englishSha256="31ff260fc62bd5fb7fa3fc6e406b3f8de32670438f14ed427a2a27ba6eefe956" recordSha256="f97926272ce2712f401e70e7505f7f67b1bc066e353985e2e69babff84c20079">
+    <english>PID Target notch filter index</english>
+    <chinese>PID 目标陷波滤波器的索引。</chinese>
+  </translation>
+  <translation family="Plane" parameter="INS_FAST_SAMPLE" field="Description" versions="4.6.0,4.6.3,4.7.1,4.7.3" englishSha256="4214a62c2e9f1eb36fad6bbbd3a64af651d34650c7a5cd1020e222bae9d8cf37" recordSha256="4678696a9c0d3c6b38b659bcbfad30dbb4865e2800f566fdb1c71c46e36d529a">
+    <english>Mask of IMUs to enable fast sampling on, if available</english>
+    <chinese>选择启用快速采样的 IMU 的掩码（如果支持）。</chinese>
+  </translation>
+  <translation family="Plane" parameter="OVERRIDE_CHAN" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.7,4.6.0,4.6.3,4.7.1,4.7.3" englishSha256="7fab8f71803b3821e83ce7a6b548af2d2caa37202786e3c90a7aa903e2025f59" recordSha256="64f9670779c9b2aed42bb460350de41952b8f9df65562fb788e835078d9d8cb5">
+    <english>If set to a non-zero value then this is an RC input channel number to use for giving IO manual control in case the main FMU microcontroller on a board with a IO co-processor fails. When this RC input channel goes above 1750 the FMU microcontroller will no longer be involved in controlling the servos and instead the IO microcontroller will directly control the servos. Note that IO manual control will be automatically activated if the FMU crashes for any reason. This parameter allows you to test for correct manual behaviour without actually crashing the FMU. This parameter is can be set to a non-zero value either for ground testing purposes or for giving the effect of an external override control board. Note that you may set OVERRIDE_CHAN to the same channel as FLTMODE_CH to get IO based override when in flight mode 6. Note that when override is triggered due to a FMU crash the 6 auxiliary output channels on the FMU will no longer be updated, so all the flight controls you need must be assigned to the first 8 channels on boards with an IOMCU.</english>
+    <chinese>如果设为非零值，则指定用于 IO 手动控制的 RC 输入通道号，以便在带 IO 协处理器的板卡上 FMU 主控微控制器失效时进行控制。当该 RC 输入通道高于 1750 时，FMU 将不再参与舵机控制，而由 IO 微控制器直接控制舵机。注意：无论 FMU 因何种原因崩溃，IO 手动控制都会自动启用。本参数可用于地面测试正确的手动行为，或实现外部覆盖控制板的效果。可以将 OVERRIDE_CHAN 设为与 FLTMODE_CH 相同的通道，以便在飞行模式 6 中通过 IO 进行覆盖控制。因 FMU 崩溃触发覆盖时，FMU 上的 6 个辅助输出通道将不再更新。因此，在带 IOMCU 的板卡上，所需的全部飞行控制应分配到前 8 个通道。</chinese>
+  </translation>
+  <translation family="Plane" parameter="Q_A_RATE_WPY_MAX" field="Description" versions="4.7.1,4.7.3" englishSha256="67d70132d1f25d202361fdeb890b5f1862c69105710a21bd20ca62342f7b2f5f" recordSha256="235113e1abe0159a8fe9000bf1e7a81a971ff46e7320c892953b3eaaac6f0413">
+    <english>Maximum rate the yaw target can be updated in Auto, Guided, Circle, Follow, RTL, SmartRTL, Throw and ZigZag flight modes</english>
+    <chinese>在 Auto、Guided、Circle、Follow、RTL、SmartRTL、Throw 和 ZigZag 飞行模式中，航向目标可更新的最大速率。</chinese>
+  </translation>
+  <translation family="Plane" parameter="Q_P_D_ACC_PDMX" field="Description" versions="4.7.1,4.7.3" englishSha256="154ea6c44dca08be1d5b60940cb699bcd5a3b928869ee70c0019b07e65275084" recordSha256="0393cc5fe2cffd27f799a562b327929cd47abd90c2c149e29d91a5e53c82a0f3">
+    <english>Acceleration (vertical) controller PD sum maximum. The maximum/minimum value that the sum of the P and D term can output. If upgrading from 4.6 this is _ACCZ_P * 0.1.</english>
+    <chinese>垂直加速度控制器 PD 和的最大值，即 P 项与 D 项之和可输出的最大/最小限值。若从 4.6 升级，该值为 _ACCZ_P × 0.1。</chinese>
+  </translation>
+  <translation family="Plane" parameter="Q_P_D_POS_P" field="Description" versions="4.7.1,4.7.3" englishSha256="53fe9430e300dedcc3de6443afc6519de567676071f731a99c045d322080f002" recordSha256="ce56a2ef0c4d576d2b9eed300e9e038a2325b2eaa051b7ea16cfb67d1a02f8c0">
+    <english>Position (vertical) controller P gain. Converts the difference between the desired altitude and actual altitude into a climb or descent rate which is passed to the throttle rate controller. Previously _POSZ_P.</english>
+    <chinese>垂直位置控制器 P 增益。将目标高度与实际高度之差转换为爬升或下降速率，并传递给油门速率控制器。此前名称为 _POSZ_P。</chinese>
+  </translation>
+  <translation family="Plane" parameter="Q_P_NE_POS_P" field="Description" versions="4.7.1,4.7.3" englishSha256="d978a38c9a9e9a18516154fa6747f7aa7dfed70af7cb8a7697ad586b7fba9212" recordSha256="e9ba526f2c73b11b1c520a6ae6516b7c13a3ab684ec81a3eab99a5b2ab97d6f1">
+    <english>Position controller P gain. Converts the distance (in the latitude direction) to the target location into a desired speed which is then passed to the loiter latitude rate controller. Previously _POSXY_P.</english>
+    <chinese>位置控制器 P 增益。将目标位置纬度方向的距离转换为目标速度，再传递给悬停纬度速率控制器。此前名称为 _POSXY_P。</chinese>
+  </translation>
+  <translation family="Plane" parameter="Q_YAW_RATE_MAX" field="Description" versions="4.7.1,4.7.3" englishSha256="594037533cb5ba8d773577b8fdf7f426f447b883b40582303b8904acc621e51c" recordSha256="16cb897f45bf442cfc99de189858fbb19560aaa0940d877f82e9b58109fe837c">
+    <english>This is the maximum yaw rate for pilot input on rudder stick in degrees/second and weathervaning is limited to half of this value</english>
+    <chinese>飞行员通过方向舵杆输入的最大偏航速率（度/秒）。风向标效应控制限制为此值的一半。</chinese>
+  </translation>
+  <translation family="Plane" parameter="SERVO_BLH_TEST" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.7,4.6.0,4.6.3,4.7.1,4.7.3" englishSha256="5fcecfb8133070d58f25930b8bf40f2defb772659d192d01822edb50f557f8a6" recordSha256="e929d17eef1c7f2d1bc75a4a51d2f636c46470510633494fbec06d93ba12b841">
+    <english>Setting SERVO_BLH_TEST to a motor number enables an internal test of the BLHeli ESC protocol to the corresponding ESC. The debug output is displayed on the USB console.</english>
+    <chinese>将 SERVO_BLH_TEST 设为电机编号，可对对应电调启用 BLHeli 电调协议的内部测试。调试输出显示在 USB 控制台。</chinese>
+  </translation>
+  <translation family="Plane" parameter="SIM_IE24_ERROR" field="Description" versions="4.7.1,4.7.3" englishSha256="c4bf07615a2f7c7d95e61ce846855bf384741d60376be8755681959030c979eb" recordSha256="68919ef3b29a4a46168de2fb0682725276eae18f82b7582b206a72c7760102b1">
+    <english>Explicitly specify an error code to send to the generator</english>
+    <chinese>显式指定要发送给发电机的错误代码。</chinese>
+  </translation>
+  <translation family="Plane" parameter="TECS_HDEM_TCONST" field="Description" versions="4.7.1,4.7.3" englishSha256="714f5f0369731b4ccf11cae121fd826108b79695c7635823c60db112db91054d" recordSha256="746c375c6a41238d16062ca933e137c3af8d82a25d45d4a29c09a92a67476121">
+    <english>This sets the time constant of the low pass filter that is applied to the height demand input when bit 0 of TECS_OPTIONS is not selected.</english>
+    <chinese>当 TECS_OPTIONS 的第 0 位未选中时，施加于高度需求输入的低通滤波器时间常数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="TUNE_ERR_THRESH" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.7,4.6.0,4.6.3,4.7.1,4.7.3" englishSha256="1750a12db161f441871a895f5dbe5700325309a472e5ded43d9ff695d8cfc1fb" recordSha256="a67f44f0d097e4d439d946e3fd8a8abac9503d39ba556a3d3811814995a09a79">
+    <english>This sets the controller error threshold above which an alarm will sound and a message will be sent to the GCS to warn of controller instability while tuning. The error is the rms value of the P+D corrections in the loop. High values in hover indicate possible instability due to too high PID gains or excessively high D to P gain ratios.-1 will disable this message.</english>
+    <chinese>调参时，控制器误差超过此阈值会触发报警，并向地面站发送控制器不稳定消息。误差是控制回路中 P+D 修正量的 RMS 值。悬停时数值较高表示可能不稳定，原因可能是 PID 增益过高或 D/P 增益比过大。设为 -1 可禁用此消息。</chinese>
+  </translation>
+  <translation family="Plane" parameter="TUNE_SELECTOR" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.7,4.6.0,4.6.3,4.7.1,4.7.3" englishSha256="c504bb6015d27edcf12765177e1b879aaad342c8dba918d583570558e0f612af" recordSha256="d2bc5b1a44141270103a8473f4da97b84b3853e4bbf8e77aa6c9c60e416c413a">
+    <english>This sets the channel for the transmitter tuning selector switch. This should be a 2 position switch, preferably spring loaded. A PWM above 1700 means high, below 1300 means low. If no selector is set then you won't be able to switch between parameters during flight or re-center the tuning knob</english>
+    <chinese>发射机调参选择器开关使用的通道。应使用两位开关，最好是弹簧复位式。PWM 高于 1700 表示高，低于 1300 表示低。如果未设置选择器，则无法在飞行中切换参数或将调参旋钮重新置中。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AHRS_TRIM_Z" field="Description" versions="4.4.0,4.5.0,4.5.7,4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="945b69dcd9b6571d8e7749a966a49d06750fcb0b1a2f0cb18f61285d97f378c7" recordSha256="11842c11e677d24bfadeffacb7e65fbac9981de3d6d042c35605ef1ee39f6141">
+    <english>Not Used</english>
+    <chinese>未使用。</chinese>
+  </translation>
+  <translation family="Rover" parameter="ATC_BAL_FILT" field="Description" versions="4.4.0,4.5.0,4.5.7,4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="fd0e980772f4204d927a553400940a02240dc521176166f8c4e0164e7d217955" recordSha256="4e5dfd25240c3abbf84f8dba8b5c37aa76a605b3b22fcbcba33b56fb9a305f81">
+    <english>Pitch control input filter.  Lower values reduce noise but add delay.</english>
+    <chinese>俯仰控制输入滤波。较小的值会降低噪声，同时增加延迟。</chinese>
+  </translation>
+  <translation family="Rover" parameter="ATC_SAIL_FILT" field="Description" versions="4.4.0,4.5.0,4.5.7,4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="cc9ee96760cd68e0095b5a732b6ba5a30ccb0c16f789b090221422b2b689ed99" recordSha256="4c285c50a8fd698acda1a9359eb0e327c7a805fa48f02a4ac26a006edda52473">
+    <english>Sail Heel control input filter.  Lower values reduce noise but add delay.</english>
+    <chinese>帆船横倾控制输入滤波。较小的值会降低噪声，同时增加延迟。</chinese>
+  </translation>
+  <translation family="Rover" parameter="ATC_SPEED_FILT" field="Description" versions="4.4.0,4.5.0,4.5.7,4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="ee9c7f335a788a80e12f856ac520d7d2066bfe7119d06fdb8289b6dd11f47c33" recordSha256="c5981ec41aa83b4f2b8143ed48db1ab9def425fa97bc8a6888af3e6ea400f6b8">
+    <english>Speed control input filter.  Lower values reduce noise but add delay.</english>
+    <chinese>速度控制输入滤波。较小的值会降低噪声，同时增加延迟。</chinese>
+  </translation>
+  <translation family="Rover" parameter="ATC_STR_RAT_FILT" field="Description" versions="4.4.0,4.5.0,4.5.7,4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="9142937561372cee17e652595ebd91da6f2efcb5e17db20299fb993f7a20364d" recordSha256="0de816cfe0b92eae33a2eaa708df367c0649abf7f1805c77269154598f9f53e7">
+    <english>Steering control input filter.  Lower values reduce noise but add delay.</english>
+    <chinese>转向控制输入滤波。较小的值会降低噪声，同时增加延迟。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AUTO_KICKSTART" field="Description" versions="4.4.0,4.5.0,4.5.7,4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="ef6010fb7a608a3cd915be5aa72b891fefa1804b74370de73313f7b51aeea88c" recordSha256="f6295222456876749c27280970178780ccd0eff1a21f80e5e89f62060d1dbf62">
+    <english>X acceleration in meters/second/second to use to trigger the motor start in auto mode. If set to zero then auto throttle starts immediately when the mode switch happens, otherwise the rover waits for the X acceleration to go above this value before it will start the motor</english>
+    <chinese>用于触发自动模式电机启动的 X 轴加速度（m/s²）。设为 0 时，模式开关切换后立即开始自动油门。否则 Rover 会等待 X 轴加速度超过此值后才启动电机。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AUX_CH" field="Description" versions="4.4.0,4.5.0,4.5.7,4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="bedf64c034cdcb9f035a0c16a571fb1d56cc8fb8381d55ca75addc022ceec2a0" recordSha256="0e9b692893adf76f17edac0bd6f8909f969637e2853deba1cf4ef1c8c8a9cb53">
+    <english>RC Channel to use for auxiliary functions including saving waypoints</english>
+    <chinese>设置辅助功能所用的遥控通道，例如保存航点。</chinese>
+  </translation>
+  <translation family="Rover" parameter="CH7_OPTION" field="Description" versions="4.4.0,4.5.0,4.5.7,4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="265bbb8623b1a616b67a4a057cf79f39324b3cb1b213a9e4a6e2bb2f9646fc42" recordSha256="cf0c7061c3b2754e08aa1a11609d5a2d2d629686b7c7ed851d3b0213645bc6ae">
+    <english>What to do use channel 7 for</english>
+    <chinese>设置遥控通道 7 的辅助功能。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_DISBLMSK" field="Description" versions="4.7.1,4.7.3" englishSha256="38f7e444a48dbd8e4789ce2b7dec4b90fed46dff4f54c39cc9916ba59dcb9b5a" recordSha256="b49ccab6ffee220806d4528e563cf244ac84d1eacc3fb1ab9fc2fc29a0b836b7">
+    <english>This is a bitmask of driver types to disable. If a driver type is set in this mask then that driver will not try to find a sensor at startup</english>
+    <chinese>禁用驱动类型的位掩码。如果某驱动类型在此掩码中被选中，该驱动在启动时不会尝试查找传感器。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_LEARN" field="Description" versions="4.7.1,4.7.3" englishSha256="ed272a96aa6895deaf7c50ee8a25abfe92477deac04f6c8d3eba4ded170662ea" recordSha256="fc1c0f715fe8481818c377cc8b706c8130143e81c766594eccddcf17580d9081">
+    <english>Enable or disable the automatic learning of compass offsets. You can enable learning either using a compass-only method that is suitable only for fixed wing aircraft or using the offsets learnt by the active EKF state estimator. If this option is enabled then the learnt offsets are saved when you disarm the vehicle. If InFlight learning is enabled then the compass with automatically start learning once a flight starts (must be armed). While InFlight learning is running you cannot use position control modes.</english>
+    <chinese>启用或禁用罗盘偏移量自动学习。可选择仅适用于固定翼的罗盘方式，或使用活动 EKF 状态估计器学习的偏移量。启用后，解除武装时保存学习到的偏移量。启用 InFlight 学习后，飞行开始时自动开始学习（必须已解锁）。InFlight 学习运行时不能使用位置控制模式。</chinese>
+  </translation>
+  <translation family="Rover" parameter="CRASH_THR_MIN" field="Description" versions="4.7.1,4.7.3" englishSha256="f2f53708046898c510f0349a8ec2d8b5b8dc609cb8b638832844f1dd8169c748" recordSha256="26a703390884f6d098b238c32c0d46cb1c97d8be80384a80c650e2bf6a97b002">
+    <english>Throttle above this threshold accompanied by a low speed condition triggers crash detection. Zero disables velocity and turn rate checks.</english>
+    <chinese>油门高于此阈值且速度较低时触发坠机检测。设为 0 可禁用速度和转弯率检查。</chinese>
+  </translation>
+  <translation family="Rover" parameter="CRASH_TRAT_MIN" field="Description" versions="4.7.1,4.7.3" englishSha256="7be4998aa382360c0632cca4f06f6d38c893eadcf2c2b1580a12f8204a0d9d2e" recordSha256="e2f101c156d4da288fd52f8be5bf69acfa384fbb041a1928e64b3e9cb6200671">
+    <english>Turn rate below this threshold with accompanying throttle demand triggers crash detection. Zero disables turn rate check.</english>
+    <chinese>转弯率低于此阈值且同时存在油门需求时触发坠机检测。设为 0 可禁用转弯率检查。</chinese>
+  </translation>
+  <translation family="Rover" parameter="CRASH_VEL_MIN" field="Description" versions="4.7.1,4.7.3" englishSha256="daf6fc7faac6779eeaa712817d1eb9ee17520370347e6e3155af1578b4dd3817" recordSha256="145acd7b2f7d335a6f2f21c13fb3ea966dee5f2f703d19acdebbfa6d426f3b53">
+    <english>Velocity below this threshold with accompanying throttle demand triggers crash detection. Zero disables velocity check.</english>
+    <chinese>速度低于此阈值且同时存在油门需求时触发坠机检测。设为 0 可禁用速度检查。</chinese>
+  </translation>
+  <translation family="Rover" parameter="DOCK_DIR" field="Description" versions="4.4.0,4.5.0,4.5.7,4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="1e9b2bde30f577f423d28b8ccad2b4c9f6bb11087b99965df5f4bcd67622b73f" recordSha256="f298d4107d43e3ee9c7ce57262f98b29e6fcfecffb94f113dfc431f1ca029d99">
+    <english>Compass direction in which vehicle should approach towards dock. -1 value represents unset parameter</english>
+    <chinese>车辆驶向码头时应采用的罗盘方向。-1 表示参数未设置。</chinese>
+  </translation>
+  <translation family="Rover" parameter="FORMAT_VERSION" field="Description" versions="4.4.0,4.5.0,4.5.7,4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="85aa9664e99741e9fe5dbc374be0dbe4a842902028eb00b588f51379e64637eb" recordSha256="c8363aef07e1d0b4cd4b278de7e7e952dd284e9a590f652f05151441cbda9221">
+    <english>This value is incremented when changes are made to the eeprom format</english>
+    <chinese>EEPROM 格式发生变化时递增此值。</chinese>
+  </translation>
+  <translation family="Rover" parameter="INS_FAST_SAMPLE" field="Description" versions="4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="4214a62c2e9f1eb36fad6bbbd3a64af651d34650c7a5cd1020e222bae9d8cf37" recordSha256="4678696a9c0d3c6b38b659bcbfad30dbb4865e2800f566fdb1c71c46e36d529a">
+    <english>Mask of IMUs to enable fast sampling on, if available</english>
+    <chinese>选择启用快速采样的 IMU 的掩码（如果支持）。</chinese>
+  </translation>
+  <translation family="Rover" parameter="OA_BR_CONT_RATIO" field="Description" versions="4.7.1,4.7.3" englishSha256="1b17f4c1bd577868fde189a41fa8e1fc3fe87048e342dc18ebec279cbc0f9316" recordSha256="a560409bd4f43dbe85c31907901183c09eada88eb494849cf5dcda430af61187">
+    <english>BendyRuler will avoid changing bearing unless ratio of previous margin from obstacle (or fence) to present calculated margin is atleast this much.</english>
+    <chinese>BendyRuler 只有在障碍物（或围栏）的先前余量与当前计算余量之比至少达到此值时，才会改变航向。</chinese>
+  </translation>
+  <translation family="Rover" parameter="OA_MARGIN_MAX" field="Description" versions="4.4.0,4.5.0,4.5.7,4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="90b684888841c65a8795b5239bc4002cca1a5155630ec44c5f8def940dc20986" recordSha256="60cc19427a1b8e013687f231a6a0cf97e1251cbff131ec7667d8650a92707475">
+    <english>Object Avoidance will ignore objects more than this many meters from vehicle</english>
+    <chinese>对象避障将忽略距离车辆超过此值（米）的对象。</chinese>
+  </translation>
+  <translation family="Rover" parameter="PIVOT_TURN_ANGLE" field="Description" versions="4.4.0,4.5.0,4.5.7,4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="5487a0c4e1a21c881163cc04362cdc2e114391f8c2a883bd05364b6ca8c6ea86" recordSha256="8a64855e807cdd1ad0f8b6e7cafae19635925c097ea732b220b2516652f78c59">
+    <english>Navigation angle threshold in degrees to switch to pivot steering. This allows you to setup a skid steering rover to turn on the spot in auto mode when the angle it needs to turn it greater than this angle. An angle of zero means to disable pivot turning. Note that you will probably also want to set a low value for WP_RADIUS to get neat turns.</english>
+    <chinese>切换到原地转向的导航角度阈值，单位为度。差速转向车辆处于自动模式时，所需转向角度超过此值即可原地转向。0 表示停用。较小的 WP_RADIUS 可使转向更贴近航点。</chinese>
+  </translation>
+  <translation family="Rover" parameter="PIVOT_TURN_RATE" field="Description" versions="4.4.0,4.5.0,4.5.7,4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="bd5cc599214ce8cab8640396705543a402ca23a9992a344c777d7ea7a5f6112f" recordSha256="465e58f5faf8347603481238b1feb64fb117ddf123332452e63a2b29aebb8dc2">
+    <english>Desired pivot turn rate in deg/s.</english>
+    <chinese>目标原地转向角速度，单位为度/秒。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SAIL_ANGLE_MAX" field="Description" versions="4.4.0,4.5.0,4.5.7,4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="d0483eb8d2b2243fb4547d92874e80e51eb7c59962f8005eb06bba307cb224f8" recordSha256="6e20e8e9a894ce252f3a8ea0434c299e9d0c9138b27bdd4fc7f225773211ed3d">
+    <english>Mainsheet loose, angle between centerline and boom. For direct-control rotating masts, the rotation angle at SERVOx_MAX/_MIN; for rotating masts, this value can exceed 90 degrees if the linkages can physically rotate the mast past that angle.</english>
+    <chinese>主帆缭绳放松时，帆桁与船体中心线之间的夹角。使用直接控制的旋转桅杆时，该值为舵机处于 SERVOx_MAX 或 SERVOx_MIN 时的旋转角。如果连杆机构允许桅杆转过 90°，该值也可超过 90°。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SERVO_BLH_TEST" field="Description" versions="4.4.0,4.5.0,4.5.7,4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="5fcecfb8133070d58f25930b8bf40f2defb772659d192d01822edb50f557f8a6" recordSha256="e929d17eef1c7f2d1bc75a4a51d2f636c46470510633494fbec06d93ba12b841">
+    <english>Setting SERVO_BLH_TEST to a motor number enables an internal test of the BLHeli ESC protocol to the corresponding ESC. The debug output is displayed on the USB console.</english>
+    <chinese>将 SERVO_BLH_TEST 设为电机编号，可对对应电调启用 BLHeli 电调协议的内部测试。调试输出显示在 USB 控制台。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SIM_IE24_ERROR" field="Description" versions="4.7.1,4.7.3" englishSha256="c4bf07615a2f7c7d95e61ce846855bf384741d60376be8755681959030c979eb" recordSha256="68919ef3b29a4a46168de2fb0682725276eae18f82b7582b206a72c7760102b1">
+    <english>Explicitly specify an error code to send to the generator</english>
+    <chinese>显式指定要发送给发电机的错误代码。</chinese>
+  </translation>
+  <translation family="Rover" parameter="TRQ1_POWER" field="Description" versions="4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="4ef8920525d52dfdf5a29464fefe04d1daf3db6e667f6bfa5c29594b9ecf2c94" recordSha256="f49fa00c0807b8c0f3974eedd645a2e74fda2c7d7fdc180a8a31a198e99a9f69">
+    <english>Torqeedo motor power.  Only applied when using motor connection type (e.g. TRQD_TYPE=2)</english>
+    <chinese>Torqeedo 电机功率。仅在使用电机连接类型时应用（例如 TRQD_TYPE=2）。</chinese>
+  </translation>
+  <translation family="Rover" parameter="TRQ2_POWER" field="Description" versions="4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="4ef8920525d52dfdf5a29464fefe04d1daf3db6e667f6bfa5c29594b9ecf2c94" recordSha256="397936e3cdd8458195f1b9bb66874d9ce553339f9d366f32bf441815a4b13fe5">
+    <english>Torqeedo motor power.  Only applied when using motor connection type (e.g. TRQD_TYPE=2)</english>
+    <chinese>Torqeedo 电机功率。仅在使用电机连接类型时应用（例如 TRQD_TYPE=2）。</chinese>
+  </translation>
+  <translation family="Rover" parameter="WRC2_RATE_FILT" field="Description" versions="4.4.0,4.5.0,4.5.7,4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="640f836a15f0be060b28d432ad41174c69eff1ac6e41e653cbac816b8f19508a" recordSha256="7f67ee210a53ab19dd44fedf43c157586ca425d36672ab8b67716877669ea0ff">
+    <english>Wheel rate control input filter.  Lower values reduce noise but add delay.</english>
+    <chinese>轮速控制输入滤波。较小的值会降低噪声，同时增加延迟。</chinese>
+  </translation>
+  <translation family="Rover" parameter="WRC_RATE_FILT" field="Description" versions="4.4.0,4.5.0,4.5.7,4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="640f836a15f0be060b28d432ad41174c69eff1ac6e41e653cbac816b8f19508a" recordSha256="47eac637b2a066556287f2829a81eac1d07a9a0988802bcbdee69451f1b19660">
+    <english>Wheel rate control input filter.  Lower values reduce noise but add delay.</english>
+    <chinese>轮速控制输入滤波。较小的值会降低噪声，同时增加延迟。</chinese>
+  </translation>
   <translation family="Copter" parameter="BATT2_ARM_VOLT" field="Description" versions="4.0.8,4.1.6,4.2.4,4.3.8,4.4.4,4.5.7,4.6.3,4.7.3" englishSha256="ad07ae4ce831bf9d28ccd7a7c484858fa53d8b35ad32f4e15b946f4fde7e5aa6" recordSha256="c27b681a47207acf125405fd6a6b7171c0ee76ac200c313e676a8cf9275a0003">
     <english>Battery voltage level which is required to arm the aircraft. Set to 0 to allow arming at any voltage.</english>
     <chinese>达到此电池电压后才满足解锁的电压条件。设为 0 时跳过此项电压检查。</chinese>
