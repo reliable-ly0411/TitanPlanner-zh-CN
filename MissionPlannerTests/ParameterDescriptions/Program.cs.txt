@@ -3953,8 +3953,39 @@ internal static class Program
         }
     }
 
+    private static void CheckPx4PublishedRc2Help()
+    {
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        const uint rc2 = 0x011001c0, final = 0x011001ff;
+        var build = new byte[] { 0, 0, 0, 0x79, 0x12, 0x20, 0xcb, 0x94 };
+        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        foreach (var board in new[] { ((ushort)53, 2464412558u), ((ushort)56, 1348826035u) })
+        {
+            var release = catalog.Identify(rc2, build, 12677, board.Item1, board.Item1, uri, board.Item2);
+            Check(release != null && release.Key.StartsWith("v1.16.1-rc2/", StringComparison.Ordinal),
+                "the official v1.16.1 asset applies only to its actual RC2 wire identity");
+            var desc = release.Present("SENS_BARO_QNH", true);
+            var source = release.Present("SENS_BARO_QNH", false);
+            Check(desc.SearchText.Contains("海平面修正气压") && desc.Description.StartsWith(source.Description, StringComparison.Ordinal) &&
+                desc.Source.Contains("/releases/download/v1.16.1/") && desc.Units == "hPa" && desc.Options == "500.0 1500.0",
+                "the RC2 note retains the distinct release URL and the original record");
+            Check(catalog.Identify(final, build, 12677, board.Item1, board.Item1, uri, board.Item2) == null,
+                "a final wire version cannot borrow the RC2 note");
+            Check(catalog.Identify(rc2, build, 12677, board.Item1, 0, uri, board.Item2) == null &&
+                catalog.Identify(rc2, build, 12677, board.Item1, board.Item1, uri, board.Item2 ^ 1) == null &&
+                catalog.Identify(rc2, build, 0, board.Item1, board.Item1, uri, board.Item2) == null,
+                "the RC2 identity requires its verified vendor, board and full component metadata CRC");
+        }
+    }
+
     private static async Task MainAsync(string[] args)
     {
+        if (args.Length == 1 && args[0] == "--px4-published-rc2")
+        {
+            CheckPx4PublishedRc2Help();
+            Console.WriteLine("Official PX4 RC2 board assets: " + assertions + " assertions passed.");
+            return;
+        }
         if (args.Length == 1 && args[0] == "--px4-board-status-extension")
         {
             CheckPx4BoardStatusExtension();
@@ -4019,6 +4050,7 @@ internal static class Program
         }
         CheckPx4SdLoggingHelp();
         CheckPx4BoardStatusExtension();
+        CheckPx4PublishedRc2Help();
         await CheckOfficial470DisplayHelp(bundled, catalog, bundle, null);
         await CheckOfficial45SeriesHelp(bundled, catalog, bundle, null);
         await CheckOfficial46SeriesHelp(bundled, catalog, bundle, null);
