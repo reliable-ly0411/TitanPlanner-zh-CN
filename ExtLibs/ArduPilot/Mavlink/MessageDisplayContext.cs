@@ -153,46 +153,46 @@ namespace MissionPlanner
         }
 
         // Clean builds of fixed PX4 tags. The integer fingerprint is the eight wire bytes read little-endian.
-        private static readonly (uint Version, ulong Fingerprint, Px4SourceSensorProfile Profile, Px4StorageFormat Storage)[] Px4SourcePinnedBuilds =
+        private static readonly (uint Version, ulong Fingerprint, Px4SourceSensorProfile Profile, Px4StorageFormat Storage, uint SourceTag)[] Px4SourcePinnedBuilds =
         {
-            (0x00000000u, 0x401d35677f63276bUL, Px4SourceSensorProfile.FirstSelfTest, Px4StorageFormat.Sdlog2), // 1.0.0
-            (0x00000000u, 0x8580ac0155215ae0UL, Px4SourceSensorProfile.FirstSelfTest, Px4StorageFormat.Sdlog2), // 1.0.1
-            (0x00000000u, 0x3da175b3fbd9f912UL, Px4SourceSensorProfile.FirstSelfTestWithPrimary, Px4StorageFormat.Log), // 1.1.0
-            (0x00000000u, 0x01ad87dd2b07b3a5UL, Px4SourceSensorProfile.FirstSelfTestWithPrimary, Px4StorageFormat.Log), // 1.1.1
-            (0x00000000u, 0x01af28b38dd2de5aUL, Px4SourceSensorProfile.FirstSelfTestWithPrimary, Px4StorageFormat.Log), // 1.1.2
-            (0x00000000u, 0x35e3335be8092d14UL, Px4SourceSensorProfile.FirstSelfTestWithPrimary, Px4StorageFormat.Log), // 1.1.3
-            (0x00000000u, 0x5efe0afb013e9e28UL, Px4SourceSensorProfile.AccelTestWithResult, Px4StorageFormat.Blackbox), // 1.2.0
-            (0x19df7b8fu, 0x9024011151aa6a43UL, Px4SourceSensorProfile.AccelTestWithResult, Px4StorageFormat.Blackbox), // 1.3.1
-            (0x00000000u, 0x031f6eec8db20077UL, Px4SourceSensorProfile.AccelTestWithResult, Px4StorageFormat.Blackbox), // 1.3.3
-            (0x00000000u, 0xb1528008f66a9239UL, Px4SourceSensorProfile.AccelTestWithResult, Px4StorageFormat.Blackbox), // 1.3.4
-            (0xffffffffu, 0x76c8fda044e91fb9UL, Px4SourceSensorProfile.AccelTestWithResult, Px4StorageFormat.Blackbox | Px4StorageFormat.Logger), // 1.4.1
-            (0xffffffffu, 0x45152f676497d8e4UL, Px4SourceSensorProfile.AccelTestWithResult, Px4StorageFormat.Blackbox | Px4StorageFormat.Logger), // 1.4.2
-            (0xffffffffu, 0xdd2aa06805e0c9dfUL, Px4SourceSensorProfile.AccelTestWithResult, Px4StorageFormat.Blackbox | Px4StorageFormat.Logger), // 1.4.3
-            (0xffffffffu, 0x0c2aa165feee1cb4UL, Px4SourceSensorProfile.AccelTestWithResult, Px4StorageFormat.Blackbox | Px4StorageFormat.Logger), // 1.4.4
-            (0xffffffffu, 0x5182108f9261b12eUL, Px4SourceSensorProfile.AccelTestWithResult, Px4StorageFormat.Blackbox | Px4StorageFormat.Logger), // 1.5.0
-            (0x010501ffu, 0xc2b6381759546f70UL, Px4SourceSensorProfile.ImuBias, Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger), // 1.5.1
-            (0x010502ffu, 0xb0ee5256d5ea0f40UL, Px4SourceSensorProfile.ImuBias, Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger), // 1.5.2
-            (0x010504ffu, 0x40402fe31f54940fUL, Px4SourceSensorProfile.ImuBias, Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger), // 1.5.4
-            (0x010505ffu, 0x00334ad76d03b5abUL, Px4SourceSensorProfile.ImuBias, Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger), // 1.5.5
-            (0x010602ffu, 0x5cbaaa633b19bc19UL, Px4SourceSensorProfile.ImuConsistency, Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger), // 1.6.2
-            (0x010603ffu, 0x339b829695ec5f69UL, Px4SourceSensorProfile.ImuConsistency, Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger), // 1.6.3
-            (0x010604ffu, 0x48be61160d43978eUL, Px4SourceSensorProfile.ImuConsistency, Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger), // 1.6.4
-            (0x010605ffu, 0xf160743df40b9dccUL, Px4SourceSensorProfile.ImuConsistency, Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger), // 1.6.5
-            (0x010701ffu, 0xe8624f8afe6199faUL, Px4SourceSensorProfile.CompassConsistency, Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger), // 1.7.1
-            (0x010702ffu, 0x7dab5d438027c0b4UL, Px4SourceSensorProfile.CompassConsistency, Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger), // 1.7.2
-            (0x010703ffu, 0x50bd148f53f1aecaUL, Px4SourceSensorProfile.CompassConsistency, Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger), // 1.7.3
-            (0x010a02ffu, 0xb135c69db2000000UL, Px4SourceSensorProfile.HashNumbered, Px4StorageFormat.Logger), // 1.10.2
-            (0x010c00ffu, 0x9524e8ec03000000UL, Px4SourceSensorProfile.SplitSensorChecks, Px4StorageFormat.Logger), // 1.12.0
-            (0x010e00ffu, 0xb8c541dd72000000UL, Px4SourceSensorProfile.Modern, Px4StorageFormat.LoggerWithTab), // 1.14.0
-            (0x010e01ffu, 0xbeb834af2b000000UL, Px4SourceSensorProfile.Modern, Px4StorageFormat.LoggerWithTab), // 1.14.1
-            (0x010e02ffu, 0x9687324778000000UL, Px4SourceSensorProfile.Modern, Px4StorageFormat.LoggerWithTab), // 1.14.2
-            (0x010e03ffu, 0x1dacb4cdef000000UL, Px4SourceSensorProfile.Modern, Px4StorageFormat.LoggerWithTab), // 1.14.3
-            (0x010e04ffu, 0x1555f2bd22000000UL, Px4SourceSensorProfile.Modern, Px4StorageFormat.LoggerWithTab), // 1.14.4
-            (0x010f01ffu, 0x93eef0c787000000UL, Px4SourceSensorProfile.Modern, Px4StorageFormat.LoggerWithTab), // 1.15.1
-            (0x010f02ffu, 0x4817c0618a000000UL, Px4SourceSensorProfile.Modern, Px4StorageFormat.LoggerWithTab), // 1.15.2
-            (0x010f03ffu, 0x8017135965000000UL, Px4SourceSensorProfile.Modern, Px4StorageFormat.LoggerWithTab), // 1.15.3
-            (0x011001ffu, 0x94cb201279000000UL, Px4SourceSensorProfile.Modern, Px4StorageFormat.LoggerWithTab), // 1.16.1 (clean tagged build)
-            (0x011001c0u, 0x94cb201279000000UL, Px4SourceSensorProfile.Modern, Px4StorageFormat.LoggerWithTab), // 1.16.1-rc2 (published FMUv6C/FMUv6X artifacts)
+            (0x00000000u, 0x401d35677f63276bUL, Px4SourceSensorProfile.FirstSelfTest, Px4StorageFormat.Sdlog2, 0x010000), // 1.0.0
+            (0x00000000u, 0x8580ac0155215ae0UL, Px4SourceSensorProfile.FirstSelfTest, Px4StorageFormat.Sdlog2, 0x010001), // 1.0.1
+            (0x00000000u, 0x3da175b3fbd9f912UL, Px4SourceSensorProfile.FirstSelfTestWithPrimary, Px4StorageFormat.Log, 0x010100), // 1.1.0
+            (0x00000000u, 0x01ad87dd2b07b3a5UL, Px4SourceSensorProfile.FirstSelfTestWithPrimary, Px4StorageFormat.Log, 0x010101), // 1.1.1
+            (0x00000000u, 0x01af28b38dd2de5aUL, Px4SourceSensorProfile.FirstSelfTestWithPrimary, Px4StorageFormat.Log, 0x010102), // 1.1.2
+            (0x00000000u, 0x35e3335be8092d14UL, Px4SourceSensorProfile.FirstSelfTestWithPrimary, Px4StorageFormat.Log, 0x010103), // 1.1.3
+            (0x00000000u, 0x5efe0afb013e9e28UL, Px4SourceSensorProfile.AccelTestWithResult, Px4StorageFormat.Blackbox, 0x010200), // 1.2.0
+            (0x19df7b8fu, 0x9024011151aa6a43UL, Px4SourceSensorProfile.AccelTestWithResult, Px4StorageFormat.Blackbox, 0x010301), // 1.3.1
+            (0x00000000u, 0x031f6eec8db20077UL, Px4SourceSensorProfile.AccelTestWithResult, Px4StorageFormat.Blackbox, 0x010303), // 1.3.3
+            (0x00000000u, 0xb1528008f66a9239UL, Px4SourceSensorProfile.AccelTestWithResult, Px4StorageFormat.Blackbox, 0x010304), // 1.3.4
+            (0xffffffffu, 0x76c8fda044e91fb9UL, Px4SourceSensorProfile.AccelTestWithResult, Px4StorageFormat.Blackbox | Px4StorageFormat.Logger, 0x010401), // 1.4.1
+            (0xffffffffu, 0x45152f676497d8e4UL, Px4SourceSensorProfile.AccelTestWithResult, Px4StorageFormat.Blackbox | Px4StorageFormat.Logger, 0x010402), // 1.4.2
+            (0xffffffffu, 0xdd2aa06805e0c9dfUL, Px4SourceSensorProfile.AccelTestWithResult, Px4StorageFormat.Blackbox | Px4StorageFormat.Logger, 0x010403), // 1.4.3
+            (0xffffffffu, 0x0c2aa165feee1cb4UL, Px4SourceSensorProfile.AccelTestWithResult, Px4StorageFormat.Blackbox | Px4StorageFormat.Logger, 0x010404), // 1.4.4
+            (0xffffffffu, 0x5182108f9261b12eUL, Px4SourceSensorProfile.AccelTestWithResult, Px4StorageFormat.Blackbox | Px4StorageFormat.Logger, 0x010500), // 1.5.0
+            (0x010501ffu, 0xc2b6381759546f70UL, Px4SourceSensorProfile.ImuBias, Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger, 0x010501), // 1.5.1
+            (0x010502ffu, 0xb0ee5256d5ea0f40UL, Px4SourceSensorProfile.ImuBias, Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger, 0x010502), // 1.5.2
+            (0x010504ffu, 0x40402fe31f54940fUL, Px4SourceSensorProfile.ImuBias, Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger, 0x010504), // 1.5.4
+            (0x010505ffu, 0x00334ad76d03b5abUL, Px4SourceSensorProfile.ImuBias, Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger, 0x010505), // 1.5.5
+            (0x010602ffu, 0x5cbaaa633b19bc19UL, Px4SourceSensorProfile.ImuConsistency, Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger, 0x010602), // 1.6.2
+            (0x010603ffu, 0x339b829695ec5f69UL, Px4SourceSensorProfile.ImuConsistency, Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger, 0x010603), // 1.6.3
+            (0x010604ffu, 0x48be61160d43978eUL, Px4SourceSensorProfile.ImuConsistency, Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger, 0x010604), // 1.6.4
+            (0x010605ffu, 0xf160743df40b9dccUL, Px4SourceSensorProfile.ImuConsistency, Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger, 0x010605), // 1.6.5
+            (0x010701ffu, 0xe8624f8afe6199faUL, Px4SourceSensorProfile.CompassConsistency, Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger, 0x010701), // 1.7.1
+            (0x010702ffu, 0x7dab5d438027c0b4UL, Px4SourceSensorProfile.CompassConsistency, Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger, 0x010702), // 1.7.2
+            (0x010703ffu, 0x50bd148f53f1aecaUL, Px4SourceSensorProfile.CompassConsistency, Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger, 0x010703), // 1.7.3
+            (0x010a02ffu, 0xb135c69db2000000UL, Px4SourceSensorProfile.HashNumbered, Px4StorageFormat.Logger, 0x010a02), // 1.10.2
+            (0x010c00ffu, 0x9524e8ec03000000UL, Px4SourceSensorProfile.SplitSensorChecks, Px4StorageFormat.Logger, 0x010c00), // 1.12.0
+            (0x010e00ffu, 0xb8c541dd72000000UL, Px4SourceSensorProfile.Modern, Px4StorageFormat.LoggerWithTab, 0x010e00), // 1.14.0
+            (0x010e01ffu, 0xbeb834af2b000000UL, Px4SourceSensorProfile.Modern, Px4StorageFormat.LoggerWithTab, 0x010e01), // 1.14.1
+            (0x010e02ffu, 0x9687324778000000UL, Px4SourceSensorProfile.Modern, Px4StorageFormat.LoggerWithTab, 0x010e02), // 1.14.2
+            (0x010e03ffu, 0x1dacb4cdef000000UL, Px4SourceSensorProfile.Modern, Px4StorageFormat.LoggerWithTab, 0x010e03), // 1.14.3
+            (0x010e04ffu, 0x1555f2bd22000000UL, Px4SourceSensorProfile.Modern, Px4StorageFormat.LoggerWithTab, 0x010e04), // 1.14.4
+            (0x010f01ffu, 0x93eef0c787000000UL, Px4SourceSensorProfile.Modern, Px4StorageFormat.LoggerWithTab, 0x010f01), // 1.15.1
+            (0x010f02ffu, 0x4817c0618a000000UL, Px4SourceSensorProfile.Modern, Px4StorageFormat.LoggerWithTab, 0x010f02), // 1.15.2
+            (0x010f03ffu, 0x8017135965000000UL, Px4SourceSensorProfile.Modern, Px4StorageFormat.LoggerWithTab, 0x010f03), // 1.15.3
+            (0x011001ffu, 0x94cb201279000000UL, Px4SourceSensorProfile.Modern, Px4StorageFormat.LoggerWithTab, 0x011001), // 1.16.1 (clean tagged build)
+            (0x011001c0u, 0x94cb201279000000UL, Px4SourceSensorProfile.Modern, Px4StorageFormat.LoggerWithTab, 0x011001), // 1.16.1-rc2 (published FMUv6C/FMUv6X artifacts)
         };
 
         private static int FindPx4SourcePinnedRelease(uint version, byte[] hash)

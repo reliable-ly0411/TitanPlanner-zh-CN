@@ -31744,6 +31744,10 @@ http://www.magnetic-declination.com/</value>
     <value>[lpe] GPS数据超时</value>
     <comment>"[lpe] GPS timeout "</comment>
   </data>
+  <data name="45db9b7b3c31c243dbb60bd5459c38493f5a0ba28aadf84a693080d0681b5e82" xml:space="preserve">
+    <value>[lpe] 光流数据无效</value>
+    <comment>"[lpe] bad flow data "</comment>
+  </data>
   <data name="df72e338414b056bad1a936cd3dbda550c9f7781f03955755068b60f99efac9a" xml:space="preserve">
     <value>[lpe] 气压计恢复正常</value>
     <comment>"[lpe] baro OK"</comment>
@@ -31779,6 +31783,10 @@ http://www.magnetic-declination.com/</value>
   <data name="fe4c834821234f99e299168923aa46ca39e38759ba74fa91f4368e64415a824a" xml:space="preserve">
     <value>[lpe] 光流数据超时</value>
     <comment>"[lpe] flow timeout "</comment>
+  </data>
+  <data name="606bcdb5d4bb4a972328fba8a028b53be41a9c268d82ccb2cd1d97c3026fc254" xml:space="preserve">
+    <value>[lpe] 光流与 GPS 数据偏差过大，已停用光流</value>
+    <comment>"[lpe] flow too far from GPS, disabled"</comment>
   </data>
   <data name="4b7bde7ee9ef17ce28f8ad12921a9816ba00c7cc59985ff3266a093db8daada6" xml:space="preserve">
     <value>[lpe] 使用GPS初始化全局原点：纬度 {0}，经度 {1}，高度 {2} m</value>
@@ -31828,9 +31836,17 @@ http://www.magnetic-declination.com/</value>
     <value>[lpe] 激光测距初始化：平均值 {0} cm，标准差 {1} cm</value>
     <comment>"[lpe] lidar init: mean {0} cm stddev {1} cm"</comment>
   </data>
+  <data name="3250a8223229ae1e16d7fd5ccc2dc09266b9b7b2a2df35485bfdd72e46bfb908" xml:space="preserve">
+    <value>[lpe] 激光测距超出量程</value>
+    <comment>"[lpe] lidar out of range"</comment>
+  </data>
   <data name="12e19d3791040d5dc5274c005a4af62d636e032c478c9a5b4d158fbd1c862cfe" xml:space="preserve">
     <value>[lpe] 激光测距数据超时</value>
     <comment>"[lpe] lidar timeout "</comment>
+  </data>
+  <data name="cea8be7a206aed7b46791a6e1eb462e0c8d7b8620b1a7720518750d57a2d45ce" xml:space="preserve">
+    <value>[lpe] 动作捕捉恢复正常</value>
+    <comment>"[lpe] mocap OK"</comment>
   </data>
   <data name="6b01a11927b9d638a6bfd27558d8d506653e938a76718885b2bc7f1afa66d2ca" xml:space="preserve">
     <value>[lpe] 动作捕捉数据无效：eph {0}，epv {1}</value>
@@ -31843,6 +31859,14 @@ http://www.magnetic-declination.com/</value>
   <data name="b768c12db7ac938f8460712c416a977e96e8db855c0113a7a5ce02d4446dca05" xml:space="preserve">
     <value>[lpe] 动作捕捉数据超时</value>
     <comment>"[lpe] mocap timeout "</comment>
+  </data>
+  <data name="275e8ea7b6d08331ef2d1fce7cddea8b0e529a7e84ae514953043ab72fd4f0da" xml:space="preserve">
+    <value>[lpe] 不支持短距离红外传感器</value>
+    <comment>"[lpe] no support to short-range infrared sensors "</comment>
+  </data>
+  <data name="e4671195b88f0c573123d33f258230358e28308009b723764cdcdca849954568" xml:space="preserve">
+    <value>[lpe] 重新初始化协方差矩阵 P</value>
+    <comment>"[lpe] reinit P"</comment>
   </data>
   <data name="1d3b34ea7cf32ab0c10bb1412e1e239a88867aceed3c17929c8c99cda67a1f80" xml:space="preserve">
     <value>[lpe] 重新初始化协方差矩阵 P，P({0}, {1}) 为负数</value>
@@ -31860,6 +31884,10 @@ http://www.magnetic-declination.com/</value>
     <value>[lpe] 重新初始化状态向量 x，x({0}) 不是有限值</value>
     <comment>"[lpe] reinit x, x({0}) not finite"</comment>
   </data>
+  <data name="ead83725bbe5afd76bff153193de4822a7f0cc6aa372203b53f376c6c31fc601" xml:space="preserve">
+    <value>[lpe] 超声波测距恢复正常</value>
+    <comment>"[lpe] sonar OK"</comment>
+  </data>
   <data name="28f202c71f86b1a342286a7e09239e336d8d3f3cdfa6ea36d5eac8951aa2d5f8" xml:space="preserve">
     <value>[lpe] 超声波测距故障，beta {0}</value>
     <comment>"[lpe] sonar fault,  beta {0}"</comment>
@@ -31872,9 +31900,21 @@ http://www.magnetic-declination.com/</value>
     <value>[lpe] 超声波测距初始化超时</value>
     <comment>"[lpe] sonar init timeout "</comment>
   </data>
+  <data name="12ad8596dea0a85f17cde561a8d5aca3bc475f5a7d8704d67d1a6bf330dc31b5" xml:space="preserve">
+    <value>[lpe] 超声波测距超出量程</value>
+    <comment>"[lpe] sonar out of range"</comment>
+  </data>
   <data name="2241375ceafbd60e473f6dc8253aa01d1bb0e58185d8b1cf4c4dfe636f3c9184" xml:space="preserve">
     <value>[lpe] 超声波测距数据超时</value>
     <comment>"[lpe] sonar timeout "</comment>
+  </data>
+  <data name="85b3123a5388be97ca5a5790e6ea0523a7948ad207f2f57c186b3ea5defa857e" xml:space="preserve">
+    <value>[lpe] tz 恢复</value>
+    <comment>"[lpe] tz resume "</comment>
+  </data>
+  <data name="5a65af3eefdc920726e4fd20698033decc7ffd63f1b32a151ccf035a0fb954d5" xml:space="preserve">
+    <value>[lpe] tz 超时</value>
+    <comment>"[lpe] tz timeout "</comment>
   </data>
   <data name="02aff793a34f6dfd545233deb7c2538e7d48715382cf4179cf6f5ab33961de31" xml:space="preserve">
     <value>[lpe] 视觉数据无效：eph {0}，epv {1}</value>
@@ -31895,6 +31935,22 @@ http://www.magnetic-declination.com/</value>
   <data name="0ce2a4dc294ab00146ef67eccfdb489511b55fc4011bb234d5b1459b149223f3" xml:space="preserve">
     <value>[lpe] 视觉定位数据超时</value>
     <comment>"[lpe] vision position timeout "</comment>
+  </data>
+  <data name="e427ecad93c7eecb735e54548aa04a0224b995ed8f1f482be5fd724367cad971" xml:space="preserve">
+    <value>[lpe] xy 恢复</value>
+    <comment>"[lpe] xy resume "</comment>
+  </data>
+  <data name="322d93e49e15246639d87bdc6d7fab4342283200d85020dccf9bd55e48283fd0" xml:space="preserve">
+    <value>[lpe] xy 超时</value>
+    <comment>"[lpe] xy timeout "</comment>
+  </data>
+  <data name="e93c72d52b91a5242f957df24e2cd6761478ec579090efef085fe9b078ca68ba" xml:space="preserve">
+    <value>[lpe] z 恢复</value>
+    <comment>"[lpe] z resume "</comment>
+  </data>
+  <data name="8e7233c87b6b19f96fcbd174c6e192d1b2b13b9bb0a63cbb255a278ee81137c4" xml:space="preserve">
+    <value>[lpe] z 超时</value>
+    <comment>"[lpe] z timeout "</comment>
   </data>
   <data name="c722150e816ddb7bf9022e71dedb76e4628786aff3bea55f9222e980d44b8f11" xml:space="preserve">
     <value>[sdlog2] 日志文件数已达上限（999 个）</value>

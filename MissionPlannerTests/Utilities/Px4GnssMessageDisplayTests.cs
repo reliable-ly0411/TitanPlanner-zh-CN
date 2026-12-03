@@ -1343,6 +1343,68 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void Px4HistoricalLpeNoticesKeepFixedBodyReleaseAndSeverity()
+        {
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const string gpsTimeout = "[lpe] GPS timeout ";
+            const string visionTimeout = "[lpe] vision position timeout ";
+            const string flowInvalid = "[lpe] bad flow data ";
+            const string lidarTimeout = "[lpe] lidar timeout ";
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(version: 0, hash: new byte[] { 0x12, 0xf9, 0xd9, 0xfb, 0xb3, 0x75, 0xa1, 0x3d });
+                replay.Status(flowInvalid, info, 0);
+                replay.Status(visionTimeout, info, 0);
+                replay.Status(gpsTimeout, info, 0);
+                Assert.AreEqual("[lpe] 光流数据无效", replay.Suffix(0));
+                Assert.AreEqual("[lpe] 视觉定位数据超时", replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+            }
+
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(version: 0x19df7b8f, hash: new byte[] { 0x43, 0x6a, 0xaa, 0x51, 0x11, 0x01, 0x24, 0x90 });
+                replay.Status(gpsTimeout, critical, 0);
+                replay.Status(gpsTimeout, info, 0);
+                replay.Status("[lpe] reinit P", info, 0);
+                Assert.IsNull(replay.Suffix(0));
+                Assert.AreEqual("[lpe] GPS数据超时", replay.Suffix(1));
+                Assert.AreEqual("[lpe] 重新初始化协方差矩阵 P", replay.Suffix(2));
+            }
+
+            using (var replay = new Replay())
+            {
+                var hash = new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 };
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0x010e00ff, hash: hash);
+                replay.Status(lidarTimeout, info, 1);
+                replay.Status(gpsTimeout, info, 2);
+                replay.Status(gpsTimeout, critical, 3);
+                replay.Status(gpsTimeout.TrimEnd(), critical, 4);
+                replay.Status(flowInvalid, info, 5);
+                Assert.AreEqual("[lpe] 激光测距数据超时", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.AreEqual("[lpe] GPS数据超时", replay.Suffix(2));
+                Assert.IsNull(replay.Suffix(3));
+                Assert.IsNull(replay.Suffix(4));
+
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                CollectionAssert.AreEqual(new[] { lidarTimeout, gpsTimeout, gpsTimeout, gpsTimeout.TrimEnd(), flowInvalid },
+                    state.messages.Select(row => row.message).ToArray());
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+                replay.Status(gpsTimeout, critical, 6, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(version: 0, hash: new byte[] { 0xf2, 0x8b, 0x5d, 0x55, 0x08, 0xa3, 0xe2, 0xa5 });
+                replay.Status(gpsTimeout, info, 0);
+                Assert.IsNull(replay.Suffix(0));
+            }
+        }
+
+        [TestMethod]
         public void Px4EarlierReleaseSensorAndStorageDiagnosticsStayListOnly()
         {
             const string sd = "Preflight Fail: Missing FMU SD Card";
