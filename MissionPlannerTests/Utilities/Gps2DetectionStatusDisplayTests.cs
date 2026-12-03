@@ -3394,6 +3394,70 @@ namespace MissionPlannerTests.Utilities
         });
 
         [TestMethod]
+        public void WindowsSimulatorEkf2DiagnosticsUseTheProvenBuildOnly() => InCulture("zh-CN", () =>
+        {
+            const uint stable = 0x040703ff;
+            const string simulatorHash = "7881f752";
+            var originalCases = new (string Raw, byte Severity, byte Component, string Display)[]
+            {
+                ("NavEKF2: lane switch 0", (byte)2, (byte)1, "NavEKF2：已切换至通道 0"),
+                ("NavEKF2: memory allocation failed", (byte)2, (byte)1, "NavEKF2：内存分配失败"),
+                ("NavEKF2: core 0 setup failed", (byte)4, (byte)1, "NavEKF2：内核 0 初始化失败"),
+                ("NavEKF2: not enough memory available", (byte)2, (byte)1, "NavEKF2：可用内存不足"),
+                ("EKF2 refusing set origin", (byte)4, (byte)1, "EKF2 拒绝设置原点"),
+                ("EKF2 IMU0 initial pos NE = -3.5,2.0 (m)", (byte)6, (byte)1, "EKF2 IMU0 初始 NE 位置 = -3.5,2.0 (m)"),
+                ("EKF2 IMU0 tilt alignment complete", (byte)6, (byte)1, "EKF2 IMU0 倾斜对准完成"),
+                ("EKF2 IMU0 initial beacon pos D offset = -3.5 (m)", (byte)6, (byte)1, "EKF2 IMU0 初始信标垂向偏移 = -3.5 (m)"),
+                ("EKF2 IMU0 is using GPS", (byte)6, (byte)1, "EKF2 IMU0 正在使用 GPS"),
+                ("EKF2 IMU0 is using range beacons", (byte)6, (byte)1, "EKF2 IMU0 正在使用测距信标"),
+                ("EKF2 IMU0 initial pos NED = -3.5,2.0,-1.2 (m)", (byte)6, (byte)1, "EKF2 IMU0 初始 NED 位置 = -3.5,2.0,-1.2 (m)"),
+                ("EKF2 IMU0 is using external nav data", (byte)6, (byte)1, "EKF2 IMU0 正在使用外部导航数据"),
+                ("EKF2 IMU0 is using optical flow", (byte)6, (byte)1, "EKF2 IMU0 正在使用光流"),
+                ("EKF2 IMU0 has stopped aiding", (byte)4, (byte)1, "EKF2 IMU0 已停止使用辅助观测"),
+                ("EKF2 IMU0 origin set", (byte)6, (byte)1, "EKF2 IMU0 原点已设置"),
+                ("EKF2 IMU0 MAG1 ground mag anomaly, yaw re-aligned", (byte)4, (byte)1, "EKF2 IMU0 MAG1 检测到地面磁场异常，偏航已重新对准"),
+                ("EKF2 IMU0 MAG1 in-flight yaw alignment complete", (byte)6, (byte)1, "EKF2 IMU0 MAG1 飞行中偏航对准完成"),
+                ("EKF2 IMU0 yaw aligned using GPS", (byte)6, (byte)1, "EKF2 IMU0 已用 GPS 对准偏航"),
+                ("EKF2 IMU0 MAG1 initial yaw alignment complete", (byte)6, (byte)1, "EKF2 IMU0 MAG1 初始偏航对准完成"),
+                ("EKF2 IMU0 emergency yaw reset", (byte)4, (byte)1, "EKF2 IMU0 已紧急重置偏航"),
+                ("EKF2 IMU0 yaw aligned to GPS velocity", (byte)6, (byte)1, "EKF2 IMU0 已按 GPS 速度方向对准偏航"),
+                ("EKF2 IMU0 ext nav yaw alignment complete", (byte)6, (byte)1, "EKF2 IMU0 外部导航偏航对准完成"),
+                ("EKF2 IMU0 switching to compass 1", (byte)6, (byte)1, "EKF2 IMU0 正在切换至罗盘 1"),
+                ("EKF2 IMU0 forced reset", (byte)4, (byte)1, "EKF2 IMU0 已强制重置"),
+                ("EKF2 IMU0GSF: allocation failed", (byte)2, (byte)1, "EKF2 IMU0 GSF：分配失败"),
+                ("EKF2 IMU0 GSF: not enough memory", (byte)2, (byte)1, "EKF2 IMU0 GSF：内存不足"),
+            };
+            var simulatorCases = originalCases.Concat(originalCases.Select(row =>
+                (row.Raw, (byte)1, (byte)1, (string)null))).Concat(new[]
+                {
+                    ("EKF2 IMU0 tilt alignment complete", (byte)6, (byte)42, (string)null),
+                    ("EKF2 IMU0 initial pos NED = -3.5,2.0,-1.2 (m", (byte)6, (byte)1, (string)null),
+                    ("EKF2 IMU0 initial pos NED = -3.5,2,-1.2 (m)", (byte)6, (byte)1, (string)null),
+                }).ToArray();
+            foreach (var vehicle in new[]
+            {
+                MAVLink.MAV_TYPE.QUADROTOR,
+                MAVLink.MAV_TYPE.HELICOPTER,
+                MAVLink.MAV_TYPE.FIXED_WING,
+                MAVLink.MAV_TYPE.VTOL_QUADROTOR,
+                MAVLink.MAV_TYPE.GROUND_ROVER,
+            })
+                CheckDisplayPlayback(vehicle, stable, simulatorHash, simulatorCases);
+
+            var english = originalCases.Select(row => (row.Raw, row.Severity, row.Component, (string)null)).ToArray();
+            var existingPlane = new HashSet<string>(StringComparer.Ordinal)
+            {
+                "NavEKF2: memory allocation failed",
+                "NavEKF2: not enough memory available",
+                "EKF2 refusing set origin",
+            };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, stable, "d9c5097c", originalCases.Select(row =>
+                (row.Raw, row.Severity, row.Component, existingPlane.Contains(row.Raw) ? row.Display : null)).ToArray());
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x04070380, simulatorHash, english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, stable, "7881f753", english);
+        });
+
+        [TestMethod]
         public void PlaneRcFailsafeKeepsTheFirmwareModeAndWarningInMessagesOnly() => InCulture("zh-CN", () =>
         {
             const string on = "Throttle failsafe on";
