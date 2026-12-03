@@ -4224,6 +4224,14 @@ internal static class Program
         var boot = catalog.Present(snapshot, "STAT_BOOTCNT", true);
         Check(boot.SearchText.Contains("累计启动次数") && boot.Source.Contains("simulator-from-source"),
             "simulator description uses reviewed Chinese and reports the fixed source");
+        var gps = catalog.Present(snapshot, "GPS_AUTO_CONFIG", true);
+        Check(gps.SearchText.Contains("自动配置 GPS 接收机") &&
+            gps.Options.Split('\n').Last() == "3: Clear all configurations not set by ardupilot (UBlox only)",
+            "reviewed text can be reused while preserving the simulator's own option list");
+        var gpsRecord = snapshot.Find("GPS_AUTO_CONFIG");
+        Check(snapshot.SourceTranslations.Chinese(snapshot.Context, "GPS_AUTO_CONFIG", "Description", null,
+            gpsRecord.English, out _, new string('0', 64)) == null,
+            "reuse still rejects a different target fingerprint");
         var orientation = catalog.Present(snapshot, "AHRS_ORIENTATION", true);
         Check(orientation != null && !orientation.Description.Contains("中文说明："),
             "simulator fields without a matching complete reviewed record keep English");
