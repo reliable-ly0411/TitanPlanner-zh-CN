@@ -3895,6 +3895,16 @@ internal static class Program
             Check(canFailsafe.Options == "-1 8191" && canFailsafe.SearchText.Contains("UAVCAN_EC_FUNC1") &&
                 canFailsafe.Description.StartsWith(release.Present("UAVCAN_EC_FAIL1", false).Description, StringComparison.Ordinal),
                 "CAN channel help preserves the original range, function link and English");
+            var rotorPosition = release.Present("CA_ROTOR0_PY", true);
+            var rotorAxis = release.Present("CA_ROTOR0_AZ", true);
+            var rotorMoment = release.Present("CA_ROTOR0_KM", true);
+            Check(rotorPosition.Units == "m" && rotorPosition.Options == "-100.0 100.0" &&
+                rotorPosition.SearchText.Contains("旋翼 0") && rotorPosition.SearchText.Contains("机体系 Y 轴") &&
+                rotorAxis.SearchText.Contains("矢量会被归一化"),
+                "geometry help retains the rotor number, body axis, original unit and vector direction");
+            Check(rotorMoment.SearchText.Contains("Torque = KM * Thrust") && rotorMoment.Options == "-1.0 1.0" &&
+                rotorMoment.Description.StartsWith(release.Present("CA_ROTOR0_KM", false).Description, StringComparison.Ordinal),
+                "the rotor sign convention retains the exact formula and original limits");
             var airspeed = release.Present("ASPD_DO_CHECKS", true);
             var gpsPrimary = release.Present("SENS_GPS_PRIME", true);
             Check(airspeed.Options.StartsWith("0 31\nbit 0: Only data missing check", StringComparison.Ordinal) &&
