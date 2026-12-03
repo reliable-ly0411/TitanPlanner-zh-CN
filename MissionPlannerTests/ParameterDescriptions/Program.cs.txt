@@ -4205,6 +4205,26 @@ internal static class Program
             Check(extraRate.SearchText.Contains("PWM EXTRA 1") && extraRate.Units == "Hz" && extraRate.Options == "0 400" &&
                 extraRate.Description.StartsWith(old.Present("PWM_EXTRA_RATE1", false).Description, StringComparison.Ordinal),
                 "extra bank label matches the native parameter and retains its published source text");
+            var marker = old.Present("LTEST_SCALE_X", true);
+            var logProfile = old.Present("SDLOG_PROFILE", true);
+            var pwmFunction = old.Present("PWM_MAIN_FUNC1", true);
+            var pitchTrim = old.Present("FW_DTRIM_P_VMAX", true);
+            var modeSlot = old.Present("COM_FLTMODE1", true);
+            var earliestBoard = build.Item1 == 17564671u;
+            Check(marker.SearchText.Contains("降落标记") && marker.Options == "Min: 0.01",
+                "identical marker help binds to the older group label using the target range");
+            Check(logProfile.SearchText.Contains("位 10") == !earliestBoard &&
+                logProfile.Options.Contains("bit 10:") == !earliestBoard,
+                "logging mask help keeps the target firmware's bit layout");
+            Check(earliestBoard ? pwmFunction == null :
+                pwmFunction.SearchText.Contains("MAIN 1 的输出功能") &&
+                pwmFunction.Options.Contains("301: Offboard Actuator Set 1") && !pwmFunction.Options.Contains("430: Gripper"),
+                "reused actuator wording retains added or absent firmware choices");
+            Check(pitchTrim.SearchText.Contains("FW_AIRSPD_MAX") && pitchTrim.Options == "-0.25 0.25",
+                "trim explanation keeps the older narrower limits instead of the donor range");
+            Check(modeSlot.SearchText.Contains("主开关通道") && modeSlot.Options.Contains("3: Mission") &&
+                !modeSlot.Options.Contains("External Mode"),
+                "flight-mode slot wording applies while old source mode values remain native");
             var fuelRatio = old.Present("COM_EF_C2T", true);
             var trackingPeriod = old.Present("FW_L1_PERIOD", true);
             var batteryDrop = old.Present("BAT2_V_LOAD_DROP", true);
