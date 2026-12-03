@@ -1355,6 +1355,15 @@ namespace MissionPlanner
                 (2, "Figure 8 command only available for fixed wing and vtol vehicles."),
                 (2, "Figure 8 command rejected, Only available in fixed wing mode."));
 
+            // The stock Iridium driver starts the MAVLink route on /dev/iridium.
+            Add(new uint[]
+            {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00, 0x010f01, 0x010f02,
+                0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002, 0x011100, 0x011200,
+            },
+                (6, "Disable transmitting with IRIDIUM mavlink on device /dev/iridium\t"),
+                (6, "Enable transmitting with IRIDIUM mavlink on device /dev/iridium\t"));
+
             return result;
 
             void Add(uint[] tags, params (byte Severity, string Raw)[] notices)

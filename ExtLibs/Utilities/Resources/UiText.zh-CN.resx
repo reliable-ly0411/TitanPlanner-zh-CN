@@ -7849,6 +7849,10 @@ Ctrl+O 从文件加载</value>
     <value>禁用签名</value>
     <comment>"Disable Signing"</comment>
   </data>
+  <data name="f0ff9290324438c001e32d3f535b903d159273d7ba1cfb5b925892460307d785" xml:space="preserve">
+    <value>设备 /dev/iridium 的 IRIDIUM MAVLink 发送已停用</value>
+    <comment>"Disable transmitting with IRIDIUM mavlink on device /dev/iridium\t"</comment>
+  </data>
   <data name="a42179fb9edb832e07b6c07279755f014f4fb5e512a16e4c80f32f9dee7fbbdc" xml:space="preserve">
     <value>转发已禁用</value>
     <comment>"Disabled forwarding"</comment>
@@ -9125,6 +9129,10 @@ Ctrl+O 从文件加载</value>
   <data name="9126dbef9c08326eebdc40222a84ca4e79e248fab487c9b80f377d7612b699d2" xml:space="preserve">
     <value>启用或禁用硬件流控制</value>
     <comment>"Enable or disable Hardware flow control"</comment>
+  </data>
+  <data name="9e2c9725b9326dc47bf1ac6fdec40ed9194f7341ccf1eff76a56dcea63258bfa" xml:space="preserve">
+    <value>设备 /dev/iridium 的 IRIDIUM MAVLink 发送已启用</value>
+    <comment>"Enable transmitting with IRIDIUM mavlink on device /dev/iridium\t"</comment>
   </data>
   <data name="96b72971c2515fb9771867fcc2a6913299ac5212b998553250b01244ac8e7539" xml:space="preserve">
     <value>插件启用/禁用设置已更改。新启用但尚未加载的插件将在重启后显示。</value>

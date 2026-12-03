@@ -3903,6 +3903,8 @@
   "Takeoff denied, disarm and re-try": "起飞被拒绝，请先上锁再重试",
   "VTOL Takeoff denied! Please disarm and retry": "垂直起飞被拒绝！请先上锁再重试",
   "mission cannot be completed": "无法完成航线",
+  "Disable transmitting with IRIDIUM mavlink on device /dev/iridium\t": "设备 /dev/iridium 的 IRIDIUM MAVLink 发送已停用",
+  "Enable transmitting with IRIDIUM mavlink on device /dev/iridium\t": "设备 /dev/iridium 的 IRIDIUM MAVLink 发送已启用",
   "Connection to mission computer lost\t": "与任务计算机的连接已断开",
   "Parachute system lost": "降落伞系统已失联",
   "Remote ID system lost": "Remote ID 系统已失联",

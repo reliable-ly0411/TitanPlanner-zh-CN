@@ -1672,6 +1672,33 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void Px4ModernIridiumStatusTranslatesOnlyTheUnambiguousStockDevice()
+        {
+            const string enabled = "Enable transmitting with IRIDIUM mavlink on device /dev/iridium\t";
+            const string disabled = "Disable transmitting with IRIDIUM mavlink on device /dev/iridium\t";
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010e00ff, hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 });
+                replay.Status(enabled.Substring(0, 50), info, 3270);
+                Assert.AreEqual(0, replay.Receiver.MAVlist[1, 1].cs.messages.Count);
+
+                replay.CompleteStatusText(enabled, info, 3271);
+                replay.CompleteStatusText(disabled, info, 3272);
+                Assert.AreEqual("设备 /dev/iridium 的 IRIDIUM MAVLink 发送已启用", replay.Suffix(0));
+                Assert.AreEqual("设备 /dev/iridium 的 IRIDIUM MAVLink 发送已停用", replay.Suffix(1));
+                replay.CompleteStatusText(enabled.Replace("/dev/iridium", "/dev/ttyS2"), info, 3273);
+                replay.CompleteStatusText(enabled.Replace("\t", " by command\t"), info, 3274);
+                replay.CompleteStatusText(disabled, MAV_SEVERITY.WARNING, 3275);
+                replay.CompleteStatusText(enabled, info, 3276, component: 42);
+                for (int i = 2; i <= 4; i++)
+                    Assert.IsNull(replay.Suffix(i));
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                Assert.AreEqual(enabled, replay.Receiver.MAVlist[1, 1].cs.messages[0].message);
+            }
+        }
+
+        [TestMethod]
         public void Px4ModernEscDisplayKeepsMotorNumbersAndRequiresKnownFaultAndCompleteFrame()
         {
             const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
