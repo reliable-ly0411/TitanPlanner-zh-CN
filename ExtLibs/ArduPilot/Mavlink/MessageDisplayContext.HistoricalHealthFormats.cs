@@ -888,6 +888,94 @@ namespace MissionPlanner
                 (4, ExactHistoricalFormat(@"MAVLink signing: SETUP_SIGNING for ((?:[0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]))/((?:[0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])) not forwarded"),
                     "MAVLink signing: SETUP_SIGNING for {0}/{1} not forwarded"),
             }),
+            (new uint[]
+            {
+                0x010a00, 0x010a01, 0x010a02, 0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00,
+                0x010c01, 0x010c02, 0x010c03,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"((?=ESC)(?:ESC1 )?(?:ESC2 )?(?:ESC3 )?(?:ESC4 )?(?:ESC5 )?(?:ESC6 )?(?:ESC7 )?(?:ESC8 )?)offline"),
+                    "{0}offline"),
+            }),
+            (new uint[]
+            {
+                0x010b00, 0x010b01, 0x010b02, 0x010b03,
+            }, new (byte, Regex, string)[]
+            {
+                (6, ExactHistoricalFormat(@"Armed by RC \(switch\)"),
+                    "Armed by RC (switch)"),
+                (6, ExactHistoricalFormat(@"Armed by RC"),
+                    "Armed by RC"),
+                (6, ExactHistoricalFormat(@"Armed by auto preflight disarming"),
+                    "Armed by auto preflight disarming"),
+                (6, ExactHistoricalFormat(@"Armed by external command"),
+                    "Armed by external command"),
+                (6, ExactHistoricalFormat(@"Armed by failure detector"),
+                    "Armed by failure detector"),
+                (6, ExactHistoricalFormat(@"Armed by internal command"),
+                    "Armed by internal command"),
+                (6, ExactHistoricalFormat(@"Armed by kill-switch"),
+                    "Armed by kill-switch"),
+                (6, ExactHistoricalFormat(@"Armed by landing"),
+                    "Armed by landing"),
+                (6, ExactHistoricalFormat(@"Armed by lockdown"),
+                    "Armed by lockdown"),
+                (6, ExactHistoricalFormat(@"Armed by safety button"),
+                    "Armed by safety button"),
+                (6, ExactHistoricalFormat(@"Armed by shutdown request"),
+                    "Armed by shutdown request"),
+                (6, ExactHistoricalFormat(@"Disarmed by RC \(switch\)"),
+                    "Disarmed by RC (switch)"),
+                (6, ExactHistoricalFormat(@"Disarmed by RC"),
+                    "Disarmed by RC"),
+                (6, ExactHistoricalFormat(@"Disarmed by auto preflight disarming"),
+                    "Disarmed by auto preflight disarming"),
+                (6, ExactHistoricalFormat(@"Disarmed by external command"),
+                    "Disarmed by external command"),
+                (6, ExactHistoricalFormat(@"Disarmed by failure detector"),
+                    "Disarmed by failure detector"),
+                (6, ExactHistoricalFormat(@"Disarmed by internal command"),
+                    "Disarmed by internal command"),
+                (6, ExactHistoricalFormat(@"Disarmed by kill-switch"),
+                    "Disarmed by kill-switch"),
+                (6, ExactHistoricalFormat(@"Disarmed by landing"),
+                    "Disarmed by landing"),
+                (6, ExactHistoricalFormat(@"Disarmed by lockdown"),
+                    "Disarmed by lockdown"),
+                (6, ExactHistoricalFormat(@"Disarmed by safety button"),
+                    "Disarmed by safety button"),
+                (6, ExactHistoricalFormat(@"Disarmed by shutdown request"),
+                    "Disarmed by shutdown request"),
+            }),
+            (new uint[]
+            {
+                0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03,
+                0x010d00, 0x010d01, 0x010d02, 0x010d03,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"((?:1(?= config error for)|(?:[2-9]|[1-8][0-9]|90)(?= config errors for))) config errors? for ((?:1(?= RC channel\.)|(?:[2-9]|1[0-8])(?= RC channels\.))) RC channels?\."),
+                    "{0} config errors for {1} RC channels."),
+            }),
+            (new uint[]
+            {
+                0x010d00, 0x010d01, 0x010d02, 0x010d03,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"((?=ESC)(?:ESC1 )?(?:ESC2 )?(?:ESC3 )?(?:ESC4 )?(?:ESC5 )?(?:ESC6 )?(?:ESC7 )?(?:ESC8 )?)offline\. Land now!\t"),
+                    "{0}offline. Land now!\t"),
+                (2, ExactHistoricalFormat(@"((?=ESC)(?:ESC1 )?(?:ESC2 )?(?:ESC3 )?(?:ESC4 )?(?:ESC5 )?(?:ESC6 )?(?:ESC7 )?(?:ESC8 )?)offline\. \t"),
+                    "{0}offline. \t"),
+            }),
+            (new uint[]
+            {
+                0x011200,
+            }, new (byte, Regex, string)[]
+            {
+                (2, ExactHistoricalFormat(@"((?=ESC)(?:ESC1 )?(?:ESC2 )?(?:ESC3 )?(?:ESC4 )?(?:ESC5 )?(?:ESC6 )?(?:ESC7 )?(?:ESC8 )?(?:ESC9 )?(?:ESC10 )?(?:ESC11 )?(?:ESC12 )?)offline\. Land now!\t"),
+                    "{0}offline. Land now!\t"),
+                (2, ExactHistoricalFormat(@"((?=ESC)(?:ESC1 )?(?:ESC2 )?(?:ESC3 )?(?:ESC4 )?(?:ESC5 )?(?:ESC6 )?(?:ESC7 )?(?:ESC8 )?(?:ESC9 )?(?:ESC10 )?(?:ESC11 )?(?:ESC12 )?)offline\. \t"),
+                    "{0}offline. \t"),
+            }),
         };
 
         private static Regex ExactHistoricalFormat(string pattern)

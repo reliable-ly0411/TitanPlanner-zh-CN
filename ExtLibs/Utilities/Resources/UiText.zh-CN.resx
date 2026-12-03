@@ -824,9 +824,41 @@
     <value>已解锁</value>
     <comment>"ARMED"</comment>
   </data>
+  <data name="d7d7140bc77f980a548df512ca4a7eae32790939e179bb56cc0b96d2a2b50363" xml:space="preserve">
+    <value>解锁原因：组件解锁或上锁命令</value>
+    <comment>"ARMED by Arm/Disarm component command"</comment>
+  </data>
+  <data name="6262cf393cba1dc12f53bd74e34e94199ba1333d602d3a089b8f1beff250373f" xml:space="preserve">
+    <value>解锁原因：已触发自动上锁</value>
+    <comment>"ARMED by Auto disarm initiated"</comment>
+  </data>
+  <data name="c75a02253a0a7f46dcccf0eea1f1387d507c09122ffccda3c68b6b3cab680678" xml:space="preserve">
+    <value>解锁原因：着陆后自动上锁</value>
+    <comment>"ARMED by Auto disarm on land"</comment>
+  </data>
+  <data name="c5cb3db010a0f26999f0f641dd9e9207149cba78aa81bab705aa7aacc6d3beed" xml:space="preserve">
+    <value>解锁原因：紧急停止开关仍处于开启状态</value>
+    <comment>"ARMED by Kill-switch still engaged, disarming"</comment>
+  </data>
   <data name="756979930d88ac781a8c29f728e1b0782a135aad45f06414824529e679375ffc" xml:space="preserve">
     <value>已通过遥控解锁</value>
     <comment>"ARMED by RC"</comment>
+  </data>
+  <data name="a010045b8875b59675347a62dfdbfcc38b2233b452a0e0c36088eeba54ea41f0" xml:space="preserve">
+    <value>解锁原因：组件解锁或上锁命令</value>
+    <comment>"ARMED by arm/disarm component command"</comment>
+  </data>
+  <data name="d0bce5d625ae03474b37456dcf12843402e44b7e53dcb075eb460efb0802dbc3" xml:space="preserve">
+    <value>解锁原因：着陆后自动上锁</value>
+    <comment>"ARMED by auto disarm on land"</comment>
+  </data>
+  <data name="be3660a6ad9e66701df65ac36230ff7ba694412d5aa0b5cc9de5837e693915ba" xml:space="preserve">
+    <value>解锁原因：命令行</value>
+    <comment>"ARMED by command line"</comment>
+  </data>
+  <data name="9ee4c39d9c5646277d03a0aa20964ddaf257e6e4f6ea36ec469034115fa30827" xml:space="preserve">
+    <value>解锁原因：模式设置命令</value>
+    <comment>"ARMED by set mode command"</comment>
   </data>
   <data name="fe544888c0bc13104c061daf68011e1a91373b5147e11b61d295a0ad24623c2c" xml:space="preserve">
     <value>AROT：已着陆</value>
@@ -7485,13 +7517,45 @@ Ctrl+O 从文件加载</value>
     <value>已锁定</value>
     <comment>"DISARMED"</comment>
   </data>
+  <data name="949e6515d6a372e8254dbaa497a29c82ece29ccb507bffafb9c13dd337063826" xml:space="preserve">
+    <value>上锁原因：组件解锁或上锁命令</value>
+    <comment>"DISARMED by Arm/Disarm component command"</comment>
+  </data>
+  <data name="239625301ff400b6166f9f2b7f82962ea737b8b7bef26f02b10c121dba0a6a13" xml:space="preserve">
+    <value>上锁原因：已触发自动上锁</value>
+    <comment>"DISARMED by Auto disarm initiated"</comment>
+  </data>
+  <data name="a518271765275fca777bd04740d6f208d01469967a216fe363eca28ee90cc5aa" xml:space="preserve">
+    <value>上锁原因：着陆后自动上锁</value>
+    <comment>"DISARMED by Auto disarm on land"</comment>
+  </data>
+  <data name="ae58b42d8de87cde644e7abb6e816f44b3799bdf0ffa909dcce87f1f8f090854" xml:space="preserve">
+    <value>上锁原因：紧急停止开关仍处于开启状态</value>
+    <comment>"DISARMED by Kill-switch still engaged, disarming"</comment>
+  </data>
   <data name="f799de9d51d72b5fae40dd5e1330f6feb9fd417a04658aa06d796515418d915f" xml:space="preserve">
     <value>已通过遥控上锁</value>
     <comment>"DISARMED by RC"</comment>
   </data>
+  <data name="8ee7f26ec8e3d022365551eb720a790562865e5d29cb1a1e31b040d68987738b" xml:space="preserve">
+    <value>上锁原因：组件解锁或上锁命令</value>
+    <comment>"DISARMED by arm/disarm component command"</comment>
+  </data>
+  <data name="0c08c6fb06cb47a65237040cb36dd8b85e350327433a0a6d61bf0905819b5987" xml:space="preserve">
+    <value>上锁原因：着陆后自动上锁</value>
+    <comment>"DISARMED by auto disarm on land"</comment>
+  </data>
+  <data name="cb34388333c471ed684e9f07e720a584dc063c2e3224875ce0f6930af74cef46" xml:space="preserve">
+    <value>上锁原因：命令行</value>
+    <comment>"DISARMED by command line"</comment>
+  </data>
   <data name="762773d346fa3bc3a5b581371765ef690a138e65597934da344ad9ea1b14f9f3" xml:space="preserve">
     <value>已通过安全开关上锁</value>
     <comment>"DISARMED by safety switch"</comment>
+  </data>
+  <data name="53fdf5ad0c6c32bd3365faa765416c4a792c66d20caffd47e04adc4d9b8704cf" xml:space="preserve">
+    <value>上锁原因：模式设置命令</value>
+    <comment>"DISARMED by set mode command"</comment>
   </data>
   <data name="e9b7b48829a9d0e29d4baa1013fd5427127671ea58b2394b16eada11368e004f" xml:space="preserve">
     <value>无法写入 DO JUMP 航点</value>
@@ -10620,6 +10684,62 @@ Ctrl+O 从文件加载</value>
   <data name="bc8d03dd00d57098114069d67b6ae597e7d8b790c5c2828851f413272283c85f" xml:space="preserve">
     <value>切换至 {0} 模式失败</value>
     <comment>"Flight mode change failed {0}"</comment>
+  </data>
+  <data name="d15eb838b19d445090d4bec851b6179f20bac1fcdda3b7cc2f256f645836a116" xml:space="preserve">
+    <value>飞行模式：特技</value>
+    <comment>"Flight mode: ACRO"</comment>
+  </data>
+  <data name="1e8347ce9f76603aee501508d0643a5fc5480668c8cc0bd148ff022f13f344c7" xml:space="preserve">
+    <value>飞行模式：定高</value>
+    <comment>"Flight mode: ALTCTL"</comment>
+  </data>
+  <data name="d788e9f83b57831a5422981dae28fde22e4c9b90754d2f81b7b532e42fb5ef01" xml:space="preserve">
+    <value>飞行模式：发动机故障降落</value>
+    <comment>"Flight mode: AUTO_LANDENGFAIL"</comment>
+  </data>
+  <data name="f58f67341d35d78bd5b628ff338aca650c983861a9b11c99cecc6fc413b32a06" xml:space="preserve">
+    <value>飞行模式：GPS 故障降落</value>
+    <comment>"Flight mode: AUTO_LANDGPSFAIL"</comment>
+  </data>
+  <data name="e25bfe5f132eb9101c8cd320c874680fd1186cd0d424df85fe475d27beb3fc6b" xml:space="preserve">
+    <value>飞行模式：等待</value>
+    <comment>"Flight mode: AUTO_LOITER"</comment>
+  </data>
+  <data name="cf9dd092b79734ba70d69b8c270477c181d5c518301566326afb6d0013cbad5d" xml:space="preserve">
+    <value>飞行模式：遥控恢复</value>
+    <comment>"Flight mode: AUTO_RCRECOVER"</comment>
+  </data>
+  <data name="32f193e0d60ffdb9858826a34e98407112b043e8abc6e56679848ec9ebe88f7c" xml:space="preserve">
+    <value>飞行模式：返回地面站</value>
+    <comment>"Flight mode: AUTO_RTGS"</comment>
+  </data>
+  <data name="302e8fbd0cd12ec7501e5706b5c2a0b574d73c3e4088ab96c830ebb303b19a4c" xml:space="preserve">
+    <value>飞行模式：返航</value>
+    <comment>"Flight mode: AUTO_RTL"</comment>
+  </data>
+  <data name="8eada3668ac8af69ce1ca1f8d40268c2cad7ed7ca85de0c2a4e1401d2d61aa3a" xml:space="preserve">
+    <value>飞行模式：下降</value>
+    <comment>"Flight mode: DESCEND"</comment>
+  </data>
+  <data name="333687e9f54204857b17060a407ee78bccca353931b3bd32b2fab730165c6117" xml:space="preserve">
+    <value>飞行模式：降落</value>
+    <comment>"Flight mode: LAND"</comment>
+  </data>
+  <data name="23870559f11426f6ac7765d27fb8b0dc94cd7bb6c62631ec69f5302fd65dcfdc" xml:space="preserve">
+    <value>飞行模式：手动</value>
+    <comment>"Flight mode: MANUAL"</comment>
+  </data>
+  <data name="9ce99c4e8ce6ba88314737ab0a114b69383f2e3df976e209ab9f58071b9645cc" xml:space="preserve">
+    <value>飞行模式：机外控制</value>
+    <comment>"Flight mode: OFFBOARD"</comment>
+  </data>
+  <data name="119aa31c793c5ddc4db73d32f5c7b14f5b166ef9d3ad899d673005853eb128a6" xml:space="preserve">
+    <value>飞行模式：定点</value>
+    <comment>"Flight mode: POSCTL"</comment>
+  </data>
+  <data name="e444d661dbcfe7dad7bd3797bf3f05f24ed67de426a663d3e4d843665cb8b520" xml:space="preserve">
+    <value>飞行模式：自稳</value>
+    <comment>"Flight mode: STAB"</comment>
   </data>
   <data name="f2e7ab699dbf890dc30059b120e348e0b6dbc1e3a9a78dab03762109ec65fd68" xml:space="preserve">
     <value>飞行模式</value>
@@ -29582,6 +29702,154 @@ Acc：当前测定位置的精度
     <value>切换外部 AHRS</value>
     <comment>"SwitchExternalAHRS"</comment>
   </data>
+  <data name="fbcc53d05c6238ac703d909f1ee690a9e5a49080b1651fdb745bbb7e2c40a736" xml:space="preserve">
+    <value>目前无法切换到特技模式</value>
+    <comment>"Switching to ACRO is currently not available\t"</comment>
+  </data>
+  <data name="381b55c0565333f2e079916cd03b0a9a920d6e0cef5b7956b524ad9cd6331626" xml:space="preserve">
+    <value>目前无法切换到定高模式</value>
+    <comment>"Switching to ALTCTL is currently not available\t"</comment>
+  </data>
+  <data name="f649cd66321e24b77be2ece81fe6fea0fedeecf18182f94bf2aac74dba42b023" xml:space="preserve">
+    <value>目前无法切换到降落模式</value>
+    <comment>"Switching to AUTO_LAND is currently not available\t"</comment>
+  </data>
+  <data name="be05497875a5ff0300b50e3f19c8517bf3088dffb36772c09ee9c7ff5a25bbfd" xml:space="preserve">
+    <value>目前无法切换到发动机故障降落模式</value>
+    <comment>"Switching to AUTO_LANDENGFAIL is currently not available\t"</comment>
+  </data>
+  <data name="3575226752103fa81ef67598926f0cf06058187b37c233126b078c94d846d793" xml:space="preserve">
+    <value>目前无法切换到等待模式</value>
+    <comment>"Switching to AUTO_LOITER is currently not available\t"</comment>
+  </data>
+  <data name="55f7a4f984e21f6ecf2b9c677711eccf5ba1f560b320a77752ec94cc015713dd" xml:space="preserve">
+    <value>目前无法切换到返航模式</value>
+    <comment>"Switching to AUTO_RTL is currently not available\t"</comment>
+  </data>
+  <data name="0f59b51a210e0c39326362935ff3297eb8f356f5e54ae649b27d80a4ace42541" xml:space="preserve">
+    <value>目前无法切换到起飞模式</value>
+    <comment>"Switching to AUTO_TAKEOFF is currently not available\t"</comment>
+  </data>
+  <data name="2a1423fc0451845baaaa32033560c38bbc833e7e819303585b8d83f7f9d5f934" xml:space="preserve">
+    <value>目前无法切换到特技模式</value>
+    <comment>"Switching to Acro is currently not available\t"</comment>
+  </data>
+  <data name="ff965d4f3e5c24c394dc53fc9b3cf98f6831bb1c26950c885627085ebdda17a2" xml:space="preserve">
+    <value>目前无法切换到特技模式</value>
+    <comment>"Switching to Acro is currently not available."</comment>
+  </data>
+  <data name="aef36e21241c98bb865641fe35683f67d5ad419f3685a3e80e0c9498365027cb" xml:space="preserve">
+    <value>目前无法切换到巡航定高模式</value>
+    <comment>"Switching to Altitude Cruise is currently not available\t"</comment>
+  </data>
+  <data name="86ce18362d9fb39cdc2735540621cce66edfccf252829203481cd78e28d60a23" xml:space="preserve">
+    <value>目前无法切换到定高模式</value>
+    <comment>"Switching to Altitude is currently not available\t"</comment>
+  </data>
+  <data name="f0fedf70ceac2613b3e01afa2f56af158cde221bcfbf68ee8b86b55ef0bfb5da" xml:space="preserve">
+    <value>目前无法切换到定高模式</value>
+    <comment>"Switching to Altitude is currently not available."</comment>
+  </data>
+  <data name="13e541e19b137797e55d5622f2d868a88fff4efc6868610554970d0a0b545e34" xml:space="preserve">
+    <value>目前无法切换到下降模式</value>
+    <comment>"Switching to DESCEND is currently not available\t"</comment>
+  </data>
+  <data name="02e6af04f9d34051a507fd6c188759d8999fb9e47426612a515bb711f5a25b36" xml:space="preserve">
+    <value>目前无法切换到下降模式</value>
+    <comment>"Switching to Descend is currently not available\t"</comment>
+  </data>
+  <data name="7589ac3d70d5d729cfbbd705e8daadc81d9f8578a4eab33b746458dd9aa3e91f" xml:space="preserve">
+    <value>目前无法切换到航向引导模式</value>
+    <comment>"Switching to Guided Course is currently not available\t"</comment>
+  </data>
+  <data name="0a454795168d5cea2ca9ea87aef8cb1b75477219434c634dec7378222fb64e90" xml:space="preserve">
+    <value>目前无法切换到等待模式</value>
+    <comment>"Switching to Hold is currently not available\t"</comment>
+  </data>
+  <data name="0d55ec8b4c3c1b57d3bbe7aa52d3bb76783ed9e6161bea4ee1c24481a2e513ff" xml:space="preserve">
+    <value>目前无法切换到等待模式</value>
+    <comment>"Switching to Hold is currently not available."</comment>
+  </data>
+  <data name="40f0e9b930efefb2005b6d58b7a132440dd670dec81ea84fff41da5760ac67c3" xml:space="preserve">
+    <value>目前无法切换到降落模式</value>
+    <comment>"Switching to Land is currently not available\t"</comment>
+  </data>
+  <data name="2597cfa37ff1f4e4668f04070ad6c23ffa2bd301f1c92fd8f05fa0dbdc52c46c" xml:space="preserve">
+    <value>目前无法切换到降落模式</value>
+    <comment>"Switching to Land is currently not available."</comment>
+  </data>
+  <data name="d10486f9dc41fc76ca79159464e2fa73c636d6d1a06687e44e9f83b4816aca94" xml:space="preserve">
+    <value>目前无法切换到手动模式</value>
+    <comment>"Switching to MANUAL is currently not available\t"</comment>
+  </data>
+  <data name="9041de64bd98887aa0d3f7659eec876f6c7342ae67991b1a3e82e5d8a66b9684" xml:space="preserve">
+    <value>目前无法切换到手动模式</value>
+    <comment>"Switching to Manual is currently not available\t"</comment>
+  </data>
+  <data name="94e5fd7466dd3b9af77737d4cdb6965d756e6516f2560f36e07a20c7ad40cdcd" xml:space="preserve">
+    <value>目前无法切换到手动模式</value>
+    <comment>"Switching to Manual is currently not available."</comment>
+  </data>
+  <data name="ac8d5a4bf4ce3d7254161f15ac9eae9a53b58f4d3e363e931c05bade27c8b895" xml:space="preserve">
+    <value>目前无法切换到机外控制模式</value>
+    <comment>"Switching to OFFBOARD is currently not available\t"</comment>
+  </data>
+  <data name="4cd2df90493a389772da517bd08882c67b40a9a354801d02d3b9ade92bcb2eaf" xml:space="preserve">
+    <value>目前无法切换到机外控制模式</value>
+    <comment>"Switching to Offboard is currently not available\t"</comment>
+  </data>
+  <data name="975fdf59693bc57aa791ad0faf5305f1fa7a5e374ab7b38f345ae3b961362af8" xml:space="preserve">
+    <value>目前无法切换到机外控制模式</value>
+    <comment>"Switching to Offboard is currently not available."</comment>
+  </data>
+  <data name="9e2348bb79020344b43b94342bea551bc9616f22c1c28cd287595d9cdd236e8f" xml:space="preserve">
+    <value>目前无法切换到定点模式</value>
+    <comment>"Switching to POSCTL is currently not available\t"</comment>
+  </data>
+  <data name="1420faa9a43e004c226b15141478f5c1b94e61d8b435b2a4b7040a0b8b76211e" xml:space="preserve">
+    <value>目前无法切换到低速定点模式</value>
+    <comment>"Switching to Position Slow is currently not available\t"</comment>
+  </data>
+  <data name="fac790e321ee4861308a4d9de36ab681abdfd05cfba8a3ffb94fb50b43e23d2d" xml:space="preserve">
+    <value>目前无法切换到定点模式</value>
+    <comment>"Switching to Position is currently not available\t"</comment>
+  </data>
+  <data name="89a0ac50ee5926a774dc50f8d6d9a3dcda7325a09f2d921682db640e3f0e8bf3" xml:space="preserve">
+    <value>目前无法切换到定点模式</value>
+    <comment>"Switching to Position is currently not available."</comment>
+  </data>
+  <data name="a91e55671e6efb67697357ad17fcb8615fa3b8f07c097821a054f0ff109caf58" xml:space="preserve">
+    <value>目前无法切换到返航模式</value>
+    <comment>"Switching to RTL is currently not available\t"</comment>
+  </data>
+  <data name="8639f5b492e849e0f1533c03cde2d06f8538bca7424433d3893856d1edd968c2" xml:space="preserve">
+    <value>目前无法切换到返航模式</value>
+    <comment>"Switching to RTL is currently not available."</comment>
+  </data>
+  <data name="a7b210bd7342d4aa726956f44505bca570b48bc2d72fda57b8e5fc58f3cd3ffd" xml:space="preserve">
+    <value>目前无法切换到返航模式</value>
+    <comment>"Switching to Return is currently not available\t"</comment>
+  </data>
+  <data name="3ec36ad53ae365751e7c6cb622f254f64d8be81386c2d4a573b0d459bc78ed99" xml:space="preserve">
+    <value>目前无法切换到自稳模式</value>
+    <comment>"Switching to STAB is currently not available\t"</comment>
+  </data>
+  <data name="bb45a36836ba7b9e1fcc14180e47c19cff331a0d138dfd89cf9454f172f71c74" xml:space="preserve">
+    <value>目前无法切换到自稳模式</value>
+    <comment>"Switching to Stabilized is currently not available\t"</comment>
+  </data>
+  <data name="2eb0a08c5b17ad104706d4c1bb380341dbeafc937f45d32b89ee7c258a1fed10" xml:space="preserve">
+    <value>目前无法切换到自稳模式</value>
+    <comment>"Switching to Stabilized is currently not available."</comment>
+  </data>
+  <data name="96184f6ee48774dfca380c04737aa00ea70fcb075a98a4089996e51542564551" xml:space="preserve">
+    <value>目前无法切换到起飞模式</value>
+    <comment>"Switching to Takeoff is currently not available\t"</comment>
+  </data>
+  <data name="53519c2c3227410dd3da380fe662d2224bd441b5a59651329a7523da6747ee97" xml:space="preserve">
+    <value>目前无法切换到起飞模式</value>
+    <comment>"Switching to Takeoff is currently not available."</comment>
+  </data>
   <data name="3cceb5ef0b1404eeadff2a57b4f75db207edb259ea4c4833e0a2e155a683992d" xml:space="preserve">
     <value>当前无法切换到此模式</value>
     <comment>"Switching to this mode is currently not possible"</comment>
@@ -33160,6 +33428,66 @@ http://www.magnetic-declination.com/</value>
     <value>[cal] {0} 面校准完成，请转到另一面</value>
     <comment>"[cal] {0} side done, rotate to a different side"</comment>
   </data>
+  <data name="eb32fe06b1185ef66261e0ee2b895e76f78ed42b9940c0c77f0cce9b6143a496" xml:space="preserve">
+    <value>[cmd] 解锁原因：组件解锁或上锁命令</value>
+    <comment>"[cmd] ARMED by arm/disarm component command"</comment>
+  </data>
+  <data name="156e9c2568f626b3ffe43b9777fc3081b781faf9f0fc2741453c8fc3e2810bf7" xml:space="preserve">
+    <value>[cmd] 解锁原因：着陆后自动上锁</value>
+    <comment>"[cmd] ARMED by auto disarm on land"</comment>
+  </data>
+  <data name="58bc7c9c95b8aa774f05a32511a356457b52fa554fc1b860b00e118804d4c031" xml:space="preserve">
+    <value>[cmd] 解锁原因：命令行</value>
+    <comment>"[cmd] ARMED by command line"</comment>
+  </data>
+  <data name="3365c2ff608762d14d016a0240c45fca4534c4b8cec456179739ac5f2f7ef8e7" xml:space="preserve">
+    <value>[cmd] 解锁原因：模式设置命令</value>
+    <comment>"[cmd] ARMED by set mode command"</comment>
+  </data>
+  <data name="fc4eb512e35cba1704f67b243b1d69f736e6abdb80be24c1c2d3b2c9f2bebf92" xml:space="preserve">
+    <value>[cmd] 上锁原因：组件解锁或上锁命令</value>
+    <comment>"[cmd] DISARMED by arm/disarm component command"</comment>
+  </data>
+  <data name="52d2607e7e8ccb127746e65da83d3159983a3b985290e667ed2963ddf2fe2d73" xml:space="preserve">
+    <value>[cmd] 上锁原因：着陆后自动上锁</value>
+    <comment>"[cmd] DISARMED by auto disarm on land"</comment>
+  </data>
+  <data name="512d0abc074086b41ef08f218aa6c31c7901859453e1625864fdf0c50deb6209" xml:space="preserve">
+    <value>[cmd] 上锁原因：命令行</value>
+    <comment>"[cmd] DISARMED by command line"</comment>
+  </data>
+  <data name="093f72a32522290fae4f65d0d9bd69e1313900a2d7ff939b8087fd6cc3cd53da" xml:space="preserve">
+    <value>[cmd] 上锁原因：模式设置命令</value>
+    <comment>"[cmd] DISARMED by set mode command"</comment>
+  </data>
+  <data name="a45ab174f463b7679439b6d2e809ae7b924d301395066b13f61f04ff82764036" xml:space="preserve">
+    <value>[cmd] 解锁状态：已解锁</value>
+    <comment>"[cmd] arming state: ARMED"</comment>
+  </data>
+  <data name="77bbba2716605640c8c064cb6ad50d4142d72e1326ec7690371303377abb5033" xml:space="preserve">
+    <value>[cmd] 解锁状态：解锁状态异常</value>
+    <comment>"[cmd] arming state: ARMED_ERROR"</comment>
+  </data>
+  <data name="3344581ab3b389bde64ad46f853cbdaab993557f0f9e175b503cab3b55c08c92" xml:space="preserve">
+    <value>[cmd] 解锁状态：初始化</value>
+    <comment>"[cmd] arming state: INIT"</comment>
+  </data>
+  <data name="ef6ad0d97d718540c49d70604ca5011d0ad129e843974dd2db1193d927574cee" xml:space="preserve">
+    <value>[cmd] 解锁状态：空中恢复</value>
+    <comment>"[cmd] arming state: IN_AIR_RESTORE"</comment>
+  </data>
+  <data name="7790f41c716cef52e6cf3cf0f7f730f3208058cb68181e7fc61362e53c373d84" xml:space="preserve">
+    <value>[cmd] 解锁状态：重启</value>
+    <comment>"[cmd] arming state: REBOOT"</comment>
+  </data>
+  <data name="f26d93326a10861d184246546ad2998d1afc274ba1356801c8ba85397e0c2f64" xml:space="preserve">
+    <value>[cmd] 解锁状态：待机</value>
+    <comment>"[cmd] arming state: STANDBY"</comment>
+  </data>
+  <data name="63af05dba74c58284ce0e486653dd7af65636fb29997ec5c3d294891d8e6f154" xml:space="preserve">
+    <value>[cmd] 解锁状态：待机状态异常</value>
+    <comment>"[cmd] arming state: STANDBY_ERROR"</comment>
+  </data>
   <data name="c4e68564e83a54a93537a3a4dc97ac208b078d5a8ba28d93be2d090e66d5dd5a" xml:space="preserve">
     <value>[cmd] HOME 点：纬度 {0}，经度 {1}，高度 {2} m</value>
     <comment>"[cmd] home: {0}, {1}, {2}"</comment>
@@ -34674,6 +35002,10 @@ http://www.magnetic-declination.com/</value>
     <value>{0}，位于航程 {1} 处</value>
     <comment>"{0} at {1}"</comment>
   </data>
+  <data name="bbdc59966b54fa0b58d8836def9a8b931a2f0ca5935f0e09892e2aff42eeae98" xml:space="preserve">
+    <value>遥控校验：{1} 个通道共有 {0} 项配置错误</value>
+    <comment>"{0} config errors for {1} RC channels."</comment>
+  </data>
   <data name="534d7dafc5aa95f58715a34c09928e12a158d6b09e9f4efc7267390b20449e40" xml:space="preserve">
     <value>{0} 离线</value>
     <comment>"{0} offline."</comment>
@@ -34685,6 +35017,18 @@ http://www.magnetic-declination.com/</value>
   <data name="9b0a985af6b6e4f390c446df073c9e637993ad3e04f2f48d7112ab3e64e3a109" xml:space="preserve">
     <value>{0} 面已完成校准</value>
     <comment>"{0} side already completed"</comment>
+  </data>
+  <data name="b34b1808ae4de98f100d8325fa9760cfba7473ea78190396129a23cea1af579a" xml:space="preserve">
+    <value>{0}已离线</value>
+    <comment>"{0}offline"</comment>
+  </data>
+  <data name="43ad045b6913644c9cb5aefdfc7242f36df79781ea6972b2ccd9d54ca0c8a79a" xml:space="preserve">
+    <value>{0}已离线</value>
+    <comment>"{0}offline. \t"</comment>
+  </data>
+  <data name="9b139c296ea535b4ecb8894ceec4fb17a9e7f26a7f37fa7748af3c33a2381a05" xml:space="preserve">
+    <value>{0}已离线，请立即降落！</value>
+    <comment>"{0}offline. Land now!\t"</comment>
   </data>
   <data name="82b5325728316d7379c85de67184a1b8831d0337b76f74a6b6862e2a3f44fbd8" xml:space="preserve">
     <value>{0}已复制 {1:N0} 个瓦片，{2:N0} 个已存在。

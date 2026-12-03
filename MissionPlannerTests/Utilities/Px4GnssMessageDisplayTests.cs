@@ -1343,6 +1343,28 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void Px4HistoricalFiniteSummariesRequireTheSenderSpelling()
+        {
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010b00ff, hash: new byte[] { 0, 0, 0, 0xa9, 0x03, 0x09, 0xdb, 0x71 });
+                replay.Status("1 config error for 1 RC channel.", MAV_SEVERITY.CRITICAL, 1);
+                replay.Status("1 config errors for 1 RC channel.", MAV_SEVERITY.CRITICAL, 2);
+                Assert.AreEqual("遥控校验：1 个通道共有 1 项配置错误", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x011200ff, hash: new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 });
+                replay.Status("ESC1 ESC12 offline. Land now!\t", MAV_SEVERITY.CRITICAL, 3);
+                replay.Status("ESC12 ESC1 offline. Land now!\t", MAV_SEVERITY.CRITICAL, 4);
+                Assert.AreEqual("ESC1 ESC12 已离线，请立即降落！", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+            }
+        }
+
+        [TestMethod]
         public void Px4HistoricalOrdinaryDiagnosticsPreserveReceiverFallback()
         {
             const string oldBaud = "Septentrio: Baud rate 9600 is unsupported, falling back to default 230400";

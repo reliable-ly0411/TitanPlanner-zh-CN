@@ -988,6 +988,175 @@ namespace MissionPlanner
                 (6, "Disarmed by RC button\t"),
                 (6, "Disarmed by stick gesture\t"));
 
+            Add(new uint[]
+            {
+                0x010000, 0x010001,
+            },
+                (6, "Flight mode: ACRO"),
+                (6, "Flight mode: ALTCTL"),
+                (6, "Flight mode: AUTO_LANDENGFAIL"),
+                (6, "Flight mode: AUTO_LANDGPSFAIL"),
+                (6, "Flight mode: AUTO_LOITER"),
+                (6, "Flight mode: AUTO_RCRECOVER"),
+                (6, "Flight mode: AUTO_RTGS"),
+                (6, "Flight mode: AUTO_RTL"),
+                (6, "Flight mode: DESCEND"),
+                (6, "Flight mode: LAND"),
+                (6, "Flight mode: MANUAL"),
+                (6, "Flight mode: OFFBOARD"),
+                (6, "Flight mode: POSCTL"),
+                (6, "Flight mode: STAB"),
+                (6, "[cmd] arming state: ARMED"),
+                (6, "[cmd] arming state: ARMED_ERROR"),
+                (6, "[cmd] arming state: INIT"),
+                (6, "[cmd] arming state: IN_AIR_RESTORE"),
+                (6, "[cmd] arming state: REBOOT"),
+                (6, "[cmd] arming state: STANDBY"),
+                (6, "[cmd] arming state: STANDBY_ERROR"));
+
+            Add(new uint[]
+            {
+                0x010000, 0x010001, 0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301,
+                0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500,
+            },
+                (6, "[cmd] ARMED by arm/disarm component command"),
+                (6, "[cmd] ARMED by command line"),
+                (6, "[cmd] ARMED by set mode command"),
+                (6, "[cmd] DISARMED by arm/disarm component command"),
+                (6, "[cmd] DISARMED by command line"),
+                (6, "[cmd] DISARMED by set mode command"));
+
+            Add(new uint[]
+            {
+                0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301, 0x010303, 0x010304,
+                0x010401, 0x010402, 0x010403, 0x010404, 0x010500,
+            },
+                (6, "[cmd] ARMED by auto disarm on land"),
+                (6, "[cmd] DISARMED by auto disarm on land"));
+
+            Add(new uint[]
+            {
+                0x010501, 0x010502, 0x010504, 0x010505,
+            },
+                (6, "ARMED by set mode command"),
+                (6, "DISARMED by set mode command"));
+
+            Add(new uint[]
+            {
+                0x010501, 0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605,
+                0x010700, 0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802,
+            },
+                (6, "ARMED by arm/disarm component command"),
+                (6, "ARMED by auto disarm on land"),
+                (6, "DISARMED by arm/disarm component command"),
+                (6, "DISARMED by auto disarm on land"));
+
+            Add(new uint[]
+            {
+                0x010501, 0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605,
+                0x010700, 0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802, 0x010900,
+                0x010901, 0x010902, 0x010a00, 0x010a01, 0x010a02,
+            },
+                (6, "ARMED by command line"),
+                (6, "DISARMED by command line"));
+
+            Add(new uint[]
+            {
+                0x010900, 0x010901, 0x010902,
+            },
+                (6, "ARMED by Auto disarm on land"),
+                (6, "DISARMED by Auto disarm on land"));
+
+            Add(new uint[]
+            {
+                0x010900, 0x010901, 0x010902, 0x010a00, 0x010a01, 0x010a02,
+            },
+                (6, "ARMED by Arm/Disarm component command"),
+                (6, "ARMED by Kill-switch still engaged, disarming"),
+                (6, "DISARMED by Arm/Disarm component command"),
+                (6, "DISARMED by Kill-switch still engaged, disarming"));
+
+            Add(new uint[]
+            {
+                0x010a00, 0x010a01, 0x010a02,
+            },
+                (6, "ARMED by Auto disarm initiated"),
+                (6, "DISARMED by Auto disarm initiated"));
+
+            Add(new uint[]
+            {
+                0x010c00, 0x010c01, 0x010c02, 0x010c03,
+            },
+                (2, "Switching to Acro is currently not available."),
+                (2, "Switching to Altitude is currently not available."),
+                (2, "Switching to Hold is currently not available."),
+                (2, "Switching to Land is currently not available."),
+                (2, "Switching to Manual is currently not available."),
+                (2, "Switching to Offboard is currently not available."),
+                (2, "Switching to Position is currently not available."),
+                (2, "Switching to RTL is currently not available."),
+                (2, "Switching to Stabilized is currently not available."),
+                (2, "Switching to Takeoff is currently not available."));
+
+            Add(new uint[]
+            {
+                0x010d00, 0x010d01, 0x010d02, 0x010d03,
+            },
+                (2, "Switching to RTL is currently not available\t"));
+
+            Add(new uint[]
+            {
+                0x010d00, 0x010d01, 0x010d02, 0x010d03, 0x010f00, 0x010f01, 0x010f02, 0x010f03,
+                0x010f04, 0x011000, 0x011001, 0x011002, 0x011100, 0x011200,
+            },
+                (2, "Switching to Acro is currently not available\t"),
+                (2, "Switching to Altitude is currently not available\t"),
+                (2, "Switching to Hold is currently not available\t"),
+                (2, "Switching to Land is currently not available\t"),
+                (2, "Switching to Manual is currently not available\t"),
+                (2, "Switching to Offboard is currently not available\t"),
+                (2, "Switching to Position is currently not available\t"),
+                (2, "Switching to Stabilized is currently not available\t"),
+                (2, "Switching to Takeoff is currently not available\t"));
+
+            Add(new uint[]
+            {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04,
+            },
+                (2, "Switching to ACRO is currently not available\t"),
+                (2, "Switching to ALTCTL is currently not available\t"),
+                (2, "Switching to AUTO_LAND is currently not available\t"),
+                (2, "Switching to AUTO_LANDENGFAIL is currently not available\t"),
+                (2, "Switching to AUTO_LOITER is currently not available\t"),
+                (2, "Switching to AUTO_RTL is currently not available\t"),
+                (2, "Switching to AUTO_TAKEOFF is currently not available\t"),
+                (2, "Switching to DESCEND is currently not available\t"),
+                (2, "Switching to MANUAL is currently not available\t"),
+                (2, "Switching to OFFBOARD is currently not available\t"),
+                (2, "Switching to POSCTL is currently not available\t"),
+                (2, "Switching to STAB is currently not available\t"));
+
+            Add(new uint[]
+            {
+                0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002,
+                0x011100, 0x011200,
+            },
+                (2, "Switching to Descend is currently not available\t"),
+                (2, "Switching to Position Slow is currently not available\t"),
+                (2, "Switching to Return is currently not available\t"));
+
+            Add(new uint[]
+            {
+                0x011100, 0x011200,
+            },
+                (2, "Switching to Altitude Cruise is currently not available\t"));
+
+            Add(new uint[]
+            {
+                0x011200,
+            },
+                (2, "Switching to Guided Course is currently not available\t"));
+
             return result;
 
             void Add(uint[] tags, params (byte Severity, string Raw)[] notices)
