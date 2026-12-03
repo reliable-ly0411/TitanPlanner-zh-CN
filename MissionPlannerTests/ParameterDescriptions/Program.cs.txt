@@ -17,6 +17,26 @@ internal static class Program
 {
     private static int assertions;
     private static void Check(bool ok, string message) { assertions++; if (!ok) throw new Exception(message); }
+    private static readonly HashSet<(string Family, string Version, string Parameter)> ConflictingDescriptions =
+        new HashSet<(string Family, string Version, string Parameter)>
+        {
+            ("Sub", "4.7.3", "RCMAP_FORWARD"),
+            ("Sub", "4.7.3", "RCMAP_LATERAL"),
+            ("Plane", "4.7.3", "TECS_HDEM_TCONST"),
+            ("Plane", "4.4.4", "TKOFF_LVL_ALT"),
+            ("Rover", "4.7.3", "FS_GCS_ENABLE"),
+        };
+
+    private static bool HasEnglishFallback(ParameterDescriptionCatalog catalog,
+        ParameterDescriptionSnapshot snapshot, string parameter)
+    {
+        var english = catalog.Present(snapshot, parameter, false);
+        var fallback = catalog.Present(snapshot, parameter, true);
+        return english != null && fallback != null &&
+            fallback.Description == english.Description + "\n\n[暂无已审阅的中文说明，保留英文]" &&
+            fallback.Options == english.Options && fallback.Units == english.Units;
+    }
+
     private static byte[] Bytes(string text) { return Encoding.UTF8.GetBytes(text); }
     private static byte[] Resource(string name)
     {
@@ -374,8 +394,11 @@ internal static class Program
                 newerRow.Fingerprint) == null && needsReview,
             "the newer range fingerprint cannot authorize the older OSD position");
         Check(catalog.Chinese(Context("Copter", "4.4.3"), key, "Description", null, olderRow.English,
+                out needsReview, olderRow.Fingerprint)?.Contains("横向位置") == true && !needsReview,
+            "the separately reviewed 4.4.3 record keeps the matching OSD wording");
+        Check(catalog.Chinese(Context("Copter", "4.4.99"), key, "Description", null, olderRow.English,
                 out needsReview, olderRow.Fingerprint) == null && !needsReview,
-            "a release without reviewed OSD position help cannot inherit it");
+            "an unregistered patch cannot inherit the reviewed position");
         var mspRow = catalog.Present(older, "OSD1_HOMEDIST_X", true);
         Check(mspRow.SearchText.Contains("仅适用于 MSP OSD") && mspRow.Options == "0 29",
             "the official MSP-only qualifier remains searchable");
@@ -1177,7 +1200,8 @@ internal static class Program
               roll.Options == catalog.Present(copter, "RCMAP_ROLL", false).Options &&
               downlink.SearchText.Contains("S.Port") &&
               downlink.Options == catalog.Present(copter, "FRSKY_DNLINK1_ID", false).Options &&
-              sub.Find("RCMAP_FORWARD") == null && sub.Find("RCMAP_LATERAL") == null,
+              HasEnglishFallback(catalog, sub, "RCMAP_FORWARD") &&
+              HasEnglishFallback(catalog, sub, "RCMAP_LATERAL"),
               "RC mapping and FrSky help preserve original choices while ambiguous Sub defaults stay out");
         Check(catalog.Chinese(copter.Context, "FRSKY_DNLINK1_ID", "Description", null,
                  copter.Find("FRSKY_DNLINK1_ID").English, out bool review,
@@ -1306,9 +1330,13 @@ internal static class Program
         var range = catalog.Present(sub, "SERVO_VOLZ_RANGE", true);
         Check(mask.SearchText.Contains("双向 DShot") && mask.Options.Contains("bit 31:") &&
               mask.Options == catalog.Present(copter, "SERVO_BLH_BDMASK", false).Options &&
-              range.SearchText.Contains("0.04 度") && copter.Find("SERVO_VOLZ_MASK") == null &&
-              copter.Find("SERVO_BLH_TEST") == null,
-              "the description preserves all 32 BLHeli bits and the original Volz range");
+              range.SearchText.Contains("0.04 度") &&
+              copter.Find("SERVO_VOLZ_MASK").Bits.Select(bit => bit.Code)
+                  .SequenceEqual(Enumerable.Range(0, 32).Where(code => code != 27).Select(code => code.ToString())) &&
+              catalog.Present(copter, "SERVO_VOLZ_MASK", true).Options ==
+                  catalog.Present(copter, "SERVO_VOLZ_MASK", false).Options &&
+              catalog.Present(copter, "SERVO_BLH_TEST", true).SearchText.Contains("USB 控制台"),
+              "BLHeli and Volz descriptions preserve the native bit lists and hardware documentation");
         Check(catalog.Chinese(copter.Context, "SERVO_BLH_BDMASK", "Description", null,
                  copter.Find("SERVO_BLH_BDMASK").English, out bool review,
                  copter.Find("SERVO_BLH_3DMASK").Fingerprint) == null && review,
@@ -1667,7 +1695,7 @@ internal static class Program
               options.Options == catalog.Present(plane, "TECS_OPTIONS", false).Options &&
               plane.Find("TECS_OPTIONS").Bits.Select(bit => bit.Code)
                    .SequenceEqual(new[] { "0", "1" }) &&
-              plane.Find("TECS_HDEM_TCONST") == null,
+              HasEnglishFallback(catalog, plane, "TECS_HDEM_TCONST"),
               "Plane energy-control help preserves its real limits, bit order and contradictory-source fallback");
         if (sourceDirectory != null)
         {
@@ -1774,7 +1802,7 @@ internal static class Program
               height.SearchText.Contains("TKOFF_LVL_ALT × 3") &&
               delay.Units == catalog.Present(plane, "TKOFF_THR_DELAY", false).Units &&
               options.Options == catalog.Present(plane, "TKOFF_OPTIONS", false).Options &&
-              archived.Find("TKOFF_LVL_ALT") == null,
+              HasEnglishFallback(catalog, archived, "TKOFF_LVL_ALT"),
               "Plane takeoff help preserves the timing units and omits the older contradictory altitude formula");
         Check(catalog.Chinese(plane.Context, "TKOFF_LVL_ALT", "Description", null,
                  plane.Find("TKOFF_LVL_ALT").English, out bool review,
@@ -1792,7 +1820,7 @@ internal static class Program
         Check(throttle.SearchText.Contains("持续 FS_TIMEOUT 秒后触发") &&
               leak.SearchText.Contains("检测到漏水时执行的动作") &&
               throttle.Options == catalog.Present(rover, "FS_THR_ENABLE", false).Options &&
-              rover.Find("FS_GCS_ENABLE") == null && copter.Find("FS_GCS_ENABLE") == null,
+              HasEnglishFallback(catalog, rover, "FS_GCS_ENABLE") && copter.Find("FS_GCS_ENABLE") == null,
               "failsafe help preserves vehicle actions and excludes sources with known timeout conflicts");
         Check(catalog.Chinese(rover.Context, "FS_THR_ENABLE", "Description", null,
                  rover.Find("FS_THR_ENABLE").English, out bool review,
@@ -2972,7 +3000,8 @@ internal static class Program
               pullup.SearchText.Contains("尝试达到的俯仰角") && pullup.Units == "deg" &&
               runtime.SearchText.Contains("累计飞行时间") && runtime.Units == "s" &&
               pressure.SearchText.Contains("归一化推力") && pressure.Options == "-300 300" &&
-              rover.Find("BARO1_THST_SCALE") == null &&
+              catalog.Present(rover, "BARO1_THST_SCALE", true).SearchText.Contains("归一化推力") &&
+              catalog.Present(rover, "BARO1_THST_SCALE", false).Options == "-300 300" &&
               delay.SearchText.Contains("无线遥测开始发送前的延迟") && delay.Units == "s" &&
               tracker.Find("STAT_RESET") == null,
               "static parameter descriptions preserve vehicle bit labels, units and the original read-only field");
@@ -3195,6 +3224,9 @@ internal static class Program
             Check(catalog.Chinese(Context("Tracker", "4.7.99"), name, "Description", null, english,
                 out pending, record.Fingerprint) == null && !pending, "same fingerprint cannot leak to another release");
             Check(catalog.Chinese(Context("Rover", release, build), name, "Description", null, english,
+                out pending, record.Fingerprint)?.Contains(name == "STAT_BOOTCNT" ? "已启动的次数" : "累计运行时间") == true && !pending,
+                "Rover displays its own reviewed caption for the same official record");
+            Check(catalog.Chinese(Context("Rover", "4.7.99"), name, "Description", null, english,
                 out pending, record.Fingerprint) == null && !pending, "same fingerprint cannot leak to an unregistered vehicle release");
             Check(catalog.Chinese(context, name, "Description", null, english,
                 out pending, "changed-fingerprint") == null && pending, "changed fingerprint requires review");
@@ -4165,9 +4197,13 @@ internal static class Program
             Check(barometer.SearchText.Contains("海平面修正气压") && barometer.Units == "hPa" &&
                 barometer.Description.StartsWith(release.Present("SENS_BARO_QNH", false).Description, StringComparison.Ordinal),
                 "legacy bilingual barometer help keeps original text and unit");
-            Check(logging.Units == "min" && logging.Options == "-1000 1000" &&
-                release.Present("RC_CHAN_CNT", true) == null,
-                "legacy logging range is exact and a changed radio description still falls back");
+            Check(logging.Units == "min" && logging.Options == "-1000 1000", "legacy logging range is exact");
+            var radio = release.Present("RC_CHAN_CNT", true);
+            Check(radio?.SearchText.Contains("遥控校准时保存本次使用的通道数") == true && radio.Options == "0 18" &&
+                radio.Description.StartsWith(release.Present("RC_CHAN_CNT", false).Description, StringComparison.Ordinal),
+                "reviewed radio description keeps the original text and channel range");
+            Check(release.Present("uavcan.pubp-pres", true) == null,
+                "the known description and unit conflict uses the English path");
             Check(catalog.Identify(build.Item2, build.Item3, 12677, 53, 53, uri, build.Item4 ^ 1) == null &&
                 catalog.Identify(build.Item2, build.Item3, 12677, 56, 56, uri, build.Item4) == null &&
                 catalog.Identify(build.Item2 ^ 0x100, build.Item3, 12677, 53, 53, uri, build.Item4) == null,
@@ -4357,7 +4393,7 @@ internal static class Program
         Check(boot.SearchText.Contains("累计启动次数") && boot.Source.Contains("simulator-from-source"),
             "simulator description uses reviewed Chinese and reports the fixed source");
         var gps = catalog.Present(snapshot, "GPS_AUTO_CONFIG", true);
-        Check(gps.SearchText.Contains("自动配置 GPS 接收机") &&
+        Check(gps.SearchText.Contains("根据参数和默认设置自动配置 GPS") &&
             gps.Options.Split('\n').Last() == "3: Clear all configurations not set by ardupilot (UBlox only)",
             "reviewed text can be reused while preserving the simulator's own option list");
         var gpsRecord = snapshot.Find("GPS_AUTO_CONFIG");
@@ -4372,7 +4408,7 @@ internal static class Program
             catalog.Present(snapshot, "SIM_IMUT2_GYR1_Y", true)?.SearchText.Contains("IMU 2 的陀螺仪 Y 轴温漂多项式 1 阶") == true,
             "simulated inertial descriptions preserve IMU index, polynomial order and axis");
         var orientation = catalog.Present(snapshot, "AHRS_ORIENTATION", true);
-        Check(orientation?.SearchText.Contains("整体安装方向") == true && orientation.Options == catalog.Present(snapshot, "AHRS_ORIENTATION", false).Options,
+        Check(orientation?.SearchText.Contains("相对于标准安装方向的旋转") == true && orientation.Options == catalog.Present(snapshot, "AHRS_ORIENTATION", false).Options,
             "source-audited board orientation keeps its original option order");
         Check(ReferenceEquals(snapshot, await store.LoadAsync(windowsStable)) && networkCalls == 0,
             "a verified simulator entry remains local and does not refresh the stable-server cache");
@@ -5127,8 +5163,15 @@ internal static class Program
         Check(catalog.Present(roverSnapshot, "WP_RADIUS", true).SearchText.Contains("航点到达"), "Rover Chinese is searchable before a row renders");
         Check(!catalog.Present(roverSnapshot, "WP_RADIUS", false).SearchText.Contains("航点到达"), "Rover Chinese does not leak to other languages");
         Check(roverSnapshot.Find("WP_SPEED").Units == "m/s" && roverSnapshot.Find("WP_RADIUS").Units == "m", "Rover official waypoint units stay unchanged");
-        Check(bundled.Bundled(Context("Rover", "4.6.2")).Find("WP_RADIUS") == null &&
-            bundled.Bundled(Context("Rover", "4.7.1")).Find("WP_RADIUS") == null, "Rover waypoint help stays scoped to its reviewed versions");
+        foreach (var version in new[] { "4.6.2", "4.7.1" })
+        {
+            var waypoint = catalog.Present(bundled.Bundled(Context("Rover", version)), "WP_RADIUS", true);
+            Check(waypoint?.SearchText.Contains("判定航点到达的距离阈值") == true &&
+                waypoint.Units == "m" && waypoint.Options == "0 100",
+                "each reviewed Rover waypoint radius keeps its version-specific range and unit");
+        }
+        Check(bundled.Bundled(Context("Rover", "4.7.99")) == null,
+            "an unregistered Rover patch has no bundled waypoint help");
         Check(ParameterDescriptionContext.TryCreate("ArduRover", "Rover V4.6.3-rc1", null) == null, "Rover pre-release stays untranslated");
         Check(catalog.Present(bundled.Bundled(Context("Rover", "4.6.3", "deadbeef12345678")), "WP_RADIUS", true) == null, "Rover custom build remains untranslated");
         CheckCopterLoggerBits(bundled, catalog);
@@ -5518,10 +5561,14 @@ internal static class Program
         Check(rssi.SearchText.Contains("接收信号强度指示") && roverRc.Find("RSSI_TYPE").Values.Count == 6 &&
             rssi.Options == catalog.Present(roverRc, "RSSI_TYPE", false).Options,
             "Rover RSSI source retains its original choices");
-        Check(roverRc.Find("RC_FS_TIMEOUT") != null && trackerRc.Find("RC_FS_TIMEOUT") == null &&
-            trackerRc.Find("RSSI_TYPE") == null && roverRc.Find("RSSI_CHANNEL") == null &&
-            roverRc.Find("RSSI_CHAN_LOW") == null && roverRc.Find("RSSI_CHAN_HIGH") == null,
-            "unverified Tracker failsafe and Rover RSSI records retain the English path");
+        Check(roverRc.Find("RC_FS_TIMEOUT") != null && trackerRc.Find("RSSI_TYPE") == null &&
+            catalog.Present(trackerRc, "RC_FS_TIMEOUT", true).Options == "0.1 10.0" &&
+            catalog.Present(roverRc, "RSSI_CHANNEL", true).Options == "0 16",
+            "reviewed radio records preserve the original per-vehicle ranges and unresolved Tracker RSSI stays out");
+        foreach (var name in new[] { "RSSI_CHAN_LOW", "RSSI_CHAN_HIGH" })
+            Check(catalog.Present(roverRc, name, true).Units == "PWM" &&
+                catalog.Present(roverRc, name, true).Options == catalog.Present(roverRc, name, false).Options,
+                "Rover RSSI endpoints keep their original PWM units and ranges");
         var osdTemperatureBatteryScopes = new HashSet<string>
         {
             "Copter-4.5.7", "Copter-4.6.3", "Copter-4.7.1", "Plane-4.5.7",
@@ -5544,7 +5591,10 @@ internal static class Program
                 var record = snapshot.Find(name); var text = catalog.Present(snapshot, name, true);
                 Check(record.Name == name && record.English == english, "parameter name and English preserved: " + name);
                 bool tuneHasTranslatedOption = family == "Plane" && version == "4.7.3" && name == "TUNE_PARAM";
-                Check(text.Description.StartsWith(english, StringComparison.Ordinal) && text.Description.Contains("中文说明："), "English precedes the description status: " + name);
+                bool withheld = ConflictingDescriptions.Contains((family, version, name));
+                Check(withheld ? HasEnglishFallback(catalog, snapshot, name)
+                    : text.Description.StartsWith(english, StringComparison.Ordinal) && text.Description.Contains("中文说明："),
+                    "English precedes the exact description status: " + name);
                 Check(!text.Description.Contains("待复核"), "fingerprint agrees with reviewed catalog: " + name);
                 Check(catalog.Present(snapshot, name, false).Description == english, "other languages retain English: " + name);
                 var units = p.Elements("field").FirstOrDefault(f => (string)f.Attribute("name") == "Units");
@@ -5588,9 +5638,9 @@ internal static class Program
                     Check(text.Options.Split('\n').Contains(expected), "bit number and original label preserved: " + name);
                 }
                 bool recordPending;
-                Check(catalog.Chinese(context, name, "Description", null, record.English + " changed", out recordPending, record.Fingerprint) == null && recordPending,
+                Check(catalog.Chinese(context, name, "Description", null, record.English + " changed", out recordPending, record.Fingerprint) == null && recordPending == !withheld,
                     "every record rejects changed English: " + name);
-                Check(catalog.Chinese(context, name, "Description", null, record.English, out recordPending, "changed-record") == null && recordPending,
+                Check(catalog.Chinese(context, name, "Description", null, record.English, out recordPending, "changed-record") == null && recordPending == !withheld,
                     "every record rejects changed source fields: " + name);
             }
             Check(catalog.Present(snapshot, "NOT_A_PARAMETER", true) == null, "missing translation falls back");
