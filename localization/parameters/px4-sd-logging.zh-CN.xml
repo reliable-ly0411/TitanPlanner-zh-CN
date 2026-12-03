@@ -58,6 +58,613 @@ The first flight is 0.</english>
       <chinese>RGB 状态指示灯的最大亮度。设为 0 时关闭指示灯，设为 1 时使用最高亮度。</chinese>
       <options />
     </param>
+    <param name="MAV_0_BROADCAST" recordSha256="42917b80176d85bb14d2cbf1741dc68523b3234d91a11c4028cad55a18303ffb" units="">
+      <english>This allows a ground control station to automatically find the drone
+on the local network.</english>
+      <chinese>允许地面站在本地网络自动发现飞行器。</chinese>
+      <options>0: Never broadcast
+1: Always broadcast
+2: Only multicast</options>
+    </param>
+    <param name="MAV_0_CONFIG" recordSha256="9126138e5618a017a9a54bdbf341624f6dfb76b3ada0e583dd1a7914456a6f26" units="">
+      <english>Configure on which serial port to run MAVLink.</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2
+1000: Ethernet</options>
+    </param>
+    <param name="MAV_0_FLOW_CTRL" recordSha256="5fa79410c4bfec5207cb2f1ae6b1fcac91b688e307cbe9ddd57f64b8d6ce0a15" units="">
+      <english>This is used to force flow control on or off for the the mavlink
+instance. By default it is auto detected. Use when auto detection fails.</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_0_FORWARD" recordSha256="831088e79f8e6eed99ed0397d55f8c201b15e6dc91b48a0a4006507a062f934b" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the
+message is either broadcast or the target is not the autopilot.
+This allows for example a GCS to talk to a camera that is connected to the
+autopilot via MAVLink (on a different link than the GCS).</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_0_HL_FREQ" recordSha256="de83d2bc3b512c4dd928308515a9694512b202cc44ad9fab20daf359576db3fc" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the
+HIGH_LATENCY2 stream for instance 0, configured in iridium mode.
+This parameter has no effect if the instance mode is different from iridium.</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 0 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_0_MODE" recordSha256="8051c50715a4ec1c4e8d99b8ca511b3f5265a9cb1079b5e585fbb950b937382b" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the
+vehicle's attitude) and their sending rates.</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: uAvionix
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_0_RADIO_CTL" recordSha256="1bc8d4c8bafbc7839eac96f190335a47193f4c7b592ea6db065a3e69bc21afee" units="">
+      <english>If enabled, MAVLink messages will be throttled according to
+`txbuf` field reported by radio_status.
+Requires a radio to send the mavlink message RADIO_STATUS.</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_0_RATE" recordSha256="f97471859f228ce9f96e15aab566c4135964122e237a23ca4a336bd20a0061db" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec.
+If the configured streams exceed the maximum rate, the sending rate of
+each stream is automatically decreased.
+If this is set to 0 a value of half of the theoretical maximum bandwidth is used.
+This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on
+8N1-configured links).</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_0_REMOTE_PRT" recordSha256="07d36d9a8ba38161041633c8376e0838dd800f935030443bb7e1bc39bb8fc623" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 0,
+selected remote port will be set and used in MAVLink instance 0.</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 0 的连接配置时，该实例使用所设的远端端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_0_UDP_PRT" recordSha256="286b7a824455a3807118899c56b5fdec08b6c97f0d1c4196db0650d3c8730a4a" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 0,
+selected udp port will be set and used in MAVLink instance 0.</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 0 的连接配置时，该实例使用所设的UDP 端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_1_BROADCAST" recordSha256="0c4038403e44c1f4eb69f9d829f860438ca548ad999c4980cf9f01a41d962998" units="">
+      <english>This allows a ground control station to automatically find the drone
+on the local network.</english>
+      <chinese>允许地面站在本地网络自动发现飞行器。</chinese>
+      <options>0: Never broadcast
+1: Always broadcast
+2: Only multicast</options>
+    </param>
+    <param name="MAV_1_CONFIG" recordSha256="4ac4bf9f552e410651bca37c16a70da94f9f6ddd0df78a7ee2696c8a867d5714" units="">
+      <english>Configure on which serial port to run MAVLink.</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2
+1000: Ethernet</options>
+    </param>
+    <param name="MAV_1_FLOW_CTRL" recordSha256="38fd062c81648243582b7c64be0eb84ea6a0e79919b27be50e18b3d5d0546d07" units="">
+      <english>This is used to force flow control on or off for the the mavlink
+instance. By default it is auto detected. Use when auto detection fails.</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_1_FORWARD" recordSha256="182c1281b20568df5503778a991363e4dee2cf047eb81a74ec308df22a6dccba" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the
+message is either broadcast or the target is not the autopilot.
+This allows for example a GCS to talk to a camera that is connected to the
+autopilot via MAVLink (on a different link than the GCS).</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_1_HL_FREQ" recordSha256="18795d96d7747fa5dcece97c5b97776ad1c413d14594bc183cfc4651dc4a229a" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the
+HIGH_LATENCY2 stream for instance 1, configured in iridium mode.
+This parameter has no effect if the instance mode is different from iridium.</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 1 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_1_MODE" recordSha256="f1a5d04642e73427728763a56f82125af09b8f6078d69f3e38e01c1f57dccd11" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the
+vehicle's attitude) and their sending rates.</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: uAvionix
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_1_RADIO_CTL" recordSha256="be8fc9c4ceabeff1805fd5f2c535a9c6a81bc705ac4979236dafec52f4b093f6" units="">
+      <english>If enabled, MAVLink messages will be throttled according to
+`txbuf` field reported by radio_status.
+Requires a radio to send the mavlink message RADIO_STATUS.</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_1_RATE" recordSha256="ace763cb50fcec26213262e1f7ed45e5126b039be5f785df5dbbe986d5320c32" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec.
+If the configured streams exceed the maximum rate, the sending rate of
+each stream is automatically decreased.
+If this is set to 0 a value of half of the theoretical maximum bandwidth is used.
+This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on
+8N1-configured links).</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_1_REMOTE_PRT" recordSha256="78b1313959036fd184fbc4b00f07a3bd2d2ca9e06fccf7092903c66738f560ed" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 1,
+selected remote port will be set and used in MAVLink instance 1.</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 1 的连接配置时，该实例使用所设的远端端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_1_UDP_PRT" recordSha256="9b894f55f3188ff1c9f0f075f8e0452de99df374606230338f68c740f3c72b74" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 1,
+selected udp port will be set and used in MAVLink instance 1.</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 1 的连接配置时，该实例使用所设的UDP 端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_2_BROADCAST" recordSha256="f763f9304d51fd55fcd601a13f625bec9e658b348e98fa494eedf91c03599268" units="">
+      <english>This allows a ground control station to automatically find the drone
+on the local network.</english>
+      <chinese>允许地面站在本地网络自动发现飞行器。</chinese>
+      <options>0: Never broadcast
+1: Always broadcast
+2: Only multicast</options>
+    </param>
+    <param name="MAV_2_CONFIG" recordSha256="a3759625fa5dbc98ae5ff5c9134595b25ee3ea4b987c313ba729918b91850eb6" units="">
+      <english>Configure on which serial port to run MAVLink.</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2
+1000: Ethernet</options>
+    </param>
+    <param name="MAV_2_FLOW_CTRL" recordSha256="91f5742e72d707191af2c0dd16c2217055cb9db72c7da8269a0a1aa168bd33b5" units="">
+      <english>This is used to force flow control on or off for the the mavlink
+instance. By default it is auto detected. Use when auto detection fails.</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_2_FORWARD" recordSha256="3b696f0ad79e8d82a00454977157378ed3d0b3d528f0d988b377824c469a47d5" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the
+message is either broadcast or the target is not the autopilot.
+This allows for example a GCS to talk to a camera that is connected to the
+autopilot via MAVLink (on a different link than the GCS).</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_2_HL_FREQ" recordSha256="42789d094978e217d87016b869d6aa434fa3ad7ff499141c36338f0933ef5a68" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the
+HIGH_LATENCY2 stream for instance 2, configured in iridium mode.
+This parameter has no effect if the instance mode is different from iridium.</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 2 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_2_MODE" recordSha256="55ce69c41311dd4422f2fdf5b77c1e5eb5cc023fea12f83981fd71e417481e49" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the
+vehicle's attitude) and their sending rates.</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: uAvionix
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_2_RADIO_CTL" recordSha256="a2870d51cec5f1a3647a514466284bdd786782638cfab1bb9153e856aa5654f1" units="">
+      <english>If enabled, MAVLink messages will be throttled according to
+`txbuf` field reported by radio_status.
+Requires a radio to send the mavlink message RADIO_STATUS.</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_2_RATE" recordSha256="ddba7b59db3ddc2dc2a3c114b78cfcb12a79c5b261f049e55ff5ebd8aea0a1c4" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec.
+If the configured streams exceed the maximum rate, the sending rate of
+each stream is automatically decreased.
+If this is set to 0 a value of half of the theoretical maximum bandwidth is used.
+This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on
+8N1-configured links).</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_2_REMOTE_PRT" recordSha256="4deb9b25ff456433d46fb1513c86385a8452c5bc1aba1226986c2d1044444897" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 2,
+selected remote port will be set and used in MAVLink instance 2.</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 2 的连接配置时，该实例使用所设的远端端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_2_UDP_PRT" recordSha256="9f19d353f9f1498a0da287d79a37a3d465ae90ba5c405c0c50a8c35bd545bdf2" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 2,
+selected udp port will be set and used in MAVLink instance 2.</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 2 的连接配置时，该实例使用所设的UDP 端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_COMP_ID" recordSha256="66acac17b9dc18dc05e4243b59187b62bc9671caa559c6f0c666073fc744899c" units="">
+      <english>MAVLink component ID</english>
+      <chinese>MAVLink 组件 ID。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="MAV_HASH_CHK_EN" recordSha256="5cb9c479b7ce927f722fcde6fd7deecbf0b468a86c9b4580dc0bb4b1567b0cdc" units="">
+      <english>Disabling the parameter hash check functionality will make the mavlink instance
+stream parameters continuously.</english>
+      <chinese>关闭参数哈希校验后，MAVLink 实例将持续发送参数。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_HB_FORW_EN" recordSha256="31f92c79f6663e3957c79a57ab39020904bf5e526897d434a68071a3c01fcf7b" units="">
+      <english>The mavlink heartbeat message will not be forwarded if this parameter is set to 'disabled'.
+The main reason for disabling heartbeats to be forwarded is because they confuse dronekit.</english>
+      <chinese>设为禁用时不转发 MAVLink 心跳消息。关闭心跳转发主要用于避免 DroneKit 对转发的心跳产生误判。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_PROTO_VER" recordSha256="a0f96672d787c463475faa47a3bef8b3dad4ef3026bd10666b76e84bce0b0af7" units="">
+      <english>MAVLink protocol version</english>
+      <chinese>MAVLink 协议版本。</chinese>
+      <options>1: Version 1 with auto-upgrade to v2 if detected
+2: Version 2</options>
+    </param>
+    <param name="MAV_RADIO_TOUT" recordSha256="54c1f9e44a72788c365b5095257891ef337d834af3a01b0995fc33dc3cbbaa9d" units="s">
+      <english>If the connected radio stops reporting RADIO_STATUS for a certain time,
+a warning is triggered and, if MAV_X_RADIO_CTL is enabled, the software-flow
+control is reset.</english>
+      <chinese>连接的数传电台停止上报 RADIO_STATUS 达到设定时长时会触发警告。若启用了 MAV_X_RADIO_CTL，同时重置软件流控。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="MAV_SIK_RADIO_ID" recordSha256="93945bd9c78308423ff16f7341e433908f370dde292d19a6577d1cdd7698bab4" units="">
+      <english>When non-zero the MAVLink app will attempt to configure the
+SiK radio to this ID and re-set the parameter to 0. If the value
+is negative it will reset the complete radio config to
+factory defaults. Only applies if this mavlink instance is going through a SiK radio</english>
+      <chinese>值非零时，MAVLink 应用会尝试将此 ID 配置到 SiK 数传电台，并将本参数恢复为 0。负值会将电台的全部配置恢复为出厂默认值。仅当此 MAVLink 实例使用 SiK 数传电台时有效。</chinese>
+      <options>-1 240</options>
+    </param>
+    <param name="MAV_SYS_ID" recordSha256="b6e5131fe4d28778dd268a47d80097a3f1dc36670a7b78a0d767862ea2e38978" units="">
+      <english>MAVLink system ID</english>
+      <chinese>MAVLink 系统 ID。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="MAV_S_FORWARD" recordSha256="4eb3e0493db325a50c348ec6411c2dbc7dfa45a28169360d2c2d826a0c2ad44a" units="">
+      <english>TELEM2 on Skynode only.</english>
+      <chinese>仅适用于 Skynode 上的 TELEM2。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_S_MODE" recordSha256="46c003090db599465dd63a1636f6b4ced266f243271dbf9d8eeea487eb31f138" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the
+vehicle's attitude) and their sending rates.</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。</chinese>
+      <options>0: Normal
+2: Onboard
+5: Config
+7: Minimal
+11: Onboard Low Bandwidth
+13: Low Bandwidth</options>
+    </param>
+    <param name="RC_CRSF_PRT_CFG" recordSha256="4cae299d28ef4b58851f6e649e98f118edc8bc9e0bb7dbfb24ceb296afa9f979" units="">
+      <english>Configure on which serial port to run CRSF RC Input Driver.
+Crossfire RC (CRSF) driver.</english>
+      <chinese>选择运行 Crossfire RC (CRSF) 输入驱动的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2</options>
+    </param>
+    <param name="RC_DSM_PRT_CFG" recordSha256="5bd4760e42cd78e722dd32978b72799f14ddb4111feee72eb2f2cdab5d667976" units="">
+      <english>Configure on which serial port to run DSM RC Input Driver.
+DSM RC (Spektrum) driver.</english>
+      <chinese>选择运行 DSM RC (Spektrum) 输入驱动的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2</options>
+    </param>
+    <param name="RC_GHST_PRT_CFG" recordSha256="6849f0fbe775bac388c0ba6a68405538ebd83967832c69cda34db2425deb54b6" units="">
+      <english>Configure on which serial port to run GHST RC Input Driver.
+Ghost (GHST) RC driver.</english>
+      <chinese>选择运行 Ghost (GHST) RC 输入驱动的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2</options>
+    </param>
+    <param name="RC_SBUS_PRT_CFG" recordSha256="f11172dee1f04709ec81410fb25119f8038faf55010c89587cfb4a3093222e41" units="">
+      <english>Configure on which serial port to run SBUS RC Input Driver.
+SBUS RC driver.</english>
+      <chinese>选择运行 SBUS RC 输入驱动的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2</options>
+    </param>
+    <param name="SER_EXT2_BAUD" recordSha256="89b81f9b7547527ef67910d5c130659c5be920bc831c4270651917e6af7b2666" units="">
+      <english>Configure the Baudrate for the EXT2 Serial Port.
+Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置EXT2 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_GPS1_BAUD" recordSha256="9903b8c428ffe87ac10862d9487e51e6dc5d1a30266589b7e64405e55ea25301" units="">
+      <english>Configure the Baudrate for the GPS 1 Serial Port.
+Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置GPS 1 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_GPS2_BAUD" recordSha256="3914689bfb1e2c63fa077ac8b003f297cd0a9e92d5c62ac65ff8499db1a3c4b0" units="">
+      <english>Configure the Baudrate for the GPS 2 Serial Port.
+Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置GPS 2 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_RC_BAUD" recordSha256="f31073d5cc713359490f0749e8d5469365036484f16930221d9f5011a8e25b73" units="">
+      <english>Configure the Baudrate for the Radio Controller Serial Port.
+Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置遥控串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL1_BAUD" recordSha256="54e8adee7098166376ed35ff856378db316b51279948f8060e0c8815484b09c5" units="">
+      <english>Configure the Baudrate for the TELEM 1 Serial Port.
+Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置TELEM 1 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL2_BAUD" recordSha256="4483faeb959c3e931eb0412cf12a5cd75e15d499bd9f42c25fd9360ce375db1c" units="">
+      <english>Configure the Baudrate for the TELEM 2 Serial Port.
+Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置TELEM 2 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL3_BAUD" recordSha256="f20710c7449074ea84a011ca968b5f15ee96876de0947c48f014c334531d1920" units="">
+      <english>Configure the Baudrate for the TELEM 3 Serial Port.
+Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置TELEM 3 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
   </release>
   <release tag="v1.18.0" git="935addf1d6bec6e955b155494a52e7eb4b750eb3" target="px4_fmu-v6x_default" versionCode="17957119" vendorId="12677" productId="53" boardVersion="53" generalCrc="3085213349" parameterCrc="3710241865" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/px4_fmu-v6x_default.px4" metadataSha256="78179f55e5adf8645061cf8f828d72bf832bfff7ea18dfe21158990c1ff19bdf">
     <param name="SDLOG_BACKEND" recordSha256="3177a780ef8d937696d8d26369880d4353481e2350017971848643ac470195fd" units="">
@@ -138,6 +745,727 @@ The first flight is 0.
       <chinese>RGB 状态指示灯的最大亮度。设为 0 时关闭指示灯，设为 1 时使用最高亮度。</chinese>
       <options />
     </param>
+    <param name="MAV_0_BROADCAST" recordSha256="8ae56c6f099ea58bfcbd3a491b52da8ad1b63398b448ae380e77c117cf1f8f7f" units="">
+      <english>This allows a ground control station to automatically find the drone
+on the local network.
+
+</english>
+      <chinese>允许地面站在本地网络自动发现飞行器。</chinese>
+      <options>0: Never broadcast
+1: Always broadcast
+2: Only multicast</options>
+    </param>
+    <param name="MAV_0_CONFIG" recordSha256="808fc8bf8bc3fab23fc2926222f499e1d4d3dc92475731a6897f23a302c0bd08" units="">
+      <english>Configure on which serial port to run MAVLink.
+
+
+</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2
+1000: Ethernet</options>
+    </param>
+    <param name="MAV_0_FLOW_CTRL" recordSha256="4a73b8b4a66e3808f4dfd7dfb5f7a925fda86626dc33d3ec76b51f5b52fbfae0" units="">
+      <english>This is used to force flow control on or off for the the mavlink
+instance. By default it is auto detected. Use when auto detection fails.
+
+</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_0_FORWARD" recordSha256="541eed983be7d16bb1baf894b3a494c59acb57b9e2a7129a764917e7255ab6c7" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the
+message is either broadcast or the target is not the autopilot.
+
+This allows for example a GCS to talk to a camera that is connected to the
+autopilot via MAVLink (on a different link than the GCS).
+
+</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_0_HL_FREQ" recordSha256="67392b89cb3fb06b1746c0dbebeb894eafc05e7beb6cd458aca068cf82a8a46a" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the
+HIGH_LATENCY2 stream for instance 0, configured in iridium mode.
+This parameter has no effect if the instance mode is different from iridium.
+
+</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 0 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_0_MODE" recordSha256="b5740a32115133064a93a1a55991dba174fe72b249708e76e3fdfddcf156b306" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the
+vehicle's attitude) and their sending rates.
+
+Use ADS-B/Traffic for a traffic receiver such as an ADS-B or FLARM
+device. With message signing active, unsigned ADSB_VEHICLE and
+COLLISION messages are only accepted on links in this mode.
+
+</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。 ADS-B/Traffic 模式用于 ADS-B 或 FLARM 等交通接收设备。启用消息签名时，只有此模式的链路接受未签名的 ADSB_VEHICLE 和 COLLISION 消息。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: ADS-B/Traffic (uAvionix)
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_0_RADIO_CTL" recordSha256="8f25ca4a8129f5ff19ff54583b3214eb3eaa6a8001e77d12f63130f975c35f0d" units="">
+      <english>If enabled, MAVLink messages will be throttled according to
+`txbuf` field reported by radio_status.
+
+Requires a radio to send the mavlink message RADIO_STATUS.
+
+</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_0_RATE" recordSha256="25c3c3b8dfe3cbfe693df4933bede96d4ac1967ba132fdde6874fbcadaedea71" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec.
+If the configured streams exceed the maximum rate, the sending rate of
+each stream is automatically decreased.
+
+If this is set to 0 a value of half of the theoretical maximum bandwidth is used.
+This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on
+8N1-configured links).
+
+</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_0_REMOTE_PRT" recordSha256="3d807cf61b42054fab5215a0fc3fc7401acb703f65f6d49634ca755153205405" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 0,
+selected remote port will be set and used in MAVLink instance 0.
+
+</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 0 的连接配置时，该实例使用所设的远端端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_0_UDP_PRT" recordSha256="7fb5b89ec39317cf79a102b170d3c61086a213280259e4938cc91db3830c8e83" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 0,
+selected udp port will be set and used in MAVLink instance 0.
+
+</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 0 的连接配置时，该实例使用所设的UDP 端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_1_BROADCAST" recordSha256="a584c9651251412fe6dd26fc6bda5cf51d0fae7e771bad9769a50187ca417af4" units="">
+      <english>This allows a ground control station to automatically find the drone
+on the local network.
+
+</english>
+      <chinese>允许地面站在本地网络自动发现飞行器。</chinese>
+      <options>0: Never broadcast
+1: Always broadcast
+2: Only multicast</options>
+    </param>
+    <param name="MAV_1_CONFIG" recordSha256="080e67638c6fe0c7962826ee8fb0245c4f57fa6d682924db9548343dce66c462" units="">
+      <english>Configure on which serial port to run MAVLink.
+
+
+</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2
+1000: Ethernet</options>
+    </param>
+    <param name="MAV_1_FLOW_CTRL" recordSha256="39c987fbb3bf27158d64c1e6a05b081bddc472fd314cb6b6ddebd9f1acd00f3c" units="">
+      <english>This is used to force flow control on or off for the the mavlink
+instance. By default it is auto detected. Use when auto detection fails.
+
+</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_1_FORWARD" recordSha256="611eb0864bfab44eb25c45f8c34d04f77d716b9542d5d5f6d9f9db14e5ed0cd3" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the
+message is either broadcast or the target is not the autopilot.
+
+This allows for example a GCS to talk to a camera that is connected to the
+autopilot via MAVLink (on a different link than the GCS).
+
+</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_1_HL_FREQ" recordSha256="b867257973169314f8f4a7e1d77d9b7318516ed053ac1155169b9261e3b87a75" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the
+HIGH_LATENCY2 stream for instance 1, configured in iridium mode.
+This parameter has no effect if the instance mode is different from iridium.
+
+</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 1 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_1_MODE" recordSha256="17f45f64a6502b3ee6efbc44cd3b26445dcd097ef5af9f5bcd25875a7566a26b" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the
+vehicle's attitude) and their sending rates.
+
+Use ADS-B/Traffic for a traffic receiver such as an ADS-B or FLARM
+device. With message signing active, unsigned ADSB_VEHICLE and
+COLLISION messages are only accepted on links in this mode.
+
+</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。 ADS-B/Traffic 模式用于 ADS-B 或 FLARM 等交通接收设备。启用消息签名时，只有此模式的链路接受未签名的 ADSB_VEHICLE 和 COLLISION 消息。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: ADS-B/Traffic (uAvionix)
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_1_RADIO_CTL" recordSha256="efff42793ce79cbfc62c83c62d23a047f1ff0d7d51e35f936424acf6847513b7" units="">
+      <english>If enabled, MAVLink messages will be throttled according to
+`txbuf` field reported by radio_status.
+
+Requires a radio to send the mavlink message RADIO_STATUS.
+
+</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_1_RATE" recordSha256="367725ab62031814fe3ff4d4d9f713dff5789027a38abc45081cf7d55d10c19f" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec.
+If the configured streams exceed the maximum rate, the sending rate of
+each stream is automatically decreased.
+
+If this is set to 0 a value of half of the theoretical maximum bandwidth is used.
+This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on
+8N1-configured links).
+
+</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_1_REMOTE_PRT" recordSha256="1135b705c6d061f2393e8144854d07df222d19dd415cb9b23890635ab411e22f" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 1,
+selected remote port will be set and used in MAVLink instance 1.
+
+</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 1 的连接配置时，该实例使用所设的远端端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_1_UDP_PRT" recordSha256="960b69aaf65abe2b7a164773c74fc6e66074b5d1c938b3b81dbf54f19f7ce747" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 1,
+selected udp port will be set and used in MAVLink instance 1.
+
+</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 1 的连接配置时，该实例使用所设的UDP 端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_2_BROADCAST" recordSha256="a078a17a7e9459536e8aa0986a66af56f71248d8774597712707629458602b9d" units="">
+      <english>This allows a ground control station to automatically find the drone
+on the local network.
+
+</english>
+      <chinese>允许地面站在本地网络自动发现飞行器。</chinese>
+      <options>0: Never broadcast
+1: Always broadcast
+2: Only multicast</options>
+    </param>
+    <param name="MAV_2_CONFIG" recordSha256="2ab3ce4be2c88490ea1bc86df5c26f084fcf9f4ad8241fc61c80feacf73241ef" units="">
+      <english>Configure on which serial port to run MAVLink.
+
+
+</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2
+1000: Ethernet</options>
+    </param>
+    <param name="MAV_2_FLOW_CTRL" recordSha256="5e47e619d7c6ad447eaed90ff66513096ca6a191c2988d4a87e682dce1a2747a" units="">
+      <english>This is used to force flow control on or off for the the mavlink
+instance. By default it is auto detected. Use when auto detection fails.
+
+</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_2_FORWARD" recordSha256="cd0f79a868034ea21150c667d545b3a6400aadd5c3000067468222baf63c0dbf" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the
+message is either broadcast or the target is not the autopilot.
+
+This allows for example a GCS to talk to a camera that is connected to the
+autopilot via MAVLink (on a different link than the GCS).
+
+</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_2_HL_FREQ" recordSha256="0f34420e10c535ebb3f0608c0d7e56e93144f474b4e7e88d00a01024278454d7" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the
+HIGH_LATENCY2 stream for instance 2, configured in iridium mode.
+This parameter has no effect if the instance mode is different from iridium.
+
+</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 2 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_2_MODE" recordSha256="41a9165048ba157ec0fa728639fba9d1b8c4159272124d88c33aa5b629f8556e" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the
+vehicle's attitude) and their sending rates.
+
+Use ADS-B/Traffic for a traffic receiver such as an ADS-B or FLARM
+device. With message signing active, unsigned ADSB_VEHICLE and
+COLLISION messages are only accepted on links in this mode.
+
+</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。 ADS-B/Traffic 模式用于 ADS-B 或 FLARM 等交通接收设备。启用消息签名时，只有此模式的链路接受未签名的 ADSB_VEHICLE 和 COLLISION 消息。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: ADS-B/Traffic (uAvionix)
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_2_RADIO_CTL" recordSha256="851d2e51c95f2a4b1e7784aa36bd722a9bb45e96194a68474b543a6e01d717ac" units="">
+      <english>If enabled, MAVLink messages will be throttled according to
+`txbuf` field reported by radio_status.
+
+Requires a radio to send the mavlink message RADIO_STATUS.
+
+</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_2_RATE" recordSha256="ed2f26124121e608df1eeac0f758dd915f98b5bcc81d6b582be16ea246d7854c" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec.
+If the configured streams exceed the maximum rate, the sending rate of
+each stream is automatically decreased.
+
+If this is set to 0 a value of half of the theoretical maximum bandwidth is used.
+This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on
+8N1-configured links).
+
+</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_2_REMOTE_PRT" recordSha256="e6b58c45f5b3cc539c0358e3fc8d65cbe94236f0af2c920e45a39c1ea9bc764c" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 2,
+selected remote port will be set and used in MAVLink instance 2.
+
+</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 2 的连接配置时，该实例使用所设的远端端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_2_UDP_PRT" recordSha256="40b4927c80d0899b815d3278f9e4aae87a8a1c3756e09a5fca7dabd86ace8570" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 2,
+selected udp port will be set and used in MAVLink instance 2.
+
+</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 2 的连接配置时，该实例使用所设的UDP 端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_COMP_ID" recordSha256="66acac17b9dc18dc05e4243b59187b62bc9671caa559c6f0c666073fc744899c" units="">
+      <english>MAVLink component ID</english>
+      <chinese>MAVLink 组件 ID。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="MAV_HASH_CHK_EN" recordSha256="daf95e9da8759ccb5c5f3fd33efec6a7069975bec2c696aec0f0a99840c84411" units="">
+      <english>Disabling the parameter hash check functionality will make the mavlink instance
+stream parameters continuously.
+</english>
+      <chinese>关闭参数哈希校验后，MAVLink 实例将持续发送参数。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_HB_FORW_EN" recordSha256="94e8730b365fc3b142fa523db9c1b418a4b7acac102f975ac6faf7f6e0d82581" units="">
+      <english>The mavlink heartbeat message will not be forwarded if this parameter is set to 'disabled'.
+The main reason for disabling heartbeats to be forwarded is because they confuse dronekit.
+</english>
+      <chinese>设为禁用时不转发 MAVLink 心跳消息。关闭心跳转发主要用于避免 DroneKit 对转发的心跳产生误判。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_PROTO_VER" recordSha256="a0f96672d787c463475faa47a3bef8b3dad4ef3026bd10666b76e84bce0b0af7" units="">
+      <english>MAVLink protocol version</english>
+      <chinese>MAVLink 协议版本。</chinese>
+      <options>1: Version 1 with auto-upgrade to v2 if detected
+2: Version 2</options>
+    </param>
+    <param name="MAV_RADIO_TOUT" recordSha256="1247a02202191bad6944c2e7ad49b619f4d127a969da5775213aed850ae77a4d" units="s">
+      <english>If the connected radio stops reporting RADIO_STATUS for a certain time,
+a warning is triggered and, if MAV_X_RADIO_CTL is enabled, the software-flow
+control is reset.
+</english>
+      <chinese>连接的数传电台停止上报 RADIO_STATUS 达到设定时长时会触发警告。若启用了 MAV_X_RADIO_CTL，同时重置软件流控。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="MAV_SIK_RADIO_ID" recordSha256="b6cb6e9d4051297bfbe9cd114255f06d0555b625cd1e99b5967bd4b204db67da" units="">
+      <english>When non-zero the MAVLink app will attempt to configure the
+SiK radio to this ID and re-set the parameter to 0. If the value
+is negative it will reset the complete radio config to
+factory defaults. Only applies if this mavlink instance is going through a SiK radio
+</english>
+      <chinese>值非零时，MAVLink 应用会尝试将此 ID 配置到 SiK 数传电台，并将本参数恢复为 0。负值会将电台的全部配置恢复为出厂默认值。仅当此 MAVLink 实例使用 SiK 数传电台时有效。</chinese>
+      <options>-1 240</options>
+    </param>
+    <param name="MAV_SYS_ID" recordSha256="b6e5131fe4d28778dd268a47d80097a3f1dc36670a7b78a0d767862ea2e38978" units="">
+      <english>MAVLink system ID</english>
+      <chinese>MAVLink 系统 ID。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="MAV_S_FORWARD" recordSha256="e5290da54ca8e4b027a6e8a6318479839aaf1e621ac80ed632b0722fbf7e3fa0" units="">
+      <english>TELEM2 on Skynode only.
+
+</english>
+      <chinese>仅适用于 Skynode 上的 TELEM2。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_S_MODE" recordSha256="0f805f215d1f54add110d42283137a83904ccff0eb5aa682ba845f286d655d6b" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the
+vehicle's attitude) and their sending rates.
+
+</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。</chinese>
+      <options>0: Normal
+2: Onboard
+5: Config
+7: Minimal
+11: Onboard Low Bandwidth
+13: Low Bandwidth</options>
+    </param>
+    <param name="RC_CRSF_PRT_CFG" recordSha256="f87747d4fe136c5ecec710ee4403b61de97aa8c9f4ff7965241fe6187f52cfbb" units="">
+      <english>Configure on which serial port to run CRSF RC Input Driver.
+
+Crossfire RC (CRSF) driver.
+</english>
+      <chinese>选择运行 Crossfire RC (CRSF) 输入驱动的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2</options>
+    </param>
+    <param name="RC_DSM_PRT_CFG" recordSha256="580d122cc13932889854cf70c68395b200e3532bb0939ce73e82525354498f98" units="">
+      <english>Configure on which serial port to run DSM RC Input Driver.
+
+DSM RC (Spektrum) driver.
+</english>
+      <chinese>选择运行 DSM RC (Spektrum) 输入驱动的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2</options>
+    </param>
+    <param name="RC_GHST_PRT_CFG" recordSha256="462cd9782b5a0095fa645fdf613e14ad66ebecd84a849bcebb4a4a31176579b6" units="">
+      <english>Configure on which serial port to run GHST RC Input Driver.
+
+Ghost (GHST) RC driver.
+</english>
+      <chinese>选择运行 Ghost (GHST) RC 输入驱动的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2</options>
+    </param>
+    <param name="RC_SBUS_PRT_CFG" recordSha256="9db254f75560ddcafa8c21a71c7a3fdd124930a123d761b473f39b8773c6bc10" units="">
+      <english>Configure on which serial port to run SBUS RC Input Driver.
+
+SBUS RC driver.
+</english>
+      <chinese>选择运行 SBUS RC 输入驱动的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+300: Radio Controller
+401: EXT2</options>
+    </param>
+    <param name="SER_EXT2_BAUD" recordSha256="f15512de82d4fcc7b01f3c301b4b0b995366658925708a267f093a809cdb26b3" units="">
+      <english>Configure the Baudrate for the EXT2 Serial Port.
+
+Note: certain drivers such as the GPS can determine the Baudrate automatically.
+</english>
+      <chinese>设置EXT2 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_GPS1_BAUD" recordSha256="54f98dad160e8199b81fecce8dfe2c3f2829b481aa2be08da693989eb5d886ab" units="">
+      <english>Configure the Baudrate for the GPS 1 Serial Port.
+
+Note: certain drivers such as the GPS can determine the Baudrate automatically.
+</english>
+      <chinese>设置GPS 1 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_GPS2_BAUD" recordSha256="1e8a7932fc5071bd9d0da3ce40f3b330498f7ff0e4716cda09afa4c3823efce7" units="">
+      <english>Configure the Baudrate for the GPS 2 Serial Port.
+
+Note: certain drivers such as the GPS can determine the Baudrate automatically.
+</english>
+      <chinese>设置GPS 2 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_RC_BAUD" recordSha256="512c1a16c98eaf6fcbbc89369e9e11fe9677d8a0e7e8f33075dda94e45b1e774" units="">
+      <english>Configure the Baudrate for the Radio Controller Serial Port.
+
+Note: certain drivers such as the GPS can determine the Baudrate automatically.
+</english>
+      <chinese>设置遥控串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL1_BAUD" recordSha256="95c304b5bd57291bc7e57c860a5966e98257a60bcbb4e52523c17cf3673255c0" units="">
+      <english>Configure the Baudrate for the TELEM 1 Serial Port.
+
+Note: certain drivers such as the GPS can determine the Baudrate automatically.
+</english>
+      <chinese>设置TELEM 1 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL2_BAUD" recordSha256="056af5f5cd7604e03e046edd60ca29dbceea160d5c96b3e3be453a8805df556b" units="">
+      <english>Configure the Baudrate for the TELEM 2 Serial Port.
+
+Note: certain drivers such as the GPS can determine the Baudrate automatically.
+</english>
+      <chinese>设置TELEM 2 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL3_BAUD" recordSha256="b2275875a66428b30cd248e1ba4ea794cd77ddc28cfd1718414cc00bf8a3cb6c" units="">
+      <english>Configure the Baudrate for the TELEM 3 Serial Port.
+
+Note: certain drivers such as the GPS can determine the Baudrate automatically.
+</english>
+      <chinese>设置TELEM 3 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
   </release>
   <release tag="v1.16.0" git="6ea3539157ca358c70a515878b77077af7d4611d" target="px4_fmu-v6x_default" versionCode="17826047" vendorId="12677" productId="53" boardVersion="53" generalCrc="2464412558" parameterCrc="3642004195" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.0/px4_fmu-v6x_default.px4" metadataSha256="d62b945690588f361296b95161b76f3929360a2dd7cd65164bd1db85b8095347">
     <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
@@ -188,6 +1516,458 @@ The first flight is 0.
       <english>Set to 0 to disable, 1 for maximum brightness</english>
       <chinese>RGB 状态指示灯的最大亮度。设为 0 时关闭指示灯，设为 1 时使用最高亮度。</chinese>
       <options />
+    </param>
+    <param name="MAV_0_BROADCAST" recordSha256="8be4dd6b187c73ff44b4bb8d3a25fb762bd3e492bc381c339390c38b9f5e08c2" units="">
+      <english>This allows a ground control station to automatically find the drone on the local network.</english>
+      <chinese>允许地面站在本地网络自动发现飞行器。</chinese>
+      <options>0: Never broadcast
+1: Always broadcast
+2: Only multicast</options>
+    </param>
+    <param name="MAV_0_CONFIG" recordSha256="27060727eab80fb9cdf1a4cb080f441ae7ba859ca461d4239133de0f6cdf8614" units="">
+      <english>Configure on which serial port to run MAVLink.</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2
+1000: Ethernet</options>
+    </param>
+    <param name="MAV_0_FLOW_CTRL" recordSha256="8356569ec2bcf6ac65059bd883bbf5d8fbc53265bfe260b4c4e94b4aa881f9d4" units="">
+      <english>This is used to force flow control on or off for the the mavlink instance. By default it is auto detected. Use when auto detection fails.</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_0_FORWARD" recordSha256="f8fab7199e2c18b39bd3362d0f8b8abdbd3e46d2fc025ed3f8ee8bdd0b95a91a" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the message is either broadcast or the target is not the autopilot. This allows for example a GCS to talk to a camera that is connected to the autopilot via MAVLink (on a different link than the GCS).</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_0_HL_FREQ" recordSha256="6458997dac85300d0cd1649c1a716a7e84e277037b72020b7e93c9c09366afac" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the HIGH_LATENCY2 stream for instance 0, configured in iridium mode. This parameter has no effect if the instance mode is different from iridium.</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 0 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_0_MODE" recordSha256="62a0d1a8c9ea76d1a7a50ee0b2c06182f3599be9f00faa8840828ed48cf6508f" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the vehicle's attitude) and their sending rates.</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: uAvionix
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_0_RADIO_CTL" recordSha256="a09c860d19bcc89af7f6557a8a95376a158070905cc710c8ccdaf5b5d6aafe5b" units="">
+      <english>If enabled, MAVLink messages will be throttled according to `txbuf` field reported by radio_status. Requires a radio to send the mavlink message RADIO_STATUS.</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_0_RATE" recordSha256="5cbe5095f6c37e6c9d7f5ce682ea3b209d35051d329e38d85b9322f8fdd67d52" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec. If the configured streams exceed the maximum rate, the sending rate of each stream is automatically decreased. If this is set to 0 a value of half of the theoretical maximum bandwidth is used. This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on 8N1-configured links).</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_0_REMOTE_PRT" recordSha256="10c2671ea15498c8c3c1bea41c28c9e64f00259af79a7273e914c97e9e34c743" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 0, selected remote port will be set and used in MAVLink instance 0.</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 0 的连接配置时，该实例使用所设的远端端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_0_UDP_PRT" recordSha256="b0906b2264035127628f6eb1b8d9190c8cde665b8ad82438e5c87cabc2210c26" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 0, selected udp port will be set and used in MAVLink instance 0.</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 0 的连接配置时，该实例使用所设的UDP 端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_1_BROADCAST" recordSha256="c6f062bff83b66954165743001a871c4c8bba6e0cb467200a4236473fa382d97" units="">
+      <english>This allows a ground control station to automatically find the drone on the local network.</english>
+      <chinese>允许地面站在本地网络自动发现飞行器。</chinese>
+      <options>0: Never broadcast
+1: Always broadcast
+2: Only multicast</options>
+    </param>
+    <param name="MAV_1_CONFIG" recordSha256="b1902ce0e02fe76955b981e471960c5f050e365526b067999fa8fc31e67f1be6" units="">
+      <english>Configure on which serial port to run MAVLink.</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2
+1000: Ethernet</options>
+    </param>
+    <param name="MAV_1_FLOW_CTRL" recordSha256="5d70397c130b3a2e11e733f4475849d998e6ee4d94cab366e54d7ec58dec71c0" units="">
+      <english>This is used to force flow control on or off for the the mavlink instance. By default it is auto detected. Use when auto detection fails.</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_1_FORWARD" recordSha256="a11d9a34a8854bc618f8eab30c68c7f3676887746e4e9b7c023e3b97ddaf65c4" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the message is either broadcast or the target is not the autopilot. This allows for example a GCS to talk to a camera that is connected to the autopilot via MAVLink (on a different link than the GCS).</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_1_HL_FREQ" recordSha256="69116edfb60d608c633758b01589025c9af1a20854b0908aa559e645b7ca8bf0" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the HIGH_LATENCY2 stream for instance 1, configured in iridium mode. This parameter has no effect if the instance mode is different from iridium.</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 1 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_1_MODE" recordSha256="f4de7f82064ec8bb47e2d4fb97423512ea460a7700013e7a5563a0cc1518f2dd" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the vehicle's attitude) and their sending rates.</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: uAvionix
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_1_RADIO_CTL" recordSha256="b9ea5faf2c095f6a4691c5cd1c71008fc33ae35e46b31575871335f4be6b29ca" units="">
+      <english>If enabled, MAVLink messages will be throttled according to `txbuf` field reported by radio_status. Requires a radio to send the mavlink message RADIO_STATUS.</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_1_RATE" recordSha256="c0d4a624acc0fa23194ff5e9b8f70f117dcdd4aaa303487be2daf9bbb99eea82" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec. If the configured streams exceed the maximum rate, the sending rate of each stream is automatically decreased. If this is set to 0 a value of half of the theoretical maximum bandwidth is used. This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on 8N1-configured links).</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_1_REMOTE_PRT" recordSha256="b1bd22d123debafc8f60ec371dd3e329706b36165d84b47940640da11158be34" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 1, selected remote port will be set and used in MAVLink instance 1.</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 1 的连接配置时，该实例使用所设的远端端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_1_UDP_PRT" recordSha256="d5f10cb306e1ede0bb8144cab5758f688a8d3c5e981ebea95094184c93f72a1e" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 1, selected udp port will be set and used in MAVLink instance 1.</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 1 的连接配置时，该实例使用所设的UDP 端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_2_BROADCAST" recordSha256="bb07d85fe5448f3ba689ffdb7a109546c78034d40a6d8c72f857f9de2eba2f81" units="">
+      <english>This allows a ground control station to automatically find the drone on the local network.</english>
+      <chinese>允许地面站在本地网络自动发现飞行器。</chinese>
+      <options>0: Never broadcast
+1: Always broadcast
+2: Only multicast</options>
+    </param>
+    <param name="MAV_2_CONFIG" recordSha256="fd49cd1f41422c8af492913ef358453a012fd80e0b9b4334f075691cd6c7da93" units="">
+      <english>Configure on which serial port to run MAVLink.</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2
+1000: Ethernet</options>
+    </param>
+    <param name="MAV_2_FLOW_CTRL" recordSha256="09bb3e1cda9d6eda8ecb93bb2b50da5db1b6303aceddd4d396597f0dafc61adb" units="">
+      <english>This is used to force flow control on or off for the the mavlink instance. By default it is auto detected. Use when auto detection fails.</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_2_FORWARD" recordSha256="16bfec771573a48f17638b6282b247a871dd512d4aad8eaf8133aa4f1cff78b2" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the message is either broadcast or the target is not the autopilot. This allows for example a GCS to talk to a camera that is connected to the autopilot via MAVLink (on a different link than the GCS).</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_2_HL_FREQ" recordSha256="fad8f74c8ab2327b3d19599cd00fd35f40eee0a08b5151a68d85059a4798cb03" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the HIGH_LATENCY2 stream for instance 2, configured in iridium mode. This parameter has no effect if the instance mode is different from iridium.</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 2 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_2_MODE" recordSha256="0057027fde32dbce085516fb2efbffc2f3203619fb3326440a07714bed47612b" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the vehicle's attitude) and their sending rates.</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: uAvionix
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_2_RADIO_CTL" recordSha256="5ae84dd191613140bb1c967a636c5c2298e9d6859e82e4eb13a8dafa5cd04c9d" units="">
+      <english>If enabled, MAVLink messages will be throttled according to `txbuf` field reported by radio_status. Requires a radio to send the mavlink message RADIO_STATUS.</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_2_RATE" recordSha256="0c56b897c3d204a3eb830fada5043bf49473b07253ee5a96ee40c72dc049fd22" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec. If the configured streams exceed the maximum rate, the sending rate of each stream is automatically decreased. If this is set to 0 a value of half of the theoretical maximum bandwidth is used. This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on 8N1-configured links).</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_2_REMOTE_PRT" recordSha256="6c8e9c9a9ed6c6138cb0d6109d300f1f4ffe7294247c94020dc0c51f84116980" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 2, selected remote port will be set and used in MAVLink instance 2.</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 2 的连接配置时，该实例使用所设的远端端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_2_UDP_PRT" recordSha256="1a84dcd160f66b2777b7053d0cbb0e72e337134106b7c8bf4b63d783004cb5a1" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 2, selected udp port will be set and used in MAVLink instance 2.</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 2 的连接配置时，该实例使用所设的UDP 端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_COMP_ID" recordSha256="66acac17b9dc18dc05e4243b59187b62bc9671caa559c6f0c666073fc744899c" units="">
+      <english>MAVLink component ID</english>
+      <chinese>MAVLink 组件 ID。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="MAV_HASH_CHK_EN" recordSha256="ba4abb3a49a823099dab18d2d977e52dd2df104ca34fdd9bcc2e1b1407d5e08c" units="">
+      <english>Disabling the parameter hash check functionality will make the mavlink instance stream parameters continuously.</english>
+      <chinese>关闭参数哈希校验后，MAVLink 实例将持续发送参数。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_HB_FORW_EN" recordSha256="0cb83b736e6c988328a21367def0eb706343bdc78b6ab449b33146c30670a85b" units="">
+      <english>The mavlink heartbeat message will not be forwarded if this parameter is set to 'disabled'. The main reason for disabling heartbeats to be forwarded is because they confuse dronekit.</english>
+      <chinese>设为禁用时不转发 MAVLink 心跳消息。关闭心跳转发主要用于避免 DroneKit 对转发的心跳产生误判。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_PROTO_VER" recordSha256="63f8f30ac2b2a5ce950f83dd6ff9079815935d7f0b76b6c2b5296a54b1d9833a" units="">
+      <english>MAVLink protocol version</english>
+      <chinese>MAVLink 协议版本。</chinese>
+      <options>0: Default to 1, switch to 2 if GCS sends version 2
+1: Always use version 1
+2: Always use version 2</options>
+    </param>
+    <param name="MAV_RADIO_TOUT" recordSha256="a9b570c390e57bd673b3f8e21e641b117657ce6b60db1a763a3fdb92bc887475" units="s">
+      <english>If the connected radio stops reporting RADIO_STATUS for a certain time, a warning is triggered and, if MAV_X_RADIO_CTL is enabled, the software-flow control is reset.</english>
+      <chinese>连接的数传电台停止上报 RADIO_STATUS 达到设定时长时会触发警告。若启用了 MAV_X_RADIO_CTL，同时重置软件流控。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="MAV_SIK_RADIO_ID" recordSha256="d68d85d237ca9cbca1fec0eaa643f4b994f70fbb9aa0a8d8b5c57f97262c71a3" units="">
+      <english>When non-zero the MAVLink app will attempt to configure the SiK radio to this ID and re-set the parameter to 0. If the value is negative it will reset the complete radio config to factory defaults. Only applies if this mavlink instance is going through a SiK radio</english>
+      <chinese>值非零时，MAVLink 应用会尝试将此 ID 配置到 SiK 数传电台，并将本参数恢复为 0。负值会将电台的全部配置恢复为出厂默认值。仅当此 MAVLink 实例使用 SiK 数传电台时有效。</chinese>
+      <options>-1 240</options>
+    </param>
+    <param name="MAV_SYS_ID" recordSha256="b6e5131fe4d28778dd268a47d80097a3f1dc36670a7b78a0d767862ea2e38978" units="">
+      <english>MAVLink system ID</english>
+      <chinese>MAVLink 系统 ID。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="RC_PORT_CONFIG" recordSha256="f59c1bf2154154b1fbbef86d90281a5b083a340508ab65d419a7596770daefe0" units="">
+      <english>Configure on which serial port to run RC Input Driver. Setting this to 'Disabled' will use a board-specific default port for RC input.</english>
+      <chinese>选择运行遥控输入驱动的串口。设为禁用时，遥控输入使用板卡预设的默认串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2</options>
+    </param>
+    <param name="SER_EXT2_BAUD" recordSha256="91eee726b7af31c674d6d3f490d9dc1bf83544f76efdfc50e1c01442aca72848" units="">
+      <english>Configure the Baudrate for the EXT2 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置EXT2 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_GPS1_BAUD" recordSha256="938a7c7571aaa9daf10c4a3fb18a98f8433ba86f63ee5509016e198072c2dc04" units="">
+      <english>Configure the Baudrate for the GPS 1 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置GPS 1 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_GPS2_BAUD" recordSha256="57695617151c1ed24b61ca4de8d1b9826fe84ce70b69eb2741988560dd9551ed" units="">
+      <english>Configure the Baudrate for the GPS 2 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置GPS 2 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL1_BAUD" recordSha256="2f61f65fee96e2fc2d8657ce87b8ba1447ffb7870072516c2c9572ac2609f681" units="">
+      <english>Configure the Baudrate for the TELEM 1 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置TELEM 1 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL2_BAUD" recordSha256="9bbfe5790a2863c9c42553b8c4d61a0400c3bc5cb22f708aaaf906d2aa31be42" units="">
+      <english>Configure the Baudrate for the TELEM 2 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置TELEM 2 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL3_BAUD" recordSha256="f943e8b2ab4477b86ddc967227067107d794f452d9f463803bb38631ace91ea0" units="">
+      <english>Configure the Baudrate for the TELEM 3 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置TELEM 3 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
     </param>
   </release>
   <release tag="v1.18.0" git="935addf1d6bec6e955b155494a52e7eb4b750eb3" target="px4_fmu-v6c_default" versionCode="17957119" vendorId="12677" productId="56" boardVersion="56" generalCrc="4220802728" parameterCrc="3640931104" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/px4_fmu-v6c_default.px4" metadataSha256="5e12bebd38c8648acf40b76f7e0cbecb86b51d4ea62570ced374a9bcf50bc8e8">
@@ -269,6 +2049,547 @@ The first flight is 0.
       <chinese>RGB 状态指示灯的最大亮度。设为 0 时关闭指示灯，设为 1 时使用最高亮度。</chinese>
       <options />
     </param>
+    <param name="MAV_0_CONFIG" recordSha256="ae1cf4b802b29602a17ac0764f1bffe2dfb8107d3a74054b37453bef78dbee5b" units="">
+      <english>Configure on which serial port to run MAVLink.
+
+
+</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="MAV_0_FLOW_CTRL" recordSha256="4a73b8b4a66e3808f4dfd7dfb5f7a925fda86626dc33d3ec76b51f5b52fbfae0" units="">
+      <english>This is used to force flow control on or off for the the mavlink
+instance. By default it is auto detected. Use when auto detection fails.
+
+</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_0_FORWARD" recordSha256="541eed983be7d16bb1baf894b3a494c59acb57b9e2a7129a764917e7255ab6c7" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the
+message is either broadcast or the target is not the autopilot.
+
+This allows for example a GCS to talk to a camera that is connected to the
+autopilot via MAVLink (on a different link than the GCS).
+
+</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_0_HL_FREQ" recordSha256="67392b89cb3fb06b1746c0dbebeb894eafc05e7beb6cd458aca068cf82a8a46a" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the
+HIGH_LATENCY2 stream for instance 0, configured in iridium mode.
+This parameter has no effect if the instance mode is different from iridium.
+
+</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 0 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_0_MODE" recordSha256="b5740a32115133064a93a1a55991dba174fe72b249708e76e3fdfddcf156b306" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the
+vehicle's attitude) and their sending rates.
+
+Use ADS-B/Traffic for a traffic receiver such as an ADS-B or FLARM
+device. With message signing active, unsigned ADSB_VEHICLE and
+COLLISION messages are only accepted on links in this mode.
+
+</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。 ADS-B/Traffic 模式用于 ADS-B 或 FLARM 等交通接收设备。启用消息签名时，只有此模式的链路接受未签名的 ADSB_VEHICLE 和 COLLISION 消息。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: ADS-B/Traffic (uAvionix)
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_0_RADIO_CTL" recordSha256="8f25ca4a8129f5ff19ff54583b3214eb3eaa6a8001e77d12f63130f975c35f0d" units="">
+      <english>If enabled, MAVLink messages will be throttled according to
+`txbuf` field reported by radio_status.
+
+Requires a radio to send the mavlink message RADIO_STATUS.
+
+</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_0_RATE" recordSha256="25c3c3b8dfe3cbfe693df4933bede96d4ac1967ba132fdde6874fbcadaedea71" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec.
+If the configured streams exceed the maximum rate, the sending rate of
+each stream is automatically decreased.
+
+If this is set to 0 a value of half of the theoretical maximum bandwidth is used.
+This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on
+8N1-configured links).
+
+</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_1_CONFIG" recordSha256="252945cf331d2c2cdd7e5b1e02ee4488df87b06e42bd9b796af122c42863fa59" units="">
+      <english>Configure on which serial port to run MAVLink.
+
+
+</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="MAV_1_FLOW_CTRL" recordSha256="39c987fbb3bf27158d64c1e6a05b081bddc472fd314cb6b6ddebd9f1acd00f3c" units="">
+      <english>This is used to force flow control on or off for the the mavlink
+instance. By default it is auto detected. Use when auto detection fails.
+
+</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_1_FORWARD" recordSha256="611eb0864bfab44eb25c45f8c34d04f77d716b9542d5d5f6d9f9db14e5ed0cd3" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the
+message is either broadcast or the target is not the autopilot.
+
+This allows for example a GCS to talk to a camera that is connected to the
+autopilot via MAVLink (on a different link than the GCS).
+
+</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_1_HL_FREQ" recordSha256="b867257973169314f8f4a7e1d77d9b7318516ed053ac1155169b9261e3b87a75" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the
+HIGH_LATENCY2 stream for instance 1, configured in iridium mode.
+This parameter has no effect if the instance mode is different from iridium.
+
+</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 1 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_1_MODE" recordSha256="17f45f64a6502b3ee6efbc44cd3b26445dcd097ef5af9f5bcd25875a7566a26b" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the
+vehicle's attitude) and their sending rates.
+
+Use ADS-B/Traffic for a traffic receiver such as an ADS-B or FLARM
+device. With message signing active, unsigned ADSB_VEHICLE and
+COLLISION messages are only accepted on links in this mode.
+
+</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。 ADS-B/Traffic 模式用于 ADS-B 或 FLARM 等交通接收设备。启用消息签名时，只有此模式的链路接受未签名的 ADSB_VEHICLE 和 COLLISION 消息。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: ADS-B/Traffic (uAvionix)
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_1_RADIO_CTL" recordSha256="efff42793ce79cbfc62c83c62d23a047f1ff0d7d51e35f936424acf6847513b7" units="">
+      <english>If enabled, MAVLink messages will be throttled according to
+`txbuf` field reported by radio_status.
+
+Requires a radio to send the mavlink message RADIO_STATUS.
+
+</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_1_RATE" recordSha256="367725ab62031814fe3ff4d4d9f713dff5789027a38abc45081cf7d55d10c19f" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec.
+If the configured streams exceed the maximum rate, the sending rate of
+each stream is automatically decreased.
+
+If this is set to 0 a value of half of the theoretical maximum bandwidth is used.
+This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on
+8N1-configured links).
+
+</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_2_CONFIG" recordSha256="e4b1eff95b5e350a4a8fee5b4a598820521959375254f36cbfad130042e3f4da" units="">
+      <english>Configure on which serial port to run MAVLink.
+
+
+</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="MAV_2_FLOW_CTRL" recordSha256="5e47e619d7c6ad447eaed90ff66513096ca6a191c2988d4a87e682dce1a2747a" units="">
+      <english>This is used to force flow control on or off for the the mavlink
+instance. By default it is auto detected. Use when auto detection fails.
+
+</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_2_FORWARD" recordSha256="cd0f79a868034ea21150c667d545b3a6400aadd5c3000067468222baf63c0dbf" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the
+message is either broadcast or the target is not the autopilot.
+
+This allows for example a GCS to talk to a camera that is connected to the
+autopilot via MAVLink (on a different link than the GCS).
+
+</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_2_HL_FREQ" recordSha256="0f34420e10c535ebb3f0608c0d7e56e93144f474b4e7e88d00a01024278454d7" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the
+HIGH_LATENCY2 stream for instance 2, configured in iridium mode.
+This parameter has no effect if the instance mode is different from iridium.
+
+</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 2 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_2_MODE" recordSha256="41a9165048ba157ec0fa728639fba9d1b8c4159272124d88c33aa5b629f8556e" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the
+vehicle's attitude) and their sending rates.
+
+Use ADS-B/Traffic for a traffic receiver such as an ADS-B or FLARM
+device. With message signing active, unsigned ADSB_VEHICLE and
+COLLISION messages are only accepted on links in this mode.
+
+</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。 ADS-B/Traffic 模式用于 ADS-B 或 FLARM 等交通接收设备。启用消息签名时，只有此模式的链路接受未签名的 ADSB_VEHICLE 和 COLLISION 消息。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: ADS-B/Traffic (uAvionix)
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_2_RADIO_CTL" recordSha256="851d2e51c95f2a4b1e7784aa36bd722a9bb45e96194a68474b543a6e01d717ac" units="">
+      <english>If enabled, MAVLink messages will be throttled according to
+`txbuf` field reported by radio_status.
+
+Requires a radio to send the mavlink message RADIO_STATUS.
+
+</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_2_RATE" recordSha256="ed2f26124121e608df1eeac0f758dd915f98b5bcc81d6b582be16ea246d7854c" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec.
+If the configured streams exceed the maximum rate, the sending rate of
+each stream is automatically decreased.
+
+If this is set to 0 a value of half of the theoretical maximum bandwidth is used.
+This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on
+8N1-configured links).
+
+</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_COMP_ID" recordSha256="66acac17b9dc18dc05e4243b59187b62bc9671caa559c6f0c666073fc744899c" units="">
+      <english>MAVLink component ID</english>
+      <chinese>MAVLink 组件 ID。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="MAV_HASH_CHK_EN" recordSha256="daf95e9da8759ccb5c5f3fd33efec6a7069975bec2c696aec0f0a99840c84411" units="">
+      <english>Disabling the parameter hash check functionality will make the mavlink instance
+stream parameters continuously.
+</english>
+      <chinese>关闭参数哈希校验后，MAVLink 实例将持续发送参数。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_HB_FORW_EN" recordSha256="94e8730b365fc3b142fa523db9c1b418a4b7acac102f975ac6faf7f6e0d82581" units="">
+      <english>The mavlink heartbeat message will not be forwarded if this parameter is set to 'disabled'.
+The main reason for disabling heartbeats to be forwarded is because they confuse dronekit.
+</english>
+      <chinese>设为禁用时不转发 MAVLink 心跳消息。关闭心跳转发主要用于避免 DroneKit 对转发的心跳产生误判。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_PROTO_VER" recordSha256="a0f96672d787c463475faa47a3bef8b3dad4ef3026bd10666b76e84bce0b0af7" units="">
+      <english>MAVLink protocol version</english>
+      <chinese>MAVLink 协议版本。</chinese>
+      <options>1: Version 1 with auto-upgrade to v2 if detected
+2: Version 2</options>
+    </param>
+    <param name="MAV_RADIO_TOUT" recordSha256="1247a02202191bad6944c2e7ad49b619f4d127a969da5775213aed850ae77a4d" units="s">
+      <english>If the connected radio stops reporting RADIO_STATUS for a certain time,
+a warning is triggered and, if MAV_X_RADIO_CTL is enabled, the software-flow
+control is reset.
+</english>
+      <chinese>连接的数传电台停止上报 RADIO_STATUS 达到设定时长时会触发警告。若启用了 MAV_X_RADIO_CTL，同时重置软件流控。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="MAV_SIK_RADIO_ID" recordSha256="b6cb6e9d4051297bfbe9cd114255f06d0555b625cd1e99b5967bd4b204db67da" units="">
+      <english>When non-zero the MAVLink app will attempt to configure the
+SiK radio to this ID and re-set the parameter to 0. If the value
+is negative it will reset the complete radio config to
+factory defaults. Only applies if this mavlink instance is going through a SiK radio
+</english>
+      <chinese>值非零时，MAVLink 应用会尝试将此 ID 配置到 SiK 数传电台，并将本参数恢复为 0。负值会将电台的全部配置恢复为出厂默认值。仅当此 MAVLink 实例使用 SiK 数传电台时有效。</chinese>
+      <options>-1 240</options>
+    </param>
+    <param name="MAV_SYS_ID" recordSha256="b6e5131fe4d28778dd268a47d80097a3f1dc36670a7b78a0d767862ea2e38978" units="">
+      <english>MAVLink system ID</english>
+      <chinese>MAVLink 系统 ID。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="MAV_S_FORWARD" recordSha256="e5290da54ca8e4b027a6e8a6318479839aaf1e621ac80ed632b0722fbf7e3fa0" units="">
+      <english>TELEM2 on Skynode only.
+
+</english>
+      <chinese>仅适用于 Skynode 上的 TELEM2。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_S_MODE" recordSha256="0f805f215d1f54add110d42283137a83904ccff0eb5aa682ba845f286d655d6b" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the
+vehicle's attitude) and their sending rates.
+
+</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。</chinese>
+      <options>0: Normal
+2: Onboard
+5: Config
+7: Minimal
+11: Onboard Low Bandwidth
+13: Low Bandwidth</options>
+    </param>
+    <param name="SER_GPS1_BAUD" recordSha256="54f98dad160e8199b81fecce8dfe2c3f2829b481aa2be08da693989eb5d886ab" units="">
+      <english>Configure the Baudrate for the GPS 1 Serial Port.
+
+Note: certain drivers such as the GPS can determine the Baudrate automatically.
+</english>
+      <chinese>设置GPS 1 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_GPS2_BAUD" recordSha256="1e8a7932fc5071bd9d0da3ce40f3b330498f7ff0e4716cda09afa4c3823efce7" units="">
+      <english>Configure the Baudrate for the GPS 2 Serial Port.
+
+Note: certain drivers such as the GPS can determine the Baudrate automatically.
+</english>
+      <chinese>设置GPS 2 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL1_BAUD" recordSha256="95c304b5bd57291bc7e57c860a5966e98257a60bcbb4e52523c17cf3673255c0" units="">
+      <english>Configure the Baudrate for the TELEM 1 Serial Port.
+
+Note: certain drivers such as the GPS can determine the Baudrate automatically.
+</english>
+      <chinese>设置TELEM 1 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL2_BAUD" recordSha256="056af5f5cd7604e03e046edd60ca29dbceea160d5c96b3e3be453a8805df556b" units="">
+      <english>Configure the Baudrate for the TELEM 2 Serial Port.
+
+Note: certain drivers such as the GPS can determine the Baudrate automatically.
+</english>
+      <chinese>设置TELEM 2 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL3_BAUD" recordSha256="b2275875a66428b30cd248e1ba4ea794cd77ddc28cfd1718414cc00bf8a3cb6c" units="">
+      <english>Configure the Baudrate for the TELEM 3 Serial Port.
+
+Note: certain drivers such as the GPS can determine the Baudrate automatically.
+</english>
+      <chinese>设置TELEM 3 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="TEL_BST_EN" recordSha256="4b199aa5ba210c855f97e2c48974d49894740d6bbe0b85fdc6fd4c7ce3b5992a" units="">
+      <english>If true, the FMU will try to connect to Blacksheep telemetry on start up
+</english>
+      <chinese>启用后，FMU 在启动时尝试连接 Blacksheep 遥测。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="TEL_FRSKY_CONFIG" recordSha256="2d72ca50683a3c158ba59333fe8cdd9c2047804cfdc8b3e1540d6f2c43144c9a" units="">
+      <english>Configure on which serial port to run FrSky Telemetry.
+
+
+</english>
+      <chinese>选择运行 FrSky 遥测的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="TEL_HOTT_CONFIG" recordSha256="1abf88e18036c0512460f5a4dc8e596400cdce749858b45f55ca7076185759e9" units="">
+      <english>Configure on which serial port to run HoTT Telemetry.
+
+
+</english>
+      <chinese>选择运行 HoTT 遥测的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
   </release>
   <release tag="v1.16.0" git="6ea3539157ca358c70a515878b77077af7d4611d" target="px4_fmu-v6c_default" versionCode="17826047" vendorId="12677" productId="56" boardVersion="56" generalCrc="1348826035" parameterCrc="3124866315" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.0/px4_fmu-v6c_default.px4" metadataSha256="aae550f5ac41a265fd1c3538942475ddb9d892bcc32d0d935a1d8cb583368481">
     <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
@@ -319,6 +2640,386 @@ The first flight is 0.
       <english>Set to 0 to disable, 1 for maximum brightness</english>
       <chinese>RGB 状态指示灯的最大亮度。设为 0 时关闭指示灯，设为 1 时使用最高亮度。</chinese>
       <options />
+    </param>
+    <param name="MAV_0_CONFIG" recordSha256="177348b1043c4904e06cee9a4cfd71f61e43c3c3ed74891da741a2f8bfad45b7" units="">
+      <english>Configure on which serial port to run MAVLink.</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="MAV_0_FLOW_CTRL" recordSha256="8356569ec2bcf6ac65059bd883bbf5d8fbc53265bfe260b4c4e94b4aa881f9d4" units="">
+      <english>This is used to force flow control on or off for the the mavlink instance. By default it is auto detected. Use when auto detection fails.</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_0_FORWARD" recordSha256="f8fab7199e2c18b39bd3362d0f8b8abdbd3e46d2fc025ed3f8ee8bdd0b95a91a" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the message is either broadcast or the target is not the autopilot. This allows for example a GCS to talk to a camera that is connected to the autopilot via MAVLink (on a different link than the GCS).</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_0_HL_FREQ" recordSha256="6458997dac85300d0cd1649c1a716a7e84e277037b72020b7e93c9c09366afac" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the HIGH_LATENCY2 stream for instance 0, configured in iridium mode. This parameter has no effect if the instance mode is different from iridium.</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 0 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_0_MODE" recordSha256="62a0d1a8c9ea76d1a7a50ee0b2c06182f3599be9f00faa8840828ed48cf6508f" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the vehicle's attitude) and their sending rates.</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: uAvionix
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_0_RADIO_CTL" recordSha256="a09c860d19bcc89af7f6557a8a95376a158070905cc710c8ccdaf5b5d6aafe5b" units="">
+      <english>If enabled, MAVLink messages will be throttled according to `txbuf` field reported by radio_status. Requires a radio to send the mavlink message RADIO_STATUS.</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_0_RATE" recordSha256="5cbe5095f6c37e6c9d7f5ce682ea3b209d35051d329e38d85b9322f8fdd67d52" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec. If the configured streams exceed the maximum rate, the sending rate of each stream is automatically decreased. If this is set to 0 a value of half of the theoretical maximum bandwidth is used. This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on 8N1-configured links).</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_1_CONFIG" recordSha256="bdd9c96d8d057c4a477be983ff5d453380f1b16003a4eabc2b7194365689a8a3" units="">
+      <english>Configure on which serial port to run MAVLink.</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="MAV_1_FLOW_CTRL" recordSha256="5d70397c130b3a2e11e733f4475849d998e6ee4d94cab366e54d7ec58dec71c0" units="">
+      <english>This is used to force flow control on or off for the the mavlink instance. By default it is auto detected. Use when auto detection fails.</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_1_FORWARD" recordSha256="a11d9a34a8854bc618f8eab30c68c7f3676887746e4e9b7c023e3b97ddaf65c4" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the message is either broadcast or the target is not the autopilot. This allows for example a GCS to talk to a camera that is connected to the autopilot via MAVLink (on a different link than the GCS).</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_1_HL_FREQ" recordSha256="69116edfb60d608c633758b01589025c9af1a20854b0908aa559e645b7ca8bf0" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the HIGH_LATENCY2 stream for instance 1, configured in iridium mode. This parameter has no effect if the instance mode is different from iridium.</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 1 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_1_MODE" recordSha256="f4de7f82064ec8bb47e2d4fb97423512ea460a7700013e7a5563a0cc1518f2dd" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the vehicle's attitude) and their sending rates.</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: uAvionix
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_1_RADIO_CTL" recordSha256="b9ea5faf2c095f6a4691c5cd1c71008fc33ae35e46b31575871335f4be6b29ca" units="">
+      <english>If enabled, MAVLink messages will be throttled according to `txbuf` field reported by radio_status. Requires a radio to send the mavlink message RADIO_STATUS.</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_1_RATE" recordSha256="c0d4a624acc0fa23194ff5e9b8f70f117dcdd4aaa303487be2daf9bbb99eea82" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec. If the configured streams exceed the maximum rate, the sending rate of each stream is automatically decreased. If this is set to 0 a value of half of the theoretical maximum bandwidth is used. This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on 8N1-configured links).</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_2_CONFIG" recordSha256="af4589c78abac128206b8b8424ba1beb31c9401f0d9b6d411a16c86a7e1a67c5" units="">
+      <english>Configure on which serial port to run MAVLink.</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="MAV_2_FLOW_CTRL" recordSha256="09bb3e1cda9d6eda8ecb93bb2b50da5db1b6303aceddd4d396597f0dafc61adb" units="">
+      <english>This is used to force flow control on or off for the the mavlink instance. By default it is auto detected. Use when auto detection fails.</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_2_FORWARD" recordSha256="16bfec771573a48f17638b6282b247a871dd512d4aad8eaf8133aa4f1cff78b2" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the message is either broadcast or the target is not the autopilot. This allows for example a GCS to talk to a camera that is connected to the autopilot via MAVLink (on a different link than the GCS).</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_2_HL_FREQ" recordSha256="fad8f74c8ab2327b3d19599cd00fd35f40eee0a08b5151a68d85059a4798cb03" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the HIGH_LATENCY2 stream for instance 2, configured in iridium mode. This parameter has no effect if the instance mode is different from iridium.</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 2 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_2_MODE" recordSha256="0057027fde32dbce085516fb2efbffc2f3203619fb3326440a07714bed47612b" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the vehicle's attitude) and their sending rates.</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: uAvionix
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_2_RADIO_CTL" recordSha256="5ae84dd191613140bb1c967a636c5c2298e9d6859e82e4eb13a8dafa5cd04c9d" units="">
+      <english>If enabled, MAVLink messages will be throttled according to `txbuf` field reported by radio_status. Requires a radio to send the mavlink message RADIO_STATUS.</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_2_RATE" recordSha256="0c56b897c3d204a3eb830fada5043bf49473b07253ee5a96ee40c72dc049fd22" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec. If the configured streams exceed the maximum rate, the sending rate of each stream is automatically decreased. If this is set to 0 a value of half of the theoretical maximum bandwidth is used. This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on 8N1-configured links).</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_COMP_ID" recordSha256="66acac17b9dc18dc05e4243b59187b62bc9671caa559c6f0c666073fc744899c" units="">
+      <english>MAVLink component ID</english>
+      <chinese>MAVLink 组件 ID。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="MAV_HASH_CHK_EN" recordSha256="ba4abb3a49a823099dab18d2d977e52dd2df104ca34fdd9bcc2e1b1407d5e08c" units="">
+      <english>Disabling the parameter hash check functionality will make the mavlink instance stream parameters continuously.</english>
+      <chinese>关闭参数哈希校验后，MAVLink 实例将持续发送参数。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_HB_FORW_EN" recordSha256="0cb83b736e6c988328a21367def0eb706343bdc78b6ab449b33146c30670a85b" units="">
+      <english>The mavlink heartbeat message will not be forwarded if this parameter is set to 'disabled'. The main reason for disabling heartbeats to be forwarded is because they confuse dronekit.</english>
+      <chinese>设为禁用时不转发 MAVLink 心跳消息。关闭心跳转发主要用于避免 DroneKit 对转发的心跳产生误判。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_PROTO_VER" recordSha256="63f8f30ac2b2a5ce950f83dd6ff9079815935d7f0b76b6c2b5296a54b1d9833a" units="">
+      <english>MAVLink protocol version</english>
+      <chinese>MAVLink 协议版本。</chinese>
+      <options>0: Default to 1, switch to 2 if GCS sends version 2
+1: Always use version 1
+2: Always use version 2</options>
+    </param>
+    <param name="MAV_RADIO_TOUT" recordSha256="a9b570c390e57bd673b3f8e21e641b117657ce6b60db1a763a3fdb92bc887475" units="s">
+      <english>If the connected radio stops reporting RADIO_STATUS for a certain time, a warning is triggered and, if MAV_X_RADIO_CTL is enabled, the software-flow control is reset.</english>
+      <chinese>连接的数传电台停止上报 RADIO_STATUS 达到设定时长时会触发警告。若启用了 MAV_X_RADIO_CTL，同时重置软件流控。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="MAV_SIK_RADIO_ID" recordSha256="d68d85d237ca9cbca1fec0eaa643f4b994f70fbb9aa0a8d8b5c57f97262c71a3" units="">
+      <english>When non-zero the MAVLink app will attempt to configure the SiK radio to this ID and re-set the parameter to 0. If the value is negative it will reset the complete radio config to factory defaults. Only applies if this mavlink instance is going through a SiK radio</english>
+      <chinese>值非零时，MAVLink 应用会尝试将此 ID 配置到 SiK 数传电台，并将本参数恢复为 0。负值会将电台的全部配置恢复为出厂默认值。仅当此 MAVLink 实例使用 SiK 数传电台时有效。</chinese>
+      <options>-1 240</options>
+    </param>
+    <param name="MAV_SYS_ID" recordSha256="b6e5131fe4d28778dd268a47d80097a3f1dc36670a7b78a0d767862ea2e38978" units="">
+      <english>MAVLink system ID</english>
+      <chinese>MAVLink 系统 ID。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="SER_GPS1_BAUD" recordSha256="938a7c7571aaa9daf10c4a3fb18a98f8433ba86f63ee5509016e198072c2dc04" units="">
+      <english>Configure the Baudrate for the GPS 1 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置GPS 1 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_GPS2_BAUD" recordSha256="57695617151c1ed24b61ca4de8d1b9826fe84ce70b69eb2741988560dd9551ed" units="">
+      <english>Configure the Baudrate for the GPS 2 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置GPS 2 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL1_BAUD" recordSha256="2f61f65fee96e2fc2d8657ce87b8ba1447ffb7870072516c2c9572ac2609f681" units="">
+      <english>Configure the Baudrate for the TELEM 1 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置TELEM 1 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL2_BAUD" recordSha256="9bbfe5790a2863c9c42553b8c4d61a0400c3bc5cb22f708aaaf906d2aa31be42" units="">
+      <english>Configure the Baudrate for the TELEM 2 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置TELEM 2 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL3_BAUD" recordSha256="f943e8b2ab4477b86ddc967227067107d794f452d9f463803bb38631ace91ea0" units="">
+      <english>Configure the Baudrate for the TELEM 3 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置TELEM 3 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="TEL_BST_EN" recordSha256="79890869d0d2f68140539709d7e58fdd1772e81bbfef370b5b40d923c47b4bac" units="">
+      <english>If true, the FMU will try to connect to Blacksheep telemetry on start up</english>
+      <chinese>启用后，FMU 在启动时尝试连接 Blacksheep 遥测。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="TEL_FRSKY_CONFIG" recordSha256="4d04605e28b2deaf4d5466e0a8b71eb166e52b45651f69391cfcccf91021dba7" units="">
+      <english>Configure on which serial port to run FrSky Telemetry.</english>
+      <chinese>选择运行 FrSky 遥测的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="TEL_HOTT_CONFIG" recordSha256="4d8c2890158a129b4736497a3713c2d7da00752de9c5fcef374d3fa62789180c" units="">
+      <english>Configure on which serial port to run HoTT Telemetry.</english>
+      <chinese>选择运行 HoTT 遥测的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
     </param>
   </release>
   <release tag="v1.17.0" git="d6f12ad1c4f70ad3230afd7d86e971421e02fef4" target="px4_fmu-v6c_default" versionCode="17891583" vendorId="12677" productId="56" boardVersion="56" generalCrc="2178446244" parameterCrc="340718562" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.17.0/px4_fmu-v6c_default.px4" metadataSha256="8127425bb9b8d2a7f873661742f80633ba808270cc689eef0d0a57a1bd52ded8">
@@ -379,6 +3080,456 @@ The first flight is 0.</english>
       <chinese>RGB 状态指示灯的最大亮度。设为 0 时关闭指示灯，设为 1 时使用最高亮度。</chinese>
       <options />
     </param>
+    <param name="MAV_0_CONFIG" recordSha256="177348b1043c4904e06cee9a4cfd71f61e43c3c3ed74891da741a2f8bfad45b7" units="">
+      <english>Configure on which serial port to run MAVLink.</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="MAV_0_FLOW_CTRL" recordSha256="5fa79410c4bfec5207cb2f1ae6b1fcac91b688e307cbe9ddd57f64b8d6ce0a15" units="">
+      <english>This is used to force flow control on or off for the the mavlink
+instance. By default it is auto detected. Use when auto detection fails.</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_0_FORWARD" recordSha256="831088e79f8e6eed99ed0397d55f8c201b15e6dc91b48a0a4006507a062f934b" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the
+message is either broadcast or the target is not the autopilot.
+This allows for example a GCS to talk to a camera that is connected to the
+autopilot via MAVLink (on a different link than the GCS).</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_0_HL_FREQ" recordSha256="de83d2bc3b512c4dd928308515a9694512b202cc44ad9fab20daf359576db3fc" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the
+HIGH_LATENCY2 stream for instance 0, configured in iridium mode.
+This parameter has no effect if the instance mode is different from iridium.</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 0 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_0_MODE" recordSha256="8051c50715a4ec1c4e8d99b8ca511b3f5265a9cb1079b5e585fbb950b937382b" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the
+vehicle's attitude) and their sending rates.</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: uAvionix
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_0_RADIO_CTL" recordSha256="1bc8d4c8bafbc7839eac96f190335a47193f4c7b592ea6db065a3e69bc21afee" units="">
+      <english>If enabled, MAVLink messages will be throttled according to
+`txbuf` field reported by radio_status.
+Requires a radio to send the mavlink message RADIO_STATUS.</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_0_RATE" recordSha256="f97471859f228ce9f96e15aab566c4135964122e237a23ca4a336bd20a0061db" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec.
+If the configured streams exceed the maximum rate, the sending rate of
+each stream is automatically decreased.
+If this is set to 0 a value of half of the theoretical maximum bandwidth is used.
+This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on
+8N1-configured links).</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_1_CONFIG" recordSha256="bdd9c96d8d057c4a477be983ff5d453380f1b16003a4eabc2b7194365689a8a3" units="">
+      <english>Configure on which serial port to run MAVLink.</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="MAV_1_FLOW_CTRL" recordSha256="38fd062c81648243582b7c64be0eb84ea6a0e79919b27be50e18b3d5d0546d07" units="">
+      <english>This is used to force flow control on or off for the the mavlink
+instance. By default it is auto detected. Use when auto detection fails.</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_1_FORWARD" recordSha256="182c1281b20568df5503778a991363e4dee2cf047eb81a74ec308df22a6dccba" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the
+message is either broadcast or the target is not the autopilot.
+This allows for example a GCS to talk to a camera that is connected to the
+autopilot via MAVLink (on a different link than the GCS).</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_1_HL_FREQ" recordSha256="18795d96d7747fa5dcece97c5b97776ad1c413d14594bc183cfc4651dc4a229a" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the
+HIGH_LATENCY2 stream for instance 1, configured in iridium mode.
+This parameter has no effect if the instance mode is different from iridium.</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 1 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_1_MODE" recordSha256="f1a5d04642e73427728763a56f82125af09b8f6078d69f3e38e01c1f57dccd11" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the
+vehicle's attitude) and their sending rates.</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: uAvionix
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_1_RADIO_CTL" recordSha256="be8fc9c4ceabeff1805fd5f2c535a9c6a81bc705ac4979236dafec52f4b093f6" units="">
+      <english>If enabled, MAVLink messages will be throttled according to
+`txbuf` field reported by radio_status.
+Requires a radio to send the mavlink message RADIO_STATUS.</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_1_RATE" recordSha256="ace763cb50fcec26213262e1f7ed45e5126b039be5f785df5dbbe986d5320c32" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec.
+If the configured streams exceed the maximum rate, the sending rate of
+each stream is automatically decreased.
+If this is set to 0 a value of half of the theoretical maximum bandwidth is used.
+This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on
+8N1-configured links).</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_2_CONFIG" recordSha256="af4589c78abac128206b8b8424ba1beb31c9401f0d9b6d411a16c86a7e1a67c5" units="">
+      <english>Configure on which serial port to run MAVLink.</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="MAV_2_FLOW_CTRL" recordSha256="91f5742e72d707191af2c0dd16c2217055cb9db72c7da8269a0a1aa168bd33b5" units="">
+      <english>This is used to force flow control on or off for the the mavlink
+instance. By default it is auto detected. Use when auto detection fails.</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_2_FORWARD" recordSha256="3b696f0ad79e8d82a00454977157378ed3d0b3d528f0d988b377824c469a47d5" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the
+message is either broadcast or the target is not the autopilot.
+This allows for example a GCS to talk to a camera that is connected to the
+autopilot via MAVLink (on a different link than the GCS).</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_2_HL_FREQ" recordSha256="42789d094978e217d87016b869d6aa434fa3ad7ff499141c36338f0933ef5a68" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the
+HIGH_LATENCY2 stream for instance 2, configured in iridium mode.
+This parameter has no effect if the instance mode is different from iridium.</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 2 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_2_MODE" recordSha256="55ce69c41311dd4422f2fdf5b77c1e5eb5cc023fea12f83981fd71e417481e49" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the
+vehicle's attitude) and their sending rates.</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: uAvionix
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_2_RADIO_CTL" recordSha256="a2870d51cec5f1a3647a514466284bdd786782638cfab1bb9153e856aa5654f1" units="">
+      <english>If enabled, MAVLink messages will be throttled according to
+`txbuf` field reported by radio_status.
+Requires a radio to send the mavlink message RADIO_STATUS.</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_2_RATE" recordSha256="ddba7b59db3ddc2dc2a3c114b78cfcb12a79c5b261f049e55ff5ebd8aea0a1c4" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec.
+If the configured streams exceed the maximum rate, the sending rate of
+each stream is automatically decreased.
+If this is set to 0 a value of half of the theoretical maximum bandwidth is used.
+This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on
+8N1-configured links).</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_COMP_ID" recordSha256="66acac17b9dc18dc05e4243b59187b62bc9671caa559c6f0c666073fc744899c" units="">
+      <english>MAVLink component ID</english>
+      <chinese>MAVLink 组件 ID。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="MAV_HASH_CHK_EN" recordSha256="5cb9c479b7ce927f722fcde6fd7deecbf0b468a86c9b4580dc0bb4b1567b0cdc" units="">
+      <english>Disabling the parameter hash check functionality will make the mavlink instance
+stream parameters continuously.</english>
+      <chinese>关闭参数哈希校验后，MAVLink 实例将持续发送参数。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_HB_FORW_EN" recordSha256="31f92c79f6663e3957c79a57ab39020904bf5e526897d434a68071a3c01fcf7b" units="">
+      <english>The mavlink heartbeat message will not be forwarded if this parameter is set to 'disabled'.
+The main reason for disabling heartbeats to be forwarded is because they confuse dronekit.</english>
+      <chinese>设为禁用时不转发 MAVLink 心跳消息。关闭心跳转发主要用于避免 DroneKit 对转发的心跳产生误判。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_PROTO_VER" recordSha256="a0f96672d787c463475faa47a3bef8b3dad4ef3026bd10666b76e84bce0b0af7" units="">
+      <english>MAVLink protocol version</english>
+      <chinese>MAVLink 协议版本。</chinese>
+      <options>1: Version 1 with auto-upgrade to v2 if detected
+2: Version 2</options>
+    </param>
+    <param name="MAV_RADIO_TOUT" recordSha256="54c1f9e44a72788c365b5095257891ef337d834af3a01b0995fc33dc3cbbaa9d" units="s">
+      <english>If the connected radio stops reporting RADIO_STATUS for a certain time,
+a warning is triggered and, if MAV_X_RADIO_CTL is enabled, the software-flow
+control is reset.</english>
+      <chinese>连接的数传电台停止上报 RADIO_STATUS 达到设定时长时会触发警告。若启用了 MAV_X_RADIO_CTL，同时重置软件流控。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="MAV_SIK_RADIO_ID" recordSha256="93945bd9c78308423ff16f7341e433908f370dde292d19a6577d1cdd7698bab4" units="">
+      <english>When non-zero the MAVLink app will attempt to configure the
+SiK radio to this ID and re-set the parameter to 0. If the value
+is negative it will reset the complete radio config to
+factory defaults. Only applies if this mavlink instance is going through a SiK radio</english>
+      <chinese>值非零时，MAVLink 应用会尝试将此 ID 配置到 SiK 数传电台，并将本参数恢复为 0。负值会将电台的全部配置恢复为出厂默认值。仅当此 MAVLink 实例使用 SiK 数传电台时有效。</chinese>
+      <options>-1 240</options>
+    </param>
+    <param name="MAV_SYS_ID" recordSha256="b6e5131fe4d28778dd268a47d80097a3f1dc36670a7b78a0d767862ea2e38978" units="">
+      <english>MAVLink system ID</english>
+      <chinese>MAVLink 系统 ID。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="MAV_S_FORWARD" recordSha256="4eb3e0493db325a50c348ec6411c2dbc7dfa45a28169360d2c2d826a0c2ad44a" units="">
+      <english>TELEM2 on Skynode only.</english>
+      <chinese>仅适用于 Skynode 上的 TELEM2。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_S_MODE" recordSha256="46c003090db599465dd63a1636f6b4ced266f243271dbf9d8eeea487eb31f138" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the
+vehicle's attitude) and their sending rates.</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。</chinese>
+      <options>0: Normal
+2: Onboard
+5: Config
+7: Minimal
+11: Onboard Low Bandwidth
+13: Low Bandwidth</options>
+    </param>
+    <param name="SER_GPS1_BAUD" recordSha256="9903b8c428ffe87ac10862d9487e51e6dc5d1a30266589b7e64405e55ea25301" units="">
+      <english>Configure the Baudrate for the GPS 1 Serial Port.
+Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置GPS 1 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_GPS2_BAUD" recordSha256="3914689bfb1e2c63fa077ac8b003f297cd0a9e92d5c62ac65ff8499db1a3c4b0" units="">
+      <english>Configure the Baudrate for the GPS 2 Serial Port.
+Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置GPS 2 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL1_BAUD" recordSha256="54e8adee7098166376ed35ff856378db316b51279948f8060e0c8815484b09c5" units="">
+      <english>Configure the Baudrate for the TELEM 1 Serial Port.
+Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置TELEM 1 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL2_BAUD" recordSha256="4483faeb959c3e931eb0412cf12a5cd75e15d499bd9f42c25fd9360ce375db1c" units="">
+      <english>Configure the Baudrate for the TELEM 2 Serial Port.
+Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置TELEM 2 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL3_BAUD" recordSha256="f20710c7449074ea84a011ca968b5f15ee96876de0947c48f014c334531d1920" units="">
+      <english>Configure the Baudrate for the TELEM 3 Serial Port.
+Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置TELEM 3 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="TEL_BST_EN" recordSha256="79890869d0d2f68140539709d7e58fdd1772e81bbfef370b5b40d923c47b4bac" units="">
+      <english>If true, the FMU will try to connect to Blacksheep telemetry on start up</english>
+      <chinese>启用后，FMU 在启动时尝试连接 Blacksheep 遥测。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="TEL_FRSKY_CONFIG" recordSha256="4d04605e28b2deaf4d5466e0a8b71eb166e52b45651f69391cfcccf91021dba7" units="">
+      <english>Configure on which serial port to run FrSky Telemetry.</english>
+      <chinese>选择运行 FrSky 遥测的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="TEL_HOTT_CONFIG" recordSha256="4d8c2890158a129b4736497a3713c2d7da00752de9c5fcef374d3fa62789180c" units="">
+      <english>Configure on which serial port to run HoTT Telemetry.</english>
+      <chinese>选择运行 HoTT 遥测的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
   </release>
   <release tag="v1.16.2" git="54f0455ffcd755534539a7cf33a09a20bf71d29d" target="px4_fmu-v6c_default" versionCode="17826559" vendorId="12677" productId="56" boardVersion="56" generalCrc="1348826035" parameterCrc="3124866315" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.2/px4_fmu-v6c_default.px4" metadataSha256="aae550f5ac41a265fd1c3538942475ddb9d892bcc32d0d935a1d8cb583368481">
     <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
@@ -430,6 +3581,386 @@ The first flight is 0.</english>
       <chinese>RGB 状态指示灯的最大亮度。设为 0 时关闭指示灯，设为 1 时使用最高亮度。</chinese>
       <options />
     </param>
+    <param name="MAV_0_CONFIG" recordSha256="177348b1043c4904e06cee9a4cfd71f61e43c3c3ed74891da741a2f8bfad45b7" units="">
+      <english>Configure on which serial port to run MAVLink.</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="MAV_0_FLOW_CTRL" recordSha256="8356569ec2bcf6ac65059bd883bbf5d8fbc53265bfe260b4c4e94b4aa881f9d4" units="">
+      <english>This is used to force flow control on or off for the the mavlink instance. By default it is auto detected. Use when auto detection fails.</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_0_FORWARD" recordSha256="f8fab7199e2c18b39bd3362d0f8b8abdbd3e46d2fc025ed3f8ee8bdd0b95a91a" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the message is either broadcast or the target is not the autopilot. This allows for example a GCS to talk to a camera that is connected to the autopilot via MAVLink (on a different link than the GCS).</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_0_HL_FREQ" recordSha256="6458997dac85300d0cd1649c1a716a7e84e277037b72020b7e93c9c09366afac" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the HIGH_LATENCY2 stream for instance 0, configured in iridium mode. This parameter has no effect if the instance mode is different from iridium.</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 0 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_0_MODE" recordSha256="62a0d1a8c9ea76d1a7a50ee0b2c06182f3599be9f00faa8840828ed48cf6508f" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the vehicle's attitude) and their sending rates.</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: uAvionix
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_0_RADIO_CTL" recordSha256="a09c860d19bcc89af7f6557a8a95376a158070905cc710c8ccdaf5b5d6aafe5b" units="">
+      <english>If enabled, MAVLink messages will be throttled according to `txbuf` field reported by radio_status. Requires a radio to send the mavlink message RADIO_STATUS.</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_0_RATE" recordSha256="5cbe5095f6c37e6c9d7f5ce682ea3b209d35051d329e38d85b9322f8fdd67d52" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec. If the configured streams exceed the maximum rate, the sending rate of each stream is automatically decreased. If this is set to 0 a value of half of the theoretical maximum bandwidth is used. This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on 8N1-configured links).</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_1_CONFIG" recordSha256="bdd9c96d8d057c4a477be983ff5d453380f1b16003a4eabc2b7194365689a8a3" units="">
+      <english>Configure on which serial port to run MAVLink.</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="MAV_1_FLOW_CTRL" recordSha256="5d70397c130b3a2e11e733f4475849d998e6ee4d94cab366e54d7ec58dec71c0" units="">
+      <english>This is used to force flow control on or off for the the mavlink instance. By default it is auto detected. Use when auto detection fails.</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_1_FORWARD" recordSha256="a11d9a34a8854bc618f8eab30c68c7f3676887746e4e9b7c023e3b97ddaf65c4" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the message is either broadcast or the target is not the autopilot. This allows for example a GCS to talk to a camera that is connected to the autopilot via MAVLink (on a different link than the GCS).</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_1_HL_FREQ" recordSha256="69116edfb60d608c633758b01589025c9af1a20854b0908aa559e645b7ca8bf0" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the HIGH_LATENCY2 stream for instance 1, configured in iridium mode. This parameter has no effect if the instance mode is different from iridium.</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 1 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_1_MODE" recordSha256="f4de7f82064ec8bb47e2d4fb97423512ea460a7700013e7a5563a0cc1518f2dd" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the vehicle's attitude) and their sending rates.</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: uAvionix
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_1_RADIO_CTL" recordSha256="b9ea5faf2c095f6a4691c5cd1c71008fc33ae35e46b31575871335f4be6b29ca" units="">
+      <english>If enabled, MAVLink messages will be throttled according to `txbuf` field reported by radio_status. Requires a radio to send the mavlink message RADIO_STATUS.</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_1_RATE" recordSha256="c0d4a624acc0fa23194ff5e9b8f70f117dcdd4aaa303487be2daf9bbb99eea82" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec. If the configured streams exceed the maximum rate, the sending rate of each stream is automatically decreased. If this is set to 0 a value of half of the theoretical maximum bandwidth is used. This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on 8N1-configured links).</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_2_CONFIG" recordSha256="af4589c78abac128206b8b8424ba1beb31c9401f0d9b6d411a16c86a7e1a67c5" units="">
+      <english>Configure on which serial port to run MAVLink.</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="MAV_2_FLOW_CTRL" recordSha256="09bb3e1cda9d6eda8ecb93bb2b50da5db1b6303aceddd4d396597f0dafc61adb" units="">
+      <english>This is used to force flow control on or off for the the mavlink instance. By default it is auto detected. Use when auto detection fails.</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_2_FORWARD" recordSha256="16bfec771573a48f17638b6282b247a871dd512d4aad8eaf8133aa4f1cff78b2" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the message is either broadcast or the target is not the autopilot. This allows for example a GCS to talk to a camera that is connected to the autopilot via MAVLink (on a different link than the GCS).</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_2_HL_FREQ" recordSha256="fad8f74c8ab2327b3d19599cd00fd35f40eee0a08b5151a68d85059a4798cb03" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the HIGH_LATENCY2 stream for instance 2, configured in iridium mode. This parameter has no effect if the instance mode is different from iridium.</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 2 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_2_MODE" recordSha256="0057027fde32dbce085516fb2efbffc2f3203619fb3326440a07714bed47612b" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the vehicle's attitude) and their sending rates.</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: uAvionix
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_2_RADIO_CTL" recordSha256="5ae84dd191613140bb1c967a636c5c2298e9d6859e82e4eb13a8dafa5cd04c9d" units="">
+      <english>If enabled, MAVLink messages will be throttled according to `txbuf` field reported by radio_status. Requires a radio to send the mavlink message RADIO_STATUS.</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_2_RATE" recordSha256="0c56b897c3d204a3eb830fada5043bf49473b07253ee5a96ee40c72dc049fd22" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec. If the configured streams exceed the maximum rate, the sending rate of each stream is automatically decreased. If this is set to 0 a value of half of the theoretical maximum bandwidth is used. This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on 8N1-configured links).</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_COMP_ID" recordSha256="66acac17b9dc18dc05e4243b59187b62bc9671caa559c6f0c666073fc744899c" units="">
+      <english>MAVLink component ID</english>
+      <chinese>MAVLink 组件 ID。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="MAV_HASH_CHK_EN" recordSha256="ba4abb3a49a823099dab18d2d977e52dd2df104ca34fdd9bcc2e1b1407d5e08c" units="">
+      <english>Disabling the parameter hash check functionality will make the mavlink instance stream parameters continuously.</english>
+      <chinese>关闭参数哈希校验后，MAVLink 实例将持续发送参数。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_HB_FORW_EN" recordSha256="0cb83b736e6c988328a21367def0eb706343bdc78b6ab449b33146c30670a85b" units="">
+      <english>The mavlink heartbeat message will not be forwarded if this parameter is set to 'disabled'. The main reason for disabling heartbeats to be forwarded is because they confuse dronekit.</english>
+      <chinese>设为禁用时不转发 MAVLink 心跳消息。关闭心跳转发主要用于避免 DroneKit 对转发的心跳产生误判。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_PROTO_VER" recordSha256="63f8f30ac2b2a5ce950f83dd6ff9079815935d7f0b76b6c2b5296a54b1d9833a" units="">
+      <english>MAVLink protocol version</english>
+      <chinese>MAVLink 协议版本。</chinese>
+      <options>0: Default to 1, switch to 2 if GCS sends version 2
+1: Always use version 1
+2: Always use version 2</options>
+    </param>
+    <param name="MAV_RADIO_TOUT" recordSha256="a9b570c390e57bd673b3f8e21e641b117657ce6b60db1a763a3fdb92bc887475" units="s">
+      <english>If the connected radio stops reporting RADIO_STATUS for a certain time, a warning is triggered and, if MAV_X_RADIO_CTL is enabled, the software-flow control is reset.</english>
+      <chinese>连接的数传电台停止上报 RADIO_STATUS 达到设定时长时会触发警告。若启用了 MAV_X_RADIO_CTL，同时重置软件流控。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="MAV_SIK_RADIO_ID" recordSha256="d68d85d237ca9cbca1fec0eaa643f4b994f70fbb9aa0a8d8b5c57f97262c71a3" units="">
+      <english>When non-zero the MAVLink app will attempt to configure the SiK radio to this ID and re-set the parameter to 0. If the value is negative it will reset the complete radio config to factory defaults. Only applies if this mavlink instance is going through a SiK radio</english>
+      <chinese>值非零时，MAVLink 应用会尝试将此 ID 配置到 SiK 数传电台，并将本参数恢复为 0。负值会将电台的全部配置恢复为出厂默认值。仅当此 MAVLink 实例使用 SiK 数传电台时有效。</chinese>
+      <options>-1 240</options>
+    </param>
+    <param name="MAV_SYS_ID" recordSha256="b6e5131fe4d28778dd268a47d80097a3f1dc36670a7b78a0d767862ea2e38978" units="">
+      <english>MAVLink system ID</english>
+      <chinese>MAVLink 系统 ID。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="SER_GPS1_BAUD" recordSha256="938a7c7571aaa9daf10c4a3fb18a98f8433ba86f63ee5509016e198072c2dc04" units="">
+      <english>Configure the Baudrate for the GPS 1 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置GPS 1 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_GPS2_BAUD" recordSha256="57695617151c1ed24b61ca4de8d1b9826fe84ce70b69eb2741988560dd9551ed" units="">
+      <english>Configure the Baudrate for the GPS 2 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置GPS 2 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL1_BAUD" recordSha256="2f61f65fee96e2fc2d8657ce87b8ba1447ffb7870072516c2c9572ac2609f681" units="">
+      <english>Configure the Baudrate for the TELEM 1 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置TELEM 1 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL2_BAUD" recordSha256="9bbfe5790a2863c9c42553b8c4d61a0400c3bc5cb22f708aaaf906d2aa31be42" units="">
+      <english>Configure the Baudrate for the TELEM 2 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置TELEM 2 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL3_BAUD" recordSha256="f943e8b2ab4477b86ddc967227067107d794f452d9f463803bb38631ace91ea0" units="">
+      <english>Configure the Baudrate for the TELEM 3 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置TELEM 3 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="TEL_BST_EN" recordSha256="79890869d0d2f68140539709d7e58fdd1772e81bbfef370b5b40d923c47b4bac" units="">
+      <english>If true, the FMU will try to connect to Blacksheep telemetry on start up</english>
+      <chinese>启用后，FMU 在启动时尝试连接 Blacksheep 遥测。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="TEL_FRSKY_CONFIG" recordSha256="4d04605e28b2deaf4d5466e0a8b71eb166e52b45651f69391cfcccf91021dba7" units="">
+      <english>Configure on which serial port to run FrSky Telemetry.</english>
+      <chinese>选择运行 FrSky 遥测的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
+    <param name="TEL_HOTT_CONFIG" recordSha256="4d8c2890158a129b4736497a3713c2d7da00752de9c5fcef374d3fa62789180c" units="">
+      <english>Configure on which serial port to run HoTT Telemetry.</english>
+      <chinese>选择运行 HoTT 遥测的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2</options>
+    </param>
   </release>
   <release tag="v1.16.2" git="54f0455ffcd755534539a7cf33a09a20bf71d29d" target="px4_fmu-v6x_default" versionCode="17826559" vendorId="12677" productId="53" boardVersion="53" generalCrc="2464412558" parameterCrc="3642004195" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.16.2/px4_fmu-v6x_default.px4" metadataSha256="d62b945690588f361296b95161b76f3929360a2dd7cd65164bd1db85b8095347">
     <param name="SDLOG_BOOT_BAT" recordSha256="146d95ac26b3c8749c7ac1acd3f000e41ad2cb954656d08169b81fd5712b539d" units="">
@@ -480,6 +4011,458 @@ The first flight is 0.</english>
       <english>Set to 0 to disable, 1 for maximum brightness</english>
       <chinese>RGB 状态指示灯的最大亮度。设为 0 时关闭指示灯，设为 1 时使用最高亮度。</chinese>
       <options />
+    </param>
+    <param name="MAV_0_BROADCAST" recordSha256="8be4dd6b187c73ff44b4bb8d3a25fb762bd3e492bc381c339390c38b9f5e08c2" units="">
+      <english>This allows a ground control station to automatically find the drone on the local network.</english>
+      <chinese>允许地面站在本地网络自动发现飞行器。</chinese>
+      <options>0: Never broadcast
+1: Always broadcast
+2: Only multicast</options>
+    </param>
+    <param name="MAV_0_CONFIG" recordSha256="27060727eab80fb9cdf1a4cb080f441ae7ba859ca461d4239133de0f6cdf8614" units="">
+      <english>Configure on which serial port to run MAVLink.</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2
+1000: Ethernet</options>
+    </param>
+    <param name="MAV_0_FLOW_CTRL" recordSha256="8356569ec2bcf6ac65059bd883bbf5d8fbc53265bfe260b4c4e94b4aa881f9d4" units="">
+      <english>This is used to force flow control on or off for the the mavlink instance. By default it is auto detected. Use when auto detection fails.</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_0_FORWARD" recordSha256="f8fab7199e2c18b39bd3362d0f8b8abdbd3e46d2fc025ed3f8ee8bdd0b95a91a" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the message is either broadcast or the target is not the autopilot. This allows for example a GCS to talk to a camera that is connected to the autopilot via MAVLink (on a different link than the GCS).</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_0_HL_FREQ" recordSha256="6458997dac85300d0cd1649c1a716a7e84e277037b72020b7e93c9c09366afac" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the HIGH_LATENCY2 stream for instance 0, configured in iridium mode. This parameter has no effect if the instance mode is different from iridium.</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 0 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_0_MODE" recordSha256="62a0d1a8c9ea76d1a7a50ee0b2c06182f3599be9f00faa8840828ed48cf6508f" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the vehicle's attitude) and their sending rates.</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: uAvionix
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_0_RADIO_CTL" recordSha256="a09c860d19bcc89af7f6557a8a95376a158070905cc710c8ccdaf5b5d6aafe5b" units="">
+      <english>If enabled, MAVLink messages will be throttled according to `txbuf` field reported by radio_status. Requires a radio to send the mavlink message RADIO_STATUS.</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_0_RATE" recordSha256="5cbe5095f6c37e6c9d7f5ce682ea3b209d35051d329e38d85b9322f8fdd67d52" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec. If the configured streams exceed the maximum rate, the sending rate of each stream is automatically decreased. If this is set to 0 a value of half of the theoretical maximum bandwidth is used. This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on 8N1-configured links).</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_0_REMOTE_PRT" recordSha256="10c2671ea15498c8c3c1bea41c28c9e64f00259af79a7273e914c97e9e34c743" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 0, selected remote port will be set and used in MAVLink instance 0.</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 0 的连接配置时，该实例使用所设的远端端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_0_UDP_PRT" recordSha256="b0906b2264035127628f6eb1b8d9190c8cde665b8ad82438e5c87cabc2210c26" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 0, selected udp port will be set and used in MAVLink instance 0.</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 0 的连接配置时，该实例使用所设的UDP 端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_1_BROADCAST" recordSha256="c6f062bff83b66954165743001a871c4c8bba6e0cb467200a4236473fa382d97" units="">
+      <english>This allows a ground control station to automatically find the drone on the local network.</english>
+      <chinese>允许地面站在本地网络自动发现飞行器。</chinese>
+      <options>0: Never broadcast
+1: Always broadcast
+2: Only multicast</options>
+    </param>
+    <param name="MAV_1_CONFIG" recordSha256="b1902ce0e02fe76955b981e471960c5f050e365526b067999fa8fc31e67f1be6" units="">
+      <english>Configure on which serial port to run MAVLink.</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2
+1000: Ethernet</options>
+    </param>
+    <param name="MAV_1_FLOW_CTRL" recordSha256="5d70397c130b3a2e11e733f4475849d998e6ee4d94cab366e54d7ec58dec71c0" units="">
+      <english>This is used to force flow control on or off for the the mavlink instance. By default it is auto detected. Use when auto detection fails.</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_1_FORWARD" recordSha256="a11d9a34a8854bc618f8eab30c68c7f3676887746e4e9b7c023e3b97ddaf65c4" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the message is either broadcast or the target is not the autopilot. This allows for example a GCS to talk to a camera that is connected to the autopilot via MAVLink (on a different link than the GCS).</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_1_HL_FREQ" recordSha256="69116edfb60d608c633758b01589025c9af1a20854b0908aa559e645b7ca8bf0" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the HIGH_LATENCY2 stream for instance 1, configured in iridium mode. This parameter has no effect if the instance mode is different from iridium.</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 1 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_1_MODE" recordSha256="f4de7f82064ec8bb47e2d4fb97423512ea460a7700013e7a5563a0cc1518f2dd" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the vehicle's attitude) and their sending rates.</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: uAvionix
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_1_RADIO_CTL" recordSha256="b9ea5faf2c095f6a4691c5cd1c71008fc33ae35e46b31575871335f4be6b29ca" units="">
+      <english>If enabled, MAVLink messages will be throttled according to `txbuf` field reported by radio_status. Requires a radio to send the mavlink message RADIO_STATUS.</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_1_RATE" recordSha256="c0d4a624acc0fa23194ff5e9b8f70f117dcdd4aaa303487be2daf9bbb99eea82" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec. If the configured streams exceed the maximum rate, the sending rate of each stream is automatically decreased. If this is set to 0 a value of half of the theoretical maximum bandwidth is used. This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on 8N1-configured links).</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_1_REMOTE_PRT" recordSha256="b1bd22d123debafc8f60ec371dd3e329706b36165d84b47940640da11158be34" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 1, selected remote port will be set and used in MAVLink instance 1.</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 1 的连接配置时，该实例使用所设的远端端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_1_UDP_PRT" recordSha256="d5f10cb306e1ede0bb8144cab5758f688a8d3c5e981ebea95094184c93f72a1e" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 1, selected udp port will be set and used in MAVLink instance 1.</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 1 的连接配置时，该实例使用所设的UDP 端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_2_BROADCAST" recordSha256="bb07d85fe5448f3ba689ffdb7a109546c78034d40a6d8c72f857f9de2eba2f81" units="">
+      <english>This allows a ground control station to automatically find the drone on the local network.</english>
+      <chinese>允许地面站在本地网络自动发现飞行器。</chinese>
+      <options>0: Never broadcast
+1: Always broadcast
+2: Only multicast</options>
+    </param>
+    <param name="MAV_2_CONFIG" recordSha256="fd49cd1f41422c8af492913ef358453a012fd80e0b9b4334f075691cd6c7da93" units="">
+      <english>Configure on which serial port to run MAVLink.</english>
+      <chinese>选择运行 MAVLink 的串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2
+1000: Ethernet</options>
+    </param>
+    <param name="MAV_2_FLOW_CTRL" recordSha256="09bb3e1cda9d6eda8ecb93bb2b50da5db1b6303aceddd4d396597f0dafc61adb" units="">
+      <english>This is used to force flow control on or off for the the mavlink instance. By default it is auto detected. Use when auto detection fails.</english>
+      <chinese>为该 MAVLink 实例强制启用或关闭流控。默认自动检测，自动检测失效时可用此设置。</chinese>
+      <options>0: Force off
+1: Force on
+2: Auto-detected</options>
+    </param>
+    <param name="MAV_2_FORWARD" recordSha256="16bfec771573a48f17638b6282b247a871dd512d4aad8eaf8133aa4f1cff78b2" units="">
+      <english>If enabled, forward incoming MAVLink messages to other MAVLink ports if the message is either broadcast or the target is not the autopilot. This allows for example a GCS to talk to a camera that is connected to the autopilot via MAVLink (on a different link than the GCS).</english>
+      <chinese>启用后，若收到的 MAVLink 消息为广播消息或目标不是飞控，则转发到其他 MAVLink 端口。例如，地面站可以与通过另一条 MAVLink 链路接到飞控的摄像机通信。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_2_HL_FREQ" recordSha256="fad8f74c8ab2327b3d19599cd00fd35f40eee0a08b5151a68d85059a4798cb03" units="Hz">
+      <english>Positive real value that configures the transmission frequency of the HIGH_LATENCY2 stream for instance 2, configured in iridium mode. This parameter has no effect if the instance mode is different from iridium.</english>
+      <chinese>设置 Iridium 模式下 MAVLink 实例 2 的 HIGH_LATENCY2 消息流发送频率。值为正实数；该实例使用其他模式时，此参数无效。</chinese>
+      <options>0.0 50.0</options>
+    </param>
+    <param name="MAV_2_MODE" recordSha256="0057027fde32dbce085516fb2efbffc2f3203619fb3326440a07714bed47612b" units="">
+      <english>The MAVLink Mode defines the set of streamed messages (for example the vehicle's attitude) and their sending rates.</english>
+      <chinese>MAVLink 模式决定发送哪些消息流（例如飞行器姿态）以及各消息流的发送速率。</chinese>
+      <options>0: Normal
+1: Custom
+2: Onboard
+3: OSD
+4: Magic
+5: Config
+7: Minimal
+8: External Vision
+10: Gimbal
+11: Onboard Low Bandwidth
+12: uAvionix
+13: Low Bandwidth</options>
+    </param>
+    <param name="MAV_2_RADIO_CTL" recordSha256="5ae84dd191613140bb1c967a636c5c2298e9d6859e82e4eb13a8dafa5cd04c9d" units="">
+      <english>If enabled, MAVLink messages will be throttled according to `txbuf` field reported by radio_status. Requires a radio to send the mavlink message RADIO_STATUS.</english>
+      <chinese>启用后，根据数传电台上报的 txbuf 字段限制 MAVLink 消息发送速率。数传电台须发送 MAVLink RADIO_STATUS 消息。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_2_RATE" recordSha256="0c56b897c3d204a3eb830fada5043bf49473b07253ee5a96ee40c72dc049fd22" units="B/s">
+      <english>Configure the maximum sending rate for the MAVLink streams in Bytes/sec. If the configured streams exceed the maximum rate, the sending rate of each stream is automatically decreased. If this is set to 0 a value of half of the theoretical maximum bandwidth is used. This corresponds to baudrate/20 Bytes/s (baudrate/10 = maximum data rate on 8N1-configured links).</english>
+      <chinese>设置 MAVLink 消息流的最大发送速率，单位为字节/秒。配置的消息流总速率超过上限时，各消息流会自动降速。设为 0 时使用理论最大带宽的一半，即波特率/20 字节/秒。8N1 链路的最大数据速率为波特率/10 字节/秒。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="MAV_2_REMOTE_PRT" recordSha256="6c8e9c9a9ed6c6138cb0d6109d300f1f4ffe7294247c94020dc0c51f84116980" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 2, selected remote port will be set and used in MAVLink instance 2.</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 2 的连接配置时，该实例使用所设的远端端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_2_UDP_PRT" recordSha256="1a84dcd160f66b2777b7053d0cbb0e72e337134106b7c8bf4b63d783004cb5a1" units="">
+      <english>If ethernet enabled and selected as configuration for MAVLink instance 2, selected udp port will be set and used in MAVLink instance 2.</english>
+      <chinese>当以太网已启用且用作 MAVLink 实例 2 的连接配置时，该实例使用所设的UDP 端口。</chinese>
+      <options />
+    </param>
+    <param name="MAV_COMP_ID" recordSha256="66acac17b9dc18dc05e4243b59187b62bc9671caa559c6f0c666073fc744899c" units="">
+      <english>MAVLink component ID</english>
+      <chinese>MAVLink 组件 ID。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="MAV_HASH_CHK_EN" recordSha256="ba4abb3a49a823099dab18d2d977e52dd2df104ca34fdd9bcc2e1b1407d5e08c" units="">
+      <english>Disabling the parameter hash check functionality will make the mavlink instance stream parameters continuously.</english>
+      <chinese>关闭参数哈希校验后，MAVLink 实例将持续发送参数。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_HB_FORW_EN" recordSha256="0cb83b736e6c988328a21367def0eb706343bdc78b6ab449b33146c30670a85b" units="">
+      <english>The mavlink heartbeat message will not be forwarded if this parameter is set to 'disabled'. The main reason for disabling heartbeats to be forwarded is because they confuse dronekit.</english>
+      <chinese>设为禁用时不转发 MAVLink 心跳消息。关闭心跳转发主要用于避免 DroneKit 对转发的心跳产生误判。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="MAV_PROTO_VER" recordSha256="63f8f30ac2b2a5ce950f83dd6ff9079815935d7f0b76b6c2b5296a54b1d9833a" units="">
+      <english>MAVLink protocol version</english>
+      <chinese>MAVLink 协议版本。</chinese>
+      <options>0: Default to 1, switch to 2 if GCS sends version 2
+1: Always use version 1
+2: Always use version 2</options>
+    </param>
+    <param name="MAV_RADIO_TOUT" recordSha256="a9b570c390e57bd673b3f8e21e641b117657ce6b60db1a763a3fdb92bc887475" units="s">
+      <english>If the connected radio stops reporting RADIO_STATUS for a certain time, a warning is triggered and, if MAV_X_RADIO_CTL is enabled, the software-flow control is reset.</english>
+      <chinese>连接的数传电台停止上报 RADIO_STATUS 达到设定时长时会触发警告。若启用了 MAV_X_RADIO_CTL，同时重置软件流控。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="MAV_SIK_RADIO_ID" recordSha256="d68d85d237ca9cbca1fec0eaa643f4b994f70fbb9aa0a8d8b5c57f97262c71a3" units="">
+      <english>When non-zero the MAVLink app will attempt to configure the SiK radio to this ID and re-set the parameter to 0. If the value is negative it will reset the complete radio config to factory defaults. Only applies if this mavlink instance is going through a SiK radio</english>
+      <chinese>值非零时，MAVLink 应用会尝试将此 ID 配置到 SiK 数传电台，并将本参数恢复为 0。负值会将电台的全部配置恢复为出厂默认值。仅当此 MAVLink 实例使用 SiK 数传电台时有效。</chinese>
+      <options>-1 240</options>
+    </param>
+    <param name="MAV_SYS_ID" recordSha256="b6e5131fe4d28778dd268a47d80097a3f1dc36670a7b78a0d767862ea2e38978" units="">
+      <english>MAVLink system ID</english>
+      <chinese>MAVLink 系统 ID。</chinese>
+      <options>1 250</options>
+    </param>
+    <param name="RC_PORT_CONFIG" recordSha256="f59c1bf2154154b1fbbef86d90281a5b083a340508ab65d419a7596770daefe0" units="">
+      <english>Configure on which serial port to run RC Input Driver. Setting this to 'Disabled' will use a board-specific default port for RC input.</english>
+      <chinese>选择运行遥控输入驱动的串口。设为禁用时，遥控输入使用板卡预设的默认串口。</chinese>
+      <options>0: Disabled
+101: TELEM 1
+102: TELEM 2
+103: TELEM 3
+201: GPS 1
+202: GPS 2
+401: EXT2</options>
+    </param>
+    <param name="SER_EXT2_BAUD" recordSha256="91eee726b7af31c674d6d3f490d9dc1bf83544f76efdfc50e1c01442aca72848" units="">
+      <english>Configure the Baudrate for the EXT2 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置EXT2 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_GPS1_BAUD" recordSha256="938a7c7571aaa9daf10c4a3fb18a98f8433ba86f63ee5509016e198072c2dc04" units="">
+      <english>Configure the Baudrate for the GPS 1 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置GPS 1 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_GPS2_BAUD" recordSha256="57695617151c1ed24b61ca4de8d1b9826fe84ce70b69eb2741988560dd9551ed" units="">
+      <english>Configure the Baudrate for the GPS 2 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置GPS 2 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL1_BAUD" recordSha256="2f61f65fee96e2fc2d8657ce87b8ba1447ffb7870072516c2c9572ac2609f681" units="">
+      <english>Configure the Baudrate for the TELEM 1 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置TELEM 1 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL2_BAUD" recordSha256="9bbfe5790a2863c9c42553b8c4d61a0400c3bc5cb22f708aaaf906d2aa31be42" units="">
+      <english>Configure the Baudrate for the TELEM 2 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置TELEM 2 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
+    </param>
+    <param name="SER_TEL3_BAUD" recordSha256="f943e8b2ab4477b86ddc967227067107d794f452d9f463803bb38631ace91ea0" units="">
+      <english>Configure the Baudrate for the TELEM 3 Serial Port. Note: certain drivers such as the GPS can determine the Baudrate automatically.</english>
+      <chinese>设置TELEM 3 串口的波特率。GPS 等部分驱动可自动识别波特率。</chinese>
+      <options>0: Auto
+50: 50 8N1
+75: 75 8N1
+110: 110 8N1
+134: 134 8N1
+150: 150 8N1
+200: 200 8N1
+300: 300 8N1
+600: 600 8N1
+1200: 1200 8N1
+1800: 1800 8N1
+2400: 2400 8N1
+4800: 4800 8N1
+9600: 9600 8N1
+19200: 19200 8N1
+38400: 38400 8N1
+57600: 57600 8N1
+115200: 115200 8N1
+230400: 230400 8N1
+460800: 460800 8N1
+500000: 500000 8N1
+921600: 921600 8N1
+1000000: 1000000 8N1
+1500000: 1500000 8N1
+2000000: 2000000 8N1
+3000000: 3000000 8N1</options>
     </param>
   </release>
 </px4ParameterDescriptions>

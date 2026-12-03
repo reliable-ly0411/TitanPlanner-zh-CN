@@ -3851,6 +3851,14 @@ internal static class Program
             var utc = release.Present("SDLOG_UTC_OFFSET", true);
             Check(utc.Units == "min" && utc.Options == "-1000 1000",
                 "logging UTC offset retains the official unit and range on both boards");
+            var rate = release.Present("MAV_0_RATE", true);
+            var baud = release.Present("SER_TEL1_BAUD", true);
+            Check(rate.Units == "B/s" && rate.Options == "Min: 0" && rate.SearchText.Contains("最大发送速率") &&
+                rate.Description.StartsWith(release.Present("MAV_0_RATE", false).Description, StringComparison.Ordinal),
+                "MAVLink rate exposes Chinese search and preserves the official B/s unit and minimum");
+            Check(baud.SearchText.Contains("波特率") && baud.Options.StartsWith("0: Auto\n50: 50 8N1", StringComparison.Ordinal) &&
+                release.Present("MAV_FWDEXTSP", true) == null,
+                "serial help preserves native option order and leaves external setpoint forwarding outside this batch");
             if (item.Item1 == "v1.16.0" || item.Item1 == "v1.16.2")
             {
                 Check(release.Present("SDLOG_MODE", true).SearchText.Contains("在上锁时停止") &&
