@@ -3833,6 +3833,10 @@
     <value>拒绝解锁：正在校准</value>
     <comment>"Arming denied: calibrating\t"</comment>
   </data>
+  <data name="2731c7371f8b09a912bf41e8eb548c200968a5625a23dc7db3eddf2c98f0fea6" xml:space="preserve">
+    <value>拒绝解锁：油门过高</value>
+    <comment>"Arming denied: high throttle"</comment>
+  </data>
   <data name="ec165ed74a12f7fa49c6f0f6f1ad051d70cc34233a2b75bffd337204ef814fbd" xml:space="preserve">
     <value>拒绝解锁：油门过高</value>
     <comment>"Arming denied: high throttle\t"</comment>
@@ -3840,6 +3844,10 @@
   <data name="3ec83d6f2b01da1df2cea752406747cbc8479f4eed1ca311880552a22f8c5808" xml:space="preserve">
     <value>拒绝解锁：请先切换到手动模式</value>
     <comment>"Arming denied: switch to manual mode first\t"</comment>
+  </data>
+  <data name="7f5b3edf5ad1f1eb63ad7719e7311a02403614b8e4cfaf21820432b3d6a1d979" xml:space="preserve">
+    <value>拒绝解锁：油门高于中位</value>
+    <comment>"Arming denied: throttle above center"</comment>
   </data>
   <data name="253ad7a7e0f89578589099df8620832dcf348f488a2123853b29108cb6b247f7" xml:space="preserve">
     <value>拒绝解锁：油门高于中位</value>
@@ -8026,6 +8034,10 @@ Ctrl+O 从文件加载</value>
     <value>EKF 偏航角已重置，变化量 {0}</value>
     <comment>"EKF yaw reset {0}"</comment>
   </data>
+  <data name="1c4ef243e5ec125ffcde39898d779042d3cae3e16b240f67f41b230271f33a4f" xml:space="preserve">
+    <value>EKF2 IMU 加速度偏置抑制请改用 EKF2_IMU_CTRL，原参数为 EKF2_AID_MASK</value>
+    <comment>"EKF2 IMU accel bias inhibit use EKF2_IMU_CTRL instead of EKF2_AID_MASK\n"</comment>
+  </data>
   <data name="be0731fa70b758e45c3220ce9a5eb48cdb6ad7ab98fede892bc8fe00970d117c" xml:space="preserve">
     <value>EKF2 IMU{0} GSF：内存不足</value>
     <comment>"EKF2 IMU{0} GSF: not enough memory"</comment>
@@ -8121,6 +8133,14 @@ Ctrl+O 从文件加载</value>
   <data name="b6a33cd9f96eac0f3d5ede9f8a3aef339a03861da5ab19369a664c74d370e474" xml:space="preserve">
     <value>EKF2 IMU{0} GSF：分配失败</value>
     <comment>"EKF2 IMU{0}GSF: allocation failed"</comment>
+  </data>
+  <data name="fa49cf5671e63bf77810665583d6d8a2d61a7fcbdaa3ea9c5381cee84f0d45ab" xml:space="preserve">
+    <value>EKF2 阻力融合请改用 EKF2_DRAG_CTRL，原参数为 EKF2_AID_MASK</value>
+    <comment>"EKF2 drag fusion use EKF2_DRAG_CTRL instead of EKF2_AID_MASK\n"</comment>
+  </data>
+  <data name="308ed701d49a2fbf38989a65da0f004f2aaf8fec238e6c052e784058e639474d" xml:space="preserve">
+    <value>EKF2 光流请改用 EKF2_OF_CTRL，原参数为 EKF2_AID_MASK</value>
+    <comment>"EKF2 optical flow use EKF2_OF_CTRL instead of EKF2_AID_MASK\n"</comment>
   </data>
   <data name="49d8d447361858d9ea397810114ced243017a3c719da2236acec48dbb01614dc" xml:space="preserve">
     <value>EKF2 拒绝设置原点</value>
@@ -9663,6 +9683,10 @@ Ctrl+O 从文件加载</value>
   <data name="093cbad9d6297952c6d89d25daf60437ab55c36b8176758082b47d86f7503f7a" xml:space="preserve">
     <value>地形失效保护：缺少地形数据</value>
     <comment>"Failsafe: Terrain data missing"</comment>
+  </data>
+  <data name="7b3d3fd8bda0de00642ddcea76854b936961419e205122a65af80a55575fe1df" xml:space="preserve">
+    <value>检查失败：紧急停止开关已开启</value>
+    <comment>"Failure: Kill switch engaged"</comment>
   </data>
   <data name="9a371e87488c79295b6066bbdef16c5d9c25db18225284e306ade0b164fa4d71" xml:space="preserve">
     <value>故障：起落架开关处于收起位置</value>
@@ -11644,6 +11668,10 @@ Ctrl+O 从文件加载</value>
   <data name="c4ca2e2279597adfe2c3a0d958ff28e14742ec5b3b309b068c337b8220cf05c0" xml:space="preserve">
     <value>水平/垂直精度因子（HDOP/VDOP）</value>
     <comment>"HDOP/VDOP"</comment>
+  </data>
+  <data name="ee8f3287e95e0cbbc6df3457401bcf04006ca39caa68b541a554936b22caff04" xml:space="preserve">
+    <value>硬件在环平台：请先连接模拟器再解锁</value>
+    <comment>"HIL platform: Connect to simulator before arming"</comment>
   </data>
   <data name="aacf94b7be62f4948e03aa845eeab5649eed97292900c2b9d9c934fc852d23e4" xml:space="preserve">
     <value>保持</value>
@@ -14133,6 +14161,14 @@ Ctrl+O 从文件加载</value>
     <value>电机急停已启用</value>
     <comment>"Kill engaged\t"</comment>
   </data>
+  <data name="7a37f718ac9ddafdc05fd08bdea3cd2d2f71c012b9dd675e0fa7c93290efae80" xml:space="preserve">
+    <value>紧急停止开关已解除</value>
+    <comment>"Kill-switch disengaged"</comment>
+  </data>
+  <data name="c440fcbe2bf9ddd26cb318097164d16fb982e89f642f8ef3c5c737d713bc1aeb" xml:space="preserve">
+    <value>紧急停止开关已解除</value>
+    <comment>"Kill-switch disengaged\t"</comment>
+  </data>
   <data name="2e834dcc8cca53f00886387eabce86e513418da35424d4cf9257a1324841fd76" xml:space="preserve">
     <value>禁用 IMU 1</value>
     <comment>"KillIMU1"</comment>
@@ -14936,6 +14972,14 @@ Ctrl+O 从文件加载</value>
     <value>手动</value>
     <comment>"MANUAL"</comment>
   </data>
+  <data name="800bfdbc9e58a812550f4e5697f1135aa29fb60337df99670ad4f92c2fd38345" xml:space="preserve">
+    <value>手动紧急停止开关已开启</value>
+    <comment>"MANUAL KILL SWITCH ENGAGED"</comment>
+  </data>
+  <data name="13d2b2b1dcccdd61e48ee08fddec4fcceb81a38d1099bf42db72845fecc53e98" xml:space="preserve">
+    <value>手动紧急停止开关已关闭</value>
+    <comment>"MANUAL KILL SWITCH OFF"</comment>
+  </data>
   <data name="7dc76408486b49bb7b6af29a16fa00200f09cc5932409f924d95e9dd2604c537" xml:space="preserve">
     <value>手动模式</value>
     <comment>"MANUAL Mode"</comment>
@@ -15183,6 +15227,14 @@ Ctrl+O 从文件加载</value>
   <data name="b53b634fda27ebad13d66a69aded57366464de8aa042ec758506c771893a7951" xml:space="preserve">
     <value>手动下载（GitHub 发布页）</value>
     <comment>"Manual downloads (GitHub releases)"</comment>
+  </data>
+  <data name="e590d851574806b1e11e072f227a48674e1eeb4b694bb25cabd7327d0bc1755e" xml:space="preserve">
+    <value>手动紧急停止开关已解除</value>
+    <comment>"Manual kill-switch disengaged"</comment>
+  </data>
+  <data name="d5d8be4c1cf1487b5052dc517ee6d13d800a7563b689340bbf2db96cef4d78e1" xml:space="preserve">
+    <value>手动紧急停止开关已开启</value>
+    <comment>"Manual kill-switch engaged"</comment>
   </data>
   <data name="0f11029fda954dd31b383eb927179b97743b6a201c9d28e82c2c194b1a81ec95" xml:space="preserve">
     <value>已开始手动恢复</value>
@@ -19803,6 +19855,10 @@ Ctrl+O 从文件加载</value>
     <value>不支持</value>
     <comment>"Not Supported"</comment>
   </data>
+  <data name="9ad1acb6411d40edc50dd6a408045bf46ad88c6055e4db477e8b6121db515ab1" xml:space="preserve">
+    <value>拒绝解锁！请先切换到手动模式</value>
+    <comment>"Not arming! Switch to a manual mode first"</comment>
+  </data>
   <data name="13075c2336114cd61689ea2ff249beb20052a0afbad7f0e4b8d68fb866e568e7" xml:space="preserve">
     <value>未分配</value>
     <comment>"Not assigned"</comment>
@@ -20995,6 +21051,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
     <value>使用智能分配前，请先分配一个舵机输出。</value>
     <comment>"Please assign a servo output first before using Smart Assign."</comment>
   </data>
+  <data name="136c4e7812507c3deac08289da74712b4a92fb84e8a2dc7a148ffaf036513841" xml:space="preserve">
+    <value>请检查罗盘安装方向并重新校准</value>
+    <comment>"Please check orientations and recalibrate"</comment>
+  </data>
   <data name="06c345f8bd570f5ce6032063f6fa454149b84aab877f2a3ce72a5d55b7f59a9d" xml:space="preserve">
     <value>请输入相应编号进行选择。</value>
     <comment>"Please choose one by typing the associated number."</comment>
@@ -21022,6 +21082,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
   <data name="19620be818c133cec2549f18c702684abf7ca246e87052cc5182cca0392a07ca" xml:space="preserve">
     <value>下载日志前请先锁定无人机！</value>
     <comment>"Please disarm the drone before downloading logs!"</comment>
+  </data>
+  <data name="a42ed90346a1d79789e7820c669e78f22ddad13c855cb34f5bb98a6ad2186a61" xml:space="preserve">
+    <value>请断开电池后重试！</value>
+    <comment>"Please disconnect battery and try again!"</comment>
   </data>
   <data name="e2fc228bd00896c451a7ae819369d2c2d7a3bd57a1e785ef72c2684776d9b9f5" xml:space="preserve">
     <value>使用 FFT 前，请确保 IMU_RAW 和 IMU_FAST 已关闭</value>
@@ -26445,6 +26509,14 @@ gps_point：跟踪单个地面点</value>
     <value>保存匿名化日志</value>
     <comment>"Save anonymized log"</comment>
   </data>
+  <data name="a7a868d822e5e30bb4ac342a4a6679f9093d71811f995611ea2085a5d5f9055a" xml:space="preserve">
+    <value>请保存参数并重启，以更改 COMPID</value>
+    <comment>"Save params and reboot to change COMPID"</comment>
+  </data>
+  <data name="3db669b8475c814a1f4560d2be481335fbb77399c6d7ba53f709986fbf943bfb" xml:space="preserve">
+    <value>请保存参数并重启，以更改 SYSID</value>
+    <comment>"Save params and reboot to change SYSID"</comment>
+  </data>
   <data name="e77e151aaaf8689f08702845a58b1801265488aacb44279b8402dbe9df3dad89" xml:space="preserve">
     <value>将所选区域及其瓦片保存为 .mappack 文件</value>
     <comment>"Save the selected areas and their tiles to a .mappack file"</comment>
@@ -31170,6 +31242,10 @@ Acc：当前测定位置的精度
     <value>使用罗盘 3</value>
     <comment>"Use Compass 3"</comment>
   </data>
+  <data name="fe41871fee1ac1325ad60351adff580b3d24beb03331f819a82c40e0553ecd0e" xml:space="preserve">
+    <value>请改用 EKF2_GPS_CTRL</value>
+    <comment>"Use EKF2_GPS_CTRL instead\n"</comment>
+  </data>
   <data name="247d80d783c8b495b599e39c96bbd78b8ae8c47fef9995a0d9dc8dac2b97340a" xml:space="preserve">
     <value>使用 GPS2</value>
     <comment>"Use GPS2"</comment>
@@ -32428,6 +32504,14 @@ http://www.magnetic-declination.com/</value>
     <value>[cal] 电池已连接</value>
     <comment>"[cal] Battery connected"</comment>
   </data>
+  <data name="23e20e6b8039d5fd471d6198a5eb5f4cebdf18f2f5f1daddb32f5d1b76a7f1c8" xml:space="preserve">
+    <value>[cal] 现在请连接电池</value>
+    <comment>"[cal] Connect battery now"</comment>
+  </data>
+  <data name="c0f77cbc6e70441f6ca8e6abf37fa6d55e187f9c74263ebf7a8fc78834365085" xml:space="preserve">
+    <value>[cal] 现在请施加气流</value>
+    <comment>"[cal] Create airflow now"</comment>
+  </data>
   <data name="c6f1540cff418244abce5676a1cf1efee200e0ebd0c6b967e9adc10aeed8f7eb" xml:space="preserve">
     <value>[cal] 错误：校准期间检测到移动</value>
     <comment>"[cal] ERROR: Motion during calibration"</comment>
@@ -32447,6 +32531,14 @@ http://www.magnetic-declination.com/</value>
   <data name="2f7583fbb3840592621dafe61f1a3b3250031738a7079cffd853d6a750110a68" xml:space="preserve">
     <value>[cal] 错误：内存不足</value>
     <comment>"[cal] ERROR: out of memory"</comment>
+  </data>
+  <data name="1c5670382cb5e89b53fabfadb18954f34e569280f1ab9e7e67ce1d650058e2d2" xml:space="preserve">
+    <value>[cal] 请确保传感器未测到气流</value>
+    <comment>"[cal] Ensure sensor is not measuring wind"</comment>
+  </data>
+  <data name="c0b25e6ebdc48ba1c54e41b2bd505fe0ef4ce2b5edd25f0dec391bdafd9b4ccf" xml:space="preserve">
+    <value>[cal] 请对调静压口和动压口！</value>
+    <comment>"[cal] Swap static and dynamic ports!"</comment>
   </data>
   <data name="59c674d25ef5a5d6790176f03df2be6edeb813f2500c9105340dd22072061d9f" xml:space="preserve">
     <value>[cal] 空速偏移更新失败</value>
@@ -32471,6 +32563,10 @@ http://www.magnetic-declination.com/</value>
   <data name="41b3ba54692021eb32a22d411201f9bda20fa7a290935ceeaa77a1d9c8f8327b" xml:space="preserve">
     <value>[cal] 检测到静止位置，请保持静止…</value>
     <comment>"[cal] detected rest position, hold still..."</comment>
+  </data>
+  <data name="a9489d538923cc341e4bf231b669b262ce70871630a67e99623b65d7cb18b737" xml:space="preserve">
+    <value>[cal] 请将飞行器置于尚未校准的一面并保持静止</value>
+    <comment>"[cal] hold vehicle still on a pending side"</comment>
   </data>
   <data name="c166b52ff00acf565fceb198a169dbd29cdf5a7a126cf706f371f9c7fb466e77" xml:space="preserve">
     <value>[cal] 检测到移动，正在重试…</value>
@@ -33475,6 +33571,10 @@ http://www.magnetic-declination.com/</value>
   <data name="9e27397e2f7854bd7a74db8535411e65d8b2440d935b0eae3ae793aeb7debbfd" xml:space="preserve">
     <value>提取全部固件</value>
     <comment>"rip all fw"</comment>
+  </data>
+  <data name="84322ed01230ef581125c206d0af749b6a544164f345a9c88cfa035a9270cea9" xml:space="preserve">
+    <value>请转到尚未校准的一面</value>
+    <comment>"rotate to a pending side"</comment>
   </data>
   <data name="c14db4bb32500749623e693de22fcf84398b2ce0bd25de35ec8a9c3cc36d16d2" xml:space="preserve">
     <value>运行云台指向算法</value>

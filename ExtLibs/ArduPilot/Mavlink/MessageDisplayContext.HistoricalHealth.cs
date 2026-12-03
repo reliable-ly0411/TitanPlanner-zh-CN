@@ -726,6 +726,120 @@ namespace MissionPlanner
             },
                 (6, "[log] logging stopped"));
 
+            // Ordinary calibration, parameter migration and safety notices from fixed upstream senders.
+            Add(new uint[]
+            {
+                0x010000, 0x010001, 0x010100, 0x010101, 0x010102, 0x010103, 0x010200,
+            },
+                (2, "[cal] Create airflow now"),
+                (2, "[cal] Ensure sensor is not measuring wind"),
+                (2, "rotate to a pending side"),
+                (6, "[cal] Connect battery now"),
+                (6, "[cal] Swap static and dynamic ports!"),
+                (6, "[cal] hold vehicle still on a pending side"));
+
+            Add(new uint[]
+            {
+                0x010000, 0x010001, 0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301,
+                0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501,
+                0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605,
+            },
+                (2, "HIL platform: Connect to simulator before arming"),
+                (2, "Save params and reboot to change COMPID"),
+                (2, "Save params and reboot to change SYSID"));
+
+            Add(new uint[]
+            {
+                0x010301, 0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500,
+                0x010501, 0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605,
+                0x010700, 0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802,
+            },
+                (0, "MANUAL KILL SWITCH ENGAGED"),
+                (0, "MANUAL KILL SWITCH OFF"),
+                (6, "Please disconnect battery and try again!"));
+
+            Add(new uint[]
+            {
+                0x010900, 0x010901, 0x010902, 0x010a00, 0x010a01, 0x010a02,
+            },
+                (0, "Manual kill-switch disengaged"),
+                (0, "Manual kill-switch engaged"));
+
+            Add(new uint[]
+            {
+                0x010a00, 0x010a01, 0x010a02, 0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00,
+                0x010c01, 0x010c02, 0x010c03, 0x010d00, 0x010d01, 0x010d02, 0x010d03,
+            },
+                (2, "Please check orientations and recalibrate"));
+
+            Add(new uint[]
+            {
+                0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03,
+            },
+                (6, "Kill-switch disengaged"));
+
+            Add(new uint[]
+            {
+                0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03,
+                0x010d00, 0x010d01, 0x010d02, 0x010d03,
+            },
+                (2, "Failure: Kill switch engaged"));
+
+            Add(new uint[]
+            {
+                0x010c00, 0x010c01, 0x010c02, 0x010c03,
+            },
+                (2, "Arming denied: high throttle"),
+                (2, "Arming denied: throttle above center"),
+                (2, "Not arming! Switch to a manual mode first"));
+
+            Add(new uint[]
+            {
+                0x010d00, 0x010d01, 0x010d02, 0x010d03, 0x010e00, 0x010e01, 0x010e02, 0x010e03,
+                0x010e04,
+            },
+                (6, "Kill-switch disengaged\t"));
+
+            Add(new uint[]
+            {
+                0x010d00, 0x010d01, 0x010d02, 0x010d03, 0x010e00, 0x010e01, 0x010e02, 0x010e03,
+                0x010e04, 0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04, 0x011000, 0x011001,
+                0x011002, 0x011100,
+            },
+                (2, "Arming denied: high throttle\t"),
+                (2, "Arming denied: switch to manual mode first\t"),
+                (2, "Arming denied: throttle above center\t"));
+
+            Add(new uint[]
+            {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04,
+            },
+                (2, "EKF2 IMU accel bias inhibit use EKF2_IMU_CTRL instead of EKF2_AID_MASK\n"),
+                (2, "EKF2 drag fusion use EKF2_DRAG_CTRL instead of EKF2_AID_MASK\n"),
+                (2, "EKF2 optical flow use EKF2_OF_CTRL instead of EKF2_AID_MASK\n"),
+                (2, "Use EKF2_GPS_CTRL instead\n"));
+
+            Add(new uint[]
+            {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00, 0x010f01, 0x010f02,
+                0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002, 0x011100, 0x011200,
+            },
+                (2, "Preflight Fail: Kill switch engaged"),
+                (2, "Preflight Fail: Press safety button first"));
+
+            Add(new uint[]
+            {
+                0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002,
+                0x011100, 0x011200,
+            },
+                (6, "Kill disengaged\t"));
+
+            Add(new uint[]
+            {
+                0x011200,
+            },
+                (2, "Arming denied: throttle not in safe position\t"));
+
             return result;
 
             void Add(uint[] tags, params (byte Severity, string Raw)[] notices)
