@@ -3818,6 +3818,8 @@ internal static class Program
         {
             ("v1.16.0", "px4_fmu-v6x_default", 17826047u, new byte[] { 0, 0, 0, 0x57, 0x91, 0x53, 0xa3, 0x6e }, (ushort)12677, (ushort)53, 53u, 2464412558u),
             ("v1.17.0", "px4_fmu-v6x_default", 17891583u, new byte[] { 0, 0, 0, 0xc4, 0xd1, 0x2a, 0xf1, 0xd6 }, (ushort)12677, (ushort)53, 53u, 997200813u),
+            ("v1.16.0", "px4_fmu-v6c_default", 17826047u, new byte[] { 0, 0, 0, 0x57, 0x91, 0x53, 0xa3, 0x6e }, (ushort)12677, (ushort)56, 56u, 1348826035u),
+            ("v1.17.0", "px4_fmu-v6c_default", 17891583u, new byte[] { 0, 0, 0, 0xc4, 0xd1, 0x2a, 0xf1, 0xd6 }, (ushort)12677, (ushort)56, 56u, 2178446244u),
             ("v1.18.0", "px4_fmu-v6c_default", 17957119u, new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 }, (ushort)12677, (ushort)56, 56u, 4220802728u),
             ("v1.18.0", "px4_fmu-v6x_default", 17957119u, new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 }, (ushort)12677, (ushort)53, 53u, 3085213349u),
         })
@@ -3837,12 +3839,13 @@ internal static class Program
                 catalog.Identify(item.Item3, item.Item4, item.Item5, item.Item6, item.Item7, uri, 0) == null &&
                 catalog.Identify(item.Item3 + 256, item.Item4, item.Item5, item.Item6, item.Item7, uri, item.Item8) == null,
                 "wrong board, wrong version or missing metadata returns to English");
-            if (item.Item1 == "v1.18.0")
-            {
-                ushort otherBoard = item.Item6 == 53 ? (ushort)56 : (ushort)53;
-                Check(catalog.Identify(item.Item3, item.Item4, item.Item5, otherBoard, otherBoard, uri, item.Item8) == null,
-                    "same PX4 version and Git prefix cannot mix the FMUv6X and FMUv6C metadata");
-            }
+            ushort otherBoard = item.Item6 == 53 ? (ushort)56 : (ushort)53;
+            Check(catalog.Identify(item.Item3, item.Item4, item.Item5, otherBoard, otherBoard, uri, item.Item8) == null &&
+                catalog.Identify(item.Item3, item.Item4, item.Item5, item.Item6, item.Item7, uri, item.Item8 ^ 1u) == null,
+                "same version cannot mix board metadata or accept a changed component CRC");
+            var utc = release.Present("SDLOG_UTC_OFFSET", true);
+            Check(utc.Units == "min" && utc.Options == "-1000 1000",
+                "logging UTC offset retains the official unit and range on both boards");
             if (item.Item1 == "v1.16.0")
             {
                 Check(release.Present("SDLOG_MODE", true).SearchText.Contains("在上锁时停止") &&
