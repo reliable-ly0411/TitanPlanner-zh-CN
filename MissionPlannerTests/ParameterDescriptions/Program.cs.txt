@@ -4590,6 +4590,51 @@ internal static class Program
             "RC2 logging note keeps the official choices for its actual build");
     }
 
+    private static void CheckPx4DefaultBoardDescriptions()
+    {
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        var build118 = new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 };
+        var build115 = new byte[] { 0, 0, 0, 0x78, 0xb6, 0x63, 0xe7, 0x30 };
+        foreach (var board in new[]
+        {
+            (Tag: "v1.18.0", Target: "cubepilot_cubeorange_default", Version: 0x011200ffu, Build: build118,
+                Vendor: (ushort)0x2dae, Product: (ushort)0x1016, Crc: 0x46c89fabu, Held: "MIS_COMMAND_TOUT"),
+            (Tag: "v1.18.0", Target: "px4_fmu-v5_default", Version: 0x011200ffu, Build: build118,
+                Vendor: (ushort)0x26ac, Product: (ushort)50, Crc: 0x6fb8f9b7u, Held: "MIS_COMMAND_TOUT"),
+            (Tag: "v1.15.0", Target: "cubepilot_cubeorange_default", Version: 0x010f00ffu, Build: build115,
+                Vendor: (ushort)0x2dae, Product: (ushort)0x1016, Crc: 0x08be6ca3u, Held: "uavcan.pubp-pres")
+        })
+        {
+            var release = catalog.Identify(board.Version, board.Build, board.Vendor, board.Product, board.Product, uri, board.Crc);
+            Check(release?.Key.StartsWith(board.Tag + "/" + board.Target + "/", StringComparison.Ordinal) == true,
+                "the exact official default package is identified");
+            var original = release.Present("SENS_BARO_QNH", false);
+            var translated = release.Present("SENS_BARO_QNH", true);
+            Check(original.Description == "QNH for barometer" && original.Units == "hPa" && original.Options == "500.0 1500.0" &&
+                translated.Description.StartsWith(original.Description, StringComparison.Ordinal) &&
+                translated.SearchText.Contains("海平面修正气压") && translated.Options == original.Options,
+                "QNH keeps its target English and range and becomes searchable in Chinese");
+            var reversal = release.Present("PWM_AUX_REV", true);
+            var nativeRange = board.Product == 50 ? "0 2047" : "0 63";
+            Check(reversal.Options.StartsWith(nativeRange + "\n", StringComparison.Ordinal) &&
+                reversal.Options == release.Present("PWM_AUX_REV", false).Options &&
+                reversal.SearchText.Contains("反转各通道的输出范围"),
+                "identical wording with a different range preserves the target board's fields");
+            Check(release.Present(board.Held, true) == null, "unreviewed source uses the English path");
+            if (board.Product == 50)
+                Check(release.Present("PWM_AUX_FAIL9", true) == null,
+                    "FMUv5 Capture 1 help with a different output reference uses the English path");
+            Check(catalog.Identify(board.Version, board.Build, board.Vendor, board.Product, 140, uri, board.Crc) == null,
+                "the flash package board number cannot authorize enhanced Chinese");
+            var otherBuild = (byte[])board.Build.Clone();
+            otherBuild[7] ^= 1;
+            Check(catalog.Identify(board.Version, otherBuild, board.Vendor, board.Product, board.Product, uri, board.Crc) == null &&
+                catalog.Identify(board.Version, board.Build, board.Vendor, board.Product, board.Product, uri, board.Crc ^ 1) == null,
+                "a different build or metadata CRC cannot authorize enhanced Chinese");
+        }
+    }
+
     private static void CheckPx4Official1150Help()
     {
         const string uri = "mftp://etc/extras/component_general.json.xz";
@@ -4736,6 +4781,12 @@ internal static class Program
             Console.WriteLine("ArduPilot simulator parameter help: " + assertions + " assertions passed.");
             return;
         }
+        if (args.Length == 1 && args[0] == "--px4-exact-default-boards")
+        {
+            CheckPx4DefaultBoardDescriptions();
+            Console.WriteLine("PX4 exact default boards: " + assertions + " assertions passed.");
+            return;
+        }
         if (args.Length == 1 && args[0] == "--px4-official-1150")
         {
             CheckPx4Official1150Help();
@@ -4828,6 +4879,7 @@ internal static class Program
         CheckPx4Official113Help();
         CheckPx4CrossReleaseDescriptionReuse();
         CheckPx4Official1150Help();
+        CheckPx4DefaultBoardDescriptions();
         await CheckSimulatorParameterHelp();
         CheckLegacyPx4StockParameterHelp();
         await CheckOfficial470DisplayHelp(bundled, catalog, bundle, null);
@@ -5130,52 +5182,52 @@ internal static class Program
             ["Sub-4.0.1"] = 32,
             ["Sub-4.0.2"] = 32,
             ["Copter-4.6.0"] = 4412,
-            ["Copter-4.6.1"] = 893,
-            ["Copter-4.6.2"] = 893,
+            ["Copter-4.6.1"] = 4427,
+            ["Copter-4.6.2"] = 4427,
             ["Plane-4.6.0"] = 4510,
-            ["Plane-4.6.1"] = 890,
-            ["Plane-4.6.2"] = 890,
-            ["Rover-4.6.0"] = 107,
-            ["Rover-4.6.1"] = 107,
+            ["Plane-4.6.1"] = 4529,
+            ["Plane-4.6.2"] = 4537,
+            ["Rover-4.6.0"] = 4241,
+            ["Rover-4.6.1"] = 4241,
             ["Rover-4.6.2"] = 4227,
-            ["Tracker-4.6.0"] = 45,
-            ["Tracker-4.6.1"] = 45,
-            ["Tracker-4.6.2"] = 45,
+            ["Tracker-4.6.0"] = 2434,
+            ["Tracker-4.6.1"] = 2434,
+            ["Tracker-4.6.2"] = 2434,
             ["Copter-4.5.0"] = 4068,
-            ["Copter-4.5.1"] = 823,
-            ["Copter-4.5.2"] = 823,
-            ["Copter-4.5.3"] = 823,
-            ["Copter-4.5.4"] = 823,
-            ["Copter-4.5.5"] = 890,
+            ["Copter-4.5.1"] = 4085,
+            ["Copter-4.5.2"] = 4088,
+            ["Copter-4.5.3"] = 4089,
+            ["Copter-4.5.4"] = 4089,
+            ["Copter-4.5.5"] = 4155,
             ["Plane-4.5.0"] = 4160,
-            ["Plane-4.5.1"] = 819,
-            ["Plane-4.5.2"] = 819,
-            ["Plane-4.5.3"] = 819,
-            ["Plane-4.5.4"] = 819,
-            ["Plane-4.5.5"] = 886,
+            ["Plane-4.5.1"] = 4180,
+            ["Plane-4.5.2"] = 4183,
+            ["Plane-4.5.3"] = 4183,
+            ["Plane-4.5.4"] = 4183,
+            ["Plane-4.5.5"] = 4249,
             ["Rover-4.5.0"] = 3883,
-            ["Rover-4.5.1"] = 112,
-            ["Rover-4.5.2"] = 112,
-            ["Rover-4.5.3"] = 112,
-            ["Rover-4.5.4"] = 112,
-            ["Rover-4.5.5"] = 102,
-            ["Sub-4.5.1"] = 54,
-            ["Sub-4.5.3"] = 54,
-            ["Tracker-4.5.0"] = 43,
-            ["Tracker-4.5.1"] = 43,
-            ["Tracker-4.5.2"] = 43,
-            ["Tracker-4.5.3"] = 43,
-            ["Tracker-4.5.4"] = 43,
-            ["Tracker-4.5.5"] = 43,
-            ["Copter-4.7.0"] = 859,
-            ["Plane-4.7.0"] = 859,
-            ["Rover-4.7.0"] = 76,
-            ["Sub-4.7.0"] = 859,
-            ["Tracker-4.7.0"] = 15,
-            ["Copter-4.5.6"] = 856,
-            ["Plane-4.5.6"] = 856,
-            ["Rover-4.5.6"] = 72,
-            ["Tracker-4.5.6"] = 14,
+            ["Rover-4.5.1"] = 3900,
+            ["Rover-4.5.2"] = 3903,
+            ["Rover-4.5.3"] = 3904,
+            ["Rover-4.5.4"] = 3904,
+            ["Rover-4.5.5"] = 3970,
+            ["Sub-4.5.1"] = 2871,
+            ["Sub-4.5.3"] = 2871,
+            ["Tracker-4.5.0"] = 2224,
+            ["Tracker-4.5.1"] = 2224,
+            ["Tracker-4.5.2"] = 2224,
+            ["Tracker-4.5.3"] = 2224,
+            ["Tracker-4.5.4"] = 2224,
+            ["Tracker-4.5.5"] = 2224,
+            ["Copter-4.7.0"] = 5146,
+            ["Plane-4.7.0"] = 5216,
+            ["Rover-4.7.0"] = 4916,
+            ["Sub-4.7.0"] = 4869,
+            ["Tracker-4.7.0"] = 3097,
+            ["Copter-4.5.6"] = 4154,
+            ["Plane-4.5.6"] = 4248,
+            ["Rover-4.5.6"] = 3969,
+            ["Tracker-4.5.6"] = 2224,
             ["Copter-4.5.7"] = 4209,
             ["Copter-4.6.3"] = 4482,
             ["Copter-4.7.1"] = 5184,
@@ -5186,7 +5238,7 @@ internal static class Program
             ["Rover-4.6.3"] = 4297,
             ["Tracker-4.7.1"] = 3138,
             ["Copter-4.7.2"] = 5184,
-            ["Plane-4.7.2"] = 5015,
+            ["Plane-4.7.2"] = 5274,
             ["Copter-4.7.3"] = 5214,
             ["Plane-4.7.3"] = 5274,
             ["Copter-4.4.4"] = 3379,
@@ -5196,17 +5248,17 @@ internal static class Program
             ["Plane-4.4.4"] = 3436,
             ["Plane-4.3.8"] = 3164,
             ["Plane-4.1.7"] = 2894,
-            ["Rover-4.7.2"] = 4763,
+            ["Rover-4.7.2"] = 4986,
             ["Rover-4.7.3"] = 4986,
             ["Rover-4.5.7"] = 4023,
             ["Rover-4.4.0"] = 3197,
             ["Rover-4.2.3"] = 2707,
             ["Rover-4.1.5"] = 2609,
-            ["Sub-4.7.2"] = 4680,
+            ["Sub-4.7.2"] = 4899,
             ["Sub-4.7.3"] = 4927,
             ["Sub-4.1.2"] = 1662,
             ["Sub-4.0.3"] = 1307,
-            ["Tracker-4.7.2"] = 2964,
+            ["Tracker-4.7.2"] = 3146,
             ["Tracker-4.7.3"] = 3138,
             ["Tracker-4.6.3"] = 2473,
             ["Tracker-4.5.7"] = 2239
@@ -5327,8 +5379,9 @@ internal static class Program
             Check(catalog.Chinese(scope, function.Name, "Description", null, function.English,
                 out bool servoPending, "changed-function-record") == null && servoPending,
                 "changed servo output metadata keeps English");
-            Check(metadata.Find("SERVO_VOLZ_MASK") == null && metadata.Find("SERVO_BLH_TEST") == null,
-                "incomplete bitmask and hardware test command stay outside the reviewed subset");
+            Check(metadata.Find("SERVO_VOLZ_MASK")?.Bits.Count == 31 &&
+                catalog.Present(metadata, "SERVO_BLH_TEST", true)?.Description.Contains("中文说明：") == true,
+                "restored servo descriptions retain the original Volz bits and BLHeli test documentation");
         }
         foreach (var scope in new[] { Context("Rover", "4.7.2", "fb773567"), Context("Tracker", "4.7.1", "dbe79216") })
         {
@@ -5343,8 +5396,8 @@ internal static class Program
             Check(catalog.Chinese(scope, filter.Name, "Description", null, filter.English,
                 out bool insPending, "changed-filter-increment") == null && insPending,
                 "changed inertial sensor metadata keeps English");
-            Check(metadata.Find("INS4_USE") == null && metadata.Find("INS_LOG_BAT_MASK") == null,
-                "inconsistent IMU indices and incomplete bit labels stay outside the reviewed subset");
+            Check(metadata.Find("INS4_USE") == null && metadata.Find("INS_LOG_BAT_MASK")?.Bits.Count == 3,
+                "inconsistent IMU indices stay outside while restored logging keeps its published bits");
         }
         foreach (var scope in new[] { Context("Rover", "4.7.2", "fb773567"), Context("Tracker", "4.7.1", "dbe79216") })
         {
@@ -5363,8 +5416,10 @@ internal static class Program
                 trim.SearchText.Contains("控制板与机架的俯仰角差"), "AHRS trim preserves the original unit and signed range");
             Check(catalog.Chinese(scope, yaw.Name, "Description", null, yaw.English, out bool yawPending,
                 "changed-yaw-choice") == null && yawPending, "changed estimator source options keep English");
-            Check(metadata.Find("AHRS_TRIM_Z") == null && metadata.Find("AHRS_ORIENTATION") == null &&
-                metadata.Find("AHRS_CUSTOM_YAW") == null, "unresolved rotation and migration records retain original metadata");
+            Check(metadata.Find("AHRS_ORIENTATION") == null &&
+                catalog.Present(metadata, "AHRS_CUSTOM_YAW", true)?.SearchText.Contains("CUSTOM") == true &&
+                metadata.Find("AHRS_TRIM_Z")?.English == "Not Used",
+                "restored AHRS help preserves its source conditions and unresolved orientation stays out");
         }
         foreach (var scope in new[] { Context("Rover", "4.7.2", "fb773567"), Context("Tracker", "4.7.1", "dbe79216") })
         {
@@ -5381,8 +5436,9 @@ internal static class Program
                 "compass device ID reuses the reviewed wording");
             Check(catalog.Chinese(scope, external.Name, "Description", null, external.English, out bool compassPending,
                 "changed-external-choice") == null && compassPending, "changed compass choices keep English");
-            Check(metadata.Find("COMPASS_ORIENT") == null && metadata.Find("COMPASS_LEARN") == null &&
-                metadata.Find("COMPASS_DISBLMSK") == null, "unresolved compass definitions retain their original descriptions");
+            Check(metadata.Find("COMPASS_ORIENT") == null && metadata.Find("COMPASS_DISBLMSK")?.Bits.Count == 21 &&
+                (metadata.Find("COMPASS_LEARN") != null) == (scope.Family == "Rover"),
+                "restored compass help retains target bit labels and unresolved orientation stays out");
         }
         foreach (var scope in new[] { Context("Rover", "4.7.2", "fb773567"), Context("Tracker", "4.7.1", "dbe79216") })
         {
@@ -5400,8 +5456,10 @@ internal static class Program
                 "GPS X offset preserves the body axis, unit and original range");
             Check(catalog.Chinese(scope, receiver.Name, "Description", null, receiver.English, out bool receiverPending,
                 "changed-gps-choice") == null && receiverPending, "changed receiver records retain English");
-            Check(metadata.Find("GPS_TYPE") == null && metadata.Find("GPS2_POS_X") == null &&
-                metadata.Find("GPS_NAVFILTER") == null, "legacy or unresolved GPS metadata retain their English path");
+            Check(metadata.Find("GPS2_POS_X") == null &&
+                catalog.Present(metadata, "GPS_TYPE", true)?.SearchText.Contains("GPS1_TYPE") == true &&
+                metadata.Find("GPS_NAVFILTER")?.English == "Navigation filter engine setting",
+                "restored GPS aliases and filter keep their source while inconsistent antenna help stays out");
         }
         foreach (var scope in new[] { Context("Rover", "4.7.2", "fb773567"), Context("Tracker", "4.7.1", "dbe79216") })
         {
@@ -5424,8 +5482,10 @@ internal static class Program
                 "DroneCAN rate preserves the source unit and range");
             Check(catalog.Chinese(scope, driver.Name, "Description", null, driver.English, out bool driverPending,
                 "changed-can-driver-choice") == null && driverPending, "changed CAN driver choices retain English");
-            Check(metadata.Find("CAN_SLCAN_CPORT") == null && metadata.Find("CAN_SLCAN_SERNUM") == null &&
-                metadata.Find("CAN_D1_PC_ESC_BM") == null, "unresolved CAN records retain the original English path");
+            Check(metadata.Find("CAN_SLCAN_CPORT")?.English.Contains("SLCAN") == true &&
+                metadata.Find("CAN_SLCAN_SERNUM")?.English.Contains("SLCAN") == true &&
+                metadata.Find("CAN_D1_PC_ESC_BM")?.Bits.Count == 32,
+                "restored CAN help retains both native interfaces and the published Piccolo ESC mask");
         }
         var roverRc = bundled.Bundled(Context("Rover", "4.7.2", "fb773567"));
         var trackerRc = bundled.Bundled(Context("Tracker", "4.7.3", "d9c5097c"));

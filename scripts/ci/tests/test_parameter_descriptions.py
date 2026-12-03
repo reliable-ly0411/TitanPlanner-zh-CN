@@ -216,8 +216,8 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(230337, len(descriptions))
-        self.assertEqual(26296, len({(f, p) for f, v, p in descriptions}))
+        self.assertEqual(365273, len(descriptions))
+        self.assertEqual(26437, len({(f, p) for f, v, p in descriptions}))
         new_readonly_scopes = {
             **{('Copter', f'4.1.{patch}'): 31 for patch in range(6)},
             **{('Plane', f'4.1.{patch}'): 28 for patch in range(2, 7)},
@@ -243,7 +243,7 @@ class ParameterCatalogTests(unittest.TestCase):
                 self.assertTrue(names <= {p for f, v, p in descriptions if (f, v) == (family, version)})
         self.assertIsNone(self.bundle.find("release[@family='Plane'][@version='4.3.6']"))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
-        self.assertEqual({'Copter': 5184, 'Plane': 5015, 'Rover': 4763, 'Sub': 4680, 'Tracker': 2964},
+        self.assertEqual({'Copter': 5184, 'Plane': 5274, 'Rover': 4986, 'Sub': 4899, 'Tracker': 3146},
                          descriptions_472)
         expected_serial = {f'SERIAL{port}_{field}' for port in (*range(7), 8, 9)
                            for field in ('PROTOCOL', 'BAUD')}
@@ -278,7 +278,7 @@ class ParameterCatalogTests(unittest.TestCase):
             baro_group = scope.findall("paramfile/libraries/parameters[@name='BARO']/param")
             baro_inputs = {'BARO_PROBE_EXT', 'BARO_EXT_BUS', 'BARO_GND_TEMP',
                            'BARO_FLTR_RNG', 'BARO_FIELD_ELV', 'BARO_ALTERR_MAX',
-                           'BARO_ALT_OFFSET', 'BARO_PRIMARY', 'BARO_OPTIONS'}
+                           'BARO_ALT_OFFSET', 'BARO_PRIMARY', 'BARO_OPTIONS', 'BARO1_THST_SCALE'}
             self.assertEqual(expected_baro | baro_inputs, {p.get('name') for p in baro_group})
             self.assertEqual(expected_baro, {p.get('name') for p in baro_group
                                              if p.findtext("field[@name='ReadOnly']") == 'True'})
