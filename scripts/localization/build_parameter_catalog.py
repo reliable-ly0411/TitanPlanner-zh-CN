@@ -25,13 +25,31 @@ def generated_matches(actual, expected):
     return actual.replace(b'\r\n', b'\n') == expected.replace(b'\r\n', b'\n')
 
 
-def record_fingerprint(param):
+def record_signature(param):
     parts = ['attr:' + key + '\x1f' + value for key, value in sorted(param.attrib.items())]
     parts += ['field:' + field.get('name', '') + '\x1f' + (field.text or '')
               for field in sorted(param.findall('field'), key=lambda field: field.get('name', ''))]
     for path, prefix in (('./values/value', 'value:'), ('./bitmask/bit', 'bit:')):
         parts += [prefix + value.get('code', '') + '\x1f' + (value.text or '') for value in param.findall(path)]
-    return sha('\0'.join(parts))
+    return '\0'.join(parts)
+
+
+def record_fingerprint(param):
+    return sha(record_signature(param))
+
+
+def equivalent_record(records):
+    """Return one display record when the source context and definition agree."""
+    if not records:
+        return None
+    if len(records) == 1:
+        return records[0]
+    section, group, record = records[0]
+    signature = record_signature(record)
+    if not group or any((other_section, other_group) != (section, group) or record_signature(other) != signature
+           for other_section, other_group, other in records[1:]):
+        return None
+    return records[0]
 
 
 def records_by_key(paramfile):
@@ -52,10 +70,10 @@ def index_bundle(bundle):
 
 
 def unique_record(releases, family, version, key):
-    records = releases.get((family, version), {}).get(key, ())
-    if len(records) != 1:
+    record = equivalent_record(releases.get((family, version), {}).get(key, ()))
+    if record is None:
         raise ValueError(f'Changed/ambiguous source record requires manual review: {family} {version} {key}')
-    return records[0]
+    return record
 
 
 def expanded_descriptions(catalog, releases):

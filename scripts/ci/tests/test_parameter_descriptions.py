@@ -196,8 +196,8 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(228514, len(descriptions))
-        self.assertEqual(25867, len({(f, p) for f, v, p in descriptions}))
+        self.assertEqual(230337, len(descriptions))
+        self.assertEqual(26296, len({(f, p) for f, v, p in descriptions}))
         new_readonly_scopes = {
             **{('Copter', f'4.1.{patch}'): 31 for patch in range(6)},
             **{('Plane', f'4.1.{patch}'): 28 for patch in range(2, 7)},
@@ -223,7 +223,7 @@ class ParameterCatalogTests(unittest.TestCase):
                 self.assertTrue(names <= {p for f, v, p in descriptions if (f, v) == (family, version)})
         self.assertIsNone(self.bundle.find("release[@family='Plane'][@version='4.3.6']"))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
-        self.assertEqual({'Copter': 5105, 'Plane': 5015, 'Rover': 4763, 'Sub': 4680, 'Tracker': 2964},
+        self.assertEqual({'Copter': 5184, 'Plane': 5015, 'Rover': 4763, 'Sub': 4680, 'Tracker': 2964},
                          descriptions_472)
         expected_serial = {f'SERIAL{port}_{field}' for port in (*range(7), 8, 9)
                            for field in ('PROTOCOL', 'BAUD')}
@@ -926,6 +926,33 @@ class ParameterCatalogTests(unittest.TestCase):
                 field.text += ' changed'
             with self.assertRaises(ValueError):
                 catalog_module.resource(self.catalog, source)
+
+    def test_equivalent_definitions_require_matching_field_and_group(self):
+        bundle = ET.fromstring(
+            '<releases><release family="Copter" version="4.7.3"><paramfile>'
+            '<libraries><parameters name="Regulator">'
+            '<param name="GAIN" documentation="Gain"><field name="Range">0 1</field></param>'
+            '</parameters></libraries></paramfile></release></releases>')
+        group = next(bundle.iter('parameters'))
+        record = group.find('param')
+        duplicate = copy.deepcopy(record)
+        group.append(duplicate)
+        note = {'family': 'Copter', 'versions': ['4.7.3'], 'parameter': 'GAIN',
+                'field': 'Description', 'english': 'Gain', 'englishSha256': catalog_module.sha('Gain'),
+                'recordSha256': catalog_module.record_fingerprint(record), 'chinese': '增益。'}
+        catalog = {'translations': [note]}
+        translated = ET.fromstring(catalog_module.resource(catalog, bundle))
+        self.assertEqual(1, len(translated.findall('translation')))
+        self.assertEqual(2, len(group.findall('param')))
+        duplicate.find('field').text = '0 2'
+        with self.assertRaisesRegex(ValueError, 'requires manual review'):
+            catalog_module.resource(catalog, bundle)
+        duplicate.find('field').text = '0 1'
+        group.remove(duplicate)
+        folder = next(bundle.iter('libraries'))
+        ET.SubElement(folder, 'parameters', name='DifferentRegulator').append(duplicate)
+        with self.assertRaisesRegex(ValueError, 'requires manual review'):
+            catalog_module.resource(catalog, bundle)
 
     def test_duplicate_scope_requires_review(self):
         self.catalog['translations'].append(self.catalog['translations'][0])

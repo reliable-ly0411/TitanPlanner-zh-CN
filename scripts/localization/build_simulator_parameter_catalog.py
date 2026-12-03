@@ -14,7 +14,8 @@ parser.add_argument('generation', type=Path)
 parser.add_argument('output', type=Path)
 args = parser.parse_args()
 sys.path.insert(0, str(args.checkout/'scripts/localization'))
-from build_parameter_catalog import bundle_resource, record_fingerprint, records_by_key, sha  # noqa: E402
+from build_parameter_catalog import (bundle_resource, equivalent_record, record_fingerprint,
+                                     records_by_key, sha)  # noqa: E402
 
 published = {
     '7881f7523ec89641bd8b12da40573f7bf38ea9d1': ('4.7.3', 255),
@@ -120,10 +121,10 @@ for note in translations:
     family, key = note.get('family'), note.get('parameter')
     english, chinese = note.findtext('english'), note.findtext('chinese')
     for version in note.get('versions').split(','):
-        defs = directory.get((family, version), {}).get(key, ())
-        if len(defs) != 1:
+        definition = equivalent_record(directory.get((family, version), {}).get(key, ()))
+        if definition is None:
             continue
-        section, group, record = defs[0]
+        section, group, record = definition
         digest = record_fingerprint(record)
         assert digest == note.get('recordSha256') and sha(english) == note.get('englishSha256')
         assert record.get('documentation') == english
@@ -161,14 +162,15 @@ for row in rows:
     lua_keys = 0
     for key, records in sorted(definitions.items()):
         scope = {'commit': commit, 'family': family, 'key': key}
-        if len(records) != 1:
+        definition = equivalent_record(records)
+        if definition is None:
             status = 'duplicate_definitions'
             statuses[status] += 1
             keys.append(dict(scope, status=status, definitions=[
                 {'section': section, 'group': group, 'recordSha256': record_fingerprint(record)}
                 for section, group, record in records]))
             continue
-        section, group, record = records[0]
+        section, group, record = definition
         lua_keys += group == 'Lua Script'
         english = record.get('documentation')
         digest = record_fingerprint(record)
