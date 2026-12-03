@@ -282104,6 +282104,113 @@ bit 3: Load factor check (triggers if measurement is below stall speed)</options
 1: Tiltrotor
 2: Standard</options>
     </param>
+    <param name="BAT_A_PER_V" recordSha256="80b1185dcb0de24be3a03a6c43f6aa5be1e1747344e57f12a7313dbd1cf11d8a" units="">
+      <english>The voltage seen by the 3.3V ADC multiplied by this factor will determine the battery current. A value of -1 means to use the board default.</english>
+      <chinese>3.3 V ADC 的输入电压乘以此系数，得到电池电流。-1 使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_CAPACITY" recordSha256="b401803a8ca9b48ba16d0f5bae33ed889f67403a5d5d12a062d0382973891463" units="mA">
+      <english>Defines the capacity of the attached battery.</english>
+      <chinese>已连接电池的容量。</chinese>
+      <options>-1.0 100000</options>
+    </param>
+    <param name="BAT_CNT_V_CURR" recordSha256="ac7288a102c27b65386a715e25d83bdc2cf33a5d12822f5ea8f78bc7b1eda002" units="">
+      <english>This is not the battery current, but the intermediate ADC voltage. A value of -1 signifies that the board defaults are used, which is highly recommended.</english>
+      <chinese>电流采样的中间 ADC 电压。-1 使用板卡默认值，原说明建议采用该默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_CNT_V_VOLT" recordSha256="f126dede70961d04f059e8a9bb12e94c291b050d9bbe5555c7ca21248f9d0566" units="">
+      <english>This is not the battery voltage, but the intermediate ADC voltage. A value of -1 signifies that the board defaults are used, which is highly recommended.</english>
+      <chinese>电压采样的中间 ADC 电压。-1 使用板卡默认值，原说明建议采用该默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_N_CELLS" recordSha256="1adb8948952b4555e3465d2de131e824b13425a14dd20b56ee5de98437a4ad08" units="S">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>已连接电池的串联单体数量。</chinese>
+      <options>0: Unconfigured
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT_R_INTERNAL" recordSha256="aa0150f6cbcc649a9fe56227cdf6c13e294b3942bdb029ab9c4c9653a6e99c4c" units="Ohms">
+      <english>If non-negative, then this will be used in place of BAT_V_LOAD_DROP for all calculations.</english>
+      <chinese>此值为非负数时，计算采用该内阻代替 BAT_V_LOAD_DROP。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT_SOURCE" recordSha256="99664866ffa1742bf47a1d9525e64d102cf363383503022bafd69c3bc43d5c1c" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages.</english>
+      <chinese>电池数据来源。Power Module 表示从电源模块取得测量值。External 表示接收外部 MAVLink 电池状态消息。</chinese>
+      <options>0 1
+0: Power Module
+1: External</options>
+    </param>
+    <param name="BAT_V_CHARGED" recordSha256="7574b33dbe76de16eee6b9d3774b47d76b2ae555ca9c2738954838983a3bb5a1" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full under a mild load. This will never be the nominal voltage of 4.2V</english>
+      <chinese>轻载下判定单节电池已充满时的电压。原说明指出该值低于标称的 4.2 V。</chinese>
+      <options />
+    </param>
+    <param name="BAT_V_DIV" recordSha256="74ed2d4c16963bf9b97ce079bfaa92a68f641b26a5eae1b7fb4a94ab400c3cf1" units="">
+      <english>This is the divider from battery voltage to 3.3V ADC voltage. If using e.g. Mauch power modules the value from the datasheet can be applied straight here. A value of -1 means to use the board default.</english>
+      <chinese>电池电压到 3.3 V ADC 输入的分压系数。使用 Mauch 等电源模块时，可采用模块数据表给出的系数。-1 使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_V_EMPTY" recordSha256="3d62ad376ff1c9275f4d5efb3a4523d2f150586cd7021fd71f259e8a8b598943" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen before the steep dropoff to 2.8V. A typical lithium battery can only be discharged down to 10% before it drops off to a voltage level damaging the cells.</english>
+      <chinese>判定单节电池电量耗尽的电压，应选在电压急降至 2.8 V 前。按原说明，典型锂电池放电至剩余电量约 10% 后，电压可能下降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="SDLOG_DIRS_MAX" recordSha256="8495b494ad6a8b1d93921b66b101203066af49990c253e83022f83434ed4adaf" units="">
+      <english>If there are more log directories than this value, the system will delete the oldest directories during startup. In addition, the system will delete old logs if there is not enough free space left. The minimum amount is 300 MB. If this is set to 0, old directories will only be removed if the free space falls below the minimum.</english>
+      <chinese>启动时，日志目录数量超过此值会清理最旧的目录。可用空间低于 300 MB 时也会清理旧日志。设为 0 时，仅按可用空间门槛清理。</chinese>
+      <options>0 1000</options>
+    </param>
+    <param name="SDLOG_EXT" recordSha256="8dc2f681278b59a0939f68c74960bf606f69f6a9ab4687f7aa25d1ebcf59b9e9" units="">
+      <english>A value of -1 indicates the command line argument should be obeyed. A value of 0 disables extended logging mode, a value of 1 enables it. This parameter is only read out before logging starts (which commonly is before arming).</english>
+      <chinese>-1 使用命令行选项，0 停用扩展日志，1 启用。日志开始前读取此项，通常在解锁前。</chinese>
+      <options>-1 1
+-1: Command Line
+0: Disable
+1: Enable</options>
+    </param>
+    <param name="SDLOG_GPSTIME" recordSha256="80b4e0d75da36bf61ad7cdef729a8c9931937389bf8aaccc44c24b2314daf393" units="">
+      <english>Constrain the log folder creation to only use the time stamp if a 3D GPS lock is present.</english>
+      <chinese>创建日志目录时，只有 GPS 已实现三维定位才使用时间戳。</chinese>
+      <options />
+    </param>
+    <param name="SDLOG_MODE" recordSha256="18b0932d76cceccd3e311af522fbe844702009748acae25be89ae6530b3841f2" units="">
+      <english>Determines when to start and stop logging. By default, logging is started when arming the system, and stopped when disarming. This parameter is only for the new logger (SYS_LOGGER=1).</english>
+      <chinese>设置日志记录的开始与停止时点。默认在解锁时开始、上锁时停止。此参数仅适用于新日志记录器（SYS_LOGGER=1）。</chinese>
+      <options>0 2
+0: when armed until disarm (default)
+1: from boot until disarm
+2: from boot until shutdown</options>
+    </param>
+    <param name="SDLOG_PRIO_BOOST" recordSha256="8d444154c0d216e12a273c114d7836f7cb4e813a81ed74d0ec57227e23147566" units="">
+      <english>A value of 0 indicates that the default priority is used. Increasing the parameter in steps of one increases the priority.</english>
+      <chinese>0 使用默认优先级。此值每增加 1，日志记录优先级就提高一级。</chinese>
+      <options>0 3
+0: Low priority
+1: Default priority
+2: Medium priority
+3: Max priority</options>
+    </param>
+    <param name="SDLOG_RATE" recordSha256="868181fe0ac8038a33c2900ec5a4baef64f1e9affdcd3207016c85116ecab3af" units="Hz">
+      <english>A value of -1 indicates the commandline argument should be obeyed. A value of 0 sets the minimum rate, any other value is interpreted as rate in Hertz. This parameter is only read out before logging starts (which commonly is before arming).</english>
+      <chinese>-1 使用命令行选项，0 使用最低记录频率，其他值以 Hz 为单位。日志开始前读取此项，通常在解锁前。</chinese>
+      <options>-1 250</options>
+    </param>
   </release>
   <release tag="v1.8.0" git="96443b3cf3e3adaec8b2ebb6c83a19a92d40a13f" target="px4fmu-v5_default" versionCode="17301759" vendorId="9900" productId="50" boardVersion="50" autopilotVersionBytes="aeade3f33c3b4496" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.8.0/px4fmu-v5_default.px4" assetSha256="20a43d92c982b85531955bcf564a7795b57fec4b6de69813de4962d16737ef6a" metadataSha256="b41ec635a327d4f9c4d3e6718e7563f27399ea6f4ddef3e9a134e1a51c729346">
     <param name="ctl_dir" recordSha256="93c279d3f5bd7aa8e89b19a84220f9d032c60942ff27099762934a70af08c943" units="">
@@ -285671,6 +285778,113 @@ bit 3: Load factor check (triggers if measurement is below stall speed)</options
 0: Tailsitter
 1: Tiltrotor
 2: Standard</options>
+    </param>
+    <param name="BAT_A_PER_V" recordSha256="80b1185dcb0de24be3a03a6c43f6aa5be1e1747344e57f12a7313dbd1cf11d8a" units="">
+      <english>The voltage seen by the 3.3V ADC multiplied by this factor will determine the battery current. A value of -1 means to use the board default.</english>
+      <chinese>3.3 V ADC 的输入电压乘以此系数，得到电池电流。-1 使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_CAPACITY" recordSha256="ee11be340208ea943c735afc4e5d4d9577a7e8efd5130271ce7827dfdf33aee3" units="mAh">
+      <english>Defines the capacity of the attached battery.</english>
+      <chinese>已连接电池的容量。</chinese>
+      <options>-1.0 100000</options>
+    </param>
+    <param name="BAT_CNT_V_CURR" recordSha256="ac7288a102c27b65386a715e25d83bdc2cf33a5d12822f5ea8f78bc7b1eda002" units="">
+      <english>This is not the battery current, but the intermediate ADC voltage. A value of -1 signifies that the board defaults are used, which is highly recommended.</english>
+      <chinese>电流采样的中间 ADC 电压。-1 使用板卡默认值，原说明建议采用该默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_CNT_V_VOLT" recordSha256="f126dede70961d04f059e8a9bb12e94c291b050d9bbe5555c7ca21248f9d0566" units="">
+      <english>This is not the battery voltage, but the intermediate ADC voltage. A value of -1 signifies that the board defaults are used, which is highly recommended.</english>
+      <chinese>电压采样的中间 ADC 电压。-1 使用板卡默认值，原说明建议采用该默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_N_CELLS" recordSha256="adba41a3edc7d9686e793eb44ee70f0f79070a8bc86900b58b8cf58fabf1fa37" units="S">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>已连接电池的串联单体数量。</chinese>
+      <options>0: Unconfigured
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT_R_INTERNAL" recordSha256="b78f44ec104f2e1c477c168caa91f3a0f47a51c5a17528087b004ac176dd3265" units="Ohms">
+      <english>If non-negative, then this will be used in place of BAT_V_LOAD_DROP for all calculations.</english>
+      <chinese>此值为非负数时，计算采用该内阻代替 BAT_V_LOAD_DROP。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT_SOURCE" recordSha256="99664866ffa1742bf47a1d9525e64d102cf363383503022bafd69c3bc43d5c1c" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages.</english>
+      <chinese>电池数据来源。Power Module 表示从电源模块取得测量值。External 表示接收外部 MAVLink 电池状态消息。</chinese>
+      <options>0 1
+0: Power Module
+1: External</options>
+    </param>
+    <param name="BAT_V_CHARGED" recordSha256="54943b1ced8b6d0d18a0b47a01637040408ebcb8c026d88efe363fdcf8aa881f" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full under a mild load. This will never be the nominal voltage of 4.2V</english>
+      <chinese>轻载下判定单节电池已充满时的电压。原说明指出该值低于标称的 4.2 V。</chinese>
+      <options />
+    </param>
+    <param name="BAT_V_DIV" recordSha256="74ed2d4c16963bf9b97ce079bfaa92a68f641b26a5eae1b7fb4a94ab400c3cf1" units="">
+      <english>This is the divider from battery voltage to 3.3V ADC voltage. If using e.g. Mauch power modules the value from the datasheet can be applied straight here. A value of -1 means to use the board default.</english>
+      <chinese>电池电压到 3.3 V ADC 输入的分压系数。使用 Mauch 等电源模块时，可采用模块数据表给出的系数。-1 使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_V_EMPTY" recordSha256="d6250cd4f4cc8b39c1b52da14d67792c163eebb7882825a88fe3c310b3650651" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen before the steep dropoff to 2.8V. A typical lithium battery can only be discharged down to 10% before it drops off to a voltage level damaging the cells.</english>
+      <chinese>判定单节电池电量耗尽的电压，应选在电压急降至 2.8 V 前。按原说明，典型锂电池放电至剩余电量约 10% 后，电压可能下降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="SDLOG_DIRS_MAX" recordSha256="8495b494ad6a8b1d93921b66b101203066af49990c253e83022f83434ed4adaf" units="">
+      <english>If there are more log directories than this value, the system will delete the oldest directories during startup. In addition, the system will delete old logs if there is not enough free space left. The minimum amount is 300 MB. If this is set to 0, old directories will only be removed if the free space falls below the minimum.</english>
+      <chinese>启动时，日志目录数量超过此值会清理最旧的目录。可用空间低于 300 MB 时也会清理旧日志。设为 0 时，仅按可用空间门槛清理。</chinese>
+      <options>0 1000</options>
+    </param>
+    <param name="SDLOG_EXT" recordSha256="8dc2f681278b59a0939f68c74960bf606f69f6a9ab4687f7aa25d1ebcf59b9e9" units="">
+      <english>A value of -1 indicates the command line argument should be obeyed. A value of 0 disables extended logging mode, a value of 1 enables it. This parameter is only read out before logging starts (which commonly is before arming).</english>
+      <chinese>-1 使用命令行选项，0 停用扩展日志，1 启用。日志开始前读取此项，通常在解锁前。</chinese>
+      <options>-1 1
+-1: Command Line
+0: Disable
+1: Enable</options>
+    </param>
+    <param name="SDLOG_GPSTIME" recordSha256="80b4e0d75da36bf61ad7cdef729a8c9931937389bf8aaccc44c24b2314daf393" units="">
+      <english>Constrain the log folder creation to only use the time stamp if a 3D GPS lock is present.</english>
+      <chinese>创建日志目录时，只有 GPS 已实现三维定位才使用时间戳。</chinese>
+      <options />
+    </param>
+    <param name="SDLOG_MODE" recordSha256="18b0932d76cceccd3e311af522fbe844702009748acae25be89ae6530b3841f2" units="">
+      <english>Determines when to start and stop logging. By default, logging is started when arming the system, and stopped when disarming. This parameter is only for the new logger (SYS_LOGGER=1).</english>
+      <chinese>设置日志记录的开始与停止时点。默认在解锁时开始、上锁时停止。此参数仅适用于新日志记录器（SYS_LOGGER=1）。</chinese>
+      <options>0 2
+0: when armed until disarm (default)
+1: from boot until disarm
+2: from boot until shutdown</options>
+    </param>
+    <param name="SDLOG_PRIO_BOOST" recordSha256="8d444154c0d216e12a273c114d7836f7cb4e813a81ed74d0ec57227e23147566" units="">
+      <english>A value of 0 indicates that the default priority is used. Increasing the parameter in steps of one increases the priority.</english>
+      <chinese>0 使用默认优先级。此值每增加 1，日志记录优先级就提高一级。</chinese>
+      <options>0 3
+0: Low priority
+1: Default priority
+2: Medium priority
+3: Max priority</options>
+    </param>
+    <param name="SDLOG_RATE" recordSha256="868181fe0ac8038a33c2900ec5a4baef64f1e9affdcd3207016c85116ecab3af" units="Hz">
+      <english>A value of -1 indicates the commandline argument should be obeyed. A value of 0 sets the minimum rate, any other value is interpreted as rate in Hertz. This parameter is only read out before logging starts (which commonly is before arming).</english>
+      <chinese>-1 使用命令行选项，0 使用最低记录频率，其他值以 Hz 为单位。日志开始前读取此项，通常在解锁前。</chinese>
+      <options>-1 250</options>
     </param>
   </release>
   <release tag="v1.8.1" git="82aa24adfca29321cfd1209e287eab6c2b16780e" target="px4fmu-v5_default" versionCode="17302015" vendorId="9900" productId="50" boardVersion="50" autopilotVersionBytes="2193a2fcad24aa82" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.8.1/px4fmu-v5_default.px4" assetSha256="4f95e603b45fb78f05d62e60a4400339075fc524859bc246ab2fbbd19bb68f17" metadataSha256="0782965736948ca2731dd541190a807bcd4f576110ed77343049fe6aa2c1e5c7">
@@ -289240,6 +289454,113 @@ bit 3: Load factor check (triggers if measurement is below stall speed)</options
 1: Tiltrotor
 2: Standard</options>
     </param>
+    <param name="BAT_A_PER_V" recordSha256="80b1185dcb0de24be3a03a6c43f6aa5be1e1747344e57f12a7313dbd1cf11d8a" units="">
+      <english>The voltage seen by the 3.3V ADC multiplied by this factor will determine the battery current. A value of -1 means to use the board default.</english>
+      <chinese>3.3 V ADC 的输入电压乘以此系数，得到电池电流。-1 使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_CAPACITY" recordSha256="ee11be340208ea943c735afc4e5d4d9577a7e8efd5130271ce7827dfdf33aee3" units="mAh">
+      <english>Defines the capacity of the attached battery.</english>
+      <chinese>已连接电池的容量。</chinese>
+      <options>-1.0 100000</options>
+    </param>
+    <param name="BAT_CNT_V_CURR" recordSha256="ac7288a102c27b65386a715e25d83bdc2cf33a5d12822f5ea8f78bc7b1eda002" units="">
+      <english>This is not the battery current, but the intermediate ADC voltage. A value of -1 signifies that the board defaults are used, which is highly recommended.</english>
+      <chinese>电流采样的中间 ADC 电压。-1 使用板卡默认值，原说明建议采用该默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_CNT_V_VOLT" recordSha256="f126dede70961d04f059e8a9bb12e94c291b050d9bbe5555c7ca21248f9d0566" units="">
+      <english>This is not the battery voltage, but the intermediate ADC voltage. A value of -1 signifies that the board defaults are used, which is highly recommended.</english>
+      <chinese>电压采样的中间 ADC 电压。-1 使用板卡默认值，原说明建议采用该默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_N_CELLS" recordSha256="adba41a3edc7d9686e793eb44ee70f0f79070a8bc86900b58b8cf58fabf1fa37" units="S">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>已连接电池的串联单体数量。</chinese>
+      <options>0: Unconfigured
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT_R_INTERNAL" recordSha256="b78f44ec104f2e1c477c168caa91f3a0f47a51c5a17528087b004ac176dd3265" units="Ohms">
+      <english>If non-negative, then this will be used in place of BAT_V_LOAD_DROP for all calculations.</english>
+      <chinese>此值为非负数时，计算采用该内阻代替 BAT_V_LOAD_DROP。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT_SOURCE" recordSha256="99664866ffa1742bf47a1d9525e64d102cf363383503022bafd69c3bc43d5c1c" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages.</english>
+      <chinese>电池数据来源。Power Module 表示从电源模块取得测量值。External 表示接收外部 MAVLink 电池状态消息。</chinese>
+      <options>0 1
+0: Power Module
+1: External</options>
+    </param>
+    <param name="BAT_V_CHARGED" recordSha256="54943b1ced8b6d0d18a0b47a01637040408ebcb8c026d88efe363fdcf8aa881f" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full under a mild load. This will never be the nominal voltage of 4.2V</english>
+      <chinese>轻载下判定单节电池已充满时的电压。原说明指出该值低于标称的 4.2 V。</chinese>
+      <options />
+    </param>
+    <param name="BAT_V_DIV" recordSha256="74ed2d4c16963bf9b97ce079bfaa92a68f641b26a5eae1b7fb4a94ab400c3cf1" units="">
+      <english>This is the divider from battery voltage to 3.3V ADC voltage. If using e.g. Mauch power modules the value from the datasheet can be applied straight here. A value of -1 means to use the board default.</english>
+      <chinese>电池电压到 3.3 V ADC 输入的分压系数。使用 Mauch 等电源模块时，可采用模块数据表给出的系数。-1 使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_V_EMPTY" recordSha256="d6250cd4f4cc8b39c1b52da14d67792c163eebb7882825a88fe3c310b3650651" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen before the steep dropoff to 2.8V. A typical lithium battery can only be discharged down to 10% before it drops off to a voltage level damaging the cells.</english>
+      <chinese>判定单节电池电量耗尽的电压，应选在电压急降至 2.8 V 前。按原说明，典型锂电池放电至剩余电量约 10% 后，电压可能下降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="SDLOG_DIRS_MAX" recordSha256="8495b494ad6a8b1d93921b66b101203066af49990c253e83022f83434ed4adaf" units="">
+      <english>If there are more log directories than this value, the system will delete the oldest directories during startup. In addition, the system will delete old logs if there is not enough free space left. The minimum amount is 300 MB. If this is set to 0, old directories will only be removed if the free space falls below the minimum.</english>
+      <chinese>启动时，日志目录数量超过此值会清理最旧的目录。可用空间低于 300 MB 时也会清理旧日志。设为 0 时，仅按可用空间门槛清理。</chinese>
+      <options>0 1000</options>
+    </param>
+    <param name="SDLOG_EXT" recordSha256="8dc2f681278b59a0939f68c74960bf606f69f6a9ab4687f7aa25d1ebcf59b9e9" units="">
+      <english>A value of -1 indicates the command line argument should be obeyed. A value of 0 disables extended logging mode, a value of 1 enables it. This parameter is only read out before logging starts (which commonly is before arming).</english>
+      <chinese>-1 使用命令行选项，0 停用扩展日志，1 启用。日志开始前读取此项，通常在解锁前。</chinese>
+      <options>-1 1
+-1: Command Line
+0: Disable
+1: Enable</options>
+    </param>
+    <param name="SDLOG_GPSTIME" recordSha256="80b4e0d75da36bf61ad7cdef729a8c9931937389bf8aaccc44c24b2314daf393" units="">
+      <english>Constrain the log folder creation to only use the time stamp if a 3D GPS lock is present.</english>
+      <chinese>创建日志目录时，只有 GPS 已实现三维定位才使用时间戳。</chinese>
+      <options />
+    </param>
+    <param name="SDLOG_MODE" recordSha256="18b0932d76cceccd3e311af522fbe844702009748acae25be89ae6530b3841f2" units="">
+      <english>Determines when to start and stop logging. By default, logging is started when arming the system, and stopped when disarming. This parameter is only for the new logger (SYS_LOGGER=1).</english>
+      <chinese>设置日志记录的开始与停止时点。默认在解锁时开始、上锁时停止。此参数仅适用于新日志记录器（SYS_LOGGER=1）。</chinese>
+      <options>0 2
+0: when armed until disarm (default)
+1: from boot until disarm
+2: from boot until shutdown</options>
+    </param>
+    <param name="SDLOG_PRIO_BOOST" recordSha256="8d444154c0d216e12a273c114d7836f7cb4e813a81ed74d0ec57227e23147566" units="">
+      <english>A value of 0 indicates that the default priority is used. Increasing the parameter in steps of one increases the priority.</english>
+      <chinese>0 使用默认优先级。此值每增加 1，日志记录优先级就提高一级。</chinese>
+      <options>0 3
+0: Low priority
+1: Default priority
+2: Medium priority
+3: Max priority</options>
+    </param>
+    <param name="SDLOG_RATE" recordSha256="868181fe0ac8038a33c2900ec5a4baef64f1e9affdcd3207016c85116ecab3af" units="Hz">
+      <english>A value of -1 indicates the commandline argument should be obeyed. A value of 0 sets the minimum rate, any other value is interpreted as rate in Hertz. This parameter is only read out before logging starts (which commonly is before arming).</english>
+      <chinese>-1 使用命令行选项，0 使用最低记录频率，其他值以 Hz 为单位。日志开始前读取此项，通常在解锁前。</chinese>
+      <options>-1 250</options>
+    </param>
   </release>
   <release tag="v1.8.2" git="f13bbacd5277123d6af2cb5ed21587c220031353" target="px4fmu-v5_default" versionCode="17302271" vendorId="9900" productId="50" boardVersion="50" autopilotVersionBytes="3d127752cdba3bf1" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.8.2/px4fmu-v5_default.px4" assetSha256="ff5ce99b6c5e107cb4066616e6ce1eb8e0cd435de826cf097368cfd0d0e21a22" metadataSha256="0782965736948ca2731dd541190a807bcd4f576110ed77343049fe6aa2c1e5c7">
     <param name="ctl_dir" recordSha256="93c279d3f5bd7aa8e89b19a84220f9d032c60942ff27099762934a70af08c943" units="">
@@ -292807,6 +293128,113 @@ bit 3: Load factor check (triggers if measurement is below stall speed)</options
 0: Tailsitter
 1: Tiltrotor
 2: Standard</options>
+    </param>
+    <param name="BAT_A_PER_V" recordSha256="80b1185dcb0de24be3a03a6c43f6aa5be1e1747344e57f12a7313dbd1cf11d8a" units="">
+      <english>The voltage seen by the 3.3V ADC multiplied by this factor will determine the battery current. A value of -1 means to use the board default.</english>
+      <chinese>3.3 V ADC 的输入电压乘以此系数，得到电池电流。-1 使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_CAPACITY" recordSha256="ee11be340208ea943c735afc4e5d4d9577a7e8efd5130271ce7827dfdf33aee3" units="mAh">
+      <english>Defines the capacity of the attached battery.</english>
+      <chinese>已连接电池的容量。</chinese>
+      <options>-1.0 100000</options>
+    </param>
+    <param name="BAT_CNT_V_CURR" recordSha256="ac7288a102c27b65386a715e25d83bdc2cf33a5d12822f5ea8f78bc7b1eda002" units="">
+      <english>This is not the battery current, but the intermediate ADC voltage. A value of -1 signifies that the board defaults are used, which is highly recommended.</english>
+      <chinese>电流采样的中间 ADC 电压。-1 使用板卡默认值，原说明建议采用该默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_CNT_V_VOLT" recordSha256="f126dede70961d04f059e8a9bb12e94c291b050d9bbe5555c7ca21248f9d0566" units="">
+      <english>This is not the battery voltage, but the intermediate ADC voltage. A value of -1 signifies that the board defaults are used, which is highly recommended.</english>
+      <chinese>电压采样的中间 ADC 电压。-1 使用板卡默认值，原说明建议采用该默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_N_CELLS" recordSha256="adba41a3edc7d9686e793eb44ee70f0f79070a8bc86900b58b8cf58fabf1fa37" units="S">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>已连接电池的串联单体数量。</chinese>
+      <options>0: Unconfigured
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT_R_INTERNAL" recordSha256="b78f44ec104f2e1c477c168caa91f3a0f47a51c5a17528087b004ac176dd3265" units="Ohms">
+      <english>If non-negative, then this will be used in place of BAT_V_LOAD_DROP for all calculations.</english>
+      <chinese>此值为非负数时，计算采用该内阻代替 BAT_V_LOAD_DROP。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT_SOURCE" recordSha256="99664866ffa1742bf47a1d9525e64d102cf363383503022bafd69c3bc43d5c1c" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages.</english>
+      <chinese>电池数据来源。Power Module 表示从电源模块取得测量值。External 表示接收外部 MAVLink 电池状态消息。</chinese>
+      <options>0 1
+0: Power Module
+1: External</options>
+    </param>
+    <param name="BAT_V_CHARGED" recordSha256="54943b1ced8b6d0d18a0b47a01637040408ebcb8c026d88efe363fdcf8aa881f" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full under a mild load. This will never be the nominal voltage of 4.2V</english>
+      <chinese>轻载下判定单节电池已充满时的电压。原说明指出该值低于标称的 4.2 V。</chinese>
+      <options />
+    </param>
+    <param name="BAT_V_DIV" recordSha256="74ed2d4c16963bf9b97ce079bfaa92a68f641b26a5eae1b7fb4a94ab400c3cf1" units="">
+      <english>This is the divider from battery voltage to 3.3V ADC voltage. If using e.g. Mauch power modules the value from the datasheet can be applied straight here. A value of -1 means to use the board default.</english>
+      <chinese>电池电压到 3.3 V ADC 输入的分压系数。使用 Mauch 等电源模块时，可采用模块数据表给出的系数。-1 使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_V_EMPTY" recordSha256="d6250cd4f4cc8b39c1b52da14d67792c163eebb7882825a88fe3c310b3650651" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen before the steep dropoff to 2.8V. A typical lithium battery can only be discharged down to 10% before it drops off to a voltage level damaging the cells.</english>
+      <chinese>判定单节电池电量耗尽的电压，应选在电压急降至 2.8 V 前。按原说明，典型锂电池放电至剩余电量约 10% 后，电压可能下降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="SDLOG_DIRS_MAX" recordSha256="8495b494ad6a8b1d93921b66b101203066af49990c253e83022f83434ed4adaf" units="">
+      <english>If there are more log directories than this value, the system will delete the oldest directories during startup. In addition, the system will delete old logs if there is not enough free space left. The minimum amount is 300 MB. If this is set to 0, old directories will only be removed if the free space falls below the minimum.</english>
+      <chinese>启动时，日志目录数量超过此值会清理最旧的目录。可用空间低于 300 MB 时也会清理旧日志。设为 0 时，仅按可用空间门槛清理。</chinese>
+      <options>0 1000</options>
+    </param>
+    <param name="SDLOG_EXT" recordSha256="8dc2f681278b59a0939f68c74960bf606f69f6a9ab4687f7aa25d1ebcf59b9e9" units="">
+      <english>A value of -1 indicates the command line argument should be obeyed. A value of 0 disables extended logging mode, a value of 1 enables it. This parameter is only read out before logging starts (which commonly is before arming).</english>
+      <chinese>-1 使用命令行选项，0 停用扩展日志，1 启用。日志开始前读取此项，通常在解锁前。</chinese>
+      <options>-1 1
+-1: Command Line
+0: Disable
+1: Enable</options>
+    </param>
+    <param name="SDLOG_GPSTIME" recordSha256="80b4e0d75da36bf61ad7cdef729a8c9931937389bf8aaccc44c24b2314daf393" units="">
+      <english>Constrain the log folder creation to only use the time stamp if a 3D GPS lock is present.</english>
+      <chinese>创建日志目录时，只有 GPS 已实现三维定位才使用时间戳。</chinese>
+      <options />
+    </param>
+    <param name="SDLOG_MODE" recordSha256="18b0932d76cceccd3e311af522fbe844702009748acae25be89ae6530b3841f2" units="">
+      <english>Determines when to start and stop logging. By default, logging is started when arming the system, and stopped when disarming. This parameter is only for the new logger (SYS_LOGGER=1).</english>
+      <chinese>设置日志记录的开始与停止时点。默认在解锁时开始、上锁时停止。此参数仅适用于新日志记录器（SYS_LOGGER=1）。</chinese>
+      <options>0 2
+0: when armed until disarm (default)
+1: from boot until disarm
+2: from boot until shutdown</options>
+    </param>
+    <param name="SDLOG_PRIO_BOOST" recordSha256="8d444154c0d216e12a273c114d7836f7cb4e813a81ed74d0ec57227e23147566" units="">
+      <english>A value of 0 indicates that the default priority is used. Increasing the parameter in steps of one increases the priority.</english>
+      <chinese>0 使用默认优先级。此值每增加 1，日志记录优先级就提高一级。</chinese>
+      <options>0 3
+0: Low priority
+1: Default priority
+2: Medium priority
+3: Max priority</options>
+    </param>
+    <param name="SDLOG_RATE" recordSha256="868181fe0ac8038a33c2900ec5a4baef64f1e9affdcd3207016c85116ecab3af" units="Hz">
+      <english>A value of -1 indicates the commandline argument should be obeyed. A value of 0 sets the minimum rate, any other value is interpreted as rate in Hertz. This parameter is only read out before logging starts (which commonly is before arming).</english>
+      <chinese>-1 使用命令行选项，0 使用最低记录频率，其他值以 Hz 为单位。日志开始前读取此项，通常在解锁前。</chinese>
+      <options>-1 250</options>
     </param>
   </release>
   <release tag="v1.9.0" git="ea48cd4970977f4d189c1a9ba82483ac03852299" target="px4_fmu-v5_default" versionCode="17367295" vendorId="9900" productId="50" boardVersion="50" autopilotVersionBytes="0000007049cd48ea" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.9.0/px4_fmu-v5_default.px4" assetSha256="5e2b7c5950349ca0dc75e43eeeea7f83a001c2f06b4192291def53d5a6d20044" metadataSha256="c85be7dc00c4eafdd1bb2d2c3559422a4ab4dbfa5287eccc8470640655fe4100" variantEvidenceSha256="56e45dfbfd771b981f016bf565cb9943d23c6f20ec54a75011ff7d21fe3095e2">
@@ -296883,6 +297311,86 @@ bit 3: Load factor check (triggers if measurement is below stall speed)</options
 1: Tiltrotor
 2: Standard</options>
     </param>
+    <param name="BAT_ADC_CHANNEL" recordSha256="44b16304d387cc81ad66a8bede9b214ced397e30ac3821c9c827439525486550" units="">
+      <english>This parameter specifies the ADC channel used to monitor voltage of main power battery. A value of -1 means to use the board default.</english>
+      <chinese>监测主电池电压所用的 ADC 通道。-1 使用板卡默认通道。</chinese>
+      <options />
+    </param>
+    <param name="BAT_A_PER_V" recordSha256="01333ea75ae722b6c41b2e62a0da8d01d3ebdd2c9fbebb306cb7b388ef709909" units="">
+      <english>The voltage seen by the 3.3V ADC multiplied by this factor will determine the battery current. A value of -1 means to use the board default.</english>
+      <chinese>3.3 V ADC 的输入电压乘以此系数，得到电池电流。-1 使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_CAPACITY" recordSha256="4049e9c9b53ef6e8719ba53514a7636e91402439b37d58c12aa8ea110182685a" units="mAh">
+      <english>Defines the capacity of the attached battery.</english>
+      <chinese>已连接电池的容量。</chinese>
+      <options>-1.0 100000</options>
+    </param>
+    <param name="BAT_CNT_V_CURR" recordSha256="9b0e23a6d7aa0a6bc34e30b0922500443d74c4ae3e8a000008a602ceedfa9c17" units="">
+      <english>This is not the battery current, but the intermediate ADC voltage. A value of -1 signifies that the board defaults are used, which is highly recommended.</english>
+      <chinese>电流采样的中间 ADC 电压。-1 使用板卡默认值，原说明建议采用该默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_CNT_V_VOLT" recordSha256="6309f7f8b9e5f6c10653a1c213962638370d03fb25f800754447758a029ea43b" units="">
+      <english>This is not the battery voltage, but the intermediate ADC voltage. A value of -1 signifies that the board defaults are used, which is highly recommended.</english>
+      <chinese>电压采样的中间 ADC 电压。-1 使用板卡默认值，原说明建议采用该默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_N_CELLS" recordSha256="1376616355ffb752290a686449ad4b7974bb2176a2a865512e058d0b7fdd9d7d" units="S">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>已连接电池的串联单体数量。</chinese>
+      <options>0: Unconfigured
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT_R_INTERNAL" recordSha256="b0d04cf2c5139af6ef571fbf78f6ae7f297af8ae4eaf282bbabdf66659e8125d" units="Ohms">
+      <english>If non-negative, then this will be used in place of BAT_V_LOAD_DROP for all calculations.</english>
+      <chinese>此值为非负数时，计算采用该内阻代替 BAT_V_LOAD_DROP。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT_SOURCE" recordSha256="990e33cd6972b5323184e43144a22c7ae65d25c86cf8a10d07dbb648b1aa5978" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages.</english>
+      <chinese>电池数据来源。Power Module 表示从电源模块取得测量值。External 表示接收外部 MAVLink 电池状态消息。</chinese>
+      <options>0 1
+0: Power Module
+1: External</options>
+    </param>
+    <param name="BAT_V_CHARGED" recordSha256="8d6b7b119db89f31e551b3fe0f2687e8ac4fa036235422e332d5cb975bfb2e04" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full under a mild load. This will never be the nominal voltage of 4.2V</english>
+      <chinese>轻载下判定单节电池已充满时的电压。原说明指出该值低于标称的 4.2 V。</chinese>
+      <options />
+    </param>
+    <param name="BAT_V_DIV" recordSha256="b35cb1ba583ff5ff8d7b7e8906fe88d0dc86b1c7b3939f15def34218ef663cd3" units="">
+      <english>This is the divider from battery voltage to 3.3V ADC voltage. If using e.g. Mauch power modules the value from the datasheet can be applied straight here. A value of -1 means to use the board default.</english>
+      <chinese>电池电压到 3.3 V ADC 输入的分压系数。使用 Mauch 等电源模块时，可采用模块数据表给出的系数。-1 使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_V_EMPTY" recordSha256="4fb30fe4e9199e0d68bb7598a44410d853ddf29c98271e9b765837c304fd91e2" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen before the steep dropoff to 2.8V. A typical lithium battery can only be discharged down to 10% before it drops off to a voltage level damaging the cells.</english>
+      <chinese>判定单节电池电量耗尽的电压，应选在电压急降至 2.8 V 前。按原说明，典型锂电池放电至剩余电量约 10% 后，电压可能下降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="SDLOG_MODE" recordSha256="a3a07feffbb16a32e409b061d1a3f8ac3b63c1aea24af3e35c666c89b20be435" units="">
+      <english>Determines when to start and stop logging. By default, logging is started when arming the system, and stopped when disarming.</english>
+      <chinese>设置日志记录的开始与停止时点。默认在解锁时开始、上锁时停止。</chinese>
+      <options>-1: disabled
+0: when armed until disarm (default)
+1: from boot until disarm
+2: from boot until shutdown</options>
+    </param>
   </release>
   <release tag="v1.9.1" git="f8db8650d0e529ab50767d58ee01fd54e5b9c3c4" target="px4_fmu-v5_default" versionCode="17367551" vendorId="9900" productId="50" boardVersion="50" autopilotVersionBytes="000000d05086dbf8" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.9.1/px4_fmu-v5_default.px4" assetSha256="a43539a683cefe2a1ee17df4419bde9baec52a0648089c1cc198b3338846afba" metadataSha256="a5575c83a973dceac9b13810df29976ec9ae8c4fb4c2e59d7df54b4df5f426ff" variantEvidenceSha256="56e45dfbfd771b981f016bf565cb9943d23c6f20ec54a75011ff7d21fe3095e2">
     <param name="ctl_dir" recordSha256="93c279d3f5bd7aa8e89b19a84220f9d032c60942ff27099762934a70af08c943" units="">
@@ -300958,6 +301466,86 @@ bit 3: Load factor check (triggers if measurement is below stall speed)</options
 1: Tiltrotor
 2: Standard</options>
     </param>
+    <param name="BAT_ADC_CHANNEL" recordSha256="44b16304d387cc81ad66a8bede9b214ced397e30ac3821c9c827439525486550" units="">
+      <english>This parameter specifies the ADC channel used to monitor voltage of main power battery. A value of -1 means to use the board default.</english>
+      <chinese>监测主电池电压所用的 ADC 通道。-1 使用板卡默认通道。</chinese>
+      <options />
+    </param>
+    <param name="BAT_A_PER_V" recordSha256="01333ea75ae722b6c41b2e62a0da8d01d3ebdd2c9fbebb306cb7b388ef709909" units="">
+      <english>The voltage seen by the 3.3V ADC multiplied by this factor will determine the battery current. A value of -1 means to use the board default.</english>
+      <chinese>3.3 V ADC 的输入电压乘以此系数，得到电池电流。-1 使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_CAPACITY" recordSha256="4049e9c9b53ef6e8719ba53514a7636e91402439b37d58c12aa8ea110182685a" units="mAh">
+      <english>Defines the capacity of the attached battery.</english>
+      <chinese>已连接电池的容量。</chinese>
+      <options>-1.0 100000</options>
+    </param>
+    <param name="BAT_CNT_V_CURR" recordSha256="9b0e23a6d7aa0a6bc34e30b0922500443d74c4ae3e8a000008a602ceedfa9c17" units="">
+      <english>This is not the battery current, but the intermediate ADC voltage. A value of -1 signifies that the board defaults are used, which is highly recommended.</english>
+      <chinese>电流采样的中间 ADC 电压。-1 使用板卡默认值，原说明建议采用该默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_CNT_V_VOLT" recordSha256="6309f7f8b9e5f6c10653a1c213962638370d03fb25f800754447758a029ea43b" units="">
+      <english>This is not the battery voltage, but the intermediate ADC voltage. A value of -1 signifies that the board defaults are used, which is highly recommended.</english>
+      <chinese>电压采样的中间 ADC 电压。-1 使用板卡默认值，原说明建议采用该默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_N_CELLS" recordSha256="1376616355ffb752290a686449ad4b7974bb2176a2a865512e058d0b7fdd9d7d" units="S">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>已连接电池的串联单体数量。</chinese>
+      <options>0: Unconfigured
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT_R_INTERNAL" recordSha256="b0d04cf2c5139af6ef571fbf78f6ae7f297af8ae4eaf282bbabdf66659e8125d" units="Ohms">
+      <english>If non-negative, then this will be used in place of BAT_V_LOAD_DROP for all calculations.</english>
+      <chinese>此值为非负数时，计算采用该内阻代替 BAT_V_LOAD_DROP。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT_SOURCE" recordSha256="990e33cd6972b5323184e43144a22c7ae65d25c86cf8a10d07dbb648b1aa5978" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages.</english>
+      <chinese>电池数据来源。Power Module 表示从电源模块取得测量值。External 表示接收外部 MAVLink 电池状态消息。</chinese>
+      <options>0 1
+0: Power Module
+1: External</options>
+    </param>
+    <param name="BAT_V_CHARGED" recordSha256="8d6b7b119db89f31e551b3fe0f2687e8ac4fa036235422e332d5cb975bfb2e04" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full under a mild load. This will never be the nominal voltage of 4.2V</english>
+      <chinese>轻载下判定单节电池已充满时的电压。原说明指出该值低于标称的 4.2 V。</chinese>
+      <options />
+    </param>
+    <param name="BAT_V_DIV" recordSha256="b35cb1ba583ff5ff8d7b7e8906fe88d0dc86b1c7b3939f15def34218ef663cd3" units="">
+      <english>This is the divider from battery voltage to 3.3V ADC voltage. If using e.g. Mauch power modules the value from the datasheet can be applied straight here. A value of -1 means to use the board default.</english>
+      <chinese>电池电压到 3.3 V ADC 输入的分压系数。使用 Mauch 等电源模块时，可采用模块数据表给出的系数。-1 使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_V_EMPTY" recordSha256="4fb30fe4e9199e0d68bb7598a44410d853ddf29c98271e9b765837c304fd91e2" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen before the steep dropoff to 2.8V. A typical lithium battery can only be discharged down to 10% before it drops off to a voltage level damaging the cells.</english>
+      <chinese>判定单节电池电量耗尽的电压，应选在电压急降至 2.8 V 前。按原说明，典型锂电池放电至剩余电量约 10% 后，电压可能下降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="SDLOG_MODE" recordSha256="a3a07feffbb16a32e409b061d1a3f8ac3b63c1aea24af3e35c666c89b20be435" units="">
+      <english>Determines when to start and stop logging. By default, logging is started when arming the system, and stopped when disarming.</english>
+      <chinese>设置日志记录的开始与停止时点。默认在解锁时开始、上锁时停止。</chinese>
+      <options>-1: disabled
+0: when armed until disarm (default)
+1: from boot until disarm
+2: from boot until shutdown</options>
+    </param>
   </release>
   <release tag="v1.9.2" git="106905871d374c125730fe675266d67c7f869469" target="px4_fmu-v5_default" versionCode="17367807" vendorId="9900" productId="50" boardVersion="50" autopilotVersionBytes="0000001d87056910" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.9.2/px4_fmu-v5_default.px4" assetSha256="6b099710f9edb4fbd6ba9eefba62f74b8edeaf4d736b7c45cbe42197616d68fc" metadataSha256="a5575c83a973dceac9b13810df29976ec9ae8c4fb4c2e59d7df54b4df5f426ff" variantEvidenceSha256="56e45dfbfd771b981f016bf565cb9943d23c6f20ec54a75011ff7d21fe3095e2">
     <param name="ctl_dir" recordSha256="93c279d3f5bd7aa8e89b19a84220f9d032c60942ff27099762934a70af08c943" units="">
@@ -305032,6 +305620,86 @@ bit 3: Load factor check (triggers if measurement is below stall speed)</options
 0: Tailsitter
 1: Tiltrotor
 2: Standard</options>
+    </param>
+    <param name="BAT_ADC_CHANNEL" recordSha256="44b16304d387cc81ad66a8bede9b214ced397e30ac3821c9c827439525486550" units="">
+      <english>This parameter specifies the ADC channel used to monitor voltage of main power battery. A value of -1 means to use the board default.</english>
+      <chinese>监测主电池电压所用的 ADC 通道。-1 使用板卡默认通道。</chinese>
+      <options />
+    </param>
+    <param name="BAT_A_PER_V" recordSha256="01333ea75ae722b6c41b2e62a0da8d01d3ebdd2c9fbebb306cb7b388ef709909" units="">
+      <english>The voltage seen by the 3.3V ADC multiplied by this factor will determine the battery current. A value of -1 means to use the board default.</english>
+      <chinese>3.3 V ADC 的输入电压乘以此系数，得到电池电流。-1 使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_CAPACITY" recordSha256="4049e9c9b53ef6e8719ba53514a7636e91402439b37d58c12aa8ea110182685a" units="mAh">
+      <english>Defines the capacity of the attached battery.</english>
+      <chinese>已连接电池的容量。</chinese>
+      <options>-1.0 100000</options>
+    </param>
+    <param name="BAT_CNT_V_CURR" recordSha256="9b0e23a6d7aa0a6bc34e30b0922500443d74c4ae3e8a000008a602ceedfa9c17" units="">
+      <english>This is not the battery current, but the intermediate ADC voltage. A value of -1 signifies that the board defaults are used, which is highly recommended.</english>
+      <chinese>电流采样的中间 ADC 电压。-1 使用板卡默认值，原说明建议采用该默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_CNT_V_VOLT" recordSha256="6309f7f8b9e5f6c10653a1c213962638370d03fb25f800754447758a029ea43b" units="">
+      <english>This is not the battery voltage, but the intermediate ADC voltage. A value of -1 signifies that the board defaults are used, which is highly recommended.</english>
+      <chinese>电压采样的中间 ADC 电压。-1 使用板卡默认值，原说明建议采用该默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_N_CELLS" recordSha256="1376616355ffb752290a686449ad4b7974bb2176a2a865512e058d0b7fdd9d7d" units="S">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>已连接电池的串联单体数量。</chinese>
+      <options>0: Unconfigured
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT_R_INTERNAL" recordSha256="b0d04cf2c5139af6ef571fbf78f6ae7f297af8ae4eaf282bbabdf66659e8125d" units="Ohms">
+      <english>If non-negative, then this will be used in place of BAT_V_LOAD_DROP for all calculations.</english>
+      <chinese>此值为非负数时，计算采用该内阻代替 BAT_V_LOAD_DROP。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT_SOURCE" recordSha256="990e33cd6972b5323184e43144a22c7ae65d25c86cf8a10d07dbb648b1aa5978" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages.</english>
+      <chinese>电池数据来源。Power Module 表示从电源模块取得测量值。External 表示接收外部 MAVLink 电池状态消息。</chinese>
+      <options>0 1
+0: Power Module
+1: External</options>
+    </param>
+    <param name="BAT_V_CHARGED" recordSha256="8d6b7b119db89f31e551b3fe0f2687e8ac4fa036235422e332d5cb975bfb2e04" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full under a mild load. This will never be the nominal voltage of 4.2V</english>
+      <chinese>轻载下判定单节电池已充满时的电压。原说明指出该值低于标称的 4.2 V。</chinese>
+      <options />
+    </param>
+    <param name="BAT_V_DIV" recordSha256="b35cb1ba583ff5ff8d7b7e8906fe88d0dc86b1c7b3939f15def34218ef663cd3" units="">
+      <english>This is the divider from battery voltage to 3.3V ADC voltage. If using e.g. Mauch power modules the value from the datasheet can be applied straight here. A value of -1 means to use the board default.</english>
+      <chinese>电池电压到 3.3 V ADC 输入的分压系数。使用 Mauch 等电源模块时，可采用模块数据表给出的系数。-1 使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_V_EMPTY" recordSha256="4fb30fe4e9199e0d68bb7598a44410d853ddf29c98271e9b765837c304fd91e2" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen before the steep dropoff to 2.8V. A typical lithium battery can only be discharged down to 10% before it drops off to a voltage level damaging the cells.</english>
+      <chinese>判定单节电池电量耗尽的电压，应选在电压急降至 2.8 V 前。按原说明，典型锂电池放电至剩余电量约 10% 后，电压可能下降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
+    <param name="SDLOG_MODE" recordSha256="a3a07feffbb16a32e409b061d1a3f8ac3b63c1aea24af3e35c666c89b20be435" units="">
+      <english>Determines when to start and stop logging. By default, logging is started when arming the system, and stopped when disarming.</english>
+      <chinese>设置日志记录的开始与停止时点。默认在解锁时开始、上锁时停止。</chinese>
+      <options>-1: disabled
+0: when armed until disarm (default)
+1: from boot until disarm
+2: from boot until shutdown</options>
     </param>
   </release>
   <release tag="v1.10.0" git="4f6faac2c86daa14417b33bfbf9c4e44bf17492a" target="px4_fmu-v5_default" versionCode="17432831" vendorId="9900" productId="50" boardVersion="50" autopilotVersionBytes="000000c8c2aa6f4f" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.10.0/px4_fmu-v5_default.px4" assetSha256="c238dd04bc08f54af465cdb5912ab1eaf65d061cdbede161c97758513dd938e1" metadataSha256="8ca65e0a418c7e496044ee8500dae0038fe3646b4c91160f1b4e5f7de0ddfa23" variantEvidenceSha256="56e45dfbfd771b981f016bf565cb9943d23c6f20ec54a75011ff7d21fe3095e2">
@@ -309779,6 +310447,78 @@ bit 3: Load factor check (triggers if measurement is below stall speed)</options
 1: Tiltrotor
 2: Standard</options>
     </param>
+    <param name="BAT_ADC_CHANNEL" recordSha256="44b16304d387cc81ad66a8bede9b214ced397e30ac3821c9c827439525486550" units="">
+      <english>This parameter specifies the ADC channel used to monitor voltage of main power battery. A value of -1 means to use the board default.</english>
+      <chinese>监测主电池电压所用的 ADC 通道。-1 使用板卡默认通道。</chinese>
+      <options />
+    </param>
+    <param name="BAT_A_PER_V" recordSha256="01333ea75ae722b6c41b2e62a0da8d01d3ebdd2c9fbebb306cb7b388ef709909" units="">
+      <english>The voltage seen by the 3.3V ADC multiplied by this factor will determine the battery current. A value of -1 means to use the board default.</english>
+      <chinese>3.3 V ADC 的输入电压乘以此系数，得到电池电流。-1 使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_CAPACITY" recordSha256="4049e9c9b53ef6e8719ba53514a7636e91402439b37d58c12aa8ea110182685a" units="mAh">
+      <english>Defines the capacity of the attached battery.</english>
+      <chinese>已连接电池的容量。</chinese>
+      <options>-1.0 100000</options>
+    </param>
+    <param name="BAT_CNT_V_CURR" recordSha256="9b0e23a6d7aa0a6bc34e30b0922500443d74c4ae3e8a000008a602ceedfa9c17" units="">
+      <english>This is not the battery current, but the intermediate ADC voltage. A value of -1 signifies that the board defaults are used, which is highly recommended.</english>
+      <chinese>电流采样的中间 ADC 电压。-1 使用板卡默认值，原说明建议采用该默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_CNT_V_VOLT" recordSha256="6309f7f8b9e5f6c10653a1c213962638370d03fb25f800754447758a029ea43b" units="">
+      <english>This is not the battery voltage, but the intermediate ADC voltage. A value of -1 signifies that the board defaults are used, which is highly recommended.</english>
+      <chinese>电压采样的中间 ADC 电压。-1 使用板卡默认值，原说明建议采用该默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_N_CELLS" recordSha256="1376616355ffb752290a686449ad4b7974bb2176a2a865512e058d0b7fdd9d7d" units="S">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>已连接电池的串联单体数量。</chinese>
+      <options>0: Unconfigured
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT_R_INTERNAL" recordSha256="b0d04cf2c5139af6ef571fbf78f6ae7f297af8ae4eaf282bbabdf66659e8125d" units="Ohms">
+      <english>If non-negative, then this will be used in place of BAT_V_LOAD_DROP for all calculations.</english>
+      <chinese>此值为非负数时，计算采用该内阻代替 BAT_V_LOAD_DROP。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT_SOURCE" recordSha256="990e33cd6972b5323184e43144a22c7ae65d25c86cf8a10d07dbb648b1aa5978" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages.</english>
+      <chinese>电池数据来源。Power Module 表示从电源模块取得测量值。External 表示接收外部 MAVLink 电池状态消息。</chinese>
+      <options>0 1
+0: Power Module
+1: External</options>
+    </param>
+    <param name="BAT_V_CHARGED" recordSha256="8d6b7b119db89f31e551b3fe0f2687e8ac4fa036235422e332d5cb975bfb2e04" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full under a mild load. This will never be the nominal voltage of 4.2V</english>
+      <chinese>轻载下判定单节电池已充满时的电压。原说明指出该值低于标称的 4.2 V。</chinese>
+      <options />
+    </param>
+    <param name="BAT_V_DIV" recordSha256="b35cb1ba583ff5ff8d7b7e8906fe88d0dc86b1c7b3939f15def34218ef663cd3" units="">
+      <english>This is the divider from battery voltage to 3.3V ADC voltage. If using e.g. Mauch power modules the value from the datasheet can be applied straight here. A value of -1 means to use the board default.</english>
+      <chinese>电池电压到 3.3 V ADC 输入的分压系数。使用 Mauch 等电源模块时，可采用模块数据表给出的系数。-1 使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_V_EMPTY" recordSha256="4fb30fe4e9199e0d68bb7598a44410d853ddf29c98271e9b765837c304fd91e2" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen before the steep dropoff to 2.8V. A typical lithium battery can only be discharged down to 10% before it drops off to a voltage level damaging the cells.</english>
+      <chinese>判定单节电池电量耗尽的电压，应选在电压急降至 2.8 V 前。按原说明，典型锂电池放电至剩余电量约 10% 后，电压可能下降到会损伤电芯的水平。</chinese>
+      <options />
+    </param>
   </release>
   <release tag="v1.10.1" git="e0f016c2b3db160284bbaaadaf70bef84592d81e" target="px4_fmu-v5_default" versionCode="17433087" vendorId="9900" productId="50" boardVersion="50" autopilotVersionBytes="000000b3c216f0e0" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.10.1/px4_fmu-v5_default.px4" assetSha256="86064b729b1b25c7f0a041df23f7a2955665d0eb92137587638778254dc86c91" metadataSha256="8ca65e0a418c7e496044ee8500dae0038fe3646b4c91160f1b4e5f7de0ddfa23" variantEvidenceSha256="56e45dfbfd771b981f016bf565cb9943d23c6f20ec54a75011ff7d21fe3095e2">
     <param name="ctl_dir" recordSha256="93c279d3f5bd7aa8e89b19a84220f9d032c60942ff27099762934a70af08c943" units="">
@@ -314524,6 +315264,78 @@ bit 3: Load factor check (triggers if measurement is below stall speed)</options
 0: Tailsitter
 1: Tiltrotor
 2: Standard</options>
+    </param>
+    <param name="BAT_ADC_CHANNEL" recordSha256="44b16304d387cc81ad66a8bede9b214ced397e30ac3821c9c827439525486550" units="">
+      <english>This parameter specifies the ADC channel used to monitor voltage of main power battery. A value of -1 means to use the board default.</english>
+      <chinese>监测主电池电压所用的 ADC 通道。-1 使用板卡默认通道。</chinese>
+      <options />
+    </param>
+    <param name="BAT_A_PER_V" recordSha256="01333ea75ae722b6c41b2e62a0da8d01d3ebdd2c9fbebb306cb7b388ef709909" units="">
+      <english>The voltage seen by the 3.3V ADC multiplied by this factor will determine the battery current. A value of -1 means to use the board default.</english>
+      <chinese>3.3 V ADC 的输入电压乘以此系数，得到电池电流。-1 使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_CAPACITY" recordSha256="4049e9c9b53ef6e8719ba53514a7636e91402439b37d58c12aa8ea110182685a" units="mAh">
+      <english>Defines the capacity of the attached battery.</english>
+      <chinese>已连接电池的容量。</chinese>
+      <options>-1.0 100000</options>
+    </param>
+    <param name="BAT_CNT_V_CURR" recordSha256="9b0e23a6d7aa0a6bc34e30b0922500443d74c4ae3e8a000008a602ceedfa9c17" units="">
+      <english>This is not the battery current, but the intermediate ADC voltage. A value of -1 signifies that the board defaults are used, which is highly recommended.</english>
+      <chinese>电流采样的中间 ADC 电压。-1 使用板卡默认值，原说明建议采用该默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_CNT_V_VOLT" recordSha256="6309f7f8b9e5f6c10653a1c213962638370d03fb25f800754447758a029ea43b" units="">
+      <english>This is not the battery voltage, but the intermediate ADC voltage. A value of -1 signifies that the board defaults are used, which is highly recommended.</english>
+      <chinese>电压采样的中间 ADC 电压。-1 使用板卡默认值，原说明建议采用该默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_N_CELLS" recordSha256="1376616355ffb752290a686449ad4b7974bb2176a2a865512e058d0b7fdd9d7d" units="S">
+      <english>Defines the number of cells the attached battery consists of.</english>
+      <chinese>已连接电池的串联单体数量。</chinese>
+      <options>0: Unconfigured
+2: 2S Battery
+3: 3S Battery
+4: 4S Battery
+5: 5S Battery
+6: 6S Battery
+7: 7S Battery
+8: 8S Battery
+9: 9S Battery
+10: 10S Battery
+11: 11S Battery
+12: 12S Battery
+13: 13S Battery
+14: 14S Battery
+15: 15S Battery
+16: 16S Battery</options>
+    </param>
+    <param name="BAT_R_INTERNAL" recordSha256="b0d04cf2c5139af6ef571fbf78f6ae7f297af8ae4eaf282bbabdf66659e8125d" units="Ohms">
+      <english>If non-negative, then this will be used in place of BAT_V_LOAD_DROP for all calculations.</english>
+      <chinese>此值为非负数时，计算采用该内阻代替 BAT_V_LOAD_DROP。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
+    <param name="BAT_SOURCE" recordSha256="990e33cd6972b5323184e43144a22c7ae65d25c86cf8a10d07dbb648b1aa5978" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages.</english>
+      <chinese>电池数据来源。Power Module 表示从电源模块取得测量值。External 表示接收外部 MAVLink 电池状态消息。</chinese>
+      <options>0 1
+0: Power Module
+1: External</options>
+    </param>
+    <param name="BAT_V_CHARGED" recordSha256="8d6b7b119db89f31e551b3fe0f2687e8ac4fa036235422e332d5cb975bfb2e04" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered full under a mild load. This will never be the nominal voltage of 4.2V</english>
+      <chinese>轻载下判定单节电池已充满时的电压。原说明指出该值低于标称的 4.2 V。</chinese>
+      <options />
+    </param>
+    <param name="BAT_V_DIV" recordSha256="b35cb1ba583ff5ff8d7b7e8906fe88d0dc86b1c7b3939f15def34218ef663cd3" units="">
+      <english>This is the divider from battery voltage to 3.3V ADC voltage. If using e.g. Mauch power modules the value from the datasheet can be applied straight here. A value of -1 means to use the board default.</english>
+      <chinese>电池电压到 3.3 V ADC 输入的分压系数。使用 Mauch 等电源模块时，可采用模块数据表给出的系数。-1 使用板卡默认值。</chinese>
+      <options />
+    </param>
+    <param name="BAT_V_EMPTY" recordSha256="4fb30fe4e9199e0d68bb7598a44410d853ddf29c98271e9b765837c304fd91e2" units="V">
+      <english>Defines the voltage where a single cell of the battery is considered empty. The voltage should be chosen before the steep dropoff to 2.8V. A typical lithium battery can only be discharged down to 10% before it drops off to a voltage level damaging the cells.</english>
+      <chinese>判定单节电池电量耗尽的电压，应选在电压急降至 2.8 V 前。按原说明，典型锂电池放电至剩余电量约 10% 后，电压可能下降到会损伤电芯的水平。</chinese>
+      <options />
     </param>
   </release>
   <release tag="v1.11.0" git="71db0903a910d35a18f10d74c851446a6f66d61f" target="px4_fmu-v6x_default" versionCode="17498367" vendorId="12677" productId="53" boardVersion="53" autopilotVersionBytes="000000a90309db71" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.11.0/px4_fmu-v6x_default.px4" assetSha256="8ffa42d0aaa2338a05f02712128cb1f556c77a8ccef142e892b6ba16b0ee8446" metadataSha256="e24bb4bfa9950a5cec2cc5112ce13d4d56d659989ec2b210ecd05076dbaadb3c">
@@ -320197,6 +321009,25 @@ bit 3: Load factor check (triggers if measurement is below stall speed)</options
 0: Fixed descent speed of MPC_LAND_SPEED
 1: User assisted descent speed</options>
     </param>
+    <param name="BAT1_SOURCE" recordSha256="d5a8f06db58d2bef71ad58c4edc75d1653adbc05b392fd12bc775d50c2d250af" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages. If the value is set to 'ESCs', the battery information are taken from the esc_status message. This requires the ESC to provide both voltage as well as current.</english>
+      <chinese>电池数据来源。Power Module 表示从电源模块取得测量值。External 表示接收外部 MAVLink 电池状态消息。ESCs 表示从 esc_status 消息取得数据，需要电调同时提供电压和电流。</chinese>
+      <options>0: Power Module
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT2_SOURCE" recordSha256="0204dccce38a3bc6ec6939f085abebb785c6ec8dcb328f59dc4ffe044b740488" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages. If the value is set to 'ESCs', the battery information are taken from the esc_status message. This requires the ESC to provide both voltage as well as current.</english>
+      <chinese>电池数据来源。Power Module 表示从电源模块取得测量值。External 表示接收外部 MAVLink 电池状态消息。ESCs 表示从 esc_status 消息取得数据，需要电调同时提供电压和电流。</chinese>
+      <options>0: Power Module
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT_R_INTERNAL" recordSha256="bf795e7aa34068eb65bdfa2619decf595aa28b84d34ad1d916e67c67bc3089a2" units="Ohms">
+      <english>If non-negative, then this will be used in place of BAT_V_LOAD_DROP for all calculations.</english>
+      <chinese>此值为非负数时，计算采用该内阻代替 BAT_V_LOAD_DROP。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
   </release>
   <release tag="v1.11.1" git="9fcbf18d82b84ac57ee13782b3e501fa077d4d97" target="px4_fmu-v6x_default" versionCode="17498623" vendorId="12677" productId="53" boardVersion="53" autopilotVersionBytes="000000828df1cb9f" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.11.1/px4_fmu-v6x_default.px4" assetSha256="6d7623f286be36328ae60995c606974053242314e6809f9d871857a3e5951010" metadataSha256="e24bb4bfa9950a5cec2cc5112ce13d4d56d659989ec2b210ecd05076dbaadb3c">
     <param name="ctl_dir" recordSha256="93c279d3f5bd7aa8e89b19a84220f9d032c60942ff27099762934a70af08c943" units="">
@@ -325868,6 +326699,25 @@ bit 3: Load factor check (triggers if measurement is below stall speed)</options
       <options>0 1
 0: Fixed descent speed of MPC_LAND_SPEED
 1: User assisted descent speed</options>
+    </param>
+    <param name="BAT1_SOURCE" recordSha256="d5a8f06db58d2bef71ad58c4edc75d1653adbc05b392fd12bc775d50c2d250af" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages. If the value is set to 'ESCs', the battery information are taken from the esc_status message. This requires the ESC to provide both voltage as well as current.</english>
+      <chinese>电池数据来源。Power Module 表示从电源模块取得测量值。External 表示接收外部 MAVLink 电池状态消息。ESCs 表示从 esc_status 消息取得数据，需要电调同时提供电压和电流。</chinese>
+      <options>0: Power Module
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT2_SOURCE" recordSha256="0204dccce38a3bc6ec6939f085abebb785c6ec8dcb328f59dc4ffe044b740488" units="">
+      <english>This parameter controls the source of battery data. The value 'Power Module' means that measurements are expected to come from a power module. If the value is set to 'External' then the system expects to receive mavlink battery status messages. If the value is set to 'ESCs', the battery information are taken from the esc_status message. This requires the ESC to provide both voltage as well as current.</english>
+      <chinese>电池数据来源。Power Module 表示从电源模块取得测量值。External 表示接收外部 MAVLink 电池状态消息。ESCs 表示从 esc_status 消息取得数据，需要电调同时提供电压和电流。</chinese>
+      <options>0: Power Module
+1: External
+2: ESCs</options>
+    </param>
+    <param name="BAT_R_INTERNAL" recordSha256="bf795e7aa34068eb65bdfa2619decf595aa28b84d34ad1d916e67c67bc3089a2" units="Ohms">
+      <english>If non-negative, then this will be used in place of BAT_V_LOAD_DROP for all calculations.</english>
+      <chinese>此值为非负数时，计算采用该内阻代替 BAT_V_LOAD_DROP。</chinese>
+      <options>-1.0 0.2</options>
     </param>
   </release>
   <release tag="v1.11.2" git="97ab8277ed16a548ee2c933c3c56b6360b2d145b" target="px4_fmu-v6x_default" versionCode="17498879" vendorId="12677" productId="53" boardVersion="53" autopilotVersionBytes="000000ed7782ab97" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.11.2/px4_fmu-v6x_default.px4" assetSha256="48d0f0894b23e6c69923e59407c0052e290e32e0444c90c67820fe03f8b742a5" metadataSha256="24eb6a4d50fa482c58dc903e4023e392f8ab2d76cbd93e5964ec3c356d8ad4ac">
@@ -331557,6 +332407,11 @@ bit 3: Load factor check (triggers if measurement is below stall speed)</options
 0: Fixed descent speed of MPC_LAND_SPEED
 1: User assisted descent speed</options>
     </param>
+    <param name="BAT_R_INTERNAL" recordSha256="bf795e7aa34068eb65bdfa2619decf595aa28b84d34ad1d916e67c67bc3089a2" units="Ohms">
+      <english>If non-negative, then this will be used in place of BAT_V_LOAD_DROP for all calculations.</english>
+      <chinese>此值为非负数时，计算采用该内阻代替 BAT_V_LOAD_DROP。</chinese>
+      <options>-1.0 0.2</options>
+    </param>
   </release>
   <release tag="v1.11.3" git="a6274bc5ed01e5c86af79f89890689c239b1d944" target="px4_fmu-v6x_default" versionCode="17499135" vendorId="12677" productId="53" boardVersion="53" autopilotVersionBytes="000000edc54b27a6" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.11.3/px4_fmu-v6x_default.px4" assetSha256="a3c79e64d0f630658e2a7b532d32efd866e5f3a2c56c114343273030cbf19cd4" metadataSha256="24eb6a4d50fa482c58dc903e4023e392f8ab2d76cbd93e5964ec3c356d8ad4ac">
     <param name="ctl_dir" recordSha256="93c279d3f5bd7aa8e89b19a84220f9d032c60942ff27099762934a70af08c943" units="">
@@ -337244,6 +338099,11 @@ bit 3: Load factor check (triggers if measurement is below stall speed)</options
       <options>0 1
 0: Fixed descent speed of MPC_LAND_SPEED
 1: User assisted descent speed</options>
+    </param>
+    <param name="BAT_R_INTERNAL" recordSha256="bf795e7aa34068eb65bdfa2619decf595aa28b84d34ad1d916e67c67bc3089a2" units="Ohms">
+      <english>If non-negative, then this will be used in place of BAT_V_LOAD_DROP for all calculations.</english>
+      <chinese>此值为非负数时，计算采用该内阻代替 BAT_V_LOAD_DROP。</chinese>
+      <options>-1.0 0.2</options>
     </param>
   </release>
 </px4ParameterDescriptions>

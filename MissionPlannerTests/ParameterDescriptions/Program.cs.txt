@@ -4180,6 +4180,11 @@ internal static class Program
         Check(logger?.SearchText.Contains("在上锁时停止") == true &&
             logger.Options.Contains("3: depending on AUX1 RC channel") && later.Key.Contains("px4_fmu-v6x_default"),
             "legacy FMUv6X notes preserve their native enum");
+        var battery = old.Present("BAT_V_EMPTY", true);
+        var earlyLogger = old.Present("SDLOG_MODE", true);
+        Check(battery?.SearchText.Contains("剩余电量约 10%") == true && battery.Units == "V" &&
+            earlyLogger?.SearchText.Contains("此参数仅适用于新日志记录器（SYS_LOGGER=1）") == true,
+            "old stock documentation preserves battery and logger semantics unique to the published XML");
         Check(catalog.IdentifyLegacy(0x010802ff, oldWire, 9900, 50, 0) == null &&
             catalog.IdentifyLegacy(0x010802ff, oldWire, 12677, 50, 50) == null &&
             catalog.IdentifyLegacy(0x010802ff, oldWire, 9900, 53, 50) == null,
