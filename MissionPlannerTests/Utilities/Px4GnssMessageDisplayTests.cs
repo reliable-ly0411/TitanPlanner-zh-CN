@@ -415,9 +415,9 @@ namespace MissionPlannerTests.Utilities
             const string logger = "[logger] Not logging; SD almost full:";
             var versions = new[]
             {
-                (Version: 0x010d03ffu, Hash: new byte[] { 0, 0, 0, 0xd7, 0xa0, 0xb2, 0x8a, 0x1c }, SensorChecks: false),
-                (Version: 0x010f00ffu, Hash: new byte[] { 0, 0, 0, 0x78, 0xb6, 0x63, 0xe7, 0x30 }, SensorChecks: true),
-                (Version: 0x011000ffu, Hash: new byte[] { 0, 0, 0, 0x57, 0x91, 0x53, 0xa3, 0x6e }, SensorChecks: true),
+                (Version: 0x010d03ffu, Hash: new byte[] { 0, 0, 0, 0xd7, 0xa0, 0xb2, 0x8a, 0x1c }, ModernDiagnostics: false),
+                (Version: 0x010f00ffu, Hash: new byte[] { 0, 0, 0, 0x78, 0xb6, 0x63, 0xe7, 0x30 }, ModernDiagnostics: true),
+                (Version: 0x011000ffu, Hash: new byte[] { 0, 0, 0, 0x57, 0x91, 0x53, 0xa3, 0x6e }, ModernDiagnostics: true),
             };
 
             foreach (var proof in versions)
@@ -428,8 +428,8 @@ namespace MissionPlannerTests.Utilities
                     replay.Prove(vehicle: vehicle, version: proof.Version, hash: proof.Hash);
                     var notices = new List<(string Raw, MAV_SEVERITY Level, string Chinese)>
                     {
-                        (sd, MAV_SEVERITY.CRITICAL, proof.SensorChecks ? "预检失败：缺少 FMU 的 SD 卡" : null),
-                        (crash, MAV_SEVERITY.CRITICAL, proof.SensorChecks ? "预检失败：SD 卡上有崩溃转储" : null),
+                        (sd, MAV_SEVERITY.CRITICAL, proof.ModernDiagnostics ? "预检失败：缺少 FMU 的 SD 卡" : null),
+                        (crash, MAV_SEVERITY.CRITICAL, proof.ModernDiagnostics ? "预检失败：SD 卡上有崩溃转储" : null),
                         (logger + " 0 MiB\t", MAV_SEVERITY.CRITICAL, "[logger] 未记录日志，SD 卡空间即将用尽（0 MiB）"),
                         (logger + " 49 MiB\t", MAV_SEVERITY.CRITICAL, "[logger] 未记录日志，SD 卡空间即将用尽（49 MiB）"),
                         (logger + " 50 MiB\t", MAV_SEVERITY.CRITICAL, null),
@@ -439,13 +439,19 @@ namespace MissionPlannerTests.Utilities
                         ("Preflight Fail: Gyro Sensor 4 missing", MAV_SEVERITY.CRITICAL, null),
                         ("Preflight Fail: Gyro Sensor 0 missing", MAV_SEVERITY.WARNING, null),
                         ("Preflight Fail: Power module not connected", MAV_SEVERITY.CRITICAL,
-                            proof.SensorChecks ? "预检失败：电源模块未连接" : null),
+                            proof.ModernDiagnostics ? "预检失败：电源模块未连接" : null),
                     };
                     foreach (var format in NumberedHealthNotices)
+                    {
+                        // The 1.13.3 sender shares six spellings with later releases. For the other
+                        // eight entries it emits the aliases, so the later spellings remain raw here.
+                        bool hasReviewedSpelling = proof.ModernDiagnostics ||
+                                                    !LegacyNumberedHealthAliases.ContainsKey(format.Raw);
                         for (int index = 0; index < 4; index++)
                             notices.Add((string.Format(CultureInfo.InvariantCulture, format.Raw, index),
-                                MAV_SEVERITY.CRITICAL, proof.SensorChecks
+                                MAV_SEVERITY.CRITICAL, hasReviewedSpelling
                                     ? string.Format(CultureInfo.InvariantCulture, format.Chinese, index) : null));
+                    }
 
                     var state = replay.Receiver.MAVlist[1, 1].cs;
                     for (int i = 0; i < notices.Count; i++)
