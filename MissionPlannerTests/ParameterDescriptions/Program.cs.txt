@@ -4590,6 +4590,48 @@ internal static class Program
             "RC2 logging note keeps the official choices for its actual build");
     }
 
+    private static void CheckPx4DefaultBoardDescriptions()
+    {
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        var build118 = new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 };
+        var build115 = new byte[] { 0, 0, 0, 0x78, 0xb6, 0x63, 0xe7, 0x30 };
+        foreach (var board in new[]
+        {
+            (Tag: "v1.18.0", Target: "cubepilot_cubeorange_default", Version: 0x011200ffu, Build: build118,
+                Vendor: (ushort)0x2dae, Product: (ushort)0x1016, Crc: 0x46c89fabu, Held: "MIS_COMMAND_TOUT"),
+            (Tag: "v1.18.0", Target: "px4_fmu-v5_default", Version: 0x011200ffu, Build: build118,
+                Vendor: (ushort)0x26ac, Product: (ushort)50, Crc: 0x6fb8f9b7u, Held: "MIS_COMMAND_TOUT"),
+            (Tag: "v1.15.0", Target: "cubepilot_cubeorange_default", Version: 0x010f00ffu, Build: build115,
+                Vendor: (ushort)0x2dae, Product: (ushort)0x1016, Crc: 0x08be6ca3u, Held: "uavcan.pubp-pres")
+        })
+        {
+            var release = catalog.Identify(board.Version, board.Build, board.Vendor, board.Product, board.Product, uri, board.Crc);
+            Check(release?.Key.StartsWith(board.Tag + "/" + board.Target + "/", StringComparison.Ordinal) == true,
+                "the exact official default package is identified");
+            var original = release.Present("SENS_BARO_QNH", false);
+            var translated = release.Present("SENS_BARO_QNH", true);
+            Check(original.Description == "QNH for barometer" && original.Units == "hPa" && original.Options == "500.0 1500.0" &&
+                translated.Description.StartsWith(original.Description, StringComparison.Ordinal) &&
+                translated.SearchText.Contains("海平面修正气压") && translated.Options == original.Options,
+                "QNH keeps its target English and range and becomes searchable in Chinese");
+            var reversal = release.Present("PWM_AUX_REV", true);
+            var nativeRange = board.Product == 50 ? "0 2047" : "0 63";
+            Check(reversal.Options.StartsWith(nativeRange + "\n", StringComparison.Ordinal) &&
+                reversal.Options == release.Present("PWM_AUX_REV", false).Options &&
+                reversal.SearchText.Contains("反转各通道的输出范围"),
+                "identical wording with a different range preserves the target board's fields");
+            Check(release.Present(board.Held, true) == null, "unreviewed source uses the English path");
+            Check(catalog.Identify(board.Version, board.Build, board.Vendor, board.Product, 140, uri, board.Crc) == null,
+                "the flash package board number cannot authorize enhanced Chinese");
+            var otherBuild = (byte[])board.Build.Clone();
+            otherBuild[7] ^= 1;
+            Check(catalog.Identify(board.Version, otherBuild, board.Vendor, board.Product, board.Product, uri, board.Crc) == null &&
+                catalog.Identify(board.Version, board.Build, board.Vendor, board.Product, board.Product, uri, board.Crc ^ 1) == null,
+                "a different build or metadata CRC cannot authorize enhanced Chinese");
+        }
+    }
+
     private static void CheckPx4Official1150Help()
     {
         const string uri = "mftp://etc/extras/component_general.json.xz";
@@ -4736,6 +4778,12 @@ internal static class Program
             Console.WriteLine("ArduPilot simulator parameter help: " + assertions + " assertions passed.");
             return;
         }
+        if (args.Length == 1 && args[0] == "--px4-exact-default-boards")
+        {
+            CheckPx4DefaultBoardDescriptions();
+            Console.WriteLine("PX4 exact default boards: " + assertions + " assertions passed.");
+            return;
+        }
         if (args.Length == 1 && args[0] == "--px4-official-1150")
         {
             CheckPx4Official1150Help();
@@ -4828,6 +4876,7 @@ internal static class Program
         CheckPx4Official113Help();
         CheckPx4CrossReleaseDescriptionReuse();
         CheckPx4Official1150Help();
+        CheckPx4DefaultBoardDescriptions();
         await CheckSimulatorParameterHelp();
         CheckLegacyPx4StockParameterHelp();
         await CheckOfficial470DisplayHelp(bundled, catalog, bundle, null);
