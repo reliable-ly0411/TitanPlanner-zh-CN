@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """Compile scoped Chinese parameter notes. No network and no automatic source reapproval."""
 import argparse
+import gzip
 from collections import defaultdict
 import hashlib
 import json
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 # Match ParameterDescriptionSnapshot.MaxFormalBundleCharacters in the application.
-MAX_FORMAL_BUNDLE_CHARACTERS = 128 * 1024 * 1024
+MAX_FORMAL_BUNDLE_CHARACTERS = 160 * 1024 * 1024
+FORMAL_BUNDLE_PATH = ROOT / 'localization/parameters/official-first-batch.xml.gz'
 
 
 def sha(text):
@@ -137,6 +140,30 @@ def bundle_resource(bundle):
     return ET.tostring(bundle, encoding='utf-8', xml_declaration=True) + b'\n'
 
 
+def read_formal_bundle(path=FORMAL_BUNDLE_PATH):
+    with gzip.open(path, 'rb') as source:
+        data = source.read()
+    check_formal_bundle_size(data)
+    return ET.fromstring(data)
+
+
+def write_formal_bundle(data, path=FORMAL_BUNDLE_PATH):
+    """Store the exact XML with a fixed timestamp and no embedded filename."""
+    check_formal_bundle_size(data)
+    temporary = None
+    try:
+        with NamedTemporaryFile(dir=path.parent, delete=False) as output:
+            temporary = Path(output.name)
+            with gzip.GzipFile(filename='', mode='wb', compresslevel=6, fileobj=output, mtime=0) as compressed:
+                compressed.write(data)
+            output.seek(9)  # OS byte: use the same 'unknown' value on every platform.
+            output.write(b'\xff')
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def resource(catalog, bundle):
     result = ET.Element('parameterTranslations', schemaVersion='1', locale='zh-CN', license='GPL-3.0-or-later')
     releases = index_bundle(bundle)
@@ -188,12 +215,21 @@ def ap_periph_resource():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--check', action='store_true')
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument('--check', action='store_true')
+    action.add_argument('--pack-formal-bundle', type=Path, metavar='XML',
+                        help='Pack the official bundle XML byte-for-byte into the tracked gzip')
     args = parser.parse_args()
+    if args.pack_formal_bundle is not None:
+        data = args.pack_formal_bundle.read_bytes()
+        check_formal_bundle_size(data)
+        if ET.fromstring(data).tag != 'parameterDescriptionBundle':
+            parser.error('expected a parameterDescriptionBundle XML document')
+        write_formal_bundle(data)
+        print('Packed official parameter bundle')
+        return
     catalog = json.loads((ROOT / 'localization/zh-Hans/parameter-translations.json').read_text(encoding='utf-8'))
-    formal_bundle = (ROOT / 'localization/parameters/official-first-batch.xml').read_bytes()
-    check_formal_bundle_size(formal_bundle)
-    bundle = ET.fromstring(formal_bundle)
+    bundle = read_formal_bundle()
     expected = resource(catalog, bundle)
     output = ROOT / 'localization/parameters/zh-CN.xml'
     periph = ap_periph_resource()

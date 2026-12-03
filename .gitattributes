@@ -3,3 +3,6 @@
 
 # Shipped as downloaded from ardupilot.org; the motor page compares them with fresh downloads byte for byte
 MotorFrames/*.svg -text
+
+# Preserve the deterministic gzip stream across checkout platforms.
+localization/parameters/official-first-batch.xml.gz binary

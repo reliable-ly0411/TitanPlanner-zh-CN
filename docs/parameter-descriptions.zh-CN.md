@@ -723,13 +723,15 @@ Copter 和 Plane 的 4.7.2、4.7.3 正式版均有各自的固定来源。两版
 
 ## 维护和复跑
 
-中文来源为 `localization/zh-Hans/parameter-translations.json`，经 `scripts/localization/build_parameter_catalog.py` 生成独立资源。生成器会拒绝原文/字段指纹变化和重复范围，不自动给新英文批准旧中文。官方摘录和完整源文件摘要见 `localization/parameters/official-first-batch.xml`、`sources.json`、`NOTICE.md`；不修改冻结的原版中文资源，不从第三方中文包批量搬运未知许可内容。
+中文来源为 `localization/zh-Hans/parameter-translations.json`，经 `scripts/localization/build_parameter_catalog.py` 生成独立资源。生成器会拒绝原文/字段指纹变化和重复范围，不自动给新英文批准旧中文。官方摘录和完整源文件摘要见 `localization/parameters/official-first-batch.xml.gz`、`sources.json`、`NOTICE.md`；不修改冻结的原版中文资源，不从第三方中文包批量搬运未知许可内容。
 
 ```powershell
 python scripts/localization/build_parameter_catalog.py --check
 python -m unittest discover -s scripts/ci/tests -p test_parameter_descriptions.py -v
 dotnet run --project MissionPlannerTests/ParameterDescriptions/ParameterDescriptions.csproj -c Release
 ```
+
+更新正式摘录时，将原记录生成的 XML 放在临时目录，运行 `python scripts/localization/build_parameter_catalog.py --pack-formal-bundle <临时 XML>`。命令按原字节打包，使用固定 gzip 时间戳。提交生成的 `official-first-batch.xml.gz` 及对应目录更新。构建直接嵌入该压缩资源。
 
 核心测试覆盖版本/构建冲突、4.7.3 与移动 stable=4.7.2 的区别、同版本不同源摘要、英文/范围/单位/枚举不变、待复核、重复定义、未知固件、缓存新鲜/过期/损坏/断网/写失败、XML DTD 拒绝及中文搜索数据。可选 `--source-directory` 对下载原文件与首批摘录逐记录比对；默认测试完全离线。
 

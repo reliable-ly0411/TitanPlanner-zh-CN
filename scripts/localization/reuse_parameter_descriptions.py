@@ -7,9 +7,9 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 from audit_parameter_coverage import audit
-from build_parameter_catalog import (ROOT, bundle_resource, check_formal_bundle_size,
-                                     equivalent_record, expanded_descriptions, index_bundle, records_by_key,
-                                     record_fingerprint, resource)
+from build_parameter_catalog import (FORMAL_BUNDLE_PATH, ROOT, bundle_resource, equivalent_record,
+                                     expanded_descriptions, index_bundle, read_formal_bundle,
+                                     record_fingerprint, records_by_key, resource, write_formal_bundle)
 
 
 def release_order(version):
@@ -118,18 +118,16 @@ def main():
     args = parser.parse_args()
     catalog = json.loads((ROOT / 'localization/zh-Hans/parameter-translations.json').read_bytes())
     registry = json.loads((ROOT / 'localization/parameters/sources.json').read_bytes())
-    bundle = ET.parse(ROOT / 'localization/parameters/official-first-batch.xml').getroot()
+    bundle = read_formal_bundle()
     generated, report = propose(catalog, registry, bundle, args.source_directory)
-    bundle_bytes = bundle_resource(bundle)
-    check_formal_bundle_size(bundle_bytes)
     if len(generated) > 64 * 1024 * 1024:
         raise ValueError('Embedded parameter translation XML exceeds the application parser limit')
     args.proposal_directory.mkdir(parents=True, exist_ok=True)
+    write_formal_bundle(bundle_resource(bundle), args.proposal_directory / FORMAL_BUNDLE_PATH.name)
     for name, data in (
         ('parameter-translations.json', (json.dumps(catalog, ensure_ascii=False, indent=2) + '\n').encode()),
         ('sources.json', (json.dumps(registry, ensure_ascii=False, indent=2) + '\n').encode()),
         ('coverage.json', (json.dumps(report, indent=2) + '\n').encode()),
-        ('official-first-batch.xml', bundle_bytes),
         ('zh-CN.xml', generated),
     ):
         (args.proposal_directory / name).write_bytes(data)

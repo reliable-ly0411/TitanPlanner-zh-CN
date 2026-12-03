@@ -16,7 +16,7 @@
     <Compile Include="$(ProductRoot)/ExtLibs/Utilities/ParameterDescriptions.cs" />
     <Compile Include="$(ProductRoot)/GCSViews/ConfigurationView/ConfigRawParams.ParameterDescriptions.cs" />
     <Compile Include="$(ProductRoot)/MissionPlannerTests/ParameterDescriptions/UiCompilationStubs.cs.txt" />
-    <EmbeddedResource Include="$(ProductRoot)/localization/parameters/official-first-batch.xml"
+    <EmbeddedResource Include="$(ProductRoot)/localization/parameters/official-first-batch.xml.gz"
                       LogicalName="MissionPlanner.Utilities.ParameterDescriptions.official.xml" WithCulture="false" />
     <EmbeddedResource Include="$(ProductRoot)/localization/parameters/px4-sd-logging.zh-CN.xml" LogicalName="MissionPlanner.Utilities.ParameterDescriptions.px4.xml" WithCulture="false" />
     <EmbeddedResource Include="$(ProductRoot)/localization/parameters/zh-CN.xml"

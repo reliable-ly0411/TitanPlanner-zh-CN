@@ -1,9 +1,11 @@
 import copy
+import gzip
 import importlib.util
 import json
 import re
 from collections import Counter
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -95,10 +97,28 @@ def is_display_or_log_help_key(key):
             or key.startswith(('OSD1_', 'OSD2_', 'OSD3_', 'OSD4_', 'SR0_', 'SR1_', 'SR2_', 'SR3_', 'SR4_', 'SR5_', 'SR6_', 'SR7_', 'SR8_', 'SR9_')))
 
 
+class FormalBundlePackingTests(unittest.TestCase):
+    def test_gzip_metadata_and_exact_xml_round_trip(self):
+        # No filename/comment, mtime zero, default XFL for level six, OS unknown.
+        header = bytes.fromhex('1f8b08000000000000ff')
+        with catalog_module.FORMAL_BUNDLE_PATH.open('rb') as tracked:
+            self.assertEqual(header, tracked.read(len(header)))
+        xml = b'<parameterDescriptionBundle>\r\n<release/>\r\n</parameterDescriptionBundle>\r\n'
+        with TemporaryDirectory() as directory:
+            first = Path(directory) / 'first.xml.gz'
+            second = Path(directory) / 'different name.xml.gz'
+            catalog_module.write_formal_bundle(xml, first)
+            catalog_module.write_formal_bundle(xml, second)
+            packed = first.read_bytes()
+            self.assertEqual(header, packed[:len(header)])
+            self.assertEqual(packed, second.read_bytes())
+            self.assertEqual(xml, gzip.decompress(packed))
+
+
 class ParameterCatalogTests(unittest.TestCase):
     def setUp(self):
         self.catalog = json.loads((ROOT / 'localization/zh-Hans/parameter-translations.json').read_text(encoding='utf-8'))
-        self.bundle = ET.parse(ROOT / 'localization/parameters/official-first-batch.xml').getroot()
+        self.bundle = catalog_module.read_formal_bundle()
 
     def test_committed_resource_is_current_and_scoped(self):
         self.assertTrue(catalog_module.generated_matches((ROOT / 'localization/parameters/zh-CN.xml').read_bytes(), catalog_module.resource(self.catalog, self.bundle)))
