@@ -181,12 +181,17 @@ namespace MissionPlanner
         private static readonly (Regex Pattern, string Key) Px4CompassCount =
             (new Regex("\\APreflight\\ Fail:\\ Found\\ ([0-4])\\ compass\\ \\(required:\\ ([1-4])\\)\\z", RegexOptions.CultureInvariant), "Preflight Fail: Found {0} compass (required: {1})");
 
+        private static readonly (Regex Pattern, string Key) Px4CpuLoad =
+            (new Regex("\\APreflight\\ Fail:\\ CPU\\ load\\ too\\ high:\\ ((?:[0-9]|[1-9][0-9])\\.[0-9]|100\\.0)%\\z", RegexOptions.CultureInvariant), "Preflight Fail: CPU load too high: {0}%");
+        private static readonly (Regex Pattern, string Key) Px4RamUsage =
+            (new Regex("\\APreflight\\ Fail:\\ RAM\\ usage\\ too\\ high:\\ ((?:[0-9]|[1-9][0-9])\\.[0-9]|100\\.0)%\\z", RegexOptions.CultureInvariant), Px4RamUsageKey);
+
         private static readonly (Regex Pattern, string Key)[] Px4SystemHealthNumeric =
         {
             (new Regex("\\APreflight\\ Fail:\\ Avionics\\ Power\\ low:\\ ((?: {2}[0-9]\\.[0-9]{2}| (?:[1-9][0-9]|-[0-9])\\.[0-9]{2}|(?:-?[1-9][0-9]{2,4}|-[1-9][0-9])\\.[0-9]{2}))\\ Volt\\z", RegexOptions.CultureInvariant), "Preflight Fail: Avionics Power low: {0} Volt"),
             (new Regex("\\APreflight\\ Fail:\\ Avionics\\ Power\\ high:\\ ((?: {2}[0-9]\\.[0-9]{2}| (?:[1-9][0-9]|-[0-9])\\.[0-9]{2}|(?:-?[1-9][0-9]{2,4}|-[1-9][0-9])\\.[0-9]{2}))\\ Volt\\z", RegexOptions.CultureInvariant), "Preflight Fail: Avionics Power high: {0} Volt"),
-            (new Regex("\\APreflight\\ Fail:\\ CPU\\ load\\ too\\ high:\\ ((?:[0-9]|[1-9][0-9])\\.[0-9]|100\\.0)%\\z", RegexOptions.CultureInvariant), "Preflight Fail: CPU load too high: {0}%"),
-            (new Regex("\\APreflight\\ Fail:\\ RAM\\ usage\\ too\\ high:\\ ((?:[0-9]|[1-9][0-9])\\.[0-9]|100\\.0)%\\z", RegexOptions.CultureInvariant), Px4RamUsageKey),
+            Px4CpuLoad,
+            Px4RamUsage,
             (new Regex("\\APreflight\\ Fail:\\ Power\\ redundancy\\ not\\ met:\\ ((?:0|[1-9][0-9]{0,8}))\\ of\\ ((?:0|[1-9][0-9]{0,8}))\\z", RegexOptions.CultureInvariant), Px4PowerRedundancyKey),
             Px4CompassCount,
             Px4CompassInconsistency,
@@ -788,14 +793,99 @@ namespace MissionPlanner
             return ReviewedFormat(prefix + notice + "{0} MiB", mib);
         }
 
+        private enum Px4LoadFormat
+        {
+            None,
+            LegacyCpu,
+            CpuOnly,
+            CpuAndRam,
+        }
+
+        private static Px4LoadFormat HistoricalPx4LoadFormat(int version)
+        {
+            switch (version)
+            {
+                case Px4Release1110:
+                case Px4Release1111:
+                case Px4Release1112:
+                case Px4Release1113:
+                case Px4Release121:
+                case Px4Release122:
+                case Px4Release123:
+                case Px4Release1130:
+                case Px4Release1131:
+                case Px4Release1132:
+                case Px4Release1133:
+                    return Px4LoadFormat.LegacyCpu;
+                case 9: // 1.15.4
+                    return Px4LoadFormat.CpuOnly;
+                case 5: // 1.16.2
+                    return Px4LoadFormat.CpuAndRam;
+            }
+
+            if (!IsPx4SourcePinnedRelease(version))
+                return Px4LoadFormat.None;
+
+            switch (Px4SourcePinnedBuilds[version - FirstPx4SourcePinnedRelease].Version)
+            {
+                case 0x010c00ff: // 1.12.0
+                    return Px4LoadFormat.LegacyCpu;
+                case 0x010e00ff: // 1.14.0–1.14.4
+                case 0x010e01ff:
+                case 0x010e02ff:
+                case 0x010e03ff:
+                case 0x010e04ff:
+                case 0x010f01ff: // 1.15.1–1.15.3
+                case 0x010f02ff:
+                case 0x010f03ff:
+                    return Px4LoadFormat.CpuOnly;
+                case 0x011001ff:
+                case 0x011001c0:
+                    return Px4LoadFormat.CpuAndRam;
+                default:
+                    return Px4LoadFormat.None;
+            }
+        }
+
+        private static Func<string> HistoricalPx4LoadText(Px4LoadFormat format, string raw)
+        {
+            if (format == Px4LoadFormat.None)
+                return null;
+
+            if (format == Px4LoadFormat.LegacyCpu)
+            {
+                if (!raw.StartsWith("Fail: ", StringComparison.Ordinal))
+                    return null;
+
+                // Arming/PreFlightCheck sends this shorter spelling with the same CPU value.
+                raw = "Preflight " + raw;
+            }
+
+            bool hasRam = format == Px4LoadFormat.CpuAndRam;
+            if (raw == (hasRam ? "Preflight Fail: No CPU and RAM load information" :
+                                 "Preflight Fail: No CPU load information"))
+                return () => ReviewedLiteral(raw);
+
+            var cpu = Px4CpuLoad.Pattern.Match(raw);
+            if (cpu.Success)
+                return ReviewedNumericFormat(Px4CpuLoad.Key, cpu);
+
+            if (!hasRam)
+                return null;
+
+            var ram = Px4RamUsage.Pattern.Match(raw);
+            return ram.Success ? ReviewedNumericFormat(Px4RamUsage.Key, ram) : null;
+        }
+
         private static Func<string> Px4StockReplayListTranslation(State state, string raw, byte severity)
         {
             if (state.Heartbeat == Family.Px4 && raw != null && severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL &&
                 IsEarlierPx4DiagnosticSource(state))
             {
-                var storage = HistoricalPx4StorageText(HistoricalPx4StorageFormats(state.Version), raw);
-                if (storage != null)
-                    return () => IsEarlierPx4DiagnosticSource(state) ? storage() : null;
+                var diagnostic = HistoricalPx4StorageText(HistoricalPx4StorageFormats(state.Version), raw) ??
+                    HistoricalPx4LoadText(HistoricalPx4LoadFormat(state.Version), raw);
+                if (diagnostic != null)
+                    return () => IsEarlierPx4DiagnosticSource(state) ? diagnostic() : null;
             }
 
             if (IsPx4SourcePinnedRelease(state.Version))
