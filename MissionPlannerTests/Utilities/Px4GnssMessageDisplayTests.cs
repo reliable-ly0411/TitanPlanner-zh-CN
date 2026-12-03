@@ -1464,6 +1464,54 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void Px4HistoricalPassiveHealthNoticesUseFixedSourcesAndCompleteMessages()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const MAV_SEVERITY warning = MAV_SEVERITY.WARNING;
+            const string streams = "Septentrio: Logging stream should be different from main stream";
+            const string esc = "Preflight Fail: ESC telemetry missing";
+            const string gnss = "GNSS data fusion started	";
+            const string settings = "Error loading settings	";
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0x010f01ff,
+                    hash: new byte[] { 0, 0, 0, 0x87, 0xc7, 0xf0, 0xee, 0x93 });
+                replay.Status(streams.Substring(0, 50), warning, 100);
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                Assert.AreEqual(0, state.messages.Count);
+                replay.CompleteStatusText(streams, warning, 101);
+                replay.Status(esc, critical, 102);
+                replay.Status(gnss, info, 103);
+                replay.Status(settings, critical, 104);
+                replay.Status(gnss, critical, 105);
+                replay.Status(gnss.TrimEnd(), info, 106);
+                Assert.AreEqual("Septentrio：日志数据流应与主数据流分开", replay.Suffix(0));
+                Assert.AreEqual("预检失败：缺少电调遥测", replay.Suffix(1));
+                Assert.AreEqual("GNSS 数据融合已开始", replay.Suffix(2));
+                Assert.AreEqual("加载设置失败", replay.Suffix(3));
+                Assert.IsNull(replay.Suffix(4));
+                Assert.IsNull(replay.Suffix(5));
+                CollectionAssert.AreEqual(new[] { streams, esc, gnss, settings, gnss, gnss.TrimEnd() },
+                    state.messages.Select(row => row.message).ToArray());
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+                replay.CompleteStatusText(streams, warning, 107, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.QUADROTOR, version: 0x010e00ff,
+                    hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 });
+                replay.CompleteStatusText(streams, warning, 1);
+                replay.Status(esc, critical, 2);
+                Assert.IsNull(replay.Suffix(0));
+                Assert.AreEqual("预检失败：缺少电调遥测", replay.Suffix(1));
+            }
+        }
+
+        [TestMethod]
         public void Px4EarlierReleaseSensorAndStorageDiagnosticsStayListOnly()
         {
             const string sd = "Preflight Fail: Missing FMU SD Card";

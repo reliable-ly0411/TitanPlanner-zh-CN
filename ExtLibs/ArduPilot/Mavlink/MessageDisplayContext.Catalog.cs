@@ -1194,7 +1194,8 @@ namespace MissionPlanner
                 HistoricalPx4ElectricalReplayTranslation(state, raw, severity) ??
                 HistoricalPx4LinkReplayTranslation(state, raw, severity) ??
                 HistoricalPx4LpeReplayTranslation(state, raw, severity) ??
-                HistoricalPx4EstimatorReplayTranslation(state, raw, severity);
+                HistoricalPx4EstimatorReplayTranslation(state, raw, severity) ??
+                HistoricalPx4HealthReplayTranslation(state, raw, severity);
             if (diagnosticNotice != null)
                 return diagnosticNotice;
 
