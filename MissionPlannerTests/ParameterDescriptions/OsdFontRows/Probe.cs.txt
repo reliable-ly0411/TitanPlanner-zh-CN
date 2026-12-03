@@ -112,9 +112,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private void CheckChangedRange(ParameterDescriptionContext context)
         {
             const string key = "OSD1_FONT";
-            using (var bytes = new MemoryStream(ReadDescriptionResource("ParameterDescriptions.official.xml")))
+            using (var stream = ParameterDescriptionSnapshot.OpenDescriptionStream(
+                ReadDescriptionResource("ParameterDescriptions.official.xml"), embedded: true))
+            using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(stream, ParameterDescriptionSnapshot.MaxFormalBundleCharacters))
             {
-                var release = XDocument.Load(bytes).Root.Elements("release").Single(r =>
+                var release = XDocument.Load(reader).Root.Elements("release").Single(r =>
                     (string)r.Attribute("family") == "Copter" && (string)r.Attribute("version") == "4.6.3");
                 var xml = release.Element("paramfile");
                 var record = xml.Descendants("param").Single(p => (string)p.Attribute("name") == key);

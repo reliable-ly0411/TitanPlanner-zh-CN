@@ -8,7 +8,7 @@ import re
 import xml.etree.ElementTree as ET
 
 from build_parameter_catalog import (ROOT, equivalent_record, expanded_descriptions, index_bundle,
-                                     record_fingerprint, records_by_key, sha)
+                                     read_formal_bundle, record_fingerprint, records_by_key, sha)
 
 
 def audit(raw, family, version, source, notes, groups=()):
@@ -107,7 +107,7 @@ def main():
         parser.error('No unique pinned registry entry for that release')
     catalog = json.loads((ROOT / 'localization/zh-Hans/parameter-translations.json').read_text(encoding='utf-8'))
     try:
-        bundle = ET.parse(ROOT / 'localization/parameters/official-first-batch.xml').getroot()
+        bundle = read_formal_bundle()
         notes = expanded_descriptions(catalog, index_bundle(bundle))
         print(json.dumps(audit(args.official_xml.read_bytes(), args.family, args.version, entries[0], notes, args.group), indent=2))
     except (OSError, ValueError, ET.ParseError) as exc:

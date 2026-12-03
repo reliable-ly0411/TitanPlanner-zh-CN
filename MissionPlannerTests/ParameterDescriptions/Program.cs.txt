@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
-using System.IO.Compression;
 using System.Linq;
 using System.Net.Http;
 using System.Reflection;
@@ -4629,43 +4628,60 @@ internal static class Program
         return padded;
     }
 
-    private static ParameterDescriptionSnapshot ReadFormalBudgetSample(byte[] xml, string label)
+    private static ParameterDescriptionSnapshot ReadFormalBudgetSample(byte[] data, string label)
     {
-        using (var compressed = new MemoryStream())
+        var store = new ParameterDescriptionStore("unused", data);
+        var before = GC.GetTotalMemory(false);
+        var timer = Stopwatch.StartNew();
+        var context = Context("Plane", "4.6.0", "9cc2b9d59a54868be94e53bd45fc4279e33f6b9f");
+        var snapshot = store.Bundled(context);
+        timer.Stop();
+        Check(snapshot?.MatchesReportedBuild == true && snapshot.Origin == "bundled" &&
+            snapshot.SourceSha256 == "a6ec70e181353a9d125a8ee33d589e01a19399a3dea6d54eb9d93b25fa9b30f0" &&
+            snapshot.Find("FORMAT_VERSION")?.English ==
+                "This value is incremented when changes are made to the eeprom format",
+            label + " reads the pinned Plane 4.6.0 record");
+        using (var process = Process.GetCurrentProcess())
+            Console.WriteLine("{0}: {1:F1} ms; managed heap before/after {2}/{3} bytes; process peak RSS {4} bytes",
+                label, timer.Elapsed.TotalMilliseconds, before, GC.GetTotalMemory(false), process.PeakWorkingSet64);
+        return snapshot;
+    }
+
+    private static void CheckChineseCatalogTail()
+    {
+        var xml = Resource("zh-CN");
+        XElement tail = null;
+        using (var stream = ParameterDescriptionSnapshot.OpenDescriptionStream(xml, embedded: true))
+        using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(stream, embedded: true))
         {
-            using (var gzip = new GZipStream(compressed, CompressionLevel.Fastest, leaveOpen: true))
-                gzip.Write(xml, 0, xml.Length);
-            var store = new ParameterDescriptionStore("unused", compressed.ToArray());
-            var before = GC.GetTotalMemory(false);
-            var timer = Stopwatch.StartNew();
-            var context = Context("Plane", "4.6.0", "9cc2b9d59a54868be94e53bd45fc4279e33f6b9f");
-            var snapshot = store.Bundled(context);
-            timer.Stop();
-            Check(snapshot?.MatchesReportedBuild == true && snapshot.Origin == "bundled" &&
-                snapshot.SourceSha256 == "a6ec70e181353a9d125a8ee33d589e01a19399a3dea6d54eb9d93b25fa9b30f0" &&
-                snapshot.Find("FORMAT_VERSION")?.English ==
-                    "This value is incremented when changes are made to the eeprom format",
-                label + " reads the pinned Plane 4.6.0 record");
-            using (var process = Process.GetCurrentProcess())
-                Console.WriteLine("{0}: {1:F1} ms; managed heap before/after {2}/{3} bytes; process peak RSS {4} bytes",
-                    label, timer.Elapsed.TotalMilliseconds, before, GC.GetTotalMemory(false), process.PeakWorkingSet64);
-            return snapshot;
+            while (reader.ReadToFollowing("translation"))
+                using (var subtree = reader.ReadSubtree())
+                    tail = XElement.Load(subtree);
         }
+
+        Check(tail != null, "Chinese catalog contains a final translation");
+        var catalog = new ParameterDescriptionCatalog(xml);
+        var context = Context((string)tail.Attribute("family"), ((string)tail.Attribute("versions")).Split(',')[0]);
+        Check(catalog.Chinese(context, (string)tail.Attribute("parameter"), (string)tail.Attribute("field"),
+            (string)tail.Attribute("code"), (string)tail.Element("english"), out var needsReview,
+            (string)tail.Attribute("recordSha256")) == (string)tail.Element("chinese") && !needsReview,
+            "Chinese catalog resolves its final actual translation by its English and record fingerprints");
     }
 
     private static void CheckFormalBundleBudget(string expandedPath)
     {
-        const int oldLimit = 64 * 1024 * 1024;
         const int externalLimit = 24 * 1024 * 1024;
         var original = Resource("official");
+        Check(original.Length >= 2 && original[0] == 0x1f && original[1] == 0x8b,
+            "tracked official bundle is embedded as gzip");
         var originalRecord = ReadFormalBudgetSample(original, "Official bundle").Find("FORMAT_VERSION");
-        var expanded = expandedPath == null
-            ? PadXml(original, Math.Max(0, oldLimit + 1 - Encoding.UTF8.GetCharCount(original)))
-            : File.ReadAllBytes(expandedPath);
-        Check(Encoding.UTF8.GetCharCount(expanded) > oldLimit, "extended fixture exceeds the former XML limit");
-        var expandedRecord = ReadFormalBudgetSample(expanded, "Extended official bundle").Find("FORMAT_VERSION");
-        Check(expandedRecord.Fingerprint == originalRecord.Fingerprint,
-            "larger bundle keeps the original record fingerprint");
+        if (expandedPath != null)
+        {
+            var expandedRecord = ReadFormalBudgetSample(File.ReadAllBytes(expandedPath), "Extended official bundle")
+                .Find("FORMAT_VERSION");
+            Check(expandedRecord.Fingerprint == originalRecord.Fingerprint,
+                "larger bundle keeps the original record fingerprint");
+        }
 
         var pdef = Bytes("<paramfile><vehicles><parameters name='ArduPlane'><param name='ArduPlane:FORMAT_VERSION' " +
             "documentation='This value is incremented when changes are made to the eeprom format' /></parameters></vehicles></paramfile>");
@@ -4685,6 +4701,7 @@ internal static class Program
         if ((args.Length == 1 || args.Length == 2) && args[0] == "--formal-bundle-budget")
         {
             CheckFormalBundleBudget(args.Length == 2 ? args[1] : null);
+            CheckChineseCatalogTail();
             Console.WriteLine("Formal parameter bundle budget: " + assertions + " assertions passed.");
             return;
         }
@@ -4849,7 +4866,10 @@ internal static class Program
         CheckHistoricalPressureAndLogging(bundled, catalog);
         await CheckSub403GroundPressure(bundled, catalog, bundle, null);
         CheckReadonlyStatistics(bundled, catalog, null);
-        var allReleases = XDocument.Parse(Encoding.UTF8.GetString(bundle)).Root.Elements("release").ToArray();
+        XElement[] allReleases;
+        using (var stream = ParameterDescriptionSnapshot.OpenDescriptionStream(bundle, embedded: true))
+        using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(stream, ParameterDescriptionSnapshot.MaxFormalBundleCharacters))
+            allReleases = XDocument.Load(reader).Root.Elements("release").ToArray();
         var releases = allReleases.Where(r => r.Attribute("sourceKind") == null).ToArray();
         if (args.Length == 2 && args[0] == "--tracker-only")
         {

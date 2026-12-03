@@ -179,7 +179,7 @@ namespace MissionPlanner.Utilities
         }
 
         // Only the compiled-in official registry uses this budget. Keep in sync with build_parameter_catalog.py.
-        internal const int MaxFormalBundleCharacters = 128 * 1024 * 1024;
+        internal const int MaxFormalBundleCharacters = 160 * 1024 * 1024;
 
         internal static XmlReader OpenXmlReader(Stream stream, bool embedded)
             => OpenXmlReader(stream, (embedded ? 64 : 24) * 1024 * 1024);

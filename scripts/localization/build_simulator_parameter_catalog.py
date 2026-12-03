@@ -14,8 +14,8 @@ parser.add_argument('generation', type=Path)
 parser.add_argument('output', type=Path)
 args = parser.parse_args()
 sys.path.insert(0, str(args.checkout/'scripts/localization'))
-from build_parameter_catalog import (bundle_resource, equivalent_record, record_fingerprint,
-                                     records_by_key, sha)  # noqa: E402
+from build_parameter_catalog import (bundle_resource, equivalent_record, read_formal_bundle,
+                                     record_fingerprint, records_by_key, sha)  # noqa: E402
 
 published = {
     '7881f7523ec89641bd8b12da40573f7bf38ea9d1': ('4.7.3', 255),
@@ -23,7 +23,7 @@ published = {
     '373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a': ('4.8.0', 0),
 }
 params = args.checkout/'localization/parameters'
-available = ET.parse(params/'official-first-batch.xml').getroot()
+available = read_formal_bundle()
 translations = ET.parse(params/'zh-CN.xml').getroot()
 directory = {}
 eligible = defaultdict(lambda: defaultdict(dict))
