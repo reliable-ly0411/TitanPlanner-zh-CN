@@ -987,6 +987,86 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void Px4HistoricalFmuSdCardNoticesRequireCompleteReplayAndExactSpelling()
+        {
+            var builds = new (uint Version, string Hash, int Group)[]
+            {
+                (0x010c00ffu, "00000003ece82495", 0), // v1.12.0
+                (0x010c01ffu, "0000007156fd8216", 0), // v1.12.1
+                (0x010c02ffu, "0000000d2f510bba", 0), // v1.12.2
+                (0x010c03ffu, "00000066da18892e", 0), // v1.12.3
+                (0x010d00ffu, "00000014c4cb2368", 0), // v1.13.0
+                (0x010d01ffu, "000000ece2297fdc", 0), // v1.13.1
+                (0x010d02ffu, "000000bf092aa146", 0), // v1.13.2
+                (0x010d03ffu, "000000d7a0b28a1c", 0), // v1.13.3
+                (0x010e00ffu, "00000072dd41c5b8", 1), // v1.14.0
+                (0x010e01ffu, "0000002baf34b8be", 1), // v1.14.1
+                (0x010e02ffu, "0000007847328796", 1), // v1.14.2
+                (0x010e03ffu, "000000efcdb4ac1d", 1), // v1.14.3
+                (0x010e04ffu, "00000022bdf25515", 1), // v1.14.4
+                (0x010f01ffu, "00000087c7f0ee93", 2), // v1.15.1
+                (0x010f02ffu, "0000008a61c01748", 2), // v1.15.2
+                (0x010f03ffu, "0000006559131780", 2), // v1.15.3
+                (0x010f04ffu, "000000ff0704c499", 2), // v1.15.4
+                (0x011001ffu, "000000791220cb94", 2), // v1.16.1
+                (0x011001c0u, "000000791220cb94", 2), // v1.16.1-rc2
+                (0x011002ffu, "000000fc5f45f054", 2), // v1.16.2
+                (0x011200ffu, "000000d6f1dd5a93", 3), // v1.18.0
+
+            };
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const string legacyMissing = "Warning! Missing FMU SD Card.";
+            const string missing = "Preflight Fail: Missing FMU SD Card";
+            const string shortCrash = "Preflight Fail: Crash dumps present on SD";
+            const string longCrash = "Preflight Fail: Crash dumps present on SD, vehicle needs service";
+            const string watchdog = "Preflight Fail: Task watchdog dumps present on SD";
+            int positives = 0;
+            foreach (var build in builds)
+            foreach (var vehicle in new[] { MAV_TYPE.FIXED_WING, MAV_TYPE.QUADROTOR })
+            using (var replay = new Replay())
+            {
+                var hash = Enumerable.Range(0, 8).Select(i =>
+                    byte.Parse(build.Hash.Substring(i * 2, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture)).ToArray();
+                replay.Prove(vehicle: vehicle, version: build.Version, hash: hash);
+                var cases = new List<(string Raw, MAV_SEVERITY Severity, string Chinese)>
+                {
+                    (legacyMissing, critical, build.Group == 0 ? "警告：缺少 FMU 的 SD 卡" : null),
+                    (longCrash, critical, build.Group == 1 ? "预检失败：SD 卡上有崩溃转储，飞行器需要检修" : null),
+                    (watchdog, critical, build.Group == 3 ? "预检失败：SD 卡上有任务看门狗转储" : null),
+                    (missing, MAV_SEVERITY.WARNING, null),
+                };
+                if (build.Group != 3)
+                {
+                    cases.Add((missing, critical, build.Group != 0 ? "预检失败：缺少 FMU 的 SD 卡" : null));
+                    cases.Add((shortCrash, critical, build.Group == 2 ? "预检失败：SD 卡上有崩溃转储" : null));
+                }
+
+                for (int i = 0; i < cases.Count; i++)
+                {
+                    var row = cases[i];
+                    replay.CompleteStatusText(row.Raw, row.Severity, (ushort)(i + 1));
+                    Assert.AreEqual(row.Chinese, replay.Suffix(i), $"{build.Version:X8} {vehicle}: {row.Raw}");
+                    if (row.Chinese != null) positives++;
+                }
+
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                CollectionAssert.AreEqual(cases.Select(n => n.Raw).ToArray(), state.messages.Select(n => n.message).ToArray());
+                CollectionAssert.AreEqual(cases.Select(n => (byte)n.Severity).ToArray(), state.messages.Select(n => n.severity).ToArray());
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+            }
+            Assert.AreEqual(66, positives);
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010e00ff, hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 });
+                replay.Status(longCrash.Substring(0, 50), critical, 55);
+                Assert.AreEqual(0, replay.Receiver.MAVlist[1, 1].cs.messages.Count);
+                replay.CompleteStatusText(longCrash, critical, 56, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+        }
+
+        [TestMethod]
         public void Px4EarlierReleaseSensorAndStorageDiagnosticsStayListOnly()
         {
             const string sd = "Preflight Fail: Missing FMU SD Card";

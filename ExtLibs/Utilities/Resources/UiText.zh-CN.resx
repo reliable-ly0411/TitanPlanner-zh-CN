@@ -22967,6 +22967,10 @@ VLAN 标记</value>
     <value>预检失败：SD 卡上有崩溃转储</value>
     <comment>"Preflight Fail: Crash dumps present on SD"</comment>
   </data>
+  <data name="2a8503a479d5bd44fbdf821466a793c18e4d155800aaa15c1d4cdec7a01220f6" xml:space="preserve">
+    <value>预检失败：SD 卡上有崩溃转储，飞行器需要检修</value>
+    <comment>"Preflight Fail: Crash dumps present on SD, vehicle needs service"</comment>
+  </data>
   <data name="a965170fe14195dc19ba89ace1ccc5f0bc1cf678aa43ccb4b15ba247363e47d0" xml:space="preserve">
     <value>预检失败：缺少测距传感器 {0}</value>
     <comment>"Preflight Fail: Distance Sensor {0} missing"</comment>
@@ -23186,6 +23190,10 @@ VLAN 标记</value>
   <data name="ca4da680f0c14305a81259bf4510f9dc30e4a6a6f6b51a83d09f45067bcd8dd1" xml:space="preserve">
     <value>飞行前检查失败：强磁干扰</value>
     <comment>"Preflight Fail: Strong magnetic interference"</comment>
+  </data>
+  <data name="b699b5ab7530630025b696798b5924e5b8b103258d3f528496bc196d958cecc6" xml:space="preserve">
+    <value>预检失败：SD 卡上有任务看门狗转储</value>
+    <comment>"Preflight Fail: Task watchdog dumps present on SD"</comment>
   </data>
   <data name="8d56d3cbce48c79ca33b0f4b96a9c64a516213f370d1d34407533d2e73c1a10d" xml:space="preserve">
     <value>预检失败：偏航估计异常</value>
@@ -30918,6 +30926,10 @@ Acc：当前测定位置的精度
   <data name="18367f1c82eef06417d6956469a7ba05c8aa006a664ac1ecd2a20f360518ade9" xml:space="preserve">
     <value>警告：这将重新写入任务、解锁并发送起飞命令（多旋翼）</value>
     <comment>"Warning this will reprogram your mission, arm and issue a takeoff command (copter)"</comment>
+  </data>
+  <data name="dac4cc675776198d862497551abca9fcb4727038654b2f343becdd6912639be3" xml:space="preserve">
+    <value>警告：缺少 FMU 的 SD 卡</value>
+    <comment>"Warning! Missing FMU SD Card."</comment>
   </data>
   <data name="49bc9b07537d223c1851f6b7dee87ea9a31f3cc02976dc1b676290efdd57461b" xml:space="preserve">
     <value>警告：解锁检查已禁用</value>

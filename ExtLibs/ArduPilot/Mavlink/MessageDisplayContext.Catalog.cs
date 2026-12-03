@@ -877,6 +877,41 @@ namespace MissionPlanner
             return ram.Success ? ReviewedNumericFormat(Px4RamUsage.Key, ram) : null;
         }
 
+        private const string Px4LegacyMissingFmuSdCard = "Warning! Missing FMU SD Card.";
+        private const string Px4MissingFmuSdCard = "Preflight Fail: Missing FMU SD Card";
+        private const string Px4CrashDumpsOnSdCard = "Preflight Fail: Crash dumps present on SD";
+        private const string Px4LongCrashDumpsOnSdCard = "Preflight Fail: Crash dumps present on SD, vehicle needs service";
+        private const string Px4WatchdogDumpsOnSdCard = "Preflight Fail: Task watchdog dumps present on SD";
+
+        private static Func<string> HistoricalPx4SdCardReplayTranslation(State state, string raw, byte severity,
+            bool assembled = false)
+        {
+            if (state.Heartbeat != Family.Px4 || severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL ||
+                !IsEarlierPx4DiagnosticSource(state))
+                return null;
+
+            uint version = IsPx4SourcePinnedRelease(state.Version)
+                ? Px4SourcePinnedBuilds[state.Version - FirstPx4SourcePinnedRelease].Version
+                : 0;
+            bool usesLongCrashNotice = version == 0x010e00ff || version == 0x010e01ff ||
+                version == 0x010e02ff || version == 0x010e03ff || version == 0x010e04ff;
+            bool usesShortCrashNotice = state.Version == 9 || state.Version == 5 ||
+                version == 0x010f01ff || version == 0x010f02ff || version == 0x010f03ff ||
+                version == 0x011001ff || version == 0x011001c0;
+
+            switch (raw)
+            {
+                case Px4LegacyMissingFmuSdCard when version == 0x010c00ff || IsPx4LegacySensorRelease(state.Version):
+                case Px4MissingFmuSdCard when usesLongCrashNotice || usesShortCrashNotice:
+                case Px4CrashDumpsOnSdCard when usesShortCrashNotice:
+                case Px4LongCrashDumpsOnSdCard when usesLongCrashNotice && assembled:
+                case Px4WatchdogDumpsOnSdCard when state.Version == 2:
+                    return () => IsEarlierPx4DiagnosticSource(state) ? ReviewedLiteral(raw) : null;
+                default:
+                    return null;
+            }
+        }
+
         private static Func<string> Px4StockReplayListTranslation(State state, string raw, byte severity)
         {
             if (state.Heartbeat == Family.Px4 && raw != null && severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL &&
@@ -887,6 +922,10 @@ namespace MissionPlanner
                 if (diagnostic != null)
                     return () => IsEarlierPx4DiagnosticSource(state) ? diagnostic() : null;
             }
+
+            var sdCard = HistoricalPx4SdCardReplayTranslation(state, raw, severity);
+            if (sdCard != null)
+                return sdCard;
 
             if (IsPx4SourcePinnedRelease(state.Version))
                 return Px4SourcePinnedReplayTranslation(state, raw, severity);

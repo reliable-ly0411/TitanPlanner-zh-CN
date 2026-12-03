@@ -558,7 +558,8 @@ namespace MissionPlanner
                 translation = Px413DistanceReplayTranslation(state, row.message, row.severity) ??
                     Px4SensorVoterReplayTranslation(state, row.message, row.severity) ??
                     Px4SeptentrioReplayTranslation(state, row.message, row.severity) ??
-                    Px4HardwareStorageReplayTranslation(state, row.message, row.severity);
+                    Px4HardwareStorageReplayTranslation(state, row.message, row.severity) ??
+                    HistoricalPx4SdCardReplayTranslation(state, row.message, row.severity, assembled: true);
             if (translation != null ||
                 (row.message == Px4PositionFailsafeThreshold && IsPx4EstimatorNotice(state, row.message, row.severity)))
                 RememberRow(state, row, translation);
