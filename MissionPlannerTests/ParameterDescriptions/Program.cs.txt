@@ -4264,6 +4264,13 @@ internal static class Program
             "same-version simulator builds do not borrow a translation from a changed record");
         var plane = store.IdentifyFirmware("ArduPlane", null, development, Bytes("373b86e8"), true);
         var rover = store.IdentifyFirmware("ArduRover", null, stable, Bytes("7881f752"), true);
+        var roverSnapshot = store.Bundled(rover);
+        var font = catalog.Present(roverSnapshot, "OSD_FONT", true);
+        var rssi = catalog.Present(roverSnapshot, "OSD_W_RSSI", true);
+        Check(font.SearchText.Contains("编号从 0 开始") && rssi.SearchText.Contains("-100 dBm") &&
+            font.Options == catalog.Present(roverSnapshot, "OSD_FONT", false).Options &&
+            rssi.Units == catalog.Present(roverSnapshot, "OSD_W_RSSI", false).Units,
+            "consolidated display wording preserves target options, signed thresholds and units");
         Check(catalog.Present(store.Bundled(plane), "STAT_RUNTIME", true).SearchText.Contains("累计运行时间") &&
             catalog.Present(store.Bundled(rover), "STAT_BOOTCNT", true).SearchText.Contains("飞控板"),
             "Plane and Rover use the matching vehicle group for their fixed simulator build");
