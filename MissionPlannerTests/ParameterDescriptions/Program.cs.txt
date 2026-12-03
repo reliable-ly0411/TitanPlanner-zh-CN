@@ -4190,6 +4190,20 @@ internal static class Program
                 "camera help retains the older firmware's native interface label");
             Check(wheelGain.SearchText.Contains("稳态误差") && wheelGain.Options == "0.005 0.5",
                 "shared wheel-gain wording retains the older firmware's distinct range");
+            var offset = old.Present("CAL_ACC0_XOFF", true);
+            var expectedOffsetUnit = build.Item1 == 17564671u ? "" : "m";
+            Check(offset.SearchText.Contains("加速度计") && offset.SearchText.Contains("X 轴偏移量") &&
+                offset.Units == expectedOffsetUnit &&
+                offset.Description.StartsWith(old.Present("CAL_ACC0_XOFF", false).Description, StringComparison.Ordinal),
+                "historical sensor offset keeps each version's distinct source wording and published unit");
+            var barometerRate = old.Present("SENS_BARO_RATE", true);
+            Check(barometerRate.SearchText.Contains("最大发布速率") && barometerRate.Units == "Hz" &&
+                barometerRate.Options == "1.0 200.0", "older sensor timing help preserves the native range");
+            var rangefinderRotation = old.Present("SENS_MB12_0_ROT", true);
+            Check(rangefinderRotation.SearchText.Contains("传感器相对于平台的旋转方向") &&
+                rangefinderRotation.Options.StartsWith("0 7\n0:", StringComparison.Ordinal) &&
+                rangefinderRotation.Options.Split('\n').Length == 9,
+                "rangefinder installation help keeps the target record's eight native choices");
             var transition = old.Present("VT_F_TRANS_DUR", true);
             Check(transition.SearchText.Contains("过渡所用的时间") && transition.Units == "s" &&
                 transition.Options == "0.0 20.0", "transition wording keeps the target firmware's distinct minimum and unit");
