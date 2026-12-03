@@ -4295,8 +4295,8 @@ internal static class Program
             catalog.Present(snapshot, "SIM_IMUT2_GYR1_Y", true)?.SearchText.Contains("IMU 2 的陀螺仪 Y 轴温漂多项式 1 阶") == true,
             "simulated inertial descriptions preserve IMU index, polynomial order and axis");
         var orientation = catalog.Present(snapshot, "AHRS_ORIENTATION", true);
-        Check(orientation != null && !orientation.Description.Contains("中文说明："),
-            "simulator fields without a matching complete reviewed record keep English");
+        Check(orientation?.SearchText.Contains("整体安装方向") == true && orientation.Options == catalog.Present(snapshot, "AHRS_ORIENTATION", false).Options,
+            "source-audited board orientation keeps its original option order");
         Check(ReferenceEquals(snapshot, await store.LoadAsync(windowsStable)) && networkCalls == 0,
             "a verified simulator entry remains local and does not refresh the stable-server cache");
 
