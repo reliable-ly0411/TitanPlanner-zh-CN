@@ -290,6 +290,7 @@ public partial class MAVLink
         new message_info(387, "CANFD_FRAME", 4, 72, 72, typeof( mavlink_canfd_frame_t )),
         new message_info(388, "CAN_FILTER_MODIFY", 8, 37, 37, typeof( mavlink_can_filter_modify_t )),
         new message_info(390, "ONBOARD_COMPUTER_STATUS", 156, 238, 240, typeof( mavlink_onboard_computer_status_t )),
+        new message_info(395, "COMPONENT_INFORMATION", 0, 212, 212, typeof( mavlink_component_information_t )),
         new message_info(397, "COMPONENT_METADATA", 182, 108, 108, typeof( mavlink_component_metadata_t )),
         new message_info(410, "EVENT", 160, 53, 53, typeof( mavlink_event_t )),
         new message_info(411, "CURRENT_EVENT_SEQUENCE", 106, 3, 3, typeof( mavlink_current_event_sequence_t )),
@@ -687,6 +688,7 @@ public partial class MAVLink
         CANFD_FRAME = 387,
         CAN_FILTER_MODIFY = 388,
         ONBOARD_COMPUTER_STATUS = 390,
+        COMPONENT_INFORMATION = 395,
         COMPONENT_METADATA = 397,
         EVENT = 410,
         CURRENT_EVENT_SEQUENCE = 411,
@@ -28376,6 +28378,19 @@ public partial class MAVLink
     public enum MAV_EVENT_CURRENT_SEQUENCE_FLAGS : byte
     {
         RESET = 1,
+    }
+
+    [StructLayout(LayoutKind.Sequential, Pack = 1, Size = 212)]
+    public struct mavlink_component_information_t
+    {
+        [Units("ms")]
+        public uint time_boot_ms;
+        public uint general_metadata_file_crc;
+        public uint peripherals_metadata_file_crc;
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 100)]
+        public byte[] general_metadata_uri;
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 100)]
+        public byte[] peripherals_metadata_uri;
     }
 
     [StructLayout(LayoutKind.Sequential, Pack = 1, Size = 108)]

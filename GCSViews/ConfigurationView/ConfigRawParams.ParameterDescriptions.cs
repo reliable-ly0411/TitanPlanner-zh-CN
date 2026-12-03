@@ -256,14 +256,28 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (firmware == "PX4" && packet.compid == (byte)MAVLink.MAV_COMPONENT.MAV_COMP_ID_AUTOPILOT1)
                 {
                     // Use the component manifest already received for this vehicle. Parameter help is passive.
-                    var metadata = vehicle.getPacketLast((uint)MAVLink.MAVLINK_MSG_ID.COMPONENT_METADATA);
+                    var metadata = vehicle.getPacketLast((uint)MAVLink.MAVLINK_MSG_ID.COMPONENT_METADATA)
+                        ?? vehicle.getPacketLast((uint)MAVLink.MAVLINK_MSG_ID.COMPONENT_INFORMATION);
                     if (metadata != null && metadata.compid == packet.compid && metadata.sysid == packet.sysid)
                     {
-                        var component = metadata.ToStructure<MAVLink.mavlink_component_metadata_t>();
-                        if (component.uri != null)
+                        byte[] uri;
+                        uint crc;
+                        if (metadata.msgid == (uint)MAVLink.MAVLINK_MSG_ID.COMPONENT_METADATA)
+                        {
+                            var component = metadata.ToStructure<MAVLink.mavlink_component_metadata_t>();
+                            uri = component.uri;
+                            crc = component.file_crc;
+                        }
+                        else
+                        {
+                            var component = metadata.ToStructure<MAVLink.mavlink_component_information_t>();
+                            uri = component.general_metadata_uri;
+                            crc = component.general_metadata_file_crc;
+                        }
+                        if (uri != null)
                             px4 = Px4DescriptionCatalog.Value.Identify(number, build, reported.vendor_id,
                                 reported.product_id, reported.board_version,
-                                Encoding.ASCII.GetString(component.uri).TrimEnd('\0'), component.file_crc);
+                                Encoding.ASCII.GetString(uri).TrimEnd('\0'), crc);
                     }
                 }
             }
