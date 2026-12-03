@@ -174,6 +174,10 @@ namespace MissionPlanner
         private static readonly Regex Px4LegacyPowerRedundancy = new Regex(
             @"\APreflight Fail: Power redundancy not met: (0|[1-9][0-9]{0,8}) instead of (0|[1-9][0-9]{0,8})\z",
             RegexOptions.CultureInvariant);
+        private static readonly (Regex Pattern, string Key) Px4CompassInconsistency =
+            (new Regex(@"\APreflight Fail: Compasses ([0-9]|[1-9][0-9]|1[0-7][0-9]|180)° inconsistent\z",
+                RegexOptions.CultureInvariant), "Preflight Fail: Compasses {0}° inconsistent");
+
         private static readonly (Regex Pattern, string Key)[] Px4SystemHealthNumeric =
         {
             (new Regex("\\APreflight\\ Fail:\\ Avionics\\ Power\\ low:\\ ((?: {2}[0-9]\\.[0-9]{2}| (?:[1-9][0-9]|-[0-9])\\.[0-9]{2}|(?:-?[1-9][0-9]{2,4}|-[1-9][0-9])\\.[0-9]{2}))\\ Volt\\z", RegexOptions.CultureInvariant), "Preflight Fail: Avionics Power low: {0} Volt"),
@@ -182,7 +186,7 @@ namespace MissionPlanner
             (new Regex("\\APreflight\\ Fail:\\ RAM\\ usage\\ too\\ high:\\ ((?:[0-9]|[1-9][0-9])\\.[0-9]|100\\.0)%\\z", RegexOptions.CultureInvariant), Px4RamUsageKey),
             (new Regex("\\APreflight\\ Fail:\\ Power\\ redundancy\\ not\\ met:\\ ((?:0|[1-9][0-9]{0,8}))\\ of\\ ((?:0|[1-9][0-9]{0,8}))\\z", RegexOptions.CultureInvariant), Px4PowerRedundancyKey),
             (new Regex("\\APreflight\\ Fail:\\ Found\\ ([0-4])\\ compass\\ \\(required:\\ ([1-4])\\)\\z", RegexOptions.CultureInvariant), "Preflight Fail: Found {0} compass (required: {1})"),
-            (new Regex("\\APreflight\\ Fail:\\ Compasses\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))°\\ inconsistent\\z", RegexOptions.CultureInvariant), "Preflight Fail: Compasses {0}° inconsistent"),
+            Px4CompassInconsistency,
         };
 
         private static bool IsPx4SystemHealthSource(State state)
@@ -354,6 +358,7 @@ namespace MissionPlanner
             (new Regex(@"\APreflight Fail: Compass #([0-3]) fault\z", RegexOptions.CultureInvariant), "Preflight Fail: Compass {0} fault"),
             (new Regex(@"\APreflight Fail: Baro Sensor ([0-3]) missing\z", RegexOptions.CultureInvariant), "Preflight Fail: barometer {0} missing"),
             (new Regex(@"\APreflight Fail: no valid data from Baro ([0-3])\z", RegexOptions.CultureInvariant), "Preflight Fail: No valid data from Baro {0}"),
+            Px4CompassInconsistency,
         };
 
         private static Func<string> Px413SensorReplayTranslation(State state, string raw, byte severity)
@@ -388,10 +393,39 @@ namespace MissionPlanner
             return null;
         }
 
+        private static readonly (Regex Pattern, string Key)[] Px413DistanceNotices =
+        {
+            (new Regex(@"\APreflight Fail: distance sensor ([0-3]) missing\z", RegexOptions.CultureInvariant),
+                Px4MissingDistanceSensor.Key),
+            (new Regex(@"\APreflight Fail: no valid data from distance sensor ([0-3])\z", RegexOptions.CultureInvariant),
+                Px4InvalidDistanceSensorData.Key),
+        };
+
+        // SYS_HAS_NUM_DIST in the reviewed v6X builds permits up to four zero-based instances.
+        private static Func<string> Px413DistanceReplayTranslation(State state, string raw, byte severity)
+        {
+            if (!IsPx413SensorRelease(state.Version) || state.Heartbeat != Family.Px4 ||
+                raw == null || severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL ||
+                !IsEarlierPx4DiagnosticSource(state))
+                return null;
+
+            foreach (var rule in Px413DistanceNotices)
+            {
+                var match = rule.Pattern.Match(raw);
+                if (match.Success)
+                {
+                    var translation = ReviewedNumericFormat(rule.Key, match);
+                    return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
+                }
+            }
+            return null;
+        }
+
         private static Func<string> Px4StockReplayListTranslation(State state, string raw, byte severity)
         {
             if (IsPx413SensorRelease(state.Version))
-                return Px413SensorReplayTranslation(state, raw, severity);
+                return Px413SensorReplayTranslation(state, raw, severity) ??
+                    Px413DistanceReplayTranslation(state, raw, severity);
 
             if (severity == (byte)MAVLink.MAV_SEVERITY.EMERGENCY)
                 return Px4SensorVoterReplayTranslation(state, raw, severity) ??

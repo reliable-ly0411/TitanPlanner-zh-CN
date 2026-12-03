@@ -1351,6 +1351,85 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void Px413RangefinderAndCompassDiagnosticsRequireCompleteOfflineText()
+        {
+            const string absent = "Preflight Fail: distance sensor {0} missing";
+            const string invalid = "Preflight Fail: no valid data from distance sensor {0}";
+            const string angle = "Preflight Fail: Compasses {0}° inconsistent";
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            var releases = new[]
+            {
+                (Version: 0x010d00ffu, Hash: new byte[] { 0, 0, 0, 0x14, 0xc4, 0xcb, 0x23, 0x68 }),
+                (Version: 0x010d01ffu, Hash: new byte[] { 0, 0, 0, 0xec, 0xe2, 0x29, 0x7f, 0xdc }),
+                (Version: 0x010d02ffu, Hash: new byte[] { 0, 0, 0, 0xbf, 0x09, 0x2a, 0xa1, 0x46 }),
+                (Version: 0x010d03ffu, Hash: new byte[] { 0, 0, 0, 0xd7, 0xa0, 0xb2, 0x8a, 0x1c }),
+            };
+            foreach (var release in releases)
+            foreach (var vehicle in new[] { MAV_TYPE.FIXED_WING, MAV_TYPE.QUADROTOR })
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: vehicle, version: release.Version, hash: release.Hash);
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                var cases = new List<(string Raw, string Chinese)>();
+                for (int index = 0; index < 4; index++)
+                {
+                    cases.Add((string.Format(CultureInfo.InvariantCulture, absent, index), $"预检失败：缺少测距传感器 {index}"));
+                    cases.Add((string.Format(CultureInfo.InvariantCulture, invalid, index), $"预检失败：测距传感器 {index} 无有效数据"));
+                }
+                foreach (int degrees in new[] { 0, 45, 179, 180 })
+                    cases.Add((string.Format(CultureInfo.InvariantCulture, angle, degrees), $"预检失败：罗盘读数相差 {degrees}°"));
+
+                for (int index = 0; index < cases.Count; index++)
+                {
+                    var notice = cases[index];
+                    replay.CompleteStatusText(notice.Raw, critical, (ushort)(3050 + index));
+                    Assert.AreEqual(notice.Chinese, replay.Suffix(index), $"{release.Version:X8}/{vehicle}: {notice.Raw}");
+                    Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+                }
+                CollectionAssert.AreEqual(cases.Select(item => item.Raw).ToArray(), state.messages.Select(row => row.message).ToArray());
+                CollectionAssert.AreEqual(Enumerable.Repeat((byte)critical, cases.Count).ToArray(),
+                    state.messages.Select(row => row.severity).ToArray());
+            }
+
+            using (var replay = new Replay())
+            {
+                var release = releases[3];
+                replay.Prove(version: release.Version, hash: release.Hash);
+                var rows = replay.Receiver.MAVlist[1, 1].cs.messages;
+                string longText = string.Format(CultureInfo.InvariantCulture, invalid, 0);
+                Assert.IsTrue(longText.Length > 50);
+                string head = longText.Substring(0, 50);
+                string tail = longText.Substring(50);
+                replay.Status(head, critical, 3080);
+                replay.Status(tail, critical, 3081, sequence: 1);
+                Assert.AreEqual(0, rows.Count, "An incomplete sequence cannot produce a caption.");
+                replay.Status(head, MAV_SEVERITY.WARNING, 3082);
+                replay.Status(tail, critical, 3082, sequence: 1);
+                Assert.AreEqual(longText, rows[0].message);
+                Assert.IsNull(replay.Suffix(0));
+                var rejected = new[]
+                {
+                    (string.Format(CultureInfo.InvariantCulture, invalid, 4), critical),
+                    (string.Format(CultureInfo.InvariantCulture, absent, 4), critical),
+                    (string.Format(CultureInfo.InvariantCulture, angle, 181), critical),
+                    (string.Format(CultureInfo.InvariantCulture, angle, -1), critical),
+                    (string.Format(CultureInfo.InvariantCulture, angle, "045"), critical),
+                    (string.Format(CultureInfo.InvariantCulture, angle, 45), MAV_SEVERITY.WARNING),
+                    ("Please check orientations and recalibrate", critical),
+                };
+                for (int index = 0; index < rejected.Length; index++)
+                {
+                    replay.CompleteStatusText(rejected[index].Item1, rejected[index].Item2, (ushort)(3090 + index));
+                    Assert.IsNull(replay.Suffix(index + 1));
+                }
+                replay.CompleteStatusText(longText, critical, 3100, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                replay.CompleteStatusText(longText, critical, 3101, system: 2);
+                Assert.IsNull(replay.Suffix(0, system: 2));
+            }
+        }
+
+        [TestMethod]
         public void Px4SystemHealthUsesStockAirframesAndExactReleaseText()
         {
             const string cpuOnly = "Preflight Fail: No CPU load information";

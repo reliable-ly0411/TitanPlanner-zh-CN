@@ -413,7 +413,8 @@ namespace MissionPlanner
 
             var translation = state.Heartbeat == Family.Px4 ? ReviewedStatusTextTranslation(state, row.message, row.severity) : null;
             if (translation == null && fromLogPlayback)
-                translation = Px4SensorVoterReplayTranslation(state, row.message, row.severity) ??
+                translation = Px413DistanceReplayTranslation(state, row.message, row.severity) ??
+                    Px4SensorVoterReplayTranslation(state, row.message, row.severity) ??
                     Px4SeptentrioReplayTranslation(state, row.message, row.severity) ??
                     Px4HardwareStorageReplayTranslation(state, row.message, row.severity);
             if (translation != null ||
