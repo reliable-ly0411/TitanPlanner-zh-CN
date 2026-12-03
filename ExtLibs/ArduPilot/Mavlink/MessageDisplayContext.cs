@@ -137,9 +137,45 @@ namespace MissionPlanner
             => version >= Px4Release190 && version <= Px4Release1113;
         private static bool IsPx4FullFingerprintRelease(int version)
             => version >= Px4Release170 && version <= Px4Release182;
+
+        private const int FirstPx4SourcePinnedRelease = Px4Release182 + 1;
+        // Clean builds of fixed PX4 tags. The integer fingerprint is the eight wire bytes read little-endian.
+        private static readonly (uint Version, ulong Fingerprint)[] Px4SourcePinnedBuilds =
+        {
+            (0x010e00ffu, 0xb8c541dd72000000UL), // 1.14.0
+            (0x010e01ffu, 0xbeb834af2b000000UL), // 1.14.1
+            (0x010e02ffu, 0x9687324778000000UL), // 1.14.2
+            (0x010e03ffu, 0x1dacb4cdef000000UL), // 1.14.3
+            (0x010e04ffu, 0x1555f2bd22000000UL), // 1.14.4
+            (0x010f01ffu, 0x93eef0c787000000UL), // 1.15.1
+            (0x010f02ffu, 0x4817c0618a000000UL), // 1.15.2
+            (0x010f03ffu, 0x8017135965000000UL), // 1.15.3
+        };
+
+        private static int FindPx4SourcePinnedRelease(uint version, byte[] hash)
+        {
+            ulong fingerprint = 0;
+            for (int i = 0; i < hash.Length; i++)
+                fingerprint |= (ulong)hash[i] << (8 * i);
+
+            for (int i = 0; i < Px4SourcePinnedBuilds.Length; i++)
+            {
+                var build = Px4SourcePinnedBuilds[i];
+                if (build.Version == version && build.Fingerprint == fingerprint)
+                    return FirstPx4SourcePinnedRelease + i;
+            }
+
+            return 0;
+        }
+
+        private static bool IsPx4SourcePinnedRelease(int version)
+            => version >= FirstPx4SourcePinnedRelease &&
+               version < FirstPx4SourcePinnedRelease + Px4SourcePinnedBuilds.Length;
+
         private static bool IsPx4DisplayRelease(int version) => IsPx4(version) || IsEarlierPx4HealthCheckRelease(version) ||
                                                                IsPx4LegacySensorRelease(version) ||
-                                                               IsPx4EarlySensorRelease(version) || IsPx4FullFingerprintRelease(version);
+                                                               IsPx4EarlySensorRelease(version) || IsPx4FullFingerprintRelease(version) ||
+                                                               IsPx4SourcePinnedRelease(version);
         private static bool MatchesFirmwareFamily(Family family, int version)
         {
             switch (version)
@@ -267,9 +303,11 @@ namespace MissionPlanner
                                  FullBinaryFingerprint(hash, 0x21, 0x93, 0xa2, 0xfc, 0xad, 0x24, 0xaa, 0x82)) version = Px4Release181;
                         else if (ver.flight_sw_version == 0x010802ff &&
                                  FullBinaryFingerprint(hash, 0x3d, 0x12, 0x77, 0x52, 0xcd, 0xba, 0x3b, 0xf1)) version = Px4Release182;
+                        else version = FindPx4SourcePinnedRelease(ver.flight_sw_version, hash);
                     }
-                    // These early releases use all eight bytes for the verified commit, without vendor bytes.
+                    // These pins already check all eight bytes in the layout of the fixed sender.
                     if (IsPx4DisplayRelease(version) && !IsPx4FullFingerprintRelease(version) &&
+                        !IsPx4SourcePinnedRelease(version) &&
                         (hash[0] != 0 || hash[1] != 0 || hash[2] != 0))
                         s.UnconfirmedVoiceVendor = true;
                     if (version == 0 || (s.Version != 0 && s.Version != version)) s.Conflict = true;

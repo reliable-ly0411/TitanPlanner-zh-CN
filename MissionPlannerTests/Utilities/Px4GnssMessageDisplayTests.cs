@@ -408,6 +408,97 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void Px4SourcePinnedAdjacentTagsTranslateOnlyVerifiedSensorDiagnosticsInReplay()
+        {
+            var builds = new[]
+            {
+                (0x010e00ffu, new byte[] { 0x00, 0x00, 0x00, 0x72, 0xdd, 0x41, 0xc5, 0xb8 }), // 1.14.0
+                (0x010e01ffu, new byte[] { 0x00, 0x00, 0x00, 0x2b, 0xaf, 0x34, 0xb8, 0xbe }), // 1.14.1
+                (0x010e02ffu, new byte[] { 0x00, 0x00, 0x00, 0x78, 0x47, 0x32, 0x87, 0x96 }), // 1.14.2
+                (0x010e03ffu, new byte[] { 0x00, 0x00, 0x00, 0xef, 0xcd, 0xb4, 0xac, 0x1d }), // 1.14.3
+                (0x010e04ffu, new byte[] { 0x00, 0x00, 0x00, 0x22, 0xbd, 0xf2, 0x55, 0x15 }), // 1.14.4
+                (0x010f01ffu, new byte[] { 0x00, 0x00, 0x00, 0x87, 0xc7, 0xf0, 0xee, 0x93 }), // 1.15.1
+                (0x010f02ffu, new byte[] { 0x00, 0x00, 0x00, 0x8a, 0x61, 0xc0, 0x17, 0x48 }), // 1.15.2
+                (0x010f03ffu, new byte[] { 0x00, 0x00, 0x00, 0x65, 0x59, 0x13, 0x17, 0x80 }), // 1.15.3
+            };
+            var notices = NumberedHealthNotices
+                .SelectMany(format => Enumerable.Range(0, 4).Select(index =>
+                    (Raw: string.Format(CultureInfo.InvariantCulture, format.Raw, index),
+                        Chinese: string.Format(CultureInfo.InvariantCulture, format.Chinese, index))))
+                .Concat(new[]
+                {
+                    (Raw: "Preflight Fail: Found 1 compass (required: 2)", Chinese: "预检失败：找到 1 个罗盘，需要 2 个"),
+                    (Raw: "Preflight Fail: Compasses 37° inconsistent", Chinese: "预检失败：罗盘读数相差 37°"),
+                }).ToArray();
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+
+            foreach (var (version, hash) in builds)
+            foreach (var vehicle in new[] { MAV_TYPE.QUADROTOR, MAV_TYPE.FIXED_WING })
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: vehicle, version: version, hash: hash);
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                for (int i = 0; i < notices.Length; i++)
+                {
+                    replay.Status(notices[i].Raw, critical, (ushort)(2500 + i));
+                    Assert.AreEqual(notices[i].Chinese, replay.Suffix(i), $"{version:X8}/{vehicle}: {notices[i].Raw}");
+                    Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+                }
+
+                CollectionAssert.AreEqual(notices.Select(n => n.Raw).ToArray(), state.messages.Select(r => r.message).ToArray());
+                Assert.IsTrue(state.messages.All(r => r.severity == (byte)critical));
+            }
+
+            var (exactVersion, exactHash) = builds[0];
+            var vendorHash = (byte[])exactHash.Clone();
+            vendorHash[0] = 1;
+            foreach (var (autopilot, vehicle, version, hash) in new[]
+            {
+                (MAV_AUTOPILOT.PX4, MAV_TYPE.QUADROTOR, 0u, exactHash),
+                (MAV_AUTOPILOT.PX4, MAV_TYPE.QUADROTOR, exactVersion & ~0xffu, exactHash),
+                (MAV_AUTOPILOT.PX4, MAV_TYPE.QUADROTOR, exactVersion, vendorHash),
+                (MAV_AUTOPILOT.PX4, MAV_TYPE.QUADROTOR, exactVersion, builds[1].Item2),
+                (MAV_AUTOPILOT.PX4, MAV_TYPE.VTOL_DUOROTOR, exactVersion, exactHash),
+                (MAV_AUTOPILOT.ARDUPILOTMEGA, MAV_TYPE.QUADROTOR, exactVersion, exactHash),
+            })
+            using (var replay = new Replay())
+            {
+                replay.Prove(autopilot, vehicle, version, hash);
+                replay.Status(notices[0].Raw, critical, 2560);
+                Assert.IsNull(replay.Suffix(0));
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: exactVersion, hash: exactHash);
+                string representative = notices[0].Raw;
+                replay.Status(representative, critical, 2561, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                replay.Status(representative, critical, 2562, system: 2);
+                Assert.IsNull(replay.Suffix(0, system: 2));
+
+                var rejects = new[]
+                {
+                    (representative, MAV_SEVERITY.WARNING),
+                    (representative + "\0more", critical),
+                    ("Preflight Fail: Compass Sensor 4 missing", critical),
+                    ("Preflight Fail: Found 2 compass (required: 1)", critical),
+                    ("Preflight Fail: Compasses 181° inconsistent", critical),
+                    ("Preflight Fail: Missing FMU SD Card", critical),
+                };
+                for (int i = 0; i < rejects.Length; i++)
+                {
+                    replay.Status(rejects[i].Item1, rejects[i].Item2, (ushort)(2563 + i));
+                    Assert.IsNull(replay.Suffix(i));
+                }
+
+                replay.Status(representative, critical, 2570);
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-Hans");
+                Assert.IsNull(replay.Suffix(rejects.Length));
+            }
+        }
+
+        [TestMethod]
         public void Px4EarlierReleaseSensorAndStorageDiagnosticsStayListOnly()
         {
             const string sd = "Preflight Fail: Missing FMU SD Card";

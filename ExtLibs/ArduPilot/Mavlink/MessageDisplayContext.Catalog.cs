@@ -178,6 +178,9 @@ namespace MissionPlanner
             (new Regex(@"\APreflight Fail: Compasses ([0-9]|[1-9][0-9]|1[0-7][0-9]|180)° inconsistent\z",
                 RegexOptions.CultureInvariant), "Preflight Fail: Compasses {0}° inconsistent");
 
+        private static readonly (Regex Pattern, string Key) Px4CompassCount =
+            (new Regex("\\APreflight\\ Fail:\\ Found\\ ([0-4])\\ compass\\ \\(required:\\ ([1-4])\\)\\z", RegexOptions.CultureInvariant), "Preflight Fail: Found {0} compass (required: {1})");
+
         private static readonly (Regex Pattern, string Key)[] Px4SystemHealthNumeric =
         {
             (new Regex("\\APreflight\\ Fail:\\ Avionics\\ Power\\ low:\\ ((?: {2}[0-9]\\.[0-9]{2}| (?:[1-9][0-9]|-[0-9])\\.[0-9]{2}|(?:-?[1-9][0-9]{2,4}|-[1-9][0-9])\\.[0-9]{2}))\\ Volt\\z", RegexOptions.CultureInvariant), "Preflight Fail: Avionics Power low: {0} Volt"),
@@ -185,7 +188,7 @@ namespace MissionPlanner
             (new Regex("\\APreflight\\ Fail:\\ CPU\\ load\\ too\\ high:\\ ((?:[0-9]|[1-9][0-9])\\.[0-9]|100\\.0)%\\z", RegexOptions.CultureInvariant), "Preflight Fail: CPU load too high: {0}%"),
             (new Regex("\\APreflight\\ Fail:\\ RAM\\ usage\\ too\\ high:\\ ((?:[0-9]|[1-9][0-9])\\.[0-9]|100\\.0)%\\z", RegexOptions.CultureInvariant), Px4RamUsageKey),
             (new Regex("\\APreflight\\ Fail:\\ Power\\ redundancy\\ not\\ met:\\ ((?:0|[1-9][0-9]{0,8}))\\ of\\ ((?:0|[1-9][0-9]{0,8}))\\z", RegexOptions.CultureInvariant), Px4PowerRedundancyKey),
-            (new Regex("\\APreflight\\ Fail:\\ Found\\ ([0-4])\\ compass\\ \\(required:\\ ([1-4])\\)\\z", RegexOptions.CultureInvariant), "Preflight Fail: Found {0} compass (required: {1})"),
+            Px4CompassCount,
             Px4CompassInconsistency,
         };
 
@@ -577,8 +580,36 @@ namespace MissionPlanner
             return null;
         }
 
+        // The fixed 1.14 and 1.15 source tags share these CRITICAL sensor checks.
+        private static Func<string> Px4SourcePinnedReplayTranslation(State state, string raw, byte severity)
+        {
+            if (state.Heartbeat != Family.Px4 || !IsEarlierPx4DiagnosticSource(state) || raw == null ||
+                severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL)
+                return null;
+
+            var translation = Px4NumberedSensorTranslation(raw);
+            if (translation == null)
+            {
+                var count = Px4CompassCount.Pattern.Match(raw);
+                if (count.Success && count.Groups[1].Value[0] < count.Groups[2].Value[0])
+                    translation = ReviewedNumericFormat(Px4CompassCount.Key, count);
+                else
+                {
+                    var angle = Px4CompassInconsistency.Pattern.Match(raw);
+                    if (angle.Success)
+                        translation = ReviewedNumericFormat(Px4CompassInconsistency.Key, angle);
+                }
+            }
+
+            if (translation == null) return null;
+            return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
+        }
+
         private static Func<string> Px4StockReplayListTranslation(State state, string raw, byte severity)
         {
+            if (IsPx4SourcePinnedRelease(state.Version))
+                return Px4SourcePinnedReplayTranslation(state, raw, severity);
+
             if (IsPx4FullFingerprintRelease(state.Version))
                 return Px4UppercaseSensorReplayTranslation(state, raw, severity);
 
