@@ -23087,6 +23087,10 @@ VLAN 标记</value>
     <value>预检失败：陀螺仪读数不一致，请检查校准</value>
     <comment>"Preflight Fail: Gyros inconsistent - Check Cal"</comment>
   </data>
+  <data name="0c8d1cfd37e7717c93a5cfe7ac30a0683c59bc3b838fa8fe077fb65f8a59b6d9" xml:space="preserve">
+    <value>预检失败：高度估计异常</value>
+    <comment>"Preflight Fail: Height estimate error"</comment>
+  </data>
   <data name="5772aa1d6575576801935d6ea902a90c4f71dc92ea8469fc6aacb19b1d013af8" xml:space="preserve">
     <value>预检失败：加速度计偏置过大</value>
     <comment>"Preflight Fail: High Accelerometer Bias"</comment>
@@ -23175,6 +23179,10 @@ VLAN 标记</value>
     <value>预检失败：GPS 信号质量差</value>
     <comment>"Preflight Fail: Poor GPS Quality"</comment>
   </data>
+  <data name="ad6199dec7e174bb4f3c0401157200c722d4d3b23d14da3d2cbf87a2ea51ec6a" xml:space="preserve">
+    <value>预检失败：位置估计异常</value>
+    <comment>"Preflight Fail: Position estimate error"</comment>
+  </data>
   <data name="833413ac44cd5780b7b8639d078a123464f208e674220034c342b3e1e939c56b" xml:space="preserve">
     <value>预检失败：电源模块未连接</value>
     <comment>"Preflight Fail: Power module not connected"</comment>
@@ -23219,6 +23227,10 @@ VLAN 标记</value>
     <value>预检失败：SD 卡上有任务看门狗转储</value>
     <comment>"Preflight Fail: Task watchdog dumps present on SD"</comment>
   </data>
+  <data name="767479149723c114a943c69c9c3ae5b043bc0a733816d1790fab0defb10839b9" xml:space="preserve">
+    <value>预检失败：速度估计异常</value>
+    <comment>"Preflight Fail: Velocity estimate error"</comment>
+  </data>
   <data name="8d56d3cbce48c79ca33b0f4b96a9c64a516213f370d1d34407533d2e73c1a10d" xml:space="preserve">
     <value>预检失败：偏航估计异常</value>
     <comment>"Preflight Fail: Yaw estimate error"</comment>
@@ -23251,6 +23263,10 @@ VLAN 标记</value>
     <value>飞行前检查失败：水平位置不稳定</value>
     <comment>"Preflight Fail: horizontal position unstable"</comment>
   </data>
+  <data name="088ced135eab3b19e3f9a2b34466a7555b2d37f6f2a55269acba088bee4c2db7" xml:space="preserve">
+    <value>预检失败：水平速度估计不稳定</value>
+    <comment>"Preflight Fail: horizontal velocity estimate not stable"</comment>
+  </data>
   <data name="ee2905844974ee47d060452acaaeb8f96345374723515123ec23ace53d3725f4" xml:space="preserve">
     <value>飞行前检查失败：水平速度不稳定</value>
     <comment>"Preflight Fail: horizontal velocity unstable"</comment>
@@ -23267,6 +23283,10 @@ VLAN 标记</value>
     <value>预检失败：位置估计异常</value>
     <comment>"Preflight Fail: position estimate error"</comment>
   </data>
+  <data name="3dd242fa70e2822bdcdf6f018725dab20c28b155ba8409952399557caea4aebd" xml:space="preserve">
+    <value>预检失败：检测到强磁干扰</value>
+    <comment>"Preflight Fail: strong magnetic interference detected"</comment>
+  </data>
   <data name="28f40f07a45322b53e03fe3f7434198081bff99b38d93faa5a69166b711c70f4" xml:space="preserve">
     <value>预检失败：系统供电不可用</value>
     <comment>"Preflight Fail: system power unavailable"</comment>
@@ -23278,6 +23298,10 @@ VLAN 标记</value>
   <data name="d685e8274349488ab5f0c4ae3d1c1fb1ba139e4d7a7526044ee4e0ca14678fff" xml:space="preserve">
     <value>预检失败：速度估计异常</value>
     <comment>"Preflight Fail: velocity estimate error"</comment>
+  </data>
+  <data name="3e8ade0d837c1abbe846de8f99dd8717c099832aa291451ec048edfcb316daa6" xml:space="preserve">
+    <value>预检失败：垂直速度估计不稳定</value>
+    <comment>"Preflight Fail: vertical velocity estimate not stable"</comment>
   </data>
   <data name="321d6f4fb00bdf147797da371f49b4917d2dcf7d0c905b33e9a4925bfd67cbca" xml:space="preserve">
     <value>飞行前检查失败：垂直速度不稳定</value>

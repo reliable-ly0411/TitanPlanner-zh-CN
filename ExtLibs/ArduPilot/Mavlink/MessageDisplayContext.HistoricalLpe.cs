@@ -161,6 +161,104 @@ namespace MissionPlanner
             }),
         };
 
+        // Fixed preflight reports from the native EKF and estimator check sources.
+        private static readonly (uint[] SourceTags, (byte Severity, string Raw)[] Notices)[] HistoricalPx4EstimatorScopes =
+        {
+            (new uint[]
+            {
+                0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03,
+                0x010d00, 0x010d01, 0x010d02, 0x010d03, 0x010e00, 0x010e01, 0x010e02, 0x010e03,
+                0x010e04, 0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04, 0x011000, 0x011001,
+                0x011002, 0x011100,
+            }, new (byte, string)[]
+            {
+                (2, "Preflight Fail: heading estimate not stable"),
+            }),
+            (new uint[]
+            {
+                0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03,
+                0x010d00, 0x010d01, 0x010d02, 0x010d03,
+            }, new (byte, string)[]
+            {
+                (2, "Preflight Fail: Height estimate error"),
+                (2, "Preflight Fail: Position estimate error"),
+                (2, "Preflight Fail: Velocity estimate error"),
+                (2, "Preflight Fail: horizontal velocity estimate not stable"),
+                (2, "Preflight Fail: vertical velocity estimate not stable"),
+            }),
+            (new uint[]
+            {
+                0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03,
+                0x010d00, 0x010d01, 0x010d02, 0x010d03, 0x010e00, 0x010e01, 0x010e02, 0x010e03,
+                0x010e04, 0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04, 0x011000, 0x011001,
+                0x011002, 0x011100, 0x011200,
+            }, new (byte, string)[]
+            {
+                (2, "Preflight Fail: High Accelerometer Bias"),
+                (2, "Preflight Fail: High Gyro Bias"),
+                (2, "Preflight Fail: height estimate not stable"),
+            }),
+            (new uint[]
+            {
+                0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03,
+            }, new (byte, string)[]
+            {
+                (2, "Preflight Fail: strong magnetic interference detected"),
+            }),
+            (new uint[]
+            {
+                0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03,
+                0x010d00, 0x010d01, 0x010d02, 0x010d03, 0x010e00, 0x010e01, 0x010e02, 0x010e03,
+                0x010e04, 0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04,
+            }, new (byte, string)[]
+            {
+                (2, "Preflight Fail: Yaw estimate error"),
+            }),
+            (new uint[]
+            {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00, 0x010f01, 0x010f02,
+                0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002, 0x011100, 0x011200,
+            }, new (byte, string)[]
+            {
+                (2, "Preflight Fail: ekf2 missing data"),
+                (2, "Preflight Fail: horizontal velocity unstable"),
+                (2, "Preflight Fail: vertical velocity unstable"),
+            }),
+            (new uint[]
+            {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00, 0x010f01, 0x010f02,
+                0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002, 0x011100,
+            }, new (byte, string)[]
+            {
+                (2, "Preflight Fail: Strong magnetic interference"),
+            }),
+            (new uint[]
+            {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00, 0x010f01, 0x010f02,
+                0x010f03, 0x010f04,
+            }, new (byte, string)[]
+            {
+                (2, "Preflight Fail: height estimate error"),
+                (2, "Preflight Fail: position estimate error"),
+                (2, "Preflight Fail: velocity estimate error"),
+            }),
+            (new uint[]
+            {
+                0x011000, 0x011001, 0x011002, 0x011100, 0x011200,
+            }, new (byte, string)[]
+            {
+                (2, "Preflight Fail: horizontal position unstable"),
+            }),
+            (new uint[]
+            {
+                0x011200,
+            }, new (byte, string)[]
+            {
+                (2, "Preflight Fail: heading estimate invalid"),
+                (2, "Preflight Fail: no heading reference"),
+            }),
+        };
+
         // The receiver has already checked the wire version and firmware fingerprint.
         // Historic releases can report a version field unrelated to the stable source tag.
         private static uint HistoricalPx4SourceTag(int release)
@@ -206,8 +304,23 @@ namespace MissionPlanner
                 !IsEarlierPx4DiagnosticSource(state))
                 return null;
 
+            return HistoricalPx4FixedNotice(state, raw, severity, HistoricalPx4LpeScopes);
+        }
+
+        private static Func<string> HistoricalPx4EstimatorReplayTranslation(State state, string raw, byte severity)
+        {
+            if (raw == null || !raw.StartsWith("Preflight Fail: ", StringComparison.Ordinal) || state.Heartbeat != Family.Px4 ||
+                severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL || !IsEarlierPx4DiagnosticSource(state))
+                return null;
+
+            return HistoricalPx4FixedNotice(state, raw, severity, HistoricalPx4EstimatorScopes);
+        }
+
+        private static Func<string> HistoricalPx4FixedNotice(State state, string raw, byte severity,
+            (uint[] SourceTags, (byte Severity, string Raw)[] Notices)[] scopes)
+        {
             var tag = HistoricalPx4SourceTag(state.Version);
-            foreach (var scope in HistoricalPx4LpeScopes)
+            foreach (var scope in scopes)
             {
                 if (Array.IndexOf(scope.SourceTags, tag) < 0)
                     continue;

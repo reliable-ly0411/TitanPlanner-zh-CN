@@ -561,7 +561,8 @@ namespace MissionPlanner
                     Px4HardwareStorageReplayTranslation(state, row.message, row.severity) ??
                     HistoricalPx4SdCardReplayTranslation(state, row.message, row.severity, assembled: true) ??
                     HistoricalPx4ElectricalReplayTranslation(state, row.message, row.severity) ??
-                    HistoricalPx4LinkReplayTranslation(state, row.message, row.severity);
+                    HistoricalPx4LinkReplayTranslation(state, row.message, row.severity) ??
+                    HistoricalPx4EstimatorReplayTranslation(state, row.message, row.severity);
             if (translation != null ||
                 (row.message == Px4PositionFailsafeThreshold && IsPx4EstimatorNotice(state, row.message, row.severity)))
                 RememberRow(state, row, translation);

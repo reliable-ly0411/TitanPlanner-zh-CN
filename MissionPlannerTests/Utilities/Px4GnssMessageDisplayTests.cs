@@ -1405,6 +1405,65 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void Px4HistoricalEstimatorPreflightNoticesRequireTheSourceSpellingAndCompleteFrames()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const string oldHeight = "Preflight Fail: Height estimate error";
+            const string newHeight = "Preflight Fail: height estimate error";
+            const string longVelocity = "Preflight Fail: horizontal velocity estimate not stable";
+            const string shortVelocity = "Preflight Fail: horizontal velocity unstable";
+            const string headingInvalid = "Preflight Fail: heading estimate invalid";
+            const string bias = "Preflight Fail: High Gyro Bias";
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0x010b00ff,
+                    hash: new byte[] { 0, 0, 0, 0xa9, 0x03, 0x09, 0xdb, 0x71 });
+                replay.Status(longVelocity.Substring(0, 50), critical, 100);
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                Assert.AreEqual(0, state.messages.Count);
+                replay.CompleteStatusText(longVelocity, critical, 101);
+                replay.Status(oldHeight, critical, 102);
+                replay.Status(newHeight, critical, 103);
+                replay.Status(shortVelocity, critical, 104);
+                replay.CompleteStatusText(longVelocity, MAV_SEVERITY.WARNING, 105);
+                Assert.AreEqual("预检失败：水平速度估计不稳定", replay.Suffix(0));
+                Assert.AreEqual("预检失败：高度估计异常", replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+                Assert.IsNull(replay.Suffix(3));
+                Assert.IsNull(replay.Suffix(4));
+                CollectionAssert.AreEqual(new[] { longVelocity, oldHeight, newHeight, shortVelocity, longVelocity },
+                    state.messages.Select(row => row.message).ToArray());
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.QUADROTOR, version: 0x010e00ff,
+                    hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 });
+                replay.Status(newHeight, critical, 1);
+                replay.Status(oldHeight, critical, 2);
+                replay.Status(shortVelocity, critical, 3);
+                replay.CompleteStatusText(longVelocity, critical, 4);
+                replay.Status(headingInvalid, critical, 5);
+                replay.Status(bias, critical, 6, component: 42);
+                Assert.AreEqual("预检失败：高度估计异常", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.AreEqual("飞行前检查失败：水平速度不稳定", replay.Suffix(2));
+                Assert.IsNull(replay.Suffix(3));
+                Assert.IsNull(replay.Suffix(4));
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0x011200ff,
+                    hash: new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 });
+                replay.Status(headingInvalid, critical, 1);
+                Assert.AreEqual("预检失败：航向估计无效", replay.Suffix(0));
+            }
+        }
+
+        [TestMethod]
         public void Px4EarlierReleaseSensorAndStorageDiagnosticsStayListOnly()
         {
             const string sd = "Preflight Fail: Missing FMU SD Card";
