@@ -4125,8 +4125,37 @@ internal static class Program
             "exact RC2 record now receives the audited source description");
     }
 
+    private static void CheckPx4Official1150Help()
+    {
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        const uint version = 0x010f00ff;
+        var build = new byte[] { 0, 0, 0, 120, 182, 99, 231, 48 };
+        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        foreach (var board in new[] { ((ushort)56, 1675308166u), ((ushort)53, 3585568916u) })
+        {
+            var exact = catalog.Identify(version, build, 12677, board.Item1, board.Item1, uri, board.Item2);
+            Check(exact != null && exact.Key.StartsWith("v1.15.0/", StringComparison.Ordinal),
+                "exact published PX4 1.15.0 board identity");
+            var note = exact.Present("SENS_BARO_QNH", true);
+            Check(note.SearchText.Contains("海平面修正气压") && note.Units == "hPa" &&
+                note.Options == "500.0 1500.0" &&
+                note.Description.StartsWith(exact.Present("SENS_BARO_QNH", false).Description, StringComparison.Ordinal),
+                "the stock 1.15.0 note keeps its bilingual source, unit and range");
+            Check(catalog.Identify(version, build, 12677, board.Item1, board.Item1, uri, board.Item2 ^ 1u) == null &&
+                catalog.Identify(version, build, 12677, board.Item1 == 56 ? (ushort)53 : (ushort)56,
+                    board.Item1 == 56 ? 53u : 56u, uri, board.Item2) == null,
+                "same firmware cannot borrow the other board's metadata");
+        }
+    }
+
     private static async Task MainAsync(string[] args)
     {
+        if (args.Length == 1 && args[0] == "--px4-official-1150")
+        {
+            CheckPx4Official1150Help();
+            Console.WriteLine("Official PX4 1.15.0 board assets: " + assertions + " assertions passed.");
+            return;
+        }
         if (args.Length == 1 && args[0] == "--px4-cross-release-description-reuse")
         {
             CheckPx4CrossReleaseDescriptionReuse();
@@ -4212,6 +4241,7 @@ internal static class Program
         CheckPx4PublishedRc2Help();
         CheckPx4Official113Help();
         CheckPx4CrossReleaseDescriptionReuse();
+        CheckPx4Official1150Help();
         await CheckOfficial470DisplayHelp(bundled, catalog, bundle, null);
         await CheckOfficial45SeriesHelp(bundled, catalog, bundle, null);
         await CheckOfficial46SeriesHelp(bundled, catalog, bundle, null);
