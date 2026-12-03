@@ -2,6 +2,8 @@ name: Carry stable promotion history into development
 on:
   push:
     branches: [zh-CN]
+    paths-ignore:
+      - .github/workflows/**
   workflow_dispatch:
 permissions:
   contents: read
