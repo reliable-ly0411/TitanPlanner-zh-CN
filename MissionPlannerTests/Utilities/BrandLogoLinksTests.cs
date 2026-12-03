@@ -476,8 +476,11 @@ namespace MissionPlannerTests.Utilities
         {
             InSta(() =>
             {
+                using (var stream = typeof(BrandLogoLinks).Assembly.GetManifestResourceStream("MissionPlanner.Resources.LocalizedBrandLogo.png"))
+                using (var artwork = Image.FromStream(stream))
                 using (var fixture = new ToolbarFixture(1, 1920, false))
                 {
+                    double aspectRatio = artwork.Width / (double)artwork.Height;
                     int previous = 0;
                     foreach (int height in new[] { 58, 73, 87, 116 })
                     {
@@ -485,7 +488,8 @@ namespace MissionPlannerTests.Utilities
                         fixture.Menu.PerformLayout();
                         Application.DoEvents();
                         Assert.IsTrue(fixture.Brand.Width > previous, "Resize must use the live toolbar height");
-                        Assert.AreEqual(596.0 / 182.0, fixture.Brand.Width / (double)(height * 2 / 3), 0.03);
+                        Assert.AreEqual((height * 2 / 3) * aspectRatio, (double)fixture.Brand.Width, 0.5,
+                            "Artwork proportions must be preserved within half a pixel of width rounding");
                         AssertPartition(fixture.Brand.Control);
                         previous = fixture.Brand.Width;
                     }
@@ -499,14 +503,15 @@ namespace MissionPlannerTests.Utilities
             using (var stream = typeof(BrandLogoLinks).Assembly.GetManifestResourceStream("MissionPlanner.Resources.LocalizedBrandLogo.png"))
             using (var image = new Bitmap(stream))
             {
-                Assert.AreEqual(new Size(596, 182), image.Size);
-                Assert.AreEqual(Color.FromArgb(255, 25, 141, 255).ToArgb(), image.GetPixel(40, 140).ToArgb());
-                Assert.AreEqual(Color.FromArgb(255, 15, 129, 244).ToArgb(), image.GetPixel(145, 111).ToArgb());
-                Assert.AreEqual(Color.FromArgb(255, 42, 42, 42).ToArgb(), image.GetPixel(567, 125).ToArgb());
-                Assert.AreEqual(Color.FromArgb(255, 45, 40, 36).ToArgb(), image.GetPixel(382, 90).ToArgb());
-                foreach (var point in new[] { Point.Empty, new Point(595, 181), new Point(380, 125) })
+                Assert.AreEqual(new Size(589, 174), image.Size);
+                // The transparent crop removed three rows above these unchanged pixels.
+                Assert.AreEqual(Color.FromArgb(255, 25, 141, 255).ToArgb(), image.GetPixel(40, 137).ToArgb());
+                Assert.AreEqual(Color.FromArgb(255, 15, 129, 244).ToArgb(), image.GetPixel(145, 108).ToArgb());
+                Assert.AreEqual(Color.FromArgb(255, 42, 42, 42).ToArgb(), image.GetPixel(567, 122).ToArgb());
+                Assert.AreEqual(Color.FromArgb(255, 45, 40, 36).ToArgb(), image.GetPixel(382, 87).ToArgb());
+                foreach (var point in new[] { Point.Empty, new Point(588, 173), new Point(380, 122) })
                     Assert.AreEqual(0, (int)image.GetPixel(point.X, point.Y).A);
-                Assert.IsTrue(Enumerable.Range(0, image.Width).Any(x => image.GetPixel(x, 90).A > 0 && image.GetPixel(x, 90).A < 255));
+                Assert.IsTrue(Enumerable.Range(0, image.Width).Any(x => image.GetPixel(x, 87).A > 0 && image.GetPixel(x, 87).A < 255));
             }
         }
 
