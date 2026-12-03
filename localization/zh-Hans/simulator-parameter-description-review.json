@@ -25520,6 +25520,1148 @@
           "recordSha256": "e3d4403d365b4a49a8090b0a22809e093561a9d50e1bb632062dfbca4c366d70"
         }
       ]
+    },
+    {
+      "groupId": 3,
+      "englishSha256": "540d4236fa7a4f64e1cee5a35767a558189e6fb199aaff0a843d65191322dd39",
+      "chinese": "选择汇总的电池监测器。0 汇总当前实例之后的健康监测器；非零值按位掩码选择，均不包含自身。电流相加，电压默认取平均；启用最低电压选项时取最低值。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT2_",
+          "key": "BATT2_SUM_MASK",
+          "recordSha256": "e7618e469bcd5453ff24eaffe65c21ba59d87566c85476c389565f1ec972d20d"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT3_",
+          "key": "BATT3_SUM_MASK",
+          "recordSha256": "9cdb427e332a6cf6b0f0cfb266858cdb35463af40db05635498d6eebd44f2267"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT4_",
+          "key": "BATT4_SUM_MASK",
+          "recordSha256": "943b4fb356bc5a362ca10d042e8dbbc7b63a000fdeca65494c58df5771290685"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT5_",
+          "key": "BATT5_SUM_MASK",
+          "recordSha256": "4353121f38af0032dca6161c77982f734118ce7841bc77e6b23336fa8597614d"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT6_",
+          "key": "BATT6_SUM_MASK",
+          "recordSha256": "c41f2febd48067b6c7eda8d5c38b13e4189d7634f0193af9a60ef842c29746d3"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT7_",
+          "key": "BATT7_SUM_MASK",
+          "recordSha256": "bbef56c928b21f9258df867e859a1e4facfedc02bb3508459c72d62f01fa75ea"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT8_",
+          "key": "BATT8_SUM_MASK",
+          "recordSha256": "1f8e7f9fc4dd827d86724581bf455590c8754a6ecc4b90d523423c51ad55c60f"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT9_",
+          "key": "BATT9_SUM_MASK",
+          "recordSha256": "acdafddb2f234fd8e6eb0d7d70b71894a866a828fe14cb192234e4114d5cbae4"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT2_",
+          "key": "BATT2_SUM_MASK",
+          "recordSha256": "e7618e469bcd5453ff24eaffe65c21ba59d87566c85476c389565f1ec972d20d"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT3_",
+          "key": "BATT3_SUM_MASK",
+          "recordSha256": "9cdb427e332a6cf6b0f0cfb266858cdb35463af40db05635498d6eebd44f2267"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT4_",
+          "key": "BATT4_SUM_MASK",
+          "recordSha256": "943b4fb356bc5a362ca10d042e8dbbc7b63a000fdeca65494c58df5771290685"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT5_",
+          "key": "BATT5_SUM_MASK",
+          "recordSha256": "4353121f38af0032dca6161c77982f734118ce7841bc77e6b23336fa8597614d"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT6_",
+          "key": "BATT6_SUM_MASK",
+          "recordSha256": "c41f2febd48067b6c7eda8d5c38b13e4189d7634f0193af9a60ef842c29746d3"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT7_",
+          "key": "BATT7_SUM_MASK",
+          "recordSha256": "bbef56c928b21f9258df867e859a1e4facfedc02bb3508459c72d62f01fa75ea"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT8_",
+          "key": "BATT8_SUM_MASK",
+          "recordSha256": "1f8e7f9fc4dd827d86724581bf455590c8754a6ecc4b90d523423c51ad55c60f"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT9_",
+          "key": "BATT9_SUM_MASK",
+          "recordSha256": "acdafddb2f234fd8e6eb0d7d70b71894a866a828fe14cb192234e4114d5cbae4"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT2_",
+          "key": "BATT2_SUM_MASK",
+          "recordSha256": "e7618e469bcd5453ff24eaffe65c21ba59d87566c85476c389565f1ec972d20d"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT3_",
+          "key": "BATT3_SUM_MASK",
+          "recordSha256": "9cdb427e332a6cf6b0f0cfb266858cdb35463af40db05635498d6eebd44f2267"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT4_",
+          "key": "BATT4_SUM_MASK",
+          "recordSha256": "943b4fb356bc5a362ca10d042e8dbbc7b63a000fdeca65494c58df5771290685"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT5_",
+          "key": "BATT5_SUM_MASK",
+          "recordSha256": "4353121f38af0032dca6161c77982f734118ce7841bc77e6b23336fa8597614d"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT6_",
+          "key": "BATT6_SUM_MASK",
+          "recordSha256": "c41f2febd48067b6c7eda8d5c38b13e4189d7634f0193af9a60ef842c29746d3"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT7_",
+          "key": "BATT7_SUM_MASK",
+          "recordSha256": "bbef56c928b21f9258df867e859a1e4facfedc02bb3508459c72d62f01fa75ea"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT8_",
+          "key": "BATT8_SUM_MASK",
+          "recordSha256": "1f8e7f9fc4dd827d86724581bf455590c8754a6ecc4b90d523423c51ad55c60f"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT9_",
+          "key": "BATT9_SUM_MASK",
+          "recordSha256": "acdafddb2f234fd8e6eb0d7d70b71894a866a828fe14cb192234e4114d5cbae4"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT2_",
+          "key": "BATT2_SUM_MASK",
+          "recordSha256": "e7618e469bcd5453ff24eaffe65c21ba59d87566c85476c389565f1ec972d20d"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT3_",
+          "key": "BATT3_SUM_MASK",
+          "recordSha256": "9cdb427e332a6cf6b0f0cfb266858cdb35463af40db05635498d6eebd44f2267"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT4_",
+          "key": "BATT4_SUM_MASK",
+          "recordSha256": "943b4fb356bc5a362ca10d042e8dbbc7b63a000fdeca65494c58df5771290685"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT5_",
+          "key": "BATT5_SUM_MASK",
+          "recordSha256": "4353121f38af0032dca6161c77982f734118ce7841bc77e6b23336fa8597614d"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT6_",
+          "key": "BATT6_SUM_MASK",
+          "recordSha256": "c41f2febd48067b6c7eda8d5c38b13e4189d7634f0193af9a60ef842c29746d3"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT7_",
+          "key": "BATT7_SUM_MASK",
+          "recordSha256": "bbef56c928b21f9258df867e859a1e4facfedc02bb3508459c72d62f01fa75ea"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT8_",
+          "key": "BATT8_SUM_MASK",
+          "recordSha256": "1f8e7f9fc4dd827d86724581bf455590c8754a6ecc4b90d523423c51ad55c60f"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT9_",
+          "key": "BATT9_SUM_MASK",
+          "recordSha256": "acdafddb2f234fd8e6eb0d7d70b71894a866a828fe14cb192234e4114d5cbae4"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT2_",
+          "key": "BATT2_SUM_MASK",
+          "recordSha256": "e7618e469bcd5453ff24eaffe65c21ba59d87566c85476c389565f1ec972d20d"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT3_",
+          "key": "BATT3_SUM_MASK",
+          "recordSha256": "9cdb427e332a6cf6b0f0cfb266858cdb35463af40db05635498d6eebd44f2267"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT4_",
+          "key": "BATT4_SUM_MASK",
+          "recordSha256": "943b4fb356bc5a362ca10d042e8dbbc7b63a000fdeca65494c58df5771290685"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT5_",
+          "key": "BATT5_SUM_MASK",
+          "recordSha256": "4353121f38af0032dca6161c77982f734118ce7841bc77e6b23336fa8597614d"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT6_",
+          "key": "BATT6_SUM_MASK",
+          "recordSha256": "c41f2febd48067b6c7eda8d5c38b13e4189d7634f0193af9a60ef842c29746d3"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT7_",
+          "key": "BATT7_SUM_MASK",
+          "recordSha256": "bbef56c928b21f9258df867e859a1e4facfedc02bb3508459c72d62f01fa75ea"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT8_",
+          "key": "BATT8_SUM_MASK",
+          "recordSha256": "1f8e7f9fc4dd827d86724581bf455590c8754a6ecc4b90d523423c51ad55c60f"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "BATT9_",
+          "key": "BATT9_SUM_MASK",
+          "recordSha256": "acdafddb2f234fd8e6eb0d7d70b71894a866a828fe14cb192234e4114d5cbae4"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT2_",
+          "key": "BATT2_SUM_MASK",
+          "recordSha256": "e7618e469bcd5453ff24eaffe65c21ba59d87566c85476c389565f1ec972d20d"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT3_",
+          "key": "BATT3_SUM_MASK",
+          "recordSha256": "9cdb427e332a6cf6b0f0cfb266858cdb35463af40db05635498d6eebd44f2267"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT4_",
+          "key": "BATT4_SUM_MASK",
+          "recordSha256": "943b4fb356bc5a362ca10d042e8dbbc7b63a000fdeca65494c58df5771290685"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT5_",
+          "key": "BATT5_SUM_MASK",
+          "recordSha256": "4353121f38af0032dca6161c77982f734118ce7841bc77e6b23336fa8597614d"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT6_",
+          "key": "BATT6_SUM_MASK",
+          "recordSha256": "c41f2febd48067b6c7eda8d5c38b13e4189d7634f0193af9a60ef842c29746d3"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT7_",
+          "key": "BATT7_SUM_MASK",
+          "recordSha256": "bbef56c928b21f9258df867e859a1e4facfedc02bb3508459c72d62f01fa75ea"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT8_",
+          "key": "BATT8_SUM_MASK",
+          "recordSha256": "1f8e7f9fc4dd827d86724581bf455590c8754a6ecc4b90d523423c51ad55c60f"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT9_",
+          "key": "BATT9_SUM_MASK",
+          "recordSha256": "acdafddb2f234fd8e6eb0d7d70b71894a866a828fe14cb192234e4114d5cbae4"
+        }
+      ]
+    },
+    {
+      "groupId": 8,
+      "englishSha256": "a3d44921a136e66fef1c14579a01ae678a489b892dd12ead75c2470d231f31ce",
+      "chinese": "电池满电容量，单位为 mAh；使用以毫升计量的燃油监测后端时，此项表示油箱容量，单位为 mL。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT2_",
+          "key": "BATT2_CAPACITY",
+          "recordSha256": "ee73c02619b4c85088629ee257fb67f06a7f73155644dad515e2f27fd84493cd"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT3_",
+          "key": "BATT3_CAPACITY",
+          "recordSha256": "9bdfe72bf6f57e880c553fd7c859378a4fe6080395178ca1f90b3660cf4b942d"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT4_",
+          "key": "BATT4_CAPACITY",
+          "recordSha256": "d5dc09408351371dbecd93f8d43d2fb57ac7fef7da1867c6719d5b74837ecb74"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT5_",
+          "key": "BATT5_CAPACITY",
+          "recordSha256": "63881754f4c50eb6af8cf1d6bb024ead1c5ca59360aa642a62cf2b52a500f213"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT6_",
+          "key": "BATT6_CAPACITY",
+          "recordSha256": "dbe793f870302576a7ff822429cf48f6c1ca8c0f0ebdbd08bfc64415e35a5c55"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT7_",
+          "key": "BATT7_CAPACITY",
+          "recordSha256": "050927ec3e2be43e93422fece4e49c190b53e38d087f93c24a88fa905b11d9a9"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT8_",
+          "key": "BATT8_CAPACITY",
+          "recordSha256": "80507c03beeb5b03a0c6a33df0980994f3ef8a453831d3c2a0e33058a010f063"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT9_",
+          "key": "BATT9_CAPACITY",
+          "recordSha256": "808bc084d21fb287dbc0f2cf547ce5fec3df9d427ce969a899262d414feb3207"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT2_",
+          "key": "BATT2_CAPACITY",
+          "recordSha256": "ee73c02619b4c85088629ee257fb67f06a7f73155644dad515e2f27fd84493cd"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT3_",
+          "key": "BATT3_CAPACITY",
+          "recordSha256": "9bdfe72bf6f57e880c553fd7c859378a4fe6080395178ca1f90b3660cf4b942d"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT4_",
+          "key": "BATT4_CAPACITY",
+          "recordSha256": "d5dc09408351371dbecd93f8d43d2fb57ac7fef7da1867c6719d5b74837ecb74"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT5_",
+          "key": "BATT5_CAPACITY",
+          "recordSha256": "63881754f4c50eb6af8cf1d6bb024ead1c5ca59360aa642a62cf2b52a500f213"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT6_",
+          "key": "BATT6_CAPACITY",
+          "recordSha256": "dbe793f870302576a7ff822429cf48f6c1ca8c0f0ebdbd08bfc64415e35a5c55"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT7_",
+          "key": "BATT7_CAPACITY",
+          "recordSha256": "050927ec3e2be43e93422fece4e49c190b53e38d087f93c24a88fa905b11d9a9"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT8_",
+          "key": "BATT8_CAPACITY",
+          "recordSha256": "80507c03beeb5b03a0c6a33df0980994f3ef8a453831d3c2a0e33058a010f063"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT9_",
+          "key": "BATT9_CAPACITY",
+          "recordSha256": "808bc084d21fb287dbc0f2cf547ce5fec3df9d427ce969a899262d414feb3207"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT2_",
+          "key": "BATT2_CAPACITY",
+          "recordSha256": "ee73c02619b4c85088629ee257fb67f06a7f73155644dad515e2f27fd84493cd"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT3_",
+          "key": "BATT3_CAPACITY",
+          "recordSha256": "9bdfe72bf6f57e880c553fd7c859378a4fe6080395178ca1f90b3660cf4b942d"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT4_",
+          "key": "BATT4_CAPACITY",
+          "recordSha256": "d5dc09408351371dbecd93f8d43d2fb57ac7fef7da1867c6719d5b74837ecb74"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT5_",
+          "key": "BATT5_CAPACITY",
+          "recordSha256": "63881754f4c50eb6af8cf1d6bb024ead1c5ca59360aa642a62cf2b52a500f213"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT6_",
+          "key": "BATT6_CAPACITY",
+          "recordSha256": "dbe793f870302576a7ff822429cf48f6c1ca8c0f0ebdbd08bfc64415e35a5c55"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT7_",
+          "key": "BATT7_CAPACITY",
+          "recordSha256": "050927ec3e2be43e93422fece4e49c190b53e38d087f93c24a88fa905b11d9a9"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT8_",
+          "key": "BATT8_CAPACITY",
+          "recordSha256": "80507c03beeb5b03a0c6a33df0980994f3ef8a453831d3c2a0e33058a010f063"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT9_",
+          "key": "BATT9_CAPACITY",
+          "recordSha256": "808bc084d21fb287dbc0f2cf547ce5fec3df9d427ce969a899262d414feb3207"
+        }
+      ]
+    },
+    {
+      "groupId": 100,
+      "englishSha256": "158367718bc81518b86f74bc15e1c8a3345a501f1e1d15a3babcf52d75e3fefa",
+      "chinese": "启用或停用优先级第 1 路罗盘的航向估计用途。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_USE",
+          "recordSha256": "179d8f6421ec3d951f4537ad6a5f93b74a63a159c458abbbb33f431d6982a761"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_USE",
+          "recordSha256": "179d8f6421ec3d951f4537ad6a5f93b74a63a159c458abbbb33f431d6982a761"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_USE",
+          "recordSha256": "179d8f6421ec3d951f4537ad6a5f93b74a63a159c458abbbb33f431d6982a761"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_USE",
+          "recordSha256": "179d8f6421ec3d951f4537ad6a5f93b74a63a159c458abbbb33f431d6982a761"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_USE",
+          "recordSha256": "179d8f6421ec3d951f4537ad6a5f93b74a63a159c458abbbb33f431d6982a761"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_USE",
+          "recordSha256": "179d8f6421ec3d951f4537ad6a5f93b74a63a159c458abbbb33f431d6982a761"
+        }
+      ]
+    },
+    {
+      "groupId": 101,
+      "englishSha256": "a5a3bb54fee8bb529a096b521e06a8bff8fa4caf6d62959c099c34c4e9803e8c",
+      "chinese": "启用或停用优先级第 2 路罗盘的航向估计用途。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_USE2",
+          "recordSha256": "e37c58bff03b1623f0ea95b8ba06031e7d0bddf9532c3eb5fe88cfc617c332a4"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_USE2",
+          "recordSha256": "e37c58bff03b1623f0ea95b8ba06031e7d0bddf9532c3eb5fe88cfc617c332a4"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_USE2",
+          "recordSha256": "e37c58bff03b1623f0ea95b8ba06031e7d0bddf9532c3eb5fe88cfc617c332a4"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_USE2",
+          "recordSha256": "e37c58bff03b1623f0ea95b8ba06031e7d0bddf9532c3eb5fe88cfc617c332a4"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_USE2",
+          "recordSha256": "e37c58bff03b1623f0ea95b8ba06031e7d0bddf9532c3eb5fe88cfc617c332a4"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_USE2",
+          "recordSha256": "e37c58bff03b1623f0ea95b8ba06031e7d0bddf9532c3eb5fe88cfc617c332a4"
+        }
+      ]
+    },
+    {
+      "groupId": 102,
+      "englishSha256": "940b833bf78ec957b2ac96fa42d63157682d3507f26a88a86edcaced32331501",
+      "chinese": "启用或停用优先级第 3 路罗盘的航向估计用途。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_USE3",
+          "recordSha256": "7ea09486af74cf796eac2bc1563e54cb0145c9ae16423fb0a64fa36065d8a760"
+        },
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_USE3",
+          "recordSha256": "7ea09486af74cf796eac2bc1563e54cb0145c9ae16423fb0a64fa36065d8a760"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_USE3",
+          "recordSha256": "7ea09486af74cf796eac2bc1563e54cb0145c9ae16423fb0a64fa36065d8a760"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_USE3",
+          "recordSha256": "7ea09486af74cf796eac2bc1563e54cb0145c9ae16423fb0a64fa36065d8a760"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Copter",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_USE3",
+          "recordSha256": "7ea09486af74cf796eac2bc1563e54cb0145c9ae16423fb0a64fa36065d8a760"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "COMPASS_",
+          "key": "COMPASS_USE3",
+          "recordSha256": "7ea09486af74cf796eac2bc1563e54cb0145c9ae16423fb0a64fa36065d8a760"
+        }
+      ]
+    },
+    {
+      "groupId": 265,
+      "englishSha256": "ec0ebaf71153d5a288d0b0b09dbe093e4c3e98058aba0f503698848ea1e84ced",
+      "chinese": "低电压持续超过此时间后触发相应失效保护，单位为秒。低放电倍率电池在长时间起飞时可能需要适当增大。0 停用低电压及严重低电压的延时失效保护判定，不停用剩余容量检查或解锁前电压检查。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT_",
+          "key": "BATT_LOW_TIMER",
+          "recordSha256": "9712a61fdff9f0670dd29a3c4976e25afc0843f34b77265364f5b23c02cb384b"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT_",
+          "key": "BATT_LOW_TIMER",
+          "recordSha256": "9712a61fdff9f0670dd29a3c4976e25afc0843f34b77265364f5b23c02cb384b"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "BATT_",
+          "key": "BATT_LOW_TIMER",
+          "recordSha256": "9712a61fdff9f0670dd29a3c4976e25afc0843f34b77265364f5b23c02cb384b"
+        }
+      ]
+    },
+    {
+      "groupId": 271,
+      "englishSha256": "4a596b4fa5a293b4ba6877c8528a1a5d950f4cf313927e9161845a8b3f3665dc",
+      "chinese": "设置 USB 控制台 的波特率。数值按原选项表换算为 bit/s，1500 表示 1,500,000 bit/s；实际支持速率取决于板卡。不支持的速率可能导致无法连接，恢复方式以对应板卡和固件为准。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL0_BAUD",
+          "recordSha256": "43666131c61d7123b64b282e6bcfd01e793628f1d12ebcbd3ba966c5d366dd76"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL0_BAUD",
+          "recordSha256": "43666131c61d7123b64b282e6bcfd01e793628f1d12ebcbd3ba966c5d366dd76"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL0_BAUD",
+          "recordSha256": "43666131c61d7123b64b282e6bcfd01e793628f1d12ebcbd3ba966c5d366dd76"
+        }
+      ]
+    },
+    {
+      "groupId": 273,
+      "englishSha256": "de85caf8197d3087b4e2d6062027932c20015dc7a0c9932464ac15ec60ee9fa8",
+      "chinese": "设置 Telem1 的波特率。数值按原选项表换算为 bit/s，1500 表示 1,500,000 bit/s；实际支持速率取决于板卡。不支持的速率可能导致无法连接，恢复方式以对应板卡和固件为准。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL1_BAUD",
+          "recordSha256": "88007aa0f0ada3ec6ff68f0512d43947bdaeb9cb229afd6d792f0b06413441b1"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL1_BAUD",
+          "recordSha256": "88007aa0f0ada3ec6ff68f0512d43947bdaeb9cb229afd6d792f0b06413441b1"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL1_BAUD",
+          "recordSha256": "88007aa0f0ada3ec6ff68f0512d43947bdaeb9cb229afd6d792f0b06413441b1"
+        }
+      ]
+    },
+    {
+      "groupId": 276,
+      "englishSha256": "0c9448f920c6dffc417738975909d526320948d38eaed4e7c52cc9b1f402d9dc",
+      "chinese": "设置 Telem2 的波特率。数值按原选项表换算为 bit/s，1500 表示 1,500,000 bit/s；实际支持速率取决于板卡。不支持的速率可能导致无法连接，恢复方式以对应板卡和固件为准。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL2_BAUD",
+          "recordSha256": "6df8bb9767ce0876303f6a0a7b27bc7e1704dc4322931fff12da23ce9116841f"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL2_BAUD",
+          "recordSha256": "6df8bb9767ce0876303f6a0a7b27bc7e1704dc4322931fff12da23ce9116841f"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL2_BAUD",
+          "recordSha256": "6df8bb9767ce0876303f6a0a7b27bc7e1704dc4322931fff12da23ce9116841f"
+        }
+      ]
+    },
+    {
+      "groupId": 279,
+      "englishSha256": "c4099723ebda90547a830d2dddaac1d0590e805d0e27067dd141c13dfcdd641e",
+      "chinese": "设置 Serial 3（GPS） 的波特率。数值按原选项表换算为 bit/s，1500 表示 1,500,000 bit/s；实际支持速率取决于板卡。不支持的速率可能导致无法连接，恢复方式以对应板卡和固件为准。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL3_BAUD",
+          "recordSha256": "3f6c723a3147e4136ecfa579ff8d4ea0b0b5a07493e18b51e3706f5e3075a9fb"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL3_BAUD",
+          "recordSha256": "3f6c723a3147e4136ecfa579ff8d4ea0b0b5a07493e18b51e3706f5e3075a9fb"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL3_BAUD",
+          "recordSha256": "3f6c723a3147e4136ecfa579ff8d4ea0b0b5a07493e18b51e3706f5e3075a9fb"
+        }
+      ]
+    },
+    {
+      "groupId": 282,
+      "englishSha256": "c969eeb71bb07171e541b006271e634f404aa895e907994a58c3ecb8aaaf5690",
+      "chinese": "设置 Serial4 的波特率。数值按原选项表换算为 bit/s，1500 表示 1,500,000 bit/s；实际支持速率取决于板卡。不支持的速率可能导致无法连接，恢复方式以对应板卡和固件为准。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL4_BAUD",
+          "recordSha256": "57e216ed15a356007dad5d9bc237334bdd7072b405a3b1d031fce0b390a81399"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL4_BAUD",
+          "recordSha256": "57e216ed15a356007dad5d9bc237334bdd7072b405a3b1d031fce0b390a81399"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL4_BAUD",
+          "recordSha256": "57e216ed15a356007dad5d9bc237334bdd7072b405a3b1d031fce0b390a81399"
+        }
+      ]
+    },
+    {
+      "groupId": 285,
+      "englishSha256": "81dc5fe0091be64ff08a8d0cb5a56f9c52f93fd239e414c9398e9815df4a8593",
+      "chinese": "设置 Serial5 的波特率。数值按原选项表换算为 bit/s，1500 表示 1,500,000 bit/s；实际支持速率取决于板卡。不支持的速率可能导致无法连接，恢复方式以对应板卡和固件为准。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL5_BAUD",
+          "recordSha256": "0878a7f70da7b27d37358e5c386ed0f0be73cda45190f7b02a1217d9c7d545b0"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL5_BAUD",
+          "recordSha256": "0878a7f70da7b27d37358e5c386ed0f0be73cda45190f7b02a1217d9c7d545b0"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL5_BAUD",
+          "recordSha256": "0878a7f70da7b27d37358e5c386ed0f0be73cda45190f7b02a1217d9c7d545b0"
+        }
+      ]
+    },
+    {
+      "groupId": 288,
+      "englishSha256": "b7d57f2cff31ad8d2626143a49e7c39dd62d110091e0ae5879463563ec1b2db1",
+      "chinese": "设置 Serial6 的波特率。数值按原选项表换算为 bit/s，1500 表示 1,500,000 bit/s；实际支持速率取决于板卡。不支持的速率可能导致无法连接，恢复方式以对应板卡和固件为准。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL6_BAUD",
+          "recordSha256": "af1f599148b3b58571a3a5c2fee8a7c8af3e251fbaffa80a8ac15dc547e7dd61"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL6_BAUD",
+          "recordSha256": "af1f599148b3b58571a3a5c2fee8a7c8af3e251fbaffa80a8ac15dc547e7dd61"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "libraries",
+          "group": "SERIAL",
+          "key": "SERIAL6_BAUD",
+          "recordSha256": "af1f599148b3b58571a3a5c2fee8a7c8af3e251fbaffa80a8ac15dc547e7dd61"
+        }
+      ]
+    },
+    {
+      "groupId": 311,
+      "englishSha256": "a3d44921a136e66fef1c14579a01ae678a489b892dd12ead75c2470d231f31ce",
+      "chinese": "电池满电容量，单位为 mAh；使用以毫升计量的燃油监测后端时，此项表示油箱容量，单位为 mL。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT_",
+          "key": "BATT_CAPACITY",
+          "recordSha256": "bd7b2826542a3c6b710abbdd46ed4b5245797457340aabf34c6e3499effa9a05"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT_",
+          "key": "BATT_CAPACITY",
+          "recordSha256": "bd7b2826542a3c6b710abbdd46ed4b5245797457340aabf34c6e3499effa9a05"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT_",
+          "key": "BATT_CAPACITY",
+          "recordSha256": "bd7b2826542a3c6b710abbdd46ed4b5245797457340aabf34c6e3499effa9a05"
+        }
+      ]
+    },
+    {
+      "groupId": 315,
+      "englishSha256": "ec0ebaf71153d5a288d0b0b09dbe093e4c3e98058aba0f503698848ea1e84ced",
+      "chinese": "低电压持续超过此时间后触发相应失效保护，单位为秒。低放电倍率电池在长时间起飞时可能需要适当增大。0 停用低电压及严重低电压的延时失效保护判定，不停用剩余容量检查或解锁前电压检查。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT_",
+          "key": "BATT_LOW_TIMER",
+          "recordSha256": "9712a61fdff9f0670dd29a3c4976e25afc0843f34b77265364f5b23c02cb384b"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT_",
+          "key": "BATT_LOW_TIMER",
+          "recordSha256": "9712a61fdff9f0670dd29a3c4976e25afc0843f34b77265364f5b23c02cb384b"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT_",
+          "key": "BATT_LOW_TIMER",
+          "recordSha256": "9712a61fdff9f0670dd29a3c4976e25afc0843f34b77265364f5b23c02cb384b"
+        }
+      ]
+    },
+    {
+      "groupId": 318,
+      "englishSha256": "540d4236fa7a4f64e1cee5a35767a558189e6fb199aaff0a843d65191322dd39",
+      "chinese": "选择汇总的电池监测器。0 汇总当前实例之后的健康监测器；非零值按位掩码选择，均不包含自身。电流相加，电压默认取平均；启用最低电压选项时取最低值。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT_",
+          "key": "BATT_SUM_MASK",
+          "recordSha256": "4c8d5b8ceb1c86a490d1343e6c5e1747e3ee8bd2aea975b7c98c3aa34f8dc777"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT_",
+          "key": "BATT_SUM_MASK",
+          "recordSha256": "4c8d5b8ceb1c86a490d1343e6c5e1747e3ee8bd2aea975b7c98c3aa34f8dc777"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "BATT_",
+          "key": "BATT_SUM_MASK",
+          "recordSha256": "4c8d5b8ceb1c86a490d1343e6c5e1747e3ee8bd2aea975b7c98c3aa34f8dc777"
+        }
+      ]
+    },
+    {
+      "groupId": 383,
+      "englishSha256": "9539b90f00c964532b3744c4e12bf1ecae162c5ea33dfaec618fa644b3d20d6a",
+      "chinese": "设置温度传感器日志记录方式。0 停用，1 记录所有实例，2 仅记录传感器来源设为 None 的实例。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP",
+          "key": "TEMP_LOG",
+          "recordSha256": "b61b297813d5d7af48578ac6824e92883bdd709c749e891c42a236d414a49b73"
+        },
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP",
+          "key": "TEMP_LOG",
+          "recordSha256": "b61b297813d5d7af48578ac6824e92883bdd709c749e891c42a236d414a49b73"
+        },
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Rover",
+          "section": "libraries",
+          "group": "TEMP",
+          "key": "TEMP_LOG",
+          "recordSha256": "b61b297813d5d7af48578ac6824e92883bdd709c749e891c42a236d414a49b73"
+        }
+      ]
+    },
+    {
+      "groupId": 435,
+      "englishSha256": "aafb9b359659d809bf63fbd04ff89252f4cb1aa629e84a690919e9bfe1bef6a5",
+      "chinese": "映射到油门输入的遥控通道 PWM 低于此值时，满足油门失控保护的低输入判定条件，单位为微秒。",
+      "targets": [
+        {
+          "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+          "family": "Copter",
+          "section": "vehicles",
+          "group": "ArduCopter",
+          "key": "FS_THR_VALUE",
+          "recordSha256": "6764a5ab5399f000be73e19e381e76a029bccbf0f9f815329dba588f9ad5d2af"
+        }
+      ]
     }
   ],
   "directSourceEvidence": {
@@ -25566,5 +26708,452 @@
       }
     ]
   },
-  "continuedWordingReviewSha256": "b806eff0e1b1cc5dd03f808666df193b9f008d401e9d023d5070735c4535f98b"
+  "continuedWordingReviewSha256": "a80b1ed7cfa73162d90d78b854f85c3d93a023dbf7b2ed5e2e772cc3a80120de",
+  "continuedSourceEvidence": [
+    {
+      "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+      "path": "libraries/AP_BattMonitor/AP_BattMonitor_Sum.cpp",
+      "blob": "e228958d45dcc1aa25b7c5da6ee9b4986e74250c",
+      "sha256": "8ebda095a65de48f1dc769e7a9671649abf12be8d9a2886c8ed82be477aa8393",
+      "lines": [
+        {
+          "text": "if (i == _instance)",
+          "line": 67
+        },
+        {
+          "text": "(_sum_mask == 0) && (i <= _instance)",
+          "line": 71
+        },
+        {
+          "text": "if (!_mon.healthy(i))",
+          "line": 79
+        },
+        {
+          "text": "Options::Minimum_Voltage",
+          "line": 113
+        },
+        {
+          "text": "_state.voltage = voltage_sum / voltage_count;",
+          "line": 116
+        },
+        {
+          "text": "_state.current_amps = current_sum;",
+          "line": 120
+        }
+      ]
+    },
+    {
+      "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+      "path": "libraries/AP_BattMonitor/AP_BattMonitor_FuelLevel_Analog.cpp",
+      "blob": "72616ee2425e05c5d4c133a95b294ef69ff7c58f",
+      "sha256": "28824432bfb97024c353a9cc23acfb1d738934735f6abd559afcc615d1d1a1ec",
+      "lines": [
+        {
+          "text": "this driver assumes that CAPACITY is set to tank volume in millilitres.",
+          "line": 147
+        },
+        {
+          "text": "_state.consumed_mah = fuel_level_used_ratio * _params._pack_capacity;",
+          "line": 153
+        }
+      ]
+    },
+    {
+      "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+      "path": "libraries/AP_BattMonitor/AP_BattMonitor_Backend.cpp",
+      "blob": "51ea04184c4fc25987c4418b108ac5d4e3d10001",
+      "sha256": "7bdd36075399a1b610d0fa2deb7f163ddb96400128fb1110d2a15af19818ac0e",
+      "lines": [
+        {
+          "text": "_params._low_voltage_timeout > 0",
+          "line": 162
+        },
+        {
+          "text": "if (critical_capacity)",
+          "line": 171
+        },
+        {
+          "text": "if (low_capacity)",
+          "line": 188
+        },
+        {
+          "text": "bool AP_BattMonitor_Backend::arming_checks",
+          "line": 210
+        }
+      ]
+    },
+    {
+      "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+      "path": "libraries/AP_Compass/AP_Compass.cpp",
+      "blob": "6b4ffb03976fe1ae224f53d9a6e6a247a8bebb60",
+      "sha256": "0a119c3f1b02dd418537ccd924b6fce8cec7fb636ac8d29b9a4ffeafe863c749",
+      "lines": [
+        {
+          "text": "_use_for_yaw._priv_instance[0]",
+          "line": 132
+        },
+        {
+          "text": "_use_for_yaw._priv_instance[1]",
+          "line": 344
+        },
+        {
+          "text": "_use_for_yaw._priv_instance[2]",
+          "line": 367
+        },
+        {
+          "text": "_use_for_yaw[Priority(i)]",
+          "line": 2030
+        }
+      ]
+    },
+    {
+      "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+      "path": "libraries/AP_TemperatureSensor/AP_TemperatureSensor.cpp",
+      "blob": "ccfc10b769442e7cc8aa3531612cecacd34a256b",
+      "sha256": "ef21000d85410cedc63696a5519ac43188ac32341bf745ccad450b273b2b3a08",
+      "lines": [
+        {
+          "text": "0:Disabled, 1:Log all instances, 2: Log only instances with sensor source set to None",
+          "line": 52
+        },
+        {
+          "text": "(_logging_type == LoggingType::All)",
+          "line": 385
+        },
+        {
+          "text": "(_params[i].source == AP_TemperatureSensor_Params::Source::None)",
+          "line": 386
+        }
+      ]
+    },
+    {
+      "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+      "path": "libraries/AP_SerialManager/AP_SerialManager.cpp",
+      "blob": "9980832b43ab0b0241d7a2515afef20eba9d6844",
+      "sha256": "a3111b262de8ec6fd971fe9af6f9d1ebf1b72797cfe1f888c14422a22c4f4086",
+      "lines": [
+        {
+          "text": "uint32_t AP_SerialManager::map_baudrate",
+          "line": 737
+        },
+        {
+          "text": "case 1500:  return 1500000;",
+          "line": 758
+        }
+      ]
+    },
+    {
+      "commit": "7881f7523ec89641bd8b12da40573f7bf38ea9d1",
+      "path": "ArduCopter/radio.cpp",
+      "blob": "0f060993be88cd472f758cfda616d4b7203c9c0c",
+      "sha256": "e51f09881cfb617a9262e330f1206566265de298a13c5a3569366557a2218485",
+      "lines": [
+        {
+          "text": "channel_throttle = &rc().get_throttle_channel();",
+          "line": 25
+        },
+        {
+          "text": "throttle_pwm < (uint16_t)g.failsafe_throttle_value",
+          "line": 145
+        }
+      ]
+    },
+    {
+      "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+      "path": "libraries/AP_BattMonitor/AP_BattMonitor_Sum.cpp",
+      "blob": "e228958d45dcc1aa25b7c5da6ee9b4986e74250c",
+      "sha256": "8ebda095a65de48f1dc769e7a9671649abf12be8d9a2886c8ed82be477aa8393",
+      "lines": [
+        {
+          "text": "if (i == _instance)",
+          "line": 67
+        },
+        {
+          "text": "(_sum_mask == 0) && (i <= _instance)",
+          "line": 71
+        },
+        {
+          "text": "if (!_mon.healthy(i))",
+          "line": 79
+        },
+        {
+          "text": "Options::Minimum_Voltage",
+          "line": 113
+        },
+        {
+          "text": "_state.voltage = voltage_sum / voltage_count;",
+          "line": 116
+        },
+        {
+          "text": "_state.current_amps = current_sum;",
+          "line": 120
+        }
+      ]
+    },
+    {
+      "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+      "path": "libraries/AP_BattMonitor/AP_BattMonitor_FuelLevel_Analog.cpp",
+      "blob": "72616ee2425e05c5d4c133a95b294ef69ff7c58f",
+      "sha256": "28824432bfb97024c353a9cc23acfb1d738934735f6abd559afcc615d1d1a1ec",
+      "lines": [
+        {
+          "text": "this driver assumes that CAPACITY is set to tank volume in millilitres.",
+          "line": 147
+        },
+        {
+          "text": "_state.consumed_mah = fuel_level_used_ratio * _params._pack_capacity;",
+          "line": 153
+        }
+      ]
+    },
+    {
+      "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+      "path": "libraries/AP_BattMonitor/AP_BattMonitor_Backend.cpp",
+      "blob": "dc3af464fd0529471fb9b516ac7fb6d13bd96217",
+      "sha256": "346d6448608386196d2376506c6830ea907c028c2d82d51de10165c10ad184ab",
+      "lines": [
+        {
+          "text": "_params._low_voltage_timeout > 0",
+          "line": 163
+        },
+        {
+          "text": "if (critical_capacity)",
+          "line": 172
+        },
+        {
+          "text": "if (low_capacity)",
+          "line": 189
+        },
+        {
+          "text": "bool AP_BattMonitor_Backend::arming_checks",
+          "line": 211
+        }
+      ]
+    },
+    {
+      "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+      "path": "libraries/AP_Compass/AP_Compass.cpp",
+      "blob": "4068c4cf14eb15d9aad605eebb3f3de4d47b2a8c",
+      "sha256": "8070b4e2fc98a9dc1cfc5f7f556db9c00c4f818b795f7aae7db8b3fe9733794a",
+      "lines": [
+        {
+          "text": "_use_for_yaw._priv_instance[0]",
+          "line": 133
+        },
+        {
+          "text": "_use_for_yaw._priv_instance[1]",
+          "line": 345
+        },
+        {
+          "text": "_use_for_yaw._priv_instance[2]",
+          "line": 368
+        },
+        {
+          "text": "_use_for_yaw[Priority(i)]",
+          "line": 2074
+        }
+      ]
+    },
+    {
+      "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+      "path": "libraries/AP_TemperatureSensor/AP_TemperatureSensor.cpp",
+      "blob": "ccfc10b769442e7cc8aa3531612cecacd34a256b",
+      "sha256": "ef21000d85410cedc63696a5519ac43188ac32341bf745ccad450b273b2b3a08",
+      "lines": [
+        {
+          "text": "0:Disabled, 1:Log all instances, 2: Log only instances with sensor source set to None",
+          "line": 52
+        },
+        {
+          "text": "(_logging_type == LoggingType::All)",
+          "line": 385
+        },
+        {
+          "text": "(_params[i].source == AP_TemperatureSensor_Params::Source::None)",
+          "line": 386
+        }
+      ]
+    },
+    {
+      "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+      "path": "libraries/AP_SerialManager/AP_SerialManager.cpp",
+      "blob": "00119ebb7806e1c918361621eb3409ef2edcc5ff",
+      "sha256": "56e276fba1866aeb7e41ffa28df20e73f760bf38e0af0689c0b7b9076f55cdaf",
+      "lines": [
+        {
+          "text": "uint32_t AP_SerialManager::map_baudrate",
+          "line": 737
+        },
+        {
+          "text": "case 1500:  return 1500000;",
+          "line": 758
+        }
+      ]
+    },
+    {
+      "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+      "path": "ArduCopter/radio.cpp",
+      "blob": "0f775f845b165d1fd0b051a44c0ee1e19c821fad",
+      "sha256": "591d5700ec7778405af7609b3a28c2f526cb25b6f553035f99485670ffd5edb1",
+      "lines": [
+        {
+          "text": "channel_throttle = &rc().get_throttle_channel();",
+          "line": 25
+        },
+        {
+          "text": "throttle_pwm <= g.failsafe_throttle_value",
+          "line": 145
+        }
+      ]
+    },
+    {
+      "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+      "path": "libraries/AP_BattMonitor/AP_BattMonitor_Sum.cpp",
+      "blob": "e228958d45dcc1aa25b7c5da6ee9b4986e74250c",
+      "sha256": "8ebda095a65de48f1dc769e7a9671649abf12be8d9a2886c8ed82be477aa8393",
+      "lines": [
+        {
+          "text": "if (i == _instance)",
+          "line": 67
+        },
+        {
+          "text": "(_sum_mask == 0) && (i <= _instance)",
+          "line": 71
+        },
+        {
+          "text": "if (!_mon.healthy(i))",
+          "line": 79
+        },
+        {
+          "text": "Options::Minimum_Voltage",
+          "line": 113
+        },
+        {
+          "text": "_state.voltage = voltage_sum / voltage_count;",
+          "line": 116
+        },
+        {
+          "text": "_state.current_amps = current_sum;",
+          "line": 120
+        }
+      ]
+    },
+    {
+      "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+      "path": "libraries/AP_BattMonitor/AP_BattMonitor_FuelLevel_Analog.cpp",
+      "blob": "72616ee2425e05c5d4c133a95b294ef69ff7c58f",
+      "sha256": "28824432bfb97024c353a9cc23acfb1d738934735f6abd559afcc615d1d1a1ec",
+      "lines": [
+        {
+          "text": "this driver assumes that CAPACITY is set to tank volume in millilitres.",
+          "line": 147
+        },
+        {
+          "text": "_state.consumed_mah = fuel_level_used_ratio * _params._pack_capacity;",
+          "line": 153
+        }
+      ]
+    },
+    {
+      "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+      "path": "libraries/AP_BattMonitor/AP_BattMonitor_Backend.cpp",
+      "blob": "dc3af464fd0529471fb9b516ac7fb6d13bd96217",
+      "sha256": "346d6448608386196d2376506c6830ea907c028c2d82d51de10165c10ad184ab",
+      "lines": [
+        {
+          "text": "_params._low_voltage_timeout > 0",
+          "line": 163
+        },
+        {
+          "text": "if (critical_capacity)",
+          "line": 172
+        },
+        {
+          "text": "if (low_capacity)",
+          "line": 189
+        },
+        {
+          "text": "bool AP_BattMonitor_Backend::arming_checks",
+          "line": 211
+        }
+      ]
+    },
+    {
+      "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+      "path": "libraries/AP_Compass/AP_Compass.cpp",
+      "blob": "86877e9b22032d4b594a9580d46d5433234a001c",
+      "sha256": "58137fe192328be85aa7a47816e977b15ca61f1912a725e85415d5e48a5ea7d1",
+      "lines": [
+        {
+          "text": "_use_for_yaw._priv_instance[0]",
+          "line": 133
+        },
+        {
+          "text": "_use_for_yaw._priv_instance[1]",
+          "line": 345
+        },
+        {
+          "text": "_use_for_yaw._priv_instance[2]",
+          "line": 368
+        },
+        {
+          "text": "_use_for_yaw[Priority(i)]",
+          "line": 2070
+        }
+      ]
+    },
+    {
+      "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+      "path": "libraries/AP_TemperatureSensor/AP_TemperatureSensor.cpp",
+      "blob": "ccfc10b769442e7cc8aa3531612cecacd34a256b",
+      "sha256": "ef21000d85410cedc63696a5519ac43188ac32341bf745ccad450b273b2b3a08",
+      "lines": [
+        {
+          "text": "0:Disabled, 1:Log all instances, 2: Log only instances with sensor source set to None",
+          "line": 52
+        },
+        {
+          "text": "(_logging_type == LoggingType::All)",
+          "line": 385
+        },
+        {
+          "text": "(_params[i].source == AP_TemperatureSensor_Params::Source::None)",
+          "line": 386
+        }
+      ]
+    },
+    {
+      "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+      "path": "libraries/AP_SerialManager/AP_SerialManager.cpp",
+      "blob": "00119ebb7806e1c918361621eb3409ef2edcc5ff",
+      "sha256": "56e276fba1866aeb7e41ffa28df20e73f760bf38e0af0689c0b7b9076f55cdaf",
+      "lines": [
+        {
+          "text": "uint32_t AP_SerialManager::map_baudrate",
+          "line": 737
+        },
+        {
+          "text": "case 1500:  return 1500000;",
+          "line": 758
+        }
+      ]
+    },
+    {
+      "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+      "path": "ArduCopter/radio.cpp",
+      "blob": "0f775f845b165d1fd0b051a44c0ee1e19c821fad",
+      "sha256": "591d5700ec7778405af7609b3a28c2f526cb25b6f553035f99485670ffd5edb1",
+      "lines": [
+        {
+          "text": "channel_throttle = &rc().get_throttle_channel();",
+          "line": 25
+        },
+        {
+          "text": "throttle_pwm <= g.failsafe_throttle_value",
+          "line": 145
+        }
+      ]
+    }
+  ],
+  "continuedSourceDecisionSha256": "5f92d0e520432f666cf52fcbcc2f4872ece237accc4a01254c6ddcf6f2d73ea1"
 }

@@ -6,6 +6,7 @@ using System.Net.Http;
 using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
@@ -4207,6 +4208,55 @@ internal static class Program
             "old and component-metadata registries cannot match each other's protocol");
     }
 
+    private static void CheckReviewedSimulatorTargets(string reviewPath, int start)
+    {
+        using (var review = JsonDocument.Parse(File.ReadAllBytes(reviewPath)))
+        {
+            var entries = review.RootElement.GetProperty("entries");
+            Check(start >= 0 && start < entries.GetArrayLength(), "at least one new reviewed group");
+            var store = new ParameterDescriptionStore("unused", Resource("official"), null, null, Resource("simulator"));
+            var catalog = new ParameterDescriptionCatalog(Resource("zh-CN"));
+            var snapshots = new Dictionary<string, ParameterDescriptionSnapshot>();
+            foreach (var entry in entries.EnumerateArray().Skip(start))
+            {
+                string chinese = entry.GetProperty("chinese").GetString();
+                string englishHash = entry.GetProperty("englishSha256").GetString();
+                foreach (var target in entry.GetProperty("targets").EnumerateArray())
+                {
+                    string commit = target.GetProperty("commit").GetString();
+                    string family = target.GetProperty("family").GetString();
+                    string scope = commit + "/" + family;
+                    string key = target.GetProperty("key").GetString();
+                    string fingerprint = target.GetProperty("recordSha256").GetString();
+                    if (!snapshots.TryGetValue(scope, out var snapshot))
+                    {
+                        var version = commit.StartsWith("7881f752", StringComparison.Ordinal)
+                            ? new Version(4, 7, 3, 255) : new Version(4, 8, 0, 0);
+                        var context = store.IdentifyFirmware(Firmware(family), null, version, Bytes(commit.Substring(0, 8)), true);
+                        snapshot = store.Bundled(context);
+                        Check(snapshot?.Origin == "simulator-from-source" && snapshot.GitSha == commit, scope + " matches the fixed build");
+                        var wrong = store.IdentifyFirmware(Firmware(family), null, version, Bytes("12345678"), true);
+                        Check(store.Bundled(wrong)?.Origin != "simulator-from-source", scope + " rejects an unregistered build");
+                        snapshots.Add(scope, snapshot);
+                    }
+                    string location = scope + "/" + key;
+                    var record = snapshot.Find(key);
+                    Check(record != null && !record.Ambiguous && record.Fingerprint == fingerprint &&
+                        ParameterDescriptionCatalog.Hash(Bytes(record.English)) == englishHash, location + " exact source record");
+                    var original = catalog.Present(snapshot, key, false);
+                    var translated = catalog.Present(snapshot, key, true);
+                    Check(original.Description == record.English &&
+                        translated.Description == original.Description + "\n\n中文说明：\n" + chinese &&
+                        translated.SearchText.Contains(chinese), location + " bilingual display and Chinese search");
+                    Check(original.Units == translated.Units && original.Options == translated.Options, location + " original units and options");
+                    Check(snapshot.SourceTranslations.Chinese(snapshot.Context, key, "Description", null,
+                        record.English, out var needsReview, new string('0', 64)) == null && needsReview,
+                        location + " rejects an altered record fingerprint");
+                }
+            }
+        }
+    }
+
     private static async Task CheckSimulatorParameterHelp()
     {
         var stable = new Version(4, 7, 3, 255);
@@ -4494,6 +4544,12 @@ internal static class Program
         {
             CheckLegacyPx4StockParameterHelp();
             Console.WriteLine("Legacy PX4 stock parameter help: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 3 && args[0] == "--simulator-reviewed-targets")
+        {
+            CheckReviewedSimulatorTargets(args[1], int.Parse(args[2], System.Globalization.CultureInfo.InvariantCulture));
+            Console.WriteLine("Reviewed ArduPilot simulator targets: " + assertions + " assertions passed.");
             return;
         }
         if (args.Length == 1 && args[0] == "--simulator-parameter-help")
