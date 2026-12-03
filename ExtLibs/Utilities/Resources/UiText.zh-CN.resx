@@ -31632,6 +31632,26 @@ http://www.magnetic-declination.com/</value>
     <value>[IO] 读取配置失败，已中止</value>
     <comment>"[IO] config read fail, abort.\t"</comment>
   </data>
+  <data name="2c97464e1e9a40a07c919496975d84beb79d4006c1e895882fb1ae7ecdf3fb3c" xml:space="preserve">
+    <value>[blackbox] 日志文件数已达上限（999 个）</value>
+    <comment>"[blackbox] ERR: max files 999"</comment>
+  </data>
+  <data name="3bfcea395ea9833464794bf186c0091cf847c2ce04a3936654094b780593ea4c" xml:space="preserve">
+    <value>[blackbox] 无法创建日志目录</value>
+    <comment>"[blackbox] error creating log dir"</comment>
+  </data>
+  <data name="9fc9508a29e0b4c1e5bdaa79072f15d275e3166fe33e35db41daab6292b0d012" xml:space="preserve">
+    <value>[blackbox] 未检测到 microSD 卡，已停用日志记录</value>
+    <comment>"[blackbox] no microSD card, disabling logging"</comment>
+  </data>
+  <data name="485750a9105af9268dbfaab199e450bffa3faefb0b68ba1762d66cedf9cf4ca1" xml:space="preserve">
+    <value>[blackbox] microSD 卡空间不足（剩余 {0} MiB）</value>
+    <comment>"[blackbox] no space on MicroSD: {0} MiB"</comment>
+  </data>
+  <data name="e45a4b5321d1fef43bcbf62074cdc06ffb87405bcb963ca1dff302985a04ae79" xml:space="preserve">
+    <value>[blackbox] microSD 卡剩余空间偏低（剩余 {0} MiB）</value>
+    <comment>"[blackbox] space on MicroSD low: {0} MiB"</comment>
+  </data>
   <data name="fa376f3fc416bfbdaeac4a8849af5cb4979ae6e98ebbfb8236879d6f4f817c34" xml:space="preserve">
     <value>[cal] 校准已取消</value>
     <comment>"[cal] calibration cancelled"</comment>
@@ -31643,6 +31663,22 @@ http://www.magnetic-declination.com/</value>
   <data name="adcf0f8127b5b520fa252337575254f48519cb5844f7da73cc3221adbd69b888" xml:space="preserve">
     <value>[link;https://discuss.ardupilot.org/tags/stable-release;发行说明]</value>
     <comment>"[link;https://discuss.ardupilot.org/tags/stable-release;Release Notes]"</comment>
+  </data>
+  <data name="1bcf56f60c44dcc061a4e23f41ee7965c52686097ddb5823bdd6e963de96c068" xml:space="preserve">
+    <value>[log] 日志文件数已达上限（999 个）</value>
+    <comment>"[log] ERR: max files 999"</comment>
+  </data>
+  <data name="0acec84106415c5ebd4374f8b78e4009945e67c30efe621d11f9f07a441eebd3" xml:space="preserve">
+    <value>[log] 无法创建日志目录</value>
+    <comment>"[log] error creating log dir"</comment>
+  </data>
+  <data name="1d46de7b9deb59a66964b2ce7c76f541aeed50486ccf7477af5065a89e913b2b" xml:space="preserve">
+    <value>[log] microSD 卡空间不足（剩余 {0} MiB）</value>
+    <comment>"[log] no space on MicroSD: {0} MiB"</comment>
+  </data>
+  <data name="de9036711298cedf665450cb9255a1bcb77838c40ddf36c0e6907f8fe819963c" xml:space="preserve">
+    <value>[log] microSD 卡剩余空间偏低（剩余 {0} MiB）</value>
+    <comment>"[log] space on MicroSD low: {0} MiB"</comment>
   </data>
   <data name="7de3a70ea83cc507983cc06caf42d2d7ffa9d523f460f356fc6a76bd1cc952cc" xml:space="preserve">
     <value>[logger] 未记录日志，SD 卡空间即将用尽（{0} MiB）</value>
@@ -31823,6 +31859,22 @@ http://www.magnetic-declination.com/</value>
   <data name="0ce2a4dc294ab00146ef67eccfdb489511b55fc4011bb234d5b1459b149223f3" xml:space="preserve">
     <value>[lpe] 视觉定位数据超时</value>
     <comment>"[lpe] vision position timeout "</comment>
+  </data>
+  <data name="c722150e816ddb7bf9022e71dedb76e4628786aff3bea55f9222e980d44b8f11" xml:space="preserve">
+    <value>[sdlog2] 日志文件数已达上限（999 个）</value>
+    <comment>"[sdlog2] ERR: max files 999"</comment>
+  </data>
+  <data name="118c8c23d1a1c3fe4ffd88a1fc569507e145eef14032ab520dac7d2723a7a399" xml:space="preserve">
+    <value>[sdlog2] 无法创建日志目录</value>
+    <comment>"[sdlog2] error creating log dir"</comment>
+  </data>
+  <data name="25bff16c5b8c4e2ddb2fb156f56a808f190e51ca459fa1f769393132d5360c93" xml:space="preserve">
+    <value>[sdlog2] microSD 卡空间不足（剩余 {0} MiB）</value>
+    <comment>"[sdlog2] no space on MicroSD: {0} MiB"</comment>
+  </data>
+  <data name="64c72cdfccf01cd2ad2b3672a3aaaee7d742c6ddaf878fe641e1f978b11926be" xml:space="preserve">
+    <value>[sdlog2] microSD 卡剩余空间偏低（剩余 {0} MiB）</value>
+    <comment>"[sdlog2] space on MicroSD low: {0} MiB"</comment>
   </data>
   <data name="4352480435c184dc549dda926b62c51ce40b1480fc7add0301abe306f7725e0d" xml:space="preserve">
     <value>向 Mission Planner 添加自定义影像</value>

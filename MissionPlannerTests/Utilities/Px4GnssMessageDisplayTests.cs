@@ -756,6 +756,146 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void Px4HistoricalStorageUsesExactReplayIdentityFormatAndSeverity()
+        {
+            var builds = new (uint Version, string Hash, int Formats, bool Mavlink1)[]
+            {
+                (0x00000000u, "6b27637f67351d40", 0x01, true), // v1.0.0
+                (0x00000000u, "e05a215501ac8085", 0x01, true), // v1.0.1
+                (0x00000000u, "12f9d9fbb375a13d", 0x02, true), // v1.1.0
+                (0x00000000u, "a5b3072bdd87ad01", 0x02, true), // v1.1.1
+                (0x00000000u, "5aded28db328af01", 0x02, true), // v1.1.2
+                (0x00000000u, "142d09e85b33e335", 0x02, true), // v1.1.3
+                (0x00000000u, "289e3e01fb0afe5e", 0x04, true), // v1.2.0
+                (0x19df7b8fu, "436aaa5111012490", 0x04, true), // v1.3.1
+                (0x00000000u, "7700b28dec6e1f03", 0x04, true), // v1.3.3
+                (0x00000000u, "39926af6088052b1", 0x04, true), // v1.3.4
+                (0xffffffffu, "b91fe944a0fdc876", 0x14, true), // v1.4.1
+                (0xffffffffu, "e4d89764672f1545", 0x14, true), // v1.4.2
+                (0xffffffffu, "dfc9e00568a02add", 0x14, true), // v1.4.3
+                (0xffffffffu, "b41ceefe65a12a0c", 0x14, true), // v1.4.4
+                (0xffffffffu, "2eb161928f108251", 0x14, true), // v1.5.0
+                (0x010501ffu, "706f54591738b6c2", 0x1c, true), // v1.5.1
+                (0x010502ffu, "400fead55652eeb0", 0x1c, true), // v1.5.2
+                (0x010504ffu, "0f94541fe32f4040", 0x1c, true), // v1.5.4
+                (0x010505ffu, "abb5036dd74a3300", 0x1c, true), // v1.5.5
+                (0x010602ffu, "19bc193b63aaba5c", 0x1c, true), // v1.6.2
+                (0x010603ffu, "695fec9596829b33", 0x1c, true), // v1.6.3
+                (0x010604ffu, "8e97430d1661be48", 0x1c, true), // v1.6.4
+                (0x010605ffu, "cc9d0bf43d7460f1", 0x1c, true), // v1.6.5
+                (0x010700ffu, "eac10961bb08dbcb", 0x1c, true), // v1.7.0
+                (0x010701ffu, "fa9961fe8a4f62e8", 0x1c, true), // v1.7.1
+                (0x010702ffu, "b4c02780435dab7d", 0x1c, true), // v1.7.2
+                (0x010703ffu, "caaef1538f14bd50", 0x1c, true), // v1.7.3
+                (0x010800ffu, "aeade3f33c3b4496", 0x1c, true), // v1.8.0
+                (0x010801ffu, "2193a2fcad24aa82", 0x1c, true), // v1.8.1
+                (0x010802ffu, "3d127752cdba3bf1", 0x1c, true), // v1.8.2
+                (0x010900ffu, "0000007049cd48ea", 0x10, false), // v1.9.0
+                (0x010901ffu, "000000d05086dbf8", 0x10, false), // v1.9.1
+                (0x010902ffu, "0000001d87056910", 0x10, false), // v1.9.2
+                (0x010a00ffu, "000000c8c2aa6f4f", 0x10, false), // v1.10.0
+                (0x010a01ffu, "000000b3c216f0e0", 0x10, false), // v1.10.1
+                (0x010a02ffu, "000000b29dc635b1", 0x10, false), // v1.10.2
+                (0x010b00ffu, "000000a90309db71", 0x10, false), // v1.11.0
+                (0x010b01ffu, "000000828df1cb9f", 0x10, false), // v1.11.1
+                (0x010b02ffu, "000000ed7782ab97", 0x10, false), // v1.11.2
+                (0x010b03ffu, "000000edc54b27a6", 0x10, false), // v1.11.3
+                (0x010c00ffu, "00000003ece82495", 0x10, false), // v1.12.0
+                (0x010c01ffu, "0000007156fd8216", 0x10, false), // v1.12.1
+                (0x010c02ffu, "0000000d2f510bba", 0x10, false), // v1.12.2
+                (0x010c03ffu, "00000066da18892e", 0x10, false), // v1.12.3
+                (0x010d00ffu, "00000014c4cb2368", 0x20, false), // v1.13.0
+                (0x010d01ffu, "000000ece2297fdc", 0x20, false), // v1.13.1
+                (0x010d02ffu, "000000bf092aa146", 0x20, false), // v1.13.2
+                (0x010e00ffu, "00000072dd41c5b8", 0x20, false), // v1.14.0
+                (0x010e01ffu, "0000002baf34b8be", 0x20, false), // v1.14.1
+                (0x010e02ffu, "0000007847328796", 0x20, false), // v1.14.2
+                (0x010e03ffu, "000000efcdb4ac1d", 0x20, false), // v1.14.3
+                (0x010e04ffu, "00000022bdf25515", 0x20, false), // v1.14.4
+                (0x010f01ffu, "00000087c7f0ee93", 0x20, false), // v1.15.1
+                (0x010f02ffu, "0000008a61c01748", 0x20, false), // v1.15.2
+                (0x010f03ffu, "0000006559131780", 0x20, false), // v1.15.3
+                (0x010f04ffu, "000000ff0704c499", 0x20, false), // v1.15.4
+                (0x011001ffu, "000000791220cb94", 0x20, false), // v1.16.1
+                (0x011001c0u, "000000791220cb94", 0x20, false), // v1.16.1-rc2
+                (0x011002ffu, "000000fc5f45f054", 0x20, false), // v1.16.2
+            };
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            var prefixes = new[] { "[sdlog2] ", "[log] ", "[blackbox] " };
+            var all = new List<(string Raw, string Chinese, int Mask)>();
+            for (int i = 0; i < prefixes.Length; i++)
+            {
+                string prefix = prefixes[i];
+                int mask = 1 << i;
+                all.Add((prefix + "ERR: max files 999", prefix + "日志文件数已达上限（999 个）", mask));
+                all.Add((prefix + "error creating log dir", prefix + "无法创建日志目录", mask));
+                all.Add((prefix + "no space on MicroSD: 49 MiB", prefix + "microSD 卡空间不足（剩余 49 MiB）", mask));
+                all.Add((prefix + "space on MicroSD low: 99 MiB", prefix + "microSD 卡剩余空间偏低（剩余 99 MiB）", mask));
+                all.Add((prefix + "no space on MicroSD: 50 MiB", null, 0));
+                all.Add((prefix + "space on MicroSD low: 100 MiB", null, 0));
+                all.Add((prefix + "ERR: max files 998", null, 0));
+            }
+            all.Add(("[blackbox] no microSD card, disabling logging", "[blackbox] 未检测到 microSD 卡，已停用日志记录", 0x08));
+            const string logger = "[logger] Not logging; SD almost full: 0 MiB";
+            const string loggerChinese = "[logger] 未记录日志，SD 卡空间即将用尽（0 MiB）";
+            all.Add((logger, loggerChinese, 0x10));
+            all.Add((logger + "\t", loggerChinese, 0x20));
+            all.Add(("[blackbox] failed: opaque error", null, 0));
+            all.Add(("[logger] Not logging; SD almost full: 50 MiB\t", null, 0));
+            all.Add(("[logger] Not logging; SD almost full: 01 MiB", null, 0));
+            all.Add(("[logger] Not logging; SD almost full: 0 MiB?", null, 0));
+
+            int positives = 0;
+            foreach (var build in builds)
+            foreach (var vehicle in new[] { MAV_TYPE.FIXED_WING, MAV_TYPE.QUADROTOR })
+            using (var replay = new Replay(build.Mavlink1))
+            {
+                var hash = Enumerable.Range(0, 8).Select(i =>
+                    byte.Parse(build.Hash.Substring(i * 2, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture)).ToArray();
+                replay.Prove(vehicle: vehicle, version: build.Version, hash: hash);
+                for (int i = 0; i < all.Count; i++)
+                {
+                    var (raw, chinese, mask) = all[i];
+                    string expected = (mask & build.Formats) == 0 ? null : chinese;
+                    if (expected != null) positives++;
+                    replay.Status(raw, critical, (ushort)(i + 1));
+                    Assert.AreEqual(expected, replay.Suffix(i), $"{build.Version:X8}/{build.Hash} {vehicle}: {raw}");
+                }
+
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                CollectionAssert.AreEqual(all.Select(n => n.Raw).ToArray(), state.messages.Select(n => n.message).ToArray());
+                Assert.IsTrue(state.messages.All(n => n.severity == (byte)critical));
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+            }
+            Assert.AreEqual(368, positives); // 183 stable-tag pairs plus the RC2 pair, each on two airframes.
+
+            var exactHash = new byte[] { 0x6b, 0x27, 0x63, 0x7f, 0x67, 0x35, 0x1d, 0x40 };
+            const string sdlog2 = "[sdlog2] ERR: max files 999";
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(version: 0, hash: exactHash);
+                replay.Status(sdlog2, MAV_SEVERITY.WARNING, 0);
+                replay.Status(sdlog2, critical, 0, component: 42);
+                replay.Status(sdlog2, critical, 0, system: 2);
+                replay.Status(sdlog2 + "\0suffix", critical, 0);
+                Assert.IsNull(replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                Assert.IsNull(replay.Suffix(0, system: 2));
+                Assert.IsNull(replay.Suffix(1));
+            }
+
+            foreach (var vehicle in new[] { MAV_TYPE.FIXED_WING, MAV_TYPE.HEXAROTOR })
+            using (var replay = new Replay(mavlink1: true))
+            {
+                var hash = (byte[])exactHash.Clone();
+                if (vehicle == MAV_TYPE.FIXED_WING) hash[7] ^= 1;
+                replay.Prove(vehicle: vehicle, version: 0, hash: hash);
+                replay.Status(sdlog2, critical, 0);
+                Assert.IsNull(replay.Suffix(0));
+            }
+        }
+
+        [TestMethod]
         public void Px4EarlierReleaseSensorAndStorageDiagnosticsStayListOnly()
         {
             const string sd = "Preflight Fail: Missing FMU SD Card";

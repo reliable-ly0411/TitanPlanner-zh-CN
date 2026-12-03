@@ -686,8 +686,118 @@ namespace MissionPlanner
             return angle.Success ? ReviewedNumericFormat(Px4CompassInconsistency.Key, angle) : null;
         }
 
+        [Flags]
+        private enum Px4StorageFormat
+        {
+            None = 0,
+            Sdlog2 = 1,
+            Log = 2,
+            Blackbox = 4,
+            BlackboxMissingCard = 8,
+            Logger = 16,
+            LoggerWithTab = 32,
+        }
+
+        private static Px4StorageFormat HistoricalPx4StorageFormats(int version)
+        {
+            if (IsPx4SourcePinnedRelease(version))
+                return Px4SourcePinnedBuilds[version - FirstPx4SourcePinnedRelease].Storage;
+
+            switch (version)
+            {
+                case Px4Release170:
+                case Px4Release180:
+                case Px4Release181:
+                case Px4Release182:
+                    return Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger;
+                case Px4Release190:
+                case Px4Release191:
+                case Px4Release192:
+                case Px4Release1100:
+                case Px4Release1101:
+                case Px4Release1110:
+                case Px4Release1111:
+                case Px4Release1112:
+                case Px4Release1113:
+                case Px4Release121:
+                case Px4Release122:
+                case Px4Release123:
+                    return Px4StorageFormat.Logger;
+                case Px4Release1130:
+                case Px4Release1131:
+                case Px4Release1132:
+                case 9:
+                case 5:
+                    return Px4StorageFormat.LoggerWithTab;
+                default:
+                    return Px4StorageFormat.None;
+            }
+        }
+
+        private static readonly Regex Px4LegacyMicroSdSpace = new Regex(
+            @"\A(?<notice>no space on MicroSD: |space on MicroSD low: )(?<mib>[0-9]|[1-9][0-9]) MiB\z",
+            RegexOptions.CultureInvariant);
+
+        private static Func<string> HistoricalPx4StorageText(Px4StorageFormat formats, string raw)
+        {
+            if (raw.StartsWith("[logger] ", StringComparison.Ordinal))
+            {
+                bool withTab = (formats & Px4StorageFormat.LoggerWithTab) != 0;
+                if (!withTab && (formats & Px4StorageFormat.Logger) == 0)
+                    return null;
+
+                var logger = Px4LoggerStorage.Match(withTab ? raw : raw + "	");
+                return logger.Success ? ReviewedFormat(Px4LoggerStorageKey, logger.Groups[1].Value) : null;
+            }
+
+            if (raw == "[blackbox] no microSD card, disabling logging" &&
+                (formats & Px4StorageFormat.BlackboxMissingCard) != 0)
+                return () => ReviewedLiteral(raw);
+
+            string prefix;
+            if ((formats & Px4StorageFormat.Sdlog2) != 0)
+                prefix = "[sdlog2] ";
+            else if ((formats & Px4StorageFormat.Log) != 0)
+                prefix = "[log] ";
+            else if ((formats & Px4StorageFormat.Blackbox) != 0)
+                prefix = "[blackbox] ";
+            else
+                return null;
+
+            if (!raw.StartsWith(prefix, StringComparison.Ordinal))
+                return null;
+
+            var body = raw.Substring(prefix.Length);
+            switch (body)
+            {
+                case "error creating log dir":
+                case "ERR: max files 999":
+                    return () => ReviewedLiteral(raw);
+            }
+
+            var space = Px4LegacyMicroSdSpace.Match(body);
+            if (!space.Success)
+                return null;
+
+            string mib = space.Groups["mib"].Value;
+            var notice = space.Groups["notice"].Value;
+            // The failure path is below 50 MiB. The low-space notice is below 100 MiB.
+            if (notice == "no space on MicroSD: " && mib.Length == 2 && mib[0] >= '5')
+                return null;
+
+            return ReviewedFormat(prefix + notice + "{0} MiB", mib);
+        }
+
         private static Func<string> Px4StockReplayListTranslation(State state, string raw, byte severity)
         {
+            if (state.Heartbeat == Family.Px4 && raw != null && severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL &&
+                IsEarlierPx4DiagnosticSource(state))
+            {
+                var storage = HistoricalPx4StorageText(HistoricalPx4StorageFormats(state.Version), raw);
+                if (storage != null)
+                    return () => IsEarlierPx4DiagnosticSource(state) ? storage() : null;
+            }
+
             if (IsPx4SourcePinnedRelease(state.Version))
                 return Px4SourcePinnedReplayTranslation(state, raw, severity);
 
