@@ -3978,8 +3978,44 @@ internal static class Program
         }
     }
 
+    private static void CheckPx4Official113Help()
+    {
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        foreach (var build in new[]
+        {
+            ("v1.13.0", 17629439u, new byte[] { 0, 0, 0, 20, 196, 203, 35, 104 }, 3117021182u),
+            ("v1.13.1", 17629695u, new byte[] { 0, 0, 0, 236, 226, 41, 127, 220 }, 1057798913u),
+            ("v1.13.2", 17629951u, new byte[] { 0, 0, 0, 191, 9, 42, 161, 70 }, 1476933978u),
+            ("v1.13.3", 17630207u, new byte[] { 0, 0, 0, 215, 160, 178, 138, 28 }, 2161211678u),
+        })
+        {
+            var release = catalog.Identify(build.Item2, build.Item3, 12677, 53, 53, uri, build.Item4);
+            Check(release != null && release.Key.StartsWith(build.Item1 + "/px4_fmu-v6x_default/", StringComparison.Ordinal),
+                "older stock board with exact modern-format metadata matches");
+            var barometer = release.Present("SENS_BARO_QNH", true);
+            var logging = release.Present("SDLOG_UTC_OFFSET", true);
+            Check(barometer.SearchText.Contains("海平面修正气压") && barometer.Units == "hPa" &&
+                barometer.Description.StartsWith(release.Present("SENS_BARO_QNH", false).Description, StringComparison.Ordinal),
+                "legacy bilingual barometer help keeps original text and unit");
+            Check(logging.Units == "min" && logging.Options == "-1000 1000" &&
+                release.Present("RC_CHAN_CNT", true) == null,
+                "legacy logging range is exact and a changed radio description still falls back");
+            Check(catalog.Identify(build.Item2, build.Item3, 12677, 53, 53, uri, build.Item4 ^ 1) == null &&
+                catalog.Identify(build.Item2, build.Item3, 12677, 56, 56, uri, build.Item4) == null &&
+                catalog.Identify(build.Item2 ^ 0x100, build.Item3, 12677, 53, 53, uri, build.Item4) == null,
+                "older PX4 metadata still requires the exact CRC, board and patch version");
+        }
+    }
+
     private static async Task MainAsync(string[] args)
     {
+        if (args.Length == 1 && args[0] == "--px4-official-113")
+        {
+            CheckPx4Official113Help();
+            Console.WriteLine("Official PX4 1.13 board assets: " + assertions + " assertions passed.");
+            return;
+        }
         if (args.Length == 1 && args[0] == "--px4-published-rc2")
         {
             CheckPx4PublishedRc2Help();
@@ -4051,6 +4087,7 @@ internal static class Program
         CheckPx4SdLoggingHelp();
         CheckPx4BoardStatusExtension();
         CheckPx4PublishedRc2Help();
+        CheckPx4Official113Help();
         await CheckOfficial470DisplayHelp(bundled, catalog, bundle, null);
         await CheckOfficial45SeriesHelp(bundled, catalog, bundle, null);
         await CheckOfficial46SeriesHelp(bundled, catalog, bundle, null);
