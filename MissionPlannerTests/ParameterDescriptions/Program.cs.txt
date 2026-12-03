@@ -4622,6 +4622,9 @@ internal static class Program
                 reversal.SearchText.Contains("反转各通道的输出范围"),
                 "identical wording with a different range preserves the target board's fields");
             Check(release.Present(board.Held, true) == null, "unreviewed source uses the English path");
+            if (board.Product == 50)
+                Check(release.Present("PWM_AUX_FAIL9", true) == null,
+                    "FMUv5 Capture 1 help with a different output reference uses the English path");
             Check(catalog.Identify(board.Version, board.Build, board.Vendor, board.Product, 140, uri, board.Crc) == null,
                 "the flash package board number cannot authorize enhanced Chinese");
             var otherBuild = (byte[])board.Build.Clone();

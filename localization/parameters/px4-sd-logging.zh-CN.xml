@@ -361438,15 +361438,6 @@ When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC8).
       <chinese>失效保护模式下使用的输出值。设为 -1（默认）时，输出值取决于所选功能，参见 PWM_AUX_FUNC8。</chinese>
       <options>-1 2200</options>
     </param>
-    <param name="PWM_AUX_FAIL9" recordSha256="05d572364d4d30e2fdac6cc365bd6ab864308447ee23c347704dc160ac59b74d" units="">
-      <english>This is the output value that is set when in failsafe mode.
-
-When set to -1 (default), the value depends on the function (see PWM_AUX_FUNC1).
-
-</english>
-      <chinese>失效保护模式下使用的输出值。设为 -1（默认）时，输出值取决于所选功能，参见 PWM_AUX_FUNC1。</chinese>
-      <options>-1 2200</options>
-    </param>
     <param name="PWM_AUX_FUNC1" recordSha256="4fdee30fb33aec2046977d6d96e40fd6cdee665b23a659b89b51606a83812596" units="">
       <english>Select what should be output on PWM Aux 1.
 
