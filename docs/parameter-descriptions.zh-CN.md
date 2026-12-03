@@ -114,7 +114,9 @@ Copter 4.1.0–4.1.5、Plane／QuadPlane 4.1.2–4.1.6、Rover 4.1.0–4.1.4 和
 
 本批按官方板包和参数元数据身份新增 23 条。FMUv6X 1.16.0 和 FMUv6C 1.18.0 登记该版普通 SD 日志说明。FMUv6X 1.16.0–1.18.0 与 FMUv6C 1.18.0 补充固件自动累计的飞行编号和 RGB 指示灯亮度说明。不同板型、构建或组件元数据标记不符时沿用现有英文。
 
-FMUv6C 1.16.0 与 1.17.0 各补 8 条和 9 条说明，完整官方板包分别有 2,086 和 2,038 个参数。两版均复用同版本 FMUv6X 中原英文及完整记录指纹一致的审阅译文，以各自板型和组件清单 CRC 选择。PX4 共登记 3 个正式版本、6 个版与板型组合、56 条说明。[PX4 1.16.0](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.16.0) · [PX4 1.17.0](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.17.0)
+FMUv6C 1.16.0 与 1.17.0 各补 8 条和 9 条说明，完整官方板包分别有 2,086 和 2,038 个参数。两版均复用同版本 FMUv6X 中原英文及完整记录指纹一致的审阅译文，以各自板型和组件清单 CRC 选择。[PX4 1.16.0](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.16.0) · [PX4 1.17.0](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.17.0)
+
+FMUv6C 与 FMUv6X 的 [PX4 1.16.2](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.16.2) 各补 8 条，完整官方板包分别有 2,086 和 1,933 个参数。两板型采用各自的 1.16.2 构建身份，说明记录与对应 1.16.0 完整相同。[1.16.1 发布页](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.16.1) 的这两个板包内含 v1.16.1-rc2 构建标签，保留现有英文。PX4 目前登记 4 个正式版本、8 个版与板型组合、72 条说明。
 
 ### 复用已审阅说明
 
