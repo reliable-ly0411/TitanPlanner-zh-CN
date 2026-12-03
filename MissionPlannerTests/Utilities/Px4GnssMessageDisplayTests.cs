@@ -1245,6 +1245,266 @@ namespace MissionPlannerTests.Utilities
             ("Preflight Fail: Gyro {0} uncalibrated", "预检失败：陀螺仪 {0} 未校准"),
         };
 
+        private static readonly Dictionary<string, string> LegacyNumberedHealthAliases = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["Preflight Fail: No valid data from Accel {0}"] = "Preflight Fail: no valid data from Accel {0}",
+            ["Preflight Fail: No valid data from Gyro {0}"] = "Preflight Fail: no valid data from Gyro {0}",
+            ["Preflight Fail: No valid data from Compass {0}"] = "Preflight Fail: no valid data from Compass {0}",
+            ["Preflight Fail: No valid data from Baro {0}"] = "Preflight Fail: no valid data from Baro {0}",
+            ["Preflight Fail: Accel {0} inconsistent - check cal"] = "Preflight Fail: Accel {0} inconsistent - Check Cal",
+            ["Preflight Fail: Gyro {0} inconsistent - check cal"] = "Preflight Fail: Gyro {0} inconsistent - Check Cal",
+            ["Preflight Fail: Compass {0} fault"] = "Preflight Fail: Compass #{0} fault",
+            ["Preflight Fail: barometer {0} missing"] = "Preflight Fail: Baro Sensor {0} missing",
+        };
+
+        [TestMethod]
+        public void Px413SensorPreflightUsesExactOfflineReleaseAndCompleteText()
+        {
+            const string accelRange = "Preflight Fail: Accel Range, hold still on arming";
+            const string accelAdvice = "Preflight Advice: Accel 0 inconsistent - Check Cal";
+            const string gyroAdvice = "Preflight Advice: Gyro {0} inconsistent - Check Cal";
+            const string gyroAdviceChinese = "预检提示：陀螺仪 {0} 读数不一致，请检查校准";
+            const string missing = "Preflight Fail: Gyro Sensor 0 missing";
+            var releases = new[]
+            {
+                (Version: 0x010d00ffu, Hash: new byte[] { 0, 0, 0, 0x14, 0xc4, 0xcb, 0x23, 0x68 }),
+                (Version: 0x010d01ffu, Hash: new byte[] { 0, 0, 0, 0xec, 0xe2, 0x29, 0x7f, 0xdc }),
+                (Version: 0x010d02ffu, Hash: new byte[] { 0, 0, 0, 0xbf, 0x09, 0x2a, 0xa1, 0x46 }),
+                (Version: 0x010d03ffu, Hash: new byte[] { 0, 0, 0, 0xd7, 0xa0, 0xb2, 0x8a, 0x1c }),
+            };
+            foreach (var release in releases)
+            foreach (var airframe in new[] { MAV_TYPE.FIXED_WING, MAV_TYPE.QUADROTOR })
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: airframe, version: release.Version, hash: release.Hash);
+                var cases = new List<(string Raw, MAV_SEVERITY Severity, string Chinese)>
+                {
+                    (accelRange, MAV_SEVERITY.CRITICAL, "预检失败：加速度计读数超出范围，解锁时请保持静止"),
+                    (accelRange, MAV_SEVERITY.INFO, null),
+                    (missing, MAV_SEVERITY.WARNING, null),
+                    ("Preflight Fail: Gyro Sensor 4 missing", MAV_SEVERITY.CRITICAL, null),
+                    ("Preflight Fail: Gyro Sensor 00 missing", MAV_SEVERITY.CRITICAL, null),
+                    ("Preflight Fail: Compass 1 fault", MAV_SEVERITY.CRITICAL, null),
+                    ("Preflight Fail: No valid data from Accel 0", MAV_SEVERITY.CRITICAL, null),
+                    ("Preflight Fail: Gyro Sensor 0 missin", MAV_SEVERITY.CRITICAL, null),
+                    ("Preflight Advice: Gyro 0 inconsistent - Check Cal", MAV_SEVERITY.CRITICAL, null),
+                };
+                for (int index = 0; index < 4; index++)
+                {
+                    foreach (var notice in NumberedHealthNotices)
+                    {
+                        var raw = LegacyNumberedHealthAliases.TryGetValue(notice.Raw, out var alias) ? alias : notice.Raw;
+                        cases.Add((string.Format(CultureInfo.InvariantCulture, raw, index), MAV_SEVERITY.CRITICAL,
+                            string.Format(CultureInfo.InvariantCulture, notice.Chinese, index)));
+                    }
+                    cases.Add((string.Format(CultureInfo.InvariantCulture, gyroAdvice, index), MAV_SEVERITY.INFO,
+                        string.Format(CultureInfo.InvariantCulture, gyroAdviceChinese, index)));
+                }
+
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                for (int i = 0; i < cases.Count; i++)
+                {
+                    var item = cases[i];
+                    replay.Status(item.Raw, item.Severity, (ushort)(2800 + i));
+                    Assert.AreEqual(item.Chinese, replay.Suffix(i), $"{release.Version:X8}/{airframe}: {item.Raw}");
+                    Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+                }
+                replay.Status(accelAdvice, MAV_SEVERITY.INFO, 0);
+                Assert.IsNull(replay.Suffix(cases.Count));
+                CollectionAssert.AreEqual(cases.Select(x => x.Raw).Concat(new[] { accelAdvice }).ToArray(),
+                    state.messages.Select(x => x.message).ToArray());
+                CollectionAssert.AreEqual(cases.Select(x => (byte)x.Severity).Concat(new[] { (byte)MAV_SEVERITY.INFO }).ToArray(),
+                    state.messages.Select(x => x.severity).ToArray());
+                replay.Status(missing, MAV_SEVERITY.CRITICAL, 2990, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+
+            var exact = releases[3];
+            var otherVendor = (byte[])exact.Hash.Clone();
+            otherVendor[0] = 1;
+            using (var newer = new Replay())
+            using (var wrongHash = new Replay())
+            using (var prerelease = new Replay())
+            using (var vendor = new Replay())
+            using (var airframe = new Replay())
+            using (var anotherSystem = new Replay())
+            {
+                newer.Prove();
+                wrongHash.Prove(version: exact.Version, hash: releases[0].Hash);
+                prerelease.Prove(version: 0x010d0380u, hash: exact.Hash);
+                vendor.Prove(version: exact.Version, hash: otherVendor);
+                airframe.Prove(vehicle: MAV_TYPE.HEXAROTOR, version: exact.Version, hash: exact.Hash);
+                anotherSystem.Prove(version: exact.Version, hash: exact.Hash, system: 2);
+                foreach (var replay in new[] { newer, wrongHash, prerelease, vendor, airframe, anotherSystem })
+                {
+                    replay.Status("Preflight Fail: Compass #0 fault", MAV_SEVERITY.CRITICAL, 3011);
+                    Assert.IsNull(replay.Suffix(0));
+                }
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: exact.Version, hash: exact.Hash);
+                replay.Status("[logger] Not logging; SD almost full: 49 MiB\t", MAV_SEVERITY.CRITICAL, 3020);
+                Assert.AreEqual("[logger] 未记录日志，SD 卡空间即将用尽（49 MiB）", replay.Suffix(0));
+            }
+        }
+
+        [TestMethod]
+        public void Px413RangefinderAndCompassDiagnosticsRequireCompleteOfflineText()
+        {
+            const string absent = "Preflight Fail: distance sensor {0} missing";
+            const string invalid = "Preflight Fail: no valid data from distance sensor {0}";
+            const string angle = "Preflight Fail: Compasses {0}° inconsistent";
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            var releases = new[]
+            {
+                (Version: 0x010d00ffu, Hash: new byte[] { 0, 0, 0, 0x14, 0xc4, 0xcb, 0x23, 0x68 }),
+                (Version: 0x010d01ffu, Hash: new byte[] { 0, 0, 0, 0xec, 0xe2, 0x29, 0x7f, 0xdc }),
+                (Version: 0x010d02ffu, Hash: new byte[] { 0, 0, 0, 0xbf, 0x09, 0x2a, 0xa1, 0x46 }),
+                (Version: 0x010d03ffu, Hash: new byte[] { 0, 0, 0, 0xd7, 0xa0, 0xb2, 0x8a, 0x1c }),
+            };
+            foreach (var release in releases)
+            foreach (var vehicle in new[] { MAV_TYPE.FIXED_WING, MAV_TYPE.QUADROTOR })
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: vehicle, version: release.Version, hash: release.Hash);
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                var cases = new List<(string Raw, string Chinese)>();
+                for (int index = 0; index < 4; index++)
+                {
+                    cases.Add((string.Format(CultureInfo.InvariantCulture, absent, index), $"预检失败：缺少测距传感器 {index}"));
+                    cases.Add((string.Format(CultureInfo.InvariantCulture, invalid, index), $"预检失败：测距传感器 {index} 无有效数据"));
+                }
+                foreach (int degrees in new[] { 0, 45, 179, 180 })
+                    cases.Add((string.Format(CultureInfo.InvariantCulture, angle, degrees), $"预检失败：罗盘读数相差 {degrees}°"));
+
+                for (int index = 0; index < cases.Count; index++)
+                {
+                    var notice = cases[index];
+                    replay.CompleteStatusText(notice.Raw, critical, (ushort)(3050 + index));
+                    Assert.AreEqual(notice.Chinese, replay.Suffix(index), $"{release.Version:X8}/{vehicle}: {notice.Raw}");
+                    Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+                }
+                CollectionAssert.AreEqual(cases.Select(item => item.Raw).ToArray(), state.messages.Select(row => row.message).ToArray());
+                CollectionAssert.AreEqual(Enumerable.Repeat((byte)critical, cases.Count).ToArray(),
+                    state.messages.Select(row => row.severity).ToArray());
+            }
+
+            using (var replay = new Replay())
+            {
+                var release = releases[3];
+                replay.Prove(version: release.Version, hash: release.Hash);
+                var rows = replay.Receiver.MAVlist[1, 1].cs.messages;
+                string longText = string.Format(CultureInfo.InvariantCulture, invalid, 0);
+                Assert.IsTrue(longText.Length > 50);
+                string head = longText.Substring(0, 50);
+                string tail = longText.Substring(50);
+                replay.Status(head, critical, 3080);
+                replay.Status(tail, critical, 3081, sequence: 1);
+                Assert.AreEqual(0, rows.Count, "An incomplete sequence cannot produce a caption.");
+                replay.Status(head, MAV_SEVERITY.WARNING, 3082);
+                replay.Status(tail, critical, 3082, sequence: 1);
+                Assert.AreEqual(longText, rows[0].message);
+                Assert.IsNull(replay.Suffix(0));
+                var rejected = new[]
+                {
+                    (string.Format(CultureInfo.InvariantCulture, invalid, 4), critical),
+                    (string.Format(CultureInfo.InvariantCulture, absent, 4), critical),
+                    (string.Format(CultureInfo.InvariantCulture, angle, 181), critical),
+                    (string.Format(CultureInfo.InvariantCulture, angle, -1), critical),
+                    (string.Format(CultureInfo.InvariantCulture, angle, "045"), critical),
+                    (string.Format(CultureInfo.InvariantCulture, angle, 45), MAV_SEVERITY.WARNING),
+                    ("Please check orientations and recalibrate", critical),
+                };
+                for (int index = 0; index < rejected.Length; index++)
+                {
+                    replay.CompleteStatusText(rejected[index].Item1, rejected[index].Item2, (ushort)(3090 + index));
+                    Assert.IsNull(replay.Suffix(index + 1));
+                }
+                replay.CompleteStatusText(longText, critical, 3100, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                replay.CompleteStatusText(longText, critical, 3101, system: 2);
+                Assert.IsNull(replay.Suffix(0, system: 2));
+            }
+        }
+
+        [TestMethod]
+        public void Px412SensorPreflightUsesReviewedOfficialBuildsInOfflineReplay()
+        {
+            const string angle = "Preflight Fail: Compasses {0}° inconsistent";
+            const string compassFault = "Preflight Fail: Compass #0 fault";
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            var releases = new[]
+            {
+                (Version: 0x010c01ffu, Hash: new byte[] { 0, 0, 0, 0x71, 0x56, 0xfd, 0x82, 0x16 }),
+                (Version: 0x010c02ffu, Hash: new byte[] { 0, 0, 0, 0x0d, 0x2f, 0x51, 0x0b, 0xba }),
+                (Version: 0x010c03ffu, Hash: new byte[] { 0, 0, 0, 0x66, 0xda, 0x18, 0x89, 0x2e }),
+            };
+            foreach (var release in releases)
+            foreach (var vehicle in new[] { MAV_TYPE.FIXED_WING, MAV_TYPE.QUADROTOR })
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: vehicle, version: release.Version, hash: release.Hash);
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                var cases = new List<(string Raw, MAV_SEVERITY Level, string Chinese)>
+                {
+                    ("Preflight Fail: Accel Range, hold still on arming", critical, "预检失败：加速度计读数超出范围，解锁时请保持静止"),
+                    (string.Format(CultureInfo.InvariantCulture, angle, 45), critical, "预检失败：罗盘读数相差 45°"),
+                    (string.Format(CultureInfo.InvariantCulture, angle, 180), critical, "预检失败：罗盘读数相差 180°"),
+                    (string.Format(CultureInfo.InvariantCulture, angle, 181), critical, null),
+                    ("Please check orientations and recalibrate", critical, null),
+                    ("Preflight Fail: distance sensor 0 missing", critical, null),
+                    ("Preflight Fail: no valid data from distance sensor 0", critical, null),
+                    ("Preflight Fail: Compass 0 fault", critical, null),
+                    ("Preflight Fail: Compass #4 fault", critical, null),
+                    (compassFault, info, null),
+                };
+                for (int index = 0; index < 4; index++)
+                {
+                    foreach (var notice in NumberedHealthNotices)
+                    {
+                        var raw = LegacyNumberedHealthAliases.TryGetValue(notice.Raw, out var alias) ? alias : notice.Raw;
+                        cases.Add((string.Format(CultureInfo.InvariantCulture, raw, index), critical,
+                            string.Format(CultureInfo.InvariantCulture, notice.Chinese, index)));
+                    }
+                    cases.Add(($"Preflight Advice: Gyro {index} inconsistent - Check Cal", info,
+                        $"预检提示：陀螺仪 {index} 读数不一致，请检查校准"));
+                }
+                for (int index = 0; index < cases.Count; index++)
+                {
+                    var notice = cases[index];
+                    replay.CompleteStatusText(notice.Raw, notice.Level, (ushort)(3140 + index));
+                    Assert.AreEqual(notice.Chinese, replay.Suffix(index), $"{release.Version:X8}/{vehicle}: {notice.Raw}");
+                    Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+                }
+                CollectionAssert.AreEqual(cases.Select(item => item.Raw).ToArray(), state.messages.Select(row => row.message).ToArray());
+                CollectionAssert.AreEqual(cases.Select(item => (byte)item.Level).ToArray(), state.messages.Select(row => row.severity).ToArray());
+                replay.Status(compassFault, critical, 3230, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+
+            var exact = releases[2];
+            var vendorHash = (byte[])exact.Hash.Clone();
+            vendorHash[0] = 1;
+            using (var badHash = new Replay())
+            using (var vendor = new Replay())
+            using (var unverifiedRelease = new Replay())
+            using (var unsupportedAirframe = new Replay())
+            {
+                badHash.Prove(version: exact.Version, hash: releases[0].Hash);
+                vendor.Prove(version: exact.Version, hash: vendorHash);
+                unverifiedRelease.Prove(version: 0x010c00ff, hash: new byte[] { 0, 0, 0, 0x03, 0xec, 0xe8, 0x24, 0x95 });
+                unsupportedAirframe.Prove(vehicle: MAV_TYPE.HEXAROTOR, version: exact.Version, hash: exact.Hash);
+                foreach (var replay in new[] { badHash, vendor, unverifiedRelease, unsupportedAirframe })
+                {
+                    replay.Status(compassFault, critical, 3231);
+                    Assert.IsNull(replay.Suffix(0));
+                }
+            }
+        }
+
         [TestMethod]
         public void Px4SystemHealthUsesStockAirframesAndExactReleaseText()
         {

@@ -174,6 +174,10 @@ namespace MissionPlanner
         private static readonly Regex Px4LegacyPowerRedundancy = new Regex(
             @"\APreflight Fail: Power redundancy not met: (0|[1-9][0-9]{0,8}) instead of (0|[1-9][0-9]{0,8})\z",
             RegexOptions.CultureInvariant);
+        private static readonly (Regex Pattern, string Key) Px4CompassInconsistency =
+            (new Regex(@"\APreflight Fail: Compasses ([0-9]|[1-9][0-9]|1[0-7][0-9]|180)° inconsistent\z",
+                RegexOptions.CultureInvariant), "Preflight Fail: Compasses {0}° inconsistent");
+
         private static readonly (Regex Pattern, string Key)[] Px4SystemHealthNumeric =
         {
             (new Regex("\\APreflight\\ Fail:\\ Avionics\\ Power\\ low:\\ ((?: {2}[0-9]\\.[0-9]{2}| (?:[1-9][0-9]|-[0-9])\\.[0-9]{2}|(?:-?[1-9][0-9]{2,4}|-[1-9][0-9])\\.[0-9]{2}))\\ Volt\\z", RegexOptions.CultureInvariant), "Preflight Fail: Avionics Power low: {0} Volt"),
@@ -182,7 +186,7 @@ namespace MissionPlanner
             (new Regex("\\APreflight\\ Fail:\\ RAM\\ usage\\ too\\ high:\\ ((?:[0-9]|[1-9][0-9])\\.[0-9]|100\\.0)%\\z", RegexOptions.CultureInvariant), Px4RamUsageKey),
             (new Regex("\\APreflight\\ Fail:\\ Power\\ redundancy\\ not\\ met:\\ ((?:0|[1-9][0-9]{0,8}))\\ of\\ ((?:0|[1-9][0-9]{0,8}))\\z", RegexOptions.CultureInvariant), Px4PowerRedundancyKey),
             (new Regex("\\APreflight\\ Fail:\\ Found\\ ([0-4])\\ compass\\ \\(required:\\ ([1-4])\\)\\z", RegexOptions.CultureInvariant), "Preflight Fail: Found {0} compass (required: {1})"),
-            (new Regex("\\APreflight\\ Fail:\\ Compasses\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))°\\ inconsistent\\z", RegexOptions.CultureInvariant), "Preflight Fail: Compasses {0}° inconsistent"),
+            Px4CompassInconsistency,
         };
 
         private static bool IsPx4SystemHealthSource(State state)
@@ -333,8 +337,96 @@ namespace MissionPlanner
             return () => IsPx4SystemHealthSource(state) ? translation() : null;
         }
 
+        // Official v6X builds v1.12.1-v1.12.3 and v1.13.0-v1.13.3 share these Commander wire spellings.
+        private const string Px4LegacyAccelRange = "Preflight Fail: Accel Range, hold still on arming";
+        private const string Px4LegacyGyroAdviceKey = "Preflight Advice: Gyro {0} inconsistent - Check Cal";
+        private static readonly Regex Px4LegacyGyroAdvice = new Regex(
+            @"\APreflight Advice: Gyro ([0-3]) inconsistent - Check Cal\z", RegexOptions.CultureInvariant);
+        private static readonly (Regex Pattern, string Key)[] Px4LegacySensorFailures =
+        {
+            (new Regex(@"\APreflight Fail: Accel Sensor ([0-3]) missing\z", RegexOptions.CultureInvariant), "Preflight Fail: Accel Sensor {0} missing"),
+            (new Regex(@"\APreflight Fail: no valid data from Accel ([0-3])\z", RegexOptions.CultureInvariant), "Preflight Fail: No valid data from Accel {0}"),
+            (new Regex(@"\APreflight Fail: Accel ([0-3]) uncalibrated\z", RegexOptions.CultureInvariant), "Preflight Fail: Accel {0} uncalibrated"),
+            (new Regex(@"\APreflight Fail: Accel ([0-3]) inconsistent - Check Cal\z", RegexOptions.CultureInvariant), "Preflight Fail: Accel {0} inconsistent - check cal"),
+            (new Regex(@"\APreflight Fail: Gyro Sensor ([0-3]) missing\z", RegexOptions.CultureInvariant), "Preflight Fail: Gyro Sensor {0} missing"),
+            (new Regex(@"\APreflight Fail: no valid data from Gyro ([0-3])\z", RegexOptions.CultureInvariant), "Preflight Fail: No valid data from Gyro {0}"),
+            (new Regex(@"\APreflight Fail: Gyro ([0-3]) uncalibrated\z", RegexOptions.CultureInvariant), "Preflight Fail: Gyro {0} uncalibrated"),
+            (new Regex(@"\APreflight Fail: Gyro ([0-3]) inconsistent - Check Cal\z", RegexOptions.CultureInvariant), "Preflight Fail: Gyro {0} inconsistent - check cal"),
+            (new Regex(@"\APreflight Fail: Compass Sensor ([0-3]) missing\z", RegexOptions.CultureInvariant), "Preflight Fail: Compass Sensor {0} missing"),
+            (new Regex(@"\APreflight Fail: no valid data from Compass ([0-3])\z", RegexOptions.CultureInvariant), "Preflight Fail: No valid data from Compass {0}"),
+            (new Regex(@"\APreflight Fail: Compass ([0-3]) uncalibrated\z", RegexOptions.CultureInvariant), "Preflight Fail: Compass {0} uncalibrated"),
+            (new Regex(@"\APreflight Fail: Compass #([0-3]) fault\z", RegexOptions.CultureInvariant), "Preflight Fail: Compass {0} fault"),
+            (new Regex(@"\APreflight Fail: Baro Sensor ([0-3]) missing\z", RegexOptions.CultureInvariant), "Preflight Fail: barometer {0} missing"),
+            (new Regex(@"\APreflight Fail: no valid data from Baro ([0-3])\z", RegexOptions.CultureInvariant), "Preflight Fail: No valid data from Baro {0}"),
+            Px4CompassInconsistency,
+        };
+
+        private static Func<string> Px4LegacySensorReplayTranslation(State state, string raw, byte severity)
+        {
+            if (state.Heartbeat != Family.Px4 || raw == null || !IsEarlierPx4DiagnosticSource(state))
+                return null;
+
+            // The Accel advisory occupies all 50 bytes and this old sender emits no terminal chunk.
+            if (severity == (byte)MAVLink.MAV_SEVERITY.INFO)
+            {
+                var advice = Px4LegacyGyroAdvice.Match(raw);
+                if (!advice.Success)
+                    return null;
+                var translation = ReviewedNumericFormat(Px4LegacyGyroAdviceKey, advice);
+                return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
+            }
+            if (severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL)
+                return null;
+
+            if (raw == Px4LegacyAccelRange)
+                return () => IsEarlierPx4DiagnosticSource(state) ? ReviewedLiteral(raw) : null;
+
+            foreach (var rule in Px4LegacySensorFailures)
+            {
+                var match = rule.Pattern.Match(raw);
+                if (match.Success)
+                {
+                    var translation = ReviewedNumericFormat(rule.Key, match);
+                    return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
+                }
+            }
+            return null;
+        }
+
+        private static readonly (Regex Pattern, string Key)[] Px413DistanceNotices =
+        {
+            (new Regex(@"\APreflight Fail: distance sensor ([0-3]) missing\z", RegexOptions.CultureInvariant),
+                Px4MissingDistanceSensor.Key),
+            (new Regex(@"\APreflight Fail: no valid data from distance sensor ([0-3])\z", RegexOptions.CultureInvariant),
+                Px4InvalidDistanceSensorData.Key),
+        };
+
+        // SYS_HAS_NUM_DIST in the reviewed v6X builds permits up to four zero-based instances.
+        private static Func<string> Px413DistanceReplayTranslation(State state, string raw, byte severity)
+        {
+            if (!IsPx413SensorRelease(state.Version) || state.Heartbeat != Family.Px4 ||
+                raw == null || severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL ||
+                !IsEarlierPx4DiagnosticSource(state))
+                return null;
+
+            foreach (var rule in Px413DistanceNotices)
+            {
+                var match = rule.Pattern.Match(raw);
+                if (match.Success)
+                {
+                    var translation = ReviewedNumericFormat(rule.Key, match);
+                    return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
+                }
+            }
+            return null;
+        }
+
         private static Func<string> Px4StockReplayListTranslation(State state, string raw, byte severity)
         {
+            if (IsPx4LegacySensorRelease(state.Version))
+                return Px4LegacySensorReplayTranslation(state, raw, severity) ??
+                    Px413DistanceReplayTranslation(state, raw, severity);
+
             if (severity == (byte)MAVLink.MAV_SEVERITY.EMERGENCY)
                 return Px4SensorVoterReplayTranslation(state, raw, severity) ??
                     Px4HardwareStorageReplayTranslation(state, raw, severity);
