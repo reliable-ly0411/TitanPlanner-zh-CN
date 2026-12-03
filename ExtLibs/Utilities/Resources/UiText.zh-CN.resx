@@ -22835,6 +22835,14 @@ VLAN 标记</value>
     <value>精度：</value>
     <comment>"Precision:"</comment>
   </data>
+  <data name="6e9df5678aaa6391be1256b77403dc5df86c48339b38009f1da915d820067ea2" xml:space="preserve">
+    <value>预检提示：陀螺仪 {0} 读数不一致，请检查校准</value>
+    <comment>"Preflight Advice: Gyro {0} inconsistent - Check Cal"</comment>
+  </data>
+  <data name="7fa7fba30dad227f42fedacb3a000dc6e1ed4e15c52596fd09c4411dfd03c5c3" xml:space="preserve">
+    <value>预检失败：加速度计读数超出范围，解锁时请保持静止</value>
+    <comment>"Preflight Fail: Accel Range, hold still on arming"</comment>
+  </data>
   <data name="7a7d7a234422014f1340d2502bc7eeabad921b8aabc87bff2634542e2c67de33" xml:space="preserve">
     <value>预检失败：缺少加速度计传感器 {0}</value>
     <comment>"Preflight Fail: Accel Sensor {0} missing"</comment>

@@ -333,8 +333,66 @@ namespace MissionPlanner
             return () => IsPx4SystemHealthSource(state) ? translation() : null;
         }
 
+        // The v1.13.0-v1.13.3 Commander checks share these wire spellings and v6X board evidence.
+        private const string Px413AccelRange = "Preflight Fail: Accel Range, hold still on arming";
+        private const string Px413GyroAdviceKey = "Preflight Advice: Gyro {0} inconsistent - Check Cal";
+        private static readonly Regex Px413GyroAdvice = new Regex(
+            @"\APreflight Advice: Gyro ([0-3]) inconsistent - Check Cal\z", RegexOptions.CultureInvariant);
+        private static readonly (Regex Pattern, string Key)[] Px413SensorFailures =
+        {
+            (new Regex(@"\APreflight Fail: Accel Sensor ([0-3]) missing\z", RegexOptions.CultureInvariant), "Preflight Fail: Accel Sensor {0} missing"),
+            (new Regex(@"\APreflight Fail: no valid data from Accel ([0-3])\z", RegexOptions.CultureInvariant), "Preflight Fail: No valid data from Accel {0}"),
+            (new Regex(@"\APreflight Fail: Accel ([0-3]) uncalibrated\z", RegexOptions.CultureInvariant), "Preflight Fail: Accel {0} uncalibrated"),
+            (new Regex(@"\APreflight Fail: Accel ([0-3]) inconsistent - Check Cal\z", RegexOptions.CultureInvariant), "Preflight Fail: Accel {0} inconsistent - check cal"),
+            (new Regex(@"\APreflight Fail: Gyro Sensor ([0-3]) missing\z", RegexOptions.CultureInvariant), "Preflight Fail: Gyro Sensor {0} missing"),
+            (new Regex(@"\APreflight Fail: no valid data from Gyro ([0-3])\z", RegexOptions.CultureInvariant), "Preflight Fail: No valid data from Gyro {0}"),
+            (new Regex(@"\APreflight Fail: Gyro ([0-3]) uncalibrated\z", RegexOptions.CultureInvariant), "Preflight Fail: Gyro {0} uncalibrated"),
+            (new Regex(@"\APreflight Fail: Gyro ([0-3]) inconsistent - Check Cal\z", RegexOptions.CultureInvariant), "Preflight Fail: Gyro {0} inconsistent - check cal"),
+            (new Regex(@"\APreflight Fail: Compass Sensor ([0-3]) missing\z", RegexOptions.CultureInvariant), "Preflight Fail: Compass Sensor {0} missing"),
+            (new Regex(@"\APreflight Fail: no valid data from Compass ([0-3])\z", RegexOptions.CultureInvariant), "Preflight Fail: No valid data from Compass {0}"),
+            (new Regex(@"\APreflight Fail: Compass ([0-3]) uncalibrated\z", RegexOptions.CultureInvariant), "Preflight Fail: Compass {0} uncalibrated"),
+            (new Regex(@"\APreflight Fail: Compass #([0-3]) fault\z", RegexOptions.CultureInvariant), "Preflight Fail: Compass {0} fault"),
+            (new Regex(@"\APreflight Fail: Baro Sensor ([0-3]) missing\z", RegexOptions.CultureInvariant), "Preflight Fail: barometer {0} missing"),
+            (new Regex(@"\APreflight Fail: no valid data from Baro ([0-3])\z", RegexOptions.CultureInvariant), "Preflight Fail: No valid data from Baro {0}"),
+        };
+
+        private static Func<string> Px413SensorReplayTranslation(State state, string raw, byte severity)
+        {
+            if (state.Heartbeat != Family.Px4 || raw == null || !IsEarlierPx4DiagnosticSource(state))
+                return null;
+
+            // The Accel advisory occupies all 50 bytes and this old sender emits no terminal chunk.
+            if (severity == (byte)MAVLink.MAV_SEVERITY.INFO)
+            {
+                var advice = Px413GyroAdvice.Match(raw);
+                if (!advice.Success)
+                    return null;
+                var translation = ReviewedNumericFormat(Px413GyroAdviceKey, advice);
+                return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
+            }
+            if (severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL)
+                return null;
+
+            if (raw == Px413AccelRange)
+                return () => IsEarlierPx4DiagnosticSource(state) ? ReviewedLiteral(raw) : null;
+
+            foreach (var rule in Px413SensorFailures)
+            {
+                var match = rule.Pattern.Match(raw);
+                if (match.Success)
+                {
+                    var translation = ReviewedNumericFormat(rule.Key, match);
+                    return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
+                }
+            }
+            return null;
+        }
+
         private static Func<string> Px4StockReplayListTranslation(State state, string raw, byte severity)
         {
+            if (IsPx413SensorRelease(state.Version))
+                return Px413SensorReplayTranslation(state, raw, severity);
+
             if (severity == (byte)MAVLink.MAV_SEVERITY.EMERGENCY)
                 return Px4SensorVoterReplayTranslation(state, raw, severity) ??
                     Px4HardwareStorageReplayTranslation(state, raw, severity);

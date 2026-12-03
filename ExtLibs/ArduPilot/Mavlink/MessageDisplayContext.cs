@@ -41,6 +41,9 @@ namespace MissionPlanner
         private const int Px4Release1160 = 12;
         private const int Px4Release1150 = 13;
         private const int Px4Release1133 = 14;
+        private const int Px4Release1132 = 15;
+        private const int Px4Release1131 = 16;
+        private const int Px4Release1130 = 17;
         private const string AccelCalibrationPreArm = "PreArm: 3D Accel calibration needed";
         private const string AhrsDcmActive = "AHRS: DCM active";
         private const string AhrsEkf3Active = "AHRS: EKF3 active";
@@ -108,8 +111,11 @@ namespace MissionPlanner
 
         private static bool IsPx4(int version) => version == 2 || version == 5 || version == 6 || version == 9;
         private static bool IsEarlierPx4HealthCheckRelease(int version) => version == Px4Release1160 || version == Px4Release1150;
+        private static bool IsPx413SensorRelease(int version)
+            => version == Px4Release1130 || version == Px4Release1131 ||
+               version == Px4Release1132 || version == Px4Release1133;
         private static bool IsPx4DisplayRelease(int version) => IsPx4(version) || IsEarlierPx4HealthCheckRelease(version) ||
-                                                               version == Px4Release1133;
+                                                               IsPx413SensorRelease(version);
         private static bool MatchesFirmwareFamily(Family family, int version)
         {
             switch (version)
@@ -199,6 +205,12 @@ namespace MissionPlanner
                                  BinaryPrefix(hash, 0x78, 0xb6, 0x63, 0xe7, 0x30)) version = Px4Release1150;
                         else if (ver.flight_sw_version == 0x010d03ff &&
                                  BinaryPrefix(hash, 0xd7, 0xa0, 0xb2, 0x8a, 0x1c)) version = Px4Release1133;
+                        else if (ver.flight_sw_version == 0x010d02ff &&
+                                 BinaryPrefix(hash, 0xbf, 0x09, 0x2a, 0xa1, 0x46)) version = Px4Release1132;
+                        else if (ver.flight_sw_version == 0x010d01ff &&
+                                 BinaryPrefix(hash, 0xec, 0xe2, 0x29, 0x7f, 0xdc)) version = Px4Release1131;
+                        else if (ver.flight_sw_version == 0x010d00ff &&
+                                 BinaryPrefix(hash, 0x14, 0xc4, 0xcb, 0x23, 0x68)) version = Px4Release1130;
                     }
                     if (IsPx4DisplayRelease(version) && (hash[0] != 0 || hash[1] != 0 || hash[2] != 0))
                         s.UnconfirmedVoiceVendor = true;
