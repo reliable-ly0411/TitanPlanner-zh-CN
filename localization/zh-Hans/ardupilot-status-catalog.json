@@ -740,7 +740,8 @@
     [154, 155],
     [156],
     [157],
-    [158]
+    [158],
+    [43, 44, 45, 47, 48, 81, 82, 83, 84, 85, 86, 109, 110, 111, 112, 113, 114, 115, 116, 130, 131, 132, 133, 142, 143, 144, 145, 146, 147, 148, 149]
   ],
   "display_rules": [
     {"severity": 2, "format": "Arm: Safety Switch", "build_set": 36, "sources": ["ArduCopter/AP_Arming.cpp", "ArduCopter/AP_Arming_Copter.cpp"]},
@@ -940,7 +941,7 @@
     {"severity": 4, "format": "Autotuning not allowed in this mode!", "build_set": 86, "sources": ["ArduPlane/RC_Channel.cpp", "ArduPlane/RC_Channel_Plane.cpp"]},
     {"severity": 4, "format": "Axis requires manual throttle", "build_set": 96, "sources": ["ArduCopter/mode_systemid.cpp"]},
     {"severity": 4, "format": "Axis requires switch from Loiter", "build_set": 96, "sources": ["ArduCopter/mode_systemid.cpp"]},
-    {"severity": 6, "format": "Baro: no sensors found, skipping calibration", "build_set": 7, "sources": ["libraries/AP_Baro/AP_Baro.cpp"]},
+    {"severity": 6, "format": "Baro: no sensors found, skipping calibration", "build_set": 268, "sources": ["libraries/AP_Baro/AP_Baro.cpp"]},
     {"severity": 6, "format": "Baro: skipping calibration after WDG reset", "build_set": 176, "sources": ["libraries/AP_Baro/AP_Baro.cpp"]},
     {"severity": 6, "format": "Chip erase complete", "build_set": 159, "sources": ["libraries/AP_Logger/AP_Logger_Block.cpp"]},
     {"severity": 6, "format": "Chip erase started", "build_set": 159, "sources": ["libraries/AP_Logger/AP_Logger_Block.cpp"]},

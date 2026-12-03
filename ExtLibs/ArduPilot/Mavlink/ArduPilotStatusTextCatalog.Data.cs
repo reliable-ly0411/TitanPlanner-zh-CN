@@ -776,6 +776,7 @@ namespace MissionPlanner
             var builds265 = new[] { 156 };
             var builds266 = new[] { 157 };
             var builds267 = new[] { 158 };
+            var builds268 = new[] { 43, 44, 45, 47, 48, 81, 82, 83, 84, 85, 86, 109, 110, 111, 112, 113, 114, 115, 116, 130, 131, 132, 133, 142, 143, 144, 145, 146, 147, 148, 149 };
             return new[]
             {
                 new[]
@@ -3025,7 +3026,7 @@ namespace MissionPlanner
                     new StatusRule("AutoTrim\\ cancelled", "AutoTrim cancelled", builds60),
                     new StatusRule("AutoTrim\\ not\\ allowed\\ in\\ this\\ mode", "AutoTrim not allowed in this mode", builds14),
                     new StatusRule("AutoTrim\\ running", "AutoTrim running", builds14),
-                    new StatusRule("Baro:\\ no\\ sensors\\ found,\\ skipping\\ calibration", "Baro: no sensors found, skipping calibration", builds7),
+                    new StatusRule("Baro:\\ no\\ sensors\\ found,\\ skipping\\ calibration", "Baro: no sensors found, skipping calibration", builds268),
                     new StatusRule("Baro:\\ skipping\\ calibration\\ after\\ WDG\\ reset", "Baro: skipping calibration after WDG reset", builds176),
                     new StatusRule("Chip\\ erase\\ complete", "Chip erase complete", builds159),
                     new StatusRule("Chip\\ erase\\ started", "Chip erase started", builds159),

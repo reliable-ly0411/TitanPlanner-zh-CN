@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Text;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -3246,6 +3247,46 @@ namespace MissionPlannerTests.Utilities
             {
                 ("PreArm: AHRS: VectorNav unhealthy", (byte)2, (byte)1, (string)null),
             });
+        });
+
+        [TestMethod]
+        public void OfficialBarometerStartupNoticeUsesOnlyTheExactBuildAndBody() => InCulture("zh-CN", () =>
+        {
+            const string raw = "Baro: no sensors found, skipping calibration";
+            const string translation = "气压计：未检测到传感器，跳过校准";
+            var cases = new[]
+            {
+                (raw, (byte)6, (byte)1, translation),
+                (raw, (byte)4, (byte)1, (string)null),
+                (raw, (byte)6, (byte)42, (string)null),
+                ("Baro: no sensors found, skipping calibratio", (byte)6, (byte)1, (string)null),
+            };
+            var checkedVersions = new (uint Version, string Hash)[]
+            {
+                (0x040600ff, "9cc2b9d5"), (0x040601ff, "57591cb8"), (0x040602ff, "1ebd4d99"),
+                (0x040603ff, "3fc7011a"), (0x040700ff, "1511f271"), (0x040701ff, "dbe79216"),
+                (0x040702ff, "fb773567"), (0x040703ff, "d9c5097c"),
+            };
+            foreach (var build in checkedVersions.Take(3))
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, build.Version, build.Hash, cases);
+            foreach (var build in checkedVersions.Take(4))
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, build.Version, build.Hash, cases);
+            foreach (var build in checkedVersions)
+            {
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, build.Version, build.Hash, cases);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, build.Version, build.Hash, cases);
+            }
+            foreach (var build in checkedVersions.Skip(4))
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, build.Version, build.Hash, cases);
+
+            var original = new[] { (raw, (byte)6, (byte)1, (string)null) };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x04060380, "3fc7011a", original);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040603ff, "92b0cd78", original);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040601ff, "9cc2b9d5", original);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097d", original);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", original);
+            InCulture("zh-Hans", () => CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "d9c5097c", original));
+            InCulture("en-US", () => CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "d9c5097c", original));
         });
 
         [TestMethod]
