@@ -3895,6 +3895,20 @@ internal static class Program
             Check(canFailsafe.Options == "-1 8191" && canFailsafe.SearchText.Contains("UAVCAN_EC_FUNC1") &&
                 canFailsafe.Description.StartsWith(release.Present("UAVCAN_EC_FAIL1", false).Description, StringComparison.Ordinal),
                 "CAN channel help preserves the original range, function link and English");
+            var persistence = release.Present("SYS_DM_BACKEND", true);
+            var inputLoss = release.Present("COM_RCL_EXCEPT", true);
+            var lowBattery = release.Present("COM_LOW_BAT_ACT", true);
+            Check(persistence.Options == "-1: Dataman disabled\n0: Default storage\n1: RAM storage" &&
+                persistence.SearchText.Contains("DATAMAN_PERSISTENT_STORAGE"),
+                "storage help retains the original backend values and KConfig gate");
+            bool latest = item.Item1 == "v1.18.0";
+            Check(inputLoss.Options.Contains(latest ? "bit 1: Auto modes" : "bit 1: Hold") &&
+                inputLoss.SearchText.Contains("自动模式包括") == latest,
+                "RC input loss keeps the correct version-specific interpretation and bit order");
+            Check(lowBattery.Options.StartsWith("0: Warning\n2: Land mode", StringComparison.Ordinal) &&
+                lowBattery.SearchText.Contains("对于剩余飞行时间不足这一条件，其他选项仅警告") == latest &&
+                lowBattery.Description.StartsWith(release.Present("COM_LOW_BAT_ACT", false).Description, StringComparison.Ordinal),
+                "remaining flight time warning stays confined to the applicable official version and condition");
             var septentrio = release.Present("SEP_OUTP_HZ", true);
             var constellations = release.Present("SEP_CONST_USAGE", true);
             var heading = release.Present("SEP_YAW_OFFS", true);
