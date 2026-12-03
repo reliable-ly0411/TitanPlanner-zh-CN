@@ -4205,6 +4205,19 @@ internal static class Program
             Check(extraRate.SearchText.Contains("PWM EXTRA 1") && extraRate.Units == "Hz" && extraRate.Options == "0 400" &&
                 extraRate.Description.StartsWith(old.Present("PWM_EXTRA_RATE1", false).Description, StringComparison.Ordinal),
                 "extra bank label matches the native parameter and retains its published source text");
+            var normalizedPwm = old.Present("RC1_TRIM", true);
+            var manualSwitch = old.Present("RC_MAP_MAN_SW", true);
+            Check(normalizedPwm.SearchText.Contains("油门通道的中点与最小值相同") &&
+                normalizedPwm.Units == "us" && normalizedPwm.Options == "800.0 2200.0",
+                "legacy radio midpoint keeps its source throttle meaning, unit and bounds");
+            Check(manualSwitch.SearchText.Contains("已弃用") == (build.Item1 == 17630207u) &&
+                manualSwitch.Options.Contains("18: Channel 18"),
+                "radio switch description keeps per-release deprecation and channel numbering");
+            var forwardActuation = old.Present("VT_FWD_THRUST_EN", true);
+            var pitchParameter = build.Item1 == 17564671u ? "VT_DWN_PITCH_MAX" : "VT_PTCH_MIN";
+            Check(forwardActuation.SearchText.Contains(pitchParameter) &&
+                forwardActuation.Options.Contains("0: Disable FW forward actuation in hover."),
+                "legacy VTOL descriptions preserve release-specific parameter names and original modes");
             var acceleration = old.Present("MPC_ACC_HOR_MAX", true);
             var pitchLimit = old.Present("FW_P_RMAX_NEG", true);
             Check(acceleration.SearchText.Contains("为 4 时仅用于加速") && acceleration.Units == "m/s^2" &&
