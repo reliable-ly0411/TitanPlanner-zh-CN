@@ -93,6 +93,639 @@ namespace MissionPlanner
                 (2, "Parachute system lost\t"),
                 (4, "GPS jamming detected\t"));
 
+            // Fixed status messages reviewed against the original sender and stable tag.
+            Add(new uint[]
+            {
+                0x010800, 0x010801, 0x010802,
+            },
+                (2, "ACTIVATING AVAILABLE HIGH LATENCY LINK"));
+
+            Add(new uint[]
+            {
+                0x010000, 0x010001, 0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301,
+                0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500,
+            },
+                (2, "AIRSPEED WARNING: WIND OR CALIBRATION ISSUE"));
+
+            Add(new uint[]
+            {
+                0x010900, 0x010901, 0x010902, 0x010a00, 0x010a01, 0x010a02,
+            },
+                (2, "ASPD DATA GOOD"),
+                (2, "ASPD DATA GOOD - restarting use"),
+                (2, "Arming denied! Manual throttle not zero"),
+                (2, "Avoidance system lost"),
+                (2, "Avoidance system not available"),
+                (2, "Preflight Fail: Airspeed Sensor missing"),
+                (2, "Preflight Fail: Airspeed Sensor stuck"),
+                (2, "Preflight Fail: Height estimate error"),
+                (2, "Preflight Fail: Position estimate error"),
+                (2, "Preflight Fail: Velocity estimate error"),
+                (2, "Preflight Fail: Yaw estimate error"),
+                (2, "Preflight Fail: check Airspeed Cal or Pitot"),
+                (6, "ASPD DATA GOOD"),
+                (6, "Avoidance system connected"),
+                (6, "Avoidance system regained"),
+                (6, "Avoidance system starting"),
+                (6, "Avoidance system timed out"));
+
+            Add(new uint[]
+            {
+                0x010100, 0x010101, 0x010102, 0x010103, 0x010200,
+            },
+                (2, "AUTO DISARMING AFTER LANDING"));
+
+            Add(new uint[]
+            {
+                0x010d00, 0x010d01, 0x010d02, 0x010d03, 0x010e00, 0x010e01, 0x010e02, 0x010e03,
+                0x010e04, 0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04, 0x011000, 0x011001,
+                0x011002, 0x011100, 0x011200,
+            },
+                (2, "Arm stick gesture disabled if arm switch in use\t"),
+                (2, "Compass needs calibration - Land now!\t"),
+                (2, "GNSS heading not reliable - Land now!\t"),
+                (2, "System does not support shutdown\t"),
+                (2, "Unsupported auto mode\t"),
+                (2, "Yaw Airmode requires disabling the stick arm gesture\t"),
+                (6, "Calibration: Disabling RC input\t"),
+                (6, "Calibration: Restoring RC input\t"),
+                (6, "Landing at current position\t"),
+                (6, "Returning to launch\t"));
+
+            Add(new uint[]
+            {
+                0x010301, 0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500,
+                0x010501, 0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605,
+                0x010700, 0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802,
+            },
+                (0, "CRITICAL BATTERY, LANDING AT CURRENT POSITION"),
+                (0, "CRITICAL BATTERY, LANDING FAILED"),
+                (0, "CRITICAL BATTERY, RETURNING TO LAND"),
+                (0, "CRITICAL BATTERY, RTL FAILED"),
+                (2, "Arming DENIED. Manual throttle non-zero."),
+                (2, "CRITICAL BATTERY, SHUT SYSTEM DOWN"),
+                (2, "Rejecting reposition command"));
+
+            Add(new uint[]
+            {
+                0x010000, 0x010001, 0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301,
+                0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501,
+                0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605, 0x010700,
+                0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802,
+            },
+                (2, "Arming DENIED. Preflight checks have failed."),
+                (2, "LOW BATTERY, RETURN TO LAND ADVISED"),
+                (2, "LOW BATTERY, TAKEOFF DISCOURAGED"),
+                (2, "PREFLIGHT FAIL: AIRSPEED SENSOR MISSING"),
+                (2, "onboard parameters reset"),
+                (2, "settings load ERROR"),
+                (2, "settings save error"),
+                (6, "CAL: Disabling RC IN"),
+                (6, "CAL: Re-enabling RC IN"),
+                (6, "settings loaded"));
+
+            Add(new uint[]
+            {
+                0x010900, 0x010901, 0x010902, 0x010a00, 0x010a01, 0x010a02, 0x010b00, 0x010b01,
+                0x010b02, 0x010b03,
+            },
+                (2, "Arming command rejected"),
+                (2, "Arming denied! Preflight checks have failed"),
+                (2, "Onboard parameters reset"),
+                (6, "Settings loaded"));
+
+            Add(new uint[]
+            {
+                0x010c00, 0x010c01, 0x010c02, 0x010c03,
+            },
+                (0, "Navigation failure! Land and recalibrate sensors"),
+                (2, "Arming denied! Geofence RTL requires valid home"),
+                (2, "ESCs telemetry not connected "),
+                (2, "ESCs telemetry timeout"),
+                (2, "Landed, unable to retract landing gear"),
+                (4, "parameter_rc_channel_index out of bounds"),
+                (6, "Pilot took over altitude control using sticks"),
+                (6, "Pilot took over position control using sticks"));
+
+            Add(new uint[]
+            {
+                0x010a00, 0x010a01, 0x010a02, 0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00,
+                0x010c01, 0x010c02, 0x010c03,
+            },
+                (2, "Arming denied! Not landed"),
+                (2, "Disarming denied! Not landed"));
+
+            Add(new uint[]
+            {
+                0x010b00, 0x010b01, 0x010b02, 0x010b03,
+            },
+                (0, "Critical navigation failure! Check sensor calibration"),
+                (2, "Arming denied! Throttle not centered"),
+                (2, "Arming denied! Throttle not zero"),
+                (6, "Pilot took over control using sticks"));
+
+            Add(new uint[]
+            {
+                0x010d00, 0x010d01, 0x010d02, 0x010d03,
+            },
+                (0, "Navigation failure! Land and recalibrate sensors\t"),
+                (0, "Remaining flight time low, land now!\t"),
+                (0, "Remaining flight time low, returning to land\t"),
+                (2, "Arming denied: Geofence RTL requires valid home\t"),
+                (2, "Dangerously low battery! Shutting system down\t"),
+                (2, "ESCs did not respond to arm request\t"),
+                (2, "ESCs telemetry not connected\t"),
+                (2, "ESCs telemetry timeout\t"),
+                (2, "Landing denied! Please land manually\t"),
+                (2, "Manual control lost\t"),
+                (2, "Reposition command rejected\t"),
+                (2, "Return to launch denied\t"),
+                (6, "Failsafe mode activated\t"),
+                (6, "Failsafe mode deactivated\t"),
+                (6, "Pilot took over altitude control using sticks\t"),
+                (6, "Pilot took over position control using sticks\t"));
+
+            Add(new uint[]
+            {
+                0x010604, 0x010605, 0x010700, 0x010701, 0x010702, 0x010703,
+            },
+                (2, "Arming not possible in this state"));
+
+            Add(new uint[]
+            {
+                0x010900, 0x010901, 0x010902,
+            },
+                (2, "Attitude failure detected! Enforcing failsafe"),
+                (2, "Autopilot off! Returning control to pilot"),
+                (2, "Preflight Fail: Position unknown"));
+
+            Add(new uint[]
+            {
+                0x010a00, 0x010a01, 0x010a02,
+            },
+                (2, "Autonomy off! Returned control to pilot"),
+                (2, "Preflight Fail: Altitude failure detected"),
+                (2, "Preflight Fail: Pitch failure detected"),
+                (2, "Preflight Fail: Roll failure detected"),
+                (2, "Preflight Fail: heading estimate not stable"),
+                (2, "Preflight Fail: height estimate not stable"));
+
+            Add(new uint[]
+            {
+                0x010602, 0x010603, 0x010604, 0x010605, 0x010700, 0x010701, 0x010702, 0x010703,
+                0x010800, 0x010801, 0x010802,
+            },
+                (0, "CRITICAL BATTERY, RETURN TO LAUNCH ADVISED!"),
+                (0, "DANGEROUS BATTERY LEVEL, LANDING ADVISED!"),
+                (0, "DANGEROUS BATTERY LEVEL, LANDING FAILED"),
+                (0, "DANGEROUS BATTERY LEVEL, LANDING IMMEDIATELY"),
+                (2, "Autopilot off, returned control to pilot"),
+                (2, "DANGEROUSLY LOW BATTERY, SHUT SYSTEM DOWN"),
+                (2, "PREFLIGHT FAIL: EKF NOT USING GPS"),
+                (2, "SYSTEM DOES NOT SUPPORT SHUTDOWN"),
+                (6, "Failsafe mode disabled"),
+                (6, "Failsafe mode enabled"));
+
+            Add(new uint[]
+            {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04,
+            },
+                (0, "Preflight Fail: low battery\t"),
+                (2, "Baro enabled by EKF2_HGT_REF\n"),
+                (2, "EV vertical position enabled by EKF2_HGT_REF\n"),
+                (2, "GPS enabled by EKF2_HGT_REF\n"),
+                (2, "GPS lon/lat is required for altitude fusion\n"),
+                (2, "Range enabled by EKF2_HGT_REF\n"));
+
+            Add(new uint[]
+            {
+                0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03,
+            },
+                (2, "CASA Outback Challenge rules (NAV_DLL_ACT = 4) retired"),
+                (2, "CASA Outback Challenge rules (NAV_RCL_ACT = 4) retired"),
+                (2, "ESCs did not respond to arm request"),
+                (2, "RC_MAP_TRANS_SW PARAMETER MISSING."),
+                (2, "Transition switch RC_MAP_TRANS_SW not set."),
+                (2, "USB disconnected, rebooting for flight safety"),
+                (4, "Arming denied! Already armed"));
+
+            Add(new uint[]
+            {
+                0x011200,
+            },
+                (2, "Calibration denied: not supported in SIH mode\t"),
+                (2, "ESC failure: Not all ESCs are armed. Land now!"),
+                (2, "GNSS signal jammed\t"),
+                (2, "MAVLink signing: blank key rejected"),
+                (2, "MAVLink signing: rejected while armed"),
+                (2, "Remote ID system lost\t"),
+                (2, "Traffic avoidance system lost\t"),
+                (2, "Unsupported base mode\t"),
+                (2, "Unsupported main mode\t"),
+                (4, "Blank storage, parameters reset to default\t"),
+                (4, "High ESC temperature. Reduce throttle!"),
+                (6, "MAVLink signing disabled"),
+                (6, "MAVLink signing key accepted"),
+                (6, "Manual control lost: switching to Hold\t"),
+                (6, "Traffic avoidance system regained\t"));
+
+            Add(new uint[]
+            {
+                0x010900, 0x010901, 0x010902, 0x010a00, 0x010a01, 0x010a02, 0x010b00, 0x010b01,
+                0x010b02, 0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03,
+            },
+                (2, "Dangerously low battery! Shutting system down"),
+                (2, "Error loading settings"),
+                (2, "Error saving settings"),
+                (2, "Landing denied! Please land manually"),
+                (2, "Manual control lost"),
+                (2, "Reposition command rejected"),
+                (2, "System does not support shutdown"),
+                (2, "Yaw Airmode requires the use of an Arm Switch"),
+                (6, "Calibration: Disabling RC input"),
+                (6, "Calibration: Restoring RC input"),
+                (6, "Failsafe mode activated"),
+                (6, "Failsafe mode deactivated"));
+
+            Add(new uint[]
+            {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00, 0x010f01, 0x010f02,
+                0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002, 0x011100, 0x011200,
+            },
+                (2, "Dangerously low battery! Shutting system down in 60 seconds\t"),
+                (2, "Preflight Fail: Landing gear switch set in UP position"),
+                (2, "Preflight Fail: RTL switch engaged"),
+                (2, "Preflight Fail: Vehicle is in transition state"),
+                (6, "Pilot took over using sticks\t"));
+
+            Add(new uint[]
+            {
+                0x010d00, 0x010d01, 0x010d02, 0x010d03, 0x010e00, 0x010e01, 0x010e02, 0x010e03,
+                0x010e04,
+            },
+                (2, "Disarming denied! Not landed\t"));
+
+            Add(new uint[]
+            {
+                0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002,
+                0x011100, 0x011200,
+            },
+                (2, "Disarming denied: not landed\t"),
+                (2, "EKF2_MAG_TYPE invalid, resetting to default"));
+
+            Add(new uint[]
+            {
+                0x010000, 0x010001, 0x010100, 0x010101, 0x010102, 0x010103, 0x010200,
+            },
+                (0, "CRITICAL BATTERY, LAND IMMEDIATELY"),
+                (2, "ERROR: BATTERY INIT FAIL"),
+                (2, "ERROR: BUZZER INIT FAIL"),
+                (2, "ERROR: LED INIT FAIL"),
+                (2, "Failed: This calibration requires rotation."),
+                (2, "LOW BATTERY, LOCKING ARMING DOWN"),
+                (2, "[cal] ERROR: Motion during calibration"),
+                (2, "[cal] ERROR: calibration calculation error"),
+                (2, "[cal] ERROR: failed to set offset params"),
+                (2, "[cal] ERROR: invalid orientation"),
+                (2, "[cal] ERROR: out of memory"),
+                (2, "[cal] airspeed offset update failed"),
+                (2, "[cal] airspeed offset zero failed"),
+                (2, "[cal] motion, retrying.."),
+                (2, "excess pitch angle"),
+                (2, "excess roll angle"),
+                (2, "gps fix lost"),
+                (2, "gps fix regained"),
+                (6, "[cal] Battery connected"),
+                (6, "[cal] detected motion, hold still..."),
+                (6, "[cal] detected rest position, hold still..."),
+                (6, "not enough measurements taken"));
+
+            Add(new uint[]
+            {
+                0x010000, 0x010001, 0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301,
+                0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501,
+                0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605, 0x010700,
+                0x010701, 0x010702, 0x010703,
+            },
+                (2, "Engine Failure"),
+                (2, "GPS signal noisy"),
+                (2, "PREFLIGHT FAIL: GPS RECEIVER MISSING"));
+
+            Add(new uint[]
+            {
+                0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03,
+                0x010d00, 0x010d01, 0x010d02, 0x010d03,
+            },
+                (2, "Failure: Landing gear switch set in UP position"),
+                (2, "Failure: RTL switch engaged"));
+
+            Add(new uint[]
+            {
+                0x010301, 0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500,
+                0x010501, 0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605,
+                0x010700, 0x010701, 0x010702, 0x010703,
+            },
+                (2, "GPS fix lost"),
+                (2, "GPS fix regained"));
+
+            Add(new uint[]
+            {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00, 0x010f01, 0x010f02,
+                0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002,
+            },
+                (2, "GPS reports critical jamming state\t"),
+                (2, "GPS reports multiple spoofing indicated\t"),
+                (2, "GPS reports spoofing indicated\t"));
+
+            Add(new uint[]
+            {
+                0x010501, 0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605,
+                0x010700, 0x010701, 0x010702, 0x010703,
+            },
+                (2, "INAV is deprecated. Using LPE after reboot"));
+
+            Add(new uint[]
+            {
+                0x010000, 0x010001,
+            },
+                (2, "LANDING DETECTED"),
+                (2, "TAKEOFF DETECTED"),
+                (6, "Detected radio control"),
+                (6, "[sdlog2] logging stopped"),
+                (6, "settings autosaved"));
+
+            Add(new uint[]
+            {
+                0x010501, 0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605,
+                0x010700, 0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802,
+            },
+                (2, "Landing denied, land manually"),
+                (2, "PREFLIGHT FAIL: EKF HGT ERROR"),
+                (2, "PREFLIGHT FAIL: EKF HORIZ POS ERROR"),
+                (2, "PREFLIGHT FAIL: EKF VEL ERROR"),
+                (2, "PREFLIGHT FAIL: EKF YAW ERROR"));
+
+            Add(new uint[]
+            {
+                0x010301, 0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500,
+            },
+                (2, "Landing denied, land manually."));
+
+            Add(new uint[]
+            {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00, 0x010f01, 0x010f02,
+                0x010f03, 0x010f04,
+            },
+                (2, "Navigation failure! Land and recalibrate sensors\t"),
+                (2, "OpenDroneID system lost"),
+                (2, "Preflight Fail: Avoidance system not ready"),
+                (2, "Preflight Fail: Global position required"),
+                (4, "Local position estimate has low accuracy\t"),
+                (6, "OpenDroneID system regained\t"));
+
+            Add(new uint[]
+            {
+                0x010200, 0x010301, 0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404,
+                0x010500, 0x010501, 0x010502, 0x010504, 0x010505, 0x010602, 0x010603,
+            },
+                (2, "PREFLIGHT FAIL: AIRSPEED SENSOR COMM ERROR"));
+
+            Add(new uint[]
+            {
+                0x010604, 0x010605, 0x010700, 0x010701, 0x010702, 0x010703, 0x010800, 0x010801,
+                0x010802,
+            },
+                (2, "PREFLIGHT FAIL: AIRSPEED SENSOR STUCK"),
+                (2, "PREFLIGHT FAIL: CHECK AIRSPEED CAL OR PITOT"));
+
+            Add(new uint[]
+            {
+                0x010700, 0x010800, 0x010801, 0x010802,
+            },
+                (2, "PREFLIGHT FAIL: EKF HIGH IMU ACCEL BIAS"),
+                (2, "PREFLIGHT FAIL: EKF HIGH IMU GYRO BIAS"));
+
+            Add(new uint[]
+            {
+                0x010700, 0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802,
+            },
+                (2, "PREFLIGHT FAIL: EKF INTERNAL CHECKS"),
+                (2, "PREFLIGHT FAIL: GPS QUALITY POOR"));
+
+            Add(new uint[]
+            {
+                0x010602, 0x010603, 0x010604, 0x010605,
+            },
+                (2, "PREFLIGHT FAIL: GPS QUALITY CHECKS"));
+
+            Add(new uint[]
+            {
+                0x010501, 0x010502, 0x010504, 0x010505, 0x010602, 0x010603,
+            },
+                (2, "PREFLIGHT FAIL: HIGH AIRSPEED, CHECK CALIBRATION"));
+
+            Add(new uint[]
+            {
+                0x010900, 0x010901, 0x010902, 0x010a00, 0x010a01,
+            },
+                (2, "Preflight Fail: High Accelerometer Bias"),
+                (2, "Preflight Fail: High Gyro Bias"));
+
+            Add(new uint[]
+            {
+                0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301, 0x010303, 0x010304,
+                0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501, 0x010502, 0x010504,
+                0x010505, 0x010602, 0x010603, 0x010604, 0x010605, 0x010700, 0x010701, 0x010702,
+                0x010703, 0x010800, 0x010801, 0x010802, 0x010900, 0x010901, 0x010902, 0x010a00,
+                0x010a01, 0x010a02, 0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00, 0x010c01,
+                0x010c02, 0x010c03, 0x010d00, 0x010d01, 0x010d02, 0x010d03,
+            },
+                (2, "RC calibration check failed"));
+
+            Add(new uint[]
+            {
+                0x010000, 0x010001, 0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301,
+                0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501,
+                0x010502, 0x010504, 0x010505, 0x010602, 0x010603,
+            },
+                (2, "REJECTING component arm cmd"),
+                (2, "main state transition denied"),
+                (6, "ARMED by RC"),
+                (6, "DISARMED by RC"),
+                (6, "DISARMED by safety switch"));
+
+            Add(new uint[]
+            {
+                0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301, 0x010303, 0x010304,
+                0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501, 0x010502, 0x010504,
+                0x010505, 0x010602, 0x010603, 0x010604, 0x010605, 0x010700, 0x010701, 0x010702,
+                0x010703, 0x010800, 0x010801, 0x010802,
+            },
+                (2, "Rejecting arming cmd"));
+
+            Add(new uint[]
+            {
+                0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301, 0x010303, 0x010304,
+            },
+                (2, "Rejecting mode switch cmd"),
+                (6, "LANDING DETECTED"),
+                (6, "TAKEOFF DETECTED"));
+
+            Add(new uint[]
+            {
+                0x010501, 0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605,
+                0x010700, 0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802, 0x010900,
+                0x010901, 0x010902, 0x010a00, 0x010a01, 0x010a02, 0x010b00, 0x010b01, 0x010b02,
+                0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03,
+            },
+                (2, "Return to launch denied"),
+                (6, "Returning to launch"));
+
+            Add(new uint[]
+            {
+                0x010604, 0x010605, 0x010700, 0x010701, 0x010702, 0x010703, 0x010800, 0x010801,
+                0x010802, 0x010900, 0x010901, 0x010902, 0x010a00, 0x010a01, 0x010a02, 0x010b00,
+                0x010b01, 0x010b02, 0x010b03,
+            },
+                (2, "Switching to this mode is currently not possible"));
+
+            Add(new uint[]
+            {
+                0x010000, 0x010001, 0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301,
+                0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501,
+                0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605, 0x010700,
+                0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802, 0x010900, 0x010901,
+                0x010902, 0x010a00, 0x010a01, 0x010a02, 0x010b00, 0x010b01, 0x010b02, 0x010b03,
+                0x010c00, 0x010c01, 0x010c02, 0x010c03,
+            },
+                (2, "TRIM: PARAM SET FAIL"),
+                (2, "no inputs, aborting"),
+                (6, "trim cal done"));
+
+            Add(new uint[]
+            {
+                0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301, 0x010303, 0x010304,
+                0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501, 0x010502, 0x010504,
+                0x010505, 0x010602, 0x010603, 0x010604, 0x010605, 0x010700, 0x010701, 0x010702,
+                0x010703, 0x010800, 0x010801, 0x010802, 0x010900, 0x010901, 0x010902, 0x010a00,
+                0x010a01, 0x010a02,
+            },
+                (2, "USB disconnected, rebooting."));
+
+            Add(new uint[]
+            {
+                0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301, 0x010303, 0x010304,
+                0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501, 0x010502, 0x010504,
+                0x010505, 0x010602, 0x010603, 0x010604, 0x010605, 0x010700, 0x010701, 0x010702,
+                0x010703, 0x010800, 0x010801, 0x010802, 0x010900, 0x010901, 0x010902, 0x010a00,
+                0x010a01, 0x010a02, 0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00, 0x010c01,
+                0x010c02, 0x010c03,
+            },
+                (2, "Unsupported auto mode"));
+
+            Add(new uint[]
+            {
+                0x010000, 0x010001, 0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301,
+                0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501,
+                0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605, 0x010700,
+                0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802, 0x010900, 0x010901,
+                0x010902,
+            },
+                (2, "WARNING: SYSTEM BOOT INCOMPLETE. CHECK CONFIG."));
+
+            Add(new uint[]
+            {
+                0x010000, 0x010001, 0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301,
+                0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501,
+                0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605, 0x010700,
+                0x010701, 0x010702,
+            },
+                (2, "baro failed"),
+                (2, "baro healthy"));
+
+            Add(new uint[]
+            {
+                0x010000, 0x010001, 0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301,
+                0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501,
+                0x010502, 0x010504, 0x010505,
+            },
+                (2, "failsafe mode off"),
+                (2, "failsafe mode on"),
+                (2, "param reset error"));
+
+            Add(new uint[]
+            {
+                0x010700, 0x010701, 0x010702, 0x010703,
+            },
+                (2, "reading mission state failed"));
+
+            Add(new uint[]
+            {
+                0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301, 0x010303, 0x010304,
+                0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501, 0x010502, 0x010504,
+                0x010505,
+            },
+                (2, "settings auto save error"));
+
+            Add(new uint[]
+            {
+                0x010301, 0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500,
+                0x010501, 0x010502, 0x010504, 0x010505,
+            },
+                (0, "CRITICAL BATTERY, LANDING ADVISED!"),
+                (6, "Taking off"));
+
+            Add(new uint[]
+            {
+                0x011001,
+            },
+                (0, "Critical battery\t"),
+                (0, "Emergency battery level\t"),
+                (0, "Low battery\t"));
+
+            Add(new uint[]
+            {
+                0x010f01, 0x010f02, 0x010f03,
+            },
+                (0, "Low battery level\t"));
+
+            Add(new uint[]
+            {
+                0x010301, 0x010303, 0x010304,
+            },
+                (6, "FREEFALL DETECTED"));
+
+            Add(new uint[]
+            {
+                0x010301, 0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500,
+                0x010501, 0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605,
+                0x010700, 0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802, 0x010900,
+                0x010901, 0x010902, 0x010a00, 0x010a01, 0x010a02, 0x010b00, 0x010b01, 0x010b02,
+                0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03,
+            },
+                (6, "Landing at current position"));
+
+            Add(new uint[]
+            {
+                0x010d00, 0x010d01, 0x010d02, 0x010d03, 0x010e00, 0x010e01, 0x010e02, 0x010e03,
+                0x010e04, 0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04, 0x011000, 0x011001,
+                0x011002,
+            },
+                (6, "Landing detected\t"),
+                (6, "Takeoff detected\t"));
+
+            Add(new uint[]
+            {
+                0x010200,
+            },
+                (6, "[blackbox] recording stopped"));
+
+            Add(new uint[]
+            {
+                0x010100, 0x010101, 0x010102, 0x010103,
+            },
+                (6, "[log] logging stopped"));
+
             return result;
 
             void Add(uint[] tags, params (byte Severity, string Raw)[] notices)

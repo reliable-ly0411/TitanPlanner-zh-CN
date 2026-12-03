@@ -1512,6 +1512,60 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void Px4HistoricalFixedCivilianNoticesRetainSourceSpellingAndFullFrames()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const string airspeed = "PREFLIGHT FAIL: AIRSPEED SENSOR MISSING";
+            const string settings = "settings loaded";
+            const string retired = "CASA Outback Challenge rules (NAV_DLL_ACT = 4) retired";
+            const string landing = "Landing detected	";
+            using (var replay = new Replay(mavlink1: true))
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0,
+                    hash: new byte[] { 0x6b, 0x27, 0x63, 0x7f, 0x67, 0x35, 0x1d, 0x40 });
+                replay.Status(airspeed, critical, 0);
+                replay.Status(settings, info, 0);
+                replay.Status(airspeed, info, 0);
+                replay.Status("Continue mission cmd", critical, 0);
+                Assert.AreEqual("预检失败：缺少空速传感器", replay.Suffix(0));
+                Assert.AreEqual("设置已加载", replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+                Assert.IsNull(replay.Suffix(3));
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010b00ff,
+                    hash: new byte[] { 0, 0, 0, 0xa9, 0x03, 0x09, 0xdb, 0x71 });
+                replay.Status(retired.Substring(0, 50), critical, 100);
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                Assert.AreEqual(0, state.messages.Count);
+                replay.CompleteStatusText(retired, critical, 101);
+                replay.Status("Error loading settings", critical, 102);
+                replay.Status(airspeed, critical, 103);
+                Assert.AreEqual("CASA Outback Challenge 规则（NAV_DLL_ACT = 4）已停用", replay.Suffix(0));
+                Assert.AreEqual("加载设置失败", replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+                CollectionAssert.AreEqual(new[] { retired, "Error loading settings", airspeed },
+                    state.messages.Select(row => row.message).ToArray());
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0x010e00ff,
+                    hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 });
+                replay.Status(landing, info, 1);
+                replay.Status(landing.TrimEnd(), info, 2);
+                Assert.AreEqual("检测到着陆", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                replay.Status(landing, info, 3, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+        }
+
+        [TestMethod]
         public void Px4EarlierReleaseSensorAndStorageDiagnosticsStayListOnly()
         {
             const string sd = "Preflight Fail: Missing FMU SD Card";
