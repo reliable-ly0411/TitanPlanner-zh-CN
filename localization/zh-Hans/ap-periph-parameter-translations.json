@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "locale": "zh-CN",
+  "license": "GPL-3.0-or-later",
+  "translations": [
+    {
+      "family": "AP_Periph",
+      "parameter": "INS_GYR_ID",
+      "field": "Description",
+      "versions": [
+        "4.7.3"
+      ],
+      "englishSha256": "4099f4165d90dedaab631952345beba940e642b8feb1b52034f3a8b1f4b1cc71",
+      "recordSha256": "030dfc2a5481c1c5e3cef940686d193fbe6244133b7c7dd1053f6ec1db7e580a",
+      "english": "Gyro sensor ID, taking into account its type, bus and instance",
+      "chinese": "陀螺仪传感器的设备编号，由类型、总线和实例共同确定。"
+    },
+    {
+      "family": "AP_Periph",
+      "parameter": "INS_ACC_ID",
+      "field": "Description",
+      "versions": [
+        "4.7.3"
+      ],
+      "englishSha256": "5e1c0b203b6426981579e0b6aad22eedc0217702ce5f37a20a1688b7b032106f",
+      "recordSha256": "d21016b6f6d421c430ee102c4af4d6fbcedab00044c7d309537a6150ed8de7cc",
+      "english": "Accelerometer sensor ID, taking into account its type, bus and instance",
+      "chinese": "加速度计传感器的设备编号，由类型、总线和实例共同确定。"
+    }
+  ]
+}

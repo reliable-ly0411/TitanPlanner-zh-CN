@@ -21,6 +21,7 @@
 
   <Import Project="ParameterDescriptionResources.targets" />
   <ItemGroup>
+    <EmbeddedResource Include="../../localization/parameters/ap-periph-cubenode.zh-CN.xml" LogicalName="MissionPlanner.Utilities.ParameterDescriptions.ap-periph.xml" WithCulture="false" />
     <EmbeddedResource Include="../../localization/parameters/px4-sd-logging.zh-CN.xml" LogicalName="MissionPlanner.Utilities.ParameterDescriptions.px4.xml" WithCulture="false" />
   </ItemGroup>
 
