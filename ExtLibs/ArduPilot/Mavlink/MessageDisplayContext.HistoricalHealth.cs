@@ -1199,6 +1199,162 @@ namespace MissionPlanner
                 (2, "REJECT POSITION CONTROL"),
                 (2, "REJECT STABILIZED"));
 
+            // Display-only ordinary navigation and failsafe status from fixed PX4 release senders.
+            Add(new uint[]
+            {
+                0x010000, 0x010001, 0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301,
+                0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501,
+                0x010502, 0x010504, 0x010505, 0x010602, 0x010603,
+            },
+                (2, "Continue mission cmd"),
+                (2, "Pause mission cmd"));
+
+            Add(new uint[]
+            {
+                0x010000, 0x010001, 0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301,
+                0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501,
+                0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605, 0x010700,
+                0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802,
+            },
+                (2, "DL and GPS lost: flight termination"),
+                (2, "Geofence violation: flight termination"),
+                (2, "RC and GPS lost: flight termination"));
+
+            Add(new uint[]
+            {
+                0x010000, 0x010001, 0x010100, 0x010101, 0x010102, 0x010103, 0x010200, 0x010301,
+                0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500, 0x010501,
+                0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605, 0x010700,
+                0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802, 0x010900, 0x010901,
+                0x010902, 0x010a00, 0x010a01, 0x010a02, 0x010b00, 0x010b01, 0x010b02, 0x010b03,
+                0x010c00, 0x010c01, 0x010c02, 0x010c03,
+            },
+                (2, "Flight termination active"));
+
+            Add(new uint[]
+            {
+                0x010200, 0x010301, 0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404,
+                0x010500, 0x010501, 0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604,
+                0x010605, 0x010700, 0x010701, 0x010702, 0x010703,
+            },
+                (2, "mission cannot be completed"));
+
+            Add(new uint[]
+            {
+                0x010301, 0x010303, 0x010304, 0x010401, 0x010402, 0x010403, 0x010404, 0x010500,
+                0x010501, 0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605,
+                0x010700, 0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802,
+            },
+                (2, "Takeoff denied, disarm and re-try"));
+
+            Add(new uint[]
+            {
+                0x010501, 0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605,
+                0x010700, 0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802,
+            },
+                (2, "Mission start denied, no valid mission"));
+
+            Add(new uint[]
+            {
+                0x010501, 0x010502, 0x010504, 0x010505, 0x010602, 0x010603, 0x010604, 0x010605,
+                0x010700, 0x010701, 0x010702, 0x010703, 0x010800, 0x010801, 0x010802, 0x010900,
+                0x010901, 0x010902, 0x010a00, 0x010a01, 0x010a02, 0x010b00, 0x010b01, 0x010b02,
+                0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03,
+            },
+                (2, "Mission start denied"));
+
+            Add(new uint[]
+            {
+                0x010604, 0x010605, 0x010700, 0x010701, 0x010702, 0x010703, 0x010800, 0x010801,
+                0x010802,
+            },
+                (2, "Planned mission fails check. Please upload again."));
+
+            Add(new uint[]
+            {
+                0x010800, 0x010801, 0x010802,
+            },
+                (2, "Precision landing denied, land manually"));
+
+            Add(new uint[]
+            {
+                0x010800, 0x010801, 0x010802, 0x010900, 0x010901, 0x010902, 0x010a00, 0x010a01,
+                0x010a02, 0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00, 0x010c01, 0x010c02,
+                0x010c03,
+            },
+                (2, "Mission cannot be completed"),
+                (6, "Precision landing"));
+
+            Add(new uint[]
+            {
+                0x010900, 0x010901, 0x010902, 0x010a00, 0x010a01, 0x010a02,
+            },
+                (2, "Avoidance system rejected"));
+
+            Add(new uint[]
+            {
+                0x010900, 0x010901, 0x010902, 0x010a00, 0x010a01, 0x010a02, 0x010b00, 0x010b01,
+                0x010b02, 0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03,
+            },
+                (2, "Geofence violation! Flight terminated"),
+                (2, "Mission start denied! No valid mission"),
+                (2, "Precision landing denied! Please land manually"),
+                (2, "Takeoff denied! Please disarm and retry"));
+
+            Add(new uint[]
+            {
+                0x010a00, 0x010a01, 0x010a02,
+            },
+                (2, "Critical failure detected: terminate flight"));
+
+            Add(new uint[]
+            {
+                0x010b00, 0x010b01, 0x010b02, 0x010b03, 0x010c00, 0x010c01, 0x010c02, 0x010c03,
+            },
+                (0, "Critical failure detected: lockdown"),
+                (0, "Critical failure detected: terminate flight"));
+
+            Add(new uint[]
+            {
+                0x010d00, 0x010d01, 0x010d02, 0x010d03,
+            },
+                (2, "Flight termination active\t"),
+                (2, "GPS failure: Flight terminated\t"),
+                (2, "Geofence violation! Flight terminated\t"),
+                (2, "Mission cannot be completed\t"),
+                (2, "Mission start denied\t"),
+                (2, "Precision landing denied! Please land manually\t"),
+                (2, "Takeoff denied! Please disarm and retry\t"),
+                (2, "VTOL Takeoff denied! Please disarm and retry"),
+                (0, "Critical failure detected: lockdown\t"),
+                (0, "Critical failure detected: terminate flight\t"));
+
+            Add(new uint[]
+            {
+                0x010d00, 0x010d01, 0x010d02, 0x010d03, 0x010e00, 0x010e01, 0x010e02, 0x010e03,
+                0x010e04, 0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04, 0x011000, 0x011001,
+                0x011002, 0x011100, 0x011200,
+            },
+                (2, "Mission start denied! No valid mission\t"),
+                (2, "Orbit command rejected"),
+                (6, "Precision landing\t"));
+
+            Add(new uint[]
+            {
+                0x010e00, 0x010e01, 0x010e02, 0x010e03, 0x010e04, 0x010f00, 0x010f01, 0x010f02,
+                0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002, 0x011100, 0x011200,
+            },
+                (2, "Preflight Fail: Flight termination active"));
+
+            Add(new uint[]
+            {
+                0x010f00, 0x010f01, 0x010f02, 0x010f03, 0x010f04, 0x011000, 0x011001, 0x011002,
+                0x011100, 0x011200,
+            },
+                (2, "Figure 8 command not supported."),
+                (2, "Figure 8 command only available for fixed wing and vtol vehicles."),
+                (2, "Figure 8 command rejected, Only available in fixed wing mode."));
+
             return result;
 
             void Add(uint[] tags, params (byte Severity, string Raw)[] notices)

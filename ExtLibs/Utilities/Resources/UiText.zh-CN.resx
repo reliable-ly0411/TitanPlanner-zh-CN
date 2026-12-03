@@ -4846,6 +4846,10 @@
     <value>避障系统连接已恢复</value>
     <comment>"Avoidance system regained"</comment>
   </data>
+  <data name="43331c131192d25dd25aa9491c9926a88b00e7b6df9f4d5706254fe6a0942f8f" xml:space="preserve">
+    <value>避障系统已被拒绝</value>
+    <comment>"Avoidance system rejected"</comment>
+  </data>
   <data name="d6834a5d0edccaec869732e85261446d2344bcd2d1c321b8661e092c6b7e561b" xml:space="preserve">
     <value>避障系统正在启动</value>
     <comment>"Avoidance system starting"</comment>
@@ -6945,6 +6949,10 @@
     <value>继续</value>
     <comment>"Continue"</comment>
   </data>
+  <data name="1b53255f4e6141d4822451ce627ccf2b8bb46570119e53d567d41c76b5f9b5e1" xml:space="preserve">
+    <value>继续航线指令</value>
+    <comment>"Continue mission cmd"</comment>
+  </data>
   <data name="32d7e82082479b8cb546187ff0af11e4915e4d17bc28e02dca7425288b79badd" xml:space="preserve">
     <value>控制</value>
     <comment>"Control"</comment>
@@ -7393,6 +7401,22 @@ Ctrl+O 从文件加载</value>
     <value>电池电量极低</value>
     <comment>"Critical battery\t"</comment>
   </data>
+  <data name="3322b57fb7b2c659a0b916dbffc78f38bf16425a16a30493b72cd8ac531a5c96" xml:space="preserve">
+    <value>检测到严重故障：进入锁定保护</value>
+    <comment>"Critical failure detected: lockdown"</comment>
+  </data>
+  <data name="aea106aba4b38dd2b3164d939a62a08506240a8c0f6de6514738266c39fd2cf4" xml:space="preserve">
+    <value>检测到严重故障：进入锁定保护</value>
+    <comment>"Critical failure detected: lockdown\t"</comment>
+  </data>
+  <data name="c2c50a5642d769a821fd44a7bc418ea080e8f51fcae56960348196e7c7c9631c" xml:space="preserve">
+    <value>检测到严重故障：终止飞行</value>
+    <comment>"Critical failure detected: terminate flight"</comment>
+  </data>
+  <data name="2354ac5ae550872b1418e7a3b34f069b9222fa76d32c5f43e82780fd2d36cee6" xml:space="preserve">
+    <value>检测到严重故障：终止飞行</value>
+    <comment>"Critical failure detected: terminate flight\t"</comment>
+  </data>
   <data name="0a842fa54540b5a24e49ee48b3d854f7b97a1a55770be961b58481c98a071aa6" xml:space="preserve">
     <value>严重导航故障，请检查传感器校准</value>
     <comment>"Critical navigation failure! Check sensor calibration"</comment>
@@ -7568,6 +7592,10 @@ Ctrl+O 从文件加载</value>
   <data name="53fdf5ad0c6c32bd3365faa765416c4a792c66d20caffd47e04adc4d9b8704cf" xml:space="preserve">
     <value>上锁原因：模式设置命令</value>
     <comment>"DISARMED by set mode command"</comment>
+  </data>
+  <data name="7a0bb2c50f098a71412e09a8166d82fb1dde5d23bb9600f9aaf4a232b3443258" xml:space="preserve">
+    <value>数据链路和 GPS 均丢失：终止飞行</value>
+    <comment>"DL and GPS lost: flight termination"</comment>
   </data>
   <data name="e9b7b48829a9d0e29d4baa1013fd5427127671ea58b2394b16eada11368e004f" xml:space="preserve">
     <value>无法写入 DO JUMP 航点</value>
@@ -10388,6 +10416,10 @@ Ctrl+O 从文件加载</value>
     <value>八字飞行命令仅适用于固定翼和 VTOL 飞行器</value>
     <comment>"Figure 8 command only available for fixed wing and vtol vehicles."</comment>
   </data>
+  <data name="172fab06b99d5f29985283529068b0a4e29a4ddab6943ed497e0b5dc16df18a5" xml:space="preserve">
+    <value>八字航线指令已被拒绝，仅可在固定翼模式下使用。</value>
+    <comment>"Figure 8 command rejected, Only available in fixed wing mode."</comment>
+  </data>
   <data name="50009ce1da4d15e1c4a04024df691eed5f0d598e2c4c67092f205366d0adf99e" xml:space="preserve">
     <value>文件</value>
     <comment>"File"</comment>
@@ -10848,6 +10880,14 @@ Ctrl+O 从文件加载</value>
   <data name="cf8ad8154bac8fdbb41cc4d835c1e7973e651716dd51449aef46a14e2dab4ddd" xml:space="preserve">
     <value>飞行计划更新被拒绝</value>
     <comment>"Flight plan update rejected"</comment>
+  </data>
+  <data name="9fdec7f0b9a08d3c7874348fd6d603d1d0bbda6f3ad21ef61e9e5e7af450456f" xml:space="preserve">
+    <value>飞行终止功能已激活</value>
+    <comment>"Flight termination active"</comment>
+  </data>
+  <data name="9362da3cd42d7c376e2515ac4a3c340dae39c1fd2a924f5306fa78fcd62b16a9" xml:space="preserve">
+    <value>飞行终止功能已激活</value>
+    <comment>"Flight termination active\t"</comment>
   </data>
   <data name="8f5db72113b195a7bd38702154c27f07961dcdbdf38a675cba748d9b04bd7a73" xml:space="preserve">
     <value>航班标识</value>
@@ -11509,6 +11549,10 @@ Ctrl+O 从文件加载</value>
     <value>EKF2_HGT_REF 已启用 GPS</value>
     <comment>"GPS enabled by EKF2_HGT_REF\n"</comment>
   </data>
+  <data name="3847941b2a79b4c44454ff74771728abe0fdd0f5ea3591591e53b9ee2b8e5197" xml:space="preserve">
+    <value>GPS 故障：飞行已终止</value>
+    <comment>"GPS failure: Flight terminated\t"</comment>
+  </data>
   <data name="6e6babf9cccdc923d200e46d700468238c363638af84f442a68afc4b9c8b5e7c" xml:space="preserve">
     <value>GPS 定位已丢失</value>
     <comment>"GPS fix lost"</comment>
@@ -11924,6 +11968,18 @@ Ctrl+O 从文件加载</value>
   <data name="8f2b3623b671f224f060b64d43b2d2a1c000df7ba6e27346fe67b85a8c25fbe6" xml:space="preserve">
     <value>航点 {0} 超出地理围栏</value>
     <comment>"Geofence violation for waypoint {0}\t"</comment>
+  </data>
+  <data name="c84b2e98b3544032f55a84a68d83bf034c5256503f5cd021c07c2a0c831e7bea" xml:space="preserve">
+    <value>违反地理围栏限制！飞行已终止</value>
+    <comment>"Geofence violation! Flight terminated"</comment>
+  </data>
+  <data name="e0ffab4c3b62f5c6219b9f41653625c1f5e46fd2901c7d422c626fd64ba2a732" xml:space="preserve">
+    <value>违反地理围栏限制！飞行已终止</value>
+    <comment>"Geofence violation! Flight terminated\t"</comment>
+  </data>
+  <data name="a46e8ee3684c27c50c948d98f4c9c185a5a08df32452f66f4921166fa94f48e3" xml:space="preserve">
+    <value>违反地理围栏限制：终止飞行</value>
+    <comment>"Geofence violation: flight termination"</comment>
   </data>
   <data name="25eb7ea64ab60acdeaa89aebad8b425be88fb4e8f7a91b678029a777dc96c920" xml:space="preserve">
     <value>围栏：正在接近边界或已超出围栏</value>
@@ -16450,6 +16506,10 @@ Ctrl+O 从文件加载</value>
     <value>任务样式编辑器</value>
     <comment>"Mission Style Editor"</comment>
   </data>
+  <data name="8f4a91a117882225532dc6f3d7cb6231db05a16eb2cb3885c3af00573ad4e45b" xml:space="preserve">
+    <value>无法完成任务</value>
+    <comment>"Mission cannot be completed"</comment>
+  </data>
   <data name="ad73ada3ea4bb4e3c74784f9f143d75704bceed6845c265802ffd1d62b07b61f" xml:space="preserve">
     <value>无法完成任务</value>
     <comment>"Mission cannot be completed\t"</comment>
@@ -17538,9 +17598,25 @@ Ctrl+O 从文件加载</value>
     <value>任务被拒绝：第一项为着陆</value>
     <comment>"Mission rejected: starts with landing\t"</comment>
   </data>
+  <data name="ee7a7be8c1299968be3ea31c4f7283f79a15ccb87893c1640099bfdea499002f" xml:space="preserve">
+    <value>航线启动被拒绝</value>
+    <comment>"Mission start denied"</comment>
+  </data>
+  <data name="5a7946e2dcf666e83b9eccd73f6b31dfd460ba8bfdae6612c3f8e500edecb3ae" xml:space="preserve">
+    <value>航线启动被拒绝</value>
+    <comment>"Mission start denied\t"</comment>
+  </data>
+  <data name="ed435faca4b12fa4ec5926e88ad92270d6c6afd34d7f9e115fd8f9983cab487f" xml:space="preserve">
+    <value>拒绝启动任务：没有有效任务</value>
+    <comment>"Mission start denied! No valid mission"</comment>
+  </data>
   <data name="fcb7e288707631dd2830521f071cf1c42e8c709cefb097b81882d25f83e77a9c" xml:space="preserve">
     <value>拒绝启动任务：没有有效任务</value>
     <comment>"Mission start denied! No valid mission\t"</comment>
+  </data>
+  <data name="07e66cc084c7ab227a3a7840b31a616de5ece7e7c0f541316be1592efff909e3" xml:space="preserve">
+    <value>航线启动被拒绝，没有有效航线</value>
+    <comment>"Mission start denied, no valid mission"</comment>
   </data>
   <data name="e8963513b3abd95633698b4c268c8f2645a032b7328b7976eae031327a0bf5a3" xml:space="preserve">
     <value>任务存储：无法读取，类型 {0}</value>
@@ -21501,6 +21577,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
     <value>暂停流式日志记录</value>
     <comment>"Pause Stream Logging"</comment>
   </data>
+  <data name="fa2cca20877af3caf4da01d66b3eaeb2f756ada99ef912009177c364a796a94b" xml:space="preserve">
+    <value>暂停航线指令</value>
+    <comment>"Pause mission cmd"</comment>
+  </data>
   <data name="99733344956dde482674bdb7ee44a5a2f203569c8a0a5c7a10284f97cd5d65c8" xml:space="preserve">
     <value>载荷</value>
     <comment>"Payload"</comment>
@@ -21685,6 +21765,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
   <data name="9fa8ceed3f268d286a5f4976646a710534994fe1fef58ac1658e0101f7161eef" xml:space="preserve">
     <value>规划返航点位置</value>
     <comment>"Planned home location"</comment>
+  </data>
+  <data name="f4b7057100583c2691448a526d1fe738286b2442ce65bcb94fb6b6b76e943c3e" xml:space="preserve">
+    <value>规划的航线未通过检查，请重新上传。</value>
+    <comment>"Planned mission fails check. Please upload again."</comment>
   </data>
   <data name="38581d183b73c1b89348ca0ef634a845c156caeffda7c998557f3fa5f7d94bcc" xml:space="preserve">
     <value>规划器</value>
@@ -24155,9 +24239,25 @@ VLAN 标记</value>
     <value>启用精确悬停</value>
     <comment>"PrecLoiter Enable"</comment>
   </data>
+  <data name="ae3ac8fe021e3d3710ef73d8af7dd3c3e73add45d47a8382e8440f7d39b43818" xml:space="preserve">
+    <value>正在精确着陆</value>
+    <comment>"Precision landing"</comment>
+  </data>
   <data name="bf60c403d76109723f8c7b8f20a1a2567711dd033f9ff344c26cf621646c5228" xml:space="preserve">
     <value>正在精确着陆</value>
     <comment>"Precision landing\t"</comment>
+  </data>
+  <data name="ea3803f39af05b2270996ed5cbe366d603525f8077aabef1ddc7d440d5093d91" xml:space="preserve">
+    <value>精确着陆被拒绝！请手动着陆</value>
+    <comment>"Precision landing denied! Please land manually"</comment>
+  </data>
+  <data name="bb8b00fe999a39dc66a636309942731ca1b0b66a662b1ed2f7784ed03262227c" xml:space="preserve">
+    <value>精确着陆被拒绝！请手动着陆</value>
+    <comment>"Precision landing denied! Please land manually\t"</comment>
+  </data>
+  <data name="65e2344caf156b2c6df613798d85971d7dcc8912f1d02db008f2d263a60707e6" xml:space="preserve">
+    <value>精确着陆被拒绝，请手动着陆</value>
+    <comment>"Precision landing denied, land manually"</comment>
   </data>
   <data name="c76bca618f65ebf045725dd374be131034f843e72527929de9713f0acb05c7f0" xml:space="preserve">
     <value>精度：</value>
@@ -25662,6 +25762,10 @@ VLAN 标记</value>
   <data name="ec23546f08464be0f7b861f2c6f31d328954e31823c8bf0f47047655c4e3284e" xml:space="preserve">
     <value>遥控短时失联保护：已切换至 {0}</value>
     <comment>"RC Short Failsafe: switched to {0}"</comment>
+  </data>
+  <data name="e89896aa6ac26658a0f3767a57d2d9f09430c2adba6fd695f3459239d7c40885" xml:space="preserve">
+    <value>遥控信号和 GPS 均丢失：终止飞行</value>
+    <comment>"RC and GPS lost: flight termination"</comment>
   </data>
   <data name="bf88d82912003d41e1cd5a2c226a92a7690794e286ef88d032cc727c453a4dde" xml:space="preserve">
     <value>遥控校准检查未通过</value>
@@ -30371,6 +30475,18 @@ Acc：当前测定位置的精度
     <value>起飞完成，距离 {0}</value>
     <comment>"Takeoff complete dist={0}"</comment>
   </data>
+  <data name="a1526809ce3c1de71706f71a0641e68c8918c7bf302e3fdb649e6ca06382d2dc" xml:space="preserve">
+    <value>起飞被拒绝！请先上锁再重试</value>
+    <comment>"Takeoff denied! Please disarm and retry"</comment>
+  </data>
+  <data name="925768cebb39efcd18e372eafb57e5e4e784bb20da5a1667c5c194a10b422960" xml:space="preserve">
+    <value>起飞被拒绝！请先上锁再重试</value>
+    <comment>"Takeoff denied! Please disarm and retry\t"</comment>
+  </data>
+  <data name="1e4f0a29980354f2ba07ffd2bce80da0b549ae19b3864150a0c17e2389944816" xml:space="preserve">
+    <value>起飞被拒绝，请先上锁再重试</value>
+    <comment>"Takeoff denied, disarm and re-try"</comment>
+  </data>
   <data name="e45748ad48f96a2ca275da0f5b51f485812c2a086533ecd785897b46780c1955" xml:space="preserve">
     <value>检测到起飞</value>
     <comment>"Takeoff detected"</comment>
@@ -32282,6 +32398,10 @@ Acc：当前测定位置的精度
   <data name="9ded398015f564d8c57a8e1eb1995d6da85abf0b45c642f107b1d14743df69ed" xml:space="preserve">
     <value>VTOL 进入定位阶段 1，距离 d={0}</value>
     <comment>"VTOL Position1 d={0}"</comment>
+  </data>
+  <data name="dcf210d54ff0c23e983fe0a8d6d0ac0453ceee55d6bcd93a8d6d15426717e4ce" xml:space="preserve">
+    <value>垂直起飞被拒绝！请先上锁再重试</value>
+    <comment>"VTOL Takeoff denied! Please disarm and retry"</comment>
   </data>
   <data name="702b85669448d967caedde64f11b233e4a82e247908e00f07bea4b3a77698e7e" xml:space="preserve">
     <value>VTOL 空中减速：地速 {0}，距离 {1}，停止距离 {2}，对地高度 {3}</value>
@@ -34603,6 +34723,10 @@ http://www.magnetic-declination.com/</value>
   <data name="8a6f5df53c00e11c78bf781da8a53943d820937ffbb46803aa973c63bc87fd8a" xml:space="preserve">
     <value>镜像 Mission Planner 接收到的 MAVLink 数据流</value>
     <comment>"mirrors the mavlink stream received by mp"</comment>
+  </data>
+  <data name="91bd7afc74e235867383dbd8be72fd883228da9c2724366494bee40760ae1fd5" xml:space="preserve">
+    <value>无法完成航线</value>
+    <comment>"mission cannot be completed"</comment>
   </data>
   <data name="795ca609df29ef855dc83f7dfcfd99469d083570056df8f3be7d8b8595346b14" xml:space="preserve">
     <value>修改气压高度的参考高度</value>

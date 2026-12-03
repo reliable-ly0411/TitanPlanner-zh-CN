@@ -1691,7 +1691,7 @@ namespace MissionPlannerTests.Utilities
                 Assert.AreEqual("预检失败：缺少空速传感器", replay.Suffix(0));
                 Assert.AreEqual("设置已加载", replay.Suffix(1));
                 Assert.IsNull(replay.Suffix(2));
-                Assert.IsNull(replay.Suffix(3));
+                Assert.AreEqual("继续航线指令", replay.Suffix(3));
             }
 
             using (var replay = new Replay())
@@ -1722,6 +1722,40 @@ namespace MissionPlannerTests.Utilities
                 Assert.IsNull(replay.Suffix(1));
                 replay.Status(landing, info, 3, component: 42);
                 Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+        }
+
+        [TestMethod]
+        public void Px4CivilianNavigationStatusPreservesRawSeverityAndSourceFallback()
+        {
+            const string failure = "Critical failure detected: lockdown\t";
+            const string denied = "Takeoff denied! Please disarm and retry\t";
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010d03ff,
+                    hash: new byte[] { 0, 0, 0, 0xd7, 0xa0, 0xb2, 0x8a, 0x1c });
+                replay.Status(failure, MAV_SEVERITY.EMERGENCY, 1);
+                replay.Status(failure, MAV_SEVERITY.CRITICAL, 2);
+                replay.Status(failure.TrimEnd(), MAV_SEVERITY.EMERGENCY, 3);
+                replay.Status(denied, MAV_SEVERITY.CRITICAL, 4);
+                Assert.AreEqual("检测到严重故障：进入锁定保护", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+                Assert.AreEqual("起飞被拒绝！请先上锁再重试", replay.Suffix(3));
+                var state = replay.Receiver.MAVlist[1, 1].cs;
+                CollectionAssert.AreEqual(new[] { failure, failure, failure.TrimEnd(), denied },
+                    state.messages.Select(row => row.message).ToArray());
+                Assert.AreEqual((byte)MAV_SEVERITY.EMERGENCY, state.messages[0].severity);
+                Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+                replay.Status(denied, MAV_SEVERITY.CRITICAL, 5, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010d03ff, hash: new byte[8]);
+                replay.Status(denied, MAV_SEVERITY.CRITICAL, 1);
+                Assert.IsNull(replay.Suffix(0));
             }
         }
 
