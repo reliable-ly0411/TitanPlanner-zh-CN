@@ -7992,5 +7992,7 @@
   "No matching location was found.": "未找到匹配的位置。",
   "The location search service could not complete the request.": "位置查询服务未能完成请求。",
   "Could not identify the ArduPlane SITL revision.": "无法识别 ArduPlane SITL 的源码提交。",
-  "The matching QuadPlane defaults are unavailable.": "找不到与当前版本匹配的 QuadPlane 默认参数。"
+  "The matching QuadPlane defaults are unavailable.": "找不到与当前版本匹配的 QuadPlane 默认参数。",
+  "{0} Directory does not exist!": "目录不存在：{0}",
+  "Image Files": "图片文件"
 }

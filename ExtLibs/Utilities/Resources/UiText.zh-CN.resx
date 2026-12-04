@@ -14262,6 +14262,10 @@ Ctrl+O 从文件加载</value>
     <value>已忽略无效的 START_LATITUDE 或 START_LONGITUDE 参数</value>
     <comment>"Ignoring invalid START_LATITUDE or START_LONGITUDE parameter"</comment>
   </data>
+  <data name="a09a865fa2e2bd7618d4d8d843235cf9192f839371f0eb7af2423e1c9fa3149b" xml:space="preserve">
+    <value>图片文件</value>
+    <comment>"Image Files"</comment>
+  </data>
   <data name="875c8b4f7f123d962e6f494a0f27597a2bec52e633154e27514d09b19657dc94" xml:space="preserve">
     <value>影像高度 [像素]</value>
     <comment>"Image Height [Pixels]"</comment>
@@ -35413,6 +35417,10 @@ http://www.magnetic-declination.com/</value>
 
 如有字体问题，请安装：http://www.microsoft.com/en-us/download/details.aspx?id=16083</value>
     <comment>"{0}\n\n Font Issues? Please install this http://www.microsoft.com/en-us/download/details.aspx?id=16083"</comment>
+  </data>
+  <data name="71027f143bfe826b26c04a458ac7079ed5d0065afdab238c8f137cf4b5f637a0" xml:space="preserve">
+    <value>目录不存在：{0}</value>
+    <comment>"{0} Directory does not exist!"</comment>
   </data>
   <data name="f07d911660e8061ac439ea195c54146209c0596cd41476b6ec4067e60b4caccb" xml:space="preserve">
     <value>{0} 个区域  ·  全部缓存含 {1:N0} 个瓦片，占用 {2}</value>
