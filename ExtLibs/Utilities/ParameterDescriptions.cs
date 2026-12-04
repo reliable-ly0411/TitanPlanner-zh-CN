@@ -398,11 +398,13 @@ namespace MissionPlanner.Utilities
         {
             private readonly XElement source;
             private readonly XElement parameters;
+            private readonly IReadOnlyDictionary<string, XElement> parameterRecords;
 
-            internal Release(XElement source, XElement parameters)
+            internal Release(XElement source, XElement parameters, IReadOnlyDictionary<string, XElement> parameterRecords)
             {
                 this.source = source;
                 this.parameters = parameters;
+                this.parameterRecords = parameterRecords;
             }
 
             public string Key => (string)source.Attribute("tag") + "/" + (string)source.Attribute("target") + "/"
@@ -410,7 +412,9 @@ namespace MissionPlanner.Utilities
 
             public ParameterDescriptionText Present(string name, bool chinese)
             {
-                var record = parameters.Elements("param").FirstOrDefault(p => (string)p.Attribute("name") == name);
+                var slot = parameters.Elements("param").FirstOrDefault(p => (string)p.Attribute("name") == name);
+                if (slot == null) return null;
+                var record = ResolveRecord(slot, parameterRecords);
                 if (record == null) return null;
                 var description = (string)record.Element("english");
                 if (chinese) description += "\n\n中文说明：\n" + (string)record.Element("chinese");
@@ -422,6 +426,7 @@ namespace MissionPlanner.Utilities
 
         private readonly XElement[] releases;
         private readonly Dictionary<string, XElement> parameterSets;
+        private readonly IReadOnlyDictionary<string, XElement> parameterRecords;
 
         public Px4ParameterDescriptionCatalog(byte[] metadata)
             : this(ParameterDescriptionSnapshot.ReadXml(metadata))
@@ -431,24 +436,77 @@ namespace MissionPlanner.Utilities
         private Px4ParameterDescriptionCatalog(XDocument metadata)
         {
             releases = metadata.Root.Elements("release").ToArray();
+            if ((string)metadata.Root.Attribute("schemaVersion") == "3")
+                parameterRecords = ReadRecordPool(metadata.Root);
             parameterSets = metadata.Root.Elements("parameterSets").Elements("parameterSet")
                 .GroupBy(set => (string)set.Attribute("id"), StringComparer.Ordinal)
                 .Where(group => !string.IsNullOrEmpty(group.Key) && group.Count() == 1)
                 .Select(group => group.First())
-                .Where(set => set.HasElements && set.Elements().All(record => record.Name == "param"))
-                .Where(set => (string)set.Attribute("id") == ParameterDescriptionCatalog.Hash(Encoding.UTF8.GetBytes(
-                    string.Concat(set.Elements("param").Select(record =>
-                        record.ToString(SaveOptions.DisableFormatting).Replace("\r\n", "\n"))))))
+                .Where(ValidateParameterSet)
                 .ToDictionary(set => (string)set.Attribute("id"), StringComparer.Ordinal);
+        }
+
+        private static string CanonicalRecord(XElement record) =>
+            record.ToString(SaveOptions.DisableFormatting).Replace("\r\n", "\n");
+
+        private static IReadOnlyDictionary<string, XElement> ReadRecordPool(XElement root)
+        {
+            var records = new Dictionary<string, XElement>(StringComparer.Ordinal);
+            foreach (var group in root.Elements("parameterRecords").Elements("record")
+                .GroupBy(definition => (string)definition.Attribute("id"), StringComparer.Ordinal))
+            {
+                if (string.IsNullOrEmpty(group.Key) || group.Count() != 1) continue;
+                var children = group.First().Elements().ToArray();
+                if (children.Length != 1) continue;
+
+                var record = children[0];
+                if (record.Name == "param" && !string.IsNullOrEmpty((string)record.Attribute("name")) &&
+                    record.Attribute("recordRef") == null &&
+                    group.Key == ParameterDescriptionCatalog.Hash(Encoding.UTF8.GetBytes(CanonicalRecord(record))))
+                    records.Add(group.Key, record);
+            }
+            return records;
+        }
+
+        private static XElement ResolveRecord(XElement slot, IReadOnlyDictionary<string, XElement> records)
+        {
+            var reference = (string)slot.Attribute("recordRef");
+            if (reference == null) return slot;
+            return records != null && !slot.Nodes().Any() && slot.Attributes().Count() == 2 &&
+                records.TryGetValue(reference, out var record) &&
+                (string)record.Attribute("name") == (string)slot.Attribute("name") ? record : null;
+        }
+
+        private bool ValidateParameterSet(XElement set)
+        {
+            if (!set.HasElements || set.Elements().Any(slot => slot.Name != "param")) return false;
+
+            // Keep the original ordered full-record digest even when a set stores references.
+            var records = GetParameterRecords(set);
+            return records != null && (string)set.Attribute("id") == ParameterDescriptionCatalog.Hash(
+                Encoding.UTF8.GetBytes(string.Concat(records.Select(CanonicalRecord))));
+        }
+
+        private XElement[] GetParameterRecords(XElement parameters)
+        {
+            var records = parameters.Elements("param").Select(slot => ResolveRecord(slot, parameterRecords)).ToArray();
+            if (records.Any(record => record == null)) return null;
+            if (parameterRecords != null &&
+                records.Select(record => (string)record.Attribute("name")).Distinct(StringComparer.Ordinal).Count() != records.Length)
+                return null;
+            return records;
         }
 
         private Release ResolveParameters(XElement identity)
         {
             if (identity == null) return null;
             var reference = (string)identity.Attribute("parametersRef");
-            if (reference == null) return new Release(identity, identity);
-            return !identity.HasElements && parameterSets.TryGetValue(reference, out var parameters)
-                ? new Release(identity, parameters) : null;
+            if (reference != null)
+                return !identity.HasElements && parameterSets.TryGetValue(reference, out var parameters)
+                    ? new Release(identity, parameters, parameterRecords) : null;
+
+            return parameterRecords == null || GetParameterRecords(identity) != null
+                ? new Release(identity, identity, parameterRecords) : null;
         }
 
         public static Px4ParameterDescriptionCatalog LoadBundled()

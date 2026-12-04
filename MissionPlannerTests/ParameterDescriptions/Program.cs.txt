@@ -4821,7 +4821,18 @@ internal static class Program
             (string)release.Attribute("tag") == "v1.16.2" &&
             (string)release.Attribute("target") == "cubepilot_cubeorangeplus_default");
         var reference = (string)alias.Attribute("parametersRef");
-        var records = bundled.Element("parameterSets").Elements("parameterSet").Single(set => (string)set.Attribute("id") == reference);
+        var storedSet = bundled.Element("parameterSets").Elements("parameterSet").Single(set => (string)set.Attribute("id") == reference);
+        var definitions = bundled.Elements("parameterRecords").Elements("record")
+            .ToDictionary(definition => (string)definition.Attribute("id"), definition => definition.Element("param"));
+        // Reconstruct a v2 set to keep the original whole-set validation coverage.
+        var records = new XElement(storedSet.Name, storedSet.Attributes(),
+            storedSet.Elements("param").Select(slot => slot.Attribute("recordRef") == null
+                ? slot : definitions[(string)slot.Attribute("recordRef")]));
+        var v2 = new XElement(bundled.Name, new XAttribute("schemaVersion", "2"), alias,
+            new XElement("parameterSets", records));
+        var compatible = new Px4ParameterDescriptionCatalog(Encoding.UTF8.GetBytes(v2.ToString(SaveOptions.DisableFormatting)));
+        var oldRelease = compatible.Identify(version, build, 0x2dae, 0x1058, 0x1058, uri, 0xa6c32c73u);
+        Check(oldRelease?.Present("PCA9685_FAIL16", true)?.Options == "-1 2200", "old bundled whole sets remain readable");
         var damaged = new XElement(records);
         damaged.Element("param").Element("chinese").Value = "changed";
         foreach (var pool in new[]
@@ -4838,6 +4849,92 @@ internal static class Program
         }
     }
 
+
+    private static void CheckPx4SharedParameterRecords()
+    {
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        const uint version = 0x011002ffu;
+        const uint crc = 0xa6c32c73u;
+        var build = Convert.FromHexString("000000fc5f45f054");
+        var identity = new XElement("release", new XAttribute("tag", "v1.16.2"), new XAttribute("target", "sample"),
+            new XAttribute("git", "54f0455ffc"), new XAttribute("versionCode", version),
+            new XAttribute("vendorId", 0x2dae), new XAttribute("productId", 0x1058),
+            new XAttribute("boardVersion", 0x1058), new XAttribute("generalCrc", crc),
+            new XAttribute("sourceUrl", "https://example.invalid/board.px4"), new XAttribute("metadataSha256", "metadata"));
+        var original = new XElement("param", new XAttribute("name", "SAMPLE"), new XAttribute("units", "Hz"),
+            new XAttribute("recordSha256", new string('a', 64)), new XElement("english", "First line.\nSecond line."),
+            new XElement("chinese", "中文说明。"), new XElement("options", "0: Off\n1: On"));
+        var other = new XElement(original);
+        other.SetAttributeValue("name", "ANOTHER");
+        other.SetAttributeValue("recordSha256", new string('b', 64));
+
+        string HashRecords(params XElement[] records) => ParameterDescriptionCatalog.Hash(Encoding.UTF8.GetBytes(
+            string.Concat(records.Select(r => r.ToString(SaveOptions.DisableFormatting).Replace("\r\n", "\n")))));
+        var contentId = HashRecords(original);
+        var originalSetId = HashRecords(original, other);
+        var recordRef = new XElement("param", new XAttribute("name", "SAMPLE"), new XAttribute("recordRef", contentId));
+        var definition = new XElement("record", new XAttribute("id", contentId), original);
+
+        Px4ParameterDescriptionCatalog.Release ReadRecordPool(XElement[] slots, XElement[] definitions, string setId)
+        {
+            var release = new XElement(identity);
+            var root = new XElement("px4ParameterDescriptions", new XAttribute("schemaVersion", "3"), release,
+                new XElement("parameterRecords", definitions));
+            if (setId == null) release.Add(slots);
+            else
+            {
+                release.SetAttributeValue("parametersRef", setId);
+                root.Add(new XElement("parameterSets", new XElement("parameterSet", new XAttribute("id", setId), slots)));
+            }
+            var catalog = new Px4ParameterDescriptionCatalog(Encoding.UTF8.GetBytes(root.ToString(SaveOptions.DisableFormatting)));
+            Check(catalog.Identify(version, build, 0x2dae, 0x1058, 0x1058, uri, crc ^ 1) == null,
+                "a record pool does not bypass the release CRC");
+            return catalog.Identify(version, build, 0x2dae, 0x1058, 0x1058, uri, crc);
+        }
+
+        var valid = new[] { recordRef, other };
+        var good = new[] { definition };
+        foreach (var setId in new[] { null, originalSetId })
+        {
+            var release = ReadRecordPool(valid, good, setId);
+            var note = release?.Present("SAMPLE", true);
+            Check(note?.Description == "First line.\nSecond line.\n\n中文说明：\n中文说明。" &&
+                note.SearchText.Contains("中文说明。") && note.Units == "Hz" && note.Options == "0: Off\n1: On" &&
+                note.Source.Contains("https://example.invalid/board.px4") &&
+                release.Present("ANOTHER", false)?.Description == "First line.\nSecond line.",
+                "pooled and inline records preserve every display field, search and the release's own source");
+
+            var wrongRecord = new XElement(original);
+            wrongRecord.Element("chinese").Value = "错误内容";
+            var chain = new XElement("param", new XAttribute("name", "SAMPLE"), new XAttribute("recordRef", HashRecords(other)));
+            foreach (var badDefinitions in new[]
+            {
+                Array.Empty<XElement>(),
+                new[] { definition, new XElement(definition) },
+                new[] { new XElement("record", new XAttribute("id", contentId), wrongRecord) },
+                new[] { new XElement("record", new XAttribute("id", contentId), chain),
+                    new XElement("record", new XAttribute("id", HashRecords(other)), other) }
+            })
+                Check(ReadRecordPool(valid, badDefinitions, setId) == null,
+                    "missing, duplicate, damaged or chained complete definitions fall back");
+
+            var wrongKey = new XElement(recordRef);
+            wrongKey.SetAttributeValue("name", "OTHER_KEY");
+            var extraField = new XElement(recordRef);
+            extraField.Add(new XElement("chinese", "附加内容"));
+            var shortRef = new XElement(recordRef);
+            shortRef.SetAttributeValue("recordRef", contentId.Substring(0, 16));
+            foreach (var badSlot in new[] { wrongKey, extraField, shortRef })
+                Check(ReadRecordPool(new[] { badSlot, other }, good, setId) == null,
+                    "wrong original keys, mixed inline fields and truncated references fall back");
+            Check(ReadRecordPool(new[] { recordRef, recordRef }, good,
+                    setId == null ? null : HashRecords(original, original)) == null,
+                "duplicate keys inside one release fall back even if the ordered digest matches");
+        }
+
+        Check(ReadRecordPool(new[] { other, recordRef }, good, originalSetId) == null,
+            "a new pool cannot reorder the original complete set");
+    }
 
     private static void CheckPx4Official1150Help()
     {
@@ -5037,6 +5134,13 @@ internal static class Program
             Console.WriteLine("ArduPilot simulator parameter help: " + assertions + " assertions passed.");
             return;
         }
+        if (args.Length == 1 && args[0] == "--px4-shared-parameter-records")
+        {
+            CheckPx4SharedParameterSets();
+            CheckPx4SharedParameterRecords();
+            Console.WriteLine("PX4 shared parameter records: " + assertions + " assertions passed.");
+            return;
+        }
         if (args.Length == 1 && args[0] == "--px4-exact-default-boards")
         {
             CheckPx4DefaultBoardDescriptions();
@@ -5044,6 +5148,7 @@ internal static class Program
             CheckPx4AdditionalSensorDescriptions();
             CheckPx4Cube117Descriptions();
             CheckPx4SharedParameterSets();
+            CheckPx4SharedParameterRecords();
             Console.WriteLine("PX4 exact default boards: " + assertions + " assertions passed.");
             return;
         }
@@ -5144,6 +5249,7 @@ internal static class Program
         CheckPx4AdditionalSensorDescriptions();
         CheckPx4Cube117Descriptions();
         CheckPx4SharedParameterSets();
+        CheckPx4SharedParameterRecords();
         await CheckSimulatorParameterHelp();
         CheckLegacyPx4StockParameterHelp();
         await CheckOfficial470DisplayHelp(bundled, catalog, bundle, null);
