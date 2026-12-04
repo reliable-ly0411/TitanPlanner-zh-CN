@@ -3526,8 +3526,16 @@ namespace MissionPlannerTests.Utilities
             foreach (var build in checkedVersions.Skip(4))
                 CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, build.Version, build.Hash, cases);
 
+            const uint archivedBeta = 0x04060380;
+            const string archivedHash = "3fc7011a";
+            // Both Pixhawk6C archives contain the same AP_Baro INFO body and advertise the beta wire version.
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, archivedBeta, archivedHash, cases);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, archivedBeta, archivedHash, cases);
+
             var original = new[] { (raw, (byte)6, (byte)1, (string)null) };
-            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x04060380, "3fc7011a", original);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040603ff, archivedHash, original);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040603ff, archivedHash, original);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, archivedBeta, "3fc7011b", original);
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040603ff, "92b0cd78", original);
             CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040601ff, "9cc2b9d5", original);
             CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097d", original);
