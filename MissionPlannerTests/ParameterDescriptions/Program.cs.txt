@@ -4710,6 +4710,36 @@ internal static class Program
             "exact Auterion QNH is searchable and conflicting source stays on the original path");
     }
 
+    private static void CheckPx4AdditionalSensorDescriptions()
+    {
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        const uint version = 0x011200ffu;
+        var build = new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 };
+        var catalog = Px4ParameterDescriptionCatalog.LoadBundled();
+        var ark = catalog.Identify(version, build, 0x3185, 57, 57, uri, 0x70ad03cbu);
+        var cuav = catalog.Identify(version, build, 0x3163, 76, 76, uri, 0x12609e4cu);
+        var auterion = catalog.Identify(version, build, 0, 53, 53, uri, 0x8ea11289u);
+        Check(ark != null && cuav != null && auterion != null, "the three exact board identities expose their own new help");
+
+        var minimum = ark.Present("IMU_GYRO_FFT_MIN", true);
+        Check(minimum.SearchText.Contains("峰值检测的最低频率") && minimum.Units == "Hz" &&
+            minimum.Options == ark.Present("IMU_GYRO_FFT_MIN", false).Options &&
+            ark.Present("IMU_GYRO_FFT_LEN", true) == null,
+            "FFT frequency is searchable and the conflicting unit for FFT length stays on the original path");
+        var voltage = cuav.Present("PWM_VOLT_SEL", true);
+        Check(voltage.SearchText.Contains("PWM 输出信号电压") && voltage.Options == "0: 3.3V\n1: 5.0V" &&
+            voltage.Options == cuav.Present("PWM_VOLT_SEL", false).Options,
+            "CUAV voltage help keeps the original electrical options");
+        var rpm = auterion.Present("RPM_PULS_PER_REV", true);
+        Check(rpm.SearchText.Contains("电压脉冲数") && rpm.Options == "1 50" &&
+            rpm.Description.StartsWith(auterion.Present("RPM_PULS_PER_REV", false).Description, StringComparison.Ordinal),
+            "RPM capture preserves the range and English display");
+        Check(catalog.Identify(version, build, 0, 53, 53, uri, 0x70ad03cbu) == null &&
+            catalog.Identify(version, build, 0x3185, 57, 57, uri, 0x12609e4cu) == null &&
+            catalog.Identify(version, build, 0x3163, 76, 76, uri, 0x8ea11289u) == null,
+            "new notes are unavailable with other boards' component CRCs");
+    }
+
     private static void CheckPx4Official1150Help()
     {
         const string uri = "mftp://etc/extras/component_general.json.xz";
@@ -4860,6 +4890,7 @@ internal static class Program
         {
             CheckPx4DefaultBoardDescriptions();
             CheckPx4AuterionDefaultBoard();
+            CheckPx4AdditionalSensorDescriptions();
             Console.WriteLine("PX4 exact default boards: " + assertions + " assertions passed.");
             return;
         }
@@ -4957,6 +4988,7 @@ internal static class Program
         CheckPx4Official1150Help();
         CheckPx4DefaultBoardDescriptions();
         CheckPx4AuterionDefaultBoard();
+        CheckPx4AdditionalSensorDescriptions();
         await CheckSimulatorParameterHelp();
         CheckLegacyPx4StockParameterHelp();
         await CheckOfficial470DisplayHelp(bundled, catalog, bundle, null);
