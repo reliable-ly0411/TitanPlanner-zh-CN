@@ -4833,6 +4833,49 @@ internal static class Program
         return snapshot;
     }
 
+    private static void CheckRuntimeCatalogOwnership()
+    {
+        const string english = "Sensor sample interval";
+        const string chinese = "传感器采样间隔";
+        var context = Context("Plane", "4.6.0");
+        var pdef = Bytes("<paramfile><vehicles><parameters name='ArduPlane'>" +
+            "<param name='ArduPlane:SAMPLE_INTERVAL' documentation='Sensor sample interval'>" +
+            "<field name='Units'>ms</field><field name='Range'>0 100</field>" +
+            "<values><value code='0'>Disabled</value><value code='1'>Enabled</value></values>" +
+            "</param></parameters></vehicles></paramfile>");
+        var snapshot = ParameterDescriptionSnapshot.Parse(pdef, context);
+        var record = snapshot.Find("SAMPLE_INTERVAL");
+        var source = new XElement("release", new XElement("parameterTranslations",
+            new XElement("translation", new XAttribute("family", "Plane"),
+                new XAttribute("parameter", record.Name), new XAttribute("field", "Description"),
+                new XAttribute("versions", "4.6.0"),
+                new XAttribute("englishSha256", ParameterDescriptionCatalog.Hash(Bytes(english))),
+                new XAttribute("recordSha256", record.Fingerprint),
+                // Deliberately different: runtime English must come from the validated PDEF.
+                new XElement("english", "Audit-only text"), new XElement("chinese", chinese))));
+        var original = source.ToString(SaveOptions.DisableFormatting);
+        var catalog = new ParameterDescriptionCatalog(source.Element("parameterTranslations"));
+        var fromBytes = new ParameterDescriptionCatalog(Bytes(source.Element("parameterTranslations").ToString()));
+        foreach (var runtime in new[] { catalog, fromBytes })
+        {
+            var text = runtime.Present(snapshot, record.Name, true);
+            Check(text.Description == english + "\n\n中文说明：\n" + chinese
+                && text.Units == "ms" && text.Options == "0 100\n0: Disabled\n1: Enabled",
+                "runtime catalog preserves PDEF English, units, range and option order");
+            Check(runtime.Present(snapshot, record.Name, false).Description == english,
+                "shared-tree and byte constructors preserve the original English display");
+            Check(runtime.Chinese(context, record.Name, "Description", null, "Changed English", out var review, record.Fingerprint) == null && review
+                && runtime.Chinese(context, record.Name, "Description", null, english, out review, "changed-record") == null && review,
+                "runtime catalog still rejects changed English and full-record fingerprints");
+            Check(runtime.Chinese(Context("Plane", "4.5.7"), record.Name, "Description", null, english, out review, record.Fingerprint) == null
+                && runtime.Chinese(Context("Copter", "4.6.0"), record.Name, "Description", null, english, out review, record.Fingerprint) == null,
+                "runtime catalog does not borrow translations across version or family");
+        }
+        Check(source.ToString(SaveOptions.DisableFormatting) == original
+            && source.Descendants("english").Single().Value == "Audit-only text",
+            "constructing and reading runtime catalogs leaves the caller's complete audit tree intact");
+    }
+
     private static void CheckChineseCatalogTail()
     {
         var xml = Resource("zh-CN");
@@ -4884,6 +4927,15 @@ internal static class Program
 
     private static async Task MainAsync(string[] args)
     {
+        if (args.Length == 1 && args[0] == "--runtime-catalog-ownership")
+        {
+            CheckRuntimeCatalogOwnership();
+            CheckChineseCatalogTail();
+            CheckFormalBundleBudget(null);
+            Console.WriteLine("Runtime AP catalog ownership: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 0) CheckRuntimeCatalogOwnership();
         if ((args.Length == 1 || args.Length == 2) && args[0] == "--formal-bundle-budget")
         {
             CheckFormalBundleBudget(args.Length == 2 ? args[1] : null);
