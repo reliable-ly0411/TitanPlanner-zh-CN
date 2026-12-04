@@ -4644,13 +4644,17 @@ internal static class Program
         foreach (var board in new[]
         {
             (Tag: "v1.18.0", Target: "cubepilot_cubeorange_default", Version: 0x011200ffu, Build: build118,
-                Vendor: (ushort)0x2dae, Product: (ushort)0x1016, Crc: 0x46c89fabu, RejectedBoard: 140u, Held: "MIS_COMMAND_TOUT"),
+                Vendor: (ushort)0x2dae, Product: (ushort)0x1016, Crc: 0x46c89fabu, ReversalRange: "0 63", RejectedBoard: 140u, Held: "MIS_COMMAND_TOUT"),
             (Tag: "v1.18.0", Target: "cubepilot_cubeorangeplus_default", Version: 0x011200ffu, Build: build118,
-                Vendor: (ushort)0x2dae, Product: (ushort)0x1058, Crc: 0x3b1c65eau, RejectedBoard: 1063u, Held: "MIS_COMMAND_TOUT"),
+                Vendor: (ushort)0x2dae, Product: (ushort)0x1058, Crc: 0x3b1c65eau, ReversalRange: "0 63", RejectedBoard: 1063u, Held: "MIS_COMMAND_TOUT"),
+            (Tag: "v1.18.0", Target: "ark_fmu-v6x_default", Version: 0x011200ffu, Build: build118,
+                Vendor: (ushort)0x3185, Product: (ushort)0x0039, Crc: 0x70ad03cbu, ReversalRange: "0 511", RejectedBoard: 140u, Held: "PWM_AUX_FAIL9"),
+            (Tag: "v1.18.0", Target: "cuav_fmu-v6x_default", Version: 0x011200ffu, Build: build118,
+                Vendor: (ushort)0x3163, Product: (ushort)0x004c, Crc: 0x12609e4cu, ReversalRange: "0 511", RejectedBoard: 7001u, Held: "PWM_AUX_FAIL9"),
             (Tag: "v1.18.0", Target: "px4_fmu-v5_default", Version: 0x011200ffu, Build: build118,
-                Vendor: (ushort)0x26ac, Product: (ushort)50, Crc: 0x6fb8f9b7u, RejectedBoard: 140u, Held: "MIS_COMMAND_TOUT"),
+                Vendor: (ushort)0x26ac, Product: (ushort)50, Crc: 0x6fb8f9b7u, ReversalRange: "0 2047", RejectedBoard: 140u, Held: "MIS_COMMAND_TOUT"),
             (Tag: "v1.15.0", Target: "cubepilot_cubeorange_default", Version: 0x010f00ffu, Build: build115,
-                Vendor: (ushort)0x2dae, Product: (ushort)0x1016, Crc: 0x08be6ca3u, RejectedBoard: 140u, Held: "uavcan.pubp-pres")
+                Vendor: (ushort)0x2dae, Product: (ushort)0x1016, Crc: 0x08be6ca3u, ReversalRange: "0 63", RejectedBoard: 140u, Held: "uavcan.pubp-pres")
         })
         {
             var release = catalog.Identify(board.Version, board.Build, board.Vendor, board.Product, board.Product, uri, board.Crc);
@@ -4663,8 +4667,7 @@ internal static class Program
                 translated.SearchText.Contains("海平面修正气压") && translated.Options == original.Options,
                 "QNH keeps its target English and range and becomes searchable in Chinese");
             var reversal = release.Present("PWM_AUX_REV", true);
-            var nativeRange = board.Product == 50 ? "0 2047" : "0 63";
-            Check(reversal.Options.StartsWith(nativeRange + "\n", StringComparison.Ordinal) &&
+            Check(reversal.Options.StartsWith(board.ReversalRange + "\n", StringComparison.Ordinal) &&
                 reversal.Options == release.Present("PWM_AUX_REV", false).Options &&
                 reversal.SearchText.Contains("反转各通道的输出范围"),
                 "identical wording with a different range preserves the target board's fields");
@@ -4673,13 +4676,38 @@ internal static class Program
                 Check(release.Present("PWM_AUX_FAIL9", true) == null,
                     "FMUv5 Capture 1 help with a different output reference uses the English path");
             Check(catalog.Identify(board.Version, board.Build, board.Vendor, board.Product, board.RejectedBoard, uri, board.Crc) == null,
-                "the flash package board number cannot authorize enhanced Chinese");
+                "a different board number cannot authorize enhanced Chinese");
             var otherBuild = (byte[])board.Build.Clone();
             otherBuild[7] ^= 1;
             Check(catalog.Identify(board.Version, otherBuild, board.Vendor, board.Product, board.Product, uri, board.Crc) == null &&
                 catalog.Identify(board.Version, board.Build, board.Vendor, board.Product, board.Product, uri, board.Crc ^ 1) == null,
                 "a different build or metadata CRC cannot authorize enhanced Chinese");
         }
+    }
+
+    private static void CheckPx4AuterionDefaultBoard()
+    {
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        const uint version = 0x011200ffu;
+        const uint auterionCrc = 0x8ea11289u;
+        const uint stockCrc = 0xb7e49ea5u;
+        var build = new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 };
+        var catalog = Px4ParameterDescriptionCatalog.LoadBundled();
+        var auterion = catalog.Identify(version, build, 0, 53, 53, uri, auterionCrc);
+        Check(auterion?.Key.StartsWith("v1.18.0/auterion_fmu-v6x_default/", StringComparison.Ordinal) == true,
+            "the shipped Auterion default emits zero vendor and nonzero product and board identifiers");
+        var stock = catalog.Identify(version, build, 0x3185, 53, 53, uri, stockCrc);
+        Check(stock?.Key.StartsWith("v1.18.0/px4_fmu-v6x_default/", StringComparison.Ordinal) == true &&
+              catalog.Identify(version, build, 0x3185, 53, 53, uri, auterionCrc) == null &&
+              catalog.Identify(version, build, 0, 53, 53, uri, stockCrc) == null,
+            "the stock FMUv6X and Auterion share product and board numbers with distinct vendor and component CRC");
+        Check(catalog.Identify(version, build, 0, 0, 0, uri, auterionCrc) == null &&
+              catalog.IdentifyLegacy(version, build, 0, 53, 53) == null,
+            "the default still requires its exact nonzero product and board numbers and component metadata");
+        var qnh = auterion.Present("SENS_BARO_QNH", true);
+        Check(qnh.SearchText.Contains("海平面修正气压") && qnh.Units == "hPa" && qnh.Options == "500.0 1500.0" &&
+              auterion.Present("PWM_AUX_FAIL9", true) == null,
+            "exact Auterion QNH is searchable and conflicting source stays on the original path");
     }
 
     private static void CheckPx4Official1150Help()
@@ -4831,6 +4859,7 @@ internal static class Program
         if (args.Length == 1 && args[0] == "--px4-exact-default-boards")
         {
             CheckPx4DefaultBoardDescriptions();
+            CheckPx4AuterionDefaultBoard();
             Console.WriteLine("PX4 exact default boards: " + assertions + " assertions passed.");
             return;
         }
@@ -4927,6 +4956,7 @@ internal static class Program
         CheckPx4CrossReleaseDescriptionReuse();
         CheckPx4Official1150Help();
         CheckPx4DefaultBoardDescriptions();
+        CheckPx4AuterionDefaultBoard();
         await CheckSimulatorParameterHelp();
         CheckLegacyPx4StockParameterHelp();
         await CheckOfficial470DisplayHelp(bundled, catalog, bundle, null);

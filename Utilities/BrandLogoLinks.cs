@@ -415,6 +415,15 @@ namespace MissionPlanner.Utilities
                 imageBounds.Offset((Width - imageBounds.Width) / 2, (Height - imageBounds.Height) / 2);
                 graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
                 graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                if (!dark && ReferenceEquals(brand, TopBarBrand.Mfe) && ReferenceEquals(selected, bundledLightAsset))
+                {
+                    // The original 79 x 40 PNG has a white caption in its lower half.
+                    // Back only that band so the darker mark above stays against the light toolbar.
+                    int captionTop = imageBounds.Top + imageBounds.Height / 2;
+                    using (var backing = new SolidBrush(Color.FromArgb(48, 48, 48)))
+                        graphics.FillRectangle(backing, imageBounds.Left, captionTop,
+                            imageBounds.Width, imageBounds.Bottom - captionTop);
+                }
                 if (dark && ReferenceEquals(selected, source))
                 {
                     const int radius = 1;
