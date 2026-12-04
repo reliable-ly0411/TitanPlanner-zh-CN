@@ -45,6 +45,97 @@
           </bitmask>
           <field name="Bitmask">0:FirstIMU,1:SecondIMU,2:ThirdIMU,3:FourthIMU,4:FifthIMU,5:SixthIMU,6:SeventhIMU</field>
         </param>
+        <param humanName="Gyro offsets of X axis" name="INS_GYROFFS_X" documentation="Gyro sensor offsets of X axis. This is setup on each boot during gyro calibrations" user="Advanced" calibration="1">
+          <field name="Units">rad/s</field>
+          <field name="UnitText">radians per second</field>
+          <field name="Calibration">1</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="Gyro offsets of Y axis" name="INS_GYROFFS_Y" documentation="Gyro sensor offsets of Y axis. This is setup on each boot during gyro calibrations" user="Advanced" calibration="1">
+          <field name="Units">rad/s</field>
+          <field name="UnitText">radians per second</field>
+          <field name="Calibration">1</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="Gyro offsets of Z axis" name="INS_GYROFFS_Z" documentation="Gyro sensor offsets of Z axis. This is setup on each boot during gyro calibrations" user="Advanced" calibration="1">
+          <field name="Units">rad/s</field>
+          <field name="UnitText">radians per second</field>
+          <field name="Calibration">1</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="Accelerometer scaling of X axis" name="INS_ACCSCAL_X" documentation="Accelerometer scaling of X axis.  Calculated during acceleration calibration routine" user="Advanced" calibration="1">
+          <field name="Range">0.8 1.2</field>
+          <field name="Calibration">1</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="Accelerometer scaling of Y axis" name="INS_ACCSCAL_Y" documentation="Accelerometer scaling of Y axis  Calculated during acceleration calibration routine" user="Advanced" calibration="1">
+          <field name="Range">0.8 1.2</field>
+          <field name="Calibration">1</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="Accelerometer scaling of Z axis" name="INS_ACCSCAL_Z" documentation="Accelerometer scaling of Z axis  Calculated during acceleration calibration routine" user="Advanced" calibration="1">
+          <field name="Range">0.8 1.2</field>
+          <field name="Calibration">1</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="Accelerometer offsets of X axis" name="INS_ACCOFFS_X" documentation="Accelerometer offsets of X axis. This is setup using the acceleration calibration or level operations" user="Advanced" calibration="1">
+          <field name="Units">m/s/s</field>
+          <field name="UnitText">meters per square second</field>
+          <field name="Range">-3.5 3.5</field>
+          <field name="Calibration">1</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="Accelerometer offsets of Y axis" name="INS_ACCOFFS_Y" documentation="Accelerometer offsets of Y axis. This is setup using the acceleration calibration or level operations" user="Advanced" calibration="1">
+          <field name="Units">m/s/s</field>
+          <field name="UnitText">meters per square second</field>
+          <field name="Range">-3.5 3.5</field>
+          <field name="Calibration">1</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="Accelerometer offsets of Z axis" name="INS_ACCOFFS_Z" documentation="Accelerometer offsets of Z axis. This is setup using the acceleration calibration or level operations" user="Advanced" calibration="1">
+          <field name="Units">m/s/s</field>
+          <field name="UnitText">meters per square second</field>
+          <field name="Range">-3.5 3.5</field>
+          <field name="Calibration">1</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="IMU accelerometer X position" name="INS_POS1_X" documentation="X position of the first IMU Accelerometer in body frame. Positive X is forward of the origin. Attention: The IMU should be located as close to the vehicle c.g. as practical so that the value of this parameter is minimised. Failure to do so can result in noisy navigation velocity measurements due to vibration and IMU gyro noise. If the IMU cannot be moved and velocity noise is a problem, a location closer to the IMU can be used as the body frame origin." user="Advanced">
+          <field name="Units">m</field>
+          <field name="UnitText">meters</field>
+          <field name="Range">-5 5</field>
+          <field name="Increment">0.01</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="IMU accelerometer Y position" name="INS_POS1_Y" documentation="Y position of the first IMU accelerometer in body frame. Positive Y is to the right of the origin. Attention: The IMU should be located as close to the vehicle c.g. as practical so that the value of this parameter is minimised. Failure to do so can result in noisy navigation velocity measurements due to vibration and IMU gyro noise. If the IMU cannot be moved and velocity noise is a problem, a location closer to the IMU can be used as the body frame origin." user="Advanced">
+          <field name="Units">m</field>
+          <field name="UnitText">meters</field>
+          <field name="Range">-5 5</field>
+          <field name="Increment">0.01</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="IMU accelerometer Z position" name="INS_POS1_Z" documentation="Z position of the first IMU accelerometer in body frame. Positive Z is down from the origin. Attention: The IMU should be located as close to the vehicle c.g. as practical so that the value of this parameter is minimised. Failure to do so can result in noisy navigation velocity measurements due to vibration and IMU gyro noise. If the IMU cannot be moved and velocity noise is a problem, a location closer to the IMU can be used as the body frame origin." user="Advanced">
+          <field name="Units">m</field>
+          <field name="UnitText">meters</field>
+          <field name="Range">-5 5</field>
+          <field name="Increment">0.01</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="Stillness threshold for detecting if we are moving" name="INS_STILL_THRESH" documentation="Threshold to tolerate vibration to determine if vehicle is motionless. This depends on the frame type and if there is a constant vibration due to motors before launch or after landing. Total motionless is about 0.05. Suggested values: Planes/rover use 0.1, multirotors use 1, tradHeli uses 5" user="Advanced">
+          <field name="Range">0.05 50</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="Calibration temperature for 1st accelerometer" name="INS_ACC1_CALTEMP" documentation="Temperature that the 1st accelerometer was calibrated at" user="Advanced" calibration="1">
+          <field name="Units">degC</field>
+          <field name="UnitText">degrees Celsius</field>
+          <field name="Calibration">1</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="Calibration temperature for 1st gyroscope" name="INS_GYR1_CALTEMP" documentation="Temperature that the 1st gyroscope was calibrated at" user="Advanced" calibration="1">
+          <field name="Units">degC</field>
+          <field name="UnitText">degrees Celsius</field>
+          <field name="Calibration">1</field>
+          <wireType>real</wireType>
+        </param>
       </parameters>
     </libraries>
   </paramfile>
@@ -76,6 +167,66 @@
     <translation family="AP_Periph" parameter="INS_ENABLE_MASK" field="Description" versions="4.7.3" englishSha256="c5c850fbbf5cc339c00fdde4a6f6ca8ef3d49c43f66b96811d284a4f234db585" recordSha256="2e64293f97427a93234b8d08d1fdb5b0add6ef381c121d0415831f6c2b7e52a9">
       <english>Bitmask of IMUs to enable. It can be used to prevent startup of specific detected IMUs</english>
       <chinese>选择允许启动的 IMU 的位掩码，可阻止指定的 IMU 启动。</chinese>
+    </translation>
+    <translation family="AP_Periph" parameter="INS_GYROFFS_X" field="Description" versions="4.7.3" englishSha256="527ce6d328027e9ab50cf4a28a4620f964a3ca09449b21e3c4d550e4ad4192a0" recordSha256="b13243655f01e3676af3e6baffa87b2e5c4f92b6ecd76bdeb4e377d97851417f">
+      <english>Gyro sensor offsets of X axis. This is setup on each boot during gyro calibrations</english>
+      <chinese>陀螺仪 X 轴偏移量。该值在每次启动时的陀螺仪校准中设定。</chinese>
+    </translation>
+    <translation family="AP_Periph" parameter="INS_GYROFFS_Y" field="Description" versions="4.7.3" englishSha256="fb6ce8f6d7ecf775612fba7c043d3ff905d5a5daa18796149ebc9476e4f383a5" recordSha256="f9fcd2c37789560a9db4d6d0722d1c53b1b147fa6a51b62efdbf2d0771246a6a">
+      <english>Gyro sensor offsets of Y axis. This is setup on each boot during gyro calibrations</english>
+      <chinese>陀螺仪 Y 轴偏移量。该值在每次启动时的陀螺仪校准中设定。</chinese>
+    </translation>
+    <translation family="AP_Periph" parameter="INS_GYROFFS_Z" field="Description" versions="4.7.3" englishSha256="0d631254b485465351186771fe509a6b327b3651a7daf701e1d1a1114c38640e" recordSha256="cbe16a0ab78c511f31c2e0d6c402a3857581c07ca0a40437a34b7ac05c53b971">
+      <english>Gyro sensor offsets of Z axis. This is setup on each boot during gyro calibrations</english>
+      <chinese>陀螺仪 Z 轴偏移量。该值在每次启动时的陀螺仪校准中设定。</chinese>
+    </translation>
+    <translation family="AP_Periph" parameter="INS_ACCSCAL_X" field="Description" versions="4.7.3" englishSha256="90716eab2d6f547a860f652a4caaa8aca4c3749f1d9ab2a2c14192e92ff2e2d1" recordSha256="cd37315e3b916c3508385c5ca935c0e0760699b10feaf09d5247e01916533ed7">
+      <english>Accelerometer scaling of X axis.  Calculated during acceleration calibration routine</english>
+      <chinese>加速度计 X 轴缩放系数，在加速度计校准过程中计算。</chinese>
+    </translation>
+    <translation family="AP_Periph" parameter="INS_ACCSCAL_Y" field="Description" versions="4.7.3" englishSha256="1921ea6695e0a242809fa9c4ba042d85046f94e89b07851f0329676dc1a17be5" recordSha256="a3fa4f215e14a434154176e52c5232410331822b31978d644ad08d572842e7cf">
+      <english>Accelerometer scaling of Y axis  Calculated during acceleration calibration routine</english>
+      <chinese>加速度计 Y 轴缩放系数，在加速度计校准过程中计算。</chinese>
+    </translation>
+    <translation family="AP_Periph" parameter="INS_ACCSCAL_Z" field="Description" versions="4.7.3" englishSha256="83b678d3a255d9a03133f8a7854670e25f02be03daea20c03926907794651c1d" recordSha256="71456d2442cbb730cd9957c8ba6de4e4dee9b3a3d87f97428e2e02b48b2652af">
+      <english>Accelerometer scaling of Z axis  Calculated during acceleration calibration routine</english>
+      <chinese>加速度计 Z 轴缩放系数，在加速度计校准过程中计算。</chinese>
+    </translation>
+    <translation family="AP_Periph" parameter="INS_ACCOFFS_X" field="Description" versions="4.7.3" englishSha256="b43dcf87dd409995d6f745f2577ca9e71cc49653c83228bc13ef452002b1f92e" recordSha256="33271d936c8078f26c2bf9569d76225d994fb4f77a667b3b2f8351579c253a4f">
+      <english>Accelerometer offsets of X axis. This is setup using the acceleration calibration or level operations</english>
+      <chinese>加速度计 X 轴偏移量，在加速度计校准或水平校准时设定。</chinese>
+    </translation>
+    <translation family="AP_Periph" parameter="INS_ACCOFFS_Y" field="Description" versions="4.7.3" englishSha256="c91c739b04c235a46f64695ac66a3ee847f9976a6b5b365f941295fe6396df1e" recordSha256="0ea58a781ada71da2526a39d5fc05368251a8a1de53656b1bcc85378a2c9eefe">
+      <english>Accelerometer offsets of Y axis. This is setup using the acceleration calibration or level operations</english>
+      <chinese>加速度计 Y 轴偏移量，在加速度计校准或水平校准时设定。</chinese>
+    </translation>
+    <translation family="AP_Periph" parameter="INS_ACCOFFS_Z" field="Description" versions="4.7.3" englishSha256="860cdab183f39e234b3edaee400e91ffde891abd282639465c297bc616116bd1" recordSha256="ac63d955aa3d85c64a11b10aafda03afe99d5565922f02132038a4a18c0f66af">
+      <english>Accelerometer offsets of Z axis. This is setup using the acceleration calibration or level operations</english>
+      <chinese>加速度计 Z 轴偏移量，在加速度计校准或水平校准时设定。</chinese>
+    </translation>
+    <translation family="AP_Periph" parameter="INS_POS1_X" field="Description" versions="4.7.3" englishSha256="a9c82322a4701e6f7c9279848be12bf7031f83e2703c30e85c9f4ac3360928ba" recordSha256="707a8a3ba9ca9c7155b51a3adb6c962b3a0f0255008e4188d569622d0b029b20">
+      <english>X position of the first IMU Accelerometer in body frame. Positive X is forward of the origin. Attention: The IMU should be located as close to the vehicle c.g. as practical so that the value of this parameter is minimised. Failure to do so can result in noisy navigation velocity measurements due to vibration and IMU gyro noise. If the IMU cannot be moved and velocity noise is a problem, a location closer to the IMU can be used as the body frame origin.</english>
+      <chinese>第一组 IMU 加速度计在机体系中的 X 坐标。相对原点，向前为正。安装位置应尽量靠近飞行器重心，使此偏移量尽可能小。偏移过大时，振动与陀螺仪噪声可能使导航速度估计的噪声增大。传感器无法移动且速度估计噪声过大时，可把机体系原点设在更接近 IMU 的位置。</chinese>
+    </translation>
+    <translation family="AP_Periph" parameter="INS_POS1_Y" field="Description" versions="4.7.3" englishSha256="62d2b17d06d9d258f9258713d719bdad0480449995ceef8b0002f193da401a53" recordSha256="4117691adfba13e529fa94012ea3c56e11e7df8cea16b9b6a230f9c6705f215d">
+      <english>Y position of the first IMU accelerometer in body frame. Positive Y is to the right of the origin. Attention: The IMU should be located as close to the vehicle c.g. as practical so that the value of this parameter is minimised. Failure to do so can result in noisy navigation velocity measurements due to vibration and IMU gyro noise. If the IMU cannot be moved and velocity noise is a problem, a location closer to the IMU can be used as the body frame origin.</english>
+      <chinese>第一组 IMU 加速度计在机体系中的 Y 坐标。相对原点，向右为正。安装位置应尽量靠近飞行器重心，使此偏移量尽可能小。偏移过大时，振动与陀螺仪噪声可能使导航速度估计的噪声增大。传感器无法移动且速度估计噪声过大时，可把机体系原点设在更接近 IMU 的位置。</chinese>
+    </translation>
+    <translation family="AP_Periph" parameter="INS_POS1_Z" field="Description" versions="4.7.3" englishSha256="c31fc788b8efb17adec512add7591bc8e0785703544aa1dec220fe0fc8b53f55" recordSha256="48981c4430e22eeb36ff4cad5af070151370ae0300ec0d701a2fad5e426e8ef9">
+      <english>Z position of the first IMU accelerometer in body frame. Positive Z is down from the origin. Attention: The IMU should be located as close to the vehicle c.g. as practical so that the value of this parameter is minimised. Failure to do so can result in noisy navigation velocity measurements due to vibration and IMU gyro noise. If the IMU cannot be moved and velocity noise is a problem, a location closer to the IMU can be used as the body frame origin.</english>
+      <chinese>第一组 IMU 加速度计在机体系中的 Z 坐标。相对原点，向下为正。安装位置应尽量靠近飞行器重心，使此偏移量尽可能小。偏移过大时，振动与陀螺仪噪声可能使导航速度估计的噪声增大。传感器无法移动且速度估计噪声过大时，可把机体系原点设在更接近 IMU 的位置。</chinese>
+    </translation>
+    <translation family="AP_Periph" parameter="INS_STILL_THRESH" field="Description" versions="4.7.3" englishSha256="bcae7f4445e878714b4fa542dc08e4894d3c2be432e427648787affe42f3cf60" recordSha256="bf178bf0b5531552741bca94c6d7707ca5c5ff110260083dfd06d60d96ce95ce">
+      <english>Threshold to tolerate vibration to determine if vehicle is motionless. This depends on the frame type and if there is a constant vibration due to motors before launch or after landing. Total motionless is about 0.05. Suggested values: Planes/rover use 0.1, multirotors use 1, tradHeli uses 5</english>
+      <chinese>用于判断飞行器是否静止的振动阈值。阈值取决于机架类型，以及起飞前或着陆后电机是否引起持续振动。完全静止时的量值约为 0.05。上游建议值为固定翼和地面车 0.1、多旋翼 1、传统直升机 5。</chinese>
+    </translation>
+    <translation family="AP_Periph" parameter="INS_ACC1_CALTEMP" field="Description" versions="4.7.3" englishSha256="99d059c3e461584fb6c577efd3d92b64c6bf2018feac068017be253aae61985a" recordSha256="3a0ad62a8c32f104df6c95c00c90deb798a8ba4171401d7d6fe0e9ef4ea64708">
+      <english>Temperature that the 1st accelerometer was calibrated at</english>
+      <chinese>第一组加速度计进行校准时的温度。</chinese>
+    </translation>
+    <translation family="AP_Periph" parameter="INS_GYR1_CALTEMP" field="Description" versions="4.7.3" englishSha256="63eb19640938085818e74e64ae2f4a0d9b1863ebc64298662750cd15ffcf4f1d" recordSha256="6b4da25a3118f86e4b7e36659d333318df29097df0c47cd1fb040becf5f73719">
+      <english>Temperature that the 1st gyroscope was calibrated at</english>
+      <chinese>第一组陀螺仪进行校准时的温度。</chinese>
     </translation>
   </parameterTranslations>
 </apPeriphParameterDescriptions>

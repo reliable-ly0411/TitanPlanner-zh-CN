@@ -45,6 +45,97 @@
           </bitmask>
           <field name="Bitmask">0:FirstIMU,1:SecondIMU,2:ThirdIMU,3:FourthIMU,4:FifthIMU,5:SixthIMU,6:SeventhIMU</field>
         </param>
+        <param humanName="Gyro offsets of X axis" name="INS_GYROFFS_X" documentation="Gyro sensor offsets of X axis. This is setup on each boot during gyro calibrations" user="Advanced" calibration="1">
+          <field name="Units">rad/s</field>
+          <field name="UnitText">radians per second</field>
+          <field name="Calibration">1</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="Gyro offsets of Y axis" name="INS_GYROFFS_Y" documentation="Gyro sensor offsets of Y axis. This is setup on each boot during gyro calibrations" user="Advanced" calibration="1">
+          <field name="Units">rad/s</field>
+          <field name="UnitText">radians per second</field>
+          <field name="Calibration">1</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="Gyro offsets of Z axis" name="INS_GYROFFS_Z" documentation="Gyro sensor offsets of Z axis. This is setup on each boot during gyro calibrations" user="Advanced" calibration="1">
+          <field name="Units">rad/s</field>
+          <field name="UnitText">radians per second</field>
+          <field name="Calibration">1</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="Accelerometer scaling of X axis" name="INS_ACCSCAL_X" documentation="Accelerometer scaling of X axis.  Calculated during acceleration calibration routine" user="Advanced" calibration="1">
+          <field name="Range">0.8 1.2</field>
+          <field name="Calibration">1</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="Accelerometer scaling of Y axis" name="INS_ACCSCAL_Y" documentation="Accelerometer scaling of Y axis  Calculated during acceleration calibration routine" user="Advanced" calibration="1">
+          <field name="Range">0.8 1.2</field>
+          <field name="Calibration">1</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="Accelerometer scaling of Z axis" name="INS_ACCSCAL_Z" documentation="Accelerometer scaling of Z axis  Calculated during acceleration calibration routine" user="Advanced" calibration="1">
+          <field name="Range">0.8 1.2</field>
+          <field name="Calibration">1</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="Accelerometer offsets of X axis" name="INS_ACCOFFS_X" documentation="Accelerometer offsets of X axis. This is setup using the acceleration calibration or level operations" user="Advanced" calibration="1">
+          <field name="Units">m/s/s</field>
+          <field name="UnitText">meters per square second</field>
+          <field name="Range">-3.5 3.5</field>
+          <field name="Calibration">1</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="Accelerometer offsets of Y axis" name="INS_ACCOFFS_Y" documentation="Accelerometer offsets of Y axis. This is setup using the acceleration calibration or level operations" user="Advanced" calibration="1">
+          <field name="Units">m/s/s</field>
+          <field name="UnitText">meters per square second</field>
+          <field name="Range">-3.5 3.5</field>
+          <field name="Calibration">1</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="Accelerometer offsets of Z axis" name="INS_ACCOFFS_Z" documentation="Accelerometer offsets of Z axis. This is setup using the acceleration calibration or level operations" user="Advanced" calibration="1">
+          <field name="Units">m/s/s</field>
+          <field name="UnitText">meters per square second</field>
+          <field name="Range">-3.5 3.5</field>
+          <field name="Calibration">1</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="IMU accelerometer X position" name="INS_POS1_X" documentation="X position of the first IMU Accelerometer in body frame. Positive X is forward of the origin. Attention: The IMU should be located as close to the vehicle c.g. as practical so that the value of this parameter is minimised. Failure to do so can result in noisy navigation velocity measurements due to vibration and IMU gyro noise. If the IMU cannot be moved and velocity noise is a problem, a location closer to the IMU can be used as the body frame origin." user="Advanced">
+          <field name="Units">m</field>
+          <field name="UnitText">meters</field>
+          <field name="Range">-5 5</field>
+          <field name="Increment">0.01</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="IMU accelerometer Y position" name="INS_POS1_Y" documentation="Y position of the first IMU accelerometer in body frame. Positive Y is to the right of the origin. Attention: The IMU should be located as close to the vehicle c.g. as practical so that the value of this parameter is minimised. Failure to do so can result in noisy navigation velocity measurements due to vibration and IMU gyro noise. If the IMU cannot be moved and velocity noise is a problem, a location closer to the IMU can be used as the body frame origin." user="Advanced">
+          <field name="Units">m</field>
+          <field name="UnitText">meters</field>
+          <field name="Range">-5 5</field>
+          <field name="Increment">0.01</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="IMU accelerometer Z position" name="INS_POS1_Z" documentation="Z position of the first IMU accelerometer in body frame. Positive Z is down from the origin. Attention: The IMU should be located as close to the vehicle c.g. as practical so that the value of this parameter is minimised. Failure to do so can result in noisy navigation velocity measurements due to vibration and IMU gyro noise. If the IMU cannot be moved and velocity noise is a problem, a location closer to the IMU can be used as the body frame origin." user="Advanced">
+          <field name="Units">m</field>
+          <field name="UnitText">meters</field>
+          <field name="Range">-5 5</field>
+          <field name="Increment">0.01</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="Stillness threshold for detecting if we are moving" name="INS_STILL_THRESH" documentation="Threshold to tolerate vibration to determine if vehicle is motionless. This depends on the frame type and if there is a constant vibration due to motors before launch or after landing. Total motionless is about 0.05. Suggested values: Planes/rover use 0.1, multirotors use 1, tradHeli uses 5" user="Advanced">
+          <field name="Range">0.05 50</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="Calibration temperature for 1st accelerometer" name="INS_ACC1_CALTEMP" documentation="Temperature that the 1st accelerometer was calibrated at" user="Advanced" calibration="1">
+          <field name="Units">degC</field>
+          <field name="UnitText">degrees Celsius</field>
+          <field name="Calibration">1</field>
+          <wireType>real</wireType>
+        </param>
+        <param humanName="Calibration temperature for 1st gyroscope" name="INS_GYR1_CALTEMP" documentation="Temperature that the 1st gyroscope was calibrated at" user="Advanced" calibration="1">
+          <field name="Units">degC</field>
+          <field name="UnitText">degrees Celsius</field>
+          <field name="Calibration">1</field>
+          <wireType>real</wireType>
+        </param>
       </parameters>
     </libraries>
   </paramfile>
