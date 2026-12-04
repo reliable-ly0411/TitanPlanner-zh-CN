@@ -26,7 +26,7 @@ def requires_manual_workflow_sync(branch, old, target):
         return False
     # Check the whole incoming history, including workflow changes later reverted.
     commits = f'{old}..{target}' if old else target
-    return bool(git('log', '-1', '--format=%H', commits, '--', '.github/workflows/'))
+    return bool(git('log', '-1', '--full-history', '--format=%H', commits, '--', '.github/workflows/'))
 
 
 def sync(branch):
