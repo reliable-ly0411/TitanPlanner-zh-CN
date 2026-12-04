@@ -302,6 +302,72 @@ namespace MissionPlannerTests.Utilities
             });
         }
 
+        [TestMethod]
+        public void BundledMfeCaptionKeepsContrastOnBothLightThemeHitRegions()
+        {
+            InSta(() =>
+            {
+                var directory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+                var assets = Path.Combine(directory, "toolbar-brand");
+                Directory.CreateDirectory(assets);
+                try
+                {
+                    using (var fixture = new ToolbarFixture(1, 1231, false, () => "mfe", directory))
+                    {
+                        var logo = fixture.Brand.Control;
+                        var bounds = fixture.Brand.Bounds;
+                        var light = Color.FromArgb(238, 238, 238);
+                        var dark = Color.FromArgb(32, 32, 32);
+                        var backing = Color.FromArgb(48, 48, 48);
+                        int height = logo.Height * 2 / 3;
+                        int top = (logo.Height - height) / 2;
+                        int bottom = top + height - 1;
+                        int middle = logo.Width / 2;
+                        using (var lightTile = new Bitmap(2, 2))
+                        using (var darkTile = new Bitmap(2, 2))
+                        using (var frame = new Bitmap(logo.Width, logo.Height))
+                        {
+                            using (var graphics = Graphics.FromImage(lightTile)) graphics.Clear(light);
+                            using (var graphics = Graphics.FromImage(darkTile)) graphics.Clear(dark);
+                            fixture.Menu.BackgroundImageLayout = ImageLayout.Tile;
+                            fixture.Menu.BackgroundImage = lightTile;
+                            logo.DrawToBitmap(frame, logo.ClientRectangle);
+                            Assert.AreEqual(backing.ToArgb(), frame.GetPixel(middle - 1, bottom).ToArgb());
+                            Assert.AreEqual(backing.ToArgb(), frame.GetPixel(middle, bottom).ToArgb());
+                            Assert.AreEqual(light.ToArgb(), frame.GetPixel(middle + 20, top + 1).ToArgb(),
+                                "The original dark mark still sits on the light toolbar.");
+                            Assert.AreEqual(light.ToArgb(), frame.GetPixel(middle, bottom + 2).ToArgb());
+
+                            fixture.Menu.BackgroundImage = darkTile;
+                            logo.DrawToBitmap(frame, logo.ClientRectangle);
+                            Assert.AreEqual(dark.ToArgb(), frame.GetPixel(middle, bottom).ToArgb());
+                            fixture.Menu.BackgroundImage = lightTile;
+                            logo.DrawToBitmap(frame, logo.ClientRectangle);
+                            Assert.AreEqual(backing.ToArgb(), frame.GetPixel(middle, bottom).ToArgb());
+
+                            Assert.AreEqual(bounds, fixture.Brand.Bounds);
+                            AssertPartition(logo);
+                            ((Button)logo.Controls["MenuArduPilotLink"]).PerformClick();
+                            ((Button)logo.Controls["MenuLocalizedGitHub"]).PerformClick();
+                            CollectionAssert.AreEqual(new[]
+                            {
+                                "https://ardupilot.org/?utm_source=Menu&utm_campaign=MP", BrandLogoLinks.GitHubUrl
+                            }, fixture.Opened);
+
+                            SaveFixture(Path.Combine(assets, "mfe-light.png"), Color.Lime);
+                            BrandLogoLinks.NotifyUserBrandChanged();
+                            logo.DrawToBitmap(frame, logo.ClientRectangle);
+                            Assert.AreEqual(Color.Lime.ToArgb(), frame.GetPixel(middle, logo.Height / 2).ToArgb());
+                            Assert.AreEqual(light.ToArgb(), frame.GetPixel(middle, bottom).ToArgb(),
+                                "Imported MFE artwork keeps its transparent background.");
+                            fixture.Menu.BackgroundImage = null;
+                        }
+                    }
+                }
+                finally { Directory.Delete(directory, true); }
+            });
+        }
+
         private static void SaveFixture(string path, Color color)
         {
             using (var bitmap = new Bitmap(20, 20))
@@ -559,7 +625,7 @@ namespace MissionPlannerTests.Utilities
             public readonly ToolStripButton Original;
             public readonly List<string> Opened = new List<string>();
 
-            public ToolbarFixture(double scale, int width, bool connected, Func<string> preset = null)
+            public ToolbarFixture(double scale, int width, bool connected, Func<string> preset = null, string dataDirectory = null)
             {
                 Form = new Form { AutoScaleMode = AutoScaleMode.None, ClientSize = new Size(width, 250), StartPosition = FormStartPosition.Manual, Location = Point.Empty };
                 Menu = new MenuStrip { AutoSize = false, Height = (int)Math.Round(58 * scale), Padding = Padding.Empty, BackColor = Color.FromArgb(64, 64, 64) };
@@ -593,7 +659,7 @@ namespace MissionPlannerTests.Utilities
                 Brand = preset == null
                     ? BrandLogoLinks.Configure(Menu, Original, Opened.Add, Connection, Connect)
                     : BrandLogoLinks.ConfigureUserBrand(Menu, Original, Opened.Add,
-                        preset, () => null, Connection, Connect);
+                        preset, () => dataDirectory, Connection, Connect);
                 Form.Show();
                 Menu.PerformLayout();
                 Application.DoEvents();
