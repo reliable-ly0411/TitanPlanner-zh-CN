@@ -4685,6 +4685,31 @@ internal static class Program
         }
     }
 
+    private static void CheckPx4AuterionDefaultBoard()
+    {
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        const uint version = 0x011200ffu;
+        const uint auterionCrc = 0x8ea11289u;
+        const uint stockCrc = 0xb7e49ea5u;
+        var build = new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 };
+        var catalog = Px4ParameterDescriptionCatalog.LoadBundled();
+        var auterion = catalog.Identify(version, build, 0, 53, 53, uri, auterionCrc);
+        Check(auterion?.Key.StartsWith("v1.18.0/auterion_fmu-v6x_default/", StringComparison.Ordinal) == true,
+            "the shipped Auterion default emits zero vendor and nonzero product and board identifiers");
+        var stock = catalog.Identify(version, build, 0x3185, 53, 53, uri, stockCrc);
+        Check(stock?.Key.StartsWith("v1.18.0/px4_fmu-v6x_default/", StringComparison.Ordinal) == true &&
+              catalog.Identify(version, build, 0x3185, 53, 53, uri, auterionCrc) == null &&
+              catalog.Identify(version, build, 0, 53, 53, uri, stockCrc) == null,
+            "the stock FMUv6X and Auterion share product and board numbers with distinct vendor and component CRC");
+        Check(catalog.Identify(version, build, 0, 0, 0, uri, auterionCrc) == null &&
+              catalog.IdentifyLegacy(version, build, 0, 53, 53) == null,
+            "the default still requires its exact nonzero product and board numbers and component metadata");
+        var qnh = auterion.Present("SENS_BARO_QNH", true);
+        Check(qnh.SearchText.Contains("海平面修正气压") && qnh.Units == "hPa" && qnh.Options == "500.0 1500.0" &&
+              auterion.Present("PWM_AUX_FAIL9", true) == null,
+            "exact Auterion QNH is searchable and conflicting source stays on the original path");
+    }
+
     private static void CheckPx4Official1150Help()
     {
         const string uri = "mftp://etc/extras/component_general.json.xz";
@@ -4834,6 +4859,7 @@ internal static class Program
         if (args.Length == 1 && args[0] == "--px4-exact-default-boards")
         {
             CheckPx4DefaultBoardDescriptions();
+            CheckPx4AuterionDefaultBoard();
             Console.WriteLine("PX4 exact default boards: " + assertions + " assertions passed.");
             return;
         }
@@ -4930,6 +4956,7 @@ internal static class Program
         CheckPx4CrossReleaseDescriptionReuse();
         CheckPx4Official1150Help();
         CheckPx4DefaultBoardDescriptions();
+        CheckPx4AuterionDefaultBoard();
         await CheckSimulatorParameterHelp();
         CheckLegacyPx4StockParameterHelp();
         await CheckOfficial470DisplayHelp(bundled, catalog, bundle, null);
