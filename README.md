@@ -22,6 +22,46 @@
 | 稳定 `zh-CN` | [![zh-CN 相对 Titanmain 领先](https://img.shields.io/github/commits-difference/reliable-ly0411/TitanPlanner-zh-CN?base=Titanmain&head=zh-CN&label=ahead&color=blue)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/Titanmain...zh-CN) [![zh-CN 相对 Titanmain 落后](https://img.shields.io/github/commits-difference/reliable-ly0411/TitanPlanner-zh-CN?base=zh-CN&head=Titanmain&label=behind&color=orange)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/zh-CN...Titanmain) | [![zh-CN 相对 missionmain 领先](https://img.shields.io/github/commits-difference/reliable-ly0411/TitanPlanner-zh-CN?base=missionmain&head=zh-CN&label=ahead&color=blue)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/missionmain...zh-CN) [![zh-CN 相对 missionmain 落后](https://img.shields.io/github/commits-difference/reliable-ly0411/TitanPlanner-zh-CN?base=zh-CN&head=missionmain&label=behind&color=orange)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/zh-CN...missionmain) |
 | 开发 `zh-CN-dev` | [![zh-CN-dev 相对 Titanmain 领先](https://img.shields.io/github/commits-difference/reliable-ly0411/TitanPlanner-zh-CN?base=Titanmain&head=zh-CN-dev&label=ahead&color=blue)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/Titanmain...zh-CN-dev) [![zh-CN-dev 相对 Titanmain 落后](https://img.shields.io/github/commits-difference/reliable-ly0411/TitanPlanner-zh-CN?base=zh-CN-dev&head=Titanmain&label=behind&color=orange)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/zh-CN-dev...Titanmain) | [![zh-CN-dev 相对 missionmain 领先](https://img.shields.io/github/commits-difference/reliable-ly0411/TitanPlanner-zh-CN?base=missionmain&head=zh-CN-dev&label=ahead&color=blue)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/missionmain...zh-CN-dev) [![zh-CN-dev 相对 missionmain 落后](https://img.shields.io/github/commits-difference/reliable-ly0411/TitanPlanner-zh-CN?base=zh-CN-dev&head=missionmain&label=behind&color=orange)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/zh-CN-dev...missionmain) |
 
-## 上游与许可
+## 上游项目：Mission Planner — Titan Dynamics Edition
 
-[TitanPlanner](https://github.com/Titan-Dynamics/TitanPlanner) 源自 [ArduPilot Mission Planner](https://github.com/ArduPilot/MissionPlanner)。上游功能及其他平台的支持情况见 [TitanPlanner 官方说明](https://github.com/Titan-Dynamics/TitanPlanner#readme)。本仓库提供 Windows 发布包。许可见 [COPYING.txt](COPYING.txt)。
+[TitanPlanner](https://github.com/Titan-Dynamics/TitanPlanner) 是 [ArduPilot Mission Planner](https://github.com/ArduPilot/MissionPlanner) 的衍生项目，主要改进桌面界面、交互和易用性。本仓在这条开源链上维护增强简体中文，并保留原版简体中文。
+
+以下上游介绍整理自 `Titanmain` 对应的固定提交 [`399939a98eaf9f31ee2ae1d003f918419838025b`](https://github.com/Titan-Dynamics/TitanPlanner/tree/399939a98eaf9f31ee2ae1d003f918419838025b)。[该版原始 README 和界面截图](https://github.com/Titan-Dynamics/TitanPlanner/blob/399939a98eaf9f31ee2ae1d003f918419838025b/README.md) 保留了原厂说明；下述平台状态也以该版上游声明为准。
+
+### TitanPlanner 的增强项
+
+- 重整 HUD、参数编辑器和选项卡布局，改善常用界面的操作体验。
+- 提供实时三维地图、飞行器模型和 ADS-B 显示。
+- 提供借鉴 Betaflight 布局的电机设置界面、USB 自动连接和离线地图包。
+
+完整上游功能与修复列表见 [固定版本的 CHANGES.md](https://github.com/Titan-Dynamics/TitanPlanner/blob/399939a98eaf9f31ee2ae1d003f918419838025b/CHANGES.md)。这些是上游功能介绍；本仓的汉化覆盖与实测范围分别见前面的参数说明、消息说明及各版本发布说明。
+
+### 安装与平台范围
+
+**本仓汉化包仅提供 Windows 版本。** 从 [TitanPlanner-zh-CN Releases](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases) 下载 MSI 或完整 ZIP；安装、校验及使用 .NET 8 SDK 构建源码的方法见 [中文使用与构建说明](README.zh-CN.md)。
+
+Titan Dynamics 原厂 Windows 包见 [原厂 Releases](https://github.com/Titan-Dynamics/TitanPlanner/releases)。它们与本仓汉化包分别发布；原厂源码使用 Visual Studio 2022 的构建入口见 [固定版本原厂安装说明](https://github.com/Titan-Dynamics/TitanPlanner/blob/399939a98eaf9f31ee2ae1d003f918419838025b/README.md#installation)。
+
+| 平台 | 该固定版本的上游声明 | 本仓发布范围 |
+| --- | --- | --- |
+| Windows | 完整支持，推荐平台 | 提供 MSI 安装版和 ZIP 便携版 |
+| Linux（Mono） | 开发中 | 不提供 Linux 发布包 |
+| macOS | 开发中 | 不提供 macOS 发布包 |
+| Android | 开发中 | 不提供 Android 发布包 |
+| iOS | 开发中 | 不提供 iOS 发布包 |
+
+Linux/Mono 的原厂构建和运行说明见 [固定版本 Linux/README.md](https://github.com/Titan-Dynamics/TitanPlanner/blob/399939a98eaf9f31ee2ae1d003f918419838025b/Linux/README.md)。其中其他上游的预编译下载不属于本仓汉化发行。
+
+### 数据来源与许可
+
+- 实时 ADS-B 数据来自 [adsb.fi](https://adsb.fi)，上游 README 标注用途为个人、非商业使用。
+- 电机机架示意图来自 [ArduPilot 文档](https://ardupilot.org/copter/docs/connect-escs-and-motors.html)，上游注明 CC BY-SA 3.0，素材位于 [MotorFrames](MotorFrames/)。
+- 软件许可见 [COPYING.txt](COPYING.txt)（GNU GPL v3）。依赖、数据及素材随附的来源和许可说明继续适用。
+
+### Mission Planner 上游归属
+
+- 原始项目：[ArduPilot/MissionPlanner](https://github.com/ArduPilot/MissionPlanner)。
+- 使用文档：[ArduPilot Mission Planner](https://ardupilot.org/planner/)。
+- 社区支持：[Mission Planner 讨论区](https://discuss.ardupilot.org/c/ground-control-software/mission-planner)。
+
+本仓保留 Titan Dynamics、Mission Planner 及各贡献者的原有归属；原版与增强版的差异可从上方双上游比较入口查看。
