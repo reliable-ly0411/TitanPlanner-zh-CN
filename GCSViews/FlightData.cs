@@ -1609,7 +1609,7 @@ namespace MissionPlanner.GCSViews
         private static bool Add3DMapVehicle(List<Map3D.VehicleFeed> vehicles, MAVState MAV)
         {
             var cs = MAV.cs;
-            if (cs.lat == 0 || cs.lng == 0)
+            if (cs.lat == 0 || cs.lng == 0 || !Map3D.HasPosition(MAV))
                 return false;
 
             var terrainAlt = srtm.getAltitude(cs.lat, cs.lng).alt;
