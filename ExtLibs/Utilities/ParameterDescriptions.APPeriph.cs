@@ -50,9 +50,12 @@ namespace MissionPlanner.Utilities
                 ? release : null;
         }
 
-        public string Describe(string name)
+        public string Describe(string name) => Describe(name, isRealValue: false);
+
+        public string Describe(string name, bool isRealValue)
         {
-            if (!records.TryGetValue(name, out var record)) return null;
+            if (!records.TryGetValue(name, out var record) ||
+                (string)record.Element("wireType") != (isRealValue ? "real" : null)) return null;
             var english = (string)record.Attribute("documentation");
             if (!translations.TryGetValue(name, out var note)) return english;
             var fingerprint = ParameterDescriptionCatalog.Hash(
