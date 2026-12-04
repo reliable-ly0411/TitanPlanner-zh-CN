@@ -63,10 +63,35 @@
                                             release.Elements("param").Remove();
                                         }
                                     }
+
+                                    // Reuse identical complete records across the remaining ordered sets.
+                                    var recordGroups = catalog.Root.Elements("release")
+                                        .Concat(parameterSets.Elements("parameterSet")).Elements("param")
+                                        .GroupBy(record => record.ToString(SaveOptions.DisableFormatting).Replace("\r\n", "\n"),
+                                            StringComparer.Ordinal);
+                                    var parameterRecords = new XElement("parameterRecords");
+                                    foreach (var group in recordGroups.Where(records => records.Skip(1).Any()))
+                                    {
+                                        var id = BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(group.Key)))
+                                            .Replace("-", "").ToLowerInvariant();
+                                        parameterRecords.Add(new XElement("record", new XAttribute("id", id), group.First()));
+                                        foreach (var record in group)
+                                        {
+                                            var slot = new XElement("param", new XAttribute("name", (string)record.Attribute("name")),
+                                                new XAttribute("recordRef", id));
+                                            record.ReplaceWith(slot);
+                                        }
+                                    }
+                                    if (parameterRecords.HasElements)
+                                    {
+                                        catalog.Root.SetAttributeValue("schemaVersion", "3");
+                                        catalog.Root.Add(parameterRecords);
+                                    }
                                 }
                                 if (parameterSets.HasElements)
                                 {
-                                    catalog.Root.SetAttributeValue("schemaVersion", "2");
+                                    if (catalog.Root.Element("parameterRecords") == null)
+                                        catalog.Root.SetAttributeValue("schemaVersion", "2");
                                     catalog.Root.Add(parameterSets);
                                 }
                             }
