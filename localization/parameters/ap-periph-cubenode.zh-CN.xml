@@ -19,6 +19,32 @@
           <field name="UnitText">hertz</field>
           <field name="Range">0 256</field>
         </param>
+        <param humanName="Gyro Calibration scheme" name="INS_GYR_CAL" documentation="Conrols when automatic gyro calibration is performed" user="Advanced">
+          <values>
+            <value code="0">Never</value>
+            <value code="1">Start-up only</value>
+          </values>
+        </param>
+        <param humanName="Fast sampling mask" name="INS_FAST_SAMPLE" documentation="Mask of IMUs to enable fast sampling on, if available" user="Advanced">
+          <bitmask>
+            <bit code="0">FirstIMU</bit>
+            <bit code="1">SecondIMU</bit>
+            <bit code="2">ThirdIMU</bit>
+          </bitmask>
+          <field name="Bitmask">0:FirstIMU,1:SecondIMU,2:ThirdIMU</field>
+        </param>
+        <param humanName="IMU enable mask" name="INS_ENABLE_MASK" documentation="Bitmask of IMUs to enable. It can be used to prevent startup of specific detected IMUs" user="Advanced">
+          <bitmask>
+            <bit code="0">FirstIMU</bit>
+            <bit code="1">SecondIMU</bit>
+            <bit code="2">ThirdIMU</bit>
+            <bit code="3">FourthIMU</bit>
+            <bit code="4">FifthIMU</bit>
+            <bit code="5">SixthIMU</bit>
+            <bit code="6">SeventhIMU</bit>
+          </bitmask>
+          <field name="Bitmask">0:FirstIMU,1:SecondIMU,2:ThirdIMU,3:FourthIMU,4:FifthIMU,5:SixthIMU,6:SeventhIMU</field>
+        </param>
       </parameters>
     </libraries>
   </paramfile>
@@ -38,6 +64,18 @@
     <translation family="AP_Periph" parameter="INS_ACCEL_FILTER" field="Description" versions="4.7.3" englishSha256="1e7fd67468dfb2c6b52585c3eca4788a6deda519bc012de00b33f1b427cbc376" recordSha256="9393f4ef6d370e36a24e5491029be918a1b55ee30d442ca34a1dcd3e1737ab34">
       <english>Filter cutoff frequency for accelerometers. This can be set to a lower value to try to cope with very high vibration levels in aircraft. A value of zero means no filtering (not recommended!)</english>
       <chinese>加速度计低通滤波器的截止频率。飞行器振动很强时，可尝试降低该频率。设为 0 会关闭此低通滤波，通常不建议这样设置。</chinese>
+    </translation>
+    <translation family="AP_Periph" parameter="INS_GYR_CAL" field="Description" versions="4.7.3" englishSha256="7c5a6f966222369bf1260676ff6338804909286e1b3d0464bc1282a1666d26d2" recordSha256="b6e7f863edade6ee317d7aed0111dfc6d7cce659fedf7021dae55acbee5316e2">
+      <english>Conrols when automatic gyro calibration is performed</english>
+      <chinese>设置陀螺仪何时执行自动校准。</chinese>
+    </translation>
+    <translation family="AP_Periph" parameter="INS_FAST_SAMPLE" field="Description" versions="4.7.3" englishSha256="4214a62c2e9f1eb36fad6bbbd3a64af651d34650c7a5cd1020e222bae9d8cf37" recordSha256="4678696a9c0d3c6b38b659bcbfad30dbb4865e2800f566fdb1c71c46e36d529a">
+      <english>Mask of IMUs to enable fast sampling on, if available</english>
+      <chinese>选择哪些支持快速采样的 IMU 启用该功能的位掩码。</chinese>
+    </translation>
+    <translation family="AP_Periph" parameter="INS_ENABLE_MASK" field="Description" versions="4.7.3" englishSha256="c5c850fbbf5cc339c00fdde4a6f6ca8ef3d49c43f66b96811d284a4f234db585" recordSha256="2e64293f97427a93234b8d08d1fdb5b0add6ef381c121d0415831f6c2b7e52a9">
+      <english>Bitmask of IMUs to enable. It can be used to prevent startup of specific detected IMUs</english>
+      <chinese>选择允许启动的 IMU 的位掩码，可阻止指定的 IMU 启动。</chinese>
     </translation>
   </parameterTranslations>
 </apPeriphParameterDescriptions>

@@ -19,6 +19,32 @@
           <field name="UnitText">hertz</field>
           <field name="Range">0 256</field>
         </param>
+        <param humanName="Gyro Calibration scheme" name="INS_GYR_CAL" documentation="Conrols when automatic gyro calibration is performed" user="Advanced">
+          <values>
+            <value code="0">Never</value>
+            <value code="1">Start-up only</value>
+          </values>
+        </param>
+        <param humanName="Fast sampling mask" name="INS_FAST_SAMPLE" documentation="Mask of IMUs to enable fast sampling on, if available" user="Advanced">
+          <bitmask>
+            <bit code="0">FirstIMU</bit>
+            <bit code="1">SecondIMU</bit>
+            <bit code="2">ThirdIMU</bit>
+          </bitmask>
+          <field name="Bitmask">0:FirstIMU,1:SecondIMU,2:ThirdIMU</field>
+        </param>
+        <param humanName="IMU enable mask" name="INS_ENABLE_MASK" documentation="Bitmask of IMUs to enable. It can be used to prevent startup of specific detected IMUs" user="Advanced">
+          <bitmask>
+            <bit code="0">FirstIMU</bit>
+            <bit code="1">SecondIMU</bit>
+            <bit code="2">ThirdIMU</bit>
+            <bit code="3">FourthIMU</bit>
+            <bit code="4">FifthIMU</bit>
+            <bit code="5">SixthIMU</bit>
+            <bit code="6">SeventhIMU</bit>
+          </bitmask>
+          <field name="Bitmask">0:FirstIMU,1:SecondIMU,2:ThirdIMU,3:FourthIMU,4:FifthIMU,5:SixthIMU,6:SeventhIMU</field>
+        </param>
       </parameters>
     </libraries>
   </paramfile>
