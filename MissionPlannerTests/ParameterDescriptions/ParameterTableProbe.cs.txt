@@ -84,7 +84,8 @@ internal static class ParameterTableProbe
     static void CheckLegacyPx4Metadata(string root, Type viewType)
     {
         var wire = Assembly.LoadFrom(Path.Combine(root, "MAVLink.dll"));
-        var codec = Activator.CreateInstance(wire.GetType("MAVLink+MavlinkParse", true));
+        var codecType = wire.GetType("MAVLink+MavlinkParse", true);
+        var codec = codecType.GetConstructor(new[] { typeof(bool) }).Invoke(new object[] { false });
         var readIdentity = viewType.GetMethod("ReadDescriptionIdentity", BindingFlags.Static | BindingFlags.NonPublic);
         var vehicleType = readIdentity.GetParameters()[0].ParameterType;
         var add = vehicleType.GetMethod("addPacket");
@@ -100,6 +101,9 @@ internal static class ParameterTableProbe
         {
             using (var vehicle = (IDisposable)Activator.CreateInstance(vehicleType, new object[] { null, 0u, (byte)0 }))
             {
+                // The detached state avoids subscribing to a live interface. Set the identity used by the input frames.
+                vehicleType.GetProperty("sysid").SetValue(vehicle, 31u, null);
+                vehicleType.GetProperty("compid").SetValue(vehicle, (byte)1, null);
                 var state = vehicleType.GetField("cs").GetValue(vehicle);
                 var firmware = state.GetType().GetField("firmware");
                 firmware.SetValue(state, Enum.Parse(firmware.FieldType, "PX4"));
@@ -177,6 +181,14 @@ internal static class ParameterTableProbe
             {
                 var flags = BindingFlags.Instance | BindingFlags.NonPublic;
                 var grid = (DataGridView)viewType.GetField("Params", flags).GetValue(view);
+                // The fixture injects its own description session and applies metadata synchronously.
+                // Detach the production refresh before form.Show can schedule it.
+                var metadataTimer = (System.Timers.Timer)viewType.GetField("_metadataLoadTimer", flags).GetValue(view);
+                var refresh = viewType.GetMethod("MetadataLoadTimerOnElapsed", flags);
+                metadataTimer.Elapsed -= (System.Timers.ElapsedEventHandler)Delegate.CreateDelegate(
+                    typeof(System.Timers.ElapsedEventHandler), view, refresh);
+                metadataTimer.Stop();
+                Console.WriteLine("PROBE_PHASE: isolated metadata refresh on synthetic row fixture");
                 // These fixtures never activate a link, enter an editor or run the application's write handlers.
                 grid.RowEnter -= (DataGridViewCellEventHandler)Delegate.CreateDelegate(typeof(DataGridViewCellEventHandler), view, viewType.GetMethod("Params_RowEnter", flags));
                 grid.CellValueChanged -= (DataGridViewCellEventHandler)Delegate.CreateDelegate(typeof(DataGridViewCellEventHandler), view, viewType.GetMethod("Params_CellValueChanged", flags));
@@ -196,7 +208,8 @@ internal static class ParameterTableProbe
                 sessionType.GetField("Context", flags).SetValue(session, context);
                 sessionType.GetField("Snapshot", flags).SetValue(session, snapshot);
                 sessionType.GetField("Chinese", flags).SetValue(session, true);
-                viewType.GetField("_descriptionSession", flags).SetValue(view, session);
+                var sessionField = viewType.GetField("_descriptionSession", flags);
+                sessionField.SetValue(view, session);
                 var filter = viewType.GetMethod("filterList", flags); grid.CurrentCell = null;
                 // The description cell is still empty: Chinese search must inspect metadata for unseen rows.
                 foreach (var query in new[] { "航点", "航", "maximum distance" })
@@ -210,7 +223,11 @@ internal static class ParameterTableProbe
                 int defaultHeight = row.Height;
                 var apply = viewType.GetMethod("ApplyParameterDescriptionToRow", flags);
                 apply.Invoke(view, new object[] { row, text });
+                Console.WriteLine("PROBE_PHASE: before DoEvents descIsString={0} sessionIsInjected={1}",
+                    row.Cells["Desc"].Value is string, ReferenceEquals(sessionField.GetValue(view), session));
                 Application.DoEvents();
+                Console.WriteLine("PROBE_PHASE: after DoEvents descIsString={0} sessionIsInjected={1}",
+                    row.Cells["Desc"].Value is string, ReferenceEquals(sessionField.GetValue(view), session));
                 Check(grid.AutoSizeRowsMode == DataGridViewAutoSizeRowsMode.None && row.Height == defaultHeight,
                     "loading wrapped text preserves the default row height");
                 Check(((string)row.Cells["Desc"].Value).StartsWith(english, StringComparison.Ordinal), "original English is complete and first");
