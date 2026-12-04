@@ -1,11 +1,8 @@
 <Project>
   <ItemGroup>
-    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../localization/parameters/official-first-batch.xml.gz"
-                      LogicalName="MissionPlanner.Utilities.ParameterDescriptions.official.xml" WithCulture="false" />
-    <_ParameterDescriptionXml Include="$(MSBuildThisFileDirectory)../../localization/parameters/zh-CN.xml"
-                              LogicalName="MissionPlanner.Utilities.ParameterDescriptions.zh-CN.xml" WithCulture="false" />
-    <_ParameterDescriptionXml Include="$(MSBuildThisFileDirectory)../../localization/parameters/simulator-first-batch.xml"
-                              LogicalName="MissionPlanner.Utilities.ParameterDescriptions.simulator.xml" WithCulture="false" />
+    <_ParameterDescriptionXml Include="$(MSBuildThisFileDirectory)../../localization/parameters/px4-sd-logging.zh-CN.xml"
+                              LogicalName="MissionPlanner.Utilities.ParameterDescriptions.px4.xml" WithCulture="false"
+                              NormalizeGzipHeader="true" />
   </ItemGroup>
 
   <UsingTask TaskName="CompressParameterDescriptionResource"
@@ -14,6 +11,7 @@
     <ParameterGroup>
       <SourceFile ParameterType="System.String" Required="true" />
       <DestinationFile ParameterType="System.String" Required="true" />
+      <NormalizeGzipHeader ParameterType="System.String" />
     </ParameterGroup>
     <Task>
       <Using Namespace="System.IO" />
@@ -24,8 +22,17 @@
         {
             using (var input = File.OpenRead(SourceFile))
             using (var output = File.Create(temporary))
-            using (var compressed = new GZipStream(output, CompressionLevel.Optimal))
-                input.CopyTo(compressed);
+            {
+                using (var compressed = new GZipStream(output, CompressionLevel.Optimal, leaveOpen: true))
+                    input.CopyTo(compressed);
+
+                if (NormalizeGzipHeader == "true")
+                {
+                    // The gzip OS byte otherwise depends on the host zlib.
+                    output.Position = 9;
+                    output.WriteByte(255);
+                }
+            }
 
             if (File.Exists(DestinationFile))
                 File.Replace(temporary, DestinationFile, null);
@@ -45,6 +52,7 @@
           Outputs="@(_ParameterDescriptionXml->'$(IntermediateOutputPath)parameter-descriptions/%(Filename)%(Extension).gz')">
     <MakeDir Directories="$(IntermediateOutputPath)parameter-descriptions" />
     <CompressParameterDescriptionResource SourceFile="%(_ParameterDescriptionXml.FullPath)"
+          NormalizeGzipHeader="%(_ParameterDescriptionXml.NormalizeGzipHeader)"
           DestinationFile="$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'parameter-descriptions', '%(_ParameterDescriptionXml.Filename)%(_ParameterDescriptionXml.Extension).gz'))" />
   </Target>
 

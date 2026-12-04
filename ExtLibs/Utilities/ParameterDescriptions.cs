@@ -408,8 +408,25 @@ namespace MissionPlanner.Utilities
         private readonly XElement[] releases;
 
         public Px4ParameterDescriptionCatalog(byte[] metadata)
+            : this(ParameterDescriptionSnapshot.ReadXml(metadata))
         {
-            releases = ParameterDescriptionSnapshot.ReadXml(metadata).Root.Elements("release").ToArray();
+        }
+
+        private Px4ParameterDescriptionCatalog(XDocument metadata)
+        {
+            releases = metadata.Root.Elements("release").ToArray();
+        }
+
+        public static Px4ParameterDescriptionCatalog LoadBundled()
+        {
+            const string name = "MissionPlanner.Utilities.ParameterDescriptions.px4.xml";
+            using (var resource = typeof(Px4ParameterDescriptionCatalog).Assembly.GetManifestResourceStream(name))
+            {
+                if (resource == null) throw new InvalidDataException("Missing parameter description resource: " + name);
+                using (var stream = new GZipStream(resource, CompressionMode.Decompress))
+                using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(stream, embedded: false))
+                    return new Px4ParameterDescriptionCatalog(XDocument.Load(reader));
+            }
         }
 
         public Release Identify(uint flightVersion, byte[] build, ushort vendor, ushort product,
