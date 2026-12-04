@@ -2,7 +2,7 @@
   <ItemGroup>
     <_ParameterDescriptionXml Include="$(MSBuildThisFileDirectory)../../localization/parameters/px4-sd-logging.zh-CN.xml"
                               LogicalName="MissionPlanner.Utilities.ParameterDescriptions.px4.xml" WithCulture="false"
-                              NormalizeGzipHeader="true" />
+                              NormalizeGzipHeader="true" CompactXml="true" />
   </ItemGroup>
 
   <UsingTask TaskName="CompressParameterDescriptionResource"
@@ -12,10 +12,14 @@
       <SourceFile ParameterType="System.String" Required="true" />
       <DestinationFile ParameterType="System.String" Required="true" />
       <NormalizeGzipHeader ParameterType="System.String" />
+      <CompactXml ParameterType="System.String" />
     </ParameterGroup>
     <Task>
       <Using Namespace="System.IO" />
       <Using Namespace="System.IO.Compression" />
+      <Using Namespace="System.Linq" />
+      <Using Namespace="System.Xml" />
+      <Using Namespace="System.Xml.Linq" />
       <Code Type="Fragment" Language="cs"><![CDATA[
         var temporary = DestinationFile + "." + Guid.NewGuid().ToString("N") + ".tmp";
         try
@@ -24,7 +28,24 @@
             using (var output = File.Create(temporary))
             {
                 using (var compressed = new GZipStream(output, CompressionLevel.Optimal, leaveOpen: true))
-                    input.CopyTo(compressed);
+                {
+                    if (CompactXml == "true")
+                    {
+                        var settings = new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null };
+                        using (var reader = XmlReader.Create(input, settings))
+                        {
+                            var catalog = XDocument.Load(reader, LoadOptions.PreserveWhitespace);
+                            // Remove layout between child elements. Descriptions and options are leaf text.
+                            catalog.Descendants().Where(element => element.HasElements)
+                                .SelectMany(element => element.Nodes().OfType<XText>())
+                                .Where(text => text.NodeType == XmlNodeType.Text && string.IsNullOrWhiteSpace(text.Value))
+                                .Remove();
+                            catalog.Save(compressed, SaveOptions.DisableFormatting);
+                        }
+                    }
+                    else
+                        input.CopyTo(compressed);
+                }
 
                 if (NormalizeGzipHeader == "true")
                 {
@@ -53,6 +74,7 @@
     <MakeDir Directories="$(IntermediateOutputPath)parameter-descriptions" />
     <CompressParameterDescriptionResource SourceFile="%(_ParameterDescriptionXml.FullPath)"
           NormalizeGzipHeader="%(_ParameterDescriptionXml.NormalizeGzipHeader)"
+          CompactXml="%(_ParameterDescriptionXml.CompactXml)"
           DestinationFile="$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'parameter-descriptions', '%(_ParameterDescriptionXml.Filename)%(_ParameterDescriptionXml.Extension).gz'))" />
   </Target>
 
