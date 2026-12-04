@@ -16,10 +16,13 @@
     <Compile Include="$(ProductRoot)/ExtLibs/Utilities/ParameterDescriptions.cs" />
     <Compile Include="$(ProductRoot)/GCSViews/ConfigurationView/ConfigRawParams.ParameterDescriptions.cs" />
     <Compile Include="$(ProductRoot)/MissionPlannerTests/ParameterDescriptions/UiCompilationStubs.cs.txt" />
+    <ProjectReference Include="$(ProductRoot)/ExtLibs/Mavlink/MAVLink.csproj" />
     <EmbeddedResource Include="$(ProductRoot)/localization/parameters/official-first-batch.xml.gz"
                       LogicalName="MissionPlanner.Utilities.ParameterDescriptions.official.xml" WithCulture="false" />
     <EmbeddedResource Include="$(ProductRoot)/localization/parameters/zh-CN.xml"
                       LogicalName="MissionPlanner.Utilities.ParameterDescriptions.zh-CN.xml" WithCulture="false" />
+    <_ParameterDescriptionXml Include="$(ProductRoot)/localization/parameters/simulator-first-batch.xml"
+                              LogicalName="MissionPlanner.Utilities.ParameterDescriptions.simulator.xml" WithCulture="false" />
   </ItemGroup>
   <Import Project="$(ProductRoot)/ExtLibs/Utilities/ParameterDescriptionResources.targets" />
 </Project>

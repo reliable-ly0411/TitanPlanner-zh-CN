@@ -27,7 +27,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
                 CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
                 using (var view = new ConfigRawParams()) view.CheckFontRows();
-                Console.WriteLine("PASS {0} checks | Copter 4.6.3 | {1}", checks, string.Join(", ", FontKeys));
+                Console.WriteLine("PASS {0} checks | Copter 4.6.3 / 4.7.2 | {1}", checks, string.Join(", ", FontKeys));
                 return 0;
             }
             catch (Exception error)
@@ -103,10 +103,35 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
             CheckChangedRange(context);
 
-            var unregistered = ParameterDescriptionContext.TryCreate(ProbeFirmware, "ArduCopter V4.7.2", new Version(4, 7, 2, 255));
-            _descriptionSession = new DescriptionSession { Chinese = true, Context = unregistered, Snapshot = DescriptionStore.Value.Bundled(unregistered) };
+            CheckCopter472Builds();
+        }
+
+        private void CheckCopter472Builds()
+        {
+            const string officialBuild = "fb773567896014da007bca58358704d4a0d8516f";
+            const string officialSource = "cb13113bf8388ae5785ae5f92900883bbf19b07001a81e4666dcfa34d398bd96";
+            var version = new Version(4, 7, 2, 255);
+            var official = ParameterDescriptionContext.TryCreate(ProbeFirmware, "ArduCopter V4.7.2 (" + officialBuild + ")", version);
+            var snapshot = DescriptionStore.Value.Bundled(official);
+            Require(snapshot?.MatchesReportedBuild == true && snapshot.GitSha == officialBuild && snapshot.SourceSha256 == officialSource,
+                "Copter 4.7.2 固定来源或构建不符");
+            _descriptionSession = new DescriptionSession { Chinese = true, Context = official, Snapshot = snapshot };
+            for (int screen = 0; screen < FontKeys.Length; screen++)
+            {
+                string key = FontKeys[screen];
+                string text = screen == 0 ? "可用字体" : "第 " + screen + " 屏";
+                Require(ExactDescription(key, _descriptionSession)?.Description.Contains(text) == true,
+                    "Copter 4.7.2 " + key + " 缺少已登记的中文说明");
+            }
+
+            var otherBuild = ParameterDescriptionContext.TryCreate(ProbeFirmware, "ArduCopter V4.7.2 (deadbeef)", version);
+            var otherSnapshot = DescriptionStore.Value.Bundled(otherBuild);
+            Require(otherSnapshot?.GitSha == officialBuild && !otherSnapshot.MatchesReportedBuild,
+                "Copter 4.7.2 回退样本必须明确不匹配正式构建");
+            _descriptionSession = new DescriptionSession { Chinese = true, Context = otherBuild, Snapshot = otherSnapshot };
             foreach (var key in FontKeys)
-                Require(ExactDescription(key, _descriptionSession) == null, "4.7.2 " + key + " 不应沿用已审译文");
+                Require(ExactDescription(key, _descriptionSession) == null,
+                    "Copter 4.7.2 错误构建 " + key + " 不应沿用已审译文");
         }
 
         private void CheckChangedRange(ParameterDescriptionContext context)
