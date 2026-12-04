@@ -4740,6 +4740,33 @@ internal static class Program
             "new notes are unavailable with other boards' component CRCs");
     }
 
+    private static void CheckPx4Cube117Descriptions()
+    {
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        const uint version = 0x011100ffu;
+        var build = new byte[] { 0, 0, 0, 0xc4, 0xd1, 0x2a, 0xf1, 0xd6 };
+        var catalog = Px4ParameterDescriptionCatalog.LoadBundled();
+        foreach (var board in new[]
+        {
+            (Target: "cubepilot_cubeorange_default", Product: (ushort)0x1016, Crc: 0x3d40184fu, OtherCrc: 0x19b17d79u),
+            (Target: "cubepilot_cubeorangeplus_default", Product: (ushort)0x1058, Crc: 0x19b17d79u, OtherCrc: 0x3d40184fu)
+        })
+        {
+            var release = catalog.Identify(version, build, 0x2dae, board.Product, board.Product, uri, board.Crc);
+            Check(release?.Key.StartsWith("v1.17.0/" + board.Target + "/", StringComparison.Ordinal) == true &&
+                catalog.Identify(version, build, 0x2dae, board.Product, board.Product, uri, board.OtherCrc) == null,
+                "each 1.17.0 default Cube package has its own exact component identity");
+            var channel = release.Present("PCA9685_FAIL16", true);
+            Check(channel.SearchText.Contains("失效保护状态下的输出值") &&
+                channel.SearchText.Contains("PCA9685_FUNC16") && channel.Options == "-1 2200" &&
+                channel.Options == release.Present("PCA9685_FAIL16", false).Options,
+                "channel sixteen preserves its reference and native range");
+            Check(release.Present("PCA9685_DUTY_EN", true) == null &&
+                release.Present("MIS_COMMAND_TOUT", true) == null,
+                "conflicting source and the previous scope boundary use original help");
+        }
+    }
+
     private static void CheckPx4Official1150Help()
     {
         const string uri = "mftp://etc/extras/component_general.json.xz";
@@ -4891,6 +4918,7 @@ internal static class Program
             CheckPx4DefaultBoardDescriptions();
             CheckPx4AuterionDefaultBoard();
             CheckPx4AdditionalSensorDescriptions();
+            CheckPx4Cube117Descriptions();
             Console.WriteLine("PX4 exact default boards: " + assertions + " assertions passed.");
             return;
         }
@@ -4989,6 +5017,7 @@ internal static class Program
         CheckPx4DefaultBoardDescriptions();
         CheckPx4AuterionDefaultBoard();
         CheckPx4AdditionalSensorDescriptions();
+        CheckPx4Cube117Descriptions();
         await CheckSimulatorParameterHelp();
         CheckLegacyPx4StockParameterHelp();
         await CheckOfficial470DisplayHelp(bundled, catalog, bundle, null);
