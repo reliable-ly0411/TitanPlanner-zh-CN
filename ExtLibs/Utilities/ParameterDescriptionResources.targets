@@ -18,6 +18,8 @@
       <Using Namespace="System.IO" />
       <Using Namespace="System.IO.Compression" />
       <Using Namespace="System.Linq" />
+      <Using Namespace="System.Security.Cryptography" />
+      <Using Namespace="System.Text" />
       <Using Namespace="System.Xml" />
       <Using Namespace="System.Xml.Linq" />
       <Code Type="Fragment" Language="cs"><![CDATA[
@@ -40,6 +42,34 @@
                                 .SelectMany(element => element.Nodes().OfType<XText>())
                                 .Where(text => text.NodeType == XmlNodeType.Text && string.IsNullOrWhiteSpace(text.Value))
                                 .Remove();
+                            if (catalog.Root.Name == "px4ParameterDescriptions")
+                            {
+                                // The audit XML stays inline. Only identical ordered sets share a bundled copy.
+                                var groups = catalog.Root.Elements("release")
+                                    .Where(release => release.HasElements && release.Elements().All(record => record.Name == "param"))
+                                    .GroupBy(release => string.Concat(release.Elements("param").Select(record =>
+                                        record.ToString(SaveOptions.DisableFormatting).Replace("\r\n", "\n"))), StringComparer.Ordinal);
+                                var parameterSets = new XElement("parameterSets");
+                                using (var sha = SHA256.Create())
+                                {
+                                    foreach (var group in groups.Where(set => set.Skip(1).Any()))
+                                    {
+                                        var id = BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(group.Key)))
+                                            .Replace("-", "").ToLowerInvariant();
+                                        parameterSets.Add(new XElement("parameterSet", new XAttribute("id", id), group.First().Elements("param")));
+                                        foreach (var release in group)
+                                        {
+                                            release.SetAttributeValue("parametersRef", id);
+                                            release.Elements("param").Remove();
+                                        }
+                                    }
+                                }
+                                if (parameterSets.HasElements)
+                                {
+                                    catalog.Root.SetAttributeValue("schemaVersion", "2");
+                                    catalog.Root.Add(parameterSets);
+                                }
+                            }
                             catalog.Save(compressed, SaveOptions.DisableFormatting);
                         }
                     }

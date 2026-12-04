@@ -397,15 +397,20 @@ namespace MissionPlanner.Utilities
         public sealed class Release
         {
             private readonly XElement source;
+            private readonly XElement parameters;
 
-            internal Release(XElement source) { this.source = source; }
+            internal Release(XElement source, XElement parameters)
+            {
+                this.source = source;
+                this.parameters = parameters;
+            }
 
             public string Key => (string)source.Attribute("tag") + "/" + (string)source.Attribute("target") + "/"
                 + (string)source.Attribute("git");
 
             public ParameterDescriptionText Present(string name, bool chinese)
             {
-                var record = source.Elements("param").FirstOrDefault(p => (string)p.Attribute("name") == name);
+                var record = parameters.Elements("param").FirstOrDefault(p => (string)p.Attribute("name") == name);
                 if (record == null) return null;
                 var description = (string)record.Element("english");
                 if (chinese) description += "\n\n中文说明：\n" + (string)record.Element("chinese");
@@ -416,6 +421,7 @@ namespace MissionPlanner.Utilities
         }
 
         private readonly XElement[] releases;
+        private readonly Dictionary<string, XElement> parameterSets;
 
         public Px4ParameterDescriptionCatalog(byte[] metadata)
             : this(ParameterDescriptionSnapshot.ReadXml(metadata))
@@ -425,6 +431,24 @@ namespace MissionPlanner.Utilities
         private Px4ParameterDescriptionCatalog(XDocument metadata)
         {
             releases = metadata.Root.Elements("release").ToArray();
+            parameterSets = metadata.Root.Elements("parameterSets").Elements("parameterSet")
+                .GroupBy(set => (string)set.Attribute("id"), StringComparer.Ordinal)
+                .Where(group => !string.IsNullOrEmpty(group.Key) && group.Count() == 1)
+                .Select(group => group.First())
+                .Where(set => set.HasElements && set.Elements().All(record => record.Name == "param"))
+                .Where(set => (string)set.Attribute("id") == ParameterDescriptionCatalog.Hash(Encoding.UTF8.GetBytes(
+                    string.Concat(set.Elements("param").Select(record =>
+                        record.ToString(SaveOptions.DisableFormatting).Replace("\r\n", "\n"))))))
+                .ToDictionary(set => (string)set.Attribute("id"), StringComparer.Ordinal);
+        }
+
+        private Release ResolveParameters(XElement identity)
+        {
+            if (identity == null) return null;
+            var reference = (string)identity.Attribute("parametersRef");
+            if (reference == null) return new Release(identity, identity);
+            return !identity.HasElements && parameterSets.TryGetValue(reference, out var parameters)
+                ? new Release(identity, parameters) : null;
         }
 
         public static Px4ParameterDescriptionCatalog LoadBundled()
@@ -452,7 +476,7 @@ namespace MissionPlanner.Utilities
                 (uint)r.Attribute("productId") == product && (uint)r.Attribute("boardVersion") == boardVersion &&
                 (uint)r.Attribute("generalCrc") == metadataCrc &&
                 ((string)r.Attribute("git")).StartsWith(prefix, StringComparison.OrdinalIgnoreCase));
-            return match == null ? null : new Release(match);
+            return ResolveParameters(match);
         }
 
         public Release IdentifyLegacy(uint flightVersion, byte[] build, ushort vendor, ushort product, uint boardVersion)
@@ -467,7 +491,7 @@ namespace MissionPlanner.Utilities
                 (uint)r.Attribute("versionCode") == flightVersion && (uint)r.Attribute("vendorId") == vendor &&
                 (uint)r.Attribute("productId") == product && (uint)r.Attribute("boardVersion") == boardVersion &&
                 string.Equals((string)r.Attribute("autopilotVersionBytes"), wire, StringComparison.OrdinalIgnoreCase));
-            return match == null ? null : new Release(match);
+            return ResolveParameters(match);
         }
     }
 
