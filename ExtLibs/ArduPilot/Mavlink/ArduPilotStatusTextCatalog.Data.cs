@@ -941,6 +941,7 @@ namespace MissionPlanner
             var builds428 = new[] { 50, 88, 116, 133, 160 };
             var builds429 = new[] { 150, 151, 160 };
             var builds430 = new[] { 151, 156, 160 };
+            var builds431 = new[] { 160 };
             return new[]
             {
                 new[]
@@ -4342,6 +4343,10 @@ namespace MissionPlanner
                     new StatusRule("RC((?:[1-9]|1[0-6])):\\ Camera\\ Record\\ Video\\ HIGH", "RC{0}: Camera Record Video HIGH", builds413, MAVLink.MAV_TYPE.QUADROTOR),
                     new StatusRule("RC((?:[1-9]|1[0-6])):\\ CameraTrigger\\ LOW", "RC{0}: CameraTrigger LOW", builds413, MAVLink.MAV_TYPE.QUADROTOR),
                     new StatusRule("RC((?:[1-9]|1[0-6])):\\ Camera\\ Zoom\\ MIDDLE", "RC{0}: Camera Zoom MIDDLE", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("GPS\\ ([12]):\\ SBF\\ disk\\ is\\ not\\ mounted", "GPS {0}: SBF disk is not mounted", builds431),
+                    new StatusRule("GPS\\ ([12]):\\ Attempting\\ to\\ mount\\ disk", "GPS {0}: Attempting to mount disk", builds431),
+                    new StatusRule("GPS\\ ([12]):\\ SBF\\ disk\\ is\\ full", "GPS {0}: SBF disk is full", builds431),
+                    new StatusRule("GPS\\ ([12]):\\ SBF\\ is\\ not\\ currently\\ logging", "GPS {0}: SBF is not currently logging", builds431),
                 },
                 new[]
                 {
@@ -4387,6 +4392,7 @@ namespace MissionPlanner
                     new StatusRule("RCInput:\\ decoding\\ ST24\\ \\(Pulses\\)", "RCInput: decoding ST24 (Pulses)", builds308),
                     new StatusRule("RCInput:\\ decoding\\ SUMD\\ \\(Bytes\\)", "RCInput: decoding SUMD (Bytes)", builds308),
                     new StatusRule("RCInput:\\ decoding\\ SUMD\\ \\(Pulses\\)", "RCInput: decoding SUMD (Pulses)", builds308),
+                    new StatusRule("SBF\\ unmounting\\ disk", "SBF unmounting disk", builds431),
                 },
             };
         }

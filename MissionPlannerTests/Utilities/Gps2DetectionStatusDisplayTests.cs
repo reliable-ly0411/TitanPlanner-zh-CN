@@ -3545,6 +3545,46 @@ namespace MissionPlannerTests.Utilities
         });
 
         [TestMethod]
+        public void ArchivedCopterHeliBetaDisplaysVerifiedSbfDiskStatus() => InCulture("zh-CN", () =>
+        {
+            const uint betaVersion = 0x04060380;
+            const string hash = "3fc7011a";
+            var messages = new (string Raw, byte Severity, byte Component, string Display)[]
+            {
+                ("SBF unmounting disk", 7, 1, "SBF 正在卸载存储盘"),
+                ("GPS 1: SBF disk is not mounted", 6, 1, "GPS 1：SBF 存储盘未挂载"),
+                ("GPS 2: SBF disk is not mounted", 6, 1, "GPS 2：SBF 存储盘未挂载"),
+                ("GPS 1: Attempting to mount disk", 6, 1, "GPS 1：正在尝试挂载存储盘"),
+                ("GPS 2: Attempting to mount disk", 6, 1, "GPS 2：正在尝试挂载存储盘"),
+                ("GPS 1: SBF disk is full", 6, 1, "GPS 1：SBF 存储盘已满"),
+                ("GPS 2: SBF disk is full", 6, 1, "GPS 2：SBF 存储盘已满"),
+                ("GPS 1: SBF is not currently logging", 6, 1, "GPS 1：SBF 当前未记录日志"),
+                ("GPS 2: SBF is not currently logging", 6, 1, "GPS 2：SBF 当前未记录日志"),
+            };
+            var negatives = new (string Raw, byte Severity, byte Component, string Display)[]
+            {
+                ("GPS 0: SBF disk is full", 6, 1, null),
+                ("GPS 3: SBF disk is full", 6, 1, null),
+                ("GPS 01: SBF disk is full", 6, 1, null),
+                ("GPS 1: SBF disk is full", 7, 1, null),
+                ("SBF unmounting disk", 6, 1, null),
+                ("GPS 2: SBF is not currently logging", 6, 42, null),
+                ("GPS 1: SBF disk is fu", 6, 1, null),
+            };
+            var english = messages.Select(item => (item.Raw, item.Severity, item.Component, (string)null)).ToArray();
+
+            foreach (var vehicle in new[] { MAVLink.MAV_TYPE.QUADROTOR, MAVLink.MAV_TYPE.HELICOPTER })
+            {
+                CheckDisplayPlayback(vehicle, betaVersion, hash, messages.Concat(negatives).ToArray());
+                CheckDisplayPlayback(vehicle, 0x040603ff, hash, english);
+                CheckDisplayPlayback(vehicle, betaVersion, "3fc7011b", english);
+            }
+
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, betaVersion, hash, english);
+            InCulture("zh-Hans", () => CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, betaVersion, hash, english));
+        });
+
+        [TestMethod]
         public void ArchivedCopterHeliBetaKeepsSourceVerifiedStartupAndSensorDisplay() => InCulture("zh-CN", () =>
         {
             const uint version = 0x04060380;
