@@ -32,8 +32,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.Ordinal);
         private static readonly Lazy<ParameterDescriptionCatalog> DescriptionCatalog = new Lazy<ParameterDescriptionCatalog>(() =>
             new ParameterDescriptionCatalog(ReadDescriptionResource("ParameterDescriptions.zh-CN.xml")));
-        private static readonly Lazy<Px4ParameterDescriptionCatalog> Px4DescriptionCatalog = new Lazy<Px4ParameterDescriptionCatalog>(() =>
-            new Px4ParameterDescriptionCatalog(ReadDescriptionResource("ParameterDescriptions.px4.xml")));
+        private static readonly Lazy<Px4ParameterDescriptionCatalog> Px4DescriptionCatalog =
+            new Lazy<Px4ParameterDescriptionCatalog>(Px4ParameterDescriptionCatalog.LoadBundled);
         private static readonly Lazy<ParameterDescriptionStore> DescriptionStore = new Lazy<ParameterDescriptionStore>(() =>
             new ParameterDescriptionStore(Path.Combine(Settings.GetUserDataDirectory(), "ParameterDescriptions"),
                 ReadDescriptionResource("ParameterDescriptions.official.xml"), fetch: null, utcNow: null,

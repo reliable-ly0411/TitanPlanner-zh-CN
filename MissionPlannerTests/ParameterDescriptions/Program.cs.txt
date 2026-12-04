@@ -3485,7 +3485,7 @@ internal static class Program
     {
         const ushort vendor = 0x3185, board = 53;
         const string uri = "mftp://etc/extras/component_general.json.xz";
-        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        var catalog = Px4ParameterDescriptionCatalog.LoadBundled();
         var v117 = new byte[] { 0, 0, 0, 0xc4, 0xd1, 0x2a, 0xf1, 0xd6 };
         var v118 = new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 };
         var release117 = catalog.Identify(0x011100ffu, v117, vendor, board, board, uri, 997200813u);
@@ -3854,7 +3854,7 @@ internal static class Program
     private static void CheckPx4BoardStatusExtension()
     {
         const string uri = "mftp://etc/extras/component_general.json.xz";
-        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        var catalog = Px4ParameterDescriptionCatalog.LoadBundled();
         foreach (var item in new[]
         {
             ("v1.16.0", "px4_fmu-v6x_default", 17826047u, new byte[] { 0, 0, 0, 0x57, 0x91, 0x53, 0xa3, 0x6e }, (ushort)12677, (ushort)53, 53u, 2464412558u),
@@ -4157,7 +4157,7 @@ internal static class Program
         const string uri = "mftp://etc/extras/component_general.json.xz";
         const uint rc2 = 0x011001c0, final = 0x011001ff;
         var build = new byte[] { 0, 0, 0, 0x79, 0x12, 0x20, 0xcb, 0x94 };
-        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        var catalog = Px4ParameterDescriptionCatalog.LoadBundled();
         foreach (var board in new[] { ((ushort)53, 2464412558u), ((ushort)56, 1348826035u) })
         {
             var release = catalog.Identify(rc2, build, 12677, board.Item1, board.Item1, uri, board.Item2);
@@ -4180,7 +4180,7 @@ internal static class Program
     private static void CheckPx4Official113Help()
     {
         const string uri = "mftp://etc/extras/component_general.json.xz";
-        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        var catalog = Px4ParameterDescriptionCatalog.LoadBundled();
         foreach (var build in new[]
         {
             ("v1.13.0", 17629439u, new byte[] { 0, 0, 0, 20, 196, 203, 35, 104 }, 3117021182u),
@@ -4213,7 +4213,7 @@ internal static class Program
 
     private static void CheckLegacyPx4StockParameterHelp()
     {
-        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        var catalog = Px4ParameterDescriptionCatalog.LoadBundled();
         var oldWire = new byte[] { 0x3d, 0x12, 0x77, 0x52, 0xcd, 0xba, 0x3b, 0xf1 };
         var laterWire = new byte[] { 0, 0, 0, 0xed, 0xc5, 0x4b, 0x27, 0xa6 };
         var old = catalog.IdentifyLegacy(0x010802ff, oldWire, 9900, 50, 50);
@@ -4457,7 +4457,7 @@ internal static class Program
     private static void CheckPx4CrossReleaseDescriptionReuse()
     {
         const string uri = "mftp://etc/extras/component_general.json.xz";
-        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        var catalog = Px4ParameterDescriptionCatalog.LoadBundled();
         foreach (var build in new[]
         {
             (17564671u, new byte[] { 0, 0, 0, 102, 218, 24, 137, 46 }, 1565369812u),
@@ -4635,8 +4635,10 @@ internal static class Program
 
     private static void CheckPx4DefaultBoardDescriptions()
     {
+        Check(Resource("px4").Take(10).SequenceEqual(new byte[] { 0x1f, 0x8b, 8, 0, 0, 0, 0, 0, 0, 255 }),
+            "the bundled PX4 catalog has a portable gzip header");
         const string uri = "mftp://etc/extras/component_general.json.xz";
-        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        var catalog = Px4ParameterDescriptionCatalog.LoadBundled();
         var build118 = new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 };
         var build115 = new byte[] { 0, 0, 0, 0x78, 0xb6, 0x63, 0xe7, 0x30 };
         foreach (var board in new[]
@@ -4683,7 +4685,7 @@ internal static class Program
         const string uri = "mftp://etc/extras/component_general.json.xz";
         const uint version = 0x010f00ff;
         var build = new byte[] { 0, 0, 0, 120, 182, 99, 231, 48 };
-        var catalog = new Px4ParameterDescriptionCatalog(Resource("px4"));
+        var catalog = Px4ParameterDescriptionCatalog.LoadBundled();
         foreach (var board in new[] { ((ushort)56, 1675308166u), ((ushort)53, 3585568916u) })
         {
             var exact = catalog.Identify(version, build, 12677, board.Item1, board.Item1, uri, board.Item2);

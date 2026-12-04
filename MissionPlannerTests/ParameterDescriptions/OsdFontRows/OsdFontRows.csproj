@@ -18,8 +18,8 @@
     <Compile Include="$(ProductRoot)/MissionPlannerTests/ParameterDescriptions/UiCompilationStubs.cs.txt" />
     <EmbeddedResource Include="$(ProductRoot)/localization/parameters/official-first-batch.xml.gz"
                       LogicalName="MissionPlanner.Utilities.ParameterDescriptions.official.xml" WithCulture="false" />
-    <EmbeddedResource Include="$(ProductRoot)/localization/parameters/px4-sd-logging.zh-CN.xml" LogicalName="MissionPlanner.Utilities.ParameterDescriptions.px4.xml" WithCulture="false" />
     <EmbeddedResource Include="$(ProductRoot)/localization/parameters/zh-CN.xml"
                       LogicalName="MissionPlanner.Utilities.ParameterDescriptions.zh-CN.xml" WithCulture="false" />
   </ItemGroup>
+  <Import Project="$(ProductRoot)/ExtLibs/Utilities/ParameterDescriptionResources.targets" />
 </Project>
