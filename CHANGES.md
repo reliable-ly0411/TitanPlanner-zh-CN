@@ -3,6 +3,7 @@
 - Simulation venues show the most recent year first while retaining the selected location. Dev, Beta and Stable downloads use separate caches; explicit local packages remain available.
 - Long bilingual HUD messages wrap within their display area. Windows QuickView titles support saved Chinese names in the English interface, and tool windows provide readable descriptions and hover text.
 - Map propagation overlays follow the current settings. Bundled TitanPlanner artwork uses the upstream visible proportions and stays beside the connection controls when space permits.
+- The bundled MakeFlyEasy toolbar mark keeps its white caption legible on light themes.
 - Parameter descriptions load in the background for the identified firmware. Reviewed Chinese notes and offline message annotations keep their original identifiers, values and source matching.
 - Saved startup images preview in the background when opening settings or selecting them again.
 - The selected theme shows its full display name and filename on hover in ground station settings.
