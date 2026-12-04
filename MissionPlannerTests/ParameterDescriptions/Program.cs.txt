@@ -4708,6 +4708,15 @@ internal static class Program
         Check(qnh.SearchText.Contains("海平面修正气压") && qnh.Units == "hPa" && qnh.Options == "500.0 1500.0" &&
               auterion.Present("PWM_AUX_FAIL9", true) == null,
             "exact Auterion QNH is searchable and conflicting source stays on the original path");
+        var startAttempts = auterion.Present("ICE_STRT_ATTEMPT", true);
+        Check(startAttempts?.SearchText.Contains("仍会尝试一次") == true &&
+              startAttempts.Options == auterion.Present("ICE_STRT_ATTEMPT", false).Options,
+            "Auterion ICE start attempts is searchable and keeps the original range");
+        var engineSource = auterion.Present("ICE_ON_SOURCE", true);
+        Check(engineSource?.SearchText.Contains("输入来源") == true &&
+              engineSource.Options == "0: On arming - disarming\n1: Aux1\n2: Aux2\n3: On Vtol Transitions" &&
+              auterion.Present("ICE_STRT_DUR", true) == null,
+            "Auterion ICE source keeps the original options and conflicting duration uses the English fallback");
     }
 
     private static void CheckPx4AdditionalSensorDescriptions()

@@ -35679,6 +35679,101 @@ The device ID can be obtained from the sensor_gps publication
 3: AUAV L30D
 4: AUAV L60D</options>
     </param>
+    <param name="ICE_EN" recordSha256="b7b614bd030a46145eb7d129d04a0f2d4ff2e40a248b84dd6f7c0676e6f44e91" units="">
+      <english>Enable internal combustion engine</english>
+      <chinese>启用内燃机控制模块。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="ICE_ON_SOURCE" recordSha256="474ca7a5a1e7c99b0290dbe227c1f1fb5a5eb115963507ecf9753c68d10c7e63" units="">
+      <english>Engine start/stop input source</english>
+      <chinese>发动机启动和停止命令的输入来源。</chinese>
+      <options>0: On arming - disarming
+1: Aux1
+2: Aux2
+3: On Vtol Transitions</options>
+    </param>
+    <param name="ICE_CHOKE_ST_DUR" recordSha256="8e514f3c02af5a6a19b266bcd8fc0e0e218e504db333adc3a9ee0ebd468de54c" units="s">
+      <english>Duration of choking during startup</english>
+      <chinese>首次启动尝试时的阻风门设定时长。阻风门在点火等待时间与此值之和结束后解除。</chinese>
+      <options>0.0 10.0</options>
+    </param>
+    <param name="ICE_MIN_RUN_RPM" recordSha256="7c8b780e2cf73baf8848a81739f8139157c545dd3398f6e86e1cd053ca34b4a5" units="rpm">
+      <english>Minimum RPM for engine to be declared running</english>
+      <chinese>根据转速反馈判定发动机已运行所用的最低转速阈值。</chinese>
+      <options>0.0 10000.0</options>
+    </param>
+    <param name="ICE_STRT_ATTEMPT" recordSha256="eec4fcca0daed01945e51b93eca44aeeda582b227b5d64a28885df2929602674" units="">
+      <english>Number of accepted attempts for starting the engine before declaring a fault.
+
+</english>
+      <chinese>启动故障判定前允许的尝试次数。设为 0 时仍会尝试一次。</chinese>
+      <options>0 10</options>
+    </param>
+    <param name="ICE_RUN_FAULT_D" recordSha256="ea63cb6116389c6813deaf8c991a250522e0198c7e234275920c5f2a80bec765" units="">
+      <english>Enables restart if a fault is detected during the running state. Otherwise
+commands continues in running state until given an user request off.
+
+</english>
+      <chinese>启用后，在发动机运行期间检测到故障时会尝试重启。关闭此项时，会保持运行命令，直到收到用户的停止请求。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="ICE_STRT_THR" recordSha256="6cb682411f4f9871cfca3e0842d36da6279f534436c13944c5b024bd6360ebec" units="norm">
+      <english>During the choking and the starting phase, the throttle value is set to this value.
+
+</english>
+      <chinese>施加阻风门和起动期间使用的油门设定值。</chinese>
+      <options>0.0 1.0</options>
+    </param>
+    <param name="ICE_STOP_CHOKE" recordSha256="f5192aff4c327acc19b064f01c42de4b1dd52dd08975f0dbeb9070751d9ea84d" units="">
+      <english>Apply choke when stopping engine</english>
+      <chinese>停止发动机时施加阻风门。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="ICE_THR_SLEW" recordSha256="9b3fa99b92916b54afa9157afece40047b7283e4d68df51df284aecf23913743" units="1/s">
+      <english>Maximum rate of change of throttle value per second.
+
+</english>
+      <chinese>油门值每秒允许的最大变化量。</chinese>
+      <options>0.0 1.0</options>
+    </param>
+    <param name="ICE_IGN_DELAY" recordSha256="97898aba5d97f608a48cfb38fc1327aeeffcefa57f1ff276846e47bbd920bcd3" units="s">
+      <english>In case that the ignition takes a moment to be up and running, this parameter can be set to account for that.
+
+</english>
+      <chinese>首次启动尝试时，从点火到起动器接入的等待时间，用于给点火装置留出启动时间。</chinese>
+      <options>0.0 10.0</options>
+    </param>
+    <param name="ICE_IDLE_RPM" recordSha256="095f7e7b404e0ad4a622c2cfd4e3526e0727594dfb981284c1c83c4112c6eaef" units="rpm">
+      <english>Idle RPM setpoint for the engine. Applies a controller to prevent the RPM do drop below this value.
+
+</english>
+      <chinese>发动机的怠速转速设定值。怠速调速器以此为目标，尽量避免转速低于设定值。</chinese>
+      <options>0.0 10000.0</options>
+    </param>
+    <param name="ICE_IDLE_RPM_P" recordSha256="18c80d63413ba628f15e71e31356501da9502fe94a6b94151903ffc666587ef6" units="">
+      <english>Ratio between RPM error devided by 1000 to how much normalized output gets added to correct for it.
+
+</english>
+      <chinese>怠速转速比例增益。将转速误差除以 1000 后乘以此增益，得到需要增加的归一化输出。</chinese>
+      <options>0.0 10.0</options>
+    </param>
+    <param name="ICE_IDLE_RPM_I" recordSha256="f6dca710cab6acbc80adb8ad80fd9ba33cb8bc36ef9c35fec2b8b87b9d7e0a5c" units="">
+      <english>Ratio between integrated RPM error devided by 1000 to how much normalized output gets added to correct for it.
+
+</english>
+      <chinese>怠速转速积分增益。将转速误差的积分除以 1000 后乘以此增益，得到需要增加的归一化输出。</chinese>
+      <options>0.0 10.0</options>
+    </param>
+    <param name="ICE_IDLE_THR_FF" recordSha256="d0d9d6c9bb324451f1a7da17a814ff95e755325dbc4691e8b2c4df8c16ffd310" units="">
+      <english>Used as feed-forward. Should match approximately the throttle required to maintain the ICE_IDLE_RPM.
+
+</english>
+      <chinese>怠速油门的前馈值，约等于维持 ICE_IDLE_RPM 所需的油门值。</chinese>
+      <options>0.0 1.0</options>
+    </param>
   </release>
   <release tag="v1.18.0" git="935addf1d6bec6e955b155494a52e7eb4b750eb3" target="px4_fmu-v6x_default" versionCode="17957119" vendorId="12677" productId="53" boardVersion="53" generalCrc="3085213349" parameterCrc="3710241865" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/px4_fmu-v6x_default.px4" metadataSha256="78179f55e5adf8645061cf8f828d72bf832bfff7ea18dfe21158990c1ff19bdf">
     <param name="SDLOG_BACKEND" recordSha256="3177a780ef8d937696d8d26369880d4353481e2350017971848643ac470195fd" units="">
