@@ -168,6 +168,7 @@ namespace MissionPlanner
                 [(Family.Plane, 0x04080000u, "373b86e8")] = 157, // MissionPlanner Linux/ARM SITL 4.8.0-dev
                 [(Family.Rover, 0x04080000u, "373b86e8")] = 158, // MissionPlanner Linux/ARM SITL 4.8.0-dev
                 [(Family.Sub, 0x040500ffu, "03c12698")] = 159, // ArduSub stable-4.5.0 CubeOrange archive
+                [(Family.Copter, 0x04060380u, "3fc7011a")] = 160, // Copter / Heli Pixhawk6C archive (compiled BETA)
             };
 
         private static StatusRule[][] CreateRules()
@@ -923,6 +924,8 @@ namespace MissionPlanner
             var builds411 = new[] { 150, 151, 156 };
             var builds412 = new[] { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 150, 151, 156 };
             var builds413 = new[] { 42 };
+            var builds414 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 47, 48, 49, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 125, 126, 127, 128, 129, 130, 131, 132, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 152, 153, 157, 160 };
+            var builds415 = new[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 125, 126, 127, 128, 129, 130, 131, 132, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 150, 151, 152, 153, 156, 157, 160 };
             return new[]
             {
                 new[]
@@ -2152,8 +2155,8 @@ namespace MissionPlanner
                     new StatusRule("Turtle:\\ raise\\ throttle\\ to\\ arm", "Turtle: raise throttle to arm", builds306),
                     new StatusRule("LTC2946:\\ Failed\\ to\\ configure\\ device", "LTC2946: Failed to configure device", builds307),
                     new StatusRule("EKF2\\ refusing\\ set\\ origin", "EKF2 refusing set origin", builds289),
-                    new StatusRule("Unable\\ to\\ start\\ landing\\ sequence", "Unable to start landing sequence", builds313),
-                    new StatusRule("Unable\\ to\\ start\\ find\\ a\\ landing\\ abort\\ sequence", "Unable to start find a landing abort sequence", builds300),
+                    new StatusRule("Unable\\ to\\ start\\ landing\\ sequence", "Unable to start landing sequence", builds415),
+                    new StatusRule("Unable\\ to\\ start\\ find\\ a\\ landing\\ abort\\ sequence", "Unable to start find a landing abort sequence", builds414),
                     new StatusRule("Entering\\ DFU\\ mode", "Entering DFU mode", builds135),
                     new StatusRule("failed\\ to\\ initialize\\ MAVFTP", "failed to initialize MAVFTP", builds316),
                     new StatusRule("ERROR:\\ Won't\\ setup\\ signing\\ when\\ armed", "ERROR: Won't setup signing when armed", builds317),
@@ -3160,11 +3163,11 @@ namespace MissionPlanner
                     new StatusRule("u\\-blox\\ supports\\ L5\\ Band", "u-blox supports L5 Band", builds310),
                     new StatusRule("Clearing\\ Mission", "Clearing Mission", builds286),
                     new StatusRule("Mission:\\ Returned\\ to\\ interrupted\\ WP", "Mission: Returned to interrupted WP", builds312),
-                    new StatusRule("Landing\\ sequence\\ start", "Landing sequence start", builds313),
+                    new StatusRule("Landing\\ sequence\\ start", "Landing sequence start", builds415),
                     new StatusRule("Landing\\ sequence\\ active", "Landing sequence active", builds314),
                     new StatusRule("Return\\ path\\ active", "Return path active", builds315),
                     new StatusRule("Return\\ path\\ started", "Return path started", builds315),
-                    new StatusRule("Landing\\ abort\\ sequence\\ start", "Landing abort sequence start", builds300),
+                    new StatusRule("Landing\\ abort\\ sequence\\ start", "Landing abort sequence start", builds414),
                     new StatusRule("Gripper\\ Released", "Gripper Released", builds252),
                     new StatusRule("Gripper\\ Grabbed", "Gripper Grabbed", builds252),
                     new StatusRule("Passthru\\ enabled", "Passthru enabled", builds115),
