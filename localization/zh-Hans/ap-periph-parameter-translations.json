@@ -26,6 +26,66 @@
       "recordSha256": "d21016b6f6d421c430ee102c4af4d6fbcedab00044c7d309537a6150ed8de7cc",
       "english": "Accelerometer sensor ID, taking into account its type, bus and instance",
       "chinese": "加速度计传感器的设备编号，由类型、总线和实例共同确定。"
+    },
+    {
+      "family": "AP_Periph",
+      "parameter": "INS_GYRO_FILTER",
+      "field": "Description",
+      "versions": [
+        "4.7.3"
+      ],
+      "englishSha256": "84dece625e0d6631e5934fadf5eb47dce57c229483f3a105ccf92c63c2997d2a",
+      "recordSha256": "c67bbe0e383c0c39915d26ec5f72b6e8f17a01252fe0016a740ab57965b4d1b7",
+      "english": "Filter cutoff frequency for gyroscopes. This can be set to a lower value to try to cope with very high vibration levels in aircraft. A value of zero means no filtering (not recommended!)",
+      "chinese": "陀螺仪低通滤波器的截止频率。飞行器振动很强时，可尝试降低该频率。设为 0 会关闭此低通滤波，通常不建议这样设置。"
+    },
+    {
+      "family": "AP_Periph",
+      "parameter": "INS_ACCEL_FILTER",
+      "field": "Description",
+      "versions": [
+        "4.7.3"
+      ],
+      "englishSha256": "1e7fd67468dfb2c6b52585c3eca4788a6deda519bc012de00b33f1b427cbc376",
+      "recordSha256": "9393f4ef6d370e36a24e5491029be918a1b55ee30d442ca34a1dcd3e1737ab34",
+      "english": "Filter cutoff frequency for accelerometers. This can be set to a lower value to try to cope with very high vibration levels in aircraft. A value of zero means no filtering (not recommended!)",
+      "chinese": "加速度计低通滤波器的截止频率。飞行器振动很强时，可尝试降低该频率。设为 0 会关闭此低通滤波，通常不建议这样设置。"
+    },
+    {
+      "family": "AP_Periph",
+      "parameter": "INS_GYR_CAL",
+      "field": "Description",
+      "versions": [
+        "4.7.3"
+      ],
+      "englishSha256": "7c5a6f966222369bf1260676ff6338804909286e1b3d0464bc1282a1666d26d2",
+      "recordSha256": "b6e7f863edade6ee317d7aed0111dfc6d7cce659fedf7021dae55acbee5316e2",
+      "english": "Conrols when automatic gyro calibration is performed",
+      "chinese": "设置陀螺仪何时执行自动校准。"
+    },
+    {
+      "family": "AP_Periph",
+      "parameter": "INS_FAST_SAMPLE",
+      "field": "Description",
+      "versions": [
+        "4.7.3"
+      ],
+      "englishSha256": "4214a62c2e9f1eb36fad6bbbd3a64af651d34650c7a5cd1020e222bae9d8cf37",
+      "recordSha256": "4678696a9c0d3c6b38b659bcbfad30dbb4865e2800f566fdb1c71c46e36d529a",
+      "english": "Mask of IMUs to enable fast sampling on, if available",
+      "chinese": "选择哪些支持快速采样的 IMU 启用该功能的位掩码。"
+    },
+    {
+      "family": "AP_Periph",
+      "parameter": "INS_ENABLE_MASK",
+      "field": "Description",
+      "versions": [
+        "4.7.3"
+      ],
+      "englishSha256": "c5c850fbbf5cc339c00fdde4a6f6ca8ef3d49c43f66b96811d284a4f234db585",
+      "recordSha256": "2e64293f97427a93234b8d08d1fdb5b0add6ef381c121d0415831f6c2b7e52a9",
+      "english": "Bitmask of IMUs to enable. It can be used to prevent startup of specific detected IMUs",
+      "chinese": "选择允许启动的 IMU 的位掩码，可阻止指定的 IMU 启动。"
     }
   ]
 }
