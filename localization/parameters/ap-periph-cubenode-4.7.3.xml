@@ -9,6 +9,16 @@
         <param humanName="Accelerometer ID" name="INS_ACC_ID" documentation="Accelerometer sensor ID, taking into account its type, bus and instance" user="Advanced">
           <field name="ReadOnly">True</field>
         </param>
+        <param humanName="Gyro filter cutoff frequency" name="INS_GYRO_FILTER" documentation="Filter cutoff frequency for gyroscopes. This can be set to a lower value to try to cope with very high vibration levels in aircraft. A value of zero means no filtering (not recommended!)" user="Advanced">
+          <field name="Units">Hz</field>
+          <field name="UnitText">hertz</field>
+          <field name="Range">0 256</field>
+        </param>
+        <param humanName="Accel filter cutoff frequency" name="INS_ACCEL_FILTER" documentation="Filter cutoff frequency for accelerometers. This can be set to a lower value to try to cope with very high vibration levels in aircraft. A value of zero means no filtering (not recommended!)" user="Advanced">
+          <field name="Units">Hz</field>
+          <field name="UnitText">hertz</field>
+          <field name="Range">0 256</field>
+        </param>
       </parameters>
     </libraries>
   </paramfile>
