@@ -5234,7 +5234,7 @@ internal static class Program
             ["Copter-4.6.0"] = 4412,
             ["Copter-4.6.1"] = 4427,
             ["Copter-4.6.2"] = 4427,
-            ["Plane-4.6.0"] = 4510,
+            ["Plane-4.6.0"] = 4511,
             ["Plane-4.6.1"] = 4529,
             ["Plane-4.6.2"] = 4537,
             ["Rover-4.6.0"] = 4241,

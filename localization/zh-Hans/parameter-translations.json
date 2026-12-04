@@ -537964,6 +537964,7 @@
       "parameter": "BATT_ESC_MASK",
       "field": "Description",
       "versions": [
+        "4.6.0",
         "4.7.1",
         "4.7.2"
       ],
