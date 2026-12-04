@@ -537964,6 +537964,7 @@
       "parameter": "BATT_ESC_MASK",
       "field": "Description",
       "versions": [
+        "4.6.0",
         "4.7.1",
         "4.7.2"
       ],
@@ -873984,12 +873985,19 @@
       "parameter": "SERVO_VOLZ_MASK",
       "field": "Description",
       "versions": [
+        "4.4.0",
+        "4.4.1",
+        "4.4.2",
+        "4.4.3",
+        "4.4.4",
+        "4.5.0",
         "4.5.1",
         "4.5.2",
         "4.5.3",
         "4.5.4",
         "4.5.5",
-        "4.5.6"
+        "4.5.6",
+        "4.5.7"
       ],
       "english": "Enable of volz servo protocol to specific channels",
       "englishSha256": "41427c53555b538b7b5930a38592eaa72cbf6b19b23238b1b8a79d640cdfbb07",
@@ -969148,12 +969156,19 @@
       "parameter": "SERVO_VOLZ_MASK",
       "field": "Description",
       "versions": [
+        "4.4.0",
+        "4.4.1",
+        "4.4.2",
+        "4.4.3",
+        "4.4.4",
+        "4.5.0",
         "4.5.1",
         "4.5.2",
         "4.5.3",
         "4.5.4",
         "4.5.5",
-        "4.5.6"
+        "4.5.6",
+        "4.5.7"
       ],
       "english": "Enable of volz servo protocol to specific channels",
       "englishSha256": "41427c53555b538b7b5930a38592eaa72cbf6b19b23238b1b8a79d640cdfbb07",
@@ -1074131,12 +1074146,15 @@
       "parameter": "SERVO_VOLZ_MASK",
       "field": "Description",
       "versions": [
+        "4.4.0",
+        "4.5.0",
         "4.5.1",
         "4.5.2",
         "4.5.3",
         "4.5.4",
         "4.5.5",
-        "4.5.6"
+        "4.5.6",
+        "4.5.7"
       ],
       "english": "Enable of volz servo protocol to specific channels",
       "englishSha256": "41427c53555b538b7b5930a38592eaa72cbf6b19b23238b1b8a79d640cdfbb07",

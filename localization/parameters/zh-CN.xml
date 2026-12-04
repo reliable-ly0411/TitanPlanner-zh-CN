@@ -150504,7 +150504,7 @@
     <english>Multiplier applied to all current related reports to allow for adjustment if no UAVCAN param access or current splitting applications</english>
     <chinese>应用到所有电流相关报告的缩放系数。用于无法修改监测设备的 CAN 参数或需要分摊电流的情形。</chinese>
   </translation>
-  <translation family="Plane" parameter="BATT_ESC_MASK" field="Description" versions="4.7.1,4.7.2" englishSha256="c0a349e4a8f0dfc31c1633207c435a298df596acca5722f1dc75f555e5640243" recordSha256="4977ad413921a3f3dd2cd1de3c84f278afdc883b81254b505a8ca916595ba870">
+  <translation family="Plane" parameter="BATT_ESC_MASK" field="Description" versions="4.6.0,4.7.1,4.7.2" englishSha256="c0a349e4a8f0dfc31c1633207c435a298df596acca5722f1dc75f555e5640243" recordSha256="4977ad413921a3f3dd2cd1de3c84f278afdc883b81254b505a8ca916595ba870">
     <english>If 0 all connected ESCs will be used. If non-zero, only those selected in will be used.</english>
     <chinese>选择参与监测的电调。0 使用全部已连接电调，非零时仅使用掩码选中的电调。</chinese>
   </translation>
@@ -241680,7 +241680,7 @@
     <english>This sets the SBUS output frame rate in Hz.</english>
     <chinese>设置 SBUS 输出帧率，单位为 Hz。</chinese>
   </translation>
-  <translation family="Copter" parameter="SERVO_VOLZ_MASK" field="Description" versions="4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6" englishSha256="41427c53555b538b7b5930a38592eaa72cbf6b19b23238b1b8a79d640cdfbb07" recordSha256="63d814caca8f8fc31ec6ae68b39fe6695ddb61a162f7315533e742f57def3c0b">
+  <translation family="Copter" parameter="SERVO_VOLZ_MASK" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7" englishSha256="41427c53555b538b7b5930a38592eaa72cbf6b19b23238b1b8a79d640cdfbb07" recordSha256="63d814caca8f8fc31ec6ae68b39fe6695ddb61a162f7315533e742f57def3c0b">
     <english>Enable of volz servo protocol to specific channels</english>
     <chinese>按位选择启用 Volz 舵机协议的输出通道。</chinese>
   </translation>
@@ -264812,7 +264812,7 @@
     <english>This sets the SBUS output frame rate in Hz.</english>
     <chinese>设置 SBUS 输出帧率，单位为 Hz。</chinese>
   </translation>
-  <translation family="Plane" parameter="SERVO_VOLZ_MASK" field="Description" versions="4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6" englishSha256="41427c53555b538b7b5930a38592eaa72cbf6b19b23238b1b8a79d640cdfbb07" recordSha256="63d814caca8f8fc31ec6ae68b39fe6695ddb61a162f7315533e742f57def3c0b">
+  <translation family="Plane" parameter="SERVO_VOLZ_MASK" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7" englishSha256="41427c53555b538b7b5930a38592eaa72cbf6b19b23238b1b8a79d640cdfbb07" recordSha256="63d814caca8f8fc31ec6ae68b39fe6695ddb61a162f7315533e742f57def3c0b">
     <english>Enable of volz servo protocol to specific channels</english>
     <chinese>按位选择启用 Volz 舵机协议的输出通道。</chinese>
   </translation>
@@ -289652,7 +289652,7 @@
     <english>This sets the SBUS output frame rate in Hz.</english>
     <chinese>设置 SBUS 输出帧率，单位为 Hz。</chinese>
   </translation>
-  <translation family="Rover" parameter="SERVO_VOLZ_MASK" field="Description" versions="4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6" englishSha256="41427c53555b538b7b5930a38592eaa72cbf6b19b23238b1b8a79d640cdfbb07" recordSha256="63d814caca8f8fc31ec6ae68b39fe6695ddb61a162f7315533e742f57def3c0b">
+  <translation family="Rover" parameter="SERVO_VOLZ_MASK" field="Description" versions="4.4.0,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7" englishSha256="41427c53555b538b7b5930a38592eaa72cbf6b19b23238b1b8a79d640cdfbb07" recordSha256="63d814caca8f8fc31ec6ae68b39fe6695ddb61a162f7315533e742f57def3c0b">
     <english>Enable of volz servo protocol to specific channels</english>
     <chinese>按位选择启用 Volz 舵机协议的输出通道。</chinese>
   </translation>
