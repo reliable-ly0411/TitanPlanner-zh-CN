@@ -2304,7 +2304,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 }
                 else
                 {
-                    MessageBox.Show(string.Format("{0} Directory does not exist!", folderPath));
+                    MessageBox.Show(UiText.Format($"{folderPath} Directory does not exist!"));
                 }
             }
             catch (Exception)
@@ -2343,7 +2343,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             {
                 // Set - open file dialog
                 var ofd = new OpenFileDialog();
-                ofd.Filter = "Image Files (*.png;*.jpg;*.jpeg;*.bmp)|*.png;*.jpg;*.jpeg;*.bmp";
+                ofd.Filter = UiText.Translate("Image Files") + " (*.png;*.jpg;*.jpeg;*.bmp)|*.png;*.jpg;*.jpeg;*.bmp";
                 ofd.Title = UiText.Translate("Select Custom Aircraft Icon");
 
                 if (ofd.ShowDialog(MainV2.instance) == DialogResult.OK)
