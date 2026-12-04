@@ -1,8 +1,8 @@
 <Project>
   <ItemGroup>
-    <_ParameterDescriptionXml Include="$(MSBuildThisFileDirectory)../../localization/parameters/px4-sd-logging.zh-CN.xml"
+    <_ParameterDescriptionXml Include="$(MSBuildThisFileDirectory)../../localization/parameters/px4-sd-logging.zh-CN.xml.gz"
                               LogicalName="MissionPlanner.Utilities.ParameterDescriptions.px4.xml" WithCulture="false"
-                              NormalizeGzipHeader="true" CompactXml="true" />
+                              NormalizeGzipHeader="true" CompactXml="true" OutputFileName="px4-sd-logging.zh-CN.xml.gz" />
   </ItemGroup>
 
   <UsingTask TaskName="CompressParameterDescriptionResource"
@@ -34,7 +34,8 @@
                     if (CompactXml == "true")
                     {
                         var settings = new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null };
-                        using (var reader = XmlReader.Create(input, settings))
+                        using (var auditXml = new GZipStream(input, CompressionMode.Decompress, leaveOpen: true))
+                        using (var reader = XmlReader.Create(auditXml, settings))
                         {
                             var catalog = XDocument.Load(reader, LoadOptions.PreserveWhitespace);
                             // Remove layout between child elements. Descriptions and options are leaf text.
@@ -125,19 +126,19 @@
 
   <Target Name="_CompressParameterDescriptionResources"
           Inputs="@(_ParameterDescriptionXml);$(MSBuildThisFileFullPath)"
-          Outputs="@(_ParameterDescriptionXml->'$(IntermediateOutputPath)parameter-descriptions/%(Filename)%(Extension).gz')">
+          Outputs="@(_ParameterDescriptionXml->'$(IntermediateOutputPath)parameter-descriptions/%(OutputFileName)')">
     <MakeDir Directories="$(IntermediateOutputPath)parameter-descriptions" />
     <CompressParameterDescriptionResource SourceFile="%(_ParameterDescriptionXml.FullPath)"
           NormalizeGzipHeader="%(_ParameterDescriptionXml.NormalizeGzipHeader)"
           CompactXml="%(_ParameterDescriptionXml.CompactXml)"
-          DestinationFile="$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'parameter-descriptions', '%(_ParameterDescriptionXml.Filename)%(_ParameterDescriptionXml.Extension).gz'))" />
+          DestinationFile="$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'parameter-descriptions', '%(_ParameterDescriptionXml.OutputFileName)'))" />
   </Target>
 
   <Target Name="_EmbedParameterDescriptionResources" BeforeTargets="AssignTargetPaths"
           DependsOnTargets="_CompressParameterDescriptionResources">
     <ItemGroup>
-      <EmbeddedResource Include="@(_ParameterDescriptionXml->'$(IntermediateOutputPath)parameter-descriptions/%(Filename)%(Extension).gz')" />
-      <FileWrites Include="@(_ParameterDescriptionXml->'$(IntermediateOutputPath)parameter-descriptions/%(Filename)%(Extension).gz')" />
+      <EmbeddedResource Include="@(_ParameterDescriptionXml->'$(IntermediateOutputPath)parameter-descriptions/%(OutputFileName)')" />
+      <FileWrites Include="@(_ParameterDescriptionXml->'$(IntermediateOutputPath)parameter-descriptions/%(OutputFileName)')" />
     </ItemGroup>
   </Target>
 </Project>
