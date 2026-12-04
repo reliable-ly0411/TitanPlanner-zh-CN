@@ -3545,6 +3545,101 @@ namespace MissionPlannerTests.Utilities
         });
 
         [TestMethod]
+        public void ArchivedCopterHeliBetaKeepsSourceVerifiedStartupAndSensorDisplay() => InCulture("zh-CN", () =>
+        {
+            const uint version = 0x04060380;
+            const string hash = "3fc7011a";
+            var messages = new (string Raw, byte Severity, byte Component, string Display)[]
+            {
+                ("INS: unable to initialise driver", 7, 1, "INS：无法初始化驱动"),
+                ("u-blox supports L5 Band", 6, 1, "u-blox 支持 L5 频段"),
+                ("Baro: skipping calibration after WDG reset", 6, 1, "气压计：看门狗复位后跳过校准"),
+                ("Compass cal object not initialised", 3, 1, "罗盘校准对象尚未初始化"),
+                ("Compass cal requires GPS lock", 3, 1, "罗盘校准需要 GPS 定位"),
+                ("Compass cal requires reboot after priority change", 3, 1, "罗盘优先级变更后，校准前需重启飞控"),
+                ("CompassCalibrator: Cannot start compass thread.", 2, 1, "罗盘校准器无法启动罗盘线程"),
+                ("CompassLearn: Finished", 6, 1, "罗盘学习已完成"),
+                ("CompassLearn: Initialised", 6, 1, "罗盘学习已初始化"),
+                ("Disarm to allow compass calibration", 5, 1, "请先锁定飞行器以便校准罗盘"),
+                ("Failed to Set Field Elevation: Armed", 1, 1, "地面高程设置失败：飞行器已解锁"),
+                ("Mag: WMM table error", 3, 1, "磁场检查：WMM 表错误"),
+                ("Mag: no position available", 3, 1, "磁场检查：无法获取位置"),
+                ("MagCal: No location, fix_radius skipped", 4, 1, "磁场校准：没有位置，已跳过 fix_radius"),
+                ("Mag(3) bad orientation: 3/3 -3.2", 2, 1, "磁力计(3) 朝向异常：3/3 -3.2"),
+                ("Mag(3) good orientation: 3 -3.2", 6, 1, "磁力计(3) 朝向正常：3 -3.2"),
+                ("Mag(3) internal bad orientation: 3 -3.2", 2, 1, "内置磁力计(3) 朝向异常：3 -3.2"),
+                ("Mag(3) new orientation: 3 was 3 -3.2", 6, 1, "磁力计(3) 新朝向：3，原为 3，-3.2"),
+                ("GPS 17: was not found", 6, 1, "GPS 17：未找到"),
+                ("Mag: Compass #17 with DEVID 3 replaced", 1, 1, "磁力计：已更换罗盘 #17（DEVID 3）"),
+                ("Mag: Compass #17 with DEVID 3 removed", 1, 1, "磁力计：已移除罗盘 #17（DEVID 3）"),
+                ("Mag[3]: unhealthy\n", 3, 1, "磁力计[3]：状态异常"),
+                ("Mag[3]: bad uncorrected field", 3, 1, "磁力计[3]：未校正的磁场数据异常"),
+                ("Mag(3) bad radius -3 expected -3", 3, 1, "磁力计(3) 半径 -3 异常，预期 -3"),
+                ("GPS 3: SBF is not fully configured (3/3/3/3)", 6, 1, "GPS 3：SBF 配置未完成（3/3/3/3）"),
+                ("Same Node Id 3 set for multiple GPS", 3, 1, "多个 GPS 使用同一节点 ID 3"),
+                ("u-blox 17: failed RTCMv3 parser allocation", 3, 1, "u-blox 17：RTCMv3 解析器分配失败"),
+                ("DroneCAN3-3: failed RTCMv3 parser allocation", 3, 1, "DroneCAN3-3：RTCMv3 解析器分配失败"),
+                ("Incorrect Role set for DroneCAN GPS, 17 should be Base", 3, 1, "DroneCAN GPS 的角色设置有误，17 应设为基站"),
+                ("GSOF instance 17 has invalid COM port setting of 17", 3, 1, "GSOF 实例 17 的 COM 端口设置 17 无效"),
+                ("GPS 17: u-blox saving config", 6, 1, "GPS 17：u-blox 正在保存配置"),
+                ("GPS: RTCM parsing for chan 3", 6, 1, "GPS：正在解析通道 3 的 RTCM 数据"),
+                ("GSOF instance 17 has no port", 3, 1, "GSOF 实例 17 没有可用端口"),
+                ("INS: alloc 3 bytes for ISB (free=3)", 7, 1, "惯性导航传感器：为批量采样分配 3 字节（空闲=3）"),
+                ("Failed to allocate 3 bytes for IMU batch sampling", 4, 1, "无法为 IMU 批量采样分配 3 字节"),
+                ("Failed to register gyro id 3", 4, 1, "陀螺仪 ID 3 注册失败"),
+                ("Failed to register accel id 3", 4, 1, "加速度计 ID 3 注册失败"),
+                ("Failed to allocate window for INS", 4, 1, "无法为惯性导航系统分配采样窗口"),
+                ("trim over maximum of 10 degrees", 6, 1, "微调超过 10 度上限"),
+                ("TCAL finished all IMUs", 4, 1, "TCAL：所有 IMU 的温度校准均已完成"),
+                ("TCAL[3]: started calibration t=-3.2C tmax=-3.2C", 4, 1, "温度校准[3]：已开始，当前温度=-3.2C 最高温度=-3.2C"),
+                ("TCAL[3]: failed fit", 4, 1, "温度校准[3]：拟合失败"),
+                ("TCAL[3]: completed calibration tmin=-3.2 tmax=8.2", 4, 1, "温度校准[3]：已完成，最低温度=-3.2 最高温度=8.2"),
+                ("TCAL[3]: completed calibration tmin=-13.2 tmax=28.2", 4, 1, "温度校准[3]：已完成，最低温度=-13.2 最高温度=28.2"),
+                ("Trim OK: roll=-3.25 pitch=-3.25 yaw=-3.25", 6, 1, "配平成功：横滚=-3.25 俯仰=-3.25 偏航=-3.25"),
+                ("Restored watchdog home", 6, 1, "已恢复看门狗复位前的返航点"),
+                ("Restored watchdog attitude -3 -3 -3", 6, 1, "已恢复看门狗复位前的姿态 -3 -3 -3"),
+                ("GPS 3: SBF error changed (0x0000000a/0x0000000a)", 6, 1, "GPS 3：SBF 错误状态已变化（0x0000000a/0x0000000a）"),
+                ("GPS 3: unable to configure band 0x0a", 4, 1, "GPS 3：无法配置频段 0x0a"),
+                ("Field Elevation Set: -3m", 6, 1, "地面高程已设置：-3m"),
+                ("Calibrating barometer", 6, 1, "正在校准气压计"),
+                ("Barometer 2 calibration complete", 6, 1, "气压计 2 校准完成"),
+                ("Barometer 1 calibration complete", 6, 1, "气压计 1 校准完成"),
+                ("Barometer 3 calibration complete", 6, 1, "气压计 3 校准完成"),
+                ("AHRS: DCM active", 6, 1, "AHRS：当前使用 DCM"),
+                ("AHRS: EKF3 active", 6, 1, "AHRS：当前使用 EKF3"),
+            };
+            foreach (var vehicle in new[] { MAVLink.MAV_TYPE.QUADROTOR, MAVLink.MAV_TYPE.HELICOPTER })
+            {
+                CheckDisplayPlayback(vehicle, version, hash, messages, verifySharedBarometer: false);
+                CheckDisplayPlayback(vehicle, version, hash, new (string Raw, byte Severity, byte Component, string Display)[]
+                {
+                    ("Barometer 0 calibration complete", 6, 1, null),
+                    ("Barometer 4 calibration complete", 6, 1, null),
+                    ("Barometer 1 calibration complet", 6, 1, null),
+                    ("AHRS: SIM active", 6, 1, null),
+                    ("AHRS: External active", 6, 1, null),
+                    ("AHRS: DCM active", 4, 1, null),
+                    ("AHRS: EKF3 active", 6, 42, null),
+                    ("CompassLearn: Initialised!", 6, 1, null),
+                    ("Unexpected state 3", 6, 1, null),
+                    // The pinned sender uses id 0 at exactly 50 bytes, leaving no terminator on the wire.
+                    ("TCAL[3]: completed calibration tmin=-3.2 tmax=-3.2", 4, 1, null),
+                    ("AK09916: Could not start measurements\n", 6, 1, null),
+                }, verifySharedBarometer: false);
+            }
+            var negative = new (string Raw, byte Severity, byte Component, string Display)[]
+            {
+                ("Calibrating barometer", 6, 1, null),
+                ("AHRS: DCM active", 6, 1, null),
+                ("u-blox supports L5 Band", 6, 1, null),
+            };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040603ff, hash, negative, verifySharedBarometer: false);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, version, "3fc7011b", negative, verifySharedBarometer: false);
+            InCulture("zh-Hans", () => CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, version, hash,
+                negative, verifySharedBarometer: false));
+        });
+
+        [TestMethod]
         public void OfficialSoloDiagnosticsRequireTheOriginalSenderSeverityAndBody() => InCulture("zh-CN", () =>
         {
             const string detected = "GoPro in Solo gimbal detected";
