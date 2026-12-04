@@ -449,8 +449,9 @@ namespace MissionPlanner.Utilities
         private Px4ParameterDescriptionCatalog(XDocument metadata)
         {
             releases = metadata.Root.Elements("release").ToArray();
-            if ((string)metadata.Root.Attribute("schemaVersion") == "3")
-                parameterRecords = ReadRecordPool(metadata.Root);
+            var schemaVersion = (string)metadata.Root.Attribute("schemaVersion");
+            if (schemaVersion == "3" || schemaVersion == "4")
+                parameterRecords = ReadRecordPool(metadata.Root, schemaVersion == "4");
             parameterSets = metadata.Root.Elements("parameterSets").Elements("parameterSet")
                 .GroupBy(set => (string)set.Attribute("id"), StringComparer.Ordinal)
                 .Where(group => !string.IsNullOrEmpty(group.Key) && group.Count() == 1)
@@ -462,20 +463,24 @@ namespace MissionPlanner.Utilities
         private static string CanonicalRecord(XElement record) =>
             record.ToString(SaveOptions.DisableFormatting).Replace("\r\n", "\n");
 
-        private static IReadOnlyDictionary<string, XElement> ReadRecordPool(XElement root)
+        private static IReadOnlyDictionary<string, XElement> ReadRecordPool(XElement root, bool shortReferences)
         {
             var records = new Dictionary<string, XElement>(StringComparer.Ordinal);
             foreach (var group in root.Elements("parameterRecords").Elements("record")
                 .GroupBy(definition => (string)definition.Attribute("id"), StringComparer.Ordinal))
             {
                 if (string.IsNullOrEmpty(group.Key) || group.Count() != 1) continue;
-                var children = group.First().Elements().ToArray();
+                if (shortReferences && (!int.TryParse(group.Key, NumberStyles.None, CultureInfo.InvariantCulture, out var index) ||
+                    group.Key != index.ToString(CultureInfo.InvariantCulture))) continue;
+                var definition = group.First();
+                var digest = shortReferences ? (string)definition.Attribute("sha256") : group.Key;
+                var children = definition.Elements().ToArray();
                 if (children.Length != 1) continue;
 
                 var record = children[0];
                 if (record.Name == "param" && !string.IsNullOrEmpty((string)record.Attribute("name")) &&
                     record.Attribute("recordRef") == null &&
-                    group.Key == ParameterDescriptionCatalog.Hash(Encoding.UTF8.GetBytes(CanonicalRecord(record))))
+                    digest == ParameterDescriptionCatalog.Hash(Encoding.UTF8.GetBytes(CanonicalRecord(record))))
                     records.Add(group.Key, record);
             }
             return records;
