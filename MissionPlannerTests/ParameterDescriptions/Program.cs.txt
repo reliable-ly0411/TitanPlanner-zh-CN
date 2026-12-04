@@ -4644,13 +4644,17 @@ internal static class Program
         foreach (var board in new[]
         {
             (Tag: "v1.18.0", Target: "cubepilot_cubeorange_default", Version: 0x011200ffu, Build: build118,
-                Vendor: (ushort)0x2dae, Product: (ushort)0x1016, Crc: 0x46c89fabu, RejectedBoard: 140u, Held: "MIS_COMMAND_TOUT"),
+                Vendor: (ushort)0x2dae, Product: (ushort)0x1016, Crc: 0x46c89fabu, ReversalRange: "0 63", RejectedBoard: 140u, Held: "MIS_COMMAND_TOUT"),
             (Tag: "v1.18.0", Target: "cubepilot_cubeorangeplus_default", Version: 0x011200ffu, Build: build118,
-                Vendor: (ushort)0x2dae, Product: (ushort)0x1058, Crc: 0x3b1c65eau, RejectedBoard: 1063u, Held: "MIS_COMMAND_TOUT"),
+                Vendor: (ushort)0x2dae, Product: (ushort)0x1058, Crc: 0x3b1c65eau, ReversalRange: "0 63", RejectedBoard: 1063u, Held: "MIS_COMMAND_TOUT"),
+            (Tag: "v1.18.0", Target: "ark_fmu-v6x_default", Version: 0x011200ffu, Build: build118,
+                Vendor: (ushort)0x3185, Product: (ushort)0x0039, Crc: 0x70ad03cbu, ReversalRange: "0 511", RejectedBoard: 140u, Held: "PWM_AUX_FAIL9"),
+            (Tag: "v1.18.0", Target: "cuav_fmu-v6x_default", Version: 0x011200ffu, Build: build118,
+                Vendor: (ushort)0x3163, Product: (ushort)0x004c, Crc: 0x12609e4cu, ReversalRange: "0 511", RejectedBoard: 7001u, Held: "PWM_AUX_FAIL9"),
             (Tag: "v1.18.0", Target: "px4_fmu-v5_default", Version: 0x011200ffu, Build: build118,
-                Vendor: (ushort)0x26ac, Product: (ushort)50, Crc: 0x6fb8f9b7u, RejectedBoard: 140u, Held: "MIS_COMMAND_TOUT"),
+                Vendor: (ushort)0x26ac, Product: (ushort)50, Crc: 0x6fb8f9b7u, ReversalRange: "0 2047", RejectedBoard: 140u, Held: "MIS_COMMAND_TOUT"),
             (Tag: "v1.15.0", Target: "cubepilot_cubeorange_default", Version: 0x010f00ffu, Build: build115,
-                Vendor: (ushort)0x2dae, Product: (ushort)0x1016, Crc: 0x08be6ca3u, RejectedBoard: 140u, Held: "uavcan.pubp-pres")
+                Vendor: (ushort)0x2dae, Product: (ushort)0x1016, Crc: 0x08be6ca3u, ReversalRange: "0 63", RejectedBoard: 140u, Held: "uavcan.pubp-pres")
         })
         {
             var release = catalog.Identify(board.Version, board.Build, board.Vendor, board.Product, board.Product, uri, board.Crc);
@@ -4663,8 +4667,7 @@ internal static class Program
                 translated.SearchText.Contains("海平面修正气压") && translated.Options == original.Options,
                 "QNH keeps its target English and range and becomes searchable in Chinese");
             var reversal = release.Present("PWM_AUX_REV", true);
-            var nativeRange = board.Product == 50 ? "0 2047" : "0 63";
-            Check(reversal.Options.StartsWith(nativeRange + "\n", StringComparison.Ordinal) &&
+            Check(reversal.Options.StartsWith(board.ReversalRange + "\n", StringComparison.Ordinal) &&
                 reversal.Options == release.Present("PWM_AUX_REV", false).Options &&
                 reversal.SearchText.Contains("反转各通道的输出范围"),
                 "identical wording with a different range preserves the target board's fields");
@@ -4673,7 +4676,7 @@ internal static class Program
                 Check(release.Present("PWM_AUX_FAIL9", true) == null,
                     "FMUv5 Capture 1 help with a different output reference uses the English path");
             Check(catalog.Identify(board.Version, board.Build, board.Vendor, board.Product, board.RejectedBoard, uri, board.Crc) == null,
-                "the flash package board number cannot authorize enhanced Chinese");
+                "a different board number cannot authorize enhanced Chinese");
             var otherBuild = (byte[])board.Build.Clone();
             otherBuild[7] ^= 1;
             Check(catalog.Identify(board.Version, otherBuild, board.Vendor, board.Product, board.Product, uri, board.Crc) == null &&
