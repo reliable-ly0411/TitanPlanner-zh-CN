@@ -144,17 +144,17 @@ Windows Stable/Beta 的 ArduPilot 4.7.3 使用已发布模拟器构建 `7881f752
 | 1.11.0–1.11.3 | FMUv6X | 主飞控 AUTOPILOT_VERSION（148）完整线上身份 |
 | 1.12.1–1.12.3 | FMUv6X | 旧版 COMPONENT_INFORMATION（395） |
 | 1.13.0–1.13.3 | FMUv6X | COMPONENT_METADATA（397） |
-| 1.15.0 | FMUv5、FMUv5X、FMUv6C、FMUv6X、Cube Orange、Cube Orange+、Cube Yellow、ARK FMUv6X、CUAV Nora | COMPONENT_METADATA（397） |
-| 1.16.0、1.16.2 | FMUv5、FMUv5X、FMUv6C、FMUv6X、Cube Orange、Cube Orange+、Cube Yellow、ARK FMUv6X、CUAV Nora | COMPONENT_METADATA（397） |
-| 1.17.0 | FMUv5、FMUv5X、FMUv6C、FMUv6X、Cube Orange、Cube Orange+、Cube Yellow、ARK FMUv6X、CUAV FMUv6X、Auterion FMUv6X、CUAV Nora | COMPONENT_METADATA（397） |
-| 1.18.0 | FMUv6C、FMUv6X、FMUv5、FMUv5X、Cube Orange、Cube Orange+、Cube Yellow、ARK FMUv6X、CUAV FMUv6X、Auterion FMUv6X、CUAV Nora | COMPONENT_METADATA（397） |
+| 1.15.0 | FMUv5、FMUv5X、FMUv6C、FMUv6U、FMUv6X、Cube Orange、Cube Orange+、Cube Yellow、ARK FMUv6X、CUAV Nora | COMPONENT_METADATA（397） |
+| 1.16.0、1.16.2 | FMUv5、FMUv5X、FMUv6C、FMUv6U、FMUv6X、Cube Orange、Cube Orange+、Cube Yellow、ARK FMUv6X、CUAV Nora | COMPONENT_METADATA（397） |
+| 1.17.0 | FMUv5、FMUv5X、FMUv6C、FMUv6U、FMUv6X、Cube Orange、Cube Orange+、Cube Yellow、ARK FMUv6X、CUAV FMUv6X、Auterion FMUv6X、CUAV Nora | COMPONENT_METADATA（397） |
+| 1.18.0 | FMUv6C、FMUv6U、FMUv6X、FMUv5、FMUv5X、Cube Orange、Cube Orange+、Cube Yellow、ARK FMUv6X、CUAV FMUv6X、Auterion FMUv6X、CUAV Nora | COMPONENT_METADATA（397） |
 | 1.16.1-rc2 | FMUv6C、FMUv6X | COMPONENT_METADATA（397），按实际 RC2 版本码匹配 |
 
 官方 1.16.1 发布页上的这两个附件使用内嵌 RC2 标识，实际版本码为 `0x011001c0`。正式版码 `0x011001ff` 无法匹配这两个 RC2 目录。组件身份来自已收到的帧。PX4 1.12 系列使用旧报文时也沿用相同的板卡与 CRC 匹配条件。13 个已登记的旧版默认板包采用 AUTOPILOT_VERSION 的版本码、八个原始构建字节、厂商、产品与线上板号匹配。说明来自官方附件内的原始参数 XML。同板型的已查发布变体可能缺少某些键，已对照的同名记录字段均一致。其他构建、板型和未登记键继续使用英文。[PX4 1.12.3](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.12.3) · [PX4 1.15.0](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.15.0) · [PX4 1.16.1](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.16.1)
 
-说明已覆盖部分日志、状态、电池、通信、传感器、遥控、估计器和接口设置。同键同原文在语境一致时可以复用中文，每个目标继续保留自己的完整记录指纹与原始字段。58 个采用组件元数据的板包共有 111,501 个展开参数，13 个旧版默认板包共有 16,390 个，译文范围以[当前分版目录](../localization/parameters/px4-sd-logging.zh-CN.xml)为准。
+说明已覆盖部分日志、状态、电池、通信、传感器、遥控、估计器和接口设置。同键同原文在语境一致时可以复用中文，每个目标继续保留自己的完整记录指纹与原始字段。63 个采用组件元数据的板包共有 121,189 个展开参数，13 个旧版默认板包共有 16,390 个，译文范围以[当前分版目录](../localization/parameters/px4-sd-logging.zh-CN.xml)为准。
 
-PX4 1.14 及以上已登记 49 个正式默认板包，95,638 个版本参数中有 95,464 条中文说明。两个 1.16.1-rc2 默认板包另计，4,019 个参数中有 4,015 条中文说明。Cube Orange 使用线上板号 `4118`（`0x1016`），Cube Orange+ 使用 `4184`（`0x1058`）。两者的封包板号分别为 `140` 和 `1063`。PX4 1.18.0 的两个默认包所含参数元数据逐字节一致，Cube Orange+ 复用 1,879 条已审说明并保留两条英文。ARK 和 CUAV 的 FMUv6X 默认包共复用 3,693 条已审说明。28 条的串口选项按各板原件保留。登记适用于表中各官方默认板包的精确构建和组件清单 CRC。
+PX4 1.14 及以上已登记 54 个正式默认板包，105,326 个版本参数中有 105,132 条中文说明。两个 1.16.1-rc2 默认板包另计，4,019 个参数中有 4,015 条中文说明。Cube Orange 使用线上板号 `4118`（`0x1016`），Cube Orange+ 使用 `4184`（`0x1058`）。两者的封包板号分别为 `140` 和 `1063`。PX4 1.18.0 的两个默认包所含参数元数据逐字节一致，Cube Orange+ 复用 1,879 条已审说明并保留两条英文。ARK 和 CUAV 的 FMUv6X 默认包共复用 3,693 条已审说明。28 条的串口选项按各板原件保留。登记适用于表中各官方默认板包的精确构建和组件清单 CRC。
 
 PX4 1.18.0 Auterion FMUv6X 的官方默认包通过 `AUTOPILOT_VERSION` 报告厂商号 `0`、产品号和线上板号 `53`，组件 CRC 为 `0x8ea11289`。首次登记时复用 1,843 条完整记录一致的中文说明。[固定板卡配置](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/boards/auterion/fmu-v6x/src/board_config.h#L478-L480)
 
@@ -169,6 +169,8 @@ PX4 1.16.0 和 1.16.2 的 Cube Orange 与 Cube Orange+ 默认包各有 1,994 个
 PX4 FMUv5X 的五个正式默认包共提供 9,770／9,795 条中文说明。1.16.0 和 1.16.2 共享完整参数集，两个构建分别匹配。FMUv5X 的线上板号为 51。
 
 CUAV Nora 五个正式默认板包提供 10,079／10,095 条中文说明。Nora 和 CUAV FMUv6X 的线上板号均为 76，各版使用不同的组件 CRC 区分官方包。Nora 1.16.0 和 1.16.2 共用完整说明集，两个构建分别匹配。
+
+FMUv6U 五个正式默认板包提供 9,668／9,688 条中文说明。线上厂商号为 7052，产品号和板号均为 54。1.16.0 和 1.16.2 参数集一致，每版使用独立构建匹配。
 
 PX4 FMUv5 默认包覆盖 1.15.0、1.16.0、1.16.2、1.17.0 和 1.18.0。本批新增的前四个版本共有 8,422 个原始参数，提供 8,395 条中文说明。1.16.0 和 1.16.2 共用完整参数集，按各自的正式版本和构建独立匹配。
 
