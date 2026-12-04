@@ -310,8 +310,18 @@ namespace MissionPlanner.Utilities
     {
         private readonly Dictionary<string, XElement[]> translations;
         public ParameterDescriptionCatalog(byte[] xml)
-            : this(ParameterDescriptionSnapshot.ReadXml(xml, embedded: true).Root)
+            : this(ReadRuntimeCatalog(xml))
         {
+        }
+
+        private static XElement ReadRuntimeCatalog(byte[] xml)
+        {
+            var catalog = ParameterDescriptionSnapshot.ReadXml(xml, embedded: true).Root;
+            // This parsed tree is ours. Keep audit English in the resource, while display English
+            // comes from the PDEF snapshot. Do not change a caller's shared XElement tree.
+            if (catalog?.Name == "parameterTranslations")
+                catalog.Elements("translation").Elements("english").Remove();
+            return catalog;
         }
 
         internal ParameterDescriptionCatalog(XElement catalog)
