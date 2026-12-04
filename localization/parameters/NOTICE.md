@@ -1,4 +1,4 @@
-The English records in `official-first-batch.xml` preserve unmodified metadata
+The English records in `official-first-batch.xml.gz` preserve unmodified metadata
 field values generated from the ArduPilot source annotations. ArduPilot and its
 contributors retain their copyrights. The source project is licensed under
 GPL-3.0-or-later; see the repository's [COPYING.txt](../../COPYING.txt) and

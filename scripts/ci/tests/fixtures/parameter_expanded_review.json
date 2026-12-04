@@ -1,0 +1,603 @@
+{
+  "originalSource": "8171adada8209c806353e5342c73d2d9cd4522e0",
+  "expandedSource": "b6979259290e591f3f7cf47d395148ae16b61b5f",
+  "fingerprintFormat": "SHA-256 of sorted newline-separated parameter name and full record fingerprint pairs, joined with a colon",
+  "groups": {
+    "attitude": {
+      "Rover/4.7.2": {
+        "additionalFingerprintSet": "ecc79cd7462b28ab335aeb0b6f6448285bbd07de709ffb439ebee33a68662a28",
+        "additionalKeys": [
+          "AHRS_CUSTOM_PIT",
+          "AHRS_CUSTOM_ROLL",
+          "AHRS_CUSTOM_YAW",
+          "AHRS_TRIM_Z"
+        ],
+        "existingFingerprintSet": "9ea7d661ae083bda1ec90f6790b816b7df6fb51d335818a3cb48f3fef585fa36"
+      },
+      "Rover/4.7.3": {
+        "additionalFingerprintSet": "ecc79cd7462b28ab335aeb0b6f6448285bbd07de709ffb439ebee33a68662a28",
+        "additionalKeys": [
+          "AHRS_CUSTOM_PIT",
+          "AHRS_CUSTOM_ROLL",
+          "AHRS_CUSTOM_YAW",
+          "AHRS_TRIM_Z"
+        ],
+        "existingFingerprintSet": "9ea7d661ae083bda1ec90f6790b816b7df6fb51d335818a3cb48f3fef585fa36"
+      },
+      "Tracker/4.7.1": {
+        "additionalFingerprintSet": "ecc79cd7462b28ab335aeb0b6f6448285bbd07de709ffb439ebee33a68662a28",
+        "additionalKeys": [
+          "AHRS_CUSTOM_PIT",
+          "AHRS_CUSTOM_ROLL",
+          "AHRS_CUSTOM_YAW",
+          "AHRS_TRIM_Z"
+        ],
+        "existingFingerprintSet": "9ea7d661ae083bda1ec90f6790b816b7df6fb51d335818a3cb48f3fef585fa36"
+      },
+      "Tracker/4.7.2": {
+        "additionalFingerprintSet": "ecc79cd7462b28ab335aeb0b6f6448285bbd07de709ffb439ebee33a68662a28",
+        "additionalKeys": [
+          "AHRS_CUSTOM_PIT",
+          "AHRS_CUSTOM_ROLL",
+          "AHRS_CUSTOM_YAW",
+          "AHRS_TRIM_Z"
+        ],
+        "existingFingerprintSet": "9ea7d661ae083bda1ec90f6790b816b7df6fb51d335818a3cb48f3fef585fa36"
+      },
+      "Tracker/4.7.3": {
+        "additionalFingerprintSet": "ecc79cd7462b28ab335aeb0b6f6448285bbd07de709ffb439ebee33a68662a28",
+        "additionalKeys": [
+          "AHRS_CUSTOM_PIT",
+          "AHRS_CUSTOM_ROLL",
+          "AHRS_CUSTOM_YAW",
+          "AHRS_TRIM_Z"
+        ],
+        "existingFingerprintSet": "9ea7d661ae083bda1ec90f6790b816b7df6fb51d335818a3cb48f3fef585fa36"
+      }
+    },
+    "battery": {
+      "Rover/4.7.2": {
+        "additionalFingerprintSet": "10c170b0302203817171c1d20bb794c5b64d9e3a27db103aa98eadf7c14e73ee",
+        "additionalKeys": [
+          "BATT2_I2C_BUS",
+          "BATT2_SHUNT",
+          "BATT3_I2C_BUS",
+          "BATT3_SHUNT",
+          "BATT4_I2C_BUS",
+          "BATT4_SHUNT",
+          "BATT5_I2C_BUS",
+          "BATT5_SHUNT",
+          "BATT6_I2C_BUS",
+          "BATT6_SHUNT",
+          "BATT7_I2C_BUS",
+          "BATT7_SHUNT",
+          "BATT8_I2C_BUS",
+          "BATT8_SHUNT",
+          "BATT9_I2C_BUS",
+          "BATT9_SHUNT",
+          "BATT_I2C_BUS",
+          "BATT_SHUNT"
+        ],
+        "existingFingerprintSet": "ff38253438995ab8326f7a46f13b299735b1bd876063d7a9a03664271134cf27"
+      },
+      "Rover/4.7.3": {
+        "additionalFingerprintSet": "10c170b0302203817171c1d20bb794c5b64d9e3a27db103aa98eadf7c14e73ee",
+        "additionalKeys": [
+          "BATT2_I2C_BUS",
+          "BATT2_SHUNT",
+          "BATT3_I2C_BUS",
+          "BATT3_SHUNT",
+          "BATT4_I2C_BUS",
+          "BATT4_SHUNT",
+          "BATT5_I2C_BUS",
+          "BATT5_SHUNT",
+          "BATT6_I2C_BUS",
+          "BATT6_SHUNT",
+          "BATT7_I2C_BUS",
+          "BATT7_SHUNT",
+          "BATT8_I2C_BUS",
+          "BATT8_SHUNT",
+          "BATT9_I2C_BUS",
+          "BATT9_SHUNT",
+          "BATT_I2C_BUS",
+          "BATT_SHUNT"
+        ],
+        "existingFingerprintSet": "ff38253438995ab8326f7a46f13b299735b1bd876063d7a9a03664271134cf27"
+      },
+      "Tracker/4.7.1": {
+        "additionalFingerprintSet": "10c170b0302203817171c1d20bb794c5b64d9e3a27db103aa98eadf7c14e73ee",
+        "additionalKeys": [
+          "BATT2_I2C_BUS",
+          "BATT2_SHUNT",
+          "BATT3_I2C_BUS",
+          "BATT3_SHUNT",
+          "BATT4_I2C_BUS",
+          "BATT4_SHUNT",
+          "BATT5_I2C_BUS",
+          "BATT5_SHUNT",
+          "BATT6_I2C_BUS",
+          "BATT6_SHUNT",
+          "BATT7_I2C_BUS",
+          "BATT7_SHUNT",
+          "BATT8_I2C_BUS",
+          "BATT8_SHUNT",
+          "BATT9_I2C_BUS",
+          "BATT9_SHUNT",
+          "BATT_I2C_BUS",
+          "BATT_SHUNT"
+        ],
+        "existingFingerprintSet": "aef6c64447cd93f34b2685608df7388708caf5cf37db33555c0168b0fcc67e97"
+      },
+      "Tracker/4.7.2": {
+        "additionalFingerprintSet": "10c170b0302203817171c1d20bb794c5b64d9e3a27db103aa98eadf7c14e73ee",
+        "additionalKeys": [
+          "BATT2_I2C_BUS",
+          "BATT2_SHUNT",
+          "BATT3_I2C_BUS",
+          "BATT3_SHUNT",
+          "BATT4_I2C_BUS",
+          "BATT4_SHUNT",
+          "BATT5_I2C_BUS",
+          "BATT5_SHUNT",
+          "BATT6_I2C_BUS",
+          "BATT6_SHUNT",
+          "BATT7_I2C_BUS",
+          "BATT7_SHUNT",
+          "BATT8_I2C_BUS",
+          "BATT8_SHUNT",
+          "BATT9_I2C_BUS",
+          "BATT9_SHUNT",
+          "BATT_I2C_BUS",
+          "BATT_SHUNT"
+        ],
+        "existingFingerprintSet": "aef6c64447cd93f34b2685608df7388708caf5cf37db33555c0168b0fcc67e97"
+      },
+      "Tracker/4.7.3": {
+        "additionalFingerprintSet": "10c170b0302203817171c1d20bb794c5b64d9e3a27db103aa98eadf7c14e73ee",
+        "additionalKeys": [
+          "BATT2_I2C_BUS",
+          "BATT2_SHUNT",
+          "BATT3_I2C_BUS",
+          "BATT3_SHUNT",
+          "BATT4_I2C_BUS",
+          "BATT4_SHUNT",
+          "BATT5_I2C_BUS",
+          "BATT5_SHUNT",
+          "BATT6_I2C_BUS",
+          "BATT6_SHUNT",
+          "BATT7_I2C_BUS",
+          "BATT7_SHUNT",
+          "BATT8_I2C_BUS",
+          "BATT8_SHUNT",
+          "BATT9_I2C_BUS",
+          "BATT9_SHUNT",
+          "BATT_I2C_BUS",
+          "BATT_SHUNT"
+        ],
+        "existingFingerprintSet": "aef6c64447cd93f34b2685608df7388708caf5cf37db33555c0168b0fcc67e97"
+      }
+    },
+    "can": {
+      "Rover/4.7.2": {
+        "additionalFingerprintSet": "8d95856ffee2116ae6468e76ccc2c021c5f7c07f3a80022046a752e74a35873a",
+        "additionalKeys": [
+          "CAN_D1_PC_ESC_BM",
+          "CAN_D2_PC_ESC_BM",
+          "CAN_D3_PC_ESC_BM",
+          "CAN_SLCAN_CPORT",
+          "CAN_SLCAN_SERNUM"
+        ],
+        "existingFingerprintSet": "ff9ae00a443bd31340c59fab248615634282fb401eb600efe993703f773b750e"
+      },
+      "Rover/4.7.3": {
+        "additionalFingerprintSet": "8d95856ffee2116ae6468e76ccc2c021c5f7c07f3a80022046a752e74a35873a",
+        "additionalKeys": [
+          "CAN_D1_PC_ESC_BM",
+          "CAN_D2_PC_ESC_BM",
+          "CAN_D3_PC_ESC_BM",
+          "CAN_SLCAN_CPORT",
+          "CAN_SLCAN_SERNUM"
+        ],
+        "existingFingerprintSet": "ff9ae00a443bd31340c59fab248615634282fb401eb600efe993703f773b750e"
+      },
+      "Tracker/4.7.1": {
+        "additionalFingerprintSet": "8d95856ffee2116ae6468e76ccc2c021c5f7c07f3a80022046a752e74a35873a",
+        "additionalKeys": [
+          "CAN_D1_PC_ESC_BM",
+          "CAN_D2_PC_ESC_BM",
+          "CAN_D3_PC_ESC_BM",
+          "CAN_SLCAN_CPORT",
+          "CAN_SLCAN_SERNUM"
+        ],
+        "existingFingerprintSet": "ff9ae00a443bd31340c59fab248615634282fb401eb600efe993703f773b750e"
+      },
+      "Tracker/4.7.2": {
+        "additionalFingerprintSet": "8d95856ffee2116ae6468e76ccc2c021c5f7c07f3a80022046a752e74a35873a",
+        "additionalKeys": [
+          "CAN_D1_PC_ESC_BM",
+          "CAN_D2_PC_ESC_BM",
+          "CAN_D3_PC_ESC_BM",
+          "CAN_SLCAN_CPORT",
+          "CAN_SLCAN_SERNUM"
+        ],
+        "existingFingerprintSet": "ff9ae00a443bd31340c59fab248615634282fb401eb600efe993703f773b750e"
+      },
+      "Tracker/4.7.3": {
+        "additionalFingerprintSet": "8d95856ffee2116ae6468e76ccc2c021c5f7c07f3a80022046a752e74a35873a",
+        "additionalKeys": [
+          "CAN_D1_PC_ESC_BM",
+          "CAN_D2_PC_ESC_BM",
+          "CAN_D3_PC_ESC_BM",
+          "CAN_SLCAN_CPORT",
+          "CAN_SLCAN_SERNUM"
+        ],
+        "existingFingerprintSet": "ff9ae00a443bd31340c59fab248615634282fb401eb600efe993703f773b750e"
+      }
+    },
+    "compass": {
+      "Rover/4.7.2": {
+        "additionalFingerprintSet": "0ea1ffabf0ecdfb978d960024299e2996fa6baa53fcc71de2d2fe59a51e5914e",
+        "additionalKeys": [
+          "COMPASS_CAL_FIT",
+          "COMPASS_CUS_PIT",
+          "COMPASS_CUS_ROLL",
+          "COMPASS_CUS_YAW",
+          "COMPASS_DISBLMSK",
+          "COMPASS_LEARN"
+        ],
+        "existingFingerprintSet": "8c685426b3df394203a2f0c8a3409b4d0ea91221ac0146ba32eeebdcdc7a9801"
+      },
+      "Rover/4.7.3": {
+        "additionalFingerprintSet": "de3c01df8342852b0d1f7009db66147aac252f33c2c2b4870ddb4f8f0b3dc25e",
+        "additionalKeys": [
+          "COMPASS_CUS_PIT",
+          "COMPASS_CUS_ROLL",
+          "COMPASS_CUS_YAW",
+          "COMPASS_DISBLMSK",
+          "COMPASS_LEARN"
+        ],
+        "existingFingerprintSet": "8c685426b3df394203a2f0c8a3409b4d0ea91221ac0146ba32eeebdcdc7a9801"
+      },
+      "Tracker/4.7.1": {
+        "additionalFingerprintSet": "aadd611dff1b11ecbcfc52a65c0420aff0c440c9481fadc04e78484a68f92b7f",
+        "additionalKeys": [
+          "COMPASS_CAL_FIT",
+          "COMPASS_CUS_PIT",
+          "COMPASS_CUS_ROLL",
+          "COMPASS_CUS_YAW",
+          "COMPASS_DISBLMSK"
+        ],
+        "existingFingerprintSet": "8c685426b3df394203a2f0c8a3409b4d0ea91221ac0146ba32eeebdcdc7a9801"
+      },
+      "Tracker/4.7.2": {
+        "additionalFingerprintSet": "0ea1ffabf0ecdfb978d960024299e2996fa6baa53fcc71de2d2fe59a51e5914e",
+        "additionalKeys": [
+          "COMPASS_CAL_FIT",
+          "COMPASS_CUS_PIT",
+          "COMPASS_CUS_ROLL",
+          "COMPASS_CUS_YAW",
+          "COMPASS_DISBLMSK",
+          "COMPASS_LEARN"
+        ],
+        "existingFingerprintSet": "8c685426b3df394203a2f0c8a3409b4d0ea91221ac0146ba32eeebdcdc7a9801"
+      },
+      "Tracker/4.7.3": {
+        "additionalFingerprintSet": "aadd611dff1b11ecbcfc52a65c0420aff0c440c9481fadc04e78484a68f92b7f",
+        "additionalKeys": [
+          "COMPASS_CAL_FIT",
+          "COMPASS_CUS_PIT",
+          "COMPASS_CUS_ROLL",
+          "COMPASS_CUS_YAW",
+          "COMPASS_DISBLMSK"
+        ],
+        "existingFingerprintSet": "8c685426b3df394203a2f0c8a3409b4d0ea91221ac0146ba32eeebdcdc7a9801"
+      }
+    },
+    "gps": {
+      "Rover/4.7.2": {
+        "additionalFingerprintSet": "d6299e32d92ea1f201b35359c23efe33880e134259d605ff943832bfdcadc2d1",
+        "additionalKeys": [
+          "GPS_AUTO_CONFIG",
+          "GPS_CAN_NODEID1",
+          "GPS_CAN_NODEID2",
+          "GPS_COM_PORT",
+          "GPS_DELAY_MS",
+          "GPS_DELAY_MS2",
+          "GPS_DRV_OPTIONS",
+          "GPS_GNSS_MODE",
+          "GPS_GNSS_MODE2",
+          "GPS_NAVFILTER",
+          "GPS_POS1_X",
+          "GPS_POS1_Y",
+          "GPS_POS1_Z",
+          "GPS_POS2_X",
+          "GPS_POS2_Y",
+          "GPS_POS2_Z",
+          "GPS_RATE_MS",
+          "GPS_RATE_MS2",
+          "GPS_SBP_LOGMASK",
+          "GPS_TYPE",
+          "GPS_TYPE2"
+        ],
+        "existingFingerprintSet": "51a91a3ed513670c4bfd28aab631bba574eed212f11cb04916a176cbeb239b7f"
+      },
+      "Rover/4.7.3": {
+        "additionalFingerprintSet": "d6299e32d92ea1f201b35359c23efe33880e134259d605ff943832bfdcadc2d1",
+        "additionalKeys": [
+          "GPS_AUTO_CONFIG",
+          "GPS_CAN_NODEID1",
+          "GPS_CAN_NODEID2",
+          "GPS_COM_PORT",
+          "GPS_DELAY_MS",
+          "GPS_DELAY_MS2",
+          "GPS_DRV_OPTIONS",
+          "GPS_GNSS_MODE",
+          "GPS_GNSS_MODE2",
+          "GPS_NAVFILTER",
+          "GPS_POS1_X",
+          "GPS_POS1_Y",
+          "GPS_POS1_Z",
+          "GPS_POS2_X",
+          "GPS_POS2_Y",
+          "GPS_POS2_Z",
+          "GPS_RATE_MS",
+          "GPS_RATE_MS2",
+          "GPS_SBP_LOGMASK",
+          "GPS_TYPE",
+          "GPS_TYPE2"
+        ],
+        "existingFingerprintSet": "51a91a3ed513670c4bfd28aab631bba574eed212f11cb04916a176cbeb239b7f"
+      },
+      "Tracker/4.7.1": {
+        "additionalFingerprintSet": "d6299e32d92ea1f201b35359c23efe33880e134259d605ff943832bfdcadc2d1",
+        "additionalKeys": [
+          "GPS_AUTO_CONFIG",
+          "GPS_CAN_NODEID1",
+          "GPS_CAN_NODEID2",
+          "GPS_COM_PORT",
+          "GPS_DELAY_MS",
+          "GPS_DELAY_MS2",
+          "GPS_DRV_OPTIONS",
+          "GPS_GNSS_MODE",
+          "GPS_GNSS_MODE2",
+          "GPS_NAVFILTER",
+          "GPS_POS1_X",
+          "GPS_POS1_Y",
+          "GPS_POS1_Z",
+          "GPS_POS2_X",
+          "GPS_POS2_Y",
+          "GPS_POS2_Z",
+          "GPS_RATE_MS",
+          "GPS_RATE_MS2",
+          "GPS_SBP_LOGMASK",
+          "GPS_TYPE",
+          "GPS_TYPE2"
+        ],
+        "existingFingerprintSet": "51a91a3ed513670c4bfd28aab631bba574eed212f11cb04916a176cbeb239b7f"
+      },
+      "Tracker/4.7.2": {
+        "additionalFingerprintSet": "d6299e32d92ea1f201b35359c23efe33880e134259d605ff943832bfdcadc2d1",
+        "additionalKeys": [
+          "GPS_AUTO_CONFIG",
+          "GPS_CAN_NODEID1",
+          "GPS_CAN_NODEID2",
+          "GPS_COM_PORT",
+          "GPS_DELAY_MS",
+          "GPS_DELAY_MS2",
+          "GPS_DRV_OPTIONS",
+          "GPS_GNSS_MODE",
+          "GPS_GNSS_MODE2",
+          "GPS_NAVFILTER",
+          "GPS_POS1_X",
+          "GPS_POS1_Y",
+          "GPS_POS1_Z",
+          "GPS_POS2_X",
+          "GPS_POS2_Y",
+          "GPS_POS2_Z",
+          "GPS_RATE_MS",
+          "GPS_RATE_MS2",
+          "GPS_SBP_LOGMASK",
+          "GPS_TYPE",
+          "GPS_TYPE2"
+        ],
+        "existingFingerprintSet": "51a91a3ed513670c4bfd28aab631bba574eed212f11cb04916a176cbeb239b7f"
+      },
+      "Tracker/4.7.3": {
+        "additionalFingerprintSet": "d6299e32d92ea1f201b35359c23efe33880e134259d605ff943832bfdcadc2d1",
+        "additionalKeys": [
+          "GPS_AUTO_CONFIG",
+          "GPS_CAN_NODEID1",
+          "GPS_CAN_NODEID2",
+          "GPS_COM_PORT",
+          "GPS_DELAY_MS",
+          "GPS_DELAY_MS2",
+          "GPS_DRV_OPTIONS",
+          "GPS_GNSS_MODE",
+          "GPS_GNSS_MODE2",
+          "GPS_NAVFILTER",
+          "GPS_POS1_X",
+          "GPS_POS1_Y",
+          "GPS_POS1_Z",
+          "GPS_POS2_X",
+          "GPS_POS2_Y",
+          "GPS_POS2_Z",
+          "GPS_RATE_MS",
+          "GPS_RATE_MS2",
+          "GPS_SBP_LOGMASK",
+          "GPS_TYPE",
+          "GPS_TYPE2"
+        ],
+        "existingFingerprintSet": "51a91a3ed513670c4bfd28aab631bba574eed212f11cb04916a176cbeb239b7f"
+      }
+    },
+    "ins": {
+      "Rover/4.7.2": {
+        "additionalFingerprintSet": "dc03ce0d8523de7b98ea3abe48c67c12ef3951e01589d8457295ee500302e8a3",
+        "additionalKeys": [
+          "INS_FAST_SAMPLE",
+          "INS_LOG_BAT_MASK"
+        ],
+        "existingFingerprintSet": "c8ccfccfff0dac2404070351809b0e8645a7b2eb4dc2ca4c7908e555d030221d"
+      },
+      "Rover/4.7.3": {
+        "additionalFingerprintSet": "dc03ce0d8523de7b98ea3abe48c67c12ef3951e01589d8457295ee500302e8a3",
+        "additionalKeys": [
+          "INS_FAST_SAMPLE",
+          "INS_LOG_BAT_MASK"
+        ],
+        "existingFingerprintSet": "c8ccfccfff0dac2404070351809b0e8645a7b2eb4dc2ca4c7908e555d030221d"
+      },
+      "Tracker/4.7.1": {
+        "additionalFingerprintSet": "dc03ce0d8523de7b98ea3abe48c67c12ef3951e01589d8457295ee500302e8a3",
+        "additionalKeys": [
+          "INS_FAST_SAMPLE",
+          "INS_LOG_BAT_MASK"
+        ],
+        "existingFingerprintSet": "c8ccfccfff0dac2404070351809b0e8645a7b2eb4dc2ca4c7908e555d030221d"
+      },
+      "Tracker/4.7.2": {
+        "additionalFingerprintSet": "dc03ce0d8523de7b98ea3abe48c67c12ef3951e01589d8457295ee500302e8a3",
+        "additionalKeys": [
+          "INS_FAST_SAMPLE",
+          "INS_LOG_BAT_MASK"
+        ],
+        "existingFingerprintSet": "c8ccfccfff0dac2404070351809b0e8645a7b2eb4dc2ca4c7908e555d030221d"
+      },
+      "Tracker/4.7.3": {
+        "additionalFingerprintSet": "dc03ce0d8523de7b98ea3abe48c67c12ef3951e01589d8457295ee500302e8a3",
+        "additionalKeys": [
+          "INS_FAST_SAMPLE",
+          "INS_LOG_BAT_MASK"
+        ],
+        "existingFingerprintSet": "c8ccfccfff0dac2404070351809b0e8645a7b2eb4dc2ca4c7908e555d030221d"
+      }
+    },
+    "rc": {
+      "Rover/4.7.2": {
+        "additionalFingerprintSet": "35f247bfa97edc505e092de87f3d680dea8cc867c38fcaee11c05b95f631998c",
+        "additionalKeys": [
+          "RSSI_CHANNEL",
+          "RSSI_CHAN_HIGH",
+          "RSSI_CHAN_LOW"
+        ],
+        "existingFingerprintSet": "3497c31f1e7f1471ff3323f317aa0c7a4f74ffd011cb984f26a992a264187998"
+      },
+      "Rover/4.7.3": {
+        "additionalFingerprintSet": "35f247bfa97edc505e092de87f3d680dea8cc867c38fcaee11c05b95f631998c",
+        "additionalKeys": [
+          "RSSI_CHANNEL",
+          "RSSI_CHAN_HIGH",
+          "RSSI_CHAN_LOW"
+        ],
+        "existingFingerprintSet": "3497c31f1e7f1471ff3323f317aa0c7a4f74ffd011cb984f26a992a264187998"
+      },
+      "Tracker/4.7.1": {
+        "additionalFingerprintSet": "878d036bdb98695e98f9458a3e758a463a4e3a2a2b4b7ecefc9cd714115e1fd6",
+        "additionalKeys": [
+          "RC_FS_TIMEOUT"
+        ],
+        "existingFingerprintSet": "62d3a468e950b9e00fab069303857d1fb2e1e151f581648025d427f19fa80199"
+      },
+      "Tracker/4.7.2": {
+        "additionalFingerprintSet": "878d036bdb98695e98f9458a3e758a463a4e3a2a2b4b7ecefc9cd714115e1fd6",
+        "additionalKeys": [
+          "RC_FS_TIMEOUT"
+        ],
+        "existingFingerprintSet": "62d3a468e950b9e00fab069303857d1fb2e1e151f581648025d427f19fa80199"
+      },
+      "Tracker/4.7.3": {
+        "additionalFingerprintSet": "878d036bdb98695e98f9458a3e758a463a4e3a2a2b4b7ecefc9cd714115e1fd6",
+        "additionalKeys": [
+          "RC_FS_TIMEOUT"
+        ],
+        "existingFingerprintSet": "62d3a468e950b9e00fab069303857d1fb2e1e151f581648025d427f19fa80199"
+      }
+    },
+    "read-only": {
+      "Copter/4.5.7": {
+        "additionalFingerprintSet": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "additionalKeys": [],
+        "existingFingerprintSet": "efbbd71abfc7992a02a490cbc107633b989ae767ed262a35157420ad241b9212"
+      },
+      "Copter/4.6.3": {
+        "additionalFingerprintSet": "7652ebc99db531a7ed61f72ec7895bf42817e1ff9a4468e1d72ce9150a47a5d2",
+        "additionalKeys": [
+          "GPS_CAN_NODEID1",
+          "GPS_CAN_NODEID2"
+        ],
+        "existingFingerprintSet": "ff3a03ef73c598ced8626eec08901ea4fbfbd140d6af82b84f14c547f2014a7b"
+      },
+      "Copter/4.7.1": {
+        "additionalFingerprintSet": "7652ebc99db531a7ed61f72ec7895bf42817e1ff9a4468e1d72ce9150a47a5d2",
+        "additionalKeys": [
+          "GPS_CAN_NODEID1",
+          "GPS_CAN_NODEID2"
+        ],
+        "existingFingerprintSet": "718693c91f04101c457b74af7a56e4946dcbf3d17ce560a7e8aa331306ee0ebc"
+      },
+      "Plane/4.5.7": {
+        "additionalFingerprintSet": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "additionalKeys": [],
+        "existingFingerprintSet": "e7a1a3b6146ab1a122ab55c7107712db7e1e6404cb93bf8fa8fa3013a06401da"
+      },
+      "Plane/4.6.3": {
+        "additionalFingerprintSet": "7652ebc99db531a7ed61f72ec7895bf42817e1ff9a4468e1d72ce9150a47a5d2",
+        "additionalKeys": [
+          "GPS_CAN_NODEID1",
+          "GPS_CAN_NODEID2"
+        ],
+        "existingFingerprintSet": "4275f20ecb2ea29f0ea5950a666581bbbb99bb92e6cf3f3513313b6f95960b87"
+      },
+      "Plane/4.7.1": {
+        "additionalFingerprintSet": "7652ebc99db531a7ed61f72ec7895bf42817e1ff9a4468e1d72ce9150a47a5d2",
+        "additionalKeys": [
+          "GPS_CAN_NODEID1",
+          "GPS_CAN_NODEID2"
+        ],
+        "existingFingerprintSet": "6dd90480a9ce504409f474542dc9c1910f126a0254f64f5c3b623565f7215648"
+      }
+    },
+    "servo": {
+      "Rover/4.7.2": {
+        "additionalFingerprintSet": "7dfb6ffebfa4a05c519e9b24fba02d13c4e124e99ee1bd792e99d7bc32470931",
+        "additionalKeys": [
+          "SERVO_BLH_TEST",
+          "SERVO_VOLZ_MASK"
+        ],
+        "existingFingerprintSet": "6f9bb5fcbe942fe7ffe6125507ea1484221c0bd317d80d1d014c0d0d591796e1"
+      },
+      "Rover/4.7.3": {
+        "additionalFingerprintSet": "7dfb6ffebfa4a05c519e9b24fba02d13c4e124e99ee1bd792e99d7bc32470931",
+        "additionalKeys": [
+          "SERVO_BLH_TEST",
+          "SERVO_VOLZ_MASK"
+        ],
+        "existingFingerprintSet": "6f9bb5fcbe942fe7ffe6125507ea1484221c0bd317d80d1d014c0d0d591796e1"
+      },
+      "Tracker/4.7.1": {
+        "additionalFingerprintSet": "7dfb6ffebfa4a05c519e9b24fba02d13c4e124e99ee1bd792e99d7bc32470931",
+        "additionalKeys": [
+          "SERVO_BLH_TEST",
+          "SERVO_VOLZ_MASK"
+        ],
+        "existingFingerprintSet": "5150679001ddde4122c628ea95d3e2ab5e114c1dc04784e47e3d9b3c618bafcd"
+      },
+      "Tracker/4.7.2": {
+        "additionalFingerprintSet": "7dfb6ffebfa4a05c519e9b24fba02d13c4e124e99ee1bd792e99d7bc32470931",
+        "additionalKeys": [
+          "SERVO_BLH_TEST",
+          "SERVO_VOLZ_MASK"
+        ],
+        "existingFingerprintSet": "5150679001ddde4122c628ea95d3e2ab5e114c1dc04784e47e3d9b3c618bafcd"
+      },
+      "Tracker/4.7.3": {
+        "additionalFingerprintSet": "7dfb6ffebfa4a05c519e9b24fba02d13c4e124e99ee1bd792e99d7bc32470931",
+        "additionalKeys": [
+          "SERVO_BLH_TEST",
+          "SERVO_VOLZ_MASK"
+        ],
+        "existingFingerprintSet": "5150679001ddde4122c628ea95d3e2ab5e114c1dc04784e47e3d9b3c618bafcd"
+      }
+    }
+  }
+}

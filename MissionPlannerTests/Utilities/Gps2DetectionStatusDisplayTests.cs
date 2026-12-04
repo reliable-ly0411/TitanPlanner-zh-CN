@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Text;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -1240,6 +1241,156 @@ namespace MissionPlannerTests.Utilities
         });
 
         [TestMethod]
+        public void SimulatorDisplayReusesSourceMatchedStatusOnRegisteredIdentities() => InCulture("zh-CN", () =>
+        {
+            const string raw = "LTC2946: Failed to configure device";
+            (string Raw, byte Severity, byte Component, string Display)[] cases =
+            {
+                (raw, 4, 1, "LTC2946：设备配置失败"),
+                (raw, 2, 1, null),
+                (raw, 4, 42, null),
+            };
+            var builds = new[] { (0x040703ffu, "7881f752"), (0x04080000u, "fe7540b4"), (0x04080000u, "373b86e8") };
+            foreach (var (version, hash) in builds)
+            foreach (var vehicle in new[]
+            {
+                MAVLink.MAV_TYPE.QUADROTOR, MAVLink.MAV_TYPE.HELICOPTER,
+                MAVLink.MAV_TYPE.FIXED_WING, MAVLink.MAV_TYPE.GROUND_ROVER,
+            })
+                CheckDisplayPlayback(vehicle, version, hash, cases);
+
+            var untranslated = new[] { (raw, (byte)4, (byte)1, (string)null) };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x04080000, "373b86e9", untranslated);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x04080080, "fe7540b4", untranslated);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "7881f752", untranslated);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x04080000, "fe7540b4", new[]
+            {
+                ("Arm: Gyros not healthy", (byte)2, (byte)1, "解锁：陀螺仪状态异常"),
+            });
+            InCulture("zh-Hans", () =>
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "7881f752", untranslated));
+        });
+
+        [TestMethod]
+        public void HelicopterDisplayUsesNativeRotorAndAutotuneStatusOnly() => InCulture("zh-CN", () =>
+        {
+            const string overspeed = "Governor Fault: Rotor Overspeed";
+            const string dwell = "AutoTune: Dwell";
+            const string oldFeedForward = "AutoTune: ff=0.250000";
+            const MAVLink.MAV_TYPE heli = MAVLink.MAV_TYPE.HELICOPTER;
+            (string Raw, byte Severity, byte Component, string Display)[] early =
+            {
+                ("Autorotation Stopped", 2, 1, "自转已结束"),
+                (oldFeedForward, 6, 1, "自动调参：前馈增益=0.250000"),
+                (overspeed, 4, 1, "调速器故障：旋翼转速过高"),
+                (overspeed, 2, 1, null),
+                (overspeed, 4, 42, null),
+            };
+            CheckDisplayPlayback(heli, 0x040400ff, "502702df", early);
+
+            (string Raw, byte Severity, byte Component, string Display)[] current =
+            {
+                (dwell, 6, 1, "自动调参：保持测试频率"),
+                ("AutoTune: Roll Rate D Up", 6, 1, "自动调参：横滚，提高角速度 D"),
+                (overspeed, 4, 1, "调速器故障：旋翼转速过高"),
+                ("Runup Complete", 5, 1, "旋翼升速完成"),
+                (oldFeedForward, 6, 1, null),
+            };
+            CheckDisplayPlayback(heli, 0x040702ff, "fb773567", current);
+            CheckDisplayPlayback(heli, 0x040703ff, "7881f752", current);
+            CheckDisplayPlayback(heli, 0x04080000, "fe7540b4", current);
+            CheckDisplayPlayback(heli, 0x04080000, "373b86e8", current);
+            CheckDisplayPlayback(heli, 0x04080000, "fe7540b4", new[]
+            {
+                ("AROT: Entry Phase", (byte)6, (byte)1, "自转降落：进入阶段"),
+                ("PreArm: AROT: RPM1 not enabled", (byte)2, (byte)1, "解锁前：自转降落：RPM 1 未启用"),
+                ("Arm: Motors: H_RSC_AROT_RUNUP must be > H_RSC_AROT_RAMP",
+                    (byte)2, (byte)1, "解锁：电机：H_RSC_AROT_RUNUP 必须大于 H_RSC_AROT_RAMP"),
+                ("Motor Test: Disabled on heli", (byte)2, (byte)1, "电机测试：直升机不支持此功能"),
+            });
+
+            var untranslated = new[] { (overspeed, (byte)4, (byte)1, (string)null) };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "7881f752", untranslated);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "7881f752", untranslated);
+            CheckDisplayPlayback(heli, 0x040703ff, "7881f753", untranslated);
+        });
+
+        [TestMethod]
+        public void Copter457NativeMessagesUseObservedSourcesAndFiniteFields() => InCulture("zh-CN", () =>
+        {
+            const MAVLink.MAV_TYPE copter = MAVLink.MAV_TYPE.QUADROTOR;
+            (string Raw, byte Severity, byte Component, string Display)[] cases =
+            {
+                ("IMU0: fast sampling enabled 3.2kHz", 6, 1, "IMU0：已启用快速采样，频率 3.2kHz"),
+                ("RC8: AvoidProximity MIDDLE", 6, 1, "遥控通道 8：近距避障开关在中位"),
+                ("RC8: AvoidProximity HIGH", 6, 1, "遥控通道 8：近距避障开关在高位"),
+                ("PreArm: AHRS: waiting for home", 2, 1, "解锁前：AHRS 正在等待返航点"),
+                ("PreArm: waiting for terrain data", 2, 1, "解锁前：正在等待地形数据"),
+                ("RC8: AvoidProximity LOW", 6, 1, "遥控通道 8：近距避障开关在低位"),
+                ("Initialising ArduPilot", 6, 1, "正在初始化 ArduPilot"),
+                ("Calibrating barometer", 6, 1, "正在校准气压计"),
+                ("Barometer 1 calibration complete", 6, 1, "气压计 1 校准完成"),
+                ("Barometer 2 calibration complete", 6, 1, "气压计 2 校准完成"),
+                ("ArduPilot Ready", 6, 1, "ArduPilot 已就绪"),
+                ("AHRS: DCM active", 6, 1, "AHRS：当前使用 DCM"),
+                ("GPS 1: specified as DroneCAN1-125", 6, 1, "GPS 1：已指定为 DroneCAN1-125"),
+                ("RC9: Camera Record Video LOW", 6, 1, "遥控通道 9：相机录像开关在低位"),
+                ("RC10: CameraTrigger LOW", 6, 1, "遥控通道 10：相机触发开关在低位"),
+                ("RC13: Camera Zoom MIDDLE", 6, 1, "遥控通道 13：相机变焦开关在中位"),
+                ("AHRS: EKF3 active", 6, 1, "AHRS：当前使用 EKF3"),
+                ("RC9: Camera Record Video HIGH", 6, 1, "遥控通道 9：相机录像开关在高位"),
+                ("PreArm: Gyros inconsistent", 2, 1, "解锁前：陀螺仪读数不一致"),
+                ("Field Elevation Set: 22m", 6, 1, "地面高程已设置：22m"),
+                ("RC16: Camera Zoom MIDDLE", 6, 1, "遥控通道 16：相机变焦开关在中位"),
+                ("RC17: Camera Zoom MIDDLE", 6, 1, null),
+                ("RC8: AvoidProximity UNKNOWN", 6, 1, null),
+                ("RC8: Camera Manual Focus MIDDLE", 6, 1, null),
+                ("PreArm: Gyros inconsistent", 4, 1, null),
+                ("Barometer 4 calibration complete", 6, 1, null),
+                ("AHRS: External active", 6, 1, null),
+                ("GPS 1: specified as any device", 6, 1, null),
+                ("IMU1: fast, high-resolution sampling enabled 3.2k", 6, 1, null),
+                ("IMU2: fast, high-resolution sampling enabled 3.2k", 6, 1, null),
+                ("ArduPilot Ready", 6, 42, null),
+            };
+            CheckDisplayPlayback(copter, 0x040507ff, "2a3dc4b7", cases, verifySharedBarometer: false);
+
+            var unmatched = new[]
+            {
+                ("RC8: AvoidProximity MIDDLE", (byte)6, (byte)1, (string)null),
+                ("Initialising ArduPilot", (byte)6, (byte)1, (string)null),
+            };
+            CheckDisplayPlayback(copter, 0x040507ff, "2a3dc4b8", unmatched);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040507ff, "2a3dc4b7", unmatched);
+        });
+
+        [TestMethod]
+        public void OfficialCopterAndPlaneImuArmingFailuresAreListOnly() => InCulture("zh-CN", () =>
+        {
+            (string Raw, byte Severity, byte Component, string Display)[] cases =
+            {
+                ("PreArm: Gyros not healthy", 2, 1, "解锁前：陀螺仪状态异常"),
+                ("Arm: Gyros not healthy", 2, 1, "解锁：陀螺仪状态异常"),
+                ("PreArm: Gyros not calibrated", 2, 1, "解锁前：陀螺仪未校准"),
+                ("Arm: Gyros not calibrated", 2, 1, "解锁：陀螺仪未校准"),
+                ("PreArm: Accels not healthy", 2, 1, "解锁前：加速度计状态异常"),
+                ("Arm: Accels not healthy", 2, 1, "解锁：加速度计状态异常"),
+                ("PreArm: Accels calibrated requires reboot", 2, 1, "解锁前：加速度计已校准，需重启飞控"),
+                ("Arm: Accels calibrated requires reboot", 2, 1, "解锁：加速度计已校准，需重启飞控"),
+                ("PreArm: Gyros not healthy", 7, 1, null),
+                ("Arm: Accels not healthy", 2, 42, null),
+                ("Arm: Gyros not calibrated.", 2, 1, null),
+            };
+            foreach (var vehicle in new[] { MAVLink.MAV_TYPE.QUADROTOR, MAVLink.MAV_TYPE.FIXED_WING })
+            {
+                CheckDisplayPlayback(vehicle, 0x040702ff, "fb773567", cases);
+                CheckDisplayPlayback(vehicle, 0x040703ff, "d9c5097c", cases);
+            }
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097d",
+                new[] { ("Arm: Gyros not healthy", (byte)2, (byte)1, (string)null) });
+        });
+
+        [TestMethod]
         public void LinuxSimulatorShowsNativeImuAndLoggingCheckDiagnostics() => InCulture("zh-CN", () =>
         {
             const uint dev = 0x04080000;
@@ -1777,7 +1928,7 @@ namespace MissionPlannerTests.Utilities
         });
 
         [TestMethod]
-        public void StatusTextCatalogLimitsEkf2ToAuditedLegacyBuilds() => InCulture("zh-CN", () =>
+        public void StatusTextCatalogLimitsEkf2ToAuditedSubBuilds() => InCulture("zh-CN", () =>
         {
             CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040000ff, "799ac6f7", new[]
             {
@@ -1786,6 +1937,10 @@ namespace MissionPlannerTests.Utilities
                 ("NavEKF2: lane switch -1", (byte)2, (byte)1, null),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097c", new[]
+            {
+                ("NavEKF2: lane switch 1", (byte)2, (byte)1, "NavEKF2：已切换至通道 1"),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097d", new[]
             {
                 ("NavEKF2: lane switch 1", (byte)2, (byte)1, (string)null),
             });
@@ -3016,7 +3171,9 @@ namespace MissionPlannerTests.Utilities
             {
                 ("Arm: Motors: Q_M_SPIN_MIN too high 0.35 > 0.3", (byte)2, (byte)1, "解锁：电机：Q_M_SPIN_MIN 0.35 过高（> 0.3）"),
                 ("Arm: Motors: MOT_SPIN_MIN too high 0.35 > 0.3", (byte)2, (byte)1, null),
-                ("PreArm: Motors: no SERVOx_FUNCTION set to Motor13", (byte)2, (byte)1, null),
+                ("PreArm: Motors: no SERVOx_FUNCTION set to Motor13", (byte)2, (byte)1,
+                    "解锁前：电机：未将任何 SERVOx_FUNCTION 设为 Motor13"),
+                ("PreArm: Motors: no SERVOx_FUNCTION set to Motor33", (byte)2, (byte)1, null),
             });
         });
 
@@ -3246,6 +3403,560 @@ namespace MissionPlannerTests.Utilities
             {
                 ("PreArm: AHRS: VectorNav unhealthy", (byte)2, (byte)1, (string)null),
             });
+        });
+
+        [TestMethod]
+        public void OfficialBarometerStartupNoticeUsesOnlyTheExactBuildAndBody() => InCulture("zh-CN", () =>
+        {
+            const string raw = "Baro: no sensors found, skipping calibration";
+            const string translation = "气压计：未检测到传感器，跳过校准";
+            var cases = new[]
+            {
+                (raw, (byte)6, (byte)1, translation),
+                (raw, (byte)4, (byte)1, (string)null),
+                (raw, (byte)6, (byte)42, (string)null),
+                ("Baro: no sensors found, skipping calibratio", (byte)6, (byte)1, (string)null),
+            };
+            var checkedVersions = new (uint Version, string Hash)[]
+            {
+                (0x040600ff, "9cc2b9d5"), (0x040601ff, "57591cb8"), (0x040602ff, "1ebd4d99"),
+                (0x040603ff, "3fc7011a"), (0x040700ff, "1511f271"), (0x040701ff, "dbe79216"),
+                (0x040702ff, "fb773567"), (0x040703ff, "d9c5097c"),
+            };
+            foreach (var build in checkedVersions.Take(3))
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, build.Version, build.Hash, cases);
+            foreach (var build in checkedVersions.Take(4))
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, build.Version, build.Hash, cases);
+            foreach (var build in checkedVersions)
+            {
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, build.Version, build.Hash, cases);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, build.Version, build.Hash, cases);
+            }
+            foreach (var build in checkedVersions.Skip(4))
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, build.Version, build.Hash, cases);
+
+            var original = new[] { (raw, (byte)6, (byte)1, (string)null) };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x04060380, "3fc7011a", original);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040603ff, "92b0cd78", original);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040601ff, "9cc2b9d5", original);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097d", original);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", original);
+            InCulture("zh-Hans", () => CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "d9c5097c", original));
+            InCulture("en-US", () => CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "d9c5097c", original));
+        });
+
+        [TestMethod]
+        public void OfficialSoloDiagnosticsRequireTheOriginalSenderSeverityAndBody() => InCulture("zh-CN", () =>
+        {
+            const string detected = "GoPro in Solo gimbal detected";
+            const string unavailable = "GoPro Not Available";
+            const string unsupported = "GoPro Unsupported Capture Mode";
+            var detectionCases = new[]
+            {
+                (detected, (byte)5, (byte)1, "检测到 Solo 云台中的 GoPro"),
+                (detected, (byte)6, (byte)1, (string)null),
+                (detected, (byte)5, (byte)42, (string)null),
+                ("GoPro in Solo gimbal detecte", (byte)5, (byte)1, (string)null),
+            };
+            var detectionBuilds = new (MAVLink.MAV_TYPE Vehicle, uint Version, string Hash)[]
+            {
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040500ff, "233f344a"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040501ff, "91d4ca63"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040502ff, "4327a381"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040503ff, "6cedbcb0"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040504ff, "e8f937aa"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040505ff, "d6ebfc21"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040506ff, "bbf0b066"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040507ff, "0358a9c2"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040600ff, "9cc2b9d5"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040601ff, "57591cb8"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040602ff, "1ebd4d99"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040603ff, "3fc7011a"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040500ff, "53ad2c2a"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040501ff, "71a2f169"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040502ff, "291be848"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040503ff, "548b0b2c"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040504ff, "fe4831dd"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040505ff, "9064e226"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040506ff, "c61efecb"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040507ff, "52bed8d5"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040600ff, "9cc2b9d5"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040601ff, "57591cb8"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040602ff, "1ebd4d99"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040603ff, "3fc7011a"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040700ff, "1511f271"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040701ff, "dbe79216"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040702ff, "fb773567"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040501ff, "ed138794"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040503ff, "80e8c23a"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040505ff, "f0d55140"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040506ff, "1a196cab"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040700ff, "1511f271"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040701ff, "dbe79216"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040702ff, "fb773567"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097c"),
+            };
+            foreach (var build in detectionBuilds)
+                CheckDisplayPlayback(build.Vehicle, build.Version, build.Hash, detectionCases);
+
+            var errorCases = new[]
+            {
+                (unavailable, (byte)3, (byte)1, "GoPro 不可用"),
+                (unsupported, (byte)3, (byte)1, "GoPro 采集模式不受支持"),
+                (unavailable, (byte)4, (byte)1, (string)null),
+                (unsupported, (byte)4, (byte)1, (string)null),
+                (unavailable, (byte)3, (byte)42, (string)null),
+                (unsupported, (byte)3, (byte)42, (string)null),
+                ("GoPro Not Availabl", (byte)3, (byte)1, (string)null),
+                ("GoPro Unsupported Capture Mod", (byte)3, (byte)1, (string)null),
+            };
+            var errorBuilds = new (MAVLink.MAV_TYPE Vehicle, uint Version, string Hash)[]
+            {
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097c"),
+            };
+            foreach (var build in errorBuilds)
+                CheckDisplayPlayback(build.Vehicle, build.Version, build.Hash, errorCases);
+
+            var original = new[]
+            {
+                (detected, (byte)5, (byte)1, (string)null),
+                (unavailable, (byte)3, (byte)1, (string)null),
+                (unsupported, (byte)3, (byte)1, (string)null),
+            };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "d9c5097c", original);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040500ff, "cb15fd0a", original);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040507ff, "30257f01", original);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040600ff, "9cc2b9d6", original);
+        });
+
+        [TestMethod]
+        public void Sub450SoloNoticeMatchesThePublishedArchiveIdentity() => InCulture("zh-CN", () =>
+        {
+            const string raw = "GoPro in Solo gimbal detected";
+            var cases = new[]
+            {
+                (raw, (byte)5, (byte)1, "检测到 Solo 云台中的 GoPro"),
+                (raw, (byte)5, (byte)42, (string)null),
+                ("GoPro in Solo gimbal detecte", (byte)5, (byte)1, (string)null),
+            };
+            var original = new[] { (raw, (byte)5, (byte)1, (string)null) };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040500ff, "03c12698", cases);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040500ff, "cb15fd0a", original);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x04050080, "03c12698", original);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040500ff, "03c12698", original);
+        });
+
+        private static readonly (string Raw, byte Severity, byte Component, string Display)[] Ekf2DiagnosticRows = new (string Raw, byte Severity, byte Component, string Display)[]
+        {
+            ("NavEKF2: lane switch 0", (byte)2, (byte)1, "NavEKF2：已切换至通道 0"),
+            ("NavEKF2: memory allocation failed", (byte)2, (byte)1, "NavEKF2：内存分配失败"),
+            ("NavEKF2: core 0 setup failed", (byte)4, (byte)1, "NavEKF2：内核 0 初始化失败"),
+            ("NavEKF2: not enough memory available", (byte)2, (byte)1, "NavEKF2：可用内存不足"),
+            ("EKF2 refusing set origin", (byte)4, (byte)1, "EKF2 拒绝设置原点"),
+            ("EKF2 IMU0 initial pos NE = -3.5,2.0 (m)", (byte)6, (byte)1, "EKF2 IMU0 初始 NE 位置 = -3.5,2.0 (m)"),
+            ("EKF2 IMU0 tilt alignment complete", (byte)6, (byte)1, "EKF2 IMU0 倾斜对准完成"),
+            ("EKF2 IMU0 initial beacon pos D offset = -3.5 (m)", (byte)6, (byte)1, "EKF2 IMU0 初始信标垂向偏移 = -3.5 (m)"),
+            ("EKF2 IMU0 is using GPS", (byte)6, (byte)1, "EKF2 IMU0 正在使用 GPS"),
+            ("EKF2 IMU0 is using range beacons", (byte)6, (byte)1, "EKF2 IMU0 正在使用测距信标"),
+            ("EKF2 IMU0 initial pos NED = -3.5,2.0,-1.2 (m)", (byte)6, (byte)1, "EKF2 IMU0 初始 NED 位置 = -3.5,2.0,-1.2 (m)"),
+            ("EKF2 IMU0 is using external nav data", (byte)6, (byte)1, "EKF2 IMU0 正在使用外部导航数据"),
+            ("EKF2 IMU0 is using optical flow", (byte)6, (byte)1, "EKF2 IMU0 正在使用光流"),
+            ("EKF2 IMU0 has stopped aiding", (byte)4, (byte)1, "EKF2 IMU0 已停止使用辅助观测"),
+            ("EKF2 IMU0 origin set", (byte)6, (byte)1, "EKF2 IMU0 原点已设置"),
+            ("EKF2 IMU0 MAG1 ground mag anomaly, yaw re-aligned", (byte)4, (byte)1, "EKF2 IMU0 MAG1 检测到地面磁场异常，偏航已重新对准"),
+            ("EKF2 IMU0 MAG1 in-flight yaw alignment complete", (byte)6, (byte)1, "EKF2 IMU0 MAG1 飞行中偏航对准完成"),
+            ("EKF2 IMU0 yaw aligned using GPS", (byte)6, (byte)1, "EKF2 IMU0 已用 GPS 对准偏航"),
+            ("EKF2 IMU0 MAG1 initial yaw alignment complete", (byte)6, (byte)1, "EKF2 IMU0 MAG1 初始偏航对准完成"),
+            ("EKF2 IMU0 emergency yaw reset", (byte)4, (byte)1, "EKF2 IMU0 已紧急重置偏航"),
+            ("EKF2 IMU0 yaw aligned to GPS velocity", (byte)6, (byte)1, "EKF2 IMU0 已按 GPS 速度方向对准偏航"),
+            ("EKF2 IMU0 ext nav yaw alignment complete", (byte)6, (byte)1, "EKF2 IMU0 外部导航偏航对准完成"),
+            ("EKF2 IMU0 switching to compass 1", (byte)6, (byte)1, "EKF2 IMU0 正在切换至罗盘 1"),
+            ("EKF2 IMU0 forced reset", (byte)4, (byte)1, "EKF2 IMU0 已强制重置"),
+            ("EKF2 IMU0GSF: allocation failed", (byte)2, (byte)1, "EKF2 IMU0 GSF：分配失败"),
+            ("EKF2 IMU0 GSF: not enough memory", (byte)2, (byte)1, "EKF2 IMU0 GSF：内存不足"),
+        };
+
+        [TestMethod]
+        public void WindowsSimulatorEkf2DiagnosticsUseTheProvenBuildOnly() => InCulture("zh-CN", () =>
+        {
+            const uint stable = 0x040703ff;
+            const string simulatorHash = "7881f752";
+            var originalCases = Ekf2DiagnosticRows;
+            var simulatorCases = originalCases.Concat(originalCases.Select(row =>
+                (row.Raw, (byte)1, (byte)1, (string)null))).Concat(new[]
+                {
+                    ("EKF2 IMU0 tilt alignment complete", (byte)6, (byte)42, (string)null),
+                    ("EKF2 IMU0 initial pos NED = -3.5,2.0,-1.2 (m", (byte)6, (byte)1, (string)null),
+                    ("EKF2 IMU0 initial pos NED = -3.5,2,-1.2 (m)", (byte)6, (byte)1, (string)null),
+                }).ToArray();
+            foreach (var vehicle in new[]
+            {
+                MAVLink.MAV_TYPE.QUADROTOR,
+                MAVLink.MAV_TYPE.HELICOPTER,
+                MAVLink.MAV_TYPE.FIXED_WING,
+                MAVLink.MAV_TYPE.VTOL_QUADROTOR,
+                MAVLink.MAV_TYPE.GROUND_ROVER,
+            })
+                CheckDisplayPlayback(vehicle, stable, simulatorHash, simulatorCases);
+
+            var english = originalCases.Select(row => (row.Raw, row.Severity, row.Component, (string)null)).ToArray();
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x04070380, simulatorHash, english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, stable, "7881f753", english);
+        });
+
+        [TestMethod]
+        public void LinuxStableSimulatorEkf2UsesExactMavTypeVersionAndHash() => InCulture("zh-CN", () =>
+        {
+            const uint stable = 0x040703ff;
+            const string origin = "d9c5097c";
+            var negativeCases = new[]
+            {
+                ("EKF2 IMU0 tilt alignment complete", (byte)4, (byte)1, (string)null),
+                ("EKF2 IMU0 tilt alignment complete", (byte)6, (byte)42, (string)null),
+                ("EKF2 IMU0 initial pos NED = -3.5,2.0,-1.2 (m", (byte)6, (byte)1, (string)null),
+                ("EKF2 IMU0 initial pos NED = -3.5,2,-1.2 (m)", (byte)6, (byte)1, (string)null),
+            };
+            var cases = Ekf2DiagnosticRows.Concat(negativeCases).ToArray();
+            foreach (var vehicle in new[]
+            {
+                MAVLink.MAV_TYPE.QUADROTOR,
+                MAVLink.MAV_TYPE.HELICOPTER,
+                MAVLink.MAV_TYPE.FIXED_WING,
+                MAVLink.MAV_TYPE.VTOL_QUADROTOR,
+                MAVLink.MAV_TYPE.GROUND_ROVER,
+            })
+                CheckDisplayPlayback(vehicle, stable, origin, cases);
+
+            var english = Ekf2DiagnosticRows.Select(row => (row.Raw, row.Severity, row.Component, (string)null)).ToArray();
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, stable, "d9c5097d", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x04070380, origin, english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.AIRSHIP, stable, origin, english);
+        });
+
+        [TestMethod]
+        public void SimulatorEkf2DevUsesOnlyTheTwoDatedBuildIdentities() => InCulture("zh-CN", () =>
+        {
+            const uint dev = 0x04080000;
+            var negatives = new[]
+            {
+                ("EKF2 IMU0 tilt alignment complete", (byte)4, (byte)1, (string)null),
+                ("EKF2 IMU0 tilt alignment complete", (byte)6, (byte)42, (string)null),
+                ("EKF2 IMU0 initial pos NED = -3.5,2.0,-1.2 (m", (byte)6, (byte)1, (string)null),
+                ("EKF2 IMU0 initial pos NED = -3.5,2,-1.2 (m)", (byte)6, (byte)1, (string)null),
+            };
+            var cases = Ekf2DiagnosticRows.Concat(negatives).ToArray();
+            foreach (var hash in new[] { "fe7540b4", "373b86e8" })
+                foreach (var vehicle in new[]
+                {
+                    MAVLink.MAV_TYPE.QUADROTOR,
+                    MAVLink.MAV_TYPE.HELICOPTER,
+                    MAVLink.MAV_TYPE.FIXED_WING,
+                    MAVLink.MAV_TYPE.VTOL_QUADROTOR,
+                    MAVLink.MAV_TYPE.GROUND_ROVER,
+                })
+                    CheckDisplayPlayback(vehicle, dev, hash, cases);
+
+            var english = Ekf2DiagnosticRows.Select(row => (row.Raw, row.Severity, row.Component, (string)null)).ToArray();
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, dev, "da4c6314", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, dev, "4d74c387", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x04080080, "373b86e8", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, dev, "fe7540b4", english);
+        });
+
+        [TestMethod]
+        public void OfficialEkf2DiagnosticsRequireRecognizedFirmwareAndCompletePrimaryText() => InCulture("zh-CN", () =>
+        {
+            var releasedBuilds = new (MAVLink.MAV_TYPE Vehicle, uint WireVersion, string Hash)[]
+            {
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040500ff, "53ad2c2a"),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040501ff, "71a2f169"),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040502ff, "291be848"),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040503ff, "ee14ff38"),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040504ff, "fd1bcc61"),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040505ff, "142aece2"),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040506ff, "7ce11b41"),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040507ff, "2a3dc4b7"),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040600ff, "9cc2b9d5"),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040601ff, "57591cb8"),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040602ff, "1ebd4d99"),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040603ff, "92b0cd78"),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040700ff, "1511f271"),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040701ff, "dbe79216"),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040702ff, "fb773567"),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040500ff, "233f344a"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040501ff, "91d4ca63"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040502ff, "4327a381"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040503ff, "6cedbcb0"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040504ff, "e8f937aa"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040505ff, "d6ebfc21"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040506ff, "bbf0b066"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040507ff, "0358a9c2"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040600ff, "9cc2b9d5"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040601ff, "57591cb8"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040602ff, "1ebd4d99"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040603ff, "3fc7011a"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040700ff, "1511f271"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040701ff, "dbe79216"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040702ff, "fb773567"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040500ff, "53ad2c2a"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040501ff, "71a2f169"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040502ff, "291be848"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040503ff, "548b0b2c"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040504ff, "fe4831dd"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040505ff, "9064e226"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040506ff, "c61efecb"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040507ff, "52bed8d5"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040600ff, "9cc2b9d5"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040601ff, "57591cb8"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040602ff, "1ebd4d99"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040603ff, "3fc7011a"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040700ff, "1511f271"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040701ff, "dbe79216"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040702ff, "fb773567"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040500ff, "cb15fd0a"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040501ff, "ed138794"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040503ff, "80e8c23a"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040505ff, "f0d55140"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040506ff, "1a196cab"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040507ff, "30257f01"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040700ff, "1511f271"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040701ff, "dbe79216"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040702ff, "fb773567"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097c"),
+                (MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040500ff, "7bd52436"),
+                (MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040501ff, "58e2fb1e"),
+                (MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040502ff, "d7321ab6"),
+                (MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040503ff, "bec947e3"),
+                (MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040504ff, "f677461a"),
+                (MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040505ff, "096c637e"),
+                (MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040506ff, "eade8be7"),
+                (MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040507ff, "a6c06e8b"),
+                (MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040600ff, "9cc2b9d5"),
+                (MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040601ff, "57591cb8"),
+                (MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040602ff, "1ebd4d99"),
+                (MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040603ff, "3fc7011a"),
+                (MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040700ff, "1511f271"),
+                (MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040701ff, "dbe79216"),
+                (MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040702ff, "fb773567"),
+                (MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "d9c5097c"),
+            };
+            var boundaryCases = new[]
+            {
+                ("EKF2 IMU0 origin set", (byte)4, (byte)1, (string)null),
+                ("EKF2 IMU0 origin set", (byte)6, (byte)42, (string)null),
+                ("EKF2 IMU0 initial pos NED = -1234.5,678.9,42.0 (m)", (byte)6, (byte)1, (string)null),
+                ("EKF2 IMU0 initial pos NED = -1234.5,678.9,142.0 (m)", (byte)6, (byte)1,
+                    "EKF2 IMU0 初始 NED 位置 = -1234.5,678.9,142.0 (m)"),
+                ("EKF2 IMU0 initial pos NED = -1234.5,678.9,142 (m)", (byte)6, (byte)1, (string)null),
+            };
+            var scenarios = Ekf2DiagnosticRows.Concat(boundaryCases).ToArray();
+            foreach (var build in releasedBuilds)
+                CheckDisplayPlayback(build.Vehicle, build.WireVersion, build.Hash, scenarios);
+
+            var english = Ekf2DiagnosticRows.Select(row => (row.Raw, row.Severity, row.Component, (string)null)).ToArray();
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x04060380, "3fc7011a", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040603ff, "3fc7011a", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x04070380, "d9c5097c", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097d", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.AIRSHIP, 0x040703ff, "d9c5097c", english);
+        });
+
+        [TestMethod]
+        public void PublishedSub450ArchiveUsesItsOwnEkf2BuildIdentity() => InCulture("zh-CN", () =>
+        {
+            const uint version = 0x040500ff;
+            const string actualArchive = "03c12698";
+            var cases = Ekf2DiagnosticRows.Concat(new[]
+            {
+                ("EKF2 IMU0 origin set", (byte)4, (byte)1, (string)null),
+                ("EKF2 IMU0 origin set", (byte)6, (byte)42, (string)null),
+                ("EKF2 IMU0 tilt alignment complet", (byte)6, (byte)1, (string)null),
+            }).ToArray();
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, version, actualArchive, cases);
+
+            var english = Ekf2DiagnosticRows.Select(row => (row.Raw, row.Severity, row.Component, (string)null)).ToArray();
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x04050080, actualArchive, english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, version, actualArchive, english);
+        });
+
+        [TestMethod]
+        public void HigherMotorNumbersUseOnlyTheVerifiedArduPilot47Builds() => InCulture("zh-CN", () =>
+        {
+            const string raw = "Motors: no SERVOx_FUNCTION set to Motor";
+            const string caption = "电机：未将任何 SERVOx_FUNCTION 设为 Motor";
+            var positives = new[] { 13, 20, 29, 32 }.SelectMany(i => new[]
+            {
+                ("PreArm: " + raw + i, (byte)2, (byte)1, "解锁前：" + caption + i),
+                ("Arm: " + raw + i, (byte)2, (byte)1, "解锁：" + caption + i),
+            });
+            var negatives = new[]
+            {
+                ("PreArm: " + raw + "33", (byte)2, (byte)1, (string)null),
+                ("Arm: " + raw + "0", (byte)2, (byte)1, (string)null),
+                ("Arm: " + raw + "013", (byte)2, (byte)1, (string)null),
+                ("PreArm: " + raw, (byte)2, (byte)1, (string)null),
+                ("Arm: " + raw + "13", (byte)4, (byte)1, (string)null),
+                ("PreArm: " + raw + "32", (byte)2, (byte)42, (string)null),
+            };
+            var cases = positives.Concat(negatives).ToArray();
+            var builds = new (uint Version, string Hash)[]
+            {
+                (0x040700ff, "1511f271"),
+                (0x040701ff, "dbe79216"),
+                (0x040702ff, "fb773567"),
+                (0x040703ff, "d9c5097c"),
+            };
+            foreach (var build in builds)
+            {
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, build.Version, build.Hash, cases);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, build.Version, build.Hash, cases);
+            }
+
+            var english = positives.Select(row => (row.Item1, row.Item2, row.Item3, (string)null)).ToArray();
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040602ff, "1ebd4d99", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040703ff, "d9c5097d", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x04070380, "d9c5097c", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", english);
+        });
+
+        [TestMethod]
+        public void OfficialAhrsEkf2StartupPreservesExactPreArmAndArmStages() => InCulture("zh-CN", () =>
+        {
+            const string preArm = "PreArm: AHRS: EKF2 not started";
+            const string arm = "Arm: AHRS: EKF2 not started";
+            var cases = new[]
+            {
+                (preArm, (byte)2, (byte)1, "解锁前：AHRS：EKF2 尚未启动"),
+                (arm, (byte)2, (byte)1, "解锁：AHRS：EKF2 尚未启动"),
+                (preArm, (byte)7, (byte)1, (string)null),
+                (arm, (byte)2, (byte)42, (string)null),
+                ("PreArm: AHRS: EKF2 not starte", (byte)2, (byte)1, (string)null),
+                ("Arm: AHRS: EKF2", (byte)2, (byte)1, (string)null),
+            };
+            var builds = new (MAVLink.MAV_TYPE Vehicle, uint Version, string Hash, bool HasArmStage)[]
+            {
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040100ff, "ea559a56", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040101ff, "01d1aa1e", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040102ff, "03bf772a", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040103ff, "2fb939a1", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040104ff, "6fa4bfec", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040105ff, "1002fd6e", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040106ff, "7898097b", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040200ff, "67892169", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040201ff, "c8b6b674", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040202ff, "4fcfa4b2", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040203ff, "a480c0a7", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040204ff, "245996c8", false),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040300ff, "93448b71", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040301ff, "22f45675", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040302ff, "fcef79e7", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040303ff, "34e8e02c", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040304ff, "43447be8", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040305ff, "02ff7ea3", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040306ff, "0c5e999c", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040307ff, "c8506ed4", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040308ff, "60ebf6fb", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040400ff, "502702df", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040401ff, "e010f979", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040402ff, "656c12a5", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040403ff, "b44b804b", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040404ff, "db53a28f", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040500ff, "53ad2c2a", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040501ff, "71a2f169", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040502ff, "291be848", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040503ff, "ee14ff38", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040504ff, "fd1bcc61", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040505ff, "142aece2", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040506ff, "7ce11b41", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040507ff, "2a3dc4b7", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040600ff, "9cc2b9d5", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040601ff, "57591cb8", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040602ff, "1ebd4d99", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040603ff, "92b0cd78", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040700ff, "1511f271", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040701ff, "dbe79216", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040702ff, "fb773567", true),
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", true),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040700ff, "1511f271", true),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040701ff, "dbe79216", true),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040702ff, "fb773567", true),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040100ff, "60a7194b", false),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040101ff, "7b9f15d8", false),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040102ff, "34cab60f", false),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040103ff, "718a8061", false),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040104ff, "ceb1e903", false),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040105ff, "3ef2b3f4", false),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040200ff, "ce668594", false),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040201ff, "fbf719b2", false),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040202ff, "712b9bc2", false),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040203ff, "2172cfb3", false),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040400ff, "9279df61", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040500ff, "53ad2c2a", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040501ff, "71a2f169", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040502ff, "291be848", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040503ff, "548b0b2c", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040504ff, "fe4831dd", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040505ff, "9064e226", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040506ff, "c61efecb", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040507ff, "52bed8d5", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040600ff, "9cc2b9d5", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040601ff, "57591cb8", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040602ff, "1ebd4d99", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040603ff, "3fc7011a", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040700ff, "1511f271", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040701ff, "dbe79216", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040702ff, "fb773567", true),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", true),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040700ff, "1511f271", true),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040701ff, "dbe79216", true),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040702ff, "fb773567", true),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097c", true),
+            };
+            var preArmOnly = cases.Select(row =>
+                (row.Item1, row.Item2, row.Item3, row.Item1 == arm ? null : row.Item4)).ToArray();
+            foreach (var build in builds)
+                CheckDisplayPlayback(build.Vehicle, build.Version, build.Hash, build.HasArmStage ? cases : preArmOnly);
+
+            var english = new[] { (preArm, (byte)2, (byte)1, (string)null), (arm, (byte)2, (byte)1, (string)null) };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "d9c5097c", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097d", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x04070380, "d9c5097c", english);
+        });
+
+        [TestMethod]
+        public void OfficialSoloCameraStatusUsesExactFirmwareAndCompleteInfoText() => InCulture("zh-CN", () =>
+        {
+            const uint stable = 0x040703ff;
+            const string origin = "d9c5097c";
+            var known = new (string Raw, byte Severity, byte Component, string Display)[]
+            {
+                ("GoPro Photo Trigger", 6, 1, "GoPro 已触发拍照"),
+                ("GoPro Recording Stop", 6, 1, "GoPro 已停止录像"),
+                ("GoPro Recording Start", 6, 1, "GoPro 已开始录像"),
+                ("GoPro recording, can't change modes", 6, 1, "GoPro 正在录像，无法切换模式"),
+                ("GoPro changing to mode photo", 6, 1, "GoPro 正在切换至拍照模式"),
+                ("GoPro changing to mode video", 6, 1, "GoPro 正在切换至录像模式"),
+            };
+            var cases = known.Concat(new[]
+            {
+                ("GoPro Recording Stop", (byte)5, (byte)1, (string)null),
+                ("GoPro Recording Start", (byte)6, (byte)42, (string)null),
+                ("GoPro changing to mode vide", (byte)6, (byte)1, (string)null),
+            }).ToArray();
+            foreach (var vehicle in new[] { MAVLink.MAV_TYPE.FIXED_WING, MAVLink.MAV_TYPE.GROUND_ROVER, MAVLink.MAV_TYPE.SUBMARINE })
+                CheckDisplayPlayback(vehicle, stable, origin, cases);
+
+            var english = known.Select(row => (row.Raw, row.Severity, row.Component, (string)null)).ToArray();
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, stable, origin, english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040702ff, "fb773567", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, stable, "d9c5097d", english);
         });
 
         [TestMethod]

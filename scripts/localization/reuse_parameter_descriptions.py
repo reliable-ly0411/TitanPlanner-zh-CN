@@ -7,8 +7,9 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 from audit_parameter_coverage import audit
-from build_parameter_catalog import (ROOT, bundle_resource, expanded_descriptions, index_bundle,
-                                     records_by_key, record_fingerprint, resource)
+from build_parameter_catalog import (FORMAL_BUNDLE_PATH, ROOT, bundle_resource, equivalent_record,
+                                     expanded_descriptions, index_bundle, read_formal_bundle,
+                                     record_fingerprint, records_by_key, resource, write_formal_bundle)
 
 
 def release_order(version):
@@ -54,7 +55,8 @@ def propose(catalog, registry, bundle, source_dir):
     for note in catalog['translations']:
         if note['field'] == 'Description':
             for version in note['versions']:
-                section, group, param = audited[note['family'], version][0][note['parameter']][0]
+                definitions = audited[note['family'], version][0][note['parameter']]
+                section, group, param = equivalent_record(definitions)
                 donors[section, group, note['parameter'], record_fingerprint(param)].append(
                     (note['family'], version, note['chinese']))
 
@@ -67,9 +69,10 @@ def propose(catalog, registry, bundle, source_dir):
         release = releases[family, version]
         records, _ = audited[family, version]
         for key, definitions in records.items():
-            if len(definitions) != 1 or (family, version, key) in occupied:
+            definition = equivalent_record(definitions)
+            if definition is None or (family, version, key) in occupied:
                 continue
-            section, group, record = definitions[0]
+            section, group, record = definition
             if not group or not record.get('documentation', '').strip():
                 continue
             fingerprint = record_fingerprint(record)
@@ -82,7 +85,8 @@ def propose(catalog, registry, bundle, source_dir):
                 candidates, key=lambda donor: (donor[0] == family, release_order(donor[1]), donor[0]))
             pending[family, key, fingerprint, donor_family, donor_version].append(version)
             if key not in embedded[family, version]:
-                append_record(release.find('paramfile'), section, group, record)
+                for source_section, source_group, node in definitions:
+                    append_record(release.find('paramfile'), source_section, source_group, node)
             stats[family, version] += 1
         sources[family, version]['parameters'] = sum(1 for _ in release.iter('param'))
 
@@ -114,17 +118,16 @@ def main():
     args = parser.parse_args()
     catalog = json.loads((ROOT / 'localization/zh-Hans/parameter-translations.json').read_bytes())
     registry = json.loads((ROOT / 'localization/parameters/sources.json').read_bytes())
-    bundle = ET.parse(ROOT / 'localization/parameters/official-first-batch.xml').getroot()
+    bundle = read_formal_bundle()
     generated, report = propose(catalog, registry, bundle, args.source_directory)
-    bundle_bytes = bundle_resource(bundle)
-    if max(len(bundle_bytes), len(generated)) > 64 * 1024 * 1024:
-        raise ValueError('Embedded parameter XML exceeds the application parser limit')
+    if len(generated) > 64 * 1024 * 1024:
+        raise ValueError('Embedded parameter translation XML exceeds the application parser limit')
     args.proposal_directory.mkdir(parents=True, exist_ok=True)
+    write_formal_bundle(bundle_resource(bundle), args.proposal_directory / FORMAL_BUNDLE_PATH.name)
     for name, data in (
         ('parameter-translations.json', (json.dumps(catalog, ensure_ascii=False, indent=2) + '\n').encode()),
         ('sources.json', (json.dumps(registry, ensure_ascii=False, indent=2) + '\n').encode()),
         ('coverage.json', (json.dumps(report, indent=2) + '\n').encode()),
-        ('official-first-batch.xml', bundle_bytes),
         ('zh-CN.xml', generated),
     ):
         (args.proposal_directory / name).write_bytes(data)

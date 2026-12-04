@@ -178,14 +178,27 @@ namespace MissionPlanner
             (new Regex(@"\APreflight Fail: Compasses ([0-9]|[1-9][0-9]|1[0-7][0-9]|180)° inconsistent\z",
                 RegexOptions.CultureInvariant), "Preflight Fail: Compasses {0}° inconsistent");
 
+        private static readonly (Regex Pattern, string Key) Px4CompassCount =
+            (new Regex("\\APreflight\\ Fail:\\ Found\\ ([0-4])\\ compass\\ \\(required:\\ ([1-4])\\)\\z", RegexOptions.CultureInvariant), "Preflight Fail: Found {0} compass (required: {1})");
+
+        private static readonly (Regex Pattern, string Key) Px4CpuLoad =
+            (new Regex("\\APreflight\\ Fail:\\ CPU\\ load\\ too\\ high:\\ ((?:[0-9]|[1-9][0-9])\\.[0-9]|100\\.0)%\\z", RegexOptions.CultureInvariant), "Preflight Fail: CPU load too high: {0}%");
+        private static readonly (Regex Pattern, string Key) Px4RamUsage =
+            (new Regex("\\APreflight\\ Fail:\\ RAM\\ usage\\ too\\ high:\\ ((?:[0-9]|[1-9][0-9])\\.[0-9]|100\\.0)%\\z", RegexOptions.CultureInvariant), Px4RamUsageKey);
+
+        private static readonly (Regex Pattern, string Key) Px4AvionicsPowerLow =
+            (new Regex("\\APreflight\\ Fail:\\ Avionics\\ Power\\ low:\\ ((?: {2}[0-9]\\.[0-9]{2}| (?:[1-9][0-9]|-[0-9])\\.[0-9]{2}|(?:-?[1-9][0-9]{2,4}|-[1-9][0-9])\\.[0-9]{2}))\\ Volt\\z", RegexOptions.CultureInvariant), "Preflight Fail: Avionics Power low: {0} Volt");
+        private static readonly (Regex Pattern, string Key) Px4AvionicsPowerHigh =
+            (new Regex("\\APreflight\\ Fail:\\ Avionics\\ Power\\ high:\\ ((?: {2}[0-9]\\.[0-9]{2}| (?:[1-9][0-9]|-[0-9])\\.[0-9]{2}|(?:-?[1-9][0-9]{2,4}|-[1-9][0-9])\\.[0-9]{2}))\\ Volt\\z", RegexOptions.CultureInvariant), "Preflight Fail: Avionics Power high: {0} Volt");
+
         private static readonly (Regex Pattern, string Key)[] Px4SystemHealthNumeric =
         {
-            (new Regex("\\APreflight\\ Fail:\\ Avionics\\ Power\\ low:\\ ((?: {2}[0-9]\\.[0-9]{2}| (?:[1-9][0-9]|-[0-9])\\.[0-9]{2}|(?:-?[1-9][0-9]{2,4}|-[1-9][0-9])\\.[0-9]{2}))\\ Volt\\z", RegexOptions.CultureInvariant), "Preflight Fail: Avionics Power low: {0} Volt"),
-            (new Regex("\\APreflight\\ Fail:\\ Avionics\\ Power\\ high:\\ ((?: {2}[0-9]\\.[0-9]{2}| (?:[1-9][0-9]|-[0-9])\\.[0-9]{2}|(?:-?[1-9][0-9]{2,4}|-[1-9][0-9])\\.[0-9]{2}))\\ Volt\\z", RegexOptions.CultureInvariant), "Preflight Fail: Avionics Power high: {0} Volt"),
-            (new Regex("\\APreflight\\ Fail:\\ CPU\\ load\\ too\\ high:\\ ((?:[0-9]|[1-9][0-9])\\.[0-9]|100\\.0)%\\z", RegexOptions.CultureInvariant), "Preflight Fail: CPU load too high: {0}%"),
-            (new Regex("\\APreflight\\ Fail:\\ RAM\\ usage\\ too\\ high:\\ ((?:[0-9]|[1-9][0-9])\\.[0-9]|100\\.0)%\\z", RegexOptions.CultureInvariant), Px4RamUsageKey),
+            Px4AvionicsPowerLow,
+            Px4AvionicsPowerHigh,
+            Px4CpuLoad,
+            Px4RamUsage,
             (new Regex("\\APreflight\\ Fail:\\ Power\\ redundancy\\ not\\ met:\\ ((?:0|[1-9][0-9]{0,8}))\\ of\\ ((?:0|[1-9][0-9]{0,8}))\\z", RegexOptions.CultureInvariant), Px4PowerRedundancyKey),
-            (new Regex("\\APreflight\\ Fail:\\ Found\\ ([0-4])\\ compass\\ \\(required:\\ ([1-4])\\)\\z", RegexOptions.CultureInvariant), "Preflight Fail: Found {0} compass (required: {1})"),
+            Px4CompassCount,
             Px4CompassInconsistency,
         };
 
@@ -563,22 +576,633 @@ namespace MissionPlanner
                     return () => ReviewedLiteral(raw);
             }
 
-            var failure = Px4UppercaseAccelSelfTest.Match(raw);
-            if (failure.Success && int.TryParse(failure.Groups[2].Value, NumberStyles.AllowLeadingSign,
-                    CultureInfo.InvariantCulture, out _))
-                return ReviewedNumericFormat(Px4UppercaseAccelSelfTestKey, failure);
+            return Px4UppercaseAccelWithResult(raw) ?? Px4SharedUppercaseSensorText(raw, '3');
+        }
 
+        private static Func<string> Px4UppercaseAccelWithResult(string raw)
+        {
+            var failure = Px4UppercaseAccelSelfTest.Match(raw);
+            return failure.Success && int.TryParse(failure.Groups[2].Value, NumberStyles.AllowLeadingSign,
+                    CultureInfo.InvariantCulture, out _)
+                ? ReviewedNumericFormat(Px4UppercaseAccelSelfTestKey, failure) : null;
+        }
+
+        private static Func<string> Px4SharedUppercaseSensorText(string raw, char highestIndex)
+        {
             foreach (var rule in Px4UppercaseSensorFailures)
             {
                 var match = rule.Pattern.Match(raw);
-                if (match.Success)
+                if (match.Success && match.Groups[1].Value[0] <= highestIndex)
                     return ReviewedNumericFormat(rule.Key, match);
             }
             return null;
         }
 
+        private const string Px4FirstAccelSelfTestKey = "PREFLIGHT FAIL: ACCEL #{0} SELFTEST FAILED";
+        private static readonly Regex Px4FirstAccelSelfTest = new Regex(
+            @"\APREFLIGHT FAIL: ACCEL #([0-2]) SELFTEST FAILED\z", RegexOptions.CultureInvariant);
+
+        private static Func<string> Px4SourcePinnedUppercaseText(Px4SourceSensorProfile profile, string raw, byte severity)
+        {
+            bool hasImuConsistency = profile == Px4SourceSensorProfile.ImuConsistency ||
+                                     profile == Px4SourceSensorProfile.CompassConsistency;
+            if (severity == (byte)MAVLink.MAV_SEVERITY.INFO && hasImuConsistency)
+            {
+                if (raw == "PREFLIGHT ADVICE: ACCELS INCONSISTENT - CHECK CAL")
+                    return () => ReviewedLiteral("Preflight Advice: Accels inconsistent - Check Cal");
+                if (raw == "PREFLIGHT ADVICE: GYROS INCONSISTENT - CHECK CAL")
+                    return () => ReviewedLiteral("Preflight Advice: Gyros inconsistent - Check Cal");
+            }
+
+            if (severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL)
+                return null;
+
+            switch (raw)
+            {
+                case "PREFLIGHT FAIL: ACCEL RANGE, hold still on arming":
+                    return () => ReviewedLiteral(Px4LegacyAccelRange);
+                case "PREFLIGHT FAIL: ACCEL READ":
+                    return () => ReviewedLiteral(raw);
+                case "Warning: Primary compass not found" when profile != Px4SourceSensorProfile.FirstSelfTest:
+                case "Warning: Primary accelerometer not found" when profile != Px4SourceSensorProfile.FirstSelfTest:
+                case "Warning: Primary gyro not found" when profile != Px4SourceSensorProfile.FirstSelfTest:
+                case "warning: primary barometer not operational" when profile != Px4SourceSensorProfile.FirstSelfTest:
+                    return () => ReviewedLiteral(raw);
+                case "PREFLIGHT FAIL: ACCELS INCONSISTENT - CHECK CAL" when hasImuConsistency:
+                    return () => ReviewedLiteral("Preflight Fail: Accels inconsistent - Check Cal");
+                case "PREFLIGHT FAIL: GYROS INCONSISTENT - CHECK CAL" when hasImuConsistency:
+                    return () => ReviewedLiteral("Preflight Fail: Gyros inconsistent - Check Cal");
+                case "PREFLIGHT FAIL: MAG SENSORS INCONSISTENT" when profile == Px4SourceSensorProfile.CompassConsistency:
+                    return () => ReviewedLiteral("Preflight Fail: Compass Sensors inconsistent");
+                case "PREFLIGHT FAIL: EKF HIGH IMU ACCEL BIAS" when hasImuConsistency || profile == Px4SourceSensorProfile.ImuBias:
+                    return () => ReviewedLiteral("Preflight Fail: High Accelerometer Bias");
+                case "PREFLIGHT FAIL: EKF HIGH IMU GYRO BIAS" when hasImuConsistency || profile == Px4SourceSensorProfile.ImuBias:
+                    return () => ReviewedLiteral("Preflight Fail: High Gyro Bias");
+            }
+
+            var common = Px4SharedUppercaseSensorText(raw, hasImuConsistency ? '3' : '2');
+            if (common != null)
+                return common;
+
+            if (profile != Px4SourceSensorProfile.FirstSelfTest && profile != Px4SourceSensorProfile.FirstSelfTestWithPrimary)
+                return Px4UppercaseAccelWithResult(raw);
+
+            var failure = Px4FirstAccelSelfTest.Match(raw);
+            return failure.Success ? ReviewedNumericFormat(Px4FirstAccelSelfTestKey, failure) : null;
+        }
+
+        private static Func<string> Px4SourcePinnedReplayTranslation(State state, string raw, byte severity)
+        {
+            if (state.Heartbeat != Family.Px4 || !IsEarlierPx4DiagnosticSource(state) || raw == null)
+                return null;
+
+            var profile = Px4SourcePinnedBuilds[state.Version - FirstPx4SourcePinnedRelease].Profile;
+            Func<string> translation;
+            switch (profile)
+            {
+                case Px4SourceSensorProfile.Modern:
+                    translation = severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL ? Px4SourcePinnedModernSensorText(raw) : null;
+                    break;
+                case Px4SourceSensorProfile.HashNumbered:
+                    // 1.10.2 shares the same PreflightCheck source object as 1.10.1.
+                    translation = Px4EarlySensorText(Px4Release1101, raw, severity);
+                    if (translation == null && severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL &&
+                        (raw == "Primary barometer not operational" || raw == "Preflight Fail: High Accelerometer Bias" ||
+                         raw == "Preflight Fail: High Gyro Bias"))
+                        translation = () => ReviewedLiteral(raw);
+                    break;
+                case Px4SourceSensorProfile.SplitSensorChecks:
+                    return Px4LegacySensorReplayTranslation(state, raw, severity);
+                default:
+                    translation = Px4SourcePinnedUppercaseText(profile, raw, severity);
+                    break;
+            }
+
+            if (translation == null) return null;
+            return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
+        }
+
+        private static Func<string> Px4SourcePinnedModernSensorText(string raw)
+        {
+            var translation = Px4NumberedSensorTranslation(raw);
+            if (translation != null)
+                return translation;
+
+            var count = Px4CompassCount.Pattern.Match(raw);
+            if (count.Success && count.Groups[1].Value[0] < count.Groups[2].Value[0])
+                return ReviewedNumericFormat(Px4CompassCount.Key, count);
+
+            var angle = Px4CompassInconsistency.Pattern.Match(raw);
+            return angle.Success ? ReviewedNumericFormat(Px4CompassInconsistency.Key, angle) : null;
+        }
+
+        [Flags]
+        private enum Px4StorageFormat
+        {
+            None = 0,
+            Sdlog2 = 1,
+            Log = 2,
+            Blackbox = 4,
+            BlackboxMissingCard = 8,
+            Logger = 16,
+            LoggerWithTab = 32,
+        }
+
+        private static Px4StorageFormat HistoricalPx4StorageFormats(int version)
+        {
+            if (IsPx4SourcePinnedRelease(version))
+                return Px4SourcePinnedBuilds[version - FirstPx4SourcePinnedRelease].Storage;
+
+            switch (version)
+            {
+                case Px4Release170:
+                case Px4Release180:
+                case Px4Release181:
+                case Px4Release182:
+                    return Px4StorageFormat.Blackbox | Px4StorageFormat.BlackboxMissingCard | Px4StorageFormat.Logger;
+                case Px4Release190:
+                case Px4Release191:
+                case Px4Release192:
+                case Px4Release1100:
+                case Px4Release1101:
+                case Px4Release1110:
+                case Px4Release1111:
+                case Px4Release1112:
+                case Px4Release1113:
+                case Px4Release121:
+                case Px4Release122:
+                case Px4Release123:
+                    return Px4StorageFormat.Logger;
+                case Px4Release1130:
+                case Px4Release1131:
+                case Px4Release1132:
+                case 9:
+                case 5:
+                    return Px4StorageFormat.LoggerWithTab;
+                default:
+                    return Px4StorageFormat.None;
+            }
+        }
+
+        private static readonly Regex Px4LegacyMicroSdSpace = new Regex(
+            @"\A(?<notice>no space on MicroSD: |space on MicroSD low: )(?<mib>[0-9]|[1-9][0-9]) MiB\z",
+            RegexOptions.CultureInvariant);
+
+        private static Func<string> HistoricalPx4StorageText(Px4StorageFormat formats, string raw)
+        {
+            if (raw.StartsWith("[logger] ", StringComparison.Ordinal))
+            {
+                bool withTab = (formats & Px4StorageFormat.LoggerWithTab) != 0;
+                if (!withTab && (formats & Px4StorageFormat.Logger) == 0)
+                    return null;
+
+                var logger = Px4LoggerStorage.Match(withTab ? raw : raw + "	");
+                return logger.Success ? ReviewedFormat(Px4LoggerStorageKey, logger.Groups[1].Value) : null;
+            }
+
+            if (raw == "[blackbox] no microSD card, disabling logging" &&
+                (formats & Px4StorageFormat.BlackboxMissingCard) != 0)
+                return () => ReviewedLiteral(raw);
+
+            string prefix;
+            if ((formats & Px4StorageFormat.Sdlog2) != 0)
+                prefix = "[sdlog2] ";
+            else if ((formats & Px4StorageFormat.Log) != 0)
+                prefix = "[log] ";
+            else if ((formats & Px4StorageFormat.Blackbox) != 0)
+                prefix = "[blackbox] ";
+            else
+                return null;
+
+            if (!raw.StartsWith(prefix, StringComparison.Ordinal))
+                return null;
+
+            var body = raw.Substring(prefix.Length);
+            switch (body)
+            {
+                case "error creating log dir":
+                case "ERR: max files 999":
+                    return () => ReviewedLiteral(raw);
+            }
+
+            var space = Px4LegacyMicroSdSpace.Match(body);
+            if (!space.Success)
+                return null;
+
+            string mib = space.Groups["mib"].Value;
+            var notice = space.Groups["notice"].Value;
+            // The failure path is below 50 MiB. The low-space notice is below 100 MiB.
+            if (notice == "no space on MicroSD: " && mib.Length == 2 && mib[0] >= '5')
+                return null;
+
+            return ReviewedFormat(prefix + notice + "{0} MiB", mib);
+        }
+
+        private enum Px4LoadFormat
+        {
+            None,
+            LegacyCpu,
+            CpuOnly,
+            CpuAndRam,
+        }
+
+        private static Px4LoadFormat HistoricalPx4LoadFormat(int version)
+        {
+            switch (version)
+            {
+                case Px4Release1110:
+                case Px4Release1111:
+                case Px4Release1112:
+                case Px4Release1113:
+                case Px4Release121:
+                case Px4Release122:
+                case Px4Release123:
+                case Px4Release1130:
+                case Px4Release1131:
+                case Px4Release1132:
+                case Px4Release1133:
+                    return Px4LoadFormat.LegacyCpu;
+                case 9: // 1.15.4
+                    return Px4LoadFormat.CpuOnly;
+                case 5: // 1.16.2
+                    return Px4LoadFormat.CpuAndRam;
+            }
+
+            if (!IsPx4SourcePinnedRelease(version))
+                return Px4LoadFormat.None;
+
+            switch (Px4SourcePinnedBuilds[version - FirstPx4SourcePinnedRelease].Version)
+            {
+                case 0x010c00ff: // 1.12.0
+                    return Px4LoadFormat.LegacyCpu;
+                case 0x010e00ff: // 1.14.0–1.14.4
+                case 0x010e01ff:
+                case 0x010e02ff:
+                case 0x010e03ff:
+                case 0x010e04ff:
+                case 0x010f01ff: // 1.15.1–1.15.3
+                case 0x010f02ff:
+                case 0x010f03ff:
+                    return Px4LoadFormat.CpuOnly;
+                case 0x011001ff:
+                case 0x011001c0:
+                    return Px4LoadFormat.CpuAndRam;
+                default:
+                    return Px4LoadFormat.None;
+            }
+        }
+
+        private static Func<string> HistoricalPx4LoadText(Px4LoadFormat format, string raw)
+        {
+            if (format == Px4LoadFormat.None)
+                return null;
+
+            if (format == Px4LoadFormat.LegacyCpu)
+            {
+                if (!raw.StartsWith("Fail: ", StringComparison.Ordinal))
+                    return null;
+
+                // Arming/PreFlightCheck sends this shorter spelling with the same CPU value.
+                raw = "Preflight " + raw;
+            }
+
+            bool hasRam = format == Px4LoadFormat.CpuAndRam;
+            if (raw == (hasRam ? "Preflight Fail: No CPU and RAM load information" :
+                                 "Preflight Fail: No CPU load information"))
+                return () => ReviewedLiteral(raw);
+
+            var cpu = Px4CpuLoad.Pattern.Match(raw);
+            if (cpu.Success)
+                return ReviewedNumericFormat(Px4CpuLoad.Key, cpu);
+
+            if (!hasRam)
+                return null;
+
+            var ram = Px4RamUsage.Pattern.Match(raw);
+            return ram.Success ? ReviewedNumericFormat(Px4RamUsage.Key, ram) : null;
+        }
+
+        private const string Px4LegacyMissingFmuSdCard = "Warning! Missing FMU SD Card.";
+        private const string Px4MissingFmuSdCard = "Preflight Fail: Missing FMU SD Card";
+        private const string Px4CrashDumpsOnSdCard = "Preflight Fail: Crash dumps present on SD";
+        private const string Px4LongCrashDumpsOnSdCard = "Preflight Fail: Crash dumps present on SD, vehicle needs service";
+        private const string Px4WatchdogDumpsOnSdCard = "Preflight Fail: Task watchdog dumps present on SD";
+
+        private static Func<string> HistoricalPx4SdCardReplayTranslation(State state, string raw, byte severity,
+            bool assembled = false)
+        {
+            if (state.Heartbeat != Family.Px4 || severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL ||
+                !IsEarlierPx4DiagnosticSource(state))
+                return null;
+
+            uint version = IsPx4SourcePinnedRelease(state.Version)
+                ? Px4SourcePinnedBuilds[state.Version - FirstPx4SourcePinnedRelease].Version
+                : 0;
+            bool usesLongCrashNotice = version == 0x010e00ff || version == 0x010e01ff ||
+                version == 0x010e02ff || version == 0x010e03ff || version == 0x010e04ff;
+            bool usesShortCrashNotice = state.Version == 9 || state.Version == 5 ||
+                version == 0x010f01ff || version == 0x010f02ff || version == 0x010f03ff ||
+                version == 0x011001ff || version == 0x011001c0;
+
+            switch (raw)
+            {
+                case Px4LegacyMissingFmuSdCard when version == 0x010c00ff || IsPx4LegacySensorRelease(state.Version):
+                case Px4MissingFmuSdCard when usesLongCrashNotice || usesShortCrashNotice:
+                case Px4CrashDumpsOnSdCard when usesShortCrashNotice:
+                case Px4LongCrashDumpsOnSdCard when usesLongCrashNotice && assembled:
+                case Px4WatchdogDumpsOnSdCard when state.Version == 2:
+                    return () => IsEarlierPx4DiagnosticSource(state) ? ReviewedLiteral(raw) : null;
+                default:
+                    return null;
+            }
+        }
+
+        private enum Px4ElectricalFormat
+        {
+            None,
+            CapitalizedVoltage,
+            Voltage,
+            LegacyPowerChecks,
+            ModernPowerChecks,
+        }
+
+        private static Px4ElectricalFormat HistoricalPx4ElectricalFormat(int release)
+        {
+            switch (release)
+            {
+                case Px4Release180:
+                case Px4Release181:
+                case Px4Release182:
+                    return Px4ElectricalFormat.CapitalizedVoltage;
+                case Px4Release190:
+                case Px4Release191:
+                case Px4Release192:
+                case Px4Release1100:
+                case Px4Release1101:
+                    return Px4ElectricalFormat.Voltage;
+                case Px4Release1110:
+                case Px4Release1111:
+                case Px4Release1112:
+                case Px4Release1113:
+                case Px4Release121:
+                case Px4Release122:
+                case Px4Release123:
+                case Px4Release1130:
+                case Px4Release1131:
+                case Px4Release1132:
+                case Px4Release1133:
+                    return Px4ElectricalFormat.LegacyPowerChecks;
+                case 9: // 1.15.4
+                case 5: // 1.16.2
+                    return Px4ElectricalFormat.ModernPowerChecks;
+            }
+
+            if (!IsPx4SourcePinnedRelease(release))
+                return Px4ElectricalFormat.None;
+
+            switch (Px4SourcePinnedBuilds[release - FirstPx4SourcePinnedRelease].Version)
+            {
+                case 0x010a02ff: // 1.10.2
+                    return Px4ElectricalFormat.Voltage;
+                case 0x010c00ff: // 1.12.0
+                    return Px4ElectricalFormat.LegacyPowerChecks;
+                case 0x010e00ff:
+                case 0x010e01ff:
+                case 0x010e02ff:
+                case 0x010e03ff:
+                case 0x010e04ff:
+                case 0x010f01ff:
+                case 0x010f02ff:
+                case 0x010f03ff:
+                case 0x011001ff:
+                case 0x011001c0:
+                    return Px4ElectricalFormat.ModernPowerChecks;
+                default:
+                    return Px4ElectricalFormat.None;
+            }
+        }
+
+        private static Func<string> HistoricalPx4ElectricalReplayTranslation(State state, string raw, byte severity)
+        {
+            if (raw == null || state.Heartbeat != Family.Px4 || severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL ||
+                !IsEarlierPx4DiagnosticSource(state))
+                return null;
+
+            var format = HistoricalPx4ElectricalFormat(state.Version);
+            if (format == Px4ElectricalFormat.None)
+                return null;
+
+            var translation = HistoricalPx4ElectricalText(format, raw);
+            if (translation == null)
+                return null;
+            return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
+        }
+
+        private static Func<string> HistoricalPx4ElectricalText(Px4ElectricalFormat format, string raw)
+        {
+            const string preflightPrefix = "Preflight Fail: ";
+            const string cautionPrefix = "CAUTION: ";
+            bool legacyChecks = format == Px4ElectricalFormat.LegacyPowerChecks;
+            bool modernChecks = format == Px4ElectricalFormat.ModernPowerChecks;
+
+            if (legacyChecks && raw == "system power unavailable")
+                return () => ReviewedLiteral("Preflight Fail: system power unavailable");
+
+            if (modernChecks && (raw == "Preflight Fail: system power unavailable" ||
+                                 raw == "Preflight Fail: Power module not connected"))
+                return () => ReviewedLiteral(raw);
+
+            if (legacyChecks || modernChecks)
+            {
+                var redundancy = Px4LegacyPowerRedundancy.Match(legacyChecks ? preflightPrefix + raw : raw);
+                if (redundancy.Success &&
+                    int.Parse(redundancy.Groups[1].Value, CultureInfo.InvariantCulture) <
+                    int.Parse(redundancy.Groups[2].Value, CultureInfo.InvariantCulture))
+                    return ReviewedNumericFormat(Px4PowerRedundancyKey, redundancy);
+            }
+
+            bool caution = !modernChecks && raw.StartsWith(cautionPrefix, StringComparison.Ordinal);
+            if (format == Px4ElectricalFormat.CapitalizedVoltage)
+            {
+                string sourcePrefix = caution ? "CAUTION: Avionics power " : "PREFLIGHT FAIL: Avionics power low: ";
+                if (!raw.StartsWith(sourcePrefix, StringComparison.Ordinal))
+                    return null;
+
+                string canonicalPrefix = caution ? "Preflight Fail: Avionics Power " : "Preflight Fail: Avionics Power low: ";
+                raw = canonicalPrefix + raw.Substring(sourcePrefix.Length);
+            }
+            else if (caution)
+            {
+                raw = preflightPrefix + raw.Substring(cautionPrefix.Length);
+            }
+
+            var low = Px4AvionicsPowerLow.Pattern.Match(raw);
+            if (low.Success)
+                return ReviewedNumericFormat(caution ? "CAUTION: Avionics Power low: {0} Volt" : Px4AvionicsPowerLow.Key, low);
+
+            if (!modernChecks && !caution)
+                return null;
+
+            var high = Px4AvionicsPowerHigh.Pattern.Match(raw);
+            return high.Success ? ReviewedNumericFormat(caution ? "CAUTION: Avionics Power high: {0} Volt" :
+                Px4AvionicsPowerHigh.Key, high) : null;
+        }
+
+        [Flags]
+        private enum Px4LinkFormat
+        {
+            None = 0,
+            Numbered = 1,
+            Legacy = 2,
+            LegacyCriticalGround = 4,
+            LegacyInfoGround = 8,
+            TabbedData = 16,
+            TabbedGcs = 32,
+            Current = 64,
+        }
+
+        private const Px4LinkFormat NamedLink = Px4LinkFormat.Legacy | Px4LinkFormat.LegacyCriticalGround | Px4LinkFormat.LegacyInfoGround;
+        private const Px4LinkFormat TabbedLink = Px4LinkFormat.TabbedData | Px4LinkFormat.TabbedGcs;
+        private const string Px4NumberedLinkLost = "data link #{0} lost";
+        private const string Px4NumberedLinkRegained = "data link #{0} regained";
+        private static readonly Regex Px4NumberedLink = new Regex(@"\Adata link #([0-3]) (lost|regained)\z",
+            RegexOptions.CultureInvariant);
+
+        private static readonly Dictionary<(byte Severity, string Raw), (Px4LinkFormat Formats, string Key)> HistoricalPx4LinkLiterals =
+            new Dictionary<(byte, string), (Px4LinkFormat, string)>
+            {
+                [(2, "ALL DATA LINKS LOST")] = (Px4LinkFormat.Numbered, null),
+                [(6, "Data link regained")] = (NamedLink, null),
+                [(6, "Onboard controller regained")] = (NamedLink, "Onboard controller regained\t"),
+                [(2, "High latency data link lost")] = (NamedLink, "High latency data link lost\t"),
+                [(2, "Data link lost")] = (Px4LinkFormat.Legacy, null),
+                [(2, "Onboard controller lost")] = (Px4LinkFormat.Legacy, null),
+                [(2, "Connection to ground station lost")] = (Px4LinkFormat.LegacyCriticalGround, "Connection to ground station lost\t"),
+                [(6, "Connection to ground station lost")] = (Px4LinkFormat.LegacyInfoGround, "Connection to ground station lost\t"),
+                [(2, "Connection to mission computer lost")] = (Px4LinkFormat.LegacyCriticalGround | Px4LinkFormat.LegacyInfoGround,
+                    "Connection to mission computer lost\t"),
+                [(6, "Data link regained\t")] = (Px4LinkFormat.TabbedData, "Data link regained"),
+                [(6, "Onboard controller regained\t")] = (TabbedLink, null),
+                [(6, "Connection to ground station lost\t")] = (TabbedLink, null),
+                [(2, "Connection to mission computer lost\t")] = (TabbedLink, null),
+                [(2, "High latency data link lost\t")] = (TabbedLink, null),
+                [(2, "Control high latency failed! Telemetry unavailable\t")] = (TabbedLink | Px4LinkFormat.Current, null),
+                [(6, "GCS connection regained\t")] = (Px4LinkFormat.TabbedGcs, null),
+                [(4, "Preflight Fail: No connection to the ground control station\t")] = (Px4LinkFormat.TabbedGcs, null),
+            };
+
+        private static Px4LinkFormat HistoricalPx4LinkFormat(int release)
+        {
+            if (IsPx4FullFingerprintRelease(release))
+                return Px4LinkFormat.Numbered;
+            if (IsPx413SensorRelease(release))
+                return Px4LinkFormat.TabbedData;
+            if (IsEarlierPx4HealthCheckRelease(release) || release == 9 || release == 5)
+                return Px4LinkFormat.TabbedGcs;
+            if (release == 6 || release == 2)
+                return Px4LinkFormat.Current;
+
+            switch (release)
+            {
+                case Px4Release190:
+                case Px4Release191:
+                case Px4Release192:
+                case Px4Release1100:
+                case Px4Release1101:
+                    return Px4LinkFormat.Legacy;
+                case Px4Release1110:
+                case Px4Release1111:
+                case Px4Release1112:
+                case Px4Release1113:
+                    return Px4LinkFormat.LegacyCriticalGround;
+                case Px4Release121:
+                case Px4Release122:
+                case Px4Release123:
+                    return Px4LinkFormat.LegacyInfoGround;
+            }
+
+            if (!IsPx4SourcePinnedRelease(release))
+                return Px4LinkFormat.None;
+
+            var pin = Px4SourcePinnedBuilds[release - FirstPx4SourcePinnedRelease];
+            switch (pin.Version)
+            {
+                case 0x010a02ff:
+                    return Px4LinkFormat.Legacy;
+                case 0x010c00ff:
+                    return Px4LinkFormat.LegacyInfoGround;
+                case 0x010e00ff:
+                case 0x010e01ff:
+                case 0x010e02ff:
+                case 0x010e03ff:
+                case 0x010e04ff:
+                case 0x010f01ff:
+                case 0x010f02ff:
+                case 0x010f03ff:
+                case 0x011001ff:
+                case 0x011001c0:
+                    return Px4LinkFormat.TabbedGcs;
+            }
+
+            switch (pin.Profile)
+            {
+                case Px4SourceSensorProfile.FirstSelfTest:
+                case Px4SourceSensorProfile.FirstSelfTestWithPrimary:
+                case Px4SourceSensorProfile.AccelTestWithResult:
+                case Px4SourceSensorProfile.ImuBias:
+                case Px4SourceSensorProfile.ImuConsistency:
+                case Px4SourceSensorProfile.CompassConsistency:
+                    return Px4LinkFormat.Numbered;
+                default:
+                    return Px4LinkFormat.None;
+            }
+        }
+
+        private static Func<string> HistoricalPx4LinkReplayTranslation(State state, string raw, byte severity)
+        {
+            if (raw == null || state.Heartbeat != Family.Px4 || !IsEarlierPx4DiagnosticSource(state))
+                return null;
+
+            var format = HistoricalPx4LinkFormat(state.Version);
+            if (HistoricalPx4LinkLiterals.TryGetValue((severity, raw), out var rule) && (rule.Formats & format) != 0)
+                return () => IsEarlierPx4DiagnosticSource(state) ? ReviewedLiteral(rule.Key ?? raw) : null;
+
+            if (format != Px4LinkFormat.Numbered || severity != (byte)MAVLink.MAV_SEVERITY.INFO)
+                return null;
+
+            var link = Px4NumberedLink.Match(raw);
+            if (!link.Success)
+                return null;
+
+            var translation = ReviewedFormat(link.Groups[2].Value == "lost" ? Px4NumberedLinkLost : Px4NumberedLinkRegained,
+                link.Groups[1].Value);
+            return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
+        }
+
         private static Func<string> Px4StockReplayListTranslation(State state, string raw, byte severity)
         {
+            if (state.Heartbeat == Family.Px4 && raw != null && severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL &&
+                IsEarlierPx4DiagnosticSource(state))
+            {
+                var diagnostic = HistoricalPx4StorageText(HistoricalPx4StorageFormats(state.Version), raw) ??
+                    HistoricalPx4LoadText(HistoricalPx4LoadFormat(state.Version), raw);
+                if (diagnostic != null)
+                    return () => IsEarlierPx4DiagnosticSource(state) ? diagnostic() : null;
+            }
+
+            var diagnosticNotice = HistoricalPx4SdCardReplayTranslation(state, raw, severity) ??
+                HistoricalPx4ElectricalReplayTranslation(state, raw, severity) ??
+                HistoricalPx4LinkReplayTranslation(state, raw, severity) ??
+                HistoricalPx4LpeReplayTranslation(state, raw, severity) ??
+                HistoricalPx4EstimatorReplayTranslation(state, raw, severity) ??
+                Px4SensorVoterReplayTranslation(state, raw, severity) ??
+                HistoricalPx4HealthReplayTranslation(state, raw, severity);
+            if (diagnosticNotice != null)
+                return diagnosticNotice;
+
+            if (IsPx4SourcePinnedRelease(state.Version))
+                return Px4SourcePinnedReplayTranslation(state, raw, severity);
+
             if (IsPx4FullFingerprintRelease(state.Version))
                 return Px4UppercaseSensorReplayTranslation(state, raw, severity);
 
@@ -590,8 +1214,7 @@ namespace MissionPlanner
                     Px413DistanceReplayTranslation(state, raw, severity);
 
             if (severity == (byte)MAVLink.MAV_SEVERITY.EMERGENCY)
-                return Px4SensorVoterReplayTranslation(state, raw, severity) ??
-                    Px4HardwareStorageReplayTranslation(state, raw, severity);
+                return Px4HardwareStorageReplayTranslation(state, raw, severity);
 
             if (state.Heartbeat != Family.Px4 || (state.Version != 6 && state.Version != 2) ||
                 raw == null || !IsPx4SystemHealthSource(state))
@@ -874,6 +1497,7 @@ namespace MissionPlanner
         private const string Px4SeptentrioLoggingStream = "Septentrio: Logging stream should be different from main stream";
         private const string Px4SeptentrioInternalLogging = "Septentrio: Failed to configure receiver internal logging";
         private const string Px4SeptentrioDevicePaths = "Septentrio: Device paths must be different";
+        private const string Px4SeptentrioBaudKey = "Septentrio: Baud rate {0} is unsupported, falling back to default {1}";
         private static readonly Regex Px4SeptentrioBaud = new Regex(
             @"\ASeptentrio: Baud rate (-?(?:0|[1-9][0-9]{0,9})) is unsupported, falling back to default (230400)\z",
             RegexOptions.CultureInvariant);
@@ -917,8 +1541,7 @@ namespace MissionPlanner
             var baud = Px4SeptentrioBaud.Match(raw);
             return baud.Success && int.TryParse(baud.Groups[1].Value, NumberStyles.AllowLeadingSign,
                 CultureInfo.InvariantCulture, out _)
-                ? ReviewedFormat("Septentrio: Baud rate {0} is unsupported, falling back to default {1}",
-                    baud.Groups[1].Value, baud.Groups[2].Value)
+                ? ReviewedFormat(Px4SeptentrioBaudKey, baud.Groups[1].Value, baud.Groups[2].Value)
                 : null;
         }
 

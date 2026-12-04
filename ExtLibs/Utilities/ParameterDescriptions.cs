@@ -34,6 +34,7 @@ namespace MissionPlanner.Utilities
         public string VehicleName { get { return Names[Family]; } }
         public string Version { get; private set; }
         public string ReportedGitSha { get; private set; }
+        internal int? SimulatorFirmwareType { get; private set; }
         public string Key { get { return Family + "/" + Version + "/" + ReportedGitSha; } }
         public Uri SourceUri { get { return new Uri("https://autotest.ardupilot.org/Parameters/versioned/" + Family + "/stable-" + Version + "/apm.pdef.xml"); } }
         public IList<Uri> SourceUris
@@ -56,11 +57,27 @@ namespace MissionPlanner.Utilities
         public static ParameterDescriptionContext TryCreateWithBuild(string firmware, string versionText,
             Version reportedVersion, byte[] flightCustomVersion)
         {
+            return TryCreateContext(firmware, versionText, reportedVersion, flightCustomVersion, simulator: false);
+        }
+
+        internal static ParameterDescriptionContext TryCreateSimulator(string firmware, string versionText,
+            Version reportedVersion, byte[] flightCustomVersion)
+        {
+            return TryCreateContext(firmware, versionText, reportedVersion, flightCustomVersion, simulator: true);
+        }
+
+        private static ParameterDescriptionContext TryCreateContext(string firmware, string versionText,
+            Version reportedVersion, byte[] flightCustomVersion, bool simulator)
+        {
             string family;
             if (firmware == null || !Families.TryGetValue(firmware, out family)) return null;
             var hasReportedVersion = reportedVersion != null && reportedVersion.Build >= 0
                 && (reportedVersion.Major != 0 || reportedVersion.Minor != 0 || reportedVersion.Build != 0);
-            if (hasReportedVersion && reportedVersion.Revision >= 0 && reportedVersion.Revision != 255)
+            if (simulator && (!hasReportedVersion || flightCustomVersion == null ||
+                (reportedVersion.Revision != 0 && reportedVersion.Revision != 255)))
+                return null;
+            var developmentSimulator = simulator && reportedVersion.Revision == 0;
+            if (hasReportedVersion && reportedVersion.Revision >= 0 && reportedVersion.Revision != 255 && !developmentSimulator)
                 return null;
 
             Version parsed;
@@ -68,13 +85,14 @@ namespace MissionPlanner.Utilities
             if (string.IsNullOrEmpty(versionText))
             {
                 // Some vehicles only report the MAVLink version message. Its type must be explicitly official.
-                if (!hasReportedVersion || reportedVersion.Revision != 255) return null;
+                if (!hasReportedVersion || (reportedVersion.Revision != 255 && !developmentSimulator)) return null;
                 parsed = reportedVersion;
             }
             else
             {
                 // A development, prerelease or custom banner may not be promoted to an exact stable release.
-                var match = Regex.Match(versionText, @"^(ArduCopter|ArduPlane|ArduRover|APM:Rover|Rover|ArduSub|AntennaTracker) V([0-9]+\.[0-9]+\.[0-9]+)(?: \(([0-9a-fA-F]{7,40})\))?$");
+                var suffix = developmentSimulator ? "-dev" : "";
+                var match = Regex.Match(versionText, @"^(ArduCopter|ArduPlane|ArduRover|APM:Rover|Rover|ArduSub|AntennaTracker) V([0-9]+\.[0-9]+\.[0-9]+)" + suffix + @"(?: \(([0-9a-fA-F]{7,40})\))?$");
                 if (!match.Success) return null;
                 var reportedName = match.Groups[1].Value;
                 if (reportedName != Names[family]
@@ -88,6 +106,7 @@ namespace MissionPlanner.Utilities
             {
                 // ArduPilot sends the abbreviated source hash as ASCII in AUTOPILOT_VERSION.
                 var packetHash = Encoding.ASCII.GetString(flightCustomVersion).TrimEnd('\0').ToLowerInvariant();
+                if (simulator && packetHash.Length != 8) return null;
                 if (packetHash.Length > 0)
                 {
                     if (!Regex.IsMatch(packetHash, @"\A[0-9a-f]{7,8}\z")) return null;
@@ -96,7 +115,11 @@ namespace MissionPlanner.Utilities
                     if (packetHash.Length > gitSha.Length) gitSha = packetHash;
                 }
             }
-            return new ParameterDescriptionContext { Family = family, Version = parsed.ToString(3), ReportedGitSha = gitSha };
+            return new ParameterDescriptionContext
+            {
+                Family = family, Version = parsed.ToString(3), ReportedGitSha = gitSha,
+                SimulatorFirmwareType = simulator ? (int?)reportedVersion.Revision : null
+            };
         }
     }
 
@@ -130,6 +153,7 @@ namespace MissionPlanner.Utilities
         public bool Partial { get; private set; }
         public bool MatchesReportedBuild { get; private set; }
         internal bool IsReconstructed { get; set; }
+        internal ParameterDescriptionCatalog SourceTranslations { get; set; }
         public bool MatchesFirmware { get { return IsReconstructed || MatchesReportedBuild; } }
         public string Origin { get; internal set; }
         public int Count { get { return records.Count; } }
@@ -154,14 +178,19 @@ namespace MissionPlanner.Utilities
             using (var reader = OpenXmlReader(stream, embedded)) return XDocument.Load(reader);
         }
 
+        // Only the compiled-in official registry uses this budget. Keep in sync with build_parameter_catalog.py.
+        internal const int MaxFormalBundleCharacters = 160 * 1024 * 1024;
+
         internal static XmlReader OpenXmlReader(Stream stream, bool embedded)
+            => OpenXmlReader(stream, (embedded ? 64 : 24) * 1024 * 1024);
+
+        internal static XmlReader OpenXmlReader(Stream stream, int maxCharactersInDocument)
         {
-            // The embedded registry holds many releases. Network data remains limited per document.
             var settings = new XmlReaderSettings
             {
                 DtdProcessing = DtdProcessing.Prohibit,
                 XmlResolver = null,
-                MaxCharactersInDocument = (embedded ? 64 : 24) * 1024 * 1024
+                MaxCharactersInDocument = maxCharactersInDocument
             };
             return XmlReader.Create(stream, settings);
         }
@@ -281,10 +310,14 @@ namespace MissionPlanner.Utilities
     {
         private readonly Dictionary<string, XElement[]> translations;
         public ParameterDescriptionCatalog(byte[] xml)
+            : this(ParameterDescriptionSnapshot.ReadXml(xml, embedded: true).Root)
         {
-            var doc = ParameterDescriptionSnapshot.ReadXml(xml, embedded: true);
-            if (doc.Root == null || doc.Root.Name != "parameterTranslations") throw new InvalidDataException("Invalid parameter translation catalog.");
-            translations = doc.Root.Elements("translation").GroupBy(t => ScopeKey((string)t.Attribute("family"), (string)t.Attribute("parameter"),
+        }
+
+        internal ParameterDescriptionCatalog(XElement catalog)
+        {
+            if (catalog == null || catalog.Name != "parameterTranslations") throw new InvalidDataException("Invalid parameter translation catalog.");
+            translations = catalog.Elements("translation").GroupBy(t => ScopeKey((string)t.Attribute("family"), (string)t.Attribute("parameter"),
                 (string)t.Attribute("field"), (string)t.Attribute("code")), StringComparer.Ordinal)
                 .ToDictionary(g => g.Key, g => g.ToArray(), StringComparer.Ordinal);
         }
@@ -327,17 +360,18 @@ namespace MissionPlanner.Utilities
             var record = snapshot?.Find(name);
             if (record == null || !snapshot.MatchesFirmware) return null;
             var desc = record.English;
+            var catalog = snapshot.SourceTranslations ?? this;
             if (chinese && record.Ambiguous) desc += "\n\n[官方含多个定义，需核对适用机型或后端]";
             else if (chinese)
             {
                 bool review;
-                var zh = Chinese(snapshot.Context, name, "Description", null, record.English, out review, record.Fingerprint);
+                var zh = catalog.Chinese(snapshot.Context, name, "Description", null, record.English, out review, record.Fingerprint);
                 if (zh != null) desc += "\n\n中文说明：\n" + zh;
                 else if (review) desc += "\n\n[中文说明待复核：英文或关联字段已变化]";
                 else desc += "\n\n[暂无已审阅的中文说明，保留英文]";
             }
-            var values = record.Values.Select(c => c.Code + ": " + ChoiceLabel(snapshot.Context, name, "Value", c.Code, c.English, chinese && !record.Ambiguous, record.Fingerprint));
-            var bits = record.Bits.Select(c => "bit " + c.Code + ": " + ChoiceLabel(snapshot.Context, name, "Bitmask", c.Code, c.English, chinese && !record.Ambiguous, record.Fingerprint));
+            var values = record.Values.Select(c => c.Code + ": " + catalog.ChoiceLabel(snapshot.Context, name, "Value", c.Code, c.English, chinese && !record.Ambiguous, record.Fingerprint));
+            var bits = record.Bits.Select(c => "bit " + c.Code + ": " + catalog.ChoiceLabel(snapshot.Context, name, "Bitmask", c.Code, c.English, chinese && !record.Ambiguous, record.Fingerprint));
             return new ParameterDescriptionText
             {
                 Description = desc, Units = record.Units,
@@ -386,10 +420,26 @@ namespace MissionPlanner.Utilities
                 return null;
             // Official NuttX builds report the first five Git bytes in reverse order after the vendor version.
             var prefix = BitConverter.ToString(build.Skip(3).Reverse().ToArray()).Replace("-", "");
-            var match = releases.SingleOrDefault(r => (uint)r.Attribute("versionCode") == flightVersion &&
-                (uint)r.Attribute("vendorId") == vendor && (uint)r.Attribute("productId") == product &&
-                (uint)r.Attribute("boardVersion") == boardVersion && (uint)r.Attribute("generalCrc") == metadataCrc &&
+            var match = releases.SingleOrDefault(r => r.Attribute("autopilotVersionBytes") == null &&
+                (uint)r.Attribute("versionCode") == flightVersion && (uint)r.Attribute("vendorId") == vendor &&
+                (uint)r.Attribute("productId") == product && (uint)r.Attribute("boardVersion") == boardVersion &&
+                (uint)r.Attribute("generalCrc") == metadataCrc &&
                 ((string)r.Attribute("git")).StartsWith(prefix, StringComparison.OrdinalIgnoreCase));
+            return match == null ? null : new Release(match);
+        }
+
+        public Release IdentifyLegacy(uint flightVersion, byte[] build, ushort vendor, ushort product, uint boardVersion)
+        {
+            if (build == null || build.Length != 8 || vendor == 0 || product == 0 || boardVersion == 0)
+                return null;
+
+            // These stock boards predate component metadata. Admit only their exact published
+            // identity, including all eight bytes in the wire layout used by that release.
+            var wire = BitConverter.ToString(build).Replace("-", "");
+            var match = releases.SingleOrDefault(r => r.Attribute("autopilotVersionBytes") != null &&
+                (uint)r.Attribute("versionCode") == flightVersion && (uint)r.Attribute("vendorId") == vendor &&
+                (uint)r.Attribute("productId") == product && (uint)r.Attribute("boardVersion") == boardVersion &&
+                string.Equals((string)r.Attribute("autopilotVersionBytes"), wire, StringComparison.OrdinalIgnoreCase));
             return match == null ? null : new Release(match);
         }
     }
@@ -399,6 +449,9 @@ namespace MissionPlanner.Utilities
     {
         private readonly string directory;
         private readonly byte[] bundle;
+        private readonly byte[] simulatorBundle;
+        private readonly ConcurrentDictionary<Tuple<string, string, int, string>, Lazy<ParameterDescriptionSnapshot>> simulatorReleases =
+            new ConcurrentDictionary<Tuple<string, string, int, string>, Lazy<ParameterDescriptionSnapshot>>();
         private readonly ConcurrentDictionary<Tuple<string, string>, Lazy<XElement>> bundledReleases =
             new ConcurrentDictionary<Tuple<string, string>, Lazy<XElement>>();
         private readonly Func<Uri, CancellationToken, Task<byte[]>> fetch;
@@ -406,10 +459,18 @@ namespace MissionPlanner.Utilities
         private readonly SemaphoreSlim gate = new SemaphoreSlim(1, 1);
         private static readonly HttpClient Client = new HttpClient();
 
-        public ParameterDescriptionStore(string directory, byte[] bundle, Func<Uri, CancellationToken, Task<byte[]>> fetch = null, Func<DateTime> utcNow = null)
+        public ParameterDescriptionStore(string directory, byte[] bundle,
+            Func<Uri, CancellationToken, Task<byte[]>> fetch = null, Func<DateTime> utcNow = null)
+            : this(directory, bundle, fetch, utcNow, null)
+        {
+        }
+
+        public ParameterDescriptionStore(string directory, byte[] bundle,
+            Func<Uri, CancellationToken, Task<byte[]>> fetch, Func<DateTime> utcNow, byte[] simulatorBundle)
         {
             this.directory = directory;
             this.bundle = bundle;
+            this.simulatorBundle = simulatorBundle;
             this.fetch = fetch ?? Download;
             this.utcNow = utcNow ?? (() => DateTime.UtcNow);
         }
@@ -439,14 +500,24 @@ namespace MissionPlanner.Utilities
             if (context == null || bundle == null) return null;
 
             return bundledReleases.GetOrAdd(Tuple.Create(context.Family, context.Version),
-                scope => new Lazy<XElement>(() => ReadRelease(scope.Item1, scope.Item2))).Value;
+                scope => new Lazy<XElement>(() => ReadRelease(bundle, scope.Item1, scope.Item2))).Value;
         }
 
-        private XElement ReadRelease(string family, string version)
+        private ParameterDescriptionSnapshot FindSimulator(ParameterDescriptionContext context)
+        {
+            if (simulatorBundle == null || context == null || !context.SimulatorFirmwareType.HasValue) return null;
+            return simulatorReleases.GetOrAdd(Tuple.Create(context.Family, context.Version, context.SimulatorFirmwareType.Value,
+                context.ReportedGitSha), scope => new Lazy<ParameterDescriptionSnapshot>(() => ReadSimulator(context,
+                    ReadRelease(simulatorBundle, scope.Item1, scope.Item2, scope.Item3, scope.Item4)))).Value;
+        }
+
+        private static XElement ReadRelease(byte[] data, string family, string version, int? firmwareType = null, string build = null)
         {
             XElement release = null;
-            using (var stream = ParameterDescriptionSnapshot.OpenDescriptionStream(bundle, embedded: true))
-            using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(stream, embedded: true))
+            using (var stream = ParameterDescriptionSnapshot.OpenDescriptionStream(data, embedded: true))
+            using (var reader = firmwareType.HasValue
+                ? ParameterDescriptionSnapshot.OpenXmlReader(stream, embedded: true)
+                : ParameterDescriptionSnapshot.OpenXmlReader(stream, ParameterDescriptionSnapshot.MaxFormalBundleCharacters))
             {
                 reader.MoveToContent();
                 while (!reader.EOF)
@@ -457,9 +528,12 @@ namespace MissionPlanner.Utilities
                         continue;
                     }
 
-                    if (release == null && reader.LocalName == "release" && reader.NamespaceURI.Length == 0
-                        && reader.GetAttribute("family") == family && reader.GetAttribute("version") == version)
+                    if ((release == null || firmwareType.HasValue) && reader.LocalName == "release" && reader.NamespaceURI.Length == 0
+                        && reader.GetAttribute("family") == family && reader.GetAttribute("version") == version
+                        && (!firmwareType.HasValue || (reader.GetAttribute("firmwareType") == firmwareType.Value.ToString(CultureInfo.InvariantCulture)
+                            && (reader.GetAttribute("gitSha") ?? "").StartsWith(build, StringComparison.Ordinal))))
                     {
+                        if (release != null) throw new InvalidDataException("Ambiguous simulator firmware identity.");
                         using (var subtree = reader.ReadSubtree())
                             release = XElement.Load(subtree);
                     }
@@ -474,6 +548,17 @@ namespace MissionPlanner.Utilities
 
         public ParameterDescriptionContext IdentifyFirmware(string firmware, string banner, Version version, byte[] reportedBuild)
         {
+            return IdentifyFirmware(firmware, banner, version, reportedBuild, false);
+        }
+
+        public ParameterDescriptionContext IdentifyFirmware(string firmware, string banner, Version version, byte[] reportedBuild,
+            bool primaryVersionMessage)
+        {
+            if (primaryVersionMessage && simulatorBundle != null)
+            {
+                var simulator = ParameterDescriptionContext.TryCreateSimulator(firmware, banner, version, reportedBuild);
+                if (FindSimulator(simulator) != null) return simulator;
+            }
             var exact = ParameterDescriptionContext.TryCreateWithBuild(firmware, banner, version, reportedBuild);
             if (exact != null || reportedBuild == null) return exact;
 
@@ -484,7 +569,31 @@ namespace MissionPlanner.Utilities
 
         public ParameterDescriptionSnapshot Bundled(ParameterDescriptionContext context)
         {
-            return ReadBundled(context, FindRelease(context));
+            return context?.SimulatorFirmwareType.HasValue == true
+                ? FindSimulator(context) : ReadBundled(context, FindRelease(context));
+        }
+
+        private static ParameterDescriptionSnapshot ReadSimulator(ParameterDescriptionContext context, XElement release)
+        {
+            if (release == null) return null;
+            var gitSha = (string)release.Attribute("gitSha");
+            var digest = (string)release.Attribute("sourceSha256");
+            var source = (string)release.Attribute("sourceUrl");
+            if ((string)release.Attribute("sourceKind") != "simulator-from-source" ||
+                !Regex.IsMatch(gitSha ?? "", "^[0-9a-f]{40}$") ||
+                source != "https://github.com/ArduPilot/ardupilot/tree/" + gitSha ||
+                !Regex.IsMatch(digest ?? "", "^[0-9a-f]{64}$") ||
+                !Regex.IsMatch((string)release.Attribute("inputClosureSha256") ?? "", "^[0-9a-f]{64}$"))
+                throw new InvalidDataException("Invalid simulator metadata identity.");
+
+            var snapshot = ParameterDescriptionSnapshot.Parse(release.Element("paramfile"), Enumerable.Empty<XComment>(),
+                context, context.VehicleName, false, digest, gitSha);
+            if (snapshot.GitSha != gitSha || !snapshot.MatchesReportedBuild)
+                throw new InvalidDataException("Simulator metadata does not match the reported build.");
+            snapshot.SourceUri = new Uri(source);
+            snapshot.Origin = "simulator-from-source";
+            snapshot.SourceTranslations = new ParameterDescriptionCatalog(release.Element("parameterTranslations"));
+            return snapshot;
         }
 
         private static ParameterDescriptionSnapshot ReadBundled(ParameterDescriptionContext context, XElement release)
@@ -525,6 +634,7 @@ namespace MissionPlanner.Utilities
         public async Task<ParameterDescriptionSnapshot> LoadAsync(ParameterDescriptionContext context)
         {
             if (context == null) return null;
+            if (context.SimulatorFirmwareType.HasValue) return FindSimulator(context);
             var release = FindRelease(context);
             if ((string)release?.Attribute("sourceKind") == "reconstructed") return ReadBundled(context, release);
             await gate.WaitAsync().ConfigureAwait(false);
