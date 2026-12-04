@@ -4776,6 +4776,69 @@ internal static class Program
         }
     }
 
+    private static void CheckPx4SharedParameterSets()
+    {
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        const uint version = 0x011002ffu;
+        var build = Convert.FromHexString("000000fc5f45f054");
+        var catalog = Px4ParameterDescriptionCatalog.LoadBundled();
+        foreach (var board in new[]
+        {
+            (Target: "cubepilot_cubeorange_default", Product: (ushort)0x1016, Crc: 0x4b8ac417u, OtherCrc: 0xa6c32c73u),
+            (Target: "cubepilot_cubeorangeplus_default", Product: (ushort)0x1058, Crc: 0xa6c32c73u, OtherCrc: 0x4b8ac417u)
+        })
+        {
+            var release = catalog.Identify(version, build, 0x2dae, board.Product, board.Product, uri, board.Crc);
+            Check(release?.Key.StartsWith("v1.16.2/" + board.Target + "/", StringComparison.Ordinal) == true &&
+                catalog.Identify(version, build, 0x2dae, board.Product, board.Product, uri, board.OtherCrc) == null,
+                "shared Cube records do not share either board's component identity");
+            var channel = release.Present("PCA9685_FAIL16", true);
+            Check(channel.SearchText.Contains("PCA9685_FUNC16") && channel.Options == "-1 2200" &&
+                channel.Source.Contains("/releases/download/v1.16.2/" + board.Target + ".px4"),
+                "shared notes retain the original choices and the matched board's own source");
+        }
+
+        var earlyBuild = Convert.FromHexString("000000579153a36e");
+        var early = catalog.Identify(0x011000ffu, earlyBuild, 12677, 53, 53, uri, 2464412558u);
+        var later = catalog.Identify(version, build, 12677, 53, 53, uri, 2464412558u);
+        var earlyNote = early?.Present("SDLOG_BOOT_BAT", true);
+        var laterNote = later?.Present("SDLOG_BOOT_BAT", true);
+        Check(earlyNote != null && laterNote != null && earlyNote.Description == laterNote.Description &&
+            earlyNote.Source.Contains("/releases/download/v1.16.0/") &&
+            laterNote.Source.Contains("/releases/download/v1.16.2/") &&
+            catalog.Identify(version, earlyBuild, 12677, 53, 53, uri, 2464412558u) == null,
+            "shared modern sets retain separate version, build and download source");
+
+        var legacy = catalog.IdentifyLegacy(0x010802ffu, Convert.FromHexString("3d127752cdba3bf1"), 9900, 50, 50);
+        Check(legacy?.Present("SENS_BARO_QNH", true)?.Units == "hPa" && legacy.Key.StartsWith("v1.8.2/"),
+            "legacy wire identity can read a shared set without using the modern matcher");
+
+        using var stream = typeof(Px4ParameterDescriptionCatalog).Assembly.GetManifestResourceStream(
+            "MissionPlanner.Utilities.ParameterDescriptions.px4.xml");
+        using var gzip = new System.IO.Compression.GZipStream(stream, System.IO.Compression.CompressionMode.Decompress);
+        var bundled = XDocument.Load(gzip).Root;
+        var alias = bundled.Elements("release").Single(release =>
+            (string)release.Attribute("tag") == "v1.16.2" &&
+            (string)release.Attribute("target") == "cubepilot_cubeorangeplus_default");
+        var reference = (string)alias.Attribute("parametersRef");
+        var records = bundled.Element("parameterSets").Elements("parameterSet").Single(set => (string)set.Attribute("id") == reference);
+        var damaged = new XElement(records);
+        damaged.Element("param").Element("chinese").Value = "changed";
+        foreach (var pool in new[]
+        {
+            new XElement("parameterSets"),
+            new XElement("parameterSets", records, records),
+            new XElement("parameterSets", damaged)
+        })
+        {
+            var document = new XElement(bundled.Name, alias, pool);
+            var altered = new Px4ParameterDescriptionCatalog(Encoding.UTF8.GetBytes(document.ToString(SaveOptions.DisableFormatting)));
+            Check(altered.Identify(version, build, 0x2dae, 0x1058, 0x1058, uri, 0xa6c32c73u) == null,
+                "missing, duplicate or modified shared records fall back to original help");
+        }
+    }
+
+
     private static void CheckPx4Official1150Help()
     {
         const string uri = "mftp://etc/extras/component_general.json.xz";
@@ -4980,6 +5043,7 @@ internal static class Program
             CheckPx4AuterionDefaultBoard();
             CheckPx4AdditionalSensorDescriptions();
             CheckPx4Cube117Descriptions();
+            CheckPx4SharedParameterSets();
             Console.WriteLine("PX4 exact default boards: " + assertions + " assertions passed.");
             return;
         }
@@ -5079,6 +5143,7 @@ internal static class Program
         CheckPx4AuterionDefaultBoard();
         CheckPx4AdditionalSensorDescriptions();
         CheckPx4Cube117Descriptions();
+        CheckPx4SharedParameterSets();
         await CheckSimulatorParameterHelp();
         CheckLegacyPx4StockParameterHelp();
         await CheckOfficial470DisplayHelp(bundled, catalog, bundle, null);
