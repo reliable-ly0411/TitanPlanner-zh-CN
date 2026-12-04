@@ -4644,11 +4644,13 @@ internal static class Program
         foreach (var board in new[]
         {
             (Tag: "v1.18.0", Target: "cubepilot_cubeorange_default", Version: 0x011200ffu, Build: build118,
-                Vendor: (ushort)0x2dae, Product: (ushort)0x1016, Crc: 0x46c89fabu, Held: "MIS_COMMAND_TOUT"),
+                Vendor: (ushort)0x2dae, Product: (ushort)0x1016, Crc: 0x46c89fabu, RejectedBoard: 140u, Held: "MIS_COMMAND_TOUT"),
+            (Tag: "v1.18.0", Target: "cubepilot_cubeorangeplus_default", Version: 0x011200ffu, Build: build118,
+                Vendor: (ushort)0x2dae, Product: (ushort)0x1058, Crc: 0x3b1c65eau, RejectedBoard: 1063u, Held: "MIS_COMMAND_TOUT"),
             (Tag: "v1.18.0", Target: "px4_fmu-v5_default", Version: 0x011200ffu, Build: build118,
-                Vendor: (ushort)0x26ac, Product: (ushort)50, Crc: 0x6fb8f9b7u, Held: "MIS_COMMAND_TOUT"),
+                Vendor: (ushort)0x26ac, Product: (ushort)50, Crc: 0x6fb8f9b7u, RejectedBoard: 140u, Held: "MIS_COMMAND_TOUT"),
             (Tag: "v1.15.0", Target: "cubepilot_cubeorange_default", Version: 0x010f00ffu, Build: build115,
-                Vendor: (ushort)0x2dae, Product: (ushort)0x1016, Crc: 0x08be6ca3u, Held: "uavcan.pubp-pres")
+                Vendor: (ushort)0x2dae, Product: (ushort)0x1016, Crc: 0x08be6ca3u, RejectedBoard: 140u, Held: "uavcan.pubp-pres")
         })
         {
             var release = catalog.Identify(board.Version, board.Build, board.Vendor, board.Product, board.Product, uri, board.Crc);
@@ -4670,7 +4672,7 @@ internal static class Program
             if (board.Product == 50)
                 Check(release.Present("PWM_AUX_FAIL9", true) == null,
                     "FMUv5 Capture 1 help with a different output reference uses the English path");
-            Check(catalog.Identify(board.Version, board.Build, board.Vendor, board.Product, 140, uri, board.Crc) == null,
+            Check(catalog.Identify(board.Version, board.Build, board.Vendor, board.Product, board.RejectedBoard, uri, board.Crc) == null,
                 "the flash package board number cannot authorize enhanced Chinese");
             var otherBuild = (byte[])board.Build.Clone();
             otherBuild[7] ^= 1;
