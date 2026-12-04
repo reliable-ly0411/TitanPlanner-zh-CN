@@ -320,7 +320,20 @@ namespace MissionPlanner.Utilities
             // This parsed tree is ours. Keep audit English in the resource, while display English
             // comes from the PDEF snapshot. Do not change a caller's shared XElement tree.
             if (catalog?.Name == "parameterTranslations")
+            {
                 catalog.Elements("translation").Elements("english").Remove();
+                // Reuse equal fingerprint strings only within this owned tree.
+                var fingerprints = new Dictionary<string, string>(StringComparer.Ordinal);
+                foreach (var attribute in catalog.Elements("translation").Attributes()
+                    .Where(a => a.Name == "englishSha256" || a.Name == "recordSha256"))
+                {
+                    string shared;
+                    if (fingerprints.TryGetValue(attribute.Value, out shared))
+                        attribute.Value = shared;
+                    else
+                        fingerprints.Add(attribute.Value, attribute.Value);
+                }
+            }
             return catalog;
         }
 

@@ -5037,6 +5037,61 @@ internal static class Program
         Check(source.ToString(SaveOptions.DisableFormatting) == original
             && source.Descendants("english").Single().Value == "Audit-only text",
             "constructing and reading runtime catalogs leaves the caller's complete audit tree intact");
+        CheckRuntimeCatalogFingerprintSharing();
+    }
+
+    private static XElement RuntimeCatalogRoot(ParameterDescriptionCatalog catalog)
+    {
+        var entries = (Dictionary<string, XElement[]>)typeof(ParameterDescriptionCatalog)
+            .GetField("translations", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(catalog);
+        return entries.Values.First()[0].Parent;
+    }
+
+    private static void CheckRuntimeCatalogFingerprintSharing()
+    {
+        var englishSha = new string('a', 64);
+        var recordSha = new string('b', 64);
+        Func<string, string, bool, XElement> note = (family, version, upper) =>
+            new XElement("translation", new XAttribute("family", family),
+                new XAttribute("parameter", "SAMPLE_INTERVAL"), new XAttribute("field", "Description"),
+                new XAttribute("versions", version),
+                new XAttribute("englishSha256", upper ? englishSha.ToUpperInvariant() : englishSha),
+                new XAttribute("recordSha256", upper ? recordSha.ToUpperInvariant() : recordSha),
+                new XElement("english", "Audit text"), new XElement("chinese", "传感器采样间隔"));
+        var xml = Bytes(new XElement("parameterTranslations",
+            note("Plane", "4.6.0", false), note("Plane", "4.5.7", false),
+            note("Plane", "4.4.4", true), note("Copter", "4.6.0", false)).ToString());
+        var originalBytes = (byte[])xml.Clone();
+        var shared = XElement.Parse(Encoding.UTF8.GetString(xml));
+        var sharedText = shared.ToString(SaveOptions.DisableFormatting);
+        var originalAttributes = shared.Elements().Attributes().Select(a => a.Value).ToArray();
+        var sharedCatalog = new ParameterDescriptionCatalog(shared);
+        var owned = RuntimeCatalogRoot(new ParameterDescriptionCatalog(xml));
+        var entries = owned.Elements("translation").ToArray();
+        Check(new[] { "englishSha256", "recordSha256" }.All(name =>
+            ReferenceEquals(entries[0].Attribute(name).Value, entries[1].Attribute(name).Value)
+            && ReferenceEquals(entries[0].Attribute(name).Value, entries[3].Attribute(name).Value)),
+            "owned runtime tree reuses equal full fingerprint strings across records and families");
+        Check(new[] { "englishSha256", "recordSha256" }.All(name =>
+            !ReferenceEquals(entries[0].Attribute(name).Value, entries[2].Attribute(name).Value)
+            && entries[0].Attribute(name).Value != entries[2].Attribute(name).Value),
+            "fingerprint sharing uses ordinal equality without case folding");
+        var expected = XElement.Parse(Encoding.UTF8.GetString(xml), LoadOptions.PreserveWhitespace);
+        expected.Elements("translation").Elements("english").Remove();
+        Check(XNode.DeepEquals(owned, expected),
+            "fingerprint reuse preserves every runtime field, identity, record and child order");
+        Check(xml.SequenceEqual(originalBytes), "fingerprint reuse leaves source bytes intact");
+        var afterAttributes = shared.Elements().Attributes().Select(a => a.Value).ToArray();
+        Check(ReferenceEquals(RuntimeCatalogRoot(sharedCatalog), shared)
+            && shared.ToString(SaveOptions.DisableFormatting) == sharedText
+            && originalAttributes.Zip(afterAttributes, ReferenceEquals).All(equal => equal)
+            && !ReferenceEquals(shared.Elements().First().Attribute("englishSha256").Value,
+                shared.Elements().Skip(1).First().Attribute("englishSha256").Value),
+            "shared XElement constructor retains caller nodes and individual string references");
+        var second = RuntimeCatalogRoot(new ParameterDescriptionCatalog(xml)).Elements().First();
+        Check(new[] { "englishSha256", "recordSha256" }.All(name =>
+            !ReferenceEquals(entries[0].Attribute(name).Value, second.Attribute(name).Value)),
+            "fingerprint sharing is local to one construction, not a global intern pool");
     }
 
     private static void CheckChineseCatalogTail()
