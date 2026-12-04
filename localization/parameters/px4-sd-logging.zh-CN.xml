@@ -35628,6 +35628,57 @@ Set to 0 do disable this threshold.
 1: Enabled
 2: Enabled in VTOL MC mode, listen to request from system in FW mode</options>
     </param>
+    <param name="PASSTHRU_EN" recordSha256="5e1b121b40aed549d1b51f5535878fd6ec9e316ee1ea9f049d5b7832a2eaba54" units="">
+      <english>When enabled, the serial passthrough mode is active and the
+normal motor output drivers (dshot, pwm_out) are not started
+at boot.
+
+</english>
+      <chinese>启用串口直通模式。启用时，启动过程中不会加载常规电机输出驱动（dshot、pwm_out）。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="PPS_CAP_ENABLE" recordSha256="b958710bfab3652a60e653946bd3e725bd23761849e43569d585f175583e118a" units="">
+      <english>Enables the PPS capture module to refine the GPS time from pulses detected on a PWM pin configured as "PPS Input".
+</english>
+      <chinese>启用 PPS 脉冲捕获模块。它利用配置为“PPS Input”的 PWM 引脚检测到的脉冲，提高 GPS 时间估计的精度。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="PPS_CAP_GPS_ID" recordSha256="6e6792a72a16b892abd8e17ac7e3c31bfb7d36e1a05420f7b55daec4a17a3f16" units="">
+      <english>Device ID of the GPS receiver that emits the PPS signal captured on the
+configured PWM input pin. When set to 0 (default), the first available
+GPS instance is used.
+
+The device ID can be obtained from the sensor_gps publication
+(e.g. via listener sensor_gps).
+
+</english>
+      <chinese>发出 PPS 信号的 GPS 接收机设备 ID。该信号由配置的 PWM 输入引脚捕获。设为 0（默认）时使用第一个可用的 GPS 实例。设备 ID 可从 sensor_gps 话题读取，例如使用 listener sensor_gps。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="RPM_CAP_ENABLE" recordSha256="e747bcb84071fecdd151c4eb2087a3788196b94f18800eb4da8d487200424f47" units="">
+      <english>Enables the RPM capture module to estimate RPM from pulses detected on a PWM pin configured as "RPM Input".
+</english>
+      <chinese>启用转速捕获模块。它根据配置为“RPM Input”的 PWM 引脚检测到的脉冲估算转速。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="RPM_PULS_PER_REV" recordSha256="b09e5a4a1d07c73ce1ec839384e6d341c6cb1f3ce993291c88187f0e519a97e2" units="">
+      <english>Number of voltage pulses per one rotor revolution on the capturing pin.
+</english>
+      <chinese>转子每转一周时，捕获引脚收到的电压脉冲数。</chinese>
+      <options>1 50</options>
+    </param>
+    <param name="SENS_EN_AUAVX" recordSha256="6a80941cb3792bca8a8d26d0897b4b6075659da4e6cae1e28c7fbc96dafaef18" units="">
+      <english>Amphenol AUAV differential / absolute pressure sensor (external I2C)</english>
+      <chinese>配置通过外部 I²C 连接的 Amphenol AUAV 差压或绝压传感器。</chinese>
+      <options>0: Sensor disabled, when explicitly started treated as AUAV L05D
+1: AUAV L05D
+2: AUAV L10D
+3: AUAV L30D
+4: AUAV L60D</options>
+    </param>
   </release>
   <release tag="v1.18.0" git="935addf1d6bec6e955b155494a52e7eb4b750eb3" target="px4_fmu-v6x_default" versionCode="17957119" vendorId="12677" productId="53" boardVersion="53" generalCrc="3085213349" parameterCrc="3710241865" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/px4_fmu-v6x_default.px4" metadataSha256="78179f55e5adf8645061cf8f828d72bf832bfff7ea18dfe21158990c1ff19bdf">
     <param name="SDLOG_BACKEND" recordSha256="3177a780ef8d937696d8d26369880d4353481e2350017971848643ac470195fd" units="">
@@ -455036,6 +455087,99 @@ Set to 0 do disable this threshold.
 1: Enabled
 2: Enabled in VTOL MC mode, listen to request from system in FW mode</options>
     </param>
+    <param name="IMU_GYRO_FFT_EN" recordSha256="656468a4201300a502dbb949b3a0ac4eb732e0b9baba4893d0932176114c8a92" units="">
+      <english>IMU gyro FFT enable</english>
+      <chinese>启用 IMU 陀螺仪的快速傅里叶变换（FFT）分析。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="IMU_GYRO_FFT_MAX" recordSha256="41bd83f24ba986cf291670c88027319c81832fa455c2332df7f9344165004f71" units="Hz">
+      <english>IMU gyro FFT maximum frequency</english>
+      <chinese>IMU 陀螺仪 FFT 分析中用于峰值检测的最高频率。</chinese>
+      <options>1.0 1000.0</options>
+    </param>
+    <param name="IMU_GYRO_FFT_MIN" recordSha256="335c3a5a4e2948cd01f752f6db9118d1216a3af4b06c92f497b6d3e7e41dd966" units="Hz">
+      <english>IMU gyro FFT minimum frequency</english>
+      <chinese>IMU 陀螺仪 FFT 分析中用于峰值检测的最低频率。</chinese>
+      <options>1.0 1000.0</options>
+    </param>
+    <param name="IMU_GYRO_FFT_SNR" recordSha256="d59a2e7afd2e6b6216e097e2c5a49568587170280525019db155f0886dd01d59" units="">
+      <english>IMU gyro FFT SNR</english>
+      <chinese>IMU 陀螺仪 FFT 的信噪比阈值。</chinese>
+      <options>1.0 30.0</options>
+    </param>
+    <param name="PPS_CAP_ENABLE" recordSha256="b958710bfab3652a60e653946bd3e725bd23761849e43569d585f175583e118a" units="">
+      <english>Enables the PPS capture module to refine the GPS time from pulses detected on a PWM pin configured as "PPS Input".
+</english>
+      <chinese>启用 PPS 脉冲捕获模块。它利用配置为“PPS Input”的 PWM 引脚检测到的脉冲，提高 GPS 时间估计的精度。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="PPS_CAP_GPS_ID" recordSha256="6e6792a72a16b892abd8e17ac7e3c31bfb7d36e1a05420f7b55daec4a17a3f16" units="">
+      <english>Device ID of the GPS receiver that emits the PPS signal captured on the
+configured PWM input pin. When set to 0 (default), the first available
+GPS instance is used.
+
+The device ID can be obtained from the sensor_gps publication
+(e.g. via listener sensor_gps).
+
+</english>
+      <chinese>发出 PPS 信号的 GPS 接收机设备 ID。该信号由配置的 PWM 输入引脚捕获。设为 0（默认）时使用第一个可用的 GPS 实例。设备 ID 可从 sensor_gps 话题读取，例如使用 listener sensor_gps。</chinese>
+      <options>Min: 0</options>
+    </param>
+    <param name="SCH16T_ACC_FILT" recordSha256="b5611cb69c8219c83a5fb3f8d6d675ed9d1899baded5260f5ed7199f605dc069" units="">
+      <english>Accel filter settings</english>
+      <chinese>SCH16T 加速度计滤波设置。</chinese>
+      <options>0: 13 Hz
+1: 30 Hz
+2: 68 Hz
+3: 235 Hz
+4: 280 Hz
+5: 370 Hz
+6: No filter</options>
+    </param>
+    <param name="SCH16T_DECIM" recordSha256="ebdab2da8a3406d3869caa8cd8c24ce4671e00ee65a6e03a0bcca502462cd07e" units="">
+      <english>Gyro and Accel decimation settings</english>
+      <chinese>SCH16T 陀螺仪与加速度计的降采样设置。</chinese>
+      <options>0: None
+1: 5900 Hz
+2: 2950 Hz
+3: 1475 Hz
+4: 738 Hz</options>
+    </param>
+    <param name="SCH16T_GYRO_FILT" recordSha256="0ea97cc72f7258de1116eaf8107b4f534dd6c8b7f6dadd42f62df076901729ae" units="">
+      <english>Gyro filter settings</english>
+      <chinese>SCH16T 陀螺仪滤波设置。</chinese>
+      <options>0: 13 Hz
+1: 30 Hz
+2: 68 Hz
+3: 235 Hz
+4: 280 Hz
+5: 370 Hz
+6: No filter</options>
+    </param>
+    <param name="SENS_EN_ADIS165X" recordSha256="16f7a4f9c1b15eefde3aa89be4ae1aabdd1d512f202b5486c1bb40175c9ec10a" units="">
+      <english>Analog Devices ADIS16507 IMU (external SPI)</english>
+      <chinese>启用通过外部 SPI 连接的 Analog Devices ADIS16507 惯性测量单元。</chinese>
+      <options>0: Disabled
+1: Enabled</options>
+    </param>
+    <param name="SENS_EN_AUAVX" recordSha256="6a80941cb3792bca8a8d26d0897b4b6075659da4e6cae1e28c7fbc96dafaef18" units="">
+      <english>Amphenol AUAV differential / absolute pressure sensor (external I2C)</english>
+      <chinese>配置通过外部 I²C 连接的 Amphenol AUAV 差压或绝压传感器。</chinese>
+      <options>0: Sensor disabled, when explicitly started treated as AUAV L05D
+1: AUAV L05D
+2: AUAV L10D
+3: AUAV L30D
+4: AUAV L60D</options>
+    </param>
+    <param name="SENS_EN_SCH16T" recordSha256="fcb32e2b405162a5f5b9aa31fb82baaaf763348e3c5b3561a2fb203ed4b340b1" units="">
+      <english>Murata SCH16T IMU (external SPI)</english>
+      <chinese>启用通过外部 SPI 连接的 Murata SCH16T 惯性测量单元。</chinese>
+      <options>0 1
+0: Disabled
+1: Enabled</options>
+    </param>
   </release>
   <release tag="v1.18.0" git="935addf1d6bec6e955b155494a52e7eb4b750eb3" target="cuav_fmu-v6x_default" versionCode="17957119" vendorId="12643" productId="76" boardVersion="76" generalCrc="308321868" parameterCrc="3915019885" sourceUrl="https://github.com/PX4/PX4-Autopilot/releases/download/v1.18.0/cuav_fmu-v6x_default.px4" metadataSha256="e84b5d2f17970b263d0fa2b973e47e6a49fa9f3504dc50f8ce465b8df81eb63f">
     <param name="ADSB_CALLSIGN_1" recordSha256="01c5a20cd698908ec77fb3ddbfe611fbe33dad16de69057406278295afebf8d6" units="">
@@ -473736,6 +473880,12 @@ Set to 0 do disable this threshold.
 0: Disabled
 1: Enabled
 2: Enabled in VTOL MC mode, listen to request from system in FW mode</options>
+    </param>
+    <param name="PWM_VOLT_SEL" recordSha256="f080f306955a2ebb68f4d7b3ed33f0f6bb50d39d046fe8ab26b48d7ecd293a0e" units="">
+      <english>Control PWM output voltage</english>
+      <chinese>选择 PWM 输出信号电压。</chinese>
+      <options>0: 3.3V
+1: 5.0V</options>
     </param>
   </release>
 </px4ParameterDescriptions>
