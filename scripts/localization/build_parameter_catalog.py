@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 # Match ParameterDescriptionSnapshot.MaxFormalBundleCharacters in the application.
 MAX_FORMAL_BUNDLE_CHARACTERS = 160 * 1024 * 1024
 FORMAL_BUNDLE_PATH = ROOT / 'localization/parameters/official-first-batch.xml.gz'
+PX4_AUDIT_PATH = ROOT / 'localization/parameters/px4-sd-logging.zh-CN.xml.gz'
 
 
 def sha(text):
@@ -147,9 +148,8 @@ def read_formal_bundle(path=FORMAL_BUNDLE_PATH):
     return ET.fromstring(data)
 
 
-def write_formal_bundle(data, path=FORMAL_BUNDLE_PATH):
-    """Store the exact XML with a fixed timestamp and no embedded filename."""
-    check_formal_bundle_size(data)
+def write_reproducible_gzip(data, path):
+    """Store the exact bytes with a fixed timestamp, header and no embedded filename."""
     temporary = None
     try:
         with NamedTemporaryFile(dir=path.parent, delete=False) as output:
@@ -162,6 +162,11 @@ def write_formal_bundle(data, path=FORMAL_BUNDLE_PATH):
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)
+
+
+def write_formal_bundle(data, path=FORMAL_BUNDLE_PATH):
+    check_formal_bundle_size(data)
+    write_reproducible_gzip(data, path)
 
 
 def resource(catalog, bundle):
@@ -219,7 +224,16 @@ def main():
     action.add_argument('--check', action='store_true')
     action.add_argument('--pack-formal-bundle', type=Path, metavar='XML',
                         help='Pack the official bundle XML byte-for-byte into the tracked gzip')
+    action.add_argument('--pack-px4-audit', type=Path, metavar='XML',
+                        help='Pack the PX4 audit XML byte-for-byte into the tracked gzip')
     args = parser.parse_args()
+    if args.pack_px4_audit is not None:
+        data = args.pack_px4_audit.read_bytes()
+        if ET.fromstring(data).tag != 'px4ParameterDescriptions':
+            parser.error('expected a px4ParameterDescriptions XML document')
+        write_reproducible_gzip(data, PX4_AUDIT_PATH)
+        print('Packed PX4 parameter audit input')
+        return
     if args.pack_formal_bundle is not None:
         data = args.pack_formal_bundle.read_bytes()
         check_formal_bundle_size(data)

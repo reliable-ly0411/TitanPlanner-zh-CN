@@ -6,3 +6,4 @@ MotorFrames/*.svg -text
 
 # Preserve the deterministic gzip stream across checkout platforms.
 localization/parameters/official-first-batch.xml.gz binary
+localization/parameters/px4-sd-logging.zh-CN.xml.gz binary
