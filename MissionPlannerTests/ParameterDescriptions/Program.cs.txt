@@ -4813,10 +4813,13 @@ internal static class Program
         Check(legacy?.Present("SENS_BARO_QNH", true)?.Units == "hPa" && legacy.Key.StartsWith("v1.8.2/"),
             "legacy wire identity can read a shared set without using the modern matcher");
 
-        using var stream = typeof(Px4ParameterDescriptionCatalog).Assembly.GetManifestResourceStream(
-            "MissionPlanner.Utilities.ParameterDescriptions.px4.xml");
-        using var gzip = new System.IO.Compression.GZipStream(stream, System.IO.Compression.CompressionMode.Decompress);
-        var bundled = XDocument.Load(gzip).Root;
+        XElement bundled;
+        using (var stream = typeof(Px4ParameterDescriptionCatalog).Assembly.GetManifestResourceStream(
+            "MissionPlanner.Utilities.ParameterDescriptions.px4.xml"))
+        using (var gzip = new System.IO.Compression.GZipStream(stream, System.IO.Compression.CompressionMode.Decompress))
+        {
+            bundled = XDocument.Load(gzip).Root;
+        }
         var alias = bundled.Elements("release").Single(release =>
             (string)release.Attribute("tag") == "v1.16.2" &&
             (string)release.Attribute("target") == "cubepilot_cubeorangeplus_default");
