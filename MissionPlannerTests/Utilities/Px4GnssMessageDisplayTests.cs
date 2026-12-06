@@ -2254,12 +2254,15 @@ namespace MissionPlannerTests.Utilities
 
         [TestMethod]
         [DoNotParallelize]
-        public void Px4GroundStationLinkDiagnosticsAreExactAndReplayOnly() =>
+        public void Px4GroundStationLinkDiagnosticsHaveSeparateDisplayAndSpeechScopes() =>
             AssertPx4ReplayNotices(new (string Raw, MAV_SEVERITY Level, string Chinese)[]
             {
                 ("Preflight Fail: No connection to the GCS", MAV_SEVERITY.WARNING, "预检失败：未连接到地面站"),
                 ("Connection to ground station lost\t", MAV_SEVERITY.INFO, "与地面站的连接已断开"),
                 ("GCS connection regained\t", MAV_SEVERITY.INFO, "地面站连接已恢复"),
+            }, expectedSpeech: new[]
+            {
+                "预检失败：未连接到地面站", "Connection to ground station lost\t", "GCS connection regained\t",
             });
 
         [TestMethod]
@@ -2283,7 +2286,7 @@ namespace MissionPlannerTests.Utilities
 
         [TestMethod]
         [DoNotParallelize]
-        public void Px4DistanceSensorDiagnosticsUseVerifiedVersionsReplayOnly()
+        public void Px4DistanceSensorDiagnosticsUseVerifiedVersionsForSpeechAndReplayDisplay()
         {
             var notices = new (string Raw, MAV_SEVERITY Level, string Chinese)[]
             {
@@ -2292,7 +2295,8 @@ namespace MissionPlannerTests.Utilities
                 ("Preflight Fail: Distance Sensor 3 missing", MAV_SEVERITY.CRITICAL, "预检失败：缺少测距传感器 3"),
                 ("Preflight Fail: No valid distance sensor 0 data", MAV_SEVERITY.CRITICAL, "预检失败：测距传感器 0 无有效数据"),
             };
-            AssertPx4ReplayNotices(notices, nonReplayType: MAV_TYPE.QUADROTOR);
+            AssertPx4ReplayNotices(notices, nonReplayType: MAV_TYPE.QUADROTOR,
+                expectedSpeech: notices.Select(n => n.Chinese).ToArray());
 
             using (var replay = new Replay())
             {
@@ -2655,7 +2659,7 @@ namespace MissionPlannerTests.Utilities
         }
 
         private static void AssertPx4ReplayNotices((string Raw, MAV_SEVERITY Level, string Chinese)[] notices,
-            MAV_TYPE nonReplayType = MAV_TYPE.TRICOPTER, MAV_TYPE[] replayTypes = null)
+            MAV_TYPE nonReplayType = MAV_TYPE.TRICOPTER, MAV_TYPE[] replayTypes = null, string[] expectedSpeech = null)
         {
             var releases = new[]
             {
@@ -2784,7 +2788,7 @@ namespace MissionPlannerTests.Utilities
                     replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: exact.Version, hash: exact.Hash);
                     for (int i = 0; i < notices.Length; i++)
                         replay.CompleteStatusText(notices[i].Raw, notices[i].Level, (ushort)(2230 + i));
-                    CollectionAssert.AreEqual(notices.Select(n => n.Raw).ToArray(), speaker.Accepted);
+                    CollectionAssert.AreEqual(expectedSpeech ?? notices.Select(n => n.Raw).ToArray(), speaker.Accepted);
                 }
             }
             finally
@@ -3738,6 +3742,108 @@ namespace MissionPlannerTests.Utilities
                     Assert.AreEqual(count + 2, speaker.Accepted.Count);
                     replay.Status(longCrash.Substring(0, 50), MAV_SEVERITY.CRITICAL, 81);
                     Assert.AreEqual("预检失败：SD 卡上有崩溃转储，飞行器需要检修", speaker.Accepted.Last());
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                Settings.config = previousSettings;
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void Px4SensorAndLinkSpeechMatchesBuildSeverityAndVehicle()
+        {
+            const string oldAirspeed = "Preflight Fail: Airspeed too high - check airspeed calibration";
+            const string newAirspeed = "Preflight Fail: Airspeed too high";
+            const string oldDistance = "Preflight Fail: no valid data from distance sensor 9";
+            const string newDistance = "Preflight Fail: No valid distance sensor 9 data";
+            const string oldLink = "Preflight Fail: No connection to the ground control station\t";
+            const string newLink = "Preflight Fail: No connection to the GCS";
+            const string jamming = "GPS jamming detected\t";
+            const string fusion = "GNSS data fusion started\t";
+            var speaker = new SpeechQueue();
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var previousSettings = Settings.config;
+            try
+            {
+                MAVLinkInterface.Speech = speaker;
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                Settings.Instance["speechenable"] = "True";
+                Settings.Instance["severity"] = "4";
+
+                foreach (var (version, hash) in ModernPx4SpeechBuilds)
+                foreach (var vehicle in new[] { MAV_TYPE.QUADROTOR, MAV_TYPE.FIXED_WING, MAV_TYPE.VTOL_TILTROTOR })
+                using (var replay = new Replay())
+                {
+                    var settings = Settings.Instance;
+                    const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+                    const MAV_SEVERITY warning = MAV_SEVERITY.WARNING;
+                    bool modern = version >= 0x01110000;
+                    bool estimatorVehicle = vehicle == MAV_TYPE.QUADROTOR;
+                    bool airspeedVehicle = !estimatorVehicle;
+                    bool standardHealthVehicle = vehicle != MAV_TYPE.VTOL_TILTROTOR;
+                    var cases = new[]
+                    {
+                        ("Preflight Fail: Compasses 180° inconsistent", critical,
+                            standardHealthVehicle ? "预检失败：罗盘读数相差 180°" : null),
+                        ("Preflight Fail: Found 1 compass (required: 2)", critical,
+                            standardHealthVehicle ? "预检失败：找到 1 个罗盘，需要 2 个" : null),
+                        ("Preflight Fail: Found 3 compass (required: 2)", critical, null),
+                        ("Preflight Fail: Gyro 3 inconsistent - check cal", critical,
+                            standardHealthVehicle ? "预检失败：陀螺仪 3 读数不一致，请检查校准" : null),
+                        ("Preflight Fail: Gyro 4 inconsistent - check cal", critical, null),
+                        (oldDistance, critical, standardHealthVehicle && !modern ? "预检失败：测距传感器 9 无有效数据" : null),
+                        (newDistance, critical, standardHealthVehicle && modern ? "预检失败：测距传感器 9 无有效数据" : null),
+                        ("Preflight Fail: barometer 3 missing", critical, standardHealthVehicle ? "预检失败：缺少气压计 3" : null),
+                        ("Preflight Fail: Landing gear switch set in UP position", critical,
+                            standardHealthVehicle ? "预检失败：起落架开关处于收起位置" : null),
+                        (oldAirspeed, critical, airspeedVehicle && !modern ? "预检失败：空速过高，请检查空速校准" : null),
+                        (newAirspeed, critical, airspeedVehicle && modern ? "预检失败：空速过高" : null),
+                        (oldLink, warning, standardHealthVehicle && !modern ? "预检失败：未连接地面站" : null),
+                        (newLink, warning, standardHealthVehicle && modern ? "预检失败：未连接到地面站" : null),
+                        ("Preflight Fail: No connection to the GCS", critical, null),
+                        ("Preflight Fail: RC ERROR: RC18_DZ > 500", critical,
+                            standardHealthVehicle && !modern ? "预检失败：遥控通道 RC18_DZ 大于 500" : null),
+                        ("Preflight Fail: RC ERROR: RC18_DZ > 499", critical, null),
+                        ("Preflight Fail: RC ERROR: RC1_MIN < 0", critical,
+                            standardHealthVehicle ? "预检失败：遥控器错误，RC1_MIN < 0" : null),
+                        ("Preflight Fail: RC ERROR: RC19_MIN < 0", critical, null),
+                        ("Preflight Fail: RC ERROR: RC1_TRIM < MIN (1090/1100)", critical,
+                            standardHealthVehicle ? "预检失败：遥控器错误，RC1_TRIM 低于 MIN（1090/1100）" : null),
+                        ("Preflight Fail: ekf2 missing data", critical,
+                            estimatorVehicle ? "飞行前检查失败：EKF2 缺少数据" : null),
+                        ("GPS reports critical jamming state\t", critical,
+                            estimatorVehicle && !modern ? "GPS 报告严重干扰" : null),
+                        (jamming, critical, estimatorVehicle && version == 0x011100ff ? "检测到 GPS 信号干扰" : null),
+                        (jamming, warning, estimatorVehicle && version == 0x011200ff ? "检测到 GPS 信号干扰" : null),
+                        ("GNSS signal jammed\t", critical, estimatorVehicle && version == 0x011200ff ? "GNSS 信号受到干扰" : null),
+                    };
+
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove(vehicle: vehicle, version: version, hash: BitConverter.GetBytes(hash));
+                    ushort id = 1;
+                    foreach (var (wire, severity, translation) in cases)
+                    {
+                        int before = speaker.Accepted.Count;
+                        replay.CompleteStatusText(wire, severity, id++);
+                        Assert.AreEqual(before + 1, speaker.Accepted.Count);
+                        Assert.AreEqual(translation ?? wire, speaker.Accepted.Last(), $"{version:X8}/{vehicle}/{severity}: {wire}");
+                        Assert.AreEqual(wire, replay.Receiver.MAV.cs.messages.Last().message);
+                        Assert.AreEqual(severity, replay.Receiver.MAV.cs.messageHighSeverity);
+                    }
+
+                    int count = speaker.Accepted.Count;
+                    replay.Status(fusion, MAV_SEVERITY.INFO, id++);
+                    Assert.AreEqual(count, speaker.Accepted.Count);
+                    settings["severity"] = "6";
+                    replay.Status(fusion, MAV_SEVERITY.INFO, id);
+                    Assert.AreEqual(count + 1, speaker.Accepted.Count);
+                    Assert.AreEqual(estimatorVehicle && version == 0x011100ff ? "GNSS 数据融合已开始" : fusion,
+                        speaker.Accepted.Last());
+                    settings["severity"] = "4";
                 }
             }
             finally
