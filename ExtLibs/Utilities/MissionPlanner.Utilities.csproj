@@ -25,9 +25,9 @@
     <EmbeddedResource Include="../../localization/parameters/official-first-batch.xml.gz"
                       LogicalName="MissionPlanner.Utilities.ParameterDescriptions.official.xml" WithCulture="false" />
     <_ParameterDescriptionXml Include="../../localization/parameters/zh-CN.xml"
-                              LogicalName="MissionPlanner.Utilities.ParameterDescriptions.zh-CN.xml" WithCulture="false" />
+                              LogicalName="MissionPlanner.Utilities.ParameterDescriptions.zh-CN.xml" WithCulture="false" OutputFileName="zh-CN.xml.gz" />
     <_ParameterDescriptionXml Include="../../localization/parameters/simulator-first-batch.xml"
-                              LogicalName="MissionPlanner.Utilities.ParameterDescriptions.simulator.xml" WithCulture="false" />
+                              LogicalName="MissionPlanner.Utilities.ParameterDescriptions.simulator.xml" WithCulture="false" OutputFileName="simulator-first-batch.xml.gz" />
   </ItemGroup>
 
   <ItemGroup>

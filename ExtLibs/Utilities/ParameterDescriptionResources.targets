@@ -127,6 +127,11 @@
     </Task>
   </UsingTask>
 
+  <Target Name="_ValidateParameterDescriptionResourceOutputs" BeforeTargets="_CompressParameterDescriptionResources">
+    <Error Condition="'%(_ParameterDescriptionXml.OutputFileName)' == ''"
+           Text="Parameter description resource '%(_ParameterDescriptionXml.Identity)' must set OutputFileName." />
+  </Target>
+
   <Target Name="_CompressParameterDescriptionResources"
           Inputs="@(_ParameterDescriptionXml);$(MSBuildThisFileFullPath)"
           Outputs="@(_ParameterDescriptionXml->'$(IntermediateOutputPath)parameter-descriptions/%(OutputFileName)')">

@@ -201,7 +201,10 @@ namespace MissionPlanner.Log
 
             try
             {
-                dataGridView1.CurrentCell = dataGridView1[1, line - 1];
+                if (MainV2.MONO)
+                    dataGridView1.CurrentCell = dataGridView1[1, line - 1];
+                else if (!SelectLogicalGridRow(line - 1, 1))
+                    CustomMessageBox.Show(UiText.Translate("Line Doesn't Exist"));
             }
             catch
             {
@@ -257,7 +260,15 @@ namespace MissionPlanner.Log
             //map
             splitContainerZgMap.Panel2Collapsed = true;
             //dg
+            windowsLogGridPrepared = false;
+            if (!MainV2.MONO)
+            {
+                gridSlice.Reset(0, null);
+                logicalSelection = -1;
+            }
             splitContainerButGrid.Panel2Collapsed = true;
+            if (!MainV2.MONO)
+                dataGridView1.Visible = false;
 
             this.LogBrowse_Resize(this,null);
 
@@ -454,6 +465,9 @@ namespace MissionPlanner.Log
             
 
             chk_datagrid.Checked = Settings.Instance.GetBoolean("LB_Grid", false);
+            // Loading another file can leave the checkbox unchanged while its panel was reset.
+            if (!MainV2.MONO && chk_datagrid.Checked && splitContainerButGrid.Panel2Collapsed)
+                chk_datagrid_CheckedChanged(chk_datagrid, EventArgs.Empty);
             chk_time.Checked = Settings.Instance.GetBoolean("LB_Time", true);
             CHK_map.Checked = Settings.Instance.GetBoolean("LB_Map", false);
             chk_errors.Checked = Settings.Instance.GetBoolean("LB_Error", true);
@@ -1261,6 +1275,7 @@ namespace MissionPlanner.Log
 
             // clear the filter on add
             logdatafilter.Clear();
+            if (!MainV2.MONO && gridSlice.IsFiltered) SetLogicalGridFilter(null);
 
             if (!isexpression)
             {
@@ -2866,6 +2881,20 @@ main()
 
             var dr = opt.ShowDialog(this);
 
+            if (!MainV2.MONO)
+            {
+                string selectedType = dr == DialogResult.OK ? opt.SelectedItem : null;
+                if (string.IsNullOrEmpty(selectedType)) SetLogicalGridFilter(null);
+                else
+                {
+                    string type = selectedType.ToUpper();
+                    var rows = logdata.GetEnumeratorType(type).Where(item => item.msgtype.ToUpper() == type)
+                        .Select(item => item.lineno).ToArray();
+                    SetLogicalGridFilter(rows);
+                }
+                return;
+            }
+
             // on not OK clear the filter
             if (dr != DialogResult.OK)
             {
@@ -2894,20 +2923,10 @@ main()
                     }
                 }
 
-                if (!MainV2.MONO)
-                {
-                    dataGridView1.Rows.Clear();
-                    dataGridView1.RowCount = logdatafilter.Count;
-                }
             }
             else
             {
                 logdatafilter.Clear();
-                if (!MainV2.MONO)
-                {
-                    dataGridView1.Rows.Clear();
-                    dataGridView1.RowCount = logdata.Count;
-                }
             }
 
             dataGridView1.Invalidate();
@@ -3218,18 +3237,72 @@ main()
             GC.Collect();
         }
 
+        private static void DecorateGridRow(ref DFLog.DFItem item)
+        {
+            if (item.msgtype == "EV")
+            {
+                try
+                {
+                    var temp = item.raw.ToList();
+                    temp.AddRange(new[] {"" + (DFLog.Log_Event) int.Parse(item["Id"])});
+
+                    item.raw = temp.ToArray();
+                }
+                catch
+                {
+                }
+            }
+            else if (item.msgtype == "ERR")
+            {
+                try
+                {
+                    var temp = item.raw.ToList();
+                    temp.AddRange(new[]
+                    {
+                        ((DFLog.LogErrorSubsystem) int.Parse(item["Subsys"].ToString())) +
+                        "-" +
+                        item["ECode"].ToString().Trim()
+                    });
+
+                    item.raw = temp.ToArray();
+                }
+                catch
+                {
+                }
+            }
+        }
+
+        private static object FormatGridCell(ref DFLog.DFItem item, int column)
+        {
+            if (column == 0)
+            {
+                return item.lineno;
+            }
+            else if (column == 1)
+            {
+                return item.time.ToString("yyyy-MM-dd HH:mm:ss.fff");
+            }
+            else if (item.items != null && column < item.items.Length + 2)
+            {
+                return item.items[column - 2];
+            }
+            else
+            {
+                return null;
+            }
+        }
+
         private void dataGridView1_CellValueNeeded(object sender, DataGridViewCellValueEventArgs e)
         {
             try
             {
-                if (e.RowIndex >= logdata.Count)
+                int sourceRow = GridSlotToSource(e.RowIndex);
+                if (logdata == null || sourceRow < 0 || sourceRow >= logdata.Count)
                     return;
 
-                //var item2 = logdata[e.RowIndex];
+                var item = logdata[(long)sourceRow];
 
-                var item = logdata[(long)e.RowIndex];// dflog.GetDFItemFromLine(item2, e.RowIndex);
-
-                if (logdatafilter.Count > 0)
+                if (MainV2.MONO && logdatafilter.Count > 0)
                 {
                     if (e.RowIndex > logdatafilter.Count)
                         return;
@@ -3237,54 +3310,8 @@ main()
                     item = (DFLog.DFItem)logdatafilter[e.RowIndex];
                 }
 
-                if (item.msgtype == "EV")
-                {
-                    try
-                    {
-                        var temp = item.raw.ToList();
-                        temp.AddRange(new[] {"" + (DFLog.Log_Event) int.Parse(item["Id"])});
-
-                        item.raw = temp.ToArray();
-                    }
-                    catch
-                    {
-                    }
-                } 
-                else if (item.msgtype == "ERR")
-                {
-                    try
-                    {
-                        var temp = item.raw.ToList();
-                        temp.AddRange(new[]
-                        {
-                            ((DFLog.LogErrorSubsystem) int.Parse(item["Subsys"].ToString())) +
-                            "-" +
-                            item["ECode"].ToString().Trim()
-                        });
-
-                        item.raw = temp.ToArray();
-                    }
-                    catch
-                    {
-                    }
-                }
-
-                if (e.ColumnIndex == 0)
-                {
-                    e.Value = item.lineno;
-                }
-                else if (e.ColumnIndex == 1)
-                {
-                    e.Value = item.time.ToString("yyyy-MM-dd HH:mm:ss.fff");
-                }
-                else if (item.items != null && e.ColumnIndex < item.items.Length + 2)
-                {
-                    e.Value = item.items[e.ColumnIndex - 2];
-                }
-                else
-                {
-                    e.Value = null;
-                }
+                DecorateGridRow(ref item);
+                e.Value = FormatGridCell(ref item, e.ColumnIndex);
             }
             catch
             {
@@ -3526,6 +3553,11 @@ main()
             {
                 try
                 {
+                    if (!MainV2.MONO)
+                    {
+                        SelectLogicalGridRow(gridSlice.SourceToView(SampleID), 1);
+                        return;
+                    }
                     scrollGrid(dataGridView1, SampleID);
                     dataGridView1.CurrentCell = dataGridView1.Rows[SampleID].Cells[1];
 
@@ -3541,11 +3573,9 @@ main()
 
         private void dataGridView1_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            int x = e.RowIndex;
-            if ((x >= 0) && (x < dataGridView1.Rows.Count))
-            {
-                GoToSample(x, true, true, false);
-            }
+            int source = GridSlotToSource(e.RowIndex);
+            if (logdata != null && source >= 0 && source < logdata.Count)
+                GoToSample(source, true, true, false);
         }
 
         private void chk_time_CheckedChanged(object sender, EventArgs e)
@@ -3610,6 +3640,11 @@ main()
             {
                 using (StreamWriter sw = new StreamWriter(sfd.OpenFile()))
                 {
+                    if (!MainV2.MONO)
+                    {
+                        ExportLogicalGrid(sw);
+                        return;
+                    }
                     foreach (DataGridViewRow row in dataGridView1.Rows)
                     {
                         StringBuilder sb = new StringBuilder();
@@ -3622,6 +3657,35 @@ main()
                         sw.WriteLine(sb.ToString());
                     }
                 }
+            }
+        }
+
+        private void ExportLogicalGrid(TextWriter writer)
+        {
+            // Preserve existing row/cell order and comma format; stream the full active view.
+            for (int view = 0; view < gridSlice.Count; view++)
+            {
+                int source = gridSlice.ViewToSource(view);
+                DFLog.DFItem item;
+                try
+                {
+                    item = logdata[(long)source];
+                    DecorateGridRow(ref item);
+                }
+                catch
+                {
+                    writer.WriteLine(new string(',', dataGridView1.ColumnCount));
+                    continue;
+                }
+                for (int col = 0; col < dataGridView1.ColumnCount; col++)
+                {
+                    object value = null;
+                    try { value = FormatGridCell(ref item, col); }
+                    catch { }
+                    writer.Write(Convert.ToString(value, dataGridView1.DefaultCellStyle.FormatProvider));
+                    writer.Write(',');
+                }
+                writer.WriteLine();
             }
         }
 
@@ -3656,8 +3720,262 @@ main()
             splitContainerZgGrid.Panel2.Invalidate();
         }
 
+        // A DataGridView row is only a slot. Source ordinals never enter DGV directly.
+        private sealed class LogGridSlice
+        {
+            internal const int Capacity = 32;
+            private int sourceCount;
+            private int[] sourceRows;
+            internal int Start { get; private set; }
+            internal int Count => sourceRows == null ? sourceCount : sourceRows.Length;
+            internal int WindowCount => Math.Min(Capacity, Math.Max(0, Count - Start));
+            internal bool IsFiltered => sourceRows != null;
+
+            internal void Reset(int count, int[] filter)
+            {
+                sourceCount = count;
+                sourceRows = filter;
+                Start = 0;
+            }
+
+            internal void Move(int first)
+            {
+                Start = Math.Max(0, Math.Min(first, Math.Max(0, Count - Capacity)));
+            }
+
+            internal int SlotToView(int slot) => slot < 0 || slot >= WindowCount ? -1 : Start + slot;
+            internal int ViewToSlot(int view) => view < Start || view >= Start + WindowCount ? -1 : view - Start;
+            internal int ViewToSource(int view) => view < 0 || view >= Count ? -1 :
+                (sourceRows == null ? view : sourceRows[view]);
+            internal int SourceToView(int source) => sourceRows == null ? ViewToSource(source) :
+                Array.IndexOf(sourceRows, source);
+        }
+
+        // Base accessibility peers remain untouched; the native scrollbar exposes the logical range.
+        internal sealed class LogWindowDataGrid : Controls.MyDataGridView
+        {
+            internal Func<Keys, bool> Navigate;
+            internal Action<int> ScrollLogical;
+
+            protected override bool ProcessDataGridViewKey(KeyEventArgs e)
+            {
+                return (Navigate != null && Navigate(e.KeyData)) || base.ProcessDataGridViewKey(e);
+            }
+
+            protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+            {
+                if ((keyData == (Keys.Control | Keys.Home) || keyData == (Keys.Control | Keys.End)) &&
+                    Navigate != null && Navigate(keyData)) return true;
+                return base.ProcessCmdKey(ref msg, keyData);
+            }
+
+            protected override void OnMouseWheel(MouseEventArgs e)
+            {
+                if (ScrollLogical != null && e.Delta != 0)
+                {
+                    if (e is HandledMouseEventArgs handled) handled.Handled = true;
+                    ScrollLogical(e.Delta);
+                }
+                else base.OnMouseWheel(e);
+            }
+        }
+
+        private readonly LogGridSlice gridSlice = new LogGridSlice();
+        private VScrollBar logicalGridScroll;
+        private bool changingGridWindow;
+        private int logicalSelection = -1;
+        private int logicalSelectionColumn;
+
+        private void PrepareLogicalGridControls()
+        {
+            if (logicalGridScroll != null) return;
+            logicalGridScroll = new VScrollBar
+            {
+                Dock = DockStyle.Right,
+                TabStop = true,
+                AccessibleName = UiText.Translate("Log row navigation"),
+                SmallChange = 1,
+                LargeChange = 1,
+            };
+            splitContainerButGrid.Panel2.Controls.Add(logicalGridScroll);
+            logicalGridScroll.SendToBack();
+            dataGridView1.CurrentCellChanged += (sender, e) =>
+            {
+                if (!changingGridWindow && dataGridView1.CurrentCell != null)
+                {
+                    logicalSelection = gridSlice.SlotToView(dataGridView1.CurrentCell.RowIndex);
+                    logicalSelectionColumn = dataGridView1.CurrentCell.ColumnIndex;
+                }
+            };
+            dataGridView1.Dock = DockStyle.Fill;
+            dataGridView1.ScrollBars = ScrollBars.Horizontal;
+            logicalGridScroll.ValueChanged += (sender, e) =>
+            {
+                if (!changingGridWindow) MoveGridWindow(logicalGridScroll.Value);
+            };
+            dataGridView1.Navigate = NavigateLogicalGrid;
+            dataGridView1.ScrollLogical = delta =>
+            {
+                int lines = SystemInformation.MouseWheelScrollLines;
+                if (lines < 0) lines = GridPageStep();
+                if (lines > 0)
+                    MoveGridWindow(CurrentGridTop() - Math.Sign(delta) * lines * Math.Max(1, Math.Abs(delta) / 120));
+            };
+        }
+
+        private int GridPageStep() => Math.Max(1, Math.Min(LogGridSlice.Capacity - 1,
+            dataGridView1.DisplayedRowCount(false) - 1));
+
+        private int CurrentGridTop() => gridSlice.Start + Math.Max(0, dataGridView1.FirstDisplayedScrollingRowIndex);
+
+        private bool NavigateLogicalGrid(Keys key)
+        {
+            if (gridSlice.Count == 0) return false;
+            int selected = dataGridView1.CurrentCell == null ? CurrentGridTop() :
+                gridSlice.SlotToView(dataGridView1.CurrentCell.RowIndex);
+            int next;
+            switch (key)
+            {
+                case Keys.Up: next = selected - 1; break;
+                case Keys.Down: next = selected + 1; break;
+                case Keys.PageUp: next = selected - GridPageStep(); break;
+                case Keys.PageDown: next = selected + GridPageStep(); break;
+                case Keys.Control | Keys.Home: next = 0; break;
+                case Keys.Control | Keys.End: next = gridSlice.Count - 1; break;
+                default: return false;
+            }
+            return SelectLogicalGridRow(Math.Max(0, Math.Min(gridSlice.Count - 1, next)),
+                dataGridView1.CurrentCell?.ColumnIndex ?? 0);
+        }
+
+        private void MoveGridWindow(int logicalTop)
+        {
+            if (!windowsLogGridPrepared || gridSlice.Count == 0) return;
+            RenderGridWindow(logicalTop, logicalSelection, logicalSelectionColumn);
+        }
+
+        private bool SelectLogicalGridRow(int view, int column)
+        {
+            if (!windowsLogGridPrepared || gridSlice.ViewToSource(view) < 0 || column < 0 ||
+                column >= dataGridView1.ColumnCount || !dataGridView1.Visible) return false;
+            int top = CurrentGridTop();
+            int step = GridPageStep();
+            if (gridSlice.ViewToSlot(view) < 0 || view < top || view >= top + step + 1)
+                top = Math.Max(0, view - step / 2);
+            logicalSelection = view;
+            logicalSelectionColumn = column;
+            RenderGridWindow(top, view, column);
+            return true;
+        }
+
+        private void RenderGridWindow(int first, int selected, int column)
+        {
+            if (changingGridWindow) return;
+            changingGridWindow = true;
+            try
+            {
+                int total = gridSlice.Count;
+                int wanted = Math.Max(0, Math.Min(first, Math.Max(0, total - 1)));
+                if (dataGridView1.CurrentCell != null)
+                    dataGridView1.CurrentCell = null;
+                gridSlice.Move(wanted);
+                // Never assign a logical row count to the Windows control.
+                if (dataGridView1.RowCount != gridSlice.WindowCount)
+                    dataGridView1.RowCount = gridSlice.WindowCount;
+                logicalGridScroll.Maximum = Math.Max(0, total - 1);
+                logicalGridScroll.Enabled = total > 1;
+                logicalGridScroll.Value = wanted;
+                logicalGridScroll.AccessibleDescription = string.Format(CultureInfo.CurrentCulture,
+                    UiText.Translate("Log rows: {0}; logical first row: {1}"), total, total == 0 ? 0 : wanted + 1);
+                if (gridSlice.WindowCount > 0 && dataGridView1.Visible)
+                {
+                    int topSlot = gridSlice.ViewToSlot(wanted);
+                    if (topSlot >= 0) dataGridView1.FirstDisplayedScrollingRowIndex = topSlot;
+                    int slot = gridSlice.ViewToSlot(selected);
+                    if (slot >= 0 && column >= 0 && column < dataGridView1.ColumnCount)
+                        dataGridView1.CurrentCell = dataGridView1[column, slot];
+                }
+                dataGridView1.Invalidate();
+            }
+            finally { changingGridWindow = false; }
+        }
+
+        private void SetLogicalGridFilter(int[] sourceRows)
+        {
+            gridSlice.Reset(logdata == null ? 0 : logdata.Count, sourceRows);
+            logicalSelection = gridSlice.Count == 0 ? -1 : 0;
+            logicalSelectionColumn = 0;
+            if (windowsLogGridPrepared) RenderGridWindow(0, logicalSelection, logicalSelectionColumn);
+        }
+
+        private int GridSlotToSource(int slot) => MainV2.MONO ? slot : gridSlice.ViewToSource(gridSlice.SlotToView(slot));
+
+        private bool windowsLogGridPrepared;
+
+        private void SetWindowsLogGridVisible(bool show)
+        {
+            if (!show)
+            {
+                splitContainerButGrid.Panel2Collapsed = true;
+                dataGridView1.Visible = false;
+                splitContainerZgGrid.SplitterDistance =
+                    splitContainerZgGrid.Height - splitContainerButGrid.Panel1.MinimumSize.Height;
+                return;
+            }
+
+            if (logdata == null || !splitContainerButGrid.Panel2Collapsed)
+                return;
+
+            try
+            {
+                // Configure the bounded virtual window before displaying the panel.
+                if (!windowsLogGridPrepared)
+                {
+                    dataGridView1.SuspendLayout();
+                    try
+                    {
+                        dataGridView1.VirtualMode = true;
+                        dataGridView1.ColumnCount = colcount;
+                        foreach (DataGridViewColumn column in dataGridView1.Columns)
+                        {
+                            column.SortMode = DataGridViewColumnSortMode.NotSortable;
+                        }
+
+                        PrepareLogicalGridControls();
+                        gridSlice.Reset(logdata.Count, null);
+                        logicalSelection = gridSlice.Count == 0 ? -1 : 0;
+                        logicalSelectionColumn = 0;
+                        windowsLogGridPrepared = true;
+                        RenderGridWindow(0, -1, 0);
+                    }
+                    finally
+                    {
+                        dataGridView1.ResumeLayout(false);
+                    }
+                }
+
+                // Reopening the same table keeps its filter, selection and virtual row count.
+                splitContainerZgGrid.SplitterDistance = splitContainerZgGrid.Height / 2;
+                dataGridView1.Visible = true;
+                splitContainerButGrid.Panel2Collapsed = false;
+                RenderGridWindow(logicalGridScroll.Value, logicalSelection, logicalSelectionColumn);
+            }
+            catch (Exception ex)
+            {
+                splitContainerButGrid.Panel2Collapsed = true;
+                dataGridView1.Visible = false;
+                CustomMessageBox.Show(UiText.Translate("Failed to read File: ") + ex);
+            }
+        }
+
         private void chk_datagrid_CheckedChanged(object sender1, EventArgs e)
         {
+            if (!MainV2.MONO)
+            {
+                SetWindowsLogGridVisible(chk_datagrid.Checked);
+                return;
+            }
+
             splitContainerButGrid.Panel2Collapsed = !splitContainerButGrid.Panel2Collapsed;
 
 
@@ -3668,60 +3986,40 @@ main()
                 {
                     log.Info("set dgv datasourse " + (GC.GetTotalMemory(false) / 1024.0 / 1024.0));
 
-                    if (MainV2.MONO)
+                    int rowstartoffset = 0;
+
+                    dataGridView1.ScrollBars = ScrollBars.Horizontal;
+
+                    var VBar = new VScrollBar();
+                    VBar.Visible = true;
+                    VBar.Top = 0;
+                    VBar.Height = dataGridView1.Height;
+                    VBar.Dock = DockStyle.Right;
+                    VBar.Maximum = logdata.Count;
+
+                    dataGridView1.Controls.Add(VBar);
+
+                    dataGridView1.PerformLayout();
+
+                    dataGridView1.RowPrePaint += (sender, args) =>
                     {
-                        int rowstartoffset = 0;
-
-                        dataGridView1.ScrollBars = ScrollBars.Horizontal;
-
-                        var VBar = new VScrollBar();
-                        VBar.Visible = true;
-                        VBar.Top = 0;
-                        VBar.Height = dataGridView1.Height;
-                        VBar.Dock = DockStyle.Right;
                         VBar.Maximum = logdata.Count;
+                        populateRowData(rowstartoffset, args.RowIndex, args.RowIndex);
+                    };
 
-                        dataGridView1.Controls.Add(VBar);
+                    dataGridView1.ColumnCount = colcount;
 
-                        dataGridView1.PerformLayout();
+                    if (dataGridView1.Rows.Count < 1000)
+                        dataGridView1.Rows.Add(1000 - dataGridView1.Rows.Count);
 
-                        dataGridView1.RowPrePaint += (sender, args) =>
-                        {
-                            VBar.Maximum = logdata.Count;
-                            populateRowData(rowstartoffset, args.RowIndex, args.RowIndex);
-                        };
+                    // populate first row
+                    populateRowData(0, 0, 0);
 
-                        dataGridView1.ColumnCount = colcount;
-
-                        if (dataGridView1.Rows.Count < 1000)
-                            dataGridView1.Rows.Add(1000 - dataGridView1.Rows.Count);
-
-                        // populate first row
-                        populateRowData(0, 0, 0);
-
-                        VBar.ValueChanged += (sender, args) =>
-                        {
-                            rowstartoffset = VBar.Value;
-                            dataGridView1.Invalidate();
-                        };
-                    }
-                    else
+                    VBar.ValueChanged += (sender, args) =>
                     {
-                        dataGridView1.Visible = false;
-                        dataGridView1.VirtualMode = true;
-                        dataGridView1.ColumnCount = colcount;
-                        for(int u=0;u < dataGridView1.ColumnCount; u++)
-                        {
-                            dataGridView1.Columns[u].Visible = false;
-                        }
-                        dataGridView1.RowCount = logdata.Count;
-                        for (int u = 0; u < dataGridView1.ColumnCount; u++)
-                        {
-                            dataGridView1.Columns[u].Visible = true;
-                        }
-                        dataGridView1.Visible = true;
-                        log.Info("datagrid size set " + (GC.GetTotalMemory(false) / 1024.0 / 1024.0));
-                    }
+                        rowstartoffset = VBar.Value;
+                        dataGridView1.Invalidate();
+                    };
 
                     log.Info("datasource set " + (GC.GetTotalMemory(false) / 1024.0 / 1024.0));
                 }

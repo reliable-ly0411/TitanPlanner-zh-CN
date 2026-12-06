@@ -59,7 +59,7 @@ namespace MissionPlanner.Log
             this.CHK_map = new System.Windows.Forms.CheckBox();
             this.CMB_preselect = new System.Windows.Forms.ComboBox();
             this.BUT_removeitem = new MissionPlanner.Controls.MyButton();
-            this.dataGridView1 = new MissionPlanner.Controls.MyDataGridView();
+            this.dataGridView1 = new LogWindowDataGrid();
             this.treeView1 = new System.Windows.Forms.TreeView();
             this.splitContainerAllTree = new System.Windows.Forms.SplitContainer();
             this.txt_info = new System.Windows.Forms.TextBox();
@@ -430,7 +430,7 @@ namespace MissionPlanner.Log
 
         #endregion
 
-        private Controls.MyDataGridView dataGridView1;
+        private LogWindowDataGrid dataGridView1;
         private Controls.MyButton BUT_Graphit;
         private Controls.MyButton BUT_cleargraph;
         private Controls.MyButton BUT_loadlog;
