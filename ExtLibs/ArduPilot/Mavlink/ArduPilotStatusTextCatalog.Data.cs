@@ -1985,6 +1985,7 @@ namespace MissionPlanner
             var builds513 = new[] { 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 163 };
             var builds514 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 163 };
             var builds515 = new[] { 163 };
+            var builds516 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 125, 126, 127, 128, 130, 131, 132, 133, 150, 152, 154, 159, 163 };
             return new[]
             {
                 new[]
@@ -3218,7 +3219,7 @@ namespace MissionPlanner
                     new StatusRule("Unable\\ to\\ start\\ find\\ a\\ landing\\ abort\\ sequence", "Unable to start find a landing abort sequence", builds414),
                     new StatusRule("Entering\\ DFU\\ mode", "Entering DFU mode", builds513),
                     new StatusRule("failed\\ to\\ initialize\\ MAVFTP", "failed to initialize MAVFTP", builds436),
-                    new StatusRule("ERROR:\\ Won't\\ setup\\ signing\\ when\\ armed", "ERROR: Won't setup signing when armed", builds317),
+                    new StatusRule("ERROR:\\ Won't\\ setup\\ signing\\ when\\ armed", "ERROR: Won't setup signing when armed", builds482),
                     new StatusRule("ERROR:\\ Failed\\ to\\ save\\ signing\\ key", "ERROR: Failed to save signing key", builds482),
                     new StatusRule("Signing\\ is\\ not\\ enabled\\ in\\ this\\ firmware", "Signing is not enabled in this firmware", builds308),
                     new StatusRule("AUTO\\ triggered\\ off", "AUTO triggered off", builds319),
@@ -3913,9 +3914,9 @@ namespace MissionPlanner
                 {
                     new StatusRule("Landing\\ aborted,\\ climbing\\ to\\ (-?[0-9]{1,10})m", "Landing aborted, climbing to {0}m", builds293),
                     new StatusRule("FBWA\\ tdrag\\ off", "FBWA tdrag off", builds293),
-                    new StatusRule("Disarm\\ to\\ allow\\ calibration", "Disarm to allow calibration", builds130),
+                    new StatusRule("Disarm\\ to\\ allow\\ calibration", "Disarm to allow calibration", builds467),
                     new StatusRule("Rejecting\\ RTL:\\ closer\\ land\\ if\\ mis\\ continued", "Rejecting RTL: closer land if mis continued", builds300),
-                    new StatusRule("GoPro\\ in\\ Solo\\ gimbal\\ detected", "GoPro in Solo gimbal detected", builds318),
+                    new StatusRule("GoPro\\ in\\ Solo\\ gimbal\\ detected", "GoPro in Solo gimbal detected", builds516),
                     new StatusRule("SaveWP:\\ Mission\\ cleared!", "SaveWP: Mission cleared!", builds320),
                     new StatusRule("No\\ Mission\\.\\ Can't\\ set\\ AUTO\\.", "No Mission. Can't set AUTO.", builds319),
                     new StatusRule("Mission\\ Complete", "Mission Complete", builds319),
@@ -4701,7 +4702,7 @@ namespace MissionPlanner
                     new StatusRule("Mission:\\ ([0-9]{1,10})\\ LoitUnlim", "Mission: {0} LoitUnlim", builds115),
                     new StatusRule("Mission:\\ ([0-9]{1,10})\\ MountControl", "Mission: {0} MountControl", builds467),
                     new StatusRule("Mission:\\ ([0-9]{1,10})\\ NavAttitudeTime", "Mission: {0} NavAttitudeTime", builds466),
-                    new StatusRule("Mission:\\ ([0-9]{1,10})\\ NavScriptTime", "Mission: {0} NavScriptTime", builds512),
+                    new StatusRule("Mission:\\ ([0-9]{1,10})\\ NavScriptTime", "Mission: {0} NavScriptTime", builds491),
                     new StatusRule("Mission:\\ ([0-9]{1,10})\\ Parachute", "Mission: {0} Parachute", builds115),
                     new StatusRule("Mission:\\ ([0-9]{1,10})\\ PauseContinue", "Mission: {0} PauseContinue", builds491),
                     new StatusRule("Mission:\\ ([0-9]{1,10})\\ PayloadPlace", "Mission: {0} PayloadPlace", builds115),
@@ -4709,7 +4710,7 @@ namespace MissionPlanner
                     new StatusRule("Mission:\\ ([0-9]{1,10})\\ RepeatRelay", "Mission: {0} RepeatRelay", builds480),
                     new StatusRule("Mission:\\ ([0-9]{1,10})\\ RepeatServo", "Mission: {0} RepeatServo", builds480),
                     new StatusRule("Mission:\\ ([0-9]{1,10})\\ ReturnPathStart", "Mission: {0} ReturnPathStart", builds139),
-                    new StatusRule("Mission:\\ ([0-9]{1,10})\\ Scripting", "Mission: {0} Scripting", builds130),
+                    new StatusRule("Mission:\\ ([0-9]{1,10})\\ Scripting", "Mission: {0} Scripting", builds467),
                     new StatusRule("Mission:\\ ([0-9]{1,10})\\ SetCamTrigDst", "Mission: {0} SetCamTrigDst", builds480),
                     new StatusRule("Mission:\\ ([0-9]{1,10})\\ SetCameraFocus", "Mission: {0} SetCameraFocus", builds493),
                     new StatusRule("Mission:\\ ([0-9]{1,10})\\ SetCameraSource", "Mission: {0} SetCameraSource", builds183),
@@ -4722,7 +4723,7 @@ namespace MissionPlanner
                     new StatusRule("Mission:\\ ([0-9]{1,10})\\ SetRepeatDist", "Mission: {0} SetRepeatDist", builds467),
                     new StatusRule("Mission:\\ ([0-9]{1,10})\\ SetReverse", "Mission: {0} SetReverse", builds480),
                     new StatusRule("Mission:\\ ([0-9]{1,10})\\ SetServo", "Mission: {0} SetServo", builds480),
-                    new StatusRule("Mission:\\ ([0-9]{1,10})\\ SetYawSpd", "Mission: {0} SetYawSpd", builds115),
+                    new StatusRule("Mission:\\ ([0-9]{1,10})\\ SetYawSpd", "Mission: {0} SetYawSpd", builds480),
                     new StatusRule("Mission:\\ ([0-9]{1,10})\\ SplineWP", "Mission: {0} SplineWP", builds480),
                     new StatusRule("Mission:\\ ([0-9]{1,10})\\ Sprayer", "Mission: {0} Sprayer", builds130),
                     new StatusRule("Mission:\\ ([0-9]{1,10})\\ Tag", "Mission: {0} Tag", builds182),
