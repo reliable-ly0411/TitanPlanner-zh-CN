@@ -1080,6 +1080,10 @@
     <value>加速度计 {0} 读数超量程，无法安全飞行！</value>
     <comment>"Accel {0} clipping, not safe to fly!\t"</comment>
   </data>
+  <data name="dc70f95b811ff12218567580196a24b8222f46ec2676c28aa44e8a0105619c61" xml:space="preserve">
+    <value>加速度计 {0} 读数不一致</value>
+    <comment>"Accel {0} inconsistent"</comment>
+  </data>
   <data name="3ca5fc24da07c3cdd412a1251783978528bee61e27e720f0db2e5fe037b68000" xml:space="preserve">
     <value>加速度计2合量</value>
     <comment>"Accel2 Strength"</comment>
@@ -1195,6 +1199,14 @@
   <data name="4d48d4c207487ead605b24809d6976b424d3c35cd10c05fad78fc15e152eb01f" xml:space="preserve">
     <value>校准成功。</value>
     <comment>"Accelerometer calibration: Please place vehicle SUCCESS"</comment>
+  </data>
+  <data name="613302346c49c98a1d5938b6412baf9b07c7f9e0b94226eb59b30a143984d880" xml:space="preserve">
+    <value>缺少加速度计 {0}</value>
+    <comment>"Accelerometer sensor {0} missing"</comment>
+  </data>
+  <data name="06f4f2be77a2ce9343ef95df475755cce17fd59a1a2fc15db0389cb01448534d" xml:space="preserve">
+    <value>加速度计 {0} 未校准</value>
+    <comment>"Accelerometer {0} uncalibrated"</comment>
   </data>
   <data name="89713b9c9c1b8f659c9f49db25e4a47886dd673fee248c3f650391f09a759cef" xml:space="preserve">
     <value>接受</value>
@@ -1651,6 +1663,10 @@
   <data name="75aa850b560ea0e7b698fbfa9abc800219577b5a06f128c289f223c00e158058" xml:space="preserve">
     <value>第一个点的角度（整数度）</value>
     <comment>"Angle of first point (whole degrees)"</comment>
+  </data>
+  <data name="be93b0cd7301b5f030bf8634d264c6a32037b5a5e79329156fb70d1dc404c4b5" xml:space="preserve">
+    <value>角速度无效</value>
+    <comment>"Angular velocity not valid"</comment>
   </data>
   <data name="25f403af92414141a4672a10433f46016a2554591027692efdcdd3c913d15aa1" xml:space="preserve">
     <value>日志匿名化</value>
@@ -5231,6 +5247,10 @@
     <value>气压计 {0} 校准完成</value>
     <comment>"Barometer {0} calibration complete"</comment>
   </data>
+  <data name="97c40a35b481995771614ca306de28e43e6aae8678c8492fad4f606902418b53" xml:space="preserve">
+    <value>缺少气压计 {0}</value>
+    <comment>"Barometer {0} missing"</comment>
+  </data>
   <data name="7b47361aad19bb483aeab081a7df0a55f7cb0fdb3327efe6dd016e6353a17880" xml:space="preserve">
     <value>基站</value>
     <comment>"Base"</comment>
@@ -6713,6 +6733,10 @@
     <value>罗盘已禁用</value>
     <comment>"Compass disabled"</comment>
   </data>
+  <data name="ef13a50f83720e07f984f0998ee5502fb6a37532a65a95bcba72e63c66330996" xml:space="preserve">
+    <value>罗盘读数相差 {0}°</value>
+    <comment>"Compass inconsistent by {0} degrees"</comment>
+  </data>
   <data name="bbfe913c82b90bd7eb2a76b8d6a1ca64a1c3dcf47c31a6ca3ffde5ec4de0e30e" xml:space="preserve">
     <value>罗盘需要校准，请立即降落</value>
     <comment>"Compass needs calibration - Land now!\t"</comment>
@@ -6888,6 +6912,14 @@
   <data name="6630632e2cab3e836c09df18a808bfc7394d3bc6f902e6dea7e6c74e3d62447f" xml:space="preserve">
     <value>罗盘性能下降</value>
     <comment>"Compass performance degraded"</comment>
+  </data>
+  <data name="2533411e62d823ec70eba44868c5d1d943caad78d349b322349053b9f0cbda08" xml:space="preserve">
+    <value>缺少罗盘 {0}</value>
+    <comment>"Compass sensor {0} missing"</comment>
+  </data>
+  <data name="f91fbdac5b913a9d935ae24b89fb408f3dbfbf7ec578730c63a50d893aced7a0" xml:space="preserve">
+    <value>罗盘 {0} 未校准</value>
+    <comment>"Compass {0} uncalibrated"</comment>
   </data>
   <data name="62213b7cb7a125c81add572fe02071dbb3f38f9c66114aa7a069769126189364" xml:space="preserve">
     <value>罗盘校准器无法启动罗盘线程</value>
@@ -8216,6 +8248,10 @@ Ctrl+O 从文件加载</value>
   <data name="9ac02d3a23006f66d9f7849e7f0dfb970c2fdcd4e2eee2db0ec18018829d9c33" xml:space="preserve">
     <value>距 LAND 点 {0}m</value>
     <comment>"Distance from LAND point={0}m"</comment>
+  </data>
+  <data name="399b1599c5e9c6f76ac4838aac9bf05b9828e34bcf9580c57a6fa0e1f07c3953" xml:space="preserve">
+    <value>缺少测距传感器 {0}</value>
+    <comment>"Distance sensor {0} missing"</comment>
   </data>
   <data name="8082459d4bd625898cd1fd625980d726fb3769484f405ba80b66d5a3b292daba" xml:space="preserve">
     <value>距地理围栏边界（m）</value>
@@ -9704,6 +9740,10 @@ Ctrl+O 从文件加载</value>
     <value>IMU 时间相对于实际时间的估算倍率</value>
     <comment>"Estimated IMU time to wall clock ratio"</comment>
   </data>
+  <data name="7850c1612cf139a033e24af736e4b3d1b57919ad7fbee12d180c58a3bc6260af" xml:space="preserve">
+    <value>估计位置误差正在接近失效保护阈值</value>
+    <comment>"Estimated position error is approaching the failsafe threshold"</comment>
+  </data>
   <data name="f4e7c80f3411a6fdbc3d950c5b65e34b345d528b7dec6cfb00d673e75c6f3dd3" xml:space="preserve">
     <value>估计的位置误差已接近失效保护阈值</value>
     <comment>"Estimated position error is approaching the failsafe threshold\t"</comment>
@@ -9715,6 +9755,14 @@ Ctrl+O 从文件加载</value>
   <data name="9ae42dcf22aa6c8eb4fb82b1edeaefa51affb030c839eb31789a62914f99cbfe" xml:space="preserve">
     <value>估算海平面气压（hPa）</value>
     <comment>"Estimated sea-level pressure (hPa)"</comment>
+  </data>
+  <data name="c148054e16edc5b33fa78c61b52606cceec462d37b99eef8831748d9c2d6cebd" xml:space="preserve">
+    <value>罗盘 {0} 导致估计器故障</value>
+    <comment>"Estimator fault due to Compass {0}"</comment>
+  </data>
+  <data name="55dea89a6ee114a0fb12ec8212b01235d85397234fb88523d8da09fcafee5c7b" xml:space="preserve">
+    <value>估计器未使用 GPS</value>
+    <comment>"Estimator not using GPS"</comment>
   </data>
   <data name="8d14f6e72de8f18ab1ee5c5330f00653c0c3ce099e63024454f80af97e72d333" xml:space="preserve">
     <value>事件</value>
@@ -11209,6 +11257,10 @@ Ctrl+O 从文件加载</value>
     <value>发现已损坏的日志 {0}，位置 0x{1}，正在擦除</value>
     <comment>"Found corrupt log {0} at 0x{1}, erasing"</comment>
   </data>
+  <data name="befb5e1e1f5efb8478330c049b9456ca31c72002609cf508b261d06392c7b8a4" xml:space="preserve">
+    <value>检测到 {0} 个罗盘，需要 {1} 个</value>
+    <comment>"Found {0} compass (required: {1})"</comment>
+  </data>
   <data name="0cbb09629c4e37be0974a86c43b7175658e6ab5c1a7e5d3ed65424231e3cb6b8" xml:space="preserve">
     <value>找到 {0} 份完整日志，范围 0x{1}-0x{2}</value>
     <comment>"Found {0} complete logs at 0x{1}-0x{2}"</comment>
@@ -11529,21 +11581,41 @@ Ctrl+O 从文件加载</value>
     <value>GNSS 基站位置</value>
     <comment>"GNSS base station location"</comment>
   </data>
+  <data name="c705528d1d44bc7f65fb67e0f10e2321d6ed6f6bd34272fe207d221d7477f330" xml:space="preserve">
+    <value>GNSS 数据融合已开始</value>
+    <comment>"GNSS data fusion started"</comment>
+  </data>
   <data name="10f07cfddef6d880ee353a7eebd608ac351b1ac78aeea008be45b2c8715df351" xml:space="preserve">
     <value>GNSS 数据融合已开始</value>
     <comment>"GNSS data fusion started\t"</comment>
+  </data>
+  <data name="e69d92a5f76216679f01f18f94a9a1dd0150d9b44caf98e9f39a961a82f89bb3" xml:space="preserve">
+    <value>GNSS 数据融合已停止</value>
+    <comment>"GNSS data fusion stopped"</comment>
   </data>
   <data name="562f4b859fa353b0d097e643c6da8629163027521b957443464ed17edbf0699a" xml:space="preserve">
     <value>GNSS 数据融合已停止</value>
     <comment>"GNSS data fusion stopped\t"</comment>
   </data>
+  <data name="860bbb7c694f8b093636f283a6432ea40a50a17e119ae230ea8c1eacbeea4a42" xml:space="preserve">
+    <value>GNSS 航向不可靠</value>
+    <comment>"GNSS heading not reliable"</comment>
+  </data>
   <data name="bcd4510846d466b8fbd37ae2ec1839263d2873e8b336ffc9a91b41c1fb3ca162" xml:space="preserve">
     <value>GNSS 航向不可靠，请立即降落</value>
     <comment>"GNSS heading not reliable - Land now!\t"</comment>
   </data>
+  <data name="7582d3013b09fcca958cfa95493c940b76362fad6fe55da883ec4814bcad8943" xml:space="preserve">
+    <value>GNSS 信号受到干扰</value>
+    <comment>"GNSS signal jammed"</comment>
+  </data>
   <data name="ed52f603bc6ce813c6484c1aaa22135d53e6395a234d24f287f636b1a36b960c" xml:space="preserve">
     <value>GNSS 信号受到干扰</value>
     <comment>"GNSS signal jammed\t"</comment>
+  </data>
+  <data name="4e30d5ea27d416cbabdb97b46e9af99d41b3a3680e4a6e25743140f662bb2e3e" xml:space="preserve">
+    <value>GNSS 信号受到欺骗</value>
+    <comment>"GNSS signal spoofed"</comment>
   </data>
   <data name="50534e0e3cecc2318f997d040db3f4239586041de9db404f94d6752e342d7c7b" xml:space="preserve">
     <value>检测到 GNSS 信号欺骗</value>
@@ -11589,9 +11661,29 @@ Ctrl+O 从文件加载</value>
     <value>GPS 航迹方向线（黑色）</value>
     <comment>"GPS Heading Line (Black)"</comment>
   </data>
+  <data name="bef964d7c34918480688dc3dbbca86a4505ba6a1ee216dbf9c8ea5a5de2bf1f1" xml:space="preserve">
+    <value>GPS 水平位置漂移过大</value>
+    <comment>"GPS Horizontal Position Drift too high"</comment>
+  </data>
+  <data name="a8e7afce294e19b9da747ce937dd6272cf1e849e5eade85df0c752f2630113d2" xml:space="preserve">
+    <value>GPS 水平位置误差过大</value>
+    <comment>"GPS Horizontal Position Error too high"</comment>
+  </data>
+  <data name="aab08be14ee6ecca7542c3d840b0bece096ef69c36ea7b22e35f765949def09a" xml:space="preserve">
+    <value>GPS 水平速度漂移过大</value>
+    <comment>"GPS Horizontal Speed Drift too high"</comment>
+  </data>
   <data name="9bac5302881d5386819a54d5417ec232921eef8e87792c6696b60d80d073b8f4" xml:space="preserve">
     <value>GPS 未定位</value>
     <comment>"GPS No Fix"</comment>
+  </data>
+  <data name="cb62bfcb6081b76e48076fa1fb805381c8b7558aadac04b26b6981f390f21ec1" xml:space="preserve">
+    <value>GPS PDOP 过大</value>
+    <comment>"GPS PDOP too high"</comment>
+  </data>
+  <data name="242e95c34bb4091b0b9754c46bb9c040e0023c22c3c0e4fbf921df4023c29e9f" xml:space="preserve">
+    <value>GPS 速度精度不足</value>
+    <comment>"GPS Speed Accuracy too low"</comment>
   </data>
   <data name="402d478761552362ce4f95243ecbafd847afd9ff14c257e32fc97876b5592682" xml:space="preserve">
     <value>GPS 不可用</value>
@@ -11600,6 +11692,18 @@ Ctrl+O 从文件加载</value>
   <data name="71d131492f9320613919735ac3263a7077c2485e167ec82236b6e68ea04a0a6f" xml:space="preserve">
     <value>GPS 不可用</value>
     <comment>"GPS Unavailable"</comment>
+  </data>
+  <data name="ad98cef03be51728c08d7091d0b284d73524f3d710577c9a9192a89a7b6b3aef" xml:space="preserve">
+    <value>GPS 垂直位置漂移过大</value>
+    <comment>"GPS Vertical Position Drift too high"</comment>
+  </data>
+  <data name="63ee686858e546be956ef084edfc611bd7c7dacd1dc004643fe8ba5744cecbfd" xml:space="preserve">
+    <value>GPS 垂直位置误差过大</value>
+    <comment>"GPS Vertical Position Error too high"</comment>
+  </data>
+  <data name="8b69ae54f771094816077dfc41c168a941af4643ecc1765d2520f1099b30855b" xml:space="preserve">
+    <value>GPS 垂直速度漂移过大</value>
+    <comment>"GPS Vertical Speed Drift too high"</comment>
   </data>
   <data name="6d4cb07ea76c19ea1feee9e25ba50f7ce5d0644eb1d15f6e2507df8367e3e93f" xml:space="preserve">
     <value>2D 定位</value>
@@ -11653,6 +11757,10 @@ Ctrl+O 从文件加载</value>
     <value>GPS 定位已恢复</value>
     <comment>"GPS fix regained"</comment>
   </data>
+  <data name="baeeed47508ce5c30729ba2565c277741ad5ecf74e083774d18577bd5b2c96ca" xml:space="preserve">
+    <value>GPS 定位等级过低</value>
+    <comment>"GPS fix too low"</comment>
+  </data>
   <data name="8c1d3cf2f27fe445328e98a17e99ff02f86904eb47b0f3ff90d7e1376d24f315" xml:space="preserve">
     <value>二维定位</value>
     <comment>"GPS fix: 2D Fix"</comment>
@@ -11689,6 +11797,10 @@ Ctrl+O 从文件加载</value>
     <value>静态固定定位</value>
     <comment>"GPS fix: STATIC"</comment>
   </data>
+  <data name="1c3f0aaa5c457c94a2eb695c599b7d062af4b93c8cd1d2a6ca7f45d764563ed4" xml:space="preserve">
+    <value>GPS 干扰已检测到</value>
+    <comment>"GPS jamming detected"</comment>
+  </data>
   <data name="c79dbec9c3a6482fd45fddc49e0b5a8fa26fbabeea084b92d1bf48f109ec2717" xml:space="preserve">
     <value>检测到 GPS 信号干扰</value>
     <comment>"GPS jamming detected\t"</comment>
@@ -11713,9 +11825,17 @@ Ctrl+O 从文件加载</value>
     <value>GPS 报告欺骗迹象</value>
     <comment>"GPS reports spoofing indicated\t"</comment>
   </data>
+  <data name="40ba9c5298f74fcff45aa6c4485e648faa5ad241c1c44f5903b8831e7f864254" xml:space="preserve">
+    <value>GPS 信号受到干扰</value>
+    <comment>"GPS signal jammed"</comment>
+  </data>
   <data name="4437d93940800fdc17d1dfc4bd0d81f694247805a36881abea50dca12e90e1d4" xml:space="preserve">
     <value>GPS 信号噪声较大</value>
     <comment>"GPS signal noisy"</comment>
+  </data>
+  <data name="34afac16c6ac373891a3705d395c3674d2708518f1e4ecf101c1ad95f9cb2785" xml:space="preserve">
+    <value>GPS 信号受到欺骗</value>
+    <comment>"GPS signal spoofed"</comment>
   </data>
   <data name="fcb38ca72fb8c390188399f09a5a237d1211ca7fcf59095a1f17f34581bae57f" xml:space="preserve">
     <value>GPS {0} 已失去定位</value>
@@ -12417,9 +12537,21 @@ Ctrl+O 从文件加载</value>
     <value>陀螺仪 Z轴</value>
     <comment>"Gyro Z"</comment>
   </data>
+  <data name="a3b92b1c67a68fc1da755fb8cf30cb6ec16d3486add1a7934400eac564073bd4" xml:space="preserve">
+    <value>缺少陀螺仪 {0}</value>
+    <comment>"Gyro sensor {0} missing"</comment>
+  </data>
   <data name="5013805c4f7aa4509a3d052a24fb1210f76b2e3f02a6137b67c96ef28b7bc019" xml:space="preserve">
     <value>陀螺仪 {0} 读数超量程，无法安全飞行！</value>
     <comment>"Gyro {0} clipping, not safe to fly!\t"</comment>
+  </data>
+  <data name="ecc8706d5f5435aec40c04ae02a7d98eeb006c997a3484421b616bbc465aad93" xml:space="preserve">
+    <value>陀螺仪 {0} 读数不一致</value>
+    <comment>"Gyro {0} inconsistent"</comment>
+  </data>
+  <data name="09fa0dd14cdf9ca7e049bcbc1626f218de1f3baf6a7655d57e5e69cb068c8bef" xml:space="preserve">
+    <value>陀螺仪 {0} 未校准</value>
+    <comment>"Gyro {0} uncalibrated"</comment>
   </data>
   <data name="1cec4c138ba50a9ec7e240beb65129a300180b9e41de6fa20f9222089181f445" xml:space="preserve">
     <value>陀螺仪2合量</value>
@@ -13981,6 +14113,14 @@ Ctrl+O 从文件加载</value>
     <value>航向线（红色）</value>
     <comment>"Heading Line (Red)"</comment>
   </data>
+  <data name="216cc3919f13733575626661a5dc978afcdc74d2f06cc1b596f6990baf6b5839" xml:space="preserve">
+    <value>航向估计无效</value>
+    <comment>"Heading estimate invalid"</comment>
+  </data>
+  <data name="bc241cdd9ef68afdef655bacbfcf4048529a9e7bc845ad3f9e785b66a918ef29" xml:space="preserve">
+    <value>航向估计不稳定</value>
+    <comment>"Heading estimate not stable"</comment>
+  </data>
   <data name="95add674261fdfe89f440a8e3cf2b534546b865b3ffbf45e5ad54467ed0291da" xml:space="preserve">
     <value>航向转横滚</value>
     <comment>"Heading to Roll"</comment>
@@ -14004,6 +14144,10 @@ Ctrl+O 从文件加载</value>
   <data name="687e1b64e2069666954c7ca007dc62a6a3adc780cb3e821517023099ad2882a0" xml:space="preserve">
     <value>覆盖高度</value>
     <comment>"Height Override"</comment>
+  </data>
+  <data name="67ce8542eadbeafe3b5c61aeb9f6cbe6c1ec59857e663505c01fbf0a1c2ee904" xml:space="preserve">
+    <value>高度估计不稳定</value>
+    <comment>"Height estimate not stable"</comment>
   </data>
   <data name="556b5116020a0609af408bb224b561996b040e1290a8e3c828a5fd08cd31ae58" xml:space="preserve">
     <value>直升机</value>
@@ -14037,9 +14181,17 @@ Ctrl+O 从文件加载</value>
     <value>高</value>
     <comment>"High"</comment>
   </data>
+  <data name="e538a24408a13c0d666ea87c51e9442fe5be5cf38a06ce07bb73ad36ac1adb41" xml:space="preserve">
+    <value>加速度计偏差过大</value>
+    <comment>"High Accelerometer Bias"</comment>
+  </data>
   <data name="56436d4d2c161074cb54d40622cf8bbef347184e6ecaa0a1b84c7a939f1d1f59" xml:space="preserve">
     <value>电调温度过高。请降低油门！</value>
     <comment>"High ESC temperature. Reduce throttle!"</comment>
+  </data>
+  <data name="e2de06462522ac79e2714fb414b4215de906422e31c0f6f99b9f74029c71d9f4" xml:space="preserve">
+    <value>陀螺仪偏差过大</value>
+    <comment>"High Gyro Bias"</comment>
   </data>
   <data name="2fd502bcc57f913ea8f0c92516a699b8ec88b693cffe158a228db2c212174230" xml:space="preserve">
     <value>高延迟链路已停用</value>
@@ -14117,6 +14269,10 @@ Ctrl+O 从文件加载</value>
     <value>返航点高度</value>
     <comment>"Home location altitude"</comment>
   </data>
+  <data name="6c95db0daef1e3be17808a5604d3b771618ab0f9cbb91b7ba41b7d40e32f1166" xml:space="preserve">
+    <value>起始位置尚未设置</value>
+    <comment>"Home position not set"</comment>
+  </data>
   <data name="32ea105a3a419f0321abb981e0bec69bf327ec01538b2b03256a29d99f656348" xml:space="preserve">
     <value>HOME 点：纬度 {0}，经度 {1}，高度 {2} m</value>
     <comment>"Home position: {0}, {1}, {2}"</comment>
@@ -14124,6 +14280,14 @@ Ctrl+O 从文件加载</value>
   <data name="b3cd46aff2c492fe410fc7b8f6b8357325a543cf659628fb9680dc5db0daf244" xml:space="preserve">
     <value>距地平线距离 (dist)</value>
     <comment>"Horizon Dist (dist)"</comment>
+  </data>
+  <data name="c7a4e732f537a7769cece56e72dadccded03b831ca5cd9915123dccba3bf1be4" xml:space="preserve">
+    <value>水平位置不稳定</value>
+    <comment>"Horizontal position unstable"</comment>
+  </data>
+  <data name="bd30896bc5de763807c61aa7609a785df1bab23938a662ddb611f07b0ab2bcd4" xml:space="preserve">
+    <value>水平速度不稳定</value>
+    <comment>"Horizontal velocity unstable"</comment>
   </data>
   <data name="95695f07241c49b4e5bc64b6c8f86766224d117487eef78e884037f3ff5837dc" xml:space="preserve">
     <value>主机：</value>
@@ -20372,6 +20536,10 @@ Ctrl+O 从文件加载</value>
     <value>导航调参</value>
     <comment>"Navigation Tuning"</comment>
   </data>
+  <data name="7f324eed28b58467c6284ec21d0784699d0c784a582b3bb2ebde2e3f6660fa98" xml:space="preserve">
+    <value>导航错误：没有有效的高度估计</value>
+    <comment>"Navigation error: No valid altitude estimate"</comment>
+  </data>
   <data name="67fac9d8326679e9475551c19d10c4eec674b67c5d683150cd4eefd2a8618d10" xml:space="preserve">
     <value>导航错误：没有有效的全球位置估计</value>
     <comment>"Navigation error: No valid global position estimate"</comment>
@@ -20576,6 +20744,10 @@ Ctrl+O 从文件加载</value>
     <value>没有符合当前筛选条件的固件</value>
     <comment>"No firmware matches the current filters"</comment>
   </data>
+  <data name="0004d5884bdb60f95f0d23b0f808eb9d95ded91af531bca81f406bb5df449dcd" xml:space="preserve">
+    <value>缺少航向参考</value>
+    <comment>"No heading reference"</comment>
+  </data>
   <data name="ee0a6b190531a2211a248249d617504940353bd5ccd5a39f68ccd5ed221e5626" xml:space="preserve">
     <value>选择“否”将保留瓦片供地图使用，仅从此列表中移除。
 </value>
@@ -20683,9 +20855,33 @@ Ctrl+O 从文件加载</value>
     <value>尚未选择特技动作</value>
     <comment>"No trick selected"</comment>
   </data>
+  <data name="4acd090954c03911c2ed7ad0c93af781934ab053b9e3da1f4965cc0011a02bef" xml:space="preserve">
+    <value>姿态估计无效</value>
+    <comment>"No valid attitude estimate"</comment>
+  </data>
   <data name="ef5e097a00f1488a42591b119f1b65979a06b01fc920c787427b4b7ff72a306a" xml:space="preserve">
     <value>GPS 尚未确定有效的基站位置</value>
     <comment>"No valid base position determined by gps yet"</comment>
+  </data>
+  <data name="370efe3e401673108bc73c5eaafa4a343ff5d9bc7c051aad68b1b8bb8387db5f" xml:space="preserve">
+    <value>加速度计 {0} 无有效数据</value>
+    <comment>"No valid data from Accelerometer {0}"</comment>
+  </data>
+  <data name="33c34a6256f18b9ab7628ac99056eafa19aeeed2ec63525857a8be2e0e50b589" xml:space="preserve">
+    <value>罗盘 {0} 无有效数据</value>
+    <comment>"No valid data from Compass {0}"</comment>
+  </data>
+  <data name="17360f441dc64290b6ab5807cb57c06670daf2cec3769cfb443b3f7a2e80dda0" xml:space="preserve">
+    <value>陀螺仪 {0} 无有效数据</value>
+    <comment>"No valid data from Gyro {0}"</comment>
+  </data>
+  <data name="7e45bd69a64b96c6f993b3b831fc9e9b62090cbe3d9cd47288cf356a0be167ad" xml:space="preserve">
+    <value>气压计 {0} 无有效数据</value>
+    <comment>"No valid data from barometer {0}"</comment>
+  </data>
+  <data name="be29fac17105a34b3d16ae749a559a0894f395f2db24d80f61a3ffa31bbcde18" xml:space="preserve">
+    <value>测距传感器 {0} 无有效数据</value>
+    <comment>"No valid data from distance sensor {0}"</comment>
   </data>
   <data name="bf740c6a8988c58bad5691b3e2bd50e144d8b5e2a5adfdbde8be3ef477d1bfe8" xml:space="preserve">
     <value>光流传感器无有效数据</value>
@@ -20782,6 +20978,10 @@ Ctrl+O 从文件加载</value>
   <data name="4a9f820cd6ec32c9386b97c53509b8f30ffcf1af3a6c060ebb44597e48aeea7e" xml:space="preserve">
     <value>作为 Windows 商店应用运行时不可用</value>
     <comment>"Not available when used as a windows store app"</comment>
+  </data>
+  <data name="117d6ed05c3382a8dcc074a77aadb5bdb523865637642e8faebe0a6e91f98e19" xml:space="preserve">
+    <value>GPS 卫星数量不足</value>
+    <comment>"Not enough GPS Satellites"</comment>
   </data>
   <data name="3630cc0ce6bdbedb2aad41d2599224091d98cd70d8a3b79c7fc3ffc016bbcfa2" xml:space="preserve">
     <value>带宽不足，无法启用日志流</value>
@@ -22323,6 +22523,10 @@ ffdshow
     <value>多边形围栏：距离边界 {0} m</value>
     <comment>"Polygon fence in {0}m"</comment>
   </data>
+  <data name="edc491c9adf878680d9ed8476c5e3e8d13620d20ecb1861e99915dc6e5757696" xml:space="preserve">
+    <value>GPS 质量差</value>
+    <comment>"Poor GPS Quality"</comment>
+  </data>
   <data name="8fe025b2101a715a14646e643c583284f1f522657479fb00cab8a47c665fdc7e" xml:space="preserve">
     <value>弹出窗口</value>
     <comment>"Pop Out"</comment>
@@ -22402,6 +22606,10 @@ VLAN 标记</value>
   <data name="c1badfe86e3962700e0fccf15430ed6241a7d13e8379249913438ab1df9f76ce" xml:space="preserve">
     <value>相对本地原点的东向位置（m）</value>
     <comment>"Position east of local origin (m)"</comment>
+  </data>
+  <data name="8472aeedbc6989cf689743cd53351f17e132894bd676169d4ae4d0e6a7a535f3" xml:space="preserve">
+    <value>位置估计精度低</value>
+    <comment>"Position estimate has low accuracy"</comment>
   </data>
   <data name="7de1b90ef825b621212a10f4cc70e44c46f98da0d59ee21f253247341f6ab8ce" xml:space="preserve">
     <value>位置估计精度较低</value>
@@ -30128,6 +30336,14 @@ gps_point：跟踪单个地面点</value>
     <value>已停止自动调参</value>
     <comment>"Stopped autotune"</comment>
   </data>
+  <data name="4a29f87b8d3253c5c481f5db6db79e5ef05fee715cb203be5f05be629de23d90" xml:space="preserve">
+    <value>停止使用罗盘</value>
+    <comment>"Stopping compass use"</comment>
+  </data>
+  <data name="a81f6315ed5c52de18330393b88d5c3c26dd3ba848874ee9e47681cac7813869" xml:space="preserve">
+    <value>强磁干扰</value>
+    <comment>"Strong magnetic interference"</comment>
+  </data>
   <data name="264e4eb05e65809695e3cff642d54aee255f028b0e7bfb54bf0d9e909f824270" xml:space="preserve">
     <value>样式： </value>
     <comment>"Style: "</comment>
@@ -32843,6 +33059,10 @@ Acc：当前测定位置的精度
     <value>升降速度 (speed)</value>
     <comment>"Vertical Speed (speed)"</comment>
   </data>
+  <data name="6e390c96fbff21915f02d62758d0287203e7c194a170b9032edc036cf0b8246f" xml:space="preserve">
+    <value>垂直速度不稳定</value>
+    <comment>"Vertical velocity unstable"</comment>
+  </data>
   <data name="339cddc8e5b2e300536efaa6b30bb90619f969ce9ab0b8d610e6a657cc3a7530" xml:space="preserve">
     <value>振动</value>
     <comment>"Vibe"</comment>
@@ -33058,6 +33278,10 @@ Acc：当前测定位置的精度
   <data name="13f44ea8fa2a4e0d2ac477bd93865cc1e29328488f9363eb9eb11ed2b59ff70c" xml:space="preserve">
     <value>航点管理：当前航点命令指定的航点不在列表中</value>
     <comment>"WPM: WP CURR CMD: Not in list\t"</comment>
+  </data>
+  <data name="6feb9b67467c594ad8dad0788229a9b73e292e4a2796aaa67c46456512f5572d" xml:space="preserve">
+    <value>正在等待估计器初始化</value>
+    <comment>"Waiting for estimator to initialize"</comment>
   </data>
   <data name="e00accb231f5bdebf5288c2a8c5db84c31441e24cbe7c5678021fbf3828d0f16" xml:space="preserve">
     <value>正在等待第一条 HIL_STATE 消息</value>

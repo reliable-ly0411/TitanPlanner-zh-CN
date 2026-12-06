@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Text.RegularExpressions;
 using MissionPlanner.Utilities;
 using static MAVLink;
@@ -15,9 +16,12 @@ namespace MissionPlanner
         private const string Arming = "arming_check";
         private const string Health = "health";
         private const MAV_SEVERITY Emergency = MAV_SEVERITY.EMERGENCY;
+        private const MAV_SEVERITY Alert = MAV_SEVERITY.ALERT;
         private const MAV_SEVERITY Critical = MAV_SEVERITY.CRITICAL;
         private const MAV_SEVERITY Error = MAV_SEVERITY.ERROR;
         private const MAV_SEVERITY Warning = MAV_SEVERITY.WARNING;
+        private const MAV_SEVERITY Info = MAV_SEVERITY.INFO;
+        private const uint Catalog118 = 0x21903a56;
 
         private static readonly Dictionary<uint, (string Group, string Name, MAV_SEVERITY Level,
             MAV_SEVERITY? AlternateLevel, string Key, Regex Pattern)> Reviews =
@@ -95,6 +99,126 @@ namespace MissionPlanner
                 "Crash dumps present on SD card", null),
             [0x018f954d] = (Health, "check_task_watchdog_present", Error, null,
                 "Task watchdog dumps present on SD card", null),
+
+            // Commander sensor, estimator and navigation-state checks in the reviewed catalogs.
+            [0x017d8bff] = (Health, "check_accel_missing", Error, null,
+                "Accelerometer sensor {0} missing", Exact(@"Accelerometer sensor ([0-3]) missing")),
+            [0x01f7a68f] = (Health, "check_accel_no_data", Error, null,
+                "No valid data from Accelerometer {0}", Exact(@"No valid data from Accelerometer ([0-3])")),
+            [0x015314f8] = (Arming, "check_accel_not_calibrated", Error, null,
+                "Accelerometer {0} uncalibrated", Exact(@"Accelerometer ([0-3]) uncalibrated")),
+            [0x014dc0a9] = (Health, "check_baro_missing", Error, null,
+                "Barometer {0} missing", Exact(@"Barometer ([0-3]) missing")),
+            [0x0130a9ed] = (Health, "check_baro_no_data", Error, null,
+                "No valid data from barometer {0}", Exact(@"No valid data from barometer ([0-3])")),
+            [0x01826186] = (Health, "check_distance_sensor_invalid", Error, null,
+                "No valid data from distance sensor {0}", Exact(@"No valid data from distance sensor ([0-9])")),
+            [0x01d9009d] = (Health, "check_distance_sensor_missing", Error, null,
+                "Distance sensor {0} missing", Exact(@"Distance sensor ([0-9]) missing")),
+            [0x019810fb] = (Arming, "check_estimator_gnss_fault", Critical, null,
+                "GNSS heading not reliable", null),
+            [0x01e95843] = (DefaultGroup, "check_estimator_gnss_fusion_started", Info, null,
+                "GNSS data fusion started", null),
+            [0x01e04aa7] = (DefaultGroup, "check_estimator_gnss_fusion_stopped", Error, Info,
+                "GNSS data fusion stopped", null),
+            [0x0195f7e5] = (DefaultGroup, "check_estimator_gnss_warning_jamming", Alert, null,
+                "GNSS signal jammed", null),
+            [0x018c1577] = (DefaultGroup, "check_estimator_gnss_warning_spoofing", Alert, null,
+                "GNSS signal spoofed", null),
+            [0x01bcbe91] = (Arming, "check_estimator_gps_fix_too_low", Error, Warning,
+                "GPS fix too low", null),
+            [0x011fdcb7] = (Arming, "check_estimator_gps_generic", Error, Warning,
+                "Poor GPS Quality", null),
+            [0x01573ccc] = (Arming, "check_estimator_gps_hor_pos_drift_too_high", Error, Warning,
+                "GPS Horizontal Position Drift too high", null),
+            [0x011002bc] = (Arming, "check_estimator_gps_hor_pos_err_too_high", Error, Warning,
+                "GPS Horizontal Position Error too high", null),
+            [0x014bea7b] = (Arming, "check_estimator_gps_hor_speed_drift_too_high", Error, Warning,
+                "GPS Horizontal Speed Drift too high", null),
+            [0x01e4cff8] = (Arming, "check_estimator_gps_jammed", Error, Warning,
+                "GPS signal jammed", null),
+            [0x01c30301] = (Arming, "check_estimator_gps_jamming_critical", Critical, null,
+                "GPS jamming detected", null),
+            [0x01929c22] = (Arming, "check_estimator_gps_not_fusing", Error, Warning,
+                "Estimator not using GPS", null),
+            [0x01c7ce3a] = (Arming, "check_estimator_gps_num_sats_too_low", Error, Warning,
+                "Not enough GPS Satellites", null),
+            [0x019b9fc1] = (Arming, "check_estimator_gps_pdop_too_high", Error, Warning,
+                "GPS PDOP too high", null),
+            [0x01a2f18f] = (Arming, "check_estimator_gps_speed_acc_too_low", Error, Warning,
+                "GPS Speed Accuracy too low", null),
+            [0x0184f6d6] = (Arming, "check_estimator_gps_spoofed", Error, Warning,
+                "GPS signal spoofed", null),
+            [0x01af6fd6] = (Arming, "check_estimator_gps_vert_pos_drift_too_high", Error, Warning,
+                "GPS Vertical Position Drift too high", null),
+            [0x0107dfde] = (Arming, "check_estimator_gps_vert_pos_err_too_high", Error, Warning,
+                "GPS Vertical Position Error too high", null),
+            [0x01641231] = (Arming, "check_estimator_gps_vert_speed_drift_too_high", Error, Warning,
+                "GPS Vertical Speed Drift too high", null),
+            [0x01ccdef5] = (Arming, "check_estimator_heading_no_source", Error, null,
+                "No heading reference", null),
+            [0x01fdf2ed] = (Arming, "check_estimator_heading_not_stable", Error, null,
+                "Heading estimate not stable", null),
+            [0x019303ee] = (Arming, "check_estimator_hgt_not_stable", Error, null,
+                "Height estimate not stable", null),
+            [0x013723bc] = (Arming, "check_estimator_high_accel_bias", Error, null,
+                "High Accelerometer Bias", null),
+            [0x018e0455] = (Arming, "check_estimator_high_gyro_bias", Error, null,
+                "High Gyro Bias", null),
+            [0x0193fa1b] = (Arming, "check_estimator_hor_pos_not_stable", Error, null,
+                "Horizontal position unstable", null),
+            [0x0187d640] = (Arming, "check_estimator_hor_vel_not_stable", Error, null,
+                "Horizontal velocity unstable", null),
+            [0x01a73d05] = (Arming, "check_estimator_low_position_accuracy", Error, null,
+                "Position estimate has low accuracy", null),
+            [0x0136fb09] = (Arming, "check_estimator_mag_fault", Critical, null,
+                "Stopping compass use", null),
+            [0x01efc45f] = (Arming, "check_estimator_mag_interference", Warning, null,
+                "Strong magnetic interference", null),
+            [0x015c61c2] = (Arming, "check_estimator_missing_data", Info, null,
+                "Waiting for estimator to initialize", null),
+            [0x010e2ef5] = (DefaultGroup, "check_estimator_position_failure_imminent", Error, null,
+                "Estimated position error is approaching the failsafe threshold", null),
+            [0x018bf108] = (Arming, "check_estimator_vert_vel_not_stable", Error, null,
+                "Vertical velocity unstable", null),
+            [0x01367450] = (Health, "check_gyro_missing", Error, null,
+                "Gyro sensor {0} missing", Exact(@"Gyro sensor ([0-3]) missing")),
+            [0x01af2538] = (Health, "check_gyro_no_data", Error, null,
+                "No valid data from Gyro {0}", Exact(@"No valid data from Gyro ([0-3])")),
+            [0x01143d71] = (Arming, "check_gyro_not_calibrated", Error, null,
+                "Gyro {0} uncalibrated", Exact(@"Gyro ([0-3]) uncalibrated")),
+            [0x012eb534] = (Arming, "check_imu_accel_inconsistent", Warning, null,
+                "Accel {0} inconsistent", Exact(@"Accel ([0-3]) inconsistent")),
+            [0x0125deb1] = (Arming, "check_imu_gyro_inconsistent", Warning, null,
+                "Gyro {0} inconsistent", Exact(@"Gyro ([0-3]) inconsistent")),
+            [0x0150788c] = (Arming, "check_mag_consistency", Error, null,
+                "Compass inconsistent by {0} degrees", Exact(@"Compass inconsistent by ([0-9]|[1-9][0-9]|1[0-7][0-9]|180) degrees")),
+            [0x015f7d7c] = (Arming, "check_mag_fault", Error, null,
+                "Estimator fault due to Compass {0}", Exact(@"Estimator fault due to Compass ([0-3])")),
+            [0x01ead058] = (Health, "check_mag_missing", Error, null,
+                "Compass sensor {0} missing", Exact(@"Compass sensor ([0-3]) missing")),
+            [0x0161d170] = (Health, "check_mag_no_data", Error, null,
+                "No valid data from Compass {0}", Exact(@"No valid data from Compass ([0-3])")),
+            [0x01ff12f9] = (Arming, "check_mag_not_calibrated", Error, null,
+                "Compass {0} uncalibrated", Exact(@"Compass ([0-3]) uncalibrated")),
+            [0x015aafc1] = (Arming, "check_mag_sys_has_mag_missing", Error, null,
+                "Found {0} compass (required: {1})", Exact(@"Found (?![1-3] compass \(required: 1\)|[23] compass \(required: 2\)|3 compass \(required: 3\))([0-3]) compass \(required: ([1-4])\)")),
+            [0x01932569] = (Arming, "check_modes_angular_velocity", Critical, null,
+                "Angular velocity not valid", null),
+            [0x019f748f] = (Arming, "check_modes_attitude", Critical, null,
+                "No valid attitude estimate", null),
+            [0x01013630] = (Arming, "check_modes_home_position", Info, null,
+                "Home position not set", null),
+            [0x01c1a1ec] = (Arming, "check_modes_local_alt", Critical, null,
+                "Navigation error: No valid altitude estimate", null),
+        };
+
+        // These senders kept their event IDs while changing their 1.18 wording or external level.
+        private static readonly Dictionary<uint, (MAV_SEVERITY Level, string Key)> RevisedIn118 =
+            new Dictionary<uint, (MAV_SEVERITY, string)>
+        {
+            [0x01c30301] = (Warning, "GPS jamming detected"),
+            [0x01fdf2ed] = (Error, "Heading estimate invalid"),
         };
 
         internal static Func<string> CreateSuffix(uint catalogCrc, uint id, byte severity,
@@ -102,12 +226,20 @@ namespace MissionPlanner
         {
             // The general manifest is tied to its verified Type 4 archive by the catalog loader.
             // These are the reviewed component 1 catalogs from 1.17 FMUv6X/SIH and 1.18 FMUv6X.
-            if (catalogCrc != 0x6b2c37c2 && catalogCrc != 0x4aef6b91 && catalogCrc != 0x21903a56)
+            if (catalogCrc != 0x6b2c37c2 && catalogCrc != 0x4aef6b91 && catalogCrc != Catalog118)
                 return null;
 
+            if (!Reviews.TryGetValue(id, out var review) || entry.group != review.Group || entry.name != review.Name)
+                return null;
+
+            if (catalogCrc == Catalog118 && RevisedIn118.TryGetValue(id, out var changed))
+            {
+                review.Level = changed.Level;
+                review.Key = changed.Key;
+            }
+
             var level = (MAV_SEVERITY)severity;
-            if (!Reviews.TryGetValue(id, out var review) || entry.group != review.Group || entry.name != review.Name ||
-                (level != review.Level && level != review.AlternateLevel))
+            if (level != review.Level && level != review.AlternateLevel)
                 return null;
 
             if (review.Pattern == null)
@@ -116,11 +248,11 @@ namespace MissionPlanner
             var match = review.Pattern.Match(entry.message);
             if (!match.Success)
                 return null;
-            string argument = match.Groups[1].Value;
+            var arguments = match.Groups.Cast<Group>().Skip(1).Select(group => (object)group.Value).ToArray();
             return () =>
             {
                 var translation = Localize(review.Key);
-                return translation == null ? null : string.Format(CultureInfo.InvariantCulture, translation, argument);
+                return translation == null ? null : string.Format(CultureInfo.InvariantCulture, translation, arguments);
             };
         }
 
