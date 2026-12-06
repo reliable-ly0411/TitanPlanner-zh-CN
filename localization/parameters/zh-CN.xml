@@ -332404,6 +332404,14 @@
     <english>This is an RC input channel for requesting engine start. Engine will try to start when channel is at or above 1700. Engine will stop when channel is at or below 1300. Between 1301 and 1699 the engine will not change state unless a MAVLink command or mission item commands a state change, or the vehicle is disarmed. See ICE_STARTCHN_MIN parameter to change engine stop PWM value and/or to enable debouncing of the START_CH to avoid accidental engine kills due to noise on channel.</english>
     <chinese>旧版内燃机启停请求所用的遥控输入通道。0 表示不分配；固件仅在该通道存在且遥控输入有效时读取。有效输入经过去抖后达到 1700 会形成启动请求；大于 800 且不超过 1300 会形成停止请求。其余区间不形成这个通道的启停请求，发动机状态还受其它命令和上锁逻辑约束。低于 ICE_STARTCHN_MIN 的读数沿用上次有效命令状态；固件对变化的档位作 300 毫秒去抖。</chinese>
   </translation>
+  <translation family="Plane" parameter="LAND_DS_SLOPE_B" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7,4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="796667d8bb0b0c25dcd25adb28f0e269c4a7c8c6950ac2dac90349c0b5bc770c" recordSha256="91cfe65ab3ee11db80579ed0fff0b017bda9cc8222d36bd9feadd9ea6428f9e4">
+    <english>The a component of distance = a*wind + b</english>
+    <chinese>深失速着陆距离模型的常数项 b。估算进入失速时的前行距离时，在按航向计算的迎风分量乘以系数 a 后加上本值。勘误：原英文把此项误写为 a，固定固件将它作为相加的常数项 b。</chinese>
+  </translation>
+  <translation family="Plane" parameter="TECS_LAND_ARSPD" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7,4.6.0,4.6.1,4.6.2,4.6.3" englishSha256="e107a21effb6086d303059960f8c2c4e2c39afa6f1ad5e1b99cffcd5fc91420c" recordSha256="30dbd641d65e17ca7ccfc16243beebf29223b1f7a8c230da2c9fb5b29de242c5">
+    <english>When performing an autonomus landing, this value is used as the goal airspeed during approach.  Max airspeed allowed is Trim Airspeed or AIRSPEED_MAX as defined by LAND_OPTIONS bitmask.  Note that this parameter is not useful if your platform does not have an airspeed sensor (use TECS_LAND_THR instead).  If negative then this value is halfway between AIRSPEED_MIN and TRIM_CRUISE_CM speed for fixed wing autolandings.</english>
+    <chinese>固定翼进近的目标空速，数值以米每秒解释。固定翼坡度着陆进近中，非负值作为基础目标；负值时，固件取最小空速与巡航空速的平均值。LAND_OPTIONS 决定空速上限使用巡航空速还是 AIRSPEED_MAX，实际目标还受迎风补偿与进近阶段影响。没有可用空速控制时，TECS_LAND_THR 属于相应的进近油门路径。</chinese>
+  </translation>
   <translation family="Copter" parameter="BATT2_ARM_VOLT" field="Description" versions="4.0.8,4.1.6,4.2.4,4.3.8,4.4.4,4.5.7,4.6.3,4.7.3" englishSha256="ad07ae4ce831bf9d28ccd7a7c484858fa53d8b35ad32f4e15b946f4fde7e5aa6" recordSha256="c27b681a47207acf125405fd6a6b7171c0ee76ac200c313e676a8cf9275a0003">
     <english>Battery voltage level which is required to arm the aircraft. Set to 0 to allow arming at any voltage.</english>
     <chinese>达到此电池电压后才满足解锁的电压条件。设为 0 时跳过此项电压检查。</chinese>
