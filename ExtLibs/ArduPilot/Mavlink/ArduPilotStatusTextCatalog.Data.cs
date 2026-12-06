@@ -1563,6 +1563,9 @@ namespace MissionPlanner
             var builds492 = new[] { 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 150, 151, 152, 153, 154, 155, 156, 157, 158, 161, 162, 163 };
             var builds493 = new[] { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 161, 162, 163 };
             var builds494 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 161, 162, 163 };
+            var builds495 = new[] { 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154, 160, 161, 162, 163 };
+            var builds496 = new[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154, 160, 161, 162, 163 };
+            var builds497 = new[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154, 161, 162, 163 };
             return new[]
             {
                 new[]
@@ -1756,12 +1759,12 @@ namespace MissionPlanner
                     new StatusRule("Lua:\\ All\\ directory's\\ disabled\\ see\\ SCR_DIR_DISABLE", "Lua: All directory's disabled see SCR_DIR_DISABLE", builds113),
                     new StatusRule("Arm:\\ Compass\\ ([1-3])\\ not\\ healthy", "Arm: Compass {0} not healthy", builds171),
                     new StatusRule("Arm:\\ Altitude\\ disparity", "Arm: Altitude disparity", builds333),
-                    new StatusRule("PreArm:\\ Compass\\ calibration\\ running", "PreArm: Compass calibration running", builds353),
-                    new StatusRule("PreArm:\\ Compass\\ calibrated\\ requires\\ reboot", "PreArm: Compass calibrated requires reboot", builds353),
+                    new StatusRule("PreArm:\\ Compass\\ calibration\\ running", "PreArm: Compass calibration running", builds497),
+                    new StatusRule("PreArm:\\ Compass\\ calibrated\\ requires\\ reboot", "PreArm: Compass calibrated requires reboot", builds497),
                     new StatusRule("PreArm:\\ IOMCU\\ is\\ unhealthy", "PreArm: IOMCU is unhealthy", builds353),
                     new StatusRule("PreArm:\\ Disarm\\ Switch\\ on", "PreArm: Disarm Switch on", builds437),
-                    new StatusRule("Arm:\\ Compass\\ calibration\\ running", "Arm: Compass calibration running", builds382),
-                    new StatusRule("Arm:\\ Compass\\ calibrated\\ requires\\ reboot", "Arm: Compass calibrated requires reboot", builds382),
+                    new StatusRule("Arm:\\ Compass\\ calibration\\ running", "Arm: Compass calibration running", builds490),
+                    new StatusRule("Arm:\\ Compass\\ calibrated\\ requires\\ reboot", "Arm: Compass calibrated requires reboot", builds490),
                     new StatusRule("Arm:\\ IOMCU\\ is\\ unhealthy", "Arm: IOMCU is unhealthy", builds382),
                     new StatusRule("Arm:\\ Disarm\\ Switch\\ on", "Arm: Disarm Switch on", builds490),
                     new StatusRule("PreArm:\\ Failed\\ to\\ open\\ fence\\ storage", "PreArm: Failed to open fence storage", builds383),
@@ -3499,7 +3502,7 @@ namespace MissionPlanner
                     new StatusRule("Mission\\ Complete", "Mission Complete", builds319),
                     new StatusRule("Dock:\\ target\\ not\\ acquired", "Dock: target not acquired", builds326),
                     new StatusRule("Dock:\\ Set\\ DOCK_DIR\\ or\\ disable\\ heading\\ correction", "Dock: Set DOCK_DIR or disable heading correction", builds326),
-                    new StatusRule("Disarm\\ to\\ allow\\ compass\\ calibration", "Disarm to allow compass calibration", builds338),
+                    new StatusRule("Disarm\\ to\\ allow\\ compass\\ calibration", "Disarm to allow compass calibration", builds440),
                     new StatusRule("Entered\\ VTOL\\ mode", "Entered VTOL mode", builds331),
                     new StatusRule("Exited\\ VTOL\\ mode", "Exited VTOL mode", builds331),
                     new StatusRule("Fence\\ breach\\ cleared", "Fence breach cleared", builds343),
@@ -3841,8 +3844,8 @@ namespace MissionPlanner
                     new StatusRule("Chip\\ erase\\ complete", "Chip erase complete", builds336),
                     new StatusRule("Chip\\ erase\\ started", "Chip erase started", builds336),
                     new StatusRule("Climbing\\ to\\ TKOFF\\ alt\\ then\\ loitering", "Climbing to TKOFF alt then loitering", builds328),
-                    new StatusRule("CompassLearn:\\ Finished", "CompassLearn: Finished", builds339),
-                    new StatusRule("CompassLearn:\\ Initialised", "CompassLearn: Initialised", builds418),
+                    new StatusRule("CompassLearn:\\ Finished", "CompassLearn: Finished", builds495),
+                    new StatusRule("CompassLearn:\\ Initialised", "CompassLearn: Initialised", builds496),
                     new StatusRule("Crow\\ Flaps\\ Disabled", "Crow Flaps Disabled", builds329),
                     new StatusRule("Failed\\ to\\ pause", "Failed to pause", builds342),
                     new StatusRule("Failed\\ to\\ resume", "Failed to resume", builds342),
@@ -3984,8 +3987,8 @@ namespace MissionPlanner
                     new StatusRule("Landing\\ slope\\ too\\ steep,\\ aborting\\ \\((-?[0-9]{1,12})m\\ (-?[0-9]{1,12}\\.[0-9]{1})deg\\)", "Landing slope too steep, aborting ({0}m {1}deg)", builds114),
                     new StatusRule("Landing\\ glide\\ slope\\ (-?[0-9]{1,12}\\.[0-9]{1})\\ degrees", "Landing glide slope {0} degrees", builds114),
                     new StatusRule("Parachute:\\ Released", "Parachute: Released", builds112),
-                    new StatusRule("Mag\\(([0-9]{1,10})\\)\\ good\\ orientation:\\ ([0-9]{1,10})\\ (-?[0-9]{1,12}\\.[0-9]{1})", "Mag({0}) good orientation: {1} {2}", builds419),
-                    new StatusRule("Mag\\(([0-9]{1,10})\\)\\ new\\ orientation:\\ ([0-9]{1,10})\\ was\\ ([0-9]{1,10})\\ (-?[0-9]{1,12}\\.[0-9]{1})", "Mag({0}) new orientation: {1} was {2} {3}", builds419),
+                    new StatusRule("Mag\\(([0-9]{1,10})\\)\\ good\\ orientation:\\ ([0-9]{1,10})\\ (-?[0-9]{1,12}\\.[0-9]{1})", "Mag({0}) good orientation: {1} {2}", builds444),
+                    new StatusRule("Mag\\(([0-9]{1,10})\\)\\ new\\ orientation:\\ ([0-9]{1,10})\\ was\\ ([0-9]{1,10})\\ (-?[0-9]{1,12}\\.[0-9]{1})", "Mag({0}) new orientation: {1} was {2} {3}", builds444),
                     new StatusRule("CompassLearn:\\ have\\ earth\\ field", "CompassLearn: have earth field", builds117),
                     new StatusRule("CompassLearn:\\ finished", "CompassLearn: finished", builds117),
                     new StatusRule("GPS\\ (-?[0-9]{1,10}):\\ was\\ not\\ found", "GPS {0}: was not found", builds479),

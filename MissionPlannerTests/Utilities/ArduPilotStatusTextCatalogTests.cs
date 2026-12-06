@@ -70,8 +70,9 @@ namespace MissionPlannerTests.Utilities
                 Assert.IsNull(Translate(Vehicle.SUBMARINE, version + 0x100u, hash, Severity.CRITICAL, leak));
                 Assert.IsNull(Translate(Vehicle.QUADROTOR, version, hash, Severity.CRITICAL, leak));
                 Assert.IsNull(Translate(Vehicle.SUBMARINE, version, hash, Severity.CRITICAL, leak, "zh-Hans"));
-                Assert.IsNull(Translate(Vehicle.SUBMARINE, version, hash, Severity.CRITICAL, displayOnly,
-                    entryPoint: "TranslateDisplay"));
+                Assert.AreEqual("解锁：罗盘正在校准",
+                    Translate(Vehicle.SUBMARINE, version, hash, Severity.CRITICAL, displayOnly, entryPoint: "TranslateDisplay"));
+                Assert.IsNull(Translate(Vehicle.SUBMARINE, version, hash, Severity.CRITICAL, displayOnly));
                 Assert.IsNull(Translate(Vehicle.SUBMARINE, version, hash, Severity.CRITICAL, displayOnly,
                     entryPoint: "TranslateReviewedDisplaySpeech"));
             }
