@@ -10,7 +10,7 @@ namespace MissionPlanner
 {
     // A display review does not grant speech eligibility. The event catalog owns
     // the original English text and argument decoding.
-    internal static class Px4EventDisplay
+    internal static partial class Px4EventDisplay
     {
         private const string DefaultGroup = "default";
         private const string Arming = "arming_check";
@@ -708,7 +708,12 @@ namespace MissionPlanner
             if (catalogCrc != 0x6b2c37c2 && catalogCrc != 0x4aef6b91 && catalogCrc != Catalog118)
                 return null;
 
-            if (!Reviews.TryGetValue(id, out var review) || entry.name != review.Name)
+            if (catalogCrc == Catalog118 && DynamicRevisions118.TryGetValue(id, out var revisedDynamic))
+                return CreateDynamicSuffix(revisedDynamic, severity, entry);
+            if (!Reviews.TryGetValue(id, out var review))
+                return DynamicReviews.TryGetValue(id, out var dynamicReview)
+                    ? CreateDynamicSuffix(dynamicReview, severity, entry) : null;
+            if (entry.name != review.Name)
                 return null;
 
             if (catalogCrc == Catalog118 && RevisedIn118.TryGetValue(id, out var changed))
