@@ -19,6 +19,17 @@ namespace MissionPlannerTests.Utilities
         private const string FusionStopped = "GNSS data fusion stopped\t";
         private const string SignalSpoofed = "GNSS signal spoofed\t";
         private static readonly byte[] Px4Hash = { 0, 0, 0, 0xc4, 0xd1, 0x2a, 0xf1, 0xd6 };
+        private static readonly (uint Version, ulong Hash)[] ModernPx4SpeechBuilds =
+        {
+            (0x010e00ffu, 0xb8c541dd72000000UL), (0x010e01ffu, 0xbeb834af2b000000UL),
+            (0x010e02ffu, 0x9687324778000000UL), (0x010e03ffu, 0x1dacb4cdef000000UL),
+            (0x010e04ffu, 0x1555f2bd22000000UL), (0x010f00ffu, 0x30e763b678000000UL),
+            (0x010f01ffu, 0x93eef0c787000000UL), (0x010f02ffu, 0x4817c0618a000000UL),
+            (0x010f03ffu, 0x8017135965000000UL), (0x010f04ffu, 0x99c40407ff000000UL),
+            (0x011000ffu, 0x6ea3539157000000UL), (0x011001ffu, 0x94cb201279000000UL),
+            (0x011001c0u, 0x94cb201279000000UL), (0x011002ffu, 0x54f0455ffc000000UL),
+            (0x011100ffu, 0xd6f12ad1c4000000UL), (0x011200ffu, 0x935addf1d6000000UL),
+        };
 
         private sealed class SpeechQueue : ISpeech, ISpeechSubmission
         {
@@ -3444,17 +3455,6 @@ namespace MissionPlannerTests.Utilities
         [DoNotParallelize]
         public void Px4BatterySpeechKeepsTheWireTextsAndSeveritiesOfEachPinnedBuild()
         {
-            var builds = new[]
-            {
-                (0x010e00ffu, 0xb8c541dd72000000UL), (0x010e01ffu, 0xbeb834af2b000000UL),
-                (0x010e02ffu, 0x9687324778000000UL), (0x010e03ffu, 0x1dacb4cdef000000UL),
-                (0x010e04ffu, 0x1555f2bd22000000UL), (0x010f00ffu, 0x30e763b678000000UL),
-                (0x010f01ffu, 0x93eef0c787000000UL), (0x010f02ffu, 0x4817c0618a000000UL),
-                (0x010f03ffu, 0x8017135965000000UL), (0x010f04ffu, 0x99c40407ff000000UL),
-                (0x011000ffu, 0x6ea3539157000000UL), (0x011001ffu, 0x94cb201279000000UL),
-                (0x011001c0u, 0x94cb201279000000UL), (0x011002ffu, 0x54f0455ffc000000UL),
-                (0x011100ffu, 0xd6f12ad1c4000000UL), (0x011200ffu, 0x935addf1d6000000UL),
-            };
             var sharedFaults = new[]
             {
                 ("under voltage", "欠压"), ("over voltage", "过压"), ("cell fault", "电芯故障"),
@@ -3471,7 +3471,7 @@ namespace MissionPlannerTests.Utilities
                 Settings.config = new Dictionary<string, string>(previousSettings);
                 Settings.Instance["speechenable"] = "True";
                 Settings.Instance["severity"] = "4";
-                foreach (var (version, hash) in builds)
+                foreach (var (version, hash) in ModernPx4SpeechBuilds)
                 foreach (var vehicle in new[] { MAV_TYPE.FIXED_WING, MAV_TYPE.QUADROTOR })
                 {
                     var notices = new List<(string Raw, MAV_SEVERITY Severity, string Chinese)>
@@ -3638,6 +3638,106 @@ namespace MissionPlannerTests.Utilities
                         replay.Status(message, severity, 1);
                         Assert.AreEqual(message, speaker.Accepted.Last());
                     }
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                Settings.config = previousSettings;
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void Px4PowerResourceAndStorageSpeechUseEachFirmwareFormat()
+        {
+            const string redundancy = "Preflight Fail: Power redundancy not met: ";
+            const string longCrash = "Preflight Fail: Crash dumps present on SD, vehicle needs service";
+            const string shortCrash = "Preflight Fail: Crash dumps present on SD";
+            const string ram = "Preflight Fail: RAM usage too high: 89.4%";
+            const string watchdog = "Preflight Fail: Task watchdog dumps present on SD";
+            const string logger = "[logger] Not logging; SD almost full: ";
+            const string storage = "[logger] Storage full: 0 MiB free\t";
+            var speaker = new SpeechQueue();
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var previousSettings = Settings.config;
+            try
+            {
+                MAVLinkInterface.Speech = speaker;
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                Settings.Instance["speechenable"] = "True";
+                Settings.Instance["severity"] = "4";
+                foreach (var (version, hash) in ModernPx4SpeechBuilds)
+                {
+                    bool hasRam = version >= 0x01100000;
+                    bool hasModernRedundancy = version >= 0x01110000;
+                    bool hasLongCrash = version < 0x010f0000;
+                    bool hasNewLogger = version == 0x011200ff;
+                    using (var replay = new Replay())
+                    {
+                        replay.Receiver.sysidcurrent = 1;
+                        replay.Receiver.compidcurrent = 1;
+                        replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: version, hash: BitConverter.GetBytes(hash));
+                        var cases = new[]
+                        {
+                            ("Preflight Fail: Power module not connected", "预检失败：电源模块未连接"),
+                            ("Preflight Fail: system power unavailable", "预检失败：系统供电不可用"),
+                            ("Preflight Fail: Avionics Power low:   4.60 Volt", "预检失败：航空电子设备供电电压过低（  4.60 Volt）"),
+                            ("Preflight Fail: Avionics Power high:   5.52 Volt", "预检失败：航空电子设备供电电压过高（  5.52 Volt）"),
+                            (redundancy + "1 instead of 2", hasModernRedundancy ? null : "预检失败：供电冗余不足，已有 1 路，需要 2 路"),
+                            (redundancy + "1 of 2", hasModernRedundancy ? "预检失败：供电冗余不足，已有 1 路，需要 2 路" : null),
+                            (redundancy + (hasModernRedundancy ? "2 of 2" : "2 instead of 2"), null),
+                            ("Preflight Fail: CPU load too high: 91.2%", "预检失败：CPU 负载过高（91.2%）"),
+                            ("Preflight Fail: No CPU load information", hasRam ? null : "预检失败：暂无 CPU 负载信息"),
+                            ("Preflight Fail: No CPU and RAM load information", hasRam ? "预检失败：暂无 CPU 和 RAM 负载信息" : null),
+                            (ram, hasRam ? "预检失败：RAM 使用率过高（89.4%）" : null),
+                            ("Preflight Fail: Missing FMU SD Card", "预检失败：缺少 FMU 的 SD 卡"),
+                            (shortCrash, hasLongCrash ? null : "预检失败：SD 卡上有崩溃转储"),
+                            (longCrash, hasLongCrash ? "预检失败：SD 卡上有崩溃转储，飞行器需要检修" : null),
+                            (watchdog, hasNewLogger ? "预检失败：SD 卡上有任务看门狗转储" : null),
+                            (storage, hasNewLogger ? "[logger] 存储空间已满，剩余 0 MiB" : null),
+                            (logger + "50 MiB\t", null),
+                            ("Preflight Fail: Avionics Power low: 4.60 Volt", null),
+                        };
+
+                        ushort id = 1;
+                        foreach (var (raw, chinese) in cases)
+                        {
+                            int count = speaker.Accepted.Count;
+                            replay.CompleteStatusText(raw, MAV_SEVERITY.CRITICAL, id++);
+                            Assert.AreEqual(count + 1, speaker.Accepted.Count);
+                            Assert.AreEqual(chinese ?? raw, speaker.Accepted.Last(), $"{version:X8}: {raw}");
+                            Assert.AreEqual(raw, replay.Receiver.MAV.cs.messages.Last().message);
+                            Assert.AreEqual(MAV_SEVERITY.CRITICAL, replay.Receiver.MAV.cs.messageHighSeverity);
+                        }
+
+                        if (!hasNewLogger)
+                        {
+                            for (int mib = 0; mib < 50; mib++)
+                            {
+                                replay.Status($"{logger}{mib} MiB\t", MAV_SEVERITY.CRITICAL, id++);
+                                Assert.AreEqual($"[logger] 未记录日志，SD 卡空间即将用尽（{mib} MiB）", speaker.Accepted.Last());
+                            }
+                        }
+                    }
+                }
+
+                using (var replay = new Replay())
+                {
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove(version: 0x010e00ff, hash: new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 });
+                    int count = speaker.Accepted.Count;
+                    replay.Status(longCrash.Substring(0, 50), MAV_SEVERITY.WARNING, 80);
+                    Assert.AreEqual(count, speaker.Accepted.Count);
+                    replay.Status(longCrash.Substring(50), MAV_SEVERITY.CRITICAL, 80, sequence: 1);
+                    Assert.AreEqual(longCrash, speaker.Accepted.Last());
+                    replay.Status(longCrash.Substring(0, 50), MAV_SEVERITY.CRITICAL, 0);
+                    Assert.AreEqual(longCrash.Substring(0, 50), speaker.Accepted.Last());
+                    replay.Status(longCrash.Substring(50), MAV_SEVERITY.CRITICAL, 81, sequence: 1);
+                    Assert.AreEqual(count + 2, speaker.Accepted.Count);
+                    replay.Status(longCrash.Substring(0, 50), MAV_SEVERITY.CRITICAL, 81);
+                    Assert.AreEqual("预检失败：SD 卡上有崩溃转储，飞行器需要检修", speaker.Accepted.Last());
                 }
             }
             finally
