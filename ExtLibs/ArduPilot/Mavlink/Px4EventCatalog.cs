@@ -49,8 +49,12 @@ namespace MissionPlanner
                 return null;
 
             return Load(() => ReadArchive(logPath + ".px4-component.json.xz"),
-                () => ReadArchive(logPath + ".px4-events.json.xz"), allowExternalSidecar: true);
+                _ => ReadArchive(logPath + ".px4-events.json.xz"), allowExternalSidecar: true);
         }
+
+        internal static Px4EventCatalog OpenBundledReplay(uint crc) =>
+            Load(() => ReadBundledArchive("General", crc), type4Crc => ReadBundledArchive("Type4", type4Crc),
+                crc, allowExternalSidecar: true);
 
         internal static Px4EventCatalog OpenCached(uint crc)
         {
@@ -74,7 +78,7 @@ namespace MissionPlanner
 
             byte[] general = null, events = null;
             var catalog = Load(() => general = download(GeneralFile),
-                () => events = download(EventsFile), crc);
+                _ => events = download(EventsFile), crc);
             if (catalog == null || !active())
                 return null;
 
@@ -100,9 +104,9 @@ namespace MissionPlanner
 
         private static Px4EventCatalog Open(string path, uint crc) =>
             Load(() => ReadArchive(path + ".px4-component.json.xz"),
-                () => ReadArchive(path + ".px4-events.json.xz"), crc);
+                _ => ReadArchive(path + ".px4-events.json.xz"), crc);
 
-        private static Px4EventCatalog Load(Func<byte[]> readGeneral, Func<byte[]> readEvents,
+        private static Px4EventCatalog Load(Func<byte[]> readGeneral, Func<uint, byte[]> readEvents,
             uint? expectedCrc = null, bool allowExternalSidecar = false)
         {
             try
@@ -129,7 +133,7 @@ namespace MissionPlanner
                      uri != externalUri))
                     return null;
 
-                var bytes = readEvents();
+                var bytes = readEvents(catalogCrc);
                 if (bytes == null || MAVFtp.crc_crc32(0, bytes) != catalogCrc)
                     return null;
 
@@ -185,6 +189,13 @@ namespace MissionPlanner
         {
             using (var file = File.OpenRead(path))
                 return ReadBounded(file, MaxArchiveSize);
+        }
+
+        private static byte[] ReadBundledArchive(string kind, uint crc)
+        {
+            var name = "MissionPlanner.ArduPilot.Px4Replay." + kind + "." + crc.ToString("x8", Invariant) + ".xz";
+            using (var resource = typeof(Px4EventCatalog).Assembly.GetManifestResourceStream(name))
+                return resource == null ? null : ReadBounded(resource, MaxArchiveSize);
         }
 
         private static byte[] Unpack(byte[] bytes)

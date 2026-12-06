@@ -131,7 +131,8 @@ namespace MissionPlanner
                 if (catalog?.GeneralCrc == crc)
                     match = catalog;
                 else if (!cachedCatalogs.TryGetValue(crc, out match))
-                    cachedCatalogs[crc] = match = Px4EventCatalog.OpenCached(crc);
+                    cachedCatalogs[crc] = match = Px4EventCatalog.OpenCached(crc) ??
+                                                  Px4EventCatalog.OpenBundledReplay(crc);
             }
             var display = Describe(packet, item, gcsSystem, source.IsPx4, match);
             return (display.message, display.severity, display.listSuffix);

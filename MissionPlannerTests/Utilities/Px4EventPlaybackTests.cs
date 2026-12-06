@@ -75,11 +75,11 @@ namespace MissionPlannerTests.Utilities
                     new mavlink_current_event_sequence_t { sequence = seq, flags = 1 });
 
             internal void Event(ushort seq, uint id = Known, byte level = 0x94,
-                byte system = 1, byte component = 1, byte destination = 0)
+                byte system = 1, byte component = 1, byte destination = 0, byte[] arguments = null)
             {
                 var args = new byte[40];
-                // Little-endian IEEE754 float 12.5 plus enum value 1.
-                new byte[] { 0, 0, 0x48, 0x41, 1 }.CopyTo(args, 0);
+                // The synthetic catalog uses a little-endian float 12.5 followed by enum value 1.
+                (arguments ?? new byte[] { 0, 0, 0x48, 0x41, 1 }).CopyTo(args, 0);
                 Write(MAVLINK_MSG_ID.EVENT, new mavlink_event_t
                 {
                     id = id, sequence = seq, log_levels = level, event_time_boot_ms = seq,
@@ -224,6 +224,59 @@ namespace MissionPlannerTests.Utilities
                 recording.Event(2);
                 recording.Replay(receiver => Assert.AreEqual("[PX4 1/1] EVENT 0x01001001",
                     receiver.MAVlist[1, 1].cs.messages.Single().message));
+            }
+        }
+
+        [DataTestMethod]
+        [DataRow(0x1d70b376u)]
+        [DataRow(0x33590837u)]
+        [DataRow(0x39b0e507u)]
+        [DataRow(0x3b3c4b94u)]
+        [DataRow(0x56a49d75u)]
+        [DataRow(0x79031430u)]
+        [DataRow(0x9af2af7au)]
+        [DataRow(0xa2d3b80cu)]
+        [DataRow(0xaa38dae8u)]
+        [DataRow(0xc4004d2du)]
+        public void BundledV115MetadataDecodesBareTlogOnlyAfterMatchingRecordedIdentity(uint crc)
+        {
+            const uint windSpeedHigh = 0x01ae2860;
+            const string unknown = "[PX4 1/1] EVENT 0x01AE2860";
+            const string windSpeed = "[PX4 1/1 arming check] Wind speed is above limit (12.5 m/s)";
+            var args = new byte[] { 0, 0, 0, 0, 0, 0, 0, 0x48, 0x41 };
+            using (var recording = new Recording(includeCatalog: false))
+            {
+                recording.Heartbeat();
+                recording.Event(1, windSpeedHigh, arguments: args);
+                recording.Metadata(0x12344567);
+                recording.Event(2, windSpeedHigh, arguments: args);
+                recording.Metadata(crc);
+                recording.Event(3, windSpeedHigh, arguments: args);
+                recording.Event(4, windSpeedHigh, level: 0x66, arguments: args);
+
+                recording.Replay(receiver =>
+                {
+                    var rows = receiver.MAVlist[1, 1].cs.messages;
+                    CollectionAssert.AreEqual(new[] { unknown, unknown, windSpeed, windSpeed },
+                        rows.Select(row => row.message).ToArray());
+                    CollectionAssert.AreEqual(new byte[] { 4, 4, 4, 6 },
+                        rows.Select(row => row.severity).ToArray());
+                    var originalCulture = CultureInfo.CurrentUICulture;
+                    try
+                    {
+                        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+                        Assert.IsNull(receiver.MessagesDisplaySuffix(rows, rows[0]));
+                        Assert.IsNull(receiver.MessagesDisplaySuffix(rows, rows[1]));
+                        Assert.AreEqual("风速超过限制（12.5 m/s）", receiver.MessagesDisplaySuffix(rows, rows[2]));
+                        Assert.IsNull(receiver.MessagesDisplaySuffix(rows, rows[3]));
+                        foreach (var culture in new[] { "zh-Hans", "en-US" })
+                        {
+                            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+                            Assert.IsNull(receiver.MessagesDisplaySuffix(rows, rows[2]));
+                        }
+                    }
+                    finally { CultureInfo.CurrentUICulture = originalCulture; }
+                });
             }
         }
 
