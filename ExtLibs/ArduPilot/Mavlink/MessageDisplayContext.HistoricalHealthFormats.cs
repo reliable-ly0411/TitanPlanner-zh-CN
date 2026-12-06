@@ -1165,7 +1165,14 @@ namespace MissionPlanner
 
         private static Func<string> HistoricalPx4FormattedReplayTranslation(State state, string raw, byte severity)
         {
-            var tag = HistoricalPx4SourceTag(state.Version);
+            var translation = HistoricalPx4FormattedText(HistoricalPx4SourceTag(state.Version), raw, severity);
+            if (translation == null)
+                return null;
+            return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
+        }
+
+        private static Func<string> HistoricalPx4FormattedText(uint tag, string raw, byte severity)
+        {
             foreach (var scope in HistoricalPx4FormattedScopes)
             {
                 if (Array.IndexOf(scope.Tags, tag) < 0)
@@ -1180,12 +1187,9 @@ namespace MissionPlanner
                     if (match.Success)
                     {
                         // The sender formats a signed int. The lexical rule also excludes supported rates.
-                        var translation = format.Key == Px4SeptentrioBaudKey
+                        return format.Key == Px4SeptentrioBaudKey
                             ? Px4SeptentrioBaudTranslation(raw)
                             : ReviewedNumericFormat(format.Key, match);
-                        if (translation == null)
-                            return null;
-                        return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
                     }
                 }
             }

@@ -44,7 +44,42 @@ namespace MissionPlanner
             [(Px4SpeechWarning, "Position estimate has low accuracy\t")] = (0x011000, 0x011200),
         };
 
-        private static string Px4AirspeedSpeechText(byte heartbeatType, uint tag, string raw, byte severity)
+        // The stock aircraft share the Commander health-check table. Airspeed
+        // and the historical rotary-wing navigation check have narrower ownership.
+        private static bool IsPx4SharedHealthSpeechVehicle(MAVLink.MAV_TYPE vehicle) =>
+            IsPx4RotarySpeechVehicle(vehicle) || IsPx4AirspeedSpeechVehicle(vehicle) ||
+            vehicle == MAVLink.MAV_TYPE.VTOL_QUADROTOR;
+
+        private static bool IsPx4RotarySpeechVehicle(MAVLink.MAV_TYPE vehicle)
+        {
+            switch (vehicle)
+            {
+                case MAVLink.MAV_TYPE.QUADROTOR:
+                case MAVLink.MAV_TYPE.HEXAROTOR:
+                case MAVLink.MAV_TYPE.OCTOROTOR:
+                case MAVLink.MAV_TYPE.TRICOPTER:
+                case MAVLink.MAV_TYPE.HELICOPTER:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        private static bool IsPx4AirspeedSpeechVehicle(MAVLink.MAV_TYPE vehicle)
+        {
+            switch (vehicle)
+            {
+                case MAVLink.MAV_TYPE.FIXED_WING:
+                case MAVLink.MAV_TYPE.VTOL_DUOROTOR:
+                case MAVLink.MAV_TYPE.VTOL_TILTROTOR:
+                case MAVLink.MAV_TYPE.VTOL_RESERVED2:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        private static string Px4AirspeedSpeechText(MAVLink.MAV_TYPE vehicle, uint tag, string raw, byte severity)
         {
             if (severity != Px4SpeechCritical ||
                 (raw != "Preflight Fail: Airspeed invalid" &&
@@ -52,27 +87,52 @@ namespace MissionPlanner
                  raw != (tag < 0x011100 ? Px4LegacyAirspeedTooHigh : Px4AirspeedTooHigh)))
                 return null;
 
-            switch ((MAVLink.MAV_TYPE)heartbeatType)
+            return IsPx4AirspeedSpeechVehicle(vehicle) ? ReviewedLiteral(raw) : null;
+        }
+
+        // EstimatorChecks::checkEstimatorStatus chooses a finite reason and then
+        // uses the mode to choose both the prefix and the MAVLink severity.
+        private static string Px4GnssModeSpeechText(uint tag, string raw, byte severity)
+        {
+            const string failure = "Preflight Fail: ";
+            const string notice = "Preflight: ";
+            byte noticeSeverity = tag < 0x011000 ? Px4SpeechCritical : Px4SpeechWarning;
+            string prefix;
+            if (severity == Px4SpeechCritical && raw.StartsWith(failure, StringComparison.Ordinal))
+                prefix = failure;
+            else if (severity == noticeSeverity && raw.StartsWith(notice, StringComparison.Ordinal))
+                prefix = notice;
+            else
+                return null;
+
+            string reason = raw.Substring(prefix.Length);
+            switch (reason)
             {
-                case MAVLink.MAV_TYPE.FIXED_WING:
-                case MAVLink.MAV_TYPE.VTOL_DUOROTOR:
-                case MAVLink.MAV_TYPE.VTOL_TILTROTOR:
-                case MAVLink.MAV_TYPE.VTOL_RESERVED2:
-                    return ReviewedLiteral(raw);
+                case "GPS signal jammed":
+                case "Strong magnetic interference":
+                    return tag == 0x011200 ? ReviewedLiteral(raw) : null;
+                case "GPS signal spoofed":
+                    return tag >= 0x011000 ? ReviewedLiteral(raw) : null;
                 default:
-                    return null;
+                    return Px4GnssPreflightReasons.Contains(reason) ? ReviewedLiteral(raw) : null;
             }
         }
 
         private static string Px4SensorLinkSpeechText(State state, uint tag, string raw, byte severity)
         {
-            if (state.HeartbeatType == (byte)MAVLink.MAV_TYPE.QUADROTOR &&
-                Px4EstimatorSpeechScopes.TryGetValue((severity, raw), out var scope) &&
-                tag >= scope.First && tag <= scope.Last)
-            {
-                // Leave alerts already handled by the pinned 1.17.0 voice route there.
-                return IsPx4EstimatorNotice(state, raw, severity) ? null : ReviewedLiteral(raw);
-            }
+            // Leave alerts already handled by the pinned 1.17.0 voice route there.
+            if (IsPx4EstimatorNotice(state, raw, severity))
+                return null;
+
+            if (Px4EstimatorSpeechScopes.TryGetValue((severity, raw), out var scope) &&
+                tag >= scope.First && tag <= scope.Last &&
+                (raw != "Navigation failure! Land and recalibrate sensors\t" ||
+                 IsPx4RotarySpeechVehicle((MAVLink.MAV_TYPE)state.HeartbeatType)))
+                return ReviewedLiteral(raw);
+
+            var gnss = Px4GnssModeSpeechText(tag, raw, severity);
+            if (gnss != null)
+                return gnss;
 
             if (severity == Px4SpeechWarning)
             {
@@ -111,7 +171,7 @@ namespace MissionPlanner
             // formats and the older, differently capitalized distance notice.
             if (raw.StartsWith("Preflight Fail: RC ERROR: RC", StringComparison.Ordinal) ||
                 (tag < 0x011100 && raw.StartsWith("Preflight Fail: no valid data from distance sensor ", StringComparison.Ordinal)))
-                return HistoricalPx4FormattedReplayTranslation(state, raw, severity)?.Invoke();
+                return HistoricalPx4FormattedText(tag, raw, severity)?.Invoke();
 
             return null;
         }
