@@ -180,6 +180,13 @@ namespace MissionPlanner
             "Received incorrect vertex type (want={0} got={1})",
             "Unexpected vertex count want={0} got={1}",
             "Vehicle contains advanced fences",
+            "Arm: 3D Accel calibration needed",
+            "Arm: Accels calibrated requires reboot",
+            "Arm: Accels inconsistent",
+            "Arm: Accels not healthy",
+            "Arm: Gyros inconsistent",
+            "Arm: Gyros not calibrated",
+            "Arm: Gyros not healthy",
         };
 
         internal static string Translate(Autopilot autopilot, Vehicle vehicle, uint version, byte[] hash,

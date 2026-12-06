@@ -141,6 +141,44 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void ArduPilotArmSensorSpeechKeepsTheNativeBuildAndVehicleScope()
+        {
+            const uint release = 0x040703ff;
+            const uint dev = 0x04080000;
+            const string official = "d9c5097c";
+            const string devWindows = "fe7540b4";
+            const string baro = "Arm: Baro: GPS alt error 127m (see BARO_ALTERR_MAX)";
+            const string compass = "Arm: Compass calibration running";
+            const string inertial = "Arm: Gyros not calibrated";
+            const string reviewed = "TranslateReviewedDisplaySpeech";
+
+            Assert.AreEqual("解锁：罗盘正在校准",
+                Translate(Vehicle.QUADROTOR, 0x040400ff, "502702df", Severity.CRITICAL, compass));
+            Assert.AreEqual("解锁：气压计：GPS 高度误差 127 m（参见 BARO_ALTERR_MAX）",
+                Translate(Vehicle.HEXAROTOR, release, official, Severity.CRITICAL, baro));
+            Assert.AreEqual("解锁：所选 GPS 节点 12 未设为实例 2", Translate(Vehicle.FIXED_WING, release,
+                official, Severity.CRITICAL, "Arm: Selected GPS Node 12 not set as instance 2"));
+            Assert.AreEqual("解锁：EKF 高度估计方差过大", Translate(Vehicle.QUADROTOR, release, official,
+                Severity.CRITICAL, "Arm: EKF height variance"));
+            Assert.AreEqual("解锁：GPS 水平精度因子 HDOP 过高", Translate(Vehicle.QUADROTOR, release,
+                "7881f752", Severity.CRITICAL, "Arm: High GPS HDOP"));
+            Assert.AreEqual("解锁：陀螺仪未校准", Translate(Vehicle.QUADROTOR, dev, devWindows,
+                Severity.CRITICAL, inertial, entryPoint: reviewed));
+            Assert.AreEqual("解锁：陀螺仪未校准", Translate(Vehicle.FIXED_WING, dev, "373b86e8",
+                Severity.CRITICAL, inertial, entryPoint: reviewed));
+
+            Assert.IsNull(Translate(Vehicle.HEXAROTOR, dev, devWindows, Severity.CRITICAL, inertial,
+                entryPoint: reviewed));
+            Assert.IsNull(Translate(Vehicle.SURFACE_BOAT, dev, devWindows, Severity.CRITICAL, inertial,
+                entryPoint: reviewed));
+            Assert.IsNull(Translate(Vehicle.SURFACE_BOAT, release, official, Severity.CRITICAL, baro));
+            Assert.IsNull(Translate(Vehicle.QUADROTOR, release, "00000000", Severity.CRITICAL, baro));
+            Assert.IsNull(Translate(Vehicle.QUADROTOR, release, official, Severity.WARNING, baro));
+            Assert.IsNull(Translate(Vehicle.QUADROTOR, release, official, Severity.CRITICAL,
+                "Arm: Selected GPS Node 12 not set as instance 3"));
+        }
+
+        [TestMethod]
         public void ArduPilotWildcardsPreserveValuesAndValidateTheWireShape()
         {
             const uint latest = 0x040703ff;
