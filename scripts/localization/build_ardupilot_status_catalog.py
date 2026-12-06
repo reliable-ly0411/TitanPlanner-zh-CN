@@ -250,8 +250,8 @@ def rule_table(lines, name, rules, build_sets, catalog, translations):
             if fields != {str(i) for i in range(len(args))}:
                 raise ValueError(f"Translation does not retain exactly the fields in {key!r}")
             vehicle = rule.get("vehicle_type")
-            if vehicle is not None and (name != "CreateDisplayRules" or not re.fullmatch(r"[A-Z][A-Z0-9_]*", vehicle)):
-                raise ValueError(f"Invalid display vehicle constraint for {key!r}")
+            if vehicle is not None and not re.fullmatch(r"[A-Z][A-Z0-9_]*", vehicle):
+                raise ValueError(f"Invalid vehicle constraint for {key!r}")
             constraint = f", MAVLink.MAV_TYPE.{vehicle}" if vehicle else ""
             lines.append(f"                    new StatusRule({csharp(pattern)}, {csharp(key)}, "
                          f"builds{rule['build_set']}{constraint}),")

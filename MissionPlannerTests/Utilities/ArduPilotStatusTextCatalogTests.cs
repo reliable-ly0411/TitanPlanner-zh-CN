@@ -203,6 +203,35 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void CopterRotorTypeSelectsOnlyItsOriginalWarningSpeech()
+        {
+            const string runup = "Mode change to Loiter failed: runup not complete";
+            const string throttle = "Mode change to Acro failed: throttle too high";
+            const uint latest = 0x040703ff;
+
+            foreach (var hash in new[] { "d9c5097c", "7881f752" })
+            {
+                Assert.AreEqual("切换为盘旋模式失败：旋翼尚未加速到工作转速",
+                    Translate(Vehicle.HELICOPTER, latest, hash, Severity.WARNING, runup));
+                Assert.IsNull(Translate(Vehicle.HELICOPTER, latest, hash, Severity.WARNING, throttle));
+                foreach (var vehicle in new[]
+                {
+                    Vehicle.QUADROTOR, Vehicle.COAXIAL, Vehicle.TRICOPTER, Vehicle.HEXAROTOR,
+                    Vehicle.OCTOROTOR, Vehicle.DECAROTOR, Vehicle.DODECAROTOR,
+                })
+                {
+                    Assert.AreEqual("切换为特技模式失败：油门过高",
+                        Translate(vehicle, latest, hash, Severity.WARNING, throttle));
+                    Assert.IsNull(Translate(vehicle, latest, hash, Severity.WARNING, runup));
+                }
+            }
+
+            Assert.IsNull(Translate(Vehicle.HELICOPTER, latest, "d9c5097c", Severity.CRITICAL, runup));
+            Assert.IsNull(Translate(Vehicle.HELICOPTER, latest, "00000000", Severity.WARNING, runup));
+            Assert.IsNull(Translate(Vehicle.GENERIC_MULTIROTOR, latest, "d9c5097c", Severity.WARNING, throttle));
+        }
+
+        [TestMethod]
         public void ArduPilotWildcardsPreserveValuesAndValidateTheWireShape()
         {
             const uint latest = 0x040703ff;

@@ -2583,6 +2583,22 @@ namespace MissionPlannerTests.Utilities
         });
 
         [TestMethod]
+        public void CopterFrameRejectionSpeechKeepsTheOriginalAirframeScope() => InCulture("zh-CN", () =>
+        {
+            const string runup = "Mode change to Loiter failed: runup not complete";
+            const string throttle = "Mode change to Acro failed: throttle too high";
+            var cases = new[]
+            {
+                (runup, (byte)4, (byte)1, "切换为盘旋模式失败：旋翼尚未加速到工作转速"),
+                (throttle, (byte)4, (byte)1, "切换为特技模式失败：油门过高"),
+            };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", cases,
+                expectedSpeechNotices: new[] { (runup, (byte)4) });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", cases,
+                expectedSpeechNotices: new[] { (throttle, (byte)4) });
+        });
+
+        [TestMethod]
         public void StatusTextCatalogUsesExactFlightStateValues() => InCulture("zh-CN", () =>
         {
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
