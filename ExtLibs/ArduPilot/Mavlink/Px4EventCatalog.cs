@@ -14,9 +14,9 @@ using SharpCompress.Compressors.Xz;
 
 namespace MissionPlanner
 {
-    // Files come from the local firmware build or an export of the same component's ROMFS.
+    // Replay can use a verified companion archive alongside its recorded General manifest.
     // Never interpret a recorded URI as a local path or fetch it during replay.
-    internal sealed class Px4EventCatalog
+    internal sealed partial class Px4EventCatalog
     {
         internal const string GeneralFile = "etc/extras/component_general.json.xz";
         internal const string EventsFile = "etc/extras/all_events.json.xz";
@@ -49,7 +49,7 @@ namespace MissionPlanner
                 return null;
 
             return Load(() => ReadArchive(logPath + ".px4-component.json.xz"),
-                () => ReadArchive(logPath + ".px4-events.json.xz"));
+                () => ReadArchive(logPath + ".px4-events.json.xz"), allowExternalSidecar: true);
         }
 
         internal static Px4EventCatalog OpenCached(uint crc)
@@ -103,7 +103,7 @@ namespace MissionPlanner
                 () => ReadArchive(path + ".px4-events.json.xz"), crc);
 
         private static Px4EventCatalog Load(Func<byte[]> readGeneral, Func<byte[]> readEvents,
-            uint? expectedCrc = null)
+            uint? expectedCrc = null, bool allowExternalSidecar = false)
         {
             try
             {
@@ -119,8 +119,14 @@ namespace MissionPlanner
                 if ((int?)manifest["version"] != 1 || !(manifest["metadataTypes"] is JArray types))
                     return null;
                 var entry = types.OfType<JObject>().SingleOrDefault(item => (int?)item["type"] == 4);
-                if (entry == null || (string)entry["uri"] != EventsUri ||
+                if (entry == null ||
                     !uint.TryParse((string)entry["fileCrc"], NumberStyles.None, Invariant, out var catalogCrc))
+                    return null;
+
+                string uri = (string)entry["uri"];
+                if (uri != EventsUri &&
+                    (!allowExternalSidecar || !ExternalEventSidecars.TryGetValue((crc, catalogCrc), out var externalUri) ||
+                     uri != externalUri))
                     return null;
 
                 var bytes = readEvents();
