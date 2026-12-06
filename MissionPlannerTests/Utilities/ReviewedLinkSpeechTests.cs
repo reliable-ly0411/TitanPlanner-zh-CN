@@ -384,6 +384,53 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void FenceSpeechPreservesNativeNoticeInfoAndCompleteBodies()
+        {
+            const string approach = "Max Alt, Circle, Polygon and Min Alt fences in 125.5m";
+            const string minimum = "Min Alt fence enabled (auto enable)";
+            const string wrongDistance = "Circle and Polygon fences in -12.5m";
+            const string debugOnly = "Circle fence active";
+            const string mismatchedCount = "Incorrect item count";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040703ffu, CopterHash);
+                    replay.Status(minimum, MAV_SEVERITY.NOTICE);
+                    replay.Status(mismatchedCount, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(0, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "5";
+                    replay.Status(approach.Substring(0, 50), MAV_SEVERITY.NOTICE, id: 2);
+                    Assert.AreEqual(0, speaker.Accepted.Count);
+                    replay.Status(approach.Substring(50), MAV_SEVERITY.NOTICE, id: 2, chunkSequence: 1);
+                    replay.Status(minimum, MAV_SEVERITY.NOTICE);
+                    replay.Status(wrongDistance, MAV_SEVERITY.NOTICE);
+                    replay.Status(debugOnly, MAV_SEVERITY.NOTICE);
+                    replay.Status(mismatchedCount, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(4, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "6";
+                    replay.Status(mismatchedCount, MAV_SEVERITY.INFO);
+                    replay.Status(minimum, MAV_SEVERITY.WARNING);
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.AreEqual(approach, rows[2].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.NOTICE, rows[2].severity);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040500ffu, "53ad2c2a");
+                    replay.Status("Fence Breached", MAV_SEVERITY.NOTICE);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    "最高高度、圆形、多边形、最低高度围栏：距离边界 125.5 m",
+                    "最低高度围栏已自动启用", wrongDistance, debugOnly,
+                    "围栏项数量不符", minimum, "已越过围栏",
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void ReviewedArduPilotEstimatorAndImuSpeechPreservesRawTextAndQueue()
         {
             var cases = new (string Raw, MAV_SEVERITY Severity, string Chinese)[]
