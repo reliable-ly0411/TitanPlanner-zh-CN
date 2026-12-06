@@ -408,7 +408,7 @@ namespace MissionPlanner.Utilities
     public sealed class Px4ParameterDescriptionCatalog
     {
         // This budget applies only to the build-time PX4 catalog in this assembly.
-        private const int MaxBundledXmlCharacters = 25 * 1024 * 1024;
+        private const int MaxBundledXmlCharacters = 32 * 1024 * 1024;
 
         public sealed class Release
         {
