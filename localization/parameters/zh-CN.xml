@@ -332252,6 +332252,18 @@
     <english>AIS list size of nearest vessels. Longer lists take longer to refresh with lower SRx_ADSB values.</english>
     <chinese>AIS 船舶列表的扩容上限。列表不能继续扩容且有位置可比较时，较近的新船只可替换较远的条目。固件按顺序轮发有更新或需要重发的条目，每次最多发送一条。列表较长而发送速率较低时，轮发一遍通常需要更久。勘误：本版 Tracker 的默认遥测流未包含 AIS_VESSEL；源码保留该消息的单独发送路径。原文中的 SRx_ADSB 不适用于此构建的默认刷新。</chinese>
   </translation>
+  <translation family="Copter" parameter="FENCE_RADIUS" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.7,4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="18038f5ef686933ccaed20e42010e337144543b3513ea3ee6d44add7d299da3e" recordSha256="9db482bd1fbab39fb0eee17150eacbbe20067442e607772fdee529bd8a52bde3">
+    <english>Circle fence radius which when breached will cause an RTL</english>
+    <chinese>以 Home 点为中心的圆形围栏半径，单位为米。圆形围栏启用时，固件以相对 Home 点的水平距离判断，达到或超过该半径即满足圆形围栏越界条件。勘误：越界后按对应机型的围栏逻辑与 FENCE_ACTION 执行处置，原文将结果一概写成返航（RTL）。</chinese>
+  </translation>
+  <translation family="Plane" parameter="FENCE_RADIUS" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.7,4.6.0,4.6.3,4.7.1,4.7.3" englishSha256="18038f5ef686933ccaed20e42010e337144543b3513ea3ee6d44add7d299da3e" recordSha256="9db482bd1fbab39fb0eee17150eacbbe20067442e607772fdee529bd8a52bde3">
+    <english>Circle fence radius which when breached will cause an RTL</english>
+    <chinese>以 Home 点为中心的圆形围栏半径，单位为米。圆形围栏启用时，固件以相对 Home 点的水平距离判断，达到或超过该半径即满足圆形围栏越界条件。勘误：越界后按对应机型的围栏逻辑与 FENCE_ACTION 执行处置，原文将结果一概写成返航（RTL）。</chinese>
+  </translation>
+  <translation family="Rover" parameter="FENCE_RADIUS" field="Description" versions="4.4.0,4.5.0,4.5.7,4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="18038f5ef686933ccaed20e42010e337144543b3513ea3ee6d44add7d299da3e" recordSha256="9db482bd1fbab39fb0eee17150eacbbe20067442e607772fdee529bd8a52bde3">
+    <english>Circle fence radius which when breached will cause an RTL</english>
+    <chinese>以 Home 点为中心的圆形围栏半径，单位为米。圆形围栏启用时，固件以相对 Home 点的水平距离判断，达到或超过该半径即满足圆形围栏越界条件。勘误：越界后按对应机型的围栏逻辑与 FENCE_ACTION 执行处置，原文将结果一概写成返航（RTL）。</chinese>
+  </translation>
   <translation family="Copter" parameter="BATT2_ARM_VOLT" field="Description" versions="4.0.8,4.1.6,4.2.4,4.3.8,4.4.4,4.5.7,4.6.3,4.7.3" englishSha256="ad07ae4ce831bf9d28ccd7a7c484858fa53d8b35ad32f4e15b946f4fde7e5aa6" recordSha256="c27b681a47207acf125405fd6a6b7171c0ee76ac200c313e676a8cf9275a0003">
     <english>Battery voltage level which is required to arm the aircraft. Set to 0 to allow arming at any voltage.</english>
     <chinese>达到此电池电压后才满足解锁的电压条件。设为 0 时跳过此项电压检查。</chinese>
