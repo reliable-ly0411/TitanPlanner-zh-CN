@@ -239,6 +239,11 @@ namespace MissionPlanner
             var builds60 = new[] { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 47, 48, 49, 50, 85, 86, 87, 88, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 130, 131, 132, 133 };
             var builds61 = new[] { 30, 31, 32, 33, 34, 100 };
             var builds62 = new[] { 35, 36, 101, 102 };
+            var builds63 = new[] { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46 };
+            var builds64 = new[] { 47, 48, 150 };
+            var builds65 = new[] { 47, 48, 85, 86, 113, 114, 115, 116, 130, 131, 132, 133, 146, 147, 148, 149 };
+            var builds66 = new[] { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154 };
+            var builds67 = new[] { 47, 48, 49, 50, 85, 86, 87, 88 };
             return new[]
             {
                 new[]
@@ -448,6 +453,36 @@ namespace MissionPlanner
                     new StatusRule("Arm:\\ AHRS:\\ MicroStrain7\\ filter\\ not\\ running", "Arm: AHRS: MicroStrain7 filter not running", builds62),
                     new StatusRule("Arm:\\ AHRS:\\ MicroStrain7\\ no\\ GPS\\ lock", "Arm: AHRS: MicroStrain7 no GPS lock", builds62),
                     new StatusRule("Arm:\\ AHRS:\\ MicroStrain7\\ unhealthy", "Arm: AHRS: MicroStrain7 unhealthy", builds62),
+                    new StatusRule("Arm:\\ AIRSPEED_MIN\\ too\\ low\\ \\((-?[0-9]{1,10})\\ <\\ (-?[0-9]{1,10})\\)", "Arm: AIRSPEED_MIN too low ({0} < {1})", builds20),
+                    new StatusRule("Arm:\\ Compass\\ not\\ healthy", "Arm: Compass not healthy", builds63),
+                    new StatusRule("Arm:\\ EKF\\ compass\\ variance", "Arm: EKF compass variance", builds6),
+                    new StatusRule("Arm:\\ High\\ GPS\\ HDOP", "Arm: High GPS HDOP", builds64),
+                    new StatusRule("Arm:\\ Compass\\ ([1-3])\\ not\\ healthy", "Arm: Compass {0} not healthy", builds65),
+                    new StatusRule("Arm:\\ Compass\\ calibration\\ running", "Arm: Compass calibration running", builds66),
+                    new StatusRule("Arm:\\ Compass\\ calibrated\\ requires\\ reboot", "Arm: Compass calibrated requires reboot", builds66),
+                    new StatusRule("Arm:\\ GPS_AUTO_SWITCH==2\\ but\\ no\\ blending", "Arm: GPS_AUTO_SWITCH==2 but no blending", builds51),
+                    new StatusRule("Arm:\\ GPS\\ ([12])\\ still\\ configuring\\ this\\ GPS", "Arm: GPS {0} still configuring this GPS", builds37),
+                    new StatusRule("Arm:\\ GPS\\ ([12]):\\ Bad\\ fix", "Arm: GPS {0}: Bad fix", builds65),
+                    new StatusRule("Arm:\\ GPS\\ ([12]):\\ not\\ healthy", "Arm: GPS {0}: not healthy", builds65),
+                    new StatusRule("Arm:\\ GPS\\ ([12]):\\ primary\\ but\\ TYPE\\ 0", "Arm: GPS {0}: primary but TYPE 0", builds65),
+                    new StatusRule("Arm:\\ GPS\\ and\\ AHRS\\ differ\\ by\\ ( {0,3}-?[0-9]{1,12}\\.[0-9]{1})m", "Arm: GPS and AHRS differ by {0}m", builds65),
+                    new StatusRule("Arm:\\ GPS\\ positions\\ differ\\ by\\ ( {0,3}-?[0-9]{1,12}\\.[0-9]{1})m", "Arm: GPS positions differ by {0}m", builds65),
+                    new StatusRule("Arm:\\ Airspeed:\\ ([1-6])\\ need\\ pre\\-flight\\ calibration", "Arm: Airspeed: {0} need pre-flight calibration", builds67),
+                    new StatusRule("Arm:\\ Airspeed:\\ ([1-6])\\ not\\ healthy", "Arm: Airspeed: {0} not healthy", builds67),
+                    new StatusRule("Arm:\\ Airspeed:\\ ([1-6])\\ pre\\-flight\\ calibration\\ in\\ progress", "Arm: Airspeed: {0} pre-flight calibration in progress", builds67),
+                    new StatusRule("Arm:\\ Baro:\\ GPS\\ alt\\ error\\ (-?[0-9]{1,12})m\\ \\(see\\ BARO_ALTERR_MAX\\)", "Arm: Baro: GPS alt error {0}m (see BARO_ALTERR_MAX)", builds67),
+                    new StatusRule("Arm:\\ Baro:\\ not\\ healthy", "Arm: Baro: not healthy", builds37),
+                    new StatusRule("Arm:\\ Compass\\ ([1-3])\\ not\\ found", "Arm: Compass {0} not found", builds58),
+                    new StatusRule("Arm:\\ Compass\\ not\\ calibrated", "Arm: Compass not calibrated", builds58),
+                    new StatusRule("Arm:\\ Compass\\ order\\ change\\ requires\\ reboot", "Arm: Compass order change requires reboot", builds58),
+                    new StatusRule("Arm:\\ GPS\\ blending\\ unhealthy", "Arm: GPS blending unhealthy", builds58),
+                    new StatusRule("Arm:\\ GPS\\[([12])\\]\\ yaw\\ not\\ available", "Arm: GPS[{0}] yaw not available", builds58),
+                    new StatusRule("Arm:\\ Gyro\\ ([0-4])\\ rate\\ ((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))Hz\\ <\\ loop\\ rate\\*1\\.8\\ ((?:0|[1-9][0-9]{0,4}|1(?:0[0-9]{4}|1[0-6][0-9]{3}|17[0-8][0-9]{2}|179[0-5][0-9]|1796[0-3])))Hz", "Arm: Gyro {0} rate {1}Hz < loop rate*1.8 {2}Hz", builds58),
+                    new StatusRule("Arm:\\ Same\\ Node\\ Id\\ ((?!0)(?:0|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[01][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[01][0-9]{2}|42949672[0-8][0-9]|429496729[0-5]))\\ set\\ for\\ multiple\\ GPS", "Arm: Same Node Id {0} set for multiple GPS", builds58),
+                    new StatusRule("Arm:\\ Selected\\ GPS\\ Node\\ ((?!0)(?:0|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[01][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[01][0-9]{2}|42949672[0-8][0-9]|429496729[0-5]))\\ not\\ set\\ as\\ instance\\ ([12])", "Arm: Selected GPS Node {0} not set as instance {1}", builds58),
+                    new StatusRule("Arm:\\ EKF\\ height\\ variance", "Arm: EKF height variance", builds6),
+                    new StatusRule("Arm:\\ EKF\\ position\\ variance", "Arm: EKF position variance", builds6),
+                    new StatusRule("Arm:\\ EKF\\ velocity\\ variance", "Arm: EKF velocity variance", builds6),
                 },
                 new[]
                 {
