@@ -26107,6 +26107,10 @@ VLAN 标记</value>
     <value>预检失败：围栏返航需要有效返航点</value>
     <comment>"Preflight Fail: Geofence RTL requires valid home"</comment>
   </data>
+  <data name="a7854664cd0b6a7b67deed9558209ec9eb60ea6626e505ac8c0b2b71fb27a355" xml:space="preserve">
+    <value>预检失败：超出地理围栏</value>
+    <comment>"Preflight Fail: Geofence violation"</comment>
+  </data>
   <data name="a3f2b0773f2b7078b882b2cdf5f66ef3dd9a2033369f0235e3088826c47a3383" xml:space="preserve">
     <value>预检失败：需要全局位置估计</value>
     <comment>"Preflight Fail: Global position estimate required"</comment>
