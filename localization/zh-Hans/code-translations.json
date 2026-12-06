@@ -6223,7 +6223,7 @@
   "Inverted flight not available in AVOID_ADSB mode": "ADS-B 避让模式不支持倒飞",
   "Inverted flight not available in Acro mode": "特技模式不支持倒飞",
   "Inverted flight not available in Altitude Hold mode": "定高模式不支持倒飞",
-  "Inverted flight not available in Autorotate mode": "自旋着陆模式不支持倒飞",
+  "Inverted flight not available in Autorotate mode": "自转降落模式不支持倒飞",
   "Inverted flight not available in Autotune mode": "自动调参模式不支持倒飞",
   "Inverted flight not available in Avoid ADSB mode": "ADS-B 避让模式不支持倒飞",
   "Inverted flight not available in BRAKE mode": "刹停模式不支持倒飞",

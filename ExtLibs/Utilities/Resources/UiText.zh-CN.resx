@@ -15362,7 +15362,7 @@ Ctrl+O 从文件加载</value>
     <comment>"Inverted flight not available in Altitude Hold mode"</comment>
   </data>
   <data name="bd6ada9c117d39af5fd49dea33868508fe46d9a2cbc4233094b33361050cf5a8" xml:space="preserve">
-    <value>自旋着陆模式不支持倒飞</value>
+    <value>自转降落模式不支持倒飞</value>
     <comment>"Inverted flight not available in Autorotate mode"</comment>
   </data>
   <data name="6c7279fba3b0c4f831e696f531161e2435673573b18824588213fa4fb57eafc2" xml:space="preserve">
