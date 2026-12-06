@@ -669,6 +669,9 @@ namespace MissionPlanner
             lock (list)
             {
                 if (!states.TryGetValue(list, out var state)) return null;
+                if (PlaneRcFailsafeTranslation(state, row.message, row.severity) != null)
+                    return GetSuffix(list, row, includePx4EstimatorNotices: false, includeListTranslation: true);
+
                 bool battery = IsPx4(state.Version) && !state.UnconfirmedVoiceVendor &&
                                row.message == Px4BatteryText(state.Version);
                 if (!battery && !IsPinnedDiagnostic(state, row.message, row.severity) &&
