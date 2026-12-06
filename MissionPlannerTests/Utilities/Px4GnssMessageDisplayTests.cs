@@ -4225,6 +4225,117 @@ namespace MissionPlannerTests.Utilities
 
         [TestMethod]
         [DoNotParallelize]
+        public void Px4FlightStatusSpeechKeepsOriginalLevelsModeNamesAndTimes()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY warning = MAV_SEVERITY.WARNING;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const string oldHold = "Failsafe activated, entering Hold for 25 seconds\t";
+            const string hold = "Failsafe activated: entering Hold for 25 seconds\t";
+            const string groundLink = "Connection to ground station lost\t";
+            const string precision = "Precision landing\t";
+            const string seconds = "Approaching max flight time (system will RTL in 60 seconds)\t";
+            const string minutes = "Approaching max flight time (system will RTL in 12 minutes)\t";
+            const string holdZh = "失效保护已触发：进入保持模式 25 秒";
+            const string extOld = "Preflight Fail: Failure triggered by external system";
+            const string extNew = "Preflight Fail: triggered by external system";
+            var speaker = new SpeechQueue();
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var previousSettings = Settings.config;
+            try
+            {
+                MAVLinkInterface.Speech = speaker;
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                Settings.Instance["speechenable"] = "True";
+                foreach (var (version, hash) in ModernPx4SpeechBuilds)
+                using (var replay = new Replay())
+                {
+                    Settings.Instance["severity"] = "4";
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove(vehicle: MAV_TYPE.HEXAROTOR, version: version, hash: BitConverter.GetBytes(hash));
+                    bool legacy = version < 0x010f0000;
+                    bool remoteId = version >= 0x01100000;
+                    bool modernExternal = version >= 0x01110000;
+                    bool latest = version == 0x011200ff;
+                    ushort id = 1;
+
+                    Expect("Failsafe activated\t", critical, "失效保护已触发");
+                    Expect(oldHold, critical, legacy ? holdZh : null);
+                    Expect(hold, critical, legacy ? null : holdZh);
+                    Expect((legacy ? oldHold : hold).Replace("25", "26"), critical);
+                    Expect(seconds, warning, "即将达到最长飞行时间，系统将在 60 秒后返航");
+                    Expect(minutes, warning, "即将达到最长飞行时间，系统将在 12 分钟后返航");
+                    Expect(seconds, critical);
+                    Expect("Maximum flight time reached\t", critical, "已达到最长飞行时间");
+                    Expect("System does not support shutdown\t", critical, "系统不支持关机");
+                    Expect("Parachute system lost", critical, latest ? null : "降落伞系统已失联");
+                    Expect("Parachute system lost\t", critical, latest ? "降落伞系统连接已丢失" : null);
+                    Expect("OpenDroneID system lost", critical, remoteId ? null : "OpenDroneID 系统连接已丢失");
+                    Expect("Preflight Fail: Altitude failure", critical, "预检失败：高度异常");
+                    Expect("Preflight Fail: Attitude failure (pitch)", critical, "预检失败：俯仰姿态异常");
+                    Expect("Preflight Fail: Attitude failure (roll)", critical, "预检失败：横滚姿态异常");
+                    Expect("Preflight Fail: Imbalanced propeller detected", critical, "预检失败：检测到螺旋桨不平衡");
+                    Expect("Preflight Fail: Motor failure detected", critical, latest ? null : "预检失败：检测到电机故障");
+                    Expect("Preflight Fail: ESC failure detected", critical, latest ? null : "预检失败：检测到电调故障");
+                    Expect(extOld, critical, modernExternal ? null : "预检失败：由外部系统触发");
+                    Expect(extNew, critical, modernExternal ? "预检失败：由外部系统触发" : null);
+                    ExpectMode("AUTO_RTL", legacy ? "返航" : null);
+                    ExpectMode("Return", !legacy ? "返航" : null);
+                    ExpectMode("AUTO_LOITER", legacy ? "保持" : null);
+                    ExpectMode("Hold", !legacy ? "保持" : null);
+                    ExpectMode("Altitude Cruise", modernExternal ? "定高巡航" : null);
+                    ExpectMode("Guided Course", latest ? "航向引导" : null);
+                    ExpectMode("External 8", !legacy ? "外部模式 8" : null);
+                    ExpectMode("VTOL Takeoff", !legacy ? "垂直起飞" : null);
+                    ExpectMode("External 9", null);
+                    ExpectMode("9: unallocated", null);
+                    string engaged = legacy ? "Kill-switch engaged\t" : "Kill engaged\t";
+                    string disengaged = legacy ? "Kill-switch disengaged\t" : "Kill disengaged\t";
+                    string engagedChinese = legacy ? "紧急停止开关已开启" : "电机急停已启用";
+                    string disengagedChinese = legacy ? "紧急停止开关已解除" : "紧急停止已解除";
+                    Expect(engaged, critical, engagedChinese);
+                    Expect(disengaged, critical);
+                    Expect(legacy ? "Kill engaged\t" : "Kill-switch engaged\t", critical);
+                    int before = speaker.Accepted.Count;
+                    replay.Status(seconds.Substring(0, 50), warning, id++);
+                    replay.Status(groundLink, info, id++);
+                    replay.Status(precision, info, id++);
+                    replay.Status(engaged, info, id++);
+                    replay.Status(disengaged, info, id++);
+                    Assert.AreEqual(before, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "6";
+                    Expect(groundLink, info, "与地面站的连接已断开");
+                    Expect(precision, info, "正在精确着陆");
+                    Expect(engaged, info, engagedChinese);
+                    Expect(disengaged, info, disengagedChinese);
+
+                    void ExpectMode(string mode, string chinese)
+                    {
+                        Expect($"Switching to {mode} is currently not available\t", critical,
+                            chinese == null ? null : $"当前无法切换到 {chinese} 模式");
+                    }
+
+                    void Expect(string raw, MAV_SEVERITY level, string chinese = null)
+                    {
+                        int count = speaker.Accepted.Count;
+                        replay.CompleteStatusText(raw, level, id++);
+                        Assert.AreEqual(count + 1, speaker.Accepted.Count);
+                        Assert.AreEqual(chinese ?? raw, speaker.Accepted.Last(), $"{version:X8}/{level}: {raw}");
+                        Assert.AreEqual(raw, replay.Receiver.MAV.cs.messages.Last().message);
+                        Assert.AreEqual(level, replay.Receiver.MAV.cs.messageHighSeverity);
+                    }
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                Settings.config = previousSettings;
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
         public void Px4ReceiverAndPeripheralSpeechKeepsWireLevelsAndByteValues()
         {
             const MAV_SEVERITY emergency = MAV_SEVERITY.EMERGENCY;
