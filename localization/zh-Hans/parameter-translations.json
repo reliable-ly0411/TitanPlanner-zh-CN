@@ -1233491,6 +1233491,140 @@
       "englishSha256": "bfdfe74dee9cb1e3cc46bd7cbeb5fe078f5e4df0845cad525a31c9c779f2fffd",
       "recordSha256": "a103363290b6a7c6825a2d18365a091baf07604ad17863013204bebaa73c79af",
       "chinese": "第 3 个罗盘相对于机体的安装方向。该方向只应用于标记为外置的对应罗盘；内置罗盘随 AHRS_ORIENTATION。在北半球，安装方向正确时机头向下会使 MagX 增大，右侧向下会使 MagY 增大，机体倒置会使 MagZ 减小。南半球的增减方向相反。启用自定义旋转支持时，罗盘初始化将扫描遇到的首个旧式方向 100 迁移到自定义 2。支持自定义旋转的构建中，自定义 1（101）与自定义 2（102）分别读取 CUST_ROT1_ROLL/PITCH/YAW 与 CUST_ROT2_ROLL/PITCH/YAW。原枚举标签把 100 标成 4.1 及更早，已核的 4.2 正式源码仍使用旧式 100。38 的源码旋转为横滚 90°、俯仰 68.8°、偏航 293.3°，原标签写成横滚 180°。源码中的 41 为俯仰 7°，原参数枚举没有列出。"
+    },
+    {
+      "family": "Copter",
+      "parameter": "EFI_THRLIN_COEF1",
+      "field": "Description",
+      "versions": [
+        "4.5.0",
+        "4.5.7",
+        "4.6.0",
+        "4.6.3",
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "First Order Polynomial Coefficient. (=1, if throttle is first order polynomial trendline)",
+      "englishSha256": "60425ded5f8501c4f996fc18ddfb1d4ca515fa883fe143c5477fce8d80e1f026",
+      "recordSha256": "a94e3898e3c060affccc8948645bfe1b493366b90db4c050c8f525e4e4250065",
+      "chinese": "油门线性化多项式的一阶系数，对应输入一次项的乘数，源码默认值为 1。勘误：一次多项式的斜率由拟合决定。线性化仅保留一次项且偏置为零时，系数 1 对应输出与输入相同。"
+    },
+    {
+      "family": "Plane",
+      "parameter": "EFI_THRLIN_COEF1",
+      "field": "Description",
+      "versions": [
+        "4.5.0",
+        "4.5.7",
+        "4.6.0",
+        "4.6.3",
+        "4.7.1",
+        "4.7.3"
+      ],
+      "english": "First Order Polynomial Coefficient. (=1, if throttle is first order polynomial trendline)",
+      "englishSha256": "60425ded5f8501c4f996fc18ddfb1d4ca515fa883fe143c5477fce8d80e1f026",
+      "recordSha256": "a94e3898e3c060affccc8948645bfe1b493366b90db4c050c8f525e4e4250065",
+      "chinese": "油门线性化多项式的一阶系数，对应输入一次项的乘数，源码默认值为 1。勘误：一次多项式的斜率由拟合决定。线性化仅保留一次项且偏置为零时，系数 1 对应输出与输入相同。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "EFI_THRLIN_COEF1",
+      "field": "Description",
+      "versions": [
+        "4.5.0",
+        "4.5.7",
+        "4.6.2",
+        "4.6.3",
+        "4.7.1",
+        "4.7.3"
+      ],
+      "english": "First Order Polynomial Coefficient. (=1, if throttle is first order polynomial trendline)",
+      "englishSha256": "60425ded5f8501c4f996fc18ddfb1d4ca515fa883fe143c5477fce8d80e1f026",
+      "recordSha256": "a94e3898e3c060affccc8948645bfe1b493366b90db4c050c8f525e4e4250065",
+      "chinese": "油门线性化多项式的一阶系数，对应输入一次项的乘数，源码默认值为 1。勘误：一次多项式的斜率由拟合决定。线性化仅保留一次项且偏置为零时，系数 1 对应输出与输入相同。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "ARSPD2_USE",
+      "field": "Description",
+      "versions": [
+        "4.5.7",
+        "4.6.3",
+        "4.7.1",
+        "4.7.3"
+      ],
+      "english": "Enables airspeed use for automatic throttle modes and replaces control from THR_TRIM. Continues to display and log airspeed if set to 0. Uses airspeed for control if set to 1. Only uses airspeed when throttle = 0 if set to 2 (useful for gliders with airspeed sensors behind propellers).",
+      "englishSha256": "ad88e8103785ad89613c749a9f34881fd3496044a28089ede2e3020562700ead",
+      "recordSha256": "4f2a1fbe0f0d6a78efd157ed766b79cecfc5e0ca4a38fe560befbeb49577798d",
+      "chinese": "第 2 个空速传感器在共享空速库中的使用判定。0 表示不供依赖该判定的模块使用；1 表示允许使用，仍受传感器启用和库内禁用条件影响；2 还要求库读取的油门输出为零。该选项不直接停止传感器采集，显示和日志仍取决于固件相应功能。勘误：Tracker 的跟踪舵机输出为俯仰和偏航，原文所述自动油门与 THR_TRIM 不是该机型的跟踪控制路径。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "ARSPD3_USE",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.3"
+      ],
+      "english": "Enables airspeed use for automatic throttle modes and replaces control from THR_TRIM. Continues to display and log airspeed if set to 0. Uses airspeed for control if set to 1. Only uses airspeed when throttle = 0 if set to 2 (useful for gliders with airspeed sensors behind propellers).",
+      "englishSha256": "ad88e8103785ad89613c749a9f34881fd3496044a28089ede2e3020562700ead",
+      "recordSha256": "cb6109c3937b4b6799070222593a92ba5d8e83ab5baa7b45b1066fb6a6cda527",
+      "chinese": "第 3 个空速传感器在共享空速库中的使用判定。0 表示不供依赖该判定的模块使用；1 表示允许使用，仍受传感器启用和库内禁用条件影响；2 还要求库读取的油门输出为零。该选项不直接停止传感器采集，显示和日志仍取决于固件相应功能。勘误：Tracker 的跟踪舵机输出为俯仰和偏航，原文所述自动油门与 THR_TRIM 不是该机型的跟踪控制路径。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "ARSPD4_USE",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.3"
+      ],
+      "english": "Enables airspeed use for automatic throttle modes and replaces control from THR_TRIM. Continues to display and log airspeed if set to 0. Uses airspeed for control if set to 1. Only uses airspeed when throttle = 0 if set to 2 (useful for gliders with airspeed sensors behind propellers).",
+      "englishSha256": "ad88e8103785ad89613c749a9f34881fd3496044a28089ede2e3020562700ead",
+      "recordSha256": "f762c1aa8ef5d7ef33ae7094889a5c68bc0c5bca30fb730fd89fab2253bb1993",
+      "chinese": "第 4 个空速传感器在共享空速库中的使用判定。0 表示不供依赖该判定的模块使用；1 表示允许使用，仍受传感器启用和库内禁用条件影响；2 还要求库读取的油门输出为零。该选项不直接停止传感器采集，显示和日志仍取决于固件相应功能。勘误：Tracker 的跟踪舵机输出为俯仰和偏航，原文所述自动油门与 THR_TRIM 不是该机型的跟踪控制路径。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "ARSPD5_USE",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.3"
+      ],
+      "english": "Enables airspeed use for automatic throttle modes and replaces control from THR_TRIM. Continues to display and log airspeed if set to 0. Uses airspeed for control if set to 1. Only uses airspeed when throttle = 0 if set to 2 (useful for gliders with airspeed sensors behind propellers).",
+      "englishSha256": "ad88e8103785ad89613c749a9f34881fd3496044a28089ede2e3020562700ead",
+      "recordSha256": "3a4098dc12d1da28f5d0d3fe8e716207efa37e284864db5d3f12daa04eb4f8b7",
+      "chinese": "第 5 个空速传感器在共享空速库中的使用判定。0 表示不供依赖该判定的模块使用；1 表示允许使用，仍受传感器启用和库内禁用条件影响；2 还要求库读取的油门输出为零。该选项不直接停止传感器采集，显示和日志仍取决于固件相应功能。勘误：Tracker 的跟踪舵机输出为俯仰和偏航，原文所述自动油门与 THR_TRIM 不是该机型的跟踪控制路径。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "ARSPD6_USE",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.3"
+      ],
+      "english": "Enables airspeed use for automatic throttle modes and replaces control from THR_TRIM. Continues to display and log airspeed if set to 0. Uses airspeed for control if set to 1. Only uses airspeed when throttle = 0 if set to 2 (useful for gliders with airspeed sensors behind propellers).",
+      "englishSha256": "ad88e8103785ad89613c749a9f34881fd3496044a28089ede2e3020562700ead",
+      "recordSha256": "fe759419380ba3fa2ec6c28933bb01e8fceff1352ab3b39195b7874079699e27",
+      "chinese": "第 6 个空速传感器在共享空速库中的使用判定。0 表示不供依赖该判定的模块使用；1 表示允许使用，仍受传感器启用和库内禁用条件影响；2 还要求库读取的油门输出为零。该选项不直接停止传感器采集，显示和日志仍取决于固件相应功能。勘误：Tracker 的跟踪舵机输出为俯仰和偏航，原文所述自动油门与 THR_TRIM 不是该机型的跟踪控制路径。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "ARSPD_USE",
+      "field": "Description",
+      "versions": [
+        "4.5.7",
+        "4.6.3",
+        "4.7.1",
+        "4.7.3"
+      ],
+      "english": "Enables airspeed use for automatic throttle modes and replaces control from THR_TRIM. Continues to display and log airspeed if set to 0. Uses airspeed for control if set to 1. Only uses airspeed when throttle = 0 if set to 2 (useful for gliders with airspeed sensors behind propellers).",
+      "englishSha256": "ad88e8103785ad89613c749a9f34881fd3496044a28089ede2e3020562700ead",
+      "recordSha256": "9b03273a713ce7e7e5fcfd4cba3d81239584ebd37b75957b674e6b17d5ba483a",
+      "chinese": "第 1 个空速传感器在共享空速库中的使用判定。0 表示不供依赖该判定的模块使用；1 表示允许使用，仍受传感器启用和库内禁用条件影响；2 还要求库读取的油门输出为零。该选项不直接停止传感器采集，显示和日志仍取决于固件相应功能。勘误：Tracker 的跟踪舵机输出为俯仰和偏航，原文所述自动油门与 THR_TRIM 不是该机型的跟踪控制路径。"
     }
   ],
   "descriptionReuse": [
