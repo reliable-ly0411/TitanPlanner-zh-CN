@@ -1081,6 +1081,9 @@ namespace MissionPlanner
             var builds456 = new[] { 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 161, 162, 163 };
             var builds457 = new[] { 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154, 161, 162, 163 };
             var builds458 = new[] { 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 150, 152, 154, 161, 162, 163 };
+            var builds459 = new[] { 117, 118, 119, 120, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 161, 162, 163 };
+            var builds460 = new[] { 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 161, 162, 163 };
+            var builds461 = new[] { 124, 125, 126, 127, 128, 129, 161, 162, 163 };
             return new[]
             {
                 new[]
@@ -2349,9 +2352,9 @@ namespace MissionPlanner
                     new StatusRule("watchdog:\\ Bypassing\\ arming\\ checks", "watchdog: Bypassing arming checks", builds331),
                     new StatusRule("BAD\\ NAV\\ ALT\\ (-?[0-9]{1,12}\\.[0-9]{2})", "BAD NAV ALT {0}", builds76),
                     new StatusRule("BAD\\ NAV\\ AltFrame\\ (-?[0-9]{1,10})", "BAD NAV AltFrame {0}", builds76),
-                    new StatusRule("Backup\\ location\\ parameters\\ are\\ missing\\ or\\ zero", "Backup location parameters are missing or zero", builds33),
-                    new StatusRule("Backup\\ location\\ parameters\\ are\\ not\\ valid", "Backup location parameters are not valid", builds33),
-                    new StatusRule("Failed\\ to\\ set\\ origin,\\ check\\ EK3_SRC\\ parameters", "Failed to set origin, check EK3_SRC parameters", builds33),
+                    new StatusRule("Backup\\ location\\ parameters\\ are\\ missing\\ or\\ zero", "Backup location parameters are missing or zero", builds461),
+                    new StatusRule("Backup\\ location\\ parameters\\ are\\ not\\ valid", "Backup location parameters are not valid", builds461),
+                    new StatusRule("Failed\\ to\\ set\\ origin,\\ check\\ EK3_SRC\\ parameters", "Failed to set origin, check EK3_SRC parameters", builds461),
                     new StatusRule("Failsafe\\.\\ Long\\ event\\ off:\\ reason=([0-9]{1,10})", "Failsafe. Long event off: reason={0}", builds78),
                     new StatusRule("Failsafe\\.\\ Long\\ event\\ on:\\ type=([0-9]{1,10})/reason=([0-9]{1,10})", "Failsafe. Long event on: type={0}/reason={1}", builds78),
                     new StatusRule("Failsafe\\.\\ Short\\ event\\ off:\\ reason=([0-9]{1,10})", "Failsafe. Short event off: reason={0}", builds78),
@@ -3338,8 +3341,8 @@ namespace MissionPlanner
                     new StatusRule("Sailboat:\\ Tacking", "Sailboat: Tacking", builds324),
                     new StatusRule("Sailboat:\\ Tacking\\ timed\\ out", "Sailboat: Tacking timed out", builds324),
                     new StatusRule("Beginning\\ INS\\ calibration\\.\\ Do\\ not\\ move\\ vehicle", "Beginning INS calibration. Do not move vehicle", builds319),
-                    new StatusRule("Disarm\\ before\\ calibration\\.", "Disarm before calibration.", builds74),
-                    new StatusRule("\\#CompassMot\\ calibration\\ not\\ supported", "#CompassMot calibration not supported", builds74),
+                    new StatusRule("Disarm\\ before\\ calibration\\.", "Disarm before calibration.", builds459),
+                    new StatusRule("\\#CompassMot\\ calibration\\ not\\ supported", "#CompassMot calibration not supported", builds459),
                     new StatusRule("Video\\ Toggle:\\ Source\\ 2", "Video Toggle: Source 2", builds74),
                     new StatusRule("Video\\ Toggle:\\ Source\\ 1", "Video Toggle: Source 1", builds74),
                     new StatusRule("\\#Input\\ Hold\\ Set", "#Input Hold Set", builds74),
@@ -3347,7 +3350,7 @@ namespace MissionPlanner
                     new StatusRule("\\#Attitude\\ Control", "#Attitude Control", builds73),
                     new StatusRule("\\#Movement\\ Control", "#Movement Control", builds73),
                     new StatusRule("Bad\\ thrust\\ read,\\ trying\\ to\\ push\\ the\\ other\\ way\\.\\.\\.", "Bad thrust read, trying to push the other way...", builds74),
-                    new StatusRule("waiting\\ for\\ a\\ rangefinder\\ reading", "waiting for a rangefinder reading", builds15),
+                    new StatusRule("waiting\\ for\\ a\\ rangefinder\\ reading", "waiting for a rangefinder reading", builds460),
                     new StatusRule("Above\\ TKOFF\\ alt\\ \\-\\ loitering", "Above TKOFF alt - loitering", builds328),
                     new StatusRule("Aircraft\\ in\\ auto\\ without\\ a\\ running\\ mission", "Aircraft in auto without a running mission", builds329),
                     new StatusRule("Already\\ flying\\ \\-\\ no\\ takeoff", "Already flying - no takeoff", builds331),
@@ -3469,7 +3472,7 @@ namespace MissionPlanner
                     new StatusRule("Releasing\\ the\\ gripper", "Releasing the gripper", builds39),
                     new StatusRule("Throttle\\ armed", "Throttle armed", builds51),
                     new StatusRule("Throttle\\ disarmed", "Throttle disarmed", builds51),
-                    new StatusRule("Using\\ backup\\ location", "Using backup location", builds33),
+                    new StatusRule("Using\\ backup\\ location", "Using backup location", builds461),
                     new StatusRule("Initialising\\ APM", "Initialising APM", builds92),
                     new StatusRule("Thruster\\ (-?[0-9]{1,10})\\ is\\ ok!\\ Saving\\ it!", "Thruster {0} is ok! Saving it!", builds93),
                     new StatusRule("NAV_PLACE:\\ landed", "NAV_PLACE: landed", builds43),
