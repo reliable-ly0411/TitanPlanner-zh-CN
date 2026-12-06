@@ -317,7 +317,10 @@
     [83, 84, 85, 86, 152, 153, 157],
     [83, 84],
     [30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 160],
-    [50]
+    [50],
+    [150],
+    [152, 153, 157],
+    [152]
   ],
   "rules": [
     {"severity": 4, "format": "Radio Failsafe Cleared", "build_set": 0, "sources": ["ArduCopter/events.cpp", "ArduSub/failsafe.cpp", "Blimp/events.cpp"]},
@@ -1917,7 +1920,15 @@
     {"severity": 4, "format": "Unable to start find a landing abort sequence", "build_set": 97, "sources": ["libraries/AP_Mission/AP_Mission.cpp"]},
     {"severity": 4, "format": "Unable to start landing sequence", "build_set": 150, "sources": ["libraries/AP_Mission/AP_Mission.cpp"]},
     {"severity": 4, "format": "Winch: stuck", "build_set": 151, "sources": ["libraries/AP_Winch/AP_Winch_Daiwa.cpp"]},
-    {"severity": 4, "format": "takeoff wait rudder release", "build_set": 99, "sources": ["ArduPlane/quadplane.cpp"]}
+    {"severity": 4, "format": "takeoff wait rudder release", "build_set": 99, "sources": ["ArduPlane/quadplane.cpp"]},
+    {"severity": 2, "format": "Motor Test: Check frame class and type", "build_set": 81, "sources": ["ArduPlane/motor_test.cpp", "libraries/AP_Motors/AP_Motors_Class.cpp"]},
+    {"severity": 4, "format": "Inverted flight not available in Autorotate mode", "build_set": 152, "sources": ["ArduCopter/RC_Channel_Copter.cpp"], "vehicle_type": "HELICOPTER"},
+    {"severity": 4, "format": "Inverted flight not available in FLIP mode", "build_set": 69, "sources": ["ArduCopter/RC_Channel.cpp"], "vehicle_type": "HELICOPTER"},
+    {"severity": 4, "format": "Inverted flight not available in Flip mode", "build_set": 70, "sources": ["ArduCopter/RC_Channel_Copter.cpp"], "vehicle_type": "HELICOPTER"},
+    {"severity": 4, "format": "Unable to start find a landing abort sequence", "build_set": 153, "sources": ["ArduPlane/Plane.cpp", "libraries/AP_Mission/AP_Mission.cpp"]},
+    {"severity": 4, "format": "Unable to start landing sequence", "build_set": 104, "sources": ["ArduCopter/mode_auto.cpp", "libraries/AP_Mission/AP_Mission.cpp"]},
+    {"severity": 4, "format": "Unable to start landing sequence", "build_set": 154, "sources": ["ArduPlane/GCS_MAVLink_Plane.cpp", "ArduPlane/events.cpp", "ArduPlane/mode_rtl.cpp", "libraries/AP_Mission/AP_Mission.cpp"]},
+    {"severity": 4, "format": "Unable to start landing sequence", "build_set": 81, "sources": ["ArduPlane/GCS_MAVLink_Plane.cpp", "libraries/AP_Mission/AP_Mission.cpp"]}
   ],
   "display_build_sets": [
     [49, 50],

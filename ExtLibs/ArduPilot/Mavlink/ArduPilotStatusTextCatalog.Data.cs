@@ -328,6 +328,9 @@ namespace MissionPlanner
             var builds149 = new[] { 83, 84 };
             var builds150 = new[] { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 160 };
             var builds151 = new[] { 50 };
+            var builds152 = new[] { 150 };
+            var builds153 = new[] { 152, 153, 157 };
+            var builds154 = new[] { 152 };
             return new[]
             {
                 new[]
@@ -1050,6 +1053,7 @@ namespace MissionPlanner
                     new StatusRule("Takeoff\\ blocked:\\ ESC\\ RPM\\ too\\ low", "Takeoff blocked: ESC RPM too low", builds101),
                     new StatusRule("Takeoff\\ blocked:\\ waiting\\ for\\ ESC\\ RPM", "Takeoff blocked: waiting for ESC RPM", builds63),
                     new StatusRule("bailing_out", "bailing_out", builds100, MAVLink.MAV_TYPE.HELICOPTER),
+                    new StatusRule("Motor\\ Test:\\ Check\\ frame\\ class\\ and\\ type", "Motor Test: Check frame class and type", builds81),
                 },
                 new[]
                 {
@@ -1659,6 +1663,13 @@ namespace MissionPlanner
                     new StatusRule("Unable\\ to\\ start\\ landing\\ sequence", "Unable to start landing sequence", builds150),
                     new StatusRule("Winch:\\ stuck", "Winch: stuck", builds151),
                     new StatusRule("takeoff\\ wait\\ rudder\\ release", "takeoff wait rudder release", builds99),
+                    new StatusRule("Inverted\\ flight\\ not\\ available\\ in\\ Autorotate\\ mode", "Inverted flight not available in Autorotate mode", builds152, MAVLink.MAV_TYPE.HELICOPTER),
+                    new StatusRule("Inverted\\ flight\\ not\\ available\\ in\\ FLIP\\ mode", "Inverted flight not available in FLIP mode", builds69, MAVLink.MAV_TYPE.HELICOPTER),
+                    new StatusRule("Inverted\\ flight\\ not\\ available\\ in\\ Flip\\ mode", "Inverted flight not available in Flip mode", builds70, MAVLink.MAV_TYPE.HELICOPTER),
+                    new StatusRule("Unable\\ to\\ start\\ find\\ a\\ landing\\ abort\\ sequence", "Unable to start find a landing abort sequence", builds153),
+                    new StatusRule("Unable\\ to\\ start\\ landing\\ sequence", "Unable to start landing sequence", builds104),
+                    new StatusRule("Unable\\ to\\ start\\ landing\\ sequence", "Unable to start landing sequence", builds154),
+                    new StatusRule("Unable\\ to\\ start\\ landing\\ sequence", "Unable to start landing sequence", builds81),
                 },
                 new[]
                 {
