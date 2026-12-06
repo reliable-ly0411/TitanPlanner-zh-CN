@@ -152,7 +152,7 @@ Windows Stable/Beta 的 ArduPilot 4.7.3 使用已发布模拟器构建 `7881f752
 
 官方 1.16.1 发布页上的这两个附件使用内嵌 RC2 标识，实际版本码为 `0x011001c0`。正式版码 `0x011001ff` 无法匹配这两个 RC2 目录。组件身份来自已收到的帧。PX4 1.12 系列使用旧报文时也沿用相同的板卡与 CRC 匹配条件。13 个已登记的旧版默认板包采用 AUTOPILOT_VERSION 的版本码、八个原始构建字节、厂商、产品与线上板号匹配。说明来自官方附件内的原始参数 XML。同板型的已查发布变体可能缺少某些键，已对照的同名记录字段均一致。其他构建、板型和未登记键继续使用英文。[PX4 1.12.3](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.12.3) · [PX4 1.15.0](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.15.0) · [PX4 1.16.1](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.16.1)
 
-说明已覆盖部分日志、状态、电池、通信、传感器、遥控、估计器和接口设置。同键同原文在语境一致时可以复用中文，每个目标继续保留自己的完整记录指纹与原始字段。318 个采用组件元数据的板包共有 596,072 个展开参数，13 个旧版默认板包共有 16,390 个，译文范围以[完整分版审计源（gzip）](../localization/parameters/px4-sd-logging.zh-CN.xml.gz)为准。从仓库根目录运行 `gzip -dc localization/parameters/px4-sd-logging.zh-CN.xml.gz` 可读出原 XML。更新说明后可通过 `python scripts/localization/build_parameter_catalog.py --pack-px4-audit 已更新的.xml` 按原字节打包。
+说明已覆盖部分日志、状态、电池、通信、传感器、遥控、估计器和接口设置。同键同原文在语境一致时可以复用中文，每个目标继续保留自己的完整记录指纹与原始字段。322 个采用组件元数据的板包共有 603,104 个展开参数，13 个旧版默认板包共有 16,390 个，译文范围以[完整分版审计源（gzip）](../localization/parameters/px4-sd-logging.zh-CN.xml.gz)为准。从仓库根目录运行 `gzip -dc localization/parameters/px4-sd-logging.zh-CN.xml.gz` 可读出原 XML。更新说明后可通过 `python scripts/localization/build_parameter_catalog.py --pack-px4-audit 已更新的.xml` 按原字节打包。
 
 PX4 1.14 及以上已登记 309 个正式默认板包，580,209 个版本参数中有 578,769 条中文说明。两个 1.16.1-rc2 默认板包另计，4,019 个参数中有 4,015 条中文说明。Cube Orange 使用线上板号 `4118`（`0x1016`），Cube Orange+ 使用 `4184`（`0x1058`）。两者的封包板号分别为 `140` 和 `1063`。PX4 1.18.0 的两个默认包所含参数元数据逐字节一致，Cube Orange+ 复用 1,879 条已审说明并保留两条英文。ARK 和 CUAV 的 FMUv6X 默认包共复用 3,693 条已审说明。28 条的串口选项按各板原件保留。登记适用于表中各官方默认板包的精确构建和组件清单 CRC。
 
@@ -171,6 +171,8 @@ PX4 FMUv5X 的五个正式默认包共提供 9,770／9,795 条中文说明。1.1
 CUAV Nora 五个正式默认板包提供 10,079／10,095 条中文说明。Nora 和 CUAV FMUv6X 的线上板号均为 76，各版使用不同的组件 CRC 区分官方包。Nora 1.16.0 和 1.16.2 共用完整说明集，两个构建分别匹配。
 
 CUAV X7 Pro 五个正式默认板包提供 10,156／10,180 条中文说明。它与 Nora 及 CUAV FMUv6X 的线上板号相同，由对应官方包的组件 CRC 区分。X7 Pro 的封包板号为 1010，线上板号为 76。
+
+FMUv6X Multicopter 的 1.16.0、1.16.2、1.17.0 和 1.18.0 四个官方变体单列。四个变体提供 7,020／7,032 条中文说明，按各自组件清单 CRC 匹配。默认包仍按其各自的 CRC 显示。[PX4 1.18.0 发布页](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.18.0)
 
 新增的 44 个官方默认板包提供 77,467／77,650 条中文说明。AV X-v1 的五个版本使用编译配置所证实的零值厂商、产品和线上板号，仍要求精确构建和组件清单 CRC。9 个 CAN 外设包单独统计。外部参数原件缺失或 CRC 不符的板包继续显示原文。
 
