@@ -42,7 +42,7 @@ namespace MissionPlanner
         }
 
         // Only these source-verified display rules have also been reviewed for voice.
-        private static readonly HashSet<string> LinkSpeechKeys = new HashSet<string>(StringComparer.Ordinal)
+        private static readonly HashSet<string> ReviewedDisplaySpeechKeys = new HashSet<string>(StringComparer.Ordinal)
         {
             "GCS Failsafe",
             "GCS Failsafe On: ACRO",
@@ -54,6 +54,26 @@ namespace MissionPlanner
             "Throttle failsafe on",
             "Throttle failsafe off",
             "MYGCS: {0}, heartbeat lost",
+            "NavEKF2: not enough memory available",
+            "NavEKF2: memory allocation failed",
+            "NavEKF2: lane switch {0}",
+            "NavEKF2: core {0} setup failed",
+            "EKF2 refusing set origin",
+            "EKF3 refusing set origin",
+            "EKF2 IMU{0} has stopped aiding",
+            "EKF2 IMU{0} forced reset",
+            "EKF2 IMU{0} MAG{1} ground mag anomaly, yaw re-aligned",
+            "EKF2 IMU{0} emergency yaw reset",
+            "EKF2 IMU{0} GSF: not enough memory",
+            "EKF2 IMU{0}GSF: allocation failed",
+            "Failed to allocate {0} bytes for IMU batch sampling",
+            "Failed to register gyro id {0}",
+            "Failed to register accel id {0}",
+            "Failed to allocate window for INS",
+            "TCAL finished all IMUs",
+            "TCAL[{0}]: started calibration t={1}C tmax={2}C",
+            "TCAL[{0}]: failed fit",
+            "TCAL[{0}]: completed calibration tmin={1} tmax={2}",
         };
 
         internal static string Translate(Autopilot autopilot, Vehicle vehicle, uint version, byte[] hash,
@@ -62,10 +82,10 @@ namespace MissionPlanner
         internal static string TranslateDisplay(Autopilot autopilot, Vehicle vehicle, uint version, byte[] hash,
             byte severity, string raw) => MatchRules(autopilot, vehicle, version, hash, severity, raw, DisplayRules.BySeverity);
 
-        internal static string TranslateReviewedLinkSpeech(Autopilot autopilot, Vehicle vehicle, uint version, byte[] hash,
+        internal static string TranslateReviewedDisplaySpeech(Autopilot autopilot, Vehicle vehicle, uint version, byte[] hash,
             byte severity, string raw) =>
             version >= 0x04040000u
-                ? MatchRules(autopilot, vehicle, version, hash, severity, raw, DisplayRules.BySeverity, LinkSpeechKeys)
+                ? MatchRules(autopilot, vehicle, version, hash, severity, raw, DisplayRules.BySeverity, ReviewedDisplaySpeechKeys)
                 : null;
 
         private static string MatchRules(Autopilot autopilot, Vehicle vehicle, uint version, byte[] hash,
