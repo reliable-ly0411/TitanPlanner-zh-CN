@@ -54,7 +54,7 @@ namespace MissionPlannerTests.Utilities
         {
             const string leak = "Leak Detected";
             const string monitor = "LTC2946: Failed to configure device";
-            const string displayOnly = "Arm: Compass calibration running";
+            const string compass = "Arm: Compass calibration running";
             foreach (var (version, hash) in new[]
             {
                 (0x040500ffu, "87ad4123"), (0x040500ffu, "cede211a"), (0x040502ffu, "a7dbabce"),
@@ -71,14 +71,15 @@ namespace MissionPlannerTests.Utilities
                 Assert.IsNull(Translate(Vehicle.QUADROTOR, version, hash, Severity.CRITICAL, leak));
                 Assert.IsNull(Translate(Vehicle.SUBMARINE, version, hash, Severity.CRITICAL, leak, "zh-Hans"));
                 Assert.AreEqual("解锁：罗盘正在校准",
-                    Translate(Vehicle.SUBMARINE, version, hash, Severity.CRITICAL, displayOnly, entryPoint: "TranslateDisplay"));
-                Assert.IsNull(Translate(Vehicle.SUBMARINE, version, hash, Severity.CRITICAL, displayOnly));
-                Assert.IsNull(Translate(Vehicle.SUBMARINE, version, hash, Severity.CRITICAL, displayOnly,
+                    Translate(Vehicle.SUBMARINE, version, hash, Severity.CRITICAL, compass, entryPoint: "TranslateDisplay"));
+                Assert.AreEqual("解锁：罗盘正在校准",
+                    Translate(Vehicle.SUBMARINE, version, hash, Severity.CRITICAL, compass));
+                Assert.IsNull(Translate(Vehicle.SUBMARINE, version, hash, Severity.CRITICAL, compass,
                     entryPoint: "TranslateReviewedDisplaySpeech"));
             }
 
             Assert.IsNotNull(Translate(Vehicle.SUBMARINE, 0x040500ffu, "cb15fd0a", Severity.CRITICAL,
-                displayOnly, entryPoint: "TranslateDisplay"));
+                compass, entryPoint: "TranslateDisplay"));
             Assert.IsNull(Translate(Vehicle.SUBMARINE, 0x040507ffu, "b09fafe2", Severity.CRITICAL, leak));
         }
 

@@ -1444,6 +1444,8 @@ namespace MissionPlannerTests.Utilities
                         ("Arm: Logging failed", (byte)2),
                         ("Arm: No SD card", (byte)2),
                         ("Arm: Downloading logs", (byte)2),
+                        ("Arm: temperature cal running", (byte)2),
+                        ("Arm: Batch sampling requires reboot", (byte)2),
                     });
 
             (string Raw, byte Severity, byte Component, string Display)[] unmatched =
@@ -1582,13 +1584,13 @@ namespace MissionPlannerTests.Utilities
             {
                 ("Landing abort sequence start", (byte)6, (byte)1, "已启动着陆中止序列"),
                 ("Passthru timed out", (byte)6, (byte)1, "串口直通已超时"),
-            });
+            }, expectedSpeechNotices: new[] { ("Passthru timed out", (byte)6) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040702ff, "fb773567", new[]
             {
                 ("Clearing Mission", (byte)6, (byte)1, "正在清除任务"),
                 ("Landing abort sequence start", (byte)6, (byte)1, "已启动着陆中止序列"),
                 ("Passthru timed out", (byte)6, (byte)1, "串口直通已超时"),
-            });
+            }, expectedSpeechNotices: new[] { ("Passthru timed out", (byte)6) });
         });
 
         [TestMethod]
@@ -2075,6 +2077,10 @@ namespace MissionPlannerTests.Utilities
                 ("Unknown mavlink coordinate frame 19", (byte)6, (byte)1, "未知的 MAVLink 坐标系 19"),
                 ("Need mavlink2 for item transfer", (byte)6, (byte)1, null),
                 ("Unknown mavlink coordinate frame 19", (byte)6, (byte)100, null),
+            }, expectedSpeechNotices: new[]
+            {
+                ("Need mavlink2 for item transfer", (byte)4),
+                ("Unknown mavlink coordinate frame 19", (byte)6),
             });
         });
 
@@ -2392,6 +2398,10 @@ namespace MissionPlannerTests.Utilities
                 ("Unsupported FTP: 12", (byte)7, (byte)1, "不支持的 FTP 操作码：12"),
                 ("Unsupported FTP: 12", (byte)7, (byte)100, null),
                 ("Magic not set", (byte)6, (byte)1, null),
+            }, expectedSpeechNotices: new[]
+            {
+                ("Bootloader not signed", (byte)3),
+                ("Refusing DFU for secure firmware", (byte)3),
             });
         });
 
@@ -2438,7 +2448,7 @@ namespace MissionPlannerTests.Utilities
                 ("Battery 1: vendor message", (byte)6, (byte)1, null),
                 ("Param write denied (EK3_ENABLE)", (byte)4, (byte)1, "参数 EK3_ENABLE 的写入请求被拒绝"),
                 ("Param write denied (arbitrary value)", (byte)4, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Param write denied (EK3_ENABLE)", (byte)4) });
         });
 
         [TestMethod]
@@ -2466,7 +2476,7 @@ namespace MissionPlannerTests.Utilities
                 ("Arm: Roll (RC1) is not neutral", (byte)2, (byte)1, "解锁：横滚（RC1）未居中"),
                 ("PreArm: Roll (RC1) is not neutral", (byte)2, (byte)1, null),
                 ("Arm: Auxiliary (RC1) is not neutral", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: Roll (RC1) is not neutral", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040000ff, "49693540", new[]
             {
                 ("PreArm: Internal errors (0x8ab)", (byte)2, (byte)1, "解锁前：内部错误（0x8ab）"),
@@ -2556,7 +2566,7 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: Airspeed: 0 need pre-flight calibration", (byte)2, (byte)1, null),
                 ("Arm: Missing mission item: vtol land", (byte)2, (byte)1, "解锁：缺少任务项：VTOL 着陆"),
                 ("Arm: Missing mission item: custom", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: Missing mission item: vtol land", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "unknown", new[]
             {
                 ("PreArm: PRX2: No Data", (byte)2, (byte)1, (string)null),
@@ -2783,7 +2793,11 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: Airspeed: 0 need pre-flight calibration", (byte)2, (byte)1, null),
                 ("Motor Test: Check frame class and type", (byte)2, (byte)1, "电机测试：请检查机架类别和类型"),
                 ("Motor Test: Disabled on heli", (byte)2, (byte)1, null),
-            }, expectedSpeechNotices: new[] { ("Arm: winch unhealthy", (byte)2) });
+            }, expectedSpeechNotices: new[]
+            {
+                ("Arm: VTOL Fwd Throttle is not zero", (byte)2),
+                ("Arm: winch unhealthy", (byte)2),
+            });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", new[]
             {
                 ("Motor Test: Disabled on heli", (byte)2, (byte)1, "电机测试：直升机不支持此功能"),
@@ -3274,6 +3288,7 @@ namespace MissionPlannerTests.Utilities
                 ("Arm: FFT self-test failed, max error 3.125000Hz", (byte)2),
                 ("Arm: Gyro 2 rate 500Hz < loop rate*1.8 720Hz", (byte)2),
                 ("Arm: Same Node Id 12 set for multiple GPS", (byte)2),
+                ("Arm: Battery 9 unhealthy", (byte)2),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", new[]
             {
