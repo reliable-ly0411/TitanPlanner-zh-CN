@@ -1701,6 +1701,10 @@ namespace MissionPlannerTests.Utilities
                 ("#Input Hold Set", (byte)6, (byte)1, "#输入保持已设置"),
                 ("bad throttle type 2.25", (byte)4, (byte)1, "油门类型 2.25 无效"),
                 ("Reached waypoint #8", (byte)6, (byte)1, (string)null),
+            }, expectedSpeechNotices: new[]
+            {
+                ("#Input Hold Set", (byte)6),
+                ("bad throttle type 2.25", (byte)4),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "d9c5097c", new[]
             {
@@ -1734,7 +1738,7 @@ namespace MissionPlannerTests.Utilities
             {
                 ("Bad thrust read, trying to push the other way...", (byte)6, (byte)1,
                     "推力读数异常，正在尝试向另一方向施力……"),
-            });
+            }, expectedSpeechNotices: new[] { ("Bad thrust read, trying to push the other way...", (byte)6) });
         });
 
         [TestMethod]
@@ -1856,7 +1860,7 @@ namespace MissionPlannerTests.Utilities
                 ("#Input Hold Set", (byte)6, (byte)1, "#输入保持已设置"),
                 ("Video Toggle: Source 2", (byte)6, (byte)1, "视频已切换至信号源 2"),
                 ("Reached waypoint #12", (byte)6, (byte)1, (string)null),
-            }, expectedSpeechNotices: new[] { ("Video Toggle: Source 2", (byte)6) });
+            }, expectedSpeechNotices: new[] { ("#Input Hold Set", (byte)6), ("Video Toggle: Source 2", (byte)6) });
         });
 
         [TestMethod]

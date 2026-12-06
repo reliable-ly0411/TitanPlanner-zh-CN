@@ -278,7 +278,8 @@
     [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 154],
     [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112],
     [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 154],
-    [113, 114, 115, 116]
+    [113, 114, 115, 116],
+    [124, 125, 126, 127, 128, 129, 161, 162, 163]
   ],
   "rules": [
     {"severity": 4, "format": "Radio Failsafe Cleared", "build_set": 0, "sources": ["ArduCopter/events.cpp", "ArduSub/failsafe.cpp", "Blimp/events.cpp"]},
@@ -1520,7 +1521,27 @@
     {"severity": 6, "format": "Ignoring SET_POSITION_TARGET_LOCAL_NED; set ACC_IGNORE in mask", "build_set": 106, "sources": ["Rover/GCS_MAVLink_Rover.cpp"]},
     {"severity": 2, "format": "Arm: BendyRuler OA requires reboot", "build_set": 48, "sources": ["ArduCopter/AP_Arming.cpp", "ArduCopter/AP_Arming_Copter.cpp", "Rover/AP_Arming.cpp", "Rover/AP_Arming_Rover.cpp"]},
     {"severity": 2, "format": "Arm: Dijkstra OA requires reboot", "build_set": 48, "sources": ["ArduCopter/AP_Arming.cpp", "ArduCopter/AP_Arming_Copter.cpp", "Rover/AP_Arming.cpp", "Rover/AP_Arming_Rover.cpp"]},
-    {"severity": 2, "format": "Arm: OA requires reboot", "build_set": 48, "sources": ["ArduCopter/AP_Arming.cpp", "ArduCopter/AP_Arming_Copter.cpp", "Rover/AP_Arming.cpp", "Rover/AP_Arming_Rover.cpp"]}
+    {"severity": 2, "format": "Arm: OA requires reboot", "build_set": 48, "sources": ["ArduCopter/AP_Arming.cpp", "ArduCopter/AP_Arming_Copter.cpp", "Rover/AP_Arming.cpp", "Rover/AP_Arming_Rover.cpp"]},
+    {"severity": 6, "format": "Disarm before calibration.", "build_set": 23, "sources": ["ArduSub/GCS_MAVLink_Sub.cpp", "ArduSub/GCS_Mavlink.cpp"]},
+    {"severity": 6, "format": "#CompassMot calibration not supported", "build_set": 23, "sources": ["ArduSub/GCS_MAVLink_Sub.cpp", "ArduSub/GCS_Mavlink.cpp"]},
+    {"severity": 6, "format": "#Input Hold Set", "build_set": 23, "sources": ["ArduSub/joystick.cpp"]},
+    {"severity": 6, "format": "#Input Hold Disabled", "build_set": 23, "sources": ["ArduSub/joystick.cpp"]},
+    {"severity": 6, "format": "#Attitude Control", "build_set": 23, "sources": ["ArduSub/joystick.cpp"]},
+    {"severity": 6, "format": "#Movement Control", "build_set": 23, "sources": ["ArduSub/joystick.cpp"]},
+    {"severity": 6, "format": "Bad thrust read, trying to push the other way...", "build_set": 23, "sources": ["ArduSub/control_motordetect.cpp", "ArduSub/mode_motordetect.cpp"]},
+    {"severity": 4, "format": "bad test type %0.2f", "build_set": 23, "sources": ["ArduSub/motors.cpp"]},
+    {"severity": 4, "format": "bad throttle type %0.2f", "build_set": 23, "sources": ["ArduSub/motors.cpp"]},
+    {"severity": 2, "format": "Arm: Must assign a disarm or arm_toggle button", "build_set": 113, "sources": ["ArduSub/AP_Arming_Sub.cpp"]},
+    {"severity": 4, "format": "Backup location parameters are missing or zero", "build_set": 113, "sources": ["ArduSub/ArduSub.cpp"]},
+    {"severity": 4, "format": "Backup location parameters are not valid", "build_set": 113, "sources": ["ArduSub/ArduSub.cpp"]},
+    {"severity": 4, "format": "Failed to set origin, check EK3_SRC parameters", "build_set": 113, "sources": ["ArduSub/ArduSub.cpp"]},
+    {"severity": 6, "format": "Using backup location", "build_set": 113, "sources": ["ArduSub/ArduSub.cpp"]},
+    {"severity": 6, "format": "Frame: BLUEROV1", "build_set": 23, "sources": ["ArduSub/GCS_MAVLink_Sub.cpp", "ArduSub/GCS_Mavlink.cpp"]},
+    {"severity": 6, "format": "Frame: DEFAULT", "build_set": 23, "sources": ["ArduSub/GCS_MAVLink_Sub.cpp", "ArduSub/GCS_Mavlink.cpp"]},
+    {"severity": 6, "format": "Frame: SIMPLEROV_3", "build_set": 23, "sources": ["ArduSub/GCS_MAVLink_Sub.cpp", "ArduSub/GCS_Mavlink.cpp"]},
+    {"severity": 6, "format": "Frame: VECTORED", "build_set": 23, "sources": ["ArduSub/GCS_MAVLink_Sub.cpp", "ArduSub/GCS_Mavlink.cpp"]},
+    {"severity": 6, "format": "Frame: VECTORED_6DOF", "build_set": 23, "sources": ["ArduSub/GCS_MAVLink_Sub.cpp", "ArduSub/GCS_Mavlink.cpp"]},
+    {"severity": 6, "format": "Frame: VECTORED_6DOF_90DEG", "build_set": 23, "sources": ["ArduSub/GCS_MAVLink_Sub.cpp", "ArduSub/GCS_Mavlink.cpp"]}
   ],
   "display_build_sets": [
     [49, 50],
