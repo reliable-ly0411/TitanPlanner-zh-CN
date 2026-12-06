@@ -10,6 +10,9 @@ namespace MissionPlanner
         private static readonly Regex Px4BatterySpeechMode = new Regex(
             @"\ABattery ([1-4]) is in (auto discharging|hot-swap|unknown) mode!\t\z", RegexOptions.CultureInvariant);
 
+        private static readonly Regex Px4CalibrationCommandDenied = ExactHistoricalFormat(
+            @"command denied during calibration: (" + UnsignedInt + @")\t");
+
         private static readonly Regex Px4ModernPowerRedundancy = new Regex(
             @"\APreflight Fail: Power redundancy not met: (0|[1-9][0-9]{0,8}) of (0|[1-9][0-9]{0,8})\z",
             RegexOptions.CultureInvariant);
@@ -43,7 +46,8 @@ namespace MissionPlanner
                        Px4SensorLinkSpeechText(state, tag, raw, text.severity) ??
                        Px4PairedStatusSpeechText(state, tag, raw, text.severity) ??
                        Px4PairedEquipmentSpeechText(tag, raw, text.severity) ??
-                       Px4TerrainGeofenceSpeechText(vehicle, tag, raw, text.severity);
+                       Px4TerrainGeofenceSpeechText(vehicle, tag, raw, text.severity) ??
+                       Px4PreflightCalibrationSpeechText(vehicle, tag, raw, text.severity);
             }
         }
 
@@ -145,6 +149,44 @@ namespace MissionPlanner
             var match = waypoint.Pattern.Match(raw);
             return match.Success && ushort.TryParse(match.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out _)
                 ? ReviewedNumericFormat(waypoint.Key, match)?.Invoke() : null;
+        }
+
+        private static string Px4PreflightCalibrationSpeechText(MAVLink.MAV_TYPE vehicle, uint tag, string raw, byte severity)
+        {
+            if (severity == (byte)MAVLink.MAV_SEVERITY.INFO)
+                return raw == "trim cal done\t" ? ReviewedLiteral(raw) : null;
+            if (severity != Px4SpeechCritical)
+                return null;
+
+            switch (raw)
+            {
+                case "Arming denied: calibrating\t" when tag >= 0x010f00:
+                case "Arming denied: Resolve system health failures first\t" when tag >= 0x010f00:
+                case "Arming denied: throttle above center\t" when tag < 0x011200:
+                case "Arming denied: high throttle\t" when tag < 0x011200:
+                case "Arming denied: switch to manual mode first\t" when tag < 0x011200:
+                case "Arming denied: throttle not in safe position\t" when tag == 0x011200:
+                case "Disarming denied! Not landed\t" when tag < 0x010f00:
+                case "Disarming denied: not landed\t" when tag >= 0x010f00:
+                // ManualControl reports this for rotary and VTOL aircraft.
+                case "Yaw Airmode requires disabling the stick arm gesture\t" when vehicle != MAVLink.MAV_TYPE.FIXED_WING:
+                case "Arm stick gesture disabled if arm switch in use\t":
+                case "ESC calibration denied! Press safety button first\t":
+                case "Preflight Fail: ESC telemetry missing":
+                case "Preflight Fail: Vehicle is in safety configuration" when tag >= 0x010f00:
+                case "TRIM: PARAM SET FAIL\t":
+                case "no inputs, aborting\t":
+                case "ERROR: cannot open calibration storage":
+                case "calibration save failed":
+                case "[cal] calibration failed: calibration save failed":
+                    return ReviewedLiteral(raw);
+            }
+
+            if (raw.StartsWith("Unsupported ARM_DISARM param: ", StringComparison.Ordinal))
+                return HistoricalPx4FormattedText(tag, raw, severity)?.Invoke();
+
+            var command = Px4CalibrationCommandDenied.Match(raw);
+            return command.Success ? ReviewedNumericFormat("command denied during calibration: {0}\t", command)?.Invoke() : null;
         }
 
         private static bool HasPx4SpeechChunkProof(MAVLink.mavlink_statustext_t text, string raw)
