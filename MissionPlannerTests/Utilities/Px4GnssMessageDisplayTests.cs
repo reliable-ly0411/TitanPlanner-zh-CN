@@ -4225,6 +4225,132 @@ namespace MissionPlannerTests.Utilities
 
         [TestMethod]
         [DoNotParallelize]
+        public void Px4NavigatorAndEquipmentSpeechKeepsRawPhasesAndFollowsOriginalInfoSetting()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY warning = MAV_SEVERITY.WARNING;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const string minimum = "Using minimum takeoff altitude: 5.25 m\t";
+            const string defaultAltitude = "Using default takeoff altitude: 5.2 m\t";
+            const string orbit = "Orbit is outside geofence";
+            const string figureEight = "Figure 8 is outside geofence";
+            const string hover = "Transition to hover mode and descend.\t";
+            const string vtolFailure = "Preflight Fail: VTOL fixed-wing system failure detected\t";
+            var legacyInfo = new[]
+            {
+                ("RTL HOME activated\t", "已启动返航至返航点"),
+                ("RTL Mission activated, continue mission\t", "已启动任务返航，继续任务"),
+                ("RTL Mission activated, fly mission in reverse\t", "已启动任务返航，沿任务航线反向飞行"),
+                ("RTL Mission activated, fly to home\t", "已启动任务返航，飞往返航点"),
+                ("RTL to Mission landing, continue landing\t", "返航至任务着陆点，继续着陆"),
+                ("RTL: landing at home position.\t", "RTL：正在返航点着陆"),
+                ("RTL: landing at mission landing.\t", "RTL：正在任务着陆点着陆"),
+                ("RTL: landing at safe landing point.\t", "RTL：正在安全着陆点着陆"),
+                ("RTL: climb to -5 m (13 m above destination)\t", "RTL：爬升至 -5 m（高于目的地 13 m）"),
+                ("RTL: descend to 130 m (-2 m above destination)\t", "RTL：下降至 130 m（高于目的地 -2 m）"),
+                ("RTL: return at 78 m (25 m above destination)\t", "RTL：在 78 m 高度返航（高于目的地 25 m）"),
+                ("RTL: loiter 3.5s\t", "RTL：盘旋 3.5 秒"),
+                (minimum, "使用最低起飞高度：5.25 m"),
+            };
+            var estimatorMigration = new[]
+            {
+                ("Use EKF2_GPS_CTRL instead\n", "请改用 EKF2_GPS_CTRL"),
+                ("GPS lon/lat is required for altitude fusion\n", "高度融合需要 GPS 经纬度"),
+                ("Baro enabled by EKF2_HGT_REF\n", "EKF2_HGT_REF 已启用气压计"),
+                ("Range enabled by EKF2_HGT_REF\n", "EKF2_HGT_REF 已启用测距"),
+                ("GPS enabled by EKF2_HGT_REF\n", "EKF2_HGT_REF 已启用 GPS"),
+                ("EV vertical position enabled by EKF2_HGT_REF\n", "EKF2_HGT_REF 已启用外部视觉垂直位置"),
+                ("EKF2 EV use EKF2_EV_CTRL instead of EKF2_AID_MASK\n", "EKF2 外部视觉请改用 EKF2_EV_CTRL，原参数为 EKF2_AID_MASK"),
+                ("EKF2 IMU accel bias inhibit use EKF2_IMU_CTRL instead of EKF2_AID_MASK\n",
+                    "EKF2 IMU 加速度偏置抑制请改用 EKF2_IMU_CTRL，原参数为 EKF2_AID_MASK"),
+                ("EKF2 drag fusion use EKF2_DRAG_CTRL instead of EKF2_AID_MASK\n",
+                    "EKF2 阻力融合请改用 EKF2_DRAG_CTRL，原参数为 EKF2_AID_MASK"),
+                ("EKF2 optical flow use EKF2_OF_CTRL instead of EKF2_AID_MASK\n",
+                    "EKF2 光流请改用 EKF2_OF_CTRL，原参数为 EKF2_AID_MASK"),
+            };
+            var voice = new SpeechQueue();
+            var oldSpeaker = MAVLinkInterface.Speech;
+            var oldSettings = Settings.config;
+            try
+            {
+                MAVLinkInterface.Speech = voice;
+                Settings.config = new Dictionary<string, string>(oldSettings);
+                Settings.Instance["speechenable"] = "True";
+                foreach (var (version, hash) in ModernPx4SpeechBuilds)
+                foreach (var vehicle in new[] { MAV_TYPE.FIXED_WING, MAV_TYPE.HEXAROTOR, MAV_TYPE.VTOL_TILTROTOR })
+                using (var replay = new Replay())
+                {
+                    Settings.Instance["severity"] = "4";
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove(vehicle: vehicle, version: version, hash: BitConverter.GetBytes(hash));
+                    bool earlier = version < 0x010f0000;
+                    bool latest = version == 0x011200ff;
+                    bool fixedWingBehavior = vehicle != MAV_TYPE.HEXAROTOR;
+                    bool vtol = vehicle == MAV_TYPE.VTOL_TILTROTOR;
+                    ushort id = 1;
+                    Expect("Mission cannot be completed\t", critical, "无法完成任务");
+                    Expect("unable to reach heading within timeout\t", critical, "未能在时限内达到目标航向");
+                    Expect("Already higher than takeoff altitude\t", critical, "当前高度已高于起飞高度");
+                    Expect("Mission land item could not be read.\t", critical, !earlier ? "无法读取任务的着陆项" : null);
+                    Expect("RTL: unsupported MAV_FRAME\t", critical, !latest ? "RTL：不支持该 MAV_FRAME" : null);
+                    Expect(orbit, critical, fixedWingBehavior ? "盘旋轨迹超出围栏" : null);
+                    Expect(figureEight, critical, fixedWingBehavior && !earlier ? "八字飞行轨迹超出围栏" : null);
+                    Expect("Preflight Fail: Parachute system missing", critical, "预检失败：未检测到降落伞系统");
+                    Expect("Preflight Fail: Parachute system not ready", critical, "预检失败：降落伞系统未就绪");
+                    Expect("Preflight Fail: Open Drone ID system missing", critical,
+                        !earlier ? "预检失败：未检测到 Open Drone ID 系统" : null);
+                    Expect("Preflight Fail: Open Drone ID system not ready", critical,
+                        !earlier ? "预检失败：Open Drone ID 系统未就绪" : null);
+                    Expect("Blank storage, parameters reset to default\t", warning,
+                        latest ? "存储区为空，参数已恢复默认值" : null);
+                    Expect(minimum, critical, earlier ? "使用最低起飞高度：5.25 m" : null);
+                    Expect(defaultAltitude, critical);
+                    Expect(vtolFailure, critical);
+                    foreach (var (wire, chinese) in estimatorMigration)
+                        Expect(wire, critical, earlier ? chinese : null);
+                    Expect(estimatorMigration[0].Item1, warning);
+                    Expect(estimatorMigration[0].Item1.TrimEnd('\n'), critical);
+
+                    int before = voice.Accepted.Count;
+                    replay.CompleteStatusText(vtolFailure, info, id++);
+                    replay.CompleteStatusText(hover, info, id++);
+                    replay.CompleteStatusText("RTL: land at destination\t", info, id++);
+                    Assert.AreEqual(before, voice.Accepted.Count);
+                    Settings.Instance["severity"] = "6";
+                    foreach (var (wire, chinese) in legacyInfo)
+                        Expect(wire, info, earlier ? chinese : null);
+                    Expect(defaultAltitude, info, !earlier ? "使用默认起飞高度：5.2 m" : null);
+                    Expect("RTL Mission land: climb to 55 m\t", info, !earlier ? "返航任务着陆：爬升至 55 m" : null);
+                    Expect("RTL: start return at 55 m (30 m above destination)\t", info,
+                        !earlier ? "返航：从 55 m 高度开始返航（高于目的地 30 m）" : null);
+                    Expect("RTL: completed, loitering\t", info, "RTL：返航已完成，正在盘旋");
+                    Expect("RTL: land at destination\t", info, "RTL：在目的地着陆");
+                    Expect(vtolFailure, info, vtol ? "预检失败：检测到 VTOL 固定翼系统故障" : null);
+                    Expect(hover, info, vtol ? "切换到悬停模式并下降" : null);
+                    Expect("RTL: loiter 3.55s\t", info);
+                    Expect("Using minimum takeoff altitude: 5.2 m\t", info);
+
+                    void Expect(string raw, MAV_SEVERITY level, string chinese = null)
+                    {
+                        int count = voice.Accepted.Count;
+                        replay.CompleteStatusText(raw, level, id++);
+                        Assert.AreEqual(count + 1, voice.Accepted.Count);
+                        Assert.AreEqual(chinese ?? raw, voice.Accepted.Last(), $"{version:X8}/{vehicle}/{level}: {raw}");
+                        Assert.AreEqual(raw, replay.Receiver.MAV.cs.messages.Last().message);
+                        Assert.AreEqual(level, replay.Receiver.MAV.cs.messageHighSeverity);
+                    }
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = oldSpeaker;
+                Settings.config = oldSettings;
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
         public void Px4AirframeSpeechKeepsOriginalLimitsAndAirspeedLevels()
         {
             const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;

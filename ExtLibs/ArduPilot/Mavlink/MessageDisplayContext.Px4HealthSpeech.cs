@@ -52,7 +52,8 @@ namespace MissionPlanner
                        Px4MissionTransferSpeechText(tag, raw, text.severity) ??
                        Px4PeripheralSpeechText(tag, raw, text.severity) ??
                        Px4FlightStatusSpeechText(tag, raw, text.severity) ??
-                       Px4AirframeAdvisorySpeechText(vehicle, tag, raw, text.severity);
+                       Px4AirframeAdvisorySpeechText(vehicle, tag, raw, text.severity) ??
+                       Px4NavigatorAndEquipmentSpeechText(vehicle, tag, raw, text.severity);
             }
         }
 

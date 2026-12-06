@@ -8814,6 +8814,10 @@ Ctrl+O 从文件加载</value>
     <value>EKF 偏航角已重置，变化量 {0}</value>
     <comment>"EKF yaw reset {0}"</comment>
   </data>
+  <data name="90624292a45ec47e91139dd1089414493ded3aed1954461f35fa53bab7af0f1e" xml:space="preserve">
+    <value>EKF2 外部视觉请改用 EKF2_EV_CTRL，原参数为 EKF2_AID_MASK</value>
+    <comment>"EKF2 EV use EKF2_EV_CTRL instead of EKF2_AID_MASK\n"</comment>
+  </data>
   <data name="1c4ef243e5ec125ffcde39898d779042d3cae3e16b240f67f41b230271f33a4f" xml:space="preserve">
     <value>EKF2 IMU 加速度偏置抑制请改用 EKF2_IMU_CTRL，原参数为 EKF2_AID_MASK</value>
     <comment>"EKF2 IMU accel bias inhibit use EKF2_IMU_CTRL instead of EKF2_AID_MASK\n"</comment>
@@ -10827,6 +10831,10 @@ Ctrl+O 从文件加载</value>
   <data name="172fab06b99d5f29985283529068b0a4e29a4ddab6943ed497e0b5dc16df18a5" xml:space="preserve">
     <value>八字航线指令已被拒绝，仅可在固定翼模式下使用。</value>
     <comment>"Figure 8 command rejected, Only available in fixed wing mode."</comment>
+  </data>
+  <data name="2ba5bb587d1949706d5e1224278decc6971058b2eea403acc7a46f6f3b52ca76" xml:space="preserve">
+    <value>八字飞行轨迹超出围栏</value>
+    <comment>"Figure 8 is outside geofence"</comment>
   </data>
   <data name="50009ce1da4d15e1c4a04024df691eed5f0d598e2c4c67092f205366d0adf99e" xml:space="preserve">
     <value>文件</value>
@@ -26323,6 +26331,10 @@ VLAN 标记</value>
     <value>预检失败：UAVCAN 固件正在更新</value>
     <comment>"Preflight Fail: UAVCAN firmware update in progress"</comment>
   </data>
+  <data name="0fc0885627f0609bd2cc08ab144e2fcc12272373f15a43288e883599338f1ba0" xml:space="preserve">
+    <value>预检失败：检测到 VTOL 固定翼系统故障</value>
+    <comment>"Preflight Fail: VTOL fixed-wing system failure detected\t"</comment>
+  </data>
   <data name="329aa8c740d24874eb8f9ce7b37e36ea3909a302c2bec831accbfd4252f99af7" xml:space="preserve">
     <value>预检失败：飞行器处于安全配置</value>
     <comment>"Preflight Fail: Vehicle is in safety configuration"</comment>
@@ -27855,9 +27867,25 @@ VLAN 标记</value>
     <value>返航（放弃任务）</value>
     <comment>"RTL (abandon mission)"</comment>
   </data>
+  <data name="89b4c1f5f4e93191f941546144820ff31b046c2092ceb8dd071bd1dcf2ec69a2" xml:space="preserve">
+    <value>已启动返航至返航点</value>
+    <comment>"RTL HOME activated\t"</comment>
+  </data>
   <data name="0bcc8e277a15a26b8208cff90b958d5407c7c706df6752515504f48d1c68b783" xml:space="preserve">
     <value>RTL 任务着陆：爬升至 {0} 米</value>
     <comment>"RTL Mission Land: climb to {0} m"</comment>
+  </data>
+  <data name="4c595a9561463d9c89a8f8450e6a73abc6935a0378161f566c8222399e6924b4" xml:space="preserve">
+    <value>已启动任务返航，继续任务</value>
+    <comment>"RTL Mission activated, continue mission\t"</comment>
+  </data>
+  <data name="ac9b8291dac57e990c61e71f9e36576e6d9318607b3c02c6d9fe5227dafb9cd7" xml:space="preserve">
+    <value>已启动任务返航，沿任务航线反向飞行</value>
+    <comment>"RTL Mission activated, fly mission in reverse\t"</comment>
+  </data>
+  <data name="0f03449c9a248d4259f2375f0283d9d8b3fe7dd5e818139942bdf2b40d092fcf" xml:space="preserve">
+    <value>已启动任务返航，飞往返航点</value>
+    <comment>"RTL Mission activated, fly to home\t"</comment>
   </data>
   <data name="c64fd3909f2b3ed57bd9fd2fc73faff13bd81357a664eb87de21457f0c329a8b" xml:space="preserve">
     <value>返航任务着陆：爬升至 {0} m</value>
@@ -27867,6 +27895,14 @@ VLAN 标记</value>
     <value>返航开关已启用</value>
     <comment>"RTL switch engaged"</comment>
   </data>
+  <data name="606e40ab594af5be423aef909bdd8641196755987524ca2836c0bf82746160af" xml:space="preserve">
+    <value>返航至任务着陆点，继续着陆</value>
+    <comment>"RTL to Mission landing, continue landing\t"</comment>
+  </data>
+  <data name="2329f702537f3679ede0bf3427062bd65a4c94e6ede122c356e1512da1e1aafa" xml:space="preserve">
+    <value>RTL：爬升至 {0} m（高于目的地 {1} m）</value>
+    <comment>"RTL: climb to {0} m ({1} m above destination)\t"</comment>
+  </data>
   <data name="90de299c396bcd82dc569000434b3464304d0328414441f27262ed9e490106d7" xml:space="preserve">
     <value>RTL：返航已完成，正在盘旋</value>
     <comment>"RTL: completed, loitering"</comment>
@@ -27874,6 +27910,10 @@ VLAN 标记</value>
   <data name="a2da49d913d0ad9a4abdf85ca8ab44aa1e7657605352c71388542a8b2ee7f517" xml:space="preserve">
     <value>RTL：返航已完成，正在盘旋</value>
     <comment>"RTL: completed, loitering\t"</comment>
+  </data>
+  <data name="32db194135b5425e545fa778545ddabd174594188b29e7e1cba29153eb145e4c" xml:space="preserve">
+    <value>RTL：下降至 {0} m（高于目的地 {1} m）</value>
+    <comment>"RTL: descend to {0} m ({1} m above destination)\t"</comment>
   </data>
   <data name="ed92adc906cdb017849fe42257b410e48dd860466dff177b797ac611bfb04232" xml:space="preserve">
     <value>RTL：在目的地着陆</value>
@@ -27883,6 +27923,22 @@ VLAN 标记</value>
     <value>RTL：在目的地着陆</value>
     <comment>"RTL: land at destination\t"</comment>
   </data>
+  <data name="d99e5f2393e33c26b0725fa710e584317af14e1a49c03097936ead4027e4e4dd" xml:space="preserve">
+    <value>RTL：正在返航点着陆</value>
+    <comment>"RTL: landing at home position.\t"</comment>
+  </data>
+  <data name="1abce62c86618489e5e11da91fbdb7bb4f30d3fc4e8343f15db17f5964030af1" xml:space="preserve">
+    <value>RTL：正在任务着陆点着陆</value>
+    <comment>"RTL: landing at mission landing.\t"</comment>
+  </data>
+  <data name="a9b585e7e2201f44cac65a2418d8ba54d87d1904f100a94c8baef3c977f29899" xml:space="preserve">
+    <value>RTL：正在安全着陆点着陆</value>
+    <comment>"RTL: landing at safe landing point.\t"</comment>
+  </data>
+  <data name="09852d842f39fc30a4e49e63b6ed411912177650da1e5103cd23d7e5f464b071" xml:space="preserve">
+    <value>RTL：盘旋 {0} 秒</value>
+    <comment>"RTL: loiter {0}s\t"</comment>
+  </data>
   <data name="31e1d623084588257c45fcadf460c062096674fb52a71db6b979abbd8568c2b1" xml:space="preserve">
     <value>返航缺少地形数据，改用相对返航点高度</value>
     <comment>"RTL: no terrain data, using alt-above-home"</comment>
@@ -27890,6 +27946,10 @@ VLAN 标记</value>
   <data name="7bf4079bdf712cb1a9779944f81174eba79e741d388e685dce97026bd2c7341b" xml:space="preserve">
     <value>返航测距仪异常，改用相对返航点高度</value>
     <comment>"RTL: rangefinder unhealthy, using alt-above-home"</comment>
+  </data>
+  <data name="9285bed99bf8437641996145f362fde8fb29508e91cbd03f8edf95bddb35e4e1" xml:space="preserve">
+    <value>RTL：在 {0} m 高度返航（高于目的地 {1} m）</value>
+    <comment>"RTL: return at {0} m ({1} m above destination)\t"</comment>
   </data>
   <data name="70a1b18df33b3cdb0f075926f672c651fc4344a0f189709e28565c43fca08dc5" xml:space="preserve">
     <value>RTL：从 {0} 米开始返航（高于目的地 {1} 米）</value>
@@ -34429,6 +34489,10 @@ Acc：当前测定位置的精度
   <data name="0a807dad15e764a3df06b3fecef245346073b572fb2247015c84c20be38d953b" xml:space="preserve">
     <value>使用默认起飞高度：{0} m</value>
     <comment>"Using default takeoff altitude: {0} m\t"</comment>
+  </data>
+  <data name="c273db82b57e5b612e1a2f6145d130451ba1c50e1743de8cea60e2b7c929bcc4" xml:space="preserve">
+    <value>使用最低起飞高度：{0} m</value>
+    <comment>"Using minimum takeoff altitude: {0} m\t"</comment>
   </data>
   <data name="3b8922e0ebf368b36497a9a21771f4d5c2517ad9394802edcd8ce01cd0f54864" xml:space="preserve">
     <value>垂直位置精度 (m)</value>
