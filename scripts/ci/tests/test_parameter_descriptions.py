@@ -130,7 +130,9 @@ class ParameterCatalogTests(unittest.TestCase):
         expected = self.expanded_review[group][scope]
         added_keys = set(expected['additionalKeys'])
         self.assertLessEqual(added_keys, records.keys(), (group, scope))
-        original_records = {key: record for key, record in records.items() if key not in added_keys}
+        after_fixture = {'gps': {f'GPS2_POS_{axis}' for axis in 'XYZ'}}
+        original_records = {key: record for key, record in records.items()
+                            if key not in added_keys and key not in after_fixture.get(group, ())}
         added_records = {key: records[key] for key in added_keys}
 
         for selected, digest in ((original_records, expected['existingFingerprintSet']),
@@ -238,8 +240,8 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(365509, len(descriptions))
-        self.assertEqual(26437, len({(f, p) for f, v, p in descriptions}))
+        self.assertEqual(365617, len(descriptions))
+        self.assertEqual(26452, len({(f, p) for f, v, p in descriptions}))
         new_readonly_scopes = {
             **{('Copter', f'4.1.{patch}'): 31 for patch in range(6)},
             **{('Plane', f'4.1.{patch}'): 28 for patch in range(2, 7)},
@@ -265,7 +267,7 @@ class ParameterCatalogTests(unittest.TestCase):
                 self.assertTrue(names <= {p for f, v, p in descriptions if (f, v) == (family, version)})
         self.assertIsNone(self.bundle.find("release[@family='Plane'][@version='4.3.6']"))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
-        self.assertEqual({'Copter': 5184, 'Plane': 5274, 'Rover': 4986, 'Sub': 4899, 'Tracker': 3146},
+        self.assertEqual({'Copter': 5187, 'Plane': 5277, 'Rover': 4989, 'Sub': 4902, 'Tracker': 3149},
                          descriptions_472)
         expected_serial = {f'SERIAL{port}_{field}' for port in (*range(7), 8, 9)
                            for field in ('PROTOCOL', 'BAUD')}
@@ -577,13 +579,17 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_gps_help_preserves_receiver_choices_axes_and_version_binding(self):
         expected_type_codes = [str(code) for code in range(27) if code not in (3, 4, 12)]
         held = {'GPS_TYPE', 'GPS_TYPE2', 'GPS_NAVFILTER', 'GPS_AUTO_CONFIG', 'GPS_DRV_OPTIONS', 'GPS_SBP_LOGMASK'}
-        held.update(f'GPS2_POS_{axis}' for axis in 'XYZ')
         reference = None
         scopes = {'Rover': ('4.7.2', '4.7.3'), 'Tracker': ('4.7.1', '4.7.2', '4.7.3')}
         for family, versions in scopes.items():
             for version in versions:
                 release = self.bundle.find(f"release[@family='{family}'][@version='{version}']")
                 records = {p.get('name'): p for p in release.iter('param') if re.fullmatch(r'GPS\d*_.+', p.get('name'))}
+                for axis in 'XYZ':
+                    antenna = records[f'GPS2_POS_{axis}']
+                    self.assertIn('first GPS antenna', antenna.get('documentation'))
+                    self.assertEqual(('m', '-5 5', '0.01'), tuple(
+                        antenna.findtext(f"field[@name='{field}']") for field in ('Units', 'Range', 'Increment')))
                 records = self.original_review_records('gps', release, records)
                 self.assertEqual(41, len(records))
                 for legacy in ('GPS_MB1', 'GPS_MB2'):

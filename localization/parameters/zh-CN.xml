@@ -331760,6 +331760,66 @@
     <english>Glitch for 2nd baro</english>
     <chinese>第三个模拟气压计启用时，向其模拟高度叠加的突变偏移量，单位为米。原英文把实例误写为第二个。</chinese>
   </translation>
+  <translation family="Copter" parameter="GPS2_POS_X" field="Description" versions="4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="e8077f7a7fb84eb514ff21801b987695f9709b3b96c5e35e25bdf16aeede0bbf" recordSha256="4403e2534c30c4f3545ab4e9212b6826e1891d644d13465dcd7baa3edbfae3bb">
+    <english>X position of the first GPS antenna in body frame. Positive X is forward of the origin. Use antenna phase centroid location if provided by the manufacturer.</english>
+    <chinese>第二套 GPS 天线相对机体坐标系原点的 X 轴位置，机头前方为正。若制造商提供天线相位中心位置，以该位置为准。原英文把第二套 GPS 误写为第一套。</chinese>
+  </translation>
+  <translation family="Copter" parameter="GPS2_POS_Y" field="Description" versions="4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="e601760a8cab6119fc0aca599c78117703dd4b0819d3d14fe51e39847b3e2d74" recordSha256="1895859e54a244a427103c488483b319dfaaa828a39f90a6d16f13802d09ca03">
+    <english>Y position of the first GPS antenna in body frame. Positive Y is to the right of the origin. Use antenna phase centroid location if provided by the manufacturer.</english>
+    <chinese>第二套 GPS 天线相对机体坐标系原点的 Y 轴位置，机身右侧为正。若制造商提供天线相位中心位置，以该位置为准。原英文把第二套 GPS 误写为第一套。</chinese>
+  </translation>
+  <translation family="Copter" parameter="GPS2_POS_Z" field="Description" versions="4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="52861c20674ee56e5d0a6aa939a41df0bb022357e2f6b28c7aa0c6987bc7fe04" recordSha256="5ad6c4cf6fc7811c0037aa5a8d02131a9ae85ac70e19dcbce68715ca216d69ce">
+    <english>Z position of the first GPS antenna in body frame. Positive Z is down from the origin. Use antenna phase centroid location if provided by the manufacturer.</english>
+    <chinese>第二套 GPS 天线相对机体坐标系原点的 Z 轴位置，机身下方为正。若制造商提供天线相位中心位置，以该位置为准。原英文把第二套 GPS 误写为第一套。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS2_POS_X" field="Description" versions="4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="e8077f7a7fb84eb514ff21801b987695f9709b3b96c5e35e25bdf16aeede0bbf" recordSha256="4403e2534c30c4f3545ab4e9212b6826e1891d644d13465dcd7baa3edbfae3bb">
+    <english>X position of the first GPS antenna in body frame. Positive X is forward of the origin. Use antenna phase centroid location if provided by the manufacturer.</english>
+    <chinese>第二套 GPS 天线相对机体坐标系原点的 X 轴位置，机头前方为正。若制造商提供天线相位中心位置，以该位置为准。原英文把第二套 GPS 误写为第一套。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS2_POS_Y" field="Description" versions="4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="e601760a8cab6119fc0aca599c78117703dd4b0819d3d14fe51e39847b3e2d74" recordSha256="1895859e54a244a427103c488483b319dfaaa828a39f90a6d16f13802d09ca03">
+    <english>Y position of the first GPS antenna in body frame. Positive Y is to the right of the origin. Use antenna phase centroid location if provided by the manufacturer.</english>
+    <chinese>第二套 GPS 天线相对机体坐标系原点的 Y 轴位置，机身右侧为正。若制造商提供天线相位中心位置，以该位置为准。原英文把第二套 GPS 误写为第一套。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS2_POS_Z" field="Description" versions="4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="52861c20674ee56e5d0a6aa939a41df0bb022357e2f6b28c7aa0c6987bc7fe04" recordSha256="5ad6c4cf6fc7811c0037aa5a8d02131a9ae85ac70e19dcbce68715ca216d69ce">
+    <english>Z position of the first GPS antenna in body frame. Positive Z is down from the origin. Use antenna phase centroid location if provided by the manufacturer.</english>
+    <chinese>第二套 GPS 天线相对机体坐标系原点的 Z 轴位置，机身下方为正。若制造商提供天线相位中心位置，以该位置为准。原英文把第二套 GPS 误写为第一套。</chinese>
+  </translation>
+  <translation family="Sub" parameter="GPS2_POS_X" field="Description" versions="4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="e8077f7a7fb84eb514ff21801b987695f9709b3b96c5e35e25bdf16aeede0bbf" recordSha256="4403e2534c30c4f3545ab4e9212b6826e1891d644d13465dcd7baa3edbfae3bb">
+    <english>X position of the first GPS antenna in body frame. Positive X is forward of the origin. Use antenna phase centroid location if provided by the manufacturer.</english>
+    <chinese>第二套 GPS 天线相对机体坐标系原点的 X 轴位置，机头前方为正。若制造商提供天线相位中心位置，以该位置为准。原英文把第二套 GPS 误写为第一套。</chinese>
+  </translation>
+  <translation family="Sub" parameter="GPS2_POS_Y" field="Description" versions="4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="e601760a8cab6119fc0aca599c78117703dd4b0819d3d14fe51e39847b3e2d74" recordSha256="1895859e54a244a427103c488483b319dfaaa828a39f90a6d16f13802d09ca03">
+    <english>Y position of the first GPS antenna in body frame. Positive Y is to the right of the origin. Use antenna phase centroid location if provided by the manufacturer.</english>
+    <chinese>第二套 GPS 天线相对机体坐标系原点的 Y 轴位置，机身右侧为正。若制造商提供天线相位中心位置，以该位置为准。原英文把第二套 GPS 误写为第一套。</chinese>
+  </translation>
+  <translation family="Sub" parameter="GPS2_POS_Z" field="Description" versions="4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="52861c20674ee56e5d0a6aa939a41df0bb022357e2f6b28c7aa0c6987bc7fe04" recordSha256="5ad6c4cf6fc7811c0037aa5a8d02131a9ae85ac70e19dcbce68715ca216d69ce">
+    <english>Z position of the first GPS antenna in body frame. Positive Z is down from the origin. Use antenna phase centroid location if provided by the manufacturer.</english>
+    <chinese>第二套 GPS 天线相对机体坐标系原点的 Z 轴位置，机身下方为正。若制造商提供天线相位中心位置，以该位置为准。原英文把第二套 GPS 误写为第一套。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS2_POS_X" field="Description" versions="4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="e8077f7a7fb84eb514ff21801b987695f9709b3b96c5e35e25bdf16aeede0bbf" recordSha256="4403e2534c30c4f3545ab4e9212b6826e1891d644d13465dcd7baa3edbfae3bb">
+    <english>X position of the first GPS antenna in body frame. Positive X is forward of the origin. Use antenna phase centroid location if provided by the manufacturer.</english>
+    <chinese>第二套 GPS 天线相对机体坐标系原点的 X 轴位置，机头前方为正。若制造商提供天线相位中心位置，以该位置为准。原英文把第二套 GPS 误写为第一套。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS2_POS_Y" field="Description" versions="4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="e601760a8cab6119fc0aca599c78117703dd4b0819d3d14fe51e39847b3e2d74" recordSha256="1895859e54a244a427103c488483b319dfaaa828a39f90a6d16f13802d09ca03">
+    <english>Y position of the first GPS antenna in body frame. Positive Y is to the right of the origin. Use antenna phase centroid location if provided by the manufacturer.</english>
+    <chinese>第二套 GPS 天线相对机体坐标系原点的 Y 轴位置，机身右侧为正。若制造商提供天线相位中心位置，以该位置为准。原英文把第二套 GPS 误写为第一套。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS2_POS_Z" field="Description" versions="4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="52861c20674ee56e5d0a6aa939a41df0bb022357e2f6b28c7aa0c6987bc7fe04" recordSha256="5ad6c4cf6fc7811c0037aa5a8d02131a9ae85ac70e19dcbce68715ca216d69ce">
+    <english>Z position of the first GPS antenna in body frame. Positive Z is down from the origin. Use antenna phase centroid location if provided by the manufacturer.</english>
+    <chinese>第二套 GPS 天线相对机体坐标系原点的 Z 轴位置，机身下方为正。若制造商提供天线相位中心位置，以该位置为准。原英文把第二套 GPS 误写为第一套。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS2_POS_X" field="Description" versions="4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="e8077f7a7fb84eb514ff21801b987695f9709b3b96c5e35e25bdf16aeede0bbf" recordSha256="4403e2534c30c4f3545ab4e9212b6826e1891d644d13465dcd7baa3edbfae3bb">
+    <english>X position of the first GPS antenna in body frame. Positive X is forward of the origin. Use antenna phase centroid location if provided by the manufacturer.</english>
+    <chinese>第二套 GPS 天线相对机体坐标系原点的 X 轴位置，机头前方为正。若制造商提供天线相位中心位置，以该位置为准。原英文把第二套 GPS 误写为第一套。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS2_POS_Y" field="Description" versions="4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="e601760a8cab6119fc0aca599c78117703dd4b0819d3d14fe51e39847b3e2d74" recordSha256="1895859e54a244a427103c488483b319dfaaa828a39f90a6d16f13802d09ca03">
+    <english>Y position of the first GPS antenna in body frame. Positive Y is to the right of the origin. Use antenna phase centroid location if provided by the manufacturer.</english>
+    <chinese>第二套 GPS 天线相对机体坐标系原点的 Y 轴位置，机身右侧为正。若制造商提供天线相位中心位置，以该位置为准。原英文把第二套 GPS 误写为第一套。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS2_POS_Z" field="Description" versions="4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="52861c20674ee56e5d0a6aa939a41df0bb022357e2f6b28c7aa0c6987bc7fe04" recordSha256="5ad6c4cf6fc7811c0037aa5a8d02131a9ae85ac70e19dcbce68715ca216d69ce">
+    <english>Z position of the first GPS antenna in body frame. Positive Z is down from the origin. Use antenna phase centroid location if provided by the manufacturer.</english>
+    <chinese>第二套 GPS 天线相对机体坐标系原点的 Z 轴位置，机身下方为正。若制造商提供天线相位中心位置，以该位置为准。原英文把第二套 GPS 误写为第一套。</chinese>
+  </translation>
   <translation family="Copter" parameter="BATT2_ARM_VOLT" field="Description" versions="4.0.8,4.1.6,4.2.4,4.3.8,4.4.4,4.5.7,4.6.3,4.7.3" englishSha256="ad07ae4ce831bf9d28ccd7a7c484858fa53d8b35ad32f4e15b946f4fde7e5aa6" recordSha256="c27b681a47207acf125405fd6a6b7171c0ee76ac200c313e676a8cf9275a0003">
     <english>Battery voltage level which is required to arm the aircraft. Set to 0 to allow arming at any voltage.</english>
     <chinese>达到此电池电压后才满足解锁的电压条件。设为 0 时跳过此项电压检查。</chinese>
