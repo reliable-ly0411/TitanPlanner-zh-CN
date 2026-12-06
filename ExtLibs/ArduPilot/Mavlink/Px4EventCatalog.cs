@@ -34,12 +34,14 @@ namespace MissionPlanner
             new Dictionary<uint, (string, string, string, JArray, string)>();
         private readonly Dictionary<string, JObject> enums = new Dictionary<string, JObject>(StringComparer.Ordinal);
 
-        private Px4EventCatalog(uint crc)
+        private Px4EventCatalog(uint crc, uint type4Crc)
         {
             GeneralCrc = crc;
+            Type4Crc = type4Crc;
         }
 
         internal uint GeneralCrc { get; }
+        internal uint Type4Crc { get; }
 
         internal static Px4EventCatalog Open(string logPath)
         {
@@ -125,7 +127,7 @@ namespace MissionPlanner
                 if (bytes == null || MAVFtp.crc_crc32(0, bytes) != catalogCrc)
                     return null;
 
-                var catalog = new Px4EventCatalog(crc);
+                var catalog = new Px4EventCatalog(crc, catalogCrc);
                 var metadata = Parse(Unpack(bytes));
                 if ((int?)metadata["version"] != 2 || !(metadata["components"] is JObject components))
                     return null;

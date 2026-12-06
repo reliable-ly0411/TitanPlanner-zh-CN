@@ -22,7 +22,6 @@ namespace MissionPlanner
         private const MAV_SEVERITY Warning = MAV_SEVERITY.WARNING;
         private const MAV_SEVERITY Notice = MAV_SEVERITY.NOTICE;
         private const MAV_SEVERITY Info = MAV_SEVERITY.INFO;
-        private const uint Catalog118 = 0x21903a56;
 
         private static readonly Dictionary<uint, (string Group, string Name, MAV_SEVERITY Level,
             MAV_SEVERITY? AlternateLevel, string Key, Regex Pattern)> Reviews =
@@ -700,15 +699,18 @@ namespace MissionPlanner
             [0x01cc0af8] = (Health, Error, Warning, "Parachute system not ready"),
         };
 
-        internal static Func<string> CreateSuffix(uint catalogCrc, uint id, byte severity,
+        internal static Func<string> CreateSuffix(Px4EventCatalog catalog, uint id, byte severity,
             (string group, string name, string message) entry)
         {
-            // The general manifest is tied to its verified Type 4 archive by the catalog loader.
-            // These are the reviewed component 1 catalogs from 1.17 FMUv6X/SIH and 1.18 FMUv6X.
-            if (catalogCrc != 0x6b2c37c2 && catalogCrc != 0x4aef6b91 && catalogCrc != Catalog118)
+            if (!CatalogReviews.TryGetValue((catalog.GeneralCrc, catalog.Type4Crc), out var catalogReview))
                 return null;
 
-            if (catalogCrc == Catalog118 && DynamicRevisions118.TryGetValue(id, out var revisedDynamic))
+            bool catalog118 = catalogReview == CatalogReview.V118;
+            var boardSpecific = catalog118 ? BoardSpecificDefinitionsV118 : BoardSpecificDefinitionsV117;
+            if (boardSpecific.Contains(id))
+                return null;
+
+            if (catalog118 && DynamicRevisions118.TryGetValue(id, out var revisedDynamic))
                 return CreateDynamicSuffix(revisedDynamic, severity, entry);
             if (!Reviews.TryGetValue(id, out var review))
                 return DynamicReviews.TryGetValue(id, out var dynamicReview)
@@ -716,7 +718,7 @@ namespace MissionPlanner
             if (entry.name != review.Name)
                 return null;
 
-            if (catalogCrc == Catalog118 && RevisedIn118.TryGetValue(id, out var changed))
+            if (catalog118 && RevisedIn118.TryGetValue(id, out var changed))
             {
                 review.Group = changed.Group;
                 review.Level = changed.Level;
