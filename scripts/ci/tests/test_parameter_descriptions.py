@@ -130,7 +130,11 @@ class ParameterCatalogTests(unittest.TestCase):
         expected = self.expanded_review[group][scope]
         added_keys = set(expected['additionalKeys'])
         self.assertLessEqual(added_keys, records.keys(), (group, scope))
-        after_fixture = {'gps': {f'GPS2_POS_{axis}' for axis in 'XYZ'}}
+        after_fixture = {
+            'gps': {f'GPS2_POS_{axis}' for axis in 'XYZ'},
+            'ins': {f'INS{imu}_{field}' for imu in (4, 5) for field in ('USE', 'POS_X', 'POS_Y', 'POS_Z')},
+            'read-only': {'STAT_RESET'},
+        }
         original_records = {key: record for key, record in records.items()
                             if key not in added_keys and key not in after_fixture.get(group, ())}
         added_records = {key: records[key] for key in added_keys}
@@ -240,8 +244,8 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(365617, len(descriptions))
-        self.assertEqual(26452, len({(f, p) for f, v, p in descriptions}))
+        self.assertEqual(366346, len(descriptions))
+        self.assertEqual(26497, len({(f, p) for f, v, p in descriptions}))
         new_readonly_scopes = {
             **{('Copter', f'4.1.{patch}'): 31 for patch in range(6)},
             **{('Plane', f'4.1.{patch}'): 28 for patch in range(2, 7)},
@@ -252,9 +256,9 @@ class ParameterCatalogTests(unittest.TestCase):
             **{('Rover', f'4.2.{patch}'): 29 for patch in range(3)},
             **{('Copter', f'4.3.{patch}'): 33 for patch in range(8)},
             **{('Plane', f'4.3.{patch}'): 30 for patch in (*range(6), 7)},
-            **{('Copter', f'4.4.{patch}'): 37 for patch in range(4)},
-            **{('Plane', f'4.4.{patch}'): 34 for patch in range(4)},
-            ('Rover', '4.7.1'): 41,
+            **{('Copter', f'4.4.{patch}'): 38 for patch in range(4)},
+            **{('Plane', f'4.4.{patch}'): 35 for patch in range(4)},
+            ('Rover', '4.7.1'): 42,
         }
         for (family, version), count in new_readonly_scopes.items():
             with self.subTest(family=family, version=version):
@@ -263,11 +267,11 @@ class ParameterCatalogTests(unittest.TestCase):
                 names = {p.get('name').rsplit(':', 1)[-1] for p in records}
                 self.assertEqual(count, len(names))
                 self.assertTrue(all(p.findtext("field[@name='ReadOnly']") == 'True' for p in records))
-                self.assertNotIn('STAT_RESET', names)
+                self.assertEqual(version.startswith(('4.4.', '4.7.')), 'STAT_RESET' in names)
                 self.assertTrue(names <= {p for f, v, p in descriptions if (f, v) == (family, version)})
         self.assertIsNone(self.bundle.find("release[@family='Plane'][@version='4.3.6']"))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
-        self.assertEqual({'Copter': 5187, 'Plane': 5277, 'Rover': 4989, 'Sub': 4902, 'Tracker': 3149},
+        self.assertEqual({'Copter': 5196, 'Plane': 5286, 'Rover': 4998, 'Sub': 4911, 'Tracker': 3158},
                          descriptions_472)
         expected_serial = {f'SERIAL{port}_{field}' for port in (*range(7), 8, 9)
                            for field in ('PROTOCOL', 'BAUD')}
@@ -285,7 +289,8 @@ class ParameterCatalogTests(unittest.TestCase):
             self.assertTrue({'NTF_LED_BRIGHT', 'NTF_LED_LEN', 'MAV1_POSITION', 'OSD1_FONT',
                              'LOG_FILE_BUFSIZE'} <= keys)
             self.assertTrue({'SERVO1_FUNCTION', 'RC10_MIN', 'OSD_W_BATVOLT', 'OSD_FS_SCR'} <= keys)
-            self.assertFalse({'ARMING_CHECK', 'STAT_RESET'} & keys)
+            self.assertNotIn('ARMING_CHECK', keys)
+            self.assertIn('STAT_RESET', keys)
             scope = self.bundle.find(f"release[@family='{family}'][@version='4.7.2']")
             for screen in range(1, 5):
                 self.assertEqual(201, len(scope.findall(f"paramfile/libraries/parameters[@name='OSD{screen}_']/param")))
@@ -507,7 +512,6 @@ class ParameterCatalogTests(unittest.TestCase):
 
     def test_ins_help_preserves_official_records_and_holds_unresolved_metadata(self):
         held = {'INS_FAST_SAMPLE', 'INS_LOG_BAT_MASK'}
-        held.update(f'INS{imu}_{key}' for imu in (4, 5) for key in ('USE', 'POS_X', 'POS_Y', 'POS_Z'))
         reference = None
         scopes = {'Rover': ('4.7.2', '4.7.3'), 'Tracker': ('4.7.1', '4.7.2', '4.7.3')}
         for family, versions in scopes.items():
@@ -515,6 +519,16 @@ class ParameterCatalogTests(unittest.TestCase):
                 release = self.bundle.find(f"release[@family='{family}'][@version='{version}']")
                 records = {record.get('name'): record for record in release.iter('param')
                            if re.fullmatch(r'INS\d*_.+', record.get('name'))}
+                for imu in (4, 5):
+                    use = records[f'INS{imu}_USE']
+                    self.assertIn('first IMU', use.get('documentation'))
+                    self.assertEqual([('0', 'Disabled'), ('1', 'Enabled')],
+                                     [(value.get('code'), value.text) for value in use.findall('values/value')])
+                    for axis in 'XYZ':
+                        offset = records[f'INS{imu}_POS_{axis}']
+                        self.assertIn('first IMU', offset.get('documentation'))
+                        self.assertEqual(('m', '-5 5', '0.01'), tuple(
+                            offset.findtext(f"field[@name='{field}']") for field in ('Units', 'Range', 'Increment')))
                 records = self.original_review_records('ins', release, records)
                 self.assertEqual(232, len(records))
                 self.assertTrue(held.isdisjoint(records))
@@ -689,7 +703,7 @@ class ParameterCatalogTests(unittest.TestCase):
             readonly = {k: r for k, r in records.items() if r.findtext("field[@name='ReadOnly']") == 'True'}
             historical = self.original_review_records('read-only', release, readonly)
             self.assertEqual(reviewed_counts[v], len(historical))
-            self.assertNotIn('STAT_RESET', readonly)
+            self.assertEqual('s', readonly['STAT_RESET'].findtext("field[@name='Units']"))
             selected, held = pairs if v == '4.5.7' else pairs[::-1]
             self.assertTrue(set(selected) <= historical.keys())
             self.assertFalse(set(held) & historical.keys())
@@ -720,7 +734,7 @@ class ParameterCatalogTests(unittest.TestCase):
             self.assertEqual(v == '4.7.1', 'ARSPD3_DEVID' in historical)
             self.assertEqual(v == '4.5.7', 'GPS_CAN_NODEID1' in historical)
             self.assertTrue({'GPS_CAN_NODEID1', 'GPS_CAN_NODEID2'} <= selected.keys())
-            self.assertNotIn('STAT_RESET', selected)
+            self.assertEqual('s', selected['STAT_RESET'].findtext("field[@name='Units']"))
             for key, record in selected.items():
                 notes = [n for n in self.catalog['translations'] if n['family'] == 'Plane'
                          and n['parameter'] == key and v in n['versions']]
@@ -729,19 +743,19 @@ class ParameterCatalogTests(unittest.TestCase):
                                  (notes[0]['field'], notes[0]['english'], notes[0]['recordSha256']))
 
     def test_sub_slice_contains_only_exact_release_read_only_statistics(self):
-        reviewed = {'STAT_BOOTCNT', 'STAT_FLTTIME', 'STAT_RUNTIME', 'STAT_FLTCNT', 'STAT_DISTFLWN'}
+        reviewed = {'STAT_BOOTCNT', 'STAT_FLTTIME', 'STAT_RUNTIME', 'STAT_FLTCNT', 'STAT_DISTFLWN', 'STAT_RESET'}
         release = self.bundle.find("release[@family='Sub']")
         self.assertEqual('4.7.1', release.get('version'))
         official = {param.get('name'): param for param in release.iter('param') if param.get('name').startswith('STAT_')}
         self.assertEqual(reviewed, set(official))
         for name, param in official.items():
             self.assertEqual('True', param.find("field[@name='ReadOnly']").text)
-            self.assertEqual('m' if name == 'STAT_DISTFLWN' else 's' if name.endswith('TIME') else None,
-                             param.findtext("field[@name='Units']"))
+            units = 'm' if name == 'STAT_DISTFLWN' else 's' if name.endswith('TIME') or name == 'STAT_RESET' else None
+            self.assertEqual(units, param.findtext("field[@name='Units']"))
             self.assertIsNone(param.find("field[@name='Range']"))
             self.assertIsNone(param.find('values'))
         notes = [note for note in self.catalog['translations'] if note['family'] == 'Sub' and '4.7.1' in note['versions'] and note['parameter'].startswith('STAT_')]
-        self.assertEqual(5, len(notes))
+        self.assertEqual(len(reviewed), len(notes))
         self.assertEqual(reviewed, {note['parameter'] for note in notes})
         self.assertTrue(all('4.7.1' in note['versions'] and note['field'] == 'Description' for note in notes))
 

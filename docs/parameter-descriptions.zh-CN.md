@@ -6,14 +6,14 @@
 
 | 当前范围 | 已登记来源 | 中文说明／可统计参数键 | 英文保留 |
 | --- | ---: | ---: | ---: |
-| ArduPilot 4.4 及以上正式 PDEF | 81 份完整原件 | 315,233／338,289 | 23,056 |
+| ArduPilot 4.4 及以上正式 PDEF | 81 份完整原件 | 315,962／338,289 | 22,327 |
 | PX4 1.14 及以上正式默认主飞控 | 309 个板包 | 579,651／580,209 | 558 |
 | PX4 1.14 及以上正式非默认主飞控 | 122 个变体 | 208,947／209,204 | 257 |
 | 实际 ArduPilot 模拟固件 | 3 个固定构建的 9 份文档 | 47,489／51,596 | 4,107 |
 
-ArduPilot 正式版分母来自 81 份完整官方 PDEF。运行时内嵌摘录登记 315,238 个键，其中 315,233 个有中文；摘录外键继续走现有参数说明入口。模拟器按实际构建和文档计数，Heli 共用同一构建的 Copter 文档。PX4 另有 40 个默认包和 27 个正式变体缺与原映像声明 CRC 相符的完整参数元数据。两个 PX4 RC2、历史包及 AP_Periph 单列，当前 CubeNode 登记的 22 个字段均有中文说明。
+ArduPilot 正式版分母来自 81 份完整官方 PDEF。运行时内嵌摘录登记 315,967 个键，其中 315,962 个有中文；摘录外键继续走现有参数说明入口。模拟器按实际构建和文档计数，Heli 共用同一构建的 Copter 文档。PX4 另有 40 个默认包和 27 个正式变体缺与原映像声明 CRC 相符的完整参数元数据。两个 PX4 RC2、历史包及 AP_Periph 单列，当前 CubeNode 登记的 22 个字段均有中文说明。
 
-当前 ArduPilot 目录覆盖 26,452 个不同的机型参数键，按固件版本展开为 365,617 条中文说明。已登记 54 个末个正式版，另保留 110 个分版摘录。末个正式版目标范围内已译 113,174 条，仍有 6,057 个键保留英文。
+当前 ArduPilot 目录覆盖 26,497 个不同的机型参数键，按固件版本展开为 366,346 条中文说明。已登记 54 个末个正式版，另保留 110 个分版摘录。末个正式版目标范围内已译 113,174 条，仍有 6,057 个键保留英文。
 
 | 固件 | 正式版本 | 官方不同参数键 | 已有中文说明 | 未覆盖 | OSD 字体已译／全部 |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -107,9 +107,9 @@ Copter、Plane／QuadPlane、Rover、Sub、Tracker 4.7.0 新增 2,668 条显示�
 
 在已核对的 41 个 ArduPilot 构建中补齐 698 条官方明确标记为只读的说明，涵盖设备标识、传感器状态和固件统计。只复用同机型、同参数组、原英文和完整记录指纹一致的审核译文。无精确审核记录或译文冲突的字段沿用现有英文。
 
-另逐项审阅原英文，补齐传感器设备编号、校准所得地面气压、GPS 的 CAN 节点编号和 EEPROM 格式版本共 498 条说明，按各正式版本的完整记录指纹匹配。38 条 `STAT_RESET` 的原文注明可以写入清零，9 条 Tracker `STAT_FLTTIME` 的已有译法有冲突，均保留英文。
+另逐项审阅原英文，补齐传感器设备编号、校准所得地面气压、GPS 的 CAN 节点编号和 EEPROM 格式版本共 498 条说明，按各正式版本的完整记录指纹匹配。首批将 38 条 `STAT_RESET` 和 9 条存在译法冲突的 Tracker `STAT_FLTTIME` 单列复核。
 
-Copter 和 Plane／QuadPlane 的 4.4.0–4.4.3，以及 Rover 4.7.1，首次登记 325 条只读诊断说明。范围包括设备编号、气压和温度诊断、GPS 节点、累计状态及频率读数。各构建通过官方分发表、发布目录中的完整构建记录、源码标签和原始 PDEF 核对。原文说明可写入清零的 `STAT_RESET` 保留英文。
+Copter 和 Plane／QuadPlane 的 4.4.0–4.4.3，以及 Rover 4.7.1，首次登记 325 条只读诊断说明。范围包括设备编号、气压和温度诊断、GPS 节点、累计状态及频率读数。各构建通过官方分发表、发布目录中的完整构建记录、源码标签和原始 PDEF 核对。该批将 `STAT_RESET` 单列复核。
 
 Copter 4.3.0–4.3.7 和 Plane／QuadPlane 4.3.0–4.3.5、4.3.7 补充 474 条只读诊断说明。每条均复用同机型 4.3.8 原文和完整记录指纹一致的译文。本批各构建的 `STAT_RESET` 可写入清零，保留英文。冻结分发表中没有 Plane 4.3.6 的正式构建身份。
 
@@ -123,7 +123,7 @@ Plane／QuadPlane 4.7.3 的正式 PDEF 补入 21 条 GPS 说明，包括接收�
 
 13 个已登记的正式版本另补 `INS_LOG_BAT_MASK`。说明保留了选择记录批量数据的 IMU 位掩码，以及下次重启生效的条件。
 
-按同机型、同组、同键、同英文和完整记录指纹，在现行范围内对应的正式 PDEF 复用 400 条已审说明。逐条核对目标的原始字段。`AFS_TERMINATE`、`COMPASS_CAL_FIT` 和 `STAT_RESET` 仍需处理正文与功能或字段之间的差异。
+按同机型、同组、同键、同英文和完整记录指纹，在现行范围内对应的正式 PDEF 复用 400 条已审说明。逐条核对目标的原始字段。`AFS_TERMINATE` 与 `COMPASS_CAL_FIT` 另有正文与功能或字段的差异。后续按固定版本补齐 81 条 `STAT_RESET` 中文说明。显示值是自 2016 年 1 月 1 日 00:00:00 UTC 起的上次复位时间戳，单位为秒。45 条记录对应值变化或为零即触发复位的旧实现，36 条对应仅零值触发的实现。全部保留 PDEF 原有只读标记。[早期统计实现](https://github.com/ArduPilot/ardupilot/blob/2a3dc4b7bf2507120f7378a7b2fde73185e0c325/libraries/AP_Stats/AP_Stats.cpp) · [近期统计实现](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_Stats/AP_Stats.cpp)
 
 四屏 OSD 的横纵坐标共复用 4,704 条正式说明。普通 OSD 与仅适用于 MSP OSD 的记录各自核对来源，每条保留目标固件的原文和完整字段指纹。
 
@@ -131,7 +131,7 @@ Plane／QuadPlane 4.7.3 的正式 PDEF 补入 21 条 GPS 说明，包括接收�
 
 此次由 30 份固定正式 PDEF 新增 47,016 条说明。该范围有 131,970 个唯一键，其中 124,079 条已有中文。在同一分区与参数组内、完整字段一致的重复定义新增 895 条说明，按键只计一次。另有六份恢复的 Sub 与 Tracker 完整 PDEF 新增 928 条说明，其中 220 条也符合上述重复定义条件。36 份已纳入本阶段统计的完整原件合计 155,036 个唯一键，已有 144,890 条中文说明。分组或字段冲突、动态 Lua 和已确认原文冲突的说明保留英文；另有登记版本仅保留官方摘录。
 
-现行范围的 81 份正式 PDEF 原件均已找齐。接入最后 45 份恢复原件新增 134,936 条说明，现行完整原件合计 338,289 个版本目标，已有 315,233 条中文说明。核心回归复核了五处正文与该版本实现冲突，Sub 4.7.3 的 `RCMAP_FORWARD` 和 `RCMAP_LATERAL`、Plane 4.7.3 的 `TECS_HDEM_TCONST`、Plane 4.4.4 的 `TKOFF_LVL_ALT`、Rover 4.7.3 的 `FS_GCS_ENABLE` 均保留英文。无译文、同名但字段或分组冲突以及范围外的项目保留英文。
+现行范围的 81 份正式 PDEF 原件均已找齐。接入最后 45 份恢复原件新增 134,936 条说明，现行完整原件合计 338,289 个版本目标，已有 315,962 条中文说明。核心回归复核了五处正文与该版本实现冲突，Sub 4.7.3 的 `RCMAP_FORWARD` 和 `RCMAP_LATERAL`、Plane 4.7.3 的 `TECS_HDEM_TCONST`、Plane 4.4.4 的 `TKOFF_LVL_ALT`、Rover 4.7.3 的 `FS_GCS_ENABLE` 均保留英文。无译文、同名但字段或分组冲突以及范围外的项目保留英文。
 
 Plane 4.6.0 补齐 `BATT_ESC_MASK` 的电调监测说明，沿用同机型审译并保留原 32 个位标签。[固定源码](https://github.com/ArduPilot/ardupilot/blob/9cc2b9d59a54868be94e53bd45fc4279e33f6b9f/libraries/AP_BattMonitor/AP_BattMonitor_ESC.cpp#L44-L85)
 
@@ -607,7 +607,7 @@ OSD 消息仅增加显示时长说明。原范围 1 至 20 不变，单位秒来
 | Plane / QuadPlane | 4.7.1 | `RTL_ALTITUDE`、`WP_RADIUS`、`AIRSPEED_CRUISE`、`Q_RTL_MODE`、`Q_RTL_ALT`、`Q_WP_SPD` |
 | Sub | 4.7.1 | `STAT_BOOTCNT`、`STAT_FLTTIME`、`STAT_RUNTIME`、`STAT_FLTCNT` |
 
-Sub 小批次仅翻译官方标为只读的统计说明。飞行时间/次数按固件记录的统计名称翻译，不推断潜水时间、驾驶条件或实际计数行为；不收录 `STAT_RESET`。来源为[版本固定的官方元数据](https://autotest.ardupilot.org/Parameters/versioned/Sub/stable-4.7.1/apm.pdef.xml)，文件内标记的 `Sub-4.7.1` SHA 与官方 Git 标签一致；完整源文件 SHA-256 见 `sources.json`。
+Sub 小批次仅翻译官方标为只读的统计说明。飞行时间/次数按固件记录的统计名称翻译，不推断潜水时间、驾驶条件或实际计数行为；后续补齐 `STAT_RESET` 的时间戳勘误，按原元数据标为只读。来源为[版本固定的官方元数据](https://autotest.ardupilot.org/Parameters/versioned/Sub/stable-4.7.1/apm.pdef.xml)，文件内标记的 `Sub-4.7.1` SHA 与官方 Git 标签一致；完整源文件 SHA-256 见 `sources.json`。
 
 `WP_YAW_BEHAVIOR` 和 `Q_RTL_MODE` 的枚举显示原英文及中文，原编号不变。4.7 的改名与单位变化分别保存官方原记录，不做参数别名替换或数值换算。解锁检查、失效保护、电机/舵机方向等高风险参数不在首批中文范围内。
 
@@ -687,7 +687,7 @@ Tracker 4.7.1 的 32 个通道各增加 10 条消息速率说明。每条都与�
 
 范围为 Rover 4.7.2–4.7.3 与 Tracker 4.7.1–4.7.3。五份固定官方 PDEF 各有 242 个惯性传感器键，同名键的完整记录指纹一致。每版覆盖 232 个键，合计新增 1,098 条分版说明，其中 18 条复用同机型已审阅的滤波和日志说明。新译文涵盖加速度计和陀螺仪校准字段、IMU 配置、温度校准、谐波陷波和批量采样。已有设备编号说明保留。
 
-每版有十个键继续显示英文。第四、第五个 IMU 的 `USE` 和三轴 `POS` 记录称为第一个 IMU，与源码实例位置冲突。快速采样和批量采样掩码只列前三个 IMU 的位标签。全部参数表保留原轴向、量程、单位、位编号、英文选项及顺序。[惯性传感器定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_InertialSensor/AP_InertialSensor.cpp) · [辅助 IMU 定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_InertialSensor/AP_InertialSensor_Params.cpp) · [温度校准定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_InertialSensor/AP_InertialSensor_tempcal.cpp) · [谐波陷波定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/Filter/HarmonicNotchFilter.cpp)
+首批有十个键单列复核。后续为 81 个 ArduPilot 正式版本补齐 648 条第四、第五个 IMU 的 `USE` 和三轴 `POS` 勘误。原英文将实例误写为第一个 IMU。中文按固定源码解释对应实例的估计器使用许可、机体系前／右／下方向和安装注意事项。快速采样和批量采样掩码只列前三个 IMU 的位标签。全部参数表保留原轴向、量程、单位、位编号、英文选项及顺序。[惯性传感器定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_InertialSensor/AP_InertialSensor.cpp) · [辅助 IMU 定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_InertialSensor/AP_InertialSensor_Params.cpp) · [温度校准定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_InertialSensor/AP_InertialSensor_tempcal.cpp) · [谐波陷波定义](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/Filter/HarmonicNotchFilter.cpp)
 
 ### Rover 与 Tracker 4.7.x 姿态参考与估计器输入源说明
 
