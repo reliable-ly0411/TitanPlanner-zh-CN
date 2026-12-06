@@ -163,6 +163,68 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void PlaneRcSpeechReusesThePinnedDisplaySourceAndCompleteFrames()
+        {
+            const string shortRaw = "RC Short Failsafe: switched to FBWA";
+            const string longRaw = "RC Long Failsafe On: switched to Loiter to QLand";
+            const string unknown = "RC Short Failsafe: switched to Manual";
+            const string shortChinese = "遥控短时失联保护：已切换至 FBWA";
+            const string longChinese = "遥控长时失联保护已触发：已切换至 Loiter to QLand";
+            WithSpeech(speaker =>
+            {
+                foreach (var (version, hash) in new[] { (0x040702ffu, "fb773567"), (0x040703ffu, CopterHash) })
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.FIXED_WING, version, hash);
+                    replay.Status(shortRaw);
+                    var state = replay.Receiver.MAV.cs;
+                    var row = state.messages[state.messages.Count - 1];
+                    Assert.AreEqual(shortRaw, row.message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.WARNING, row.severity);
+                    Assert.AreEqual(shortChinese, replay.Receiver.MessagesDisplaySuffix(state.messages, row));
+
+                    var speakHud = typeof(CurrentState).GetMethod("SpeakHighMessageIfChanged",
+                        BindingFlags.Instance | BindingFlags.NonPublic);
+                    Assert.AreEqual(shortRaw, speakHud.Invoke(state, new object[] { speaker, "" }));
+                    replay.Status(longRaw);
+                    replay.Status(unknown);
+                    replay.Status(shortRaw, MAV_SEVERITY.INFO);
+                    replay.Status(shortRaw, component: 42);
+                    replay.Status(shortRaw, id: 9);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    shortChinese, longChinese, unknown, shortRaw, shortRaw,
+                    shortChinese, longChinese, unknown, shortRaw, shortRaw,
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void RoverLinkClearSpeechUsesTheExistingInfoThreshold()
+        {
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.GROUND_ROVER, 0x040703ffu, CopterHash);
+                    replay.Status("Radio Failsafe Cleared", MAV_SEVERITY.INFO);
+                    Assert.AreEqual(0, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "6";
+                    replay.Status("Radio Failsafe Cleared", MAV_SEVERITY.INFO);
+                    replay.Status("GCS Failsafe Cleared", MAV_SEVERITY.INFO);
+                    replay.Status("GCS Failsafe Cleared", MAV_SEVERITY.WARNING);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    "遥控失联保护已解除", "地面站失联保护已解除", "GCS Failsafe Cleared",
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void ReviewedArduPilotEstimatorAndImuSpeechPreservesRawTextAndQueue()
         {
             var cases = new (string Raw, MAV_SEVERITY Severity, string Chinese)[]

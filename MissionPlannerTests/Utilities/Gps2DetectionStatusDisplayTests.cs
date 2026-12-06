@@ -52,7 +52,7 @@ namespace MissionPlannerTests.Utilities
             private DateTime NextRowTime() => new DateTime(2026, 11, 27, 2, 0, 0, DateTimeKind.Utc).AddTicks(Rows.Count);
 
             internal string Translate(string raw, byte severity = 6, ushort id = 0, byte sequence = 0,
-                string packetText = null, bool listOnly = false)
+                string packetText = null, bool listOnly = false, string expectedVoice = null)
             {
                 var bytes = new byte[50];
                 Encoding.UTF8.GetBytes(packetText ?? raw).CopyTo(bytes, 0);
@@ -62,7 +62,7 @@ namespace MissionPlannerTests.Utilities
                 Rows.Add(row);
                 Call("Mark", Rows, packet, packet.ToStructure<MAVLink.mavlink_statustext_t>(), row, false);
                 Assert.AreEqual(row, Rows[Rows.Count - 1]);
-                Assert.IsNull(Call("VoiceSuffix", Rows, row));
+                Assert.AreEqual(expectedVoice, Call("VoiceSuffix", Rows, row));
                 var hud = (string)Call("Suffix", Rows, row);
                 if (!listOnly) return hud;
                 Assert.IsNull(hud);
@@ -2625,6 +2625,7 @@ namespace MissionPlannerTests.Utilities
                 ("Mode change to Loiter failed: requires position", (byte)4),
                 ("Mode change to Autotune failed: init failed", (byte)4),
                 ("Mode change to Acro failed: in RC failsafe", (byte)4),
+                ("Radio Failsafe - Continuing Guided Mode", (byte)4),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040603ff, "92b0cd78", new[]
             {
@@ -4269,7 +4270,7 @@ namespace MissionPlannerTests.Utilities
         });
 
         [TestMethod]
-        public void PlaneRcFailsafeKeepsTheFirmwareModeAndWarningInMessagesOnly() => InCulture("zh-CN", () =>
+        public void PlaneRcFailsafeKeepsTheFirmwareModeAndWarningInMessagesAndSpeech() => InCulture("zh-CN", () =>
         {
             const string on = "Throttle failsafe on";
             const string off = "Throttle failsafe off";
@@ -4277,14 +4278,17 @@ namespace MissionPlannerTests.Utilities
             const string longPrefix = "RC Long Failsafe On: switched to ";
             foreach (var plane in new[] { new Fixture(hash: "fb773567", version: 0x040702ff), new Fixture() })
             {
-                Assert.AreEqual("油门失效保护已触发", plane.Translate(on, severity: 4, listOnly: true));
-                Assert.AreEqual("油门失效保护已解除", plane.Translate(off, severity: 4, listOnly: true));
+                void Check(string raw, string chinese)
+                {
+                    Assert.AreEqual(chinese, plane.Translate(raw, severity: 4, listOnly: true, expectedVoice: chinese));
+                }
+
+                Check(on, "油门失效保护已触发");
+                Check(off, "油门失效保护已解除");
                 foreach (var mode in new[] { "Circle", "FBWA", "FBWB", "QLand", "QRTL", "RTL" })
-                    Assert.AreEqual($"遥控短时失联保护：已切换至 {mode}",
-                        plane.Translate(shortPrefix + mode, severity: 4, listOnly: true));
+                    Check(shortPrefix + mode, $"遥控短时失联保护：已切换至 {mode}");
                 foreach (var mode in new[] { "RTL", "Loiter to QLand", "Manual", "Avoid ADSB", "Autoland" })
-                    Assert.AreEqual($"遥控长时失联保护已触发：已切换至 {mode}",
-                        plane.Translate(longPrefix + mode, severity: 4, listOnly: true));
+                    Check(longPrefix + mode, $"遥控长时失联保护已触发：已切换至 {mode}");
             }
 
             var verified = new Fixture();
