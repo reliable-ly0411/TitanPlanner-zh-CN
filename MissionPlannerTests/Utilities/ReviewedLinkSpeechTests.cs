@@ -606,6 +606,166 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void HardwarePreflightSpeechKeepsTheVerifiedChannelAndInfoThreshold()
+        {
+            const string servo = "Arm: SERVO12_MIN is greater than SERVO12_TRIM";
+            const string wrongPair = "Arm: SERVO12_MIN is greater than SERVO13_TRIM";
+            const string generator = "Arm: Generator: No backend driver";
+            const string pressure = "Pressure alt delta=-12.125000";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.GROUND_ROVER, 0x040703ffu, CopterHash);
+                    replay.Status(servo, MAV_SEVERITY.CRITICAL);
+                    replay.Status(wrongPair, MAV_SEVERITY.CRITICAL);
+                    replay.Status(generator, MAV_SEVERITY.CRITICAL);
+                    replay.Status(generator, MAV_SEVERITY.WARNING);
+                    replay.Status("PreArm: Generator: No backend driver", MAV_SEVERITY.CRITICAL);
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.AreEqual(servo, rows[0].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.CRITICAL, rows[0].severity);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.ANTENNA_TRACKER, 0x040507ffu, "a6c06e8b");
+                    replay.Status(pressure, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(4, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "6";
+                    replay.Status(pressure, MAV_SEVERITY.INFO);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    "解锁：SERVO12_MIN 大于 SERVO12_TRIM", wrongPair,
+                    "解锁：发电机：缺少后端驱动", generator, "气压高度差：-12.125000",
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void SharedFenceDiagnosticSpeechKeepsFirmwareScopeAndProximityBounds()
+        {
+            const string breach = "Arm: Vehicle breaching Circle fence";
+            const string boundary = "Arm: FENCE_ALT_MAX < FENCE_ALT_MIN";
+            const string knownSensor = "Arm: PRX5: Not Connected";
+            const string unknownSensor = "Arm: PRX6: Not Connected";
+            const string trackerCheck = "Arm: Check fence";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040703ffu, CopterHash);
+                    replay.Status(knownSensor, MAV_SEVERITY.CRITICAL);
+                    replay.Status(unknownSensor, MAV_SEVERITY.CRITICAL);
+                    replay.Status(boundary, MAV_SEVERITY.CRITICAL);
+                    replay.Status("PreArm: FENCE_ALT_MAX < FENCE_ALT_MIN", MAV_SEVERITY.CRITICAL);
+                    replay.Status(breach, MAV_SEVERITY.CRITICAL);
+                    replay.Status(breach, MAV_SEVERITY.WARNING);
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.AreEqual(breach, rows[rows.Count - 2].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.CRITICAL, rows[rows.Count - 2].severity);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.FIXED_WING, 0x040507ffu, "0358a9c2");
+                    replay.Status(breach, MAV_SEVERITY.CRITICAL);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.ANTENNA_TRACKER, 0x040507ffu, "a6c06e8b");
+                    replay.Status(trackerCheck, MAV_SEVERITY.CRITICAL);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    "解锁：PRX5：未连接", unknownSensor, "解锁：FENCE_ALT_MAX 小于 FENCE_ALT_MIN",
+                    "解锁：载具正在违反圆形围栏", breach, breach, trackerCheck,
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void GcsDiagnosticSpeechPreservesProtocolValuesAndOptionalLevels()
+        {
+            const string transfer = "Need mavlink2 for item transfer";
+            const string refused = "Param write denied (EK3_ENABLE)";
+            const string unverified = "Param write denied (arbitrary value)";
+            const string latency = "High Latency enabled";
+            const string coordinateFrame = "Unknown mavlink coordinate frame 19";
+            const string deprecated = "Received message (MOUNT_CONTROL) is deprecated";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.GROUND_ROVER, 0x040703ffu, CopterHash);
+                    replay.Status(transfer, MAV_SEVERITY.WARNING);
+                    replay.Status(refused, MAV_SEVERITY.WARNING);
+                    replay.Status(unverified, MAV_SEVERITY.WARNING);
+                    replay.Status(latency, MAV_SEVERITY.NOTICE);
+                    Assert.AreEqual(3, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "5";
+                    replay.Status(latency, MAV_SEVERITY.NOTICE);
+                    replay.Status(coordinateFrame, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(4, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "6";
+                    replay.Status(coordinateFrame, MAV_SEVERITY.INFO);
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.AreEqual(coordinateFrame, rows[rows.Count - 1].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.INFO, rows[rows.Count - 1].severity);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040400ffu, "502702df");
+                    replay.Status(deprecated, MAV_SEVERITY.WARNING);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    "传输任务项需要 MAVLink 2", "参数 EK3_ENABLE 的写入请求被拒绝", unverified,
+                    "高延迟链路已启用", "未知的 MAVLink 坐标系 19", "收到的消息（MOUNT_CONTROL）已弃用",
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void CommonReadinessSpeechPreservesNumbersAndFixedFailureReasons()
+        {
+            const string battery = "Arm: Battery 9 unhealthy";
+            const string unknownBattery = "Arm: Battery 10 unhealthy";
+            const string frequency = "Arm: Main loop slow (25Hz < 100Hz)";
+            const string mission = "Arm: Missing mission item: vtol land";
+            const string unknownMission = "Arm: Missing mission item: custom";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.GROUND_ROVER, 0x040703ffu, CopterHash);
+                    replay.Status(battery, MAV_SEVERITY.CRITICAL);
+                    replay.Status(unknownBattery, MAV_SEVERITY.CRITICAL);
+                    replay.Status("PreArm: Battery 9 unhealthy", MAV_SEVERITY.CRITICAL);
+                    replay.Status(frequency, MAV_SEVERITY.CRITICAL);
+                    replay.Status(frequency, MAV_SEVERITY.WARNING);
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.AreEqual(frequency, rows[3].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.CRITICAL, rows[3].severity);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.FIXED_WING, 0x040703ffu, CopterHash);
+                    replay.Status(mission, MAV_SEVERITY.CRITICAL);
+                    replay.Status(unknownMission, MAV_SEVERITY.CRITICAL);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    "解锁：电池 9：工作异常", unknownBattery, "解锁：主循环频率过低（25Hz < 100Hz）",
+                    frequency, "解锁：缺少任务项：VTOL 着陆", unknownMission,
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void ReviewedArduPilotEstimatorAndImuSpeechPreservesRawTextAndQueue()
         {
             var cases = new (string Raw, MAV_SEVERITY Severity, string Chinese)[]
