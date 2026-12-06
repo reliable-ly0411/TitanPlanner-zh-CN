@@ -208,12 +208,12 @@ namespace MissionPlannerTests.Utilities
         [TestMethod]
         public void ReviewedArduPilotSensorDiagnosticsUseTheSourceLevelAndCompleteWireText()
         {
-            VerifySensorSpeechGroup(0x040404ffu, "db53a28f",
+            VerifyReviewedSpeechGroup(0x040404ffu, "db53a28f",
                 ("UAVCAN0-42: failed RTCMv3 parser allocation", MAV_SEVERITY.ERROR, "UAVCAN0-42：RTCMv3 解析器分配失败"),
                 ("Incorrect Role set for UAVCAN GPS, 1 should be Base", MAV_SEVERITY.ERROR,
                     "UAVCAN GPS 的角色设置有误，1 应设为基站"));
 
-            VerifySensorSpeechGroup(0x040603ffu, "92b0cd78",
+            VerifyReviewedSpeechGroup(0x040603ffu, "92b0cd78",
                 ("Compass cal object not initialised", MAV_SEVERITY.ERROR, "罗盘校准对象尚未初始化"),
                 ("Compass cal requires GPS lock", MAV_SEVERITY.ERROR, "罗盘校准需要 GPS 定位"),
                 ("Compass cal requires reboot after priority change", MAV_SEVERITY.ERROR, "罗盘优先级变更后，校准前需重启飞控"),
@@ -245,7 +245,7 @@ namespace MissionPlannerTests.Utilities
                 ("RangeFinder: Altitude reading overflow alert", MAV_SEVERITY.WARNING, "测距仪：高度读数溢出"),
                 ("GPS 1: unable to configure band 0x0a", MAV_SEVERITY.WARNING, "GPS 1：无法配置频段 0x0a"));
 
-            VerifySensorSpeechGroup(0x040703ffu, "d9c5097c",
+            VerifyReviewedSpeechGroup(0x040703ffu, "d9c5097c",
                 ("TFS20L: No response from sensor", MAV_SEVERITY.ERROR, "TFS20L：传感器无响应"),
                 ("Mag[1]: unhealthy", MAV_SEVERITY.ERROR, "磁力计[1]：状态异常"),
                 ("GPS 1: u-blox protocol too old for CFG-VALGET/VALSET", MAV_SEVERITY.WARNING,
@@ -272,7 +272,7 @@ namespace MissionPlannerTests.Utilities
                 ("Configure PRX2_MIN and PRX2_MAX", MAV_SEVERITY.CRITICAL, "请配置 PRX2_MIN 和 PRX2_MAX"));
         }
 
-        private static void VerifySensorSpeechGroup(uint version, string hash,
+        private static void VerifyReviewedSpeechGroup(uint version, string hash,
             params (string Raw, MAV_SEVERITY Severity, string Chinese)[] alerts)
         {
             foreach (var alert in alerts)
@@ -314,13 +314,87 @@ namespace MissionPlannerTests.Utilities
             });
         }
 
-        private static void VerifyReviewedSpeech(uint version, string hash, string raw, MAV_SEVERITY severity, string chinese)
+        [DoNotParallelize]
+        [TestMethod]
+        public void ReviewedArduPilotInfrastructureDiagnosticsSpeakExactTextWithOriginalValues()
+        {
+            VerifyReviewedSpeechGroup(0x040603ffu, "92b0cd78",
+                ("LTC2946: Failed to configure device", MAV_SEVERITY.WARNING, "LTC2946：设备配置失败"),
+                ("Terrain: Allocation failed", MAV_SEVERITY.CRITICAL, "地形：内存分配失败"),
+                ("failed to initialize MAVFTP", MAV_SEVERITY.WARNING, "MAVFTP 初始化失败"),
+                ("AP_Logger: IO thread died", MAV_SEVERITY.CRITICAL, "AP_Logger：I/O 线程已停止"),
+                ("Log recovery complete", MAV_SEVERITY.WARNING, "日志恢复完成"),
+                ("FuelFlow: Failed to attach to pin 3", MAV_SEVERITY.WARNING, "燃油流量传感器：无法连接到引脚 3"),
+                ("LTC2946: found monitor on bus 3", MAV_SEVERITY.WARNING, "LTC2946：在总线 3 找到了监测器"),
+                ("No last page of log 17 at top=2A or bot=1C", MAV_SEVERITY.ERROR,
+                    "日志 17 的末页未在 top=2A 或 bot=1C 找到"),
+                ("LTC2946: Failed to find device 0x0064", MAV_SEVERITY.WARNING, "LTC2946：未找到设备 0x0064"),
+                ("Terrain: clamping offset -150 to -100", MAV_SEVERITY.WARNING, "地形数据：偏移由 -150 限制为 -100"));
+
+            VerifyReviewedSpeechGroup(0x040703ffu, "d9c5097c",
+                ("NET: Failed to allocate buffers", MAV_SEVERITY.ERROR, "网络：无法分配缓冲区"),
+                ("NET: macInit failed", MAV_SEVERITY.ERROR, "网络：macInit 初始化失败"),
+                ("CAN_MCAST[3]: failed to create socket", MAV_SEVERITY.ERROR, "CAN_MCAST[3]：套接字创建失败"),
+                ("CAN_MCAST[3]: failed to connect", MAV_SEVERITY.ERROR, "CAN_MCAST[3]：连接失败"),
+                ("CAN_MCAST[3]: failed to register", MAV_SEVERITY.ERROR, "CAN_MCAST[3]：注册失败"),
+                ("CAN_MCAST[3]: failed to allocate buffers", MAV_SEVERITY.ERROR, "CAN_MCAST[3]：缓冲区分配失败"),
+                ("UDP[3]: Failed to connect to 192.0.2.1", MAV_SEVERITY.ERROR, "UDP[3]：无法连接到 192.0.2.1"),
+                ("UDP[3]: Failed to bind to 192.0.2.1:14550", MAV_SEVERITY.ERROR, "UDP[3]：无法绑定到 192.0.2.1:14550"),
+                ("TCP[3]: Failed to bind to 192.0.2.1:14550", MAV_SEVERITY.ERROR, "TCP[3]：无法绑定到 192.0.2.1:14550"));
+
+            VerifyReviewedSpeech(0x04080000u, "fe7540b4", "AP_Logger: stuck thread (disk_space_avail)",
+                MAV_SEVERITY.CRITICAL, "AP_Logger：I/O 线程卡住（disk_space_avail）");
+            VerifyReviewedSpeech(0x04080000u, "373b86e8", "AP_Logger: stuck thread (write)",
+                MAV_SEVERITY.CRITICAL, "AP_Logger：I/O 线程卡住（write）", MAV_TYPE.HELICOPTER);
+            VerifyReviewedSpeech(0x04080000u, "fe7540b4", "AP_Logger: stuck thread (close)",
+                MAV_SEVERITY.CRITICAL, "AP_Logger：I/O 线程卡住（close）", MAV_TYPE.FIXED_WING);
+            VerifyReviewedSpeech(0x04080000u, "373b86e8", "AP_Logger: stuck thread (fsync)",
+                MAV_SEVERITY.CRITICAL, "AP_Logger：I/O 线程卡住（fsync）", MAV_TYPE.GROUND_ROVER);
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void ReviewedArduPilotInfrastructureDiagnosticsKeepIdentityFormatAndSeverityGates()
+        {
+            const string logger = "AP_Logger: stuck thread (write)";
+            const string otherOperation = "AP_Logger: stuck thread (open)";
+            const string wrongAddress = "UDP[3]: Failed to bind to 999.0.2.1:14550";
+            const string wrongPort = "TCP[3]: Failed to bind to 192.0.2.1:65536";
+            const string buffers = "NET: Failed to allocate buffers";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.HEXAROTOR, 0x04080000u, "fe7540b4");
+                    replay.Status(logger, MAV_SEVERITY.CRITICAL);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x04080000u, "fe7540b4");
+                    replay.Status(otherOperation, MAV_SEVERITY.CRITICAL);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040703ffu, CopterHash);
+                    replay.Status(wrongAddress, MAV_SEVERITY.ERROR);
+                    replay.Status(wrongPort, MAV_SEVERITY.ERROR);
+                    replay.Status(buffers);
+                    replay.Status(buffers, MAV_SEVERITY.INFO);
+                    replay.Status(logger, MAV_SEVERITY.CRITICAL);
+                }
+                CollectionAssert.AreEqual(new[] { logger, otherOperation, wrongAddress, wrongPort, buffers, logger },
+                    speaker.Accepted.ToArray());
+            });
+        }
+
+        private static void VerifyReviewedSpeech(uint version, string hash, string raw, MAV_SEVERITY severity, string chinese,
+            MAV_TYPE vehicle = MAV_TYPE.QUADROTOR)
         {
             WithSpeech(speaker =>
             {
                 using (var replay = new Replay())
                 {
-                    replay.Prove(MAV_TYPE.QUADROTOR, version, hash);
+                    replay.Prove(vehicle, version, hash);
 
                     if (raw.Length >= 50)
                     {

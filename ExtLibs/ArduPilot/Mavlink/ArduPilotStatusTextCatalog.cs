@@ -128,6 +128,31 @@ namespace MissionPlanner
             "TFS20L: No response from sensor",
 
             "VisOdom: reset",
+
+            "FuelFlow: Failed to attach to pin {0}",
+            "LTC2946: Failed to configure device",
+            "LTC2946: Failed to find device 0x{0}",
+            "LTC2946: found monitor on bus {0}",
+
+            "AP_Logger: IO thread died",
+            "AP_Logger: stuck thread ({0})",
+            "Log recovery complete",
+            "No last page of log {0} at top={1} or bot={2}",
+
+            "CAN_MCAST[{0}]: failed to allocate buffers",
+            "CAN_MCAST[{0}]: failed to connect",
+            "CAN_MCAST[{0}]: failed to create socket",
+            "CAN_MCAST[{0}]: failed to register",
+            "NET: Failed to allocate buffers",
+            "NET: macInit failed",
+            "TCP[{0}]: Failed to bind to {1}:{2}",
+            "UDP[{0}]: Failed to bind to {1}:{2}",
+            "UDP[{0}]: Failed to connect to {1}",
+
+            "Terrain: Allocation failed",
+            "Terrain: clamping offset {0} to {1}",
+
+            "failed to initialize MAVFTP",
         };
 
         internal static string Translate(Autopilot autopilot, Vehicle vehicle, uint version, byte[] hash,
