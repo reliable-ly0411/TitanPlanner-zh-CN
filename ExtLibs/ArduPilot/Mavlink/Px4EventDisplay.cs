@@ -27,6 +27,16 @@ namespace MissionPlanner
             MAV_SEVERITY? AlternateLevel, string Key, Regex Pattern)> Reviews =
             new Dictionary<uint, (string, string, MAV_SEVERITY, MAV_SEVERITY?, string, Regex)>
         {
+            [0x01516734] = (DefaultGroup, "pps_capture_pps_rate_exceeded", Error, null,
+                "Hardware fault: GPS PPS disabled", null),
+            [0x01677d3c] = (DefaultGroup, "internal_combustion_engine_control_fault", Critical, null,
+                "IC engine fault detected", null),
+            [0x014032a6] = (DefaultGroup, "internal_combustion_engine_running_fault", Critical, null,
+                "IC engine fault detected", null),
+            [0x017e44ed] = (DefaultGroup, "mxs_xpdr_fail", Critical, null,
+                "Transponder Failure", null),
+            [0x01b8e450] = (DefaultGroup, "mxs_system_fail", Critical, null,
+                "Transponder System Failure", null),
             [0x01a9c4ac] = (Health, "check_optical_flow_sensor_invalid", Error, null,
                 "No valid data from optical flow sensor", null),
             [0x01862ac0] = (Health, "check_optical_sensor_missing", Error, null,
@@ -702,14 +712,12 @@ namespace MissionPlanner
         internal static Func<string> CreateSuffix(Px4EventCatalog catalog, uint id, byte severity,
             (string group, string name, string message) entry)
         {
-            if (!CatalogReviews.TryGetValue((catalog.GeneralCrc, catalog.Type4Crc), out var catalogReview))
+            var identity = (catalog.GeneralCrc, catalog.Type4Crc);
+            bool modernReview = CatalogReviews.TryGetValue(identity, out var catalogReview);
+            if (!modernReview && !IsEarlierReviewedEvent(identity, id, severity))
                 return null;
 
-            bool catalog118 = catalogReview == CatalogReview.V118;
-            var boardSpecific = catalog118 ? BoardSpecificDefinitionsV118 : BoardSpecificDefinitionsV117;
-            if (boardSpecific.Contains(id))
-                return null;
-
+            bool catalog118 = modernReview && catalogReview == CatalogReview.V118;
             if (catalog118 && DynamicRevisions118.TryGetValue(id, out var revisedDynamic))
                 return CreateDynamicSuffix(revisedDynamic, severity, entry);
             if (!Reviews.TryGetValue(id, out var review))
