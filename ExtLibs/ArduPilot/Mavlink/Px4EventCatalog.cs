@@ -16,20 +16,12 @@ namespace MissionPlanner
 {
     // Replay can use a verified companion archive alongside its recorded General manifest.
     // Never interpret a recorded URI as a local path or fetch it during replay.
-    internal sealed class Px4EventCatalog
+    internal sealed partial class Px4EventCatalog
     {
         internal const string GeneralFile = "etc/extras/component_general.json.xz";
         internal const string EventsFile = "etc/extras/all_events.json.xz";
         internal const string ComponentUri = "mftp://" + GeneralFile;
         private const string EventsUri = "mftp://" + EventsFile;
-        private static readonly Dictionary<(uint General, uint Type4), string> ExternalEventSidecars =
-            new Dictionary<(uint General, uint Type4), string>
-        {
-            [(0xd9096943, 0x80605f7f)] =
-                "https://px4-travis.s3.amazonaws.com/Firmware/v1.15.0/px4_fmu-v2_rover/all_events.json.xz",
-            [(0x87ac61c7, 0xd649ce7d)] =
-                "https://px4-travis.s3.amazonaws.com/Firmware/main/holybro_kakuteh7-wing_default/all_events.json.xz",
-        };
         internal const int MaxArchiveSize = 2 * 1024 * 1024;
         private static readonly object CacheLock = new object();
         private const int MaxJsonSize = 4 * 1024 * 1024;
