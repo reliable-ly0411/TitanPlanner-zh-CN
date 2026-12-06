@@ -13,14 +13,15 @@ namespace MissionPlannerTests.Utilities
     public class ArduPilotStatusTextCatalogTests
     {
         private static string Translate(Vehicle vehicle, uint version, string hash, Severity severity, string raw,
-            string language = "zh-CN", Autopilot autopilot = Autopilot.ARDUPILOTMEGA)
+            string language = "zh-CN", Autopilot autopilot = Autopilot.ARDUPILOTMEGA,
+            string entryPoint = "Translate")
         {
             var previous = CultureInfo.CurrentUICulture;
             try
             {
                 CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
                 var catalog = typeof(MAVLinkInterface).Assembly.GetType("MissionPlanner.ArduPilotStatusTextCatalog", true);
-                return (string)catalog.GetMethod("Translate", BindingFlags.Static | BindingFlags.NonPublic)
+                return (string)catalog.GetMethod(entryPoint, BindingFlags.Static | BindingFlags.NonPublic)
                     .Invoke(null, new object[] { autopilot, vehicle, version, Encoding.ASCII.GetBytes(hash),
                         (byte)severity, raw });
             }
@@ -46,6 +47,38 @@ namespace MissionPlannerTests.Utilities
                 latest, "d9c5097c", Severity.INFO, "target_yaw=-3.252525 target_pitch=2.000000"));
             Assert.AreEqual("正在设置 FishBlimp。", Translate(Vehicle.AIRSHIP, 0x04080000, "6034266b",
                 Severity.INFO, "Setting up FishBlimp."));
+        }
+
+        [TestMethod]
+        public void ArduSubOfficialVariantBuildsUseOnlyTheirReviewedSpeechRules()
+        {
+            const string leak = "Leak Detected";
+            const string monitor = "LTC2946: Failed to configure device";
+            const string displayOnly = "Arm: Compass calibration running";
+            foreach (var (version, hash) in new[]
+            {
+                (0x040500ffu, "87ad4123"), (0x040500ffu, "cede211a"), (0x040502ffu, "a7dbabce"),
+            })
+            {
+                Assert.AreEqual("检测到渗漏", Translate(Vehicle.SUBMARINE, version, hash, Severity.CRITICAL, leak));
+                Assert.AreEqual("LTC2946：设备配置失败",
+                    Translate(Vehicle.SUBMARINE, version, hash, Severity.WARNING, monitor, entryPoint: "TranslateDisplay"));
+                Assert.AreEqual("LTC2946：设备配置失败", Translate(Vehicle.SUBMARINE, version, hash, Severity.WARNING,
+                    monitor, entryPoint: "TranslateReviewedDisplaySpeech"));
+                Assert.IsNull(Translate(Vehicle.SUBMARINE, version, hash, Severity.WARNING, monitor));
+                Assert.IsNull(Translate(Vehicle.SUBMARINE, version, hash, Severity.WARNING, leak));
+                Assert.IsNull(Translate(Vehicle.SUBMARINE, version + 0x100u, hash, Severity.CRITICAL, leak));
+                Assert.IsNull(Translate(Vehicle.QUADROTOR, version, hash, Severity.CRITICAL, leak));
+                Assert.IsNull(Translate(Vehicle.SUBMARINE, version, hash, Severity.CRITICAL, leak, "zh-Hans"));
+                Assert.IsNull(Translate(Vehicle.SUBMARINE, version, hash, Severity.CRITICAL, displayOnly,
+                    entryPoint: "TranslateDisplay"));
+                Assert.IsNull(Translate(Vehicle.SUBMARINE, version, hash, Severity.CRITICAL, displayOnly,
+                    entryPoint: "TranslateReviewedDisplaySpeech"));
+            }
+
+            Assert.IsNotNull(Translate(Vehicle.SUBMARINE, 0x040500ffu, "cb15fd0a", Severity.CRITICAL,
+                displayOnly, entryPoint: "TranslateDisplay"));
+            Assert.IsNull(Translate(Vehicle.SUBMARINE, 0x040507ffu, "b09fafe2", Severity.CRITICAL, leak));
         }
 
         [TestMethod]
