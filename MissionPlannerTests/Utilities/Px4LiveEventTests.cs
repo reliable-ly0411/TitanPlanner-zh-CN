@@ -176,7 +176,7 @@ namespace MissionPlannerTests.Utilities
             var catalogType = assembly.GetType("MissionPlanner.Px4EventCatalog", throwOnError: true);
             var translate = assembly.GetType("MissionPlanner.Px4EventSpeech", throwOnError: true)
                 .GetMethod("Translate", members);
-            var constructor = catalogType.GetConstructor(members, null, new[] { typeof(uint) }, null);
+            var constructor = catalogType.GetConstructor(members, null, new[] { typeof(uint), typeof(uint) }, null);
             var entries = catalogType.GetField("events", members);
             const string hash117 = "00-00-00-C4-D1-2A-F1-D6";
             const string hash118 = "00-00-00-D6-F1-DD-5A-93";
@@ -198,19 +198,28 @@ namespace MissionPlannerTests.Utilities
                 foreach (var (id, group, name, english, chinese) in reviews)
                 {
                     var entry = (group, name, english, (Newtonsoft.Json.Linq.JArray)null, "px4");
-                    var catalog = constructor.Invoke(new object[] { 0x6b2c37c2u });
-                    var ordered = (System.Collections.IDictionary)entries.GetValue(catalog);
-                    ordered[id] = entry;
+                    var catalog = MakeCatalog(0x6b2c37c2u, 0xe43faa0bu, id, entry);
                     Assert.AreEqual(chinese, Spoken(firmware117, catalog, id));
                     Assert.IsNull(Spoken(firmware117, catalog, id, MAV_SEVERITY.WARNING));
                     Assert.IsNull(Spoken(firmware118, catalog, id));
                     Assert.IsNull(Spoken((0x011100ffu, hash118), catalog, id));
 
-                    ordered[id] = (group, name, english + "!", (Newtonsoft.Json.Linq.JArray)null, "px4");
-                    Assert.IsNull(Spoken(firmware117, catalog, id));
+                    var revised = (group, name, english + "!", (Newtonsoft.Json.Linq.JArray)null, "px4");
+                    Assert.IsNull(Spoken(firmware117, MakeCatalog(0x6b2c37c2u, 0xe43faa0bu, id, revised), id));
+
+                    var board117 = MakeCatalog(0x019d69ccu, 0xcd537f73u, id, entry);
+                    var board118 = MakeCatalog(0xcc79d07fu, 0x57ff2b20u, id, entry);
+                    Assert.AreEqual(chinese, Spoken(firmware117, board117, id));
+                    Assert.AreEqual(chinese, Spoken(firmware118, board118, id));
+                    Assert.IsNull(Spoken(firmware117, board118, id));
+
+                    var mismatchedPair = MakeCatalog(0x019d69ccu, 0xe43faa0bu, id, entry);
+                    var absentOnBoard = MakeCatalog(0x1ab401c9u, 0x133da601u, id, entry);
+                    Assert.IsNull(Spoken(firmware117, mismatchedPair, id));
+                    Assert.IsNull(Spoken(firmware117, absentOnBoard, id));
                 }
 
-                var displayOnly = constructor.Invoke(new object[] { 0x21903a56u });
+                var displayOnly = constructor.Invoke(new object[] { 0x21903a56u, 0x463de98bu });
                 var displayEntries = (System.Collections.IDictionary)entries.GetValue(displayOnly);
                 displayEntries[0x0192cfcfu] = ("default", "check_power_oc_report",
                     "5V overcurrent detected, landing advised", (Newtonsoft.Json.Linq.JArray)null, "px4");
@@ -219,6 +228,14 @@ namespace MissionPlannerTests.Utilities
             finally
             {
                 CultureInfo.CurrentUICulture = originalCulture;
+            }
+
+            object MakeCatalog(uint general, uint type4, uint id,
+                (string, string, string, Newtonsoft.Json.Linq.JArray, string) entry)
+            {
+                var catalog = constructor.Invoke(new object[] { general, type4 });
+                ((System.Collections.IDictionary)entries.GetValue(catalog))[id] = entry;
+                return catalog;
             }
 
             string Spoken((uint, string) firmware, object catalog, uint id, MAV_SEVERITY severity = MAV_SEVERITY.ERROR) =>
