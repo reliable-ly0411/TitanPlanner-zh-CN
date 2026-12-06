@@ -766,6 +766,67 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void NativeArduPilotWarningSpeechKeepsOriginalLevelAndVehicleScope()
+        {
+            const string battery = "Battery Failsafe - Continuing Landing";
+            const string governor = "Governor Fault: Rotor Overspeed";
+            const string inverted = "Inverted flight not available in Acro mode";
+            const string targetLost = "PrecLand: Target Lost";
+            const string shortFailsafe = "RC Short Failsafe: switched to QHover";
+            const string earlyEkf = "EKF Failsafe: changed to LAND Mode";
+            const string skyViper = "Tmode: trim 1 2 3 4";
+            const string adsb = "ADSB Sagetech MXS: System Failure";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040703ffu, CopterHash);
+                    replay.Status(battery, MAV_SEVERITY.WARNING);
+                    replay.Status(battery, MAV_SEVERITY.INFO);
+                    replay.Status(governor, MAV_SEVERITY.WARNING);
+                    replay.Status(inverted, MAV_SEVERITY.WARNING);
+                    replay.Status(targetLost, MAV_SEVERITY.CRITICAL);
+                    replay.Status(skyViper, MAV_SEVERITY.ERROR);
+                    replay.Status("Tmode: trim 1 2 3", MAV_SEVERITY.ERROR);
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.AreEqual(battery, rows[0].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.WARNING, rows[0].severity);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.HELICOPTER, 0x040703ffu, CopterHash);
+                    replay.Status(inverted, MAV_SEVERITY.WARNING);
+                    replay.Status(governor, MAV_SEVERITY.WARNING);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040603ffu, "92b0cd78");
+                    replay.Status(earlyEkf, MAV_SEVERITY.CRITICAL);
+                    replay.Status(skyViper, MAV_SEVERITY.ERROR);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.FIXED_WING, 0x040701ffu, "dbe79216");
+                    replay.Status(shortFailsafe, MAV_SEVERITY.WARNING);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.FIXED_WING, 0x040703ffu, CopterHash);
+                    replay.Status(adsb, MAV_SEVERITY.WARNING);
+                    replay.Status(adsb, MAV_SEVERITY.ERROR);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    "电池失效保护：继续降落", governor, inverted, "精确着陆：目标丢失",
+                    "Tmode：微调值 1 2 3 4", "Tmode: trim 1 2 3", "特技模式不支持倒飞",
+                    "调速器故障：旋翼转速过高", "EKF 失效保护：已切换为着陆模式", skyViper,
+                    shortFailsafe, "ADSB Sagetech MXS：系统故障", adsb,
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void ReviewedArduPilotEstimatorAndImuSpeechPreservesRawTextAndQueue()
         {
             var cases = new (string Raw, MAV_SEVERITY Severity, string Chinese)[]
