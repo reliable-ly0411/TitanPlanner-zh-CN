@@ -733,6 +733,25 @@ namespace MissionPlanner
                 review.AlternateLevel = changed.AlternateLevel;
                 review.Key = changed.Key;
             }
+            else if (!modernReview)
+            {
+                // The older catalog profile checks the exact event and wire level first.
+                switch (id)
+                {
+                    case 0x0176e48b: // airspeed_selector_estimation_regain
+                        review.Level = Info;
+                        break;
+                    case 0x018746b1: // navigator_geofence_import_failed
+                        review.AlternateLevel = Error;
+                        break;
+                    case 0x014d0da4: // check_battery_low
+                        review.AlternateLevel = Warning;
+                        break;
+                    case 0x01ad1b07: // check_battery_emergency
+                        review.Level = Critical;
+                        break;
+                }
+            }
 
             var level = (MAV_SEVERITY)severity;
             if (entry.group != review.Group || (level != review.Level && level != review.AlternateLevel))
