@@ -2591,10 +2591,24 @@ namespace MissionPlannerTests.Utilities
                     "切换为盘旋模式失败：需要有效位置"),
                 ("Mode change to Unsupported failed: requires position", (byte)4, (byte)1, null),
                 ("Mode change to Loiter failed: external condition", (byte)4, (byte)1, null),
+                ("Mode change to Acro failed: requires position", (byte)4, (byte)1,
+                    "切换为特技模式失败：需要有效位置"),
+                ("Mode change to Avoid ADSB failed: init failed", (byte)4, (byte)1,
+                    "切换为ADS-B 避让模式失败：初始化失败"),
+                ("Mode change to Autotune failed: init failed", (byte)4, (byte)1,
+                    "切换为自动调参模式失败：初始化失败"),
+                ("Mode change to Acro failed: in RC failsafe", (byte)4, (byte)1,
+                    "切换为特技模式失败：遥控失效保护已触发"),
+                ("Mode change to Loiter failed: requires position", (byte)2, (byte)1, null),
                 ("Radio Failsafe - Continuing Guided Mode", (byte)4, (byte)1,
                     "遥控链路失效保护：继续 GUIDED 模式"),
                 ("Radio Failsafe - Continuing Guided Mode", (byte)4, (byte)100, null),
                 ("PayloadPlace: Manual release", (byte)6, (byte)1, "载荷放置：手动释放"),
+            }, expectedSpeechNotices: new[]
+            {
+                ("Mode change to Loiter failed: requires position", (byte)4),
+                ("Mode change to Autotune failed: init failed", (byte)4),
+                ("Mode change to Acro failed: in RC failsafe", (byte)4),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040603ff, "92b0cd78", new[]
             {

@@ -179,6 +179,30 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void CopterModeRejectionSpeechUsesNativeModeNamesAndWarningReasons()
+        {
+            const string oldLoiter = "Mode change to LOITER failed: requires position";
+            const string loiter = "Mode change to Loiter failed: requires position";
+            const string gcsBlock = "Mode change to Loiter failed: GCS entry disabled (FLTMODE_GCSBLOCK)";
+            const uint old = 0x040400ff;
+            const uint latest = 0x040703ff;
+
+            Assert.AreEqual("切换为盘旋模式失败：需要有效位置",
+                Translate(Vehicle.QUADROTOR, old, "502702df", Severity.WARNING, oldLoiter));
+            Assert.AreEqual("切换为盘旋模式失败：需要有效位置",
+                Translate(Vehicle.HEXAROTOR, latest, "d9c5097c", Severity.WARNING, loiter));
+            Assert.AreEqual("切换为盘旋模式失败：已禁止通过地面站进入（FLTMODE_GCSBLOCK）",
+                Translate(Vehicle.QUADROTOR, latest, "7881f752", Severity.WARNING, gcsBlock));
+            Assert.IsNull(Translate(Vehicle.QUADROTOR, old, "502702df", Severity.WARNING, loiter));
+            Assert.IsNull(Translate(Vehicle.QUADROTOR, latest, "d9c5097c", Severity.WARNING, oldLoiter));
+            Assert.IsNull(Translate(Vehicle.FIXED_WING, latest, "d9c5097c", Severity.WARNING, loiter));
+            Assert.IsNull(Translate(Vehicle.QUADROTOR, latest, "00000000", Severity.WARNING, loiter));
+            Assert.IsNull(Translate(Vehicle.QUADROTOR, latest, "d9c5097c", Severity.CRITICAL, loiter));
+            Assert.IsNull(Translate(Vehicle.QUADROTOR, latest, "d9c5097c", Severity.WARNING,
+                "Mode change to Acro failed: requires position"));
+        }
+
+        [TestMethod]
         public void ArduPilotWildcardsPreserveValuesAndValidateTheWireShape()
         {
             const uint latest = 0x040703ff;
