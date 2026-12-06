@@ -332372,6 +332372,18 @@
     <english>This limits the number of degrees of steering in centi-degrees over which the integrator will operate. At the default setting of 1500 centi-degrees, the integrator will be limited to +- 15 degrees of servo travel. The maximum servo deflection is +- 45 centi-degrees, so the default value represents a 1/3rd of the total control throw which is adequate unless the vehicle is severely out of trim.</english>
     <chinese>地面转向控制器的积分输出限幅，单位为厘度。默认 1500 厘度相当于积分项限制在 ±15° 的舵机指令等效角范围内。勘误：原文的最大输出单位写错；控制器名义满幅为 ±4500 厘度（±45°），也可能按车速缩小。默认上限为名义满幅的三分之一；这里的等效指令角不代表实物舵机的实测转角。</chinese>
   </translation>
+  <translation family="Copter" parameter="FS_GCS_ENABLE" field="Description" versions="4.5.0,4.5.7,4.6.0,4.6.3" englishSha256="3dac42a97720a0fc6a3cf9d03385f7a94a994fd5d02f9d3e82f7f12735f97114" recordSha256="36086887a8fcfbbddc6fd97cdf694d05ca6159bd80d654b811684a2ed0a8b24c">
+    <english>Controls whether failsafe will be invoked (and what action to take) when connection with Ground station is lost for at least 5 seconds. See FS_OPTIONS param for additional actions, or for cases allowing Mission continuation, when GCS failsafe is enabled.</english>
+    <chinese>地面站连接失效保护。飞控曾收到指定地面站的心跳后，按 FS_GCS_TIMEOUT 判断心跳是否超时，并按本参数及 FS_OPTIONS、当前状态选择动作。勘误：原文的 5 秒是该版本的默认超时，不是固定时长。原表保留的选项 2 在基础动作选择中按返航处理，自动模式下能否继续还由 FS_OPTIONS 决定。</chinese>
+  </translation>
+  <translation family="Copter" parameter="FS_GCS_ENABLE" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4" englishSha256="3dac42a97720a0fc6a3cf9d03385f7a94a994fd5d02f9d3e82f7f12735f97114" recordSha256="23be9669cd32d25d21e6b781ac4c033f1f098e3608c9543dc7ead20aeebe4f92">
+    <english>Controls whether failsafe will be invoked (and what action to take) when connection with Ground station is lost for at least 5 seconds. See FS_OPTIONS param for additional actions, or for cases allowing Mission continuation, when GCS failsafe is enabled.</english>
+    <chinese>地面站连接失效保护。飞控曾收到指定地面站的心跳后，按 FS_GCS_TIMEOUT 判断心跳是否超时，并按本参数及 FS_OPTIONS、当前状态选择动作。勘误：原文的 5 秒是该版本的默认超时，不是固定时长。原表保留的选项 2 在基础动作选择中按返航处理，自动模式下能否继续还由 FS_OPTIONS 决定。</chinese>
+  </translation>
+  <translation family="Plane" parameter="THR_FAILSAFE" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.6.0" englishSha256="291b4fb5399c255500d852223bb7e98f768ee8a5b532cbbac0329e58b3f60181" recordSha256="e3d4403d365b4a49a8090b0a22809e093561a9d50e1bb632062dfbca4c366d70">
+    <english>0 disables the failsafe. 1 enables failsafe on loss of RC input. This is detected either by throttle values below THR_FS_VALUE, loss of receiver valid pulses/data, or by the FS bit in receivers that provide it, like SBUS. A programmable failsafe action will occur and RC inputs, if present, will be ignored. A value of 2 means that the RC inputs won't be used when RC failsafe is detected by any of the above methods, but it won't trigger an RC failsafe action.</english>
+    <chinese>遥控输入失效处理。选项 1 检测到遥控输入失效时允许触发对应失效保护动作；选项 2 按无有效遥控输入处理，但不执行遥控失效保护动作。判定依据包括有效遥控帧是否超时及油门输入是否通过 THR_FS_VALUE 检查。油门阈值判断考虑通道反向。选项 0 关闭该保护动作及油门阈值检查，固件仍检测是否长期没有有效遥控帧。</chinese>
+  </translation>
   <translation family="Copter" parameter="BATT2_ARM_VOLT" field="Description" versions="4.0.8,4.1.6,4.2.4,4.3.8,4.4.4,4.5.7,4.6.3,4.7.3" englishSha256="ad07ae4ce831bf9d28ccd7a7c484858fa53d8b35ad32f4e15b946f4fde7e5aa6" recordSha256="c27b681a47207acf125405fd6a6b7171c0ee76ac200c313e676a8cf9275a0003">
     <english>Battery voltage level which is required to arm the aircraft. Set to 0 to allow arming at any voltage.</english>
     <chinese>达到此电池电压后才满足解锁的电压条件。设为 0 时跳过此项电压检查。</chinese>
