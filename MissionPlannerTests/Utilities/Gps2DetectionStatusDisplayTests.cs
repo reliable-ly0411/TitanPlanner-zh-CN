@@ -1159,7 +1159,8 @@ namespace MissionPlannerTests.Utilities
                 (copter, (byte)2, (byte)1, null),
                 (oldShared, (byte)6, (byte)1, "正在校准气压计"),
             };
-            CheckDisplayPlayback(identity, 0x040703ff, "d9c5097c", planeCases);
+            CheckDisplayPlayback(identity, 0x040703ff, "d9c5097c", planeCases,
+                expectedSpeechNotices: new[] { (airspeed, (byte)2) });
             CheckDisplayPlayback(identity, 0x040703ff, "d9c5097d",
                 new[] { (plane, (byte)2, (byte)1, (string)null) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.HEXAROTOR, 0x040702ff, "fb773567", new[]
@@ -1448,7 +1449,7 @@ namespace MissionPlannerTests.Utilities
 
         private static void CheckDisplayPlayback(MAVLink.MAV_TYPE vehicle, uint version, string hash,
             (string Raw, byte Severity, byte Component, string Display)[] cases,
-            (string Raw, string Translation) expectedSharedSpeech = default, bool verifySharedBarometer = true)
+            bool verifySharedBarometer = true, params (string Raw, byte Severity)[] expectedSpeechNotices)
         {
             using (var tlog = new MemoryStream())
             {
@@ -1507,9 +1508,16 @@ namespace MissionPlannerTests.Utilities
                         Assert.AreEqual(item.Raw, row.message);
                         Assert.AreEqual(item.Severity, row.severity);
                         Assert.AreEqual(item.Display, receiver.MessagesDisplaySuffix(rows, row), item.Raw);
-                        string expectedSpeech = verifySharedBarometer && item.Raw == "Calibrating barometer"
-                            ? item.Display
-                            : item.Raw == expectedSharedSpeech.Raw ? expectedSharedSpeech.Translation : null;
+                        string expectedSpeech = null;
+                        if (expectedSpeechNotices.Contains((item.Raw, item.Severity)))
+                        {
+                            // This resolver takes a system ID. The display assertion above checks each component.
+                            var primaryNotice = Array.Find(cases, notice => notice.Component == 1 &&
+                                notice.Raw == item.Raw && notice.Severity == item.Severity);
+                            expectedSpeech = primaryNotice.Display;
+                        }
+                        else if (verifySharedBarometer && item.Raw == "Calibrating barometer")
+                            expectedSpeech = item.Display;
                         Assert.AreEqual(expectedSpeech, speech.Invoke(proof, new object[] { 1u, item.Severity, item.Raw }),
                             item.Raw);
                     }
@@ -1779,7 +1787,7 @@ namespace MissionPlannerTests.Utilities
                 ("Arm: Safety Switch", (byte)2, (byte)1, "解锁：安全开关尚未解除"),
                 ("PreArm: Safety Switch", (byte)2, (byte)1, (string)null),
                 ("Arm: EKF position variance", (byte)2, (byte)1, "解锁：EKF 位置估计方差过大"),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: EKF position variance", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040507ff, "0358a9c2", new[]
             {
                 ("PreArm: FS_LONG_TIMEOUT < FS_SHORT_TIMEOUT", (byte)2, (byte)1,
@@ -2082,7 +2090,7 @@ namespace MissionPlannerTests.Utilities
                 ("Arm: Compass 2 not healthy", (byte)2, (byte)1, "解锁：罗盘 2 状态异常"),
                 ("Arm: Compass 4 not healthy", (byte)2, (byte)1, null),
                 ("Arm: Altitude disparity", (byte)2, (byte)1, "解锁：高度估计与气压计高度相差过大"),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: Compass 2 not healthy", (byte)2) });
         });
 
         [TestMethod]
@@ -2098,7 +2106,7 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: IOMCU is unhealthy", (byte)2, (byte)1, "解锁前：I/O 微控制器状态异常"),
                 ("Arm: Compass calibration running", (byte)2, (byte)1, "解锁：罗盘正在校准"),
                 ("Arm: Compass calibration running", (byte)7, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: Compass calibration running", (byte)2) });
         });
 
         [TestMethod]
@@ -2253,6 +2261,10 @@ namespace MissionPlannerTests.Utilities
                 ("Torqeedo: err:6 propeller blocked", (byte)2, (byte)1, null),
                 ("Torqeedo: err:99", (byte)2, (byte)1, "Torqeedo：错误代码 99"),
                 ("Winch: raising", (byte)6, (byte)1, null),
+            }, expectedSpeechNotices: new[]
+            {
+                ("Torqeedo: err:5 propeller blocked", (byte)2),
+                ("Torqeedo: err:99", (byte)2),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
             {
@@ -3079,6 +3091,10 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: AHRS: EKF3 not started", (byte)4, (byte)1, null),
                 ("PreArm: AHRS: Not healthy", (byte)2, (byte)100, null),
                 ("PreArm: AHRS: external backend supplied text", (byte)2, (byte)1, null),
+            }, expectedSpeechNotices: new[]
+            {
+                ("Arm: AHRS: Not healthy", (byte)2),
+                ("Arm: AHRS: EK3_MAG_CAL and EK3_SRC1_YAW inconsistent", (byte)2),
             });
             // AP_Arming_Plane runs the same AHRS pre-arm check for this pinned source.
             CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
@@ -3179,6 +3195,10 @@ namespace MissionPlannerTests.Utilities
                 ("Arm: Battery 10 unhealthy", (byte)2, (byte)1, null),
                 ("PreArm: Battery 2 voltage failsafe critical >= low", (byte)2, (byte)1, null),
                 ("PreArm: IM_STB_COL_1 out of range", (byte)2, (byte)1, null),
+            }, expectedSpeechNotices: new[]
+            {
+                ("Arm: Gyro 2 rate 500Hz < loop rate*1.8 720Hz", (byte)2),
+                ("Arm: Same Node Id 12 set for multiple GPS", (byte)2),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", new[]
             {
@@ -3202,7 +3222,7 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: EKF3 still initialising", (byte)2, (byte)1, "解锁前：EKF3 仍在初始化"),
                 ("PreArm: EKF starting GPS checks", (byte)2, (byte)1, "解锁前：EKF 正在开始 GPS 检查"),
                 ("PreArm: Waiting for 3D fix", (byte)2, (byte)1, "解锁前：正在等待三维定位"),
-            }, ("PreArm: AHRS not healthy", "解锁前：姿态航向参考系统状态异常"));
+            }, expectedSpeechNotices: new[] { ("PreArm: AHRS not healthy", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
             {
                 ("PreArm: waiting for terrain data", (byte)2, (byte)1, (string)null),
@@ -3317,7 +3337,7 @@ namespace MissionPlannerTests.Utilities
             {
                 ("Arm: Torqeedo: not healthy", (byte)2, (byte)1, "解锁：Torqeedo：工作异常"),
                 ("Arm: Torqeedo: not initialised", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: Torqeedo: not healthy", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "d9c5097c", new[]
             {
                 ("PreArm: FETtec: No uart", (byte)2, (byte)1, (string)null),
@@ -3379,6 +3399,10 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: AHRS: GPS horizontal speed 1.25m/s (needs 0.3", (byte)2, (byte)1, null),
                 ("PreArm: AHRS: Check EK3_SRC3_POSXY", (byte)4, (byte)1, null),
                 ("PreArm: AHRS: Check EK3_SRC3_POSXY", (byte)2, (byte)42, null),
+            }, expectedSpeechNotices: new[]
+            {
+                ("Arm: AHRS: EK3 sources require RangeFinder", (byte)2),
+                ("Arm: AHRS: EKF3 core 2 unhealthy", (byte)2),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097c", new[]
             {
@@ -3387,7 +3411,7 @@ namespace MissionPlannerTests.Utilities
                 ("Arm: AHRS: EK3 sources require VisualOdom", (byte)2, (byte)1, "解锁：AHRS：EK3 来源需要视觉里程计"),
                 ("Arm: AHRS: EK3 sources require RangeFinder", (byte)2, (byte)1, null),
                 ("PreArm: AHRS: EKF3[2] vel error 2.5", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: AHRS: EK3 sources require VisualOdom", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040300ff, "93448b71", new[]
             {
                 ("Arm: AHRS: AHRS: not using configured AHRS type", (byte)2, (byte)1,
@@ -3445,6 +3469,10 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: AHRS: MicroStrain7 ExternalAHRS: unhealthy", (byte)2, (byte)1, null),
                 ("Arm: AHRS: MicroStrain7 ExternalAHRS: unhealthy", (byte)2, (byte)1,
                     "解锁：AHRS：MicroStrain7 外置 AHRS：工作异常"),
+            }, expectedSpeechNotices: new[]
+            {
+                ("Arm: AHRS: Aeron Not Initialised", (byte)2),
+                ("Arm: AHRS: MicroStrain7 ExternalAHRS: unhealthy", (byte)2),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
             {
@@ -3460,7 +3488,7 @@ namespace MissionPlannerTests.Utilities
             {
                 ("Arm: AHRS: GSOF ExternalAHRS: unhealthy", (byte)2, (byte)1, "解锁：AHRS：GSOF 外置 AHRS：工作异常"),
                 ("Arm: AHRS: UnregisteredDevice ExternalAHRS: unhealthy", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: AHRS: GSOF ExternalAHRS: unhealthy", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097d", new[]
             {
                 ("PreArm: AHRS: VectorNav no GPS1 lock", (byte)2, (byte)1, (string)null),
@@ -3489,13 +3517,16 @@ namespace MissionPlannerTests.Utilities
                 ("Arm: AHRS: MicroStrain5 no GPS lock", (byte)2, (byte)1, "解锁：AHRS：MicroStrain5 未获得 GPS 定位"),
                 ("Arm: AHRS: MicroStrain7", (byte)2, (byte)1, null),
                 ("Arm: AHRS: MicroStrain7 ExternalAHRS: filter is unhealthy", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: AHRS: MicroStrain5 no GPS lock", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040600ff, "9cc2b9d5", new[]
             {
                 ("PreArm: AHRS: ExternalAHRS: Incorrect number of GPS sensors configured for EAHRS", (byte)2, (byte)1,
                     "解锁前：AHRS：外置 AHRS：为 EAHRS 配置的 GPS 传感器数量不正确"),
                 ("Arm: AHRS: MicroStrain7 ExternalAHRS: filter is unhealthy", (byte)2, (byte)1,
                     "解锁：AHRS：MicroStrain7 外置 AHRS：滤波器工作异常"),
+            }, expectedSpeechNotices: new[]
+            {
+                ("Arm: AHRS: MicroStrain7 ExternalAHRS: filter is unhealthy", (byte)2),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040603ff, "92b0cd79", new[]
             {
@@ -4162,8 +4193,15 @@ namespace MissionPlannerTests.Utilities
             };
             var preArmOnly = cases.Select(row =>
                 (row.Item1, row.Item2, row.Item3, row.Item1 == arm ? null : row.Item4)).ToArray();
+            var spokenArmStage = new[] { (arm, (byte)2) };
             foreach (var build in builds)
-                CheckDisplayPlayback(build.Vehicle, build.Version, build.Hash, build.HasArmStage ? cases : preArmOnly);
+            {
+                var expectedSpeech = build.HasArmStage && build.Version >= 0x04040000u
+                    ? spokenArmStage
+                    : Array.Empty<(string, byte)>();
+                CheckDisplayPlayback(build.Vehicle, build.Version, build.Hash, build.HasArmStage ? cases : preArmOnly,
+                    expectedSpeechNotices: expectedSpeech);
+            }
 
             var english = new[] { (preArm, (byte)2, (byte)1, (string)null), (arm, (byte)2, (byte)1, (string)null) };
             CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "d9c5097c", english);
