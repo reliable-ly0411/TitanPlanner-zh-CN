@@ -1,0 +1,85 @@
+using System.Collections.Generic;
+using System.Globalization;
+using System.Text.RegularExpressions;
+using MissionPlanner.Utilities;
+using static MAVLink;
+
+namespace MissionPlanner
+{
+    // These alerts have no matching STATUSTEXT from the same sender branch.
+    // Only the independently verified live catalogs are eligible for speech.
+    internal static class Px4EventSpeech
+    {
+        private const uint Release117 = 0x011100ff;
+        private const uint Release118 = 0x011200ff;
+
+        private static readonly Dictionary<uint, (uint Release, string Group, string Name, string Key, Regex Pattern)>
+            Reviews = new Dictionary<uint, (uint, string, string, string, Regex)>
+        {
+            [0x01a9c4ac] = (Release117, "health", "check_optical_flow_sensor_invalid",
+                "No valid data from optical flow sensor", null),
+            [0x01862ac0] = (Release117, "health", "check_optical_sensor_missing",
+                "Optical flow sensor missing", null),
+            [0x01aeef7e] = (Release118, "arming_check", "check_modes_offboard_signal_lost",
+                "No offboard signal", null),
+            [0x01c1f936] = (Release118, "arming_check", "check_modes_offboard_no_local_velocity",
+                "Offboard requires local velocity", null),
+            [0x01d0b9a6] = (Release118, "arming_check", "check_modes_offboard_no_local_position",
+                "Offboard requires local position", null),
+            [0x01f832bb] = (Release118, "arming_check", "check_modes_offboard_no_attitude",
+                "Offboard requires attitude estimate", null),
+            [0x01113359] = (Release118, "health", "check_gnss_receiver_no_fix",
+                "GPS {0} lost fix", new Regex(@"\AGPS ([01]) lost fix\z", RegexOptions.CultureInvariant)),
+            [0x01163c09] = (Release118, "health", "check_gps_position_divergence",
+                "GPS receivers disagree by {0}m",
+                new Regex(@"\AGPS receivers disagree by ((?:0|[1-9][0-9]*)\.[0-9])m\z", RegexOptions.CultureInvariant)),
+            [0x013e82f1] = (Release118, "health", "check_gnss_receiver_offline",
+                "GPS {0} offline", new Regex(@"\AGPS ([01]) offline\z", RegexOptions.CultureInvariant)),
+        };
+
+        internal static string Translate((uint release, string hash)? firmware, Px4EventCatalog catalog,
+            mavlink_event_t item)
+        {
+            if (!firmware.HasValue || catalog == null || !Reviews.TryGetValue(item.id, out var review))
+                return null;
+
+            var (release, hash) = firmware.Value;
+            if (release < review.Release || !IsReviewedCatalog(release, hash, catalog.GeneralCrc))
+                return null;
+
+            var level = (MAV_SEVERITY)(item.log_levels & 0x0f);
+            if (level != MAV_SEVERITY.ERROR && (review.Pattern == null || level != MAV_SEVERITY.WARNING))
+                return null;
+
+            var entry = catalog.Format(item.id, item.arguments);
+            if (entry.group != review.Group || entry.name != review.Name)
+                return null;
+
+            if (review.Pattern == null)
+                return entry.message == review.Key ? ReviewedTranslation(review.Key) : null;
+
+            var match = review.Pattern.Match(entry.message);
+            var translation = match.Success ? ReviewedTranslation(review.Key) : null;
+            return translation == null ? null : string.Format(CultureInfo.InvariantCulture, translation, match.Groups[1].Value);
+        }
+
+        private static bool IsReviewedCatalog(uint release, string hash, uint crc)
+        {
+            switch (release)
+            {
+                case Release117:
+                    return hash == "00-00-00-C4-D1-2A-F1-D6" && (crc == 0x6b2c37c2 || crc == 0x4aef6b91);
+                case Release118:
+                    return hash == "00-00-00-D6-F1-DD-5A-93" && crc == 0x21903a56;
+                default:
+                    return false;
+            }
+        }
+
+        private static string ReviewedTranslation(string key)
+        {
+            var translation = UiText.Translate(key);
+            return translation == key ? null : translation;
+        }
+    }
+}

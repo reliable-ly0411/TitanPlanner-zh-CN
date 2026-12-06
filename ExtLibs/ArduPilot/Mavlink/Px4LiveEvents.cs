@@ -151,8 +151,11 @@ namespace MissionPlanner
                     source.Pending.Remove(next);
                     Advance(source, 1);
                     var item = received.ToStructure<mavlink_event_t>();
-                    port.ShowPx4LiveEvent(this, received,
-                        Px4EventPlayback.Describe(received, item, MAVLinkInterface.gcssysid, source.Px4, source.Catalog));
+                    var display = Px4EventPlayback.Describe(received, item, MAVLinkInterface.gcssysid, source.Px4, source.Catalog);
+                    var speech = display.message != null && display.translation == null &&
+                        ArduPilot.Common.UseEnhancedSpeech
+                        ? Px4EventSpeech.Translate(source.Firmware, source.Catalog, item) : null;
+                    port.ShowPx4LiveEvent(this, received, display, speech);
                     continue;
                 }
 

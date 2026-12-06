@@ -5667,7 +5667,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
         }
 
         internal void ShowPx4LiveEvent(Px4LiveEvents context, MAVLinkMessage packet,
-            (string message, byte severity, string translation) item)
+            (string message, byte severity, string translation) item, string enhancedSpeech)
         {
             if (item.message == null || !ReferenceEquals(context, Volatile.Read(ref px4LiveEvents)))
                 return;
@@ -5682,13 +5682,20 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 while (rows.Count > 1000) rows.RemoveAt(0);
             }
 
-            if (item.translation == null || packet.sysid != sysidcurrent ||
+            if (packet.sysid != sysidcurrent ||
                 item.severity > (byte)Settings.Instance.GetInt32("severity", 4) || !CanSpeakFirmwareAlert())
                 return;
 
-            // A reviewed event's translation key is its original, decoded alert text.
-            Speech.SpeakAsync(MissionPlanner.ArduPilot.Common.UseEnhancedSpeech
-                ? UiText.Translate(item.translation) : item.translation);
+            if (MissionPlanner.ArduPilot.Common.UseEnhancedSpeech)
+            {
+                var speech = enhancedSpeech ?? (item.translation != null ? UiText.Translate(item.translation) : null);
+                if (speech != null)
+                    Speech.SpeakAsync(speech);
+            }
+            else if (item.translation != null)
+            {
+                Speech.SpeakAsync(item.translation);
+            }
         }
 
         private bool CanSpeakFirmwareAlert() =>
