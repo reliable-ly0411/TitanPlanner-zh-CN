@@ -1233704,6 +1233704,69 @@
       "englishSha256": "7bbc67824db801f2acffec3c84d8cd65355be12f5bc78d00514c601a13543870",
       "recordSha256": "9547dd2bbf4907139cbef2cd9e460eedce4789e54b5504d05d595084cb7f323b",
       "chinese": "AIS 船舶列表的扩容上限。列表不能继续扩容且有位置可比较时，较近的新船只可替换较远的条目。固件按顺序轮发有更新或需要重发的条目，每次最多发送一条。列表较长而发送速率较低时，轮发一遍通常需要更久。勘误：本版 Tracker 的默认遥测流未包含 AIS_VESSEL；源码保留该消息的单独发送路径。原文中的 SRx_ADSB 不适用于此构建的默认刷新。"
+    },
+    {
+      "family": "Copter",
+      "parameter": "FENCE_RADIUS",
+      "field": "Description",
+      "versions": [
+        "4.4.0",
+        "4.4.1",
+        "4.4.2",
+        "4.4.3",
+        "4.4.4",
+        "4.5.0",
+        "4.5.7",
+        "4.6.0",
+        "4.6.3",
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Circle fence radius which when breached will cause an RTL",
+      "englishSha256": "18038f5ef686933ccaed20e42010e337144543b3513ea3ee6d44add7d299da3e",
+      "recordSha256": "9db482bd1fbab39fb0eee17150eacbbe20067442e607772fdee529bd8a52bde3",
+      "chinese": "以 Home 点为中心的圆形围栏半径，单位为米。圆形围栏启用时，固件以相对 Home 点的水平距离判断，达到或超过该半径即满足圆形围栏越界条件。勘误：越界后按对应机型的围栏逻辑与 FENCE_ACTION 执行处置，原文将结果一概写成返航（RTL）。"
+    },
+    {
+      "family": "Plane",
+      "parameter": "FENCE_RADIUS",
+      "field": "Description",
+      "versions": [
+        "4.4.0",
+        "4.4.1",
+        "4.4.2",
+        "4.4.3",
+        "4.4.4",
+        "4.5.0",
+        "4.5.7",
+        "4.6.0",
+        "4.6.3",
+        "4.7.1",
+        "4.7.3"
+      ],
+      "english": "Circle fence radius which when breached will cause an RTL",
+      "englishSha256": "18038f5ef686933ccaed20e42010e337144543b3513ea3ee6d44add7d299da3e",
+      "recordSha256": "9db482bd1fbab39fb0eee17150eacbbe20067442e607772fdee529bd8a52bde3",
+      "chinese": "以 Home 点为中心的圆形围栏半径，单位为米。圆形围栏启用时，固件以相对 Home 点的水平距离判断，达到或超过该半径即满足圆形围栏越界条件。勘误：越界后按对应机型的围栏逻辑与 FENCE_ACTION 执行处置，原文将结果一概写成返航（RTL）。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "FENCE_RADIUS",
+      "field": "Description",
+      "versions": [
+        "4.4.0",
+        "4.5.0",
+        "4.5.7",
+        "4.6.2",
+        "4.6.3",
+        "4.7.1",
+        "4.7.3"
+      ],
+      "english": "Circle fence radius which when breached will cause an RTL",
+      "englishSha256": "18038f5ef686933ccaed20e42010e337144543b3513ea3ee6d44add7d299da3e",
+      "recordSha256": "9db482bd1fbab39fb0eee17150eacbbe20067442e607772fdee529bd8a52bde3",
+      "chinese": "以 Home 点为中心的圆形围栏半径，单位为米。圆形围栏启用时，固件以相对 Home 点的水平距离判断，达到或超过该半径即满足圆形围栏越界条件。勘误：越界后按对应机型的围栏逻辑与 FENCE_ACTION 执行处置，原文将结果一概写成返航（RTL）。"
     }
   ],
   "descriptionReuse": [
