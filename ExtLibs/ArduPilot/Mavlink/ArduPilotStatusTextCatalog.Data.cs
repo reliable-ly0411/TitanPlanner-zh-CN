@@ -259,6 +259,13 @@ namespace MissionPlanner
             var builds80 = new[] { 151, 156 };
             var builds81 = new[] { 153, 157 };
             var builds82 = new[] { 155, 158 };
+            var builds83 = new[] { 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 152 };
+            var builds84 = new[] { 30, 31, 32, 33, 34, 68, 69, 70, 71, 72, 100 };
+            var builds85 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158 };
+            var builds86 = new[] { 47, 85, 113, 130, 146 };
+            var builds87 = new[] { 47, 48, 49, 50, 85, 86, 87, 88, 113, 114, 115, 116, 130, 131, 132, 133, 146, 147, 148, 149, 150, 152, 154 };
+            var builds88 = new[] { 48, 49, 50, 86, 87, 88, 114, 115, 116, 131, 132, 133, 147, 148, 149, 150, 152, 154 };
+            var builds89 = new[] { 50, 116 };
             return new[]
             {
                 new[]
@@ -518,6 +525,17 @@ namespace MissionPlanner
                     new StatusRule("Arm:\\ Logging\\ failed", "Arm: Logging failed", builds82, MAVLink.MAV_TYPE.GROUND_ROVER),
                     new StatusRule("Arm:\\ No\\ SD\\ card", "Arm: No SD card", builds82, MAVLink.MAV_TYPE.GROUND_ROVER),
                     new StatusRule("Arm:\\ Downloading\\ logs", "Arm: Downloading logs", builds82, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Arm:\\ Proximity\\ (-?[0-9]{1,10})\\ deg,\\ ( {0,3}-?[0-9]{1,12}\\.[0-9]{2})m\\ \\(want\\ >\\ (-?[0-9]{1,12}\\.[0-9]{1})m\\)", "Arm: Proximity {0} deg, {1}m (want > {2}m)", builds9),
+                    new StatusRule("Arm:\\ FFT\\ calibrating\\ noise", "Arm: FFT calibrating noise", builds58),
+                    new StatusRule("Arm:\\ FFT\\ config\\ MAXHZ\\ ((?:0|[1-9][0-9]{0,3}|[12][0-9]{4}|3[01][0-9]{3}|32[0-6][0-9]{2}|327[0-5][0-9]|3276[0-7]))Hz\\ >\\ ((?:0|[1-9][0-9]{0,3}|[12][0-9]{4}|3[01][0-9]{3}|32[0-6][0-9]{2}|327[0-5][0-9]|3276[0-7]))Hz", "Arm: FFT config MAXHZ {0}Hz > {1}Hz", builds58),
+                    new StatusRule("Arm:\\ FFT\\ self\\-test\\ failed,\\ max\\ error\\ ((?:0|[1-9][0-9]{0,11})\\.[0-9]{6})Hz", "Arm: FFT self-test failed, max error {0}Hz", builds58),
+                    new StatusRule("Arm:\\ FFT\\ still\\ analyzing", "Arm: FFT still analyzing", builds58),
+                    new StatusRule("Arm:\\ RNGFND((?:[1-9]|10))_PIN\\ not\\ set", "Arm: RNGFND{0}_PIN not set", builds58),
+                    new StatusRule("Arm:\\ RNGFND((?:[1-9]|10))_PIN=((?:0|[1-9][0-9]?|1[01][0-9]|12[0-7]|-(?:[2-9][0-9]?|1[0-9]|1[01][0-9]|12[0-8])))\\ invalid", "Arm: RNGFND{0}_PIN={1} invalid", builds58),
+                    new StatusRule("Arm:\\ RNGFND((?:[1-9]|10))_PIN=((?:0|[1-9][0-9]?|1[01][0-9]|12[0-7]|-(?:[2-9][0-9]?|1[0-9]|1[01][0-9]|12[0-8]))),\\ set\\ SERVO((?:[1-9]|[12][0-9]|3[0-2]))_FUNCTION=\\-1", "Arm: RNGFND{0}_PIN={1}, set SERVO{2}_FUNCTION=-1", builds58),
+                    new StatusRule("Arm:\\ Rangefinder\\ ([1-9A]):\\ No\\ Data", "Arm: Rangefinder {0}: No Data", builds58),
+                    new StatusRule("Arm:\\ Rangefinder\\ ([1-9A]):\\ Not\\ Connected", "Arm: Rangefinder {0}: Not Connected", builds58),
+                    new StatusRule("Arm:\\ Rangefinder\\ ([1-9A]):\\ Not\\ Detected", "Arm: Rangefinder {0}: Not Detected", builds58),
                 },
                 new[]
                 {
@@ -1026,6 +1044,23 @@ namespace MissionPlanner
                     new StatusRule("Chip\\ erase\\ started", "Chip erase started", builds66),
                     new StatusRule("Forcing\\ logging\\ for\\ watchdog\\ reset", "Forcing logging for watchdog reset", builds77),
                     new StatusRule("GPS\\ ([12]):\\ SBF\\ is\\ not\\ currently\\ logging", "GPS {0}: SBF is not currently logging", builds78),
+                    new StatusRule("Rangefinder\\ engaged\\ at\\ (-?[0-9]{1,12}\\.[0-9]{2})m", "Rangefinder engaged at {0}m", builds83),
+                    new StatusRule("Rangefinder\\ disengaged\\ at\\ (-?[0-9]{1,12}\\.[0-9]{2})m", "Rangefinder disengaged at {0}m", builds83),
+                    new StatusRule("waiting\\ for\\ a\\ rangefinder\\ reading", "waiting for a rangefinder reading", builds23),
+                    new StatusRule("RangeFinder\\[([0-9]{1,10})\\]:\\ added\\ UAVCAN\\ node\\ ([0-9]{1,10})\\ addr\\ ([0-9]{1,10})", "RangeFinder[{0}]: added UAVCAN node {1} addr {2}", builds84),
+                    new StatusRule("RangeFinder\\[([0-9]{1,10})\\]:\\ added\\ DroneCAN\\ node\\ ([0-9]{1,10})\\ addr\\ ([0-9]{1,10})", "RangeFinder[{0}]: added DroneCAN node {1} addr {2}", builds85),
+                    new StatusRule("TFMiniPlus:\\ found\\ fw\\ version\\ ([0-9]{1,10})\\.([0-9]{1,10})\\.([0-9]{1,10})\\\n", "TFMiniPlus: found fw version {0}.{1}.{2}\n", builds86),
+                    new StatusRule("TFMiniPlus:\\ Unable\\ to\\ set\\ configuration\\ register\\ ([0-9]{1,10})\\\n", "TFMiniPlus: Unable to set configuration register {0}\n", builds86),
+                    new StatusRule("TFS20L:\\ found\\ fw\\ version\\ ([0-9]{1,10})\\.([0-9]{1,10})\\.([0-9]{1,10})", "TFS20L: found fw version {0}.{1}.{2}", builds87),
+                    new StatusRule("TFMiniPlus:\\ found\\ fw\\ version\\ ([0-9]{1,10})\\.([0-9]{1,10})\\.([0-9]{1,10})", "TFMiniPlus: found fw version {0}.{1}.{2}", builds88),
+                    new StatusRule("TFMiniPlus:\\ Unable\\ to\\ set\\ configuration\\ register\\ ([0-9]{1,10})", "TFMiniPlus: Unable to set configuration register {0}", builds88),
+                    new StatusRule("Prx\\[([0-9]{1,10})\\]:\\ added\\ DroneCAN\\ node\\ ([0-9]{1,10})\\ addr\\ ([0-9]{1,10})", "Prx[{0}]: added DroneCAN node {1} addr {2}", builds89),
+                    new StatusRule("RPLidar\\ UNKNOWN\\ hw=([0-9]{1,10})\\ fw=([0-9]{1,10})\\.([0-9]{1,10})", "RPLidar UNKNOWN hw={0} fw={1}.{2}", builds89),
+                    new StatusRule("RPLidar\\ A1\\ hw=([0-9]{1,10})\\ fw=([0-9]{1,10})\\.([0-9]{1,10})", "RPLidar A1 hw={0} fw={1}.{2}", builds89),
+                    new StatusRule("RPLidar\\ A2\\ hw=([0-9]{1,10})\\ fw=([0-9]{1,10})\\.([0-9]{1,10})", "RPLidar A2 hw={0} fw={1}.{2}", builds89),
+                    new StatusRule("RPLidar\\ A2M12\\ hw=([0-9]{1,10})\\ fw=([0-9]{1,10})\\.([0-9]{1,10})", "RPLidar A2M12 hw={0} fw={1}.{2}", builds89),
+                    new StatusRule("RPLidar\\ C1\\ hw=([0-9]{1,10})\\ fw=([0-9]{1,10})\\.([0-9]{1,10})", "RPLidar C1 hw={0} fw={1}.{2}", builds89),
+                    new StatusRule("RPLidar\\ S1\\ hw=([0-9]{1,10})\\ fw=([0-9]{1,10})\\.([0-9]{1,10})", "RPLidar S1 hw={0} fw={1}.{2}", builds89),
                 },
                 System.Array.Empty<StatusRule>(),
             };
