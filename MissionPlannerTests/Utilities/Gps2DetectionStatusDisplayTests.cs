@@ -3204,14 +3204,14 @@ namespace MissionPlannerTests.Utilities
                     "解锁前：电机：请检查 Q_M_PWM_MIN 和 Q_M_PWM_MAX"),
                 ("Arm: Motors: Q_M_SPIN_ARM > Q_M_SPIN_MIN", (byte)2, (byte)1, "解锁：电机：Q_M_SPIN_ARM 大于 Q_M_SPIN_MIN"),
                 ("PreArm: Motors: Servo Test is still running", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: Motors: Q_M_SPIN_ARM > Q_M_SPIN_MIN", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040703ff, "d9c5097c", new[]
             {
                 ("Arm: Motors: no SERVOx_FUNCTION set to Motor7 for tail servo", (byte)2, (byte)1,
                     "解锁：电机：未将任何 SERVOx_FUNCTION 设为尾舵机 Motor7"),
                 ("PreArm: Motors: Check MOT_PWM_MIN and MOT_PWM_MAX", (byte)2, (byte)1, null),
                 ("PreArm: Motors: Check Q_M_PWM_MIN and Q_M_PWM_MAX", (byte)2, (byte)100, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: Motors: no SERVOx_FUNCTION set to Motor7 for tail servo", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
             {
                 ("PreArm: Motors: Check frame class and type", (byte)2, (byte)1, (string)null),
@@ -3347,7 +3347,7 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: Motors: no SERVOx_FUNCTION set to Motor13", (byte)2, (byte)1,
                     "解锁前：电机：未将任何 SERVOx_FUNCTION 设为 Motor13"),
                 ("PreArm: Motors: no SERVOx_FUNCTION set to Motor33", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: Motors: Q_M_SPIN_MIN too high 0.35 > 0.3", (byte)2) });
         });
 
         [TestMethod]
@@ -3416,7 +3416,7 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: QSTABILIZE not Q mode", (byte)2, (byte)1, null),
                 ("Arm: GUIDED mode not armable", (byte)2, (byte)1, null),
                 ("Arm: AUTO missing takeoff waypoint", (byte)4, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: AUTO missing takeoff waypoint", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040703ff, "d9c5097c", new[]
             {
                 ("PreArm: Auto not in VTOL takeoff", (byte)2, (byte)1, "解锁前：Auto：当前并非垂直起飞"),
@@ -3425,7 +3425,7 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: FLY_BY_WIRE_A not Q mode", (byte)2, (byte)1, null),
                 ("Arm: QRTL mode not armable", (byte)2, (byte)42, null),
                 ("PreArm: Custom not Q mode", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: QRTL mode not armable", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
             {
                 ("PreArm: Auto not in VTOL takeoff", (byte)2, (byte)1, (string)null),
