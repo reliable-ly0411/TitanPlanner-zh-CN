@@ -1095,22 +1095,28 @@ internal static class Program
     private static void CheckInertialSamplingDescriptions(ParameterDescriptionStore store, ParameterDescriptionCatalog catalog,
         string sourceDirectory)
     {
-        var snapshot = store.Bundled(Context("Copter", "4.7.3"));
+        var snapshot = store.Bundled(Context("Copter", "4.7.3", "d9c5097c"));
         var sampling = catalog.Present(snapshot, "FFT_SAMPLE_MODE", true);
         var archived = store.Bundled(Context("Copter", "3.6.12"));
         var log = catalog.Present(archived, "INS_LOG_BAT_CNT", true);
         Check(sampling.SearchText.Contains("快速循环速率") &&
               sampling.Options == catalog.Present(snapshot, "FFT_SAMPLE_MODE", false).Options &&
-              log.SearchText.Contains("样本数") && snapshot.Find("INS4_USE") == null,
-              "inertial help preserves sampling choices and excludes the conflicting IMU instance");
+              log.SearchText.Contains("样本数"),
+              "inertial help preserves sampling choices");
+        var fourthImu = catalog.Present(snapshot, "INS4_USE", true);
+        Check(fourthImu.Description.StartsWith("Use first IMU", StringComparison.Ordinal) &&
+              fourthImu.SearchText.Contains("第四个 IMU") &&
+              fourthImu.Options == catalog.Present(snapshot, "INS4_USE", false).Options,
+              "fourth IMU help keeps upstream English and native choices with a source-verified correction");
         if (sourceDirectory != null)
         {
             var raw = File.ReadAllBytes(Path.Combine(sourceDirectory, "Copter-4.7.3.xml"));
             Check(ParameterDescriptionCatalog.Hash(raw) == snapshot.SourceSha256, "inertial fallback source identity");
             var full = ParameterDescriptionSnapshot.Parse(raw, snapshot.Context, false, snapshot.SourceSha256, snapshot.GitSha);
-            var held = catalog.Present(full, "INS4_USE", true);
-            Check(held.Description.StartsWith("Use first IMU") && held.Description.Contains("保留英文"),
-                  "the conflicting fourth IMU metadata retains upstream English");
+            var fullFourthImu = catalog.Present(full, "INS4_USE", true);
+            Check(full.Find("INS4_USE").Fingerprint == snapshot.Find("INS4_USE").Fingerprint &&
+                  fullFourthImu.Description == fourthImu.Description && fullFourthImu.Options == fourthImu.Options,
+                  "the full PDEF produces the same fourth IMU correction as the checked embedded record");
         }
         Check(catalog.Chinese(snapshot.Context, "FFT_SAMPLE_MODE", "Description", null,
                  snapshot.Find("FFT_SAMPLE_MODE").English, out bool review,
@@ -3003,7 +3009,7 @@ internal static class Program
               catalog.Present(rover, "BARO1_THST_SCALE", true).SearchText.Contains("归一化推力") &&
               catalog.Present(rover, "BARO1_THST_SCALE", false).Options == "-300 300" &&
               delay.SearchText.Contains("无线遥测开始发送前的延迟") && delay.Units == "s" &&
-              tracker.Find("STAT_RESET") == null,
+              catalog.Present(tracker, "STAT_RESET", true).SearchText.Contains("上次复位的时刻"),
               "static parameter descriptions preserve vehicle bit labels, units and the original read-only field");
         var field = plane.Find("PUP_PITCH");
         Check(catalog.Chinese(plane.Context, "PUP_PITCH", "Description", null,
@@ -3020,9 +3026,16 @@ internal static class Program
             var time = statistics.Descendants("param").Single(p => (string)p.Attribute("name") == "STAT_FLTTIME");
             Check(time.Elements("field").Any(element => (string)element.Attribute("name") == "ReadOnly" &&
                                                        element.Value == "True"), "STAT_FLTTIME is read-only in the official source");
-            var held = catalog.Present(full, "AUX_CH", true);
-            Check(held.Description.Contains("including saving waypoints") && held.Description.Contains("保留英文"),
-                  "a documentation-only Rover auxiliary field retains original English");
+            var auxiliary = catalog.Present(full, "AUX_CH", true);
+            var originalAuxiliary = catalog.Present(full, "AUX_CH", false);
+            Check(originalAuxiliary.Description.Contains("including saving waypoints") &&
+                  auxiliary.Description.StartsWith(originalAuxiliary.Description, StringComparison.Ordinal) &&
+                  auxiliary.SearchText.Contains("辅助功能所用的遥控通道") &&
+                  auxiliary.Options == originalAuxiliary.Options && auxiliary.Units == originalAuxiliary.Units,
+                  "the official Rover auxiliary record displays its reviewed description alongside the original");
+            Check(catalog.Chinese(full.Context, "AUX_CH", "Description", null, originalAuxiliary.Description,
+                  out bool auxiliaryReview, "changed-auxiliary-record") == null && auxiliaryReview,
+                  "changed auxiliary metadata keeps the original English");
         }
     }
 
@@ -3103,7 +3116,10 @@ internal static class Program
             var bundled = store.Bundled(context);
             Check(bundled != null && bundled.HasReleaseProvenance && bundled.MatchesReportedBuild,
                 scope.Family + " " + scope.Version + " uses the registered official statistics source");
-            Check(bundled.Find("STAT_RESET") == null, "the statistics reset trigger stays out of the offline subset");
+            var resetHelp = catalog.Present(bundled, "STAT_RESET", true);
+            Check(resetHelp.Units == "s" && resetHelp.SearchText.Contains("上次复位的时刻") &&
+                resetHelp.SearchText.Contains("其他非零值不会触发统计复位"),
+                "the exact modern statistics record describes its timestamp and zero-only reset condition");
 
             ParameterDescriptionSnapshot full = null;
             if (sourceDirectory != null)
@@ -3113,8 +3129,9 @@ internal static class Program
                 full = ParameterDescriptionSnapshot.Parse(bytes, context);
                 Check(full.MatchesReportedBuild && full.GitSha == bundled.GitSha, "official firmware identity");
                 var reset = catalog.Present(full, "STAT_RESET", true);
-                Check(reset.Description == full.Find("STAT_RESET").English + "\n\n[暂无已审阅的中文说明，保留英文]",
-                    "the complete source also keeps the unreviewed reset trigger in English");
+                Check(full.Find("STAT_RESET").Fingerprint == bundled.Find("STAT_RESET").Fingerprint &&
+                    reset.Description == resetHelp.Description,
+                    "the complete official source produces the same timestamp explanation");
             }
 
             foreach (var key in scope.Family == "Rover" ? new[] { flightCount } : new[] { flightCount, flightTime })
@@ -3158,7 +3175,8 @@ internal static class Program
         var scheduler = catalog.Present(snapshot, "SCHED_DEBUG", true);
         Check(scheduler.SearchText.Contains("调度器调试消息") && scheduler.Options == catalog.Present(snapshot, "SCHED_DEBUG", false).Options,
             "Tracker scheduler reuses reviewed search text while preserving the official options");
-        Check(snapshot.Find("STAT_RESET") == null, "the reset trigger remains outside this slice");
+        Check(catalog.Present(snapshot, "STAT_RESET", true).SearchText.Contains("官方元数据将此参数标记为只读"),
+            "the statistics reset timestamp retains its read-only metadata");
         Check(store.Bundled(Context("Tracker", "4.7.99")) == null, "next Tracker release cannot inherit this subset");
         var custom = store.Bundled(Context("Tracker", release, "deadbeef0123456789"));
         Check(!custom.MatchesReportedBuild && catalog.Present(custom, "STAT_BOOTCNT", true) == null,
@@ -3692,14 +3710,18 @@ internal static class Program
         var rawTracker = File.ReadAllBytes(Path.Combine(sourceDirectory, "Tracker-4.5.0.xml"));
         var originalRover = ParameterDescriptionSnapshot.Parse(rawRover, rover, bundledGitSha: "53ad2c2a2c7e7ae220cd140013510459c4c2e6a4");
         var originalTracker = ParameterDescriptionSnapshot.Parse(rawTracker, tracker, bundledGitSha: "7bd5243607bc36d6e843e5285c879a7990fd48c1");
-        foreach (var held in new[] { (originalRover, "STAT_RESET"), (originalTracker, "STAT_FLTTIME") })
-        {
-            var english = catalog.Present(held.Item1, held.Item2, false);
-            var fallback = catalog.Present(held.Item1, held.Item2, true);
-            Check(held.Item1.MatchesReportedBuild && fallback.Description.StartsWith(english.Description, StringComparison.Ordinal) &&
-                fallback.Description.Contains("暂无已审阅的中文说明") && fallback.Options == english.Options &&
-                fallback.Units == english.Units, held.Item2 + " retains its official English display");
-        }
+        var roverReset = catalog.Present(originalRover, "STAT_RESET", true);
+        Check(originalRover.MatchesReportedBuild &&
+            roverReset.Description.StartsWith(originalRover.Find("STAT_RESET").English, StringComparison.Ordinal) &&
+            roverReset.SearchText.Contains("此值与内部缓存的复位值不同时也会复位") && roverReset.Units == "s",
+            "the older Rover statistics note states the original timestamp and change-or-zero condition");
+        var trackerEnglish = catalog.Present(originalTracker, "STAT_FLTTIME", false);
+        var trackerFallback = catalog.Present(originalTracker, "STAT_FLTTIME", true);
+        Check(originalTracker.MatchesReportedBuild &&
+            trackerFallback.Description.StartsWith(trackerEnglish.Description, StringComparison.Ordinal) &&
+            trackerFallback.Description.Contains("暂无已审阅的中文说明") &&
+            trackerFallback.Options == trackerEnglish.Options && trackerFallback.Units == trackerEnglish.Units,
+            "Tracker flight time retains its official English display");
 
         var changedXml = ParameterDescriptionSnapshot.ReadXml(rawRover);
         var field = changedXml.Descendants("param").Single(p => (string)p.Attribute("name") == groundPressure)
@@ -3736,15 +3758,16 @@ internal static class Program
         const string pressureKey = "BARO1_GND_PRESS";
         var pressure = catalog.Present(snapshot, pressureKey, true);
         Check(pressure.Units == "Pa" && pressure.Options == "", "calibrated ground pressure retains its official unit and options");
-        Check(snapshot.Find("STAT_RESET") == null && store.Bundled(Context("Copter", "4.4.99")) == null,
-            "the partial metadata only publishes reviewed records from an exact release");
+        var bundledReset = catalog.Present(snapshot, "STAT_RESET", true);
+        Check(bundledReset.SearchText.Contains("上次复位的时刻") && store.Bundled(Context("Copter", "4.4.99")) == null,
+            "the partial metadata publishes the reviewed statistics note for the exact release");
 
         if (sourceDirectory == null) return;
         var original = File.ReadAllBytes(Path.Combine(sourceDirectory, "Rover-4.7.1.xml"));
         var official = ParameterDescriptionSnapshot.Parse(original, rover);
         var reset = catalog.Present(official, "STAT_RESET", true);
-        Check(official.MatchesReportedBuild && reset.Description.StartsWith(official.Find("STAT_RESET").English, StringComparison.Ordinal) &&
-            reset.Description.Contains("暂无已审阅的中文说明"), "the statistics reset record remains English");
+        Check(official.MatchesReportedBuild && official.Find("STAT_RESET").Fingerprint == snapshot.Find("STAT_RESET").Fingerprint &&
+            reset.Description == bundledReset.Description, "the exact official source matches the embedded statistics note");
 
         var variant = ParameterDescriptionSnapshot.ReadXml(original);
         variant.Descendants("param").Single(p => (string)p.Attribute("name") == pressureKey)
@@ -5657,99 +5680,99 @@ internal static class Program
             ["Plane-4.3.4"] = 30,
             ["Plane-4.3.5"] = 30,
             ["Plane-4.3.7"] = 30,
-            ["Copter-4.4.0"] = 3342,
-            ["Copter-4.4.1"] = 3342,
-            ["Copter-4.4.2"] = 3342,
-            ["Copter-4.4.3"] = 3342,
-            ["Plane-4.4.0"] = 3403,
-            ["Plane-4.4.1"] = 3403,
-            ["Plane-4.4.2"] = 3403,
-            ["Plane-4.4.3"] = 3403,
-            ["Rover-4.7.1"] = 4914,
+            ["Copter-4.4.0"] = 3351,
+            ["Copter-4.4.1"] = 3351,
+            ["Copter-4.4.2"] = 3351,
+            ["Copter-4.4.3"] = 3351,
+            ["Plane-4.4.0"] = 3412,
+            ["Plane-4.4.1"] = 3412,
+            ["Plane-4.4.2"] = 3412,
+            ["Plane-4.4.3"] = 3412,
+            ["Rover-4.7.1"] = 4923,
             ["Sub-4.0.0"] = 32,
             ["Sub-4.0.1"] = 32,
             ["Sub-4.0.2"] = 32,
-            ["Copter-4.6.0"] = 4423,
-            ["Copter-4.6.1"] = 4432,
-            ["Copter-4.6.2"] = 4432,
-            ["Plane-4.6.0"] = 4523,
-            ["Plane-4.6.1"] = 4534,
-            ["Plane-4.6.2"] = 4542,
-            ["Rover-4.6.0"] = 4246,
-            ["Rover-4.6.1"] = 4246,
-            ["Rover-4.6.2"] = 4238,
-            ["Tracker-4.6.0"] = 2437,
-            ["Tracker-4.6.1"] = 2437,
-            ["Tracker-4.6.2"] = 2437,
-            ["Copter-4.5.0"] = 4078,
-            ["Copter-4.5.1"] = 4088,
-            ["Copter-4.5.2"] = 4091,
-            ["Copter-4.5.3"] = 4092,
-            ["Copter-4.5.4"] = 4092,
-            ["Copter-4.5.5"] = 4158,
-            ["Plane-4.5.0"] = 4171,
-            ["Plane-4.5.1"] = 4183,
-            ["Plane-4.5.2"] = 4186,
-            ["Plane-4.5.3"] = 4186,
-            ["Plane-4.5.4"] = 4186,
-            ["Plane-4.5.5"] = 4252,
-            ["Rover-4.5.0"] = 3893,
-            ["Rover-4.5.1"] = 3903,
-            ["Rover-4.5.2"] = 3906,
-            ["Rover-4.5.3"] = 3907,
-            ["Rover-4.5.4"] = 3907,
-            ["Rover-4.5.5"] = 3973,
-            ["Sub-4.5.1"] = 2874,
-            ["Sub-4.5.3"] = 2874,
-            ["Tracker-4.5.0"] = 2225,
-            ["Tracker-4.5.1"] = 2225,
-            ["Tracker-4.5.2"] = 2225,
-            ["Tracker-4.5.3"] = 2225,
-            ["Tracker-4.5.4"] = 2225,
-            ["Tracker-4.5.5"] = 2225,
-            ["Copter-4.7.0"] = 5151,
-            ["Plane-4.7.0"] = 5221,
-            ["Rover-4.7.0"] = 4921,
-            ["Sub-4.7.0"] = 4874,
-            ["Tracker-4.7.0"] = 3100,
-            ["Copter-4.5.6"] = 4157,
-            ["Plane-4.5.6"] = 4251,
-            ["Rover-4.5.6"] = 3972,
-            ["Tracker-4.5.6"] = 2225,
-            ["Copter-4.5.7"] = 4211,
-            ["Copter-4.6.3"] = 4485,
-            ["Copter-4.7.1"] = 5187,
-            ["Plane-4.5.7"] = 4298,
-            ["Plane-4.6.3"] = 4587,
-            ["Plane-4.7.1"] = 5270,
-            ["Sub-4.7.1"] = 4899,
-            ["Rover-4.6.3"] = 4300,
-            ["Tracker-4.7.1"] = 3141,
-            ["Copter-4.7.2"] = 5187,
-            ["Plane-4.7.2"] = 5277,
-            ["Copter-4.7.3"] = 5217,
-            ["Plane-4.7.3"] = 5277,
-            ["Copter-4.4.4"] = 3381,
+            ["Copter-4.6.0"] = 4432,
+            ["Copter-4.6.1"] = 4441,
+            ["Copter-4.6.2"] = 4441,
+            ["Plane-4.6.0"] = 4532,
+            ["Plane-4.6.1"] = 4543,
+            ["Plane-4.6.2"] = 4551,
+            ["Rover-4.6.0"] = 4255,
+            ["Rover-4.6.1"] = 4255,
+            ["Rover-4.6.2"] = 4247,
+            ["Tracker-4.6.0"] = 2446,
+            ["Tracker-4.6.1"] = 2446,
+            ["Tracker-4.6.2"] = 2446,
+            ["Copter-4.5.0"] = 4087,
+            ["Copter-4.5.1"] = 4097,
+            ["Copter-4.5.2"] = 4100,
+            ["Copter-4.5.3"] = 4101,
+            ["Copter-4.5.4"] = 4101,
+            ["Copter-4.5.5"] = 4167,
+            ["Plane-4.5.0"] = 4180,
+            ["Plane-4.5.1"] = 4192,
+            ["Plane-4.5.2"] = 4195,
+            ["Plane-4.5.3"] = 4195,
+            ["Plane-4.5.4"] = 4195,
+            ["Plane-4.5.5"] = 4261,
+            ["Rover-4.5.0"] = 3902,
+            ["Rover-4.5.1"] = 3912,
+            ["Rover-4.5.2"] = 3915,
+            ["Rover-4.5.3"] = 3916,
+            ["Rover-4.5.4"] = 3916,
+            ["Rover-4.5.5"] = 3982,
+            ["Sub-4.5.1"] = 2883,
+            ["Sub-4.5.3"] = 2883,
+            ["Tracker-4.5.0"] = 2234,
+            ["Tracker-4.5.1"] = 2234,
+            ["Tracker-4.5.2"] = 2234,
+            ["Tracker-4.5.3"] = 2234,
+            ["Tracker-4.5.4"] = 2234,
+            ["Tracker-4.5.5"] = 2234,
+            ["Copter-4.7.0"] = 5160,
+            ["Plane-4.7.0"] = 5230,
+            ["Rover-4.7.0"] = 4930,
+            ["Sub-4.7.0"] = 4883,
+            ["Tracker-4.7.0"] = 3109,
+            ["Copter-4.5.6"] = 4166,
+            ["Plane-4.5.6"] = 4260,
+            ["Rover-4.5.6"] = 3981,
+            ["Tracker-4.5.6"] = 2234,
+            ["Copter-4.5.7"] = 4220,
+            ["Copter-4.6.3"] = 4494,
+            ["Copter-4.7.1"] = 5196,
+            ["Plane-4.5.7"] = 4307,
+            ["Plane-4.6.3"] = 4596,
+            ["Plane-4.7.1"] = 5279,
+            ["Sub-4.7.1"] = 4908,
+            ["Rover-4.6.3"] = 4309,
+            ["Tracker-4.7.1"] = 3150,
+            ["Copter-4.7.2"] = 5196,
+            ["Plane-4.7.2"] = 5286,
+            ["Copter-4.7.3"] = 5226,
+            ["Plane-4.7.3"] = 5286,
+            ["Copter-4.4.4"] = 3390,
             ["Copter-4.3.8"] = 3089,
             ["Copter-4.2.4"] = 2904,
             ["Copter-4.1.6"] = 2765,
-            ["Plane-4.4.4"] = 3438,
+            ["Plane-4.4.4"] = 3447,
             ["Plane-4.3.8"] = 3164,
             ["Plane-4.1.7"] = 2894,
-            ["Rover-4.7.2"] = 4989,
-            ["Rover-4.7.3"] = 4989,
-            ["Rover-4.5.7"] = 4025,
-            ["Rover-4.4.0"] = 3199,
+            ["Rover-4.7.2"] = 4998,
+            ["Rover-4.7.3"] = 4998,
+            ["Rover-4.5.7"] = 4034,
+            ["Rover-4.4.0"] = 3208,
             ["Rover-4.2.3"] = 2707,
             ["Rover-4.1.5"] = 2609,
-            ["Sub-4.7.2"] = 4902,
-            ["Sub-4.7.3"] = 4930,
+            ["Sub-4.7.2"] = 4911,
+            ["Sub-4.7.3"] = 4939,
             ["Sub-4.1.2"] = 1662,
             ["Sub-4.0.3"] = 1307,
-            ["Tracker-4.7.2"] = 3149,
-            ["Tracker-4.7.3"] = 3141,
-            ["Tracker-4.6.3"] = 2476,
-            ["Tracker-4.5.7"] = 2240
+            ["Tracker-4.7.2"] = 3158,
+            ["Tracker-4.7.3"] = 3150,
+            ["Tracker-4.6.3"] = 2485,
+            ["Tracker-4.5.7"] = 2249
         };
         Check(releases.Length == expectedCounts.Count, "pinned release subsets");
         await CheckReconstructed(allReleases.Where(r => (string)r.Attribute("sourceKind") == "reconstructed").ToArray(),
@@ -5884,8 +5907,11 @@ internal static class Program
             Check(catalog.Chinese(scope, filter.Name, "Description", null, filter.English,
                 out bool insPending, "changed-filter-increment") == null && insPending,
                 "changed inertial sensor metadata keeps English");
-            Check(metadata.Find("INS4_USE") == null && metadata.Find("INS_LOG_BAT_MASK")?.Bits.Count == 3,
-                "inconsistent IMU indices stay outside while restored logging keeps its published bits");
+            var fifthImu = catalog.Present(metadata, "INS5_POS_Z", true);
+            Check(fifthImu.Description.Contains("first IMU") && fifthImu.SearchText.Contains("第五个 IMU") &&
+                fifthImu.SearchText.Contains("原点下方") && fifthImu.Units == "m" && fifthImu.Options == "-5 5" &&
+                metadata.Find("INS_LOG_BAT_MASK")?.Bits.Count == 3,
+                "the fifth IMU correction preserves the vertical axis and original range while logging keeps its published bits");
         }
         foreach (var scope in new[] { Context("Rover", "4.7.2", "fb773567"), Context("Tracker", "4.7.1", "dbe79216") })
         {
@@ -6136,7 +6162,8 @@ internal static class Program
         var offlineSub = bundled.Bundled(sub);
         Check(offlineSub.SourceSha256 == "c543ae155e6c48c98ca6f5fc803c7ce9b6161780fc79aa9e35e8c808891bb5ba",
             "Sub bundled source SHA is the original release XML digest");
-        Check(offlineSub.Find("STAT_RESET") == null, "the writable reset trigger is intentionally outside this statistics slice");
+        Check(catalog.Present(offlineSub, "STAT_RESET", true).SearchText.Contains("上次复位的时刻"),
+            "Sub includes the exact statistics reset timestamp explanation");
         Check(catalog.Present(offlineSub, "STAT_BOOTCNT", true).SearchText.Contains("启动次数"), "Sub Chinese searchable before display");
         Check(bundled.Bundled(Context("Sub", "4.7.99")) == null, "another Sub release cannot inherit the bundled statistics");
         bool subPending;
