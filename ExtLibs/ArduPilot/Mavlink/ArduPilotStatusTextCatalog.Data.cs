@@ -253,6 +253,12 @@ namespace MissionPlanner
             var builds74 = new[] { 85, 86, 152 };
             var builds75 = new[] { 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84 };
             var builds76 = new[] { 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 152 };
+            var builds77 = new[] { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158 };
+            var builds78 = new[] { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 160, 161, 162, 163 };
+            var builds79 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154 };
+            var builds80 = new[] { 151, 156 };
+            var builds81 = new[] { 153, 157 };
+            var builds82 = new[] { 155, 158 };
             return new[]
             {
                 new[]
@@ -496,6 +502,22 @@ namespace MissionPlanner
                     new StatusRule("Arm:\\ RC\\ calibrating", "Arm: RC calibrating", builds51),
                     new StatusRule("Arm:\\ RC((?:[1-9]|[12][0-9]|3[0-2]))_MAX\\ is\\ less\\ than\\ RC(\\1)_TRIM", "Arm: RC{0}_MAX is less than RC{1}_TRIM", builds37),
                     new StatusRule("Arm:\\ RC((?:[1-9]|[12][0-9]|3[0-2]))_MIN\\ is\\ greater\\ than\\ RC(\\1)_TRIM", "Arm: RC{0}_MIN is greater than RC{1}_TRIM", builds37),
+                    new StatusRule("Arm:\\ Failed\\ to\\ open\\ fence\\ storage", "Arm: Failed to open fence storage", builds79),
+                    new StatusRule("Arm:\\ No\\ SD\\ card", "Arm: No SD card", builds51),
+                    new StatusRule("Arm:\\ Downloading\\ logs", "Arm: Downloading logs", builds51),
+                    new StatusRule("Arm:\\ Param\\ storage\\ failed", "Arm: Param storage failed", builds51),
+                    new StatusRule("Arm:\\ parameter\\ storage\\ full", "Arm: parameter storage full", builds51),
+                    new StatusRule("Arm:\\ Failed\\ to\\ open\\ APM/mission\\.stg", "Arm: Failed to open APM/mission.stg", builds58),
+                    new StatusRule("Arm:\\ Failed\\ to\\ open\\ mission\\.stg", "Arm: Failed to open mission.stg", builds58),
+                    new StatusRule("Arm:\\ Logging\\ failed", "Arm: Logging failed", builds80, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Arm:\\ No\\ SD\\ card", "Arm: No SD card", builds80, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Arm:\\ Downloading\\ logs", "Arm: Downloading logs", builds80, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Arm:\\ Logging\\ failed", "Arm: Logging failed", builds81, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Arm:\\ No\\ SD\\ card", "Arm: No SD card", builds81, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Arm:\\ Downloading\\ logs", "Arm: Downloading logs", builds81, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Arm:\\ Logging\\ failed", "Arm: Logging failed", builds82, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Arm:\\ No\\ SD\\ card", "Arm: No SD card", builds82, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Arm:\\ Downloading\\ logs", "Arm: Downloading logs", builds82, MAVLink.MAV_TYPE.GROUND_ROVER),
                 },
                 new[]
                 {
@@ -937,6 +959,7 @@ namespace MissionPlanner
                     new StatusRule("Radio\\ Failsafe\\ \\-\\ Continuing\\ Auto", "Radio Failsafe - Continuing Auto", builds72),
                     new StatusRule("Radio\\ Failsafe\\ \\-\\ Continuing\\ Landing", "Radio Failsafe - Continuing Landing", builds72),
                     new StatusRule("Radio\\ Failsafe\\ \\-\\ Disarming", "Radio Failsafe - Disarming", builds72),
+                    new StatusRule("Mount:\\ Topotek\\ SD\\ card\\ error", "Mount: Topotek SD card error", builds55),
                 },
                 new[]
                 {
@@ -946,6 +969,7 @@ namespace MissionPlanner
                     new StatusRule("Ignoring\\ invalid\\ START_LATITUDE\\ or\\ START_LONGITUDE\\ parameter", "Ignoring invalid START_LATITUDE or START_LONGITUDE parameter", builds45),
                     new StatusRule("Parachute\\ already\\ released", "Parachute already released", builds18),
                     new StatusRule("Parachute\\ not\\ enabled", "Parachute not enabled", builds18),
+                    new StatusRule("Saved\\ crash_dump\\.bin", "Saved crash_dump.bin", builds77),
                 },
                 new[]
                 {
@@ -998,6 +1022,10 @@ namespace MissionPlanner
                     new StatusRule("Torqeedo:\\ OK", "Torqeedo: OK", builds48),
                     new StatusRule("Radio\\ Failsafe\\ Cleared", "Radio Failsafe Cleared", builds73),
                     new StatusRule("GCS\\ Failsafe\\ Cleared", "GCS Failsafe Cleared", builds73),
+                    new StatusRule("Chip\\ erase\\ complete", "Chip erase complete", builds66),
+                    new StatusRule("Chip\\ erase\\ started", "Chip erase started", builds66),
+                    new StatusRule("Forcing\\ logging\\ for\\ watchdog\\ reset", "Forcing logging for watchdog reset", builds77),
+                    new StatusRule("GPS\\ ([12]):\\ SBF\\ is\\ not\\ currently\\ logging", "GPS {0}: SBF is not currently logging", builds78),
                 },
                 System.Array.Empty<StatusRule>(),
             };
