@@ -3442,6 +3442,213 @@ namespace MissionPlannerTests.Utilities
 
         [TestMethod]
         [DoNotParallelize]
+        public void Px4BatterySpeechKeepsTheWireTextsAndSeveritiesOfEachPinnedBuild()
+        {
+            var builds = new[]
+            {
+                (0x010e00ffu, 0xb8c541dd72000000UL), (0x010e01ffu, 0xbeb834af2b000000UL),
+                (0x010e02ffu, 0x9687324778000000UL), (0x010e03ffu, 0x1dacb4cdef000000UL),
+                (0x010e04ffu, 0x1555f2bd22000000UL), (0x010f00ffu, 0x30e763b678000000UL),
+                (0x010f01ffu, 0x93eef0c787000000UL), (0x010f02ffu, 0x4817c0618a000000UL),
+                (0x010f03ffu, 0x8017135965000000UL), (0x010f04ffu, 0x99c40407ff000000UL),
+                (0x011000ffu, 0x6ea3539157000000UL), (0x011001ffu, 0x94cb201279000000UL),
+                (0x011001c0u, 0x94cb201279000000UL), (0x011002ffu, 0x54f0455ffc000000UL),
+                (0x011100ffu, 0xd6f12ad1c4000000UL), (0x011200ffu, 0x935addf1d6000000UL),
+            };
+            var sharedFaults = new[]
+            {
+                ("under voltage", "欠压"), ("over voltage", "过压"), ("cell fault", "电芯故障"),
+                ("over current", "过流"), ("under temperature", "温度过低"), ("voltage mismatch", "电压不匹配"),
+                ("incompatible firmware", "固件不兼容"), ("incompatible model", "型号不兼容"),
+                ("hardware fault", "硬件故障"),
+            };
+            var speaker = new SpeechQueue();
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var previousSettings = Settings.config;
+            try
+            {
+                MAVLinkInterface.Speech = speaker;
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                Settings.Instance["speechenable"] = "True";
+                Settings.Instance["severity"] = "4";
+                foreach (var (version, hash) in builds)
+                foreach (var vehicle in new[] { MAV_TYPE.FIXED_WING, MAV_TYPE.QUADROTOR })
+                {
+                    var notices = new List<(string Raw, MAV_SEVERITY Severity, string Chinese)>
+                    {
+                        ("Preflight Fail: Battery unhealthy", MAV_SEVERITY.CRITICAL, "预检失败：电池状态异常"),
+                    };
+                    bool hasBatteryModes = version < 0x01100000;
+                    bool hasFourBatteries = version < 0x01110000;
+                    if (hasBatteryModes)
+                    {
+                        notices.Add(version < 0x010f0000
+                            ? ("Preflight Fail: low battery\t", MAV_SEVERITY.EMERGENCY, "预检失败：电池电量低")
+                            : ("Low battery level\t", MAV_SEVERITY.EMERGENCY, "电池电量低"));
+                    }
+                    else
+                    {
+                        var severity = hasFourBatteries ? MAV_SEVERITY.EMERGENCY : MAV_SEVERITY.CRITICAL;
+                        notices.Add(("Low battery\t", severity, "电池电量低"));
+                        notices.Add(("Critical battery\t", severity, "电池电量极低"));
+                        notices.Add(("Emergency battery level\t", MAV_SEVERITY.EMERGENCY, "电池电量已达到紧急水平"));
+                    }
+
+                    var faults = hasBatteryModes
+                        ? sharedFaults.Concat(new[] { ("critical temperature", "温度达到临界值"), ("near temperature limit", "温度接近上限") })
+                        : sharedFaults.Concat(new[] { ("over temperature", "温度过高"), ("failed to arm", "解锁失败") });
+                    for (int battery = 1; battery <= (hasFourBatteries ? 4 : 3); battery++)
+                    {
+                        notices.Add(($"Battery {battery} disconnected\t", MAV_SEVERITY.CRITICAL, $"{battery} 号电池已断开"));
+                        if (hasBatteryModes)
+                        {
+                            notices.Add(($"Battery {battery} is in auto discharging mode!\t", MAV_SEVERITY.CRITICAL,
+                                $"{battery} 号电池处于自动放电模式！"));
+                            notices.Add(($"Battery {battery} is in hot-swap mode!\t", MAV_SEVERITY.CRITICAL,
+                                $"{battery} 号电池处于热插拔模式！"));
+                            notices.Add(($"Battery {battery} is in unknown mode!\t", MAV_SEVERITY.CRITICAL,
+                                $"{battery} 号电池处于未知模式！"));
+                        }
+                        else
+                        {
+                            notices.Add(($"Battery {battery} missing\t", MAV_SEVERITY.CRITICAL, $"未检测到 {battery} 号电池"));
+                        }
+
+                        foreach (var (reason, chinese) in faults)
+                        {
+                            notices.Add(($"Battery {battery}: {reason}.  \t", MAV_SEVERITY.EMERGENCY, $"{battery} 号电池：{chinese}"));
+                            notices.Add(($"Battery {battery}: {reason}. Land now! \t", MAV_SEVERITY.EMERGENCY,
+                                $"{battery} 号电池：{chinese}。请立即着陆"));
+                        }
+                    }
+
+                    speaker.Accepted.Clear();
+                    using (var replay = new Replay())
+                    {
+                        replay.Receiver.sysidcurrent = 1;
+                        replay.Receiver.compidcurrent = 1;
+                        replay.Prove(vehicle: vehicle, version: version, hash: BitConverter.GetBytes(hash));
+                        foreach (var notice in notices)
+                        {
+                            int previousCount = speaker.Accepted.Count;
+                            replay.Status(notice.Raw, notice.Severity, (ushort)(previousCount + 1));
+                            Assert.AreEqual(previousCount + 1, speaker.Accepted.Count);
+                            Assert.AreEqual(notice.Chinese, speaker.Accepted.Last(),
+                                $"{version:X8}/{vehicle}: {notice.Raw} ({notice.Severity})");
+                        }
+
+                        var rows = replay.Receiver.MAV.cs.messages;
+                        CollectionAssert.AreEqual(notices.Select(n => (n.Raw, (byte)n.Severity)).ToArray(),
+                            rows.Select(row => (row.message, row.severity)).ToArray());
+                    }
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                Settings.config = previousSettings;
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void Px4BatterySpeechKeepsFallbackAndUsesTheExistingAlertQueue()
+        {
+            const string raw = "Preflight Fail: low battery\t";
+            const string translated = "预检失败：电池电量低";
+            var hash = new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 };
+            var speaker = new SpeechQueue();
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var previousSettings = Settings.config;
+            var speakHighMessage = typeof(CurrentState).GetMethod("SpeakHighMessageIfChanged",
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            try
+            {
+                MAVLinkInterface.Speech = speaker;
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                Settings.Instance["speechenable"] = "True";
+                Settings.Instance["severity"] = "4";
+                using (var replay = new Replay())
+                {
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Status(raw, MAV_SEVERITY.EMERGENCY, 1);
+                    replay.Prove(version: 0x010e00ff, hash: hash);
+                    replay.Status(raw, MAV_SEVERITY.EMERGENCY, 2);
+                    var state = replay.Receiver.MAV.cs;
+                    Assert.AreEqual(raw.TrimEnd('\t'), state.messageHigh);
+                    Assert.AreEqual(state.messageHigh, state.messageHighDisplay);
+                    Assert.AreEqual(state.messageHigh, speakHighMessage.Invoke(state, new object[] { speaker, "" }));
+
+                    replay.Status(raw, MAV_SEVERITY.CRITICAL, 3);
+                    replay.Status(raw.TrimEnd('\t'), MAV_SEVERITY.EMERGENCY, 4);
+                    replay.Status(raw + "\0other", MAV_SEVERITY.EMERGENCY, 5);
+                    replay.Status(raw, MAV_SEVERITY.EMERGENCY, 6, sequence: 1);
+                    replay.Status(raw, MAV_SEVERITY.EMERGENCY, 7, component: 2);
+                    replay.Status(raw, MAV_SEVERITY.EMERGENCY, 8, system: 2);
+
+                    Settings.Instance["speechenable"] = "False";
+                    replay.Status(raw, MAV_SEVERITY.EMERGENCY, 9);
+                    Settings.Instance["speechenable"] = "True";
+                    Settings.Instance["severity"] = "1";
+                    replay.Status("Battery 2 disconnected\t", MAV_SEVERITY.CRITICAL, 10);
+                    Settings.Instance["severity"] = "4";
+
+                    foreach (var culture in new[] { "zh-Hans", "en-US" })
+                    {
+                        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+                        replay.Status(raw, MAV_SEVERITY.EMERGENCY, 11);
+                    }
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+
+                    var changedHash = (byte[])hash.Clone();
+                    changedHash[0] = 1;
+                    replay.Prove(version: 0x010e00ff, hash: changedHash);
+                    replay.Status(raw, MAV_SEVERITY.EMERGENCY, 12);
+
+                    CollectionAssert.AreEqual(new[]
+                    {
+                        raw, translated, raw, raw.TrimEnd('\t'), raw, raw, raw, raw, raw, raw
+                    }, speaker.Accepted);
+                }
+
+                using (var replay = new Replay(mavlink1: true))
+                {
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove(version: 0x010e00ff, hash: hash);
+                    replay.Status(raw, MAV_SEVERITY.EMERGENCY, 0);
+                    Assert.AreEqual(translated, speaker.Accepted.Last());
+                }
+
+                using (var replay = new Replay())
+                {
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove();
+                    foreach (var (message, severity) in new[]
+                    {
+                        ("Battery 4 disconnected\t", MAV_SEVERITY.CRITICAL),
+                        ("Battery 1 is in hot-swap mode!\t", MAV_SEVERITY.CRITICAL),
+                        ("Battery 1: near temperature limit.  \t", MAV_SEVERITY.EMERGENCY),
+                        ("Battery 1: over current. Reduce throttle \t", MAV_SEVERITY.EMERGENCY),
+                        ("Low battery\t", MAV_SEVERITY.EMERGENCY),
+                    })
+                    {
+                        replay.Status(message, severity, 1);
+                        Assert.AreEqual(message, speaker.Accepted.Last());
+                    }
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                Settings.config = previousSettings;
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
         public void Px4GnssSpeechReplayHonorsSeverityAndSharesTheHudAlert()
         {
             var speaker = new SpeechQueue();
