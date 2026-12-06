@@ -246,6 +246,58 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        [DoNotParallelize]
+        public void WindLiveEventSpeechPreservesWarningAndDecodedSpeedWithExactFirmware()
+        {
+            const uint highWind = 0x015761f0;
+            const uint general = 0x163206c6;
+            const uint type4 = 0xf3e97021;
+            const string expected = "检测到强风（12.5 m/s），建议着陆";
+            const BindingFlags members = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic;
+            var assembly = typeof(MAVLinkInterface).Assembly;
+            var catalogType = assembly.GetType("MissionPlanner.Px4EventCatalog", throwOnError: true);
+            var translate = assembly.GetType("MissionPlanner.Px4EventSpeech", throwOnError: true)
+                .GetMethod("Translate", members);
+            var constructor = catalogType.GetConstructor(members, null, new[] { typeof(uint), typeof(uint) }, null);
+            var entries = catalogType.GetField("events", members);
+            var origin = (0x010f00ffu, "00-00-00-78-B6-63-E7-30");
+            var originalCulture = CultureInfo.CurrentUICulture;
+            try
+            {
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+                Assert.AreEqual(expected, Spoken(origin, general, type4, MAV_SEVERITY.WARNING, 12.5f));
+                Assert.IsNull(Spoken(origin, general, type4, MAV_SEVERITY.ERROR, 12.5f));
+                Assert.IsNull(Spoken(origin, general, type4, MAV_SEVERITY.INFO, 12.5f));
+                Assert.IsNull(Spoken(origin, general, type4, MAV_SEVERITY.WARNING, -12.5f));
+                Assert.IsNull(Spoken(origin, general, type4, MAV_SEVERITY.WARNING, float.NaN));
+                Assert.IsNull(Spoken(origin, general, type4 ^ 1, MAV_SEVERITY.WARNING, 12.5f));
+                Assert.IsNull(Spoken((0x011002ffu, "00-00-00-FC-5F-45-F0-54"),
+                    general, type4, MAV_SEVERITY.WARNING, 12.5f));
+                Assert.IsNull(Spoken((origin.Item1, "00-00-00-FC-5F-45-F0-54"),
+                    general, type4, MAV_SEVERITY.WARNING, 12.5f));
+            }
+            finally
+            {
+                CultureInfo.CurrentUICulture = originalCulture;
+            }
+
+            string Spoken((uint, string) build, uint manifest, uint catalogCrc, MAV_SEVERITY severity, float speed)
+            {
+                var catalog = constructor.Invoke(new object[] { manifest, catalogCrc });
+                var catalogEntries = (System.Collections.IDictionary)entries.GetValue(catalog);
+                catalogEntries[highWind] = ("default", "check_high_wind_warning",
+                    "High wind speed detected ({1:.1m/s}), landing advised",
+                    new Newtonsoft.Json.Linq.JArray(new Newtonsoft.Json.Linq.JObject { ["type"] = "float" }), "px4");
+                var arguments = new byte[40];
+                BitConverter.GetBytes(speed).CopyTo(arguments, 0);
+                return (string)translate.Invoke(null, new object[] { build, catalog, new mavlink_event_t
+                {
+                    id = highWind, log_levels = (byte)severity, arguments = arguments,
+                } });
+            }
+        }
+
+        [TestMethod]
         public void LiveGapWaitsForTheSourceAcrossWrapAndSkipsAnUnavailableEvent()
         {
             using (var link = new Link())
