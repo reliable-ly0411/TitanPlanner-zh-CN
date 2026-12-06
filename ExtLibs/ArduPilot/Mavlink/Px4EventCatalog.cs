@@ -14,7 +14,7 @@ using SharpCompress.Compressors.Xz;
 
 namespace MissionPlanner
 {
-    // Files come from the local firmware build or an export of the same component's ROMFS.
+    // Replay can use a verified companion archive alongside its recorded General manifest.
     // Never interpret a recorded URI as a local path or fetch it during replay.
     internal sealed class Px4EventCatalog
     {
@@ -22,6 +22,14 @@ namespace MissionPlanner
         internal const string EventsFile = "etc/extras/all_events.json.xz";
         internal const string ComponentUri = "mftp://" + GeneralFile;
         private const string EventsUri = "mftp://" + EventsFile;
+        private static readonly Dictionary<(uint General, uint Type4), string> ExternalEventSidecars =
+            new Dictionary<(uint General, uint Type4), string>
+        {
+            [(0xd9096943, 0x80605f7f)] =
+                "https://px4-travis.s3.amazonaws.com/Firmware/v1.15.0/px4_fmu-v2_rover/all_events.json.xz",
+            [(0x87ac61c7, 0xd649ce7d)] =
+                "https://px4-travis.s3.amazonaws.com/Firmware/main/holybro_kakuteh7-wing_default/all_events.json.xz",
+        };
         internal const int MaxArchiveSize = 2 * 1024 * 1024;
         private static readonly object CacheLock = new object();
         private const int MaxJsonSize = 4 * 1024 * 1024;
@@ -49,7 +57,7 @@ namespace MissionPlanner
                 return null;
 
             return Load(() => ReadArchive(logPath + ".px4-component.json.xz"),
-                () => ReadArchive(logPath + ".px4-events.json.xz"));
+                () => ReadArchive(logPath + ".px4-events.json.xz"), allowExternalSidecar: true);
         }
 
         internal static Px4EventCatalog OpenCached(uint crc)
@@ -103,7 +111,7 @@ namespace MissionPlanner
                 () => ReadArchive(path + ".px4-events.json.xz"), crc);
 
         private static Px4EventCatalog Load(Func<byte[]> readGeneral, Func<byte[]> readEvents,
-            uint? expectedCrc = null)
+            uint? expectedCrc = null, bool allowExternalSidecar = false)
         {
             try
             {
@@ -119,8 +127,14 @@ namespace MissionPlanner
                 if ((int?)manifest["version"] != 1 || !(manifest["metadataTypes"] is JArray types))
                     return null;
                 var entry = types.OfType<JObject>().SingleOrDefault(item => (int?)item["type"] == 4);
-                if (entry == null || (string)entry["uri"] != EventsUri ||
+                if (entry == null ||
                     !uint.TryParse((string)entry["fileCrc"], NumberStyles.None, Invariant, out var catalogCrc))
+                    return null;
+
+                string uri = (string)entry["uri"];
+                if (uri != EventsUri &&
+                    (!allowExternalSidecar || !ExternalEventSidecars.TryGetValue((crc, catalogCrc), out var externalUri) ||
+                     uri != externalUri))
                     return null;
 
                 var bytes = readEvents();
