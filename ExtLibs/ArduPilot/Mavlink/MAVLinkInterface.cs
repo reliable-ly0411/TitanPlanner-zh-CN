@@ -5791,9 +5791,9 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 }
                 if (voiceSuffix == null && verifiedCompleteMessage && displayPrimary && sourcePacket != null)
                 {
-                    var batterySpeech = displayGeneration.TranslatePx4BatterySpeech(messages, sourceText, logdata);
-                    if (batterySpeech != null)
-                        voiceSuffix = VerifiedSuffix(batterySpeech);
+                    var healthSpeech = displayGeneration.TranslatePx4HealthSpeech(messages, sourceText, logdata);
+                    if (healthSpeech != null)
+                        voiceSuffix = VerifiedSuffix(healthSpeech);
                 }
                 speechAlert = new FirmwareSpeechAlert(() =>
                 {
