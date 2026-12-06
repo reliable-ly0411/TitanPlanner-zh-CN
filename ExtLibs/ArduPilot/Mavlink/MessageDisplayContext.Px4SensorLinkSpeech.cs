@@ -173,6 +173,17 @@ namespace MissionPlanner
                 case "Preflight Fail: Kill switch engaged":
                 case "Preflight Fail: Landing gear switch set in UP position":
                 case "Preflight Fail: RTL switch engaged":
+                // EKF2 emitted the migration notices as CRITICAL through 1.14.
+                case "Use EKF2_GPS_CTRL instead\n" when tag < 0x010f00:
+                case "GPS lon/lat is required for altitude fusion\n" when tag < 0x010f00:
+                case "Baro enabled by EKF2_HGT_REF\n" when tag < 0x010f00:
+                case "Range enabled by EKF2_HGT_REF\n" when tag < 0x010f00:
+                case "GPS enabled by EKF2_HGT_REF\n" when tag < 0x010f00:
+                case "EV vertical position enabled by EKF2_HGT_REF\n" when tag < 0x010f00:
+                case "EKF2 EV use EKF2_EV_CTRL instead of EKF2_AID_MASK\n" when tag < 0x010f00:
+                case "EKF2 IMU accel bias inhibit use EKF2_IMU_CTRL instead of EKF2_AID_MASK\n" when tag < 0x010f00:
+                case "EKF2 drag fusion use EKF2_DRAG_CTRL instead of EKF2_AID_MASK\n" when tag < 0x010f00:
+                case "EKF2 optical flow use EKF2_OF_CTRL instead of EKF2_AID_MASK\n" when tag < 0x010f00:
                     return ReviewedLiteral(raw);
             }
 
