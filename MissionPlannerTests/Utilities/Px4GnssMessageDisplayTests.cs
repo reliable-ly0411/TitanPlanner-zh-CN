@@ -4209,6 +4209,95 @@ namespace MissionPlannerTests.Utilities
 
         [TestMethod]
         [DoNotParallelize]
+        public void Px4MissionTransferSpeechKeepsNativeTimeoutAndStorageReadFormats()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const string read = "Mission storage: Unable to read from storage, type: 2\t";
+            const string readWithBytes = "Mission storage: Unable to read from storage, type: 2 bytes read: -1\t";
+            const string legacyTimeout = "Operation timeout\t";
+            const string newTimeout = "Mission sync timeout\t";
+            const string oldId = "WPM: WP CURR CMD: Error setting ID\t";
+            const string newPartner = "REJ. MIS ITEM: partner id mismatch\t";
+            const string alreadyDownloading = "Mission download request ignored, already active\t";
+            var common = new[]
+            {
+                ("Mission storage: Unable to write to microSD\t", "任务存储：无法写入 microSD 卡"),
+                ("Received unknown mission type, abort.\t", "收到未知任务类型，已中止"),
+                ("ERROR: Waypoint index exceeds list capacity\t", "错误：航点编号超出列表容量"),
+                ("ERROR: wp index out of bounds\t", "错误：航点编号越界"),
+                ("REJ. WP CMD: partner id mismatch\t", "拒绝航点命令：对端 ID 不匹配"),
+                ("WPM: WP CURR CMD: Not in list\t", "航点管理：当前航点命令指定的航点不在列表中"),
+                ("WPM: IGN WP CURR CMD: Busy\t", "航点管理：当前忙，已忽略当前航点命令"),
+                ("WPM: REJ. CMD: Req. WP was unexpected\t", "航点管理：拒绝命令，航点请求不符合当前传输状态"),
+                ("WPM: REJ. CMD: Busy\t", "航点管理：当前忙，命令被拒绝"),
+                ("WPM: REJ. CMD: partner id mismatch\t", "航点管理：对端 ID 不匹配，命令被拒绝"),
+                ("WPM: IGN MISSION_COUNT: Busy\t", "航点管理：当前忙，已忽略 MISSION_COUNT"),
+                ("IGN MISSION_ITEM: No transfer\t", "当前无传输，已忽略 MISSION_ITEM"),
+                ("IGN MISSION_ITEM: Busy\t", "当前忙，已忽略 MISSION_ITEM"),
+                ("IGN MISSION_ITEM: Invalid item\t", "任务项无效，已忽略 MISSION_ITEM"),
+                ("Unable to write on micro SD\t", "无法写入 microSD 卡"),
+                ("WPM: IGN CLEAR CMD: Busy\t", "航点管理：当前忙，已忽略清除命令"),
+            };
+            var queue = new SpeechQueue();
+            var originalSpeaker = MAVLinkInterface.Speech;
+            var originalSettings = Settings.config;
+            try
+            {
+                MAVLinkInterface.Speech = queue;
+                Settings.config = new Dictionary<string, string>(originalSettings);
+                Settings.Instance["speechenable"] = "True";
+                foreach (var (version, hash) in ModernPx4SpeechBuilds)
+                using (var replay = new Replay())
+                {
+                    Settings.Instance["severity"] = "4";
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove(vehicle: MAV_TYPE.OCTOROTOR, version: version, hash: BitConverter.GetBytes(hash));
+                    bool hasReadBytes = version < 0x010f0000;
+                    bool changedTimeout = version == 0x011200ff;
+                    ushort id = 1;
+                    foreach (var (raw, chinese) in common)
+                        Expect(raw, critical, chinese);
+                    Expect(oldId, critical, hasReadBytes ? "航点管理：设置当前航点 ID 时出错" : null);
+                    Expect(newPartner, critical, version >= 0x01100000 ? "拒绝任务项：对端 ID 不匹配" : null);
+                    Expect(legacyTimeout, critical, changedTimeout ? null : "操作超时");
+                    Expect(newTimeout, critical, changedTimeout ? "任务同步超时" : null);
+                    Expect(readWithBytes, critical, hasReadBytes ? "任务存储：无法读取，类型 2，已读取字节数 -1" : null);
+                    Expect(read, critical, hasReadBytes ? null : "任务存储：无法读取，类型 2");
+
+                    Expect(readWithBytes.Replace("-1", "32768"), critical);
+                    Expect(read.Replace("type: 2", "type: 3"), critical);
+                    Expect(common[0].Item1, MAV_SEVERITY.ERROR);
+                    int before = queue.Accepted.Count;
+                    replay.Status(readWithBytes.Substring(0, 50), critical, id++);
+                    replay.CompleteStatusText(alreadyDownloading, info, id++);
+                    Assert.AreEqual(before, queue.Accepted.Count);
+                    Settings.Instance["severity"] = "6";
+                    Expect(alreadyDownloading, info, "任务下载已在进行，已忽略本次请求");
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-Hans");
+                    Expect(common[0].Item1, critical);
+
+                    void Expect(string raw, MAV_SEVERITY level, string chinese = null)
+                    {
+                        int previous = queue.Accepted.Count;
+                        replay.CompleteStatusText(raw, level, id++);
+                        Assert.AreEqual(previous + 1, queue.Accepted.Count);
+                        Assert.AreEqual(chinese ?? raw, queue.Accepted.Last(), $"{version:X8}/{level}: {raw}");
+                        Assert.AreEqual(raw, replay.Receiver.MAV.cs.messages.Last().message);
+                        Assert.AreEqual(level, replay.Receiver.MAV.cs.messageHighSeverity);
+                    }
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = originalSpeaker;
+                Settings.config = originalSettings;
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
         public void Px4MissionDiagnosticSpeechPreservesOriginalValidationAndStorageBody()
         {
             const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;

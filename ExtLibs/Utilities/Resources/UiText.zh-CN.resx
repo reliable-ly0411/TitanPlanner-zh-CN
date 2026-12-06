@@ -18646,9 +18646,17 @@ Ctrl+O 从文件加载</value>
     <value>任务存储：无法读取，类型 {0}</value>
     <comment>"Mission storage: Unable to read from storage, type: {0}\t"</comment>
   </data>
+  <data name="222fae1ce271ef24920c851741b4df8f37b457cdb92621831f67657635057267" xml:space="preserve">
+    <value>任务存储：无法读取，类型 {0}，已读取字节数 {1}</value>
+    <comment>"Mission storage: Unable to read from storage, type: {0} bytes read: {1}\t"</comment>
+  </data>
   <data name="b4a49c81680e40e806a8031478a96acd90dd1b336bb4e26adb62c93fabd064ee" xml:space="preserve">
     <value>任务存储：无法写入 microSD 卡</value>
     <comment>"Mission storage: Unable to write to microSD\t"</comment>
+  </data>
+  <data name="2e360260dcc84cd27f2b58a3b371b6aa14712bcfd70401183d1b72d026cf1503" xml:space="preserve">
+    <value>任务同步超时</value>
+    <comment>"Mission sync timeout\t"</comment>
   </data>
   <data name="4e0404b49e47752406ea2fecfa22be8685bfa45c4d1b73bb2fad5c97263a9267" xml:space="preserve">
     <value>任务同步超时，已中止传输</value>
@@ -34814,6 +34822,10 @@ Acc：当前测定位置的精度
   <data name="33db68001637f51f9c4b1e6cc8035703ab4b6980d7295843f5916321a83073d7" xml:space="preserve">
     <value>航点管理：对端 ID 不匹配，命令被拒绝</value>
     <comment>"WPM: REJ. CMD: partner id mismatch\t"</comment>
+  </data>
+  <data name="8e32d3bdea3f2b0a4326f62e0cc311a7cf7c49053a9f2148b694baa869852dea" xml:space="preserve">
+    <value>航点管理：设置当前航点 ID 时出错</value>
+    <comment>"WPM: WP CURR CMD: Error setting ID\t"</comment>
   </data>
   <data name="13f44ea8fa2a4e0d2ac477bd93865cc1e29328488f9363eb9eb11ed2b59ff70c" xml:space="preserve">
     <value>航点管理：当前航点命令指定的航点不在列表中</value>
