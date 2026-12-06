@@ -9,9 +9,9 @@ namespace MissionPlanner
         private const byte Earlier1161 = 1 << 2;
         private const byte Earlier1162 = 1 << 3;
 
-        // The three wind events have identical fixed senders in these versions.
+        // Wind and independent health notices have verified definitions in these catalogs.
         // A verified CRC pair can be shared by more than one exact firmware version.
-        private static readonly Dictionary<(uint General, uint Type4), byte> EarlierWindCatalogs =
+        private static readonly Dictionary<(uint General, uint Type4), byte> EarlierCatalogs =
             new Dictionary<(uint General, uint Type4), byte>
         {
             [(0x08555496, 0x8a7baf02)] = Earlier1160 | Earlier1162,
@@ -139,9 +139,9 @@ namespace MissionPlanner
             [(0xfdb354b0, 0xc5127727)] = Earlier1160 | Earlier1162,
         };
 
-        private static bool IsReviewedEarlierWindCatalog(uint release, string hash, Px4EventCatalog catalog)
+        private static bool IsReviewedEarlierCatalog(uint release, string hash, Px4EventCatalog catalog)
         {
-            if (!EarlierWindCatalogs.TryGetValue((catalog.GeneralCrc, catalog.Type4Crc), out var releases))
+            if (!EarlierCatalogs.TryGetValue((catalog.GeneralCrc, catalog.Type4Crc), out var releases))
                 return false;
 
             switch (release)

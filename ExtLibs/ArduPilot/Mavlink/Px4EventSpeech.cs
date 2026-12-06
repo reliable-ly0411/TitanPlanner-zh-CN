@@ -11,6 +11,7 @@ namespace MissionPlanner
     internal static partial class Px4EventSpeech
     {
         private const uint Release115 = 0x010f00ff;
+        private const uint Release116 = 0x011000ff;
         private const uint Release117 = 0x011100ff;
         private const uint Release118 = 0x011200ff;
         private const int Error = 1 << (int)MAV_SEVERITY.ERROR;
@@ -20,15 +21,15 @@ namespace MissionPlanner
         private static readonly Dictionary<uint, (uint Release, string Group, string Name, string Key, Regex Pattern, int Levels)>
             Reviews = new Dictionary<uint, (uint, string, string, string, Regex, int)>
         {
-            [0x01a9c4ac] = (Release117, "health", "check_optical_flow_sensor_invalid",
+            [0x01a9c4ac] = (Release116, "health", "check_optical_flow_sensor_invalid",
                 "No valid data from optical flow sensor", null, Error),
-            [0x01862ac0] = (Release117, "health", "check_optical_sensor_missing",
+            [0x01862ac0] = (Release116, "health", "check_optical_sensor_missing",
                 "Optical flow sensor missing", null, Error),
-            [0x016a3dd7] = (Release117, "health", "check_power_oc_hipower",
+            [0x016a3dd7] = (Release116, "health", "check_power_oc_hipower",
                 "Overcurrent detected for the hipower 5V supply", null, Error),
-            [0x0156f62b] = (Release117, "health", "check_power_oc_periph",
+            [0x0156f62b] = (Release116, "health", "check_power_oc_periph",
                 "Overcurrent detected for the peripheral 5V supply", null, Error),
-            [0x0122016a] = (Release117, "arming_check", "check_battery_rem_flight_time_low",
+            [0x0122016a] = (Release115, "arming_check", "check_battery_rem_flight_time_low",
                 "Remaining flight time low", null, Error),
             [0x01aeef7e] = (Release118, "arming_check", "check_modes_offboard_signal_lost",
                 "No offboard signal", null, Error),
@@ -66,9 +67,13 @@ namespace MissionPlanner
                 return null;
 
             var (release, hash) = firmware.Value;
-            if (release < review.Release ||
-                (!IsReviewedCatalog(release, hash, catalog) &&
-                 (review.Release != Release115 || !IsReviewedEarlierWindCatalog(release, hash, catalog))))
+            if (release < review.Release)
+                return null;
+
+            bool catalogReviewed = release < Release117
+                ? IsReviewedEarlierCatalog(release, hash, catalog)
+                : IsReviewedCatalog(release, hash, catalog);
+            if (!catalogReviewed)
                 return null;
 
             var level = item.log_levels & 0x0f;
