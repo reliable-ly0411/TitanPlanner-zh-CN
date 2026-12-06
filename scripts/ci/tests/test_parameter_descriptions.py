@@ -247,8 +247,8 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(367080, len(descriptions))
-        self.assertEqual(26541, len({(f, p) for f, v, p in descriptions}))
+        self.assertEqual(367114, len(descriptions))
+        self.assertEqual(26543, len({(f, p) for f, v, p in descriptions}))
         new_readonly_scopes = {
             **{('Copter', f'4.1.{patch}'): 31 for patch in range(6)},
             **{('Plane', f'4.1.{patch}'): 28 for patch in range(2, 7)},
@@ -274,7 +274,7 @@ class ParameterCatalogTests(unittest.TestCase):
                 self.assertTrue(names <= {p for f, v, p in descriptions if (f, v) == (family, version)})
         self.assertIsNone(self.bundle.find("release[@family='Plane'][@version='4.3.6']"))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
-        self.assertEqual({'Copter': 5208, 'Plane': 5294, 'Rover': 5015, 'Sub': 4919, 'Tracker': 3166},
+        self.assertEqual({'Copter': 5208, 'Plane': 5294, 'Rover': 5017, 'Sub': 4919, 'Tracker': 3166},
                          descriptions_472)
         expected_serial = {f'SERIAL{port}_{field}' for port in (*range(7), 8, 9)
                            for field in ('PROTOCOL', 'BAUD')}

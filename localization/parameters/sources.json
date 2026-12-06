@@ -77,7 +77,7 @@
       "sourceSha256": "0c009e0a35c0ab8f3455f1bb323c29f6a59152dc54cb5e0edcc95afd48127de5",
       "gitTag": "Rover-4.6.3",
       "gitSha": "3fc7011a7d3dc047cbb17d8bd98ee94577d144c6",
-      "parameters": 4336,
+      "parameters": 4338,
       "retrievedUtc": "2026-11-26"
     },
     {
@@ -185,7 +185,7 @@
       "sourceSha256": "02802f8ace1268b11503111d6bbf80bcf96cbeafcbd2b2268a7f22131f447925",
       "gitTag": "Rover-4.7.3",
       "gitSha": "d9c5097c3d8333435712ffed86bca8ce00c4bb46",
-      "parameters": 5097
+      "parameters": 5099
     },
     {
       "family": "Rover",
@@ -195,7 +195,7 @@
       "gitTag": "Rover-4.5.7",
       "gitSha": "52bed8d542003c4767fea21b0f5a78fe864a377f",
       "legacySourceStamp": "Generated from git tag Rover-4.5.7 on 2024-10-28 13:21:38",
-      "parameters": 4060
+      "parameters": 4062
     },
     {
       "family": "Rover",
@@ -205,7 +205,7 @@
       "gitTag": "Rover-4.4.0",
       "gitSha": "9279df6191a772c098b2e4797c95ac954f258d88",
       "legacySourceStamp": "Generated from git tag Rover-4.4.0 on 2024-10-28 13:21:34",
-      "parameters": 3224
+      "parameters": 3226
     },
     {
       "family": "Rover",
@@ -1075,7 +1075,7 @@
       "sourceSha256": "92e9b6bf663ce0397cdb3fcf7a21588bb6ebbd4d61258f58d52ec12002501ab3",
       "gitTag": "Rover-4.7.2",
       "gitSha": "fb773567896014da007bca58358704d4a0d8516f",
-      "parameters": 5093
+      "parameters": 5095
     },
     {
       "family": "Sub",
@@ -1142,7 +1142,7 @@
       "sourceSha256": "c45eb0d4869a0b2e86ca2fdd032c653319900f058aba8bf77a1bdff3f3d4ba6b",
       "gitTag": "Rover-4.5.6",
       "gitSha": "c61efecb0460e3e56c8f298517b0a3f7903e9a7e",
-      "parameters": 4004,
+      "parameters": 4006,
       "retrievedUtc": "2026-12-02",
       "legacySourceStamp": "Generated from git tag Rover-4.5.6 on 2024-10-28 13:21:38"
     },
@@ -1184,7 +1184,7 @@
       "sourceSha256": "93ecbe3a9ed2e211db773b40f599e8aebedbd214ac51aa3e7be5050a40442bd3",
       "gitTag": "Rover-4.7.0",
       "gitSha": "1511f27194f1dcc3728270883047bdf022b3fd53",
-      "parameters": 5025,
+      "parameters": 5027,
       "retrievedUtc": "2026-12-02"
     },
     {
@@ -1346,7 +1346,7 @@
       "sourceSha256": "c839812ab9db97df1809b479249f155fc350e876455c746bbdc364f6e034273b",
       "gitTag": "Rover-4.5.0",
       "gitSha": "53ad2c2a2c7e7ae220cd140013510459c4c2e6a4",
-      "parameters": 3928,
+      "parameters": 3930,
       "retrievedUtc": "2026-12-02",
       "legacySourceStamp": "Generated from git tag Rover-4.5.0 on 2024-10-28 13:21:35"
     },
@@ -1357,7 +1357,7 @@
       "sourceSha256": "c214ca519b1a2ca0469aa61bb1dc1ade8555b5eedc496459e3bc98ee96fa3827",
       "gitTag": "Rover-4.5.1",
       "gitSha": "71a2f169b7c5a99c15ccc4f8985b3e4d641913a1",
-      "parameters": 3935,
+      "parameters": 3937,
       "retrievedUtc": "2026-12-02",
       "legacySourceStamp": "Generated from git tag Rover-4.5.1 on 2024-10-28 13:21:36"
     },
@@ -1368,7 +1368,7 @@
       "sourceSha256": "6809040e806632e1546a5c5526528ebceb1886d58ccc6e19ea2c71713e97646f",
       "gitTag": "Rover-4.5.2",
       "gitSha": "291be84828041815142e31374de15ba5bcf1bba0",
-      "parameters": 3938,
+      "parameters": 3940,
       "retrievedUtc": "2026-12-02",
       "legacySourceStamp": "Generated from git tag Rover-4.5.2 on 2024-10-28 13:21:36"
     },
@@ -1379,7 +1379,7 @@
       "sourceSha256": "8e7f7395add151ca634fa6f2363247e1b9d04e0763acf1e03692c2895e4650f3",
       "gitTag": "Rover-4.5.3",
       "gitSha": "548b0b2c3260cd0cff42e2093537066431a3620b",
-      "parameters": 3939,
+      "parameters": 3941,
       "retrievedUtc": "2026-12-02",
       "legacySourceStamp": "Generated from git tag Rover-4.5.3 on 2024-10-28 13:21:37"
     },
@@ -1390,7 +1390,7 @@
       "sourceSha256": "c756404e076c30cee815ad16505de4f5360f0a983f712fe3b27e797724d882b6",
       "gitTag": "Rover-4.5.4",
       "gitSha": "fe4831dd2ecdf9c68769c629566bf9833ec55f54",
-      "parameters": 3939,
+      "parameters": 3941,
       "retrievedUtc": "2026-12-02",
       "legacySourceStamp": "Generated from git tag Rover-4.5.4 on 2024-10-28 13:21:37"
     },
@@ -1401,7 +1401,7 @@
       "sourceSha256": "ea0230698c560ec661a2b567f31e0b941d663ac30439dc39505c212748874568",
       "gitTag": "Rover-4.5.5",
       "gitSha": "9064e22695992593b12e71a2b2ad25faba2f7277",
-      "parameters": 4005,
+      "parameters": 4007,
       "retrievedUtc": "2026-12-02",
       "legacySourceStamp": "Generated from git tag Rover-4.5.5 on 2024-10-28 13:21:37"
     },
@@ -1562,7 +1562,7 @@
       "sourceSha256": "f70080aeca7097edd0265d9212e3ca522e2ae0d2ce42f44721404d304e2034dc",
       "gitTag": "Rover-4.6.0",
       "gitSha": "9cc2b9d59a54868be94e53bd45fc4279e33f6b9f",
-      "parameters": 4279,
+      "parameters": 4281,
       "retrievedUtc": "2026-12-02",
       "legacySourceStamp": "Generated from git tag Rover-4.6.0 on 2025-05-26 19:19:52"
     },
@@ -1573,7 +1573,7 @@
       "sourceSha256": "f039743ee794e2f19a0ab7b5b0fe1387324a673296de6aa01ab76f503e443043",
       "gitTag": "Rover-4.6.1",
       "gitSha": "57591cb8235973a00004459ae441865fdb5afaf7",
-      "parameters": 4279,
+      "parameters": 4281,
       "retrievedUtc": "2026-12-02"
     },
     {
@@ -1583,7 +1583,7 @@
       "sourceSha256": "0bacce6115bdf4647aca1d2ebde99abbaa555c9588f43b6854a3b3a8a04f5abc",
       "gitTag": "Rover-4.6.2",
       "gitSha": "1ebd4d996e8b6bbeb1462a9655c00aa861d5beef",
-      "parameters": 4274,
+      "parameters": 4276,
       "retrievedUtc": "2026-12-02"
     },
     {
@@ -1745,7 +1745,7 @@
       "sourceSha256": "e55c68636190f9628c5b2f80f29758780b36491c6363280304f323c2554a14ad",
       "gitTag": "Rover-4.7.1",
       "gitSha": "dbe792162d06cab66c3475fd5556bf7a120f119e",
-      "parameters": 5022,
+      "parameters": 5024,
       "retrievedUtc": "2026-12-02"
     },
     {
