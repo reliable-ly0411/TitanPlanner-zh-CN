@@ -227,6 +227,18 @@ namespace MissionPlanner
             var builds48 = new[] { 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116 };
             var builds49 = new[] { 0, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 130, 131, 132, 133, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149 };
             var builds50 = new[] { 100, 101, 102, 103, 104, 105, 106, 107, 108 };
+            var builds51 = new[] { 47, 48, 85, 86, 113, 114, 115, 116, 130, 131, 132, 133, 146, 147, 148, 149, 150, 152, 154 };
+            var builds52 = new[] { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 85, 86, 87, 88, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 130, 131, 132, 133 };
+            var builds53 = new[] { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 85, 86, 87, 88, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116 };
+            var builds54 = new[] { 43, 44, 45, 46, 47, 48, 49, 50, 85, 86, 87, 88, 109, 110, 111, 112, 113, 114, 115, 116 };
+            var builds55 = new[] { 50, 88, 116, 133 };
+            var builds56 = new[] { 43, 44, 45, 47, 48, 49, 50 };
+            var builds57 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 47, 48, 49, 50, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 130, 131, 132, 133 };
+            var builds58 = new[] { 47, 48, 49, 50, 85, 86, 87, 88, 113, 114, 115, 116, 130, 131, 132, 133 };
+            var builds59 = new[] { 43, 44, 45, 47, 48, 49, 50, 85, 86, 87, 88, 109, 110, 111, 112, 113, 114, 115, 116, 130, 131, 132, 133 };
+            var builds60 = new[] { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 47, 48, 49, 50, 85, 86, 87, 88, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 130, 131, 132, 133 };
+            var builds61 = new[] { 30, 31, 32, 33, 34, 100 };
+            var builds62 = new[] { 35, 36, 101, 102 };
             return new[]
             {
                 new[]
@@ -371,6 +383,71 @@ namespace MissionPlanner
                     new StatusRule("Torqeedo:\\ temp\\ sensor\\ err", "Torqeedo: temp sensor err", builds48),
                     new StatusRule("Torqeedo:\\ tilted", "Torqeedo: tilted", builds48),
                     new StatusRule("Torqeedo:\\ zero\\ throttle\\ required", "Torqeedo: zero throttle required", builds48),
+                    new StatusRule("Arm:\\ AHRS:\\ waiting\\ for\\ home", "Arm: AHRS: waiting for home", builds51),
+                    new StatusRule("Arm:\\ AHRS:\\ EK3_MAG_CAL\\ and\\ EK3_SRC1_YAW\\ inconsistent", "Arm: AHRS: EK3_MAG_CAL and EK3_SRC1_YAW inconsistent", builds52),
+                    new StatusRule("Arm:\\ AHRS:\\ EKF2\\ not\\ started", "Arm: AHRS: EKF2 not started", builds52),
+                    new StatusRule("Arm:\\ AHRS:\\ EKF3\\ not\\ started", "Arm: AHRS: EKF3 not started", builds52),
+                    new StatusRule("Arm:\\ AHRS:\\ Not\\ healthy", "Arm: AHRS: Not healthy", builds52),
+                    new StatusRule("Arm:\\ AHRS:\\ not\\ using\\ configured\\ AHRS\\ type", "Arm: AHRS: not using configured AHRS type", builds52),
+                    new StatusRule("Arm:\\ AHRS:\\ Check\\ EK3_SRC([1-3])_POSXY", "Arm: AHRS: Check EK3_SRC{0}_POSXY", builds53),
+                    new StatusRule("Arm:\\ AHRS:\\ Check\\ EK3_SRC([1-3])_POSZ", "Arm: AHRS: Check EK3_SRC{0}_POSZ", builds53),
+                    new StatusRule("Arm:\\ AHRS:\\ Check\\ EK3_SRC([1-3])_VELXY", "Arm: AHRS: Check EK3_SRC{0}_VELXY", builds53),
+                    new StatusRule("Arm:\\ AHRS:\\ Check\\ EK3_SRC([1-3])_VELZ", "Arm: AHRS: Check EK3_SRC{0}_VELZ", builds53),
+                    new StatusRule("Arm:\\ AHRS:\\ Check\\ EK3_SRC([1-3])_YAW", "Arm: AHRS: Check EK3_SRC{0}_YAW", builds52),
+                    new StatusRule("Arm:\\ AHRS:\\ EK3\\ sources\\ require\\ Baro", "Arm: AHRS: EK3 sources require Baro", builds53),
+                    new StatusRule("Arm:\\ AHRS:\\ EK3\\ sources\\ require\\ Beacon", "Arm: AHRS: EK3 sources require Beacon", builds53),
+                    new StatusRule("Arm:\\ AHRS:\\ EK3\\ sources\\ require\\ Compass", "Arm: AHRS: EK3 sources require Compass", builds52),
+                    new StatusRule("Arm:\\ AHRS:\\ EK3\\ sources\\ require\\ GPS", "Arm: AHRS: EK3 sources require GPS", builds52),
+                    new StatusRule("Arm:\\ AHRS:\\ EK3\\ sources\\ require\\ OpticalFlow", "Arm: AHRS: EK3 sources require OpticalFlow", builds53),
+                    new StatusRule("Arm:\\ AHRS:\\ EK3\\ sources\\ require\\ RangeFinder", "Arm: AHRS: EK3 sources require RangeFinder", builds53),
+                    new StatusRule("Arm:\\ AHRS:\\ EK3\\ sources\\ require\\ VisualOdom", "Arm: AHRS: EK3 sources require VisualOdom", builds52),
+                    new StatusRule("Arm:\\ AHRS:\\ EK3\\ sources\\ require\\ WheelEncoder", "Arm: AHRS: EK3 sources require WheelEncoder", builds53),
+                    new StatusRule("Arm:\\ AHRS:\\ EKF\\ starting\\ GPS\\ checks", "Arm: AHRS: EKF starting GPS checks", builds52),
+                    new StatusRule("Arm:\\ AHRS:\\ EKF3\\ core\\ ([0-2])\\ unhealthy", "Arm: AHRS: EKF3 core {0} unhealthy", builds52),
+                    new StatusRule("Arm:\\ AHRS:\\ EKF3\\[([1-3])\\]\\ vel\\ error\\ ((?!-|[01]\\.)-?(?:(?:0|[1-9][0-9]{0,5})\\.[0-9]|[1-9][0-9]{6}\\.|[1-9]\\.[0-9]e\\+(?:0[7-9]|[12][0-9]|3[0-8])))", "Arm: AHRS: EKF3[{0}] vel error {1}", builds54),
+                    new StatusRule("Arm:\\ AHRS:\\ GPS\\ HDOP\\ ((?:2\\.[5-9]|[3-9]\\.[0-9]|[1-9][0-9]\\.[0-9]|(?:[1-5][0-9]{2}|6[0-4][0-9]|65[0-4])\\.[0-9]|655\\.[0-3]))\\ \\(needs\\ 2\\.5\\)", "Arm: AHRS: GPS HDOP {0} (needs 2.5)", builds52),
+                    new StatusRule("Arm:\\ AHRS:\\ GPS\\ drift\\ ((?:[0-9]\\.[0-9]|10\\.0))m\\ \\(needs\\ (-?(?:0|[1-9][0-9]{0,3})\\.[0-9])\\)", "Arm: AHRS: GPS drift {0}m (needs {1})", builds52),
+                    new StatusRule("Arm:\\ AHRS:\\ GPS\\ horiz\\ error\\ ((?=[^\\r\\n]{1,23}$)-?(?:(?:0|[1-9][0-9]{0,5})\\.[0-9]|[1-9][0-9]{6}\\.|[1-9]\\.[0-9]e\\+(?:0[7-9]|[12][0-9]|3[0-8])))m\\ \\(needs\\ (-?(?:0|[1-9][0-9]{0,3})\\.[0-9])\\)", "Arm: AHRS: GPS horiz error {0}m (needs {1})", builds52),
+                    new StatusRule("Arm:\\ AHRS:\\ GPS\\ numsats\\ ([0-5])\\ \\(needs\\ 6\\)", "Arm: AHRS: GPS numsats {0} (needs 6)", builds52),
+                    new StatusRule("Arm:\\ AHRS:\\ GPS\\ speed\\ error\\ ((?=[^\\r\\n]{1,23}$)-?(?:(?:0|[1-9][0-9]{0,5})\\.[0-9]|[1-9][0-9]{6}\\.|[1-9]\\.[0-9]e\\+(?:0[7-9]|[12][0-9]|3[0-8])))\\ \\(needs\\ <\\ (-?(?:0|[1-9][0-9]{0,3})\\.[0-9])\\)", "Arm: AHRS: GPS speed error {0} (needs < {1})", builds52),
+                    new StatusRule("Arm:\\ AHRS:\\ GPS\\ vert\\ error\\ ((?=[^\\r\\n]{1,24}$)-?(?:(?:0|[1-9][0-9]{0,5})\\.[0-9]|[1-9][0-9]{6}\\.|[1-9]\\.[0-9]e\\+(?:0[7-9]|[12][0-9]|3[0-8])))m\\ \\(needs\\ <\\ (-?(?:0|[1-9][0-9]{0,3})\\.[0-9])\\)", "Arm: AHRS: GPS vert error {0}m (needs < {1})", builds52),
+                    new StatusRule("Arm:\\ AHRS:\\ GPS\\ vertical\\ speed\\ ([0-9]\\.[0-9]{2})m/s\\ \\(needs\\ ([0-9]\\.[0-9]{2})\\)", "Arm: AHRS: GPS vertical speed {0}m/s (needs {1})", builds52),
+                    new StatusRule("Arm:\\ AHRS:\\ Mag\\ yaw\\ error\\ x=((?=[^\\r\\n]{1,22}$)-?(?:(?:0|[1-9][0-9]{0,5})\\.[0-9]|[1-9][0-9]{6}\\.|[1-9]\\.[0-9]e\\+(?:0[7-9]|[12][0-9]|3[0-8])))\\ y=(-?(?:(?:0|[1-9][0-9]{0,5})\\.[0-9]|[1-9][0-9]{6}\\.|[1-9]\\.[0-9]e\\+(?:0[7-9]|[12][0-9]|3[0-8])))", "Arm: AHRS: Mag yaw error x={0} y={1}", builds52),
+                    new StatusRule("Arm:\\ AHRS:\\ Waiting\\ for\\ 3D\\ fix", "Arm: AHRS: Waiting for 3D fix", builds52),
+                    new StatusRule("Arm:\\ AHRS:\\ Aeron\\ Not\\ Initialised", "Arm: AHRS: Aeron Not Initialised", builds55),
+                    new StatusRule("Arm:\\ AHRS:\\ Aeron\\ Unhealthy", "Arm: AHRS: Aeron Unhealthy", builds55),
+                    new StatusRule("Arm:\\ AHRS:\\ ExternalAHRS:\\ Incorrect\\ number\\ of\\ GPS\\ sensors\\ configured\\ for\\ EAHRS", "Arm: AHRS: ExternalAHRS: Incorrect number of GPS sensors configured for EAHRS", builds56),
+                    new StatusRule("Arm:\\ AHRS:\\ ExternalAHRS:\\ Invalid\\ backend", "Arm: AHRS: ExternalAHRS: Invalid backend", builds57),
+                    new StatusRule("Arm:\\ AHRS:\\ ExternalAHRS:\\ No\\ origin", "Arm: AHRS: ExternalAHRS: No origin", builds57),
+                    new StatusRule("Arm:\\ AHRS:\\ GSOF\\ ExternalAHRS:\\ data\\ is\\ stale", "Arm: AHRS: GSOF ExternalAHRS: data is stale", builds58),
+                    new StatusRule("Arm:\\ AHRS:\\ GSOF\\ ExternalAHRS:\\ filter\\ is\\ unhealthy", "Arm: AHRS: GSOF ExternalAHRS: filter is unhealthy", builds58),
+                    new StatusRule("Arm:\\ AHRS:\\ GSOF\\ ExternalAHRS:\\ not\\ initialised", "Arm: AHRS: GSOF ExternalAHRS: not initialised", builds58),
+                    new StatusRule("Arm:\\ AHRS:\\ GSOF\\ ExternalAHRS:\\ unhealthy", "Arm: AHRS: GSOF ExternalAHRS: unhealthy", builds58),
+                    new StatusRule("Arm:\\ AHRS:\\ InertialLabs\\ not\\ up\\ to\\ date", "Arm: AHRS: InertialLabs not up to date", builds57),
+                    new StatusRule("Arm:\\ AHRS:\\ InertialLabs\\ setup\\ failed", "Arm: AHRS: InertialLabs setup failed", builds57),
+                    new StatusRule("Arm:\\ AHRS:\\ InertialLabs\\ unhealthy", "Arm: AHRS: InertialLabs unhealthy", builds57),
+                    new StatusRule("Arm:\\ AHRS:\\ MicroStrain5\\ filter\\ not\\ running", "Arm: AHRS: MicroStrain5 filter not running", builds57),
+                    new StatusRule("Arm:\\ AHRS:\\ MicroStrain5\\ no\\ GPS\\ lock", "Arm: AHRS: MicroStrain5 no GPS lock", builds57),
+                    new StatusRule("Arm:\\ AHRS:\\ MicroStrain5\\ unhealthy", "Arm: AHRS: MicroStrain5 unhealthy", builds57),
+                    new StatusRule("Arm:\\ AHRS:\\ MicroStrain7\\ ExternalAHRS:\\ data\\ is\\ stale", "Arm: AHRS: MicroStrain7 ExternalAHRS: data is stale", builds59),
+                    new StatusRule("Arm:\\ AHRS:\\ MicroStrain7\\ ExternalAHRS:\\ filter\\ is\\ unhealthy", "Arm: AHRS: MicroStrain7 ExternalAHRS: filter is unhealthy", builds59),
+                    new StatusRule("Arm:\\ AHRS:\\ MicroStrain7\\ ExternalAHRS:\\ missing\\ 3D\\ GPS\\ fix\\ on\\ either\\ GPS", "Arm: AHRS: MicroStrain7 ExternalAHRS: missing 3D GPS fix on either GPS", builds56),
+                    new StatusRule("Arm:\\ AHRS:\\ MicroStrain7\\ ExternalAHRS:\\ not\\ initialised", "Arm: AHRS: MicroStrain7 ExternalAHRS: not initialised", builds59),
+                    new StatusRule("Arm:\\ AHRS:\\ MicroStrain7\\ ExternalAHRS:\\ unhealthy", "Arm: AHRS: MicroStrain7 ExternalAHRS: unhealthy", builds59),
+                    new StatusRule("Arm:\\ AHRS:\\ SBG\\ setup\\ failed", "Arm: AHRS: SBG setup failed", builds58),
+                    new StatusRule("Arm:\\ AHRS:\\ SBG\\ unhealthy", "Arm: AHRS: SBG unhealthy", builds58),
+                    new StatusRule("Arm:\\ AHRS:\\ SensAItion\\ Aligning", "Arm: AHRS: SensAItion Aligning", builds58),
+                    new StatusRule("Arm:\\ AHRS:\\ SensAItion\\ Unhealthy", "Arm: AHRS: SensAItion Unhealthy", builds58),
+                    new StatusRule("Arm:\\ AHRS:\\ VectorNav\\ no\\ GPS1\\ lock", "Arm: AHRS: VectorNav no GPS1 lock", builds60),
+                    new StatusRule("Arm:\\ AHRS:\\ VectorNav\\ no\\ GPS2\\ lock", "Arm: AHRS: VectorNav no GPS2 lock", builds60),
+                    new StatusRule("Arm:\\ AHRS:\\ VectorNav\\ setup\\ failed", "Arm: AHRS: VectorNav setup failed", builds60),
+                    new StatusRule("Arm:\\ AHRS:\\ VectorNav\\ unhealthy", "Arm: AHRS: VectorNav unhealthy", builds60),
+                    new StatusRule("Arm:\\ AHRS:\\ LORD\\ filter\\ not\\ running", "Arm: AHRS: LORD filter not running", builds61),
+                    new StatusRule("Arm:\\ AHRS:\\ LORD\\ no\\ GPS\\ lock", "Arm: AHRS: LORD no GPS lock", builds61),
+                    new StatusRule("Arm:\\ AHRS:\\ LORD\\ unhealthy", "Arm: AHRS: LORD unhealthy", builds61),
+                    new StatusRule("Arm:\\ AHRS:\\ MicroStrain7\\ filter\\ not\\ running", "Arm: AHRS: MicroStrain7 filter not running", builds62),
+                    new StatusRule("Arm:\\ AHRS:\\ MicroStrain7\\ no\\ GPS\\ lock", "Arm: AHRS: MicroStrain7 no GPS lock", builds62),
+                    new StatusRule("Arm:\\ AHRS:\\ MicroStrain7\\ unhealthy", "Arm: AHRS: MicroStrain7 unhealthy", builds62),
                 },
                 new[]
                 {

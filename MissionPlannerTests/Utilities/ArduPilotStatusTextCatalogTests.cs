@@ -114,6 +114,33 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void ArduPilotAhrsSpeechUsesTheVerifiedArmMessagesAtCriticalSeverity()
+        {
+            const uint oldCopter = 0x040400ff;
+            const uint latest = 0x040703ff;
+            const string waiting = "Arm: AHRS: waiting for home";
+            const string external = "Arm: AHRS: ExternalAHRS: Incorrect number of GPS sensors configured for EAHRS";
+            const string gsof = "Arm: AHRS: GSOF ExternalAHRS: data is stale";
+
+            Assert.AreEqual("解锁：AHRS：GPS 卫星数 5（要求 6）", Translate(Vehicle.QUADROTOR, oldCopter,
+                "502702df", Severity.CRITICAL, "Arm: AHRS: GPS numsats 5 (needs 6)"));
+            Assert.AreEqual("解锁：AHRS：检查 EK3_SRC3_YAW", Translate(Vehicle.QUADROTOR, latest, "d9c5097c",
+                Severity.CRITICAL, "Arm: AHRS: Check EK3_SRC3_YAW"));
+            Assert.AreEqual("解锁：AHRS：外置 AHRS：为 EAHRS 配置的 GPS 传感器数量不正确",
+                Translate(Vehicle.QUADROTOR, latest, "d9c5097c", Severity.CRITICAL, external));
+            Assert.AreEqual("解锁：AHRS：GSOF 外置 AHRS：数据已过期",
+                Translate(Vehicle.FIXED_WING, latest, "d9c5097c", Severity.CRITICAL, gsof));
+            Assert.AreEqual("解锁：AHRS 正在等待返航点",
+                Translate(Vehicle.SURFACE_BOAT, latest, "7881f752", Severity.CRITICAL, waiting));
+            Assert.IsNull(Translate(Vehicle.SURFACE_BOAT, latest, "7881f752", Severity.WARNING, waiting));
+            Assert.IsNull(Translate(Vehicle.SURFACE_BOAT, latest, "00000000", Severity.CRITICAL, waiting));
+            Assert.IsNull(Translate(Vehicle.QUADROTOR, oldCopter, "502702df", Severity.CRITICAL, gsof));
+            Assert.IsNull(Translate(Vehicle.FIXED_WING, latest, "d9c5097c", Severity.CRITICAL, external));
+            Assert.IsNull(Translate(Vehicle.QUADROTOR, latest, "d9c5097c", Severity.CRITICAL,
+                "Arm: AHRS: Check EK3_SRC4_YAW"));
+        }
+
+        [TestMethod]
         public void ArduPilotWildcardsPreserveValuesAndValidateTheWireShape()
         {
             const uint latest = 0x040703ff;
