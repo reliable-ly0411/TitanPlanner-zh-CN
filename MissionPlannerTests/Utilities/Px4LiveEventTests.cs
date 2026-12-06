@@ -168,6 +168,67 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        [DoNotParallelize]
+        public void ElectricalLiveEventSpeechHasItsOwnExactCatalogAdmission()
+        {
+            const BindingFlags members = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic;
+            var assembly = typeof(MAVLinkInterface).Assembly;
+            var catalogType = assembly.GetType("MissionPlanner.Px4EventCatalog", throwOnError: true);
+            var translate = assembly.GetType("MissionPlanner.Px4EventSpeech", throwOnError: true)
+                .GetMethod("Translate", members);
+            var constructor = catalogType.GetConstructor(members, null, new[] { typeof(uint) }, null);
+            var entries = catalogType.GetField("events", members);
+            const string hash117 = "00-00-00-C4-D1-2A-F1-D6";
+            const string hash118 = "00-00-00-D6-F1-DD-5A-93";
+            var firmware117 = (0x011100ffu, hash117);
+            var firmware118 = (0x011200ffu, hash118);
+            var reviews = new[]
+            {
+                (0x016a3dd7u, "health", "check_power_oc_hipower",
+                    "Overcurrent detected for the hipower 5V supply", "高功率 5 V 供电过流"),
+                (0x0156f62bu, "health", "check_power_oc_periph",
+                    "Overcurrent detected for the peripheral 5V supply", "外设 5 V 供电过流"),
+                (0x0122016au, "arming_check", "check_battery_rem_flight_time_low",
+                    "Remaining flight time low", "剩余续航时间不足"),
+            };
+            var originalCulture = CultureInfo.CurrentUICulture;
+            try
+            {
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+                foreach (var (id, group, name, english, chinese) in reviews)
+                {
+                    var entry = (group, name, english, (Newtonsoft.Json.Linq.JArray)null, "px4");
+                    var catalog = constructor.Invoke(new object[] { 0x6b2c37c2u });
+                    var ordered = (System.Collections.IDictionary)entries.GetValue(catalog);
+                    ordered[id] = entry;
+                    Assert.AreEqual(chinese, Spoken(firmware117, catalog, id));
+                    Assert.IsNull(Spoken(firmware117, catalog, id, MAV_SEVERITY.WARNING));
+                    Assert.IsNull(Spoken(firmware118, catalog, id));
+                    Assert.IsNull(Spoken((0x011100ffu, hash118), catalog, id));
+
+                    ordered[id] = (group, name, english + "!", (Newtonsoft.Json.Linq.JArray)null, "px4");
+                    Assert.IsNull(Spoken(firmware117, catalog, id));
+                }
+
+                var displayOnly = constructor.Invoke(new object[] { 0x21903a56u });
+                var displayEntries = (System.Collections.IDictionary)entries.GetValue(displayOnly);
+                displayEntries[0x0192cfcfu] = ("default", "check_power_oc_report",
+                    "5V overcurrent detected, landing advised", (Newtonsoft.Json.Linq.JArray)null, "px4");
+                Assert.IsNull(Spoken(firmware118, displayOnly, 0x0192cfcf));
+            }
+            finally
+            {
+                CultureInfo.CurrentUICulture = originalCulture;
+            }
+
+            string Spoken((uint, string) firmware, object catalog, uint id, MAV_SEVERITY severity = MAV_SEVERITY.ERROR) =>
+                (string)translate.Invoke(null, new object[] { firmware, catalog, new mavlink_event_t
+                {
+                    id = id, log_levels = (byte)severity, arguments = new byte[40],
+                } });
+        }
+
+        [TestMethod]
         public void LiveGapWaitsForTheSourceAcrossWrapAndSkipsAnUnavailableEvent()
         {
             using (var link = new Link())
