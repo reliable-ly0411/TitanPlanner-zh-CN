@@ -26735,6 +26735,10 @@ VLAN 标记</value>
     <value>四旋翼</value>
     <comment>"Quad"</comment>
   </data>
+  <data name="3fb07c10da1672d1431ae2a7cc4dfd25d5ef730e92465275bb20e49b522a0b73" xml:space="preserve">
+    <value>已触发 VTOL 多旋翼应急切换</value>
+    <comment>"Quad-chute triggered\t"</comment>
+  </data>
   <data name="a7fd5a682465d6c554997fdee6b8874cc7ae2369cd4ee6e6cba06909a68584de" xml:space="preserve">
     <value>收到外部指令，VTOL 已应急切换至多旋翼模式</value>
     <comment>"Quad-chute triggered due to external command"</comment>

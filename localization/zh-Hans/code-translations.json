@@ -8274,6 +8274,7 @@
   "Not yet ready for mission, no position lock": "尚未具备执行任务的条件，未取得位置锁定",
   "Operation timeout, aborting transfer": "操作超时，已中止传输",
   "Primary airspeed index bigger than number connected sensors, taking last sensor": "主空速传感器编号超出已连接的传感器数量，改用最后一个传感器",
+  "Quad-chute triggered\t": "已触发 VTOL 多旋翼应急切换",
   "Quad-chute triggered due to external command": "收到外部指令，VTOL 已应急切换至多旋翼模式",
   "Quad-chute triggered due to loss of altitude during transition": "转换期间高度下降，VTOL 已应急切换至多旋翼模式",
   "Quad-chute triggered due to maximum pitch angle exceeded": "超过最大俯仰角，VTOL 已应急切换至多旋翼模式",

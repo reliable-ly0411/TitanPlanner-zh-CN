@@ -84,16 +84,26 @@ namespace MissionPlanner
             if (!IsPx4AirspeedSpeechVehicle(vehicle))
                 return null;
 
-            if (severity == (byte)MAVLink.MAV_SEVERITY.INFO && raw == "Airspeed estimation invalid\t")
+            bool legacy = tag < 0x011100;
+            if (severity == Px4SpeechCritical && raw == (legacy ? Px4LegacyAirspeedTooHigh : Px4AirspeedTooHigh))
                 return ReviewedLiteral(raw);
 
-            if (severity != Px4SpeechCritical ||
-                (raw != "Preflight Fail: Airspeed invalid" &&
-                 raw != "Preflight Fail: Airspeed selector module down" &&
-                 raw != (tag < 0x011100 ? Px4LegacyAirspeedTooHigh : Px4AirspeedTooHigh)))
+            foreach (var rule in Px4AirspeedText)
+                if (rule.Severity == severity && rule.Raw == raw)
+                    return ReviewedLiteral(raw);
+
+            if (severity == (byte)MAVLink.MAV_SEVERITY.INFO)
+            {
+                var scale = Px4AirspeedScale.Match(raw);
+                if (scale.Success)
+                    return ReviewedNumericFormat("Airspeed sensor Nr. {0} ASPD_SCALE updated: {1} --> {2}", scale)?.Invoke();
+            }
+
+            if (severity != (legacy ? (byte)MAVLink.MAV_SEVERITY.INFO : Px4SpeechCritical))
                 return null;
 
-            return ReviewedLiteral(raw);
+            var recovery = (legacy ? Px4LegacyAirspeedRecovered : Px4AirspeedRecovered).Match(raw);
+            return recovery.Success ? ReviewedNumericFormat(Px4AirspeedRecoveredKey, recovery)?.Invoke() : null;
         }
 
         // EstimatorChecks::checkEstimatorStatus chooses a finite reason and then
