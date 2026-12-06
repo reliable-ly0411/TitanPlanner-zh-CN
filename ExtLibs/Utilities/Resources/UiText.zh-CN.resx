@@ -26303,6 +26303,10 @@ VLAN 标记</value>
     <value>预检失败：SD 卡上有任务看门狗转储</value>
     <comment>"Preflight Fail: Task watchdog dumps present on SD"</comment>
   </data>
+  <data name="23727df6838081ec540372e3adb76066db0335d76e89ee399199038c955f981d" xml:space="preserve">
+    <value>预检失败：UAVCAN 固件正在更新</value>
+    <comment>"Preflight Fail: UAVCAN firmware update in progress"</comment>
+  </data>
   <data name="329aa8c740d24874eb8f9ce7b37e36ea3909a302c2bec831accbfd4252f99af7" xml:space="preserve">
     <value>预检失败：飞行器处于安全配置</value>
     <comment>"Preflight Fail: Vehicle is in safety configuration"</comment>
@@ -26310,6 +26314,10 @@ VLAN 标记</value>
   <data name="c492e1fb2e8dcac102204825ce5533c44325230fa9921f391a9339ee8ada5b02" xml:space="preserve">
     <value>预检失败：飞行器处于转换状态</value>
     <comment>"Preflight Fail: Vehicle is in transition state"</comment>
+  </data>
+  <data name="a36df5ca500055cbdfb9f34c3ed55bc45e5bdd2389a7190620416af4c77a4187" xml:space="preserve">
+    <value>预检失败：飞行器当前不在多旋翼模式</value>
+    <comment>"Preflight Fail: Vehicle is not in multicopter mode"</comment>
   </data>
   <data name="767479149723c114a943c69c9c3ae5b043bc0a733816d1790fab0defb10839b9" xml:space="preserve">
     <value>预检失败：速度估计异常</value>

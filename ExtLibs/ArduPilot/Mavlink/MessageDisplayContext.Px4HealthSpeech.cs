@@ -175,6 +175,19 @@ namespace MissionPlanner
                 case "Arm stick gesture disabled if arm switch in use\t":
                 case "ESC calibration denied! Press safety button first\t":
                 case "Preflight Fail: ESC telemetry missing":
+                case "Preflight Fail: Flight termination active":
+                case "Preflight Fail: Flying with USB is not safe":
+                case "Preflight Fail: Home position required":
+                case "Preflight Fail: Press safety button first":
+                case "Preflight Fail: Global position required" when tag < 0x011000:
+                case "Preflight Fail: Global position estimate required" when tag >= 0x011000:
+                case "Preflight Fail: Avoidance system not ready" when tag < 0x011000:
+                case "Preflight Fail: UAVCAN firmware update in progress" when tag == 0x011200:
+                // Only VTOL can report a transition or the wrong VTOL configuration.
+                case "Preflight Fail: Vehicle is in transition state"
+                    when vehicle != MAVLink.MAV_TYPE.FIXED_WING && !IsPx4RotarySpeechVehicle(vehicle):
+                case "Preflight Fail: Vehicle is not in multicopter mode"
+                    when vehicle != MAVLink.MAV_TYPE.FIXED_WING && !IsPx4RotarySpeechVehicle(vehicle):
                 case "Preflight Fail: Vehicle is in safety configuration" when tag >= 0x010f00:
                 case "TRIM: PARAM SET FAIL\t":
                 case "no inputs, aborting\t":
