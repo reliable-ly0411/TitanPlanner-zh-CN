@@ -120,6 +120,11 @@ namespace MissionPlanner
 
         private static string Px4SensorLinkSpeechText(State state, uint tag, string raw, byte severity)
         {
+            // Redundant-sensor failures also emit an Event. Use the original
+            // emergency STATUSTEXT and the existing reviewed fault grammar.
+            if (severity == (byte)MAVLink.MAV_SEVERITY.EMERGENCY)
+                return Px4SensorVoterTranslation(raw)?.Invoke();
+
             // Leave alerts already handled by the pinned 1.17.0 voice route there.
             if (IsPx4EstimatorNotice(state, raw, severity))
                 return null;
@@ -151,6 +156,14 @@ namespace MissionPlanner
                 case "Preflight Fail: RTL switch engaged":
                     return ReviewedLiteral(raw);
             }
+
+            var clipping = Px4AccelerometerClipping.Pattern.Match(raw);
+            if (clipping.Success)
+                return ReviewedNumericFormat(Px4AccelerometerClipping.Key, clipping)?.Invoke();
+
+            clipping = Px4GyroscopeClipping.Pattern.Match(raw);
+            if (clipping.Success)
+                return ReviewedNumericFormat(Px4GyroscopeClipping.Key, clipping)?.Invoke();
 
             var sensor = Px4SourcePinnedModernSensorText(raw);
             if (sensor != null)

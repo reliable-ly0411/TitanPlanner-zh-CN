@@ -2438,7 +2438,7 @@ namespace MissionPlannerTests.Utilities
 
         [TestMethod]
         [DoNotParallelize]
-        public void Px4ImuClippingNoticesUseVerifiedVersionsReplayOnly()
+        public void Px4ImuClippingNoticesKeepReplayDisplayAndUseVerifiedSpeech()
         {
             var notices = new (string Raw, MAV_SEVERITY Level, string Chinese)[]
             {
@@ -2447,7 +2447,8 @@ namespace MissionPlannerTests.Utilities
                 ("Accel 3 clipping, not safe to fly!\t", MAV_SEVERITY.CRITICAL, "加速度计 3 读数超量程，无法安全飞行！"),
                 ("Gyro 0 clipping, not safe to fly!\t", MAV_SEVERITY.CRITICAL, "陀螺仪 0 读数超量程，无法安全飞行！"),
             };
-            AssertPx4ReplayNotices(notices, nonReplayType: MAV_TYPE.QUADROTOR);
+            AssertPx4ReplayNotices(notices, nonReplayType: MAV_TYPE.QUADROTOR,
+                expectedSpeech: notices.Select(notice => notice.Chinese).ToArray(), sharedHealth: true);
 
             using (var replay = new Replay())
             {
@@ -2524,9 +2525,10 @@ namespace MissionPlannerTests.Utilities
                 ("BARO #2 failed:", "气压计 #2 失效："),
                 ("MAG #3 failed:", "磁力计 #3 失效："),
             };
-            AssertPx4ReplayNotices(kinds.Select(kind =>
-                (kind.Raw + "  TIMEOUT ERR CNT!\t", level, kind.Chinese + "超时、错误次数过多！"))
-                .ToArray(), nonReplayType: MAV_TYPE.QUADROTOR);
+            var timeouts = kinds.Select(kind =>
+                (kind.Raw + "  TIMEOUT ERR CNT!\t", level, kind.Chinese + "超时、错误次数过多！")).ToArray();
+            AssertPx4ReplayNotices(timeouts, nonReplayType: MAV_TYPE.QUADROTOR,
+                expectedSpeech: timeouts.Select(notice => notice.Item3).ToArray(), sharedHealth: true);
 
             var fullNotices = kinds.Select(kind => (Raw: kind.Raw + "  OFF STALE TIMEOUT ERR CNT ERR DNST!\t",
                 Chinese: kind.Chinese + "无数据、数据过期、超时、错误次数过多、错误密度过高！")).ToArray();
@@ -4188,6 +4190,79 @@ namespace MissionPlannerTests.Utilities
                     CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
                     replay.Status("Error loading settings\t", critical, id);
                     Assert.AreEqual("Error loading settings\t", speaker.Accepted.Last());
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                Settings.config = previousSettings;
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void Px4PairedSensorSpeechPreservesCompleteOriginalLevelsAndSensorDetails()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY emergency = MAV_SEVERITY.EMERGENCY;
+            const string clipping = "Accel 3 clipping, not safe to fly!\t";
+            const string allFaults = "MAG #3 failed:  OFF STALE TIMEOUT ERR CNT ERR DNST!\t";
+            var notices = new[]
+            {
+                (clipping, critical, "加速度计 3 读数超量程，无法安全飞行！"),
+                ("Gyro 0 clipping, not safe to fly!\t", critical, "陀螺仪 0 读数超量程，无法安全飞行！"),
+                ("Accel #0 fail:  OFF!\t", emergency, "加速度计 #0 失效：无数据！"),
+                ("Gyro #1 fail:  STALE!\t", emergency, "陀螺仪 #1 失效：数据过期！"),
+                ("BARO #2 failed:  TIMEOUT ERR DNST!\t", emergency, "气压计 #2 失效：超时、错误密度过高！"),
+                (allFaults, emergency, "磁力计 #3 失效：无数据、数据过期、超时、错误次数过多、错误密度过高！"),
+            };
+            var speaker = new SpeechQueue();
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var previousSettings = Settings.config;
+            try
+            {
+                MAVLinkInterface.Speech = speaker;
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                Settings.Instance["speechenable"] = "True";
+                Settings.Instance["severity"] = "4";
+                foreach (var (version, hash) in ModernPx4SpeechBuilds)
+                using (var replay = new Replay())
+                {
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove(vehicle: MAV_TYPE.HEXAROTOR, version: version, hash: BitConverter.GetBytes(hash));
+                    ushort id = 1;
+
+                    foreach (var (wire, severity, expected) in notices)
+                        AssertSpeech(wire, severity, expected);
+                    AssertSpeech(clipping, emergency, clipping);
+                    AssertSpeech(allFaults, critical, allFaults);
+
+                    const string wrongReasonOrder = "Gyro #1 fail:  TIMEOUT STALE!\t";
+                    AssertSpeech(wrongReasonOrder, emergency, wrongReasonOrder);
+                    const string wrongNumber = "Gyro #4 fail:  STALE!\t";
+                    AssertSpeech(wrongNumber, emergency, wrongNumber);
+                    AssertSpeech(clipping.TrimEnd('\t'), critical, clipping.TrimEnd('\t'));
+
+                    int pending = speaker.Accepted.Count;
+                    replay.Status(allFaults.Substring(0, 50), emergency, id);
+                    Assert.AreEqual(pending, speaker.Accepted.Count);
+                    replay.Status(allFaults.Substring(50), critical, id++, sequence: 1);
+                    Assert.AreEqual(pending + 1, speaker.Accepted.Count);
+                    Assert.AreEqual(allFaults, speaker.Accepted.Last());
+
+                    replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: version, hash: BitConverter.GetBytes(hash));
+                    AssertSpeech(clipping, critical, clipping);
+
+                    void AssertSpeech(string raw, MAV_SEVERITY severity, string expected)
+                    {
+                        int before = speaker.Accepted.Count;
+                        replay.CompleteStatusText(raw, severity, id++);
+                        Assert.AreEqual(before + 1, speaker.Accepted.Count);
+                        Assert.AreEqual(expected, speaker.Accepted.Last(), $"{version:X8}/{severity}: {raw}");
+                        Assert.AreEqual(raw, replay.Receiver.MAV.cs.messages.Last().message);
+                        Assert.AreEqual(severity, replay.Receiver.MAV.cs.messageHighSeverity);
+                    }
                 }
             }
             finally
