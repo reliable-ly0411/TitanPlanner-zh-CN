@@ -2242,7 +2242,7 @@ namespace MissionPlannerTests.Utilities
                     replay.Status(compassAngle, MAV_SEVERITY.CRITICAL, 2136);
                     Assert.AreEqual(compassCountChinese, replay.Suffix(0));
                     Assert.AreEqual(compassAngleChinese, replay.Suffix(1));
-                    CollectionAssert.AreEqual(new[] { compassCount, compassAngle }, speaker.Accepted);
+                    CollectionAssert.AreEqual(new[] { compassCountChinese, compassAngleChinese }, speaker.Accepted);
                 }
             }
             finally
@@ -2311,12 +2311,12 @@ namespace MissionPlannerTests.Utilities
 
         [TestMethod]
         [DoNotParallelize]
-        public void Px4GnssFusionStateNoticesAreExactAndReplayOnly() =>
+        public void Px4GnssFusionStateNoticesKeepSeparateInfoAndWarningSpeech() =>
             AssertPx4ReplayNotices(new (string Raw, MAV_SEVERITY Level, string Chinese)[]
             {
                 (FusionStarted, MAV_SEVERITY.INFO, "GNSS 数据融合已开始"),
                 (FusionStopped, MAV_SEVERITY.WARNING, "GNSS 数据融合已停止"),
-            }, nonReplayType: MAV_TYPE.QUADROTOR);
+            }, nonReplayType: MAV_TYPE.QUADROTOR, expectedSpeech: new[] { FusionStarted, "GNSS 数据融合已停止" });
 
         [TestMethod]
         [DoNotParallelize]
@@ -3783,42 +3783,41 @@ namespace MissionPlannerTests.Utilities
                     bool modern = version >= 0x01110000;
                     bool estimatorVehicle = vehicle == MAV_TYPE.QUADROTOR;
                     bool airspeedVehicle = !estimatorVehicle;
-                    bool standardHealthVehicle = vehicle != MAV_TYPE.VTOL_TILTROTOR;
                     var cases = new[]
                     {
                         ("Preflight Fail: Compasses 180° inconsistent", critical,
-                            standardHealthVehicle ? "预检失败：罗盘读数相差 180°" : null),
+                            "预检失败：罗盘读数相差 180°"),
                         ("Preflight Fail: Found 1 compass (required: 2)", critical,
-                            standardHealthVehicle ? "预检失败：找到 1 个罗盘，需要 2 个" : null),
+                            "预检失败：找到 1 个罗盘，需要 2 个"),
                         ("Preflight Fail: Found 3 compass (required: 2)", critical, null),
                         ("Preflight Fail: Gyro 3 inconsistent - check cal", critical,
-                            standardHealthVehicle ? "预检失败：陀螺仪 3 读数不一致，请检查校准" : null),
+                            "预检失败：陀螺仪 3 读数不一致，请检查校准"),
                         ("Preflight Fail: Gyro 4 inconsistent - check cal", critical, null),
-                        (oldDistance, critical, standardHealthVehicle && !modern ? "预检失败：测距传感器 9 无有效数据" : null),
-                        (newDistance, critical, standardHealthVehicle && modern ? "预检失败：测距传感器 9 无有效数据" : null),
-                        ("Preflight Fail: barometer 3 missing", critical, standardHealthVehicle ? "预检失败：缺少气压计 3" : null),
+                        (oldDistance, critical, !modern ? "预检失败：测距传感器 9 无有效数据" : null),
+                        (newDistance, critical, modern ? "预检失败：测距传感器 9 无有效数据" : null),
+                        ("Preflight Fail: barometer 3 missing", critical, "预检失败：缺少气压计 3"),
                         ("Preflight Fail: Landing gear switch set in UP position", critical,
-                            standardHealthVehicle ? "预检失败：起落架开关处于收起位置" : null),
+                            "预检失败：起落架开关处于收起位置"),
                         (oldAirspeed, critical, airspeedVehicle && !modern ? "预检失败：空速过高，请检查空速校准" : null),
                         (newAirspeed, critical, airspeedVehicle && modern ? "预检失败：空速过高" : null),
-                        (oldLink, warning, standardHealthVehicle && !modern ? "预检失败：未连接地面站" : null),
-                        (newLink, warning, standardHealthVehicle && modern ? "预检失败：未连接到地面站" : null),
+                        (oldLink, warning, !modern ? "预检失败：未连接地面站" : null),
+                        (newLink, warning, modern ? "预检失败：未连接到地面站" : null),
                         ("Preflight Fail: No connection to the GCS", critical, null),
                         ("Preflight Fail: RC ERROR: RC18_DZ > 500", critical,
-                            standardHealthVehicle && !modern ? "预检失败：遥控通道 RC18_DZ 大于 500" : null),
+                            !modern ? "预检失败：遥控通道 RC18_DZ 大于 500" : null),
                         ("Preflight Fail: RC ERROR: RC18_DZ > 499", critical, null),
                         ("Preflight Fail: RC ERROR: RC1_MIN < 0", critical,
-                            standardHealthVehicle ? "预检失败：遥控器错误，RC1_MIN < 0" : null),
+                            "预检失败：遥控器错误，RC1_MIN < 0"),
                         ("Preflight Fail: RC ERROR: RC19_MIN < 0", critical, null),
                         ("Preflight Fail: RC ERROR: RC1_TRIM < MIN (1090/1100)", critical,
-                            standardHealthVehicle ? "预检失败：遥控器错误，RC1_TRIM 低于 MIN（1090/1100）" : null),
+                            "预检失败：遥控器错误，RC1_TRIM 低于 MIN（1090/1100）"),
                         ("Preflight Fail: ekf2 missing data", critical,
-                            estimatorVehicle ? "飞行前检查失败：EKF2 缺少数据" : null),
+                            "飞行前检查失败：EKF2 缺少数据"),
                         ("GPS reports critical jamming state\t", critical,
-                            estimatorVehicle && !modern ? "GPS 报告严重干扰" : null),
-                        (jamming, critical, estimatorVehicle && version == 0x011100ff ? "检测到 GPS 信号干扰" : null),
-                        (jamming, warning, estimatorVehicle && version == 0x011200ff ? "检测到 GPS 信号干扰" : null),
-                        ("GNSS signal jammed\t", critical, estimatorVehicle && version == 0x011200ff ? "GNSS 信号受到干扰" : null),
+                            !modern ? "GPS 报告严重干扰" : null),
+                        (jamming, critical, version == 0x011100ff ? "检测到 GPS 信号干扰" : null),
+                        (jamming, warning, version == 0x011200ff ? "检测到 GPS 信号干扰" : null),
+                        ("GNSS signal jammed\t", critical, version == 0x011200ff ? "GNSS 信号受到干扰" : null),
                     };
 
                     replay.Receiver.sysidcurrent = 1;
@@ -3844,6 +3843,157 @@ namespace MissionPlannerTests.Utilities
                     Assert.AreEqual(estimatorVehicle && version == 0x011100ff ? "GNSS 数据融合已开始" : fusion,
                         speaker.Accepted.Last());
                     settings["severity"] = "4";
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                Settings.config = previousSettings;
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void Px4SharedHealthSpeechWorksAcrossProvenAircraftAndRetainsVehicleConflicts()
+        {
+            const string battery = "Battery 2 disconnected\t";
+            const string navigation = "Navigation failure! Land and recalibrate sensors\t";
+            const string airspeed = "Preflight Fail: Airspeed invalid";
+            var vehicles = new[]
+            {
+                (MAV_TYPE.HEXAROTOR, true, false), (MAV_TYPE.OCTOROTOR, true, false),
+                (MAV_TYPE.TRICOPTER, true, false), (MAV_TYPE.HELICOPTER, true, false),
+                (MAV_TYPE.VTOL_DUOROTOR, false, true), (MAV_TYPE.VTOL_QUADROTOR, false, false),
+                (MAV_TYPE.VTOL_TILTROTOR, false, true), (MAV_TYPE.VTOL_RESERVED2, false, true),
+                (MAV_TYPE.GROUND_ROVER, false, false),
+            };
+            var speaker = new SpeechQueue();
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var previousSettings = Settings.config;
+            try
+            {
+                MAVLinkInterface.Speech = speaker;
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                Settings.Instance["speechenable"] = "True";
+                Settings.Instance["severity"] = "4";
+
+                foreach (var (version, fingerprint) in new[] { ModernPx4SpeechBuilds.First(), ModernPx4SpeechBuilds.Last() })
+                foreach (var (vehicle, rotary, supportsAirspeed) in vehicles)
+                using (var replay = new Replay())
+                {
+                    var hash = BitConverter.GetBytes(fingerprint);
+                    bool aircraft = vehicle != MAV_TYPE.GROUND_ROVER;
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove(vehicle: vehicle, version: version, hash: hash);
+                    ushort id = 1;
+                    Expect(battery, aircraft ? "2 号电池已断开" : battery);
+                    Expect("Preflight Fail: system power unavailable",
+                        aircraft ? "预检失败：系统供电不可用" : "Preflight Fail: system power unavailable");
+                    Expect("Preflight Fail: Missing FMU SD Card",
+                        aircraft ? "预检失败：缺少 FMU 的 SD 卡" : "Preflight Fail: Missing FMU SD Card");
+                    Expect("Preflight Fail: barometer 3 missing",
+                        aircraft ? "预检失败：缺少气压计 3" : "Preflight Fail: barometer 3 missing");
+                    Expect("Preflight Fail: GPS PDOP too high",
+                        aircraft ? "预检失败：GPS PDOP 过大" : "Preflight Fail: GPS PDOP too high");
+                    Expect(navigation, rotary && version == 0x010e00ff ? "导航故障，请降落并重新校准传感器" : navigation);
+                    Expect(airspeed, supportsAirspeed ? "预检失败：空速无效" : airspeed);
+                    replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: version, hash: hash);
+                    Expect(battery, battery);
+
+                    void Expect(string wire, string translated)
+                    {
+                        int before = speaker.Accepted.Count;
+                        replay.CompleteStatusText(wire, MAV_SEVERITY.CRITICAL, id++);
+                        Assert.AreEqual(before + 1, speaker.Accepted.Count);
+                        Assert.AreEqual(translated, speaker.Accepted.Last(), $"{version:X8}/{vehicle}: {wire}");
+                    }
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                Settings.config = previousSettings;
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void Px4GnssModeSpeechUsesFiniteReasonsAndTheOriginalSeverityOfEachMode()
+        {
+            var reasons = new[]
+            {
+                ("GPS fix too low", "GPS 定位等级过低"),
+                ("not enough GPS Satellites", "GPS 卫星数量不足"),
+                ("GPS PDOP too high", "GPS PDOP 过大"),
+                ("GPS Horizontal Pos Error too high", "GPS 水平位置误差过大"),
+                ("GPS Vertical Pos Error too high", "GPS 垂直位置误差过大"),
+                ("GPS Speed Accuracy too low", "GPS 速度精度过低"),
+                ("GPS Horizontal Pos Drift too high", "GPS 水平位置漂移过大"),
+                ("GPS Vertical Pos Drift too high", "GPS 垂直位置漂移过大"),
+                ("GPS Hor Speed Drift too high", "GPS 水平速度漂移过大"),
+                ("GPS Vert Speed Drift too high", "GPS 垂直速度漂移过大"),
+                ("Estimator not using GPS", "估计器未使用 GPS"),
+                ("Poor GPS Quality", "GPS 信号质量差"),
+            };
+            const string fail = "Preflight Fail: ";
+            const string notice = "Preflight: ";
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY warning = MAV_SEVERITY.WARNING;
+            var speaker = new SpeechQueue();
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var previousSettings = Settings.config;
+            try
+            {
+                MAVLinkInterface.Speech = speaker;
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                Settings.Instance["speechenable"] = "True";
+                Settings.Instance["severity"] = "4";
+                foreach (var (version, hash) in ModernPx4SpeechBuilds)
+                foreach (var vehicle in new[] { MAV_TYPE.QUADROTOR, MAV_TYPE.FIXED_WING, MAV_TYPE.GROUND_ROVER })
+                using (var replay = new Replay())
+                {
+                    bool eligible = vehicle != MAV_TYPE.GROUND_ROVER;
+                    bool hasSpoofing = version >= 0x01100000;
+                    bool hasJamming = version == 0x011200ff;
+                    var severityOfNotice = hasSpoofing ? warning : critical;
+                    var oppositeSeverity = hasSpoofing ? critical : warning;
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove(vehicle: vehicle, version: version, hash: BitConverter.GetBytes(hash));
+                    ushort id = 1;
+
+                    foreach (var (english, chinese) in reasons)
+                    {
+                        AssertSpeech(fail + english, critical, "预检失败：" + chinese, eligible);
+                        AssertSpeech(notice + english, severityOfNotice, "预检提示：" + chinese, eligible);
+                        AssertSpeech(notice + english, oppositeSeverity, null, false);
+                        AssertSpeech(fail + english, warning, null, false);
+                    }
+
+                    AssertSpeech(fail + "GPS signal spoofed", critical, "预检失败：GPS 信号遭欺骗", eligible && hasSpoofing);
+                    AssertSpeech(notice + "GPS signal spoofed", severityOfNotice, "预检提示：GPS 信号遭欺骗", eligible && hasSpoofing);
+                    AssertSpeech(fail + "GPS signal jammed", critical, "预检失败：GPS 信号受到干扰", eligible && hasJamming);
+                    AssertSpeech(notice + "GPS signal jammed", warning, "预检提示：GPS 信号受到干扰", eligible && hasJamming);
+                    AssertSpeech(fail + "Strong magnetic interference", critical, "飞行前检查失败：强磁干扰", eligible);
+                    AssertSpeech(notice + "Strong magnetic interference", warning, "预检提示：强磁干扰", eligible && hasJamming);
+                    AssertSpeech(fail + "GPS signal jammed\t", critical, null, false);
+                    AssertSpeech(notice + "GPS PDOP too high for receiver 2", severityOfNotice, null, false);
+                    AssertSpeech(notice + "GPS pdop too high", severityOfNotice, null, false);
+
+                    int count = speaker.Accepted.Count;
+                    replay.Status(notice + "GPS PDOP too high", MAV_SEVERITY.INFO, id);
+                    Assert.AreEqual(count, speaker.Accepted.Count);
+
+                    void AssertSpeech(string wire, MAV_SEVERITY severity, string chinese, bool translate)
+                    {
+                        int previous = speaker.Accepted.Count;
+                        replay.CompleteStatusText(wire, severity, id++);
+                        Assert.AreEqual(previous + 1, speaker.Accepted.Count);
+                        Assert.AreEqual(translate ? chinese : wire, speaker.Accepted.Last(), $"{version:X8}/{vehicle}/{severity}: {wire}");
+                        Assert.AreEqual(wire, replay.Receiver.MAV.cs.messages.Last().message);
+                        Assert.AreEqual(severity, replay.Receiver.MAV.cs.messageHighSeverity);
+                    }
                 }
             }
             finally
@@ -4106,7 +4256,7 @@ namespace MissionPlannerTests.Utilities
                     replay.Prove(vehicle: MAV_TYPE.FIXED_WING);
                     replay.Status(missing, MAV_SEVERITY.CRITICAL, 2057);
                     Assert.AreEqual(missingChinese, replay.Suffix(0));
-                    CollectionAssert.AreEqual(new[] { missing }, speaker.Accepted);
+                    CollectionAssert.AreEqual(new[] { missingChinese }, speaker.Accepted);
                 }
             }
             finally
@@ -4298,7 +4448,7 @@ namespace MissionPlannerTests.Utilities
                     replay.Prove(vehicle: MAV_TYPE.FIXED_WING, system: 2);
                     replay.Status(head, MAV_SEVERITY.CRITICAL, 363, system: 2);
                     replay.Status(tail, MAV_SEVERITY.CRITICAL, 363, sequence: 1, system: 2);
-                    // The separately proven stock fixed wing uses the display-only estimator fallback.
+                    // The separately proven fixed wing is outside the selected system's speech route.
                     Assert.AreEqual(thresholdTranslation, replay.Suffix(0, system: 2));
                     var otherState = replay.Receiver.MAVlist[2, 1].cs;
                     Assert.AreEqual(otherState.messageHigh, otherState.messageHighDisplay);

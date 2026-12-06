@@ -32,11 +32,12 @@ namespace MissionPlanner
                 if (!HasPx4SpeechChunkProof(text, raw))
                     return null;
 
-                var airspeed = Px4AirspeedSpeechText(state.HeartbeatType, tag, raw, text.severity);
-                if (airspeed != null || !IsEarlierPx4DiagnosticSource(state))
-                    return airspeed;
+                var vehicle = (MAVLink.MAV_TYPE)state.HeartbeatType;
+                if (!IsPx4SharedHealthSpeechVehicle(vehicle))
+                    return null;
 
-                return Px4BatterySpeechText(tag, raw, text.severity) ??
+                return Px4AirspeedSpeechText(vehicle, tag, raw, text.severity) ??
+                       Px4BatterySpeechText(tag, raw, text.severity) ??
                        Px4PowerResourceSpeechText(tag, raw, text.severity) ??
                        Px4StorageSpeechText(tag, raw, text.severity) ??
                        Px4SensorLinkSpeechText(state, tag, raw, text.severity);
