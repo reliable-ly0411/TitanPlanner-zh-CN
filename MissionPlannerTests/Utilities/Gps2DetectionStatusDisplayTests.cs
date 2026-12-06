@@ -415,18 +415,25 @@ namespace MissionPlannerTests.Utilities
             }
 
             const string rawShort = "Preflight Fail: Gyro Sensor 0 missing";
-            Assert.AreEqual("预检失败：缺少陀螺仪传感器 0", px.Translate(rawShort, severity: 2, listOnly: true));
+            const string expectedShort = "预检失败：缺少陀螺仪传感器 0";
+            Assert.AreEqual(expectedShort, px.Translate(rawShort, severity: 2, listOnly: true));
             Assert.IsNull(px.Translate(rawShort, severity: 4, listOnly: true));
             Assert.IsNull(px.Translate(rawShort, severity: 2, sequence: 2, listOnly: true));
             Assert.IsNull(px.Translate(rawShort, severity: 2, packetText: rawShort + "\0x", listOnly: true));
             Assert.IsNull(px.Translate("Preflight Fail: Gyro Sensor 4 missing", severity: 2, listOnly: true));
             Assert.IsNull(px.Translate("Arming denied: calibrating", severity: 2, listOnly: true));
             var fixedWing = Px4(vehicle: (byte)MAVLink.MAV_TYPE.FIXED_WING);
-            Assert.AreEqual("预检失败：缺少陀螺仪传感器 0", fixedWing.Translate(rawShort, severity: 2, listOnly: true));
+            Assert.AreEqual(expectedShort, fixedWing.Translate(rawShort, severity: 2, listOnly: true));
+            var duoRotor = Px4(vehicle: (byte)MAVLink.MAV_TYPE.VTOL_DUOROTOR);
+            Assert.AreEqual(expectedShort, duoRotor.Translate(rawShort, severity: 2, listOnly: true),
+                "Stock duorotor VTOL shares this Commander health check");
 
-            var unreviewedVehicle = Px4(vehicle: (byte)MAVLink.MAV_TYPE.VTOL_DUOROTOR);
-            foreach (var source in new[] { new Fixture(), Px4(marker: 1), unreviewedVehicle, Px4(version: 0x011002ff) })
-                Assert.IsNull(source.Translate(rawShort, severity: 2, listOnly: true));
+            Assert.IsNull(new Fixture().Translate(rawShort, severity: 2, listOnly: true), "Non-PX4 source");
+            Assert.IsNull(Px4(marker: 1).Translate(rawShort, severity: 2, listOnly: true), "Unrecognized build fingerprint");
+            Assert.IsNull(Px4(version: 0x011002ff).Translate(rawShort, severity: 2, listOnly: true),
+                "Firmware version does not match the pinned build fingerprint");
+            var rover = Px4(vehicle: (byte)MAVLink.MAV_TYPE.GROUND_ROVER);
+            Assert.IsNull(rover.Translate(rawShort, severity: 2, listOnly: true), "Ground rover is outside this health check scope");
             const string rawLong = "Arming denied: Resolve system health failures first\t";
             Assert.IsNull(px.TranslateAssembled(rawLong.Substring(5), 2));
             Assert.IsNull(px.TranslateAssembled(rawLong, 4));
