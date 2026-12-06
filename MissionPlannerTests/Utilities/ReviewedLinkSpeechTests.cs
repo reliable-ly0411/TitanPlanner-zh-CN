@@ -644,6 +644,48 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void SharedFenceDiagnosticSpeechKeepsFirmwareScopeAndProximityBounds()
+        {
+            const string breach = "Arm: Vehicle breaching Circle fence";
+            const string boundary = "Arm: FENCE_ALT_MAX < FENCE_ALT_MIN";
+            const string knownSensor = "Arm: PRX5: Not Connected";
+            const string unknownSensor = "Arm: PRX6: Not Connected";
+            const string trackerCheck = "Arm: Check fence";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040703ffu, CopterHash);
+                    replay.Status(knownSensor, MAV_SEVERITY.CRITICAL);
+                    replay.Status(unknownSensor, MAV_SEVERITY.CRITICAL);
+                    replay.Status(boundary, MAV_SEVERITY.CRITICAL);
+                    replay.Status("PreArm: FENCE_ALT_MAX < FENCE_ALT_MIN", MAV_SEVERITY.CRITICAL);
+                    replay.Status(breach, MAV_SEVERITY.CRITICAL);
+                    replay.Status(breach, MAV_SEVERITY.WARNING);
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.AreEqual(breach, rows[rows.Count - 2].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.CRITICAL, rows[rows.Count - 2].severity);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.FIXED_WING, 0x040507ffu, "0358a9c2");
+                    replay.Status(breach, MAV_SEVERITY.CRITICAL);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.ANTENNA_TRACKER, 0x040507ffu, "a6c06e8b");
+                    replay.Status(trackerCheck, MAV_SEVERITY.CRITICAL);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    "解锁：PRX5：未连接", unknownSensor, "解锁：FENCE_ALT_MAX 小于 FENCE_ALT_MIN",
+                    "解锁：载具正在违反圆形围栏", breach, breach, trackerCheck,
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void ReviewedArduPilotEstimatorAndImuSpeechPreservesRawTextAndQueue()
         {
             var cases = new (string Raw, MAV_SEVERITY Severity, string Chinese)[]

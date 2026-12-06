@@ -2544,6 +2544,10 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: Baro: GPS alt error 126m", (byte)2, (byte)1, null),
                 ("PreArm: SERIAL2_OPTIONS bit 10 ('no forward mavlink') must not be set; use MAVn_OPTIONS bit 1 instead",
                     (byte)2, (byte)1, "解锁前：SERIAL2_OPTIONS 的第 10 位（不转发 MAVLink）必须清除，请改用 MAVn_OPTIONS 的第 1 位"),
+            }, expectedSpeechNotices: new[]
+            {
+                ("Arm: PRX5: Not Connected", (byte)2),
+                ("Arm: FENCE_ALT_MAX < FENCE_ALT_MIN", (byte)2),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
             {
@@ -2567,7 +2571,7 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: vehicle outside fence", (byte)2, (byte)1, "解锁前：载具位于围栏外"),
                 ("Arm: Invalid FENCE_ALT_MAX value", (byte)2, (byte)1, "解锁：FENCE_ALT_MAX 值无效"),
                 ("PreArm: vehicle outside fence", (byte)2, (byte)100, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: Invalid FENCE_ALT_MAX value", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040100ff, "ea559a56", new[]
             {
                 ("PreArm: winch unhealthy", (byte)2, (byte)1, "解锁前：绞盘工作异常"),
@@ -3010,7 +3014,7 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: PRX2: Not Connected", (byte)2, (byte)1, "解锁前：PRX2：未连接"),
                 ("Arm: PRX3: No Data", (byte)2, (byte)1, "解锁：PRX3：无数据"),
                 ("Arm: PRX4: Not Connected", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: PRX3: No Data", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040507ff, "30257f01", new[]
             {
                 ("PreArm: PRX3: No Data", (byte)2, (byte)1, "解锁前：PRX3：无数据"),
@@ -3023,7 +3027,7 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: PRX6: No Data", (byte)2, (byte)1, null),
                 ("PreArm: PRX5: No Data", (byte)4, (byte)1, null),
                 ("Arm: PRX4: Not Connect", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: PRX4: Not Connected", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040200ff, "67892169", new[]
             {
                 ("PreArm: PRX1: No Data", (byte)2, (byte)1, (string)null),

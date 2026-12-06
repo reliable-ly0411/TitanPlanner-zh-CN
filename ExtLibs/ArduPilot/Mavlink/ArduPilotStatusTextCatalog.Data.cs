@@ -294,6 +294,13 @@ namespace MissionPlanner
             var builds115 = new[] { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154, 161, 162, 163 };
             var builds116 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 161, 162, 163 };
             var builds117 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 163 };
+            var builds118 = new[] { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 100, 101, 102, 103, 104, 105, 106, 107, 108, 124, 125, 126, 127, 128, 129, 161, 162, 163 };
+            var builds119 = new[] { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 161, 162, 163 };
+            var builds120 = new[] { 43, 44, 45, 46, 47, 48, 49, 50, 81, 82, 83, 84, 85, 86, 87, 88, 109, 110, 111, 112, 113, 114, 115, 116, 130, 131, 132, 133, 142, 143, 144, 145, 146, 147, 148, 149 };
+            var builds121 = new[] { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 100, 101, 102, 103, 104, 105, 106, 107, 108, 124, 125, 126, 127, 128, 129, 134, 135, 136, 137, 138, 139, 140, 141, 161, 162, 163 };
+            var builds122 = new[] { 43, 44, 45, 46, 81, 82, 83, 84, 109, 110, 111, 112 };
+            var builds123 = new[] { 47, 48, 49, 50, 85, 86, 87, 88, 130, 131, 132, 133 };
+            var builds124 = new[] { 43, 44, 45, 46, 47, 48, 49, 50, 81, 82, 83, 84, 85, 86, 87, 88, 109, 110, 111, 112, 113, 114, 115, 116, 130, 131, 132, 133, 150, 152, 154 };
             return new[]
             {
                 new[]
@@ -848,6 +855,47 @@ namespace MissionPlanner
                     new StatusRule("Arm:\\ PiccoloCAN:\\ ESC\\ ((?:1[0-6]|[1-9]))\\ is\\ hardware\\ inhibited", "Arm: PiccoloCAN: ESC {0} is hardware inhibited", builds58),
                     new StatusRule("Arm:\\ PiccoloCAN:\\ ESC\\ ((?:1[0-6]|[1-9]))\\ not\\ detected", "Arm: PiccoloCAN: ESC {0} not detected", builds58),
                     new StatusRule("Arm:\\ PiccoloCAN:\\ Servo\\ ((?:1[0-6]|[1-9]))\\ not\\ detected", "Arm: PiccoloCAN: Servo {0} not detected", builds58),
+                    new StatusRule("Arm:\\ Terrain\\ out\\ of\\ memory", "Arm: Terrain out of memory", builds51),
+                    new StatusRule("Arm:\\ terrain\\ disabled", "Arm: terrain disabled", builds51),
+                    new StatusRule("Arm:\\ terrain\\ required\\ but\\ disabled", "Arm: terrain required but disabled", builds51),
+                    new StatusRule("Arm:\\ Check\\ fence", "Arm: Check fence", builds118),
+                    new StatusRule("Arm:\\ FENCE_ALT_MAX\\ <\\ FENCE_ALT_MIN", "Arm: FENCE_ALT_MAX < FENCE_ALT_MIN", builds119),
+                    new StatusRule("Arm:\\ FENCE_MARGIN\\ too\\ big", "Arm: FENCE_MARGIN too big", builds119),
+                    new StatusRule("Arm:\\ Fence\\ requires\\ position", "Arm: Fence requires position", builds119),
+                    new StatusRule("Arm:\\ Fences\\ enabled,\\ but\\ none\\ selected", "Arm: Fences enabled, but none selected", builds119),
+                    new StatusRule("Arm:\\ Invalid\\ FENCE_MARGIN\\ value", "Arm: Invalid FENCE_MARGIN value", builds119),
+                    new StatusRule("Arm:\\ Invalid\\ FENCE_MARGIN_XY\\ value", "Arm: Invalid FENCE_MARGIN_XY value", builds58),
+                    new StatusRule("Arm:\\ PRX([1-5]):\\ No\\ Data", "Arm: PRX{0}: No Data", builds120),
+                    new StatusRule("Arm:\\ PRX([1-5]):\\ Not\\ Connected", "Arm: PRX{0}: Not Connected", builds120),
+                    new StatusRule("Arm:\\ FENCE_MARGIN\\ is\\ less\\ than\\ FENCE_RADIUS", "Arm: FENCE_MARGIN is less than FENCE_RADIUS", builds118),
+                    new StatusRule("Arm:\\ Fences\\ invalid", "Arm: Fences invalid", builds118),
+                    new StatusRule("Arm:\\ Invalid\\ FENCE_ALT_MAX\\ value", "Arm: Invalid FENCE_ALT_MAX value", builds119),
+                    new StatusRule("Arm:\\ Invalid\\ FENCE_ALT_MIN\\ value", "Arm: Invalid FENCE_ALT_MIN value", builds119),
+                    new StatusRule("Arm:\\ Invalid\\ FENCE_RADIUS\\ value", "Arm: Invalid FENCE_RADIUS value", builds118),
+                    new StatusRule("Arm:\\ Margin\\ is\\ less\\ than\\ inclusion\\ circle\\ radius", "Arm: Margin is less than inclusion circle radius", builds118),
+                    new StatusRule("Arm:\\ vehicle\\ outside\\ fence", "Arm: vehicle outside fence", builds118),
+                    new StatusRule("Arm:\\ PRX1:\\ No\\ Data", "Arm: PRX1: No Data", builds121),
+                    new StatusRule("Arm:\\ PRX1:\\ Not\\ Connected", "Arm: PRX1: Not Connected", builds121),
+                    new StatusRule("Arm:\\ PRX2:\\ No\\ Data", "Arm: PRX2: No Data", builds121),
+                    new StatusRule("Arm:\\ PRX2:\\ Not\\ Connected", "Arm: PRX2: Not Connected", builds121),
+                    new StatusRule("Arm:\\ PRX3:\\ No\\ Data", "Arm: PRX3: No Data", builds121),
+                    new StatusRule("Arm:\\ PRX3:\\ Not\\ Connected", "Arm: PRX3: Not Connected", builds121),
+                    new StatusRule("Arm:\\ Invalid\\ Circle\\ FENCE_RADIUS\\ value", "Arm: Invalid Circle FENCE_RADIUS value", builds122),
+                    new StatusRule("Arm:\\ Polygon\\ fence\\ margin\\ is\\ less\\ than\\ inclusion\\ circle\\ radius", "Arm: Polygon fence margin is less than inclusion circle radius", builds122),
+                    new StatusRule("Arm:\\ Polygon\\ fence\\(s\\)\\ invalid", "Arm: Polygon fence(s) invalid", builds122),
+                    new StatusRule("Arm:\\ TERRAIN_SPACING\\ can't\\ be\\ <=\\ 0", "Arm: TERRAIN_SPACING can't be <= 0", builds123),
+                    new StatusRule("Arm:\\ Vehicle\\ breaching\\ Circle\\ and\\ Min\\ Alt\\ fences", "Arm: Vehicle breaching Circle and Min Alt fences", builds124),
+                    new StatusRule("Arm:\\ Vehicle\\ breaching\\ Circle\\ and\\ Polygon\\ fences", "Arm: Vehicle breaching Circle and Polygon fences", builds124),
+                    new StatusRule("Arm:\\ Vehicle\\ breaching\\ Circle\\ fence", "Arm: Vehicle breaching Circle fence", builds124),
+                    new StatusRule("Arm:\\ Vehicle\\ breaching\\ Max\\ Alt\\ and\\ Circle\\ fences", "Arm: Vehicle breaching Max Alt and Circle fences", builds124),
+                    new StatusRule("Arm:\\ Vehicle\\ breaching\\ Max\\ Alt\\ and\\ Min\\ Alt\\ fences", "Arm: Vehicle breaching Max Alt and Min Alt fences", builds124),
+                    new StatusRule("Arm:\\ Vehicle\\ breaching\\ Max\\ Alt\\ and\\ Polygon\\ fences", "Arm: Vehicle breaching Max Alt and Polygon fences", builds124),
+                    new StatusRule("Arm:\\ Vehicle\\ breaching\\ Max\\ Alt\\ fence", "Arm: Vehicle breaching Max Alt fence", builds124),
+                    new StatusRule("Arm:\\ Vehicle\\ breaching\\ Min\\ Alt\\ fence", "Arm: Vehicle breaching Min Alt fence", builds124),
+                    new StatusRule("Arm:\\ Vehicle\\ breaching\\ Polygon\\ and\\ Min\\ Alt\\ fences", "Arm: Vehicle breaching Polygon and Min Alt fences", builds124),
+                    new StatusRule("Arm:\\ Vehicle\\ breaching\\ Polygon\\ fence", "Arm: Vehicle breaching Polygon fence", builds124),
+                    new StatusRule("Arm:\\ terrain\\ data\\ expired,\\ possible\\ errors", "Arm: terrain data expired, possible errors", builds123),
+                    new StatusRule("Arm:\\ waiting\\ for\\ terrain\\ data", "Arm: waiting for terrain data", builds123),
                 },
                 new[]
                 {
