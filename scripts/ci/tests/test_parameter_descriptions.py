@@ -136,7 +136,7 @@ class ParameterCatalogTests(unittest.TestCase):
             'read-only': {'STAT_RESET'},
             'attitude': {'AHRS_ORIENTATION'},
             'battery': {'BATT_WATT_MAX', *(f'BATT{i}_WATT_MAX' for i in range(2, 10))},
-            'compass': {'COMPASS_CAL_FIT', *(f'COMPASS_ORIENT{s}' for s in ('', '2', '3'))},
+            'compass': {'COMPASS_CAL_FIT', 'COMPASS_LEARN', *(f'COMPASS_ORIENT{s}' for s in ('', '2', '3'))},
         }
         original_records = {key: record for key, record in records.items()
                             if key not in added_keys and key not in after_fixture.get(group, ())}
@@ -247,7 +247,7 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(367070, len(descriptions))
+        self.assertEqual(367080, len(descriptions))
         self.assertEqual(26541, len({(f, p) for f, v, p in descriptions}))
         new_readonly_scopes = {
             **{('Copter', f'4.1.{patch}'): 31 for patch in range(6)},
@@ -589,6 +589,9 @@ class ParameterCatalogTests(unittest.TestCase):
                     self.assertEqual(46, len(options))
                     self.assertEqual('Yaw293Pitch68Roll180', options['38'])
                     self.assertNotIn('41', options)
+                if family == 'Tracker' and version in ('4.7.1', '4.7.3'):
+                    choices = records['COMPASS_LEARN'].findall('values/value')
+                    self.assertEqual(['0', '2', '3'], [choice.get('code') for choice in choices])
                 records = self.original_review_records('compass', release, records)
                 self.assertEqual(78, len(records))
                 self.assertTrue(held.isdisjoint(records))

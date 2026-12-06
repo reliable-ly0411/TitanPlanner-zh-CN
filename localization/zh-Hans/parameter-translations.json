@@ -1234022,6 +1234022,60 @@
       "englishSha256": "540d4236fa7a4f64e1cee5a35767a558189e6fb199aaff0a843d65191322dd39",
       "recordSha256": "4c8d5b8ceb1c86a490d1343e6c5e1747e3ee8bd2aea975b7c98c3aa34f8dc777",
       "chinese": "设置汇总电流和电压时使用的电池监测器。为 0 时使用本实例之后编号的健康监测器；非 0 时使用按位选中的健康监测器，排除本实例。电流求和。电压默认取平均值，启用监测器的最小电压选项后取最低值。"
+    },
+    {
+      "family": "Sub",
+      "parameter": "COMPASS_LEARN",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.3"
+      ],
+      "english": "Enable or disable the automatic learning of compass offsets. You can enable learning either using a compass-only method that is suitable only for fixed wing aircraft or using the offsets learnt by the active EKF state estimator. If this option is enabled then the learnt offsets are saved when you disarm the vehicle. If InFlight learning is enabled then the compass with automatically start learning once a flight starts (must be armed). While InFlight learning is running you cannot use position control modes.",
+      "englishSha256": "ed272a96aa6895deaf7c50ee8a25abfe92477deac04f6c8d3eba4ded170662ea",
+      "recordSha256": "fc1c0f715fe8481818c377cc8b706c8130143e81c766594eccddcf17580d9081",
+      "chinese": "罗盘偏移学习。原选项 0 为关闭，2 为 EKF 学习，3 为飞行中学习。选项 3 的共享实现要求软件解锁并经过计时，且须有可用并收敛的航向估计才尝试固定航向校准；本机型从软件解锁状态开始计时。校准成功后固件保存结果并关闭这一模式。对 Sub，选项 2 在上锁时保存 EKF 提供的偏移，前提是 AHRS 正在使用罗盘且能取得相应偏移。原文中固定翼的位置控制限制不用于描述 Sub 的模式行为。"
+    },
+    {
+      "family": "Tracker",
+      "parameter": "COMPASS_LEARN",
+      "field": "Description",
+      "versions": [
+        "4.7.1",
+        "4.7.3"
+      ],
+      "english": "Enable or disable the automatic learning of compass offsets. You can enable learning either using a compass-only method that is suitable only for fixed wing aircraft or using the offsets learnt by the active EKF state estimator. If this option is enabled then the learnt offsets are saved when you disarm the vehicle. If InFlight learning is enabled then the compass with automatically start learning once a flight starts (must be armed). While InFlight learning is running you cannot use position control modes.",
+      "englishSha256": "ed272a96aa6895deaf7c50ee8a25abfe92477deac04f6c8d3eba4ded170662ea",
+      "recordSha256": "fc1c0f715fe8481818c377cc8b706c8130143e81c766594eccddcf17580d9081",
+      "chinese": "罗盘偏移学习。原选项 0 为关闭，2 为 EKF 学习，3 为飞行中学习。选项 3 的共享实现要求软件解锁并经过计时，且须有可用并收敛的航向估计才尝试固定航向校准；本机型从软件解锁状态开始计时。校准成功后固件保存结果并关闭这一模式。适用范围勘误：Tracker 的舵机上锁流程没有选项 2 的 EKF 偏移保存步骤，原文关于上锁时保存偏移和位置控制模式的概括不适用于此流程。"
+    },
+    {
+      "family": "Plane",
+      "parameter": "TERRAIN_FOLLOW",
+      "field": "Description",
+      "versions": [
+        "4.4.0",
+        "4.4.1",
+        "4.4.2",
+        "4.4.3",
+        "4.5.0"
+      ],
+      "english": "This enables terrain following for CRUISE mode, FBWB mode, RTL and for rally points. To use this option you also need to set TERRAIN_ENABLE to 1, which enables terrain data fetching from the GCS, and you need to have a GCS that supports sending terrain data to the aircraft. When terrain following is enabled then CRUISE and FBWB mode will hold height above terrain rather than height above home. In RTL the return to launch altitude will be considered to be a height above the terrain. Rally point altitudes will be taken as height above the terrain. This option does not affect mission items, which have a per-waypoint flag for whether they are height above home or height above the terrain. To use terrain following missions you need a ground station which can set the waypoint type to be a terrain height waypoint when creating the mission.",
+      "englishSha256": "a5e2da1d976ee61c264b6eb897a7d1b17ced027db8fa5657b113ec62de6d8162",
+      "recordSha256": "9289edd9f605f8c46651ed514295d2d1a831c57e6715d54bd4558b2d3415d823",
+      "chinese": "按飞行模式选择地形跟随。位 0 是全局开关，其余位对应原位掩码中的模式；旧版原表的“启用”是全局开关的简写，固件还支持按位选择模式。运行时需要启用 TERRAIN_ENABLE 并有可用的地形数据，支持地形数据的地面站可向飞控提供数据。启用且数据可用时，FBWB 和 CRUISE 可保持相对地形的高度，RTL 的返航高度和适用的集结点高度也可按地形解释。允许暂停地形跟随的模式还取决于当前暂停状态。任务航点自身的高度参考系由航点记录决定。"
+    },
+    {
+      "family": "Plane",
+      "parameter": "TERRAIN_FOLLOW",
+      "field": "Description",
+      "versions": [
+        "4.6.0"
+      ],
+      "english": "This enables terrain following for CRUISE mode, FBWB mode, RTL and for rally points. To use this option you also need to set TERRAIN_ENABLE to 1, which enables terrain data fetching from the GCS, and you need to have a GCS that supports sending terrain data to the aircraft. When terrain following is enabled then CRUISE and FBWB mode will hold height above terrain rather than height above home. In RTL the return to launch altitude will be considered to be a height above the terrain. Rally point altitudes will be taken as height above the terrain. This option does not affect mission items, which have a per-waypoint flag for whether they are height above home or height above the terrain. To use terrain following missions you need a ground station which can set the waypoint type to be a terrain height waypoint when creating the mission.",
+      "englishSha256": "a5e2da1d976ee61c264b6eb897a7d1b17ced027db8fa5657b113ec62de6d8162",
+      "recordSha256": "e07421cab55a1c46d528665e62b08d129444389bf140cd1d4d82ff35e3d9d0d9",
+      "chinese": "按飞行模式选择地形跟随。位 0 是全局开关，其余位对应原位掩码中的模式；运行时需要启用 TERRAIN_ENABLE 并有可用的地形数据，支持地形数据的地面站可向飞控提供数据。启用且数据可用时，FBWB 和 CRUISE 可保持相对地形的高度，RTL 的返航高度和适用的集结点高度也可按地形解释。允许暂停地形跟随的模式还取决于当前暂停状态。任务航点自身的高度参考系由航点记录决定。"
     }
   ],
   "descriptionReuse": [
