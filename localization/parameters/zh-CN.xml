@@ -331676,6 +331676,70 @@
     <english>Masked with the SBP msg_type field to determine whether SBR1/SBR2 data is logged</english>
     <chinese>将掩码与 SBP 消息的 msg_type 字段按位与。结果非零时记录相应的 SBP 原始数据。该版本实际注册的日志名为 SBRH 和 SBRM，原文写为 SBR1 和 SBR2。</chinese>
   </translation>
+  <translation family="Copter" parameter="CAM1_RELAY_ON" field="Description" versions="4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6" englishSha256="f7060c2cc0d8d84d423ac8b8cc7711b079fb473f598be21c00f570acccbe34fa" recordSha256="f78b2c60bf57e98d02de17b31621ecd8f769e014b52fa418225220fc0e7ee230">
+    <english>This sets whether the relay goes high or low when it triggers. Note that you should also set RELAY_DEFAULT appropriately for your camera</english>
+    <chinese>相机快门触发时由相机后端请求的继电器逻辑电平。0 为低，1 为高。触发结束后，后端请求反向电平。原文引用的 RELAY_DEFAULT 属于旧版，当前相机触发电平由本参数决定。</chinese>
+  </translation>
+  <translation family="Copter" parameter="CAM2_RELAY_ON" field="Description" versions="4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6" englishSha256="f7060c2cc0d8d84d423ac8b8cc7711b079fb473f598be21c00f570acccbe34fa" recordSha256="e97102566bb2347d9bf6498d04dbb89c3680aa3eb992bdea1fce1284dad0ee42">
+    <english>This sets whether the relay goes high or low when it triggers. Note that you should also set RELAY_DEFAULT appropriately for your camera</english>
+    <chinese>相机快门触发时由相机后端请求的继电器逻辑电平。0 为低，1 为高。触发结束后，后端请求反向电平。原文引用的 RELAY_DEFAULT 属于旧版，当前相机触发电平由本参数决定。</chinese>
+  </translation>
+  <translation family="Plane" parameter="CAM1_RELAY_ON" field="Description" versions="4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6" englishSha256="f7060c2cc0d8d84d423ac8b8cc7711b079fb473f598be21c00f570acccbe34fa" recordSha256="f78b2c60bf57e98d02de17b31621ecd8f769e014b52fa418225220fc0e7ee230">
+    <english>This sets whether the relay goes high or low when it triggers. Note that you should also set RELAY_DEFAULT appropriately for your camera</english>
+    <chinese>相机快门触发时由相机后端请求的继电器逻辑电平。0 为低，1 为高。触发结束后，后端请求反向电平。原文引用的 RELAY_DEFAULT 属于旧版，当前相机触发电平由本参数决定。</chinese>
+  </translation>
+  <translation family="Plane" parameter="CAM2_RELAY_ON" field="Description" versions="4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6" englishSha256="f7060c2cc0d8d84d423ac8b8cc7711b079fb473f598be21c00f570acccbe34fa" recordSha256="e97102566bb2347d9bf6498d04dbb89c3680aa3eb992bdea1fce1284dad0ee42">
+    <english>This sets whether the relay goes high or low when it triggers. Note that you should also set RELAY_DEFAULT appropriately for your camera</english>
+    <chinese>相机快门触发时由相机后端请求的继电器逻辑电平。0 为低，1 为高。触发结束后，后端请求反向电平。原文引用的 RELAY_DEFAULT 属于旧版，当前相机触发电平由本参数决定。</chinese>
+  </translation>
+  <translation family="Rover" parameter="CAM1_RELAY_ON" field="Description" versions="4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6" englishSha256="f7060c2cc0d8d84d423ac8b8cc7711b079fb473f598be21c00f570acccbe34fa" recordSha256="f78b2c60bf57e98d02de17b31621ecd8f769e014b52fa418225220fc0e7ee230">
+    <english>This sets whether the relay goes high or low when it triggers. Note that you should also set RELAY_DEFAULT appropriately for your camera</english>
+    <chinese>相机快门触发时由相机后端请求的继电器逻辑电平。0 为低，1 为高。触发结束后，后端请求反向电平。原文引用的 RELAY_DEFAULT 属于旧版，当前相机触发电平由本参数决定。</chinese>
+  </translation>
+  <translation family="Rover" parameter="CAM2_RELAY_ON" field="Description" versions="4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6" englishSha256="f7060c2cc0d8d84d423ac8b8cc7711b079fb473f598be21c00f570acccbe34fa" recordSha256="e97102566bb2347d9bf6498d04dbb89c3680aa3eb992bdea1fce1284dad0ee42">
+    <english>This sets whether the relay goes high or low when it triggers. Note that you should also set RELAY_DEFAULT appropriately for your camera</english>
+    <chinese>相机快门触发时由相机后端请求的继电器逻辑电平。0 为低，1 为高。触发结束后，后端请求反向电平。原文引用的 RELAY_DEFAULT 属于旧版，当前相机触发电平由本参数决定。</chinese>
+  </translation>
+  <translation family="Copter" parameter="CAM1_RELAY_ON" field="Description" versions="4.6.1,4.6.2,4.7.0" englishSha256="f7060c2cc0d8d84d423ac8b8cc7711b079fb473f598be21c00f570acccbe34fa" recordSha256="f78b2c60bf57e98d02de17b31621ecd8f769e014b52fa418225220fc0e7ee230">
+    <english>This sets whether the relay goes high or low when it triggers. Note that you should also set RELAY_DEFAULT appropriately for your camera</english>
+    <chinese>相机快门触发时由相机后端请求的继电器逻辑电平。0 为低，1 为高。触发结束后，后端请求反向电平。原文引用的 RELAY_DEFAULT 属于旧版，当前相机触发电平由本参数决定。启用继电器输出反相时，实际引脚电平随之反相。</chinese>
+  </translation>
+  <translation family="Copter" parameter="CAM2_RELAY_ON" field="Description" versions="4.6.1,4.6.2,4.7.0" englishSha256="f7060c2cc0d8d84d423ac8b8cc7711b079fb473f598be21c00f570acccbe34fa" recordSha256="e97102566bb2347d9bf6498d04dbb89c3680aa3eb992bdea1fce1284dad0ee42">
+    <english>This sets whether the relay goes high or low when it triggers. Note that you should also set RELAY_DEFAULT appropriately for your camera</english>
+    <chinese>相机快门触发时由相机后端请求的继电器逻辑电平。0 为低，1 为高。触发结束后，后端请求反向电平。原文引用的 RELAY_DEFAULT 属于旧版，当前相机触发电平由本参数决定。启用继电器输出反相时，实际引脚电平随之反相。</chinese>
+  </translation>
+  <translation family="Plane" parameter="CAM1_RELAY_ON" field="Description" versions="4.6.1,4.6.2,4.7.0" englishSha256="f7060c2cc0d8d84d423ac8b8cc7711b079fb473f598be21c00f570acccbe34fa" recordSha256="f78b2c60bf57e98d02de17b31621ecd8f769e014b52fa418225220fc0e7ee230">
+    <english>This sets whether the relay goes high or low when it triggers. Note that you should also set RELAY_DEFAULT appropriately for your camera</english>
+    <chinese>相机快门触发时由相机后端请求的继电器逻辑电平。0 为低，1 为高。触发结束后，后端请求反向电平。原文引用的 RELAY_DEFAULT 属于旧版，当前相机触发电平由本参数决定。启用继电器输出反相时，实际引脚电平随之反相。</chinese>
+  </translation>
+  <translation family="Plane" parameter="CAM2_RELAY_ON" field="Description" versions="4.6.1,4.6.2,4.7.0" englishSha256="f7060c2cc0d8d84d423ac8b8cc7711b079fb473f598be21c00f570acccbe34fa" recordSha256="e97102566bb2347d9bf6498d04dbb89c3680aa3eb992bdea1fce1284dad0ee42">
+    <english>This sets whether the relay goes high or low when it triggers. Note that you should also set RELAY_DEFAULT appropriately for your camera</english>
+    <chinese>相机快门触发时由相机后端请求的继电器逻辑电平。0 为低，1 为高。触发结束后，后端请求反向电平。原文引用的 RELAY_DEFAULT 属于旧版，当前相机触发电平由本参数决定。启用继电器输出反相时，实际引脚电平随之反相。</chinese>
+  </translation>
+  <translation family="Rover" parameter="CAM1_RELAY_ON" field="Description" versions="4.6.0,4.6.1,4.7.0" englishSha256="f7060c2cc0d8d84d423ac8b8cc7711b079fb473f598be21c00f570acccbe34fa" recordSha256="f78b2c60bf57e98d02de17b31621ecd8f769e014b52fa418225220fc0e7ee230">
+    <english>This sets whether the relay goes high or low when it triggers. Note that you should also set RELAY_DEFAULT appropriately for your camera</english>
+    <chinese>相机快门触发时由相机后端请求的继电器逻辑电平。0 为低，1 为高。触发结束后，后端请求反向电平。原文引用的 RELAY_DEFAULT 属于旧版，当前相机触发电平由本参数决定。启用继电器输出反相时，实际引脚电平随之反相。</chinese>
+  </translation>
+  <translation family="Rover" parameter="CAM2_RELAY_ON" field="Description" versions="4.6.0,4.6.1,4.7.0" englishSha256="f7060c2cc0d8d84d423ac8b8cc7711b079fb473f598be21c00f570acccbe34fa" recordSha256="e97102566bb2347d9bf6498d04dbb89c3680aa3eb992bdea1fce1284dad0ee42">
+    <english>This sets whether the relay goes high or low when it triggers. Note that you should also set RELAY_DEFAULT appropriately for your camera</english>
+    <chinese>相机快门触发时由相机后端请求的继电器逻辑电平。0 为低，1 为高。触发结束后，后端请求反向电平。原文引用的 RELAY_DEFAULT 属于旧版，当前相机触发电平由本参数决定。启用继电器输出反相时，实际引脚电平随之反相。</chinese>
+  </translation>
+  <translation family="Sub" parameter="CAM1_RELAY_ON" field="Description" versions="4.7.0" englishSha256="f7060c2cc0d8d84d423ac8b8cc7711b079fb473f598be21c00f570acccbe34fa" recordSha256="f78b2c60bf57e98d02de17b31621ecd8f769e014b52fa418225220fc0e7ee230">
+    <english>This sets whether the relay goes high or low when it triggers. Note that you should also set RELAY_DEFAULT appropriately for your camera</english>
+    <chinese>相机快门触发时由相机后端请求的继电器逻辑电平。0 为低，1 为高。触发结束后，后端请求反向电平。原文引用的 RELAY_DEFAULT 属于旧版，当前相机触发电平由本参数决定。启用继电器输出反相时，实际引脚电平随之反相。</chinese>
+  </translation>
+  <translation family="Sub" parameter="CAM2_RELAY_ON" field="Description" versions="4.7.0" englishSha256="f7060c2cc0d8d84d423ac8b8cc7711b079fb473f598be21c00f570acccbe34fa" recordSha256="e97102566bb2347d9bf6498d04dbb89c3680aa3eb992bdea1fce1284dad0ee42">
+    <english>This sets whether the relay goes high or low when it triggers. Note that you should also set RELAY_DEFAULT appropriately for your camera</english>
+    <chinese>相机快门触发时由相机后端请求的继电器逻辑电平。0 为低，1 为高。触发结束后，后端请求反向电平。原文引用的 RELAY_DEFAULT 属于旧版，当前相机触发电平由本参数决定。启用继电器输出反相时，实际引脚电平随之反相。</chinese>
+  </translation>
+  <translation family="Sub" parameter="CAM1_RELAY_ON" field="Description" versions="4.5.1,4.5.3" englishSha256="f7060c2cc0d8d84d423ac8b8cc7711b079fb473f598be21c00f570acccbe34fa" recordSha256="f78b2c60bf57e98d02de17b31621ecd8f769e014b52fa418225220fc0e7ee230">
+    <english>This sets whether the relay goes high or low when it triggers. Note that you should also set RELAY_DEFAULT appropriately for your camera</english>
+    <chinese>相机快门触发时由相机后端请求的继电器逻辑电平。0 为低，1 为高。触发结束后，后端请求反向电平。原文引用的 RELAY_DEFAULT 属于旧版，当前相机触发电平由本参数决定。</chinese>
+  </translation>
+  <translation family="Sub" parameter="CAM2_RELAY_ON" field="Description" versions="4.5.1,4.5.3" englishSha256="f7060c2cc0d8d84d423ac8b8cc7711b079fb473f598be21c00f570acccbe34fa" recordSha256="e97102566bb2347d9bf6498d04dbb89c3680aa3eb992bdea1fce1284dad0ee42">
+    <english>This sets whether the relay goes high or low when it triggers. Note that you should also set RELAY_DEFAULT appropriately for your camera</english>
+    <chinese>相机快门触发时由相机后端请求的继电器逻辑电平。0 为低，1 为高。触发结束后，后端请求反向电平。原文引用的 RELAY_DEFAULT 属于旧版，当前相机触发电平由本参数决定。</chinese>
+  </translation>
   <translation family="Copter" parameter="BATT2_ARM_VOLT" field="Description" versions="4.0.8,4.1.6,4.2.4,4.3.8,4.4.4,4.5.7,4.6.3,4.7.3" englishSha256="ad07ae4ce831bf9d28ccd7a7c484858fa53d8b35ad32f4e15b946f4fde7e5aa6" recordSha256="c27b681a47207acf125405fd6a6b7171c0ee76ac200c313e676a8cf9275a0003">
     <english>Battery voltage level which is required to arm the aircraft. Set to 0 to allow arming at any voltage.</english>
     <chinese>达到此电池电压后才满足解锁的电压条件。设为 0 时跳过此项电压检查。</chinese>
