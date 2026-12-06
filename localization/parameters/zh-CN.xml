@@ -332400,6 +332400,10 @@
     <english>Maximum lean angle autopilot can request. Set to zero to use ANGLE_MAX parameter value</english>
     <chinese>位置控制器可请求的最大倾角，单位为度。固件没有施加运行时倾角覆盖时，参数为 0 会沿用本机型姿态控制器的 ATC_ANGLE_MAX；有运行时覆盖时先用该覆盖值。勘误：原文笼统写作 ANGLE_MAX，本版对应的参数是 ATC_ANGLE_MAX。</chinese>
   </translation>
+  <translation family="Plane" parameter="ICE_START_CHAN" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0" englishSha256="662ec80852368831e54b87d645024378b0b40237ce08770920d6b1e2527b2e06" recordSha256="5bc2e6adf629b608d15fd8e2b250e02002e6d238a7a8e251ab07229f9e7df6ca">
+    <english>This is an RC input channel for requesting engine start. Engine will try to start when channel is at or above 1700. Engine will stop when channel is at or below 1300. Between 1301 and 1699 the engine will not change state unless a MAVLink command or mission item commands a state change, or the vehicle is disarmed. See ICE_STARTCHN_MIN parameter to change engine stop PWM value and/or to enable debouncing of the START_CH to avoid accidental engine kills due to noise on channel.</english>
+    <chinese>旧版内燃机启停请求所用的遥控输入通道。0 表示不分配；固件仅在该通道存在且遥控输入有效时读取。有效输入经过去抖后达到 1700 会形成启动请求；大于 800 且不超过 1300 会形成停止请求。其余区间不形成这个通道的启停请求，发动机状态还受其它命令和上锁逻辑约束。低于 ICE_STARTCHN_MIN 的读数沿用上次有效命令状态；固件对变化的档位作 300 毫秒去抖。</chinese>
+  </translation>
   <translation family="Copter" parameter="BATT2_ARM_VOLT" field="Description" versions="4.0.8,4.1.6,4.2.4,4.3.8,4.4.4,4.5.7,4.6.3,4.7.3" englishSha256="ad07ae4ce831bf9d28ccd7a7c484858fa53d8b35ad32f4e15b946f4fde7e5aa6" recordSha256="c27b681a47207acf125405fd6a6b7171c0ee76ac200c313e676a8cf9275a0003">
     <english>Battery voltage level which is required to arm the aircraft. Set to 0 to allow arming at any voltage.</english>
     <chinese>达到此电池电压后才满足解锁的电压条件。设为 0 时跳过此项电压检查。</chinese>

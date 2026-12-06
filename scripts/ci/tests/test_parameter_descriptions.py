@@ -247,7 +247,7 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(367182, len(descriptions))
+        self.assertEqual(367187, len(descriptions))
         self.assertEqual(26544, len({(f, p) for f, v, p in descriptions}))
         new_readonly_scopes = {
             **{('Copter', f'4.1.{patch}'): 31 for patch in range(6)},
