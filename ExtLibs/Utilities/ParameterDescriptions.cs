@@ -407,6 +407,9 @@ namespace MissionPlanner.Utilities
 
     public sealed class Px4ParameterDescriptionCatalog
     {
+        // This budget applies only to the build-time PX4 catalog in this assembly.
+        private const int MaxBundledXmlCharacters = 25 * 1024 * 1024;
+
         public sealed class Release
         {
             private readonly XElement source;
@@ -534,7 +537,7 @@ namespace MissionPlanner.Utilities
             {
                 if (resource == null) throw new InvalidDataException("Missing parameter description resource: " + name);
                 using (var stream = new GZipStream(resource, CompressionMode.Decompress))
-                using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(stream, embedded: false))
+                using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(stream, MaxBundledXmlCharacters))
                     return new Px4ParameterDescriptionCatalog(XDocument.Load(reader));
             }
         }

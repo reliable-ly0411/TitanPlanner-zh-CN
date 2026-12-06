@@ -46,6 +46,19 @@
                                 .Remove();
                             if (catalog.Root.Name == "px4ParameterDescriptions")
                             {
+                                // Normalize the order of the existing complete-record attributes before sharing.
+                                // Their values, leaf content, source fingerprints, and audit input are unchanged.
+                                foreach (var record in catalog.Root.Elements("release").Elements("param"))
+                                {
+                                    var name = record.Attribute("name");
+                                    var fingerprint = record.Attribute("recordSha256");
+                                    var units = record.Attribute("units");
+                                    if (name != null && fingerprint != null && units != null &&
+                                        record.Attributes().Count() == 3 &&
+                                        (record.FirstAttribute != name || name.NextAttribute != fingerprint))
+                                        record.ReplaceAttributes(name, fingerprint, units);
+                                }
+
                                 // The audit XML stays inline. Only identical ordered sets share a bundled copy.
                                 var groups = catalog.Root.Elements("release")
                                     .Where(release => release.HasElements && release.Elements().All(record => record.Name == "param"))
@@ -73,7 +86,7 @@
                                             StringComparer.Ordinal);
                                     var parameterRecords = new XElement("parameterRecords");
                                     var nextRecordId = 0;
-                                    foreach (var group in recordGroups.Where(records => records.Skip(1).Any()))
+                                    foreach (var group in recordGroups.Where(records => records.Skip(1).Any()).OrderByDescending(records => records.Count()))
                                     {
                                         var digest = BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(group.Key)))
                                             .Replace("-", "").ToLowerInvariant();
