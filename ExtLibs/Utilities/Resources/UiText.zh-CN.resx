@@ -9142,6 +9142,10 @@ Ctrl+O 从文件加载</value>
     <value>电调类型：</value>
     <comment>"ESC Type:"</comment>
   </data>
+  <data name="ac0e6e1c39a7592021c38b04f22abe1bd38e0d699c330d25b2be3f3290e26cd4" xml:space="preserve">
+    <value>拒绝电调校准：请先按下安全按钮</value>
+    <comment>"ESC calibration denied! Press safety button first\t"</comment>
+  </data>
   <data name="5f0f9aa9a3b60ae38a96668661681d2456600d3c10f35bfa3bac160d7a452472" xml:space="preserve">
     <value>电调校准：自动校准</value>
     <comment>"ESC calibration: Auto calibration"</comment>
@@ -26290,6 +26294,10 @@ VLAN 标记</value>
   <data name="b699b5ab7530630025b696798b5924e5b8b103258d3f528496bc196d958cecc6" xml:space="preserve">
     <value>预检失败：SD 卡上有任务看门狗转储</value>
     <comment>"Preflight Fail: Task watchdog dumps present on SD"</comment>
+  </data>
+  <data name="329aa8c740d24874eb8f9ce7b37e36ea3909a302c2bec831accbfd4252f99af7" xml:space="preserve">
+    <value>预检失败：飞行器处于安全配置</value>
+    <comment>"Preflight Fail: Vehicle is in safety configuration"</comment>
   </data>
   <data name="c492e1fb2e8dcac102204825ce5533c44325230fa9921f391a9339ee8ada5b02" xml:space="preserve">
     <value>预检失败：飞行器处于转换状态</value>

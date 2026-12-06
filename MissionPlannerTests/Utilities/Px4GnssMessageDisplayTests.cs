@@ -2597,16 +2597,18 @@ namespace MissionPlannerTests.Utilities
 
         [TestMethod]
         [DoNotParallelize]
-        public void Px4CalibrationStorageNoticesAreExactAndReplayOnly()
+        public void Px4CalibrationStorageNoticesKeepExactReplayAndSpeech()
         {
             const MAV_SEVERITY level = MAV_SEVERITY.CRITICAL;
             const string wrappedSaveFailure = "[cal] calibration failed: calibration save failed";
-            AssertPx4ReplayNotices(new (string Raw, MAV_SEVERITY Level, string Chinese)[]
+            var notices = new (string Raw, MAV_SEVERITY Level, string Chinese)[]
             {
                 ("ERROR: cannot open calibration storage", level, "错误：无法打开校准存储"),
                 ("calibration save failed", level, "保存校准数据失败"),
                 (wrappedSaveFailure, level, "[cal] 校准失败：保存校准数据失败"),
-            }, nonReplayType: MAV_TYPE.QUADROTOR);
+            };
+            AssertPx4ReplayNotices(notices, nonReplayType: MAV_TYPE.QUADROTOR, sharedHealth: true,
+                expectedSpeech: notices.Select(notice => notice.Chinese).ToArray());
 
             using (var replay = new Replay())
             {
@@ -4197,6 +4199,96 @@ namespace MissionPlannerTests.Utilities
                     CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
                     replay.Status("Error loading settings\t", critical, id);
                     Assert.AreEqual("Error loading settings\t", speaker.Accepted.Last());
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                Settings.config = previousSettings;
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void Px4PreflightCalibrationSpeechKeepsVersionWordingAndOriginalLevels()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const string calibrating = "Arming denied: calibrating\t";
+            const string unresolved = "Arming denied: Resolve system health failures first\t";
+            const string throttle = "Arming denied: high throttle\t";
+            const string aboveCenter = "Arming denied: throttle above center\t";
+            const string manual = "Arming denied: switch to manual mode first\t";
+            const string unsafeThrottle = "Arming denied: throttle not in safe position\t";
+            const string oldDisarm = "Disarming denied! Not landed\t";
+            const string disarm = "Disarming denied: not landed\t";
+            const string yaw = "Yaw Airmode requires disabling the stick arm gesture\t";
+            const string esc = "ESC calibration denied! Press safety button first\t";
+            const string safety = "Preflight Fail: Vehicle is in safety configuration";
+            const string trimDone = "trim cal done\t";
+            var queue = new SpeechQueue();
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var previousSettings = Settings.config;
+            try
+            {
+                MAVLinkInterface.Speech = queue;
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                Settings.Instance["speechenable"] = "True";
+                foreach (var (version, hash) in ModernPx4SpeechBuilds)
+                foreach (var vehicle in new[] { MAV_TYPE.HEXAROTOR, MAV_TYPE.FIXED_WING })
+                using (var replay = new Replay())
+                {
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove(vehicle: vehicle, version: version, hash: BitConverter.GetBytes(hash));
+                    Settings.Instance["severity"] = "4";
+                    ushort id = 1;
+                    bool legacy = version < 0x010f0000;
+                    bool recentThrottle = version == 0x011200ff;
+
+                    Expect(calibrating, critical, legacy ? null : "拒绝解锁：正在校准");
+                    Expect(unresolved, critical, legacy ? null : "拒绝解锁：请先处理系统健康检查故障");
+                    Expect(throttle, critical, recentThrottle ? null : "拒绝解锁：油门过高");
+                    Expect(aboveCenter, critical, recentThrottle ? null : "拒绝解锁：油门高于中位");
+                    Expect(manual, critical, recentThrottle ? null : "拒绝解锁：请先切换到手动模式");
+                    Expect(unsafeThrottle, critical, recentThrottle ? "拒绝解锁：油门未处于安全位置" : null);
+                    Expect(oldDisarm, critical, legacy ? "拒绝上锁：飞行器尚未着陆" : null);
+                    Expect(disarm, critical, legacy ? null : "拒绝锁定：飞行器尚未着陆");
+                    Expect(yaw, critical, vehicle == MAV_TYPE.FIXED_WING ? null : "Yaw Airmode 需要禁用摇杆解锁手势");
+                    Expect("Arm stick gesture disabled if arm switch in use\t", critical, "使用解锁开关时，摇杆解锁手势被禁用");
+                    Expect("Preflight Fail: ESC telemetry missing", critical, "预检失败：缺少电调遥测");
+                    Expect(safety, critical, legacy ? null : "预检失败：飞行器处于安全配置");
+                    Expect("TRIM: PARAM SET FAIL\t", critical, "微调：设置参数失败");
+                    Expect("no inputs, aborting\t", critical, "没有输入，正在中止");
+                    Expect("command denied during calibration: 4294967295\t", critical, "正在校准，命令 4294967295 被拒绝");
+                    Expect("command denied during calibration: 4294967296\t", critical);
+                    Expect("command denied during calibration: 042\t", critical);
+                    Expect("Unsupported ARM_DISARM param: -2.125\t", critical, "不支持的 ARM_DISARM 参数：-2.125");
+                    Expect("Unsupported ARM_DISARM param: -2.12\t", critical);
+                    Expect("Unsupported ARM_DISARM param: -2.125\t", MAV_SEVERITY.ERROR);
+                    Expect(calibrating.TrimEnd('\t'), critical);
+                    Expect(esc, critical, "拒绝电调校准：请先按下安全按钮");
+                    Expect("calibration save failed", critical, "保存校准数据失败");
+
+                    int before = queue.Accepted.Count;
+                    replay.Status(esc.Substring(0, 50), critical, id++);
+                    replay.Status(trimDone, info, id++);
+                    Assert.AreEqual(before, queue.Accepted.Count);
+                    Expect(trimDone, critical);
+                    Settings.Instance["severity"] = "6";
+                    Expect(trimDone, info, "微调校准完成");
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
+                    Expect(esc, critical);
+
+                    void Expect(string wire, MAV_SEVERITY level, string translated = null)
+                    {
+                        int previous = queue.Accepted.Count;
+                        replay.CompleteStatusText(wire, level, id++);
+                        Assert.AreEqual(previous + 1, queue.Accepted.Count);
+                        Assert.AreEqual(translated ?? wire, queue.Accepted.Last(), $"{version:X8}/{vehicle}/{level}: {wire}");
+                        Assert.AreEqual(wire, replay.Receiver.MAV.cs.messages.Last().message);
+                        Assert.AreEqual(level, replay.Receiver.MAV.cs.messageHighSeverity);
+                    }
                 }
             }
             finally
