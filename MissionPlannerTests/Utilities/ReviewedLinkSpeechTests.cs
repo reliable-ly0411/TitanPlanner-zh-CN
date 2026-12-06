@@ -875,7 +875,7 @@ namespace MissionPlannerTests.Utilities
                     "无法开始着陆序列", "无法找到可启动的中止着陆序列", "电机测试：请检查机架类别和类型",
                     "无法开始着陆序列", abort, "无法开始着陆序列", "无法找到可启动的中止着陆序列",
                     "电机测试：请检查机架类别和类型", "无法开始着陆序列", abort, landing,
-                    "翻滚模式不支持倒飞", "自旋着陆模式不支持倒飞", throwMode, flip,
+                    "翻滚模式不支持倒飞", "自转降落模式不支持倒飞", throwMode, flip,
                 }, speaker.Accepted);
             });
         }
