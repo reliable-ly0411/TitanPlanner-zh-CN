@@ -566,6 +566,46 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void SubDiagnosticSpeechPreservesArchiveScopeAndInfoThreshold()
+        {
+            const string missingBackup = "Backup location parameters are missing or zero";
+            const string usingBackup = "Using backup location";
+            const string frame = "Frame: VECTORED_6DOF";
+            const string unknownFrame = "Frame: VECTOR_6DOF";
+            const string badThrottleType = "bad throttle type 2.25";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.SUBMARINE, 0x040502ffu, "a7dbabce");
+                    replay.Status(missingBackup, MAV_SEVERITY.WARNING);
+                    replay.Status(usingBackup, MAV_SEVERITY.INFO);
+                    replay.Status(frame, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(1, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "6";
+                    replay.Status(usingBackup, MAV_SEVERITY.INFO);
+                    replay.Status(frame, MAV_SEVERITY.INFO);
+                    replay.Status(unknownFrame, MAV_SEVERITY.INFO);
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.AreEqual(frame, rows[rows.Count - 2].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.INFO, rows[rows.Count - 2].severity);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.SUBMARINE, 0x040703ffu, CopterHash);
+                    replay.Status(missingBackup, MAV_SEVERITY.WARNING);
+                    replay.Status(badThrottleType, MAV_SEVERITY.WARNING);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    "备用位置参数缺失或为零", "正在使用备用位置", "机架：矢量六自由度", unknownFrame,
+                    missingBackup, "油门类型 2.25 无效",
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void ReviewedArduPilotEstimatorAndImuSpeechPreservesRawTextAndQueue()
         {
             var cases = new (string Raw, MAV_SEVERITY Severity, string Chinese)[]

@@ -289,6 +289,7 @@ namespace MissionPlanner
             var builds110 = new[] { 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112 };
             var builds111 = new[] { 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 154 };
             var builds112 = new[] { 113, 114, 115, 116 };
+            var builds113 = new[] { 124, 125, 126, 127, 128, 129, 161, 162, 163 };
             return new[]
             {
                 new[]
@@ -815,6 +816,7 @@ namespace MissionPlanner
                     new StatusRule("Arm:\\ BendyRuler\\ OA\\ requires\\ reboot", "Arm: BendyRuler OA requires reboot", builds48),
                     new StatusRule("Arm:\\ Dijkstra\\ OA\\ requires\\ reboot", "Arm: Dijkstra OA requires reboot", builds48),
                     new StatusRule("Arm:\\ OA\\ requires\\ reboot", "Arm: OA requires reboot", builds48),
+                    new StatusRule("Arm:\\ Must\\ assign\\ a\\ disarm\\ or\\ arm_toggle\\ button", "Arm: Must assign a disarm or arm_toggle button", builds113),
                 },
                 new[]
                 {
@@ -1288,6 +1290,11 @@ namespace MissionPlanner
                     new StatusRule("target\\ not\\ received\\ last\\ 3secs,\\ stopping", "target not received last 3secs, stopping", builds105),
                     new StatusRule("Unknown\\ GUIDED\\ mode", "Unknown GUIDED mode", builds105),
                     new StatusRule("Sailboat:\\ failed\\ to\\ enable\\ motor", "Sailboat: failed to enable motor", builds73),
+                    new StatusRule("bad\\ test\\ type\\ (-?[0-9]{1,12}\\.[0-9]{2})", "bad test type {0}", builds23),
+                    new StatusRule("bad\\ throttle\\ type\\ (-?[0-9]{1,12}\\.[0-9]{2})", "bad throttle type {0}", builds23),
+                    new StatusRule("Backup\\ location\\ parameters\\ are\\ missing\\ or\\ zero", "Backup location parameters are missing or zero", builds113),
+                    new StatusRule("Backup\\ location\\ parameters\\ are\\ not\\ valid", "Backup location parameters are not valid", builds113),
+                    new StatusRule("Failed\\ to\\ set\\ origin,\\ check\\ EK3_SRC\\ parameters", "Failed to set origin, check EK3_SRC parameters", builds113),
                 },
                 new[]
                 {
@@ -1551,6 +1558,20 @@ namespace MissionPlanner
                     new StatusRule("Set\\ HOME\\ to\\ (-?(?:(?:[0-9]|[1-8][0-9])\\.[0-9]{1,6}|90\\.0{1,6}))\\ (-?(?:(?:[0-9]|[1-9][0-9]|1[0-7][0-9])\\.[0-9]{1,6}|180\\.0{1,6}))\\ at\\ (-?(?:0|[1-9][0-9]{0,7})\\.[0-9]{1,2})m", "Set HOME to {0} {1} at {2}m", builds109),
                     new StatusRule("Ignoring\\ SET_POSITION_TARGET_GLOBAL_INT;\\ set\\ ACC_IGNORE\\ in\\ mask", "Ignoring SET_POSITION_TARGET_GLOBAL_INT; set ACC_IGNORE in mask", builds106),
                     new StatusRule("Ignoring\\ SET_POSITION_TARGET_LOCAL_NED;\\ set\\ ACC_IGNORE\\ in\\ mask", "Ignoring SET_POSITION_TARGET_LOCAL_NED; set ACC_IGNORE in mask", builds106),
+                    new StatusRule("Disarm\\ before\\ calibration\\.", "Disarm before calibration.", builds23),
+                    new StatusRule("\\#CompassMot\\ calibration\\ not\\ supported", "#CompassMot calibration not supported", builds23),
+                    new StatusRule("\\#Input\\ Hold\\ Set", "#Input Hold Set", builds23),
+                    new StatusRule("\\#Input\\ Hold\\ Disabled", "#Input Hold Disabled", builds23),
+                    new StatusRule("\\#Attitude\\ Control", "#Attitude Control", builds23),
+                    new StatusRule("\\#Movement\\ Control", "#Movement Control", builds23),
+                    new StatusRule("Bad\\ thrust\\ read,\\ trying\\ to\\ push\\ the\\ other\\ way\\.\\.\\.", "Bad thrust read, trying to push the other way...", builds23),
+                    new StatusRule("Using\\ backup\\ location", "Using backup location", builds113),
+                    new StatusRule("Frame:\\ BLUEROV1", "Frame: BLUEROV1", builds23),
+                    new StatusRule("Frame:\\ DEFAULT", "Frame: DEFAULT", builds23),
+                    new StatusRule("Frame:\\ SIMPLEROV_3", "Frame: SIMPLEROV_3", builds23),
+                    new StatusRule("Frame:\\ VECTORED", "Frame: VECTORED", builds23),
+                    new StatusRule("Frame:\\ VECTORED_6DOF", "Frame: VECTORED_6DOF", builds23),
+                    new StatusRule("Frame:\\ VECTORED_6DOF_90DEG", "Frame: VECTORED_6DOF_90DEG", builds23),
                 },
                 System.Array.Empty<StatusRule>(),
             };
