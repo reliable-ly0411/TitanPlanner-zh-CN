@@ -5782,6 +5782,13 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
             FirmwareSpeechAlert speechAlert = null;
             if (enhancedChineseSpeech && selectedSpeechSource)
             {
+                var voiceSuffix = reviewedSuffix;
+                if (voiceSuffix == null && displayOnlySuffix != null && displayPrimary && sourcePacket != null)
+                {
+                    var linkSpeech = speechProofGeneration.TranslateReviewedLinkSpeech(sysid, sev, logdata);
+                    if (linkSpeech != null)
+                        voiceSuffix = VerifiedSuffix(linkSpeech);
+                }
                 speechAlert = new FirmwareSpeechAlert(() =>
                 {
                     if (!MissionPlanner.ArduPilot.Common.UseEnhancedSpeech ||
@@ -5792,7 +5799,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                         var displayTranslation = displayGeneration.VoiceSuffix(messages, row);
                         if (!string.IsNullOrEmpty(displayTranslation)) return displayTranslation;
                     }
-                    return sysid == sysidcurrent ? reviewedSuffix?.Invoke() : null;
+                    return sysid == sysidcurrent ? voiceSuffix?.Invoke() : null;
                 });
             }
 

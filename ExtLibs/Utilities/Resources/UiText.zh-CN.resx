@@ -624,6 +624,22 @@
     <value>添加</value>
     <comment>"ADD"</comment>
   </data>
+  <data name="a5e9953280eb2b26ca301a7108a04f7b23a3c3b25843e13ccaad5a9bf474a63a" xml:space="preserve">
+    <value>爬升</value>
+    <comment>"ADS-B speech: climb"</comment>
+  </data>
+  <data name="6ee2ea9639125a97df427bf303ee6ec8d9edf8c00b69be51cc76a8d09973a76b" xml:space="preserve">
+    <value>下降</value>
+    <comment>"ADS-B speech: descend"</comment>
+  </data>
+  <data name="9e3f3a9bdc8edee0cd5e788aa7efa403cc3ec0dd5b436a981c5eff2615c8b74b" xml:space="preserve">
+    <value>高于本机</value>
+    <comment>"ADS-B speech: high"</comment>
+  </data>
+  <data name="26eb52f1d09c79da97606581a90c27cf233b2964be71fa83abe02a4c8aa5d8eb" xml:space="preserve">
+    <value>低于本机</value>
+    <comment>"ADS-B speech: low"</comment>
+  </data>
   <data name="01bb6bb14271bc19c75f83095f34951e93723d8ae44ae0f3e9765ab19cd364d4" xml:space="preserve">
     <value>ADS-B 警报</value>
     <comment>"ADSB Alerts"</comment>
@@ -6644,6 +6660,10 @@
   <data name="f082ac980336071f811f28ac635cd7733b90b92e51a101943067eed38e525063" xml:space="preserve">
     <value>指南针</value>
     <comment>"Compass"</comment>
+  </data>
+  <data name="9fb0108def8a540c874c90e8cea11606cc407927d4c76ba28434ee962c25abc4" xml:space="preserve">
+    <value>罗盘校准采集完成</value>
+    <comment>"Compass Calibration Complete"</comment>
   </data>
   <data name="7e9de7cd767f7532a141fa1484ba7446416b4ec44fcffcae2630d7084c991b8e" xml:space="preserve">
     <value>罗盘电机干扰校准</value>
@@ -15683,6 +15703,14 @@ Ctrl+O 从文件加载</value>
   <data name="f793de205ead5ac302c4a1627829dea41f176b1068b993a32373fc869918374b" xml:space="preserve">
     <value>低</value>
     <comment>"Low"</comment>
+  </data>
+  <data name="69f1d0d15c9cdae337d71675172cbf54612740307f950769d5244321fb93c0d8" xml:space="preserve">
+    <value>空速过低，当前空速 {asp}</value>
+    <comment>"Low Air Speed {asp}"</comment>
+  </data>
+  <data name="056824c61b7829c92283f3ec7898bc5d9ffae3b6efb3cf9d061c93a198f2c695" xml:space="preserve">
+    <value>地速过低，当前地速 {gsp}</value>
+    <comment>"Low Ground Speed {gsp}"</comment>
   </data>
   <data name="4e4d923ca356fd4287758cee2f7d1fcfeda96b84e22e77d460a25291380d79e8" xml:space="preserve">
     <value>低电平计时器</value>
@@ -31813,6 +31841,10 @@ Acc：当前测定位置的精度
     <value>跟踪器高度</value>
     <comment>"Tracker Alt"</comment>
   </data>
+  <data name="69d57404516d7027cb623e6e121e17067a8e850647c0fedf7f8aa8a74613017f" xml:space="preserve">
+    <value>近距离交通告警！{0} 点钟方向有飞机，{1}，建议{2}。</value>
+    <comment>"Traffic Close! {0} O'Clock {1}; {2};"</comment>
+  </data>
   <data name="ea32a2154b1006c9f6e8915038ecc63751446357a39966ef5971d77ecb77125e" xml:space="preserve">
     <value>交通避让系统连接已丢失</value>
     <comment>"Traffic avoidance system lost\t"</comment>
@@ -31820,6 +31852,10 @@ Acc：当前测定位置的精度
   <data name="5ee87e41ddffd35c7daee2583a679c992c94fa4dfa54dd464a50d43749b5aaaf" xml:space="preserve">
     <value>交通避让系统连接已恢复</value>
     <comment>"Traffic avoidance system regained\t"</comment>
+  </data>
+  <data name="fb2a0d06ae955d303e560b54965dc092a3dac1540abf7a44dd9f8dc1d39bf23c" xml:space="preserve">
+    <value>交通提示。{0} 点钟方向有飞机，{1}。</value>
+    <comment>"Traffic; {0} O'Clock {1};"</comment>
   </data>
   <data name="36a798e3f39239ccdec697ee348d2ce0a7b8d2d9087940496e2ca5d0853399f2" xml:space="preserve">
     <value>训练</value>
@@ -35466,6 +35502,10 @@ http://www.magnetic-declination.com/</value>
     <value>{0}已复制 {1:N0} 个瓦片，{2:N0} 个已存在。
 已向列表添加 {3} 个区域。</value>
     <comment>"{0}{1:N0} tiles copied, {2:N0} were already present.\n{3} area(s) added to the list."</comment>
+  </data>
+  <data name="b14ebbff3d26e1b2dd11510ab6d72b998a99e3e091f15fe30c044217a82db559" xml:space="preserve">
+    <value>立即{2}！立即{2}！{0} 点钟方向有飞机，{1}。</value>
+    <comment>"{2} NOW! {2} NOW! Traffic {0} O'Clock {1}"</comment>
   </data>
   <data name="5097e8a37403b611dfbe72f08153e1b5de9786d8ae7060d6db47cde5973dbd6d" xml:space="preserve">
     <value>{name} 为 {value}</value>

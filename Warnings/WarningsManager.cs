@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MissionPlanner.Utilities;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -62,7 +63,10 @@ namespace MissionPlanner.Warnings
 
         private void BUT_Add_Click(object sender, EventArgs e)
         {
-            var newcw = new CustomWarning();
+            var newcw = new CustomWarning
+            {
+                Text = UiText.Translate("WARNING: {name} is {value}"),
+            };
 
             CustomWarning.defaultsrc = MainV2.comPort.MAV.cs;
             newcw.SetField(newcw.GetOptions()[0]);

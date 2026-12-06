@@ -41,14 +41,35 @@ namespace MissionPlanner
             internal static readonly StatusRule[][] BySeverity = CreateDisplayRules();
         }
 
+        // Only these source-verified display rules have also been reviewed for voice.
+        private static readonly HashSet<string> LinkSpeechKeys = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "GCS Failsafe",
+            "GCS Failsafe On: ACRO",
+            "GCS Failsafe On: AUTO",
+            "GCS Failsafe On: QRTL",
+            "GCS Failsafe On: RTL",
+            "GCS Failsafe Off",
+            "Radio Failsafe",
+            "Throttle failsafe on",
+            "Throttle failsafe off",
+            "MYGCS: {0}, heartbeat lost",
+        };
+
         internal static string Translate(Autopilot autopilot, Vehicle vehicle, uint version, byte[] hash,
             byte severity, string raw) => MatchRules(autopilot, vehicle, version, hash, severity, raw, BySeverity);
 
         internal static string TranslateDisplay(Autopilot autopilot, Vehicle vehicle, uint version, byte[] hash,
             byte severity, string raw) => MatchRules(autopilot, vehicle, version, hash, severity, raw, DisplayRules.BySeverity);
 
+        internal static string TranslateReviewedLinkSpeech(Autopilot autopilot, Vehicle vehicle, uint version, byte[] hash,
+            byte severity, string raw) =>
+            version >= 0x04040000u
+                ? MatchRules(autopilot, vehicle, version, hash, severity, raw, DisplayRules.BySeverity, LinkSpeechKeys)
+                : null;
+
         private static string MatchRules(Autopilot autopilot, Vehicle vehicle, uint version, byte[] hash,
-            byte severity, string raw, StatusRule[][] rules)
+            byte severity, string raw, StatusRule[][] rules, HashSet<string> allowedKeys = null)
         {
             if (autopilot != Autopilot.ARDUPILOTMEGA || hash?.Length != 8 || severity >= rules.Length ||
                 string.IsNullOrEmpty(raw) || raw.Length > 200 ||
@@ -57,7 +78,8 @@ namespace MissionPlanner
 
             foreach (var rule in rules[severity])
             {
-                if ((rule.VehicleType.HasValue && rule.VehicleType.Value != vehicle) ||
+                if ((allowedKeys != null && !allowedKeys.Contains(rule.ResourceKey)) ||
+                    (rule.VehicleType.HasValue && rule.VehicleType.Value != vehicle) ||
                     Array.BinarySearch(rule.Builds, build) < 0)
                     continue;
 

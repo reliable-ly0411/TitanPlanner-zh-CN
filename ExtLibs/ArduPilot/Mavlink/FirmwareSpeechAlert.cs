@@ -121,6 +121,16 @@ namespace MissionPlanner
         internal string TranslateDisplayStatusText(uint sysid, byte severity, string completeRawText) =>
             TranslateReviewedText(sysid, severity, completeRawText, true);
 
+        internal string TranslateReviewedLinkSpeech(uint sysid, byte severity, string completeRawText)
+        {
+            lock (gate)
+            {
+                if (!systems.TryGetValue(sysid, out var proof) || !IsConsistent(proof)) return null;
+                return ArduPilotStatusTextCatalog.TranslateReviewedLinkSpeech(proof.Autopilot, proof.Vehicle,
+                    proof.FlightVersion, proof.FlightHash, severity, completeRawText);
+            }
+        }
+
         private string TranslateReviewedText(uint sysid, byte severity, string completeRawText, bool displayOnly)
         {
             if (string.IsNullOrEmpty(completeRawText)) return null;

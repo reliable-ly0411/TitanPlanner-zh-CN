@@ -718,7 +718,7 @@ namespace MissionPlanner
 
             if (MainV2.speechEnable)
             {
-                MainV2.speechEngine.SpeakAsync("Compass Calibration Complete");
+                MainV2.speechEngine.SpeakAsync(UiText.Translate("Compass Calibration Complete"));
             }
             else
             {
