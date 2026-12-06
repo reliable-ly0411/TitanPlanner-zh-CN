@@ -1771,6 +1771,9 @@ namespace MissionPlanner
             var builds506 = new[] { 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154, 163 };
             var builds507 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 163 };
             var builds508 = new[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154, 163 };
+            var builds509 = new[] { 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 163 };
+            var builds510 = new[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 163 };
+            var builds511 = new[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 163 };
             return new[]
             {
                 new[]
@@ -4237,26 +4240,26 @@ namespace MissionPlanner
                     new StatusRule("TFMiniPlus:\\ found\\ fw\\ version\\ ([0-9]{1,10})\\.([0-9]{1,10})\\.([0-9]{1,10})", "TFMiniPlus: found fw version {0}.{1}.{2}", builds380),
                     new StatusRule("TFMiniPlus:\\ Unable\\ to\\ set\\ configuration\\ register\\ ([0-9]{1,10})", "TFMiniPlus: Unable to set configuration register {0}", builds380),
                     new StatusRule("Cannot\\ calibrate\\ with\\ Q_TRIM_PITCH\\ set", "Cannot calibrate with Q_TRIM_PITCH set", builds381),
-                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ is\\ using\\ optical\\ flow", "EKF2 IMU{0} is using optical flow", builds289),
-                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ is\\ using\\ GPS", "EKF2 IMU{0} is using GPS", builds289),
-                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ is\\ using\\ range\\ beacons", "EKF2 IMU{0} is using range beacons", builds289),
-                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ initial\\ pos\\ NE\\ =\\ ( {0,2}-?[0-9]{1,12}\\.[0-9]{1}),( {0,2}-?[0-9]{1,12}\\.[0-9]{1})\\ \\(m\\)", "EKF2 IMU{0} initial pos NE = {1},{2} (m)", builds289),
-                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ initial\\ beacon\\ pos\\ D\\ offset\\ =\\ ( {0,2}-?[0-9]{1,12}\\.[0-9]{1})\\ \\(m\\)", "EKF2 IMU{0} initial beacon pos D offset = {1} (m)", builds289),
-                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ is\\ using\\ external\\ nav\\ data", "EKF2 IMU{0} is using external nav data", builds289),
-                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ initial\\ pos\\ NED\\ =\\ ( {0,2}-?[0-9]{1,12}\\.[0-9]{1}),( {0,2}-?[0-9]{1,12}\\.[0-9]{1}),( {0,2}-?[0-9]{1,12}\\.[0-9]{1})\\ \\(m\\)", "EKF2 IMU{0} initial pos NED = {1},{2},{3} (m)", builds289),
-                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ tilt\\ alignment\\ complete", "EKF2 IMU{0} tilt alignment complete", builds289),
-                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ origin\\ set", "EKF2 IMU{0} origin set", builds289),
-                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ ext\\ nav\\ yaw\\ alignment\\ complete", "EKF2 IMU{0} ext nav yaw alignment complete", builds289),
+                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ is\\ using\\ optical\\ flow", "EKF2 IMU{0} is using optical flow", builds510),
+                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ is\\ using\\ GPS", "EKF2 IMU{0} is using GPS", builds510),
+                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ is\\ using\\ range\\ beacons", "EKF2 IMU{0} is using range beacons", builds510),
+                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ initial\\ pos\\ NE\\ =\\ ( {0,2}-?[0-9]{1,12}\\.[0-9]{1}),( {0,2}-?[0-9]{1,12}\\.[0-9]{1})\\ \\(m\\)", "EKF2 IMU{0} initial pos NE = {1},{2} (m)", builds510),
+                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ initial\\ beacon\\ pos\\ D\\ offset\\ =\\ ( {0,2}-?[0-9]{1,12}\\.[0-9]{1})\\ \\(m\\)", "EKF2 IMU{0} initial beacon pos D offset = {1} (m)", builds510),
+                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ is\\ using\\ external\\ nav\\ data", "EKF2 IMU{0} is using external nav data", builds510),
+                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ initial\\ pos\\ NED\\ =\\ ( {0,2}-?[0-9]{1,12}\\.[0-9]{1}),( {0,2}-?[0-9]{1,12}\\.[0-9]{1}),( {0,2}-?[0-9]{1,12}\\.[0-9]{1})\\ \\(m\\)", "EKF2 IMU{0} initial pos NED = {1},{2},{3} (m)", builds510),
+                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ tilt\\ alignment\\ complete", "EKF2 IMU{0} tilt alignment complete", builds510),
+                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ origin\\ set", "EKF2 IMU{0} origin set", builds510),
+                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ ext\\ nav\\ yaw\\ alignment\\ complete", "EKF2 IMU{0} ext nav yaw alignment complete", builds510),
                     new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ initial\\ yaw\\ alignment\\ complete", "EKF2 IMU{0} initial yaw alignment complete", builds118),
                     new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ in\\-flight\\ yaw\\ alignment\\ complete", "EKF2 IMU{0} in-flight yaw alignment complete", builds118),
-                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ yaw\\ aligned\\ to\\ GPS\\ velocity", "EKF2 IMU{0} yaw aligned to GPS velocity", builds289),
-                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ switching\\ to\\ compass\\ ([0-9]{1,10})", "EKF2 IMU{0} switching to compass {1}", builds289),
-                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ MAG([0-9]{1,10})\\ initial\\ yaw\\ alignment\\ complete", "EKF2 IMU{0} MAG{1} initial yaw alignment complete", builds290),
-                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ MAG([0-9]{1,10})\\ in\\-flight\\ yaw\\ alignment\\ complete", "EKF2 IMU{0} MAG{1} in-flight yaw alignment complete", builds290),
-                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ yaw\\ aligned\\ using\\ GPS", "EKF2 IMU{0} yaw aligned using GPS", builds290),
+                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ yaw\\ aligned\\ to\\ GPS\\ velocity", "EKF2 IMU{0} yaw aligned to GPS velocity", builds510),
+                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ switching\\ to\\ compass\\ ([0-9]{1,10})", "EKF2 IMU{0} switching to compass {1}", builds510),
+                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ MAG([0-9]{1,10})\\ initial\\ yaw\\ alignment\\ complete", "EKF2 IMU{0} MAG{1} initial yaw alignment complete", builds509),
+                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ MAG([0-9]{1,10})\\ in\\-flight\\ yaw\\ alignment\\ complete", "EKF2 IMU{0} MAG{1} in-flight yaw alignment complete", builds509),
+                    new StatusRule("EKF2\\ IMU([0-9]{1,10})\\ yaw\\ aligned\\ using\\ GPS", "EKF2 IMU{0} yaw aligned using GPS", builds509),
                     new StatusRule("Preparing\\ log\\ system", "Preparing log system", builds158),
                     new StatusRule("Prepared\\ log\\ system", "Prepared log system", builds158),
-                    new StatusRule("Unknown\\ mavlink\\ coordinate\\ frame\\ ([0-9]{1,10})", "Unknown mavlink coordinate frame {0}", builds115),
+                    new StatusRule("Unknown\\ mavlink\\ coordinate\\ frame\\ ([0-9]{1,10})", "Unknown mavlink coordinate frame {0}", builds511),
                     new StatusRule("Requested\\ rate\\ for\\ message\\ ID\\ ([0-9]{1,10})\\ too\\ fast\\.\\ Increase\\ SCHED_LOOP_RATE", "Requested rate for message ID {0} too fast. Increase SCHED_LOOP_RATE", builds139),
                     new StatusRule("PrecLand:\\ Init\\ Complete", "PrecLand: Init Complete", builds112),
                     new StatusRule("Plnd:\\ Frame\\ not\\ supported", "Plnd: Frame not supported", builds112),
