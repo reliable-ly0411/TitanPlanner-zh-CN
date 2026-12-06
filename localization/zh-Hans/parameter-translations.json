@@ -1234076,6 +1234076,62 @@
       "englishSha256": "a5e2da1d976ee61c264b6eb897a7d1b17ced027db8fa5657b113ec62de6d8162",
       "recordSha256": "e07421cab55a1c46d528665e62b08d129444389bf140cd1d4d82ff35e3d9d0d9",
       "chinese": "按飞行模式选择地形跟随。位 0 是全局开关，其余位对应原位掩码中的模式；运行时需要启用 TERRAIN_ENABLE 并有可用的地形数据，支持地形数据的地面站可向飞控提供数据。启用且数据可用时，FBWB 和 CRUISE 可保持相对地形的高度，RTL 的返航高度和适用的集结点高度也可按地形解释。允许暂停地形跟随的模式还取决于当前暂停状态。任务航点自身的高度参考系由航点记录决定。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "PSC_POS_P",
+      "field": "Description",
+      "versions": [
+        "4.4.0",
+        "4.5.0",
+        "4.5.1",
+        "4.5.2",
+        "4.5.3",
+        "4.5.4",
+        "4.5.5",
+        "4.5.6",
+        "4.5.7",
+        "4.6.0",
+        "4.6.1",
+        "4.6.2",
+        "4.6.3",
+        "4.7.0",
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Position controller P gain.  Converts the distance to the target location into a desired speed which is then passed to the loiter latitude rate controller",
+      "englishSha256": "9545ca5804c87087e492b789e7c159b4bc4c005a5f077d0a2df4cb1c2601a242",
+      "recordSha256": "4cfa6d0e92a18dae33c52858775167c9ff8c2c011961c92be4763f8f314df9d2",
+      "chinese": "Rover 水平位置控制器的比例增益。控制器将目标位置与当前位置在北、东两个方向上的位置偏差转换为速度修正量，合成后的目标速度传给二维水平速度控制器。勘误：原文所写的悬停纬度速度控制器只描述了单方向，和该 Rover 的二维实现不符。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "PSC_VEL_FF",
+      "field": "Description",
+      "versions": [
+        "4.4.0",
+        "4.5.0",
+        "4.5.1",
+        "4.5.2",
+        "4.5.3",
+        "4.5.4",
+        "4.5.5",
+        "4.5.6",
+        "4.5.7",
+        "4.6.0",
+        "4.6.1",
+        "4.6.2",
+        "4.6.3",
+        "4.7.0",
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "Velocity (horizontal) feed forward gain.  Converts the difference between desired velocity to a target acceleration",
+      "englishSha256": "95d06ba54944e47ba6248eab395067d5c3aa29c1a29a742dfff9398d8917c4b6",
+      "recordSha256": "078432af6e2c9029054c9987b66f74574aabd6426641bf26e70f514f984a3ad2",
+      "chinese": "Rover 水平速度控制器的前馈增益。目标水平速度向量与该增益相乘，得到总目标加速度中的前馈分量。勘误：原文将前馈写成基于速度差；速度误差用于反馈项，前馈使用目标速度。"
     }
   ],
   "descriptionReuse": [

@@ -2944,9 +2944,14 @@ internal static class Program
             var raw = File.ReadAllBytes(Path.Combine(sourceDirectory, "Rover-4.7.3.xml"));
             Check(ParameterDescriptionCatalog.Hash(raw) == rover.SourceSha256, "exact Rover position controller source");
             var full = ParameterDescriptionSnapshot.Parse(raw, rover.Context, false, rover.SourceSha256, rover.GitSha);
-            var held = catalog.Present(full, "PSC_VEL_FF", true);
-            Check(held.Description.Contains("feed forward gain") && held.Description.Contains("保留英文"),
-                  "the source prose for the conflicting feedforward field stays visible in English");
+            var feedForward = catalog.Present(full, "PSC_VEL_FF", true);
+            Check(feedForward.Description.Contains("feed forward gain") &&
+                  feedForward.SearchText.Contains("前馈使用目标速度") &&
+                  feedForward.Options == catalog.Present(full, "PSC_VEL_FF", false).Options,
+                  "the source prose remains visible with the verified feedforward meaning");
+            Check(catalog.Chinese(full.Context, "PSC_VEL_FF", "Description", null, full.Find("PSC_VEL_FF").English,
+                     out bool ffReview, full.Find("PSC_VEL_FLTE").Fingerprint) == null && ffReview,
+                  "a different record cannot authorize the feedforward correction");
         }
     }
 
@@ -5720,7 +5725,7 @@ internal static class Program
             ["Plane-4.4.1"] = 3419,
             ["Plane-4.4.2"] = 3419,
             ["Plane-4.4.3"] = 3419,
-            ["Rover-4.7.1"] = 4944,
+            ["Rover-4.7.1"] = 4946,
             ["Sub-4.0.0"] = 32,
             ["Sub-4.0.1"] = 32,
             ["Sub-4.0.2"] = 32,
@@ -5730,9 +5735,9 @@ internal static class Program
             ["Plane-4.6.0"] = 4544,
             ["Plane-4.6.1"] = 4551,
             ["Plane-4.6.2"] = 4559,
-            ["Rover-4.6.0"] = 4263,
-            ["Rover-4.6.1"] = 4263,
-            ["Rover-4.6.2"] = 4258,
+            ["Rover-4.6.0"] = 4265,
+            ["Rover-4.6.1"] = 4265,
+            ["Rover-4.6.2"] = 4260,
             ["Tracker-4.6.0"] = 2454,
             ["Tracker-4.6.1"] = 2454,
             ["Tracker-4.6.2"] = 2454,
@@ -5748,12 +5753,12 @@ internal static class Program
             ["Plane-4.5.3"] = 4202,
             ["Plane-4.5.4"] = 4202,
             ["Plane-4.5.5"] = 4268,
-            ["Rover-4.5.0"] = 3912,
-            ["Rover-4.5.1"] = 3919,
-            ["Rover-4.5.2"] = 3922,
-            ["Rover-4.5.3"] = 3923,
-            ["Rover-4.5.4"] = 3923,
-            ["Rover-4.5.5"] = 3989,
+            ["Rover-4.5.0"] = 3914,
+            ["Rover-4.5.1"] = 3921,
+            ["Rover-4.5.2"] = 3924,
+            ["Rover-4.5.3"] = 3925,
+            ["Rover-4.5.4"] = 3925,
+            ["Rover-4.5.5"] = 3991,
             ["Sub-4.5.1"] = 2890,
             ["Sub-4.5.3"] = 2890,
             ["Tracker-4.5.0"] = 2241,
@@ -5764,12 +5769,12 @@ internal static class Program
             ["Tracker-4.5.5"] = 2241,
             ["Copter-4.7.0"] = 5168,
             ["Plane-4.7.0"] = 5238,
-            ["Rover-4.7.0"] = 4947,
+            ["Rover-4.7.0"] = 4949,
             ["Sub-4.7.0"] = 4891,
             ["Tracker-4.7.0"] = 3117,
             ["Copter-4.5.6"] = 4173,
             ["Plane-4.5.6"] = 4267,
-            ["Rover-4.5.6"] = 3988,
+            ["Rover-4.5.6"] = 3990,
             ["Tracker-4.5.6"] = 2241,
             ["Copter-4.5.7"] = 4230,
             ["Copter-4.6.3"] = 4505,
@@ -5778,7 +5783,7 @@ internal static class Program
             ["Plane-4.6.3"] = 4607,
             ["Plane-4.7.1"] = 5291,
             ["Sub-4.7.1"] = 4919,
-            ["Rover-4.6.3"] = 4320,
+            ["Rover-4.6.3"] = 4322,
             ["Tracker-4.7.1"] = 3166,
             ["Copter-4.7.2"] = 5208,
             ["Plane-4.7.2"] = 5294,
@@ -5791,10 +5796,10 @@ internal static class Program
             ["Plane-4.4.4"] = 3453,
             ["Plane-4.3.8"] = 3164,
             ["Plane-4.1.7"] = 2894,
-            ["Rover-4.7.2"] = 5015,
-            ["Rover-4.7.3"] = 5019,
-            ["Rover-4.5.7"] = 4044,
-            ["Rover-4.4.0"] = 3214,
+            ["Rover-4.7.2"] = 5017,
+            ["Rover-4.7.3"] = 5021,
+            ["Rover-4.5.7"] = 4046,
+            ["Rover-4.4.0"] = 3216,
             ["Rover-4.2.3"] = 2707,
             ["Rover-4.1.5"] = 2609,
             ["Sub-4.7.2"] = 4919,
