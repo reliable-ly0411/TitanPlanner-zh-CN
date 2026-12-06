@@ -4853,7 +4853,7 @@ internal static class Program
     }
 
 
-    private static void CheckPx4SharedParameterRecords()
+    private static void CheckPx4SharedParameterRecords(bool shortReferences = false)
     {
         const string uri = "mftp://etc/extras/component_general.json.xz";
         const uint version = 0x011002ffu;
@@ -4875,13 +4875,23 @@ internal static class Program
             string.Concat(records.Select(r => r.ToString(SaveOptions.DisableFormatting).Replace("\r\n", "\n")))));
         var contentId = HashRecords(original);
         var originalSetId = HashRecords(original, other);
-        var recordRef = new XElement("param", new XAttribute("name", "SAMPLE"), new XAttribute("recordRef", contentId));
-        var definition = new XElement("record", new XAttribute("id", contentId), original);
+        var recordId = shortReferences ? "0" : contentId;
+        var otherRecordId = shortReferences ? "1" : HashRecords(other);
+        var recordRef = new XElement("param", new XAttribute("name", "SAMPLE"), new XAttribute("recordRef", recordId));
+
+        XElement Definition(string id, string digest, XElement record)
+        {
+            var definitionElement = new XElement("record", new XAttribute("id", id), record);
+            if (shortReferences) definitionElement.SetAttributeValue("sha256", digest);
+            return definitionElement;
+        }
+
+        var definition = Definition(recordId, contentId, original);
 
         Px4ParameterDescriptionCatalog.Release ReadRecordPool(XElement[] slots, XElement[] definitions, string setId)
         {
             var release = new XElement(identity);
-            var root = new XElement("px4ParameterDescriptions", new XAttribute("schemaVersion", "3"), release,
+            var root = new XElement("px4ParameterDescriptions", new XAttribute("schemaVersion", shortReferences ? "4" : "3"), release,
                 new XElement("parameterRecords", definitions));
             if (setId == null) release.Add(slots);
             else
@@ -4909,14 +4919,14 @@ internal static class Program
 
             var wrongRecord = new XElement(original);
             wrongRecord.Element("chinese").Value = "错误内容";
-            var chain = new XElement("param", new XAttribute("name", "SAMPLE"), new XAttribute("recordRef", HashRecords(other)));
+            var chain = new XElement("param", new XAttribute("name", "SAMPLE"), new XAttribute("recordRef", otherRecordId));
             foreach (var badDefinitions in new[]
             {
                 Array.Empty<XElement>(),
                 new[] { definition, new XElement(definition) },
-                new[] { new XElement("record", new XAttribute("id", contentId), wrongRecord) },
-                new[] { new XElement("record", new XAttribute("id", contentId), chain),
-                    new XElement("record", new XAttribute("id", HashRecords(other)), other) }
+                new[] { Definition(recordId, contentId, wrongRecord) },
+                new[] { Definition(recordId, contentId, chain),
+                    Definition(otherRecordId, HashRecords(other), other) }
             })
                 Check(ReadRecordPool(valid, badDefinitions, setId) == null,
                     "missing, duplicate, damaged or chained complete definitions fall back");
@@ -4925,11 +4935,27 @@ internal static class Program
             wrongKey.SetAttributeValue("name", "OTHER_KEY");
             var extraField = new XElement(recordRef);
             extraField.Add(new XElement("chinese", "附加内容"));
-            var shortRef = new XElement(recordRef);
-            shortRef.SetAttributeValue("recordRef", contentId.Substring(0, 16));
-            foreach (var badSlot in new[] { wrongKey, extraField, shortRef })
+            var missingRef = new XElement(recordRef);
+            missingRef.SetAttributeValue("recordRef", shortReferences ? otherRecordId : contentId.Substring(0, 16));
+            foreach (var badSlot in new[] { wrongKey, extraField, missingRef })
                 Check(ReadRecordPool(new[] { badSlot, other }, good, setId) == null,
                     "wrong original keys, mixed inline fields and truncated references fall back");
+            if (shortReferences)
+            {
+                var missingDigest = new XElement(definition);
+                missingDigest.Attribute("sha256").Remove();
+                var wrongDigest = Definition(recordId, HashRecords(other), original);
+                var noncanonicalId = "00";
+                var noncanonicalSlot = new XElement(recordRef);
+                noncanonicalSlot.SetAttributeValue("recordRef", noncanonicalId);
+                Check(ReadRecordPool(valid, new[] { missingDigest }, setId) == null &&
+                    ReadRecordPool(valid, new[] { wrongDigest }, setId) == null,
+                    "short record IDs still require the full matching content digest");
+                Check(ReadRecordPool(new[] { noncanonicalSlot, other },
+                    new[] { Definition(noncanonicalId, contentId, original) }, setId) == null,
+                    "the short record pool accepts canonical decimal identifiers");
+            }
+
             Check(ReadRecordPool(new[] { recordRef, recordRef }, good,
                     setId == null ? null : HashRecords(original, original)) == null,
                 "duplicate keys inside one release fall back even if the ordered digest matches");
@@ -4937,6 +4963,24 @@ internal static class Program
 
         Check(ReadRecordPool(new[] { other, recordRef }, good, originalSetId) == null,
             "a new pool cannot reorder the original complete set");
+
+        if (shortReferences)
+        {
+            var inlineRelease = new XElement(identity);
+            inlineRelease.Add(original, other);
+            var v1 = new XElement("px4ParameterDescriptions", new XAttribute("schemaVersion", "1"), inlineRelease);
+            var inlineCatalog = new Px4ParameterDescriptionCatalog(Bytes(v1.ToString(SaveOptions.DisableFormatting)));
+            Check(inlineCatalog.Identify(version, build, 0x2dae, 0x1058, 0x1058, uri, crc)
+                ?.Present("SAMPLE", false)?.Options == "0: Off\n1: On", "old inline schema 1 records remain readable");
+
+            const int limit = 24 * 1024 * 1024;
+            var document = Bytes("<px4ParameterDescriptions schemaVersion='4' />");
+            Check(new Px4ParameterDescriptionCatalog(PadXml(document, limit - document.Length - 7))
+                .Identify(version, build, 0x2dae, 0x1058, 0x1058, uri, crc) == null,
+                "schema 4 XML at the existing 24 Mi character limit is accepted");
+            Rejects(() => new Px4ParameterDescriptionCatalog(PadXml(document, limit + 1 - document.Length - 7)),
+                "schema 4 XML above the existing 24 Mi character limit is rejected");
+        }
     }
 
     private static void CheckPx4Official1150Help()
@@ -5192,10 +5236,17 @@ internal static class Program
             Console.WriteLine("ArduPilot simulator parameter help: " + assertions + " assertions passed.");
             return;
         }
+        if (args.Length == 1 && args[0] == "--px4-short-record-references")
+        {
+            CheckPx4SharedParameterRecords(shortReferences: true);
+            Console.WriteLine("PX4 short record references: " + assertions + " assertions passed.");
+            return;
+        }
         if (args.Length == 1 && args[0] == "--px4-shared-parameter-records")
         {
             CheckPx4SharedParameterSets();
             CheckPx4SharedParameterRecords();
+            CheckPx4SharedParameterRecords(shortReferences: true);
             Console.WriteLine("PX4 shared parameter records: " + assertions + " assertions passed.");
             return;
         }
@@ -5207,6 +5258,7 @@ internal static class Program
             CheckPx4Cube117Descriptions();
             CheckPx4SharedParameterSets();
             CheckPx4SharedParameterRecords();
+            CheckPx4SharedParameterRecords(shortReferences: true);
             Console.WriteLine("PX4 exact default boards: " + assertions + " assertions passed.");
             return;
         }
@@ -5308,6 +5360,7 @@ internal static class Program
         CheckPx4Cube117Descriptions();
         CheckPx4SharedParameterSets();
         CheckPx4SharedParameterRecords();
+        CheckPx4SharedParameterRecords(shortReferences: true);
         await CheckSimulatorParameterHelp();
         CheckLegacyPx4StockParameterHelp();
         await CheckOfficial470DisplayHelp(bundled, catalog, bundle, null);
