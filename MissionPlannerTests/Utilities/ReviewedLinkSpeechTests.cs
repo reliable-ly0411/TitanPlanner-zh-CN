@@ -522,6 +522,50 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void RoverDiagnosticSpeechPreservesFirmwareModeNamesAndSeverity()
+        {
+            const string crash = "Crash: Going to HOLD";
+            const string waypoint = "Reached waypoint #8. Loiter for 12 seconds";
+            const string current = "Mode change to Circle denied, GCS entry disabled (FLTMODE_GCSBLOCK)";
+            const string older = "Mode change to CIRC denied, GCS entry disabled (FLTMODE_GCSBLOCK)";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.GROUND_ROVER, 0x040703ffu, CopterHash);
+                    replay.Status(crash, MAV_SEVERITY.EMERGENCY);
+                    replay.Status(waypoint, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(1, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "5";
+                    replay.Status(current.Substring(0, 50), MAV_SEVERITY.NOTICE, id: 5);
+                    Assert.AreEqual(1, speaker.Accepted.Count);
+                    replay.Status(current.Substring(50), MAV_SEVERITY.NOTICE, id: 5, chunkSequence: 1);
+                    replay.Status(older.Substring(0, 50), MAV_SEVERITY.NOTICE, id: 6);
+                    replay.Status(older.Substring(50), MAV_SEVERITY.NOTICE, id: 6, chunkSequence: 1);
+                    replay.Status(waypoint, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(3, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "6";
+                    replay.Status(waypoint, MAV_SEVERITY.INFO);
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.AreEqual(waypoint, rows[rows.Count - 1].message);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.GROUND_ROVER, 0x040600ffu, "9cc2b9d5");
+                    replay.Status(older.Substring(0, 50), MAV_SEVERITY.NOTICE, id: 5);
+                    replay.Status(older.Substring(50), MAV_SEVERITY.NOTICE, id: 5, chunkSequence: 1);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    "已触发碰撞保护：正在切换至 HOLD", "拒绝通过地面站切换为绕圈模式（FLTMODE_GCSBLOCK）",
+                    older, "已到达航点 #8，将在此驻留 12 秒",
+                    "拒绝通过地面站切换为绕圈模式（FLTMODE_GCSBLOCK）",
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void ReviewedArduPilotEstimatorAndImuSpeechPreservesRawTextAndQueue()
         {
             var cases = new (string Raw, MAV_SEVERITY Severity, string Chinese)[]

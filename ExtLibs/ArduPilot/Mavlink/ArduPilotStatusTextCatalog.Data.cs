@@ -281,6 +281,14 @@ namespace MissionPlanner
             var builds102 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50 };
             var builds103 = new[] { 47, 48, 49, 50, 150, 151, 156 };
             var builds104 = new[] { 150, 151, 156 };
+            var builds105 = new[] { 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 154 };
+            var builds106 = new[] { 113, 114, 115, 116, 154 };
+            var builds107 = new[] { 109, 110, 111, 112, 113, 114, 115, 116, 154, 155, 158 };
+            var builds108 = new[] { 100 };
+            var builds109 = new[] { 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 154 };
+            var builds110 = new[] { 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112 };
+            var builds111 = new[] { 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 154 };
+            var builds112 = new[] { 113, 114, 115, 116 };
             return new[]
             {
                 new[]
@@ -290,6 +298,8 @@ namespace MissionPlanner
                     new StatusRule("Potential\\ VTOL\\ Thrust\\ Loss\\ \\(([0-9]{1,10})\\)", "Potential VTOL Thrust Loss ({0})", builds4),
                     new StatusRule("Crash:\\ Disarming:\\ AngErr=(-?[0-9]{1,12})>(-?[0-9]{1,12}),\\ Accel=(-?[0-9]{1,12}\\.[0-9]{1})<(-?[0-9]{1,12}\\.[0-9]{1})", "Crash: Disarming: AngErr={0}>{1}, Accel={2}<{3}", builds10),
                     new StatusRule("Crash\\ detected", "Crash detected", builds18),
+                    new StatusRule("Crash:\\ Disarming", "Crash: Disarming", builds73),
+                    new StatusRule("Crash:\\ Going\\ to\\ HOLD", "Crash: Going to HOLD", builds73),
                 },
                 new[]
                 {
@@ -784,6 +794,27 @@ namespace MissionPlanner
                     new StatusRule("Arm:\\ Bad\\ parameter:\\ ATC_ANGLE_MAX\\ must\\ be\\ >=\\ 10\\ and\\ <=\\ 80", "Arm: Bad parameter: ATC_ANGLE_MAX must be >= 10 and <= 80", builds9),
                     new StatusRule("Arm:\\ Bad\\ parameter:\\ PSC_((?:NE_POS_P|D_POS_P|D_VEL_P|D_ACC_[PI]))\\ must\\ be\\ >\\ 0", "Arm: Bad parameter: PSC_{0} must be > 0", builds9),
                     new StatusRule("Arm:\\ Motors:\\ H_RSC_AROT_RUNUP\\ must\\ be\\ >\\ H_RSC_AROT_RAMP", "Arm: Motors: H_RSC_AROT_RUNUP must be > H_RSC_AROT_RAMP", builds104, MAVLink.MAV_TYPE.HELICOPTER),
+                    new StatusRule("Arm:\\ EKF\\ failsafe", "Arm: EKF failsafe", builds105),
+                    new StatusRule("Arm:\\ Sailing\\ enabled\\ with\\ no\\ WindVane", "Arm: Sailing enabled with no WindVane", builds105),
+                    new StatusRule("Arm:\\ Mode\\ not\\ rudder\\-armable", "Arm: Mode not rudder-armable", builds106),
+                    new StatusRule("Arm:\\ Mode\\ not\\ armable", "Arm: Mode not armable", builds105),
+                    new StatusRule("Arm:\\ WP_SPEED\\ too\\ low", "Arm: WP_SPEED too low", builds106),
+                    new StatusRule("Steering\\ trim\\ saved!", "Steering trim saved!", builds105),
+                    new StatusRule("Cruise\\ Learning\\ NOT\\ started", "Cruise Learning NOT started", builds73),
+                    new StatusRule("Cruise\\ Learning\\ started", "Cruise Learning started", builds73),
+                    new StatusRule("Cruise\\ Learned:\\ Thr:(-?[0-9]{1,10})\\ Speed:( {0,2}-?[0-9]{1,12}\\.[0-9]{1})", "Cruise Learned: Thr:{0} Speed:{1}", builds73),
+                    new StatusRule("Cruise\\ Learning\\ failed", "Cruise Learning failed", builds73),
+                    new StatusRule("EKF\\ failsafe", "EKF failsafe", builds105),
+                    new StatusRule("EKF\\ failsafe\\ cleared", "EKF failsafe cleared", builds105),
+                    new StatusRule("Arm:\\ Check\\ Object\\ Avoidance", "Arm: Check Object Avoidance", builds50),
+                    new StatusRule("Arm:\\ Motors\\ Emergency\\ Stopped", "Arm: Motors Emergency Stopped", builds105),
+                    new StatusRule("Arm:\\ Steer\\ radio\\ max\\ too\\ low", "Arm: Steer radio max too low", builds112),
+                    new StatusRule("Arm:\\ Steer\\ radio\\ min\\ too\\ high", "Arm: Steer radio min too high", builds112),
+                    new StatusRule("Arm:\\ Throttle\\ radio\\ max\\ too\\ low", "Arm: Throttle radio max too low", builds112),
+                    new StatusRule("Arm:\\ Throttle\\ radio\\ min\\ too\\ high", "Arm: Throttle radio min too high", builds112),
+                    new StatusRule("Arm:\\ BendyRuler\\ OA\\ requires\\ reboot", "Arm: BendyRuler OA requires reboot", builds48),
+                    new StatusRule("Arm:\\ Dijkstra\\ OA\\ requires\\ reboot", "Arm: Dijkstra OA requires reboot", builds48),
+                    new StatusRule("Arm:\\ OA\\ requires\\ reboot", "Arm: OA requires reboot", builds48),
                 },
                 new[]
                 {
@@ -1247,6 +1278,16 @@ namespace MissionPlanner
                     new StatusRule("Camera:\\ failed\\ to\\ start\\ recording", "Camera: failed to start recording", builds55),
                     new StatusRule("Camera:\\ failed\\ to\\ stop\\ recording", "Camera: failed to stop recording", builds55),
                     new StatusRule("watchdog:\\ Bypassing\\ arming\\ checks", "watchdog: Bypassing arming checks", builds91),
+                    new StatusRule("AUTO\\ triggered\\ off", "AUTO triggered off", builds105),
+                    new StatusRule("Triggered\\ AUTO\\ with\\ pin", "Triggered AUTO with pin", builds105),
+                    new StatusRule("Triggered\\ AUTO\\ xaccel=(-?[0-9]{1,12}\\.[0-9]{1})", "Triggered AUTO xaccel={0}", builds105),
+                    new StatusRule("Finished\\ active\\ loiter", "Finished active loiter", builds105),
+                    new StatusRule("Circle:\\ cannot\\ keep\\ up,\\ slowing\\ to\\ (-?[0-9]{1,12}\\.[0-9]{1})m/s", "Circle: cannot keep up, slowing to {0}m/s", builds107),
+                    new StatusRule("Circle:\\ max\\ speed\\ is\\ ( {0,3}-?[0-9]{1,12}\\.[0-9]{1})", "Circle: max speed is {0}", builds73),
+                    new StatusRule("Circle:\\ radius\\ increased\\ to\\ TURN_RADIUS\\ \\(( {0,3}-?[0-9]{1,12}\\.[0-9]{1})\\)", "Circle: radius increased to TURN_RADIUS ({0})", builds73),
+                    new StatusRule("target\\ not\\ received\\ last\\ 3secs,\\ stopping", "target not received last 3secs, stopping", builds105),
+                    new StatusRule("Unknown\\ GUIDED\\ mode", "Unknown GUIDED mode", builds105),
+                    new StatusRule("Sailboat:\\ failed\\ to\\ enable\\ motor", "Sailboat: failed to enable motor", builds73),
                 },
                 new[]
                 {
@@ -1321,6 +1362,38 @@ namespace MissionPlanner
                     new StatusRule("Polygon\\ fence\\ auto\\-enabled", "Polygon fence auto-enabled", builds55),
                     new StatusRule("Polygon\\ fence\\ cleared\\ margin\\ breach", "Polygon fence cleared margin breach", builds55),
                     new StatusRule("Polygon\\ fence\\ in\\ ([0-9]{1,12}\\.[0-9])m", "Polygon fence in {0}m", builds55),
+                    new StatusRule("SaveWP:\\ Mission\\ cleared!", "SaveWP: Mission cleared!", builds105),
+                    new StatusRule("No\\ Mission\\.\\ Can't\\ set\\ AUTO\\.", "No Mission. Can't set AUTO.", builds105),
+                    new StatusRule("Mission\\ Complete", "Mission Complete", builds105),
+                    new StatusRule("Dock:\\ target\\ not\\ acquired", "Dock: target not acquired", builds73),
+                    new StatusRule("Dock:\\ Set\\ DOCK_DIR\\ or\\ disable\\ heading\\ correction", "Dock: Set DOCK_DIR or disable heading correction", builds73),
+                    new StatusRule("Mode\\ change\\ to\\ ACRO\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to ACRO denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds110),
+                    new StatusRule("Mode\\ change\\ to\\ AUTO\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to AUTO denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds110),
+                    new StatusRule("Mode\\ change\\ to\\ Acro\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to Acro denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds106),
+                    new StatusRule("Mode\\ change\\ to\\ Auto\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to Auto denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds106),
+                    new StatusRule("Mode\\ change\\ to\\ CIRC\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to CIRC denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds110),
+                    new StatusRule("Mode\\ change\\ to\\ Circle\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to Circle denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds106),
+                    new StatusRule("Mode\\ change\\ to\\ DOCK\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to DOCK denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds110),
+                    new StatusRule("Mode\\ change\\ to\\ Dock\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to Dock denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds106),
+                    new StatusRule("Mode\\ change\\ to\\ FOLL\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to FOLL denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds110),
+                    new StatusRule("Mode\\ change\\ to\\ Follow\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to Follow denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds106),
+                    new StatusRule("Mode\\ change\\ to\\ GUID\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to GUID denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds110),
+                    new StatusRule("Mode\\ change\\ to\\ Guided\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to Guided denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds106),
+                    new StatusRule("Mode\\ change\\ to\\ HOLD\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to HOLD denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds110),
+                    new StatusRule("Mode\\ change\\ to\\ Hold\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to Hold denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds106),
+                    new StatusRule("Mode\\ change\\ to\\ INIT\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to INIT denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds110),
+                    new StatusRule("Mode\\ change\\ to\\ Initialising\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to Initialising denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds106),
+                    new StatusRule("Mode\\ change\\ to\\ LOIT\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to LOIT denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds110),
+                    new StatusRule("Mode\\ change\\ to\\ Loiter\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to Loiter denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds106),
+                    new StatusRule("Mode\\ change\\ to\\ MANU\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to MANU denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds110),
+                    new StatusRule("Mode\\ change\\ to\\ Manual\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to Manual denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds106),
+                    new StatusRule("Mode\\ change\\ to\\ RTL\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to RTL denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds111),
+                    new StatusRule("Mode\\ change\\ to\\ SMPL\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to SMPL denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds110),
+                    new StatusRule("Mode\\ change\\ to\\ SRTL\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to SRTL denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds110),
+                    new StatusRule("Mode\\ change\\ to\\ STER\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to STER denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds110),
+                    new StatusRule("Mode\\ change\\ to\\ Simple\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to Simple denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds106),
+                    new StatusRule("Mode\\ change\\ to\\ Smart\\ RTL\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to Smart RTL denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds106),
+                    new StatusRule("Mode\\ change\\ to\\ Steering\\ denied,\\ GCS\\ entry\\ disabled\\ \\(FLTMODE_GCSBLOCK\\)", "Mode change to Steering denied, GCS entry disabled (FLTMODE_GCSBLOCK)", builds106),
                 },
                 new[]
                 {
@@ -1462,6 +1535,22 @@ namespace MissionPlanner
                     new StatusRule("IOMCU:\\ ((?:0|[1-9a-f][0-9a-f]{0,2}))\\ ((?:0|[1-9a-f][0-9a-f]{0,3}))\\ ((?:0|[1-9a-f][0-9a-f]{0,7}))", "IOMCU: {0} {1} {2}", builds94),
                     new StatusRule("Manual\\ recovery\\ started", "Manual recovery started", builds55),
                     new StatusRule("Incorrect\\ item\\ count", "Incorrect item count", builds55),
+                    new StatusRule("Reached\\ waypoint\\ \\#([0-9]{1,10})\\.\\ Loiter\\ for\\ ([0-9]{1,10})\\ seconds", "Reached waypoint #{0}. Loiter for {1} seconds", builds105),
+                    new StatusRule("Reached\\ waypoint\\ \\#([0-9]{1,10})", "Reached waypoint #{0}", builds105),
+                    new StatusRule("speed:\\ (-?[0-9]{1,12}\\.[0-9]{1})\\ m/s", "speed: {0} m/s", builds105),
+                    new StatusRule("Dock:\\ Docking\\ complete", "Dock: Docking complete", builds73),
+                    new StatusRule("Reached\\ destination", "Reached destination", builds73),
+                    new StatusRule("SmartRTL:\\ failed\\ to\\ set\\ destination", "SmartRTL: failed to set destination", builds73),
+                    new StatusRule("Sailboat:\\ Tacking", "Sailboat: Tacking", builds73),
+                    new StatusRule("Sailboat:\\ Tacking\\ timed\\ out", "Sailboat: Tacking timed out", builds73),
+                    new StatusRule("Beginning\\ INS\\ calibration\\.\\ Do\\ not\\ move\\ vehicle", "Beginning INS calibration. Do not move vehicle", builds105),
+                    new StatusRule("Fence\\ Disabled", "Fence Disabled", builds50),
+                    new StatusRule("Fence\\ Enabled", "Fence Enabled", builds50),
+                    new StatusRule("Throttle\\ armed", "Throttle armed", builds108),
+                    new StatusRule("Throttle\\ disarmed", "Throttle disarmed", builds108),
+                    new StatusRule("Set\\ HOME\\ to\\ (-?(?:(?:[0-9]|[1-8][0-9])\\.[0-9]{1,6}|90\\.0{1,6}))\\ (-?(?:(?:[0-9]|[1-9][0-9]|1[0-7][0-9])\\.[0-9]{1,6}|180\\.0{1,6}))\\ at\\ (-?(?:0|[1-9][0-9]{0,7})\\.[0-9]{1,2})m", "Set HOME to {0} {1} at {2}m", builds109),
+                    new StatusRule("Ignoring\\ SET_POSITION_TARGET_GLOBAL_INT;\\ set\\ ACC_IGNORE\\ in\\ mask", "Ignoring SET_POSITION_TARGET_GLOBAL_INT; set ACC_IGNORE in mask", builds106),
+                    new StatusRule("Ignoring\\ SET_POSITION_TARGET_LOCAL_NED;\\ set\\ ACC_IGNORE\\ in\\ mask", "Ignoring SET_POSITION_TARGET_LOCAL_NED; set ACC_IGNORE in mask", builds106),
                 },
                 System.Array.Empty<StatusRule>(),
             };

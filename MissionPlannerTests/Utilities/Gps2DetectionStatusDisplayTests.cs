@@ -1691,6 +1691,10 @@ namespace MissionPlannerTests.Utilities
                 ("Reached waypoint #8. Loiter for 12 seconds", (byte)6, (byte)1, "已到达航点 #8，将在此驻留 12 秒"),
                 ("Reached waypoint #-8", (byte)6, (byte)1, (string)null),
                 ("#Input Hold Set", (byte)6, (byte)1, (string)null),
+            }, expectedSpeechNotices: new[]
+            {
+                ("Crash: Going to HOLD", (byte)0),
+                ("Reached waypoint #8. Loiter for 12 seconds", (byte)6),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097c", new[]
             {
@@ -1725,7 +1729,7 @@ namespace MissionPlannerTests.Utilities
             {
                 ("Dock: Docking complete", (byte)6, (byte)1, "靠泊：已完成"),
                 ("Dock: Docking complete", (byte)5, (byte)1, (string)null),
-            });
+            }, expectedSpeechNotices: new[] { ("Dock: Docking complete", (byte)6) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040507ff, "30257f01", new[]
             {
                 ("Bad thrust read, trying to push the other way...", (byte)6, (byte)1,
@@ -2716,6 +2720,9 @@ namespace MissionPlannerTests.Utilities
                     "已忽略 SET_POSITION_TARGET_LOCAL_NED，请在掩码中设置 ACC_IGNORE"),
                 ("Ignoring SET_POSITION_TARGET_LOCAL; set ACC_IGNORE in mask", (byte)6, (byte)1, null),
                 ("No ap_message for mavlink id (420)", (byte)6, (byte)1, null),
+            }, expectedSpeechNotices: new[]
+            {
+                ("Ignoring SET_POSITION_TARGET_LOCAL_NED; set ACC_IGNORE in mask", (byte)6),
             });
         });
 
@@ -3056,7 +3063,7 @@ namespace MissionPlannerTests.Utilities
                 ("Arm: OA requires reboot", (byte)2, (byte)1, "解锁：避障功能需要重启"),
                 ("Arm: OA requires reboot", (byte)4, (byte)1, null),
                 ("PreArm: OA requires reboot", (byte)2, (byte)100, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: OA requires reboot", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.HEXAROTOR, 0x040703ff, "d9c5097c", new[]
             {
                 ("Arm: BendyRuler OA requires reboot", (byte)2, (byte)1, "解锁：BendyRuler 避障需要重启"),
