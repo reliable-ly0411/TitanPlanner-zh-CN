@@ -29045,6 +29045,10 @@ gps_point：跟踪单个地面点</value>
     <value>SET_POSITION_TARGET_LOCAL_NED 使用了不受支持的坐标系 {0}</value>
     <comment>"SET_POSITION_TARGET_LOCAL_NED coordinate frame {0} unsupported\t"</comment>
   </data>
+  <data name="34643e24a01302ff0c16998dbaffe8afd40f7236a0b191f573097ea7b49b61c4" xml:space="preserve">
+    <value>SET_POSITION_TARGET_LOCAL_NED 不支持 force 字段</value>
+    <comment>"SET_POSITION_TARGET_LOCAL_NED force not supported\t"</comment>
+  </data>
   <data name="11afa94b7f7d6602bfb82c7d3dad164e9303cd6615ce23da5ceb2638471a154b" xml:space="preserve">
     <value>SET_POSITION_TARGET_LOCAL_NED 无效</value>
     <comment>"SET_POSITION_TARGET_LOCAL_NED invalid\t"</comment>

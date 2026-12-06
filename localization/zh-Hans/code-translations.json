@@ -4113,6 +4113,7 @@
   "Yaw Airmode requires disabling the stick arm gesture\t": "Yaw Airmode 需要禁用摇杆解锁手势",
   "Not enough bandwidth to enable log streaming\t": "带宽不足，无法启用日志流",
   "SET_POSITION_TARGET_LOCAL_NED invalid\t": "SET_POSITION_TARGET_LOCAL_NED 无效",
+  "SET_POSITION_TARGET_LOCAL_NED force not supported\t": "SET_POSITION_TARGET_LOCAL_NED 不支持 force 字段",
   "SET_POSITION_TARGET_GLOBAL_INT force not supported\t": "SET_POSITION_TARGET_GLOBAL_INT 不支持 force 字段",
   "Tilt constrained to safe value\t": "倾斜角已限制在安全值",
   "Land tilt has been constrained by max tilt\t": "着陆倾斜角已受最大倾斜角限制",

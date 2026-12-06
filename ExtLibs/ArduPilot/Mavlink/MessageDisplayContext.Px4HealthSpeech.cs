@@ -49,7 +49,8 @@ namespace MissionPlanner
                        Px4TerrainGeofenceSpeechText(vehicle, tag, raw, text.severity) ??
                        Px4PreflightCalibrationSpeechText(vehicle, tag, raw, text.severity) ??
                        Px4MissionDiagnosticSpeechText(vehicle, tag, raw, text.severity) ??
-                       Px4MissionTransferSpeechText(tag, raw, text.severity);
+                       Px4MissionTransferSpeechText(tag, raw, text.severity) ??
+                       Px4PeripheralSpeechText(tag, raw, text.severity);
             }
         }
 
