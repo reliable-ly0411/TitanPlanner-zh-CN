@@ -124,10 +124,9 @@ namespace MissionPlannerTests.Utilities
             internal void CompleteStatusText(string raw, MAV_SEVERITY severity, ushort id,
                 byte system = 1, byte component = 1)
             {
-                int firstChunk = Math.Min(50, raw.Length);
-                Status(raw.Substring(0, firstChunk), severity, id, system: system, component: component);
-                if (firstChunk == 50)
-                    Status(raw.Substring(firstChunk), severity, id, sequence: 1, system: system, component: component);
+                for (int offset = 0; offset <= raw.Length; offset += 50)
+                    Status(raw.Substring(offset, Math.Min(50, raw.Length - offset)), severity, id,
+                        sequence: (byte)(offset / 50), system: system, component: component);
             }
 
             internal string Suffix(int index, byte system = 1, byte component = 1)
@@ -4199,6 +4198,122 @@ namespace MissionPlannerTests.Utilities
                     CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
                     replay.Status("Error loading settings\t", critical, id);
                     Assert.AreEqual("Error loading settings\t", speaker.Accepted.Last());
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                Settings.config = previousSettings;
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void Px4MissionDiagnosticSpeechPreservesOriginalValidationAndStorageBody()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const string unsupportedApproach =
+                "Mission rejected: unsupported landing approach entrance waypoint type. Only ORBIT_TO_ALT or WAYPOINT allowed.\t";
+            const string current = "First waypoint too far away: 420m, 200 max\t";
+            const string home = "First waypoint far away from home: 420m. Correct mission loaded?\t";
+            const string noLock = "Not yet ready for mission, no position lock.\t";
+            const string closest = "Could not set mission closest to position.\t";
+            const string missingJump = "Mission could not reset jump count.\t";
+            const string vtolBody = "Mission rejected: Mission contains VTOL items but vehicle is not a VTOL\t";
+            const string landFirst = "Mission rejected: starts with land waypoint.\t";
+            const string slope = "Mission rejected: the landing glide slope is steeper than the vehicle setting of 12.3 degrees.\t";
+            const string correction =
+                "Reduce the glide slope, lower the entrance altitude 12 meters, or increase the landing approach distance 310 meters.\t";
+            var common = new[]
+            {
+                ("Mission rejected: Add Landing item or remove Takeoff.\t", "任务被拒绝：请添加着陆任务项或移除起飞任务项"),
+                ("Mission rejected: Add Takeoff item or remove Landing.\t", "任务被拒绝：请添加起飞任务项或移除着陆任务项"),
+                ("Mission rejected: Landing waypoint/pattern required.\t", "任务被拒绝：需要着陆航点或着陆航线"),
+                ("Mission rejected: Takeoff waypoint required.\t", "任务被拒绝：需要起飞航点"),
+                ("Mission rejected: Takeoff or Landing item missing.\t", "任务被拒绝：缺少起飞或着陆任务项"),
+                ("Mission rejected: Takeoff altitude below home altitude!\t", "任务被拒绝：起飞高度低于返航点高度"),
+                ("Mission rejected: starts with landing\t", "任务被拒绝：第一项为着陆"),
+                ("Invalid mission state.\t", "任务状态无效"),
+                ("No valid mission available, refusing takeoff\t", "没有有效任务，拒绝起飞"),
+                ("No valid mission available, loitering\t", "没有有效任务，正在盘旋"),
+                ("DO JUMP waypoint could not be written.\t", "无法写入 DO JUMP 航点"),
+                ("Waypoint could not be read.\t", "无法读取航点"),
+                ("Mission start denied! No valid mission\t", "拒绝启动任务：没有有效任务"),
+                ("Mission rejected: takeoff not first waypoint item\t", "任务被拒绝：起飞项不是首个航点项"),
+                ("Mission rejected: No home pos, WP 42 uses rel alt\t", "任务被拒绝：HOME 点未设置，航点 42 使用相对高度"),
+                ("Mission rejected: item 42: unsupported cmd: 65535\t", "任务被拒绝：第 42 项的命令 65535 不受支持"),
+                ("Distance between waypoint and gate too close: 0 meters\t", "航点与航门距离过近：0 米"),
+            };
+
+            var queue = new SpeechQueue();
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var previousSettings = Settings.config;
+            try
+            {
+                MAVLinkInterface.Speech = queue;
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                Settings.Instance["speechenable"] = "True";
+                foreach (var (version, hash) in ModernPx4SpeechBuilds)
+                foreach (var vehicle in new[] { MAV_TYPE.HEXAROTOR, MAV_TYPE.FIXED_WING, MAV_TYPE.VTOL_DUOROTOR })
+                using (var replay = new Replay())
+                {
+                    Settings.Instance["severity"] = "4";
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove(vehicle: vehicle, version: version, hash: BitConverter.GetBytes(hash));
+                    bool earlier = version < 0x010f0000;
+                    bool legacyDistance = version < 0x01100000;
+                    bool fixedWing = vehicle == MAV_TYPE.FIXED_WING;
+                    bool vtol = vehicle == MAV_TYPE.VTOL_DUOROTOR;
+                    ushort id = 1;
+
+                    foreach (var (wire, chinese) in common)
+                        Expect(wire, critical, chinese);
+                    Expect("Mission item could not be set.\t", critical, earlier ? null : "无法设置任务项");
+                    Expect(closest, critical, earlier ? null : "无法设置离当前位置最近的任务项");
+                    Expect(missingJump, critical, earlier ? null : "任务无法重置跳转计数");
+                    Expect("Mission rejected: Landing waypoint/pattern required.", critical,
+                        earlier ? null : "任务被拒绝：需要着陆航点或着陆航线");
+                    Expect(vtolBody, critical, !earlier && !vtol ? "任务被拒绝：任务含 VTOL 项，但当前飞行器不支持 VTOL" : null);
+                    Expect(landFirst, critical, fixedWing || vtol ? "任务被拒绝：第一项为着陆" : null);
+                    Expect("Mission rejected: more than one land start.\t", critical,
+                        fixedWing || vtol ? "任务被拒绝：含多个着陆起始指令" : null);
+                    Expect("Mission rejected: land start item before RTL item not possible.\t", critical,
+                        fixedWing || vtol ? "任务被拒绝：着陆起始项不能位于 RTL 项之前" : null);
+                    Expect("Mission rejected: invalid land start.\t", critical,
+                        fixedWing || vtol ? "任务被拒绝：着陆起始项无效" : null);
+                    Expect("Mission rejected: the approach waypoint must be above the landing point.\t", critical,
+                        fixedWing ? "任务被拒绝：进近航点必须高于着陆点" : null);
+                    Expect(current, critical, legacyDistance ? "首个航点距离过远：420 m（最大允许 200 m）" : null);
+                    Expect(home, critical, legacyDistance ? null : "首个航点距 HOME 点 420m，距离过远。是否已加载正确的任务？");
+                    Expect(slope, critical, fixedWing ? "任务被拒绝：着陆下滑角超过飞行器设置的 12.3°" : null);
+                    Expect(correction, critical, fixedWing ? "请减小下滑角、将入口高度降低 12 米，或将着陆进近距离增加 310 米" : null);
+                    Expect(unsupportedApproach, critical, fixedWing
+                        ? "任务被拒绝：不支持该着陆进近入口航点类型，只允许 ORBIT_TO_ALT 或 WAYPOINT" : null);
+
+                    int pending = queue.Accepted.Count;
+                    replay.Status(unsupportedApproach.Substring(0, 50), critical, id++);
+                    replay.Status(noLock, info, id++);
+                    Assert.AreEqual(pending, queue.Accepted.Count);
+                    Expect(common[0].Item1, MAV_SEVERITY.ERROR);
+                    Expect("Mission rejected: No home pos, WP 0 uses rel alt\t", critical);
+                    Expect("Mission rejected: item 42: unsupported cmd: 65536\t", critical);
+                    Expect("Distance between waypoint and gate too close: 1 meters\t", critical);
+                    Settings.Instance["severity"] = "6";
+                    Expect(noLock, info, "任务尚未就绪：位置尚未锁定");
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-Hans");
+                    Expect(common[0].Item1, critical);
+
+                    void Expect(string rawText, MAV_SEVERITY level, string chinese = null)
+                    {
+                        int before = queue.Accepted.Count;
+                        replay.CompleteStatusText(rawText, level, id++);
+                        Assert.AreEqual(before + 1, queue.Accepted.Count);
+                        Assert.AreEqual(chinese ?? rawText, queue.Accepted.Last(), $"{version:X8}/{vehicle}/{level}: {rawText}");
+                        Assert.AreEqual(rawText, replay.Receiver.MAV.cs.messages.Last().message);
+                        Assert.AreEqual(level, replay.Receiver.MAV.cs.messageHighSeverity);
+                    }
                 }
             }
             finally
