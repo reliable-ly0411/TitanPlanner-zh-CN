@@ -14389,6 +14389,10 @@ Ctrl+O 从文件加载</value>
     <value>硬件故障：相机捕获已禁用</value>
     <comment>"Hardware fault: Camera capture disabled\t"</comment>
   </data>
+  <data name="489bd335a12fa1c1f63b44429c539904fa405a5d97e1d24c5962193ab4b82a53" xml:space="preserve">
+    <value>硬件故障：GPS PPS 已禁用</value>
+    <comment>"Hardware fault: GPS PPS disabled"</comment>
+  </data>
   <data name="b977a515a8fa761a2e3ab8cd6e8ac7dc3949f912b9bf5ab23138e42f8b0312a0" xml:space="preserve">
     <value>硬件故障：GPS PPS 已禁用</value>
     <comment>"Hardware fault: GPS PPS disabled\t"</comment>
@@ -14685,6 +14689,10 @@ Ctrl+O 从文件加载</value>
   <data name="0ffe72997eafc4da5fed22ac0b848cc21d8d823105bebc87560cdbf8f7dceffb" xml:space="preserve">
     <value>HUD 标题</value>
     <comment>"Hud Header"</comment>
+  </data>
+  <data name="fa39bed8e0ccef6e212778ea85b96c20e10e0a9f68df26cca2b8f549b5a09cb4" xml:space="preserve">
+    <value>检测到内燃机故障</value>
+    <comment>"IC engine fault detected"</comment>
   </data>
   <data name="e7ad388a570021f97e27918c06702ac683fca7a1468b8de644e3e2d4cc3e0575" xml:space="preserve">
     <value>启动／停止内燃机</value>
@@ -33617,6 +33625,10 @@ Acc：当前测定位置的精度
     <value>应答机已连接！</value>
     <comment>"Transponder Connected!"</comment>
   </data>
+  <data name="16d6b2792cffefd98a8942827b26897ae90363dd197b484c04742fe9801650ca" xml:space="preserve">
+    <value>应答机故障</value>
+    <comment>"Transponder Failure"</comment>
+  </data>
   <data name="ac3dfa5b2a85dce64cd8fc9c2b2a41dab909214fae25fc6c549dff1b3879a6dc" xml:space="preserve">
     <value>应答机故障</value>
     <comment>"Transponder Failure\t"</comment>
@@ -33644,6 +33656,10 @@ Acc：当前测定位置的精度
   <data name="f01a730c698bca69600c37747a5636e39a2046d887f63c7b9d351cab30df9783" xml:space="preserve">
     <value>应答机状态丢失</value>
     <comment>"Transponder Status Lost"</comment>
+  </data>
+  <data name="484c1f3829823823a57da865c4a3f2da4af6c94a2583baddfdd607fa7a695d32" xml:space="preserve">
+    <value>应答机系统故障</value>
+    <comment>"Transponder System Failure"</comment>
   </data>
   <data name="05b883d047d10f1f52657590a2eb9692fb750b286224bf2c9d1ba5c9fe63f5c9" xml:space="preserve">
     <value>应答机系统故障</value>

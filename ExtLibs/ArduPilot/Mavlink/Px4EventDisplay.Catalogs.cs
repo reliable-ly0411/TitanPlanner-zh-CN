@@ -7,7 +7,7 @@ namespace MissionPlanner
         private enum CatalogReview { V117, V118 }
 
         // Pairs are extracted from stock PX4 release assets: 1.17.0 d6f12ad1 and 1.18.0 935addf1.
-        // Aliases reuse only matching component 1 descriptors. Board-specific definitions are listed separately.
+        // Shared and board-specific definitions were matched to the same release’s fixed sender.
         private static readonly Dictionary<(uint General, uint Type4), CatalogReview> CatalogReviews =
             new Dictionary<(uint General, uint Type4), CatalogReview>
         {
@@ -209,36 +209,6 @@ namespace MissionPlanner
             [(0xfd464385, 0x463de98b)] = CatalogReview.V118,
             [(0xfdc43638, 0xa983c06a)] = CatalogReview.V118,
             [(0xffe420e4, 0x2192a619)] = CatalogReview.V118,
-        };
-
-        private static readonly HashSet<uint> BoardSpecificDefinitionsV117 = new HashSet<uint>
-        {
-            0x01516734, // pps_capture_pps_rate_exceeded
-            0x01677d3c, // internal_combustion_engine_control_fault
-            0x017e44ed, // mxs_xpdr_fail
-            0x01b8e450, // mxs_system_fail
-        };
-
-        private static readonly HashSet<uint> BoardSpecificDefinitionsV118 = new HashSet<uint>
-        {
-            0x01011f6d, // mecanum_rate_control_conf_invalid_yaw_rate_lim
-            0x01333d19, // ackermann_rate_control_conf_invalid_max_str_ang
-            0x013e5bae, // differential_att_control_conf_invalid_yaw_p
-            0x014032a6, // internal_combustion_engine_running_fault
-            0x014e64e0, // differential_speed_control_conf_invalid_speed_lim
-            0x01516734, // pps_capture_pps_rate_exceeded
-            0x01705fa6, // mecanum_rate_control_conf_invalid_rate_control
-            0x0177d437, // mecanum_vel_control_conf_invalid_speed_lim
-            0x017925e5, // differential_rate_control_conf_invalid_rate_control
-            0x017e44ed, // mxs_xpdr_fail
-            0x019e7450, // mecanum_vel_control_conf_invalid_speed_control
-            0x01b8e450, // mxs_system_fail
-            0x01be5165, // ackermann_speed_control_conf_invalid_speed_lim
-            0x01c62c61, // mecanum_att_control_conf_invalid_yaw_p
-            0x01c8ee7d, // ackermann_rate_control_conf_invalid_wheel_base
-            0x01cd1673, // ackermann_rate_control_conf_invalid_max_thr_speed
-            0x01eb93b3, // differential_speed_control_conf_invalid_speed_control
-            0x01f92c8b, // ackermann_rate_control_conf_invalid_yaw_rate_lim
         };
     }
 }
