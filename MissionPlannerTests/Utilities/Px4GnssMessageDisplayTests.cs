@@ -4225,6 +4225,106 @@ namespace MissionPlannerTests.Utilities
 
         [TestMethod]
         [DoNotParallelize]
+        public void Px4AirframeSpeechKeepsOriginalLimitsAndAirspeedLevels()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const string healthy = "Airspeed sensor healthy, start using again (-1, 2)\t";
+            const string healthyZh = "空速传感器已恢复，重新使用（-1, 2）";
+            const string noSensor = "No airspeed sensor detected. Switch to non-airspeed mode.\t";
+            const string tooFew = "Primary airspeed index bigger than number connected sensors. Take last sensor.\t";
+            const string scale = "Airspeed sensor Nr. 2 ASPD_SCALE updated: 1.0210 --> 1.1170";
+            const string quadchute = "Quad-chute triggered\t";
+            var multicopter = new[]
+            {
+                ("Tilt constrained to safe value\t", "倾斜角已限制在安全值"),
+                ("Land tilt has been constrained by max tilt\t", "着陆倾斜角已受最大倾斜角限制"),
+                ("Cruise speed has been constrained by max speed\t", "巡航速度已受最大速度限制"),
+                ("Manual speed has been constrained by max speed\t", "手动飞行速度已受最大速度限制"),
+                ("Manual backward speed has been constrained by forward speed\t", "手动后退速度已受前进速度限制"),
+                ("Manual sideways speed has been constrained by forward speed\t", "手动侧向速度已受前进速度限制"),
+                ("Ascent speed has been constrained by max speed\t", "上升速度已受最大速度限制"),
+                ("Descent speed has been constrained by max speed\t", "下降速度已受最大速度限制"),
+                ("Hover thrust has been constrained by min/max\t", "悬停推力已受最小值和最大值限制"),
+            };
+            var oldVtol = new[]
+            {
+                ("Quadchute: external command\t", "收到外部指令，VTOL 已应急切换至多旋翼模式"),
+                ("Quadchute: loss of altitude during transition\t", "转换期间高度下降，VTOL 已应急切换至多旋翼模式"),
+                ("Quadchute: maximum pitch exceeded\t", "超过最大俯仰角，VTOL 已应急切换至多旋翼模式"),
+                ("Quadchute: maximum roll exceeded\t", "超过最大横滚角，VTOL 已应急切换至多旋翼模式"),
+                ("Quadchute: minimum altitude breached\t", "低于最低允许高度，VTOL 已应急切换至多旋翼模式"),
+                ("Quadchute: transition timeout\t", "飞行模式转换超时，VTOL 已应急切换至多旋翼模式"),
+                ("Quadchute: Uncommanded descent detected\t", "检测到非指令下降，VTOL 已应急切换至多旋翼模式"),
+            };
+            var speaker = new SpeechQueue();
+            var originalSpeaker = MAVLinkInterface.Speech;
+            var originalSettings = Settings.config;
+            try
+            {
+                MAVLinkInterface.Speech = speaker;
+                Settings.config = new Dictionary<string, string>(originalSettings);
+                Settings.Instance["speechenable"] = "True";
+                foreach (var (version, hash) in ModernPx4SpeechBuilds)
+                foreach (var vehicle in new[] { MAV_TYPE.HEXAROTOR, MAV_TYPE.FIXED_WING, MAV_TYPE.VTOL_RESERVED2 })
+                using (var replay = new Replay())
+                {
+                    Settings.Instance["severity"] = "4";
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove(vehicle: vehicle, version: version, hash: BitConverter.GetBytes(hash));
+                    bool isVtol = vehicle == MAV_TYPE.VTOL_RESERVED2;
+                    bool airspeed = vehicle != MAV_TYPE.HEXAROTOR;
+                    bool legacyRecovery = version < 0x01110000;
+                    bool legacyQuadchute = version < 0x010f0000;
+                    ushort id = 1;
+                    foreach (var (wire, chinese) in multicopter)
+                        Expect(wire, critical, vehicle != MAV_TYPE.FIXED_WING ? chinese : null);
+                    foreach (var (wire, chinese) in oldVtol)
+                        Expect(wire, critical, isVtol && legacyQuadchute ? chinese : null);
+                    Expect(quadchute, critical, isVtol && !legacyQuadchute ? "已触发 VTOL 多旋翼应急切换" : null);
+                    Expect(multicopter[0].Item1, MAV_SEVERITY.WARNING);
+                    Expect("Airspeed sensor failure detected. Check connection and reboot.\t", critical,
+                        airspeed ? "检测到空速传感器故障，请检查连接并重启" : null);
+                    Expect("Airspeed sensor failure detected. Return to launch (RTL) is advised.\t", critical,
+                        airspeed ? "检测到空速传感器故障，建议返航（RTL）" : null);
+                    Expect(healthy, critical, airspeed && !legacyRecovery ? healthyZh : null);
+
+                    int before = speaker.Accepted.Count;
+                    replay.CompleteStatusText(healthy, info, id++);
+                    replay.CompleteStatusText(noSensor, info, id++);
+                    Assert.AreEqual(before, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "6";
+                    Expect(healthy, info, airspeed && legacyRecovery ? healthyZh : null);
+                    Expect(noSensor, info, airspeed ? "未检测到空速传感器，已切换至无空速模式" : null);
+                    Expect(tooFew, info, airspeed ? "主空速传感器编号超过已连接数量，已选用最后一个传感器" : null);
+                    Expect("Airspeed estimation valid\t", info, airspeed ? "空速估计有效" : null);
+                    Expect(scale, info, airspeed ? "空速传感器 2 的 ASPD_SCALE 已更新：1.0210 → 1.1170" : null);
+                    Expect(healthy.Replace("-1, 2", "-1, 4"), critical,
+                        airspeed && !legacyRecovery ? "空速传感器已恢复，重新使用（-1, 4）" : null);
+                    Expect(healthy.Replace("-1, 2", "-1, 4"), info);
+                    Expect(healthy.Replace("-1, 2", "-1, 5"), legacyRecovery ? info : critical);
+
+                    void Expect(string raw, MAV_SEVERITY level, string chinese = null)
+                    {
+                        int previous = speaker.Accepted.Count;
+                        replay.CompleteStatusText(raw, level, id++);
+                        Assert.AreEqual(previous + 1, speaker.Accepted.Count);
+                        Assert.AreEqual(chinese ?? raw, speaker.Accepted.Last(), $"{version:X8}/{vehicle}/{level}: {raw}");
+                        Assert.AreEqual(raw, replay.Receiver.MAV.cs.messages.Last().message);
+                        Assert.AreEqual(level, replay.Receiver.MAV.cs.messageHighSeverity);
+                    }
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = originalSpeaker;
+                Settings.config = originalSettings;
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
         public void Px4FlightStatusSpeechKeepsOriginalLevelsModeNamesAndTimes()
         {
             const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
