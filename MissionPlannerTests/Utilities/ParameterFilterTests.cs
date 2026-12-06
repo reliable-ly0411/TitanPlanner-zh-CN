@@ -1,0 +1,200 @@
+using System;
+using System.Collections;
+using System.Collections.Concurrent;
+using System.Globalization;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using System.Threading;
+using System.Windows.Forms;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using MissionPlanner.GCSViews.ConfigurationView;
+using MissionPlanner.Utilities;
+
+namespace MissionPlannerTests.Utilities
+{
+    [TestClass]
+    public class ParameterFilterTests
+    {
+        private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
+
+        private static T Field<T>(object view, string name)
+        {
+            return (T)view.GetType().GetField(name, Private).GetValue(view);
+        }
+
+        private static void Search(ConfigRawParams view, string query, params string[] expected)
+        {
+            typeof(ConfigRawParams).GetMethod("filterList", Private).Invoke(view, new object[] { query });
+            var actual = Field<DataGridView>(view, "Params").Rows.Cast<DataGridViewRow>()
+                .Where(row => row.Visible).Select(row => (string)row.Cells["Command"].Value).ToArray();
+            CollectionAssert.AreEqual(expected, actual, query);
+        }
+
+        private static void OnSta(Action<ConfigRawParams, DataGridView> check)
+        {
+            Exception failure = null;
+            var thread = new Thread(() =>
+            {
+                try
+                {
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
+                    using (var view = new ConfigRawParams())
+                    {
+                        var grid = Field<DataGridView>(view, "Params");
+                        // No activation or connection. Isolate filtering from value editors and writes.
+                        foreach (var entry in new[] { "RowEnter", "CellValueChanged" })
+                        {
+                            var info = typeof(DataGridView).GetEvent(entry);
+                            info.RemoveEventHandler(grid, Delegate.CreateDelegate(info.EventHandlerType, view,
+                                typeof(ConfigRawParams).GetMethod("Params_" + entry, Private)));
+                        }
+                        foreach (var name in new[] { "chk_modified", "chk_none_default" })
+                            Field<CheckBox>(view, name).CheckedChanged -= (EventHandler)Delegate.CreateDelegate(
+                                typeof(EventHandler), view, typeof(ConfigRawParams).GetMethod("chk_filter_CheckedChanged", Private));
+                        grid.Rows.Clear();
+                        Add(grid, "TEST", "1", "1", "m", null, null);
+                        Add(grid, "TEST_A", "2", "1", "m", "7: Enabled", "First line\nsecond line");
+                        Add(grid, "TESTER", "9", "0", "s", "Off", "item [literal]");
+                        Add(grid, "OTHER", "2", "2", "deg", null, null);
+                        Add(grid, "UNSEEN", "0", "0", null, null, null);
+                        Add(grid, "TEST_B", "3", "3", "ms", null, "first line");
+                        check(view, grid);
+                    }
+                }
+                catch (Exception e) { failure = e; }
+            });
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+            Assert.IsTrue(thread.Join(TimeSpan.FromSeconds(20)), "Small parameter filter fixture did not finish.");
+            if (failure != null) throw new Exception("Parameter filter fixture failed", failure);
+        }
+
+        private static void Add(DataGridView grid, string name, string value, string defaultValue,
+            string units, string options, string description)
+        {
+            int index = grid.Rows.Add();
+            var row = grid.Rows[index];
+            row.Cells["Command"].Value = name;
+            row.Cells["Value"].Value = value;
+            row.Cells["Default_value"].Value = defaultValue;
+            row.Cells["Units"].Value = units;
+            row.Cells["Options"].Value = options;
+            row.Cells["Desc"].Value = description;
+            row.Cells["Fav"].Value = false;
+        }
+
+        [TestMethod]
+        public void ParameterFiltersPreserveRegexPrefixAndOverrideOrder()
+        {
+            OnSta((view, grid) =>
+            {
+                var originals = grid.Rows.Cast<DataGridViewRow>().Select(row => row.Cells.Cast<DataGridViewCell>()
+                    .Select(cell => cell.Value).ToArray()).ToArray();
+                Search(view, "^TEST_", "TEST_A", "TEST_B");
+                Search(view, "[", "TEST_A", "TEST_B"); // Existing one-character rule in stock locales.
+                Search(view, "[literal", "TESTER"); // Invalid regex is literal text.
+                Search(view, "first.*second", "TEST_A");
+                Search(view, "En*ed", "TEST_A");
+                Search(view, "^deg$", "OTHER");
+                typeof(ConfigRawParams).GetField("filterPrefix", Private).SetValue(view, "TEST_");
+                Search(view, "", "TEST", "TEST_A", "TEST_B");
+                Field<Hashtable>(view, "_changes")["OTHER"] = "2";
+                Field<CheckBox>(view, "chk_modified").Checked = true;
+                Search(view, "no-match", "OTHER");
+                Field<CheckBox>(view, "chk_none_default").Checked = true;
+                Search(view, "no-match", "TEST_A", "TESTER");
+                for (int i = 0; i < grid.Rows.Count; i++)
+                    CollectionAssert.AreEqual(originals[i], grid.Rows[i].Cells.Cast<DataGridViewCell>()
+                        .Select(cell => cell.Value).ToArray(), "Original cell data " + i);
+            });
+        }
+
+        [TestMethod]
+        public void RepeatingACellMatchDoesNotHideAndReshowTheMatchingRow()
+        {
+            OnSta((view, grid) =>
+            {
+                Search(view, "first.*second", "TEST_A");
+                int visibleChanges = 0;
+                grid.RowStateChanged += (s, e) =>
+                {
+                    if ((e.StateChanged & DataGridViewElementStates.Visible) != 0) visibleChanges++;
+                };
+                Search(view, "first.*second", "TEST_A");
+                Assert.AreEqual(0, visibleChanges, "A completed matching row must stay visible during repeat filtering.");
+                Search(view, "", "TEST", "TEST_A", "TESTER", "OTHER", "UNSEEN", "TEST_B");
+            });
+        }
+
+        [TestMethod]
+        public void BatchedVisibilityKeepsAllRowsSortSelectionAndCellData()
+        {
+            OnSta((view, grid) =>
+            {
+                grid.Sort(grid.Columns["Command"], System.ComponentModel.ListSortDirection.Descending);
+                var rows = grid.Rows.Cast<DataGridViewRow>().ToArray();
+                foreach (var row in rows) row.Height = 36;
+                var original = rows.Select(row => row.Cells.Cast<DataGridViewCell>().Select(cell => cell.Value).ToArray()).ToArray();
+                var current = rows.Single(row => (string)row.Cells["Command"].Value == "TEST_A").Cells["Value"];
+                var selected = rows.Single(row => (string)row.Cells["Command"].Value == "TEST_B").Cells["Value"];
+                grid.CurrentCell = current;
+                grid.ClearSelection();
+                current.Selected = true;
+                selected.Selected = true;
+                Field<Hashtable>(view, "_changes")["OTHER"] = "2";
+                int valuesChanged = 0;
+                grid.CellValueChanged += (sender, e) => valuesChanged++;
+                Search(view, "^TEST_", "TEST_B", "TEST_A");
+                Assert.AreEqual(0, valuesChanged, "Filtering must not edit raw values.");
+                Assert.AreEqual(6, grid.Rows.Count, "Export still sees every original row.");
+                Assert.IsTrue(ReferenceEquals(current, grid.CurrentCell), "Matching current cell retained.");
+                Assert.IsTrue(current.Selected && selected.Selected, "Matching selected cells retained.");
+                Assert.IsTrue(ReferenceEquals(grid.Columns["Command"], grid.SortedColumn), "Sorted column retained.");
+                Assert.AreEqual(SortOrder.Descending, grid.SortOrder);
+                Assert.AreEqual(SortOrder.Descending, grid.Columns["Command"].HeaderCell.SortGlyphDirection);
+                Assert.AreEqual(1, Field<Hashtable>(view, "_changes").Count);
+                Search(view, "", rows.Select(row => (string)row.Cells["Command"].Value).ToArray());
+                for (int i = 0; i < rows.Length; i++)
+                {
+                    Assert.IsTrue(ReferenceEquals(rows[i], grid.Rows[i]), "Original row identity/order " + i);
+                    Assert.AreEqual(36, grid.Rows[i].Height);
+                    CollectionAssert.AreEqual(original[i], grid.Rows[i].Cells.Cast<DataGridViewCell>().Select(cell => cell.Value).ToArray());
+                }
+                Assert.AreEqual(0, valuesChanged);
+            });
+        }
+
+        [TestMethod]
+        public void UnpopulatedRowsUseOnlyTheCurrentQualifiedDescriptionSession()
+        {
+            OnSta((view, grid) =>
+            {
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+                var context = ParameterDescriptionContext.TryCreate("ArduCopter2", "ArduCopter V4.7.3 (d9c5097c)", new Version(4, 7, 3, 255));
+                Func<string, ParameterDescriptionSnapshot> snapshot = sha => ParameterDescriptionSnapshot.Parse(
+                    Encoding.UTF8.GetBytes("<paramfile><firmware git_tag='Copter-4.7.3' git_sha='" + sha +
+                        "'/><vehicles><parameters name='ArduCopter'/></vehicles></paramfile>"), context);
+                var sessionType = typeof(ConfigRawParams).GetNestedType("DescriptionSession", BindingFlags.NonPublic);
+                var session = Activator.CreateInstance(sessionType, true);
+                sessionType.GetField("Chinese", Private).SetValue(session, true);
+                sessionType.GetField("Snapshot", Private).SetValue(session, snapshot("d9c5097c"));
+                var texts = (ConcurrentDictionary<string, ParameterDescriptionText>)sessionType.GetField("Text", Private).GetValue(session);
+                foreach (DataGridViewRow row in grid.Rows)
+                {
+                    string key = (string)row.Cells["Command"].Value;
+                    texts[key] = new ParameterDescriptionText(key == "UNSEEN" ? "English source / 惯性传感器" : "", "", "", "synthetic qualified session");
+                }
+                typeof(ConfigRawParams).GetField("_descriptionSession", Private).SetValue(view, session);
+                Assert.IsNull(grid.Rows[4].Cells["Desc"].Value);
+                Search(view, "惯", "UNSEEN");
+                sessionType.GetField("Snapshot", Private).SetValue(session, snapshot("deadbeef"));
+                Search(view, "惯");
+                Search(view, "UNSEEN", "UNSEEN");
+                sessionType.GetField("Snapshot", Private).SetValue(session, snapshot("d9c5097c"));
+                Search(view, "惯", "UNSEEN");
+                Assert.IsNull(grid.Rows[4].Cells["Desc"].Value);
+            });
+        }
+    }
+}

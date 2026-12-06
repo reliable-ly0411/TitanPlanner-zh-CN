@@ -1038,65 +1038,79 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             DateTime start = DateTime.Now;
             Params.Visible = false;
-            if (searchfor.Length >= 2 || searchfor.Length == 0 || UseEnhancedParameterDescriptions)
+            try
             {
-                Regex filter;
-                try { filter = new Regex(searchfor.Replace("*", ".*").Replace("..*", ".*"), RegexOptions.IgnoreCase | RegexOptions.Compiled | RegexOptions.Singleline); }
-                catch (ArgumentException) { filter = new Regex(Regex.Escape(searchfor), RegexOptions.IgnoreCase | RegexOptions.Singleline); }
-
-                foreach (DataGridViewRow row in Params.Rows)
+                var rows = Params.Rows.Cast<DataGridViewRow>().ToArray();
+                var visible = rows.Select(row => row.Visible).ToArray();
+                if (searchfor.Length >= 2 || searchfor.Length == 0 || UseEnhancedParameterDescriptions)
                 {
-                    string name = row.Cells[Command.Index].Value.ToString();
-                    if (name != filterPrefix.TrimEnd('_') && !name.StartsWith(filterPrefix))
+                    Regex filter;
+                    try { filter = new Regex(searchfor.Replace("*", ".*").Replace("..*", ".*"), RegexOptions.IgnoreCase | RegexOptions.Compiled | RegexOptions.Singleline); }
+                    catch (ArgumentException) { filter = new Regex(Regex.Escape(searchfor), RegexOptions.IgnoreCase | RegexOptions.Singleline); }
+
+                    for (int i = 0; i < rows.Length; i++)
                     {
-                        row.Visible = false;
-                        continue;
-                    }
-                    // Search the complete versioned metadata, including rows that have never been scrolled into view.
-                    if (UseEnhancedParameterDescriptions && MatchesParameterDescription(name, filter))
-                    {
-                        row.Visible = true;
-                        continue;
-                    }
-                    foreach (DataGridViewCell cell in row.Cells)
-                    {
-                        if (cell.Value != null && filter.IsMatch(cell.Value.ToString()))
+                        var row = rows[i];
+                        string name = row.Cells[Command.Index].Value.ToString();
+                        visible[i] = false;
+                        if (name != filterPrefix.TrimEnd('_') && !name.StartsWith(filterPrefix))
+                            continue;
+                        // Search the complete versioned metadata, including rows that have never been scrolled into view.
+                        if (UseEnhancedParameterDescriptions && MatchesParameterDescription(name, filter))
                         {
-                            row.Visible = true;
-                            break;
+                            visible[i] = true;
+                            continue;
                         }
-                        row.Visible = false;
+                        foreach (DataGridViewCell cell in row.Cells)
+                        {
+                            if (cell.Value != null && filter.IsMatch(cell.Value.ToString()))
+                            {
+                                visible[i] = true;
+                                break;
+                            }
+                        }
                     }
                 }
-            }
 
-            if (chk_modified.Checked)
+                // These are existing overrides, not intersections with the text/prefix filter.
+                if (chk_modified.Checked)
+                    for (int i = 0; i < rows.Length; i++)
+                        visible[i] = _changes.ContainsKey(rows[i].Cells[Command.Index].Value);
+
+                if (chk_none_default.Checked)
+                    for (int i = 0; i < rows.Length; i++)
+                        visible[i] = rows[i].Cells[Default_value.Index].Value.ToString() != rows[i].Cells[Value.Index].Value.ToString();
+
+                ApplyParameterRowVisibility(rows, visible);
+            }
+            finally
             {
-                foreach (DataGridViewRow row in Params.Rows)
-                {
-                    // is it modified? - always show
-                    if (_changes.ContainsKey(row.Cells[Command.Index].Value))
-                    {
-                        row.Visible = true;
-                    }
-                    else
-                    {
-                        row.Visible = false;
-                    }
-                }
+                Params.Visible = true;
             }
-
-            if (chk_none_default.Checked)
-            {
-                foreach (DataGridViewRow row in Params.Rows)
-                {
-                    row.Visible = row.Cells[Default_value.Index].Value.ToString() != row.Cells[Value.Index].Value.ToString();
-                }
-            }
-
-            Params.Visible = true;
-
             log.InfoFormat("Filter: {0}ms", (DateTime.Now - start).TotalMilliseconds);
+        }
+
+        private void ApplyParameterRowVisibility(DataGridViewRow[] rows, bool[] visible)
+        {
+            if (!rows.Where((row, index) => row.Visible != visible[index]).Any())
+                return;
+
+            var current = Params.CurrentCell;
+            var selected = Params.SelectedCells.Cast<DataGridViewCell>().ToArray();
+            // A live row visibility change recalculates the native grid layout. Change the
+            // states while detached, then attach the same complete, already ordered row set once.
+            // Hidden rows remain available to export, subsequent searches and metadata updates.
+            Params.Rows.Clear();
+            for (int i = 0; i < rows.Length; i++)
+                rows[i].Visible = visible[i];
+            Params.Rows.AddRange(rows);
+
+            if (current != null && current.OwningRow.Visible && current.OwningColumn.Visible)
+                Params.CurrentCell = current;
+            Params.ClearSelection();
+            foreach (var cell in selected)
+                if (cell.OwningRow.Visible)
+                    cell.Selected = true;
         }
 
         private void BUT_reset_params_Click(object sender, EventArgs e)
