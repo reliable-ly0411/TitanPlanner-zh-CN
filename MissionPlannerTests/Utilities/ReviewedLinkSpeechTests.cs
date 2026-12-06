@@ -225,6 +225,48 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void StorageAndLoggingSpeechPreserveThePublishedLevelsAndRawText()
+        {
+            const string watchdog = "Forcing logging for watchdog reset";
+            const string saved = "Saved crash_dump.bin";
+            const string logger = "GPS 2: SBF is not currently logging";
+            const string invalidLogger = "GPS 3: SBF is not currently logging";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040700ffu, "1511f271");
+                    replay.Status(watchdog, MAV_SEVERITY.INFO);
+                    replay.Status(saved, MAV_SEVERITY.NOTICE);
+                    Assert.AreEqual(0, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "5";
+                    replay.Status(saved, MAV_SEVERITY.NOTICE);
+                    replay.Status(watchdog, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(1, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "6";
+                    replay.Status(watchdog, MAV_SEVERITY.INFO);
+                    replay.Status(logger, MAV_SEVERITY.INFO);
+                    replay.Status(invalidLogger, MAV_SEVERITY.INFO);
+
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.AreEqual(logger, rows[rows.Count - 2].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.INFO, rows[rows.Count - 2].severity);
+                    replay.Status("PreArm: No SD card", MAV_SEVERITY.CRITICAL);
+                    replay.Status("Arm: No SD card", MAV_SEVERITY.CRITICAL);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    "已保存 crash_dump.bin",
+                    "看门狗复位后强制开启日志记录",
+                    "GPS 2：SBF 当前未记录日志",
+                    invalidLogger,
+                    "解锁：未检测到 SD 卡",
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void ReviewedArduPilotEstimatorAndImuSpeechPreservesRawTextAndQueue()
         {
             var cases = new (string Raw, MAV_SEVERITY Severity, string Chinese)[]

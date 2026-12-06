@@ -1438,7 +1438,13 @@ namespace MissionPlannerTests.Utilities
             {
                 MAVLink.MAV_TYPE.QUADROTOR, MAVLink.MAV_TYPE.FIXED_WING, MAVLink.MAV_TYPE.GROUND_ROVER,
             })
-                CheckDisplayPlayback(vehicle, dev, hash, cases, verifySharedBarometer: false);
+                CheckDisplayPlayback(vehicle, dev, hash, cases, verifySharedBarometer: false,
+                    expectedSpeechNotices: new[]
+                    {
+                        ("Arm: Logging failed", (byte)2),
+                        ("Arm: No SD card", (byte)2),
+                        ("Arm: Downloading logs", (byte)2),
+                    });
 
             (string Raw, byte Severity, byte Component, string Display)[] unmatched =
                 { ("PreArm: Gyros not healthy", 2, 1, null) };
@@ -3363,7 +3369,7 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: Bad parameter: Q_P_NE_POS_P must be > 0", (byte)2, (byte)1, "解锁前：参数无效：Q_P_NE_POS_P 必须大于 0"),
                 ("PreArm: Bad parameter: PSC_NE_POS_P must be > 0", (byte)2, (byte)1, null),
                 ("Arm: Failed to open mission.stg", (byte)2, (byte)1, "解锁：无法打开 mission.stg"),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: Failed to open mission.stg", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
             {
                 ("Arm: Torqeedo: not healthy", (byte)2, (byte)1, "解锁：Torqeedo：工作异常"),
@@ -3644,7 +3650,12 @@ namespace MissionPlannerTests.Utilities
 
             foreach (var vehicle in new[] { MAVLink.MAV_TYPE.QUADROTOR, MAVLink.MAV_TYPE.HELICOPTER })
             {
-                CheckDisplayPlayback(vehicle, betaVersion, hash, messages.Concat(negatives).ToArray());
+                CheckDisplayPlayback(vehicle, betaVersion, hash, messages.Concat(negatives).ToArray(),
+                    expectedSpeechNotices: new[]
+                    {
+                        ("GPS 1: SBF is not currently logging", (byte)6),
+                        ("GPS 2: SBF is not currently logging", (byte)6),
+                    });
                 CheckDisplayPlayback(vehicle, 0x040603ff, hash, english);
                 CheckDisplayPlayback(vehicle, betaVersion, "3fc7011b", english);
             }
