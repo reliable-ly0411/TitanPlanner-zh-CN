@@ -1120,6 +1120,9 @@ namespace MissionPlanner
             var builds460 = new[] { 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 161, 162, 163 };
             var builds461 = new[] { 124, 125, 126, 127, 128, 129, 161, 162, 163 };
             var builds462 = new[] { 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 161, 162, 163 };
+            var builds463 = new[] { 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 160, 161, 162, 163 };
+            var builds464 = new[] { 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 161, 162, 163 };
+            var builds465 = new[] { 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154, 160, 161, 162, 163 };
             return new[]
             {
                 new[]
@@ -3572,12 +3575,12 @@ namespace MissionPlanner
                     new StatusRule("Resume\\ repeat\\ dist\\ set\\ to\\ ([0-9]{1,10})\\ m", "Resume repeat dist set to {0} m", builds316),
                     new StatusRule("Mission:\\ ([0-9]{1,10})\\ Jump\\ (-?[0-9]{1,10})/unlimited", "Mission: {0} Jump {1}/unlimited", builds372),
                     new StatusRule("Set\\ HOME\\ to\\ (-?(?:(?:[0-9]|[1-8][0-9])\\.[0-9]{1,6}|90\\.0{1,6}))\\ (-?(?:(?:[0-9]|[1-9][0-9]|1[0-7][0-9])\\.[0-9]{1,6}|180\\.0{1,6}))\\ at\\ (-?(?:0|[1-9][0-9]{0,7})\\.[0-9]{1,2})m", "Set HOME to {0} {1} at {2}m", builds373),
-                    new StatusRule("trim\\ over\\ maximum\\ of\\ 10\\ degrees", "trim over maximum of 10 degrees", builds374),
+                    new StatusRule("trim\\ over\\ maximum\\ of\\ 10\\ degrees", "trim over maximum of 10 degrees", builds455),
                     new StatusRule("Trim\\ OK:\\ roll=(-?[0-9]{1,12}\\.[0-9]{2})\\ pitch=(-?[0-9]{1,12}\\.[0-9]{2})", "Trim OK: roll={0} pitch={1}", builds129),
                     new StatusRule("RangeFinder\\[([0-9]{1,10})\\]:\\ added\\ UAVCAN\\ node\\ ([0-9]{1,10})\\ addr\\ ([0-9]{1,10})", "RangeFinder[{0}]: added UAVCAN node {1} addr {2}", builds148),
                     new StatusRule("Battery\\ ([0-9]{1,10}):\\ OK", "Battery {0}: OK", builds307),
-                    new StatusRule("unsupported\\ trim\\ rotation", "unsupported trim rotation", builds375),
-                    new StatusRule("Trim\\ OK:\\ roll=(-?[0-9]{1,12}\\.[0-9]{2})\\ pitch=(-?[0-9]{1,12}\\.[0-9]{2})\\ yaw=(-?[0-9]{1,12}\\.[0-9]{2})", "Trim OK: roll={0} pitch={1} yaw={2}", builds376),
+                    new StatusRule("unsupported\\ trim\\ rotation", "unsupported trim rotation", builds464),
+                    new StatusRule("Trim\\ OK:\\ roll=(-?[0-9]{1,12}\\.[0-9]{2})\\ pitch=(-?[0-9]{1,12}\\.[0-9]{2})\\ yaw=(-?[0-9]{1,12}\\.[0-9]{2})", "Trim OK: roll={0} pitch={1} yaw={2}", builds465),
                     new StatusRule("RangeFinder\\[([0-9]{1,10})\\]:\\ added\\ DroneCAN\\ node\\ ([0-9]{1,10})\\ addr\\ ([0-9]{1,10})", "RangeFinder[{0}]: added DroneCAN node {1} addr {2}", builds377),
                     new StatusRule("Battery\\ ([0-9]{1,10}):\\ Node\\ change\\ from\\ (-?[0-9]{1,10})\\ to\\ (-?[0-9]{1,10})\\ for\\ Id\\ (-?[0-9]{1,10})", "Battery {0}: Node change from {1} to {2} for Id {3}", builds379),
                     new StatusRule("TFMiniPlus:\\ found\\ fw\\ version\\ ([0-9]{1,10})\\.([0-9]{1,10})\\.([0-9]{1,10})\\\n", "TFMiniPlus: found fw version {0}.{1}.{2}\n", builds152),
@@ -4528,9 +4531,9 @@ namespace MissionPlanner
                 },
                 new[]
                 {
-                    new StatusRule("INS:\\ unable\\ to\\ initialise\\ driver", "INS: unable to initialise driver", builds416),
+                    new StatusRule("INS:\\ unable\\ to\\ initialise\\ driver", "INS: unable to initialise driver", builds463),
                     new StatusRule("SBF\\ unmounting\\ disk", "SBF unmounting disk", builds121),
-                    new StatusRule("INS:\\ alloc\\ ([0-9]{1,10})\\ bytes\\ for\\ ISB\\ \\(free=([0-9]{1,10})\\)", "INS: alloc {0} bytes for ISB (free={1})", builds419),
+                    new StatusRule("INS:\\ alloc\\ ([0-9]{1,10})\\ bytes\\ for\\ ISB\\ \\(free=([0-9]{1,10})\\)", "INS: alloc {0} bytes for ISB (free={1})", builds444),
                     new StatusRule("Allocating\\ ([0-9]{1,10})\\ bytes\\ for\\ fence\\ upload", "Allocating {0} bytes for fence upload", builds164),
                     new StatusRule("Scripting:\\ stopped", "Scripting: stopped", builds113),
                     new StatusRule("Lua:\\ State\\ memory\\ usage:\\ (-?[0-9]{1,10})\\\n", "Lua: State memory usage: {0}\n", builds113),
