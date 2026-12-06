@@ -4862,6 +4862,14 @@
     <value>辅助功能</value>
     <comment>"Aux Functions"</comment>
   </data>
+  <data name="0197196e50e5fc46bb341940a2cb27102d48090e567a945f2b3ea81b46011739" xml:space="preserve">
+    <value>航空电子设备供电电压过高（{0} Volt）</value>
+    <comment>"Avionics Power high: {0} Volt"</comment>
+  </data>
+  <data name="a8bc3e28a0ec2de09872961fbf024b019752ae406962246be1be663ae9ccbb6c" xml:space="preserve">
+    <value>航空电子设备供电电压过低（{0} Volt）</value>
+    <comment>"Avionics Power low: {0} Volt"</comment>
+  </data>
   <data name="e623f88f600fa2744c95d795febc04e0b1f04a13e1df6c57ab211d0855b36aca" xml:space="preserve">
     <value>ADS-B 避碰</value>
     <comment>"Avoid Adsb"</comment>
@@ -5395,6 +5403,14 @@
     <value>电池节数：</value>
     <comment>"Battery cellcount:"</comment>
   </data>
+  <data name="079901f2debdfc546fcf006e3dbc8de575383f9d807eb49d7539f5cbed0197f7" xml:space="preserve">
+    <value>电池状态异常</value>
+    <comment>"Battery unhealthy"</comment>
+  </data>
+  <data name="5ef2dfcdb06f62a51afa93e7e8f13d4f69c1b0d3b9f1440c524bd5585314ac04" xml:space="preserve">
+    <value>{0} 号电池已断开</value>
+    <comment>"Battery {0} disconnected"</comment>
+  </data>
   <data name="83e8ed7056b6e30886c016707b31f4271e210bae50273eb6668dfa868d119bdd" xml:space="preserve">
     <value>{0} 号电池已断开</value>
     <comment>"Battery {0} disconnected\t"</comment>
@@ -5438,6 +5454,10 @@
   <data name="3349d172381aa7c8be1d3b5f9b8514927e519156cb8b32a23f97c75359c56465" xml:space="preserve">
     <value>电池 {0}未检测到，上次记录，电压 {1} 伏，已用 {2} 毫安时</value>
     <comment>"Battery {0} is missing, last: {1}V used {2} mAh"</comment>
+  </data>
+  <data name="ad9deb7c63a88a29e92ff7fd799a74c223a5ec7553773d4acaa4abe447f7b7d8" xml:space="preserve">
+    <value>未检测到 {0} 号电池</value>
+    <comment>"Battery {0} missing"</comment>
   </data>
   <data name="bb67d93047a24cdee6907bbfe9e1ccddd91177d406e18f343de753ee11d8830a" xml:space="preserve">
     <value>未检测到 {0} 号电池</value>
@@ -5943,6 +5963,10 @@
   <data name="92fbddbc041823d18784bbe9f7d589e7daad4d5fe728e7416ee982c11c75131d" xml:space="preserve">
     <value>串口：</value>
     <comment>"COM Port:"</comment>
+  </data>
+  <data name="b6f169792ae19b84a83fbad72de1b431a69c5e09ab9d678fc1cacf55765d54d4" xml:space="preserve">
+    <value>CPU 负载过高（{0}%）</value>
+    <comment>"CPU load too high: {0}%"</comment>
   </data>
   <data name="1462cadc11bd2d2826838a45f7b0fbfdc5a9fccc2def1c4dbfebeda4376eb192" xml:space="preserve">
     <value>电池达到临界电量，请立即降落</value>
@@ -7401,6 +7425,10 @@ Ctrl+O 从文件加载</value>
     <value>检测到碰撞</value>
     <comment>"Crash detected"</comment>
   </data>
+  <data name="370b090537bf8f18c5bbdbed946996e0168dc00b4f607c33db0abe4d78c33b82" xml:space="preserve">
+    <value>SD 卡上有崩溃转储</value>
+    <comment>"Crash dumps present on SD card"</comment>
+  </data>
   <data name="4bc4e070bb89c12d8d35108fc7146e564cbbe8f3ccf2ce27cf2a3c44a4952f52" xml:space="preserve">
     <value>已触发碰撞保护：正在上锁</value>
     <comment>"Crash: Disarming"</comment>
@@ -7444,6 +7472,10 @@ Ctrl+O 从文件加载</value>
   <data name="427dd2969bd140bec3c1bcc7983da982f4815938cd4510ad0b2bad48ac5b55f9" xml:space="preserve">
     <value>严重</value>
     <comment>"Critical"</comment>
+  </data>
+  <data name="ed70ad737e2836914cf44097973dd8cef3149f35e8437bcf372b26929110ffdf" xml:space="preserve">
+    <value>电池电量极低</value>
+    <comment>"Critical battery"</comment>
   </data>
   <data name="a4c90c20201ae1b73a106815bf06d3bbdefc4e47b7fb2d4f6c8b7eafaf2b7a25" xml:space="preserve">
     <value>电池电量极低</value>
@@ -9145,6 +9177,10 @@ Ctrl+O 从文件加载</value>
   <data name="4538f2dc67b55939f9ad7692868aa5a00c48a6fc9a682212d3052dd4ab65d935" xml:space="preserve">
     <value>紧急</value>
     <comment>"Emergency"</comment>
+  </data>
+  <data name="a4efc38f16f65f15a9451f03bab507254a62ff206318d4239b6cf550c4763a6a" xml:space="preserve">
+    <value>电池电量已达到紧急水平</value>
+    <comment>"Emergency battery level"</comment>
   </data>
   <data name="9b55f83b849ce0f126c07ea34ec40fd5a38d543f08b959ffb8aff36e2c9825eb" xml:space="preserve">
     <value>电池电量已达到紧急水平</value>
@@ -15732,6 +15768,10 @@ Ctrl+O 从文件加载</value>
     <value>高度过低的航点编号：</value>
     <comment>"Low alt on WP#"</comment>
   </data>
+  <data name="a894de3c08a258ac00412971e0a6b46a0c3dbeaba81f1da196300e51fba0e675" xml:space="preserve">
+    <value>电池电量低</value>
+    <comment>"Low battery"</comment>
+  </data>
   <data name="84e83e8df3af9c62410f6cf840a76fd48fdcaa631657e36eb2e6571b458743cc" xml:space="preserve">
     <value>电池电量低</value>
     <comment>"Low battery\t"</comment>
@@ -16575,6 +16615,10 @@ Ctrl+O 从文件加载</value>
   <data name="64ba0ad73004202f595fcebb8135f45c166b3953650e3c7af6162ef87f6b7013" xml:space="preserve">
     <value>缺少 </value>
     <comment>"Missing "</comment>
+  </data>
+  <data name="78c33292ea2714366805f968185cbce2243633b3343eef4322da19cb30fa6376" xml:space="preserve">
+    <value>缺少 FMU 的 SD 卡</value>
+    <comment>"Missing FMU SD Card"</comment>
   </data>
   <data name="e6b85bfbf55020aab80a2fc74cc83aa428a2290c9153ffbd23bdb86befd1def7" xml:space="preserve">
     <value>任务</value>
@@ -20428,6 +20472,10 @@ Ctrl+O 从文件加载</value>
     <value>否</value>
     <comment>"No"</comment>
   </data>
+  <data name="08af1408735a25c92866606f3de82d06e3522a600dd9c740244eb6e2529c89d1" xml:space="preserve">
+    <value>暂无 CPU 和 RAM 负载信息</value>
+    <comment>"No CPU and RAM load information"</comment>
+  </data>
   <data name="ab964987918e8a8c0820a4c480908bb4c083644c5c56fb3e7fb881a406cdc061" xml:space="preserve">
     <value>没有需要写入的更改！</value>
     <comment>"No Changes to Write!"</comment>
@@ -21124,6 +21172,14 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
   <data name="b87746d409a3f8112ab4002a047279c80f1d93dc072ff0e5e25e44594d0521be" xml:space="preserve">
     <value>延伸段 [m]</value>
     <comment>"OverShoot [m]"</comment>
+  </data>
+  <data name="93dd5fe3291209c2ed9185ab7d6e4545e643df2c4d96e9f18e8c0d6c2bf7178a" xml:space="preserve">
+    <value>高功率 5 V 供电过流</value>
+    <comment>"Overcurrent detected for the hipower 5V supply"</comment>
+  </data>
+  <data name="2d71337f770d9db4aec2aa956a64ea3934aa84bd8cc8444ec60b8cba27454dbe" xml:space="preserve">
+    <value>外设 5 V 供电过流</value>
+    <comment>"Overcurrent detected for the peripheral 5V supply"</comment>
   </data>
   <data name="1accad0302b7faf55c8dbdbb5135ecc3cf1212f84cc14ba0a74068844374bda3" xml:space="preserve">
     <value>重叠角度</value>
@@ -22374,6 +22430,14 @@ VLAN 标记</value>
   <data name="81a8709734a1bf2d5925c9b49d18ff65e43a55c324c45a8be30ee32aa7736c88" xml:space="preserve">
     <value>可能出现垂直起降推力损失（{0}）</value>
     <comment>"Potential VTOL Thrust Loss ({0})"</comment>
+  </data>
+  <data name="c73dcfdb503a82cdd2805c6bb37fa837c3d08ee61e7d57e05530baaf9f40d81b" xml:space="preserve">
+    <value>电源模块未连接</value>
+    <comment>"Power module not connected"</comment>
+  </data>
+  <data name="0041bd96bcb21662becfec1ce436c64208b8358f198aa2df5746905b0722a19d" xml:space="preserve">
+    <value>供电冗余不足</value>
+    <comment>"Power redundancy not met"</comment>
   </data>
   <data name="15c2a3231c8932d3d99e3008cc1174aaf8e33772cbe14a46aae7b016e5b04ab4" xml:space="preserve">
     <value>预处理</value>
@@ -25607,6 +25671,10 @@ VLAN 标记</value>
     <value>集结点 (RALLY)</value>
     <comment>"RALLY"</comment>
   </data>
+  <data name="1a56999e8dc1eaed076dcc5b887965c80c319090a852d4ea179dde5d5e7807a0" xml:space="preserve">
+    <value>RAM 使用率过高（{0}%）</value>
+    <comment>"RAM usage too high: {0}%"</comment>
+  </data>
   <data name="0c272fe9f89a55ade8cc4289ec56b30aadd97234d4b5cbdcaf0fc57b55ad4e68" xml:space="preserve">
     <value>遥控</value>
     <comment>"RC"</comment>
@@ -26820,6 +26888,10 @@ VLAN 标记</value>
   <data name="539b9ea3502a04598202adcb99ed4fb3fa43fa94fef5154660df21fb158b19cb" xml:space="preserve">
     <value>正在松开夹持器</value>
     <comment>"Releasing the gripper"</comment>
+  </data>
+  <data name="bf139dc05abeee8e95d2cf952a6cf6c558fb347a8233d0c4f35334ece216a860" xml:space="preserve">
+    <value>剩余续航时间不足</value>
+    <comment>"Remaining flight time low"</comment>
   </data>
   <data name="d387076f5c4920bcd34ff0f42100f5c8ef733ce4cdd40cc0e1c9e5eefcfbe18f" xml:space="preserve">
     <value>剩余飞行时间不足，请立即降落！</value>
@@ -30334,6 +30406,10 @@ Acc：当前测定位置的精度
     <value>系统不支持关机</value>
     <comment>"System does not support shutdown\t"</comment>
   </data>
+  <data name="06bfbc2be29e8f290ab87991a9dce79c0b85688785d2360def8da2ce5bb43bd9" xml:space="preserve">
+    <value>系统供电不可用</value>
+    <comment>"System power unavailable"</comment>
+  </data>
   <data name="eb09aca4c88fa36bdb0dc50c801779a752c77d094b4af1bc943d86950913d842" xml:space="preserve">
     <value>SystemID 已完成</value>
     <comment>"SystemID Finished"</comment>
@@ -30742,6 +30818,10 @@ Acc：当前测定位置的精度
   <data name="03e93af61d4fefdbfe89fdf2de25b7637de8b294977425a4135698dd26c732cf" xml:space="preserve">
     <value>目标高度百位分量（含小数）</value>
     <comment>"Target altitude hundreds component (fractional)"</comment>
+  </data>
+  <data name="1862ac6b2c5d6191498ff4eb5c2673bd9fc24f490afb3cc973438ace907887f3" xml:space="preserve">
+    <value>SD 卡上有任务看门狗转储</value>
+    <comment>"Task watchdog dumps present on SD card"</comment>
   </data>
   <data name="44bf299e9753940e2bd53cc4d92a3ca3215667f8bc6b8051f402868629281048" xml:space="preserve">
     <value>遥测日志</value>

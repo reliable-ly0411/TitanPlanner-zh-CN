@@ -14,7 +14,8 @@ namespace MissionPlanner
         private const int SequenceWindow = 64;
         private readonly string logPath;
         private readonly Dictionary<uint, Source> sources = new Dictionary<uint, Source>();
-        private readonly ConditionalWeakTable<string, string> translations = new ConditionalWeakTable<string, string>();
+        private readonly ConditionalWeakTable<string, Func<string>> translations =
+            new ConditionalWeakTable<string, Func<string>>();
         private bool catalogChecked;
         private Px4EventCatalog catalog;
         private readonly Dictionary<uint, Px4EventCatalog> cachedCatalogs = new Dictionary<uint, Px4EventCatalog>();
@@ -25,9 +26,9 @@ namespace MissionPlanner
         }
 
         internal string Translation(string message) =>
-            message != null && translations.TryGetValue(message, out var key) ? UiText.Translate(key) : null;
+            message != null && translations.TryGetValue(message, out var suffix) ? suffix() : null;
 
-        internal void RememberTranslation(string message, string translation)
+        internal void RememberTranslation(string message, Func<string> translation)
         {
             if (translation != null)
                 translations.Add(message, translation);
@@ -68,7 +69,7 @@ namespace MissionPlanner
             }
         }
 
-        internal (string message, byte severity, string translation) Observe(MAVLink.MAVLinkMessage packet, uint gcsSystem)
+        internal (string message, byte severity, Func<string> translation) Observe(MAVLink.MAVLinkMessage packet, uint gcsSystem)
         {
             if (packet.compid != (byte)MAVLink.MAV_COMPONENT.MAV_COMP_ID_AUTOPILOT1 || packet.sysid == 0)
                 return default;
@@ -111,7 +112,7 @@ namespace MissionPlanner
             }
         }
 
-        private (string message, byte severity, string translation) FormatEvent(
+        private (string message, byte severity, Func<string> translation) FormatEvent(
             MAVLink.MAVLinkMessage packet, Source source, uint gcsSystem)
         {
             var item = packet.ToStructure<MAVLink.mavlink_event_t>();
@@ -132,7 +133,8 @@ namespace MissionPlanner
                 else if (!cachedCatalogs.TryGetValue(crc, out match))
                     cachedCatalogs[crc] = match = Px4EventCatalog.OpenCached(crc);
             }
-            return Describe(packet, item, gcsSystem, source.IsPx4, match);
+            var display = Describe(packet, item, gcsSystem, source.IsPx4, match);
+            return (display.message, display.severity, display.listSuffix);
         }
 
         internal static bool IsPx4Heartbeat(MAVLink.MAVLinkMessage packet)
@@ -154,7 +156,7 @@ namespace MissionPlanner
             (item.destination_component == 0 ||
              item.destination_component == (byte)MAVLink.MAV_COMPONENT.MAV_COMP_ID_MISSIONPLANNER);
 
-        internal static (string message, byte severity, string translation) Describe(
+        internal static (string message, byte severity, string translation, Func<string> listSuffix) Describe(
             MAVLink.MAVLinkMessage packet, MAVLink.mavlink_event_t item, uint gcsSystem, bool isPx4,
             Px4EventCatalog catalog)
         {
@@ -171,13 +173,17 @@ namespace MissionPlanner
                 {
                     string group = entry.group == "arming_check" ? " arming check" :
                         entry.group == "health" ? " health check" : "";
-                    return ($"[{from}{group}] {entry.message}", severity, TranslationKey(entry.name, entry.message));
+                    var speechKey = LegacySpeechKey(entry.name, entry.message);
+                    Func<string> listSuffix = speechKey != null
+                        ? (Func<string>)(() => UiText.Translate(speechKey))
+                        : Px4EventDisplay.CreateSuffix(catalog.GeneralCrc, item.id, severity, entry);
+                    return ($"[{from}{group}] {entry.message}", severity, speechKey, listSuffix);
                 }
             }
-            return ($"[{from}] EVENT 0x{item.id:X8}", severity, null);
+            return ($"[{from}] EVENT 0x{item.id:X8}", severity, null, null);
         }
 
-        private static string TranslationKey(string name, string message)
+        private static string LegacySpeechKey(string name, string message)
         {
             // Reviewed phrases actually observed in the 1.17.0 PX4 trace. The original
             // English remains the message text, including in copy and raw display.
