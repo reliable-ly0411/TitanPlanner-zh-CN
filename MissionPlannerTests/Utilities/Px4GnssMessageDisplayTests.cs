@@ -2378,7 +2378,7 @@ namespace MissionPlannerTests.Utilities
                 ("GCS connection regained\t", MAV_SEVERITY.INFO, "地面站连接已恢复"),
             }, expectedSpeech: new[]
             {
-                "预检失败：未连接到地面站", "Connection to ground station lost\t", "GCS connection regained\t",
+                "预检失败：未连接到地面站", "与地面站的连接已断开", "GCS connection regained\t",
             });
 
         [TestMethod]
@@ -2436,7 +2436,7 @@ namespace MissionPlannerTests.Utilities
             {
                 (FusionStarted, MAV_SEVERITY.INFO, "GNSS 数据融合已开始"),
                 (FusionStopped, MAV_SEVERITY.WARNING, "GNSS 数据融合已停止"),
-            }, nonReplayType: MAV_TYPE.QUADROTOR, expectedSpeech: new[] { FusionStarted, "GNSS 数据融合已停止" },
+            }, nonReplayType: MAV_TYPE.QUADROTOR, expectedSpeech: new[] { "GNSS 数据融合已开始", "GNSS 数据融合已停止" },
                 sharedHealth: true);
 
         [TestMethod]
@@ -2684,8 +2684,7 @@ namespace MissionPlannerTests.Utilities
                 ("Not enough bandwidth to enable log streaming\t", critical, "带宽不足，无法启用日志流"),
             };
             AssertPx4ReplayNotices(notices, nonReplayType: MAV_TYPE.FIXED_WING, sharedHealth: true,
-                expectedSpeech: notices.Select((notice, index) => index == 1 || index == 9
-                    ? notice.Chinese : notice.Raw).ToArray());
+                expectedSpeech: notices.Select(notice => notice.Chinese).ToArray());
 
             using (var replay = new Replay())
             {
