@@ -41,7 +41,8 @@ namespace MissionPlanner
                        Px4PowerResourceSpeechText(tag, raw, text.severity) ??
                        Px4StorageSpeechText(tag, raw, text.severity) ??
                        Px4SensorLinkSpeechText(state, tag, raw, text.severity) ??
-                       Px4PairedStatusSpeechText(state, tag, raw, text.severity);
+                       Px4PairedStatusSpeechText(state, tag, raw, text.severity) ??
+                       Px4PairedEquipmentSpeechText(tag, raw, text.severity);
             }
         }
 
@@ -68,6 +69,32 @@ namespace MissionPlanner
                 default:
                     return null;
             }
+        }
+
+        private static string Px4PairedEquipmentSpeechText(uint tag, string raw, byte severity)
+        {
+            if (severity == Px4SpeechWarning && raw == Px4CameraCaptureDisabled)
+                return ReviewedLiteral(raw);
+
+            if (severity == Px4SpeechCritical)
+            {
+                switch (raw)
+                {
+                    case "Connection to mission computer lost\t":
+                    case "High latency data link lost\t":
+                    case "Control high latency failed! Telemetry unavailable\t":
+                    case Px4LogStreamBandwidthInsufficient:
+                        return ReviewedLiteral(raw);
+                }
+            }
+
+            // These wire formats preserve the version-specific ESC list and
+            // fault advice. The corresponding Events remain on the display path.
+            if ((severity == Px4SpeechCritical || severity == (byte)MAVLink.MAV_SEVERITY.EMERGENCY) &&
+                raw.Length > 3 && raw.StartsWith("ESC", StringComparison.Ordinal) && raw[3] >= '1' && raw[3] <= '9')
+                return HistoricalPx4FormattedText(tag, raw, severity)?.Invoke();
+
+            return null;
         }
 
         private static bool HasPx4SpeechChunkProof(MAVLink.mavlink_statustext_t text, string raw)

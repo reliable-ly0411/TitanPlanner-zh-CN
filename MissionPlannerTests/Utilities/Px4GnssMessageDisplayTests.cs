@@ -2384,13 +2384,17 @@ namespace MissionPlannerTests.Utilities
 
         [TestMethod]
         [DoNotParallelize]
-        public void Px4OnboardLinkDiagnosticsAreExactAndReplayOnly() =>
-            AssertPx4ReplayNotices(new (string Raw, MAV_SEVERITY Level, string Chinese)[]
+        public void Px4OnboardLinkDiagnosticsKeepReplayDisplayAndVerifiedLossSpeech()
+        {
+            var notices = new (string Raw, MAV_SEVERITY Level, string Chinese)[]
             {
                 ("Connection to mission computer lost\t", MAV_SEVERITY.CRITICAL, "与任务计算机的连接已断开"),
                 ("Onboard controller regained\t", MAV_SEVERITY.INFO, "机载控制器连接已恢复"),
                 ("High latency data link lost\t", MAV_SEVERITY.CRITICAL, "高延迟数据链路已断开"),
-            });
+            };
+            AssertPx4ReplayNotices(notices, expectedSpeech: new[] { notices[0].Chinese, notices[1].Raw, notices[2].Chinese },
+                sharedHealth: true);
+        }
 
         [TestMethod]
         [DoNotParallelize]
@@ -2660,12 +2664,12 @@ namespace MissionPlannerTests.Utilities
 
         [TestMethod]
         [DoNotParallelize]
-        public void Px4HardwareAndStorageNoticesUseStockReplayOnly()
+        public void Px4HardwareAndStorageNoticesKeepReplayDisplayAndVerifiedEquipmentSpeech()
         {
             const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
             const MAV_SEVERITY emergency = MAV_SEVERITY.EMERGENCY;
             const string storageRead = "Mission storage: Unable to read from storage, type: {0}\t";
-            AssertPx4ReplayNotices(new (string Raw, MAV_SEVERITY Level, string Chinese)[]
+            var notices = new (string Raw, MAV_SEVERITY Level, string Chinese)[]
             {
                 ("Unable to write on micro SD\t", critical, "无法写入 microSD 卡"),
                 ("Hardware fault: Camera capture disabled\t", MAV_SEVERITY.WARNING, "硬件故障：相机捕获已禁用"),
@@ -2677,7 +2681,10 @@ namespace MissionPlannerTests.Utilities
                 (string.Format(CultureInfo.InvariantCulture, storageRead, 1), critical, "任务存储：无法读取，类型 1"),
                 (string.Format(CultureInfo.InvariantCulture, storageRead, 2), critical, "任务存储：无法读取，类型 2"),
                 ("Not enough bandwidth to enable log streaming\t", critical, "带宽不足，无法启用日志流"),
-            }, nonReplayType: MAV_TYPE.FIXED_WING);
+            };
+            AssertPx4ReplayNotices(notices, nonReplayType: MAV_TYPE.FIXED_WING, sharedHealth: true,
+                expectedSpeech: notices.Select((notice, index) => index == 1 || index == 9
+                    ? notice.Chinese : notice.Raw).ToArray());
 
             using (var replay = new Replay())
             {
@@ -4190,6 +4197,90 @@ namespace MissionPlannerTests.Utilities
                     CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
                     replay.Status("Error loading settings\t", critical, id);
                     Assert.AreEqual("Error loading settings\t", speaker.Accepted.Last());
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                Settings.config = previousSettings;
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void Px4PairedEquipmentSpeechKeepsWireLevelsAndVersionSpecificEscAdvice()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY emergency = MAV_SEVERITY.EMERGENCY;
+            const MAV_SEVERITY warning = MAV_SEVERITY.WARNING;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const string airspeed = "Airspeed estimation invalid\t";
+            const string camera = "Hardware fault: Camera capture disabled\t";
+            const string longOffline = "ESC1 ESC2 ESC3 ESC4 ESC5 ESC6 ESC7 ESC8 ESC9 ESC10 ESC11 ESC12 offline. Land now!\t";
+            var speaker = new SpeechQueue();
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var previousSettings = Settings.config;
+            try
+            {
+                MAVLinkInterface.Speech = speaker;
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                Settings.Instance["speechenable"] = "True";
+                foreach (var (version, hash) in ModernPx4SpeechBuilds)
+                using (var replay = new Replay())
+                {
+                    Settings.Instance["severity"] = "4";
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: version, hash: BitConverter.GetBytes(hash));
+                    bool newEscAdvice = version == 0x011200ffu;
+                    ushort id = 1;
+
+                    Expect("ESC1 offline. \t", critical, "ESC1 已离线");
+                    Expect("ESC1 ESC3 offline. Land now!\t", critical, "ESC1 ESC3 已离线，请立即降落！");
+                    Expect("ESC2: over voltage.  \t", emergency, "电调 2：过压。");
+                    Expect("ESC2: motor over temperature. Reduce throttle \t", emergency, "电调 2：电机过温，请减小油门");
+                    const string land = "ESC2: over RPM. Land now! \t";
+                    const string reduce = "ESC2: over RPM. Reduce throttle \t";
+                    Expect(land, emergency, newEscAdvice ? land : "电调 2：转速过高，请立即降落！");
+                    Expect(reduce, emergency, newEscAdvice ? "电调 2：转速过高，请减小油门" : reduce);
+                    Expect(camera, warning, "硬件故障：相机捕获已禁用");
+                    Expect("Connection to mission computer lost\t", critical, "与任务计算机的连接已断开");
+                    Expect("High latency data link lost\t", critical, "高延迟数据链路已断开");
+                    Expect("Control high latency failed! Telemetry unavailable\t", critical, "高延迟控制失败：遥测不可用");
+                    Expect("Not enough bandwidth to enable log streaming\t", critical, "带宽不足，无法启用日志流");
+                    Expect(camera, MAV_SEVERITY.ERROR, camera);
+                    Expect("ESC2: over voltage.  \t", critical, "ESC2: over voltage.  \t");
+                    Expect("ESC13 offline. \t", critical, "ESC13 offline. \t");
+                    Expect("ESC2: unexpected fault.  \t", emergency, "ESC2: unexpected fault.  \t");
+                    Expect(airspeed, MAV_SEVERITY.ERROR, airspeed);
+
+                    int pending = speaker.Accepted.Count;
+                    replay.Status(longOffline.Substring(0, 50), critical, id);
+                    Assert.AreEqual(pending, speaker.Accepted.Count);
+                    replay.Status(longOffline.Substring(50), critical, id++, sequence: 1);
+                    Assert.AreEqual(pending + 1, speaker.Accepted.Count);
+                    Assert.AreEqual(newEscAdvice
+                        ? "ESC1 ESC2 ESC3 ESC4 ESC5 ESC6 ESC7 ESC8 ESC9 ESC10 ESC11 ESC12 已离线，请立即降落！"
+                        : longOffline, speaker.Accepted.Last());
+
+                    pending = speaker.Accepted.Count;
+                    replay.Status(airspeed, info, id++);
+                    Assert.AreEqual(pending, speaker.Accepted.Count);
+
+                    Settings.Instance["severity"] = "6";
+                    Expect(airspeed, info, "空速估计无效");
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
+                    Expect(camera, warning, camera);
+
+                    void Expect(string body, MAV_SEVERITY level, string speech)
+                    {
+                        int before = speaker.Accepted.Count;
+                        replay.CompleteStatusText(body, level, id++);
+                        Assert.AreEqual(before + 1, speaker.Accepted.Count);
+                        Assert.AreEqual(speech, speaker.Accepted.Last(), $"{version:X8}/{level}: {body}");
+                        Assert.AreEqual(body, replay.Receiver.MAV.cs.messages.Last().message);
+                        Assert.AreEqual(level, replay.Receiver.MAV.cs.messageHighSeverity);
+                    }
                 }
             }
             finally
