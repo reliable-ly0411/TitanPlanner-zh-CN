@@ -21,7 +21,7 @@ namespace MissionPlanner
             lock (list)
             {
                 if (!TryGetVerifiedState(list, out var state) || state.Heartbeat != Family.Px4 ||
-                    !IsEarlierPx4DiagnosticSource(state))
+                    state.UnconfirmedVoiceVendor || state.Px4VehicleConflict)
                     return null;
 
                 var tag = HistoricalPx4SourceTag(state.Version);
@@ -32,17 +32,21 @@ namespace MissionPlanner
                 if (!HasPx4SpeechChunkProof(text, raw))
                     return null;
 
+                var airspeed = Px4AirspeedSpeechText(state.HeartbeatType, tag, raw, text.severity);
+                if (airspeed != null || !IsEarlierPx4DiagnosticSource(state))
+                    return airspeed;
+
                 return Px4BatterySpeechText(tag, raw, text.severity) ??
                        Px4PowerResourceSpeechText(tag, raw, text.severity) ??
-                       Px4StorageSpeechText(tag, raw, text.severity);
+                       Px4StorageSpeechText(tag, raw, text.severity) ??
+                       Px4SensorLinkSpeechText(state, tag, raw, text.severity);
             }
         }
 
         private static bool HasPx4SpeechChunkProof(MAVLink.mavlink_statustext_t text, string raw)
         {
-            // All accepted sender text is ASCII. Complete redundancy notices can
-            // span chunks, including an empty terminator for a full final field.
-            int remaining = raw.Length - text.chunk_seq * SpeechStatusTextAssembler.ChunkSize;
+            // Chunk offsets count UTF-8 bytes, including the compass angle's degree sign.
+            int remaining = StrictUtf8.GetByteCount(raw) - text.chunk_seq * SpeechStatusTextAssembler.ChunkSize;
             if (remaining < 0 || text.text == null || (text.id == 0 && text.chunk_seq != 0))
                 return false;
 
