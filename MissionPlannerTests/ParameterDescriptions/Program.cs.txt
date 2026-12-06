@@ -4963,6 +4963,24 @@ internal static class Program
 
         Check(ReadRecordPool(new[] { other, recordRef }, good, originalSetId) == null,
             "a new pool cannot reorder the original complete set");
+
+        if (shortReferences)
+        {
+            var inlineRelease = new XElement(identity);
+            inlineRelease.Add(original, other);
+            var v1 = new XElement("px4ParameterDescriptions", new XAttribute("schemaVersion", "1"), inlineRelease);
+            var inlineCatalog = new Px4ParameterDescriptionCatalog(Bytes(v1.ToString(SaveOptions.DisableFormatting)));
+            Check(inlineCatalog.Identify(version, build, 0x2dae, 0x1058, 0x1058, uri, crc)
+                ?.Present("SAMPLE", false)?.Options == "0: Off\n1: On", "old inline schema 1 records remain readable");
+
+            const int limit = 24 * 1024 * 1024;
+            var document = Bytes("<px4ParameterDescriptions schemaVersion='4' />");
+            Check(new Px4ParameterDescriptionCatalog(PadXml(document, limit - document.Length - 7))
+                .Identify(version, build, 0x2dae, 0x1058, 0x1058, uri, crc) == null,
+                "schema 4 XML at the existing 24 Mi character limit is accepted");
+            Rejects(() => new Px4ParameterDescriptionCatalog(PadXml(document, limit + 1 - document.Length - 7)),
+                "schema 4 XML above the existing 24 Mi character limit is rejected");
+        }
     }
 
     private static void CheckPx4Official1150Help()
