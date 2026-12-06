@@ -2526,15 +2526,16 @@ namespace MissionPlannerTests.Utilities
         });
 
         [TestMethod]
-        public void StatusTextCatalogKeepsNewModeLabelsOutsideExistingDraftScope() => InCulture("zh-CN", () =>
+        public void StatusTextCatalogKeepsUnreachableShortFailsafeModesInEnglish() => InCulture("zh-CN", () =>
         {
             CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040701ff, "dbe79216", new[]
             {
-                ("RC Short Failsafe: switched to QHover", (byte)4, (byte)1, "遥控短时失效保护：已切换为垂直悬停"),
+                ("RC Short Failsafe: switched to QHover", (byte)4, (byte)1, (string)null),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
             {
                 ("RC Short Failsafe: switched to QHover", (byte)4, (byte)1, (string)null),
+                ("RC Short Failsafe: switched to FBWA", (byte)4, (byte)1, "遥控短时失联保护：已切换至 FBWA"),
                 ("Flight mode RTL restored", (byte)6, (byte)1, "飞行模式已恢复为返航"),
             });
         });
