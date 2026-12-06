@@ -176,7 +176,7 @@ namespace MissionPlanner
                     var speechKey = LegacySpeechKey(entry.name, entry.message);
                     Func<string> listSuffix = speechKey != null
                         ? (Func<string>)(() => UiText.Translate(speechKey))
-                        : Px4EventDisplay.CreateSuffix(catalog.GeneralCrc, item.id, severity, entry);
+                        : Px4EventDisplay.CreateSuffix(catalog, item.id, severity, entry);
                     return ($"[{from}{group}] {entry.message}", severity, speechKey, listSuffix);
                 }
             }
