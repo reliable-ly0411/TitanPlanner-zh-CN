@@ -4225,6 +4225,87 @@ namespace MissionPlannerTests.Utilities
 
         [TestMethod]
         [DoNotParallelize]
+        public void Px4ReceiverAndPeripheralSpeechKeepsWireLevelsAndByteValues()
+        {
+            const MAV_SEVERITY emergency = MAV_SEVERITY.EMERGENCY;
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY warning = MAV_SEVERITY.WARNING;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const string localFrame = "SET_POSITION_TARGET_LOCAL_NED coordinate frame 255 unsupported\t";
+            const string oldLanding = "landing target: coordinate frame 255 unsupported\t";
+            const string newLanding = "Landing target: coordinate frame 255 unsupported\t";
+            const string transponder = "Transponder Failure\t";
+            const string transponderSystem = "Transponder System Failure\t";
+            var cases = new[]
+            {
+                ("Failed to communicate with IO, abort.\t", emergency, "无法与 I/O 模块通信，已中止"),
+                ("IO protocol/firmware mismatch, abort.\t", emergency, "I/O 协议或固件不匹配，已中止"),
+                ("[IO] config read fail, abort.\t", emergency, "[IO] 读取配置失败，已中止"),
+                ("IO RC config upload fail\t", critical, "上传 I/O 遥控配置失败"),
+                ("Hardware fault: GPS PPS disabled\t", warning, "硬件故障：GPS PPS 已禁用"),
+                ("Obstacle message received in unsupported frame 255\t", critical, "收到使用不受支持坐标系 255 的障碍物消息"),
+                ("SET_POSITION_TARGET_LOCAL_NED invalid\t", critical, "SET_POSITION_TARGET_LOCAL_NED 无效"),
+                ("SET_POSITION_TARGET_LOCAL_NED force not supported\t", critical, "SET_POSITION_TARGET_LOCAL_NED 不支持 force 字段"),
+                ("SET_POSITION_TARGET_GLOBAL_INT force not supported\t", critical, "SET_POSITION_TARGET_GLOBAL_INT 不支持 force 字段"),
+                (localFrame, critical, "SET_POSITION_TARGET_LOCAL_NED 使用了不受支持的坐标系 255"),
+                ("SET_POSITION_TARGET_GLOBAL_INT invalid coordinate frame 255\t", critical, "SET_POSITION_TARGET_GLOBAL_INT 的坐标系 255 无效"),
+                ("ODOMETRY: estimator_type 255 unsupported\t", critical, "ODOMETRY 不支持估计器类型 estimator_type 255"),
+            };
+            var queue = new SpeechQueue();
+            var originalSpeaker = MAVLinkInterface.Speech;
+            var originalSettings = Settings.config;
+            try
+            {
+                MAVLinkInterface.Speech = queue;
+                Settings.config = new Dictionary<string, string>(originalSettings);
+                Settings.Instance["speechenable"] = "True";
+                foreach (var (version, hash) in ModernPx4SpeechBuilds)
+                using (var replay = new Replay())
+                {
+                    Settings.Instance["severity"] = "4";
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove(vehicle: MAV_TYPE.HEXAROTOR, version: version, hash: BitConverter.GetBytes(hash));
+                    bool legacyLanding = version < 0x010f0000;
+                    ushort id = 1;
+                    foreach (var (wire, severity, chinese) in cases)
+                        Expect(wire, severity, chinese);
+                    Expect(oldLanding, critical, legacyLanding ? "着陆目标使用了不受支持的坐标系 255" : null);
+                    Expect(newLanding, critical, legacyLanding ? null : "着陆目标使用了不受支持的坐标系 255");
+                    Expect(localFrame.Replace("255", "256"), critical);
+                    Expect(localFrame, MAV_SEVERITY.ERROR);
+                    Expect(cases[0].Item1, critical);
+                    Expect(cases[4].Item1, critical);
+                    Expect(transponder, critical);
+                    int before = queue.Accepted.Count;
+                    replay.Status(localFrame.Substring(0, 50), critical, id++);
+                    replay.Status(transponder, info, id++);
+                    replay.Status(transponderSystem, info, id++);
+                    Assert.AreEqual(before, queue.Accepted.Count);
+                    Settings.Instance["severity"] = "6";
+                    Expect(transponder, info, "应答机故障");
+                    Expect(transponderSystem, info, "应答机系统故障");
+
+                    void Expect(string raw, MAV_SEVERITY level, string chinese = null)
+                    {
+                        int previous = queue.Accepted.Count;
+                        replay.CompleteStatusText(raw, level, id++);
+                        Assert.AreEqual(previous + 1, queue.Accepted.Count);
+                        Assert.AreEqual(chinese ?? raw, queue.Accepted.Last(), $"{version:X8}/{level}: {raw}");
+                        Assert.AreEqual(raw, replay.Receiver.MAV.cs.messages.Last().message);
+                        Assert.AreEqual(level, replay.Receiver.MAV.cs.messageHighSeverity);
+                    }
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = originalSpeaker;
+                Settings.config = originalSettings;
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
         public void Px4MissionTransferSpeechKeepsNativeTimeoutAndStorageReadFormats()
         {
             const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
