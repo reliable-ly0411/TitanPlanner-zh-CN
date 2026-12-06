@@ -387,6 +387,71 @@ namespace MissionPlannerTests.Utilities
             });
         }
 
+        [DoNotParallelize]
+        [TestMethod]
+        public void ReviewedArduPilotFenceDiagnosticsRetainWarningTextAndReviewedVehicles()
+        {
+            VerifyReviewedSpeechGroup(0x040703ffu, CopterHash,
+                ("Fence corrupt", MAV_SEVERITY.WARNING, "围栏数据损坏"),
+                ("AC_Fence: invalid polygon vertex count 2", MAV_SEVERITY.WARNING, "AC_Fence：多边形顶点数 2 无效"),
+                ("AC_Fence: polygon read failed", MAV_SEVERITY.WARNING, "AC_Fence：读取多边形失败"),
+                ("AC_Fence: latlon read failed", MAV_SEVERITY.WARNING, "AC_Fence：读取经纬度失败"),
+                ("AC_Fence: non-positive circle radius", MAV_SEVERITY.WARNING, "AC_Fence：圆形围栏半径须大于零"),
+                ("PolyFence: Multiple return points found", MAV_SEVERITY.WARNING, "PolyFence：发现多个返回点"),
+                ("PolyFence: latlon read failed", MAV_SEVERITY.WARNING, "PolyFence：读取经纬度失败"),
+                ("Fence validation failed", MAV_SEVERITY.WARNING, "围栏验证失败"),
+                ("Fence exceeds storage size", MAV_SEVERITY.WARNING, "围栏超出可用存储空间"),
+                ("FENCE_AUTOENABLE is 2, will be removed in 4.7, use 3", MAV_SEVERITY.WARNING,
+                    "FENCE_AUTOENABLE 当前为 2，将在 4.7 移除，请使用 3"),
+                ("Invalid vertex count (2)", MAV_SEVERITY.WARNING, "围栏顶点数无效（2）"),
+                ("Received incorrect vertex type (want=98 got=97)", MAV_SEVERITY.WARNING, "收到的围栏顶点类型不符（预期 98，收到 97）"),
+                ("Unexpected vertex count want=4 got=7", MAV_SEVERITY.WARNING, "围栏顶点数不符，预期 4，收到 7"),
+                ("Received incorrect type (want=98 got=93)", MAV_SEVERITY.WARNING, "收到的围栏项类型不符（预期 98，收到 93）"),
+                ("Non-positive circle radius", MAV_SEVERITY.WARNING, "圆形围栏半径必须大于零"),
+                ("Multiple return points", MAV_SEVERITY.WARNING, "围栏包含多个返回点"),
+                ("Bad lat or lon", MAV_SEVERITY.WARNING, "围栏纬度或经度无效"),
+                ("Vehicle contains advanced fences", MAV_SEVERITY.WARNING, "载具已存有高级围栏"),
+                ("Invalid FENCE_TOTAL", MAV_SEVERITY.WARNING, "FENCE_TOTAL 无效"),
+                ("Invalid fence point, index past total(7 >= 4)", MAV_SEVERITY.WARNING, "围栏点无效，索引超出总数（7 >= 4）"),
+                ("Failed to get return point", MAV_SEVERITY.WARNING, "获取围栏返回点失败"),
+                ("Fence read failed", MAV_SEVERITY.WARNING, "读取围栏失败"),
+                ("Invalid fence point, bad count (4 vs 7)", MAV_SEVERITY.WARNING, "围栏点无效，数量不符（4 与 7）"),
+                ("Invalid fence point, index past total (7 >= 4)", MAV_SEVERITY.WARNING, "围栏点无效，索引超出总数（7 >= 4）"),
+                ("Invalid fence point, bad lat or lng", MAV_SEVERITY.WARNING, "围栏点无效，纬度或经度错误"),
+                ("PolyFence: storage write failed", MAV_SEVERITY.WARNING, "多边形围栏：写入存储失败"));
+            foreach (var vehicle in new[] { MAV_TYPE.FIXED_WING, MAV_TYPE.GROUND_ROVER, MAV_TYPE.SUBMARINE })
+                VerifyReviewedSpeech(0x040703ffu, CopterHash, "Fence validation failed", MAV_SEVERITY.WARNING,
+                    "围栏验证失败", vehicle);
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void ReviewedArduPilotFenceDiagnosticsFallbackForUnknownSourcesAndBodies()
+        {
+            const string validationFailed = "Fence validation failed";
+            const string addedText = "Fence validation failed: polygon";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040603ffu, "92b0cd78");
+                    replay.Status(validationFailed);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040703ffu, CopterHash);
+                    replay.Status(validationFailed, MAV_SEVERITY.ERROR);
+                    replay.Status(addedText);
+                    replay.Status(validationFailed, MAV_SEVERITY.INFO);
+                    replay.Status(validationFailed, id: 3, chunkSequence: 1);
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
+                    replay.Status(validationFailed);
+                }
+                CollectionAssert.AreEqual(new[] { validationFailed, validationFailed, addedText, validationFailed },
+                    speaker.Accepted.ToArray());
+            });
+        }
+
         private static void VerifyReviewedSpeech(uint version, string hash, string raw, MAV_SEVERITY severity, string chinese,
             MAV_TYPE vehicle = MAV_TYPE.QUADROTOR)
         {
