@@ -332020,6 +332020,66 @@
     <english>Seconds since January 1st 2016 (Unix epoch+1451606400) since statistics reset (set to 0 to reset statistics)</english>
     <chinese>统计数据上次复位的时刻，以自 2016 年 1 月 1 日 00:00:00 UTC 起的秒数表示（Unix 时间戳减去 1451606400），不是复位后经过的时长。官方元数据将此参数标记为只读。固件在统计更新时检测到此值为 0，会复位统计数据；本版本在运行中检测到此值与内部缓存的复位值不同时也会复位。复位时若尚无有效 UTC 时间，此字段记录为 0。</chinese>
   </translation>
+  <translation family="Copter" parameter="EFI_THRLIN_COEF2" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7,4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="ba4fd79ea1cbd3f3def89be858072335b6fad7cccecd773104aa453af8e9982b" recordSha256="f04f7d20b81e0b8cc45463ca475027e9e9c2f5a170c90fd93b3cd98b398b668c">
+    <english>Second Order Polynomial Coefficient (=0, if throttle is second order polynomial trendline)</english>
+    <chinese>油门线性化多项式的二次项系数，对应输入平方项的乘数。此系数为 0 时，二次项不参与计算。勘误：原文括注称采用二次多项式趋势线时该系数为 0，与固定源码中该系数的作用不一致，不能据此得出该阶拟合应取何值。</chinese>
+  </translation>
+  <translation family="Copter" parameter="EFI_THRLIN_COEF3" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7,4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="1ebf162747235d2bc8041ed50f72ceb5c0755d6b5be15f6adc14e09cc49a678f" recordSha256="f1869b028331548b44ebb39e925cccaad58a5056d44d197f7fb10e29feb8c538">
+    <english>Third Order Polynomial Coefficient. (=0, if throttle is third order polynomial trendline)</english>
+    <chinese>油门线性化多项式的三次项系数，对应输入立方项的乘数。此系数为 0 时，三次项不参与计算。勘误：原文括注称采用三次多项式趋势线时该系数为 0，与固定源码中该系数的作用不一致，不能据此得出该阶拟合应取何值。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SIM_ARSPD2_FAIL" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7,4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="5ecfccfd28fec84ccafc0bc41b94d27187983fff552026cb5d2d3645b15e7b1b" recordSha256="3b579b16e80df94ec146932fd97db9f5953e43c30ba3c8de68d53f71dc69b5b1">
+    <english>Simulates Airspeed sensor 1 failure</english>
+    <chinese>模拟第二个空速传感器故障。原文将传感器序号误写为 1。原选项 0 表示不启用此项故障替代；1 表示启用，在固定源码中对应此故障环节的替代空速为 1 m/s。该字段实际保存故障替代空速值，不只是布尔开关；若启用 FAILP，后续故障压力计算仍可能覆盖该环节的值。</chinese>
+  </translation>
+  <translation family="Plane" parameter="EFI_THRLIN_COEF2" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7,4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="ba4fd79ea1cbd3f3def89be858072335b6fad7cccecd773104aa453af8e9982b" recordSha256="f04f7d20b81e0b8cc45463ca475027e9e9c2f5a170c90fd93b3cd98b398b668c">
+    <english>Second Order Polynomial Coefficient (=0, if throttle is second order polynomial trendline)</english>
+    <chinese>油门线性化多项式的二次项系数，对应输入平方项的乘数。此系数为 0 时，二次项不参与计算。勘误：原文括注称采用二次多项式趋势线时该系数为 0，与固定源码中该系数的作用不一致，不能据此得出该阶拟合应取何值。</chinese>
+  </translation>
+  <translation family="Plane" parameter="EFI_THRLIN_COEF3" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7,4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="1ebf162747235d2bc8041ed50f72ceb5c0755d6b5be15f6adc14e09cc49a678f" recordSha256="f1869b028331548b44ebb39e925cccaad58a5056d44d197f7fb10e29feb8c538">
+    <english>Third Order Polynomial Coefficient. (=0, if throttle is third order polynomial trendline)</english>
+    <chinese>油门线性化多项式的三次项系数，对应输入立方项的乘数。此系数为 0 时，三次项不参与计算。勘误：原文括注称采用三次多项式趋势线时该系数为 0，与固定源码中该系数的作用不一致，不能据此得出该阶拟合应取何值。</chinese>
+  </translation>
+  <translation family="Plane" parameter="SIM_ARSPD2_FAIL" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7,4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="5ecfccfd28fec84ccafc0bc41b94d27187983fff552026cb5d2d3645b15e7b1b" recordSha256="3b579b16e80df94ec146932fd97db9f5953e43c30ba3c8de68d53f71dc69b5b1">
+    <english>Simulates Airspeed sensor 1 failure</english>
+    <chinese>模拟第二个空速传感器故障。原文将传感器序号误写为 1。原选项 0 表示不启用此项故障替代；1 表示启用，在固定源码中对应此故障环节的替代空速为 1 m/s。该字段实际保存故障替代空速值，不只是布尔开关；若启用 FAILP，后续故障压力计算仍可能覆盖该环节的值。</chinese>
+  </translation>
+  <translation family="Sub" parameter="EFI_THRLIN_COEF2" field="Description" versions="4.5.1,4.5.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="ba4fd79ea1cbd3f3def89be858072335b6fad7cccecd773104aa453af8e9982b" recordSha256="f04f7d20b81e0b8cc45463ca475027e9e9c2f5a170c90fd93b3cd98b398b668c">
+    <english>Second Order Polynomial Coefficient (=0, if throttle is second order polynomial trendline)</english>
+    <chinese>油门线性化多项式的二次项系数，对应输入平方项的乘数。此系数为 0 时，二次项不参与计算。勘误：原文括注称采用二次多项式趋势线时该系数为 0，与固定源码中该系数的作用不一致，不能据此得出该阶拟合应取何值。</chinese>
+  </translation>
+  <translation family="Sub" parameter="EFI_THRLIN_COEF3" field="Description" versions="4.5.1,4.5.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="1ebf162747235d2bc8041ed50f72ceb5c0755d6b5be15f6adc14e09cc49a678f" recordSha256="f1869b028331548b44ebb39e925cccaad58a5056d44d197f7fb10e29feb8c538">
+    <english>Third Order Polynomial Coefficient. (=0, if throttle is third order polynomial trendline)</english>
+    <chinese>油门线性化多项式的三次项系数，对应输入立方项的乘数。此系数为 0 时，三次项不参与计算。勘误：原文括注称采用三次多项式趋势线时该系数为 0，与固定源码中该系数的作用不一致，不能据此得出该阶拟合应取何值。</chinese>
+  </translation>
+  <translation family="Sub" parameter="SIM_ARSPD2_FAIL" field="Description" versions="4.5.1,4.5.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="5ecfccfd28fec84ccafc0bc41b94d27187983fff552026cb5d2d3645b15e7b1b" recordSha256="3b579b16e80df94ec146932fd97db9f5953e43c30ba3c8de68d53f71dc69b5b1">
+    <english>Simulates Airspeed sensor 1 failure</english>
+    <chinese>模拟第二个空速传感器故障。原文将传感器序号误写为 1。原选项 0 表示不启用此项故障替代；1 表示启用，在固定源码中对应此故障环节的替代空速为 1 m/s。该字段实际保存故障替代空速值，不只是布尔开关；若启用 FAILP，后续故障压力计算仍可能覆盖该环节的值。</chinese>
+  </translation>
+  <translation family="Rover" parameter="EFI_THRLIN_COEF2" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7,4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="ba4fd79ea1cbd3f3def89be858072335b6fad7cccecd773104aa453af8e9982b" recordSha256="f04f7d20b81e0b8cc45463ca475027e9e9c2f5a170c90fd93b3cd98b398b668c">
+    <english>Second Order Polynomial Coefficient (=0, if throttle is second order polynomial trendline)</english>
+    <chinese>油门线性化多项式的二次项系数，对应输入平方项的乘数。此系数为 0 时，二次项不参与计算。勘误：原文括注称采用二次多项式趋势线时该系数为 0，与固定源码中该系数的作用不一致，不能据此得出该阶拟合应取何值。</chinese>
+  </translation>
+  <translation family="Rover" parameter="EFI_THRLIN_COEF3" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7,4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="1ebf162747235d2bc8041ed50f72ceb5c0755d6b5be15f6adc14e09cc49a678f" recordSha256="f1869b028331548b44ebb39e925cccaad58a5056d44d197f7fb10e29feb8c538">
+    <english>Third Order Polynomial Coefficient. (=0, if throttle is third order polynomial trendline)</english>
+    <chinese>油门线性化多项式的三次项系数，对应输入立方项的乘数。此系数为 0 时，三次项不参与计算。勘误：原文括注称采用三次多项式趋势线时该系数为 0，与固定源码中该系数的作用不一致，不能据此得出该阶拟合应取何值。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SIM_ARSPD2_FAIL" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7,4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="5ecfccfd28fec84ccafc0bc41b94d27187983fff552026cb5d2d3645b15e7b1b" recordSha256="3b579b16e80df94ec146932fd97db9f5953e43c30ba3c8de68d53f71dc69b5b1">
+    <english>Simulates Airspeed sensor 1 failure</english>
+    <chinese>模拟第二个空速传感器故障。原文将传感器序号误写为 1。原选项 0 表示不启用此项故障替代；1 表示启用，在固定源码中对应此故障环节的替代空速为 1 m/s。该字段实际保存故障替代空速值，不只是布尔开关；若启用 FAILP，后续故障压力计算仍可能覆盖该环节的值。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="EFI_THRLIN_COEF2" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7,4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="ba4fd79ea1cbd3f3def89be858072335b6fad7cccecd773104aa453af8e9982b" recordSha256="f04f7d20b81e0b8cc45463ca475027e9e9c2f5a170c90fd93b3cd98b398b668c">
+    <english>Second Order Polynomial Coefficient (=0, if throttle is second order polynomial trendline)</english>
+    <chinese>油门线性化多项式的二次项系数，对应输入平方项的乘数。此系数为 0 时，二次项不参与计算。勘误：原文括注称采用二次多项式趋势线时该系数为 0，与固定源码中该系数的作用不一致，不能据此得出该阶拟合应取何值。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="EFI_THRLIN_COEF3" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7,4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="1ebf162747235d2bc8041ed50f72ceb5c0755d6b5be15f6adc14e09cc49a678f" recordSha256="f1869b028331548b44ebb39e925cccaad58a5056d44d197f7fb10e29feb8c538">
+    <english>Third Order Polynomial Coefficient. (=0, if throttle is third order polynomial trendline)</english>
+    <chinese>油门线性化多项式的三次项系数，对应输入立方项的乘数。此系数为 0 时，三次项不参与计算。勘误：原文括注称采用三次多项式趋势线时该系数为 0，与固定源码中该系数的作用不一致，不能据此得出该阶拟合应取何值。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="SIM_ARSPD2_FAIL" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7,4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="5ecfccfd28fec84ccafc0bc41b94d27187983fff552026cb5d2d3645b15e7b1b" recordSha256="3b579b16e80df94ec146932fd97db9f5953e43c30ba3c8de68d53f71dc69b5b1">
+    <english>Simulates Airspeed sensor 1 failure</english>
+    <chinese>模拟第二个空速传感器故障。原文将传感器序号误写为 1。原选项 0 表示不启用此项故障替代；1 表示启用，在固定源码中对应此故障环节的替代空速为 1 m/s。该字段实际保存故障替代空速值，不只是布尔开关；若启用 FAILP，后续故障压力计算仍可能覆盖该环节的值。</chinese>
+  </translation>
   <translation family="Copter" parameter="BATT2_ARM_VOLT" field="Description" versions="4.0.8,4.1.6,4.2.4,4.3.8,4.4.4,4.5.7,4.6.3,4.7.3" englishSha256="ad07ae4ce831bf9d28ccd7a7c484858fa53d8b35ad32f4e15b946f4fde7e5aa6" recordSha256="c27b681a47207acf125405fd6a6b7171c0ee76ac200c313e676a8cf9275a0003">
     <english>Battery voltage level which is required to arm the aircraft. Set to 0 to allow arming at any voltage.</english>
     <chinese>达到此电池电压后才满足解锁的电压条件。设为 0 时跳过此项电压检查。</chinese>
