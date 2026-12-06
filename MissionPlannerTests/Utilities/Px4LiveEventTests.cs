@@ -247,6 +247,71 @@ namespace MissionPlannerTests.Utilities
 
         [TestMethod]
         [DoNotParallelize]
+        public void EarlierHealthSpeechUsesOriginalLevelAndExactCatalogIdentity()
+        {
+            const BindingFlags members = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic;
+            var assembly = typeof(MAVLinkInterface).Assembly;
+            var catalogType = assembly.GetType("MissionPlanner.Px4EventCatalog", throwOnError: true);
+            var translate = assembly.GetType("MissionPlanner.Px4EventSpeech", throwOnError: true)
+                .GetMethod("Translate", members);
+            var constructor = catalogType.GetConstructor(members, null, new[] { typeof(uint), typeof(uint) }, null);
+            var entries = catalogType.GetField("events", members);
+            var firmware115 = (0x010f00ffu, "00-00-00-78-B6-63-E7-30");
+            var firmware116 = (0x011000ffu, "00-00-00-57-91-53-A3-6E");
+            var firmware1162 = (0x011002ffu, "00-00-00-FC-5F-45-F0-54");
+            var actual115 = constructor.Invoke(new object[] { 0x816bd4d0u, 0xf3e97021u });
+            var actual116 = constructor.Invoke(new object[] { 0xea2ce734u, 0x06740718u });
+            var wrongPair = constructor.Invoke(new object[] { 0xea2ce734u, 0xf3e97021u });
+            var originalCulture = CultureInfo.CurrentUICulture;
+            try
+            {
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+                var definitions = new[]
+                {
+                    (0x0122016au, "arming_check", "check_battery_rem_flight_time_low",
+                        "Remaining flight time low", "剩余续航时间不足", true),
+                    (0x016a3dd7u, "health", "check_power_oc_hipower",
+                        "Overcurrent detected for the hipower 5V supply", "高功率 5 V 供电过流", false),
+                    (0x0156f62bu, "health", "check_power_oc_periph",
+                        "Overcurrent detected for the peripheral 5V supply", "外设 5 V 供电过流", false),
+                    (0x01a9c4acu, "health", "check_optical_flow_sensor_invalid",
+                        "No valid data from optical flow sensor", "光流传感器无有效数据", false),
+                    (0x01862ac0u, "health", "check_optical_sensor_missing",
+                        "Optical flow sensor missing", "缺少光流传感器", false),
+                };
+                foreach (var (id, group, name, english, chinese, available115) in definitions)
+                {
+                    var expectedEntry = (group, name, english, (Newtonsoft.Json.Linq.JArray)null, "px4");
+                    foreach (var catalog in new[] { actual115, actual116, wrongPair })
+                        ((System.Collections.IDictionary)entries.GetValue(catalog))[id] = expectedEntry;
+
+                    Assert.AreEqual(available115 ? chinese : null, Spoken(firmware115, actual115, id));
+                    Assert.AreEqual(chinese, Spoken(firmware116, actual116, id));
+                    Assert.AreEqual(chinese, Spoken(firmware1162, actual116, id));
+                    Assert.IsNull(Spoken(firmware115, actual116, id));
+                    Assert.IsNull(Spoken(firmware116, wrongPair, id));
+                    Assert.IsNull(Spoken((firmware116.Item1, firmware1162.Item2), actual116, id));
+                    Assert.IsNull(Spoken(firmware116, actual116, id, MAV_SEVERITY.WARNING));
+
+                    ((System.Collections.IDictionary)entries.GetValue(actual116))[id] =
+                        (group, name, english + "!", (Newtonsoft.Json.Linq.JArray)null, "px4");
+                    Assert.IsNull(Spoken(firmware116, actual116, id));
+                }
+            }
+            finally
+            {
+                CultureInfo.CurrentUICulture = originalCulture;
+            }
+
+            string Spoken((uint, string) firmware, object catalog, uint id, MAV_SEVERITY severity = MAV_SEVERITY.ERROR) =>
+                (string)translate.Invoke(null, new object[] { firmware, catalog, new mavlink_event_t
+                {
+                    id = id, log_levels = (byte)severity, arguments = new byte[40],
+                } });
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
         public void WindLiveEventSpeechPreservesWarningAndDecodedSpeedWithExactFirmware()
         {
             const uint highWind = 0x015761f0;
