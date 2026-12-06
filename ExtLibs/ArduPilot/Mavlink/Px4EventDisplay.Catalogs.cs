@@ -74,6 +74,7 @@ namespace MissionPlanner
             [(0x99dac069, 0xe43faa0b)] = CatalogReview.V117,
             [(0x9c33fc23, 0xe43faa0b)] = CatalogReview.V117,
             [(0xa1dd1c1f, 0xd4ee13ef)] = CatalogReview.V117,
+            [(0xa2bc80b2, 0xe43faa0b)] = CatalogReview.V117,
             [(0xa468fb87, 0x10282e98)] = CatalogReview.V117,
             [(0xaafa5f57, 0xa024c99f)] = CatalogReview.V117,
             [(0xaf30b4cc, 0x6c0744e4)] = CatalogReview.V117,
