@@ -331740,6 +331740,26 @@
     <english>This sets whether the relay goes high or low when it triggers. Note that you should also set RELAY_DEFAULT appropriately for your camera</english>
     <chinese>相机快门触发时由相机后端请求的继电器逻辑电平。0 为低，1 为高。触发结束后，后端请求反向电平。原文引用的 RELAY_DEFAULT 属于旧版，当前相机触发电平由本参数决定。</chinese>
   </translation>
+  <translation family="Copter" parameter="SIM_BAR3_GLITCH" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7" englishSha256="2a99a91e6fd9a7a6228bc7f3811d816cf92349135d3ab1e152b0c83f7f00eac9" recordSha256="e5119f5e525e9eae4f0fada8dc68cefc6717340261de9e714d411a5bd54d240d">
+    <english>Glitch for 2nd baro</english>
+    <chinese>第三个模拟气压计启用时，向其模拟高度叠加的突变偏移量，单位为米。原英文把实例误写为第二个。</chinese>
+  </translation>
+  <translation family="Plane" parameter="SIM_BAR3_GLITCH" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7" englishSha256="2a99a91e6fd9a7a6228bc7f3811d816cf92349135d3ab1e152b0c83f7f00eac9" recordSha256="e5119f5e525e9eae4f0fada8dc68cefc6717340261de9e714d411a5bd54d240d">
+    <english>Glitch for 2nd baro</english>
+    <chinese>第三个模拟气压计启用时，向其模拟高度叠加的突变偏移量，单位为米。原英文把实例误写为第二个。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SIM_BAR3_GLITCH" field="Description" versions="4.4.0,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7" englishSha256="2a99a91e6fd9a7a6228bc7f3811d816cf92349135d3ab1e152b0c83f7f00eac9" recordSha256="e5119f5e525e9eae4f0fada8dc68cefc6717340261de9e714d411a5bd54d240d">
+    <english>Glitch for 2nd baro</english>
+    <chinese>第三个模拟气压计启用时，向其模拟高度叠加的突变偏移量，单位为米。原英文把实例误写为第二个。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="SIM_BAR3_GLITCH" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7" englishSha256="2a99a91e6fd9a7a6228bc7f3811d816cf92349135d3ab1e152b0c83f7f00eac9" recordSha256="e5119f5e525e9eae4f0fada8dc68cefc6717340261de9e714d411a5bd54d240d">
+    <english>Glitch for 2nd baro</english>
+    <chinese>第三个模拟气压计启用时，向其模拟高度叠加的突变偏移量，单位为米。原英文把实例误写为第二个。</chinese>
+  </translation>
+  <translation family="Sub" parameter="SIM_BAR3_GLITCH" field="Description" versions="4.5.1,4.5.3" englishSha256="2a99a91e6fd9a7a6228bc7f3811d816cf92349135d3ab1e152b0c83f7f00eac9" recordSha256="e5119f5e525e9eae4f0fada8dc68cefc6717340261de9e714d411a5bd54d240d">
+    <english>Glitch for 2nd baro</english>
+    <chinese>第三个模拟气压计启用时，向其模拟高度叠加的突变偏移量，单位为米。原英文把实例误写为第二个。</chinese>
+  </translation>
   <translation family="Copter" parameter="BATT2_ARM_VOLT" field="Description" versions="4.0.8,4.1.6,4.2.4,4.3.8,4.4.4,4.5.7,4.6.3,4.7.3" englishSha256="ad07ae4ce831bf9d28ccd7a7c484858fa53d8b35ad32f4e15b946f4fde7e5aa6" recordSha256="c27b681a47207acf125405fd6a6b7171c0ee76ac200c313e676a8cf9275a0003">
     <english>Battery voltage level which is required to arm the aircraft. Set to 0 to allow arming at any voltage.</english>
     <chinese>达到此电池电压后才满足解锁的电压条件。设为 0 时跳过此项电压检查。</chinese>
