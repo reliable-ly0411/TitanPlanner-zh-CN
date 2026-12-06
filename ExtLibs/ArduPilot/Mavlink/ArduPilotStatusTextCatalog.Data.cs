@@ -226,6 +226,7 @@ namespace MissionPlanner
             var builds47 = new[] { 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 161, 162, 163 };
             var builds48 = new[] { 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116 };
             var builds49 = new[] { 0, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 130, 131, 132, 133, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149 };
+            var builds50 = new[] { 100, 101, 102, 103, 104, 105, 106, 107, 108 };
             return new[]
             {
                 new[]
@@ -340,6 +341,36 @@ namespace MissionPlanner
                     new StatusRule("Failsafe\\ terrain\\ triggered", "Failsafe terrain triggered", builds21),
                     new StatusRule("Terrain\\ failsafe\\ recovery\\ failure:\\ No\\ Rangefinder!", "Terrain failsafe recovery failure: No Rangefinder!", builds21),
                     new StatusRule("Terrain\\ failsafe\\ recovery\\ timeout!", "Terrain failsafe recovery timeout!", builds21),
+                    new StatusRule("Arm:\\ Torqeedo:\\ not\\ healthy", "Arm: Torqeedo: not healthy", builds48),
+                    new StatusRule("Arm:\\ Torqeedo:\\ not\\ initialised", "Arm: Torqeedo: not initialised", builds50),
+                    new StatusRule("Torqeedo:\\ batt\\ nearly\\ empty", "Torqeedo: batt nearly empty", builds48),
+                    new StatusRule("Torqeedo:\\ comm\\ timeout", "Torqeedo: comm timeout", builds48),
+                    new StatusRule("Torqeedo:\\ err:((?!(?:2|5|6|7|8|21|22|23|30|32|33|41|42|43|45|46|48)(?![0-9]))(?:[1-9][0-9]?|1[0-9]{2}|2[0-4][0-9]|25[0-5]))", "Torqeedo: err:{0}", builds48),
+                    new StatusRule("Torqeedo:\\ err:2\\ stator\\ high\\ temp", "Torqeedo: err:2 stator high temp", builds48),
+                    new StatusRule("Torqeedo:\\ err:21\\ tiller\\ cal\\ bad", "Torqeedo: err:21 tiller cal bad", builds48),
+                    new StatusRule("Torqeedo:\\ err:22\\ mag\\ bad", "Torqeedo: err:22 mag bad", builds48),
+                    new StatusRule("Torqeedo:\\ err:23\\ range\\ incorrect", "Torqeedo: err:23 range incorrect", builds48),
+                    new StatusRule("Torqeedo:\\ err:30\\ motor\\ comm\\ error", "Torqeedo: err:30 motor comm error", builds48),
+                    new StatusRule("Torqeedo:\\ err:32\\ tiller\\ comm\\ error", "Torqeedo: err:32 tiller comm error", builds48),
+                    new StatusRule("Torqeedo:\\ err:33\\ general\\ comm\\ error", "Torqeedo: err:33 general comm error", builds48),
+                    new StatusRule("Torqeedo:\\ err:41\\ charge\\ voltage\\ bad", "Torqeedo: err:41 charge voltage bad", builds48),
+                    new StatusRule("Torqeedo:\\ err:42\\ charge\\ voltage\\ bad", "Torqeedo: err:42 charge voltage bad", builds48),
+                    new StatusRule("Torqeedo:\\ err:43\\ battery\\ flat", "Torqeedo: err:43 battery flat", builds48),
+                    new StatusRule("Torqeedo:\\ err:45\\ battery\\ high\\ current", "Torqeedo: err:45 battery high current", builds48),
+                    new StatusRule("Torqeedo:\\ err:46\\ battery\\ temp\\ error", "Torqeedo: err:46 battery temp error", builds48),
+                    new StatusRule("Torqeedo:\\ err:48\\ charging\\ temp\\ error", "Torqeedo: err:48 charging temp error", builds48),
+                    new StatusRule("Torqeedo:\\ err:5\\ propeller\\ blocked", "Torqeedo: err:5 propeller blocked", builds48),
+                    new StatusRule("Torqeedo:\\ err:6\\ motor\\ low\\ voltage", "Torqeedo: err:6 motor low voltage", builds48),
+                    new StatusRule("Torqeedo:\\ err:7\\ motor\\ high\\ current", "Torqeedo: err:7 motor high current", builds48),
+                    new StatusRule("Torqeedo:\\ err:8\\ pcb\\ temp\\ high", "Torqeedo: err:8 pcb temp high", builds48),
+                    new StatusRule("Torqeedo:\\ high\\ temp", "Torqeedo: high temp", builds48),
+                    new StatusRule("Torqeedo:\\ high\\ voltage", "Torqeedo: high voltage", builds48),
+                    new StatusRule("Torqeedo:\\ low\\ voltage", "Torqeedo: low voltage", builds48),
+                    new StatusRule("Torqeedo:\\ overcurrent", "Torqeedo: overcurrent", builds48),
+                    new StatusRule("Torqeedo:\\ prop\\ blocked", "Torqeedo: prop blocked", builds48),
+                    new StatusRule("Torqeedo:\\ temp\\ sensor\\ err", "Torqeedo: temp sensor err", builds48),
+                    new StatusRule("Torqeedo:\\ tilted", "Torqeedo: tilted", builds48),
+                    new StatusRule("Torqeedo:\\ zero\\ throttle\\ required", "Torqeedo: zero throttle required", builds48),
                 },
                 new[]
                 {
@@ -506,6 +537,7 @@ namespace MissionPlanner
                     new StatusRule("Thruster\\ ((?:1[0-6]|[1-9]))\\ is\\ ok!", "Thruster {0} is ok!", builds47),
                     new StatusRule("Thruster\\ ((?:1[0-6]|[1-9]))\\ is\\ reversed!\\ Saving\\ it!", "Thruster {0} is reversed! Saving it!", builds21),
                     new StatusRule("target_yaw=(-?[0-9]{1,12}\\.[0-9]{6})\\ target_pitch=(-?[0-9]{1,12}\\.[0-9]{6})", "target_yaw={0} target_pitch={1}", builds45),
+                    new StatusRule("Torqeedo:\\ OK", "Torqeedo: OK", builds48),
                 },
                 System.Array.Empty<StatusRule>(),
             };
