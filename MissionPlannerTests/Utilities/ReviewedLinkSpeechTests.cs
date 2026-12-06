@@ -431,6 +431,46 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void PlanePreflightSpeechPreservesModeWordingAndInhibitsPreArmText()
+        {
+            const string oldMode = "Arm: FLY_BY_WIRE_A not Q mode";
+            const string currentMode = "Arm: FBWA not Q mode";
+            const string autoMission = "Arm: AUTO missing takeoff waypoint";
+            const string motorValue = "Arm: Motors: Q_M_SPIN_MIN too high 0.35 > 0.3";
+            const string copterParameter = "Arm: Motors: MOT_SPIN_MIN too high 0.35 > 0.3";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.FIXED_WING, 0x040400ffu, "710b94a8");
+                    replay.Status(oldMode, MAV_SEVERITY.CRITICAL);
+                    replay.Status(autoMission, MAV_SEVERITY.CRITICAL);
+                    replay.Status(currentMode, MAV_SEVERITY.CRITICAL);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.VTOL_QUADROTOR, 0x040703ffu, CopterHash);
+                    replay.Status(currentMode, MAV_SEVERITY.CRITICAL);
+                    replay.Status(oldMode, MAV_SEVERITY.CRITICAL);
+                    replay.Status(motorValue, MAV_SEVERITY.CRITICAL);
+                    replay.Status(copterParameter, MAV_SEVERITY.CRITICAL);
+                    replay.Status(motorValue, MAV_SEVERITY.WARNING);
+                    replay.Status("PreArm: FBWA not Q mode", MAV_SEVERITY.CRITICAL);
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.AreEqual(motorValue, rows[2].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.CRITICAL, rows[2].severity);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    "解锁：FLY_BY_WIRE_A：当前并非 Q 模式", "解锁：AUTO：缺少起飞航点", currentMode,
+                    "解锁：FBWA：当前并非 Q 模式", oldMode, "解锁：电机：Q_M_SPIN_MIN 0.35 过高（> 0.3）",
+                    copterParameter, motorValue,
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void ReviewedArduPilotEstimatorAndImuSpeechPreservesRawTextAndQueue()
         {
             var cases = new (string Raw, MAV_SEVERITY Severity, string Chinese)[]
