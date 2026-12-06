@@ -290,6 +290,10 @@ namespace MissionPlanner
             var builds111 = new[] { 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 154 };
             var builds112 = new[] { 113, 114, 115, 116 };
             var builds113 = new[] { 124, 125, 126, 127, 128, 129, 161, 162, 163 };
+            var builds114 = new[] { 134, 135, 136, 137, 138, 139, 140, 141 };
+            var builds115 = new[] { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154, 161, 162, 163 };
+            var builds116 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 161, 162, 163 };
+            var builds117 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 163 };
             return new[]
             {
                 new[]
@@ -817,6 +821,33 @@ namespace MissionPlanner
                     new StatusRule("Arm:\\ Dijkstra\\ OA\\ requires\\ reboot", "Arm: Dijkstra OA requires reboot", builds48),
                     new StatusRule("Arm:\\ OA\\ requires\\ reboot", "Arm: OA requires reboot", builds48),
                     new StatusRule("Arm:\\ Must\\ assign\\ a\\ disarm\\ or\\ arm_toggle\\ button", "Arm: Must assign a disarm or arm_toggle button", builds113),
+                    new StatusRule("Arm:\\ PiccoloCAN\\ not\\ enabled", "Arm: PiccoloCAN not enabled", builds87),
+                    new StatusRule("Arm:\\ Same\\ rfnd\\ on\\ different\\ CAN\\ ports", "Arm: Same rfnd on different CAN ports", builds87),
+                    new StatusRule("Arm:\\ Disarm\\ Switch\\ on", "Arm: Disarm Switch on", builds115),
+                    new StatusRule("Arm:\\ SERVO((?:[1-9]|[12][0-9]|3[0-2]))_MAX\\ is\\ less\\ than\\ SERVO(\\1)_TRIM", "Arm: SERVO{0}_MAX is less than SERVO{1}_TRIM", builds93),
+                    new StatusRule("Arm:\\ SERVO((?:[1-9]|[12][0-9]|3[0-2]))_MIN\\ is\\ greater\\ than\\ SERVO(\\1)_TRIM", "Arm: SERVO{0}_MIN is greater than SERVO{1}_TRIM", builds93),
+                    new StatusRule("Arm:\\ SERVO((?:[1-9]|[12][0-9]|3[0-2]))_FUNCTION=([0-9]{1,10})\\ on\\ disabled\\ channel", "Arm: SERVO{0}_FUNCTION={1} on disabled channel", builds93),
+                    new StatusRule("Arm:\\ AP_Relay\\ not\\ available", "Arm: AP_Relay not available", builds37),
+                    new StatusRule("Arm:\\ In\\ OSD\\ menu", "Arm: In OSD menu", builds37),
+                    new StatusRule("Arm:\\ Generator:\\ Generator\\ disabled,\\ reboot\\ required", "Arm: Generator: Generator disabled, reboot required", builds116),
+                    new StatusRule("Arm:\\ Generator:\\ No\\ backend\\ driver", "Arm: Generator: No backend driver", builds93),
+                    new StatusRule("Arm:\\ BTN_PIN([1-4])=((?:0|[1-9][0-9]?|1[01][0-9]|12[0-7]|-(?:[2-9][0-9]?|1[0-9]|1[01][0-9]|12[0-8])))\\ invalid", "Arm: BTN_PIN{0}={1} invalid", builds37),
+                    new StatusRule("Arm:\\ BTN_PIN([1-4])=((?:0|[1-9][0-9]?|1[01][0-9]|12[0-7]|-(?:[2-9][0-9]?|1[0-9]|1[01][0-9]|12[0-8]))),\\ set\\ SERVO((?:[1-9]|[12][0-9]|3[0-2]))_FUNCTION=\\-1", "Arm: BTN_PIN{0}={1}, set SERVO{2}_FUNCTION=-1", builds37),
+                    new StatusRule("Arm:\\ OSD_TYPE2\\ not\\ compatible\\ with\\ first\\ OSD", "Arm: OSD_TYPE2 not compatible with first OSD", builds37),
+                    new StatusRule("Arm:\\ RELAY((?:1[0-6]|[1-9]))_PIN=((?!-1(?![0-9]))(?:0|[1-9][0-9]{0,3}|[12][0-9]{4}|3[01][0-9]{3}|32[0-6][0-9]{2}|327[0-5][0-9]|3276[0-7]|-(?:[1-9][0-9]{0,3}|[12][0-9]{4}|3[01][0-9]{3}|32[0-6][0-9]{2}|327[0-5][0-9]|3276[0-8])))\\ invalid", "Arm: RELAY{0}_PIN={1} invalid", builds37),
+                    new StatusRule("Arm:\\ RELAY((?:1[0-6]|[1-9]))_PIN=((?!-1(?![0-9]))(?:0|[1-9][0-9]{0,3}|[12][0-9]{4}|3[01][0-9]{3}|32[0-6][0-9]{2}|327[0-5][0-9]|3276[0-7]|-(?:[1-9][0-9]{0,3}|[12][0-9]{4}|3[01][0-9]{3}|32[0-6][0-9]{2}|327[0-5][0-9]|3276[0-8]))),\\ set\\ SERVO((?:[1-9]|[12][0-9]|3[0-2]))_FUNCTION=\\-1", "Arm: RELAY{0}_PIN={1}, set SERVO{2}_FUNCTION=-1", builds37),
+                    new StatusRule("Arm:\\ pin\\ conflict\\ RELAY((?:1[0-6]|[1-9]))_PIN\\ =\\ RELAY((?:1[0-6]|[1-9]))_PIN", "Arm: pin conflict RELAY{0}_PIN = RELAY{1}_PIN", builds37),
+                    new StatusRule("Arm:\\ Pin\\ ((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9][0-9]?|0))\\ disabled\\ \\(ISR\\ flood\\)", "Arm: Pin {0} disabled (ISR flood)", builds117),
+                    new StatusRule("Arm:\\ DroneCAN:\\ Node\\ ((?:12[0-5]|1[01][0-9]|[1-9][0-9]?))\\ unhealthy!", "Arm: DroneCAN: Node {0} unhealthy!", builds58),
+                    new StatusRule("Arm:\\ FETtec:\\ ((?:2[0-4]|1[0-9]|[1-9]))\\ of\\ ((?:2[0-4]|1[0-9]|[1-9]))\\ ESCs\\ are\\ not\\ running", "Arm: FETtec: {0} of {1} ESCs are not running", builds58),
+                    new StatusRule("Arm:\\ FETtec:\\ ((?:2[0-4]|1[0-9]|[1-9]))\\ of\\ ((?:2[0-4]|1[0-9]|[1-9]))\\ ESCs\\ are\\ not\\ sending\\ telemetry", "Arm: FETtec: {0} of {1} ESCs are not sending telemetry", builds58),
+                    new StatusRule("Arm:\\ FETtec:\\ Invalid\\ motor\\ mask", "Arm: FETtec: Invalid motor mask", builds58),
+                    new StatusRule("Arm:\\ FETtec:\\ Invalid\\ pole\\ count\\ ((?:[01]|12[89]|1[3-9][0-9]|2[0-4][0-9]|25[0-5]))", "Arm: FETtec: Invalid pole count {0}", builds58),
+                    new StatusRule("Arm:\\ FETtec:\\ No\\ uart", "Arm: FETtec: No uart", builds58),
+                    new StatusRule("Arm:\\ FETtec:\\ Not\\ initialised", "Arm: FETtec: Not initialised", builds58),
+                    new StatusRule("Arm:\\ PiccoloCAN:\\ ESC\\ ((?:1[0-6]|[1-9]))\\ is\\ hardware\\ inhibited", "Arm: PiccoloCAN: ESC {0} is hardware inhibited", builds58),
+                    new StatusRule("Arm:\\ PiccoloCAN:\\ ESC\\ ((?:1[0-6]|[1-9]))\\ not\\ detected", "Arm: PiccoloCAN: ESC {0} not detected", builds58),
+                    new StatusRule("Arm:\\ PiccoloCAN:\\ Servo\\ ((?:1[0-6]|[1-9]))\\ not\\ detected", "Arm: PiccoloCAN: Servo {0} not detected", builds58),
                 },
                 new[]
                 {
@@ -1572,6 +1603,7 @@ namespace MissionPlanner
                     new StatusRule("Frame:\\ VECTORED", "Frame: VECTORED", builds23),
                     new StatusRule("Frame:\\ VECTORED_6DOF", "Frame: VECTORED_6DOF", builds23),
                     new StatusRule("Frame:\\ VECTORED_6DOF_90DEG", "Frame: VECTORED_6DOF_90DEG", builds23),
+                    new StatusRule("Pressure\\ alt\\ delta=(-?[0-9]{1,12}\\.[0-9]{6})", "Pressure alt delta={0}", builds114),
                 },
                 System.Array.Empty<StatusRule>(),
             };

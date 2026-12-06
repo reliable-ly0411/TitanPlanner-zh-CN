@@ -1720,7 +1720,7 @@ namespace MissionPlannerTests.Utilities
             {
                 ("Pressure alt delta=-12.125000", (byte)6, (byte)1, "气压高度差：-12.125000"),
                 ("Pressure alt delta=-12.125", (byte)6, (byte)1, (string)null),
-            });
+            }, expectedSpeechNotices: new[] { ("Pressure alt delta=-12.125000", (byte)6) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040701ff, "dbe79216", new[]
             {
                 ("Pressure alt delta=-12.125000", (byte)6, (byte)1, (string)null),
@@ -2356,7 +2356,7 @@ namespace MissionPlannerTests.Utilities
                 ("Arm: SERVO12_MIN is greater than SERVO12_TRIM", (byte)2, (byte)1, "解锁：SERVO12_MIN 大于 SERVO12_TRIM"),
                 ("PreArm: SERVO2_MAX is less than SERVO3_TRIM", (byte)2, (byte)1, null),
                 ("PreArm: SERVO2_MAX is less than SERVO2_TRIM", (byte)7, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: SERVO12_MIN is greater than SERVO12_TRIM", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040000ff, "49693540", new[]
             {
                 ("PreArm: SERVO2 maximum is less than trim", (byte)2, (byte)1, "解锁前：舵机通道 2 的最大值小于中位值"),
@@ -2581,7 +2581,7 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: Generator: external controller status", (byte)2, (byte)1, null),
                 ("PreArm: SERIAL10_OPTIONS bit 10 ('no forward mavlink') must not be set; use MAVn_OPTIONS bit 1 instead",
                     (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: Generator: Generator disabled, reboot required", (byte)2) });
         });
 
         [TestMethod]
@@ -2902,6 +2902,11 @@ namespace MissionPlannerTests.Utilities
                 ("Arm: RELAY4_PIN=53, set SERVO12_FUNCTION=-", (byte)2, (byte)1, null),
                 ("PreArm: OSD_TYPE2 not compatible with first OSD", (byte)4, (byte)1, null),
                 ("PreArm: OSD_TYPE2 not compatible with first OSD", (byte)2, (byte)100, null),
+            }, expectedSpeechNotices: new[]
+            {
+                ("Arm: RELAY4_PIN=53, set SERVO12_FUNCTION=-1", (byte)2),
+                ("Arm: BTN_PIN2=53, set SERVO12_FUNCTION=-1", (byte)2),
+                ("Arm: OSD_TYPE2 not compatible with first OSD", (byte)2),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040700ff, "1511f271", new[]
             {

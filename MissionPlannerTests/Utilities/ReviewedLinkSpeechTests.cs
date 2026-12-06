@@ -606,6 +606,44 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void HardwarePreflightSpeechKeepsTheVerifiedChannelAndInfoThreshold()
+        {
+            const string servo = "Arm: SERVO12_MIN is greater than SERVO12_TRIM";
+            const string wrongPair = "Arm: SERVO12_MIN is greater than SERVO13_TRIM";
+            const string generator = "Arm: Generator: No backend driver";
+            const string pressure = "Pressure alt delta=-12.125000";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.GROUND_ROVER, 0x040703ffu, CopterHash);
+                    replay.Status(servo, MAV_SEVERITY.CRITICAL);
+                    replay.Status(wrongPair, MAV_SEVERITY.CRITICAL);
+                    replay.Status(generator, MAV_SEVERITY.CRITICAL);
+                    replay.Status(generator, MAV_SEVERITY.WARNING);
+                    replay.Status("PreArm: Generator: No backend driver", MAV_SEVERITY.CRITICAL);
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.AreEqual(servo, rows[0].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.CRITICAL, rows[0].severity);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.ANTENNA_TRACKER, 0x040507ffu, "a6c06e8b");
+                    replay.Status(pressure, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(4, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "6";
+                    replay.Status(pressure, MAV_SEVERITY.INFO);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    "解锁：SERVO12_MIN 大于 SERVO12_TRIM", wrongPair,
+                    "解锁：发电机：缺少后端驱动", generator, "气压高度差：-12.125000",
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void ReviewedArduPilotEstimatorAndImuSpeechPreservesRawTextAndQueue()
         {
             var cases = new (string Raw, MAV_SEVERITY Severity, string Chinese)[]
