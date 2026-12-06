@@ -20,6 +20,7 @@
       <Using Namespace="System.Linq" />
       <Using Namespace="System.Security.Cryptography" />
       <Using Namespace="System.Text" />
+      <Using Namespace="System.Text.RegularExpressions" />
       <Using Namespace="System.Xml" />
       <Using Namespace="System.Xml.Linq" />
       <Code Type="Fragment" Language="cs"><![CDATA[
@@ -99,7 +100,25 @@
                                     catalog.Root.Add(parameterSets);
                                 }
                             }
-                            catalog.Save(compressed, SaveOptions.DisableFormatting);
+                            if (catalog.Root.Name == "px4ParameterDescriptions" &&
+                                (string)catalog.Root.Attribute("schemaVersion") == "4")
+                            {
+                                // Keep canonical record XML unchanged. Only trim the serializer's space in short references.
+                                using (var serialized = new MemoryStream())
+                                {
+                                    catalog.Save(serialized, SaveOptions.DisableFormatting);
+                                    var utf8 = new UTF8Encoding(false);
+                                    var markup = utf8.GetString(serialized.GetBuffer(), 0, (int)serialized.Length);
+                                    // Skip comments, CDATA and processing instructions, which can contain tag-like text.
+                                    const string pattern = @"<!--.*?-->|<!\[CDATA\[.*?\]\]>|<\?.*?\?>|(?<reference><param name=""[^""<>]*"" recordRef=""[0-9]+"") />";
+                                    using (var writer = new StreamWriter(compressed, utf8, 65536, leaveOpen: true))
+                                        writer.Write(Regex.Replace(markup, pattern, match => match.Groups["reference"].Success
+                                            ? match.Groups["reference"].Value + "/>"
+                                            : match.Value, RegexOptions.Singleline));
+                                }
+                            }
+                            else
+                                catalog.Save(compressed, SaveOptions.DisableFormatting);
                         }
                     }
                     else
