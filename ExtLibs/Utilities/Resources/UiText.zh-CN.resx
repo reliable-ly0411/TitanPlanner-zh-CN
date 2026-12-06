@@ -11661,6 +11661,10 @@ Ctrl+O 从文件加载</value>
     <value>高度融合需要 GPS 经纬度</value>
     <comment>"GPS lon/lat is required for altitude fusion\n"</comment>
   </data>
+  <data name="7c9c720a046c13fe0e887f5629066535a86e80072cce760f2055dbdbc393404e" xml:space="preserve">
+    <value>GPS 接收机定位结果偏差 {0} 米</value>
+    <comment>"GPS receivers disagree by {0}m"</comment>
+  </data>
   <data name="78a108a1c5315e2d32fa06540f3fe5e48fe58fddbeda5915a25ec6bb39de1fa5" xml:space="preserve">
     <value>GPS 报告严重干扰</value>
     <comment>"GPS reports critical jamming state\t"</comment>
@@ -11676,6 +11680,14 @@ Ctrl+O 从文件加载</value>
   <data name="4437d93940800fdc17d1dfc4bd0d81f694247805a36881abea50dca12e90e1d4" xml:space="preserve">
     <value>GPS 信号噪声较大</value>
     <comment>"GPS signal noisy"</comment>
+  </data>
+  <data name="fcb38ca72fb8c390188399f09a5a237d1211ca7fcf59095a1f17f34581bae57f" xml:space="preserve">
+    <value>GPS {0} 已失去定位</value>
+    <comment>"GPS {0} lost fix"</comment>
+  </data>
+  <data name="87b3be62b4e0edb7ea3832eb70bcb01301b9bd274fbb65c529ed123bde591f43" xml:space="preserve">
+    <value>GPS {0} 已离线</value>
+    <comment>"GPS {0} offline"</comment>
   </data>
   <data name="815c55a6d6f066d0685d948cc312c5c3f0883a45361b37ec8374a0fd0b870e86" xml:space="preserve">
     <value>GPS {0}：正在尝试挂载存储盘</value>
@@ -20627,6 +20639,10 @@ Ctrl+O 从文件加载</value>
     <value>GPS 尚未确定有效的基站位置</value>
     <comment>"No valid base position determined by gps yet"</comment>
   </data>
+  <data name="bf740c6a8988c58bad5691b3e2bd50e144d8b5e2a5adfdbde8be3ef477d1bfe8" xml:space="preserve">
+    <value>光流传感器无有效数据</value>
+    <comment>"No valid data from optical flow sensor"</comment>
+  </data>
   <data name="d1d74b5851a21c903d3a77976b5535394082014407aa32dcbaf33e715e1972ec" xml:space="preserve">
     <value>未从端口读取到有效心跳</value>
     <comment>"No valid heartbeats read from port"</comment>
@@ -20852,6 +20868,18 @@ Ctrl+O 从文件加载</value>
     <value>外部控制</value>
     <comment>"Offboard Control"</comment>
   </data>
+  <data name="47fd7a0793d5f2d2f2738bd15309834ca05fb036c4e43af861950577b5bee6a3" xml:space="preserve">
+    <value>外部控制需要姿态估计</value>
+    <comment>"Offboard requires attitude estimate"</comment>
+  </data>
+  <data name="7685379f4f3cd4fb9a3b4c404efc4d33292766e14551c4f7e62f232b9b318198" xml:space="preserve">
+    <value>外部控制需要本地位置</value>
+    <comment>"Offboard requires local position"</comment>
+  </data>
+  <data name="37d6a36ce0a24fec83b59a0f31b21ac96b041dc60c800868c55aa360692dc311" xml:space="preserve">
+    <value>外部控制需要本地速度</value>
+    <comment>"Offboard requires local velocity"</comment>
+  </data>
   <data name="ccdfca6d0c039e3760c1ea5e4a902f2444db2183cfe4c980b1197e30b9d316e7" xml:space="preserve">
     <value>离线地图</value>
     <comment>"Offline Maps"</comment>
@@ -20988,6 +21016,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
   <data name="19b6c8a953f9742f678a8b3ee47d56a6c6e99f049d128df8f90d83f7e8e8adfc" xml:space="preserve">
     <value>光流</value>
     <comment>"Optical Flow"</comment>
+  </data>
+  <data name="74b08c4116ed4ddc47ff4df1934d555c8914972ffbb2c52742a88667a0d41ca3" xml:space="preserve">
+    <value>缺少光流传感器</value>
+    <comment>"Optical flow sensor missing"</comment>
   </data>
   <data name="0132a0a37d62466140474091db0757e548bae3e62f4cdf09034b40f89e2b00f3" xml:space="preserve">
     <value>优化航程</value>

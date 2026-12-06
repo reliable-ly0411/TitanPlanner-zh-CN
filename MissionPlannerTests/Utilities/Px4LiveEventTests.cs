@@ -106,12 +106,12 @@ namespace MissionPlannerTests.Utilities
                     var context = typeof(MAVLinkInterface).GetField("px4LiveEvents", flags).GetValue(receiver);
                     var codec = new MavlinkParse();
 
-                    void Show(byte system, byte severity, string key, string message = row)
+                    void Show(byte system, byte severity, string key, string message = row, string speech = null)
                     {
                         var frame = codec.GenerateMAVLinkPacket20(MAVLINK_MSG_ID.EVENT,
                             new mavlink_event_t { arguments = new byte[40] }, sysid: system, compid: 1);
                         var packet = new MAVLinkMessage(frame, DateTime.UtcNow);
-                        show.Invoke(receiver, new object[] { context, packet, (message, severity, key) });
+                        show.Invoke(receiver, new object[] { context, packet, (message, severity, key), speech });
                     }
 
                     CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
@@ -129,13 +129,22 @@ namespace MissionPlannerTests.Utilities
                     Show(1, 3, original);
                     settings["speechenable"] = "True";
 
+                    const string optical = "[PX4 1/1 health check] Optical flow sensor missing";
+                    const string opticalSpeech = "缺少光流传感器";
+                    Show(1, 3, null, optical, opticalSpeech);
+                    Show(1, 6, null, optical, opticalSpeech);
+                    Show(2, 3, null, optical, opticalSpeech);
+                    Assert.IsNull(receiver.MessagesDisplaySuffix(receiver.MAV.cs.messages, receiver.MAV.cs.messages.Last()));
+
                     foreach (var culture in new[] { "zh-Hans", "en-US" })
                     {
                         CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
                         Show(1, 3, original);
+                        Show(1, 3, null, optical, opticalSpeech);
                     }
 
-                    CollectionAssert.AreEqual(new[] { "导航错误：没有有效的本地位置估计", original, original }, speaker.Accepted);
+                    CollectionAssert.AreEqual(
+                        new[] { "导航错误：没有有效的本地位置估计", opticalSpeech, original, original }, speaker.Accepted);
                     Assert.AreEqual(row, receiver.MAV.cs.messages.First().message);
                     Assert.AreEqual((byte)3, receiver.MAV.cs.messages.First().severity);
                     Assert.IsTrue(string.IsNullOrEmpty(receiver.MAV.cs.messageHigh));
