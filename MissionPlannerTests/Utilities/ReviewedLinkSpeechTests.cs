@@ -198,14 +198,129 @@ namespace MissionPlannerTests.Utilities
 
         private static void VerifyEstimatorAndImuSpeech(string raw, MAV_SEVERITY severity, string chinese)
         {
+            if (raw == "EKF3 refusing set origin")
+                VerifyReviewedSpeech(0x040507ffu, "2a3dc4b7", raw, severity, chinese);
+            else
+                VerifyReviewedSpeech(0x040603ffu, "92b0cd78", raw, severity, chinese);
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void ReviewedArduPilotSensorDiagnosticsUseTheSourceLevelAndCompleteWireText()
+        {
+            VerifySensorSpeechGroup(0x040404ffu, "db53a28f",
+                ("UAVCAN0-42: failed RTCMv3 parser allocation", MAV_SEVERITY.ERROR, "UAVCAN0-42：RTCMv3 解析器分配失败"),
+                ("Incorrect Role set for UAVCAN GPS, 1 should be Base", MAV_SEVERITY.ERROR,
+                    "UAVCAN GPS 的角色设置有误，1 应设为基站"));
+
+            VerifySensorSpeechGroup(0x040603ffu, "92b0cd78",
+                ("Compass cal object not initialised", MAV_SEVERITY.ERROR, "罗盘校准对象尚未初始化"),
+                ("Compass cal requires GPS lock", MAV_SEVERITY.ERROR, "罗盘校准需要 GPS 定位"),
+                ("Compass cal requires reboot after priority change", MAV_SEVERITY.ERROR, "罗盘优先级变更后，校准前需重启飞控"),
+                ("CompassCalibrator: Cannot start compass thread.", MAV_SEVERITY.CRITICAL, "罗盘校准器无法启动罗盘线程"),
+                ("Failed to Set Field Elevation: Armed", MAV_SEVERITY.ALERT, "地面高程设置失败：飞行器已解锁"),
+                ("Mag: WMM table error", MAV_SEVERITY.ERROR, "磁场检查：WMM 表错误"),
+                ("Mag: no position available", MAV_SEVERITY.ERROR, "磁场检查：无法获取位置"),
+                ("MagCal: No location, fix_radius skipped", MAV_SEVERITY.WARNING, "磁场校准：没有位置，已跳过 fix_radius"),
+                ("Mag(1) bad orientation: 2/3 1.2", MAV_SEVERITY.CRITICAL, "磁力计(1) 朝向异常：2/3 1.2"),
+                ("Mag(1) internal bad orientation: 2 1.2", MAV_SEVERITY.CRITICAL, "内置磁力计(1) 朝向异常：2 1.2"),
+                ("Mag: Compass #2 with DEVID 197637 replaced", MAV_SEVERITY.ALERT, "磁力计：已更换罗盘 #2（DEVID 197637）"),
+                ("Mag: Compass #2 with DEVID 197637 removed", MAV_SEVERITY.ALERT, "磁力计：已移除罗盘 #2（DEVID 197637）"),
+                ("Mag[1]: unhealthy\n", MAV_SEVERITY.ERROR, "磁力计[1]：状态异常"),
+                ("Mag[1]: bad uncorrected field", MAV_SEVERITY.ERROR, "磁力计[1]：未校正的磁场数据异常"),
+                ("Mag(1) bad radius 120 expected 320", MAV_SEVERITY.ERROR, "磁力计(1) 半径 120 异常，预期 320"),
+                ("Same Node Id 42 set for multiple GPS", MAV_SEVERITY.ERROR, "多个 GPS 使用同一节点 ID 42"),
+                ("u-blox 1: failed RTCMv3 parser allocation", MAV_SEVERITY.ERROR, "u-blox 1：RTCMv3 解析器分配失败"),
+                ("DroneCAN0-42: failed RTCMv3 parser allocation", MAV_SEVERITY.ERROR,
+                    "DroneCAN0-42：RTCMv3 解析器分配失败"),
+                ("Incorrect Role set for DroneCAN GPS, 1 should be Base", MAV_SEVERITY.ERROR,
+                    "DroneCAN GPS 的角色设置有误，1 应设为基站"),
+                ("GSOF instance 1 has invalid COM port setting of 17", MAV_SEVERITY.ERROR,
+                    "GSOF 实例 1 的 COM 端口设置 17 无效"),
+                ("GSOF instance 1 has no port", MAV_SEVERITY.ERROR, "GSOF 实例 1 没有可用端口"),
+                ("TFMini: FW ver 2.0.2 (need>=2.0.3)", MAV_SEVERITY.ERROR, "TFMini：当前固件版本 2.0.2（要求 ≥2.0.3）"),
+                ("RangeFinder: Temperature alert", MAV_SEVERITY.WARNING, "测距仪：温度告警"),
+                ("RangeFinder: Voltage alert", MAV_SEVERITY.WARNING, "测距仪：电压告警"),
+                ("RangeFinder: IF signal saturation alert", MAV_SEVERITY.WARNING, "测距仪：中频信号饱和"),
+                ("RangeFinder: Altitude reading overflow alert", MAV_SEVERITY.WARNING, "测距仪：高度读数溢出"),
+                ("GPS 1: unable to configure band 0x0a", MAV_SEVERITY.WARNING, "GPS 1：无法配置频段 0x0a"));
+
+            VerifySensorSpeechGroup(0x040703ffu, "d9c5097c",
+                ("TFS20L: No response from sensor", MAV_SEVERITY.ERROR, "TFS20L：传感器无响应"),
+                ("Mag[1]: unhealthy", MAV_SEVERITY.ERROR, "磁力计[1]：状态异常"),
+                ("GPS 1: u-blox protocol too old for CFG-VALGET/VALSET", MAV_SEVERITY.WARNING,
+                    "GPS 1：u-blox 协议版本过旧，无法使用 CFG-VALGET/VALSET"),
+                ("GPS 1: CFG-VALDEL acknowledged, resetting module", MAV_SEVERITY.WARNING,
+                    "GPS 1：CFG-VALDEL 已获确认，正在重置模块"),
+                ("GPS 1: CFG-VALGET NACK for BBR, trying FLASH", MAV_SEVERITY.WARNING,
+                    "GPS 1：BBR 的 CFG-VALGET 返回 NACK，正在尝试 FLASH"),
+                ("GPS 1: CFG-VALGET NACK for FLASH, skipping reset check", MAV_SEVERITY.WARNING,
+                    "GPS 1：FLASH 的 CFG-VALGET 返回 NACK，跳过重置检查"),
+                ("GPS 1: VALSET NACK, falling back to single key setting", MAV_SEVERITY.WARNING,
+                    "GPS 1：VALSET 返回 NACK，改为逐键设置"),
+                ("GPS 1: Deleting all config and resetting", MAV_SEVERITY.WARNING, "GPS 1：正在删除全部配置并重置"),
+                ("FlowCal: failed to start", MAV_SEVERITY.CRITICAL, "光流校准：启动失败"),
+                ("VisOdom: reset", MAV_SEVERITY.WARNING, "视觉里程计：已重置"),
+                ("GPS 1: Found unexpected valget key 0x0000000a reset required", MAV_SEVERITY.WARNING,
+                    "GPS 1：发现非预期的 VALGET 键 0x0000000a，需要重置"),
+                ("RangeFinder: MCU Temperature alert", MAV_SEVERITY.WARNING, "测距仪：MCU 温度告警"),
+                ("RangeFinder: MCU Voltage alert", MAV_SEVERITY.WARNING, "测距仪：MCU 电压告警"),
+                ("RangeFinder: IF Temperature alert", MAV_SEVERITY.WARNING, "测距仪：中频电路温度告警"),
+                ("RangeFinder: IF Signal Saturation alert", MAV_SEVERITY.WARNING, "测距仪：中频信号饱和"),
+                ("RangeFinder: Software alert", MAV_SEVERITY.WARNING, "测距仪：软件告警"),
+                ("RangeFinder: Altitude Reading Overflow alert", MAV_SEVERITY.WARNING, "测距仪：高度读数溢出"),
+                ("Configure PRX2_MIN and PRX2_MAX", MAV_SEVERITY.CRITICAL, "请配置 PRX2_MIN 和 PRX2_MAX"));
+        }
+
+        private static void VerifySensorSpeechGroup(uint version, string hash,
+            params (string Raw, MAV_SEVERITY Severity, string Chinese)[] alerts)
+        {
+            foreach (var alert in alerts)
+                VerifyReviewedSpeech(version, hash, alert.Raw, alert.Severity, alert.Chinese);
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void ReviewedArduPilotSensorDiagnosticsRetainUnverifiedFallbackAndTheSeverityThreshold()
+        {
+            const string mcuAlert = "RangeFinder: MCU Temperature alert";
+            const string unreviewedAlert = "RangeFinder: Unlisted alert";
+            const string wrongCase = "RangeFinder: MCU temperature alert";
+            const string longText = "GPS 1: Found unexpected valget key 0x0000000a reset required";
             WithSpeech(speaker =>
             {
                 using (var replay = new Replay())
                 {
-                    if (raw == "EKF3 refusing set origin")
-                        replay.Prove(MAV_TYPE.QUADROTOR, 0x040507ffu, "2a3dc4b7");
-                    else
-                        replay.Prove(MAV_TYPE.QUADROTOR, 0x040603ffu, "92b0cd78");
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040603ffu, "92b0cd78");
+                    replay.Status(mcuAlert);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040703ffu, CopterHash);
+                    replay.Status(mcuAlert, MAV_SEVERITY.CRITICAL);
+                    replay.Status(unreviewedAlert);
+                    replay.Status(wrongCase);
+                    replay.Status(mcuAlert, MAV_SEVERITY.INFO);
+                    replay.Status(longText.Substring(0, 50), id: 2);
+                    replay.Status("Configure PRX2_MIN and PRX3_MAX", MAV_SEVERITY.CRITICAL);
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
+                    replay.Status(mcuAlert);
+                }
+
+                CollectionAssert.AreEqual(new[]
+                {
+                    mcuAlert, mcuAlert, unreviewedAlert, wrongCase, "Configure PRX2_MIN and PRX3_MAX", mcuAlert,
+                }, speaker.Accepted.ToArray());
+            });
+        }
+
+        private static void VerifyReviewedSpeech(uint version, string hash, string raw, MAV_SEVERITY severity, string chinese)
+        {
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, version, hash);
 
                     if (raw.Length >= 50)
                     {
@@ -220,15 +335,16 @@ namespace MissionPlannerTests.Utilities
                     var row = state.messages[state.messages.Count - 1];
                     Assert.AreEqual(raw, row.message);
                     Assert.AreEqual((byte)severity, row.severity);
-                    Assert.AreEqual(raw, state.messageHigh);
-                    Assert.AreEqual(raw, state.messageHighDisplay);
+                    string hud = raw.TrimEnd('\n');
+                    Assert.AreEqual(hud, state.messageHigh);
+                    Assert.AreEqual(hud, state.messageHighDisplay);
                     Assert.AreEqual(severity, state.messageHighSeverity);
                     Assert.AreEqual(chinese, replay.Receiver.MessagesDisplaySuffix(state.messages, row));
 
                     var method = typeof(CurrentState).GetMethod("SpeakHighMessageIfChanged",
                         BindingFlags.Instance | BindingFlags.NonPublic);
-                    Assert.AreEqual(raw, method.Invoke(state, new object[] { speaker, "" }));
-                    CollectionAssert.AreEqual(new[] { chinese }, speaker.Accepted.ToArray());
+                    Assert.AreEqual(hud, method.Invoke(state, new object[] { speaker, "" }));
+                    CollectionAssert.AreEqual(new[] { chinese }, speaker.Accepted.ToArray(), raw);
                 }
             });
         }
