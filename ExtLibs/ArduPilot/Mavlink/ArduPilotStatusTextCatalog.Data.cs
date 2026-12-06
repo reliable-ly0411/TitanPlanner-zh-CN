@@ -1410,6 +1410,11 @@ namespace MissionPlanner
             var builds484 = new[] { 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154, 161, 162, 163 };
             var builds485 = new[] { 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154, 161, 162, 163 };
             var builds486 = new[] { 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154, 161, 162, 163 };
+            var builds487 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154, 161, 162, 163 };
+            var builds488 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154, 161, 162, 163 };
+            var builds489 = new[] { 121, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163 };
+            var builds490 = new[] { 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154, 161, 162, 163 };
+            var builds491 = new[] { 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 161, 162, 163 };
             return new[]
             {
                 new[]
@@ -1511,8 +1516,8 @@ namespace MissionPlanner
                     new StatusRule("Arm:\\ Mode\\ does\\ not\\ allow\\ arming", "Arm: Mode does not allow arming", builds30),
                     new StatusRule("Arm:\\ Motor\\ Emergency\\ Stopped", "Arm: Motor Emergency Stopped", builds167),
                     new StatusRule("Arm:\\ Motor\\ Interlock\\ not\\ configured", "Arm: Motor Interlock not configured", builds333),
-                    new StatusRule("Arm:\\ Motors\\ Emergency\\ Stopped", "Arm: Motors Emergency Stopped", builds361),
-                    new StatusRule("Arm:\\ Must\\ assign\\ a\\ disarm\\ or\\ arm_toggle\\ button", "Arm: Must assign a disarm or arm_toggle button", builds33),
+                    new StatusRule("Arm:\\ Motors\\ Emergency\\ Stopped", "Arm: Motors Emergency Stopped", builds487),
+                    new StatusRule("Arm:\\ Must\\ assign\\ a\\ disarm\\ or\\ arm_toggle\\ button", "Arm: Must assign a disarm or arm_toggle button", builds461),
                     new StatusRule("Arm:\\ No\\ mission\\ loaded", "Arm: No mission loaded", builds34),
                     new StatusRule("Arm:\\ Non\\-zero\\ throttle", "Arm: Non-zero throttle", builds27),
                     new StatusRule("Arm:\\ Vehicle\\ too\\ far\\ from\\ EKF\\ origin", "Arm: Vehicle too far from EKF origin", builds28),
@@ -1541,8 +1546,8 @@ namespace MissionPlanner
                     new StatusRule("PreArm:\\ Mode\\ does\\ not\\ allow\\ arming", "PreArm: Mode does not allow arming", builds48),
                     new StatusRule("PreArm:\\ Motor\\ Emergency\\ Stopped", "PreArm: Motor Emergency Stopped", builds50),
                     new StatusRule("PreArm:\\ Motor\\ Interlock\\ not\\ configured", "PreArm: Motor Interlock not configured", builds333),
-                    new StatusRule("PreArm:\\ Motors\\ Emergency\\ Stopped", "PreArm: Motors Emergency Stopped", builds363),
-                    new StatusRule("PreArm:\\ Must\\ assign\\ a\\ disarm\\ or\\ arm_toggle\\ button", "PreArm: Must assign a disarm or arm_toggle button", builds52),
+                    new StatusRule("PreArm:\\ Motors\\ Emergency\\ Stopped", "PreArm: Motors Emergency Stopped", builds488),
+                    new StatusRule("PreArm:\\ Must\\ assign\\ a\\ disarm\\ or\\ arm_toggle\\ button", "PreArm: Must assign a disarm or arm_toggle button", builds489),
                     new StatusRule("PreArm:\\ No\\ mission\\ loaded", "PreArm: No mission loaded", builds53),
                     new StatusRule("PreArm:\\ Non\\-zero\\ throttle", "PreArm: Non-zero throttle", builds48),
                     new StatusRule("PreArm:\\ Quadplane:\\ check\\ motor\\ setup", "PreArm: Quadplane: check motor setup", builds48),
@@ -1606,11 +1611,11 @@ namespace MissionPlanner
                     new StatusRule("PreArm:\\ Compass\\ calibration\\ running", "PreArm: Compass calibration running", builds353),
                     new StatusRule("PreArm:\\ Compass\\ calibrated\\ requires\\ reboot", "PreArm: Compass calibrated requires reboot", builds353),
                     new StatusRule("PreArm:\\ IOMCU\\ is\\ unhealthy", "PreArm: IOMCU is unhealthy", builds353),
-                    new StatusRule("PreArm:\\ Disarm\\ Switch\\ on", "PreArm: Disarm Switch on", builds327),
+                    new StatusRule("PreArm:\\ Disarm\\ Switch\\ on", "PreArm: Disarm Switch on", builds437),
                     new StatusRule("Arm:\\ Compass\\ calibration\\ running", "Arm: Compass calibration running", builds382),
                     new StatusRule("Arm:\\ Compass\\ calibrated\\ requires\\ reboot", "Arm: Compass calibrated requires reboot", builds382),
                     new StatusRule("Arm:\\ IOMCU\\ is\\ unhealthy", "Arm: IOMCU is unhealthy", builds382),
-                    new StatusRule("Arm:\\ Disarm\\ Switch\\ on", "Arm: Disarm Switch on", builds382),
+                    new StatusRule("Arm:\\ Disarm\\ Switch\\ on", "Arm: Disarm Switch on", builds490),
                     new StatusRule("PreArm:\\ Failed\\ to\\ open\\ fence\\ storage", "PreArm: Failed to open fence storage", builds383),
                     new StatusRule("Arm:\\ Failed\\ to\\ open\\ fence\\ storage", "Arm: Failed to open fence storage", builds383),
                     new StatusRule("PreArm:\\ No\\ SD\\ card", "PreArm: No SD card", builds384),
@@ -1708,9 +1713,9 @@ namespace MissionPlanner
                     new StatusRule("Arm:\\ Mode\\ channel\\ and\\ RC((?:[1-9]|[12][0-9]|3[0-2]))_OPTION\\ conflict", "Arm: Mode channel and RC{0}_OPTION conflict", builds140),
                     new StatusRule("Arm:\\ RC((?:[1-9]|[12][0-9]|3[0-2]))_MAX\\ is\\ less\\ than\\ RC(\\1)_TRIM", "Arm: RC{0}_MAX is less than RC{1}_TRIM", builds140),
                     new StatusRule("Arm:\\ RC((?:[1-9]|[12][0-9]|3[0-2]))_MIN\\ is\\ greater\\ than\\ RC(\\1)_TRIM", "Arm: RC{0}_MIN is greater than RC{1}_TRIM", builds140),
-                    new StatusRule("Arm:\\ SERVO((?:[1-9]|[12][0-9]|3[0-2]))_MAX\\ is\\ less\\ than\\ SERVO(\\1)_TRIM", "Arm: SERVO{0}_MAX is less than SERVO{1}_TRIM", builds135),
-                    new StatusRule("Arm:\\ SERVO((?:[1-9]|[12][0-9]|3[0-2]))_MIN\\ is\\ greater\\ than\\ SERVO(\\1)_TRIM", "Arm: SERVO{0}_MIN is greater than SERVO{1}_TRIM", builds135),
-                    new StatusRule("Arm:\\ SERVO((?:[1-9]|[12][0-9]|3[0-2]))_FUNCTION=([0-9]{1,10})\\ on\\ disabled\\ channel", "Arm: SERVO{0}_FUNCTION={1} on disabled channel", builds135),
+                    new StatusRule("Arm:\\ SERVO((?:[1-9]|[12][0-9]|3[0-2]))_MAX\\ is\\ less\\ than\\ SERVO(\\1)_TRIM", "Arm: SERVO{0}_MAX is less than SERVO{1}_TRIM", builds466),
+                    new StatusRule("Arm:\\ SERVO((?:[1-9]|[12][0-9]|3[0-2]))_MIN\\ is\\ greater\\ than\\ SERVO(\\1)_TRIM", "Arm: SERVO{0}_MIN is greater than SERVO{1}_TRIM", builds466),
+                    new StatusRule("Arm:\\ SERVO((?:[1-9]|[12][0-9]|3[0-2]))_FUNCTION=([0-9]{1,10})\\ on\\ disabled\\ channel", "Arm: SERVO{0}_FUNCTION={1} on disabled channel", builds466),
                     new StatusRule("Arm:\\ Servo\\ voltage\\ to\\ low\\ \\(( {0,0}-?[0-9]{1,12}\\.[0-9]{2})v\\ <\\ ( {0,0}-?[0-9]{1,12}\\.[0-9]{2})v\\)", "Arm: Servo voltage to low ({0}v < {1}v)", builds171),
                     new StatusRule("Arm:\\ heater\\ temp\\ low\\ \\((-?[0-9]{1,12}\\.[0-9]{1})\\ <\\ (-?[0-9]{1,10})\\)", "Arm: heater temp low ({0} < {1})", builds140),
                     new StatusRule("PreArm:\\ Accels\\ calibrated\\ requires\\ reboot", "PreArm: Accels calibrated requires reboot", builds308),
@@ -1733,9 +1738,9 @@ namespace MissionPlanner
                     new StatusRule("PreArm:\\ RC((?:[1-9]|[12][0-9]|3[0-2]))_MIN\\ is\\ greater\\ than\\ RC(\\1)_TRIM", "PreArm: RC{0}_MIN is greater than RC{1}_TRIM", builds140),
                     new StatusRule("PreArm:\\ SERVO((?:[1-9]|[12][0-9]|3[0-2]))\\ maximum\\ is\\ less\\ than\\ trim", "PreArm: SERVO{0} maximum is less than trim", builds186),
                     new StatusRule("PreArm:\\ SERVO((?:[1-9]|[12][0-9]|3[0-2]))\\ minimum\\ is\\ greater\\ than\\ trim", "PreArm: SERVO{0} minimum is greater than trim", builds186),
-                    new StatusRule("PreArm:\\ SERVO((?:[1-9]|[12][0-9]|3[0-2]))_MAX\\ is\\ less\\ than\\ SERVO(\\1)_TRIM", "PreArm: SERVO{0}_MAX is less than SERVO{1}_TRIM", builds130),
-                    new StatusRule("PreArm:\\ SERVO((?:[1-9]|[12][0-9]|3[0-2]))_MIN\\ is\\ greater\\ than\\ SERVO(\\1)_TRIM", "PreArm: SERVO{0}_MIN is greater than SERVO{1}_TRIM", builds130),
-                    new StatusRule("PreArm:\\ SERVO((?:[1-9]|[12][0-9]|3[0-2]))_FUNCTION=([0-9]{1,10})\\ on\\ disabled\\ channel", "PreArm: SERVO{0}_FUNCTION={1} on disabled channel", builds149),
+                    new StatusRule("PreArm:\\ SERVO((?:[1-9]|[12][0-9]|3[0-2]))_MAX\\ is\\ less\\ than\\ SERVO(\\1)_TRIM", "PreArm: SERVO{0}_MAX is less than SERVO{1}_TRIM", builds467),
+                    new StatusRule("PreArm:\\ SERVO((?:[1-9]|[12][0-9]|3[0-2]))_MIN\\ is\\ greater\\ than\\ SERVO(\\1)_TRIM", "PreArm: SERVO{0}_MIN is greater than SERVO{1}_TRIM", builds467),
+                    new StatusRule("PreArm:\\ SERVO((?:[1-9]|[12][0-9]|3[0-2]))_FUNCTION=([0-9]{1,10})\\ on\\ disabled\\ channel", "PreArm: SERVO{0}_FUNCTION={1} on disabled channel", builds491),
                     new StatusRule("PreArm:\\ Servo\\ voltage\\ to\\ low\\ \\(( {0,0}-?[0-9]{1,12}\\.[0-9]{2})v\\ <\\ ( {0,0}-?[0-9]{1,12}\\.[0-9]{2})v\\)", "PreArm: Servo voltage to low ({0}v < {1}v)", builds171),
                     new StatusRule("PreArm:\\ check\\ proximity\\ sensor", "PreArm: check proximity sensor", builds187),
                     new StatusRule("PreArm:\\ heater\\ temp\\ low\\ \\((-?[0-9]{1,12}\\.[0-9]{1})\\ <\\ (-?[0-9]{1,10})\\)", "PreArm: heater temp low ({0} < {1})", builds140),
