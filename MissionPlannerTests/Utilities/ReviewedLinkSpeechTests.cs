@@ -340,6 +340,50 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void SystemDiagnosticSpeechKeepsTheErrorFlagAndInfoThreshold()
+        {
+            const string internalError = "Arm: Internal errors 0x1 l:65535 mapfailure";
+            const string mismatchedFlag = "Arm: Internal errors 0x1 l:7 flow_of_ctrl";
+            const string multipleFlags = "Arm: Internal errors 0x21 l:7 mapfailure,panic";
+            const string ioFault = "Arm: IOMCU is unhealthy";
+            const string ioBanner = "IOMCU: 410 2003 411fc231";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.FIXED_WING, 0x040701ffu, "dbe79216");
+                    replay.Status(internalError, MAV_SEVERITY.CRITICAL);
+                    replay.Status(mismatchedFlag, MAV_SEVERITY.CRITICAL);
+                    replay.Status(multipleFlags, MAV_SEVERITY.CRITICAL);
+                    replay.Status(ioFault, MAV_SEVERITY.CRITICAL);
+                    replay.Status(ioBanner, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(4, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "6";
+                    replay.Status(ioBanner, MAV_SEVERITY.INFO);
+                    replay.Status(ioBanner, MAV_SEVERITY.WARNING);
+                    replay.Status("PreArm: IOMCU is unhealthy", MAV_SEVERITY.CRITICAL);
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.AreEqual(internalError, rows[0].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.CRITICAL, rows[0].severity);
+                    Assert.AreEqual(ioBanner, rows[rows.Count - 2].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.WARNING, rows[rows.Count - 2].severity);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.FIXED_WING, 0x040701ffu, "dbe79217");
+                    replay.Status(ioFault, MAV_SEVERITY.CRITICAL);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    "解锁：内部错误（0x1，第 65535 行）：日志映射失败", mismatchedFlag, multipleFlags,
+                    "解锁：I/O 微控制器状态异常", "IOMCU：设备 ID 410，修订号 2003，CPU ID 411fc231",
+                    ioBanner, ioFault,
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void ReviewedArduPilotEstimatorAndImuSpeechPreservesRawTextAndQueue()
         {
             var cases = new (string Raw, MAV_SEVERITY Severity, string Chinese)[]
