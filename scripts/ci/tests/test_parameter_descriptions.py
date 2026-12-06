@@ -134,7 +134,8 @@ class ParameterCatalogTests(unittest.TestCase):
             'gps': {'GPS_COM_PORT2', *(f'GPS2_POS_{axis}' for axis in 'XYZ')},
             'ins': {f'INS{imu}_{field}' for imu in (4, 5) for field in ('USE', 'POS_X', 'POS_Y', 'POS_Z')},
             'read-only': {'STAT_RESET'},
-            'compass': {'COMPASS_CAL_FIT'},
+            'attitude': {'AHRS_ORIENTATION'},
+            'compass': {'COMPASS_CAL_FIT', *(f'COMPASS_ORIENT{s}' for s in ('', '2', '3'))},
         }
         original_records = {key: record for key, record in records.items()
                             if key not in added_keys and key not in after_fixture.get(group, ())}
@@ -245,8 +246,8 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(366622, len(descriptions))
-        self.assertEqual(26512, len({(f, p) for f, v, p in descriptions}))
+        self.assertEqual(366946, len(descriptions))
+        self.assertEqual(26532, len({(f, p) for f, v, p in descriptions}))
         new_readonly_scopes = {
             **{('Copter', f'4.1.{patch}'): 31 for patch in range(6)},
             **{('Plane', f'4.1.{patch}'): 28 for patch in range(2, 7)},
@@ -272,7 +273,7 @@ class ParameterCatalogTests(unittest.TestCase):
                 self.assertTrue(names <= {p for f, v, p in descriptions if (f, v) == (family, version)})
         self.assertIsNone(self.bundle.find("release[@family='Plane'][@version='4.3.6']"))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
-        self.assertEqual({'Copter': 5201, 'Plane': 5290, 'Rover': 5002, 'Sub': 4915, 'Tracker': 3162},
+        self.assertEqual({'Copter': 5205, 'Plane': 5294, 'Rover': 5006, 'Sub': 4919, 'Tracker': 3166},
                          descriptions_472)
         expected_serial = {f'SERIAL{port}_{field}' for port in (*range(7), 8, 9)
                            for field in ('PROTOCOL', 'BAUD')}
@@ -544,7 +545,7 @@ class ParameterCatalogTests(unittest.TestCase):
                                  [bit.get('code') for bit in records['INS_HNTCH_OPTS'].findall('bitmask/bit')])
 
     def test_attitude_and_ekf3_help_preserve_official_choices(self):
-        held = {'AHRS_ORIENTATION', 'AHRS_TRIM_Z', 'AHRS_CUSTOM_ROLL', 'AHRS_CUSTOM_PIT', 'AHRS_CUSTOM_YAW'}
+        held = {'AHRS_TRIM_Z', 'AHRS_CUSTOM_ROLL', 'AHRS_CUSTOM_PIT', 'AHRS_CUSTOM_YAW'}
         input_kinds = ('POSXY', 'POSZ', 'VELXY', 'VELZ', 'YAW')
         expected_sources = {f'EK3_SRC{group}_{kind}' for group in (1, 2, 3) for kind in input_kinds}
         reference = None
@@ -554,6 +555,10 @@ class ParameterCatalogTests(unittest.TestCase):
                 release = self.bundle.find(f"release[@family='{family}'][@version='{version}']")
                 records = {record.get('name'): record for record in release.iter('param')
                            if record.get('name').startswith(('AHRS_', 'EK3_SRC'))}
+                options = {option.get('code'): option.text for option in records['AHRS_ORIENTATION'].findall('values/value')}
+                self.assertEqual('Yaw293Pitch68Roll180', options['38'])
+                self.assertNotIn('41', options)
+                self.assertEqual('Custom 4.1 and older', options['100'])
                 records = self.original_review_records('attitude', release, records)
                 self.assertEqual(33, len(records))
                 self.assertTrue(held.isdisjoint(records))
@@ -569,13 +574,18 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_compass_help_keeps_device_ids_offsets_and_official_choices(self):
         held = {'COMPASS_DISBLMSK', 'COMPASS_LEARN'}
         held.update(f'COMPASS_CUS_{axis}' for axis in ('ROLL', 'PIT', 'YAW'))
-        held.update(f'COMPASS_ORIENT{suffix}' for suffix in ('', '2', '3'))
         reference = None
         scopes = {'Rover': ('4.7.2', '4.7.3'), 'Tracker': ('4.7.1', '4.7.2', '4.7.3')}
         for family, versions in scopes.items():
             for version in versions:
                 release = self.bundle.find(f"release[@family='{family}'][@version='{version}']")
                 records = {p.get('name'): p for p in release.iter('param') if p.get('name').startswith('COMPASS_')}
+                for suffix in ('', '2', '3'):
+                    options = {option.get('code'): option.text
+                               for option in records[f'COMPASS_ORIENT{suffix}'].findall('values/value')}
+                    self.assertEqual(46, len(options))
+                    self.assertEqual('Yaw293Pitch68Roll180', options['38'])
+                    self.assertNotIn('41', options)
                 records = self.original_review_records('compass', release, records)
                 self.assertEqual(78, len(records))
                 self.assertTrue(held.isdisjoint(records))
