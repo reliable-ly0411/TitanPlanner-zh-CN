@@ -7,3 +7,6 @@ MotorFrames/*.svg -text
 # Preserve the deterministic gzip stream across checkout platforms.
 localization/parameters/official-first-batch.xml.gz binary
 localization/parameters/px4-sd-logging.zh-CN.xml.gz binary
+
+# Keep replay metadata archives byte-exact across checkouts.
+ExtLibs/ArduPilot/Mavlink/ReplayMetadata/**/*.xz binary

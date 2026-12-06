@@ -100,4 +100,16 @@
     </None>
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="Mavlink/ReplayMetadata/Px4V115/General/*.xz"
+                      LogicalName="MissionPlanner.ArduPilot.Px4Replay.General.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Mavlink/ReplayMetadata/Px4V115/Type4/*.xz"
+                      LogicalName="MissionPlanner.ArduPilot.Px4Replay.Type4.%(Filename)%(Extension)" />
+    <None Update="Mavlink/ReplayMetadata/Px4V115/NOTICE.txt">
+      <TargetPath>PX4-v1.15.0-Events-NOTICE.txt</TargetPath>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>
