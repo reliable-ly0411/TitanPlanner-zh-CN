@@ -332228,6 +332228,30 @@
     <english>Enables airspeed use for automatic throttle modes and replaces control from THR_TRIM. Continues to display and log airspeed if set to 0. Uses airspeed for control if set to 1. Only uses airspeed when throttle = 0 if set to 2 (useful for gliders with airspeed sensors behind propellers).</english>
     <chinese>第 1 个空速传感器在共享空速库中的使用判定。0 表示不供依赖该判定的模块使用；1 表示允许使用，仍受传感器启用和库内禁用条件影响；2 还要求库读取的油门输出为零。该选项不直接停止传感器采集，显示和日志仍取决于固件相应功能。勘误：Tracker 的跟踪舵机输出为俯仰和偏航，原文所述自动油门与 THR_TRIM 不是该机型的跟踪控制路径。</chinese>
   </translation>
+  <translation family="Copter" parameter="AIS_LIST_MAX" field="Description" versions="4.7.1,4.7.2,4.7.3" englishSha256="7bbc67824db801f2acffec3c84d8cd65355be12f5bc78d00514c601a13543870" recordSha256="9547dd2bbf4907139cbef2cd9e460eedce4789e54b5504d05d595084cb7f323b">
+    <english>AIS list size of nearest vessels. Longer lists take longer to refresh with lower SRx_ADSB values.</english>
+    <chinese>AIS 船舶列表的扩容上限。列表不能继续扩容且有位置可比较时，较近的新船只可替换较远的条目。固件按顺序轮发有更新或需要重发的条目，每次最多发送一条。列表较长而发送速率较低时，轮发一遍通常需要更久。勘误：本版默认 MAVLink 遥测中，AIS_VESSEL 随 MAVx_ADSB 消息流调度；原文引用了旧的 SRx_ADSB 名称。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AIS_LIST_MAX" field="Description" versions="4.7.1,4.7.3" englishSha256="7bbc67824db801f2acffec3c84d8cd65355be12f5bc78d00514c601a13543870" recordSha256="9547dd2bbf4907139cbef2cd9e460eedce4789e54b5504d05d595084cb7f323b">
+    <english>AIS list size of nearest vessels. Longer lists take longer to refresh with lower SRx_ADSB values.</english>
+    <chinese>AIS 船舶列表的扩容上限。列表不能继续扩容且有位置可比较时，较近的新船只可替换较远的条目。固件按顺序轮发有更新或需要重发的条目，每次最多发送一条。列表较长而发送速率较低时，轮发一遍通常需要更久。勘误：本版默认 MAVLink 遥测中，AIS_VESSEL 随 MAVx_ADSB 消息流调度；原文引用了旧的 SRx_ADSB 名称。</chinese>
+  </translation>
+  <translation family="Sub" parameter="AIS_LIST_MAX" field="Description" versions="4.7.1,4.7.3" englishSha256="7bbc67824db801f2acffec3c84d8cd65355be12f5bc78d00514c601a13543870" recordSha256="9547dd2bbf4907139cbef2cd9e460eedce4789e54b5504d05d595084cb7f323b">
+    <english>AIS list size of nearest vessels. Longer lists take longer to refresh with lower SRx_ADSB values.</english>
+    <chinese>AIS 船舶列表的扩容上限。列表不能继续扩容且有位置可比较时，较近的新船只可替换较远的条目。固件按顺序轮发有更新或需要重发的条目，每次最多发送一条。列表较长而发送速率较低时，轮发一遍通常需要更久。勘误：本版默认 MAVLink 遥测中，AIS_VESSEL 随 MAVx_ADSB 消息流调度；原文引用了旧的 SRx_ADSB 名称。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="AIS_LIST_MAX" field="Description" versions="4.7.1,4.7.3" englishSha256="7bbc67824db801f2acffec3c84d8cd65355be12f5bc78d00514c601a13543870" recordSha256="9547dd2bbf4907139cbef2cd9e460eedce4789e54b5504d05d595084cb7f323b">
+    <english>AIS list size of nearest vessels. Longer lists take longer to refresh with lower SRx_ADSB values.</english>
+    <chinese>AIS 船舶列表的扩容上限。列表不能继续扩容且有位置可比较时，较近的新船只可替换较远的条目。固件按顺序轮发有更新或需要重发的条目，每次最多发送一条。列表较长而发送速率较低时，轮发一遍通常需要更久。勘误：本版默认 MAVLink 遥测中，AIS_VESSEL 随 MAVx_ADSB 消息流调度；原文引用了旧的 SRx_ADSB 名称。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AIS_LIST_MAX" field="Description" versions="4.7.1,4.7.3" englishSha256="7bbc67824db801f2acffec3c84d8cd65355be12f5bc78d00514c601a13543870" recordSha256="9547dd2bbf4907139cbef2cd9e460eedce4789e54b5504d05d595084cb7f323b">
+    <english>AIS list size of nearest vessels. Longer lists take longer to refresh with lower SRx_ADSB values.</english>
+    <chinese>AIS 船舶列表的扩容上限。列表不能继续扩容且有位置可比较时，较近的新船只可替换较远的条目。固件按顺序轮发有更新或需要重发的条目，每次最多发送一条。列表较长而发送速率较低时，轮发一遍通常需要更久。勘误：本版默认 MAVLink 遥测中，AIS_VESSEL 随 MAVx_ADSB 消息流调度；原文引用了旧的 SRx_ADSB 名称。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="AIS_LIST_MAX" field="Description" versions="4.5.7,4.6.3" englishSha256="7bbc67824db801f2acffec3c84d8cd65355be12f5bc78d00514c601a13543870" recordSha256="9547dd2bbf4907139cbef2cd9e460eedce4789e54b5504d05d595084cb7f323b">
+    <english>AIS list size of nearest vessels. Longer lists take longer to refresh with lower SRx_ADSB values.</english>
+    <chinese>AIS 船舶列表的扩容上限。列表不能继续扩容且有位置可比较时，较近的新船只可替换较远的条目。固件按顺序轮发有更新或需要重发的条目，每次最多发送一条。列表较长而发送速率较低时，轮发一遍通常需要更久。勘误：本版 Tracker 的默认遥测流未包含 AIS_VESSEL；源码保留该消息的单独发送路径。原文中的 SRx_ADSB 不适用于此构建的默认刷新。</chinese>
+  </translation>
   <translation family="Copter" parameter="BATT2_ARM_VOLT" field="Description" versions="4.0.8,4.1.6,4.2.4,4.3.8,4.4.4,4.5.7,4.6.3,4.7.3" englishSha256="ad07ae4ce831bf9d28ccd7a7c484858fa53d8b35ad32f4e15b946f4fde7e5aa6" recordSha256="c27b681a47207acf125405fd6a6b7171c0ee76ac200c313e676a8cf9275a0003">
     <english>Battery voltage level which is required to arm the aircraft. Set to 0 to allow arming at any voltage.</english>
     <chinese>达到此电池电压后才满足解锁的电压条件。设为 0 时跳过此项电压检查。</chinese>

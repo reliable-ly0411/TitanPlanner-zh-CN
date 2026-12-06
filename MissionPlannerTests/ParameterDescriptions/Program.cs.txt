@@ -2411,9 +2411,16 @@ internal static class Program
         var old = store.Bundled(Context("Plane", "4.6.3"));
         var modern = store.Bundled(Context("Plane", "4.7.3"));
         var table = catalog.Present(old, "AIS_LIST_MAX", true);
+        var modernTable = catalog.Present(modern, "AIS_LIST_MAX", true);
+        var tracker = store.Bundled(Context("Tracker", "4.6.3", "3fc7011a"));
+        var trackerTable = catalog.Present(tracker, "AIS_LIST_MAX", true);
         var timeout = catalog.Present(modern, "AIS_TIME_OUT", true);
         var logging = catalog.Present(modern, "AIS_LOGGING", true);
         Check(table.SearchText.Contains("SRx_ADSB 速率较低") &&
+              modernTable.SearchText.Contains("AIS_VESSEL 随 MAVx_ADSB 消息流调度") &&
+              trackerTable.SearchText.Contains("默认遥测流未包含 AIS_VESSEL") &&
+              modernTable.Options == catalog.Present(modern, "AIS_LIST_MAX", false).Options &&
+              trackerTable.Options == catalog.Present(tracker, "AIS_LIST_MAX", false).Options &&
               timeout.SearchText.Contains("会从 AIS 列表移除") &&
               logging.SearchText.Contains("日志记录选项位掩码") &&
               timeout.Units == catalog.Present(modern, "AIS_TIME_OUT", false).Units &&
@@ -2424,10 +2431,11 @@ internal static class Program
             var raw = File.ReadAllBytes(Path.Combine(sourceDirectory, "Plane-4.7.3.xml"));
             Check(ParameterDescriptionCatalog.Hash(raw) == modern.SourceSha256, "AIS fallback source identity");
             var full = ParameterDescriptionSnapshot.Parse(raw, modern.Context, false, modern.SourceSha256, modern.GitSha);
-            var held = catalog.Present(full, "AIS_LIST_MAX", true);
-            Check(held.Description.StartsWith("AIS list size of nearest vessels") &&
-                  held.Description.Contains("保留英文") && !held.Description.Contains("中文说明："),
-                  "the record with an obsolete stream key retains its original English");
+            var fullTable = catalog.Present(full, "AIS_LIST_MAX", true);
+            Check(fullTable.Description.StartsWith("AIS list size of nearest vessels", StringComparison.Ordinal) &&
+                  full.Find("AIS_LIST_MAX").Fingerprint == modern.Find("AIS_LIST_MAX").Fingerprint &&
+                  fullTable.Description == modernTable.Description && fullTable.Options == modernTable.Options,
+                  "the original official AIS record resolves the same correction as the embedded record");
         }
         Check(catalog.Chinese(modern.Context, "AIS_TIME_OUT", "Description", null,
                  modern.Find("AIS_TIME_OUT").English, out bool review,
@@ -5696,7 +5704,7 @@ internal static class Program
             ["Plane-4.4.1"] = 3417,
             ["Plane-4.4.2"] = 3417,
             ["Plane-4.4.3"] = 3417,
-            ["Rover-4.7.1"] = 4933,
+            ["Rover-4.7.1"] = 4934,
             ["Sub-4.0.0"] = 32,
             ["Sub-4.0.1"] = 32,
             ["Sub-4.0.2"] = 32,
@@ -5749,17 +5757,17 @@ internal static class Program
             ["Tracker-4.5.6"] = 2241,
             ["Copter-4.5.7"] = 4229,
             ["Copter-4.6.3"] = 4504,
-            ["Copter-4.7.1"] = 5206,
+            ["Copter-4.7.1"] = 5207,
             ["Plane-4.5.7"] = 4316,
             ["Plane-4.6.3"] = 4606,
-            ["Plane-4.7.1"] = 5289,
-            ["Sub-4.7.1"] = 4916,
+            ["Plane-4.7.1"] = 5290,
+            ["Sub-4.7.1"] = 4917,
             ["Rover-4.6.3"] = 4319,
-            ["Tracker-4.7.1"] = 3164,
-            ["Copter-4.7.2"] = 5206,
+            ["Tracker-4.7.1"] = 3165,
+            ["Copter-4.7.2"] = 5207,
             ["Plane-4.7.2"] = 5294,
-            ["Copter-4.7.3"] = 5236,
-            ["Plane-4.7.3"] = 5296,
+            ["Copter-4.7.3"] = 5237,
+            ["Plane-4.7.3"] = 5297,
             ["Copter-4.4.4"] = 3395,
             ["Copter-4.3.8"] = 3089,
             ["Copter-4.2.4"] = 2904,
@@ -5768,19 +5776,19 @@ internal static class Program
             ["Plane-4.3.8"] = 3164,
             ["Plane-4.1.7"] = 2894,
             ["Rover-4.7.2"] = 5006,
-            ["Rover-4.7.3"] = 5008,
+            ["Rover-4.7.3"] = 5009,
             ["Rover-4.5.7"] = 4043,
             ["Rover-4.4.0"] = 3213,
             ["Rover-4.2.3"] = 2707,
             ["Rover-4.1.5"] = 2609,
             ["Sub-4.7.2"] = 4919,
-            ["Sub-4.7.3"] = 4947,
+            ["Sub-4.7.3"] = 4948,
             ["Sub-4.1.2"] = 1662,
             ["Sub-4.0.3"] = 1307,
             ["Tracker-4.7.2"] = 3166,
-            ["Tracker-4.7.3"] = 3164,
-            ["Tracker-4.6.3"] = 2495,
-            ["Tracker-4.5.7"] = 2258
+            ["Tracker-4.7.3"] = 3165,
+            ["Tracker-4.6.3"] = 2496,
+            ["Tracker-4.5.7"] = 2259
         };
         Check(releases.Length == expectedCounts.Count, "pinned release subsets");
         await CheckReconstructed(allReleases.Where(r => (string)r.Attribute("sourceKind") == "reconstructed").ToArray(),
