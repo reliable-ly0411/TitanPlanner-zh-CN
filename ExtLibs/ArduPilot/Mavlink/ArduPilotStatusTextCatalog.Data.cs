@@ -1982,6 +1982,9 @@ namespace MissionPlanner
             var builds510 = new[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 163 };
             var builds511 = new[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 163 };
             var builds512 = new[] { 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 163 };
+            var builds513 = new[] { 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 163 };
+            var builds514 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 163 };
+            var builds515 = new[] { 163 };
             return new[]
             {
                 new[]
@@ -3213,10 +3216,10 @@ namespace MissionPlanner
                     new StatusRule("EKF2\\ refusing\\ set\\ origin", "EKF2 refusing set origin", builds434),
                     new StatusRule("Unable\\ to\\ start\\ landing\\ sequence", "Unable to start landing sequence", builds415),
                     new StatusRule("Unable\\ to\\ start\\ find\\ a\\ landing\\ abort\\ sequence", "Unable to start find a landing abort sequence", builds414),
-                    new StatusRule("Entering\\ DFU\\ mode", "Entering DFU mode", builds135),
+                    new StatusRule("Entering\\ DFU\\ mode", "Entering DFU mode", builds513),
                     new StatusRule("failed\\ to\\ initialize\\ MAVFTP", "failed to initialize MAVFTP", builds436),
                     new StatusRule("ERROR:\\ Won't\\ setup\\ signing\\ when\\ armed", "ERROR: Won't setup signing when armed", builds317),
-                    new StatusRule("ERROR:\\ Failed\\ to\\ save\\ signing\\ key", "ERROR: Failed to save signing key", builds317),
+                    new StatusRule("ERROR:\\ Failed\\ to\\ save\\ signing\\ key", "ERROR: Failed to save signing key", builds482),
                     new StatusRule("Signing\\ is\\ not\\ enabled\\ in\\ this\\ firmware", "Signing is not enabled in this firmware", builds308),
                     new StatusRule("AUTO\\ triggered\\ off", "AUTO triggered off", builds319),
                     new StatusRule("Triggered\\ AUTO\\ with\\ pin", "Triggered AUTO with pin", builds319),
@@ -3374,7 +3377,7 @@ namespace MissionPlanner
                     new StatusRule("RangeFinder:\\ Software\\ alert", "RangeFinder: Software alert", builds379),
                     new StatusRule("RangeFinder:\\ Altitude\\ Reading\\ Overflow\\ alert", "RangeFinder: Altitude Reading Overflow alert", builds379),
                     new StatusRule("Radio\\ Failsafe", "Radio Failsafe", builds395),
-                    new StatusRule("Param\\ write\\ denied\\ \\(([A-Z][A-Z0-9_]{0,15})\\)", "Param write denied ({0})", builds115),
+                    new StatusRule("Param\\ write\\ denied\\ \\(([A-Z][A-Z0-9_]{0,15})\\)", "Param write denied ({0})", builds480),
                     new StatusRule("GCS\\ Failsafe\\ On:\\ ACRO", "GCS Failsafe On: ACRO", builds198),
                     new StatusRule("GCS\\ Failsafe\\ On:\\ AUTO", "GCS Failsafe On: AUTO", builds198),
                     new StatusRule("GCS\\ Failsafe\\ On:\\ QRTL", "GCS Failsafe On: QRTL", builds198),
@@ -4440,7 +4443,7 @@ namespace MissionPlanner
                     new StatusRule("Battery\\ ([0-9]{1,10}):\\ OK", "Battery {0}: OK", builds307),
                     new StatusRule("unsupported\\ trim\\ rotation", "unsupported trim rotation", builds464),
                     new StatusRule("Trim\\ OK:\\ roll=(-?[0-9]{1,12}\\.[0-9]{2})\\ pitch=(-?[0-9]{1,12}\\.[0-9]{2})\\ yaw=(-?[0-9]{1,12}\\.[0-9]{2})", "Trim OK: roll={0} pitch={1} yaw={2}", builds465),
-                    new StatusRule("RangeFinder\\[([0-9]{1,10})\\]:\\ added\\ DroneCAN\\ node\\ ([0-9]{1,10})\\ addr\\ ([0-9]{1,10})", "RangeFinder[{0}]: added DroneCAN node {1} addr {2}", builds377),
+                    new StatusRule("RangeFinder\\[([0-9]{1,10})\\]:\\ added\\ DroneCAN\\ node\\ ([0-9]{1,10})\\ addr\\ ([0-9]{1,10})", "RangeFinder[{0}]: added DroneCAN node {1} addr {2}", builds514),
                     new StatusRule("Battery\\ ([0-9]{1,10}):\\ Node\\ change\\ from\\ (-?[0-9]{1,10})\\ to\\ (-?[0-9]{1,10})\\ for\\ Id\\ (-?[0-9]{1,10})", "Battery {0}: Node change from {1} to {2} for Id {3}", builds379),
                     new StatusRule("TFMiniPlus:\\ found\\ fw\\ version\\ ([0-9]{1,10})\\.([0-9]{1,10})\\.([0-9]{1,10})\\\n", "TFMiniPlus: found fw version {0}.{1}.{2}\n", builds152),
                     new StatusRule("TFMiniPlus:\\ Unable\\ to\\ set\\ configuration\\ register\\ ([0-9]{1,10})\\\n", "TFMiniPlus: Unable to set configuration register {0}\n", builds152),
@@ -5387,6 +5390,10 @@ namespace MissionPlanner
                     new StatusRule("GPS\\ ([12]):\\ Attempting\\ to\\ mount\\ disk", "GPS {0}: Attempting to mount disk", builds431),
                     new StatusRule("GPS\\ ([12]):\\ SBF\\ disk\\ is\\ full", "GPS {0}: SBF disk is full", builds431),
                     new StatusRule("GPS\\ ([12]):\\ SBF\\ is\\ not\\ currently\\ logging", "GPS {0}: SBF is not currently logging", builds431),
+                    new StatusRule("Battery\\ ([1-9]):\\ powering\\ ON", "Battery {0}: powering ON", builds515),
+                    new StatusRule("Battery\\ ([1-9]):\\ powering\\ OFF", "Battery {0}: powering OFF", builds515),
+                    new StatusRule("Battery\\ ([1-9]):\\ powering\\ ON\\ Retry", "Battery {0}: powering ON Retry", builds515),
+                    new StatusRule("Battery\\ ([1-9]):\\ powering\\ OFF\\ Retry", "Battery {0}: powering OFF Retry", builds515),
                 },
                 new[]
                 {

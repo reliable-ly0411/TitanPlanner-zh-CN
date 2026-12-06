@@ -1946,7 +1946,10 @@
     [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 163],
     [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 163],
     [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 163],
-    [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 163]
+    [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 163],
+    [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 163],
+    [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 163],
+    [163]
   ],
   "display_rules": [
     {"severity": 2, "format": "Arm: Safety Switch", "build_set": 291, "sources": ["ArduCopter/AP_Arming.cpp", "ArduCopter/AP_Arming_Copter.cpp"]},
@@ -2070,7 +2073,7 @@
     {"severity": 6, "format": "Gripper Released", "build_set": 252, "sources": ["libraries/AP_Mission/AP_Mission_Commands.cpp"]},
     {"severity": 6, "format": "Gripper Grabbed", "build_set": 252, "sources": ["libraries/AP_Mission/AP_Mission_Commands.cpp"]},
     {"severity": 3, "format": "Refusing DFU for secure firmware", "build_set": 135, "sources": ["libraries/GCS_MAVLink/GCS_Common.cpp"]},
-    {"severity": 4, "format": "Entering DFU mode", "build_set": 135, "sources": ["libraries/GCS_MAVLink/GCS_Common.cpp"]},
+    {"severity": 4, "format": "Entering DFU mode", "build_set": 513, "sources": ["libraries/GCS_MAVLink/GCS_Common.cpp"]},
     {"severity": 3, "format": "Bootloader not signed", "build_set": 135, "sources": ["libraries/GCS_MAVLink/GCS_Common.cpp"]},
     {"severity": 6, "format": "Passthru enabled", "build_set": 480, "sources": ["libraries/GCS_MAVLink/GCS_Common.cpp"]},
     {"severity": 6, "format": "Passthru disabled", "build_set": 480, "sources": ["libraries/GCS_MAVLink/GCS_Common.cpp"]},
@@ -2078,7 +2081,7 @@
     {"severity": 4, "format": "failed to initialize MAVFTP", "build_set": 436, "sources": ["libraries/GCS_MAVLink/GCS_FTP.cpp"]},
     {"severity": 6, "format": "FTP disabled", "build_set": 308, "sources": ["libraries/GCS_MAVLink/GCS_FTP.cpp"]},
     {"severity": 4, "format": "ERROR: Won't setup signing when armed", "build_set": 317, "sources": ["libraries/GCS_MAVLink/GCS_Signing.cpp"]},
-    {"severity": 4, "format": "ERROR: Failed to save signing key", "build_set": 317, "sources": ["libraries/GCS_MAVLink/GCS_Signing.cpp"]},
+    {"severity": 4, "format": "ERROR: Failed to save signing key", "build_set": 482, "sources": ["libraries/GCS_MAVLink/GCS_Signing.cpp"]},
     {"severity": 4, "format": "Signing is not enabled in this firmware", "build_set": 308, "sources": ["libraries/GCS_MAVLink/GCS_Signing.cpp"]},
     {"severity": 5, "format": "GoPro in Solo gimbal detected", "build_set": 318, "sources": ["libraries/GCS_MAVLink/MAVLink_routing.cpp"]},
     {"severity": 2, "format": "PreArm: EKF failsafe", "build_set": 319, "sources": ["Rover/AP_Arming.cpp", "Rover/AP_Arming_Rover.cpp"]},
@@ -2571,7 +2574,7 @@
     {"severity": 4, "format": "LTC2946: found monitor on bus %u", "build_set": 432, "sources": ["libraries/AP_BattMonitor/AP_BattMonitor_LTC2946.cpp"]},
     {"severity": 6, "format": "unsupported trim rotation", "build_set": 464, "sources": ["libraries/AP_InertialSensor/AP_InertialSensor.cpp"]},
     {"severity": 6, "format": "Trim OK: roll=%.2f pitch=%.2f yaw=%.2f", "build_set": 465, "sources": ["libraries/AP_InertialSensor/AP_InertialSensor.cpp"]},
-    {"severity": 6, "format": "RangeFinder[%u]: added DroneCAN node %u addr %u", "build_set": 377, "sources": ["libraries/AP_RangeFinder/AP_RangeFinder_DroneCAN.cpp"]},
+    {"severity": 6, "format": "RangeFinder[%u]: added DroneCAN node %u addr %u", "build_set": 514, "sources": ["libraries/AP_RangeFinder/AP_RangeFinder_DroneCAN.cpp"]},
     {"severity": 4, "format": "RangeFinder: Temperature alert", "build_set": 378, "sources": ["libraries/AP_RangeFinder/AP_RangeFinder_Ainstein_LR_D1.cpp"]},
     {"severity": 4, "format": "RangeFinder: Voltage alert", "build_set": 378, "sources": ["libraries/AP_RangeFinder/AP_RangeFinder_Ainstein_LR_D1.cpp"]},
     {"severity": 4, "format": "RangeFinder: IF signal saturation alert", "build_set": 378, "sources": ["libraries/AP_RangeFinder/AP_RangeFinder_Ainstein_LR_D1.cpp"]},
@@ -3232,7 +3235,7 @@
     {"severity": 6, "format": "GPS %u: u-blox time pulse settings configuration 0x%02x", "build_set": 436, "sources": ["libraries/AP_GPS/AP_GPS_UBLOX.cpp"]},
     {"severity": 6, "format": "GPS %u: u-blox velned rate configuration 0x%02x", "build_set": 482, "sources": ["libraries/AP_GPS/AP_GPS_UBLOX.cpp"]},
     {"severity": 6, "format": "GPS %u: u-blox version configuration 0x%02x", "build_set": 482, "sources": ["libraries/AP_GPS/AP_GPS_UBLOX.cpp"]},
-    {"severity": 4, "format": "Param write denied (%s)", "build_set": 115, "sources": ["libraries/GCS_MAVLink/GCS_Param.cpp"], "fields": ["parameter"]},
+    {"severity": 4, "format": "Param write denied (%s)", "build_set": 480, "sources": ["libraries/GCS_MAVLink/GCS_Param.cpp"], "fields": ["parameter"]},
     {"severity": 2, "format": "EKF Failsafe: changed to Altitude Hold Mode", "build_set": 292, "sources": ["ArduCopter/ekf_check.cpp"]},
     {"severity": 2, "format": "EKF Failsafe: changed to Land Mode", "build_set": 292, "sources": ["ArduCopter/ekf_check.cpp"]},
     {"severity": 6, "format": "Flight mode = ACRO", "build_set": 58, "sources": ["ArduPlane/events.cpp"]},
@@ -5374,6 +5377,10 @@
     {"severity": 6, "format": "GPS %d: SBF disk is not mounted", "build_set": 431, "sources": ["libraries/AP_GPS/AP_GPS_SBF.cpp"], "fields": ["gps_receiver"]},
     {"severity": 6, "format": "GPS %d: Attempting to mount disk", "build_set": 431, "sources": ["libraries/AP_GPS/AP_GPS_SBF.cpp"], "fields": ["gps_receiver"]},
     {"severity": 6, "format": "GPS %d: SBF disk is full", "build_set": 431, "sources": ["libraries/AP_GPS/AP_GPS_SBF.cpp"], "fields": ["gps_receiver"]},
-    {"severity": 6, "format": "GPS %d: SBF is not currently logging", "build_set": 431, "sources": ["libraries/AP_GPS/AP_GPS_SBF.cpp"], "fields": ["gps_receiver"]}
+    {"severity": 6, "format": "GPS %d: SBF is not currently logging", "build_set": 431, "sources": ["libraries/AP_GPS/AP_GPS_SBF.cpp"], "fields": ["gps_receiver"]},
+    {"severity": 6, "format": "Battery %u: powering ON", "build_set": 515, "sources": ["libraries/AP_BattMonitor/AP_BattMonitor_DroneCAN.cpp", "libraries/AP_BattMonitor/AP_BattMonitor_UAVCAN.cpp"], "fields": ["battery"]},
+    {"severity": 6, "format": "Battery %u: powering OFF", "build_set": 515, "sources": ["libraries/AP_BattMonitor/AP_BattMonitor_DroneCAN.cpp", "libraries/AP_BattMonitor/AP_BattMonitor_UAVCAN.cpp"], "fields": ["battery"]},
+    {"severity": 6, "format": "Battery %u: powering ON Retry", "build_set": 515, "sources": ["libraries/AP_BattMonitor/AP_BattMonitor_DroneCAN.cpp", "libraries/AP_BattMonitor/AP_BattMonitor_UAVCAN.cpp"], "fields": ["battery"]},
+    {"severity": 6, "format": "Battery %u: powering OFF Retry", "build_set": 515, "sources": ["libraries/AP_BattMonitor/AP_BattMonitor_DroneCAN.cpp", "libraries/AP_BattMonitor/AP_BattMonitor_UAVCAN.cpp"], "fields": ["battery"]}
   ]
 }
