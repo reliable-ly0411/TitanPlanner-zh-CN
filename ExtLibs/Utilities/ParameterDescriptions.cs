@@ -244,12 +244,15 @@ namespace MissionPlanner.Utilities
                 var p = nodes[0];
                 // Some official files contain several backend/frame definitions with the same name.
                 // Preserve their text/ranges and do not bless the first definition with a Chinese explanation.
-                var ambiguous = nodes.Select(DefinitionSignature).Distinct(StringComparer.Ordinal).Count() > 1;
+                // Ambiguity and the record fingerprint use the same complete signatures.
+                // Materialize them once; a signature includes every field and ordered choice.
+                var signatures = nodes.Select(DefinitionSignature).Distinct(StringComparer.Ordinal).ToArray();
+                var ambiguous = signatures.Length > 1;
                 Func<string, string> field = key => string.Join(" / ", nodes.Select(n => n.Elements("field").FirstOrDefault(f => (string)f.Attribute("name") == key)?.Value ?? "").Where(s => s.Length > 0).Distinct(StringComparer.Ordinal));
                 records[definition.Key] = new ParameterDescriptionRecord
                 {
                     Name = definition.Key, Ambiguous = ambiguous,
-                    Fingerprint = ParameterDescriptionCatalog.Hash(Encoding.UTF8.GetBytes(string.Join("\u001d", nodes.Select(DefinitionSignature).Distinct(StringComparer.Ordinal).OrderBy(s => s, StringComparer.Ordinal)))),
+                    Fingerprint = ParameterDescriptionCatalog.Hash(Encoding.UTF8.GetBytes(string.Join("\u001d", signatures.OrderBy(s => s, StringComparer.Ordinal)))),
                     English = string.Join("\n\n", nodes.Select(n => (string)n.Attribute("documentation") ?? "").Distinct(StringComparer.Ordinal)),
                     Units = field("Units"), Range = field("Range"),
                     Values = Choices(nodes.SelectMany(n => n.Elements("values").Elements("value"))),
