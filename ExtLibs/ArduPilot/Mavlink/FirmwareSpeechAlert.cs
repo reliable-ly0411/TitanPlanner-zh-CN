@@ -126,7 +126,7 @@ namespace MissionPlanner
             lock (gate)
             {
                 if (!systems.TryGetValue(sysid, out var proof) || !IsConsistent(proof)) return null;
-                return ArduPilotStatusTextCatalog.TranslateReviewedLinkSpeech(proof.Autopilot, proof.Vehicle,
+                return ArduPilotStatusTextCatalog.TranslateReviewedDisplaySpeech(proof.Autopilot, proof.Vehicle,
                     proof.FlightVersion, proof.FlightHash, severity, completeRawText);
             }
         }
