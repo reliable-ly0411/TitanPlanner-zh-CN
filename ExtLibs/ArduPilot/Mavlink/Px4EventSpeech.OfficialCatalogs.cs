@@ -65,6 +65,7 @@ namespace MissionPlanner
             (0x8e0ecbd1, 0xa5ede7f1),
             (0x92191986, 0xa5ede7f1),
             (0x96b37f97, 0xcd537f73),
+            (0xa2bc80b2, 0xe43faa0b),
             (0x99dac069, 0xe43faa0b),
             (0x9c33fc23, 0xe43faa0b),
             (0xa1dd1c1f, 0xd4ee13ef),
