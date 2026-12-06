@@ -332364,6 +332364,14 @@
     <english>Velocity (horizontal) feed forward gain.  Converts the difference between desired velocity to a target acceleration</english>
     <chinese>Rover 水平速度控制器的前馈增益。目标水平速度向量与该增益相乘，得到总目标加速度中的前馈分量。勘误：原文将前馈写成基于速度差；速度误差用于反馈项，前馈使用目标速度。</chinese>
   </translation>
+  <translation family="Copter" parameter="H_RSC_THRCRV_100" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7,4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="55f5ba215feca0472ceae9b7d11d578a34e4f1dc175283673e53042c1e2d8a40" recordSha256="800250d23b65ef1b8c7ecad1417d8123eb3961cf4134f689d4f68391446bd03a">
+    <english>Sets the throttle output (HeliRSC servo) in percent for the throttle curve at the minimum collective pitch position. The 100 percent collective is defined by H_COL_MAX.  Example: if the setup has -2 degree to +10 degree collective pitch setup, this setting would correspond to +10 degree of pitch.</english>
+    <chinese>直升机旋翼转速控制器油门曲线的末端值。该值表示总距行程达 100% 时的油门输出百分比，端点对应 H_COL_MAX。原例中总距角从 −2° 到 +10°，本点对应 +10°。勘误：原文把这一端点写成最小总距，实际是曲线的最大总距端。</chinese>
+  </translation>
+  <translation family="Plane" parameter="STEER2SRV_IMAX" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.5.7,4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="d9fc6913e448931a2df8691fb0f46ed4c78a09ee0ba45db4e86c95592066589a" recordSha256="d3d01840e9dc55f2cf69224aa31a3d187347979c503dea2a4f0898a02535bf6b">
+    <english>This limits the number of degrees of steering in centi-degrees over which the integrator will operate. At the default setting of 1500 centi-degrees, the integrator will be limited to +- 15 degrees of servo travel. The maximum servo deflection is +- 45 centi-degrees, so the default value represents a 1/3rd of the total control throw which is adequate unless the vehicle is severely out of trim.</english>
+    <chinese>地面转向控制器的积分输出限幅，单位为厘度。默认 1500 厘度相当于积分项限制在 ±15° 的舵机指令等效角范围内。勘误：原文的最大输出单位写错；控制器名义满幅为 ±4500 厘度（±45°），也可能按车速缩小。默认上限为名义满幅的三分之一；这里的等效指令角不代表实物舵机的实测转角。</chinese>
+  </translation>
   <translation family="Copter" parameter="BATT2_ARM_VOLT" field="Description" versions="4.0.8,4.1.6,4.2.4,4.3.8,4.4.4,4.5.7,4.6.3,4.7.3" englishSha256="ad07ae4ce831bf9d28ccd7a7c484858fa53d8b35ad32f4e15b946f4fde7e5aa6" recordSha256="c27b681a47207acf125405fd6a6b7171c0ee76ac200c313e676a8cf9275a0003">
     <english>Battery voltage level which is required to arm the aircraft. Set to 0 to allow arming at any voltage.</english>
     <chinese>达到此电池电压后才满足解锁的电压条件。设为 0 时跳过此项电压检查。</chinese>
