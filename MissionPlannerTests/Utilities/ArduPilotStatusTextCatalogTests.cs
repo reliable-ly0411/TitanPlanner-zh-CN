@@ -82,6 +82,38 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void RoverTorqeedoSpeechPreservesTheOriginalFaultCodeAndStatusLevel()
+        {
+            foreach (var (version, hash) in new[]
+            {
+                (0x040400ffu, "9279df61"), (0x040603ffu, "3fc7011a"), (0x040703ffu, "d9c5097c"),
+            })
+            {
+                string Speak(string text, Severity level = Severity.CRITICAL) =>
+                    Translate(Vehicle.SURFACE_BOAT, version, hash, level, text);
+
+                Assert.AreEqual("Torqeedo：电压过低", Speak("Torqeedo: low voltage"));
+                Assert.AreEqual("Torqeedo：错误 42，充电电压异常", Speak("Torqeedo: err:42 charge voltage bad"));
+                Assert.AreEqual("Torqeedo：错误代码 251", Speak("Torqeedo: err:251"));
+                Assert.IsNull(Speak("Torqeedo: err:256"));
+                Assert.IsNull(Speak("Torqeedo: err:0"));
+                Assert.IsNull(Speak("Torqeedo: err:42"));
+                Assert.IsNull(Speak("Torqeedo: err:41 charge voltage bad!"));
+                Assert.IsNull(Speak("Torqeedo: low voltage", Severity.WARNING));
+                Assert.AreEqual("Torqeedo：故障已解除", Speak("Torqeedo: OK", Severity.INFO));
+                Assert.IsNull(Speak("Torqeedo: OK"));
+                Assert.IsNotNull(Speak("Arm: Torqeedo: not healthy"));
+                Assert.AreEqual(version < 0x04060000,
+                    Speak("Arm: Torqeedo: not initialised") != null);
+            }
+
+            Assert.IsNull(Translate(Vehicle.QUADROTOR, 0x040703ffu, "d9c5097c",
+                Severity.CRITICAL, "Torqeedo: low voltage"));
+            Assert.IsNull(Translate(Vehicle.SURFACE_BOAT, 0x040703ffu, "00000000",
+                Severity.CRITICAL, "Torqeedo: low voltage"));
+        }
+
+        [TestMethod]
         public void ArduPilotWildcardsPreserveValuesAndValidateTheWireShape()
         {
             const uint latest = 0x040703ff;
