@@ -1084,6 +1084,7 @@ namespace MissionPlanner
             var builds459 = new[] { 117, 118, 119, 120, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 161, 162, 163 };
             var builds460 = new[] { 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 161, 162, 163 };
             var builds461 = new[] { 124, 125, 126, 127, 128, 129, 161, 162, 163 };
+            var builds462 = new[] { 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 161, 162, 163 };
             return new[]
             {
                 new[]
@@ -3343,12 +3344,12 @@ namespace MissionPlanner
                     new StatusRule("Beginning\\ INS\\ calibration\\.\\ Do\\ not\\ move\\ vehicle", "Beginning INS calibration. Do not move vehicle", builds319),
                     new StatusRule("Disarm\\ before\\ calibration\\.", "Disarm before calibration.", builds459),
                     new StatusRule("\\#CompassMot\\ calibration\\ not\\ supported", "#CompassMot calibration not supported", builds459),
-                    new StatusRule("Video\\ Toggle:\\ Source\\ 2", "Video Toggle: Source 2", builds74),
-                    new StatusRule("Video\\ Toggle:\\ Source\\ 1", "Video Toggle: Source 1", builds74),
-                    new StatusRule("\\#Input\\ Hold\\ Set", "#Input Hold Set", builds74),
-                    new StatusRule("\\#Input\\ Hold\\ Disabled", "#Input Hold Disabled", builds74),
-                    new StatusRule("\\#Attitude\\ Control", "#Attitude Control", builds73),
-                    new StatusRule("\\#Movement\\ Control", "#Movement Control", builds73),
+                    new StatusRule("Video\\ Toggle:\\ Source\\ 2", "Video Toggle: Source 2", builds459),
+                    new StatusRule("Video\\ Toggle:\\ Source\\ 1", "Video Toggle: Source 1", builds459),
+                    new StatusRule("\\#Input\\ Hold\\ Set", "#Input Hold Set", builds459),
+                    new StatusRule("\\#Input\\ Hold\\ Disabled", "#Input Hold Disabled", builds459),
+                    new StatusRule("\\#Attitude\\ Control", "#Attitude Control", builds462),
+                    new StatusRule("\\#Movement\\ Control", "#Movement Control", builds462),
                     new StatusRule("Bad\\ thrust\\ read,\\ trying\\ to\\ push\\ the\\ other\\ way\\.\\.\\.", "Bad thrust read, trying to push the other way...", builds74),
                     new StatusRule("waiting\\ for\\ a\\ rangefinder\\ reading", "waiting for a rangefinder reading", builds460),
                     new StatusRule("Above\\ TKOFF\\ alt\\ \\-\\ loitering", "Above TKOFF alt - loitering", builds328),
