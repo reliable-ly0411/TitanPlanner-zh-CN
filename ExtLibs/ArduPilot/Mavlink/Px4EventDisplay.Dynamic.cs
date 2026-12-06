@@ -10,7 +10,7 @@ namespace MissionPlanner
     {
         private enum DynamicArgument
         {
-            Raw, ArmReason, BatteryAction, BatteryFault, EscFault, FailsafeAction, FailsafeCause,
+            Raw, ArmReason, BatteryAction, BatteryFault, BatteryMode, EscFault, FailsafeAction, FailsafeCause,
             NavigationMode, SensorFlags, SensorType
         }
 
@@ -282,7 +282,9 @@ namespace MissionPlanner
         {
             [DynamicArgument.ArmReason] = new HashSet<string>(StringComparer.Ordinal)
             {
+                "RC",
                 "RC (button)",
+                "RC (switch)",
                 "RC button",
                 "RC switch",
                 "Stick gesture",
@@ -312,12 +314,19 @@ namespace MissionPlanner
                 "Battery firmware is not compatible with current autopilot firmware",
                 "Battery has deep discharged",
                 "Battery has reached a critical temperature which can result in a critical failure",
+                "Battery is over-heating",
                 "Battery model is not supported by the system",
                 "Battery reported an hardware problem",
                 "Battery reported over-current",
                 "Battery temperature is below operating range",
                 "One or more battery cells have failed",
+                "Vehicle voltage is not compatible with battery one",
                 "Voltage mismatch, use equally charged batteries",
+            },
+            [DynamicArgument.BatteryMode] = new HashSet<string>(StringComparer.Ordinal)
+            {
+                "auto discharging towards storage level",
+                "hot-swap",
             },
             [DynamicArgument.EscFault] = new HashSet<string>(StringComparer.Ordinal)
             {

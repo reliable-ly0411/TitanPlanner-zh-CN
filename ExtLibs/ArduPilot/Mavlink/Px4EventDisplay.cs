@@ -717,6 +717,15 @@ namespace MissionPlanner
             if (!modernReview && !IsEarlierReviewedEvent(identity, id, severity))
                 return null;
 
+            if (!modernReview)
+            {
+                if (EarlierLiteralReviews.TryGetValue(id, out var literal) && entry.group == literal.Group &&
+                    entry.name == literal.Name && entry.message == literal.Key)
+                    return () => Localize(literal.Key);
+                if (EarlierDynamicReviews.TryGetValue(id, out var olderDynamic))
+                    return CreateDynamicSuffix(olderDynamic, severity, entry);
+            }
+
             bool catalog118 = modernReview && catalogReview == CatalogReview.V118;
             if (catalog118 && DynamicRevisions118.TryGetValue(id, out var revisedDynamic))
                 return CreateDynamicSuffix(revisedDynamic, severity, entry);
