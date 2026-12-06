@@ -81,13 +81,19 @@ namespace MissionPlanner
 
         private static string Px4AirspeedSpeechText(MAVLink.MAV_TYPE vehicle, uint tag, string raw, byte severity)
         {
+            if (!IsPx4AirspeedSpeechVehicle(vehicle))
+                return null;
+
+            if (severity == (byte)MAVLink.MAV_SEVERITY.INFO && raw == "Airspeed estimation invalid\t")
+                return ReviewedLiteral(raw);
+
             if (severity != Px4SpeechCritical ||
                 (raw != "Preflight Fail: Airspeed invalid" &&
                  raw != "Preflight Fail: Airspeed selector module down" &&
                  raw != (tag < 0x011100 ? Px4LegacyAirspeedTooHigh : Px4AirspeedTooHigh)))
                 return null;
 
-            return IsPx4AirspeedSpeechVehicle(vehicle) ? ReviewedLiteral(raw) : null;
+            return ReviewedLiteral(raw);
         }
 
         // EstimatorChecks::checkEstimatorStatus chooses a finite reason and then
