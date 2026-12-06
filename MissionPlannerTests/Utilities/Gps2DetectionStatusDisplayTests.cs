@@ -1294,7 +1294,7 @@ namespace MissionPlannerTests.Utilities
                 (overspeed, 2, 1, null),
                 (overspeed, 4, 42, null),
             };
-            CheckDisplayPlayback(heli, 0x040400ff, "502702df", early);
+            CheckDisplayPlayback(heli, 0x040400ff, "502702df", early, expectedSpeechNotices: new[] { ("Autorotation Stopped", (byte)2), (overspeed, (byte)4) });
 
             (string Raw, byte Severity, byte Component, string Display)[] current =
             {
@@ -1304,10 +1304,11 @@ namespace MissionPlannerTests.Utilities
                 ("Runup Complete", 5, 1, "旋翼升速完成"),
                 (oldFeedForward, 6, 1, null),
             };
-            CheckDisplayPlayback(heli, 0x040702ff, "fb773567", current);
-            CheckDisplayPlayback(heli, 0x040703ff, "7881f752", current);
-            CheckDisplayPlayback(heli, 0x04080000, "fe7540b4", current);
-            CheckDisplayPlayback(heli, 0x04080000, "373b86e8", current);
+            var rotorSpeech = new[] { (overspeed, (byte)4) };
+            CheckDisplayPlayback(heli, 0x040702ff, "fb773567", current, expectedSpeechNotices: rotorSpeech);
+            CheckDisplayPlayback(heli, 0x040703ff, "7881f752", current, expectedSpeechNotices: rotorSpeech);
+            CheckDisplayPlayback(heli, 0x04080000, "fe7540b4", current, expectedSpeechNotices: rotorSpeech);
+            CheckDisplayPlayback(heli, 0x04080000, "373b86e8", current, expectedSpeechNotices: rotorSpeech);
             CheckDisplayPlayback(heli, 0x04080000, "fe7540b4", new[]
             {
                 ("AROT: Entry Phase", (byte)6, (byte)1, "自转降落：进入阶段"),
@@ -1315,7 +1316,10 @@ namespace MissionPlannerTests.Utilities
                 ("Arm: Motors: H_RSC_AROT_RUNUP must be > H_RSC_AROT_RAMP",
                     (byte)2, (byte)1, "解锁：电机：H_RSC_AROT_RUNUP 必须大于 H_RSC_AROT_RAMP"),
                 ("Motor Test: Disabled on heli", (byte)2, (byte)1, "电机测试：直升机不支持此功能"),
-            }, expectedSpeechNotices: new[] { ("Arm: Motors: H_RSC_AROT_RUNUP must be > H_RSC_AROT_RAMP", (byte)2) });
+            }, expectedSpeechNotices: new[] {
+                ("Arm: Motors: H_RSC_AROT_RUNUP must be > H_RSC_AROT_RAMP", (byte)2),
+                ("Motor Test: Disabled on heli", (byte)2),
+            });
 
             var untranslated = new[] { (overspeed, (byte)4, (byte)1, (string)null) };
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "7881f752", untranslated);
@@ -1663,7 +1667,12 @@ namespace MissionPlannerTests.Utilities
             foreach (var build in builds)
             {
                 var cases = build.BothSequences ? messages : messages.Take(2).ToArray();
-                CheckDisplayPlayback(build.Vehicle, build.Version, build.Hash, cases);
+                // The Copter native route starts a landing. The abort sender is reached by Plane.
+                var speech = build.Vehicle == MAVLink.MAV_TYPE.QUADROTOR && build.Hash == "3fc7011a" ||
+                    build.Vehicle == MAVLink.MAV_TYPE.HELICOPTER
+                    ? new[] { ("Unable to start landing sequence", (byte)MAVLink.MAV_SEVERITY.WARNING) }
+                    : Array.Empty<(string, byte)>();
+                CheckDisplayPlayback(build.Vehicle, build.Version, build.Hash, cases, expectedSpeechNotices: speech);
             }
 
             var notice = messages[0];
@@ -1786,7 +1795,7 @@ namespace MissionPlannerTests.Utilities
                 ("VTOL position1 v=24.5 d=120000.5 h=45000.2 dc=22.1", (byte)6, (byte)1, (string)null),
                 ("Pullup level roll bad r=-45.0 p=30.0", (byte)1, (byte)1,
                     "拉起改平时横滚异常：横滚 -45.0°，俯仰 30.0°"),
-            });
+            }, expectedSpeechNotices: new[] { ("Pullup level roll bad r=-45.0 p=30.0", (byte)1) });
         });
 
         [TestMethod]
@@ -1841,7 +1850,7 @@ namespace MissionPlannerTests.Utilities
                 ("Tmode: load_test on", (byte)6, (byte)1, (string)null),
                 ("Tmode: trim 1 2 3 4", (byte)3, (byte)1, "Tmode：微调值 1 2 3 4"),
                 ("Tmode: trim 1 2 3", (byte)3, (byte)1, (string)null),
-            });
+            }, expectedSpeechNotices: new[] { ("Tmode: trim 1 2 3 4", (byte)3) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", new[]
             {
                 ("Tmode: WiFi reset", (byte)6, (byte)1, (string)null),
@@ -1872,7 +1881,7 @@ namespace MissionPlannerTests.Utilities
             {
                 ("Short Failsafe Cleared", (byte)4, (byte)1, "短时失效保护已解除"),
                 ("Short Failsafe Cleared", (byte)6, (byte)1, (string)null),
-            });
+            }, expectedSpeechNotices: new[] { ("Short Failsafe Cleared", (byte)4) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040000ff, "49693540", new[]
             {
                 ("GCS Failsafe - Continuing Auto Mode", (byte)4, (byte)1, "地面站失效保护：继续 AUTO 模式"),
@@ -1956,7 +1965,7 @@ namespace MissionPlannerTests.Utilities
                 // QuadPlane uses the same AC_AutoTune message and can advertise FIXED_WING.
                 ("AutoTune: Paused: Pilot Override Active", (byte)6, (byte)1, "AutoTune：飞手接管，已暂停"),
                 ("AutoTune: Paused: Pilot Override Active", (byte)4, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Landing gear was not deployed", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
             {
                 ("AutoTune: Paused: Pilot Override Active", (byte)6, (byte)1, (string)null),
@@ -2094,7 +2103,7 @@ namespace MissionPlannerTests.Utilities
                 ("VisOdom: reset", (byte)4, (byte)1, "视觉里程计：已重置"),
                 ("Scripting: failed to start", (byte)4, (byte)1, null),
                 ("Scripting: file execution failed", (byte)3, (byte)1, null),
-            }, expectedSpeechNotices: new[] { ("Restored watchdog attitude -4 3 90", (byte)6) });
+            }, expectedSpeechNotices: new[] { ("Restored watchdog attitude -4 3 90", (byte)6), ("Scripting: failed to start", (byte)3) });
         });
 
         [TestMethod]
@@ -2187,7 +2196,7 @@ namespace MissionPlannerTests.Utilities
             {
                 ("PrecLand: Target Lost", (byte)2, (byte)1, "精确着陆：目标丢失"),
                 ("PrecLand: Target Found", (byte)6, (byte)1, "精确着陆：已找到目标"),
-            });
+            }, expectedSpeechNotices: new[] { ("PrecLand: Target Lost", (byte)2) });
         });
 
         [TestMethod]
@@ -2217,7 +2226,7 @@ namespace MissionPlannerTests.Utilities
                 ("ADSB: RF Mode: ON-ALT", (byte)6, (byte)1, "ADSB：射频模式为开启并报告高度（ON-ALT）"),
                 ("ADSB: RF Mode: TEST", (byte)6, (byte)1, null),
                 ("ODID: lost transmitter", (byte)4, (byte)1, "ODID：发射器失联"),
-            });
+            }, expectedSpeechNotices: new[] { ("ODID: lost transmitter", (byte)4) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
             {
                 ("RPLidar A2M12 hw=5 fw=27.2", (byte)6, (byte)1, "RPLidar A2M12：硬件版本 5，固件版本 27.2"),
@@ -2429,7 +2438,7 @@ namespace MissionPlannerTests.Utilities
                 ("ZigZag: moving to unknown", (byte)6, (byte)1, null),
                 ("Takeoff blocked: CPU overload (92.6%)", (byte)2, (byte)1, "起飞受阻：CPU 过载（92.6%）"),
                 ("Takeoff blocked: CPU overload (92.6%)", (byte)4, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Takeoff blocked: CPU overload (92.6%)", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
             {
                 ("QFwdThr: ON", (byte)6, (byte)1, "QuadPlane 前向油门已启用"),
@@ -2459,7 +2468,7 @@ namespace MissionPlannerTests.Utilities
                 ("Dead Reckoning timeout", (byte)2, (byte)1, "航位推算已超时"),
                 ("EKF Failsafe: changed to Altitude Hold Mode", (byte)2, (byte)1, "EKF 失效保护：已切换为定高模式"),
                 ("EKF Failsafe: changed to Beta Mode", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Dead Reckoning timeout", (byte)2), ("EKF Failsafe: changed to Altitude Hold Mode", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
             {
                 ("Flight mode RTL restored", (byte)6, (byte)1, "飞行模式已恢复为返航"),
@@ -2668,7 +2677,7 @@ namespace MissionPlannerTests.Utilities
                 ("ZIGZAG: moving to nowhere", (byte)6, (byte)1, null),
                 ("EKF Failsafe: changed to LAND Mode", (byte)2, (byte)1, "EKF 失效保护：已切换为着陆模式"),
                 ("EKF Failsafe: changed to ACRO Mode", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("EKF Failsafe: changed to LAND Mode", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097c", new[]
             {
                 ("Autotuning roll pitch yaw", (byte)6, (byte)1, "正在自动调参：横滚、俯仰、偏航"),
@@ -2797,11 +2806,12 @@ namespace MissionPlannerTests.Utilities
             {
                 ("Arm: VTOL Fwd Throttle is not zero", (byte)2),
                 ("Arm: winch unhealthy", (byte)2),
+                ("Motor Test: Check frame class and type", (byte)2),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", new[]
             {
                 ("Motor Test: Disabled on heli", (byte)2, (byte)1, "电机测试：直升机不支持此功能"),
-            });
+            }, expectedSpeechNotices: new[] { ("Motor Test: Disabled on heli", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040000ff, "49693540", new[]
             {
                 ("PreArm: Check fence", (byte)2, (byte)1, "解锁前：请检查围栏"),
@@ -2853,11 +2863,11 @@ namespace MissionPlannerTests.Utilities
             {
                 ("Motor Test: Check frame class and type", (byte)2, (byte)1, "电机测试：请检查机架类别和类型"),
                 ("Motor Test: Disabled on heli", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Motor Test: Check frame class and type", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040500ff, "53ad2c2a", new[]
             {
                 ("Motor Test: Disabled on heli", (byte)2, (byte)1, "电机测试：直升机不支持此功能"),
-            });
+            }, expectedSpeechNotices: new[] { ("Motor Test: Disabled on heli", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040100ff, "f2af3c7e", new[]
             {
                 ("Frame: VECTORED_6DOF", (byte)6, (byte)1, "机架：矢量六自由度"),
