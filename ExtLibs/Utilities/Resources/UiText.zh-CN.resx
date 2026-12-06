@@ -1785,9 +1785,17 @@
     <value>设置缩放和偏移：{0}</value>
     <comment>"Apply scaler and offset to {0}"</comment>
   </data>
+  <data name="afbe90041da59aa8f846f38b756a8aecf8bd6bb6bf0bc7c68c1a5b0229dadc5a" xml:space="preserve">
+    <value>接近最长飞行时间，系统将在 {0} 分钟后返航</value>
+    <comment>"Approaching max flight time (system will RTL in {0} minutes)"</comment>
+  </data>
   <data name="b5b340e8ff6ba3f23f0fafe3786821981aa9db6df2cd81567e21ea13919801da" xml:space="preserve">
     <value>即将达到最长飞行时间，系统将在 {0} 分钟后返航</value>
     <comment>"Approaching max flight time (system will RTL in {0} minutes)\t"</comment>
+  </data>
+  <data name="693107ce6f191dda73864d1cf968e6978b2fa530ecedd13a18daab3ea761fa45" xml:space="preserve">
+    <value>接近最长飞行时间，系统将在 {0} 秒后返航</value>
+    <comment>"Approaching max flight time (system will RTL in {0} seconds)"</comment>
   </data>
   <data name="8a7520ab6c6bb9cffd656d1b81cdabf4c51f1cbf496bf8e184b38d5afb175c11" xml:space="preserve">
     <value>即将达到最长飞行时间，系统将在 {0} 秒后返航</value>
@@ -4069,6 +4077,10 @@
     <value>解锁原因：摇杆手势</value>
     <comment>"Armed by stick gesture\t"</comment>
   </data>
+  <data name="1d8c3256c8ce5b1c7b11a4b00e4d0f0d424ff093e9932f91586ab3e7c5963c90" xml:space="preserve">
+    <value>飞行器已解锁（来源：{0}）</value>
+    <comment>"Armed by {0}"</comment>
+  </data>
   <data name="56530ad185a6f253ee56bdcc5698ab188e172754762760a010dcc83752d3267c" xml:space="preserve">
     <value>拒绝解锁：手动油门不为零。</value>
     <comment>"Arming DENIED. Manual throttle non-zero."</comment>
@@ -5303,6 +5315,10 @@
     <value>EKF2_HGT_REF 已启用气压计</value>
     <comment>"Baro enabled by EKF2_HGT_REF\n"</comment>
   </data>
+  <data name="2ef286f14ce80b1d96c5975be1701bf19270ed4616057b14a20140e2f2d3ed1b" xml:space="preserve">
+    <value>气压计 #{0} 故障：{1}</value>
+    <comment>"Baro sensor #{0} failure: {1}"</comment>
+  </data>
   <data name="9a3629587d0cf26b32b431b0694ce2fdaa390a3b3838611f3f725a300134022f" xml:space="preserve">
     <value>气压计：未检测到传感器，跳过校准</value>
     <comment>"Baro: no sensors found, skipping calibration"</comment>
@@ -5759,6 +5775,10 @@
     <value>{0} 号电池：电压不匹配，请立即降落！</value>
     <comment>"Battery {0}: voltage mismatch. Land now! \t"</comment>
   </data>
+  <data name="6e0c772eb8f83288b8359a685dbcfc049a1cf43659d032ac33b1fe12c5424324" xml:space="preserve">
+    <value>电池 {0}：{1}。{2}</value>
+    <comment>"Battery {0}: {1}. {2}"</comment>
+  </data>
   <data name="c91aa07ca9cd8e4fcae827cac655ca0e9ba9a7c76bb88eda447839df6a96995c" xml:space="preserve">
     <value>重置电池</value>
     <comment>"Battery_Reset"</comment>
@@ -6051,6 +6071,10 @@
   <data name="edcd32f29e821b10a9d39daa8435bae7ac324515afcc8b8e56e49230a18c29a2" xml:space="preserve">
     <value>注意：航空电子设备供电电压偏低（{0} Volt）</value>
     <comment>"CAUTION: Avionics Power low: {0} Volt"</comment>
+  </data>
+  <data name="28bcca86cc0516cb59081842a1f57e48b9093096f1ec42ea7ea32361bfebd4bc" xml:space="preserve">
+    <value>因使用 PWM CENTER，CA_SV_CS{0}_TRIM（{1}）已重置为 0</value>
+    <comment>"CA_SV_CS{0}_TRIM ({1}) is reset to 0 as PWM CENTER is used"</comment>
   </data>
   <data name="c2d1e77e5f39e053ff73fddcdef9c9f51f2bf6cb9cbf9ecc5d2c62f8d11feb73" xml:space="preserve">
     <value>绕圈</value>
@@ -6692,6 +6716,10 @@
     <value>爬升灵敏度</value>
     <comment>"Climb Sensitivity:"</comment>
   </data>
+  <data name="fe73a0410d49b77ffa3bf332da2a15f45fef231e6fa3aece5986667eefd2f577" xml:space="preserve">
+    <value>爬升至返航点上方 {0} 米</value>
+    <comment>"Climb to {0} m above home"</comment>
+  </data>
   <data name="494c129448ba8cd05cf05b0691c97b56da0b8a788f7a82f75995ed51c1b0b30a" xml:space="preserve">
     <value>爬升至 HOME 点上方 {0} 米</value>
     <comment>"Climb to {0} meters above home\t"</comment>
@@ -6769,6 +6797,10 @@
     <value>命令</value>
     <comment>"Command"</comment>
   </data>
+  <data name="dd626ea3c7d85c63aaa57360bcf1c0bb9bb9154a3d4d979b97883bdb741b9023" xml:space="preserve">
+    <value>校准期间拒绝指令：{0}</value>
+    <comment>"Command denied during calibration: {0}"</comment>
+  </data>
   <data name="bc3a6c3d88c081b47fa95e86b95bee7af8c0e844d6ca99dc42b2536629620cff" xml:space="preserve">
     <value>飞控拒绝了该命令</value>
     <comment>"Command was denied by the autopilot"</comment>
@@ -6776,6 +6808,10 @@
   <data name="add442752471c69987a533e5fae978ed600b69917ba756d0177461a49226a589" xml:space="preserve">
     <value>提交参数</value>
     <comment>"Commit Params"</comment>
+  </data>
+  <data name="2eb6bd077c3142464eb3f5a065ee3d2e0fed50f8570968788ccc2aff00154491" xml:space="preserve">
+    <value>伴随计算机温度告警（{0} °C）</value>
+    <comment>"Companion computer temperature warning, {0} C"</comment>
   </data>
   <data name="7d804a42d8904ac2af111504c933d0a72e8a3bad5cbb66991fa24f2de9922dc8" xml:space="preserve">
     <value>正在比较当前构建与发布版本…</value>
@@ -8089,6 +8125,14 @@ Ctrl+O 从文件加载</value>
     <value>转发已禁用</value>
     <comment>"Disabled forwarding"</comment>
   </data>
+  <data name="81004dac5dd069fc42bafe603496929ab4a24e46ceb23716a9e270e51f6e6546" xml:space="preserve">
+    <value>正在停用实例 {0} 的 IRIDIUM MAVLink 传输</value>
+    <comment>"Disabling transmitting with IRIDIUM mavlink on instance {0}"</comment>
+  </data>
+  <data name="3561bd938332db46c6467a4201444ba42ab0cbe519fb02cb41566302d6dc7d46" xml:space="preserve">
+    <value>按指令正在停用实例 {0} 的 IRIDIUM MAVLink 传输</value>
+    <comment>"Disabling transmitting with IRIDIUM mavlink on instance {0} by command"</comment>
+  </data>
   <data name="0449aa195af99b148f7e64c9d8ab2e20ecba3dd1dbe8a43025d6c2dee335b553" xml:space="preserve">
     <value>上锁</value>
     <comment>"Disarm"</comment>
@@ -8237,6 +8281,10 @@ Ctrl+O 从文件加载</value>
     <value>上锁原因：摇杆手势</value>
     <comment>"Disarmed by stick gesture\t"</comment>
   </data>
+  <data name="e57cc9205cb88958304453676ca2d9ca39a2e03df73785bce02d3fb877dbec5b" xml:space="preserve">
+    <value>飞行器已锁定（来源：{0}）</value>
+    <comment>"Disarmed by {0}"</comment>
+  </data>
   <data name="22a5891aab266ce27f70c178051dc27ac189c6c4a74cc15720a918d4a2a3cbff" xml:space="preserve">
     <value>飞行器未解锁，请勿抛飞</value>
     <comment>"Disarmed, don't throw"</comment>
@@ -8368,6 +8416,10 @@ Ctrl+O 从文件加载</value>
   <data name="cbcbf1e8d33fe3d2dea83c6ca5246dcf10731296342dc0260fae1abceb8701d6" xml:space="preserve">
     <value>航线间距 [m]</value>
     <comment>"Distance between lines [m]"</comment>
+  </data>
+  <data name="3bbaaa6646904e54b391bf21328fee164b4765966b1af82c94e7eae1a064e3da" xml:space="preserve">
+    <value>航点与门之间的距离过短：{0} 米（最小 {1} 米）</value>
+    <comment>"Distance between waypoint and gate too close: {0} m (minimum: {1} m)"</comment>
   </data>
   <data name="b1bf7102e6a22117f1c806a3ffb4f182f703a876b237f1805ebbe23470b5078f" xml:space="preserve">
     <value>航点与航门距离过近：{0} 米</value>
@@ -8866,6 +8918,10 @@ Ctrl+O 从文件加载</value>
     <value>EKF2 拒绝设置原点</value>
     <comment>"EKF2 refusing set origin"</comment>
   </data>
+  <data name="7cf1e9adc26b885fb5bef3f0326490003494f80b968b0614c9c4cb9806112256" xml:space="preserve">
+    <value>EKF2_DELAY_MAX 已增至 {0} 毫秒，请重启</value>
+    <comment>"EKF2_DELAY_MAX increased to {0}ms, please reboot"</comment>
+  </data>
   <data name="4d24e54fd9b495351edf0d6cd75408d8eba1e71d1bf520da715c9e20de9f55f0" xml:space="preserve">
     <value>EKF2_MAG_TYPE 无效，正在恢复默认值</value>
     <comment>"EKF2_MAG_TYPE invalid, resetting to default"</comment>
@@ -9114,13 +9170,25 @@ Ctrl+O 从文件加载</value>
     <value>电调 {0} 电气转速 (eRPM)</value>
     <comment>"ESC {0} electrical RPM"</comment>
   </data>
+  <data name="95936e8e5e8098969750aa194d2b9b945a455a4899ea382a518c18a759c90cdb" xml:space="preserve">
+    <value>电调 {0} 已离线</value>
+    <comment>"ESC {0} offline"</comment>
+  </data>
   <data name="47f049b430607a7443603c30a55c03e7691e965d942e6ab063ecf3ab1d411e45" xml:space="preserve">
     <value>电调 {0} 温度 (°C)</value>
     <comment>"ESC {0} temperature (°C)"</comment>
   </data>
+  <data name="7f6022e653287b47f74d141845827c08273ce566eef39d2bf60e908ce8216304" xml:space="preserve">
+    <value>电调 {0} 温度告警（{1} °C）</value>
+    <comment>"ESC {0} temperature warning, {1} C"</comment>
+  </data>
   <data name="ffb847f7715c8d49ccad7d3d0abf3263b37a7995f252bab23c4dd0036a058ad7" xml:space="preserve">
     <value>电调 {0} 电压 (V)</value>
     <comment>"ESC {0} voltage (V)"</comment>
+  </data>
+  <data name="d527cf04bbe1b648ea75c716c3ab0a71abf1d9ed45990248cbdeeb6eee5583b1" xml:space="preserve">
+    <value>电调 {0}：{1}</value>
+    <comment>"ESC {0}: {1}"</comment>
   </data>
   <data name="87bb96e91e8f6b42304b4dad7d12e868b58b63560ff3157ac28b9116d1b50f52" xml:space="preserve">
     <value>电调校准被拒绝</value>
@@ -9409,6 +9477,14 @@ Ctrl+O 从文件加载</value>
   <data name="1238c3f177606c63268c726c353d1a03bcd3e02be936a0f3a0ef4563385b82ef" xml:space="preserve">
     <value>已启用 {0} 个特技动作</value>
     <comment>"Enabled {0} aerobatic tricks"</comment>
+  </data>
+  <data name="2a28f057e5ebf3c1d00f1242f2973fe391a83bb0d94e7a52f894ea86162c3ef5" xml:space="preserve">
+    <value>正在启用实例 {0} 的 IRIDIUM MAVLink 传输</value>
+    <comment>"Enabling transmitting with IRIDIUM mavlink on instance {0}"</comment>
+  </data>
+  <data name="c4ff3d0c6062f963dffc9e85b5c954f629704a4d549ba961fa60e89b02d88628" xml:space="preserve">
+    <value>按指令正在启用实例 {0} 的 IRIDIUM MAVLink 传输</value>
+    <comment>"Enabling transmitting with IRIDIUM mavlink on instance {0} by command"</comment>
   </data>
   <data name="da86282a2e2d677cb051227e0c53cba06f402fd799e9c8bb4de8f263a0303237" xml:space="preserve">
     <value>加密密钥不是有效的十六进制数，长度上限为 </value>
@@ -10504,9 +10580,21 @@ Ctrl+O 从文件加载</value>
     <value>失效保护已触发</value>
     <comment>"Failsafe activated\t"</comment>
   </data>
+  <data name="73105f476bb64aa749119063093827bd4d4e31f3d0847fe1da824090b8a60a8b" xml:space="preserve">
+    <value>自动驾驶已退出，失效保护已触发，正在切换至{0}</value>
+    <comment>"Failsafe activated: Autopilot disengaged, switching to {0}"</comment>
+  </data>
   <data name="4e11da78e545a82f0abe91bfae5a38ac4e83693a09a7012fbfba9c44b4003514" xml:space="preserve">
     <value>失效保护已触发：进入保持模式 {0} 秒</value>
     <comment>"Failsafe activated: entering Hold for {0} seconds\t"</comment>
+  </data>
+  <data name="652693b4b73fb49c6093b66847d544e95e8a24341315a09605665198cf2d8e9b" xml:space="preserve">
+    <value>失效保护已触发，正在切换至{0}</value>
+    <comment>"Failsafe activated: switching to {0}"</comment>
+  </data>
+  <data name="a69096a0244843ec071d4e5aa3d3b83b5e42c9b7c19401e035380bb3c9b50b45" xml:space="preserve">
+    <value>失效保护已触发，将在 {1} 秒后切换至{0}</value>
+    <comment>"Failsafe activated: switching to {0} in {1} seconds"</comment>
   </data>
   <data name="600b1d96035851d602744213f883cbc238e0fdead1ee4cf7189482cf86ba81e2" xml:space="preserve">
     <value>失效保护模式已启动</value>
@@ -10539,6 +10627,10 @@ Ctrl+O 从文件加载</value>
   <data name="9a39b6584863e1b196c6b2d316cd6ca624c25fdb535d1c945241d825a44c8534" xml:space="preserve">
     <value>失效保护告警：</value>
     <comment>"Failsafe warning:"</comment>
+  </data>
+  <data name="a39b8d1b6575e8d06c0a792a339aa8b45b5752658501cc35d599aab8ad54f14d" xml:space="preserve">
+    <value>失效保护告警：{0}</value>
+    <comment>"Failsafe warning: {0}"</comment>
   </data>
   <data name="098231d368ac0a4c8d320ddc5d4085d077a95e7ed709b55d6afa6a43433339f1" xml:space="preserve">
     <value>长时失效保护已解除：原因 {0}</value>
@@ -10839,6 +10931,10 @@ Ctrl+O 从文件加载</value>
   <data name="12de9ab51ca84a144123cb1a5eafa526f80f6ccde32256d341acff6588134f9c" xml:space="preserve">
     <value>第一人称KML</value>
     <comment>"First Person KML"</comment>
+  </data>
+  <data name="9f2facfaac65255822f6616fd07acd1e08737ecf0d78a0d0f4838900236000b2" xml:space="preserve">
+    <value>首个航点距返航点 {0} 米。加载的是预期任务吗？</value>
+    <comment>"First waypoint far away from Home: {0} m Correct mission loaded?"</comment>
   </data>
   <data name="8e7d5ed0dfdf3a2af63330398ea024170065b9bcda66ae2e7177541f8d18e618" xml:space="preserve">
     <value>首个航点距 HOME 点 {0}m，距离过远。是否已加载正确的任务？</value>
@@ -12385,6 +12481,10 @@ Ctrl+O 从文件加载</value>
     <value>围栏需要有效的返航点</value>
     <comment>"Geofence requires valid home position\t"</comment>
   </data>
+  <data name="33333a9bbf53171ffdf86ec5a774f2dd6ca2801bc2af5e7dcfc24af72194a13d" xml:space="preserve">
+    <value>航点 {0} 超出地理围栏</value>
+    <comment>"Geofence violation for waypoint {0}"</comment>
+  </data>
   <data name="8f2b3623b671f224f060b64d43b2d2a1c000df7ba6e27346fe67b85a8c25fbe6" xml:space="preserve">
     <value>航点 {0} 超出地理围栏</value>
     <comment>"Geofence violation for waypoint {0}\t"</comment>
@@ -12752,6 +12852,10 @@ Ctrl+O 从文件加载</value>
   <data name="a3b92b1c67a68fc1da755fb8cf30cb6ec16d3486add1a7934400eac564073bd4" xml:space="preserve">
     <value>缺少陀螺仪 {0}</value>
     <comment>"Gyro sensor {0} missing"</comment>
+  </data>
+  <data name="7372735e2c7ddcb2b4ce7ecc46123d274161e80a015fe08efd2031a089c1b6fc" xml:space="preserve">
+    <value>陀螺仪 {0} 读数超量程，无法安全飞行！</value>
+    <comment>"Gyro {0} clipping, not safe to fly!"</comment>
   </data>
   <data name="5013805c4f7aa4509a3d052a24fb1210f76b2e3f02a6137b67c96ef28b7bc019" xml:space="preserve">
     <value>陀螺仪 {0} 读数超量程，无法安全飞行！</value>
@@ -14429,6 +14533,10 @@ Ctrl+O 从文件加载</value>
     <value>高延迟数据链路已断开</value>
     <comment>"High latency data link lost\t"</comment>
   </data>
+  <data name="88246ba2e7aee4296f598c5e75b092c8041c75f45fe4d03ca10ee5414995a434" xml:space="preserve">
+    <value>检测到强风（{0} m/s），建议着陆</value>
+    <comment>"High wind speed detected ({0} m/s), landing advised"</comment>
+  </data>
   <data name="9e5b683bcb4abbef038d9c6f7e1cf680ec914fc9a6491cbc7a7c2f2cd55c61a5" xml:space="preserve">
     <value>检测到强风（{0} m/s），建议降落</value>
     <comment>"High wind speed detected ({0} m/s), landing advised\t"</comment>
@@ -14444,6 +14552,10 @@ Ctrl+O 从文件加载</value>
   <data name="8e685d5409b3a543b1cadcc35b095d64847867539c12b21a36d55991ca0cdce1" xml:space="preserve">
     <value>保持</value>
     <comment>"Hold"</comment>
+  </data>
+  <data name="f7769c4271940f544b7170d5d1ed5ee05145384f527e4ceb7b20fe5843043573" xml:space="preserve">
+    <value>在着陆航点上方 {0} 米保持</value>
+    <comment>"Holding at {0} m above landing waypoint"</comment>
   </data>
   <data name="abcfba6a791907e71d8eebd6bc0f2bd339b49ff7800ab64d05f74eb70783da20" xml:space="preserve">
     <value>在着陆航点上方 {0} m 保持</value>
@@ -15080,6 +15192,10 @@ Ctrl+O 从文件加载</value>
   <data name="b159c56105dd82f1725e6bff4cd323a164f18037e8541df729b2e6882d7812ee" xml:space="preserve">
     <value>必需参数 RO_YAW_RATE_LIM 配置无效</value>
     <comment>"Invalid configuration of necessary parameter RO_YAW_RATE_LIM"</comment>
+  </data>
+  <data name="43e16f9a0e3eac69796fb02db1013e2195f5c0de16bd310ba41426c530f9e8bb" xml:space="preserve">
+    <value>配置无效：最大空速小于 5 m/s 或最小空速大于 100 m/s</value>
+    <comment>"Invalid configuration: Airspeed max &lt; 5 m/s or min &gt; 100 m/s"</comment>
   </data>
   <data name="ca09db717a5dcc4366a17b9b67601a34a7c3b5158d8dffb832fc83d216052cc4" xml:space="preserve">
     <value>配置无效：最大空速小于最小空速</value>
@@ -15753,6 +15869,10 @@ Ctrl+O 从文件加载</value>
     <value>着陆目标使用了不受支持的坐标系 {0}</value>
     <comment>"Landing target: coordinate frame {0} unsupported\t"</comment>
   </data>
+  <data name="efc079657e27465b998d889ff7037a407d53e7330820c8664492a9436400cedb" xml:space="preserve">
+    <value>着陆目标：不支持坐标系 {0}</value>
+    <comment>"Landing target: unsupported coordinate frame {0}"</comment>
+  </data>
   <data name="ec1544b57f30deeff8431dc77f5b56350ec30db80af20ae1696ea68d48012c25" xml:space="preserve">
     <value>正在执行精确着陆</value>
     <comment>"Landing using precision landing"</comment>
@@ -15812,6 +15932,10 @@ Ctrl+O 从文件加载</value>
   <data name="f0e01e08f8505ee1887c5e7ba60143fbee9d920bef89278a34fcbd55ecd99bce" xml:space="preserve">
     <value>已检测到抛飞起飞，电机已启用（无延迟）</value>
     <comment>"Launch detected: enable motors (no motor delay)"</comment>
+  </data>
+  <data name="75c3dc167f65b12ca3b5e46893ec31ced1b7b42dde139d646d6875bcf33c0f9e" xml:space="preserve">
+    <value>已检测到起飞并启用控制，距全油门还有 {0} 秒</value>
+    <comment>"Launch detected: enablecontrol, waiting {0}s until full throttle"</comment>
   </data>
   <data name="c9fa75ecbc1cebae4cc530e8511276ca1fe3f8beafbb86ed6b1b2241156e456c" xml:space="preserve">
     <value>起飞检测正在运行</value>
@@ -16580,6 +16704,10 @@ Ctrl+O 从文件加载</value>
     <value>磁力计[{0}]：状态异常</value>
     <comment>"Mag[{0}]: unhealthy\n"</comment>
   </data>
+  <data name="a8c0d026c2896f761f8b3967b9a520bcebb0186dd24a0724f8943df161b4db81" xml:space="preserve">
+    <value>磁力计 #{0} 故障：{1}</value>
+    <comment>"Magnetometer sensor #{0} failure: {1}"</comment>
+  </data>
   <data name="97037cfd871a2ea2063b317d0b8eb748e440df43349f5459b41a70c5ce09d3a8" xml:space="preserve">
     <value>幅度</value>
     <comment>"Magnitude"</comment>
@@ -16643,6 +16771,10 @@ Ctrl+O 从文件加载</value>
   <data name="7fe842b7ae9b44c65cd71ca5a6e8f6a7b13881cfc5be3e99f3ab936f0dda127a" xml:space="preserve">
     <value>手动控制已丢失，正在切换至保持模式</value>
     <comment>"Manual control lost: switching to Hold\t"</comment>
+  </data>
+  <data name="f8c1808adccfc6e7bb4cc299a94040f2027783e41484fe25c76426592874b9b1" xml:space="preserve">
+    <value>{0} 秒后恢复手动控制信号</value>
+    <comment>"Manual control regained after {0} s"</comment>
   </data>
   <data name="4e8dde707f45e0ff6a256cc5e2db185195a36fb0ea84fccce03d962a6c17072f" xml:space="preserve">
     <value>手动控制信号已恢复，中断 {0} ms</value>
@@ -18354,6 +18486,10 @@ Ctrl+O 从文件加载</value>
     <value>任务被拒绝：HOME 点未设置，航点 {0} 使用相对高度</value>
     <comment>"Mission rejected: No home pos, WP {0} uses rel alt\t"</comment>
   </data>
+  <data name="04c2be7e8b9f20142a1071b7fc57a303a55ee1ea67ea0cc2f9e7da4ac74a9bdd" xml:space="preserve">
+    <value>任务被拒绝：未设置返航点，航点 {0} 使用相对高度</value>
+    <comment>"Mission rejected: No home position, waypoint {0} uses relative altitude"</comment>
+  </data>
   <data name="affa5ad0d4b9b1e400b5da96bf4c997a38a470e26e8d6e3b76b3e6157fb7efe5" xml:space="preserve">
     <value>任务被拒绝：起飞高度低于返航点高度</value>
     <comment>"Mission rejected: Takeoff altitude below home altitude!\t"</comment>
@@ -18374,6 +18510,10 @@ Ctrl+O 从文件加载</value>
     <value>任务被拒绝：需要起飞航点</value>
     <comment>"Mission rejected: Takeoff waypoint required.\t"</comment>
   </data>
+  <data name="096aaf7ce4a77e00104083bdd945a3345324f9c887b84afd1d89de38602a1a0d" xml:space="preserve">
+    <value>任务被拒绝：读取第 {0} 项失败（dm_id={1}）</value>
+    <comment>"Mission rejected: dataman read failed at item {0} (dm_id={1})"</comment>
+  </data>
   <data name="a9e5947f161a0dad16182399fadc59f5ca1843767cd42f338d9061a36fe7a3a4" xml:space="preserve">
     <value>任务被拒绝：着陆起始项无效</value>
     <comment>"Mission rejected: invalid land start"</comment>
@@ -18381,6 +18521,10 @@ Ctrl+O 从文件加载</value>
   <data name="fc700c4160304069b86a2d3c8f8512ec8e0fd54f4bf721b74110445d903b57e8" xml:space="preserve">
     <value>任务被拒绝：第 {0} 项的命令 {1} 不受支持</value>
     <comment>"Mission rejected: item {0}: unsupported cmd: {1}\t"</comment>
+  </data>
+  <data name="6266d9372859447b7a10c8529b091379727ef2a9420a041e6469ab4faccc3403" xml:space="preserve">
+    <value>任务被拒绝：第 {0} 项用了不支持的指令 {1}</value>
+    <comment>"Mission rejected: item {0}: unsupported command: {1}"</comment>
   </data>
   <data name="77b47f709b38d1fc8a0611c727d7c13e7556554e50c786f3ba63308f8fb1523d" xml:space="preserve">
     <value>任务被拒绝：着陆起始项不能位于 RTL 项之前</value>
@@ -18398,6 +18542,10 @@ Ctrl+O 从文件加载</value>
     <value>任务被拒绝：第一项为着陆</value>
     <comment>"Mission rejected: starts with landing\t"</comment>
   </data>
+  <data name="12ec7e3aabaa6aebef22fde600d8eeb2f7950e942a16e76834a0c7e009283e95" xml:space="preserve">
+    <value>任务被拒绝：起飞高度过低，最低为 {0} 米</value>
+    <comment>"Mission rejected: takeoff altitude too low! Minimum: {0} m"</comment>
+  </data>
   <data name="cf615e440821ede63082c17a1e3e6bccbd01535a50d3b9ea7a75bfc6f3ffc0b9" xml:space="preserve">
     <value>任务被拒绝：起飞项不是首个航点项</value>
     <comment>"Mission rejected: takeoff is not the first waypoint item"</comment>
@@ -18405,6 +18553,10 @@ Ctrl+O 从文件加载</value>
   <data name="fdfc3ca19802122644eebbfa564e70d15b0b09a43dd0305d41e84b2771b37fa9" xml:space="preserve">
     <value>任务被拒绝：进近航点必须高于着陆点</value>
     <comment>"Mission rejected: the approach waypoint must be above the landing point"</comment>
+  </data>
+  <data name="cebb1a6836ca58701efae1a83f04c589c50f3a8a221ee3ce2ee93dcd346d51f4" xml:space="preserve">
+    <value>任务被拒绝：着陆下滑角超过飞行器设置的 {0}.{1}°</value>
+    <comment>"Mission rejected: the landing glide slope is steeper than the vehicle setting of {0}.{1} degrees"</comment>
   </data>
   <data name="12ecb3b084d3b00821161817f22c9fccecf3e0dac1d4b5caa05802ce743885ff" xml:space="preserve">
     <value>任务被拒绝：着陆点必须在盘旋半径之外</value>
@@ -20686,6 +20838,14 @@ Ctrl+O 从文件加载</value>
     <value>电机 {0} 尚未分配舵机通道。</value>
     <comment>"Motor {0} is not assigned to a servo channel."</comment>
   </data>
+  <data name="702351ff26c6faa959d74a93a4c9760c80ecfaf14066402b505df1db24b63e59" xml:space="preserve">
+    <value>检测到电机 {0} 过流</value>
+    <comment>"Motor {0} overcurrent detected"</comment>
+  </data>
+  <data name="db2940e686430f1db15404c2d319b83599a91cf70cb9b9b9ac340d5c47a9c6b1" xml:space="preserve">
+    <value>检测到电机 {0} 欠流</value>
+    <comment>"Motor {0} undercurrent detected"</comment>
+  </data>
   <data name="93c2149a7151ade63bae1683d4deb94a64e56811845e9e17bb289995083e5478" xml:space="preserve">
     <value>电机检测</value>
     <comment>"Motordetect"</comment>
@@ -21555,9 +21715,17 @@ Ctrl+O 从文件加载</value>
     <value>带宽不足，无法启用日志流</value>
     <comment>"Not enough bandwidth to enable log streaming\t"</comment>
   </data>
+  <data name="9dcc00227e603425fca6fe304d4461e98884950ad161742095ee61e38f79878d" xml:space="preserve">
+    <value>带宽不足，无法启用日志流（{0} &lt; 5000）</value>
+    <comment>"Not enough bandwidth to enable log streaming ({0} &lt; 5000)"</comment>
+  </data>
   <data name="2663036f0ba5658367e953ea04c36600b81b242ee869195f1ba6a2ca9dc19434" xml:space="preserve">
     <value>尚未降落</value>
     <comment>"Not landed"</comment>
+  </data>
+  <data name="2ceda8e1db2ac86896e9f773ce9520421141536301aadf15d4e7313acf23f9f4" xml:space="preserve">
+    <value>未记录日志，存储空间即将用尽（{0} MiB）</value>
+    <comment>"Not logging, storage is almost full: {0} MiB"</comment>
   </data>
   <data name="d34eb0dc2a5408a5e1eb469af323f1756dec93d8fddcfab317c9aa6c0cd814ac" xml:space="preserve">
     <value>尚未具备执行任务的条件，未取得位置锁定</value>
@@ -21627,6 +21795,10 @@ Ctrl+O 从文件加载</value>
     <value>ODOMETRY 不支持估计器类型 estimator_type {0}</value>
     <comment>"ODOMETRY: estimator_type {0} unsupported\t"</comment>
   </data>
+  <data name="4d46bea1cf7cbf335ca2da9f5dfa10575e4b047a8bb1b85d4f3653ad0ddf415a" xml:space="preserve">
+    <value>ODOMETRY：不支持 estimator_type {0}</value>
+    <comment>"ODOMETRY: unsupported estimator_type {0}"</comment>
+  </data>
   <data name="82047faf5f269ba297f1343b8b1d8370e94094fa61d29420a295b08feeddfe67" xml:space="preserve">
     <value>偏移</value>
     <comment>"OFFSET"</comment>
@@ -21667,6 +21839,10 @@ Ctrl+O 从文件加载</value>
   <data name="c2269c4423d6009c2a66de2af469d871c73e56ffd8bcd482d947b823b93460e3" xml:space="preserve">
     <value>观测次数： </value>
     <comment>"Observations: "</comment>
+  </data>
+  <data name="e6cc6e1c4ec0ed152424a81fcecdb7b67648156775daf070d134fed079e85b81" xml:space="preserve">
+    <value>收到不支持的坐标系 {0} 的障碍物消息</value>
+    <comment>"Obstacle message received in unsupported frame {0}"</comment>
   </data>
   <data name="e6c7f65c61e80e2e8cb1cb7d6193a685b6474ba68793fd03caa7f9fbea9d7e34" xml:space="preserve">
     <value>收到使用不受支持坐标系 {0} 的障碍物消息</value>
@@ -22280,6 +22456,350 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
   <data name="d7436ac03528b8098d69c2232a41b050d6e5285bcd651fec3db603425d84b805" xml:space="preserve">
     <value>当前 PWM：</value>
     <comment>"PWM: "</comment>
+  </data>
+  <data name="999de42cb799f7e28c3c5d9c8c81e60e1f57253cbaeb6bbaa381827a80fe1e82" xml:space="preserve">
+    <value>加速度计</value>
+    <comment>"PX4 event value: Accelerometer"</comment>
+  </data>
+  <data name="b78c893f1118e377d2a99aa955fa4afdf0e9a7c5da1f69421747aa06464dbd41" xml:space="preserve">
+    <value>特技</value>
+    <comment>"PX4 event value: Acro"</comment>
+  </data>
+  <data name="8438296c57089e1916e475716f7da566a6c5b68ad8bcad4d04a90609ca652ab6" xml:space="preserve">
+    <value>定高巡航</value>
+    <comment>"PX4 event value: Altitude Cruise"</comment>
+  </data>
+  <data name="9153c4f3df91c9d7c76d73fe279fde4047530e58b14fccb84404f3d4337ba4aa" xml:space="preserve">
+    <value>定高</value>
+    <comment>"PX4 event value: Altitude control"</comment>
+  </data>
+  <data name="65261d49d7cd0f0ab1cd1292fcb7d610c9707976957d866bd8a9f888f48da160" xml:space="preserve">
+    <value>定高模式</value>
+    <comment>"PX4 event value: Altitude mode"</comment>
+  </data>
+  <data name="4ee31739996c16e65374dbc0c0b653b3b1a8854b3a4453027f895889b045508a" xml:space="preserve">
+    <value>电池检测到电压尖峰</value>
+    <comment>"PX4 event value: Battery detected voltage spikes"</comment>
+  </data>
+  <data name="9428eed7e0403671a9c9a26810214e303f27d00f32356f3a7164440676399ea9" xml:space="preserve">
+    <value>电池解锁失败</value>
+    <comment>"PX4 event value: Battery failed to arm"</comment>
+  </data>
+  <data name="6ff1dea42cb19070458ee2e042cb34c586f968e5527421fd96696b747d9527cd" xml:space="preserve">
+    <value>电池固件与当前飞控固件不兼容</value>
+    <comment>"PX4 event value: Battery firmware is not compatible with current autopilot firmware"</comment>
+  </data>
+  <data name="2f461af9ccdf49424100d72caaa75b5f762c5d210c6d3d709f1649027f74db68" xml:space="preserve">
+    <value>电池过度放电</value>
+    <comment>"PX4 event value: Battery has deep discharged"</comment>
+  </data>
+  <data name="8727a5ba6414baade754aa16c7906e79cf3e03f385c4a1c0a4565bc97aa03936" xml:space="preserve">
+    <value>电池温度达到临界值，可能导致严重故障</value>
+    <comment>"PX4 event value: Battery has reached a critical temperature which can result in a critical failure"</comment>
+  </data>
+  <data name="5e80c967fa94a28a9a4aa4a679a59751533084e22a4061355ca905affabb0884" xml:space="preserve">
+    <value>系统不支持此电池型号</value>
+    <comment>"PX4 event value: Battery model is not supported by the system"</comment>
+  </data>
+  <data name="03ec9ba09cc96d0e20f9f33e9bf8f77155aa570224d48a34677a7ddbf2266adc" xml:space="preserve">
+    <value>电池报告硬件故障</value>
+    <comment>"PX4 event value: Battery reported an hardware problem"</comment>
+  </data>
+  <data name="4b09d0301ade009ad3b483dd7429a3394af46bd405387e4933944b251e795ea9" xml:space="preserve">
+    <value>电池报告过流</value>
+    <comment>"PX4 event value: Battery reported over-current"</comment>
+  </data>
+  <data name="7f73728a18004bc25720fdad50b97cf3259886e6485e485f9d9f8bd52a18fc89" xml:space="preserve">
+    <value>电池温度低于工作范围</value>
+    <comment>"PX4 event value: Battery temperature is below operating range"</comment>
+  </data>
+  <data name="018e60ab5e419f5ce7bd2a29b76cc0768b31a8c399428052600e461db965b1cf" xml:space="preserve">
+    <value>航向巡航</value>
+    <comment>"PX4 event value: Course"</comment>
+  </data>
+  <data name="c030cc783cefbf14c186ec7c4ab12263b3e7695a02e14fc0f16eee894d1ff80f" xml:space="preserve">
+    <value>电池电量极低</value>
+    <comment>"PX4 event value: Critical battery level"</comment>
+  </data>
+  <data name="a18387dc6a3ca6aceb93a69945b30b26e2a58cfed06d1cd23b53782e55b4d545" xml:space="preserve">
+    <value>下降</value>
+    <comment>"PX4 event value: Descend"</comment>
+  </data>
+  <data name="abcd7b9c9e371566d874dc96dfa78f65a8c94caf0429052e8e8403ad990bb72c" xml:space="preserve">
+    <value>电池电量已达到紧急水平</value>
+    <comment>"PX4 event value: Emergency battery level"</comment>
+  </data>
+  <data name="a2f6544c3fa7869cbd5a4a95fa31470514d651982199e1daf8c8b3cb8ca0f4a3" xml:space="preserve">
+    <value>外部模式 1</value>
+    <comment>"PX4 event value: External 1"</comment>
+  </data>
+  <data name="4505082d8d56eefc12f2e12a4770300cbc07cabc02c999dc7407e862858106c8" xml:space="preserve">
+    <value>外部模式 2</value>
+    <comment>"PX4 event value: External 2"</comment>
+  </data>
+  <data name="8426fc2219001c1378265b2c109f224aced6d76f7394629a5831af16a65ddbef" xml:space="preserve">
+    <value>外部模式 3</value>
+    <comment>"PX4 event value: External 3"</comment>
+  </data>
+  <data name="ff9116cc690b18761a8596b6faee7050dca0a3a4c5c9a3f318e1320fad3115e3" xml:space="preserve">
+    <value>外部模式 4</value>
+    <comment>"PX4 event value: External 4"</comment>
+  </data>
+  <data name="3117214f85b159930bf95230a5b0b85833d5fd970f85e949895ae0e89eedabc5" xml:space="preserve">
+    <value>外部模式 5</value>
+    <comment>"PX4 event value: External 5"</comment>
+  </data>
+  <data name="4c6bef5168703b1357ec88abbed13ef7ccb3aa0437e218d190357f5805fa8e54" xml:space="preserve">
+    <value>外部模式 6</value>
+    <comment>"PX4 event value: External 6"</comment>
+  </data>
+  <data name="15083fb71743e5e0babe93f1b019d896334e4fd35ee762734c266e31a6f7ed37" xml:space="preserve">
+    <value>外部模式 7</value>
+    <comment>"PX4 event value: External 7"</comment>
+  </data>
+  <data name="e8c70cc4134a285899e78e3a94d0d869627bcd4428d5c2904f3137faddc08904" xml:space="preserve">
+    <value>外部模式 8</value>
+    <comment>"PX4 event value: External 8"</comment>
+  </data>
+  <data name="ff7befc9b0a6c2eb7aee66d02dad6f605a9109c0af48758762d24b6df5752afd" xml:space="preserve">
+    <value>跟踪目标</value>
+    <comment>"PX4 event value: Follow Target"</comment>
+  </data>
+  <data name="a086d654e17ac07d1cd9af32171fa26854425d48564bf396a0f79373214cef9e" xml:space="preserve">
+    <value>与地面站的连接已断开</value>
+    <comment>"PX4 event value: GCS connection loss"</comment>
+  </data>
+  <data name="0d56994cc638cc223b8acda682812a9bdc9aadea0071d250bda5148941848b36" xml:space="preserve">
+    <value>陀螺仪</value>
+    <comment>"PX4 event value: Gyroscope"</comment>
+  </data>
+  <data name="a3c35dce52392ed842c2918b04b11d13017798c3749da25edcc371c60ff4a215" xml:space="preserve">
+    <value>错误次数过多</value>
+    <comment>"PX4 event value: High Error Count"</comment>
+  </data>
+  <data name="d9636f363d8e9e2b3da609c703d0e717799dc546e9404d9c3f0552ebeb5455ef" xml:space="preserve">
+    <value>错误密度过高</value>
+    <comment>"PX4 event value: High Error Density"</comment>
+  </data>
+  <data name="23ec8292e3e0d7e106fbd4fb1e5eb4f6cf9746745221db5f7247ec58c4ff7e34" xml:space="preserve">
+    <value>保持</value>
+    <comment>"PX4 event value: Hold"</comment>
+  </data>
+  <data name="8134244fed8b8c34f7251c5484a610683f57c19545ca6b63ae088cc300140b80" xml:space="preserve">
+    <value>着陆</value>
+    <comment>"PX4 event value: Land"</comment>
+  </data>
+  <data name="33f0aef8aa6428a8c095d6b498a2f8b68185dae2565d68adc7083ecae4bf5f33" xml:space="preserve">
+    <value>请立即着陆</value>
+    <comment>"PX4 event value: Land now!"</comment>
+  </data>
+  <data name="040024f0bfd7a938ef78dc11c2b2f9f2ca9bf4832651d99ecb75b0e7a9cc15c0" xml:space="preserve">
+    <value>电池电量低</value>
+    <comment>"PX4 event value: Low battery level"</comment>
+  </data>
+  <data name="53276eb2ac47a6ed6a0e43306ed062d99ed79a62d3901e5d757bb2146d8b2afd" xml:space="preserve">
+    <value>磁力计</value>
+    <comment>"PX4 event value: Magnetometer"</comment>
+  </data>
+  <data name="42932530ed1a52d299e451755d7e18b17b6dedd59acfb53dc81d1c16c23ba0b2" xml:space="preserve">
+    <value>手动</value>
+    <comment>"PX4 event value: Manual"</comment>
+  </data>
+  <data name="d77f7270aeff4a74596165020a60a3501f8c8385b893b43df26377d6a886bd35" xml:space="preserve">
+    <value>手动控制信号丢失</value>
+    <comment>"PX4 event value: Manual control loss"</comment>
+  </data>
+  <data name="926212eef7d72b574c135d2058d7fded98fd664bd7b7b2b0a4d86eb9463bb823" xml:space="preserve">
+    <value>任务</value>
+    <comment>"PX4 event value: Mission"</comment>
+  </data>
+  <data name="d5323031032a7d90ae010b05a281099046ff4c05458ba7c0fe66db25ef11390f" xml:space="preserve">
+    <value>电机转速超出限制</value>
+    <comment>"PX4 event value: Motor RPM is exceeding the limits"</comment>
+  </data>
+  <data name="fe22ef77fa14b2a7a58fa26a0f3c6462035ee6a4da0a99e9a78e60e36caf02a9" xml:space="preserve">
+    <value>电机温度达到临界值</value>
+    <comment>"PX4 event value: Motor has reached a critical temperature"</comment>
+  </data>
+  <data name="f5f4cd7da138888e4edfbe06d9fe9c3d943264f183ca9d7aa74c2c8150debfce" xml:space="preserve">
+    <value>电机过热</value>
+    <comment>"PX4 event value: Motor is over-heating"</comment>
+  </data>
+  <data name="706eecf3ca873dc90af2cbdb75123a0bd7e0cbfc80ac8c21a153b6d22ddf790f" xml:space="preserve">
+    <value>电机堵转</value>
+    <comment>"PX4 event value: Motor stalled"</comment>
+  </data>
+  <data name="90f542428923a7ced8c87d98368871a4f3ee75671d7cdd80e464ba3fcca708e0" xml:space="preserve">
+    <value>无数据</value>
+    <comment>"PX4 event value: No data"</comment>
+  </data>
+  <data name="53b9a37819f3bc9a669ce41771e3e123c900fc93235d3e2342bcf3781cdd593e" xml:space="preserve">
+    <value>外部控制</value>
+    <comment>"PX4 event value: Offboard"</comment>
+  </data>
+  <data name="18d45305fe87bcee4f30754d7a757a0262897de086d0de24237f379f7733b012" xml:space="preserve">
+    <value>一个或多个电芯发生故障</value>
+    <comment>"PX4 event value: One or more battery cells have failed"</comment>
+  </data>
+  <data name="808cc3fa9939a12c0dec31b63e8aa4dce7f51ff351e2ee243590f7ad768801e6" xml:space="preserve">
+    <value>盘旋</value>
+    <comment>"PX4 event value: Orbit"</comment>
+  </data>
+  <data name="a4c8b4c546b2eb0353a8d1d08540b7c9e062bf2a4592f6614fe580abc247e2ff" xml:space="preserve">
+    <value>低速位置</value>
+    <comment>"PX4 event value: Position Slow"</comment>
+  </data>
+  <data name="39ed9cd1b186b1aab6ba61d4320748268ec77968e1a69d931e99b560a2b884d1" xml:space="preserve">
+    <value>位置</value>
+    <comment>"PX4 event value: Position control"</comment>
+  </data>
+  <data name="2497a9e21d00182916fa5f90dd31a9fbc7e9e302aa6eccfcfd254ca7e43b0c70" xml:space="preserve">
+    <value>位置模式</value>
+    <comment>"PX4 event value: Position mode"</comment>
+  </data>
+  <data name="5e65ea6c1ab498fd4dcecc863cb0406614e0557239c1d2608f569ebf57627147" xml:space="preserve">
+    <value>精确着陆</value>
+    <comment>"PX4 event value: Precision Landing"</comment>
+  </data>
+  <data name="44cfda0710c0d69f54ecb8e40a32b3d9500beb873ab2f48f1a6cfb5c983ec1c2" xml:space="preserve">
+    <value>遥控按钮</value>
+    <comment>"PX4 event value: RC (button)"</comment>
+  </data>
+  <data name="8ed7feeb72ffa65e80278a96ce041c6020e6344f32d100051c02145a41636f36" xml:space="preserve">
+    <value>遥控按钮</value>
+    <comment>"PX4 event value: RC button"</comment>
+  </data>
+  <data name="55a6be4995fc17e60ec977c1fce4e325b81f330fbb4e051bbb337a6888468ead" xml:space="preserve">
+    <value>遥控开关</value>
+    <comment>"PX4 event value: RC switch"</comment>
+  </data>
+  <data name="bc06a325437a590dc0d0084a5a1e1a30bddef1e0be61c9e6f40afb228a963d82" xml:space="preserve">
+    <value>返航</value>
+    <comment>"PX4 event value: RTL"</comment>
+  </data>
+  <data name="2875d8d733bf8025e506ff7a587e0aed9ace444b85fed944b6ab16b927f13e6e" xml:space="preserve">
+    <value>请降低油门！</value>
+    <comment>"PX4 event value: Reduce throttle!"</comment>
+  </data>
+  <data name="befd9f5feec3c30c663a794c1c6d190be893f984d67a150d1f37b8c0012fcc85" xml:space="preserve">
+    <value>剩余续航时间不足</value>
+    <comment>"PX4 event value: Remaining flight time low"</comment>
+  </data>
+  <data name="eb3102ac7239cd6e0d6642b409d43c39fc440a560e9f49e9abd3303707eac1ea" xml:space="preserve">
+    <value>自稳</value>
+    <comment>"PX4 event value: Stabilized"</comment>
+  </data>
+  <data name="1bf2f1f0f8f2923c003c7a47cc45846b69b5330e865cbac873714a9ef5d51bb7" xml:space="preserve">
+    <value>自稳模式</value>
+    <comment>"PX4 event value: Stabilized mode"</comment>
+  </data>
+  <data name="3a3c7149afe861809916f63e40e51c3c6b1b0c0a5143958d64177c2c9c01b52c" xml:space="preserve">
+    <value>数据过期</value>
+    <comment>"PX4 event value: Stale data"</comment>
+  </data>
+  <data name="1a8eb390732cb57bc6fa374c061df8e67d5c725bb47409ccf7e9fb94dc6170c7" xml:space="preserve">
+    <value>摇杆手势</value>
+    <comment>"PX4 event value: Stick gesture"</comment>
+  </data>
+  <data name="cd6ad5ca80e489c6c2e5f95c756717af64a803a0c4bd2e3076a72af54b8720a0" xml:space="preserve">
+    <value>起飞</value>
+    <comment>"PX4 event value: Takeoff"</comment>
+  </data>
+  <data name="feba9e5dce9a8d6f4c6e54aad6941b37e2f23730f305533b67e0045b26e092ab" xml:space="preserve">
+    <value>超时</value>
+    <comment>"PX4 event value: Timeout"</comment>
+  </data>
+  <data name="d1b696d36b67a9bfaf02c72bb730793465298a9f9d88c53743e47cae23b9e994" xml:space="preserve">
+    <value>切换至待机</value>
+    <comment>"PX4 event value: Transition to standby"</comment>
+  </data>
+  <data name="610530bdecaf1f18bc406ec11b37759a432a7a61c5cb0ea7acc81a1c1511c797" xml:space="preserve">
+    <value>电压不匹配，请使用电量相当的电池</value>
+    <comment>"PX4 event value: Voltage mismatch, use equally charged batteries"</comment>
+  </data>
+  <data name="b450beb3a35935ccadecd7ea7bbf7735d8161b3821fb5b9b46ad1c117124a5de" xml:space="preserve">
+    <value>VTOL 起飞</value>
+    <comment>"PX4 event value: Vtol Takeoff"</comment>
+  </data>
+  <data name="e6c0f6fdc1077ec53ed3749f26c8b4f30f9608bb540e35f2e789bd114796a6c3" xml:space="preserve">
+    <value>飞行前自动锁定</value>
+    <comment>"PX4 event value: auto preflight disarming"</comment>
+  </data>
+  <data name="cb77990cf775182af379e2bfb392e755befdbc923bf961e5a27098fec9ae056b" xml:space="preserve">
+    <value>检测到硬件故障</value>
+    <comment>"PX4 event value: detected a generic hardware failure"</comment>
+  </data>
+  <data name="b3b7bfd1535237c2aa79c3869cd0ce48a1fc96e079742bd1daa7413d4a230abe" xml:space="preserve">
+    <value>检测到过流</value>
+    <comment>"PX4 event value: detected over current"</comment>
+  </data>
+  <data name="4b0ff4e612c6d420f42578100e5d5f6287a6983aafda941b95eab6eb258a0467" xml:space="preserve">
+    <value>检测到过压</value>
+    <comment>"PX4 event value: detected over voltage"</comment>
+  </data>
+  <data name="0cbf5550738e2d896c446a9f569af060950849e4a64d827bc88d60a75d8468c0" xml:space="preserve">
+    <value>锁定</value>
+    <comment>"PX4 event value: disarm"</comment>
+  </data>
+  <data name="c3bcea127aea42e6aec44c647a6169b368bde4275174343437ead888d320d5b8" xml:space="preserve">
+    <value>外部指令</value>
+    <comment>"PX4 event value: external command"</comment>
+  </data>
+  <data name="aec5470efee4ff5efcd4bb12ad7577fea615e31a620ddd2990bd02fdd4d07180" xml:space="preserve">
+    <value>失效保护</value>
+    <comment>"PX4 event value: failsafe"</comment>
+  </data>
+  <data name="3548d0a5fed261c300c23a85eed4ed529fcb05449ec9c5150de9dec01916ecf7" xml:space="preserve">
+    <value>故障检测器</value>
+    <comment>"PX4 event value: failure detector"</comment>
+  </data>
+  <data name="1fa8ffd1bb36c718b209c35d1b9df398f9ddf4b2c24f70593c9d3c522383e392" xml:space="preserve">
+    <value>内部指令</value>
+    <comment>"PX4 event value: internal command"</comment>
+  </data>
+  <data name="bbb5f2bf079f1b8b0c3c65b5830acf4ebd2bb376770f5b0fcb38c0f236396824" xml:space="preserve">
+    <value>过热</value>
+    <comment>"PX4 event value: is over-heating"</comment>
+  </data>
+  <data name="1be769e69b7fa9abbff974c4a22ab03f82c96285bcbee8f4825a816f1609c81f" xml:space="preserve">
+    <value>电机急停开关</value>
+    <comment>"PX4 event value: kill switch"</comment>
+  </data>
+  <data name="90c860b74adf21ab61316f2ad728e716396125b5f67a3dae5c5f13dde3707661" xml:space="preserve">
+    <value>着陆</value>
+    <comment>"PX4 event value: landing"</comment>
+  </data>
+  <data name="fe10606b367b4bc0b42f333817328bfbe640b0e38c8f747deecd9e79214bbcfc" xml:space="preserve">
+    <value>锁止</value>
+    <comment>"PX4 event value: lockdown"</comment>
+  </data>
+  <data name="13969b55b53a9e05c7fa11e9884031d01ccbb05b18d0dc18371678221d1c22d2" xml:space="preserve">
+    <value>任务启动</value>
+    <comment>"PX4 event value: mission start"</comment>
+  </data>
+  <data name="213f812f82f0a484055ceec31c6fbb74eae8acb4a2cbd3a910777005926922c3" xml:space="preserve">
+    <value>飞行前无操作</value>
+    <comment>"PX4 event value: preflight inaction"</comment>
+  </data>
+  <data name="c29608a3d436406b0254d7495186242854d416e7ec175cb6334ccf54db85c8a1" xml:space="preserve">
+    <value>温度达到临界值</value>
+    <comment>"PX4 event value: reached a critical temperature"</comment>
+  </data>
+  <data name="6351077a66ca3ee4853628b5034fd836ac98dda338c1601fbd75c3871ad6b38c" xml:space="preserve">
+    <value>收到无效的控制指令</value>
+    <comment>"PX4 event value: received an invalid control command"</comment>
+  </data>
+  <data name="2236db7511ad2dc0fbb98fef8346719f7854e16392cd39182a7ca5f3fb34a36b" xml:space="preserve">
+    <value>关机请求</value>
+    <comment>"PX4 event value: shutdown request"</comment>
+  </data>
+  <data name="efb9aa33d41a176536ef5505591755d76455414a9d5a817819ad5b5c5ce8ce96" xml:space="preserve">
+    <value>摇杆手势</value>
+    <comment>"PX4 event value: stick gesture"</comment>
+  </data>
+  <data name="26bd63b44d7042e759275fa4b419f17f45d8f758145c891a8dded8ab0d1878c9" xml:space="preserve">
+    <value>告警</value>
+    <comment>"PX4 event value: warning"</comment>
   </data>
   <data name="f54409ec533e3e69d835a4227350dfe221aa4976c5901a5820d45b0429540b4c" xml:space="preserve">
     <value>错误次数过多</value>
@@ -27179,6 +27699,10 @@ VLAN 标记</value>
     <value>返航（放弃任务）</value>
     <comment>"RTL (abandon mission)"</comment>
   </data>
+  <data name="0bcc8e277a15a26b8208cff90b958d5407c7c706df6752515504f48d1c68b783" xml:space="preserve">
+    <value>RTL 任务着陆：爬升至 {0} 米</value>
+    <comment>"RTL Mission Land: climb to {0} m"</comment>
+  </data>
   <data name="c64fd3909f2b3ed57bd9fd2fc73faff13bd81357a664eb87de21457f0c329a8b" xml:space="preserve">
     <value>返航任务着陆：爬升至 {0} m</value>
     <comment>"RTL Mission land: climb to {0} m\t"</comment>
@@ -27211,6 +27735,10 @@ VLAN 标记</value>
     <value>返航测距仪异常，改用相对返航点高度</value>
     <comment>"RTL: rangefinder unhealthy, using alt-above-home"</comment>
   </data>
+  <data name="70a1b18df33b3cdb0f075926f672c651fc4344a0f189709e28565c43fca08dc5" xml:space="preserve">
+    <value>RTL：从 {0} 米开始返航（高于目的地 {1} 米）</value>
+    <comment>"RTL: start return at {0} m ({1} m above destination)"</comment>
+  </data>
   <data name="0815747e2aef08d542e2412eb85de13bc600c6250837bb044ce30fed974d0a3f" xml:space="preserve">
     <value>返航：从 {0} m 高度开始返航（高于目的地 {1} m）</value>
     <comment>"RTL: start return at {0} m ({1} m above destination)\t"</comment>
@@ -27226,6 +27754,10 @@ VLAN 标记</value>
   <data name="cbecc393455642e567ade5666900b6244d0d2d3db0fef2d7142fd02dac6faf8b" xml:space="preserve">
     <value>RTL：不支持该 MAV_FRAME</value>
     <comment>"RTL: unsupported MAV_FRAME\t"</comment>
+  </data>
+  <data name="e0e80ad805828048975f979c70a4310c165319934099be3daf3eb26a1fd5e929" xml:space="preserve">
+    <value>RTL：不支持 MAV_FRAME（{0}）</value>
+    <comment>"RTL: unsupported MAV_FRAME ({0})"</comment>
   </data>
   <data name="8cd62cca5acf3e924ebab51c5251afb2795fcdc74c5d7a5f293b79ca786d3a0c" xml:space="preserve">
     <value>RTSP 视频流</value>
@@ -27684,6 +28216,10 @@ VLAN 标记</value>
   <data name="ba19e9c3d5f49882ddaafed4f286a8a81491150426d321179270e27e74a89097" xml:space="preserve">
     <value>红色</value>
     <comment>"Red"</comment>
+  </data>
+  <data name="7891de9cd256bd7073d6968c792fc1dba9a4ef5d181a607e82d2f75bfd2a4b6b" xml:space="preserve">
+    <value>请减小下滑角、将入口高度降低 {0} 米，或将着陆进近距离增加 {1} 米</value>
+    <comment>"Reduce the glide slope, lower the entrance altitude {0} meters, or increase the landing approach distance {1} meters"</comment>
   </data>
   <data name="e1cdbe002f7f41950261f709867c6a00bcf7ef183c317b4957f3fbe1dbae40e1" xml:space="preserve">
     <value>。请降低油门</value>
@@ -28357,6 +28893,10 @@ gps_point：跟踪单个地面点</value>
     <value>SET_POSITION_TARGET_GLOBAL_INT 不支持 force 字段</value>
     <comment>"SET_POSITION_TARGET_GLOBAL_INT force not supported\t"</comment>
   </data>
+  <data name="3613e73e1669e7b2c20ee7911978ee4acd25823d7447b639e3f9a847e27d93c5" xml:space="preserve">
+    <value>SET_POSITION_TARGET_GLOBAL_INT 的坐标系 {0} 无效</value>
+    <comment>"SET_POSITION_TARGET_GLOBAL_INT invalid coordinate frame {0}"</comment>
+  </data>
   <data name="18a7f3a1885be6b062b84d6d115bb6bd5dd7e9dfa2ef3852932e4bef3a129eb2" xml:space="preserve">
     <value>SET_POSITION_TARGET_GLOBAL_INT 的坐标系 {0} 无效</value>
     <comment>"SET_POSITION_TARGET_GLOBAL_INT invalid coordinate frame {0}\t"</comment>
@@ -28376,6 +28916,10 @@ gps_point：跟踪单个地面点</value>
   <data name="c5f5bcc62135c91cf625aca22728504d0b33a17f54f71e53669ffe184e647afa" xml:space="preserve">
     <value>SET_POSITION_TARGET_LOCAL_NED：不支持 FORCE</value>
     <comment>"SET_POSITION_TARGET_LOCAL_NED: FORCE is not supported"</comment>
+  </data>
+  <data name="9382188205b0f98ed7b9f587fa6953699c94f9d0a3e2bdd62ea6bafccdac5401" xml:space="preserve">
+    <value>SET_POSITION_TARGET_LOCAL_NED：不支持坐标系 {0}</value>
+    <comment>"SET_POSITION_TARGET_LOCAL_NED: coordinate frame {0} unsupported"</comment>
   </data>
   <data name="a09717c995054f28927e437987ffb374353427b56a7266973e089b62bd815e1f" xml:space="preserve">
     <value>SET_POSITION_TARGET_LOCAL_NED 无效：缺少位置、速度或加速度</value>
@@ -31076,6 +31620,10 @@ gps_point：跟踪单个地面点</value>
     <value>停止使用罗盘</value>
     <comment>"Stopping compass use"</comment>
   </data>
+  <data name="6e29ec0444de9587d592cfc0035112dbd1c939b4cd810f4d87ca10a2aae5172b" xml:space="preserve">
+    <value>存储空间已满，剩余 {0} MiB</value>
+    <comment>"Storage full: {0} MiB free"</comment>
+  </data>
   <data name="a81f6315ed5c52de18330393b88d5c3c26dd3ba848874ee9e47681cac7813869" xml:space="preserve">
     <value>强磁干扰</value>
     <comment>"Strong magnetic interference"</comment>
@@ -31329,6 +31877,10 @@ Acc：当前测定位置的精度
   <data name="53519c2c3227410dd3da380fe662d2224bd441b5a59651329a7523da6747ee97" xml:space="preserve">
     <value>目前无法切换到起飞模式</value>
     <comment>"Switching to Takeoff is currently not available."</comment>
+  </data>
+  <data name="be37e93a9edd6c69c170d2b37770af88caf1ea008ad428e5141e63eee71230a3" xml:space="preserve">
+    <value>当前无法切换至「{0}」模式</value>
+    <comment>"Switching to mode '{0}' is currently not possible"</comment>
   </data>
   <data name="3cceb5ef0b1404eeadff2a57b4f75db207edb259ea4c4833e0a2e155a683992d" xml:space="preserve">
     <value>当前无法切换到此模式</value>
@@ -31782,6 +32334,18 @@ Acc：当前测定位置的精度
   <data name="03e93af61d4fefdbfe89fdf2de25b7637de8b294977425a4135698dd26c732cf" xml:space="preserve">
     <value>目标高度百位分量（含小数）</value>
     <comment>"Target altitude hundreds component (fractional)"</comment>
+  </data>
+  <data name="0230adfd66bab4d66e85955d18732dc9e3b02b7a083803ab852dfc393470f684" xml:space="preserve">
+    <value>相对目标：不支持坐标系 {0}</value>
+    <comment>"Target relative: unsupported coordinate frame {0}"</comment>
+  </data>
+  <data name="8503b1c07629a7f6efa1ca45e5eb553b057e411b56e55ed0f657aa569f5dafd1" xml:space="preserve">
+    <value>相对目标：q_sensor 未填写时不支持坐标系 {0}</value>
+    <comment>"Target relative: unsupported coordinate frame {0} when the q_sensor is not filled"</comment>
+  </data>
+  <data name="6b40c2b051740364546e4892cc4c303a9ad22cdbb2b113aee94b6f82a3182abe" xml:space="preserve">
+    <value>相对目标：不支持类型 {0}</value>
+    <comment>"Target relative: unsupported type {0}"</comment>
   </data>
   <data name="1862ac6b2c5d6191498ff4eb5c2673bd9fc24f490afb3cc973438ace907887f3" xml:space="preserve">
     <value>SD 卡上有任务看门狗转储</value>
@@ -32929,6 +33493,30 @@ Acc：当前测定位置的精度
     <value>近距离交通告警！{0} 点钟方向有飞机，{1}，建议{2}。</value>
     <comment>"Traffic Close! {0} O'Clock {1}; {2};"</comment>
   </data>
+  <data name="57072907b81827b546f4428057e29b3757a599283f8e8aabc380af1a760baca2" xml:space="preserve">
+    <value>与空中交通目标 {0} 的冲突已解除</value>
+    <comment>"Traffic Conflict Resolved {0}!"</comment>
+  </data>
+  <data name="2a1f5651886cfd0a1b902aec33dc371d254c123839e82af47485ce2aa2393013" xml:space="preserve">
+    <value>与空中交通目标 {0} 的冲突记录超时，已从缓冲区移除</value>
+    <comment>"Traffic Conflict {0} Expired and removed from buffer"</comment>
+  </data>
+  <data name="03e5c8d8804b91fa8e7fcd2e0680dfa5a54303a87bdf8c1478c8b841ff3d554b" xml:space="preserve">
+    <value>空中交通告警：ICAO 地址 {0}，间隔距离 {1}，航向 {2}</value>
+    <comment>"Traffic alert - ICAO Address {0}! Separation Distance {1}, Heading {2}"</comment>
+  </data>
+  <data name="91b4580fc16ae6f3b58deca62dbcfd9cc0bbdab5db13098b2f279dd8c316a586" xml:space="preserve">
+    <value>空中交通告警：ICAO 地址 {0}，间隔距离 {1}，航向 {2}，正在保持位置</value>
+    <comment>"Traffic alert - ICAO Address {0}! Separation Distance {1}, Heading {2}, holding position"</comment>
+  </data>
+  <data name="cc78ecbc7cca9cbb1ce4a08856ee179414a81d17d3d1f9e4f2888db8786934ad" xml:space="preserve">
+    <value>空中交通告警：ICAO 地址 {0}，间隔距离 {1}，航向 {2}，正在着陆</value>
+    <comment>"Traffic alert - ICAO Address {0}! Separation Distance {1}, Heading {2}, landing"</comment>
+  </data>
+  <data name="43622451e7ff9e1e0d8b00f9420f4d87927b38dbdb0e37cba80c57220da9889f" xml:space="preserve">
+    <value>空中交通告警：ICAO 地址 {0}，间隔距离 {1}，航向 {2}，正在返航</value>
+    <comment>"Traffic alert - ICAO Address {0}! Separation Distance {1}, Heading {2}, returning home"</comment>
+  </data>
   <data name="23f6e3539b6184c7e740af286485ddc6c2513d092e4a5b515184658615166d0f" xml:space="preserve">
     <value>交通避让系统连接已丢失</value>
     <comment>"Traffic avoidance system lost"</comment>
@@ -33414,6 +34002,10 @@ Acc：当前测定位置的精度
     <value>卸载驱动器</value>
     <comment>"Unmount Drive"</comment>
   </data>
+  <data name="fd7abcad44a1df2a4132dfa3850b0c386c5975925797515d61969114175909fb" xml:space="preserve">
+    <value>不支持的 ARM_DISARM 参数：{0}</value>
+    <comment>"Unsupported ARM_DISARM param: {0}"</comment>
+  </data>
   <data name="75e0bde1209ecbd61fa60fcd3d64f8511554b2da87e826d64e7a03f06664db01" xml:space="preserve">
     <value>不支持的 ARM_DISARM 参数：{0}</value>
     <comment>"Unsupported ARM_DISARM param: {0}\t"</comment>
@@ -33661,6 +34253,10 @@ Acc：当前测定位置的精度
   <data name="b6afc35a7a0d2449a700bfe193e20782d0a385bdd61ee1c1af41261120d640c3" xml:space="preserve">
     <value>正在使用备用位置</value>
     <comment>"Using backup location"</comment>
+  </data>
+  <data name="59a8c5da2bc887654464d3f26c73ec7c02f1588ac33bbd9fa5d695f3f52cec7b" xml:space="preserve">
+    <value>采用默认起飞高度：{0} 米</value>
+    <comment>"Using default takeoff altitude: {0} m"</comment>
   </data>
   <data name="0a807dad15e764a3df06b3fecef245346073b572fb2247015c84c20be38d953b" xml:space="preserve">
     <value>使用默认起飞高度：{0} m</value>
@@ -34163,6 +34759,18 @@ Acc：当前测定位置的精度
     <value>无法读取航点</value>
     <comment>"Waypoint could not be read.\t"</comment>
   </data>
+  <data name="80a6797c556dddcff8c8757a838c2400a9e4371c9e706e64d0dd34b90642c18c" xml:space="preserve">
+    <value>航点序号超出列表容量（上限：{0}）</value>
+    <comment>"Waypoint index eceeds list capacity (maximum: {0})"</comment>
+  </data>
+  <data name="7b01e116c508a383cdec14dc7b4b4484ad3108d8a125d06314a9d1abe8bdce6a" xml:space="preserve">
+    <value>航点序号越界（当前 {0} ≥ 总数 {1}）</value>
+    <comment>"Waypoint index out of bounds (current {0} &gt;= total {1})"</comment>
+  </data>
+  <data name="4be25b445aba5fb50865ffa8e8ac707901fd28e6ec8caa0486b5a579537a984a" xml:space="preserve">
+    <value>无法从存储中读取航点 {0}</value>
+    <comment>"Waypoint {0} could not be read from storage"</comment>
+  </data>
   <data name="e44e7c221a0bb513adc267030104e5d3265dec8f749aba9c6ab1ea5013da4b7e" xml:space="preserve">
     <value>航点 {0} · {1}</value>
     <comment>"Waypoint {0} · {1}"</comment>
@@ -34291,6 +34899,14 @@ http://www.magnetic-declination.com/</value>
   <data name="0e4c4183c4bd638d0dc17fb5ba34f976afb3585763b20d24a850f61136c70db3" xml:space="preserve">
     <value>风速 (speed)</value>
     <comment>"Wind Velocity (speed)"</comment>
+  </data>
+  <data name="8b48c6c24eb0650059296900e9cefad88193ac50e4b7510ff8ac470d461ffdfa" xml:space="preserve">
+    <value>风速超过限制（{0} m/s），建议着陆</value>
+    <comment>"Wind speed above limit ({0} m/s), landing advised"</comment>
+  </data>
+  <data name="22feb96428ab51c3bb27da5cfe3e8a5e571bcf27a620031939a65ad8f3438e5f" xml:space="preserve">
+    <value>风速超过限制（{0} m/s）</value>
+    <comment>"Wind speed is above limit ({0} m/s)"</comment>
   </data>
   <data name="5347455f90ddb58e3b15723e9de08b41d6e63bc44c3da1bd214351fa3ade8bb3" xml:space="preserve">
     <value>窗口图标</value>
@@ -35960,6 +36576,14 @@ http://www.magnetic-declination.com/</value>
     <value>通过 SCP/SSH 下载日志（APSync）</value>
     <comment>"logdownload via scp - ssh (apsync)"</comment>
   </data>
+  <data name="4a8904e7d9ad4afe0d944016ada72bca219daf38755541445bb2a04572c98980" xml:space="preserve">
+    <value>日志记录：正在打开日志文件 sess{0}/log{1}.ulg</value>
+    <comment>"logging: opening log file sess{0}/log{1}.ulg"</comment>
+  </data>
+  <data name="934ce01347c78ed6a85ae8633b39e0016df616c4ea22e5918cfaa3abd27e8a4a" xml:space="preserve">
+    <value>日志记录：正在打开日志文件 {0}-{1}-{2}/{3}_{4}_{5}.ulg</value>
+    <comment>"logging: opening log file {0}-{1}-{2}/{3}_{4}_{5}.ulg"</comment>
+  </data>
   <data name="6a114875c5dcbb788dcf14d81690e9854680240e04ca412c1b64d4fe217a38a1" xml:space="preserve">
     <value>日志索引</value>
     <comment>"logindex"</comment>
@@ -36638,9 +37262,21 @@ http://www.magnetic-declination.com/</value>
     <value>暂停 {0} 秒</value>
     <comment>"{0} sec Pause"</comment>
   </data>
+  <data name="c188f37cf605ecafc3bb78f6c24272743340be1b58cc62cf15c2a275bce4cf48" xml:space="preserve">
+    <value>{0} #{1} 故障：{2}</value>
+    <comment>"{0} sensor #{1} failure: {2}"</comment>
+  </data>
   <data name="9b0a985af6b6e4f390c446df073c9e637993ad3e04f2f48d7112ab3e64e3a109" xml:space="preserve">
     <value>{0} 面已完成校准</value>
     <comment>"{0} side already completed"</comment>
+  </data>
+  <data name="ad6127a3271544adce4966fa55cf8da6df5867597285d3b84da6866eafa082ac" xml:space="preserve">
+    <value>{0}，正在切换至{1}</value>
+    <comment>"{0}: switching to {1}"</comment>
+  </data>
+  <data name="ddba17a1d5ecffedb6bc07ccf467950d8340bb150aa166c0be3036218ed2b474" xml:space="preserve">
+    <value>{0}，将在 {2} 秒后切换至{1}</value>
+    <comment>"{0}: switching to {1} in {2} seconds"</comment>
   </data>
   <data name="b34b1808ae4de98f100d8325fa9760cfba7473ea78190396129a23cea1af579a" xml:space="preserve">
     <value>{0}已离线</value>
