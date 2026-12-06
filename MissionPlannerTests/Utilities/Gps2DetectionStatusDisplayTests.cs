@@ -1852,7 +1852,7 @@ namespace MissionPlannerTests.Utilities
                 ("#Input Hold Set", (byte)6, (byte)1, "#输入保持已设置"),
                 ("Video Toggle: Source 2", (byte)6, (byte)1, "视频已切换至信号源 2"),
                 ("Reached waypoint #12", (byte)6, (byte)1, (string)null),
-            });
+            }, expectedSpeechNotices: new[] { ("Video Toggle: Source 2", (byte)6) });
         });
 
         [TestMethod]
@@ -2222,7 +2222,14 @@ namespace MissionPlannerTests.Utilities
                 ("Mount: Topotek tracking unsupported lens", (byte)6, (byte)1, "云台：Topotek 跟踪所用镜头不受支持"),
                 ("Xacti: time not set", (byte)6, (byte)1, "Xacti：时间尚未设置"),
                 ("Xacti: recording UNKNOWN", (byte)6, (byte)1, null),
+                ("Viewpro: tracking Lost", (byte)6, (byte)1, "Viewpro：跟踪目标丢失"),
                 ("Viewpro: tracking Lost", (byte)6, (byte)100, null),
+            }, expectedSpeechNotices: new[]
+            {
+                ("RunCam initialized, features 0x040A, 5-key OSD", (byte)6),
+                ("Mount: Topotek tracking unsupported lens", (byte)6),
+                ("Xacti: time not set", (byte)6),
+                ("Viewpro: tracking Lost", (byte)6),
             });
         });
 
@@ -3360,7 +3367,7 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: DroneCAN: Duplicate Node fixture../18!", (byte)2, (byte)1, null),
                 ("Arm: Mount: not healthy", (byte)2, (byte)1, "解锁：云台：工作异常"),
                 ("PreArm: AROT: RPM128 not enabled", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: Mount: not healthy", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", new[]
             {
                 ("PreArm: AROT: RPM128 not enabled", (byte)2, (byte)1, "解锁前：自转降落：RPM 128 未启用"),
@@ -3814,7 +3821,8 @@ namespace MissionPlannerTests.Utilities
                 (MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097c"),
             };
             foreach (var build in detectionBuilds)
-                CheckDisplayPlayback(build.Vehicle, build.Version, build.Hash, detectionCases);
+                CheckDisplayPlayback(build.Vehicle, build.Version, build.Hash, detectionCases,
+                    expectedSpeechNotices: new[] { (detected, (byte)5) });
 
             var errorCases = new[]
             {
@@ -3834,7 +3842,8 @@ namespace MissionPlannerTests.Utilities
                 (MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097c"),
             };
             foreach (var build in errorBuilds)
-                CheckDisplayPlayback(build.Vehicle, build.Version, build.Hash, errorCases);
+                CheckDisplayPlayback(build.Vehicle, build.Version, build.Hash, errorCases,
+                    expectedSpeechNotices: new[] { (unavailable, (byte)3), (unsupported, (byte)3) });
 
             var original = new[]
             {
@@ -3859,7 +3868,8 @@ namespace MissionPlannerTests.Utilities
                 ("GoPro in Solo gimbal detecte", (byte)5, (byte)1, (string)null),
             };
             var original = new[] { (raw, (byte)5, (byte)1, (string)null) };
-            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040500ff, "03c12698", cases);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040500ff, "03c12698", cases,
+                expectedSpeechNotices: new[] { (raw, (byte)5) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040500ff, "cb15fd0a", original);
             CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x04050080, "03c12698", original);
             CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040500ff, "03c12698", original);
@@ -4274,7 +4284,8 @@ namespace MissionPlannerTests.Utilities
                 ("GoPro changing to mode vide", (byte)6, (byte)1, (string)null),
             }).ToArray();
             foreach (var vehicle in new[] { MAVLink.MAV_TYPE.FIXED_WING, MAVLink.MAV_TYPE.GROUND_ROVER, MAVLink.MAV_TYPE.SUBMARINE })
-                CheckDisplayPlayback(vehicle, stable, origin, cases);
+                CheckDisplayPlayback(vehicle, stable, origin, cases,
+                    expectedSpeechNotices: known.Select(item => (item.Raw, item.Severity)).ToArray());
 
             var english = known.Select(row => (row.Raw, row.Severity, row.Component, (string)null)).ToArray();
             CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, stable, origin, english);

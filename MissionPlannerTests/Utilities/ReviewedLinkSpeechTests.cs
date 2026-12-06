@@ -306,6 +306,40 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void CameraDiagnosticsKeepTheOriginalNoticeInfoAndErrorLevels()
+        {
+            const string detected = "GoPro in Solo gimbal detected";
+            const string photo = "GoPro Photo Trigger";
+            const string unavailable = "GoPro Not Available";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040703ffu, CopterHash);
+                    replay.Status(detected, MAV_SEVERITY.NOTICE);
+                    replay.Status(photo, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(0, speaker.Accepted.Count);
+                    replay.Status(unavailable, MAV_SEVERITY.ERROR);
+                    Settings.Instance["severity"] = "5";
+                    replay.Status(detected, MAV_SEVERITY.NOTICE);
+                    replay.Status(photo, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(2, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "6";
+                    replay.Status(photo, MAV_SEVERITY.INFO);
+                    replay.Status(unavailable, MAV_SEVERITY.WARNING);
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.AreEqual(photo, rows[rows.Count - 2].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.INFO, rows[rows.Count - 2].severity);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    "GoPro 不可用", "检测到 Solo 云台中的 GoPro", "GoPro 已触发拍照", unavailable,
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void ReviewedArduPilotEstimatorAndImuSpeechPreservesRawTextAndQueue()
         {
             var cases = new (string Raw, MAV_SEVERITY Severity, string Chinese)[]
