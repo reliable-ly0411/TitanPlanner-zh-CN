@@ -3366,38 +3366,8 @@ namespace MissionPlanner
                                 closestPlane.CallSign,
                                 closestPlane.Tag
                             );
-                            string verticalDirection = closestPlane.Alt > ourLocation.Alt ? "high" : "low";
-                            string recommendedAction = closestPlane.Alt > ourLocation.Alt ? "descend" : "climb";
-                            string speech = "";
-                            // Switch message urgency based on proximity
-                            if (closestPlane.GetDistance(ourLocation) < 1000)
-                            {
-                                // Peak urgency, start with the recommended action
-                                speech = string.Format("{2} NOW! {2} NOW! Traffic {0} O'Clock {1}",
-                                    clock,
-                                    verticalDirection,
-                                    recommendedAction
-                                );
-                            }
-                            else if (closestPlane.GetDistance(ourLocation) < 5000)
-                            {
-                                // High urgency
-                                speech = string.Format("Traffic Close! {0} O'Clock {1}; {2};",
-                                    clock,
-                                    verticalDirection,
-                                    recommendedAction
-                                );
-                            }
-                            else
-                            {
-                                // Low urgency
-                                speech = string.Format("Traffic; {0} O'Clock {1};",
-                                    clock,
-                                    verticalDirection
-                                );
-                            }
-
-                            MainV2.speechEngine.SpeakAsync(speech);
+                            MainV2.speechEngine.SpeakAsync(AdsbSpeech.Format(clock,
+                                closestPlane.Alt > ourLocation.Alt, closestPlane.GetDistance(ourLocation)));
                             lastSpeech = DateTime.Now;
                         }
                     }
