@@ -8162,7 +8162,7 @@ Ctrl+O 从文件加载</value>
     <comment>"Disarm hardware safety switch before testing motors."</comment>
   </data>
   <data name="eaab0f3467db37a1d54ea82e2a05d2e20d1a7eb2d4c5ac9c8f15122431ef2289" xml:space="preserve">
-    <value>请先锁定飞行器，再进行校准</value>
+    <value>请先锁定，再进行校准</value>
     <comment>"Disarm to allow calibration"</comment>
   </data>
   <data name="7532e3ec9a23913f74d717d40037efa159d91606fdd5d5853cfa9a80d66036c6" xml:space="preserve">
@@ -9127,7 +9127,7 @@ Ctrl+O 从文件加载</value>
     <comment>"ERROR: Waypoint index exceeds list capacity\t"</comment>
   </data>
   <data name="8ade767596e91475722f1fcf3f4832b398d78d0b2dddf90288be09bcc07b0876" xml:space="preserve">
-    <value>错误：飞行器解锁时无法设置签名</value>
+    <value>错误：解锁状态下无法设置签名</value>
     <comment>"ERROR: Won't setup signing when armed"</comment>
   </data>
   <data name="3fdf01b57ccd6673ef9482efa08bca4b1fbfc1ad0454ef42638d83db13f364ab" xml:space="preserve">
@@ -18883,7 +18883,7 @@ Ctrl+O 从文件加载</value>
     <comment>"Mission: {0} ReturnPathStart"</comment>
   </data>
   <data name="720f222780bf007e450144bedffd51e87102d723b086098808f6ac1d5c86092f" xml:space="preserve">
-    <value>任务 {0}：运行脚本</value>
+    <value>任务 {0}：发送脚本消息</value>
     <comment>"Mission: {0} Scripting"</comment>
   </data>
   <data name="d848aa9ca7e69ffee3dd494f08d8458cd9a949c8685f6ff69106acdf6098f397" xml:space="preserve">
@@ -18935,7 +18935,7 @@ Ctrl+O 从文件加载</value>
     <comment>"Mission: {0} SetServo"</comment>
   </data>
   <data name="4cf055f5140088a715c82071286e3b9f7cc59e7230c2c33feea61d16ff140fea" xml:space="preserve">
-    <value>任务 {0}：设定偏航角速度</value>
+    <value>任务 {0}：设置航向和移动速度</value>
     <comment>"Mission: {0} SetYawSpd"</comment>
   </data>
   <data name="68c528c9b6fbac0cde11bba91dec20c18a0721c09cdb42a92808691770df8ba1" xml:space="preserve">

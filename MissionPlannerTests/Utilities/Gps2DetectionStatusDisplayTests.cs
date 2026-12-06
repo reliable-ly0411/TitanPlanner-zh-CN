@@ -1169,7 +1169,7 @@ namespace MissionPlannerTests.Utilities
                 (proximity, (byte)2, (byte)1, "解锁前：方向 17° 有障碍物，距离 0.42m（要求大于 0.6m）"),
                 (proximity.Replace("0.42", "0,42"), (byte)2, (byte)1, null),
                 ("PreArm: Safety Switch", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { (copter, (byte)2) });
             InCulture("zh-Hans", () => CheckDisplayPlayback(identity, 0x040703ff, "d9c5097c",
                 new[] { (plane, (byte)2, (byte)1, (string)null) }));
             InCulture("en-US", () => CheckDisplayPlayback(identity, 0x040703ff, "d9c5097c",
@@ -1315,7 +1315,7 @@ namespace MissionPlannerTests.Utilities
                 ("Arm: Motors: H_RSC_AROT_RUNUP must be > H_RSC_AROT_RAMP",
                     (byte)2, (byte)1, "解锁：电机：H_RSC_AROT_RUNUP 必须大于 H_RSC_AROT_RAMP"),
                 ("Motor Test: Disabled on heli", (byte)2, (byte)1, "电机测试：直升机不支持此功能"),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: Motors: H_RSC_AROT_RUNUP must be > H_RSC_AROT_RAMP", (byte)2) });
 
             var untranslated = new[] { (overspeed, (byte)4, (byte)1, (string)null) };
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "7881f752", untranslated);
@@ -1691,6 +1691,10 @@ namespace MissionPlannerTests.Utilities
                 ("Reached waypoint #8. Loiter for 12 seconds", (byte)6, (byte)1, "已到达航点 #8，将在此驻留 12 秒"),
                 ("Reached waypoint #-8", (byte)6, (byte)1, (string)null),
                 ("#Input Hold Set", (byte)6, (byte)1, (string)null),
+            }, expectedSpeechNotices: new[]
+            {
+                ("Crash: Going to HOLD", (byte)0),
+                ("Reached waypoint #8. Loiter for 12 seconds", (byte)6),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "d9c5097c", new[]
             {
@@ -1725,7 +1729,7 @@ namespace MissionPlannerTests.Utilities
             {
                 ("Dock: Docking complete", (byte)6, (byte)1, "靠泊：已完成"),
                 ("Dock: Docking complete", (byte)5, (byte)1, (string)null),
-            });
+            }, expectedSpeechNotices: new[] { ("Dock: Docking complete", (byte)6) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040507ff, "30257f01", new[]
             {
                 ("Bad thrust read, trying to push the other way...", (byte)6, (byte)1,
@@ -1793,7 +1797,7 @@ namespace MissionPlannerTests.Utilities
                 ("Arm: Safety Switch", (byte)2, (byte)1, "解锁：安全开关尚未解除"),
                 ("PreArm: Safety Switch", (byte)2, (byte)1, (string)null),
                 ("Arm: EKF position variance", (byte)2, (byte)1, "解锁：EKF 位置估计方差过大"),
-            }, expectedSpeechNotices: new[] { ("Arm: EKF position variance", (byte)2) });
+            }, expectedSpeechNotices: new[] { ("Arm: Safety Switch", (byte)2), ("Arm: EKF position variance", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040507ff, "0358a9c2", new[]
             {
                 ("PreArm: FS_LONG_TIMEOUT < FS_SHORT_TIMEOUT", (byte)2, (byte)1,
@@ -2080,7 +2084,7 @@ namespace MissionPlannerTests.Utilities
                 ("VisOdom: reset", (byte)4, (byte)1, "视觉里程计：已重置"),
                 ("Scripting: failed to start", (byte)4, (byte)1, null),
                 ("Scripting: file execution failed", (byte)3, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Restored watchdog attitude -4 3 90", (byte)6) });
         });
 
         [TestMethod]
@@ -2096,7 +2100,7 @@ namespace MissionPlannerTests.Utilities
                 ("Arm: Compass 2 not healthy", (byte)2, (byte)1, "解锁：罗盘 2 状态异常"),
                 ("Arm: Compass 4 not healthy", (byte)2, (byte)1, null),
                 ("Arm: Altitude disparity", (byte)2, (byte)1, "解锁：高度估计与气压计高度相差过大"),
-            }, expectedSpeechNotices: new[] { ("Arm: Compass 2 not healthy", (byte)2) });
+            }, expectedSpeechNotices: new[] { ("Arm: Compass 2 not healthy", (byte)2), ("Arm: Altitude disparity", (byte)2) });
         });
 
         [TestMethod]
@@ -2399,7 +2403,7 @@ namespace MissionPlannerTests.Utilities
             {
                 ("Min Alt fence enabled (auto enable)", (byte)5, (byte)1, "最低高度围栏已自动启用"),
                 ("Min Alt fence enabled (auto enable)", (byte)5, (byte)100, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Min Alt fence enabled (auto enable)", (byte)5) });
         });
 
         [TestMethod]
@@ -2678,12 +2682,12 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: Throttle below failsafe", (byte)2, (byte)1, "解锁前：油门低于失效保护阈值"),
                 ("PreArm: EKF velocity variance", (byte)2, (byte)1, "解锁前：EKF 速度估计方差过大"),
                 ("PreArm: Internal errors 0x1 l:2 mapfailure", (byte)2, (byte)100, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: Internal errors 0x1 l:65535 mapfailure", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", new[]
             {
                 ("Arm: Collective too high", (byte)2, (byte)1, "解锁：总距过高"),
                 ("PreArm: Collective too high", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: Collective too high", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
             {
                 ("PreArm: Compass 2 not healthy", (byte)2, (byte)1, "解锁前：罗盘 2 状态异常"),
@@ -2716,6 +2720,9 @@ namespace MissionPlannerTests.Utilities
                     "已忽略 SET_POSITION_TARGET_LOCAL_NED，请在掩码中设置 ACC_IGNORE"),
                 ("Ignoring SET_POSITION_TARGET_LOCAL; set ACC_IGNORE in mask", (byte)6, (byte)1, null),
                 ("No ap_message for mavlink id (420)", (byte)6, (byte)1, null),
+            }, expectedSpeechNotices: new[]
+            {
+                ("Ignoring SET_POSITION_TARGET_LOCAL_NED; set ACC_IGNORE in mask", (byte)6),
             });
         });
 
@@ -2733,7 +2740,7 @@ namespace MissionPlannerTests.Utilities
                 ("RCInput: decoding SBUS (Bytes)", (byte)7, (byte)1, "遥控输入：正在解码 SBUS（串口字节）"),
                 ("RCInput: decoding SBUS (Unknown)", (byte)7, (byte)1, null),
                 ("AHRS: External active", (byte)6, (byte)1, "AHRS：外部姿态航向参考系统已启用"),
-            });
+            }, expectedSpeechNotices: new[] { ("Circle and Polygon fences in 7.5m", (byte)5) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
             {
                 ("AutoTune: Saved gains for Yaw(E)", (byte)5, (byte)1, "自动调参：已保存偏航（E）增益"),
@@ -2768,7 +2775,7 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: Airspeed: 0 need pre-flight calibration", (byte)2, (byte)1, null),
                 ("Motor Test: Check frame class and type", (byte)2, (byte)1, "电机测试：请检查机架类别和类型"),
                 ("Motor Test: Disabled on heli", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: winch unhealthy", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", new[]
             {
                 ("Motor Test: Disabled on heli", (byte)2, (byte)1, "电机测试：直升机不支持此功能"),
@@ -2799,7 +2806,7 @@ namespace MissionPlannerTests.Utilities
             {
                 ("Arm: winch unhealthy", (byte)2, (byte)1, "解锁：绞盘工作异常"),
                 ("Arm: winch unhealthy", (byte)2, (byte)100, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: winch unhealthy", (byte)2) });
             const string deprecated = "Received message (MAVLINK_MSG_ID_SET_HOME_POSITION) is deprecated";
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040200ff, "67892169", new[]
             {
@@ -2923,11 +2930,16 @@ namespace MissionPlannerTests.Utilities
                 ("IOMCU: 410 2003", (byte)6, (byte)1, null),
                 ("IOMCU: 410 2003 411fc231", (byte)4, (byte)1, null),
                 ("IOMCU: 410 2003 411fc231", (byte)6, (byte)100, null),
+            }, expectedSpeechNotices: new[]
+            {
+                ("IOMCU: 410 2003 411fc231", (byte)6),
+                ("IOMCU: fff ffff ffffffff", (byte)6),
+                ("IOMCU: 0 0 0", (byte)6),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040701ff, "dbe79216", new[]
             {
                 ("IOMCU: 410 2003 411fc231", (byte)6, (byte)1, "IOMCU：设备 ID 410，修订号 2003，CPU ID 411fc231"),
-            });
+            }, expectedSpeechNotices: new[] { ("IOMCU: 410 2003 411fc231", (byte)6) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097d", new[]
             {
                 ("IOMCU: 410 2003 411fc231", (byte)6, (byte)1, (string)null),
@@ -2944,21 +2956,25 @@ namespace MissionPlannerTests.Utilities
                 ("IOMCU: 410 2003", (byte)6, (byte)1, null),
                 ("IOMCU: 410 2003 411fc231", (byte)4, (byte)1, null),
                 ("IOMCU: 410 2003 411fc231", (byte)6, (byte)100, null),
+            }, expectedSpeechNotices: new[]
+            {
+                ("IOMCU: 410 2003 411fc231", (byte)6),
+                ("IOMCU: fff ffff ffffffff", (byte)6),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040603ff, "3fc7011a", new[]
             {
                 ("IOMCU: 0 0 0", (byte)6, (byte)1, "IOMCU：设备 ID 0，修订号 0，CPU ID 0"),
                 ("IOMCU: 410 2003 411FC231", (byte)6, (byte)1, null),
                 ("IOMCU: 410 2003 411fc2310", (byte)6, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("IOMCU: 0 0 0", (byte)6) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040600ff, "9cc2b9d5", new[]
             {
                 ("IOMCU: 410 2003 411fc231", (byte)6, (byte)1, "IOMCU：设备 ID 410，修订号 2003，CPU ID 411fc231"),
-            });
+            }, expectedSpeechNotices: new[] { ("IOMCU: 410 2003 411fc231", (byte)6) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040507ff, "30257f01", new[]
             {
                 ("IOMCU: 410 2003 411fc231", (byte)6, (byte)1, "IOMCU：设备 ID 410，修订号 2003，CPU ID 411fc231"),
-            });
+            }, expectedSpeechNotices: new[] { ("IOMCU: 410 2003 411fc231", (byte)6) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040603ff, "3fc7011b", new[]
             {
                 ("IOMCU: 410 2003 411fc231", (byte)6, (byte)1, (string)null),
@@ -3047,7 +3063,7 @@ namespace MissionPlannerTests.Utilities
                 ("Arm: OA requires reboot", (byte)2, (byte)1, "解锁：避障功能需要重启"),
                 ("Arm: OA requires reboot", (byte)4, (byte)1, null),
                 ("PreArm: OA requires reboot", (byte)2, (byte)100, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: OA requires reboot", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.HEXAROTOR, 0x040703ff, "d9c5097c", new[]
             {
                 ("Arm: BendyRuler OA requires reboot", (byte)2, (byte)1, "解锁：BendyRuler 避障需要重启"),
@@ -3056,7 +3072,7 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: OA requires reboot now", (byte)2, (byte)1, null),
                 ("Arm: Scripting: failed to start", (byte)2, (byte)1, null),
                 ("PreArm: Scripting: external device said to reboot", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: BendyRuler OA requires reboot", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097d", new[]
             {
                 ("PreArm: OA requires reboot", (byte)2, (byte)1, (string)null),
@@ -3176,7 +3192,7 @@ namespace MissionPlannerTests.Utilities
                     "解锁前：电机：请检查 MOT_PWM_MIN 和 MOT_PWM_MAX"),
                 ("Arm: Motors: MOT_SPIN_ARM > MOT_SPIN_MIN", (byte)2, (byte)1, "解锁：电机：MOT_SPIN_ARM 大于 MOT_SPIN_MIN"),
                 ("PreArm: Motors: H_RSC_MODE invalid", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: Motors: MOT_SPIN_ARM > MOT_SPIN_MIN", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", new[]
             {
                 ("PreArm: Motors: H_RSC_MODE invalid", (byte)2, (byte)1, "解锁前：电机：H_RSC_MODE 无效"),
@@ -3184,7 +3200,7 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: Motors: Set H_COL_ANG_MIN to measured min blade pitch in deg", (byte)2, (byte)1,
                     "解锁前：电机：将 H_COL_ANG_MIN 设为实测最小桨距角（度）"),
                 ("PreArm: Motors: Set H_COL_ANG_MIN to measured min ", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: Motors: H_SW1_H3_PHANG out of range", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040500ff, "53ad2c2a", new[]
             {
                 ("PreArm: Motors: Set H_COL_ANG_MIN to measured min blade pitch in deg", (byte)2, (byte)1, (string)null),
@@ -3195,14 +3211,14 @@ namespace MissionPlannerTests.Utilities
                     "解锁前：电机：请检查 Q_M_PWM_MIN 和 Q_M_PWM_MAX"),
                 ("Arm: Motors: Q_M_SPIN_ARM > Q_M_SPIN_MIN", (byte)2, (byte)1, "解锁：电机：Q_M_SPIN_ARM 大于 Q_M_SPIN_MIN"),
                 ("PreArm: Motors: Servo Test is still running", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: Motors: Q_M_SPIN_ARM > Q_M_SPIN_MIN", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040703ff, "d9c5097c", new[]
             {
                 ("Arm: Motors: no SERVOx_FUNCTION set to Motor7 for tail servo", (byte)2, (byte)1,
                     "解锁：电机：未将任何 SERVOx_FUNCTION 设为尾舵机 Motor7"),
                 ("PreArm: Motors: Check MOT_PWM_MIN and MOT_PWM_MAX", (byte)2, (byte)1, null),
                 ("PreArm: Motors: Check Q_M_PWM_MIN and Q_M_PWM_MAX", (byte)2, (byte)100, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: Motors: no SERVOx_FUNCTION set to Motor7 for tail servo", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", new[]
             {
                 ("PreArm: Motors: Check frame class and type", (byte)2, (byte)1, (string)null),
@@ -3338,7 +3354,7 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: Motors: no SERVOx_FUNCTION set to Motor13", (byte)2, (byte)1,
                     "解锁前：电机：未将任何 SERVOx_FUNCTION 设为 Motor13"),
                 ("PreArm: Motors: no SERVOx_FUNCTION set to Motor33", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: Motors: Q_M_SPIN_MIN too high 0.35 > 0.3", (byte)2) });
         });
 
         [TestMethod]
@@ -3367,7 +3383,11 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: DroneCAN: Duplicate Node fixture../18!", (byte)2, (byte)1, null),
                 ("Arm: Mount: not healthy", (byte)2, (byte)1, "解锁：云台：工作异常"),
                 ("PreArm: AROT: RPM128 not enabled", (byte)2, (byte)1, null),
-            }, expectedSpeechNotices: new[] { ("Arm: Mount: not healthy", (byte)2) });
+            }, expectedSpeechNotices: new[]
+            {
+                ("Arm: Bad parameter: ATC_RAT_YAW_D must be >= 0", (byte)2),
+                ("Arm: Mount: not healthy", (byte)2),
+            });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", new[]
             {
                 ("PreArm: AROT: RPM128 not enabled", (byte)2, (byte)1, "解锁前：自转降落：RPM 128 未启用"),
@@ -3407,7 +3427,7 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: QSTABILIZE not Q mode", (byte)2, (byte)1, null),
                 ("Arm: GUIDED mode not armable", (byte)2, (byte)1, null),
                 ("Arm: AUTO missing takeoff waypoint", (byte)4, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: AUTO missing takeoff waypoint", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040703ff, "d9c5097c", new[]
             {
                 ("PreArm: Auto not in VTOL takeoff", (byte)2, (byte)1, "解锁前：Auto：当前并非垂直起飞"),
@@ -3416,7 +3436,7 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: FLY_BY_WIRE_A not Q mode", (byte)2, (byte)1, null),
                 ("Arm: QRTL mode not armable", (byte)2, (byte)42, null),
                 ("PreArm: Custom not Q mode", (byte)2, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: QRTL mode not armable", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
             {
                 ("PreArm: Auto not in VTOL takeoff", (byte)2, (byte)1, (string)null),
@@ -3739,7 +3759,12 @@ namespace MissionPlannerTests.Utilities
             };
             foreach (var vehicle in new[] { MAVLink.MAV_TYPE.QUADROTOR, MAVLink.MAV_TYPE.HELICOPTER })
             {
-                CheckDisplayPlayback(vehicle, version, hash, messages, verifySharedBarometer: false);
+                CheckDisplayPlayback(vehicle, version, hash, messages, verifySharedBarometer: false,
+                    expectedSpeechNotices: new[]
+                    {
+                        ("Restored watchdog home", (byte)6),
+                        ("Restored watchdog attitude -3 -3 -3", (byte)6),
+                    });
                 CheckDisplayPlayback(vehicle, version, hash, new (string Raw, byte Severity, byte Component, string Display)[]
                 {
                     ("Barometer 0 calibration complete", 6, 1, null),
@@ -4116,7 +4141,8 @@ namespace MissionPlannerTests.Utilities
         {
             const string raw = "Motors: no SERVOx_FUNCTION set to Motor";
             const string caption = "电机：未将任何 SERVOx_FUNCTION 设为 Motor";
-            var positives = new[] { 13, 20, 29, 32 }.SelectMany(i => new[]
+            var motorNumbers = new[] { 13, 20, 29, 32 };
+            var positives = motorNumbers.SelectMany(i => new[]
             {
                 ("PreArm: " + raw + i, (byte)2, (byte)1, "解锁前：" + caption + i),
                 ("Arm: " + raw + i, (byte)2, (byte)1, "解锁：" + caption + i),
@@ -4138,10 +4164,13 @@ namespace MissionPlannerTests.Utilities
                 (0x040702ff, "fb773567"),
                 (0x040703ff, "d9c5097c"),
             };
+            var expectedSpeech = motorNumbers.Select(i => ("Arm: " + raw + i, (byte)2)).ToArray();
             foreach (var build in builds)
             {
-                CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, build.Version, build.Hash, cases);
-                CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, build.Version, build.Hash, cases);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, build.Version, build.Hash, cases,
+                    expectedSpeechNotices: expectedSpeech);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, build.Version, build.Hash, cases,
+                    expectedSpeechNotices: expectedSpeech);
             }
 
             var english = positives.Select(row => (row.Item1, row.Item2, row.Item3, (string)null)).ToArray();

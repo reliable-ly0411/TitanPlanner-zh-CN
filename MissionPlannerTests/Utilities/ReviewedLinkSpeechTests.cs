@@ -340,6 +340,232 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void SystemDiagnosticSpeechKeepsTheErrorFlagAndInfoThreshold()
+        {
+            const string internalError = "Arm: Internal errors 0x1 l:65535 mapfailure";
+            const string mismatchedFlag = "Arm: Internal errors 0x1 l:7 flow_of_ctrl";
+            const string multipleFlags = "Arm: Internal errors 0x21 l:7 mapfailure,panic";
+            const string ioFault = "Arm: IOMCU is unhealthy";
+            const string ioBanner = "IOMCU: 410 2003 411fc231";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.FIXED_WING, 0x040701ffu, "dbe79216");
+                    replay.Status(internalError, MAV_SEVERITY.CRITICAL);
+                    replay.Status(mismatchedFlag, MAV_SEVERITY.CRITICAL);
+                    replay.Status(multipleFlags, MAV_SEVERITY.CRITICAL);
+                    replay.Status(ioFault, MAV_SEVERITY.CRITICAL);
+                    replay.Status(ioBanner, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(4, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "6";
+                    replay.Status(ioBanner, MAV_SEVERITY.INFO);
+                    replay.Status(ioBanner, MAV_SEVERITY.WARNING);
+                    replay.Status("PreArm: IOMCU is unhealthy", MAV_SEVERITY.CRITICAL);
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.AreEqual(internalError, rows[0].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.CRITICAL, rows[0].severity);
+                    Assert.AreEqual(ioBanner, rows[rows.Count - 2].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.WARNING, rows[rows.Count - 2].severity);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.FIXED_WING, 0x040701ffu, "dbe79217");
+                    replay.Status(ioFault, MAV_SEVERITY.CRITICAL);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    "解锁：内部错误（0x1，第 65535 行）：日志映射失败", mismatchedFlag, multipleFlags,
+                    "解锁：I/O 微控制器状态异常", "IOMCU：设备 ID 410，修订号 2003，CPU ID 411fc231",
+                    ioBanner, ioFault,
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void FenceSpeechPreservesNativeNoticeInfoAndCompleteBodies()
+        {
+            const string approach = "Max Alt, Circle, Polygon and Min Alt fences in 125.5m";
+            const string minimum = "Min Alt fence enabled (auto enable)";
+            const string wrongDistance = "Circle and Polygon fences in -12.5m";
+            const string debugOnly = "Circle fence active";
+            const string mismatchedCount = "Incorrect item count";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040703ffu, CopterHash);
+                    replay.Status(minimum, MAV_SEVERITY.NOTICE);
+                    replay.Status(mismatchedCount, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(0, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "5";
+                    replay.Status(approach.Substring(0, 50), MAV_SEVERITY.NOTICE, id: 2);
+                    Assert.AreEqual(0, speaker.Accepted.Count);
+                    replay.Status(approach.Substring(50), MAV_SEVERITY.NOTICE, id: 2, chunkSequence: 1);
+                    replay.Status(minimum, MAV_SEVERITY.NOTICE);
+                    replay.Status(wrongDistance, MAV_SEVERITY.NOTICE);
+                    replay.Status(debugOnly, MAV_SEVERITY.NOTICE);
+                    replay.Status(mismatchedCount, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(4, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "6";
+                    replay.Status(mismatchedCount, MAV_SEVERITY.INFO);
+                    replay.Status(minimum, MAV_SEVERITY.WARNING);
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.AreEqual(approach, rows[2].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.NOTICE, rows[2].severity);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040500ffu, "53ad2c2a");
+                    replay.Status("Fence Breached", MAV_SEVERITY.NOTICE);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    "最高高度、圆形、多边形、最低高度围栏：距离边界 125.5 m",
+                    "最低高度围栏已自动启用", wrongDistance, debugOnly,
+                    "围栏项数量不符", minimum, "已越过围栏",
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void PlanePreflightSpeechPreservesModeWordingAndInhibitsPreArmText()
+        {
+            const string oldMode = "Arm: FLY_BY_WIRE_A not Q mode";
+            const string currentMode = "Arm: FBWA not Q mode";
+            const string autoMission = "Arm: AUTO missing takeoff waypoint";
+            const string motorValue = "Arm: Motors: Q_M_SPIN_MIN too high 0.35 > 0.3";
+            const string copterParameter = "Arm: Motors: MOT_SPIN_MIN too high 0.35 > 0.3";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.FIXED_WING, 0x040400ffu, "710b94a8");
+                    replay.Status(oldMode, MAV_SEVERITY.CRITICAL);
+                    replay.Status(autoMission, MAV_SEVERITY.CRITICAL);
+                    replay.Status(currentMode, MAV_SEVERITY.CRITICAL);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.VTOL_QUADROTOR, 0x040703ffu, CopterHash);
+                    replay.Status(currentMode, MAV_SEVERITY.CRITICAL);
+                    replay.Status(oldMode, MAV_SEVERITY.CRITICAL);
+                    replay.Status(motorValue, MAV_SEVERITY.CRITICAL);
+                    replay.Status(copterParameter, MAV_SEVERITY.CRITICAL);
+                    replay.Status(motorValue, MAV_SEVERITY.WARNING);
+                    replay.Status("PreArm: FBWA not Q mode", MAV_SEVERITY.CRITICAL);
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.AreEqual(motorValue, rows[2].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.CRITICAL, rows[2].severity);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    "解锁：FLY_BY_WIRE_A：当前并非 Q 模式", "解锁：AUTO：缺少起飞航点", currentMode,
+                    "解锁：FBWA：当前并非 Q 模式", oldMode, "解锁：电机：Q_M_SPIN_MIN 0.35 过高（> 0.3）",
+                    copterParameter, motorValue,
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void CopterPreflightSpeechKeepsNativeModeAndMotorScopes()
+        {
+            const string collective = "Arm: Collective too high";
+            const string allowedMode = "Arm: ACRO mode not armable";
+            const string brake = "Arm: BRAKE mode not armable";
+            const string motor13 = "Arm: Motors: no SERVOx_FUNCTION set to Motor13";
+            const string motor32 = "Arm: Motors: no SERVOx_FUNCTION set to Motor32";
+            const string motor33 = "Arm: Motors: no SERVOx_FUNCTION set to Motor33";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040400ffu, "502702df");
+                    replay.Status(brake, MAV_SEVERITY.CRITICAL);
+                    replay.Status(allowedMode, MAV_SEVERITY.CRITICAL);
+                    replay.Status(motor13, MAV_SEVERITY.CRITICAL);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.HEXAROTOR, 0x040703ffu, CopterHash);
+                    replay.Status(collective, MAV_SEVERITY.CRITICAL);
+                    replay.Status(motor13, MAV_SEVERITY.CRITICAL);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.HELICOPTER, 0x040703ffu, CopterHash);
+                    replay.Status(collective, MAV_SEVERITY.CRITICAL);
+                    replay.Status(motor13, MAV_SEVERITY.CRITICAL);
+                    replay.Status("PreArm: Collective too high", MAV_SEVERITY.CRITICAL);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.VTOL_QUADROTOR, 0x040703ffu, CopterHash);
+                    replay.Status(motor13, MAV_SEVERITY.CRITICAL);
+                    replay.Status(motor32, MAV_SEVERITY.CRITICAL);
+                    replay.Status(motor33, MAV_SEVERITY.CRITICAL);
+                    Assert.AreEqual(motor32, replay.Receiver.MAV.cs.messages[1].message);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    "解锁：BRAKE 模式不允许解锁", allowedMode, motor13,
+                    collective, "解锁：电机：未将任何 SERVOx_FUNCTION 设为 Motor13",
+                    "解锁：总距过高", motor13,
+                    "解锁：电机：未将任何 SERVOx_FUNCTION 设为 Motor13",
+                    "解锁：电机：未将任何 SERVOx_FUNCTION 设为 Motor32", motor33,
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void RoverDiagnosticSpeechPreservesFirmwareModeNamesAndSeverity()
+        {
+            const string crash = "Crash: Going to HOLD";
+            const string waypoint = "Reached waypoint #8. Loiter for 12 seconds";
+            const string current = "Mode change to Circle denied, GCS entry disabled (FLTMODE_GCSBLOCK)";
+            const string older = "Mode change to CIRC denied, GCS entry disabled (FLTMODE_GCSBLOCK)";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.GROUND_ROVER, 0x040703ffu, CopterHash);
+                    replay.Status(crash, MAV_SEVERITY.EMERGENCY);
+                    replay.Status(waypoint, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(1, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "5";
+                    replay.Status(current.Substring(0, 50), MAV_SEVERITY.NOTICE, id: 5);
+                    Assert.AreEqual(1, speaker.Accepted.Count);
+                    replay.Status(current.Substring(50), MAV_SEVERITY.NOTICE, id: 5, chunkSequence: 1);
+                    replay.Status(older.Substring(0, 50), MAV_SEVERITY.NOTICE, id: 6);
+                    replay.Status(older.Substring(50), MAV_SEVERITY.NOTICE, id: 6, chunkSequence: 1);
+                    replay.Status(waypoint, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(3, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "6";
+                    replay.Status(waypoint, MAV_SEVERITY.INFO);
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.AreEqual(waypoint, rows[rows.Count - 1].message);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.GROUND_ROVER, 0x040600ffu, "9cc2b9d5");
+                    replay.Status(older.Substring(0, 50), MAV_SEVERITY.NOTICE, id: 5);
+                    replay.Status(older.Substring(50), MAV_SEVERITY.NOTICE, id: 5, chunkSequence: 1);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    "已触发碰撞保护：正在切换至 HOLD", "拒绝通过地面站切换为绕圈模式（FLTMODE_GCSBLOCK）",
+                    older, "已到达航点 #8，将在此驻留 12 秒",
+                    "拒绝通过地面站切换为绕圈模式（FLTMODE_GCSBLOCK）",
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void ReviewedArduPilotEstimatorAndImuSpeechPreservesRawTextAndQueue()
         {
             var cases = new (string Raw, MAV_SEVERITY Severity, string Chinese)[]
