@@ -1764,6 +1764,13 @@ namespace MissionPlanner
             var builds499 = new[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154, 161, 162, 163 };
             var builds500 = new[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154, 161, 162, 163 };
             var builds501 = new[] { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154, 161, 162, 163 };
+            var builds502 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 163 };
+            var builds503 = new[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 163 };
+            var builds504 = new[] { 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 163 };
+            var builds505 = new[] { 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154, 163 };
+            var builds506 = new[] { 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154, 163 };
+            var builds507 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 163 };
+            var builds508 = new[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 121, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 152, 154, 163 };
             return new[]
             {
                 new[]
@@ -1959,11 +1966,11 @@ namespace MissionPlanner
                     new StatusRule("Arm:\\ Altitude\\ disparity", "Arm: Altitude disparity", builds333),
                     new StatusRule("PreArm:\\ Compass\\ calibration\\ running", "PreArm: Compass calibration running", builds497),
                     new StatusRule("PreArm:\\ Compass\\ calibrated\\ requires\\ reboot", "PreArm: Compass calibrated requires reboot", builds497),
-                    new StatusRule("PreArm:\\ IOMCU\\ is\\ unhealthy", "PreArm: IOMCU is unhealthy", builds353),
+                    new StatusRule("PreArm:\\ IOMCU\\ is\\ unhealthy", "PreArm: IOMCU is unhealthy", builds508),
                     new StatusRule("PreArm:\\ Disarm\\ Switch\\ on", "PreArm: Disarm Switch on", builds437),
                     new StatusRule("Arm:\\ Compass\\ calibration\\ running", "Arm: Compass calibration running", builds490),
                     new StatusRule("Arm:\\ Compass\\ calibrated\\ requires\\ reboot", "Arm: Compass calibrated requires reboot", builds490),
-                    new StatusRule("Arm:\\ IOMCU\\ is\\ unhealthy", "Arm: IOMCU is unhealthy", builds382),
+                    new StatusRule("Arm:\\ IOMCU\\ is\\ unhealthy", "Arm: IOMCU is unhealthy", builds506),
                     new StatusRule("Arm:\\ Disarm\\ Switch\\ on", "Arm: Disarm Switch on", builds490),
                     new StatusRule("PreArm:\\ Failed\\ to\\ open\\ fence\\ storage", "PreArm: Failed to open fence storage", builds383),
                     new StatusRule("Arm:\\ Failed\\ to\\ open\\ fence\\ storage", "Arm: Failed to open fence storage", builds383),
@@ -2466,7 +2473,7 @@ namespace MissionPlanner
                     new StatusRule("Arm:\\ IM_STB_COL_3\\ out\\ of\\ range", "Arm: IM_STB_COL_3 out of range", builds8, MAVLink.MAV_TYPE.HELICOPTER),
                     new StatusRule("Arm:\\ IM_STB_COL_4\\ out\\ of\\ range", "Arm: IM_STB_COL_4 out of range", builds8, MAVLink.MAV_TYPE.HELICOPTER),
                     new StatusRule("Arm:\\ Invalid\\ Circle\\ FENCE_RADIUS\\ value", "Arm: Invalid Circle FENCE_RADIUS value", builds237),
-                    new StatusRule("Arm:\\ Pin\\ ((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9][0-9]?|0))\\ disabled\\ \\(ISR\\ flood\\)", "Arm: Pin {0} disabled (ISR flood)", builds238),
+                    new StatusRule("Arm:\\ Pin\\ ((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9][0-9]?|0))\\ disabled\\ \\(ISR\\ flood\\)", "Arm: Pin {0} disabled (ISR flood)", builds507),
                     new StatusRule("Arm:\\ Polygon\\ fence\\ margin\\ is\\ less\\ than\\ inclusion\\ circle\\ radius", "Arm: Polygon fence margin is less than inclusion circle radius", builds237),
                     new StatusRule("Arm:\\ Polygon\\ fence\\(s\\)\\ invalid", "Arm: Polygon fence(s) invalid", builds237),
                     new StatusRule("Arm:\\ RNGFND((?:[1-9]|10))_PIN\\ not\\ set", "Arm: RNGFND{0}_PIN not set", builds199),
@@ -2520,7 +2527,7 @@ namespace MissionPlanner
                     new StatusRule("PreArm:\\ IM_STB_COL_4\\ out\\ of\\ range", "PreArm: IM_STB_COL_4 out of range", builds8, MAVLink.MAV_TYPE.HELICOPTER),
                     new StatusRule("PreArm:\\ Invalid\\ Circle\\ FENCE_RADIUS\\ value", "PreArm: Invalid Circle FENCE_RADIUS value", builds237),
                     new StatusRule("PreArm:\\ Need\\ 3D\\ Fix", "PreArm: Need 3D Fix", builds43),
-                    new StatusRule("PreArm:\\ Pin\\ ((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9][0-9]?|0))\\ disabled\\ \\(ISR\\ flood\\)", "PreArm: Pin {0} disabled (ISR flood)", builds238),
+                    new StatusRule("PreArm:\\ Pin\\ ((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9][0-9]?|0))\\ disabled\\ \\(ISR\\ flood\\)", "PreArm: Pin {0} disabled (ISR flood)", builds507),
                     new StatusRule("PreArm:\\ Polygon\\ fence\\ margin\\ is\\ less\\ than\\ inclusion\\ circle\\ radius", "PreArm: Polygon fence margin is less than inclusion circle radius", builds237),
                     new StatusRule("PreArm:\\ Polygon\\ fence\\(s\\)\\ invalid", "PreArm: Polygon fence(s) invalid", builds237),
                     new StatusRule("PreArm:\\ RNGFND((?:[1-9]|10))_PIN\\ not\\ set", "PreArm: RNGFND{0}_PIN not set", builds199),
@@ -3010,8 +3017,8 @@ namespace MissionPlanner
                     new StatusRule("target\\ not\\ received\\ last\\ 3secs,\\ stopping", "target not received last 3secs, stopping", builds319),
                     new StatusRule("Unknown\\ GUIDED\\ mode", "Unknown GUIDED mode", builds319),
                     new StatusRule("Sailboat:\\ failed\\ to\\ enable\\ motor", "Sailboat: failed to enable motor", builds324),
-                    new StatusRule("bad\\ test\\ type\\ (-?[0-9]{1,12}\\.[0-9]{2})", "bad test type {0}", builds74),
-                    new StatusRule("bad\\ throttle\\ type\\ (-?[0-9]{1,12}\\.[0-9]{2})", "bad throttle type {0}", builds74),
+                    new StatusRule("bad\\ test\\ type\\ (-?[0-9]{1,12}\\.[0-9]{2})", "bad test type {0}", builds459),
+                    new StatusRule("bad\\ throttle\\ type\\ (-?[0-9]{1,12}\\.[0-9]{2})", "bad throttle type {0}", builds459),
                     new StatusRule("Aircraft\\ must\\ be\\ flying", "Aircraft must be flying", builds330),
                     new StatusRule("Autotuning\\ not\\ allowed\\ in\\ this\\ mode!", "Autotuning not allowed in this mode!", builds334),
                     new StatusRule("Axis\\ requires\\ manual\\ throttle", "Axis requires manual throttle", builds330),
@@ -3707,7 +3714,7 @@ namespace MissionPlanner
                     new StatusRule("Ground\\ start\\ with\\ delay", "Ground start with delay", builds329),
                     new StatusRule("Invalid\\ VTOL\\ mode", "Invalid VTOL mode", builds331),
                     new StatusRule("Locate\\ Copter\\ alarm", "Locate Copter alarm", builds347),
-                    new StatusRule("Saved\\ crash_dump\\.bin", "Saved crash_dump.bin", builds354),
+                    new StatusRule("Saved\\ crash_dump\\.bin", "Saved crash_dump.bin", builds504),
                     new StatusRule("VTOL\\ not\\ available", "VTOL not available", builds331),
                     new StatusRule("VTOL\\ transition\\ only\\ in\\ AUTO", "VTOL transition only in AUTO", builds331),
                     new StatusRule("trim\\ complete", "trim complete", builds351),
@@ -4029,7 +4036,7 @@ namespace MissionPlanner
                     new StatusRule("\\#Input\\ Hold\\ Disabled", "#Input Hold Disabled", builds459),
                     new StatusRule("\\#Attitude\\ Control", "#Attitude Control", builds462),
                     new StatusRule("\\#Movement\\ Control", "#Movement Control", builds462),
-                    new StatusRule("Bad\\ thrust\\ read,\\ trying\\ to\\ push\\ the\\ other\\ way\\.\\.\\.", "Bad thrust read, trying to push the other way...", builds74),
+                    new StatusRule("Bad\\ thrust\\ read,\\ trying\\ to\\ push\\ the\\ other\\ way\\.\\.\\.", "Bad thrust read, trying to push the other way...", builds459),
                     new StatusRule("waiting\\ for\\ a\\ rangefinder\\ reading", "waiting for a rangefinder reading", builds460),
                     new StatusRule("Above\\ TKOFF\\ alt\\ \\-\\ loitering", "Above TKOFF alt - loitering", builds328),
                     new StatusRule("Aircraft\\ in\\ auto\\ without\\ a\\ running\\ mission", "Aircraft in auto without a running mission", builds329),
@@ -4039,15 +4046,15 @@ namespace MissionPlanner
                     new StatusRule("AutoTrim\\ running", "AutoTrim running", builds333),
                     new StatusRule("Baro:\\ no\\ sensors\\ found,\\ skipping\\ calibration", "Baro: no sensors found, skipping calibration", builds268),
                     new StatusRule("Baro:\\ skipping\\ calibration\\ after\\ WDG\\ reset", "Baro: skipping calibration after WDG reset", builds335),
-                    new StatusRule("Chip\\ erase\\ complete", "Chip erase complete", builds336),
-                    new StatusRule("Chip\\ erase\\ started", "Chip erase started", builds336),
+                    new StatusRule("Chip\\ erase\\ complete", "Chip erase complete", builds505),
+                    new StatusRule("Chip\\ erase\\ started", "Chip erase started", builds505),
                     new StatusRule("Climbing\\ to\\ TKOFF\\ alt\\ then\\ loitering", "Climbing to TKOFF alt then loitering", builds328),
                     new StatusRule("CompassLearn:\\ Finished", "CompassLearn: Finished", builds495),
                     new StatusRule("CompassLearn:\\ Initialised", "CompassLearn: Initialised", builds496),
                     new StatusRule("Crow\\ Flaps\\ Disabled", "Crow Flaps Disabled", builds329),
                     new StatusRule("Failed\\ to\\ pause", "Failed to pause", builds342),
                     new StatusRule("Failed\\ to\\ resume", "Failed to resume", builds342),
-                    new StatusRule("Forcing\\ logging\\ for\\ watchdog\\ reset", "Forcing logging for watchdog reset", builds345),
+                    new StatusRule("Forcing\\ logging\\ for\\ watchdog\\ reset", "Forcing logging for watchdog reset", builds503),
                     new StatusRule("Ground\\ start", "Ground start", builds329),
                     new StatusRule("In\\ landing\\ sequence:\\ mission\\ reset", "In landing sequence: mission reset", builds346),
                     new StatusRule("Land\\ descend\\ started", "Land descend started", builds331),
@@ -5114,7 +5121,7 @@ namespace MissionPlanner
                     new StatusRule("QuadPlane\\ initialised,\\ class:\\ Y6,\\ type:\\ Y6B", "QuadPlane initialised, class: Y6, type: Y6B", builds78),
                     new StatusRule("QuadPlane\\ initialised,\\ class:\\ Y6,\\ type:\\ Y6F", "QuadPlane initialised, class: Y6, type: Y6F", builds78),
                     new StatusRule("QuadPlane\\ initialised,\\ class:\\ Y6,\\ type:\\ default", "QuadPlane initialised, class: Y6, type: default", builds78),
-                    new StatusRule("IOMCU:\\ ((?:0|[1-9a-f][0-9a-f]{0,2}))\\ ((?:0|[1-9a-f][0-9a-f]{0,3}))\\ ((?:0|[1-9a-f][0-9a-f]{0,7}))", "IOMCU: {0} {1} {2}", builds133),
+                    new StatusRule("IOMCU:\\ ((?:0|[1-9a-f][0-9a-f]{0,2}))\\ ((?:0|[1-9a-f][0-9a-f]{0,3}))\\ ((?:0|[1-9a-f][0-9a-f]{0,7}))", "IOMCU: {0} {1} {2}", builds502),
                     new StatusRule("Calibrating\\ barometer", "Calibrating barometer", builds429, MAVLink.MAV_TYPE.QUADROTOR),
                     new StatusRule("Barometer\\ ([1-3])\\ calibration\\ complete", "Barometer {0} calibration complete", builds429, MAVLink.MAV_TYPE.QUADROTOR),
                     new StatusRule("Calibrating\\ barometer", "Calibrating barometer", builds429, MAVLink.MAV_TYPE.HELICOPTER),
