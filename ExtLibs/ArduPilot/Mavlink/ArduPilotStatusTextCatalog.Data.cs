@@ -267,6 +267,10 @@ namespace MissionPlanner
             var builds88 = new[] { 48, 49, 50, 86, 87, 88, 114, 115, 116, 131, 132, 133, 147, 148, 149, 150, 152, 154 };
             var builds89 = new[] { 50, 116 };
             var builds90 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 125, 126, 127, 128, 130, 131, 132, 133, 150, 152, 154, 159 };
+            var builds91 = new[] { 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 152, 153, 157 };
+            var builds92 = new[] { 50, 88, 116, 133, 160 };
+            var builds93 = new[] { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 161, 162, 163 };
+            var builds94 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149 };
             return new[]
             {
                 new[]
@@ -540,6 +544,37 @@ namespace MissionPlanner
                     new StatusRule("Arm:\\ Camera\\ not\\ ready", "Arm: Camera not ready", builds37),
                     new StatusRule("Arm:\\ Mount:\\ check\\ TYPE", "Arm: Mount: check TYPE", builds58),
                     new StatusRule("Arm:\\ Mount:\\ not\\ healthy", "Arm: Mount: not healthy", builds58),
+                    new StatusRule("Arm:\\ IOMCU\\ is\\ unhealthy", "Arm: IOMCU is unhealthy", builds66),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x1\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ mapfailure", "Arm: Internal errors 0x1 l:{0} mapfailure", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x10\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ bad_getfile", "Arm: Internal errors 0x10 l:{0} bad_getfile", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x100\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ blkcnt_bad", "Arm: Internal errors 0x100 l:{0} blkcnt_bad", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x1000\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ iomcu_reset", "Arm: Internal errors 0x1000 l:{0} iomcu_reset", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x10000\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ gcs_bad_link", "Arm: Internal errors 0x10000 l:{0} gcs_bad_link", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x100000\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ flow_of_ctrl", "Arm: Internal errors 0x100000 l:{0} flow_of_ctrl", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x1000000\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ imu_reset", "Arm: Internal errors 0x1000000 l:{0} imu_reset", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x10000000\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ params_restored", "Arm: Internal errors 0x10000000 l:{0} params_restored", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x2\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ miss_struct", "Arm: Internal errors 0x2 l:{0} miss_struct", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x20\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ panic", "Arm: Internal errors 0x20 l:{0} panic", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x200\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ dq_failure", "Arm: Internal errors 0x200 l:{0} dq_failure", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x2000\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ iomcu_fail", "Arm: Internal errors 0x2000 l:{0} iomcu_fail", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x20000\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ bitmask_range", "Arm: Internal errors 0x20000 l:{0} bitmask_range", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x200000\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ sfs_recursion", "Arm: Internal errors 0x200000 l:{0} sfs_recursion", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x2000000\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ gpio_isr", "Arm: Internal errors 0x2000000 l:{0} gpio_isr", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x20000000\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ invalid\\ arguments", "Arm: Internal errors 0x20000000 l:{0} invalid arguments", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x4\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ write_mssfmt", "Arm: Internal errors 0x4 l:{0} write_mssfmt", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x40\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ flush_no_sem", "Arm: Internal errors 0x40 l:{0} flush_no_sem", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x400\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ cnstring_nan", "Arm: Internal errors 0x400 l:{0} cnstring_nan", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x4000\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ spi_fail", "Arm: Internal errors 0x4000 l:{0} spi_fail", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x40000\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ gcs_offset", "Arm: Internal errors 0x40000 l:{0} gcs_offset", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x400000\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ bad_rotation", "Arm: Internal errors 0x400000 l:{0} bad_rotation", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x4000000\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ mem_guard", "Arm: Internal errors 0x4000000 l:{0} mem_guard", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x8\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ many_deletes", "Arm: Internal errors 0x8 l:{0} many_deletes", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x80\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ bad_curr_blk", "Arm: Internal errors 0x80 l:{0} bad_curr_blk", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x800\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ watchdog_rst", "Arm: Internal errors 0x800 l:{0} watchdog_rst", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x8000\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ main_loop_stk", "Arm: Internal errors 0x8000 l:{0} main_loop_stk", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x80000\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ i2c_isr", "Arm: Internal errors 0x80000 l:{0} i2c_isr", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x800000\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ stack_ovrflw", "Arm: Internal errors 0x800000 l:{0} stack_ovrflw", builds93),
+                    new StatusRule("Arm:\\ Internal\\ errors\\ 0x8000000\\ l:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ dma_fail", "Arm: Internal errors 0x8000000 l:{0} dma_fail", builds93),
                 },
                 new[]
                 {
@@ -1002,6 +1037,7 @@ namespace MissionPlanner
                     new StatusRule("Mount:\\ Siyi\\ running\\ old\\ camera\\ fw\\ \\(need\\ v([0-9]{1,10})\\.([0-9]{1,10})\\.([0-9]{1,10})\\)", "Mount: Siyi running old camera fw (need v{0}.{1}.{2})", builds55),
                     new StatusRule("Camera:\\ failed\\ to\\ start\\ recording", "Camera: failed to start recording", builds55),
                     new StatusRule("Camera:\\ failed\\ to\\ stop\\ recording", "Camera: failed to stop recording", builds55),
+                    new StatusRule("watchdog:\\ Bypassing\\ arming\\ checks", "watchdog: Bypassing arming checks", builds91),
                 },
                 new[]
                 {
@@ -1148,6 +1184,10 @@ namespace MissionPlanner
                     new StatusRule("Xacti:\\ control\\ OK", "Xacti: control OK", builds55),
                     new StatusRule("Xacti:\\ temp\\ warning", "Xacti: temp warning", builds55),
                     new StatusRule("Xacti:\\ temp\\ OK", "Xacti: temp OK", builds55),
+                    new StatusRule("Watchdog:\\ resume\\ WP\\ ([0-9]{1,10})", "Watchdog: resume WP {0}", builds83),
+                    new StatusRule("Restored\\ watchdog\\ home", "Restored watchdog home", builds92),
+                    new StatusRule("Restored\\ watchdog\\ attitude\\ (-?[0-9]{1,12})\\ (-?[0-9]{1,12})\\ (-?[0-9]{1,12})", "Restored watchdog attitude {0} {1} {2}", builds92),
+                    new StatusRule("IOMCU:\\ ((?:0|[1-9a-f][0-9a-f]{0,2}))\\ ((?:0|[1-9a-f][0-9a-f]{0,3}))\\ ((?:0|[1-9a-f][0-9a-f]{0,7}))", "IOMCU: {0} {1} {2}", builds94),
                 },
                 System.Array.Empty<StatusRule>(),
             };

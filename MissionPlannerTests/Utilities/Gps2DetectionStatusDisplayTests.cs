@@ -2080,7 +2080,7 @@ namespace MissionPlannerTests.Utilities
                 ("VisOdom: reset", (byte)4, (byte)1, "视觉里程计：已重置"),
                 ("Scripting: failed to start", (byte)4, (byte)1, null),
                 ("Scripting: file execution failed", (byte)3, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Restored watchdog attitude -4 3 90", (byte)6) });
         });
 
         [TestMethod]
@@ -2678,7 +2678,7 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: Throttle below failsafe", (byte)2, (byte)1, "解锁前：油门低于失效保护阈值"),
                 ("PreArm: EKF velocity variance", (byte)2, (byte)1, "解锁前：EKF 速度估计方差过大"),
                 ("PreArm: Internal errors 0x1 l:2 mapfailure", (byte)2, (byte)100, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Arm: Internal errors 0x1 l:65535 mapfailure", (byte)2) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", new[]
             {
                 ("Arm: Collective too high", (byte)2, (byte)1, "解锁：总距过高"),
@@ -2923,11 +2923,16 @@ namespace MissionPlannerTests.Utilities
                 ("IOMCU: 410 2003", (byte)6, (byte)1, null),
                 ("IOMCU: 410 2003 411fc231", (byte)4, (byte)1, null),
                 ("IOMCU: 410 2003 411fc231", (byte)6, (byte)100, null),
+            }, expectedSpeechNotices: new[]
+            {
+                ("IOMCU: 410 2003 411fc231", (byte)6),
+                ("IOMCU: fff ffff ffffffff", (byte)6),
+                ("IOMCU: 0 0 0", (byte)6),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040701ff, "dbe79216", new[]
             {
                 ("IOMCU: 410 2003 411fc231", (byte)6, (byte)1, "IOMCU：设备 ID 410，修订号 2003，CPU ID 411fc231"),
-            });
+            }, expectedSpeechNotices: new[] { ("IOMCU: 410 2003 411fc231", (byte)6) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040703ff, "d9c5097d", new[]
             {
                 ("IOMCU: 410 2003 411fc231", (byte)6, (byte)1, (string)null),
@@ -2944,21 +2949,25 @@ namespace MissionPlannerTests.Utilities
                 ("IOMCU: 410 2003", (byte)6, (byte)1, null),
                 ("IOMCU: 410 2003 411fc231", (byte)4, (byte)1, null),
                 ("IOMCU: 410 2003 411fc231", (byte)6, (byte)100, null),
+            }, expectedSpeechNotices: new[]
+            {
+                ("IOMCU: 410 2003 411fc231", (byte)6),
+                ("IOMCU: fff ffff ffffffff", (byte)6),
             });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040603ff, "3fc7011a", new[]
             {
                 ("IOMCU: 0 0 0", (byte)6, (byte)1, "IOMCU：设备 ID 0，修订号 0，CPU ID 0"),
                 ("IOMCU: 410 2003 411FC231", (byte)6, (byte)1, null),
                 ("IOMCU: 410 2003 411fc2310", (byte)6, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("IOMCU: 0 0 0", (byte)6) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040600ff, "9cc2b9d5", new[]
             {
                 ("IOMCU: 410 2003 411fc231", (byte)6, (byte)1, "IOMCU：设备 ID 410，修订号 2003，CPU ID 411fc231"),
-            });
+            }, expectedSpeechNotices: new[] { ("IOMCU: 410 2003 411fc231", (byte)6) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040507ff, "30257f01", new[]
             {
                 ("IOMCU: 410 2003 411fc231", (byte)6, (byte)1, "IOMCU：设备 ID 410，修订号 2003，CPU ID 411fc231"),
-            });
+            }, expectedSpeechNotices: new[] { ("IOMCU: 410 2003 411fc231", (byte)6) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040603ff, "3fc7011b", new[]
             {
                 ("IOMCU: 410 2003 411fc231", (byte)6, (byte)1, (string)null),
@@ -3739,7 +3748,12 @@ namespace MissionPlannerTests.Utilities
             };
             foreach (var vehicle in new[] { MAVLink.MAV_TYPE.QUADROTOR, MAVLink.MAV_TYPE.HELICOPTER })
             {
-                CheckDisplayPlayback(vehicle, version, hash, messages, verifySharedBarometer: false);
+                CheckDisplayPlayback(vehicle, version, hash, messages, verifySharedBarometer: false,
+                    expectedSpeechNotices: new[]
+                    {
+                        ("Restored watchdog home", (byte)6),
+                        ("Restored watchdog attitude -3 -3 -3", (byte)6),
+                    });
                 CheckDisplayPlayback(vehicle, version, hash, new (string Raw, byte Severity, byte Component, string Display)[]
                 {
                     ("Barometer 0 calibration complete", 6, 1, null),
