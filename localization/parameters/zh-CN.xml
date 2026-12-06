@@ -332080,6 +332080,38 @@
     <english>Simulates Airspeed sensor 1 failure</english>
     <chinese>模拟第二个空速传感器故障。原文将传感器序号误写为 1。原选项 0 表示不启用此项故障替代；1 表示启用，在固定源码中对应此故障环节的替代空速为 1 m/s。该字段实际保存故障替代空速值，不只是布尔开关；若启用 FAILP，后续故障压力计算仍可能覆盖该环节的值。</chinese>
   </translation>
+  <translation family="Copter" parameter="GPS_COM_PORT2" field="Description" versions="4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="6bdf1c42546efa192225df5f4ca6027daef006c4a98f848ded44bedaa02e25ec" recordSha256="fa6b0504bc749de5c403457c0f1f197770f174e36f65502f7cbd50e4641aa799">
+    <english>The physical COM port on the connected device, currently only applies to SBF and GSOF GPS.Renamed in 4.6 and later to GPS1_COM_PORT.</english>
+    <chinese>第二个 SBF 或 GSOF GPS 接收机设备端的物理 COM 口。本键为 4.5 的旧参数。从 4.6 起，在支持相应后端及第二接收机的固件中，旧参数值迁移到 GPS2_COM_PORT。原英文把迁移目标误写为第一接收机的 GPS1_COM_PORT。</chinese>
+  </translation>
+  <translation family="Copter" parameter="COMPASS_CAL_FIT" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.7,4.6.0,4.6.3,4.7.1,4.7.2,4.7.3" englishSha256="432acddaef1642dc84127f703e7d55449f8f12a48443c200cae21602e57bf28e" recordSha256="733b80d8ddd88c229974e35559ec622e2df35df95e83de0a810a6450ed9bce14">
+    <english>This controls the fitness level required for a successful compass calibration. A lower value makes for a stricter fit (less likely to pass). This is the value used for the primary magnetometer. Other magnetometers get double the value.</english>
+    <chinese>罗盘校准所允许的拟合误差阈值。数值越小，拟合要求越严格，也越不容易通过。勘误：固定源码只有对优先级第一（索引 0）且标记为外置的罗盘使用本值；内置罗盘（包括优先级第一的罗盘）以及其他罗盘均使用本值的两倍。是否通过校准还取决于其他校准检查。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_COM_PORT2" field="Description" versions="4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="6bdf1c42546efa192225df5f4ca6027daef006c4a98f848ded44bedaa02e25ec" recordSha256="fa6b0504bc749de5c403457c0f1f197770f174e36f65502f7cbd50e4641aa799">
+    <english>The physical COM port on the connected device, currently only applies to SBF and GSOF GPS.Renamed in 4.6 and later to GPS1_COM_PORT.</english>
+    <chinese>第二个 SBF 或 GSOF GPS 接收机设备端的物理 COM 口。本键为 4.5 的旧参数。从 4.6 起，在支持相应后端及第二接收机的固件中，旧参数值迁移到 GPS2_COM_PORT。原英文把迁移目标误写为第一接收机的 GPS1_COM_PORT。</chinese>
+  </translation>
+  <translation family="Plane" parameter="COMPASS_CAL_FIT" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.4.4,4.5.0,4.5.7,4.6.0,4.6.3,4.7.1,4.7.3" englishSha256="432acddaef1642dc84127f703e7d55449f8f12a48443c200cae21602e57bf28e" recordSha256="733b80d8ddd88c229974e35559ec622e2df35df95e83de0a810a6450ed9bce14">
+    <english>This controls the fitness level required for a successful compass calibration. A lower value makes for a stricter fit (less likely to pass). This is the value used for the primary magnetometer. Other magnetometers get double the value.</english>
+    <chinese>罗盘校准所允许的拟合误差阈值。数值越小，拟合要求越严格，也越不容易通过。勘误：固定源码只有对优先级第一（索引 0）且标记为外置的罗盘使用本值；内置罗盘（包括优先级第一的罗盘）以及其他罗盘均使用本值的两倍。是否通过校准还取决于其他校准检查。</chinese>
+  </translation>
+  <translation family="Sub" parameter="GPS_COM_PORT2" field="Description" versions="4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="6bdf1c42546efa192225df5f4ca6027daef006c4a98f848ded44bedaa02e25ec" recordSha256="fa6b0504bc749de5c403457c0f1f197770f174e36f65502f7cbd50e4641aa799">
+    <english>The physical COM port on the connected device, currently only applies to SBF and GSOF GPS.Renamed in 4.6 and later to GPS1_COM_PORT.</english>
+    <chinese>第二个 SBF 或 GSOF GPS 接收机设备端的物理 COM 口。本键为 4.5 的旧参数。从 4.6 起，在支持相应后端及第二接收机的固件中，旧参数值迁移到 GPS2_COM_PORT。原英文把迁移目标误写为第一接收机的 GPS1_COM_PORT。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GPS_COM_PORT2" field="Description" versions="4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="6bdf1c42546efa192225df5f4ca6027daef006c4a98f848ded44bedaa02e25ec" recordSha256="fa6b0504bc749de5c403457c0f1f197770f174e36f65502f7cbd50e4641aa799">
+    <english>The physical COM port on the connected device, currently only applies to SBF and GSOF GPS.Renamed in 4.6 and later to GPS1_COM_PORT.</english>
+    <chinese>第二个 SBF 或 GSOF GPS 接收机设备端的物理 COM 口。本键为 4.5 的旧参数。从 4.6 起，在支持相应后端及第二接收机的固件中，旧参数值迁移到 GPS2_COM_PORT。原英文把迁移目标误写为第一接收机的 GPS1_COM_PORT。</chinese>
+  </translation>
+  <translation family="Rover" parameter="COMPASS_CAL_FIT" field="Description" versions="4.4.0,4.5.0,4.5.7,4.6.2,4.6.3,4.7.1,4.7.3" englishSha256="432acddaef1642dc84127f703e7d55449f8f12a48443c200cae21602e57bf28e" recordSha256="733b80d8ddd88c229974e35559ec622e2df35df95e83de0a810a6450ed9bce14">
+    <english>This controls the fitness level required for a successful compass calibration. A lower value makes for a stricter fit (less likely to pass). This is the value used for the primary magnetometer. Other magnetometers get double the value.</english>
+    <chinese>罗盘校准所允许的拟合误差阈值。数值越小，拟合要求越严格，也越不容易通过。勘误：固定源码只有对优先级第一（索引 0）且标记为外置的罗盘使用本值；内置罗盘（包括优先级第一的罗盘）以及其他罗盘均使用本值的两倍。是否通过校准还取决于其他校准检查。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GPS_COM_PORT2" field="Description" versions="4.6.0,4.6.1,4.6.2,4.6.3,4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="6bdf1c42546efa192225df5f4ca6027daef006c4a98f848ded44bedaa02e25ec" recordSha256="fa6b0504bc749de5c403457c0f1f197770f174e36f65502f7cbd50e4641aa799">
+    <english>The physical COM port on the connected device, currently only applies to SBF and GSOF GPS.Renamed in 4.6 and later to GPS1_COM_PORT.</english>
+    <chinese>第二个 SBF 或 GSOF GPS 接收机设备端的物理 COM 口。本键为 4.5 的旧参数。从 4.6 起，在支持相应后端及第二接收机的固件中，旧参数值迁移到 GPS2_COM_PORT。原英文把迁移目标误写为第一接收机的 GPS1_COM_PORT。</chinese>
+  </translation>
   <translation family="Copter" parameter="BATT2_ARM_VOLT" field="Description" versions="4.0.8,4.1.6,4.2.4,4.3.8,4.4.4,4.5.7,4.6.3,4.7.3" englishSha256="ad07ae4ce831bf9d28ccd7a7c484858fa53d8b35ad32f4e15b946f4fde7e5aa6" recordSha256="c27b681a47207acf125405fd6a6b7171c0ee76ac200c313e676a8cf9275a0003">
     <english>Battery voltage level which is required to arm the aircraft. Set to 0 to allow arming at any voltage.</english>
     <chinese>达到此电池电压后才满足解锁的电压条件。设为 0 时跳过此项电压检查。</chinese>
