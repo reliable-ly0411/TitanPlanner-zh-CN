@@ -3948,6 +3948,23 @@ namespace MissionPlannerTests.Utilities
                         (jamming, critical, version == 0x011100ff ? "检测到 GPS 信号干扰" : null),
                         (jamming, warning, version == 0x011200ff ? "检测到 GPS 信号干扰" : null),
                         ("GNSS signal jammed\t", critical, version == 0x011200ff ? "GNSS 信号受到干扰" : null),
+                        ("Preflight Fail: Flight termination active", critical, "预检失败：飞行终止功能已激活"),
+                        ("Preflight Fail: Flying with USB is not safe", critical, "预检失败：连接 USB 时飞行不安全"),
+                        ("Preflight Fail: Home position required", critical, "预检失败：需要返航点"),
+                        ("Preflight Fail: Press safety button first", critical, "预检失败：请先按下安全按钮"),
+                        ("Preflight Fail: Press safety button first", warning, null),
+                        ("Preflight Fail: Global position required", critical,
+                            version < 0x01100000 ? "预检失败：需要全局位置" : null),
+                        ("Preflight Fail: Global position estimate required", critical,
+                            version >= 0x01100000 ? "预检失败：需要全局位置估计" : null),
+                        ("Preflight Fail: Avoidance system not ready", critical,
+                            version < 0x01100000 ? "预检失败：避障系统尚未就绪" : null),
+                        ("Preflight Fail: Vehicle is in transition state", critical,
+                            vehicle == MAV_TYPE.VTOL_TILTROTOR ? "预检失败：飞行器处于转换状态" : null),
+                        ("Preflight Fail: Vehicle is not in multicopter mode", critical,
+                            vehicle == MAV_TYPE.VTOL_TILTROTOR ? "预检失败：飞行器当前不在多旋翼模式" : null),
+                        ("Preflight Fail: UAVCAN firmware update in progress", critical,
+                            version == 0x011200ff ? "预检失败：UAVCAN 固件正在更新" : null),
                     };
 
                     replay.Receiver.sysidcurrent = 1;
@@ -3970,8 +3987,7 @@ namespace MissionPlannerTests.Utilities
                     settings["severity"] = "6";
                     replay.Status(fusion, MAV_SEVERITY.INFO, id);
                     Assert.AreEqual(count + 1, speaker.Accepted.Count);
-                    Assert.AreEqual(estimatorVehicle && version == 0x011100ff ? "GNSS 数据融合已开始" : fusion,
-                        speaker.Accepted.Last());
+                    Assert.AreEqual("GNSS 数据融合已开始", speaker.Accepted.Last());
                     settings["severity"] = "4";
                 }
             }

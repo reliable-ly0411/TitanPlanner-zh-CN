@@ -135,6 +135,9 @@ namespace MissionPlanner
             if (IsPx4EstimatorNotice(state, raw, severity))
                 return null;
 
+            if (severity == (byte)MAVLink.MAV_SEVERITY.INFO && raw == Px4GnssFusionStarted)
+                return ReviewedLiteral(raw);
+
             if (Px4EstimatorSpeechScopes.TryGetValue((severity, raw), out var scope) &&
                 tag >= scope.First && tag <= scope.Last &&
                 (raw != "Navigation failure! Land and recalibrate sensors\t" ||

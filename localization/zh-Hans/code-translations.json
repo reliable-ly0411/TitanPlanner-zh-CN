@@ -3482,6 +3482,8 @@
   "Preflight Fail: Position unknown": "预检失败：位置未知",
   "Preflight Fail: Roll failure detected": "预检失败：检测到横滚故障",
   "Preflight Fail: Vehicle is in transition state": "预检失败：飞行器处于转换状态",
+  "Preflight Fail: Vehicle is not in multicopter mode": "预检失败：飞行器当前不在多旋翼模式",
+  "Preflight Fail: UAVCAN firmware update in progress": "预检失败：UAVCAN 固件正在更新",
   "Preflight Fail: check Airspeed Cal or Pitot": "预检失败：请检查空速校准或皮托管",
   "Preflight Fail: low battery\t": "预检失败：电池电量低",
   "RC calibration check failed": "遥控校准检查未通过",
