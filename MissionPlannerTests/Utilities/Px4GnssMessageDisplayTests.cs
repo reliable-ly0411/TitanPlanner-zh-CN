@@ -4125,6 +4125,80 @@ namespace MissionPlannerTests.Utilities
 
         [TestMethod]
         [DoNotParallelize]
+        public void Px4PairedStatusSpeechRetainsWireTextLevelAndBuildScopes()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY warning = MAV_SEVERITY.WARNING;
+            const string remoteId = "Remote ID system lost";
+            const string mag = "EKF2_MAG_TYPE invalid, resetting to default";
+            const string shutdown = "Dangerously low battery! Shutting system down in 60 seconds\t";
+            var speaker = new SpeechQueue();
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var previousSettings = Settings.config;
+            try
+            {
+                MAVLinkInterface.Speech = speaker;
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                Settings.Instance["speechenable"] = "True";
+                Settings.Instance["severity"] = "4";
+                foreach (var (version, hash) in ModernPx4SpeechBuilds)
+                foreach (var vehicle in new[] { MAV_TYPE.QUADROTOR, MAV_TYPE.FIXED_WING })
+                using (var replay = new Replay())
+                {
+                    bool hasRemoteId = version >= 0x01100000;
+                    bool hasTabbedRemoteId = version >= 0x01120000;
+                    bool hasMag = version >= 0x010f0000;
+                    var notices = new[]
+                    {
+                        ("Error loading settings\t", critical, "加载设置失败"),
+                        ("Error saving settings\t", critical, "保存设置失败"),
+                        (shutdown, critical, "电池电量危险过低！系统将在 60 秒后关闭"),
+                        ("Unsupported auto mode\t", critical, "不支持该自动模式"),
+                        ("parameter_rc_channel_index out of bounds\t", warning, "parameter_rc_channel_index 越界"),
+                        (remoteId, critical, hasRemoteId && !hasTabbedRemoteId ? "Remote ID 系统已失联" : null),
+                        (remoteId + "\t", critical, hasTabbedRemoteId ? "Remote ID 系统连接已丢失" : null),
+                        (mag, critical, hasMag ? "EKF2_MAG_TYPE 无效，正在恢复默认值" : null),
+                        (mag, warning, null),
+                        (shutdown, MAV_SEVERITY.EMERGENCY, null),
+                        ("Error loading settings", critical, null),
+                        ("parameter_rc_channel_index out of bounds\t", critical, null),
+                    };
+
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove(vehicle: vehicle, version: version, hash: BitConverter.GetBytes(hash));
+                    ushort id = 1;
+                    foreach (var (wire, severity, expected) in notices)
+                    {
+                        int before = speaker.Accepted.Count;
+                        replay.CompleteStatusText(wire, severity, id++);
+                        Assert.AreEqual(before + 1, speaker.Accepted.Count);
+                        Assert.AreEqual(expected ?? wire, speaker.Accepted.Last(), $"{version:X8}/{vehicle}/{severity}: {wire}");
+                        Assert.AreEqual(wire, replay.Receiver.MAV.cs.messages.Last().message);
+                        Assert.AreEqual(severity, replay.Receiver.MAV.cs.messageHighSeverity);
+                    }
+
+                    int pending = speaker.Accepted.Count;
+                    replay.Status(shutdown.Substring(0, 50), critical, id++);
+                    Assert.AreEqual(pending, speaker.Accepted.Count);
+
+                    replay.Status("Error saving settings\t\0extra", critical, id++);
+                    Assert.AreEqual("Error saving settings\t", speaker.Accepted.Last());
+
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
+                    replay.Status("Error loading settings\t", critical, id);
+                    Assert.AreEqual("Error loading settings\t", speaker.Accepted.Last());
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                Settings.config = previousSettings;
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
         public void Px4GnssSpeechReplayHonorsSeverityAndSharesTheHudAlert()
         {
             var speaker = new SpeechQueue();
