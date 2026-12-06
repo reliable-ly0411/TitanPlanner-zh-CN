@@ -5789,6 +5789,12 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                     if (linkSpeech != null)
                         voiceSuffix = VerifiedSuffix(linkSpeech);
                 }
+                if (voiceSuffix == null && verifiedCompleteMessage && displayPrimary && sourcePacket != null)
+                {
+                    var batterySpeech = displayGeneration.TranslatePx4BatterySpeech(messages, sourceText, logdata);
+                    if (batterySpeech != null)
+                        voiceSuffix = VerifiedSuffix(batterySpeech);
+                }
                 speechAlert = new FirmwareSpeechAlert(() =>
                 {
                     if (!MissionPlanner.ArduPilot.Common.UseEnhancedSpeech ||
