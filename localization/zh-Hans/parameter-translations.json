@@ -1234370,6 +1234370,48 @@
       "englishSha256": "e107a21effb6086d303059960f8c2c4e2c39afa6f1ad5e1b99cffcd5fc91420c",
       "recordSha256": "30dbd641d65e17ca7ccfc16243beebf29223b1f7a8c230da2c9fb5b29de242c5",
       "chinese": "固定翼进近的目标空速，数值以米每秒解释。固定翼坡度着陆进近中，非负值作为基础目标；负值时，固件取最小空速与巡航空速的平均值。LAND_OPTIONS 决定空速上限使用巡航空速还是 AIRSPEED_MAX，实际目标还受迎风补偿与进近阶段影响。没有可用空速控制时，TECS_LAND_THR 属于相应的进近油门路径。"
+    },
+    {
+      "family": "Plane",
+      "parameter": "AUTOLAND_DIR_OFF",
+      "field": "Description",
+      "versions": [
+        "4.7.0",
+        "4.7.1",
+        "4.7.2",
+        "4.7.3"
+      ],
+      "english": "The captured takeoff direction after ground course is established in autotakeoffsis offset by this amount to create a different landing direction and approach.However,if TKOFF_OPTION bit1 is set, the takeoff(landing) direction is captured immediately via compass heading upon arming, then this offset is NOT applied.",
+      "englishSha256": "a438077fea54b74dbd7c80801cbfd40b41718143bc7cf352869a1b56675a46c7",
+      "recordSha256": "7ead8f4a63b861fc624d00135a7c2dc28ebc95cce6d7bbf24c7f96d695bad291",
+      "chinese": "初始方向由 GPS 地面航迹角记录时，自动着陆方向使用该方向加上本偏移，单位为度。若 AUTOLAND_OPTIONS 第 0 位所控制的路径在解锁时使用罗盘记录了初始方向，这条路径直接用罗盘航向，无此偏移。勘误：原英文引用的 TKOFF_OPTION 第 1 位与实际读取的选项不符。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "ARMING_REQUIRE",
+      "field": "Description",
+      "versions": [
+        "4.5.0",
+        "4.5.7",
+        "4.6.2",
+        "4.6.3"
+      ],
+      "english": "Arming disabled until some requirements are met. If 0, there are no requirements (arm immediately).  If 1, sends the minimum throttle PWM value to the throttle channel when disarmed. If 2, send 0 PWM (no signal) to throttle channel when disarmed. On planes with ICE enabled and the throttle while disarmed option set in ICE_OPTIONS, the motor will always get THR_MIN when disarmed. Arming will occur using either rudder stick arming (if enabled) or GCS command when all mandatory and ARMING_CHECK items are satisfied. Note, when setting this parameter to 0, a reboot is required to immediately arm the plane.",
+      "englishSha256": "13094e11ceccda89ad60ea3f14f71fddb4f3bd2dafbac7ec7327d922da30c780",
+      "recordSha256": "2bb8e36cf4ed5a118a5557c955861f23cc6ec924ee3e3c95af47ee3f51df4c39",
+      "chinese": "Rover 的解锁要求。值 0 表示通用解锁判定无需单独解锁，值 1 和 2 都要求解锁。车辆的软件解锁状态仍受安全开关制约；固件启用 OpenDroneID 解锁要求时，通用判定也会继续要求解锁。勘误：原选项标签中的“最小 PWM／无 PWM”描述属于共享参数，Rover 的上锁电机输出由 MOT_SAFE_DISARM 路径处理；原文的固定翼内燃机条款不属于 Rover。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "ARMING_REQUIRE",
+      "field": "Description",
+      "versions": [
+        "4.4.0"
+      ],
+      "english": "Arming disabled until some requirements are met. If 0, there are no requirements (arm immediately).  If 1, require rudder stick or GCS arming before arming motors and sends the minimum throttle PWM value to the throttle channel when disarmed.  If 2, require rudder stick or GCS arming and send 0 PWM to throttle channel when disarmed. See the ARMING_CHECK_* parameters to see what checks are done before arming. Note, if setting this parameter to 0 a reboot is required to arm the plane.  Also note, even with this parameter at 0, if ARMING_CHECK parameter is not also zero the plane may fail to arm throttle at boot due to a pre-arm check failure. On planes with ICE enabled and the throttle while disarmed option set in ICE_OPTIONS the motor will get THR_MIN when disarmed.",
+      "englishSha256": "849dd50ef9a271a762d472929541d044301bc1fdd7f49da35dcb89f05017aa0b",
+      "recordSha256": "29936bc619e43b4ce527964dea7df921cf51ce19822ece14abd85c2ca0c0ae98",
+      "chinese": "Rover 的解锁要求。值 0 表示通用解锁判定无需单独解锁，值 1 和 2 都要求解锁。车辆的软件解锁状态仍受安全开关制约；固件启用 OpenDroneID 解锁要求时，通用判定也会继续要求解锁。勘误：原选项标签中的“最小 PWM／无 PWM”描述属于共享参数，Rover 的上锁电机输出由 MOT_SAFE_DISARM 路径处理；原文的固定翼内燃机条款不属于 Rover。"
     }
   ],
   "descriptionReuse": [
