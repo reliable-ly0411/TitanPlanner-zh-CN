@@ -331564,6 +331564,118 @@
     <english>Amount of extra yaw to add when tracking. This allows for small adjustments for an out of trim compass.</english>
     <chinese>跟踪时附加的偏航角，可用于微调罗盘偏差。</chinese>
   </translation>
+  <translation family="Copter" parameter="SIM_PLD_ENABLE" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.6.0" englishSha256="ba858358ee817135eb030c8860bf66e37673d8689675c7b311ecc8704b249b67" recordSha256="31c9c46dcbe2dc7c5a6ea4c5a32244c261d76bbf3388faf314869471d3896ab9">
+    <english>Allows you to enable (1) or disable (0) the Preland simulation</english>
+    <chinese>启用精确着陆信标仿真。0 为停用，1 为启用。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SIM_PLD_LAT" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.6.0" englishSha256="da1ab8369b81dcaae836f9e2203bf712318e7e38c85f192db0f7121653db431a" recordSha256="a901252fbb597ed46537e543ad3c1afcabe209e3abcec9ef2ed651ec3fd56aa5">
+    <english>Precland device center's latitude</english>
+    <chinese>模拟精确着陆信标中心的纬度。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SIM_PLD_LON" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.6.0" englishSha256="35456fad402ca64d6d11e91904a901ff0083f0bbf34441d331b4c2c9a76596de" recordSha256="7866bfbd45e827e1d886da21df01935845da50c44f430620a9d904d2eb80b747">
+    <english>Precland device center's longitude</english>
+    <chinese>模拟精确着陆信标中心的经度。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SIM_PLD_RATE" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.6.0" englishSha256="af6dba57f68b5a13ef22dc8dbf886bf2d5512413309c2c7af20358cdd25b313b" recordSha256="e5c8e7d68c819a87e69323e2e9c342881be3eabc49fda6b258b73de1dcdde81d">
+    <english>Precland device rate. e.g led patter refresh rate, RF message rate, etc.</english>
+    <chinese>模拟精确着陆信标的更新频率（Hz），例如灯光图案的刷新频率或无线射频消息的发送频率。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SIM_PLD_TYPE" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.6.0" englishSha256="eda3cc671f6cc4ac3a981d8dc63bebe0a2c78634ce9bbc4afd0af3d0d90206ca" recordSha256="f4f1ec6390e4b9652b025922d8f9e69e2ce1ad6577410f889d19ee6b0edeaea3">
+    <english>Precland device radiance type: it can be a cylinder, a cone, or a sphere.</english>
+    <chinese>模拟精确着陆信标的信号覆盖形状。可选圆柱形、圆锥形或球形。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SIM_PLD_ORIENT" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.6.0" englishSha256="cb279e9c907b5d109611f2406a5fda8de151d4d9be40aa501e1bb651333d8c1f" recordSha256="c034cb2ae158151403bd9f503bb0212a6dcfb668d3166f29da0b4c7f7db615e8">
+    <english>Precland device orientation vector</english>
+    <chinese>模拟精确着陆信标覆盖区域的轴向。原选项为朝前、朝后和朝上。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SIM_PLD_OPTIONS" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0" englishSha256="f81d61dad816a775ddbc1640568ce2d493ee01abc102e648027b07455bb1d6b8" recordSha256="3537f922db6522c61c64eab948786e50a9492beec8adc222dec1903d6ce2f194">
+    <english>SIM_Precland extra options</english>
+    <chinese>模拟精确着陆信标的附加选项。位 0 启用目标距离测量输出。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SIM_PLD_SHIP" field="Description" versions="4.5.0,4.6.0" englishSha256="89deb100a34f77f6baa64061879a0b17a707402b23344baa7fb29d3dfaf6cd5a" recordSha256="4bb79bbcf8d19497b849ed258ec10ff2fe2519dc310a10ec35c3fcc7e73a1d14">
+    <english>This makes the position of the landing beacon follow the simulated ship from SIM_SHIP. The ship movement is controlled with the SIM_SHIP parameters</english>
+    <chinese>使模拟精确着陆信标的位置随模拟船舶移动。船舶运动由 SIM_SHIP 参数组控制。</chinese>
+  </translation>
+  <translation family="Plane" parameter="SIM_PLD_ENABLE" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.6.0" englishSha256="ba858358ee817135eb030c8860bf66e37673d8689675c7b311ecc8704b249b67" recordSha256="31c9c46dcbe2dc7c5a6ea4c5a32244c261d76bbf3388faf314869471d3896ab9">
+    <english>Allows you to enable (1) or disable (0) the Preland simulation</english>
+    <chinese>启用精确着陆信标仿真。0 为停用，1 为启用。</chinese>
+  </translation>
+  <translation family="Plane" parameter="SIM_PLD_LAT" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.6.0" englishSha256="da1ab8369b81dcaae836f9e2203bf712318e7e38c85f192db0f7121653db431a" recordSha256="a901252fbb597ed46537e543ad3c1afcabe209e3abcec9ef2ed651ec3fd56aa5">
+    <english>Precland device center's latitude</english>
+    <chinese>模拟精确着陆信标中心的纬度。</chinese>
+  </translation>
+  <translation family="Plane" parameter="SIM_PLD_LON" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.6.0" englishSha256="35456fad402ca64d6d11e91904a901ff0083f0bbf34441d331b4c2c9a76596de" recordSha256="7866bfbd45e827e1d886da21df01935845da50c44f430620a9d904d2eb80b747">
+    <english>Precland device center's longitude</english>
+    <chinese>模拟精确着陆信标中心的经度。</chinese>
+  </translation>
+  <translation family="Plane" parameter="SIM_PLD_RATE" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.6.0" englishSha256="af6dba57f68b5a13ef22dc8dbf886bf2d5512413309c2c7af20358cdd25b313b" recordSha256="e5c8e7d68c819a87e69323e2e9c342881be3eabc49fda6b258b73de1dcdde81d">
+    <english>Precland device rate. e.g led patter refresh rate, RF message rate, etc.</english>
+    <chinese>模拟精确着陆信标的更新频率（Hz），例如灯光图案的刷新频率或无线射频消息的发送频率。</chinese>
+  </translation>
+  <translation family="Plane" parameter="SIM_PLD_TYPE" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.6.0" englishSha256="eda3cc671f6cc4ac3a981d8dc63bebe0a2c78634ce9bbc4afd0af3d0d90206ca" recordSha256="f4f1ec6390e4b9652b025922d8f9e69e2ce1ad6577410f889d19ee6b0edeaea3">
+    <english>Precland device radiance type: it can be a cylinder, a cone, or a sphere.</english>
+    <chinese>模拟精确着陆信标的信号覆盖形状。可选圆柱形、圆锥形或球形。</chinese>
+  </translation>
+  <translation family="Plane" parameter="SIM_PLD_ORIENT" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.6.0" englishSha256="cb279e9c907b5d109611f2406a5fda8de151d4d9be40aa501e1bb651333d8c1f" recordSha256="c034cb2ae158151403bd9f503bb0212a6dcfb668d3166f29da0b4c7f7db615e8">
+    <english>Precland device orientation vector</english>
+    <chinese>模拟精确着陆信标覆盖区域的轴向。原选项为朝前、朝后和朝上。</chinese>
+  </translation>
+  <translation family="Plane" parameter="SIM_PLD_OPTIONS" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0" englishSha256="f81d61dad816a775ddbc1640568ce2d493ee01abc102e648027b07455bb1d6b8" recordSha256="3537f922db6522c61c64eab948786e50a9492beec8adc222dec1903d6ce2f194">
+    <english>SIM_Precland extra options</english>
+    <chinese>模拟精确着陆信标的附加选项。位 0 启用目标距离测量输出。</chinese>
+  </translation>
+  <translation family="Plane" parameter="SIM_PLD_SHIP" field="Description" versions="4.5.0,4.6.0" englishSha256="89deb100a34f77f6baa64061879a0b17a707402b23344baa7fb29d3dfaf6cd5a" recordSha256="4bb79bbcf8d19497b849ed258ec10ff2fe2519dc310a10ec35c3fcc7e73a1d14">
+    <english>This makes the position of the landing beacon follow the simulated ship from SIM_SHIP. The ship movement is controlled with the SIM_SHIP parameters</english>
+    <chinese>使模拟精确着陆信标的位置随模拟船舶移动。船舶运动由 SIM_SHIP 参数组控制。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SIM_PLD_ENABLE" field="Description" versions="4.5.0,4.6.2,4.7.1" englishSha256="ba858358ee817135eb030c8860bf66e37673d8689675c7b311ecc8704b249b67" recordSha256="31c9c46dcbe2dc7c5a6ea4c5a32244c261d76bbf3388faf314869471d3896ab9">
+    <english>Allows you to enable (1) or disable (0) the Preland simulation</english>
+    <chinese>启用精确着陆信标仿真。0 为停用，1 为启用。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SIM_PLD_LAT" field="Description" versions="4.5.0,4.6.2,4.7.1" englishSha256="da1ab8369b81dcaae836f9e2203bf712318e7e38c85f192db0f7121653db431a" recordSha256="a901252fbb597ed46537e543ad3c1afcabe209e3abcec9ef2ed651ec3fd56aa5">
+    <english>Precland device center's latitude</english>
+    <chinese>模拟精确着陆信标中心的纬度。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SIM_PLD_LON" field="Description" versions="4.5.0,4.6.2,4.7.1" englishSha256="35456fad402ca64d6d11e91904a901ff0083f0bbf34441d331b4c2c9a76596de" recordSha256="7866bfbd45e827e1d886da21df01935845da50c44f430620a9d904d2eb80b747">
+    <english>Precland device center's longitude</english>
+    <chinese>模拟精确着陆信标中心的经度。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SIM_PLD_RATE" field="Description" versions="4.5.0,4.6.2,4.7.1" englishSha256="af6dba57f68b5a13ef22dc8dbf886bf2d5512413309c2c7af20358cdd25b313b" recordSha256="e5c8e7d68c819a87e69323e2e9c342881be3eabc49fda6b258b73de1dcdde81d">
+    <english>Precland device rate. e.g led patter refresh rate, RF message rate, etc.</english>
+    <chinese>模拟精确着陆信标的更新频率（Hz），例如灯光图案的刷新频率或无线射频消息的发送频率。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SIM_PLD_TYPE" field="Description" versions="4.5.0,4.6.2,4.7.1" englishSha256="eda3cc671f6cc4ac3a981d8dc63bebe0a2c78634ce9bbc4afd0af3d0d90206ca" recordSha256="f4f1ec6390e4b9652b025922d8f9e69e2ce1ad6577410f889d19ee6b0edeaea3">
+    <english>Precland device radiance type: it can be a cylinder, a cone, or a sphere.</english>
+    <chinese>模拟精确着陆信标的信号覆盖形状。可选圆柱形、圆锥形或球形。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SIM_PLD_ORIENT" field="Description" versions="4.5.0,4.6.2,4.7.1" englishSha256="cb279e9c907b5d109611f2406a5fda8de151d4d9be40aa501e1bb651333d8c1f" recordSha256="c034cb2ae158151403bd9f503bb0212a6dcfb668d3166f29da0b4c7f7db615e8">
+    <english>Precland device orientation vector</english>
+    <chinese>模拟精确着陆信标覆盖区域的轴向。原选项为朝前、朝后和朝上。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SIM_PLD_OPTIONS" field="Description" versions="4.5.0" englishSha256="f81d61dad816a775ddbc1640568ce2d493ee01abc102e648027b07455bb1d6b8" recordSha256="3537f922db6522c61c64eab948786e50a9492beec8adc222dec1903d6ce2f194">
+    <english>SIM_Precland extra options</english>
+    <chinese>模拟精确着陆信标的附加选项。位 0 启用目标距离测量输出。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SIM_PLD_SHIP" field="Description" versions="4.5.0,4.6.2,4.7.1" englishSha256="89deb100a34f77f6baa64061879a0b17a707402b23344baa7fb29d3dfaf6cd5a" recordSha256="4bb79bbcf8d19497b849ed258ec10ff2fe2519dc310a10ec35c3fcc7e73a1d14">
+    <english>This makes the position of the landing beacon follow the simulated ship from SIM_SHIP. The ship movement is controlled with the SIM_SHIP parameters</english>
+    <chinese>使模拟精确着陆信标的位置随模拟船舶移动。船舶运动由 SIM_SHIP 参数组控制。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SIM_PLD_OPTIONS" field="Description" versions="4.6.0" englishSha256="f81d61dad816a775ddbc1640568ce2d493ee01abc102e648027b07455bb1d6b8" recordSha256="0b9809eea1e142e8124d8173f9df37d08b3afe9d8c3b070508ef2ea27fb5e45a">
+    <english>SIM_Precland extra options</english>
+    <chinese>模拟精确着陆信标的附加选项。位 0 启用目标距离测量输出。</chinese>
+  </translation>
+  <translation family="Plane" parameter="SIM_PLD_OPTIONS" field="Description" versions="4.6.0" englishSha256="f81d61dad816a775ddbc1640568ce2d493ee01abc102e648027b07455bb1d6b8" recordSha256="0b9809eea1e142e8124d8173f9df37d08b3afe9d8c3b070508ef2ea27fb5e45a">
+    <english>SIM_Precland extra options</english>
+    <chinese>模拟精确着陆信标的附加选项。位 0 启用目标距离测量输出。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SIM_PLD_OPTIONS" field="Description" versions="4.6.2,4.7.1" englishSha256="f81d61dad816a775ddbc1640568ce2d493ee01abc102e648027b07455bb1d6b8" recordSha256="0b9809eea1e142e8124d8173f9df37d08b3afe9d8c3b070508ef2ea27fb5e45a">
+    <english>SIM_Precland extra options</english>
+    <chinese>模拟精确着陆信标的附加选项。位 0 启用目标距离测量输出。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GPS_SBP_LOGMASK" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.6.0" englishSha256="54014c88aaf1fcb18d54f0476c509e2dc7551d4d34ee2f9447f7d33e6d1f7591" recordSha256="c1fb5cffb8f1256233f8ef4d52678e000b251aa1eb2c04a0007924255e5e281a">
+    <english>Masked with the SBP msg_type field to determine whether SBR1/SBR2 data is logged</english>
+    <chinese>将掩码与 SBP 消息的 msg_type 字段按位与。结果非零时记录相应的 SBP 原始数据。该版本实际注册的日志名为 SBRH 和 SBRM，原文写为 SBR1 和 SBR2。</chinese>
+  </translation>
   <translation family="Copter" parameter="BATT2_ARM_VOLT" field="Description" versions="4.0.8,4.1.6,4.2.4,4.3.8,4.4.4,4.5.7,4.6.3,4.7.3" englishSha256="ad07ae4ce831bf9d28ccd7a7c484858fa53d8b35ad32f4e15b946f4fde7e5aa6" recordSha256="c27b681a47207acf125405fd6a6b7171c0ee76ac200c313e676a8cf9275a0003">
     <english>Battery voltage level which is required to arm the aircraft. Set to 0 to allow arming at any voltage.</english>
     <chinese>达到此电池电压后才满足解锁的电压条件。设为 0 时跳过此项电压检查。</chinese>
