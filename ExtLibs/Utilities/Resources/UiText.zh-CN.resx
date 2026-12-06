@@ -31297,6 +31297,10 @@ Acc：当前测定位置的精度
     <value>这是最后一个支持 Windows XP 的版本，请升级操作系统</value>
     <comment>"This is the last version that will support Windows XP, please update your OS"</comment>
   </data>
+  <data name="b40a3d7a0817a9374cc04bc3f4b71b56c0bf3f823b4743bc908b10de7215cce5" xml:space="preserve">
+    <value>此日志中带有效时间戳的 IMU 样本不足，无法按所选 FFT 点数分析。</value>
+    <comment>"This log does not have enough IMU samples with valid timestamps for the selected FFT size."</comment>
+  </data>
   <data name="982be2c5e9a9cd5724a7b61c8595713a6ce71ad81d816be4fb15aca155bb2dea" xml:space="preserve">
     <value>此过程可能需要一些时间</value>
     <comment>"This process make take a some time"</comment>

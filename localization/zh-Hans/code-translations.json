@@ -7994,5 +7994,6 @@
   "Could not identify the ArduPlane SITL revision.": "无法识别 ArduPlane SITL 的源码提交。",
   "The matching QuadPlane defaults are unavailable.": "找不到与当前版本匹配的 QuadPlane 默认参数。",
   "{0} Directory does not exist!": "目录不存在：{0}",
-  "Image Files": "图片文件"
+  "Image Files": "图片文件",
+  "This log does not have enough IMU samples with valid timestamps for the selected FFT size.": "此日志中带有效时间戳的 IMU 样本不足，无法按所选 FFT 点数分析。"
 }
