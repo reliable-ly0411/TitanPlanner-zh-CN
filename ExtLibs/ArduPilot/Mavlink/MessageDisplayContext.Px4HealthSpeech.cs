@@ -40,7 +40,33 @@ namespace MissionPlanner
                        Px4BatterySpeechText(tag, raw, text.severity) ??
                        Px4PowerResourceSpeechText(tag, raw, text.severity) ??
                        Px4StorageSpeechText(tag, raw, text.severity) ??
-                       Px4SensorLinkSpeechText(state, tag, raw, text.severity);
+                       Px4SensorLinkSpeechText(state, tag, raw, text.severity) ??
+                       Px4PairedStatusSpeechText(state, tag, raw, text.severity);
+            }
+        }
+
+        // These Commander, EKF2 and MAVLink alerts also emit an Event. Keep their
+        // voice on STATUSTEXT, which carries the original level and shutdown delay.
+        private static string Px4PairedStatusSpeechText(State state, uint tag, string raw, byte severity)
+        {
+            if (severity == Px4SpeechWarning)
+                return raw == "parameter_rc_channel_index out of bounds\t" ? ReviewedLiteral(raw) : null;
+
+            if (severity != Px4SpeechCritical)
+                return null;
+
+            switch (raw)
+            {
+                case "Error loading settings\t":
+                case "Error saving settings\t":
+                case "Dangerously low battery! Shutting system down in 60 seconds\t":
+                case "Unsupported auto mode\t":
+                case "Remote ID system lost" when tag >= 0x011000 && tag < 0x011200:
+                case "Remote ID system lost\t" when tag == 0x011200:
+                case Px4MagTypeInvalid when tag >= 0x010f00 && !IsPinnedDiagnostic(state, raw, severity):
+                    return ReviewedLiteral(raw);
+                default:
+                    return null;
             }
         }
 
