@@ -19,6 +19,56 @@ namespace MissionPlanner
             @"Reduce the glide slope, lower the entrance altitude (" + UnsignedInt +
             @") meters, or increase the landing approach distance (" + UnsignedInt + @") meters\.\t");
 
+        private const string Px4MissionStorageReadWithBytesKey =
+            "Mission storage: Unable to read from storage, type: {0} bytes read: {1}\t";
+        private static readonly Regex Px4MissionStorageReadWithBytes = ExactHistoricalFormat(
+            @"Mission storage: Unable to read from storage, type: ([0-2]) bytes read: ((?:0|-?[1-9][0-9]{0,4}))\t");
+
+        private static string Px4MissionTransferSpeechText(uint tag, string raw, byte severity)
+        {
+            if (severity == (byte)MAVLink.MAV_SEVERITY.INFO)
+                return raw == "Mission download request ignored, already active\t" ? ReviewedLiteral(raw) : null;
+            if (severity != Px4SpeechCritical)
+                return null;
+
+            // The mission manager sends these at CRITICAL even when its matching Event is ERROR.
+            switch (raw)
+            {
+                case Px4MissionStorageWriteFailed:
+                case Px4MicroSdWriteFailed:
+                case "Received unknown mission type, abort.\t":
+                case "ERROR: Waypoint index exceeds list capacity\t":
+                case "ERROR: wp index out of bounds\t":
+                case "REJ. WP CMD: partner id mismatch\t":
+                case "WPM: WP CURR CMD: Not in list\t":
+                case "WPM: IGN WP CURR CMD: Busy\t":
+                case "WPM: REJ. CMD: Req. WP was unexpected\t":
+                case "WPM: REJ. CMD: Busy\t":
+                case "WPM: REJ. CMD: partner id mismatch\t":
+                case "WPM: IGN MISSION_COUNT: Busy\t":
+                case "IGN MISSION_ITEM: No transfer\t":
+                case "IGN MISSION_ITEM: Busy\t":
+                case "IGN MISSION_ITEM: Invalid item\t":
+                case "WPM: IGN CLEAR CMD: Busy\t":
+                case "WPM: WP CURR CMD: Error setting ID\t" when tag < 0x010f00:
+                case "Operation timeout\t" when tag < 0x011200:
+                case "REJ. MIS ITEM: partner id mismatch\t" when tag >= 0x011000:
+                case "Mission sync timeout\t" when tag == 0x011200:
+                    return ReviewedLiteral(raw);
+            }
+
+            if (tag >= 0x010f00)
+            {
+                var read = Px4MissionStorageReadFailed.Pattern.Match(raw);
+                return read.Success ? ReviewedNumericFormat(Px4MissionStorageReadFailed.Key, read)?.Invoke() : null;
+            }
+
+            var readWithBytes = Px4MissionStorageReadWithBytes.Match(raw);
+            return readWithBytes.Success && short.TryParse(readWithBytes.Groups[2].Value,
+                       NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out _)
+                ? ReviewedNumericFormat(Px4MissionStorageReadWithBytesKey, readWithBytes)?.Invoke() : null;
+        }
+
         private static string Px4MissionDiagnosticSpeechText(MAVLink.MAV_TYPE vehicle, uint tag, string raw, byte severity)
         {
             if (severity == (byte)MAVLink.MAV_SEVERITY.INFO)
