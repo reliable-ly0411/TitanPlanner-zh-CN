@@ -8,7 +8,7 @@ namespace MissionPlanner
 {
     // These alerts have no matching STATUSTEXT from the same sender branch.
     // Only the independently verified live catalogs are eligible for speech.
-    internal static class Px4EventSpeech
+    internal static partial class Px4EventSpeech
     {
         private const uint Release117 = 0x011100ff;
         private const uint Release118 = 0x011200ff;
@@ -50,7 +50,7 @@ namespace MissionPlanner
                 return null;
 
             var (release, hash) = firmware.Value;
-            if (release < review.Release || !IsReviewedCatalog(release, hash, catalog.GeneralCrc))
+            if (release < review.Release || !IsReviewedCatalog(release, hash, catalog))
                 return null;
 
             var level = (MAV_SEVERITY)(item.log_levels & 0x0f);
@@ -69,14 +69,15 @@ namespace MissionPlanner
             return translation == null ? null : string.Format(CultureInfo.InvariantCulture, translation, match.Groups[1].Value);
         }
 
-        private static bool IsReviewedCatalog(uint release, string hash, uint crc)
+        private static bool IsReviewedCatalog(uint release, string hash, Px4EventCatalog catalog)
         {
+            var catalogIdentity = (catalog.GeneralCrc, catalog.Type4Crc);
             switch (release)
             {
                 case Release117:
-                    return hash == "00-00-00-C4-D1-2A-F1-D6" && (crc == 0x6b2c37c2 || crc == 0x4aef6b91);
+                    return hash == "00-00-00-C4-D1-2A-F1-D6" && ReviewedCatalogs117.Contains(catalogIdentity);
                 case Release118:
-                    return hash == "00-00-00-D6-F1-DD-5A-93" && crc == 0x21903a56;
+                    return hash == "00-00-00-D6-F1-DD-5A-93" && ReviewedCatalogs118.Contains(catalogIdentity);
                 default:
                     return false;
             }
