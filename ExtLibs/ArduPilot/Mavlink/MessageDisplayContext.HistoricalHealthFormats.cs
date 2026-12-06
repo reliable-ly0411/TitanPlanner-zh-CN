@@ -1148,6 +1148,12 @@ namespace MissionPlanner
                 (0, ExactHistoricalFormat(@"ESC((?:[1-9]|1[0-2])): over voltage\. Land now! \t"),
                     "ESC{0}: over voltage. Land now! \t"),
             }),
+            // DistanceSensorChecks uses the newer data wording in 1.17 and 1.18.
+            (new uint[] { 0x011100, 0x011200 }, new (byte, Regex, string)[]
+            {
+                (2, Px4MissingDistanceSensor.Pattern, Px4MissingDistanceSensor.Key),
+                (2, Px4InvalidDistanceSensorData.Pattern, Px4InvalidDistanceSensorData.Key),
+            }),
             // Commander emits CRITICAL with three fractional digits and a trailing tab.
             (new uint[]
             {
@@ -1163,15 +1169,50 @@ namespace MissionPlanner
         private static Regex ExactHistoricalFormat(string pattern)
             => new Regex(@"\A" + pattern + @"\z", RegexOptions.CultureInvariant);
 
-        private static Func<string> HistoricalPx4FormattedReplayTranslation(State state, string raw, byte severity)
+        private static bool IsSharedPx4HealthFormat(string key)
         {
-            var translation = HistoricalPx4FormattedText(HistoricalPx4SourceTag(state.Version), raw, severity);
-            if (translation == null)
-                return null;
-            return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
+            // Modern entries in this battery group come from Commander BatteryChecks.
+            if (key.StartsWith("Battery {0}", StringComparison.Ordinal))
+                return true;
+
+            switch (key)
+            {
+                case "Preflight Fail: Accel {0} inconsistent - check cal":
+                case "Preflight Fail: Accel {0} uncalibrated":
+                case "Preflight Fail: Accel Sensor {0} missing":
+                case "Preflight Fail: No valid data from Accel {0}":
+                case "Preflight Fail: Gyro {0} inconsistent - check cal":
+                case "Preflight Fail: Gyro {0} uncalibrated":
+                case "Preflight Fail: Gyro Sensor {0} missing":
+                case "Preflight Fail: No valid data from Gyro {0}":
+                case "Preflight Fail: Compass {0} fault":
+                case "Preflight Fail: Compass {0} uncalibrated":
+                case "Preflight Fail: Compass Sensor {0} missing":
+                case "Preflight Fail: No valid data from Compass {0}":
+                case "Preflight Fail: Compasses {0}° inconsistent":
+                case "Preflight Fail: Found {0} compass (required: {1})":
+                case "Preflight Fail: No valid data from Baro {0}":
+                case "Preflight Fail: barometer {0} missing":
+                case "Preflight Fail: Distance Sensor {0} missing":
+                case "Preflight Fail: No valid distance sensor {0} data":
+                case "Preflight Fail: no valid data from distance sensor {0}":
+                    return true;
+                default:
+                    return false;
+            }
         }
 
-        private static Func<string> HistoricalPx4FormattedText(uint tag, string raw, byte severity)
+        private static Func<string> HistoricalPx4FormattedReplayTranslation(State state, string raw, byte severity)
+        {
+            bool sharedHealthOnly = !IsEarlierPx4DiagnosticSource(state);
+            var translation = HistoricalPx4FormattedText(HistoricalPx4SourceTag(state.Version), raw, severity, sharedHealthOnly);
+            if (translation == null)
+                return null;
+            return () => (sharedHealthOnly ? IsPx4SharedHealthDisplaySource(state) : IsEarlierPx4DiagnosticSource(state))
+                ? translation() : null;
+        }
+
+        private static Func<string> HistoricalPx4FormattedText(uint tag, string raw, byte severity, bool sharedHealthOnly = false)
         {
             foreach (var scope in HistoricalPx4FormattedScopes)
             {
@@ -1180,7 +1221,7 @@ namespace MissionPlanner
 
                 foreach (var format in scope.Formats)
                 {
-                    if (format.Severity != severity)
+                    if (format.Severity != severity || (sharedHealthOnly && !IsSharedPx4HealthFormat(format.Key)))
                         continue;
 
                     var match = format.Pattern.Match(raw);

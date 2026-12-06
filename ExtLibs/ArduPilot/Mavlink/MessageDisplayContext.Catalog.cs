@@ -169,6 +169,30 @@ namespace MissionPlanner
                (state.HeartbeatType == (byte)MAVLink.MAV_TYPE.FIXED_WING ||
                 state.HeartbeatType == (byte)MAVLink.MAV_TYPE.QUADROTOR);
 
+        // The pinned 1.14–1.18 Commander health checks share these stock airborne sources.
+        // Keep this separate from older diagnostics and modules with airframe-specific ownership.
+        private static bool IsPx4SharedHealthDisplaySource(State state)
+        {
+            var tag = HistoricalPx4SourceTag(state.Version);
+            if (state.Heartbeat != Family.Px4 || state.UnconfirmedVoiceVendor || state.Px4VehicleConflict ||
+                tag < 0x010e00 || tag > 0x011200)
+                return false;
+
+            var vehicle = (MAVLink.MAV_TYPE)state.HeartbeatType;
+            return IsPx4RotaryHealthDisplayVehicle(vehicle) ||
+                   vehicle == MAVLink.MAV_TYPE.FIXED_WING || vehicle == MAVLink.MAV_TYPE.VTOL_DUOROTOR ||
+                   vehicle == MAVLink.MAV_TYPE.VTOL_QUADROTOR || vehicle == MAVLink.MAV_TYPE.VTOL_TILTROTOR ||
+                   vehicle == MAVLink.MAV_TYPE.VTOL_RESERVED2;
+        }
+
+        private static bool IsPx4RotaryHealthDisplayVehicle(MAVLink.MAV_TYPE vehicle)
+            => vehicle == MAVLink.MAV_TYPE.QUADROTOR || vehicle == MAVLink.MAV_TYPE.HEXAROTOR ||
+               vehicle == MAVLink.MAV_TYPE.OCTOROTOR || vehicle == MAVLink.MAV_TYPE.TRICOPTER ||
+               vehicle == MAVLink.MAV_TYPE.HELICOPTER;
+
+        private static bool IsPx4HealthReplaySource(State state)
+            => IsEarlierPx4DiagnosticSource(state) || IsPx4SharedHealthDisplaySource(state);
+
         private const string Px4RamUsageKey = "Preflight Fail: RAM usage too high: {0}%";
         private const string Px4PowerRedundancyKey = "Preflight Fail: Power redundancy not met: {0} of {1}";
         private static readonly Regex Px4LegacyPowerRedundancy = new Regex(
@@ -226,16 +250,21 @@ namespace MissionPlanner
             }
         }
 
+        private static bool IsPx4SystemHealthDisplaySource(State state)
+            => IsPx4SystemHealthSource(state) ||
+               ((IsEarlierPx4HealthCheckRelease(state.Version) || state.Version == 6 || state.Version == 2) &&
+                IsPx4SharedHealthDisplaySource(state));
+
         private static Func<string> Px4SystemHealthTranslation(State state, string raw, byte severity)
         {
             if (state.Heartbeat != Family.Px4 || raw == null || severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL ||
-                !IsPx4SystemHealthSource(state))
+                !IsPx4SystemHealthDisplaySource(state))
                 return null;
 
             var translation = Px4SystemHealthText(state.Version, raw);
             if (translation == null)
                 return null;
-            return () => IsPx4SystemHealthSource(state) ? translation() : null;
+            return () => IsPx4SystemHealthDisplaySource(state) ? translation() : null;
         }
 
         private static Func<string> Px4SystemHealthText(int version, string raw)
@@ -287,7 +316,7 @@ namespace MissionPlanner
         {
             if (state.Heartbeat != Family.Px4 || (state.Version != 6 && state.Version != 2) ||
                 state.HeartbeatType == (byte)MAVLink.MAV_TYPE.QUADROTOR ||
-                severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL || !IsPx4SystemHealthSource(state))
+                severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL || !IsPx4SystemHealthDisplaySource(state))
                 return null;
 
             switch (raw)
@@ -303,17 +332,24 @@ namespace MissionPlanner
                 case "Preflight Fail: Strong magnetic interference" when state.Version == 6:
                 case "Preflight Fail: heading estimate invalid" when state.Version == 2: // 1.18.0
                 case "Preflight Fail: no heading reference" when state.Version == 2:
-                    return () => IsPx4SystemHealthSource(state) ? ReviewedLiteral(raw) : null;
+                    return () => IsPx4SystemHealthDisplaySource(state) ? ReviewedLiteral(raw) : null;
                 default:
                     return null;
             }
         }
 
-        private static readonly (Regex Pattern, string Key) Px4MissingDistanceSensor =
-            (new Regex("\\APreflight\\ Fail:\\ Distance\\ Sensor\\ ([0-9])\\ missing\\z", RegexOptions.CultureInvariant), "Preflight Fail: Distance Sensor {0} missing");
+        private static class Px4DistanceDiagnostics
+        {
+            internal static readonly (Regex Pattern, string Key) Missing =
+                (new Regex("\\APreflight\\ Fail:\\ Distance\\ Sensor\\ ([0-9])\\ missing\\z", RegexOptions.CultureInvariant), "Preflight Fail: Distance Sensor {0} missing");
 
-        private static readonly (Regex Pattern, string Key) Px4InvalidDistanceSensorData =
-            (new Regex("\\APreflight\\ Fail:\\ No\\ valid\\ distance\\ sensor\\ ([0-9])\\ data\\z", RegexOptions.CultureInvariant), "Preflight Fail: No valid distance sensor {0} data");
+            internal static readonly (Regex Pattern, string Key) InvalidData =
+                (new Regex("\\APreflight\\ Fail:\\ No\\ valid\\ distance\\ sensor\\ ([0-9])\\ data\\z", RegexOptions.CultureInvariant), "Preflight Fail: No valid distance sensor {0} data");
+        }
+
+        private static (Regex Pattern, string Key) Px4MissingDistanceSensor => Px4DistanceDiagnostics.Missing;
+
+        private static (Regex Pattern, string Key) Px4InvalidDistanceSensorData => Px4DistanceDiagnostics.InvalidData;
 
         private static readonly (Regex Pattern, string Key) Px4AccelerometerClipping =
             (new Regex("\\AAccel\\ ([0-3])\\ clipping,\\ not\\ safe\\ to\\ fly!\\\t\\z", RegexOptions.CultureInvariant), "Accel {0} clipping, not safe to fly!\t");
@@ -653,10 +689,14 @@ namespace MissionPlanner
 
         private static Func<string> Px4SourcePinnedReplayTranslation(State state, string raw, byte severity)
         {
-            if (state.Heartbeat != Family.Px4 || !IsEarlierPx4DiagnosticSource(state) || raw == null)
+            if (state.Heartbeat != Family.Px4 || raw == null)
                 return null;
 
             var profile = Px4SourcePinnedBuilds[state.Version - FirstPx4SourcePinnedRelease].Profile;
+            bool sharedChecks = profile == Px4SourceSensorProfile.Modern;
+            if (!(sharedChecks ? IsPx4HealthReplaySource(state) : IsEarlierPx4DiagnosticSource(state)))
+                return null;
+
             Func<string> translation;
             switch (profile)
             {
@@ -679,7 +719,8 @@ namespace MissionPlanner
             }
 
             if (translation == null) return null;
-            return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
+            return () => (sharedChecks ? IsPx4HealthReplaySource(state) : IsEarlierPx4DiagnosticSource(state))
+                ? translation() : null;
         }
 
         private static Func<string> Px4SourcePinnedModernSensorText(string raw)
@@ -892,7 +933,7 @@ namespace MissionPlanner
             bool assembled = false)
         {
             if (state.Heartbeat != Family.Px4 || severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL ||
-                !IsEarlierPx4DiagnosticSource(state))
+                !IsPx4HealthReplaySource(state))
                 return null;
 
             uint version = IsPx4SourcePinnedRelease(state.Version)
@@ -911,7 +952,7 @@ namespace MissionPlanner
                 case Px4CrashDumpsOnSdCard when usesShortCrashNotice:
                 case Px4LongCrashDumpsOnSdCard when usesLongCrashNotice && assembled:
                 case Px4WatchdogDumpsOnSdCard when state.Version == 2:
-                    return () => IsEarlierPx4DiagnosticSource(state) ? ReviewedLiteral(raw) : null;
+                    return () => IsPx4HealthReplaySource(state) ? ReviewedLiteral(raw) : null;
                 default:
                     return null;
             }
@@ -985,7 +1026,7 @@ namespace MissionPlanner
         private static Func<string> HistoricalPx4ElectricalReplayTranslation(State state, string raw, byte severity)
         {
             if (raw == null || state.Heartbeat != Family.Px4 || severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL ||
-                !IsEarlierPx4DiagnosticSource(state))
+                !IsPx4HealthReplaySource(state))
                 return null;
 
             var format = HistoricalPx4ElectricalFormat(state.Version);
@@ -995,7 +1036,7 @@ namespace MissionPlanner
             var translation = HistoricalPx4ElectricalText(format, raw);
             if (translation == null)
                 return null;
-            return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
+            return () => IsPx4HealthReplaySource(state) ? translation() : null;
         }
 
         private static Func<string> HistoricalPx4ElectricalText(Px4ElectricalFormat format, string raw)
@@ -1182,12 +1223,12 @@ namespace MissionPlanner
         private static Func<string> Px4StockReplayListTranslation(State state, string raw, byte severity)
         {
             if (state.Heartbeat == Family.Px4 && raw != null && severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL &&
-                IsEarlierPx4DiagnosticSource(state))
+                IsPx4HealthReplaySource(state))
             {
                 var diagnostic = HistoricalPx4StorageText(HistoricalPx4StorageFormats(state.Version), raw) ??
                     HistoricalPx4LoadText(HistoricalPx4LoadFormat(state.Version), raw);
                 if (diagnostic != null)
-                    return () => IsEarlierPx4DiagnosticSource(state) ? diagnostic() : null;
+                    return () => IsPx4HealthReplaySource(state) ? diagnostic() : null;
             }
 
             var diagnosticNotice = HistoricalPx4SdCardReplayTranslation(state, raw, severity) ??
@@ -1326,7 +1367,8 @@ namespace MissionPlanner
         {
             bool earlierBatteryRelease = IsEarlierPx4HealthCheckRelease(state.Version);
             bool supportedType = state.HeartbeatType == (byte)MAVLink.MAV_TYPE.FIXED_WING ||
-                                 (earlierBatteryRelease && state.HeartbeatType == (byte)MAVLink.MAV_TYPE.QUADROTOR);
+                                 (earlierBatteryRelease && state.HeartbeatType == (byte)MAVLink.MAV_TYPE.QUADROTOR) ||
+                                 IsPx4SharedHealthDisplaySource(state);
             if (state.Heartbeat != Family.Px4 || (!IsPx4(state.Version) && !earlierBatteryRelease) ||
                 raw == null || !supportedType || state.UnconfirmedVoiceVendor || state.Px4VehicleConflict)
                 return null;

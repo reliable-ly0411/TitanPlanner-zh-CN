@@ -1440,9 +1440,49 @@ namespace MissionPlanner
             }
         }
 
+        private const string Px4RotaryNavigationFailure = "Navigation failure! Land and recalibrate sensors\t";
+
+        private static bool IsSharedPx4HealthLiteral(string raw)
+        {
+            switch (raw)
+            {
+                case "Preflight Fail: Battery unhealthy":
+                case "Preflight Fail: low battery\t":
+                case "Low battery level\t":
+                case "Low battery\t":
+                case "Critical battery\t":
+                case "Emergency battery level\t":
+                case Px4GnssFusionStarted:
+                case Px4GnssFusionStopped:
+                case Px4LowPositionAccuracy:
+                case "Local position estimate has low accuracy\t":
+                case "GNSS signal jammed\t":
+                case "GPS reports critical jamming state\t":
+                case "GPS reports multiple spoofing indicated\t":
+                case "GPS reports spoofing indicated\t":
+                case "Preflight Fail: GPS signal jammed":
+                case "Preflight: GPS signal jammed":
+                case "Preflight: Strong magnetic interference":
+                    return true;
+                default:
+                    return Px4EstimatorCriticalNotices.Contains(raw) ||
+                           IsPx4GnssPreflight(raw, "Preflight Fail: ") || IsPx4GnssPreflight(raw, "Preflight: ");
+            }
+        }
+
+        private static bool IsHistoricalPx4HealthLiteralSource(State state, uint tag, string raw)
+        {
+            if (tag >= 0x010e00 && raw == Px4RotaryNavigationFailure)
+                return IsPx4SharedHealthDisplaySource(state) &&
+                       IsPx4RotaryHealthDisplayVehicle((MAVLink.MAV_TYPE)state.HeartbeatType);
+
+            return IsEarlierPx4DiagnosticSource(state) ||
+                   (IsSharedPx4HealthLiteral(raw) && IsPx4SharedHealthDisplaySource(state));
+        }
+
         private static Func<string> HistoricalPx4HealthReplayTranslation(State state, string raw, byte severity)
         {
-            if (raw == null || state.Heartbeat != Family.Px4 || !IsEarlierPx4DiagnosticSource(state))
+            if (raw == null || state.Heartbeat != Family.Px4 || !IsPx4HealthReplaySource(state))
                 return null;
 
             var sourceTag = HistoricalPx4SourceTag(state.Version);
@@ -1451,8 +1491,8 @@ namespace MissionPlanner
                 return null;
 
             if (HistoricalPx4HealthScopes.TryGetValue((severity, raw), out var tags) &&
-                Array.IndexOf(tags, sourceTag) >= 0)
-                return () => IsEarlierPx4DiagnosticSource(state) ? ReviewedLiteral(raw) : null;
+                Array.IndexOf(tags, sourceTag) >= 0 && IsHistoricalPx4HealthLiteralSource(state, sourceTag, raw))
+                return () => IsHistoricalPx4HealthLiteralSource(state, sourceTag, raw) ? ReviewedLiteral(raw) : null;
 
             return HistoricalPx4FormattedReplayTranslation(state, raw, severity);
         }

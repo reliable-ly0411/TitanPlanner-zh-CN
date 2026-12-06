@@ -310,14 +310,14 @@ namespace MissionPlanner
         private static Func<string> HistoricalPx4EstimatorReplayTranslation(State state, string raw, byte severity)
         {
             if (raw == null || !raw.StartsWith("Preflight Fail: ", StringComparison.Ordinal) || state.Heartbeat != Family.Px4 ||
-                severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL || !IsEarlierPx4DiagnosticSource(state))
+                severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL || !IsPx4HealthReplaySource(state))
                 return null;
 
-            return HistoricalPx4FixedNotice(state, raw, severity, HistoricalPx4EstimatorScopes);
+            return HistoricalPx4FixedNotice(state, raw, severity, HistoricalPx4EstimatorScopes, sharedHealth: true);
         }
 
         private static Func<string> HistoricalPx4FixedNotice(State state, string raw, byte severity,
-            (uint[] SourceTags, (byte Severity, string Raw)[] Notices)[] scopes)
+            (uint[] SourceTags, (byte Severity, string Raw)[] Notices)[] scopes, bool sharedHealth = false)
         {
             var tag = HistoricalPx4SourceTag(state.Version);
             foreach (var scope in scopes)
@@ -327,7 +327,8 @@ namespace MissionPlanner
 
                 foreach (var notice in scope.Notices)
                     if (notice.Severity == severity && notice.Raw == raw)
-                        return () => IsEarlierPx4DiagnosticSource(state) ? ReviewedLiteral(raw) : null;
+                        return () => (sharedHealth ? IsPx4HealthReplaySource(state) : IsEarlierPx4DiagnosticSource(state))
+                            ? ReviewedLiteral(raw) : null;
             }
             return null;
         }
