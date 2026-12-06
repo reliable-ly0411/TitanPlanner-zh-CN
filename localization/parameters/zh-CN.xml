@@ -332384,6 +332384,22 @@
     <english>0 disables the failsafe. 1 enables failsafe on loss of RC input. This is detected either by throttle values below THR_FS_VALUE, loss of receiver valid pulses/data, or by the FS bit in receivers that provide it, like SBUS. A programmable failsafe action will occur and RC inputs, if present, will be ignored. A value of 2 means that the RC inputs won't be used when RC failsafe is detected by any of the above methods, but it won't trigger an RC failsafe action.</english>
     <chinese>遥控输入失效处理。选项 1 检测到遥控输入失效时允许触发对应失效保护动作；选项 2 按无有效遥控输入处理，但不执行遥控失效保护动作。判定依据包括有效遥控帧是否超时及油门输入是否通过 THR_FS_VALUE 检查。油门阈值判断考虑通道反向。选项 0 关闭该保护动作及油门阈值检查，固件仍检测是否长期没有有效遥控帧。</chinese>
   </translation>
+  <translation family="Plane" parameter="Q_P_ANGLE_MAX" field="Description" versions="4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.1,4.6.2" englishSha256="ea30941cf5e18fcf80a8d1227356eecd1ccea0f236bb847cf4d9d88d7c974dcf" recordSha256="d8f811e7bfada309075bfb734a3e228715852d652ebf023f570277ea1b0bf11b">
+    <english>Maximum lean angle autopilot can request.  Set to zero to use ANGLE_MAX parameter value</english>
+    <chinese>位置控制器可请求的最大倾角，单位为度。固件没有施加运行时倾角覆盖时，参数为 0 会沿用本机型姿态控制器的 Q_ANGLE_MAX；有运行时覆盖时先用该覆盖值。勘误：原文笼统写作 ANGLE_MAX，本版对应的参数是 Q_ANGLE_MAX。</chinese>
+  </translation>
+  <translation family="Copter" parameter="PSC_ANGLE_MAX" field="Description" versions="4.7.0" englishSha256="947f74c6f2e21418d1ccf1143e8213862ac353b0d2c240444f215859b5ec8808" recordSha256="e532d52ef911b2a264abb303b7902d2ebf666ba4776caaa9fece4068ef866579">
+    <english>Maximum lean angle autopilot can request. Set to zero to use ANGLE_MAX parameter value</english>
+    <chinese>位置控制器可请求的最大倾角，单位为度。固件没有施加运行时倾角覆盖时，参数为 0 会沿用本机型姿态控制器的 ATC_ANGLE_MAX；有运行时覆盖时先用该覆盖值。勘误：原文笼统写作 ANGLE_MAX，本版对应的参数是 ATC_ANGLE_MAX。</chinese>
+  </translation>
+  <translation family="Plane" parameter="Q_P_ANGLE_MAX" field="Description" versions="4.7.0" englishSha256="947f74c6f2e21418d1ccf1143e8213862ac353b0d2c240444f215859b5ec8808" recordSha256="aa68fc86260df16b92b813ccdb6e0b7f9552663b6f8a1cf2c5fee38268f5fea3">
+    <english>Maximum lean angle autopilot can request. Set to zero to use ANGLE_MAX parameter value</english>
+    <chinese>位置控制器可请求的最大倾角，单位为度。固件没有施加运行时倾角覆盖时，参数为 0 会沿用本机型姿态控制器的 Q_A_ANGLE_MAX；有运行时覆盖时先用该覆盖值。勘误：原文笼统写作 ANGLE_MAX，本版对应的参数是 Q_A_ANGLE_MAX。</chinese>
+  </translation>
+  <translation family="Sub" parameter="PSC_ANGLE_MAX" field="Description" versions="4.7.0" englishSha256="947f74c6f2e21418d1ccf1143e8213862ac353b0d2c240444f215859b5ec8808" recordSha256="e532d52ef911b2a264abb303b7902d2ebf666ba4776caaa9fece4068ef866579">
+    <english>Maximum lean angle autopilot can request. Set to zero to use ANGLE_MAX parameter value</english>
+    <chinese>位置控制器可请求的最大倾角，单位为度。固件没有施加运行时倾角覆盖时，参数为 0 会沿用本机型姿态控制器的 ATC_ANGLE_MAX；有运行时覆盖时先用该覆盖值。勘误：原文笼统写作 ANGLE_MAX，本版对应的参数是 ATC_ANGLE_MAX。</chinese>
+  </translation>
   <translation family="Copter" parameter="BATT2_ARM_VOLT" field="Description" versions="4.0.8,4.1.6,4.2.4,4.3.8,4.4.4,4.5.7,4.6.3,4.7.3" englishSha256="ad07ae4ce831bf9d28ccd7a7c484858fa53d8b35ad32f4e15b946f4fde7e5aa6" recordSha256="c27b681a47207acf125405fd6a6b7171c0ee76ac200c313e676a8cf9275a0003">
     <english>Battery voltage level which is required to arm the aircraft. Set to 0 to allow arming at any voltage.</english>
     <chinese>达到此电池电压后才满足解锁的电压条件。设为 0 时跳过此项电压检查。</chinese>
