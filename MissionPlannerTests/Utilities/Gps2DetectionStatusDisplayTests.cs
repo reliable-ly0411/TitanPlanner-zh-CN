@@ -2399,7 +2399,7 @@ namespace MissionPlannerTests.Utilities
             {
                 ("Min Alt fence enabled (auto enable)", (byte)5, (byte)1, "最低高度围栏已自动启用"),
                 ("Min Alt fence enabled (auto enable)", (byte)5, (byte)100, null),
-            });
+            }, expectedSpeechNotices: new[] { ("Min Alt fence enabled (auto enable)", (byte)5) });
         });
 
         [TestMethod]
@@ -2733,7 +2733,7 @@ namespace MissionPlannerTests.Utilities
                 ("RCInput: decoding SBUS (Bytes)", (byte)7, (byte)1, "遥控输入：正在解码 SBUS（串口字节）"),
                 ("RCInput: decoding SBUS (Unknown)", (byte)7, (byte)1, null),
                 ("AHRS: External active", (byte)6, (byte)1, "AHRS：外部姿态航向参考系统已启用"),
-            });
+            }, expectedSpeechNotices: new[] { ("Circle and Polygon fences in 7.5m", (byte)5) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]
             {
                 ("AutoTune: Saved gains for Yaw(E)", (byte)5, (byte)1, "自动调参：已保存偏航（E）增益"),
