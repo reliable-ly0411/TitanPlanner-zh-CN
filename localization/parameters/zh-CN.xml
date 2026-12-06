@@ -332264,6 +332264,82 @@
     <english>Circle fence radius which when breached will cause an RTL</english>
     <chinese>以 Home 点为中心的圆形围栏半径，单位为米。圆形围栏启用时，固件以相对 Home 点的水平距离判断，达到或超过该半径即满足圆形围栏越界条件。勘误：越界后按对应机型的围栏逻辑与 FENCE_ACTION 执行处置，原文将结果一概写成返航（RTL）。</chinese>
   </translation>
+  <translation family="Tracker" parameter="BATT2_ARM_MAH" field="Description" versions="4.5.7" englishSha256="c353985dbc5a0b3071c32d33a130fde0b118aec8b29d8d05710f9b1825359712" recordSha256="fe6c4a5b1c9c8b9bd607ccb37349acb13324fc0d3acc1392cff43ed7b0647dd0">
+    <english>Battery capacity remaining which is required to arm the aircraft. Set to 0 to allow arming at any capacity. Note that execept for smart batteries rebooting the vehicle will always reset the remaining capacity estimate, which can lead to this check not providing sufficent protection, it is recommended to always use this in conjunction with the BATT2__ARM_VOLT parameter.</english>
+    <chinese>通用电池库第 2 个监测器的最低剩余容量字段，单位为毫安时。Tracker 4.5.7 的常规解锁路径未调用这项电池检查。普通电池的剩余容量估计会在重启时重置；原英文中的 BATT2__ARM_VOLT 指 BATT2_ARM_VOLT。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="BATT3_ARM_MAH" field="Description" versions="4.5.7" englishSha256="15312e05ed433da32ddcd69618f5931409abf19f142b3fa9151da5436db73596" recordSha256="097a90298816880ed7313b933ac7ca736753b301098e638dd3a5f48508b9f9fe">
+    <english>Battery capacity remaining which is required to arm the aircraft. Set to 0 to allow arming at any capacity. Note that execept for smart batteries rebooting the vehicle will always reset the remaining capacity estimate, which can lead to this check not providing sufficent protection, it is recommended to always use this in conjunction with the BATT3__ARM_VOLT parameter.</english>
+    <chinese>通用电池库第 3 个监测器的最低剩余容量字段，单位为毫安时。Tracker 4.5.7 的常规解锁路径未调用这项电池检查。普通电池的剩余容量估计会在重启时重置；原英文中的 BATT3__ARM_VOLT 指 BATT3_ARM_VOLT。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="BATT4_ARM_MAH" field="Description" versions="4.5.7" englishSha256="e2be4ac9a87a2a02edabcca1c00cd581a5e196e943a6aee06ea15127d72b319b" recordSha256="a34dbc371f12ad0c87226eec170c2e71942c21651ccdb69e026ba2adb20ff88f">
+    <english>Battery capacity remaining which is required to arm the aircraft. Set to 0 to allow arming at any capacity. Note that execept for smart batteries rebooting the vehicle will always reset the remaining capacity estimate, which can lead to this check not providing sufficent protection, it is recommended to always use this in conjunction with the BATT4__ARM_VOLT parameter.</english>
+    <chinese>通用电池库第 4 个监测器的最低剩余容量字段，单位为毫安时。Tracker 4.5.7 的常规解锁路径未调用这项电池检查。普通电池的剩余容量估计会在重启时重置；原英文中的 BATT4__ARM_VOLT 指 BATT4_ARM_VOLT。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="BATT5_ARM_MAH" field="Description" versions="4.5.7" englishSha256="6a0640d900c7aeb0a6922aa61e95e8ed42ec8635fd0faa3cf8a799779d6223ee" recordSha256="0ef25cc85958bb8ffa673bf1e33e54f3fe87668c9299aa8b9effd989d951c32f">
+    <english>Battery capacity remaining which is required to arm the aircraft. Set to 0 to allow arming at any capacity. Note that execept for smart batteries rebooting the vehicle will always reset the remaining capacity estimate, which can lead to this check not providing sufficent protection, it is recommended to always use this in conjunction with the BATT5__ARM_VOLT parameter.</english>
+    <chinese>通用电池库第 5 个监测器的最低剩余容量字段，单位为毫安时。Tracker 4.5.7 的常规解锁路径未调用这项电池检查。普通电池的剩余容量估计会在重启时重置；原英文中的 BATT5__ARM_VOLT 指 BATT5_ARM_VOLT。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="BATT6_ARM_MAH" field="Description" versions="4.5.7" englishSha256="21b04090ca2bfb1ecf52d8a778840cd0a936fd81c79d67b48c0a8ebad104a4bc" recordSha256="3a8bd2833f030360f3e31e69e1a492d0d544aae8a01ea9da6d15e65dad52a33c">
+    <english>Battery capacity remaining which is required to arm the aircraft. Set to 0 to allow arming at any capacity. Note that execept for smart batteries rebooting the vehicle will always reset the remaining capacity estimate, which can lead to this check not providing sufficent protection, it is recommended to always use this in conjunction with the BATT6__ARM_VOLT parameter.</english>
+    <chinese>通用电池库第 6 个监测器的最低剩余容量字段，单位为毫安时。Tracker 4.5.7 的常规解锁路径未调用这项电池检查。普通电池的剩余容量估计会在重启时重置；原英文中的 BATT6__ARM_VOLT 指 BATT6_ARM_VOLT。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="BATT7_ARM_MAH" field="Description" versions="4.5.7" englishSha256="10f95106367aa4f88915a366e0db5a45f31c37ec6f290d3f13e40bb33aa65ff3" recordSha256="c16d5fc7f43f61e2aa4219ad3eae0d4d17e2447fd03ad73b7cda137f8701c52c">
+    <english>Battery capacity remaining which is required to arm the aircraft. Set to 0 to allow arming at any capacity. Note that execept for smart batteries rebooting the vehicle will always reset the remaining capacity estimate, which can lead to this check not providing sufficent protection, it is recommended to always use this in conjunction with the BATT7__ARM_VOLT parameter.</english>
+    <chinese>通用电池库第 7 个监测器的最低剩余容量字段，单位为毫安时。Tracker 4.5.7 的常规解锁路径未调用这项电池检查。普通电池的剩余容量估计会在重启时重置；原英文中的 BATT7__ARM_VOLT 指 BATT7_ARM_VOLT。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="BATT8_ARM_MAH" field="Description" versions="4.5.7" englishSha256="0a998520f75a61d09967fa6380fb75ef3aaf08b0fb9bc1caa0e8e3e27a352e0b" recordSha256="60513951d2ba654b3113d705fec52e8c5f3f814e07c87ec55e26f8efc8b35a18">
+    <english>Battery capacity remaining which is required to arm the aircraft. Set to 0 to allow arming at any capacity. Note that execept for smart batteries rebooting the vehicle will always reset the remaining capacity estimate, which can lead to this check not providing sufficent protection, it is recommended to always use this in conjunction with the BATT8__ARM_VOLT parameter.</english>
+    <chinese>通用电池库第 8 个监测器的最低剩余容量字段，单位为毫安时。Tracker 4.5.7 的常规解锁路径未调用这项电池检查。普通电池的剩余容量估计会在重启时重置；原英文中的 BATT8__ARM_VOLT 指 BATT8_ARM_VOLT。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="BATT9_ARM_MAH" field="Description" versions="4.5.7" englishSha256="f209c05f1cbd0a570384d08acb2dc47355b353e9d3947ac2c21a07e7bff1b25f" recordSha256="d7aed62577198af716fea11d5cef419d1d00ee2c5b71f5105b5d690d8be91240">
+    <english>Battery capacity remaining which is required to arm the aircraft. Set to 0 to allow arming at any capacity. Note that execept for smart batteries rebooting the vehicle will always reset the remaining capacity estimate, which can lead to this check not providing sufficent protection, it is recommended to always use this in conjunction with the BATT9__ARM_VOLT parameter.</english>
+    <chinese>通用电池库第 9 个监测器的最低剩余容量字段，单位为毫安时。Tracker 4.5.7 的常规解锁路径未调用这项电池检查。普通电池的剩余容量估计会在重启时重置；原英文中的 BATT9__ARM_VOLT 指 BATT9_ARM_VOLT。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="BATT_ARM_MAH" field="Description" versions="4.5.7" englishSha256="59dd2e43cb22e075dc4416d6dc8d237d8b208dcbb2ce257a5b877d7fab0583d7" recordSha256="04ed750f616349289e17edba49dca7c61d3bc2e1d3fabb9ea700701be3d0660a">
+    <english>Battery capacity remaining which is required to arm the aircraft. Set to 0 to allow arming at any capacity. Note that execept for smart batteries rebooting the vehicle will always reset the remaining capacity estimate, which can lead to this check not providing sufficent protection, it is recommended to always use this in conjunction with the BATT__ARM_VOLT parameter.</english>
+    <chinese>通用电池库第 1 个监测器的最低剩余容量字段，单位为毫安时。Tracker 4.5.7 的常规解锁路径未调用这项电池检查。普通电池的剩余容量估计会在重启时重置；原英文中的 BATT__ARM_VOLT 指 BATT_ARM_VOLT。</chinese>
+  </translation>
+  <translation family="Rover" parameter="BATT2_WATT_MAX" field="Description" versions="4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="e0dcb12c3b698d205c3e13247cffdde87cd74b06281c0989d603e35b6b0c14d3" recordSha256="97306b27393856009dfd53366aad27a6507c7ee8c6870d3d716f56f2b35e7e81">
+    <english>If battery wattage (voltage * current) exceeds this value then the system will reduce max throttle (THR_MAX, TKOFF_THR_MAX and THR_MIN for reverse thrust) to satisfy this limit. This helps limit high current to low C rated batteries regardless of battery voltage. The max throttle will slowly grow back to THR_MAX (or TKOFF_THR_MAX ) and THR_MIN if demanding the current max and under the watt max. Use 0 to disable.</english>
+    <chinese>通用电池库第 2 个监测器的最大功率字段，单位为瓦。该 Rover 固件的功率限幅路径读取主电池监测器的 BATT_WATT_MAX，本字段不参与该路径。原英文描述的是 Plane 的油门限幅。</chinese>
+  </translation>
+  <translation family="Rover" parameter="BATT3_WATT_MAX" field="Description" versions="4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="e0dcb12c3b698d205c3e13247cffdde87cd74b06281c0989d603e35b6b0c14d3" recordSha256="984315375878cca9cc011e07a570b660e69fe48f2963b3e9ee0c9b30ad21c5e0">
+    <english>If battery wattage (voltage * current) exceeds this value then the system will reduce max throttle (THR_MAX, TKOFF_THR_MAX and THR_MIN for reverse thrust) to satisfy this limit. This helps limit high current to low C rated batteries regardless of battery voltage. The max throttle will slowly grow back to THR_MAX (or TKOFF_THR_MAX ) and THR_MIN if demanding the current max and under the watt max. Use 0 to disable.</english>
+    <chinese>通用电池库第 3 个监测器的最大功率字段，单位为瓦。该 Rover 固件的功率限幅路径读取主电池监测器的 BATT_WATT_MAX，本字段不参与该路径。原英文描述的是 Plane 的油门限幅。</chinese>
+  </translation>
+  <translation family="Rover" parameter="BATT4_WATT_MAX" field="Description" versions="4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="e0dcb12c3b698d205c3e13247cffdde87cd74b06281c0989d603e35b6b0c14d3" recordSha256="94ce619b79dca7e5dd203c264895c42119cb4ce21d2a35844c50f62d92e7210c">
+    <english>If battery wattage (voltage * current) exceeds this value then the system will reduce max throttle (THR_MAX, TKOFF_THR_MAX and THR_MIN for reverse thrust) to satisfy this limit. This helps limit high current to low C rated batteries regardless of battery voltage. The max throttle will slowly grow back to THR_MAX (or TKOFF_THR_MAX ) and THR_MIN if demanding the current max and under the watt max. Use 0 to disable.</english>
+    <chinese>通用电池库第 4 个监测器的最大功率字段，单位为瓦。该 Rover 固件的功率限幅路径读取主电池监测器的 BATT_WATT_MAX，本字段不参与该路径。原英文描述的是 Plane 的油门限幅。</chinese>
+  </translation>
+  <translation family="Rover" parameter="BATT5_WATT_MAX" field="Description" versions="4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="e0dcb12c3b698d205c3e13247cffdde87cd74b06281c0989d603e35b6b0c14d3" recordSha256="61a9725b72e2774e89aeea0f266b43b75917024e564daedea54dc0eaf738561c">
+    <english>If battery wattage (voltage * current) exceeds this value then the system will reduce max throttle (THR_MAX, TKOFF_THR_MAX and THR_MIN for reverse thrust) to satisfy this limit. This helps limit high current to low C rated batteries regardless of battery voltage. The max throttle will slowly grow back to THR_MAX (or TKOFF_THR_MAX ) and THR_MIN if demanding the current max and under the watt max. Use 0 to disable.</english>
+    <chinese>通用电池库第 5 个监测器的最大功率字段，单位为瓦。该 Rover 固件的功率限幅路径读取主电池监测器的 BATT_WATT_MAX，本字段不参与该路径。原英文描述的是 Plane 的油门限幅。</chinese>
+  </translation>
+  <translation family="Rover" parameter="BATT6_WATT_MAX" field="Description" versions="4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="e0dcb12c3b698d205c3e13247cffdde87cd74b06281c0989d603e35b6b0c14d3" recordSha256="04624a4e0c9fd7ab35fcaab3a52825bf456e72a1c61717c695fa9dac3d34d276">
+    <english>If battery wattage (voltage * current) exceeds this value then the system will reduce max throttle (THR_MAX, TKOFF_THR_MAX and THR_MIN for reverse thrust) to satisfy this limit. This helps limit high current to low C rated batteries regardless of battery voltage. The max throttle will slowly grow back to THR_MAX (or TKOFF_THR_MAX ) and THR_MIN if demanding the current max and under the watt max. Use 0 to disable.</english>
+    <chinese>通用电池库第 6 个监测器的最大功率字段，单位为瓦。该 Rover 固件的功率限幅路径读取主电池监测器的 BATT_WATT_MAX，本字段不参与该路径。原英文描述的是 Plane 的油门限幅。</chinese>
+  </translation>
+  <translation family="Rover" parameter="BATT7_WATT_MAX" field="Description" versions="4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="e0dcb12c3b698d205c3e13247cffdde87cd74b06281c0989d603e35b6b0c14d3" recordSha256="0f8644af38307f3a80f21d1044be21272ada245de3b2cb1e65731ebea5d4e67e">
+    <english>If battery wattage (voltage * current) exceeds this value then the system will reduce max throttle (THR_MAX, TKOFF_THR_MAX and THR_MIN for reverse thrust) to satisfy this limit. This helps limit high current to low C rated batteries regardless of battery voltage. The max throttle will slowly grow back to THR_MAX (or TKOFF_THR_MAX ) and THR_MIN if demanding the current max and under the watt max. Use 0 to disable.</english>
+    <chinese>通用电池库第 7 个监测器的最大功率字段，单位为瓦。该 Rover 固件的功率限幅路径读取主电池监测器的 BATT_WATT_MAX，本字段不参与该路径。原英文描述的是 Plane 的油门限幅。</chinese>
+  </translation>
+  <translation family="Rover" parameter="BATT8_WATT_MAX" field="Description" versions="4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="e0dcb12c3b698d205c3e13247cffdde87cd74b06281c0989d603e35b6b0c14d3" recordSha256="4df6e084f257ee73b17846d03fffa745239faf94f3c9c152bd88657f344b75c1">
+    <english>If battery wattage (voltage * current) exceeds this value then the system will reduce max throttle (THR_MAX, TKOFF_THR_MAX and THR_MIN for reverse thrust) to satisfy this limit. This helps limit high current to low C rated batteries regardless of battery voltage. The max throttle will slowly grow back to THR_MAX (or TKOFF_THR_MAX ) and THR_MIN if demanding the current max and under the watt max. Use 0 to disable.</english>
+    <chinese>通用电池库第 8 个监测器的最大功率字段，单位为瓦。该 Rover 固件的功率限幅路径读取主电池监测器的 BATT_WATT_MAX，本字段不参与该路径。原英文描述的是 Plane 的油门限幅。</chinese>
+  </translation>
+  <translation family="Rover" parameter="BATT9_WATT_MAX" field="Description" versions="4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="e0dcb12c3b698d205c3e13247cffdde87cd74b06281c0989d603e35b6b0c14d3" recordSha256="b7b53a6ce9edc1d1123b8fae9224de65f1855875c9b130483beb344ec8bd018f">
+    <english>If battery wattage (voltage * current) exceeds this value then the system will reduce max throttle (THR_MAX, TKOFF_THR_MAX and THR_MIN for reverse thrust) to satisfy this limit. This helps limit high current to low C rated batteries regardless of battery voltage. The max throttle will slowly grow back to THR_MAX (or TKOFF_THR_MAX ) and THR_MIN if demanding the current max and under the watt max. Use 0 to disable.</english>
+    <chinese>通用电池库第 9 个监测器的最大功率字段，单位为瓦。该 Rover 固件的功率限幅路径读取主电池监测器的 BATT_WATT_MAX，本字段不参与该路径。原英文描述的是 Plane 的油门限幅。</chinese>
+  </translation>
+  <translation family="Rover" parameter="BATT_WATT_MAX" field="Description" versions="4.7.0,4.7.1,4.7.2,4.7.3" englishSha256="e0dcb12c3b698d205c3e13247cffdde87cd74b06281c0989d603e35b6b0c14d3" recordSha256="3b1fc82a3683168ff2f96522ee1dc141b6a0eb04a42474eac20a4369ea4f776f">
+    <english>If battery wattage (voltage * current) exceeds this value then the system will reduce max throttle (THR_MAX, TKOFF_THR_MAX and THR_MIN for reverse thrust) to satisfy this limit. This helps limit high current to low C rated batteries regardless of battery voltage. The max throttle will slowly grow back to THR_MAX (or TKOFF_THR_MAX ) and THR_MIN if demanding the current max and under the watt max. Use 0 to disable.</english>
+    <chinese>Rover 主电池监测器的功率限制，单位为瓦，功率由电压与电流相乘得出。固定源码读取主电池功率，按 MOT_THR_MIN、MOT_THR_MAX 和 MOT_BAT_WATT_TC 对应逻辑平滑调整正、反向油门限幅。0 表示该项限幅停用。未解锁或缺少有效电压、电流时，此路径不施加该限幅。原英文引用的是 Plane 的油门参数。</chinese>
+  </translation>
+  <translation family="Sub" parameter="BATT_SUM_MASK" field="Description" versions="4.7.1" englishSha256="540d4236fa7a4f64e1cee5a35767a558189e6fb199aaff0a843d65191322dd39" recordSha256="4c8d5b8ceb1c86a490d1343e6c5e1747e3ee8bd2aea975b7c98c3aa34f8dc777">
+    <english>0: sum of remaining battery monitors, If none 0 sum of specified monitors. Current will be summed and voltages averaged.</english>
+    <chinese>设置汇总电流和电压时使用的电池监测器。为 0 时使用本实例之后编号的健康监测器；非 0 时使用按位选中的健康监测器，排除本实例。电流求和。电压默认取平均值，启用监测器的最小电压选项后取最低值。</chinese>
+  </translation>
   <translation family="Copter" parameter="BATT2_ARM_VOLT" field="Description" versions="4.0.8,4.1.6,4.2.4,4.3.8,4.4.4,4.5.7,4.6.3,4.7.3" englishSha256="ad07ae4ce831bf9d28ccd7a7c484858fa53d8b35ad32f4e15b946f4fde7e5aa6" recordSha256="c27b681a47207acf125405fd6a6b7171c0ee76ac200c313e676a8cf9275a0003">
     <english>Battery voltage level which is required to arm the aircraft. Set to 0 to allow arming at any voltage.</english>
     <chinese>达到此电池电压后才满足解锁的电压条件。设为 0 时跳过此项电压检查。</chinese>

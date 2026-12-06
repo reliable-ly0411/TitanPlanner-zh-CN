@@ -1373,9 +1373,15 @@ internal static class Program
               "older Watts spelling is accepted and the archived ampere-labelled record retains English");
         Check(threshold.SearchText.Contains("固定翼油门路径") && threshold.Units == "W" &&
               second.SearchText.Contains("电池功率") && second.Units == "W" &&
-              threshold.Options == catalog.Present(plane, "BATT_WATT_MAX", false).Options &&
-              rover.Find("BATT_WATT_MAX") == null,
-              "Plane power limits keep the independent battery records and stay out of Rover");
+              threshold.Options == catalog.Present(plane, "BATT_WATT_MAX", false).Options,
+              "Plane power limits retain the original options and independent battery descriptions");
+        var roverMain = catalog.Present(rover, "BATT_WATT_MAX", true);
+        var roverSecondary = catalog.Present(rover, "BATT2_WATT_MAX", true);
+        Check(roverMain.SearchText.Contains("Rover 主电池监测器的功率限制") && roverMain.Units == "W" &&
+              roverSecondary.SearchText.Contains("本字段不参与该路径") && roverSecondary.Units == "W" &&
+              roverMain.Options == catalog.Present(rover, "BATT_WATT_MAX", false).Options &&
+              roverSecondary.Options == catalog.Present(rover, "BATT2_WATT_MAX", false).Options,
+              "Rover power monitoring distinguishes the main battery limit and the unused secondary limit");
         Check(catalog.Chinese(plane.Context, "BATT_WATT_MAX", "Description", null,
                  plane.Find("BATT_WATT_MAX").English, out bool review,
                  plane.Find("BATT2_WATT_MAX").Fingerprint) == null && review,
@@ -5708,7 +5714,7 @@ internal static class Program
             ["Plane-4.4.1"] = 3418,
             ["Plane-4.4.2"] = 3418,
             ["Plane-4.4.3"] = 3418,
-            ["Rover-4.7.1"] = 4935,
+            ["Rover-4.7.1"] = 4944,
             ["Sub-4.0.0"] = 32,
             ["Sub-4.0.1"] = 32,
             ["Sub-4.0.2"] = 32,
@@ -5752,7 +5758,7 @@ internal static class Program
             ["Tracker-4.5.5"] = 2241,
             ["Copter-4.7.0"] = 5168,
             ["Plane-4.7.0"] = 5238,
-            ["Rover-4.7.0"] = 4938,
+            ["Rover-4.7.0"] = 4947,
             ["Sub-4.7.0"] = 4891,
             ["Tracker-4.7.0"] = 3117,
             ["Copter-4.5.6"] = 4173,
@@ -5765,7 +5771,7 @@ internal static class Program
             ["Plane-4.5.7"] = 4317,
             ["Plane-4.6.3"] = 4607,
             ["Plane-4.7.1"] = 5291,
-            ["Sub-4.7.1"] = 4917,
+            ["Sub-4.7.1"] = 4918,
             ["Rover-4.6.3"] = 4320,
             ["Tracker-4.7.1"] = 3165,
             ["Copter-4.7.2"] = 5208,
@@ -5779,8 +5785,8 @@ internal static class Program
             ["Plane-4.4.4"] = 3453,
             ["Plane-4.3.8"] = 3164,
             ["Plane-4.1.7"] = 2894,
-            ["Rover-4.7.2"] = 5006,
-            ["Rover-4.7.3"] = 5010,
+            ["Rover-4.7.2"] = 5015,
+            ["Rover-4.7.3"] = 5019,
             ["Rover-4.5.7"] = 4044,
             ["Rover-4.4.0"] = 3214,
             ["Rover-4.2.3"] = 2707,
@@ -5792,7 +5798,7 @@ internal static class Program
             ["Tracker-4.7.2"] = 3166,
             ["Tracker-4.7.3"] = 3165,
             ["Tracker-4.6.3"] = 2496,
-            ["Tracker-4.5.7"] = 2259
+            ["Tracker-4.5.7"] = 2268
         };
         Check(releases.Length == expectedCounts.Count, "pinned release subsets");
         await CheckReconstructed(allReleases.Where(r => (string)r.Attribute("sourceKind") == "reconstructed").ToArray(),

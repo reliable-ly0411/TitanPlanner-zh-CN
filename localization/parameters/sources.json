@@ -67,7 +67,7 @@
       "sourceSha256": "c543ae155e6c48c98ca6f5fc803c7ce9b6161780fc79aa9e35e8c808891bb5ba",
       "gitTag": "Sub-4.7.1",
       "gitSha": "dbe792162d06cab66c3475fd5556bf7a120f119e",
-      "parameters": 4995,
+      "parameters": 4996,
       "retrievedUtc": "2026-11-27"
     },
     {
@@ -185,7 +185,7 @@
       "sourceSha256": "02802f8ace1268b11503111d6bbf80bcf96cbeafcbd2b2268a7f22131f447925",
       "gitTag": "Rover-4.7.3",
       "gitSha": "d9c5097c3d8333435712ffed86bca8ce00c4bb46",
-      "parameters": 5088
+      "parameters": 5097
     },
     {
       "family": "Rover",
@@ -282,7 +282,7 @@
       "gitTag": "Tracker-4.5.7",
       "gitSha": "a6c06e8b1d605afacb25c82fa5069b8990a372c8",
       "legacySourceStamp": "Generated from git tag Tracker-4.5.7 on 2024-10-28 13:21:49",
-      "parameters": 2275
+      "parameters": 2284
     },
     {
       "family": "Copter",
@@ -1075,7 +1075,7 @@
       "sourceSha256": "92e9b6bf663ce0397cdb3fcf7a21588bb6ebbd4d61258f58d52ec12002501ab3",
       "gitTag": "Rover-4.7.2",
       "gitSha": "fb773567896014da007bca58358704d4a0d8516f",
-      "parameters": 5084
+      "parameters": 5093
     },
     {
       "family": "Sub",
@@ -1184,7 +1184,7 @@
       "sourceSha256": "93ecbe3a9ed2e211db773b40f599e8aebedbd214ac51aa3e7be5050a40442bd3",
       "gitTag": "Rover-4.7.0",
       "gitSha": "1511f27194f1dcc3728270883047bdf022b3fd53",
-      "parameters": 5016,
+      "parameters": 5025,
       "retrievedUtc": "2026-12-02"
     },
     {
@@ -1745,7 +1745,7 @@
       "sourceSha256": "e55c68636190f9628c5b2f80f29758780b36491c6363280304f323c2554a14ad",
       "gitTag": "Rover-4.7.1",
       "gitSha": "dbe792162d06cab66c3475fd5556bf7a120f119e",
-      "parameters": 5013,
+      "parameters": 5022,
       "retrievedUtc": "2026-12-02"
     },
     {

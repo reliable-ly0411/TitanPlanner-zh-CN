@@ -135,6 +135,7 @@ class ParameterCatalogTests(unittest.TestCase):
             'ins': {f'INS{imu}_{field}' for imu in (4, 5) for field in ('USE', 'POS_X', 'POS_Y', 'POS_Z')},
             'read-only': {'STAT_RESET'},
             'attitude': {'AHRS_ORIENTATION'},
+            'battery': {'BATT_WATT_MAX', *(f'BATT{i}_WATT_MAX' for i in range(2, 10))},
             'compass': {'COMPASS_CAL_FIT', *(f'COMPASS_ORIENT{s}' for s in ('', '2', '3'))},
         }
         original_records = {key: record for key, record in records.items()
@@ -246,8 +247,8 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(367024, len(descriptions))
-        self.assertEqual(26532, len({(f, p) for f, v, p in descriptions}))
+        self.assertEqual(367070, len(descriptions))
+        self.assertEqual(26541, len({(f, p) for f, v, p in descriptions}))
         new_readonly_scopes = {
             **{('Copter', f'4.1.{patch}'): 31 for patch in range(6)},
             **{('Plane', f'4.1.{patch}'): 28 for patch in range(2, 7)},
@@ -273,7 +274,7 @@ class ParameterCatalogTests(unittest.TestCase):
                 self.assertTrue(names <= {p for f, v, p in descriptions if (f, v) == (family, version)})
         self.assertIsNone(self.bundle.find("release[@family='Plane'][@version='4.3.6']"))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
-        self.assertEqual({'Copter': 5208, 'Plane': 5294, 'Rover': 5006, 'Sub': 4919, 'Tracker': 3166},
+        self.assertEqual({'Copter': 5208, 'Plane': 5294, 'Rover': 5015, 'Sub': 4919, 'Tracker': 3166},
                          descriptions_472)
         expected_serial = {f'SERIAL{port}_{field}' for port in (*range(7), 8, 9)
                            for field in ('PROTOCOL', 'BAUD')}
@@ -454,7 +455,9 @@ class ParameterCatalogTests(unittest.TestCase):
                 self.assertTrue(all(n['field'] == 'Description' for n in scoped.values()))
                 params = self.original_review_records('battery', release, params)
                 self.assertEqual(281, len(params))
-                self.assertFalse({'BATT_IDX', 'BATT_WATT_MAX', 'BATT2_VOLT_MULT'} & scoped.keys())
+                self.assertFalse({'BATT_IDX', 'BATT2_VOLT_MULT'} & scoped.keys())
+                power_keys = {'BATT_WATT_MAX', *(f'BATT{i}_WATT_MAX' for i in range(2, 10))}
+                self.assertEqual(power_keys if family == 'Rover' else set(), power_keys & scoped.keys())
                 for channel in ('BATT', 'BATT2', 'BATT9'):
                     capacity = params[f'{channel}_CAPACITY']
                     timer = params[f'{channel}_LOW_TIMER']
