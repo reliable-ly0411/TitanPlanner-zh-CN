@@ -471,6 +471,57 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void CopterPreflightSpeechKeepsNativeModeAndMotorScopes()
+        {
+            const string collective = "Arm: Collective too high";
+            const string allowedMode = "Arm: ACRO mode not armable";
+            const string brake = "Arm: BRAKE mode not armable";
+            const string motor13 = "Arm: Motors: no SERVOx_FUNCTION set to Motor13";
+            const string motor32 = "Arm: Motors: no SERVOx_FUNCTION set to Motor32";
+            const string motor33 = "Arm: Motors: no SERVOx_FUNCTION set to Motor33";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040400ffu, "502702df");
+                    replay.Status(brake, MAV_SEVERITY.CRITICAL);
+                    replay.Status(allowedMode, MAV_SEVERITY.CRITICAL);
+                    replay.Status(motor13, MAV_SEVERITY.CRITICAL);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.HEXAROTOR, 0x040703ffu, CopterHash);
+                    replay.Status(collective, MAV_SEVERITY.CRITICAL);
+                    replay.Status(motor13, MAV_SEVERITY.CRITICAL);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.HELICOPTER, 0x040703ffu, CopterHash);
+                    replay.Status(collective, MAV_SEVERITY.CRITICAL);
+                    replay.Status(motor13, MAV_SEVERITY.CRITICAL);
+                    replay.Status("PreArm: Collective too high", MAV_SEVERITY.CRITICAL);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.VTOL_QUADROTOR, 0x040703ffu, CopterHash);
+                    replay.Status(motor13, MAV_SEVERITY.CRITICAL);
+                    replay.Status(motor32, MAV_SEVERITY.CRITICAL);
+                    replay.Status(motor33, MAV_SEVERITY.CRITICAL);
+                    Assert.AreEqual(motor32, replay.Receiver.MAV.cs.messages[1].message);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    "解锁：BRAKE 模式不允许解锁", allowedMode, motor13,
+                    collective, "解锁：电机：未将任何 SERVOx_FUNCTION 设为 Motor13",
+                    "解锁：总距过高", motor13,
+                    "解锁：电机：未将任何 SERVOx_FUNCTION 设为 Motor13",
+                    "解锁：电机：未将任何 SERVOx_FUNCTION 设为 Motor32", motor33,
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void ReviewedArduPilotEstimatorAndImuSpeechPreservesRawTextAndQueue()
         {
             var cases = new (string Raw, MAV_SEVERITY Severity, string Chinese)[]
