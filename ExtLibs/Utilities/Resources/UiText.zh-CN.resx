@@ -4998,6 +4998,10 @@
     <value>避障系统不可用</value>
     <comment>"Avoidance system not available"</comment>
   </data>
+  <data name="8a9d0bd158e9916c3917fc0d87375f0ec4fcfc5142f222d0808299063ab6c383" xml:space="preserve">
+    <value>避障系统尚未就绪</value>
+    <comment>"Avoidance system not ready"</comment>
+  </data>
   <data name="51412abb0976944d8920b68c1a12610895960ce006d960583b641e184405a589" xml:space="preserve">
     <value>避障系统连接已恢复</value>
     <comment>"Avoidance system regained"</comment>
@@ -5574,6 +5578,10 @@
   <data name="bb67d93047a24cdee6907bbfe9e1ccddd91177d406e18f343de753ee11d8830a" xml:space="preserve">
     <value>未检测到 {0} 号电池</value>
     <comment>"Battery {0} missing\t"</comment>
+  </data>
+  <data name="57d6c935f246d3654f03c0641d78f50cd0518a3d532dcca3eeffb079d6c55485" xml:space="preserve">
+    <value>电池 {0} 模式：{1}</value>
+    <comment>"Battery {0} mode: {1}"</comment>
   </data>
   <data name="953b70198772ec9027b865608dd8ffc8b332c443b3aa760dae7e470f140920cf" xml:space="preserve">
     <value>电池 {0}：节点已从 {1} 改为 {2}（ID {3}）</value>
@@ -10940,6 +10948,10 @@ Ctrl+O 从文件加载</value>
     <value>首个航点距 HOME 点 {0}m，距离过远。是否已加载正确的任务？</value>
     <comment>"First waypoint far away from home: {0}m. Correct mission loaded?\t"</comment>
   </data>
+  <data name="b13ff53726fb010cc0089302ef6fee9a6878eed129000655eaee09d08e679a7a" xml:space="preserve">
+    <value>首个航点距离过远：{0} m（最大允许 {1} m）</value>
+    <comment>"First waypoint too far away: {0} m (maximum: {1} m)"</comment>
+  </data>
   <data name="d04ee91a02df7bf1c41ff706bc5e423699616433c55856b6959f5158b4a1df5b" xml:space="preserve">
     <value>适应度</value>
     <comment>"Fitness"</comment>
@@ -12077,13 +12089,25 @@ Ctrl+O 从文件加载</value>
     <value>GPS 接收机定位结果偏差 {0} 米</value>
     <comment>"GPS receivers disagree by {0}m"</comment>
   </data>
+  <data name="ecd29e4a3ffec9166481170963c5ce577a886a531b792f942af5985cdd576ac6" xml:space="preserve">
+    <value>GPS 报告严重干扰状态</value>
+    <comment>"GPS reports critical jamming state"</comment>
+  </data>
   <data name="78a108a1c5315e2d32fa06540f3fe5e48fe58fddbeda5915a25ec6bb39de1fa5" xml:space="preserve">
     <value>GPS 报告严重干扰</value>
     <comment>"GPS reports critical jamming state\t"</comment>
   </data>
+  <data name="6e4a0053f6b6608e0943b478f374330b6e9da276de4f9707d8d071783bf66803" xml:space="preserve">
+    <value>GPS 报告检测到多处欺骗迹象</value>
+    <comment>"GPS reports multiple spoofing indicated"</comment>
+  </data>
   <data name="bb107b0a181a7f8ea03a18c56e8a3b6cf1674cc124e1804c28ab54952cf87773" xml:space="preserve">
     <value>GPS 报告多重欺骗迹象</value>
     <comment>"GPS reports multiple spoofing indicated\t"</comment>
+  </data>
+  <data name="67e0b9118cbe4932f9da7ea8ba06965c75181f643903e5ac9ec23052831ee443" xml:space="preserve">
+    <value>GPS 报告有欺骗迹象</value>
+    <comment>"GPS reports spoofing indicated"</comment>
   </data>
   <data name="ef6b926de6180f0dd347f0fa158a3d760232270e180005126e1dfecadbf421e9" xml:space="preserve">
     <value>GPS 报告欺骗迹象</value>
@@ -12604,6 +12628,10 @@ Ctrl+O 从文件加载</value>
   <data name="c1981e9f46e658aeac49292596068d08ce760a8919fcc0ef4d519a526d984f2a" xml:space="preserve">
     <value>需要全局位置估计</value>
     <comment>"Global position estimate required"</comment>
+  </data>
+  <data name="693f2287427d8918e99b7a36d53e39ae501e7fe430a8b9ab51cd09b74bc71cd6" xml:space="preserve">
+    <value>需要全局位置</value>
+    <comment>"Global position required"</comment>
   </data>
   <data name="196d6bc659794beacf06fbbb78bd68ed4837fb5ea2f24c1922da378f6bb7e954" xml:space="preserve">
     <value>GoPro 不可用</value>
@@ -14469,6 +14497,10 @@ Ctrl+O 从文件加载</value>
     <value>覆盖高度</value>
     <comment>"Height Override"</comment>
   </data>
+  <data name="77a98df9ba74d364ba5e7d17dcc3dd6a8748b51f3eceeacb4cf9e11038cca268" xml:space="preserve">
+    <value>高度估计错误</value>
+    <comment>"Height estimate error"</comment>
+  </data>
   <data name="67ce8542eadbeafe3b5c61aeb9f6cbe6c1ec59857e663505c01fbf0a1c2ee904" xml:space="preserve">
     <value>高度估计不稳定</value>
     <comment>"Height estimate not stable"</comment>
@@ -15165,6 +15197,10 @@ Ctrl+O 从文件加载</value>
     <value>命令无效</value>
     <comment>"Invalid command"</comment>
   </data>
+  <data name="a03522401819d0a829deb21e251a1fb5f57677c12d0b35eb9ac129b37cb5e512" xml:space="preserve">
+    <value>角速度控制配置无效：前馈（RM_MAX_THR_YAW_R）和反馈（RO_YAW_RATE_P）均未配置</value>
+    <comment>"Invalid configuration for rate control: Neither feed forward (RM_MAX_THR_YAW_R) nor feedback (RO_YAW_RATE_P) is setup"</comment>
+  </data>
   <data name="8484df660219dbaf5b4cfb134d970ed7721043b97dfc4ce5da19f6ee6cd22e9e" xml:space="preserve">
     <value>角速度控制配置无效：前馈（RO_MAX_THR_SPEED）和反馈（RO_YAW_RATE_P）均未配置</value>
     <comment>"Invalid configuration for rate control: Neither feed forward (RO_MAX_THR_SPEED) nor feedback (RO_YAW_RATE_P) is setup"</comment>
@@ -15172,6 +15208,10 @@ Ctrl+O 从文件加载</value>
   <data name="7982076e6dc9ffbe3018b25797a591602929da40d65d93094fecc39dd07a4b42" xml:space="preserve">
     <value>角速度控制配置无效：前馈和反馈均未配置</value>
     <comment>"Invalid configuration for rate control: Neither feed forward nor feedback is setup"</comment>
+  </data>
+  <data name="7780d34342d14c19030cdd68df0df2f7a664f2494f6bd7c491f12f21e8403684" xml:space="preserve">
+    <value>速度控制配置无效：前馈（RO_MAX_THR_SPD）和反馈（RO_SPEED_P）均未配置</value>
+    <comment>"Invalid configuration for speed control: Neither feed forward (RO_MAX_THR_SPD) nor feedback (RO_SPEED_P) is setup"</comment>
   </data>
   <data name="b688226fb795fb24acb11e9cc5c0d095fda9d0252b6c5fdfe2b2abe3ca085efa" xml:space="preserve">
     <value>速度控制配置无效：前馈（RO_MAX_THR_SPEED）和反馈（RO_SPEED_P）均未配置</value>
@@ -16201,6 +16241,10 @@ Ctrl+O 从文件加载</value>
   <data name="db9e3ba518134c1618025373bc7d31edd8da9468f38ac9070e8cc52200d2b221" xml:space="preserve">
     <value>本地计划 · 只读</value>
     <comment>"Local plan · Read-only"</comment>
+  </data>
+  <data name="2f6b8c5bc07cf869e6393b7c051aa83d6c22c9b5f1225ba567d0373cd0cfaa86" xml:space="preserve">
+    <value>局部位置估计精度低</value>
+    <comment>"Local position estimate has low accuracy"</comment>
   </data>
   <data name="65c1a72378b908e8f1c94df574ad7a1e6fc142d31caa58df0e99cb3472e1731e" xml:space="preserve">
     <value>本地位置估计精度较低</value>
@@ -21252,6 +21296,10 @@ Ctrl+O 从文件加载</value>
     <value>导航错误：没有有效的本地位置估计</value>
     <comment>"Navigation error: No valid position estimate"</comment>
   </data>
+  <data name="cacdd975f07c0357ff3d35a8a9064f6ba33c16412cd26483a39eda55b52fdf92" xml:space="preserve">
+    <value>导航故障</value>
+    <comment>"Navigation failure"</comment>
+  </data>
   <data name="cfaea5b27a323ea205281d25f99857124cd9bfab15874fc0f4d341fac3658f1b" xml:space="preserve">
     <value>导航故障，请降落并重新校准传感器</value>
     <comment>"Navigation failure! Land and recalibrate sensors"</comment>
@@ -21351,6 +21399,10 @@ Ctrl+O 从文件加载</value>
   <data name="08af1408735a25c92866606f3de82d06e3522a600dd9c740244eb6e2529c89d1" xml:space="preserve">
     <value>暂无 CPU 和 RAM 负载信息</value>
     <comment>"No CPU and RAM load information"</comment>
+  </data>
+  <data name="4a1a12223f61809edfc48b8e05dd53d8c963aaaa97d24785518081de9154e58a" xml:space="preserve">
+    <value>无 CPU 负载信息</value>
+    <comment>"No CPU load information"</comment>
   </data>
   <data name="ab964987918e8a8c0820a4c480908bb4c083644c5c56fb3e7fb881a406cdc061" xml:space="preserve">
     <value>没有需要写入的更改！</value>
@@ -21579,6 +21631,10 @@ Ctrl+O 从文件加载</value>
     <value>尚未选择特技动作</value>
     <comment>"No trick selected"</comment>
   </data>
+  <data name="61836c7c64ceaed106b368ce0a6de4cb714e124aa9f4f5bb1a3a1c973ef868ce" xml:space="preserve">
+    <value>无有效高度估计</value>
+    <comment>"No valid altitude estimate"</comment>
+  </data>
   <data name="4acd090954c03911c2ed7ad0c93af781934ab053b9e3da1f4965cc0011a02bef" xml:space="preserve">
     <value>姿态估计无效</value>
     <comment>"No valid attitude estimate"</comment>
@@ -21611,9 +21667,17 @@ Ctrl+O 从文件加载</value>
     <value>光流传感器无有效数据</value>
     <comment>"No valid data from optical flow sensor"</comment>
   </data>
+  <data name="31cafeadc7e1a4824e226eac4de4c215e91744d64d58c04263a594db9a2c38d6" xml:space="preserve">
+    <value>无有效全局位置估计</value>
+    <comment>"No valid global position estimate"</comment>
+  </data>
   <data name="d1d74b5851a21c903d3a77976b5535394082014407aa32dcbaf33e715e1972ec" xml:space="preserve">
     <value>未从端口读取到有效心跳</value>
     <comment>"No valid heartbeats read from port"</comment>
+  </data>
+  <data name="0d729fa93992de0cfb2302e74d346e7a2f3eff550da91762125989640d899ec6" xml:space="preserve">
+    <value>无有效局部位置估计</value>
+    <comment>"No valid local position estimate"</comment>
   </data>
   <data name="8626f3ab69b78316ba670c7eb445d247df4e76369d5c347328a4e5e24604b9f3" xml:space="preserve">
     <value>无有效任务</value>
@@ -22016,6 +22080,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
   <data name="edaa917a1c1d52d031156d8e4e9699c536d08363e48b46357a79c0797583563f" xml:space="preserve">
     <value>OpenDroneID 系统连接已丢失</value>
     <comment>"OpenDroneID system lost"</comment>
+  </data>
+  <data name="f0f5b4159c2d7596b71c2ec388c0c59ccfa818ee9ad19b0729079856a151c0b7" xml:space="preserve">
+    <value>OpenDroneID 系统连接已恢复</value>
+    <comment>"OpenDroneID system regained"</comment>
   </data>
   <data name="cf485316963a2adc70e36bc34cca5c5ddc88275d08599dd993af32d9161f2ef7" xml:space="preserve">
     <value>OpenDroneID 系统连接已恢复</value>
@@ -22505,6 +22573,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
     <value>电池温度达到临界值，可能导致严重故障</value>
     <comment>"PX4 event value: Battery has reached a critical temperature which can result in a critical failure"</comment>
   </data>
+  <data name="0893dec158d1dc60f1a8905f138c321aa44a4aae2d6f9f7981d0b1211d82abb4" xml:space="preserve">
+    <value>电池过热</value>
+    <comment>"PX4 event value: Battery is over-heating"</comment>
+  </data>
   <data name="5e80c967fa94a28a9a4aa4a679a59751533084e22a4061355ca905affabb0884" xml:space="preserve">
     <value>系统不支持此电池型号</value>
     <comment>"PX4 event value: Battery model is not supported by the system"</comment>
@@ -22669,9 +22741,17 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
     <value>精确着陆</value>
     <comment>"PX4 event value: Precision Landing"</comment>
   </data>
+  <data name="bd955e5c0cc72eae18d98b0b17d7a2a775ab1978ed568a91aeca94e15c679771" xml:space="preserve">
+    <value>遥控摇杆</value>
+    <comment>"PX4 event value: RC"</comment>
+  </data>
   <data name="44cfda0710c0d69f54ecb8e40a32b3d9500beb873ab2f48f1a6cfb5c983ec1c2" xml:space="preserve">
     <value>遥控按钮</value>
     <comment>"PX4 event value: RC (button)"</comment>
+  </data>
+  <data name="e734fecdca55a86c85c294abedfec958933c88a77a3d9a9171d33f783b14df72" xml:space="preserve">
+    <value>遥控开关</value>
+    <comment>"PX4 event value: RC (switch)"</comment>
   </data>
   <data name="8ed7feeb72ffa65e80278a96ce041c6020e6344f32d100051c02145a41636f36" xml:space="preserve">
     <value>遥控按钮</value>
@@ -22721,6 +22801,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
     <value>切换至待机</value>
     <comment>"PX4 event value: Transition to standby"</comment>
   </data>
+  <data name="baa1d40c241cedf48af259cf1ab6919fa3b265fc677169156566e09f61db12e9" xml:space="preserve">
+    <value>载具电压与电池电压不兼容</value>
+    <comment>"PX4 event value: Vehicle voltage is not compatible with battery one"</comment>
+  </data>
   <data name="610530bdecaf1f18bc406ec11b37759a432a7a61c5cb0ea7acc81a1c1511c797" xml:space="preserve">
     <value>电压不匹配，请使用电量相当的电池</value>
     <comment>"PX4 event value: Voltage mismatch, use equally charged batteries"</comment>
@@ -22728,6 +22812,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
   <data name="b450beb3a35935ccadecd7ea7bbf7735d8161b3821fb5b9b46ad1c117124a5de" xml:space="preserve">
     <value>VTOL 起飞</value>
     <comment>"PX4 event value: Vtol Takeoff"</comment>
+  </data>
+  <data name="211ef19cfde8742f879cf0f19854eddcd8ba25c69c1e8027e7115323b8b6485b" xml:space="preserve">
+    <value>自动放电至存储电量</value>
+    <comment>"PX4 event value: auto discharging towards storage level"</comment>
   </data>
   <data name="e6c0f6fdc1077ec53ed3749f26c8b4f30f9608bb540e35f2e789bd114796a6c3" xml:space="preserve">
     <value>飞行前自动锁定</value>
@@ -22760,6 +22848,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
   <data name="3548d0a5fed261c300c23a85eed4ed529fcb05449ec9c5150de9dec01916ecf7" xml:space="preserve">
     <value>故障检测器</value>
     <comment>"PX4 event value: failure detector"</comment>
+  </data>
+  <data name="06c58ea3a865ede43c9924e6bf45286e9fd6fc9ae40f88f1588e71c6a708f31b" xml:space="preserve">
+    <value>热插拔</value>
+    <comment>"PX4 event value: hot-swap"</comment>
   </data>
   <data name="1fa8ffd1bb36c718b209c35d1b9df398f9ddf4b2c24f70593c9d3c522383e392" xml:space="preserve">
     <value>内部指令</value>
@@ -23742,6 +23834,10 @@ VLAN 标记</value>
   <data name="c1badfe86e3962700e0fccf15430ed6241a7d13e8379249913438ab1df9f76ce" xml:space="preserve">
     <value>相对本地原点的东向位置（m）</value>
     <comment>"Position east of local origin (m)"</comment>
+  </data>
+  <data name="48ab638579fd95e2266e3464d6207003ae94435b382eaec8b5df161a98849944" xml:space="preserve">
+    <value>位置估计错误</value>
+    <comment>"Position estimate error"</comment>
   </data>
   <data name="8472aeedbc6989cf689743cd53351f17e132894bd676169d4ae4d0e6a7a535f3" xml:space="preserve">
     <value>位置估计精度低</value>
@@ -27366,6 +27462,10 @@ VLAN 标记</value>
   <data name="bf88d82912003d41e1cd5a2c226a92a7690794e286ef88d032cc727c453a4dde" xml:space="preserve">
     <value>遥控校准检查未通过</value>
     <comment>"RC calibration check failed"</comment>
+  </data>
+  <data name="37be0e3e9116f7bcc902a06122170035ff7ef7d6fa32288fdde8b1c56b12b98a" xml:space="preserve">
+    <value>遥控通道 {0} 校准无效：死区 DZ 大于 {1}</value>
+    <comment>"RC calibration for channel {0} invalid: DZ greater than {1}"</comment>
   </data>
   <data name="9e45015c25d4fe1c13e261013d7cf9b8ce8cc446b6a9a550832dfafcce4ae5d5" xml:space="preserve">
     <value>遥控通道 {0} 校准无效：MAX 大于 {1}</value>
@@ -34451,6 +34551,10 @@ Acc：当前测定位置的精度
     <value>Z轴速度 (ms)</value>
     <comment>"Velocity Z (ms)"</comment>
   </data>
+  <data name="ec00bb25610a01d64ba6075002f6707a40440a015b4491b2dec1458b3e5e8206" xml:space="preserve">
+    <value>速度估计错误</value>
+    <comment>"Velocity estimate error"</comment>
+  </data>
   <data name="5349ab3b943221c55b5299c8193df490653e1615c21907dea6245cde6e204278" xml:space="preserve">
     <value>厂商自定义代码</value>
     <comment>"Vendor-specific code"</comment>
@@ -35211,6 +35315,10 @@ http://www.magnetic-declination.com/</value>
   <data name="8d8f5ce2eecb9693f68e8a121679c37ea25dd5f9ccdafe4be074376b828e6de4" xml:space="preserve">
     <value>偏航舵机</value>
     <comment>"Yaw Servo"</comment>
+  </data>
+  <data name="8f09c346e3568d91cb59282573deb9593f1d6c737599b43c69a58c62e7fa1302" xml:space="preserve">
+    <value>偏航估计错误</value>
+    <comment>"Yaw estimate error"</comment>
   </data>
   <data name="19dd83f117525b931fccdafe808aaa6939af792ee549f359eff13fac0d622f5d" xml:space="preserve">
     <value>黄色</value>
