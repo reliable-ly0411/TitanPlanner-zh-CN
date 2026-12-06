@@ -4208,6 +4208,98 @@ namespace MissionPlannerTests.Utilities
 
         [TestMethod]
         [DoNotParallelize]
+        public void Px4TerrainGeofenceSpeechPreservesSourceLevelsVersionsAndAircraft()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const string terrain = "Terrain collision risk, descent is stopped\t";
+            const string outside = "Geofence: approaching or outside geofence";
+            const string earlyOutside = "Geofence violation: approaching or outside geofence";
+            const string earlyViolation = "Preflight Fail: Geofence violation";
+            const string missingHome = "Geofence invalid, doesn't contain Home position\t";
+            const string missingPosition = "Geofence invalid, doesn't contain current vehicle position\t";
+            const string hagl = "Target altitude higher than max HAGL\t";
+            const string imported = "Geofence imported\t";
+            const string orbit = "Orbit radius limit exceeded\t";
+            const string landingRadius = "Mission rejected: the landing point must be outside the orbit radius.\t";
+            var queue = new SpeechQueue();
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var previousSettings = Settings.config;
+            try
+            {
+                MAVLinkInterface.Speech = queue;
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                Settings.Instance["speechenable"] = "True";
+                foreach (var (version, hash) in ModernPx4SpeechBuilds)
+                foreach (var vehicle in new[] { MAV_TYPE.HEXAROTOR, MAV_TYPE.FIXED_WING, MAV_TYPE.VTOL_DUOROTOR })
+                using (var replay = new Replay())
+                {
+                    Settings.Instance["severity"] = "4";
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove(vehicle: vehicle, version: version, hash: BitConverter.GetBytes(hash));
+                    ushort id = 1;
+                    bool modernTerrain = version >= 0x01100000;
+                    bool splitsGeofenceViolation = version >= 0x010f0000;
+
+                    Expect("Altitude change is outside geofence\t", critical, "高度变更超出围栏");
+                    Expect("Reposition is outside geofence\t", critical, "重新定位目标超出围栏");
+                    Expect("Geofence: import error\t", critical, "围栏导入错误");
+                    Expect("Geofence requires valid home position\t", critical, "围栏需要有效的返航点");
+                    Expect("Preflight Fail: Geofence RTL requires valid home", critical, "预检失败：围栏返航需要有效返航点");
+                    Expect("Geofence violation for waypoint 42\t", critical, "航点 42 超出地理围栏");
+                    Expect("Geofence violation for waypoint 0042\t", critical);
+                    Expect("Geofence violation for waypoint 65536\t", critical);
+                    Expect("Geofence: import error\t", MAV_SEVERITY.ERROR);
+                    Expect(earlyViolation, critical, !splitsGeofenceViolation ? "预检失败：超出地理围栏" : null);
+                    Expect(earlyOutside, critical, splitsGeofenceViolation && !modernTerrain
+                        ? "围栏告警：接近或已超出地理围栏" : null);
+                    Expect(outside, critical, modernTerrain ? "围栏：正在接近边界或已超出围栏" : null);
+                    Expect(missingHome, critical, splitsGeofenceViolation ? "围栏无效：未包含返航点" : null);
+                    Expect(missingPosition, critical, splitsGeofenceViolation ? "围栏无效：未包含飞行器当前位置" : null);
+                    Expect(terrain, critical, modernTerrain ? "存在地形碰撞风险，已停止下降" : null);
+                    Expect(orbit, critical, vehicle != MAV_TYPE.FIXED_WING ? "盘旋半径超出限制" : null);
+                    Expect(orbit, MAV_SEVERITY.ALERT);
+
+                    int before = queue.Accepted.Count;
+                    replay.Status(landingRadius.Substring(0, 50), critical, id);
+                    Assert.AreEqual(before, queue.Accepted.Count);
+                    replay.Status(landingRadius.Substring(50), critical, id++, sequence: 1);
+                    Assert.AreEqual(before + 1, queue.Accepted.Count);
+                    Assert.AreEqual(vehicle == MAV_TYPE.FIXED_WING ? "任务被拒绝：着陆点必须在盘旋半径之外"
+                        : landingRadius, queue.Accepted.Last());
+
+                    before = queue.Accepted.Count;
+                    replay.Status(hagl, info, id++);
+                    replay.Status(imported, info, id++);
+                    Assert.AreEqual(before, queue.Accepted.Count);
+                    Expect(hagl, MAV_SEVERITY.ERROR);
+                    Settings.Instance["severity"] = "6";
+                    Expect(hagl, info, modernTerrain ? "目标高度高于最大离地高度 HAGL" : null);
+                    Expect(imported, info, "围栏已导入");
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-Hans");
+                    Expect(terrain, critical);
+
+                    void Expect(string rawText, MAV_SEVERITY level, string spoken = null)
+                    {
+                        int previous = queue.Accepted.Count;
+                        replay.CompleteStatusText(rawText, level, id++);
+                        Assert.AreEqual(previous + 1, queue.Accepted.Count);
+                        Assert.AreEqual(spoken ?? rawText, queue.Accepted.Last(), $"{version:X8}/{vehicle}/{level}");
+                        Assert.AreEqual(rawText, replay.Receiver.MAV.cs.messages.Last().message);
+                        Assert.AreEqual(level, replay.Receiver.MAV.cs.messageHighSeverity);
+                    }
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                Settings.config = previousSettings;
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
         public void Px4PairedEquipmentSpeechKeepsWireLevelsAndVersionSpecificEscAdvice()
         {
             const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;

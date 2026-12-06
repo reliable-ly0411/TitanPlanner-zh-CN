@@ -42,7 +42,8 @@ namespace MissionPlanner
                        Px4StorageSpeechText(tag, raw, text.severity) ??
                        Px4SensorLinkSpeechText(state, tag, raw, text.severity) ??
                        Px4PairedStatusSpeechText(state, tag, raw, text.severity) ??
-                       Px4PairedEquipmentSpeechText(tag, raw, text.severity);
+                       Px4PairedEquipmentSpeechText(tag, raw, text.severity) ??
+                       Px4TerrainGeofenceSpeechText(vehicle, tag, raw, text.severity);
             }
         }
 
@@ -95,6 +96,55 @@ namespace MissionPlanner
                 return HistoricalPx4FormattedText(tag, raw, severity)?.Invoke();
 
             return null;
+        }
+
+        private static string Px4TerrainGeofenceSpeechText(MAVLink.MAV_TYPE vehicle, uint tag, string raw, byte severity)
+        {
+            if (severity == (byte)MAVLink.MAV_SEVERITY.INFO)
+            {
+                if (raw == "Geofence imported\t" || (tag >= 0x011000 && raw == "Target altitude higher than max HAGL\t"))
+                    return ReviewedLiteral(raw);
+                return null;
+            }
+
+            if (severity != Px4SpeechCritical)
+                return null;
+
+            switch (raw)
+            {
+                case "Altitude change is outside geofence\t":
+                case "Geofence: import error\t":
+                case "Geofence requires valid home position\t":
+                case "Preflight Fail: Geofence RTL requires valid home":
+                case "Reposition is outside geofence\t":
+                case "Geofence invalid, doesn't contain current vehicle position\t" when tag >= 0x010f00:
+                case "Geofence invalid, doesn't contain Home position\t" when tag >= 0x010f00:
+                case "Terrain collision risk, descent is stopped\t" when tag >= 0x011000:
+                    return ReviewedLiteral(raw);
+                // Fixed-wing Commander uses loiter instead of FlightTaskOrbit.
+                case "Orbit radius limit exceeded\t" when vehicle != MAVLink.MAV_TYPE.FIXED_WING:
+                    return ReviewedLiteral(raw);
+                case "Mission rejected: the landing point must be outside the orbit radius.\t"
+                    when vehicle == MAVLink.MAV_TYPE.FIXED_WING:
+                    return ReviewedLiteral("Mission rejected: the landing point must be outside the orbit radius");
+                case "Preflight Fail: Geofence violation" when tag < 0x010f00:
+                case "Geofence violation: exceeding maximum distance to Home" when tag >= 0x010f00 && tag < 0x011000:
+                case "Geofence violation: exceeding maximum altitude above Home" when tag >= 0x010f00 && tag < 0x011000:
+                case "Geofence violation: approaching or outside geofence" when tag >= 0x010f00 && tag < 0x011000:
+                case "Geofence: exceeding maximum distance to Home" when tag >= 0x011000:
+                case "Geofence: exceeding maximum altitude above Home" when tag >= 0x011000:
+                case "Geofence: approaching or outside geofence" when tag >= 0x011000:
+                    return ReviewedLiteral(raw);
+            }
+
+            if (!raw.StartsWith("Geofence violation for waypoint ", StringComparison.Ordinal))
+                return null;
+
+            // The waypoint is a one-based index into the uint16 mission count.
+            var waypoint = Array.Find(NumericText, rule => rule.Key == "Geofence violation for waypoint {0}\t");
+            var match = waypoint.Pattern.Match(raw);
+            return match.Success && ushort.TryParse(match.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out _)
+                ? ReviewedNumericFormat(waypoint.Key, match)?.Invoke() : null;
         }
 
         private static bool HasPx4SpeechChunkProof(MAVLink.mavlink_statustext_t text, string raw)

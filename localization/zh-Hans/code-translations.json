@@ -3279,6 +3279,7 @@
   "Preflight Fail: system power unavailable": "预检失败：系统供电不可用",
   "Preflight Fail: ESC telemetry missing": "预检失败：缺少电调遥测",
   "Preflight Fail: Geofence RTL requires valid home": "预检失败：围栏返航需要有效返航点",
+  "Preflight Fail: Geofence violation": "预检失败：超出地理围栏",
   "Mission cannot be completed\t": "无法完成任务",
   "Preflight Fail: No connection to the GCS": "预检失败：未连接到地面站",
   "Preflight Fail: Compass Sensor {0} missing": "预检失败：缺少罗盘传感器 {0}",
