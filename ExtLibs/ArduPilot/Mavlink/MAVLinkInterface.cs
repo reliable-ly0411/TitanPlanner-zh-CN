@@ -5667,7 +5667,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
         }
 
         internal void ShowPx4LiveEvent(Px4LiveEvents context, MAVLinkMessage packet,
-            (string message, byte severity, string translation) item, string enhancedSpeech)
+            (string message, byte severity, string translation, Func<string> listSuffix) item, string enhancedSpeech)
         {
             if (item.message == null || !ReferenceEquals(context, Volatile.Read(ref px4LiveEvents)))
                 return;
@@ -5676,8 +5676,8 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
             var row = (packet.rxtime.ToLocalTime(), item.message, item.severity);
             lock (rows)
             {
-                if (item.translation != null)
-                    display.RememberReviewed(rows, row, () => UiText.Translate(item.translation));
+                if (item.listSuffix != null)
+                    display.RememberReviewed(rows, row, item.listSuffix);
                 rows.Add(row);
                 while (rows.Count > 1000) rows.RemoveAt(0);
             }

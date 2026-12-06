@@ -106,12 +106,15 @@ namespace MissionPlannerTests.Utilities
                     var context = typeof(MAVLinkInterface).GetField("px4LiveEvents", flags).GetValue(receiver);
                     var codec = new MavlinkParse();
 
-                    void Show(byte system, byte severity, string key, string message = row, string speech = null)
+                    void Show(byte system, byte severity, string key, string message = row, string speech = null,
+                        Func<string> listSuffix = null)
                     {
                         var frame = codec.GenerateMAVLinkPacket20(MAVLINK_MSG_ID.EVENT,
                             new mavlink_event_t { arguments = new byte[40] }, sysid: system, compid: 1);
                         var packet = new MAVLinkMessage(frame, DateTime.UtcNow);
-                        show.Invoke(receiver, new object[] { context, packet, (message, severity, key), speech });
+                        if (key != null && listSuffix == null)
+                            listSuffix = () => UiText.Translate(key);
+                        show.Invoke(receiver, new object[] { context, packet, (message, severity, key, listSuffix), speech });
                     }
 
                     CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
@@ -135,6 +138,12 @@ namespace MissionPlannerTests.Utilities
                     Show(1, 6, null, optical, opticalSpeech);
                     Show(2, 3, null, optical, opticalSpeech);
                     Assert.IsNull(receiver.MessagesDisplaySuffix(receiver.MAV.cs.messages, receiver.MAV.cs.messages.Last()));
+
+                    const string settingsFailure = "[PX4 1/1] Error loading settings";
+                    Show(1, 2, null, settingsFailure, listSuffix: () => UiText.Translate("Error loading settings"));
+                    var rows = receiver.MAV.cs.messages;
+                    Assert.AreEqual(settingsFailure, rows.Last().message);
+                    Assert.AreEqual("加载设置失败", receiver.MessagesDisplaySuffix(rows, rows.Last()));
 
                     foreach (var culture in new[] { "zh-Hans", "en-US" })
                     {
