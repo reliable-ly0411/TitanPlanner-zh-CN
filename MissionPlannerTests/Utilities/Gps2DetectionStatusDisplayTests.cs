@@ -1720,7 +1720,7 @@ namespace MissionPlannerTests.Utilities
             CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040701ff, "dbe79216", new[]
             {
                 ("Rangefinder engaged at 8.25m", (byte)6, (byte)1, "测距仪已介入，测距为 8.25m"),
-            });
+            }, expectedSpeechNotices: new[] { ("Rangefinder engaged at 8.25m", (byte)6) });
             CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040700ff, "1511f271", new[]
             {
                 ("Dock: Docking complete", (byte)6, (byte)1, "靠泊：已完成"),
@@ -2209,7 +2209,7 @@ namespace MissionPlannerTests.Utilities
                 ("RPLidar A2M12 hw=5 fw=27.2", (byte)6, (byte)1, "RPLidar A2M12：硬件版本 5，固件版本 27.2"),
                 ("RPLidar A9 hw=5 fw=27.2", (byte)6, (byte)1, null),
                 ("ADSB: RF Mode: ON-ALT", (byte)6, (byte)1, null),
-            });
+            }, expectedSpeechNotices: new[] { ("RPLidar A2M12 hw=5 fw=27.2", (byte)6) });
         });
 
         [TestMethod]
@@ -3234,6 +3234,8 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: IM_STB_COL_1 out of range", (byte)2, (byte)1, null),
             }, expectedSpeechNotices: new[]
             {
+                ("Arm: FFT config MAXHZ 240Hz > 120Hz", (byte)2),
+                ("Arm: FFT self-test failed, max error 3.125000Hz", (byte)2),
                 ("Arm: Gyro 2 rate 500Hz < loop rate*1.8 720Hz", (byte)2),
                 ("Arm: Same Node Id 12 set for multiple GPS", (byte)2),
             });

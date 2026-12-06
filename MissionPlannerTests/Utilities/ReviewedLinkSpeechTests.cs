@@ -267,6 +267,45 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void RangeAndProximitySpeechKeepsTheInfoThresholdAndNativeNumbers()
+        {
+            const string range = "Rangefinder engaged at 8.25m";
+            const string lidar = "RPLidar A2M12 hw=5 fw=27.2";
+            const string unknown = "RPLidar A9 hw=5 fw=27.2";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.FIXED_WING, 0x040701ffu, "dbe79216");
+                    replay.Status(range, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(0, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "6";
+                    replay.Status(range, MAV_SEVERITY.INFO);
+                    replay.Status(range, MAV_SEVERITY.WARNING);
+                }
+
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.GROUND_ROVER, 0x040703ffu, CopterHash);
+                    replay.Status(lidar, MAV_SEVERITY.INFO);
+                    replay.Status(unknown, MAV_SEVERITY.INFO);
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.AreEqual(lidar, rows[rows.Count - 2].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.INFO, rows[rows.Count - 2].severity);
+                }
+
+                CollectionAssert.AreEqual(new[]
+                {
+                    "测距仪已介入，测距为 8.25m",
+                    range,
+                    "RPLidar A2M12：硬件版本 5，固件版本 27.2",
+                    unknown,
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void ReviewedArduPilotEstimatorAndImuSpeechPreservesRawTextAndQueue()
         {
             var cases = new (string Raw, MAV_SEVERITY Severity, string Chinese)[]
