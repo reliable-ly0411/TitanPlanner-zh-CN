@@ -2247,6 +2247,12 @@ internal static class Program
               terrain.Options == catalog.Present(plane, "TERRAIN_FOLLOW", false).Options &&
               climb.Units == catalog.Present(plane, "FBWB_CLIMB_RATE", false).Units,
               "Plane altitude help preserves the exact terrain choices and original climb rate unit");
+        var olderPlane = store.Bundled(Context("Plane", "4.5.0", "233f344a"));
+        var olderTerrain = catalog.Present(olderPlane, "TERRAIN_FOLLOW", true);
+        Check(olderTerrain.SearchText.Contains("TERRAIN_ENABLE") &&
+              olderTerrain.SearchText.Contains("位 0 是全局开关") &&
+              olderTerrain.Options == catalog.Present(olderPlane, "TERRAIN_FOLLOW", false).Options,
+              "the original older terrain choices remain available alongside the bitmask explanation");
         Check(catalog.Chinese(plane.Context, "TERRAIN_LOOKAHD", "Description", null,
                  plane.Find("TERRAIN_LOOKAHD").English, out bool review,
                  plane.Find("TERRAIN_FOLLOW").Fingerprint) == null && review,
@@ -5710,10 +5716,10 @@ internal static class Program
             ["Copter-4.4.1"] = 3357,
             ["Copter-4.4.2"] = 3357,
             ["Copter-4.4.3"] = 3357,
-            ["Plane-4.4.0"] = 3418,
-            ["Plane-4.4.1"] = 3418,
-            ["Plane-4.4.2"] = 3418,
-            ["Plane-4.4.3"] = 3418,
+            ["Plane-4.4.0"] = 3419,
+            ["Plane-4.4.1"] = 3419,
+            ["Plane-4.4.2"] = 3419,
+            ["Plane-4.4.3"] = 3419,
             ["Rover-4.7.1"] = 4944,
             ["Sub-4.0.0"] = 32,
             ["Sub-4.0.1"] = 32,
@@ -5721,7 +5727,7 @@ internal static class Program
             ["Copter-4.6.0"] = 4443,
             ["Copter-4.6.1"] = 4449,
             ["Copter-4.6.2"] = 4449,
-            ["Plane-4.6.0"] = 4543,
+            ["Plane-4.6.0"] = 4544,
             ["Plane-4.6.1"] = 4551,
             ["Plane-4.6.2"] = 4559,
             ["Rover-4.6.0"] = 4263,
@@ -5736,7 +5742,7 @@ internal static class Program
             ["Copter-4.5.3"] = 4108,
             ["Copter-4.5.4"] = 4108,
             ["Copter-4.5.5"] = 4174,
-            ["Plane-4.5.0"] = 4190,
+            ["Plane-4.5.0"] = 4191,
             ["Plane-4.5.1"] = 4199,
             ["Plane-4.5.2"] = 4202,
             ["Plane-4.5.3"] = 4202,
@@ -5771,9 +5777,9 @@ internal static class Program
             ["Plane-4.5.7"] = 4317,
             ["Plane-4.6.3"] = 4607,
             ["Plane-4.7.1"] = 5291,
-            ["Sub-4.7.1"] = 4918,
+            ["Sub-4.7.1"] = 4919,
             ["Rover-4.6.3"] = 4320,
-            ["Tracker-4.7.1"] = 3165,
+            ["Tracker-4.7.1"] = 3166,
             ["Copter-4.7.2"] = 5208,
             ["Plane-4.7.2"] = 5294,
             ["Copter-4.7.3"] = 5238,
@@ -5792,11 +5798,11 @@ internal static class Program
             ["Rover-4.2.3"] = 2707,
             ["Rover-4.1.5"] = 2609,
             ["Sub-4.7.2"] = 4919,
-            ["Sub-4.7.3"] = 4948,
+            ["Sub-4.7.3"] = 4949,
             ["Sub-4.1.2"] = 1662,
             ["Sub-4.0.3"] = 1307,
             ["Tracker-4.7.2"] = 3166,
-            ["Tracker-4.7.3"] = 3165,
+            ["Tracker-4.7.3"] = 3166,
             ["Tracker-4.6.3"] = 2496,
             ["Tracker-4.5.7"] = 2268
         };
@@ -5984,8 +5990,8 @@ internal static class Program
                 compassOrientation.SearchText.Contains("首个旧式方向 100 迁移到自定义 2") &&
                 compassOrientation.Options == catalog.Present(metadata, "COMPASS_ORIENT", false).Options &&
                 metadata.Find("COMPASS_DISBLMSK")?.Bits.Count == 21 &&
-                (metadata.Find("COMPASS_LEARN") != null) == (scope.Family == "Rover"),
-                "compass orientation keeps native choices, while related fields keep their existing behavior");
+                metadata.Find("COMPASS_LEARN")?.Values.Count == 3,
+                "compass orientation and learning keep their native choices");
         }
         foreach (var scope in new[] { Context("Rover", "4.7.2", "fb773567"), Context("Tracker", "4.7.1", "dbe79216") })
         {
