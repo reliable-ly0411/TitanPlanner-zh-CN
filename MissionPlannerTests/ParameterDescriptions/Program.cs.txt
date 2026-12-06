@@ -4308,10 +4308,8 @@ internal static class Program
         }
     }
 
-    private static void CheckPlane473OfficialGps()
+    private static void CheckPlane473OfficialGps(ParameterDescriptionStore store, ParameterDescriptionCatalog catalog)
     {
-        var store = new ParameterDescriptionStore("unused", Resource("official"));
-        var catalog = new ParameterDescriptionCatalog(Resource("zh-CN"));
         var context = Context("Plane", "4.7.3", "d9c5097c");
         var snapshot = store.Bundled(context);
         Check(snapshot?.MatchesReportedBuild == true && snapshot.Origin == "bundled" &&
@@ -4337,9 +4335,12 @@ internal static class Program
             Check(catalog.Chinese(context, key, "Description", null, row.English, out var needsReview,
                 new string('0', 64)) == null && needsReview, key + " changed fingerprint fallback");
         }
+        var legacyPort2 = catalog.Present(snapshot, "GPS_COM_PORT2", true);
         Check(catalog.Present(snapshot, "GPS_POS2_X", true).SearchText.Contains("第二个 GPS 天线") &&
             catalog.Present(snapshot, "GPS_COM_PORT", true).SearchText.Contains("GPS1_COM_PORT") &&
-            snapshot.Find("GPS_COM_PORT2") == null, "verified antennas and COM keys keep their version scope");
+            legacyPort2.Description.Contains("Renamed in 4.6 and later to GPS1_COM_PORT") &&
+            legacyPort2.SearchText.Contains("迁移到 GPS2_COM_PORT") && legacyPort2.Options == "0 10",
+            "the legacy second receiver port preserves its original fields and explains the exact migration target");
         Check(catalog.Present(store.Bundled(Context("Plane", "4.7.3", "12345678")), keys[0], true) == null,
             "mismatched Plane builds cannot select the reviewed notes");
     }
@@ -5243,7 +5244,8 @@ internal static class Program
         }
         if (args.Length == 1 && args[0] == "--plane-473-official-gps")
         {
-            CheckPlane473OfficialGps();
+            CheckPlane473OfficialGps(new ParameterDescriptionStore("unused", Resource("official")),
+                new ParameterDescriptionCatalog(Resource("zh-CN")));
             Console.WriteLine("Plane 4.7.3 official GPS: " + assertions + " assertions passed.");
             return;
         }
@@ -5680,43 +5682,43 @@ internal static class Program
             ["Plane-4.3.4"] = 30,
             ["Plane-4.3.5"] = 30,
             ["Plane-4.3.7"] = 30,
-            ["Copter-4.4.0"] = 3351,
-            ["Copter-4.4.1"] = 3351,
-            ["Copter-4.4.2"] = 3351,
-            ["Copter-4.4.3"] = 3351,
-            ["Plane-4.4.0"] = 3412,
-            ["Plane-4.4.1"] = 3412,
-            ["Plane-4.4.2"] = 3412,
-            ["Plane-4.4.3"] = 3412,
-            ["Rover-4.7.1"] = 4926,
+            ["Copter-4.4.0"] = 3352,
+            ["Copter-4.4.1"] = 3352,
+            ["Copter-4.4.2"] = 3352,
+            ["Copter-4.4.3"] = 3352,
+            ["Plane-4.4.0"] = 3413,
+            ["Plane-4.4.1"] = 3413,
+            ["Plane-4.4.2"] = 3413,
+            ["Plane-4.4.3"] = 3413,
+            ["Rover-4.7.1"] = 4928,
             ["Sub-4.0.0"] = 32,
             ["Sub-4.0.1"] = 32,
             ["Sub-4.0.2"] = 32,
-            ["Copter-4.6.0"] = 4435,
-            ["Copter-4.6.1"] = 4444,
-            ["Copter-4.6.2"] = 4444,
-            ["Plane-4.6.0"] = 4535,
-            ["Plane-4.6.1"] = 4546,
-            ["Plane-4.6.2"] = 4554,
-            ["Rover-4.6.0"] = 4258,
-            ["Rover-4.6.1"] = 4258,
-            ["Rover-4.6.2"] = 4250,
-            ["Tracker-4.6.0"] = 2449,
-            ["Tracker-4.6.1"] = 2449,
-            ["Tracker-4.6.2"] = 2449,
-            ["Copter-4.5.0"] = 4090,
+            ["Copter-4.6.0"] = 4437,
+            ["Copter-4.6.1"] = 4445,
+            ["Copter-4.6.2"] = 4445,
+            ["Plane-4.6.0"] = 4537,
+            ["Plane-4.6.1"] = 4547,
+            ["Plane-4.6.2"] = 4555,
+            ["Rover-4.6.0"] = 4259,
+            ["Rover-4.6.1"] = 4259,
+            ["Rover-4.6.2"] = 4252,
+            ["Tracker-4.6.0"] = 2450,
+            ["Tracker-4.6.1"] = 2450,
+            ["Tracker-4.6.2"] = 2450,
+            ["Copter-4.5.0"] = 4091,
             ["Copter-4.5.1"] = 4100,
             ["Copter-4.5.2"] = 4103,
             ["Copter-4.5.3"] = 4104,
             ["Copter-4.5.4"] = 4104,
             ["Copter-4.5.5"] = 4170,
-            ["Plane-4.5.0"] = 4183,
+            ["Plane-4.5.0"] = 4184,
             ["Plane-4.5.1"] = 4195,
             ["Plane-4.5.2"] = 4198,
             ["Plane-4.5.3"] = 4198,
             ["Plane-4.5.4"] = 4198,
             ["Plane-4.5.5"] = 4264,
-            ["Rover-4.5.0"] = 3905,
+            ["Rover-4.5.0"] = 3906,
             ["Rover-4.5.1"] = 3915,
             ["Rover-4.5.2"] = 3918,
             ["Rover-4.5.3"] = 3919,
@@ -5730,48 +5732,48 @@ internal static class Program
             ["Tracker-4.5.3"] = 2237,
             ["Tracker-4.5.4"] = 2237,
             ["Tracker-4.5.5"] = 2237,
-            ["Copter-4.7.0"] = 5163,
-            ["Plane-4.7.0"] = 5233,
-            ["Rover-4.7.0"] = 4933,
-            ["Sub-4.7.0"] = 4886,
-            ["Tracker-4.7.0"] = 3112,
+            ["Copter-4.7.0"] = 5164,
+            ["Plane-4.7.0"] = 5234,
+            ["Rover-4.7.0"] = 4934,
+            ["Sub-4.7.0"] = 4887,
+            ["Tracker-4.7.0"] = 3113,
             ["Copter-4.5.6"] = 4169,
             ["Plane-4.5.6"] = 4263,
             ["Rover-4.5.6"] = 3984,
             ["Tracker-4.5.6"] = 2237,
-            ["Copter-4.5.7"] = 4223,
-            ["Copter-4.6.3"] = 4497,
-            ["Copter-4.7.1"] = 5199,
-            ["Plane-4.5.7"] = 4310,
-            ["Plane-4.6.3"] = 4599,
-            ["Plane-4.7.1"] = 5282,
-            ["Sub-4.7.1"] = 4911,
-            ["Rover-4.6.3"] = 4312,
-            ["Tracker-4.7.1"] = 3153,
-            ["Copter-4.7.2"] = 5199,
-            ["Plane-4.7.2"] = 5289,
-            ["Copter-4.7.3"] = 5229,
-            ["Plane-4.7.3"] = 5289,
-            ["Copter-4.4.4"] = 3390,
+            ["Copter-4.5.7"] = 4224,
+            ["Copter-4.6.3"] = 4499,
+            ["Copter-4.7.1"] = 5201,
+            ["Plane-4.5.7"] = 4311,
+            ["Plane-4.6.3"] = 4601,
+            ["Plane-4.7.1"] = 5284,
+            ["Sub-4.7.1"] = 4912,
+            ["Rover-4.6.3"] = 4314,
+            ["Tracker-4.7.1"] = 3154,
+            ["Copter-4.7.2"] = 5201,
+            ["Plane-4.7.2"] = 5290,
+            ["Copter-4.7.3"] = 5231,
+            ["Plane-4.7.3"] = 5291,
+            ["Copter-4.4.4"] = 3391,
             ["Copter-4.3.8"] = 3089,
             ["Copter-4.2.4"] = 2904,
             ["Copter-4.1.6"] = 2765,
-            ["Plane-4.4.4"] = 3447,
+            ["Plane-4.4.4"] = 3448,
             ["Plane-4.3.8"] = 3164,
             ["Plane-4.1.7"] = 2894,
-            ["Rover-4.7.2"] = 5001,
-            ["Rover-4.7.3"] = 5001,
-            ["Rover-4.5.7"] = 4037,
-            ["Rover-4.4.0"] = 3208,
+            ["Rover-4.7.2"] = 5002,
+            ["Rover-4.7.3"] = 5003,
+            ["Rover-4.5.7"] = 4038,
+            ["Rover-4.4.0"] = 3209,
             ["Rover-4.2.3"] = 2707,
             ["Rover-4.1.5"] = 2609,
-            ["Sub-4.7.2"] = 4914,
-            ["Sub-4.7.3"] = 4942,
+            ["Sub-4.7.2"] = 4915,
+            ["Sub-4.7.3"] = 4943,
             ["Sub-4.1.2"] = 1662,
             ["Sub-4.0.3"] = 1307,
-            ["Tracker-4.7.2"] = 3161,
-            ["Tracker-4.7.3"] = 3153,
-            ["Tracker-4.6.3"] = 2488,
+            ["Tracker-4.7.2"] = 3162,
+            ["Tracker-4.7.3"] = 3154,
+            ["Tracker-4.6.3"] = 2489,
             ["Tracker-4.5.7"] = 2252
         };
         Check(releases.Length == expectedCounts.Count, "pinned release subsets");

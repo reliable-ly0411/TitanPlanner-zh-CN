@@ -6,14 +6,14 @@
 
 | 当前范围 | 已登记来源 | 中文说明／可统计参数键 | 英文保留 |
 | --- | ---: | ---: | ---: |
-| ArduPilot 4.4 及以上正式 PDEF | 81 份完整原件 | 316,172／338,289 | 22,117 |
+| ArduPilot 4.4 及以上正式 PDEF | 81 份完整原件 | 316,238／338,289 | 22,051 |
 | PX4 1.14 及以上正式默认主飞控 | 309 个板包 | 579,651／580,209 | 558 |
 | PX4 1.14 及以上正式非默认主飞控 | 122 个变体 | 208,947／209,204 | 257 |
 | 实际 ArduPilot 模拟固件 | 3 个固定构建的 9 份文档 | 47,489／51,596 | 4,107 |
 
-ArduPilot 正式版分母来自 81 份完整官方 PDEF。运行时内嵌摘录登记 316,177 个键，其中 316,172 个有中文；摘录外键继续走现有参数说明入口。模拟器按实际构建和文档计数，Heli 共用同一构建的 Copter 文档。PX4 另有 40 个默认包和 27 个正式变体缺与原映像声明 CRC 相符的完整参数元数据。两个 PX4 RC2、历史包及 AP_Periph 单列，当前 CubeNode 登记的 22 个字段均有中文说明。
+ArduPilot 正式版分母来自 81 份完整官方 PDEF。运行时内嵌摘录登记 316,243 个键，其中 316,238 个有中文；摘录外键继续走现有参数说明入口。模拟器按实际构建和文档计数，Heli 共用同一构建的 Copter 文档。PX4 另有 40 个默认包和 27 个正式变体缺与原映像声明 CRC 相符的完整参数元数据。两个 PX4 RC2、历史包及 AP_Periph 单列，当前 CubeNode 登记的 22 个字段均有中文说明。
 
-当前 ArduPilot 目录覆盖 26,512 个不同的机型参数键，按固件版本展开为 366,556 条中文说明。已登记 54 个末个正式版，另保留 110 个分版摘录。末个正式版目标范围内已译 113,174 条，仍有 6,057 个键保留英文。
+当前 ArduPilot 目录覆盖 26,512 个不同的机型参数键，按固件版本展开为 366,622 条中文说明。已登记 54 个末个正式版，另保留 110 个分版摘录。末个正式版目标范围内已译 113,174 条，仍有 6,057 个键保留英文。
 
 | 固件 | 正式版本 | 官方不同参数键 | 已有中文说明 | 未覆盖 | OSD 字体已译／全部 |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -117,13 +117,13 @@ Copter 4.2.0–4.2.3、Plane／QuadPlane 4.2.0–4.2.2 和 Rover 4.2.0–4.2.2 �
 
 Copter 4.1.0–4.1.5、Plane／QuadPlane 4.1.2–4.1.6、Rover 4.1.0–4.1.4 和 Sub 4.1.0 增加 486 条只读诊断说明。各条复用同机型原英文和完整记录指纹一致的已审译文。可写入清零的 `STAT_RESET` 保留英文。Plane 4.1.0／4.1.1 缺少正式版本 PDEF 索引条目，Sub 4.1.1 的 PDEF 源码标签与正式发布构建不一致，这三个版本沿用现有英文路径。
 
-Plane／QuadPlane 4.7.3 的正式 PDEF 补入 21 条 GPS 说明，包括接收机类型、更新间隔、延迟、两路天线位置和 CAN 节点迁移。`GPS_COM_PORT2` 的原文更名指向另一接收机，正式目录继续保留英文。[固定官方 PDEF](https://firmware.ardupilot.org/Plane/stable-4.7.3/__METADATA__/apm.pdef.xml)
+Plane／QuadPlane 4.7.3 的正式 PDEF 补入 21 条 GPS 说明，包括接收机类型、更新间隔、延迟、两路天线位置和 CAN 节点迁移。后续为 36 个正式版本补充 `GPS_COM_PORT2` 勘误。旧键属于第二个接收机。在支持相应后端的固件上，源码将旧值迁移到 `GPS2_COM_PORT`，原英文误写为 `GPS1_COM_PORT`。[固定官方 PDEF](https://firmware.ardupilot.org/Plane/stable-4.7.3/__METADATA__/apm.pdef.xml)
 
 沿用同机型、同 GPS 组、同键及同完整指纹的审译说明，另为 Copter、Plane 和 Rover 的 29 个已登记正式版本补入 203 条。逐条核对固定 PDEF，单位、范围及位号保持原定义。
 
 13 个已登记的正式版本另补 `INS_LOG_BAT_MASK`。说明保留了选择记录批量数据的 IMU 位掩码，以及下次重启生效的条件。
 
-按同机型、同组、同键、同英文和完整记录指纹，在现行范围内对应的正式 PDEF 复用 400 条已审说明。逐条核对目标的原始字段。`AFS_TERMINATE` 与 `COMPASS_CAL_FIT` 另有正文与功能或字段的差异。后续按固定版本补齐 81 条 `STAT_RESET` 中文说明。显示值是自 2016 年 1 月 1 日 00:00:00 UTC 起的上次复位时间戳，单位为秒。45 条记录对应值变化或为零即触发复位的旧实现，36 条对应仅零值触发的实现。全部保留 PDEF 原有只读标记。[早期统计实现](https://github.com/ArduPilot/ardupilot/blob/2a3dc4b7bf2507120f7378a7b2fde73185e0c325/libraries/AP_Stats/AP_Stats.cpp) · [近期统计实现](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_Stats/AP_Stats.cpp)
+按同机型、同组、同键、同英文和完整记录指纹，在现行范围内对应的正式 PDEF 复用 400 条已审说明。逐条核对目标的原始字段。`AFS_TERMINATE` 另有正文与功能之间的差异。后续为 30 个正式版本补充 `COMPASS_CAL_FIT` 中文勘误。固定实现只对优先级第一且标记为外置的罗盘使用原阈值，其余罗盘使用两倍值，校准还要满足其他检查。后续按固定版本补齐 81 条 `STAT_RESET` 中文说明。显示值是自 2016 年 1 月 1 日 00:00:00 UTC 起的上次复位时间戳，单位为秒。45 条记录对应值变化或为零即触发复位的旧实现，36 条对应仅零值触发的实现。全部保留 PDEF 原有只读标记。[早期统计实现](https://github.com/ArduPilot/ardupilot/blob/2a3dc4b7bf2507120f7378a7b2fde73185e0c325/libraries/AP_Stats/AP_Stats.cpp) · [近期统计实现](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_Stats/AP_Stats.cpp)
 
 四屏 OSD 的横纵坐标共复用 4,704 条正式说明。普通 OSD 与仅适用于 MSP OSD 的记录各自核对来源，每条保留目标固件的原文和完整字段指纹。
 
@@ -131,7 +131,7 @@ Plane／QuadPlane 4.7.3 的正式 PDEF 补入 21 条 GPS 说明，包括接收�
 
 此次由 30 份固定正式 PDEF 新增 47,016 条说明。该范围有 131,970 个唯一键，其中 124,079 条已有中文。在同一分区与参数组内、完整字段一致的重复定义新增 895 条说明，按键只计一次。另有六份恢复的 Sub 与 Tracker 完整 PDEF 新增 928 条说明，其中 220 条也符合上述重复定义条件。36 份已纳入本阶段统计的完整原件合计 155,036 个唯一键，已有 144,890 条中文说明。分组或字段冲突、动态 Lua 和已确认原文冲突的说明保留英文；另有登记版本仅保留官方摘录。
 
-现行范围的 81 份正式 PDEF 原件均已找齐。接入最后 45 份恢复原件新增 134,936 条说明，现行完整原件合计 338,289 个版本目标，已有 316,172 条中文说明。核心回归复核了五处正文与该版本实现冲突，Sub 4.7.3 的 `RCMAP_FORWARD` 和 `RCMAP_LATERAL`、Plane 4.7.3 的 `TECS_HDEM_TCONST`、Plane 4.4.4 的 `TKOFF_LVL_ALT`、Rover 4.7.3 的 `FS_GCS_ENABLE` 均保留英文。无译文、同名但字段或分组冲突以及范围外的项目保留英文。
+现行范围的 81 份正式 PDEF 原件均已找齐。接入最后 45 份恢复原件新增 134,936 条说明，现行完整原件合计 338,289 个版本目标，已有 316,238 条中文说明。核心回归复核了五处正文与该版本实现冲突，Sub 4.7.3 的 `RCMAP_FORWARD` 和 `RCMAP_LATERAL`、Plane 4.7.3 的 `TECS_HDEM_TCONST`、Plane 4.4.4 的 `TKOFF_LVL_ALT`、Rover 4.7.3 的 `FS_GCS_ENABLE` 均保留英文。无译文、同名但字段或分组冲突以及范围外的项目保留英文。
 
 Plane 4.6.0 补齐 `BATT_ESC_MASK` 的电调监测说明，沿用同机型审译并保留原 32 个位标签。[固定源码](https://github.com/ArduPilot/ardupilot/blob/9cc2b9d59a54868be94e53bd45fc4279e33f6b9f/libraries/AP_BattMonitor/AP_BattMonitor_ESC.cpp#L44-L85)
 
