@@ -827,6 +827,65 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void SkyViperArchived463SpeechUsesTheCompiledBetaIdentity()
+        {
+            const string trim = "Tmode: trim 1 2 3 4";
+            const string trimChinese = "Tmode：微调值 1 2 3 4";
+            const string shortTrim = "Tmode: trim 1 2 3";
+            var cases = new (string Raw, string Chinese)[]
+            {
+                ("Tmode: 7 FAILED", "Tmode：操作 7 失败"),
+                ("Tmode: ACRO is disabled", "Tmode：ACRO 已禁用"),
+                ("Tmode: ALT_HOLD arm failed", "Tmode：ALT_HOLD 解锁失败"),
+                ("Tmode: Force disarm", "Tmode：强制上锁"),
+                ("Tmode: GPS armed motors", "Tmode：已带 GPS 解锁电机"),
+                ("Tmode: GPS arming failed", "Tmode：带 GPS 解锁失败"),
+                ("Tmode: LANDING", "Tmode：正在着陆"),
+                ("Tmode: THROW is disabled", "Tmode：THROW 已禁用"),
+                ("Tmode: non-GPS armed motors", "Tmode：已在未使用 GPS 的情况下解锁电机"),
+                ("Tmode: non-GPS arming failed", "Tmode：不使用 GPS 的解锁失败"),
+                ("Tmode: sticks not centered", "Tmode：摇杆未回中"),
+                ("Tmode: thr mid -123", "Tmode：油门中位 -123"),
+                (trim, trimChinese),
+            };
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x04060380u, "3fc7011a");
+                    foreach (var notice in cases)
+                        replay.Status(notice.Raw, MAV_SEVERITY.ERROR);
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.AreEqual(trim, rows[rows.Count - 1].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.ERROR, rows[rows.Count - 1].severity);
+                    CollectionAssert.AreEqual(Array.ConvertAll(cases, notice => notice.Chinese), speaker.Accepted);
+
+                    replay.Status(shortTrim, MAV_SEVERITY.ERROR);
+                    replay.Status(trim, MAV_SEVERITY.WARNING);
+                    replay.Status(trim, MAV_SEVERITY.INFO);
+                }
+
+                foreach (var (vehicle, version, hash) in new[]
+                {
+                    (MAV_TYPE.QUADROTOR, 0x040603ffu, "3fc7011a"),
+                    (MAV_TYPE.QUADROTOR, 0x040603ffu, "92b0cd78"),
+                    (MAV_TYPE.HELICOPTER, 0x04060380u, "3fc7011a"),
+                })
+                    using (var replay = new Replay())
+                    {
+                        replay.Prove(vehicle, version, hash);
+                        replay.Status(trim, MAV_SEVERITY.ERROR);
+                    }
+
+                Assert.AreEqual(cases.Length + 5, speaker.Accepted.Count);
+                Assert.AreEqual(shortTrim, speaker.Accepted[cases.Length]);
+                for (var i = cases.Length + 1; i < speaker.Accepted.Count; i++)
+                    Assert.AreEqual(trim, speaker.Accepted[i]);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void NativeArduPilotWarningSpeechRequiresTheProvenDevelopmentIdentity()
         {
             const string landing = "Unable to start landing sequence";
