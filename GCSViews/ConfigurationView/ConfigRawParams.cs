@@ -623,20 +623,21 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     if (string.IsNullOrEmpty(value))
                         continue;
 
-                    // Skip if parameter doesn't exist in the param dictionary
-                    if (MainV2.comPort?.MAV?.param == null || !MainV2.comPort.MAV.param.ContainsKey(value))
+                    // The name indexer scans the list; reuse the same parameter for this row.
+                    var parameter = MainV2.comPort?.MAV?.param?[value];
+                    if (parameter == null)
                         continue;
 
                     var row = new DataGridViewRow() { Height = 36 };
                     row.CreateCells(Params);
                     row.Cells[Command.Index].Value = value;
-                    row.Cells[Value.Index].Value = MainV2.comPort.MAV.param[value].ToString();
+                    row.Cells[Value.Index].Value = parameter.ToString();
                     row.Cells[Fav.Index].Value = fav_params.Contains(value);
 
-                    if (MainV2.comPort.MAV.param[value].default_value.HasValue)
+                    if (parameter.default_value.HasValue)
                     {
                         has_defaults = true;
-                        row.Cells[Default_value.Index].Value = MainV2.comPort.MAV.param[value].default_value_to_string();
+                        row.Cells[Default_value.Index].Value = parameter.default_value_to_string();
                     }
                     else
                     {
