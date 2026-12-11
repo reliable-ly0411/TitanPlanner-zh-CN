@@ -1094,6 +1094,60 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void ReviewedArduPilotBarometerSpeechUsesOfficialIdentityAndOriginalInfoThreshold()
+        {
+            const string noSensor = "Baro: no sensors found, skipping calibration";
+            const string watchdog = "Baro: skipping calibration after WDG reset";
+            const string noSensorChinese = "气压计：未检测到传感器，跳过校准";
+            const string watchdogChinese = "气压计：看门狗复位后跳过校准";
+            const uint release = 0x040703ffu;
+
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.GROUND_ROVER, release, CopterHash);
+                    replay.Status(noSensor, MAV_SEVERITY.INFO);
+                    replay.Status(watchdog, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(0, speaker.Accepted.Count, "INFO remains silent at the default threshold.");
+
+                    Settings.Instance["severity"] = "6";
+                    replay.Status(noSensor, MAV_SEVERITY.INFO);
+                    replay.Status(watchdog, MAV_SEVERITY.INFO);
+                    replay.Status(watchdog, MAV_SEVERITY.WARNING);
+                    replay.Status(watchdog, MAV_SEVERITY.INFO, component: 2);
+
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-Hans");
+                    replay.Status(watchdog, MAV_SEVERITY.INFO);
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, release, "7881f752");
+                    replay.Status(watchdog, MAV_SEVERITY.INFO);
+                    replay.Status(noSensor, MAV_SEVERITY.INFO);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.GROUND_ROVER, release, "deadbeef");
+                    replay.Status(watchdog, MAV_SEVERITY.INFO);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.SUBMARINE, release, CopterHash);
+                    replay.Status(watchdog, MAV_SEVERITY.INFO);
+                }
+
+                CollectionAssert.AreEqual(new[]
+                {
+                    noSensorChinese, watchdogChinese, watchdog,
+                    watchdog, watchdogChinese, noSensor, watchdog, watchdog,
+                }, speaker.Accepted.ToArray());
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void ReviewedArduPilotInfrastructureDiagnosticsSpeakExactTextWithOriginalValues()
         {
             VerifyReviewedSpeechGroup(0x040603ffu, "92b0cd78",
