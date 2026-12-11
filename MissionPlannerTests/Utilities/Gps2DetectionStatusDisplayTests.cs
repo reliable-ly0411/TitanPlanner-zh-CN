@@ -4332,6 +4332,37 @@ namespace MissionPlannerTests.Utilities
         });
 
         [TestMethod]
+        public void OfficialSubLoggerCrashDumpNoticeKeepsExactPathAndOriginalInfo()
+        {
+            const string raw = "Logging @SYS/crash_dump.bin";
+            var scenarios = new (string Raw, byte Severity, byte Component, string Display)[]
+            {
+                (raw, 6, 1, "正在将 @SYS/crash_dump.bin 写入日志"),
+                ("Logging @SYS/threads.txt", 6, 1, null),
+                ("Logging @SYS/crash_dump", 6, 1, null),
+                ("Logging @SYS/crash_dump.bin.bak", 6, 1, null),
+                (raw, 5, 1, null),
+                (raw, 6, 42, null),
+                (raw, 6, 1, "正在将 @SYS/crash_dump.bin 写入日志"),
+            };
+            var english = scenarios.Select(item => (item.Raw, item.Severity, item.Component, (string)null)).ToArray();
+
+            foreach (var (version, hash) in new[] { (0x040702ffu, "fb773567"), (0x040703ffu, "d9c5097c") })
+            {
+                InCulture("zh-CN", () => CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, version, hash, scenarios));
+                foreach (var language in new[] { "zh-Hans", "en-US" })
+                    InCulture(language, () => CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, version, hash, english));
+            }
+
+            InCulture("zh-CN", () =>
+            {
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "fb773567", english);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x04070380, "d9c5097c", english);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.AIRSHIP, 0x040703ff, "d9c5097c", english);
+            });
+        }
+
+        [TestMethod]
         public void OfficialSoloCameraStatusUsesExactFirmwareAndCompleteInfoText() => InCulture("zh-CN", () =>
         {
             const uint stable = 0x040703ff;

@@ -2705,6 +2705,7 @@
     {"severity": 6, "format": "SIMPLE mode off", "build_set": 352, "sources": ["ArduCopter/AP_State.cpp"]},
     {"severity": 6, "format": "SIMPLE mode on", "build_set": 352, "sources": ["ArduCopter/AP_State.cpp"]},
     {"severity": 6, "format": "SUPERSIMPLE mode on", "build_set": 352, "sources": ["ArduCopter/AP_State.cpp"]},
+    {"severity": 6, "format": "Logging %s", "build_set": 5, "sources": ["libraries/AP_Logger/AP_Logger.cpp"], "fields": ["=@SYS/crash_dump.bin"], "vehicle_type": "SUBMARINE"},
     {"severity": 5, "format": "Saved crash_dump.bin", "build_set": 504, "sources": ["libraries/AP_Logger/AP_Logger.cpp"]},
     {"severity": 4, "format": "Set FOLL_ENABLE = 1", "build_set": 347, "sources": ["ArduCopter/mode_follow.cpp"]},
     {"severity": 6, "format": "Simple heading reset", "build_set": 342, "sources": ["ArduCopter/RC_Channel.cpp", "ArduCopter/RC_Channel_Copter.cpp"]},

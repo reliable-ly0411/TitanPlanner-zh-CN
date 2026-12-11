@@ -4770,6 +4770,7 @@ namespace MissionPlanner
                     new StatusRule("SIMPLE\\ mode\\ off", "SIMPLE mode off", builds352),
                     new StatusRule("SIMPLE\\ mode\\ on", "SIMPLE mode on", builds352),
                     new StatusRule("SUPERSIMPLE\\ mode\\ on", "SUPERSIMPLE mode on", builds352),
+                    new StatusRule("Logging\\ @SYS/crash_dump\\.bin", "Logging @SYS/crash_dump.bin", builds5, MAVLink.MAV_TYPE.SUBMARINE),
                     new StatusRule("Simple\\ heading\\ reset", "Simple heading reset", builds342),
                     new StatusRule("Soaring:\\ Outside\\ SOAR_MAX_RADIUS,\\ RTL", "Soaring: Outside SOAR_MAX_RADIUS, RTL", builds329),
                     new StatusRule("Stand\\ By\\ Disabled", "Stand By Disabled", builds347),

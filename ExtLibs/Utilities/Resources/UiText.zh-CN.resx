@@ -16380,6 +16380,10 @@ Ctrl+O 从文件加载</value>
     <value>日志索引</value>
     <comment>"LogIndex"</comment>
   </data>
+  <data name="10503f519188fc1f24c1e0054b4248809953b2508a7f80e97b63ab874a8531f5" xml:space="preserve">
+    <value>正在将 @SYS/crash_dump.bin 写入日志</value>
+    <comment>"Logging @SYS/crash_dump.bin"</comment>
+  </data>
   <data name="9d6322c1f4d9d3f38aed8bfbe0b2bcadf66ad82c008476fa62541fa069138e94" xml:space="preserve">
     <value>登录</value>
     <comment>"Login"</comment>
