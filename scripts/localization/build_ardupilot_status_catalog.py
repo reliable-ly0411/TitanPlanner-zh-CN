@@ -19,6 +19,12 @@ FIELDS = {
     "barometer_instance": ("[1-3]", "2"),
     # Only completed, simple filenames in the official SITL local script directory.
     "lua_local_display_file": (r"[.]/scripts/[A-Za-z0-9_][A-Za-z0-9_.-]{0,62}[.]lua", "./scripts/test.lua"),
+    "lua_board_display_file": (r"/APM/scripts/[A-Za-z0-9_][A-Za-z0-9_.-]{0,62}[.]lua", "/APM/scripts/test.lua"),
+    "lua_rom_display_file": (r"@ROMFS/scripts/[A-Za-z0-9_][A-Za-z0-9_.-]{0,62}[.]lua", "@ROMFS/scripts/test.lua"),
+    "lua_int32": (
+        r"(?:0|-2147483648|-?(?:[1-9][0-9]{0,8}|1[0-9]{9}|20[0-9]{8}|21[0-3][0-9]{7}|"
+        r"214[0-6][0-9]{6}|2147[0-3][0-9]{5}|21474[0-7][0-9]{4}|214748[0-2][0-9]{3}|"
+        r"2147483[0-5][0-9]{2}|21474836[0-3][0-9]|214748364[0-7]))", "-12"),
     "lua_invalid_delay_type": (r"[0-24-8]", "4"),
     "lua_invalid_function_type": (r"[0-57-8]", "5"),
     "lua_invalid_return_count": (r"(?:[134-9]|[1-9][0-9]{1,8})", "3"),
