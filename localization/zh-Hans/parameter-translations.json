@@ -1234412,6 +1234412,106 @@
       "englishSha256": "849dd50ef9a271a762d472929541d044301bc1fdd7f49da35dcb89f05017aa0b",
       "recordSha256": "29936bc619e43b4ce527964dea7df921cf51ce19822ece14abd85c2ca0c0ae98",
       "chinese": "Rover 的解锁要求。值 0 表示通用解锁判定无需单独解锁，值 1 和 2 都要求解锁。车辆的软件解锁状态仍受安全开关制约；固件启用 OpenDroneID 解锁要求时，通用判定也会继续要求解锁。勘误：原选项标签中的“最小 PWM／无 PWM”描述属于共享参数，Rover 的上锁电机输出由 MOT_SAFE_DISARM 路径处理；原文的固定翼内燃机条款不属于 Rover。"
+    },
+    {
+      "family": "Copter",
+      "parameter": "AFS_GCS_TIMEOUT",
+      "field": "Description",
+      "versions": [
+        "4.5.0",
+        "4.5.1",
+        "4.5.2",
+        "4.5.3",
+        "4.5.4",
+        "4.5.5",
+        "4.5.6",
+        "4.6.0",
+        "4.6.1",
+        "4.6.2"
+      ],
+      "english": "The time (in seconds) of persistent data link loss before GCS failsafe occurs. ",
+      "englishSha256": "6e951b22425e0cc2f587929e5dbd45bfecdd85a28602352d34b97f2ed6df7be4",
+      "recordSha256": "cb9a851260705ee5171ad505d7fbf5df61c79ded9754ac0f717b1c4a5b3e7556",
+      "chinese": "数据链路持续中断多久后触发地面站失效保护，单位为秒。"
+    },
+    {
+      "family": "Plane",
+      "parameter": "AFS_GCS_TIMEOUT",
+      "field": "Description",
+      "versions": [
+        "4.5.0",
+        "4.5.1",
+        "4.5.2",
+        "4.5.3",
+        "4.5.4",
+        "4.5.5",
+        "4.5.6",
+        "4.6.0",
+        "4.6.1",
+        "4.6.2"
+      ],
+      "english": "The time (in seconds) of persistent data link loss before GCS failsafe occurs. ",
+      "englishSha256": "6e951b22425e0cc2f587929e5dbd45bfecdd85a28602352d34b97f2ed6df7be4",
+      "recordSha256": "cb9a851260705ee5171ad505d7fbf5df61c79ded9754ac0f717b1c4a5b3e7556",
+      "chinese": "数据链路持续中断多久后触发地面站失效保护，单位为秒。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "AFS_GCS_TIMEOUT",
+      "field": "Description",
+      "versions": [
+        "4.5.0",
+        "4.5.1",
+        "4.5.2",
+        "4.5.3",
+        "4.5.4",
+        "4.5.5",
+        "4.5.6",
+        "4.6.0",
+        "4.6.1",
+        "4.6.2"
+      ],
+      "english": "The time (in seconds) of persistent data link loss before GCS failsafe occurs. ",
+      "englishSha256": "6e951b22425e0cc2f587929e5dbd45bfecdd85a28602352d34b97f2ed6df7be4",
+      "recordSha256": "cb9a851260705ee5171ad505d7fbf5df61c79ded9754ac0f717b1c4a5b3e7556",
+      "chinese": "数据链路持续中断多久后触发地面站失效保护，单位为秒。"
+    },
+    {
+      "family": "Copter",
+      "parameter": "AFS_GCS_TIMEOUT",
+      "field": "Description",
+      "versions": [
+        "4.7.0"
+      ],
+      "english": "The time (in seconds) of persistent data link loss before GCS failsafe occurs.",
+      "englishSha256": "1e07e5b6eb72e23aac5f06fe1a8fe2f2685aa3c9295df075be03809133e92b87",
+      "recordSha256": "73bb57faff48a71cca2a0cc1fa65eb9732e77663c25d288daf6faa104b880202",
+      "chinese": "数据链路持续中断多久后触发地面站失效保护，单位为秒。"
+    },
+    {
+      "family": "Plane",
+      "parameter": "AFS_GCS_TIMEOUT",
+      "field": "Description",
+      "versions": [
+        "4.7.0"
+      ],
+      "english": "The time (in seconds) of persistent data link loss before GCS failsafe occurs.",
+      "englishSha256": "1e07e5b6eb72e23aac5f06fe1a8fe2f2685aa3c9295df075be03809133e92b87",
+      "recordSha256": "73bb57faff48a71cca2a0cc1fa65eb9732e77663c25d288daf6faa104b880202",
+      "chinese": "数据链路持续中断多久后触发地面站失效保护，单位为秒。"
+    },
+    {
+      "family": "Rover",
+      "parameter": "AFS_GCS_TIMEOUT",
+      "field": "Description",
+      "versions": [
+        "4.7.0",
+        "4.7.1"
+      ],
+      "english": "The time (in seconds) of persistent data link loss before GCS failsafe occurs.",
+      "englishSha256": "1e07e5b6eb72e23aac5f06fe1a8fe2f2685aa3c9295df075be03809133e92b87",
+      "recordSha256": "73bb57faff48a71cca2a0cc1fa65eb9732e77663c25d288daf6faa104b880202",
+      "chinese": "数据链路持续中断多久后触发地面站失效保护，单位为秒。"
     }
   ],
   "descriptionReuse": [
