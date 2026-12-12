@@ -1506,7 +1506,10 @@ namespace MissionPlannerTests.Utilities
                 using (var receiver = new MissionPlanner.MAVLinkInterface(tlog))
                 {
                     const BindingFlags privateInstance = BindingFlags.Instance | BindingFlags.NonPublic;
-                    var proof = receiver.GetType().GetField("firmwareSpeechProof", privateInstance).GetValue(receiver);
+                    var liveProof = receiver.GetType().GetField("firmwareSpeechProof", privateInstance).GetValue(receiver);
+                    var playback = receiver.GetType().GetField("playbackStatusTextDisplay", privateInstance).GetValue(receiver);
+                    var proof = playback.GetType().GetField("Sources", privateInstance).GetValue(playback);
+                    Assert.AreNotSame(liveProof, proof);
                     var speech = proof.GetType().GetMethod("TranslateStatusText", privateInstance);
                     receiver.readPacket();
                     receiver.readPacket();
@@ -1530,8 +1533,9 @@ namespace MissionPlannerTests.Utilities
                         }
                         else if (verifySharedBarometer && item.Raw == "Calibrating barometer")
                             expectedSpeech = item.Display;
-                        Assert.AreEqual(expectedSpeech, speech.Invoke(proof, new object[] { 1u, item.Severity, item.Raw }),
-                            item.Raw);
+                        var args = new object[] { 1u, item.Severity, item.Raw };
+                        Assert.AreEqual(expectedSpeech, speech.Invoke(proof, args), item.Raw);
+                        Assert.IsNull(speech.Invoke(liveProof, args), item.Raw);
                     }
                 }
             }
