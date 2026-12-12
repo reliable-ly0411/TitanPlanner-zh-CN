@@ -1493,6 +1493,10 @@
     <value>警报</value>
     <comment>"Alert"</comment>
   </data>
+  <data name="c4939c3f7df9684794850f0870ff4eec54858edeadb80e1dc77af5f51b7ce4b1" xml:space="preserve">
+    <value>所有文件</value>
+    <comment>"All Files"</comment>
+  </data>
   <data name="ccd3ad0efa43a237a61f67a1a64aa4a2b8a6950b4a69512ea2b1ff37b28db8ff" xml:space="preserve">
     <value>全部选项</value>
     <comment>"All Options"</comment>
@@ -23085,6 +23089,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
     <value>参数文件</value>
     <comment>"Param File"</comment>
   </data>
+  <data name="b9ff7f62536ff72114381c4a0ef5f2bd3e85db19525a0c1ecf654c2c5e62ea75" xml:space="preserve">
+    <value>参数列表</value>
+    <comment>"Param List"</comment>
+  </data>
   <data name="8c90cff18a5730f3ec6416d9c909a6637d0c789750823554aa148c3c26c119d6" xml:space="preserve">
     <value>恢复参数</value>
     <comment>"Param Restore"</comment>
@@ -23156,6 +23164,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
   <data name="f5d5305790051d4d8d5e73d8e74b4a8f3a85cca2530e790ec34a87b1b99aafd6" xml:space="preserve">
     <value>参数 </value>
     <comment>"Parameter "</comment>
+  </data>
+  <data name="16a0e942c70dcf32da5607b77e7b674c99670bdf34f41174c812e4155bc724ab" xml:space="preserve">
+    <value>参数文件</value>
+    <comment>"Parameter File"</comment>
   </data>
   <data name="41ed5c95be7c2ee46a5969c4925da81d010641e3d3495bc7fa2a410763364db9" xml:space="preserve">
     <value>未找到参数</value>
