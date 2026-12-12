@@ -303,6 +303,65 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void BundledPx4HasTransparentCornersAndSeparateLinks()
+        {
+            InSta(() =>
+            {
+                var directory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+                var assets = Path.Combine(directory, "toolbar-brand");
+                Directory.CreateDirectory(assets);
+                try
+                {
+                    using (var fixture = new ToolbarFixture(1, 1231, false, () => "px4", directory))
+                    {
+                        var logo = fixture.Brand.Control;
+                        var bounds = fixture.Brand.Bounds;
+                        var connection = fixture.Connection.Bounds;
+                        var left = (Button)logo.Controls["MenuArduPilotLink"];
+                        var right = (Button)logo.Controls["MenuLocalizedGitHub"];
+                        foreach (var tone in new[] { Color.FromArgb(36, 36, 36), Color.WhiteSmoke })
+                        {
+                            fixture.Menu.BackColor = tone;
+                            Application.DoEvents();
+                            Assert.AreEqual(bounds, fixture.Brand.Bounds);
+                            Assert.AreEqual(connection, fixture.Connection.Bounds);
+                            Assert.AreEqual(logo.Height * 2 / 3, left.Top);
+                            Assert.AreEqual(left.Top, right.Top);
+                            Assert.AreEqual(left.Right, right.Left);
+                            Assert.IsNull(logo.GetChildAtPoint(new Point(logo.Width / 2, left.Top / 2)));
+                            using (var frame = new Bitmap(logo.Width, logo.Height))
+                            {
+                                logo.DrawToBitmap(frame, logo.ClientRectangle);
+                                int mid = logo.Width / 2;
+                                Assert.AreEqual(tone.ToArgb(), frame.GetPixel(mid, 1).ToArgb());
+                                Assert.IsTrue(Enumerable.Range(0, left.Top).Any(y =>
+                                    frame.GetPixel(mid, y).GetBrightness() < 0.05f));
+                                foreach (var link in new[] { left, right })
+                                    Assert.IsTrue(Enumerable.Range(link.Left, link.Width).Any(x =>
+                                        frame.GetPixel(x, link.Top + link.Height / 2).ToArgb() != tone.ToArgb()));
+                            }
+                            fixture.SaveScreenshot(tone == Color.WhiteSmoke ? "px4-light" : "px4-dark");
+                        }
+                        left.PerformClick();
+                        right.PerformClick();
+                        CollectionAssert.AreEqual(new[] { "https://px4.io/", BrandLogoLinks.GitHubUrl }, fixture.Opened);
+
+                        SaveFixture(Path.Combine(assets, "px4-dark.png"), Color.Lime);
+                        BrandLogoLinks.NotifyUserBrandChanged();
+                        VerifyTone(fixture.Menu, logo, Color.Black, Color.Lime);
+                        Assert.IsTrue(left.Top > 0, "Switching back to the light toolbar restores captions.");
+                        SaveFixture(Path.Combine(assets, "px4.png"), Color.Fuchsia);
+                        BrandLogoLinks.NotifyUserBrandChanged();
+                        AssertPartition(logo);
+                        VerifyTone(fixture.Menu, logo, Color.White, Color.Fuchsia);
+                        VerifyTone(fixture.Menu, logo, Color.Black, Color.Lime);
+                    }
+                }
+                finally { Directory.Delete(directory, true); }
+            });
+        }
+
+        [TestMethod]
         public void BundledMfeCaptionKeepsContrastOnBothLightThemeHitRegions()
         {
             InSta(() =>

@@ -160,6 +160,7 @@ namespace MissionPlanner.Utilities
             private Rectangle originalArtworkBounds;
             private double originalArtworkHeight;
             private TopBarBrand brand = TopBarBrand.Localized;
+            private bool separateLinks;
             private readonly Button left;
             private readonly Button right;
             private readonly ToolTip toolTip = new ToolTip();
@@ -232,7 +233,17 @@ namespace MissionPlanner.Utilities
             public void RefreshTheme()
             {
                 if (left == null || IsDisposed) return;
-                bool hasAsset = !ReferenceEquals(SelectArtwork(NeedsInkSupport()), source);
+                bool dark = NeedsInkSupport();
+                var selected = SelectArtwork(dark);
+                bool hasAsset = !ReferenceEquals(selected, source);
+                // The bundled PX4 logo identifies the project; only the captions are links.
+                bool captions = hasAsset && brand == TopBarBrand.Px4 &&
+                    ReferenceEquals(selected, dark ? bundledDarkAsset : bundledLightAsset);
+                if (separateLinks != captions)
+                {
+                    separateLinks = captions;
+                    LayoutLinks();
+                }
                 var url = hasAsset ? brand.Url : ArduPilotUrl;
                 var name = hasAsset ? brand.TargetName : "ArduPilot";
                 if (url == left.AccessibleDescription && name == left.AccessibleName) return;
@@ -306,10 +317,16 @@ namespace MissionPlanner.Utilities
             {
                 base.OnResize(e);
                 if (left == null) return;
-                int midpoint = Width / 2;
-                left.Bounds = new Rectangle(0, 0, midpoint, Height);
-                right.Bounds = new Rectangle(midpoint, 0, Width - midpoint, Height);
+                LayoutLinks();
                 Invalidate(true);
+            }
+
+            private void LayoutLinks()
+            {
+                int midpoint = Width / 2;
+                int top = separateLinks ? Height * 2 / 3 : 0;
+                left.Bounds = new Rectangle(0, top, midpoint, Height - top);
+                right.Bounds = new Rectangle(midpoint, top, Width - midpoint, Height - top);
             }
 
             protected override void OnPaintBackground(PaintEventArgs e)
@@ -412,7 +429,8 @@ namespace MissionPlanner.Utilities
                 double ratio = Math.Min(Width / (double)artwork.Width, maxHeight / (double)artwork.Height);
                 var imageBounds = new Rectangle(0, 0, Math.Max(1, (int)Math.Round(artwork.Width * ratio)),
                     Math.Max(1, (int)Math.Round(artwork.Height * ratio)));
-                imageBounds.Offset((Width - imageBounds.Width) / 2, (Height - imageBounds.Height) / 2);
+                int areaHeight = separateLinks ? left.Top : Height;
+                imageBounds.Offset((Width - imageBounds.Width) / 2, (areaHeight - imageBounds.Height) / 2);
                 graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
                 graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
                 if (!dark && ReferenceEquals(brand, TopBarBrand.Mfe) && ReferenceEquals(selected, bundledLightAsset))
@@ -443,13 +461,19 @@ namespace MissionPlanner.Utilities
                     graphics.DrawImage(selected, imageBounds, artwork, GraphicsUnit.Pixel);
             }
 
-            public void PaintLinkSurface(Graphics graphics, Point location)
+            public void PaintLinkSurface(Graphics graphics, Button link)
             {
                 var state = graphics.Save();
-                graphics.TranslateTransform(-location.X, -location.Y);
+                graphics.TranslateTransform(-link.Left, -link.Top);
                 PaintToolbarBackground(graphics);
-                PaintLogo(graphics);
+                if (!separateLinks)
+                    PaintLogo(graphics);
                 graphics.Restore(state);
+                if (separateLinks)
+                    TextRenderer.DrawText(graphics, link == left ? "PX4" : "GitHub", Font,
+                        link.ClientRectangle, NeedsInkSupport() ? Color.White : Color.Black,
+                        TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter |
+                        TextFormatFlags.SingleLine | TextFormatFlags.NoPadding);
             }
 
             private void DisposeAssets()
@@ -493,13 +517,13 @@ namespace MissionPlanner.Utilities
                 // Replace every pixel, including transparent PNG pixels, with the
                 // toolbar backdrop plus artwork. Child HWNDs clip the parent's paint;
                 // relying on the parent or OnPaintBackground leaves old page pixels.
-                ((BrandLogoControl)Parent).PaintLinkSurface(e.Graphics, Location);
+                ((BrandLogoControl)Parent).PaintLinkSurface(e.Graphics, this);
                 if (Focused && ShowFocusCues)
                 {
                     // Keep the keyboard cue in the empty bottom padding. A frame
                     // around either hit region draws a vertical line through the
                     // continuous artwork at its midpoint, even after mouse clicks.
-                    var cue = new Rectangle(6, Height - 5, Math.Max(1, Width - 12), 3);
+                    var cue = new Rectangle(6, Height - (Top > 0 ? 3 : 5), Math.Max(1, Width - 12), 3);
                     ControlPaint.DrawFocusRectangle(e.Graphics, cue);
                 }
             }
