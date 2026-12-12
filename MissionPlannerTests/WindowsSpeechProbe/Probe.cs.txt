@@ -198,6 +198,12 @@ internal static class Probe
             using (var output = new NativeOutput())
             {
                 if (!output.Synth.GetInstalledVoices().Any(v => v.Enabled)) { Unverified("没有可用音色。"); return; }
+                // The probe host keeps its earlier approval while the settings page disables the engine.
+                output.Speech.speechEnable = false;
+                output.Speech.SpeakAsyncCancelAll();
+                Require(!output.Speech.TrySpeakAsync(AlertText), "关闭语音并取消队列后仍接受了迟到的正式播报。");
+                Require(!output.Speech.TryPreviewChineseVoice(), "关闭语音后仍接受了试听。");
+                output.Speech.speechEnable = true;
                 Require(output.Speech.TrySpeakAsync("正在检查本机语音。请等待这条普通播报完成。"), "普通提示未入队。");
                 var ordinary = output.FirstStarted();
                 bool active = !ordinary.IsCompleted;
