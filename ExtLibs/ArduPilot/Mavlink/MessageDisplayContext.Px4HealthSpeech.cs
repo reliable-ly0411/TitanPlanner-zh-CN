@@ -43,6 +43,7 @@ namespace MissionPlanner
                        Px4BatterySpeechText(tag, raw, text.severity) ??
                        Px4PowerResourceSpeechText(tag, raw, text.severity) ??
                        Px4StorageSpeechText(tag, raw, text.severity) ??
+                       Px4DiagnosticSpeechText(state, tag, raw, text.severity) ??
                        Px4SensorLinkSpeechText(state, tag, raw, text.severity) ??
                        Px4PairedStatusSpeechText(state, tag, raw, text.severity) ??
                        Px4PairedEquipmentSpeechText(tag, raw, text.severity) ??
@@ -55,6 +56,69 @@ namespace MissionPlanner
                        Px4AirframeAdvisorySpeechText(vehicle, tag, raw, text.severity) ??
                        Px4NavigatorAndEquipmentSpeechText(vehicle, tag, raw, text.severity);
             }
+        }
+
+        private static string Px4DiagnosticSpeechText(State state, uint tag, string raw, byte severity)
+        {
+            // Commander link notices retain their literal tab and original INFO threshold.
+            if (severity == (byte)MAVLink.MAV_SEVERITY.INFO)
+            {
+                switch (raw)
+                {
+                    case "GCS connection regained\t":
+                    case "Onboard controller regained\t":
+                    case "Parachute system regained\t":
+                    case "OpenDroneID system regained\t" when tag < 0x011000:
+                    case "Remote ID system regained\t" when tag >= 0x011000:
+                    case "Traffic avoidance system regained\t" when tag == 0x011200:
+                        return ReviewedLiteral(raw);
+                }
+            }
+            if (tag == 0x011200 && severity == Px4SpeechCritical && raw == "Traffic avoidance system lost\t")
+                return ReviewedLiteral(raw);
+
+            // Keep module diagnostics on their verified sources. The historical tables
+            // check the full body, tag and severity, including numeric field widths.
+            if (!IsEarlierPx4DiagnosticSource(state))
+                return null;
+            if (severity == (byte)MAVLink.MAV_SEVERITY.INFO &&
+                (raw == "Enable transmitting with IRIDIUM mavlink on device /dev/iridium\t" ||
+                 raw == "Disable transmitting with IRIDIUM mavlink on device /dev/iridium\t"))
+                return ReviewedLiteral(raw);
+
+            if (raw.StartsWith("[lpe] ", StringComparison.Ordinal))
+                return HistoricalPx4LpeReplayTranslation(state, raw, severity)?.Invoke() ??
+                       HistoricalPx4FormattedText(tag, raw, severity)?.Invoke();
+
+            if (tag >= 0x010f00)
+            {
+                switch (raw)
+                {
+                    case Px4SeptentrioDevicePaths when severity == Px4SpeechCritical:
+                    case Px4SeptentrioLoggingStream when severity == Px4SpeechWarning:
+                    case Px4SeptentrioInternalLogging when severity == Px4SpeechWarning:
+                        return ReviewedLiteral(raw);
+                }
+                if (severity == Px4SpeechCritical && raw.StartsWith("Septentrio: Baud rate ", StringComparison.Ordinal))
+                    return HistoricalPx4FormattedText(tag, raw, severity)?.Invoke();
+            }
+
+            if (tag == 0x011200)
+            {
+                switch (raw)
+                {
+                    case "MAVLink signing disabled" when severity == (byte)MAVLink.MAV_SEVERITY.INFO:
+                    case "MAVLink signing key accepted" when severity == (byte)MAVLink.MAV_SEVERITY.INFO:
+                    case "MAVLink signing: blank key rejected" when severity == Px4SpeechCritical:
+                    case "MAVLink signing: rejected while armed" when severity == Px4SpeechCritical:
+                        return ReviewedLiteral(raw);
+                }
+                if (severity == Px4SpeechWarning &&
+                    (raw.StartsWith("MAVLink signing: SETUP_SIGNING for ", StringComparison.Ordinal) ||
+                     raw.StartsWith("CAN node ", StringComparison.Ordinal)))
+                    return HistoricalPx4FormattedText(tag, raw, severity)?.Invoke();
+            }
+            return null;
         }
 
         // These Commander, EKF2 and MAVLink alerts also emit an Event. Keep their
