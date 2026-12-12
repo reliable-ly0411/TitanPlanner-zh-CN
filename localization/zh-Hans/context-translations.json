@@ -90,6 +90,10 @@
     "label18.Text": "最大角度 (°)",
     "label5.Text": "最小角度 (°)"
   },
+  "Log/LogBrowse.resx": {
+    "BUT_Graphit.Text": "左轴绘图",
+    "BUT_Graphit_R.Text": "右轴绘图"
+  },
   "Log/MavlinkLog.resx": {
     "BUT_paramsfromlog.Text": "提取参数"
   },
