@@ -381,6 +381,24 @@ namespace MissionPlanner.Utilities
             return english + (zh != null ? " / " + zh : review ? " / [中文待复核]" : "");
         }
 
+        private static string DisplayOrigin(string origin, bool chinese)
+        {
+            if (!chinese) return origin;
+            string label;
+            switch (origin)
+            {
+                case "bundled": label = "随附元数据"; break;
+                case "network": label = "在线获取"; break;
+                case "cache": label = "本地缓存"; break;
+                case "cache; refresh unavailable": label = "本地缓存（暂不可刷新）"; break;
+                case "reconstructed": label = "由固定版本源码重建"; break;
+                case "simulator-from-source": label = "由固定仿真构建源码生成"; break;
+                default: return origin;
+            }
+            // Preserve the source identifier for diagnostic comparison.
+            return origin + " / " + label;
+        }
+
         public ParameterDescriptionText Present(ParameterDescriptionSnapshot snapshot, string name, bool chinese)
         {
             var record = snapshot?.Find(name);
@@ -402,7 +420,9 @@ namespace MissionPlanner.Utilities
             {
                 Description = desc, Units = record.Units,
                 Options = string.Join("\n", new[] { record.Range }.Concat(values).Concat(bits).Where(s => s.Length > 0)),
-                Source = snapshot.Context.Family + " " + snapshot.Context.Version + (snapshot.Partial ? " (offline subset)" : "") + " [" + snapshot.Origin + "]\n"
+                Source = snapshot.Context.Family + " " + snapshot.Context.Version
+                    + (snapshot.Partial ? (chinese ? "（离线摘录）" : " (offline subset)") : "")
+                    + " [" + DisplayOrigin(snapshot.Origin, chinese) + "]\n"
                     + snapshot.SourceUri + "\nSHA-256: " + snapshot.SourceSha256
             };
         }

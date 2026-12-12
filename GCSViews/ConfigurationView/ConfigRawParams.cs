@@ -200,6 +200,15 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             BUT_writePIDS_Click(null, null);
         }
 
+        // Only the label slots in a native file-dialog filter are display text.
+        private static string LocalizeParameterFileFilter(string filter)
+        {
+            var parts = filter.Split('|');
+            for (var i = 0; i + 1 < parts.Length; i += 2)
+                parts[i] = UiText.Translate(parts[i]);
+            return string.Join("|", parts);
+        }
+
         private void BUT_load_Click(object sender, EventArgs e)
         {
             using (var ofd = new OpenFileDialog
@@ -207,7 +216,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 AddExtension = true,
                 DefaultExt = ".param",
                 RestoreDirectory = true,
-                Filter = ParamFile.FileMask
+                Filter = LocalizeParameterFileFilter(ParamFile.FileMask)
             })
             {
                 var dr = ofd.ShowDialog();
@@ -304,7 +313,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 AddExtension = true,
                 DefaultExt = ".param",
                 RestoreDirectory = true,
-                Filter = "Param List|*.param;*.parm"
+                Filter = LocalizeParameterFileFilter("Param List|*.param;*.parm")
             })
             {
                 var dr = sfd.ShowDialog();
@@ -442,7 +451,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 AddExtension = true,
                 DefaultExt = ".param",
                 RestoreDirectory = true,
-                Filter = ParamFile.FileMask
+                Filter = LocalizeParameterFileFilter(ParamFile.FileMask)
             })
             {
                 var dr = ofd.ShowDialog();
