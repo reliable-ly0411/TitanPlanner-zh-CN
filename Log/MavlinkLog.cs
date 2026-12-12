@@ -29,7 +29,7 @@ namespace MissionPlanner.Log
 
         PointLatLngAlt homepos = new PointLatLngAlt();
 
-        string tlogfilemask = "Telemetry Log|*.tlog;*.tlog.*";
+        private static string TelemetryLogFilter => UiText.Translate("Telemetry Log") + "|*.tlog;*.tlog.*";
 
         public MavlinkLog()
         {
@@ -54,7 +54,7 @@ namespace MissionPlanner.Log
         {
             using (OpenFileDialog openFileDialog1 = new OpenFileDialog())
             {
-                openFileDialog1.Filter = tlogfilemask;
+                openFileDialog1.Filter = TelemetryLogFilter;
                 openFileDialog1.FilterIndex = 2;
                 openFileDialog1.RestoreDirectory = true;
                 openFileDialog1.Multiselect = true;
@@ -201,7 +201,7 @@ namespace MissionPlanner.Log
         {
             using (OpenFileDialog openFileDialog1 = new OpenFileDialog())
             {
-                openFileDialog1.Filter = UiText.Translate("Telemetry Log") + "|*.tlog;*.tlog.*";
+                openFileDialog1.Filter = TelemetryLogFilter;
                 openFileDialog1.FilterIndex = 2;
                 openFileDialog1.RestoreDirectory = true;
                 openFileDialog1.Multiselect = true;
@@ -289,7 +289,7 @@ namespace MissionPlanner.Log
                 {
                 } // incase dir doesnt exist
 
-                openFileDialog1.Filter = UiText.Translate("Telemetry Log") + "|*.tlog;*.tlog.*";
+                openFileDialog1.Filter = TelemetryLogFilter;
                 openFileDialog1.FilterIndex = 2;
                 openFileDialog1.RestoreDirectory = true;
                 openFileDialog1.Multiselect = false;
@@ -1030,7 +1030,7 @@ namespace MissionPlanner.Log
         {
             using (OpenFileDialog openFileDialog1 = new OpenFileDialog())
             {
-                openFileDialog1.Filter = UiText.Translate("Telemetry Log") + "|*.tlog;*.tlog.*";
+                openFileDialog1.Filter = TelemetryLogFilter;
                 openFileDialog1.FilterIndex = 2;
                 openFileDialog1.RestoreDirectory = true;
                 openFileDialog1.Multiselect = true;
@@ -1111,7 +1111,7 @@ namespace MissionPlanner.Log
         {
             using (OpenFileDialog openFileDialog1 = new OpenFileDialog())
             {
-                openFileDialog1.Filter = tlogfilemask;
+                openFileDialog1.Filter = TelemetryLogFilter;
                 openFileDialog1.FilterIndex = 2;
                 openFileDialog1.RestoreDirectory = true;
                 openFileDialog1.Multiselect = true;
@@ -1193,7 +1193,7 @@ namespace MissionPlanner.Log
         {
             using (OpenFileDialog openFileDialog1 = new OpenFileDialog())
             {
-                openFileDialog1.Filter = tlogfilemask;
+                openFileDialog1.Filter = TelemetryLogFilter;
                 openFileDialog1.FilterIndex = 2;
                 openFileDialog1.RestoreDirectory = true;
                 openFileDialog1.Multiselect = true;
@@ -1442,7 +1442,7 @@ namespace MissionPlanner.Log
         {
             using (OpenFileDialog openFileDialog1 = new OpenFileDialog())
             {
-                openFileDialog1.Filter = tlogfilemask;
+                openFileDialog1.Filter = TelemetryLogFilter;
                 openFileDialog1.FilterIndex = 2;
                 openFileDialog1.RestoreDirectory = true;
                 openFileDialog1.Multiselect = true;
