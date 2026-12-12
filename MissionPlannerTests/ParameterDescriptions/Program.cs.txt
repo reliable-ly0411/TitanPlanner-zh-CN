@@ -1189,6 +1189,27 @@ internal static class Program
               "initial longitude metadata cannot authorize latitude help");
     }
 
+    private static void CheckDataLinkTimeoutDescriptions(ParameterDescriptionStore store, ParameterDescriptionCatalog catalog)
+    {
+        var earlier = store.Bundled(Context("Copter", "4.5.6", "7ce11b41"));
+        var later = store.Bundled(Context("Plane", "4.7.0", "1511f271"));
+        const string name = "AFS_GCS_TIMEOUT";
+        var original = earlier.Find(name);
+        var current = later.Find(name);
+        Check(original.English == current.English + " " && original.Fingerprint != current.Fingerprint,
+            "the two source records retain their original whitespace and distinct fingerprints");
+        foreach (var release in new[] { earlier, later })
+        {
+            var plain = catalog.Present(release, name, false);
+            var translated = catalog.Present(release, name, true);
+            Check(translated.SearchText.Contains("数据链路持续中断") && plain.Description == release.Find(name).English &&
+                  translated.Units == "s" && plain.Options == translated.Options,
+                "data link timeout is searchable with the original English, units and choices");
+        }
+        Check(catalog.Chinese(later.Context, name, "Description", null, current.English, out bool review,
+            original.Fingerprint) == null && review, "identical reviewed wording cannot substitute the other record");
+    }
+
     private static void CheckAdvancedFailsafeDescriptions(ParameterDescriptionStore store, ParameterDescriptionCatalog catalog)
     {
         var plane = store.Bundled(Context("Plane", "4.7.3"));
@@ -5553,6 +5574,7 @@ internal static class Program
         CheckOsdScreenConfigurationDescriptions(bundled, catalog);
         CheckFenceAndRallyDescriptions(bundled, catalog);
         CheckSimulatedRuntimeDescriptions(bundled, catalog);
+        CheckDataLinkTimeoutDescriptions(bundled, catalog);
         CheckAdvancedFailsafeDescriptions(bundled, catalog);
         CheckRadioChannelMappingDescriptions(bundled, catalog);
         CheckCustomRotationDescriptions(bundled, catalog);
@@ -5731,40 +5753,40 @@ internal static class Program
             ["Plane-4.4.1"] = 3423,
             ["Plane-4.4.2"] = 3423,
             ["Plane-4.4.3"] = 3423,
-            ["Rover-4.7.1"] = 4946,
+            ["Rover-4.7.1"] = 4947,
             ["Sub-4.0.0"] = 32,
             ["Sub-4.0.1"] = 32,
             ["Sub-4.0.2"] = 32,
-            ["Copter-4.6.0"] = 4445,
-            ["Copter-4.6.1"] = 4450,
-            ["Copter-4.6.2"] = 4450,
-            ["Plane-4.6.0"] = 4548,
-            ["Plane-4.6.1"] = 4555,
-            ["Plane-4.6.2"] = 4563,
-            ["Rover-4.6.0"] = 4265,
-            ["Rover-4.6.1"] = 4265,
-            ["Rover-4.6.2"] = 4261,
+            ["Copter-4.6.0"] = 4446,
+            ["Copter-4.6.1"] = 4451,
+            ["Copter-4.6.2"] = 4451,
+            ["Plane-4.6.0"] = 4549,
+            ["Plane-4.6.1"] = 4556,
+            ["Plane-4.6.2"] = 4564,
+            ["Rover-4.6.0"] = 4266,
+            ["Rover-4.6.1"] = 4266,
+            ["Rover-4.6.2"] = 4262,
             ["Tracker-4.6.0"] = 2454,
             ["Tracker-4.6.1"] = 2454,
             ["Tracker-4.6.2"] = 2454,
-            ["Copter-4.5.0"] = 4099,
-            ["Copter-4.5.1"] = 4105,
-            ["Copter-4.5.2"] = 4108,
-            ["Copter-4.5.3"] = 4109,
-            ["Copter-4.5.4"] = 4109,
-            ["Copter-4.5.5"] = 4175,
-            ["Plane-4.5.0"] = 4196,
-            ["Plane-4.5.1"] = 4203,
-            ["Plane-4.5.2"] = 4206,
-            ["Plane-4.5.3"] = 4206,
-            ["Plane-4.5.4"] = 4206,
-            ["Plane-4.5.5"] = 4272,
-            ["Rover-4.5.0"] = 3915,
-            ["Rover-4.5.1"] = 3921,
-            ["Rover-4.5.2"] = 3924,
-            ["Rover-4.5.3"] = 3925,
-            ["Rover-4.5.4"] = 3925,
-            ["Rover-4.5.5"] = 3991,
+            ["Copter-4.5.0"] = 4100,
+            ["Copter-4.5.1"] = 4106,
+            ["Copter-4.5.2"] = 4109,
+            ["Copter-4.5.3"] = 4110,
+            ["Copter-4.5.4"] = 4110,
+            ["Copter-4.5.5"] = 4176,
+            ["Plane-4.5.0"] = 4197,
+            ["Plane-4.5.1"] = 4204,
+            ["Plane-4.5.2"] = 4207,
+            ["Plane-4.5.3"] = 4207,
+            ["Plane-4.5.4"] = 4207,
+            ["Plane-4.5.5"] = 4273,
+            ["Rover-4.5.0"] = 3916,
+            ["Rover-4.5.1"] = 3922,
+            ["Rover-4.5.2"] = 3925,
+            ["Rover-4.5.3"] = 3926,
+            ["Rover-4.5.4"] = 3926,
+            ["Rover-4.5.5"] = 3992,
             ["Sub-4.5.1"] = 2890,
             ["Sub-4.5.3"] = 2890,
             ["Tracker-4.5.0"] = 2241,
@@ -5773,14 +5795,14 @@ internal static class Program
             ["Tracker-4.5.3"] = 2241,
             ["Tracker-4.5.4"] = 2241,
             ["Tracker-4.5.5"] = 2241,
-            ["Copter-4.7.0"] = 5170,
-            ["Plane-4.7.0"] = 5242,
-            ["Rover-4.7.0"] = 4949,
+            ["Copter-4.7.0"] = 5171,
+            ["Plane-4.7.0"] = 5243,
+            ["Rover-4.7.0"] = 4950,
             ["Sub-4.7.0"] = 4892,
             ["Tracker-4.7.0"] = 3117,
-            ["Copter-4.5.6"] = 4174,
-            ["Plane-4.5.6"] = 4271,
-            ["Rover-4.5.6"] = 3990,
+            ["Copter-4.5.6"] = 4175,
+            ["Plane-4.5.6"] = 4272,
+            ["Rover-4.5.6"] = 3991,
             ["Tracker-4.5.6"] = 2241,
             ["Copter-4.5.7"] = 4232,
             ["Copter-4.6.3"] = 4507,
