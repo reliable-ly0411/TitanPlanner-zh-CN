@@ -110,6 +110,126 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void LoggerOperationsAndSoftwareNamesRequireTheExactDisplayRule()
+        {
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040703ffu, CopterHash);
+                    foreach (var operation in new[] { "write", "close", "disk_space_avail", "fsync" })
+                    {
+                        replay.Status($"AP_Logger: stuck thread ({operation})", MAV_SEVERITY.CRITICAL);
+                        Assert.AreEqual($"AP_Logger：I/O 线程卡住（{operation}）", speaker.Accepted[speaker.Accepted.Count - 1]);
+                    }
+                    replay.Status("AP_Logger: stuck thread (unlink)", MAV_SEVERITY.CRITICAL);
+                    replay.Status("AP_Logger: stuck thread (write)", MAV_SEVERITY.WARNING);
+                    replay.Status("AP_Logger: stuck thread (write)", MAV_SEVERITY.CRITICAL, component: 42);
+                    CollectionAssert.AreEqual(new[]
+                    {
+                        "AP_Logger: stuck thread (unlink)", "AP_Logger: stuck thread (write)", "AP_Logger: stuck thread (write)",
+                    }, speaker.Accepted.GetRange(4, 3));
+                    Assert.AreEqual(7, speaker.Accepted.Count);
+                }
+                speaker.Accepted.Clear();
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.SUBMARINE, 0x040702ffu, "fb773567");
+                    Settings.Instance["severity"] = "7";
+                    replay.Status("Lua: Running /APM/scripts/test.lua", MAV_SEVERITY.DEBUG);
+                    replay.Status("Lua: Running /APM/scripts/../test.lua", MAV_SEVERITY.DEBUG);
+                    replay.Status("Lua: Running @ROMFS/scripts/test.lua", MAV_SEVERITY.DEBUG);
+                    CollectionAssert.AreEqual(new[]
+                    {
+                        "Lua：正在运行 /APM/scripts/test.lua", "Lua: Running /APM/scripts/../test.lua",
+                        "Lua：正在运行 @ROMFS/scripts/test.lua",
+                    }, speaker.Accepted);
+                }
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void StartupSpeechKeepsItsOwnFrameNameAndVehicle()
+        {
+            const string frame = "QuadPlane initialised, Frame: QUAD/X";
+            WithSpeech(speaker =>
+            {
+                Settings.Instance["severity"] = "6";
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.FIXED_WING, 0x040703ffu, CopterHash);
+                    replay.Status(frame, MAV_SEVERITY.INFO);
+                    replay.Status(frame + "_other", MAV_SEVERITY.INFO);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040703ffu, CopterHash);
+                    replay.Status(frame, MAV_SEVERITY.INFO);
+                }
+                CollectionAssert.AreEqual(new[] { "QuadPlane 已初始化，机架：四旋翼/X", frame + "_other", frame },
+                    speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void SoftwareDiagnosticsKeepBuildLevelAndCompleteBody()
+        {
+            const string error = "Scripting: failed to start";
+            const string directory = "Failed to create log directory logs : No space left on device";
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040702ffu, "fb773567");
+                    replay.Status(error, MAV_SEVERITY.ERROR);
+                    replay.Status("Lua: Unable to allocate a heap", MAV_SEVERITY.CRITICAL);
+                    replay.Status(directory.Substring(0, 50), id: 31);
+                    CollectionAssert.AreEqual(new[] { "脚本：启动失败", "Lua：无法分配堆内存" }, speaker.Accepted);
+                    replay.Status(directory.Substring(50), id: 31, chunkSequence: 1);
+                    Assert.AreEqual("无法创建日志目录 logs：设备空间不足", speaker.Accepted[2]);
+                    Assert.AreEqual(directory, replay.Receiver.MAV.cs.messages[2].message);
+                    replay.Status(error);
+                    replay.Status(error + "!", MAV_SEVERITY.ERROR);
+                    replay.Status(error, MAV_SEVERITY.ERROR, component: 2);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040702ffu, "fb773568");
+                    replay.Status(error, MAV_SEVERITY.ERROR);
+                }
+                CollectionAssert.AreEqual(new[] { error, error + "!", error, error }, speaker.Accepted.GetRange(3, 4));
+                Assert.AreEqual(7, speaker.Accepted.Count);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void DiagnosticNoticeInfoAndDebugRequireTheirOwnThreshold()
+        {
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040703ffu, CopterHash);
+                    foreach (var threshold in new[] { 4, 5, 6, 7 })
+                    {
+                        speaker.Accepted.Clear();
+                        Settings.Instance["severity"] = threshold.ToString(CultureInfo.InvariantCulture);
+                        replay.Status("Saved crash_dump.bin", MAV_SEVERITY.NOTICE);
+                        replay.Status("FlowCal: Started", MAV_SEVERITY.INFO);
+                        replay.Status("Lua: No scripts to run", MAV_SEVERITY.DEBUG);
+                        var expected = new[] { "已保存 crash_dump.bin", "光流校准：已开始", "Lua：没有可运行的脚本" };
+                        CollectionAssert.AreEqual(new List<string>(expected).GetRange(0, threshold - 4),
+                            speaker.Accepted);
+                    }
+                }
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void HudExpiryAllowsTheSameWarningToBeReadWhenImmediateSpeechWasBusy()
         {
             const string raw = "Synthetic sensor warning";
@@ -1344,7 +1464,8 @@ namespace MissionPlannerTests.Utilities
                     replay.Status(buffers, MAV_SEVERITY.INFO);
                     replay.Status(logger, MAV_SEVERITY.CRITICAL);
                 }
-                CollectionAssert.AreEqual(new[] { logger, otherOperation, wrongAddress, wrongPort, buffers, logger },
+                CollectionAssert.AreEqual(new[] { logger, otherOperation, wrongAddress, wrongPort, buffers,
+                    "AP_Logger：I/O 线程卡住（write）" },
                     speaker.Accepted.ToArray());
             });
         }

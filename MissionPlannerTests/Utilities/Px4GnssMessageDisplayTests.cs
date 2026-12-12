@@ -2378,7 +2378,7 @@ namespace MissionPlannerTests.Utilities
                 ("GCS connection regained\t", MAV_SEVERITY.INFO, "地面站连接已恢复"),
             }, expectedSpeech: new[]
             {
-                "预检失败：未连接到地面站", "与地面站的连接已断开", "GCS connection regained\t",
+                "预检失败：未连接到地面站", "与地面站的连接已断开", "地面站连接已恢复",
             });
 
         [TestMethod]
@@ -2391,8 +2391,117 @@ namespace MissionPlannerTests.Utilities
                 ("Onboard controller regained\t", MAV_SEVERITY.INFO, "机载控制器连接已恢复"),
                 ("High latency data link lost\t", MAV_SEVERITY.CRITICAL, "高延迟数据链路已断开"),
             };
-            AssertPx4ReplayNotices(notices, expectedSpeech: new[] { notices[0].Chinese, notices[1].Raw, notices[2].Chinese },
+            AssertPx4ReplayNotices(notices, expectedSpeech: notices.Select(n => n.Chinese).ToArray(),
                 sharedHealth: true);
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void Px4EstimatorReceiverAndLinkSpeechKeepExactWireScopes()
+        {
+            var speaker = new SpeechQueue();
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var previousSettings = Settings.config;
+            try
+            {
+                MAVLinkInterface.Speech = speaker;
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                Settings.Instance["speechenable"] = "True";
+                foreach (var (version, hash) in ModernPx4SpeechBuilds)
+                using (var replay = new Replay())
+                {
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove(vehicle: MAV_TYPE.QUADROTOR, version: version, hash: BitConverter.GetBytes(hash));
+                    Settings.Instance["severity"] = "4";
+                    speaker.Accepted.Clear();
+                    replay.Status("GCS connection regained\t", MAV_SEVERITY.INFO, 1);
+                    Assert.AreEqual(0, speaker.Accepted.Count);
+                    ushort id = 2;
+                    void Check(string raw, MAV_SEVERITY level, string chinese)
+                    {
+                        int before = speaker.Accepted.Count;
+                        replay.CompleteStatusText(raw, level, id++);
+                        Assert.AreEqual(before + 1, speaker.Accepted.Count);
+                        Assert.AreEqual(chinese ?? raw, speaker.Accepted.Last(), $"{version:X8}: {raw}");
+                        Assert.AreEqual(raw, replay.Receiver.MAV.cs.messages.Last().message);
+                    }
+
+                    const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+                    Check("[lpe] GPS timeout ", critical, "[lpe] GPS数据超时");
+                    Check("[lpe] GPS timeout", critical, null);
+                    Check("[lpe] GPS timeout ", MAV_SEVERITY.WARNING, null);
+                    Check("[lpe] baro fault, r  1.25 m, beta  2.50", critical, "[lpe] 气压计故障：残差 r  1.25 m，beta  2.50");
+                    Check("[lpe] baro fault, r 1.25 m, beta  2.50", critical, null);
+                    Check("Septentrio: Device paths must be different", critical,
+                        version >= 0x010f0000 ? "Septentrio：设备路径必须不同" : null);
+                    Check("Septentrio: Baud rate 115200 is unsupported, falling back to default 230400", critical, null);
+                    Check("MAVLink signing: blank key rejected", critical,
+                        version == 0x011200ff ? "MAVLink 签名：空密钥被拒绝" : null);
+                    Check("MAVLink signing: SETUP_SIGNING for 1/2 not forwarded", MAV_SEVERITY.WARNING,
+                        version == 0x011200ff ? "MAVLink 签名：发往 1/2 的 SETUP_SIGNING 未转发" : null);
+                    Check("MAVLink signing: SETUP_SIGNING for 256/2 not forwarded", MAV_SEVERITY.WARNING, null);
+                    Settings.Instance["severity"] = "6";
+                    Check("GCS connection regained\t", MAV_SEVERITY.INFO, "地面站连接已恢复");
+                    Check("GCS connection regained", MAV_SEVERITY.INFO, null);
+                    Check("OpenDroneID system regained\t", MAV_SEVERITY.INFO,
+                        version < 0x01100000 ? "OpenDroneID 系统连接已恢复" : null);
+                    Check("Remote ID system regained\t", MAV_SEVERITY.INFO,
+                        version >= 0x01100000 ? "Remote ID 系统连接已恢复" : null);
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                Settings.config = previousSettings;
+            }
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
+        public void Px4LinkDeviceSpeechRequiresStockPathOrExactNodeRange()
+        {
+            const string device = "Enable transmitting with IRIDIUM mavlink on device /dev/iridium\t";
+            const string disabled = "Disable transmitting with IRIDIUM mavlink on device /dev/iridium\t";
+            const string node = "CAN node 105 blocked by MAV camera (reassign ID)\t";
+            var speaker = new SpeechQueue();
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var previousSettings = Settings.config;
+            try
+            {
+                MAVLinkInterface.Speech = speaker;
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                Settings.Instance["speechenable"] = "True";
+                Settings.Instance["severity"] = "6";
+                foreach (var (version, hash) in ModernPx4SpeechBuilds)
+                using (var replay = new Replay())
+                {
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove(vehicle: MAV_TYPE.QUADROTOR, version: version, hash: BitConverter.GetBytes(hash));
+                    speaker.Accepted.Clear();
+                    replay.Status(device.Substring(0, 50), MAV_SEVERITY.INFO, 1);
+                    Assert.AreEqual(0, speaker.Accepted.Count);
+                    replay.Status(device.Substring(50), MAV_SEVERITY.INFO, 1, sequence: 1);
+                    replay.CompleteStatusText(disabled, MAV_SEVERITY.INFO, 2);
+                    var other = device.Replace("/dev/iridium", "/dev/ttyS2");
+                    replay.CompleteStatusText(other, MAV_SEVERITY.INFO, 3);
+                    replay.CompleteStatusText(device, MAV_SEVERITY.WARNING, 4);
+                    replay.CompleteStatusText(node, MAV_SEVERITY.WARNING, 5);
+                    replay.CompleteStatusText(node.Replace("105", "106"), MAV_SEVERITY.WARNING, 6);
+                    CollectionAssert.AreEqual(new[]
+                    {
+                        "设备 /dev/iridium 的 IRIDIUM MAVLink 发送已启用", "设备 /dev/iridium 的 IRIDIUM MAVLink 发送已停用",
+                        other, device, version == 0x011200ff ? "CAN 节点 105 与 MAVLink 相机编号冲突，请重新分配编号" : node,
+                        node.Replace("105", "106"),
+                    }, speaker.Accepted);
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                Settings.config = previousSettings;
+            }
         }
 
         [TestMethod]
@@ -2631,14 +2740,16 @@ namespace MissionPlannerTests.Utilities
         {
             const string stream = "Septentrio: Logging stream should be different from main stream";
             const string baud = "Septentrio: Baud rate -2147483648 is unsupported, falling back to default 230400";
-            AssertPx4ReplayNotices(new (string Raw, MAV_SEVERITY Level, string Chinese)[]
+            var notices = new (string Raw, MAV_SEVERITY Level, string Chinese)[]
             {
                 ("Septentrio: Device paths must be different", MAV_SEVERITY.CRITICAL, "Septentrio：设备路径必须不同"),
                 (stream, MAV_SEVERITY.WARNING, "Septentrio：日志数据流应与主数据流分开"),
                 ("Septentrio: Failed to configure receiver internal logging", MAV_SEVERITY.WARNING,
                     "Septentrio：配置接收机内部日志失败"),
                 (baud, MAV_SEVERITY.CRITICAL, "Septentrio：不支持波特率 -2147483648，改用默认值 230400"),
-            }, nonReplayType: MAV_TYPE.FIXED_WING);
+            };
+            AssertPx4ReplayNotices(notices, nonReplayType: MAV_TYPE.FIXED_WING,
+                expectedSpeech: notices.Select(n => n.Chinese).ToArray());
 
             using (var replay = new Replay())
             {
