@@ -38,6 +38,7 @@ namespace MissionPlanner
         {
             internal readonly MessageDisplayContext Messages = new MessageDisplayContext();
             internal readonly FirmwareSpeechSourceProof Sources = new FirmwareSpeechSourceProof();
+            internal readonly SpeechStatusTextAssembler Assembler = new SpeechStatusTextAssembler();
         }
 
         public string MessagesDisplaySuffix(List<(DateTime time, string message, byte severity)> source,
@@ -5582,6 +5583,14 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                     if (debugmavlink)
                         DebugPacket(message);
 
+                    // Seek replaces the playback context, not the live connection.
+                    // Neither source proof nor partial speech text crosses that boundary.
+                    if (fromLogPlayback && playbackDisplayGeneration != null)
+                    {
+                        speechProofGeneration = playbackDisplayGeneration.Sources;
+                        speechAssemblerGeneration = playbackDisplayGeneration.Assembler;
+                    }
+
                     bool displayPrimary = compid == 1 &&
                         ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay));
                     if (displayPrimary && (msgid == (uint)MAVLINK_MSG_ID.HEARTBEAT ||
@@ -5593,7 +5602,6 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                         if (fromLogPlayback && playbackDisplayGeneration != null &&
                             ReferenceEquals(playbackDisplayGeneration, Volatile.Read(ref playbackStatusTextDisplay)))
                         {
-                            playbackDisplayGeneration.Sources.Observe(sysid, compid, message);
                             playbackDisplayGeneration.Messages.Observe(rows, message);
                         }
                     }
@@ -5715,6 +5723,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
             var hudState = MAVlist[sysid, compid].cs;
             var messages = hudState.messages;
             bool enhancedChineseSpeech = MissionPlanner.ArduPilot.Common.UseEnhancedSpeech;
+            var voiceDisplay = fromLogPlayback ? playbackDisplay?.Messages : displayGeneration;
             Func<string> reviewedSuffix = null;
             Func<string> displayOnlySuffix = null;
             if (enhancedChineseSpeech && displayPrimary && verifiedCompleteMessage)
@@ -5798,7 +5807,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 }
                 if (voiceSuffix == null && verifiedCompleteMessage && displayPrimary && sourcePacket != null)
                 {
-                    var healthSpeech = displayGeneration.TranslatePx4HealthSpeech(messages, sourceText, logdata);
+                    var healthSpeech = voiceDisplay?.TranslatePx4HealthSpeech(messages, sourceText, logdata);
                     if (healthSpeech != null)
                         voiceSuffix = VerifiedSuffix(healthSpeech);
                 }
@@ -5806,10 +5815,12 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 {
                     if (!MissionPlanner.ArduPilot.Common.UseEnhancedSpeech ||
                         !ReferenceEquals(messages, hudState.messages) ||
-                        !ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay))) return null;
+                        !ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay)) ||
+                        (fromLogPlayback && !ReferenceEquals(playbackDisplay,
+                            Volatile.Read(ref playbackStatusTextDisplay)))) return null;
                     if (displayPrimary && sourcePacket != null)
                     {
-                        var displayTranslation = displayGeneration.VoiceSuffix(messages, row);
+                        var displayTranslation = voiceDisplay?.VoiceSuffix(messages, row);
                         if (!string.IsNullOrEmpty(displayTranslation)) return displayTranslation;
                     }
                     return sysid == sysidcurrent ? voiceSuffix?.Invoke() : null;

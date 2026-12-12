@@ -1411,7 +1411,9 @@ namespace MissionPlanner
             if (raw == previous) return previous;
             if (raw.StartsWith("PX4v2 ") || raw.StartsWith("PreArm:"))
                 return previous;
-            if (raw.Length == 0) return previous;
+            // Mission Planner's HUD poll forgets the previous text on expiry.
+            // Reset that memory without queuing a blank prompt.
+            if (raw.Length == 0) return raw;
             if (alert != null) return alert.Speak(speaker, raw) ? raw : previous;
             speaker.SpeakAsync(raw);
             return raw;

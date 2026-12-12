@@ -110,6 +110,75 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void HudExpiryAllowsTheSameWarningToBeReadWhenImmediateSpeechWasBusy()
+        {
+            const string raw = "Synthetic sensor warning";
+            WithSpeech(speaker =>
+            {
+                var hudPoll = typeof(CurrentState).GetMethod("SpeakHighMessageIfChanged",
+                    BindingFlags.Instance | BindingFlags.NonPublic);
+                var hudTime = typeof(CurrentState).GetField("_messageHighTime",
+                    BindingFlags.Instance | BindingFlags.NonPublic);
+
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040703ffu, CopterHash);
+                    var state = replay.Receiver.MAV.cs;
+                    string Poll(string previous) => (string)hudPoll.Invoke(state, new object[] { speaker, previous });
+                    replay.Status(raw);
+                    var previous = Poll("");
+                    Assert.AreEqual(raw, previous);
+                    CollectionAssert.AreEqual(new[] { raw }, speaker.Accepted.ToArray());
+
+                    hudTime.SetValue(state, DateTime.Now.AddSeconds(-11));
+                    Assert.AreEqual("", state.messageHigh);
+                    previous = Poll(previous);
+                    Assert.AreEqual("", previous);
+                    CollectionAssert.AreEqual(new[] { raw }, speaker.Accepted.ToArray());
+
+                    speaker.IsReady = false;
+                    replay.Status(raw);
+                    CollectionAssert.AreEqual(new[] { raw }, speaker.Accepted.ToArray());
+                    speaker.IsReady = true;
+                    Assert.AreEqual(raw, Poll(previous));
+                    Assert.AreEqual(raw, Poll(raw));
+                    CollectionAssert.AreEqual(new[] { raw, raw }, speaker.Accepted.ToArray());
+                }
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void ReplaySeekKeepsSpeechInTheCurrentLogSegment()
+        {
+            const string diagnostic = "RangeFinder: Temperature alert";
+            const string translated = "测距仪：温度告警";
+            var oldHead = new string('X', 50);
+            const string laterSuffix = "unrelated sensor diagnostic";
+
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040603ffu, "92b0cd78");
+                    replay.Status(diagnostic);
+                    replay.Status(oldHead, id: 70);
+                    CollectionAssert.AreEqual(new[] { translated }, speaker.Accepted.ToArray());
+
+                    replay.Receiver.SeekLogPlayback(0);
+                    replay.Status(laterSuffix, id: 70, chunkSequence: 1);
+                    replay.Status(diagnostic);
+                    CollectionAssert.AreEqual(new[] { translated, diagnostic }, speaker.Accepted.ToArray());
+
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040603ffu, "92b0cd78");
+                    replay.Status(diagnostic);
+                    Assert.AreEqual(translated, speaker.Accepted[speaker.Accepted.Count - 1]);
+                }
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void ReviewedLinkAlertsShareQueueWhileHudAndMessagesRetainTheirOwnText()
         {
             WithSpeech(speaker =>
