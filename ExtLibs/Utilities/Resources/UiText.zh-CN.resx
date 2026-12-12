@@ -429,6 +429,14 @@
     <value>）。是否连接？</value>
     <comment>"). Would you like to connect to it?"</comment>
   </data>
+  <data name="bb39a63dac1169da4d00df7e16d6351de4a1bab92e617faeb16ae69b74de4322" xml:space="preserve">
+    <value>飞控日志文件</value>
+    <comment>"*.log;*.bin"</comment>
+  </data>
+  <data name="de773c922f2cbbb9849863b8a07f2d894e8485df70e82ab7305c78421685b5aa" xml:space="preserve">
+    <value>遥测日志文件</value>
+    <comment>"*.tlog"</comment>
+  </data>
   <data name="9dec0067b9c4038d2d7a7f17d0a41d0805944616e7e70ccd1dd1d5f398f100f2" xml:space="preserve">
     <value>*注意* 请点击上方的连接按钮</value>
     <comment>"*NOTE* Please click connect above"</comment>
@@ -8465,6 +8473,10 @@ Ctrl+O 从文件加载</value>
     <value>仅执行一次</value>
     <comment>"Do Only Once"</comment>
   </data>
+  <data name="0f1d13a6825e0b3da459b4bb8645a0bb76c5265018ad6147c5171a378703c9e9" xml:space="preserve">
+    <value>确定要删除这 {0} 个日志吗？</value>
+    <comment>"Do you really want to delete {0} logs?"</comment>
+  </data>
   <data name="2f8b63b41f78c387d59cb4aa7645e34a9be0457418a72cf3e3228527191f855c" xml:space="preserve">
     <value>是否禁用前三个罗盘中的某个？</value>
     <comment>"Do you want to disable any of the first 3 compasses?"</comment>
@@ -9891,6 +9903,11 @@ Ctrl+O 从文件加载</value>
     <value>获取参数信息失败</value>
     <comment>"Error getting Parameter Information"</comment>
   </data>
+  <data name="950c94b6667cb833d2816ad1eaef9f8962adc61c56904219ba4f5f00390c6af6" xml:space="preserve">
+    <value>删除日志 {0} 失败。
+{1}</value>
+    <comment>"Error has been occured when trying to delete {0}\r\n{1}"</comment>
+  </data>
   <data name="f754e3c3be73e74a60b59024abbac84a995d46075287df478d296c2bca2df598" xml:space="preserve">
     <value>加载 STL 失败： </value>
     <comment>"Error loading STL: "</comment>
@@ -10301,6 +10318,38 @@ Ctrl+O 从文件加载</value>
   <data name="d8173d7eedf653d56cf538efebcf574e5db6999e79faaffb0d41ab8596c24a42" xml:space="preserve">
     <value>创建目录失败</value>
     <comment>"Failed to create directory"</comment>
+  </data>
+  <data name="5c878fee729110b987a709168f21a4b3d3ca6f9d154f57d57a6decf179d7fe49" xml:space="preserve">
+    <value>无法创建日志目录 logs：磁盘配额已用尽</value>
+    <comment>"Failed to create log directory logs : Disk quota exceeded"</comment>
+  </data>
+  <data name="eef4525f926d5d3950f81f213729a0e21868b2fb7efef8e996e4a024b3edb1bd" xml:space="preserve">
+    <value>无法创建日志目录 logs：输入/输出错误</value>
+    <comment>"Failed to create log directory logs : Input/output error"</comment>
+  </data>
+  <data name="478cb847a76047d5b5ff50ed96edd1164314b1bba59959756d9f83b489113e17" xml:space="preserve">
+    <value>无法创建日志目录 logs：设备空间不足</value>
+    <comment>"Failed to create log directory logs : No space left on device"</comment>
+  </data>
+  <data name="f300b81612237b9816e50093c2e20b1ed50ea710809dbd1c678359741017e3a4" xml:space="preserve">
+    <value>无法创建日志目录 logs：路径中包含非目录项</value>
+    <comment>"Failed to create log directory logs : Not a directory"</comment>
+  </data>
+  <data name="c807d86d4a3834c168107545fd191bf08af7e3553aa9ca2a203e3008a963f062" xml:space="preserve">
+    <value>无法创建日志目录 logs：操作不被允许</value>
+    <comment>"Failed to create log directory logs : Operation not permitted"</comment>
+  </data>
+  <data name="6d9ce024f9839f2eb115941739f8fa1eacb0ee3d7972bd0bdf3192a52116e2c9" xml:space="preserve">
+    <value>无法创建日志目录 logs：权限不足</value>
+    <comment>"Failed to create log directory logs : Permission denied"</comment>
+  </data>
+  <data name="33524a544118995f9c02936429c9093b67d20b91262e21264cc8e39886b389b0" xml:space="preserve">
+    <value>无法创建日志目录 logs：文件系统为只读</value>
+    <comment>"Failed to create log directory logs : Read-only file system"</comment>
+  </data>
+  <data name="e7e38f82f0af19e26067055e5fc858e35f261acd446d167e4c2bae598f131fa1" xml:space="preserve">
+    <value>无法创建日志目录 logs：目录链接数过多</value>
+    <comment>"Failed to create log directory logs : Too many links"</comment>
   </data>
   <data name="4be7167b42f243bb41fbd7e329520a534cdc865424d7ae3f3df4bdafd57123f2" xml:space="preserve">
     <value>删除文件失败</value>
@@ -12736,6 +12785,10 @@ Ctrl+O 从文件加载</value>
   <data name="c1d4c71a98397e299f8f4a4eea3342b4160ad6172b192b730e4b26e20bc84190" xml:space="preserve">
     <value>绘制此项</value>
     <comment>"Graph This"</comment>
+  </data>
+  <data name="1638886326cfb5c7c801e643ce5d071999017e2f49d4b7f44fdaac7ff5ad144f" xml:space="preserve">
+    <value>正在绘制 {0} - {1}</value>
+    <comment>"Graphing {0} - {1}"</comment>
   </data>
   <data name="d486dfbd5fb578340bccbdd0a662527eab38550648d5f44517e5ac71b8824703" xml:space="preserve">
     <value>绿色</value>
@@ -16376,6 +16429,14 @@ Ctrl+O 从文件加载</value>
     <value>日志恢复完成，已擦除 {0} 个块</value>
     <comment>"Log recovery complete, erased {0} blocks"</comment>
   </data>
+  <data name="7aec47cf44c115e836b972a0ab130835bd40eb18a2ef4b334453ac010268095f" xml:space="preserve">
+    <value>日志行导航</value>
+    <comment>"Log row navigation"</comment>
+  </data>
+  <data name="da6d1bb4cd503ddc020ae88a30bbcfe71458b091ab10af47c3efd96be4ad5b69" xml:space="preserve">
+    <value>日志总行数：{0}；当前可见首行：{1}</value>
+    <comment>"Log rows: {0}; logical first row: {1}"</comment>
+  </data>
   <data name="4db6c9f0f859e8a74feeae02988614da36128aeeb65f2846c44369abc9bf0be0" xml:space="preserve">
     <value>日志分析器</value>
     <comment>"LogAnalyzer"</comment>
@@ -16383,6 +16444,10 @@ Ctrl+O 从文件加载</value>
   <data name="f49b904654ba77d4333c8fe998cfeb8f919a0b5ab2b1d45dfa88205963ca6391" xml:space="preserve">
     <value>日志索引</value>
     <comment>"LogIndex"</comment>
+  </data>
+  <data name="10503f519188fc1f24c1e0054b4248809953b2508a7f80e97b63ab874a8531f5" xml:space="preserve">
+    <value>正在将 @SYS/crash_dump.bin 写入日志</value>
+    <comment>"Logging @SYS/crash_dump.bin"</comment>
   </data>
   <data name="9d6322c1f4d9d3f38aed8bfbe0b2bcadf66ad82c008476fa62541fa069138e94" xml:space="preserve">
     <value>登录</value>
@@ -16536,9 +16601,17 @@ Ctrl+O 从文件加载</value>
     <value>Lua：无法分配 Lua 状态</value>
     <comment>"Lua: Couldn't allocate a lua state"</comment>
   </data>
+  <data name="4380fa282e64739acf639b854653d0f3f0f2690d0f94e577c4549dbfd983ed5f" xml:space="preserve">
+    <value>Lua：内存不足，无法加载 {0}</value>
+    <comment>"Lua: Insufficent memory loading {0}"</comment>
+  </data>
   <data name="260d869eac72b8ff104e3d734fcb2794519dea3c6243cca889949b17f4f23a4a" xml:space="preserve">
     <value>Lua：没有可运行的脚本</value>
     <comment>"Lua: No scripts to run"</comment>
+  </data>
+  <data name="2635ae324e5d2be4bfdf1d0574c4f67b1e1624b916d39ff032466f95ff2034d1" xml:space="preserve">
+    <value>Lua：SCR_HEAP_SIZE 需求超过 {0}</value>
+    <comment>"Lua: Required SCR_HEAP_SIZE over {0}"</comment>
   </data>
   <data name="83b9e74e7086f251c1d0e970ac43a483d927d78afd9a0331d3c766446f305816" xml:space="preserve">
     <value>Lua：状态占用内存：{0}</value>
@@ -16547,6 +16620,70 @@ Ctrl+O 从文件加载</value>
   <data name="65acdf8e8d54bd5e09ae93a89c3fd73cd85bfec5865d667304f2be238360bd1f" xml:space="preserve">
     <value>Lua：无法分配堆内存</value>
     <comment>"Lua: Unable to allocate a heap"</comment>
+  </data>
+  <data name="ab34e11a1c1e60264ba4a5db4d5703d5468ff75fdf8de8bbaa18332cda1f141e" xml:space="preserve">
+    <value>Lua：无法加载文件，打开 {0} 失败（内存不足）</value>
+    <comment>"Lua: Unable to load the file: cannot open {0}: Cannot allocate memory"</comment>
+  </data>
+  <data name="c9588ac74f2fdde126bf28f1a7f2711ac2156f19eb27dd482c2a6a461c5d9d72" xml:space="preserve">
+    <value>Lua：无法加载文件，打开 {0} 失败（输入／输出错误）</value>
+    <comment>"Lua: Unable to load the file: cannot open {0}: Input/output error"</comment>
+  </data>
+  <data name="f391353f3e5f610be593dc1c8ae97704f8a99d1524c53511d0ad2972aa9b9ba1" xml:space="preserve">
+    <value>Lua：无法加载文件，打开 {0} 失败（系统调用被中断）</value>
+    <comment>"Lua: Unable to load the file: cannot open {0}: Interrupted system call"</comment>
+  </data>
+  <data name="bfd639bb56589ccfaaf72de790f043d3106919492c20df132866fd90f240eb3b" xml:space="preserve">
+    <value>Lua：无法加载文件，打开 {0} 失败（文件或目录不存在）</value>
+    <comment>"Lua: Unable to load the file: cannot open {0}: No such file or directory"</comment>
+  </data>
+  <data name="81a282c3d90e96e499565f336c1fffb24d4fcf08c156946185761e332344dce9" xml:space="preserve">
+    <value>Lua：无法加载文件，打开 {0} 失败（权限不足）</value>
+    <comment>"Lua: Unable to load the file: cannot open {0}: Permission denied"</comment>
+  </data>
+  <data name="83f341bf14cceafd420e47906a777746a89e4f4855b1ff665543190dcbc7db66" xml:space="preserve">
+    <value>Lua：无法加载文件，打开 {0} 失败（符号链接层级过多）</value>
+    <comment>"Lua: Unable to load the file: cannot open {0}: Too many levels of symbolic links"</comment>
+  </data>
+  <data name="e6d2380d6cc29c009fd605c06fbcbf1f16816d7867829c93625ff8506f1555f9" xml:space="preserve">
+    <value>Lua：无法加载文件，打开 {0} 失败（当前进程打开的文件过多）</value>
+    <comment>"Lua: Unable to load the file: cannot open {0}: Too many open files"</comment>
+  </data>
+  <data name="561c7a80766a1d3ab73772590dc5bc5e665f27cccd5bc100579cd639184dd678" xml:space="preserve">
+    <value>Lua：无法加载文件，打开 {0} 失败（系统打开的文件过多）</value>
+    <comment>"Lua: Unable to load the file: cannot open {0}: Too many open files in system"</comment>
+  </data>
+  <data name="e4d2e82182ff1604fb93635b5f15fe9b7a02c85f5d51025936af38252544e642" xml:space="preserve">
+    <value>Lua：无法加载文件，读取 {0} 失败（输入／输出错误）</value>
+    <comment>"Lua: Unable to load the file: cannot read {0}: Input/output error"</comment>
+  </data>
+  <data name="7c58f9bf89e507f7b2845c47b9af2224ae19ee003bbda06859fd8b5127fd7d86" xml:space="preserve">
+    <value>Lua：无法加载文件，读取 {0} 失败（系统调用被中断）</value>
+    <comment>"Lua: Unable to load the file: cannot read {0}: Interrupted system call"</comment>
+  </data>
+  <data name="9476e366c6189014fafbd009a778c09b3a37f964c113e84f7e7ae0119d358232" xml:space="preserve">
+    <value>Lua：无法加载文件，读取 {0} 失败（路径是目录而不是文件）</value>
+    <comment>"Lua: Unable to load the file: cannot read {0}: Is a directory"</comment>
+  </data>
+  <data name="ee017971290605b46fdc2f30431c0029db59e0bd993606ee95f147de5f9d7ee9" xml:space="preserve">
+    <value>Lua：无法打开脚本目录（./scripts）</value>
+    <comment>"Lua: open directory (./scripts) failed"</comment>
+  </data>
+  <data name="781ce2b271da500baf5c459d6a450ce355287b30e83506bab469519fd1f2a930" xml:space="preserve">
+    <value>Lua：脚本 {0} 未返回延迟值（原始类型码 0x{1}）</value>
+    <comment>"Lua: {0} did not return a delay (0x{1})"</comment>
+  </data>
+  <data name="2b1009c66f73e47b78c1fa099454e3157eb993a769ce29a5655c1bb0159590e5" xml:space="preserve">
+    <value>Lua：脚本 {0} 未返回函数（原始类型码 0x{1}）</value>
+    <comment>"Lua: {0} did not return a function (0x{1})"</comment>
+  </data>
+  <data name="214997831653080cd367a89206950173f896a07b0f5a1f497dcaff78b28fd74f" xml:space="preserve">
+    <value>Lua：脚本 {0} 执行超时</value>
+    <comment>"Lua: {0} exceeded time limit"</comment>
+  </data>
+  <data name="37ea82473a95e456c0b5fec43560e752e1a046094cd5985bac4dfc3e71b0fa4b" xml:space="preserve">
+    <value>Lua：脚本 {0} 返回值数量不正确（{1}）</value>
+    <comment>"Lua: {0} returned bad result count ({1})"</comment>
   </data>
   <data name="ccac3a31d154ef82bc3b458ca6665beae4fff839caeb2fb75745002dc61ccf72" xml:space="preserve">
     <value>磁力计 #{0} 失效：{1}！</value>
@@ -23807,6 +23944,10 @@ ffdshow
     <value>弹出窗口</value>
     <comment>"Pop Out"</comment>
   </data>
+  <data name="df14be3504917796e60ac34b74b6b2ad3b47f8bafcc81e5ca839da7af575b146" xml:space="preserve">
+    <value>正在填充日志索引</value>
+    <comment>"Populating Data"</comment>
+  </data>
   <data name="f53efbfb80188c0e1b3a329060ec20043f1bb91d778de3a48d94d966ebacce00" xml:space="preserve">
     <value>端口名称</value>
     <comment>"Port Name"</comment>
@@ -26615,6 +26756,10 @@ VLAN 标记</value>
     <value>私钥</value>
     <comment>"Private Key"</comment>
   </data>
+  <data name="53e8dffb650a5d4dc9087d11b548a03a26e6598c8b116af797c4933509e3f894" xml:space="preserve">
+    <value>正在使用 Python 处理</value>
+    <comment>"Processing via Python"</comment>
+  </data>
   <data name="fe81a5a94f38788950029cba6e5ff404920f7e34db00a87f0d129d079f32d38c" xml:space="preserve">
     <value>蝶式襟翼设为渐进模式</value>
     <comment>"Progressive Crow Flaps"</comment>
@@ -26630,6 +26775,18 @@ VLAN 标记</value>
   <data name="dabcc5183727d7330a1e25349704e823485704d5f40f612979e26ec348dfb5b3" xml:space="preserve">
     <value>无线电传播设置</value>
     <comment>"Propagation Settings"</comment>
+  </data>
+  <data name="f5610d17cf398fe56e78db6d9843d8dd13cc12a63611ba39f9984ca0fab6549a" xml:space="preserve">
+    <value>图表容器属性</value>
+    <comment>"Properties MasterPane"</comment>
+  </data>
+  <data name="1ca17a8ff7dbf6d6b9698dfc89a19f6c75caa990bf733a36dc2d744d2660e6bc" xml:space="preserve">
+    <value>Y 轴属性</value>
+    <comment>"Properties YAxis"</comment>
+  </data>
+  <data name="eb729910e24c7d67b959da024f0f22138ce574c522471efe7a49fdef29fee5a9" xml:space="preserve">
+    <value>Y2 轴属性</value>
+    <comment>"Properties YAxis2"</comment>
   </data>
   <data name="7403d63d380a84ccd5e619ed2efa06a31a8774673936c107a366fc7081659aaa" xml:space="preserve">
     <value>请妥善保管私钥，丢失后无法恢复。</value>
@@ -29417,6 +29574,14 @@ gps_point：跟踪单个地面点</value>
     <value>正在扫描文件</value>
     <comment>"Scanning File"</comment>
   </data>
+  <data name="eb4b7f7940ad7425d790f06221c4ed705fc383edb9258843c7acfab146752e46" xml:space="preserve">
+    <value>正在计算列宽</value>
+    <comment>"Scanning coloum widths"</comment>
+  </data>
+  <data name="46b21df41b06e03673f2d45fdfeec4af7912eca677e28d3120c1bda7b0fecc52" xml:space="preserve">
+    <value>正在扫描日志文件</value>
+    <comment>"Scanning for files"</comment>
+  </data>
   <data name="9ecf6936059dd9fc8b1e920eb53409b244aea810c0ddd8b5d49fe316b98e60e2" xml:space="preserve">
     <value>打乱 bin 或 tlog 中的经纬度</value>
     <comment>"Scramble lat/lng in bin or tlog"</comment>
@@ -29440,6 +29605,10 @@ gps_point：跟踪单个地面点</value>
   <data name="6cafb14ba00c025e3d9fae34738edc2b085131afc432829d2d2baf365d877573" xml:space="preserve">
     <value>脚本：无法分配内存</value>
     <comment>"Scripting: Unable to allocate memory"</comment>
+  </data>
+  <data name="f8d9f2454826f4eef805ac6fa13a5c1fb1d9b7820182cfdd6147b45a45263c35" xml:space="preserve">
+    <value>脚本：无法创建目录 ./scripts</value>
+    <comment>"Scripting: failed to create (./scripts)"</comment>
   </data>
   <data name="ece026322275c11bde75638c82db935a9226a0de5f6423e2005d80b9df6e290b" xml:space="preserve">
     <value>脚本：启动失败</value>
@@ -29594,6 +29763,10 @@ gps_point：跟踪单个地面点</value>
   <data name="7efecea35d47663bd6db0eca417e8a613a37330a47bb2a8161a420b359347d4b" xml:space="preserve">
     <value>已选择：0</value>
     <comment>"Selected: 0"</comment>
+  </data>
+  <data name="8933f80bebb001879dc0cf4a6a364f34d8946cfe2dd4e90a326fc418c6ce734b" xml:space="preserve">
+    <value>已选：{2}；飞行时长：{0}；累计距离：{1} 米</value>
+    <comment>"Selected: {2}; TimeInAir: {0}; DistTraveled: {1}m"</comment>
   </data>
   <data name="f62753e0cc1793315aec427af4116fe38823ac9fda6e32816ea5cfec952e00a3" xml:space="preserve">
     <value>发送错误</value>
@@ -32583,6 +32756,10 @@ Acc：当前测定位置的精度
     <value>SD 卡上有任务看门狗转储</value>
     <comment>"Task watchdog dumps present on SD card"</comment>
   </data>
+  <data name="50870267dbfe851c63bba6ef2e79b57da67735ad94443839b8d1d44455d99934" xml:space="preserve">
+    <value>遥测日志</value>
+    <comment>"Telemetry Log"</comment>
+  </data>
   <data name="44bf299e9753940e2bd53cc4d92a3ca3215667f8bc6b8051f402868629281048" xml:space="preserve">
     <value>遥测日志</value>
     <comment>"Telemetry Logs"</comment>
@@ -35068,6 +35245,10 @@ http://www.magnetic-declination.com/</value>
     <value>速度降到多少时警告 (m/s)？</value>
     <comment>"What speed do you want to warn at (m/s)?"</comment>
   </data>
+  <data name="4bd45305c0f9052e444d5d4903a8289ddeb3e18242e13e7ce8b0298835bc0fac" xml:space="preserve">
+    <value>请选择文件保存位置</value>
+    <comment>"Where to save the files"</comment>
+  </data>
   <data name="63ec69fde300e6d6040089df9d6f27ab61f1d07933c6cb04985963386b9ed4b6" xml:space="preserve">
     <value>维基文档</value>
     <comment>"Wiki"</comment>
@@ -37525,6 +37706,10 @@ http://www.magnetic-declination.com/</value>
   <data name="9b0a985af6b6e4f390c446df073c9e637993ad3e04f2f48d7112ab3e64e3a109" xml:space="preserve">
     <value>{0} 面已完成校准</value>
     <comment>"{0} side already completed"</comment>
+  </data>
+  <data name="5a13e139b3cb01b5d6ff5a242a7b6064dd42829ca5a6a8c21a5bc4a50ec78029" xml:space="preserve">
+    <value>正在处理日志（{0}/{1}）：{2}</value>
+    <comment>"{0}/{1} {2}"</comment>
   </data>
   <data name="ad6127a3271544adce4966fa55cf8da6df5867597285d3b84da6866eafa082ac" xml:space="preserve">
     <value>{0}，正在切换至{1}</value>
