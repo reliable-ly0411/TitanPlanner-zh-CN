@@ -844,6 +844,22 @@
     <value>AP_Logger：I/O 线程已停止</value>
     <comment>"AP_Logger: IO thread died"</comment>
   </data>
+  <data name="1b9f4189462592e60f3189bd8db8e3cf12410ee9414688d21c732ce6b213c746" xml:space="preserve">
+    <value>AP_Logger：I/O 线程卡住（close）</value>
+    <comment>"AP_Logger: stuck thread (close)"</comment>
+  </data>
+  <data name="3b51bf3d39fae1c592dd1dc320f6e16d3b2c8d75ca20daa074a550e65594d941" xml:space="preserve">
+    <value>AP_Logger：I/O 线程卡住（disk_space_avail）</value>
+    <comment>"AP_Logger: stuck thread (disk_space_avail)"</comment>
+  </data>
+  <data name="92499d81c3577df5e1ade170192cf596cd4fc42bb92f47636c3b9ffcd91a4cbe" xml:space="preserve">
+    <value>AP_Logger：I/O 线程卡住（fsync）</value>
+    <comment>"AP_Logger: stuck thread (fsync)"</comment>
+  </data>
+  <data name="c56e8b1911b93b0b6814e9440917f52ad4d3d6b77dda55b19f1453cf1acca8ad" xml:space="preserve">
+    <value>AP_Logger：I/O 线程卡住（write）</value>
+    <comment>"AP_Logger: stuck thread (write)"</comment>
+  </data>
   <data name="ceaa3bb386a5be61b323164e6e678c412dd8089914893b602bfa52d2559a5b10" xml:space="preserve">
     <value>AP_Logger：I/O 线程卡住（{0}）</value>
     <comment>"AP_Logger: stuck thread ({0})"</comment>
@@ -16613,9 +16629,17 @@ Ctrl+O 从文件加载</value>
     <value>Lua：SCR_HEAP_SIZE 需求超过 {0}</value>
     <comment>"Lua: Required SCR_HEAP_SIZE over {0}"</comment>
   </data>
+  <data name="4f8098b317cf97b971c0703ee238573c535f9592ca6aa8688751e1c5f6a349ff" xml:space="preserve">
+    <value>Lua：正在运行 {0}</value>
+    <comment>"Lua: Running {0}"</comment>
+  </data>
   <data name="83b9e74e7086f251c1d0e970ac43a483d927d78afd9a0331d3c766446f305816" xml:space="preserve">
     <value>Lua：状态占用内存：{0}</value>
     <comment>"Lua: State memory usage: {0}\n"</comment>
+  </data>
+  <data name="c5a6874cc55167025f4a2782832fdfdd145556c1853bcee2da8071a44f3da606" xml:space="preserve">
+    <value>Lua：耗时 {0}，内存 {1} + {2}</value>
+    <comment>"Lua: Time: {0} Mem: {1} + {2}"</comment>
   </data>
   <data name="65acdf8e8d54bd5e09ae93a89c3fd73cd85bfec5865d667304f2be238360bd1f" xml:space="preserve">
     <value>Lua：无法分配堆内存</value>
@@ -16668,6 +16692,10 @@ Ctrl+O 从文件加载</value>
   <data name="ee017971290605b46fdc2f30431c0029db59e0bd993606ee95f147de5f9d7ee9" xml:space="preserve">
     <value>Lua：无法打开脚本目录（./scripts）</value>
     <comment>"Lua: open directory (./scripts) failed"</comment>
+  </data>
+  <data name="1c548bb488cf9cc01eea3429a329d64137d2958972f845319a767620052a2a87" xml:space="preserve">
+    <value>Lua：无法打开脚本目录（/APM/scripts）</value>
+    <comment>"Lua: open directory (/APM/scripts) failed"</comment>
   </data>
   <data name="781ce2b271da500baf5c459d6a450ce355287b30e83506bab469519fd1f2a930" xml:space="preserve">
     <value>Lua：脚本 {0} 未返回延迟值（原始类型码 0x{1}）</value>
@@ -29606,9 +29634,61 @@ gps_point：跟踪单个地面点</value>
     <value>脚本：无法分配内存</value>
     <comment>"Scripting: Unable to allocate memory"</comment>
   </data>
+  <data name="9d3d17946635d7721cddc54e5b49ee3bc7acdc4395ab4850e943133b1774007d" xml:space="preserve">
+    <value>脚本：无法删除旧的 REPL 目录（内存不足）</value>
+    <comment>"Scripting: Unable to delete old REPL Cannot allocate memory"</comment>
+  </data>
+  <data name="1f2647d6daedc6b4efdd9901e2ed0ff43ea3ca037efd7f506f6b41fe5a51e3f4" xml:space="preserve">
+    <value>脚本：无法删除旧的 REPL 目录（设备或资源忙）</value>
+    <comment>"Scripting: Unable to delete old REPL Device or resource busy"</comment>
+  </data>
+  <data name="6aef7e99e036851a65991a18b3c5e02604758c7b3fc920283953cda2aea48ee7" xml:space="preserve">
+    <value>脚本：无法删除旧的 REPL 目录（文件名过长）</value>
+    <comment>"Scripting: Unable to delete old REPL File name too long"</comment>
+  </data>
+  <data name="03fb575222ba82b13f511de075a33e37a61616e4b00463ee63497501faff48dc" xml:space="preserve">
+    <value>脚本：无法删除旧的 REPL 目录（输入/输出错误）</value>
+    <comment>"Scripting: Unable to delete old REPL Input/output error"</comment>
+  </data>
+  <data name="a5589528e0b30bac27c5a44267297576424339e280e0e9b22acbd7d3b675baaa" xml:space="preserve">
+    <value>脚本：无法删除旧的 REPL 目录（路径指向目录）</value>
+    <comment>"Scripting: Unable to delete old REPL Is a directory"</comment>
+  </data>
+  <data name="94a2733ecab6c1bfbbc1655acef4dcc755ffeec5480238ffa3c1a86af71e8f84" xml:space="preserve">
+    <value>脚本：无法删除旧的 REPL 目录（文件或目录不存在）</value>
+    <comment>"Scripting: Unable to delete old REPL No such file or directory"</comment>
+  </data>
+  <data name="43bdb1c6425847b3a9bbe44d7a188dd384853cde00b6d420194efaf5553e137a" xml:space="preserve">
+    <value>脚本：无法删除旧的 REPL 目录（路径中包含非目录项）</value>
+    <comment>"Scripting: Unable to delete old REPL Not a directory"</comment>
+  </data>
+  <data name="90b7949ea6b915eb2cc59b00a5269424636536aa65765081e85ddee4e3eeb4e6" xml:space="preserve">
+    <value>脚本：无法删除旧的 REPL 目录（操作不被允许）</value>
+    <comment>"Scripting: Unable to delete old REPL Operation not permitted"</comment>
+  </data>
+  <data name="5d2e26941c1766ac798d6b3726b6bfd2d617914135db12af25b8dee5cdf345c8" xml:space="preserve">
+    <value>脚本：无法删除旧的 REPL 目录（权限不足）</value>
+    <comment>"Scripting: Unable to delete old REPL Permission denied"</comment>
+  </data>
+  <data name="539c67e32d79d5c7f3004476258a49fc47ab014acc6e2dea198fe2e8d8116a70" xml:space="preserve">
+    <value>脚本：无法删除旧的 REPL 目录（文件系统为只读）</value>
+    <comment>"Scripting: Unable to delete old REPL Read-only file system"</comment>
+  </data>
+  <data name="6fa59c376f3c1e4fc9e4168f40475a9657923e2533b597ffcc2ec3504e419d2f" xml:space="preserve">
+    <value>脚本：无法删除旧的 REPL 目录（符号链接层级过多）</value>
+    <comment>"Scripting: Unable to delete old REPL Too many levels of symbolic links"</comment>
+  </data>
+  <data name="3f500b6dcb98232efaa5a88c805baf432ba379eb60ca091c2e44dd6f2f4bfcc6" xml:space="preserve">
+    <value>脚本：无法创建新的交互式解释器</value>
+    <comment>"Scripting: Unable to make new REPL"</comment>
+  </data>
   <data name="f8d9f2454826f4eef805ac6fa13a5c1fb1d9b7820182cfdd6147b45a45263c35" xml:space="preserve">
     <value>脚本：无法创建目录 ./scripts</value>
     <comment>"Scripting: failed to create (./scripts)"</comment>
+  </data>
+  <data name="caee2414c08f111e04075d943cf27822fd3af3c394b2356c23963ca5e212539b" xml:space="preserve">
+    <value>脚本：无法创建目录 /APM/scripts</value>
+    <comment>"Scripting: failed to create (/APM/scripts)"</comment>
   </data>
   <data name="ece026322275c11bde75638c82db935a9226a0de5f6423e2005d80b9df6e290b" xml:space="preserve">
     <value>脚本：启动失败</value>

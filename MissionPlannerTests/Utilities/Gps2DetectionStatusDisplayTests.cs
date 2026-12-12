@@ -1567,6 +1567,68 @@ namespace MissionPlannerTests.Utilities
         });
 
         [TestMethod]
+        public void OfflineDiagnosticsKeepVersionSpecificLevelsAndCompleteNames() => InCulture("zh-CN", () =>
+        {
+            const string heap = "Lua: Unable to allocate a heap";
+            const string heapDisplay = "Lua：无法分配堆内存";
+            const string folder = "Failed to create log directory logs : Permission denied";
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040400ff, "502702df", new[]
+            {
+                (heap, (byte)6, (byte)1, heapDisplay),
+                (heap, (byte)2, (byte)1, null),
+                (folder, (byte)4, (byte)1, null),
+                ("Scripting: Unable to delete old REPL Permission denied", (byte)6, (byte)1,
+                    "脚本：无法删除旧的 REPL 目录（权限不足）"),
+                ("Scripting: Unable to delete old REPL File exists", (byte)6, (byte)1, null),
+                ("Scripting: Unable to delete old REPL custom", (byte)6, (byte)1, null),
+                // Exactly 50 bytes without a terminating chunk cannot prove a complete filename.
+                ("Lua: Insufficent memory loading ./scripts/test.lua", (byte)2, (byte)1, null),
+                ("Scripting: Unable to make new REPL", (byte)6, (byte)1, "脚本：无法创建新的交互式解释器"),
+                ("Logging @SYS/crash_dump.bin", (byte)6, (byte)1, "正在将 @SYS/crash_dump.bin 写入日志"),
+                ("AP_Logger: stuck thread (close)", (byte)2, (byte)1, "AP_Logger：I/O 线程卡住（close）"),
+                ("AP_Logger: stuck thread (unlink)", (byte)2, (byte)1, null),
+            });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040702ff, "fb773567", new[]
+            {
+                (heap, (byte)2, (byte)1, heapDisplay),
+                (heap, (byte)6, (byte)1, null),
+                ("Lua: Running /APM/scripts/test.lua", (byte)7, (byte)1, "Lua：正在运行 /APM/scripts/test.lua"),
+                ("Lua: Running /APM/scripts/../test.lua", (byte)7, (byte)1, null),
+                ("Lua: Running @ROMFS/scripts/test.lua", (byte)7, (byte)1, "Lua：正在运行 @ROMFS/scripts/test.lua"),
+                ("Lua: Running @ROMFS/scripts/test.lu", (byte)7, (byte)1, null),
+            });
+        });
+
+        [TestMethod]
+        public void OfflineSimulatorDiagnosticsRequireCompleteIdentityAndValues()
+        {
+            var cases = new (string Raw, byte Severity, byte Component, string Display)[]
+            {
+                ("Lua: No scripts to run", 7, 1, "Lua：没有可运行的脚本"),
+                ("Lua: Time: 4294967295 Mem: 2147483647 + -2147483648", 7, 1, "Lua：耗时 4294967295，内存 2147483647 + -2147483648"),
+                ("Lua: Time: 4294967296 Mem: 1 + 0", 7, 1, null),
+                ("Lua: Time: 1 Mem: 2147483648 + 0", 7, 1, null),
+                ("Lua: ./scripts/test.lua exceeded time limit", 7, 1, "Lua：脚本 ./scripts/test.lua 执行超时"),
+                ("Lua: ./scripts/test.lua exceeded time limit", 4, 1, null),
+                ("Lua: ./scripts/test.lua exceeded time limit", 7, 42, null),
+                ("Lua: Running /APM/scripts/test.lua", 7, 1, null),
+                ("Lua: Unable to load the file: cannot open ./scripts/test.lua: Permission denied", 2, 1,
+                    "Lua：无法加载文件，打开 ./scripts/test.lua 失败（权限不足）"),
+            };
+            var raw = cases.Select(item => (item.Raw, item.Severity, item.Component, (string)null)).ToArray();
+            InCulture("zh-CN", () =>
+            {
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x04080000, "fe7540b4", cases);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x04080000, "373b86e8", cases);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x04080000, "fe7540b5", raw);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x040800ff, "fe7540b4", raw);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x04080000, "fe7540b4", raw);
+            });
+            foreach (var culture in new[] { "zh-Hans", "en-US" })
+                InCulture(culture, () => CheckDisplayPlayback(MAVLink.MAV_TYPE.FIXED_WING, 0x04080000, "fe7540b4", raw));
+        }
+
+        [TestMethod]
         public void OfficialOmittedScriptLifecycleNoticesDisplayWithoutAddingSpeech()
         {
             var cases = new (string Raw, byte Severity, byte Component, string Display)[]
@@ -1577,7 +1639,8 @@ namespace MissionPlannerTests.Utilities
                 ("Scripting: restarted", 2, 1, "脚本：已重启"),
                 ("Scripting: saved checksums", 3, 1, "脚本：已保存校验和"),
                 ("Scripting: failed to star", 3, 1, null),
-                ("Scripting: stopped", 7, 1, null),
+                ("Scripting: stopped", 7, 1, "脚本：已停止"),
+                ("Scripting: stopped", 4, 1, null),
                 ("Scripting: restarted", 4, 1, null),
                 ("Scripting: restarted", 2, 42, null),
                 ("Scripting: saved checksums!", 3, 1, null),
@@ -1649,11 +1712,12 @@ namespace MissionPlannerTests.Utilities
                 CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x04070380, "d9c5097c", english);
                 CheckDisplayPlayback(MAVLink.MAV_TYPE.AIRSHIP, 0x040703ff, "d9c5097c", english);
                 CheckDisplayPlayback(MAVLink.MAV_TYPE.SURFACE_BOAT, 0x040703ff, "d9c5097c", english);
-                CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "7881f752", english);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "7881f753", english);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "7881f752", cases);
                 CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "fb773567", english);
-                CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", english);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", cases);
                 CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040703ff, "d9c5097c", english);
-                CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "7881f752", english);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "7881f752", cases);
             });
         }
 
@@ -2842,7 +2906,8 @@ namespace MissionPlannerTests.Utilities
                 ("Ignoring SET_POSITION_TARGET_LOCAL_NED; set ACC_IGNORE in mask", (byte)6, (byte)1,
                     "已忽略 SET_POSITION_TARGET_LOCAL_NED，请在掩码中设置 ACC_IGNORE"),
                 ("Ignoring SET_POSITION_TARGET_LOCAL; set ACC_IGNORE in mask", (byte)6, (byte)1, null),
-                ("No ap_message for mavlink id (420)", (byte)6, (byte)1, null),
+                ("No ap_message for mavlink id (420)", (byte)6, (byte)1,
+                    "没有与 MAVLink 消息 ID 420 对应的内部消息"),
             }, expectedSpeechNotices: new[]
             {
                 ("Ignoring SET_POSITION_TARGET_LOCAL_NED; set ACC_IGNORE in mask", (byte)6),
