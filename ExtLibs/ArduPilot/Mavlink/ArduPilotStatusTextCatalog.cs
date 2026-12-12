@@ -272,7 +272,6 @@ namespace MissionPlanner
             "GPS {0}: SBF disk is full",
             "GPS {0}: SBF disk is not mounted",
             "GPS {0}: SBF error changed (0x{1}/0x{2})",
-            "GPS {0}: SBF is not currently logging",
             "GPS {0}: SBF is not fully configured ({1}/{2}/{3}/{4})",
             "GPS {0}: specified as DroneCAN1-{1}",
             "GPS {0}: u-blox F9 configuration 0x{1}",
@@ -491,6 +490,15 @@ namespace MissionPlanner
                 try { match = rule.Pattern.Match(raw); }
                 catch (RegexMatchTimeoutException) { return null; }
                 if (!match.Success) continue;
+
+                // AP_GPS_SBF reports state.instance + 1 for a physical receiver.
+                // The third (blended) GPS cannot own an SBF device. Keep the
+                // logging notice on its existing gps_receiver speech rule.
+                if (allowedKeys != null &&
+                    (rule.ResourceKey.StartsWith("GPS {0}: SBF ", StringComparison.Ordinal) ||
+                     rule.ResourceKey == "GPS {0}: Attempting to mount disk") &&
+                    match.Groups[1].Value != "1" && match.Groups[1].Value != "2")
+                    continue;
 
                 var translated = UiText.Translate(rule.ResourceKey);
                 if (translated == rule.ResourceKey) return null;

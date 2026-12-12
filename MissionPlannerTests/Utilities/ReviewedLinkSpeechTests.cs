@@ -516,6 +516,38 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void SbfInfoSpeechUsesOnlyPhysicalReceiverNumbers()
+        {
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040700ffu, "1511f271");
+                    Settings.Instance["severity"] = "6";
+                    var notices = new[]
+                    {
+                        ("SBF is not currently logging", "SBF 当前未记录日志"),
+                        ("SBF disk is full", "SBF 存储盘已满"),
+                        ("SBF disk is not mounted", "SBF 存储盘未挂载"),
+                        ("Attempting to mount disk", "正在尝试挂载存储盘"),
+                        ("SBF is not fully configured (1/2/3/4)", "SBF 配置未完成（1/2/3/4）"),
+                        ("SBF error changed (0x00000001/0x00000002)", "SBF 错误状态已变化（0x00000001/0x00000002）"),
+                    };
+                    foreach (var (text, chinese) in notices)
+                    foreach (var number in new[] { "1", "2", "3", "0", "01" })
+                    {
+                        var raw = $"GPS {number}: {text}";
+                        speaker.Accepted.Clear();
+                        replay.Status(raw, MAV_SEVERITY.INFO);
+                        var expected = number == "1" || number == "2" ? $"GPS {number}：{chinese}" : raw;
+                        CollectionAssert.AreEqual(new[] { expected }, speaker.Accepted, raw);
+                    }
+                }
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void RangeAndProximitySpeechKeepsTheInfoThresholdAndNativeNumbers()
         {
             const string range = "Rangefinder engaged at 8.25m";
