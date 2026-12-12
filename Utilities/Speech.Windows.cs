@@ -127,10 +127,11 @@ namespace MissionPlanner.Utilities
         {
             lock (windowsSpeechLock)
             {
-                if (_speechwindows == null) return false;
+                // The master switch can be turned off and the queue cancelled while a caller waits for this lock.
+                if (_speechwindows == null || !speechEnable) return false;
                 try
                 {
-                    if (preview && (!EnhancedSpeechLanguage || !speechEnable || previewPrompt != null || pendingSpeech.Count != 0 ||
+                    if (preview && (!EnhancedSpeechLanguage || previewPrompt != null || pendingSpeech.Count != 0 ||
                                     _speechwindows.State != SynthesizerState.Ready))
                         return false;
                     if (!watchCompletion)
