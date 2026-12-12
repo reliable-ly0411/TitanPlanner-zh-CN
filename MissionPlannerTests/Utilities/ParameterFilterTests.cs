@@ -85,6 +85,49 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        [DoNotParallelize]
+        public void UncheckingLastParameterFavoriteRemovesStoredList()
+        {
+            OnSta((view, grid) =>
+            {
+                var startup = typeof(ConfigRawParams).GetField("startup", BindingFlags.Static | BindingFlags.NonPublic);
+                var previousStartup = startup.GetValue(null);
+                var settings = Settings.Instance;
+                var previousConfig = Settings.config;
+                try
+                {
+                    Settings.config = new System.Collections.Generic.Dictionary<string, string>();
+                    startup.SetValue(null, false);
+                    var click = typeof(ConfigRawParams).GetMethod("Params_CellContentClick", Private);
+                    Action<string, bool> favorite = (name, selected) =>
+                    {
+                        // The handler sorts the grid, so resolve the current row on every click.
+                        var row = grid.Rows.Cast<DataGridViewRow>().Single(r => name.Equals(r.Cells["Command"].Value));
+                        row.Cells["Fav"].Value = selected;
+                        click.Invoke(view, new object[] { grid, new DataGridViewCellEventArgs(grid.Columns["Fav"].Index, row.Index) });
+                    };
+
+                    favorite("TEST_A", true);
+                    favorite("TEST_B", true);
+                    favorite("TEST_A", false);
+                    CollectionAssert.AreEqual(new[] { "TEST_B" }, settings.GetList("fav_params").ToArray());
+                    favorite("TEST_B", false);
+                    Assert.IsFalse(Settings.config.ContainsKey("fav_params"));
+                    Assert.IsFalse(settings.GetList("fav_params").Any());
+                    Assert.AreEqual("2", grid.Rows.Cast<DataGridViewRow>().Single(r =>
+                        "TEST_A".Equals(r.Cells["Command"].Value)).Cells["Value"].Value);
+                    Assert.AreEqual("3", grid.Rows.Cast<DataGridViewRow>().Single(r =>
+                        "TEST_B".Equals(r.Cells["Command"].Value)).Cells["Value"].Value);
+                }
+                finally
+                {
+                    Settings.config = previousConfig;
+                    startup.SetValue(null, previousStartup);
+                }
+            });
+        }
+
+        [TestMethod]
         public void ParameterFiltersPreserveRegexPrefixAndOverrideOrder()
         {
             OnSta((view, grid) =>

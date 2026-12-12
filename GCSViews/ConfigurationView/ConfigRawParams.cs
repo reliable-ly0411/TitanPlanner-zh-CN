@@ -1194,8 +1194,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 else
                 {
                     // remove entry
-                    var list = Settings.Instance.GetList("fav_params");
-                    Settings.Instance.SetList("fav_params", list.Where(s => s != name));
+                    Settings.Instance.RemoveList("fav_params", name);
                 }
 
                 Params.Sort(Command, ListSortDirection.Ascending);
