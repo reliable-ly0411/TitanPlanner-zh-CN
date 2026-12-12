@@ -209,6 +209,42 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void ClearingOrOverridingSearchDoesNotPopulateDescriptionCache()
+        {
+            OnSta((view, grid) =>
+            {
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+                var catalog = new Px4ParameterDescriptionCatalog(Encoding.UTF8.GetBytes(
+                    "<catalog><release versionCode='1' git='abcdef0123' vendorId='2' productId='3' boardVersion='4' generalCrc='5'>" +
+                    "<param name='TEST_A'><english>Temperature</english><chinese>温度</chinese></param></release></catalog>"));
+                var release = catalog.Identify(1, new byte[] { 0, 0, 0, 35, 1, 239, 205, 171 },
+                    2, 3, 4, "mftp://etc/extras/component_general.json.xz", 5);
+                Assert.IsNotNull(release);
+                var sessionType = typeof(ConfigRawParams).GetNestedType("DescriptionSession", BindingFlags.NonPublic);
+                var session = Activator.CreateInstance(sessionType, true);
+                sessionType.GetField("Chinese", Private).SetValue(session, true);
+                sessionType.GetField("Px4", Private).SetValue(session, release);
+                typeof(ConfigRawParams).GetField("_descriptionSession", Private).SetValue(view, session);
+                var texts = (ConcurrentDictionary<string, ParameterDescriptionText>)sessionType.GetField("Text", Private).GetValue(session);
+
+                Search(view, "", "TEST", "TEST_A", "TESTER", "OTHER", "UNSEEN", "TEST_B");
+                typeof(ConfigRawParams).GetField("filterPrefix", Private).SetValue(view, "TEST_");
+                Search(view, "", "TEST", "TEST_A", "TEST_B");
+                Field<Hashtable>(view, "_changes")["OTHER"] = "2";
+                Field<CheckBox>(view, "chk_modified").Checked = true;
+                Search(view, "温度", "OTHER");
+                Field<CheckBox>(view, "chk_none_default").Checked = true;
+                Search(view, "温度", "TEST_A", "TESTER");
+                Assert.AreEqual(0, texts.Count);
+
+                Field<CheckBox>(view, "chk_none_default").Checked = false;
+                Field<CheckBox>(view, "chk_modified").Checked = false;
+                Search(view, "温度", "TEST_A");
+                Assert.IsTrue(texts.ContainsKey("TEST_A"));
+            });
+        }
+
+        [TestMethod]
         public void UnpopulatedRowsUseOnlyTheCurrentQualifiedDescriptionSession()
         {
             OnSta((view, grid) =>
