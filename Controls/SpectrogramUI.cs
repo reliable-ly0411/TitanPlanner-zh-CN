@@ -49,7 +49,7 @@ namespace MissionPlanner.Controls
             using (
                 OpenFileDialog ofd = new OpenFileDialog())
             {
-                ofd.Filter = "*.log;*.bin|*.log;*.bin;*.BIN;*.LOG";
+                ofd.Filter = UiText.Translate("*.log;*.bin") + "|*.log;*.bin;*.BIN;*.LOG";
 
                 ofd.ShowDialog();
 

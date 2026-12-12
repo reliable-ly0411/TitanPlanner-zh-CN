@@ -1563,6 +1563,97 @@ namespace MissionPlannerTests.Utilities
         });
 
         [TestMethod]
+        public void OfficialOmittedScriptLifecycleNoticesDisplayWithoutAddingSpeech()
+        {
+            var cases = new (string Raw, byte Severity, byte Component, string Display)[]
+            {
+                ("Scripting: failed to start", 3, 1, "脚本：启动失败"),
+                ("Scripting: Unable to allocate memory", 2, 1, "脚本：无法分配内存"),
+                ("Scripting: stopped", 2, 1, "脚本：已停止"),
+                ("Scripting: restarted", 2, 1, "脚本：已重启"),
+                ("Scripting: saved checksums", 3, 1, "脚本：已保存校验和"),
+                ("Scripting: failed to star", 3, 1, null),
+                ("Scripting: stopped", 7, 1, null),
+                ("Scripting: restarted", 4, 1, null),
+                ("Scripting: restarted", 2, 42, null),
+                ("Scripting: saved checksums!", 3, 1, null),
+            };
+            var english = cases.Select(item => (item.Raw, item.Severity, item.Component, (string)null)).ToArray();
+            var builds = new (MAVLink.MAV_TYPE Vehicle, uint Version, string Hash)[]
+            {
+                (MAVLink.MAV_TYPE.QUADROTOR, 0x040702ffu, "fb773567"),
+                (MAVLink.MAV_TYPE.FIXED_WING, 0x040702ffu, "fb773567"),
+                (MAVLink.MAV_TYPE.GROUND_ROVER, 0x040702ffu, "fb773567"),
+                (MAVLink.MAV_TYPE.SUBMARINE, 0x040702ffu, "fb773567"),
+                (MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040702ffu, "fb773567"),
+                (MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ffu, "d9c5097c"),
+            };
+            foreach (var build in builds)
+            {
+                InCulture("zh-CN", () => CheckDisplayPlayback(build.Vehicle, build.Version, build.Hash, cases));
+                InCulture("zh-Hans", () => CheckDisplayPlayback(build.Vehicle, build.Version, build.Hash, english));
+                InCulture("en-US", () => CheckDisplayPlayback(build.Vehicle, build.Version, build.Hash, english));
+            }
+            InCulture("zh-CN", () =>
+            {
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "fb773567", english);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040702ff, "fb773567", english);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x04070280, "fb773567", english);
+            });
+        }
+
+        [TestMethod]
+        public void OfficialLoggerDirectoryNoticeMatchesOnlyReviewedPosixErrors()
+        {
+            const string permission = "Failed to create log directory logs : Permission denied";
+            const string readOnly = "Failed to create log directory logs : Read-only file system";
+            var cases = new (string Raw, byte Severity, byte Component, string Display)[]
+            {
+                (permission, 4, 1, "无法创建日志目录 logs：权限不足"),
+                (readOnly, 4, 1, "无法创建日志目录 logs：文件系统为只读"),
+                ("Failed to create log directory logs : No space left on device", 4, 1, "无法创建日志目录 logs：设备空间不足"),
+                ("Failed to create log directory logs : Not a directory", 4, 1, "无法创建日志目录 logs：路径中包含非目录项"),
+                ("Failed to create log directory logs : Input/output error", 4, 1, "无法创建日志目录 logs：输入/输出错误"),
+                ("Failed to create log directory logs : Disk quota exceeded", 4, 1, "无法创建日志目录 logs：磁盘配额已用尽"),
+                ("Failed to create log directory logs : Too many links", 4, 1, "无法创建日志目录 logs：目录链接数过多"),
+                ("Failed to create log directory logs : Operation not permitted", 4, 1, "无法创建日志目录 logs：操作不被允许"),
+                ("Scripting: failed to create (./scripts)", 6, 1, "脚本：无法创建目录 ./scripts"),
+                ("Scripting: failed to create (scripts)", 6, 1, null),
+                ("Scripting: failed to create (./scripts)", 4, 1, null),
+                ("Scripting: failed to create (./scripts)", 6, 42, null),
+                (permission, 4, 1, "无法创建日志目录 logs：权限不足"),
+                (permission, 3, 1, null),
+                (permission, 4, 42, null),
+                ("Failed to create log directory logs : Permission denie", 4, 1, null),
+                ("Failed to create log directory logs : Directory not empty", 4, 1, null),
+                ("Failed to create log directory custom : Permission denied", 4, 1, null),
+            };
+            var english = cases.Select(item => (item.Raw, item.Severity, item.Component, (string)null)).ToArray();
+            foreach (var (version, hash) in new[] { (0x040702ffu, "fb773567"), (0x040703ffu, "d9c5097c") })
+            {
+                foreach (var vehicle in new[] { MAVLink.MAV_TYPE.SUBMARINE, MAVLink.MAV_TYPE.GROUND_ROVER,
+                    MAVLink.MAV_TYPE.ANTENNA_TRACKER, MAVLink.MAV_TYPE.QUADROTOR, MAVLink.MAV_TYPE.FIXED_WING })
+                {
+                    InCulture("zh-CN", () => CheckDisplayPlayback(vehicle, version, hash, cases));
+                    InCulture("zh-Hans", () => CheckDisplayPlayback(vehicle, version, hash, english));
+                    InCulture("en-US", () => CheckDisplayPlayback(vehicle, version, hash, english));
+                }
+            }
+            InCulture("zh-CN", () =>
+            {
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "fb773567", english);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x04070380, "d9c5097c", english);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.AIRSHIP, 0x040703ff, "d9c5097c", english);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.SURFACE_BOAT, 0x040703ff, "d9c5097c", english);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "7881f752", english);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "fb773567", english);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", english);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040703ff, "d9c5097c", english);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "7881f752", english);
+            });
+        }
+
+        [TestMethod]
         public void DisplayCatalogKeepsHardwareCalibrationAndFaultScope() => InCulture("zh-CN", () =>
         {
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", new[]

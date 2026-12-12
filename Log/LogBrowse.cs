@@ -347,7 +347,7 @@ namespace MissionPlanner.Log
         private void Zg1_ContextMenuBuilder(ZedGraphControl sender, ContextMenuStrip menuStrip, Point mousePt, ZedGraphControl.ContextMenuObjectState objState)
         {
             /*
-            menuStrip.Items.Add(new ToolStripMenuItem("Properties MasterPane", null, (c, e) =>
+            menuStrip.Items.Add(new ToolStripMenuItem(UiText.Translate("Properties MasterPane"), null, (c, e) =>
             {               
                     var propertyGrid1 = new PropertyGrid();
                     propertyGrid1.Width = 500;
@@ -357,7 +357,7 @@ namespace MissionPlanner.Log
                     propertyGrid1.ShowUserControl();                
             }));
 
-            menuStrip.Items.Add(new ToolStripMenuItem("Properties YAxis", null, (c, e) =>
+            menuStrip.Items.Add(new ToolStripMenuItem(UiText.Translate("Properties YAxis"), null, (c, e) =>
             {
                 var propertyGrid1 = new PropertyGrid();
                 propertyGrid1.Width = 500;
@@ -367,7 +367,7 @@ namespace MissionPlanner.Log
                 propertyGrid1.ShowUserControl();
             }));
 
-            menuStrip.Items.Add(new ToolStripMenuItem("Properties YAxis2", null, (c, e) =>
+            menuStrip.Items.Add(new ToolStripMenuItem(UiText.Translate("Properties YAxis2"), null, (c, e) =>
             {
                 var propertyGrid1 = new PropertyGrid();
                 propertyGrid1.Width = 500;
@@ -398,7 +398,7 @@ namespace MissionPlanner.Log
 
                 log.Info("process to datagrid " + (GC.GetTotalMemory(false) / 1024.0 / 1024.0));
 
-                Loading.ShowLoading("Scanning coloum widths", this);
+                Loading.ShowLoading("Scanning coloum widths", this, UiText.Translate("Scanning coloum widths"));
 
                 colcount = 0;
 
@@ -1288,7 +1288,8 @@ namespace MissionPlanner.Log
 
                 log.Info("Graphing " + type + " - " + fieldname);
 
-                Loading.ShowLoading("Graphing " + type + " - " + fieldname, this);
+                Loading.ShowLoading("Graphing " + type + " - " + fieldname, this,
+                    string.Format(UiText.Translate("Graphing {0} - {1}"), type, fieldname));
 
                 ThreadPool.QueueUserWorkItem(o =>
                 {
@@ -1454,7 +1455,7 @@ main()
 
             var script = engine.CreateScriptSourceFromString(scriptsrc);
 
-            Loading.ShowLoading("Processing via Python", this);
+            Loading.ShowLoading("Processing via Python", this, UiText.Translate("Processing via Python"));
 
             try
             {
@@ -4173,7 +4174,7 @@ main()
         {
 
             FolderBrowserDialog fbd = new FolderBrowserDialog();
-            fbd.Description = "Where to save the files";
+            fbd.Description = UiText.Translate("Where to save the files");
             fbd.ShowNewFolderButton = true;
             if (fbd.ShowDialog() == DialogResult.OK)
             {
