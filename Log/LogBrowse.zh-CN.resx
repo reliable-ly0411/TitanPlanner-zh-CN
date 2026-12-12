@@ -123,18 +123,14 @@
   <data name="$this.Text" xml:space="preserve">
     <value>日志浏览</value>
   </data>
-  <data name="BUT_Graphit_R.Text" xml:space="preserve">
-    <value>在右侧绘制这些数据</value>
-  </data>
+  <data name="BUT_Graphit_R.Text" xml:space="preserve"><value>右轴绘图</value></data>
   <data name="CHK_map.Text" xml:space="preserve">
     <value>显示地图</value>
   </data>
   <data name="BUT_removeitem.Text" xml:space="preserve">
     <value>移除项目</value>
   </data>
-  <data name="BUT_Graphit.Text" xml:space="preserve">
-    <value>在左侧绘制这个数据</value>
-  </data>
+  <data name="BUT_Graphit.Text" xml:space="preserve"><value>左轴绘图</value></data>
   <data name="BUT_cleargraph.Text" xml:space="preserve">
     <value>清除图表</value>
   </data>
