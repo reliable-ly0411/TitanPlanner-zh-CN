@@ -224,21 +224,22 @@ namespace MissionPlanner
             }
         }
 
-        internal List<(uint sysid, byte compid, byte severity, string text)> TakeExpired()
+        internal List<(uint sysid, byte compid, byte severity, string text, bool missingStart)> TakeExpired()
         {
             return TakeExpired(DateTime.UtcNow);
         }
 
-        internal List<(uint sysid, byte compid, byte severity, string text)> TakeExpired(DateTime now)
+        internal List<(uint sysid, byte compid, byte severity, string text, bool missingStart)> TakeExpired(DateTime now)
         {
-            var expired = new List<(uint sysid, byte compid, byte severity, string text)>();
+            var expired = new List<(uint sysid, byte compid, byte severity, string text, bool missingStart)>();
             lock (pending)
             {
                 foreach (var item in pending.Where(a => now - a.Value.LastChunk > Timeout)
                              .OrderBy(a => a.Value.LastChunk).ToList())
                 {
                     pending.Remove(item.Key);
-                    expired.Add((item.Key.sysid, item.Key.compid, item.Value.Severity, Join(item.Value)));
+                    expired.Add((item.Key.sysid, item.Key.compid, item.Value.Severity, Join(item.Value),
+                        !item.Value.Chunks.ContainsKey(0)));
                 }
                 hasPending = pending.Count > 0;
             }

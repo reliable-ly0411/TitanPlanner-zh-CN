@@ -110,6 +110,135 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void HudExpiryAllowsTheSameWarningToBeReadWhenImmediateSpeechWasBusy()
+        {
+            const string raw = "Synthetic sensor warning";
+            WithSpeech(speaker =>
+            {
+                var hudPoll = typeof(CurrentState).GetMethod("SpeakHighMessageIfChanged",
+                    BindingFlags.Instance | BindingFlags.NonPublic);
+                var hudTime = typeof(CurrentState).GetField("_messageHighTime",
+                    BindingFlags.Instance | BindingFlags.NonPublic);
+
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040703ffu, CopterHash);
+                    var state = replay.Receiver.MAV.cs;
+                    string Poll(string priorText) => (string)hudPoll.Invoke(state, new object[] { speaker, priorText });
+                    replay.Status(raw);
+                    var previous = Poll("");
+                    Assert.AreEqual(raw, previous);
+                    CollectionAssert.AreEqual(new[] { raw }, speaker.Accepted.ToArray());
+
+                    hudTime.SetValue(state, DateTime.Now.AddSeconds(-11));
+                    Assert.AreEqual("", state.messageHigh);
+                    previous = Poll(previous);
+                    Assert.AreEqual("", previous);
+                    CollectionAssert.AreEqual(new[] { raw }, speaker.Accepted.ToArray());
+
+                    replay.Status("PreArm: Synthetic sensor warning");
+                    Assert.AreEqual("", Poll(previous));
+                    CollectionAssert.AreEqual(new[] { raw }, speaker.Accepted.ToArray());
+
+                    speaker.IsReady = false;
+                    replay.Status(raw);
+                    CollectionAssert.AreEqual(new[] { raw }, speaker.Accepted.ToArray());
+                    speaker.IsReady = true;
+                    Assert.AreEqual(raw, Poll(previous));
+                    Assert.AreEqual(raw, Poll(raw));
+                    CollectionAssert.AreEqual(new[] { raw, raw }, speaker.Accepted.ToArray());
+                }
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void ReplaySeekKeepsSpeechInTheCurrentLogSegment()
+        {
+            const string diagnostic = "RangeFinder: Temperature alert";
+            const string translated = "测距仪：温度告警";
+            var oldHead = new string('X', 50);
+            const string laterSuffix = "unrelated sensor diagnostic";
+
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040603ffu, "92b0cd78");
+                    replay.Status(diagnostic);
+                    replay.Status(oldHead, id: 70);
+                    CollectionAssert.AreEqual(new[] { translated }, speaker.Accepted.ToArray());
+
+                    replay.Receiver.SeekLogPlayback(0);
+                    replay.Status(laterSuffix, id: 70, chunkSequence: 1);
+                    replay.Status(diagnostic);
+                    CollectionAssert.AreEqual(new[] { translated, diagnostic }, speaker.Accepted.ToArray());
+
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040603ffu, "92b0cd78");
+                    replay.Status(diagnostic);
+                    Assert.AreEqual(translated, speaker.Accepted[speaker.Accepted.Count - 1]);
+                }
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void ReplayExpiredTailKeepsGapWithoutImmediateOrHudSpeech()
+        {
+            const string diagnostic = "RangeFinder: Temperature alert";
+            const string tail = "unrelated sensor diagnostic";
+            var head = new string('X', 50);
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040603ffu, "92b0cd78");
+                    replay.Status(head, id: 70);
+                    replay.Receiver.SeekLogPlayback(0);
+                    replay.Status(tail, id: 70, chunkSequence: 1);
+                    replay.Status(diagnostic);
+                    CollectionAssert.AreEqual(new[] { diagnostic }, speaker.Accepted.ToArray());
+
+                    // Age only the pending fragment. The next heartbeat drives normal expiry.
+                    const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+                    var context = typeof(MAVLinkInterface).GetField("playbackStatusTextDisplay", fields)
+                        .GetValue(replay.Receiver);
+                    var assembler = context.GetType().GetField("Assembler", fields).GetValue(context);
+                    var pending = (System.Collections.IDictionary)assembler.GetType().GetField("pending", fields)
+                        .GetValue(assembler);
+                    void ExpireOnHeartbeat()
+                    {
+                        Assert.AreEqual(1, pending.Count);
+                        foreach (var item in pending.Values)
+                            item.GetType().GetField("LastChunk", fields).SetValue(item, DateTime.MinValue);
+                        replay.Prove(MAV_TYPE.QUADROTOR, 0x040603ffu, "92b0cd78");
+                        Assert.AreEqual(0, pending.Count);
+                    }
+
+                    ExpireOnHeartbeat();
+                    var state = replay.Receiver.MAV.cs;
+                    var row = state.messages[state.messages.Count - 1];
+                    Assert.AreEqual(" ... " + tail, row.message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.WARNING, row.severity);
+                    Assert.IsTrue(state.messageHigh.EndsWith(tail, StringComparison.Ordinal));
+                    CollectionAssert.AreEqual(new[] { diagnostic }, speaker.Accepted.ToArray());
+                    var poll = typeof(CurrentState).GetMethod("SpeakHighMessageIfChanged", fields);
+                    poll.Invoke(state, new object[] { speaker, "" });
+                    CollectionAssert.AreEqual(new[] { diagnostic }, speaker.Accepted.ToArray());
+
+                    replay.Status(diagnostic);
+                    replay.Status(head, id: 71);
+                    ExpireOnHeartbeat();
+                    replay.Status(tail, id: 72, chunkSequence: 1);
+                    replay.Status(head, id: 72);
+                    CollectionAssert.AreEqual(new[] { diagnostic, "测距仪：温度告警", head, head + tail },
+                        speaker.Accepted.ToArray());
+                }
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void ReviewedLinkAlertsShareQueueWhileHudAndMessagesRetainTheirOwnText()
         {
             WithSpeech(speaker =>
@@ -1088,6 +1217,61 @@ namespace MissionPlannerTests.Utilities
                 CollectionAssert.AreEqual(new[]
                 {
                     mcuAlert, mcuAlert, unreviewedAlert, wrongCase, "Configure PRX2_MIN and PRX3_MAX", mcuAlert,
+                }, speaker.Accepted.ToArray());
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void ReviewedArduPilotBarometerSpeechUsesOfficialIdentityAndOriginalInfoThreshold()
+        {
+            const string noSensor = "Baro: no sensors found, skipping calibration";
+            const string watchdog = "Baro: skipping calibration after WDG reset";
+            const string noSensorChinese = "气压计：未检测到传感器，跳过校准";
+            const string watchdogChinese = "气压计：看门狗复位后跳过校准";
+            const uint release = 0x040703ffu;
+
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.GROUND_ROVER, release, CopterHash);
+                    replay.Status(noSensor, MAV_SEVERITY.INFO);
+                    replay.Status(watchdog, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(0, speaker.Accepted.Count, "INFO remains silent at the default threshold.");
+
+                    Settings.Instance["severity"] = "6";
+                    replay.Status(noSensor, MAV_SEVERITY.INFO);
+                    replay.Status(watchdog, MAV_SEVERITY.INFO);
+                    replay.Status(watchdog, MAV_SEVERITY.WARNING);
+                    replay.Status(watchdog, MAV_SEVERITY.INFO, component: 2);
+
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-Hans");
+                    replay.Status(watchdog, MAV_SEVERITY.INFO);
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, release, "7881f752");
+                    replay.Status(watchdog, MAV_SEVERITY.INFO);
+                    replay.Status(noSensor, MAV_SEVERITY.INFO);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.GROUND_ROVER, release, "deadbeef");
+                    replay.Status(watchdog, MAV_SEVERITY.INFO);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.SUBMARINE, release, CopterHash);
+                    replay.Status(watchdog, MAV_SEVERITY.INFO);
+                }
+
+                CollectionAssert.AreEqual(new[]
+                {
+                    noSensorChinese, watchdogChinese,
+                    watchdog, watchdog, watchdog, // WARNING, secondary component, original Chinese UI
+                    watchdogChinese, noSensor, watchdog, watchdog,
                 }, speaker.Accepted.ToArray());
             });
         }

@@ -38,6 +38,7 @@ namespace MissionPlanner
         {
             internal readonly MessageDisplayContext Messages = new MessageDisplayContext();
             internal readonly FirmwareSpeechSourceProof Sources = new FirmwareSpeechSourceProof();
+            internal readonly SpeechStatusTextAssembler Assembler = new SpeechStatusTextAssembler();
         }
 
         public string MessagesDisplaySuffix(List<(DateTime time, string message, byte severity)> source,
@@ -5582,6 +5583,14 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                     if (debugmavlink)
                         DebugPacket(message);
 
+                    // Seek replaces the playback context, not the live connection.
+                    // Neither source proof nor partial speech text crosses that boundary.
+                    if (fromLogPlayback && playbackDisplayGeneration != null)
+                    {
+                        speechProofGeneration = playbackDisplayGeneration.Sources;
+                        speechAssemblerGeneration = playbackDisplayGeneration.Assembler;
+                    }
+
                     bool displayPrimary = compid == 1 &&
                         ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay));
                     if (displayPrimary && (msgid == (uint)MAVLINK_MSG_ID.HEARTBEAT ||
@@ -5593,7 +5602,6 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                         if (fromLogPlayback && playbackDisplayGeneration != null &&
                             ReferenceEquals(playbackDisplayGeneration, Volatile.Read(ref playbackStatusTextDisplay)))
                         {
-                            playbackDisplayGeneration.Sources.Observe(sysid, compid, message);
                             playbackDisplayGeneration.Messages.Observe(rows, message);
                         }
                     }
@@ -5602,14 +5610,16 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                     {
                         var msg = message.ToStructure<mavlink_statustext_t>();
                         string completeText = speechAssemblerGeneration.Add(sysid, compid, msg, out bool consistent);
-                        ProcessExpiredStatusText(displayGeneration, speechProofGeneration, speechAssemblerGeneration);
+                        ProcessExpiredStatusText(displayGeneration, speechProofGeneration, speechAssemblerGeneration,
+                            fromLogPlayback);
                         if (completeText != null)
                             ProcessStatusText(sysid, compid, msg.severity, completeText, displayGeneration,
                                 speechProofGeneration, message, msg, consistent, fromLogPlayback,
                                 fromLogPlayback ? playbackDisplayGeneration : null);
                     }
                     else if (speechAssemblerGeneration.HasPending)
-                        ProcessExpiredStatusText(displayGeneration, speechProofGeneration, speechAssemblerGeneration);
+                        ProcessExpiredStatusText(displayGeneration, speechProofGeneration, speechAssemblerGeneration,
+                            fromLogPlayback);
 
                     if (Settings.Instance["autoParamCommit"] == null ||
                         Settings.Instance.GetBoolean("autoParamCommit") == true)
@@ -5642,12 +5652,13 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
         }
 
         private void ProcessExpiredStatusText(MessageDisplayContext displayGeneration,
-            FirmwareSpeechSourceProof speechProofGeneration, SpeechStatusTextAssembler assembler)
+            FirmwareSpeechSourceProof speechProofGeneration, SpeechStatusTextAssembler assembler, bool fromLogPlayback)
         {
             if (!ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay))) return;
             foreach (var late in assembler.TakeExpired())
                 ProcessStatusText(late.sysid, late.compid, late.severity, late.text, displayGeneration,
-                    speechProofGeneration, null, default, false);
+                    speechProofGeneration, null, default, false, fromLogPlayback,
+                    suppressSpeech: fromLogPlayback && late.missingStart);
         }
 
         internal bool SendPx4EventRequest(Px4LiveEvents context, MAVLINK_MSG_ID id, object request, uint system, byte component)
@@ -5704,7 +5715,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
         private void ProcessStatusText(uint sysid, byte compid, byte severity, string logdata,
             MessageDisplayContext displayGeneration, FirmwareSpeechSourceProof speechProofGeneration,
             MAVLinkMessage sourcePacket, mavlink_statustext_t sourceText, bool verifiedCompleteMessage,
-            bool fromLogPlayback = false, PlaybackStatusTextDisplay playbackDisplay = null)
+            bool fromLogPlayback = false, PlaybackStatusTextDisplay playbackDisplay = null, bool suppressSpeech = false)
         {
             if (!ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay))) return;
             bool displayPrimary = compid == 1 &&
@@ -5715,6 +5726,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
             var hudState = MAVlist[sysid, compid].cs;
             var messages = hudState.messages;
             bool enhancedChineseSpeech = MissionPlanner.ArduPilot.Common.UseEnhancedSpeech;
+            var voiceDisplay = fromLogPlayback ? playbackDisplay?.Messages : displayGeneration;
             Func<string> reviewedSuffix = null;
             Func<string> displayOnlySuffix = null;
             if (enhancedChineseSpeech && displayPrimary && verifiedCompleteMessage)
@@ -5787,7 +5799,10 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
             if (!printit) return;
 
             FirmwareSpeechAlert speechAlert = null;
-            if (enhancedChineseSpeech && selectedSpeechSource)
+            // Keep the replay gap visible, but never read a tail without its first chunk.
+            if (suppressSpeech)
+                speechAlert = new FirmwareSpeechAlert(null, suppress: true);
+            else if (enhancedChineseSpeech && selectedSpeechSource)
             {
                 var voiceSuffix = reviewedSuffix;
                 if (voiceSuffix == null && displayOnlySuffix != null && displayPrimary && sourcePacket != null)
@@ -5798,7 +5813,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 }
                 if (voiceSuffix == null && verifiedCompleteMessage && displayPrimary && sourcePacket != null)
                 {
-                    var healthSpeech = displayGeneration.TranslatePx4HealthSpeech(messages, sourceText, logdata);
+                    var healthSpeech = voiceDisplay?.TranslatePx4HealthSpeech(messages, sourceText, logdata);
                     if (healthSpeech != null)
                         voiceSuffix = VerifiedSuffix(healthSpeech);
                 }
@@ -5806,10 +5821,12 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 {
                     if (!MissionPlanner.ArduPilot.Common.UseEnhancedSpeech ||
                         !ReferenceEquals(messages, hudState.messages) ||
-                        !ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay))) return null;
+                        !ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay)) ||
+                        (fromLogPlayback && !ReferenceEquals(playbackDisplay,
+                            Volatile.Read(ref playbackStatusTextDisplay)))) return null;
                     if (displayPrimary && sourcePacket != null)
                     {
-                        var displayTranslation = displayGeneration.VoiceSuffix(messages, row);
+                        var displayTranslation = voiceDisplay?.VoiceSuffix(messages, row);
                         if (!string.IsNullOrEmpty(displayTranslation)) return displayTranslation;
                     }
                     return sysid == sysidcurrent ? voiceSuffix?.Invoke() : null;

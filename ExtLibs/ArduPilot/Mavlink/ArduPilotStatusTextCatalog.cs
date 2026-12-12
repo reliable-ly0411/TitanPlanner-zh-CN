@@ -195,11 +195,38 @@ namespace MissionPlanner
         internal static string TranslateDisplay(Autopilot autopilot, Vehicle vehicle, uint version, byte[] hash,
             byte severity, string raw) => MatchRules(autopilot, vehicle, version, hash, severity, raw, DisplayRules.BySeverity);
 
+        private static readonly HashSet<string> ReviewedBarometerSpeechKeys = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "Baro: no sensors found, skipping calibration",
+            "Baro: skipping calibration after WDG reset",
+        };
+
         internal static string TranslateReviewedDisplaySpeech(Autopilot autopilot, Vehicle vehicle, uint version, byte[] hash,
-            byte severity, string raw) =>
-            version >= 0x04040000u
-                ? MatchRules(autopilot, vehicle, version, hash, severity, raw, DisplayRules.BySeverity, ReviewedDisplaySpeechKeys)
-                : null;
+            byte severity, string raw)
+        {
+            if (version < 0x04040000u)
+                return null;
+
+            // These two INFO messages come from AP_Baro.cpp in the verified
+            // ArduPilot 4.7.3 official builds. Keep the narrower display
+            // scope for each message as well as the caller's INFO threshold.
+            if (ReviewedBarometerSpeechKeys.Contains(raw))
+            {
+                if (version != 0x040703ffu || vehicle == Vehicle.SUBMARINE ||
+                    severity != (byte)MAVLink.MAV_SEVERITY.INFO || hash?.Length != 8)
+                    return null;
+
+                var fingerprint = Encoding.ASCII.GetString(hash);
+                if (fingerprint != "d9c5097c" && fingerprint != "7881f752")
+                    return null;
+
+                return MatchRules(autopilot, vehicle, version, hash, severity, raw,
+                    DisplayRules.BySeverity, ReviewedBarometerSpeechKeys);
+            }
+
+            return MatchRules(autopilot, vehicle, version, hash, severity, raw,
+                DisplayRules.BySeverity, ReviewedDisplaySpeechKeys);
+        }
 
         private static string MatchRules(Autopilot autopilot, Vehicle vehicle, uint version, byte[] hash,
             byte severity, string raw, StatusRule[][] rules, HashSet<string> allowedKeys = null)
