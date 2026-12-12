@@ -124,7 +124,7 @@ namespace MissionPlannerTests.Utilities
                 {
                     replay.Prove(MAV_TYPE.QUADROTOR, 0x040703ffu, CopterHash);
                     var state = replay.Receiver.MAV.cs;
-                    string Poll(string previous) => (string)hudPoll.Invoke(state, new object[] { speaker, previous });
+                    string Poll(string priorText) => (string)hudPoll.Invoke(state, new object[] { speaker, priorText });
                     replay.Status(raw);
                     var previous = Poll("");
                     Assert.AreEqual(raw, previous);
@@ -134,6 +134,10 @@ namespace MissionPlannerTests.Utilities
                     Assert.AreEqual("", state.messageHigh);
                     previous = Poll(previous);
                     Assert.AreEqual("", previous);
+                    CollectionAssert.AreEqual(new[] { raw }, speaker.Accepted.ToArray());
+
+                    replay.Status("PreArm: Synthetic sensor warning");
+                    Assert.AreEqual("", Poll(previous));
                     CollectionAssert.AreEqual(new[] { raw }, speaker.Accepted.ToArray());
 
                     speaker.IsReady = false;
@@ -1209,8 +1213,9 @@ namespace MissionPlannerTests.Utilities
 
                 CollectionAssert.AreEqual(new[]
                 {
-                    noSensorChinese, watchdogChinese, watchdog,
-                    watchdog, watchdogChinese, noSensor, watchdog, watchdog,
+                    noSensorChinese, watchdogChinese,
+                    watchdog, watchdog, watchdog, // WARNING, secondary component, original Chinese UI
+                    watchdogChinese, noSensor, watchdog, watchdog,
                 }, speaker.Accepted.ToArray());
             });
         }
