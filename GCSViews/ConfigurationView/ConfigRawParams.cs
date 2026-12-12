@@ -1052,11 +1052,17 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             {
                 var rows = Params.Rows.Cast<DataGridViewRow>().ToArray();
                 var visible = rows.Select(row => row.Visible).ToArray();
-                if (searchfor.Length >= 2 || searchfor.Length == 0 || UseEnhancedParameterDescriptions)
+                // The checkbox overrides below replace the text result. Avoid populating
+                // the session's description cache for a result that will be discarded.
+                if (!chk_modified.Checked && !chk_none_default.Checked &&
+                    (searchfor.Length >= 2 || searchfor.Length == 0 || UseEnhancedParameterDescriptions))
                 {
-                    Regex filter;
-                    try { filter = new Regex(searchfor.Replace("*", ".*").Replace("..*", ".*"), RegexOptions.IgnoreCase | RegexOptions.Compiled | RegexOptions.Singleline); }
-                    catch (ArgumentException) { filter = new Regex(Regex.Escape(searchfor), RegexOptions.IgnoreCase | RegexOptions.Singleline); }
+                    Regex filter = null;
+                    if (searchfor.Length != 0)
+                    {
+                        try { filter = new Regex(searchfor.Replace("*", ".*").Replace("..*", ".*"), RegexOptions.IgnoreCase | RegexOptions.Compiled | RegexOptions.Singleline); }
+                        catch (ArgumentException) { filter = new Regex(Regex.Escape(searchfor), RegexOptions.IgnoreCase | RegexOptions.Singleline); }
+                    }
 
                     for (int i = 0; i < rows.Length; i++)
                     {
@@ -1065,8 +1071,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         visible[i] = false;
                         if (name != filterPrefix.TrimEnd('_') && !name.StartsWith(filterPrefix))
                             continue;
-                        // Search the complete versioned metadata, including rows that have never been scrolled into view.
-                        if (UseEnhancedParameterDescriptions && MatchesParameterDescription(name, filter))
+                        // An empty search matches every name that passed the prefix check.
+                        if (filter == null || (UseEnhancedParameterDescriptions && MatchesParameterDescription(name, filter)))
                         {
                             visible[i] = true;
                             continue;
