@@ -5610,14 +5610,16 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                     {
                         var msg = message.ToStructure<mavlink_statustext_t>();
                         string completeText = speechAssemblerGeneration.Add(sysid, compid, msg, out bool consistent);
-                        ProcessExpiredStatusText(displayGeneration, speechProofGeneration, speechAssemblerGeneration);
+                        ProcessExpiredStatusText(displayGeneration, speechProofGeneration, speechAssemblerGeneration,
+                            fromLogPlayback);
                         if (completeText != null)
                             ProcessStatusText(sysid, compid, msg.severity, completeText, displayGeneration,
                                 speechProofGeneration, message, msg, consistent, fromLogPlayback,
                                 fromLogPlayback ? playbackDisplayGeneration : null);
                     }
                     else if (speechAssemblerGeneration.HasPending)
-                        ProcessExpiredStatusText(displayGeneration, speechProofGeneration, speechAssemblerGeneration);
+                        ProcessExpiredStatusText(displayGeneration, speechProofGeneration, speechAssemblerGeneration,
+                            fromLogPlayback);
 
                     if (Settings.Instance["autoParamCommit"] == null ||
                         Settings.Instance.GetBoolean("autoParamCommit") == true)
@@ -5650,12 +5652,13 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
         }
 
         private void ProcessExpiredStatusText(MessageDisplayContext displayGeneration,
-            FirmwareSpeechSourceProof speechProofGeneration, SpeechStatusTextAssembler assembler)
+            FirmwareSpeechSourceProof speechProofGeneration, SpeechStatusTextAssembler assembler, bool fromLogPlayback)
         {
             if (!ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay))) return;
             foreach (var late in assembler.TakeExpired())
                 ProcessStatusText(late.sysid, late.compid, late.severity, late.text, displayGeneration,
-                    speechProofGeneration, null, default, false);
+                    speechProofGeneration, null, default, false, fromLogPlayback,
+                    suppressSpeech: fromLogPlayback && late.missingStart);
         }
 
         internal bool SendPx4EventRequest(Px4LiveEvents context, MAVLINK_MSG_ID id, object request, uint system, byte component)
@@ -5712,7 +5715,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
         private void ProcessStatusText(uint sysid, byte compid, byte severity, string logdata,
             MessageDisplayContext displayGeneration, FirmwareSpeechSourceProof speechProofGeneration,
             MAVLinkMessage sourcePacket, mavlink_statustext_t sourceText, bool verifiedCompleteMessage,
-            bool fromLogPlayback = false, PlaybackStatusTextDisplay playbackDisplay = null)
+            bool fromLogPlayback = false, PlaybackStatusTextDisplay playbackDisplay = null, bool suppressSpeech = false)
         {
             if (!ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay))) return;
             bool displayPrimary = compid == 1 &&
@@ -5796,7 +5799,10 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
             if (!printit) return;
 
             FirmwareSpeechAlert speechAlert = null;
-            if (enhancedChineseSpeech && selectedSpeechSource)
+            // Keep the replay gap visible, but never read a tail without its first chunk.
+            if (suppressSpeech)
+                speechAlert = new FirmwareSpeechAlert(null, suppress: true);
+            else if (enhancedChineseSpeech && selectedSpeechSource)
             {
                 var voiceSuffix = reviewedSuffix;
                 if (voiceSuffix == null && displayOnlySuffix != null && displayPrimary && sourcePacket != null)

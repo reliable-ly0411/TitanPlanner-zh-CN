@@ -183,6 +183,62 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void ReplayExpiredTailKeepsGapWithoutImmediateOrHudSpeech()
+        {
+            const string diagnostic = "RangeFinder: Temperature alert";
+            const string tail = "unrelated sensor diagnostic";
+            var head = new string('X', 50);
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040603ffu, "92b0cd78");
+                    replay.Status(head, id: 70);
+                    replay.Receiver.SeekLogPlayback(0);
+                    replay.Status(tail, id: 70, chunkSequence: 1);
+                    replay.Status(diagnostic);
+                    CollectionAssert.AreEqual(new[] { diagnostic }, speaker.Accepted.ToArray());
+
+                    // Age only the pending fragment. The next heartbeat drives normal expiry.
+                    const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+                    var context = typeof(MAVLinkInterface).GetField("playbackStatusTextDisplay", fields)
+                        .GetValue(replay.Receiver);
+                    var assembler = context.GetType().GetField("Assembler", fields).GetValue(context);
+                    var pending = (System.Collections.IDictionary)assembler.GetType().GetField("pending", fields)
+                        .GetValue(assembler);
+                    void ExpireOnHeartbeat()
+                    {
+                        Assert.AreEqual(1, pending.Count);
+                        foreach (var item in pending.Values)
+                            item.GetType().GetField("LastChunk", fields).SetValue(item, DateTime.MinValue);
+                        replay.Prove(MAV_TYPE.QUADROTOR, 0x040603ffu, "92b0cd78");
+                        Assert.AreEqual(0, pending.Count);
+                    }
+
+                    ExpireOnHeartbeat();
+                    var state = replay.Receiver.MAV.cs;
+                    var row = state.messages[state.messages.Count - 1];
+                    Assert.AreEqual(" ... " + tail, row.message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.WARNING, row.severity);
+                    Assert.IsTrue(state.messageHigh.EndsWith(tail, StringComparison.Ordinal));
+                    CollectionAssert.AreEqual(new[] { diagnostic }, speaker.Accepted.ToArray());
+                    var poll = typeof(CurrentState).GetMethod("SpeakHighMessageIfChanged", fields);
+                    poll.Invoke(state, new object[] { speaker, "" });
+                    CollectionAssert.AreEqual(new[] { diagnostic }, speaker.Accepted.ToArray());
+
+                    replay.Status(diagnostic);
+                    replay.Status(head, id: 71);
+                    ExpireOnHeartbeat();
+                    replay.Status(tail, id: 72, chunkSequence: 1);
+                    replay.Status(head, id: 72);
+                    CollectionAssert.AreEqual(new[] { diagnostic, "测距仪：温度告警", head, head + tail },
+                        speaker.Accepted.ToArray());
+                }
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void ReviewedLinkAlertsShareQueueWhileHudAndMessagesRetainTheirOwnText()
         {
             WithSpeech(speaker =>
