@@ -143,11 +143,14 @@ namespace MissionPlanner.Utilities
             if (firmware == null || !Families.TryGetValue(firmware, out family)) return null;
             var hasReportedVersion = reportedVersion != null && reportedVersion.Build >= 0
                 && (reportedVersion.Major != 0 || reportedVersion.Minor != 0 || reportedVersion.Build != 0);
+            // Beta metadata is eligible only for the pinned primary-component lookup.
+            // TryCreateWithBuild still rejects prereleases, and FindSimulator requires the exact build.
+            var betaSimulator = simulator && hasReportedVersion && reportedVersion.Revision == 128;
             if (simulator && (!hasReportedVersion || flightCustomVersion == null ||
-                (reportedVersion.Revision != 0 && reportedVersion.Revision != 255)))
+                (reportedVersion.Revision != 0 && reportedVersion.Revision != 255 && !betaSimulator)))
                 return null;
             var developmentSimulator = simulator && reportedVersion.Revision == 0;
-            if (hasReportedVersion && reportedVersion.Revision >= 0 && reportedVersion.Revision != 255 && !developmentSimulator)
+            if (hasReportedVersion && reportedVersion.Revision >= 0 && reportedVersion.Revision != 255 && !developmentSimulator && !betaSimulator)
                 return null;
 
             Version parsed;
@@ -155,13 +158,17 @@ namespace MissionPlanner.Utilities
             if (string.IsNullOrEmpty(versionText))
             {
                 // Some vehicles only report the MAVLink version message. Its type must be explicitly official.
-                if (!hasReportedVersion || (reportedVersion.Revision != 255 && !developmentSimulator)) return null;
+                if (!hasReportedVersion || (reportedVersion.Revision != 255 && !developmentSimulator && !betaSimulator)) return null;
                 parsed = reportedVersion;
             }
             else
             {
                 // A development, prerelease or custom banner may not be promoted to an exact stable release.
-                var suffix = developmentSimulator ? "-dev" : "";
+                // MAVLink reports type 128 for both beta builds. Require the documented
+                // suffix when a banner is present, in addition to the exact wire identity.
+                var suffix = developmentSimulator ? "-dev" : betaSimulator
+                    ? (reportedVersion.Equals(new Version(4, 6, 0, 128)) ? "-beta2" : "-beta1")
+                    : "";
                 var match = Regex.Match(versionText, @"^(ArduCopter|ArduPlane|ArduRover|APM:Rover|Rover|ArduSub|AntennaTracker) V([0-9]+\.[0-9]+\.[0-9]+)" + suffix + @"(?: \(([0-9a-fA-F]{7,40})\))?$");
                 if (!match.Success) return null;
                 var reportedName = match.Groups[1].Value;
@@ -480,6 +487,7 @@ namespace MissionPlanner.Utilities
                 case "cache": label = "本地缓存"; break;
                 case "cache; refresh unavailable": label = "本地缓存（暂不可刷新）"; break;
                 case "reconstructed": label = "由固定版本源码重建"; break;
+                case "field-from-source": label = "由实际报告的固件构建源码生成"; break;
                 case "simulator-from-source": label = "由固定仿真构建源码生成"; break;
                 default: return origin;
             }
@@ -929,7 +937,8 @@ namespace MissionPlanner.Utilities
             var gitSha = (string)release.Attribute("gitSha");
             var digest = (string)release.Attribute("sourceSha256");
             var source = (string)release.Attribute("sourceUrl");
-            if ((string)release.Attribute("sourceKind") != "simulator-from-source" ||
+            var origin = (string)release.Attribute("sourceKind");
+            if ((origin != "simulator-from-source" && origin != "field-from-source") ||
                 !Regex.IsMatch(gitSha ?? "", "^[0-9a-f]{40}$") ||
                 source != "https://github.com/ArduPilot/ardupilot/tree/" + gitSha ||
                 !Regex.IsMatch(digest ?? "", "^[0-9a-f]{64}$") ||
@@ -937,11 +946,11 @@ namespace MissionPlanner.Utilities
                 throw new InvalidDataException("Invalid simulator metadata identity.");
 
             var snapshot = ParameterDescriptionSnapshot.Parse(release.Element("paramfile"), Enumerable.Empty<XComment>(),
-                context, context.VehicleName, false, digest, gitSha);
+                context, context.VehicleName, (string)release.Attribute("partial") == "true", digest, gitSha);
             if (snapshot.GitSha != gitSha || !snapshot.MatchesReportedBuild)
                 throw new InvalidDataException("Simulator metadata does not match the reported build.");
             snapshot.SourceUri = new Uri(source);
-            snapshot.Origin = "simulator-from-source";
+            snapshot.Origin = origin;
             snapshot.SourceTranslations = new ParameterDescriptionCatalog(release.Element("parameterTranslations"));
             return snapshot;
         }
