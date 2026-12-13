@@ -143,6 +143,109 @@ namespace MissionPlannerTests.Utilities
             });
         }
 
+        [DoNotParallelize]
+        [TestMethod]
+        public void RecordedPlaneThrottleWarningsKeepTheOriginalLevelAndBuild()
+        {
+            const string off = "Throttle failsafe off";
+            WithSpeech(_ =>
+            {
+                var voice = new CaptionSpeaker();
+                MAVLinkInterface.Speech = voice;
+                foreach (var (version, hash) in new[]
+                {
+                    (0x040703ffu, "4197cedf"), (0x04070480u, "87818d91"),
+                    (0x04080000u, "fe7540b4"), (0x04080000u, "a74db4b1")
+                })
+                using (var replay = new Replay())
+                {
+                    voice.Accepted.Clear();
+                    voice.Captions.Clear();
+                    replay.Prove(MAV_TYPE.FIXED_WING, version, hash);
+                    Settings.Instance["severity"] = "3";
+                    replay.Status(off);
+                    Assert.AreEqual(0, voice.Accepted.Count);
+                    Settings.Instance["severity"] = "4";
+                    replay.Status(off);
+                    Assert.AreEqual(off, replay.Receiver.MAV.cs.messageHigh);
+                    replay.Status(off, MAV_SEVERITY.CRITICAL);
+                    replay.Status(off + "!");
+                    replay.Status(off, component: 42);
+                    CollectionAssert.AreEqual(new[] { "油门失效保护已解除" },
+                        voice.Captions, hash);
+                    CollectionAssert.AreEqual(new[] { "油门失效保护已解除", off, off + "!", off },
+                        voice.Accepted, hash);
+                }
+
+                foreach (var (type, version, hash) in new[]
+                {
+                    (MAV_TYPE.QUADROTOR, 0x040703ffu, "4197cedf"),
+                    (MAV_TYPE.FIXED_WING, 0x040800ffu, "a74db4b1"),
+                    (MAV_TYPE.FIXED_WING, 0x040704ffu, "87818d91"),
+                    (MAV_TYPE.FIXED_WING, 0x04080000u, "fe7540b5")
+                })
+                using (var replay = new Replay())
+                {
+                    voice.Accepted.Clear();
+                    replay.Prove(type, version, hash);
+                    replay.Status(off);
+                    CollectionAssert.AreEqual(new[] { off }, voice.Accepted, hash);
+                }
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void RecordedCopterWarningsPreserveBothOccurrencesAndRejectUnprovenVariants()
+        {
+            const string reset = "EKF3 IMU0 forced reset";
+            const string disabled = "Warning: Arming Checks Disabled";
+            WithSpeech(_ =>
+            {
+                var voice = new CaptionSpeaker();
+                MAVLinkInterface.Speech = voice;
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x040603ffu, "c10adf90");
+                    replay.Status(reset);
+                    replay.Status(disabled);
+                    replay.Status(disabled);
+                    replay.Status("EKF3 IMU1 forced reset");
+                    replay.Status("EKF3 IMU2 forced reset");
+                    replay.Status("EKF3 IMU3 forced reset");
+                    replay.Status("EKF3 IMU00 forced reset");
+                    replay.Status("EKF3 IMU256 forced reset");
+                    replay.Status(reset, MAV_SEVERITY.CRITICAL);
+                    replay.Status(disabled, component: 42);
+                    replay.Status(disabled + "!");
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
+                    replay.Status(reset);
+                    CollectionAssert.AreEqual(new[] { "EKF3，0 号惯性测量单元已强制重置。",
+                        "警告，解锁检查已禁用。", "警告，解锁检查已禁用。",
+                        "EKF3，1 号惯性测量单元已强制重置。", "EKF3，2 号惯性测量单元已强制重置。",
+                        "EKF3 IMU3 forced reset", "EKF3 IMU00 forced reset", "EKF3 IMU256 forced reset", reset, disabled, disabled + "!", reset },
+                        voice.Accepted);
+                    CollectionAssert.AreEqual(new[] { "EKF3 IMU0 已强制重置", "警告：解锁检查已禁用",
+                        "警告：解锁检查已禁用", "EKF3 IMU1 已强制重置", "EKF3 IMU2 已强制重置" }, voice.Captions);
+                }
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+                foreach (var (type, version, hash) in new[]
+                {
+                    (MAV_TYPE.FIXED_WING, 0x040603ffu, "c10adf90"),
+                    (MAV_TYPE.QUADROTOR, 0x04060380u, "c10adf90"),
+                    (MAV_TYPE.QUADROTOR, 0x040603ffu, "c10adf91")
+                })
+                using (var replay = new Replay())
+                {
+                    voice.Accepted.Clear();
+                    replay.Prove(type, version, hash);
+                    replay.Status(reset);
+                    replay.Status(disabled);
+                    CollectionAssert.AreEqual(new[] { reset, disabled }, voice.Accepted);
+                }
+            });
+        }
+
         private sealed class Replay : IDisposable
         {
             private readonly MemoryStream log = new MemoryStream();

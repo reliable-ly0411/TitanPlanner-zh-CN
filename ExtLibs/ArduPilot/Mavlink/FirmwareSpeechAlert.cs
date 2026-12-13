@@ -129,6 +129,14 @@ namespace MissionPlanner
             lock (gate)
             {
                 if (!systems.TryGetValue(sysid, out var proof) || !IsConsistent(proof)) return null;
+                // Reuse the display proof, including its exact build, QUADROTOR,
+                // WARNING and single-digit IMU constraints. No other display row
+                // becomes eligible for speech.
+                if (completeRawText == "EKF3 IMU0 forced reset" || completeRawText == "EKF3 IMU1 forced reset" ||
+                    completeRawText == "EKF3 IMU2 forced reset" || completeRawText == "Warning: Arming Checks Disabled")
+                    return ArduPilotStatusTextCatalog.TranslateDisplay(proof.Autopilot, proof.Vehicle,
+                        proof.FlightVersion, proof.FlightHash, severity, completeRawText);
+
                 return ArduPilotStatusTextCatalog.TranslateReviewedDisplaySpeech(proof.Autopilot, proof.Vehicle,
                     proof.FlightVersion, proof.FlightHash, severity, completeRawText);
             }
