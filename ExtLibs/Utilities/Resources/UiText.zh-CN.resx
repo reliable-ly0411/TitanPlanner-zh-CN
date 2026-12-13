@@ -724,6 +724,14 @@
     <value>ADSB：无法初始化载具列表</value>
     <comment>"ADSB: Unable to initialize ADSB vehicle list"</comment>
   </data>
+  <data name="4d0ebc64101bc0bffafce473bbd79123c05181e6bb8ed10be858b4248a91eef3" xml:space="preserve">
+    <value>ADSB：使用 ICAO_id {0}，呼号 {1}</value>
+    <comment>"ADSB: Using ICAO_id {0} and Callsign {1}"</comment>
+  </data>
+  <data name="c1935690ccf97715c3b40e26239808457663e5865fb6d0a75cfc64f9318c9fcd" xml:space="preserve">
+    <value>ADSB：检测到 {0}，版本 v{1}.{2}.{3}，序列号：{4} {5}</value>
+    <comment>"ADSB:Detected {0} v{1}.{2}.{3} SN:{4} {5}"</comment>
+  </data>
   <data name="21680bb51136a2d154224dad7d191e2baa95079d1b1899dbcee8e4eef66a0a0f" xml:space="preserve">
     <value>ADS-B 发出识别信号</value>
     <comment>"ADSB_Out_Ident"</comment>
@@ -5002,6 +5010,26 @@
     <value>自动调参</value>
     <comment>"Autotune"</comment>
   </data>
+  <data name="18eec6e6a509803c7ad5f88e6cc2de4fa2e48225783f4cb8cb0c7deae21889e7" xml:space="preserve">
+    <value>自动调参未完成，已中止</value>
+    <comment>"Autotune aborted before finishing"</comment>
+  </data>
+  <data name="8c6435fb745e35c471f04cffefcf8ce790b857c9f0ddfd21e0d8e57d0b1c0ebe" xml:space="preserve">
+    <value>自动调参时当前轴超时，跳至下一轴</value>
+    <comment>"Autotune axis timeout, skipping to next axis"</comment>
+  </data>
+  <data name="3b0713aadcf3a72acbd1598121cf4be1702e994b43a502fde61fc51f3a27ec17" xml:space="preserve">
+    <value>自动调参成功完成</value>
+    <comment>"Autotune finished successfully"</comment>
+  </data>
+  <data name="f979fef4d811ba111e6a0267195258f6e563cb15cb9414b9371bf891206b53d9" xml:space="preserve">
+    <value>自动调参已返回空闲状态</value>
+    <comment>"Autotune returned to idle"</comment>
+  </data>
+  <data name="e54ad3bb9e014b74243705aa78c5215e56a987b5948c030ee95340b3fc4ce50d" xml:space="preserve">
+    <value>自动调参已开始</value>
+    <comment>"Autotune started"</comment>
+  </data>
   <data name="3a3cf2ddf72c6e18d7ada641aed37820a5d18c33e0d2e01c0d54ac9976951fa3" xml:space="preserve">
     <value>当前模式不允许自动调参！</value>
     <comment>"Autotuning not allowed in this mode!"</comment>
@@ -6389,6 +6417,10 @@
     <value>相机顶部朝前</value>
     <comment>"Camera top facing forward"</comment>
   </data>
+  <data name="17618281483b964762b3632de1398d469114312b97509e4ac89eca5cef7cea5e" xml:space="preserve">
+    <value>相机 {0} 的 CAMERA_INFORMATION（{1} {2}）由脚本设置</value>
+    <comment>"Camera {0} CAMERA_INFORMATION ({1} {2}) set from script"</comment>
+  </data>
   <data name="d4656fbbfd4cd3dd6b9318c0e4e9529c11eccc1405db8880b6c08dc50e6c8a95" xml:space="preserve">
     <value>相机：无法开始录像</value>
     <comment>"Camera: failed to start recording"</comment>
@@ -6396,6 +6428,10 @@
   <data name="66bd675ba28e3d794273a31ebbb9f6908404b8ff1b4c26828f7c6b13de13e63b" xml:space="preserve">
     <value>相机：无法停止录像</value>
     <comment>"Camera: failed to stop recording"</comment>
+  </data>
+  <data name="f26b257ba2420af920bf868f590695425f4331514cf8f76195964eacb7fa78b9" xml:space="preserve">
+    <value>相机：{0} {1}，固件版本：{2}.{3}.{4}.{5}</value>
+    <comment>"Camera: {0} {1} fw:{2}.{3}.{4}.{5}"</comment>
   </data>
   <data name="f0cb115f6532463e9782c4bdbb4d11b5defdd3fb0929fc6f7bb2357da2cb5a4f" xml:space="preserve">
     <value>校园操场</value>
@@ -6467,6 +6503,10 @@
   <data name="bba8c808dc5ef682c7c0106a750b0b796b44b9f5214e950ee14cde95ce6bcb30" xml:space="preserve">
     <value>采集设备</value>
     <comment>"Capture device"</comment>
+  </data>
+  <data name="abdd48fa889f491d1958801f5fa3029f0eb2a3f1d0efbd5030125b793b226c52" xml:space="preserve">
+    <value>正在将抓包数据保存到 {0}</value>
+    <comment>"Capturing to {0}"</comment>
   </data>
   <data name="894cce367aeca0ad7f963beaae2f671676b5243029742dd1a87540db10710d2d" xml:space="preserve">
     <value>电池节数</value>
@@ -7581,6 +7621,10 @@ Ctrl+O 从文件加载</value>
 </value>
     <comment>"Could not open the folder.\n"</comment>
   </data>
+  <data name="71ebdf1f2223cd4111e8a532bfdb133b17d2b66340969020364eb18308c50379" xml:space="preserve">
+    <value>无法读取任务</value>
+    <comment>"Could not read mission.\t"</comment>
+  </data>
   <data name="15eca028c847a48fe0b62eba18f18d0923e184f91a236f97e6b9b608980412c7" xml:space="preserve">
     <value>无法读取离线高程文件。</value>
     <comment>"Could not read the offline elevation files."</comment>
@@ -7936,6 +7980,14 @@ Ctrl+O 从文件加载</value>
   <data name="7a0bb2c50f098a71412e09a8166d82fb1dde5d23bb9600f9aaf4a232b3443258" xml:space="preserve">
     <value>数据链路和 GPS 均丢失：终止飞行</value>
     <comment>"DL and GPS lost: flight termination"</comment>
+  </data>
+  <data name="70d080f54978e2f1778b267a46c8349ceb8ce8e93b5f8beb1a8de88955b21e93" xml:space="preserve">
+    <value>DO JUMP 出现循环，已停止尝试</value>
+    <comment>"DO JUMP is cycling, giving up.\t"</comment>
+  </data>
+  <data name="f9b7bf6fe381d67928a3ad5b7852be2953cbc3e7c5d8af609ed360a5067bc90b" xml:space="preserve">
+    <value>DO JUMP 的重复执行已完成</value>
+    <comment>"DO JUMP repetitions completed.\t"</comment>
   </data>
   <data name="5e9db8196fa154c8950dd1c09b2618a23852b1631db9dcd01cb499c4b08f5e05" xml:space="preserve">
     <value>无法写入 DO JUMP 航点</value>
@@ -12402,6 +12454,10 @@ Ctrl+O 从文件加载</value>
     <value>GPS {0}：u-blox 正在识别信号</value>
     <comment>"GPS {0}: u-blox identifying signals"</comment>
   </data>
+  <data name="6135bcf8383a7240d55eb7fa80052e2c752f38ae16079656680b1f28ffdcece5" xml:space="preserve">
+    <value>GPS {0}：u-blox 模块：{1}</value>
+    <comment>"GPS {0}: u-blox module: {1}"</comment>
+  </data>
   <data name="b41f7eef6b70268ca153da61e02b2703d9f83fa9a9a57ee128251ad16815c40f" xml:space="preserve">
     <value>GPS {0}：u-blox 导航速率配置未完成（0x{1}）</value>
     <comment>"GPS {0}: u-blox navigation rate configuration 0x{1}"</comment>
@@ -12421,6 +12477,10 @@ Ctrl+O 从文件加载</value>
   <data name="648f59cc14fe5e12fb6682de3b61a86b782fa9e60789b2bbd66c9d19929e4f9f" xml:space="preserve">
     <value>GPS {0}：u-blox 协议版本过旧，无法使用 CFG-VALGET/VALSET</value>
     <comment>"GPS {0}: u-blox protocol too old for CFG-VALGET/VALSET"</comment>
+  </data>
+  <data name="940832a3d797584089b5186c240fe3c26d8dc06f84fe7de3cfc5f326510dd138" xml:space="preserve">
+    <value>GPS {0}：u-blox 协议：{1}</value>
+    <comment>"GPS {0}: u-blox protocol: {1}"</comment>
   </data>
   <data name="8b6ca0b700f9916f3e1ccdfbb74a70aef0995455e1e462fb72716bc44651bf29" xml:space="preserve">
     <value>GPS {0}：u-blox 原始数据速率配置未完成（0x{1}）</value>
@@ -12625,6 +12685,10 @@ Ctrl+O 从文件加载</value>
   <data name="721390f522d48af493d480cb56e809c507c8a058870f193038db8f8e3784e15c" xml:space="preserve">
     <value>地理围栏加载失败，围栏未激活</value>
     <comment>"Geofence load failed, fence is not active"</comment>
+  </data>
+  <data name="0579feb2778f935f3647bbc74c8c0554c7c0350105ebb16ca8fbe59036f6fbd5" xml:space="preserve">
+    <value>地理围栏加载失败，围栏未激活</value>
+    <comment>"Geofence load failed, fence is not active\t"</comment>
   </data>
   <data name="009c75f78af49bf36570e47e16eeb75531e2cd1aa4405d7dcb7b4887eee283c7" xml:space="preserve">
     <value>地理围栏需要有效的返航点</value>
@@ -16171,6 +16235,14 @@ Ctrl+O 从文件加载</value>
 必须将飞控平放并保持水平。</value>
     <comment>"Level your Autopilot to set default accelerometer scale factors for level flight (1 axis).\nThis requires you to place your autopilot flat and level."</comment>
   </data>
+  <data name="2f4cdd20c3c30e5e8161ac8e02f0561f7c940de5b899c1bc713ea10b05cf2d60" xml:space="preserve">
+    <value>检测到 LightWare {0}</value>
+    <comment>"LightWare {0} detected"</comment>
+  </data>
+  <data name="14127259f43a0782da9c62e586ee201a90c178154df1c783d60e5559935f99ab" xml:space="preserve">
+    <value>检测到 LightWare {0}（I2C）</value>
+    <comment>"LightWare {0} detected (I2C)"</comment>
+  </data>
   <data name="bc88485b7c5d3a2374b170d891be55330a544e9097fca1e45a140867fe2aa6c1" xml:space="preserve">
     <value>快速调参：限制 俯仰 D，{0} → {1}</value>
     <comment>"Limiting Pitch D {0} -&gt; {1}"</comment>
@@ -17457,6 +17529,14 @@ Ctrl+O 从文件加载</value>
     <value>最大偏移</value>
     <comment>"MaxOffset"</comment>
   </data>
+  <data name="0e05102bac365e077bdf56dc12a16cb4a22c47b8c69f1d675c14871f0b9b75e5" xml:space="preserve">
+    <value>已达到相对起飞点的最大高度（{0}）</value>
+    <comment>"Maximum altitude above home reached ({0})\t"</comment>
+  </data>
+  <data name="635dfa7af9c1ed2dde15775fa974fc2fa39558486b27937be9e18ae474e18866" xml:space="preserve">
+    <value>已达到距起飞点的最大距离（{0}）</value>
+    <comment>"Maximum distance from home reached ({0})\t"</comment>
+  </data>
   <data name="58523c0f973e51ded9fb90e1211a78183e8d4441bd8cd5e3e95c2eb46556c6e4" xml:space="preserve">
     <value>已达到最大飞行时间</value>
     <comment>"Maximum flight time reached"</comment>
@@ -18278,6 +18358,10 @@ Ctrl+O 从文件加载</value>
   <data name="c776bc310bc48328ad9d99f3b7f8f6d77488bef9c1883aa85949324d6174c318" xml:space="preserve">
     <value>无法设置任务项</value>
     <comment>"Mission item could not be set.\t"</comment>
+  </data>
+  <data name="51b8071239eb1624fcb007bd8193320489437f4adf6ea8c1e79c6739cf2d9cd6" xml:space="preserve">
+    <value>任务项索引越界，当前索引为 {0}，最大值为 {1}</value>
+    <comment>"Mission item index out of bound, index: {0}, max: {1}.\t"</comment>
   </data>
   <data name="65e1333d60fcc31b846e43010e760ffc6fb0a71fb62f2cbd0987348c81e161a4" xml:space="preserve">
     <value>无法读取任务的着陆项</value>
@@ -19202,6 +19286,10 @@ Ctrl+O 从文件加载</value>
   <data name="3ba32a2860fba598d1883b485244c2a0d84db41ef11698dd2a930a8e66fd1452" xml:space="preserve">
     <value>任务 {0}：绞盘控制</value>
     <comment>"Mission: {0} Winch"</comment>
+  </data>
+  <data name="976b8807f53172b9a7c502ae1b317e44fb0cb96b34d12674285ae039c841aa81" xml:space="preserve">
+    <value>反向执行任务：收到不含位置的任务项，已忽略</value>
+    <comment>"MissionReverse: Got a non-position mission item, ignoring it\t"</comment>
   </data>
   <data name="b12c7045eb12866afa145e5b0d71547f523fc8f913446a6fe634d01729e656da" xml:space="preserve">
     <value>开始任务</value>
@@ -21283,9 +21371,17 @@ Ctrl+O 从文件加载</value>
     <value>云台：Topotek 固件 v{0}.{1}.{2}</value>
     <comment>"Mount: Topotek v{0}.{1}.{2}"</comment>
   </data>
+  <data name="b0124205d017e43d02be00d3eff6ee589660bfe96c01da29f5025a46306f379d" xml:space="preserve">
+    <value>云台：Xacti 固件版本：{0}</value>
+    <comment>"Mount: Xacti fw:{0}"</comment>
+  </data>
   <data name="bf041afd9cfd93c277c7dd3578632180af5b85ab198aae1e854812bd3e93472a" xml:space="preserve">
     <value>云台：无法启动兴趣点跟踪线程</value>
     <comment>"Mount: failed to start POI thread"</comment>
+  </data>
+  <data name="06e34835765c3d446255833c52181b7fb170bab4a958908c839406a9b1db07ae" xml:space="preserve">
+    <value>云台：{0} {1}，固件版本：{2}.{3}.{4}.{5}</value>
+    <comment>"Mount: {0} {1} fw:{2}.{3}.{4}.{5}"</comment>
   </data>
   <data name="b58330ac25057a441365f4f4f1be20daba2d6d940142c891231e0eac66843ff4" xml:space="preserve">
     <value>下移</value>
@@ -21398,6 +21494,10 @@ Ctrl+O 从文件加载</value>
   <data name="65df858ff84fb90000dedb8598048433644250517e4eaa8e3afb4265f8ef472f" xml:space="preserve">
     <value>导航完整性类别（NIC）</value>
     <comment>"NIC"</comment>
+  </data>
+  <data name="a3e1065139c10098c424a12256b58a603617df5bea4b9a8a5688b647ac66c2df" xml:space="preserve">
+    <value>NMEA 类型：{0}，版本：{1}，构建日期：{2}</value>
+    <comment>"NMEA {0} {1} {2}"</comment>
   </data>
   <data name="717091bbb0733b0301646e7666e456977f658e69e7595f0c4a0fe790f0bc0d19" xml:space="preserve">
     <value>未检测到遥控接收机</value>
@@ -21835,6 +21935,10 @@ Ctrl+O 从文件加载</value>
   <data name="c142826be751476e7263bc0ee8089bc6b102ce6092d146740d9c93669cd6de84" xml:space="preserve">
     <value>未配置备降点</value>
     <comment>"No rally point configured"</comment>
+  </data>
+  <data name="9916aed5aec06f548b8cf414d0d1a4e4317fb2153020352cd472c149c05566fc" xml:space="preserve">
+    <value>未配置备降点</value>
+    <comment>"No rally point configured\t"</comment>
   </data>
   <data name="35f3fc9e682992e5a8025835c6b9afae33b76c4712a2041175248ddd8af71965" xml:space="preserve">
     <value>尚未设置返回位置</value>
@@ -22325,6 +22429,14 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
   <data name="cf485316963a2adc70e36bc34cca5c5ddc88275d08599dd993af32d9161f2ef7" xml:space="preserve">
     <value>OpenDroneID 系统连接已恢复</value>
     <comment>"OpenDroneID system regained\t"</comment>
+  </data>
+  <data name="0c43e98c7edadd8093a44c478eb49dbfca9d0a34dc3ab92379045234ddef798c" xml:space="preserve">
+    <value>OpenDroneID：标识符已锁定为 {0}</value>
+    <comment>"OpenDroneID: ID is locked as {0}"</comment>
+  </data>
+  <data name="43c25fd96a9558698799c2781b75a953de500eccc348cdd81ac78e3352c3b188" xml:space="preserve">
+    <value>OpenDroneID：已锁定的 UAS_ID：{0}</value>
+    <comment>"OpenDroneID: Locked UAS_ID: {0}"</comment>
   </data>
   <data name="1f4b936d5362d6a8b54cca0100321bf31f827aa0ab60121c9881e9fe6c04a82e" xml:space="preserve">
     <value>操作超时</value>
@@ -26603,6 +26715,10 @@ VLAN 标记</value>
   <data name="b699b5ab7530630025b696798b5924e5b8b103258d3f528496bc196d958cecc6" xml:space="preserve">
     <value>预检失败：SD 卡上有任务看门狗转储</value>
     <comment>"Preflight Fail: Task watchdog dumps present on SD"</comment>
+  </data>
+  <data name="abbf3e11301c1e4ceec993b257c7c11520bf3e5a9d72ddc7960111f6183f42d7" xml:space="preserve">
+    <value>预检失败：缺少空中交通避让系统</value>
+    <comment>"Preflight Fail: Traffic avoidance system missing"</comment>
   </data>
   <data name="23727df6838081ec540372e3adb76066db0335d76e89ee399199038c955f981d" xml:space="preserve">
     <value>预检失败：UAVCAN 固件正在更新</value>
@@ -32743,6 +32859,22 @@ Acc：当前测定位置的精度
     <value>抛投起飞模式</value>
     <comment>"THROW Mode"</comment>
   </data>
+  <data name="a9fd1f7c50c155eaedc8ed186286e19c18e3971abf38bbfbe573fd54680e0ddc" xml:space="preserve">
+    <value>空中交通更新：与 {0} 的冲突已解除</value>
+    <comment>"TRAFFIC UPDATE: {0} is no longer in conflict!"</comment>
+  </data>
+  <data name="3e9b80c5237932060618ff0ffbd6c3f6725af7fdbec45fd393d797c4daa7a55a" xml:space="preserve">
+    <value>空中交通警告：{0}！正在保持位置。距离 {1} 米，方位 {2} 度</value>
+    <comment>"TRAFFIC: {0} Holding position! dst {1}, hdg {2}\t"</comment>
+  </data>
+  <data name="0b3ea362250db869e6c9723d0011f027768fc52f4f39c4f46bdfb5b2d259850d" xml:space="preserve">
+    <value>空中交通警告：{0}！正在降落。距离 {1} 米，方位 {2} 度</value>
+    <comment>"TRAFFIC: {0} Landing! dst {1}, hdg  {2}\t"</comment>
+  </data>
+  <data name="f22aaa55596b641d9a08b9ea550c2d1fd827bf123a62e07f0f3b50cbd2c4932c" xml:space="preserve">
+    <value>空中交通警告：{0}！正在返航。距离 {1} 米，方位 {2} 度</value>
+    <comment>"TRAFFIC: {0} Returning home! dst {1}, hdg {2}\t"</comment>
+  </data>
   <data name="a17da7ac37aaeb94a232ea30d69c0eeb0b148946bdf0ad8b21557192ab4e92e7" xml:space="preserve">
     <value>训练模式</value>
     <comment>"TRAINING Mode"</comment>
@@ -32754,6 +32886,26 @@ Acc：当前测定位置的精度
   <data name="b5e3c22344be2ffc5d7e18791568f3759c4288dd7c301e4ee3c92f5ad4bb1bf2" xml:space="preserve">
     <value>微调：设置参数失败</value>
     <comment>"TRIM: PARAM SET FAIL\t"</comment>
+  </data>
+  <data name="fe7a9419427e951b5490d9cc218e7f3a2cf0cf94c6c3eec34c28da2efdc5dbc7" xml:space="preserve">
+    <value>TRMP 实例：{0}，转速：{1} rpm，功率：{2}，电压：{3}，电流：{4}，电路板温度：{5}，定子温度：{6}</value>
+    <comment>"TRMP i:{0} rpm:{1} p:{2} V:{3} C:{4} PT:{5} MT:{6}"</comment>
+  </data>
+  <data name="d2448dd304f61a1cf4b38f187129f636957844c03efd9df975e4a47c7b84dad8" xml:space="preserve">
+    <value>TRMS 实例：{0}，状态标志：{1}，错误标志：{2}</value>
+    <comment>"TRMS i:{0} S:{1} Err:{2}"</comment>
+  </data>
+  <data name="ad596f05430028ecba1396133d1842310c1206a87043ce0e24dccb3e5ecd5128" xml:space="preserve">
+    <value>TRQD 实例：{0}，健康状态：{1}，期望转速：{2}，实际转速：{3}，解析成功：{4}，解析错误：{5}</value>
+    <comment>"TRQD i:{0} h:{1} dspd:{2} spd:{3} succ:{4} err:{5}"</comment>
+  </data>
+  <data name="472a2831f4c5e97e1731d37d00acf0237bfa04e1b6038619f3132d31dea398fe" xml:space="preserve">
+    <value>TRSE 实例：{0}，主控软件版本：{1}，标志：{2}，电机类型/软件版本：{3}/{4}，电池类型/容量/电量：{5}/{6}/{7}%</value>
+    <comment>"TRSE i:{0} v:{1} F:{2} Mot:{3}/{4} Bat:{5}/{6}/{7}%"</comment>
+  </data>
+  <data name="00b56ff3b6fae1ffc8934dabfe5dcff764a271777728fca0ce8199174c60b625" xml:space="preserve">
+    <value>TRST 实例：{0}，标志：{1}，错误码：{2}，电机电压：{3}，电机电流：{4}，功率：{5}，电机温度：{6}，电池电量（%）：{7}，电池电压：{8}，电池电流：{9}</value>
+    <comment>"TRST i:{0}, F:{1} Err:{2} MV:{3} MC:{4} P:{5} MT:{6} B%:{7} BV:{8} BC:{9}"</comment>
   </data>
   <data name="995703c6d5f4bedd56369cc60317fe89aa5285ceb74aaed54aa324fa4ef75483" xml:space="preserve">
     <value>翻正自救</value>
@@ -32883,6 +33035,10 @@ Acc：当前测定位置的精度
   <data name="0a9dacfe6135284a297ee2c75b2311a1b92bd40241162236427cf5850f6e6bfa" xml:space="preserve">
     <value>起飞超时：速度 {0} m/s 低于 4m/s</value>
     <comment>"Takeoff timeout: {0} m/s speed &lt; 4m/s"</comment>
+  </data>
+  <data name="dede4ca4852079dbdf2bd7fccf1490acac7b1c812e9ae1c3aa695212aed7a297" xml:space="preserve">
+    <value>起飞至高于起飞点 {0} 米的位置</value>
+    <comment>"Takeoff to {0} meters above home\t"</comment>
   </data>
   <data name="daa7a7c1067347ef93ef039a0dff65ca54b1da8a036e1fc7d819b37cbadec62b" xml:space="preserve">
     <value>起飞至 {0}m，航程 {1}m，航向 {2}°</value>
@@ -34166,6 +34322,10 @@ Acc：当前测定位置的精度
     <value>转换阶段正在等待空速达到要求</value>
     <comment>"Transition airspeed wait"</comment>
   </data>
+  <data name="141fa5519bd6be20c7e41cf361b9aa4d28d73a987052ba54c8958f46bc1c7915" xml:space="preserve">
+    <value>解锁状态切换被拒绝：从 {0} 到 {1}</value>
+    <comment>"Transition denied: {0} to {1}\t"</comment>
+  </data>
   <data name="fc8990f5c480a21e3fc76c3afcf189b185095890ee45cc0ded5dde29126f1629" xml:space="preserve">
     <value>已完成模式转换</value>
     <comment>"Transition done"</comment>
@@ -35316,6 +35476,10 @@ Acc：当前测定位置的精度
     <value>警报管理器</value>
     <comment>"Warning Manager"</comment>
   </data>
+  <data name="3235bf8065ddf62bb28ff50a2b9bcdf283cf30a85123a83f64706e0ef585184e" xml:space="preserve">
+    <value>空中交通警告：{0}！距离 {1} 米，方位 {2} 度</value>
+    <comment>"Warning TRAFFIC {0}! dst {1}, hdg {2}\t"</comment>
+  </data>
   <data name="18367f1c82eef06417d6956469a7ba05c8aa006a664ac1ecd2a20f360518ade9" xml:space="preserve">
     <value>警告：这将重新写入任务、解锁并发送起飞命令（多旋翼）</value>
     <comment>"Warning this will reprogram your mission, arm and issue a takeoff command (copter)"</comment>
@@ -35347,6 +35511,10 @@ Acc：当前测定位置的精度
   <data name="c93665ac56e8f6a598561739d521bf5f7e72963a323eaedcfd5d6a5e42301110" xml:space="preserve">
     <value>警告：未找到主陀螺仪</value>
     <comment>"Warning: Primary gyro not found"</comment>
+  </data>
+  <data name="a66bac51407f71482f926f2f6dae772dd19f7e3cc69e62ad337ce4d80e40db47" xml:space="preserve">
+    <value>警告：航点 {0} 低于起飞点</value>
+    <comment>"Warning: Waypoint {0} below home\t"</comment>
   </data>
   <data name="90522e57bba35fb397ad26f5f48d38528dab49b0dca4fd5a4a207c8152c75145" xml:space="preserve">
     <value>警告：本机未安装以下地图源：</value>
@@ -35649,6 +35817,10 @@ http://www.magnetic-declination.com/</value>
     <value>Xacti：云台控制故障</value>
     <comment>"Xacti: control error"</comment>
   </data>
+  <data name="56121bb72ab9e6482ef874b4c630e515605079b2e3a5b558e982df058e130b6e" xml:space="preserve">
+    <value>Xacti：日期和时间已设为 {0}</value>
+    <comment>"Xacti: datetime set {0}"</comment>
+  </data>
   <data name="a17a4e2b6d2d9d20a7bef5b130f037bed41f4613bfb73fc29c631112d47f4164" xml:space="preserve">
     <value>Xacti：无法切换对焦模式</value>
     <comment>"Xacti: failed to change focus"</comment>
@@ -35676,6 +35848,14 @@ http://www.magnetic-declination.com/</value>
   <data name="e12cd02fa8a10fe9ae26114d596759356bf75a96b4796639c73e3a26788c0324" xml:space="preserve">
     <value>Xacti：无法拍照</value>
     <comment>"Xacti: failed to take pic"</comment>
+  </data>
+  <data name="fafcd6dcf711237468f84fb1ddd6cc2d08119f0cc2526ecca60bd3e17e4b2478" xml:space="preserve">
+    <value>Xacti：读写字符串 {0} 的结果：{1}</value>
+    <comment>"Xacti: get/set string {0} res:{1}"</comment>
+  </data>
+  <data name="dff367f00d26f440f9a57ad5badcaa509d0c199724694e56cad9029e3b210131" xml:space="preserve">
+    <value>Xacti：读写 {0} 的结果：{1}</value>
+    <comment>"Xacti: get/set {0} res:{1}"</comment>
   </data>
   <data name="5d201944e66d944aea7f73df535a6f9bdcd2037e06b57bd30876fe0d3b7e4083" xml:space="preserve">
     <value>Xacti：初始化失败</value>
@@ -37621,6 +37801,18 @@ http://www.magnetic-declination.com/</value>
     <value>过去 3 秒未收到目标，正在停车</value>
     <comment>"target not received last 3secs, stopping"</comment>
   </data>
+  <data name="c395ae3b626e7fd83d873d62aa0e0af783c1b2543f7cbb28f7002c3a6b8ee7cd" xml:space="preserve">
+    <value>相对观测：未填写 q_sensor 时不支持坐标系 3</value>
+    <comment>"target relative: coordinate frame 3 unsupported when the q_sensor is not filled.\t"</comment>
+  </data>
+  <data name="7d49013cdabf3b4824d7887dbbbbcd2654badb2b6cf47e083d46787166922872" xml:space="preserve">
+    <value>相对观测：不支持坐标系 {0}</value>
+    <comment>"target relative: coordinate frame {0} unsupported.\t"</comment>
+  </data>
+  <data name="ddaec314aedbbdb76ff701470cc663d4fbca7357f4e10f26808b84f54ca55eee" xml:space="preserve">
+    <value>相对观测：不支持类型 {0}</value>
+    <comment>"target relative: type {0} unsupported.\t"</comment>
+  </data>
   <data name="d7769308ff892fdad58871608c34526cd76a16f52b493aa2c1eb6ca349c5e7dd" xml:space="preserve">
     <value>目标偏航角 {0}，俯仰角 {1}</value>
     <comment>"target_yaw={0} target_pitch={1}"</comment>
@@ -37720,6 +37912,14 @@ http://www.magnetic-declination.com/</value>
   <data name="bc174bf68fe12ad97027bccad001a73b47fdf76be94713e5185196c1fa1eb928" xml:space="preserve">
     <value>u-blox 支持 L5 频段</value>
     <comment>"u-blox supports L5 Band"</comment>
+  </data>
+  <data name="656dc767c9006159eddf378961c9c46da0745ee3dbf821051aafb5175c7b9a46" xml:space="preserve">
+    <value>u-blox {0} 硬件：{1}，软件：{2}</value>
+    <comment>"u-blox {0} HW: {1} SW: {2}"</comment>
+  </data>
+  <data name="200d495a65f2338ccf67cfd02dacbdc36d48333942a6191515cc4d9e464f3d78" xml:space="preserve">
+    <value>u-blox {0} {1} 硬件：{2}，软件：{3}</value>
+    <comment>"u-blox {0} {1} HW: {2} SW: {3}"</comment>
   </data>
   <data name="0cf748866e17ad45b578dd246de9d4fc9ab2620d8b9feeee75a1daeaecf846ed" xml:space="preserve">
     <value>u-blox {0}：RTCMv3 解析器分配失败</value>

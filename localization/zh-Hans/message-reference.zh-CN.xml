@@ -1,0 +1,3108 @@
+<?xml version='1.0' encoding='utf-8'?>
+<messages>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: Multiple SERIAL ports configured for RC input</en>
+    <zh>解锁：多个 SERIAL 端口配置为遥控输入</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1673</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>B. intvl. (%u): %u %u %u %u %u</en>
+    <zh>通道 %u 的各消息组发送间隔（毫秒）：%u %u %u %u %u</zh>
+    <source>6034266b5a · libraries/GCS_MAVLink/GCS_Common.cpp:2111</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>GCS.chan(%u): ap_msg=%u took %uus to send</en>
+    <zh>地面站通道（%u）：发送 ap_msg=%u 耗时 %u 微秒</zh>
+    <source>6034266b5a · libraries/GCS_MAVLink/GCS_Common.cpp:2057</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>GCS.chan(%u): behind=%u</en>
+    <zh>地面站通道（%u）：发送滞后次数=%u</zh>
+    <source>6034266b5a · libraries/GCS_MAVLink/GCS_Common.cpp:2087</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>GCS.chan(%u): fnbts_maxtime=%uus</en>
+    <zh>地面站通道（%u）：fnbts 最长耗时=%u 微秒</zh>
+    <source>6034266b5a · libraries/GCS_MAVLink/GCS_Common.cpp:2094</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>GCS.chan(%u): max slowdown=%u</en>
+    <zh>地面站通道（%u）：最大减速值=%u</zh>
+    <source>6034266b5a · libraries/GCS_MAVLink/GCS_Common.cpp:2080</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>GCS.chan(%u): out-of-space: %u</en>
+    <zh>地面站通道（%u）：发送空间不足次数=%u</zh>
+    <source>6034266b5a · libraries/GCS_MAVLink/GCS_Common.cpp:2066</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>GCS.chan(%u): out-of-time=%u</en>
+    <zh>地面站通道（%u）：发送时间不足次数=%u</zh>
+    <source>6034266b5a · libraries/GCS_MAVLink/GCS_Common.cpp:2073</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>GCS.chan(%u): retry_body_maxtime=%uus (%u)</en>
+    <zh>地面站通道（%u）：重试处理最长耗时=%u 微秒（%u）</zh>
+    <source>6034266b5a · libraries/GCS_MAVLink/GCS_Common.cpp:2101</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Magic not set</en>
+    <zh>未设置魔数</zh>
+    <source>6034266b5a · libraries/GCS_MAVLink/GCS_Common.cpp:4851</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>NMEA %s %s %s</en>
+    <zh>NMEA 类型：%s，版本：%s，构建日期：%s</zh>
+    <source>6034266b5a · libraries/AP_GPS/AP_GPS_NMEA.cpp:559</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: Multiple SERIAL ports configured for RC input</en>
+    <zh>解锁前：多个 SERIAL 端口配置为遥控输入</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1673</source>
+  </message>
+  <message family="ArduPilot" severity="WARNING">
+    <en>change[%02x] 0x%02x -&gt; 0x%02x</en>
+    <zh>寄存器记录[%02x] 发生变化：0x%02x → 0x%02x</zh>
+    <source>6034266b5a · libraries/AP_InertialSensor/AP_InertialSensor_Invensense.cpp:593</source>
+  </message>
+  <message family="ArduPilot" severity="WARNING">
+    <en>device fail</en>
+    <zh>设备故障</zh>
+    <source>6034266b5a · libraries/AP_BattMonitor/AP_BattMonitor_INA239.cpp:70</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>u-blox %d HW: %s SW: %s</en>
+    <zh>u-blox %d 硬件：%s，软件：%s</zh>
+    <source>502702df62 · libraries/AP_GPS/AP_GPS_UBLOX.cpp:1303</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: %s (RC%d) is not neutral</en>
+    <zh>解锁前：%s（RC%d）未处于中位</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:848</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Forcing config state 0x%04x</en>
+    <zh>强制指定配置状态 0x%04x</zh>
+    <source>6034266b5a · libraries/AP_GPS/AP_GPS_UBLOX.cpp:577</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>u-blox %s%s%d HW: %s SW: %s</en>
+    <zh>u-blox %s%s%d 硬件：%s，软件：%s</zh>
+    <source>6034266b5a · libraries/AP_GPS/AP_GPS_UBLOX.cpp:1439</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Current</en>
+    <zh>电流</zh>
+    <source>502702df62 · ArduCopter/compassmot.cpp:99</source>
+  </message>
+  <message family="ArduPilot" severity="NOTICE">
+    <en>Failed</en>
+    <zh>失败</zh>
+    <source>502702df62 · ArduCopter/compassmot.cpp:251</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>GPS %u: u-blox module: %s</en>
+    <zh>GPS %u：u-blox 模块：%s</zh>
+    <source>6034266b5a · libraries/AP_GPS/AP_GPS_UBLOX_CFGv2.cpp:276</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>GPS %u: u-blox protocol: %s</en>
+    <zh>GPS %u：u-blox 协议：%s</zh>
+    <source>6034266b5a · libraries/AP_GPS/AP_GPS_UBLOX_CFGv2.cpp:317</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>LightWare %s detected</en>
+    <zh>检测到 LightWare %s</zh>
+    <source>6034266b5a · libraries/AP_RangeFinder/AP_RangeFinder_LightWare_GRF.cpp:39</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>LightWare %s detected (I2C)</en>
+    <zh>检测到 LightWare %s（I2C）</zh>
+    <source>6034266b5a · libraries/AP_RangeFinder/AP_RangeFinder_LightWare_GRF_I2C.cpp:85</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: Mode channel and RC%d_OPTION conflict</en>
+    <zh>解锁前：模式通道与 RC%d_OPTION 冲突</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:889</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Throttle</en>
+    <zh>油门</zh>
+    <source>502702df62 · ArduCopter/compassmot.cpp:101</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: %s too high</en>
+    <zh>解锁前：%s 过高</zh>
+    <source>1511f27194 · ArduCopter/AP_Arming_Copter.cpp:627</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Capturing to %s</en>
+    <zh>正在将抓包数据保存到 %s</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_ChibiOS.cpp:342</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>%s datetime set %s</en>
+    <zh>%s 日期和时间已设为 %s</zh>
+    <source>d9c5097c3d · libraries/AP_Mount/AP_Mount_Xacti.cpp:597</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>%s get/set %s res:%ld</en>
+    <zh>%s 读写 %s 的结果：%ld</zh>
+    <source>d9c5097c3d · libraries/AP_Mount/AP_Mount_Xacti.cpp:569</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>%s get/set string %s res:%s</en>
+    <zh>%s 读写字符串 %s 的结果：%s</zh>
+    <source>d9c5097c3d · libraries/AP_Mount/AP_Mount_Xacti.cpp:647</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: %s not centered/close to trim</en>
+    <zh>解锁：%s 未回到中位或偏离微调值过大</zh>
+    <source>1511f27194 · ArduSub/AP_Arming_Sub.cpp:87</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: No world position, check AHRS_ORIGIN_* parameters</en>
+    <zh>解锁：没有全球位置信息，请检查 AHRS_ORIGIN_* 参数</zh>
+    <source>1511f27194 · ArduSub/AP_Arming_Sub.cpp:161</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Camera %u CAMERA_INFORMATION (%s %s) set from script</en>
+    <zh>相机 %u 的 CAMERA_INFORMATION（%s %s）由脚本设置</zh>
+    <source>d9c5097c3d · libraries/AP_Camera/AP_Camera_Backend.cpp:256</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Camera: %.32s %.32s fw:%u.%u.%u.%u</en>
+    <zh>相机：%.32s %.32s，固件版本：%u.%u.%u.%u</zh>
+    <source>d9c5097c3d · libraries/AP_Camera/AP_Camera_MAVLinkCamV2.cpp:152</source>
+  </message>
+  <message family="ArduPilot" severity="WARNING">
+    <en>Mount: %s</en>
+    <zh>云台：%s</zh>
+    <source>d9c5097c3d · libraries/AP_Mount/AP_Mount_Backend.cpp:1360</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Mount: %s %s fw:%u.%u.%u.%u</en>
+    <zh>云台：%s %s，固件版本：%u.%u.%u.%u</zh>
+    <source>d9c5097c3d · libraries/AP_Mount/AP_Mount_MAVLink.cpp:143</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Mount: Xacti fw:%s</en>
+    <zh>云台：Xacti 固件版本：%s</zh>
+    <source>d9c5097c3d · libraries/AP_Mount/AP_Mount_Xacti.cpp:580</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: No world position, check AHRS_ORIGIN_* parameters</en>
+    <zh>解锁前：没有全球位置信息，请检查 AHRS_ORIGIN_* 参数</zh>
+    <source>1511f27194 · ArduSub/AP_Arming_Sub.cpp:161</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Connector Loopback: starting</en>
+    <zh>连接器回环测试：正在启动</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:211</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Discard throughput %.3f kbyte/sec</en>
+    <zh>丢弃数据吞吐量：%.3f 千字节/秒</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:146</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Reflect throughput %.3f kbyte/sec (disparity %u)</en>
+    <zh>回送数据吞吐量：%.3f 千字节/秒（收发字节差 %u）</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:201</source>
+  </message>
+  <message family="ArduPilot" severity="ERROR">
+    <en>TCP_client: connect failed</en>
+    <zh>TCP_client：连接失败</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:95</source>
+  </message>
+  <message family="ArduPilot" severity="ERROR">
+    <en>TCP_client: failed to create socket</en>
+    <zh>TCP_client：创建套接字失败</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:90</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>TCP_client: reply '%s'</en>
+    <zh>TCP_client：回复“%s”</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:107</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>TCP_client: starting</en>
+    <zh>TCP_client：正在启动</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:86</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>TCP_discard: connected</en>
+    <zh>TCP_discard：已连接</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:129</source>
+  </message>
+  <message family="ArduPilot" severity="ERROR">
+    <en>TCP_discard: failed to create socket</en>
+    <zh>TCP_discard：创建套接字失败</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:122</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>TCP_discard: starting</en>
+    <zh>TCP_discard：正在启动</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:118</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>TCP_reflect: connected</en>
+    <zh>TCP_reflect：已连接</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:170</source>
+  </message>
+  <message family="ArduPilot" severity="ERROR">
+    <en>TCP_reflect: failed to create socket</en>
+    <zh>TCP_reflect：创建套接字失败</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:163</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>TCP_reflect: starting</en>
+    <zh>TCP_reflect：正在启动</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:159</source>
+  </message>
+  <message family="ArduPilot" severity="ERROR">
+    <en>UDP_client: connect failed</en>
+    <zh>UDP_client：连接失败</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:63</source>
+  </message>
+  <message family="ArduPilot" severity="ERROR">
+    <en>UDP_client: failed to create socket</en>
+    <zh>UDP_client：创建套接字失败</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:58</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>UDP_client: reply '%s'</en>
+    <zh>UDP_client：回复“%s”</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:75</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>UDP_client: starting</en>
+    <zh>UDP_client：正在启动</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:54</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>connector_loopback throughput %u kbytes/sec</en>
+    <zh>connector_loopback 吞吐量：%u 千字节/秒</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:269</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>connector_loopback: bound</en>
+    <zh>connector_loopback：已绑定</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:228</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>connector_loopback: connected</en>
+    <zh>connector_loopback：已连接</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:244</source>
+  </message>
+  <message family="ArduPilot" severity="ERROR">
+    <en>connector_loopback: failed to accept</en>
+    <zh>connector_loopback：接受连接失败</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:249</source>
+  </message>
+  <message family="ArduPilot" severity="ERROR">
+    <en>connector_loopback: failed to bind</en>
+    <zh>connector_loopback：绑定失败</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:225</source>
+  </message>
+  <message family="ArduPilot" severity="ERROR">
+    <en>connector_loopback: failed to create client</en>
+    <zh>connector_loopback：创建客户端失败</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:238</source>
+  </message>
+  <message family="ArduPilot" severity="ERROR">
+    <en>connector_loopback: failed to create socket</en>
+    <zh>connector_loopback：创建套接字失败</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:216</source>
+  </message>
+  <message family="ArduPilot" severity="ERROR">
+    <en>connector_loopback: failed to listen</en>
+    <zh>connector_loopback：监听失败</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:231</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>connector_loopback: listening</en>
+    <zh>connector_loopback：正在监听</zh>
+    <source>d9c5097c3d · libraries/AP_Networking/AP_Networking_tests.cpp:234</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>ADSB: Using ICAO_id %d and Callsign %s</en>
+    <zh>ADSB：使用 ICAO_id %d，呼号 %s</zh>
+    <source>d9c5097c3d · libraries/AP_ADSB/AP_ADSB.cpp:686</source>
+  </message>
+  <message family="ArduPilot" severity="DEBUG">
+    <en>ADSB:Detected %s v%u.%u.%u SN:%u %s</en>
+    <zh>ADSB：检测到 %s，版本 v%u.%u.%u，序列号：%u %s</zh>
+    <source>d9c5097c3d · libraries/AP_ADSB/AP_ADSB_uAvionix_UCP.cpp:188</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>OpenDroneID: ID is locked as %s</en>
+    <zh>OpenDroneID：标识符已锁定为 %s</zh>
+    <source>d9c5097c3d · libraries/AP_OpenDroneID/AP_OpenDroneID.cpp:158</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>OpenDroneID: Locked UAS_ID: %s</en>
+    <zh>OpenDroneID：已锁定的 UAS_ID：%s</zh>
+    <source>d9c5097c3d · libraries/AP_OpenDroneID/AP_OpenDroneID.cpp:125</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>RPLidar: (%s)</en>
+    <zh>RPLidar：雷达信息（%s）</zh>
+    <source>d9c5097c3d · libraries/AP_Proximity/AP_Proximity_RPLidarA2.cpp:257</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>%s clutch %s</en>
+    <zh>%s 离合器状态：%s</zh>
+    <source>d9c5097c3d · libraries/AP_Winch/AP_Winch_Daiwa.cpp:360</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: Check firmware or FRAME_CLASS</en>
+    <zh>解锁：请检查固件或 FRAME_CLASS</zh>
+    <source>6034266b5a · Blimp/AP_Arming_Blimp.cpp:139</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: Power off pending</en>
+    <zh>解锁：等待断电</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1689</source>
+  </message>
+  <message family="ArduPilot" severity="WARNING">
+    <en>CRSF: no UART RX DMA, RC integrity may be impacted</en>
+    <zh>CRSF：UART 接收未使用 DMA，遥控信号完整性可能受影响</zh>
+    <source>6034266b5a · libraries/AP_RCProtocol/AP_RCProtocol.cpp:386</source>
+  </message>
+  <message family="ArduPilot" severity="NOTICE">
+    <en>Compass calibration failed to start</en>
+    <zh>无法启动罗盘校准</zh>
+    <source>6034266b5a · libraries/AP_Compass/AP_Compass_Calibration.cpp:443</source>
+  </message>
+  <message family="ArduPilot" severity="WARNING">
+    <en>GPS %u: u-blox %s GNSS mode %u</en>
+    <zh>GPS %u：u-blox %s GNSS 模式 %u</zh>
+    <source>6034266b5a · libraries/AP_GPS/AP_GPS_UBLOX_CFGv2.cpp:803</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: Power off pending</en>
+    <zh>解锁前：等待断电</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1689</source>
+  </message>
+  <message family="ArduPilot" severity="NOTICE">
+    <en>Previous CrashDump: APM/CrashDump.DAT</en>
+    <zh>上次崩溃转储：APM/CrashDump.DAT</zh>
+    <source>6034266b5a · libraries/AP_Logger/AP_Logger.cpp:1439</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>TRMP i:%u rpm:%d p:%u V:%4.1f C:%4.1f PT:%4.1f MT:%4.1f</en>
+    <zh>TRMP 实例：%u，转速：%d rpm，功率：%u，电压：%4.1f，电流：%4.1f，电路板温度：%4.1f，定子温度：%4.1f</zh>
+    <source>d9c5097c3d · libraries/AP_Torqeedo/AP_Torqeedo_TQBus.cpp:638</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>TRMS i:%u S:%d Err:%d</en>
+    <zh>TRMS 实例：%u，状态标志：%d，错误标志：%d</zh>
+    <source>d9c5097c3d · libraries/AP_Torqeedo/AP_Torqeedo_TQBus.cpp:680</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>TRQD i:%u h:%u dspd:%d spd:%d succ:%ld err:%ld</en>
+    <zh>TRQD 实例：%u，健康状态：%u，期望转速：%d，实际转速：%d，解析成功：%ld，解析错误：%ld</zh>
+    <source>d9c5097c3d · libraries/AP_Torqeedo/AP_Torqeedo_TQBus.cpp:1041</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>TRSE i:%u v:%u F:%u Mot:%u/%u Bat:%u/%u/%u%%</en>
+    <zh>TRSE 实例：%u，主控软件版本：%u，标志：%u，电机类型/软件版本：%u/%u，电池类型/容量/电量：%u/%u/%u%%</zh>
+    <source>d9c5097c3d · libraries/AP_Torqeedo/AP_Torqeedo_TQBus.cpp:563</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>TRST i:%u, F:%u Err:%u MV:%4.1f MC:%4.1f P:%u MT:%d B%%:%d BV:%4.1f BC:%4.1f</en>
+    <zh>TRST 实例：%u，标志：%u，错误码：%u，电机电压：%4.1f，电机电流：%4.1f，功率：%u，电机温度：%d，电池电量（%%）：%d，电池电压：%4.1f，电池电流：%4.1f</zh>
+    <source>d9c5097c3d · libraries/AP_Torqeedo/AP_Torqeedo_TQBus.cpp:500</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: Generator: %s</en>
+    <zh>解锁：发电机：%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1647</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: Internal errors 0x%x l:%u %s</en>
+    <zh>解锁：内部错误 0x%x，行号：%u，%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1210</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: OpenDroneID: %s</en>
+    <zh>解锁：OpenDroneID：%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1662</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Battery %u: %s</en>
+    <zh>电池 %u：%s</zh>
+    <source>6034266b5a · libraries/AP_BattMonitor/AP_BattMonitor_DroneCAN.cpp:438</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Battery %u: powering %s%s</en>
+    <zh>电池 %u：电源状态 %s%s</zh>
+    <source>6034266b5a · libraries/AP_BattMonitor/AP_BattMonitor_DroneCAN.cpp:392</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>GPS %u: u-blox %s configuration 0x%02x</en>
+    <zh>GPS %u：u-blox %s，配置掩码 0x%02x</zh>
+    <source>6034266b5a · libraries/AP_GPS/AP_GPS_UBLOX.cpp:2294</source>
+  </message>
+  <message family="ArduPilot" severity="NOTICE">
+    <en>High Latency %s</en>
+    <zh>高延迟通信：%s</zh>
+    <source>6034266b5a · libraries/GCS_MAVLink/GCS.cpp:439</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: Generator: %s</en>
+    <zh>解锁前：发电机：%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1647</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: Internal errors 0x%x l:%u %s</en>
+    <zh>解锁前：内部错误 0x%x，行号：%u，%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1210</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: OpenDroneID: %s</en>
+    <zh>解锁前：OpenDroneID：%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1662</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>timesync response sysid=%u (latency=%fms)</en>
+    <zh>时间同步响应：系统 ID=%u（延迟 %f 毫秒）</zh>
+    <source>6034266b5a · libraries/GCS_MAVLink/GCS_Common.cpp:3722</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: AHRS: %s</en>
+    <zh>解锁：AHRS：%s</zh>
+    <source>6034266b5a · Blimp/AP_Arming_Blimp.cpp:212</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: AHRS: %s</en>
+    <zh>解锁前：AHRS：%s</zh>
+    <source>6034266b5a · Blimp/AP_Arming_Blimp.cpp:212</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: %s (RC%d) is not neutral</en>
+    <zh>解锁：%s（RC%d）未处于中位</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:848</source>
+  </message>
+  <message family="ArduPilot" severity="WARNING">
+    <en>RangeFinder: %s alert</en>
+    <zh>测距仪：%s 告警</zh>
+    <source>6034266b5a · libraries/AP_RangeFinder/AP_RangeFinder_Ainstein_LR_D1.cpp:202</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: %s radio max too low</en>
+    <zh>解锁：%s 的遥控输入最大值过低</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:2106</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: %s radio min too high</en>
+    <zh>解锁：%s 的遥控输入最小值过高</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:2102</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: %s radio max too low</en>
+    <zh>解锁前：%s 的遥控输入最大值过低</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:2106</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: %s radio min too high</en>
+    <zh>解锁前：%s 的遥控输入最小值过高</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:2102</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: Airspeed: %s</en>
+    <zh>解锁：空速计：%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:422</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: Baro: %s</en>
+    <zh>解锁：气压计：%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:408</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: DroneCAN: %s</en>
+    <zh>解锁：DroneCAN：%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1361</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: FETtec: %s</en>
+    <zh>解锁：FETtec：%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1491</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: Failed to open %s</en>
+    <zh>解锁：无法打开 %s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1019</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: Mount: %s</en>
+    <zh>解锁：云台：%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1472</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: PiccoloCAN: %s</en>
+    <zh>解锁：PiccoloCAN：%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1346</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: VisOdom: %s</en>
+    <zh>解锁：视觉里程计：%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:2126</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>GPS %u: Requesting all config (%s) pos=%u</en>
+    <zh>GPS %u：正在请求全部配置（%s），位置=%u</zh>
+    <source>6034266b5a · libraries/AP_GPS/AP_GPS_UBLOX_CFGv2.cpp:1281</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: Airspeed: %s</en>
+    <zh>解锁前：空速计：%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:422</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: Baro: %s</en>
+    <zh>解锁前：气压计：%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:408</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: DroneCAN: %s</en>
+    <zh>解锁前：DroneCAN：%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1361</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: FETtec: %s</en>
+    <zh>解锁前：FETtec：%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1491</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: Failed to open %s</en>
+    <zh>解锁前：无法打开 %s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1019</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: Mount: %s</en>
+    <zh>解锁前：云台：%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1472</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: PiccoloCAN: %s</en>
+    <zh>解锁前：PiccoloCAN：%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1346</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: VisOdom: %s</en>
+    <zh>解锁前：视觉里程计：%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:2126</source>
+  </message>
+  <message family="ArduPilot" severity="DEBUG">
+    <en>RCInput: decoding %s (%s)</en>
+    <zh>遥控输入：正在解码 %s（%s）</zh>
+    <source>6034266b5a · libraries/AP_RCProtocol/AP_RCProtocol.cpp:500</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Frame: %s</en>
+    <zh>机架：%s</zh>
+    <source>6034266b5a · Blimp/GCS_MAVLink_Blimp.cpp:204</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: %s</en>
+    <zh>解锁：%s</zh>
+    <source>1511f27194 · ArduCopter/AP_Arming_Copter.cpp:328</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: %s</en>
+    <zh>解锁前：%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1049</source>
+  </message>
+  <message family="ArduPilot" severity="WARNING">
+    <en>Creating internal error</en>
+    <zh>正在产生内部错误</zh>
+    <source>6034266b5a · libraries/GCS_MAVLink/GCS_CrashTrigger.cpp:139</source>
+  </message>
+  <message family="ArduPilot" severity="WARNING">
+    <en>Creating long loop</en>
+    <zh>正在产生耗时过长的循环</zh>
+    <source>6034266b5a · libraries/GCS_MAVLink/GCS_CrashTrigger.cpp:131</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Mission: %u %s</en>
+    <zh>任务：%u %s</zh>
+    <source>6034266b5a · libraries/AP_Mission/AP_Mission.cpp:445</source>
+  </message>
+  <message family="ArduPilot" severity="WARNING">
+    <en>calling AP_HAL::panic(...)</en>
+    <zh>正在调用 AP_HAL::panic(...)</zh>
+    <source>502702df62 · libraries/GCS_MAVLink/GCS_Common.cpp:3090</source>
+  </message>
+  <message family="ArduPilot" severity="WARNING">
+    <en>entering lockup</en>
+    <zh>即将陷入锁死状态</zh>
+    <source>502702df62 · libraries/GCS_MAVLink/GCS_Common.cpp:3070</source>
+  </message>
+  <message family="ArduPilot" severity="WARNING">
+    <en>got MISSION_ITEM; GCS should send MISSION_ITEM_INT</en>
+    <zh>收到 MISSION_ITEM，地面站应发送 MISSION_ITEM_INT</zh>
+    <source>6034266b5a · libraries/GCS_MAVLink/MissionItemProtocol.cpp:225</source>
+  </message>
+  <message family="ArduPilot" severity="WARNING">
+    <en>wiping parameter storage header</en>
+    <zh>正在清除参数存储区的头部</zh>
+    <source>6034266b5a · libraries/GCS_MAVLink/GCS_CrashTrigger.cpp:123</source>
+  </message>
+  <message family="ArduPilot" severity="WARNING">
+    <en>Creating mutex deadlock</en>
+    <zh>正在产生互斥锁死锁</zh>
+    <source>53ad2c2a2c · libraries/GCS_MAVLink/GCS_Common.cpp:3253</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Mission: %u %s %u</en>
+    <zh>任务：%u %s %u</zh>
+    <source>6034266b5a · libraries/AP_Mission/AP_Mission.cpp:441</source>
+  </message>
+  <message family="ArduPilot" severity="WARNING">
+    <en>deadlock passed</en>
+    <zh>已通过死锁检查点</zh>
+    <source>6034266b5a · libraries/GCS_MAVLink/GCS_CrashTrigger.cpp:150</source>
+  </message>
+  <message family="ArduPilot" severity="WARNING">
+    <en>deferencing a bad thing</en>
+    <zh>正在解引用无效指针</zh>
+    <source>502702df62 · libraries/GCS_MAVLink/GCS_Common.cpp:3076</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>%s %.4f sr:%.2f</en>
+    <zh>%s %.4f，变化率 sr：%.2f</zh>
+    <source>6034266b5a · libraries/AP_Quicktune/AP_Quicktune.cpp:319</source>
+  </message>
+  <message family="ArduPilot" severity="WARNING">
+    <en>dereferencing a bad thing</en>
+    <zh>正在解引用无效指针</zh>
+    <source>6034266b5a · libraries/GCS_MAVLink/GCS_CrashTrigger.cpp:101</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: Missing mission item: %s</en>
+    <zh>解锁：缺少任务项：%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:968</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: %s mode not armable</en>
+    <zh>解锁前：%s 模式不支持解锁</zh>
+    <source>502702df62 · ArduCopter/AP_Arming.cpp:597</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: Missing mission item: %s</en>
+    <zh>解锁前：缺少任务项：%s</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:968</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: DO_RETURN_PATH_START set and RTL_AUTOLAND disabled</en>
+    <zh>解锁：已设置 DO_RETURN_PATH_START，但 RTL_AUTOLAND 已禁用</zh>
+    <source>1511f27194 · ArduPlane/AP_Arming_Plane.cpp:431</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: Must assign a disarm or arm_toggle button or disarm aux function</en>
+    <zh>解锁：必须分配 disarm 或 arm_toggle 按钮，或分配 disarm 辅助功能</zh>
+    <source>1511f27194 · ArduSub/AP_Arming_Sub.cpp:43</source>
+  </message>
+  <message family="ArduPilot" severity="NOTICE">
+    <en>AutoTune: %s complete</en>
+    <zh>自动调参：%s 已完成</zh>
+    <source>d9c5097c3d · libraries/AC_AutoTune/AC_AutoTune_Heli.cpp:732</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: DO_LAND_START set and RTL_AUTOLAND disabled</en>
+    <zh>解锁前：已设置 DO_LAND_START，但 RTL_AUTOLAND 已禁用</zh>
+    <source>1511f27194 · ArduPlane/AP_Arming_Plane.cpp:427</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: DO_RETURN_PATH_START set and RTL_AUTOLAND disabled</en>
+    <zh>解锁前：已设置 DO_RETURN_PATH_START，但 RTL_AUTOLAND 已禁用</zh>
+    <source>1511f27194 · ArduPlane/AP_Arming_Plane.cpp:431</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: Must assign a disarm or arm_toggle button or disarm aux function</en>
+    <zh>解锁前：必须分配 disarm 或 arm_toggle 按钮，或分配 disarm 辅助功能</zh>
+    <source>1511f27194 · ArduSub/AP_Arming_Sub.cpp:43</source>
+  </message>
+  <message family="ArduPilot" severity="WARNING">
+    <en>SystemID: Axis not supported for this flight phase</en>
+    <zh>系统辨识：当前飞行阶段不支持此轴</zh>
+    <source>1511f27194 · ArduPlane/systemid.cpp:139</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>AutoTune: %s %s</en>
+    <zh>自动调参：%s %s</zh>
+    <source>d9c5097c3d · libraries/AC_AutoTune/AC_AutoTune_Heli.cpp:309</source>
+  </message>
+  <message family="ArduPilot" severity="NOTICE">
+    <en>AutoTune: %s Angle P:%0.2f, Max Accel:%0.0f</en>
+    <zh>自动调参：%s 角度环 P：%0.2f，最大加速度：%0.0f</zh>
+    <source>d9c5097c3d · libraries/AC_AutoTune/AC_AutoTune_Heli.cpp:734</source>
+  </message>
+  <message family="ArduPilot" severity="NOTICE">
+    <en>AutoTune: %s Rate: P:%0.4f, I:%0.4f, D:%0.5f, FF:%0.4f</en>
+    <zh>自动调参：%s 角速度环 P：%0.4f，I：%0.4f，D：%0.5f，前馈 FF：%0.4f</zh>
+    <source>d9c5097c3d · libraries/AC_AutoTune/AC_AutoTune_Heli.cpp:733</source>
+  </message>
+  <message family="ArduPilot" severity="WARNING">
+    <en>Mission: no nav command found, giving up</en>
+    <zh>任务：未找到导航指令，已放弃</zh>
+    <source>6034266b5a · libraries/AP_Mission/AP_Mission.cpp:2243</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Arc: %3.8f %3.8f</en>
+    <zh>圆弧：%3.8f %3.8f</zh>
+    <source>d9c5097c3d · libraries/AP_Landing/AP_Landing_Deepstall.cpp:538</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Arm: Mission: Zero takeoff altitude</en>
+    <zh>解锁：任务：起飞高度为零</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1010</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Auto mission changed but failed to restart command.</en>
+    <zh>自动任务已更改，但未能重新启动指令。</zh>
+    <source>6034266b5a · Blimp/mode_auto.cpp:51</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Auto mission changed, restarted command.</en>
+    <zh>自动任务已更改，已重新启动指令。</zh>
+    <source>6034266b5a · Blimp/mode_auto.cpp:48</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>Command not supported. Skipped.</en>
+    <zh>不支持此指令，已跳过。</zh>
+    <source>6034266b5a · Blimp/mode_auto.cpp:109</source>
+  </message>
+  <message family="ArduPilot" severity="WARNING">
+    <en>Creating interrupt storm</en>
+    <zh>正在产生中断风暴</zh>
+    <source>6034266b5a · libraries/GCS_MAVLink/GCS_CrashTrigger.cpp:200</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Extended by: %f (%f)</en>
+    <zh>延长距离：%f（%f）</zh>
+    <source>d9c5097c3d · libraries/AP_Landing/AP_Landing_Deepstall.cpp:546</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Extended: %3.8f %3.8f</en>
+    <zh>延长后的进近点：%3.8f %3.8f</zh>
+    <source>d9c5097c3d · libraries/AP_Landing/AP_Landing_Deepstall.cpp:544</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Loiter en: %3.8f %3.8f</en>
+    <zh>盘旋进入点：%3.8f %3.8f</zh>
+    <source>d9c5097c3d · libraries/AP_Landing/AP_Landing_Deepstall.cpp:540</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Loiter ex: %3.8f %3.8f</en>
+    <zh>盘旋退出点：%3.8f %3.8f</zh>
+    <source>d9c5097c3d · libraries/AP_Landing/AP_Landing_Deepstall.cpp:542</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Mission complete.</en>
+    <zh>任务已完成。</zh>
+    <source>6034266b5a · Blimp/mode_auto.cpp:138</source>
+  </message>
+  <message family="ArduPilot" severity="CRITICAL">
+    <en>PreArm: Mission: Zero takeoff altitude</en>
+    <zh>解锁前：任务：起飞高度为零</zh>
+    <source>6034266b5a · libraries/AP_Arming/AP_Arming.cpp:1010</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>Target Heading: %3.1f</en>
+    <zh>目标航向：%3.1f</zh>
+    <source>d9c5097c3d · libraries/AP_Landing/AP_Landing_Deepstall.cpp:548</source>
+  </message>
+  <message family="ArduPilot" severity="INFO">
+    <en>x: %f e: %f r: %f d: %f</en>
+    <zh>横向航迹误差 x：%f，误差 e：%f，偏航角速度 r：%f，距着陆点的距离 d：%f</zh>
+    <source>d9c5097c3d · libraries/AP_Landing/AP_Landing_Deepstall.cpp:657</source>
+  </message>
+  <message family="PX4" severity="WARNING">
+    <en>Hardware fault: Camera capture disabled	</en>
+    <zh>硬件故障：相机捕获已禁用</zh>
+    <source>v1.14.0 · b8c541dd72 · src/drivers/camera_capture/camera_capture.cpp:153</source>
+  </message>
+  <message family="PX4" severity="WARNING">
+    <en>Hardware fault: GPS PPS disabled	</en>
+    <zh>硬件故障：GPS PPS 已禁用</zh>
+    <source>v1.14.0 · b8c541dd72 · src/drivers/pps_capture/PPSCapture.cpp:139</source>
+  </message>
+  <message family="PX4" severity="EMERGENCY">
+    <en>Failed to communicate with IO, abort.	</en>
+    <zh>无法与 I/O 模块通信，已中止</zh>
+    <source>v1.14.0 · b8c541dd72 · src/drivers/px4io/px4io.cpp:399</source>
+  </message>
+  <message family="PX4" severity="EMERGENCY">
+    <en>IO protocol/firmware mismatch, abort.	</en>
+    <zh>I/O 协议或固件不匹配，已中止</zh>
+    <source>v1.14.0 · b8c541dd72 · src/drivers/px4io/px4io.cpp:406</source>
+  </message>
+  <message family="PX4" severity="EMERGENCY">
+    <en>[IO] config read fail, abort.	</en>
+    <zh>[IO] 读取配置失败，已中止</zh>
+    <source>v1.14.0 · b8c541dd72 · src/drivers/px4io/px4io.cpp:423</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>IO RC config upload fail	</en>
+    <zh>上传 I/O 遥控配置失败</zh>
+    <source>v1.14.0 · b8c541dd72 · src/drivers/px4io/px4io.cpp:458</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>esc_id %1.f found bootloader revision: %4.4f</en>
+    <zh>电调 %1.f 的引导程序版本为 %4.4f</zh>
+    <source>v1.14.0 · b8c541dd72 · src/drivers/tap_esc/tap_esc_uploader.cpp:402</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>esc_id %1.f found bootloader revision failed</en>
+    <zh>读取电调 %1.f 的引导程序版本失败</zh>
+    <source>v1.14.0 · b8c541dd72 · src/drivers/tap_esc/tap_esc_uploader.cpp:406</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>esc_id %1.f found firmware revision: %4.4f</en>
+    <zh>电调 %1.f 的固件版本为 %4.4f</zh>
+    <source>v1.14.0 · b8c541dd72 · src/drivers/tap_esc/tap_esc_uploader.cpp:413</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>esc_id %1.f found firmware revision failed</en>
+    <zh>读取电调 %1.f 的固件版本失败</zh>
+    <source>v1.14.0 · b8c541dd72 · src/drivers/tap_esc/tap_esc_uploader.cpp:417</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>esc_id %1.f found board revision: %02x</en>
+    <zh>电调 %1.f 的板卡版本为 %02x</zh>
+    <source>v1.14.0 · b8c541dd72 · src/drivers/tap_esc/tap_esc_uploader.cpp:424</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>esc_id %1.f found board revision failed</en>
+    <zh>读取电调 %1.f 的板卡版本失败</zh>
+    <source>v1.14.0 · b8c541dd72 · src/drivers/tap_esc/tap_esc_uploader.cpp:427</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>esc_id %1.f check CRC is different,will upload tap esc firmware </en>
+    <zh>电调 %1.f 的 CRC 不一致，即将上传 TAP 电调固件</zh>
+    <source>v1.14.0 · b8c541dd72 · src/drivers/tap_esc/tap_esc_uploader.cpp:434</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Transponder Failure	</en>
+    <zh>应答机故障</zh>
+    <source>v1.14.0 · b8c541dd72 · src/drivers/transponder/sagetech_mxs/SagetechMXS.cpp:558</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Transponder System Failure	</en>
+    <zh>应答机系统故障</zh>
+    <source>v1.14.0 · b8c541dd72 · src/drivers/transponder/sagetech_mxs/SagetechMXS.cpp:563</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>TRAFFIC UPDATE: %s is no longer in conflict!</en>
+    <zh>空中交通更新：与 %s 的冲突已解除。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/lib/adsb/AdsbConflict.cpp:194</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Warning TRAFFIC %s! dst %d, hdg %d	</en>
+    <zh>空中交通警告：%s！距离 %d 米，方位 %d 度。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/lib/adsb/AdsbConflict.cpp:259</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>TRAFFIC: %s Returning home! dst %d, hdg %d	</en>
+    <zh>空中交通警告：%s！正在返航。距离 %d 米，方位 %d 度。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/lib/adsb/AdsbConflict.cpp:275</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>TRAFFIC: %s Landing! dst %d, hdg % d	</en>
+    <zh>空中交通警告：%s！正在降落。距离 %d 米，方位 % d 度。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/lib/adsb/AdsbConflict.cpp:295</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>TRAFFIC: %s Holding position! dst %d, hdg %d	</en>
+    <zh>空中交通警告：%s！正在保持位置。距离 %d 米，方位 %d 度。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/lib/adsb/AdsbConflict.cpp:316</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Obstacle message received in unsupported frame %i	</en>
+    <zh>收到不支持的坐标系 %i 的障碍物消息</zh>
+    <source>v1.14.0 · b8c541dd72 · src/lib/collision_prevention/CollisionPrevention.cpp:161</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>No airspeed sensor detected. Switch to non-airspeed mode.	</en>
+    <zh>未检测到空速传感器，已切换至无空速模式</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/airspeed_selector/airspeed_selector_main.cpp:251</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Primary airspeed index bigger than number connected sensors. Take last sensor.	</en>
+    <zh>主空速传感器编号超过已连接数量，已选用最后一个传感器</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/airspeed_selector/airspeed_selector_main.cpp:256</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Airspeed sensor Nr. %d ASPD_SCALE updated: %.4f --&gt; %.4f</en>
+    <zh>空速传感器 %d 的 ASPD_SCALE 已更新：%.4f → %.4f</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/airspeed_selector/airspeed_selector_main.cpp:402</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Airspeed sensor failure detected. Check connection and reboot.	</en>
+    <zh>检测到空速传感器故障，请检查连接并重启</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/airspeed_selector/airspeed_selector_main.cpp:621</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Airspeed sensor failure detected. Return to launch (RTL) is advised.	</en>
+    <zh>检测到空速传感器故障，建议返航（RTL）</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/airspeed_selector/airspeed_selector_main.cpp:626</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Airspeed estimation invalid	</en>
+    <zh>空速估计无效</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/airspeed_selector/airspeed_selector_main.cpp:631</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Airspeed estimation valid	</en>
+    <zh>空速估计有效</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/airspeed_selector/airspeed_selector_main.cpp:636</source>
+  </message>
+  <message family="PX4" severity="CRITICAL / INFO">
+    <en>Airspeed sensor healthy, start using again (%i, %i)	</en>
+    <zh>空速传感器已恢复，重新使用（%i, %i）</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/airspeed_selector/airspeed_selector_main.cpp:641</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Arm auth: No response</en>
+    <zh>解锁授权：未收到回应</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Arming/ArmAuthorization/ArmAuthorization.cpp:143</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Arm auth: Requesting authorization...</en>
+    <zh>解锁授权：正在请求授权…</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Arming/ArmAuthorization/ArmAuthorization.cpp:180</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Arm auth: Authorized for the next %d seconds</en>
+    <zh>解锁授权在接下来的 %d 秒内有效</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Arming/ArmAuthorization/ArmAuthorization.cpp:240</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Arm auth: Temporarily rejected</en>
+    <zh>解锁授权：暂时被拒绝</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Arming/ArmAuthorization/ArmAuthorization.cpp:248</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Arm auth: Denied, waypoint %d have a invalid value</en>
+    <zh>解锁授权被拒绝：航点 %d 的值无效</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Arming/ArmAuthorization/ArmAuthorization.cpp:260</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Arm auth: Denied by timeout in authorizer</en>
+    <zh>解锁授权：审批端超时，已拒绝</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Arming/ArmAuthorization/ArmAuthorization.cpp:265</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Arm auth: Denied because airspace is in use</en>
+    <zh>解锁授权：空域正在使用，已拒绝</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Arming/ArmAuthorization/ArmAuthorization.cpp:269</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Arm auth: Denied because of bad weather</en>
+    <zh>解锁授权：天气不佳，已拒绝</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Arming/ArmAuthorization/ArmAuthorization.cpp:273</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Arm auth: Denied</en>
+    <zh>解锁授权：已拒绝</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Arming/ArmAuthorization/ArmAuthorization.cpp:278</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Transition denied: %s to %s	</en>
+    <zh>解锁状态切换被拒绝：从 %s 到 %s。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Arming/ArmStateMachine/ArmStateMachine.cpp:119</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Arming denied: throttle above center	</en>
+    <zh>拒绝解锁：油门高于中位</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:546</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Arming denied: high throttle	</en>
+    <zh>拒绝解锁：油门过高</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:557</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Arming denied: switch to manual mode first	</en>
+    <zh>拒绝解锁：请先切换到手动模式</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:568</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Armed by %s	</en>
+    <zh>飞行器已解锁（来源：%s）</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:582</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Disarming denied! Not landed	</en>
+    <zh>拒绝上锁：飞行器尚未着陆</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:609</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Disarmed by %s	</en>
+    <zh>飞行器已锁定（来源：%s）</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:624</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Unsupported auto mode	</en>
+    <zh>不支持该自动模式</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:789</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Unsupported ARM_DISARM param: %.3f	</en>
+    <zh>不支持的 ARM_DISARM 参数：%.3f</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:857</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Returning to launch	</en>
+    <zh>正在返航</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:981</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Landing at current position	</en>
+    <zh>正在当前位置着陆</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:1019</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Precision landing	</en>
+    <zh>正在精确着陆</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:1033</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission start denied! No valid mission	</en>
+    <zh>拒绝启动任务：没有有效任务</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:1068</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Control high latency failed! Telemetry unavailable	</en>
+    <zh>高延迟控制失败：遥测不可用</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:1079</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Orbit command rejected</en>
+    <zh>盘旋命令被拒绝</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:1117</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Calibration: Disabling RC input	</en>
+    <zh>校准：正在禁用遥控输入</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:1221</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>ESC calibration denied! Press safety button first	</en>
+    <zh>拒绝电调校准：请先按下安全按钮</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:1262</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Calibration: Restoring RC input	</en>
+    <zh>校准：正在恢复遥控输入</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:1281</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Kill-switch disengaged	</en>
+    <zh>紧急停止开关已解除</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:1521</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Landing detected	</en>
+    <zh>检测到着陆</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:1981</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Takeoff detected	</en>
+    <zh>检测到起飞</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:1985</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Switching to %s is currently not available	</en>
+    <zh>当前无法切换到 %s 模式</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:2420</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>GCS connection regained	</en>
+    <zh>地面站连接已恢复</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:2554</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Onboard controller regained	</en>
+    <zh>机载控制器连接已恢复</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:2568</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Parachute system regained	</en>
+    <zh>降落伞系统连接已恢复</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:2581</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>OpenDroneID system regained	</en>
+    <zh>OpenDroneID 系统连接已恢复</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:2598</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Connection to ground station lost	</en>
+    <zh>与地面站的连接已断开</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:2631</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Connection to mission computer lost	</en>
+    <zh>与任务计算机的连接已断开</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:2644</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Parachute system lost</en>
+    <zh>降落伞系统已失联</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:2653</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>OpenDroneID system lost</en>
+    <zh>OpenDroneID 系统连接已丢失</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:2663</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>High latency data link lost	</en>
+    <zh>高延迟数据链路已断开</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:2689</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Dangerously low battery! Shutting system down in 60 seconds	</en>
+    <zh>电池电量危险过低！系统将在 60 秒后关闭</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:2705</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>System does not support shutdown	</en>
+    <zh>系统不支持关机</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:2712</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Pilot took over using sticks	</en>
+    <zh>飞手已通过遥控杆接管</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/Commander.cpp:2763</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Accel Sensor %u missing</en>
+    <zh>预检失败：缺少加速度计传感器 %u</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/accelerometerCheck.cpp:78</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: No valid data from Accel %u</en>
+    <zh>预检失败：加速度计 %u 无有效数据</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/accelerometerCheck.cpp:88</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Accel %u uncalibrated</en>
+    <zh>预检失败：加速度计 %u 未校准</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/accelerometerCheck.cpp:98</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Airspeed invalid</en>
+    <zh>预检失败：空速无效</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/airspeedCheck.cpp:78</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Airspeed too high - check airspeed calibration</en>
+    <zh>预检失败：空速过高，请检查空速校准</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/airspeedCheck.cpp:100</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Airspeed selector module down</en>
+    <zh>预检失败：空速选择模块未运行</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/airspeedCheck.cpp:118</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: barometer %u missing</en>
+    <zh>预检失败：缺少气压计 %u</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/baroCheck.cpp:72</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: No valid data from Baro %u</en>
+    <zh>预检失败：气压计 %u 无有效数据</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/baroCheck.cpp:83</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Battery %i disconnected	</en>
+    <zh>%i 号电池已断开</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/batteryCheck.cpp:129</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Battery %d is in %s mode!	</en>
+    <zh>电池 %d 处于 %s 模式！</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/batteryCheck.cpp:144</source>
+  </message>
+  <message family="PX4" severity="EMERGENCY">
+    <en>Battery %d: %s. %s 	</en>
+    <zh>电池 %d：%s。%s</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/batteryCheck.cpp:180</source>
+  </message>
+  <message family="PX4" severity="EMERGENCY">
+    <en>Preflight Fail: low battery	</en>
+    <zh>预检失败：电池电量低</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/batteryCheck.cpp:217</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Battery unhealthy</en>
+    <zh>预检失败：电池状态异常</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/batteryCheck.cpp:242</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: No CPU load information</en>
+    <zh>预检失败：暂无 CPU 负载信息</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/cpuResourceCheck.cpp:59</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: CPU load too high: %3.1f%%</en>
+    <zh>预检失败：CPU 负载过高（%3.1f%%）</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/cpuResourceCheck.cpp:80</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Distance Sensor %u missing</en>
+    <zh>预检失败：缺少测距传感器 %u</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/distanceSensorChecks.cpp:68</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: no valid data from distance sensor %u</en>
+    <zh>预检失败：测距传感器 %u 无有效数据</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/distanceSensorChecks.cpp:79</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: ESC telemetry missing</en>
+    <zh>预检失败：缺少电调遥测</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/escCheck.cpp:98</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>%soffline. %s	</en>
+    <zh>%s离线。%s</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/escCheck.cpp:134</source>
+  </message>
+  <message family="PX4" severity="EMERGENCY">
+    <en>ESC%d: %s. %s 	</en>
+    <zh>电调 %d：%s。%s</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/escCheck.cpp:177</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: ekf2 missing data</en>
+    <zh>飞行前检查失败：EKF2 缺少数据</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:110</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: heading estimate not stable</en>
+    <zh>飞行前检查失败：航向估计不稳定</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:137</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: horizontal velocity unstable</en>
+    <zh>飞行前检查失败：水平速度不稳定</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:148</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: vertical velocity unstable</en>
+    <zh>飞行前检查失败：垂直速度不稳定</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:159</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: height estimate not stable</en>
+    <zh>飞行前检查失败：高度估计不稳定</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:170</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Strong magnetic interference</en>
+    <zh>飞行前检查失败：强磁干扰</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:195</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: height estimate error</en>
+    <zh>预检失败：高度估计异常</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:214</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: velocity estimate error</en>
+    <zh>预检失败：速度估计异常</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:233</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: position estimate error</en>
+    <zh>预检失败：位置估计异常</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:252</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Yaw estimate error</en>
+    <zh>预检失败：偏航估计异常</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:271</source>
+  </message>
+  <message family="PX4" severity="WARNING">
+    <en>GNSS data fusion stopped	</en>
+    <zh>GNSS 数据融合已停止</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:288</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>GNSS data fusion started	</en>
+    <zh>GNSS 数据融合已开始</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:297</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: High Accelerometer Bias</en>
+    <zh>预检失败：加速度计偏置过大</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:506</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: High Gyro Bias</en>
+    <zh>预检失败：陀螺仪偏置过大</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:540</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Compass needs calibration - Land now!	</en>
+    <zh>罗盘需要校准，请立即降落</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:580</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>GNSS heading not reliable - Land now!	</en>
+    <zh>GNSS 航向不可靠，请立即降落</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:594</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Navigation failure! Land and recalibrate sensors	</en>
+    <zh>导航故障，请降落并重新校准传感器</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:651</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>GPS reports critical jamming state	</en>
+    <zh>GPS 报告严重干扰</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:670</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>GPS reports spoofing indicated	</en>
+    <zh>GPS 报告欺骗迹象</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:682</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>GPS reports multiple spoofing indicated	</en>
+    <zh>GPS 报告多重欺骗迹象</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:693</source>
+  </message>
+  <message family="PX4" severity="WARNING">
+    <en>Local position estimate has low accuracy	</en>
+    <zh>本地位置估计精度较低</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:719</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Attitude failure (roll)</en>
+    <zh>预检失败：横滚姿态异常</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/failureDetectorCheck.cpp:51</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Attitude failure (pitch)</en>
+    <zh>预检失败：俯仰姿态异常</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/failureDetectorCheck.cpp:67</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Altitude failure</en>
+    <zh>预检失败：高度异常</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/failureDetectorCheck.cpp:78</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Failure triggered by external system</en>
+    <zh>预检失败：外部系统触发了故障。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/failureDetectorCheck.cpp:93</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: ESC failure detected</en>
+    <zh>预检失败：检测到电调故障</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/failureDetectorCheck.cpp:118</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Imbalanced propeller detected</en>
+    <zh>预检失败：检测到螺旋桨不平衡</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/failureDetectorCheck.cpp:138</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Motor failure detected</en>
+    <zh>预检失败：检测到电机故障</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/failureDetectorCheck.cpp:155</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Maximum flight time reached	</en>
+    <zh>已达到最长飞行时间</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/flightTimeCheck.cpp:52</source>
+  </message>
+  <message family="PX4" severity="WARNING">
+    <en>Approaching max flight time (system will RTL in %i seconds)	</en>
+    <zh>接近最长飞行时间，系统将在 %i 秒后返航</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/flightTimeCheck.cpp:77</source>
+  </message>
+  <message family="PX4" severity="WARNING">
+    <en>Approaching max flight time (system will RTL in %i minutes)	</en>
+    <zh>接近最长飞行时间，系统将在 %i 分钟后返航</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/flightTimeCheck.cpp:94</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Geofence violation</en>
+    <zh>预检失败：超出地理围栏</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/geofenceCheck.cpp:59</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Geofence RTL requires valid home</en>
+    <zh>预检失败：围栏返航需要有效返航点</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/geofenceCheck.cpp:75</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Gyro Sensor %u missing</en>
+    <zh>预检失败：缺少陀螺仪传感器 %u</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/gyroCheck.cpp:78</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: No valid data from Gyro %u</en>
+    <zh>预检失败：陀螺仪 %u 无有效数据</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/gyroCheck.cpp:88</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Gyro %u uncalibrated</en>
+    <zh>预检失败：陀螺仪 %u 未校准</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/gyroCheck.cpp:98</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Accel %u inconsistent - check cal</en>
+    <zh>预检失败：加速度计 %u 读数不一致，请检查校准</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/imuConsistencyCheck.cpp:74</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Gyro %u inconsistent - check cal</en>
+    <zh>预检失败：陀螺仪 %u 读数不一致，请检查校准</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/imuConsistencyCheck.cpp:111</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Compass Sensor %u missing</en>
+    <zh>预检失败：缺少罗盘传感器 %u</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/magnetometerCheck.cpp:96</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: No valid data from Compass %u</en>
+    <zh>预检失败：罗盘 %u 无有效数据</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/magnetometerCheck.cpp:106</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Compass %u uncalibrated</en>
+    <zh>预检失败：罗盘 %u 未校准</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/magnetometerCheck.cpp:117</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Compass %u fault</en>
+    <zh>预检失败：罗盘 %u 故障</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/magnetometerCheck.cpp:129</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Found %i compass (required: %d)</en>
+    <zh>预检失败：找到 %i 个罗盘，需要 %d 个</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/magnetometerCheck.cpp:154</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Compasses %d° inconsistent</en>
+    <zh>预检失败：罗盘读数相差 %d°</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/magnetometerCheck.cpp:221</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: RTL switch engaged</en>
+    <zh>预检失败：返航开关已开启</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/manualControlCheck.cpp:57</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Kill switch engaged</en>
+    <zh>预检失败：紧急停止开关已开启</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/manualControlCheck.cpp:69</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Landing gear switch set in UP position</en>
+    <zh>预检失败：起落架开关处于收起位置</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/manualControlCheck.cpp:81</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission cannot be completed	</en>
+    <zh>无法完成任务</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/missionCheck.cpp:54</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Parachute system missing</en>
+    <zh>预检失败：未检测到降落伞系统</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/parachuteCheck.cpp:58</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Parachute system not ready</en>
+    <zh>预检失败：降落伞系统未就绪</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/parachuteCheck.cpp:75</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Power module not connected</en>
+    <zh>预检失败：电源模块未连接</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/powerCheck.cpp:64</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Avionics Power low: %6.2f Volt</en>
+    <zh>预检失败：航空电子设备供电电压过低（%6.2f Volt）</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/powerCheck.cpp:101</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Avionics Power high: %6.2f Volt</en>
+    <zh>预检失败：航空电子设备供电电压过高（%6.2f Volt）</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/powerCheck.cpp:119</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Power redundancy not met: %d instead of %d</en>
+    <zh>预检失败：供电冗余不足，实际为 %d 路，需要 %d 路。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/powerCheck.cpp:141</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: system power unavailable</en>
+    <zh>预检失败：系统供电不可用</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/powerCheck.cpp:160</source>
+  </message>
+  <message family="PX4" severity="WARNING">
+    <en>Preflight Fail: No connection to the ground control station	</en>
+    <zh>预检失败：未连接地面站</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/rcAndDataLinkCheck.cpp:98</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: RC ERROR: RC%d_MIN &lt; %u</en>
+    <zh>预检失败：遥控器错误，RC%d_MIN &lt; %u</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/rcCalibrationCheck.cpp:99</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: RC ERROR: RC%d_MAX &gt; %u</en>
+    <zh>预检失败：遥控器错误，RC%d_MAX &gt; %u</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/rcCalibrationCheck.cpp:114</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: RC ERROR: RC%d_TRIM &lt; MIN (%d/%d)</en>
+    <zh>预检失败：遥控器错误，RC%d_TRIM 低于 MIN（%d/%d）</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/rcCalibrationCheck.cpp:130</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: RC ERROR: RC%d_TRIM &gt; MAX (%d/%d)</en>
+    <zh>预检失败：遥控器错误，RC%d_TRIM 高于 MAX（%d/%d）</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/rcCalibrationCheck.cpp:146</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: RC ERROR: RC%d_DZ &gt; %u</en>
+    <zh>预检失败：遥控通道 RC%d_DZ 大于 %u</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/rcCalibrationCheck.cpp:162</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Missing FMU SD Card</en>
+    <zh>预检失败：缺少 FMU 的 SD 卡</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/sdcardCheck.cpp:79</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Crash dumps present on SD, vehicle needs service</en>
+    <zh>预检失败：SD 卡上有崩溃转储，飞行器需要检修</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/sdcardCheck.cpp:125</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Flight termination active</en>
+    <zh>预检失败：飞行终止功能已激活</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/systemCheck.cpp:52</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Flying with USB is not safe</en>
+    <zh>预检失败：连接 USB 时飞行不安全</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/systemCheck.cpp:71</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Global position required</en>
+    <zh>预检失败：需要全局位置</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/systemCheck.cpp:88</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Home position required</en>
+    <zh>预检失败：需要返航点</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/systemCheck.cpp:102</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Press safety button first</en>
+    <zh>预检失败：请先按下安全按钮</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/systemCheck.cpp:119</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Avoidance system not ready</en>
+    <zh>预检失败：避障系统尚未就绪</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/systemCheck.cpp:139</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Vehicle is in transition state</en>
+    <zh>预检失败：飞行器处于转换状态</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/systemCheck.cpp:153</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Vehicle is not in multicopter mode</en>
+    <zh>预检失败：飞行器当前不在多旋翼模式</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/systemCheck.cpp:169</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Preflight Fail: VTOL fixed-wing system failure detected	</en>
+    <zh>预检失败：检测到 VTOL 固定翼系统故障</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/HealthAndArmingChecks/checks/vtolCheck.cpp:54</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>command denied during calibration: %u	</en>
+    <zh>正在校准，命令 %u 被拒绝</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/calibration_routines.cpp:349</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Failsafe activated, entering Hold for %i seconds	</en>
+    <zh>已触发失效保护，将进入保持模式 %i 秒。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/failsafe/framework.cpp:211</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Failsafe activated	</en>
+    <zh>失效保护已触发</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/failsafe/framework.cpp:274</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>no inputs, aborting	</en>
+    <zh>没有输入，正在中止</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/rc_calibration.cpp:61</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>TRIM: PARAM SET FAIL	</en>
+    <zh>微调：设置参数失败</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/rc_calibration.cpp:100</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>trim cal done	</en>
+    <zh>微调校准完成</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/rc_calibration.cpp:106</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Error loading settings	</en>
+    <zh>加载设置失败</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/worker_thread.cpp:154</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Error saving settings	</en>
+    <zh>保存设置失败</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/commander/worker_thread.cpp:164</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Use EKF2_GPS_CTRL instead
+</en>
+    <zh>请改用 EKF2_GPS_CTRL</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/ekf2/EKF2.cpp:738</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>GPS lon/lat is required for altitude fusion
+</en>
+    <zh>高度融合需要 GPS 经纬度</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/ekf2/EKF2.cpp:749</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Baro enabled by EKF2_HGT_REF
+</en>
+    <zh>EKF2_HGT_REF 已启用气压计</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/ekf2/EKF2.cpp:760</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Range enabled by EKF2_HGT_REF
+</en>
+    <zh>EKF2_HGT_REF 已启用测距</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/ekf2/EKF2.cpp:773</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>GPS enabled by EKF2_HGT_REF
+</en>
+    <zh>EKF2_HGT_REF 已启用 GPS</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/ekf2/EKF2.cpp:786</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>EV vertical position enabled by EKF2_HGT_REF
+</en>
+    <zh>EKF2_HGT_REF 已启用外部视觉垂直位置</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/ekf2/EKF2.cpp:800</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>EKF2 EV use EKF2_EV_CTRL instead of EKF2_AID_MASK
+</en>
+    <zh>EKF2 外部视觉请改用 EKF2_EV_CTRL，原参数为 EKF2_AID_MASK</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/ekf2/EKF2.cpp:837</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>EKF2 IMU accel bias inhibit use EKF2_IMU_CTRL instead of EKF2_AID_MASK
+</en>
+    <zh>EKF2 IMU 加速度偏置抑制请改用 EKF2_IMU_CTRL，原参数为 EKF2_AID_MASK</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/ekf2/EKF2.cpp:859</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>EKF2 drag fusion use EKF2_DRAG_CTRL instead of EKF2_AID_MASK
+</en>
+    <zh>EKF2 阻力融合请改用 EKF2_DRAG_CTRL，原参数为 EKF2_AID_MASK</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/ekf2/EKF2.cpp:879</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>EKF2 optical flow use EKF2_OF_CTRL instead of EKF2_AID_MASK
+</en>
+    <zh>EKF2 光流请改用 EKF2_OF_CTRL，原参数为 EKF2_AID_MASK</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/ekf2/EKF2.cpp:902</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Orbit radius limit exceeded	</en>
+    <zh>盘旋半径超出限制</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/flight_mode_manager/tasks/Orbit/FlightTaskOrbit.cpp:86</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Autotune started</en>
+    <zh>自动调参已开始。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/fw_autotune_attitude_control/fw_autotune_attitude_control.cpp:296</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Autotune finished successfully</en>
+    <zh>自动调参成功完成。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/fw_autotune_attitude_control/fw_autotune_attitude_control.cpp:413</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Autotune returned to idle</en>
+    <zh>自动调参已返回空闲状态。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/fw_autotune_attitude_control/fw_autotune_attitude_control.cpp:470</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Autotune aborted before finishing</en>
+    <zh>自动调参未完成，已中止。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/fw_autotune_attitude_control/fw_autotune_attitude_control.cpp:486</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>%sDownward-facing Lidar detected with ID %zu</en>
+    <zh>%s检测到向下的激光测距仪，ID 为 %zu。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/BlockLocalPositionEstimator.cpp:213</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>%sDownward-facing Sonar detected with ID %zu</en>
+    <zh>%s检测到向下的声呐，ID 为 %zu。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/BlockLocalPositionEstimator.cpp:219</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] global origin init (parameter) : lat %6.2f lon %6.2f alt %5.1f m</en>
+    <zh>[lpe] 使用参数初始化全局原点：纬度 %6.2f，经度 %6.2f，高度 %5.1f m</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/BlockLocalPositionEstimator.cpp:356</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>%sreinit x, x(%zu) not finite</en>
+    <zh>%s重新初始化状态向量 x，x(%zu) 不是有限数。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/BlockLocalPositionEstimator.cpp:369</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>%sreinit x</en>
+    <zh>%s重新初始化状态向量 x。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/BlockLocalPositionEstimator.cpp:379</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>%sreinit P (%zu, %zu) not finite</en>
+    <zh>%s重新初始化协方差矩阵 P，元素 (%zu, %zu) 不是有限数。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/BlockLocalPositionEstimator.cpp:388</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>%sreinit P (%zu, %zu) negative</en>
+    <zh>%s重新初始化协方差矩阵 P，元素 (%zu, %zu) 为负。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/BlockLocalPositionEstimator.cpp:396</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>%sdelayed data old: %8.4f</en>
+    <zh>%s延迟数据过旧，延迟时间为 %8.4f 秒。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/BlockLocalPositionEstimator.cpp:1002</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] baro init %d m std %d cm</en>
+    <zh>[lpe] 气压计初始化：%d m，标准差 %d cm</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/baro.cpp:25</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>[lpe] baro fault, r %5.2f m, beta %5.2f</en>
+    <zh>[lpe] 气压计故障：残差 r %5.2f m，beta %5.2f</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/baro.cpp:79</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] baro OK</en>
+    <zh>[lpe] 气压计恢复正常</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/baro.cpp:86</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] baro timeout </en>
+    <zh>[lpe] 气压计数据超时</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/baro.cpp:102</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] flow init: quality %d std %d</en>
+    <zh>[lpe] 光流初始化：质量 %d，标准差 %d</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/flow.cpp:25</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] flow fault,  beta %5.2f</en>
+    <zh>[lpe] 光流故障，beta %5.2f</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/flow.cpp:186</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] flow OK</en>
+    <zh>[lpe] 光流恢复正常</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/flow.cpp:192</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>[lpe] flow timeout </en>
+    <zh>[lpe] 光流数据超时</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/flow.cpp:210</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] global origin init (gps) : lat %6.2f lon %6.2f alt %5.1f m</en>
+    <zh>[lpe] 使用GPS初始化全局原点：纬度 %6.2f，经度 %6.2f，高度 %5.1f m</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/gps.cpp:78</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>[lpe] gps fault %3g %3g %3g %3g %3g %3g</en>
+    <zh>[lpe] GPS 故障：%3g %3g %3g %3g %3g %3g</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/gps.cpp:218</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] GPS OK</en>
+    <zh>[lpe] GPS恢复正常</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/gps.cpp:226</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>[lpe] GPS timeout </en>
+    <zh>[lpe] GPS数据超时</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/gps.cpp:242</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] land init</en>
+    <zh>[lpe] 初始化着陆检测</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/land.cpp:24</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] land fault,  beta %5.2f</en>
+    <zh>[lpe] 着陆检测故障，beta %5.2f</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/land.cpp:76</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] land OK</en>
+    <zh>[lpe] 着陆检测恢复正常</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/land.cpp:84</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] land timeout </en>
+    <zh>[lpe] 着陆检测数据超时</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/land.cpp:100</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Landing target init</en>
+    <zh>初始化着陆目标</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/landing_target.cpp:19</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Landing target fault, beta %5.2f</en>
+    <zh>着陆目标数据异常，beta %5.2f</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/landing_target.cpp:92</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Landing target OK</en>
+    <zh>着陆目标数据恢复正常</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/landing_target.cpp:101</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Landing target timeout</en>
+    <zh>着陆目标数据超时</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/landing_target.cpp:118</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] lidar init: mean %d cm stddev %d cm</en>
+    <zh>[lpe] 激光测距初始化：平均值 %d cm，标准差 %d cm</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/lidar.cpp:24</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] lidar fault,  beta %5.2f</en>
+    <zh>[lpe] 激光测距故障，beta %5.2f</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/lidar.cpp:106</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] lidar OK</en>
+    <zh>[lpe] 激光测距恢复正常</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/lidar.cpp:115</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] lidar timeout </en>
+    <zh>[lpe] 激光测距数据超时</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/lidar.cpp:131</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] mocap position init: %5.2f, %5.2f, %5.2f m std %5.2f, %5.2f, %5.2f m</en>
+    <zh>[lpe] 初始化动作捕捉位置：%5.2f, %5.2f, %5.2f m，标准差 %5.2f, %5.2f, %5.2f m</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/mocap.cpp:28</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] global origin init (mocap) : lat %6.2f lon %6.2f alt %5.1f m</en>
+    <zh>[lpe] 使用动作捕捉初始化全局原点：纬度 %6.2f，经度 %6.2f，高度 %5.1f m</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/mocap.cpp:48</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] mocap data invalid. eph: %f epv: %f</en>
+    <zh>[lpe] 动作捕捉数据无效：eph %f，epv %f</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/mocap.cpp:106</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] mocap timeout </en>
+    <zh>[lpe] 动作捕捉数据超时</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/mocap.cpp:190</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] sonar init std &gt; min</en>
+    <zh>[lpe] 超声波测距初始化：标准差大于最小值</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/sonar.cpp:29</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] sonar init timeout </en>
+    <zh>[lpe] 超声波测距初始化超时</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/sonar.cpp:33</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] sonar fault,  beta %5.2f</en>
+    <zh>[lpe] 超声波测距故障，beta %5.2f</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/sonar.cpp:127</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] sonar timeout </en>
+    <zh>[lpe] 超声波测距数据超时</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/sonar.cpp:154</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] vision position init: %5.2f %5.2f %5.2f m std %5.2f %5.2f %5.2f m</en>
+    <zh>[lpe] 初始化视觉位置：%5.2f %5.2f %5.2f m，标准差 %5.2f %5.2f %5.2f m</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/vision.cpp:33</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] global origin init (vision) : lat %6.2f lon %6.2f alt %5.1f m</en>
+    <zh>[lpe] 使用视觉初始化全局原点：纬度 %6.2f，经度 %6.2f，高度 %5.1f m</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/vision.cpp:53</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] vision data invalid. eph: %f epv: %f</en>
+    <zh>[lpe] 视觉数据无效：eph %f，epv %f</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/vision.cpp:111</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] vision position fault, beta %5.2f</en>
+    <zh>[lpe] 视觉定位故障，beta %5.2f</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/vision.cpp:185</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[lpe] vision position OK</en>
+    <zh>[lpe] 视觉定位恢复正常</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/vision.cpp:191</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>[lpe] vision position timeout </en>
+    <zh>[lpe] 视觉定位数据超时</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/local_position_estimator/sensors/vision.cpp:209</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>[logger] %s	</en>
+    <zh>[logger] 准备打开日志文件：%s</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/logger/logger.cpp:1320</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>[logger] Not logging; SD almost full: %u MiB	</en>
+    <zh>[logger] 未记录日志，SD 卡空间即将用尽（%u MiB）</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/logger/util.cpp:230</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Arm stick gesture disabled if arm switch in use	</en>
+    <zh>使用解锁开关时，摇杆解锁手势被禁用</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/manual_control/ManualControl.cpp:108</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Yaw Airmode requires disabling the stick arm gesture	</en>
+    <zh>Yaw Airmode 需要禁用摇杆解锁手势</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/manual_control/ManualControl.cpp:130</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Disable transmitting with IRIDIUM mavlink on device %s	</en>
+    <zh>已停用设备 %s 的铱星 MAVLink 发送。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_main.cpp:2347</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Enable transmitting with IRIDIUM mavlink on device %s	</en>
+    <zh>已启用设备 %s 的铱星 MAVLink 发送。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_main.cpp:2353</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Enable transmitting with IRIDIUM mavlink on device %s by command	</en>
+    <zh>已按指令启用设备 %s 的铱星 MAVLink 发送。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_main.cpp:2381</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Disable transmitting with IRIDIUM mavlink on device %s by command	</en>
+    <zh>已按指令停用设备 %s 的铱星 MAVLink 发送。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_main.cpp:2392</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission storage: Unable to write to microSD	</en>
+    <zh>任务存储：无法写入 microSD 卡</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_mission.cpp:192</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Received unknown mission type, abort.	</en>
+    <zh>收到未知任务类型，已中止</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_mission.cpp:347</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission storage: Unable to read from storage, type: %d bytes read: %d	</en>
+    <zh>任务存储：无法读取，类型 %d，已读取字节数 %d</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_mission.cpp:387</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>ERROR: Waypoint index exceeds list capacity	</en>
+    <zh>错误：航点编号超出列表容量</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_mission.cpp:453</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>ERROR: wp index out of bounds	</en>
+    <zh>错误：航点编号越界</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_mission.cpp:496</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Operation timeout	</en>
+    <zh>操作超时</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_mission.cpp:550</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>REJ. WP CMD: partner id mismatch	</en>
+    <zh>拒绝航点命令：对端 ID 不匹配</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_mission.cpp:662</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>WPM: WP CURR CMD: Error setting ID	</en>
+    <zh>航点管理：设置当前航点 ID 时出错</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_mission.cpp:688</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>WPM: WP CURR CMD: Not in list	</en>
+    <zh>航点管理：当前航点命令指定的航点不在列表中</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_mission.cpp:696</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>WPM: IGN WP CURR CMD: Busy	</en>
+    <zh>航点管理：当前忙，已忽略当前航点命令</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_mission.cpp:704</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Mission download request ignored, already active	</en>
+    <zh>任务下载已在进行，已忽略本次请求</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_mission.cpp:765</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>WPM: REJ. CMD: Req. WP was unexpected	</en>
+    <zh>航点管理：拒绝命令，航点请求不符合当前传输状态</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_mission.cpp:840</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>WPM: REJ. CMD: Busy	</en>
+    <zh>航点管理：当前忙，命令被拒绝</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_mission.cpp:871</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>WPM: REJ. CMD: partner id mismatch	</en>
+    <zh>航点管理：对端 ID 不匹配，命令被拒绝</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_mission.cpp:877</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>WPM: IGN MISSION_COUNT: Busy	</en>
+    <zh>航点管理：当前忙，已忽略 MISSION_COUNT</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_mission.cpp:995</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>IGN MISSION_ITEM: No transfer	</en>
+    <zh>当前无传输，已忽略 MISSION_ITEM</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_mission.cpp:1081</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>IGN MISSION_ITEM: Busy	</en>
+    <zh>当前忙，已忽略 MISSION_ITEM</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_mission.cpp:1092</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>IGN MISSION_ITEM: Invalid item	</en>
+    <zh>任务项无效，已忽略 MISSION_ITEM</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_mission.cpp:1106</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Unable to write on micro SD	</en>
+    <zh>无法写入 microSD 卡</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_mission.cpp:1201</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>WPM: IGN CLEAR CMD: Busy	</en>
+    <zh>航点管理：当前忙，已忽略清除命令</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_mission.cpp:1317</source>
+  </message>
+  <message family="PX4" severity="WARNING">
+    <en>parameter_rc_channel_index out of bounds	</en>
+    <zh>parameter_rc_channel_index 越界</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_parameters.cpp:252</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Not enough bandwidth to enable log streaming	</en>
+    <zh>带宽不足，无法启用日志流</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_receiver.cpp:658</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>SET_POSITION_TARGET_LOCAL_NED coordinate frame %u unsupported	</en>
+    <zh>SET_POSITION_TARGET_LOCAL_NED 使用了不受支持的坐标系 %u</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_receiver.cpp:1017</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>SET_POSITION_TARGET_LOCAL_NED force not supported	</en>
+    <zh>SET_POSITION_TARGET_LOCAL_NED 不支持 force 字段</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_receiver.cpp:1034</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>SET_POSITION_TARGET_LOCAL_NED invalid	</en>
+    <zh>SET_POSITION_TARGET_LOCAL_NED 无效</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_receiver.cpp:1055</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>SET_POSITION_TARGET_GLOBAL_INT invalid coordinate frame %u	</en>
+    <zh>SET_POSITION_TARGET_GLOBAL_INT 的坐标系 %u 无效</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_receiver.cpp:1125</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>SET_POSITION_TARGET_GLOBAL_INT force not supported	</en>
+    <zh>SET_POSITION_TARGET_GLOBAL_INT 不支持 force 字段</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_receiver.cpp:1156</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>ODOMETRY: estimator_type %u unsupported	</en>
+    <zh>ODOMETRY 不支持估计器类型 estimator_type %u</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_receiver.cpp:1448</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>landing target: coordinate frame %u unsupported	</en>
+    <zh>着陆目标：不支持坐标系 %u。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mavlink/mavlink_receiver.cpp:2423</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Tilt constrained to safe value	</en>
+    <zh>倾斜角已限制在安全值</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mc_pos_control/MulticopterPositionControl.cpp:145</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Land tilt has been constrained by max tilt	</en>
+    <zh>着陆倾斜角已受最大倾斜角限制</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mc_pos_control/MulticopterPositionControl.cpp:156</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Cruise speed has been constrained by max speed	</en>
+    <zh>巡航速度已受最大速度限制</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mc_pos_control/MulticopterPositionControl.cpp:175</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Manual speed has been constrained by max speed	</en>
+    <zh>手动飞行速度已受最大速度限制</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mc_pos_control/MulticopterPositionControl.cpp:186</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Manual backward speed has been constrained by forward speed	</en>
+    <zh>手动后退速度已受前进速度限制</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mc_pos_control/MulticopterPositionControl.cpp:197</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Manual sideways speed has been constrained by forward speed	</en>
+    <zh>手动侧向速度已受前进速度限制</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mc_pos_control/MulticopterPositionControl.cpp:208</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Ascent speed has been constrained by max speed	</en>
+    <zh>上升速度已受最大速度限制</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mc_pos_control/MulticopterPositionControl.cpp:219</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Descent speed has been constrained by max speed	</en>
+    <zh>下降速度已受最大速度限制</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mc_pos_control/MulticopterPositionControl.cpp:230</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Hover thrust has been constrained by min/max	</en>
+    <zh>悬停推力已受最小值和最大值限制</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/mc_pos_control/MulticopterPositionControl.cpp:243</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission rejected: No home pos, WP %d uses rel alt	</en>
+    <zh>任务被拒绝：HOME 点未设置，航点 %d 使用相对高度</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:245</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission rejected: item %i: unsupported cmd: %d	</en>
+    <zh>任务被拒绝：第 %i 项的命令 %d 不受支持</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:296</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission rejected: starts with landing	</en>
+    <zh>任务被拒绝：第一项为着陆</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:307</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission rejected: Takeoff altitude below home altitude!	</en>
+    <zh>任务被拒绝：起飞高度低于返航点高度</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:327</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission rejected: takeoff not first waypoint item	</en>
+    <zh>任务被拒绝：起飞项不是首个航点项。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:344</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission rejected: the approach waypoint must be above the landing point.	</en>
+    <zh>任务被拒绝：进近航点必须高于着陆点。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:399</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission rejected: the landing point must be outside the orbit radius.	</en>
+    <zh>任务被拒绝：着陆点必须在盘旋半径之外。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:417</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission rejected: unsupported landing approach entrance waypoint type. Only ORBIT_TO_ALT or WAYPOINT allowed.	</en>
+    <zh>任务被拒绝：不支持此着陆进近起始航点类型，仅允许 ORBIT_TO_ALT 或 WAYPOINT。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:435</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission rejected: the landing glide slope is steeper than the vehicle setting of %d.%d degrees.	</en>
+    <zh>任务被拒绝：着陆下滑角超过飞行器设定的 %d.%d 度。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:456</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Reduce the glide slope, lower the entrance altitude %d meters, or increase the landing approach distance %d meters.	</en>
+    <zh>请减小下滑角，将进近起始高度降至 %d 米，或将着陆进近距离增至 %d 米。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:466</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission rejected: more than one land start.	</en>
+    <zh>任务被拒绝：存在多个着陆起始项。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:491</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission rejected: starts with land waypoint.	</en>
+    <zh>任务被拒绝：首项是着陆航点。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:509</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission rejected: land start item before RTL item not possible.	</en>
+    <zh>任务被拒绝：着陆起始项不能位于返航项之前。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:517</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission rejected: invalid land start.	</en>
+    <zh>任务被拒绝：着陆起始项无效。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:526</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission rejected: Takeoff waypoint required.	</en>
+    <zh>任务被拒绝：需要起飞航点</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:551</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission rejected: Landing waypoint/pattern required.	</en>
+    <zh>任务被拒绝：需要着陆航点或着陆航线</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:563</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission rejected: Takeoff or Landing item missing.	</en>
+    <zh>任务被拒绝：缺少起飞或着陆任务项</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:574</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission rejected: Add Landing item or remove Takeoff.	</en>
+    <zh>任务被拒绝：请添加着陆任务项或移除起飞任务项</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:585</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission rejected: Add Takeoff item or remove Landing.	</en>
+    <zh>任务被拒绝：请添加起飞任务项或移除着陆任务项</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:590</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>First waypoint too far away: %dm, %d max	</en>
+    <zh>首个航点过远：距离 %d 米，上限为 %d 米。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:628</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Distance between waypoint and gate too close: %d meters	</en>
+    <zh>航点与航门距离过近：%d 米</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:663</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Warning: Waypoint %d below home	</en>
+    <zh>警告：航点 %d 低于起飞点。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:691</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Maximum distance from home reached (%.5f)	</en>
+    <zh>已达到距起飞点的最大距离（%.5f）。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/geofence.cpp:264</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Maximum altitude above home reached (%.5f)	</en>
+    <zh>已达到相对起飞点的最大高度（%.5f）。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/geofence.cpp:292</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Geofence imported	</en>
+    <zh>围栏已导入</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/geofence.cpp:556</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Geofence: import error	</en>
+    <zh>围栏导入错误</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/geofence.cpp:576</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>No valid mission available, refusing takeoff	</en>
+    <zh>没有有效任务，拒绝起飞</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/mission.cpp:757</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>No valid mission available, loitering	</en>
+    <zh>没有有效任务，正在盘旋</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/mission.cpp:762</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Takeoff to %.1f meters above home	</en>
+    <zh>起飞至高于起飞点 %.1f 米的位置。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/mission.cpp:808</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>MissionReverse: Got a non-position mission item, ignoring it	</en>
+    <zh>反向执行任务：收到不含位置的任务项，已忽略。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/mission.cpp:1059</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Holding at %d m above landing waypoint.	</en>
+    <zh>在着陆航点上方 %d m 保持</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/mission.cpp:1484</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission item index out of bound, index: %d, max: %u.	</en>
+    <zh>任务项索引越界，当前索引为 %d，最大值为 %u。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/mission.cpp:1581</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Waypoint could not be read.	</en>
+    <zh>无法读取航点</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/mission.cpp:1599</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>DO JUMP waypoint could not be written.	</en>
+    <zh>无法写入 DO JUMP 航点</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/mission.cpp:1620</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>DO JUMP repetitions completed.	</en>
+    <zh>DO JUMP 的重复执行已完成。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/mission.cpp:1635</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>DO JUMP is cycling, giving up.	</en>
+    <zh>DO JUMP 出现循环，已停止尝试。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/mission.cpp:1657</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Invalid mission state.	</en>
+    <zh>任务状态无效</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/mission.cpp:1699</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Could not read mission.	</en>
+    <zh>无法读取任务。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/mission.cpp:1803</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Not yet ready for mission, no position lock.	</en>
+    <zh>任务尚未就绪：位置尚未锁定</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/mission_feasibility_checker.cpp:72</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Geofence requires valid home position	</en>
+    <zh>围栏需要有效的返航点</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/mission_feasibility_checker.cpp:109</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Geofence violation for waypoint %zu	</en>
+    <zh>航点 %zu 超出地理围栏</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/mission_feasibility_checker.cpp:138</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Reposition is outside geofence	</en>
+    <zh>重新定位目标超出围栏</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/navigator_main.cpp:372</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Altitude change is outside geofence	</en>
+    <zh>高度变更超出围栏</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/navigator_main.cpp:456</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Orbit is outside geofence</en>
+    <zh>盘旋轨迹超出围栏</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/navigator_main.cpp:507</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>RTL to Mission landing, continue landing	</en>
+    <zh>返航至任务着陆点，继续着陆</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/navigator_main.cpp:705</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>RTL Mission activated, continue mission	</en>
+    <zh>已启动任务返航，继续任务</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/navigator_main.cpp:744</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>RTL Mission activated, fly mission in reverse	</en>
+    <zh>已启动任务返航，沿任务航线反向飞行</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/navigator_main.cpp:768</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>RTL Mission activated, fly to home	</en>
+    <zh>已启动任务返航，飞往返航点</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/navigator_main.cpp:777</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>RTL HOME activated	</en>
+    <zh>已启动返航至返航点</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/navigator_main.cpp:790</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Transition to hover mode and descend.	</en>
+    <zh>切换到悬停模式并下降。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/navigator_main.cpp:882</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>unable to reach heading within timeout	</en>
+    <zh>未能在时限内达到目标航向</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/navigator_main.cpp:1380</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>RTL: unsupported MAV_FRAME	</en>
+    <zh>RTL：不支持该 MAV_FRAME</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/rtl.cpp:236</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>RTL: landing at home position.	</en>
+    <zh>RTL：正在返航点着陆</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/rtl.cpp:259</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>RTL: landing at mission landing.	</en>
+    <zh>RTL：正在任务着陆点着陆</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/rtl.cpp:264</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>RTL: landing at safe landing point.	</en>
+    <zh>RTL：正在安全着陆点着陆</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/rtl.cpp:269</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>RTL: climb to %d m (%d m above destination)	</en>
+    <zh>RTL：爬升至 %d m（高于目的地 %d m）</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/rtl.cpp:377</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>RTL: return at %d m (%d m above destination)	</en>
+    <zh>RTL：在 %d m 高度返航（高于目的地 %d m）</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/rtl.cpp:421</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>RTL: descend to %d m (%d m above destination)	</en>
+    <zh>RTL：下降至 %d m（高于目的地 %d m）</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/rtl.cpp:459</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>RTL: loiter %.1fs	</en>
+    <zh>RTL：盘旋 %.1f 秒</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/rtl.cpp:472</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>RTL: completed, loitering	</en>
+    <zh>RTL：返航已完成，正在盘旋</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/rtl.cpp:478</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>RTL: land at destination	</en>
+    <zh>RTL：在目的地着陆</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/rtl.cpp:595</source>
+  </message>
+  <message family="PX4" severity="CRITICAL / INFO">
+    <en>Using minimum takeoff altitude: %.2f m	</en>
+    <zh>使用最低起飞高度：%.2f m</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/takeoff.cpp:123</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Already higher than takeoff altitude	</en>
+    <zh>当前高度已高于起飞高度</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/navigator/takeoff.cpp:148</source>
+  </message>
+  <message family="PX4" severity="EMERGENCY">
+    <en>%s #%i failed: %s%s%s%s%s!	</en>
+    <zh>%s #%i 故障：%s%s%s%s%s！</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/sensors/vehicle_air_data/VehicleAirData.cpp:335</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Accel %u clipping, not safe to fly!	</en>
+    <zh>加速度计 %u 读数超量程，无法安全飞行！</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/sensors/vehicle_imu/VehicleIMU.cpp:382</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Gyro %u clipping, not safe to fly!	</en>
+    <zh>陀螺仪 %u 读数超量程，无法安全飞行！</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/sensors/vehicle_imu/VehicleIMU.cpp:511</source>
+  </message>
+  <message family="PX4" severity="EMERGENCY">
+    <en>%s #%i fail: %s%s%s%s%s!	</en>
+    <zh>%s #%i 故障：%s%s%s%s%s！</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/sensors/voted_sensors_update.cpp:308</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Quadchute: transition timeout	</en>
+    <zh>VTOL 应急切换至多旋翼模式：模式转换超时。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/vtol_att_control/vtol_att_control_main.cpp:211</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Quadchute: external command	</en>
+    <zh>VTOL 应急切换至多旋翼模式：收到外部指令。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/vtol_att_control/vtol_att_control_main.cpp:217</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Quadchute: minimum altitude breached	</en>
+    <zh>VTOL 应急切换至多旋翼模式：低于最低允许高度。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/vtol_att_control/vtol_att_control_main.cpp:223</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Quadchute: Uncommanded descent detected	</en>
+    <zh>VTOL 应急切换至多旋翼模式：检测到非指令下降。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/vtol_att_control/vtol_att_control_main.cpp:229</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Quadchute: loss of altitude during transition	</en>
+    <zh>VTOL 应急切换至多旋翼模式：转换期间高度下降。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/vtol_att_control/vtol_att_control_main.cpp:235</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Quadchute: maximum pitch exceeded	</en>
+    <zh>VTOL 应急切换至多旋翼模式：超过最大俯仰角。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/vtol_att_control/vtol_att_control_main.cpp:241</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Quadchute: maximum roll exceeded	</en>
+    <zh>VTOL 应急切换至多旋翼模式：超过最大横滚角。</zh>
+    <source>v1.14.0 · b8c541dd72 · src/modules/vtol_att_control/vtol_att_control_main.cpp:247</source>
+  </message>
+  <message family="PX4" severity="WARNING">
+    <en>Septentrio: Logging stream should be different from main stream</en>
+    <zh>Septentrio：日志数据流应与主数据流分开</zh>
+    <source>v1.15.0 · 30e763b678 · src/drivers/gnss/septentrio/septentrio.cpp:182</source>
+  </message>
+  <message family="PX4" severity="WARNING">
+    <en>Septentrio: Failed to configure receiver internal logging</en>
+    <zh>Septentrio：配置接收机内部日志失败</zh>
+    <source>v1.15.0 · 30e763b678 · src/drivers/gnss/septentrio/septentrio.cpp:319</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Septentrio: Device paths must be different</en>
+    <zh>Septentrio：设备路径必须不同</zh>
+    <source>v1.15.0 · 30e763b678 · src/drivers/gnss/septentrio/septentrio.cpp:436</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Septentrio: Baud rate %d is unsupported, falling back to default %lu</en>
+    <zh>Septentrio：不支持波特率 %d，改用默认值 %lu</zh>
+    <source>v1.15.0 · 30e763b678 · src/drivers/gnss/septentrio/septentrio.cpp:461</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Arming denied: calibrating	</en>
+    <zh>拒绝解锁：正在校准</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/commander/Commander.cpp:548</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Arming denied: Resolve system health failures first	</en>
+    <zh>拒绝解锁：请先处理系统健康检查故障</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/commander/Commander.cpp:601</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Disarming denied: not landed	</en>
+    <zh>拒绝锁定：飞行器尚未着陆</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/commander/Commander.cpp:643</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Figure 8 command only available for fixed wing and vtol vehicles.</en>
+    <zh>八字飞行命令仅适用于固定翼和 VTOL 飞行器</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/commander/Commander.cpp:1174</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Figure 8 command rejected, Only available in fixed wing mode.</en>
+    <zh>八字航线指令已被拒绝，仅可在固定翼模式下使用。</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/commander/Commander.cpp:1195</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Figure 8 command not supported.</en>
+    <zh>不支持八字飞行命令</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/commander/Commander.cpp:1200</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Kill disengaged	</en>
+    <zh>紧急停止已解除</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/commander/Commander.cpp:1650</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Vehicle is in safety configuration</en>
+    <zh>预检失败：飞行器处于安全配置</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/commander/HealthAndArmingChecks/checks/armPermissionCheck.cpp:52</source>
+  </message>
+  <message family="PX4" severity="EMERGENCY">
+    <en>Low battery level	</en>
+    <zh>电池电量低</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/commander/HealthAndArmingChecks/checks/batteryCheck.cpp:229</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Estimated position error is approaching the failsafe threshold	</en>
+    <zh>估计的位置误差已接近失效保护阈值</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:810</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Geofence violation: exceeding maximum distance to Home</en>
+    <zh>超出地理围栏：超过与返航点的最大距离</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/commander/HealthAndArmingChecks/checks/geofenceCheck.cpp:64</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Geofence violation: exceeding maximum altitude above Home</en>
+    <zh>超出地理围栏：高于相对返航点的最大高度</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/commander/HealthAndArmingChecks/checks/geofenceCheck.cpp:80</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Geofence violation: approaching or outside geofence</en>
+    <zh>围栏告警：接近或已超出地理围栏</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/commander/HealthAndArmingChecks/checks/geofenceCheck.cpp:96</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Open Drone ID system missing</en>
+    <zh>预检失败：未检测到 Open Drone ID 系统</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/commander/HealthAndArmingChecks/checks/openDroneIDCheck.cpp:65</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Open Drone ID system not ready</en>
+    <zh>预检失败：Open Drone ID 系统未就绪</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/commander/HealthAndArmingChecks/checks/openDroneIDCheck.cpp:82</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Crash dumps present on SD</en>
+    <zh>预检失败：SD 卡上有崩溃转储</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/commander/HealthAndArmingChecks/checks/sdcardCheck.cpp:125</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Failsafe activated: entering Hold for %i seconds	</en>
+    <zh>失效保护已触发：进入保持模式 %i 秒</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/commander/failsafe/framework.cpp:211</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>EKF2_MAG_TYPE invalid, resetting to default</en>
+    <zh>EKF2_MAG_TYPE 无效，正在恢复默认值</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/ekf2/EKF2.cpp:774</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission storage: Unable to read from storage, type: %d	</en>
+    <zh>任务存储：无法读取，类型 %d</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/mavlink/mavlink_mission.cpp:393</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Landing target: coordinate frame %u unsupported	</en>
+    <zh>着陆目标使用了不受支持的坐标系 %u</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/mavlink/mavlink_receiver.cpp:2458</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission rejected: Landing waypoint/pattern required.</en>
+    <zh>任务被拒绝：需要着陆航点或着陆航线</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:597</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission rejected: Mission contains VTOL items but vehicle is not a VTOL	</en>
+    <zh>任务被拒绝：任务含 VTOL 项，但当前飞行器不支持 VTOL</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:713</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Geofence invalid, doesn't contain Home position	</en>
+    <zh>围栏无效：未包含返航点</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/navigator/geofence.cpp:315</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Geofence invalid, doesn't contain current vehicle position	</en>
+    <zh>围栏无效：未包含飞行器当前位置</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/navigator/geofence.cpp:334</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Climb to %.1f meters above home	</en>
+    <zh>爬升至 HOME 点上方 %.1f 米</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/navigator/mission.cpp:313</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Executing Mission	</en>
+    <zh>正在执行任务</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/navigator/mission_base.cpp:376</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Mission finished, landed	</en>
+    <zh>任务已完成，已着陆</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/navigator/mission_base.cpp:422</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Mission finished, loitering	</en>
+    <zh>任务已完成，正在盘旋</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/navigator/mission_base.cpp:428</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission item could not be set.	</en>
+    <zh>无法设置任务项</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/navigator/mission_base.cpp:477</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Could not set mission closest to position.	</en>
+    <zh>无法设置离当前位置最近的任务项</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/navigator/mission_base.cpp:1128</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission could not reset jump count.	</en>
+    <zh>任务无法重置跳转计数</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/navigator/mission_base.cpp:1200</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Figure 8 is outside geofence</en>
+    <zh>八字飞行轨迹超出围栏</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/navigator/navigator_main.cpp:590</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission land item could not be read.	</en>
+    <zh>无法读取任务的着陆项</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/navigator/rtl.cpp:411</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>RTL: start return at %d m (%d m above destination)	</en>
+    <zh>RTL：从 %d 米开始返航（高于目的地 %d 米）</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/navigator/rtl_direct.cpp:89</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>RTL Mission land: climb to %d m	</en>
+    <zh>返航任务着陆：爬升至 %d m</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/navigator/rtl_direct_mission_land.cpp:148</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Using default takeoff altitude: %.1f m	</en>
+    <zh>采用默认起飞高度：%.1f 米</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/navigator/takeoff.cpp:106</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Quad-chute triggered	</en>
+    <zh>已触发 VTOL 多旋翼应急切换</zh>
+    <source>v1.15.0 · 30e763b678 · src/modules/vtol_att_control/vtol_att_control_main.cpp:210</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Remote ID system regained	</en>
+    <zh>Remote ID 系统连接已恢复</zh>
+    <source>v1.16.0 · 6ea3539157 · src/modules/commander/Commander.cpp:2800</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Remote ID system lost</en>
+    <zh>Remote ID 系统已失联</zh>
+    <source>v1.16.0 · 6ea3539157 · src/modules/commander/Commander.cpp:2855</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Battery %i missing	</en>
+    <zh>未检测到 %i 号电池</zh>
+    <source>v1.16.0 · 6ea3539157 · src/modules/commander/HealthAndArmingChecks/checks/batteryCheck.cpp:116</source>
+  </message>
+  <message family="PX4" severity="CRITICAL / EMERGENCY">
+    <en>Low battery	</en>
+    <zh>电池电量低</zh>
+    <source>v1.16.0 · 6ea3539157 · src/modules/commander/HealthAndArmingChecks/checks/batteryCheck.cpp:225</source>
+  </message>
+  <message family="PX4" severity="CRITICAL / EMERGENCY">
+    <en>Critical battery	</en>
+    <zh>电池电量极低</zh>
+    <source>v1.16.0 · 6ea3539157 · src/modules/commander/HealthAndArmingChecks/checks/batteryCheck.cpp:243</source>
+  </message>
+  <message family="PX4" severity="EMERGENCY">
+    <en>Emergency battery level	</en>
+    <zh>电池电量已达到紧急水平</zh>
+    <source>v1.16.0 · 6ea3539157 · src/modules/commander/HealthAndArmingChecks/checks/batteryCheck.cpp:261</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: No CPU and RAM load information</en>
+    <zh>预检失败：暂无 CPU 和 RAM 负载信息</zh>
+    <source>v1.16.0 · 6ea3539157 · src/modules/commander/HealthAndArmingChecks/checks/cpuResourceCheck.cpp:68</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: RAM usage too high: %3.1f%%</en>
+    <zh>预检失败：RAM 使用率过高（%3.1f%%）</zh>
+    <source>v1.16.0 · 6ea3539157 · src/modules/commander/HealthAndArmingChecks/checks/cpuResourceCheck.cpp:111</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: horizontal position unstable</en>
+    <zh>飞行前检查失败：水平位置不稳定</zh>
+    <source>v1.16.0 · 6ea3539157 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:180</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>GNSS signal spoofed	</en>
+    <zh>检测到 GNSS 信号欺骗</zh>
+    <source>v1.16.0 · 6ea3539157 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:264</source>
+  </message>
+  <message family="PX4" severity="WARNING">
+    <en>Position estimate has low accuracy	</en>
+    <zh>位置估计精度较低</zh>
+    <source>v1.16.0 · 6ea3539157 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:656</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Geofence: exceeding maximum distance to Home</en>
+    <zh>围栏：已超出距返航点的最大距离</zh>
+    <source>v1.16.0 · 6ea3539157 · src/modules/commander/HealthAndArmingChecks/checks/geofenceCheck.cpp:64</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Geofence: exceeding maximum altitude above Home</en>
+    <zh>围栏：已超出相对于返航点的最大高度</zh>
+    <source>v1.16.0 · 6ea3539157 · src/modules/commander/HealthAndArmingChecks/checks/geofenceCheck.cpp:80</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Geofence: approaching or outside geofence</en>
+    <zh>围栏：正在接近边界或已超出围栏</zh>
+    <source>v1.16.0 · 6ea3539157 · src/modules/commander/HealthAndArmingChecks/checks/geofenceCheck.cpp:96</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Global position estimate required</en>
+    <zh>预检失败：需要全局位置估计</zh>
+    <source>v1.16.0 · 6ea3539157 · src/modules/commander/HealthAndArmingChecks/checks/systemCheck.cpp:89</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>REJ. MIS ITEM: partner id mismatch	</en>
+    <zh>拒绝任务项：对端 ID 不匹配</zh>
+    <source>v1.16.0 · 6ea3539157 · src/modules/mavlink/mavlink_mission.cpp:1311</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>First waypoint far away from home: %dm. Correct mission loaded?	</en>
+    <zh>首个航点距 HOME 点 %dm，距离过远。是否已加载正确的任务？</zh>
+    <source>v1.16.0 · 6ea3539157 · src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp:639</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Target altitude higher than max HAGL	</en>
+    <zh>目标高度高于最大离地高度 HAGL</zh>
+    <source>v1.16.0 · 6ea3539157 · src/modules/navigator/mission_block.cpp:1032</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Terrain collision risk, descent is stopped	</en>
+    <zh>存在地形碰撞风险，已停止下降</zh>
+    <source>v1.16.0 · 6ea3539157 · src/modules/navigator/navigator_main.cpp:1630</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Septentrio: Baud rate %d is unsupported, falling back to default %u</en>
+    <zh>Septentrio：不支持波特率 %d，改用默认值 %u</zh>
+    <source>v1.17.0 · d6f12ad1c4 · src/drivers/gnss/septentrio/septentrio.cpp:450</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Airspeed too high</en>
+    <zh>预检失败：空速过高</zh>
+    <source>v1.17.0 · d6f12ad1c4 · src/modules/commander/HealthAndArmingChecks/checks/airspeedCheck.cpp:101</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: No valid distance sensor %u data</en>
+    <zh>预检失败：测距传感器 %u 无有效数据</zh>
+    <source>v1.17.0 · d6f12ad1c4 · src/modules/commander/HealthAndArmingChecks/checks/distanceSensorChecks.cpp:80</source>
+  </message>
+  <message family="PX4" severity="CRITICAL / WARNING">
+    <en>GPS jamming detected	</en>
+    <zh>检测到 GPS 信号干扰</zh>
+    <source>v1.17.0 · d6f12ad1c4 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:605</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: triggered by external system</en>
+    <zh>预检失败：由外部系统触发</zh>
+    <source>v1.17.0 · d6f12ad1c4 · src/modules/commander/HealthAndArmingChecks/checks/failureDetectorCheck.cpp:93</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Power redundancy not met: %d of %d</en>
+    <zh>预检失败：供电冗余不足，已有 %d 路，需要 %d 路</zh>
+    <source>v1.17.0 · d6f12ad1c4 · src/modules/commander/HealthAndArmingChecks/checks/powerCheck.cpp:147</source>
+  </message>
+  <message family="PX4" severity="WARNING">
+    <en>Preflight Fail: No connection to the GCS</en>
+    <zh>预检失败：未连接到地面站</zh>
+    <source>v1.17.0 · d6f12ad1c4 · src/modules/commander/HealthAndArmingChecks/checks/rcAndDataLinkCheck.cpp:97</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Arming denied: throttle not in safe position	</en>
+    <zh>拒绝解锁：油门未处于安全位置</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/commander/Commander.cpp:708</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Unsupported main mode	</en>
+    <zh>不支持此主模式</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/commander/Commander.cpp:1024</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Unsupported base mode	</en>
+    <zh>不支持此基础模式</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/commander/Commander.cpp:1047</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Calibration denied: not supported in SIH mode	</en>
+    <zh>拒绝校准：SIH 模式下不支持校准</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/commander/Commander.cpp:1445</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Traffic avoidance system regained	</en>
+    <zh>交通避让系统连接已恢复</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/commander/Commander.cpp:3018</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Parachute system lost	</en>
+    <zh>降落伞系统连接已丢失</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/commander/Commander.cpp:3061</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Remote ID system lost	</en>
+    <zh>Remote ID 系统连接已丢失</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/commander/Commander.cpp:3071</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Traffic avoidance system lost	</en>
+    <zh>交通避让系统连接已丢失</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/commander/Commander.cpp:3082</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>Manual control lost: switching to Hold	</en>
+    <zh>手动控制已丢失，正在切换至保持模式</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/commander/Commander.cpp:3174</source>
+  </message>
+  <message family="PX4" severity="WARNING">
+    <en>High ESC temperature. Reduce throttle!</en>
+    <zh>电调温度过高。请降低油门！</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/commander/HealthAndArmingChecks/checks/escCheck.cpp:266</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Motor failure: Motor %d undercurrent detected</en>
+    <zh>电机故障：检测到 %d 号电机电流过低</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/commander/HealthAndArmingChecks/checks/escCheck.cpp:342</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Motor failure: Motor %d overcurrent detected</en>
+    <zh>电机故障：检测到 %d 号电机过流</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/commander/HealthAndArmingChecks/checks/escCheck.cpp:359</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>ESC failure: Not all ESCs are armed. Land now!</en>
+    <zh>电调故障：有电调尚未解锁。请立即着陆！</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/commander/HealthAndArmingChecks/checks/escCheck.cpp:397</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: heading estimate invalid</en>
+    <zh>预检失败：航向估计无效</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:157</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>GNSS signal jammed	</en>
+    <zh>GNSS 信号受到干扰</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:299</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: no heading reference</en>
+    <zh>预检失败：缺少航向参考</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp:660</source>
+  </message>
+  <message family="PX4" severity="WARNING">
+    <en>No rally point configured	</en>
+    <zh>未配置备降点</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/commander/HealthAndArmingChecks/checks/rallyPointCheck.cpp:70</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Task watchdog dumps present on SD</en>
+    <zh>预检失败：SD 卡上有任务看门狗转储</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/commander/HealthAndArmingChecks/checks/sdcardCheck.cpp:163</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: UAVCAN firmware update in progress</en>
+    <zh>预检失败：UAVCAN 固件正在更新</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/commander/HealthAndArmingChecks/checks/systemCheck.cpp:180</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Preflight Fail: Traffic avoidance system missing</en>
+    <zh>预检失败：缺少空中交通避让系统。</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/commander/HealthAndArmingChecks/checks/trafficAvoidanceCheck.cpp:68</source>
+  </message>
+  <message family="PX4" severity="WARNING">
+    <en>Blank storage, parameters reset to default	</en>
+    <zh>存储区为空，参数已恢复默认值</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/commander/worker_thread.cpp:155</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Autotune axis timeout, skipping to next axis</en>
+    <zh>自动调参时当前轴超时，跳至下一轴。</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/fw_autotune_attitude_control/fw_autotune_attitude_control.cpp:578</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>[logger] Storage full: %u MiB free	</en>
+    <zh>[logger] 存储空间已满，剩余 %u MiB</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/logger/util.cpp:313</source>
+  </message>
+  <message family="PX4" severity="WARNING">
+    <en>MAVLink signing: SETUP_SIGNING for %d/%d not forwarded</en>
+    <zh>MAVLink 签名：发往 %d/%d 的 SETUP_SIGNING 未转发</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/mavlink/mavlink_main.cpp:632</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>MAVLink signing: rejected while armed</en>
+    <zh>MAVLink 签名：解锁期间的请求被拒绝</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/mavlink/mavlink_main.cpp:1229</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>MAVLink signing key accepted</en>
+    <zh>MAVLink 签名密钥已接受</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/mavlink/mavlink_main.cpp:1240</source>
+  </message>
+  <message family="PX4" severity="INFO">
+    <en>MAVLink signing disabled</en>
+    <zh>MAVLink 签名已停用</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/mavlink/mavlink_main.cpp:1244</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>MAVLink signing: blank key rejected</en>
+    <zh>MAVLink 签名：空密钥被拒绝</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/mavlink/mavlink_main.cpp:1248</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission sync timeout	</en>
+    <zh>任务同步超时</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/mavlink/mavlink_mission.cpp:619</source>
+  </message>
+  <message family="PX4" severity="WARNING">
+    <en>CAN node %u blocked by MAV camera (reassign ID)	</en>
+    <zh>CAN 节点 %u 与 MAVLink 相机编号冲突，请重新分配编号</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/mavlink/mavlink_parameters.cpp:101</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>target relative: coordinate frame %u unsupported.	</en>
+    <zh>相对观测：不支持坐标系 %u。</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/mavlink/mavlink_receiver.cpp:3271</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>target relative: type %u unsupported.	</en>
+    <zh>相对观测：不支持类型 %u。</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/mavlink/mavlink_receiver.cpp:3281</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>target relative: coordinate frame %u unsupported when the q_sensor is not filled.	</en>
+    <zh>相对观测：未填写 q_sensor 时不支持坐标系 %u。</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/mavlink/mavlink_receiver.cpp:3307</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Geofence load failed, fence is not active	</en>
+    <zh>地理围栏加载失败，围栏未激活</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/navigator/geofence.cpp:228</source>
+  </message>
+  <message family="PX4" severity="CRITICAL">
+    <en>Mission rejected: dataman read failed at item %zu (dm_id=%u)	</en>
+    <zh>任务被拒绝：读取第 %zu 项失败（dm_id=%u）</zh>
+    <source>v1.18.0 · 935addf1d6 · src/modules/navigator/mission_feasibility_checker.cpp:161</source>
+  </message>
+</messages>

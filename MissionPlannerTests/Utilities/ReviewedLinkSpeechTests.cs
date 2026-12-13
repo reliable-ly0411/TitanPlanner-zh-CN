@@ -18,7 +18,17 @@ namespace MissionPlannerTests.Utilities
         private const string ChineseGcsFailsafe = "地面站失效保护已触发";
         private const string CopterHash = "d9c5097c";
 
-        private sealed class Speaker : ISpeech, ISpeechSubmission
+        private sealed class CaptionSpeaker : Speaker, ISpeechWithCaption
+        {
+            internal readonly List<string> Captions = new List<string>();
+            public bool TrySpeakAsync(string spoken, string caption)
+            {
+                Captions.Add(caption);
+                return TrySpeakAsync(spoken);
+            }
+        }
+
+        private class Speaker : ISpeech, ISpeechSubmission
         {
             internal readonly List<string> Accepted = new List<string>();
             public bool speechEnable { get; set; } = true;
@@ -26,6 +36,111 @@ namespace MissionPlannerTests.Utilities
             public void SpeakAsync(string text) => TrySpeakAsync(text);
             public void SpeakAsyncCancelAll() { }
             public bool TrySpeakAsync(string text) { Accepted.Add(text); return true; }
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void ChineseReadingKeepsVerifiedCaptionsAndExactWireFallback()
+        {
+            WithSpeech(_ =>
+            {
+                var speaker = new CaptionSpeaker();
+                MAVLinkInterface.Speech = speaker;
+                const string sbf = "GPS 2: SBF is not currently logging";
+                using (var ap = new Replay())
+                {
+                    ap.Prove(MAV_TYPE.QUADROTOR, 0x040700ffu, "1511f271");
+                    ap.Status(sbf, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(0, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "6";
+                    ap.Status(sbf, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(sbf, ap.Receiver.MAV.cs.messageHigh);
+                    ap.Status("GPS 3: SBF is not currently logging", MAV_SEVERITY.INFO);
+                    ap.Status("PreArm: No SD card", MAV_SEVERITY.CRITICAL);
+                }
+                const string baro = "[lpe] baro fault, r  1.25 m, beta  2.50";
+                using (var px = new Replay())
+                {
+                    px.ProveVersion(MAV_TYPE.QUADROTOR, 0x011100ffu, MAV_AUTOPILOT.PX4,
+                        BitConverter.GetBytes(0xd6f12ad1c4000000UL));
+                    px.Status(baro, MAV_SEVERITY.CRITICAL, id: 1);
+                    px.Status(baro, MAV_SEVERITY.WARNING, id: 2);
+                    px.Status("[lpe] GPS timeout ", MAV_SEVERITY.CRITICAL, id: 3);
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-Hans");
+                    px.Status(baro, MAV_SEVERITY.CRITICAL, id: 4);
+                }
+                CollectionAssert.AreEqual(new[] { "GPS 2：SBF 当前未记录日志",
+                    "[lpe] 气压计故障：残差 r  1.25 m，beta  2.50", "[lpe] GPS数据超时" }, speaker.Captions);
+                CollectionAssert.AreEqual(new[] { "2 号 GPS，SBF 当前没有记录日志。",
+                    "GPS 3: SBF is not currently logging", "气压计故障，残差 r 为 1.25 米，贝塔值为 2.50。",
+                    baro, "GPS 数据超时。", baro }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void LocalSpeechDoesNotRewriteAnIdenticalUserWarningOrFirmwareFallback()
+        {
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    var cs = replay.Receiver.MAV.cs;
+                    const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+                    var set = typeof(CurrentState).GetMethod("SetLocalHudText", flags);
+                    var poll = typeof(CurrentState).GetMethod("SpeakHighMessageIfChanged", flags);
+                    const string raw = "PERIPH_OVERCURRENT";
+                    set.Invoke(cs, new object[] { raw, "外设供电过流。" });
+                    var last = poll.Invoke(cs, new object[] { speaker, "" });
+                    Assert.AreEqual(raw, last);
+                    poll.Invoke(cs, new object[] { speaker, last });
+                    cs.messageHigh = raw;
+                    poll.Invoke(cs, new object[] { speaker, "" });
+                    replay.Status(raw);
+                    CollectionAssert.AreEqual(new[] { "外设供电过流。", raw, raw }, speaker.Accepted);
+                    set.Invoke(cs, new object[] { " ", "不应新增播报" });
+                    poll.Invoke(cs, new object[] { speaker, raw });
+                    Assert.AreEqual(" ", speaker.Accepted[3]); // Original backend rejects whitespace.
+                }
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void SpeechDefaultsAndUnitsLeaveSavedTextAndLegacyConversionUntouched()
+        {
+            WithSpeech(_ =>
+            {
+                const string source = "WARNING, Battery at {batv} Volt, {batp} percent";
+                Assert.AreEqual("警告，电池电压 {batv} 伏，剩余电量百分之 {batp}。", SpeechWording.Default(source));
+                Assert.AreEqual("警告，{name} 当前为 {value}。", SpeechWording.Default("WARNING: {name} is {value}"));
+                var alt = CurrentState.AltUnit;
+                var speed = CurrentState.SpeedUnit;
+                try
+                {
+                    using (var replay = new Replay())
+                    {
+                        var mav = replay.Receiver.MAV;
+                        mav.cs.mode = "Unknown";
+                        CurrentState.AltUnit = "ft";
+                        CurrentState.SpeedUnit = "kts";
+                        const string saved = "My NAV {mode} {altunit} {speedunit}";
+                        Assert.AreEqual("My NAV 未知模式 英尺 节",
+                            MissionPlanner.ArduPilot.Common.SpeechConversionForPlayback(mav, saved));
+                        Assert.AreEqual("My NAV Unknown ft kts",
+                            MissionPlanner.ArduPilot.Common.speechConversion(mav, saved));
+                        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
+                        Assert.AreEqual(source, SpeechWording.Default(source, englishFallback: true));
+                        Assert.AreEqual("My NAV Unknown ft kts",
+                            MissionPlanner.ArduPilot.Common.SpeechConversionForPlayback(mav, saved));
+                    }
+                }
+                finally
+                {
+                    CurrentState.AltUnit = alt;
+                    CurrentState.SpeedUnit = speed;
+                }
+            });
         }
 
         private sealed class Replay : IDisposable
@@ -53,18 +168,21 @@ namespace MissionPlannerTests.Utilities
                 CollectionAssert.AreEqual(frame, received.buffer);
             }
 
-            internal void Prove(MAV_TYPE vehicle, uint version, string hash, byte system = 1)
+            internal void Prove(MAV_TYPE vehicle, uint version, string hash, byte system = 1) =>
+                ProveVersion(vehicle, version, MAV_AUTOPILOT.ARDUPILOTMEGA, Encoding.ASCII.GetBytes(hash), system);
+
+            internal void ProveVersion(MAV_TYPE vehicle, uint version, MAV_AUTOPILOT autopilot, byte[] hash, byte system = 1)
             {
                 Feed(MAVLINK_MSG_ID.HEARTBEAT, new mavlink_heartbeat_t
                 {
-                    autopilot = (byte)MAV_AUTOPILOT.ARDUPILOTMEGA,
+                    autopilot = (byte)autopilot,
                     type = (byte)vehicle,
                     mavlink_version = 3,
                 }, system);
                 Feed(MAVLINK_MSG_ID.AUTOPILOT_VERSION, new mavlink_autopilot_version_t
                 {
                     flight_sw_version = version,
-                    flight_custom_version = Encoding.ASCII.GetBytes(hash),
+                    flight_custom_version = hash,
                     middleware_custom_version = new byte[8],
                     os_custom_version = new byte[8],
                     uid2 = new byte[18],

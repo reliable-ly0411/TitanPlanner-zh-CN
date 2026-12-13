@@ -482,7 +482,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (((CheckBox)sender).Checked)
             {
-                var speechstring = "WARNING, Battery at {batv} Volt, {batp} percent";
+                var speechstring = SpeechWording.Default("WARNING, Battery at {batv} Volt, {batp} percent", englishFallback: true);
                 if (Settings.Instance["speechbattery"] != null)
                     speechstring = Settings.Instance["speechbattery"].ToString();
                 if (DialogResult.Cancel ==

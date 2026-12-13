@@ -2531,6 +2531,7 @@ namespace MissionPlanner
             var builds562 = new[] { 130, 131, 132 };
             var builds563 = new[] { 30, 31, 32, 33, 34, 100 };
             var builds564 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 130, 131, 132, 133 };
+            var builds565 = new[] { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 100, 101, 102, 103, 104, 105, 106, 107, 108, 124, 125, 126, 127, 128, 129, 134, 135, 136, 137, 138, 139, 140, 141 };
             return new[]
             {
                 new[]
@@ -2547,6 +2548,7 @@ namespace MissionPlanner
                 },
                 new[]
                 {
+                    new StatusRule("OpenDroneID:\\ ID\\ is\\ locked\\ as\\ ([A-Za-z0-9][A-Za-z0-9.-]{0,19})", "OpenDroneID: ID is locked as {0}", builds112),
                     new StatusRule("Arm:\\ AHRS:\\ EKF2\\ Roll/Pitch\\ inconsistent\\ by\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg", "Arm: AHRS: EKF2 Roll/Pitch inconsistent by {0} deg", builds563),
                     new StatusRule("Arm:\\ AHRS:\\ EKF2\\ Yaw\\ inconsistent\\ by\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg", "Arm: AHRS: EKF2 Yaw inconsistent by {0} deg", builds563),
                     new StatusRule("Arm:\\ AHRS:\\ EKF3\\ Roll/Pitch\\ inconsistent\\ by\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg", "Arm: AHRS: EKF3 Roll/Pitch inconsistent by {0} deg", builds563),
@@ -5231,6 +5233,29 @@ namespace MissionPlanner
                 },
                 new[]
                 {
+                    new StatusRule("NMEA\\ (UM[A-Z0-9-]{3,7})\\ ([A-Za-z0-9][A-Za-z0-9._-]{0,18})\\ ((?:[A-Z][a-z]{2} +[0-9]{1,2} [0-9]{4}|[0-9]{4}-?[0-9]{2}-?[0-9]{2}))", "NMEA {0} {1} {2}", builds180),
+                    new StatusRule("u\\-blox\\ ([12])\\ HW:\\ ([0-9A-F]{8})\\ SW:\\ ((?=[^\\r\\n]{1,29}\\Z)(?:(?:EXT|ROM) (?:CORE|BASE|SPG|HPG) )?[0-9]{1,3}\\.[0-9]{2}(?: \\([A-Za-z0-9.-]{1,12}\\))?)", "u-blox {0} HW: {1} SW: {2}", builds565),
+                    new StatusRule("u\\-blox\\ ([A-Z][A-Z0-9]{2}-[A-Z0-9]{2,4})\\ ([12])\\ HW:\\ ([0-9A-F]{8})\\ SW:\\ ((?=[^\\r\\n]{1,29}\\Z)(?:(?:EXT|ROM) (?:CORE|BASE|SPG|HPG) )?[0-9]{1,3}\\.[0-9]{2}(?: \\([A-Za-z0-9.-]{1,12}\\))?)", "u-blox {0} {1} HW: {2} SW: {3}", builds139),
+                    new StatusRule("u\\-blox\\ ([12])\\ HW:\\ ([0-9A-F]{8})\\ SW:\\ ((?=[^\\r\\n]{1,29}\\Z)(?:(?:EXT|ROM) (?:CORE|BASE|SPG|HPG) )?[0-9]{1,3}\\.[0-9]{2}(?: \\([A-Za-z0-9.-]{1,12}\\))?)", "u-blox {0} HW: {1} SW: {2}", builds139),
+                    new StatusRule("GPS\\ ([12]):\\ u\\-blox\\ module:\\ ([A-Z][A-Z0-9]{2}-[A-Z0-9]{2,4})", "GPS {0}: u-blox module: {1}", builds140),
+                    new StatusRule("GPS\\ ([12]):\\ u\\-blox\\ protocol:\\ ([0-9]{1,3}\\.[0-9]{2})", "GPS {0}: u-blox protocol: {1}", builds140),
+                    new StatusRule("LightWare\\ (GRF[A-Z0-9-]{3,12})\\ detected", "LightWare {0} detected", builds140),
+                    new StatusRule("LightWare\\ (GRF[A-Z0-9-]{3,12})\\ detected\\ \\(I2C\\)", "LightWare {0} detected (I2C)", builds140),
+                    new StatusRule("Capturing\\ to\\ ((?:eth0|ppp[0-2])\\.cap)", "Capturing to {0}", builds165),
+                    new StatusRule("Xacti:\\ datetime\\ set\\ ([0-9]{14})", "Xacti: datetime set {0}", builds113),
+                    new StatusRule("Xacti:\\ get/set\\ ([A-Za-z][A-Za-z0-9_]{0,15})\\ res:((?:0|-2147483648|-?(?:[1-9][0-9]{0,8}|1[0-9]{9}|20[0-9]{8}|21[0-3][0-9]{7}|214[0-6][0-9]{6}|2147[0-3][0-9]{5}|21474[0-7][0-9]{4}|214748[0-2][0-9]{3}|2147483[0-5][0-9]{2}|21474836[0-3][0-9]|214748364[0-7])))", "Xacti: get/set {0} res:{1}", builds113),
+                    new StatusRule("Xacti:\\ get/set\\ string\\ ([A-Za-z][A-Za-z0-9_]{0,15})\\ res:([A-Za-z0-9][A-Za-z0-9_.-]{0,30})", "Xacti: get/set string {0} res:{1}", builds113),
+                    new StatusRule("Camera\\ ([01])\\ CAMERA_INFORMATION\\ \\(([A-Za-z0-9][A-Za-z0-9_.-]{0,31})\\ ([A-Za-z0-9][A-Za-z0-9_.-]{0,31})\\)\\ set\\ from\\ script", "Camera {0} CAMERA_INFORMATION ({1} {2}) set from script", builds113),
+                    new StatusRule("Camera:\\ ([A-Za-z0-9][A-Za-z0-9_.-]{0,31})\\ ([A-Za-z0-9][A-Za-z0-9_.-]{0,31})\\ fw:((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))\\.((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))\\.((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))\\.((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))", "Camera: {0} {1} fw:{2}.{3}.{4}.{5}", builds113),
+                    new StatusRule("Mount:\\ ([A-Za-z0-9][A-Za-z0-9_.-]{0,31})\\ ([A-Za-z0-9][A-Za-z0-9_.-]{0,31})\\ fw:((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))\\.((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))\\.((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))\\.((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))", "Mount: {0} {1} fw:{2}.{3}.{4}.{5}", builds113),
+                    new StatusRule("Mount:\\ Xacti\\ fw:([0-9]{6}b[0-9]{2})", "Mount: Xacti fw:{0}", builds113),
+                    new StatusRule("ADSB:\\ Using\\ ICAO_id\\ ((?:[1-9][0-9]{0,6}|1[0-5][0-9]{6}|16[0-6][0-9]{5}|167[0-6][0-9]{4}|1677[0-6][0-9]{3}|16777[01][0-9]{2}|1677720[0-9]|1677721[0-5]))\\ and\\ Callsign\\ ([A-Z0-9][A-Z0-9 -]{0,7})", "ADSB: Using ICAO_id {0} and Callsign {1}", builds112),
+                    new StatusRule("OpenDroneID:\\ Locked\\ UAS_ID:\\ ([A-Za-z0-9][A-Za-z0-9.-]{0,19})", "OpenDroneID: Locked UAS_ID: {0}", builds112),
+                    new StatusRule("TRMP\\ i:([01])\\ rpm:((?:0|-?(?:[1-9][0-9]{0,3}|[12][0-9]{4}|3[01][0-9]{3}|32[0-6][0-9]{2}|327[0-5][0-9]|3276[0-7])|-32768))\\ p:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ V:( {0,3}-?(?:0|[1-9][0-9]{0,4})\\.[0-9])\\ C:( {0,3}-?(?:0|[1-9][0-9]{0,4})\\.[0-9])\\ PT:( {0,3}-?(?:0|[1-9][0-9]{0,4})\\.[0-9])\\ MT:( {0,3}-?(?:0|[1-9][0-9]{0,4})\\.[0-9])", "TRMP i:{0} rpm:{1} p:{2} V:{3} C:{4} PT:{5} MT:{6}", builds179),
+                    new StatusRule("TRMS\\ i:([01])\\ S:((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))\\ Err:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))", "TRMS i:{0} S:{1} Err:{2}", builds179),
+                    new StatusRule("TRQD\\ i:([01])\\ h:([01])\\ dspd:((?:0|-?(?:[1-9][0-9]{0,3}|[12][0-9]{4}|3[01][0-9]{3}|32[0-6][0-9]{2}|327[0-5][0-9]|3276[0-7])|-32768))\\ spd:((?:0|-?(?:[1-9][0-9]{0,3}|[12][0-9]{4}|3[01][0-9]{3}|32[0-6][0-9]{2}|327[0-5][0-9]|3276[0-7])|-32768))\\ succ:((?:0|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[01][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[01][0-9]{2}|42949672[0-8][0-9]|429496729[0-5]))\\ err:((?:0|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[01][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[01][0-9]{2}|42949672[0-8][0-9]|429496729[0-5]))", "TRQD i:{0} h:{1} dspd:{2} spd:{3} succ:{4} err:{5}", builds179),
+                    new StatusRule("TRSE\\ i:([01])\\ v:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ F:((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))\\ Mot:((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))/((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ Bat:((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))/((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))/((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))%", "TRSE i:{0} v:{1} F:{2} Mot:{3}/{4} Bat:{5}/{6}/{7}%", builds179),
+                    new StatusRule("TRST\\ i:([01]),\\ F:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ Err:((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))\\ MV:( {0,3}-?(?:0|[1-9][0-9]{0,4})\\.[0-9])\\ MC:( {0,3}-?(?:0|[1-9][0-9]{0,4})\\.[0-9])\\ P:((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))\\ MT:((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))\\ B%:((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))\\ BV:( {0,3}-?(?:0|[1-9][0-9]{0,4})\\.[0-9])\\ BC:( {0,3}-?(?:0|[1-9][0-9]{0,4})\\.[0-9])", "TRST i:{0}, F:{1} Err:{2} MV:{3} MC:{4} P:{5} MT:{6} B%:{7} BV:{8} BC:{9}", builds179),
                     new StatusRule("Scripting:\\ Unable\\ to\\ delete\\ old\\ REPL\\ Permission\\ denied", "Scripting: Unable to delete old REPL Permission denied", builds21, MAVLink.MAV_TYPE.ANTENNA_TRACKER),
                     new StatusRule("Scripting:\\ Unable\\ to\\ delete\\ old\\ REPL\\ Read\\-only\\ file\\ system", "Scripting: Unable to delete old REPL Read-only file system", builds21, MAVLink.MAV_TYPE.ANTENNA_TRACKER),
                     new StatusRule("Scripting:\\ Unable\\ to\\ delete\\ old\\ REPL\\ No\\ such\\ file\\ or\\ directory", "Scripting: Unable to delete old REPL No such file or directory", builds21, MAVLink.MAV_TYPE.ANTENNA_TRACKER),
@@ -6567,6 +6592,7 @@ namespace MissionPlanner
                 },
                 new[]
                 {
+                    new StatusRule("ADSB:Detected\\ ((?:Ping200s|Ping20s|Ping200C|Ping20Z|SkyBeaconX|Ping200X|TailBeaconX))\\ v((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))\\.((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))\\.((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))\\ SN:((?:0|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[01][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[01][0-9]{2}|42949672[0-8][0-9]|429496729[0-5]))\\ ([A-Za-z0-9][A-Za-z0-9.-]{0,14})", "ADSB:Detected {0} v{1}.{2}.{3} SN:{4} {5}", builds112),
                     new StatusRule("Lua:\\ (/APM/scripts/[A-Za-z0-9_][A-Za-z0-9_.-]{0,62}[.]lua)\\ did\\ not\\ return\\ a\\ delay\\ \\(0x([0-24-8])\\)", "Lua: {0} did not return a delay (0x{1})", builds525, MAVLink.MAV_TYPE.ANTENNA_TRACKER),
                     new StatusRule("Lua:\\ (/APM/scripts/[A-Za-z0-9_][A-Za-z0-9_.-]{0,62}[.]lua)\\ did\\ not\\ return\\ a\\ delay\\ \\(0x([0-24-8])\\)", "Lua: {0} did not return a delay (0x{1})", builds110, MAVLink.MAV_TYPE.FIXED_WING),
                     new StatusRule("Lua:\\ (/APM/scripts/[A-Za-z0-9_][A-Za-z0-9_.-]{0,62}[.]lua)\\ did\\ not\\ return\\ a\\ delay\\ \\(0x([0-24-8])\\)", "Lua: {0} did not return a delay (0x{1})", builds103, MAVLink.MAV_TYPE.FIXED_WING),

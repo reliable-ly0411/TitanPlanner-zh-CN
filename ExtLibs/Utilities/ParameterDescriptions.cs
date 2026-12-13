@@ -16,6 +16,45 @@ using System.Xml.Linq;
 
 namespace MissionPlanner.Utilities
 {
+    /// <summary>Documentation only. Never consulted by the active firmware lookup.</summary>
+    public sealed class OfflineParameterReference
+    {
+        public string Title { get; }
+        public string Details { get; }
+
+        private OfflineParameterReference(XElement row)
+        {
+            Title = (string)row.Attribute("key") + " · " + (string)row.Attribute("family") + " "
+                + (string)row.Attribute("version") + " · " + (string)row.Attribute("scope")
+                + " · " + ((string)row.Attribute("git")).Substring(0, 8);
+            var script = (string)row.Attribute("script");
+            var note = (string)row.Element("note");
+            var original = (string)row.Element("original");
+            Details = string.Join("\r\n\r\n", new[] {
+                Title,
+                Title.Contains("Lua") ? "Lua 脚本文档（未确认设备加载） " + script : null,
+                string.IsNullOrEmpty(note) ? null : "文档备注　" + note,
+                string.IsNullOrEmpty(original) ? null : (string)row.Element("translation"),
+                original,
+                "构建　" + (string)row.Attribute("git"),
+                "记录 SHA-256　" + (string)row.Attribute("record")
+            }.Where(s => !string.IsNullOrEmpty(s)));
+        }
+
+        public override string ToString() => Title;
+        public bool Matches(string query) =>
+            string.IsNullOrWhiteSpace(query) || Details.IndexOf(query.Trim(), StringComparison.OrdinalIgnoreCase) >= 0;
+
+        public static OfflineParameterReference[] Load()
+        {
+            using (var resource = typeof(OfflineParameterReference).Assembly.GetManifestResourceStream(
+                "MissionPlanner.Utilities.ParameterDescriptions.offline.xml"))
+            using (var gzip = new GZipStream(resource, CompressionMode.Decompress))
+            using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(gzip, embedded: false))
+                return XElement.Load(reader).Elements("reference").Select(r => new OfflineParameterReference(r)).ToArray();
+        }
+    }
+
     /// <summary>A stable release identity for display metadata, never a parameter write target.</summary>
     public sealed class ParameterDescriptionContext
     {

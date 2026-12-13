@@ -65,7 +65,7 @@ namespace MissionPlanner.Warnings
         {
             var newcw = new CustomWarning
             {
-                Text = UiText.Translate("WARNING: {name} is {value}"),
+                Text = SpeechWording.Default("WARNING: {name} is {value}"),
             };
 
             CustomWarning.defaultsrc = MainV2.comPort.MAV.cs;

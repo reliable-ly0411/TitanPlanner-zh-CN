@@ -19,6 +19,7 @@
     <Compile Include="Host.cs.txt;Probe.cs.txt;NativeOutput.cs.txt" />
     <Compile Include="$(RepositoryRoot)/Utilities/Speech.cs" Link="Production/Speech.cs" />
     <Compile Include="$(RepositoryRoot)/Utilities/Speech.Windows.cs" Link="Production/Speech.Windows.cs" />
+    <Compile Include="$(RepositoryRoot)/ExtLibs/Utilities/SpeechWording.cs" Link="Production/SpeechWording.cs" />
     <Compile Include="$(RepositoryRoot)/ExtLibs/Utilities/ISpeech.cs" Link="Production/ISpeech.cs" />
     <Compile Include="$(RepositoryRoot)/ExtLibs/Utilities/Settings.cs" Link="Production/Settings.cs" />
     <Compile Include="$(RepositoryRoot)/ExtLibs/Utilities/UiText.cs" Link="Production/UiText.cs" />

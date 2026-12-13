@@ -1,5 +1,7 @@
 ## Desktop display and offline browsing
 
+- Offline Chinese references are searchable from the parameter description header and the message list. Live annotations require a matching source. Chinese speech uses dedicated spoken wording while preserving existing alert triggers and custom phrases.
+
 - Simulation venues show the most recent year first while retaining the selected location. Dev, Beta and Stable downloads use separate caches; explicit local packages remain available.
 - Long bilingual HUD messages wrap within their display area. Windows QuickView titles support saved Chinese names in the English interface, and tool windows provide readable descriptions and hover text.
 - Map propagation overlays follow the current settings. Bundled TitanPlanner artwork uses the upstream visible proportions and stays beside the connection controls when space permits.

@@ -54340,6 +54340,70 @@
         }
       ],
       "reason": "固定原件内同分区、同参数组的全部定义字段一致；中文说明按该完整目标指纹登记。"
+    },
+    {
+      "groupId": "Plane-FS_LONG_ACTN-fe7540b4",
+      "fromOfficialSource": true,
+      "englishSha256": "2f1e63bdb85b463494e163ce161b849d07f6bbb3b17f1b731748de77bf54fb97",
+      "chinese": "长时失效保护（持续 FS_LONG_TIMEOUT 秒）触发后的动作。若失效保护开始时处于增稳或手动模式，FS_LONG_ACTN 为 0 或 1 时切换至 RTL，为 2 时切换至滑翔模式（零油门、机翼水平）。若开始时处于 AUTO、GUIDED 等自动模式，0 表示保持原自动模式，1 表示切换至 RTL，2 表示切换至滑翔模式。3 表示打开降落伞（须已配置并启用）。4 表示若当前不在 AUTO 模式且未处于着陆序列中，则以当前航点切换至 AUTO。5 表示在条件允许时切换至 AUTOLAND，否则切换至 RTL。本参数仅适用于固定翼模式下的失效保护。QuadPlane 模式下会切换至 QLAND，但 Q_OPTIONS 的第 5 位（QRTL）或第 20 位（RTL）已设置时除外。",
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "vehicles",
+          "group": "ArduPlane",
+          "key": "FS_LONG_ACTN",
+          "recordSha256": "af99ebb4852dd3b6d61a42bf909201c946268b51289a53a8ae4ef7fc9853e23d"
+        }
+      ]
+    },
+    {
+      "groupId": "Plane-FS_LONG_ACTN-373b86e8",
+      "fromOfficialSource": true,
+      "englishSha256": "2f1e63bdb85b463494e163ce161b849d07f6bbb3b17f1b731748de77bf54fb97",
+      "chinese": "长时失效保护（持续 FS_LONG_TIMEOUT 秒）触发后的动作。若失效保护开始时处于增稳或手动模式，FS_LONG_ACTN 为 0 或 1 时切换至 RTL，为 2 时切换至滑翔模式（零油门、机翼水平）。若开始时处于 AUTO、GUIDED 等自动模式，0 表示保持原自动模式，1 表示切换至 RTL，2 表示切换至滑翔模式。3 表示打开降落伞（须已配置并启用）。4 表示若当前不在 AUTO 模式且未处于着陆序列中，则以当前航点切换至 AUTO。5 表示在条件允许时切换至 AUTOLAND，否则切换至 RTL。本参数仅适用于固定翼模式下的失效保护。QuadPlane 模式下会切换至 QLAND，但 Q_OPTIONS 的第 5 位（QRTL）或第 20 位（RTL）已设置时除外。",
+      "targets": [
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "vehicles",
+          "group": "ArduPlane",
+          "key": "FS_LONG_ACTN",
+          "recordSha256": "af99ebb4852dd3b6d61a42bf909201c946268b51289a53a8ae4ef7fc9853e23d"
+        }
+      ]
+    },
+    {
+      "groupId": "Plane-FS_SHORT_ACTN-fe7540b4",
+      "fromOfficialSource": true,
+      "englishSha256": "7342b5ecddb43aeae08e798ffe492d24c8758124390b056fe1d7aa5ccf6ae9ec",
+      "chinese": "短时失效保护触发后的动作。遥控信号丢失或油门值满足触发条件（见 THR_FS_VALUE）时可立即触发短时失效保护。在 CIRCLE 或 RTL 模式下忽略本参数。在增稳或手动模式下，FS_SHORT_ACTN 为 0 或 1 时切换至 CIRCLE，为 2 时切换至滑翔模式（零油门、机翼水平），为 4 时切换至 FBWB。在其他模式（AUTO、GUIDED 和 LOITER）下，0 表示保持当前模式，1 表示切换至 CIRCLE，2 表示切换至滑翔模式，4 表示切换至 FBWB。失效保护持续 FS_LONG_TIMEOUT 秒后的行为见 FS_LONG_ACTN。本参数仅适用于固定翼模式下的失效保护。QuadPlane 模式下会切换至 QLAND，但 Q_OPTIONS 的第 5 位（QRTL）或第 20 位（RTL）已设置时除外。",
+      "targets": [
+        {
+          "commit": "fe7540b4117ba6d4a7e56a2fa1969888643f27c3",
+          "family": "Plane",
+          "section": "vehicles",
+          "group": "ArduPlane",
+          "key": "FS_SHORT_ACTN",
+          "recordSha256": "fed83a638faa24d5361f31cd6470bab209a2bd38dbaa3f3bdfdfda0681d7f952"
+        }
+      ]
+    },
+    {
+      "groupId": "Plane-FS_SHORT_ACTN-373b86e8",
+      "fromOfficialSource": true,
+      "englishSha256": "7342b5ecddb43aeae08e798ffe492d24c8758124390b056fe1d7aa5ccf6ae9ec",
+      "chinese": "短时失效保护触发后的动作。遥控信号丢失或油门值满足触发条件（见 THR_FS_VALUE）时可立即触发短时失效保护。在 CIRCLE 或 RTL 模式下忽略本参数。在增稳或手动模式下，FS_SHORT_ACTN 为 0 或 1 时切换至 CIRCLE，为 2 时切换至滑翔模式（零油门、机翼水平），为 4 时切换至 FBWB。在其他模式（AUTO、GUIDED 和 LOITER）下，0 表示保持当前模式，1 表示切换至 CIRCLE，2 表示切换至滑翔模式，4 表示切换至 FBWB。失效保护持续 FS_LONG_TIMEOUT 秒后的行为见 FS_LONG_ACTN。本参数仅适用于固定翼模式下的失效保护。QuadPlane 模式下会切换至 QLAND，但 Q_OPTIONS 的第 5 位（QRTL）或第 20 位（RTL）已设置时除外。",
+      "targets": [
+        {
+          "commit": "373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a",
+          "family": "Plane",
+          "section": "vehicles",
+          "group": "ArduPlane",
+          "key": "FS_SHORT_ACTN",
+          "recordSha256": "fed83a638faa24d5361f31cd6470bab209a2bd38dbaa3f3bdfdfda0681d7f952"
+        }
+      ]
     }
   ],
   "directSourceEvidence": {

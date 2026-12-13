@@ -2976,14 +2976,15 @@ namespace MissionPlanner
                     {
                         int seconds = (int)(DateTime.UtcNow - MainV2.comPort.MAV.lastvalidpacket).TotalSeconds;
                         var msg = "WARNING No Data for " + seconds + " Seconds";
-                        MainV2.comPort.MAV.cs.messageHigh = msg;
+                        var spoken = "警告，已有 " + seconds + " 秒未收到有效数据。";
+                        MainV2.comPort.MAV.cs.SetLocalHudText(msg, spoken);
                         if (speechEnabled())
                         {
                             if (MainV2.speechEngine.IsReady)
                             {
                                 if (ArduPilot.Common.UseEnhancedSpeech && MainV2.speechEngine is ISpeechSubmission submission)
                                 {
-                                    if (submission.TrySpeakAsync(UiText.Format($"WARNING No Data for {seconds} Seconds")))
+                                    if (submission.TrySpeakAsync(spoken))
                                     {
                                         lastmessagehigh = msg;
                                         nodatawarning = DateTime.UtcNow;
