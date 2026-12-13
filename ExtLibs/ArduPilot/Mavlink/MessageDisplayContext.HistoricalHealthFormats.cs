@@ -1202,8 +1202,69 @@ namespace MissionPlanner
             }
         }
 
+        // PX4 v1.16.0 (6ea3539157): Commander airspeed_calibration.cpp and
+        // calibration_messages.h. The 2 in the start banner is the protocol version.
+        private static readonly (Regex Pattern, string Key)[] Px416AirspeedCalibration =
+        {
+            (ExactHistoricalFormat(@"\[cal\] Offset of (" + SignedInt + @") Pascal"), "[cal] Offset of {0} Pascal"),
+            (ExactHistoricalFormat(@"\[cal\] Create air pressure! \(got (" + SignedInt + @"), wanted: 50 Pa\)"),
+                "[cal] Create air pressure! (got {0}, wanted: 50 Pa)"),
+            (ExactHistoricalFormat(@"\[cal\] Positive pressure: OK \((" + SignedInt + @") Pa\)"),
+                "[cal] Positive pressure: OK ({0} Pa)"),
+        };
+
+        private static readonly Regex Px416CalibrationProgress =
+            ExactHistoricalFormat(@"\[cal\] progress <(0|[1-9][0-9]?|100)>");
+
+        private static Func<string> Px416StatusListTranslation(State state, string raw, byte severity)
+        {
+            if (state.Version != Px4Release1160 || !IsEarlierPx4DiagnosticSource(state))
+                return null;
+
+            bool plane = state.HeartbeatType == (byte)MAVLink.MAV_TYPE.FIXED_WING;
+            if (severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL)
+            {
+                if (raw == "Failsafe activated\t" || raw == "Preflight Fail: Attitude failure (roll)" ||
+                    (plane && (raw == Px4LegacyAirspeedTooHigh || raw == "[cal] Ensure sensor is not measuring wind" ||
+                               raw == "[cal] Blow into front of pitot without touching")))
+                    return () => IsEarlierPx4DiagnosticSource(state) ? ReviewedLiteral(raw) : null;
+                return null;
+            }
+
+            if (severity != (byte)MAVLink.MAV_SEVERITY.INFO)
+                return null;
+            if (raw.StartsWith("[logger] ", StringComparison.Ordinal))
+                return Px4LogFileReplayTranslation(state, raw);
+            if (!raw.StartsWith("[cal] ", StringComparison.Ordinal))
+                return null;
+
+            // Progress is common to several calibrations. Do not infer a sensor.
+            var progress = Px416CalibrationProgress.Match(raw);
+            if (progress.Success)
+            {
+                var render = ReviewedNumericFormat("[cal] progress <{0}>", progress);
+                return () => IsEarlierPx4DiagnosticSource(state) ? render() : null;
+            }
+            if (!plane)
+                return null;
+            if (raw == "[cal] calibration started: 2 airspeed" || raw == "[cal] calibration done: airspeed")
+                return () => IsEarlierPx4DiagnosticSource(state) ? ReviewedLiteral(raw) : null;
+
+            foreach (var rule in Px416AirspeedCalibration)
+            {
+                var match = rule.Pattern.Match(raw);
+                if (!match.Success) continue;
+                var render = ReviewedNumericFormat(rule.Key, match);
+                return () => IsEarlierPx4DiagnosticSource(state) ? render() : null;
+            }
+            return null;
+        }
+
         private static Func<string> HistoricalPx4FormattedReplayTranslation(State state, string raw, byte severity)
         {
+            var status = Px416StatusListTranslation(state, raw, severity);
+            if (status != null) return status;
+
             bool sharedHealthOnly = !IsEarlierPx4DiagnosticSource(state);
             var translation = HistoricalPx4FormattedText(HistoricalPx4SourceTag(state.Version), raw, severity, sharedHealthOnly);
             if (translation == null)
