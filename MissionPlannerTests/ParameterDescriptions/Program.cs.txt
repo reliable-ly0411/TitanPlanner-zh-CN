@@ -5507,6 +5507,79 @@ internal static class Program
                 return;
             }
         }
+        if (args.Length == 1 && args[0] == "--readonly-loaded-count")
+        {
+            foreach (var item in new[]
+            {
+                ("Copter", "4.5.6", "7ce11b4194f6c6b77d8e1f2bd5f14c0466d5e696", "1a72140786371bb759676b12c80a2ea15aa448d38bc629201b1d7e9fa0081e3d"),
+                ("Plane", "4.5.6", "bbf0b066e4baa04b5a746f22de642a25905cd52d", "7aeae5ba5025b08aabe5166007438fe276af869c180184fb17a25061168d9e20"),
+                ("Rover", "4.5.6", "c61efecb0460e3e56c8f298517b0a3f7903e9a7e", "c45eb0d4869a0b2e86ca2fdd032c653319900f058aba8bf77a1bdff3f3d4ba6b"),
+                ("Copter", "4.7.0", "1511f27194f1dcc3728270883047bdf022b3fd53", "d0b75b4e081cfb13f1f109222834347104073c11a8c0cc372a5b4e981d1d4107"),
+                ("Plane", "4.7.0", "1511f27194f1dcc3728270883047bdf022b3fd53", "c62e6f378cd65494af8f0120d97ad96557e9ab1baedebf1643ba60d94cb00299"),
+                ("Rover", "4.7.0", "1511f27194f1dcc3728270883047bdf022b3fd53", "93ecbe3a9ed2e211db773b40f599e8aebedbd214ac51aa3e7be5050a40442bd3"),
+                ("Sub", "4.7.0", "1511f27194f1dcc3728270883047bdf022b3fd53", "79209e9bdf688c2dd08b1554822d64cff34711c815c7c2040b41ab154cb58216")
+            })
+            {
+                var id = Context(item.Item1, item.Item2, item.Item3);
+                var pinned = bundled.Bundled(id);
+                const string parameter = "MIS_TOTAL";
+                const string chinese = "地面站已加载的任务项数量。请勿手动修改。";
+                var entry = pinned.Find(parameter);
+                Check(pinned.MatchesReportedBuild && pinned.GitSha == item.Item3 && pinned.SourceSha256 == item.Item4,
+                    "exact source for loaded item count");
+                Check(!entry.Ambiguous && entry.Fingerprint == "24ef2dad73cf3a7960db3aa2ab5776880f77e06f24874d3f31e042328631dfa6",
+                    "complete read-only definition");
+                var plain = catalog.Present(pinned, parameter, false);
+                var enhanced = catalog.Present(pinned, parameter, true);
+                Check(plain.Description == entry.English && enhanced.Description == plain.Description + "\n\n中文说明：\n" + chinese,
+                    "English preserved with reviewed read-only count");
+                Check(enhanced.SearchText.Contains(chinese) && !plain.SearchText.Contains(chinese)
+                    && enhanced.Options == plain.Options && enhanced.Options == "0 32766" && enhanced.Units == "",
+                    "search and original fields");
+                Check(catalog.Present(bundled.Bundled(Context(item.Item1, item.Item2, "deadbeef")), parameter, true) == null,
+                    "different build rejected");
+                Check(catalog.Chinese(id, parameter, "Description", null, entry.English + " changed",
+                    out bool needsReview, entry.Fingerprint) == null && needsReview, "changed English rejected");
+                Check(catalog.Chinese(id, parameter, "Description", null, entry.English,
+                    out needsReview, "changed-record") == null && needsReview, "changed fields rejected");
+            }
+            Console.WriteLine("Read-only loaded count: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 1 && args[0] == "--sub470-motion-descriptions")
+        {
+            var id = Context("Sub", "4.7.0", "1511f271");
+            var pinned = bundled.Bundled(id);
+            var otherBuild = bundled.Bundled(Context("Sub", "4.7.0", "deadbeef"));
+            Check(pinned.MatchesReportedBuild && pinned.GitSha == "1511f27194f1dcc3728270883047bdf022b3fd53"
+                && pinned.SourceSha256 == "79209e9bdf688c2dd08b1554822d64cff34711c815c7c2040b41ab154cb58216", "Sub source identity");
+            foreach (var row in new[]
+            {
+                ("WP_ACC", "979edd78ff0d8337fa103a99df8a4c51f18bb71bb74c7f67bcea2be692a094fa", "执行航点任务时的水平加速度。", "m/s/s", "0.50 5.00"),
+                ("WP_ACC_Z", "386f5f04f5ebd64516bc03211597e180d0d9ca3dc7db3e2c14e1304a89dc62fa", "执行航点任务时的垂直加速度。", "m/s/s", "0.50 5.00"),
+                ("WP_RADIUS_M", "f590fb95b85e9a5fb8d7eafc71797ec2332b7ee3fddef1bf6b70894095782e52", "航点的到达判定距离。进入该距离内即视为已抵达航点。", "m", "0.05 10.00"),
+                ("WP_SPD", "c9f4e42c3c50ddee4f71a0df5f4a613285a27e78078c24a27793caa1c3894766", "执行航点任务时尝试保持的水平速度。", "m/s", "0.10 20.00"),
+                ("WP_SPD_DN", "c98990ebd2aafa4cbced7947f448de9b0e759c6136f8c504317941a6b20a70be", "沿航点航线下降时尝试保持的速度。", "m/s", "0.10 10.00"),
+                ("WP_SPD_UP", "b44d4460794f84ebdb881c1147507028bde1cff9b51850f2b3b3a5755dd44789", "沿航点航线上升时尝试保持的速度。", "m/s", "0.10 10.00")
+            })
+            {
+                var entry = pinned.Find(row.Item1);
+                var plain = catalog.Present(pinned, row.Item1, false);
+                var enhanced = catalog.Present(pinned, row.Item1, true);
+                Check(!entry.Ambiguous && entry.Fingerprint == row.Item2, "Sub exact fields " + row.Item1);
+                Check(plain.Description == entry.English && enhanced.Description == entry.English + "\n\n中文说明：\n" + row.Item3
+                    && enhanced.SearchText.Contains(row.Item3) && !plain.SearchText.Contains(row.Item3), "Sub description " + row.Item1);
+                Check(enhanced.Units == row.Item4 && enhanced.Units == plain.Units && enhanced.Options == row.Item5
+                    && enhanced.Options == plain.Options, "Sub unit and range " + row.Item1);
+                Check(catalog.Present(otherBuild, row.Item1, true) == null, "Sub wrong build " + row.Item1);
+                Check(catalog.Chinese(id, row.Item1, "Description", null, entry.English + " changed", out bool needsReview,
+                    entry.Fingerprint) == null && needsReview, "Sub changed English " + row.Item1);
+                Check(catalog.Chinese(id, row.Item1, "Description", null, entry.English, out needsReview,
+                    "changed-record") == null && needsReview, "Sub changed fields " + row.Item1);
+            }
+            Console.WriteLine("Sub 4.7.0 motion descriptions: " + assertions + " assertions passed.");
+            return;
+        }
         if (args.Length == 1 && (args[0] == "--paired-descriptions" || args[0] == "--paired-wording"))
         {
             var simulator = new ParameterDescriptionStore("unused", null, null, null, Resource("simulator"));
@@ -6037,99 +6110,99 @@ internal static class Program
             ["Plane-4.3.4"] = 30,
             ["Plane-4.3.5"] = 30,
             ["Plane-4.3.7"] = 30,
-            ["Copter-4.4.0"] = 3433,
-            ["Copter-4.4.1"] = 3433,
-            ["Copter-4.4.2"] = 3433,
-            ["Copter-4.4.3"] = 3433,
-            ["Plane-4.4.0"] = 3469,
-            ["Plane-4.4.1"] = 3469,
-            ["Plane-4.4.2"] = 3469,
-            ["Plane-4.4.3"] = 3469,
-            ["Rover-4.7.1"] = 5297,
+            ["Copter-4.4.0"] = 3435,
+            ["Copter-4.4.1"] = 3435,
+            ["Copter-4.4.2"] = 3435,
+            ["Copter-4.4.3"] = 3435,
+            ["Plane-4.4.0"] = 3471,
+            ["Plane-4.4.1"] = 3471,
+            ["Plane-4.4.2"] = 3471,
+            ["Plane-4.4.3"] = 3471,
+            ["Rover-4.7.1"] = 5315,
             ["Sub-4.0.0"] = 32,
             ["Sub-4.0.1"] = 32,
             ["Sub-4.0.2"] = 32,
-            ["Copter-4.6.0"] = 4657,
-            ["Copter-4.6.1"] = 4662,
-            ["Copter-4.6.2"] = 4662,
-            ["Plane-4.6.0"] = 4732,
-            ["Plane-4.6.1"] = 4739,
-            ["Plane-4.6.2"] = 4747,
-            ["Rover-4.6.0"] = 4449,
-            ["Rover-4.6.1"] = 4449,
-            ["Rover-4.6.2"] = 4445,
-            ["Tracker-4.6.0"] = 2637,
-            ["Tracker-4.6.1"] = 2637,
-            ["Tracker-4.6.2"] = 2637,
-            ["Copter-4.5.0"] = 4280,
-            ["Copter-4.5.1"] = 4286,
-            ["Copter-4.5.2"] = 4289,
-            ["Copter-4.5.3"] = 4290,
-            ["Copter-4.5.4"] = 4290,
-            ["Copter-4.5.5"] = 4356,
-            ["Plane-4.5.0"] = 4349,
-            ["Plane-4.5.1"] = 4356,
-            ["Plane-4.5.2"] = 4359,
-            ["Plane-4.5.3"] = 4359,
-            ["Plane-4.5.4"] = 4359,
-            ["Plane-4.5.5"] = 4425,
-            ["Rover-4.5.0"] = 4068,
-            ["Rover-4.5.1"] = 4074,
-            ["Rover-4.5.2"] = 4077,
-            ["Rover-4.5.3"] = 4078,
-            ["Rover-4.5.4"] = 4078,
-            ["Rover-4.5.5"] = 4144,
-            ["Sub-4.5.1"] = 3037,
-            ["Sub-4.5.3"] = 3037,
-            ["Tracker-4.5.0"] = 2393,
-            ["Tracker-4.5.1"] = 2393,
-            ["Tracker-4.5.2"] = 2393,
-            ["Tracker-4.5.3"] = 2393,
-            ["Tracker-4.5.4"] = 2393,
-            ["Tracker-4.5.5"] = 2393,
-            ["Copter-4.7.0"] = 5549,
-            ["Plane-4.7.0"] = 5593,
-            ["Rover-4.7.0"] = 5300,
-            ["Sub-4.7.0"] = 5242,
-            ["Tracker-4.7.0"] = 3467,
-            ["Copter-4.5.6"] = 4355,
-            ["Plane-4.5.6"] = 4424,
-            ["Rover-4.5.6"] = 4143,
-            ["Tracker-4.5.6"] = 2393,
-            ["Copter-4.5.7"] = 4391,
-            ["Copter-4.6.3"] = 4711,
-            ["Copter-4.7.1"] = 5587,
-            ["Plane-4.5.7"] = 4451,
-            ["Plane-4.6.3"] = 4786,
-            ["Plane-4.7.1"] = 5619,
-            ["Sub-4.7.1"] = 5269,
-            ["Rover-4.6.3"] = 4495,
-            ["Tracker-4.7.1"] = 3484,
-            ["Copter-4.7.2"] = 5587,
-            ["Plane-4.7.2"] = 5622,
-            ["Copter-4.7.3"] = 5592,
-            ["Plane-4.7.3"] = 5626,
-            ["Copter-4.4.4"] = 3471,
+            ["Copter-4.6.0"] = 4663,
+            ["Copter-4.6.1"] = 4668,
+            ["Copter-4.6.2"] = 4668,
+            ["Plane-4.6.0"] = 4738,
+            ["Plane-4.6.1"] = 4745,
+            ["Plane-4.6.2"] = 4753,
+            ["Rover-4.6.0"] = 4455,
+            ["Rover-4.6.1"] = 4455,
+            ["Rover-4.6.2"] = 4451,
+            ["Tracker-4.6.0"] = 2643,
+            ["Tracker-4.6.1"] = 2643,
+            ["Tracker-4.6.2"] = 2643,
+            ["Copter-4.5.0"] = 4284,
+            ["Copter-4.5.1"] = 4290,
+            ["Copter-4.5.2"] = 4293,
+            ["Copter-4.5.3"] = 4294,
+            ["Copter-4.5.4"] = 4294,
+            ["Copter-4.5.5"] = 4360,
+            ["Plane-4.5.0"] = 4353,
+            ["Plane-4.5.1"] = 4360,
+            ["Plane-4.5.2"] = 4363,
+            ["Plane-4.5.3"] = 4363,
+            ["Plane-4.5.4"] = 4363,
+            ["Plane-4.5.5"] = 4429,
+            ["Rover-4.5.0"] = 4072,
+            ["Rover-4.5.1"] = 4078,
+            ["Rover-4.5.2"] = 4081,
+            ["Rover-4.5.3"] = 4082,
+            ["Rover-4.5.4"] = 4082,
+            ["Rover-4.5.5"] = 4148,
+            ["Sub-4.5.1"] = 3040,
+            ["Sub-4.5.3"] = 3040,
+            ["Tracker-4.5.0"] = 2397,
+            ["Tracker-4.5.1"] = 2397,
+            ["Tracker-4.5.2"] = 2397,
+            ["Tracker-4.5.3"] = 2397,
+            ["Tracker-4.5.4"] = 2397,
+            ["Tracker-4.5.5"] = 2397,
+            ["Copter-4.7.0"] = 5568,
+            ["Plane-4.7.0"] = 5612,
+            ["Rover-4.7.0"] = 5319,
+            ["Sub-4.7.0"] = 5267,
+            ["Tracker-4.7.0"] = 3485,
+            ["Copter-4.5.6"] = 4360,
+            ["Plane-4.5.6"] = 4429,
+            ["Rover-4.5.6"] = 4148,
+            ["Tracker-4.5.6"] = 2397,
+            ["Copter-4.5.7"] = 4395,
+            ["Copter-4.6.3"] = 4725,
+            ["Copter-4.7.1"] = 5605,
+            ["Plane-4.5.7"] = 4455,
+            ["Plane-4.6.3"] = 4800,
+            ["Plane-4.7.1"] = 5637,
+            ["Sub-4.7.1"] = 5287,
+            ["Rover-4.6.3"] = 4509,
+            ["Tracker-4.7.1"] = 3502,
+            ["Copter-4.7.2"] = 5605,
+            ["Plane-4.7.2"] = 5640,
+            ["Copter-4.7.3"] = 5610,
+            ["Plane-4.7.3"] = 5644,
+            ["Copter-4.4.4"] = 3473,
             ["Copter-4.3.8"] = 3089,
             ["Copter-4.2.4"] = 2904,
             ["Copter-4.1.6"] = 2765,
-            ["Plane-4.4.4"] = 3500,
+            ["Plane-4.4.4"] = 3502,
             ["Plane-4.3.8"] = 3164,
             ["Plane-4.1.7"] = 2894,
-            ["Rover-4.7.2"] = 5335,
-            ["Rover-4.7.3"] = 5339,
-            ["Rover-4.5.7"] = 4175,
-            ["Rover-4.4.0"] = 3262,
+            ["Rover-4.7.2"] = 5353,
+            ["Rover-4.7.3"] = 5357,
+            ["Rover-4.5.7"] = 4179,
+            ["Rover-4.4.0"] = 3264,
             ["Rover-4.2.3"] = 2707,
             ["Rover-4.1.5"] = 2609,
-            ["Sub-4.7.2"] = 5269,
-            ["Sub-4.7.3"] = 5274,
+            ["Sub-4.7.2"] = 5287,
+            ["Sub-4.7.3"] = 5292,
             ["Sub-4.1.2"] = 1662,
             ["Sub-4.0.3"] = 1307,
-            ["Tracker-4.7.2"] = 3484,
-            ["Tracker-4.7.3"] = 3484,
-            ["Tracker-4.6.3"] = 2668,
-            ["Tracker-4.5.7"] = 2396
+            ["Tracker-4.7.2"] = 3502,
+            ["Tracker-4.7.3"] = 3502,
+            ["Tracker-4.6.3"] = 2682,
+            ["Tracker-4.5.7"] = 2400
         };
         Check(releases.Length == expectedCounts.Count, "pinned release subsets");
         await CheckReconstructed(allReleases.Where(r => (string)r.Attribute("sourceKind") == "reconstructed").ToArray(),

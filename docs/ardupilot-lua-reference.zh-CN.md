@@ -4,6 +4,8 @@
 
 本表只解释所列上游脚本的文档。固件版本不能证明设备加载了哪个脚本，用户脚本也能声明同名参数。请同时核对脚本来源和版本。实例参数是否出现还取决于脚本配置。本表不参与设备参数匹配或写入。
 
+标注“仅文档勘误”的条目用于解释固定版本的原文差异，不加入参数页的中文检索。原文与实现不一致时，参数页保留英文。
+
 ## 适用版本
 
 - **V01** 正式版 Copter、Plane（4.4.0–4.4.4、4.5.0–4.5.7、4.6.0–4.6.3、4.7.0–4.7.3）。正式版 Rover（4.4.0、4.5.0–4.5.7、4.6.0–4.6.3、4.7.0–4.7.3）。正式版 Sub（4.5.1、4.5.3、4.7.0–4.7.3）。正式版 Tracker（4.5.0–4.5.7、4.6.0–4.6.3、4.7.0–4.7.3）。模拟器 Copter、Plane、Rover（4.7.3@7881f752、4.8.0@373b86e8、4.8.0@fe7540b4）。
@@ -21,6 +23,9 @@
 - **V13** 正式版 Copter、Plane（4.4.4、4.5.0–4.5.7、4.6.0–4.6.3、4.7.0–4.7.3）。正式版 Rover（4.4.0、4.5.0–4.5.7、4.6.0–4.6.3、4.7.0–4.7.3）。正式版 Sub（4.5.1、4.5.3、4.7.0–4.7.3）。正式版 Tracker（4.5.0–4.5.7、4.6.0–4.6.3、4.7.0–4.7.3）。模拟器 Copter、Plane、Rover（4.7.3@7881f752、4.8.0@373b86e8、4.8.0@fe7540b4）。
 - **V14** 正式版 Copter、Plane、Rover、Tracker（4.6.3、4.7.0–4.7.3）。正式版 Sub（4.7.0–4.7.3）。模拟器 Copter、Plane、Rover（4.7.3@7881f752、4.8.0@373b86e8、4.8.0@fe7540b4）。
 - **V15** 正式版 Copter、Plane（4.4.0–4.4.3）。
+- **V16** 正式版 Copter、Plane、Rover、Tracker（4.5.0–4.5.7、4.6.0–4.6.3）。正式版 Sub（4.5.1、4.5.3）。
+- **V17** 正式版 Copter、Plane、Rover、Sub、Tracker（4.7.0–4.7.3）。模拟器 Copter、Plane、Rover（4.7.3@7881f752）。
+- **V18** 正式版 Copter、Plane、Rover、Tracker（4.6.3）。
 
 ## 参数说明
 
@@ -76,6 +81,7 @@
 | `RK9_RELAY` | V09 | 控制 RockBlock 电源的 RELAYn 输出，连接到 RockBlock 接头上的 I_EN。 | RELAYn output to control Rockblock power. This connects to I_EN on the Rockblock header. |
 | `RK9_SERPORT` | V09 | RockBlock 所接串口的索引，按设置为 28（脚本）的 SERIALn_ 端口计数。 | Serial port number to which the Rockblock is connected.This is the index of the SERIALn_ ports that are set to 28 for "scripting" |
 | `RK9_TIMEOUT` | V09 | 当 RK9_FORCEHL=2 时，地面站通信超时达到此秒数后自动启用高延迟模式。 | If RK9_FORCEHL=2, this is the number of seconds of GCS timeout until High Latency mode is auto-enabled |
+| `RK9_SCRPORT` | V09 | **仅文档勘误** RockBLOCK 传输 HL2 消息使用的脚本串口索引。脚本在协议号为 43 的 SCR_SDEV 端口中查找，原文所列协议号 2 与实现不符。 | Scripting Serial port number to which the Rockblock is connected for HL2 messages This is the index of the SCR_SDEV ports that are set to 2 for "MavlinkHL" |
 
 ### applets/RockBlock.lua
 
@@ -114,6 +120,7 @@
 | `WEB_DEBUG` | V02 | Web 服务器调试。 | web server debugging |
 | `WEB_ENABLE` | V02 | 启用 Web 服务器。 | enable web server |
 | `WEB_TIMEOUT` | V02 | 非活动连接的超时时间。 | timeout for inactive connections |
+| `WEB_SENDFILE_MIN` | V02 | **仅文档勘误** 文件下载使用 sendfile 加速的最小字节数。脚本要求阈值大于 0，且文件大小达到或超过阈值。原文未说明等于阈值也符合条件。若 sendfile 未成功，仍使用常规传输。 | sendfile is an offloading mechanism for faster file download. If this is non-zero and the file is larger than this size then sendfile will be used for file download |
 
 ### applets/param-lockdown.lua
 
@@ -163,6 +170,11 @@
 | 原键 | 版本 | 中文说明 | 英文原文 |
 |---|---|---|---|
 | `EFI_HFE_ENABLE` | V09 | 启用 HFE 电喷（EFI）驱动。 | Enable HFE EFI driver |
+| `EFI_HFE_CANDRV` | V09 | HFE 电喷驱动的CAN 驱动编号。原文写作 HFI，对应的脚本和参数前缀均为 HFE。 | HFI EFI CAN driver |
+| `EFI_HFE_ECU_IDX` | V09 | HFE 电喷驱动的CAN 总线上的 ECU 索引，0 表示自动识别。原文写作 HFI，对应的脚本和参数前缀均为 HFE。 | HFI EFI ECU index, 0 for automatic |
+| `EFI_HFE_FUEL_DTY` | V09 | HFE 电喷驱动的燃油密度，单位为克每升。原文写作 HFI，对应的脚本和参数前缀均为 HFE。 | HFI EFI fuel density in gram per litre |
+| `EFI_HFE_OPTIONS` | V17 | HFE 电喷驱动的选项，包括 CAN 日志记录。原文写作 HFI，对应的脚本和参数前缀均为 HFE。 | HFI EFI options |
+| `EFI_HFE_RATE_HZ` | V09 | HFE 电喷驱动的脚本更新频率，单位为赫兹。原文写作 HFI，对应的脚本和参数前缀均为 HFE。 | HFI EFI Update rate |
 
 ### drivers/EFI_Halo6000.lua
 
@@ -240,6 +252,8 @@
 | `LTE_SERVER_PORT` | V09 | 要连接的服务器的 IPv4 端口。 | IPv4 Port of the server to connect to |
 | `LTE_TIMEOUT` | V09 | LTE 连接的超时时间，单位为秒。在这段时间内未收到数据就重置连接。设为零时禁用超时。 | Timeout in seconds for the LTE connection. If no data is received for this time, the connection will be reset. A value of zero disables the timeout |
 | `LTE_TX_RATE` | V09 | 向调制解调器发送数据的最高速率，单位为字节/秒。零表示不限速。 | Maximum data transmit rate to the modem in bytes/second. Use zero for unlimited |
+| `LTE_IBAUD` | V09 | **仅文档勘误** LTE 调制解调器上电时串口使用的初始波特率。原文提到的 AT+IREX 并非此脚本通用的波特率设置命令，实际处理取决于调制解调器型号。 | This is the initial baud rate on power on for the modem. This is set in the modem with the AT+IREX=baud command |
+| `LTE_SCRPORT` | V09 | **仅文档勘误** LTE 调制解调器使用的脚本串口索引。脚本在与 LTE_PROTOCOL 匹配的 SCR_SDEV 端口中查找，原文仅描述了 MAVLink2 的情形。 | Scripting Serial port to use for the LTE modem. This is the index of the SCR_SDEV ports that are set to 2 for "MAVLink2" |
 
 ### drivers/TOFSense-M/TOFSense-M_CAN.lua
 
@@ -250,6 +264,10 @@
 | `TOFSENSE_MODE` | V02 | TOFSENSE-M 工作模式。0 表示 8x8，1 表示 4x4。 | TOFSENSE-M mode to be used. 0 for 8x8 mode. 1 for 4x4 mode |
 | `TOFSENSE_NO` | V02 | 已连接的 TOFSENSE-M CAN 传感器数量。 | Number of TOFSENSE-M CAN sensors connected |
 | `TOFSENSE_PRX` | V02 | 0 表示用作一维测距仪，发送所有距离中的最小值，通常用于测高。1 表示用作三维接近传感器，例如用于避障。 | Set 0 if sensor is to be used as a 1-D rangefinder (minimum of all distances will be sent, typically used for height detection). Set 1 if it should be used as a 3-D proximity device (Eg. Obstacle Avoidance) |
+| `TOFSENSE_ID2` | V02 | **仅文档勘误** 原文描述 TOFSENSE-M 第二个传感器 ID。脚本将 ID2 和 ID3 依次绑定到第二个后端的同一字段，后者覆盖前者。因此该字段不再引用此参数。 | Second TOFSENSE-M sensor ID. This cannot be 0. You can change ID of sensor from NAssistant Software |
+| `TOFSENSE_ID3` | V02 | **仅文档勘误** 原文描述 TOFSENSE-M 第三个传感器 ID。脚本将 ID2 和 ID3 依次绑定到第二个后端的同一字段，后者覆盖前者。因此不能据此认定第三个后端独立使用此参数。 | Third TOFSENSE-M sensor ID. This cannot be 0. You can change ID of sensor from NAssistant Software |
+| `TOFSENSE_INST2` | V02 | **仅文档勘误** 原文描述 TOFSENSE-M 第二个传感器的后端实例。脚本将 INST2 和 INST3 依次绑定到第二个后端的同一字段，后者覆盖前者。因此该字段不再引用此参数。 | Second TOFSENSE-M sensors backend Instance. Setting this to 2 will pick the second backend from PRX_ or RNG_ Parameters (Depending on TOFSENSE_PRX) |
+| `TOFSENSE_INST3` | V02 | **仅文档勘误** 原文描述 TOFSENSE-M 第三个传感器的后端实例。脚本将 INST2 和 INST3 依次绑定到第二个后端的同一字段，后者覆盖前者。因此不能据此认定第三个后端独立使用此参数。 | Third TOFSENSE-M sensors backend Instance. Setting this to 3 will pick the second backend from PRX_ or RNG_ Parameters (Depending on TOFSENSE_PRX) |
 
 ### drivers/TOFSense-M/TOFSense-M_Serial.lua
 
@@ -427,5 +445,90 @@
 | `UM_OPTIONS` | V07 | 可选设置。 | Optional settings |
 | `UM_RATE_HZ` | V07 | UltraMotion 舵机的更新频率。 | Update rate for UltraMotion servos |
 | `UM_SERVO_MASK` | V07 | UltraMotion 舵机掩码。 | Mask of UltraMotion servos |
+
+### applets/arming-checks.lua
+
+| 原键 | 版本 | 中文说明 | 英文原文 |
+|---|---|---|---|
+| `ARM_C_RTL_ALT` | V18 | **仅文档勘误** Copter 返航高度检查。此版脚本把 RTL_ALT 读入同名变量，检查函数却引用 RTL_ALTITUDE，因此不能据此认定脚本已核对原文所述的高度上限。检查未通过时，严重级别 0 至 3 会阻止解锁。-1 表示此项检查已禁用。 | RTL_ALT should be &lt; 120m (400ft). 3 or less to prevent arming. -1 to disable. |
+| `ARM_ESTOP` | V14 | 检查电机是否处于紧急停止状态。处于该状态时，此项检查不通过。检查未通过时，严重级别 0 至 3 会阻止解锁。-1 表示此项检查已禁用。 | Emergency Stop disables arming. 3 or less to prevent arming. -1 to disable. |
+| `ARM_FENCE` | V14 | 围栏已加载，但未启用任何围栏。检查未通过时，严重级别 0 至 3 会阻止解锁。-1 表示此项检查已禁用。 | Fences loaded but no fence enabled. 3 or less to prevent arming. -1 to disable. |
+| `ARM_P_AIRSPEED` | V14 | **仅文档勘误** Plane 空速顺序检查。脚本依次比较失速空速（已设置且大于零时）、最小空速、巡航空速和最大空速。与原文的严格小于不同，脚本允许相邻两项相等。检查未通过时，严重级别 0 至 3 会阻止解锁。-1 表示此项检查已禁用。 | Validate that AIRSPEED_STALL(if set) &lt; MIN &lt; CRUISE &lt; MAX d. 3 or less to prevent arming. -1 to disable. |
+| `ARM_P_QRTL_ALT` | V14 | **仅文档勘误** QuadPlane 垂直返航高度检查。脚本在 Q_ENABLE 为 1 时检查 Q_RTL_ALT 是否超过 ARM_V_ALT_LEGAL。原文中的 120 米是默认上限。检查未通过时，严重级别 0 至 3 会阻止解锁。-1 表示此项检查已禁用。 | Q_RTL_ALT should be &lt; 120m (400ft). 3 or less to prevent arming. -1 to disable. |
+| `ARM_P_Q_FS_LAND` | V14 | QuadPlane 失效保护着陆提示的严重级别。脚本根据 Q_OPTIONS 判断是否显示提示，此参数本身不选择失效保护动作。检查未通过时，严重级别 0 至 3 会阻止解锁。-1 表示此项检查已禁用。 | Notify the user that on failsafe a QuadPlan will land. 3 or less to prevent arming. -1 to disable. |
+| `ARM_P_Q_FS_RTL` | V14 | QuadPlane 失效保护垂直返航（QRTL）提示的严重级别。脚本根据 Q_OPTIONS 判断是否显示提示，此参数本身不选择失效保护动作。检查未通过时，严重级别 0 至 3 会阻止解锁。-1 表示此项检查已禁用。 | Notify the user that on failsafe a QuadPlan will QRTL. 3 or less to prevent arming. -1 to disable. |
+| `ARM_P_RTL_ALT` | V14 | **仅文档勘误** Plane 返航高度检查。脚本读取 RTL_ALTITUDE，原文误写为 RTL_ALTITITUDE。高度超过 ARM_V_ALT_LEGAL 时检查不通过，原文中的 120 米是默认上限。检查未通过时，严重级别 0 至 3 会阻止解锁。-1 表示此项检查已禁用。 | RTL_ALTITITUDE should be &lt; 120m (400ft). 3 or less to prevent arming. -1 to disable. |
+| `ARM_P_SCALING` | V14 | 检查 SCALING_SPEED 与 AIRSPEED_CRUISE 的偏差是否在巡航空速的 20% 以内。SCALING_SPEED 变化后，飞行器可能需要重新调参。检查未通过时，严重级别 0 至 3 会阻止解锁。-1 表示此项检查已禁用。 | Validate that SCALING_SPEED is within 20% of AIRSPEED_CRUISE. If SCALING_SPEED changes the vehicle may need to be retuned. 3 or less to prevent arming. -1 to disable. |
+| `ARM_P_STALL` | V14 | **仅文档勘误** Plane 最小空速与失速空速的关系检查。原文要求最小空速至少高出 25%，但此版脚本在失速空速为正且最小空速高出超过 25% 时判为不通过。原文与实现的判断方向不同。检查未通过时，严重级别 0 至 3 会阻止解锁。-1 表示此项检查已禁用。 | Validate that AIRSPEED_MIN is at least 25% above AIRSPEED_STALL(if set). 3 or less to prevent arming. -1 to disable. |
+| `ARM_RALLY` | V14 | 集结点到返航点的距离超过 RALLY_LIMIT_KM 指定的公里数。检查未通过时，严重级别 0 至 3 会阻止解锁。-1 表示此项检查已禁用。 | Rally Point more than RALLY_LIMIT_KM kilometers away. 3 or less to prevent arming. -1 to disable. |
+| `ARM_RTL_CLIMB` | V14 | **仅文档勘误** 检查返航最小爬升高度。脚本在取得该参数时与 ARM_V_ALT_LEGAL 比较，超过上限才判为不通过。原文中的 120 米是默认上限。检查未通过时，严重级别 0 至 3 会阻止解锁。-1 表示此项检查已禁用。 | RTL_CLIMB_MIN should be &lt; 120m (400ft). 3 or less to prevent arming. -1 to disable. |
+| `ARM_SYSID` | V14 | 检查本机 MAVLink 系统编号。脚本读取 SYSID_THISMAV 或 MAV_SYSID，编号缺失或不大于 1 时检查不通过。原文中的 SYDID_THISMAV 与脚本拼写不同。检查未通过时，严重级别 0 至 3 会阻止解锁。-1 表示此项检查已禁用。 | Check that MAV_SYSID (or SYDID_THISMAV) has been set. 3 or less to prevent arming. -1 to disable. |
+| `ARM_V_ALT_LEGAL` | V14 | 当地法规允许无人机或遥控航空器飞行的最大高度。 | Legal max altitude for UAV/RPAS/drones in your jurisdiction |
+
+### applets/camera-change-setting.lua
+
+| 原键 | 版本 | 中文说明 | 英文原文 |
+|---|---|---|---|
+| `CAM1_THERM_GAIN` | V07 | 相机 1 的热成像测温范围。 | thermal image temperature range |
+| `CAM1_THERM_PAL` | V07 | 相机 1 的热成像调色板。 | thermal image colour palette |
+
+### applets/plane_precland.lua
+
+| 原键 | 版本 | 中文说明 | 英文原文 |
+|---|---|---|---|
+| `PLND_ALT_CUTOFF` | V03 | 精确着陆传感器的截止高度，以测距仪读数为准。读数低于此阈值时，脚本停止使用精确着陆传感器并继续着陆。 | The altitude (rangefinder distance) below which we stop using the precision landing sensor and continue landing |
+
+### applets/plane_ship_landing.lua
+
+| 原键 | 版本 | 中文说明 | 英文原文 |
+|---|---|---|---|
+| `SHIP_ENABLE` | V01 | 是否启用船上着陆脚本。 | Enable ship landing system |
+
+### applets/planedaa.lua
+
+| 原键 | 版本 | 中文说明 | 英文原文 |
+|---|---|---|---|
+| `DAA_ACT_FN` | V12 | 探测与避让（DAA）功能的辅助开关编号。脚本默认启用避让。 | Disable the DAA capability or turn it off (defaults to on) |
+| `DAA_ALT_COOL_S` | V12 | 两次高度围栏改平提示之间的最短间隔，单位为秒。用于减少短时间内重复发送给地面站的提示，不影响避让本身。 | Minimum time (in seconds) between altitude-fence "levelling off" notices, so brief re-engagements do not re-spam the GCS. Does not affect the avoidance itself. |
+| `DAA_ALT_HYST_M` | V12 | 高度围栏避让的滞回带宽度，单位为米。避让开始后，飞机须回到安全范围内达到这段距离才结束避让，以减少改平时的反复切换。此值还决定提前多远发出改平提示。 | Hysteresis band (in metres) for altitude-fence avoidance. Once engaged, avoidance stays engaged until the altitude is this far back inside the safe band, preventing chatter as the plane levels off. Also sets how far before the level-off altitude the notice is announced. |
+| `DAA_AVD_ACTION` | V12 | 探测与避让功能采用的避让动作。 | Action for DAA Avoidance |
+| `DAA_AVD_ALERT` | V12 | 是否发出避让告警。 | Alert or not Alert |
+| `DAA_AVD_ALT` | V12 | 探测到附近有人驾驶航空器时，避让脚本盘旋下降所用的高度。0 表示不使用此功能。 | DAA will loiter and descent to this altitude if a crewed aircraft is detected within DAA_MARGIN_CA of the vehicle. Ignored if zero (0). |
+| `DAA_AVD_ALT_TP` | V12 | 避让时盘旋下降所用高度 DAA_AVD_ALT 的参考坐标系。 | DAA will loiter and descent to DAA_AVD_ALT in this frame. |
+| `DAA_BR_ANGLE` | V12 | 方位变化超过此角度时，BendyRuler 倾向于保持当前方位。 | DAA BendyRuler will resist changing current bearing if the change in bearing is over this angle |
+| `DAA_BR_RATIO` | V12 | BendyRuler 比较上一次与本次算出的障碍物或围栏间距。两者之比低于此阈值时，算法倾向于保持原方位。 | DAA BendyRuler will avoid changing bearing unless ratio of previous margin from obstacle (or fence) to present calculated margin is at least this much. |
+| `DAA_CPA_MIN` | V12 | 判断移动障碍物是否构成冲突的最低接近速度。CPA 表示按当前航迹预测的最小间距。若 CPA 超出安全间隔且远离速度超过此值，则忽略该障碍物。0 表示没有最低接近速度要求，CPA 足够大且正在远离的障碍物仍会被忽略。 | Minimum closing speed for a moving obstacle to be treated as a conflict. CPA (Closest Point of Approach) is the predicted minimum separation between the vehicle and a moving obstacle on their current tracks. A moving obstacle whose CPA stays beyond the well-clear distance and which is opening range faster than this is not avoided (it is leaving). 0 removes the minimum closing speed; an opening contact whose CPA remains beyond well clear is still ignored. |
+| `DAA_DETECT_M` | V12 | 障碍物探测与通报范围，也决定高度围栏的预判范围。缩小范围会减少可探测到的围栏和无人机。有人驾驶航空器另按 AVD_WCLR_XY 与 DAA_MARGIN_CA 之和判定。 | Range within which obstacles are detected and announced. Shortening it costs detection of fences and drones. Crewed traffic is unaffected (AVD_WCLR_XY + DAA_MARGIN_CA). Also sets the altitude-fence anticipation horizon. |
+| `DAA_LTR_COOL_S` | V12 | 最后一次探测到有人驾驶航空器后，继续保持盘旋至指定高度状态的时间。用于减少 ADS-B 数据短时中断或延迟造成的 GUIDED 与 AUTO 模式反复切换。0 表示未再探测到时立即结束保持。 | Time the aircraft loiter-to-altitude is held after the aircraft was last detected, before releasing back to the mission. Acts as hysteresis so a briefly-dropped or laggy ADS-B feed cannot thrash the vehicle between GUIDED (loiter) and AUTO (mission). Set to 0 to release as soon as the aircraft is no longer detected. |
+| `DAA_MARGIN_AIS` | V12 | 通过 MAVLink 接收的 AIS 船舶信息所对应的避让半径。 | Avoidance radius for AIS (MAVLink sourced) |
+| `DAA_MARGIN_CA` | V12 | 对固定翼飞机、直升机、电动垂直起降航空器等有人驾驶航空器，在水平安全间隔 AVD_WCLR_XY 之外增加的避让余量。 | Avoidance margin for crewed aircraft (fixed wing, helicopter, eVTOL) over and above the Well Clear margin AVD_WCLR_XY |
+| `DAA_MARGIN_CA_Z` | V12 | 对有人驾驶航空器，在垂直安全间隔 AVD_WCLR_Z 之外增加的余量。高度差小于两者之和时才满足相应的垂直探测条件，与水平方向的 DAA_MARGIN_CA 对应。 | Vertical avoidance margin for crewed aircraft, over and above the Well Clear vertical separation AVD_WCLR_Z. An aircraft is detected (and the loiter-to-altitude triggered) only while the altitude difference between it and the vehicle is less than AVD_WCLR_Z + this margin. This is the vertical mirror of the horizontal DAA_MARGIN_CA. |
+| `DAA_MARGIN_FENCE` | V12 | 与围栏保持的避让余量，单位为米。默认值 0 表示根据 AIRSPEED_CRUISE 和 ROLL_LIMIT_DEG 估算可实现的转弯半径并计入安全系数。未配置巡航空速时才改用 WP_LOITER_RAD。 | Avoidance margin (m) kept clear of fences. 0 (default) uses the achievable turn radius (from AIRSPEED_CRUISE/ROLL_LIMIT_DEG) with a safety factor, falling back to WP_LOITER_RAD only if no cruise speed is configured yet. |
+| `DAA_MARGIN_PRX` | V12 | 接近传感器探测到的障碍物的避让半径，通常用于近距离避障。 | Avoidance radius for obstacles detected by proximity sensors. Typically pretty close |
+| `DAA_MARGIN_UAV` | V12 | 通过 MAVLink 获取信息的无人机的避让半径。 | Avoidance radius for UAV/drone (MAVLink sourced) |
+| `DAA_NMAC_UAV_XY` | V12 | 无人机近失事件的水平距离阈值，与 DAA_NMAC_UAV_Z 共同用于受困保护判断。它表示危险接近的界限，与一般避让所用的 AVD_UAV_XY 和 DAA_MARGIN_UAV 不同。 | A drone/UAV (UNCREWED_AIRCRAFT, not a crewed aircraft) closer than this horizontally is a genuine near-miss and, together with DAA_NMAC_UAV_Z, is treated as a compromise by the trapped-failsafe (DAA_TRAP_ACT) the same way a crewed-aircraft near-miss is - regardless of whether ordinary avoidance or the aircraft loiter currently has control of the vehicle. This is the hard danger line, not the normal drone avoidance standoff (AVD_UAV_XY/DAA_MARGIN_UAV) that ordinary avoidance tries to stay outside of - it should be smaller than both. |
+| `DAA_NMAC_UAV_Z` | V12 | 无人机近失事件的垂直距离阈值，与水平阈值 DAA_NMAC_UAV_XY 配合使用。 | The vertical companion to DAA_NMAC_UAV_XY. |
+| `DAA_SIDE_HOLD` | V12 | 确定绕行方向后，BendyRuler 必须连续偏好另一侧达到这段时间，才允许改从另一侧绕行，以减少左右反复切换。0 表示不保持绕行方向。 | Once a left/right avoidance side is committed for an obstacle, the opposite side must be preferred by the bendy ruler for at least this long before the aircraft is allowed to switch sides. This stops the left/right flip-flop when avoiding a moving obstacle. 0 disables side commitment. |
+| `DAA_SLEW_DPS` | V12 | 避让航向指令的最大变化率，单位为度每秒。用于减小移动障碍物或围栏附近的航向振荡。预计冲突时间短于 DAA_SLEW_URG 时不受该限制。0 表示不限制变化率。 | Maximum rate the commanded avoidance heading is allowed to change, in degrees per second. Rate-limiting the avoidance heading smooths the oscillation a per-cycle bendy ruler produces against moving obstacles and near fences. Bypassed when the estimated time-to-conflict is below DAA_SLEW_URG so an urgent manoeuvre keeps full authority. 0 disables the slew limit. |
+| `DAA_SLEW_URG` | V12 | 紧急避让的预计冲突时间阈值。与移动障碍物的预计冲突时间短于此值时，DAA_SLEW_DPS 限制暂不生效。0 表示始终应用该限制。 | If the estimated time-to-conflict with a moving obstacle is below this, the DAA_SLEW_DPS heading slew limit is bypassed so the aircraft can turn at full authority. 0 always applies the slew limit. |
+| `DAA_STALE_S` | V12 | 网络提供的移动障碍物位置超过此时间未更新时，地面站会收到交通信息过期告警。若该记录随后被移除，还会收到丢失告警。机载围栏不受此限制。0 表示禁用这些告警。 | When avoiding a network-sourced moving obstacle (ADS-B drone/aircraft) whose position has not been updated for longer than this, a "traffic stale" warning is sent to the GCS - the DAA is acting on lagged data, e.g. from an intermittent telemetry/ADS-B link. A "lost" warning is sent if such an obstacle then disappears (pruned). Fences are on-board and never go stale. Set to 0 to disable the warnings. |
+| `DAA_TAU_S` | V12 | 有人驾驶航空器的冲突预测时限，单位为秒。脚本根据实测距离变化趋势，采用类似 RTCA DO-365C 的修正 τ 方法，估计到达 AVD_WCLR_XY 边界的时间，避免把附近盘旋时的瞬时朝向误判为持续接近。已进入该范围时始终判为冲突。 | A crewed aircraft (not a drone/UAV) is treated as a conflict when its MEASURED range is predicted to cross the AVD_WCLR_XY keep-out radius within this many seconds, using RTCA DO-365C style modified-tau (time to keep-out, not time to zero range). Unlike the drone/general moving-obstacle conflict test, this uses the aircraft's actual measured closing trend rather than its instantaneous velocity, so a contact that is genuinely loitering nearby - whose instantaneous heading sweeps toward you for part of every circle without it ever really closing - is not mistaken for an inbound conflict. An aircraft already inside AVD_WCLR_XY is always a conflict regardless of this setting. |
+| `DAA_TRAP_CLR_S` | V12 | 因移动障碍物触发受困保护后，恢复原模式前的等待时间。若障碍物仍在，恢复飞行后可能再次触发。因围栏等固定障碍物受困时不会按此时间自动恢复。 | For a trap caused by a MOVING obstacle (a crewed aircraft), resume the previous mode this long after the failsafe fired, on the assumption the obstacle has passed (if it has not, forward flight simply re-triggers the failsafe). A trap caused by a fixed obstacle (fence) is not auto-recovered - it is held until the pilot changes mode. |
+| `DAA_TRAP_S` | V12 | 触发 DAA_TRAP_ACT 前，越过围栏或与有人驾驶航空器的间隔进入 AVD_NMAC_XY/Z 所定义的危险范围等情况必须持续的时间。用于避免短暂干扰造成误触发。 | The vehicle must be compromised continuously for this long before the DAA_TRAP_ACT failsafe fires - a fence breach, or a crewed aircraft inside the AVD_NMAC_XY/Z near-miss volume. Prevents transient clutter from triggering it. |
+| `DAA_UPDATE_RATE` | V12 | 探测与避让的处理频率。 | Avoidance processing rate |
+| `DAA_WIND_MARG` | V12 | 风速超出 DAA_WIND_MIN 后，每增加 1 m/s 所增加的围栏避让余量，单位为米。附加余量为 DAA_WIND_MARG × max(0, 风速 − DAA_WIND_MIN)，用于缓冲侧向风漂。0 表示不按风速调整余量。 | Extra fence avoidance margin added per m/s of wind above DAA_WIND_MIN, in metres per m/s. This widens the commanded standoff from fences in wind so the controller has buffer to absorb cross-track drift and is less likely to be blown across the boundary. 0 disables wind scaling. The extra margin is DAA_WIND_MARG * max(0, wind_speed - DAA_WIND_MIN). |
+| `DAA_WIND_MIN` | V12 | 开始按风速增大围栏避让余量的风速阈值，单位为 m/s。低于阈值时不增加余量，候选航迹仍考虑风的影响。 | Minimum wind speed (in m/s) above which DAA_WIND_MARG widens the fence avoidance margin. Below this threshold the margin is not widened. This threshold does not disable wind modelling in the candidate path. |
+
+### drivers/mount-djirs2-driver.lua
+
+| 原键 | 版本 | 中文说明 | 英文原文 |
+|---|---|---|---|
+| `DJIR_DEBUG` | V01 | DJI RS 2 调试信息的输出级别。 | Enable DJIRS2 debug |
+
+### drivers/mount-viewpro-driver.lua
+
+| 原键 | 版本 | 中文说明 | 英文原文 |
+|---|---|---|---|
+| `VIEP_DEBUG` | V16 | ViewPro 调试信息的输出级别。 | ViewPro debug |
 
 英文原文归 ArduPilot 及其贡献者所有。原文与本对照表按 GPL-3.0-or-later 提供。

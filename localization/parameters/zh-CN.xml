@@ -412048,4 +412048,44 @@
     <english>Video Transmitter Frequency. The frequency is derived from the setting of BAND and CHANNEL</english>
     <chinese>图传发射器频率，由 VTX_BAND 和 VTX_CHANNEL 的设置推导得出。</chinese>
   </translation>
+  <translation family="Copter" parameter="MIS_TOTAL" field="Description" versions="4.5.6,4.7.0" englishSha256="82ae4f8c3239c323855a27b1b22de163b0414b06192c33632c7de12688d51218" recordSha256="24ef2dad73cf3a7960db3aa2ab5776880f77e06f24874d3f31e042328631dfa6">
+    <english>The number of mission mission items that has been loaded by the ground station. Do not change this manually.</english>
+    <chinese>地面站已加载的任务项数量。请勿手动修改。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_TOTAL" field="Description" versions="4.5.6,4.7.0" englishSha256="82ae4f8c3239c323855a27b1b22de163b0414b06192c33632c7de12688d51218" recordSha256="24ef2dad73cf3a7960db3aa2ab5776880f77e06f24874d3f31e042328631dfa6">
+    <english>The number of mission mission items that has been loaded by the ground station. Do not change this manually.</english>
+    <chinese>地面站已加载的任务项数量。请勿手动修改。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_TOTAL" field="Description" versions="4.5.6,4.7.0" englishSha256="82ae4f8c3239c323855a27b1b22de163b0414b06192c33632c7de12688d51218" recordSha256="24ef2dad73cf3a7960db3aa2ab5776880f77e06f24874d3f31e042328631dfa6">
+    <english>The number of mission mission items that has been loaded by the ground station. Do not change this manually.</english>
+    <chinese>地面站已加载的任务项数量。请勿手动修改。</chinese>
+  </translation>
+  <translation family="Sub" parameter="MIS_TOTAL" field="Description" versions="4.7.0" englishSha256="82ae4f8c3239c323855a27b1b22de163b0414b06192c33632c7de12688d51218" recordSha256="24ef2dad73cf3a7960db3aa2ab5776880f77e06f24874d3f31e042328631dfa6">
+    <english>The number of mission mission items that has been loaded by the ground station. Do not change this manually.</english>
+    <chinese>地面站已加载的任务项数量。请勿手动修改。</chinese>
+  </translation>
+  <translation family="Sub" parameter="WP_ACC" field="Description" versions="4.7.0" englishSha256="49a83b70aca34677d1ba78731f4e6b5c10b5de89d352e7551edcfaa43ec8899b" recordSha256="979edd78ff0d8337fa103a99df8a4c51f18bb71bb74c7f67bcea2be692a094fa">
+    <english>Horizontal acceleration in m/s/s used during missions</english>
+    <chinese>执行航点任务时的水平加速度。</chinese>
+  </translation>
+  <translation family="Sub" parameter="WP_ACC_Z" field="Description" versions="4.7.0" englishSha256="d05927775bf17a4cf33d7f25a39a4313ed8d4019cea6c772b987ac7e6e538aa6" recordSha256="386f5f04f5ebd64516bc03211597e180d0d9ca3dc7db3e2c14e1304a89dc62fa">
+    <english>Vertical acceleration in m/s/s used during missions</english>
+    <chinese>执行航点任务时的垂直加速度。</chinese>
+  </translation>
+  <translation family="Sub" parameter="WP_RADIUS_M" field="Description" versions="4.7.0" englishSha256="e54e891c661f0476ce966183f62fb3f511b13126b74e34e6faf76473aa03a233" recordSha256="f590fb95b85e9a5fb8d7eafc71797ec2332b7ee3fddef1bf6b70894095782e52">
+    <english>Distance from a waypoint, that when crossed indicates the wp has been reached.</english>
+    <chinese>航点的到达判定距离。进入该距离内即视为已抵达航点。</chinese>
+  </translation>
+  <translation family="Sub" parameter="WP_SPD" field="Description" versions="4.7.0" englishSha256="a2606d7caa54c0d30f9460f5090692046ff1c4852ef16bd45e2223a1bc7562db" recordSha256="c9f4e42c3c50ddee4f71a0df5f4a613285a27e78078c24a27793caa1c3894766">
+    <english>Speed in m/s which the aircraft will attempt to maintain horizontally during a WP mission</english>
+    <chinese>执行航点任务时尝试保持的水平速度。</chinese>
+  </translation>
+  <translation family="Sub" parameter="WP_SPD_DN" field="Description" versions="4.7.0" englishSha256="b2d0e31e9b8bc154f6c25244a40df40a088cee9b0cf16963b9af93e966e1212b" recordSha256="c98990ebd2aafa4cbced7947f448de9b0e759c6136f8c504317941a6b20a70be">
+    <english>Speed in m/s which the aircraft will attempt to maintain while descending during a WP mission</english>
+    <chinese>沿航点航线下降时尝试保持的速度。</chinese>
+  </translation>
+  <translation family="Sub" parameter="WP_SPD_UP" field="Description" versions="4.7.0" englishSha256="1ebcf6f4a91e0f7d6eda7194440d4fc0b2f400a5416e642232bdb0d011aaf3d6" recordSha256="b44d4460794f84ebdb881c1147507028bde1cff9b51850f2b3b3a5755dd44789">
+    <english>Speed in m/s which the aircraft will attempt to maintain while climbing during a WP mission</english>
+    <chinese>沿航点航线上升时尝试保持的速度。</chinese>
+  </translation>
 </parameterTranslations>
