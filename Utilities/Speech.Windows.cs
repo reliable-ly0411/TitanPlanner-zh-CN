@@ -123,7 +123,7 @@ namespace MissionPlanner.Utilities
                    QueueWindowsSpeech(UiText.Translate("This is the ground station voice preview."), true);
         }
 
-        private bool QueueWindowsSpeech(string text, bool preview)
+        private bool QueueWindowsSpeech(string text, bool preview, string caption = null)
         {
             lock (windowsSpeechLock)
             {
@@ -149,7 +149,9 @@ namespace MissionPlanner.Utilities
 
                     bool enhanced = EnhancedSpeechLanguage;
                     string selected = enhanced ? Settings.Instance[ChineseVoiceSetting] : null;
-                    if (enhanced && selected == OfflineXiaoxiaoVoiceSetting && TryQueueOfflineXiaoxiao(text, preview))
+                    if (enhanced && selected == OfflineXiaoxiaoVoiceSetting &&
+                        (TryQueueOfflineXiaoxiao(text, preview) ||
+                         (caption != null && caption != text && TryQueueOfflineXiaoxiao(caption, preview))))
                         return true;
                     if (enhanced && chineseVoices == null)
                         RefreshChineseVoiceNames();

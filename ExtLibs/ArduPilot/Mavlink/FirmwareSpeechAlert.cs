@@ -32,9 +32,12 @@ namespace MissionPlanner
                     submitted = true;
                     return true;
                 }
-                var text = verifiedText?.Invoke() ?? raw;
-                if (string.IsNullOrWhiteSpace(text)) text = raw;
-                if (speaker is ISpeechSubmission queue)
+                var verified = verifiedText?.Invoke();
+                var text = string.IsNullOrWhiteSpace(verified) ? raw : verified;
+                if (speaker is ISpeechWithCaption voice && ArduPilot.Common.UseEnhancedSpeech &&
+                    !string.IsNullOrWhiteSpace(verified))
+                    submitted = voice.TrySpeakAsync(FirmwareSpeechWording.ForSpeech(verified), verified);
+                else if (speaker is ISpeechSubmission queue)
                     submitted = queue.TrySpeakAsync(text);
                 else
                 {

@@ -42,7 +42,10 @@ class CustomSpeechTemplateHintTests(unittest.TestCase):
         helper = helper.split('private void CHK_speechcustom_CheckedChanged(', 1)[0].strip()
         default = "Heading to Waypoint {wpn}, altitude is {alt}, Ground speed is {gsp} "
         enhanced_default = "正在前往航点 {wpn}，高度 {alt}，地速 {gsp} "
-        self.assertEqual('{ return saved ?? UiText.Translate("' + default + '"); }', ' '.join(helper.split()))
+        self.assertEqual('{ return saved ?? SpeechWording.Default("' + default + '"); }', ' '.join(helper.split()))
+        wording = (ROOT / 'ExtLibs/Utilities/SpeechWording.cs').read_text(encoding='utf-8-sig')
+        self.assertIn('case "' + default + '": return "正在前往航点 {wpn}。当前高度 {alt}，地速 {gsp}。";',
+                      ' '.join(wording.split()))
         entries = json.loads((ROOT / 'localization/zh-Hans/code-translations.json').read_text(encoding='utf-8'))
         self.assertEqual(enhanced_default, entries[default])
         key = hashlib.sha256(default.encode()).hexdigest()

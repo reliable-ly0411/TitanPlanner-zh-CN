@@ -8,7 +8,7 @@ using System.Text.RegularExpressions;
 
 namespace MissionPlanner.Utilities
 {
-    public partial class Speech : IDisposable, ISpeech, ISpeechSubmission
+    public partial class Speech : IDisposable, ISpeech, ISpeechWithCaption
     {
         private static readonly ILog log = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
 
@@ -68,19 +68,26 @@ namespace MissionPlanner.Utilities
 
         public void SpeakAsync(string text) => TrySpeakAsync(text);
 
-        public bool TrySpeakAsync(string text)
+        public bool TrySpeakAsync(string text) => SubmitSpeech(text, null);
+
+        bool ISpeechWithCaption.TrySpeakAsync(string spoken, string caption) => SubmitSpeech(spoken, caption);
+
+        private bool SubmitSpeech(string text, string caption)
         {
             if (!MainV2.speechEnabled() || String.IsNullOrWhiteSpace(text))
                 return false;
 
             bool submitted = false;
+            // Never interpret user text or unverified firmware as a Chinese phrase.
+            bool chinese = caption != null && CultureInfo.CurrentUICulture.Name == "zh-CN";
 
             text = Regex.Replace(text, @"\bPreArm\b", "Pre Arm", RegexOptions.IgnoreCase);
-            text = Regex.Replace(text, @"\bdist\b", "distance", RegexOptions.IgnoreCase);
-            text = Regex.Replace(text, @"\bNAV\b", "Navigation", RegexOptions.IgnoreCase);
-            text = Regex.Replace(text, @"\b([0-9]+)m\b", "$1 meters", RegexOptions.IgnoreCase);
-            text = Regex.Replace(text, @"\b([0-9]+)ft\b", "$1 feet", RegexOptions.IgnoreCase);
-            text = Regex.Replace(text, @"\b([0-9]+)\bbaud\b", "$1 baudrate", RegexOptions.IgnoreCase);
+            text = Regex.Replace(text, @"\bdist\b", chinese ? "距离" : "distance", RegexOptions.IgnoreCase);
+            text = Regex.Replace(text, @"\bNAV\b", chinese ? "导航" : "Navigation", RegexOptions.IgnoreCase);
+            text = Regex.Replace(text, @"\b([0-9]+)m\b", chinese ? "$1 米" : "$1 meters", RegexOptions.IgnoreCase);
+            text = Regex.Replace(text, @"\b([0-9]+)ft\b", chinese ? "$1 英尺" : "$1 feet", RegexOptions.IgnoreCase);
+            text = Regex.Replace(text, chinese ? @"\b([0-9]+)baud\b" : @"\b([0-9]+)\bbaud\b",
+                chinese ? "波特率 $1" : "$1 baudrate", RegexOptions.IgnoreCase);
             // Stop, for example, QHover from being pronounced "kohver"
             text = Regex.Replace(text, @"\bq((?!u)[a-z]+)", "q $1", RegexOptions.IgnoreCase);
 
@@ -121,7 +128,7 @@ namespace MissionPlanner.Utilities
 #if !LIB
                 if (EnhancedSpeechLanguage || HasVoicePreview())
                 {
-                    submitted = QueueWindowsSpeech(text, false);
+                    submitted = QueueWindowsSpeech(text, false, caption);
                 }
                 else
 #endif
