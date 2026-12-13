@@ -4719,6 +4719,30 @@ internal static class Program
             "RC2 logging note keeps the official choices for its actual build");
     }
 
+    private static void CheckPx4ArchivedParameterMetadata()
+    {
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        var catalog = Px4ParameterDescriptionCatalog.LoadBundled();
+        var build = new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 };
+        Px4ParameterDescriptionCatalog.Release Find(uint crc) =>
+            catalog.Identify(0x011200ffu, build, 9900, 1, 1, uri, crc);
+
+        // Both Omnibus builds report the same USB and board IDs. Only their component CRC differs.
+        const uint standard = 220322536u;
+        const uint alternate = 1203099987u;
+        var board = Find(standard);
+        Check(board?.Key.StartsWith("v1.18.0/omnibus_f4sd_default/", StringComparison.Ordinal) == true,
+            "default board uses the archived metadata");
+        var note = board.Present("SENS_BARO_QNH", true);
+        Check(note.SearchText.Contains("海平面修正气压") && note.Units == "hPa" &&
+            note.Options == "500.0 1500.0" && board.Present("SENS_BARO_QNH", false).Description == "QNH for barometer",
+            "Chinese search preserves the original barometer fields");
+        Check(Find(standard ^ 1u) == null, "unknown component CRC keeps the original display");
+        Check(Find(alternate)?.Key.StartsWith("v1.18.0/omnibus_f4sd_icm20608g/", StringComparison.Ordinal) == true,
+            "the sibling component CRC identifies only its own variant");
+        Check(Find(standard)?.Key == board.Key, "restoring the component CRC restores the original board");
+    }
+
     private static void CheckPx4DefaultBoardDescriptions()
     {
         Check(Resource("px4").Take(10).SequenceEqual(new byte[] { 0x1f, 0x8b, 8, 0, 0, 0, 0, 0, 0, 255 }),
@@ -5337,6 +5361,12 @@ internal static class Program
             Console.WriteLine("PX4 shared parameter records: " + assertions + " assertions passed.");
             return;
         }
+        if (args.Length == 1 && args[0] == "--px4-archived-parameters")
+        {
+            CheckPx4ArchivedParameterMetadata();
+            Console.WriteLine("PX4 archived parameter metadata: " + assertions + " assertions passed.");
+            return;
+        }
         if (args.Length == 1 && args[0] == "--px4-exact-default-boards")
         {
             CheckPx4DefaultBoardDescriptions();
@@ -5441,6 +5471,7 @@ internal static class Program
         CheckPx4Official113Help();
         CheckPx4CrossReleaseDescriptionReuse();
         CheckPx4Official1150Help();
+        CheckPx4ArchivedParameterMetadata();
         CheckPx4DefaultBoardDescriptions();
         CheckPx4AuterionDefaultBoard();
         CheckPx4AdditionalSensorDescriptions();
