@@ -31,6 +31,160 @@ namespace MissionPlannerTests.Utilities
             (0x011100ffu, 0xd6f12ad1c4000000UL), (0x011200ffu, 0x935addf1d6000000UL),
         };
 
+        [TestMethod]
+        public void Px4ModuleDiagnosticsRequireMatchingReleaseVehicleAndSeverity()
+        {
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const string start = "Autotune started";
+            const string timeout = "Autotune axis timeout, skipping to next axis";
+            const string traffic = "Preflight Fail: Traffic avoidance system missing";
+            foreach (var build in ModernPx4SpeechBuilds)
+            {
+                if ((build.Version & 0xff) != 0xff) continue;
+                bool latest = build.Version == 0x011200ff;
+                using (var replay = new Replay())
+                {
+                    replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: build.Version, hash: BitConverter.GetBytes(build.Hash));
+                    replay.Status(start, info, 0);
+                    replay.Status("Autotune finished successfully", info, 0);
+                    replay.Status("Autotune returned to idle", info, 0);
+                    replay.Status("Autotune aborted before finishing", critical, 0);
+                    replay.Status(timeout, critical, 0);
+                    replay.Status(traffic, critical, 0);
+                    Assert.AreEqual("自动调参已开始", replay.Suffix(0));
+                    Assert.AreEqual("自动调参成功完成", replay.Suffix(1));
+                    Assert.AreEqual("自动调参已返回空闲状态", replay.Suffix(2));
+                    Assert.AreEqual("自动调参未完成，已中止", replay.Suffix(3));
+                    Assert.AreEqual(latest ? "自动调参时当前轴超时，跳至下一轴" : null, replay.Suffix(4));
+                    Assert.AreEqual(latest ? "预检失败：缺少空中交通避让系统" : null, replay.Suffix(5));
+                }
+            }
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.VTOL_TILTROTOR);
+                replay.Status(start, info, 0);
+                replay.Status(start, critical, 0);
+                replay.Status(start + " ", info, 0);
+                replay.Status(start, info, 0, component: 42);
+                Assert.AreEqual("自动调参已开始", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
+                Assert.IsNull(replay.Suffix(0));
+            }
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.QUADROTOR, version: 0x011200ff, hash: BitConverter.GetBytes(0x935addf1d6000000UL));
+                replay.Status(start, info, 0);
+                replay.Status(traffic, critical, 0);
+                Assert.IsNull(replay.Suffix(0));
+                Assert.AreEqual("预检失败：缺少空中交通避让系统", replay.Suffix(1));
+            }
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, hash: new byte[8]);
+                replay.Status(start, info, 0);
+                Assert.IsNull(replay.Suffix(0));
+            }
+        }
+
+        [TestMethod]
+        public void Px4ReportedDiagnosticsPreserveExactLegacyFields()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const string range = "Maximum distance from home reached (123.45678)\t";
+            const string rally = "No rally point configured\t";
+            foreach (var build in ModernPx4SpeechBuilds)
+            {
+                if (build.Version > 0x010e04ff) break;
+                using (var replay = new Replay())
+                {
+                    replay.Prove(version: build.Version, hash: BitConverter.GetBytes(build.Hash));
+                    ushort id = 1;
+                    void Expect(string raw, string zh, MAV_SEVERITY severity = critical)
+                    {
+                        replay.CompleteStatusText(raw, severity, id++);
+                        var rows = replay.Receiver.MAVlist[1, 1].cs.messages;
+                        var last = rows[rows.Count - 1];
+                        Assert.AreEqual(raw, last.message);
+                        Assert.AreEqual((byte)severity, last.severity);
+                        Assert.AreEqual(zh, replay.Suffix(rows.Count - 1), raw);
+                    }
+                    Expect("TRAFFIC UPDATE: 012345abcd is no longer in conflict!", "空中交通更新：与 012345abcd 的冲突已解除");
+                    Expect("Warning TRAFFIC ABC123! dst 120, hdg 91\t", "空中交通警告：ABC123！距离 120 米，方位 91 度");
+                    Expect("TRAFFIC: ABC123 Returning home! dst 120, hdg 91\t", "空中交通警告：ABC123！正在返航。距离 120 米，方位 91 度");
+                    Expect("TRAFFIC: ABC123 Landing! dst 120, hdg  91\t", "空中交通警告：ABC123！正在降落。距离 120 米，方位 91 度");
+                    // The original list route only marks assembled lines longer than 50 characters.
+                    Expect("TRAFFIC: ABC123 Holding position! dst 120, hdg 91\t", null);
+                    Expect("TRAFFIC: ABC1234 Holding position! dst 120, hdg 91\t", "空中交通警告：ABC1234！正在保持位置。距离 120 米，方位 91 度");
+                    Expect("TRAFFIC: ABC123 Landing! dst 120, hdg 91\t", null);
+                    Expect("Transition denied: Init to Standby\t", "解锁状态切换被拒绝：从 Init 到 Standby");
+                    Expect("Transition denied: Unknown to Standby\t", null);
+                    Expect("Warning: Waypoint 12 below home\t", "警告：航点 12 低于起飞点");
+                    Expect(range, "已达到距起飞点的最大距离（123.45678）");
+                    Expect(range.TrimEnd(), null);
+                    Expect(range.Replace("45678", "4567"), null);
+                    Expect("Maximum altitude above home reached (12.00000)\t", "已达到相对起飞点的最大高度（12.00000）");
+                    Expect("Mission item index out of bound, index: 15, max: 10.\t", "任务项索引越界，当前索引为 15，最大值为 10");
+                    Expect("MissionReverse: Got a non-position mission item, ignoring it\t", "反向执行任务：收到不含位置的任务项，已忽略");
+                    Expect("DO JUMP repetitions completed.\t", "DO JUMP 的重复执行已完成", info);
+                    Expect("DO JUMP is cycling, giving up.\t", "DO JUMP 出现循环，已停止尝试");
+                    Expect("Could not read mission.\t", "无法读取任务");
+                    Expect(rally, null, MAV_SEVERITY.WARNING);
+                }
+            }
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x011200ff, hash: BitConverter.GetBytes(0x935addf1d6000000UL));
+                replay.Status(rally, MAV_SEVERITY.WARNING, 0);
+                replay.Status("Geofence load failed, fence is not active\t", critical, 0);
+                replay.Status(range, critical, 0);
+                replay.Status(rally, critical, 0);
+                Assert.AreEqual("未配置备降点", replay.Suffix(0));
+                Assert.AreEqual("地理围栏加载失败，围栏未激活", replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+                Assert.IsNull(replay.Suffix(3));
+            }
+        }
+
+        [TestMethod]
+        public void Px4ObservationAndHeightRequireExactWireTypesAndCompleteText()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const string frame = "target relative: coordinate frame 4 unsupported.\t";
+            const string type = "target relative: type 255 unsupported.\t";
+            const string other = "target relative: coordinate frame 3 unsupported when the q_sensor is not filled.\t";
+            const string height = "Takeoff to 12.3 meters above home\t";
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x011200ff, hash: BitConverter.GetBytes(0x935addf1d6000000UL));
+                replay.Status(frame, critical, 0);
+                replay.Status(type, critical, 0);
+                replay.CompleteStatusText(other, critical, 1);
+                replay.Status(frame.Replace("4 ", "3 "), critical, 0);
+                replay.Status(type.Replace("255", "256"), critical, 0);
+                replay.Status(type.Replace("255", "2"), critical, 0);
+                replay.CompleteStatusText(other.Replace("3 ", "1 "), critical, 2);
+                replay.Status(height, MAV_SEVERITY.INFO, 0);
+                Assert.AreEqual("相对观测：不支持坐标系 4", replay.Suffix(0));
+                Assert.AreEqual("相对观测：不支持类型 255", replay.Suffix(1));
+                Assert.AreEqual("相对观测：未填写 q_sensor 时不支持坐标系 3", replay.Suffix(2));
+                for (int i = 3; i < 8; i++) Assert.IsNull(replay.Suffix(i));
+            }
+            foreach (var vehicle in new[] { MAV_TYPE.QUADROTOR, MAV_TYPE.FIXED_WING })
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: vehicle, version: 0x010e00ff, hash: BitConverter.GetBytes(0xb8c541dd72000000UL));
+                replay.Status(height, MAV_SEVERITY.INFO, 0);
+                replay.Status(frame, critical, 0);
+                Assert.AreEqual(vehicle == MAV_TYPE.QUADROTOR ? "起飞至高于起飞点 12.3 米的位置" : null, replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+            }
+        }
+
         private sealed class SpeechQueue : ISpeech, ISpeechSubmission
         {
             internal readonly List<string> Accepted = new List<string>();

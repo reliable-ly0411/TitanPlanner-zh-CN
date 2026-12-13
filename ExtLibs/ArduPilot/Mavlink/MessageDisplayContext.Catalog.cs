@@ -42,6 +42,7 @@ namespace MissionPlanner
 
         private static Func<string> ReviewedStatusTextTranslation(State state, string raw, byte severity)
             => ArduPilotArmingTranslation(state, raw, severity) ?? Px4PreflightTranslation(state, raw, severity) ??
+               Px4ModuleStatusTranslation(state, raw, severity) ??
                Px4SystemHealthTranslation(state, raw, severity) ??
                Px4EstimatorPreflightListTranslation(state, raw, severity) ??
                Px4AirspeedTranslation(state, raw, severity) ?? Px4BatteryListTranslation(state, raw, severity) ??
@@ -53,6 +54,123 @@ namespace MissionPlanner
                HardwareTranslation(state, raw, severity) ?? NumericTranslation(state, raw, severity) ??
                FlightfeedbackTranslation(state, raw, severity) ??
                ApmodesTranslation(state, raw, severity) ?? OtherPx4ReleaseTranslation(state, raw, severity);
+
+        // PX4 1.14 AdsbConflict supplies either a callsign or the last five GUID bytes.
+        private const string Px4TrafficId = @"([A-Z0-9][A-Z0-9 -]{0,7}|[0-9a-f]{10})";
+        private const string Px4TrafficRange = @"! dst (" + NonnegativeInt + @"), hdg ";
+        private const string Px4TrafficBearing = @"(0|[1-9][0-9]?|[12][0-9]{2}|3[0-5][0-9]|360)\t";
+        private const string Px4ArmState = "(Init|Standby|Armed|Standby error|Shutdown|In-air restore)";
+        private const string Px4Limit = @"\(((?:0|[1-9][0-9]{0,8})\.[0-9]{5})\)\t";
+        private static readonly (Regex Pattern, string Key)[] Px414ReportedDiagnostics =
+        {
+            (ExactHistoricalFormat(@"TRAFFIC UPDATE: " + Px4TrafficId + " is no longer in conflict!"),
+                "TRAFFIC UPDATE: {0} is no longer in conflict!"),
+            (ExactHistoricalFormat("Warning TRAFFIC " + Px4TrafficId + Px4TrafficRange + Px4TrafficBearing),
+                "Warning TRAFFIC {0}! dst {1}, hdg {2}\t"),
+            (ExactHistoricalFormat("TRAFFIC: " + Px4TrafficId + " Returning home" + Px4TrafficRange + Px4TrafficBearing),
+                "TRAFFIC: {0} Returning home! dst {1}, hdg {2}\t"),
+            // The upstream % d field includes a leading space for non-negative bearings.
+            (ExactHistoricalFormat("TRAFFIC: " + Px4TrafficId + " Landing" + Px4TrafficRange + " " + Px4TrafficBearing),
+                "TRAFFIC: {0} Landing! dst {1}, hdg  {2}\t"),
+            (ExactHistoricalFormat("TRAFFIC: " + Px4TrafficId + " Holding position" + Px4TrafficRange + Px4TrafficBearing),
+                "TRAFFIC: {0} Holding position! dst {1}, hdg {2}\t"),
+            (ExactHistoricalFormat("Transition denied: " + Px4ArmState + " to " + Px4ArmState + "\t"),
+                "Transition denied: {0} to {1}\t"),
+            (ExactHistoricalFormat(@"Warning: Waypoint ([1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5]) below home\t"),
+                "Warning: Waypoint {0} below home\t"),
+            (ExactHistoricalFormat("Maximum distance from home reached " + Px4Limit),
+                "Maximum distance from home reached ({0})\t"),
+            (ExactHistoricalFormat("Maximum altitude above home reached " + Px4Limit),
+                "Maximum altitude above home reached ({0})\t"),
+            (ExactHistoricalFormat(@"Mission item index out of bound, index: (" + SignedInt +
+                @"), max: (0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])\.\t"),
+                "Mission item index out of bound, index: {0}, max: {1}.\t"),
+        };
+
+        private static Func<string> Px414DiagnosticTranslation(string raw, byte severity)
+        {
+            if (severity == (byte)MAVLink.MAV_SEVERITY.INFO && raw == "DO JUMP repetitions completed.\t")
+                return () => ReviewedLiteral(raw);
+            if (severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL) return null;
+            switch (raw)
+            {
+                case "MissionReverse: Got a non-position mission item, ignoring it\t":
+                case "DO JUMP is cycling, giving up.\t":
+                case "Could not read mission.\t":
+                    return () => ReviewedLiteral(raw);
+            }
+            foreach (var rule in Px414ReportedDiagnostics)
+            {
+                var match = rule.Pattern.Match(raw);
+                if (match.Success) return ReviewedNumericFormat(rule.Key, match);
+            }
+            return null;
+        }
+
+        // v1.18 mavlink_receiver.cpp, MAVLink f9cb1f9e. Frame 0..3 and
+        // VISION_FIDUCIAL (2) do not emit the corresponding unsupported notice.
+        private const string Px4ObservationByte = @"(?:[0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])";
+        private static readonly Regex Px4UnsupportedObservationFrame = ExactHistoricalFormat(
+            @"target relative: coordinate frame ((?![0-3] )" + Px4ObservationByte + @") unsupported\.\t");
+        private static readonly Regex Px4UnsupportedObservationType = ExactHistoricalFormat(
+            @"target relative: type ((?!2 )" + Px4ObservationByte + @") unsupported\.\t");
+        private static readonly Regex Px414HomeHeight = ExactHistoricalFormat(
+            @"Takeoff to (-?(?:0|[1-9][0-9]{0,8})\.[0-9]) meters above home\t");
+
+        // Commander, Navigator, AdsbConflict and fw_autotune_attitude_control,
+        // pinned to the official 1.14–1.18 source tags. Display only.
+        private static Func<string> Px4ModuleStatusTranslation(State state, string raw, byte severity)
+        {
+            if (raw == null || !IsPx4SharedHealthDisplaySource(state)) return null;
+            var tag = HistoricalPx4SourceTag(state.Version);
+            if (tag >= 0x010e00 && tag <= 0x010e04)
+            {
+                if (severity == (byte)MAVLink.MAV_SEVERITY.INFO &&
+                    state.HeartbeatType != (byte)MAVLink.MAV_TYPE.FIXED_WING)
+                {
+                    var height = Px414HomeHeight.Match(raw);
+                    if (height.Success) return ReviewedNumericFormat("Takeoff to {0} meters above home\t", height);
+                }
+                var diagnostic = Px414DiagnosticTranslation(raw, severity);
+                if (diagnostic != null) return diagnostic;
+            }
+            if (tag == 0x011200)
+            {
+                if (severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL &&
+                    raw.StartsWith("target relative: ", StringComparison.Ordinal))
+                {
+                    if (raw == "target relative: coordinate frame 3 unsupported when the q_sensor is not filled.\t")
+                        return () => ReviewedLiteral(raw);
+                    var frame = Px4UnsupportedObservationFrame.Match(raw);
+                    if (frame.Success) return ReviewedNumericFormat("target relative: coordinate frame {0} unsupported.\t", frame);
+                    var type = Px4UnsupportedObservationType.Match(raw);
+                    if (type.Success) return ReviewedNumericFormat("target relative: type {0} unsupported.\t", type);
+                }
+                if (severity == (byte)MAVLink.MAV_SEVERITY.WARNING && raw == "No rally point configured\t")
+                    return () => ReviewedLiteral(raw);
+                if (severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL &&
+                    (raw == "Preflight Fail: Traffic avoidance system missing" ||
+                     raw == "Geofence load failed, fence is not active\t"))
+                    return () => ReviewedLiteral(raw);
+            }
+
+            // Only the fixed-wing module (including its VTOL instance) emits these texts.
+            if (IsPx4RotaryHealthDisplayVehicle((MAVLink.MAV_TYPE)state.HeartbeatType)) return null;
+            switch (raw)
+            {
+                case "Autotune started":
+                case "Autotune finished successfully":
+                case "Autotune returned to idle":
+                    if (severity != (byte)MAVLink.MAV_SEVERITY.INFO) return null;
+                    return () => ReviewedLiteral(raw);
+                case "Autotune aborted before finishing":
+                case "Autotune axis timeout, skipping to next axis" when tag == 0x011200:
+                    if (severity != (byte)MAVLink.MAV_SEVERITY.CRITICAL) return null;
+                    return () => ReviewedLiteral(raw);
+                default:
+                    return null;
+            }
+        }
 
         // ArduPilot 4.7.2 and 4.7.3 AP_Arming.cpp; use the CRITICAL path for enabled checks.
         private static Func<string> ArduPilotArmingTranslation(State state, string raw, byte severity)

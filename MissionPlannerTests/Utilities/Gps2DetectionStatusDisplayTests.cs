@@ -1496,6 +1496,44 @@ namespace MissionPlannerTests.Utilities
             CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "fb773567", unknown);
         });
 
+        [TestMethod]
+        public void PeripheralDiagnosticsKeepFieldsAndRejectUnboundedDeviceText() => InCulture("zh-CN", () =>
+        {
+            const string gps = "GPS 2: u-blox protocol: 27.31";
+            const string capture = "Capturing to ppp2.cap";
+            const string camera = "Camera: EXAMPLE C1 fw:1.2.3.255";
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c",
+                new (string Raw, byte Severity, byte Component, string Display)[]
+                {
+                    (gps, 6, 1, "GPS 2：u-blox 协议：27.31"),
+                    (gps, 4, 1, null),
+                    (gps, 6, 42, null),
+                    (gps.Replace("GPS 2", "GPS 3"), 6, 1, null),
+                    (gps + " extra", 6, 1, null),
+                    ("u-blox ZED-F9P 1 HW: 00190000 SW: EXT CORE 1.00", 6, 1,
+                        "u-blox ZED-F9P 1 硬件：00190000，软件：EXT CORE 1.00"),
+                    ("LightWare GRF250 detected (I2C)", 6, 1, "检测到 LightWare GRF250（I2C）"),
+                    ("LightWare unknown detected (I2C)", 6, 1, null),
+                    (capture, 6, 1, "正在将抓包数据保存到 ppp2.cap"),
+                    ("Capturing to ../eth0.cap", 6, 1, null),
+                    (camera, 6, 1, "相机：EXAMPLE C1，固件版本：1.2.3.255"),
+                    (camera.Replace("255", "256"), 6, 1, null),
+                    ("Mount: arbitrary response", 6, 1, null),
+                    ("TRMS i:0 S:12 Err:0", 6, 1, null)
+                });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c",
+                new (string Raw, byte Severity, byte Component, string Display)[]
+                {
+                    ("TRMS i:0 S:12 Err:0", 6, 1, "TRMS 实例：0，状态标志：12，错误标志：0"),
+                    ("TRMS i:0 S:256 Err:0", 6, 1, null),
+                    ("TRMS i:0 S:12 Err:65536", 6, 1, null)
+                });
+            var fallback = new (string Raw, byte Severity, byte Component, string Display)[] { (capture, 6, 1, null) };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097d", fallback);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040702ff, "fb773567", fallback);
+            InCulture("zh-Hans", () => CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "d9c5097c", fallback));
+        });
+
         private static void CheckDisplayPlayback(MAVLink.MAV_TYPE vehicle, uint version, string hash,
             (string Raw, byte Severity, byte Component, string Display)[] cases,
             bool verifySharedBarometer = true, params (string Raw, byte Severity)[] expectedSpeechNotices)
