@@ -91,7 +91,7 @@ namespace MissionPlannerTests.Utilities
             OnSta((view, grid) =>
             {
                 grid.Rows.Clear();
-                foreach (var name in new[] { "TEST_10", "Alpha", "TEST_2", "alpha", "TEST_10" })
+                foreach (var name in new[] { "TEST_10", "Alpha", "TEST_2", "alpha", "TEST_10", "TEST_2_X", "TEST_2_Y" })
                     Add(grid, name, "1", "1", null, null, null);
 
                 // The unmounted STA fixture needs a native tree for TopNode, just as on the visible page.
@@ -102,8 +102,13 @@ namespace MissionPlannerTests.Utilities
                 var nodes = tree.Nodes[0].Nodes;
                 CollectionAssert.AreEquivalent(new[] { "Alpha", "alpha", "TEST" },
                     nodes.Cast<TreeNode>().Select(node => node.Text).ToArray());
-                CollectionAssert.AreEqual(new[] { "TEST_2", "TEST_10" },
-                    nodes[2].Nodes.Cast<TreeNode>().Select(node => node.Text).ToArray());
+                // TEST_2 is both a complete key and the prefix of two other keys.
+                var children = nodes[2].Nodes;
+                CollectionAssert.AreEqual(new[] { "TEST_2", "TEST_2", "TEST_10" },
+                    children.Cast<TreeNode>().Select(node => node.Text).ToArray());
+                Assert.IsTrue(children[0].Nodes.Count == 0, "The exact key must remain a leaf.");
+                CollectionAssert.AreEqual(new[] { "TEST_2_X", "TEST_2_Y" },
+                    children[1].Nodes.Cast<TreeNode>().Select(node => node.Text).ToArray());
             });
         }
 

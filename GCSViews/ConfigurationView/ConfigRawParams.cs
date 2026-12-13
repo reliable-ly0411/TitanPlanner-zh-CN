@@ -912,15 +912,17 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 }
 
                 string next_param = commands[i + 1];
-                // While the next parameter has a common prefix with this, add branch nodes
-                string nodeToAdd = param.Substring(currentPrefix.Length).Split('_')[0] + "_";
-                while (nodeToAdd.Length > 1 // While the currentPrefix is smaller than param
-                    && param.StartsWith(currentPrefix + nodeToAdd) // And while this parameter starts with currentPrefix+nodeToAdd (needed for edge case where next_param starts with the full name of this param; see Q_PLT_Y_RATE and Q_PLT_Y_RATE_TC)
-                    && next_param.StartsWith(currentPrefix + nodeToAdd)) // And the next parameter also starts with currentPrefix
+                // Only a shared prefix ending at an actual separator creates a branch.
+                // A key can itself be the full first segment of the next key.
+                int separator;
+                while ((separator = param.IndexOf('_', currentPrefix.Length)) > currentPrefix.Length)
                 {
-                    currentPrefix += nodeToAdd;
-                    currentNode = currentNode.Nodes.Add(currentPrefix.Substring(0, currentPrefix.Length - 1));
-                    nodeToAdd = param.Substring(currentPrefix.Length).Split('_')[0] + "_";
+                    var prefix = param.Substring(0, separator + 1);
+                    if (!next_param.StartsWith(prefix))
+                        break;
+
+                    currentPrefix = prefix;
+                    currentNode = currentNode.Nodes.Add(param.Substring(0, separator));
                 }
                 currentNode.Nodes.Add(param);
             }
