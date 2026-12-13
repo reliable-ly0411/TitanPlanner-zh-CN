@@ -1500469,6 +1500469,129 @@
         "family": "Sub",
         "version": "4.1.2"
       }
+    },
+    {
+      "family": "Copter",
+      "parameter": "MIS_TOTAL",
+      "versions": [
+        "4.5.6",
+        "4.7.0"
+      ],
+      "recordSha256": "24ef2dad73cf3a7960db3aa2ab5776880f77e06f24874d3f31e042328631dfa6",
+      "from": {
+        "family": "Copter",
+        "version": "4.7.1"
+      }
+    },
+    {
+      "family": "Plane",
+      "parameter": "MIS_TOTAL",
+      "versions": [
+        "4.5.6",
+        "4.7.0"
+      ],
+      "recordSha256": "24ef2dad73cf3a7960db3aa2ab5776880f77e06f24874d3f31e042328631dfa6",
+      "from": {
+        "family": "Plane",
+        "version": "4.7.1"
+      }
+    },
+    {
+      "family": "Rover",
+      "parameter": "MIS_TOTAL",
+      "versions": [
+        "4.5.6",
+        "4.7.0"
+      ],
+      "recordSha256": "24ef2dad73cf3a7960db3aa2ab5776880f77e06f24874d3f31e042328631dfa6",
+      "from": {
+        "family": "Rover",
+        "version": "4.7.1"
+      }
+    },
+    {
+      "family": "Sub",
+      "parameter": "MIS_TOTAL",
+      "versions": [
+        "4.7.0"
+      ],
+      "recordSha256": "24ef2dad73cf3a7960db3aa2ab5776880f77e06f24874d3f31e042328631dfa6",
+      "from": {
+        "family": "Sub",
+        "version": "4.7.1"
+      }
+    },
+    {
+      "family": "Sub",
+      "parameter": "WP_ACC",
+      "versions": [
+        "4.7.0"
+      ],
+      "recordSha256": "979edd78ff0d8337fa103a99df8a4c51f18bb71bb74c7f67bcea2be692a094fa",
+      "from": {
+        "family": "Sub",
+        "version": "4.7.1"
+      }
+    },
+    {
+      "family": "Sub",
+      "parameter": "WP_ACC_Z",
+      "versions": [
+        "4.7.0"
+      ],
+      "recordSha256": "386f5f04f5ebd64516bc03211597e180d0d9ca3dc7db3e2c14e1304a89dc62fa",
+      "from": {
+        "family": "Sub",
+        "version": "4.7.1"
+      }
+    },
+    {
+      "family": "Sub",
+      "parameter": "WP_RADIUS_M",
+      "versions": [
+        "4.7.0"
+      ],
+      "recordSha256": "f590fb95b85e9a5fb8d7eafc71797ec2332b7ee3fddef1bf6b70894095782e52",
+      "from": {
+        "family": "Sub",
+        "version": "4.7.1"
+      }
+    },
+    {
+      "family": "Sub",
+      "parameter": "WP_SPD",
+      "versions": [
+        "4.7.0"
+      ],
+      "recordSha256": "c9f4e42c3c50ddee4f71a0df5f4a613285a27e78078c24a27793caa1c3894766",
+      "from": {
+        "family": "Sub",
+        "version": "4.7.1"
+      }
+    },
+    {
+      "family": "Sub",
+      "parameter": "WP_SPD_DN",
+      "versions": [
+        "4.7.0"
+      ],
+      "recordSha256": "c98990ebd2aafa4cbced7947f448de9b0e759c6136f8c504317941a6b20a70be",
+      "from": {
+        "family": "Sub",
+        "version": "4.7.1"
+      }
+    },
+    {
+      "family": "Sub",
+      "parameter": "WP_SPD_UP",
+      "versions": [
+        "4.7.0"
+      ],
+      "recordSha256": "b44d4460794f84ebdb881c1147507028bde1cff9b51850f2b3b3a5755dd44789",
+      "from": {
+        "family": "Sub",
+        "version": "4.7.1"
+      }
     }
   ]
 }
