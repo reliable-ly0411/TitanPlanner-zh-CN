@@ -4993,6 +4993,7 @@ namespace MissionPlanner
                     new StatusRule("AROT:\\ Must\\ be\\ armed\\ and\\ flying", "AROT: Must be armed and flying", builds411, MAVLink.MAV_TYPE.HELICOPTER),
                     new StatusRule("Governor\\ Fault:\\ Rotor\\ Overspeed", "Governor Fault: Rotor Overspeed", builds407, MAVLink.MAV_TYPE.HELICOPTER),
                     new StatusRule("Governor\\ Fault:\\ Rotor\\ Underspeed", "Governor Fault: Rotor Underspeed", builds407, MAVLink.MAV_TYPE.HELICOPTER),
+                    new StatusRule("Throttle\\ failsafe\\ on", "Throttle failsafe on", builds576, MAVLink.MAV_TYPE.FIXED_WING),
                     new StatusRule("Throttle\\ failsafe\\ off", "Throttle failsafe off", builds576, MAVLink.MAV_TYPE.FIXED_WING),
                     new StatusRule("Warning:\\ Arming\\ Checks\\ Disabled", "Warning: Arming Checks Disabled", builds569, MAVLink.MAV_TYPE.QUADROTOR),
                     new StatusRule("EKF3\\ IMU([0-2])\\ forced\\ reset", "EKF3 IMU{0} forced reset", builds569, MAVLink.MAV_TYPE.QUADROTOR),
@@ -6655,6 +6656,11 @@ namespace MissionPlanner
                     new StatusRule("EKF3\\ IMU([0-2])\\ tilt\\ alignment\\ complete", "EKF3 IMU{0} tilt alignment complete", builds569, MAVLink.MAV_TYPE.QUADROTOR),
                     new StatusRule("EKF3\\ IMU([0-2])\\ MAG([0-2])\\ initial\\ yaw\\ alignment\\ complete", "EKF3 IMU{0} MAG{1} initial yaw alignment complete", builds569, MAVLink.MAV_TYPE.QUADROTOR),
                     new StatusRule("EKF3\\ IMU([0-2])\\ MAG([0-2])\\ in\\-flight\\ yaw\\ alignment\\ complete", "EKF3 IMU{0} MAG{1} in-flight yaw alignment complete", builds569, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("ArduCopter\\ V4\\.5\\.7\\ \\(2a3dc4b7\\)", "ArduCopter V4.5.7 (2a3dc4b7)", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("ChibiOS:\\ 6a85082c", "ChibiOS: 6a85082c", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("IOMCU:\\ 420\\ 1001\\ 411FC231", "IOMCU: 420 1001 411FC231", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("RCOut:\\ PWM:1\\-4\\ PWM:9\\-14", "RCOut: PWM:1-4 PWM:9-14", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Frame:\\ QUAD/X", "Frame: QUAD/X", builds413, MAVLink.MAV_TYPE.QUADROTOR),
                 },
                 new[]
                 {

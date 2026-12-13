@@ -1377,6 +1377,27 @@ namespace MissionPlannerTests.Utilities
         });
 
         [TestMethod]
+        public void Copter457RecordedBannersRequireCompleteTextAndExactSource() => InCulture("zh-CN", () =>
+        {
+            var cases = new (string Raw, byte Severity, byte Component, string Display)[]
+            {
+                ("ArduCopter V4.5.7 (2a3dc4b7)", 6, 1, "ArduCopter 固件 4.5.7 正式版（2a3dc4b7）"),
+                ("ChibiOS: 6a85082c", 6, 1, "ChibiOS 版本：6a85082c"),
+                ("IOMCU: 420 1001 411FC231", 6, 1, "IOMCU：设备 ID 420，修订号 1001，CPU ID 411FC231"),
+                ("RCOut: PWM:1-4 PWM:9-14", 6, 1, "遥控输出：通道 1-4、9-14 使用 PWM"),
+                ("Frame: QUAD/X", 6, 1, "机架：四旋翼（X 形）"),
+                ("Frame: QUAD/X", 4, 1, null),
+                ("Frame: QUAD/X", 6, 42, null),
+                ("RCOut: PWM:1-4 PWM:9-", 6, 1, null),
+                ("IMU1: fast, high-resolution sampling enabled 3.2k", 6, 1, null),
+            };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040507ff, "2a3dc4b7", cases);
+            var unknown = new[] { ("Frame: QUAD/X", (byte)6, (byte)1, (string)null) };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040507ff, "2a3dc4b8", unknown);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040507ff, "2a3dc4b7", unknown);
+        });
+
+        [TestMethod]
         public void OfficialCopterAndPlaneImuArmingFailuresAreListOnly() => InCulture("zh-CN", () =>
         {
             (string Raw, byte Severity, byte Component, string Display)[] cases =

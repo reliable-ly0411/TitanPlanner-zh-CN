@@ -145,9 +145,16 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
-        public void RecordedPlaneThrottleWarningsKeepTheOriginalLevelAndBuild()
+        public void RecordedPlaneThrottleWarningsKeepTheOriginalLevelAndBuild() =>
+            CheckPlaneThrottleWarning("Throttle failsafe off", "油门失效保护已解除");
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void PlaneThrottleOnUsesReviewedCaptionAndOriginalThreshold() =>
+            CheckPlaneThrottleWarning("Throttle failsafe on", "油门失效保护已触发");
+
+        private static void CheckPlaneThrottleWarning(string raw, string expected)
         {
-            const string off = "Throttle failsafe off";
             WithSpeech(_ =>
             {
                 var voice = new CaptionSpeaker();
@@ -162,18 +169,21 @@ namespace MissionPlannerTests.Utilities
                     voice.Accepted.Clear();
                     voice.Captions.Clear();
                     replay.Prove(MAV_TYPE.FIXED_WING, version, hash);
+                    var rows = replay.Receiver.MAV.cs.messages;
                     Settings.Instance["severity"] = "3";
-                    replay.Status(off);
+                    replay.Status(raw);
                     Assert.AreEqual(0, voice.Accepted.Count);
                     Settings.Instance["severity"] = "4";
-                    replay.Status(off);
-                    Assert.AreEqual(off, replay.Receiver.MAV.cs.messageHigh);
-                    replay.Status(off, MAV_SEVERITY.CRITICAL);
-                    replay.Status(off + "!");
-                    replay.Status(off, component: 42);
-                    CollectionAssert.AreEqual(new[] { "油门失效保护已解除" },
+                    replay.Status(raw);
+                    Assert.AreEqual(raw, replay.Receiver.MAV.cs.messageHigh);
+                    Assert.AreEqual(expected, replay.Receiver.MessagesDisplaySuffix(rows, rows[1]));
+                    replay.Status(raw, MAV_SEVERITY.CRITICAL);
+                    Assert.IsNull(replay.Receiver.MessagesDisplaySuffix(rows, rows[2]));
+                    replay.Status(raw + "!");
+                    replay.Status(raw, component: 42);
+                    CollectionAssert.AreEqual(new[] { expected },
                         voice.Captions, hash);
-                    CollectionAssert.AreEqual(new[] { "油门失效保护已解除", off, off + "!", off },
+                    CollectionAssert.AreEqual(new[] { expected, raw, raw + "!", raw },
                         voice.Accepted, hash);
                 }
 
@@ -188,8 +198,10 @@ namespace MissionPlannerTests.Utilities
                 {
                     voice.Accepted.Clear();
                     replay.Prove(type, version, hash);
-                    replay.Status(off);
-                    CollectionAssert.AreEqual(new[] { off }, voice.Accepted, hash);
+                    replay.Status(raw);
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.IsNull(replay.Receiver.MessagesDisplaySuffix(rows, rows[0]));
+                    CollectionAssert.AreEqual(new[] { raw }, voice.Accepted, hash);
                 }
             });
         }
