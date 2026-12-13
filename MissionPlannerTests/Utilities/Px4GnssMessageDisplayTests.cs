@@ -199,6 +199,30 @@ namespace MissionPlannerTests.Utilities
             }
         }
 
+        [TestMethod]
+        public void ArduPilotStartupReplayRequiresSameLogPrimaryHeartbeatAndPinnedVersion()
+        {
+            const string raw = "Barometer 2 calibration complete";
+            foreach (var hash in new[] { "87818d91", "87818d92" })
+            using (var replay = new Replay())
+            {
+                replay.Prove(MAV_AUTOPILOT.ARDUPILOTMEGA, MAV_TYPE.GROUND_ROVER, sendVersion: false);
+                replay.Status(raw, MAV_SEVERITY.INFO, 0);
+                replay.Status(raw, MAV_SEVERITY.WARNING, 0);
+                replay.Status(raw, MAV_SEVERITY.INFO, 0, component: 42);
+                replay.Status("Barometer 2 calibration complet", MAV_SEVERITY.INFO, 0);
+                Assert.IsNull(replay.Suffix(0));
+                replay.Prove(MAV_AUTOPILOT.ARDUPILOTMEGA, MAV_TYPE.GROUND_ROVER,
+                    0x04070480, Encoding.ASCII.GetBytes(hash));
+                Assert.AreEqual(hash == "87818d91" ? "气压计 2 校准完成" : null, replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                Assert.IsNull(replay.Suffix(2));
+                replay.Status("Airspeed 1 calibration started", MAV_SEVERITY.INFO, 0);
+                Assert.IsNull(replay.Suffix(3));
+            }
+        }
+
         private sealed class Replay : IDisposable
         {
             private readonly MemoryStream log = new MemoryStream();

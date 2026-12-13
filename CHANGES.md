@@ -1,5 +1,8 @@
 ## Desktop display and offline browsing
 
+- Parameter details link to offline references with the same key. Additional Lua and PX4 descriptions are searchable in Chinese.
+- ArduPilot log replay can annotate earlier startup messages once the firmware is identified. Chinese speech now covers more recorded Copter and Plane warnings.
+
 - Offline Chinese references are searchable from the parameter description header and the message list. Live annotations require a matching source. Chinese speech uses dedicated spoken wording while preserving existing alert triggers and custom phrases.
 
 - Simulation venues show the most recent year first while retaining the selected location. Dev, Beta and Stable downloads use separate caches; explicit local packages remain available.

@@ -172,6 +172,16 @@ namespace MissionPlanner
                 [(Family.Sub, 0x040500ffu, "87ad4123")] = 161, // ArduSub stable-4.5.0 Bebop manifest
                 [(Family.Sub, 0x040500ffu, "cede211a")] = 162, // ArduSub stable-4.5.0 Navigator64 manifest
                 [(Family.Sub, 0x040502ffu, "a7dbabce")] = 163, // ArduSub stable-4.5.2 official manifest
+                [(Family.Copter, 0x04070480u, "87818d91")] = 164, // MissionPlanner Windows SITL / ArduCopter/version.h
+                [(Family.Plane, 0x04070480u, "87818d91")] = 165, // MissionPlanner Windows SITL / ArduPlane/version.h
+                [(Family.Rover, 0x04070480u, "87818d91")] = 166, // MissionPlanner Windows SITL / Rover/version.h
+                [(Family.Copter, 0x04080000u, "a74db4b1")] = 167, // MissionPlanner Windows SITL / ArduCopter/version.h
+                [(Family.Plane, 0x04080000u, "a74db4b1")] = 168, // MissionPlanner Windows SITL / ArduPlane/version.h
+                [(Family.Rover, 0x04080000u, "a74db4b1")] = 169, // MissionPlanner Windows SITL / Rover/version.h
+                [(Family.Copter, 0x040703ffu, "4197cedf")] = 170, // MissionPlanner Windows SITL / ArduCopter/version.h
+                [(Family.Plane, 0x040703ffu, "4197cedf")] = 171, // MissionPlanner Windows SITL / ArduPlane/version.h
+                [(Family.Rover, 0x040703ffu, "4197cedf")] = 172, // MissionPlanner Windows SITL / Rover/version.h
+                [(Family.Copter, 0x040603ffu, "c10adf90")] = 173, // ArduCopter public telemetry / ArduCopter/version.h
             };
 
         private static StatusRule[][] CreateRules()
@@ -2532,6 +2542,22 @@ namespace MissionPlanner
             var builds563 = new[] { 30, 31, 32, 33, 34, 100 };
             var builds564 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 130, 131, 132, 133 };
             var builds565 = new[] { 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 100, 101, 102, 103, 104, 105, 106, 107, 108, 124, 125, 126, 127, 128, 129, 134, 135, 136, 137, 138, 139, 140, 141 };
+            var builds566 = new[] { 164 };
+            var builds567 = new[] { 167 };
+            var builds568 = new[] { 170 };
+            var builds569 = new[] { 173 };
+            var builds570 = new[] { 164, 167, 170 };
+            var builds571 = new[] { 165 };
+            var builds572 = new[] { 168 };
+            var builds573 = new[] { 171 };
+            var builds574 = new[] { 153 };
+            var builds575 = new[] { 165, 168, 171 };
+            var builds576 = new[] { 153, 165, 168, 171 };
+            var builds577 = new[] { 166 };
+            var builds578 = new[] { 169 };
+            var builds579 = new[] { 172 };
+            var builds580 = new[] { 166, 169, 172 };
+            var builds581 = new[] { 164, 170 };
             return new[]
             {
                 new[]
@@ -4967,6 +4993,9 @@ namespace MissionPlanner
                     new StatusRule("AROT:\\ Must\\ be\\ armed\\ and\\ flying", "AROT: Must be armed and flying", builds411, MAVLink.MAV_TYPE.HELICOPTER),
                     new StatusRule("Governor\\ Fault:\\ Rotor\\ Overspeed", "Governor Fault: Rotor Overspeed", builds407, MAVLink.MAV_TYPE.HELICOPTER),
                     new StatusRule("Governor\\ Fault:\\ Rotor\\ Underspeed", "Governor Fault: Rotor Underspeed", builds407, MAVLink.MAV_TYPE.HELICOPTER),
+                    new StatusRule("Throttle\\ failsafe\\ off", "Throttle failsafe off", builds576, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Warning:\\ Arming\\ Checks\\ Disabled", "Warning: Arming Checks Disabled", builds569, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU([0-2])\\ forced\\ reset", "EKF3 IMU{0} forced reset", builds569, MAVLink.MAV_TYPE.QUADROTOR),
                 },
                 new[]
                 {
@@ -6589,6 +6618,43 @@ namespace MissionPlanner
                     new StatusRule("Battery\\ ([1-9]):\\ powering\\ OFF", "Battery {0}: powering OFF", builds515),
                     new StatusRule("Battery\\ ([1-9]):\\ powering\\ ON\\ Retry", "Battery {0}: powering ON Retry", builds515),
                     new StatusRule("Battery\\ ([1-9]):\\ powering\\ OFF\\ Retry", "Battery {0}: powering OFF Retry", builds515),
+                    new StatusRule("ArduCopter\\ V4\\.7\\.4\\-beta1\\ \\(87818d91\\)", "ArduCopter V4.7.4-beta1 (87818d91)", builds566, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("ArduCopter\\ V4\\.8\\.0\\-dev\\ \\(a74db4b1\\)", "ArduCopter V4.8.0-dev (a74db4b1)", builds567, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("ArduCopter\\ V4\\.7\\.3\\ \\(4197cedf\\)", "ArduCopter V4.7.3 (4197cedf)", builds568, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("ArduCopter\\ V4\\.6\\.3\\ \\(c10adf90\\)", "ArduCopter V4.6.3 (c10adf90)", builds569, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Calibrating\\ barometer", "Calibrating barometer", builds570, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Barometer\\ ([1-3])\\ calibration\\ complete", "Barometer {0} calibration complete", builds570, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AHRS:\\ DCM\\ active", "AHRS: DCM active", builds570, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("ArduPilot\\ Ready", "ArduPilot Ready", builds570, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("ArduPlane\\ V4\\.7\\.4\\-beta1\\ \\(87818d91\\)", "ArduPlane V4.7.4-beta1 (87818d91)", builds571, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("ArduPlane\\ V4\\.8\\.0\\-dev\\ \\(a74db4b1\\)", "ArduPlane V4.8.0-dev (a74db4b1)", builds572, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("ArduPlane\\ V4\\.7\\.3\\ \\(4197cedf\\)", "ArduPlane V4.7.3 (4197cedf)", builds573, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("ArduPlane\\ V4\\.8\\.0\\-dev\\ \\(fe7540b4\\)", "ArduPlane V4.8.0-dev (fe7540b4)", builds574, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Calibrating\\ barometer", "Calibrating barometer", builds575, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Barometer\\ ([1-3])\\ calibration\\ complete", "Barometer {0} calibration complete", builds575, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("AHRS:\\ DCM\\ active", "AHRS: DCM active", builds575, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("ArduPilot\\ Ready", "ArduPilot Ready", builds576, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("ArduRover\\ V4\\.7\\.4\\-beta1\\ \\(87818d91\\)", "ArduRover V4.7.4-beta1 (87818d91)", builds577, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("ArduRover\\ V4\\.8\\.0\\-dev\\ \\(a74db4b1\\)", "ArduRover V4.8.0-dev (a74db4b1)", builds578, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("ArduRover\\ V4\\.7\\.3\\ \\(4197cedf\\)", "ArduRover V4.7.3 (4197cedf)", builds579, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Calibrating\\ barometer", "Calibrating barometer", builds580, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Barometer\\ ([1-3])\\ calibration\\ complete", "Barometer {0} calibration complete", builds580, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("AHRS:\\ DCM\\ active", "AHRS: DCM active", builds580, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("ArduPilot\\ Ready", "ArduPilot Ready", builds580, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Airspeed\\ ([1-6])\\ calibration\\ started", "Airspeed {0} calibration started", builds576, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Beginning\\ INS\\ calibration\\.\\ Do\\ not\\ move\\ vehicle", "Beginning INS calibration. Do not move vehicle", builds580, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("Frame:\\ UNSUPPORTED", "Frame: UNSUPPORTED", builds581, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Frame:\\ QUAD/PLUS", "Frame: QUAD/PLUS", builds567, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Frame:\\ QUAD/X", "Frame: QUAD/X", builds569, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("RC7:\\ SaveWaypoint\\ LOW", "RC7: SaveWaypoint LOW", builds567, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("RCOut:\\ PWM:1\\-13", "RCOut: PWM:1-13", builds569, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("ChibiOS:\\ 88b84600", "ChibiOS: 88b84600", builds569, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("IOMCU:\\ 410\\ 2003\\ 411FC231", "IOMCU: 410 2003 411FC231", builds569, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("IMU1:\\ fast\\ sampling\\ 2\\.0kHz/2\\.0kHz", "IMU1: fast sampling 2.0kHz/2.0kHz", builds569, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU([0-2])\\ initialised", "EKF3 IMU{0} initialised", builds569, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU([0-2])\\ tilt\\ alignment\\ complete", "EKF3 IMU{0} tilt alignment complete", builds569, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU([0-2])\\ MAG([0-2])\\ initial\\ yaw\\ alignment\\ complete", "EKF3 IMU{0} MAG{1} initial yaw alignment complete", builds569, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU([0-2])\\ MAG([0-2])\\ in\\-flight\\ yaw\\ alignment\\ complete", "EKF3 IMU{0} MAG{1} in-flight yaw alignment complete", builds569, MAVLink.MAV_TYPE.QUADROTOR),
                 },
                 new[]
                 {
@@ -6894,6 +6960,8 @@ namespace MissionPlanner
                     new StatusRule("RCInput:\\ decoding\\ SUMD\\ \\(Bytes\\)", "RCInput: decoding SUMD (Bytes)", builds308),
                     new StatusRule("RCInput:\\ decoding\\ SUMD\\ \\(Pulses\\)", "RCInput: decoding SUMD (Pulses)", builds308),
                     new StatusRule("SBF\\ unmounting\\ disk", "SBF unmounting disk", builds431),
+                    new StatusRule("RCInput:\\ decoding\\ UDP\\ \\(Pulses\\)", "RCInput: decoding UDP (Pulses)", builds580, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("INS:\\ alloc\\ ((?:0|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[01][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[01][0-9]{2}|42949672[0-8][0-9]|429496729[0-5]))\\ bytes\\ for\\ ISB\\ \\(free=((?:0|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[01][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[01][0-9]{2}|42949672[0-8][0-9]|429496729[0-5]))\\)", "INS: alloc {0} bytes for ISB (free={1})", builds580, MAVLink.MAV_TYPE.GROUND_ROVER),
                 },
             };
         }

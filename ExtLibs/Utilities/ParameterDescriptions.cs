@@ -19,12 +19,14 @@ namespace MissionPlanner.Utilities
     /// <summary>Documentation only. Never consulted by the active firmware lookup.</summary>
     public sealed class OfflineParameterReference
     {
+        public string Key { get; }
         public string Title { get; }
         public string Details { get; }
 
         private OfflineParameterReference(XElement row)
         {
-            Title = (string)row.Attribute("key") + " · " + (string)row.Attribute("family") + " "
+            Key = (string)row.Attribute("key");
+            Title = Key + " · " + (string)row.Attribute("family") + " "
                 + (string)row.Attribute("version") + " · " + (string)row.Attribute("scope")
                 + " · " + ((string)row.Attribute("git")).Substring(0, 8);
             var script = (string)row.Attribute("script");
@@ -36,6 +38,8 @@ namespace MissionPlanner.Utilities
                 string.IsNullOrEmpty(note) ? null : "文档备注　" + note,
                 string.IsNullOrEmpty(original) ? null : (string)row.Element("translation"),
                 original,
+                "文档来源　" + (string)row.Attribute("source"),
+                "来源 SHA-256　" + (string)row.Attribute("sourceSha256"),
                 "构建　" + (string)row.Attribute("git"),
                 "记录 SHA-256　" + (string)row.Attribute("record")
             }.Where(s => !string.IsNullOrEmpty(s)));
@@ -45,13 +49,40 @@ namespace MissionPlanner.Utilities
         public bool Matches(string query) =>
             string.IsNullOrWhiteSpace(query) || Details.IndexOf(query.Trim(), StringComparison.OrdinalIgnoreCase) >= 0;
 
-        public static OfflineParameterReference[] Load()
+        // Only retain the exact key index between dialogs. It is not a firmware identity.
+        private static readonly Lazy<HashSet<string>> Keys = new Lazy<HashSet<string>>(() =>
+        {
+            var keys = new HashSet<string>(StringComparer.Ordinal);
+            Read(reader => keys.Add(reader.GetAttribute("key")));
+            return keys;
+        });
+
+        public static bool HasKey(string key) => !string.IsNullOrEmpty(key) && Keys.Value.Contains(key);
+
+        public static OfflineParameterReference[] Load() => ReadEntries(null);
+
+        public static OfflineParameterReference[] ForKey(string key) =>
+            HasKey(key) ? ReadEntries(key) : new OfflineParameterReference[0];
+
+        private static OfflineParameterReference[] ReadEntries(string key)
+        {
+            var entries = new List<OfflineParameterReference>();
+            Read(reader =>
+            {
+                if (key != null && !string.Equals(key, reader.GetAttribute("key"), StringComparison.Ordinal)) return;
+                using (var subtree = reader.ReadSubtree())
+                    entries.Add(new OfflineParameterReference(XElement.Load(subtree)));
+            });
+            return entries.ToArray();
+        }
+
+        private static void Read(Action<XmlReader> visit)
         {
             using (var resource = typeof(OfflineParameterReference).Assembly.GetManifestResourceStream(
                 "MissionPlanner.Utilities.ParameterDescriptions.offline.xml"))
             using (var gzip = new GZipStream(resource, CompressionMode.Decompress))
             using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(gzip, embedded: false))
-                return XElement.Load(reader).Elements("reference").Select(r => new OfflineParameterReference(r)).ToArray();
+                while (reader.ReadToFollowing("reference")) visit(reader);
         }
     }
 
