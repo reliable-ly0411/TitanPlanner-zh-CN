@@ -198,6 +198,21 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             public static readonly object FullWidth = new object();
 
+            protected override void OnVisibleChanged(EventArgs e)
+            {
+                // Showing a restored settings page propagates visibility to every child.
+                // Let their preferred sizes settle before packing the columns again.
+                SuspendLayout();
+                try
+                {
+                    base.OnVisibleChanged(e);
+                }
+                finally
+                {
+                    ResumeLayout(true);
+                }
+            }
+
             protected override void OnLayout(LayoutEventArgs levent)
             {
                 var visible = Controls.Cast<Control>().Where(c => c.Visible).ToList();
