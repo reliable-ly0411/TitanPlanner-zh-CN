@@ -1513,6 +1513,10 @@
     <value>空速过高</value>
     <comment>"Airspeed too high"</comment>
   </data>
+  <data name="7a033c2659d9acd70df6aaf70f3056787cf0a06e12636dc53ffbb00b0be24709" xml:space="preserve">
+    <value>空速计 {0} 开始校准</value>
+    <comment>"Airspeed {0} calibration started"</comment>
+  </data>
   <data name="00c18bf33886883f9524c96476b161db46a0850fdcf26634c6b3cb0e228aec9e" xml:space="preserve">
     <value>空速传感器1温度</value>
     <comment>"Airspeed1 Temperature"</comment>
@@ -1837,6 +1841,22 @@
     <value>即将达到最长飞行时间，系统将在 {0} 秒后返航</value>
     <comment>"Approaching max flight time (system will RTL in {0} seconds)\t"</comment>
   </data>
+  <data name="21b7a2561df305bec13768466bca0e8460c32e23d8765d0495b81a798b4e7087" xml:space="preserve">
+    <value>ArduCopter 固件 4.6.3 正式版（c10adf90）</value>
+    <comment>"ArduCopter V4.6.3 (c10adf90)"</comment>
+  </data>
+  <data name="9e038293a2d632f3bd9770be36573f37120563b8cdd0e6a499bab1cf7fecf242" xml:space="preserve">
+    <value>ArduCopter 固件 4.7.3 正式版（4197cedf）</value>
+    <comment>"ArduCopter V4.7.3 (4197cedf)"</comment>
+  </data>
+  <data name="d93c08e428e6866a32912c85ca6dcd103ef26c4799caa4e9b9b852ee7e152985" xml:space="preserve">
+    <value>ArduCopter 固件 4.7.4 测试版 1（87818d91）</value>
+    <comment>"ArduCopter V4.7.4-beta1 (87818d91)"</comment>
+  </data>
+  <data name="ae5452ae2e57f6767a0136ad0d33285fedea794ae46d0f7e47461f2bd5751cf8" xml:space="preserve">
+    <value>ArduCopter 固件 4.8.0 开发版（a74db4b1）</value>
+    <comment>"ArduCopter V4.8.0-dev (a74db4b1)"</comment>
+  </data>
   <data name="e945c5b4c9fe7fa4c1118a4ffd48366cefbfac4d53ad96a5381c81cba989e854" xml:space="preserve">
     <value>ArduPilot 已就绪</value>
     <comment>"ArduPilot Ready"</comment>
@@ -1853,9 +1873,37 @@
     <value>ArduPlane 固件版本 4.6.3（3fc7011a）</value>
     <comment>"ArduPlane V4.6.3 (3fc7011a)"</comment>
   </data>
+  <data name="43ff08d4fac84df748dcbfcfd398431c23f37937c8d83cc816420188ec11bd0d" xml:space="preserve">
+    <value>ArduPlane 固件 4.7.3 正式版（4197cedf）</value>
+    <comment>"ArduPlane V4.7.3 (4197cedf)"</comment>
+  </data>
   <data name="654cab4a76421425a49686e552fe020e8b120efc71cbb80cde9822d33387d2a2" xml:space="preserve">
     <value>ArduPlane 固件版本 4.7.3（d9c5097c）</value>
     <comment>"ArduPlane V4.7.3 (d9c5097c)"</comment>
+  </data>
+  <data name="10d398343ffaaa7b8b17d9700398bc8304096dc2fb5134bbb3667ff13c16c523" xml:space="preserve">
+    <value>ArduPlane 固件 4.7.4 测试版 1（87818d91）</value>
+    <comment>"ArduPlane V4.7.4-beta1 (87818d91)"</comment>
+  </data>
+  <data name="758c29b3e3f244c70fb95f477e19fafef3048dec37ff2f3563b477e9c2c9bdf2" xml:space="preserve">
+    <value>ArduPlane 固件 4.8.0 开发版（a74db4b1）</value>
+    <comment>"ArduPlane V4.8.0-dev (a74db4b1)"</comment>
+  </data>
+  <data name="9a1ec6471302573b84f24b97560ea63bcf1733a7662ec9186ad5ade796d7695a" xml:space="preserve">
+    <value>ArduPlane 固件 4.8.0 开发版（fe7540b4）</value>
+    <comment>"ArduPlane V4.8.0-dev (fe7540b4)"</comment>
+  </data>
+  <data name="475c2471f8427ba3e48ed548573c1308ac8458fef2995dc7fc462e802dfd6564" xml:space="preserve">
+    <value>ArduRover 固件 4.7.3 正式版（4197cedf）</value>
+    <comment>"ArduRover V4.7.3 (4197cedf)"</comment>
+  </data>
+  <data name="99c869feaaa544f7d810e6f1dc30d3509f0647fbb414d4bb174e2b1587971387" xml:space="preserve">
+    <value>ArduRover 固件 4.7.4 测试版 1（87818d91）</value>
+    <comment>"ArduRover V4.7.4-beta1 (87818d91)"</comment>
+  </data>
+  <data name="5631834b69284cdabb7ab84a9e1dd023e91ac923bad21044a99c8272c04798a6" xml:space="preserve">
+    <value>ArduRover 固件 4.8.0 开发版（a74db4b1）</value>
+    <comment>"ArduRover V4.8.0-dev (a74db4b1)"</comment>
   </data>
   <data name="1d3c0cb8c4bf5fc710d43492b0c36435e925b40b76a1f124906e2aaddb8ca9fe" xml:space="preserve">
     <value>是否确定？</value>
@@ -6575,6 +6623,10 @@
   <data name="3bbfc1bb9d7ad7ddcf0fbc3c0880c88ebfa8fd8bfd9f65d189375e3084e4d0dd" xml:space="preserve">
     <value>正在检查更新</value>
     <comment>"Checking for Updates"</comment>
+  </data>
+  <data name="2c278b6dd980e1db39dcfd90ce31d600b6bd59d7d5cfbc25c10db483d1fd95d1" xml:space="preserve">
+    <value>ChibiOS 版本：88b84600</value>
+    <comment>"ChibiOS: 88b84600"</comment>
   </data>
   <data name="ae9c2a111519f99131e95fcb04ff89fea14000380fc53daa5f1136b0908609e7" xml:space="preserve">
     <value>存储芯片擦除完成</value>
@@ -11770,6 +11822,14 @@ Ctrl+O 从文件加载</value>
     <value>机架：四旋翼</value>
     <comment>"Frame: QUAD"</comment>
   </data>
+  <data name="ac9c6f3e056f5260f800d6c1c5a6bf2983fc51ac501301a25464e73dde918348" xml:space="preserve">
+    <value>机架：四旋翼（十字形）</value>
+    <comment>"Frame: QUAD/PLUS"</comment>
+  </data>
+  <data name="a831dbcc841382b5385ff04c7b9736df626a07b098bd6a8ea7e632e35376b88c" xml:space="preserve">
+    <value>机架：四旋翼（X 形）</value>
+    <comment>"Frame: QUAD/X"</comment>
+  </data>
   <data name="a3fe4dd2ad6c8d9ea3379382c2bb2d7e29877801ec700aca8d4360c3913ce6f5" xml:space="preserve">
     <value>机架：三推进器简易 ROV</value>
     <comment>"Frame: SIMPLEROV_3"</comment>
@@ -11785,6 +11845,10 @@ Ctrl+O 从文件加载</value>
   <data name="ad81c467b5d9385aeee1e9c3d91887f0a0d7d7f09174ff786cddb58667e8ed10" xml:space="preserve">
     <value>机架：三旋翼</value>
     <comment>"Frame: TRI"</comment>
+  </data>
+  <data name="60033fce58b9b4c214e5ae57026ded57de5f2b805572fbdf306c642b13e1b2bd" xml:space="preserve">
+    <value>机架：不支持此机架</value>
+    <comment>"Frame: UNSUPPORTED"</comment>
   </data>
   <data name="225a472bb6ab2a28b58c1af80aba05ddca91171bf1f2b5c4259a4cff3c3b1047" xml:space="preserve">
     <value>机架：矢量推进</value>
@@ -14983,6 +15047,10 @@ Ctrl+O 从文件加载</value>
     <value>IMU1 温度</value>
     <comment>"IMU1 Temperature"</comment>
   </data>
+  <data name="5b6536dc11ac30efa2b4f4e0832187e6809263e6aba37c226f0e713948df83ff" xml:space="preserve">
+    <value>IMU1：高速采样 2.0kHz/2.0kHz</value>
+    <comment>"IMU1: fast sampling 2.0kHz/2.0kHz"</comment>
+  </data>
   <data name="0024f8a0eee3155493d93b79af194f299b8a748f527883eae62aa6a0e4e55d9d" xml:space="preserve">
     <value>IMU2 温度</value>
     <comment>"IMU2 Temperature"</comment>
@@ -15038,6 +15106,10 @@ Ctrl+O 从文件加载</value>
   <data name="d5c24e0f9d473633d4f937d03603c814306ac4ce5afeb8fc81ed23a43035a1f3" xml:space="preserve">
     <value>IO 协议或固件不匹配，已中止初始化</value>
     <comment>"IO protocol/firmware mismatch, aborting initialization"</comment>
+  </data>
+  <data name="76a1f61ea82b8344bb120b46e7a98c674418cda590e94e9f945cadc12e04511f" xml:space="preserve">
+    <value>IOMCU：设备 ID 410，修订号 2003，CPU ID 411FC231</value>
+    <comment>"IOMCU: 410 2003 411FC231"</comment>
   </data>
   <data name="b4efe876dbaac8a1262c613a3998a685d6aa3946e26d85e93db4d2452a0f660f" xml:space="preserve">
     <value>IOMCU：设备 ID {0}，修订号 {1}，CPU ID {2}</value>
@@ -27992,6 +28064,10 @@ VLAN 标记</value>
     <value>通道7选项</value>
     <comment>"RC7 Opt"</comment>
   </data>
+  <data name="5438e9426d595ed043d21a9ac81d2b10ae81a5bc7352ca1d392ce61b63cdcb02" xml:space="preserve">
+    <value>遥控通道 7：保存航点开关处于低位</value>
+    <comment>"RC7: SaveWaypoint LOW"</comment>
+  </data>
   <data name="007b63ef2fff5bd3a43c2529bd443e3831a5218d42db264a66ab4438ea13037e" xml:space="preserve">
     <value>通道8选项</value>
     <comment>"RC8 Opt"</comment>
@@ -28099,6 +28175,14 @@ VLAN 标记</value>
   <data name="0dc2118854d46a2d719662ad23f7808128f00944cad01d3f7f01ce0ac58b1e24" xml:space="preserve">
     <value>遥控输入：正在解码 SUMD（脉冲）</value>
     <comment>"RCInput: decoding SUMD (Pulses)"</comment>
+  </data>
+  <data name="4627577b5dfe5b4fd24579a52f711b73d104be11a5f2dadb5340f94a75403f0c" xml:space="preserve">
+    <value>遥控输入：正在解码 UDP（脉冲）</value>
+    <comment>"RCInput: decoding UDP (Pulses)"</comment>
+  </data>
+  <data name="6b0f95f56b1d5540577ded99b51ccdfb658855ce11f7887c60a7cda34ebd9313" xml:space="preserve">
+    <value>遥控输出：通道 1-13 使用 PWM</value>
+    <comment>"RCOut: PWM:1-13"</comment>
   </data>
   <data name="7d18c60a372b41ec57a5203bd8f8c08c51b94174a6c53da63a969bd1aba84cef" xml:space="preserve">
     <value>缺少 RC_MAP_TRANS_SW 参数。</value>

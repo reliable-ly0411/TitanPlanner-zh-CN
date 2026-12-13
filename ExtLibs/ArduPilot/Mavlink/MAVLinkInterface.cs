@@ -5765,6 +5765,17 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                                 playbackDisplay.Messages.RememberReviewed(messages, row, () =>
                                     ReferenceEquals(messages, hudState.messages) && proof.HasConsistentIdentity(sysid)
                                         ? translation : null);
+                            else if (sourceText.id == 0 && sourceText.chunk_seq == 0 &&
+                                     Encoding.UTF8.GetByteCount(logdata) < SpeechStatusTextAssembler.ChunkSize &&
+                                     playbackDisplay.Messages.AwaitingArduPilotVersion(messages))
+                            {
+                                // Startup rows may precede AUTOPILOT_VERSION in a TLog. Only the
+                                // replay list can resolve them later, using this log's original proof.
+                                var pending = new Lazy<string>(() => proof.TranslateDisplayStatusText(sysid, sev, logdata));
+                                playbackDisplay.Messages.RememberReviewed(messages, row, () =>
+                                    ReferenceEquals(messages, hudState.messages) && proof.HasConsistentIdentity(sysid)
+                                        ? pending.Value : null);
+                            }
                         }
                     }
                 }

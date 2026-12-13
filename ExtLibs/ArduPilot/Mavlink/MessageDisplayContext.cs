@@ -638,6 +638,13 @@ namespace MissionPlanner
             s.Rows.Add(row.message, new Row { Time = row.time, Severity = row.severity, Translation = listTranslation });
         }
 
+        internal bool AwaitingArduPilotVersion(List<(DateTime time, string message, byte severity)> list)
+        {
+            lock (list)
+                return states.TryGetValue(list, out var state) && !state.Conflict && state.Version == 0 &&
+                    (state.Heartbeat == Family.Copter || state.Heartbeat == Family.Plane || state.Heartbeat == Family.Rover);
+        }
+
         internal void RememberReviewed(List<(DateTime time, string message, byte severity)> list,
             (DateTime time, string message, byte severity) row, Func<string> translation)
         {
