@@ -86,6 +86,29 @@ namespace MissionPlannerTests.Utilities
 
         [TestMethod]
         [DoNotParallelize]
+        public void ParameterTreeDeduplicatesExactNamesAndKeepsNaturalOrder()
+        {
+            OnSta((view, grid) =>
+            {
+                grid.Rows.Clear();
+                foreach (var name in new[] { "TEST_10", "Alpha", "TEST_2", "alpha", "TEST_10" })
+                    Add(grid, name, "1", "1", null, null, null);
+
+                // The unmounted STA fixture needs a native tree for TopNode, just as on the visible page.
+                var tree = Field<TreeView>(view, "treeView1");
+                Assert.IsTrue(tree.Handle != IntPtr.Zero, "TreeView needs a window handle.");
+                typeof(ConfigRawParams).GetMethod("BuildTree", Private).Invoke(view, null);
+                Assert.IsTrue(tree.Nodes[0].IsExpanded, "The parameter root should be expanded.");
+                var nodes = tree.Nodes[0].Nodes;
+                CollectionAssert.AreEquivalent(new[] { "Alpha", "alpha", "TEST" },
+                    nodes.Cast<TreeNode>().Select(node => node.Text).ToArray());
+                CollectionAssert.AreEqual(new[] { "TEST_2", "TEST_10" },
+                    nodes[2].Nodes.Cast<TreeNode>().Select(node => node.Text).ToArray());
+            });
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
         public void UncheckingLastParameterFavoriteRemovesStoredList()
         {
             OnSta((view, grid) =>
