@@ -9,7 +9,7 @@ import re
 import xml.etree.ElementTree as ET
 
 from audit_parameter_coverage import audit
-from build_parameter_catalog import (ROOT, equivalent_record, record_fingerprint,
+from build_parameter_catalog import (ROOT, equivalent_record, record_fingerprint, record_signature,
                                      records_by_key, sha)
 
 PARAMETERS = ROOT / 'localization/parameters'
@@ -61,9 +61,49 @@ def notes_by_scope(path):
     return notes
 
 
-def ap_report(sources_path, catalog_path, pdef_dir=None):
+def common_keys(release, records):
+    """Validate shared prose without counting an ambiguous key once per definition."""
+    keys = set()
+    for note in release.findall('note'):
+        key = note.attrib['name']
+        rows = records.get(key, ())
+        signatures = sorted({record_signature(p) for _, _, p in rows})
+        texts = dict.fromkeys(p.get('documentation', '') for _, _, p in rows)
+        if (key in keys or len(rows) != 2 or len(signatures) != 2 or not (note.text or '').strip()
+                or any(s != 'libraries' or g != note.get('group') for s, g, _ in rows)
+                or sha('\x1d'.join(signatures)) != note.get('fingerprint')
+                or sha('\n\n'.join(texts)) != note.get('englishSha256')):
+            raise ValueError(f'Unverified common description: {key}')
+        keys.add(key)
+    return keys
+
+
+def common_by_build(path, scope):
+    result = {}
+    if path is not None:
+        for r in xml_releases(path):
+            if r.attrib['scope'] != scope:
+                continue
+            key = tuple(r.attrib[k] for k in ('family', 'version', 'git', 'source', 'ft'))
+            if key in result:
+                raise ValueError(f'Duplicate common description build: {key}')
+            result[key] = r
+    return result
+
+
+def ap_report(sources_path, catalog_path, pdef_dir=None, common_path=None):
     registry = json.loads(sources_path.read_text(encoding='utf-8'))['releases']
     notes = notes_by_scope(catalog_path)
+    common = common_by_build(common_path, 'formal')
+    shared = {}
+    if common:
+        for r in xml_releases(catalog_path.with_name('official-first-batch.xml.gz')):
+            key = tuple(r.attrib[k] for k in ('family', 'version', 'gitSha', 'sourceSha256')) + ('',)
+            if key in common:
+                note_set = common.pop(key)
+                shared[key] = note_set, common_keys(note_set, records_by_key(r.find('paramfile')))
+        if common:
+            raise ValueError('Common descriptions lack a matching AP bundle')
     seen = set()
     results = []
     for source in registry:
@@ -74,18 +114,27 @@ def ap_report(sources_path, catalog_path, pdef_dir=None):
         parsed = stable_version(scope[1])
         if not parsed or parsed < AP_MINIMUM:
             continue
+        note_set, extra = shared.pop((*scope, source['gitSha'], source['sourceSha256'], ''), (None, set()))
+        if extra.intersection(note['parameter'] for note in notes[scope]):
+            raise ValueError(f'Duplicate common and single descriptions: {scope}')
         row = dict(family=scope[0], version=scope[1], commit=source['gitSha'],
-                   embedded_chinese_descriptions=len(notes[scope]), official_unique_keys=None,
+                   embedded_chinese_descriptions=len(notes[scope]) + len(extra),
+                   common_descriptions=len(extra), official_unique_keys=None,
                    source_checked=False, source_sha256=source['sourceSha256'])
         lookup = pdef_dir / f'{scope[0]}-{scope[1]}.xml' if pdef_dir else None
         if lookup and lookup.is_file():
-            summary = audit(lookup.read_bytes(), *scope, source, notes[scope])
+            raw = lookup.read_bytes()
+            summary = audit(raw, *scope, source, notes[scope])
+            if extra:
+                common_keys(note_set, records_by_key(ET.fromstring(raw)))
             row.update(official_unique_keys=summary['official_parameter_keys'],
-                       source_verified_chinese=summary['exact_descriptions'],
-                       source_not_localized=summary['not_localized'],
+                       source_verified_chinese=summary['exact_descriptions'] + len(extra),
+                       source_not_localized=summary['not_localized'] - len(extra),
                        source_conflicting_keys=summary['conflicting_record_keys'],
                        source_checked=True)
         results.append(row)
+    if shared:
+        raise ValueError('Common descriptions lack a matching registry entry')
     unknown_scopes = set(notes) - seen
     if unknown_scopes:
         raise ValueError(f'Descriptions lack a registered AP release: {sorted(unknown_scopes)}')
@@ -125,7 +174,8 @@ def px4_report(path):
                 official_package_denominator=None, excluded_catalog_versions=dict(excluded_versions))
 
 
-def simulator_report(path):
+def simulator_report(path, common_path=None):
+    common = common_by_build(common_path, 'simulator')
     results = []
     seen = set()
     for release in xml_releases(path):
@@ -138,7 +188,9 @@ def simulator_report(path):
             raise ValueError(f'Duplicate simulator build: {identity}')
         seen.add(identity)
         records = records_by_key(release.find('paramfile'))
-        covered = set()
+        shared = common.pop((family, version, commit, release.get('sourceSha256'), str(identity[2])), None)
+        covered = common_keys(shared, records) if shared is not None else set()
+        count = len(covered)
         for note in release.findall('parameterTranslations/translation'):
             key = note.attrib['parameter']
             original = equivalent_record(records.get(key, ()))
@@ -152,8 +204,10 @@ def simulator_report(path):
             covered.add(key)
         results.append(dict(family=family, version=version, commit=commit, firmware_type=identity[2],
                             embedded_unique_keys=len(records), chinese_descriptions=len(covered),
-                            untouched_keys=len(records)-len(covered),
+                            common_descriptions=count, untouched_keys=len(records)-len(covered),
                             ambiguous_keys=sum(equivalent_record(r) is None for r in records.values())))
+    if common:
+        raise ValueError('Common descriptions lack a matching simulator build')
     return results
 
 
@@ -162,11 +216,12 @@ def main():
     parser.add_argument('--ap-source-dir', type=Path,
                         help='Local registry-pinned complete PDEFs named FAMILY-VERSION.xml')
     args = parser.parse_args()
+    common = PARAMETERS / 'common-descriptions.zh-CN.xml'
     report = dict(
         ap=dict(registered_releases=ap_report(PARAMETERS / 'sources.json', PARAMETERS / 'zh-CN.xml',
-                                              args.ap_source_dir), total_official_build_denominator=None),
+                                              args.ap_source_dir, common), total_official_build_denominator=None),
         px4=px4_report(PARAMETERS / 'px4-sd-logging.zh-CN.xml.gz'),
-        mp_simulator=dict(embedded_builds=simulator_report(PARAMETERS / 'simulator-first-batch.xml'),
+        mp_simulator=dict(embedded_builds=simulator_report(PARAMETERS / 'simulator-first-batch.xml', common),
                           total_mp_published_build_denominator=None),
     )
     print(json.dumps(report, ensure_ascii=False, indent=2))

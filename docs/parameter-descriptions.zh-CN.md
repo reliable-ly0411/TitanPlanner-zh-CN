@@ -6,62 +6,64 @@
 
 | 当前范围 | 已登记来源 | 中文说明／可统计参数键 | 英文保留 |
 | --- | ---: | ---: | ---: |
-| ArduPilot 4.4 及以上正式 PDEF | 81 份完整原件 | 316,879／338,289 | 21,410 |
-| PX4 1.14 及以上正式默认主飞控 | 325 个板包 | 584,517／598,673 | 14,156 |
-| PX4 1.14 及以上正式非默认主飞控 | 136 个变体 | 213,959／228,025 | 14,066 |
-| 实际 ArduPilot 模拟固件 | 3 个固定构建的 9 份文档 | 47,489／51,596 | 4,107 |
+| ArduPilot 4.4 及以上正式 PDEF | 81 份完整原件 | 317,682／338,289 | 20,607 |
+| PX4 1.14 及以上正式默认主飞控 | 349 个板包 | 623,212／626,526 | 3,314 |
+| PX4 1.14 及以上正式非默认主飞控 | 149 个变体 | 241,566／244,138 | 2,572 |
+| 实际 ArduPilot 模拟固件 | 3 个固定构建的 9 份文档 | 47,702／51,596 | 3,894 |
 
-ArduPilot 正式版分母来自 81 份完整官方 PDEF。运行时内嵌摘录登记 316,884 个键，其中 316,879 个有中文；摘录外键继续走现有参数说明入口。模拟器按实际构建和文档计数，Heli 共用同一构建的 Copter 文档。PX4 另有 24 个默认包和 13 个正式变体缺与原映像声明 CRC 相符的完整参数元数据。两个 PX4 RC2、历史包及 AP_Periph 单列，当前 CubeNode 登记的 22 个字段均有中文说明。
+ArduPilot 正式版分母来自 81 份完整官方 PDEF。运行时内嵌摘录登记 317,687 个键，其中 317,682 个有中文；摘录外键继续走现有参数说明入口。模拟器按实际构建和文档计数，Heli 共用同一构建的 Copter 文档。PX4 当前清单的 24 个默认包和 13 个正式变体均已找回与原映像声明 CRC 相符的完整参数元数据。两个 PX4 RC2、历史包及 AP_Periph 单列，当前 CubeNode 登记的 22 个字段均有中文说明。
 
-当前 ArduPilot 目录覆盖 26,546 个不同的机型参数键，按固件版本展开为 367,263 条中文说明。下表列出的 4.4 及以上 34 个机型版本已译 144,792／156,073 条。完整的 81 份正式原件按上表统计。
+正式版仍有 15,575 个动态脚本参数、3,145 个同名参数和 1,887 个静态参数保留英文。可按原键查阅 [Lua 脚本中英对照](ardupilot-lua-reference.zh-CN.md) 和[电池监测同名定义对照](ardupilot-battery-reference.zh-CN.md)。两份对照表仅供查阅，未计入界面中文覆盖。
+
+ArduPilot 原目录按固件版本展开有 367,263 条中文说明，另有 803 条正式版同名共用说明。下表列出的 4.4 及以上 34 个机型版本已译 145,280／156,073 条。完整的 81 份正式原件按上表统计。
 
 | 固件 | 正式版本 | 官方不同参数键 | 已有中文说明 | 未覆盖 | OSD 字体已译／全部 |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Copter | 4.1.6 | 2,839 | 2,765 | 74 | 1 / 1 |
 | Copter | 4.2.4 | 2,974 | 2,904 | 70 | 1 / 1 |
 | Copter | 4.3.8 | 3,166 | 3,089 | 77 | 1 / 5 |
-| Copter | 4.4.4 | 3,485 | 3,398 | 87 | 1 / 5 |
-| Copter | 4.5.6 | 4,425 | 4,175 | 250 | 5 / 5 |
-| Copter | 4.5.7 | 4,426 | 4,232 | 194 | 5 / 5 |
-| Copter | 4.6.3 | 4,776 | 4,507 | 269 | 5 / 5 |
-| Copter | 4.7.0 | 5,688 | 5,171 | 517 | 5 / 5 |
-| Copter | 4.7.1 | 5,688 | 5,209 | 479 | 5 / 5 |
-| Copter | 4.7.2 | 5,688 | 5,209 | 479 | 5 / 5 |
-| Copter | 4.7.3 | 5,692 | 5,239 | 453 | 5 / 5 |
+| Copter | 4.4.4 | 3,485 | 3,421 | 64 | 1 / 5 |
+| Copter | 4.5.6 | 4,425 | 4,198 | 227 | 5 / 5 |
+| Copter | 4.5.7 | 4,426 | 4,255 | 171 | 5 / 5 |
+| Copter | 4.6.3 | 4,776 | 4,530 | 246 | 5 / 5 |
+| Copter | 4.7.0 | 5,688 | 5,210 | 478 | 5 / 5 |
+| Copter | 4.7.1 | 5,688 | 5,248 | 440 | 5 / 5 |
+| Copter | 4.7.2 | 5,688 | 5,248 | 440 | 5 / 5 |
+| Copter | 4.7.3 | 5,692 | 5,278 | 414 | 5 / 5 |
 | Plane／QuadPlane | 4.1.7 | 2,933 | 2,894 | 39 | 1 / 1 |
 | Plane／QuadPlane | 4.3.8 | 3,207 | 3,164 | 43 | 1 / 5 |
 | Plane／QuadPlane | 4.4.4 | 3,513 | 3,454 | 59 | 1 / 5 |
 | Plane／QuadPlane | 4.5.6 | 4,484 | 4,272 | 212 | 5 / 5 |
 | Plane／QuadPlane | 4.5.7 | 4,485 | 4,320 | 165 | 5 / 5 |
 | Plane／QuadPlane | 4.6.3 | 4,851 | 4,610 | 241 | 5 / 5 |
-| Plane／QuadPlane | 4.7.0 | 5,722 | 5,243 | 479 | 5 / 5 |
-| Plane／QuadPlane | 4.7.1 | 5,722 | 5,294 | 428 | 5 / 5 |
-| Plane／QuadPlane | 4.7.2 | 5,722 | 5,297 | 425 | 5 / 5 |
-| Plane／QuadPlane | 4.7.3 | 5,726 | 5,300 | 426 | 5 / 5 |
+| Plane／QuadPlane | 4.7.0 | 5,722 | 5,259 | 463 | 5 / 5 |
+| Plane／QuadPlane | 4.7.1 | 5,722 | 5,310 | 412 | 5 / 5 |
+| Plane／QuadPlane | 4.7.2 | 5,722 | 5,313 | 409 | 5 / 5 |
+| Plane／QuadPlane | 4.7.3 | 5,726 | 5,316 | 410 | 5 / 5 |
 | Rover | 4.1.5 | 2,650 | 2,609 | 41 | 1 / 1 |
 | Rover | 4.2.3 | 2,749 | 2,707 | 42 | 1 / 1 |
 | Rover | 4.4.0 | 3,275 | 3,217 | 58 | 1 / 5 |
 | Rover | 4.5.6 | 4,208 | 3,991 | 217 | 1 / 5 |
 | Rover | 4.5.7 | 4,209 | 4,047 | 162 | 5 / 5 |
 | Rover | 4.6.3 | 4,559 | 4,323 | 236 | 5 / 5 |
-| Rover | 4.7.0 | 5,442 | 4,950 | 492 | 1 / 5 |
-| Rover | 4.7.2 | 5,442 | 5,017 | 425 | 0 / 5 |
-| Rover | 4.7.3 | 5,446 | 5,020 | 426 | 5 / 5 |
+| Rover | 4.7.0 | 5,442 | 4,966 | 476 | 1 / 5 |
+| Rover | 4.7.2 | 5,442 | 5,033 | 409 | 0 / 5 |
+| Rover | 4.7.3 | 5,446 | 5,036 | 410 | 5 / 5 |
 | Sub | 4.0.3 | 1,355 | 1,307 | 48 | 0 / 0 |
 | Sub | 4.1.2 | 1,686 | 1,662 | 24 | 0 / 0 |
-| Sub | 4.7.0 | 5,369 | 4,892 | 477 | 5 / 5 |
-| Sub | 4.7.1 | 5,369 | 4,919 | 450 | 5 / 5 |
-| Sub | 4.7.2 | 5,369 | 4,919 | 450 | 5 / 5 |
-| Sub | 4.7.3 | 5,373 | 4,947 | 426 | 5 / 5 |
+| Sub | 4.7.0 | 5,369 | 4,908 | 461 | 5 / 5 |
+| Sub | 4.7.1 | 5,369 | 4,935 | 434 | 5 / 5 |
+| Sub | 4.7.2 | 5,369 | 4,935 | 434 | 5 / 5 |
+| Sub | 4.7.3 | 5,373 | 4,963 | 410 | 5 / 5 |
 | Tracker | 4.5.6 | 2,431 | 2,241 | 190 | 0 / 0 |
 | Tracker | 4.5.7 | 2,432 | 2,268 | 164 | 0 / 0 |
 | Tracker | 4.6.3 | 2,728 | 2,496 | 232 | 0 / 0 |
-| Tracker | 4.7.0 | 3,582 | 3,117 | 465 | 0 / 0 |
-| Tracker | 4.7.1 | 3,582 | 3,166 | 416 | 0 / 0 |
-| Tracker | 4.7.2 | 3,582 | 3,166 | 416 | 0 / 0 |
-| Tracker | 4.7.3 | 3,582 | 3,166 | 416 | 0 / 0 |
+| Tracker | 4.7.0 | 3,582 | 3,133 | 449 | 0 / 0 |
+| Tracker | 4.7.1 | 3,582 | 3,182 | 400 | 0 / 0 |
+| Tracker | 4.7.2 | 3,582 | 3,182 | 400 | 0 / 0 |
+| Tracker | 4.7.3 | 3,582 | 3,182 | 400 | 0 / 0 |
 
-每行的分母是该版完整官方参数文件（PDEF）中不同的参数键数，同一键在不同版本分别计数。重名或字段冲突的键计入分母，只有与唯一原记录完全匹配的中文说明才计入已译。实际机体的参数数量取决于固件构建和硬件配置。文件地址、发布标签、源码提交和完整 SHA-256 见[来源登记](../localization/parameters/sources.json)。
+每行的分母是该版完整官方参数文件（PDEF）中不同的参数键数，同一键在不同版本分别计数。同名键只计一次。若同一库组恰有两份不同定义，且已核实说明正文一致或仅相差句末标点，则在构建、来源、两份完整记录指纹和英文摘要都匹配时附加共用说明。仍显示原有冲突提示和各自的原始字段。实际机体的参数数量取决于固件构建和硬件配置。文件地址、发布标签、源码提交和完整 SHA-256 见[来源登记](../localization/parameters/sources.json)。
 
 
 Rover、Sub 和 Tracker 4.7.2 共复用 2,262 条说明。来源文件内的标签和完整提交与上游标签、各自的官方 SITL 构建记录一致。只复用同机型中原键、英文和完整记录指纹一致的已有译文。同名多定义的键和其余未审阅的键保留英文。
@@ -131,7 +133,7 @@ Plane／QuadPlane 4.7.3 的正式 PDEF 补入 21 条 GPS 说明，包括接收�
 
 此次由 30 份固定正式 PDEF 新增 47,016 条说明。该范围有 131,970 个唯一键，其中 124,079 条已有中文。在同一分区与参数组内、完整字段一致的重复定义新增 895 条说明，按键只计一次。另有六份恢复的 Sub 与 Tracker 完整 PDEF 新增 928 条说明，其中 220 条也符合上述重复定义条件。36 份已纳入本阶段统计的完整原件合计 155,036 个唯一键，已有 144,890 条中文说明。分组或字段冲突、动态 Lua 和已确认原文冲突的说明保留英文；另有登记版本仅保留官方摘录。
 
-现行范围的 81 份正式 PDEF 原件均已找齐。接入最后 45 份恢复原件新增 134,936 条说明，现行完整原件合计 338,289 个版本目标，已有 316,879 条中文说明。核心回归复核了五处正文与该版本实现冲突，Sub 4.7.3 的 `RCMAP_FORWARD` 和 `RCMAP_LATERAL`、Plane 4.7.3 的 `TECS_HDEM_TCONST`、Plane 4.4.4 的 `TKOFF_LVL_ALT`、Rover 4.7.3 的 `FS_GCS_ENABLE` 均保留英文。无译文、同名但字段或分组冲突以及范围外的项目保留英文。
+现行范围的 81 份正式 PDEF 原件均已找齐。接入最后 45 份恢复原件新增 134,936 条说明，现行完整原件合计 338,289 个版本目标，已有 317,682 条中文说明。核心回归复核了五处正文与该版本实现冲突，Sub 4.7.3 的 `RCMAP_FORWARD` 和 `RCMAP_LATERAL`、Plane 4.7.3 的 `TECS_HDEM_TCONST`、Plane 4.4.4 的 `TKOFF_LVL_ALT`、Rover 4.7.3 的 `FS_GCS_ENABLE` 均保留英文。无译文、同名但字段或分组冲突以及范围外的项目保留英文。
 
 Plane 4.6.0 补齐 `BATT_ESC_MASK` 的电调监测说明，沿用同机型审译并保留原 32 个位标签。[固定源码](https://github.com/ArduPilot/ardupilot/blob/9cc2b9d59a54868be94e53bd45fc4279e33f6b9f/libraries/AP_BattMonitor/AP_BattMonitor_ESC.cpp#L44-L85)
 
@@ -177,7 +179,7 @@ Copter、Plane 和 Rover 的 34 个正式版本目标补齐了 `AFS_GCS_TIMEOUT`
 
 Windows Stable/Beta 的 ArduPilot 4.7.3 使用已发布模拟器构建 `7881f752`。Windows 和 Linux 的 4.8.0-dev 分别匹配 `fe7540b4`、`373b86e8`。每个构建的参数文档由对应提交的原版生成器和校验过的输入生成，分别保留 Copter、Plane 和 Rover 的完整记录。Heli 使用其构建对应的 Copter 共用文档。主组件报告的版本类型和构建指纹须同时匹配，方可读取本地资源。[Windows Stable/Beta 源码](https://github.com/ArduPilot/ardupilot/tree/7881f7523ec89641bd8b12da40573f7bf38ea9d1) · [Windows Dev 源码](https://github.com/ArduPilot/ardupilot/tree/fe7540b4117ba6d4a7e56a2fa1969888643f27c3) · [Linux Dev 源码](https://github.com/ArduPilot/ardupilot/tree/373b86e8b5bf4c7ea267c0d54dd0e1f74544a50a)
 
-九份原文档共含 53,549 条原始记录，按构建、机型与原键计为 51,596 项。已复用 41,274 条同机型完整记录和 88 条机型间完全相同的库记录。另有 152 条的中文说明与已审记录一致，只复制说明文字，继续使用目标版本自己的范围、选项、重启标记和完整记录指纹。另有 1,980 条按人工审定的措辞与目标指纹登记。另补齐 810 条模拟惯导温漂系数。固定实现区分 IMU 实例、轴向和多项式阶次，原英文照常显示。 依据固定实现核清 18 组电池、罗盘、串口、温度日志和低油门判定说明，新增 127 条。同批剩余原文清单中又完成 246 组、2,187 条分构建说明。第 4 和第 5 个 IMU、第二个 GPS 和空速传感器的编号按各自固定实现核对。字段变化或旧译有分歧的 442 条说明也已按目标记录逐项核对。固定源码明确地面站失联按 FS_GCS_TIMEOUT 计时，飞行模式开关按实际有效 PWM 分档。同组、完整字段一致的重复定义又新增 429 条，按键只计一次。模拟器目录共 47,489 条中文说明。其余 4,107 个键为动态 Lua 实例、字段或分组冲突的同名定义，以及 7 组、19 条原文与实现有冲突或缺少完整条件的说明。有分组或字段冲突的定义、未审核的动态脚本文档及仍需复核的记录沿用英文。固定模拟器目录作为单独资源保留每文档现有限制，未登记的身份仍沿用原说明入口。[模拟器资源](../localization/parameters/simulator-first-batch.xml) · [生成脚本](../scripts/localization/build_simulator_parameter_catalog.py)
+九份原文档共含 53,549 条原始记录，按构建、机型与原键计为 51,596 项。已复用 41,274 条同机型完整记录和 88 条机型间完全相同的库记录。另有 152 条的中文说明与已审记录一致，只复制说明文字，继续使用目标版本自己的范围、选项、重启标记和完整记录指纹。另有 1,980 条按人工审定的措辞与目标指纹登记。另补齐 810 条模拟惯导温漂系数。固定实现区分 IMU 实例、轴向和多项式阶次，原英文照常显示。 依据固定实现核清 18 组电池、罗盘、串口、温度日志和低油门判定说明，新增 127 条。同批剩余原文清单中又完成 246 组、2,187 条分构建说明。第 4 和第 5 个 IMU、第二个 GPS 和空速传感器的编号按各自固定实现核对。字段变化或旧译有分歧的 442 条说明也已按目标记录逐项核对。固定源码明确地面站失联按 FS_GCS_TIMEOUT 计时，飞行模式开关按实际有效 PWM 分档。同组、完整字段一致的重复定义又新增 429 条，按键只计一次。加上 213 条同名共用说明，模拟器共 47,702 条中文说明。其余 3,894 个键包括 2,852 个动态 Lua 实例、1,023 个同名定义以及 19 个静态参数。固定模拟器目录作为单独资源保留每文档现有限制，未登记的身份仍沿用原说明入口。[模拟器资源](../localization/parameters/simulator-first-batch.xml) · [生成脚本](../scripts/localization/build_simulator_parameter_catalog.py)
 
 ### PX4 分版参数说明
 
@@ -189,21 +191,25 @@ Windows Stable/Beta 的 ArduPilot 4.7.3 使用已发布模拟器构建 `7881f752
 | 1.11.0–1.11.3 | FMUv6X | 主飞控 AUTOPILOT_VERSION（148）完整线上身份 |
 | 1.12.1–1.12.3 | FMUv6X | 旧版 COMPONENT_INFORMATION（395） |
 | 1.13.0–1.13.3 | FMUv6X | COMPONENT_METADATA（397） |
-| 1.15.0 | FMUv5、FMUv5X、FMUv6C、FMUv6U、FMUv6X、FMUv6XRT、Cube Orange、Cube Orange+、Cube Yellow、ARK FMUv6X、CUAV Nora、CUAV X7 Pro、Holybro Kakute H7 Mini、H7 v2、Holybro Durandal、Matek H743、H743 Mini、H743 Slim、Holybro Pix32 v5、ARK Pi6X、ModalAI Flight Core v1、ModalAI Flight Core v2、mRo X21、mRo X21-777、mRo Pixracer Pro、mRo Ctrl Zero Classic、F7、F7 OEM、H7、H7 OEM、NXP FMUK66-E、NXP FMUK66-V3、FMUv3、FMUv4、FMUv4Pro、SIYI N7、SmartAP AirLink、AV X-v1、SPRacing H7 Extreme、ThePeach K1、ThePeach R1、UVify Core | COMPONENT_METADATA（397） |
-| 1.16.0、1.16.2 | FMUv5、FMUv5X、FMUv6C、FMUv6U、FMUv6X、FMUv6XRT、Cube Orange、Cube Orange+、Cube Yellow、ARK FMUv6X、CUAV Nora、CUAV X7 Pro、CUAV 7-Nano、Holybro Kakute H7、H7 Mini、H7 v2、H7 Wing、Holybro Durandal、Matek H743、H743 Mini、H743 Slim、Auterion FMUv6S、Holybro Pix32 v5、MicoAir H743 AIO、MicoAir H743 V2、MicoAir H743、HKUST NXT v1、HKUST NXT Dual、ARK FPV、ARK Pi6X、ModalAI Flight Core v1、ModalAI Flight Core v2、Corvon 743v1、X-MAV AP-H743 V2、mRo X21、mRo X21-777、mRo Pixracer Pro、mRo Ctrl Zero Classic、F7、F7 OEM、H7、H7 OEM、3DR Ctrl Zero H7 OEM Rev G、NXP FMUK66-E、NXP FMUK66-V3、NXP Tropic Community、FMUv3、FMUv4、FMUv4Pro、AirMind MindPX v2、SIYI N7、SmartAP AirLink、ATL Mantis Edu、AV X-v1、SPRacing H7 Extreme、ThePeach K1、ThePeach R1、UVify Core、ZeroOne X6 | COMPONENT_METADATA（397） |
+| 1.15.0 | FMUv5、FMUv5X、FMUv6C、FMUv6U、FMUv6X、FMUv6XRT、Cube Orange、Cube Orange+、Cube Yellow、ARK FMUv6X、CUAV Nora、CUAV X7 Pro、Holybro Kakute H7 Mini、H7 v2、Holybro Durandal、Matek H743、H743 Mini、H743 Slim、Holybro Pix32 v5、ARK Pi6X、ModalAI Flight Core v1、ModalAI Flight Core v2、mRo X21、mRo X21-777、mRo Pixracer Pro、mRo Ctrl Zero Classic、F7、F7 OEM、H7、H7 OEM、NXP FMUK66-E、NXP FMUK66-V3、FMUv3、FMUv4、FMUv4Pro、SIYI N7、SmartAP AirLink、AV X-v1、SPRacing H7 Extreme、ThePeach K1、ThePeach R1、UVify Core、Raspberry Pi Pico、Omnibus F4SD、Flywoo GN-F405、Holybro Kakute F7、Diatone Mamba F405 MK2、FMUv2、Bitcraze Crazyflie、Crazyflie 2.1 | COMPONENT_METADATA（397） |
+| 1.16.0、1.16.2 | FMUv5、FMUv5X、FMUv6C、FMUv6U、FMUv6X、FMUv6XRT、Cube Orange、Cube Orange+、Cube Yellow、ARK FMUv6X、CUAV Nora、CUAV X7 Pro、CUAV 7-Nano、Holybro Kakute H7、H7 Mini、H7 v2、H7 Wing、Holybro Durandal、Matek H743、H743 Mini、H743 Slim、Auterion FMUv6S、Holybro Pix32 v5、MicoAir H743 AIO、MicoAir H743 V2、MicoAir H743、HKUST NXT v1、HKUST NXT Dual、ARK FPV、ARK Pi6X、ModalAI Flight Core v1、ModalAI Flight Core v2、Corvon 743v1、X-MAV AP-H743 V2、mRo X21、mRo X21-777、mRo Pixracer Pro、mRo Ctrl Zero Classic、F7、F7 OEM、H7、H7 OEM、3DR Ctrl Zero H7 OEM Rev G、NXP FMUK66-E、NXP FMUK66-V3、NXP Tropic Community、FMUv3、FMUv4、FMUv4Pro、AirMind MindPX v2、SIYI N7、SmartAP AirLink、ATL Mantis Edu、AV X-v1、SPRacing H7 Extreme、ThePeach K1、ThePeach R1、UVify Core、ZeroOne X6、Raspberry Pi Pico、Omnibus F4SD、Flywoo GN-F405、Holybro Kakute F7、Diatone Mamba F405 MK2、FMUv2、Bitcraze Crazyflie、Crazyflie 2.1 | COMPONENT_METADATA（397） |
 | 1.17.0 | FMUv5、FMUv5X、FMUv6C、FMUv6U、FMUv6X、FMUv6XRT、Cube Orange、Cube Orange+、Cube Yellow、ARK FMUv6X、CUAV FMUv6X、Auterion FMUv6X、CUAV Nora、CUAV X7 Pro、CUAV 7-Nano、Holybro Kakute H7、H7 Mini、H7 v2、H7 Wing、H7 Dual IMU、Holybro Durandal、Matek H743、H743 Mini、H743 Slim、Auterion FMUv6S、Holybro Pix32 v5、MicoAir H743 AIO、MicoAir H743 V2、MicoAir H743、CUAV X25 Evo、HKUST NXT v1、HKUST NXT Dual、ARK FPV、ARK Pi6X、ModalAI Flight Core v1、ModalAI Flight Core v2、Corvon 743v1、NarinFC H7、X-MAV AP-H743 V2、mRo X21、mRo X21-777、mRo Pixracer Pro、mRo Ctrl Zero Classic、F7、F7 OEM、H7、H7 OEM、3DR Ctrl Zero H7 OEM Rev G、NXP FMUK66-E、NXP FMUK66-V3、NXP MR-Tropic、NXP Tropic Community、FMUv3、FMUv4、FMUv4Pro、AirMind MindPX v2、SIYI N7、SmartAP AirLink、Accton Godwit GA1、ATL Mantis Edu、AV X-v1、RadioLink PIX6、SPRacing H7 Extreme、ThePeach K1、ThePeach R1、UVify Core、XC-Fly XC-SLAM、XC-Fly XC-Slim、ZeroOne X6、Raspberry Pi Pico、Omnibus F4SD、Flywoo GN-F405、Holybro Kakute F7、Diatone Mamba F405 MK2、FMUv2、Bitcraze Crazyflie、Crazyflie 2.1 | COMPONENT_METADATA（397） |
 | 1.18.0 | FMUv6C、FMUv6U、FMUv6X、FMUv6XRT、FMUv5、FMUv5X、Cube Orange、Cube Orange+、Cube Yellow、ARK FMUv6X、CUAV FMUv6X、Auterion FMUv6X、CUAV Nora、CUAV X7 Pro、CUAV 7-Nano、Holybro Kakute H7、H7 Mini、H7 v2、H7 Wing、H7 Dual IMU、Holybro Durandal、Matek H743、H743 Mini、H743 Slim、Auterion FMUv6S、ARK FMUv6S、Holybro Pix32 v5、MicoAir H743 AIO、MicoAir H743 LITE、MicoAir H743 V2、MicoAir H743、CUAV X25 Evo、X25 Mega、X25 Super、HKUST NXT v1、HKUST NXT Dual、ARK FPV、ARK Pi6X、ModalAI Flight Core v1、ModalAI Flight Core v2、Corvon 743v1、743v2、V5、GearUp AirBrainH743、NarinFC H7、X-MAV AP-H743 V2、X-MAV AP-H743 R1、mRo X21、mRo X21-777、mRo Pixracer Pro、mRo Ctrl Zero Classic、F7、F7 OEM、H7、H7 OEM、3DR Ctrl Zero H7 OEM Rev G、NXP FMUK66-E、NXP FMUK66-V3、NXP MR-Tropic、NXP Tropic Community、FMUv3、FMUv4、FMUv4Pro、AirMind MindPX v2、SIYI N7、SmartAP AirLink、3DR Ctrl N1、Accton Godwit GA1、Aedrox H7、ATL Mantis Edu、AV X-v1、CBUnmanned H753 SOM、RadioLink PIX6、SAAM SAAMPIX v1.1、SPRacing H7 Extreme、SVehicle E2、ThePeach K1、ThePeach R1、UVify Core、ZeroOne X6、Raspberry Pi Pico、Omnibus F4SD、Flywoo GN-F405、Holybro Kakute F7、Diatone Mamba F405 MK2、FMUv2、Bitcraze Crazyflie、Crazyflie 2.1 | COMPONENT_METADATA（397） |
 | 1.16.1-rc2 | FMUv6C、FMUv6X | COMPONENT_METADATA（397），按实际 RC2 版本码匹配 |
 
 官方 1.16.1 发布页上的这两个附件使用内嵌 RC2 标识，实际版本码为 `0x011001c0`。正式版码 `0x011001ff` 无法匹配这两个 RC2 目录。组件身份来自已收到的帧。PX4 1.12 系列使用旧报文时也沿用相同的板卡与 CRC 匹配条件。13 个已登记的旧版默认板包采用 AUTOPILOT_VERSION 的版本码、八个原始构建字节、厂商、产品与线上板号匹配。说明来自官方附件内的原始参数 XML。同板型的已查发布变体可能缺少某些键，已对照的同名记录字段均一致。其他构建、板型和未登记键继续使用英文。[PX4 1.12.3](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.12.3) · [PX4 1.15.0](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.15.0) · [PX4 1.16.1](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.16.1)
 
-说明已覆盖部分日志、状态、电池、通信、传感器、遥控、估计器和接口设置。同键同原文在语境一致时可以复用中文，每个目标继续保留自己的完整记录指纹与原始字段。470 个采用组件元数据的板包共有 842,561 个展开参数，13 个旧版默认板包共有 16,390 个，译文范围以[完整分版审计源（gzip）](../localization/parameters/px4-sd-logging.zh-CN.xml.gz)为准。从仓库根目录运行 `gzip -dc localization/parameters/px4-sd-logging.zh-CN.xml.gz` 可读出原 XML。更新说明后可通过 `python scripts/localization/build_parameter_catalog.py --pack-px4-audit 已更新的.xml` 按原字节打包。
+说明已覆盖部分日志、状态、电池、通信、传感器、遥控、估计器和接口设置。同键同原文在语境一致时可以复用中文，每个目标继续保留自己的完整记录指纹与原始字段。507 个采用组件元数据的板包共有 886,527 个展开参数，13 个旧版默认板包共有 16,390 个，译文范围以[完整分版审计源（gzip）](../localization/parameters/px4-sd-logging.zh-CN.xml.gz)为准。从仓库根目录运行 `gzip -dc localization/parameters/px4-sd-logging.zh-CN.xml.gz` 可读出原 XML。更新说明后可通过 `python scripts/localization/build_parameter_catalog.py --pack-px4-audit 已更新的.xml` 按原字节打包。
 
 [1.17.0](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/.github/workflows/build_all_targets.yml#L254) 和 [1.18.0](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/.github/workflows/build_all_targets.yml#L296) 的发布流程按版本归档元数据。可从 `https://px4-travis.s3.amazonaws.com/Firmware/{tag}/{target}/parameters.json.xz` 取对应原件，先核对压缩字节的 CRC 与板包组件清单声明，再核对解压后元数据的 SHA-256 和每条完整记录指纹。运行时仍以组件清单 CRC 区分板包。
 
-本次补登记的 16 个默认包提供 4,866／18,464 条中文说明，14 个变体提供 5,012／18,821 条。新增内容覆盖日志、系统信息、传感器、串口和遥测等普通显示项。其余 27,407 条保留原显示路径。表中的英文保留数包含这些未纳入项。
+1.17.0 和 1.18.0 的上述 30 个归档板包共有 37,285 条参数，首批翻译 9,878 条，本次增加 25,030 条。其余 2,377 条继续显示原文。
 
-PX4 1.14 及以上已登记 325 个正式默认板包，598,673 个版本参数中有 584,517 条中文说明。两个 1.16.1-rc2 默认板包另计，4,019 个参数中有 4,015 条中文说明。Cube Orange 使用线上板号 `4118`（`0x1016`），Cube Orange+ 使用 `4184`（`0x1058`）。两者的封包板号分别为 `140` 和 `1063`。PX4 1.18.0 的两个默认包所含参数元数据逐字节一致，Cube Orange+ 复用 1,879 条已审说明并保留两条英文。ARK 和 CUAV 的 FMUv6X 默认包共复用 3,693 条已审说明。28 条的串口选项按各板原件保留。登记适用于表中各官方默认板包的精确构建和组件清单 CRC。
+另补入 1.15.0 的 11 个正式板包及 1.16.0、1.16.2 各 13 个正式板包，新增 41,272／43,966 条中文说明。1.15.0 使用同提交的 1.15.0-rc2 归档，Flywoo 的归档目录带有 dirty 后缀。1.16.0 和 1.16.2 使用 1.16.2 同板归档。仅在压缩参数文件 CRC 与正式包组件清单相符、配套 XML 与映像内 XML 的 SHA-256 相同后复用资料。每个正式板包仍按自己的版本、构建、线上身份和组件清单 CRC 识别。归档目录名不参与运行时识别。
+
+当前正式包共有 5,886 条未附中文，其中 5,615 条未纳入本次普通显示范围，253 条外设说明与单位冲突，18 条测试字段只有键名。板包登记数不代表说明已全译。
+
+PX4 1.14 及以上已登记 349 个正式默认板包，626,526 个版本参数中有 623,212 条中文说明。两个 1.16.1-rc2 默认板包另计，4,019 个参数中有 4,015 条中文说明。Cube Orange 使用线上板号 `4118`（`0x1016`），Cube Orange+ 使用 `4184`（`0x1058`）。两者的封包板号分别为 `140` 和 `1063`。PX4 1.18.0 的两个默认包所含参数元数据逐字节一致，Cube Orange+ 复用 1,879 条已审说明并保留两条英文。ARK 和 CUAV 的 FMUv6X 默认包共复用 3,693 条已审说明。28 条的串口选项按各板原件保留。登记适用于表中各官方默认板包的精确构建和组件清单 CRC。
 
 PX4 1.18.0 Auterion FMUv6X 的官方默认包通过 `AUTOPILOT_VERSION` 报告厂商号 `0`、产品号和线上板号 `53`，组件 CRC 为 `0x8ea11289`。首次登记时复用 1,843 条完整记录一致的中文说明。[固定板卡配置](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/boards/auterion/fmu-v6x/src/board_config.h#L478-L480)
 
@@ -229,7 +235,7 @@ PX4 1.15.0 至 1.18.0 的 231 个正式包新增 233 条中文说明，覆盖 PC
 
 88 个正式板包新增 161 条载具参数中文说明。核对固定版本的 UUV 姿态和坐标系选项，以及差速和麦克纳姆轮车辆的偏航前馈单位与旧参数引用。各板包按完整原始记录匹配。[UUV 固定实现](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/modules/uuv_pos_control/uuv_pos_control.cpp) · [Rover 固定实现](https://github.com/PX4/PX4-Autopilot/blob/54f0455ffcd755534539a7cf33a09a20bf71d29d/src/lib/rover_control/RoverControl.cpp)
 
-冻结的 222 个非默认发布列项中，已登记 136 个正式通用主飞控变体。这组变体共有 228,025 条版本参数，其中 213,959 条有中文说明。此次覆盖机型用途、串口或总线配套及普通板级变体，按实际组件清单 CRC 与各自正式源码匹配。另有 13 项缺对应 CRC 的完整外部参数原件、1 项实际是 dirty、49 项开发或测量构建、8 项外设和 15 项专用变体，分别留档。正式默认主飞控 325 包按原口径汇总。
+冻结的 222 个非默认发布列项中，已登记 149 个正式通用主飞控变体。这组变体共有 244,138 条版本参数，其中 241,566 条有中文说明。此次覆盖机型用途、串口或总线配套及普通板级变体，按实际组件清单 CRC 与各自正式源码匹配。另有 1 项实际是 dirty、49 项开发或测量构建、8 项外设和 15 项专用变体，分别留档。正式默认主飞控 349 包按原口径汇总。
 
 FMUv6X Multicopter 的 1.16.0、1.16.2、1.17.0 和 1.18.0 四个官方变体单列。四个变体提供 7,020／7,032 条中文说明，按各自组件清单 CRC 匹配。默认包仍按其各自的 CRC 显示。[PX4 1.18.0 发布页](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.18.0)
 
@@ -281,7 +287,7 @@ ARK FMUv6X 的四个正式默认包和 PX4 1.17.0 的 CUAV、Auterion FMUv6X 默
 
 PX4 1.15.0 Cube Orange+ 与相同版本的 Cube Orange 共用 1,960 条中文说明。Cube Yellow 1.16.0 和 1.16.2 共用 2,095 条说明，分别匹配各自的实际构建。Cube Yellow 的封包板号为 120，线上板号为 4114。Cube Yellow 1.15.0、1.17.0、1.18.0 另有 6,106／6,124 条中文说明，按各自的版本、构建和组件 CRC 匹配。
 
-参数说明审计 XML 为每个板包保留完整记录。PX4 内嵌资源在构建时移除标签之间的排版空白，内容及顺序完全相同的整套说明共用一份，不同集合也可共享内容完全一致的单条记录。集合校验仍使用完整记录及原顺序。版本、构建、线上板号、组件 CRC 和来源按各板包分别读取。仅内嵌 PX4 目录的 XML 字符上限为 33 Mi，外部 XML 仍为 24 Mi。
+参数说明审计 XML 为每个板包保留完整记录。PX4 内嵌资源在构建时移除标签之间的排版空白，内容及顺序完全相同的整套说明共用一份，不同集合也可共享内容完全一致的单条记录。集合校验仍使用完整记录及原顺序。版本、构建、线上板号、组件 CRC 和来源按各板包分别读取。内嵌 PX4 目录按 CRLF 换行测得 35,948,934 个 UTF-16 代码单元，专用上限为 35 Mi，外部 XML 仍为 24 Mi。
 
 ### ArduPilot 直升机共用说明
 
@@ -852,7 +858,7 @@ Copter 和 Plane 的 4.7.2、4.7.3 正式版均有各自的固定来源。两版
 ## 已知盲点与后续阶段
 
 - 官方最新文档来自开发源码，版本目录有空档；正式发布服务器的 `__METADATA__` 也是另一来源。本轮已加入按实际版本固定并经过文档版本/构建验证的备用来源，仍不接受移动 stable 别名。
-- 官方 XML 本身可包含同名不同后端/机架定义。实测最新 Copter 的 `ATC_RAT_RLL_P` 有不同范围，部分 `BATT2_*` 有不同解释；原索引取第一条。新显示层保留冲突文本/范围并标示冲突，暂停这类中文，不据此改写原编辑器的限制。
+- 官方 XML 本身可包含同名不同后端/机架定义。实测最新 Copter 的 `ATC_RAT_RLL_P` 有不同范围，部分 `BATT2_*` 有不同解释；原索引取第一条。新显示层保留冲突文本/范围并标示冲突，仅在满足上述共用说明条件时附加中文，不据此改写原编辑器的限制。
 - 同名枚举跨固件含义不同，例如 `FS_GCS_ENABLE=1` 在 Copter、Rover、Sub 并不等价。Rover 4.6.3 提供导航、四屏 OSD 和遥测说明。未覆盖的参数沿用英文。Sub 的中文说明覆盖上表所列的 4.7.1。Blimp、AP_Periph、旧 Heli、开发/定制固件、Lua 动态参数、外围组件与编译裁剪均未承诺完整覆盖。
 - 实际参数列表仍以飞控收到的数据为准，不把元数据全集作为当前硬件的可写参数列表。板型引脚、可选驱动/后端、启用后才出现的参数，需要实际构建及设备上下文。
 - 中文说明层与原控件/数值校验层分开。本批不统一基本/扩展调参页或位掩码编辑窗的翻译，也不修正原共享元数据缓存与约束匹配。普通编辑器的整数枚举 API 还会忽略小数枚举；新说明显示保留原小数字符串，不改变原编辑行为。
