@@ -44,6 +44,9 @@ namespace MissionPlanner
         // Only these source-verified display rules have also been reviewed for voice.
         private static readonly HashSet<string> ReviewedDisplaySpeechKeys = new HashSet<string>(StringComparer.Ordinal)
         {
+            "MS4525[0]: no sensor found",
+            "Airspeed 1 init failed",
+            "Airspeed 1 not initalized, cannot cal",
             "GCS Failsafe",
             "GCS Failsafe On: ACRO",
             "GCS Failsafe On: AUTO",

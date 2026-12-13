@@ -88,6 +88,12 @@ namespace MissionPlanner
             if (severity == Px4SpeechCritical && raw == (legacy ? Px4LegacyAirspeedTooHigh : Px4AirspeedTooHigh))
                 return ReviewedLiteral(raw);
 
+            // Commander airspeed_calibration.cpp, PX4 v1.16.0 (6ea3539157).
+            if (tag == 0x011000 && vehicle == MAVLink.MAV_TYPE.FIXED_WING && severity == Px4SpeechCritical &&
+                (raw == "[cal] Ensure sensor is not measuring wind" ||
+                 raw == "[cal] Blow into front of pitot without touching"))
+                return ReviewedLiteral(raw);
+
             foreach (var rule in Px4AirspeedText)
                 if (rule.Severity == severity && rule.Raw == raw)
                     return ReviewedLiteral(raw);

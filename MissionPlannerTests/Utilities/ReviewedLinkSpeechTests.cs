@@ -40,6 +40,87 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void Px416AirspeedVoiceRequiresVerifiedPlaneAndCompleteCriticalPrompts()
+        {
+            WithSpeech(_ =>
+            {
+                var speaker = new CaptionSpeaker();
+                MAVLinkInterface.Speech = speaker;
+                const string wind = "[cal] Ensure sensor is not measuring wind";
+                const string pitot = "[cal] Blow into front of pitot without touching";
+                var hash = new byte[] { 0, 0, 0, 0x57, 0x91, 0x53, 0xa3, 0x6e };
+                using (var plane = new Replay())
+                {
+                    plane.ProveVersion(MAV_TYPE.FIXED_WING, 0x011000ffu, MAV_AUTOPILOT.PX4, hash);
+                    plane.Status(wind, MAV_SEVERITY.CRITICAL, id: 1);
+                    plane.Status(pitot, MAV_SEVERITY.CRITICAL, id: 2);
+                    plane.Status(wind, MAV_SEVERITY.ERROR, id: 3);
+                    plane.Status(pitot + "!", MAV_SEVERITY.CRITICAL, id: 4);
+                }
+                using (var copter = new Replay())
+                {
+                    copter.ProveVersion(MAV_TYPE.QUADROTOR, 0x011000ffu, MAV_AUTOPILOT.PX4, hash);
+                    copter.Status(pitot, MAV_SEVERITY.CRITICAL, id: 1);
+                }
+                using (var unknown = new Replay())
+                {
+                    hash[7]++;
+                    unknown.ProveVersion(MAV_TYPE.FIXED_WING, 0x011000ffu, MAV_AUTOPILOT.PX4, hash);
+                    unknown.Status(wind, MAV_SEVERITY.CRITICAL, id: 1);
+                }
+                CollectionAssert.AreEqual(new[] {
+                    "空速校准，请确保传感器未测到气流。", "空速校准，请向空速管前端吹气，不要触碰空速管。",
+                    wind, pitot + "!", pitot, wind
+                }, speaker.Accepted);
+                CollectionAssert.AreEqual(new[] {
+                    "[cal] 请确保传感器未测到气流", "[cal] 请向空速管前端吹气，不要触碰空速管"
+                }, speaker.Captions);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void PlaneAirspeedErrorsKeepExactBuildNumberSpellingAndThreshold()
+        {
+            WithSpeech(_ =>
+            {
+                var speaker = new CaptionSpeaker();
+                MAVLinkInterface.Speech = speaker;
+                const string missing = "MS4525[0]: no sensor found";
+                const string failed = "Airspeed 1 init failed";
+                const string uncalibrated = "Airspeed 1 not initalized, cannot cal";
+                using (var plane = new Replay())
+                {
+                    plane.Prove(MAV_TYPE.FIXED_WING, 0x040506ffu, "bbf0b066");
+                    Settings.Instance["severity"] = "2";
+                    plane.Status(failed, MAV_SEVERITY.ERROR);
+                    Assert.AreEqual(0, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "4";
+                    plane.Status(missing, MAV_SEVERITY.ERROR);
+                    plane.Status(failed, MAV_SEVERITY.ERROR);
+                    plane.Status(uncalibrated, MAV_SEVERITY.ERROR);
+                    Assert.AreEqual(uncalibrated, plane.Receiver.MAV.cs.messageHigh);
+                    plane.Status(missing, MAV_SEVERITY.WARNING);
+                    plane.Status("Airspeed 2 init failed", MAV_SEVERITY.ERROR);
+                    plane.Status("Airspeed 1 not initialized, cannot cal", MAV_SEVERITY.ERROR);
+                }
+                using (var unknown = new Replay())
+                {
+                    unknown.Prove(MAV_TYPE.FIXED_WING, 0x040506ffu, "bbf0b067");
+                    unknown.Status(failed, MAV_SEVERITY.ERROR);
+                }
+                CollectionAssert.AreEqual(new[] {
+                    "MS4525，0 号传感器未检测到。", "1 号空速计初始化失败。", "1 号空速计未初始化，无法校准。",
+                    missing, "Airspeed 2 init failed", "Airspeed 1 not initialized, cannot cal", failed
+                }, speaker.Accepted);
+                CollectionAssert.AreEqual(new[] {
+                    "MS4525[0]：未检测到传感器", "空速计 1 初始化失败", "空速计 1 未初始化，无法校准"
+                }, speaker.Captions);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void ChineseReadingKeepsVerifiedCaptionsAndExactWireFallback()
         {
             WithSpeech(_ =>
