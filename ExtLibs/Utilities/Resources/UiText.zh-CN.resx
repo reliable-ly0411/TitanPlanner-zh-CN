@@ -1841,6 +1841,10 @@
     <value>即将达到最长飞行时间，系统将在 {0} 秒后返航</value>
     <comment>"Approaching max flight time (system will RTL in {0} seconds)\t"</comment>
   </data>
+  <data name="12ac29cb61ea4019df730630a26863147f1699247ca96ec2980eb7896cf05af3" xml:space="preserve">
+    <value>ArduCopter 固件 4.5.7 正式版（2a3dc4b7）</value>
+    <comment>"ArduCopter V4.5.7 (2a3dc4b7)"</comment>
+  </data>
   <data name="21b7a2561df305bec13768466bca0e8460c32e23d8765d0495b81a798b4e7087" xml:space="preserve">
     <value>ArduCopter 固件 4.6.3 正式版（c10adf90）</value>
     <comment>"ArduCopter V4.6.3 (c10adf90)"</comment>
@@ -6623,6 +6627,10 @@
   <data name="3bbfc1bb9d7ad7ddcf0fbc3c0880c88ebfa8fd8bfd9f65d189375e3084e4d0dd" xml:space="preserve">
     <value>正在检查更新</value>
     <comment>"Checking for Updates"</comment>
+  </data>
+  <data name="1f32a21f6f976cb6ec5600c6f90c3e76686a1ce03a1ac10cc8c6dad4d04c6290" xml:space="preserve">
+    <value>ChibiOS 版本：6a85082c</value>
+    <comment>"ChibiOS: 6a85082c"</comment>
   </data>
   <data name="2c278b6dd980e1db39dcfd90ce31d600b6bd59d7d5cfbc25c10db483d1fd95d1" xml:space="preserve">
     <value>ChibiOS 版本：88b84600</value>
@@ -15110,6 +15118,10 @@ Ctrl+O 从文件加载</value>
   <data name="76a1f61ea82b8344bb120b46e7a98c674418cda590e94e9f945cadc12e04511f" xml:space="preserve">
     <value>IOMCU：设备 ID 410，修订号 2003，CPU ID 411FC231</value>
     <comment>"IOMCU: 410 2003 411FC231"</comment>
+  </data>
+  <data name="ed4f11305bd2ccd3e10a63c2372d78b41983fc1332874c5753823ed6df325e15" xml:space="preserve">
+    <value>IOMCU：设备 ID 420，修订号 1001，CPU ID 411FC231</value>
+    <comment>"IOMCU: 420 1001 411FC231"</comment>
   </data>
   <data name="b4efe876dbaac8a1262c613a3998a685d6aa3946e26d85e93db4d2452a0f660f" xml:space="preserve">
     <value>IOMCU：设备 ID {0}，修订号 {1}，CPU ID {2}</value>
@@ -28183,6 +28195,10 @@ VLAN 标记</value>
   <data name="6b0f95f56b1d5540577ded99b51ccdfb658855ce11f7887c60a7cda34ebd9313" xml:space="preserve">
     <value>遥控输出：通道 1-13 使用 PWM</value>
     <comment>"RCOut: PWM:1-13"</comment>
+  </data>
+  <data name="80a5fa967ca6b9c737c935b52971b5790ee336f149c6ef780e36f696febfe30a" xml:space="preserve">
+    <value>遥控输出：通道 1-4、9-14 使用 PWM</value>
+    <comment>"RCOut: PWM:1-4 PWM:9-14"</comment>
   </data>
   <data name="7d18c60a372b41ec57a5203bd8f8c08c51b94174a6c53da63a969bd1aba84cef" xml:space="preserve">
     <value>缺少 RC_MAP_TRANS_SW 参数。</value>

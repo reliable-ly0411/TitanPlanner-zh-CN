@@ -6886,6 +6886,7 @@
     {"severity": 6, "format": "AHRS: %s active", "build_set": 580, "sources": ["libraries/AP_AHRS/AP_AHRS.cpp", "libraries/AP_AHRS/AP_AHRS_DCM.h"], "fields": ["=DCM"], "vehicle_type": "GROUND_ROVER"},
     {"severity": 6, "format": "ArduPilot Ready", "build_set": 580, "sources": ["libraries/AP_Vehicle/AP_Vehicle.cpp"], "vehicle_type": "GROUND_ROVER"},
     {"severity": 6, "format": "Airspeed %u calibration started", "build_set": 576, "sources": ["libraries/AP_Airspeed/AP_Airspeed.cpp"], "fields": ["airspeed_instance"], "vehicle_type": "FIXED_WING"},
+    {"severity": 4, "format": "Throttle failsafe %s", "build_set": 576, "sources": ["ArduPlane/radio.cpp"], "fields": ["=on"], "vehicle_type": "FIXED_WING"},
     {"severity": 4, "format": "Throttle failsafe %s", "build_set": 576, "sources": ["ArduPlane/radio.cpp"], "fields": ["=off"], "vehicle_type": "FIXED_WING"},
     {"severity": 6, "format": "Beginning INS calibration. Do not move vehicle", "build_set": 580, "sources": ["Rover/system.cpp"], "vehicle_type": "GROUND_ROVER"},
     {"severity": 7, "format": "RCInput: decoding %s (%s)", "build_set": 580, "sources": ["libraries/AP_RCProtocol/AP_RCProtocol.cpp"], "fields": ["=UDP", "=Pulses"], "vehicle_type": "GROUND_ROVER"},
@@ -6903,6 +6904,11 @@
     {"severity": 6, "format": "EKF3 IMU%u initialised", "build_set": 569, "sources": ["libraries/AP_NavEKF3/AP_NavEKF3_core.cpp"], "fields": ["prearm_ekf_first_three_core"], "vehicle_type": "QUADROTOR"},
     {"severity": 6, "format": "EKF3 IMU%u tilt alignment complete", "build_set": 569, "sources": ["libraries/AP_NavEKF3/AP_NavEKF3_Control.cpp"], "fields": ["prearm_ekf_first_three_core"], "vehicle_type": "QUADROTOR"},
     {"severity": 6, "format": "EKF3 IMU%u MAG%u initial yaw alignment complete", "build_set": 569, "sources": ["libraries/AP_NavEKF3/AP_NavEKF3_MagFusion.cpp"], "fields": ["prearm_ekf_first_three_core", "prearm_ekf_first_three_core"], "vehicle_type": "QUADROTOR"},
-    {"severity": 6, "format": "EKF3 IMU%u MAG%u in-flight yaw alignment complete", "build_set": 569, "sources": ["libraries/AP_NavEKF3/AP_NavEKF3_MagFusion.cpp"], "fields": ["prearm_ekf_first_three_core", "prearm_ekf_first_three_core"], "vehicle_type": "QUADROTOR"}
+    {"severity": 6, "format": "EKF3 IMU%u MAG%u in-flight yaw alignment complete", "build_set": 569, "sources": ["libraries/AP_NavEKF3/AP_NavEKF3_MagFusion.cpp"], "fields": ["prearm_ekf_first_three_core", "prearm_ekf_first_three_core"], "vehicle_type": "QUADROTOR"},
+    {"severity": 6, "format": "ArduCopter V4.5.7 (2a3dc4b7)", "build_set": 413, "sources": ["libraries/GCS_MAVLink/GCS_Common.cpp", "libraries/AP_Common/AP_FWVersionDefine.h", "ArduCopter/version.h"], "vehicle_type": "QUADROTOR"},
+    {"severity": 6, "format": "ChibiOS: 6a85082c", "build_set": 413, "sources": ["libraries/GCS_MAVLink/GCS_Common.cpp", "libraries/AP_Common/AP_FWVersionDefine.h"], "vehicle_type": "QUADROTOR"},
+    {"severity": 6, "format": "IOMCU: 420 1001 411FC231", "build_set": 413, "sources": ["libraries/GCS_MAVLink/GCS_Common.cpp"], "vehicle_type": "QUADROTOR"},
+    {"severity": 6, "format": "RCOut: PWM:1-4 PWM:9-14", "build_set": 413, "sources": ["libraries/GCS_MAVLink/GCS_Common.cpp", "libraries/AP_HAL_ChibiOS/RCOutput.cpp", "libraries/AP_HAL/RCOutput.cpp"], "vehicle_type": "QUADROTOR"},
+    {"severity": 6, "format": "Frame: QUAD/X", "build_set": 413, "sources": ["ArduCopter/GCS_Mavlink.cpp", "libraries/AP_Motors/AP_Motors_Class.cpp", "libraries/AP_Motors/AP_MotorsMatrix.cpp"], "vehicle_type": "QUADROTOR"}
   ]
 }
