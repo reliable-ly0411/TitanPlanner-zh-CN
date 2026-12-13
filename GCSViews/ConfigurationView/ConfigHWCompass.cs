@@ -26,6 +26,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         public ConfigHWCompass()
         {
             InitializeComponent();
+            CompassOrientationDisplay.Attach(CMB_compass1_orient, CHK_compass1_external);
+            CompassOrientationDisplay.Attach(CMB_compass2_orient, CHK_compass2_external);
+            CompassOrientationDisplay.Attach(CMB_compass3_orient, CHK_compass3_external);
         }
 
         public void Activate()
