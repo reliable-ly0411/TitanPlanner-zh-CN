@@ -2529,6 +2529,8 @@ namespace MissionPlanner
             var builds560 = new[] { 113, 114, 115, 154, 155, 158 };
             var builds561 = new[] { 47, 48, 49, 150, 151, 156 };
             var builds562 = new[] { 130, 131, 132 };
+            var builds563 = new[] { 30, 31, 32, 33, 34, 100 };
+            var builds564 = new[] { 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 85, 86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 130, 131, 132, 133 };
             return new[]
             {
                 new[]
@@ -2545,6 +2547,30 @@ namespace MissionPlanner
                 },
                 new[]
                 {
+                    new StatusRule("Arm:\\ AHRS:\\ EKF2\\ Roll/Pitch\\ inconsistent\\ by\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg", "Arm: AHRS: EKF2 Roll/Pitch inconsistent by {0} deg", builds563),
+                    new StatusRule("Arm:\\ AHRS:\\ EKF2\\ Yaw\\ inconsistent\\ by\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg", "Arm: AHRS: EKF2 Yaw inconsistent by {0} deg", builds563),
+                    new StatusRule("Arm:\\ AHRS:\\ EKF3\\ Roll/Pitch\\ inconsistent\\ by\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg", "Arm: AHRS: EKF3 Roll/Pitch inconsistent by {0} deg", builds563),
+                    new StatusRule("Arm:\\ AHRS:\\ EKF3\\ Yaw\\ inconsistent\\ by\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg", "Arm: AHRS: EKF3 Yaw inconsistent by {0} deg", builds563),
+                    new StatusRule("Arm:\\ AHRS:\\ DCM\\ Roll/Pitch\\ inconsistent\\ by\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg", "Arm: AHRS: DCM Roll/Pitch inconsistent by {0} deg", builds563),
+                    new StatusRule("Arm:\\ AHRS:\\ DCM\\ Yaw\\ inconsistent\\ by\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg", "Arm: AHRS: DCM Yaw inconsistent by {0} deg", builds563),
+                    new StatusRule("PreArm:\\ AHRS:\\ EKF2\\ Roll/Pitch\\ inconsistent\\ by\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg", "PreArm: AHRS: EKF2 Roll/Pitch inconsistent by {0} deg", builds563),
+                    new StatusRule("PreArm:\\ AHRS:\\ EKF2\\ Yaw\\ inconsistent\\ by\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg", "PreArm: AHRS: EKF2 Yaw inconsistent by {0} deg", builds563),
+                    new StatusRule("PreArm:\\ AHRS:\\ EKF3\\ Roll/Pitch\\ inconsistent\\ by\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg", "PreArm: AHRS: EKF3 Roll/Pitch inconsistent by {0} deg", builds563),
+                    new StatusRule("PreArm:\\ AHRS:\\ EKF3\\ Yaw\\ inconsistent\\ by\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg", "PreArm: AHRS: EKF3 Yaw inconsistent by {0} deg", builds563),
+                    new StatusRule("PreArm:\\ AHRS:\\ DCM\\ Roll/Pitch\\ inconsistent\\ by\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg", "PreArm: AHRS: DCM Roll/Pitch inconsistent by {0} deg", builds563),
+                    new StatusRule("PreArm:\\ AHRS:\\ DCM\\ Yaw\\ inconsistent\\ by\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg", "PreArm: AHRS: DCM Yaw inconsistent by {0} deg", builds563),
+                    new StatusRule("Arm:\\ AHRS:\\ EKF2\\ Yaw\\ inconsistent\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg\\.\\ Wait\\ or\\ reboot", "Arm: AHRS: EKF2 Yaw inconsistent {0} deg. Wait or reboot", builds564),
+                    new StatusRule("Arm:\\ AHRS:\\ EKF3\\ Yaw\\ inconsistent\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg\\.\\ Wait\\ or\\ reboot", "Arm: AHRS: EKF3 Yaw inconsistent {0} deg. Wait or reboot", builds564),
+                    new StatusRule("Arm:\\ AHRS:\\ DCM\\ Yaw\\ inconsistent\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg\\.\\ Wait\\ or\\ reboot", "Arm: AHRS: DCM Yaw inconsistent {0} deg. Wait or reboot", builds564),
+                    new StatusRule("PreArm:\\ AHRS:\\ EKF2\\ Yaw\\ inconsistent\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg\\.\\ Wait\\ or\\ reboot", "PreArm: AHRS: EKF2 Yaw inconsistent {0} deg. Wait or reboot", builds564),
+                    new StatusRule("PreArm:\\ AHRS:\\ EKF3\\ Yaw\\ inconsistent\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg\\.\\ Wait\\ or\\ reboot", "PreArm: AHRS: EKF3 Yaw inconsistent {0} deg. Wait or reboot", builds564),
+                    new StatusRule("PreArm:\\ AHRS:\\ DCM\\ Yaw\\ inconsistent\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg\\.\\ Wait\\ or\\ reboot", "PreArm: AHRS: DCM Yaw inconsistent {0} deg. Wait or reboot", builds564),
+                    new StatusRule("Arm:\\ AHRS:\\ EKF2\\ Roll/Pitch\\ inconsistent\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg\\.\\ Wait\\ or\\ reboot", "Arm: AHRS: EKF2 Roll/Pitch inconsistent {0} deg. Wait or reboot", builds18),
+                    new StatusRule("Arm:\\ AHRS:\\ EKF3\\ Roll/Pitch\\ inconsistent\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg\\.\\ Wait\\ or\\ reboot", "Arm: AHRS: EKF3 Roll/Pitch inconsistent {0} deg. Wait or reboot", builds18),
+                    new StatusRule("Arm:\\ AHRS:\\ DCM\\ Roll/Pitch\\ inconsistent\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg\\.\\ Wait\\ or\\ reboot", "Arm: AHRS: DCM Roll/Pitch inconsistent {0} deg. Wait or reboot", builds18),
+                    new StatusRule("PreArm:\\ AHRS:\\ EKF2\\ Roll/Pitch\\ inconsistent\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg\\.\\ Wait\\ or\\ reboot", "PreArm: AHRS: EKF2 Roll/Pitch inconsistent {0} deg. Wait or reboot", builds18),
+                    new StatusRule("PreArm:\\ AHRS:\\ EKF3\\ Roll/Pitch\\ inconsistent\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg\\.\\ Wait\\ or\\ reboot", "PreArm: AHRS: EKF3 Roll/Pitch inconsistent {0} deg. Wait or reboot", builds18),
+                    new StatusRule("PreArm:\\ AHRS:\\ DCM\\ Roll/Pitch\\ inconsistent\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg\\.\\ Wait\\ or\\ reboot", "PreArm: AHRS: DCM Roll/Pitch inconsistent {0} deg. Wait or reboot", builds18),
                     new StatusRule("AP_Logger:\\ stuck\\ thread\\ \\(close\\)", "AP_Logger: stuck thread (close)", builds525, MAVLink.MAV_TYPE.ANTENNA_TRACKER),
                     new StatusRule("AP_Logger:\\ stuck\\ thread\\ \\(close\\)", "AP_Logger: stuck thread (close)", builds399, MAVLink.MAV_TYPE.FIXED_WING),
                     new StatusRule("AP_Logger:\\ stuck\\ thread\\ \\(close\\)", "AP_Logger: stuck thread (close)", builds320, MAVLink.MAV_TYPE.GROUND_ROVER),
