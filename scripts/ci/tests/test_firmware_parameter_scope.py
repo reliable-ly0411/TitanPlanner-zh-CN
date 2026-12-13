@@ -106,6 +106,55 @@ class FirmwareParameterScopeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'matching simulator'):
             simulator_report(path, self.write_xml('wrong.xml', common))
 
+    def test_lua_reference_requires_the_official_script_group_and_exact_record(self):
+        root = ET.Element('releases')
+        source = self.paramfile()
+        group = source.find('.//parameters')
+        group.set('name', 'Lua Script')
+        param = group.find('param')
+        ET.SubElement(root, 'release', family='Copter', version='4.7.3', firmwareType='255',
+                      gitSha='b'*40, sourceSha256='a'*64).append(source)
+        notes = ET.Element('luaReferences')
+        binding = ET.SubElement(notes, 'release', scope='simulator', family='Copter', version='4.7.3',
+                                ft='255', git='b'*40, source='a'*64)
+        ET.SubElement(binding, 'note', name='DISPLAY_UNITS', script='display.lua',
+                      fingerprint=record_fingerprint(param), englishSha256=sha('Measurement units')).text = '计量单位'
+        lua = self.write_xml('lua.xml.gz', notes)
+        row, = simulator_report(self.write_xml('sim.xml', root), lua_path=lua)
+        self.assertEqual((1, 1, 0), (row['lua_references'], row['chinese_descriptions'], row['ambiguous_keys']))
+        group.set('name', 'Display')
+        with self.assertRaisesRegex(ValueError, 'Unverified Lua'):
+            simulator_report(self.write_xml('other.xml', root), lua_path=lua)
+        group.set('name', 'Lua Script')
+        param.find('field').text = 'False'
+        with self.assertRaisesRegex(ValueError, 'Unverified Lua'):
+            simulator_report(self.write_xml('changed.xml', root), lua_path=lua)
+
+    def test_paired_definitions_require_the_reviewed_order(self):
+        source = self.paramfile()
+        group = source.find('.//parameters')
+        first = group.find('param')
+        second = ET.SubElement(group, 'param', name='DISPLAY_UNITS', documentation='Alternate units')
+        root = ET.Element('releases')
+        release = ET.SubElement(root, 'release', family='Copter', version='4.7.3', firmwareType='255',
+                                gitSha='b'*40, sourceSha256='a'*64)
+        release.append(source)
+        notes = ET.Element('pairedDescriptions')
+        binding = ET.SubElement(notes, 'release', scope='simulator', family='Copter', version='4.7.3',
+                                ft='255', git='b'*40, source='a'*64)
+        signatures = [record_signature(first), record_signature(second)]
+        ET.SubElement(binding, 'note', name='DISPLAY_UNITS', group='Display',
+                      fingerprint=sha('\x1d'.join(sorted(signatures))),
+                      orderedSha256=sha('\x1d'.join(signatures)),
+                      englishSha256=sha('Measurement units\n\nAlternate units')).text = '计量单位\n其他单位'
+        paired = self.write_xml('paired.xml', notes)
+        row, = simulator_report(self.write_xml('sim.xml', root), paired_path=paired)
+        self.assertEqual((1, 1, 1), (row['paired_descriptions'], row['chinese_descriptions'], row['ambiguous_keys']))
+        group.remove(first)
+        group.append(first)
+        with self.assertRaisesRegex(ValueError, 'Unverified'):
+            simulator_report(self.write_xml('reordered.xml', root), paired_path=paired)
+
     def test_px4_keeps_board_variants_separate_without_claiming_a_total(self):
         root = ET.Element('px4ParameterDescriptions')
         for tag, code, target in (('v1.14.0', 0x010e00ff, 'board_default'),
