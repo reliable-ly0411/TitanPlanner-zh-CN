@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'scripts/localization'))
 
 from audit_firmware_parameter_scope import ap_report, px4_report, simulator_report
-from build_parameter_catalog import record_fingerprint, sha
+from build_parameter_catalog import record_fingerprint, record_signature, sha
 
 
 class FirmwareParameterScopeTests(unittest.TestCase):
@@ -73,6 +73,38 @@ class FirmwareParameterScopeTests(unittest.TestCase):
         pdef.write_bytes(pinned + b' ')
         with self.assertRaisesRegex(ValueError, 'SHA-256'):
             ap_report(registry, generated, self.path)
+
+    def test_common_text_counts_once_and_keeps_conflict(self):
+        root = ET.Element('releases')
+        source = self.paramfile()
+        group = source.find('.//parameters')
+        first = group.find('param')
+        second = ET.SubElement(group, 'param', first.attrib)
+        ET.SubElement(second, 'field', name='ReadOnly').text = 'False'
+        attrs = dict(family='Copter', version='4.7.3')
+        ET.SubElement(root, 'release', **attrs, firmwareType='255', gitSha='b'*40,
+                      sourceSha256='a'*64).append(source)
+        common = ET.Element('commonDescriptions')
+        release = ET.SubElement(common, 'release', **attrs, scope='simulator', ft='255',
+                                git='b'*40, source='a'*64)
+        digest = sha('\x1d'.join(sorted(map(record_signature, [first, second]))))
+        ET.SubElement(release, 'note', name='DISPLAY_UNITS', group='Display', fingerprint=digest,
+                      englishSha256=sha('Measurement units')).text = '计量单位'
+        notes = self.write_xml('common.xml', common)
+        path = self.write_xml('simulator.xml', root)
+        row, = simulator_report(path, notes)
+        self.assertEqual((1, 1, 1, 1), tuple(row[k] for k in (
+            'common_descriptions', 'chinese_descriptions', 'ambiguous_keys', 'untouched_keys')))
+        group.append(first)
+        with self.assertRaisesRegex(ValueError, 'Unverified common'):
+            simulator_report(self.write_xml('third.xml', root), notes)
+        del group[-1]
+        second.set('documentation', 'Other units')
+        with self.assertRaisesRegex(ValueError, 'Unverified common'):
+            simulator_report(self.write_xml('changed.xml', root), notes)
+        release.set('ft', '0')
+        with self.assertRaisesRegex(ValueError, 'matching simulator'):
+            simulator_report(path, self.write_xml('wrong.xml', common))
 
     def test_px4_keeps_board_variants_separate_without_claiming_a_total(self):
         root = ET.Element('px4ParameterDescriptions')

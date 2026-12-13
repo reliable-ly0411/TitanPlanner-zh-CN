@@ -135,7 +135,8 @@ class ParameterCatalogTests(unittest.TestCase):
             'ins': {f'INS{imu}_{field}' for imu in (4, 5) for field in ('USE', 'POS_X', 'POS_Y', 'POS_Z')},
             'read-only': {'STAT_RESET'},
             'attitude': {'AHRS_ORIENTATION'},
-            'battery': {'BATT_WATT_MAX', *(f'BATT{i}_WATT_MAX' for i in range(2, 10))},
+            'battery': {'BATT_WATT_MAX', *(f'BATT{i}_WATT_MAX' for i in range(2, 10)),
+                        'BATT_VLT_OFFSET', *(f'BATT{i}_VLT_OFFSET' for i in range(2, 10))},
             'compass': {'COMPASS_CAL_FIT', 'COMPASS_LEARN', *(f'COMPASS_ORIENT{s}' for s in ('', '2', '3'))},
         }
         original_records = {key: record for key, record in records.items()
@@ -451,7 +452,14 @@ class ParameterCatalogTests(unittest.TestCase):
                 params = {p.get('name'): p for p in release.iter('param') if re.fullmatch(r'BATT\d*_.+', p.get('name'))}
                 scoped = {n['parameter']: n for n in notes if n['family'] == family and version in n['versions']
                           and re.fullmatch(r'BATT\d*_.+', n['parameter'])}
-                self.assertEqual(params.keys(), scoped.keys())
+                common = {'BATT_VLT_OFFSET', *(f'BATT{i}_VLT_OFFSET' for i in range(2, 10))}
+                self.assertEqual(params.keys(), scoped.keys() | common)
+                self.assertTrue(common.isdisjoint(scoped))
+                for key in common:
+                    pair = release.findall(f".//param[@name='{key}']")
+                    self.assertEqual(2, len(pair))
+                    self.assertEqual({'V'}, {p.findtext("field[@name='Units']") for p in pair})
+                    self.assertEqual(1, len({p.get('documentation').rstrip('.') for p in pair}))
                 self.assertTrue(all(n['field'] == 'Description' for n in scoped.values()))
                 params = self.original_review_records('battery', release, params)
                 self.assertEqual(281, len(params))

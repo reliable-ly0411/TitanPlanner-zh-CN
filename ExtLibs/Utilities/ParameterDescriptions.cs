@@ -136,6 +136,7 @@ namespace MissionPlanner.Utilities
         public string Units { get; internal set; }
         public string Range { get; internal set; }
         public bool Ambiguous { get; internal set; }
+        internal string SharedLibraryGroup { get; set; }
         public string Fingerprint { get; internal set; }
         public IList<ParameterDescriptionChoice> Values { get; internal set; }
         public IList<ParameterDescriptionChoice> Bits { get; internal set; }
@@ -252,6 +253,9 @@ namespace MissionPlanner.Utilities
                 records[definition.Key] = new ParameterDescriptionRecord
                 {
                     Name = definition.Key, Ambiguous = ambiguous,
+                    SharedLibraryGroup = ambiguous && nodes.Count == 2 && nodes.All(n =>
+                        n.Parent.Parent.Name == "libraries" && (string)n.Parent.Attribute("name") == (string)p.Parent.Attribute("name"))
+                        ? (string)p.Parent.Attribute("name") : null,
                     Fingerprint = ParameterDescriptionCatalog.Hash(Encoding.UTF8.GetBytes(string.Join("\u001d", signatures.OrderBy(s => s, StringComparer.Ordinal)))),
                     English = string.Join("\n\n", nodes.Select(n => (string)n.Attribute("documentation") ?? "").Distinct(StringComparer.Ordinal)),
                     Units = field("Units"), Range = field("Range"),
@@ -399,13 +403,50 @@ namespace MissionPlanner.Utilities
             return origin + " / " + label;
         }
 
+        // Reviewed common prose only. Never resolve a backend, range or choice from a duplicate key.
+        private static readonly Lazy<XElement[]> CommonDescriptions = new Lazy<XElement[]>(() =>
+        {
+            using (var stream = typeof(ParameterDescriptionCatalog).Assembly.GetManifestResourceStream(
+                "MissionPlanner.Utilities.ParameterDescriptions.common.xml"))
+            {
+                if (stream == null) return new XElement[0];
+                using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(stream, embedded: false))
+                    return XElement.Load(reader).Elements("release").ToArray();
+            }
+        });
+
+        private static string CommonDescription(ParameterDescriptionSnapshot snapshot, ParameterDescriptionRecord record)
+        {
+            var context = snapshot.Context;
+            if (record.SharedLibraryGroup == null || snapshot.IsReconstructed || !snapshot.MatchesReportedBuild
+                || context.ReportedGitSha.Length < 8 || snapshot.GitSha.Length != 40) return null;
+
+            var type = context.SimulatorFirmwareType;
+            var release = CommonDescriptions.Value.SingleOrDefault(r =>
+                (string)r.Attribute("scope") == (type.HasValue ? "simulator" : "formal")
+                && (string)r.Attribute("ft") == (type.HasValue ? type.Value.ToString(CultureInfo.InvariantCulture) : "")
+                && (string)r.Attribute("family") == context.Family && (string)r.Attribute("version") == context.Version
+                && (string)r.Attribute("git") == snapshot.GitSha && (string)r.Attribute("source") == snapshot.SourceSha256);
+            if (release == null) return null;
+            var note = release.Elements("note").SingleOrDefault(n =>
+                (string)n.Attribute("name") == record.Name && (string)n.Attribute("group") == record.SharedLibraryGroup
+                && (string)n.Attribute("fingerprint") == record.Fingerprint
+                && (string)n.Attribute("englishSha256") == Hash(Encoding.UTF8.GetBytes(record.English)));
+            return note?.Value;
+        }
+
         public ParameterDescriptionText Present(ParameterDescriptionSnapshot snapshot, string name, bool chinese)
         {
             var record = snapshot?.Find(name);
             if (record == null || !snapshot.MatchesFirmware) return null;
             var desc = record.English;
             var catalog = snapshot.SourceTranslations ?? this;
-            if (chinese && record.Ambiguous) desc += "\n\n[官方含多个定义，需核对适用机型或后端]";
+            if (chinese && record.Ambiguous)
+            {
+                desc += "\n\n[官方含多个定义，需核对适用机型或后端]";
+                var common = CommonDescription(snapshot, record);
+                if (common != null) desc += "\n\n各定义共用的中文说明：\n" + common;
+            }
             else if (chinese)
             {
                 bool review;
