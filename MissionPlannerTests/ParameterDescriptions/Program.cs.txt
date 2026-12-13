@@ -5389,13 +5389,63 @@ internal static class Program
             Console.WriteLine("Parameter reference boundaries: " + assertions + " assertions passed.");
             return;
         }
+        if (args.Length == 1 && args[0] == "--network-reference-boundaries")
+        {
+            var store = new ParameterDescriptionStore("unused", Resource("official"), null, null, Resource("simulator"));
+            var notes = new ParameterDescriptionCatalog(Resource("zh-CN"));
+            foreach (var vehicle in new[] { "ArduCopter2", "ArduPlane", "ArduRover" })
+            foreach (var report in new[] { (new Version(4, 7, 4, 128), "87818d91"),
+                (new Version(4, 8, 0, 0), "a74db4b1"), (new Version(4, 7, 3, 255), "4197cedf") })
+            {
+                var id = store.IdentifyFirmware(vehicle, null, report.Item1, Bytes(report.Item2), true);
+                // A release of the same version can be parsed, but must not be displayed for a mismatched build.
+                var snapshot = id == null ? null : store.Bundled(id);
+                Check((snapshot == null || !snapshot.MatchesFirmware) &&
+                    notes.Present(snapshot, "WEB_SENDFILE_MIN", true) == null,
+                    vehicle + " unknown build " + report.Item2);
+            }
+            const string key = "WEB_SENDFILE_MIN";
+            var exact = store.Bundled(Context("Copter", "4.7.3", "d9c5097c"));
+            var translated = notes.Present(exact, key, true);
+            Check(translated.SearchText.Contains("文件大小等于阈值") &&
+                translated.Description.Contains("net_webserver.lua，未确认设备加载"), "Lua correction and source");
+            var versionOnly = store.Bundled(Context("Copter", "4.7.3"));
+            Check(notes.Present(versionOnly, key, true).Description == versionOnly.Find(key).English,
+                "version-only lookup does not confirm a script");
+            var boards = Px4ParameterDescriptionCatalog.LoadBundled();
+            const string uri = "mftp://etc/extras/component_general.json.xz";
+            var build = new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 };
+            Check(boards.Identify(17957119, build, 12677, 60, 60, uri, 1326201398) == null, "variant wrong CRC");
+            Check(boards.Identify(17957119, build, 12677, 60, 61, uri, 1326201399) == null, "variant wrong board");
+            Check(boards.Identify(17957119, build, 12677, 60, 60, uri, 1326201399)
+                .Present("PD_GRIPPER_TYPE", true).SearchText.Contains("夹爪类型"), "restored variant identity");
+            Console.WriteLine("Network reference boundaries: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 0 || (args.Length == 1 && args[0] == "--related-parameter-docs"))
+        {
+            var related = OfflineParameterReference.ForKey("uavcan.pubp-pres");
+            Check(related.Length == 253 && related.All(d => d.Key == "uavcan.pubp-pres" &&
+                d.Matches("文档来源") && d.Matches("来源 SHA-256") && d.Matches("与正文量纲不符")), "exact document provenance");
+            Check(!OfflineParameterReference.HasKey("UAVCAN.PUBP-PRES") &&
+                OfflineParameterReference.ForKey("TOFSENSE").Length == 0 &&
+                OfflineParameterReference.ForKey(null).Length == 0, "no fuzzy key or empty lookup");
+            Check(OfflineParameterReference.ForKey("TOFSENSE_ID2").Length == 79 &&
+                !OfflineParameterReference.HasKey("WEB_SENDFILE_MIN") &&
+                !OfflineParameterReference.HasKey("PD_GRIPPER_TYPE"), "bound notes excluded from offline-only results");
+            if (args.Length != 0)
+            {
+                Console.WriteLine("Related parameter documents: " + assertions + " assertions passed.");
+                return;
+            }
+        }
         if (args.Length == 0 || (args.Length == 1 && args[0] == "--offline-parameter-docs"))
         {
             var docs = OfflineParameterReference.Load();
-            Check(docs.Length == 3086, "offline documentation rows");
+            Check(docs.Length == 2864, "offline documentation rows");
             Check(docs.Count(d => d.Matches("uavcan.pubp-pres") && d.Matches("微秒") && d.Matches("卫星")) == 253,
                 "PX4 source unit discrepancy stays visible in documentation");
-            Check(docs.Any(d => d.Matches("web_sendfile_min") && d.Matches("未确认设备加载")), "Lua reference only");
+            Check(docs.Any(d => d.Matches("tofsense_id2") && d.Matches("未确认设备加载")), "Lua reference only");
             Check(docs.Any(d => d.Matches("SIM_GYRO_FAIL_MSK") && d.Matches("不作别名映射")), "registered name mismatch");
             Check(docs.Count(d => d.Matches("没有说明正文")) == 18, "no invented descriptions");
             if (args.Length != 0)
@@ -6156,70 +6206,70 @@ internal static class Program
             ["Plane-4.4.1"] = 3494,
             ["Plane-4.4.2"] = 3494,
             ["Plane-4.4.3"] = 3494,
-            ["Rover-4.7.1"] = 5391,
+            ["Rover-4.7.1"] = 5395,
             ["Sub-4.0.0"] = 32,
             ["Sub-4.0.1"] = 32,
             ["Sub-4.0.2"] = 32,
-            ["Copter-4.6.0"] = 4715,
-            ["Copter-4.6.1"] = 4719,
-            ["Copter-4.6.2"] = 4719,
-            ["Plane-4.6.0"] = 4782,
-            ["Plane-4.6.1"] = 4787,
-            ["Plane-4.6.2"] = 4795,
-            ["Rover-4.6.0"] = 4503,
-            ["Rover-4.6.1"] = 4503,
-            ["Rover-4.6.2"] = 4499,
-            ["Tracker-4.6.0"] = 2680,
-            ["Tracker-4.6.1"] = 2680,
-            ["Tracker-4.6.2"] = 2680,
-            ["Copter-4.5.0"] = 4327,
-            ["Copter-4.5.1"] = 4332,
-            ["Copter-4.5.2"] = 4335,
-            ["Copter-4.5.3"] = 4336,
-            ["Copter-4.5.4"] = 4336,
-            ["Copter-4.5.5"] = 4402,
-            ["Plane-4.5.0"] = 4388,
-            ["Plane-4.5.1"] = 4393,
-            ["Plane-4.5.2"] = 4396,
-            ["Plane-4.5.3"] = 4396,
-            ["Plane-4.5.4"] = 4396,
-            ["Plane-4.5.5"] = 4462,
-            ["Rover-4.5.0"] = 4111,
-            ["Rover-4.5.1"] = 4116,
-            ["Rover-4.5.2"] = 4119,
-            ["Rover-4.5.3"] = 4120,
-            ["Rover-4.5.4"] = 4120,
-            ["Rover-4.5.5"] = 4186,
-            ["Sub-4.5.1"] = 3071,
-            ["Sub-4.5.3"] = 3071,
-            ["Tracker-4.5.0"] = 2422,
-            ["Tracker-4.5.1"] = 2422,
-            ["Tracker-4.5.2"] = 2422,
-            ["Tracker-4.5.3"] = 2422,
-            ["Tracker-4.5.4"] = 2422,
-            ["Tracker-4.5.5"] = 2422,
-            ["Copter-4.7.0"] = 5647,
-            ["Plane-4.7.0"] = 5682,
-            ["Rover-4.7.0"] = 5395,
-            ["Sub-4.7.0"] = 5336,
-            ["Tracker-4.7.0"] = 3550,
-            ["Copter-4.5.6"] = 4402,
-            ["Plane-4.5.6"] = 4462,
-            ["Rover-4.5.6"] = 4186,
-            ["Tracker-4.5.6"] = 2422,
-            ["Copter-4.5.7"] = 4413,
-            ["Copter-4.6.3"] = 4756,
-            ["Copter-4.7.1"] = 5661,
-            ["Plane-4.5.7"] = 4473,
-            ["Plane-4.6.3"] = 4831,
-            ["Plane-4.7.1"] = 5693,
-            ["Sub-4.7.1"] = 5343,
-            ["Rover-4.6.3"] = 4540,
-            ["Tracker-4.7.1"] = 3557,
-            ["Copter-4.7.2"] = 5661,
-            ["Plane-4.7.2"] = 5695,
-            ["Copter-4.7.3"] = 5665,
-            ["Plane-4.7.3"] = 5699,
+            ["Copter-4.6.0"] = 4716,
+            ["Copter-4.6.1"] = 4720,
+            ["Copter-4.6.2"] = 4720,
+            ["Plane-4.6.0"] = 4783,
+            ["Plane-4.6.1"] = 4788,
+            ["Plane-4.6.2"] = 4796,
+            ["Rover-4.6.0"] = 4504,
+            ["Rover-4.6.1"] = 4504,
+            ["Rover-4.6.2"] = 4500,
+            ["Tracker-4.6.0"] = 2681,
+            ["Tracker-4.6.1"] = 2681,
+            ["Tracker-4.6.2"] = 2681,
+            ["Copter-4.5.0"] = 4328,
+            ["Copter-4.5.1"] = 4333,
+            ["Copter-4.5.2"] = 4336,
+            ["Copter-4.5.3"] = 4337,
+            ["Copter-4.5.4"] = 4337,
+            ["Copter-4.5.5"] = 4403,
+            ["Plane-4.5.0"] = 4389,
+            ["Plane-4.5.1"] = 4394,
+            ["Plane-4.5.2"] = 4397,
+            ["Plane-4.5.3"] = 4397,
+            ["Plane-4.5.4"] = 4397,
+            ["Plane-4.5.5"] = 4463,
+            ["Rover-4.5.0"] = 4112,
+            ["Rover-4.5.1"] = 4117,
+            ["Rover-4.5.2"] = 4120,
+            ["Rover-4.5.3"] = 4121,
+            ["Rover-4.5.4"] = 4121,
+            ["Rover-4.5.5"] = 4187,
+            ["Sub-4.5.1"] = 3072,
+            ["Sub-4.5.3"] = 3072,
+            ["Tracker-4.5.0"] = 2423,
+            ["Tracker-4.5.1"] = 2423,
+            ["Tracker-4.5.2"] = 2423,
+            ["Tracker-4.5.3"] = 2423,
+            ["Tracker-4.5.4"] = 2423,
+            ["Tracker-4.5.5"] = 2423,
+            ["Copter-4.7.0"] = 5651,
+            ["Plane-4.7.0"] = 5686,
+            ["Rover-4.7.0"] = 5399,
+            ["Sub-4.7.0"] = 5340,
+            ["Tracker-4.7.0"] = 3554,
+            ["Copter-4.5.6"] = 4403,
+            ["Plane-4.5.6"] = 4463,
+            ["Rover-4.5.6"] = 4187,
+            ["Tracker-4.5.6"] = 2423,
+            ["Copter-4.5.7"] = 4414,
+            ["Copter-4.6.3"] = 4757,
+            ["Copter-4.7.1"] = 5665,
+            ["Plane-4.5.7"] = 4474,
+            ["Plane-4.6.3"] = 4832,
+            ["Plane-4.7.1"] = 5697,
+            ["Sub-4.7.1"] = 5347,
+            ["Rover-4.6.3"] = 4541,
+            ["Tracker-4.7.1"] = 3561,
+            ["Copter-4.7.2"] = 5665,
+            ["Plane-4.7.2"] = 5699,
+            ["Copter-4.7.3"] = 5669,
+            ["Plane-4.7.3"] = 5703,
             ["Copter-4.4.4"] = 3479,
             ["Copter-4.3.8"] = 3089,
             ["Copter-4.2.4"] = 2904,
@@ -6227,20 +6277,20 @@ internal static class Program
             ["Plane-4.4.4"] = 3508,
             ["Plane-4.3.8"] = 3164,
             ["Plane-4.1.7"] = 2894,
-            ["Rover-4.7.2"] = 5408,
-            ["Rover-4.7.3"] = 5412,
-            ["Rover-4.5.7"] = 4197,
+            ["Rover-4.7.2"] = 5412,
+            ["Rover-4.7.3"] = 5416,
+            ["Rover-4.5.7"] = 4198,
             ["Rover-4.4.0"] = 3270,
             ["Rover-4.2.3"] = 2707,
             ["Rover-4.1.5"] = 2609,
-            ["Sub-4.7.2"] = 5343,
-            ["Sub-4.7.3"] = 5348,
+            ["Sub-4.7.2"] = 5347,
+            ["Sub-4.7.3"] = 5352,
             ["Sub-4.1.2"] = 1662,
             ["Sub-4.0.3"] = 1307,
-            ["Tracker-4.7.2"] = 3557,
-            ["Tracker-4.7.3"] = 3557,
-            ["Tracker-4.6.3"] = 2713,
-            ["Tracker-4.5.7"] = 2418
+            ["Tracker-4.7.2"] = 3561,
+            ["Tracker-4.7.3"] = 3561,
+            ["Tracker-4.6.3"] = 2714,
+            ["Tracker-4.5.7"] = 2419
         };
         Check(releases.Length == expectedCounts.Count, "pinned release subsets");
         await CheckReconstructed(allReleases.Where(r => (string)r.Attribute("sourceKind") == "reconstructed").ToArray(),

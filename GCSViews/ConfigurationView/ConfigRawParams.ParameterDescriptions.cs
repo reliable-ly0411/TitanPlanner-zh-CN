@@ -90,15 +90,16 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 rowIndex != Params.NewRowIndex && (columnIndex == Desc.Index || columnIndex == Options.Index);
         }
 
-        private void ShowOfflineParameterReferences()
+        private void ShowOfflineParameterReferences(string key = null, Form owner = null)
         {
             // Keep reference-only rows out of the live grid, filtering, export and write paths.
-            var entries = OfflineParameterReference.Load();
+            var entries = key == null ? OfflineParameterReference.Load() : OfflineParameterReference.ForKey(key);
             using (var dialog = new Form { Text = "离线参数文档", Width = 820, Height = 600,
                 StartPosition = FormStartPosition.CenterParent })
             {
                 var hint = new Label { AutoSize = true, Dock = DockStyle.Top,
-                    Text = "仅供查阅，未与当前设备匹配。按参数名、机型、版本或说明搜索" };
+                    Text = key == null ? "仅供查阅，未与当前设备匹配。按参数名、机型、版本或说明搜索"
+                        : key + " 的同名文档，未与当前设备匹配。可按机型、版本或说明筛选" };
                 var query = new TextBox { Dock = DockStyle.Top, TabIndex = 0 };
                 var list = new ListBox { Dock = DockStyle.Top, Height = 160, HorizontalScrollbar = true, TabIndex = 1 };
                 var detail = new RichTextBox { Dock = DockStyle.Fill, ReadOnly = true, DetectUrls = false, TabIndex = 2 };
@@ -120,7 +121,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 }
                 query.TextChanged += (s, e) => FilterReferences();
                 FilterReferences();
-                var owner = FindForm();
+                if (owner == null) owner = FindForm();
                 ConstrainParameterDescriptionDetails(dialog, Screen.FromControl(owner ?? (Control)this).WorkingArea);
                 dialog.ShowDialog(owner);
             }
@@ -164,6 +165,14 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     Options.HeaderText, row.Cells[Options.Index].Value?.ToString())
             };
             details.Controls.Add(text);
+            var key = row.Cells[Command.Index].Value as string;
+            if (UseEnhancedParameterDescriptions && OfflineParameterReference.HasKey(key))
+            {
+                var documents = new Button { Dock = DockStyle.Bottom, AutoSize = true,
+                    Text = "查阅同名离线文档（未匹配当前设备）" };
+                documents.Click += (s, e) => ShowOfflineParameterReferences(key, details);
+                details.Controls.Add(documents);
+            }
             return details;
         }
 
