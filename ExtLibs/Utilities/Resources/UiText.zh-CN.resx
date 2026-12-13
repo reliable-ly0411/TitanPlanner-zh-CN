@@ -2009,6 +2009,22 @@
     <value>解锁：AHRS：检查 EK3_SRC{0}_YAW</value>
     <comment>"Arm: AHRS: Check EK3_SRC{0}_YAW"</comment>
   </data>
+  <data name="4581448ce11cc48d2ba448a78009a9c96fc2301260b8bf950d5191bfdc123efc" xml:space="preserve">
+    <value>解锁：AHRS：DCM 横滚/俯仰角不一致，相差 {0}°</value>
+    <comment>"Arm: AHRS: DCM Roll/Pitch inconsistent by {0} deg"</comment>
+  </data>
+  <data name="9b2dc79a27b3f76d890e2b9fc7b469f400cc277a55c6799c3e76ade6e09b9d03" xml:space="preserve">
+    <value>解锁：AHRS：DCM 横滚/俯仰角不一致，相差 {0}°。请等待或重启</value>
+    <comment>"Arm: AHRS: DCM Roll/Pitch inconsistent {0} deg. Wait or reboot"</comment>
+  </data>
+  <data name="e74b9ba16c3a7c369bac19cde21a734201469ff202948e65e7fbe3c4ef5e993e" xml:space="preserve">
+    <value>解锁：AHRS：DCM 偏航角不一致，相差 {0}°</value>
+    <comment>"Arm: AHRS: DCM Yaw inconsistent by {0} deg"</comment>
+  </data>
+  <data name="7d0d2eb52490983990a3164e95f8eb174caf7f9414331d4e565264b8926fc9af" xml:space="preserve">
+    <value>解锁：AHRS：DCM 偏航角不一致，相差 {0}°。请等待或重启</value>
+    <comment>"Arm: AHRS: DCM Yaw inconsistent {0} deg. Wait or reboot"</comment>
+  </data>
   <data name="e11e0e251c86247bc4e3c86d4b0a809c3cac94adf3edf12437c488742d682fae" xml:space="preserve">
     <value>解锁：AHRS：EK3 来源需要气压计</value>
     <comment>"Arm: AHRS: EK3 sources require Baro"</comment>
@@ -2049,9 +2065,41 @@
     <value>解锁：AHRS：EKF 正在开始 GPS 检查</value>
     <comment>"Arm: AHRS: EKF starting GPS checks"</comment>
   </data>
+  <data name="4a01bfcc4a72f99fd3fbefcb80788a586b5a76fb67c1dc718ebd07787b783d82" xml:space="preserve">
+    <value>解锁：AHRS：EKF2 横滚/俯仰角不一致，相差 {0}°</value>
+    <comment>"Arm: AHRS: EKF2 Roll/Pitch inconsistent by {0} deg"</comment>
+  </data>
+  <data name="bda250ffb85e8e4fbee5f4699c9219373d19a8274ab874320427741ee6d030f0" xml:space="preserve">
+    <value>解锁：AHRS：EKF2 横滚/俯仰角不一致，相差 {0}°。请等待或重启</value>
+    <comment>"Arm: AHRS: EKF2 Roll/Pitch inconsistent {0} deg. Wait or reboot"</comment>
+  </data>
+  <data name="0c6fbe3cd88869013369baba999cc6d0b5911c378fe55214f9406737248ef20e" xml:space="preserve">
+    <value>解锁：AHRS：EKF2 偏航角不一致，相差 {0}°</value>
+    <comment>"Arm: AHRS: EKF2 Yaw inconsistent by {0} deg"</comment>
+  </data>
+  <data name="a83d4b26a1f82dd5b60d8197aa8b9510f987552dae1cf4921331fdf3c19033fc" xml:space="preserve">
+    <value>解锁：AHRS：EKF2 偏航角不一致，相差 {0}°。请等待或重启</value>
+    <comment>"Arm: AHRS: EKF2 Yaw inconsistent {0} deg. Wait or reboot"</comment>
+  </data>
   <data name="98e533a436d29e05f086b6094b3dd0ac02485e8a91ef5a3376c4ea323ec91405" xml:space="preserve">
     <value>解锁：AHRS：EKF2 尚未启动</value>
     <comment>"Arm: AHRS: EKF2 not started"</comment>
+  </data>
+  <data name="54ba19782a3fcfdffccc9c2b9b9da4eb7cbdfa93e9794efc39dc517b8dfdeb52" xml:space="preserve">
+    <value>解锁：AHRS：EKF3 横滚/俯仰角不一致，相差 {0}°</value>
+    <comment>"Arm: AHRS: EKF3 Roll/Pitch inconsistent by {0} deg"</comment>
+  </data>
+  <data name="cdc925780d0ce8cc9c18b885d901cf709830b5e31dcb22c5741f507a43cbd30c" xml:space="preserve">
+    <value>解锁：AHRS：EKF3 横滚/俯仰角不一致，相差 {0}°。请等待或重启</value>
+    <comment>"Arm: AHRS: EKF3 Roll/Pitch inconsistent {0} deg. Wait or reboot"</comment>
+  </data>
+  <data name="3917732974a8616c487ad24dce81508efef4df2102e4e8ed7c0a6e184a69d5b2" xml:space="preserve">
+    <value>解锁：AHRS：EKF3 偏航角不一致，相差 {0}°</value>
+    <comment>"Arm: AHRS: EKF3 Yaw inconsistent by {0} deg"</comment>
+  </data>
+  <data name="86ba032f8b95ac0e82a63a11db92b2e7dced67e8931cb17bc597bd35ba8956a0" xml:space="preserve">
+    <value>解锁：AHRS：EKF3 偏航角不一致，相差 {0}°。请等待或重启</value>
+    <comment>"Arm: AHRS: EKF3 Yaw inconsistent {0} deg. Wait or reboot"</comment>
   </data>
   <data name="15d2fbec4d9218e0080e0c915c9f977ce347f107ad491a95bec85dcfdfba3349" xml:space="preserve">
     <value>解锁：AHRS：EKF3 核心 {0} 工作异常</value>
@@ -24148,6 +24196,22 @@ VLAN 标记</value>
     <value>解锁前：AHRS：检查 EK3_SRC{0}_YAW</value>
     <comment>"PreArm: AHRS: Check EK3_SRC{0}_YAW"</comment>
   </data>
+  <data name="114268ff0b62241335a14c7071047d308e2d04f87359501b9aa5fff2f86cdfd8" xml:space="preserve">
+    <value>解锁前：AHRS：DCM 横滚/俯仰角不一致，相差 {0}°</value>
+    <comment>"PreArm: AHRS: DCM Roll/Pitch inconsistent by {0} deg"</comment>
+  </data>
+  <data name="dae7e9bd6b685dff5883e39312884a15a6453d5478bac668d3a766b03c0f56d3" xml:space="preserve">
+    <value>解锁前：AHRS：DCM 横滚/俯仰角不一致，相差 {0}°。请等待或重启</value>
+    <comment>"PreArm: AHRS: DCM Roll/Pitch inconsistent {0} deg. Wait or reboot"</comment>
+  </data>
+  <data name="2669ef525f0542dc52d919d0fa6dde28deedd37b51518d03ca1f45b80de2d5cd" xml:space="preserve">
+    <value>解锁前：AHRS：DCM 偏航角不一致，相差 {0}°</value>
+    <comment>"PreArm: AHRS: DCM Yaw inconsistent by {0} deg"</comment>
+  </data>
+  <data name="ac868e2d6f661e9fa994634760e234450ab39ad9634ace0c7557ab1b6dba2eac" xml:space="preserve">
+    <value>解锁前：AHRS：DCM 偏航角不一致，相差 {0}°。请等待或重启</value>
+    <comment>"PreArm: AHRS: DCM Yaw inconsistent {0} deg. Wait or reboot"</comment>
+  </data>
   <data name="fb46c92b3a798e69e35dae20ea0943516bf1ff12b38aecdf7125a06b6cb743d9" xml:space="preserve">
     <value>解锁前：AHRS：EK3 来源需要气压计</value>
     <comment>"PreArm: AHRS: EK3 sources require Baro"</comment>
@@ -24188,9 +24252,41 @@ VLAN 标记</value>
     <value>解锁前：AHRS：EKF 正在开始 GPS 检查</value>
     <comment>"PreArm: AHRS: EKF starting GPS checks"</comment>
   </data>
+  <data name="d1c7755f508c7adff0f75dafceccee7cf46939d9bae34d524becc6293d8834a7" xml:space="preserve">
+    <value>解锁前：AHRS：EKF2 横滚/俯仰角不一致，相差 {0}°</value>
+    <comment>"PreArm: AHRS: EKF2 Roll/Pitch inconsistent by {0} deg"</comment>
+  </data>
+  <data name="d463c71801f8989f1f7c0b99f3aa33989772626a4fdc0aaeaf406d075d1d0f09" xml:space="preserve">
+    <value>解锁前：AHRS：EKF2 横滚/俯仰角不一致，相差 {0}°。请等待或重启</value>
+    <comment>"PreArm: AHRS: EKF2 Roll/Pitch inconsistent {0} deg. Wait or reboot"</comment>
+  </data>
+  <data name="96b6c1ba0cc8875851274d74075e94f4f08eff03bbba0151b1caedf5f17a7c09" xml:space="preserve">
+    <value>解锁前：AHRS：EKF2 偏航角不一致，相差 {0}°</value>
+    <comment>"PreArm: AHRS: EKF2 Yaw inconsistent by {0} deg"</comment>
+  </data>
+  <data name="417d185fbec19c4b7a8e704074e561ccb363593c6af996ea33a74acb77bc2907" xml:space="preserve">
+    <value>解锁前：AHRS：EKF2 偏航角不一致，相差 {0}°。请等待或重启</value>
+    <comment>"PreArm: AHRS: EKF2 Yaw inconsistent {0} deg. Wait or reboot"</comment>
+  </data>
   <data name="c042708a73a66bbd8f5ebeec16e6acad3b03c921b4df3d6f5ad81ae97b533354" xml:space="preserve">
     <value>解锁前：AHRS：EKF2 尚未启动</value>
     <comment>"PreArm: AHRS: EKF2 not started"</comment>
+  </data>
+  <data name="7305b16c8225e78cda5d2674e58073d5fd00f8528618c71f6ecb0ef7eff1d5b9" xml:space="preserve">
+    <value>解锁前：AHRS：EKF3 横滚/俯仰角不一致，相差 {0}°</value>
+    <comment>"PreArm: AHRS: EKF3 Roll/Pitch inconsistent by {0} deg"</comment>
+  </data>
+  <data name="6ab2dd5fb323e483a96cb7bde349bb482c19f8d40487fe5cd97a1a78acbf048b" xml:space="preserve">
+    <value>解锁前：AHRS：EKF3 横滚/俯仰角不一致，相差 {0}°。请等待或重启</value>
+    <comment>"PreArm: AHRS: EKF3 Roll/Pitch inconsistent {0} deg. Wait or reboot"</comment>
+  </data>
+  <data name="fbfe3bf44d02777bfd1b98c905e4b6ade187138aac366a5332f2b432dfe5c855" xml:space="preserve">
+    <value>解锁前：AHRS：EKF3 偏航角不一致，相差 {0}°</value>
+    <comment>"PreArm: AHRS: EKF3 Yaw inconsistent by {0} deg"</comment>
+  </data>
+  <data name="1fd868110db64a79902b8c5707a6e2e9f8dcc78731fe80926462700e03ea7f59" xml:space="preserve">
+    <value>解锁前：AHRS：EKF3 偏航角不一致，相差 {0}°。请等待或重启</value>
+    <comment>"PreArm: AHRS: EKF3 Yaw inconsistent {0} deg. Wait or reboot"</comment>
   </data>
   <data name="5c599900020fc6b14c1845a633931009e6ffd1be5e10897b9a9c77d62a5357cf" xml:space="preserve">
     <value>解锁前：AHRS：EKF3 核心 {0} 工作异常</value>

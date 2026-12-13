@@ -1459,6 +1459,43 @@ namespace MissionPlannerTests.Utilities
             CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, dev, "373b86e9", unmatched);
         });
 
+        [TestMethod]
+        public void AhrsDifferencesRequireCompleteVersionSpecificDiagnostics() => InCulture("zh-CN", () =>
+        {
+            const string legacy = "Arm: AHRS: EKF2 Roll/Pitch inconsistent by 27 deg";
+            const string yaw = "PreArm: AHRS: DCM Yaw inconsistent 180 deg. Wait or reboot";
+            const string tilt = "Arm: AHRS: EKF3 Roll/Pitch inconsistent 27 deg. Wait or reboot";
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040400ff, "502702df",
+                new (string Raw, byte Severity, byte Component, string Display)[]
+                {
+                    (legacy, 2, 1, "解锁：AHRS：EKF2 横滚/俯仰角不一致，相差 27°"),
+                    (legacy.Replace("27", "180"), 2, 1, null), // full 50-byte field without a terminator
+                    (yaw, 2, 1, null)
+                });
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040702ff, "fb773567",
+                new (string Raw, byte Severity, byte Component, string Display)[]
+                {
+                    (tilt, 2, 1, "解锁：AHRS：EKF3 横滚/俯仰角不一致，相差 27°。请等待或重启"),
+                    (tilt, 3, 1, null),
+                    (tilt, 2, 42, null),
+                    (tilt.Replace("27", "027"), 2, 1, null),
+                    (tilt.Replace("EKF3", "EKF4"), 2, 1, null),
+                    (legacy, 2, 1, null)
+                });
+            // The Sub wrapper has a 50-byte failure buffer, including the terminator.
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040702ff, "fb773567",
+                new (string Raw, byte Severity, byte Component, string Display)[]
+                {
+                    (yaw, 2, 1, "解锁前：AHRS：DCM 偏航角不一致，相差 180°。请等待或重启"),
+                    (yaw.Replace("180", "181"), 2, 1, null),
+                    (tilt, 2, 1, null),
+                    (tilt.Substring(0, "Arm: AHRS: ".Length + 49), 2, 1, null)
+                });
+            var unknown = new (string Raw, byte Severity, byte Component, string Display)[] { (yaw, 2, 1, null) };
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040702ff, "fb773568", unknown);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.SUBMARINE, 0x040703ff, "fb773567", unknown);
+        });
+
         private static void CheckDisplayPlayback(MAVLink.MAV_TYPE vehicle, uint version, string hash,
             (string Raw, byte Severity, byte Component, string Display)[] cases,
             bool verifySharedBarometer = true, params (string Raw, byte Severity)[] expectedSpeechNotices)

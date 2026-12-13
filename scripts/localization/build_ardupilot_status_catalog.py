@@ -116,6 +116,7 @@ FIELDS = {
     "fettec_invalid_pole_count": (r"(?:[01]|12[89]|1[3-9][0-9]|2[0-4][0-9]|25[0-5])", "1"),
     "dronecan_native_node_index": (r"(?:12[0-5]|1[01][0-9]|[1-9][0-9]?)", "125"),
     "piccolocan_actuator_index": (r"(?:1[0-6]|[1-9])", "16"),
+    "ahrs_difference_degrees": (r"(?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180)", "27"),
     "prearm_ekf_source_set": (r"[1-3]", "2"),
     "prearm_ekf_first_three_core": (r"[0-2]", "2"),
     "prearm_ekf_first_three_core_one_based": (r"[1-3]", "3"),
