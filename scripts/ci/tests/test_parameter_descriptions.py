@@ -116,6 +116,10 @@ class FormalBundlePackingTests(unittest.TestCase):
 
 
 class ParameterCatalogTests(unittest.TestCase):
+    paired_battery_keys = {f'BATT{i}_{suffix}' for i in ('', *range(2, 10))
+                           for suffix in ('I2C_ADDR', 'MAX_AMPS', 'AMP_OFFSET', 'AMP_PERVLT',
+                                          'CURR_PIN', 'VOLT_MULT', 'VOLT_PIN')}
+
     @classmethod
     def setUpClass(cls):
         # Reuse the parsed read-only inputs. Mutation tests load or copy their own input.
@@ -124,8 +128,20 @@ class ParameterCatalogTests(unittest.TestCase):
         fixture = Path(__file__).with_name('fixtures') / 'parameter_expanded_review.json'
         cls.expanded_review = json.loads(fixture.read_text(encoding='utf-8'))['groups']
 
+        with gzip.open(ROOT / 'localization/parameters/lua-reference.zh-CN.xml.gz') as f:
+            cls.script_references = {
+                (r.get('family'), r.get('version')): {n.get('name') for n in r.findall('note')}
+                for r in ET.parse(f).getroot() if r.get('scope') == 'formal'
+            }
+
+    def script_keys(self, release):
+        # Older reviewed Lua translations still belong to the original fingerprint sets.
+        return self.script_references.get((release.get('family'), release.get('version')), set())
+
     def original_review_records(self, group, release, records):
         """Check both source-verified scopes before applying the original targeted assertions."""
+        scripts = self.script_keys(release)
+        records = {k: p for k, p in records.items() if k not in scripts}
         scope = f"{release.get('family')}/{release.get('version')}"
         expected = self.expanded_review[group][scope]
         added_keys = set(expected['additionalKeys'])
@@ -136,7 +152,7 @@ class ParameterCatalogTests(unittest.TestCase):
             'read-only': {'STAT_RESET'},
             'attitude': {'AHRS_ORIENTATION'},
             'battery': {'BATT_WATT_MAX', *(f'BATT{i}_WATT_MAX' for i in range(2, 10)),
-                        'BATT_VLT_OFFSET', *(f'BATT{i}_VLT_OFFSET' for i in range(2, 10))},
+                        'BATT_VLT_OFFSET', *(f'BATT{i}_VLT_OFFSET' for i in range(2, 10)), *self.paired_battery_keys},
             'compass': {'COMPASS_CAL_FIT', 'COMPASS_LEARN', *(f'COMPASS_ORIENT{s}' for s in ('', '2', '3'))},
         }
         original_records = {key: record for key, record in records.items()
@@ -355,10 +371,12 @@ class ParameterCatalogTests(unittest.TestCase):
         reused = [note['parameter'] for note in self.catalog['descriptionReuse']
                   if note['family'] == 'Rover' and '4.6.3' in note['versions']]
         self.assertEqual(len(rover), len(authored))
-        self.assertCountEqual([*authored, *reused], records.keys())
+        paired = {f'BATT{i}_I2C_ADDR' for i in ('', *range(2, 10), *'ABCDEFG')}
+        scripts = self.script_keys(snapshot)
+        self.assertCountEqual([*authored, *reused, *paired, *scripts], records.keys())
         self.assertEqual(source['parameters'], sum(map(len, records.values())))
-        self.assertTrue(all(catalog_module.equivalent_record(definitions) is not None
-                            for definitions in records.values()))
+        self.assertEqual(paired, {name for name, definitions in records.items()
+                                  if catalog_module.equivalent_record(definitions) is None})
 
     def test_tracker_slice_is_pinned_to_reviewed_statistics_device_ids_and_telemetry(self):
         release = self.bundle.find("release[@family='Tracker'][@version='4.7.1']")
@@ -453,7 +471,13 @@ class ParameterCatalogTests(unittest.TestCase):
                 scoped = {n['parameter']: n for n in notes if n['family'] == family and version in n['versions']
                           and re.fullmatch(r'BATT\d*_.+', n['parameter'])}
                 common = {'BATT_VLT_OFFSET', *(f'BATT{i}_VLT_OFFSET' for i in range(2, 10))}
-                self.assertEqual(params.keys(), scoped.keys() | common)
+                scripts = self.script_keys(release)
+                self.assertEqual(params.keys() - scripts, scoped.keys() | common | self.paired_battery_keys)
+                self.assertTrue(self.paired_battery_keys.isdisjoint(scoped))
+                for key in self.paired_battery_keys:
+                    definitions = release.findall(f".//param[@name='{key}']")
+                    self.assertEqual(3 if key.endswith('_I2C_ADDR') else 2, len(definitions))
+                    self.assertEqual(2, len({p.get('documentation') for p in definitions}))
                 self.assertTrue(common.isdisjoint(scoped))
                 for key in common:
                     pair = release.findall(f".//param[@name='{key}']")

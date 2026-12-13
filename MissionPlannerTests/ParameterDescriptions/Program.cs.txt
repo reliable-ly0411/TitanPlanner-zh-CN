@@ -5323,6 +5323,47 @@ internal static class Program
             "official bundle still prohibits DTDs");
     }
 
+    private static void CheckLuaParameterReferences(ParameterDescriptionStore store, ParameterDescriptionCatalog catalog)
+    {
+        const string key = "BTAG_ENABLE";
+        const string label = "官方 Lua 脚本参考（BatteryTag.lua，未确认设备加载）";
+        var context = Context("Copter", "4.7.3", "d9c5097c");
+        var snapshot = store.Bundled(context);
+        var original = catalog.Present(snapshot, key, false);
+        var translated = catalog.Present(snapshot, key, true);
+        Check(original.Description == snapshot.Find(key).English && translated.Description.StartsWith(original.Description)
+            && translated.Description.Contains(label) && translated.SearchText.Contains("启用电池信息支持")
+            && translated.Units == original.Units && translated.Options == original.Options,
+            "official Lua reference is searchable, does not assert installation and preserves original fields");
+
+        var versionOnly = store.Bundled(Context("Copter", "4.7.3"));
+        Check(catalog.Present(versionOnly, key, true).Description == original.Description,
+            "a version without a build is not evidence for Lua documentation");
+        var other = store.Bundled(Context("Copter", "4.7.3", "aaaaaaaa"));
+        Check(catalog.Present(other, key, true) == null, "a different build cannot use the Lua reference");
+
+        var simContext = store.IdentifyFirmware("ArduCopter2", null, new Version(4, 7, 3, 255), Bytes("7881f752"), true);
+        var simulator = store.Bundled(simContext);
+        Check(simulator.SourceSha256 != snapshot.SourceSha256 &&
+            catalog.Present(simulator, key, true).Description.Contains(label), "simulator has its own Lua binding");
+        var device = snapshot.Find(key);
+        var fingerprint = device.Fingerprint;
+        var english = device.English;
+        try
+        {
+            device.Fingerprint = new string('0', 64);
+            Check(catalog.Present(snapshot, key, true).Description == english, "changed Lua record keeps English");
+            device.Fingerprint = fingerprint;
+            device.English = english + " ";
+            Check(catalog.Present(snapshot, key, true).Description == device.English, "changed Lua prose keeps English");
+        }
+        finally
+        {
+            device.Fingerprint = fingerprint;
+            device.English = english;
+        }
+    }
+
     private static async Task MainAsync(string[] args)
     {
         if (args.Length == 1 && args[0] == "--runtime-catalog-ownership")
@@ -5443,6 +5484,174 @@ internal static class Program
         }
         var bundle = Resource("official"); var catalog = new ParameterDescriptionCatalog(Resource("zh-CN"));
         var bundled = new ParameterDescriptionStore("unused", bundle);
+        if (args.Length == 0 || (args.Length == 1 && args[0] == "--combined-references"))
+        {
+            var sample = bundled.Bundled(Context("Copter", "4.7.3", "d9c5097c"));
+            var prior = catalog.Present(sample, "BATT_SOC1_IDX", true);
+            Check(prior.Description == "Battery estimator index\n\n中文说明：\n电池估算器索引。", "existing exact Lua text takes precedence");
+            Check(catalog.Present(sample, "BTAG_ENABLE", true).SearchText.Contains("BatteryTag.lua"), "new script reference in same build");
+            Check(catalog.Present(sample, "BATT_MAX_AMPS", true).SearchText.Contains("定义 2（INA239）"), "multiple definitions stay separate");
+            Check(catalog.Present(sample, "BATT_VLT_OFFSET", true).SearchText.Contains("各定义共用的中文说明"), "common prose preserved");
+            if (args.Length != 0)
+            {
+                Console.WriteLine("Combined references: " + assertions + " assertions passed.");
+                return;
+            }
+        }
+        if (args.Length == 0 || (args.Length == 1 && args[0] == "--lua-references"))
+        {
+            CheckLuaParameterReferences(new ParameterDescriptionStore("unused", bundle, null, null, Resource("simulator")), catalog);
+            if (args.Length != 0)
+            {
+                Console.WriteLine("Lua references: " + assertions + " assertions passed.");
+                return;
+            }
+        }
+        if (args.Length == 1 && (args[0] == "--paired-descriptions" || args[0] == "--paired-wording"))
+        {
+            var simulator = new ParameterDescriptionStore("unused", null, null, null, Resource("simulator"));
+            var pairs = XElement.Parse(Encoding.UTF8.GetString(Resource("paired")));
+            bool wording = args[0] == "--paired-wording";
+            int formalCount = 0, simulatorCount = 0;
+            foreach (var release in pairs.Elements("release"))
+            {
+                var notes = release.Elements("note").Where(n =>
+                    ((string)n.Attribute("name")).StartsWith("BATT", StringComparison.Ordinal) != wording).ToArray();
+                if (notes.Length == 0) continue;
+                var family = (string)release.Attribute("family");
+                var version = (string)release.Attribute("version");
+                var git = (string)release.Attribute("git");
+                var sim = (string)release.Attribute("scope") == "simulator";
+                var context = sim ? simulator.IdentifyFirmware(Firmware(family), null,
+                    new Version(version + "." + (string)release.Attribute("ft")), Bytes(git.Substring(0, 8)), true)
+                    : Context(family, version, git);
+                var snapshot = (sim ? simulator : bundled).Bundled(context);
+                Check(snapshot.GitSha == git && snapshot.SourceSha256 == (string)release.Attribute("source"),
+                    "paired metadata identity " + family + version);
+                foreach (var note in notes)
+                {
+                    var name = (string)note.Attribute("name");
+                    var record = snapshot.Find(name);
+                    var raw = catalog.Present(snapshot, name, false);
+                    var translated = catalog.Present(snapshot, name, true);
+                    Check(record.Ambiguous && raw.Description == record.English
+                        && translated.Description == record.English + "\n\n[官方含多个定义，需核对适用机型或后端]\n\n按原文顺序列出的中文说明：\n" + note.Value,
+                        "all backend definitions remain in order " + name + git);
+                    Check(raw.Options == translated.Options && raw.Units == translated.Units, "unaltered fields " + name);
+                    var lines = note.Value.Split('\n');
+                    Check(lines.Length == (name.EndsWith("_I2C_ADDR", StringComparison.Ordinal) && (sim || version.StartsWith("4.7.", StringComparison.Ordinal)) ? 3 : 2)
+                        && lines.Select((line, i) => line.StartsWith("定义 " + (i + 1) + "（", StringComparison.Ordinal)
+                            && translated.SearchText.Contains(line) && !raw.SearchText.Contains(line)).All(ok => ok),
+                        "each definition searchable separately " + name);
+                    if (wording)
+                    {
+                        var originalLines = record.English.Split(new[] { "\n\n" }, StringSplitOptions.None);
+                        Check(originalLines.Length == 2 && lines.Length == 2, "two distinct descriptions");
+                        for (int i = 0; i < 2; i++)
+                        {
+                            if (name == "ATC_RAT_PIT_P")
+                                Check(originalLines[i].EndsWith(" output", StringComparison.Ordinal)
+                                    == lines[i].Contains("实际俯仰角速度输出"), "retain output distinction");
+                            else
+                                Check(originalLines[i].Contains("swashplate 1") == lines[i].Contains("倾斜盘 1 ")
+                                    && lines[i].Contains("倾斜盘"), "retain swashplate instance");
+                        }
+                    }
+                    if (sim) simulatorCount++; else formalCount++;
+                }
+            }
+            if (wording)
+            {
+                Check(formalCount == 105 && simulatorCount == 15, "paired wording coverage");
+                var identity = Context("Copter", "4.7.3", "d9c5097c");
+                var pinned = bundled.Bundled(identity);
+                const string parameter = "H_SW_H3_SV2_POS";
+                var nodes = new XElement("parameters", new XAttribute("name", "H_"));
+                using (var input = ParameterDescriptionSnapshot.OpenDescriptionStream(bundle, embedded: true))
+                using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(input, ParameterDescriptionSnapshot.MaxFormalBundleCharacters))
+                {
+                    while (reader.ReadToFollowing("release"))
+                    {
+                        if (reader.GetAttribute("gitSha") != pinned.GitSha || reader.GetAttribute("family") != "Copter") continue;
+                        using (var part = reader.ReadSubtree())
+                            nodes.Add(XElement.Load(part).Descendants("param").Where(p => (string)p.Attribute("name") == parameter));
+                        break;
+                    }
+                }
+                var root = new XElement("paramfile",
+                    new XElement("vehicles", new XElement("parameters", new XAttribute("name", identity.VehicleName))),
+                    new XElement("libraries", nodes));
+                bool ShowsPair(string digest, ParameterDescriptionContext ctx)
+                {
+                    var sample = ParameterDescriptionSnapshot.Parse(Bytes(root.ToString()), ctx, false, digest, pinned.GitSha);
+                    return catalog.Present(sample, parameter, true)?.SearchText.Contains("倾斜盘未编号") == true;
+                }
+                Check(ShowsPair(pinned.SourceSha256, identity), "exact wording fixture");
+                Check(!ShowsPair(new string('0', 64), identity), "wrong wording source");
+                Check(!ShowsPair(pinned.SourceSha256, Context("Copter", "4.7.3", "deadbeef")), "wrong build");
+                nodes.ReplaceNodes(nodes.Elements().Reverse().ToArray());
+                Check(!ShowsPair(pinned.SourceSha256, identity), "reversed wording");
+                nodes.ReplaceNodes(nodes.Elements().Reverse().ToArray());
+                nodes.SetAttributeValue("name", "H2_");
+                Check(!ShowsPair(pinned.SourceSha256, identity), "wrong group");
+                nodes.SetAttributeValue("name", "H_");
+                nodes.Elements().First().Element("field").Value = "changed";
+                Check(!ShowsPair(pinned.SourceSha256, identity), "changed field");
+                Console.WriteLine("Paired wording: " + formalCount + " formal, " + simulatorCount + " simulator, " + assertions + " assertions passed.");
+                return;
+            }
+            Check(formalCount == 3040 && simulatorCount == 1008, "paired coverage by exact identity");
+            const string key = "BATT_I2C_ADDR";
+            var exact = Context("Copter", "4.7.3", "d9c5097c");
+            var known = bundled.Bundled(exact);
+            var source = known.SourceSha256;
+            var build = known.GitSha;
+            var file = new XElement("paramfile",
+                new XElement("vehicles", new XElement("parameters", new XAttribute("name", exact.VehicleName))),
+                new XElement("libraries", new XElement("parameters", new XAttribute("name", "BATT_"))));
+            var group = file.Element("libraries").Element("parameters");
+            using (var stream = ParameterDescriptionSnapshot.OpenDescriptionStream(bundle, embedded: true))
+            using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(stream, ParameterDescriptionSnapshot.MaxFormalBundleCharacters))
+            {
+                while (reader.ReadToFollowing("release"))
+                {
+                    if (reader.GetAttribute("gitSha") != build || reader.GetAttribute("family") != "Copter") continue;
+                    using (var part = reader.ReadSubtree())
+                        group.Add(XElement.Load(part).Descendants("param").Where(p => (string)p.Attribute("name") == key));
+                    break;
+                }
+            }
+            bool HasTranslation(XElement root, string sha, string revision, ParameterDescriptionContext ctx)
+            {
+                var sample = ParameterDescriptionSnapshot.Parse(Bytes(root.ToString()), ctx, false, sha, revision);
+                return catalog.Present(sample, key, true)?.SearchText.Contains("说明零值探测") == true;
+            }
+            Check(HasTranslation(file, source, build, exact), "three original definitions");
+            Check(!HasTranslation(file, new string('0', 64), build, exact), "wrong digest");
+            Check(!HasTranslation(file, source, "d9c5097c" + new string('0', 32), exact), "wrong full commit");
+            Check(!HasTranslation(file, source, build, Context("Copter", "4.7.3")), "version alone");
+            Check(!HasTranslation(file, source, build, Context("Copter", "4.7.3", "deadbeef")), "wrong reported build");
+            Check(!HasTranslation(file, source, build, Context("Copter", "4.7.2", "d9c5097c")), "wrong version");
+            foreach (var change in new[] { "order", "missing", "extra", "group", "field", "english", "repeat" })
+            {
+                var copy = new XElement(file);
+                var nodes = copy.Descendants("param").ToArray();
+                var parent = nodes[0].Parent;
+                if (change == "order") parent.ReplaceNodes(nodes.Reverse().ToArray());
+                if (change == "missing") nodes[2].Remove();
+                if (change == "extra") parent.Add(new XElement(nodes[0]));
+                if (change == "group") parent.SetAttributeValue("name", "BATT2_");
+                if (change == "field") nodes[1].Element("field").Value = "changed";
+                if (change == "english") nodes[1].SetAttributeValue("documentation", "changed");
+                if (change == "repeat")
+                {
+                    parent.ReplaceNodes(new XElement(nodes[0]), new XElement(nodes[0]), new XElement(nodes[1]));
+                }
+                Check(!HasTranslation(copy, source, build, exact), "reject changed definition " + change);
+            }
+            Console.WriteLine("Paired descriptions: " + formalCount + " formal, " + simulatorCount + " simulator, " + assertions + " assertions passed.");
+            return;
+        }
         if (args.Length == 1 && args[0] == "--common-descriptions")
         {
             var exact = Context("Copter", "4.7.3", "d9c5097c");
@@ -5461,8 +5670,11 @@ internal static class Program
             var sim = simulator.Bundled(context);
             Check(sim.Find(name).Ambiguous && catalog.Present(sim, name, true).SearchText.Contains("二极管压降"),
                 "registered simulator document");
-            Check(catalog.Present(sim, "BATT_MAX_AMPS", true).Description == sim.Find("BATT_MAX_AMPS").English
-                + "\n\n[官方含多个定义，需核对适用机型或后端]", "different backends remain unresolved");
+            var amps = catalog.Present(sim, "BATT_MAX_AMPS", true);
+            Check(sim.Find("BATT_MAX_AMPS").Ambiguous && amps.Description.StartsWith(sim.Find("BATT_MAX_AMPS").English
+                + "\n\n[官方含多个定义，需核对适用机型或后端]", StringComparison.Ordinal)
+                && amps.SearchText.Contains("定义 1（INS2XX（照录））") && amps.SearchText.Contains("定义 2（INA239）")
+                && !amps.SearchText.Contains("各定义共用"), "different backends remain unresolved");
             Console.WriteLine("Common descriptions: " + assertions + " assertions passed.");
             return;
         }
@@ -5825,99 +6037,99 @@ internal static class Program
             ["Plane-4.3.4"] = 30,
             ["Plane-4.3.5"] = 30,
             ["Plane-4.3.7"] = 30,
-            ["Copter-4.4.0"] = 3382,
-            ["Copter-4.4.1"] = 3382,
-            ["Copter-4.4.2"] = 3382,
-            ["Copter-4.4.3"] = 3382,
-            ["Plane-4.4.0"] = 3423,
-            ["Plane-4.4.1"] = 3423,
-            ["Plane-4.4.2"] = 3423,
-            ["Plane-4.4.3"] = 3423,
-            ["Rover-4.7.1"] = 4963,
+            ["Copter-4.4.0"] = 3433,
+            ["Copter-4.4.1"] = 3433,
+            ["Copter-4.4.2"] = 3433,
+            ["Copter-4.4.3"] = 3433,
+            ["Plane-4.4.0"] = 3469,
+            ["Plane-4.4.1"] = 3469,
+            ["Plane-4.4.2"] = 3469,
+            ["Plane-4.4.3"] = 3469,
+            ["Rover-4.7.1"] = 5297,
             ["Sub-4.0.0"] = 32,
             ["Sub-4.0.1"] = 32,
             ["Sub-4.0.2"] = 32,
-            ["Copter-4.6.0"] = 4469,
-            ["Copter-4.6.1"] = 4474,
-            ["Copter-4.6.2"] = 4474,
-            ["Plane-4.6.0"] = 4549,
-            ["Plane-4.6.1"] = 4556,
-            ["Plane-4.6.2"] = 4564,
-            ["Rover-4.6.0"] = 4266,
-            ["Rover-4.6.1"] = 4266,
-            ["Rover-4.6.2"] = 4262,
-            ["Tracker-4.6.0"] = 2454,
-            ["Tracker-4.6.1"] = 2454,
-            ["Tracker-4.6.2"] = 2454,
-            ["Copter-4.5.0"] = 4123,
-            ["Copter-4.5.1"] = 4129,
-            ["Copter-4.5.2"] = 4132,
-            ["Copter-4.5.3"] = 4133,
-            ["Copter-4.5.4"] = 4133,
-            ["Copter-4.5.5"] = 4199,
-            ["Plane-4.5.0"] = 4197,
-            ["Plane-4.5.1"] = 4204,
-            ["Plane-4.5.2"] = 4207,
-            ["Plane-4.5.3"] = 4207,
-            ["Plane-4.5.4"] = 4207,
-            ["Plane-4.5.5"] = 4273,
-            ["Rover-4.5.0"] = 3916,
-            ["Rover-4.5.1"] = 3922,
-            ["Rover-4.5.2"] = 3925,
-            ["Rover-4.5.3"] = 3926,
-            ["Rover-4.5.4"] = 3926,
-            ["Rover-4.5.5"] = 3992,
-            ["Sub-4.5.1"] = 2890,
-            ["Sub-4.5.3"] = 2890,
-            ["Tracker-4.5.0"] = 2241,
-            ["Tracker-4.5.1"] = 2241,
-            ["Tracker-4.5.2"] = 2241,
-            ["Tracker-4.5.3"] = 2241,
-            ["Tracker-4.5.4"] = 2241,
-            ["Tracker-4.5.5"] = 2241,
-            ["Copter-4.7.0"] = 5210,
-            ["Plane-4.7.0"] = 5259,
-            ["Rover-4.7.0"] = 4966,
-            ["Sub-4.7.0"] = 4908,
-            ["Tracker-4.7.0"] = 3133,
-            ["Copter-4.5.6"] = 4198,
-            ["Plane-4.5.6"] = 4272,
-            ["Rover-4.5.6"] = 3991,
-            ["Tracker-4.5.6"] = 2241,
-            ["Copter-4.5.7"] = 4255,
-            ["Copter-4.6.3"] = 4530,
-            ["Copter-4.7.1"] = 5248,
-            ["Plane-4.5.7"] = 4320,
-            ["Plane-4.6.3"] = 4610,
-            ["Plane-4.7.1"] = 5310,
-            ["Sub-4.7.1"] = 4935,
-            ["Rover-4.6.3"] = 4323,
-            ["Tracker-4.7.1"] = 3182,
-            ["Copter-4.7.2"] = 5248,
-            ["Plane-4.7.2"] = 5313,
-            ["Copter-4.7.3"] = 5278,
-            ["Plane-4.7.3"] = 5317,
-            ["Copter-4.4.4"] = 3421,
+            ["Copter-4.6.0"] = 4657,
+            ["Copter-4.6.1"] = 4662,
+            ["Copter-4.6.2"] = 4662,
+            ["Plane-4.6.0"] = 4732,
+            ["Plane-4.6.1"] = 4739,
+            ["Plane-4.6.2"] = 4747,
+            ["Rover-4.6.0"] = 4449,
+            ["Rover-4.6.1"] = 4449,
+            ["Rover-4.6.2"] = 4445,
+            ["Tracker-4.6.0"] = 2637,
+            ["Tracker-4.6.1"] = 2637,
+            ["Tracker-4.6.2"] = 2637,
+            ["Copter-4.5.0"] = 4280,
+            ["Copter-4.5.1"] = 4286,
+            ["Copter-4.5.2"] = 4289,
+            ["Copter-4.5.3"] = 4290,
+            ["Copter-4.5.4"] = 4290,
+            ["Copter-4.5.5"] = 4356,
+            ["Plane-4.5.0"] = 4349,
+            ["Plane-4.5.1"] = 4356,
+            ["Plane-4.5.2"] = 4359,
+            ["Plane-4.5.3"] = 4359,
+            ["Plane-4.5.4"] = 4359,
+            ["Plane-4.5.5"] = 4425,
+            ["Rover-4.5.0"] = 4068,
+            ["Rover-4.5.1"] = 4074,
+            ["Rover-4.5.2"] = 4077,
+            ["Rover-4.5.3"] = 4078,
+            ["Rover-4.5.4"] = 4078,
+            ["Rover-4.5.5"] = 4144,
+            ["Sub-4.5.1"] = 3037,
+            ["Sub-4.5.3"] = 3037,
+            ["Tracker-4.5.0"] = 2393,
+            ["Tracker-4.5.1"] = 2393,
+            ["Tracker-4.5.2"] = 2393,
+            ["Tracker-4.5.3"] = 2393,
+            ["Tracker-4.5.4"] = 2393,
+            ["Tracker-4.5.5"] = 2393,
+            ["Copter-4.7.0"] = 5549,
+            ["Plane-4.7.0"] = 5593,
+            ["Rover-4.7.0"] = 5300,
+            ["Sub-4.7.0"] = 5242,
+            ["Tracker-4.7.0"] = 3467,
+            ["Copter-4.5.6"] = 4355,
+            ["Plane-4.5.6"] = 4424,
+            ["Rover-4.5.6"] = 4143,
+            ["Tracker-4.5.6"] = 2393,
+            ["Copter-4.5.7"] = 4391,
+            ["Copter-4.6.3"] = 4711,
+            ["Copter-4.7.1"] = 5587,
+            ["Plane-4.5.7"] = 4451,
+            ["Plane-4.6.3"] = 4786,
+            ["Plane-4.7.1"] = 5619,
+            ["Sub-4.7.1"] = 5269,
+            ["Rover-4.6.3"] = 4495,
+            ["Tracker-4.7.1"] = 3484,
+            ["Copter-4.7.2"] = 5587,
+            ["Plane-4.7.2"] = 5622,
+            ["Copter-4.7.3"] = 5592,
+            ["Plane-4.7.3"] = 5626,
+            ["Copter-4.4.4"] = 3471,
             ["Copter-4.3.8"] = 3089,
             ["Copter-4.2.4"] = 2904,
             ["Copter-4.1.6"] = 2765,
-            ["Plane-4.4.4"] = 3455,
+            ["Plane-4.4.4"] = 3500,
             ["Plane-4.3.8"] = 3164,
             ["Plane-4.1.7"] = 2894,
-            ["Rover-4.7.2"] = 5033,
-            ["Rover-4.7.3"] = 5037,
-            ["Rover-4.5.7"] = 4047,
-            ["Rover-4.4.0"] = 3217,
+            ["Rover-4.7.2"] = 5335,
+            ["Rover-4.7.3"] = 5339,
+            ["Rover-4.5.7"] = 4175,
+            ["Rover-4.4.0"] = 3262,
             ["Rover-4.2.3"] = 2707,
             ["Rover-4.1.5"] = 2609,
-            ["Sub-4.7.2"] = 4935,
-            ["Sub-4.7.3"] = 4965,
+            ["Sub-4.7.2"] = 5269,
+            ["Sub-4.7.3"] = 5274,
             ["Sub-4.1.2"] = 1662,
             ["Sub-4.0.3"] = 1307,
-            ["Tracker-4.7.2"] = 3182,
-            ["Tracker-4.7.3"] = 3182,
-            ["Tracker-4.6.3"] = 2496,
-            ["Tracker-4.5.7"] = 2268
+            ["Tracker-4.7.2"] = 3484,
+            ["Tracker-4.7.3"] = 3484,
+            ["Tracker-4.6.3"] = 2668,
+            ["Tracker-4.5.7"] = 2396
         };
         Check(releases.Length == expectedCounts.Count, "pinned release subsets");
         await CheckReconstructed(allReleases.Where(r => (string)r.Attribute("sourceKind") == "reconstructed").ToArray(),
@@ -6014,8 +6226,9 @@ internal static class Program
             Check(options.Options == catalog.Present(metadata, "BATT_OPTIONS", false).Options &&
                 mask.Options == catalog.Present(metadata, "BATT_SUM_MASK", false).Options &&
                 mask.SearchText.Contains("本实例之后编号"), "battery monitor and sum mask retain official bit labels");
-            Check(metadata.Find("BATT_IDX") == null && metadata.Find("BATT2_VOLT_MULT") == null,
-                "script key conflict and duplicate backend metadata stay outside the bundle");
+            Check(metadata.Find("BATT_IDX") == null && metadata.Find("BATT2_VOLT_MULT").Ambiguous
+                && catalog.Present(metadata, "BATT2_VOLT_MULT", true).SearchText.Contains("仅说明换算关系"),
+                "script conflict excluded and both backend descriptions preserved");
             var record = metadata.Find("BATT_CAPACITY");
             Check(catalog.Chinese(scope, record.Name, "Description", null, record.English,
                 out bool capacityPending, "changed-increment") == null && capacityPending, "changed battery metadata keeps English");
@@ -6215,17 +6428,24 @@ internal static class Program
                     var rawText = catalog.Present(snapshot, name, false);
                     var definitions = release.Descendants("param").Where(node => (string)node.Attribute("name") == name).ToArray();
                     var joined = string.Join("\n\n", definitions.Select(node => (string)node.Attribute("documentation")).Distinct());
-                    Check(definitions.Length == 2 && record.Name == name && record.English == joined && rawText.Description == joined,
-                        "both definitions remain intact: " + name);
-                    Check(text.Description.StartsWith(joined + "\n\n[官方含多个定义，需核对适用机型或后端]\n\n各定义共用的中文说明：\n", StringComparison.Ordinal)
-                        && text.Units == rawText.Units && text.Options == rawText.Options, "common prose only: " + name);
+                    bool paired = (name.StartsWith("BATT", StringComparison.Ordinal) && !name.EndsWith("_VLT_OFFSET", StringComparison.Ordinal))
+                        || name == "ATC_RAT_PIT_P" || name == "H_SW_H3_ENABLE" || name == "H_SW_H3_SV2_POS"
+                        || name == "H_SW_H3_SV3_POS" || name == "H_SW_LIN_SVO";
+                    int count = paired && name.EndsWith("_I2C_ADDR", StringComparison.Ordinal) && version.StartsWith("4.7.", StringComparison.Ordinal) ? 3 : 2;
+                    Check(definitions.Length == count && record.Name == name && record.English == joined && rawText.Description == joined,
+                        "original definitions remain intact: " + name);
+                    var heading = paired ? "按原文顺序列出的中文说明：\n定义 1（" : "各定义共用的中文说明：\n";
+                    Check(text.Description.StartsWith(joined + "\n\n[官方含多个定义，需核对适用机型或后端]\n\n" + heading, StringComparison.Ordinal)
+                        && text.Units == rawText.Units && text.Options == rawText.Options, "reviewed prose only: " + name);
                     continue;
                 }
                 Check(record.Name == name && record.English == english, "parameter name and English preserved: " + name);
                 bool tuneHasTranslatedOption = family == "Plane" && version == "4.7.3" && name == "TUNE_PARAM";
                 bool withheld = ConflictingDescriptions.Contains((family, version, name));
                 Check(withheld ? HasEnglishFallback(catalog, snapshot, name)
-                    : text.Description.StartsWith(english, StringComparison.Ordinal) && text.Description.Contains("中文说明："),
+                    : text.Description.StartsWith(english, StringComparison.Ordinal)
+                        && (text.Description.Contains("中文说明：")
+                            || ((string)p.Parent.Attribute("name") == "Lua Script" && text.Description.Contains("官方 Lua 脚本参考（"))),
                     "English precedes the exact description status: " + name);
                 Check(!text.Description.Contains("待复核"), "fingerprint agrees with reviewed catalog: " + name);
                 Check(catalog.Present(snapshot, name, false).Description == english, "other languages retain English: " + name);

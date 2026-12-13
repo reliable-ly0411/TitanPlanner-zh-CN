@@ -136,7 +136,10 @@ namespace MissionPlanner.Utilities
         public string Units { get; internal set; }
         public string Range { get; internal set; }
         public bool Ambiguous { get; internal set; }
+        internal bool IsLuaScript { get; set; }
         internal string SharedLibraryGroup { get; set; }
+        internal string PairedGroup { get; set; }
+        internal string PairedOrder { get; set; }
         public string Fingerprint { get; internal set; }
         public IList<ParameterDescriptionChoice> Values { get; internal set; }
         public IList<ParameterDescriptionChoice> Bits { get; internal set; }
@@ -253,6 +256,8 @@ namespace MissionPlanner.Utilities
                 records[definition.Key] = new ParameterDescriptionRecord
                 {
                     Name = definition.Key, Ambiguous = ambiguous,
+                    IsLuaScript = !ambiguous && nodes.All(n => n.Parent.Parent.Name == "libraries"
+                        && (string)n.Parent.Attribute("name") == "Lua Script"),
                     SharedLibraryGroup = ambiguous && nodes.Count == 2 && nodes.All(n =>
                         n.Parent.Parent.Name == "libraries" && (string)n.Parent.Attribute("name") == (string)p.Parent.Attribute("name"))
                         ? (string)p.Parent.Attribute("name") : null,
@@ -262,6 +267,15 @@ namespace MissionPlanner.Utilities
                     Values = Choices(nodes.SelectMany(n => n.Elements("values").Elements("value"))),
                     Bits = Choices(nodes.SelectMany(n => n.Elements("bitmask").Elements("bit")))
                 };
+                // The ordinary fingerprint intentionally ignores order and duplicate copies.
+                // Paired notes also bind the complete sequence, including repeated definitions.
+                if (ambiguous && (nodes.Count == 2 || nodes.Count == 3) && nodes.All(n =>
+                        n.Parent.Parent.Name == "libraries" && (string)n.Parent.Attribute("name") == (string)p.Parent.Attribute("name")))
+                {
+                    records[definition.Key].PairedGroup = (string)p.Parent.Attribute("name");
+                    records[definition.Key].PairedOrder = ParameterDescriptionCatalog.Hash(Encoding.UTF8.GetBytes(
+                        string.Join("\u001d", nodes.Select(DefinitionSignature))));
+                }
                 if (records[definition.Key].Bits.Count == 0)
                 {
                     var rawBits = field("Bitmask");
@@ -435,6 +449,72 @@ namespace MissionPlanner.Utilities
             return note?.Value;
         }
 
+        // A matching document identifies the official script reference, not a script installed on the device.
+        private static readonly Lazy<ILookup<string, XElement>> LuaReferences =
+            new Lazy<ILookup<string, XElement>>(() =>
+            {
+                using (var stream = typeof(ParameterDescriptionCatalog).Assembly.GetManifestResourceStream(
+                    "MissionPlanner.Utilities.ParameterDescriptions.lua.xml"))
+                {
+                    if (stream == null) return Enumerable.Empty<XElement>().ToLookup(e => e.Value);
+                    using (var gzip = new GZipStream(stream, CompressionMode.Decompress))
+                    using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(gzip, embedded: false))
+                        return XElement.Load(reader).Elements("release")
+                            .ToLookup(e => (string)e.Attribute("source"), StringComparer.Ordinal);
+                }
+            });
+
+        private static string LuaReference(ParameterDescriptionSnapshot snapshot, ParameterDescriptionRecord record)
+        {
+            var context = snapshot.Context;
+            if (!snapshot.MatchesReportedBuild || context.ReportedGitSha.Length < 8 || snapshot.GitSha.Length != 40)
+                return null;
+
+            var type = context.SimulatorFirmwareType;
+            var release = LuaReferences.Value[snapshot.SourceSha256].SingleOrDefault(r =>
+                (string)r.Attribute("scope") == (type.HasValue ? "simulator" : "formal")
+                && (string)r.Attribute("ft") == (type.HasValue ? type.Value.ToString(CultureInfo.InvariantCulture) : "")
+                && (string)r.Attribute("family") == context.Family && (string)r.Attribute("version") == context.Version
+                && (string)r.Attribute("git") == snapshot.GitSha);
+            var note = release?.Elements("note").SingleOrDefault(n =>
+                (string)n.Attribute("name") == record.Name && (string)n.Attribute("fingerprint") == record.Fingerprint
+                && (string)n.Attribute("englishSha256") == Hash(Encoding.UTF8.GetBytes(record.English)));
+            if (note == null || string.IsNullOrWhiteSpace((string)note.Attribute("script"))) return null;
+            return "\n\n官方 Lua 脚本参考（" + (string)note.Attribute("script") + "，未确认设备加载）\n" + note.Value;
+        }
+
+        private static readonly Lazy<XElement[]> PairedDescriptions = new Lazy<XElement[]>(() =>
+        {
+            using (var stream = typeof(ParameterDescriptionCatalog).Assembly.GetManifestResourceStream(
+                "MissionPlanner.Utilities.ParameterDescriptions.paired.xml"))
+            {
+                if (stream == null) return new XElement[0];
+                using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(stream, embedded: false))
+                    return XElement.Load(reader).Elements("release").ToArray();
+            }
+        });
+
+        private static string PairedDescription(ParameterDescriptionSnapshot snapshot, ParameterDescriptionRecord record)
+        {
+            var context = snapshot.Context;
+            if (string.IsNullOrEmpty(record.PairedGroup) || snapshot.IsReconstructed || !snapshot.MatchesReportedBuild
+                || context.ReportedGitSha.Length < 8 || snapshot.GitSha.Length != 40) return null;
+
+            var type = context.SimulatorFirmwareType;
+            var release = PairedDescriptions.Value.SingleOrDefault(r =>
+                (string)r.Attribute("scope") == (type.HasValue ? "simulator" : "formal")
+                && (string)r.Attribute("ft") == (type.HasValue ? type.Value.ToString(CultureInfo.InvariantCulture) : "")
+                && (string)r.Attribute("family") == context.Family && (string)r.Attribute("version") == context.Version
+                && (string)r.Attribute("git") == snapshot.GitSha && (string)r.Attribute("source") == snapshot.SourceSha256);
+            if (release == null) return null;
+            var note = release.Elements("note").SingleOrDefault(n =>
+                (string)n.Attribute("name") == record.Name && (string)n.Attribute("group") == record.PairedGroup
+                && (string)n.Attribute("fingerprint") == record.Fingerprint
+                && (string)n.Attribute("orderedSha256") == record.PairedOrder
+                && (string)n.Attribute("englishSha256") == Hash(Encoding.UTF8.GetBytes(record.English)));
+            return note?.Value;
+        }
+
         public ParameterDescriptionText Present(ParameterDescriptionSnapshot snapshot, string name, bool chinese)
         {
             var record = snapshot?.Find(name);
@@ -446,6 +526,11 @@ namespace MissionPlanner.Utilities
                 desc += "\n\n[官方含多个定义，需核对适用机型或后端]";
                 var common = CommonDescription(snapshot, record);
                 if (common != null) desc += "\n\n各定义共用的中文说明：\n" + common;
+                else
+                {
+                    var paired = PairedDescription(snapshot, record);
+                    if (paired != null) desc += "\n\n按原文顺序列出的中文说明：\n" + paired;
+                }
             }
             else if (chinese)
             {
@@ -453,6 +538,7 @@ namespace MissionPlanner.Utilities
                 var zh = catalog.Chinese(snapshot.Context, name, "Description", null, record.English, out review, record.Fingerprint);
                 if (zh != null) desc += "\n\n中文说明：\n" + zh;
                 else if (review) desc += "\n\n[中文说明待复核：英文或关联字段已变化]";
+                else if (record.IsLuaScript) desc += LuaReference(snapshot, record);
                 else desc += "\n\n[暂无已审阅的中文说明，保留英文]";
             }
             var values = record.Values.Select(c => c.Code + ": " + catalog.ChoiceLabel(snapshot.Context, name, "Value", c.Code, c.English, chinese && !record.Ambiguous, record.Fingerprint));

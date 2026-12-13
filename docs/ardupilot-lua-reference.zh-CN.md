@@ -18,6 +18,9 @@
 - **V10** 正式版 Copter、Plane、Sub（4.7.0–4.7.3）。正式版 Rover（4.7.0–4.7.1）。正式版 Tracker（4.7.0）。模拟器 Copter、Plane（4.7.3@7881f752、4.8.0@373b86e8、4.8.0@fe7540b4）。
 - **V11** 正式版 Copter、Sub（4.7.0–4.7.2）。正式版 Plane、Tracker（4.7.0）。正式版 Rover（4.7.0–4.7.1）。
 - **V12** 模拟器 Copter、Plane、Rover（4.8.0@373b86e8、4.8.0@fe7540b4）。
+- **V13** 正式版 Copter、Plane（4.4.4、4.5.0–4.5.7、4.6.0–4.6.3、4.7.0–4.7.3）。正式版 Rover（4.4.0、4.5.0–4.5.7、4.6.0–4.6.3、4.7.0–4.7.3）。正式版 Sub（4.5.1、4.5.3、4.7.0–4.7.3）。正式版 Tracker（4.5.0–4.5.7、4.6.0–4.6.3、4.7.0–4.7.3）。模拟器 Copter、Plane、Rover（4.7.3@7881f752、4.8.0@373b86e8、4.8.0@fe7540b4）。
+- **V14** 正式版 Copter、Plane、Rover、Tracker（4.6.3、4.7.0–4.7.3）。正式版 Sub（4.7.0–4.7.3）。模拟器 Copter、Plane、Rover（4.7.3@7881f752、4.8.0@373b86e8、4.8.0@fe7540b4）。
+- **V15** 正式版 Copter、Plane（4.4.0–4.4.3）。
 
 ## 参数说明
 
@@ -170,6 +173,7 @@
 | `EFI_H6K_FUELTOT` | V02 | 油箱容量，单位为升。 | The capacity of the tank in litres |
 | `EFI_H6K_OPTIONS` | V08 | Halo6000 选项。 | Halo6000 options |
 | `EFI_H6K_TELEM_RT` | V02 | 发送附加发电机遥测数据的频率。 | The rate that additional generator telemetry is sent |
+| `EFI_H6K_START_FN` | V02 | 发电机启停对应的遥控辅助功能编号。零表示禁用启动功能。 | The RC auxilliary function number for start/stop of the generator. Zero to disable start function |
 
 ### drivers/EFI_NMEA2k.lua
 
@@ -190,12 +194,16 @@
 | `EFI_SP_MODEL` | V02 | SkyPower 电喷系统的 ECU 型号。 | SkyPower EFI ECU model |
 | `EFI_SP_TLM_RT` | V01 | 向地面站发送 SkyPower 电喷系统附加遥测数据的频率。 | SkyPower EFI telemetry rate. This is the rate at which extra telemetry values are sent to the GCS |
 | `EFI_SP_UPDATE_HZ` | V01 | SkyPower 电喷系统的更新频率。 | SkyPower EFI update rate |
+| `EFI_SP_GEN_FN` | V01 | SkyPower 电喷系统的发电机控制功能。此 RCn_OPTION 值用于识别控制发电机启停的遥控通道。 | SkyPower EFI generator control function. This is the RCn_OPTION value to use to find the R/C channel used for controlling generator start/stop |
+| `EFI_SP_START_FN` | V01 | SkyPower 电喷系统的启动功能。此 RCn_OPTION 值用于识别控制发动机启动的遥控通道。 | SkyPower EFI start function. This is the RCn_OPTION value to use to find the R/C channel used for controlling engine start |
+| `EFI_SP_THR_RATE` | V01 | SkyPower 电喷系统向发动机发送油门更新的频率。 | SkyPower EFI throttle rate. This sets rate at which throttle updates are sent to the engine |
 
 ### drivers/Generator_SVFFI.lua
 
 | 原键 | 版本 | 中文说明 | 英文原文 |
 |---|---|---|---|
 | `EFI_SVF_ENABLE` | V02 | 启用对 SVFFI 发电机的支持。 | Enable SVFFI generator support |
+| `EFI_SVF_ARMCHECK` | V02 | 解锁前是否检查发电机的解锁状态。 | Check for Generator ARM state before arming |
 
 ### drivers/Hobbywing_DataLink.lua
 
@@ -211,6 +219,8 @@
 |---|---|---|---|
 | `EFI_INF_ENABLE` | V02 | 启用 INF-Inject 电喷（EFI）驱动。 | Enable EFI INF-Inject driver |
 | `EFI_INF_OPTIONS` | V07 | INF 电喷驱动选项。 | EFI INF driver options |
+| `EFI_INF_IGN_AUX` | V07 | INF 电喷系统的油门点火辅助功能。 | EFI INF throttle ignition aux function |
+| `EFI_INF_THR_HZ` | V07 | INF 电喷系统的油门输出频率。 | EFI INF throttle output rate |
 
 ### drivers/LTE_modem.lua
 
@@ -255,5 +265,167 @@
 |---|---|---|---|
 | `TRQL_DEBUG` | V09 | Torqeedo TorqLink 调试级别。 | Torqeedo TorqLink Debug Level |
 | `TRQL_ENABLE` | V09 | 启用 Torqeedo TorqLink。 | Torqeedo TorqLink Enable |
+
+### applets/Aerobatics/FixedWing/plane_aerobatics.lua
+
+| 原键 | 版本 | 中文说明 | 英文原文 |
+|---|---|---|---|
+| `AEROM_ALT_ABORT` | V02 | 单个特技动作或一组动作相对起始高度允许损失的最大高度。 | Maximum allowable loss in altitude during a trick or sequence from its starting altitude. |
+| `AEROM_ANG_ACCEL` | V02 | 特技动作中的最大角加速度。 | Maximum angular acceleration in maneuvers |
+| `AEROM_ANG_TC` | V02 | 平滑期望横滚角的滤波时间。 | This is the time over which we filter the desired roll to smooth it |
+| `AEROM_BOX_WIDTH` | V02 | 特技飞行区域的长度。 | Length of aerobatic "box" |
+| `AEROM_DEBUG` | V02 | 是否输出额外的航迹调试信息。 | This controls the printing of extra debug information on paths |
+| `AEROM_ENTRY_RATE` | V02 | 通过横滚进入新姿态的快慢。 | This controls how rapidly we roll into a new orientation |
+| `AEROM_ERR_COR_D` | V02 | 偏离预定航迹后的回归速度。 | This controls how rapidly we correct back onto the desired path |
+| `AEROM_ERR_COR_P` | V02 | 偏离预定航迹后的回归速度。 | This controls how rapidly we correct back onto the desired path |
+| `AEROM_KE_RUDD` | V02 | 按特技飞行速度维持刀锋飞行时通常使用的方向舵量百分比。 | Percent of rudder normally uses to sustain knife-edge at trick speed |
+| `AEROM_KE_RUDD_LK` | V02 | 根据坡度角计算方向舵修正量时沿航迹向前预看的时间。 | Time to look ahead in the path to calculate rudder correction for bank angle |
+| `AEROM_LKAHD` | V02 | 计算航迹变化率时沿航迹向前预看的时间。 | This is how much time to look ahead in the path for calculating path rates |
+| `AEROM_MIS_ANGLE` | V02 | 非零时表示假定的任务方向，零表示采用航点方向角。 | When set to a non-zero value, this is the assumed direction of the mission. Otherwise the waypoint angle is used |
+| `AEROM_OPTIONS` | V02 | 特技飞行选项。 | Options to control aerobatic behavior |
+| `AEROM_PATH_SCALE` | V02 | 航迹和特技飞行区域的缩放系数。0.5 表示动作中的距离减半，半径不变。 | Scale factor for Path/Box size. 0.5 would half the distances in maneuvers. Radii are unaffected. |
+| `AEROM_ROL_COR_TC` | V02 | 修正横滚误差的时间常数。数值越小，修正越快。 | This is the time constant for correcting roll errors. A smaller value leads to faster roll corrections |
+| `AEROM_SPD_I` | V02 | 为补偿速度误差而增加油门的快慢。 | This controls how rapidly the throttle is raised to compensate for a speed error |
+| `AEROM_SPD_P` | V02 | 为补偿速度误差而增加油门的快慢。 | This controls how rapidly the throttle is raised to compensate for a speed error |
+| `AEROM_STALL_PIT` | V02 | 进入失速转弯最后阶段的俯仰角阈值。 | Pitch threashold for moving to final stage of stall turn |
+| `AEROM_STALL_THR` | V02 | 失速转弯时油门减小到的数值。 | Amount of throttle to reduce to for a stall turn |
+| `AEROM_THR_BOOST` | V02 | 在动作序列中标记为需要增加油门的环节所用的额外油门量。 | This is the extra throttle added in schedule elements marked as needing a throttle boost |
+| `AEROM_THR_MIN` | V02 | 特技动作中使用的最低油门。 | Lowest throttle used during maneuvers |
+| `AEROM_THR_PIT_FF` | V02 | 随俯仰角增加的额外油门量。该值对应 90 度，实际增量与俯仰角成正比。 | This controls how much extra throttle to add based on pitch ange. The value is for 90 degrees and is applied in proportion to pitch |
+| `AEROM_TIME_COR_P` | V02 | 修正航迹位置误差的时间常数。 | This is the time constant for correcting path position errors |
+| `AEROM_TS_I` | V02 | 两架飞机恢复时间同步的快慢。 | This controls how rapidly two aircraft are brought back into time sync |
+| `AEROM_TS_P` | V02 | 两架飞机恢复时间同步的快慢。 | This controls how rapidly two aircraft are brought back into time sync |
+| `AEROM_TS_RATE` | V02 | 飞机间时间同步数据的发送频率。 | This sets the rate we send data for time sync between aircraft |
+| `AEROM_TS_SPDMAX` | V02 | 飞机间时间同步允许的最大速度调整量。 | This sets the maximum speed adjustment for time sync between aircraft |
+| `AEROM_YAW_ACCEL` | V02 | 最大偏航角加速度。 | This is maximum yaw acceleration to use |
+| `TRIK_ACT_FN` | V02 | 用于中止、播报或执行特技动作的遥控通道 _OPTION 功能编号。 | Setting an RC channel's _OPTION to this value will use it for trick action (abort,announce,execute) |
+| `TRIK_COUNT` | V02 | 特技选择遥控通道在整个行程范围内可选的特技动作数量。 | Number of tricks which can be selected over the range of the trik selection RC channel |
+| `TRIK_ENABLE` | V02 | 是否启用开关选择特技动作的功能。启用前隐藏 TRIK 参数。 | Enables Tricks on Switch. TRIK params hidden until enabled |
+| `TRIK_SEL_FN` | V02 | 用于选择特技动作的遥控通道 _OPTION 功能编号。 | Setting an RC channel's _OPTION to this value will use it for trick selection |
+
+### applets/UniversalAutoLand.lua
+
+| 原键 | 版本 | 中文说明 | 英文原文 |
+|---|---|---|---|
+| `ALAND_ENABLE` | V09 | 是否启用自动着陆脚本功能。 | enable Auto land script action |
+| `ALAND_WP_ALT` | V09 | 脚本创建的最后进近航点的高度。 | Altitude of final approach waypoint created by script |
+| `ALAND_WP_DIST` | V09 | 着陆点（HOME）到脚本创建的最后进近航点的距离。该航点位于初始起飞方向的反方向。 | Distance from landing point (HOME) to final approach waypoint created by script in the opposite direction of initial takeoff |
+
+### applets/VTOL-quicktune.lua
+
+| 原键 | 版本 | 中文说明 | 英文原文 |
+|---|---|---|---|
+| `QUIK_AUTO_FILTER` | V01 | 启用后，脚本根据 INS_GYRO_FILTER 自动设置 PID 滤波器。 | When enabled the PID filter settings are automatically set based on INS_GYRO_FILTER |
+| `QUIK_AUTO_SAVE` | V01 | 调参完成到自动保存之间的秒数，适用于使用两段开关的快速调参。 | Number of seconds after completion of tune to auto-save. This is useful when using a 2 position switch for quicktune |
+| `QUIK_AXES` | V01 | 参与调参的轴。 | axes to tune |
+| `QUIK_DOUBLE_TIME` | V01 | 调参参数增至两倍所需的时间。时间越长，调参越慢。 | Time to double a tuning parameter. Raise this for a slower tune. |
+| `QUIK_ENABLE` | V01 | 是否启用快速调参。 | Enable quicktune system |
+| `QUIK_GAIN_MARGIN` | V01 | 检测到振荡后的增益降低幅度。数值越大，调参结果越保守。 | Reduction in gain after oscillation detected. Raise this number to get a more conservative tune |
+| `QUIK_OSC_SMAX` | V01 | 振荡检测阈值。阈值越低，调参结果越保守。 | Threshold for oscillation detection. A lower value will lead to a more conservative tune. |
+| `QUIK_RC_FUNC` | V01 | 控制调参停止、启动和保存的 RCn_OPTION 功能编号。 | RCn_OPTION number to use to control tuning stop/start/save |
+| `QUIK_RP_PI_RATIO` | V01 | 横滚和俯仰的 P 增益与 I 增益之比。比值越大，I 增益越低。 | Ratio between P and I gains for roll and pitch. Raise this to get a lower I gain |
+| `QUIK_YAW_D_MAX` | V01 | 偏航 D 增益上限。 | Maximum value for yaw D gain |
+| `QUIK_YAW_P_MAX` | V01 | 偏航 P 增益上限。 | Maximum value for yaw P gain |
+| `QUIK_Y_PI_RATIO` | V01 | 偏航 P 增益与 I 增益之比。比值越大，I 增益越低。 | Ratio between P and I gains for yaw. Raise this to get a lower I gain |
+
+### applets/copter-deadreckon-home.lua
+
+| 原键 | 版本 | 中文说明 | 英文原文 |
+|---|---|---|---|
+| `DR_ENABLE` | V01 | 是否启用航位推算。 | Deadreckoning Enable |
+| `DR_ENABLE_DIST` | V01 | 启用航位推算的距返航点的距离阈值，单位为米。超过该距离时启用。 | Distance from home (in meters) beyond which the dead reckoning will be enabled |
+| `DR_FLY_ALT_MIN` | V01 | 航位推算期间 Copter 相对返航点的最低飞行高度，单位为米。 | Copter will fly at at least this altitude (in meters) above home during deadreckoning |
+| `DR_FLY_ANGLE` | V01 | 航位推算期间的倾斜角，单位为度。 | lean angle (in degrees) during deadreckoning |
+| `DR_FLY_TIMEOUT` | V01 | 航位推算持续指定秒数后，Copter 尝试切换到 NEXT_MODE。切换失败时保持 Guided_NoGPS 模式。0 表示禁用超时。 | Copter will attempt to switch to NEXT_MODE after this many seconds of deadreckoning.  If it cannot switch modes it will continue in Guided_NoGPS.  Set to 0 to disable timeout |
+| `DR_GPS_SACC_MAX` | V01 | GPS 速度精度指标的上限，默认值为 0.8。超过上限时开始按航位推算返航。上限越低，GPS 质量尚好时也可能触发。上限越高，触发前允许的 GPS 质量越差。0 表示不使用此指标。 | GPS speed accuracy maximum, above which deadreckoning home will begin (default is 0.8).  Lower values trigger with good GPS quality, higher values will allow poorer GPS before triggering. Set to 0 to disable use of GPS speed accuracy |
+| `DR_GPS_SAT_MIN` | V01 | GPS 卫星数下限，默认值为 6。低于下限时开始按航位推算返航。下限越高，GPS 质量尚好时也可能触发。下限越低，触发时的 GPS 质量越差。0 表示不使用卫星数。 | GPS satellite count threshold below which deadreckoning home will begin (default is 6).  Higher values trigger with good GPS quality, Lower values trigger with worse GPS quality. Set to 0 to disable use of GPS satellite count |
+| `DR_GPS_TRIGG_SEC` | V01 | 触发航位推算前 GPS 检查必须连续失败的秒数。 | GPS checks must fail for this many seconds before dead reckoning will be triggered |
+| `DR_NEXT_MODE` | V01 | GPS 恢复或 DR_FLY_TIMEOUT 到期后 Copter 切换到的模式。默认为 6/RTL，-1 表示恢复到触发航位推算前的模式。 | Copter switch to this mode after GPS recovers or DR_FLY_TIMEOUT has elapsed.  Default is 6/RTL.  Set to -1 to return to mode used before deadreckoning was triggered |
+
+### applets/copter_terrain_brake.lua
+
+| 原键 | 版本 | 中文说明 | 英文原文 |
+|---|---|---|---|
+| `TERR_BRK_ALT` | V07 | 地形制动的离地高度阈值。处于 LOITER 模式且离地高度低于此值时，切换到 BRAKE 模式。 | terrain brake altitude. The altitude above the ground below which BRAKE mode will be engaged if in LOITER mode. |
+| `TERR_BRK_ENABLE` | V07 | 是否启用地形制动。 | terrain brake enable |
+| `TERR_BRK_HDIST` | V07 | 自动地形制动的返航点距离阈值。处于返航点周围此距离以内时，脚本不触发制动。 | terrain brake home distance. The distance from home where the auto BRAKE will be enabled. When within this distance of home the script will not activate |
+
+### applets/quadplane_terrain_avoid.lua
+
+| 原键 | 版本 | 中文说明 | 英文原文 |
+|---|---|---|---|
+| `TA_ACT_FN` | V14 | 地形避让开关对应的遥控通道 _OPTION 功能编号。 | Setting an RC channel's _OPTION to this value will use it for Terrain Avoidance enable/disable |
+| `TA_ALT_MAX` | V14 | 地形避让期间允许飞行器爬升到的高度上限，用于防止持续失控爬升。 | This is a limit on how high the terrain avoidane will take the vehicle. It acts a failsafe to prevent vertical flyaways. |
+| `TA_CMTC_ENABLE` | V14 | 地形避让期间是否启用“无法完成爬升”（Can't Make That Climb）功能。 | Whether to enable Can't Make That Climb while running Terrain Avoidance |
+| `TA_CMTC_RAD` | V14 | 盘旋爬升时使用的半径。未设置或小于等于 0 时使用 WP_LOITER_RAD。 | Use this radius for the loiter when trying to gain altitude. If not set or &lt;=0 use WP_LOITER_RAD |
+| `TA_GSP_AIRBRAKE` | V14 | 触发空中制动以降低地速的空速与地速差值阈值。-1 表示禁用。 | This is the limit for triggering airbrake to slow groundspeed as a difference between the airspeed and groundspeed. -1 for disabled. |
+| `TA_GSP_MAX` | V14 | 地形避让期间的地速上限，用于保证传感器读数可靠。-1 表示禁用。 | This is a limit on how fast in groundspeeed terrain avoidance will take the vehicle. This is to allow for reliable sensor readings. -1 for disabled. |
+| `TA_HOME_DIST` | V14 | 距返航点小于此距离时不执行地形避让。 | Terrain avoidance will not be applied if the vehicle is less than this distance from home |
+| `TA_PTCH_DWN_MIN` | V14 | 下方测距值低于此阈值时，开始抬头爬升。 | If the downward distance is less than this value then start Pitching up to gain altitude. |
+| `TA_PTCH_FWD_MIN` | V14 | 前方测距值低于此阈值时，开始抬头爬升。 | If the farwardward distance is less than this value then start Pitching up to gain altitude. |
+| `TA_PTCH_GSP_MIN` | V14 | 允许使用俯仰方式爬升的最低地速。此处按地速判定，与空速无关。 | Minimum Groundspeed (not airspeed) to be flying for Pitching to be used. |
+| `TA_PTCH_TIMEOUT` | V14 | 开始抬头爬升前，下方或前方距离达到阈值的持续时间必须超过此秒数。 | Minimum down or forward distance must be triggered for more than this many seconds to start Pitching |
+| `TA_QUAD_DWN_MIN` | V14 | 下方测距值低于此阈值时，开始以多旋翼方式爬升。 | If the downward distance is less than this value then start Quading up to gain altitude. |
+| `TA_QUAD_FWD_MIN` | V14 | 前方测距值低于此阈值时，开始以多旋翼方式爬升。 | If the farwardward distance is less than this value then start Quading up to gain altitude. |
+| `TA_UPDATE_RATE` | V14 | 地形避让的处理频率。 | Avoidance processing rate |
+
+### applets/rover-quicktune.lua
+
+| 原键 | 版本 | 中文说明 | 英文原文 |
+|---|---|---|---|
+| `RTUN_AUTO_FILTER` | V01 | 启用后，脚本根据 INS_GYRO_FILTER 自动设置 PID 滤波器。 | When enabled the PID filter settings are automatically set based on INS_GYRO_FILTER |
+| `RTUN_AUTO_SAVE` | V01 | 调参完成到自动保存之间的秒数，适用于使用两段开关的快速调参。 | Number of seconds after completion of tune to auto-save. This is useful when using a 2 position switch for quicktune |
+| `RTUN_AXES` | V01 | 参与调参的轴。 | axes to tune |
+| `RTUN_DOUBLE_TIME` | V15 | 调参参数增至两倍所需的时间。时间越长，调参越慢。 | Time to double a tuning parameter. Raise this for a slower tune. |
+| `RTUN_ENABLE` | V01 | 是否启用快速调参。 | Enable quicktune system |
+| `RTUN_FF_GAINMARG` | V15 | 根据实测输出和响应确定的转向角速度前馈（FF）增益削减量。数值越大，调参结果越保守。 | Reduction in Steering Turn Rate FF gain from measured outputs and response. Raise this number to get a more conservative tune |
+| `RTUN_OSC_SMAX` | V15 | 振荡检测阈值。阈值越低，调参结果越保守。 | Threshold for oscillation detection. A lower value will lead to a more conservative tune. |
+| `RTUN_PD_GAINMARG` | V15 | 检测到振荡后 P 和 D 增益的降低幅度。数值越大，调参结果越保守。 | Reduction in P and D gain after oscillation detected. Raise this number to get a more conservative tune |
+| `RTUN_PI_RATIO` | V15 | P 增益与 I 增益之比。比值越大，I 增益越低。0 表示禁用。 | Ratio between P and I gains. Raise this to get a lower I gain, 0 to disable |
+| `RTUN_RC_FUNC` | V01 | 控制调参停止、启动和保存的 RCn_OPTION 功能编号。 | RCn_OPTION number to use to control tuning stop/start/save |
+| `RTUN_SPD_D_MAX` | V15 | 速度 D 增益上限。 | Maximum value for speed D gain |
+| `RTUN_SPD_FFRATIO` | V13 | 实测响应与 CRUISE_THROTTLE 值之间的比率。比率越大，得到的 CRUISE_THROTTLE 值越高。 | Ratio between measured response and CRUISE_THROTTLE value. Raise this to get a higher CRUISE_THROTTLE value |
+| `RTUN_SPD_I_RATIO` | V13 | 速度前馈（FF）增益与 I 增益之间的比率。比率越大，得到的 I 增益越高。0 表示保持 I 增益不变。 | Ratio between speed FF and I gain. Raise this to get a higher I gain, 0 to leave I unchanged |
+| `RTUN_SPD_P_MAX` | V15 | 速度 P 增益上限。 | Maximum value for speed P gain |
+| `RTUN_SPD_P_RATIO` | V13 | 速度前馈（FF）增益与 P 增益之间的比率。比率越大，得到的 P 增益越高。0 表示保持 P 增益不变。 | Ratio between speed FF and P gain. Raise this to get a higher P gain, 0 to leave P unchanged |
+| `RTUN_SPEED_MIN` | V07 | 开始调参所需的最低速度，单位为 m/s。 | The mimimum speed in m/s required for tuning to start |
+| `RTUN_STR_FFRATIO` | V13 | 实测响应与前馈（FF）增益之间的比率。比率越大，得到的前馈增益越高。 | Ratio between measured response and FF gain. Raise this to get a higher FF gain |
+| `RTUN_STR_I_RATIO` | V13 | 转向前馈（FF）增益与 I 增益之间的比率。比率越大，得到的 I 增益越高。0 表示保持 I 增益不变。 | Ratio between steering FF and I gains. Raise this to get a higher I gain, 0 to leave I unchanged |
+| `RTUN_STR_P_RATIO` | V13 | 转向前馈（FF）增益与 P 增益之间的比率。比率越大，得到的 P 增益越高。0 表示保持 P 增益不变。 | Ratio between steering FF and P gains. Raise this to get a higher P gain, 0 to leave P unchanged |
+
+### applets/video-stream-information.lua
+
+| 原键 | 版本 | 中文说明 | 英文原文 |
+|---|---|---|---|
+| `VID1_BITRATE` | V07 | 视频流比特率。 | Video stream bitrate |
+| `VID1_CAMMODEL` | V07 | 视频流所用的摄像头型号。 | Video stream camera model |
+| `VID1_ENCODING` | V07 | 视频流编码格式。 | Video stream encoding |
+| `VID1_FLAG` | V07 | 视频流标志位。 | Video stream flags |
+| `VID1_FRAME_RATE` | V07 | 视频流帧率。 | Video stream frame rate |
+| `VID1_HFOV` | V07 | 视频流的水平视场角。 | Video stream horizontal FOV |
+| `VID1_HRES` | V07 | 视频流的水平分辨率。 | Video stream horizontal resolution |
+| `VID1_ID` | V07 | 视频流标识符。 | Video stream id |
+| `VID1_IPADDR0` | V07 | 视频流 IPv4 地址的第一段。 | Video stream IP Address first octet |
+| `VID1_IPADDR1` | V07 | 视频流 IPv4 地址的第二段。 | Video stream IP Address second octet |
+| `VID1_IPADDR2` | V07 | 视频流 IPv4 地址的第三段。 | Video stream IP Address third octet |
+| `VID1_IPADDR3` | V07 | 视频流 IPv4 地址的第四段。 | Video stream IP Address fourth octet |
+| `VID1_IPPORT` | V07 | 视频流的网络端口号。 | Video stream IP Address Port |
+| `VID1_TYPE` | V07 | 视频流类型。 | Video stream type |
+| `VID1_VRES` | V07 | 视频流的垂直分辨率。 | Video stream vertical resolution |
+
+### applets/x-quad-cg-allocation.lua
+
+| 原键 | 版本 | 中文说明 | 英文原文 |
+|---|---|---|---|
+| `CGA_RATIO` | V07 | 稳定悬停时前后电机输出的比值。正值表示重心在前后电机中点之前，前电机出力更大。 | The ratio between the front and back motor outputs during steady-state hover. Positive when the CoG is in front of the motors midpoint (front motors work harder). |
+
+### drivers/UltraMotion.lua
+
+| 原键 | 版本 | 中文说明 | 英文原文 |
+|---|---|---|---|
+| `UM_CANDRV` | V07 | 指定 CAN 驱动。 | Set CAN driver |
+| `UM_OPTIONS` | V07 | 可选设置。 | Optional settings |
+| `UM_RATE_HZ` | V07 | UltraMotion 舵机的更新频率。 | Update rate for UltraMotion servos |
+| `UM_SERVO_MASK` | V07 | UltraMotion 舵机掩码。 | Mask of UltraMotion servos |
 
 英文原文归 ArduPilot 及其贡献者所有。原文与本对照表按 GPL-3.0-or-later 提供。
