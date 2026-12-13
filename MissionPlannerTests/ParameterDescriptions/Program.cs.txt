@@ -4719,10 +4719,36 @@ internal static class Program
             "RC2 logging note keeps the official choices for its actual build");
     }
 
+    private static void CheckPx4SharedArchiveIdentities(Px4ParameterDescriptionCatalog catalog)
+    {
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        const uint crc = 1797110941u;
+        // The two official Pico releases share the same metadata bytes and component CRC.
+        var first = new byte[] { 0, 0, 0, 0x57, 0x91, 0x53, 0xa3, 0x6e };
+        var patch = new byte[] { 0, 0, 0, 0xfc, 0x5f, 0x45, 0xf0, 0x54 };
+        Px4ParameterDescriptionCatalog.Release Find(uint version, byte[] build) =>
+            catalog.Identify(version, build, 0x0525, 0xa4a7, 0xa4a7, uri, crc);
+
+        var original = Find(0x011000ffu, first);
+        Check(original?.Key.StartsWith("v1.16.0/raspberrypi_pico_default/", StringComparison.Ordinal) == true,
+            "shared archive retains the original release identity");
+        Check(Find(0x011000ffu, patch) == null && Find(0x011002ffu, first) == null,
+            "shared metadata cannot substitute a different build");
+        var updated = Find(0x011002ffu, patch);
+        Check(updated?.Key.StartsWith("v1.16.2/raspberrypi_pico_default/", StringComparison.Ordinal) == true,
+            "shared archive retains the patch release identity");
+        var sensor = updated.Present("SENS_BARO_QNH", true);
+        Check(sensor.SearchText.Contains("海平面修正气压") && sensor.Units == "hPa" &&
+            sensor.Options == "500.0 1500.0" && sensor.Source.Contains("385b18a0e41e103310d9ca5113f7cd9af454a7cf93a7948302d7971aefe439cd"),
+            "archived sensor note keeps the exact metadata, units and range");
+        Check(Find(0x011000ffu, first)?.Key == original.Key, "restoring the original build restores its source");
+    }
+
     private static void CheckPx4ArchivedParameterMetadata()
     {
         const string uri = "mftp://etc/extras/component_general.json.xz";
         var catalog = Px4ParameterDescriptionCatalog.LoadBundled();
+        CheckPx4SharedArchiveIdentities(catalog);
         var build = new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 };
         Px4ParameterDescriptionCatalog.Release Find(uint crc) =>
             catalog.Identify(0x011200ffu, build, 9900, 1, 1, uri, crc);
