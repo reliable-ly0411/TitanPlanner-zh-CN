@@ -332448,6 +332448,1374 @@
     <english>The time (in seconds) of persistent data link loss before GCS failsafe occurs.</english>
     <chinese>数据链路持续中断多久后触发地面站失效保护，单位为秒。</chinese>
   </translation>
+  <translation family="Copter" parameter="GRIP_CAN_ID" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="7df6420fe2f29a1d4d900047ec3f348c6f44ca270412eaf94d1cba670b9442de" recordSha256="0cccab0afc6028b0afbcac16f54bbf1c7680ca3a1eef75588895851eb2ee9068">
+    <english>Refer to https://docs.zubax.com/opengrab_epm_v3#UAVCAN_interface</english>
+    <chinese>UAVCAN 接口说明见英文原文中的 OpenGrab EPM v3 文档链接。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GRIP_CAN_ID" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="7df6420fe2f29a1d4d900047ec3f348c6f44ca270412eaf94d1cba670b9442de" recordSha256="0cccab0afc6028b0afbcac16f54bbf1c7680ca3a1eef75588895851eb2ee9068">
+    <english>Refer to https://docs.zubax.com/opengrab_epm_v3#UAVCAN_interface</english>
+    <chinese>UAVCAN 接口说明见英文原文中的 OpenGrab EPM v3 文档链接。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GRIP_CAN_ID" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0,4.7.1" englishSha256="7df6420fe2f29a1d4d900047ec3f348c6f44ca270412eaf94d1cba670b9442de" recordSha256="0cccab0afc6028b0afbcac16f54bbf1c7680ca3a1eef75588895851eb2ee9068">
+    <english>Refer to https://docs.zubax.com/opengrab_epm_v3#UAVCAN_interface</english>
+    <chinese>UAVCAN 接口说明见英文原文中的 OpenGrab EPM v3 文档链接。</chinese>
+  </translation>
+  <translation family="Sub" parameter="GRIP_CAN_ID" field="Description" versions="4.5.1,4.5.3,4.7.0" englishSha256="7df6420fe2f29a1d4d900047ec3f348c6f44ca270412eaf94d1cba670b9442de" recordSha256="0cccab0afc6028b0afbcac16f54bbf1c7680ca3a1eef75588895851eb2ee9068">
+    <english>Refer to https://docs.zubax.com/opengrab_epm_v3#UAVCAN_interface</english>
+    <chinese>UAVCAN 接口说明见英文原文中的 OpenGrab EPM v3 文档链接。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GRIP_CAN_ID" field="Description" versions="4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="7df6420fe2f29a1d4d900047ec3f348c6f44ca270412eaf94d1cba670b9442de" recordSha256="0cccab0afc6028b0afbcac16f54bbf1c7680ca3a1eef75588895851eb2ee9068">
+    <english>Refer to https://docs.zubax.com/opengrab_epm_v3#UAVCAN_interface</english>
+    <chinese>UAVCAN 接口说明见英文原文中的 OpenGrab EPM v3 文档链接。</chinese>
+  </translation>
+  <translation family="Copter" parameter="GRIP_ENABLE" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="1260a21d18cc4291c01456774d265b9bde345a1cc40bb3baeb1ae094fe0b9777" recordSha256="96ed0019785bdfc5e677a6e5f469e0247a50f080c7b3e36f53ae958beb8b1a3c">
+    <english>Gripper enable/disable</english>
+    <chinese>夹爪功能开关。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GRIP_ENABLE" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="1260a21d18cc4291c01456774d265b9bde345a1cc40bb3baeb1ae094fe0b9777" recordSha256="96ed0019785bdfc5e677a6e5f469e0247a50f080c7b3e36f53ae958beb8b1a3c">
+    <english>Gripper enable/disable</english>
+    <chinese>夹爪功能开关。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GRIP_ENABLE" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0,4.7.1" englishSha256="1260a21d18cc4291c01456774d265b9bde345a1cc40bb3baeb1ae094fe0b9777" recordSha256="96ed0019785bdfc5e677a6e5f469e0247a50f080c7b3e36f53ae958beb8b1a3c">
+    <english>Gripper enable/disable</english>
+    <chinese>夹爪功能开关。</chinese>
+  </translation>
+  <translation family="Sub" parameter="GRIP_ENABLE" field="Description" versions="4.5.1,4.5.3,4.7.0" englishSha256="1260a21d18cc4291c01456774d265b9bde345a1cc40bb3baeb1ae094fe0b9777" recordSha256="96ed0019785bdfc5e677a6e5f469e0247a50f080c7b3e36f53ae958beb8b1a3c">
+    <english>Gripper enable/disable</english>
+    <chinese>夹爪功能开关。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GRIP_ENABLE" field="Description" versions="4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="1260a21d18cc4291c01456774d265b9bde345a1cc40bb3baeb1ae094fe0b9777" recordSha256="96ed0019785bdfc5e677a6e5f469e0247a50f080c7b3e36f53ae958beb8b1a3c">
+    <english>Gripper enable/disable</english>
+    <chinese>夹爪功能开关。</chinese>
+  </translation>
+  <translation family="Copter" parameter="GRIP_NEUTRAL" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="51da23a832ca2d1b22aaf8a2fd3e5db80eb71b7c251f57727d50b97fde876132" recordSha256="4c74bb29232c56bce7477cf7360335ae58634e6129de6087c6858536f8f1def8">
+    <english>PWM value in microseconds sent to grabber when not grabbing or releasing</english>
+    <chinese>夹爪处于空闲状态时收到的中位 PWM 脉宽，单位为微秒。</chinese>
+  </translation>
+  <translation family="Plane" parameter="GRIP_NEUTRAL" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="51da23a832ca2d1b22aaf8a2fd3e5db80eb71b7c251f57727d50b97fde876132" recordSha256="4c74bb29232c56bce7477cf7360335ae58634e6129de6087c6858536f8f1def8">
+    <english>PWM value in microseconds sent to grabber when not grabbing or releasing</english>
+    <chinese>夹爪处于空闲状态时收到的中位 PWM 脉宽，单位为微秒。</chinese>
+  </translation>
+  <translation family="Rover" parameter="GRIP_NEUTRAL" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0,4.7.1" englishSha256="51da23a832ca2d1b22aaf8a2fd3e5db80eb71b7c251f57727d50b97fde876132" recordSha256="4c74bb29232c56bce7477cf7360335ae58634e6129de6087c6858536f8f1def8">
+    <english>PWM value in microseconds sent to grabber when not grabbing or releasing</english>
+    <chinese>夹爪处于空闲状态时收到的中位 PWM 脉宽，单位为微秒。</chinese>
+  </translation>
+  <translation family="Sub" parameter="GRIP_NEUTRAL" field="Description" versions="4.5.1,4.5.3,4.7.0" englishSha256="51da23a832ca2d1b22aaf8a2fd3e5db80eb71b7c251f57727d50b97fde876132" recordSha256="4c74bb29232c56bce7477cf7360335ae58634e6129de6087c6858536f8f1def8">
+    <english>PWM value in microseconds sent to grabber when not grabbing or releasing</english>
+    <chinese>夹爪处于空闲状态时收到的中位 PWM 脉宽，单位为微秒。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="GRIP_NEUTRAL" field="Description" versions="4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="51da23a832ca2d1b22aaf8a2fd3e5db80eb71b7c251f57727d50b97fde876132" recordSha256="4c74bb29232c56bce7477cf7360335ae58634e6129de6087c6858536f8f1def8">
+    <english>PWM value in microseconds sent to grabber when not grabbing or releasing</english>
+    <chinese>夹爪处于空闲状态时收到的中位 PWM 脉宽，单位为微秒。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SIM_GRPE_ENABLE" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="31442ca2cb362dcf75292a007a347f9d1db3aafb4042a3f48a8a9b71f6952cb3" recordSha256="749b286f4ae3ba758099f55ea6265891eb4a48e7c1f2764c916927eabf2eca49">
+    <english>Allows you to enable (1) or disable (0) the gripper servo simulation</english>
+    <chinese>夹爪舵机仿真开关。1 表示启用，0 表示停用。</chinese>
+  </translation>
+  <translation family="Plane" parameter="SIM_GRPE_ENABLE" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="31442ca2cb362dcf75292a007a347f9d1db3aafb4042a3f48a8a9b71f6952cb3" recordSha256="749b286f4ae3ba758099f55ea6265891eb4a48e7c1f2764c916927eabf2eca49">
+    <english>Allows you to enable (1) or disable (0) the gripper servo simulation</english>
+    <chinese>夹爪舵机仿真开关。1 表示启用，0 表示停用。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SIM_GRPE_ENABLE" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0,4.7.1" englishSha256="31442ca2cb362dcf75292a007a347f9d1db3aafb4042a3f48a8a9b71f6952cb3" recordSha256="749b286f4ae3ba758099f55ea6265891eb4a48e7c1f2764c916927eabf2eca49">
+    <english>Allows you to enable (1) or disable (0) the gripper servo simulation</english>
+    <chinese>夹爪舵机仿真开关。1 表示启用，0 表示停用。</chinese>
+  </translation>
+  <translation family="Sub" parameter="SIM_GRPE_ENABLE" field="Description" versions="4.5.1,4.5.3,4.7.0" englishSha256="31442ca2cb362dcf75292a007a347f9d1db3aafb4042a3f48a8a9b71f6952cb3" recordSha256="749b286f4ae3ba758099f55ea6265891eb4a48e7c1f2764c916927eabf2eca49">
+    <english>Allows you to enable (1) or disable (0) the gripper servo simulation</english>
+    <chinese>夹爪舵机仿真开关。1 表示启用，0 表示停用。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="SIM_GRPE_ENABLE" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="31442ca2cb362dcf75292a007a347f9d1db3aafb4042a3f48a8a9b71f6952cb3" recordSha256="749b286f4ae3ba758099f55ea6265891eb4a48e7c1f2764c916927eabf2eca49">
+    <english>Allows you to enable (1) or disable (0) the gripper servo simulation</english>
+    <chinese>夹爪舵机仿真开关。1 表示启用，0 表示停用。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SIM_GRPE_PIN" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="481787371c4bb42a09b1ad574559e88c8245cc7117c4756e69c4bf92fa00c943" recordSha256="c8682e18b7b8e4c001181a250adc582dc7fa447f62d0745ca5f00c5b2b3a96c3">
+    <english>The pin number that the gripper emp is connected to. (start at 1)</english>
+    <chinese>仿真中夹爪所接的引脚编号，从 1 开始。英文原文将该部件标为 emp。</chinese>
+  </translation>
+  <translation family="Plane" parameter="SIM_GRPE_PIN" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="481787371c4bb42a09b1ad574559e88c8245cc7117c4756e69c4bf92fa00c943" recordSha256="c8682e18b7b8e4c001181a250adc582dc7fa447f62d0745ca5f00c5b2b3a96c3">
+    <english>The pin number that the gripper emp is connected to. (start at 1)</english>
+    <chinese>仿真中夹爪所接的引脚编号，从 1 开始。英文原文将该部件标为 emp。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SIM_GRPE_PIN" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0,4.7.1" englishSha256="481787371c4bb42a09b1ad574559e88c8245cc7117c4756e69c4bf92fa00c943" recordSha256="c8682e18b7b8e4c001181a250adc582dc7fa447f62d0745ca5f00c5b2b3a96c3">
+    <english>The pin number that the gripper emp is connected to. (start at 1)</english>
+    <chinese>仿真中夹爪所接的引脚编号，从 1 开始。英文原文将该部件标为 emp。</chinese>
+  </translation>
+  <translation family="Sub" parameter="SIM_GRPE_PIN" field="Description" versions="4.5.1,4.5.3,4.7.0" englishSha256="481787371c4bb42a09b1ad574559e88c8245cc7117c4756e69c4bf92fa00c943" recordSha256="c8682e18b7b8e4c001181a250adc582dc7fa447f62d0745ca5f00c5b2b3a96c3">
+    <english>The pin number that the gripper emp is connected to. (start at 1)</english>
+    <chinese>仿真中夹爪所接的引脚编号，从 1 开始。英文原文将该部件标为 emp。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="SIM_GRPE_PIN" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="481787371c4bb42a09b1ad574559e88c8245cc7117c4756e69c4bf92fa00c943" recordSha256="c8682e18b7b8e4c001181a250adc582dc7fa447f62d0745ca5f00c5b2b3a96c3">
+    <english>The pin number that the gripper emp is connected to. (start at 1)</english>
+    <chinese>仿真中夹爪所接的引脚编号，从 1 开始。英文原文将该部件标为 emp。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SIM_GRPS_ENABLE" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="31442ca2cb362dcf75292a007a347f9d1db3aafb4042a3f48a8a9b71f6952cb3" recordSha256="73de3699520a7c12cdf4f0092832f14f8e20987d5f9d6ee08db08d64c37fbc75">
+    <english>Allows you to enable (1) or disable (0) the gripper servo simulation</english>
+    <chinese>夹爪舵机仿真开关。1 表示启用，0 表示停用。</chinese>
+  </translation>
+  <translation family="Plane" parameter="SIM_GRPS_ENABLE" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="31442ca2cb362dcf75292a007a347f9d1db3aafb4042a3f48a8a9b71f6952cb3" recordSha256="73de3699520a7c12cdf4f0092832f14f8e20987d5f9d6ee08db08d64c37fbc75">
+    <english>Allows you to enable (1) or disable (0) the gripper servo simulation</english>
+    <chinese>夹爪舵机仿真开关。1 表示启用，0 表示停用。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SIM_GRPS_ENABLE" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0,4.7.1" englishSha256="31442ca2cb362dcf75292a007a347f9d1db3aafb4042a3f48a8a9b71f6952cb3" recordSha256="73de3699520a7c12cdf4f0092832f14f8e20987d5f9d6ee08db08d64c37fbc75">
+    <english>Allows you to enable (1) or disable (0) the gripper servo simulation</english>
+    <chinese>夹爪舵机仿真开关。1 表示启用，0 表示停用。</chinese>
+  </translation>
+  <translation family="Sub" parameter="SIM_GRPS_ENABLE" field="Description" versions="4.5.1,4.5.3,4.7.0" englishSha256="31442ca2cb362dcf75292a007a347f9d1db3aafb4042a3f48a8a9b71f6952cb3" recordSha256="73de3699520a7c12cdf4f0092832f14f8e20987d5f9d6ee08db08d64c37fbc75">
+    <english>Allows you to enable (1) or disable (0) the gripper servo simulation</english>
+    <chinese>夹爪舵机仿真开关。1 表示启用，0 表示停用。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="SIM_GRPS_ENABLE" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="31442ca2cb362dcf75292a007a347f9d1db3aafb4042a3f48a8a9b71f6952cb3" recordSha256="73de3699520a7c12cdf4f0092832f14f8e20987d5f9d6ee08db08d64c37fbc75">
+    <english>Allows you to enable (1) or disable (0) the gripper servo simulation</english>
+    <chinese>夹爪舵机仿真开关。1 表示启用，0 表示停用。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SIM_GRPS_PIN" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="5378fcf789c11a656435fb460df9bf13c82c3d86d43efe234500fccd27909af0" recordSha256="acc851192e81e8ca31d78e2882fe8dc4df09b240166c8ce0f01a345e70ea1128">
+    <english>The pin number that the gripper servo is connected to. (start at 1)</english>
+    <chinese>仿真中夹爪舵机所接的引脚编号，从 1 开始。</chinese>
+  </translation>
+  <translation family="Plane" parameter="SIM_GRPS_PIN" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="5378fcf789c11a656435fb460df9bf13c82c3d86d43efe234500fccd27909af0" recordSha256="acc851192e81e8ca31d78e2882fe8dc4df09b240166c8ce0f01a345e70ea1128">
+    <english>The pin number that the gripper servo is connected to. (start at 1)</english>
+    <chinese>仿真中夹爪舵机所接的引脚编号，从 1 开始。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SIM_GRPS_PIN" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0,4.7.1" englishSha256="5378fcf789c11a656435fb460df9bf13c82c3d86d43efe234500fccd27909af0" recordSha256="acc851192e81e8ca31d78e2882fe8dc4df09b240166c8ce0f01a345e70ea1128">
+    <english>The pin number that the gripper servo is connected to. (start at 1)</english>
+    <chinese>仿真中夹爪舵机所接的引脚编号，从 1 开始。</chinese>
+  </translation>
+  <translation family="Sub" parameter="SIM_GRPS_PIN" field="Description" versions="4.5.1,4.5.3,4.7.0" englishSha256="5378fcf789c11a656435fb460df9bf13c82c3d86d43efe234500fccd27909af0" recordSha256="acc851192e81e8ca31d78e2882fe8dc4df09b240166c8ce0f01a345e70ea1128">
+    <english>The pin number that the gripper servo is connected to. (start at 1)</english>
+    <chinese>仿真中夹爪舵机所接的引脚编号，从 1 开始。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="SIM_GRPS_PIN" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="5378fcf789c11a656435fb460df9bf13c82c3d86d43efe234500fccd27909af0" recordSha256="acc851192e81e8ca31d78e2882fe8dc4df09b240166c8ce0f01a345e70ea1128">
+    <english>The pin number that the gripper servo is connected to. (start at 1)</english>
+    <chinese>仿真中夹爪舵机所接的引脚编号，从 1 开始。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SIM_SPR_ENABLE" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="35c10f862803008ee95e8b823a20cb9b3da60d08b11c714e3b7f6b42e888a442" recordSha256="64a8f6193ca0c15499e5cc5be4e0e843cfcb6c9e97395d6a9a0966d4e328bc3a">
+    <english>Allows you to enable (1) or disable (0) the Sprayer simulation</english>
+    <chinese>喷洒设备仿真开关。1 表示启用，0 表示停用。</chinese>
+  </translation>
+  <translation family="Plane" parameter="SIM_SPR_ENABLE" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="35c10f862803008ee95e8b823a20cb9b3da60d08b11c714e3b7f6b42e888a442" recordSha256="64a8f6193ca0c15499e5cc5be4e0e843cfcb6c9e97395d6a9a0966d4e328bc3a">
+    <english>Allows you to enable (1) or disable (0) the Sprayer simulation</english>
+    <chinese>喷洒设备仿真开关。1 表示启用，0 表示停用。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SIM_SPR_ENABLE" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0,4.7.1" englishSha256="35c10f862803008ee95e8b823a20cb9b3da60d08b11c714e3b7f6b42e888a442" recordSha256="64a8f6193ca0c15499e5cc5be4e0e843cfcb6c9e97395d6a9a0966d4e328bc3a">
+    <english>Allows you to enable (1) or disable (0) the Sprayer simulation</english>
+    <chinese>喷洒设备仿真开关。1 表示启用，0 表示停用。</chinese>
+  </translation>
+  <translation family="Sub" parameter="SIM_SPR_ENABLE" field="Description" versions="4.5.1,4.5.3,4.7.0" englishSha256="35c10f862803008ee95e8b823a20cb9b3da60d08b11c714e3b7f6b42e888a442" recordSha256="64a8f6193ca0c15499e5cc5be4e0e843cfcb6c9e97395d6a9a0966d4e328bc3a">
+    <english>Allows you to enable (1) or disable (0) the Sprayer simulation</english>
+    <chinese>喷洒设备仿真开关。1 表示启用，0 表示停用。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="SIM_SPR_ENABLE" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="35c10f862803008ee95e8b823a20cb9b3da60d08b11c714e3b7f6b42e888a442" recordSha256="64a8f6193ca0c15499e5cc5be4e0e843cfcb6c9e97395d6a9a0966d4e328bc3a">
+    <english>Allows you to enable (1) or disable (0) the Sprayer simulation</english>
+    <chinese>喷洒设备仿真开关。1 表示启用，0 表示停用。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SIM_SPR_PUMP" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="0b11186c29ea776435f363ff5980b383679b87c70acdf457159a9d4e1e24e104" recordSha256="eb06f39db341cefe08bd352bbdeb4087e03d63eb7051409015f3c077fa6463b8">
+    <english>The pin number that the Sprayer pump is connected to. (start at 1)</english>
+    <chinese>仿真喷洒泵连接的引脚编号，从 1 开始。</chinese>
+  </translation>
+  <translation family="Plane" parameter="SIM_SPR_PUMP" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="0b11186c29ea776435f363ff5980b383679b87c70acdf457159a9d4e1e24e104" recordSha256="eb06f39db341cefe08bd352bbdeb4087e03d63eb7051409015f3c077fa6463b8">
+    <english>The pin number that the Sprayer pump is connected to. (start at 1)</english>
+    <chinese>仿真喷洒泵连接的引脚编号，从 1 开始。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SIM_SPR_PUMP" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0,4.7.1" englishSha256="0b11186c29ea776435f363ff5980b383679b87c70acdf457159a9d4e1e24e104" recordSha256="eb06f39db341cefe08bd352bbdeb4087e03d63eb7051409015f3c077fa6463b8">
+    <english>The pin number that the Sprayer pump is connected to. (start at 1)</english>
+    <chinese>仿真喷洒泵连接的引脚编号，从 1 开始。</chinese>
+  </translation>
+  <translation family="Sub" parameter="SIM_SPR_PUMP" field="Description" versions="4.5.1,4.5.3,4.7.0" englishSha256="0b11186c29ea776435f363ff5980b383679b87c70acdf457159a9d4e1e24e104" recordSha256="eb06f39db341cefe08bd352bbdeb4087e03d63eb7051409015f3c077fa6463b8">
+    <english>The pin number that the Sprayer pump is connected to. (start at 1)</english>
+    <chinese>仿真喷洒泵连接的引脚编号，从 1 开始。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="SIM_SPR_PUMP" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="0b11186c29ea776435f363ff5980b383679b87c70acdf457159a9d4e1e24e104" recordSha256="eb06f39db341cefe08bd352bbdeb4087e03d63eb7051409015f3c077fa6463b8">
+    <english>The pin number that the Sprayer pump is connected to. (start at 1)</english>
+    <chinese>仿真喷洒泵连接的引脚编号，从 1 开始。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SIM_SPR_SPIN" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="740bda74b7434b8db8cc8d4bbfa6b53622411280b875fb92b6dfc61d92e850f4" recordSha256="d0053471794ed105c6da1e46cbe8f27afd4562ee8b92e5199dbe9899c57d1b6d">
+    <english>The pin number that the Sprayer spinner servo is connected to. (start at 1)</english>
+    <chinese>仿真喷洒器转盘舵机连接的引脚编号，从 1 开始。</chinese>
+  </translation>
+  <translation family="Plane" parameter="SIM_SPR_SPIN" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="740bda74b7434b8db8cc8d4bbfa6b53622411280b875fb92b6dfc61d92e850f4" recordSha256="d0053471794ed105c6da1e46cbe8f27afd4562ee8b92e5199dbe9899c57d1b6d">
+    <english>The pin number that the Sprayer spinner servo is connected to. (start at 1)</english>
+    <chinese>仿真喷洒器转盘舵机连接的引脚编号，从 1 开始。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SIM_SPR_SPIN" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0,4.7.1" englishSha256="740bda74b7434b8db8cc8d4bbfa6b53622411280b875fb92b6dfc61d92e850f4" recordSha256="d0053471794ed105c6da1e46cbe8f27afd4562ee8b92e5199dbe9899c57d1b6d">
+    <english>The pin number that the Sprayer spinner servo is connected to. (start at 1)</english>
+    <chinese>仿真喷洒器转盘舵机连接的引脚编号，从 1 开始。</chinese>
+  </translation>
+  <translation family="Sub" parameter="SIM_SPR_SPIN" field="Description" versions="4.5.1,4.5.3,4.7.0" englishSha256="740bda74b7434b8db8cc8d4bbfa6b53622411280b875fb92b6dfc61d92e850f4" recordSha256="d0053471794ed105c6da1e46cbe8f27afd4562ee8b92e5199dbe9899c57d1b6d">
+    <english>The pin number that the Sprayer spinner servo is connected to. (start at 1)</english>
+    <chinese>仿真喷洒器转盘舵机连接的引脚编号，从 1 开始。</chinese>
+  </translation>
+  <translation family="Tracker" parameter="SIM_SPR_SPIN" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="740bda74b7434b8db8cc8d4bbfa6b53622411280b875fb92b6dfc61d92e850f4" recordSha256="d0053471794ed105c6da1e46cbe8f27afd4562ee8b92e5199dbe9899c57d1b6d">
+    <english>The pin number that the Sprayer spinner servo is connected to. (start at 1)</english>
+    <chinese>仿真喷洒器转盘舵机连接的引脚编号，从 1 开始。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SPRAY_ENABLE" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="81b05830ac1f7ed298490f4224e431a390b5f7f37e36bc99d97d5f3a1f39689d" recordSha256="c0c08aa5179f8b5c647a64552efdff83a17c5d36ce9a9440dc3cc251ed14c4a6">
+    <english>Allows you to enable (1) or disable (0) the sprayer</english>
+    <chinese>喷洒装置开关。1 表示启用，0 表示停用。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SPRAY_ENABLE" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0,4.7.1" englishSha256="81b05830ac1f7ed298490f4224e431a390b5f7f37e36bc99d97d5f3a1f39689d" recordSha256="c0c08aa5179f8b5c647a64552efdff83a17c5d36ce9a9440dc3cc251ed14c4a6">
+    <english>Allows you to enable (1) or disable (0) the sprayer</english>
+    <chinese>喷洒装置开关。1 表示启用，0 表示停用。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SPRAY_PUMP_MIN" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="f5e65460c6920f81c4c457dac35704d1c86106c15a1b281bfb86c2680e827ea7" recordSha256="34b845cdefeccc7351070078cd677aa7a2aa0bc30a7292142d5bc803ba74abe5">
+    <english>Minimum pump speed expressed as a percentage</english>
+    <chinese>泵的最低转速，用百分比表示。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SPRAY_PUMP_MIN" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0,4.7.1" englishSha256="f5e65460c6920f81c4c457dac35704d1c86106c15a1b281bfb86c2680e827ea7" recordSha256="34b845cdefeccc7351070078cd677aa7a2aa0bc30a7292142d5bc803ba74abe5">
+    <english>Minimum pump speed expressed as a percentage</english>
+    <chinese>泵的最低转速，用百分比表示。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SPRAY_PUMP_RATE" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="f528a2d1d3a42d38877859c2286c61d3bb630af7306cae45c7dd61aad68d3f1d" recordSha256="6a2f74b47b57ca5fdbe781abe0b2120824e1913c4cf8226a1f5b4cfb27eef20b">
+    <english>Desired pump speed when travelling 1m/s expressed as a percentage</english>
+    <chinese>行进速度为 1 米/秒时的期望泵转速，用百分比表示。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SPRAY_PUMP_RATE" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0,4.7.1" englishSha256="f528a2d1d3a42d38877859c2286c61d3bb630af7306cae45c7dd61aad68d3f1d" recordSha256="6a2f74b47b57ca5fdbe781abe0b2120824e1913c4cf8226a1f5b4cfb27eef20b">
+    <english>Desired pump speed when travelling 1m/s expressed as a percentage</english>
+    <chinese>行进速度为 1 米/秒时的期望泵转速，用百分比表示。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SPRAY_PUMP_RATE" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3" englishSha256="58d86c5884285f09440675c5d6393ed53bc7d3ad14cb886083359145db715ac9" recordSha256="7f7769b7135458838923581091455a1c0e8cab1edd9b4e0eb44dc28ace964be1">
+    <english>Desired pump speed when traveling 1m/s expressed as a percentage</english>
+    <chinese>行进速度为 1 米/秒时的期望泵转速，用百分比表示。</chinese>
+  </translation>
+  <translation family="Copter" parameter="SPRAY_SPEED_MIN" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="b4ab2d40a467ea4fb04c68fdf4acd6059edfee76852e07634cec84e07dfab584" recordSha256="b556b8880e6d8f6cd2e9c7544827f8f3415d9f8684f932296661eaac854ed276">
+    <english>Speed minimum at which we will begin spraying</english>
+    <chinese>开始喷洒的最低行进速度。</chinese>
+  </translation>
+  <translation family="Rover" parameter="SPRAY_SPEED_MIN" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0,4.7.1" englishSha256="b4ab2d40a467ea4fb04c68fdf4acd6059edfee76852e07634cec84e07dfab584" recordSha256="b556b8880e6d8f6cd2e9c7544827f8f3415d9f8684f932296661eaac854ed276">
+    <english>Speed minimum at which we will begin spraying</english>
+    <chinese>开始喷洒的最低行进速度。</chinese>
+  </translation>
+  <translation family="Copter" parameter="WINCH_OPTIONS" field="Description" versions="4.6.0,4.6.1,4.6.2" englishSha256="37241849d9b2aceae70f5502a9cc00cf847db4fc6cb59eabd4416970a374e09e" recordSha256="432cd14dcfdf5b04b430c17743d1c40dc38184fdd57b1722fcaac83687f090cc">
+    <english>Winch options</english>
+    <chinese>卷扬机选项。</chinese>
+  </translation>
+  <translation family="Copter" parameter="WINCH_OPTIONS" field="Description" versions="4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6" englishSha256="37241849d9b2aceae70f5502a9cc00cf847db4fc6cb59eabd4416970a374e09e" recordSha256="e3fa4e06fb0f87ee287b311ab30571cbd24a476f694f369d8fcaa1f636eceb7b">
+    <english>Winch options</english>
+    <chinese>卷扬机选项。</chinese>
+  </translation>
+  <translation family="Copter" parameter="WINCH_POS_P" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="3d6f29168e774a93dd71bba1f5fac90d9b41223a2d8b63970757ef1c05a859e4" recordSha256="4460b56fd6b308211b50f867cf2c015f6d71017c837d164ebd6496389b2ff63e">
+    <english>Winch control position error P gain</english>
+    <chinese>卷扬机位置偏差控制的比例增益。</chinese>
+  </translation>
+  <translation family="Copter" parameter="WINCH_RATE_MAX" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="65513e555372fb65b0dd8dbd4c03bae6e52142fd1266d26dbf7ea579a3c7271e" recordSha256="5676146a061a51ff09d607ea982625f79631988147ea89e7f2ccd634de5b3f81">
+    <english>Winch deploy or retract rate maximum.  Set to maximum rate with no load.</english>
+    <chinese>卷扬机放绳或收绳的速度上限。原文以空载时的最大速度为基准。</chinese>
+  </translation>
+  <translation family="Copter" parameter="WINCH_TYPE" field="Description" versions="4.4.0,4.4.1,4.4.2,4.4.3,4.5.0,4.5.1,4.5.2,4.5.3,4.5.4,4.5.5,4.5.6,4.6.0,4.6.1,4.6.2,4.7.0" englishSha256="0674dc993d46e40d44f77b394a68e268c8719221af9f4f102911924d0ff9c53e" recordSha256="37e17b5f4c9a850acbf6656120150a9064a0862074bb6d13f3e932ae7195f954">
+    <english>Winch Type</english>
+    <chinese>卷扬机类型。</chinese>
+  </translation>
+  <translation family="Copter" parameter="WINCH_OPTIONS" field="Description" versions="4.7.0" englishSha256="37241849d9b2aceae70f5502a9cc00cf847db4fc6cb59eabd4416970a374e09e" recordSha256="006ed03a4336afb0ed063f98b435f4d6ac0b6db8d2298d0ca5c4f9bf3a2188df">
+    <english>Winch options</english>
+    <chinese>卷扬机选项。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ARMING_MIS_ITEMS" field="Description" versions="4.7.1" englishSha256="e76ce021d7cfc429563180184ce2068894b1f6fd2f5d6b4be21d6bd23d5a225f" recordSha256="6f610a9b7fcfcdcbddfac4b2375443ee468f1becd26550bf48b9abd35f085185">
+    <english>Bitmask of mission items that are required to be planned in order to arm the aircraft</english>
+    <chinese>此位掩码指定任务计划中必须包含哪些任务项，飞行器才能解锁。</chinese>
+  </translation>
+  <translation family="Plane" parameter="ARMING_MIS_ITEMS" field="Description" versions="4.7.1" englishSha256="e76ce021d7cfc429563180184ce2068894b1f6fd2f5d6b4be21d6bd23d5a225f" recordSha256="6f610a9b7fcfcdcbddfac4b2375443ee468f1becd26550bf48b9abd35f085185">
+    <english>Bitmask of mission items that are required to be planned in order to arm the aircraft</english>
+    <chinese>此位掩码指定任务计划中必须包含哪些任务项，飞行器才能解锁。</chinese>
+  </translation>
+  <translation family="Sub" parameter="WP_YAW_BEHAVIOR" field="Description" versions="4.7.1" englishSha256="7908a3b2193ce2b77d0aa3111e143c3dcddfdea5ce0724bf8c5ef18bfaf099c7" recordSha256="ef93c0b6fa7755e765de5c9420dda3bbf1c3d98ef355bcff55953ae56efe09da">
+    <english>Determines how the autopilot controls the yaw during missions and RTL</english>
+    <chinese>自动驾驶仪在任务期间和 RTL 返航时控制偏航的方式。</chinese>
+  </translation>
+  <translation family="Sub" parameter="WP_YAW_BEHAVIOR" field="Description" versions="4.7.3" englishSha256="7908a3b2193ce2b77d0aa3111e143c3dcddfdea5ce0724bf8c5ef18bfaf099c7" recordSha256="ef93c0b6fa7755e765de5c9420dda3bbf1c3d98ef355bcff55953ae56efe09da">
+    <english>Determines how the autopilot controls the yaw during missions and RTL</english>
+    <chinese>自动驾驶仪在任务期间和 RTL 返航时控制偏航的方式。</chinese>
+  </translation>
+  <translation family="Sub" parameter="WP_YAW_BEHAVIOR" field="Description" versions="4.7.2" englishSha256="7908a3b2193ce2b77d0aa3111e143c3dcddfdea5ce0724bf8c5ef18bfaf099c7" recordSha256="ef93c0b6fa7755e765de5c9420dda3bbf1c3d98ef355bcff55953ae56efe09da">
+    <english>Determines how the autopilot controls the yaw during missions and RTL</english>
+    <chinese>自动驾驶仪在任务期间和 RTL 返航时控制偏航的方式。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ARMING_MIS_ITEMS" field="Description" versions="4.7.2" englishSha256="e76ce021d7cfc429563180184ce2068894b1f6fd2f5d6b4be21d6bd23d5a225f" recordSha256="6f610a9b7fcfcdcbddfac4b2375443ee468f1becd26550bf48b9abd35f085185">
+    <english>Bitmask of mission items that are required to be planned in order to arm the aircraft</english>
+    <chinese>此位掩码指定任务计划中必须包含哪些任务项，飞行器才能解锁。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.5.6" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.5.6" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_WP_COMMS" field="Description" versions="4.5.6" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_OPTIONS" field="Description" versions="4.5.6" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="bd9286dcaf16b168695cad076e26aa922b1ba21b4f707ef4839e02f34d0b1ad2">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_RESTART" field="Description" versions="4.5.6" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ZIGZ_SPRAYER" field="Description" versions="4.5.6" englishSha256="559e4519aeacc22b7bd8eed6cfe7e3dd7aec05045b19df31a7066a36e5da8593" recordSha256="21d7da15a54a88dca05fc7ba10f371369174e4e3f00a900eb03319cf086d470a">
+    <english>Enable the auto sprayer in ZigZag mode. SPRAY_ENABLE = 1 and SERVOx_FUNCTION = 22(SprayerPump) / 23(SprayerSpinner) also must be set. This makes the sprayer on while moving to destination A or B. The sprayer will stop if the vehicle reaches destination or the flight mode is changed from ZigZag to other.</english>
+    <chinese>ZigZag 模式下的自动喷洒开关。原文列出的前提为 SPRAY_ENABLE = 1，且对应的 SERVOx_FUNCTION 为 22（SprayerPump）或 23（SprayerSpinner）。向 A 点或 B 点移动时自动喷洒，到达该点或退出 ZigZag 模式时停止。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.5.6" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.5.6" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_WP_COMMS" field="Description" versions="4.5.6" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_OPTIONS" field="Description" versions="4.5.6" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="df31e5b536ae0b1c82e49f90a99435d0ff9bf591c33deae3d7814735246f9602">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_RESTART" field="Description" versions="4.5.6" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.5.6" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.5.6" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_WP_COMMS" field="Description" versions="4.5.6" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_OPTIONS" field="Description" versions="4.5.6" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="29146f540d8a58e4f7050c5cccf4bc4008dd7a300df4af63fc3b86a220e6852e">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_RESTART" field="Description" versions="4.5.6" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_DONE_BEHAVE" field="Description" versions="4.5.6" englishSha256="b7080f1a4cc5057e2cac57199e4e04a824e8d323d773cb5b3f38ce06efb031a8" recordSha256="e9dab4ec65077352aacd9c842806c797d4cbbdeb8aa8774787d1cfe921c6049f">
+    <english>Behaviour after mission completes</english>
+    <chinese>任务完成后的行为。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.7.0" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.7.0" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_WP_COMMS" field="Description" versions="4.7.0" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_RESTART" field="Description" versions="4.7.0" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ZIGZ_SPRAYER" field="Description" versions="4.7.0" englishSha256="559e4519aeacc22b7bd8eed6cfe7e3dd7aec05045b19df31a7066a36e5da8593" recordSha256="21d7da15a54a88dca05fc7ba10f371369174e4e3f00a900eb03319cf086d470a">
+    <english>Enable the auto sprayer in ZigZag mode. SPRAY_ENABLE = 1 and SERVOx_FUNCTION = 22(SprayerPump) / 23(SprayerSpinner) also must be set. This makes the sprayer on while moving to destination A or B. The sprayer will stop if the vehicle reaches destination or the flight mode is changed from ZigZag to other.</english>
+    <chinese>ZigZag 模式下的自动喷洒开关。原文列出的前提为 SPRAY_ENABLE = 1，且对应的 SERVOx_FUNCTION 为 22（SprayerPump）或 23（SprayerSpinner）。向 A 点或 B 点移动时自动喷洒，到达该点或退出 ZigZag 模式时停止。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_OPTIONS" field="Description" versions="4.7.0" englishSha256="c2d76b7830f2debe3111a4703a1384b4f5f52a04ea84528597e38c8120fcb9de" recordSha256="c21eebdd091e7598635d43398eb8b13654b764ba6de4e8ebaf330dd060ff7b7e">
+    <english>Bitmask of what options to use in missions. If the DontZeroCounter counter option is set than on completion of a jump loop the counter is left at zero, so the jump will not happen again if the loop is re-entered.</english>
+    <chinese>任务选项位掩码。启用 DontZeroCounter 时，跳转循环结束后计数器仍为 0，因此再次进入该循环时不会再跳转。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.7.0" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.7.0" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_WP_COMMS" field="Description" versions="4.7.0" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_RESTART" field="Description" versions="4.7.0" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_OPTIONS" field="Description" versions="4.7.0" englishSha256="c2d76b7830f2debe3111a4703a1384b4f5f52a04ea84528597e38c8120fcb9de" recordSha256="fbb426b20c5946f180372d938d780606ca48c57959ff7e00e45338a5a7bd5ed6">
+    <english>Bitmask of what options to use in missions. If the DontZeroCounter counter option is set than on completion of a jump loop the counter is left at zero, so the jump will not happen again if the loop is re-entered.</english>
+    <chinese>任务选项位掩码。启用 DontZeroCounter 时，跳转循环结束后计数器仍为 0，因此再次进入该循环时不会再跳转。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.7.0" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.7.0" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_WP_COMMS" field="Description" versions="4.7.0" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_OPTIONS" field="Description" versions="4.7.0" englishSha256="c2d76b7830f2debe3111a4703a1384b4f5f52a04ea84528597e38c8120fcb9de" recordSha256="fe6e0cf0aac45da1a12250fe01c7c6e280b9c786c0832f08d8d1cd3bf153a81f">
+    <english>Bitmask of what options to use in missions. If the DontZeroCounter counter option is set than on completion of a jump loop the counter is left at zero, so the jump will not happen again if the loop is re-entered.</english>
+    <chinese>任务选项位掩码。启用 DontZeroCounter 时，跳转循环结束后计数器仍为 0，因此再次进入该循环时不会再跳转。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_RESTART" field="Description" versions="4.7.0" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_DONE_BEHAVE" field="Description" versions="4.7.0" englishSha256="b7080f1a4cc5057e2cac57199e4e04a824e8d323d773cb5b3f38ce06efb031a8" recordSha256="e9dab4ec65077352aacd9c842806c797d4cbbdeb8aa8774787d1cfe921c6049f">
+    <english>Behaviour after mission completes</english>
+    <chinese>任务完成后的行为。</chinese>
+  </translation>
+  <translation family="Rover" parameter="ARMING_MIS_ITEMS" field="Description" versions="4.7.0" englishSha256="e76ce021d7cfc429563180184ce2068894b1f6fd2f5d6b4be21d6bd23d5a225f" recordSha256="6f610a9b7fcfcdcbddfac4b2375443ee468f1becd26550bf48b9abd35f085185">
+    <english>Bitmask of mission items that are required to be planned in order to arm the aircraft</english>
+    <chinese>此位掩码指定任务计划中必须包含哪些任务项，飞行器才能解锁。</chinese>
+  </translation>
+  <translation family="Sub" parameter="MIS_OPTIONS" field="Description" versions="4.7.0" englishSha256="c2d76b7830f2debe3111a4703a1384b4f5f52a04ea84528597e38c8120fcb9de" recordSha256="fe6e0cf0aac45da1a12250fe01c7c6e280b9c786c0832f08d8d1cd3bf153a81f">
+    <english>Bitmask of what options to use in missions. If the DontZeroCounter counter option is set than on completion of a jump loop the counter is left at zero, so the jump will not happen again if the loop is re-entered.</english>
+    <chinese>任务选项位掩码。启用 DontZeroCounter 时，跳转循环结束后计数器仍为 0，因此再次进入该循环时不会再跳转。</chinese>
+  </translation>
+  <translation family="Sub" parameter="MIS_RESTART" field="Description" versions="4.7.0" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Sub" parameter="ARMING_MIS_ITEMS" field="Description" versions="4.7.0" englishSha256="e76ce021d7cfc429563180184ce2068894b1f6fd2f5d6b4be21d6bd23d5a225f" recordSha256="6f610a9b7fcfcdcbddfac4b2375443ee468f1becd26550bf48b9abd35f085185">
+    <english>Bitmask of mission items that are required to be planned in order to arm the aircraft</english>
+    <chinese>此位掩码指定任务计划中必须包含哪些任务项，飞行器才能解锁。</chinese>
+  </translation>
+  <translation family="Sub" parameter="WP_YAW_BEHAVIOR" field="Description" versions="4.7.0" englishSha256="7908a3b2193ce2b77d0aa3111e143c3dcddfdea5ce0724bf8c5ef18bfaf099c7" recordSha256="ef93c0b6fa7755e765de5c9420dda3bbf1c3d98ef355bcff55953ae56efe09da">
+    <english>Determines how the autopilot controls the yaw during missions and RTL</english>
+    <chinese>自动驾驶仪在任务期间和 RTL 返航时控制偏航的方式。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.5.0" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.5.0" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_WP_COMMS" field="Description" versions="4.5.0" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_OPTIONS" field="Description" versions="4.5.0" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="bd9286dcaf16b168695cad076e26aa922b1ba21b4f707ef4839e02f34d0b1ad2">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_RESTART" field="Description" versions="4.5.0" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ZIGZ_SPRAYER" field="Description" versions="4.5.0" englishSha256="559e4519aeacc22b7bd8eed6cfe7e3dd7aec05045b19df31a7066a36e5da8593" recordSha256="21d7da15a54a88dca05fc7ba10f371369174e4e3f00a900eb03319cf086d470a">
+    <english>Enable the auto sprayer in ZigZag mode. SPRAY_ENABLE = 1 and SERVOx_FUNCTION = 22(SprayerPump) / 23(SprayerSpinner) also must be set. This makes the sprayer on while moving to destination A or B. The sprayer will stop if the vehicle reaches destination or the flight mode is changed from ZigZag to other.</english>
+    <chinese>ZigZag 模式下的自动喷洒开关。原文列出的前提为 SPRAY_ENABLE = 1，且对应的 SERVOx_FUNCTION 为 22（SprayerPump）或 23（SprayerSpinner）。向 A 点或 B 点移动时自动喷洒，到达该点或退出 ZigZag 模式时停止。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ARMING_MIS_ITEMS" field="Description" versions="4.5.0" englishSha256="e76ce021d7cfc429563180184ce2068894b1f6fd2f5d6b4be21d6bd23d5a225f" recordSha256="1cd3dafcb910864b629d59403f1e0b1c7c5681c9ae4fa7ec62e8ce26777fb515">
+    <english>Bitmask of mission items that are required to be planned in order to arm the aircraft</english>
+    <chinese>此位掩码指定任务计划中必须包含哪些任务项，飞行器才能解锁。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.5.1" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.5.1" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_WP_COMMS" field="Description" versions="4.5.1" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_OPTIONS" field="Description" versions="4.5.1" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="bd9286dcaf16b168695cad076e26aa922b1ba21b4f707ef4839e02f34d0b1ad2">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_RESTART" field="Description" versions="4.5.1" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ZIGZ_SPRAYER" field="Description" versions="4.5.1" englishSha256="559e4519aeacc22b7bd8eed6cfe7e3dd7aec05045b19df31a7066a36e5da8593" recordSha256="21d7da15a54a88dca05fc7ba10f371369174e4e3f00a900eb03319cf086d470a">
+    <english>Enable the auto sprayer in ZigZag mode. SPRAY_ENABLE = 1 and SERVOx_FUNCTION = 22(SprayerPump) / 23(SprayerSpinner) also must be set. This makes the sprayer on while moving to destination A or B. The sprayer will stop if the vehicle reaches destination or the flight mode is changed from ZigZag to other.</english>
+    <chinese>ZigZag 模式下的自动喷洒开关。原文列出的前提为 SPRAY_ENABLE = 1，且对应的 SERVOx_FUNCTION 为 22（SprayerPump）或 23（SprayerSpinner）。向 A 点或 B 点移动时自动喷洒，到达该点或退出 ZigZag 模式时停止。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.5.2" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.5.2" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_WP_COMMS" field="Description" versions="4.5.2" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_OPTIONS" field="Description" versions="4.5.2" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="bd9286dcaf16b168695cad076e26aa922b1ba21b4f707ef4839e02f34d0b1ad2">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_RESTART" field="Description" versions="4.5.2" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ZIGZ_SPRAYER" field="Description" versions="4.5.2" englishSha256="559e4519aeacc22b7bd8eed6cfe7e3dd7aec05045b19df31a7066a36e5da8593" recordSha256="21d7da15a54a88dca05fc7ba10f371369174e4e3f00a900eb03319cf086d470a">
+    <english>Enable the auto sprayer in ZigZag mode. SPRAY_ENABLE = 1 and SERVOx_FUNCTION = 22(SprayerPump) / 23(SprayerSpinner) also must be set. This makes the sprayer on while moving to destination A or B. The sprayer will stop if the vehicle reaches destination or the flight mode is changed from ZigZag to other.</english>
+    <chinese>ZigZag 模式下的自动喷洒开关。原文列出的前提为 SPRAY_ENABLE = 1，且对应的 SERVOx_FUNCTION 为 22（SprayerPump）或 23（SprayerSpinner）。向 A 点或 B 点移动时自动喷洒，到达该点或退出 ZigZag 模式时停止。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.5.3" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.5.3" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_WP_COMMS" field="Description" versions="4.5.3" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_OPTIONS" field="Description" versions="4.5.3" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="bd9286dcaf16b168695cad076e26aa922b1ba21b4f707ef4839e02f34d0b1ad2">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_RESTART" field="Description" versions="4.5.3" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ZIGZ_SPRAYER" field="Description" versions="4.5.3" englishSha256="559e4519aeacc22b7bd8eed6cfe7e3dd7aec05045b19df31a7066a36e5da8593" recordSha256="21d7da15a54a88dca05fc7ba10f371369174e4e3f00a900eb03319cf086d470a">
+    <english>Enable the auto sprayer in ZigZag mode. SPRAY_ENABLE = 1 and SERVOx_FUNCTION = 22(SprayerPump) / 23(SprayerSpinner) also must be set. This makes the sprayer on while moving to destination A or B. The sprayer will stop if the vehicle reaches destination or the flight mode is changed from ZigZag to other.</english>
+    <chinese>ZigZag 模式下的自动喷洒开关。原文列出的前提为 SPRAY_ENABLE = 1，且对应的 SERVOx_FUNCTION 为 22（SprayerPump）或 23（SprayerSpinner）。向 A 点或 B 点移动时自动喷洒，到达该点或退出 ZigZag 模式时停止。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.5.4" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.5.4" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_WP_COMMS" field="Description" versions="4.5.4" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_OPTIONS" field="Description" versions="4.5.4" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="bd9286dcaf16b168695cad076e26aa922b1ba21b4f707ef4839e02f34d0b1ad2">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_RESTART" field="Description" versions="4.5.4" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ZIGZ_SPRAYER" field="Description" versions="4.5.4" englishSha256="559e4519aeacc22b7bd8eed6cfe7e3dd7aec05045b19df31a7066a36e5da8593" recordSha256="21d7da15a54a88dca05fc7ba10f371369174e4e3f00a900eb03319cf086d470a">
+    <english>Enable the auto sprayer in ZigZag mode. SPRAY_ENABLE = 1 and SERVOx_FUNCTION = 22(SprayerPump) / 23(SprayerSpinner) also must be set. This makes the sprayer on while moving to destination A or B. The sprayer will stop if the vehicle reaches destination or the flight mode is changed from ZigZag to other.</english>
+    <chinese>ZigZag 模式下的自动喷洒开关。原文列出的前提为 SPRAY_ENABLE = 1，且对应的 SERVOx_FUNCTION 为 22（SprayerPump）或 23（SprayerSpinner）。向 A 点或 B 点移动时自动喷洒，到达该点或退出 ZigZag 模式时停止。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.5.5" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.5.5" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_WP_COMMS" field="Description" versions="4.5.5" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_OPTIONS" field="Description" versions="4.5.5" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="bd9286dcaf16b168695cad076e26aa922b1ba21b4f707ef4839e02f34d0b1ad2">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_RESTART" field="Description" versions="4.5.5" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ZIGZ_SPRAYER" field="Description" versions="4.5.5" englishSha256="559e4519aeacc22b7bd8eed6cfe7e3dd7aec05045b19df31a7066a36e5da8593" recordSha256="21d7da15a54a88dca05fc7ba10f371369174e4e3f00a900eb03319cf086d470a">
+    <english>Enable the auto sprayer in ZigZag mode. SPRAY_ENABLE = 1 and SERVOx_FUNCTION = 22(SprayerPump) / 23(SprayerSpinner) also must be set. This makes the sprayer on while moving to destination A or B. The sprayer will stop if the vehicle reaches destination or the flight mode is changed from ZigZag to other.</english>
+    <chinese>ZigZag 模式下的自动喷洒开关。原文列出的前提为 SPRAY_ENABLE = 1，且对应的 SERVOx_FUNCTION 为 22（SprayerPump）或 23（SprayerSpinner）。向 A 点或 B 点移动时自动喷洒，到达该点或退出 ZigZag 模式时停止。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.5.0" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.5.0" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_WP_COMMS" field="Description" versions="4.5.0" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_OPTIONS" field="Description" versions="4.5.0" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="df31e5b536ae0b1c82e49f90a99435d0ff9bf591c33deae3d7814735246f9602">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_RESTART" field="Description" versions="4.5.0" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Plane" parameter="ARMING_MIS_ITEMS" field="Description" versions="4.5.0" englishSha256="e76ce021d7cfc429563180184ce2068894b1f6fd2f5d6b4be21d6bd23d5a225f" recordSha256="1cd3dafcb910864b629d59403f1e0b1c7c5681c9ae4fa7ec62e8ce26777fb515">
+    <english>Bitmask of mission items that are required to be planned in order to arm the aircraft</english>
+    <chinese>此位掩码指定任务计划中必须包含哪些任务项，飞行器才能解锁。</chinese>
+  </translation>
+  <translation family="Plane" parameter="RTL_AUTOLAND" field="Description" versions="4.5.0" englishSha256="302635cb751b8044fc2a7ba92b5a54b083399cb5edbd1794e99cee60f29722ce" recordSha256="ed0c3075f446e28f499b0c5dc7d8af6348a40322a0ff32601c34f8289066d496">
+    <english>Automatically begin landing sequence after arriving at RTL location. This requires the addition of a DO_LAND_START mission item, which acts as a marker for the start of a landing sequence. The closest landing sequence will be chosen to the current location. If this is set to 0 and there is a DO_LAND_START mission item then you will get an arming check failure. You can set to a value of 3 to avoid the arming check failure and use the DO_LAND_START for go-around without it changing RTL behaviour. For a value of 1 a rally point will be used instead of HOME if in range (see rally point documentation).</english>
+    <chinese>到达 RTL 返航位置后自动开始着陆序列。此功能要求任务中包含 DO_LAND_START，作为着陆序列的起点标记。系统选择离当前位置最近的着陆序列。取值为 0 且任务中含 DO_LAND_START 时，解锁检查会失败。取值为 3 时，DO_LAND_START 可用于复飞，不改变 RTL 行为，也不会因此导致解锁检查失败。取值为 1 时，若范围内有集结点，则以集结点代替 HOME（见集结点文档）。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.5.1" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.5.1" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_WP_COMMS" field="Description" versions="4.5.1" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_OPTIONS" field="Description" versions="4.5.1" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="df31e5b536ae0b1c82e49f90a99435d0ff9bf591c33deae3d7814735246f9602">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_RESTART" field="Description" versions="4.5.1" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.5.2" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.5.2" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_WP_COMMS" field="Description" versions="4.5.2" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_OPTIONS" field="Description" versions="4.5.2" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="df31e5b536ae0b1c82e49f90a99435d0ff9bf591c33deae3d7814735246f9602">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_RESTART" field="Description" versions="4.5.2" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.5.3" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.5.3" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_WP_COMMS" field="Description" versions="4.5.3" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_OPTIONS" field="Description" versions="4.5.3" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="df31e5b536ae0b1c82e49f90a99435d0ff9bf591c33deae3d7814735246f9602">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_RESTART" field="Description" versions="4.5.3" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.5.4" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.5.4" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_WP_COMMS" field="Description" versions="4.5.4" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_OPTIONS" field="Description" versions="4.5.4" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="df31e5b536ae0b1c82e49f90a99435d0ff9bf591c33deae3d7814735246f9602">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_RESTART" field="Description" versions="4.5.4" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.5.5" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.5.5" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_WP_COMMS" field="Description" versions="4.5.5" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_OPTIONS" field="Description" versions="4.5.5" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="df31e5b536ae0b1c82e49f90a99435d0ff9bf591c33deae3d7814735246f9602">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_RESTART" field="Description" versions="4.5.5" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.5.0" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.5.0" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_WP_COMMS" field="Description" versions="4.5.0" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_OPTIONS" field="Description" versions="4.5.0" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="29146f540d8a58e4f7050c5cccf4bc4008dd7a300df4af63fc3b86a220e6852e">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_RESTART" field="Description" versions="4.5.0" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_DONE_BEHAVE" field="Description" versions="4.5.0" englishSha256="b7080f1a4cc5057e2cac57199e4e04a824e8d323d773cb5b3f38ce06efb031a8" recordSha256="e9dab4ec65077352aacd9c842806c797d4cbbdeb8aa8774787d1cfe921c6049f">
+    <english>Behaviour after mission completes</english>
+    <chinese>任务完成后的行为。</chinese>
+  </translation>
+  <translation family="Rover" parameter="ARMING_MIS_ITEMS" field="Description" versions="4.5.0" englishSha256="e76ce021d7cfc429563180184ce2068894b1f6fd2f5d6b4be21d6bd23d5a225f" recordSha256="1cd3dafcb910864b629d59403f1e0b1c7c5681c9ae4fa7ec62e8ce26777fb515">
+    <english>Bitmask of mission items that are required to be planned in order to arm the aircraft</english>
+    <chinese>此位掩码指定任务计划中必须包含哪些任务项，飞行器才能解锁。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.5.1" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.5.1" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_WP_COMMS" field="Description" versions="4.5.1" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_OPTIONS" field="Description" versions="4.5.1" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="29146f540d8a58e4f7050c5cccf4bc4008dd7a300df4af63fc3b86a220e6852e">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_RESTART" field="Description" versions="4.5.1" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_DONE_BEHAVE" field="Description" versions="4.5.1" englishSha256="b7080f1a4cc5057e2cac57199e4e04a824e8d323d773cb5b3f38ce06efb031a8" recordSha256="e9dab4ec65077352aacd9c842806c797d4cbbdeb8aa8774787d1cfe921c6049f">
+    <english>Behaviour after mission completes</english>
+    <chinese>任务完成后的行为。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.5.2" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.5.2" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_WP_COMMS" field="Description" versions="4.5.2" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_OPTIONS" field="Description" versions="4.5.2" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="29146f540d8a58e4f7050c5cccf4bc4008dd7a300df4af63fc3b86a220e6852e">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_RESTART" field="Description" versions="4.5.2" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_DONE_BEHAVE" field="Description" versions="4.5.2" englishSha256="b7080f1a4cc5057e2cac57199e4e04a824e8d323d773cb5b3f38ce06efb031a8" recordSha256="e9dab4ec65077352aacd9c842806c797d4cbbdeb8aa8774787d1cfe921c6049f">
+    <english>Behaviour after mission completes</english>
+    <chinese>任务完成后的行为。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.5.3" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.5.3" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_WP_COMMS" field="Description" versions="4.5.3" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_OPTIONS" field="Description" versions="4.5.3" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="29146f540d8a58e4f7050c5cccf4bc4008dd7a300df4af63fc3b86a220e6852e">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_RESTART" field="Description" versions="4.5.3" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_DONE_BEHAVE" field="Description" versions="4.5.3" englishSha256="b7080f1a4cc5057e2cac57199e4e04a824e8d323d773cb5b3f38ce06efb031a8" recordSha256="e9dab4ec65077352aacd9c842806c797d4cbbdeb8aa8774787d1cfe921c6049f">
+    <english>Behaviour after mission completes</english>
+    <chinese>任务完成后的行为。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.5.4" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.5.4" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_WP_COMMS" field="Description" versions="4.5.4" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_OPTIONS" field="Description" versions="4.5.4" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="29146f540d8a58e4f7050c5cccf4bc4008dd7a300df4af63fc3b86a220e6852e">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_RESTART" field="Description" versions="4.5.4" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_DONE_BEHAVE" field="Description" versions="4.5.4" englishSha256="b7080f1a4cc5057e2cac57199e4e04a824e8d323d773cb5b3f38ce06efb031a8" recordSha256="e9dab4ec65077352aacd9c842806c797d4cbbdeb8aa8774787d1cfe921c6049f">
+    <english>Behaviour after mission completes</english>
+    <chinese>任务完成后的行为。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.5.5" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.5.5" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_WP_COMMS" field="Description" versions="4.5.5" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_OPTIONS" field="Description" versions="4.5.5" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="29146f540d8a58e4f7050c5cccf4bc4008dd7a300df4af63fc3b86a220e6852e">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_RESTART" field="Description" versions="4.5.5" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_DONE_BEHAVE" field="Description" versions="4.5.5" englishSha256="b7080f1a4cc5057e2cac57199e4e04a824e8d323d773cb5b3f38ce06efb031a8" recordSha256="e9dab4ec65077352aacd9c842806c797d4cbbdeb8aa8774787d1cfe921c6049f">
+    <english>Behaviour after mission completes</english>
+    <chinese>任务完成后的行为。</chinese>
+  </translation>
+  <translation family="Sub" parameter="MIS_OPTIONS" field="Description" versions="4.5.1" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="29146f540d8a58e4f7050c5cccf4bc4008dd7a300df4af63fc3b86a220e6852e">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Sub" parameter="MIS_RESTART" field="Description" versions="4.5.1" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Sub" parameter="WP_YAW_BEHAVIOR" field="Description" versions="4.5.1" englishSha256="7908a3b2193ce2b77d0aa3111e143c3dcddfdea5ce0724bf8c5ef18bfaf099c7" recordSha256="ef93c0b6fa7755e765de5c9420dda3bbf1c3d98ef355bcff55953ae56efe09da">
+    <english>Determines how the autopilot controls the yaw during missions and RTL</english>
+    <chinese>自动驾驶仪在任务期间和 RTL 返航时控制偏航的方式。</chinese>
+  </translation>
+  <translation family="Sub" parameter="MIS_OPTIONS" field="Description" versions="4.5.3" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="29146f540d8a58e4f7050c5cccf4bc4008dd7a300df4af63fc3b86a220e6852e">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Sub" parameter="MIS_RESTART" field="Description" versions="4.5.3" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Sub" parameter="WP_YAW_BEHAVIOR" field="Description" versions="4.5.3" englishSha256="7908a3b2193ce2b77d0aa3111e143c3dcddfdea5ce0724bf8c5ef18bfaf099c7" recordSha256="ef93c0b6fa7755e765de5c9420dda3bbf1c3d98ef355bcff55953ae56efe09da">
+    <english>Determines how the autopilot controls the yaw during missions and RTL</english>
+    <chinese>自动驾驶仪在任务期间和 RTL 返航时控制偏航的方式。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.6.0" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.6.0" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_WP_COMMS" field="Description" versions="4.6.0" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_OPTIONS" field="Description" versions="4.6.0" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="22fcd282598aaaaf36e2c9fde81b40a43a00effd535cf0bb82aae2f32b9c7d22">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_RESTART" field="Description" versions="4.6.0" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ZIGZ_SPRAYER" field="Description" versions="4.6.0" englishSha256="559e4519aeacc22b7bd8eed6cfe7e3dd7aec05045b19df31a7066a36e5da8593" recordSha256="21d7da15a54a88dca05fc7ba10f371369174e4e3f00a900eb03319cf086d470a">
+    <english>Enable the auto sprayer in ZigZag mode. SPRAY_ENABLE = 1 and SERVOx_FUNCTION = 22(SprayerPump) / 23(SprayerSpinner) also must be set. This makes the sprayer on while moving to destination A or B. The sprayer will stop if the vehicle reaches destination or the flight mode is changed from ZigZag to other.</english>
+    <chinese>ZigZag 模式下的自动喷洒开关。原文列出的前提为 SPRAY_ENABLE = 1，且对应的 SERVOx_FUNCTION 为 22（SprayerPump）或 23（SprayerSpinner）。向 A 点或 B 点移动时自动喷洒，到达该点或退出 ZigZag 模式时停止。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ARMING_MIS_ITEMS" field="Description" versions="4.6.0" englishSha256="e76ce021d7cfc429563180184ce2068894b1f6fd2f5d6b4be21d6bd23d5a225f" recordSha256="6f610a9b7fcfcdcbddfac4b2375443ee468f1becd26550bf48b9abd35f085185">
+    <english>Bitmask of mission items that are required to be planned in order to arm the aircraft</english>
+    <chinese>此位掩码指定任务计划中必须包含哪些任务项，飞行器才能解锁。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.6.1" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.6.1" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_WP_COMMS" field="Description" versions="4.6.1" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_OPTIONS" field="Description" versions="4.6.1" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="22fcd282598aaaaf36e2c9fde81b40a43a00effd535cf0bb82aae2f32b9c7d22">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_RESTART" field="Description" versions="4.6.1" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ZIGZ_SPRAYER" field="Description" versions="4.6.1" englishSha256="559e4519aeacc22b7bd8eed6cfe7e3dd7aec05045b19df31a7066a36e5da8593" recordSha256="21d7da15a54a88dca05fc7ba10f371369174e4e3f00a900eb03319cf086d470a">
+    <english>Enable the auto sprayer in ZigZag mode. SPRAY_ENABLE = 1 and SERVOx_FUNCTION = 22(SprayerPump) / 23(SprayerSpinner) also must be set. This makes the sprayer on while moving to destination A or B. The sprayer will stop if the vehicle reaches destination or the flight mode is changed from ZigZag to other.</english>
+    <chinese>ZigZag 模式下的自动喷洒开关。原文列出的前提为 SPRAY_ENABLE = 1，且对应的 SERVOx_FUNCTION 为 22（SprayerPump）或 23（SprayerSpinner）。向 A 点或 B 点移动时自动喷洒，到达该点或退出 ZigZag 模式时停止。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.6.2" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.6.2" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_WP_COMMS" field="Description" versions="4.6.2" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_OPTIONS" field="Description" versions="4.6.2" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="22fcd282598aaaaf36e2c9fde81b40a43a00effd535cf0bb82aae2f32b9c7d22">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_RESTART" field="Description" versions="4.6.2" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ZIGZ_SPRAYER" field="Description" versions="4.6.2" englishSha256="559e4519aeacc22b7bd8eed6cfe7e3dd7aec05045b19df31a7066a36e5da8593" recordSha256="21d7da15a54a88dca05fc7ba10f371369174e4e3f00a900eb03319cf086d470a">
+    <english>Enable the auto sprayer in ZigZag mode. SPRAY_ENABLE = 1 and SERVOx_FUNCTION = 22(SprayerPump) / 23(SprayerSpinner) also must be set. This makes the sprayer on while moving to destination A or B. The sprayer will stop if the vehicle reaches destination or the flight mode is changed from ZigZag to other.</english>
+    <chinese>ZigZag 模式下的自动喷洒开关。原文列出的前提为 SPRAY_ENABLE = 1，且对应的 SERVOx_FUNCTION 为 22（SprayerPump）或 23（SprayerSpinner）。向 A 点或 B 点移动时自动喷洒，到达该点或退出 ZigZag 模式时停止。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.6.0" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.6.0" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_WP_COMMS" field="Description" versions="4.6.0" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_OPTIONS" field="Description" versions="4.6.0" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="95a4bcd7c10310f8f9bc749174b521c207a9e09f819f1e7774db306377405db0">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_RESTART" field="Description" versions="4.6.0" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Plane" parameter="ARMING_MIS_ITEMS" field="Description" versions="4.6.0" englishSha256="e76ce021d7cfc429563180184ce2068894b1f6fd2f5d6b4be21d6bd23d5a225f" recordSha256="6f610a9b7fcfcdcbddfac4b2375443ee468f1becd26550bf48b9abd35f085185">
+    <english>Bitmask of mission items that are required to be planned in order to arm the aircraft</english>
+    <chinese>此位掩码指定任务计划中必须包含哪些任务项，飞行器才能解锁。</chinese>
+  </translation>
+  <translation family="Plane" parameter="RTL_AUTOLAND" field="Description" versions="4.6.0" englishSha256="302635cb751b8044fc2a7ba92b5a54b083399cb5edbd1794e99cee60f29722ce" recordSha256="ed0c3075f446e28f499b0c5dc7d8af6348a40322a0ff32601c34f8289066d496">
+    <english>Automatically begin landing sequence after arriving at RTL location. This requires the addition of a DO_LAND_START mission item, which acts as a marker for the start of a landing sequence. The closest landing sequence will be chosen to the current location. If this is set to 0 and there is a DO_LAND_START mission item then you will get an arming check failure. You can set to a value of 3 to avoid the arming check failure and use the DO_LAND_START for go-around without it changing RTL behaviour. For a value of 1 a rally point will be used instead of HOME if in range (see rally point documentation).</english>
+    <chinese>到达 RTL 返航位置后自动开始着陆序列。此功能要求任务中包含 DO_LAND_START，作为着陆序列的起点标记。系统选择离当前位置最近的着陆序列。取值为 0 且任务中含 DO_LAND_START 时，解锁检查会失败。取值为 3 时，DO_LAND_START 可用于复飞，不改变 RTL 行为，也不会因此导致解锁检查失败。取值为 1 时，若范围内有集结点，则以集结点代替 HOME（见集结点文档）。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.6.1" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.6.1" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_WP_COMMS" field="Description" versions="4.6.1" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_OPTIONS" field="Description" versions="4.6.1" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="95a4bcd7c10310f8f9bc749174b521c207a9e09f819f1e7774db306377405db0">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_RESTART" field="Description" versions="4.6.1" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.6.2" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.6.2" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_WP_COMMS" field="Description" versions="4.6.2" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_OPTIONS" field="Description" versions="4.6.2" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="95a4bcd7c10310f8f9bc749174b521c207a9e09f819f1e7774db306377405db0">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_RESTART" field="Description" versions="4.6.2" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.6.0" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.6.0" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_WP_COMMS" field="Description" versions="4.6.0" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_OPTIONS" field="Description" versions="4.6.0" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="acf9457af447c7a86c0a76774eec845da34c6d0339d1329d3fc83b98c200f172">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_RESTART" field="Description" versions="4.6.0" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_DONE_BEHAVE" field="Description" versions="4.6.0" englishSha256="b7080f1a4cc5057e2cac57199e4e04a824e8d323d773cb5b3f38ce06efb031a8" recordSha256="e9dab4ec65077352aacd9c842806c797d4cbbdeb8aa8774787d1cfe921c6049f">
+    <english>Behaviour after mission completes</english>
+    <chinese>任务完成后的行为。</chinese>
+  </translation>
+  <translation family="Rover" parameter="ARMING_MIS_ITEMS" field="Description" versions="4.6.0" englishSha256="e76ce021d7cfc429563180184ce2068894b1f6fd2f5d6b4be21d6bd23d5a225f" recordSha256="6f610a9b7fcfcdcbddfac4b2375443ee468f1becd26550bf48b9abd35f085185">
+    <english>Bitmask of mission items that are required to be planned in order to arm the aircraft</english>
+    <chinese>此位掩码指定任务计划中必须包含哪些任务项，飞行器才能解锁。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.6.1" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.6.1" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_WP_COMMS" field="Description" versions="4.6.1" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_OPTIONS" field="Description" versions="4.6.1" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="acf9457af447c7a86c0a76774eec845da34c6d0339d1329d3fc83b98c200f172">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_RESTART" field="Description" versions="4.6.1" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_DONE_BEHAVE" field="Description" versions="4.6.1" englishSha256="b7080f1a4cc5057e2cac57199e4e04a824e8d323d773cb5b3f38ce06efb031a8" recordSha256="e9dab4ec65077352aacd9c842806c797d4cbbdeb8aa8774787d1cfe921c6049f">
+    <english>Behaviour after mission completes</english>
+    <chinese>任务完成后的行为。</chinese>
+  </translation>
+  <translation family="Rover" parameter="ARMING_MIS_ITEMS" field="Description" versions="4.6.1" englishSha256="e76ce021d7cfc429563180184ce2068894b1f6fd2f5d6b4be21d6bd23d5a225f" recordSha256="6f610a9b7fcfcdcbddfac4b2375443ee468f1becd26550bf48b9abd35f085185">
+    <english>Bitmask of mission items that are required to be planned in order to arm the aircraft</english>
+    <chinese>此位掩码指定任务计划中必须包含哪些任务项，飞行器才能解锁。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.6.2" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.6.2" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_WP_COMMS" field="Description" versions="4.6.2" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_OPTIONS" field="Description" versions="4.6.2" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="acf9457af447c7a86c0a76774eec845da34c6d0339d1329d3fc83b98c200f172">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_RESTART" field="Description" versions="4.6.2" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_DONE_BEHAVE" field="Description" versions="4.6.2" englishSha256="b7080f1a4cc5057e2cac57199e4e04a824e8d323d773cb5b3f38ce06efb031a8" recordSha256="e9dab4ec65077352aacd9c842806c797d4cbbdeb8aa8774787d1cfe921c6049f">
+    <english>Behaviour after mission completes</english>
+    <chinese>任务完成后的行为。</chinese>
+  </translation>
+  <translation family="Rover" parameter="ARMING_MIS_ITEMS" field="Description" versions="4.6.2" englishSha256="e76ce021d7cfc429563180184ce2068894b1f6fd2f5d6b4be21d6bd23d5a225f" recordSha256="6f610a9b7fcfcdcbddfac4b2375443ee468f1becd26550bf48b9abd35f085185">
+    <english>Bitmask of mission items that are required to be planned in order to arm the aircraft</english>
+    <chinese>此位掩码指定任务计划中必须包含哪些任务项，飞行器才能解锁。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.4.0" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.4.0" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_WP_COMMS" field="Description" versions="4.4.0" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_OPTIONS" field="Description" versions="4.4.0" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="bd9286dcaf16b168695cad076e26aa922b1ba21b4f707ef4839e02f34d0b1ad2">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_RESTART" field="Description" versions="4.4.0" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ZIGZ_SPRAYER" field="Description" versions="4.4.0" englishSha256="559e4519aeacc22b7bd8eed6cfe7e3dd7aec05045b19df31a7066a36e5da8593" recordSha256="21d7da15a54a88dca05fc7ba10f371369174e4e3f00a900eb03319cf086d470a">
+    <english>Enable the auto sprayer in ZigZag mode. SPRAY_ENABLE = 1 and SERVOx_FUNCTION = 22(SprayerPump) / 23(SprayerSpinner) also must be set. This makes the sprayer on while moving to destination A or B. The sprayer will stop if the vehicle reaches destination or the flight mode is changed from ZigZag to other.</english>
+    <chinese>ZigZag 模式下的自动喷洒开关。原文列出的前提为 SPRAY_ENABLE = 1，且对应的 SERVOx_FUNCTION 为 22（SprayerPump）或 23（SprayerSpinner）。向 A 点或 B 点移动时自动喷洒，到达该点或退出 ZigZag 模式时停止。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ARMING_MIS_ITEMS" field="Description" versions="4.4.0" englishSha256="e76ce021d7cfc429563180184ce2068894b1f6fd2f5d6b4be21d6bd23d5a225f" recordSha256="1cd3dafcb910864b629d59403f1e0b1c7c5681c9ae4fa7ec62e8ce26777fb515">
+    <english>Bitmask of mission items that are required to be planned in order to arm the aircraft</english>
+    <chinese>此位掩码指定任务计划中必须包含哪些任务项，飞行器才能解锁。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.4.1" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.4.1" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_WP_COMMS" field="Description" versions="4.4.1" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_OPTIONS" field="Description" versions="4.4.1" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="bd9286dcaf16b168695cad076e26aa922b1ba21b4f707ef4839e02f34d0b1ad2">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_RESTART" field="Description" versions="4.4.1" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ZIGZ_SPRAYER" field="Description" versions="4.4.1" englishSha256="559e4519aeacc22b7bd8eed6cfe7e3dd7aec05045b19df31a7066a36e5da8593" recordSha256="21d7da15a54a88dca05fc7ba10f371369174e4e3f00a900eb03319cf086d470a">
+    <english>Enable the auto sprayer in ZigZag mode. SPRAY_ENABLE = 1 and SERVOx_FUNCTION = 22(SprayerPump) / 23(SprayerSpinner) also must be set. This makes the sprayer on while moving to destination A or B. The sprayer will stop if the vehicle reaches destination or the flight mode is changed from ZigZag to other.</english>
+    <chinese>ZigZag 模式下的自动喷洒开关。原文列出的前提为 SPRAY_ENABLE = 1，且对应的 SERVOx_FUNCTION 为 22（SprayerPump）或 23（SprayerSpinner）。向 A 点或 B 点移动时自动喷洒，到达该点或退出 ZigZag 模式时停止。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ARMING_MIS_ITEMS" field="Description" versions="4.4.1" englishSha256="e76ce021d7cfc429563180184ce2068894b1f6fd2f5d6b4be21d6bd23d5a225f" recordSha256="1cd3dafcb910864b629d59403f1e0b1c7c5681c9ae4fa7ec62e8ce26777fb515">
+    <english>Bitmask of mission items that are required to be planned in order to arm the aircraft</english>
+    <chinese>此位掩码指定任务计划中必须包含哪些任务项，飞行器才能解锁。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.4.2" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.4.2" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_WP_COMMS" field="Description" versions="4.4.2" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_OPTIONS" field="Description" versions="4.4.2" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="bd9286dcaf16b168695cad076e26aa922b1ba21b4f707ef4839e02f34d0b1ad2">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_RESTART" field="Description" versions="4.4.2" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ZIGZ_SPRAYER" field="Description" versions="4.4.2" englishSha256="559e4519aeacc22b7bd8eed6cfe7e3dd7aec05045b19df31a7066a36e5da8593" recordSha256="21d7da15a54a88dca05fc7ba10f371369174e4e3f00a900eb03319cf086d470a">
+    <english>Enable the auto sprayer in ZigZag mode. SPRAY_ENABLE = 1 and SERVOx_FUNCTION = 22(SprayerPump) / 23(SprayerSpinner) also must be set. This makes the sprayer on while moving to destination A or B. The sprayer will stop if the vehicle reaches destination or the flight mode is changed from ZigZag to other.</english>
+    <chinese>ZigZag 模式下的自动喷洒开关。原文列出的前提为 SPRAY_ENABLE = 1，且对应的 SERVOx_FUNCTION 为 22（SprayerPump）或 23（SprayerSpinner）。向 A 点或 B 点移动时自动喷洒，到达该点或退出 ZigZag 模式时停止。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ARMING_MIS_ITEMS" field="Description" versions="4.4.2" englishSha256="e76ce021d7cfc429563180184ce2068894b1f6fd2f5d6b4be21d6bd23d5a225f" recordSha256="1cd3dafcb910864b629d59403f1e0b1c7c5681c9ae4fa7ec62e8ce26777fb515">
+    <english>Bitmask of mission items that are required to be planned in order to arm the aircraft</english>
+    <chinese>此位掩码指定任务计划中必须包含哪些任务项，飞行器才能解锁。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.4.3" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.4.3" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Copter" parameter="AFS_WP_COMMS" field="Description" versions="4.4.3" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_OPTIONS" field="Description" versions="4.4.3" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="bd9286dcaf16b168695cad076e26aa922b1ba21b4f707ef4839e02f34d0b1ad2">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Copter" parameter="MIS_RESTART" field="Description" versions="4.4.3" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ZIGZ_SPRAYER" field="Description" versions="4.4.3" englishSha256="559e4519aeacc22b7bd8eed6cfe7e3dd7aec05045b19df31a7066a36e5da8593" recordSha256="21d7da15a54a88dca05fc7ba10f371369174e4e3f00a900eb03319cf086d470a">
+    <english>Enable the auto sprayer in ZigZag mode. SPRAY_ENABLE = 1 and SERVOx_FUNCTION = 22(SprayerPump) / 23(SprayerSpinner) also must be set. This makes the sprayer on while moving to destination A or B. The sprayer will stop if the vehicle reaches destination or the flight mode is changed from ZigZag to other.</english>
+    <chinese>ZigZag 模式下的自动喷洒开关。原文列出的前提为 SPRAY_ENABLE = 1，且对应的 SERVOx_FUNCTION 为 22（SprayerPump）或 23（SprayerSpinner）。向 A 点或 B 点移动时自动喷洒，到达该点或退出 ZigZag 模式时停止。</chinese>
+  </translation>
+  <translation family="Copter" parameter="ARMING_MIS_ITEMS" field="Description" versions="4.4.3" englishSha256="e76ce021d7cfc429563180184ce2068894b1f6fd2f5d6b4be21d6bd23d5a225f" recordSha256="1cd3dafcb910864b629d59403f1e0b1c7c5681c9ae4fa7ec62e8ce26777fb515">
+    <english>Bitmask of mission items that are required to be planned in order to arm the aircraft</english>
+    <chinese>此位掩码指定任务计划中必须包含哪些任务项，飞行器才能解锁。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.4.0" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.4.0" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_WP_COMMS" field="Description" versions="4.4.0" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_OPTIONS" field="Description" versions="4.4.0" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="df31e5b536ae0b1c82e49f90a99435d0ff9bf591c33deae3d7814735246f9602">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_RESTART" field="Description" versions="4.4.0" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Plane" parameter="ARMING_MIS_ITEMS" field="Description" versions="4.4.0" englishSha256="e76ce021d7cfc429563180184ce2068894b1f6fd2f5d6b4be21d6bd23d5a225f" recordSha256="1cd3dafcb910864b629d59403f1e0b1c7c5681c9ae4fa7ec62e8ce26777fb515">
+    <english>Bitmask of mission items that are required to be planned in order to arm the aircraft</english>
+    <chinese>此位掩码指定任务计划中必须包含哪些任务项，飞行器才能解锁。</chinese>
+  </translation>
+  <translation family="Plane" parameter="RTL_AUTOLAND" field="Description" versions="4.4.0" englishSha256="302635cb751b8044fc2a7ba92b5a54b083399cb5edbd1794e99cee60f29722ce" recordSha256="ed0c3075f446e28f499b0c5dc7d8af6348a40322a0ff32601c34f8289066d496">
+    <english>Automatically begin landing sequence after arriving at RTL location. This requires the addition of a DO_LAND_START mission item, which acts as a marker for the start of a landing sequence. The closest landing sequence will be chosen to the current location. If this is set to 0 and there is a DO_LAND_START mission item then you will get an arming check failure. You can set to a value of 3 to avoid the arming check failure and use the DO_LAND_START for go-around without it changing RTL behaviour. For a value of 1 a rally point will be used instead of HOME if in range (see rally point documentation).</english>
+    <chinese>到达 RTL 返航位置后自动开始着陆序列。此功能要求任务中包含 DO_LAND_START，作为着陆序列的起点标记。系统选择离当前位置最近的着陆序列。取值为 0 且任务中含 DO_LAND_START 时，解锁检查会失败。取值为 3 时，DO_LAND_START 可用于复飞，不改变 RTL 行为，也不会因此导致解锁检查失败。取值为 1 时，若范围内有集结点，则以集结点代替 HOME（见集结点文档）。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.4.1" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.4.1" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_WP_COMMS" field="Description" versions="4.4.1" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_OPTIONS" field="Description" versions="4.4.1" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="df31e5b536ae0b1c82e49f90a99435d0ff9bf591c33deae3d7814735246f9602">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_RESTART" field="Description" versions="4.4.1" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Plane" parameter="ARMING_MIS_ITEMS" field="Description" versions="4.4.1" englishSha256="e76ce021d7cfc429563180184ce2068894b1f6fd2f5d6b4be21d6bd23d5a225f" recordSha256="1cd3dafcb910864b629d59403f1e0b1c7c5681c9ae4fa7ec62e8ce26777fb515">
+    <english>Bitmask of mission items that are required to be planned in order to arm the aircraft</english>
+    <chinese>此位掩码指定任务计划中必须包含哪些任务项，飞行器才能解锁。</chinese>
+  </translation>
+  <translation family="Plane" parameter="RTL_AUTOLAND" field="Description" versions="4.4.1" englishSha256="302635cb751b8044fc2a7ba92b5a54b083399cb5edbd1794e99cee60f29722ce" recordSha256="ed0c3075f446e28f499b0c5dc7d8af6348a40322a0ff32601c34f8289066d496">
+    <english>Automatically begin landing sequence after arriving at RTL location. This requires the addition of a DO_LAND_START mission item, which acts as a marker for the start of a landing sequence. The closest landing sequence will be chosen to the current location. If this is set to 0 and there is a DO_LAND_START mission item then you will get an arming check failure. You can set to a value of 3 to avoid the arming check failure and use the DO_LAND_START for go-around without it changing RTL behaviour. For a value of 1 a rally point will be used instead of HOME if in range (see rally point documentation).</english>
+    <chinese>到达 RTL 返航位置后自动开始着陆序列。此功能要求任务中包含 DO_LAND_START，作为着陆序列的起点标记。系统选择离当前位置最近的着陆序列。取值为 0 且任务中含 DO_LAND_START 时，解锁检查会失败。取值为 3 时，DO_LAND_START 可用于复飞，不改变 RTL 行为，也不会因此导致解锁检查失败。取值为 1 时，若范围内有集结点，则以集结点代替 HOME（见集结点文档）。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.4.2" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.4.2" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_WP_COMMS" field="Description" versions="4.4.2" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_OPTIONS" field="Description" versions="4.4.2" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="df31e5b536ae0b1c82e49f90a99435d0ff9bf591c33deae3d7814735246f9602">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_RESTART" field="Description" versions="4.4.2" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Plane" parameter="ARMING_MIS_ITEMS" field="Description" versions="4.4.2" englishSha256="e76ce021d7cfc429563180184ce2068894b1f6fd2f5d6b4be21d6bd23d5a225f" recordSha256="1cd3dafcb910864b629d59403f1e0b1c7c5681c9ae4fa7ec62e8ce26777fb515">
+    <english>Bitmask of mission items that are required to be planned in order to arm the aircraft</english>
+    <chinese>此位掩码指定任务计划中必须包含哪些任务项，飞行器才能解锁。</chinese>
+  </translation>
+  <translation family="Plane" parameter="RTL_AUTOLAND" field="Description" versions="4.4.2" englishSha256="302635cb751b8044fc2a7ba92b5a54b083399cb5edbd1794e99cee60f29722ce" recordSha256="ed0c3075f446e28f499b0c5dc7d8af6348a40322a0ff32601c34f8289066d496">
+    <english>Automatically begin landing sequence after arriving at RTL location. This requires the addition of a DO_LAND_START mission item, which acts as a marker for the start of a landing sequence. The closest landing sequence will be chosen to the current location. If this is set to 0 and there is a DO_LAND_START mission item then you will get an arming check failure. You can set to a value of 3 to avoid the arming check failure and use the DO_LAND_START for go-around without it changing RTL behaviour. For a value of 1 a rally point will be used instead of HOME if in range (see rally point documentation).</english>
+    <chinese>到达 RTL 返航位置后自动开始着陆序列。此功能要求任务中包含 DO_LAND_START，作为着陆序列的起点标记。系统选择离当前位置最近的着陆序列。取值为 0 且任务中含 DO_LAND_START 时，解锁检查会失败。取值为 3 时，DO_LAND_START 可用于复飞，不改变 RTL 行为，也不会因此导致解锁检查失败。取值为 1 时，若范围内有集结点，则以集结点代替 HOME（见集结点文档）。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.4.3" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.4.3" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Plane" parameter="AFS_WP_COMMS" field="Description" versions="4.4.3" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_OPTIONS" field="Description" versions="4.4.3" englishSha256="423936e1e6bca0157a594a1032154f63bb3e9833f1c3dfcad849c294f0856ec3" recordSha256="df31e5b536ae0b1c82e49f90a99435d0ff9bf591c33deae3d7814735246f9602">
+    <english>Bitmask of what options to use in missions.</english>
+    <chinese>任务选项的位掩码。</chinese>
+  </translation>
+  <translation family="Plane" parameter="MIS_RESTART" field="Description" versions="4.4.3" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Plane" parameter="ARMING_MIS_ITEMS" field="Description" versions="4.4.3" englishSha256="e76ce021d7cfc429563180184ce2068894b1f6fd2f5d6b4be21d6bd23d5a225f" recordSha256="1cd3dafcb910864b629d59403f1e0b1c7c5681c9ae4fa7ec62e8ce26777fb515">
+    <english>Bitmask of mission items that are required to be planned in order to arm the aircraft</english>
+    <chinese>此位掩码指定任务计划中必须包含哪些任务项，飞行器才能解锁。</chinese>
+  </translation>
+  <translation family="Plane" parameter="RTL_AUTOLAND" field="Description" versions="4.4.3" englishSha256="302635cb751b8044fc2a7ba92b5a54b083399cb5edbd1794e99cee60f29722ce" recordSha256="ed0c3075f446e28f499b0c5dc7d8af6348a40322a0ff32601c34f8289066d496">
+    <english>Automatically begin landing sequence after arriving at RTL location. This requires the addition of a DO_LAND_START mission item, which acts as a marker for the start of a landing sequence. The closest landing sequence will be chosen to the current location. If this is set to 0 and there is a DO_LAND_START mission item then you will get an arming check failure. You can set to a value of 3 to avoid the arming check failure and use the DO_LAND_START for go-around without it changing RTL behaviour. For a value of 1 a rally point will be used instead of HOME if in range (see rally point documentation).</english>
+    <chinese>到达 RTL 返航位置后自动开始着陆序列。此功能要求任务中包含 DO_LAND_START，作为着陆序列的起点标记。系统选择离当前位置最近的着陆序列。取值为 0 且任务中含 DO_LAND_START 时，解锁检查会失败。取值为 3 时，DO_LAND_START 可用于复飞，不改变 RTL 行为，也不会因此导致解锁检查失败。取值为 1 时，若范围内有集结点，则以集结点代替 HOME（见集结点文档）。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_COM_LOSS" field="Description" versions="4.7.1" englishSha256="559a51bb6db1780d305fb7b528dcb5417c415215ca09f60a66b0dd2c88227a63" recordSha256="724c8ae04e047ea6849fd4fa6a455021467180c6141740a586bf51683461de95">
+    <english>Maximum number of comms loss events before the aircraft stops returning to mission on comms recovery. Use zero to allow for any number of comms loss events.</english>
+    <chinese>通信中断次数超过此上限后，即使通信恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_MAX_GPS_LOSS" field="Description" versions="4.7.1" englishSha256="993abaefdde14bc4d65cd2930d4c5edbf9d9bc3e149132e84fb4439e3dc29d71" recordSha256="d173f4b6710add05bdad105bc7eb1550b4491dc7670436b853f27d17203b1336">
+    <english>Maximum number of GPS loss events before the aircraft stops returning to mission on GPS recovery. Use zero to allow for any number of GPS loss events.</english>
+    <chinese>GPS 信号中断次数超过此上限后，即使GPS 信号恢复，飞行器也不再继续原任务。0 表示不限制中断次数。</chinese>
+  </translation>
+  <translation family="Rover" parameter="AFS_WP_COMMS" field="Description" versions="4.7.1" englishSha256="d80c5b899086c2b72101125547b410345e27ddff3ca9d329d5cb1b449a62224c" recordSha256="1dac5daa8f1524c2709caa82fc21f4becd6631e091ca1a51d77b535458559de7">
+    <english>Waypoint number to navigate to on comms loss</english>
+    <chinese>通信中断时前往的航点编号。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_OPTIONS" field="Description" versions="4.7.1" englishSha256="c2d76b7830f2debe3111a4703a1384b4f5f52a04ea84528597e38c8120fcb9de" recordSha256="fe6e0cf0aac45da1a12250fe01c7c6e280b9c786c0832f08d8d1cd3bf153a81f">
+    <english>Bitmask of what options to use in missions. If the DontZeroCounter counter option is set than on completion of a jump loop the counter is left at zero, so the jump will not happen again if the loop is re-entered.</english>
+    <chinese>任务选项位掩码。启用 DontZeroCounter 时，跳转循环结束后计数器仍为 0，因此再次进入该循环时不会再跳转。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_RESTART" field="Description" versions="4.7.1" englishSha256="b0f5ab0ab91bab15efdddcdfa7047e7b8814ae4c8e50374df7fe147f27dea3a8" recordSha256="50fb0deb8d99f062386450e4a4317c4ca18484c98e24cb33a43bb6ec61b38ca6">
+    <english>Controls mission starting point when entering Auto mode (either restart from beginning of mission or resume from last command run)</english>
+    <chinese>进入 AUTO 模式时，任务是从头开始，还是从上一次执行的命令处继续。</chinese>
+  </translation>
+  <translation family="Rover" parameter="MIS_DONE_BEHAVE" field="Description" versions="4.7.1" englishSha256="b7080f1a4cc5057e2cac57199e4e04a824e8d323d773cb5b3f38ce06efb031a8" recordSha256="e9dab4ec65077352aacd9c842806c797d4cbbdeb8aa8774787d1cfe921c6049f">
+    <english>Behaviour after mission completes</english>
+    <chinese>任务完成后的行为。</chinese>
+  </translation>
+  <translation family="Rover" parameter="ARMING_MIS_ITEMS" field="Description" versions="4.7.1" englishSha256="e76ce021d7cfc429563180184ce2068894b1f6fd2f5d6b4be21d6bd23d5a225f" recordSha256="6f610a9b7fcfcdcbddfac4b2375443ee468f1becd26550bf48b9abd35f085185">
+    <english>Bitmask of mission items that are required to be planned in order to arm the aircraft</english>
+    <chinese>此位掩码指定任务计划中必须包含哪些任务项，飞行器才能解锁。</chinese>
+  </translation>
   <translation family="Copter" parameter="BATT2_ARM_VOLT" field="Description" versions="4.0.8,4.1.6,4.2.4,4.3.8,4.4.4,4.5.7,4.6.3,4.7.3" englishSha256="ad07ae4ce831bf9d28ccd7a7c484858fa53d8b35ad32f4e15b946f4fde7e5aa6" recordSha256="c27b681a47207acf125405fd6a6b7171c0ee76ac200c313e676a8cf9275a0003">
     <english>Battery voltage level which is required to arm the aircraft. Set to 0 to allow arming at any voltage.</english>
     <chinese>达到此电池电压后才满足解锁的电压条件。设为 0 时跳过此项电压检查。</chinese>

@@ -60,6 +60,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             HandleDestroyed += (sender, e) => _descriptionSession = null;
             if (!UseEnhancedParameterDescriptions) return;
             Desc.HeaderText += "（双击或 F1 展开）";
+            Desc.ToolTipText = "右键单击此列标题可查阅离线参数文档";
+            var references = new ContextMenuStrip();
+            references.Items.Add("查询离线参数文档…", null, (s, e) => ShowOfflineParameterReferences());
+            Desc.HeaderCell.ContextMenuStrip = references;
+            Disposed += (s, e) => references.Dispose();
             Params.CellDoubleClick += (sender, e) =>
             {
                 if (CanShowParameterDescriptionDetails(e.RowIndex, e.ColumnIndex))
@@ -83,6 +88,42 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             return UseEnhancedParameterDescriptions && rowIndex >= 0 && rowIndex < Params.Rows.Count &&
                 rowIndex != Params.NewRowIndex && (columnIndex == Desc.Index || columnIndex == Options.Index);
+        }
+
+        private void ShowOfflineParameterReferences()
+        {
+            // Keep reference-only rows out of the live grid, filtering, export and write paths.
+            var entries = OfflineParameterReference.Load();
+            using (var dialog = new Form { Text = "离线参数文档", Width = 820, Height = 600,
+                StartPosition = FormStartPosition.CenterParent })
+            {
+                var hint = new Label { AutoSize = true, Dock = DockStyle.Top,
+                    Text = "仅供查阅，未与当前设备匹配。按参数名、机型、版本或说明搜索" };
+                var query = new TextBox { Dock = DockStyle.Top, TabIndex = 0 };
+                var list = new ListBox { Dock = DockStyle.Top, Height = 160, HorizontalScrollbar = true, TabIndex = 1 };
+                var detail = new RichTextBox { Dock = DockStyle.Fill, ReadOnly = true, DetectUrls = false, TabIndex = 2 };
+                dialog.Controls.AddRange(new Control[] { detail, list, query, hint });
+                list.SelectedIndexChanged += (s, e) =>
+                    detail.Text = (list.SelectedItem as OfflineParameterReference)?.Details ?? "";
+                void FilterReferences()
+                {
+                    var term = query.Text;
+                    list.BeginUpdate();
+                    try
+                    {
+                        list.Items.Clear();
+                        list.Items.AddRange(entries.Where(item => item.Matches(term)).ToArray());
+                        if (list.Items.Count > 0) list.SelectedIndex = 0;
+                        else detail.Text = "未找到匹配的离线文档。";
+                    }
+                    finally { list.EndUpdate(); }
+                }
+                query.TextChanged += (s, e) => FilterReferences();
+                FilterReferences();
+                var owner = FindForm();
+                ConstrainParameterDescriptionDetails(dialog, Screen.FromControl(owner ?? (Control)this).WorkingArea);
+                dialog.ShowDialog(owner);
+            }
         }
 
         private void ShowParameterDescriptionDetails(int rowIndex)
