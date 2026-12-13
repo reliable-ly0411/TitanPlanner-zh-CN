@@ -86,6 +86,25 @@ namespace MissionPlannerTests.Utilities
 
         [TestMethod]
         [DoNotParallelize]
+        public void ParameterTreeDeduplicatesExactNamesAndKeepsNaturalOrder()
+        {
+            OnSta((view, grid) =>
+            {
+                grid.Rows.Clear();
+                foreach (var name in new[] { "TEST_10", "Alpha", "TEST_2", "alpha", "TEST_10" })
+                    Add(grid, name, "1", "1", null, null, null);
+
+                typeof(ConfigRawParams).GetMethod("BuildTree", Private).Invoke(view, null);
+                var nodes = Field<TreeView>(view, "treeView1").Nodes[0].Nodes;
+                CollectionAssert.AreEquivalent(new[] { "Alpha", "alpha", "TEST" },
+                    nodes.Cast<TreeNode>().Select(node => node.Text).ToArray());
+                CollectionAssert.AreEqual(new[] { "TEST_2", "TEST_10" },
+                    nodes[2].Nodes.Cast<TreeNode>().Select(node => node.Text).ToArray());
+            });
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
         public void UncheckingLastParameterFavoriteRemovesStoredList()
         {
             OnSta((view, grid) =>

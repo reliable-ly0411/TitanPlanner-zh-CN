@@ -878,12 +878,13 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             var currentNode = treeView1.Nodes.Add(labels.GetString("ParameterTreeRoot.Text") ?? "All");
             string currentPrefix = "";
 
-            // Get command names from the gridview
-            List<string> commands = new List<string>();
+            // Keep first occurrences in grid order, including distinct names that compare equal when sorted.
+            var commands = new List<string>(Params.Rows.Count);
+            var seen = new HashSet<string>(Params.Rows.Count, StringComparer.Ordinal);
             foreach (DataGridViewRow row in Params.Rows)
             {
                 string command = row.Cells[Command.Index].Value.ToString();
-                if (!commands.Contains(command))
+                if (seen.Add(command))
                 {
                     commands.Add(command);
                 }
