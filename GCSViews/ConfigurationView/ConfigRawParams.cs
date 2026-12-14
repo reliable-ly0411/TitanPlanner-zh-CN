@@ -60,6 +60,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             InitializeComponent();
             InitializeParameterDescriptions();
+            SplitterBar.Apply(splitContainer1);
             _metadataLoadTimer.Elapsed += MetadataLoadTimerOnElapsed;
             Params.Sorted += (s, e) => ScheduleVisibleMetadataLoad();
             Params.SortCompare += OnParamsOnSortCompare;
