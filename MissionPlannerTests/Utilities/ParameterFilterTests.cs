@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Concurrent;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Reflection;
@@ -82,6 +83,30 @@ namespace MissionPlannerTests.Utilities
             row.Cells["Options"].Value = options;
             row.Cells["Desc"].Value = description;
             row.Cells["Fav"].Value = false;
+        }
+
+        [TestMethod]
+        public void OfflineRowIndexKeepsKeyOrderAndFirstExactMatch()
+        {
+            var parameters = new MAVLink.MAVLinkParamList();
+            var first = new MAVLink.MAVLinkParam("TEST", 1, MAVLink.MAV_PARAM_TYPE.REAL32, 2);
+            var lower = new MAVLink.MAVLinkParam("test", 3, MAVLink.MAV_PARAM_TYPE.REAL32);
+            parameters.AddRange(new[]
+            {
+                first, lower,
+                new MAVLink.MAVLinkParam("TEST", 4, MAVLink.MAV_PARAM_TYPE.REAL32, 5),
+                new MAVLink.MAVLinkParam("", 6, MAVLink.MAV_PARAM_TYPE.REAL32),
+                new MAVLink.MAVLinkParam(null, 7, MAVLink.MAV_PARAM_TYPE.REAL32)
+            });
+
+            var names = new List<string>();
+            var method = typeof(ConfigRawParams).GetMethod("IndexOfflineRows", BindingFlags.Static | BindingFlags.NonPublic);
+            var index = (Dictionary<string, MAVLink.MAVLinkParam>)method.Invoke(null, new object[] { parameters, names });
+
+            CollectionAssert.AreEqual(parameters.Keys.ToArray(), names.ToArray());
+            Assert.AreEqual(2, index.Count);
+            Assert.AreSame(first, index["TEST"]);
+            Assert.AreSame(lower, index["test"]);
         }
 
         [TestMethod]
