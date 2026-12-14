@@ -3892,8 +3892,10 @@ internal static class Program
         var pinned = store.Bundled(plane);
         var pressure = catalog.Present(pinned, pressureKey, true);
         Check(pressure.Units == "Pa" && pressure.Options == "", "ground pressure keeps its original display unit and options");
-        Check(store.Bundled(Context("Plane", "4.3.6")) == null && pinned.Find("STAT_RESET") == null,
-            "the missing 4.3.6 identity and the writable reset have no offline translation");
+        Check(store.Bundled(Context("Plane", "4.3.6")) == null, "the missing 4.3.6 identity remains absent");
+        var resetHelp = catalog.Present(pinned, "STAT_RESET", true);
+        Check(resetHelp.Units == "s" && resetHelp.SearchText.Contains("上次统计复位的时刻") &&
+            resetHelp.SearchText.Contains("只读"), "4.3.7 keeps the read-only metadata and reset timestamp");
 
         if (sourceDirectory == null) return;
         var raw = File.ReadAllBytes(Path.Combine(sourceDirectory, "Plane-4.3.7.xml"));
@@ -3901,8 +3903,9 @@ internal static class Program
         var englishReset = catalog.Present(original, "STAT_RESET", false);
         var resetFallback = catalog.Present(original, "STAT_RESET", true);
         Check(resetFallback.Description.StartsWith(englishReset.Description, StringComparison.Ordinal) &&
-            resetFallback.Description.Contains("暂无已审阅的中文说明") && resetFallback.Units == "s",
-            "the full source keeps the writable reset description and unit in English");
+            resetFallback.Description == resetHelp.Description && resetFallback.Units == "s" &&
+            original.Find("STAT_RESET").Fingerprint == pinned.Find("STAT_RESET").Fingerprint,
+            "the full and bundled statistics descriptions agree and retain the original seconds unit");
 
         var changedXml = ParameterDescriptionSnapshot.ReadXml(raw);
         changedXml.Descendants("param").Single(p => (string)p.Attribute("name") == pressureKey)
@@ -6263,9 +6266,9 @@ internal static class Program
             ["Plane-4.3.1"] = 30,
             ["Plane-4.3.2"] = 30,
             ["Plane-4.3.3"] = 30,
-            ["Plane-4.3.4"] = 963,
+            ["Plane-4.3.4"] = 964,
             ["Plane-4.3.5"] = 30,
-            ["Plane-4.3.7"] = 880,
+            ["Plane-4.3.7"] = 881,
             ["Copter-4.4.0"] = 3465,
             ["Copter-4.4.1"] = 3465,
             ["Copter-4.4.2"] = 3465,
@@ -6339,7 +6342,7 @@ internal static class Program
             ["Copter-4.7.3"] = 5669,
             ["Plane-4.7.3"] = 5703,
             ["Copter-4.4.4"] = 3479,
-            ["Copter-4.3.8"] = 3095,
+            ["Copter-4.3.8"] = 3103,
             ["Copter-4.2.4"] = 2904,
             ["Copter-4.1.6"] = 2765,
             ["Plane-4.4.4"] = 3508,

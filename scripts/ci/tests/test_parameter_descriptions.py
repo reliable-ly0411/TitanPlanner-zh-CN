@@ -293,7 +293,7 @@ class ParameterCatalogTests(unittest.TestCase):
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(370045, len(descriptions))
+        self.assertEqual(370055, len(descriptions))
         self.assertEqual(26547, len({(f, p) for f, v, p in descriptions}))
         new_readonly_scopes = {
             **{('Copter', f'4.1.{patch}'): 31 for patch in range(6)},
@@ -304,7 +304,7 @@ class ParameterCatalogTests(unittest.TestCase):
             **{('Plane', f'4.2.{patch}'): 30 for patch in range(3)},
             **{('Rover', f'4.2.{patch}'): 29 for patch in range(3)},
             **{('Copter', f'4.3.{patch}'): 33 for patch in range(8)},
-            **{('Plane', f'4.3.{patch}'): 30 for patch in (*range(6), 7)},
+            **{('Plane', f'4.3.{patch}'): 31 if patch in (4, 7) else 30 for patch in (*range(6), 7)},
             **{('Copter', f'4.4.{patch}'): 38 for patch in range(4)},
             **{('Plane', f'4.4.{patch}'): 35 for patch in range(4)},
             ('Rover', '4.7.1'): 42,
@@ -316,7 +316,9 @@ class ParameterCatalogTests(unittest.TestCase):
                 names = {p.get('name').rsplit(':', 1)[-1] for p in records}
                 self.assertEqual(count, len(names))
                 self.assertTrue(all(p.findtext("field[@name='ReadOnly']") == 'True' for p in records))
-                self.assertEqual(version.startswith(('4.4.', '4.7.')), 'STAT_RESET' in names)
+                has_reset = version.startswith(('4.4.', '4.7.')) or (
+                    family == 'Plane' and version in ('4.3.4', '4.3.7'))
+                self.assertEqual(has_reset, 'STAT_RESET' in names)
                 self.assertTrue(names <= {p for f, v, p in descriptions if (f, v) == (family, version)})
         self.assertIsNone(self.bundle.find("release[@family='Plane'][@version='4.3.6']"))
         descriptions_472 = Counter(f for f, v, p in descriptions if v == '4.7.2')
