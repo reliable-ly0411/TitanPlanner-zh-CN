@@ -281,6 +281,41 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void CubeOrangePlusRecordedCatalogRequiresPrimaryMetadataAndMatchingCrc()
+        {
+            const uint noSignal = 0x012f1dc7;
+            const string unknown = "[PX4 1/1] EVENT 0x012F1DC7";
+            using (var recording = new Recording(includeCatalog: false))
+            {
+                recording.Heartbeat();
+                recording.Metadata(0xb99aa152, component: 42);
+                recording.Event(1, noSignal, level: 0x33);
+                recording.Metadata(0xb99aa153);
+                recording.Event(2, noSignal, level: 0x33);
+                recording.Metadata(0xb99aa152);
+                recording.Event(3, noSignal, level: 0x33);
+                recording.Replay(receiver =>
+                {
+                    var rows = receiver.MAVlist[1, 1].cs.messages;
+                    CollectionAssert.AreEqual(new[] { unknown, unknown, "[PX4 1/1 arming check] No offboard signal" },
+                        rows.Select(row => row.message).ToArray());
+                    CollectionAssert.AreEqual(new byte[] { 3, 3, 3 }, rows.Select(row => row.severity).ToArray());
+                    var previous = CultureInfo.CurrentUICulture;
+                    try
+                    {
+                        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+                        Assert.IsNull(receiver.MessagesDisplaySuffix(rows, rows[0]));
+                        Assert.IsNull(receiver.MessagesDisplaySuffix(rows, rows[1]));
+                        Assert.AreEqual("无外部控制信号", receiver.MessagesDisplaySuffix(rows, rows[2]));
+                        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-Hans");
+                        Assert.IsNull(receiver.MessagesDisplaySuffix(rows, rows[2]));
+                    }
+                    finally { CultureInfo.CurrentUICulture = previous; }
+                });
+            }
+        }
+
+        [TestMethod]
         public void CorruptXzHeaderDoesNotSwallowTheRecordedEvent()
         {
             using (var recording = new Recording(corruptGeneral: true))
