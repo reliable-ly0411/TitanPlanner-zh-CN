@@ -5389,7 +5389,32 @@ internal static class Program
             Console.WriteLine("Parameter reference boundaries: " + assertions + " assertions passed.");
             return;
         }
-        if (args.Length == 1 && args[0] == "--network-reference-boundaries")
+        if (args.Length == 1 && args[0] == "--plane-field-beta")
+        {
+            var store = new ParameterDescriptionStore("unused", Resource("official"), null, null, Resource("simulator"));
+            var labels = new ParameterDescriptionCatalog(Resource("zh-CN"));
+            var beta = new Version(4, 6, 0, 128);
+            var build = Bytes("b0943909");
+            const string banner = "ArduPlane V4.6.0-beta2 (b0943909)";
+            var id = store.IdentifyFirmware("ArduPlane", banner, beta, build, true);
+            var doc = store.Bundled(id);
+            Check(doc != null && doc.Partial && doc.MatchesReportedBuild && doc.Origin == "field-from-source" &&
+                doc.GitSha == "b094390943f77273c182320fb66e80a0688096d7", "Plane field documentation provenance");
+            var zh = labels.Present(doc, "SERIAL1_PROTOCOL", true);
+            var en = labels.Present(doc, "SERIAL1_PROTOCOL", false);
+            Check(zh.SearchText.Contains("硬件转换器") && zh.Description.StartsWith(en.Description) &&
+                zh.Options == en.Options && zh.Units == en.Units && !en.Description.Contains("硬件转换器"),
+                "translated protocol description keeps choices and units");
+            Check(store.IdentifyFirmware("ArduPlane", banner, beta, build, false) == null &&
+                store.IdentifyFirmware("ArduPlane", banner.Replace("beta2", "beta1"), beta, build, true) == null &&
+                store.IdentifyFirmware("ArduPlane", null, beta, Bytes("b0943908"), true) == null &&
+                store.IdentifyFirmware("ArduCopter2", null, beta, build, true) == null &&
+                store.IdentifyFirmware("ArduPlane", banner, new Version(4,6,0,255), build, true) == null,
+                "do not substitute the stable, other beta or other vehicle documentation");
+            Console.WriteLine("Plane field beta: " + assertions + " assertions passed.");
+            return;
+        }
+        if (args.Length == 1 && (args[0] == "--network-reference-boundaries" || args[0] == "--simulator-channel-delta"))
         {
             var store = new ParameterDescriptionStore("unused", Resource("official"), null, null, Resource("simulator"));
             var notes = new ParameterDescriptionCatalog(Resource("zh-CN"));
@@ -5398,11 +5423,28 @@ internal static class Program
                 (new Version(4, 8, 0, 0), "a74db4b1"), (new Version(4, 7, 3, 255), "4197cedf") })
             {
                 var id = store.IdentifyFirmware(vehicle, null, report.Item1, Bytes(report.Item2), true);
-                // A release of the same version can be parsed, but must not be displayed for a mismatched build.
                 var snapshot = id == null ? null : store.Bundled(id);
-                Check((snapshot == null || !snapshot.MatchesFirmware) &&
-                    notes.Present(snapshot, "WEB_SENDFILE_MIN", true) == null,
-                    vehicle + " unknown build " + report.Item2);
+                Check(snapshot != null && snapshot.MatchesReportedBuild && snapshot.Partial &&
+                    snapshot.Origin == "simulator-from-source" && snapshot.GitSha.StartsWith(report.Item2) &&
+                    notes.Present(snapshot, "STAT_BOOTCNT", true)?.SearchText.Contains("中文说明") == true,
+                    vehicle + " matched simulator " + report.Item2);
+                var wrong = store.IdentifyFirmware(vehicle, null, report.Item1, Bytes("deadbeef"), true);
+                Check(wrong == null || notes.Present(store.Bundled(wrong), "STAT_BOOTCNT", true) == null,
+                    vehicle + " unregistered build must not inherit the version's translation");
+            }
+            var beta = new Version(4, 7, 4, 128);
+            var betaBuild = Bytes("87818d91");
+            Check(store.IdentifyFirmware("ArduCopter2", "ArduCopter V4.7.4-beta1 (87818d91)", beta, betaBuild, true) != null &&
+                store.IdentifyFirmware("ArduCopter2", "ArduCopter V4.7.4-beta2 (87818d91)", beta, betaBuild, true) == null &&
+                store.IdentifyFirmware("ArduCopter2", null, beta, betaBuild, false) == null &&
+                store.IdentifyFirmware("ArduCopter2", null, beta, Bytes("87818d9"), true) == null &&
+                store.IdentifyFirmware("ArduCopter2", null, new Version(4, 7, 4, 0), betaBuild, true) == null &&
+                ParameterDescriptionContext.TryCreateWithBuild("ArduCopter2", null, beta, betaBuild) == null,
+                "beta requires its exact channel, banner if present, full build and primary component");
+            if (args[0] == "--simulator-channel-delta")
+            {
+                Console.WriteLine("Simulator channel delta: " + assertions + " assertions passed.");
+                return;
             }
             const string key = "WEB_SENDFILE_MIN";
             var exact = store.Bundled(Context("Copter", "4.7.3", "d9c5097c"));

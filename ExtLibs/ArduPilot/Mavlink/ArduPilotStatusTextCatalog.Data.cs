@@ -2558,6 +2558,17 @@ namespace MissionPlanner
             var builds579 = new[] { 172 };
             var builds580 = new[] { 166, 169, 172 };
             var builds581 = new[] { 164, 170 };
+            var builds582 = new[] { 66 };
+            var builds583 = new[] { 68 };
+            var builds584 = new[] { 71 };
+            var builds585 = new[] { 79 };
+            var builds586 = new[] { 66, 79 };
+            var builds587 = new[] { 68, 71 };
+            var builds588 = new[] { 66, 71 };
+            var builds589 = new[] { 66, 68 };
+            var builds590 = new[] { 66, 68, 71 };
+            var builds591 = new[] { 80 };
+            var builds592 = new[] { 40 };
             return new[]
             {
                 new[]
@@ -4196,6 +4207,9 @@ namespace MissionPlanner
                     new StatusRule("UDP\\[([0-9]{1,10})\\]:\\ Failed\\ to\\ connect\\ to\\ ((?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9][0-9]|[0-9])\\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9][0-9]|[0-9]))", "UDP[{0}]: Failed to connect to {1}", builds165),
                     new StatusRule("UDP\\[([0-9]{1,10})\\]:\\ Failed\\ to\\ bind\\ to\\ ((?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9][0-9]|[0-9])\\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9][0-9]|[0-9])):((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))", "UDP[{0}]: Failed to bind to {1}:{2}", builds165),
                     new StatusRule("TCP\\[([0-9]{1,10})\\]:\\ Failed\\ to\\ bind\\ to\\ ((?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9][0-9]|[0-9])\\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9][0-9]|[0-9])):((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))", "TCP[{0}]: Failed to bind to {1}:{2}", builds165),
+                    new StatusRule("MS4525\\[0\\]:\\ no\\ sensor\\ found", "MS4525[0]: no sensor found", builds585, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Airspeed\\ 1\\ init\\ failed", "Airspeed 1 init failed", builds585, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Airspeed\\ 1\\ not\\ initalized,\\ cannot\\ cal", "Airspeed 1 not initalized, cannot cal", builds585, MAVLink.MAV_TYPE.FIXED_WING),
                 },
                 new[]
                 {
@@ -6661,6 +6675,42 @@ namespace MissionPlanner
                     new StatusRule("IOMCU:\\ 420\\ 1001\\ 411FC231", "IOMCU: 420 1001 411FC231", builds413, MAVLink.MAV_TYPE.QUADROTOR),
                     new StatusRule("RCOut:\\ PWM:1\\-4\\ PWM:9\\-14", "RCOut: PWM:1-4 PWM:9-14", builds413, MAVLink.MAV_TYPE.QUADROTOR),
                     new StatusRule("Frame:\\ QUAD/X", "Frame: QUAD/X", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("ArduPlane\\ V4\\.3\\.7\\ \\(2d1a8a28\\)", "ArduPlane V4.3.7 (2d1a8a28)", builds582, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("ChibiOS:\\ a97ccb41", "ChibiOS: a97ccb41", builds582, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("ArduPlane\\ V4\\.4\\.0\\ \\(710b94a8\\)", "ArduPlane V4.4.0 (710b94a8)", builds583, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("ChibiOS:\\ 1ec9f168", "ChibiOS: 1ec9f168", builds583, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("ArduPlane\\ V4\\.4\\.3\\ \\(8305ba60\\)", "ArduPlane V4.4.3 (8305ba60)", builds584, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("ChibiOS:\\ 17a50e3a", "ChibiOS: 17a50e3a", builds584, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("ArduPlane\\ V4\\.5\\.6\\ \\(bbf0b066\\)", "ArduPlane V4.5.6 (bbf0b066)", builds585, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("ChibiOS:\\ 6a85082c", "ChibiOS: 6a85082c", builds585, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("RCOut:\\ PWM:1\\-12", "RCOut: PWM:1-12", builds586, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("RCOut:\\ PWM:1\\-14", "RCOut: PWM:1-14", builds587, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("IMU0:\\ fast\\ sampling\\ enabled\\ (-?[0-9]{1,12}\\.[0-9]{1})kHz", "IMU0: fast sampling enabled {0}kHz", builds588, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("IMU0:\\ fast\\ sampling\\ enabled\\ (-?[0-9]{1,12}\\.[0-9]{1})kHz/(-?[0-9]{1,12}\\.[0-9]{1})kHz", "IMU0: fast sampling enabled {0}kHz/{1}kHz", builds583, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("IMU1:\\ fast\\ sampling\\ enabled\\ (-?[0-9]{1,12}\\.[0-9]{1})kHz/(-?[0-9]{1,12}\\.[0-9]{1})kHz", "IMU1: fast sampling enabled {0}kHz/{1}kHz", builds589, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("IMU2:\\ fast\\ sampling\\ enabled\\ (-?[0-9]{1,12}\\.[0-9]{1})kHz/(-?[0-9]{1,12}\\.[0-9]{1})kHz", "IMU2: fast sampling enabled {0}kHz/{1}kHz", builds590, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("LandingGear:\\ DEPLOY", "LandingGear: DEPLOY", builds583, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("LandingGear:\\ RETRACT", "LandingGear: RETRACT", builds583, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Weathervane\\ Active:\\ nose\\ in", "Weathervane Active: nose in", builds584, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Airspeed\\ ([1-6])\\ calibration\\ started", "Airspeed {0} calibration started", builds584, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Airspeed\\ ([1-6])\\ calibrated", "Airspeed {0} calibrated", builds584, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Throttle\\ armed", "Throttle armed", builds585, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Throttle\\ disarmed", "Throttle disarmed", builds585, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("AHRS:\\ DCM\\ active", "AHRS: DCM active", builds585, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("AHRS:\\ EKF3\\ active", "AHRS: EKF3 active", builds585, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Initialising\\ ArduPilot", "Initialising ArduPilot", builds585, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("ArduPilot\\ Ready", "ArduPilot Ready", builds585, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Field\\ Elevation\\ Set:\\ (-?[0-9]{1,12})m", "Field Elevation Set: {0}m", builds585, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Calibrating\\ barometer", "Calibrating barometer", builds585, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Barometer\\ ([1-3])\\ calibration\\ complete", "Barometer {0} calibration complete", builds585, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("GPS\\ ([12]):\\ detected\\ as\\ u\\-blox\\ at\\ 230400\\ baud", "GPS {0}: detected as u-blox at 230400 baud", builds585, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("CRSFv2:\\ RSSI\\ now\\ displays\\ normally", "CRSFv2: RSSI now displays normally", builds585, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("CRSFv2:\\ Link\\ rate\\ (-?[0-9]{1,10})Hz,\\ Telemetry\\ rate\\ (-?[0-9]{1,10})Hz", "CRSFv2: Link rate {0}Hz, Telemetry rate {1}Hz", builds585, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("ChibiOS:\\ 6a85082c", "ChibiOS: 6a85082c", builds591, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("RCOut:\\ PWM:1\\-10", "RCOut: PWM:1-10", builds591, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Throttle\\ armed", "Throttle armed", builds591, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Throttle\\ disarmed", "Throttle disarmed", builds591, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Frame:\\ QUAD/X", "Frame: QUAD/X", builds592, MAVLink.MAV_TYPE.QUADROTOR),
                 },
                 new[]
                 {
@@ -6968,6 +7018,8 @@ namespace MissionPlanner
                     new StatusRule("SBF\\ unmounting\\ disk", "SBF unmounting disk", builds431),
                     new StatusRule("RCInput:\\ decoding\\ UDP\\ \\(Pulses\\)", "RCInput: decoding UDP (Pulses)", builds580, MAVLink.MAV_TYPE.GROUND_ROVER),
                     new StatusRule("INS:\\ alloc\\ ((?:0|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[01][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[01][0-9]{2}|42949672[0-8][0-9]|429496729[0-5]))\\ bytes\\ for\\ ISB\\ \\(free=((?:0|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[01][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[01][0-9]{2}|42949672[0-8][0-9]|429496729[0-5]))\\)", "INS: alloc {0} bytes for ISB (free={1})", builds580, MAVLink.MAV_TYPE.GROUND_ROVER),
+                    new StatusRule("RCInput:\\ decoding\\ CRSF\\(3\\)", "RCInput: decoding CRSF(3)", builds585, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("CRSFv2:\\ requesting\\ RX\\ device\\ info", "CRSFv2: requesting RX device info", builds585, MAVLink.MAV_TYPE.FIXED_WING),
                 },
             };
         }

@@ -1441,6 +1441,14 @@
     <value>空速计 1 开始校准</value>
     <comment>"Airspeed 1 calibration started"</comment>
   </data>
+  <data name="748590f4bc4070e56a25bc18d9a84975e514c7bd6f0d4970e904648b265abdfc" xml:space="preserve">
+    <value>空速计 1 初始化失败</value>
+    <comment>"Airspeed 1 init failed"</comment>
+  </data>
+  <data name="05fa73ec9c033536317ddc041c915985cdf8f00507f2ae2a81bb88aff36da94d" xml:space="preserve">
+    <value>空速计 1 未初始化，无法校准</value>
+    <comment>"Airspeed 1 not initalized, cannot cal"</comment>
+  </data>
   <data name="5cbe6e2acd39ee9bff0381f37bb2161e2adeca10e7740c59a392abb353d0f033" xml:space="preserve">
     <value>空速加速度 (speed/s)</value>
     <comment>"Airspeed Accel (speed/s)"</comment>
@@ -1512,6 +1520,10 @@
   <data name="00b571ddfc5d599781e89440efd778a5c58dd8a1ae0bb014ed643b03d1b182bf" xml:space="preserve">
     <value>空速过高</value>
     <comment>"Airspeed too high"</comment>
+  </data>
+  <data name="c8ecfc8e1361dbc7ce556945d9581959799f034835566e94dee8628bd585df2a" xml:space="preserve">
+    <value>空速计 {0} 校准完成</value>
+    <comment>"Airspeed {0} calibrated"</comment>
   </data>
   <data name="7a033c2659d9acd70df6aaf70f3056787cf0a06e12636dc53ffbb00b0be24709" xml:space="preserve">
     <value>空速计 {0} 开始校准</value>
@@ -1865,9 +1877,25 @@
     <value>ArduPilot 已就绪</value>
     <comment>"ArduPilot Ready"</comment>
   </data>
+  <data name="4ecaff7f1794a90d97eb34cd4123c84b071d502ee7e649aba031461c238f9266" xml:space="preserve">
+    <value>ArduPlane 固件 4.3.7 正式版（2d1a8a28）</value>
+    <comment>"ArduPlane V4.3.7 (2d1a8a28)"</comment>
+  </data>
+  <data name="095db82d0c93cd061aa739d6a5990d342fb6f493f60a934ea68af493ab3b1ff1" xml:space="preserve">
+    <value>ArduPlane 固件 4.4.0 正式版（710b94a8）</value>
+    <comment>"ArduPlane V4.4.0 (710b94a8)"</comment>
+  </data>
+  <data name="3f0a95dc52c03beb8e059a2d767f09683b9aed5d82c15cb2c5e39f6f5dd33340" xml:space="preserve">
+    <value>ArduPlane 固件 4.4.3 正式版（8305ba60）</value>
+    <comment>"ArduPlane V4.4.3 (8305ba60)"</comment>
+  </data>
   <data name="8c00e96a8a1af5d4a8543b1d0988a6dc7455ee0c5962d50df0c02a1286b3572f" xml:space="preserve">
     <value>ArduPlane 固件版本 4.4.4（16b78382）</value>
     <comment>"ArduPlane V4.4.4 (16b78382)"</comment>
+  </data>
+  <data name="7351091e2aaa4c576f68ea9fc0ef43a23e994d3adf8a6318ffd36d1561a26db1" xml:space="preserve">
+    <value>ArduPlane 固件 4.5.6 正式版（bbf0b066）</value>
+    <comment>"ArduPlane V4.5.6 (bbf0b066)"</comment>
   </data>
   <data name="46d212fab56c7c90b4fe384eb06a29b8a6436877581632e51a4be83b805f7f3f" xml:space="preserve">
     <value>ArduPlane 固件版本 4.5.7（0358a9c2）</value>
@@ -6288,6 +6316,18 @@
     <value>电池达到临界电量，应关闭系统</value>
     <comment>"CRITICAL BATTERY, SHUT SYSTEM DOWN"</comment>
   </data>
+  <data name="7b79a46015a57cff1a55bcc30fc151f6a299cfe9f839759cb0484f5f9ca10fb3" xml:space="preserve">
+    <value>CRSFv2：链路频率 {0}Hz，遥测频率 {1}Hz</value>
+    <comment>"CRSFv2: Link rate {0}Hz, Telemetry rate {1}Hz"</comment>
+  </data>
+  <data name="dcc5a9c4dcbd5e51bd42686671246d36d95209d0eace73379686f5441d6e37fb" xml:space="preserve">
+    <value>CRSFv2：RSSI 已恢复正常显示</value>
+    <comment>"CRSFv2: RSSI now displays normally"</comment>
+  </data>
+  <data name="c059d068e51bf4ca55096cf38a330ae81c80bc6ef4068ad57fc0b721856be39e" xml:space="preserve">
+    <value>CRSFv2：正在请求接收机信息</value>
+    <comment>"CRSFv2: requesting RX device info"</comment>
+  </data>
   <data name="deb47b410a9bcccd0fa6cb83148145462771c33778d90f071ac8728eef62eaab" xml:space="preserve">
     <value>巡航</value>
     <comment>"CRUISE"</comment>
@@ -6628,6 +6668,14 @@
     <value>正在检查更新</value>
     <comment>"Checking for Updates"</comment>
   </data>
+  <data name="28f07def0a6a79fd762da7e46a2b60298ae076f483c8b4b6bf64d4e4d70a647a" xml:space="preserve">
+    <value>ChibiOS 版本：17a50e3a</value>
+    <comment>"ChibiOS: 17a50e3a"</comment>
+  </data>
+  <data name="28f497bcfabc1ace767de27e057996cd1c4fba00dfbbf884815b9bd4a04e92d0" xml:space="preserve">
+    <value>ChibiOS 版本：1ec9f168</value>
+    <comment>"ChibiOS: 1ec9f168"</comment>
+  </data>
   <data name="1f32a21f6f976cb6ec5600c6f90c3e76686a1ce03a1ac10cc8c6dad4d04c6290" xml:space="preserve">
     <value>ChibiOS 版本：6a85082c</value>
     <comment>"ChibiOS: 6a85082c"</comment>
@@ -6635,6 +6683,10 @@
   <data name="2c278b6dd980e1db39dcfd90ce31d600b6bd59d7d5cfbc25c10db483d1fd95d1" xml:space="preserve">
     <value>ChibiOS 版本：88b84600</value>
     <comment>"ChibiOS: 88b84600"</comment>
+  </data>
+  <data name="2ac2ce3394922222412374e606c0f73d26c4cef5bea0f6aa0b0c2010b6181128" xml:space="preserve">
+    <value>ChibiOS 版本：a97ccb41</value>
+    <comment>"ChibiOS: a97ccb41"</comment>
   </data>
   <data name="ae9c2a111519f99131e95fcb04ff89fea14000380fc53daa5f1136b0908609e7" xml:space="preserve">
     <value>存储芯片擦除完成</value>
@@ -12450,6 +12502,10 @@ Ctrl+O 从文件加载</value>
     <value>GPS {0}：VALSET 返回 NACK，改为逐键设置</value>
     <comment>"GPS {0}: VALSET NACK, falling back to single key setting"</comment>
   </data>
+  <data name="017f55c4a5bc5d6213150884129ee29f8e0553c4a676374ce34cc3a35c1d0aef" xml:space="preserve">
+    <value>GPS {0}：检测到 u-blox，波特率 230400</value>
+    <comment>"GPS {0}: detected as u-blox at 230400 baud"</comment>
+  </data>
   <data name="ebc01ec42a0ef25257ead102e95c606564da6740edb2cbea6f4d18d8ff3baa12" xml:space="preserve">
     <value>GPS {0}：检测到 u-blox</value>
     <comment>"GPS {0}: detected u-blox"</comment>
@@ -15051,6 +15107,10 @@ Ctrl+O 从文件加载</value>
     <value>IMU0：已启用快速采样，频率 {0}kHz</value>
     <comment>"IMU0: fast sampling enabled {0}kHz"</comment>
   </data>
+  <data name="badd2bc4f62d6382324324b462f37948212d252e487b761e3a9e5a7f40bcd97a" xml:space="preserve">
+    <value>IMU0：已启用快速采样，频率 {0}kHz/{1}kHz</value>
+    <comment>"IMU0: fast sampling enabled {0}kHz/{1}kHz"</comment>
+  </data>
   <data name="ea754e999f1616253efa8a1b584bfccddb789f4842a3bbdb4731496b238d485e" xml:space="preserve">
     <value>IMU1 温度</value>
     <comment>"IMU1 Temperature"</comment>
@@ -15059,9 +15119,17 @@ Ctrl+O 从文件加载</value>
     <value>IMU1：高速采样 2.0kHz/2.0kHz</value>
     <comment>"IMU1: fast sampling 2.0kHz/2.0kHz"</comment>
   </data>
+  <data name="917b3af869ab2909ead42e5c3cae8b771eebffe79e2e52fca9b9604f4e1cf094" xml:space="preserve">
+    <value>IMU1：已启用快速采样，频率 {0}kHz/{1}kHz</value>
+    <comment>"IMU1: fast sampling enabled {0}kHz/{1}kHz"</comment>
+  </data>
   <data name="0024f8a0eee3155493d93b79af194f299b8a748f527883eae62aa6a0e4e55d9d" xml:space="preserve">
     <value>IMU2 温度</value>
     <comment>"IMU2 Temperature"</comment>
+  </data>
+  <data name="87f77682917e1c2aaf2797d660c641b6234d4e9e8df3f34c47e3da56be825896" xml:space="preserve">
+    <value>IMU2：已启用快速采样，频率 {0}kHz/{1}kHz</value>
+    <comment>"IMU2: fast sampling enabled {0}kHz/{1}kHz"</comment>
   </data>
   <data name="7672dc1d61a4fb17ad27c5b73808fcfb276f1eb75b8f65d9944493e378a9fe77" xml:space="preserve">
     <value>IMU3 温度</value>
@@ -16210,6 +16278,14 @@ Ctrl+O 从文件加载</value>
     <value>正在着陆，进入拉平阶段</value>
     <comment>"Landing, flaring"</comment>
   </data>
+  <data name="0cc6ecf1f10e236d4202162db5406c5b3a556cd254652e727acc1f2d59437b6f" xml:space="preserve">
+    <value>起落架：放下</value>
+    <comment>"LandingGear: DEPLOY"</comment>
+  </data>
+  <data name="001fbf986093cfe70d0bff7004a5f33e40d1a543e5e5e8472a76b8be6a7f841f" xml:space="preserve">
+    <value>起落架：收起</value>
+    <comment>"LandingGear: RETRACT"</comment>
+  </data>
   <data name="b186f9d82167aa628946e257534a2c3b390fc378791fd001b270088a228445c8" xml:space="preserve">
     <value>语言编辑</value>
     <comment>"Lang Edit"</comment>
@@ -17004,6 +17080,10 @@ Ctrl+O 从文件加载</value>
   <data name="ae8f88b0abea96dd623f0613600946f65b5edd28c73ac9a0486a0783090cad5a" xml:space="preserve">
     <value>标准 PWM</value>
     <comment>"MOT_PWM_TYPE: Normal"</comment>
+  </data>
+  <data name="b82b885e8250e8b5bbb01f7aaebaaeee31115889a62a6ad77266947be53e69e0" xml:space="preserve">
+    <value>MS4525[0]：未检测到传感器</value>
+    <comment>"MS4525[0]: no sensor found"</comment>
   </data>
   <data name="c832c830609ee882f3cb772ba9aec0e0d4784a109fbb733740b00623bad8d207" xml:space="preserve">
     <value>消息 ID</value>
@@ -28096,6 +28176,10 @@ VLAN 标记</value>
     <value>遥控输入：正在解码 CRSF（脉冲）</value>
     <comment>"RCInput: decoding CRSF (Pulses)"</comment>
   </data>
+  <data name="32766c773c766e9efca9e1a4953432607b85940a60a6f4c64080ebc1b77a491d" xml:space="preserve">
+    <value>遥控输入：正在解码 CRSF（3）</value>
+    <comment>"RCInput: decoding CRSF(3)"</comment>
+  </data>
   <data name="36896ac088c0abbcf3ba3ff1b7443ef3f8db172ed66aba957ba4356137f89d68" xml:space="preserve">
     <value>遥控输入：正在解码 DSM（串口字节）</value>
     <comment>"RCInput: decoding DSM (Bytes)"</comment>
@@ -28192,9 +28276,21 @@ VLAN 标记</value>
     <value>遥控输入：正在解码 UDP（脉冲）</value>
     <comment>"RCInput: decoding UDP (Pulses)"</comment>
   </data>
+  <data name="746f02c98f5462fb859063758146e54b7dcd66e1ac95b258753680d19f659eab" xml:space="preserve">
+    <value>遥控输出：通道 1-10 使用 PWM</value>
+    <comment>"RCOut: PWM:1-10"</comment>
+  </data>
+  <data name="12413a808f7608e60e4453fecca3f6ca2bc110c6511b6a4d152e73737cde93ae" xml:space="preserve">
+    <value>遥控输出：通道 1-12 使用 PWM</value>
+    <comment>"RCOut: PWM:1-12"</comment>
+  </data>
   <data name="6b0f95f56b1d5540577ded99b51ccdfb658855ce11f7887c60a7cda34ebd9313" xml:space="preserve">
     <value>遥控输出：通道 1-13 使用 PWM</value>
     <comment>"RCOut: PWM:1-13"</comment>
+  </data>
+  <data name="99e5304229fafa0fe2500f0e2115a5f33f27eea544d65253c69e8da0c8aaa4c5" xml:space="preserve">
+    <value>遥控输出：通道 1-14 使用 PWM</value>
+    <comment>"RCOut: PWM:1-14"</comment>
   </data>
   <data name="80a5fa967ca6b9c737c935b52971b5790ee336f149c6ef780e36f696febfe30a" xml:space="preserve">
     <value>遥控输出：通道 1-4、9-14 使用 PWM</value>
@@ -35648,6 +35744,10 @@ Acc：当前测定位置的精度
     <value>航点 {0} · {1}</value>
     <comment>"Waypoint {0} · {1}"</comment>
   </data>
+  <data name="e01d87bf7cabf68b2d8fc4ba4c9fc0d8996cb1b286b7f83058259c62a26eedec" xml:space="preserve">
+    <value>已启用风标模式：机头迎风</value>
+    <comment>"Weathervane Active: nose in"</comment>
+  </data>
   <data name="1d2cc62ee52342ee8e26b4d89da00d4aa672e44480aef041d61c694a15d40074" xml:space="preserve">
     <value>启用迎风对准</value>
     <comment>"Weathervane Enable"</comment>
@@ -36405,6 +36505,10 @@ http://www.magnetic-declination.com/</value>
     <value>[cal] 电池已连接</value>
     <comment>"[cal] Battery connected"</comment>
   </data>
+  <data name="fbb60b7b96458b0f5de9a9d6bcd70c4a466a2b980864fb5f2b60bf1d692b830d" xml:space="preserve">
+    <value>[cal] 请向空速管前端吹气，不要触碰空速管</value>
+    <comment>"[cal] Blow into front of pitot without touching"</comment>
+  </data>
   <data name="23e20e6b8039d5fd471d6198a5eb5f4cebdf18f2f5f1daddb32f5d1b76a7f1c8" xml:space="preserve">
     <value>[cal] 现在请连接电池</value>
     <comment>"[cal] Connect battery now"</comment>
@@ -36509,9 +36613,17 @@ http://www.magnetic-declination.com/</value>
     <value>[cal] 校准已取消</value>
     <comment>"[cal] calibration cancelled"</comment>
   </data>
+  <data name="c1475a9a5ecead7c56130cb21563b1b3525b5cc8e6497f1edbe9e1687784a506" xml:space="preserve">
+    <value>[cal] 空速计校准完成</value>
+    <comment>"[cal] calibration done: airspeed"</comment>
+  </data>
   <data name="c15f7feaf2ca3662dfda88f792da39b40673e7cc442a498d4b672212a6e9b9fe" xml:space="preserve">
     <value>[cal] 校准失败：保存校准数据失败</value>
     <comment>"[cal] calibration failed: calibration save failed"</comment>
+  </data>
+  <data name="02d44f70e67b67c3b897287735830ccdce9899f3fece4242563576f79d3d22ca" xml:space="preserve">
+    <value>[cal] 空速计校准已开始（校准协议版本 2）</value>
+    <comment>"[cal] calibration started: 2 airspeed"</comment>
   </data>
   <data name="b108ff98279ad821e190e654bca1574a210e148d685b2646fbc6dd028568c765" xml:space="preserve">
     <value>[cal] 检测到移动，请保持静止…</value>
@@ -36540,6 +36652,10 @@ http://www.magnetic-declination.com/</value>
   <data name="316333ae7e086e29e36e3bdd9c71a1a35a539a9e75fd447d9e93bcf7900184c5" xml:space="preserve">
     <value>[cal] 待校准的面：{0}</value>
     <comment>"[cal] pending:{0}"</comment>
+  </data>
+  <data name="b3cb1a0c822329d715025bbaf8fd9b17e549ce0ca35e695482b495641ed92715" xml:space="preserve">
+    <value>[cal] 校准进度 &lt;{0}&gt;</value>
+    <comment>"[cal] progress &lt;{0}&gt;"</comment>
   </data>
   <data name="59e53a5db4ae481d5ed9766e22b50e4f26420b78990ebe353fa12460064a6210" xml:space="preserve">
     <value>[cal] 正在校准 {0} 面，进度 &lt;{1}&gt;</value>

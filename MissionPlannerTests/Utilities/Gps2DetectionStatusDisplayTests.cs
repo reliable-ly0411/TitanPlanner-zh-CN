@@ -1377,6 +1377,40 @@ namespace MissionPlannerTests.Utilities
         });
 
         [TestMethod]
+        public void PlaneFieldLogsKeepBuildSpecificBannersAndSensorReadings() => InCulture("zh-CN", () =>
+        {
+            const MAVLink.MAV_TYPE plane = MAVLink.MAV_TYPE.FIXED_WING;
+            CheckDisplayPlayback(plane, 0x040307ff, "2d1a8a28", new[]
+            {
+                ("ArduPlane V4.3.7 (2d1a8a28)", (byte)6, (byte)1, "ArduPlane 固件 4.3.7 正式版（2d1a8a28）"),
+                ("IMU0: fast sampling enabled 2.0kHz", (byte)6, (byte)1, "IMU0：已启用快速采样，频率 2.0kHz"),
+            });
+            CheckDisplayPlayback(plane, 0x040400ff, "710b94a8", new[]
+            {
+                ("IMU1: fast sampling enabled 9.0kHz/2.3kHz", (byte)6, (byte)1, "IMU1：已启用快速采样，频率 9.0kHz/2.3kHz"),
+                ("IMU1: fast sampling enabled 9.0kHz/2.3k", (byte)6, (byte)1, (string)null),
+                ("LandingGear: DEPLOY", (byte)6, (byte)1, "起落架：放下"),
+            });
+            CheckDisplayPlayback(plane, 0x040403ff, "8305ba60", new[]
+            {
+                ("RCOut: PWM:1-14", (byte)6, (byte)1, "遥控输出：通道 1-14 使用 PWM"),
+                ("Airspeed 1 calibrated", (byte)6, (byte)1, "空速计 1 校准完成"),
+                ("Airspeed 0 calibrated", (byte)6, (byte)1, (string)null),
+            });
+            const string missing = "MS4525[0]: no sensor found";
+            CheckDisplayPlayback(plane, 0x040506ff, "bbf0b066", new[]
+            {
+                (missing, (byte)3, (byte)1, "MS4525[0]：未检测到传感器"),
+                ("Airspeed 1 not initalized, cannot cal", (byte)3, (byte)1, "空速计 1 未初始化，无法校准"),
+                (missing, (byte)3, (byte)42, (string)null),
+                (missing, (byte)4, (byte)1, (string)null),
+            });
+            var unknown = new[] { (missing, (byte)3, (byte)1, (string)null) };
+            CheckDisplayPlayback(plane, 0x040506ff, "bbf0b067", unknown);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040506ff, "bbf0b066", unknown);
+        });
+
+        [TestMethod]
         public void Copter457RecordedBannersRequireCompleteTextAndExactSource() => InCulture("zh-CN", () =>
         {
             var cases = new (string Raw, byte Severity, byte Component, string Display)[]

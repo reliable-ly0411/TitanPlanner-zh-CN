@@ -223,6 +223,39 @@ namespace MissionPlannerTests.Utilities
             }
         }
 
+        [TestMethod]
+        public void Px416RecordedCalibrationPreservesValuesAndRejectsWrongSourceOrIncompleteText()
+        {
+            var hash = new byte[] { 0, 0, 0, 0x57, 0x91, 0x53, 0xa3, 0x6e };
+            const string progress = "[cal] progress <49>";
+            const string high = "Preflight Fail: Airspeed too high - check airspeed calibration";
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0x011000ff, hash: hash);
+                replay.Status(progress, MAV_SEVERITY.INFO, 1);
+                replay.Status(progress, MAV_SEVERITY.WARNING, 2);
+                replay.Status("[cal] progress <49", MAV_SEVERITY.INFO, 3);
+                replay.Status("[cal] Offset of -55 Pascal", MAV_SEVERITY.INFO, 4);
+                replay.CompleteStatusText(high, MAV_SEVERITY.CRITICAL, 5);
+                replay.Status("Failsafe activated", MAV_SEVERITY.CRITICAL, 6);
+                replay.Status(progress, MAV_SEVERITY.INFO, 7, component: 42);
+                Assert.AreEqual("[cal] 校准进度 <49>", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+                Assert.AreEqual("[cal] 偏移量为 -55 Pa", replay.Suffix(3));
+                Assert.AreEqual("预检失败：空速过高，请检查空速校准", replay.Suffix(4));
+                Assert.IsNull(replay.Suffix(5));
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+            using (var replay = new Replay())
+            {
+                hash[7] ^= 1;
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0x011000ff, hash: hash);
+                replay.Status(progress, MAV_SEVERITY.INFO, 1);
+                Assert.IsNull(replay.Suffix(0));
+            }
+        }
+
         private sealed class Replay : IDisposable
         {
             private readonly MemoryStream log = new MemoryStream();

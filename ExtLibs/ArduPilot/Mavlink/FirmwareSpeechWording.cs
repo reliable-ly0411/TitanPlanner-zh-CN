@@ -11,6 +11,11 @@ namespace MissionPlanner
     {
         private static readonly Dictionary<string, string> Fixed = new Dictionary<string, string>(StringComparer.Ordinal)
         {
+            { "[cal] 请确保传感器未测到气流", "空速校准，请确保传感器未测到气流。" },
+            { "[cal] 请向空速管前端吹气，不要触碰空速管", "空速校准，请向空速管前端吹气，不要触碰空速管。" },
+            { "MS4525[0]：未检测到传感器", "MS4525，0 号传感器未检测到。" },
+            { "空速计 1 初始化失败", "1 号空速计初始化失败。" },
+            { "空速计 1 未初始化，无法校准", "1 号空速计未初始化，无法校准。" },
             { "ADSB：识别功能已激活", "ADS-B 识别功能已启用。" },
             { "ADSB：射频模式为关闭（OFF）", "ADS-B 射频已关闭。" },
             { "ADSB：射频模式为开启（ON）", "ADS-B 射频已开启。" },
