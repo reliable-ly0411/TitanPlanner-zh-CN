@@ -36,6 +36,23 @@ namespace MissionPlanner.Controls
         private CheckBox chk_showscale;
         private CheckBox chk_ele;
 
+        private static PropagationSettings _open;
+
+        /// <summary>Opens the window, or brings it forward if it is open.</summary>
+        public static void ShowWindow()
+        {
+            if (_open == null || _open.IsDisposed)
+            {
+                _open = new PropagationSettings();
+                _open.Show();
+                return;
+            }
+
+            if (_open.WindowState == FormWindowState.Minimized)
+                _open.WindowState = FormWindowState.Normal;
+            _open.Activate();
+        }
+
         public PropagationSettings()
         {
             InitializeComponent();

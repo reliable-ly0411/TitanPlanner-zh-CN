@@ -792,7 +792,7 @@ namespace MissionPlanner.GCSViews
             };
             btnPropagation.Click += (s, e) =>
             {
-                new PropagationSettings().Show();
+                PropagationSettings.ShowWindow();
             };
             MapContentPanel.Controls.Add(btnPropagation);
             btnPropagation.BringToFront();
