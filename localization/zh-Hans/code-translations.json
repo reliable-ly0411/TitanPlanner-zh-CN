@@ -5390,6 +5390,7 @@
   "Arm: Accels calibrated requires reboot": "解锁：加速度计已校准，需重启飞控",
   "Arm: Accels not healthy": "解锁：加速度计状态异常",
   "Arm: Check fence": "解锁：请检查围栏",
+  "Arm: GPS {0} failing configuration checks": "解锁：GPS {0} 配置检查未通过",
   "Arm: GPS {0} still configuring this GPS": "解锁：GPS {0} 仍在配置",
   "Arm: Gyros not calibrated": "解锁：陀螺仪未校准",
   "Arm: Gyros not healthy": "解锁：陀螺仪状态异常",

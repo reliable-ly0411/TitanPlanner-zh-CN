@@ -5829,7 +5829,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 }
                 if (voiceSuffix == null && verifiedCompleteMessage && displayPrimary && sourcePacket != null)
                 {
-                    var healthSpeech = voiceDisplay?.TranslatePx4HealthSpeech(messages, sourceText, logdata);
+                    var healthSpeech = voiceDisplay?.TranslatePx4HealthSpeech(messages, sourceText, logdata, replayLiteral);
                     if (healthSpeech != null)
                         voiceSuffix = VerifiedSuffix(healthSpeech);
                 }

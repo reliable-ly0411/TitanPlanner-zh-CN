@@ -2949,6 +2949,10 @@
     <value>解锁：GPS 位置相差 {0}m</value>
     <comment>"Arm: GPS positions differ by {0}m"</comment>
   </data>
+  <data name="f8138c1318e42bab737091322ab68938287953eac3e52ba5386da8cda32cf5eb" xml:space="preserve">
+    <value>解锁：GPS {0} 配置检查未通过</value>
+    <comment>"Arm: GPS {0} failing configuration checks"</comment>
+  </data>
   <data name="2916dd87bf76be2696e48fe706f4a1c13b9a996e5f1555bb3e30047801ca02a3" xml:space="preserve">
     <value>解锁：GPS {0} 仍在配置</value>
     <comment>"Arm: GPS {0} still configuring this GPS"</comment>

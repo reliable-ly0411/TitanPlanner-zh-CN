@@ -147,7 +147,17 @@ namespace MissionPlanner
         {
             lock (gate)
             {
-                if (!systems.TryGetValue(sysid, out var proof) || !MatchesReplaySource(proof)) return null;
+                if (!systems.TryGetValue(sysid, out var proof)) return null;
+                if (severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL && IsPlane434(proof))
+                {
+                    var translation = Plane434Diagnostic(proof, severity, raw);
+                    if (translation == null) return null;
+                    return () =>
+                    {
+                        lock (gate) return IsPlane434(proof) ? translation : null;
+                    };
+                }
+                if (!MatchesReplaySource(proof)) return null;
                 string caption = ReplayDiagnostic(proof, (MAVLink.MAV_SEVERITY)severity, raw);
                 if (caption == null) return null;
                 return () =>
@@ -157,30 +167,48 @@ namespace MissionPlanner
             }
         }
 
+        private static string Caption(string key, params object[] values)
+        {
+            string translated = UiText.Translate(key);
+            return translated == key ? null : string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                translated, values);
+        }
+
+        // Match the complete resource template, including the suffix and
+        // canonical single-character index.
+        private static string IndexedCaption(string raw, string key, char first, char last)
+        {
+            int slot = key.IndexOf("{0}", StringComparison.Ordinal);
+            if (raw.Length <= slot) return null;
+            char index = raw[slot];
+            return index >= first && index <= last &&
+                   raw == string.Format(System.Globalization.CultureInfo.InvariantCulture, key, index)
+                ? Caption(key, index) : null;
+        }
+
+        private static bool IsPlane434(Proof proof) =>
+            IsConsistent(proof) && proof.Autopilot == MAVLink.MAV_AUTOPILOT.ARDUPILOTMEGA &&
+            proof.Vehicle == MAVLink.MAV_TYPE.FIXED_WING && proof.FlightVersion == 0x040304ff &&
+            Encoding.ASCII.GetString(proof.FlightHash) == "f73e812f";
+
+        // Plane-4.3.4 AP_Arming.cpp uses the Arm: prefix during arming checks.
+        // The rangefinder index is hexadecimal; GPS numbers are decimal, one-based.
+        private static string Plane434Diagnostic(Proof proof, byte severity, string raw)
+        {
+            if (raw == "Arm: In landing sequence")
+                return ArduPilotStatusTextCatalog.TranslateDisplay(proof.Autopilot, proof.Vehicle,
+                    proof.FlightVersion, proof.FlightHash, severity, raw);
+            if (raw == "Arm: AHRS: not using configured AHRS type")
+                return Caption(raw);
+            return IndexedCaption(raw, "Arm: GPS {0} failing configuration checks", '1', '2') ??
+                   IndexedCaption(raw, "Arm: Rangefinder {0}: No Data", '1', '9') ??
+                   IndexedCaption(raw, "Arm: Rangefinder {0}: No Data", 'A', 'A');
+        }
+
         // Exact, complete diagnostics observed on the primary component. Keep
         // legacy GPS-only wording separate from the later GPS-or-compass alert.
         private static string ReplayDiagnostic(Proof proof, MAVLink.MAV_SEVERITY level, string raw)
         {
-            string Caption(string key, params object[] values)
-            {
-                string translated = UiText.Translate(key);
-                return translated == key ? null : string.Format(System.Globalization.CultureInfo.InvariantCulture,
-                    translated, values);
-            }
-
-            // Match the complete resource template, including the suffix and
-            // canonical single-digit index. The two Copter families use zero-based
-            // EKF/IMU indices (INS_MAX_INSTANCES = 3) and one-based quad motor IDs.
-            string IndexedCaption(string key, char first, char last)
-            {
-                int slot = key.IndexOf("{0}", StringComparison.Ordinal);
-                if (raw.Length <= slot) return null;
-                char index = raw[slot];
-                return index >= first && index <= last &&
-                       raw == string.Format(System.Globalization.CultureInfo.InvariantCulture, key, index)
-                    ? Caption(key, index) : null;
-            }
-
             if (proof.Vehicle == MAVLink.MAV_TYPE.FIXED_WING)
                 return level == MAVLink.MAV_SEVERITY.WARNING && raw == "Warning: Arming Checks Disabled"
                     ? Caption(raw) : null;
@@ -192,13 +220,13 @@ namespace MissionPlanner
                     if (raw == "Vibration compensation ON" ||
                         (dev ? raw == "GPS Glitch or Compass error" || raw == "Glitch cleared" : raw == "GPS Glitch"))
                         return Caption(raw);
-                    return IndexedCaption("EKF3 lane switch {0}", '0', '2');
+                    return IndexedCaption(raw, "EKF3 lane switch {0}", '0', '2');
                 case MAVLink.MAV_SEVERITY.WARNING:
-                    return IndexedCaption("EKF primary changed:{0}", '0', '2') ??
-                           IndexedCaption("EKF3 IMU{0} emergency yaw reset", '0', '2');
+                    return IndexedCaption(raw, "EKF primary changed:{0}", '0', '2') ??
+                           IndexedCaption(raw, "EKF3 IMU{0} emergency yaw reset", '0', '2');
                 case MAVLink.MAV_SEVERITY.EMERGENCY:
                     if (dev)
-                        return IndexedCaption("Potential Thrust Loss ({0})", '1', '4');
+                        return IndexedCaption(raw, "Potential Thrust Loss ({0})", '1', '4');
 
                     var crash = System.Text.RegularExpressions.Regex.Match(raw,
                         @"\ACrash: Disarming: AngErr=([0-9]{1,3})>([0-9]{1,3}), Accel=([0-9]+\.[0-9])<([0-9]+\.[0-9])\z");

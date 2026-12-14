@@ -40,6 +40,73 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void Plane434PlaybackUsesOnlyAlreadyIdentifiedArmDiagnostics()
+        {
+            WithSpeech(speaker =>
+            {
+                const string landing = "Arm: In landing sequence";
+                const string off = "GCS Failsafe Off";
+                using (var p = new Replay())
+                {
+                    p.Heartbeat(MAV_TYPE.FIXED_WING, MAV_AUTOPILOT.ARDUPILOTMEGA);
+                    p.Status(off);
+                    p.Status(landing, MAV_SEVERITY.CRITICAL);
+                    p.Prove(MAV_TYPE.FIXED_WING, 0x040304ffu, "f73e812f");
+                    p.Status(landing, MAV_SEVERITY.CRITICAL);
+                    p.Status(landing, MAV_SEVERITY.WARNING);
+                    p.Status("PreArm: In landing sequence", MAV_SEVERITY.CRITICAL);
+                    p.Status("Arm: Rangefinder A: No Data", MAV_SEVERITY.CRITICAL);
+                    p.Status("Arm: Rangefinder B: No Data", MAV_SEVERITY.CRITICAL);
+                    p.Status("Arm: GPS 2 failing configuration checks", MAV_SEVERITY.CRITICAL);
+                    p.Status("Arm: GPS 3 failing configuration checks", MAV_SEVERITY.CRITICAL);
+                    p.Status("Arm: AHRS: not using configured AHRS type", MAV_SEVERITY.CRITICAL);
+                }
+                using (var other = new Replay())
+                {
+                    other.Prove(MAV_TYPE.FIXED_WING, 0x040304ffu, "f73e812e");
+                    other.Status(landing, MAV_SEVERITY.CRITICAL);
+                }
+                CollectionAssert.AreEqual(new[] {
+                    off, landing, "解锁：正在执行着陆序列", landing, "解锁：测距仪 A：无数据",
+                    "Arm: Rangefinder B: No Data", "解锁：GPS 2 配置检查未通过",
+                    "Arm: GPS 3 failing configuration checks", "解锁：AHRS：未使用配置的 AHRS 后端", landing
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void Px4101PlaybackKeepsOriginalHandoverAndGpsWarningLevels()
+        {
+            WithSpeech(speaker =>
+            {
+                const string pilot = "Autonomy off! Returned control to pilot";
+                const string drift = "Preflight: GPS Horizontal Pos Drift too high";
+                var hash = new byte[] { 0, 0, 0, 0xb3, 0xc2, 0x16, 0xf0, 0xe0 };
+                using (var p = new Replay())
+                {
+                    p.ProveVersion(MAV_TYPE.QUADROTOR, 0x010a01ffu, MAV_AUTOPILOT.PX4, hash);
+                    p.Status(pilot, MAV_SEVERITY.CRITICAL);
+                    p.Status(pilot);
+                    p.Status(drift);
+                    p.Status(drift, MAV_SEVERITY.CRITICAL);
+                    p.Status(pilot + "!", MAV_SEVERITY.CRITICAL);
+                }
+                using (var other = new Replay())
+                {
+                    hash[7]++;
+                    other.ProveVersion(MAV_TYPE.QUADROTOR, 0x010a01ffu, MAV_AUTOPILOT.PX4, hash);
+                    other.Status(pilot, MAV_SEVERITY.CRITICAL);
+                }
+                CollectionAssert.AreEqual(new[] {
+                    "自主控制已停用，控制权已交还飞手", pilot, "预检提示：GPS 水平位置漂移过大",
+                    drift, pilot + "!", pilot
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void ReplayStartupSpeechPreservesCanonicalCopterIndexRanges()
         {
             WithSpeech(speaker =>
