@@ -1937,20 +1937,6 @@ namespace MissionPlanner.GCSViews
 
         private void BUT_loadtelem_Click(object sender, EventArgs e)
         {
-            LBL_logfn.Text = "";
-
-            if (MainV2.comPort.logplaybackfile != null)
-            {
-                try
-                {
-                    MainV2.comPort.logplaybackfile.Close();
-                    MainV2.comPort.logplaybackfile = null;
-                }
-                catch
-                {
-                }
-            }
-
             using (OpenFileDialog fd = new OpenFileDialog())
             {
                 fd.AddExtension = true;
@@ -1958,7 +1944,23 @@ namespace MissionPlanner.GCSViews
                             UiText.Translate("Mavlink Log") + " (*.mavlog)|*.mavlog";
                 fd.InitialDirectory = tlogdir;
                 fd.DefaultExt = ".tlog";
-                DialogResult result = fd.ShowDialog();
+                if (fd.ShowDialog() != DialogResult.OK || string.IsNullOrEmpty(fd.FileName))
+                    return;
+
+                LBL_logfn.Text = "";
+
+                if (MainV2.comPort.logplaybackfile != null)
+                {
+                    try
+                    {
+                        MainV2.comPort.logplaybackfile.Close();
+                        MainV2.comPort.logplaybackfile = null;
+                    }
+                    catch
+                    {
+                    }
+                }
+
                 string file = fd.FileName;
                 LoadLogFile(file);
             }
