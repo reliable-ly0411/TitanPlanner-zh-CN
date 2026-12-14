@@ -1260722,6 +1260722,126 @@
       "recordSha256": "992a047c8ed05a1129d5d3e6adb14b216bfc65acac2bb0a72b4e0b32f233046e",
       "english": "Toggles the Video Transmitter on and off",
       "chinese": "图传发射机的启用状态。"
+    },
+    {
+      "family": "Plane",
+      "parameter": "STAT_RESET",
+      "field": "Description",
+      "versions": [
+        "4.3.4"
+      ],
+      "englishSha256": "f16f35e868e9fcc59ab61eadcfd6c99b260f8f8ebc2a2af55e6ffc7b8c1d6534",
+      "recordSha256": "748dce020f9e7989c2906dcf1ea30052cfb4dd65bfbb55e05bcbca4140dd4a39",
+      "english": "Seconds since January 1st 2016 (Unix epoch+1451606400) since statistics reset (set to 0 to reset statistics)",
+      "chinese": "上次统计复位的时刻，以自 2016 年 1 月 1 日 00:00 UTC（Unix 时间戳 1451606400）起的秒数表示，并非复位后经过的时间。官方元数据将此参数标记为只读。原文提到的 0 是复位条件之一，本版统计模块在检测到该值变化或为 0 时重置统计。"
+    },
+    {
+      "family": "Plane",
+      "parameter": "STAT_RESET",
+      "field": "Description",
+      "versions": [
+        "4.3.7"
+      ],
+      "englishSha256": "f16f35e868e9fcc59ab61eadcfd6c99b260f8f8ebc2a2af55e6ffc7b8c1d6534",
+      "recordSha256": "748dce020f9e7989c2906dcf1ea30052cfb4dd65bfbb55e05bcbca4140dd4a39",
+      "english": "Seconds since January 1st 2016 (Unix epoch+1451606400) since statistics reset (set to 0 to reset statistics)",
+      "chinese": "上次统计复位的时刻，以自 2016 年 1 月 1 日 00:00 UTC（Unix 时间戳 1451606400）起的秒数表示，并非复位后经过的时间。官方元数据将此参数标记为只读。原文提到的 0 是复位条件之一，本版统计模块在检测到该值变化或为 0 时重置统计。"
+    },
+    {
+      "family": "Copter",
+      "parameter": "COMPASS_CAL_FIT",
+      "field": "Description",
+      "versions": [
+        "4.3.8"
+      ],
+      "englishSha256": "432acddaef1642dc84127f703e7d55449f8f12a48443c200cae21602e57bf28e",
+      "recordSha256": "733b80d8ddd88c229974e35559ec622e2df35df95e83de0a810a6450ed9bce14",
+      "english": "This controls the fitness level required for a successful compass calibration. A lower value makes for a stricter fit (less likely to pass). This is the value used for the primary magnetometer. Other magnetometers get double the value.",
+      "chinese": "罗盘校准的拟合误差阈值。数值越小，要求越严格，校准越难通过。原文所说的主磁力计还需满足外置条件。本版仅优先级索引为 0 的外置罗盘采用此阈值，内置罗盘及其余罗盘使用两倍阈值。"
+    },
+    {
+      "family": "Copter",
+      "parameter": "AHRS_ORIENTATION",
+      "field": "Description",
+      "versions": [
+        "4.3.8"
+      ],
+      "englishSha256": "9d193adf16db766e01ddfd76b830deefae628e7838059c2e815137fb58a0d29d",
+      "recordSha256": "1e2c18cd6887fd531f7994d3f86ec64a2eb2763766a11d9c16ab686d7ba89a20",
+      "english": "Overall board orientation relative to the standard orientation for the board type. This rotates the IMU and compass readings to allow the board to be oriented in your vehicle at any 90 or 45 degree angle. The label for each option is specified in the order of rotations for that orientation. This option takes affect on next boot. After changing you will need to re-level your vehicle. Firmware versions 4.2 and prior can use a CUSTOM (100) rotation to set the AHRS_CUSTOM_ROLL/PIT/YAW angles for AHRS orientation. Later versions provide two general custom rotations which can be used, Custom 1 and Custom 2, with CUST_ROT1_ROLL/PIT/YAW or CUST_ROT2_ROLL/PIT/YAW angles.",
+      "chinese": "飞控板相对于该板型标准方向的安装方向。系统旋转 IMU 和罗盘读数，以适应 90° 或 45° 整数倍的安装角度。选项名称按旋转顺序列出。更改在下次启动时生效，之后需重新校准水平。原文中的 AHRS_CUSTOM_ROLL/PIT/YAW 是旧版角度参数。本版的 Custom 1 和 Custom 2 分别使用 CUST_ROT1_ 和 CUST_ROT2_ 前缀下的 ROLL、PITCH、YAW。旧版自定义旋转（100）的适用范围在原文中写为 4.2 及以前，选项标签写为 4.1 及以前。"
+    },
+    {
+      "family": "Copter",
+      "parameter": "COMPASS_ORIENT",
+      "field": "Description",
+      "versions": [
+        "4.3.8"
+      ],
+      "englishSha256": "3072be690f337baa8fa27d7f9578a9e564c9553d37cea1e577d156994df42105",
+      "recordSha256": "ca6d1297f37311e5bd79e59d137dad9698ad2932f8efd75963ac776dc0b0fd4f",
+      "english": "The orientation of the first external compass relative to the vehicle frame. This value will be ignored unless this compass is set as an external compass. When set correctly in the northern hemisphere, pointing the nose and right side down should increase the MagX and MagY values respectively. Rolling the vehicle upside down should decrease the MagZ value. For southern hemisphere, switch increase and decrease. NOTE: For internal compasses, AHRS_ORIENT is used. The label for each option is specified in the order of rotations for that orientation. Firmware versions 4.2 and prior can use a CUSTOM (100) rotation to set the COMPASS_CUS_ROLL/PIT/YAW angles for Compass orientation. Later versions provide two general custom rotations which can be used, Custom 1 and Custom 2, with CUST_1_ROLL/PIT/YAW or CUST_2_ROLL/PIT/YAW angles.",
+      "chinese": "第 1 个外置罗盘相对于机体的安装方向。仅当该罗盘设为外置时有效。方向正确时，在北半球，机头下倾时 MagX 增大，右侧下倾时 MagY 增大，机体倒置时 MagZ 减小。南半球的增减关系相反。内置罗盘采用飞控板方向（原文 AHRS_ORIENT，本版为 AHRS_ORIENTATION）。选项名称按旋转顺序列出。原文的 COMPASS_CUS_ROLL/PIT/YAW 是旧版角度参数，CUST_1 和 CUST_2 为简写。本版的 Custom 1 和 Custom 2 分别使用 CUST_ROT1_ 和 CUST_ROT2_ 前缀下的 ROLL、PITCH、YAW。旧版自定义旋转（100）的适用范围在原文中写为 4.2 及以前，选项标签写为 4.1 及以前。"
+    },
+    {
+      "family": "Copter",
+      "parameter": "COMPASS_ORIENT2",
+      "field": "Description",
+      "versions": [
+        "4.3.8"
+      ],
+      "englishSha256": "7b1be2916fb268a326e4d4eb9432eab9d153d2bae69ae3bc977c789bda45848e",
+      "recordSha256": "2a4005feba369df5eb45fb16c7910ca146ee4fa7c8a9b5c6b856ea57af7c3b03",
+      "english": "The orientation of a second external compass relative to the vehicle frame. This value will be ignored unless this compass is set as an external compass. When set correctly in the northern hemisphere, pointing the nose and right side down should increase the MagX and MagY values respectively. Rolling the vehicle upside down should decrease the MagZ value. For southern hemisphere, switch increase and decrease. NOTE: For internal compasses, AHRS_ORIENT is used. The label for each option is specified in the order of rotations for that orientation. Firmware versions 4.2 and prior can use a CUSTOM (100) rotation to set the COMPASS_CUS_ROLL/PIT/YAW angles for Compass orientation. Later versions provide two general custom rotations which can be used, Custom 1 and Custom 2, with CUST_1_ROLL/PIT/YAW or CUST_2_ROLL/PIT/YAW angles.",
+      "chinese": "第 2 个外置罗盘相对于机体的安装方向。仅当该罗盘设为外置时有效。方向正确时，在北半球，机头下倾时 MagX 增大，右侧下倾时 MagY 增大，机体倒置时 MagZ 减小。南半球的增减关系相反。内置罗盘采用飞控板方向（原文 AHRS_ORIENT，本版为 AHRS_ORIENTATION）。选项名称按旋转顺序列出。原文的 COMPASS_CUS_ROLL/PIT/YAW 是旧版角度参数，CUST_1 和 CUST_2 为简写。本版的 Custom 1 和 Custom 2 分别使用 CUST_ROT1_ 和 CUST_ROT2_ 前缀下的 ROLL、PITCH、YAW。旧版自定义旋转（100）的适用范围在原文中写为 4.2 及以前，选项标签写为 4.1 及以前。"
+    },
+    {
+      "family": "Copter",
+      "parameter": "COMPASS_ORIENT3",
+      "field": "Description",
+      "versions": [
+        "4.3.8"
+      ],
+      "englishSha256": "bfdfe74dee9cb1e3cc46bd7cbeb5fe078f5e4df0845cad525a31c9c779f2fffd",
+      "recordSha256": "a103363290b6a7c6825a2d18365a091baf07604ad17863013204bebaa73c79af",
+      "english": "The orientation of a third external compass relative to the vehicle frame. This value will be ignored unless this compass is set as an external compass. When set correctly in the northern hemisphere, pointing the nose and right side down should increase the MagX and MagY values respectively. Rolling the vehicle upside down should decrease the MagZ value. For southern hemisphere, switch increase and decrease. NOTE: For internal compasses, AHRS_ORIENT is used. The label for each option is specified in the order of rotations for that orientation. Firmware versions 4.2 and prior can use a CUSTOM (100) rotation to set the COMPASS_CUS_ROLL/PIT/YAW angles for Compass orientation. Later versions provide two general custom rotations which can be used, Custom 1 and Custom 2, with CUST_1_ROLL/PIT/YAW or CUST_2_ROLL/PIT/YAW angles.",
+      "chinese": "第 3 个外置罗盘相对于机体的安装方向。仅当该罗盘设为外置时有效。方向正确时，在北半球，机头下倾时 MagX 增大，右侧下倾时 MagY 增大，机体倒置时 MagZ 减小。南半球的增减关系相反。内置罗盘采用飞控板方向（原文 AHRS_ORIENT，本版为 AHRS_ORIENTATION）。选项名称按旋转顺序列出。原文的 COMPASS_CUS_ROLL/PIT/YAW 是旧版角度参数，CUST_1 和 CUST_2 为简写。本版的 Custom 1 和 Custom 2 分别使用 CUST_ROT1_ 和 CUST_ROT2_ 前缀下的 ROLL、PITCH、YAW。旧版自定义旋转（100）的适用范围在原文中写为 4.2 及以前，选项标签写为 4.1 及以前。"
+    },
+    {
+      "family": "Copter",
+      "parameter": "BARO_EXT_BUS",
+      "field": "Description",
+      "versions": [
+        "4.3.8"
+      ],
+      "englishSha256": "7f4190c5213158e428e7a916a4e72790f27ca38191649a02aaa1618d67119259",
+      "recordSha256": "9df55de85a382e164aa0c22fa35fe7f23badddf2d9243f43d0d72d8a1158ada3",
+      "english": "This selects the bus number for looking for an I2C barometer. When set to -1 it will probe all external i2c buses based on the GND_PROBE_EXT parameter.",
+      "chinese": "外接 I2C 气压计的探测总线编号。非负值限定到指定总线。-1 的选项标签虽为 Disabled，但在按类型探测时表示不限定单条总线，系统会按 BARO_PROBE_EXT 探测各外部总线。原文的 GND_PROBE_EXT 在本版名为 BARO_PROBE_EXT。"
+    },
+    {
+      "family": "Copter",
+      "parameter": "BARO_PROBE_EXT",
+      "field": "Description",
+      "versions": [
+        "4.3.8"
+      ],
+      "englishSha256": "f055272e1d39d57c2be3807216048668df7454f73c3c263a2e515bc95268b43b",
+      "recordSha256": "bfe3d57d1f7734d92493093836fb756077d0dd814c7e4f982003fa409f7a2126",
+      "english": "This sets which types of external i2c barometer to look for. It is a bitmask of barometer types. The I2C buses to probe is based on GND_EXT_BUS. If BARO_EXT_BUS is -1 then it will probe all external buses, otherwise it will probe just the bus number given in GND_EXT_BUS.",
+      "chinese": "待探测的外接 I2C 气压计类型位掩码。原文的 GND_EXT_BUS 在本版名为 BARO_EXT_BUS。该参数为 -1 时探测各外部总线，为非负数时仅探测指定编号的总线。"
+    },
+    {
+      "family": "Copter",
+      "parameter": "STAT_RESET",
+      "field": "Description",
+      "versions": [
+        "4.3.8"
+      ],
+      "englishSha256": "f16f35e868e9fcc59ab61eadcfd6c99b260f8f8ebc2a2af55e6ffc7b8c1d6534",
+      "recordSha256": "748dce020f9e7989c2906dcf1ea30052cfb4dd65bfbb55e05bcbca4140dd4a39",
+      "english": "Seconds since January 1st 2016 (Unix epoch+1451606400) since statistics reset (set to 0 to reset statistics)",
+      "chinese": "上次统计复位的时刻，以自 2016 年 1 月 1 日 00:00 UTC（Unix 时间戳 1451606400）起的秒数表示，并非复位后经过的时间。官方元数据将此参数标记为只读。原文提到的 0 是复位条件之一，本版统计模块在检测到该值变化或为 0 时重置统计。"
     }
   ],
   "descriptionReuse": [

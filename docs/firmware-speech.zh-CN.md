@@ -30,6 +30,14 @@ ArduPilot 4.4 起，现有来源目录核对了地面站失效保护、遥控失
 
 ArduPilot 脚本规则固定到 4.7.3 的八字节构建标识，并核对同一链路中的主飞控心跳、版本、机型、原始严重度和完整文本。飞控上的 Lua 文件可独立替换，译文以与官方源码匹配的正文为依据。Lua 的 “Tuning: RLL_D done” 与原生的 “Quicktune: Roll D done” 各用对应规则。重组按 MAVLink 上游语义处理，完整消息进入原来的 HUD 和播报门槛，日志保留原始报文。默认告警门槛为 WARNING。INFO／NOTICE 继续遵从门槛和上游的 Tuning、PreArm、Arm 前缀规则。缺片超时、无法证明来源的通用或自由文本、未列入规则的版本按原文处理。
 
+### 为什么列表有中文，语音仍可能读英文
+
+普通状态文本沿用 [Titan 的播报条件](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/blob/399939a98eaf9f31ee2ae1d003f918419838025b/ExtLibs/ArduPilot/Mavlink/MAVLinkInterface.cs#L5494-L5526)。语音和当前链路播报已开启、引擎就绪时，严重度数值不超过设置的阈值（默认 4）即可触发。`Tuning:` 和 `Arm:` 前缀也会进入提醒流程，`PreArm:` 只显示、静音。本仓会重组分片，避免把缺头的片段读出来，也避免主窗口重复提交已接受的同一条提醒。
+
+播报使用触发那一刻已经核实的来源和完整正文。列表能在收到后续版本信息后补出中文，语音不会回头再播一次。即使两份日志里有相同英文，机型、构建、发送组件或等级不同也可能得到不同结果。实际听到的次数还受引擎忙闲和提醒抢占影响。
+
+离线回放还会核对主组件完整启动行。部分旧版 Copter 和 Plane 可由已登记的启动行与心跳识别，已有版本报文时还须符合相应规则。Plane 4.3.4 和 PX4 1.10.1 的部分诊断可直接复用当时已核实的列表译文。这些回放规则不增加实时播报入口。
+
 ### ArduPilot 固件消息目录
 
 目录覆盖六个固件家族，按同一连接主飞控的 HEARTBEAT 和 AUTOPILOT_VERSION 匹配机型、四段版本及八字节构建标识。记录包括已核对的 4.x 正式构建、保留源码 Beta 标志的 ArduSub 4.1.1 和 Blimp 4.8.0 的官方开发 SITL。版本号、构建标志和模板都从源码核对。[ArduPilot 官方标签](https://github.com/ArduPilot/ardupilot/tags) · [Blimp 官方构建记录](https://firmware.ardupilot.org/Blimp/latest/sitl/git-version.txt)

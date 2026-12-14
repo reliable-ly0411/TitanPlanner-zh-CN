@@ -19,13 +19,26 @@ namespace MissionPlanner
 
         // The receiver has already required a complete, same-severity STATUSTEXT.
         internal string TranslatePx4HealthSpeech(List<(DateTime time, string message, byte severity)> list,
-            MAVLink.mavlink_statustext_t text, string raw)
+            MAVLink.mavlink_statustext_t text, string raw, bool replayLiteral)
         {
             lock (list)
             {
                 if (!TryGetVerifiedState(list, out var state) || state.Heartbeat != Family.Px4 ||
                     state.UnconfirmedVoiceVendor || state.Px4VehicleConflict)
                     return null;
+
+                // PX4 v1.10.1 Commander.cpp and PreflightCheck.cpp. Keep this
+                // replay-only exception separate from modern health categories.
+                if (replayLiteral && state.Version == Px4Release1101 &&
+                    state.HeartbeatType == (byte)MAVLink.MAV_TYPE.QUADROTOR &&
+                    HasPx4SpeechChunkProof(text, raw))
+                {
+                    if (raw == "Autonomy off! Returned control to pilot")
+                        return HistoricalPx4HealthReplayTranslation(state, raw, text.severity)?.Invoke();
+                    if (text.severity == (byte)MAVLink.MAV_SEVERITY.WARNING &&
+                        raw == "Preflight: GPS Horizontal Pos Drift too high")
+                        return ReviewedLiteral(raw);
+                }
 
                 var tag = HistoricalPx4SourceTag(state.Version);
                 if (!((tag >= 0x010e00 && tag <= 0x010e04) || (tag >= 0x010f00 && tag <= 0x010f04) ||
