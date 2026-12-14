@@ -5726,6 +5726,11 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
             var hudState = MAVlist[sysid, compid].cs;
             var messages = hudState.messages;
             bool enhancedChineseSpeech = MissionPlanner.ArduPilot.Common.UseEnhancedSpeech;
+            bool replayLiteral = fromLogPlayback && playbackDisplay != null && displayPrimary &&
+                verifiedCompleteMessage && sourcePacket != null && sourceText.id == 0 && sourceText.chunk_seq == 0 &&
+                Encoding.UTF8.GetByteCount(logdata) < SpeechStatusTextAssembler.ChunkSize;
+            if (replayLiteral && sev == (byte)MAV_SEVERITY.INFO)
+                speechProofGeneration.ObserveReplayBanner(sysid, logdata);
             var voiceDisplay = fromLogPlayback ? playbackDisplay?.Messages : displayGeneration;
             Func<string> reviewedSuffix = null;
             Func<string> displayOnlySuffix = null;
@@ -5828,6 +5833,8 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                     if (healthSpeech != null)
                         voiceSuffix = VerifiedSuffix(healthSpeech);
                 }
+                if (voiceSuffix == null && replayLiteral)
+                    voiceSuffix = speechProofGeneration.ReplayDiagnosticSpeech(sysid, sev, logdata);
                 speechAlert = new FirmwareSpeechAlert(() =>
                 {
                     if (!MissionPlanner.ArduPilot.Common.UseEnhancedSpeech ||

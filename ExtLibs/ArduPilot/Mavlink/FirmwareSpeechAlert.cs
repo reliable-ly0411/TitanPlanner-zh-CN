@@ -63,6 +63,7 @@ namespace MissionPlanner
             internal bool HasHeartbeat, HasVersion, Conflict;
             internal MAVLink.MAV_AUTOPILOT Autopilot;
             internal MAVLink.MAV_TYPE Vehicle;
+            internal string ReplayBanner;
             internal uint FlightVersion;
             internal byte[] FlightHash;
         }
@@ -107,6 +108,106 @@ namespace MissionPlanner
                     }
                 }
             }
+        }
+
+        // Replay-only evidence. A startup line never grants a catalog build, a
+        // display suffix or live speech eligibility. Seeking replaces this proof.
+        internal void ObserveReplayBanner(uint sysid, string raw)
+        {
+            if (!raw.StartsWith("ArduCopter V", StringComparison.Ordinal) &&
+                !raw.StartsWith("ArduPlane V", StringComparison.Ordinal)) return;
+            lock (gate)
+            {
+                if (!systems.TryGetValue(sysid, out var proof) || !proof.HasHeartbeat) return;
+                if (proof.ReplayBanner == null) proof.ReplayBanner = raw;
+                else if (proof.ReplayBanner != raw) proof.ReplayBanner = string.Empty;
+            }
+        }
+
+        private static bool MatchesReplaySource(Proof proof)
+        {
+            if (proof.Conflict || proof.Autopilot != MAVLink.MAV_AUTOPILOT.ARDUPILOTMEGA) return false;
+            switch (proof.ReplayBanner)
+            {
+                case "ArduCopter V4.3.0-dev (f5462df0)":
+                    // This capture carries no AUTOPILOT_VERSION. Do not infer one.
+                    return proof.Vehicle == MAVLink.MAV_TYPE.QUADROTOR && !proof.HasVersion;
+                case "ArduCopter V4.1.0-beta5 (9e517b7d)":
+                    return proof.Vehicle == MAVLink.MAV_TYPE.QUADROTOR && proof.FlightVersion == 0x04010080 &&
+                           Encoding.ASCII.GetString(proof.FlightHash) == "9e517b7d";
+                case "ArduPlane V4.6.0-beta2 (b0943909)":
+                    return proof.Vehicle == MAVLink.MAV_TYPE.FIXED_WING && proof.FlightVersion == 0x04060080 &&
+                           Encoding.ASCII.GetString(proof.FlightHash) == "b0943909";
+                default:
+                    return false;
+            }
+        }
+
+        internal Func<string> ReplayDiagnosticSpeech(uint sysid, byte severity, string raw)
+        {
+            lock (gate)
+            {
+                if (!systems.TryGetValue(sysid, out var proof) || !MatchesReplaySource(proof)) return null;
+                string caption = ReplayDiagnostic(proof, (MAVLink.MAV_SEVERITY)severity, raw);
+                if (caption == null) return null;
+                return () =>
+                {
+                    lock (gate) return MatchesReplaySource(proof) ? caption : null;
+                };
+            }
+        }
+
+        // Exact, complete diagnostics observed on the primary component. Keep
+        // legacy GPS-only wording separate from the later GPS-or-compass alert.
+        private static string ReplayDiagnostic(Proof proof, MAVLink.MAV_SEVERITY level, string raw)
+        {
+            string Caption(string key, params object[] values)
+            {
+                string translated = UiText.Translate(key);
+                return translated == key ? null : string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                    translated, values);
+            }
+
+            // Match the complete resource template, including the suffix and
+            // canonical single-digit index. The two Copter families use zero-based
+            // EKF/IMU indices (INS_MAX_INSTANCES = 3) and one-based quad motor IDs.
+            string IndexedCaption(string key, char first, char last)
+            {
+                int slot = key.IndexOf("{0}", StringComparison.Ordinal);
+                if (raw.Length <= slot) return null;
+                char index = raw[slot];
+                return index >= first && index <= last &&
+                       raw == string.Format(System.Globalization.CultureInfo.InvariantCulture, key, index)
+                    ? Caption(key, index) : null;
+            }
+
+            if (proof.Vehicle == MAVLink.MAV_TYPE.FIXED_WING)
+                return level == MAVLink.MAV_SEVERITY.WARNING && raw == "Warning: Arming Checks Disabled"
+                    ? Caption(raw) : null;
+
+            bool dev = !proof.HasVersion;
+            switch (level)
+            {
+                case MAVLink.MAV_SEVERITY.CRITICAL:
+                    if (raw == "Vibration compensation ON" ||
+                        (dev ? raw == "GPS Glitch or Compass error" || raw == "Glitch cleared" : raw == "GPS Glitch"))
+                        return Caption(raw);
+                    return IndexedCaption("EKF3 lane switch {0}", '0', '2');
+                case MAVLink.MAV_SEVERITY.WARNING:
+                    return IndexedCaption("EKF primary changed:{0}", '0', '2') ??
+                           IndexedCaption("EKF3 IMU{0} emergency yaw reset", '0', '2');
+                case MAVLink.MAV_SEVERITY.EMERGENCY:
+                    if (dev)
+                        return IndexedCaption("Potential Thrust Loss ({0})", '1', '4');
+
+                    var crash = System.Text.RegularExpressions.Regex.Match(raw,
+                        @"\ACrash: Disarming: AngErr=([0-9]{1,3})>([0-9]{1,3}), Accel=([0-9]+\.[0-9])<([0-9]+\.[0-9])\z");
+                    if (crash.Success)
+                        return Caption("Crash: Disarming: AngErr={0}>{1}, Accel={2}<{3}",
+                            crash.Groups[1].Value, crash.Groups[2].Value, crash.Groups[3].Value, crash.Groups[4].Value);
+                    break;
+            }
+            return null;
         }
 
         internal bool HasConsistentIdentity(uint sysid)

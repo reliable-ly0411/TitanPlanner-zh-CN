@@ -40,6 +40,119 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void ReplayStartupSpeechPreservesCanonicalCopterIndexRanges()
+        {
+            WithSpeech(speaker =>
+            {
+                using (var beta = new Replay())
+                {
+                    beta.Prove(MAV_TYPE.QUADROTOR, 0x04010080u, "9e517b7d");
+                    beta.Status("ArduCopter V4.1.0-beta5 (9e517b7d)", MAV_SEVERITY.INFO);
+                    beta.Status("EKF3 lane switch 0", MAV_SEVERITY.CRITICAL);
+                    beta.Status("EKF3 lane switch 2", MAV_SEVERITY.CRITICAL);
+                    beta.Status("EKF3 lane switch 3", MAV_SEVERITY.CRITICAL);
+                    beta.Status("EKF3 lane switch 01", MAV_SEVERITY.CRITICAL);
+                    beta.Status("EKF primary changed:2");
+                    beta.Status("EKF primary changed:-1");
+                    beta.Status("EKF3 IMU2 emergency yaw reset");
+                    beta.Status("EKF3 IMU3 emergency yaw reset");
+                    beta.Status("EKF3 IMU2 emergency yaw reset!");
+                }
+                using (var dev = new Replay())
+                {
+                    dev.Heartbeat(MAV_TYPE.QUADROTOR, MAV_AUTOPILOT.ARDUPILOTMEGA);
+                    dev.Status("ArduCopter V4.3.0-dev (f5462df0)", MAV_SEVERITY.INFO);
+                    dev.Status("Potential Thrust Loss (2)", MAV_SEVERITY.EMERGENCY);
+                    dev.Status("Potential Thrust Loss (4)", MAV_SEVERITY.EMERGENCY);
+                    dev.Status("Potential Thrust Loss (0)", MAV_SEVERITY.EMERGENCY);
+                    dev.Status("Potential Thrust Loss (5)", MAV_SEVERITY.EMERGENCY);
+                    dev.Status("Potential Thrust Loss (4", MAV_SEVERITY.EMERGENCY);
+                }
+                CollectionAssert.AreEqual(new[] {
+                    "EKF3 切换到通道 0", "EKF3 切换到通道 2", "EKF3 lane switch 3", "EKF3 lane switch 01",
+                    "主 EKF 已切换至 2", "EKF primary changed:-1", "EKF3 IMU2 紧急重置偏航",
+                    "EKF3 IMU3 emergency yaw reset", "EKF3 IMU2 emergency yaw reset!",
+                    "可能出现推力损失（2）", "可能出现推力损失（4）", "Potential Thrust Loss (0)",
+                    "Potential Thrust Loss (5)", "Potential Thrust Loss (4"
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void ReplayStartupSpeechKeepsMissingVersionOutOfDisplayAndRequiresPrimaryBanner()
+        {
+            WithSpeech(speaker =>
+            {
+                const string banner = "ArduCopter V4.3.0-dev (f5462df0)";
+                const string lane = "EKF3 lane switch 0";
+                using (var replay = new Replay())
+                {
+                    replay.Heartbeat(MAV_TYPE.QUADROTOR, MAV_AUTOPILOT.ARDUPILOTMEGA);
+                    replay.Status(banner, MAV_SEVERITY.INFO, component: 42);
+                    replay.Status(lane, MAV_SEVERITY.CRITICAL);
+                    replay.Status(banner, MAV_SEVERITY.INFO);
+                    replay.Status(lane, MAV_SEVERITY.CRITICAL);
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.IsTrue(string.IsNullOrEmpty(replay.Receiver.MessagesDisplaySuffix(rows, rows[rows.Count - 1])));
+                    replay.Status(lane, MAV_SEVERITY.WARNING);
+                    replay.Status("EKF3 lane switch 10", MAV_SEVERITY.CRITICAL);
+                    replay.Status("Potential Thrust Loss (3)", MAV_SEVERITY.EMERGENCY);
+                    replay.Status("GPS Glitch", MAV_SEVERITY.CRITICAL);
+                    replay.Status("Glitch cleared", MAV_SEVERITY.CRITICAL);
+                    replay.Status("ArduCopter V4.3.0-dev (f5462df1)", MAV_SEVERITY.INFO);
+                    replay.Status(lane, MAV_SEVERITY.CRITICAL);
+                }
+                CollectionAssert.AreEqual(new[] {
+                    lane, "EKF3 切换到通道 0", lane, "EKF3 lane switch 10", "可能出现推力损失（3）",
+                    "GPS Glitch", "信号异常已恢复", lane
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void ReplayStartupSpeechChecksBetaIdentitySeverityAndExactParameters()
+        {
+            WithSpeech(speaker =>
+            {
+                const string banner = "ArduPlane V4.6.0-beta2 (b0943909)";
+                const string warning = "Warning: Arming Checks Disabled";
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.FIXED_WING, 0x04060080u, "b0943909");
+                    replay.Status(warning);
+                    replay.Status(banner, MAV_SEVERITY.INFO);
+                    replay.Status(warning);
+                    replay.Status(warning, MAV_SEVERITY.ERROR);
+                    replay.Status(warning + "!");
+                    replay.Prove(MAV_TYPE.FIXED_WING, 0x04060080u, "b0943908");
+                    replay.Status(warning);
+                }
+                using (var replay = new Replay())
+                {
+                    replay.Prove(MAV_TYPE.QUADROTOR, 0x04010080u, "9e517b7d");
+                    replay.Status("ArduCopter V4.1.0-beta5 (9e517b7d)", MAV_SEVERITY.INFO);
+                    replay.Status("GPS Glitch", MAV_SEVERITY.CRITICAL);
+                    replay.Status("EKF3 IMU1 emergency yaw reset");
+                    replay.Status("EKF primary changed:0");
+                    replay.Status("Crash: Disarming: AngErr=168>30, Accel=0.3<3.0", MAV_SEVERITY.EMERGENCY);
+                    replay.Status("Crash: Disarming: AngErr=168>30, Accel=0.3<", MAV_SEVERITY.EMERGENCY);
+                    replay.Status("Vibration compensation ON", MAV_SEVERITY.CRITICAL);
+                    Settings.Instance["severity"] = "1";
+                    replay.Status("Vibration compensation ON", MAV_SEVERITY.CRITICAL);
+                }
+                CollectionAssert.AreEqual(new[] {
+                    warning, "警告：解锁检查已禁用", warning, warning + "!", warning,
+                    "GPS 信号异常", "EKF3 IMU1 紧急重置偏航", "主 EKF 已切换至 0",
+                    "检测到坠机，正在上锁。角度误差 168 大于 30，加速度 0.3 小于 3.0",
+                    "Crash: Disarming: AngErr=168>30, Accel=0.3<", "振动补偿已开启"
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void Px416AirspeedVoiceRequiresVerifiedPlaneAndCompleteCriticalPrompts()
         {
             WithSpeech(_ =>
@@ -367,7 +480,7 @@ namespace MissionPlannerTests.Utilities
             internal void Prove(MAV_TYPE vehicle, uint version, string hash, byte system = 1) =>
                 ProveVersion(vehicle, version, MAV_AUTOPILOT.ARDUPILOTMEGA, Encoding.ASCII.GetBytes(hash), system);
 
-            internal void ProveVersion(MAV_TYPE vehicle, uint version, MAV_AUTOPILOT autopilot, byte[] hash, byte system = 1)
+            internal void Heartbeat(MAV_TYPE vehicle, MAV_AUTOPILOT autopilot, byte system = 1)
             {
                 Feed(MAVLINK_MSG_ID.HEARTBEAT, new mavlink_heartbeat_t
                 {
@@ -375,6 +488,11 @@ namespace MissionPlannerTests.Utilities
                     type = (byte)vehicle,
                     mavlink_version = 3,
                 }, system);
+            }
+
+            internal void ProveVersion(MAV_TYPE vehicle, uint version, MAV_AUTOPILOT autopilot, byte[] hash, byte system = 1)
+            {
+                Heartbeat(vehicle, autopilot, system);
                 Feed(MAVLINK_MSG_ID.AUTOPILOT_VERSION, new mavlink_autopilot_version_t
                 {
                     flight_sw_version = version,

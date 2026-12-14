@@ -602,6 +602,23 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             return sb.ToString();
         }
 
+        // Keys already takes a snapshot. For offline display, index that same snapshot
+        // once and retain the name indexer's first match for duplicate keys.
+        private static Dictionary<string, MAVLink.MAVLinkParam> IndexOfflineRows(
+            MAVLink.MAVLinkParamList parameters, List<string> names)
+        {
+            var snapshot = parameters.ToArray();
+            var byName = new Dictionary<string, MAVLink.MAVLinkParam>(snapshot.Length, StringComparer.Ordinal);
+            foreach (var parameter in snapshot)
+            {
+                var name = parameter.Name;
+                names.Add(name);
+                if (!string.IsNullOrEmpty(name) && !byName.ContainsKey(name))
+                    byName.Add(name, parameter);
+            }
+            return byName;
+        }
+
         internal void processToScreen()
         {
             PrepareParameterDescriptions();
@@ -617,8 +634,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (startup)
             {
-                foreach (string item in MainV2.comPort.MAV.param.Keys)
-                    list.Add(item);
+                Dictionary<string, MAVLink.MAVLinkParam> offlineRows = null;
+                if (MainV2.comPort.BaseStream.IsOpen)
+                    list.AddRange(MainV2.comPort.MAV.param.Keys);
+                else
+                    offlineRows = IndexOfflineRows(MainV2.comPort.MAV.param, list);
 
                 rowlist.Clear();
                 _metadataLoaded.Clear();
@@ -632,8 +652,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     if (string.IsNullOrEmpty(value))
                         continue;
 
-                    // The name indexer scans the list; reuse the same parameter for this row.
-                    var parameter = MainV2.comPort?.MAV?.param?[value];
+                    var parameter = offlineRows != null ? offlineRows[value] : MainV2.comPort?.MAV?.param?[value];
                     if (parameter == null)
                         continue;
 
