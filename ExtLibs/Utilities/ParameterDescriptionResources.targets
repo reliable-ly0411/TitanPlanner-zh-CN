@@ -1,4 +1,7 @@
 <Project>
+  <PropertyGroup>
+    <_Px4ComponentCrcs>$(MSBuildThisFileDirectory)../../localization/parameters/px4-component-crcs.xml</_Px4ComponentCrcs>
+  </PropertyGroup>
   <ItemGroup>
     <_ParameterDescriptionXml Include="$(MSBuildThisFileDirectory)../../localization/parameters/px4-sd-logging.zh-CN.xml.gz"
                               LogicalName="MissionPlanner.Utilities.ParameterDescriptions.px4.xml" WithCulture="false"
@@ -12,6 +15,7 @@
       <SourceFile ParameterType="System.String" Required="true" />
       <DestinationFile ParameterType="System.String" Required="true" />
       <NormalizeGzipHeader ParameterType="System.String" />
+      <ComponentCrcs ParameterType="System.String" />
       <CompactXml ParameterType="System.String" />
     </ParameterGroup>
     <Task>
@@ -46,6 +50,20 @@
                                 .Remove();
                             if (catalog.Root.Name == "px4ParameterDescriptions")
                             {
+                                // PX4 reports the CRC of the JSON, while the archive stores the CRC of the XZ.
+                                // Bind both to the same type-1 parameter file before accepting a wire identity.
+                                var checksums = XElement.Load(ComponentCrcs).Elements("crc").ToDictionary(
+                                    c => (string)c.Attribute("compressed") + "/" + (string)c.Attribute("parameters"),
+                                    c => (uint)c.Attribute("wire"));
+                                foreach (var release in catalog.Root.Elements("release").Where(r => r.Attribute("autopilotVersionBytes") == null))
+                                {
+                                    var key = (string)release.Attribute("generalCrc") + "/" + (string)release.Attribute("parameterCrc");
+                                    uint wireCrc;
+                                    if (!checksums.TryGetValue(key, out wireCrc))
+                                        throw new InvalidDataException("Missing PX4 component checksum for " + release.Attribute("target"));
+                                    release.SetAttributeValue("wireCrc", wireCrc);
+                                }
+
                                 // Normalize the order of the existing complete-record attributes before sharing.
                                 // Their values, leaf content, source fingerprints, and audit input are unchanged.
                                 foreach (var record in catalog.Root.Elements("release").Elements("param"))
@@ -165,11 +183,12 @@
   </Target>
 
   <Target Name="_CompressParameterDescriptionResources"
-          Inputs="@(_ParameterDescriptionXml);$(MSBuildThisFileFullPath)"
+          Inputs="@(_ParameterDescriptionXml);$(_Px4ComponentCrcs);$(MSBuildThisFileFullPath)"
           Outputs="@(_ParameterDescriptionXml->'$(IntermediateOutputPath)parameter-descriptions/%(OutputFileName)')">
     <MakeDir Directories="$(IntermediateOutputPath)parameter-descriptions" />
     <CompressParameterDescriptionResource SourceFile="%(_ParameterDescriptionXml.FullPath)"
           NormalizeGzipHeader="%(_ParameterDescriptionXml.NormalizeGzipHeader)"
+          ComponentCrcs="$(_Px4ComponentCrcs)"
           CompactXml="%(_ParameterDescriptionXml.CompactXml)"
           DestinationFile="$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'parameter-descriptions', '%(_ParameterDescriptionXml.OutputFileName)'))" />
   </Target>

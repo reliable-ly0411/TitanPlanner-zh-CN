@@ -126,7 +126,7 @@
       "gitTag": "Copter-4.3.8",
       "gitSha": "60ebf6fbb91543912da34bb2513421477f428752",
       "legacySourceStamp": "Generated from git tag Copter-4.3.8 on 2025-05-26 19:05:35",
-      "parameters": 3089
+      "parameters": 3095
     },
     {
       "family": "Copter",
@@ -1887,7 +1887,7 @@
       "sourceSha256": "07dae582b8c82cd432c6ca6abae5ecf5c0f4d5eff66e655c2a925dd8a4e617a1",
       "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.3.4/apm.pdef.xml",
       "gitTag": "Plane-4.3.4",
-      "parameters": 30,
+      "parameters": 963,
       "retrievedUtc": "2026-12-02",
       "legacySourceStamp": "Generated from git tag Plane-4.3.4 on 2025-05-26 19:05:50"
     },
@@ -1909,7 +1909,7 @@
       "sourceSha256": "db67b4686b0d439fcb9db24b35d17d9fa823f066aac35955224876bd16fca6e2",
       "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.3.7/apm.pdef.xml",
       "gitTag": "Plane-4.3.7",
-      "parameters": 30,
+      "parameters": 880,
       "retrievedUtc": "2026-12-02",
       "legacySourceStamp": "Generated from git tag Plane-4.3.7 on 2025-05-26 19:05:51"
     },

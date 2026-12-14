@@ -261,10 +261,39 @@ class ParameterCatalogTests(unittest.TestCase):
             self.assertIn('LOCAL_POSITION_NED', notes['MAV32_POSITION']['chinese'])
             self.assertIn('遥测选项', notes['MAV32_OPTIONS']['chinese'])
 
+    def test_legacy_field_descriptions_keep_release_and_build_boundaries(self):
+        for family, version, build in (('Plane', '4.3.4', 'f73e812f'),
+                                       ('Plane', '4.3.7', '2d1a8a28'),
+                                       ('Copter', '4.3.8', '60ebf6fb')):
+            release = self.bundle.find(f"release[@family='{family}'][@version='{version}']")
+            self.assertTrue(release.get('gitSha').startswith(build))
+            record = catalog_module.records_by_key(release.find('paramfile'))['INS_FAST_SAMPLE']
+            param = catalog_module.equivalent_record(record)[2]
+            note, = [t for t in self.catalog['translations'] if t['family'] == family
+                     and t['parameter'] == 'INS_FAST_SAMPLE' and version in t['versions']]
+            self.assertEqual(catalog_module.record_fingerprint(param), note['recordSha256'])
+            self.assertEqual(param.get('documentation'), note['english'])
+            self.assertIn('快速采样', note['chinese'])
+
+        # The 3.8.4 excerpt comes from the field build, never a version-only release.
+        self.assertIsNone(self.bundle.find("release[@family='Plane'][@version='3.8.4']"))
+        path = ROOT / 'localization/parameters/simulator-first-batch.xml'
+        found = []
+        for _, node in ET.iterparse(path):
+            if node.tag != 'release':
+                continue
+            if node.get('family') == 'Plane' and node.get('version') == '3.8.4':
+                found.append((node.get('sourceKind'), node.get('firmwareType'), node.get('gitSha')))
+                note = node.find("parameterTranslations/translation[@parameter='LOG_FILE_BUFSIZE']")
+                self.assertIn('DataFlash_File', note.findtext('chinese'))
+                self.assertNotIn('Block 后端', note.findtext('chinese'))
+            node.clear()
+        self.assertEqual([('field-from-source', '255', 'e62e40a5c9f5e4a43712cd0767566f564cbd6911')], found)
+
     def test_scope_counts_and_held_versions(self):
         notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
-        self.assertEqual(368256, len(descriptions))
+        self.assertEqual(370045, len(descriptions))
         self.assertEqual(26547, len({(f, p) for f, v, p in descriptions}))
         new_readonly_scopes = {
             **{('Copter', f'4.1.{patch}'): 31 for patch in range(6)},

@@ -3561,11 +3561,31 @@ internal static class Program
         Check(store.Bundled(Context("Sub", version)) == null, "Sub without a complete source remains unregistered");
     }
 
+    private static void CheckPx4ComponentMetadata(Px4ParameterDescriptionCatalog catalog)
+    {
+        // Cube Orange+ 1.16.0, component 1. Message 397 carries the unpacked JSON checksum.
+        const string uri = "mftp://etc/extras/component_general.json.xz";
+        var build = new byte[] { 0, 0, 0, 0x57, 0x91, 0x53, 0xa3, 0x6e };
+        var release = catalog.Identify(0x011000ff, build, 11694, 4184, 4184, uri, 0xb99aa152);
+        Check(release != null && release.Key.Contains("cubepilot_cubeorangeplus_default"),
+            "PX4 COMPONENT_METADATA identifies the exact default board");
+        var original = release.Present("SYS_AUTOSTART", false);
+        var text = release.Present("SYS_AUTOSTART", true);
+        Check(text.Description.StartsWith(original.Description + "\n\n中文说明：\n", StringComparison.Ordinal) &&
+            text.Options == original.Options && text.Units == original.Units, "PX4 wire identity resolves the bilingual record");
+        Check(catalog.Identify(0x011000ff, build, 11694, 4184, 4184, uri, 0xb99aa153) == null &&
+            catalog.Identify(0x011000ff, build, 11694, 4184, 4184, uri, 0x18001ffe) == null &&
+            catalog.Identify(0x011000ff, build, 11694, 4184, 4185, uri, 0xb99aa152) == null &&
+            catalog.Identify(0x011002ff, build, 11694, 4184, 4184, uri, 0xb99aa152) == null,
+            "PX4 corrupt CRC, event CRC, mismatched board or build must not resolve");
+    }
+
     private static void CheckPx4SdLoggingHelp()
     {
         const ushort vendor = 0x3185, board = 53;
         const string uri = "mftp://etc/extras/component_general.json.xz";
         var catalog = Px4ParameterDescriptionCatalog.LoadBundled();
+        CheckPx4ComponentMetadata(catalog);
         var v117 = new byte[] { 0, 0, 0, 0xc4, 0xd1, 0x2a, 0xf1, 0xd6 };
         var v118 = new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 };
         var release117 = catalog.Identify(0x011100ffu, v117, vendor, board, board, uri, 997200813u);
@@ -5389,6 +5409,12 @@ internal static class Program
             Console.WriteLine("Parameter reference boundaries: " + assertions + " assertions passed.");
             return;
         }
+        if (args.Length == 1 && args[0] == "--px4-component-metadata")
+        {
+            CheckPx4ComponentMetadata(Px4ParameterDescriptionCatalog.LoadBundled());
+            Console.WriteLine("PX4 component metadata: " + assertions + " assertions passed.");
+            return;
+        }
         if (args.Length == 1 && args[0] == "--plane-field-beta")
         {
             var store = new ParameterDescriptionStore("unused", Resource("official"), null, null, Resource("simulator"));
@@ -6237,9 +6263,9 @@ internal static class Program
             ["Plane-4.3.1"] = 30,
             ["Plane-4.3.2"] = 30,
             ["Plane-4.3.3"] = 30,
-            ["Plane-4.3.4"] = 30,
+            ["Plane-4.3.4"] = 963,
             ["Plane-4.3.5"] = 30,
-            ["Plane-4.3.7"] = 30,
+            ["Plane-4.3.7"] = 880,
             ["Copter-4.4.0"] = 3465,
             ["Copter-4.4.1"] = 3465,
             ["Copter-4.4.2"] = 3465,
@@ -6313,7 +6339,7 @@ internal static class Program
             ["Copter-4.7.3"] = 5669,
             ["Plane-4.7.3"] = 5703,
             ["Copter-4.4.4"] = 3479,
-            ["Copter-4.3.8"] = 3089,
+            ["Copter-4.3.8"] = 3095,
             ["Copter-4.2.4"] = 2904,
             ["Copter-4.1.6"] = 2765,
             ["Plane-4.4.4"] = 3508,

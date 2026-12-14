@@ -781,7 +781,7 @@ namespace MissionPlanner.Utilities
             var match = releases.SingleOrDefault(r => r.Attribute("autopilotVersionBytes") == null &&
                 (uint)r.Attribute("versionCode") == flightVersion && (uint)r.Attribute("vendorId") == vendor &&
                 (uint)r.Attribute("productId") == product && (uint)r.Attribute("boardVersion") == boardVersion &&
-                (uint)r.Attribute("generalCrc") == metadataCrc &&
+                ((uint)r.Attribute("generalCrc") == metadataCrc || (uint?)r.Attribute("wireCrc") == metadataCrc) &&
                 ((string)r.Attribute("git")).StartsWith(prefix, StringComparison.OrdinalIgnoreCase));
             return ResolveParameters(match);
         }
