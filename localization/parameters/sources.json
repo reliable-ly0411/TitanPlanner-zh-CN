@@ -1,0 +1,2214 @@
+{
+  "schemaVersion": 1,
+  "retrievedUtc": "2026-11-17",
+  "license": "GPL-3.0-or-later",
+  "sourceRepository": "https://github.com/ArduPilot/ardupilot",
+  "releases": [
+    {
+      "family": "Copter",
+      "version": "4.5.7",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.5.7/apm.pdef.xml",
+      "sourceSha256": "61599e773eadeba781d69c124aff3acfbeea884b2a159d9ca6f7891f379513c9",
+      "gitTag": "Copter-4.5.7",
+      "gitSha": "2a3dc4b7bf2507120f7378a7b2fde73185e0c325",
+      "parameters": 4491,
+      "legacySourceStamp": "Generated from git tag Copter-4.5.7 on 2025-05-26 19:05:40"
+    },
+    {
+      "family": "Copter",
+      "version": "4.6.3",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.6.3/apm.pdef.xml",
+      "sourceSha256": "e6375727b7a05a0c820b7b5c3e28c755d52c1e6da6b4506682d1dd3b19552190",
+      "gitTag": "Copter-4.6.3",
+      "gitSha": "92b0cd788ec29406f26c6f9c31d5ceedbd1cc538",
+      "parameters": 4834
+    },
+    {
+      "family": "Copter",
+      "version": "4.7.1",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.7.1/apm.pdef.xml",
+      "sourceSha256": "9e5e674c6029bd9f680540c62119086c26991d3ba586c585f4e98484036c0518",
+      "gitTag": "Copter-4.7.1",
+      "gitSha": "dbe792162d06cab66c3475fd5556bf7a120f119e",
+      "parameters": 5932
+    },
+    {
+      "family": "Plane",
+      "version": "4.5.7",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.5.7/apm.pdef.xml",
+      "sourceSha256": "4abf0156f5c68d61fe0efef5f24daefc31754ee1ddf6cd8e70b01aff300bfa83",
+      "gitTag": "Plane-4.5.7",
+      "gitSha": "0358a9c210bc6c965006f5d6029239b7033616df",
+      "parameters": 4506,
+      "legacySourceStamp": "Generated from git tag Plane-4.5.7 on 2025-05-26 19:19:51"
+    },
+    {
+      "family": "Plane",
+      "version": "4.6.3",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.6.3/apm.pdef.xml",
+      "sourceSha256": "154e7bd4c38a75cc09e7109a4b7cfaa7f7a6fbf03125cfe6a849032f3b8389aa",
+      "gitTag": "Plane-4.6.3",
+      "gitSha": "3fc7011a7d3dc047cbb17d8bd98ee94577d144c6",
+      "parameters": 4864
+    },
+    {
+      "family": "Plane",
+      "version": "4.7.1",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.7.1/apm.pdef.xml",
+      "sourceSha256": "924fdf56b972719bde381082adb29fd415731aa8cd899ec111eb4a5eda5192d6",
+      "gitTag": "Plane-4.7.1",
+      "gitSha": "dbe792162d06cab66c3475fd5556bf7a120f119e",
+      "parameters": 5919
+    },
+    {
+      "family": "Sub",
+      "version": "4.7.1",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Sub/stable-4.7.1/apm.pdef.xml",
+      "sourceSha256": "c543ae155e6c48c98ca6f5fc803c7ce9b6161780fc79aa9e35e8c808891bb5ba",
+      "gitTag": "Sub-4.7.1",
+      "gitSha": "dbe792162d06cab66c3475fd5556bf7a120f119e",
+      "parameters": 5569,
+      "retrievedUtc": "2026-11-27"
+    },
+    {
+      "family": "Rover",
+      "version": "4.6.3",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.6.3/apm.pdef.xml",
+      "sourceSha256": "0c009e0a35c0ab8f3455f1bb323c29f6a59152dc54cb5e0edcc95afd48127de5",
+      "gitTag": "Rover-4.6.3",
+      "gitSha": "3fc7011a7d3dc047cbb17d8bd98ee94577d144c6",
+      "parameters": 4573,
+      "retrievedUtc": "2026-11-26"
+    },
+    {
+      "family": "Tracker",
+      "version": "4.7.1",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Tracker/stable-4.7.1/apm.pdef.xml",
+      "sourceSha256": "143350e5806885fd34cd9c710cfbe6f9b758bee0260c5e081bfef6eab05e91fc",
+      "gitTag": "Tracker-4.7.1",
+      "gitSha": "dbe792162d06cab66c3475fd5556bf7a120f119e",
+      "parameters": 3753,
+      "retrievedUtc": "2026-11-27"
+    },
+    {
+      "family": "Copter",
+      "version": "4.7.3",
+      "sourceUrl": "https://firmware.ardupilot.org/Copter/stable-4.7.3/__METADATA__/apm.pdef.xml",
+      "sourceSha256": "4d6971176bce63c53a7ad40ceb71c9ac4998f801c4b7ed1f1e4a1f45853599fc",
+      "gitTag": "Copter-4.7.3",
+      "gitSha": "d9c5097c3d8333435712ffed86bca8ce00c4bb46",
+      "parameters": 5936
+    },
+    {
+      "family": "Plane",
+      "version": "4.7.3",
+      "sourceUrl": "https://firmware.ardupilot.org/Plane/stable-4.7.3/__METADATA__/apm.pdef.xml",
+      "sourceSha256": "d7304d0a6aa9f4d2fd8a57adfcc09b55743abb2fb9fb24e5decf8b1bbf3d4286",
+      "gitTag": "Plane-4.7.3",
+      "gitSha": "d9c5097c3d8333435712ffed86bca8ce00c4bb46",
+      "parameters": 5925
+    },
+    {
+      "family": "Copter",
+      "version": "4.4.4",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.4.4/apm.pdef.xml",
+      "sourceSha256": "6f9903a11474017db7c1967321e6b3988e1a9e6c0e01b73a5bf0affaeda13bb9",
+      "gitTag": "Copter-4.4.4",
+      "gitSha": "db53a28f321dc8233ee49d3cc6b395b5835c768b",
+      "legacySourceStamp": "Generated from git tag Copter-4.4.4 on 2025-05-26 19:05:36",
+      "parameters": 3525
+    },
+    {
+      "family": "Copter",
+      "version": "4.3.8",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.3.8/apm.pdef.xml",
+      "sourceSha256": "a02d17ecc4600d0073e29c517d267a4ca21686230def081c154b37e8cb38c38f",
+      "gitTag": "Copter-4.3.8",
+      "gitSha": "60ebf6fbb91543912da34bb2513421477f428752",
+      "legacySourceStamp": "Generated from git tag Copter-4.3.8 on 2025-05-26 19:05:35",
+      "parameters": 3103
+    },
+    {
+      "family": "Copter",
+      "version": "4.2.4",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.2.4/apm.pdef.xml",
+      "sourceSha256": "27484394cd9e9a46024ee2e2dc373db412f2bc92f02562dff89bf932d25fd87a",
+      "gitTag": "Copter-4.2.4",
+      "gitSha": "245996c8609e683ad4bb988473df288314bb2599",
+      "legacySourceStamp": "Generated from git tag Copter-4.2.4 on 2025-05-26 19:05:32",
+      "parameters": 2904
+    },
+    {
+      "family": "Copter",
+      "version": "4.1.6",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.1.6/apm.pdef.xml",
+      "sourceSha256": "56ecbb89da6f073555103591b95aaf6d873bab179eed30b61475941501fb12bb",
+      "gitTag": "Copter-4.1.6",
+      "gitSha": "7898097b0c71b5fce361e33b5847b89a923c369d",
+      "legacySourceStamp": "Generated from git tag Copter-4.1.6 on 2025-05-26 19:05:31",
+      "parameters": 2765
+    },
+    {
+      "family": "Plane",
+      "version": "4.4.4",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.4.4/apm.pdef.xml",
+      "sourceSha256": "5f439f1a0ce683f36ce7f0fe9756c007fc632553f16461e1a2998abd6b5b0b39",
+      "gitTag": "Plane-4.4.4",
+      "gitSha": "16b783822905668b160b0eb1ef5599ce0d3a0231",
+      "legacySourceStamp": "Generated from git tag Plane-4.4.4 on 2024-10-28 13:21:25",
+      "parameters": 3518
+    },
+    {
+      "family": "Plane",
+      "version": "4.3.8",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.3.8/apm.pdef.xml",
+      "sourceSha256": "f5e85f5ccfdc24d81ec1a5881751f49a527c937c39442405eb335271fb832893",
+      "gitTag": "Plane-4.3.8",
+      "gitSha": "68249e1d07dfb6a9c5b4d5d1e3bdbed1a88ea1a9",
+      "legacySourceStamp": "Generated from git tag Plane-4.3.8 on 2025-05-26 19:05:51",
+      "parameters": 3164
+    },
+    {
+      "family": "Plane",
+      "version": "4.1.7",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.1.7/apm.pdef.xml",
+      "sourceSha256": "3b7db96ee8acaa3ffbaab0088dc175f0aacdf5ca994d7cc9aee46dd63b697fbe",
+      "gitTag": "Plane-4.1.7",
+      "gitSha": "f9db02a376a0abc407276ee4155e5540a3bb383e",
+      "legacySourceStamp": "Generated from git tag Plane-4.1.7 on 2025-05-26 19:05:48",
+      "parameters": 2894
+    },
+    {
+      "family": "Rover",
+      "version": "4.7.3",
+      "sourceUrl": "https://firmware.ardupilot.org/Rover/stable-4.7.3/__METADATA__/apm.pdef.xml",
+      "sourceSha256": "02802f8ace1268b11503111d6bbf80bcf96cbeafcbd2b2268a7f22131f447925",
+      "gitTag": "Rover-4.7.3",
+      "gitSha": "d9c5097c3d8333435712ffed86bca8ce00c4bb46",
+      "parameters": 5638
+    },
+    {
+      "family": "Rover",
+      "version": "4.5.7",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.5.7/apm.pdef.xml",
+      "sourceSha256": "a3f3ffac3b26183fb167ac93ae58748df1825096f0b9ba3194b2a36e3cd02a90",
+      "gitTag": "Rover-4.5.7",
+      "gitSha": "52bed8d542003c4767fea21b0f5a78fe864a377f",
+      "legacySourceStamp": "Generated from git tag Rover-4.5.7 on 2024-10-28 13:21:38",
+      "parameters": 4230
+    },
+    {
+      "family": "Rover",
+      "version": "4.4.0",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.4.0/apm.pdef.xml",
+      "sourceSha256": "a2b342c2c69ab15678ccecdb06df66e407c9a6f0618dabf1bef06695d7fc62d7",
+      "gitTag": "Rover-4.4.0",
+      "gitSha": "9279df6191a772c098b2e4797c95ac954f258d88",
+      "legacySourceStamp": "Generated from git tag Rover-4.4.0 on 2024-10-28 13:21:34",
+      "parameters": 3280
+    },
+    {
+      "family": "Rover",
+      "version": "4.2.3",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.2.3/apm.pdef.xml",
+      "sourceSha256": "8f15f79e73a8a7e3786bbc2185da93b7d70303235e2a892933e220264d4f3e2f",
+      "gitTag": "Rover-4.2.3",
+      "gitSha": "2172cfb39ad8f0bcdcd343d74512414f7cb1f6a6",
+      "legacySourceStamp": "Generated from git tag Rover-4.2.3 on 2024-10-28 13:21:34",
+      "parameters": 2707
+    },
+    {
+      "family": "Rover",
+      "version": "4.1.5",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.1.5/apm.pdef.xml",
+      "sourceSha256": "0514f21a4311a0ed5c1807aa37e74cd5863ce2b82004b2a65535174dd36ad592",
+      "gitTag": "Rover-4.1.5",
+      "gitSha": "3ef2b3f48ad485a2a964aeaa2126f2bd97fd5646",
+      "legacySourceStamp": "Generated from git tag Rover-4.1.5 on 2024-10-28 13:21:32",
+      "parameters": 2609
+    },
+    {
+      "family": "Sub",
+      "version": "4.7.3",
+      "sourceUrl": "https://firmware.ardupilot.org/Sub/stable-4.7.3/__METADATA__/apm.pdef.xml",
+      "sourceSha256": "ba68f45e1820c494608cc4db7f6d3675652b278eb8d6366d5e8ef7bc3534a3d2",
+      "gitTag": "Sub-4.7.3",
+      "gitSha": "d9c5097c3d8333435712ffed86bca8ce00c4bb46",
+      "parameters": 5574
+    },
+    {
+      "family": "Sub",
+      "version": "4.1.2",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Sub/stable-4.1.2/apm.pdef.xml",
+      "sourceSha256": "8114d70a736c23fca96c2d4fd9f740e1337a7820711cb0874be5b5c6f1c77e0f",
+      "gitTag": "ArduSub-4.1.2",
+      "gitSha": "2dd0bb7d4c85ac48437f139d66df648fc0e1d4ae",
+      "legacySourceStamp": "Generated from git tag ArduSub-4.1.2 on 2024-10-28 13:21:43",
+      "parameters": 1662
+    },
+    {
+      "family": "Sub",
+      "version": "4.0.3",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Sub/stable-4.0.3/apm.pdef.xml",
+      "sourceSha256": "637c5417404c53216450ec8f3133da9a041cd0e3a7b5960c787bb9c0183a79c9",
+      "gitTag": "ArduSub-4.0.3",
+      "gitSha": "96882ed0aeeb822dd80575312b782fe47c352b25",
+      "legacySourceStamp": "Generated from git tag ArduSub-4.0.3 on 2024-10-28 13:21:42",
+      "parameters": 1307
+    },
+    {
+      "family": "Tracker",
+      "version": "4.7.3",
+      "sourceUrl": "https://firmware.ardupilot.org/AntennaTracker/stable-4.7.3/__METADATA__/apm.pdef.xml",
+      "sourceSha256": "374e831409bc76b5581604a1f01ac62f69c27500a5814b74e7bd3b74da873946",
+      "gitTag": "Tracker-4.7.3",
+      "gitSha": "d9c5097c3d8333435712ffed86bca8ce00c4bb46",
+      "parameters": 3753
+    },
+    {
+      "family": "Tracker",
+      "version": "4.6.3",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Tracker/stable-4.6.3/apm.pdef.xml",
+      "sourceSha256": "f0a1f63400e02974b715c7773ff255b3c722ed4f5d25af2e696072448e27a0d5",
+      "gitTag": "Tracker-4.6.3",
+      "gitSha": "3fc7011a7d3dc047cbb17d8bd98ee94577d144c6",
+      "parameters": 2746
+    },
+    {
+      "family": "Tracker",
+      "version": "4.5.7",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Tracker/stable-4.5.7/apm.pdef.xml",
+      "sourceSha256": "e72cf8ad649651157df06fe76cdb4d5b8feb92285d4801cb47714581d222f3d7",
+      "gitTag": "Tracker-4.5.7",
+      "gitSha": "a6c06e8b1d605afacb25c82fa5069b8990a372c8",
+      "legacySourceStamp": "Generated from git tag Tracker-4.5.7 on 2024-10-28 13:21:49",
+      "parameters": 2451
+    },
+    {
+      "family": "Copter",
+      "version": "3.1.5",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/ee63c88b553f3da71e41de9cee22ccad8f162a54",
+      "sourceSha256": "55b6e9b66776964989d724ba40cee4f1b25418b2e124bab204216fb4da301774",
+      "gitSha": "ee63c88b553f3da71e41de9cee22ccad8f162a54",
+      "parameters": 437,
+      "reconstruction": {
+        "tags": [
+          "ArduCopter-3.1.5"
+        ],
+        "boards": [],
+        "sourceArchiveSha256": "b637beba7b3be5b2e87e04d622669fb56ca736926685475057f0e0d56a13c515",
+        "vehicleGroup": "ArduCopter",
+        "vehicleArgument": "ArduCopter",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "uniqueKeys": 412
+      }
+    },
+    {
+      "family": "Copter",
+      "version": "3.2.1",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/36b405fb0b2b3ef77952e8c9f170dbcf1976cb30",
+      "sourceSha256": "b7472c2029e1b08841ef39af4ead15cdc8d4aaac0fdf560c8e9e651a13c3d962",
+      "gitSha": "36b405fb0b2b3ef77952e8c9f170dbcf1976cb30",
+      "parameters": 512,
+      "reconstruction": {
+        "tags": [],
+        "boards": [
+          {
+            "board": "apm1-heli",
+            "gitSha": "36b405fb0b2b3ef77952e8c9f170dbcf1976cb30",
+            "releaseUrl": "https://firmware.ardupilot.org/Copter/stable-3.2.1/apm1-heli/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/Copter/stable-3.2.1/apm1-heli/git-version.txt"
+          },
+          {
+            "board": "apm1-hexa",
+            "gitSha": "36b405fb0b2b3ef77952e8c9f170dbcf1976cb30",
+            "releaseUrl": "https://firmware.ardupilot.org/Copter/stable-3.2.1/apm1-hexa/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/Copter/stable-3.2.1/apm1-hexa/git-version.txt"
+          }
+        ],
+        "sourceArchiveSha256": "95254245bae7d227a841cda5a608e19c9c22da4e08a0c2bc821ec6414a2384de",
+        "vehicleGroup": "ArduCopter",
+        "vehicleArgument": "ArduCopter",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "uniqueKeys": 511
+      }
+    },
+    {
+      "family": "Copter",
+      "version": "3.4.6",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/e707341b730173483b8d100245b6406723128164",
+      "sourceSha256": "58f194d259514946b4b1e31882076949caa736456bbec4696c75390d48499171",
+      "gitSha": "e707341b730173483b8d100245b6406723128164",
+      "parameters": 752,
+      "reconstruction": {
+        "tags": [
+          "Copter-3.4.6"
+        ],
+        "boards": [
+          {
+            "board": "PX4-heli",
+            "gitSha": "e707341b730173483b8d100245b6406723128164",
+            "releaseUrl": "https://firmware.ardupilot.org/Copter/stable-3.4.6/PX4-heli/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/Copter/stable-3.4.6/PX4-heli/git-version.txt"
+          },
+          {
+            "board": "PX4-hexa",
+            "gitSha": "e707341b730173483b8d100245b6406723128164",
+            "releaseUrl": "https://firmware.ardupilot.org/Copter/stable-3.4.6/PX4-hexa/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/Copter/stable-3.4.6/PX4-hexa/git-version.txt"
+          }
+        ],
+        "sourceArchiveSha256": "7e50de706b12fc649da37f2ef0150ea2e38aea809b373cf5833f87bcce7ec967",
+        "vehicleGroup": "ArduCopter",
+        "vehicleArgument": "ArduCopter",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "uniqueKeys": 749
+      }
+    },
+    {
+      "family": "Copter",
+      "version": "3.5.7",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/b11c6af3e1e7c460010f5076352a0635e925b134",
+      "sourceSha256": "b2bf4efcc1ab70f96f5e09b2711bcd839370f2ad43ed84436ae0b91575783d6b",
+      "gitSha": "b11c6af3e1e7c460010f5076352a0635e925b134",
+      "parameters": 1020,
+      "reconstruction": {
+        "tags": [
+          "Copter-3.5.7"
+        ],
+        "boards": [],
+        "sourceArchiveSha256": "51ff9c7a8fc700da31ce208ea1a51eb334f14ed6a2526d3a83bf0b02291ade93",
+        "vehicleGroup": "ArduCopter",
+        "vehicleArgument": "ArduCopter",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "uniqueKeys": 999
+      }
+    },
+    {
+      "family": "Copter",
+      "version": "3.6.12",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/cb570c06ec522567e527e45c99d8c1078d25beaf",
+      "sourceSha256": "2566bba7f78b8bb2bab28705d5e401aae95c38bac39e733699b66f6e9b084955",
+      "gitSha": "cb570c06ec522567e527e45c99d8c1078d25beaf",
+      "parameters": 1480,
+      "reconstruction": {
+        "tags": [
+          "Copter-3.6.12"
+        ],
+        "boards": [
+          {
+            "board": "Pixhawk1",
+            "gitSha": "cb570c06ec522567e527e45c99d8c1078d25beaf",
+            "releaseUrl": "https://firmware.ardupilot.org/Copter/stable-3.6.12/Pixhawk1/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/Copter/stable-3.6.12/Pixhawk1/git-version.txt"
+          },
+          {
+            "board": "fmuv3",
+            "gitSha": "cb570c06ec522567e527e45c99d8c1078d25beaf",
+            "releaseUrl": "https://firmware.ardupilot.org/Copter/stable-3.6.12/fmuv3/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/Copter/stable-3.6.12/fmuv3/git-version.txt"
+          }
+        ],
+        "sourceArchiveSha256": "f5206538857fdc9eb7dc0489c66ba0b2f18b079b8b2a456f11fd3edf43cad07b",
+        "vehicleGroup": "ArduCopter",
+        "vehicleArgument": "ArduCopter",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "uniqueKeys": 1457
+      }
+    },
+    {
+      "family": "Copter",
+      "version": "4.0.8",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/f5f73769fe473f23d5f087f3296cb0d1e09b1622",
+      "sourceSha256": "a33d73b0a880b6ba97d9b345bcc338180f37176c0a566d0930a7b3a1a3cbfd0a",
+      "gitSha": "f5f73769fe473f23d5f087f3296cb0d1e09b1622",
+      "parameters": 2192,
+      "reconstruction": {
+        "tags": [],
+        "boards": [
+          {
+            "board": "CUAV-Nora-heli",
+            "gitSha": "f5f73769fe473f23d5f087f3296cb0d1e09b1622",
+            "releaseUrl": "https://firmware.ardupilot.org/Copter/stable-4.0.8/CUAV-Nora-heli/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/Copter/stable-4.0.8/CUAV-Nora-heli/git-version.txt"
+          },
+          {
+            "board": "CUAV-X7-heli",
+            "gitSha": "f5f73769fe473f23d5f087f3296cb0d1e09b1622",
+            "releaseUrl": "https://firmware.ardupilot.org/Copter/stable-4.0.8/CUAV-X7-heli/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/Copter/stable-4.0.8/CUAV-X7-heli/git-version.txt"
+          }
+        ],
+        "sourceArchiveSha256": "fb2ae9677c52382460b77c3b95559c04c583746be12f7c2bbad848687c07d52a",
+        "vehicleGroup": "ArduCopter",
+        "vehicleArgument": "ArduCopter",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 3.12",
+        "uniqueKeys": 2163
+      }
+    },
+    {
+      "family": "Plane",
+      "version": "3.0.3",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/8c5226a17a57bf10fa73373c8a2f4941a7df75f3",
+      "sourceSha256": "f331086e804f66a8059b2b3438e8969d102a8db98c9962998a5976dd14df3e46",
+      "gitSha": "8c5226a17a57bf10fa73373c8a2f4941a7df75f3",
+      "parameters": 411,
+      "reconstruction": {
+        "tags": [
+          "ArduPlane-3.0.3"
+        ],
+        "boards": [],
+        "sourceArchiveSha256": "7c6bee605de71edde920734666a715d396eb6dcd13d38a62a9337bcb47622354",
+        "vehicleGroup": "ArduPlane",
+        "vehicleArgument": "ArduPlane",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "uniqueKeys": 410
+      }
+    },
+    {
+      "family": "Plane",
+      "version": "3.1.0",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/e880de67edc83ea60f0e32b0dc83240f6a1e2efe",
+      "sourceSha256": "121505a71e64c1e5a948ce5552196cc3a934bb309f63a70d4f594e7d3eb59607",
+      "gitSha": "e880de67edc83ea60f0e32b0dc83240f6a1e2efe",
+      "parameters": 460,
+      "reconstruction": {
+        "tags": [
+          "ArduPlane-3.1.0"
+        ],
+        "boards": [],
+        "sourceArchiveSha256": "e63cb7629fac10f5fb5917a82f3e63c66f96f2820ad719361fce6ee981f18b66",
+        "vehicleGroup": "ArduPlane",
+        "vehicleArgument": "ArduPlane",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "uniqueKeys": 460
+      }
+    },
+    {
+      "family": "Plane",
+      "version": "3.2.2",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/7cd0ce6713525f5e3566b644c154a7f47bed4af3",
+      "sourceSha256": "ddef88f540564f2694fb010c8eeac7e6ac90bf66c4a26ff126676ce3ff18cd70",
+      "gitSha": "7cd0ce6713525f5e3566b644c154a7f47bed4af3",
+      "parameters": 528,
+      "reconstruction": {
+        "tags": [
+          "ArduPlane-3.2.2"
+        ],
+        "boards": [],
+        "sourceArchiveSha256": "210355181b451871d7e4bf49c5567e29096c7cca2174c22ab8d299aa1738c312",
+        "vehicleGroup": "ArduPlane",
+        "vehicleArgument": "ArduPlane",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "uniqueKeys": 528
+      }
+    },
+    {
+      "family": "Plane",
+      "version": "3.3.0",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/6be0932d82d21893738ea36b245f9109e1a09542",
+      "sourceSha256": "e28f0508b5e21ee185c23bcfae52099da78beb0af3766e8ec6a5267b2656ee93",
+      "gitSha": "6be0932d82d21893738ea36b245f9109e1a09542",
+      "parameters": 565,
+      "reconstruction": {
+        "tags": [
+          "ArduPlane-3.3.0"
+        ],
+        "boards": [],
+        "sourceArchiveSha256": "f808004282ccd1dcf491dbef6da7f1075e74a9b12ba82daa544750eaa1461698",
+        "vehicleGroup": "ArduPlane",
+        "vehicleArgument": "ArduPlane",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "uniqueKeys": 565
+      }
+    },
+    {
+      "family": "Plane",
+      "version": "3.5.3",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/b8461671034bac7950fbd5549a436a71a6481f59",
+      "sourceSha256": "3514f10048580882dd6599b8bb97951727ea883eebb01b932b8d0167bdfdeef0",
+      "gitSha": "b8461671034bac7950fbd5549a436a71a6481f59",
+      "parameters": 750,
+      "reconstruction": {
+        "tags": [
+          "ArduPlane-3.5.3"
+        ],
+        "boards": [],
+        "sourceArchiveSha256": "fcc120b1ff8a95fcab8545c5f2fd8b095d624ef9928801d56dfb87e505480091",
+        "vehicleGroup": "ArduPlane",
+        "vehicleArgument": "ArduPlane",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "uniqueKeys": 750
+      }
+    },
+    {
+      "family": "Plane",
+      "version": "3.6.0",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/f8e0e91cbd7dc1d585690d858cf2d65eee076923",
+      "sourceSha256": "19cf78e97dd74bb56890c6890b435884d8d114b948b672442297e4097e6f882b",
+      "gitSha": "f8e0e91cbd7dc1d585690d858cf2d65eee076923",
+      "parameters": 799,
+      "reconstruction": {
+        "tags": [
+          "ArduPlane-3.6.0"
+        ],
+        "boards": [],
+        "sourceArchiveSha256": "bc2103c92d3f687e4a4ffac9866b87549de0a9c574ebb349556c10943dfa9dcd",
+        "vehicleGroup": "ArduPlane",
+        "vehicleArgument": "ArduPlane",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "uniqueKeys": 799
+      }
+    },
+    {
+      "family": "Plane",
+      "version": "3.7.1",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/22b5c4155c2cbcf7ae528942c21d16ab73dbae18",
+      "sourceSha256": "e281271029397391a5081a26e0f0cd16855a4e4d598e184976e059d4a3ee0227",
+      "gitSha": "22b5c4155c2cbcf7ae528942c21d16ab73dbae18",
+      "parameters": 848,
+      "reconstruction": {
+        "tags": [
+          "ArduPlane-3.7.1"
+        ],
+        "boards": [],
+        "sourceArchiveSha256": "60525f6a3b3a39fd54d802db7041ed445d85a93732199867d1fcf05d86a9813c",
+        "vehicleGroup": "ArduPlane",
+        "vehicleArgument": "ArduPlane",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "uniqueKeys": 848
+      }
+    },
+    {
+      "family": "Plane",
+      "version": "3.8.5",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/7dc5e040e1770941f573469f92fef215c9ed6fb2",
+      "sourceSha256": "c30e0093f58ead0e5a9bd4d036bced22f8177b0e32614b0ec874f5f8060c5746",
+      "gitSha": "7dc5e040e1770941f573469f92fef215c9ed6fb2",
+      "parameters": 1137,
+      "reconstruction": {
+        "tags": [
+          "ArduPlane-3.8.5"
+        ],
+        "boards": [],
+        "sourceArchiveSha256": "dd160b0c3e55a48da63d2728f206664c9cfdba00c4ddef4e5a96c31dd5d6d682",
+        "vehicleGroup": "ArduPlane",
+        "vehicleArgument": "ArduPlane",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "uniqueKeys": 1137
+      }
+    },
+    {
+      "family": "Plane",
+      "version": "3.9.11",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/a23329b223ae05f27d95a2416fabbbf48761fab5",
+      "sourceSha256": "a7a7afa86e1b89a9ce66e0863e5cf82bbaa7398871bee08312b355d2d8513a29",
+      "gitSha": "a23329b223ae05f27d95a2416fabbbf48761fab5",
+      "parameters": 1600,
+      "reconstruction": {
+        "tags": [
+          "ArduPlane-3.9.11"
+        ],
+        "boards": [
+          {
+            "board": "Pixhawk1",
+            "gitSha": "a23329b223ae05f27d95a2416fabbbf48761fab5",
+            "releaseUrl": "https://firmware.ardupilot.org/Plane/stable-3.9.11/Pixhawk1/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/Plane/stable-3.9.11/Pixhawk1/git-version.txt"
+          },
+          {
+            "board": "fmuv3",
+            "gitSha": "a23329b223ae05f27d95a2416fabbbf48761fab5",
+            "releaseUrl": "https://firmware.ardupilot.org/Plane/stable-3.9.11/fmuv3/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/Plane/stable-3.9.11/fmuv3/git-version.txt"
+          }
+        ],
+        "sourceArchiveSha256": "c8ef26663150b85dfcec79031b577e67ba50511fa60d93a401f32753483baf92",
+        "vehicleGroup": "ArduPlane",
+        "vehicleArgument": "ArduPlane",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "uniqueKeys": 1600
+      }
+    },
+    {
+      "family": "Plane",
+      "version": "4.0.9",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/a632c813bcee309bcf80ddf65bf097b738e349c0",
+      "sourceSha256": "e349e19261d99ffe59edc12604aa0cc155921d4c3bf506000ad4d5f2095ef6f8",
+      "gitSha": "a632c813bcee309bcf80ddf65bf097b738e349c0",
+      "parameters": 2201,
+      "reconstruction": {
+        "tags": [
+          "ArduPlane-4.0.9"
+        ],
+        "boards": [
+          {
+            "board": "CubeOrange",
+            "gitSha": "a632c813bcee309bcf80ddf65bf097b738e349c0",
+            "releaseUrl": "https://firmware.ardupilot.org/Plane/stable-4.0.9/CubeOrange/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/Plane/stable-4.0.9/CubeOrange/git-version.txt"
+          },
+          {
+            "board": "Pixhawk1",
+            "gitSha": "a632c813bcee309bcf80ddf65bf097b738e349c0",
+            "releaseUrl": "https://firmware.ardupilot.org/Plane/stable-4.0.9/Pixhawk1/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/Plane/stable-4.0.9/Pixhawk1/git-version.txt"
+          }
+        ],
+        "sourceArchiveSha256": "1c75edf537ffa82b15b4f51acdfe4c62269bd851649da732d736b1a2aced7086",
+        "vehicleGroup": "ArduPlane",
+        "vehicleArgument": "ArduPlane",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 3.12",
+        "uniqueKeys": 2201
+      }
+    },
+    {
+      "family": "Plane",
+      "version": "4.2.3",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/55685c43ac88a54273ee6ab518bfe4a8dcf626df",
+      "sourceSha256": "924f0ce1e65e6381db9be124b4dcbecc5dd52bdc7344e498c382f522d34ff8ad",
+      "gitSha": "55685c43ac88a54273ee6ab518bfe4a8dcf626df",
+      "parameters": 3055,
+      "reconstruction": {
+        "tags": [],
+        "boards": [
+          {
+            "board": "CubeOrange",
+            "gitSha": "55685c43ac88a54273ee6ab518bfe4a8dcf626df",
+            "releaseUrl": "https://firmware.ardupilot.org/Plane/stable-4.2.3/CubeOrange/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/Plane/stable-4.2.3/CubeOrange/git-version.txt"
+          },
+          {
+            "board": "Pixhawk1",
+            "gitSha": "55685c43ac88a54273ee6ab518bfe4a8dcf626df",
+            "releaseUrl": "https://firmware.ardupilot.org/Plane/stable-4.2.3/Pixhawk1/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/Plane/stable-4.2.3/Pixhawk1/git-version.txt"
+          }
+        ],
+        "sourceArchiveSha256": "7d94b18d79e9d5da2ee5c64b4de17c112c52cb2e9bdfeacd48c8a16b5f8abd0e",
+        "vehicleGroup": "ArduPlane",
+        "vehicleArgument": "ArduPlane",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 3.12",
+        "uniqueKeys": 3055
+      }
+    },
+    {
+      "family": "Rover",
+      "version": "3.2.3",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/261f998fe08713b40353ed6974d00e038a2db30b",
+      "sourceSha256": "fd26d3c8da5ca9a630114b4e9c5946dd9f85a10a26fcf59f86c54d6e6645aa5c",
+      "gitSha": "261f998fe08713b40353ed6974d00e038a2db30b",
+      "parameters": 811,
+      "reconstruction": {
+        "tags": [
+          "Rover-3.2.3"
+        ],
+        "boards": [],
+        "sourceArchiveSha256": "5c9e5b8f2ad9a77e9bf19f8115dbc2a13709eab046a3b5c256cce58126d7b0ed",
+        "vehicleGroup": "APMrover2",
+        "vehicleArgument": "APMrover2",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "uniqueKeys": 811
+      }
+    },
+    {
+      "family": "Rover",
+      "version": "3.3.0",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/2e0a474a00043b6cf6d72f0edc3e1aac51e9d1e2",
+      "sourceSha256": "9eeeb9f3b665b4f784502e936afedf5817f834b2fa923672df25ee7128410f5f",
+      "gitSha": "2e0a474a00043b6cf6d72f0edc3e1aac51e9d1e2",
+      "parameters": 900,
+      "reconstruction": {
+        "tags": [
+          "Rover-3.3.0"
+        ],
+        "boards": [],
+        "sourceArchiveSha256": "ceff35f4ed0c5d14f332d53009136b22714eb803fb066ac6cb7fb7499161825e",
+        "vehicleGroup": "APMrover2",
+        "vehicleArgument": "APMrover2",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "uniqueKeys": 900
+      }
+    },
+    {
+      "family": "Rover",
+      "version": "3.4.2",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/318a941d15c9d5e4a76b73541eac15cd0f3d50f9",
+      "sourceSha256": "545f87317f8224059f6abafec4ffe749259d7bf0984352c1301f2dd75abd502c",
+      "gitSha": "318a941d15c9d5e4a76b73541eac15cd0f3d50f9",
+      "parameters": 937,
+      "reconstruction": {
+        "tags": [
+          "Rover-3.4.2"
+        ],
+        "boards": [
+          {
+            "board": "fmuv3",
+            "gitSha": "318a941d15c9d5e4a76b73541eac15cd0f3d50f9",
+            "releaseUrl": "https://firmware.ardupilot.org/Rover/stable-3.4.2/fmuv3/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/Rover/stable-3.4.2/fmuv3/git-version.txt"
+          },
+          {
+            "board": "fmuv2",
+            "gitSha": "318a941d15c9d5e4a76b73541eac15cd0f3d50f9",
+            "releaseUrl": "https://firmware.ardupilot.org/Rover/stable-3.4.2/fmuv2/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/Rover/stable-3.4.2/fmuv2/git-version.txt"
+          }
+        ],
+        "sourceArchiveSha256": "f3b07e120abaf5145b2263c7dfc5ceddc0d6b87c1b4e70de31db9622e12f9390",
+        "vehicleGroup": "APMrover2",
+        "vehicleArgument": "APMrover2",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "uniqueKeys": 937
+      }
+    },
+    {
+      "family": "Rover",
+      "version": "3.5.2",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/16a1b5fc413610cd7adc73cc12df5b378b0d9e93",
+      "sourceSha256": "580f97d0d2e5eca7c108582c7cb269a61b1f65d83eb6e9b4bfe64880184d9ad6",
+      "gitSha": "16a1b5fc413610cd7adc73cc12df5b378b0d9e93",
+      "parameters": 1631,
+      "reconstruction": {
+        "tags": [
+          "Rover-3.5.2"
+        ],
+        "boards": [
+          {
+            "board": "Pixhawk1",
+            "gitSha": "16a1b5fc413610cd7adc73cc12df5b378b0d9e93",
+            "releaseUrl": "https://firmware.ardupilot.org/Rover/stable-3.5.2/Pixhawk1/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/Rover/stable-3.5.2/Pixhawk1/git-version.txt"
+          },
+          {
+            "board": "fmuv3",
+            "gitSha": "16a1b5fc413610cd7adc73cc12df5b378b0d9e93",
+            "releaseUrl": "https://firmware.ardupilot.org/Rover/stable-3.5.2/fmuv3/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/Rover/stable-3.5.2/fmuv3/git-version.txt"
+          }
+        ],
+        "sourceArchiveSha256": "c7ae93f9761f0eb8d021272ae0d4d6f5b579a5201164ceb62194e7d3a3b33215",
+        "vehicleGroup": "APMrover2",
+        "vehicleArgument": "APMrover2",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 3.12",
+        "uniqueKeys": 1631
+      }
+    },
+    {
+      "family": "Rover",
+      "version": "4.0.0",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/0e52bafa531940033a92d49a77160086742f8edc",
+      "sourceSha256": "bba0dee7f5306213c246920c9895b56c641611288215d46a0aa7fcfaf1f683df",
+      "gitSha": "0e52bafa531940033a92d49a77160086742f8edc",
+      "parameters": 1955,
+      "reconstruction": {
+        "tags": [
+          "Rover-4.0.0"
+        ],
+        "boards": [
+          {
+            "board": "CubeOrange",
+            "gitSha": "0e52bafa531940033a92d49a77160086742f8edc",
+            "releaseUrl": "https://firmware.ardupilot.org/Rover/stable-4.0.0/CubeOrange/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/Rover/stable-4.0.0/CubeOrange/git-version.txt"
+          },
+          {
+            "board": "Pixhawk1",
+            "gitSha": "0e52bafa531940033a92d49a77160086742f8edc",
+            "releaseUrl": "https://firmware.ardupilot.org/Rover/stable-4.0.0/Pixhawk1/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/Rover/stable-4.0.0/Pixhawk1/git-version.txt"
+          }
+        ],
+        "sourceArchiveSha256": "d4c294918312c5477efc61a3289e88a40e91b05b1ae6b2967318fb824771dae4",
+        "vehicleGroup": "APMrover2",
+        "vehicleArgument": "APMrover2",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 3.12",
+        "uniqueKeys": 1955
+      }
+    },
+    {
+      "family": "Sub",
+      "version": "3.5.4",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/05fed49b8ee1db3c6bca924e0b334b2e0ece980d",
+      "sourceSha256": "77a339d1326e9e9fede152970181f1f589a1fe94417e5c789b6c3f22f7cbc84e",
+      "gitSha": "05fed49b8ee1db3c6bca924e0b334b2e0ece980d",
+      "parameters": 863,
+      "reconstruction": {
+        "tags": [
+          "ArduSub-3.5.4"
+        ],
+        "boards": [
+          {
+            "board": "navio2",
+            "gitSha": "05fed49b8ee1db3c6bca924e0b334b2e0ece980d",
+            "releaseUrl": "https://firmware.ardupilot.org/Sub/stable-3.5.4/navio2/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/Sub/stable-3.5.4/navio2/git-version.txt"
+          }
+        ],
+        "sourceArchiveSha256": "b34d15503f86c53a49688bc4472f54494068c277f9ce08ef9dfb09c95e8dd9b7",
+        "vehicleGroup": "ArduSub",
+        "vehicleArgument": "ArduSub",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "uniqueKeys": 863
+      }
+    },
+    {
+      "family": "Tracker",
+      "version": "0.7.2",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/705d3d567abfe8d86cbc5f3120bc6b09b879476f",
+      "sourceSha256": "63b6ca1455562d6e4ddf83e2bead5aebe71bd20dc627bdaa8a712e59fb1df084",
+      "gitSha": "705d3d567abfe8d86cbc5f3120bc6b09b879476f",
+      "parameters": 178,
+      "reconstruction": {
+        "tags": [],
+        "boards": [
+          {
+            "board": "apm2",
+            "gitSha": "705d3d567abfe8d86cbc5f3120bc6b09b879476f",
+            "releaseUrl": "https://firmware.ardupilot.org/AntennaTracker/stable-0.7.2/apm2/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/AntennaTracker/stable-0.7.2/apm2/git-version.txt"
+          }
+        ],
+        "sourceArchiveSha256": "bef44fa0cd4694faa3d6788dff06233d94e3f6039c1d13541dcf21643965c1c4",
+        "vehicleGroup": "AntennaTracker",
+        "vehicleArgument": "AntennaTracker",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "uniqueKeys": 178
+      }
+    },
+    {
+      "family": "Tracker",
+      "version": "1.0.0",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/cdf3ba839b38956da8cc8bc0639977a36432aefd",
+      "sourceSha256": "1ce33e8ee353f7726292c8429ac350c0a4fad786f07ce2ff579de7fd0d9d310f",
+      "gitSha": "cdf3ba839b38956da8cc8bc0639977a36432aefd",
+      "parameters": 230,
+      "reconstruction": {
+        "tags": [],
+        "boards": [
+          {
+            "board": "navio2",
+            "gitSha": "cdf3ba839b38956da8cc8bc0639977a36432aefd",
+            "releaseUrl": "https://firmware.ardupilot.org/AntennaTracker/stable-1.0.0/navio2/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/AntennaTracker/stable-1.0.0/navio2/git-version.txt"
+          }
+        ],
+        "sourceArchiveSha256": "752bb5c35960d9f71b3bbd1fec6e5a946391dc1385690c315b51c21a0e0f81a8",
+        "vehicleGroup": "AntennaTracker",
+        "vehicleArgument": "AntennaTracker",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "uniqueKeys": 230
+      }
+    },
+    {
+      "family": "Tracker",
+      "version": "1.1.0",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/e22170628d5a03a18c0445c5af2d3f3688c37ed4",
+      "sourceSha256": "9d57dc6207650d97a13a223806d300444a310aaa5c80025e70dc7c34e28779d7",
+      "gitSha": "e22170628d5a03a18c0445c5af2d3f3688c37ed4",
+      "parameters": 551,
+      "reconstruction": {
+        "tags": [
+          "AntennaTracker-1.1.0"
+        ],
+        "boards": [
+          {
+            "board": "CubeOrange",
+            "gitSha": "e22170628d5a03a18c0445c5af2d3f3688c37ed4",
+            "releaseUrl": "https://firmware.ardupilot.org/AntennaTracker/stable-1.1.0/CubeOrange/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/AntennaTracker/stable-1.1.0/CubeOrange/git-version.txt"
+          },
+          {
+            "board": "Pixhawk1",
+            "gitSha": "e22170628d5a03a18c0445c5af2d3f3688c37ed4",
+            "releaseUrl": "https://firmware.ardupilot.org/AntennaTracker/stable-1.1.0/Pixhawk1/firmware-version.txt",
+            "commitUrl": "https://firmware.ardupilot.org/AntennaTracker/stable-1.1.0/Pixhawk1/git-version.txt"
+          }
+        ],
+        "sourceArchiveSha256": "535208f4a3e565f0fe1200b8a3a3124525e31793241dba81f9a2189bf31fda59",
+        "vehicleGroup": "AntennaTracker",
+        "vehicleArgument": "AntennaTracker",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 3.12",
+        "uniqueKeys": 551
+      }
+    },
+    {
+      "family": "Copter",
+      "version": "2.7.3",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/af2502c7393ef9946716c1451b30ecece47922ee",
+      "sourceSha256": "ae9981e36433f890244cbd6739bacbcd1ee96fa8da82f18f39b65362aa878bbe",
+      "gitSha": "af2502c7393ef9946716c1451b30ecece47922ee",
+      "parameters": 117,
+      "reconstruction": {
+        "tags": [
+          "ArduCopter-2.7.3"
+        ],
+        "boards": [],
+        "sourceArchiveSha256": "0e453b2c2a396971ad176ab5faa03217c3ba7d6bf20463dba80d5763baadeb11",
+        "vehicleGroup": "ArduCopter",
+        "vehicleArgument": "ArduCopter",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "adapter": {
+          "method": "wiki-era-in-memory-fields",
+          "scope": "ArduCopter Parameters.pde and referenced libraries",
+          "rawFieldsVerified": true,
+          "sourceTagObject": "f8a75f7ae28451ddbfb238a787943aa5ba495c75",
+          "normalizedPaths": "archive-relative"
+        },
+        "uniqueKeys": 117
+      }
+    },
+    {
+      "family": "Copter",
+      "version": "2.8.1",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/55ff88a35ed8e625088cc48981c74f3fdf7857bc",
+      "sourceSha256": "4dea841d4db4a51186f4c10acf68732964e5227ea26ecf0b344c31c0c4fadb49",
+      "gitSha": "55ff88a35ed8e625088cc48981c74f3fdf7857bc",
+      "parameters": 124,
+      "reconstruction": {
+        "tags": [
+          "ArduCopter-2.8.1"
+        ],
+        "boards": [],
+        "sourceArchiveSha256": "f2466866110da1d4012bd83d7fe465333035a54352fc547389122ce1a3e8a5a9",
+        "vehicleGroup": "ArduCopter",
+        "vehicleArgument": "ArduCopter",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "adapter": {
+          "method": "wiki-era-in-memory-fields",
+          "scope": "ArduCopter Parameters.pde and referenced libraries",
+          "rawFieldsVerified": true,
+          "sourceTagObject": "d84a5c29dfc804605384175d567859844a6f7480",
+          "normalizedPaths": "archive-relative"
+        },
+        "uniqueKeys": 124
+      }
+    },
+    {
+      "family": "Copter",
+      "version": "2.9.1",
+      "sourceKind": "reconstructed",
+      "sourceUrl": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/4c40b44563ff64f5918e7339ff3c081d723bdb90",
+      "sourceSha256": "158e181bea35aa90508e94cc6e011c4f3f18e0a7f568b0760df897ac1b7d8d52",
+      "gitSha": "4c40b44563ff64f5918e7339ff3c081d723bdb90",
+      "parameters": 173,
+      "reconstruction": {
+        "tags": [
+          "ArduCopter-2.9.1"
+        ],
+        "boards": [],
+        "sourceArchiveSha256": "1645147663e811016922d9ef04effcef86fb02c12d1e078f50b182d07ed87155",
+        "vehicleGroup": "ArduCopter",
+        "vehicleArgument": "ArduCopter",
+        "generator": "Tools/autotest/param_metadata/param_parse.py",
+        "interpreter": "Python 2.7.18",
+        "adapter": {
+          "method": "wiki-era-in-memory-fields",
+          "scope": "ArduCopter Parameters.pde and referenced libraries",
+          "rawFieldsVerified": true,
+          "sourceTagObject": "197dde976b97a08559794898110dee1e69b9488f",
+          "normalizedPaths": "archive-relative"
+        },
+        "uniqueKeys": 173
+      }
+    },
+    {
+      "family": "Rover",
+      "version": "4.7.2",
+      "sourceUrl": "https://firmware.ardupilot.org/Rover/stable-4.7.2/__METADATA__/apm.pdef.xml",
+      "sourceSha256": "92e9b6bf663ce0397cdb3fcf7a21588bb6ebbd4d61258f58d52ec12002501ab3",
+      "gitTag": "Rover-4.7.2",
+      "gitSha": "fb773567896014da007bca58358704d4a0d8516f",
+      "parameters": 5634
+    },
+    {
+      "family": "Sub",
+      "version": "4.7.2",
+      "sourceUrl": "https://firmware.ardupilot.org/Sub/stable-4.7.2/__METADATA__/apm.pdef.xml",
+      "sourceSha256": "208a9d39de71985556f3fd37b6f69f7f145b484d281cba6c2249a97cd0f02926",
+      "gitTag": "Sub-4.7.2",
+      "gitSha": "fb773567896014da007bca58358704d4a0d8516f",
+      "parameters": 5569
+    },
+    {
+      "family": "Tracker",
+      "version": "4.7.2",
+      "sourceUrl": "https://firmware.ardupilot.org/AntennaTracker/stable-4.7.2/__METADATA__/apm.pdef.xml",
+      "sourceSha256": "98213dc4c796176399eeb3b860cd55bb9952ad094d4ec04125773694554492a3",
+      "gitTag": "Tracker-4.7.2",
+      "gitSha": "fb773567896014da007bca58358704d4a0d8516f",
+      "parameters": 3753
+    },
+    {
+      "family": "Copter",
+      "version": "4.7.2",
+      "sourceUrl": "https://firmware.ardupilot.org/Copter/stable-4.7.2/__METADATA__/apm.pdef.xml",
+      "sourceSha256": "cb13113bf8388ae5785ae5f92900883bbf19b07001a81e4666dcfa34d398bd96",
+      "gitTag": "Copter-4.7.2",
+      "gitSha": "fb773567896014da007bca58358704d4a0d8516f",
+      "parameters": 5932
+    },
+    {
+      "family": "Plane",
+      "version": "4.7.2",
+      "sourceUrl": "https://firmware.ardupilot.org/Plane/stable-4.7.2/__METADATA__/apm.pdef.xml",
+      "sourceSha256": "ff6df837f3eded909200c0b313f314f91baa08bd8de68e39715a392bec37bb3c",
+      "gitTag": "Plane-4.7.2",
+      "gitSha": "fb773567896014da007bca58358704d4a0d8516f",
+      "parameters": 5921
+    },
+    {
+      "family": "Copter",
+      "version": "4.5.6",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.5.6/apm.pdef.xml",
+      "sourceSha256": "1a72140786371bb759676b12c80a2ea15aa448d38bc629201b1d7e9fa0081e3d",
+      "gitTag": "Copter-4.5.6",
+      "gitSha": "7ce11b4194f6c6b77d8e1f2bd5f14c0466d5e696",
+      "parameters": 4480,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.5.6 on 2025-05-26 19:05:39"
+    },
+    {
+      "family": "Plane",
+      "version": "4.5.6",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.5.6/apm.pdef.xml",
+      "sourceSha256": "7aeae5ba5025b08aabe5166007438fe276af869c180184fb17a25061168d9e20",
+      "gitTag": "Plane-4.5.6",
+      "gitSha": "bbf0b066e4baa04b5a746f22de642a25905cd52d",
+      "parameters": 4495,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.5.6 on 2024-10-28 13:21:28"
+    },
+    {
+      "family": "Rover",
+      "version": "4.5.6",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.5.6/apm.pdef.xml",
+      "sourceSha256": "c45eb0d4869a0b2e86ca2fdd032c653319900f058aba8bf77a1bdff3f3d4ba6b",
+      "gitTag": "Rover-4.5.6",
+      "gitSha": "c61efecb0460e3e56c8f298517b0a3f7903e9a7e",
+      "parameters": 4219,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Rover-4.5.6 on 2024-10-28 13:21:38"
+    },
+    {
+      "family": "Tracker",
+      "version": "4.5.6",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Tracker/stable-4.5.6/apm.pdef.xml",
+      "sourceSha256": "4d2bc0a5303e75da61f497a32543052a44ca4ad96cfdff30a9f26b563d38b542",
+      "gitTag": "Tracker-4.5.6",
+      "gitSha": "eade8be796f7601dd8f128c2a75585ec80bad3be",
+      "parameters": 2455,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Tracker-4.5.6 on 2024-10-28 13:21:48"
+    },
+    {
+      "family": "Copter",
+      "version": "4.7.0",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.7.0/apm.pdef.xml",
+      "sourceSha256": "d0b75b4e081cfb13f1f109222834347104073c11a8c0cc372a5b4e981d1d4107",
+      "gitTag": "Copter-4.7.0",
+      "gitSha": "1511f27194f1dcc3728270883047bdf022b3fd53",
+      "parameters": 5918,
+      "retrievedUtc": "2026-12-02"
+    },
+    {
+      "family": "Plane",
+      "version": "4.7.0",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.7.0/apm.pdef.xml",
+      "sourceSha256": "c62e6f378cd65494af8f0120d97ad96557e9ab1baedebf1643ba60d94cb00299",
+      "gitTag": "Plane-4.7.0",
+      "gitSha": "1511f27194f1dcc3728270883047bdf022b3fd53",
+      "parameters": 5908,
+      "retrievedUtc": "2026-12-02"
+    },
+    {
+      "family": "Rover",
+      "version": "4.7.0",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.7.0/apm.pdef.xml",
+      "sourceSha256": "93ecbe3a9ed2e211db773b40f599e8aebedbd214ac51aa3e7be5050a40442bd3",
+      "gitTag": "Rover-4.7.0",
+      "gitSha": "1511f27194f1dcc3728270883047bdf022b3fd53",
+      "parameters": 5621,
+      "retrievedUtc": "2026-12-02"
+    },
+    {
+      "family": "Sub",
+      "version": "4.7.0",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Sub/stable-4.7.0/apm.pdef.xml",
+      "sourceSha256": "79209e9bdf688c2dd08b1554822d64cff34711c815c7c2040b41ab154cb58216",
+      "gitTag": "Sub-4.7.0",
+      "gitSha": "1511f27194f1dcc3728270883047bdf022b3fd53",
+      "parameters": 5562,
+      "retrievedUtc": "2026-12-02"
+    },
+    {
+      "family": "Tracker",
+      "version": "4.7.0",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Tracker/stable-4.7.0/apm.pdef.xml",
+      "sourceSha256": "5342ba87f3c5e6b57030f74e59544ff334e3d2a3b1bcf804ab5211c4ea3460b8",
+      "gitTag": "Tracker-4.7.0",
+      "gitSha": "1511f27194f1dcc3728270883047bdf022b3fd53",
+      "parameters": 3746,
+      "retrievedUtc": "2026-12-02"
+    },
+    {
+      "family": "Copter",
+      "version": "4.5.0",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.5.0/apm.pdef.xml",
+      "sourceSha256": "5c52b8cf0964c3baf8927a12fbc318b8946b81e3c96aa4d2e85d34c80bfcb6e8",
+      "gitTag": "Copter-4.5.0",
+      "gitSha": "53ad2c2a2c7e7ae220cd140013510459c4c2e6a4",
+      "parameters": 4405,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.5.0 on 2025-05-26 19:05:37"
+    },
+    {
+      "family": "Copter",
+      "version": "4.5.1",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.5.1/apm.pdef.xml",
+      "sourceSha256": "8a08b3b9e730343f90db529cf0b24a27d84a9bac17d40b78449678031fa074bb",
+      "gitTag": "Copter-4.5.1",
+      "gitSha": "71a2f169b7c5a99c15ccc4f8985b3e4d641913a1",
+      "parameters": 4410,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.5.1 on 2025-05-26 19:05:37"
+    },
+    {
+      "family": "Copter",
+      "version": "4.5.2",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.5.2/apm.pdef.xml",
+      "sourceSha256": "20612ccc579d10bd4a960e08a9baa4a3e3588a957fdc4b4a53b8f73f145658ab",
+      "gitTag": "Copter-4.5.2",
+      "gitSha": "291be84828041815142e31374de15ba5bcf1bba0",
+      "parameters": 4413,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.5.2 on 2025-05-26 19:05:38"
+    },
+    {
+      "family": "Copter",
+      "version": "4.5.3",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.5.3/apm.pdef.xml",
+      "sourceSha256": "adba70155ea37007b290d587fc3a5d22b862dd6f46834f1ceed4ae47de44e3d8",
+      "gitTag": "Copter-4.5.3",
+      "gitSha": "ee14ff3822161368ec403700bf96d02b84def06c",
+      "parameters": 4414,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.5.3 on 2025-05-26 19:05:38"
+    },
+    {
+      "family": "Copter",
+      "version": "4.5.4",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.5.4/apm.pdef.xml",
+      "sourceSha256": "f6e6097d109cdaf83d4b0d50f2bb9a542de0a9e4466d7b92d39c8b51a34a7732",
+      "gitTag": "Copter-4.5.4",
+      "gitSha": "fd1bcc6182bf7527643ca1a4648c3b68ca016ce4",
+      "parameters": 4414,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.5.4 on 2025-05-26 19:05:38"
+    },
+    {
+      "family": "Copter",
+      "version": "4.5.5",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.5.5/apm.pdef.xml",
+      "sourceSha256": "647e8aec3b3c86141c0e3147c5e5f2ce424064974a5bf02ac8f1788b7afea128",
+      "gitTag": "Copter-4.5.5",
+      "gitSha": "142aece2da56146d94dcad0f6b539af6960538f6",
+      "parameters": 4480,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.5.5 on 2025-05-26 19:05:39"
+    },
+    {
+      "family": "Plane",
+      "version": "4.5.0",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.5.0/apm.pdef.xml",
+      "sourceSha256": "df8d8bf95199d463e3ded18585b66925c9562fb146f65f98b03713aff1bb7918",
+      "gitTag": "Plane-4.5.0",
+      "gitSha": "233f344a37e177343f372bec31cb2cc5890a26ee",
+      "parameters": 4421,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.5.0 on 2024-10-28 13:21:26"
+    },
+    {
+      "family": "Plane",
+      "version": "4.5.1",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.5.1/apm.pdef.xml",
+      "sourceSha256": "58916a8feaabd52d9936247c17ecd901ee9dc1195b42aa7a1ae790b838c87a3d",
+      "gitTag": "Plane-4.5.1",
+      "gitSha": "91d4ca6315693fd5fb9fd985ed985c22e888fbad",
+      "parameters": 4426,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.5.1 on 2024-10-28 13:21:26"
+    },
+    {
+      "family": "Plane",
+      "version": "4.5.2",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.5.2/apm.pdef.xml",
+      "sourceSha256": "b77f437eb1e7f93d1da89db5e7bfb644ac7b520088acec003c48bb0891145bc3",
+      "gitTag": "Plane-4.5.2",
+      "gitSha": "4327a381d033819b6483e7476bb332d6821ebd30",
+      "parameters": 4429,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.5.2 on 2024-10-28 13:21:27"
+    },
+    {
+      "family": "Plane",
+      "version": "4.5.3",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.5.3/apm.pdef.xml",
+      "sourceSha256": "7c7acc7c00c9d27d7f5b276786218c8179a6380630ea6ffa4365f10825388ff1",
+      "gitTag": "Plane-4.5.3",
+      "gitSha": "6cedbcb0e5fc14a99742a50a37117ac537be4fe8",
+      "parameters": 4429,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.5.3 on 2024-10-28 13:21:27"
+    },
+    {
+      "family": "Plane",
+      "version": "4.5.4",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.5.4/apm.pdef.xml",
+      "sourceSha256": "05e899324c5e5e378bbd305b774cbfff4d11227b15339aae20afdb89b599af3f",
+      "gitTag": "Plane-4.5.4",
+      "gitSha": "e8f937aad532b19e5dfed1d55fa7c85b238bca9a",
+      "parameters": 4429,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.5.4 on 2024-10-28 13:21:27"
+    },
+    {
+      "family": "Plane",
+      "version": "4.5.5",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.5.5/apm.pdef.xml",
+      "sourceSha256": "a23c7eb414eaa644f746682b964909b2ffb73f2eeffd04595737cd4df77b7ebf",
+      "gitTag": "Plane-4.5.5",
+      "gitSha": "d6ebfc21844e2bc0ab28c8c688b8dae94abccf5a",
+      "parameters": 4495,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.5.5 on 2024-10-28 13:21:28"
+    },
+    {
+      "family": "Rover",
+      "version": "4.5.0",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.5.0/apm.pdef.xml",
+      "sourceSha256": "c839812ab9db97df1809b479249f155fc350e876455c746bbdc364f6e034273b",
+      "gitTag": "Rover-4.5.0",
+      "gitSha": "53ad2c2a2c7e7ae220cd140013510459c4c2e6a4",
+      "parameters": 4144,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Rover-4.5.0 on 2024-10-28 13:21:35"
+    },
+    {
+      "family": "Rover",
+      "version": "4.5.1",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.5.1/apm.pdef.xml",
+      "sourceSha256": "c214ca519b1a2ca0469aa61bb1dc1ade8555b5eedc496459e3bc98ee96fa3827",
+      "gitTag": "Rover-4.5.1",
+      "gitSha": "71a2f169b7c5a99c15ccc4f8985b3e4d641913a1",
+      "parameters": 4149,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Rover-4.5.1 on 2024-10-28 13:21:36"
+    },
+    {
+      "family": "Rover",
+      "version": "4.5.2",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.5.2/apm.pdef.xml",
+      "sourceSha256": "6809040e806632e1546a5c5526528ebceb1886d58ccc6e19ea2c71713e97646f",
+      "gitTag": "Rover-4.5.2",
+      "gitSha": "291be84828041815142e31374de15ba5bcf1bba0",
+      "parameters": 4152,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Rover-4.5.2 on 2024-10-28 13:21:36"
+    },
+    {
+      "family": "Rover",
+      "version": "4.5.3",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.5.3/apm.pdef.xml",
+      "sourceSha256": "8e7f7395add151ca634fa6f2363247e1b9d04e0763acf1e03692c2895e4650f3",
+      "gitTag": "Rover-4.5.3",
+      "gitSha": "548b0b2c3260cd0cff42e2093537066431a3620b",
+      "parameters": 4153,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Rover-4.5.3 on 2024-10-28 13:21:37"
+    },
+    {
+      "family": "Rover",
+      "version": "4.5.4",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.5.4/apm.pdef.xml",
+      "sourceSha256": "c756404e076c30cee815ad16505de4f5360f0a983f712fe3b27e797724d882b6",
+      "gitTag": "Rover-4.5.4",
+      "gitSha": "fe4831dd2ecdf9c68769c629566bf9833ec55f54",
+      "parameters": 4153,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Rover-4.5.4 on 2024-10-28 13:21:37"
+    },
+    {
+      "family": "Rover",
+      "version": "4.5.5",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.5.5/apm.pdef.xml",
+      "sourceSha256": "ea0230698c560ec661a2b567f31e0b941d663ac30439dc39505c212748874568",
+      "gitTag": "Rover-4.5.5",
+      "gitSha": "9064e22695992593b12e71a2b2ad25faba2f7277",
+      "parameters": 4219,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Rover-4.5.5 on 2024-10-28 13:21:37"
+    },
+    {
+      "family": "Sub",
+      "version": "4.5.1",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Sub/stable-4.5.1/apm.pdef.xml",
+      "sourceSha256": "9b7e1210d12e8cd07a22155f93c06502d97e7ec7a47bbbd379b67475750a684f",
+      "gitTag": "ArduSub-4.5.1",
+      "gitSha": "ed138794685eaf43b8fadb1a01ec429b85d0b398",
+      "parameters": 3104,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag ArduSub-4.5.1 on 2025-05-26 19:19:53"
+    },
+    {
+      "family": "Sub",
+      "version": "4.5.3",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Sub/stable-4.5.3/apm.pdef.xml",
+      "sourceSha256": "a6a84e9d7f6ab10076888ebd9471cd728b690026855f7f7e5e5135e006c64cbb",
+      "gitTag": "ArduSub-4.5.3",
+      "gitSha": "80e8c23a7a07d0653fc1ce6b6a55ee17889c77af",
+      "parameters": 3104,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag ArduSub-4.5.3 on 2025-05-26 19:19:53"
+    },
+    {
+      "family": "Tracker",
+      "version": "4.5.0",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Tracker/stable-4.5.0/apm.pdef.xml",
+      "sourceSha256": "c6cdbb14a252ac5ad673cefe88cf350d25f2c535bed4a1e0ae72db403850b620",
+      "gitTag": "Tracker-4.5.0",
+      "gitSha": "7bd5243607bc36d6e843e5285c879a7990fd48c1",
+      "parameters": 2455,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Tracker-4.5.0 on 2024-10-28 13:21:47"
+    },
+    {
+      "family": "Tracker",
+      "version": "4.5.1",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Tracker/stable-4.5.1/apm.pdef.xml",
+      "sourceSha256": "52f63b61cfe334c48f8afb5149f355e9490ae823e5bed5bfae34511296626662",
+      "gitTag": "Tracker-4.5.1",
+      "gitSha": "58e2fb1ea75e18b6ab6f29701358101a7c89ae1c",
+      "parameters": 2455,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Tracker-4.5.1 on 2024-10-28 13:21:47"
+    },
+    {
+      "family": "Tracker",
+      "version": "4.5.2",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Tracker/stable-4.5.2/apm.pdef.xml",
+      "sourceSha256": "6a537fecddbd5aa6c06aa7524a97b4687b68b9f34a3fb0a5ea4cdba6734cb8af",
+      "gitTag": "Tracker-4.5.2",
+      "gitSha": "d7321ab6d43d4b36a54a683a336c59829dad0fba",
+      "parameters": 2455,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Tracker-4.5.2 on 2024-10-28 13:21:47"
+    },
+    {
+      "family": "Tracker",
+      "version": "4.5.3",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Tracker/stable-4.5.3/apm.pdef.xml",
+      "sourceSha256": "3ab43423edc35308735f7530aa43d9ed6154e321be0c1466d816424e59b0cd46",
+      "gitTag": "Tracker-4.5.3",
+      "gitSha": "bec947e32530d5b3b3ce9a4c1c59dfacea61ca1d",
+      "parameters": 2455,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Tracker-4.5.3 on 2024-10-28 13:21:47"
+    },
+    {
+      "family": "Tracker",
+      "version": "4.5.4",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Tracker/stable-4.5.4/apm.pdef.xml",
+      "sourceSha256": "82d710f5b98ebdf552658299251d96637d977af2eefecca99705be18db1442a9",
+      "gitTag": "Tracker-4.5.4",
+      "gitSha": "f677461ad2f970e0c66a229c9008334bafedd2d8",
+      "parameters": 2455,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Tracker-4.5.4 on 2024-10-28 13:21:48"
+    },
+    {
+      "family": "Tracker",
+      "version": "4.5.5",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Tracker/stable-4.5.5/apm.pdef.xml",
+      "sourceSha256": "43a726d7a4a33ab202133ac57d729b5cce9fc40fddc3ab6be932987b4ed0fa2b",
+      "gitTag": "Tracker-4.5.5",
+      "gitSha": "096c637e0b3371484b34a6eedbf909c3b4e7b4b7",
+      "parameters": 2455,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Tracker-4.5.5 on 2024-10-28 13:21:48"
+    },
+    {
+      "family": "Copter",
+      "version": "4.6.0",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.6.0/apm.pdef.xml",
+      "sourceSha256": "a1176c87bd2a2e332ac45443b4a78d7581879839931e8fb0f331ca3fb4728dc3",
+      "gitTag": "Copter-4.6.0",
+      "gitSha": "9cc2b9d59a54868be94e53bd45fc4279e33f6b9f",
+      "parameters": 4793,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.6.0 on 2025-05-26 19:05:40"
+    },
+    {
+      "family": "Copter",
+      "version": "4.6.1",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.6.1/apm.pdef.xml",
+      "sourceSha256": "b034af0e1fca59b060b24ad9dfc9bb3a42b6a04bd0d110862ba9364d1e8179d9",
+      "gitTag": "Copter-4.6.1",
+      "gitSha": "57591cb8235973a00004459ae441865fdb5afaf7",
+      "parameters": 4797,
+      "retrievedUtc": "2026-12-02"
+    },
+    {
+      "family": "Copter",
+      "version": "4.6.2",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.6.2/apm.pdef.xml",
+      "sourceSha256": "570dd7197b9150d21b07135fb43a4c473853c277c2e9af113c94456538389f09",
+      "gitTag": "Copter-4.6.2",
+      "gitSha": "1ebd4d996e8b6bbeb1462a9655c00aa861d5beef",
+      "parameters": 4797,
+      "retrievedUtc": "2026-12-02"
+    },
+    {
+      "family": "Plane",
+      "version": "4.6.0",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.6.0/apm.pdef.xml",
+      "sourceSha256": "a6ec70e181353a9d125a8ee33d589e01a19399a3dea6d54eb9d93b25fa9b30f0",
+      "gitTag": "Plane-4.6.0",
+      "gitSha": "9cc2b9d59a54868be94e53bd45fc4279e33f6b9f",
+      "parameters": 4815,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.6.0 on 2025-05-26 19:19:52"
+    },
+    {
+      "family": "Plane",
+      "version": "4.6.1",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.6.1/apm.pdef.xml",
+      "sourceSha256": "b8dae0c0c4000dbe2dc93eacf260181c3409168cae8e5c7f26f5f38cad5ea9af",
+      "gitTag": "Plane-4.6.1",
+      "gitSha": "57591cb8235973a00004459ae441865fdb5afaf7",
+      "parameters": 4820,
+      "retrievedUtc": "2026-12-02"
+    },
+    {
+      "family": "Plane",
+      "version": "4.6.2",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.6.2/apm.pdef.xml",
+      "sourceSha256": "3779908505255b8ebba9d75b1879a83f1137478cd3b6570c90bf57d710a59916",
+      "gitTag": "Plane-4.6.2",
+      "gitSha": "1ebd4d996e8b6bbeb1462a9655c00aa861d5beef",
+      "parameters": 4828,
+      "retrievedUtc": "2026-12-02"
+    },
+    {
+      "family": "Rover",
+      "version": "4.6.0",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.6.0/apm.pdef.xml",
+      "sourceSha256": "f70080aeca7097edd0265d9212e3ca522e2ae0d2ce42f44721404d304e2034dc",
+      "gitTag": "Rover-4.6.0",
+      "gitSha": "9cc2b9d59a54868be94e53bd45fc4279e33f6b9f",
+      "parameters": 4536,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Rover-4.6.0 on 2025-05-26 19:19:52"
+    },
+    {
+      "family": "Rover",
+      "version": "4.6.1",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.6.1/apm.pdef.xml",
+      "sourceSha256": "f039743ee794e2f19a0ab7b5b0fe1387324a673296de6aa01ab76f503e443043",
+      "gitTag": "Rover-4.6.1",
+      "gitSha": "57591cb8235973a00004459ae441865fdb5afaf7",
+      "parameters": 4536,
+      "retrievedUtc": "2026-12-02"
+    },
+    {
+      "family": "Rover",
+      "version": "4.6.2",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.6.2/apm.pdef.xml",
+      "sourceSha256": "0bacce6115bdf4647aca1d2ebde99abbaa555c9588f43b6854a3b3a8a04f5abc",
+      "gitTag": "Rover-4.6.2",
+      "gitSha": "1ebd4d996e8b6bbeb1462a9655c00aa861d5beef",
+      "parameters": 4532,
+      "retrievedUtc": "2026-12-02"
+    },
+    {
+      "family": "Tracker",
+      "version": "4.6.0",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Tracker/stable-4.6.0/apm.pdef.xml",
+      "sourceSha256": "5f296f20b2e2a811b4de40daaad5a228c0ee1fba47f668fbd92d65dbe5964141",
+      "gitTag": "Tracker-4.6.0",
+      "gitSha": "9cc2b9d59a54868be94e53bd45fc4279e33f6b9f",
+      "parameters": 2713,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Tracker-4.6.0 on 2025-05-26 19:19:54"
+    },
+    {
+      "family": "Tracker",
+      "version": "4.6.1",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Tracker/stable-4.6.1/apm.pdef.xml",
+      "sourceSha256": "ce963f5fe6e83a0e3658d60f11e2f5a6b30ccdd04b2b4cfbd16f1631c6de3091",
+      "gitTag": "Tracker-4.6.1",
+      "gitSha": "57591cb8235973a00004459ae441865fdb5afaf7",
+      "parameters": 2713,
+      "retrievedUtc": "2026-12-02"
+    },
+    {
+      "family": "Tracker",
+      "version": "4.6.2",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Tracker/stable-4.6.2/apm.pdef.xml",
+      "sourceSha256": "a067042e7575ee3cb712ee0c0a5c305a31ae890fe9d556d5a6738eacfd8a76a0",
+      "gitTag": "Tracker-4.6.2",
+      "gitSha": "1ebd4d996e8b6bbeb1462a9655c00aa861d5beef",
+      "parameters": 2713,
+      "retrievedUtc": "2026-12-02"
+    },
+    {
+      "family": "Sub",
+      "version": "4.0.0",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Sub/stable-4.0.0/apm.pdef.xml",
+      "sourceSha256": "2cb37a5f0d95f7c39b8a9eafc28688754b6036a19777a16adf3fa8d5c4af893c",
+      "gitTag": "ArduSub-4.0.0",
+      "gitSha": "799ac6f741ea3ac6a2271c1bc749058cd9ca45e4",
+      "parameters": 32,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag ArduSub-4.0.0 on 2024-10-28 13:21:41"
+    },
+    {
+      "family": "Sub",
+      "version": "4.0.1",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Sub/stable-4.0.1/apm.pdef.xml",
+      "sourceSha256": "94db559b35759c1a081f1bbbb8e4541ef2ea31037b1474fee574b8acc40afb53",
+      "gitTag": "ArduSub-4.0.1",
+      "gitSha": "a8b440d6f1dc27b67d4a716127d70836b7b827bc",
+      "parameters": 32,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag ArduSub-4.0.1 on 2024-10-28 13:21:41"
+    },
+    {
+      "family": "Sub",
+      "version": "4.0.2",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Sub/stable-4.0.2/apm.pdef.xml",
+      "sourceSha256": "06f4c8541ebd84aa6936a4c22ba5de31f21b1ee9091b0646b7748e581bac5382",
+      "gitTag": "ArduSub-4.0.2",
+      "gitSha": "947bd98caaf6f3a1c86986ecff1f3c5a589f934f",
+      "parameters": 32,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag ArduSub-4.0.2 on 2024-10-28 13:21:41"
+    },
+    {
+      "family": "Copter",
+      "version": "4.4.0",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.4.0/apm.pdef.xml",
+      "sourceSha256": "5dfcbc311c76d7df391d9ac811e5dc5d6703daceff7bd8d5ea10cd05b49735c0",
+      "gitTag": "Copter-4.4.0",
+      "gitSha": "502702df62572519b56971fe9fed5b2883640879",
+      "parameters": 3511,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.4.0 on 2025-05-26 19:05:35"
+    },
+    {
+      "family": "Copter",
+      "version": "4.4.1",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.4.1/apm.pdef.xml",
+      "sourceSha256": "74efb5b51e3b654154060e60bf7f71d9a4e87cda11c25a57e8f20a8353303cc3",
+      "gitTag": "Copter-4.4.1",
+      "gitSha": "e010f97906087a3a1975e1c4fcc1f88a249599ce",
+      "parameters": 3511,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.4.1 on 2025-05-26 19:05:35"
+    },
+    {
+      "family": "Copter",
+      "version": "4.4.2",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.4.2/apm.pdef.xml",
+      "sourceSha256": "42c699917af1098a255384fc9b32cd22fa07a594c6e66a077823bd558b4cc64b",
+      "gitTag": "Copter-4.4.2",
+      "gitSha": "656c12a5654edc48a4ea85a24ee2fa98891e95be",
+      "parameters": 3511,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.4.2 on 2025-05-26 19:05:36"
+    },
+    {
+      "family": "Copter",
+      "version": "4.4.3",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.4.3/apm.pdef.xml",
+      "sourceSha256": "903fcf4c3b80c2cd99f593f4cb9b4fb0faa0e5357f3705abaf263f3f3f7359fd",
+      "gitTag": "Copter-4.4.3",
+      "gitSha": "b44b804bcf3f93f35b6facbe7f31efdaf2f9b44b",
+      "parameters": 3511,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.4.3 on 2025-05-26 19:05:36"
+    },
+    {
+      "family": "Plane",
+      "version": "4.4.0",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.4.0/apm.pdef.xml",
+      "sourceSha256": "edd6a0d0f8efc45ed48b1142578d082fba611450c4836693b77463f287de2d4b",
+      "gitTag": "Plane-4.4.0",
+      "gitSha": "710b94a8851d723a3293cc459b2bfa7d74e1759d",
+      "parameters": 3504,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.4.0 on 2025-05-26 19:05:51"
+    },
+    {
+      "family": "Plane",
+      "version": "4.4.1",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.4.1/apm.pdef.xml",
+      "sourceSha256": "3c820cf38ff91ceff0bf46253a3f27e02f16b3718a9ccafa5783381769213c33",
+      "gitTag": "Plane-4.4.1",
+      "gitSha": "4ccbfb1fada4e67efe3f6a994d5be6e0c1b91912",
+      "parameters": 3504,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.4.1 on 2025-05-26 19:05:52"
+    },
+    {
+      "family": "Plane",
+      "version": "4.4.2",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.4.2/apm.pdef.xml",
+      "sourceSha256": "f779fa9d65b19627f72434e9328f1a256509f624304244415c74af827945a11d",
+      "gitTag": "Plane-4.4.2",
+      "gitSha": "def89ea600e9165ac9d7286758c741d03aac4020",
+      "parameters": 3504,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.4.2 on 2024-10-28 13:21:24"
+    },
+    {
+      "family": "Plane",
+      "version": "4.4.3",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.4.3/apm.pdef.xml",
+      "sourceSha256": "de5320232ac748a00b7c0c901f8bdb1b2d0e6cbdba69665bebd3741531c15b5f",
+      "gitTag": "Plane-4.4.3",
+      "gitSha": "8305ba60090b333468c5d9463ae9c54f91dece15",
+      "parameters": 3504,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.4.3 on 2024-10-28 13:21:25"
+    },
+    {
+      "family": "Rover",
+      "version": "4.7.1",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.7.1/apm.pdef.xml",
+      "sourceSha256": "e55c68636190f9628c5b2f80f29758780b36491c6363280304f323c2554a14ad",
+      "gitTag": "Rover-4.7.1",
+      "gitSha": "dbe792162d06cab66c3475fd5556bf7a120f119e",
+      "parameters": 5617,
+      "retrievedUtc": "2026-12-02"
+    },
+    {
+      "family": "Copter",
+      "version": "4.3.0",
+      "gitSha": "93448b71380c417644c9082b7b23e80fb982b626",
+      "sourceSha256": "b1c88d8afac44430381c9d6008f6b749d441b43f33b47d5c4498ee250abb0623",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.3.0/apm.pdef.xml",
+      "gitTag": "Copter-4.3.0",
+      "parameters": 33,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.3.0 on 2025-05-26 19:05:33"
+    },
+    {
+      "family": "Copter",
+      "version": "4.3.1",
+      "gitSha": "22f45675693991bf0021d5e55697dc611770c27a",
+      "sourceSha256": "073503ebbc95460fcefd08b0c5dbc4302f5213a9293a9381456f2e22d7ee6d0a",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.3.1/apm.pdef.xml",
+      "gitTag": "Copter-4.3.1",
+      "parameters": 33,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.3.1 on 2025-05-26 19:05:33"
+    },
+    {
+      "family": "Copter",
+      "version": "4.3.2",
+      "gitSha": "fcef79e79ede303b19960dae9450cf9bccc02249",
+      "sourceSha256": "28ab5ecf28e8cf59588df3519459634f24cb82438e978b29d0237170b7831d52",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.3.2/apm.pdef.xml",
+      "gitTag": "Copter-4.3.2",
+      "parameters": 33,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.3.2 on 2025-05-26 19:05:33"
+    },
+    {
+      "family": "Copter",
+      "version": "4.3.3",
+      "gitSha": "34e8e02c48d2982d722b982e1bfac5581d4401ae",
+      "sourceSha256": "86549a65862c96e1e8629bf4f5c460943b4c33db9ef0bcfbfc05a0cdbc5e2f61",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.3.3/apm.pdef.xml",
+      "gitTag": "Copter-4.3.3",
+      "parameters": 33,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.3.3 on 2025-05-26 19:05:34"
+    },
+    {
+      "family": "Copter",
+      "version": "4.3.4",
+      "gitSha": "43447be86613734c522a580e63dfc869faba2ceb",
+      "sourceSha256": "65dd8f13c1624342710e37d5f07e3fa82292677a3df8db2e0545f06297854778",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.3.4/apm.pdef.xml",
+      "gitTag": "Copter-4.3.4",
+      "parameters": 33,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.3.4 on 2025-05-26 19:05:34"
+    },
+    {
+      "family": "Copter",
+      "version": "4.3.5",
+      "gitSha": "02ff7ea394a07393c8bb67789f4e098f0369323b",
+      "sourceSha256": "4e55dcfb6dec032e3bde09d5cf72022b22bfdc0d02336c428f628f2629f5d20c",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.3.5/apm.pdef.xml",
+      "gitTag": "Copter-4.3.5",
+      "parameters": 33,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.3.5 on 2025-05-26 19:05:34"
+    },
+    {
+      "family": "Copter",
+      "version": "4.3.6",
+      "gitSha": "0c5e999c44785b0b8f53e7758856ceea614ef01b",
+      "sourceSha256": "6bde7d946a3912f02864232a510a8b6072df98758514a92d09eee1b72fca2e32",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.3.6/apm.pdef.xml",
+      "gitTag": "Copter-4.3.6",
+      "parameters": 33,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.3.6 on 2025-05-26 19:05:34"
+    },
+    {
+      "family": "Copter",
+      "version": "4.3.7",
+      "gitSha": "c8506ed4782f3867dc544c8dae845a976cf9b853",
+      "sourceSha256": "3eff22b9e4af0c3fb8685eedffb65386f4892ee2d941e57c63f0f77a0fa795db",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.3.7/apm.pdef.xml",
+      "gitTag": "Copter-4.3.7",
+      "parameters": 33,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.3.7 on 2025-05-26 19:05:34"
+    },
+    {
+      "family": "Plane",
+      "version": "4.3.0",
+      "gitSha": "4f0932b7ae9b344c4d806a2893a609710f1ef4f0",
+      "sourceSha256": "9c2299073a7393a21855507ce84b2b88dd5e16a0942bff1452e45198675bf2e1",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.3.0/apm.pdef.xml",
+      "gitTag": "Plane-4.3.0",
+      "parameters": 30,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.3.0 on 2025-05-26 19:05:49"
+    },
+    {
+      "family": "Plane",
+      "version": "4.3.1",
+      "gitSha": "7d0c6e4dcf1de990641e954400ce08a9db199d6f",
+      "sourceSha256": "6c7ad79784ff1fc693de3f7de374db91928b950987c5706f6a10f2c7f6c7fa57",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.3.1/apm.pdef.xml",
+      "gitTag": "Plane-4.3.1",
+      "parameters": 30,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.3.1 on 2025-05-26 19:05:49"
+    },
+    {
+      "family": "Plane",
+      "version": "4.3.2",
+      "gitSha": "cafc7b9119f307be9cc990468a1c58e418e112ba",
+      "sourceSha256": "d64a5abf7d4abb3ac4b777cd7bbec38819f905794a3a13e25fd49cdeec932aaa",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.3.2/apm.pdef.xml",
+      "gitTag": "Plane-4.3.2",
+      "parameters": 30,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.3.2 on 2025-05-26 19:05:50"
+    },
+    {
+      "family": "Plane",
+      "version": "4.3.3",
+      "gitSha": "d808133aedc39a650a2492cd01da07a4b76b3df7",
+      "sourceSha256": "9a8f71b3b1b74006183fde90b317ef0b6190346aa16f71a6cec7bc7bd76e2481",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.3.3/apm.pdef.xml",
+      "gitTag": "Plane-4.3.3",
+      "parameters": 30,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.3.3 on 2025-05-26 19:05:50"
+    },
+    {
+      "family": "Plane",
+      "version": "4.3.4",
+      "gitSha": "f73e812f6d8313b97c7e8dd71166c8904ed6cfcf",
+      "sourceSha256": "07dae582b8c82cd432c6ca6abae5ecf5c0f4d5eff66e655c2a925dd8a4e617a1",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.3.4/apm.pdef.xml",
+      "gitTag": "Plane-4.3.4",
+      "parameters": 964,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.3.4 on 2025-05-26 19:05:50"
+    },
+    {
+      "family": "Plane",
+      "version": "4.3.5",
+      "gitSha": "3bf6d7ace8e96017a191f7dbe25d090de1aceef0",
+      "sourceSha256": "e9afb939167cff338b3c3014df661d7c8080c83dfcee3785f113389fbd0e366d",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.3.5/apm.pdef.xml",
+      "gitTag": "Plane-4.3.5",
+      "parameters": 30,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.3.5 on 2025-05-26 19:05:50"
+    },
+    {
+      "family": "Plane",
+      "version": "4.3.7",
+      "gitSha": "2d1a8a28bd00a4e83a9f0e98cd94780273089440",
+      "sourceSha256": "db67b4686b0d439fcb9db24b35d17d9fa823f066aac35955224876bd16fca6e2",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.3.7/apm.pdef.xml",
+      "gitTag": "Plane-4.3.7",
+      "parameters": 881,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.3.7 on 2025-05-26 19:05:51"
+    },
+    {
+      "family": "Copter",
+      "version": "4.2.0",
+      "gitSha": "678921699cb1b2b8141f56cfcfb8333a38e041c2",
+      "sourceSha256": "df6a47c3f891fb8509903139bfd35f3fc5e3f067c26e0f333192c085993eb29f",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.2.0/apm.pdef.xml",
+      "gitTag": "Copter-4.2.0",
+      "parameters": 33,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.2.0 on 2025-05-26 19:05:31"
+    },
+    {
+      "family": "Copter",
+      "version": "4.2.1",
+      "gitSha": "c8b6b67494cde54b3906c88f7238d9d5979e6e86",
+      "sourceSha256": "1f59338df6f6ff820e238fe9ca90ef14b8bb18aba617a66fe44e6f48a94d3fd3",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.2.1/apm.pdef.xml",
+      "gitTag": "Copter-4.2.1",
+      "parameters": 33,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.2.1 on 2025-05-26 19:05:32"
+    },
+    {
+      "family": "Copter",
+      "version": "4.2.2",
+      "gitSha": "4fcfa4b2cd2a5491edcfb34936de5cab26517cb8",
+      "sourceSha256": "1eda8bcc1bf7cd13ced49b4ec4df5d08787583887f407667cf1132b7dc8f300c",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.2.2/apm.pdef.xml",
+      "gitTag": "Copter-4.2.2",
+      "parameters": 33,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.2.2 on 2025-05-26 19:05:32"
+    },
+    {
+      "family": "Copter",
+      "version": "4.2.3",
+      "gitSha": "a480c0a74a3edc7e9905bfd9821dfa973d416077",
+      "sourceSha256": "c91e4b5655acea591fe2ac5c3cef649f823e764f2378b72d864bad31b35b7347",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.2.3/apm.pdef.xml",
+      "gitTag": "Copter-4.2.3",
+      "parameters": 33,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.2.3 on 2025-05-26 19:05:32"
+    },
+    {
+      "family": "Plane",
+      "version": "4.2.0",
+      "gitSha": "44735215e5bf4dc26b55c1c3b0d361188c2927d1",
+      "sourceSha256": "0a029016e20e7b9176f92dc008c59a018dd46185d252ab10d82f7ddc727e55e1",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.2.0/apm.pdef.xml",
+      "gitTag": "Plane-4.2.0",
+      "parameters": 30,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.2.0 on 2025-05-26 19:05:48"
+    },
+    {
+      "family": "Plane",
+      "version": "4.2.1",
+      "gitSha": "54a5bd007df3521f6652cf20038b719fd353119a",
+      "sourceSha256": "a51b448f193514b6168378c39cb18f80ce181cce4a2bc8d83ff8e518f174896f",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.2.1/apm.pdef.xml",
+      "gitTag": "Plane-4.2.1",
+      "parameters": 30,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.2.1 on 2025-05-26 19:05:48"
+    },
+    {
+      "family": "Plane",
+      "version": "4.2.2",
+      "gitSha": "693c9d9128d972c3fdbb5a25884f75eea578199f",
+      "sourceSha256": "0874fbb93429c61d6c2139175e2ff2cf2cea50d5fdfde94da5600d2d77a1a5f3",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.2.2/apm.pdef.xml",
+      "gitTag": "Plane-4.2.2",
+      "parameters": 30,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.2.2 on 2025-05-26 19:05:49"
+    },
+    {
+      "family": "Rover",
+      "version": "4.2.0",
+      "gitSha": "ce668594cb55708e391ff64f4664bf9ebbe4e2e9",
+      "sourceSha256": "7dcb9c3cd69ad6c0432ef1fe8d0521ef1c3f141a946827da9995b5595e76bce8",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.2.0/apm.pdef.xml",
+      "gitTag": "Rover-4.2.0",
+      "parameters": 29,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Rover-4.2.0 on 2024-10-28 13:21:33"
+    },
+    {
+      "family": "Rover",
+      "version": "4.2.1",
+      "gitSha": "fbf719b24717ec061121a5ecc316ae75f53ee394",
+      "sourceSha256": "92c132d8f5311c02db3d67e81fe18c7b67fad3bc5a15cddb377d1276e0cb59a3",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.2.1/apm.pdef.xml",
+      "gitTag": "Rover-4.2.1",
+      "parameters": 29,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Rover-4.2.1 on 2024-10-28 13:21:33"
+    },
+    {
+      "family": "Rover",
+      "version": "4.2.2",
+      "gitSha": "712b9bc22354b4ea3cb7a1744236a214da60a884",
+      "sourceSha256": "ad50f2bf81cbdb23ce25b55aedf67b9b28e21c17af31705efb6de52369657740",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.2.2/apm.pdef.xml",
+      "gitTag": "Rover-4.2.2",
+      "parameters": 29,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Rover-4.2.2 on 2024-10-28 13:21:33"
+    },
+    {
+      "family": "Copter",
+      "version": "4.1.0",
+      "gitSha": "ea559a56aa2ce9ede932e22e5ea28eb1df07781c",
+      "sourceSha256": "442ca1a7111c98acbcf2e7af4b2a3fa15bf17e8e62f2bfc52d016c6385a16a11",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.1.0/apm.pdef.xml",
+      "gitTag": "Copter-4.1.0",
+      "parameters": 31,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.1.0 on 2025-05-26 19:05:30"
+    },
+    {
+      "family": "Copter",
+      "version": "4.1.1",
+      "gitSha": "01d1aa1e92d53bf4443888ad94692bb47aaa0839",
+      "sourceSha256": "b708e573d23abf46104a2e2cfc9be814dbd4dd6e01a6f3ae238b96557ac0da00",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.1.1/apm.pdef.xml",
+      "gitTag": "Copter-4.1.1",
+      "parameters": 31,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.1.1 on 2025-05-26 19:05:30"
+    },
+    {
+      "family": "Copter",
+      "version": "4.1.2",
+      "gitSha": "03bf772aaf8deb2edc6222578339c8999454795b",
+      "sourceSha256": "630d0bfb53268e1ba777aac02347205f27d589830963d4271c8c610c303d7f33",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.1.2/apm.pdef.xml",
+      "gitTag": "Copter-4.1.2",
+      "parameters": 31,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.1.2 on 2025-05-26 19:05:30"
+    },
+    {
+      "family": "Copter",
+      "version": "4.1.3",
+      "gitSha": "2fb939a1cae0a60f478963094431c3b07e6b475a",
+      "sourceSha256": "32f25f36504ed85f5dfde0cbe01867d79c062d8d031c1d165cb5a2bce0cf494f",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.1.3/apm.pdef.xml",
+      "gitTag": "Copter-4.1.3",
+      "parameters": 31,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.1.3 on 2025-05-26 19:05:30"
+    },
+    {
+      "family": "Copter",
+      "version": "4.1.4",
+      "gitSha": "6fa4bfecce3fcbc4bd9166a01dc7343bb47ec2fb",
+      "sourceSha256": "ef255fc5b7d89f456b283166a7b3c332a285700cdb2024acfd12a2d9aa7cba52",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.1.4/apm.pdef.xml",
+      "gitTag": "Copter-4.1.4",
+      "parameters": 31,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.1.4 on 2025-05-26 19:05:30"
+    },
+    {
+      "family": "Copter",
+      "version": "4.1.5",
+      "gitSha": "1002fd6e9728466d9eeaa338505e5b50d340d315",
+      "sourceSha256": "dc157f8d35918e840d1260040dd7352c4759ec52c3d356f71722cef3b22ea5ea",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Copter/stable-4.1.5/apm.pdef.xml",
+      "gitTag": "Copter-4.1.5",
+      "parameters": 31,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Copter-4.1.5 on 2025-05-26 19:05:31"
+    },
+    {
+      "family": "Plane",
+      "version": "4.1.2",
+      "gitSha": "20416b38b2dd238b27bf3e44fee839b15602099a",
+      "sourceSha256": "6bbadbbb6834187b92c265d0bbcbdd4971ce9f53a5642188542fc9688cef55ac",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.1.2/apm.pdef.xml",
+      "gitTag": "Plane-4.1.2",
+      "parameters": 28,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.1.2 on 2025-05-26 19:05:47"
+    },
+    {
+      "family": "Plane",
+      "version": "4.1.3",
+      "gitSha": "37a1b329440d543fe56d2b99b11ca5c324b79d0f",
+      "sourceSha256": "2b52a4440c7684f40644ba32abe757a95517bc5134b9a61af8e1b25bcbf681ce",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.1.3/apm.pdef.xml",
+      "gitTag": "Plane-4.1.3",
+      "parameters": 28,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.1.3 on 2025-05-26 19:05:47"
+    },
+    {
+      "family": "Plane",
+      "version": "4.1.4",
+      "gitSha": "0f9844094a5703177b52f18f53ced2959a046f43",
+      "sourceSha256": "8f224230f9342f7561cca666fb29b9c117b3938d159c094be6fae363685f84da",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.1.4/apm.pdef.xml",
+      "gitTag": "Plane-4.1.4",
+      "parameters": 28,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.1.4 on 2025-05-26 19:05:47"
+    },
+    {
+      "family": "Plane",
+      "version": "4.1.5",
+      "gitSha": "9223aa905329b4812b9bcbdeb07bee80fb72d2c5",
+      "sourceSha256": "01be1c63355f85c291f3b4b0b4266079cc651eafa3c8c060594108ccf95d3a13",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.1.5/apm.pdef.xml",
+      "gitTag": "Plane-4.1.5",
+      "parameters": 28,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.1.5 on 2025-05-26 19:05:47"
+    },
+    {
+      "family": "Plane",
+      "version": "4.1.6",
+      "gitSha": "eddf03675086ca71ed1c4968706fb593ec601057",
+      "sourceSha256": "ac93669615f807c7344f42270784305ed319dc4864827ed3816f14302db46374",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Plane/stable-4.1.6/apm.pdef.xml",
+      "gitTag": "Plane-4.1.6",
+      "parameters": 28,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Plane-4.1.6 on 2025-05-26 19:05:47"
+    },
+    {
+      "family": "Rover",
+      "version": "4.1.0",
+      "gitSha": "60a7194b8306ef39bfb6090d8b4427797711ccec",
+      "sourceSha256": "6e283e3ba666f88eafed66c5a70d01b187e3fe8d80d52afe71a41d11235f6eda",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.1.0/apm.pdef.xml",
+      "gitTag": "Rover-4.1.0",
+      "parameters": 27,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Rover-4.1.0 on 2024-10-28 13:21:31"
+    },
+    {
+      "family": "Rover",
+      "version": "4.1.1",
+      "gitSha": "7b9f15d887f232b2d9bd2ef3ea6fd1a8eb4ed826",
+      "sourceSha256": "17477c05d05b36fb3bf9212d84c1112672ff868f888781f7f147e54d75a2d34f",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.1.1/apm.pdef.xml",
+      "gitTag": "Rover-4.1.1",
+      "parameters": 27,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Rover-4.1.1 on 2024-10-28 13:21:32"
+    },
+    {
+      "family": "Rover",
+      "version": "4.1.2",
+      "gitSha": "34cab60fb689120c7e4fc4b94c7745eff9460497",
+      "sourceSha256": "ccc307bb5ccd794b3596b9e67f9dd3a1c258232d959e658dae61a217d9fcc109",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.1.2/apm.pdef.xml",
+      "gitTag": "Rover-4.1.2",
+      "parameters": 27,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Rover-4.1.2 on 2024-10-28 13:21:32"
+    },
+    {
+      "family": "Rover",
+      "version": "4.1.3",
+      "gitSha": "718a80619a0218db014fccebed1cb3826dd26d69",
+      "sourceSha256": "dc1d954540f8f775e328260842f6f71161dfe82da1bb6549d541d0f3623be0aa",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.1.3/apm.pdef.xml",
+      "gitTag": "Rover-4.1.3",
+      "parameters": 27,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Rover-4.1.3 on 2024-10-28 13:21:32"
+    },
+    {
+      "family": "Rover",
+      "version": "4.1.4",
+      "gitSha": "ceb1e903afc829d525cfa8f461b0e740cc601941",
+      "sourceSha256": "8a39d966a833f9bc95590169b7696ff5f1224bcb641a44873c57d9c00dece99a",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Rover/stable-4.1.4/apm.pdef.xml",
+      "gitTag": "Rover-4.1.4",
+      "parameters": 27,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag Rover-4.1.4 on 2024-10-28 13:21:32"
+    },
+    {
+      "family": "Sub",
+      "version": "4.1.0",
+      "gitSha": "f2af3c7ed2907be914c41d8512654a77498d3870",
+      "sourceSha256": "7adeb3980669b12f84aef73ba24afc69659b51b3ec318935c11612ffc2f378b6",
+      "sourceUrl": "https://autotest.ardupilot.org/Parameters/versioned/Sub/stable-4.1.0/apm.pdef.xml",
+      "gitTag": "ArduSub-4.1.0",
+      "parameters": 25,
+      "retrievedUtc": "2026-12-02",
+      "legacySourceStamp": "Generated from git tag ArduSub-4.1.0 on 2024-10-28 13:21:42"
+    }
+  ]
+}
