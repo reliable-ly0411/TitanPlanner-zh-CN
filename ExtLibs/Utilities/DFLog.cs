@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -50,7 +51,6 @@ namespace MissionPlanner.Utilities
                 }
             }
 
-            private static Dictionary<int, int> instanceCache = new Dictionary<int, int>();
             public string instance
             {
                 get
@@ -58,19 +58,20 @@ namespace MissionPlanner.Utilities
                     // double access save
                     if (_instance != null)
                         return _instance;
-                    // field offset save
-                    if (instanceCache.ContainsKey(msgtype.GetHashCode()))
-                        return raw[instanceCache[msgtype.GetHashCode()]].ToString();
+                    // The instance field can be in a different column in another log.
+                    var type = msgtype;
+                    if (parent.instanceColumns.TryGetValue(type, out var colinst))
+                        return raw[colinst].ToString();
 
-                    var typeno = parent.logformat[msgtype].Id;
+                    var typeno = parent.logformat[type].Id;
 
                     if (!parent._dfLogBuffer.InstanceType.ContainsKey(typeno))
                         return "";
 
                     var unittypes = parent._dfLogBuffer.FMTU[typeno].Item1;
 
-                    int colinst = unittypes.IndexOf("#") + 1;
-                    instanceCache[msgtype.GetHashCode()] = colinst;
+                    colinst = unittypes.IndexOf("#") + 1;
+                    parent.instanceColumns.TryAdd(type, colinst);
                     _instance = raw[colinst].ToString();
                     return _instance;
                 }
@@ -417,10 +418,16 @@ namespace MissionPlanner.Utilities
 
 
         public Dictionary<string, Label> logformat = new Dictionary<string, Label>();
+        private readonly ConcurrentDictionary<string, int> instanceColumns =
+            new ConcurrentDictionary<string, int>(StringComparer.Ordinal);
+        private readonly ConcurrentDictionary<(string Type, string Field), int> messageOffsets =
+            new ConcurrentDictionary<(string Type, string Field), int>();
 
         public void Clear()
         {
             logformat.Clear();
+            instanceColumns.Clear();
+            messageOffsets.Clear();
 
             GC.Collect();
 
@@ -618,7 +625,12 @@ namespace MissionPlanner.Utilities
                         FieldNames = names.ToList()
                     };
 
+                    // FMT records can be encountered again while reading a log.
+                    bool fieldsChanged = !logformat.TryGetValue(lbl.Name, out var previous) ||
+                                         previous.FieldNames == null || !previous.FieldNames.SequenceEqual(lbl.FieldNames);
                     logformat[lbl.Name] = lbl;
+                    if (fieldsChanged)
+                        messageOffsets.Clear();
 
                     if (!logformat.ContainsKey("FMT"))
                     {
@@ -710,24 +722,23 @@ namespace MissionPlanner.Utilities
             return basetime.ToLocalTime();
         }
 
-        Dictionary<int, int> msgoffsetcache = new Dictionary<int, int>();
-
         public int FindMessageOffset(string linetype, string find)
         {
             if (linetype == null || find == null)
                 return -1;
 
-            if (msgoffsetcache.ContainsKey(linetype.GetHashCode() ^ find.GetHashCode()))
-                return msgoffsetcache[linetype.GetHashCode() ^ find.GetHashCode()];
+            // Graph workers and the grid's timestamp cells look these up concurrently.
+            var key = (linetype, find);
+            if (messageOffsets.TryGetValue(key, out var cached))
+                return cached;
 
             if (logformat.ContainsKey(linetype.ToUpper()))
             {
                 var ans = logformat[linetype].FieldNames.IndexOf(find);
                 if (ans == -1)
                     return -1;
-                // + type
-                msgoffsetcache[linetype.GetHashCode() ^ find.GetHashCode()] = ans + 1;
-                return msgoffsetcache[linetype.GetHashCode() ^ find.GetHashCode()];
+                // The first value is the message type.
+                return messageOffsets.GetOrAdd(key, ans + 1);
             }
 
             return -1;

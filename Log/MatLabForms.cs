@@ -11,7 +11,7 @@ namespace MissionPlanner.Log
         {
             using (OpenFileDialog openFileDialog1 = new OpenFileDialog())
             {
-                openFileDialog1.Filter = "*.tlog|*.tlog";
+                openFileDialog1.Filter = UiText.Translate("*.tlog") + "|*.tlog";
                 openFileDialog1.FilterIndex = 2;
                 openFileDialog1.RestoreDirectory = true;
                 openFileDialog1.Multiselect = true;
@@ -33,7 +33,7 @@ namespace MissionPlanner.Log
                         }
                         catch (Exception ex)
                         {
-                            CustomMessageBox.Show("Error converting file " + ex.ToString(), Strings.ERROR);
+                            CustomMessageBox.Show(UiText.Translate("Error converting file ") + ex.ToString(), Strings.ERROR);
                         }
                     }
                 }
@@ -44,7 +44,7 @@ namespace MissionPlanner.Log
         {
             using (OpenFileDialog openFileDialog1 = new OpenFileDialog())
             {
-                openFileDialog1.Filter = "Log Files|*.log;*.bin;*.BIN;*.LOG";
+                openFileDialog1.Filter = UiText.Translate("Log Files") + "|*.log;*.bin;*.BIN;*.LOG";
                 openFileDialog1.FilterIndex = 2;
                 openFileDialog1.RestoreDirectory = true;
                 openFileDialog1.Multiselect = true;
@@ -66,7 +66,7 @@ namespace MissionPlanner.Log
                         }
                         catch (Exception ex)
                         {
-                            CustomMessageBox.Show("Error converting file " + ex.ToString(), Strings.ERROR);
+                            CustomMessageBox.Show(UiText.Translate("Error converting file ") + ex.ToString(), Strings.ERROR);
                         }
                     }
                 }
