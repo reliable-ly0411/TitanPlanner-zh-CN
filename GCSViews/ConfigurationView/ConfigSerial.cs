@@ -29,6 +29,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         public ConfigSerial()
         {
             InitializeComponent();
+            if (string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase))
+                myLabel2.Text = "波特率";
         }
 
         //This is a long function, but I did not extract methods that are used once only
@@ -54,7 +56,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     }
                     catch(Exception ex)
                     {
-                        CustomMessageBox.Show("Error reading SerialOptionRules.json file: " + ex.Message);
+                        CustomMessageBox.Show(UiText.Translate("Error reading SerialOptionRules.json file: ") + ex.Message);
                     }
                 }
                 var baudOptions = ParameterMetaDataRepository.GetParameterOptionsInt("SERIAL1_BAUD", MainV2.comPort.MAV.cs.firmware.ToString());
@@ -94,7 +96,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 prd.doWorkArgs.ForceExit = false;
                 Action<string, int> progress = delegate (string message, int i)
                 {
-                    prd.UpdateProgressAndStatus(i, "Trying to download uarts.txt\r\nFrom FC");
+                    prd.UpdateProgressAndStatus(i, UiText.Translate("Trying to download uarts.txt\r\nFrom FC"));
                 };
                 _mavftp.Progress += progress;
 
@@ -209,7 +211,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 }
                 //Port Name Label
                 Label label = new Label();
-                label.Text = "SERIAL PORT " + i.ToString() + "\n" + uartName;
+                label.Text = UiText.Translate("SERIAL PORT ") + i.ToString() + "\n" + uartName;
                 label.Location = new Point(0, 0);
                 label.Size = new Size(100, 40);
                 label.Anchor = AnchorStyles.None;
@@ -259,9 +261,21 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                 //Protocol setting combobox
                 string protParamName = portName + "_PROTOCOL";
-                var protOptions = ParameterMetaDataRepository.GetParameterOptionsInt(protParamName, MainV2.comPort.MAV.cs.firmware.ToString());
+                var firmware = MainV2.comPort.MAV.cs.firmware;
+                var protOptions = ParameterMetaDataRepository.GetParameterOptionsInt(protParamName, firmware.ToString());
                 if (protOptions.Count > 0)
                 {
+                    if ((firmware == Firmwares.ArduCopter2 || firmware == Firmwares.ArduPlane) &&
+                        string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase))
+                    {
+                        protOptions = protOptions.Select(option =>
+                        {
+                            var key = "SERIAL_PROTOCOL " + option.Key.ToString(CultureInfo.InvariantCulture) + ":" + option.Value;
+                            var caption = UiText.Translate(key);
+                            return caption == key ? option : new KeyValuePair<int, string>(option.Key, caption);
+                        }).ToList();
+                    }
+
                     ComboBox cmb = new ComboBox()
                     {
                         Dock = DockStyle.Fill,
@@ -321,7 +335,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 var bitmask = ParameterMetaDataRepository.GetParameterBitMaskInt(param_name, MainV2.comPort.MAV.cs.firmware.ToString());
                 if (bitmask.Count > 0)
                 {
-                    MyButton optionsControl = new MyButton() { Text = "Set Bitmask", Height = 24, Anchor = AnchorStyles.None };
+                    MyButton optionsControl = new MyButton() { Text = UiText.Translate("Set Bitmask"), Height = 24, Anchor = AnchorStyles.None };
                     optionsControl.Click += (s, a) =>
                     {
                         var mcb = new MavlinkCheckBoxBitMask();
@@ -369,7 +383,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             //Add the message to the bottom of the table
             noteLabel = new Label()
             {
-                Text = "Note: Changes to the serial port settings will not take effect until the board is rebooted.",
+                Text = UiText.Translate("Note: Changes to the serial port settings will not take effect until the board is rebooted."),
                 Anchor = AnchorStyles.None,
                 Dock = DockStyle.Fill,
                 AutoSize = true,
@@ -441,7 +455,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             if (mavlinkPorts >= 4)
             {
-                noteLabel.Text = noteLabel.Text + "\r\nWarning: Maximum number of Mavlink ports are 5 including the USB port!";
+                noteLabel.Text = noteLabel.Text + UiText.Translate("\r\nWarning: Maximum number of Mavlink ports are 5 including the USB port!");
             }
        }
 
@@ -495,7 +509,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             else
             {
-                Common.MessageShowAgain("Parameter not found", "Parameter " + param_name + " not found");
+                Common.MessageShowAgain("Parameter not found", UiText.Translate("Parameter ") + param_name + UiText.Translate(" not found"));
             }
         }
 

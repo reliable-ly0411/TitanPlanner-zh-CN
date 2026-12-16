@@ -1,6 +1,8 @@
-﻿using log4net;
+﻿using MissionPlanner.Utilities;
+using log4net;
 using MissionPlanner.Controls;
 using System;
+using System.Globalization;
 using System.Reflection;
 using System.Text;
 using System.Windows.Forms;
@@ -229,7 +231,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             {
                 _incalibrate = false;
                 Log.Error("Exception on level", ex);
-                CustomMessageBox.Show("Failed to level", Strings.ERROR);
+                CustomMessageBox.Show(UiText.Translate("Failed to level"), Strings.ERROR);
             }
         }
 
@@ -288,8 +290,19 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             Invoke((MethodInvoker)delegate
            {
                if (message.ToLower().Contains("place vehicle") || message.ToLower().Contains("calibration"))
-                   lbl_Accel_user.Text = message;
+                   lbl_Accel_user.Text = TranslatePrompt(message);
            });
+        }
+
+        private static string TranslatePrompt(string message)
+        {
+            if (CultureInfo.CurrentUICulture.Name != "zh-CN")
+                return message;
+
+            // STATUSTEXT may pad short firmware strings with NUL bytes.
+            var key = "Accelerometer calibration: " + message.TrimEnd('\0');
+            var caption = UiText.Translate(key);
+            return caption == key ? message : caption;
         }
 
         private void BUT_level_Click(object sender, EventArgs e)
@@ -310,7 +323,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             catch (Exception ex)
             {
                 Log.Error("Exception on level", ex);
-                CustomMessageBox.Show("Failed to level", Strings.ERROR);
+                CustomMessageBox.Show(UiText.Translate("Failed to level"), Strings.ERROR);
             }
         }
 
@@ -332,7 +345,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             catch (Exception ex)
             {
                 Log.Error("Exception on simple accelerometer calibration", ex);
-                CustomMessageBox.Show("Failed to simple accelerometer calibration", Strings.ERROR);
+                CustomMessageBox.Show(UiText.Translate("Failed to simple accelerometer calibration"), Strings.ERROR);
             }
         }
     }

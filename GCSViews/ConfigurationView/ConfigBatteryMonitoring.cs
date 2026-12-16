@@ -2,6 +2,7 @@
 using MissionPlanner.Utilities;
 using System;
 using System.ComponentModel;
+using System.Globalization;
 using System.Windows.Forms;
 
 namespace MissionPlanner.GCSViews.ConfigurationView
@@ -27,8 +28,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             _content1 = new BatteryMonitorContent("BATT", () => MainV2.comPort.MAV.cs.battery_voltage, () => MainV2.comPort.MAV.cs.current);
             _content2 = new BatteryMonitorContent("BATT2", () => MainV2.comPort.MAV.cs.battery_voltage2, () => MainV2.comPort.MAV.cs.current2);
 
-            _gb1 = new BatteryMonitorGB { GroupTitle = "Battery Monitor 1", InnerControl = _content1 };
-            _gb2 = new BatteryMonitorGB { GroupTitle = "Battery Monitor 2", InnerControl = _content2 };
+            _gb1 = new BatteryMonitorGB { GroupTitle = UiText.Format($"Battery Monitor {1}"), InnerControl = _content1 };
+            _gb2 = new BatteryMonitorGB { GroupTitle = UiText.Format($"Battery Monitor {2}"), InnerControl = _content2 };
 
             _gb1.Dock = DockStyle.None;
             _gb2.Dock = DockStyle.None;
@@ -84,7 +85,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch
             {
-                CustomMessageBox.Show("Set BATT_CAPACITY Failed", Strings.ERROR);
+                CustomMessageBox.Show(UiText.Translate("Set BATT_CAPACITY Failed"), Strings.ERROR);
             }
         }
 
@@ -150,7 +151,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch
             {
-                CustomMessageBox.Show("Set BATT_MONITOR,BATT_VOLT_PIN,BATT_CURR_PIN Failed", Strings.ERROR);
+                CustomMessageBox.Show(UiText.Translate("Set BATT_MONITOR,BATT_VOLT_PIN,BATT_CURR_PIN Failed"), Strings.ERROR);
             }
         }
 
@@ -189,7 +190,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (MainV2.comPort.MAV.param.ContainsKey("BATT_MONITOR") &&
                     (MainV2.comPort.MAV.param["BATT_MONITOR"].Value == 3 ||
                      MainV2.comPort.MAV.param["BATT_MONITOR"].Value == 4)) {
-                   CustomMessageBox.Show("Set BATT_VOLT_MULT Failed", Strings.ERROR);
+                   CustomMessageBox.Show(UiText.Translate("Set BATT_VOLT_MULT Failed"), Strings.ERROR);
                 }
             }
         }
@@ -213,7 +214,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (MainV2.comPort.MAV.param.ContainsKey("BATT_MONITOR") &&
                     (MainV2.comPort.MAV.param["BATT_MONITOR"].Value == 3 ||
                      MainV2.comPort.MAV.param["BATT_MONITOR"].Value == 4)) {
-                  CustomMessageBox.Show("Set BATT_VOLT_MULT Failed", Strings.ERROR);
+                  CustomMessageBox.Show(UiText.Translate("Set BATT_VOLT_MULT Failed"), Strings.ERROR);
                 }
             }
         }
@@ -237,7 +238,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (MainV2.comPort.MAV.param.ContainsKey("BATT_MONITOR") &&
                     (MainV2.comPort.MAV.param["BATT_MONITOR"].Value == 3 ||
                      MainV2.comPort.MAV.param["BATT_MONITOR"].Value == 4)) {
-                  CustomMessageBox.Show("Set BATT_AMP_PERVOLT Failed", Strings.ERROR);
+                  CustomMessageBox.Show(UiText.Translate("Set BATT_AMP_PERVOLT Failed"), Strings.ERROR);
                 }
             }
         }
@@ -357,12 +358,30 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             txt_current.Text = MainV2.comPort.MAV.cs.current.ToString();
         }
 
+        internal static bool TryGetBatteryHardwareSelection(object item, int index, out int selection)
+        {
+            selection = -1;
+            if (index < 0 || index > 10 || !(item is string caption))
+                return false;
+
+            // Legacy presets are numbered 0–10 in the Designer; their labels may use a localized colon.
+            int separator = caption.IndexOfAny(new[] { ':', '：' });
+            if (separator <= 0 || string.IsNullOrWhiteSpace(caption.Substring(separator + 1)) ||
+                !string.Equals(caption.Substring(0, separator), index.ToString(CultureInfo.InvariantCulture),
+                    StringComparison.Ordinal))
+                return false;
+
+            selection = index;
+            return true;
+        }
+
         private void CMB_apmversion_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (startup)
                 return;
 
-            var selection = int.Parse(CMB_HWVersion.Text.Substring(0, 2).Replace(":", ""));
+            if (!TryGetBatteryHardwareSelection(CMB_HWVersion.SelectedItem, CMB_HWVersion.SelectedIndex, out var selection))
+                return;
 
             try
             {
@@ -435,7 +454,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch
             {
-                CustomMessageBox.Show("Set BATT_????_PIN Failed", Strings.ERROR);
+                CustomMessageBox.Show(UiText.Translate("Set BATT_????_PIN Failed"), Strings.ERROR);
             }
         }
 
@@ -463,11 +482,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (((CheckBox)sender).Checked)
             {
-                var speechstring = "WARNING, Battery at {batv} Volt, {batp} percent";
+                var speechstring = SpeechWording.Default("WARNING, Battery at {batv} Volt, {batp} percent", englishFallback: true);
                 if (Settings.Instance["speechbattery"] != null)
                     speechstring = Settings.Instance["speechbattery"].ToString();
                 if (DialogResult.Cancel ==
-                    InputBox.Show("Notification", "What do you want it to say?", ref speechstring))
+                    InputBox.Show(UiText.Translate("Notification"), UiText.Translate("What do you want it to say?"), ref speechstring))
                     return;
                 Settings.Instance["speechbattery"] = speechstring;
 
@@ -475,7 +494,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (Settings.Instance["speechbatteryvolt"] != null)
                     speechstring = Settings.Instance["speechbatteryvolt"].ToString();
                 if (DialogResult.Cancel ==
-                    InputBox.Show("Battery Level", "What Voltage do you want to warn at?", ref speechstring))
+                    InputBox.Show(UiText.Translate("Battery Level"), UiText.Translate("What Voltage do you want to warn at?"), ref speechstring))
                     return;
                 Settings.Instance["speechbatteryvolt"] = speechstring;
 
@@ -483,7 +502,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (Settings.Instance["speechbatterypercent"] != null)
                     speechstring = Settings.Instance["speechbatterypercent"].ToString();
                 if (DialogResult.Cancel ==
-                    InputBox.Show("Battery Level", "What percentage do you want to warn at?", ref speechstring))
+                    InputBox.Show(UiText.Translate("Battery Level"), UiText.Translate("What percentage do you want to warn at?"), ref speechstring))
                     return;
                 Settings.Instance["speechbatterypercent"] = speechstring;
             }
@@ -536,7 +555,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (MainV2.comPort.MAV.param.ContainsKey("BATT_MONITOR") &&
                     (MainV2.comPort.MAV.param["BATT_MONITOR"].Value == 3 ||
                      MainV2.comPort.MAV.param["BATT_MONITOR"].Value == 4)) {
-                  CustomMessageBox.Show("Set BATT_AMP_PERVOLT Failed", Strings.ERROR);
+                  CustomMessageBox.Show(UiText.Translate("Set BATT_AMP_PERVOLT Failed"), Strings.ERROR);
                 }
             }
         }

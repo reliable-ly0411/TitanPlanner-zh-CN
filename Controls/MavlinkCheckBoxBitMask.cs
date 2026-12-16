@@ -14,6 +14,7 @@ namespace MissionPlanner.Controls
         public event EventValueChanged ValueChanged;
         List<KeyValuePair<int, string>> list;
         int chkcount;
+        private bool updatingValue;
 
         MAVLink.MAV_PARAM_TYPE Type = MAVLink.MAV_PARAM_TYPE.REAL32;
 
@@ -51,12 +52,21 @@ namespace MissionPlanner.Controls
             }
             set
             {
-                for (int a = 0; a < chkcount; a++)
+                bool wasUpdating = updatingValue;
+                updatingValue = true;
+                try
                 {
-                    CheckBox chk = (CheckBox)panel1.Controls[a];
+                    for (int a = 0; a < chkcount; a++)
+                    {
+                        CheckBox chk = (CheckBox)panel1.Controls[a];
 
 
-                    chk.Checked = (((uint)value & (1 << list[a].Key)) > 0);
+                        chk.Checked = (((uint)value & (1 << list[a].Key)) > 0);
+                    }
+                }
+                finally
+                {
+                    updatingValue = wasUpdating;
                 }
             }
         }
@@ -71,7 +81,23 @@ namespace MissionPlanner.Controls
             this.Width = 700;
         }
 
+        // Opt-in only: let the native label wrap against the available row width.
+        public void SetMeasuredDescription(string text)
+        {
+            label1.MaximumSize = new System.Drawing.Size(Math.Max(1, ClientSize.Width - tableLayoutPanel1.Left
+                - tableLayoutPanel1.Padding.Horizontal - label1.Margin.Horizontal - 3), 0);
+            label1.Text = text;
+            tableLayoutPanel1.PerformLayout();
+            Height = Math.Max(Height, tableLayoutPanel1.Top + panel1.Bottom + tableLayoutPanel1.Padding.Bottom + 3);
+        }
+
         public void setup(string paramname, MAVLink.MAVLinkParamList paramlist)
+        {
+            setup(paramname, paramlist, null);
+        }
+
+        internal void setup(string paramname, MAVLink.MAVLinkParamList paramlist,
+            Func<KeyValuePair<int, string>, string> displayLabel)
         {
             this.ParamName = paramname;
 
@@ -102,7 +128,7 @@ namespace MissionPlanner.Controls
                 {
                     CheckBox chk = new CheckBox();
                     chk.AutoSize = true;
-                    chk.Text = list[a].Value.ToString();
+                    chk.Text = displayLabel == null ? list[a].Value : displayLabel(list[a]);
                     chk.Location = new System.Drawing.Point(leftside, top);
 
                     bottom = chk.Bottom;
@@ -142,6 +168,9 @@ namespace MissionPlanner.Controls
 
         void MavlinkCheckBoxBitMask_CheckedChanged(object sender, EventArgs e)
         {
+            if (updatingValue)
+                return;
+
             if (this.ValueChanged != null)
             {
                 this.ValueChanged(sender, ParamName, Value.ToString());
