@@ -439,18 +439,23 @@ namespace MissionPlanner.GCSViews
         {
             CB_3dmap = new CheckBox
             {
-                Text = "3D Map",
+                Text = UiText.Translate("3D Map"),
                 AutoSize = true
             };
             CB_3dmap.CheckedChanged += CB_3dmap_CheckedChanged;
 
             panel1.Controls.Add(CB_3dmap);
+#if !LIB
+            MapFooterLayout.Configure(tableMap, panel1, coords1, CB_tuning, CB_params, CB_3dmap, CHK_autopan);
+#else
             Position3DMapCheckbox();
             panel1.Resize += (s, e) => Position3DMapCheckbox();
+#endif
 
             // Restore saved state
         }
 
+#if LIB
         private void Position3DMapCheckbox()
         {
             if (CB_3dmap == null || CB_params == null || CHK_autopan == null)
@@ -459,6 +464,8 @@ namespace MissionPlanner.GCSViews
             CB_3dmap.Location = new Point(CB_params.Right + 10, CB_params.Top);
             CHK_autopan.Location = new Point(CB_3dmap.Right + 10, CHK_autopan.Top);
         }
+
+#endif
 
         private void SaveSplitRatio(SplitContainer split, string settingsKey)
         {
@@ -764,7 +771,7 @@ namespace MissionPlanner.GCSViews
             // Add Tools button to top-right of map
             var btnTools = new Controls.MyButton
             {
-                Text = "Tools",
+                Text = UiText.Translate("Tools"),
                 Size = new Size(50, 23),
                 Anchor = AnchorStyles.Top | AnchorStyles.Right
             };
@@ -783,7 +790,7 @@ namespace MissionPlanner.GCSViews
             // Add Propagation button to the right of Tools
             var btnPropagation = new Controls.MyButton
             {
-                Text = "Propagation",
+                Text = UiText.Translate("Propagation"),
                 Size = new Size(80, 23),
                 Anchor = AnchorStyles.Top | AnchorStyles.Left
             };
@@ -800,7 +807,7 @@ namespace MissionPlanner.GCSViews
             _doubleClickFlyToHereEnabled = Settings.Instance.GetBoolean("DoubleClickFlyToHere", true);
             var chkDoubleClickFlyToHere = new CheckBox
             {
-                Text = "Double-click Fly to Here",
+                Text = UiText.Translate("Double-click Fly to Here"),
                 AutoSize = true,
                 Anchor = AnchorStyles.Top | AnchorStyles.Left,
                 BackColor = Color.Transparent,
@@ -823,7 +830,7 @@ namespace MissionPlanner.GCSViews
             {
                 var me = e as MouseEventArgs;
                 if (me != null && (GetZoomInRect().Contains(me.Location) || GetZoomOutRect().Contains(me.Location) ||
-                                   _legendButton.HitTest(LegendArea(), me.Location)))
+                                   _legendButton.HitTest(MapOverlayArea(), me.Location)))
                 {
                     return; // Don't fly-to-here when double-clicking the map's buttons
                 }
@@ -861,7 +868,7 @@ namespace MissionPlanner.GCSViews
                     gMapControl1.Invalidate();
                 }
 
-                bool legendHover = _legendButton.HitTest(LegendArea(), e.Location);
+                bool legendHover = _legendButton.HitTest(MapOverlayArea(), e.Location);
                 if (_legendButton.SetHovered(legendHover))
                     gMapControl1.Invalidate();
 
@@ -902,7 +909,7 @@ namespace MissionPlanner.GCSViews
                         Zoomlevel.Value = Convert.ToDecimal(gMapControl1.ZoomTarget);
                     }
                 }
-                else if (e.Button == MouseButtons.Left && _legendButton.HitTest(LegendArea(), e.Location))
+                else if (e.Button == MouseButtons.Left && _legendButton.HitTest(MapOverlayArea(), e.Location))
                 {
                     _legendButton.Toggle();
                     gMapControl1.Invalidate();
@@ -3876,7 +3883,7 @@ namespace MissionPlanner.GCSViews
 
             hud1.doResize();
 
-            prop = new Propagation(gMapControl1);
+            prop = new Propagation(gMapControl1, () => MapOverlayArea().Width);
 
             // Set up panel collapsed states (but don't apply ratios yet)
             UpdateSplitContainerLayout();
@@ -5750,14 +5757,13 @@ namespace MissionPlanner.GCSViews
             distanceBar1.DoPaintRemote(e);
             _mapScaleBar?.DoPaintRemote(e, gMapControl1);
             DrawZoomButtons(e);
-            _legendButton.Draw(e.Graphics, LegendArea());
+            _legendButton.Draw(e.Graphics, MapOverlayArea());
         }
 
         /// <summary>
-        /// The part of the map the legend button takes its corner from: left of the zoom slider, which sits on
-        /// top of the map down its right edge.
+        /// Space for map overlays to the left of the visible zoom slider.
         /// </summary>
-        private Size LegendArea()
+        private Size MapOverlayArea()
         {
             int right = gMapControl1.Width;
             if (TRK_zoom.Visible && TRK_zoom.Parent != null)

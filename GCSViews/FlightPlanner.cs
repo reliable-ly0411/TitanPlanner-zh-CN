@@ -2534,12 +2534,14 @@ namespace MissionPlanner.GCSViews
         {
             try
             {
+                if (!(comboBoxMapType.SelectedItem is GMapProvider provider))
+                    return;
+
                 // check if we are setting the initial state
-                if (MainMap.MapProvider != GMapProviders.EmptyProvider &&
-                    (GMapProvider) comboBoxMapType.SelectedItem == MapboxUser.Instance)
+                if (MainMap.MapProvider != GMapProviders.EmptyProvider && provider == MapboxUser.Instance)
                 {
                     var url = Settings.Instance["MapBoxURL", ""];
-                    InputBox.Show("Enter MapBox Share URL", "Enter MapBox Share URL", ref url);
+                    InputBox.Show(UiText.Translate("Enter MapBox Share URL"), UiText.Translate("Enter MapBox Share URL"), ref url);
                     var match = Regex.Matches(url, @"\/styles\/[^\/]+\/([^\/]+)\/([^\/\.]+).*access_token=([^#&=]+)");
                     if (match != null)
                     {
@@ -2555,10 +2557,10 @@ namespace MissionPlanner.GCSViews
                     }
                 }
 
-                MainMap.MapProvider = (GMapProvider) comboBoxMapType.SelectedItem;
-                if(FlightData.mymap != null)
-                    FlightData.mymap.MapProvider = (GMapProvider) comboBoxMapType.SelectedItem;
-                Settings.Instance["MapType"] = comboBoxMapType.Text;
+                MainMap.MapProvider = provider;
+                if (FlightData.mymap != null)
+                    FlightData.mymap.MapProvider = provider;
+                Settings.Instance["MapType"] = MapTypeSettings.GetName(provider);
             }
             catch (Exception ex)
             {
@@ -7617,53 +7619,27 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
                 ((System.Timers.Timer) sender).Stop();
 
             string mapType = Settings.Instance["MapType"];
-            if (!string.IsNullOrEmpty(mapType))
+            try
             {
-                try
-                {
-                    var index = GMapProviders.List.FindIndex(x => (x.Name == mapType));
+                var provider = MapTypeSettings.FindProvider(mapType);
+                bool useChineseDefault = provider == null && L10N.ConfigLang.IsChildOf(CultureInfo.GetCultureInfo("zh-Hans"));
+                provider = provider ?? (useChineseDefault ? (GMapProvider)GMapProviders.BingSatelliteMap : GMapProviders.GoogleSatelliteMap);
 
-                    if (index != -1) comboBoxMapType.SelectedIndex = index;
-                }
-                catch (Exception ex)
-                {
-                    log.Error(ex);
-                }
-            }
-            else
-            {
-                if (L10N.ConfigLang.IsChildOf(CultureInfo.GetCultureInfo("zh-Hans")))
+                int index = GMapProviders.List.IndexOf(provider);
+                if (index == -1)
+                    return;
+
+                comboBoxMapType.SelectedIndex = index;
+                if (useChineseDefault && string.IsNullOrEmpty(mapType))
                 {
                     CustomMessageBox.Show(
-                        "亲爱的中国用户，为保证地图使用正常，已为您将默认地图自动切换到具有中国特色的【谷歌中国卫星地图】！\r\n与默认【谷歌卫星地图】的区别：使用.cn服务器，加入火星坐标修正\r\n如果您所在的地区仍然无法使用，天书同时推荐必应或高德地图，其它地图由于没有加入坐标修正功能，为确保飞行安全，请谨慎选择",
-                        "默认地图已被切换");
-
-                    try
-                    {
-                        var index = GMapProviders.List.FindIndex(x => (x.Name == "谷歌中国卫星地图"));
-
-                        if (index != -1) comboBoxMapType.SelectedIndex = index;
-                    }
-                    catch (Exception ex)
-                    {
-                        log.Error(ex);
-                    }
+                        "默认使用必应卫星地图，可在地图类型中更改。",
+                        "默认地图");
                 }
-                else
-                {
-                    mapType = "GoogleSatelliteMap";
-                    // set default
-                    try
-                    {
-                        var index = GMapProviders.List.FindIndex(x => (x.Name == mapType));
-
-                        if (index != -1) comboBoxMapType.SelectedIndex = index;
-                    }
-                    catch (Exception ex)
-                    {
-                        log.Error(ex);
-                    }
-                }
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
             }
         }
 
