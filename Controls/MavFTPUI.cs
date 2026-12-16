@@ -21,6 +21,7 @@ namespace MissionPlanner.Controls
 
         private MAVLinkInterface _mav;
         private MAVFtp _mavftp;
+        private int directoryListingRequest;
 
         public MavFTPUI() : this(MainV2.comPort)
         {
@@ -72,7 +73,7 @@ namespace MissionPlanner.Controls
 
         private async void PopulateTreeView()
         {
-            toolStripStatusLabel1.Text = "Updating Folders";
+            toolStripStatusLabel1.Text = UiText.Translate("Updating Folders");
             toolStripProgressBar1.ProgressBar.Style = ProgressBarStyle.Marquee;
 
             treeView1.BeginUpdate();
@@ -90,7 +91,7 @@ namespace MissionPlanner.Controls
                 rootNode = new TreeNode(info.Name, 0, 0);
                 rootNode.Tag = info;
                 rootDirs = await info.GetDirectories().ConfigureAwait(true);
-                await PopulateDirectories(rootDirs, rootNode).ConfigureAwait(true);
+                PopulateDirectories(rootDirs, rootNode);
                 treeView1.Nodes.Add(rootNode);
             }
             /*
@@ -99,7 +100,7 @@ namespace MissionPlanner.Controls
             {
                 rootNode = new TreeNode("@ROMFS", 0, 0);
                 rootNode.Tag = info;
-                await PopulateDirectories(await info.GetDirectories().ConfigureAwait(true), rootNode).ConfigureAwait(true);
+                PopulateDirectories(await info.GetDirectories().ConfigureAwait(true), rootNode);
                 treeView1.Nodes.Add(rootNode);
             }
             */
@@ -109,12 +110,12 @@ namespace MissionPlanner.Controls
             {
                 rootNode = new TreeNode("@SYS", 0, 0);
                 rootNode.Tag = info;
-                await PopulateDirectories(await info.GetDirectories().ConfigureAwait(true), rootNode).ConfigureAwait(true);
+                PopulateDirectories(await info.GetDirectories().ConfigureAwait(true), rootNode);
                 treeView1.Nodes.Add(rootNode);
             }
             
 
-            toolStripStatusLabel1.Text = "Ready";
+            toolStripStatusLabel1.Text = UiText.Translate("Ready");
 
             treeView1.Enabled = true;
             
@@ -127,18 +128,14 @@ namespace MissionPlanner.Controls
             TreeView1_NodeMouseClick(this, new TreeNodeMouseClickEventArgs(rootNode, MouseButtons.Left, 1, 1, 1));
         }
 
-        private async Task PopulateDirectories(DirectoryInfo[] subDirs,
-            TreeNode nodeToAddTo)
+        private void PopulateDirectories(DirectoryInfo[] subDirs, TreeNode nodeToAddTo)
         {
-            List<TreeNode> info = new List<TreeNode>();
-            TreeNode aNode;
             foreach (DirectoryInfo subDir in subDirs)
             {
-                aNode = new TreeNode(subDir.Name, 0, 0);
-                aNode.Tag = subDir;
-                aNode.ImageKey = "folder";
-                nodeToAddTo.Nodes.Add(aNode);
-                info.Add(aNode);
+                var node = new TreeNode(subDir.Name, 0, 0);
+                node.Tag = subDir;
+                node.ImageKey = "folder";
+                nodeToAddTo.Nodes.Add(node);
             }
         }
 
@@ -156,6 +153,7 @@ namespace MissionPlanner.Controls
             if (e.Node == null)
                 return;
 
+            int request = ++directoryListingRequest;
             TreeNode newSelected = e.Node;
             listView1.Items.Clear();
             DirectoryInfo nodeDirInfo = (DirectoryInfo)newSelected.Tag;
@@ -163,17 +161,21 @@ namespace MissionPlanner.Controls
             ListViewItem item = null;
 
             var dirs = await nodeDirInfo.GetDirectories().ConfigureAwait(true);
+            var files = await nodeDirInfo.GetFiles().ConfigureAwait(true);
+
+            // A newer selection owns the tree and file list, even if an older listing finishes later.
+            if (request != directoryListingRequest || IsDisposed || Disposing)
+                return;
 
             newSelected.Nodes.Clear();
-
-            await PopulateDirectories(dirs, newSelected).ConfigureAwait(true);
+            PopulateDirectories(dirs, newSelected);
 
             foreach (DirectoryInfo dir in dirs)
             {
                 item = new ListViewItem(dir.Name, 0);
                 subItems = new ListViewItem.ListViewSubItem[]
                 {
-                    new ListViewItem.ListViewSubItem(item, "Directory"),
+                    new ListViewItem.ListViewSubItem(item, UiText.Translate("Directory")),
                     new ListViewItem.ListViewSubItem(item, "".ToString()),
                     new ListViewItem.ListViewSubItem(item, ModifiedString(dir.ModifiedUtc))
                 };
@@ -182,12 +184,12 @@ namespace MissionPlanner.Controls
                 listView1.Items.Add(item);
             }
 
-            foreach (var file in await nodeDirInfo.GetFiles())
+            foreach (var file in files)
             {
                 item = new ListViewItem(file.Name, 1);
                 subItems = new ListViewItem.ListViewSubItem[]
                 {
-                    new ListViewItem.ListViewSubItem(item, "File"),
+                    new ListViewItem.ListViewSubItem(item, UiText.Translate("File")),
                     new ListViewItem.ListViewSubItem(item, file.Size.ToSizeUnits()),
                     new ListViewItem.ListViewSubItem(item, ModifiedString(file.ModifiedUtc))
                 };
@@ -326,13 +328,13 @@ namespace MissionPlanner.Controls
 
         private async void DownloadToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            toolStripStatusLabel1.Text = "Download ";
+            toolStripStatusLabel1.Text = UiText.Translate("Download ");
             var sfd = new FolderBrowserDialog();
             sfd.SelectedPath = Settings.GetUserDataDirectory();
             var dr = sfd.ShowDialog();
             foreach (ListViewItem listView1SelectedItem in listView1.SelectedItems)
             {
-                toolStripStatusLabel1.Text = "Download " + listView1SelectedItem.Text;
+                toolStripStatusLabel1.Text = UiText.Translate("Download ") + listView1SelectedItem.Text;
                 if (dr == DialogResult.OK)
                 {
                     var path = treeView1.SelectedNode.FullPath + "/" + listView1SelectedItem.Text;
@@ -388,7 +390,7 @@ namespace MissionPlanner.Controls
                 }
             }
 
-            toolStripStatusLabel1.Text = "Ready";
+            toolStripStatusLabel1.Text = UiText.Translate("Ready");
         }
 
         private async void UploadToolStripMenuItem_Click(object sender, EventArgs e)
@@ -418,7 +420,7 @@ namespace MissionPlanner.Controls
 
         private async Task UploadFile(string ofdFileName)
         {
-            toolStripStatusLabel1.Text = "Upload " + Path.GetFileName(ofdFileName);
+            toolStripStatusLabel1.Text = UiText.Translate("Upload ") + Path.GetFileName(ofdFileName);
             var fn = treeView1.SelectedNode.FullPath + "/" + Path.GetFileName(ofdFileName);
             ProgressReporterDialogue prd = new ProgressReporterDialogue();
             CancellationTokenSource cancel = new CancellationTokenSource();
@@ -446,7 +448,7 @@ namespace MissionPlanner.Controls
                     return;
                 }
 
-                prd.UpdateProgressAndStatus(-1, "Calc CRC");
+                prd.UpdateProgressAndStatus(-1, UiText.Translate("Calc CRC"));
                 uint crc = 0;
                 _mavftp.kCmdCalcFileCRC32(fn, ref crc, cancel);
                 var crc32a = MAVFtp.crc_crc32(0, File.ReadAllBytes(ofdFileName));
@@ -457,7 +459,7 @@ namespace MissionPlanner.Controls
             };
             prd.RunBackgroundOperationAsync();
             _mavftp.Progress -= progress;
-            toolStripStatusLabel1.Text = "Ready";
+            toolStripStatusLabel1.Text = UiText.Translate("Ready");
         }
 
         private void DeleteToolStripMenuItem_Click(object sender, EventArgs e)
@@ -473,7 +475,7 @@ namespace MissionPlanner.Controls
 
             foreach (ListViewItem listView1SelectedItem in listView1.SelectedItems)
             {
-                toolStripStatusLabel1.Text = "Delete " + listView1SelectedItem.Text;
+                toolStripStatusLabel1.Text = UiText.Translate("Delete ") + listView1SelectedItem.Text;
                 ProgressReporterDialogue prd = new ProgressReporterDialogue();
                 CancellationTokenSource cancel = new CancellationTokenSource();
                 prd.doWorkArgs.CancelRequestChanged += (o, args) =>
@@ -504,7 +506,7 @@ namespace MissionPlanner.Controls
                     }
 
                     if (!success)
-                        CustomMessageBox.Show(isDirectory ? "Failed to delete folder" : "Failed to delete file", text);
+                        CustomMessageBox.Show(UiText.Translate(isDirectory ? "Failed to delete folder" : "Failed to delete file"), text);
                 };
 
                 prd.RunBackgroundOperationAsync();
@@ -513,7 +515,7 @@ namespace MissionPlanner.Controls
 
             TreeView1_NodeMouseClick(null,
                 new TreeNodeMouseClickEventArgs(treeView1.SelectedNode, MouseButtons.Left, 1, 1, 1));
-            toolStripStatusLabel1.Text = "Ready";
+            toolStripStatusLabel1.Text = UiText.Translate("Ready");
         }
 
         private static bool IsDirectory(ListViewItem item)
@@ -551,13 +553,13 @@ namespace MissionPlanner.Controls
             prd.RunBackgroundOperationAsync();
             TreeView1_NodeMouseClick(null,
                 new TreeNodeMouseClickEventArgs(treeView1.SelectedNode, MouseButtons.Left, 1, 1, 1));
-            toolStripStatusLabel1.Text = "Ready";
+            toolStripStatusLabel1.Text = UiText.Translate("Ready");
         }
 
         private void NewFolderToolStripMenuItem_Click(object sender, EventArgs e)
         {
             string folder = "";
-            var dr = InputBox.Show("Folder Name", "Enter folder name", ref folder);
+            var dr = InputBox.Show(UiText.Translate("Folder Name"), UiText.Translate("Enter folder name"), ref folder);
             if (dr == DialogResult.OK)
             {
                 ProgressReporterDialogue prd = new ProgressReporterDialogue();
@@ -575,7 +577,7 @@ namespace MissionPlanner.Controls
                     if (!_mavftp.kCmdCreateDirectory(fullPath + "/" + folder,
                         cancel))
                     {
-                        CustomMessageBox.Show("Failed to create directory", Strings.ERROR);
+                        CustomMessageBox.Show(UiText.Translate("Failed to create directory"), Strings.ERROR);
                     }
                 };
 
@@ -584,7 +586,7 @@ namespace MissionPlanner.Controls
 
             TreeView1_NodeMouseClick(null,
                 new TreeNodeMouseClickEventArgs(treeView1.SelectedNode, MouseButtons.Left, 1, 1, 1));
-            toolStripStatusLabel1.Text = "Ready";
+            toolStripStatusLabel1.Text = UiText.Translate("Ready");
         }
 
         private void GetCRC32ToolStripMenuItem_Click(object sender, EventArgs e)
@@ -648,7 +650,7 @@ namespace MissionPlanner.Controls
 
         private void DownloadBurstToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            toolStripStatusLabel1.Text = "Download ";
+            toolStripStatusLabel1.Text = UiText.Translate("Download ");
             var sfd = new FolderBrowserDialog();
             sfd.SelectedPath = Settings.GetUserDataDirectory();
             var dr = sfd.ShowDialog();
@@ -656,7 +658,7 @@ namespace MissionPlanner.Controls
             {
                 if (dr == DialogResult.OK)
                 {
-                    toolStripStatusLabel1.Text = "Download " + listView1SelectedItem.Text;
+                    toolStripStatusLabel1.Text = UiText.Translate("Download ") + listView1SelectedItem.Text;
                     var path = treeView1.SelectedNode.FullPath + "/" + listView1SelectedItem.Text;
                     ProgressReporterDialogue prd = new ProgressReporterDialogue();
                     CancellationTokenSource cancel = new CancellationTokenSource();
@@ -711,7 +713,7 @@ namespace MissionPlanner.Controls
                 }
             }
 
-            toolStripStatusLabel1.Text = "Ready";
+            toolStripStatusLabel1.Text = UiText.Translate("Ready");
         }
 
         private void MavFTPUI_Load(object sender, EventArgs e)
@@ -730,33 +732,33 @@ namespace MissionPlanner.Controls
                 try
                 {
                     MavFtpDokan.Unmount(DefaultMountPoint);
-                    btnMountFuse.Text = "Mount as Drive";
-                    toolStripStatusLabel1.Text = "FUSE drive unmounted";
+                    btnMountFuse.Text = UiText.Translate("Mount as Drive");
+                    toolStripStatusLabel1.Text = UiText.Translate("FUSE drive unmounted");
                 }
                 catch (Exception ex)
                 {
                     log.Error("Unmount error", ex);
-                    CustomMessageBox.Show("Failed to unmount: " + ex.Message);
+                    CustomMessageBox.Show(UiText.Translate("Failed to unmount: ") + ex.Message);
                 }
             }
             else
             {
                 // Ask user for mount point
                 string mountPoint = DefaultMountPoint;
-                var dr = InputBox.Show("Mount Point", "Enter drive letter or path (e.g. M:\\)", ref mountPoint);
+                var dr = InputBox.Show(UiText.Translate("Mount Point"), UiText.Translate("Enter drive letter or path (e.g. M:\\)"), ref mountPoint);
                 if (dr != DialogResult.OK)
                     return;
 
                 try
                 {
                     MavFtpDokan.Mount(_mavftp, mountPoint);
-                    btnMountFuse.Text = "Unmount Drive";
-                    toolStripStatusLabel1.Text = "FUSE drive mounted at " + mountPoint;
+                    btnMountFuse.Text = UiText.Translate("Unmount Drive");
+                    toolStripStatusLabel1.Text = UiText.Translate("FUSE drive mounted at ") + mountPoint;
                 }
                 catch (Exception ex)
                 {
                     log.Error("Mount error", ex);
-                    CustomMessageBox.Show("Failed to mount: " + ex.Message + "\n\nMake sure Dokan driver is installed.");
+                    CustomMessageBox.Show(UiText.Translate("Failed to mount: ") + ex.Message + UiText.Translate("\n\nMake sure Dokan driver is installed."));
                 }
             }
         }

@@ -239,7 +239,7 @@ namespace MissionPlanner.Controls
             this.but_graphit.Name = "but_graphit";
             this.but_graphit.Size = new System.Drawing.Size(75, 23);
             this.but_graphit.TabIndex = 4;
-            this.but_graphit.Text = "Graph It";
+            this.but_graphit.Text = UiText.Translate("Graph It");
             this.but_graphit.UseVisualStyleBackColor = true;
             this.but_graphit.Click += new System.EventHandler(this.but_graphit_Click);
             // 
@@ -250,7 +250,7 @@ namespace MissionPlanner.Controls
             this.chk_gcstraffic.Name = "chk_gcstraffic";
             this.chk_gcstraffic.Size = new System.Drawing.Size(111, 17);
             this.chk_gcstraffic.TabIndex = 5;
-            this.chk_gcstraffic.Text = "Show GCS Traffic";
+            this.chk_gcstraffic.Text = UiText.Translate("Show GCS Traffic");
             this.chk_gcstraffic.UseVisualStyleBackColor = true;
             this.chk_gcstraffic.CheckedChanged += new System.EventHandler(this.chk_gcstraffic_CheckedChanged);
             // 
@@ -263,7 +263,7 @@ namespace MissionPlanner.Controls
             this.Controls.Add(this.comboBox1);
             this.Controls.Add(this.groupBox1);
             this.Name = "MAVLinkInspector";
-            this.Text = "Mavlink Inspector";
+            this.Text = UiText.Translate("Mavlink Inspector");
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MAVLinkInspector_FormClosing);
             this.groupBox1.ResumeLayout(false);
             this.ResumeLayout(false);
@@ -321,26 +321,26 @@ namespace MissionPlanner.Controls
 
         private void treeView1_AfterSelect(object sender, TreeViewEventArgs e)
         {
-            if (e == null || e.Node == null || e.Node.Parent == null)
+            selectedmsgid = null;
+            but_graphit.Enabled = false;
+
+            // The graph needs a field under a message: system, component, message, then field.
+            var node = e?.Node;
+            if (node?.Parent == null || node.Level != 3 || !int.TryParse(node.Parent.Name, out _))
                 return;
 
-            int throwaway = 0;
-            if (int.TryParse(e.Node.Parent.Name, out throwaway))
-            {
-                selectedmsgid = e.Node.FullPath;
-                but_graphit.Enabled = true;
-            }
-            else
-            {
-                but_graphit.Enabled = false;
-            }
+            selectedmsgid = node.FullPath;
+            but_graphit.Enabled = true;
         }
 
         int history = 50;
 
         private void but_graphit_Click(object sender, EventArgs e)
         {
-            InputBox.Show("Points", "Points of history?", ref history);
+            if (selectedmsgid == null)
+                return;
+
+            InputBox.Show(UiText.Translate("Points"), UiText.Translate("Points of history?"), ref history);
             var form = new Form() { Size = new Size(640, 480) };
             var zg1 = new ZedGraphControl() { Dock = DockStyle.Fill };
             var path = selectedmsgid.Split('\\');
