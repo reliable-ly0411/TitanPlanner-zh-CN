@@ -1,169 +1,124 @@
-name: DotNet Build
+name: Validate Windows candidate (manual or new upstream release)
 on:
-  push:
-    branches:
-      - development
-      - master
   workflow_dispatch:
-
+  workflow_call:
+    inputs:
+      source_ref:
+        type: string
+        required: true
+      release_manifest:
+        type: string
+        required: true
 permissions:
-  contents: write
-
-# One run per branch at a time, so each release's notes start where the previous release's ended
+  contents: read
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: windows-candidate-${{ github.ref }}
   cancel-in-progress: false
-
 jobs:
-  build:
-    name: Build Release
-    runs-on: windows-latest
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.source_ref || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Reconstruct released tag plus pinned downstream patch
+        shell: bash
+        env:
+          RELEASE_MANIFEST: ${{ inputs.release_manifest }}
+          POLICY_SHA: ${{ github.workflow_sha }}
+        # Retry the original manifest with this run's immutable policy revision.
+        # The materializer still restores the original downstream control files.
+        run: |
+          git show "$POLICY_SHA:.github/release_policy/policy.py" > "$RUNNER_TEMP/release-policy.py"
+          python3 "$RUNNER_TEMP/release-policy.py" materialize
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+        with:
+          dotnet-version: '8.0.x'
+      - name: Check both Chinese packs and automation invariants
+        run: |
+          python3 scripts/localization/verify_zh_hans.py
+          python3 -m unittest discover -s scripts/ci/tests -v
+          dotnet run --project MissionPlannerTests/Localization/Localization.csproj -c Release
+  windows:
+    needs: validate
+    runs-on: windows-2022
+    timeout-minutes: 45
     env:
-      IS_DEV: ${{ github.ref == 'refs/heads/development' }}
-      IS_MASTER: ${{ github.ref == 'refs/heads/master' }}
-      MSI_NAME: TitanPlanner-Installer.msi
-      ZIP_NAME: TitanPlanner.zip
-
+      CI: 'true'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
+          python-version: '3.12'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.source_ref || github.sha }}
           submodules: true
-          fetch-depth: 10
-
-      - name: Build
-        shell: pwsh
-        run: |
-          $msbuildPath = Split-Path (& "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires Microsoft.Component.MSBuild -find MSBuild\Current\Bin\amd64\MSBuild.exe | Select-Object -First 1) -Parent
-          $env:PATH = $msbuildPath + ';' + $env:PATH
-          nuget locals all -clear
-          msbuild -v:m -restore -t:Build -p:Configuration=Release MissionPlanner.sln
-
-      - name: MAVLink protocol regression tests
-        shell: pwsh
-        run: |
-          dotnet test MissionPlannerTests/MissionPlannerTests.csproj --configuration Release --filter FullyQualifiedName~Sysid32Tests --logger "trx;LogFileName=sysid32.trx"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-      - name: Cleanup
-        shell: pwsh
-        run: |
-          cd bin\Release\net461
-          gci plugins | ForEach-Object { if (Test-Path $_.Name -PathType Leaf) { Write-Host "Remove" $_.FullName ; Remove-Item $_.FullName } else { Write-Host $_.Name } }
-          copy version.txt ..\..\..\
-          7z a -tzip ..\..\..\${{ env.ZIP_NAME }} *
-          cd ..
-          .\md5sum.exe net461 > ..\..\checksums.txt
-
-      - name: Create MSI
-        shell: pwsh
-        run: |
-          cd Msi
-          if (Test-Path installer.wxs) { Remove-Item installer.wxs }
-          & ".\net472\wix.exe" "..\bin\Release\net461"
-          & "$env:WIX\bin\candle.exe" installer.wxs -ext WiXNetFxExtension -ext WixDifxAppExtension -ext WixUIExtension.dll -ext WixUtilExtension -ext WixIisExtension
-          & "$env:WIX\bin\light.exe" installer.wixobj "$env:WIX\bin\difxapp_x86.wixlib" -sval -o ${{ env.MSI_NAME }} -ext WiXNetFxExtension -ext WixDifxAppExtension -ext WixUIExtension.dll -ext WixUtilExtension -ext WixIisExtension
-          Move-Item ${{ env.MSI_NAME }} ..\${{ env.MSI_NAME }}
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: MissionPlannerBeta
-          path: bin\Release\net461
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: MSI
-          path: ${{ env.MSI_NAME }}
-
-      - name: Get version from version.txt
-        id: version
-        shell: pwsh
-        run: |
-          $version = Get-Content "version.txt" -Raw
-          $version = $version.Trim()
-          echo "VERSION=$version" >> $env:GITHUB_OUTPUT
-          echo "Found version: $version"
-
-      - name: Release notes
-        if: ${{ env.IS_DEV == 'true' || env.IS_MASTER == 'true' }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Reconstruct released tag plus pinned downstream patch
         shell: bash
         env:
-          GH_REPO: ${{ github.repository }}
-          VERSION: ${{ steps.version.outputs.VERSION }}
+          RELEASE_MANIFEST: ${{ inputs.release_manifest }}
+          POLICY_SHA: ${{ github.workflow_sha }}
+        # Retry the original manifest with this run's immutable policy revision.
+        # The materializer still restores the original downstream control files.
         run: |
-          # The build checkout is shallow and tagless. The notes need the full commit graph, the tags
-          # and upstream's history, so they read a separate commits-only (treeless) clone; converting
-          # the shallow checkout with `fetch --unshallow --filter=tree:0` crashes git's pack-objects.
-          git clone -q --bare --filter=tree:0 "$GITHUB_SERVER_URL/$GH_REPO.git" "$RUNNER_TEMP/history.git"
-          export GIT_DIR="$RUNNER_TEMP/history.git"
-          git update-ref --no-deref HEAD "$GITHUB_SHA"
-          git remote add upstream https://github.com/ArduPilot/MissionPlanner.git
-          git config remote.upstream.promisor true
-          git config remote.upstream.partialclonefilter tree:0
-          git fetch -q --no-tags --filter=tree:0 upstream master
-          mkdir notes
-          if [ "$IS_DEV" = true ]; then
-            channel=development
-            export RELEASE_TITLE="TitanPlanner $VERSION (development build)"
-          else
-            channel=master
-            export RELEASE_TITLE="TitanPlanner $VERSION"
-          fi
-          bash .github/scripts/release-notes.sh "$channel" notes/release-notes.md notes/ChangeLog.txt
-          cat notes/release-notes.md >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Publish development build
-        if: ${{ env.IS_DEV == 'true' }}
+          git show "$POLICY_SHA:.github/release_policy/policy.py" > "$RUNNER_TEMP/release-policy.py"
+          python3 "$RUNNER_TEMP/release-policy.py" materialize
+      - name: Record actual assembled source
+        id: source
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          # Replace the rolling release, and its tag so the new one is created on this commit
-          gh release delete development-build --yes --cleanup-tag || true
-          gh api -X DELETE "repos/$GH_REPO/git/refs/tags/development-build" > /dev/null 2>&1 || true
-          gh release create development-build --target "$GITHUB_SHA" --prerelease --title "Development Build" \
-            --notes-file notes/release-notes.md \
-            "$ZIP_NAME" "$MSI_NAME" checksums.txt version.txt notes/ChangeLog.txt
-
-      - name: Publish release
-        if: ${{ env.IS_MASTER == 'true' }}
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          VERSION: ${{ steps.version.outputs.VERSION }}
-        run: |
-          gh release create "TitanPlanner-$VERSION" --target "$GITHUB_SHA" --latest --title "TitanPlanner $VERSION" \
-            --notes-file notes/release-notes.md \
-            "$ZIP_NAME" "$MSI_NAME" checksums.txt version.txt notes/ChangeLog.txt
-
-  buildDebug:
-    name: Build Debug
-    runs-on: windows-latest
-
-    steps:
-      - uses: actions/checkout@v4
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
         with:
-          submodules: true
-          fetch-depth: 10
-
-      - name: Cache multiple paths
-        uses: actions/cache@v4
-        with:
-          path: |
-            **/obj/**
-          key: ${{ runner.os }}-buildDebug
-
-      - name: Build
+          dotnet-version: '8.0.x'
+      - name: Build Release using the independent SDK
+        shell: pwsh
+        run: ./scripts/localization/build_windows.ps1 -OutputDirectory "$env:RUNNER_TEMP\TitanPlanner-release"
+      - name: Run Windows regression tests and both Chinese interfaces
+        shell: pwsh
+        run: ./scripts/ci/test_windows.ps1 -BuildDirectory "$env:RUNNER_TEMP\TitanPlanner-release" -ResultsDirectory "$env:RUNNER_TEMP\test-results"
+      - name: Build Debug
+        shell: pwsh
+        run: ./scripts/localization/build_windows.ps1 -Configuration Debug -OutputDirectory "$env:RUNNER_TEMP\TitanPlanner-debug"
+      - name: Audit resolved dependencies
         shell: pwsh
         run: |
-          $msbuildPath = Split-Path (& "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires Microsoft.Component.MSBuild -find MSBuild\Current\Bin\amd64\MSBuild.exe | Select-Object -First 1) -Parent
-          $env:PATH = $msbuildPath + ';' + $env:PATH
-          nuget locals all -clear
-          msbuild -v:m -restore -t:Build -p:Configuration=Debug MissionPlanner.sln
-
-      - name: Cleanup
+          dotnet list MissionPlanner.csproj package --vulnerable --include-transitive --format json > "$env:RUNNER_TEMP\test-results\dependencies.json"
+          if ($LASTEXITCODE) { throw 'Dependency audit failed' }
+          python scripts/ci/check_audit.py "$env:RUNNER_TEMP\test-results\dependencies.json"
+      - name: Package and round-trip verify Windows ZIP
         shell: pwsh
+        env:
+          BUILD_SHA: ${{ steps.source.outputs.sha }}
+        run: python scripts/ci/package_windows.py "$env:RUNNER_TEMP\TitanPlanner-release" "$env:RUNNER_TEMP\release" "$env:BUILD_SHA"
+      - name: Build Chinese MSI from the verified ZIP payload
+        shell: pwsh
+        env:
+          BUILD_SHA: ${{ steps.source.outputs.sha }}
         run: |
-          cd bin\Debug\net461
-          gci plugins | ForEach-Object { if (Test-Path $_.Name -PathType Leaf) { Write-Host "Remove" $_.FullName ; Remove-Item $_.FullName } else { Write-Host $_.Name } }
+          python scripts/ci/package_msi.py "$env:RUNNER_TEMP\release" "$env:BUILD_SHA" "$env:GITHUB_RUN_NUMBER" "$env:RUNNER_TEMP\msi-work"
+          if ($LASTEXITCODE) { throw 'MSI build failed' }
+      - name: Test MSI install, repair, uninstall and preservation of personal data
+        shell: pwsh
+        env:
+          BUILD_SHA: ${{ steps.source.outputs.sha }}
+        run: python scripts/ci/test_msi.py "$env:RUNNER_TEMP\release" "$env:BUILD_SHA" "$env:RUNNER_TEMP\test-results"
+      - name: Bind final package bytes to this successful native build
+        shell: pwsh
+        run: python .github/release_policy/receipt.py "$env:RUNNER_TEMP/release" windows
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: windows-release
+          path: ${{ runner.temp }}/release/*
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: test-results
+          path: ${{ runner.temp }}/test-results/
+          retention-days: 14

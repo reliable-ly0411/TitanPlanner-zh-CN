@@ -1,0 +1,24 @@
+name: Fast-forward Mission Planner reference mirror
+on:
+  schedule:
+    - cron: '37 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: missionplanner-reference-mirror
+  cancel-in-progress: false
+jobs:
+  mirror:
+    if: github.repository == 'reliable-ly0411/TitanPlanner-zh-CN' && github.ref == 'refs/heads/zh-CN'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.workflow_sha }}
+          sparse-checkout: scripts/ci/mirror_upstreams.py
+          sparse-checkout-cone-mode: false
+      - name: Refresh missionmain without merging or force pushing
+        run: python3 scripts/ci/mirror_upstreams.py missionmain
