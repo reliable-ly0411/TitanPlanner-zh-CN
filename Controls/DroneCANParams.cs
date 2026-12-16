@@ -5,6 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -14,6 +15,8 @@ using System.Threading.Tasks;
 using System.Timers;
 using System.Windows.Forms;
 using DroneCAN;
+using DroneCanSoftwareVersion = DroneCAN.DroneCAN.uavcan_protocol_SoftwareVersion;
+using DroneCanParameterValueType = DroneCAN.DroneCAN.uavcan_protocol_param_Value.uavcan_protocol_param_Value_type_t;
 
 namespace MissionPlanner.Controls
 {
@@ -45,7 +48,7 @@ namespace MissionPlanner.Controls
 
             InitializeComponent();
 
-            this.Text = "UAVCAN Params - " + node;
+            this.Text = UiText.Translate("UAVCAN Params - ") + node;
 
             Params.CellValidating += CellValidatingEvtHdlr;
         }
@@ -92,6 +95,22 @@ namespace MissionPlanner.Controls
             }
         }
 
+        private ApPeriphParameterDescriptions GetParameterDescriptions()
+        {
+            if (CultureInfo.CurrentUICulture.Name != "zh-CN" || !_can.NodeInfo.TryGetValue(_node, out var node))
+                return null;
+
+            var version = node.software_version;
+            const byte requiredFields =
+                (byte)DroneCanSoftwareVersion.UAVCAN_PROTOCOL_SOFTWAREVERSION_OPTIONAL_FIELD_FLAG_VCS_COMMIT |
+                (byte)DroneCanSoftwareVersion.UAVCAN_PROTOCOL_SOFTWAREVERSION_OPTIONAL_FIELD_FLAG_IMAGE_CRC;
+            if ((version.optional_field_flags & requiredFields) != requiredFields) return null;
+
+            var hardware = node.hardware_version;
+            return ApPeriphParameterDescriptions.ForNode((hardware.major << 8) | hardware.minor,
+                version.major, version.minor, version.vcs_commit, version.image_crc);
+        }
+
         internal void processToScreen()
         {
             toolTip1.RemoveAll();
@@ -104,6 +123,7 @@ namespace MissionPlanner.Controls
                 list.Add(item);
 
             var rowlist = new List<DataGridViewRow>();
+            var descriptions = GetParameterDescriptions();
 
             // process hashdefines and update display
             Parallel.ForEach(list, value =>
@@ -115,15 +135,17 @@ namespace MissionPlanner.Controls
                 lock (rowlist)
                     rowlist.Add(row);
                 row.CreateCells(Params);
+                var parameter = _paramlist.First(a => ASCIIEncoding.ASCII.GetString(a.name, 0, a.name_len) == value);
                 row.Cells[Command.Index].Value = value;
-                row.Cells[Value.Index].Value = _paramlist
-                    .First(a => ASCIIEncoding.ASCII.GetString(a.name, 0, a.name_len) == value).value.GetValue();
-                row.Cells[Min.Index].Value = _paramlist
-                    .First(a => ASCIIEncoding.ASCII.GetString(a.name, 0, a.name_len) == value).min_value.GetValue();
-                row.Cells[Max.Index].Value = _paramlist
-                    .First(a => ASCIIEncoding.ASCII.GetString(a.name, 0, a.name_len) == value).max_value.GetValue();
-                row.Cells[Default.Index].Value = _paramlist
-                    .First(a => ASCIIEncoding.ASCII.GetString(a.name, 0, a.name_len) == value).default_value.GetValue();
+                row.Cells[Value.Index].Value = parameter.value.GetValue();
+                row.Cells[Min.Index].Value = parameter.min_value.GetValue();
+                row.Cells[Max.Index].Value = parameter.max_value.GetValue();
+                row.Cells[Default.Index].Value = parameter.default_value.GetValue();
+                var valueType = parameter.value.uavcan_protocol_param_Value_type;
+                var isRealValue = valueType == DroneCanParameterValueType.UAVCAN_PROTOCOL_PARAM_VALUE_TYPE_REAL_VALUE;
+                if (descriptions != null &&
+                    (isRealValue || valueType == DroneCanParameterValueType.UAVCAN_PROTOCOL_PARAM_VALUE_TYPE_INTEGER_VALUE))
+                    row.Cells[Command.Index].ToolTipText = descriptions.Describe(value, isRealValue) ?? "";
                 var fav_params = Settings.Instance.GetList("fav_params");
                 row.Cells[Fav.Index].Value = fav_params.Contains(value);
 
@@ -246,7 +268,7 @@ namespace MissionPlanner.Controls
                 //If it's the value column, but the new value isn't in min-to-max range...
                 if (GetIsValue(e) && !GetIsInRange(e))
                 {
-                    CustomMessageBox.Show("Invalid value \"" + Params.EditingControl.Text + "\"");
+                    CustomMessageBox.Show(UiText.Translate("Invalid value \"") + Params.EditingControl.Text + "\"");
                     //Replace the editor's text with the existing cell text.
                     Params.EditingControl.Text = Params[e.ColumnIndex, e.RowIndex].Value.ToString();
                 }
@@ -261,15 +283,15 @@ namespace MissionPlanner.Controls
             try
             {
                 if (!_can.SaveConfig(_node))
-                    CustomMessageBox.Show("Failed to save");
+                    CustomMessageBox.Show(UiText.Translate("Failed to save"));
             }
             catch
             {
-                CustomMessageBox.Show("Invalid command");
+                CustomMessageBox.Show(UiText.Translate("Invalid command"));
                 return;
             }
 
-            CustomMessageBox.Show("Parameters committed to non-volatile memory");
+            CustomMessageBox.Show(UiText.Translate("Parameters committed to non-volatile memory"));
             return;
         }
 
@@ -350,7 +372,7 @@ namespace MissionPlanner.Controls
         private void BUT_reset_params_Click(object sender, EventArgs e)
         {
             if (
-                CustomMessageBox.Show("This will reset all params to their default value\nAre you sure?", "Reset",
+                CustomMessageBox.Show(UiText.Translate("This will reset all params to their default value\nAre you sure?"), UiText.Translate("Reset"),
                     MessageBoxButtons.YesNo) == (int)DialogResult.Yes)
             {
                 try
@@ -362,7 +384,7 @@ namespace MissionPlanner.Controls
 
 
                     CustomMessageBox.Show(
-                        "Your board is now rebooting, You will be required to reconnect to the autopilot.");
+                        UiText.Translate("Your board is now rebooting, You will be required to reconnect to the autopilot."));
                 }
                 catch (Exception ex)
                 {
@@ -407,7 +429,7 @@ namespace MissionPlanner.Controls
 
         private void BUT_writePIDS_Click(object sender, EventArgs e)
         {
-            if (Common.MessageShowAgain("Write Raw Params", "Are you Sure?") != DialogResult.OK)
+            if (Common.MessageShowAgain("Write Raw Params", UiText.Translate("Are you Sure?")) != DialogResult.OK)
                 return;
 
             // sort with enable at the bottom - this ensures params are set before the function is disabled
@@ -461,16 +483,16 @@ namespace MissionPlanner.Controls
                 {
                     log.Error(ex);
                     failed++;
-                    CustomMessageBox.Show("Set " + value + " Failed " + ex.ToString());
+                    CustomMessageBox.Show(UiText.Translate("Set ") + value + UiText.Translate(" Failed ") + ex.ToString());
                 }
             }
 
             _can.SaveConfig(_node);
 
             if (failed > 0)
-                CustomMessageBox.Show("Some Parameters Failed to be saved.", "Saved");
+                CustomMessageBox.Show(UiText.Translate("Some Parameters Failed to be saved."), UiText.Translate("Saved"));
             else
-                CustomMessageBox.Show("Parameters successfully saved.", "Saved");
+                CustomMessageBox.Show(UiText.Translate("Parameters successfully saved."), UiText.Translate("Saved"));
         }
 
         private void chk_modified_CheckedChanged(object sender, EventArgs e)
@@ -491,7 +513,8 @@ namespace MissionPlanner.Controls
                 {
                     foreach (DataGridViewCell cell in row.Cells)
                     {
-                        if (cell.Value != null && filter.IsMatch(cell.Value.ToString()))
+                        if ((cell.Value != null && filter.IsMatch(cell.Value.ToString())) ||
+                            (cell.ColumnIndex == Command.Index && cell.ToolTipText.Length > 0 && filter.IsMatch(cell.ToolTipText)))
                         {
                             row.Visible = true;
                             break;
@@ -580,7 +603,7 @@ namespace MissionPlanner.Controls
                 {
                     list += item + " ";
                 }
-                Common.MessageShowAgain("No matching Params", "Missing " + missed + " params\n" + list);
+                Common.MessageShowAgain("No matching Params", UiText.Translate("Missing ") + missed + UiText.Translate(" params\n") + list);
             }
         }
         private void OnParamsOnSortCompare(object sender, DataGridViewSortCompareEventArgs args)

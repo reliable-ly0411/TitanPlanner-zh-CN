@@ -59,8 +59,10 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         public ConfigRawParams()
         {
             InitializeComponent();
+            InitializeParameterDescriptions();
             _metadataLoadTimer.Elapsed += MetadataLoadTimerOnElapsed;
             Params.Sorted += (s, e) => ScheduleVisibleMetadataLoad();
+            Params.SortCompare += OnParamsOnSortCompare;
 
             // Reset (to defaults) is the one destructive button: apart from the others at the toolbar's right edge, and
             // plain (Activate styles it). The toolbar keeps room for it, so its buttons wrap before they reach it.
@@ -198,6 +200,15 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             BUT_writePIDS_Click(null, null);
         }
 
+        // Only the label slots in a native file-dialog filter are display text.
+        private static string LocalizeParameterFileFilter(string filter)
+        {
+            var parts = filter.Split('|');
+            for (var i = 0; i + 1 < parts.Length; i += 2)
+                parts[i] = UiText.Translate(parts[i]);
+            return string.Join("|", parts);
+        }
+
         private void BUT_load_Click(object sender, EventArgs e)
         {
             using (var ofd = new OpenFileDialog
@@ -205,7 +216,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 AddExtension = true,
                 DefaultExt = ".param",
                 RestoreDirectory = true,
-                Filter = ParamFile.FileMask
+                Filter = LocalizeParameterFileFilter(ParamFile.FileMask)
             })
             {
                 var dr = ofd.ShowDialog();
@@ -291,7 +302,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 {
                     list += item + " ";
                 }
-                Common.MessageShowAgain("No matching Params", "Missing " + missed + " params\n" + list);
+                Common.MessageShowAgain("No matching Params", UiText.Translate("Missing ") + missed + UiText.Translate(" params\n") + list);
             }
         }
 
@@ -302,7 +313,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 AddExtension = true,
                 DefaultExt = ".param",
                 RestoreDirectory = true,
-                Filter = "Param List|*.param;*.parm"
+                Filter = LocalizeParameterFileFilter("Param List|*.param;*.parm")
             })
             {
                 var dr = sfd.ShowDialog();
@@ -343,7 +354,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             // Disable button and show writing status
             string originalText = BUT_writePIDS.Text;
             BUT_writePIDS.Enabled = false;
-            BUT_writePIDS.Text = "Writing...";
+            BUT_writePIDS.Text = UiText.Translate("Writing...");
             BUT_writePIDS.Refresh();
 
             try
@@ -354,7 +365,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 {
                     if (MainV2.comPort.BaseStream == null || !MainV2.comPort.BaseStream.IsOpen)
                     {
-                        CustomMessageBox.Show("Your are not connected", Strings.ERROR);
+                        CustomMessageBox.Show(UiText.Translate("Your are not connected"), Strings.ERROR);
                         return;
                     }
 
@@ -397,27 +408,27 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 catch
                 {
                     error++;
-                    CustomMessageBox.Show("Set " + value + " Failed");
+                    CustomMessageBox.Show(UiText.Translate("Set ") + value + UiText.Translate(" Failed"));
                 }
             }
 
             //Check if reboot is required
             if (reboot)
             {
-               CustomMessageBox.Show("Reboot is required for some parameters to take effect.", "Reboot Required");
+               CustomMessageBox.Show(UiText.Translate("Reboot is required for some parameters to take effect."), UiText.Translate("Reboot Required"));
             }
 
             if (MainV2.comPort.MAV.param.TotalReceived != MainV2.comPort.MAV.param.TotalReported )
             {
                 if (MainV2.comPort.MAV.cs.armed)
                 {
-                    CustomMessageBox.Show("The number of available parameters changed, until full param refresh is done, some parameters will not be available.", "Params");
+                    CustomMessageBox.Show(UiText.Translate("The number of available parameters changed, until full param refresh is done, some parameters will not be available."), UiText.Translate("Params"));
                     //Hack the number of reported params to keep params list available
                     MainV2.comPort.MAV.param.TotalReported = MainV2.comPort.MAV.param.TotalReceived;
                 }
                 else
                 {
-                    CustomMessageBox.Show("The number of available parameters changed. A full param refresh will be done to show all params.", "Params");
+                    CustomMessageBox.Show(UiText.Translate("The number of available parameters changed. A full param refresh will be done to show all params."), UiText.Translate("Params"));
                     //Click on refresh button
                     BUT_rerequestparams_Click(BUT_rerequestparams, null);
                 }
@@ -440,7 +451,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 AddExtension = true,
                 DefaultExt = ".param",
                 RestoreDirectory = true,
-                Filter = ParamFile.FileMask
+                Filter = LocalizeParameterFileFilter(ParamFile.FileMask)
             })
             {
                 var dr = ofd.ShowDialog();
@@ -518,7 +529,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     {
                         CustomMessageBox.Show(
                             Params[Command.Index, e.RowIndex].Value +
-                            " is marked as ReadOnly, and will not be changed", "ReadOnly",
+                            UiText.Translate(" is marked as ReadOnly, and will not be changed"), UiText.Translate("ReadOnly"),
                             MessageBoxButtons.OK);
                         Params.CellValueChanged -= Params_CellValueChanged;
                         Params[e.ColumnIndex, e.RowIndex].Value = cellEditValue;
@@ -535,7 +546,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         if (
                             CustomMessageBox.Show(
                                 Params[Command.Index, e.RowIndex].Value +
-                                " value is out of range. Do you want to continue?", "Out of range",
+                                UiText.Translate(" value is out of range. Do you want to continue?"), UiText.Translate("Out of range"),
                                 MessageBoxButtons.YesNo) == (int)DialogResult.No)
                         {
                             Params.CellValueChanged -= Params_CellValueChanged;
@@ -591,8 +602,26 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             return sb.ToString();
         }
 
+        // Keys already takes a snapshot. For offline display, index that same snapshot
+        // once and retain the name indexer's first match for duplicate keys.
+        private static Dictionary<string, MAVLink.MAVLinkParam> IndexOfflineRows(
+            MAVLink.MAVLinkParamList parameters, List<string> names)
+        {
+            var snapshot = parameters.ToArray();
+            var byName = new Dictionary<string, MAVLink.MAVLinkParam>(snapshot.Length, StringComparer.Ordinal);
+            foreach (var parameter in snapshot)
+            {
+                var name = parameter.Name;
+                names.Add(name);
+                if (!string.IsNullOrEmpty(name) && !byName.ContainsKey(name))
+                    byName.Add(name, parameter);
+            }
+            return byName;
+        }
+
         internal void processToScreen()
         {
+            PrepareParameterDescriptions();
             toolTip1.RemoveAll();
             Params.Rows.Clear();
             log.Info("processToScreen");
@@ -605,8 +634,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (startup)
             {
-                foreach (string item in MainV2.comPort.MAV.param.Keys)
-                    list.Add(item);
+                Dictionary<string, MAVLink.MAVLinkParam> offlineRows = null;
+                if (MainV2.comPort.BaseStream.IsOpen)
+                    list.AddRange(MainV2.comPort.MAV.param.Keys);
+                else
+                    offlineRows = IndexOfflineRows(MainV2.comPort.MAV.param, list);
 
                 rowlist.Clear();
                 _metadataLoaded.Clear();
@@ -620,20 +652,20 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     if (string.IsNullOrEmpty(value))
                         continue;
 
-                    // Skip if parameter doesn't exist in the param dictionary
-                    if (MainV2.comPort?.MAV?.param == null || !MainV2.comPort.MAV.param.ContainsKey(value))
+                    var parameter = offlineRows != null ? offlineRows[value] : MainV2.comPort?.MAV?.param?[value];
+                    if (parameter == null)
                         continue;
 
                     var row = new DataGridViewRow() { Height = 36 };
                     row.CreateCells(Params);
                     row.Cells[Command.Index].Value = value;
-                    row.Cells[Value.Index].Value = MainV2.comPort.MAV.param[value].ToString();
+                    row.Cells[Value.Index].Value = parameter.ToString();
                     row.Cells[Fav.Index].Value = fav_params.Contains(value);
 
-                    if (MainV2.comPort.MAV.param[value].default_value.HasValue)
+                    if (parameter.default_value.HasValue)
                     {
                         has_defaults = true;
-                        row.Cells[Default_value.Index].Value = MainV2.comPort.MAV.param[value].default_value_to_string();
+                        row.Cells[Default_value.Index].Value = parameter.default_value_to_string();
                     }
                     else
                     {
@@ -667,8 +699,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             Params.Rows.AddRange(rowlist.ToArray());
 
             log.Info("about to sort");
-
-            Params.SortCompare += OnParamsOnSortCompare;
 
             Params.Sort(Params.Columns[Command.Index], ListSortDirection.Ascending);
 
@@ -715,6 +745,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             if (Params == null || Params.IsDisposed || Params.Rows.Count == 0)
                 return;
 
+            PrepareParameterDescriptions();
             string firmware;
             try { firmware = MainV2.comPort.MAV.cs.firmware.ToString(); }
             catch { return; }
@@ -741,7 +772,13 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (rowsToLoad.Count == 0) return;
 
-            Task.Run(() => LoadMetadataAndUpdateCells(rowsToLoad, firmware));
+            if (!UseEnhancedParameterDescriptions)
+            {
+                Task.Run(() => LoadMetadataAndUpdateCells(rowsToLoad, firmware));
+                return;
+            }
+            var session = _descriptionSession;
+            Task.Run(() => LoadEnhancedMetadataAndUpdateCells(rowsToLoad, firmware, session));
         }
 
         private void LoadMetadataAndUpdateCells(
@@ -803,6 +840,49 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 {
                     Params.BeginInvoke((Action)(() =>
                     {
+                        if (UseEnhancedParameterDescriptions) return;
+                        foreach (var u in updates) u();
+                    }));
+                }
+            }
+            catch { }
+        }
+
+        private void LoadEnhancedMetadataAndUpdateCells(
+            List<KeyValuePair<DataGridViewRow, string>> rowsToLoad, string firmware, DescriptionSession session)
+        {
+            // Build the cell-update closures off the UI thread, then apply in one batch.
+            var updates = new List<Action>(rowsToLoad.Count);
+            foreach (var kvp in rowsToLoad)
+            {
+                var row = kvp.Key;
+                var name = kvp.Value;
+                try
+                {
+                    var text = ReadParameterDescription(name, firmware, session);
+                    var capturedRow = row;
+                    updates.Add(() =>
+                    {
+                        if (!IsCurrentDescriptionSession(session)
+                            || capturedRow.DataGridView != Params || capturedRow.Cells[Command.Index].Value?.ToString() != name) return;
+                        ApplyParameterDescriptionToRow(capturedRow, text);
+                    });
+                }
+                catch (Exception ex)
+                {
+                    log.Error(ex);
+                }
+            }
+
+            if (updates.Count == 0) return;
+
+            try
+            {
+                if (Params.IsHandleCreated && !Params.IsDisposed)
+                {
+                    Params.BeginInvoke((Action)(() =>
+                    {
+                        if (IsDisposed || Params.IsDisposed || !IsCurrentDescriptionSession(session)) return;
                         foreach (var u in updates) u();
                     }));
                 }
@@ -813,15 +893,17 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private void BuildTree()
         {
             treeView1.Nodes.Clear();
-            var currentNode = treeView1.Nodes.Add("All");
+            var labels = new ComponentResourceManager(typeof(ConfigRawParams));
+            var currentNode = treeView1.Nodes.Add(labels.GetString("ParameterTreeRoot.Text") ?? "All");
             string currentPrefix = "";
 
-            // Get command names from the gridview
-            List<string> commands = new List<string>();
+            // Keep first occurrences in grid order, including distinct names that compare equal when sorted.
+            var commands = new List<string>(Params.Rows.Count);
+            var seen = new HashSet<string>(Params.Rows.Count, StringComparer.Ordinal);
             foreach (DataGridViewRow row in Params.Rows)
             {
                 string command = row.Cells[Command.Index].Value.ToString();
-                if (!commands.Contains(command))
+                if (seen.Add(command))
                 {
                     commands.Add(command);
                 }
@@ -849,15 +931,17 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 }
 
                 string next_param = commands[i + 1];
-                // While the next parameter has a common prefix with this, add branch nodes
-                string nodeToAdd = param.Substring(currentPrefix.Length).Split('_')[0] + "_";
-                while (nodeToAdd.Length > 1 // While the currentPrefix is smaller than param
-                    && param.StartsWith(currentPrefix + nodeToAdd) // And while this parameter starts with currentPrefix+nodeToAdd (needed for edge case where next_param starts with the full name of this param; see Q_PLT_Y_RATE and Q_PLT_Y_RATE_TC)
-                    && next_param.StartsWith(currentPrefix + nodeToAdd)) // And the next parameter also starts with currentPrefix
+                // Only a shared prefix ending at an actual separator creates a branch.
+                // A key can itself be the full first segment of the next key.
+                int separator;
+                while ((separator = param.IndexOf('_', currentPrefix.Length)) > currentPrefix.Length)
                 {
-                    currentPrefix += nodeToAdd;
-                    currentNode = currentNode.Nodes.Add(currentPrefix.Substring(0, currentPrefix.Length - 1));
-                    nodeToAdd = param.Substring(currentPrefix.Length).Split('_')[0] + "_";
+                    var prefix = param.Substring(0, separator + 1);
+                    if (!next_param.StartsWith(prefix))
+                        break;
+
+                    currentPrefix = prefix;
+                    currentNode = currentNode.Nodes.Add(param.Substring(0, separator));
                 }
                 currentNode.Nodes.Add(param);
             }
@@ -986,63 +1070,91 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             DateTime start = DateTime.Now;
             Params.Visible = false;
-            if (searchfor.Length >= 2 || searchfor.Length == 0)
+            try
             {
-                Regex filter = new Regex(searchfor.Replace("*", ".*").Replace("..*", ".*"), RegexOptions.IgnoreCase | RegexOptions.Compiled | RegexOptions.Singleline);
-
-                foreach (DataGridViewRow row in Params.Rows)
+                var rows = Params.Rows.Cast<DataGridViewRow>().ToArray();
+                var visible = rows.Select(row => row.Visible).ToArray();
+                // The checkbox overrides below replace the text result. Avoid populating
+                // the session's description cache for a result that will be discarded.
+                if (!chk_modified.Checked && !chk_none_default.Checked &&
+                    (searchfor.Length >= 2 || searchfor.Length == 0 || UseEnhancedParameterDescriptions))
                 {
-                    string name = row.Cells[Command.Index].Value.ToString();
-                    if (name != filterPrefix.TrimEnd('_') && !name.StartsWith(filterPrefix))
+                    Regex filter = null;
+                    if (searchfor.Length != 0)
                     {
-                        row.Visible = false;
-                        continue;
+                        try { filter = new Regex(searchfor.Replace("*", ".*").Replace("..*", ".*"), RegexOptions.IgnoreCase | RegexOptions.Compiled | RegexOptions.Singleline); }
+                        catch (ArgumentException) { filter = new Regex(Regex.Escape(searchfor), RegexOptions.IgnoreCase | RegexOptions.Singleline); }
                     }
-                    foreach (DataGridViewCell cell in row.Cells)
+
+                    for (int i = 0; i < rows.Length; i++)
                     {
-                        if (cell.Value != null && filter.IsMatch(cell.Value.ToString()))
+                        var row = rows[i];
+                        string name = row.Cells[Command.Index].Value.ToString();
+                        visible[i] = false;
+                        if (name != filterPrefix.TrimEnd('_') && !name.StartsWith(filterPrefix))
+                            continue;
+                        // An empty search matches every name that passed the prefix check.
+                        if (filter == null || (UseEnhancedParameterDescriptions && MatchesParameterDescription(name, filter)))
                         {
-                            row.Visible = true;
-                            break;
+                            visible[i] = true;
+                            continue;
                         }
-                        row.Visible = false;
+                        foreach (DataGridViewCell cell in row.Cells)
+                        {
+                            if (cell.Value != null && filter.IsMatch(cell.Value.ToString()))
+                            {
+                                visible[i] = true;
+                                break;
+                            }
+                        }
                     }
                 }
-            }
 
-            if (chk_modified.Checked)
+                // These are existing overrides, not intersections with the text/prefix filter.
+                if (chk_modified.Checked)
+                    for (int i = 0; i < rows.Length; i++)
+                        visible[i] = _changes.ContainsKey(rows[i].Cells[Command.Index].Value);
+
+                if (chk_none_default.Checked)
+                    for (int i = 0; i < rows.Length; i++)
+                        visible[i] = rows[i].Cells[Default_value.Index].Value.ToString() != rows[i].Cells[Value.Index].Value.ToString();
+
+                ApplyParameterRowVisibility(rows, visible);
+            }
+            finally
             {
-                foreach (DataGridViewRow row in Params.Rows)
-                {
-                    // is it modified? - always show
-                    if (_changes.ContainsKey(row.Cells[Command.Index].Value))
-                    {
-                        row.Visible = true;
-                    }
-                    else
-                    {
-                        row.Visible = false;
-                    }
-                }
+                Params.Visible = true;
             }
-
-            if (chk_none_default.Checked)
-            {
-                foreach (DataGridViewRow row in Params.Rows)
-                {
-                    row.Visible = row.Cells[Default_value.Index].Value.ToString() != row.Cells[Value.Index].Value.ToString();
-                }
-            }
-
-            Params.Visible = true;
-
             log.InfoFormat("Filter: {0}ms", (DateTime.Now - start).TotalMilliseconds);
+        }
+
+        private void ApplyParameterRowVisibility(DataGridViewRow[] rows, bool[] visible)
+        {
+            if (!rows.Where((row, index) => row.Visible != visible[index]).Any())
+                return;
+
+            var current = Params.CurrentCell;
+            var selected = Params.SelectedCells.Cast<DataGridViewCell>().ToArray();
+            // A live row visibility change recalculates the native grid layout. Change the
+            // states while detached, then attach the same complete, already ordered row set once.
+            // Hidden rows remain available to export, subsequent searches and metadata updates.
+            Params.Rows.Clear();
+            for (int i = 0; i < rows.Length; i++)
+                rows[i].Visible = visible[i];
+            Params.Rows.AddRange(rows);
+
+            if (current != null && current.OwningRow.Visible && current.OwningColumn.Visible)
+                Params.CurrentCell = current;
+            Params.ClearSelection();
+            foreach (var cell in selected)
+                if (cell.OwningRow.Visible)
+                    cell.Selected = true;
         }
 
         private void BUT_reset_params_Click(object sender, EventArgs e)
         {
             if (
-                CustomMessageBox.Show("This will reset all params to their default value\nAre you sure?", "Reset",
+                CustomMessageBox.Show(UiText.Translate("This will reset all params to their default value\nAre you sure?"), UiText.Translate("Reset"),
                     MessageBoxButtons.YesNo) == (int)DialogResult.Yes)
             {
                 try
@@ -1054,7 +1166,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
 
                     CustomMessageBox.Show(
-                        "Your board is now rebooting, You will be required to reconnect to the autopilot.");
+                        UiText.Translate("Your board is now rebooting, You will be required to reconnect to the autopilot."));
                 }
                 catch (Exception ex)
                 {
@@ -1081,6 +1193,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             _filterTimer.Stop();
             Invoke((Action)delegate
            {
+               PrepareParameterDescriptions();
                filterList(txt_search.Text);
                optionsControlUpateBounds();
                ScheduleVisibleMetadataLoad();
@@ -1118,8 +1231,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 else
                 {
                     // remove entry
-                    var list = Settings.Instance.GetList("fav_params");
-                    Settings.Instance.SetList("fav_params", list.Where(s => s != name));
+                    Settings.Instance.RemoveList("fav_params", name);
                 }
 
                 Params.Sort(Command, ListSortDirection.Ascending);
@@ -1161,11 +1273,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch
             {
-                CustomMessageBox.Show("Invalid command");
+                CustomMessageBox.Show(UiText.Translate("Invalid command"));
                 return;
             }
 
-            CustomMessageBox.Show("Parameters committed to non-volatile memory");
+            CustomMessageBox.Show(UiText.Translate("Parameters committed to non-volatile memory"));
             return;
         }
 
@@ -1181,6 +1293,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void BUT_refreshTable_Click(object sender, EventArgs e)
         {
+            _descriptionSession = null;
             startup = true;
             processToScreen();
             startup = false;
@@ -1188,9 +1301,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void treeView1_AfterSelect(object sender, TreeViewEventArgs e)
         {
-            string txt = treeView1.SelectedNode.Text + "_";
-            if (txt == "All_") txt = "";
-            filterPrefix = txt;
+            // Root identity is independent of its localized caption. Child names remain raw parameter prefixes.
+            filterPrefix = e.Node.Parent == null ? "" : e.Node.Text + "_";
             FilterTimerOnElapsed(null, null);
         }
 
@@ -1213,7 +1325,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void BUT_reboot_Click(object sender, EventArgs e)
         {
-            if (CustomMessageBox.Show("Are you sure you want to reboot the autopilot?", "Reboot", MessageBoxButtons.YesNo) == (int)DialogResult.Yes)
+            if (CustomMessageBox.Show(UiText.Translate("Are you sure you want to reboot the autopilot?"), UiText.Translate("Reboot"), MessageBoxButtons.YesNo) == (int)DialogResult.Yes)
             {
                 try
                 {
@@ -1423,7 +1535,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void Params_RowHeightChanged(object sender, DataGridViewRowEventArgs e)
         {
-            if(e.Row == Params.CurrentRow || e.Row.Index + 1 == Params.CurrentRow.Index)
+            var currentRow = Params.CurrentRow;
+            if (currentRow != null && (e.Row == currentRow || e.Row.Index + 1 == currentRow.Index))
             {
                 optionsControlUpateBounds();
             }

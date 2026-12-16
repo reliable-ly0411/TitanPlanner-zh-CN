@@ -1,0 +1,256 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Windows.Forms;
+
+internal static class ParameterTableProbe
+{
+    static int assertions;
+    static void Check(bool ok, string message) { assertions++; if (!ok) throw new Exception(message); }
+    static object Property(object value, string name) { return value.GetType().GetProperty(name).GetValue(value, null); }
+    static byte[] Resource(Assembly assembly, string name)
+    {
+        using (var input = assembly.GetManifestResourceStream("MissionPlanner.Utilities.ParameterDescriptions." + name + ".xml"))
+        using (var output = new MemoryStream()) { Check(input != null, "embedded resource: " + name); input.CopyTo(output); return output.ToArray(); }
+    }
+    static void CheckStockLocale(Type viewType, string locale)
+    {
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(locale);
+        var fields = BindingFlags.Static | BindingFlags.NonPublic;
+        var flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        object catalog = viewType.GetField("DescriptionCatalog", fields).GetValue(null);
+        object store = viewType.GetField("DescriptionStore", fields).GetValue(null);
+        Check(!(bool)Property(catalog, "IsValueCreated") && !(bool)Property(store, "IsValueCreated"),
+            locale + ": enhanced resources started cold");
+        using (var view = (Control)Activator.CreateInstance(viewType))
+        {
+            viewType.GetMethod("PrepareParameterDescriptions", flags).Invoke(view, new object[0]);
+            Check(viewType.GetField("_descriptionSession", flags).GetValue(view) == null, locale + ": stock view has no enhanced session");
+            var column = (DataGridViewColumn)viewType.GetField("Desc", flags).GetValue(view);
+            Check(!column.HeaderText.Contains("双击展开") && !column.HeaderText.Contains("double-click to expand"),
+                locale + ": stock description header unchanged");
+            var original = new List<KeyValuePair<int, string>> { new KeyValuePair<int, string>(-1, "Stock Choice") };
+            var options = viewType.GetMethod("BilingualParameterOptions", flags).Invoke(view, new object[] { "Q_RTL_MODE", original });
+            Check(Object.ReferenceEquals(original, options), locale + ": original list and numeric keys retained");
+            Check(!((bool)viewType.GetMethod("MatchesParameterDescription", flags).Invoke(view,
+                new object[] { "WP_RADIUS", new System.Text.RegularExpressions.Regex("航点") })),
+                locale + ": no invisible translated search label");
+        }
+        Check(!(bool)Property(catalog, "IsValueCreated") && !(bool)Property(store, "IsValueCreated"),
+            locale + ": stock view did not open enhanced resources or create exact-version store");
+    }
+
+    static object WireBody(Assembly wire, string type, params object[] fields)
+    {
+        var definition = wire.GetType("MAVLink+" + type, true);
+        var body = Activator.CreateInstance(definition);
+        for (int i = 0; i < fields.Length; i += 2)
+            definition.GetField((string)fields[i]).SetValue(body, fields[i + 1]);
+        return body;
+    }
+
+    static object WirePacket(Assembly wire, object codec, string name, object data, uint system, byte component)
+    {
+        var id = Enum.Parse(wire.GetType("MAVLink+MAVLINK_MSG_ID", true), name);
+        var bytes = (byte[])codec.GetType().GetMethod("GenerateMAVLinkPacket20").Invoke(codec,
+            new object[] { id, data, false, system, component, -1, null, (byte)0 });
+        using (var stream = new MemoryStream(bytes))
+        {
+            var packet = codec.GetType().GetMethod("ReadPacket").Invoke(codec, new object[] { stream });
+            Check(packet != null, "MAVLink decoder accepts " + name);
+            if (name == "COMPONENT_INFORMATION")
+            {
+                Check(bytes[7] == 139 && bytes[8] == 1 && bytes[9] == 0 &&
+                    System.Text.Encoding.ASCII.GetString(bytes, 22, "mftp://etc/extras/component_general.json.xz".Length)
+                        == "mftp://etc/extras/component_general.json.xz",
+                    "legacy message 395 keeps the official URI payload offset");
+            }
+            return packet;
+        }
+    }
+
+    static object MatchedPx4Description(MethodInfo readIdentity, object vehicle)
+    {
+        var args = new object[] { vehicle, null, null };
+        readIdentity.Invoke(null, args);
+        return args[2];
+    }
+
+    static void CheckLegacyPx4Metadata(string root, Type viewType)
+    {
+        var wire = Assembly.LoadFrom(Path.Combine(root, "MAVLink.dll"));
+        var codecType = wire.GetType("MAVLink+MavlinkParse", true);
+        var codec = codecType.GetConstructor(new[] { typeof(bool) }).Invoke(new object[] { false });
+        var readIdentity = viewType.GetMethod("ReadDescriptionIdentity", BindingFlags.Static | BindingFlags.NonPublic);
+        var vehicleType = readIdentity.GetParameters()[0].ParameterType;
+        var add = vehicleType.GetMethod("addPacket");
+        var uri = new byte[100];
+        System.Text.Encoding.ASCII.GetBytes("mftp://etc/extras/component_general.json.xz").CopyTo(uri, 0);
+        var identity = new[]
+        {
+            Tuple.Create("v1.12.1", 17564159u, new byte[] { 0, 0, 0, 113, 86, 253, 130, 22 }, 2507002820u),
+            Tuple.Create("v1.12.2", 17564415u, new byte[] { 0, 0, 0, 13, 47, 81, 11, 186 }, 374758088u),
+            Tuple.Create("v1.12.3", 17564671u, new byte[] { 0, 0, 0, 102, 218, 24, 137, 46 }, 1565369812u)
+        };
+        foreach (var build in identity)
+        {
+            using (var vehicle = (IDisposable)Activator.CreateInstance(vehicleType, new object[] { null, 0u, (byte)0 }))
+            {
+                // The detached state avoids subscribing to a live interface. Set the identity used by the input frames.
+                vehicleType.GetProperty("sysid").SetValue(vehicle, 31u, null);
+                vehicleType.GetProperty("compid").SetValue(vehicle, (byte)1, null);
+                var state = vehicleType.GetField("cs").GetValue(vehicle);
+                var firmware = state.GetType().GetField("firmware");
+                firmware.SetValue(state, Enum.Parse(firmware.FieldType, "PX4"));
+                var version = WireBody(wire, "mavlink_autopilot_version_t",
+                    "flight_sw_version", build.Item2, "flight_custom_version", build.Item3,
+                    "board_version", 53u, "vendor_id", (ushort)12677, "product_id", (ushort)53,
+                    "os_custom_version", new byte[8], "middleware_custom_version", new byte[8], "uid2", new byte[18]);
+                add.Invoke(vehicle, new[] { WirePacket(wire, codec, "AUTOPILOT_VERSION", version, 31, 1) });
+                Check(MatchedPx4Description(readIdentity, vehicle) == null, build.Item1 + ": absent metadata keeps English");
+                var metadata = WireBody(wire, "mavlink_component_information_t",
+                    "general_metadata_file_crc", build.Item4, "general_metadata_uri", uri,
+                    "peripherals_metadata_uri", new byte[100]);
+                var wrongComponent = WirePacket(wire, codec, "COMPONENT_INFORMATION", metadata, 31, 2);
+                add.Invoke(vehicle, new[] { wrongComponent });
+                Check(MatchedPx4Description(readIdentity, vehicle) == null, build.Item1 + ": wrong component keeps English");
+                var match = WirePacket(wire, codec, "COMPONENT_INFORMATION", metadata, 31, 1);
+                add.Invoke(vehicle, new[] { match });
+                var release = MatchedPx4Description(readIdentity, vehicle);
+                Check(release != null && ((string)Property(release, "Key")).StartsWith(build.Item1 + "/"),
+                    build.Item1 + ": exact legacy metadata selects the catalog");
+                var row = release.GetType().GetMethod("Present").Invoke(release, new object[] { "SDLOG_UTC_OFFSET", true });
+                Check(((string)Property(row, "SearchText")).Contains("协调世界时") &&
+                    (string)Property(row, "Units") == "min" && (string)Property(row, "Options") == "-1000 1000",
+                    build.Item1 + ": bilingual help retains its official unit and range");
+                metadata.GetType().GetField("general_metadata_file_crc").SetValue(metadata, build.Item4 ^ 1u);
+                add.Invoke(vehicle, new[] { WirePacket(wire, codec, "COMPONENT_INFORMATION", metadata, 31, 1) });
+                Check(MatchedPx4Description(readIdentity, vehicle) == null, build.Item1 + ": wrong CRC keeps English");
+                add.Invoke(vehicle, new[] { match });
+                version.GetType().GetField("flight_sw_version").SetValue(version, build.Item2 ^ 0x100u);
+                add.Invoke(vehicle, new[] { WirePacket(wire, codec, "AUTOPILOT_VERSION", version, 31, 1) });
+                Check(MatchedPx4Description(readIdentity, vehicle) == null, build.Item1 + ": wrong patch keeps English");
+                version.GetType().GetField("flight_sw_version").SetValue(version, build.Item2);
+                add.Invoke(vehicle, new[] { WirePacket(wire, codec, "AUTOPILOT_VERSION", version, 31, 1) });
+                var current = WireBody(wire, "mavlink_component_metadata_t",
+                    "file_crc", build.Item4 ^ 1u, "uri", uri);
+                add.Invoke(vehicle, new[] { WirePacket(wire, codec, "COMPONENT_METADATA", current, 31, 1) });
+                Check(MatchedPx4Description(readIdentity, vehicle) == null, build.Item1 + ": newer metadata retains precedence");
+            }
+        }
+    }
+
+    [STAThread]
+    static int Main(string[] args)
+    {
+        try
+        {
+            Check(Environment.GetEnvironmentVariable("CI") == "true" || System.Diagnostics.Process.GetCurrentProcess().SessionId == 0,
+                "Run the UI probe in an isolated test session, not on the active desktop.");
+            var root = Path.GetFullPath(args[0]); var results = Path.GetFullPath(args[1]); Directory.CreateDirectory(results);
+            AppDomain.CurrentDomain.AssemblyResolve += delegate(object sender, ResolveEventArgs e)
+            {
+                var path = Path.Combine(root, new AssemblyName(e.Name).Name + ".dll"); return File.Exists(path) ? Assembly.LoadFrom(path) : null;
+            };
+            CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+            Application.EnableVisualStyles();
+            var utils = Assembly.LoadFrom(Path.Combine(root, "MissionPlanner.Utilities.dll"));
+            utils.GetType("MissionPlanner.Utilities.Settings").GetField("CustomUserDataDirectory").SetValue(null, Path.Combine(results, "isolated-profile"));
+            var contextType = utils.GetType("MissionPlanner.Utilities.ParameterDescriptionContext", true);
+            var context = contextType.GetMethod("TryCreate").Invoke(null, new object[] { "ArduPlane", "ArduPlane V4.6.3", new Version(4, 6, 3, 255) });
+            var storeType = utils.GetType("MissionPlanner.Utilities.ParameterDescriptionStore", true);
+            var store = Activator.CreateInstance(storeType, new object[] { Path.Combine(results, "unused-cache"), Resource(utils, "official"), null, null });
+            var snapshot = storeType.GetMethod("Bundled").Invoke(store, new object[] { context });
+            var catalogType = utils.GetType("MissionPlanner.Utilities.ParameterDescriptionCatalog", true);
+            var catalog = Activator.CreateInstance(catalogType, new object[] { Resource(utils, "zh-CN") });
+            var text = catalogType.GetMethod("Present").Invoke(catalog, new object[] { snapshot, "WP_RADIUS", true });
+            var english = (string)Property(snapshot.GetType().GetMethod("Find").Invoke(snapshot, new object[] { "WP_RADIUS" }), "English");
+            var main = Assembly.LoadFrom(Path.Combine(root, "MissionPlanner.exe"));
+            var viewType = main.GetType("MissionPlanner.GCSViews.ConfigurationView.ConfigRawParams", true);
+            foreach (var locale in new[] { "en-US", "zh-Hans", "zh-TW", "zh-SG", "ja-JP" })
+                CheckStockLocale(viewType, locale);
+            CheckLegacyPx4Metadata(root, viewType);
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+            using (var form = new Form()) using (var view = (Control)Activator.CreateInstance(viewType))
+            {
+                var flags = BindingFlags.Instance | BindingFlags.NonPublic;
+                var grid = (DataGridView)viewType.GetField("Params", flags).GetValue(view);
+                // The fixture injects its own description session and applies metadata synchronously.
+                // Detach the production refresh before form.Show can schedule it.
+                var metadataTimer = (System.Timers.Timer)viewType.GetField("_metadataLoadTimer", flags).GetValue(view);
+                var refresh = viewType.GetMethod("MetadataLoadTimerOnElapsed", flags);
+                metadataTimer.Elapsed -= (System.Timers.ElapsedEventHandler)Delegate.CreateDelegate(
+                    typeof(System.Timers.ElapsedEventHandler), view, refresh);
+                metadataTimer.Stop();
+                Console.WriteLine("PROBE_PHASE: isolated metadata refresh on synthetic row fixture");
+                // These fixtures never activate a link, enter an editor or run the application's write handlers.
+                grid.RowEnter -= (DataGridViewCellEventHandler)Delegate.CreateDelegate(typeof(DataGridViewCellEventHandler), view, viewType.GetMethod("Params_RowEnter", flags));
+                grid.CellValueChanged -= (DataGridViewCellEventHandler)Delegate.CreateDelegate(typeof(DataGridViewCellEventHandler), view, viewType.GetMethod("Params_CellValueChanged", flags));
+                form.AutoScaleMode = AutoScaleMode.None; view.Dock = DockStyle.Fill; form.Controls.Add(view); form.ClientSize = new Size(1024, 740); form.Show();
+                grid.Rows.Clear();
+                foreach (var name in new[] { "WP_RADIUS", "NOT_TRANSLATED" })
+                {
+                    int index = grid.Rows.Add();
+                    var fixtureRow = grid.Rows[index];
+                    foreach (DataGridViewCell cell in fixtureRow.Cells) cell.Value = cell.OwningColumn.Name == "Fav" ? (object)false : "";
+                    fixtureRow.Cells["Command"].Value = name;
+                    fixtureRow.Cells["Value"].Value = "123.5";
+                    fixtureRow.Cells["Default_value"].Value = "NaN";
+                }
+                var sessionType = viewType.GetNestedType("DescriptionSession", BindingFlags.NonPublic);
+                var session = Activator.CreateInstance(sessionType, true);
+                sessionType.GetField("Context", flags).SetValue(session, context);
+                sessionType.GetField("Snapshot", flags).SetValue(session, snapshot);
+                sessionType.GetField("Chinese", flags).SetValue(session, true);
+                var sessionField = viewType.GetField("_descriptionSession", flags);
+                sessionField.SetValue(view, session);
+                var filter = viewType.GetMethod("filterList", flags); grid.CurrentCell = null;
+                // The description cell is still empty: Chinese search must inspect metadata for unseen rows.
+                foreach (var query in new[] { "航点", "航", "maximum distance" })
+                {
+                    filter.Invoke(view, new object[] { query });
+                    Check(grid.Rows[0].Visible && !grid.Rows[1].Visible, "search all metadata, including unrendered rows: " + query);
+                }
+                filter.Invoke(view, new object[] { "[" });
+                filter.Invoke(view, new object[] { "" });
+                var row = grid.Rows[0];
+                int defaultHeight = row.Height;
+                var apply = viewType.GetMethod("ApplyParameterDescriptionToRow", flags);
+                apply.Invoke(view, new object[] { row, text });
+                Console.WriteLine("PROBE_PHASE: before DoEvents descIsString={0} sessionIsInjected={1}",
+                    row.Cells["Desc"].Value is string, ReferenceEquals(sessionField.GetValue(view), session));
+                Application.DoEvents();
+                Console.WriteLine("PROBE_PHASE: after DoEvents descIsString={0} sessionIsInjected={1}",
+                    row.Cells["Desc"].Value is string, ReferenceEquals(sessionField.GetValue(view), session));
+                Check(grid.AutoSizeRowsMode == DataGridViewAutoSizeRowsMode.None && row.Height == defaultHeight,
+                    "loading wrapped text preserves the default row height");
+                Check(((string)row.Cells["Desc"].Value).StartsWith(english, StringComparison.Ordinal), "original English is complete and first");
+                Check((string)row.Cells["Value"].Value == "123.5", "layout preserves the parameter value");
+                using (var details = (Form)viewType.GetMethod("CreateParameterDescriptionDetails", flags).Invoke(view, new object[] { row }))
+                {
+                    var body = details.Controls.OfType<RichTextBox>().Single();
+                    Check(body.ReadOnly && body.WordWrap && body.Text.Contains(english) && body.Text.Contains("航点"),
+                        "read-only details show complete wrapped text");
+                }
+                using (var bitmap = new Bitmap(form.Width, form.Height))
+                {
+                    form.DrawToBitmap(bitmap, new Rectangle(Point.Empty, form.Size));
+                    bitmap.Save(Path.Combine(results, "parameter-table.png"), ImageFormat.Png);
+                }
+                var source = new List<KeyValuePair<int, string>> { new KeyValuePair<int, string>(0, "Disabled"), new KeyValuePair<int, string>(1, "Enabled"), new KeyValuePair<int, string>(2, "VTOL approach"), new KeyValuePair<int, string>(3, "QRTL Always") };
+                var translated = (List<KeyValuePair<int, string>>)viewType.GetMethod("BilingualParameterOptions", flags).Invoke(view, new object[] { "Q_RTL_MODE", source });
+                Check(translated.Select(p => p.Key).SequenceEqual(source.Select(p => p.Key)), "dropdown numeric keys unchanged");
+                Check(translated[2].Value.StartsWith("VTOL approach / "), "dropdown retains English and adds Chinese");
+            }
+            Console.WriteLine("Parameter table UI: " + assertions + " assertions passed.");
+            return 0;
+        }
+        catch (Exception e) { Console.WriteLine(e); return 1; }
+    }
+}
