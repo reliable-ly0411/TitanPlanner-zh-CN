@@ -293,6 +293,9 @@ union px4_custom_mode {
         }
 
         public static string speechConversion(MAVState MAV, string input)
+        public static bool UseEnhancedSpeech =>
+            CultureInfo.CurrentUICulture.Name == "zh-CN";
+
         {
             if (MAV.cs.wpno == 0)
             {

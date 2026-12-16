@@ -1,4 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="localization/zh-Hans/message-reference.zh-CN.xml"
+                      LogicalName="MissionPlanner.MessageReference.xml" WithCulture="false" />
+  </ItemGroup>
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
     <ApplicationIcon>mpdesktop.ico</ApplicationIcon>

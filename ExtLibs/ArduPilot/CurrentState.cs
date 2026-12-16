@@ -1386,16 +1386,70 @@ namespace MissionPlanner
         /// <summary>
         /// a message that originates from within the gcs
         /// </summary>
+        private readonly object messageHudLock = new object();
+        private Func<string> messageHudSuffix;
+        private FirmwareSpeechAlert messageSpeechAlert;
+        private string localHudSpeech;
+
+        private string RawHudText() =>
+            DateTime.Now > _messageHighTime.AddSeconds(10) ? "" : _messagehigh.TrimUnPrintable();
+
         public string messageHigh
         {
-            get { if (DateTime.Now > _messageHighTime.AddSeconds(10)) return ""; return _messagehigh.TrimUnPrintable(); }
-            set
+            get { lock (messageHudLock) return RawHudText(); }
+            set { SetHudText(value, null); }
+        }
+
+        [JsonIgnore]
+        [IgnoreDataMember]
+        public string messageHighDisplay
+        {
+            get
             {
-                if (value == null || value == "")
-                    return;
-                // check against get
-                if (messageHigh == value)
-                    return;
+                lock (messageHudLock)
+                {
+                    var raw = RawHudText();
+                    if (raw.Length == 0) return raw;
+                    var suffix = messageHudSuffix?.Invoke();
+                    return string.IsNullOrEmpty(suffix) ? raw : raw + "  " + suffix;
+                }
+            }
+        }
+
+        internal void SetHudText(string value, Func<string> verifiedSuffix) =>
+            SetFirmwareHudText(value, verifiedSuffix, null);
+
+        internal void SetFirmwareHudText(string value, Func<string> verifiedSuffix, FirmwareSpeechAlert speechAlert) =>
+            StoreHudText(value, verifiedSuffix, speechAlert, null);
+
+        // Only native producers may attach a reading. User warnings and firmware
+        // must not pick up a local translation merely by having identical text.
+        internal void SetLocalHudText(string value, string spoken) =>
+            StoreHudText(value, null, null, spoken);
+
+        private void SetFenceHudText(MAVLink.FENCE_BREACH type)
+        {
+            string spoken;
+            switch (type)
+            {
+                case MAVLink.FENCE_BREACH.MINALT: spoken = "围栏告警，低于最低高度。"; break;
+                case MAVLink.FENCE_BREACH.MAXALT: spoken = "围栏告警，超过最高高度。"; break;
+                case MAVLink.FENCE_BREACH.BOUNDARY: spoken = "围栏告警，已越过围栏边界。"; break;
+                default: spoken = "围栏状态告警，类型为 " + type + "。"; break;
+            }
+            SetLocalHudText("Fence Breach " + type, spoken);
+        }
+
+        private void StoreHudText(string value, Func<string> verifiedSuffix, FirmwareSpeechAlert speechAlert, string local)
+        {
+            if (string.IsNullOrEmpty(value)) return;
+            lock (messageHudLock)
+            {
+                messageSpeechAlert = speechAlert;
+                localHudSpeech = local;
+                // Refresh proof for a repeated report without extending its stock HUD expiry.
+                messageHudSuffix = verifiedSuffix;
+                if (RawHudText() == value) return;
                 log.Info("messageHigh " + value);
                 _messageHighTime = DateTime.Now;
                 _messagehigh = value;
@@ -2447,7 +2501,9 @@ namespace MissionPlanner
 
         public object Clone()
         {
-            return MemberwiseClone();
+            var clone = (CurrentState)MemberwiseClone();
+            clone.messageHudSuffix = null;
+            return clone;
         }
 
         private void Parent_OnPacketReceived(object sender, MAVLink.MAVLinkMessage mavLinkMessage)
@@ -2576,7 +2632,7 @@ namespace MissionPlanner
                             if (fence.breach_status != 0)
                             {
                                 // fence breached
-                                messageHigh = "Fence Breach " + (MAVLink.FENCE_BREACH)fence.breach_type;
+                                SetFenceHudText((MAVLink.FENCE_BREACH)fence.breach_type);
                             }
                         }
 
@@ -2702,7 +2758,7 @@ namespace MissionPlanner
                                 }
 
                                 if (errors != "")
-                                    messageHigh = Strings.ERROR + " " + errors;
+                                    SetLocalHudText(Strings.ERROR + " " + errors, errors == "GPS " ? "错误，GPS 故障。" : null);
 
                             }
 
@@ -2843,27 +2899,27 @@ namespace MissionPlanner
 
                             if (ekfvelv >= 1)
                             {
-                                messageHigh = Strings.ERROR + " " + Strings.velocity_variance;
+                                SetLocalHudText(Strings.ERROR + " " + Strings.velocity_variance, "错误，速度方差过大。");
                             }
 
                             if (ekfcompv >= 1)
                             {
-                                messageHigh = Strings.ERROR + " " + Strings.compass_variance;
+                                SetLocalHudText(Strings.ERROR + " " + Strings.compass_variance, "错误，罗盘方差过大。");
                             }
 
                             if (ekfposhor >= 1)
                             {
-                                messageHigh = Strings.ERROR + " " + Strings.pos_horiz_variance;
+                                SetLocalHudText(Strings.ERROR + " " + Strings.pos_horiz_variance, "错误，水平位置方差过大。");
                             }
 
                             if (ekfposvert >= 1)
                             {
-                                messageHigh = Strings.ERROR + " " + Strings.pos_vert_variance;
+                                SetLocalHudText(Strings.ERROR + " " + Strings.pos_vert_variance, "错误，垂直位置方差过大。");
                             }
 
                             if (ekfteralt >= 1)
                             {
-                                messageHigh = Strings.ERROR + " " + Strings.terrain_alt_variance;
+                                SetLocalHudText(Strings.ERROR + " " + Strings.terrain_alt_variance, "错误，地形高度方差过大。");
                             }
 
                             for (var a = 1; a <= (int)MAVLink.EKF_STATUS_FLAGS.EKF_UNINITIALIZED; a = a << 1)
@@ -3008,11 +3064,11 @@ namespace MissionPlanner
 
                                 if (voltageflag == (uint)MAVLink.MAV_POWER_STATUS.PERIPH_OVERCURRENT)
                                 {
-                                    messageHigh = "PERIPH_OVERCURRENT";
+                                    SetLocalHudText("PERIPH_OVERCURRENT", "外设供电过流。");
                                 }
                                 else if (voltageflag == (uint)MAVLink.MAV_POWER_STATUS.PERIPH_HIPOWER_OVERCURRENT)
                                 {
-                                    messageHigh = "PERIPH_HIPOWER_OVERCURRENT";
+                                    SetLocalHudText("PERIPH_HIPOWER_OVERCURRENT", "大功率外设供电过流。");
                                 }
                             }
                             catch
@@ -3061,7 +3117,7 @@ namespace MissionPlanner
                                 // saftey switch
                                 if (armed && sensors_enabled.motor_control == false && sensors_enabled.seen)
                                 {
-                                    messageHigh = "(SAFETY)";
+                                    SetLocalHudText("(SAFETY)", "安全开关处于保护状态。");
                                 }
 
                                 // for future use
@@ -3146,7 +3202,8 @@ namespace MissionPlanner
 
                             if (errors_count1 > 0 || errors_count2 > 0)
                             {
-                                messageHigh = "InternalError 0x" + (errors_count1 + (errors_count2 << 16)).ToString("X");
+                                var errorCode = (errors_count1 + (errors_count2 << 16)).ToString("X");
+                                SetLocalHudText("InternalError 0x" + errorCode, "内部错误，错误码为十六进制 " + errorCode + "。");
                             }
 
                             if (!sensors_health.prearm && sensors_enabled.prearm && sensors_present.prearm)
@@ -3156,52 +3213,52 @@ namespace MissionPlanner
                             }
                             else if (!sensors_health.gps && sensors_enabled.gps && sensors_present.gps)
                             {
-                                messageHigh = Strings.BadGPSHealth;
+                                SetLocalHudText(Strings.BadGPSHealth, "GPS 信号异常");
                             }
                             else if (!sensors_health.gyro && sensors_enabled.gyro && sensors_present.gyro)
                             {
-                                messageHigh = Strings.BadGyroHealth;
+                                SetLocalHudText(Strings.BadGyroHealth, "陀螺仪状态异常");
                             }
                             else if (!sensors_health.accelerometer && sensors_enabled.accelerometer &&
                                      sensors_present.accelerometer)
                             {
-                                messageHigh = Strings.BadAccelHealth;
+                                SetLocalHudText(Strings.BadAccelHealth, "加速度计状态异常");
                             }
                             else if (!sensors_health.compass && sensors_enabled.compass && sensors_present.compass)
                             {
-                                messageHigh = Strings.BadCompassHealth;
+                                SetLocalHudText(Strings.BadCompassHealth, "罗盘状态异常");
                             }
                             else if (!sensors_health.barometer && sensors_enabled.barometer && sensors_present.barometer)
                             {
-                                messageHigh = Strings.BadBaroHealth;
+                                SetLocalHudText(Strings.BadBaroHealth, "气压计状态异常");
                             }
                             else if (!sensors_health.LASER_POSITION && sensors_enabled.LASER_POSITION &&
                                      sensors_present.LASER_POSITION)
                             {
-                                messageHigh = Strings.BadLiDARHealth;
+                                SetLocalHudText(Strings.BadLiDARHealth, "激光雷达状态异常");
                             }
                             else if (!sensors_health.optical_flow && sensors_enabled.optical_flow &&
                                      sensors_present.optical_flow)
                             {
-                                messageHigh = Strings.BadOptFlowHealth;
+                                SetLocalHudText(Strings.BadOptFlowHealth, "光流状态异常");
                             }
                             else if (!sensors_health.VISION_POSITION && sensors_enabled.VISION_POSITION &&
                                      sensors_present.VISION_POSITION)
                             {
-                                messageHigh = Strings.Bad_Vision_Position;
+                                SetLocalHudText(Strings.Bad_Vision_Position, "视觉定位异常");
                             }
                             else if (!sensors_health.terrain && sensors_enabled.terrain && sensors_present.terrain)
                             {
-                                messageHigh = Strings.BadorNoTerrainData;
+                                SetLocalHudText(Strings.BadorNoTerrainData, "地形数据无效或缺失");
                             }
                             else if (!sensors_health.geofence && sensors_enabled.geofence &&
                                      sensors_present.geofence)
                             {
-                                messageHigh = Strings.GeofenceBreach;
+                                SetLocalHudText(Strings.GeofenceBreach, "已越过地理围栏。");
                             }
                             else if (!sensors_health.ahrs && sensors_enabled.ahrs && sensors_present.ahrs)
                             {
-                                messageHigh = Strings.BadAHRS;
+                                SetLocalHudText(Strings.BadAHRS, "姿态航向参考系统状态异常。");
                             }
                             else if (!sensors_health.rc_receiver && sensors_enabled.rc_receiver &&
                                      sensors_present.rc_receiver)
@@ -3211,24 +3268,24 @@ namespace MissionPlanner
                                     reporterror = !bool.Parse(Settings.Instance["norcreceiver"]);
                                 if (reporterror)
                                 {
-                                    messageHigh = Strings.NORCReceiver;
+                                    SetLocalHudText(Strings.NORCReceiver, "未检测到遥控接收机");
                                 }
                             }
                             else if (!sensors_health.battery && sensors_enabled.battery && sensors_present.battery)
                             {
-                                messageHigh = Strings.Bad_Battery;
+                                SetLocalHudText(Strings.Bad_Battery, "电池状态异常");
                             }
                             else if (!sensors_health.proximity && sensors_enabled.proximity && sensors_present.proximity)
                             {
-                                messageHigh = Strings.Bad_Proximity;
+                                SetLocalHudText(Strings.Bad_Proximity, "接近传感器状态异常。");
                             }
                             else if (!sensors_health.satcom && sensors_enabled.satcom && sensors_present.satcom)
                             {
-                                messageHigh = Strings.Bad_SatCom;
+                                SetLocalHudText(Strings.Bad_SatCom, "卫星通信异常");
                             }
                             else if (!sensors_health.differential_pressure && sensors_enabled.differential_pressure && sensors_present.differential_pressure)
                             {
-                                messageHigh = Strings.BadAirspeed;
+                                SetLocalHudText(Strings.BadAirspeed, "空速计状态异常");
                             }
                         }
 

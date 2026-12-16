@@ -5701,7 +5701,9 @@ namespace MissionPlanner.GCSViews
             // messages that arrived in the same second as the last update.
             try
             {
-                messagesList1.UpdateMessages(MainV2.comPort.MAV.cs.messages);
+                var receiver = MainV2.comPort;
+                messagesList1.DisplaySuffix = receiver.MessagesDisplaySuffix;
+                messagesList1.UpdateMessages(receiver.MAV.cs.messages);
             }
             catch (Exception ex)
             {
@@ -7177,12 +7179,7 @@ namespace MissionPlanner.GCSViews
             {
                 BUT_clear_track_Click(sender, e);
 
-                MainV2.comPort.lastlogread = DateTime.MinValue;
-                MainV2.comPort.MAV.cs.ResetInternals();
-
-                if (MainV2.comPort.logplaybackfile != null)
-                    MainV2.comPort.logplaybackfile.BaseStream.Position =
-                        (long) (MainV2.comPort.logplaybackfile.BaseStream.Length * (tracklog.Value / 100.0));
+                MainV2.comPort.SeekLogPlayback(tracklog.Value / 100.0);
 
                 updateLogPlayPosition(false);
             }
