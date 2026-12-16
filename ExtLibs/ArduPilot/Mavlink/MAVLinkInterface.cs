@@ -5693,6 +5693,20 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 while (rows.Count > 1000) rows.RemoveAt(0);
             }
 
+            if (packet.sysid != sysidcurrent ||
+                item.severity > (byte)Settings.Instance.GetInt32("severity", 4) || !CanSpeakFirmwareAlert())
+                return;
+
+            if (MissionPlanner.ArduPilot.Common.UseEnhancedSpeech)
+            {
+                var speech = enhancedSpeech ?? (item.translation != null ? UiText.Translate(item.translation) : null);
+                if (speech != null)
+                    Speech.SpeakAsync(speech);
+            }
+            else if (item.translation != null)
+            {
+                Speech.SpeakAsync(item.translation);
+            }
         }
 
         private bool CanSpeakFirmwareAlert() =>
@@ -5796,9 +5810,47 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
             if (logdata.StartsWith("Tuning:") || logdata.StartsWith("PreArm:") || logdata.StartsWith("Arm:"))
                 printit = true;
 
+            bool selectedSpeechSource = sysid == sysidcurrent &&
+                (compid == compidcurrent || (compidcurrent != 1 && compid == 1));
             if (!printit) return;
 
             FirmwareSpeechAlert speechAlert = null;
+            // Keep the replay gap visible, but never read a tail without its first chunk.
+            if (suppressSpeech)
+                speechAlert = new FirmwareSpeechAlert(null, suppress: true);
+            else if (enhancedChineseSpeech && selectedSpeechSource)
+            {
+                var voiceSuffix = reviewedSuffix;
+                if (voiceSuffix == null && displayOnlySuffix != null && displayPrimary && sourcePacket != null)
+                {
+                    var linkSpeech = speechProofGeneration.TranslateReviewedLinkSpeech(sysid, sev, logdata);
+                    if (linkSpeech != null)
+                        voiceSuffix = VerifiedSuffix(linkSpeech);
+                }
+                if (voiceSuffix == null && verifiedCompleteMessage && displayPrimary && sourcePacket != null)
+                {
+                    var healthSpeech = voiceDisplay?.TranslatePx4HealthSpeech(messages, sourceText, logdata, replayLiteral);
+                    if (healthSpeech != null)
+                        voiceSuffix = VerifiedSuffix(healthSpeech);
+                }
+                if (voiceSuffix == null && replayLiteral)
+                    voiceSuffix = speechProofGeneration.ReplayDiagnosticSpeech(sysid, sev, logdata);
+                speechAlert = new FirmwareSpeechAlert(() =>
+                {
+                    if (!MissionPlanner.ArduPilot.Common.UseEnhancedSpeech ||
+                        !ReferenceEquals(messages, hudState.messages) ||
+                        !ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay)) ||
+                        (fromLogPlayback && !ReferenceEquals(playbackDisplay,
+                            Volatile.Read(ref playbackStatusTextDisplay)))) return null;
+                    if (displayPrimary && sourcePacket != null)
+                    {
+                        var displayTranslation = voiceDisplay?.VoiceSuffix(messages, row);
+                        if (!string.IsNullOrEmpty(displayTranslation)) return displayTranslation;
+                    }
+                    return sysid == sysidcurrent ? voiceSuffix?.Invoke() : null;
+                });
+            }
+
             if (sysid == sysidcurrent && compid != compidcurrent)
             {
                 MAVlist[sysid, compidcurrent].cs.SetFirmwareHudText(compid + " : " + logdata, reviewedSuffix, speechAlert);
@@ -5815,6 +5867,9 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
 
             if (!CanSpeakFirmwareAlert() || logdata.StartsWith("PreArm:")) return;
 
+            if (speechAlert != null)
+                speechAlert.Speak(Speech, logdata);
+            else
                 Speech.SpeakAsync(logdata);
 
             string DisplayOnlyTranslation(FirmwareSpeechSourceProof proof)

@@ -1400,6 +1400,31 @@ namespace MissionPlanner
             set { SetHudText(value, null); }
         }
 
+        internal string SpeakHighMessageIfChanged(ISpeech speaker, string previous)
+        {
+            string raw;
+            FirmwareSpeechAlert alert;
+            string local;
+            lock (messageHudLock)
+            {
+                local = localHudSpeech;
+                raw = RawHudText();
+                alert = messageSpeechAlert;
+            }
+            if (raw == previous) return previous;
+            if (raw.StartsWith("PX4v2 ") || raw.StartsWith("PreArm:"))
+                return previous;
+            // Mission Planner's HUD poll forgets the previous text on expiry.
+            // Reset that memory without queuing a blank prompt.
+            if (raw.Length == 0) return raw;
+            if (alert != null) return alert.Speak(speaker, raw) ? raw : previous;
+            // RawHudText may leave only spaces after the stock ASCII filter.
+            // Such a prompt was rejected by the engine and must remain silent.
+            speaker.SpeakAsync(Common.UseEnhancedSpeech && local != null && !string.IsNullOrWhiteSpace(raw)
+                ? local : raw);
+            return raw;
+        }
+
         [JsonIgnore]
         [IgnoreDataMember]
         public string messageHighDisplay
@@ -3162,7 +3187,7 @@ namespace MissionPlanner
                                         parent?.parent?.MAV?.cs == this &&
                                         Settings.Instance.GetBoolean("speechmodeenabled") &&
                                         (armed || !Settings.Instance.GetBoolean("speech_armed_only")))
-                                        Speech.SpeakAsync(Common.speechConversion(parent,
+                                        Speech.SpeakAsync(Common.SpeechConversionForPlayback(parent,
                                             "" + Settings.Instance["speechmode"]));
                                 }
                                 catch (Exception ex)
@@ -3669,7 +3694,7 @@ namespace MissionPlanner
                                     parent.parent.MAV.cs == this &&
                                     Settings.Instance.GetBoolean("speechwaypointenabled") &&
                                     (armed || !Settings.Instance.GetBoolean("speech_armed_only")))
-                                    Speech.SpeakAsync(Common.speechConversion(parent,
+                                    Speech.SpeakAsync(Common.SpeechConversionForPlayback(parent,
                                         "" + Settings.Instance["speechwaypoint"]));
                             }
                             catch (Exception ex)
