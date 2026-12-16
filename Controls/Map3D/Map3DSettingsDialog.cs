@@ -15,7 +15,7 @@ namespace MissionPlanner.Controls
         {
             using (var dialog = new Form())
             {
-                dialog.Text = "3D Map Settings";
+                dialog.Text = UiText.Translate("3D Map Settings");
                 dialog.FormBorderStyle = FormBorderStyle.FixedDialog;
                 dialog.StartPosition = FormStartPosition.CenterParent;
                 dialog.MaximizeBox = false;
@@ -61,29 +61,29 @@ namespace MissionPlanner.Controls
                 Func<double, double, double, decimal> clamp = (value, min, max) => (decimal)Math.Max(min, Math.Min(max, value));
 
                 var numDist = new NumericUpDown { Minimum = 0.1m, Maximum = 100, DecimalPlaces = 2, Increment = 0.05m, Value = clamp(settings.CameraDistance, 0.1, 100) };
-                addRow("Camera Dist:", numDist);
+                addRow(UiText.Translate("Camera Dist:"), numDist);
 
                 var numHeight = new NumericUpDown { Minimum = -100, Maximum = 100, DecimalPlaces = 2, Increment = 0.05m, Value = clamp(settings.CameraHeight, -100, 100) };
-                addRow("Camera Height:", numHeight);
+                addRow(UiText.Translate("Camera Height:"), numHeight);
 
                 var numFov = new NumericUpDown { Minimum = 30, Maximum = 120, Increment = 5, Value = clamp(settings.FieldOfView, 30, 120) };
-                addRow("Camera FoV:", numFov);
+                addRow(UiText.Translate("Camera FoV:"), numFov);
 
                 var numScale = new NumericUpDown { Minimum = 0.1m, Maximum = 10, DecimalPlaces = 2, Increment = 0.05m, Value = clamp(settings.VehicleScale, 0.1, 10) };
-                addRow("Model Scale (m):", numScale);
+                addRow(UiText.Translate("Model Scale (m):"), numScale);
 
                 var numMarkerSize = new NumericUpDown { Minimum = 10, Maximum = 500, Increment = 5, Value = clamp(settings.WaypointMarkerSize, 10, 500) };
-                addRow("Marker Size:", numMarkerSize);
+                addRow(UiText.Translate("Marker Size:"), numMarkerSize);
 
                 var numAdsbSize = new NumericUpDown { Minimum = 50, Maximum = 2000, Increment = 50, Value = clamp(settings.AdsbCircleSize, 50, 2000) };
-                addRow("ADSB Size:", numAdsbSize);
+                addRow(UiText.Translate("ADSB Size:"), numAdsbSize);
 
                 var numClouds = new NumericUpDown
                 {
                     Minimum = 0, Maximum = Scene3D.CloudField.MaxDensity, Increment = 10,
                     Value = clamp(settings.CloudDensity, 0, Scene3D.CloudField.MaxDensity)
                 };
-                addRow("Cloud Density:", numClouds);
+                addRow(UiText.Translate("Cloud Density:"), numClouds);
 
                 Color selectedColor = settings.VehicleColor;
                 var colorPanel = new Panel { Height = 23, BorderStyle = BorderStyle.FixedSingle, Cursor = Cursors.Hand, Tag = "IgnoreTheme", BackColor = selectedColor };
@@ -98,13 +98,13 @@ namespace MissionPlanner.Controls
                         }
                     }
                 };
-                addRow("Model Color:", colorPanel);
+                addRow(UiText.Translate("Model Color:"), colorPanel);
 
                 string selectedStl = settings.StlPath;
-                var stlButton = new MyButton { Text = string.IsNullOrEmpty(selectedStl) ? "Default" : Path.GetFileName(selectedStl), Height = 23 };
+                var stlButton = new MyButton { Text = string.IsNullOrEmpty(selectedStl) ? UiText.Translate("Default") : Path.GetFileName(selectedStl), Height = 23 };
                 stlButton.Click += (s, e) =>
                 {
-                    using (var open = new OpenFileDialog { Filter = "STL Files (*.stl)|*.stl|All Files (*.*)|*.*", Title = "Select Plane STL File" })
+                    using (var open = new OpenFileDialog { Filter = "STL Files (*.stl)|*.stl|All Files (*.*)|*.*", Title = UiText.Translate("Select Plane STL File") })
                     {
                         if (!string.IsNullOrEmpty(selectedStl) && File.Exists(selectedStl))
                             open.InitialDirectory = Path.GetDirectoryName(selectedStl);
@@ -115,21 +115,21 @@ namespace MissionPlanner.Controls
                         }
                     }
                 };
-                addRow("STL File:", stlButton);
+                addRow(UiText.Translate("STL File:"), stlButton);
 
-                var chkHeading = new CheckBox { Text = "Heading Line (Red)", Checked = settings.ShowHeadingLine };
+                var chkHeading = new CheckBox { Text = UiText.Translate("Heading Line (Red)"), Checked = settings.ShowHeadingLine };
                 addCheckbox(chkHeading);
-                var chkNavBearing = new CheckBox { Text = "Nav Bearing Line (Orange)", Checked = settings.ShowNavBearingLine };
+                var chkNavBearing = new CheckBox { Text = UiText.Translate("Nav Bearing Line (Orange)"), Checked = settings.ShowNavBearingLine };
                 addCheckbox(chkNavBearing);
-                var chkGpsHeading = new CheckBox { Text = "GPS Heading Line (Black)", Checked = settings.ShowGpsHeadingLine };
+                var chkGpsHeading = new CheckBox { Text = UiText.Translate("GPS Heading Line (Black)"), Checked = settings.ShowGpsHeadingLine };
                 addCheckbox(chkGpsHeading);
-                var chkTurnRadius = new CheckBox { Text = "Turn Radius Arc (Pink)", Checked = settings.ShowTurnRadius };
+                var chkTurnRadius = new CheckBox { Text = UiText.Translate("Turn Radius Arc (Pink)"), Checked = settings.ShowTurnRadius };
                 addCheckbox(chkTurnRadius);
-                var chkTrail = new CheckBox { Text = "Flight Path Trail", Checked = settings.ShowTrail };
+                var chkTrail = new CheckBox { Text = UiText.Translate("Flight Path Trail"), Checked = settings.ShowTrail };
                 addCheckbox(chkTrail);
                 var chkFpv = new CheckBox
                 {
-                    Text = KeyboardShortcuts.Label("FPV Mode", typeof(GCSViews.FlightData),
+                    Text = KeyboardShortcuts.Label(UiText.Translate("FPV Mode"), typeof(GCSViews.FlightData),
                         nameof(GCSViews.FlightData.ShortcutFpv)),
                     Checked = settings.FpvMode
                 };
@@ -141,11 +141,11 @@ namespace MissionPlanner.Controls
                 numDist.Enabled = !settings.FpvMode;
                 numHeight.Enabled = !settings.FpvMode;
                 addCheckbox(chkFpv);
-                var chkSmooth = new CheckBox { Text = "Smooth Movement", Checked = settings.SmoothMovement };
+                var chkSmooth = new CheckBox { Text = UiText.Translate("Smooth Movement"), Checked = settings.SmoothMovement };
                 addCheckbox(chkSmooth);
-                var chkHud = new CheckBox { Text = "HUD Overlay", Checked = settings.HudOverlay };
+                var chkHud = new CheckBox { Text = UiText.Translate("HUD Overlay"), Checked = settings.HudOverlay };
                 addCheckbox(chkHud);
-                var chkStats = new CheckBox { Text = "Stats For Nerds", Checked = settings.StatsForNerds };
+                var chkStats = new CheckBox { Text = UiText.Translate("Stats For Nerds"), Checked = settings.StatsForNerds };
                 addCheckbox(chkStats);
 
                 var buttons = new FlowLayoutPanel
@@ -156,10 +156,10 @@ namespace MissionPlanner.Controls
                     Margin = new Padding(0, 10, 0, 0)
                 };
 
-                var saveButton = new MyButton { Text = "Save", Width = 75, Margin = new Padding(10, 0, 0, 0) };
+                var saveButton = new MyButton { Text = UiText.Translate("Save"), Width = 75, Margin = new Padding(10, 0, 0, 0) };
                 saveButton.Click += (s, e) => dialog.Close();
 
-                var resetButton = new MyButton { Text = "Reset", Width = 75, Margin = new Padding(10, 0, 0, 0) };
+                var resetButton = new MyButton { Text = UiText.Translate("Reset"), Width = 75, Margin = new Padding(10, 0, 0, 0) };
                 resetButton.Click += (s, e) =>
                 {
                     var defaults = new Map3DSettings();
@@ -172,7 +172,7 @@ namespace MissionPlanner.Controls
                     selectedColor = defaults.VehicleColor;
                     colorPanel.BackColor = selectedColor;
                     selectedStl = "";
-                    stlButton.Text = "Default";
+                    stlButton.Text = UiText.Translate("Default");
                     chkHeading.Checked = defaults.ShowHeadingLine;
                     chkNavBearing.Checked = defaults.ShowNavBearingLine;
                     chkGpsHeading.Checked = defaults.ShowGpsHeadingLine;
