@@ -668,8 +668,11 @@ namespace MissionPlanner
 
             speech_armed_only = Settings.Instance.GetBoolean("speech_armed_only", false);
 
-            // force language to be loaded
-            L10N.GetConfigLang();
+            // 必须在创建控件前设置 UI 语言；数值文化保持不变，避免影响坐标与协议。
+            var uiCulture = L10N.GetConfigLang();
+            Thread.CurrentThread.CurrentUICulture = uiCulture;
+            CultureInfo.DefaultThreadCurrentUICulture = uiCulture;
+            Strings.Culture = uiCulture;
 
             ShowAirports = true;
 
@@ -4556,6 +4559,9 @@ namespace MissionPlanner
             if (ci != null && !Thread.CurrentThread.CurrentUICulture.Equals(ci))
             {
                 Thread.CurrentThread.CurrentUICulture = ci;
+                CultureInfo.DefaultThreadCurrentUICulture = ci;
+                Strings.Culture = ci;
+                L10N.ConfigLang = ci;
                 Settings.Instance["language"] = ci.Name;
                 //System.Threading.Thread.CurrentThread.CurrentCulture = ci;
 

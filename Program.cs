@@ -328,6 +328,9 @@ namespace MissionPlanner
                 log.Error(ex);
             }
 
+            // 启动画面也遵循已保存的语言；无设置时使用本分支的简体中文默认值。
+            System.Threading.Thread.CurrentThread.CurrentUICulture = L10N.GetConfigLang();
+
             // Initialize theme before Splash so it can use theme colors
             ThemeManager.thmColor = new ThemeColorTable();
             ThemeManager.thmColor.InitColors();
