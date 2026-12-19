@@ -1,9 +1,15 @@
 # 上游同步、验证与发布
 
-TitanPlanner 源码同步入口为 `.github/workflows/sync-upstream.yml`，Mission Planner 参考镜像入口为 `.github/workflows/sync-missionplanner-mirror.yml`，Windows 构建入口为 `main.yml`。
+[默认分支的自动化说明](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/blob/zh-CN/AUTOMATION.zh-CN.md)记录实际生效的计划。两个镜像各自从官方 `master` 快进并回读提交，均在 GitHub 托管运行器上执行。
 
-- 每天 03:17 UTC 从默认汉化稳定线启动，先快进更新 `Titanmain` 精确镜像，再向 `zh-CN-dev` 合并上游 `Titan-Dynamics/TitanPlanner/master`，保留本仓历史和双中文版本。普通 push/PR 执行轻量资源、打包和策略回归，不执行整应用构建、全量 GUI、MSI 或发布；专项检查见下文。
-- 每天 03:37 UTC 独立快进 `missionmain`。上游分叉或 GitHub 拒绝写入时，该工作流报错并保留现有镜像；不会挡住 TitanPlanner 同步或正式上游 Release 的识别与候选验证。
+| 北京时间 | 独立任务 | 目标 |
+| --- | --- | --- |
+| 11:07 | [TitanPlanner 镜像](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/actions/workflows/sync-titanplanner-mirror.yml) | `Titanmain` |
+| 11:17 | [TitanPlanner 源码合并](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/actions/workflows/sync-source-only.yml) | `zh-CN-dev` |
+| 11:37 | [Mission Planner 镜像](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/actions/workflows/sync-missionplanner-mirror.yml) | `missionmain` |
+
+镜像更新不合并源码，也不发布。当前 `integration/upstream-first` 的汉化和界面改动在定向验收后单独合入。Windows 构建入口为 `main.yml`。
+
 - 同步候选先运行轻量检查；开发分支仍是准备时的起点才普通快进。冲突、上游自动化策略改动或并发主分支更新均停止，不强推、不覆盖用户提交。冲突或策略改动只报告路径，绝不推送携带未审阅工作流的原始上游提交来创建候选。
 - 定时同步后只识别新建且正式发布的 `TitanPlanner-<四段版本>` GitHub Release。`development-build`、draft、prerelease、单纯新 tag 或上游 HEAD 变化均不会启动自动重型构建。
 - 2026-10-20 14:06:15 UTC 已存在的 Release ID 记为基线，包括当时最新的 `TitanPlanner-1.3.9789.1792`；不补建历史发布。每个后续 Release 固定其 ID、tag 的 peeled commit、下游补丁起点/提交/摘要与组合后的源码 SHA。源码在构建作业内组装，不推送生成的工作流改动，也不拿上游当前 HEAD 冒充已发布源码。

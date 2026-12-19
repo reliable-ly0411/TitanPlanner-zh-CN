@@ -1,6 +1,8 @@
 # TitanPlanner-zh-CN
 
-**上游优先** · `integration/upstream-first`　先保留 Titan 的 221 笔上游提交，再合入 20 笔压缩汉化成果和兼容修复。用于 Windows 整包回归。
+**上游优先** · `integration/upstream-first`　先保留 Titan 的 221 笔上游提交，再合入 20 笔压缩汉化成果和兼容修复。本轮开发与 Windows 回归以此分支为准。
+
+本分支已更新[模拟页排布](docs/sitl-location-presets.zh-CN.md)、[PX4 参数搜索](docs/parameter-descriptions.zh-CN.md)、[回放消息](docs/firmware-message-display.zh-CN.md)和[中文语音](docs/firmware-speech.zh-CN.md)。下载包的内容以对应发布说明为准。
 
 在 [Windows 发布页](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases)选择 MSI 安装，或完整解压 ZIP 后运行 `MissionPlanner.exe`。在设置中选择「中文(简体)2」启用增强汉化，选择「中文(简体)」使用原版简中，保存后重启。
 
