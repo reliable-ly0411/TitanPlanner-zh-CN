@@ -12693,6 +12693,10 @@ Ctrl+O 从文件加载</value>
     <value>失效保护已启用：无全局位置</value>
     <comment>"Failsafe enabled: no global position"</comment>
   </data>
+  <data name="1bfb53933abff7b6688c1c5df278f5f5182bc82b3acca58a182693e5ca1e7c7f" xml:space="preserve">
+    <value>失效保护已启用：无本地位置信息</value>
+    <comment>"Failsafe enabled: no local position"</comment>
+  </data>
   <data name="600b1d96035851d602744213f883cbc238e0fdead1ee4cf7189482cf86ba81e2" xml:space="preserve">
     <value>失效保护模式已启动</value>
     <comment>"Failsafe mode activated"</comment>
@@ -31940,6 +31944,14 @@ Ctrl+O 从文件加载</value>
   <data name="e957224af295cca29792fbcca75da8df43894cd5dabc308c227284eb6fac91e8" xml:space="preserve">
     <value>非自动模式地形跟随已开启</value>
     <comment>"NON AUTO TERRN: ON"</comment>
+  </data>
+  <data name="f02fe0b169d7cf287f37027ed73ffa562d9b0058c5c5c1897ad307f1ae29d8c6" xml:space="preserve">
+    <value>解锁被拒绝：预检未通过</value>
+    <comment>"NOT ARMING: Preflight checks failed"</comment>
+  </data>
+  <data name="3d28d726c1e581a53f3349b18c278bdf33a21688b933aa48e0551b9a6ffb5bd8" xml:space="preserve">
+    <value>解锁被拒绝：尚未按下安全开关</value>
+    <comment>"NOT ARMING: Press safety switch first!"</comment>
   </data>
   <data name="1960debb38f902d8cd4186aa5deb847371fa7d012959a58212b7c1256f0f5288" xml:space="preserve">
     <value>剩余航程不足以返航！剩余 {0:0.0} km，距起飞点 {1:0.0} km</value>

@@ -11789,5 +11789,8 @@
   "Global position failure: fixed bank loiter": "全局定位失效：以固定坡度角盘旋",
   "Landing, on slope": "正在着陆，已进入下滑道",
   "Landing, heading hold": "正在着陆，保持航向",
-  "Landing, limiting throttle": "正在着陆，限制油门"
+  "Landing, limiting throttle": "正在着陆，限制油门",
+  "NOT ARMING: Press safety switch first!": "解锁被拒绝：尚未按下安全开关",
+  "NOT ARMING: Preflight checks failed": "解锁被拒绝：预检未通过",
+  "Failsafe enabled: no local position": "失效保护已启用：无本地位置信息"
 }

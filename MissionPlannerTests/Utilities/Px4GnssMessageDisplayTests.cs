@@ -32,6 +32,131 @@ namespace MissionPlannerTests.Utilities
         };
 
         [TestMethod]
+        public void Px4RecordedFixedWingUsesOnlyCompleteDiagnostics()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0x01060500,
+                    hash: BitConverter.GetBytes(0xd68016a077b34d7dUL), vendor: 9900, product: 18, board: 18);
+                replay.Status("Planned mission fails check. Please upload again.", critical, 0);
+                replay.Status("Mission rejected: adjust landing approach.", critical, 0);
+                replay.Status("Executing mission.", MAV_SEVERITY.INFO, 0);
+                replay.Status("Move down -1.2m or move further away by 10.0m.", critical, 0);
+                replay.Status("Move down -1.2m or move further away by 10.0m", critical, 0);
+                replay.Status("Move down -1.2m or move further away by 10.0m.", MAV_SEVERITY.INFO, 0);
+                Assert.AreEqual("规划的航线未通过检查，请重新上传。", replay.Suffix(0));
+                Assert.AreEqual("任务被拒绝：请调整着陆进近。", replay.Suffix(1));
+                Assert.AreEqual("正在执行任务", replay.Suffix(2));
+                Assert.AreEqual("向下移动 -1.2m，或将距离再增加 10.0m。", replay.Suffix(3));
+                Assert.IsNull(replay.Suffix(4));
+                Assert.IsNull(replay.Suffix(5));
+            }
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0x010900c0,
+                    hash: BitConverter.GetBytes(0xfa319ece8e000000UL), vendor: 9900, product: 17, board: 17);
+                replay.Status("First waypoint too far away: 1227 meters, 900 max", critical, 0);
+                replay.Status("Mission rejected: adjust landing approach.", critical, 0);
+                Assert.IsNull(replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+            }
+        }
+
+        [TestMethod]
+        public void Px4RecordedBuildsRequireExactIdentityAndWireForm()
+        {
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY emergency = MAV_SEVERITY.EMERGENCY;
+            const string alert = "Data link lost";
+            const ulong rc = 0xfa319ece8e000000UL;
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0x010900c0, hash: BitConverter.GetBytes(rc),
+                    vendor: 9900, product: 17, board: 17);
+                replay.Status(alert, critical, 0);
+                replay.Status("Manual control regained after 2496ms", info, 0);
+                replay.Status(alert, info, 0);
+                replay.Status("Data link lost\t", critical, 0);
+                replay.Status("Manual control regained after 02496ms", info, 0);
+                replay.CompleteStatusText("Manual control regained after 18446744073709551616ms", info, 8);
+                replay.Status("[logger] file: /fs/microsd/log/2019-05-20/18_18_2", info, 0);
+                replay.Status("ARMING DENIED: Press safety switch first", critical, 0);
+                Assert.AreEqual("数据链路已断开", replay.Suffix(0));
+                Assert.AreEqual("手动控制信号已恢复，中断 2496 ms", replay.Suffix(1));
+                for (int i = 2; i <= 6; i++) Assert.IsNull(replay.Suffix(i), "row " + i);
+                Assert.AreEqual("解锁被拒绝：尚未按下安全开关", replay.Suffix(7));
+                var row = replay.Receiver.MAVlist[1, 1].cs.messages[0];
+                Assert.AreEqual(alert, row.message);
+                Assert.AreEqual((byte)critical, row.severity);
+                replay.Status(alert, critical, 0, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                replay.Prove(vehicle: MAV_TYPE.QUADROTOR, sendVersion: false);
+                Assert.IsNull(replay.Suffix(0));
+            }
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: 0x01060500,
+                    hash: BitConverter.GetBytes(0xd68016a077b34d7dUL), vendor: 9900, product: 18, board: 18);
+                replay.Status("PREFLIGHT FAIL: NO MAG SENSOR #0", critical, 0);
+                replay.Status("PREFLIGHT FAIL: NO MAG SENSOR #1", critical, 0);
+                replay.Status("MANUAL KILL SWITCH OFF", emergency, 0);
+                Assert.AreEqual("预检失败：缺少罗盘传感器 0", replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+            }
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.VTOL_TAILSITTER_QUADROTOR, version: 0x01060500,
+                    hash: BitConverter.GetBytes(0x0a58bd309c5c1c59UL), vendor: 9900, product: 17, board: 17);
+                replay.Status("MANUAL KILL SWITCH OFF", emergency, 0);
+                replay.Status("Failsafe enabled: no local position", critical, 0);
+                replay.Status("NOT ARMING: Preflight checks failed", critical, 0);
+                replay.Status("Launch detection running", critical, 0);
+                Assert.AreEqual("手动紧急停止开关已关闭", replay.Suffix(0));
+                Assert.AreEqual("失效保护已启用：无本地位置信息", replay.Suffix(1));
+                Assert.AreEqual("解锁被拒绝：预检未通过", replay.Suffix(2));
+                Assert.IsNull(replay.Suffix(3));
+            }
+            using (var replay = new Replay())
+            {
+                replay.Prove(version: 0x010c0300, hash: BitConverter.GetBytes(0x2e8918da66000000UL),
+                    vendor: 12643, product: 76, board: 76);
+                replay.Status("Kill-switch engaged", critical, 1);
+                replay.Status("[logger] /fs/microsd/log/2023-06-01/01_02_03.ulg", info, 2);
+                replay.Status("[logger] /tmp/other.ulg", info, 3);
+                replay.Status("Kill-switch engaged\t", critical, 4);
+                Assert.AreEqual("紧急停止开关已开启", replay.Suffix(0));
+                Assert.AreEqual("[logger] 日志文件：/fs/microsd/log/2023-06-01/01_02_03.ulg", replay.Suffix(1));
+                Assert.IsNull(replay.Suffix(2));
+                Assert.IsNull(replay.Suffix(3));
+            }
+        }
+
+        [TestMethod]
+        public void Px4RecordedReplayRejectsOtherBuildsAndBoards()
+        {
+            const ulong rc = 0xfa319ece8e000000UL;
+            foreach (var wrong in new (uint Version, ulong Hash, ushort Vendor, ushort Product, uint Board)[]
+            {
+                (0x010900ff, rc, 9900, 17, 17), (0x010900c0, rc ^ 1UL, 9900, 17, 17),
+                (0x010900c0, rc, 9901, 17, 17), (0x010900c0, rc, 9900, 17, 18),
+                (0x010900c0, rc, 9900, 18, 17), (0x010900c0, rc, 9900, 18, 18)
+            })
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: wrong.Version,
+                        hash: BitConverter.GetBytes(wrong.Hash), vendor: wrong.Vendor,
+                        product: wrong.Product, board: wrong.Board);
+                    replay.Status("Data link lost", MAV_SEVERITY.CRITICAL, 0);
+                    Assert.IsNull(replay.Suffix(0), wrong.ToString());
+                }
+            }
+        }
+
+        [TestMethod]
         public void Px4ModuleDiagnosticsRequireMatchingReleaseVehicleAndSeverity()
         {
             const MAV_SEVERITY info = MAV_SEVERITY.INFO;
@@ -654,7 +779,8 @@ namespace MissionPlannerTests.Utilities
 
             internal void Prove(MAV_AUTOPILOT autopilot = MAV_AUTOPILOT.PX4,
                 MAV_TYPE vehicle = MAV_TYPE.QUADROTOR, uint version = 0x011100ff,
-                byte[] hash = null, byte system = 1, bool sendVersion = true)
+                byte[] hash = null, byte system = 1, bool sendVersion = true,
+                ushort vendor = 0, ushort product = 0, uint board = 0)
             {
                 Send(MAVLINK_MSG_ID.HEARTBEAT, new mavlink_heartbeat_t
                 {
@@ -664,6 +790,7 @@ namespace MissionPlannerTests.Utilities
                 Send(MAVLINK_MSG_ID.AUTOPILOT_VERSION, new mavlink_autopilot_version_t
                 {
                     flight_sw_version = version, flight_custom_version = hash ?? Px4Hash,
+                    vendor_id = vendor, product_id = product, board_version = board,
                     middleware_custom_version = new byte[8], os_custom_version = new byte[8], uid2 = new byte[18],
                 }, system);
             }

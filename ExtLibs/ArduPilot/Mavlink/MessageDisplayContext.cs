@@ -221,6 +221,8 @@ namespace MissionPlanner
                                                                IsPx4SourcePinnedRelease(version);
         private static bool MatchesFirmwareFamily(Family family, int version)
         {
+            // Recorded DEV/RC identities are accepted only by Mark's replay branch.
+            if (IsRecordedPx4(version)) return false;
             switch (version)
             {
                 case 0: return false;
@@ -349,6 +351,8 @@ namespace MissionPlanner
                         else if (ver.flight_sw_version == 0x010802ff &&
                                  FullBinaryFingerprint(hash, 0x3d, 0x12, 0x77, 0x52, 0xcd, 0xba, 0x3b, 0xf1)) version = Px4Release182;
                         else version = FindPx4SourcePinnedRelease(ver.flight_sw_version, hash);
+                        if (version == 0 && packet.sysid != 0 && packet.compid == 1)
+                            version = RecordedPx4Build(ver);
                     }
                     // These pins already check all eight bytes in the layout of the fixed sender.
                     if (IsPx4DisplayRelease(version) && !IsPx4FullFingerprintRelease(version) &&
@@ -578,8 +582,12 @@ namespace MissionPlanner
                 (packet.header == 254 && packet.payloadlength != 51) ||
                 !states.TryGetValue(list, out var s) || s.Conflict)
                 return;
+            bool recorded = IsRecordedPx4(s.Version);
+            if (recorded && (!fromLogPlayback || packet.sysid == 0 || packet.compid != 1)) return;
             bool heartbeatOnly = fromLogPlayback && IsPx4HeartbeatOnly(s);
-            var reviewedList = heartbeatOnly
+            var reviewedList = recorded
+                ? RecordedPx4Translation(s, row.message, row.severity)
+                : heartbeatOnly
                 ? Px4HeartbeatOnlyReplayTranslation(s, row.message, row.severity)
                 : ReviewedStatusTextTranslation(s, row.message, row.severity) ??
                   (fromLogPlayback ? Px4StockReplayListTranslation(s, row.message, row.severity) : null);
@@ -595,7 +603,7 @@ namespace MissionPlanner
                                   UbloxProbeTranslation(s, row.message, row.severity);
             bool px4EstimatorNotice = IsPx4EstimatorNotice(s, row.message, row.severity);
             // PX4 assigns an ID even to a single, NUL-terminated first chunk.
-            bool px4FirstChunk = (IsPx4DisplayRelease(s.Version) || heartbeatOnly) && packet.header == 253 &&
+            bool px4FirstChunk = (IsPx4DisplayRelease(s.Version) || heartbeatOnly || recorded) && packet.header == 253 &&
                                  (diagnostic || px4EstimatorNotice || reviewedList != null);
             if (text.id != 0 && !px4FirstChunk) return;
             var length = Math.Min(50, packet.payloadlength - 1);
@@ -684,7 +692,8 @@ namespace MissionPlanner
             lock (list)
             {
                 if (!states.TryGetValue(list, out var state)) return null;
-                if (IsPx4HeartbeatOnly(state) || PlaneRcFailsafeTranslation(state, row.message, row.severity) != null)
+                if (IsRecordedPx4(state.Version) || IsPx4HeartbeatOnly(state) ||
+                    PlaneRcFailsafeTranslation(state, row.message, row.severity) != null)
                     return GetSuffix(list, row, includePx4EstimatorNotices: false, includeListTranslation: true);
 
                 bool battery = IsPx4(state.Version) && !state.UnconfirmedVoiceVendor &&
