@@ -620,6 +620,10 @@ Windows 用户请从以下网址下载并安装 MinGW 版：https://gstreamer.fr
     <value>绘制完成后，使用同一图标将其转换为允许区域</value>
     <comment>" once drawn use the same icon to convert it to a inclusion "</comment>
   </data>
+  <data name="e1a3e78cb5c8858631bf81f94369a0be3fd2aebb9e852e66368b381c8feef91f" xml:space="preserve">
+    <value> 或 </value>
+    <comment>" or "</comment>
+  </data>
   <data name="cc644cb4e07309fcb061a5aee0b9b5ef5d94cc922221fdfbddc82a891e43e705" xml:space="preserve">
     <value> 个参数</value>
     <comment>" params"</comment>
@@ -9676,6 +9680,10 @@ Ctrl+O 从文件加载</value>
     <value>检测</value>
     <comment>"Detect"</comment>
   </data>
+  <data name="d474ab9b2a5b6f595bee6b7b3692870d5b9d23dd497cf77677e62b6fc934f70c" xml:space="preserve">
+    <value>检测轴</value>
+    <comment>"Detect axis"</comment>
+  </data>
   <data name="5377ca45302da698b0e4eda8ae0198f466071ecd41cafb95b1d22d9b47c6e4f0" xml:space="preserve">
     <value>检测到 {0} 个 DFU 设备</value>
     <comment>"Detected DFU Devices {0}"</comment>
@@ -11553,6 +11561,10 @@ Ctrl+O 从文件加载</value>
     <value>输入新高度</value>
     <comment>"Enter New Alt"</comment>
   </data>
+  <data name="18245c462a7f2b1074464f9fb1c12b2ff3061801c9cb0f94c8caf6da27a37c9f" xml:space="preserve">
+    <value>请输入十六进制产品 ID（PID），例如 0043</value>
+    <comment>"Enter PID in hex (e.g., 0043)"</comment>
+  </data>
   <data name="4e40f88b24c35ce2e88a9fcaa56b8eb981a06ec7e537190b83a70f0bf48035f5" xml:space="preserve">
     <value>输入兴趣点坐标</value>
     <comment>"Enter POI Coords"</comment>
@@ -11584,6 +11596,10 @@ Ctrl+O 从文件加载</value>
   <data name="efb8496b36e433389eeaf799b560eb547169eeb93376f6b62c09fb79216a6d64" xml:space="preserve">
     <value>输入目标高度（相对于起飞点）</value>
     <comment>"Enter Target Alt (Relative to home)"</comment>
+  </data>
+  <data name="ed00b355ac2a62fd9c01efbeef93ff06ab53ad255b92e795a21ef345870925e9" xml:space="preserve">
+    <value>请输入十六进制厂商 ID（VID），例如 2341</value>
+    <comment>"Enter VID in hex (e.g., 2341)"</comment>
   </data>
   <data name="509e06a9dac65d2036c395c309ea735adcee4dbee93cdcc87541a39d758edee6" xml:space="preserve">
     <value>输入分区，例如 50S、11N</value>
@@ -11736,6 +11752,14 @@ Ctrl+O 从文件加载</value>
   <data name="d5f9da33ebe3a5e346c8ac949cbabc7f50bb914d247cb9aca30e8626a97262b9" xml:space="preserve">
     <value>输入跟踪器海拔高度</value>
     <comment>"Enter tracker ASL alt"</comment>
+  </data>
+  <data name="bbeb2053c38664fd6b3d6649674afa2e02390e356adbdbadb19494d936c09ad5" xml:space="preserve">
+    <value>请输入 NTRIP 地址（例如 http://user:pass@host:port/mount）</value>
+    <comment>"Enter url (eg http://user:pass@host:port/mount)"</comment>
+  </data>
+  <data name="8c7c4d89705fcc5c43f3b8336d27a2114473ee7d64108f19344ccf7a5c81ef5a" xml:space="preserve">
+    <value>请输入 WebSocket 地址（例如 http://user:pass@host:port/wspath）</value>
+    <comment>"Enter url (eg http://user:pass@host:port/wspath)"</comment>
   </data>
   <data name="fdfb320c0a8f69f0c41cfdb57dcc57fc9b38a984df579b226e0a2dc1ba16b650" xml:space="preserve">
     <value>电子邮箱（选填）： </value>
@@ -12267,9 +12291,53 @@ Ctrl+O 从文件加载</value>
     <value>失败</value>
     <comment>"Failed"</comment>
   </data>
+  <data name="1e89c3bb267d1212df3e51dad0dedfd3308fcd7fa8b9cbbaecd5f0abdd2e67eb" xml:space="preserve">
+    <value>解锁失败</value>
+    <comment>"Failed to Arm"</comment>
+  </data>
+  <data name="8d83bb386f31da6ff961e538aeea87e573bf747ca2afadb13c4b1db01387b586" xml:space="preserve">
+    <value>操作按钮轴 0 失败（Button_axis0）</value>
+    <comment>"Failed to Button_axis0"</comment>
+  </data>
+  <data name="776b1fd76ce81bc24612a90b4506bf19e6b3d1c77688c561c88c255140520b8e" xml:space="preserve">
+    <value>操作按钮轴 1 失败（Button_axis1）</value>
+    <comment>"Failed to Button_axis1"</comment>
+  </data>
+  <data name="20af91fa2556005285abfea049dea0755739c2a88e40bd603fa35855694909ef" xml:space="preserve">
+    <value>重复切换继电器失败（DO_REPEAT_RELAY）</value>
+    <comment>"Failed to DO_REPEAT_RELAY"</comment>
+  </data>
+  <data name="50189cb5cb01aecb1873ebcffe55aa5c841af8185e38b4ce27a9d1f8745904bd" xml:space="preserve">
+    <value>重复操作舵机失败（DO_REPEAT_SERVO）</value>
+    <comment>"Failed to DO_REPEAT_SERVO"</comment>
+  </data>
+  <data name="094e01de0194b05b5a27f00fa90b7d94d33758502e667b9f9bf3532af8ea154f" xml:space="preserve">
+    <value>设置继电器失败（DO_SET_RELAY）</value>
+    <comment>"Failed to DO_SET_RELAY"</comment>
+  </data>
+  <data name="d4f524630cd9b94feed752c9dfc360cdac398596a4e372aa7ac60fb2fc936a37" xml:space="preserve">
+    <value>设置舵机失败（DO_SET_SERVO）</value>
+    <comment>"Failed to DO_SET_SERVO"</comment>
+  </data>
+  <data name="fe859b590c838e0d0b8b1a69ae1afe63fe61585dc0d8078d670f6a5e9ea253ae" xml:space="preserve">
+    <value>上锁失败</value>
+    <comment>"Failed to Disarm"</comment>
+  </data>
+  <data name="5eb466a0578f3c6f94d5b8de2a154310652e0101f26a2e81a9eb53e6f6caeaec" xml:space="preserve">
+    <value>设置云台定点跟踪失败（Gimbal_pnt_track）</value>
+    <comment>"Failed to Gimbal_pnt_track"</comment>
+  </data>
+  <data name="d231f568a421a056814e80cda0f6a4367441f3bec65538019ae996d1849e39d1" xml:space="preserve">
+    <value>控制云台失败（Mount_Control_0）</value>
+    <comment>"Failed to Mount_Control_0"</comment>
+  </data>
   <data name="83effad6601b484cb7dcd9db2470ecaefb44e9e99c4e9af2b2c3cb32172bdb06" xml:space="preserve">
     <value>地面高程设置失败：飞行器已解锁</value>
     <comment>"Failed to Set Field Elevation: Armed"</comment>
+  </data>
+  <data name="0ece30f92016017f48acbd714eacd37fd272b9330a59833b48d17f90d53d283e" xml:space="preserve">
+    <value>切换水平稳定失败（Toggle_Pan_Stab）</value>
+    <comment>"Failed to Toggle_Pan_Stab"</comment>
   </data>
   <data name="df6805a984eb5beca5d1767c0ccd8094806753305907d4f2bb0959a8ea63095c" xml:space="preserve">
     <value>姿态归零失败</value>
@@ -12286,6 +12354,14 @@ Ctrl+O 从文件加载</value>
   <data name="dd9202f28d375e2807a8b52bb8c0f77ff12922daa90f5f1c68f5ac920f1298ca" xml:space="preserve">
     <value>解锁/锁定失败：{0}</value>
     <comment>"Failed to arm/disarm: {0}"</comment>
+  </data>
+  <data name="6593e6827f437b14dd3cce7c8ef69bc7ceb9cb4cb183656ebc761330fbeb884c" xml:space="preserve">
+    <value>切换模式失败</value>
+    <comment>"Failed to change Modes"</comment>
+  </data>
+  <data name="5a5f6140908ae2a79b3cc418e57aaba5e3201c4e951a37b74e20d75b6f54f79a" xml:space="preserve">
+    <value>切换云台模式失败</value>
+    <comment>"Failed to change mount mode"</comment>
   </data>
   <data name="5b7c6c8091e5eb39f29728bf55490d7fd19cbf7a03ccbf96f59d51b5ddeecaf2" xml:space="preserve">
     <value>更改设置失败： </value>
@@ -12615,6 +12691,10 @@ Ctrl+O 从文件加载</value>
     <value>启动仿真器失败
 </value>
     <comment>"Failed to start the simulator\n"</comment>
+  </data>
+  <data name="5d6b11ccf0646cca1e712257560ecbf53ad353fe1b60d166e0b58b114d7c5e69" xml:space="preserve">
+    <value>起飞失败</value>
+    <comment>"Failed to takeoff"</comment>
   </data>
   <data name="edbbde96581c471c92861ae5a8c13d6892f09158bdd96f36f2d22f53fdb05061" xml:space="preserve">
     <value>测试电机失败
@@ -12972,6 +13052,10 @@ Ctrl+O 从文件加载</value>
   <data name="7db986dd5235b4c5589bc85c8b5e9370a733b92fdcdefcca655d5ffb8a1305c7" xml:space="preserve">
     <value>文件不存在</value>
     <comment>"File does not exist"</comment>
+  </data>
+  <data name="27de8a533f087dc4a2af751497bc1ff86be252197c7dd881bc47aec77299f539" xml:space="preserve">
+    <value>此文件可能不适用于当前电台。文件中未找到 {0}。</value>
+    <comment>"File doesn't appear to be valid for this radio.  Could not find {0} in File."</comment>
   </data>
   <data name="69a3a67cbcb606a53467c427e7eeb1eeff00780404646c243c0c0eddac3b73c5" xml:space="preserve">
     <value>下载文件的哈希值不匹配：{0}</value>
@@ -14233,6 +14317,10 @@ Ctrl+O 从文件加载</value>
   <data name="cb62bfcb6081b76e48076fa1fb805381c8b7558aadac04b26b6981f390f21ec1" xml:space="preserve">
     <value>GPS PDOP 过大</value>
     <comment>"GPS PDOP too high"</comment>
+  </data>
+  <data name="400d7bc9ab64eeffc50004c9cc11eefad772e6550bd1049fa8190f2cf55adc19" xml:space="preserve">
+    <value>GPS 坐标点</value>
+    <comment>"GPS Point"</comment>
   </data>
   <data name="ee900598ec03a312637f493b4706d6536b2a857ae3b092849efa0e2f2d26b76d" xml:space="preserve">
     <value>GPS 串口透传</value>
@@ -17099,6 +17187,10 @@ Ctrl+O 从文件加载</value>
     <value>距起飞点剩余距离</value>
     <comment>"Home Dist Left"</comment>
   </data>
+  <data name="8fe33b360b43f250bfc27ade6d28f8176245ed1a55dc93acba8caff1ef7bb62a" xml:space="preserve">
+    <value>起飞点位置</value>
+    <comment>"Home Location"</comment>
+  </data>
   <data name="cce4396745fdfb3a1738602d5c1e4bf144e861f1fed367d95684105b5e50d62c" xml:space="preserve">
     <value>起飞点位置 - 拖动我</value>
     <comment>"Home Location - Drag Me"</comment>
@@ -17782,6 +17874,10 @@ Ctrl+O 从文件加载</value>
   <data name="e6ba2e08b348bc5461fbda37ec17182c3039b07f08043c6e5a0044e6cb850a93" xml:space="preserve">
     <value>WMS 服务响应无效：无法返回 PNG 影像。</value>
     <comment>"Invalid WMS Server response: Server unable to return PNG images."</comment>
+  </data>
+  <data name="4d666fb0751ba39685f7afc5530bfd21d7cdb274d6eb11be72f1968b59c558e9" xml:space="preserve">
+    <value>航点文件无效</value>
+    <comment>"Invalid Waypoint file"</comment>
   </data>
   <data name="fbdea7bc31d553cb754b71f6b3dbb7c68d5659a8357b82fc01a97d5c37788110" xml:space="preserve">
     <value>波特率无效。</value>
@@ -18808,6 +18904,11 @@ Ctrl+O 从文件加载</value>
     <value>航线间距</value>
     <comment>"Line Seperation"</comment>
   </data>
+  <data name="87de46af9ea2adcfef1904d8d560700e8ef59df5d46ca7224deeff780a7b7a57" xml:space="preserve">
+    <value>以下行无效
+</value>
+    <comment>"Line invalid\n"</comment>
+  </data>
   <data name="43dfdea94b1132dcdf7058ac2f7346bae467e0c48526214c048d7e9bfa3a27e7" xml:space="preserve">
     <value>航线编号</value>
     <comment>"Line no"</comment>
@@ -19330,6 +19431,10 @@ Ctrl+O 从文件加载</value>
   <data name="bfa2323545522a5fec856a9bb61dc4008ab71e6bed5ab466f5d01eb92cab50e2" xml:space="preserve">
     <value>多旋翼寻机提示音</value>
     <comment>"Lost Copter Sound"</comment>
+  </data>
+  <data name="8775d96408204ce73e18b97ec6decabb57e685d82dabe4dcefc51aab31fc2023" xml:space="preserve">
+    <value>游戏杆连接已断开</value>
+    <comment>"Lost Joystick"</comment>
   </data>
   <data name="7b593d74da96d0c78654c2580b1fabb57015e58a40d572a309e2108a457906ec" xml:space="preserve">
     <value>固定翼寻机提示音</value>
@@ -27603,6 +27708,10 @@ Ctrl+O 从文件加载</value>
     <value>MAVLink 命令选择</value>
     <comment>"MavCommandSelection"</comment>
   </data>
+  <data name="d51718df9ae7e76a88cc8bc796ac20aeeaf77a501b9b14277c38a055191fad27" xml:space="preserve">
+    <value>MAVLink 指向</value>
+    <comment>"MavLink Targeting"</comment>
+  </data>
   <data name="3a02fceae8c0c3bd6ff838ec0c3537dd84b1b858a1e6aeae26f5f3b393079a84" xml:space="preserve">
     <value>MAVLink ID</value>
     <comment>"Mavlink ID"</comment>
@@ -31829,6 +31938,10 @@ Ctrl+O 从文件加载</value>
     <value>向下移动 {0}m，或将距离再增加 {1}m。</value>
     <comment>"Move down {0}m or move further away by {1}m."</comment>
   </data>
+  <data name="ee113c65358b47181430a5c7275ae207aaf37d0dba69a41026ae6fa8a67f4ca8" xml:space="preserve">
+    <value>请将要分配给此通道的游戏杆轴在两个极限位置之间往返移动几次，然后单击“确定”。</value>
+    <comment>"Move the joystick axis you want for this channel through its full travel, a few times, then click OK."</comment>
+  </data>
   <data name="6ee7a13439a6e525dbc3a35cf15b3e4ffd200dc5228b7e8fb2016b46f6d3c1c7" xml:space="preserve">
     <value>移动基站</value>
     <comment>"Moving Base"</comment>
@@ -32600,6 +32713,10 @@ Ctrl+O 从文件加载</value>
   <data name="74cc6285c1bde740f6237ff7e1eae04c37ca6ce112061b79b39b0c44f91f20e0" xml:space="preserve">
     <value>没有有效任务，拒绝起飞</value>
     <comment>"No valid mission available, refusing takeoff\t"</comment>
+  </data>
+  <data name="f790040f60f3863e6dfe80ab6a72917e3ae512ce7e2f9861882b49ffe69b65c8" xml:space="preserve">
+    <value>未检测到有效输入</value>
+    <comment>"No valid option was detected"</comment>
   </data>
   <data name="a3e3de74a9eb5bea01dffddf999f13f355061b518546650f5ea75e34c0d6835d" xml:space="preserve">
     <value>未检测到有效的 SiK 电台</value>
@@ -34780,6 +34897,10 @@ ffdshow
   <data name="91056d3ea6b4cfc98b78f6dcb00858e9db07ab99cf0f1342b64bffc944d24860" xml:space="preserve">
     <value>请按下 </value>
     <comment>"Please press "</comment>
+  </data>
+  <data name="ae7181f9bf65cb3bcb7ea45fa20364dae9dbd73f35645134710f2f9698847d52" xml:space="preserve">
+    <value>单击“确定”后，请按下要分配给此功能的游戏杆按钮。</value>
+    <comment>"Please press the joystick button you want assigned to this function after clicking ok"</comment>
   </data>
   <data name="11d696a2cce636eee5534199d4b9222fc2c8b54d68c4393e7a9911eca16a38e1" xml:space="preserve">
     <value>请给飞控重新上电</value>
@@ -37909,6 +38030,10 @@ VLAN 标记</value>
     <value>固件写入失败。要重试吗？</value>
     <comment>"Programming failed.  (Try again?)"</comment>
   </data>
+  <data name="e03881e40612255b279b1290dc62373e2247222280cd15c858a02f5d25e3c59a" xml:space="preserve">
+    <value>固件写入失败，是否重试？</value>
+    <comment>"Programming firmware failed.  Try again?"</comment>
+  </data>
   <data name="d3db4f50386d69b7bb0683d867cb6d73f1d47105369db318adb4bc3b423a26f1" xml:space="preserve">
     <value>正在向设备写入固件</value>
     <comment>"Programming firmware into device"</comment>
@@ -38864,6 +38989,10 @@ VLAN 标记</value>
   <data name="ec23546f08464be0f7b861f2c6f31d328954e31823c8bf0f47047655c4e3284e" xml:space="preserve">
     <value>遥控短时失联保护：已切换至 {0}</value>
     <comment>"RC Short Failsafe: switched to {0}"</comment>
+  </data>
+  <data name="04482aad3e872558a079820724f82d666b3d953a6296eb618836cbae573b00f5" xml:space="preserve">
+    <value>遥控指向</value>
+    <comment>"RC Targeting"</comment>
   </data>
   <data name="e89896aa6ac26658a0f3767a57d2d9f09430c2adba6fd695f3459239d7c40885" xml:space="preserve">
     <value>遥控信号和 GPS 均丢失：终止飞行</value>
@@ -40479,6 +40608,10 @@ Mavlink_targeting：指向接收到的横滚、俯仰、偏航角
 rc_targeting：使用遥控通道控制各轴
 gps_point：跟踪单个地面点</value>
     <comment>"Retract: pull up mount to preset positions\nNeutral: load default position, ie forwards\nMavlink_targeting: point to a recevied roll, pitch, yaw\nrc_targeting: use rc channels to control axis's\ngps_point: used to track a single ground point"</comment>
+  </data>
+  <data name="e03c82b60f621708cab6e31b1c3596c883db0185354970018c4bd321db3f18cf" xml:space="preserve">
+    <value>收起</value>
+    <comment>"Retracted"</comment>
   </data>
   <data name="942087cc2d41e01304b7195558d093d10c72af8e838c7556d6a02d471ee71852" xml:space="preserve">
     <value>重试</value>
@@ -44265,6 +44398,10 @@ Acc：当前测定位置的精度
     <value>同步任意</value>
     <comment>"Sync Any"</comment>
   </data>
+  <data name="fa02353a4a3ac64fb1ba8af6547389e68a98d9e910bb45b3b2bfe161b28d528e" xml:space="preserve">
+    <value>按系统 ID 跟踪</value>
+    <comment>"SysID Target"</comment>
+  </data>
   <data name="6725e7bbcd28f3a8a586fa34bf191fd72dde8b61756932cd3237c17a6f196f1a" xml:space="preserve">
     <value>系统</value>
     <comment>"System"</comment>
@@ -44476,6 +44613,14 @@ Acc：当前测定位置的精度
   <data name="222a11e57218c0b8e366e3584201084f37a703d5ea23054356627ee751158bed" xml:space="preserve">
     <value>温度校准[{0}]：已开始，当前温度={1}C 最高温度={2}C</value>
     <comment>"TCAL[{0}]: started calibration t={1}C tmax={2}C"</comment>
+  </data>
+  <data name="e93086d1ee0c428a20f1005935c1f6ef00c22486fbcda3d9992b74df4b089474" xml:space="preserve">
+    <value>TCP 客户端</value>
+    <comment>"TCP Client"</comment>
+  </data>
+  <data name="725c5bc0eb7331cab134cee08e082b2650a29df70db07f0d807b105a8c375654" xml:space="preserve">
+    <value>TCP 监听 14551</value>
+    <comment>"TCP Host - 14551"</comment>
   </data>
   <data name="2db1669c964fd22c83087544ac4d91ca04373f70d187d9cfeb8cd99e4c83d2d2" xml:space="preserve">
     <value>TCP[{0}]：无法绑定到 {1}:{2}</value>
@@ -45229,6 +45374,11 @@ Acc：当前测定位置的精度
     <value>由当前 Windows 安装器创建的开始菜单快捷方式会同步。若已有任务栏固定项仍显示旧图标，请取消固定后重新固定。</value>
     <comment>"The current Windows installer’s own Start menu shortcut follows this choice. Unpin and pin again to refresh an older taskbar pin."</comment>
   </data>
+  <data name="0682ef9245f363f891c4c3e067d5505a989ec486331ebaca9663284d28f89a2a" xml:space="preserve">
+    <value>在 {0} 找不到文件。
+请检查访问权限。{1}</value>
+    <comment>"The file was not found at {0}\nPlease verify permissions {1}"</comment>
+  </data>
   <data name="e571f7bb556b42fa4009002458f6a94af2cc1cc1e55feaeac233f8f54b58912d" xml:space="preserve">
     <value>底层海拔（{0}）未高于场地海拔（{1}）。</value>
     <comment>"The floor ({0} above sea level) is not above the field ({1})."</comment>
@@ -45269,6 +45419,11 @@ Acc：当前测定位置的精度
   <data name="39416ea18a33340641013b0707393d00b1c55098cff954d9d57af3732089f93a" xml:space="preserve">
     <value>图片实际格式与扩展名不符，或图片内容不完整。</value>
     <comment>"The image format does not match its file extension."</comment>
+  </data>
+  <data name="c89c1ca13ea8ea0ed4184ef534e7c566585d7f988483e278a13abb1271b458c5" xml:space="preserve">
+    <value>检测到 {0} 的可执行文件架构不匹配。
+请安装架构与程序一致的 GStreamer。</value>
+    <comment>"The incorrect exe architecture has been detected at {0}\nPlease install gstreamer for the correct architecture"</comment>
   </data>
   <data name="b28a74e930ad6672637c58e23bb4b764ca92c618c5d7cc84601529e3789e33ce" xml:space="preserve">
     <value>这些线从飞行器图标向外延伸。取消勾选即可隐藏对应的线。</value>
@@ -45374,6 +45529,10 @@ Acc：当前测定位置的精度
   <data name="79325913c452758ec7be92c73a2a0caf151f3a93f0605fd0a60b16a0694bc700" xml:space="preserve">
     <value>上次选择的音色已不可用，播报将使用系统默认音色。</value>
     <comment>"The saved voice is unavailable. Speech will use the system default."</comment>
+  </data>
+  <data name="66dbc05af3e501a78b80aa5147292c13cb8641badd4bb9f5211b4cccb2f03f34" xml:space="preserve">
+    <value>所选固件未经认证，不能用于此数传电台。操作已中止。</value>
+    <comment>"The selected firmware is not certified to run on this modem.  Aborting."</comment>
   </data>
   <data name="89badaeb6c2f6d7a07f74393b7d41b38e8a39e3c1dae491f68547cb9f2d29b14" xml:space="preserve">
     <value>垂直间距（{0}）小于允许的最小值（{1}）。</value>
@@ -46603,6 +46762,18 @@ Acc：当前测定位置的精度
     <value>UAVCAN{0}-{1}：RTCMv3 解析器分配失败</value>
     <comment>"UAVCAN{0}-{1}: failed RTCMv3 parser allocation"</comment>
   </data>
+  <data name="4d98d3ca52f641d79c0b6cf3d9efb7cc74bbeaddc36c5c13f2a1810a773cbb67" xml:space="preserve">
+    <value>UDP 客户端</value>
+    <comment>"UDP Client"</comment>
+  </data>
+  <data name="3d09da8f28c02124eb0270f92437fa6a2947b2a3adbd4ede27c99746a1ba3d94" xml:space="preserve">
+    <value>UDP 监听</value>
+    <comment>"UDP Host"</comment>
+  </data>
+  <data name="2b2f1d14f0d3ae71ecf7f13c4e13b4d92b70babc148cca6732fd834258579e7e" xml:space="preserve">
+    <value>UDP 监听 14551</value>
+    <comment>"UDP Host - 14551"</comment>
+  </data>
   <data name="cdd10d342a9fd9751681dbe2e1dfd879527a1f2e038a017b25566352620f2da2" xml:space="preserve">
     <value>UDP[{0}]：无法绑定到 {1}:{2}</value>
     <comment>"UDP[{0}]: Failed to bind to {1}:{2}"</comment>
@@ -46622,6 +46793,14 @@ Acc：当前测定位置的精度
   <data name="ad0e436f31acab3002c3d413c816b14737cd2088407a12283a6bd2ef9ab132f9" xml:space="preserve">
     <value>USB 标识</value>
     <comment>"USB ID"</comment>
+  </data>
+  <data name="9dc8358ff081f70993e842893f21fe97384be524d1fb4716f5adf97458086aa4" xml:space="preserve">
+    <value>USB 产品 ID</value>
+    <comment>"USB Product ID"</comment>
+  </data>
+  <data name="8eb4c56513cbea7ba9a2c715ae44cbff94920c43fa960e2ebfbf7867dd179b34" xml:space="preserve">
+    <value>USB 厂商 ID</value>
+    <comment>"USB Vendor ID"</comment>
   </data>
   <data name="92f37fd51b2da0957b417b0226cdb1428b79f81dabad6ce70cc0c838ace2197a" xml:space="preserve">
     <value>USB 已连接</value>

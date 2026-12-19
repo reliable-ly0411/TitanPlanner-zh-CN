@@ -941,7 +941,7 @@ namespace MissionPlanner.GCSViews
             flightDataActions1.CMB_modes.Text = "Auto";
 
             // Add initial waypoint item and select it
-            flightDataActions1.CMB_setwp.Items.Add("0 (Home)");
+            flightDataActions1.CMB_setwp.Items.Add(UiText.Translate("0 (Home)"));
             flightDataActions1.CMB_setwp.SelectedIndex = 0;
 
             // Wire up event handlers to FlightDataActions controls
@@ -3844,7 +3844,7 @@ namespace MissionPlanner.GCSViews
                 for (int z = 0; z < count; z++)
                 {
                     if (z == 0)
-                        flightDataActions1.CMB_setwp.Items.Add("0 (Home)");
+                        flightDataActions1.CMB_setwp.Items.Add(UiText.Translate("0 (Home)"));
                     else
                         flightDataActions1.CMB_setwp.Items.Add(z.ToString());
                 }

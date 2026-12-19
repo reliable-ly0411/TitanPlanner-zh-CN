@@ -22,6 +22,17 @@ namespace MissionPlanner.Controls
         {
             InitializeComponent();
 
+            ComboBoxCaptions.LocalizePortList(CMB_serialport);
+            if (CultureInfo.CurrentUICulture.Name == "zh-CN")
+            {
+                // Keep the complete title visible alongside the system buttons.
+                int extra = SystemInformation.CaptionButtonSize.Width * 2;
+                Width += extra;
+                CMB_serialport.Width += extra;
+                CMB_baudrate.Width += extra;
+                BUT_connect.Left += extra;
+                CMB_updaterate.Left += extra;
+            }
             CMB_serialport.Items.AddRange(SerialPort.GetPortNames());
             CMB_serialport.Items.Add("TCP Host - 14551");
             CMB_serialport.Items.Add("TCP Client");

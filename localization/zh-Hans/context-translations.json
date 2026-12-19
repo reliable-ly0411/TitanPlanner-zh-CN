@@ -160,5 +160,15 @@
   "Radio/Sikradio.resx": {
     "dlgOpen.Filter": "INI 文件|*.ini",
     "dlgSave.Filter": "INI 文件|*.ini"
+  },
+  "GCSViews/ConfigurationView/ConfigArdurover.resx": {
+    "groupBox4.Text": "导航"
+  },
+  "Controls/MovingBase.resx": {
+    "textBox1.Text": "用途\n读取 NMEA GPS 的当前位置，更新地图上的起飞点。\n飞控中的起飞点保持不变。\n\n使用方法\n1. 连接飞控。\n2. 在此选择 NMEA GPS 的串口和波特率。\n3. 连接后，地图上的起飞点会随 GPS 位置更新。"
+  },
+  "GCSViews/ConfigurationView/ConfigSerialInjectGPS.resx": {
+    "label3.Text": "输入速率",
+    "label4.Text": "输出速率"
   }
 }

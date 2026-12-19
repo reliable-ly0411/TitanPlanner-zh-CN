@@ -83,7 +83,7 @@ namespace MissionPlanner.Joystick
             {
                 _context.Send(delegate
                 {
-                    CustomMessageBox.Show("Lost Joystick", "Lost Joystick");
+                    CustomMessageBox.Show(UiText.Translate("Lost Joystick"), UiText.Translate("Lost Joystick"));
                 }, null);
             });
         }
@@ -386,7 +386,7 @@ namespace MissionPlanner.Joystick
             var buttonsbefore = obj.GetButtons();
 
             CustomMessageBox.Show(
-                "Please press the joystick button you want assigned to this function after clicking ok");
+                UiText.Translate("Please press the joystick button you want assigned to this function after clicking ok"));
 
             DateTime start = DateTime.Now;
 
@@ -403,7 +403,7 @@ namespace MissionPlanner.Joystick
                 }
             }
 
-            CustomMessageBox.Show("No valid option was detected");
+            CustomMessageBox.Show(UiText.Translate("No valid option was detected"));
 
             return -1;
         }
@@ -616,7 +616,7 @@ namespace MissionPlanner.Joystick
                                 }
                                 catch
                                 {
-                                    CustomMessageBox.Show("Failed to change Modes");
+                                    CustomMessageBox.Show(UiText.Translate("Failed to change Modes"));
                                 }
                             }, null);
                         }
@@ -630,7 +630,7 @@ namespace MissionPlanner.Joystick
                             }
                             catch
                             {
-                                CustomMessageBox.Show("Failed to change mount mode");
+                                CustomMessageBox.Show(UiText.Translate("Failed to change mount mode"));
                             }
                         }, null);
 
@@ -645,7 +645,7 @@ namespace MissionPlanner.Joystick
                             }
                             catch
                             {
-                                CustomMessageBox.Show("Failed to Arm");
+                                CustomMessageBox.Show(UiText.Translate("Failed to Arm"));
                             }
                         }, null);
                         break;
@@ -666,7 +666,7 @@ namespace MissionPlanner.Joystick
                             }
                             catch
                             {
-                                CustomMessageBox.Show("Failed to takeoff");
+                                CustomMessageBox.Show(UiText.Translate("Failed to takeoff"));
                             }
                         }, null);
                         break;
@@ -679,7 +679,7 @@ namespace MissionPlanner.Joystick
                             }
                             catch
                             {
-                                CustomMessageBox.Show("Failed to Disarm");
+                                CustomMessageBox.Show(UiText.Translate("Failed to Disarm"));
                             }
                         }, null);
                         break;
@@ -694,7 +694,7 @@ namespace MissionPlanner.Joystick
                             }
                             catch
                             {
-                                CustomMessageBox.Show("Failed to DO_SET_RELAY");
+                                CustomMessageBox.Show(UiText.Translate("Failed to DO_SET_RELAY"));
                             }
                         }, null);
                         break;
@@ -714,7 +714,7 @@ namespace MissionPlanner.Joystick
                             }
                             catch
                             {
-                                CustomMessageBox.Show("Failed to DO_REPEAT_RELAY");
+                                CustomMessageBox.Show(UiText.Translate("Failed to DO_REPEAT_RELAY"));
                             }
                         }, null);
                         break;
@@ -729,7 +729,7 @@ namespace MissionPlanner.Joystick
                             }
                             catch
                             {
-                                CustomMessageBox.Show("Failed to DO_SET_SERVO");
+                                CustomMessageBox.Show(UiText.Translate("Failed to DO_SET_SERVO"));
                             }
                         }, null);
                         break;
@@ -747,7 +747,7 @@ namespace MissionPlanner.Joystick
                             }
                             catch
                             {
-                                CustomMessageBox.Show("Failed to DO_REPEAT_SERVO");
+                                CustomMessageBox.Show(UiText.Translate("Failed to DO_REPEAT_SERVO"));
                             }
                         }, null);
                         break;
@@ -762,7 +762,7 @@ namespace MissionPlanner.Joystick
                             }
                             catch
                             {
-                                CustomMessageBox.Show("Failed to Toggle_Pan_Stab");
+                                CustomMessageBox.Show(UiText.Translate("Failed to Toggle_Pan_Stab"));
                             }
                         }, null);
                         break;
@@ -777,7 +777,7 @@ namespace MissionPlanner.Joystick
                             }
                             catch
                             {
-                                CustomMessageBox.Show("Failed to Gimbal_pnt_track");
+                                CustomMessageBox.Show(UiText.Translate("Failed to Gimbal_pnt_track"));
                             }
                         }, null);
                         break;
@@ -790,7 +790,7 @@ namespace MissionPlanner.Joystick
                             }
                             catch
                             {
-                                CustomMessageBox.Show("Failed to Mount_Control_0");
+                                CustomMessageBox.Show(UiText.Translate("Failed to Mount_Control_0"));
                             }
                         }, null);
                         break;
@@ -809,7 +809,7 @@ namespace MissionPlanner.Joystick
                             }
                             catch
                             {
-                                CustomMessageBox.Show("Failed to Button_axis0");
+                                CustomMessageBox.Show(UiText.Translate("Failed to Button_axis0"));
                             }
                         }, null);
                         break;
@@ -828,7 +828,7 @@ namespace MissionPlanner.Joystick
                             }
                             catch
                             {
-                                CustomMessageBox.Show("Failed to Button_axis1");
+                                CustomMessageBox.Show(UiText.Translate("Failed to Button_axis1"));
                             }
                         }, null);
                         break;
@@ -1567,8 +1567,8 @@ namespace MissionPlanner.Joystick
             watcher.Start();
 
             CustomMessageBox.Show(
-                "Move the joystick axis you want for this channel through its full travel, a few times, then click OK.",
-                "Detect axis");
+                UiText.Translate("Move the joystick axis you want for this channel through its full travel, a few times, then click OK."),
+                UiText.Translate("Detect axis"));
 
             stop.Set();
             watcher.Join(500);
@@ -1579,7 +1579,7 @@ namespace MissionPlanner.Joystick
                 moved = MostMovedAxis(min, max, threshold);
 
             if (moved == joystickaxis.None)
-                CustomMessageBox.Show("No valid option was detected");
+                CustomMessageBox.Show(UiText.Translate("No valid option was detected"));
 
             return moved;
         }

@@ -810,10 +810,14 @@ namespace MissionPlanner
 
         private static inputboxreturn CommsBaseOnInputBoxShow(string title, string prompttext, ref string text)
         {
-            var localizeRemoteEndpointPrompt =
+            var localizeConnectionPrompt =
                 (title == "remote host" && prompttext == "Enter host name/ip (ensure remote end is already started)") ||
-                (title == "remote Port" && prompttext == "Enter remote port");
-            var ans = title == "Listern Port" || localizeRemoteEndpointPrompt
+                (title == "remote Port" && prompttext == "Enter remote port") ||
+                (title == "USB Vendor ID" && prompttext == "Enter VID in hex (e.g., 2341)") ||
+                (title == "USB Product ID" && prompttext == "Enter PID in hex (e.g., 0043)") ||
+                (title == "remote host" && prompttext == "Enter url (eg http://user:pass@host:port/wspath)") ||
+                (title == "remote host" && prompttext == "Enter url (eg http://user:pass@host:port/mount)");
+            var ans = title == "Listern Port" || localizeConnectionPrompt
                 ? InputBox.ShowLocalized(title, prompttext, ref text)
                 : InputBox.Show(title, prompttext, ref text);
 

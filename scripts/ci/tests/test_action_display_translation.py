@@ -14,7 +14,9 @@ class ActionDisplayTranslationTest(unittest.TestCase):
             self.assertNotEqual(name, catalog[name])
     def test_owner_drawing_does_not_replace_protocol_selection(self):
         source = (ROOT / 'Controls/FlightDataActions.cs').read_text()
-        method = source[source.index('private static void ConfigureCommandDisplay'):source.index('private void ScrollPanel_Resize')]
+        for combo in ('cmbAction', 'cmbModes', 'cmbMount'):
+            self.assertIn(f'ComboBoxCaptions.Attach({combo}, DisplayCommandLabel)', source)
+        method = (ROOT / 'Controls/ComboBoxCaptions.cs').read_text()
         self.assertIn('DrawMode.OwnerDrawFixed', method)
         self.assertIn('combo.GetItemText(combo.Items[e.Index])', method)
         self.assertNotRegex(method, r'combo\.(Text|SelectedValue|SelectedItem|DataSource|DisplayMember)\s*=')
@@ -22,6 +24,20 @@ class ActionDisplayTranslationTest(unittest.TestCase):
         actions = (ROOT / 'GCSViews/FlightData.cs').read_text()
         self.assertIn('setMode(flightDataActions1.CMB_modes.Text)', actions)
         self.assertIn('flightDataActions1.CMB_action.Text == actions.Terminate_Flight.ToString()', actions)
+    def test_transport_labels_keep_port_names_and_protocol_keys(self):
+        helper = (ROOT / 'Controls/ComboBoxCaptions.cs').read_text()
+        self.assertIn('default:\n                    return value;', helper)
+        catalog = json.loads((ROOT / 'localization/zh-Hans/code-translations.json').read_text())
+        for file in ('Controls/MovingBase.cs', 'Controls/SerialOutputNMEA.cs',
+                     'GCSViews/ConfigurationView/ConfigSerialInjectGPS.cs'):
+            code = (ROOT / file).read_text()
+            self.assertIn('ComboBoxCaptions.LocalizePortList(CMB_serialport)', code)
+            keys = re.findall(r'CMB_serialport\.Items\.Add\("((?:TCP|UDP) [^"]+)"\)', code)
+            self.assertIn('TCP Client', keys)
+            self.assertIn('UDP Client', keys)
+            for key in keys:
+                self.assertIn(f'case "{key}":', helper)
+                self.assertNotEqual(catalog[key], key)
     def test_actual_metadata_and_builtin_formatted_mode_names(self):
         import xml.etree.ElementTree as ET
         source = (ROOT / 'ExtLibs/ArduPilot/Common.cs').read_text()

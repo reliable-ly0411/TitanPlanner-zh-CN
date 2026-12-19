@@ -88,6 +88,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             status_line3 = null;
 
+            ComboBoxCaptions.LocalizePortList(CMB_serialport);
             CMB_serialport.Items.AddRange(SerialPort.GetPortNames());
             CMB_serialport.Items.Add("UDP Host");
             CMB_serialport.Items.Add("UDP Client");
@@ -638,6 +639,13 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         {
                             this.lbl_status1.Text = line1;
                             this.lbl_status2.Text = line2;
+                            if (CultureInfo.CurrentUICulture.Name == "zh-CN")
+                            {
+                                // The padded live rates can extend into the next caption.
+                                int gap = label4.Font.Height / 2;
+                                label4.Left = lbl_status1.Right + gap;
+                                lbl_status2.Left = label4.Right + gap;
+                            }
                             this.lbl_status3.Text = line3;
                             this.labelmsgseen.Text = line4;
                         }
