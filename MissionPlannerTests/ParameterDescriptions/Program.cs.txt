@@ -5792,7 +5792,7 @@ internal static class Program
                         "all backend definitions remain in order " + name + git);
                     Check(raw.Options == translated.Options && raw.Units == translated.Units, "unaltered fields " + name);
                     var lines = note.Value.Split('\n');
-                    Check(lines.Length == (name.EndsWith("_I2C_ADDR", StringComparison.Ordinal) && (sim || version.StartsWith("4.7.", StringComparison.Ordinal)) ? 3 : 2)
+                    Check(lines.Length == (name.EndsWith("_I2C_ADDR", StringComparison.Ordinal) && (version.StartsWith("4.7.", StringComparison.Ordinal) || (sim && version == "4.8.0")) ? 3 : 2)
                         && lines.Select((line, i) => line.StartsWith("定义 " + (i + 1) + "（", StringComparison.Ordinal)
                             && translated.SearchText.Contains(line) && !raw.SearchText.Contains(line)).All(ok => ok),
                         "each definition searchable separately " + name);
@@ -5815,7 +5815,7 @@ internal static class Program
             }
             if (wording)
             {
-                Check(formalCount == 105 && simulatorCount == 15, "paired wording coverage");
+                Check(formalCount == 105 && simulatorCount == 25, "paired wording coverage");
                 var identity = Context("Copter", "4.7.3", "d9c5097c");
                 var pinned = bundled.Bundled(identity);
                 const string parameter = "H_SW_H3_SV2_POS";
@@ -5853,7 +5853,7 @@ internal static class Program
                 Console.WriteLine("Paired wording: " + formalCount + " formal, " + simulatorCount + " simulator, " + assertions + " assertions passed.");
                 return;
             }
-            Check(formalCount == 3040 && simulatorCount == 1008, "paired coverage by exact identity");
+            Check(formalCount == 3040 && simulatorCount == 1696, "paired coverage by exact identity");
             const string key = "BATT_I2C_ADDR";
             var exact = Context("Copter", "4.7.3", "d9c5097c");
             var known = bundled.Bundled(exact);
