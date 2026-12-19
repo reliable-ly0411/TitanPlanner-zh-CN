@@ -65,6 +65,7 @@ namespace MissionPlanner.Controls
                 }
             };
             InitializeComponent();
+            columnHeaderModified.Text = UiText.Translate("Date modified");
 
             ThemeManager.ApplyThemeTo(this);
 

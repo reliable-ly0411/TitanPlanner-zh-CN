@@ -1218,7 +1218,7 @@ namespace MissionPlanner
         private async void but_gpsinj_Click(object sender, EventArgs e)
         {
             OpenFileDialog ofd = new OpenFileDialog();
-            ofd.Filter = "tlog|*.tlog";
+            ofd.Filter = UiText.Translate("tlog|*.tlog");
             ofd.ShowDialog();
 
             SaveFileDialog sfd = new SaveFileDialog();
@@ -1391,7 +1391,7 @@ namespace MissionPlanner
         private void but_dashware_Click(object sender, EventArgs e)
         {
             OpenFileDialog ofd = new OpenFileDialog();
-            ofd.Filter = "bin|*.bin;*.BIN";
+            ofd.Filter = UiText.Translate("bin|*.bin;*.BIN");
             ofd.ShowDialog();
 
             if (ofd.CheckFileExists)

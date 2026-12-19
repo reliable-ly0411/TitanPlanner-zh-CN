@@ -227,7 +227,7 @@ namespace MissionPlanner.Utilities
         {
             using (SaveFileDialog sfd = new SaveFileDialog())
             {
-                sfd.Filter = "Poi File|*.txt";
+                sfd.Filter = UiText.Translate("Poi File") + "|*.txt";
 
                 if (sfd.ShowDialog() == DialogResult.OK)
                 {
@@ -255,7 +255,7 @@ namespace MissionPlanner.Utilities
         {
             using (OpenFileDialog sfd = new OpenFileDialog())
             {
-                sfd.Filter = "Poi File|*.txt";
+                sfd.Filter = UiText.Translate("Poi File") + "|*.txt";
 
                 if (sfd.ShowDialog() == DialogResult.OK)
                 {

@@ -5214,7 +5214,7 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog fd = new OpenFileDialog())
             {
-                fd.Filter = "Google Earth KML |*.kml;*.kmz";
+                fd.Filter = UiText.Translate("Google Earth KML ") + "|*.kml;*.kmz";
                 DialogResult result = fd.ShowDialog();
                 string file = fd.FileName;
                 if (file != "")

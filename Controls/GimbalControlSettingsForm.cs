@@ -50,7 +50,7 @@ namespace MissionPlanner.Controls
                 var label = new Label
                 {
                     Width = 200,
-                    Text = attribute.LabelText,
+                    Text = UiText.Translate(attribute.LabelText),
                     TextAlign = ContentAlignment.MiddleLeft,
                     Anchor = AnchorStyles.Left,
                 };
@@ -262,14 +262,14 @@ namespace MissionPlanner.Controls
             if (clashList.Count > 0)
             {
                 var clashMessage = new StringBuilder();
-                clashMessage.AppendLine("This binding is already used by the following:");
+                clashMessage.AppendLine(UiText.Translate("This binding is already used by the following:"));
                 clashMessage.AppendLine();
                 foreach (var clash in clashList)
                 {
-                    clashMessage.AppendLine($"- {clash.LabelText}");
+                    clashMessage.AppendLine($"- {UiText.Translate(clash.LabelText)}");
                 }
                 clashMessage.AppendLine();
-                clashMessage.AppendLine("Are you sure you want to use this binding?");
+                clashMessage.AppendLine(UiText.Translate("Are you sure you want to use this binding?"));
                 return CustomMessageBox.Show(clashMessage.ToString(), UiText.Translate("Key Binding Clash"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
             }
 

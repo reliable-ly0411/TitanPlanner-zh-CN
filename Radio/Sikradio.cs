@@ -395,7 +395,7 @@ S15: MAX_WINDOW=131
         {
             using (var openFileDialog1 = new OpenFileDialog())
             {
-                string Filter = "Firmware|";
+                string Filter = UiText.Translate("Firmware") + "|";
                 string[] Exts = RFD900.FirmwareFileNameExtensions;
                 for (int n = 0; n < Exts.Length; n++)
                 {
@@ -689,7 +689,10 @@ S15: MAX_WINDOW=131
             }
             else
             {
-                string ErrorMsg = Remote ? "Remote" : "Local" + " settings invalid, operation aborted:";
+                string ErrorMsg = Remote
+                    ? (CultureInfo.CurrentUICulture.Name == "zh-CN"
+                        ? UiText.Translate("Remote settings invalid, operation aborted:") : "Remote")
+                    : UiText.Translate("Local settings invalid, operation aborted:");
 
                 foreach (var em in Errors)
                 {
@@ -1272,7 +1275,7 @@ S15: MAX_WINDOW=131
 
             if (_KnownNameDescriptions.ContainsKey(Description))
             {
-                Description = _KnownNameDescriptions[Description];
+                Description = UiText.Translate(_KnownNameDescriptions[Description]);
             }
 
             if (Setting.GetIsFlag())
@@ -2144,9 +2147,9 @@ red LED solid - in firmware update mode"));
 
                 lbl_status.Text = UiText.Translate("Doing Command ATI & AT&F");
 
-                DoCommandShowErrorIfNotOK(Session.Port, "AT&F", "Failed to reset parameters to factory defaults");
+                DoCommandShowErrorIfNotOK(Session.Port, "AT&F", UiText.Translate("Failed to reset parameters to factory defaults"));
 
-                DoCommandShowErrorIfNotOK(Session.Port, "AT&W", "Failed to write parameters to EEPROM");
+                DoCommandShowErrorIfNotOK(Session.Port, "AT&W", UiText.Translate("Failed to write parameters to EEPROM"));
 
                 lbl_status.Text = UiText.Translate("Reset");
                 doCommand(Session.Port, "ATZ");
@@ -2254,9 +2257,9 @@ red LED solid - in firmware update mode"));
             {
                 //EndSession();
                 var Session = GetSession();
-                UpdateStatus("Determining mode...");
+                UpdateStatus(UiText.Translate("Determining mode..."));
                 var Mode = Session.GetMode();
-                UpdateStatus("Mode is " + Mode.ToString());
+                UpdateStatus(UiText.Format($"Mode is {Mode}"));
                 //Console.WriteLine("Mode is " + Mode.ToString());
                 //port.Close();
 
@@ -2264,7 +2267,7 @@ red LED solid - in firmware update mode"));
 
                 if (RFD900 == null)
                 {
-                    UpdateStatus("Unknown modem");
+                    UpdateStatus(UiText.Translate("Unknown modem"));
                     MsgBox.CustomMessageBox.Show(UiText.Translate("Couldn't communicate with modem.  Try power-cycling modem."));
                     EndSession();
                 }
@@ -2272,28 +2275,28 @@ red LED solid - in firmware update mode"));
                 {
                     if (Custom)
                     {
-                        UpdateStatus("Asking user for firmware file");
+                        UpdateStatus(UiText.Translate("Asking user for firmware file"));
                     }
                     else
                     {
-                        UpdateStatus("Getting firmware from internet");
+                        UpdateStatus(UiText.Translate("Getting firmware from internet"));
                     }
                     if (getFirmware(RFD900.Board, RFD900, Custom))
                     {
-                        UpdateStatus("Programming firmware into device");
+                        UpdateStatus(UiText.Translate("Programming firmware into device"));
                         if (RFD900.ProgramFirmware(firmwarefile, UpdateStatusCallback))
                         {
-                            UpdateStatus("Programmed firmware into device");
+                            UpdateStatus(UiText.Translate("Programmed firmware into device"));
                         }
                         else
                         {
-                            UpdateStatus("Programming failed.  (Try again?)");
+                            UpdateStatus(UiText.Translate("Programming failed.  (Try again?)"));
                         }
                         EndSession();
                     }
                     else
                     {
-                        UpdateStatus("Firmware file selection cancelled");
+                        UpdateStatus(UiText.Translate("Firmware file selection cancelled"));
                     }
                 }
             }
@@ -2301,7 +2304,7 @@ red LED solid - in firmware update mode"));
             {
                 try
                 {
-                    UpdateStatus("Programming failed.  (Try again?)");
+                    UpdateStatus(UiText.Translate("Programming failed.  (Try again?)"));
                     EndSession();
                 }
                 catch
@@ -2653,7 +2656,7 @@ red LED solid - in firmware update mode"));
             {
                 if (ToSave.SaveToFile(dlgSave.FileName))
                 {
-                    System.Windows.Forms.MessageBox.Show(UiText.Translate("Saved settings to ") + dlgSave.FileName + UiText.Translate(" OK"));
+                    System.Windows.Forms.MessageBox.Show(UiText.Format($"Saved settings to {dlgSave.FileName} OK"));
                 }
                 else
                 {
@@ -2689,14 +2692,14 @@ red LED solid - in firmware update mode"));
                 {
                     UpdateControlsWithValues(GB, Remote, S.Settings);
 
-                    string Temp = "Loaded\n";
+                    string Temp = UiText.Translate("Loaded\n");
 
                     foreach (var kvp in x)
                     {
                         Temp += kvp.Value.Name + " = " + kvp.Value.Value.ToString() + "\n";
                     }
 
-                    Temp += "from " + dlgOpen.FileName + " OK";
+                    Temp += UiText.Format($"from {dlgOpen.FileName} OK");
 
                     System.Windows.Forms.MessageBox.Show(Temp);
                 }

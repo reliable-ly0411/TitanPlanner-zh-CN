@@ -633,9 +633,9 @@ namespace MissionPlanner.Controls.TerrainProfile
             if (_menu == null)
             {
                 _menu = new ContextMenuStrip();
-                _undoZoom = new ToolStripMenuItem("Undo Zoom", null, (s, e) => UndoZoom());
-                _wholeRoute = new ToolStripMenuItem("Show the Whole Route", null, (s, e) => ShowWholeRoute());
-                _tallItem = new ToolStripMenuItem("Tall Profile", null, (s, e) => SetTall(!_tall));
+                _undoZoom = new ToolStripMenuItem(UiText.Translate("Undo Zoom"), null, (s, e) => UndoZoom());
+                _wholeRoute = new ToolStripMenuItem(UiText.Translate("Show the Whole Route"), null, (s, e) => ShowWholeRoute());
+                _tallItem = new ToolStripMenuItem(UiText.Translate("Tall Profile"), null, (s, e) => SetTall(!_tall));
                 _menu.Items.Add(_undoZoom);
                 _menu.Items.Add(_wholeRoute);
                 _menu.Items.Add(new ToolStripSeparator());
@@ -796,7 +796,7 @@ namespace MissionPlanner.Controls.TerrainProfile
             // what the vehicle says of its fence, so the fence lines can be checked against it
             var fenceState = profile.Fence?.State;
             if (fenceState != null)
-                x = DrawChip(g, "Fence", FenceStateText(fenceState.Value), profile.Fence.Active ? FenceOn : TextDim,
+                x = DrawChip(g, UiText.Translate("Fence"), FenceStateText(fenceState.Value), profile.Fence.Active ? FenceOn : TextDim,
                     ChipFill, x, middle, right);
 
             if (!profile.RallyChain)
@@ -826,20 +826,24 @@ namespace MissionPlanner.Controls.TerrainProfile
                 g.DrawLines(pen, new[] { new PointF(cx - 5, cy - dy), new PointF(cx, cy + dy), new PointF(cx + 5, cy - dy) });
         }
 
+        // This is ground elevation above mean sea level, not height above terrain.
+        static string TerrainElevationLabel => System.Globalization.CultureInfo.CurrentUICulture.Name == "zh-CN"
+            ? UiText.Translate("Terrain elevation") : UiText.Translate("Terrain");
+
         static string FenceStateText(FenceState state)
         {
             switch (state)
             {
                 case FenceState.Enabled:
-                    return "on";
+                    return UiText.Translate("on");
                 case FenceState.EnablesAfterTakeoff:
-                    return "on after takeoff";
+                    return UiText.Translate("on after takeoff");
                 case FenceState.EnablesWhenArmed:
-                    return "on when armed";
+                    return UiText.Translate("on when armed");
                 case FenceState.ReportOnly:
-                    return "reports only";
+                    return UiText.Translate("reports only");
                 default:
-                    return "off";
+                    return UiText.Translate("off");
             }
         }
 
@@ -950,8 +954,8 @@ namespace MissionPlanner.Controls.TerrainProfile
 
             DrawCircleCrossings(g, profile, X);
             DrawConflicts(g, profile, first, last, X, Y);
-            DrawFenceLimit(g, profile, profile.Fence?.Ceiling, profile.FenceCeiling, "Fence ceiling", false, Y);
-            DrawFenceLimit(g, profile, profile.Fence?.Floor, profile.FenceFloor, "Fence floor", true, Y);
+            DrawFenceLimit(g, profile, profile.Fence?.Ceiling, profile.FenceCeiling, UiText.Translate("Fence ceiling"), false, Y);
+            DrawFenceLimit(g, profile, profile.Fence?.Floor, profile.FenceFloor, UiText.Translate("Fence floor"), true, Y);
 
             if (line != null)
             {
@@ -1061,13 +1065,15 @@ namespace MissionPlanner.Controls.TerrainProfile
                 return;
 
             bool enforced = profile.Fence.Enforces(limit);
-            string label = name + " " + FormatAltitude(Math.Abs(limit.Altitude)) +
-                           (limit.Altitude < 0 ? " below home" : " above home");
+            string height = FormatAltitude(Math.Abs(limit.Altitude));
+            string label = limit.Altitude < 0
+                ? UiText.Format($"{name} {height} below home")
+                : UiText.Format($"{name} {height} above home");
             if (!limit.Used)
-                label += " · not in FENCE_TYPE";
+                label += UiText.Translate(" · not in FENCE_TYPE");
             else if (floor && enforced)
                 // ArduPilot arms the floor once the vehicle has climbed above it, so a climb out from below is no breach
-                label += " · active once above it";
+                label += UiText.Translate(" · active once above it");
 
             float y = Y(altitude);
             if (y < _plot.Top - 1 || y > _plot.Bottom + 1)
@@ -1098,7 +1104,7 @@ namespace MissionPlanner.Controls.TerrainProfile
             if (profile.FenceCircleCrossings.Count == 0)
                 return;
 
-            string label = "Fence radius " + FormatDistance(profile.Fence.CircleRadius);
+            string label = UiText.Format($"Fence radius {FormatDistance(profile.Fence.CircleRadius)}");
             var size = g.MeasureString(label, _small, PointF.Empty, StringFormat.GenericTypographic);
             float lastLabel = float.MinValue;
             using (var pen = new Pen(FenceOn, 1.5f) { DashStyle = DashStyle.Dash })
@@ -1277,7 +1283,7 @@ namespace MissionPlanner.Controls.TerrainProfile
 
             if (!double.IsNaN(sample.Terrain))
             {
-                lines.Add(Tuple.Create(UiText.Translate("Terrain"), FormatAltitude(sample.Terrain) + " AMSL", Text));
+                lines.Add(Tuple.Create(TerrainElevationLabel, FormatAltitude(sample.Terrain) + " AMSL", Text));
                 if (!double.IsNaN(sample.Altitude))
                 {
                     var clearance = sample.Clearance;
@@ -1300,10 +1306,10 @@ namespace MissionPlanner.Controls.TerrainProfile
             using (var halo = new SolidBrush(Color.FromArgb(80, rally ? Rally : accent)))
                 g.FillEllipse(halo, x - 10, y - 10, 20, 20);
 
-            string title = point.Label == "H" ? "Home"
-                : point.Label == "RTL" ? "Return to launch"
-                : rally ? "Rally point " + point.Label
-                : "Waypoint " + point.Label;
+            string title = point.Label == "H" ? UiText.Translate("Home")
+                : point.Label == "RTL" ? UiText.Translate("Return to launch")
+                : rally ? UiText.Format($"Rally point {point.Label}")
+                : UiText.Format($"Waypoint {point.Label}");
 
             var lines = new List<Tuple<string, string, Color>>
             {
@@ -1311,14 +1317,14 @@ namespace MissionPlanner.Controls.TerrainProfile
             };
             if (!double.IsNaN(point.Terrain))
             {
-                lines.Add(Tuple.Create(UiText.Translate("Terrain"), FormatAltitude(point.Terrain) + " AMSL", Text));
+                lines.Add(Tuple.Create(TerrainElevationLabel, FormatAltitude(point.Terrain) + " AMSL", Text));
                 double clearance = point.Altitude - point.Terrain;
                 lines.Add(Tuple.Create(UiText.Translate("Clearance"), FormatAltitude(clearance),
                     !point.OnGround && clearance < LowClearance ? Warning : Text));
             }
 
             if (rally && !profile.RallyChain)
-                lines.Add(Tuple.Create("From route", FormatDistance(point.OffRoute), Text));
+                lines.Add(Tuple.Create(UiText.Translate("From route"), FormatDistance(point.OffRoute), Text));
 
             foreach (var reason in BreachText(point.Breach))
                 lines.Add(Tuple.Create(UiText.Translate("Outside fence"), reason, FenceOn));
@@ -1329,15 +1335,15 @@ namespace MissionPlanner.Controls.TerrainProfile
         static IEnumerable<string> BreachText(FenceBreach breach)
         {
             if ((breach & FenceBreach.AboveCeiling) != 0)
-                yield return "above the ceiling";
+                yield return UiText.Translate("above the ceiling");
             if ((breach & FenceBreach.BelowFloor) != 0)
-                yield return "below the floor";
+                yield return UiText.Translate("below the floor");
             if ((breach & FenceBreach.OutsideCircle) != 0)
-                yield return "outside the circle";
+                yield return UiText.Translate("outside the circle");
             if ((breach & FenceBreach.OutsideInclusion) != 0)
-                yield return "outside the fence area";
+                yield return UiText.Translate("outside the fence area");
             if ((breach & FenceBreach.InsideExclusion) != 0)
-                yield return "inside an exclusion zone";
+                yield return UiText.Translate("inside an exclusion zone");
         }
 
         // a readout card beside a point of the plot: a title, then label and value rows

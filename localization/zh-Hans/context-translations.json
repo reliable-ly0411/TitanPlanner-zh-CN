@@ -156,5 +156,9 @@
   },
   "temp.resx": {
     "label49.Text": "打开序列集群编辑器。"
+  },
+  "Radio/Sikradio.resx": {
+    "dlgOpen.Filter": "INI 文件|*.ini",
+    "dlgSave.Filter": "INI 文件|*.ini"
   }
 }

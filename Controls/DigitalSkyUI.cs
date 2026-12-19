@@ -278,7 +278,7 @@ namespace MissionPlanner.Controls
         private async void But_uploadflightlog_Click(object sender, EventArgs e)
         {
             OpenFileDialog ofd = new OpenFileDialog();
-            ofd.Filter = "DigitalSky Flight Log (*.json)|*.json";
+            ofd.Filter = UiText.Translate("DigitalSky Flight Log (*.json)") + "|*.json";
             ofd.ShowDialog();
             if (File.Exists(ofd.FileName))
             {

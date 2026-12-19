@@ -648,7 +648,7 @@ namespace MissionPlanner.Log
                 {
                     using (SaveFileDialog sfd = new SaveFileDialog())
                     {
-                        sfd.Filter = "log|*.log;*.LOG";
+                        sfd.Filter = UiText.Translate("log|*.log;*.LOG");
 
                         DialogResult res = sfd.ShowDialog();
 
