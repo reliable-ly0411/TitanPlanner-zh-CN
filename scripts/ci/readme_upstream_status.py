@@ -3,7 +3,10 @@ from pathlib import Path
 import subprocess
 import xml.etree.ElementTree as ET
 
-BRANCHES = ("zh-CN", "zh-CN-dev", "Titanmain", "missionmain")
+COMPACT = "compact/zh-CN-dev-90accffd-titan"
+LINES = ("zh-CN", "zh-CN-dev", COMPACT)
+MIRRORS = ("Titanmain", "missionmain")
+BRANCHES = LINES + MIRRORS
 STATUS_REF = "refs/heads/readme-upstream-status"
 FILENAME = "dual-upstream.svg"
 
@@ -31,39 +34,50 @@ def compare(repo, base, head):
 def collect(repo, heads=read_heads, lookup=compare):
     initial = heads()
     counts = [[lookup(repo, initial[base], initial[line])
-               for base in BRANCHES[2:]] for line in BRANCHES[:2]]
+               for base in MIRRORS] for line in LINES]
     if heads() != initial:
         raise RuntimeError("compared branches changed during refresh; retaining the previous snapshot")
     return counts
 
 
+def short_name(line):
+    # Keep the slash in the real branch name, never in a flat status filename.
+    return "compact" if line == COMPACT else line
+
+
 def render(counts):
     title = "领先 / 落后提交数"
     description = "；".join(f"{line} 相对 {base}：领先 {ahead}，落后 {behind}"
-                           for line, row in zip(BRANCHES, counts)
-                           for base, (ahead, behind) in zip(BRANCHES[2:], row))
-    svg = ET.Element("svg", xmlns="http://www.w3.org/2000/svg", width="540", height="126",
-                     viewBox="0 0 540 126", role="img")
+                           for line, row in zip(LINES, counts)
+                           for base, (ahead, behind) in zip(MIRRORS, row))
+    svg = ET.Element("svg", xmlns="http://www.w3.org/2000/svg", width="540", height="163",
+                     viewBox="0 0 540 163", role="img")
     svg.set("aria-labelledby", "title description")
     ET.SubElement(svg, "title", id="title").text = title
     ET.SubElement(svg, "desc", id="description").text = description
-    ET.SubElement(svg, "rect", width="540", height="126", rx="8", fill="#f6f8fa")
+    ET.SubElement(svg, "rect", width="540", height="163", rx="8", fill="#f6f8fa")
     group = ET.SubElement(svg, "g", fill="#1f2328")
     group.set("font-family", "system-ui,sans-serif")
     group.set("font-size", "16")
     rows = [("ahead / behind", "Titanmain", "missionmain")]
-    rows.extend((line, *(f"{ahead} / {behind}" for ahead, behind in row))
-                for line, row in zip(BRANCHES[:2], counts))
-    for y, row in zip((29, 66, 103), rows):
+    rows.extend((short_name(line), *(f"{ahead} / {behind}" for ahead, behind in row))
+                for line, row in zip(LINES, counts))
+    for y, row in zip((29, 66, 103, 140), rows):
         for x, value in zip((16, 200, 370), row):
             ET.SubElement(group, "text", x=str(x), y=str(y)).text = value
     return ET.tostring(svg, encoding="utf-8", xml_declaration=True) + b"\n"
 
 
 DIRECTIONS = (("ahead", "领先", "#0969da"), ("behind", "落后", "#a34000"))
-BADGE_NAMES = tuple(f"{line}-{base}-{direction}.svg"
-                    for line in BRANCHES[:2] for base in BRANCHES[2:]
-                    for direction, _, _ in DIRECTIONS)
+
+def badge_names(lines):
+    return tuple(f"{short_name(line)}-{base}-{direction}.svg"
+                 for line in lines for base in MIRRORS
+                 for direction, _, _ in DIRECTIONS)
+
+
+BADGE_NAMES = badge_names(LINES)
+PREVIOUS_FILES = {FILENAME, *badge_names(("zh-CN", "zh-CN-dev"))}
 
 
 def render_badge(line, base, direction, label, color, count):
@@ -90,8 +104,8 @@ def render_badge(line, base, direction, label, color, count):
 def render_snapshot(counts):
     assets = {FILENAME: render(counts)}
     names = iter(BADGE_NAMES)
-    for line, row in zip(BRANCHES[:2], counts):
-        for base, pair in zip(BRANCHES[2:], row):
+    for line, row in zip(LINES, counts):
+        for base, pair in zip(MIRRORS, row):
             for (direction, label, color), count in zip(DIRECTIONS, pair):
                 assets[next(names)] = render_badge(line, base, direction, label, color, count)
     return assets
@@ -109,7 +123,7 @@ def publish(assets):
         if git("rev-parse", "FETCH_HEAD").decode().strip() != parent:
             raise RuntimeError("status branch advanced during fetch; keeping the remote version")
         old_files = set(git("ls-tree", "--name-only", parent).decode().splitlines())
-        if old_files not in ({FILENAME}, expected):
+        if old_files not in ({FILENAME}, PREVIOUS_FILES, expected):
             raise RuntimeError("status branch contains unexpected or missing files")
         if old_files == expected and all(git("show", f"{parent}:{name}") == data
                                          for name, data in assets.items()):
