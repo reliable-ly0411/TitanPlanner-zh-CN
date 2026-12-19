@@ -44,6 +44,8 @@ internal static class Program
             Equal("设置 MOT_SPIN_ARM 失败： ", UiText.Format($"Failed to set {"MOT_SPIN_ARM"}: "));
             Equal("MOT_SPIN_ARM", UiText.Translate("MOT_SPIN_ARM"));
             Equal("连接与数据", UiText.Translate("Connection && Data"));
+            Equal("单位", UiText.Translate("Units"));
+            Equal("2D 地图设置", UiText.Translate("2D Map Settings"));
             Equal("单位与测量", UiText.Translate("Units & Measurement"));
             Equal("地图与显示", UiText.Translate("Map & Display"));
             Equal("更新", UiText.Translate("Updates"));
