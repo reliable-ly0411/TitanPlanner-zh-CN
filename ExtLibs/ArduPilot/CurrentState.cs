@@ -3166,7 +3166,7 @@ namespace MissionPlanner
                             if (estimatoraccelerror)
                             {
                                 ekfstatus = 1;
-                                messageHigh = Strings.ERROR + " " + Strings.ekf_accel_error;
+                                SetLocalHudText(Strings.ERROR + " " + Strings.ekf_accel_error, "错误，EKF 加速度计异常。");
                             }
                         }
 

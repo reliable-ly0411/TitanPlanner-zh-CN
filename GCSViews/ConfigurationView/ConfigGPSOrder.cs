@@ -38,7 +38,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         public void Activate()
         {
-            if (!MainV2.comPort.MAV.param.ContainsKey("GPS1_CAN_OVRIDE"))
+            if (!MainV2.comPort.MAV.param.ContainsKey("GPS1_CAN_OVRIDE") ||
+                !MainV2.comPort.MAV.param.ContainsKey("GPS2_CAN_OVRIDE"))
             {
                 this.Enabled = false;
                 return;
@@ -57,6 +58,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             var id1ovr = MainV2.comPort.MAV.param["GPS1_CAN_OVRIDE"];
             var id2ovr = MainV2.comPort.MAV.param["GPS2_CAN_OVRIDE"];
 
+            this.Enabled = true;
             var list = new List<GPSCAN>();
 
             if (id1ovr.Value != 0)
