@@ -22,7 +22,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: release-policy-development
+  group: ${{ inputs.action == 'refresh-reference' && 'titanplanner-reference-dispatch' || 'release-policy-development' }}
   cancel-in-progress: false
 jobs:
   source:
@@ -87,16 +87,9 @@ jobs:
         run: python3 .github/release_policy/policy.py prepare --retry-id "$RETRY_ID"
   reference:
     if: github.repository == 'reliable-ly0411/TitanPlanner-zh-CN' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/zh-CN') && github.event_name == 'workflow_dispatch' && inputs.action == 'refresh-reference'
-    runs-on: ubuntu-24.04
     permissions:
       contents: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          ref: zh-CN-dev
-          fetch-depth: 0
-      - name: Refresh the exact TitanPlanner mirror without force pushing
-        run: python3 scripts/ci/mirror_upstreams.py Titanmain
+    uses: ./.github/workflows/sync-titanplanner-mirror.yml
   build:
     needs: sync
     if: needs.sync.outputs.build == 'true'
