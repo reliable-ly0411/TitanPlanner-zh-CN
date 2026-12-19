@@ -238,6 +238,8 @@ namespace MissionPlanner
             {
                 case MAVLink.MAV_TYPE.FIXED_WING: return Family.Plane;
                 case MAVLink.MAV_TYPE.QUADROTOR:
+                case MAVLink.MAV_TYPE.COAXIAL:
+                case MAVLink.MAV_TYPE.HELICOPTER:
                 case MAVLink.MAV_TYPE.TRICOPTER:
                 case MAVLink.MAV_TYPE.HEXAROTOR:
                 case MAVLink.MAV_TYPE.OCTOROTOR:

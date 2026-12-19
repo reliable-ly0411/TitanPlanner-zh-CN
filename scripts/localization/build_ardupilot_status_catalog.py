@@ -114,6 +114,11 @@ FIELDS = {
         r"|1796[0-3]))",
         "720",
     ),
+    # Copter 3.6.12 mode_autotune.cpp reports progress against four passes.
+    # Preserve the decimal text from its legacy formatter (e.g. 5.000000, 10.00000).
+    "legacy_autotune_success": (r"[0-3]", "2"),
+    "legacy_autotune_gain": (r"[0-9]\.[0-9]{6}", "0.146252"),
+    "legacy_autotune_level": (r"(?:[0-9]\.[0-9]{6}|[1-9][0-9]\.[0-9]{5})", "12.37500"),
     "legacy_ekf_drift_m": (r"(?:[0-9]\.[0-9]|10\.0)", "4.2"),
     "legacy_ekf_threshold_tenth": (r"-?(?:0|[1-9][0-9]{0,3})\.[0-9]", "3.0"),
     "legacy_ekf_vertical_speed": (r"[0-9]\.[0-9]{2}", "1.25"),
@@ -253,8 +258,13 @@ def build(catalog, translations):
     for index, info in enumerate(catalog["builds"]):
         family, version, kind, commit, tag = info
         major, minor, patch = (int(v) for v in version.split("."))
+        # Copter 3.6.12 GCS_Common.cpp:1505-1506 copies seven digits, then NUL.
+        # Match the actual eight bytes for this build without prefix matching.
+        wire_hash = commit[:8]
+        if commit == "cb570c06ec522567e527e45c99d8c1078d25beaf" and family == "Copter" and version == "3.6.12" and kind == "OFFICIAL":
+            wire_hash = commit[:7] + "\0"
         lines.append(f'                [(Family.{family}, 0x{major:02x}{minor:02x}{patch:02x}{FIRMWARE_TYPES[kind]:02x}u, '
-                     f'"{commit[:8]}")] = {index}, // {tag}')
+                     f'{csharp(wire_hash)})] = {index}, // {tag}')
     lines.extend(["            };", ""])
     speech_fixtures = rule_table(lines, "CreateRules", catalog["rules"], catalog["build_sets"], catalog, translations)
     lines.append("")

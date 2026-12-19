@@ -182,6 +182,8 @@ namespace MissionPlanner
                 [(Family.Plane, 0x040703ffu, "4197cedf")] = 171, // MissionPlanner Windows SITL / ArduPlane/version.h
                 [(Family.Rover, 0x040703ffu, "4197cedf")] = 172, // MissionPlanner Windows SITL / Rover/version.h
                 [(Family.Copter, 0x040603ffu, "c10adf90")] = 173, // ArduCopter public telemetry / ArduCopter/version.h
+                [(Family.Copter, 0x04040080u, "07f11531")] = 174, // ArduCopter V4.4.0-beta2 / ArduCopter/version.h
+                [(Family.Copter, 0x03060cffu, "cb570c0\u0000")] = 175, // ArduCopter V3.6.12 / ArduCopter/version.h
             };
 
         private static StatusRule[][] CreateRules()
@@ -341,6 +343,13 @@ namespace MissionPlanner
             var builds152 = new[] { 150 };
             var builds153 = new[] { 152, 153, 157 };
             var builds154 = new[] { 152 };
+            var builds155 = new[] { 30 };
+            var builds156 = new[] { 71 };
+            var builds157 = new[] { 83 };
+            var builds158 = new[] { 72 };
+            var builds159 = new[] { 65 };
+            var builds160 = new[] { 160 };
+            var builds161 = new[] { 174 };
             return new[]
             {
                 new[]
@@ -1064,6 +1073,18 @@ namespace MissionPlanner
                     new StatusRule("Takeoff\\ blocked:\\ waiting\\ for\\ ESC\\ RPM", "Takeoff blocked: waiting for ESC RPM", builds63),
                     new StatusRule("bailing_out", "bailing_out", builds100, MAVLink.MAV_TYPE.HELICOPTER),
                     new StatusRule("Motor\\ Test:\\ Check\\ frame\\ class\\ and\\ type", "Motor Test: Check frame class and type", builds81),
+                    new StatusRule("Arm:\\ EKF\\ attitude\\ is\\ bad", "Arm: EKF attitude is bad", builds155, MAVLink.MAV_TYPE.COAXIAL),
+                    new StatusRule("Arm:\\ Throttle\\ too\\ high", "Arm: Throttle too high", builds155, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Arm:\\ Throttle\\ too\\ high", "Arm: Throttle too high", builds155, MAVLink.MAV_TYPE.COAXIAL),
+                    new StatusRule("Arm:\\ Check\\ mag\\ field:\\ ( {0,3}-?[0-9]{1,12}),\\ max\\ 875,\\ min\\ 185", "Arm: Check mag field: {0}, max 875, min 185", builds155, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Arm:\\ AHRS:\\ EKF3\\ Yaw\\ inconsistent\\ by\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg", "Arm: AHRS: EKF3 Yaw inconsistent by {0} deg", builds156, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Arm:\\ Radio\\ failsafe\\ on", "Arm: Radio failsafe on", builds157, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Arm:\\ Throttle\\ \\(RC((?:[1-9]|1[0-6]))\\)\\ is\\ not\\ neutral", "Arm: Throttle (RC{0}) is not neutral", builds158, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Arm:\\ RTL\\ mode\\ not\\ armable", "Arm: RTL mode not armable", builds160, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF\\ variance", "EKF variance", builds161, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF\\ Failsafe:\\ changed\\ to\\ LAND\\ Mode", "EKF Failsafe: changed to LAND Mode", builds161, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF\\ Failsafe\\ Cleared", "EKF Failsafe Cleared", builds161, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ lane\\ switch\\ ([0-2])", "EKF3 lane switch {0}", builds161, MAVLink.MAV_TYPE.QUADROTOR),
                 },
                 new[]
                 {
@@ -1680,6 +1701,19 @@ namespace MissionPlanner
                     new StatusRule("Unable\\ to\\ start\\ landing\\ sequence", "Unable to start landing sequence", builds104),
                     new StatusRule("Unable\\ to\\ start\\ landing\\ sequence", "Unable to start landing sequence", builds154),
                     new StatusRule("Unable\\ to\\ start\\ landing\\ sequence", "Unable to start landing sequence", builds81),
+                    new StatusRule("Mode\\ change\\ to\\ AUTO\\ failed:\\ init\\ failed", "Mode change to AUTO failed: init failed", builds155, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("RC\\ Short\\ Failsafe:\\ switched\\ to\\ CIRCLE", "RC Short Failsafe: switched to CIRCLE", builds157, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Throttle\\ failsafe\\ off", "Throttle failsafe off", builds159, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Short\\ Failsafe\\ Cleared", "Short Failsafe Cleared", builds159, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Battery\\ ([1-9])\\ is\\ low\\ (-?[0-9]{1,12}\\.[0-9]{2})V\\ used\\ (-?[0-9]{1,12})\\ mAh", "Battery {0} is low {1}V used {2} mAh", builds160, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Battery\\ Failsafe", "Battery Failsafe", builds160, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF\\ primary\\ changed:([0-2])", "EKF primary changed:{0}", builds161, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Radio\\ Failsafe\\ \\-\\ Disarming", "Radio Failsafe - Disarming", builds161, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Radio\\ Failsafe\\ Cleared", "Radio Failsafe Cleared", builds161, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Mode\\ change\\ to\\ LOITER\\ failed:\\ requires\\ position", "Mode change to LOITER failed: requires position", builds161, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU([0-2])\\ stopped\\ aiding", "EKF3 IMU{0} stopped aiding", builds161, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU([0-2])\\ MAG([0-2])\\ ground\\ mag\\ anomaly,\\ yaw\\ re\\-aligned", "EKF3 IMU{0} MAG{1} ground mag anomaly, yaw re-aligned", builds161, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("failed\\ to\\ initialize\\ MAVFTP", "failed to initialize MAVFTP", builds161, MAVLink.MAV_TYPE.QUADROTOR),
                 },
                 new[]
                 {
@@ -2569,6 +2603,24 @@ namespace MissionPlanner
             var builds590 = new[] { 66, 68, 71 };
             var builds591 = new[] { 80 };
             var builds592 = new[] { 40 };
+            var builds593 = new[] { 30 };
+            var builds594 = new[] { 83 };
+            var builds595 = new[] { 30, 43 };
+            var builds596 = new[] { 43 };
+            var builds597 = new[] { 43, 160 };
+            var builds598 = new[] { 71, 83 };
+            var builds599 = new[] { 71, 72 };
+            var builds600 = new[] { 71, 72, 83 };
+            var builds601 = new[] { 71, 72, 80 };
+            var builds602 = new[] { 71, 80, 83 };
+            var builds603 = new[] { 72 };
+            var builds604 = new[] { 72, 83 };
+            var builds605 = new[] { 72, 80 };
+            var builds606 = new[] { 80, 83 };
+            var builds607 = new[] { 174 };
+            var builds608 = new[] { 65 };
+            var builds609 = new[] { 65, 66 };
+            var builds610 = new[] { 175 };
             return new[]
             {
                 new[]
@@ -4113,6 +4165,24 @@ namespace MissionPlanner
                     new StatusRule("PreArm:\\ AHRS:\\ waiting\\ for\\ home", "PreArm: AHRS: waiting for home", builds413, MAVLink.MAV_TYPE.QUADROTOR),
                     new StatusRule("PreArm:\\ waiting\\ for\\ terrain\\ data", "PreArm: waiting for terrain data", builds413, MAVLink.MAV_TYPE.QUADROTOR),
                     new StatusRule("PreArm:\\ Gyros\\ inconsistent", "PreArm: Gyros inconsistent", builds413, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ Check\\ mag\\ field:\\ ( {0,3}-?[0-9]{1,12}),\\ max\\ 875,\\ min\\ 185", "PreArm: Check mag field: {0}, max 875, min 185", builds593, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ AHRS:\\ EKF3\\ Yaw\\ inconsistent\\ by\\ ((?:[0-9]|[1-9][0-9]|1[0-7][0-9]|180))\\ deg", "PreArm: AHRS: EKF3 Yaw inconsistent by {0} deg", builds584, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("PreArm:\\ Radio\\ failsafe\\ on", "PreArm: Radio failsafe on", builds594, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("PreArm:\\ Battery\\ failsafe", "PreArm: Battery failsafe", builds593, MAVLink.MAV_TYPE.COAXIAL),
+                    new StatusRule("PreArm:\\ 3D\\ Accel\\ calibration\\ needed", "PreArm: 3D Accel calibration needed", builds593, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ Gyros\\ inconsistent", "PreArm: Gyros inconsistent", builds596, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ heater\\ temp\\ low\\ \\((-?[0-9]{1,12}\\.[0-9]{1})\\ <\\ (-?[0-9]{1,10})\\)", "PreArm: heater temp low ({0} < {1})", builds596, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ Gyros\\ inconsistent", "PreArm: Gyros inconsistent", builds598, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("PreArm:\\ GPS\\ ([12]):\\ Bad\\ fix", "PreArm: GPS {0}: Bad fix", builds598, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("PreArm:\\ AHRS:\\ not\\ using\\ configured\\ AHRS\\ type", "PreArm: AHRS: not using configured AHRS type", builds603, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("PreArm:\\ Hardware\\ safety\\ switch", "PreArm: Hardware safety switch", builds591, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("PreArm:\\ Battery\\ failsafe", "PreArm: Battery failsafe", builds431, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ GPS\\ ([12]):\\ Bad\\ fix", "PreArm: GPS {0}: Bad fix", builds431, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ Fence\\ requires\\ position", "PreArm: Fence requires position", builds431, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ Radio\\ failsafe\\ on", "PreArm: Radio failsafe on", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("PreArm:\\ Hardware\\ safety\\ switch", "PreArm: Hardware safety switch", builds582, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("PreArm:\\ heater\\ temp\\ low\\ \\((-?[0-9]{1,12}\\.[0-9]{1})\\ <\\ (-?[0-9]{1,10})\\)", "PreArm: heater temp low ({0} < {1})", builds582, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("PreArm:\\ AHRS:\\ not\\ using\\ configured\\ AHRS\\ type", "PreArm: AHRS: not using configured AHRS type", builds582, MAVLink.MAV_TYPE.FIXED_WING),
                 },
                 new[]
                 {
@@ -6711,6 +6781,142 @@ namespace MissionPlanner
                     new StatusRule("Throttle\\ armed", "Throttle armed", builds591, MAVLink.MAV_TYPE.FIXED_WING),
                     new StatusRule("Throttle\\ disarmed", "Throttle disarmed", builds591, MAVLink.MAV_TYPE.FIXED_WING),
                     new StatusRule("Frame:\\ QUAD/X", "Frame: QUAD/X", builds592, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Initialising\\ ArduPilot", "Initialising ArduPilot", builds593, MAVLink.MAV_TYPE.COAXIAL),
+                    new StatusRule("ArduPilot\\ Ready", "ArduPilot Ready", builds593, MAVLink.MAV_TYPE.COAXIAL),
+                    new StatusRule("Barometer\\ ([1-3])\\ calibration\\ complete", "Barometer {0} calibration complete", builds593, MAVLink.MAV_TYPE.COAXIAL),
+                    new StatusRule("GPS\\ ([12]):\\ detected\\ as\\ u\\-blox\\ at\\ 230400\\ baud", "GPS {0}: detected as u-blox at 230400 baud", builds593, MAVLink.MAV_TYPE.COAXIAL),
+                    new StatusRule("AHRS:\\ DCM\\ active", "AHRS: DCM active", builds593, MAVLink.MAV_TYPE.COAXIAL),
+                    new StatusRule("AHRS:\\ EKF3\\ active", "AHRS: EKF3 active", builds593, MAVLink.MAV_TYPE.COAXIAL),
+                    new StatusRule("Frame:\\ COAX", "Frame: COAX", builds593, MAVLink.MAV_TYPE.COAXIAL),
+                    new StatusRule("ChibiOS:\\ 1ec9f168", "ChibiOS: 1ec9f168", builds593, MAVLink.MAV_TYPE.COAXIAL),
+                    new StatusRule("ArduCopter\\ V4\\.4\\.0\\ \\(502702df\\)", "ArduCopter V4.4.0 (502702df)", builds593, MAVLink.MAV_TYPE.COAXIAL),
+                    new StatusRule("RCOut:\\ PWM:1\\-4\\ DS1200:5\\-8\\ PWM:9\\-12", "RCOut: PWM:1-4 DS1200:5-8 PWM:9-12", builds593, MAVLink.MAV_TYPE.COAXIAL),
+                    new StatusRule("Initialising\\ ArduPilot", "Initialising ArduPilot", builds593, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("ArduPilot\\ Ready", "ArduPilot Ready", builds595, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Calibrating\\ barometer", "Calibrating barometer", builds593, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Barometer\\ ([1-3])\\ calibration\\ complete", "Barometer {0} calibration complete", builds593, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Field\\ Elevation\\ Set:\\ (-?[0-9]{1,12})m", "Field Elevation Set: {0}m", builds593, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("GPS\\ ([12]):\\ detected\\ as\\ u\\-blox\\ at\\ 230400\\ baud", "GPS {0}: detected as u-blox at 230400 baud", builds593, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AHRS:\\ DCM\\ active", "AHRS: DCM active", builds595, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AHRS:\\ EKF3\\ active", "AHRS: EKF3 active", builds595, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("ChibiOS:\\ 1ec9f168", "ChibiOS: 1ec9f168", builds593, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("ArduCopter\\ V4\\.4\\.0\\ \\(502702df\\)", "ArduCopter V4.4.0 (502702df)", builds593, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("RCOut:\\ DS600:1\\-4\\ PWM:5\\-8", "RCOut: DS600:1-4 PWM:5-8", builds593, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("VTX:\\ R8\\ 5917MHz,\\ PWR:\\ 25mW", "VTX: R8 5917MHz, PWR: 25mW", builds593, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("VTX:\\ R8\\ 5917MHz,\\ PWR:\\ 600mW", "VTX: R8 5917MHz, PWR: 600mW", builds593, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("GPS\\ ([12]):\\ specified\\ as\\ DroneCAN1\\-((?:12[0-5]|1[01][0-9]|[1-9][0-9]?))", "GPS {0}: specified as DroneCAN1-{1}", builds596, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Frame:\\ QUAD/X", "Frame: QUAD/X", builds597, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("ChibiOS:\\ 88b84600", "ChibiOS: 88b84600", builds597, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("IOMCU:\\ 420\\ 1001\\ 411FC231", "IOMCU: 420 1001 411FC231", builds596, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("ArduCopter\\ V4\\.6\\.0\\ \\(9cc2b9d5\\)", "ArduCopter V4.6.0 (9cc2b9d5)", builds596, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("RCOut:\\ Initialising", "RCOut: Initialising", builds596, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("RCOut:\\ PWM:1\\-14", "RCOut: PWM:1-14", builds596, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("IMU0:\\ normal\\ sampling\\ (-?[0-9]{1,12}\\.[0-9]{1})kHz/(-?[0-9]{1,12}\\.[0-9]{1})kHz", "IMU0: normal sampling {0}kHz/{1}kHz", builds596, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Initialising\\ ArduPilot", "Initialising ArduPilot", builds599, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("ArduPilot\\ Ready", "ArduPilot Ready", builds600, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Calibrating\\ barometer", "Calibrating barometer", builds599, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Barometer\\ ([1-3])\\ calibration\\ complete", "Barometer {0} calibration complete", builds599, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Field\\ Elevation\\ Set:\\ (-?[0-9]{1,12})m", "Field Elevation Set: {0}m", builds601, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("AHRS:\\ DCM\\ active", "AHRS: DCM active", builds600, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("AHRS:\\ EKF3\\ active", "AHRS: EKF3 active", builds602, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("MS4525\\[0\\]:\\ Found\\ bus\\ 1\\ addr\\ 0x28", "MS4525[0]: Found bus 1 addr 0x28", builds599, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Airspeed\\ ([1-6])\\ calibration\\ started", "Airspeed {0} calibration started", builds604, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Airspeed\\ ([1-6])\\ calibrated", "Airspeed {0} calibrated", builds604, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("GPS\\ ([12]):\\ detected\\ as\\ u\\-blox\\ at\\ 230400\\ baud", "GPS {0}: detected as u-blox at 230400 baud", builds605, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("ChibiOS:\\ 17a50e3a", "ChibiOS: 17a50e3a", builds603, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("RCOut:\\ PWM:1\\-10\\ PWM:12\\-13", "RCOut: PWM:1-10 PWM:12-13", builds603, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("RCOut:\\ PWM:1\\-12", "RCOut: PWM:1-12", builds603, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("IMU0:\\ fast\\ sampling\\ enabled\\ (-?[0-9]{1,12}\\.[0-9]{1})kHz", "IMU0: fast sampling enabled {0}kHz", builds603, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("IMU1:\\ fast\\ sampling\\ enabled\\ (-?[0-9]{1,12}\\.[0-9]{1})kHz", "IMU1: fast sampling enabled {0}kHz", builds603, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("IOMCU:\\ 420\\ 1001\\ 411FC231", "IOMCU: 420 1001 411FC231", builds606, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("RCOut:\\ PWM:1\\-14", "RCOut: PWM:1-14", builds606, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("IMU0:\\ fast\\ sampling\\ enabled\\ (-?[0-9]{1,12}\\.[0-9]{1})kHz/(-?[0-9]{1,12}\\.[0-9]{1})kHz", "IMU0: fast sampling enabled {0}kHz/{1}kHz", builds591, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("GPS\\ ([12]):\\ specified\\ as\\ DroneCAN1\\-((?:12[0-5]|1[01][0-9]|[1-9][0-9]?))", "GPS {0}: specified as DroneCAN1-{1}", builds594, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Throttle\\ armed", "Throttle armed", builds594, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Throttle\\ disarmed", "Throttle disarmed", builds594, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("ChibiOS:\\ 88b84600", "ChibiOS: 88b84600", builds594, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("ArduPlane\\ V4\\.6\\.2\\ \\(1ebd4d99\\)", "ArduPlane V4.6.2 (1ebd4d99)", builds594, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("IMU0:\\ fast\\ sampling\\ (-?[0-9]{1,12}\\.[0-9]{1})kHz/(-?[0-9]{1,12}\\.[0-9]{1})kHz", "IMU0: fast sampling {0}kHz/{1}kHz", builds594, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("IMU1:\\ fast\\ sampling\\ enabled\\ (-?[0-9]{1,12}\\.[0-9]{1})kHz/(-?[0-9]{1,12}\\.[0-9]{1})kHz", "IMU1: fast sampling enabled {0}kHz/{1}kHz", builds594, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("IMU2:\\ fast\\ sampling\\ enabled\\ (-?[0-9]{1,12}\\.[0-9]{1})kHz/(-?[0-9]{1,12}\\.[0-9]{1})kHz", "IMU2: fast sampling enabled {0}kHz/{1}kHz", builds594, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("MS4525\\[0\\]:\\ Found\\ bus\\ 0\\ addr\\ 0x28", "MS4525[0]: Found bus 0 addr 0x28", builds594, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("LandingGear:\\ DEPLOY", "LandingGear: DEPLOY", builds431, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("LandingGear:\\ RETRACT", "LandingGear: RETRACT", builds431, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("IOMCU:\\ 410\\ 2003\\ 411FC231", "IOMCU: 410 2003 411FC231", builds431, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("ArduCopter\\ V4\\.6\\.3\\ \\(3fc7011a\\)", "ArduCopter V4.6.3 (3fc7011a)", builds431, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("RCOut:\\ PWM:1\\-16", "RCOut: PWM:1-16", builds431, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("IMU0:\\ fast\\ sampling\\ (-?[0-9]{1,12}\\.[0-9]{1})kHz/(-?[0-9]{1,12}\\.[0-9]{1})kHz", "IMU0: fast sampling {0}kHz/{1}kHz", builds431, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("ELRS:\\ RSSI\\ now\\ displays\\ normally", "ELRS: RSSI now displays normally", builds593, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Frame:\\ QUAD/X_REV", "Frame: QUAD/X_REV", builds593, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AHRS:\\ EKF2\\ active", "AHRS: EKF2 active", builds603, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Flight\\ mode\\ FLY_BY_WIRE_B\\ restored", "Flight mode FLY_BY_WIRE_B restored", builds594, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Flight\\ mode\\ MANUAL\\ restored", "Flight mode MANUAL restored", builds594, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("Airspeed\\ 0\\ ratio\\ reset:\\ (-?[0-9]{1,12}\\.[0-9]{6})", "Airspeed 0 ratio reset: {0}", builds603, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("GPS\\ ([12]):\\ specified\\ as\\ UAVCAN1\\-((?:12[0-5]|1[01][0-9]|[1-9][0-9]?))", "GPS {0}: specified as UAVCAN1-{1}", builds584, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("GPS\\ ([12]):\\ detected\\ DroneCAN1\\-((?:12[0-5]|1[01][0-9]|[1-9][0-9]?))", "GPS {0}: detected DroneCAN1-{1}", builds596, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("GPS\\ ([12]):\\ detected\\ DroneCAN1\\-((?:12[0-5]|1[01][0-9]|[1-9][0-9]?))", "GPS {0}: detected DroneCAN1-{1}", builds594, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("AutoTune:\\ pilot\\ overrides\\ active", "AutoTune: pilot overrides active", builds431, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AutoTune:\\ Started", "AutoTune: Started", builds431, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AutoTune:\\ Stopped", "AutoTune: Stopped", builds431, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU0\\ tilt\\ alignment\\ complete", "EKF3 IMU0 tilt alignment complete", builds593, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU1\\ tilt\\ alignment\\ complete", "EKF3 IMU1 tilt alignment complete", builds593, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU0\\ MAG0\\ initial\\ yaw\\ alignment\\ complete", "EKF3 IMU0 MAG0 initial yaw alignment complete", builds593, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU1\\ MAG0\\ initial\\ yaw\\ alignment\\ complete", "EKF3 IMU1 MAG0 initial yaw alignment complete", builds593, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU0\\ is\\ using\\ GPS", "EKF3 IMU0 is using GPS", builds431, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU1\\ is\\ using\\ GPS", "EKF3 IMU1 is using GPS", builds431, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU0\\ origin\\ set", "EKF3 IMU0 origin set", builds431, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU1\\ origin\\ set", "EKF3 IMU1 origin set", builds431, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU0\\ MAG0\\ in\\-flight\\ yaw\\ alignment\\ complete", "EKF3 IMU0 MAG0 in-flight yaw alignment complete", builds431, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU1\\ MAG0\\ in\\-flight\\ yaw\\ alignment\\ complete", "EKF3 IMU1 MAG0 in-flight yaw alignment complete", builds431, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("ArduCopter\\ V4\\.4\\.0\\-beta2\\ \\(07f11531\\)", "ArduCopter V4.4.0-beta2 (07f11531)", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("ChibiOS:\\ 1ec9f168", "ChibiOS: 1ec9f168", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("RCOut:\\ DS300:1\\-4\\ PWM:5\\-6", "RCOut: DS300:1-4 PWM:5-6", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Frame:\\ QUAD/X", "Frame: QUAD/X", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("IMU0:\\ fast\\ sampling\\ enabled\\ (-?[0-9]{1,12}\\.[0-9]{1})kHz/(-?[0-9]{1,12}\\.[0-9]{1})kHz", "IMU0: fast sampling enabled {0}kHz/{1}kHz", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("IMU1:\\ fast\\ sampling\\ enabled\\ (-?[0-9]{1,12}\\.[0-9]{1})kHz/(-?[0-9]{1,12}\\.[0-9]{1})kHz", "IMU1: fast sampling enabled {0}kHz/{1}kHz", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Initialising\\ ArduPilot", "Initialising ArduPilot", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("ArduPilot\\ Ready", "ArduPilot Ready", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Calibrating\\ barometer", "Calibrating barometer", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Barometer\\ ([1-3])\\ calibration\\ complete", "Barometer {0} calibration complete", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("Field\\ Elevation\\ Set:\\ (-?[0-9]{1,12})m", "Field Elevation Set: {0}m", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AHRS:\\ EKF3\\ active", "AHRS: EKF3 active", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AHRS:\\ DCM\\ active", "AHRS: DCM active", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("GPS\\ ([12]):\\ detected\\ as\\ u\\-blox\\ at\\ 230400\\ baud", "GPS {0}: detected as u-blox at 230400 baud", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("GPS\\ ([12]):\\ u\\-blox\\ saving\\ config", "GPS {0}: u-blox saving config", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("u\\-blox\\ ([12])\\ HW:\\ ([0-9A-F]{8})\\ SW:\\ ((?=[^\\r\\n]{1,29}\\Z)(?:(?:EXT|ROM) (?:CORE|BASE|SPG|HPG) )?[0-9]{1,3}\\.[0-9]{2}(?: \\([A-Za-z0-9.-]{1,12}\\))?)", "u-blox {0} HW: {1} SW: {2}", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU([0-2])\\ origin\\ set", "EKF3 IMU{0} origin set", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU([0-2])\\ is\\ using\\ GPS", "EKF3 IMU{0} is using GPS", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU([0-2])\\ tilt\\ alignment\\ complete", "EKF3 IMU{0} tilt alignment complete", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU([0-2])\\ initialised", "EKF3 IMU{0} initialised", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU([0-2])\\ MAG([0-2])\\ initial\\ yaw\\ alignment\\ complete", "EKF3 IMU{0} MAG{1} initial yaw alignment complete", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("EKF3\\ IMU([0-2])\\ MAG([0-2])\\ in\\-flight\\ yaw\\ alignment\\ complete", "EKF3 IMU{0} MAG{1} in-flight yaw alignment complete", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AutoTune:\\ Started", "AutoTune: Started", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AutoTune:\\ Stopped", "AutoTune: Stopped", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AutoTune:\\ pilot\\ overrides\\ active", "AutoTune: pilot overrides active", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AutoTune:\\ Yaw\\(D\\)\\ Rate\\ D\\ Up\\ ((?:100|[1-9][0-9]?|0))%", "AutoTune: Yaw(D) Rate D Up {0}%", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("CRSFv3:\\ Link\\ rate\\ ((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))Hz,\\ Telemetry\\ rate\\ ((?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}|0))Hz", "CRSFv3: Link rate {0}Hz, Telemetry rate {1}Hz", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("RC((?:[1-9]|1[0-6])):\\ CompassLearn\\ LOW", "RC{0}: CompassLearn LOW", builds607, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("ArduPlane\\ V4\\.3\\.5\\ \\(3bf6d7ac\\)", "ArduPlane V4.3.5 (3bf6d7ac)", builds608, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("ChibiOS:\\ 66e5de0d", "ChibiOS: 66e5de0d", builds608, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("RCOut:\\ PWM:1\\-12", "RCOut: PWM:1-12", builds608, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("IMU0:\\ fast\\ sampling\\ enabled\\ (-?[0-9]{1,12}\\.[0-9]{1})kHz", "IMU0: fast sampling enabled {0}kHz", builds608, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("IMU1:\\ fast\\ sampling\\ enabled\\ (-?[0-9]{1,12}\\.[0-9]{1})kHz/(-?[0-9]{1,12}\\.[0-9]{1})kHz", "IMU1: fast sampling enabled {0}kHz/{1}kHz", builds608, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("IMU2:\\ fast\\ sampling\\ enabled\\ (-?[0-9]{1,12}\\.[0-9]{1})kHz/(-?[0-9]{1,12}\\.[0-9]{1})kHz", "IMU2: fast sampling enabled {0}kHz/{1}kHz", builds608, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("AHRS:\\ EKF3\\ active", "AHRS: EKF3 active", builds609, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("AHRS:\\ DCM\\ active", "AHRS: DCM active", builds582, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("RCOut:\\ PWM:1\\-14", "RCOut: PWM:1-14", builds582, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("AutoTune:\\ \\(R\\)\\ Rate\\ D\\ Up", "AutoTune: (R) Rate D Up", builds610, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AutoTune:\\ \\(R\\)\\ Rate\\ D\\ Down", "AutoTune: (R) Rate D Down", builds610, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AutoTune:\\ Twitch", "AutoTune: Twitch", builds610, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AutoTune:\\ TWITCHING", "AutoTune: TWITCHING", builds610, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AutoTune:\\ success\\ ([0-3])/4", "AutoTune: success {0}/4", builds610, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AutoTune:\\ p=([0-9]\\.[0-9]{6})\\ d=([0-9]\\.[0-9]{6})", "AutoTune: p={0} d={1}", builds610, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AutoTune:\\ WFL\\ \\(Angle\\(R\\)\\)\\ \\(((?:[0-9]\\.[0-9]{6}|[1-9][0-9]\\.[0-9]{5}))\\ >\\ 5\\.000000\\)", "AutoTune: WFL (Angle(R)) ({0} > 5.000000)", builds610, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AutoTune:\\ WFL\\ \\(Rate\\(R\\)\\)\\ \\(((?:[0-9]\\.[0-9]{6}|[1-9][0-9]\\.[0-9]{5}))\\ >\\ 10\\.00000\\)", "AutoTune: WFL (Rate(R)) ({0} > 10.00000)", builds610, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AutoTune:\\ WFL\\ \\(Angle\\(P\\)\\)\\ \\(((?:[0-9]\\.[0-9]{6}|[1-9][0-9]\\.[0-9]{5}))\\ >\\ 5\\.000000\\)", "AutoTune: WFL (Angle(P)) ({0} > 5.000000)", builds610, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AutoTune:\\ WFL\\ \\(Rate\\(P\\)\\)\\ \\(((?:[0-9]\\.[0-9]{6}|[1-9][0-9]\\.[0-9]{5}))\\ >\\ 10\\.00000\\)", "AutoTune: WFL (Rate(P)) ({0} > 10.00000)", builds610, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AutoTune:\\ WFL\\ \\(Angle\\(Y\\)\\)\\ \\(((?:[0-9]\\.[0-9]{6}|[1-9][0-9]\\.[0-9]{5}))\\ >\\ 5\\.000000\\)", "AutoTune: WFL (Angle(Y)) ({0} > 5.000000)", builds610, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("AutoTune:\\ WFL\\ \\(Rate\\(Y\\)\\)\\ \\(((?:[0-9]\\.[0-9]{6}|[1-9][0-9]\\.[0-9]{5}))\\ >\\ 7\\.500000\\)", "AutoTune: WFL (Rate(Y)) ({0} > 7.500000)", builds610, MAVLink.MAV_TYPE.QUADROTOR),
                 },
                 new[]
                 {
@@ -7020,6 +7226,16 @@ namespace MissionPlanner
                     new StatusRule("INS:\\ alloc\\ ((?:0|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[01][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[01][0-9]{2}|42949672[0-8][0-9]|429496729[0-5]))\\ bytes\\ for\\ ISB\\ \\(free=((?:0|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[01][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[01][0-9]{2}|42949672[0-8][0-9]|429496729[0-5]))\\)", "INS: alloc {0} bytes for ISB (free={1})", builds580, MAVLink.MAV_TYPE.GROUND_ROVER),
                     new StatusRule("RCInput:\\ decoding\\ CRSF\\(3\\)", "RCInput: decoding CRSF(3)", builds585, MAVLink.MAV_TYPE.FIXED_WING),
                     new StatusRule("CRSFv2:\\ requesting\\ RX\\ device\\ info", "CRSFv2: requesting RX device info", builds585, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("RCInput:\\ decoding\\ PPM\\(2\\)", "RCInput: decoding PPM(2)", builds593, MAVLink.MAV_TYPE.COAXIAL),
+                    new StatusRule("CRSFv2:\\ requesting\\ RX\\ device\\ info", "CRSFv2: requesting RX device info", builds593, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("RCInput:\\ decoding\\ CRSF\\(3\\)", "RCInput: decoding CRSF(3)", builds593, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("RCInput:\\ decoding\\ SBUS\\(1\\)", "RCInput: decoding SBUS(1)", builds596, MAVLink.MAV_TYPE.QUADROTOR),
+                    new StatusRule("RCInput:\\ decoding\\ SBUS\\(2\\)", "RCInput: decoding SBUS(2)", builds584, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("RCInput:\\ decoding\\ PPM\\(2\\)", "RCInput: decoding PPM(2)", builds603, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("RCInput:\\ decoding\\ SBUS\\(1\\)", "RCInput: decoding SBUS(1)", builds603, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("AFS\\ State:\\ AFS_AUTO", "AFS State: AFS_AUTO", builds594, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("AFS\\ State:\\ AFS_AUTO,\\ GCS\\ now\\ OK", "AFS State: AFS_AUTO, GCS now OK", builds594, MAVLink.MAV_TYPE.FIXED_WING),
+                    new StatusRule("INS:\\ alloc\\ ((?:0|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[01][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[01][0-9]{2}|42949672[0-8][0-9]|429496729[0-5]))\\ bytes\\ for\\ ISB\\ \\(free=((?:0|[1-9][0-9]{0,8}|[1-3][0-9]{9}|4[01][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[01][0-9]{2}|42949672[0-8][0-9]|429496729[0-5]))\\)", "INS: alloc {0} bytes for ISB (free={1})", builds607, MAVLink.MAV_TYPE.QUADROTOR),
                 },
             };
         }

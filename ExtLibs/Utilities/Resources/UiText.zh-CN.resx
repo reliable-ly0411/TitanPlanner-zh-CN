@@ -1187,6 +1187,14 @@ Windows 用户请从以下网址下载并安装 MinGW 版：https://gstreamer.fr
     <value>AES 密钥</value>
     <comment>"AES Key"</comment>
   </data>
+  <data name="24b2c9fd428790178bb8dcc2281a8e04b434e76e2afe9eb014b3851d1475d126" xml:space="preserve">
+    <value>高级失效保护状态：AFS_AUTO</value>
+    <comment>"AFS State: AFS_AUTO"</comment>
+  </data>
+  <data name="fb809d349ff7754c05e447c688e800383bf8b55f238b0828b4602916eb1e3525" xml:space="preserve">
+    <value>高级失效保护状态：AFS_AUTO，地面站通信已恢复</value>
+    <comment>"AFS State: AFS_AUTO, GCS now OK"</comment>
+  </data>
   <data name="d9508c94a7759156fc9e978ab6db340a70cfdc90e85d166c1c4482a11372db24" xml:space="preserve">
     <value>AHRS 自动微调</value>
     <comment>"AHRS AutoTrim"</comment>
@@ -1194,6 +1202,10 @@ Windows 用户请从以下网址下载并安装 MinGW 版：https://gstreamer.fr
   <data name="17d9eb795d390dcb7ee6a4dee4be6e2a65b2321690a53435069adc115b8292ad" xml:space="preserve">
     <value>AHRS：当前使用 DCM</value>
     <comment>"AHRS: DCM active"</comment>
+  </data>
+  <data name="5e76deb04ad0c345d006123881c48944a0d8589b82c84f615b4728a1358c0c5e" xml:space="preserve">
+    <value>AHRS：当前使用 EKF2</value>
+    <comment>"AHRS: EKF2 active"</comment>
   </data>
   <data name="6170f45e5c01081ae6f63eb6c6175e2ce11822486c61513510fcf249416e6f6e" xml:space="preserve">
     <value>AHRS：当前使用 EKF3</value>
@@ -1941,6 +1953,10 @@ Windows 用户请从以下网址下载并安装 MinGW 版：https://gstreamer.fr
     <value>空速 (speed)</value>
     <comment>"Airspeed (speed)"</comment>
   </data>
+  <data name="1e34a9a8fe6b9d5b7da92f885ddb2ae6b9d5ca3d10d7d05e377320b5adbffbfa" xml:space="preserve">
+    <value>空速计 0 比率已重置为 {0}</value>
+    <comment>"Airspeed 0 ratio reset: {0}"</comment>
+  </data>
   <data name="9df4a0a9e96def1cf227f7540fbe229fc38030e73495d4efe9a737694cb3c325" xml:space="preserve">
     <value>空速计 1 校准完成</value>
     <comment>"Airspeed 1 calibrated"</comment>
@@ -2421,9 +2437,25 @@ Windows 用户请从以下网址下载并安装 MinGW 版：https://gstreamer.fr
     <value>即将达到最长飞行时间，系统将在 {0} 秒后返航</value>
     <comment>"Approaching max flight time (system will RTL in {0} seconds)\t"</comment>
   </data>
+  <data name="650a8610e0a5a1a154047c5c7062479c5528d324970d67423003a471ac465866" xml:space="preserve">
+    <value>ArduCopter 固件版本 4.4.0（502702df）</value>
+    <comment>"ArduCopter V4.4.0 (502702df)"</comment>
+  </data>
+  <data name="8aec4ee89596d00629ec9ea6c05368192915820c5bef28de410ba6f1304ee312" xml:space="preserve">
+    <value>ArduCopter 固件版本 4.4.0-beta2（07f11531）</value>
+    <comment>"ArduCopter V4.4.0-beta2 (07f11531)"</comment>
+  </data>
   <data name="12ac29cb61ea4019df730630a26863147f1699247ca96ec2980eb7896cf05af3" xml:space="preserve">
     <value>ArduCopter 固件 4.5.7 正式版（2a3dc4b7）</value>
     <comment>"ArduCopter V4.5.7 (2a3dc4b7)"</comment>
+  </data>
+  <data name="dae241b3455f19d3513f296e6a72a212846c96e7c534db3e397ff40dd21dd2d0" xml:space="preserve">
+    <value>ArduCopter 固件版本 4.6.0（9cc2b9d5）</value>
+    <comment>"ArduCopter V4.6.0 (9cc2b9d5)"</comment>
+  </data>
+  <data name="71340f62f64b82a595c63c7a4dedb51769264a15104e6054b6e4ca328b125851" xml:space="preserve">
+    <value>ArduCopter 固件版本 4.6.3（3fc7011a）</value>
+    <comment>"ArduCopter V4.6.3 (3fc7011a)"</comment>
   </data>
   <data name="21b7a2561df305bec13768466bca0e8460c32e23d8765d0495b81a798b4e7087" xml:space="preserve">
     <value>ArduCopter 固件 4.6.3 正式版（c10adf90）</value>
@@ -2444,6 +2476,10 @@ Windows 用户请从以下网址下载并安装 MinGW 版：https://gstreamer.fr
   <data name="e945c5b4c9fe7fa4c1118a4ffd48366cefbfac4d53ad96a5381c81cba989e854" xml:space="preserve">
     <value>ArduPilot 已就绪</value>
     <comment>"ArduPilot Ready"</comment>
+  </data>
+  <data name="b468fc4bf9008f46522746f904c33a935fcb043d55a71b9c8ce5405a0c8c3fdc" xml:space="preserve">
+    <value>ArduPlane 固件 4.3.5 正式版（3bf6d7ac）</value>
+    <comment>"ArduPlane V4.3.5 (3bf6d7ac)"</comment>
   </data>
   <data name="4ecaff7f1794a90d97eb34cd4123c84b071d502ee7e649aba031461c238f9266" xml:space="preserve">
     <value>ArduPlane 固件 4.3.7 正式版（2d1a8a28）</value>
@@ -2468,6 +2504,10 @@ Windows 用户请从以下网址下载并安装 MinGW 版：https://gstreamer.fr
   <data name="46d212fab56c7c90b4fe384eb06a29b8a6436877581632e51a4be83b805f7f3f" xml:space="preserve">
     <value>ArduPlane 固件版本 4.5.7（0358a9c2）</value>
     <comment>"ArduPlane V4.5.7 (0358a9c2)"</comment>
+  </data>
+  <data name="ae7fe74b2bb763dbf540e18f09189eda697d11c793a073d9f8e8e8a983d9d1fb" xml:space="preserve">
+    <value>ArduPlane 固件版本 4.6.2（1ebd4d99）</value>
+    <comment>"ArduPlane V4.6.2 (1ebd4d99)"</comment>
   </data>
   <data name="51646ef630e593d1fc2f7b0cf18eed408d7dfaaf150a73d59a88b827b48dde33" xml:space="preserve">
     <value>ArduPlane 固件版本 4.6.3（3fc7011a）</value>
@@ -3270,6 +3310,10 @@ Windows 用户请从以下网址下载并安装 MinGW 版：https://gstreamer.fr
   <data name="c94ec2bb44ad6a68cff7396f1bf5e1a71c101deb5aed69fe6d28e4e2b9759910" xml:space="preserve">
     <value>解锁：检查磁场：Z 差值 {0} &gt; {1}</value>
     <comment>"Arm: Check mag field (z diff:{0}&gt;{1})"</comment>
+  </data>
+  <data name="b6ede417554061c92a409f07816f21c4acf881225c3eb63ed3679175466e7761" xml:space="preserve">
+    <value>解锁：检查磁场读数 {0}，最大值 875，最小值 185</value>
+    <comment>"Arm: Check mag field: {0}, max 875, min 185"</comment>
   </data>
   <data name="16328f6496d02133c664f09e328990836de677d174b841cbfdfe74dbb4baf4ee" xml:space="preserve">
     <value>解锁：检查磁场读数 {0}，最大值 {1}，最小值 {2}</value>
@@ -5128,6 +5172,14 @@ Windows 用户请从以下网址下载并安装 MinGW 版：https://gstreamer.fr
     <value>自动微调：微调值已保存</value>
     <comment>"AutoTrim: Trims saved"</comment>
   </data>
+  <data name="52f88930e1bfac2eca09c000b6e426b39da159e1e50a2159eb2d4192f30768cc" xml:space="preserve">
+    <value>自动调参：横滚，降低角速度 D</value>
+    <comment>"AutoTune: (R) Rate D Down"</comment>
+  </data>
+  <data name="d4170f2a0de51b83a461d674f5785e0e413e6a8a3fd60d913d17e8465c6bcd6d" xml:space="preserve">
+    <value>自动调参：横滚，提高角速度 D</value>
+    <comment>"AutoTune: (R) Rate D Up"</comment>
+  </data>
   <data name="88a34ca2f012014e05056c318460f4433808f425add9e0193e5f306e51e8f0ad" xml:space="preserve">
     <value>AutoTune：正在中止测试</value>
     <comment>"AutoTune: Aborting Test"</comment>
@@ -5428,9 +5480,17 @@ Windows 用户请从以下网址下载并安装 MinGW 版：https://gstreamer.fr
     <value>自动调参：正在扫频</value>
     <comment>"AutoTune: Sweep"</comment>
   </data>
+  <data name="1cb9c7a56264ccb89ea49e9307b7e0decdee68158c58a3a6b6e206fde017a722" xml:space="preserve">
+    <value>自动调参：正在进行短时激励</value>
+    <comment>"AutoTune: TWITCHING"</comment>
+  </data>
   <data name="c726778664d0996ece9da6942bb0fbc093b218b7f6e0e4d97170f5a32b65783a" xml:space="preserve">
     <value>AutoTune：正在测试</value>
     <comment>"AutoTune: Testing"</comment>
+  </data>
+  <data name="ee4fad49f3ab6f67b013b0cab8d46dc7fe41a87e901fe334b72b8097d75f1fec" xml:space="preserve">
+    <value>自动调参：开始短时激励</value>
+    <comment>"AutoTune: Twitch"</comment>
   </data>
   <data name="729fb167baf1e4a5c886a748f5b16efecb28e705b64f19f9e3da7d6be0de499c" xml:space="preserve">
     <value>AutoTune：无法确定激励动作的幅度</value>
@@ -5439,6 +5499,30 @@ Windows 用户请从以下网址下载并安装 MinGW 版：https://gstreamer.fr
   <data name="b6b303e7978864f806a95c00d0ee81de6e1051c114ea95f23684ae0ef5dde692" xml:space="preserve">
     <value>AutoTune：正在更新增益</value>
     <comment>"AutoTune: Updating Gains"</comment>
+  </data>
+  <data name="5f84e50f7f538f0db144c788865b8f5b53ee84f6fadeb1f6a501cca5bc943ee1" xml:space="preserve">
+    <value>自动调参：等待恢复水平，俯仰角度（{0} &gt; 5.000000）</value>
+    <comment>"AutoTune: WFL (Angle(P)) ({0} &gt; 5.000000)"</comment>
+  </data>
+  <data name="0402645209298f903c55f4a6a5dd55088361359d8ed519a21de36a9f34023e7e" xml:space="preserve">
+    <value>自动调参：等待恢复水平，横滚角度（{0} &gt; 5.000000）</value>
+    <comment>"AutoTune: WFL (Angle(R)) ({0} &gt; 5.000000)"</comment>
+  </data>
+  <data name="fa2076586373851c8cf950370648d9247fec06ba2a6d370176025367ec0b2b4d" xml:space="preserve">
+    <value>自动调参：等待恢复水平，偏航角度（{0} &gt; 5.000000）</value>
+    <comment>"AutoTune: WFL (Angle(Y)) ({0} &gt; 5.000000)"</comment>
+  </data>
+  <data name="0aca2341ea4e2823993eac0f694d6009ad072a3875eabd33ce1e56fdf02c88c3" xml:space="preserve">
+    <value>自动调参：等待恢复水平，俯仰角速度（{0} &gt; 10.00000）</value>
+    <comment>"AutoTune: WFL (Rate(P)) ({0} &gt; 10.00000)"</comment>
+  </data>
+  <data name="c826d7867d4be61ec69d0c982b85d773b779de3b7294add06f7e98982bb1ef61" xml:space="preserve">
+    <value>自动调参：等待恢复水平，横滚角速度（{0} &gt; 10.00000）</value>
+    <comment>"AutoTune: WFL (Rate(R)) ({0} &gt; 10.00000)"</comment>
+  </data>
+  <data name="2d459e3f4e300cd57a588cdd13a44cfd07c5e0096f65513b733bc677c520feb3" xml:space="preserve">
+    <value>自动调参：等待恢复水平，偏航角速度（{0} &gt; 7.500000）</value>
+    <comment>"AutoTune: WFL (Rate(Y)) ({0} &gt; 7.500000)"</comment>
   </data>
   <data name="7a1e7afdb2b4cccf64964bc7e5eba9fc4c19f49c391a28cf622a5c9e9afb7f13" xml:space="preserve">
     <value>自动调参：偏航角度 P:{0}，最大加速度:{1}</value>
@@ -5479,6 +5563,10 @@ Windows 用户请从以下网址下载并安装 MinGW 版：https://gstreamer.fr
   <data name="585dc580aa26e335f22c5d400ac69bdfb0dc29d3a9452aae9bb7ca388f4de83f" xml:space="preserve">
     <value>自动调参：偏航（D），提高角速度 D</value>
     <comment>"AutoTune: Yaw(D) Rate D Up"</comment>
+  </data>
+  <data name="771011f25568c8bae14b9a7c497044327b9f07376e7765677bd239ca049c6186" xml:space="preserve">
+    <value>自动调参：偏航（D），提高角速度 D，进度 {0}%</value>
+    <comment>"AutoTune: Yaw(D) Rate D Up {0}%"</comment>
   </data>
   <data name="f828230a35552411f0b1279c41fa6cae1190f5e851e1d6034919e4d412a0f095" xml:space="preserve">
     <value>自动调参：偏航（D），提高角速度前馈</value>
@@ -5576,6 +5664,10 @@ Windows 用户请从以下网址下载并安装 MinGW 版：https://gstreamer.fr
     <value>AutoTune：已恢复原增益</value>
     <comment>"AutoTune: original gains restored"</comment>
   </data>
+  <data name="67b913f3c32a7219e31e943d5aa7a646427b25c5277564757cb0ab50668a582a" xml:space="preserve">
+    <value>自动调参：P={0}，D={1}</value>
+    <comment>"AutoTune: p={0} d={1}"</comment>
+  </data>
   <data name="09f364d40582a27703da4c3c3770341156bcb1bffd9afe9c334ef3aee879a69e" xml:space="preserve">
     <value>自动调参：180 度相位频率={0}，增益={1}</value>
     <comment>"AutoTune: ph180_freq={0} ph180_gain={1}"</comment>
@@ -5607,6 +5699,10 @@ Windows 用户请从以下网址下载并安装 MinGW 版：https://gstreamer.fr
   <data name="6e7ea81c79b6476ce67ea7347f17fba6cac1238eaf47a78eab254e1f08b01827" xml:space="preserve">
     <value>自动调参：角速度 P={0}</value>
     <comment>"AutoTune: rate_p={0}"</comment>
+  </data>
+  <data name="aa8dc7e0e4682df307021e3204d25346aed6b48ebd7dca9cecdfc8a44510d29a" xml:space="preserve">
+    <value>自动调参：成功次数 {0}/4</value>
+    <comment>"AutoTune: success {0}/4"</comment>
   </data>
   <data name="a654002de368b7d2d25313a1e15536e458ab24278ebdd33c9ea654e481bfc0d4" xml:space="preserve">
     <value>自动调参：目标角速度={0} 实际角速度={1} 指令={2}</value>
@@ -7047,6 +7143,10 @@ Windows 用户请从以下网址下载并安装 MinGW 版：https://gstreamer.fr
     <value>CRSFv2：正在请求接收机信息</value>
     <comment>"CRSFv2: requesting RX device info"</comment>
   </data>
+  <data name="b9b3b779a1ac7d42ca935d883e4754386e47971632546f7fbff3e37752e6a1c8" xml:space="preserve">
+    <value>CRSFv3：链路频率 {0}Hz，遥测频率 {1}Hz</value>
+    <comment>"CRSFv3: Link rate {0}Hz, Telemetry rate {1}Hz"</comment>
+  </data>
   <data name="deb47b410a9bcccd0fa6cb83148145462771c33778d90f071ac8728eef62eaab" xml:space="preserve">
     <value>巡航</value>
     <comment>"CRUISE"</comment>
@@ -7511,6 +7611,10 @@ Windows 用户请从以下网址下载并安装 MinGW 版：https://gstreamer.fr
   <data name="28f497bcfabc1ace767de27e057996cd1c4fba00dfbbf884815b9bd4a04e92d0" xml:space="preserve">
     <value>ChibiOS 版本：1ec9f168</value>
     <comment>"ChibiOS: 1ec9f168"</comment>
+  </data>
+  <data name="4fa425ce1ac16a681e9058b34fc7042da40d4c695ca955a073e9708c61696416" xml:space="preserve">
+    <value>ChibiOS 版本：66e5de0d</value>
+    <comment>"ChibiOS: 66e5de0d"</comment>
   </data>
   <data name="1f32a21f6f976cb6ec5600c6f90c3e76686a1ce03a1ac10cc8c6dad4d04c6290" xml:space="preserve">
     <value>ChibiOS 版本：6a85082c</value>
@@ -10665,6 +10769,46 @@ Ctrl+O 从文件加载</value>
     <value>EKF2_MAG_TYPE 无效，正在恢复默认值</value>
     <comment>"EKF2_MAG_TYPE invalid, resetting to default"</comment>
   </data>
+  <data name="dd1259b27e012c9cf9af80f415f8b56e9a5c08f869ac4c7f6af4e5d989fff677" xml:space="preserve">
+    <value>EKF3 IMU0 MAG0 飞行中偏航对准完成</value>
+    <comment>"EKF3 IMU0 MAG0 in-flight yaw alignment complete"</comment>
+  </data>
+  <data name="d90ed1de11705b8ebe4d7157a0d9e860a0e1a303fd801ceb28bdecec8b17cf33" xml:space="preserve">
+    <value>EKF3 IMU0 MAG0 初始偏航对准完成</value>
+    <comment>"EKF3 IMU0 MAG0 initial yaw alignment complete"</comment>
+  </data>
+  <data name="ef443d7892c24142ab15f38bea23a371b965002f5b5f1e16dde4186b79c0808d" xml:space="preserve">
+    <value>EKF3 IMU0 正在使用 GPS</value>
+    <comment>"EKF3 IMU0 is using GPS"</comment>
+  </data>
+  <data name="450b89d708de529e7bb5a11280ca9ea06f92c25dc4392ef58f4b0b11c3228a37" xml:space="preserve">
+    <value>EKF3 IMU0 原点已设置</value>
+    <comment>"EKF3 IMU0 origin set"</comment>
+  </data>
+  <data name="4289769e4d676ffdbb90f92e64977cbf2e72c9d5d153278e27e6b99b9ecfbc75" xml:space="preserve">
+    <value>EKF3 IMU0 倾斜对准完成</value>
+    <comment>"EKF3 IMU0 tilt alignment complete"</comment>
+  </data>
+  <data name="29da7c372fe4ad9032928dd91309df909c987237b9887f48eab5f99c6a9c0668" xml:space="preserve">
+    <value>EKF3 IMU1 MAG0 飞行中偏航对准完成</value>
+    <comment>"EKF3 IMU1 MAG0 in-flight yaw alignment complete"</comment>
+  </data>
+  <data name="061032e44c7a0fe39f01bd654c9591f6c10ef974bd2484783ddd4086a77b72ee" xml:space="preserve">
+    <value>EKF3 IMU1 MAG0 初始偏航对准完成</value>
+    <comment>"EKF3 IMU1 MAG0 initial yaw alignment complete"</comment>
+  </data>
+  <data name="f36fbf56f4f6ac6f03233519f0fcac5ed5d6d62e606e982476fc93d5dd7aed9b" xml:space="preserve">
+    <value>EKF3 IMU1 正在使用 GPS</value>
+    <comment>"EKF3 IMU1 is using GPS"</comment>
+  </data>
+  <data name="03014d1c5e2ed59ecc1185dd296ccb7c0d0700b8d2fcfb2191c63f19a9d36bae" xml:space="preserve">
+    <value>EKF3 IMU1 原点已设置</value>
+    <comment>"EKF3 IMU1 origin set"</comment>
+  </data>
+  <data name="99b3fd07d2d17f801646f1245d64d576496473446758e35f7d7a0198b6d6a914" xml:space="preserve">
+    <value>EKF3 IMU1 倾斜对准完成</value>
+    <comment>"EKF3 IMU1 tilt alignment complete"</comment>
+  </data>
   <data name="dc06da0718245d755d507c745d83ac3e6636fe5bdd65dc13cdf5cfe27003f6ce" xml:space="preserve">
     <value>EKF3 IMU{0} GSF 内存不足</value>
     <comment>"EKF3 IMU{0} GSF: not enough memory"</comment>
@@ -10816,6 +10960,10 @@ Ctrl+O 从文件加载</value>
   <data name="458571e0e768c367153b4f500f5c8ef18e65cc6ab3cc93103122883e4ac7ec9b" xml:space="preserve">
     <value>EKF3 原点已设置</value>
     <comment>"EKF3: origin already set"</comment>
+  </data>
+  <data name="89608460b60a009f8b090cf8da3cf369ea4fb1fd0333cb7b76a14692602cf206" xml:space="preserve">
+    <value>ELRS：RSSI 已恢复正常显示</value>
+    <comment>"ELRS: RSSI now displays normally"</comment>
   </data>
   <data name="d98ee0e5f9399db9381014c9f890f896d3fcb272c2a7a521d0a13aa23085a284" xml:space="preserve">
     <value>错误</value>
@@ -13158,6 +13306,10 @@ Ctrl+O 从文件加载</value>
     <value>飞行模式已恢复为FBWB</value>
     <comment>"Flight mode FBWB restored"</comment>
   </data>
+  <data name="2767c7313215b35dfd795cc9ade8b4e6e2bd7c6e23e39432394bfa3773af363f" xml:space="preserve">
+    <value>飞行模式已恢复为FBWB</value>
+    <comment>"Flight mode FLY_BY_WIRE_B restored"</comment>
+  </data>
   <data name="5f0743d0dac5e802d1ea6a67795125c436a5684da73c42cb32b0023d48d89a11" xml:space="preserve">
     <value>飞行模式已恢复为引导</value>
     <comment>"Flight mode Guided restored"</comment>
@@ -13173,6 +13325,10 @@ Ctrl+O 从文件加载</value>
   <data name="9384ed1c45cc72a137faab04e6c25d5e6c86918d2e5eb73ccf22009239368c26" xml:space="preserve">
     <value>飞行模式已恢复为盘旋后垂直着陆</value>
     <comment>"Flight mode Loiter to QLand restored"</comment>
+  </data>
+  <data name="99a6073879b48f7bd4dfc970baed299e35951ce5562b599a928b9b24b77c99a0" xml:space="preserve">
+    <value>飞行模式已恢复为手动</value>
+    <comment>"Flight mode MANUAL restored"</comment>
   </data>
   <data name="ba749b33037f190c8e9f264cecf809d0b9bb1891a18526c437cf70a0b8110499" xml:space="preserve">
     <value>飞行模式已恢复为手动</value>
@@ -13645,6 +13801,10 @@ Ctrl+O 从文件加载</value>
   <data name="a831dbcc841382b5385ff04c7b9736df626a07b098bd6a8ea7e632e35376b88c" xml:space="preserve">
     <value>机架：四旋翼（X 形）</value>
     <comment>"Frame: QUAD/X"</comment>
+  </data>
+  <data name="f125495d2f76bdd269542b316b25195e8590526770e25443dd08c563f710d1c4" xml:space="preserve">
+    <value>机架：四旋翼（X_REV）</value>
+    <comment>"Frame: QUAD/X_REV"</comment>
   </data>
   <data name="a3fe4dd2ad6c8d9ea3379382c2bb2d7e29877801ec700aca8d4360c3913ce6f5" xml:space="preserve">
     <value>机架：三推进器简易 ROV</value>
@@ -14294,6 +14454,10 @@ Ctrl+O 从文件加载</value>
     <value>GPS {0}：VALSET 返回 NACK，改为逐键设置</value>
     <comment>"GPS {0}: VALSET NACK, falling back to single key setting"</comment>
   </data>
+  <data name="dd38eb87af08b09c76800e42cf534ca8bf07c630e95ea267fa7833e3c90759e4" xml:space="preserve">
+    <value>GPS {0}：检测到 DroneCAN1-{1}</value>
+    <comment>"GPS {0}: detected DroneCAN1-{1}"</comment>
+  </data>
   <data name="017f55c4a5bc5d6213150884129ee29f8e0553c4a676374ce34cc3a35c1d0aef" xml:space="preserve">
     <value>GPS {0}：检测到 u-blox，波特率 230400</value>
     <comment>"GPS {0}: detected as u-blox at 230400 baud"</comment>
@@ -14309,6 +14473,10 @@ Ctrl+O 从文件加载</value>
   <data name="4edad18b74553069869abb99ca481f7671ea56bc85f93f8e11fb6af4f9f8d5b1" xml:space="preserve">
     <value>GPS {0}：已指定为 DroneCAN1-{1}</value>
     <comment>"GPS {0}: specified as DroneCAN1-{1}"</comment>
+  </data>
+  <data name="78ff48d9e442db6af8b8eac83c3fe09eac7db0732db1fae6b1809c6b634358b8" xml:space="preserve">
+    <value>GPS {0}：已指定为 UAVCAN1-{1}</value>
+    <comment>"GPS {0}: specified as UAVCAN1-{1}"</comment>
   </data>
   <data name="03c271b041f550fd83f88eaaebaaecb96650064cfb10ae69e3fecf12e1d3d120" xml:space="preserve">
     <value>GPS {0}：u-blox F9配置未完成（0x{1}）</value>
@@ -17076,6 +17244,14 @@ Ctrl+O 从文件加载</value>
     <value>IMU0：已启用快速采样，频率 {0}kHz/{1}kHz</value>
     <comment>"IMU0: fast sampling enabled {0}kHz/{1}kHz"</comment>
   </data>
+  <data name="c8e41b66198b70533aee958164ba8e36669d30c1bafb349eb510527c9fb6d019" xml:space="preserve">
+    <value>IMU0：快速采样，频率 {0}kHz/{1}kHz</value>
+    <comment>"IMU0: fast sampling {0}kHz/{1}kHz"</comment>
+  </data>
+  <data name="8ef1851c163db15e7142edd4b2b015ac88953e5d7395f1a1871be87de850226f" xml:space="preserve">
+    <value>IMU0：普通采样，频率 {0}kHz/{1}kHz</value>
+    <comment>"IMU0: normal sampling {0}kHz/{1}kHz"</comment>
+  </data>
   <data name="ea754e999f1616253efa8a1b584bfccddb789f4842a3bbdb4731496b238d485e" xml:space="preserve">
     <value>IMU1 温度</value>
     <comment>"IMU1 Temperature"</comment>
@@ -17083,6 +17259,10 @@ Ctrl+O 从文件加载</value>
   <data name="5b6536dc11ac30efa2b4f4e0832187e6809263e6aba37c226f0e713948df83ff" xml:space="preserve">
     <value>IMU1：高速采样 2.0kHz/2.0kHz</value>
     <comment>"IMU1: fast sampling 2.0kHz/2.0kHz"</comment>
+  </data>
+  <data name="a4dc5e4d3d71d9a863a20b4c65c83a77b337932d4289838f9ba36f79281349cf" xml:space="preserve">
+    <value>IMU1：已启用快速采样，频率 {0}kHz</value>
+    <comment>"IMU1: fast sampling enabled {0}kHz"</comment>
   </data>
   <data name="917b3af869ab2909ead42e5c3cae8b771eebffe79e2e52fca9b9604f4e1cf094" xml:space="preserve">
     <value>IMU1：已启用快速采样，频率 {0}kHz/{1}kHz</value>
@@ -26939,6 +27119,14 @@ Ctrl+O 从文件加载</value>
     <value>标准 PWM</value>
     <comment>"MOT_PWM_TYPE: Normal"</comment>
   </data>
+  <data name="a451bea6d3a0be82bfdff5c781530902c0e3a3183a66f966f256240bb96461ab" xml:space="preserve">
+    <value>MS4525[0]：在总线 0 上检测到设备，地址 0x28</value>
+    <comment>"MS4525[0]: Found bus 0 addr 0x28"</comment>
+  </data>
+  <data name="b2c718af1f571c55e4ca8ece268e16114e5a7434919f157575197cca416caf69" xml:space="preserve">
+    <value>MS4525[0]：在总线 1 上检测到设备，地址 0x28</value>
+    <comment>"MS4525[0]: Found bus 1 addr 0x28"</comment>
+  </data>
   <data name="b82b885e8250e8b5bbb01f7aaebaaeee31115889a62a6ad77266947be53e69e0" xml:space="preserve">
     <value>MS4525[0]：未检测到传感器</value>
     <comment>"MS4525[0]: no sensor found"</comment>
@@ -29568,6 +29756,10 @@ Ctrl+O 从文件加载</value>
   <data name="234bf4d4e0c6297711dbf20dda0a64bc88e2519ebd88b74a9af763855690b765" xml:space="preserve">
     <value>正在进行围栏恢复，拒绝切换为自动模式</value>
     <comment>"Mode change to AUTO denied, in fence recovery"</comment>
+  </data>
+  <data name="97b2b32d2ec15b1d01a13660a46ff4108209f92ab501ed535c17a17e4d46f8f6" xml:space="preserve">
+    <value>切换为自动模式失败：初始化失败</value>
+    <comment>"Mode change to AUTO failed: init failed"</comment>
   </data>
   <data name="98ab94285edf3b1558f3ded1c58acce084104b30009bc905d84e1e4c605bb309" xml:space="preserve">
     <value>切换为自动模式失败：初始化失败</value>
@@ -35433,6 +35625,10 @@ VLAN 标记</value>
     <value>解锁前：检查磁场：Z 差值 {0} &gt; {1}</value>
     <comment>"PreArm: Check mag field (z diff:{0}&gt;{1})"</comment>
   </data>
+  <data name="896270048d46d0c859c4dc8bef9327ab2860dc6b7353adee534cfb882b8d9762" xml:space="preserve">
+    <value>解锁前：检查磁场读数 {0}，最大值 875，最小值 185</value>
+    <comment>"PreArm: Check mag field: {0}, max 875, min 185"</comment>
+  </data>
   <data name="ff00e9b987bd543ccb54ab448228dfd893c491cc9d4909b53de3183daf24a870" xml:space="preserve">
     <value>解锁前：检查磁场读数 {0}，最大值 {1}，最小值 {2}</value>
     <comment>"PreArm: Check mag field: {0}, max {1}, min {2}"</comment>
@@ -38501,6 +38697,10 @@ VLAN 标记</value>
     <value>遥控短时失效保护：已切换为ADS-B 避让</value>
     <comment>"RC Short Failsafe: switched to Avoid ADSB"</comment>
   </data>
+  <data name="458368292cae3038321c7757ec2897165bbbfb6172fabbc35a1b9b1399c23cbd" xml:space="preserve">
+    <value>遥控短时失效保护：已切换为绕圈</value>
+    <comment>"RC Short Failsafe: switched to CIRCLE"</comment>
+  </data>
   <data name="439e52f517211b998f1d93a5186143ada1fb090ed5669c0299c20c83cb9146a3" xml:space="preserve">
     <value>遥控短时失效保护：已切换为绕圈</value>
     <comment>"RC Short Failsafe: switched to Circle"</comment>
@@ -38733,6 +38933,10 @@ VLAN 标记</value>
     <value>遥控输入：正在解码 PPM（脉冲）</value>
     <comment>"RCInput: decoding PPM (Pulses)"</comment>
   </data>
+  <data name="3f43bcf7cc1b301ac9efa5076d70841d104e5de82b32f5f084b57b9bfb430d37" xml:space="preserve">
+    <value>遥控输入：正在解码 PPM（2）</value>
+    <comment>"RCInput: decoding PPM(2)"</comment>
+  </data>
   <data name="0db3dd12fcb2c4cb9f05f40258b4ba9b28fe680e48239cf7579d3b03d6714828" xml:space="preserve">
     <value>遥控输入：正在解码 SBUS（串口字节）</value>
     <comment>"RCInput: decoding SBUS (Bytes)"</comment>
@@ -38740,6 +38944,14 @@ VLAN 标记</value>
   <data name="38c0ba19c648304e806c72e401e91020a72588f7aaf3fd405239627fa798ccf5" xml:space="preserve">
     <value>遥控输入：正在解码 SBUS（脉冲）</value>
     <comment>"RCInput: decoding SBUS (Pulses)"</comment>
+  </data>
+  <data name="71781a946a84d9e7582515a42a8e455db97698b548090ace56109eb1f00b28a3" xml:space="preserve">
+    <value>遥控输入：正在解码 SBUS（1）</value>
+    <comment>"RCInput: decoding SBUS(1)"</comment>
+  </data>
+  <data name="cefb2e5d8c581e67c809aeeb347bdf9b2a2c7649506ef6549e6003872730798b" xml:space="preserve">
+    <value>遥控输入：正在解码 SBUS（2）</value>
+    <comment>"RCInput: decoding SBUS(2)"</comment>
   </data>
   <data name="0111da77035f49d607ef1b401771c8c42530915354b9a71809299b5654ebb649" xml:space="preserve">
     <value>遥控输入：正在解码 SRXL（串口字节）</value>
@@ -38777,9 +38989,25 @@ VLAN 标记</value>
     <value>遥控输入：正在解码 UDP（脉冲）</value>
     <comment>"RCInput: decoding UDP (Pulses)"</comment>
   </data>
+  <data name="445d375fe83293645855e0002dae16154a045523aec104c388dc7fef5747ea9a" xml:space="preserve">
+    <value>遥控输出：通道 1-4 使用 DS300，通道 5-6 使用 PWM</value>
+    <comment>"RCOut: DS300:1-4 PWM:5-6"</comment>
+  </data>
+  <data name="1282fce4f018902848042fb76b135c3acd1b68ef379fa6efd0a27f2b7014a772" xml:space="preserve">
+    <value>遥控输出：通道 1-4 使用 DS600，通道 5-8 使用 PWM</value>
+    <comment>"RCOut: DS600:1-4 PWM:5-8"</comment>
+  </data>
+  <data name="265580f963ed97863fa2c68e454479397e596d3f5101c13067cbcc33082f92d9" xml:space="preserve">
+    <value>遥控输出：正在初始化</value>
+    <comment>"RCOut: Initialising"</comment>
+  </data>
   <data name="746f02c98f5462fb859063758146e54b7dcd66e1ac95b258753680d19f659eab" xml:space="preserve">
     <value>遥控输出：通道 1-10 使用 PWM</value>
     <comment>"RCOut: PWM:1-10"</comment>
+  </data>
+  <data name="402f9242b368fbac2ce78954b95b09b9b1bebab79b54229a8302f0d0d626ec55" xml:space="preserve">
+    <value>遥控输出：通道 1-10 使用 PWM，通道 12-13 使用 PWM</value>
+    <comment>"RCOut: PWM:1-10 PWM:12-13"</comment>
   </data>
   <data name="12413a808f7608e60e4453fecca3f6ca2bc110c6511b6a4d152e73737cde93ae" xml:space="preserve">
     <value>遥控输出：通道 1-12 使用 PWM</value>
@@ -38792,6 +39020,14 @@ VLAN 标记</value>
   <data name="99e5304229fafa0fe2500f0e2115a5f33f27eea544d65253c69e8da0c8aaa4c5" xml:space="preserve">
     <value>遥控输出：通道 1-14 使用 PWM</value>
     <comment>"RCOut: PWM:1-14"</comment>
+  </data>
+  <data name="4788ccbe8bf612b7b08a458e8401c7315d4968c0070d923c2aefef84216a7e39" xml:space="preserve">
+    <value>遥控输出：通道 1-16 使用 PWM</value>
+    <comment>"RCOut: PWM:1-16"</comment>
+  </data>
+  <data name="350be31822a0a34cf5392d971d2aadd8209bd4192c01c64c283cf64f2b6951fa" xml:space="preserve">
+    <value>遥控输出：通道 1-4 使用 PWM，通道 5-8 使用 DS1200，通道 9-12 使用 PWM</value>
+    <comment>"RCOut: PWM:1-4 DS1200:5-8 PWM:9-12"</comment>
   </data>
   <data name="80a5fa967ca6b9c737c935b52971b5790ee336f149c6ef780e36f696febfe30a" xml:space="preserve">
     <value>遥控输出：通道 1-4、9-14 使用 PWM</value>
@@ -38828,6 +39064,10 @@ VLAN 标记</value>
   <data name="ecdc32c3f12f89ac55f056807e02a8b797344d1847e271fec81dc1e702f93a8b" xml:space="preserve">
     <value>遥控通道 {0}：相机触发开关在低位</value>
     <comment>"RC{0}: CameraTrigger LOW"</comment>
+  </data>
+  <data name="577abb5b2c1c15bf092841b3cbf81d92b4c45420d1d40284963e04ee7ef4deff" xml:space="preserve">
+    <value>RC{0}：罗盘学习开关处于低位</value>
+    <comment>"RC{0}: CompassLearn LOW"</comment>
   </data>
   <data name="87e7a3a21c8180462d139526cf5b26700f113487f9dd316d47b9f2e0a8c47344" xml:space="preserve">
     <value>拒绝任务项：对端 ID 不匹配</value>
@@ -46888,6 +47128,14 @@ Acc：当前测定位置的精度
   <data name="451d4f7f47e43460e615503eb77f9971366b9712604a31ea1714455e78d9a015" xml:space="preserve">
     <value>只能在 AUTO 模式下执行 VTOL 转换</value>
     <comment>"VTOL transition only in AUTO"</comment>
+  </data>
+  <data name="a170bfab0b408a2f063ca17898ca719357222d1989added5ba2625104faf5c1b" xml:space="preserve">
+    <value>图传发射机：R8 频道，5917MHz，功率 25mW</value>
+    <comment>"VTX: R8 5917MHz, PWR: 25mW"</comment>
+  </data>
+  <data name="1db89f473123d4523848081727a101820369c0039d237661c6ce759bd212a01f" xml:space="preserve">
+    <value>图传发射机：R8 频道，5917MHz，功率 600mW</value>
+    <comment>"VTX: R8 5917MHz, PWR: 600mW"</comment>
   </data>
   <data name="8e37953d23daca5ff01b8282c33f4e0a2152f1d1885f94c06418617e3ee1d24e" xml:space="preserve">
     <value>数值</value>

@@ -32,6 +32,52 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void LegacyAutoTuneUsesExactWireHashAndIsDisplayOnly()
+        {
+            const string hash = "cb570c0\0";
+            const uint version = 0x03060cff;
+            const string display = "TranslateDisplay";
+            const string message = "AutoTune: p=0.148837 d=0.003600";
+            Assert.AreEqual("自动调参：P=0.148837，D=0.003600",
+                Translate(Vehicle.QUADROTOR, version, hash, Severity.INFO, message, entryPoint: display));
+            Assert.IsNull(Translate(Vehicle.QUADROTOR, version, hash, Severity.INFO, message));
+            Assert.IsNull(Translate(Vehicle.QUADROTOR, version, "cb570c01", Severity.INFO, message, entryPoint: display));
+            Assert.IsNull(Translate(Vehicle.QUADROTOR, version, "cb570c0", Severity.INFO, message, entryPoint: display));
+            Assert.IsNull(Translate(Vehicle.QUADROTOR, 0x03060dff, hash, Severity.INFO, message, entryPoint: display));
+            Assert.IsNull(Translate(Vehicle.QUADROTOR, version, hash, Severity.INFO, message + "0", entryPoint: display));
+        }
+
+        [TestMethod]
+        public void CopterBetaAlertUsesTheVersionTypeSentByTheVehicle()
+        {
+            const uint beta = 0x04040080;
+            const string hash = "07f11531";
+            const string message = "failed to initialize MAVFTP";
+            Assert.AreEqual("MAVFTP 初始化失败",
+                Translate(Vehicle.QUADROTOR, beta, hash, Severity.WARNING, message));
+            Assert.IsNull(Translate(Vehicle.QUADROTOR, 0x04040082, hash, Severity.WARNING, message));
+            Assert.IsNull(Translate(Vehicle.QUADROTOR, 0x040400ff, hash, Severity.WARNING, message));
+            Assert.IsNull(Translate(Vehicle.QUADROTOR, beta, hash, Severity.INFO, message));
+        }
+
+        [TestMethod]
+        public void PlaneShortFailsafeKeepsVersionSeverityAndCompleteText()
+        {
+            const uint version = 0x040602ff;
+            const string hash = "1ebd4d99";
+            const string message = "RC Short Failsafe: switched to CIRCLE";
+            Assert.AreEqual("遥控短时失效保护：已切换为绕圈",
+                Translate(Vehicle.FIXED_WING, version, hash, Severity.WARNING, message));
+            Assert.IsNull(Translate(Vehicle.FIXED_WING, version, hash, Severity.INFO, message));
+            Assert.IsNull(Translate(Vehicle.FIXED_WING, version, hash, Severity.WARNING, message, "en-US"));
+            Assert.IsNull(Translate(Vehicle.FIXED_WING, version, "00000000", Severity.WARNING, message));
+            Assert.IsNull(Translate(Vehicle.FIXED_WING, version, hash, Severity.WARNING, message + "!"));
+            Assert.IsNull(Translate(Vehicle.FIXED_WING, version, hash, Severity.WARNING, message.Substring(0, message.Length - 1)));
+            Assert.IsNull(Translate(Vehicle.QUADROTOR, version, hash, Severity.WARNING, message));
+            Assert.IsNull(Translate(Vehicle.FIXED_WING, version, hash, Severity.WARNING, message, autopilot: Autopilot.PX4));
+        }
+
+        [TestMethod]
         public void ArduPilotCatalogUsesVerifiedBuildsAcrossSixFamilies()
         {
             const uint latest = 0x040703ff;
