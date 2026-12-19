@@ -17,6 +17,44 @@ namespace MissionPlannerTests.Utilities
     [TestClass]
     public class ParameterFilterTests
     {
+        [TestMethod]
+        public void Px4DocumentReferencesRequireExactMetadataAndKeepShortNamesSeparate()
+        {
+            var find = typeof(ParameterMetaDataRepositoryPX4).GetMethod("FindReference",
+                BindingFlags.NonPublic | BindingFlags.Static);
+            Assert.IsNotNull(find);
+            const string row = "<parameter default='1000.0' name='RC1_MIN' type='FLOAT'>" +
+                "<short_desc>RC Channel 1 Minimum</short_desc><long_desc>Minimum value for RC channel 1</long_desc>" +
+                "<min>800.0</min><max>1500.0</max><unit>us</unit></parameter>";
+            string Lookup(string record, string group = "Radio Calibration", string name = "RC1_MIN",
+                MAVLink.MAV_PARAM_TYPE type = MAVLink.MAV_PARAM_TYPE.REAL32)
+            {
+                var source = System.Xml.Linq.XDocument.Parse("<parameters><group name='" + group + "'>" +
+                    record + "</group></parameters>");
+                return (string)find.Invoke(null, new object[] {source, name, type});
+            }
+            var text = Lookup(row);
+            StringAssert.StartsWith(text, "Minimum value for RC channel 1\n\n");
+            StringAssert.Contains(text, "未核实当前固件");
+            StringAssert.Contains(text, "遥控通道 1 的最小值");
+            Assert.IsNull(Lookup(row + row));
+            Assert.IsNull(Lookup(row + row.Replace("RC1_MIN", "rc1_min")));
+            Assert.IsNull(Lookup(row, "Other"));
+            Assert.IsNull(Lookup(row, name: "rc1_min"));
+            Assert.IsNull(Lookup(row, type: MAVLink.MAV_PARAM_TYPE.INT32));
+            Assert.IsNull(Lookup(row.Replace("Minimum value", "Maximum value")));
+            Assert.IsNull(Lookup(row.Replace(">us<", ">ms<")));
+            Assert.IsNull(Lookup(row.Replace("800.0", "800.1")));
+            Assert.IsNull(Lookup(row.Replace("</parameter>", "<values><value code='0'>Off</value></values></parameter>")));
+            const string shortRow = "<parameter default='0' name='CAL_ACC0_ID' type='INT32'>" +
+                "<short_desc>ID of the Accelerometer that the calibration is for</short_desc></parameter>";
+            var title = Lookup(shortRow, "Sensor Calibration", "CAL_ACC0_ID", MAVLink.MAV_PARAM_TYPE.INT32);
+            StringAssert.Contains(title, "短名称参考");
+            StringAssert.Contains(title, "加速度计");
+            Assert.IsNull(Lookup(shortRow.Replace("</parameter>", "<long_desc>Added</long_desc></parameter>"),
+                "Sensor Calibration", "CAL_ACC0_ID", MAVLink.MAV_PARAM_TYPE.INT32));
+        }
+
         private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
 
         private static T Field<T>(object view, string name)
