@@ -319,7 +319,10 @@ namespace MissionPlannerTests.Controls
                     host.Show();
                     var type = typeof(ConfigArducopter);
                     var warning = (Label)type.GetField("lblUnitWarning", fields).GetValue(view);
-                    var content = (Panel)type.GetField("tuningContent", fields).GetValue(view);
+                    var content = (UserControl)type.GetField("tuningContent", fields).GetValue(view);
+                    // TuningLayout scrolls only the group columns, leaving the action bar and warning fixed.
+                    var body = content.Controls.OfType<GroupColumnsPanel>().Single();
+                    Assert.IsTrue(body.AutoScroll);
 
                     warning.Text = "4.7 版本变更：ATC_ACCEL_R_MAX → ATC_ACC_R_MAX：单位由 cm/s/s 改为 m/s/s";
                     warning.Visible = true;
@@ -328,8 +331,9 @@ namespace MissionPlannerTests.Controls
                     Assert.IsTrue(view.ClientRectangle.Contains(bounds));
                     Assert.IsTrue(content.Bottom <= bounds.Top);
 
-                    content.AutoScrollPosition = new Point(100, 180);
-                    Assert.IsTrue(content.AutoScrollPosition.Y < 0);
+                    body.AutoScrollPosition = new Point(100, 180);
+                    Assert.IsTrue(body.AutoScrollPosition.Y < 0);
+                    Assert.IsTrue(warning.Visible);
                     Assert.AreEqual(bounds, warning.Bounds);
 
                     host.ClientSize = new Size(420, 300);

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Drawing;
 using System.Drawing.Imaging;
@@ -21,6 +21,31 @@ internal static class NativeModeProbe
     private static object Get(object target, string name) { return target.GetType().GetProperty(name, Instance).GetValue(target, null); }
     private static void Set(object target, string name, object value) { target.GetType().GetProperty(name, Instance).SetValue(target, value, null); }
     private static object Call(object target, string name, params object[] args) { return target.GetType().GetMethod(name, Instance).Invoke(target, args); }
+    private static void RejectRequest(object sender, object request)
+    {
+        // Download.getFilefromNetAsync invokes RequestModification before SendAsync.
+        throw new InvalidOperationException("No network requests in the offline mode test.");
+    }
+
+    private static void PrepareOfflineModes(Assembly utilities, string root, string output)
+    {
+        var settings = utilities.GetType("MissionPlanner.Utilities.Settings", true);
+        settings.GetField("CustomUserDataDirectory").SetValue(null, Path.Combine(output, "isolated-user-data"));
+        // On Windows GetDataDirectory uses CommonApplicationData independently of CustomUserDataDirectory.
+        // A unique name avoids loading or refreshing a user's shared PDEF cache.
+        settings.GetProperty("AppConfigName").SetValue(null, "ModeProbe-" + Guid.NewGuid().ToString("N"), null);
+        settings.GetProperty("PreviousAppConfigNames").SetValue(null, new string[0], null);
+        var user = (string)settings.GetMethod("GetUserDataDirectory").Invoke(null, null);
+        Directory.CreateDirectory(user);
+        File.Copy(Path.Combine(root, "ParameterMetaDataBackup.xml"), Path.Combine(user, "ParameterMetaData.xml"));
+
+        // Register before the first mode lookup initializes the PDEF repository. Only this probe
+        // process is affected. The real repository falls back to the exact product's bundled XML.
+        var hook = utilities.GetType("MissionPlanner.Utilities.Download", true).GetEvent("RequestModification");
+        var block = typeof(NativeModeProbe).GetMethod("RejectRequest", BindingFlags.Static | BindingFlags.NonPublic);
+        hook.AddEventHandler(null, Delegate.CreateDelegate(hook.EventHandlerType, block));
+    }
+
     private static void Inside(RectangleF outer, RectangleF inner)
     {
         Check(inner.Left >= outer.Left - 0.01 && inner.Right <= outer.Right + 0.01 &&
@@ -115,8 +140,7 @@ internal static class NativeModeProbe
             bool enhanced = args[2] == "zh-CN";
             Application.EnableVisualStyles();
             var utilities = Assembly.LoadFrom(Path.Combine(root, "MissionPlanner.Utilities.dll"));
-            utilities.GetType("MissionPlanner.Utilities.Settings", true).GetField("CustomUserDataDirectory")
-                .SetValue(null, Path.Combine(output, "isolated-user-data"));
+            PrepareOfflineModes(utilities, root, output);
             var app = Assembly.LoadFrom(Path.Combine(root, "MissionPlanner.exe"));
             var controls = Assembly.LoadFrom(Path.Combine(root, "MissionPlanner.Controls.dll"));
             var displayType = utilities.GetType("MissionPlanner.Utilities.FlightModeDisplay", true);
@@ -131,6 +155,7 @@ internal static class NativeModeProbe
             {
                 var modes = (IEnumerable)modeList.Invoke(null, new[] { Enum.Parse(firmwareType, firmware) });
                 Check(modes != null, "Firmware mode list unavailable: " + firmware);
+                Check(modes.Cast<object>().Any(), "Firmware mode list empty: " + firmware);
                 foreach (object pair in modes)
                 {
                     int key = (int)Get(pair, "Key"); string raw = (string)Get(pair, "Value");
@@ -215,7 +240,7 @@ internal static class NativeModeProbe
                 foreach (int width in new[] { 520, 800, 1420 })
                 {
                     form.ClientSize = new Size(width, 200); menu.PerformLayout();
-                    Call(host, "UpdateModeDisplay", "Loiter To QLAND");
+                    Call(host, "UpdateModeDisplay", "Loiter To QLAND", "Loiter To QLAND");
                     Call(host, "AdjustWidthToAvailableSpace");
                     int other = menu.Items.Cast<ToolStripItem>().Where(i => i != host && i.Available)
                         .Sum(i => i.Width + i.Margin.Horizontal);
