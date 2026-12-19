@@ -1,6 +1,6 @@
 # TitanPlanner-zh-CN
 
-**飞控消息** · `l10n/41-messages`　长期维护消息列表附译、来源匹配与离线回放。进度见 [#41](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/41)。
+**飞控消息** · `l10n/41-messages`　长期维护消息列表附译、来源匹配与离线回放。进度见 [#41](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/41)。 本轮状态消息、事件目录及回放的验收结果见[上游优先分支](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/tree/integration/upstream-first)。
 
 在 [Windows 发布页](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases)选择 MSI 安装，或完整解压 ZIP 后运行 `MissionPlanner.exe`。在设置中选择「中文(简体)2」启用增强汉化，选择「中文(简体)」使用原版简中，保存后重启。
 
