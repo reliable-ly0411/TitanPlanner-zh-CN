@@ -110,6 +110,10 @@
     <value>（在地面）</value>
     <comment>" (On Ground)"</comment>
   </data>
+  <data name="c534f9160694d954553a98659ba11b8766c185ad8deb7600459395cadaae88ba" xml:space="preserve">
+    <value>（已下载 {0}/{1} 份）</value>
+    <comment>" ({0} of {1} downloaded)"</comment>
+  </data>
   <data name="490bd6f9d5c7fa87b50e27434afa780d395045d7ffdeaffaa7ccb234cb803029" xml:space="preserve">
     <value> - 运行 </value>
     <comment>" - Run "</comment>
@@ -6757,6 +6761,10 @@
     <value>通道</value>
     <comment>"Channel"</comment>
   </data>
+  <data name="1f3ef6555b07273ebc4e4b0d2c54bf2502c40d22a60be9e45dba3448ea0a54ec" xml:space="preserve">
+    <value>检查日志中的常见问题。</value>
+    <comment>"Check a log for common problems"</comment>
+  </data>
   <data name="a3440b69c4eee0e6989fd1114de1883ee8dbf414ea659c63e1b7dfde4f490c98" xml:space="preserve">
     <value>请检查罗盘</value>
     <comment>"Check compass"</comment>
@@ -7514,6 +7522,18 @@
     <value>连接后可查看飞行器的传感器状态。</value>
     <comment>"Connect to see the vehicle's sensors."</comment>
   </data>
+  <data name="fc54f1010083af0d12c1ffc8b6035d8fe8efad806b1fe5a75ce374a235bf1cd0" xml:space="preserve">
+    <value>请先连接飞行器，再下载机载日志。</value>
+    <comment>"Connect to the vehicle to download its logs."</comment>
+  </data>
+  <data name="2fc2546a9df6dd82e22d8d39a80b90d5c07a2beec242f5e39f8f5a1ccfd52fcb" xml:space="preserve">
+    <value>请先连接飞行器，再清除机载日志。</value>
+    <comment>"Connect to the vehicle to erase its logs."</comment>
+  </data>
+  <data name="0f5afceece713e194ef57cb379982749ee01b17dd75e873d94840fd401c5f398" xml:space="preserve">
+    <value>连接飞行器后，点击“刷新”查看机载日志列表。</value>
+    <comment>"Connect to the vehicle, then press Refresh to list its logs."</comment>
+  </data>
   <data name="d403c686f6a1048014bdd230f59963271b0123ea48245754fc9f264b962a2182" xml:space="preserve">
     <value>正在连接</value>
     <comment>"Connecting"</comment>
@@ -7591,6 +7611,10 @@ Ctrl+O 从文件加载</value>
     <value>收敛</value>
     <comment>"Convergance"</comment>
   </data>
+  <data name="99a45d10cfb136e134860fdcc17512330d94155c9824888466d5d05f7b55da09" xml:space="preserve">
+    <value>将 .bin 日志转换为 .log 文本文件，保存到原目录。</value>
+    <comment>"Convert .bin logs to text .log files beside them"</comment>
+  </data>
   <data name="a7013f79f261581bfb955e6f71954f8998d090b107ce369dfae32b869a08d81b" xml:space="preserve">
     <value>将 .shp 文件转换为多边形文件</value>
     <comment>"Convert a .shp file to a polygon file"</comment>
@@ -7606,6 +7630,10 @@ Ctrl+O 从文件加载</value>
   <data name="47f437c96dad4c620cf1554d8691bdc23374087625208e90cbb612df6432fbe8" xml:space="preserve">
     <value>将日志文件转换为 KML 格式。</value>
     <comment>"Convert a log file to KML format."</comment>
+  </data>
+  <data name="eedca1b124a6270e0ea450e33e37a6c1a11a7547d778a0f7e1eeeac3cfffd594" xml:space="preserve">
+    <value>将日志转换为 MATLAB 文件。</value>
+    <comment>"Convert a log to a MATLAB file"</comment>
   </data>
   <data name="117c132e939b9f65266d1c74695d1bb0d37fc7cfc208743a8eba33f725c370b1" xml:space="preserve">
     <value>坐标系</value>
@@ -7925,6 +7953,30 @@ Ctrl+O 从文件加载</value>
   <data name="f38df760de993d66813c668c0b217a9da923e4c27264650e68646c534bd0a55f" xml:space="preserve">
     <value>无法联系 </value>
     <comment>"Couldn't contact "</comment>
+  </data>
+  <data name="97760b31b8f02ac89f595ed6a84824d9af8f121f25c2382134736fbbf3458f2f" xml:space="preserve">
+    <value>无法下载日志 {0}：{1}</value>
+    <comment>"Couldn't download log {0}: {1}"</comment>
+  </data>
+  <data name="bf89103a390b56a5ca636707ac9aab1eaf6b24c2b3a777f55071bd77899169ef" xml:space="preserve">
+    <value>无法清除日志：{0}</value>
+    <comment>"Couldn't erase the logs: {0}"</comment>
+  </data>
+  <data name="d4e456cb5094ad6849d1c8be9b1aa2e7c64b0952b32da519ce4d4d1ffbddad33" xml:space="preserve">
+    <value>无法获取日志列表：{0}</value>
+    <comment>"Couldn't get the list of logs: {0}"</comment>
+  </data>
+  <data name="76bc0b5dd2dc65670df690b408010e3fea166e53453c4cd7d7be341d73fbdd91" xml:space="preserve">
+    <value>无法扫描日志文件夹：{0}</value>
+    <comment>"Couldn't look through the log folder: {0}"</comment>
+  </data>
+  <data name="7daf93bb39744fd80670543f0e31cba5de921dad4eb66e09f5c67aabda238e64" xml:space="preserve">
+    <value>无法从 {0} 生成 KML 文件：{1}</value>
+    <comment>"Couldn't make a KML of {0}: {1}"</comment>
+  </data>
+  <data name="b6e64d4b9f95fbee06a38dd5e1cbcd1e1b4edbdcfe37b9fc184d34ee2e32acf5" xml:space="preserve">
+    <value>无法创建日志文件夹 {0}：{1}</value>
+    <comment>"Couldn't make the log folder {0}: {1}"</comment>
   </data>
   <data name="813c3318f9a1d31a3ebf7e359d3dd46c1e1f7bb8aa1640a8c244e9a78729f212" xml:space="preserve">
     <value>国家：</value>
@@ -8618,6 +8670,18 @@ Ctrl+O 从文件加载</value>
     <value>测试电机前请解除硬件安全开关。</value>
     <comment>"Disarm hardware safety switch before testing motors."</comment>
   </data>
+  <data name="e5a12958f68e448c7d5c62fae8ba861b6e22fb7d584bb4a937f9ed2a006d29b9" xml:space="preserve">
+    <value>请先锁定飞行器，再下载机载日志。</value>
+    <comment>"Disarm the vehicle to download its logs."</comment>
+  </data>
+  <data name="59abf6c352bf12429c9ca58f25ebe5605b1e19985c42c8086b3db7bf1f057c8b" xml:space="preserve">
+    <value>请先锁定飞行器，再清除机载日志。</value>
+    <comment>"Disarm the vehicle to erase its logs."</comment>
+  </data>
+  <data name="17522a37dc99aa771cca9c1290a89549cc6e8665f8bc79b336fbd4eae8bd7d43" xml:space="preserve">
+    <value>请先锁定飞行器，再查看机载日志列表。</value>
+    <comment>"Disarm the vehicle to list its logs."</comment>
+  </data>
   <data name="eaab0f3467db37a1d54ea82e2a05d2e20d1a7eb2d4c5ac9c8f15122431ef2289" xml:space="preserve">
     <value>请先锁定，再进行校准</value>
     <comment>"Disarm to allow calibration"</comment>
@@ -9010,6 +9074,10 @@ Ctrl+O 从文件加载</value>
     <value>双击飞向此处</value>
     <comment>"Double-click Fly to Here"</comment>
   </data>
+  <data name="7443edd38f96de4939617fa86bfca3e9e78fabf0fdba26f2e441e4ec94ec05bd" xml:space="preserve">
+    <value>双击日志即可回放。</value>
+    <comment>"Double-click a log to play it."</comment>
+  </data>
   <data name="df02060baa7119ca05ffc2efd1c13dabe9e174f42e7310ed2214f8c64ec634ac" xml:space="preserve">
     <value>双击前往该位置</value>
     <comment>"Double-click to go there"</comment>
@@ -9029,6 +9097,10 @@ Ctrl+O 从文件加载</value>
   <data name="0c11dcab477e71b4ef79373db75830248c2e0b48facfa49401b4bea93f9383ef" xml:space="preserve">
     <value>通过 MAVFTP 下载 @SYS/threads.txt</value>
     <comment>"Download @SYS/threads.txt by MAVFTP"</comment>
+  </data>
+  <data name="d92a2f6bd6900d6204cb64c0449ba209e685509280888b341ca4922722f558bb" xml:space="preserve">
+    <value>下载全部</value>
+    <comment>"Download All"</comment>
   </data>
   <data name="757d70c4fbec8b8e06a7f8d8cc24626da20fcb3fec7e4da8fc6d83f4307a6993" xml:space="preserve">
     <value>下载全部固件</value>
@@ -9050,9 +9122,17 @@ Ctrl+O 从文件加载</value>
     <value>通过 SSH 下载日志</value>
     <comment>"Download Logs over SSH"</comment>
   </data>
+  <data name="bf99ac442d15f95321ebb00063a71710564a2c469677ed2afad3a9c85ef3650d" xml:space="preserve">
+    <value>下载所选</value>
+    <comment>"Download Selected"</comment>
+  </data>
   <data name="f839d80a8076b9dc162d409fd6cea20efcc4cfa14963ee6db00eff7f84f4f3b1" xml:space="preserve">
     <value>下载这些日志</value>
     <comment>"Download Selected Logs"</comment>
+  </data>
+  <data name="9da20a402de2a9651fc7f2758c6a54f80be85779fd47b34b14c3e8f7d58a2c91" xml:space="preserve">
+    <value>下载全部机载日志。</value>
+    <comment>"Download every log on the vehicle"</comment>
   </data>
   <data name="f9e36b7b9007e62c23edeebea3ae49b491570dc4302929f0b19315f29be1c74a" xml:space="preserve">
     <value>通过 SCP 从 APSync 下载日志</value>
@@ -9066,6 +9146,10 @@ Ctrl+O 从文件加载</value>
     <value>在后台下载其他飞行器的参数</value>
     <comment>"Download other aircraft's parameters in the background"</comment>
   </data>
+  <data name="f287f15ee93d5d9acd00b7977de7c09beb0c820eb436b14308d5245ede82c6dc" xml:space="preserve">
+    <value>下载已停止。</value>
+    <comment>"Download stopped."</comment>
+  </data>
   <data name="7c2f9fc949c390a92eb8c7bb0b0f9a2ab1dfae56075b38821a0ee889a719366e" xml:space="preserve">
     <value>下载测试通过的版本</value>
     <comment>"Download tested build"</comment>
@@ -9078,6 +9162,10 @@ Ctrl+O 从文件加载</value>
     <value>下载最新的参数说明</value>
     <comment>"Download the latest param descriptions"</comment>
   </data>
+  <data name="709f33d4b0c3e179f2d0097f5909e0d6f719eacdeccdd95fe4617fc64f7dd7cb" xml:space="preserve">
+    <value>下载列表中勾选的日志。</value>
+    <comment>"Download the logs ticked in the list"</comment>
+  </data>
   <data name="b1ef225eb6543ad191cbf1292c9e661560db7f3f1994077bff64854220fad1ee" xml:space="preserve">
     <value>下载上方列表中勾选的日志。</value>
     <comment>"Download the logs you have checked in the above list."</comment>
@@ -9089,6 +9177,10 @@ Ctrl+O 从文件加载</value>
   <data name="f0b0738f75b8bcd1dd40e42c6233d6d6f4f584bdcfa124741bceeb2c6c5b3249" xml:space="preserve">
     <value>已下载</value>
     <comment>"Downloaded"</comment>
+  </data>
+  <data name="5554fbeb752f2f4aabd2f7a08e92e8fac827a17c56e5d5c89e0fd9e2abb2bdb1" xml:space="preserve">
+    <value>已将 {0} 下载到 {1}</value>
+    <comment>"Downloaded {0} to {1}"</comment>
   </data>
   <data name="37b345555d7ea6c1724d28076ce47b956d202574c211fefa36afba778f335373" xml:space="preserve">
     <value>正在下载</value>
@@ -10338,6 +10430,18 @@ Ctrl+O 从文件加载</value>
   <data name="45e8e5c2260110a86fb7c6d859c1d8c61d0b28ee60bce761bc1be6022403a454" xml:space="preserve">
     <value>等距</value>
     <comment>"Equidistant"</comment>
+  </data>
+  <data name="0d5c2a2acfd1322b073544cde667e4e64e0f828c122fac8963fc3a2dc3661a47" xml:space="preserve">
+    <value>清除全部日志</value>
+    <comment>"Erase All Logs"</comment>
+  </data>
+  <data name="13950608ed382fbf93ed15cadcd4d0912e848dbf821e26f6ca9fd6fb22082d5e" xml:space="preserve">
+    <value>清除全部机载日志。此操作无法撤销。</value>
+    <comment>"Erase every log on the vehicle. This can't be undone."</comment>
+  </data>
+  <data name="993928d07b2a19dfd1fc3ba67d7fdcd623e659e144b9fb21282ffa1714cfdd55" xml:space="preserve">
+    <value>确定要清除全部机载日志吗？此操作无法撤销。</value>
+    <comment>"Erase every log on the vehicle? This can't be undone."</comment>
   </data>
   <data name="54a0e8c17ebb21a11f8a25b8042786ef7efe52441e6cc87e92c67e0c4c0c6e78" xml:space="preserve">
     <value>错误</value>
@@ -13211,6 +13315,10 @@ Ctrl+O 从文件加载</value>
     <value>照片地理标记</value>
     <comment>"Geotag Images"</comment>
   </data>
+  <data name="0f6af4ac6004ea5ba4c94127574e0b4e33360b84a8d11890277d98a529bde144" xml:space="preserve">
+    <value>根据飞行日志为照片添加地理标记。</value>
+    <comment>"Geotag a flight's photos from its log"</comment>
+  </data>
   <data name="0efffc146c7ca27390a96219cc24c7d8d685ed21d18318de29b18bd61421c5bc" xml:space="preserve">
     <value>根据飞行日志为照片添加地理标记</value>
     <comment>"Geotag photos from a flight log"</comment>
@@ -13227,6 +13335,10 @@ Ctrl+O 从文件加载</value>
     <value>获取固件</value>
     <comment>"Get Firmware"</comment>
   </data>
+  <data name="e478f281ee065d1a5702c400e049578c99cc71446fc1766e07bfcdf74c03bde6" xml:space="preserve">
+    <value>获取机载日志列表。</value>
+    <comment>"Get the list of logs on the vehicle"</comment>
+  </data>
   <data name="bbb4dd6a438e0add702b9866745fce9dfd7ed4b170364d4144ae03f82decbdb8" xml:space="preserve">
     <value>获取 CRC32</value>
     <comment>"GetCRC32"</comment>
@@ -13234,6 +13346,10 @@ Ctrl+O 从文件加载</value>
   <data name="d74ce602dc6bb7ed472c1c995b7d6f6c99978a5e20b52263b8246eabf222b6d5" xml:space="preserve">
     <value>正在获取基础网址</value>
     <comment>"Getting Base URL"</comment>
+  </data>
+  <data name="d041933abd3a6899171d4f45bd6bdf87c8bc2a196f9c7687d5607f16d49ad181" xml:space="preserve">
+    <value>正在获取日志列表…</value>
+    <comment>"Getting the list of logs..."</comment>
   </data>
   <data name="4458a6fc463ede6c1fb36021a6cfff77ebd5ae2feffe129442ff394b2a4a24c3" xml:space="preserve">
     <value>云台控制</value>
@@ -17150,6 +17266,10 @@ Ctrl+O 从文件加载</value>
     <value>正在下载日志</value>
     <comment>"Log download in progress"</comment>
   </data>
+  <data name="f2a02fe46c354591bf46bc63ba40d580d0e220242d41d91cdcf4059877c35bc8" xml:space="preserve">
+    <value>时长</value>
+    <comment>"Log duration"</comment>
+  </data>
   <data name="b94c6c0acea2208e2e5db1549b1ec15d52cf09005c0088a2df49db0bb327f198" xml:space="preserve">
     <value>日志文件：</value>
     <comment>"Log files:"</comment>
@@ -17201,6 +17321,10 @@ Ctrl+O 从文件加载</value>
   <data name="6e69ae8bc4c5d5a36f645fe151299707c5acf43beebca2c2d260e2a535db2aa1" xml:space="preserve">
     <value>无人机已解锁时无法清除日志。请先锁定！</value>
     <comment>"Logs can not be cleared while the drone is armed. Please disarm!"</comment>
+  </data>
+  <data name="7e495cd963de6e5886e3269d85847e936a40aa238e3210e2109a56cfa4d1362e" xml:space="preserve">
+    <value>机载日志</value>
+    <comment>"Logs on the vehicle"</comment>
   </data>
   <data name="822acda512e37ea7f0be27930313084da5cdce797b5efd163183d67e8c8c4883" xml:space="preserve">
     <value>悬停/盘旋</value>
@@ -17265,6 +17389,10 @@ Ctrl+O 从文件加载</value>
   <data name="c2c686981888aee7ac0226ead593411dacc87700cfad7aeb9cd98b6a9f28b768" xml:space="preserve">
     <value>经度2 (dd)</value>
     <comment>"Longitude2 (dd)"</comment>
+  </data>
+  <data name="c50ae2fd0451018a1dcf6868aa8370dd000745d58d6f4ec703154877601e44c7" xml:space="preserve">
+    <value>重新扫描日志文件夹。</value>
+    <comment>"Look through the log folder again"</comment>
   </data>
   <data name="bfa2323545522a5fec856a9bb61dc4008ab71e6bed5ab466f5d01eb92cab50e2" xml:space="preserve">
     <value>多旋翼寻机提示音</value>
@@ -17554,6 +17682,10 @@ Ctrl+O 从文件加载</value>
     <value>MYGCS：{0}，已丢失心跳</value>
     <comment>"MYGCS: {0}, heartbeat lost"</comment>
   </data>
+  <data name="b35584355c14de56e8ac1213e8f8dce3cf083991cecdeef1519fce53a28cb377" xml:space="preserve">
+    <value>已生成 {0}</value>
+    <comment>"Made {0}"</comment>
+  </data>
   <data name="d30d669aa36d3e404d7b307ff9adca557a97c39467dca8309237404400b00bbb" xml:space="preserve">
     <value>罗盘</value>
     <comment>"Mag"</comment>
@@ -17702,9 +17834,21 @@ Ctrl+O 从文件加载</value>
     <value>需要维护</value>
     <comment>"Maintainence Required"</comment>
   </data>
+  <data name="524b4ecd2363be36b9a6557c9b8632f991a0dadfe159193f74c40a726e19fcd6" xml:space="preserve">
+    <value>从 .bin 或 .log 日志生成 KML 和 GPX 文件。</value>
+    <comment>"Make KML and GPX files of the flights in .bin or .log logs"</comment>
+  </data>
+  <data name="8c6bd50cca3d3e0522e36b794b6c24f8455b4c6144a25eee8b2e1845eda919f2" xml:space="preserve">
+    <value>将遥测日志转换为 KML 文件或绘制成图表。</value>
+    <comment>"Make KML of telemetry logs, or graph them"</comment>
+  </data>
   <data name="5c6c4b82b0a49a7913de90c1255be6d6e3131ca67479059041c147359e44a4aa" xml:space="preserve">
     <value>从 .bin 日志生成 DashWare 文件</value>
     <comment>"Make a DashWare file from a .bin log"</comment>
+  </data>
+  <data name="11f1f555d67d5ce827f86bc4f22d09cce59662e26746957cd08a54e5b538dbfd" xml:space="preserve">
+    <value>从文本日志 (.log) 生成以飞行器第一人称视角回放的 KML 文件。</value>
+    <comment>"Make a KML that follows a flight from the vehicle, from text (.log) logs"</comment>
   </data>
   <data name="125ab625050bd2b7bff833a1dea227d4b374ae0269d4eb88881f5e1bb1263671" xml:space="preserve">
     <value>使用 AM32 配置器前，请确保已断开 Mission Planner 连接。</value>
@@ -22526,6 +22670,10 @@ Ctrl+O 从文件加载</value>
     <value>未连接地面站</value>
     <comment>"No connection to the ground control station"</comment>
   </data>
+  <data name="4214c2fd737cf9eb88360c784aaa3af13cd2ab032614ab73a9b9951d0d23020e" xml:space="preserve">
+    <value>无日期</value>
+    <comment>"No date"</comment>
+  </data>
   <data name="ee1678fbbcf67603c7399abd7882bc4ce61181853cab4fc0a7aed9c5964fc86a" xml:space="preserve">
     <value>尚无现有译文</value>
     <comment>"No existing translation has been done"</comment>
@@ -22857,6 +23005,10 @@ Ctrl+O 从文件加载</value>
     <value>未在发送</value>
     <comment>"Not sending"</comment>
   </data>
+  <data name="6089e80b9cc374112f0fa18efb80bf68f2edd1eb01d988a244761a03835fd1b3" xml:space="preserve">
+    <value>尚未分类</value>
+    <comment>"Not sorted yet"</comment>
+  </data>
   <data name="1dd3eb33472d728dfbd4316cac9dfb67d07e611ca1daa61152e28134a4c298ec" xml:space="preserve">
     <value>未写入</value>
     <comment>"Not written"</comment>
@@ -23143,6 +23295,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
     <value>打开地图缓存文件夹</value>
     <comment>"Open Map Cache Folder"</comment>
   </data>
+  <data name="5157d15ccf6ae06309712c6c9e30ed0f4ba092824c6ca8a258ed26445e3681f7" xml:space="preserve">
+    <value>在地面站内置日志浏览器中打开日志。</value>
+    <comment>"Open a log in the planner's own log browser"</comment>
+  </data>
   <data name="5b934174ecce2780ffd8746c83d11246bd8e74aeb062a82cd00759d3d4eb93bf" xml:space="preserve">
     <value>在独立窗口中打开三维地图</value>
     <comment>"Open the 3D map in a window of its own"</comment>
@@ -23151,13 +23307,25 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
     <value>打开序列集群编辑器。</value>
     <comment>"Open the Sequence Swarm editor."</comment>
   </data>
+  <data name="29d8e197da9743b6505abf51421daa6eb12c931ec2093ae38d9f0ee00d298756" xml:space="preserve">
+    <value>打开保存已下载日志的文件夹。</value>
+    <comment>"Open the folder the logs download to"</comment>
+  </data>
   <data name="7023f61a6742dd2846c441f38d107a721de0d0482ea1eadb61dd66e7074e5a50" xml:space="preserve">
     <value>打开已下载日志的保存文件夹。</value>
     <comment>"Open the folder where downloaded logs are saved."</comment>
   </data>
+  <data name="35e2df3d7ad7d9376b28cb13fec1b58e474ac6d9a517459bfa18a7a79006fe57" xml:space="preserve">
+    <value>打开日志文件夹并定位到列表中选中的日志。</value>
+    <comment>"Open the log folder, the log picked in the list picked out"</comment>
+  </data>
   <data name="2e74d8dec260809fff2fb252ba834737b712b17e17b1a9d7141ab2fba90f010a" xml:space="preserve">
     <value>在资源管理器中打开地图瓦片缓存文件夹</value>
     <comment>"Open the tile cache folder in Explorer"</comment>
+  </data>
+  <data name="2c6e14f965c714bc1fc72bdb2915586d4c7238e7a34e770fcac61caf30532c47" xml:space="preserve">
+    <value>当前日志：{0}</value>
+    <comment>"Open: {0}"</comment>
   </data>
   <data name="edaa917a1c1d52d031156d8e4e9699c536d08363e48b46357a79c0797583563f" xml:space="preserve">
     <value>OpenDroneID 系统连接已丢失</value>
@@ -24399,6 +24567,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
     <value>预计拍照间隔：</value>
     <comment>"Photo every (est):"</comment>
   </data>
+  <data name="bb52818f449ab2f10ed31ad77dce095cf59246e0069216c4339842f581b55201" xml:space="preserve">
+    <value>选择日志（.bin 或 .tlog），在独立的 UAV Log Viewer 窗口中打开。</value>
+    <comment>"Pick a log (.bin or .tlog) and open it in the UAV Log Viewer, in a window of its own"</comment>
+  </data>
   <data name="513ecf130e86fb07559308139f1a6603aec94b8c18710c43f3b1cc5a2a164cf1" xml:space="preserve">
     <value>选择 NMEA GPS 端口和波特率
 </value>
@@ -24547,6 +24719,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
   <data name="1d1961b16e6b83ed86a189625bd1944fae825369e12007570026d9e08017184c" xml:space="preserve">
     <value>使用 VLC 播放视频流（建议使用 GStreamer）</value>
     <comment>"Play a stream in VLC (prefer GStreamer)"</comment>
+  </data>
+  <data name="d9b22ff24afe5a14e8909ed5c1b1212c1506a227318c17bd71d6a499dd09a15f" xml:space="preserve">
+    <value>从任意位置打开并回放遥测日志。</value>
+    <comment>"Play a telemetry log from anywhere"</comment>
   </data>
   <data name="71f04a890350993b311b91e0afd301eacee8c772d6457776243a5981b4cccc60" xml:space="preserve">
     <value>请先连接</value>
@@ -27701,6 +27877,10 @@ VLAN 标记</value>
     <value>正在准备日志系统</value>
     <comment>"Preparing log system"</comment>
   </data>
+  <data name="4a7c77661eeaf0f5705b7a259473dc435e806025b483d3d52eb4f806bf9b8035" xml:space="preserve">
+    <value>点击“刷新”查看机载日志列表。</value>
+    <comment>"Press Refresh to list the logs on the vehicle."</comment>
+  </data>
   <data name="ca388618e9a0a7c867dd918950759911b55e4c44f64c258459d32fb6e9566739" xml:space="preserve">
     <value>请先按安全按钮</value>
     <comment>"Press safety button first"</comment>
@@ -29582,6 +29762,10 @@ VLAN 标记</value>
   <data name="9d696bc71c2784e1633357428adab825b6529cd36c647a32fc374df234a7783e" xml:space="preserve">
     <value>只读</value>
     <comment>"ReadOnly"</comment>
+  </data>
+  <data name="a966db17f67541d55cd439bc4c591b0fbc0a0b5bdfb397fac473c152219670d1" xml:space="preserve">
+    <value>正在读取 {0}…</value>
+    <comment>"Reading {0}..."</comment>
   </data>
   <data name="cce079b6e2c584f32a923b62bcde5149624c2bc6f2500af955852eed7b9d99e0" xml:space="preserve">
     <value>只读</value>
@@ -33242,6 +33426,10 @@ gps_point：跟踪单个地面点</value>
     <value>起始位置</value>
     <comment>"StartFrom"</comment>
   </data>
+  <data name="ecbc89cd37a037342e740f9e0e0633a70180a2279b0157c9a823fce729f4bd77" xml:space="preserve">
+    <value>开始时间</value>
+    <comment>"Started"</comment>
+  </data>
   <data name="8382d98f94847cb8d9f699a45cd58b983be1a33e661c7df5f0c630e34b6b138c" xml:space="preserve">
     <value>已开始自动调参</value>
     <comment>"Started autotune"</comment>
@@ -33370,9 +33558,17 @@ gps_point：跟踪单个地面点</value>
     <value>停止录制</value>
     <comment>"Stop Recording"</comment>
   </data>
+  <data name="da2daf7a9d28be8b7eac9eeda45bf1006c94b501bfce0e7821fe01f183f1e64c" xml:space="preserve">
+    <value>停止下载。</value>
+    <comment>"Stop the download"</comment>
+  </data>
   <data name="dfbe9b925d973ab828d0bf3d270d12d90b9a66c8c1b5a5fae7038006750c6647" xml:space="preserve">
     <value>停止／重启脚本</value>
     <comment>"Stop-Restart Scripting"</comment>
+  </data>
+  <data name="5d67df93d89d3721072ef12406a096a72032f011c45f9f83054eadd30da2da0d" xml:space="preserve">
+    <value>下载已停止，已下载 {0}/{1} 份日志。</value>
+    <comment>"Stopped after {0} of {1} logs."</comment>
   </data>
   <data name="cfcdc8203adeddcf2d9a249672012ccfd360f1a4fadff7b094a74700437ae3cc" xml:space="preserve">
     <value>已停止自动调参</value>
@@ -33381,6 +33577,10 @@ gps_point：跟踪单个地面点</value>
   <data name="4a29f87b8d3253c5c481f5db6db79e5ef05fee715cb203be5f05be629de23d90" xml:space="preserve">
     <value>停止使用罗盘</value>
     <comment>"Stopping compass use"</comment>
+  </data>
+  <data name="eaf900f9d66bbf4805edc53981cd38bdba6f2d854800ebfe9290df147db1f15a" xml:space="preserve">
+    <value>正在停止下载…</value>
+    <comment>"Stopping the download..."</comment>
   </data>
   <data name="6e29ec0444de9587d592cfc0035112dbd1c939b4cd810f4d87ca10a2aae5172b" xml:space="preserve">
     <value>存储空间已满，剩余 {0} MiB</value>
@@ -33668,6 +33868,10 @@ Acc：当前测定位置的精度
     <value>同步任意</value>
     <comment>"Sync Any"</comment>
   </data>
+  <data name="6725e7bbcd28f3a8a586fa34bf191fd72dde8b61756932cd3237c17a6f196f1a" xml:space="preserve">
+    <value>系统</value>
+    <comment>"System"</comment>
+  </data>
   <data name="5f7ed711951e87c31ddc0c4d1e218d824a39575a9f1fb643126b238fc56bf8b2" xml:space="preserve">
     <value>系统辨识扫频激励</value>
     <comment>"System ID Chirp"</comment>
@@ -33687,6 +33891,10 @@ Acc：当前测定位置的精度
   <data name="06bfbc2be29e8f290ab87991a9dce79c0b85688785d2360def8da2ce5bb43bd9" xml:space="preserve">
     <value>系统供电不可用</value>
     <comment>"System power unavailable"</comment>
+  </data>
+  <data name="11358418c1107bff4bd47a37fbd39bfd6a55b48c917306cdca3242b0c373b642" xml:space="preserve">
+    <value>系统 {0}</value>
+    <comment>"System {0}"</comment>
   </data>
   <data name="eb09aca4c88fa36bdb0dc50c801779a752c77d094b4af1bc943d86950913d842" xml:space="preserve">
     <value>SystemID 已完成</value>
@@ -34285,6 +34493,14 @@ Acc：当前测定位置的精度
     <value>遥测日志</value>
     <comment>"Telemetry log"</comment>
   </data>
+  <data name="bcb86dc1e69172cf434e4d4612be95ce96392026d8b0766ddb3e6bc2cb0d0372" xml:space="preserve">
+    <value>遥测日志</value>
+    <comment>"Telemetry logs"</comment>
+  </data>
+  <data name="bfadf26dfaad3ccbf53c19625ac4c7c5c9d55f0f86f8bf929db35c1c39e4bb35" xml:space="preserve">
+    <value>飞行器已连接并解锁，无法回放遥测日志。</value>
+    <comment>"Telemetry logs can't be played while the vehicle is connected and armed."</comment>
+  </data>
   <data name="12aa958c7fcdeb17e8eabda4c1786c27c707b357b5e18a3226cedd165ba22d44" xml:space="preserve">
     <value>遥测接收或日志回放时间</value>
     <comment>"Telemetry reception or log playback time"</comment>
@@ -34597,6 +34813,10 @@ Acc：当前测定位置的精度
     <value>这些线从飞行器图标向外延伸。取消勾选即可隐藏对应的线。</value>
     <comment>"The lines drawn from the vehicle. Untick one to hide it."</comment>
   </data>
+  <data name="b750e7e50e8bd3a164b0ac27fc58a0ec0922303c7661d1572debebc3f552b342" xml:space="preserve">
+    <value>此列表来自其他连接或飞行器，请先点击“刷新”。</value>
+    <comment>"The list is from another connection or vehicle: press Refresh first."</comment>
+  </data>
   <data name="edaa545697b77a5a32d36553c15ade2fff8de73dfbcb74625176801f94d9a562" xml:space="preserve">
     <value>本地计划为空。</value>
     <comment>"The local plan is empty."</comment>
@@ -34604,6 +34824,10 @@ Acc：当前测定位置的精度
   <data name="895f90c3239fb03ddda8bcb03751f7e35571af7261a4d20b730836de00004fb0" xml:space="preserve">
     <value>位置查询服务未能完成请求。</value>
     <comment>"The location search service could not complete the request."</comment>
+  </data>
+  <data name="d72d43edd867540c4bdea0fe0ae11632bf182ea064ed14853c980ccaca1c8ef6" xml:space="preserve">
+    <value>浏览、转换、分析日志，或为照片添加地理标记。</value>
+    <comment>"The log browser, and converting, analyzing and geotagging with logs"</comment>
   </data>
   <data name="7fdc5e6fac23f11db0a0d1a8aa9d7a145ef4b2b1579f6b031cf7eb553f197e58" xml:space="preserve">
     <value>地图中尚无可下载区域。</value>
@@ -34670,6 +34894,10 @@ Acc：当前测定位置的精度
     <value>上次选择的音色已不可用，播报将使用系统默认音色。</value>
     <comment>"The saved voice is unavailable. Speech will use the system default."</comment>
   </data>
+  <data name="b3cb9cfee5e1fd8bf5b69a2a9b5189bcb596733d383898bc033e8afb8a18f328" xml:space="preserve">
+    <value>在地图和 HUD 上回放本机记录的遥测日志。</value>
+    <comment>"The telemetry logs this computer recorded, played back on the map and the HUD"</comment>
+  </data>
   <data name="a1f64e6a13e5f178208822f39984c07737408ed067c5780b92bd6d36047976bc" xml:space="preserve">
     <value>地形瓦片与清单的校验值不匹配。</value>
     <comment>"The terrain tile does not match the manifest checksum."</comment>
@@ -34685,6 +34913,14 @@ Acc：当前测定位置的精度
   <data name="ed3dcdfee61086aa098ddb36c7414738d99def6da6a592494e07c07ec5add242" xml:space="preserve">
     <value>瓦片缓存位置：</value>
     <comment>"The tile cache is at "</comment>
+  </data>
+  <data name="731118f0bd1819b5dab627459603c180f01168f661e6e7b45e4fdfdffe9d3516" xml:space="preserve">
+    <value>飞行器正在清除日志，需要 30 至 90 秒。</value>
+    <comment>"The vehicle is erasing its logs, which takes 30 to 90 seconds."</comment>
+  </data>
+  <data name="0dfd9b581ac590ad2ef892b38bf0ec560d1fda90528781254370c3993f22d1de" xml:space="preserve">
+    <value>通过连接下载机载日志，或使用本机的日志工具。</value>
+    <comment>"The vehicle's logs, downloaded over the link, and the tools for logs on this computer"</comment>
   </data>
   <data name="b9ef3185f2add44729fb3e5e4877c42fbd8953161d236d0518d8269cdda95fd8" xml:space="preserve">
     <value>左下角显示飞行器的位置和高度。单击切换坐标系，右键单击复制。</value>
@@ -34753,6 +34989,14 @@ Acc：当前测定位置的精度
   <data name="1a6d2935d98e1cba631c144b7857cf51ed258d17e6823c186cf1a9236d6ed34e" xml:space="preserve">
     <value>任务中存在错误</value>
     <comment>"There are errors in your mission"</comment>
+  </data>
+  <data name="ef4e6c7ff7254f2688f8fa409eeedcba385085fd928175b8dd0ac174b376846a" xml:space="preserve">
+    <value>暂无机载日志。</value>
+    <comment>"There are no logs on the vehicle."</comment>
+  </data>
+  <data name="a1476681d276af0cb565e4ffbae66f1a31aaa061b9083ed7568632636ce78942" xml:space="preserve">
+    <value>日志文件夹中还没有遥测日志。</value>
+    <comment>"There are no telemetry logs in the log folder yet."</comment>
   </data>
   <data name="bf24a1a4ee864de119635172186d5d819325d1b62a2c8ed151edfcfd38113c92" xml:space="preserve">
     <value>无效数据过多，操作失败</value>
@@ -34907,6 +35151,10 @@ Acc：当前测定位置的精度
   <data name="eb4cc27247276f366cd58102d1236ebe9983e4bc0eb19fec5852f18df4c21999" xml:space="preserve">
     <value>推进器 {0} 反转，正在保存设置！</value>
     <comment>"Thruster {0} is reversed! Saving it!"</comment>
+  </data>
+  <data name="45457675304c1d7573ae552b8772909e46b82e93672597e2dfa26c3205f77ab9" xml:space="preserve">
+    <value>请勾选要下载的日志，或下载全部日志。</value>
+    <comment>"Tick the logs to download, or download them all."</comment>
   </data>
   <data name="4da22a362d386464986ac588eba5fd2fc7197f751e2c6aab248827c60201fdbc" xml:space="preserve">
     <value>瓦片</value>
@@ -35210,6 +35458,10 @@ Acc：当前测定位置的精度
   <data name="8f0a32a74e49b597c32fed342c2e3eb69e930dc4cb82b634e907e4d83e79a117" xml:space="preserve">
     <value>消息流量过大，后续将显示全部消息</value>
     <comment>"Too much traffic! Showing all messages from now on"</comment>
+  </data>
+  <data name="a02ede12d8ad53dae86a4c880b801d5a7b0a63f33114a9ea0595aa30bb83dd3f" xml:space="preserve">
+    <value>文件过小，无法回放</value>
+    <comment>"Too small to play"</comment>
   </data>
   <data name="ea93d6a262ecb87a9fa4d09edbd7654c046597936a8e235fc3949eb01775ff99" xml:space="preserve">
     <value>工具</value>
@@ -36881,6 +37133,10 @@ http://www.magnetic-declination.com/</value>
   <data name="3404644e01177ee996b69247aa3967e7a3f66702c5ff0f7270591e8d9622183b" xml:space="preserve">
     <value>清除</value>
     <comment>"Wipe"</comment>
+  </data>
+  <data name="6fd5aeae3a6e3939ba5046d2d1f6e7c72a1c69dba9aa1929f16e245a22bf8a96" xml:space="preserve">
+    <value>无心跳消息</value>
+    <comment>"Without a heartbeat"</comment>
   </data>
   <data name="35a7dfed5b73466e80d88c0119da0f4bb9370fb244351a4d527f1582ac129a85" xml:space="preserve">
     <value>根据日志计算罗盘偏移量</value>
@@ -39046,6 +39302,10 @@ http://www.magnetic-declination.com/</value>
     <value>空中无人机之间的间距</value>
     <comment>"the seperation between the drones in the air"</comment>
   </data>
+  <data name="57ff8e04c9296ab2f87634dc50a66f7d763f45bdd328684afb0599e8610ba9ef" xml:space="preserve">
+    <value>飞行器已停止发送日志</value>
+    <comment>"the vehicle stopped sending it"</comment>
+  </data>
   <data name="c5efcc1249cc29ba0a0580529d2ec7fb669d4b405896d6e0aeded710a380d858" xml:space="preserve">
     <value>这是测试版，请自行承担使用风险</value>
     <comment>"this is beta, use at own risk"</comment>
@@ -39288,6 +39548,10 @@ http://www.magnetic-declination.com/</value>
     <value>{0} 已是最新版本</value>
     <comment>"{0} is up to date"</comment>
   </data>
+  <data name="3c93984e4ff5a6a602cec6ea18bc355b6cd0e97d6462682dd8cb80ce620b2404" xml:space="preserve">
+    <value>{0} 份日志</value>
+    <comment>"{0} logs"</comment>
+  </data>
   <data name="3875ab56990189432d2c6112619eb56cd5a4fad9461c94b36e349db57bca32a6" xml:space="preserve">
     <value>显示 {0} 个，共 {1} 个工具</value>
     <comment>"{0} of {1} tools"</comment>
@@ -39299,6 +39563,10 @@ http://www.magnetic-declination.com/</value>
   <data name="384221c1cbb3ea87e192b5abe8b8d17cc9bb9ce5469924f79c883210b148f232" xml:space="preserve">
     <value>暂停 {0} 秒</value>
     <comment>"{0} sec Pause"</comment>
+  </data>
+  <data name="d838ad4d6e60c25de838221a709cd1d2892989fd37a46135feb8fbaa5a6935da" xml:space="preserve">
+    <value>已选 {0}，共 {1}</value>
+    <comment>"{0} selected, {1}"</comment>
   </data>
   <data name="c188f37cf605ecafc3bb78f6c24272743340be1b58cc62cf15c2a275bce4cf48" xml:space="preserve">
     <value>{0} #{1} 故障：{2}</value>

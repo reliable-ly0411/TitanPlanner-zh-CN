@@ -30,13 +30,13 @@ namespace MissionPlanner.Controls.Logs
             _tabs = new FlatTabs(
                 new FlatTabs.Tab
                 {
-                    Text = "Dataflash Logs",
-                    ToolTip = "The vehicle's logs, downloaded over the link, and the tools for logs on this computer"
+                    Text = UiText.Translate("Dataflash Logs"),
+                    ToolTip = UiText.Translate("The vehicle's logs, downloaded over the link, and the tools for logs on this computer")
                 },
                 new FlatTabs.Tab
                 {
-                    Text = "Telemetry Logs",
-                    ToolTip = "The telemetry logs this computer recorded, played back on the map and the HUD"
+                    Text = UiText.Translate("Telemetry Logs"),
+                    ToolTip = UiText.Translate("The telemetry logs this computer recorded, played back on the map and the HUD")
                 })
             {
                 AccentAtTop = true

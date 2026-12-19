@@ -1,4 +1,5 @@
 using System;
+using MissionPlanner.Utilities;
 
 namespace MissionPlanner.Controls.Logs
 {
@@ -11,7 +12,7 @@ namespace MissionPlanner.Controls.Logs
         public LogAction(string text, string toolTip, Action run)
         {
             Text = text;
-            ToolTip = toolTip;
+            ToolTip = string.IsNullOrEmpty(toolTip) ? toolTip : UiText.Translate(toolTip);
             Run = run;
         }
 
