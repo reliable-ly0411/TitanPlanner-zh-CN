@@ -2,17 +2,7 @@
 
 基于 Titan-Dynamics/TitanPlanner，在保留原项目许可和署名的基础上维护简体中文体验、Windows 构建及自动上游同步。见 [COPYING.txt](COPYING.txt)、[上游说明](README.md)。
 
-## 双上游差异
-
-`ahead` 是本线独有提交数，`behind` 是镜像独有提交数。点击对应数字可看该侧新增的提交。统计按 Git 历史计算，包含合并与文档提交。相对 Mission Planner 的新增还包含 TitanPlanner 的改动。
-
-| 汉化线 | 相对 TitanPlanner 镜像 | 相对 Mission Planner 镜像 |
-| --- | --- | --- |
-| [稳定 `zh-CN`](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/tree/zh-CN) | [![zh-CN 对 Titanmain · 本线新增](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-Titanmain-ahead.svg)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/Titanmain...zh-CN) [![zh-CN 对 Titanmain · 镜像新增](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-Titanmain-behind.svg)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/zh-CN...Titanmain) | [![zh-CN 对 missionmain · 本线新增](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-missionmain-ahead.svg)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/missionmain...zh-CN) [![zh-CN 对 missionmain · 镜像新增](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-missionmain-behind.svg)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/zh-CN...missionmain) |
-| [开发 `zh-CN-dev`](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/tree/zh-CN-dev) | [![zh-CN-dev 对 Titanmain · 本线新增](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-dev-Titanmain-ahead.svg)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/Titanmain...zh-CN-dev) [![zh-CN-dev 对 Titanmain · 镜像新增](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-dev-Titanmain-behind.svg)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/zh-CN-dev...Titanmain) | [![zh-CN-dev 对 missionmain · 本线新增](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-dev-missionmain-ahead.svg)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/missionmain...zh-CN-dev) [![zh-CN-dev 对 missionmain · 镜像新增](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-dev-missionmain-behind.svg)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/zh-CN-dev...missionmain) |
-| [压缩 `compact`](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/tree/compact/zh-CN-dev-90accffd-titan) | [![compact 对 Titanmain · 本线新增](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/compact-Titanmain-ahead.svg)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/Titanmain...compact/zh-CN-dev-90accffd-titan) [![compact 对 Titanmain · 镜像新增](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/compact-Titanmain-behind.svg)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/compact/zh-CN-dev-90accffd-titan...Titanmain) | [![compact 对 missionmain · 本线新增](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/compact-missionmain-ahead.svg)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/missionmain...compact/zh-CN-dev-90accffd-titan) [![compact 对 missionmain · 镜像新增](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/compact-missionmain-behind.svg)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/compact/zh-CN-dev-90accffd-titan...missionmain) |
-
-[统计任务](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/actions/workflows/readme-upstream-status.yml)每 3 小时安排一次。[汇总图](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/dual-upstream.svg)与徽章取自同一次成功统计。镜像同步、调度和图片缓存可能有延迟，最新差异请打开表内的比较链接。
+[本分支说明和双上游提交差异](README.md) · [分支与标签索引](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/345)
 
 ## 选择界面语言
 
@@ -87,7 +77,7 @@ python scripts/localization/verify_zh_hans.py
 
 ## 维护状态与反馈
 
-请按[分支与标签](README.md#分支与标签)区分稳定、开发、压缩整合和上游镜像。历史标签、构建记录和公开发行包分别保留。
+请按[分支与标签](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/345)区分稳定、开发、压缩整合和上游镜像。历史标签、构建记录和公开发行包分别保留。
 
 - [PR #8：上游同步冲突修复](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/8) 跟踪同步候选及验证。以 PR 和对应精确提交的 Actions 结果为准；进入开发线、通过测试、推进稳定线与发布安装包是不同阶段。
 - 最新发布的源码不一定等于当前汉化分支。下载时以该次 Release 的构建提交为准，不把尚未发布的同步改进计入旧安装包。
