@@ -4792,6 +4792,26 @@ internal static class Program
         Check(Find(standard)?.Key == board.Key, "restoring the component CRC restores the original board");
     }
 
+    private static void CheckPx4DocumentOnly(Px4ParameterDescriptionCatalog.Release release, string name)
+    {
+        // A real offline document for this board is not permission to overlay the live parameter.
+        var identity = release.Key.Split('/');
+        Check(OfflineParameterReference.ForKey(name).Any(d =>
+                d.Title.Contains(identity[1] + " " + identity[0] + " · ") && d.Details.Contains(identity[2])) &&
+            release.Present(name, true) == null, release.Key + ": documentation only, keep original help for " + name);
+    }
+
+    private static void CheckPx4CaptureReference(Px4ParameterDescriptionCatalog.Release release)
+    {
+        var raw = release.Present("PWM_AUX_FAIL9", false);
+        var note = release.Present("PWM_AUX_FAIL9", true);
+        Check(raw != null && raw.Description.Contains("see PWM_AUX_FUNC1") &&
+            note != null && note.Description.StartsWith(raw.Description + "\n\n中文说明：\n", StringComparison.Ordinal) &&
+            note.SearchText.Contains("捕获通道 1") && note.SearchText.Contains("PWM_AUX_FUNC9") &&
+            note.Units == raw.Units && note.Options == "-1 2200" && note.Options == raw.Options,
+            release.Key + ": capture note explains the numbering discrepancy without replacing the original");
+    }
+
     private static void CheckPx4DefaultBoardDescriptions()
     {
         Check(Resource("px4").Take(10).SequenceEqual(new byte[] { 0x1f, 0x8b, 8, 0, 0, 0, 0, 0, 0, 255 }),
@@ -4807,9 +4827,9 @@ internal static class Program
             (Tag: "v1.18.0", Target: "cubepilot_cubeorangeplus_default", Version: 0x011200ffu, Build: build118,
                 Vendor: (ushort)0x2dae, Product: (ushort)0x1058, Crc: 0x3b1c65eau, ReversalRange: "0 63", RejectedBoard: 1063u, Held: "MIS_COMMAND_TOUT"),
             (Tag: "v1.18.0", Target: "ark_fmu-v6x_default", Version: 0x011200ffu, Build: build118,
-                Vendor: (ushort)0x3185, Product: (ushort)0x0039, Crc: 0x70ad03cbu, ReversalRange: "0 511", RejectedBoard: 140u, Held: "PWM_AUX_FAIL9"),
+                Vendor: (ushort)0x3185, Product: (ushort)0x0039, Crc: 0x70ad03cbu, ReversalRange: "0 511", RejectedBoard: 140u, Held: "MIS_COMMAND_TOUT"),
             (Tag: "v1.18.0", Target: "cuav_fmu-v6x_default", Version: 0x011200ffu, Build: build118,
-                Vendor: (ushort)0x3163, Product: (ushort)0x004c, Crc: 0x12609e4cu, ReversalRange: "0 511", RejectedBoard: 7001u, Held: "PWM_AUX_FAIL9"),
+                Vendor: (ushort)0x3163, Product: (ushort)0x004c, Crc: 0x12609e4cu, ReversalRange: "0 511", RejectedBoard: 7001u, Held: "MIS_COMMAND_TOUT"),
             (Tag: "v1.18.0", Target: "px4_fmu-v5_default", Version: 0x011200ffu, Build: build118,
                 Vendor: (ushort)0x26ac, Product: (ushort)50, Crc: 0x6fb8f9b7u, ReversalRange: "0 2047", RejectedBoard: 140u, Held: "MIS_COMMAND_TOUT"),
             (Tag: "v1.15.0", Target: "cubepilot_cubeorange_default", Version: 0x010f00ffu, Build: build115,
@@ -4830,10 +4850,10 @@ internal static class Program
                 reversal.Options == release.Present("PWM_AUX_REV", false).Options &&
                 reversal.SearchText.Contains("反转各通道的输出范围"),
                 "identical wording with a different range preserves the target board's fields");
-            Check(release.Present(board.Held, true) == null, "unreviewed source uses the English path");
-            if (board.Product == 50)
-                Check(release.Present("PWM_AUX_FAIL9", true) == null,
-                    "FMUv5 Capture 1 help with a different output reference uses the English path");
+            CheckPx4DocumentOnly(release, board.Held);
+            if (board.Target == "ark_fmu-v6x_default" || board.Target == "cuav_fmu-v6x_default" ||
+                board.Target == "px4_fmu-v5_default")
+                CheckPx4CaptureReference(release);
             Check(catalog.Identify(board.Version, board.Build, board.Vendor, board.Product, board.RejectedBoard, uri, board.Crc) == null,
                 "a different board number cannot authorize enhanced Chinese");
             var otherBuild = (byte[])board.Build.Clone();
@@ -4864,18 +4884,25 @@ internal static class Program
               catalog.IdentifyLegacy(version, build, 0, 53, 53) == null,
             "the default still requires its exact nonzero product and board numbers and component metadata");
         var qnh = auterion.Present("SENS_BARO_QNH", true);
-        Check(qnh.SearchText.Contains("海平面修正气压") && qnh.Units == "hPa" && qnh.Options == "500.0 1500.0" &&
-              auterion.Present("PWM_AUX_FAIL9", true) == null,
-            "exact Auterion QNH is searchable and conflicting source stays on the original path");
+        Check(qnh.SearchText.Contains("海平面修正气压") && qnh.Units == "hPa" && qnh.Options == "500.0 1500.0",
+            "exact Auterion QNH is searchable");
+        CheckPx4CaptureReference(auterion);
+        CheckPx4DocumentOnly(auterion, "MIS_COMMAND_TOUT");
         var startAttempts = auterion.Present("ICE_STRT_ATTEMPT", true);
         Check(startAttempts?.SearchText.Contains("仍会尝试一次") == true &&
               startAttempts.Options == auterion.Present("ICE_STRT_ATTEMPT", false).Options,
             "Auterion ICE start attempts is searchable and keeps the original range");
         var engineSource = auterion.Present("ICE_ON_SOURCE", true);
         Check(engineSource?.SearchText.Contains("输入来源") == true &&
-              engineSource.Options == "0: On arming - disarming\n1: Aux1\n2: Aux2\n3: On Vtol Transitions" &&
-              auterion.Present("ICE_STRT_DUR", true) == null,
-            "Auterion ICE source keeps the original options and conflicting duration uses the English fallback");
+              engineSource.Options == "0: On arming - disarming\n1: Aux1\n2: Aux2\n3: On Vtol Transitions",
+            "Auterion ICE source keeps the original options");
+        var duration = auterion.Present("ICE_STRT_DUR", true);
+        var original = auterion.Present("ICE_STRT_DUR", false);
+        Check(original != null && original.Description.Contains("Maximum expected time for startup") &&
+              duration != null && duration.Description.StartsWith(original.Description + "\n\n中文说明：\n", StringComparison.Ordinal) &&
+              duration.SearchText.Contains("超时的基础时长") && duration.Units == "s" && duration.Units == original.Units &&
+              duration.Options == "0.0 10.0" && duration.Options == original.Options,
+            "Auterion duration note distinguishes base time while retaining seconds and native range");
     }
 
     private static void CheckPx4AdditionalSensorDescriptions()
@@ -4891,9 +4918,16 @@ internal static class Program
 
         var minimum = ark.Present("IMU_GYRO_FFT_MIN", true);
         Check(minimum.SearchText.Contains("峰值检测的最低频率") && minimum.Units == "Hz" &&
-            minimum.Options == ark.Present("IMU_GYRO_FFT_MIN", false).Options &&
-            ark.Present("IMU_GYRO_FFT_LEN", true) == null,
-            "FFT frequency is searchable and the conflicting unit for FFT length stays on the original path");
+            minimum.Options == ark.Present("IMU_GYRO_FFT_MIN", false).Options,
+            "FFT frequency is searchable without changing its options");
+        var length = ark.Present("IMU_GYRO_FFT_LEN", true);
+        var original = ark.Present("IMU_GYRO_FFT_LEN", false);
+        Check(original != null && original.Description == "IMU gyro FFT length" &&
+            length != null && length.Description.StartsWith(original.Description + "\n\n中文说明：\n", StringComparison.Ordinal) &&
+            length.SearchText.Contains("采样点数") && length.SearchText.Contains("原单位字段标为 Hz") &&
+            length.Units == "Hz" && length.Units == original.Units && length.Options == original.Options &&
+            length.Options == "256: 256\n512: 512\n1024: 1024\n4096: 4096",
+            "FFT length note distinguishes sample count while preserving the reported Hz and all options");
         var voltage = cuav.Present("PWM_VOLT_SEL", true);
         Check(voltage.SearchText.Contains("PWM 输出信号电压") && voltage.Options == "0: 3.3V\n1: 5.0V" &&
             voltage.Options == cuav.Present("PWM_VOLT_SEL", false).Options,
@@ -4929,9 +4963,15 @@ internal static class Program
                 channel.SearchText.Contains("PCA9685_FUNC16") && channel.Options == "-1 2200" &&
                 channel.Options == release.Present("PCA9685_FAIL16", false).Options,
                 "channel sixteen preserves its reference and native range");
-            Check(release.Present("PCA9685_DUTY_EN", true) == null &&
-                release.Present("MIS_COMMAND_TOUT", true) == null,
-                "conflicting source and the previous scope boundary use original help");
+            var duty = release.Present("PCA9685_DUTY_EN", true);
+            var original = release.Present("PCA9685_DUTY_EN", false);
+            Check(original != null && original.Description.Contains("0 and 4096") &&
+                duty != null && duty.Description.StartsWith(original.Description + "\n\n中文说明：\n", StringComparison.Ordinal) &&
+                duty.SearchText.Contains("0 和 4096 超出") && duty.Units == original.Units &&
+                duty.Options == original.Options && duty.Options.StartsWith("0 65535\nbit 0:", StringComparison.Ordinal) &&
+                duty.Options.Contains("bit 15: Put CH16 to Duty-Cycle mode"),
+                "duty note explains the original range discrepancy without changing the bitmask");
+            CheckPx4DocumentOnly(release, "MIS_COMMAND_TOUT");
         }
     }
 
@@ -5344,6 +5384,56 @@ internal static class Program
             "<parameterDescriptionBundle>&extra;</parameterDescriptionBundle>");
         Rejects(() => new ParameterDescriptionStore("unused", dtd).Bundled(context),
             "official bundle still prohibits DTDs");
+    }
+
+    // Snapshot-bound notes are independent of the ordinary static Chinese() catalog.
+    // Read expectations from the three original resources, not from the rendered text.
+    private static Dictionary<(string Family, string Version, string Name), XElement> FormalNotes(string resource)
+    {
+        return ParameterDescriptionSnapshot.ReadXml(Resource(resource), embedded: true).Root.Elements("release")
+            .Where(r => (string)r.Attribute("scope") == "formal")
+            .SelectMany(r => r.Elements("note"))
+            .ToDictionary(n => ((string)n.Parent.Attribute("family"), (string)n.Parent.Attribute("version"),
+                (string)n.Attribute("name")));
+    }
+
+    private static void CheckBoundNote(ParameterDescriptionCatalog catalog, ParameterDescriptionSnapshot snapshot,
+        ParameterDescriptionRecord record, ParameterDescriptionText text, XElement note, string heading)
+    {
+        var name = record.Name;
+        var english = record.English;
+        var fingerprint = record.Fingerprint;
+        var order = record.PairedOrder;
+        var notice = record.Ambiguous ? "\n\n[官方含多个定义，需核对适用机型或后端]" : "";
+        Check((string)note.Parent.Attribute("source") == snapshot.SourceSha256 &&
+            (string)note.Parent.Attribute("git") == snapshot.GitSha &&
+            (string)note.Attribute("fingerprint") == fingerprint &&
+            (string)note.Attribute("englishSha256") == ParameterDescriptionCatalog.Hash(Bytes(english)) &&
+            !string.IsNullOrWhiteSpace(note.Value) && text.Description == english + notice + "\n\n" + heading + note.Value,
+            "exact bound note, source and build: " + name);
+        try
+        {
+            record.English = english + " changed";
+            Check(catalog.Present(snapshot, name, true).Description == record.English + notice,
+                "changed English cannot inherit a bound note: " + name);
+            record.English = english;
+            record.Fingerprint = new string('0', 64);
+            Check(catalog.Present(snapshot, name, true).Description == english + notice,
+                "changed fingerprint cannot inherit a bound note: " + name);
+            if (note.Attribute("orderedSha256") != null)
+            {
+                record.Fingerprint = fingerprint;
+                record.PairedOrder = new string('0', 64);
+                Check(catalog.Present(snapshot, name, true).Description == english + notice,
+                    "changed definition order cannot inherit a paired note: " + name);
+            }
+        }
+        finally
+        {
+            record.English = english;
+            record.Fingerprint = fingerprint;
+            record.PairedOrder = order;
+        }
     }
 
     private static void CheckLuaParameterReferences(ParameterDescriptionStore store, ParameterDescriptionCatalog catalog)
@@ -6544,7 +6634,7 @@ internal static class Program
             Check(catalog.Chinese(scope, external.Name, "Description", null, external.English, out bool compassPending,
                 "changed-external-choice") == null && compassPending, "changed compass choices keep English");
             var compassOrientation = catalog.Present(metadata, "COMPASS_ORIENT", true);
-            Check(compassOrientation.SearchText.Contains("内置罗盘沿用 AHRS_ORIENTATION") &&
+            Check(compassOrientation.SearchText.Contains("只应用于标记为外置的对应罗盘；内置罗盘随 AHRS_ORIENTATION") &&
                 compassOrientation.SearchText.Contains("首个旧式方向 100 迁移到自定义 2") &&
                 compassOrientation.Options == catalog.Present(metadata, "COMPASS_ORIENT", false).Options &&
                 metadata.Find("COMPASS_DISBLMSK")?.Bits.Count == 21 &&
@@ -6635,6 +6725,9 @@ internal static class Program
             Check(catalog.Present(roverRc, name, true).Units == "PWM" &&
                 catalog.Present(roverRc, name, true).Options == catalog.Present(roverRc, name, false).Options,
                 "Rover RSSI endpoints keep their original PWM units and ranges");
+        var luaNotes = FormalNotes("lua");
+        var pairedNotes = FormalNotes("paired");
+        var commonNotes = FormalNotes("common");
         var osdTemperatureBatteryScopes = new HashSet<string>
         {
             "Copter-4.5.7", "Copter-4.6.3", "Copter-4.7.1", "Plane-4.5.7",
@@ -6660,20 +6753,30 @@ internal static class Program
                     var rawText = catalog.Present(snapshot, name, false);
                     var definitions = release.Descendants("param").Where(node => (string)node.Attribute("name") == name).ToArray();
                     var joined = string.Join("\n\n", definitions.Select(node => (string)node.Attribute("documentation")).Distinct());
-                    bool paired = (name.StartsWith("BATT", StringComparison.Ordinal) && !name.EndsWith("_VLT_OFFSET", StringComparison.Ordinal))
-                        || name == "ATC_RAT_PIT_P" || name == "H_SW_H3_ENABLE" || name == "H_SW_H3_SV2_POS"
-                        || name == "H_SW_H3_SV3_POS" || name == "H_SW_LIN_SVO";
+                    bool paired = pairedNotes.TryGetValue((family, version, name), out var orderedNote);
+                    bool common = commonNotes.TryGetValue((family, version, name), out var sharedNote);
+                    Check(paired != common, "one formal note type for conflicting definitions: " + name);
                     int count = paired && name.EndsWith("_I2C_ADDR", StringComparison.Ordinal) && version.StartsWith("4.7.", StringComparison.Ordinal) ? 3 : 2;
                     Check(definitions.Length == count && record.Name == name && record.English == joined && rawText.Description == joined,
                         "original definitions remain intact: " + name);
                     var heading = paired ? "按原文顺序列出的中文说明：\n定义 1（" : "各定义共用的中文说明：\n";
                     Check(text.Description.StartsWith(joined + "\n\n[官方含多个定义，需核对适用机型或后端]\n\n" + heading, StringComparison.Ordinal)
                         && text.Units == rawText.Units && text.Options == rawText.Options, "reviewed prose only: " + name);
+                    CheckBoundNote(catalog, snapshot, record, text, paired ? orderedNote : sharedNote,
+                        paired ? "按原文顺序列出的中文说明：\n" : heading);
                     continue;
                 }
                 Check(record.Name == name && record.English == english, "parameter name and English preserved: " + name);
                 bool tuneHasTranslatedOption = family == "Plane" && version == "4.7.3" && name == "TUNE_PARAM";
                 bool withheld = ConflictingDescriptions.Contains((family, version, name));
+                bool lua = luaNotes.TryGetValue((family, version, name), out var luaNote);
+                if (lua)
+                {
+                    Check(record.IsLuaScript && !string.IsNullOrWhiteSpace((string)luaNote.Attribute("script")),
+                        "Lua note is bound to a named script: " + name);
+                    CheckBoundNote(catalog, snapshot, record, text, luaNote,
+                        "官方 Lua 脚本参考（" + (string)luaNote.Attribute("script") + "，未确认设备加载）\n");
+                }
                 Check(withheld ? HasEnglishFallback(catalog, snapshot, name)
                     : text.Description.StartsWith(english, StringComparison.Ordinal)
                         && (text.Description.Contains("中文说明：")
@@ -6722,9 +6825,10 @@ internal static class Program
                     Check(text.Options.Split('\n').Contains(expected), "bit number and original label preserved: " + name);
                 }
                 bool recordPending;
-                Check(catalog.Chinese(context, name, "Description", null, record.English + " changed", out recordPending, record.Fingerprint) == null && recordPending == !withheld,
+                bool expectStaticReview = !withheld && !lua;
+                Check(catalog.Chinese(context, name, "Description", null, record.English + " changed", out recordPending, record.Fingerprint) == null && recordPending == expectStaticReview,
                     "every record rejects changed English: " + name);
-                Check(catalog.Chinese(context, name, "Description", null, record.English, out recordPending, "changed-record") == null && recordPending == !withheld,
+                Check(catalog.Chinese(context, name, "Description", null, record.English, out recordPending, "changed-record") == null && recordPending == expectStaticReview,
                     "every record rejects changed source fields: " + name);
             }
             Check(catalog.Present(snapshot, "NOT_A_PARAMETER", true) == null, "missing translation falls back");
