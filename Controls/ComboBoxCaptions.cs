@@ -29,10 +29,10 @@ namespace MissionPlanner.Controls
         }
 
         // Paint bilingual labels without changing Text/SelectedValue used by event handlers.
-        internal static void Attach(ComboBox combo, Func<string, string> caption)
+        internal static void Attach(ComboBox combo, Func<string, string> caption, int padding = 6)
         {
             combo.DrawMode = DrawMode.OwnerDrawFixed;
-            combo.ItemHeight = Math.Max(combo.ItemHeight, combo.Font.Height + 6);
+            combo.ItemHeight = Math.Max(combo.ItemHeight, combo.Font.Height + padding);
             combo.DrawItem += (sender, e) =>
             {
                 e.DrawBackground();
