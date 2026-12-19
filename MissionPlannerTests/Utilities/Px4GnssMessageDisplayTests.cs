@@ -363,6 +363,246 @@ namespace MissionPlannerTests.Utilities
             }
         }
 
+        [TestMethod]
+        public void Px4HeartbeatOnlyReplayUsesReviewedDiagnosticsAndLinkNumbers()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            var notices = new (string Raw, MAV_SEVERITY Level, string Chinese)[]
+            {
+                ("data link #0 lost", info, "数据链路 #0 已断开"),
+                ("ALL DATA LINKS LOST", critical, "所有数据链路均已断开"),
+                ("data link #3 regained", info, "数据链路 #3 已恢复"),
+                ("ALL DATA LINKS LOST", critical, "所有数据链路均已断开"),
+                ("data link #1 regained", info, "数据链路 #1 已恢复"),
+                ("data link #2 lost", info, "数据链路 #2 已断开"),
+                ("GPS fix lost", critical, "GPS 定位已丢失"),
+                ("GPS fix regained", critical, "GPS 定位已恢复"),
+                ("PREFLIGHT FAIL: CHECK AIRSPEED CAL OR PITOT", critical, "预检失败：请检查空速校准或皮托管"),
+                ("Preflight Fail: check Airspeed Cal or Pitot", critical, "预检失败：请检查空速校准或皮托管"),
+                ("Not enough bandwidth to enable log streaming", critical, "带宽不足，无法启用日志流"),
+                ("Launch detection running", critical, "起飞检测正在运行"),
+                ("Landing, flaring", info, "正在着陆，进入拉平阶段"),
+                ("NOT ARMING: Switch to a manual mode first.", critical, "拒绝解锁！请先切换到手动模式"),
+                ("Planned mission fails check. Please upload again.", critical, "规划的航线未通过检查，请重新上传。"),
+                ("Executing mission.", info, "正在执行任务"),
+                ("ARMED by arm/disarm component command", info, "解锁原因：组件解锁或上锁命令"),
+                ("DISARMED by arm/disarm component command", info, "上锁原因：组件解锁或上锁命令"),
+                ("Failsafe mode enabled", info, "失效保护模式已启用"),
+                ("Failsafe mode disabled", info, "失效保护模式已停用"),
+                ("LOW BATTERY, RETURN TO LAND ADVISED", critical, "电池电量低，建议返航降落"),
+                ("CRITICAL BATTERY, RETURN TO LAUNCH ADVISED!", MAV_SEVERITY.EMERGENCY, "电池达到临界电量，建议返航！"),
+                ("DANGEROUS BATTERY LEVEL, LANDING ADVISED!", MAV_SEVERITY.EMERGENCY, "电池电量极低，建议降落！"),
+                ("Preflight Fail: High Gyro Bias", critical, "预检失败：陀螺仪偏置过大"),
+                ("Preflight Fail: Battery unhealthy", critical, "预检失败：电池状态异常"),
+                ("Preflight Fail: ESC telemetry missing", critical, "预检失败：缺少电调遥测"),
+                ("Preflight Fail: GPS PDOP too high", critical, "预检失败：GPS PDOP 过大"),
+                ("Error loading settings\t", critical, "加载设置失败"),
+                ("Error saving settings\t", critical, "保存设置失败"),
+                ("GNSS data fusion stopped\t", MAV_SEVERITY.WARNING, "GNSS 数据融合已停止"),
+                ("GNSS data fusion started\t", info, "GNSS 数据融合已开始"),
+            };
+            var previousSettings = Settings.config;
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var speaker = new SpeechQueue();
+            try
+            {
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                Settings.Instance["speechenable"] = "True";
+                Settings.Instance["severity"] = "4";
+                MAVLinkInterface.Speech = speaker;
+                using (var replay = new Replay())
+                {
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove(vehicle: MAV_TYPE.FIXED_WING, sendVersion: false);
+                    for (int i = 0; i < notices.Length; i++)
+                    {
+                        var n = notices[i];
+                        replay.Status(n.Raw, n.Level, (ushort)i);
+                        Assert.AreEqual(n.Chinese, replay.Suffix(i), n.Raw);
+                    }
+                    var rows = replay.Receiver.MAVlist[1, 1].cs.messages;
+                    CollectionAssert.AreEqual(notices.Select(n => (n.Raw, (byte)n.Level)).ToArray(),
+                        rows.Select(r => (r.message, r.severity)).ToArray());
+                    CollectionAssert.AreEqual(notices.Where(n => n.Level != info).Select(n => n.Chinese).ToArray(),
+                        speaker.Accepted);
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                Settings.config = previousSettings;
+            }
+        }
+
+        [TestMethod]
+        public void Px4HeartbeatOnlyReplayKeepsDiagnosticBoundaries()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const string link = "ALL DATA LINKS LOST";
+            using (var replay = new Replay())
+            {
+                replay.Receiver.sysidcurrent = 1;
+                replay.Receiver.compidcurrent = 1;
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, sendVersion: false);
+                replay.Status("data link #4 lost", info, 1);
+                replay.Status("data link #00 regained", info, 2);
+                replay.Status("data link #1 lost", critical, 3);
+                replay.Status("data link #3 regaine", info, 4);
+                replay.Status(link, info, 5);
+                replay.Status("Launch detection running", info, 6);
+                replay.Status("GPS fix lost\0X", critical, 7);
+                replay.Status("Error loading settings", critical, 8);
+                replay.Status("DANGEROUS BATTERY LEVEL, LANDING ADVISED!", critical, 9);
+                replay.Status("Preflight: GPS PDOP too high", critical, 10);
+                replay.Status("Not enough bandwidth to enable log streaming...", critical, 11);
+                for (int i = 0; i < 11; i++)
+                    Assert.IsNull(replay.Suffix(i), i.ToString());
+                replay.Status(link, critical, 12, system: 2);
+                replay.Status(link, critical, 13, component: 42);
+                Assert.IsNull(replay.Suffix(0, system: 2));
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                // The selected system also mirrors other components into its primary list.
+                Assert.AreEqual("42 : " + link, replay.Receiver.MAVlist[1, 1].cs.messages[11].message);
+                Assert.IsNull(replay.Suffix(11));
+                replay.Status(link, critical, 14);
+                Assert.AreEqual("所有数据链路均已断开", replay.Suffix(12));
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING);
+                Assert.IsNull(replay.Suffix(12));
+                replay.Status(link, critical, 15);
+                Assert.IsNull(replay.Suffix(13));
+            }
+            using (var replay = new Replay())
+            {
+                replay.Prove(sendVersion: false);
+                replay.Status("Launch detection running", critical, 1);
+                replay.Status("Landing, flaring", info, 2);
+                replay.Status("PREFLIGHT FAIL: CHECK AIRSPEED CAL OR PITOT", critical, 3);
+                for (int i = 0; i < 3; i++)
+                    Assert.IsNull(replay.Suffix(i));
+                replay.Status("data link #3 lost", info, 4);
+                Assert.AreEqual("数据链路 #3 已断开", replay.Suffix(3));
+                replay.Prove(hash: new byte[8]);
+                replay.Status("data link #3 lost", info, 5);
+                Assert.IsNull(replay.Suffix(4));
+            }
+        }
+
+        [TestMethod]
+        public void Px4HeartbeatOnlyFixedWingStatusKeepsOffsetsAndSpeech()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            var notices = new (string Raw, MAV_SEVERITY Level, string Chinese)[]
+            {
+                ("Mission rejected: land start required.", critical, "任务被拒绝：需要着陆起始项。"),
+                ("Mission rejected: adjust landing approach.", critical, "任务被拒绝：请调整着陆进近。"),
+                ("Mission rejected: need landing approach.", critical, "任务被拒绝：需要着陆进近段。"),
+                ("Move down -3.9m or move further away by 27.4m.", critical, "向下移动 -3.9m，或将距离再增加 27.4m。"),
+                ("Move down -30.7m or move further away by 218.5m.", critical, "向下移动 -30.7m，或将距离再增加 218.5m。"),
+                ("Move down -0.7m or move further away by 5.1m.", critical, "向下移动 -0.7m，或将距离再增加 5.1m。"),
+                ("Move down -1.0m or move further away by 20.0m.", critical, "向下移动 -1.0m，或将距离再增加 20.0m。"),
+                ("Failsafe enabled: no global position", critical, "失效保护已启用：无全局位置"),
+                ("Global position failure: fixed bank loiter", critical, "全局定位失效：以固定坡度角盘旋"),
+                ("Landing, on slope", info, "正在着陆，已进入下滑道"),
+                ("Landing, heading hold", info, "正在着陆，保持航向"),
+                ("Landing, limiting throttle", info, "正在着陆，限制油门"),
+            };
+            var previousSettings = Settings.config;
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var speaker = new SpeechQueue();
+            try
+            {
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                Settings.Instance["speechenable"] = "True";
+                Settings.Instance["severity"] = "4";
+                MAVLinkInterface.Speech = speaker;
+                using (var replay = new Replay())
+                {
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove(vehicle: MAV_TYPE.FIXED_WING, sendVersion: false);
+                    for (int i = 0; i < notices.Length; i++)
+                    {
+                        var item = notices[i];
+                        replay.Status(item.Raw, item.Level, (ushort)i);
+                        Assert.AreEqual(item.Chinese, replay.Suffix(i), item.Raw);
+                    }
+                    var rows = replay.Receiver.MAVlist[1, 1].cs.messages;
+                    CollectionAssert.AreEqual(notices.Select(n => (n.Raw, (byte)n.Level)).ToArray(),
+                        rows.Select(r => (r.message, r.severity)).ToArray());
+                    CollectionAssert.AreEqual(notices.Where(n => n.Level == critical).Select(n => n.Chinese).ToArray(),
+                        speaker.Accepted);
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
+                    for (int i = 0; i < notices.Length; i++)
+                        Assert.IsNull(replay.Suffix(i));
+                }
+            }
+            finally
+            {
+                Settings.config = previousSettings;
+                MAVLinkInterface.Speech = previousSpeaker;
+            }
+        }
+
+        [TestMethod]
+        public void Px4HeartbeatOnlyFixedWingStatusRejectsUnverifiedForms()
+        {
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const string offset = "Move down -3.9m or move further away by 27.4m.";
+            const string landing = "Landing, on slope";
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, sendVersion: false);
+                var invalid = new[]
+                {
+                    "Move down -3.9m or move further away by 27.4m",
+                    "Move down -3.90m or move further away by 27.4m.",
+                    "Move down -3.9m or move further away by -2.0m.",
+                    "Move down -3,9m or move further away by 27.4m.",
+                    "Move down -03.9m or move further away by 27.4m.",
+                    "Move down -3.9m or move further away by NaNm.",
+                    "Move down -3.9m or move further away by 27.4m.\t",
+                    "Mission rejected: need landing approach",
+                    "Failsafe enabled: no global position\0X",
+                };
+                for (int i = 0; i < invalid.Length; i++)
+                {
+                    replay.Status(invalid[i], critical, (ushort)i);
+                    Assert.IsNull(replay.Suffix(i), invalid[i]);
+                }
+                replay.Status(landing, critical, 20);
+                replay.Status(offset, info, 21);
+                replay.Status("[logger] file: /fs/microsd/log/2024-01-01/00_00_0", info, 22);
+                for (int i = 0; i < 3; i++)
+                    Assert.IsNull(replay.Suffix(invalid.Length + i));
+                replay.Status(offset, critical, 23, system: 2);
+                replay.Status(landing, info, 24, component: 42);
+                Assert.IsNull(replay.Suffix(0, system: 2));
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+            using (var replay = new Replay())
+            {
+                replay.Prove(sendVersion: false);
+                replay.Status(landing, info, 1);
+                replay.Status(offset, critical, 2);
+                replay.Status("Failsafe enabled: no global position", critical, 3);
+                for (int i = 0; i < 3; i++)
+                    Assert.IsNull(replay.Suffix(i));
+            }
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING);
+                replay.Status(landing, info, 1);
+                replay.Status(offset, critical, 2);
+                Assert.IsNull(replay.Suffix(0));
+                Assert.IsNull(replay.Suffix(1));
+            }
+        }
+
         private sealed class Replay : IDisposable
         {
             private readonly MemoryStream log = new MemoryStream();

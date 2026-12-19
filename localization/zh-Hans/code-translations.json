@@ -11780,5 +11780,14 @@
   "GPS {0}: probing for u-blox at 230400 baud": "GPS {0}：以 230400 baud 探测 u-blox",
   "ArduCopter V4.8.0-dev (f6f7ff25)": "ArduCopter 固件 4.8.0 开发版（f6f7ff25）",
   "ArduPlane V4.8.0-dev (f6f7ff25)": "ArduPlane 固件 4.8.0 开发版（f6f7ff25）",
-  "ArduRover V4.8.0-dev (f6f7ff25)": "ArduRover 固件 4.8.0 开发版（f6f7ff25）"
+  "ArduRover V4.8.0-dev (f6f7ff25)": "ArduRover 固件 4.8.0 开发版（f6f7ff25）",
+  "Mission rejected: land start required.": "任务被拒绝：需要着陆起始项。",
+  "Mission rejected: adjust landing approach.": "任务被拒绝：请调整着陆进近。",
+  "Mission rejected: need landing approach.": "任务被拒绝：需要着陆进近段。",
+  "Move down {0}m or move further away by {1}m.": "向下移动 {0}m，或将距离再增加 {1}m。",
+  "Failsafe enabled: no global position": "失效保护已启用：无全局位置",
+  "Global position failure: fixed bank loiter": "全局定位失效：以固定坡度角盘旋",
+  "Landing, on slope": "正在着陆，已进入下滑道",
+  "Landing, heading hold": "正在着陆，保持航向",
+  "Landing, limiting throttle": "正在着陆，限制油门"
 }

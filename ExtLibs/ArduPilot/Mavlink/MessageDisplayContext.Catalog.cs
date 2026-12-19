@@ -1322,7 +1322,11 @@ namespace MissionPlanner
             if (raw == null || state.Heartbeat != Family.Px4 || !IsEarlierPx4DiagnosticSource(state))
                 return null;
 
-            var format = HistoricalPx4LinkFormat(state.Version);
+            return Px4LinkTranslation(state, raw, severity, HistoricalPx4LinkFormat(state.Version));
+        }
+
+        private static Func<string> Px4LinkTranslation(State state, string raw, byte severity, Px4LinkFormat format)
+        {
             if (HistoricalPx4LinkLiterals.TryGetValue((severity, raw), out var rule) && (rule.Formats & format) != 0)
                 return () => IsEarlierPx4DiagnosticSource(state) ? ReviewedLiteral(rule.Key ?? raw) : null;
 
@@ -1344,16 +1348,79 @@ namespace MissionPlanner
             state.Version == 0 && state.Heartbeat == Family.Px4 && !state.Conflict &&
             IsEarlierPx4DiagnosticSource(state);
 
-        private static Func<string> Px4HeartbeatOnlyReplayTranslation(string raw, byte severity)
+        // Legacy fixed-wing STATUSTEXT carries a signed downward offset and an
+        // unsigned distance. Both fields use one decimal place, including zeroes.
+        private static readonly Regex Px4LandingOffset = ExactHistoricalFormat(
+            @"Move down (-(?:0|[1-9][0-9]*)\.[0-9])m or move further away by ((?:0|[1-9][0-9]*)\.[0-9])m\.");
+
+        // Only these complete, unambiguous health messages can use the historical
+        // severity table without a release. Do not infer a version from the wording.
+        private static bool IsPx4CommonReplayHealth(string raw, byte severity, bool fixedWing)
         {
+            switch (raw)
+            {
+                case "PREFLIGHT FAIL: CHECK AIRSPEED CAL OR PITOT" when fixedWing:
+                case "Preflight Fail: check Airspeed Cal or Pitot" when fixedWing:
+                case "Preflight Fail: High Gyro Bias":
+                case "Preflight Fail: Battery unhealthy":
+                case "Preflight Fail: ESC telemetry missing":
+                case "Preflight Fail: GPS PDOP too high":
+                case "Error loading settings\t":
+                case "Error saving settings\t":
+                case "GPS fix lost":
+                case "GPS fix regained":
+                case Px4GnssFusionStopped:
+                case Px4GnssFusionStarted:
+                case "LOW BATTERY, RETURN TO LAND ADVISED":
+                case "CRITICAL BATTERY, RETURN TO LAUNCH ADVISED!":
+                case "DANGEROUS BATTERY LEVEL, LANDING ADVISED!":
+                case "Failsafe mode enabled":
+                case "Failsafe mode disabled":
+                case "ARMED by arm/disarm component command":
+                case "DISARMED by arm/disarm component command":
+                case "Planned mission fails check. Please upload again.":
+                    return HistoricalPx4HealthScopes.ContainsKey((severity, raw));
+                default:
+                    return false;
+            }
+        }
+
+        private static Func<string> Px4HeartbeatOnlyReplayTranslation(State state, string raw, byte severity)
+        {
+            bool fixedWing = state.HeartbeatType == (byte)MAVLink.MAV_TYPE.FIXED_WING;
+            if (IsPx4CommonReplayHealth(raw, severity, fixedWing))
+                return () => ReviewedLiteral(raw);
+
+            // The numbered family has distinct wire forms and a bounded link index.
+            var link = Px4LinkTranslation(state, raw, severity, Px4LinkFormat.Numbered);
+            if (link != null)
+                return link;
+
             if (severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL)
             {
                 switch (raw)
                 {
+                    case "Mission rejected: land start required." when fixedWing:
+                    case "Mission rejected: adjust landing approach." when fixedWing:
+                    case "Mission rejected: need landing approach." when fixedWing:
+                    case "Failsafe enabled: no global position" when fixedWing:
+                    case "Global position failure: fixed bank loiter" when fixedWing:
                     case "Preflight Fail: High Accelerometer Bias":
+                    // Reuse the wording only. Legacy fixed-wing STATUSTEXT is CRITICAL.
+                    case "Launch detection running" when fixedWing:
                         return () => ReviewedLiteral(raw);
+                    case "Not enough bandwidth to enable log streaming":
+                        return () => ReviewedLiteral(Px4LogStreamBandwidthInsufficient);
+                    case "NOT ARMING: Switch to a manual mode first.":
+                        return () => ReviewedLiteral("Not arming! Switch to a manual mode first");
                     case "WPM: REJ. CMD: partner id mismatch":
                         return () => ReviewedLiteral(raw + "\t");
+                }
+                if (fixedWing && raw.StartsWith("Move down ", StringComparison.Ordinal))
+                {
+                    var offset = Px4LandingOffset.Match(raw);
+                    if (offset.Success)
+                        return ReviewedNumericFormat("Move down {0}m or move further away by {1}m.", offset);
                 }
             }
             if (severity != (byte)MAVLink.MAV_SEVERITY.INFO)
@@ -1363,9 +1430,15 @@ namespace MissionPlanner
             {
                 case "Takeoff detected":
                 case "Landing detected":
+                case "Landing, on slope" when fixedWing:
+                case "Landing, heading hold" when fixedWing:
+                case "Landing, limiting throttle" when fixedWing:
+                case "Landing, flaring" when fixedWing:
                 case "Pilot took over control using sticks":
                 case "DISARMED by Auto disarm initiated":
                     return () => ReviewedLiteral(raw);
+                case "Executing mission.":
+                    return () => ReviewedLiteral("Executing Mission");
                 case "RTL HOME activated":
                 case "RTL: landing at home position.":
                     return () => ReviewedLiteral(raw + "\t");

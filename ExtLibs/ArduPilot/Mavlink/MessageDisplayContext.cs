@@ -580,7 +580,7 @@ namespace MissionPlanner
                 return;
             bool heartbeatOnly = fromLogPlayback && IsPx4HeartbeatOnly(s);
             var reviewedList = heartbeatOnly
-                ? Px4HeartbeatOnlyReplayTranslation(row.message, row.severity)
+                ? Px4HeartbeatOnlyReplayTranslation(s, row.message, row.severity)
                 : ReviewedStatusTextTranslation(s, row.message, row.severity) ??
                   (fromLogPlayback ? Px4StockReplayListTranslation(s, row.message, row.severity) : null);
             if (reviewedList == null && (s.ReviewedArduPilotOnly || !MatchesFirmwareFamily(s.Heartbeat, s.Version))) return;

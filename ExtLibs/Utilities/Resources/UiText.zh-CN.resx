@@ -12689,6 +12689,10 @@ Ctrl+O 从文件加载</value>
     <value>失效保护已触发，将在 {1} 秒后切换至{0}</value>
     <comment>"Failsafe activated: switching to {0} in {1} seconds"</comment>
   </data>
+  <data name="1c49cc26504cdf997c0361e994914d93a322ecdb3b5dcce25cf9a741e53672a6" xml:space="preserve">
+    <value>失效保护已启用：无全局位置</value>
+    <comment>"Failsafe enabled: no global position"</comment>
+  </data>
   <data name="600b1d96035851d602744213f883cbc238e0fdead1ee4cf7189482cf86ba81e2" xml:space="preserve">
     <value>失效保护模式已启动</value>
     <comment>"Failsafe mode activated"</comment>
@@ -15007,6 +15011,10 @@ Ctrl+O 从文件加载</value>
   <data name="c1981e9f46e658aeac49292596068d08ce760a8919fcc0ef4d519a526d984f2a" xml:space="preserve">
     <value>需要全局位置估计</value>
     <comment>"Global position estimate required"</comment>
+  </data>
+  <data name="ee5ff8752b7060a53b556dca69dbdcca11bb2e9d5b7bcf6f8bcb89f6e814e242" xml:space="preserve">
+    <value>全局定位失效：以固定坡度角盘旋</value>
+    <comment>"Global position failure: fixed bank loiter"</comment>
   </data>
   <data name="693f2287427d8918e99b7a36d53e39ae501e7fe430a8b9ab51cd09b74bc71cd6" xml:space="preserve">
     <value>需要全局位置</value>
@@ -18570,6 +18578,18 @@ Ctrl+O 从文件加载</value>
   <data name="19b34c4ea0a79b308e551b1b26f28e79fae755decb1e75e7751b34ca68b50d2b" xml:space="preserve">
     <value>正在着陆，进入拉平阶段</value>
     <comment>"Landing, flaring"</comment>
+  </data>
+  <data name="f69d16e7de81a5b06ff248a9f8f3282f8f9bd26a8073f641d6060d53e4f7eef7" xml:space="preserve">
+    <value>正在着陆，保持航向</value>
+    <comment>"Landing, heading hold"</comment>
+  </data>
+  <data name="b45aa0e2449ebc374c3b356e11b5cf5cc84187f4df5f0ad32b3b0eec07163ffd" xml:space="preserve">
+    <value>正在着陆，限制油门</value>
+    <comment>"Landing, limiting throttle"</comment>
+  </data>
+  <data name="25ba6fdc9871f1ebf3470fc91c1f24aa647765d90cc897292ebff6e4310b38fe" xml:space="preserve">
+    <value>正在着陆，已进入下滑道</value>
+    <comment>"Landing, on slope"</comment>
   </data>
   <data name="0cc6ecf1f10e236d4202162db5406c5b3a556cd254652e727acc1f2d59437b6f" xml:space="preserve">
     <value>起落架：放下</value>
@@ -29229,6 +29249,10 @@ Ctrl+O 从文件加载</value>
     <value>任务被拒绝：需要起飞航点</value>
     <comment>"Mission rejected: Takeoff waypoint required.\t"</comment>
   </data>
+  <data name="5ac0e7b780d0553a1858a11b71bc79cd1a1c997548506dd1c49ece7a9fd85a2f" xml:space="preserve">
+    <value>任务被拒绝：请调整着陆进近。</value>
+    <comment>"Mission rejected: adjust landing approach."</comment>
+  </data>
   <data name="096aaf7ce4a77e00104083bdd945a3345324f9c887b84afd1d89de38602a1a0d" xml:space="preserve">
     <value>任务被拒绝：读取第 {0} 项失败（dm_id={1}）</value>
     <comment>"Mission rejected: dataman read failed at item {0} (dm_id={1})"</comment>
@@ -29249,9 +29273,17 @@ Ctrl+O 从文件加载</value>
     <value>任务被拒绝：着陆起始项不能位于 RTL 项之前</value>
     <comment>"Mission rejected: land start item before RTL item is not possible"</comment>
   </data>
+  <data name="dd1497a9b0896f5f737927f8a58b22134bf34c88645687f0cc8d4f186b141a7e" xml:space="preserve">
+    <value>任务被拒绝：需要着陆起始项。</value>
+    <comment>"Mission rejected: land start required."</comment>
+  </data>
   <data name="143b66c6c57b730d8722aa70534edcb039720e985512b924a900cca25f2cfe9b" xml:space="preserve">
     <value>任务被拒绝：含多个着陆起始指令</value>
     <comment>"Mission rejected: more than one land start commands"</comment>
+  </data>
+  <data name="cf16d90f7793e5076672b5dabe8a70ea5cd3520fecdb8bb533de121236852521" xml:space="preserve">
+    <value>任务被拒绝：需要着陆进近段。</value>
+    <comment>"Mission rejected: need landing approach."</comment>
   </data>
   <data name="240c94becabcde6ba2a848105e390678b5b9227d9f3dc3b65090efab14b1a161" xml:space="preserve">
     <value>任务被拒绝：第一项为着陆</value>
@@ -31784,6 +31816,10 @@ Ctrl+O 从文件加载</value>
   <data name="e008ac962ef494e39a3e3c1f44c10b17656bd3fe32336bc0cd2a365dd7c8ac95" xml:space="preserve">
     <value>移动摇杆或拨动开关即可查看对应的输入。为遥控通道分配输入时，请选择括号内的名称。</value>
     <comment>"Move a control to see which input it is. Choose the name in brackets for an RC channel."</comment>
+  </data>
+  <data name="25c02b77ba76181862499c400ab84a835ab596cd82a4bb32d279181ad6e36202" xml:space="preserve">
+    <value>向下移动 {0}m，或将距离再增加 {1}m。</value>
+    <comment>"Move down {0}m or move further away by {1}m."</comment>
   </data>
   <data name="6ee7a13439a6e525dbc3a35cf15b3e4ffd200dc5228b7e8fb2016b46f6d3c1c7" xml:space="preserve">
     <value>移动基站</value>
