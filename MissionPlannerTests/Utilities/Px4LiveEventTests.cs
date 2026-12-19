@@ -197,7 +197,8 @@ namespace MissionPlannerTests.Utilities
                 Assert.IsNull(translate.Invoke(null, new object[] { (0x011100ffu, "00-00-00-C4-D1-2A-F1-D6"), catalog, item }));
                 Assert.AreEqual("飞行终止功能已激活", Describe(MakeCatalog(0x21903a56u, 0x463de98bu), item).suffix?.Invoke());
                 Assert.IsNull(Describe(MakeCatalog(0x6b2c37c2u, 0x463de98bu), item).suffix);
-                Assert.IsNull(Describe(MakeCatalog(0xea2ce734u, 0x06740718u), item).suffix);
+                Assert.AreEqual("飞行终止功能已激活", Describe(MakeCatalog(0xea2ce734u, 0x06740718u), item).suffix?.Invoke());
+                Assert.IsNull(Describe(MakeCatalog(0xea2ce734u, 0x463de98bu), item).suffix);
                 Assert.IsNull(Describe(MakeCatalog(0x6b2c37c2u, 0xe43faa0bu, group: "health"), item).suffix);
                 Assert.IsNull(Describe(MakeCatalog(0x6b2c37c2u, 0xe43faa0bu, key: name + "_other"), item).suffix);
                 Assert.IsNull(Describe(MakeCatalog(0x6b2c37c2u, 0xe43faa0bu, body: text + "!"), item).suffix);
