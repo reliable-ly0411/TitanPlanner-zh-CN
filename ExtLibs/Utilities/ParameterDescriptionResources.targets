@@ -3,6 +3,9 @@
     <_Px4ComponentCrcs>$(MSBuildThisFileDirectory)../../localization/parameters/px4-component-crcs.xml</_Px4ComponentCrcs>
   </PropertyGroup>
   <ItemGroup>
+    <_ParameterDescriptionXml Include="$(MSBuildThisFileDirectory)../../localization/parameters/simulator-first-batch.xml"
+                              LogicalName="MissionPlanner.Utilities.ParameterDescriptions.simulator.xml" WithCulture="false"
+                              OutputFileName="simulator-first-batch.zip" />
     <_ParameterDescriptionXml Include="$(MSBuildThisFileDirectory)../../localization/parameters/px4-sd-logging.zh-CN.xml.gz"
                               LogicalName="MissionPlanner.Utilities.ParameterDescriptions.px4.xml" WithCulture="false"
                               NormalizeGzipHeader="true" CompactXml="true" OutputFileName="px4-sd-logging.zh-CN.xml.gz" />
@@ -34,7 +37,33 @@
             using (var input = File.OpenRead(SourceFile))
             using (var output = File.Create(temporary))
             {
-                using (var compressed = new GZipStream(output, CompressionLevel.Optimal, leaveOpen: true))
+                // Select a single airframe/build at runtime, without decompressing unrelated firmware.
+                if (Path.GetExtension(DestinationFile) == ".zip")
+                {
+                    var settings = new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null };
+                    var identities = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
+                    using (var reader = XmlReader.Create(input, settings))
+                    using (var archive = new ZipArchive(output, ZipArchiveMode.Create, leaveOpen: true))
+                    {
+                        reader.MoveToContent();
+                        reader.ReadStartElement("releases");
+                        while (reader.MoveToContent() == XmlNodeType.Element)
+                        {
+                            if (!reader.IsStartElement("release")) throw new InvalidDataException("Expected release.");
+                            var key = string.Join("/", reader.GetAttribute("family"), reader.GetAttribute("version"),
+                                reader.GetAttribute("firmwareType"), reader.GetAttribute("gitSha"));
+                            if (!identities.Add(key)) throw new InvalidDataException("Duplicate firmware " + key);
+                            var entry = archive.CreateEntry(key, CompressionLevel.Optimal);
+                            entry.LastWriteTime = new DateTimeOffset(1980, 1, 1, 0, 0, 0, TimeSpan.Zero);
+                            using (var part = entry.Open())
+                            using (var writer = XmlWriter.Create(part, new XmlWriterSettings { OmitXmlDeclaration = true }))
+                                writer.WriteNode(reader, true);
+                        }
+                        reader.ReadEndElement();
+                        if (!reader.EOF) reader.MoveToContent();
+                    }
+                }
+                else using (var compressed = new GZipStream(output, CompressionLevel.Optimal, leaveOpen: true))
                 {
                     if (CompactXml == "true")
                     {

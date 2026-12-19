@@ -894,6 +894,28 @@ namespace MissionPlanner.Utilities
 
         private static XElement ReadRelease(byte[] data, string family, string version, int? firmwareType = null, string build = null)
         {
+            // Current simulator bundles index the complete source identity. Older bundles are XML or gzip.
+            if (firmwareType.HasValue && data.Length >= 4 && data[0] == 'P' && data[1] == 'K')
+            {
+                var prefix = string.Join("/", family, version, firmwareType.Value.ToString(CultureInfo.InvariantCulture), build);
+                using (var archive = new ZipArchive(new MemoryStream(data, writable: false), ZipArchiveMode.Read))
+                {
+                    var matches = archive.Entries.Where(e => e.FullName.StartsWith(prefix, StringComparison.Ordinal)).Take(2).ToArray();
+                    if (matches.Length == 0) return null;
+                    if (matches.Length != 1) throw new InvalidDataException("Ambiguous simulator firmware identity.");
+                    using (var input = matches[0].Open())
+                    using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(input, embedded: true))
+                    {
+                        var selected = XDocument.Load(reader).Root;
+                        if (selected?.Name != "release" || matches[0].FullName != string.Join("/",
+                            (string)selected.Attribute("family"), (string)selected.Attribute("version"),
+                            (string)selected.Attribute("firmwareType"), (string)selected.Attribute("gitSha")))
+                            throw new InvalidDataException("Simulator index and release identity differ.");
+                        return selected;
+                    }
+                }
+            }
+
             XElement release = null;
             using (var stream = ParameterDescriptionSnapshot.OpenDescriptionStream(data, embedded: true))
             using (var reader = firmwareType.HasValue

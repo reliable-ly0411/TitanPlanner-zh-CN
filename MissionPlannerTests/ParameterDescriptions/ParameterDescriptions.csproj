@@ -14,7 +14,6 @@
     <EmbeddedResource Include="../../localization/parameters/paired-descriptions.zh-CN.xml" LogicalName="MissionPlanner.Utilities.ParameterDescriptions.paired.xml" WithCulture="false" />
     <EmbeddedResource Include="../../localization/parameters/zh-CN.xml" LogicalName="MissionPlanner.Utilities.ParameterDescriptions.zh-CN.xml" />
     <EmbeddedResource Include="../../localization/parameters/official-first-batch.xml.gz" LogicalName="MissionPlanner.Utilities.ParameterDescriptions.official.xml" />
-    <EmbeddedResource Include="../../localization/parameters/simulator-first-batch.xml" LogicalName="MissionPlanner.Utilities.ParameterDescriptions.simulator.xml" />
   </ItemGroup>
   <Import Project="../../ExtLibs/Utilities/ParameterDescriptionResources.targets" />
 </Project>

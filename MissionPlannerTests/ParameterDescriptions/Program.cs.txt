@@ -5464,6 +5464,37 @@ internal static class Program
             Console.WriteLine("Plane field beta: " + assertions + " assertions passed.");
             return;
         }
+        if (args.Length == 1 && args[0] == "--simulator-index")
+        {
+            var bytes = Resource("simulator");
+            Check(bytes[0] == 'P' && bytes[1] == 'K', "simulator XML indexed by firmware");
+            var store = new ParameterDescriptionStore("unused", null, null, null, bytes);
+            var notes = new ParameterDescriptionCatalog(Encoding.UTF8.GetBytes("<parameterTranslations/>"));
+            foreach (var model in new[] { "ArduCopter", "ArduPlane", "ArduRover" })
+            {
+                var vehicle = model == "ArduCopter" ? "ArduCopter2" : model;
+                var version = new Version(4, 8, 0, 0);
+                var current = store.IdentifyFirmware(vehicle, model + " V4.8.0-dev (f6f7ff25)", version, Bytes("f6f7ff25"), true);
+                var old = store.IdentifyFirmware(vehicle, null, version, Bytes("a74db4b1"), true);
+                var latest = store.Bundled(current);
+                Check(notes.Present(latest, "TEMP1_DEV_ID", true).SearchText.Contains("温度传感器") &&
+                    store.Bundled(old).Find("TEMP1_DEV_ID") == null, vehicle + " isolates two Dev builds");
+                Check(store.IdentifyFirmware(vehicle, null, version, Bytes("deadbeef"), true) == null &&
+                    store.IdentifyFirmware(vehicle, model + " V4.8.0-dev (a74db4b1)", version, Bytes("f6f7ff25"), true) == null,
+                    vehicle + " unknown and conflicting build");
+                var beta = store.IdentifyFirmware(vehicle, model + " V4.7.4-beta1 (87818d91)", new Version(4, 7, 4, 128),
+                    Bytes("87818d91"), true);
+                Check(notes.Present(store.Bundled(beta), "SERVO1_FUNCTION", true).SearchText.Contains("功能"),
+                    vehicle + " beta channel description");
+                Check(OfflineParameterReference.ForKey("ARM_C_RTL_ALT_M").Any(d =>
+                    d.Matches(latest.GitSha) && d.Matches("ARM_C_RTL_ALT") && d.Matches("未确认设备加载")),
+                    vehicle + " script documentation kept separate");
+            }
+            Check(OfflineParameterReference.ForKey("CAN_D1_BITRATE").Any(d =>
+                d.Matches("e62e40a5") && d.Matches("P1 组")), "old CAN registration mismatch is reference-only");
+            Console.WriteLine("Simulator package index: " + assertions + " assertions passed.");
+            return;
+        }
         if (args.Length == 1 && (args[0] == "--network-reference-boundaries" || args[0] == "--simulator-channel-delta"))
         {
             var store = new ParameterDescriptionStore("unused", Resource("official"), null, null, Resource("simulator"));
@@ -5534,7 +5565,7 @@ internal static class Program
         if (args.Length == 0 || (args.Length == 1 && args[0] == "--offline-parameter-docs"))
         {
             var docs = OfflineParameterReference.Load();
-            Check(docs.Length == 2864, "offline documentation rows");
+            Check(docs.Length == 3007, "offline documentation rows");
             Check(docs.Count(d => d.Matches("uavcan.pubp-pres") && d.Matches("微秒") && d.Matches("卫星")) == 253,
                 "PX4 source unit discrepancy stays visible in documentation");
             Check(docs.Any(d => d.Matches("tofsense_id2") && d.Matches("未确认设备加载")), "Lua reference only");
@@ -5815,7 +5846,7 @@ internal static class Program
             }
             if (wording)
             {
-                Check(formalCount == 105 && simulatorCount == 25, "paired wording coverage");
+                Check(formalCount == 105 && simulatorCount == 35, "paired wording coverage");
                 var identity = Context("Copter", "4.7.3", "d9c5097c");
                 var pinned = bundled.Bundled(identity);
                 const string parameter = "H_SW_H3_SV2_POS";
@@ -5853,7 +5884,7 @@ internal static class Program
                 Console.WriteLine("Paired wording: " + formalCount + " formal, " + simulatorCount + " simulator, " + assertions + " assertions passed.");
                 return;
             }
-            Check(formalCount == 3040 && simulatorCount == 1696, "paired coverage by exact identity");
+            Check(formalCount == 3040 && simulatorCount == 2368, "paired coverage by exact identity");
             const string key = "BATT_I2C_ADDR";
             var exact = Context("Copter", "4.7.3", "d9c5097c");
             var known = bundled.Bundled(exact);
