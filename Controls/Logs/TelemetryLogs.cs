@@ -113,7 +113,7 @@ namespace MissionPlanner.Controls.Logs
 
             _root = new TableLayoutPanel
             {
-                Dock = DockStyle.Fill,
+                Dock = DockStyle.Top,
                 ColumnCount = 1,
                 RowCount = 5,
                 Margin = new Padding(0)
@@ -129,6 +129,26 @@ namespace MissionPlanner.Controls.Logs
             _root.Controls.Add(_open, 0, 2);
             _root.Controls.Add(playRow, 0, 3);
             _root.Controls.Add(_tools, 0, 4);
+            // A short Logs pane can leave a negative percentage row, drawing the status
+            // and playback controls over the header. Scroll the page, not the button rows.
+            AutoScroll = true;
+            void FitRows()
+            {
+                int width = Math.Max(1, ClientSize.Width - Padding.Horizontal -
+                                        SystemInformation.VerticalScrollBarWidth);
+                var available = new Size(width, 0);
+                // The first data row follows both the column headings and the group heading.
+                int height = _list.ColumnHeadersHeight + 2 * _list.RowTemplate.Height +
+                             (int) Math.Ceiling(_root.RowStyles[2].Height);
+                foreach (Control row in new Control[] {header, playRow, _tools})
+                    height += row.GetPreferredSize(available).Height + row.Margin.Vertical;
+                _root.Height = Math.Max(height, ClientSize.Height - Padding.Vertical);
+            }
+
+            SizeChanged += (s, e) => FitRows();
+            _tools.ControlAdded += (s, e) => FitRows();
+            _headerButtons.ControlAdded += (s, e) => FitRows();
+            FitRows();
             Controls.Add(_root);
 
             _lockWatch.Tick += (s, e) => UpdateLock();
