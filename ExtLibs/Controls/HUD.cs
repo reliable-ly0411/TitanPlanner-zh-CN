@@ -179,6 +179,7 @@ namespace MissionPlanner.Controls
         [DefaultValue(true)] public bool opengl { get; set; }
 
         [Browsable(false)] public bool npotSupported { get; private set; }
+        private TextureWrapMode textureWrap = TextureWrapMode.Clamp;
 
         public bool SixteenXNine = false;
 
@@ -1333,6 +1334,11 @@ namespace MissionPlanner.Controls
                     string majorString = versionString.Split(' ')[0];
                     var v = new Version(majorString);
                     npotSupported = v.Major >= 2;
+                    // Windows' GDI Generic implements GL 1.1. Edge clamping and
+                    // the compression hint only entered core GL in 1.2 and 1.3.
+                    textureWrap = v >= new Version(1, 2) ? TextureWrapMode.ClampToEdge : TextureWrapMode.Clamp;
+                    if (v >= new Version(1, 3))
+                        GL.Hint(HintTarget.TextureCompressionHint, HintMode.Nicest);
                 }
                 catch (Exception ex)
                 {
@@ -1347,8 +1353,6 @@ namespace MissionPlanner.Controls
                     GL.Hint(HintTarget.LineSmoothHint, HintMode.Nicest);
                     GL.Hint(HintTarget.PolygonSmoothHint, HintMode.Nicest);
                     GL.Hint(HintTarget.PointSmoothHint, HintMode.Nicest);
-
-                    GL.Hint(HintTarget.TextureCompressionHint, HintMode.Nicest);
                 }
                 catch (Exception ex)
                 {
@@ -1843,9 +1847,9 @@ namespace MissionPlanner.Controls
                 GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter,
                     (int) TextureMagFilter.Linear);
                 GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapS,
-                    (int) TextureWrapMode.ClampToEdge);
+                    (int) textureWrap);
                 GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapT,
-                    (int) TextureWrapMode.ClampToEdge);
+                    (int) textureWrap);
 
                 GL.Begin(PrimitiveType.TriangleStrip);
 
