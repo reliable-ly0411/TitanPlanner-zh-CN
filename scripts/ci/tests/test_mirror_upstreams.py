@@ -152,6 +152,21 @@ git push origin "$EXPECTED:refs/heads/missionmain"
             self.assertEqual(self.remote('missionmain'), self.mission_head)
             self.assertEqual(self.remote('Titanmain'), self.titan_base)
 
+    def test_only_permission_errors_can_use_the_scoped_key(self):
+        import runpy
+        from unittest.mock import Mock, patch
+        update = runpy.run_path(str(SCRIPT))['github_update']
+        fallback = Mock()
+        with patch.dict(update.__globals__, deploy=fallback), patch('subprocess.run') as api:
+            api.return_value = subprocess.CompletedProcess([], 1, stderr='not a fast-forward (HTTP 422)')
+            with self.assertRaises(RuntimeError):
+                update('Titanmain', self.titan_head, 'test-only')
+            fallback.assert_not_called()
+            api.return_value = subprocess.CompletedProcess(
+                [], 1, stderr='refusing to allow a GitHub App to create or update workflow')
+            update('Titanmain', self.titan_head, 'test-only')
+            fallback.assert_called_once_with('Titanmain', self.titan_head, 'test-only')
+
     def test_cli_rejects_unknown_or_multiple_mirrors(self):
         for args in (('unknown',), ('Titanmain', 'missionmain')):
             with self.subTest(args=args):

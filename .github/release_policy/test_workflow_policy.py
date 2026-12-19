@@ -89,11 +89,13 @@ class WorkflowPolicyTests(unittest.TestCase):
                 self.assertIn("github.repository == 'reliable-ly0411/TitanPlanner-zh-CN'", text)
                 self.assertIn('    permissions:\n      contents: write\n', text)
                 self.assertIn('persist-credentials: false', text)
+                self.assertIn('    environment: upstream-mirrors\n', text)
+                self.assertEqual(re.findall(r'secrets\.(\w+)', text), ['UPSTREAM_MIRROR_DEPLOY_KEY'])
                 self.assertIn('ref: ${{ github.workflow_sha }}', text)
                 self.assertEqual(text.count('run:'), 1)
                 self.assertIn(f'run: python3 scripts/ci/mirror_upstreams.py {branch} --github\n', text)
                 for forbidden in ('needs:', 'continue-on-error:', 'release-build.yml', 'gh release',
-                                  'workflow_run:', 'push:', 'pull_request:', 'release:', 'secrets.',
+                                  'workflow_run:', 'push:', 'pull_request:', 'release:',
                                   'pull-requests: write', 'zh-CN-dev', 'sync-upstream.yml', other):
                     self.assertNotIn(forbidden, text)
         self.assertNotIn('workflow_call:', events('sync-missionplanner-mirror.yml'))
