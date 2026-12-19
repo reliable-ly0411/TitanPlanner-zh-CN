@@ -1,6 +1,6 @@
 # TitanPlanner-zh-CN
 
-**参数说明** · `l10n/21-parameters`　长期维护参数说明、中文搜索、版本匹配与英文回退。进度见 [#21](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/21)。
+**参数说明** · `l10n/21-parameters`　长期维护参数说明、中文搜索、版本匹配与英文回退。进度见 [#21](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/21)。 本轮参数搜索与资料匹配的验收结果见[上游优先分支](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/tree/integration/upstream-first)。
 
 在 [Windows 发布页](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases)选择 MSI 安装，或完整解压 ZIP 后运行 `MissionPlanner.exe`。在设置中选择「中文(简体)2」启用增强汉化，选择「中文(简体)」使用原版简中，保存后重启。
 
