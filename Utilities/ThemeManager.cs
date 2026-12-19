@@ -75,7 +75,7 @@ namespace MissionPlanner.Utilities
         {
             iconSet = IconSet.BurnKermitIconSet;
             terminalTheming = true;
-            strThemeName = "titandynamics.mpsystheme";
+            strThemeName = "BurntKermit.mpsystheme";
 
             colors.Add("Background", Color.FromArgb(0x26, 0x27, 0x28), "BGColor");						// This changes the colour of the main menu background
             colors.Add("Control Background", Color.FromArgb(0x43, 0x44, 0x45), "ControlBGColor");		// This changes the colour of the sub menu backgrounds
@@ -226,6 +226,10 @@ namespace MissionPlanner.Utilities
         {
             get
             {
+#if !LIB
+                var custom = DesktopAppearance.WindowIcon;
+                if (custom != null) return custom;
+#endif
                 var source = Program.IconFile as Bitmap;
                 if (source == null)
                     return null;
@@ -241,7 +245,9 @@ namespace MissionPlanner.Utilities
                     }
                     finally
                     {
-                        DestroyIcon(handle);
+                        // Mono/libgdiplus handles are not Win32 HICONs.
+                        if (Environment.OSVersion.Platform == PlatformID.Win32NT)
+                            DestroyIcon(handle);
                     }
 
                     _formIconSource = source;
@@ -496,6 +502,12 @@ namespace MissionPlanner.Utilities
             }
         }
 
+
+        // Select only; loading and persistence remain in the existing startup flow.
+        public static string SelectStartupTheme(string savedTheme, bool hasCustomTheme)
+        {
+            return savedTheme ?? (hasCustomTheme ? "custom.mpsystheme" : "BurntKermit.mpsystheme");
+        }
 
         public static void LoadTheme(string strThemeName)
         {
@@ -1136,6 +1148,13 @@ mc:Ignorable=""d""
                 }
             }
         }
+        // A group can use custom sizing without opting out of the normal group-box colors.
+        internal static readonly object StandardGroupBoxTheme = new object();
+
+        private static bool UsesGroupBoxTheme(Control control)
+            => control is GroupBox && (control.GetType() == typeof(GroupBox) ||
+                ReferenceEquals(control.Tag, StandardGroupBoxTheme));
+
         private static void ApplyCustomTheme(Control temp, int level)
         {
             if (level == 0)
@@ -1154,7 +1173,7 @@ mc:Ignorable=""d""
                         ctl.ForeColor = TextColor;
                     }
                 }
-                else if (ctl.GetType() == typeof(GroupBox))
+                else if (UsesGroupBoxTheme(ctl))
                 {
                     ctl.BackColor = BGColor;
                     ctl.ForeColor = TextColor;
@@ -1321,7 +1340,8 @@ mc:Ignorable=""d""
                     ctl.ForeColor = TextColor;
                     TabControl txtr = (TabControl)ctl;
                 }
-                else if (ctl.GetType() == typeof(DataGridView) || ctl.GetType() == typeof(MyDataGridView))
+                else if (ctl.GetType() == typeof(DataGridView) || ctl.GetType() == typeof(MyDataGridView) ||
+                         ctl.GetType() == typeof(MissionPlanner.Log.LogBrowse.LogWindowDataGrid))
                 {
                     ctl.ForeColor = TextColor;
                     DataGridView dgv = (DataGridView)ctl;
@@ -1408,7 +1428,9 @@ mc:Ignorable=""d""
                     pg.ViewForeColor = TextColor;
                     pg.HelpBackColor = BGColor;
                     pg.HelpForeColor = TextColor;
-                    pg.CategorySplitterColor = BGColor;
+                    // Mono 6.8 does not expose this optional .NET Framework property.
+                    // Avoid a static setter reference, which fails during JIT compilation.
+                    typeof(PropertyGrid).GetProperty("CategorySplitterColor")?.SetValue(pg, BGColor, null);
                     pg.CategoryForeColor = TextColor;
                 }
 
@@ -1500,7 +1522,7 @@ mc:Ignorable=""d""
                         ctl.ForeColor = TextColor;
                     }
                 }
-                else if (ctl.GetType() == typeof(GroupBox))
+                else if (UsesGroupBoxTheme(ctl))
                 {
                     ctl.BackColor = BGColor;
                     ctl.ForeColor = TextColor;
@@ -1647,7 +1669,8 @@ mc:Ignorable=""d""
                     ctl.ForeColor = TextColor;
                     TabControl txtr = (TabControl)ctl;
                 }
-                else if (ctl.GetType() == typeof(DataGridView) || ctl.GetType() == typeof(MyDataGridView))
+                else if (ctl.GetType() == typeof(DataGridView) || ctl.GetType() == typeof(MyDataGridView) ||
+                         ctl.GetType() == typeof(MissionPlanner.Log.LogBrowse.LogWindowDataGrid))
                 {
                     ctl.ForeColor = TextColor;
                     DataGridView dgv = (DataGridView)ctl;

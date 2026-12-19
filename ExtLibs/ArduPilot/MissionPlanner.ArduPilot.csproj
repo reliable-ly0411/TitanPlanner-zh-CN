@@ -25,7 +25,7 @@
     </PackageReference>
     <PackageReference Include="Asyncify" Version="0.9.7" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-    <PackageReference Include="SharpCompress" Version="0.29.0" />
+    <PackageReference Include="SharpCompress" Version="0.48.1" />
     <PackageReference Include="SharpDX.DirectInput" Version="4.1.0" />
     <PackageReference Include="DokanNet" Version="2.1.0" />
     <PackageReference Include="System.IO.FileSystem.AccessControl" Version="5.0.0" />
@@ -97,6 +97,27 @@
     </None>
     <None Update="HW\RAMTRON.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Mavlink/ReplayMetadata/Px4V115/General/*.xz"
+                      LogicalName="MissionPlanner.ArduPilot.Px4Replay.General.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Mavlink/ReplayMetadata/Px4V115/Type4/*.xz"
+                      LogicalName="MissionPlanner.ArduPilot.Px4Replay.Type4.%(Filename)%(Extension)" />
+    <None Update="Mavlink/ReplayMetadata/Px4V115/NOTICE.txt">
+      <TargetPath>PX4-v1.15.0-Events-NOTICE.txt</TargetPath>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+    <EmbeddedResource Include="Mavlink/ReplayMetadata/Px4V116/General/*.xz"
+                      LogicalName="MissionPlanner.ArduPilot.Px4Replay.General.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Mavlink/ReplayMetadata/Px4V116/Type4/*.xz"
+                      LogicalName="MissionPlanner.ArduPilot.Px4Replay.Type4.%(Filename)%(Extension)" />
+    <None Update="Mavlink/ReplayMetadata/Px4V116/NOTICE.txt">
+      <TargetPath>PX4-v1.16.0-Events-NOTICE.txt</TargetPath>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </None>
   </ItemGroup>
 

@@ -137,6 +137,7 @@ namespace System
             };
 
         private SKSurface _surface;
+        private readonly bool useTypefaceFallback;
 
         SKPictureRecorder _rec = new SKPictureRecorder();
         private bool skpicture;
@@ -198,6 +199,11 @@ namespace System
         public SkiaGraphics(SKSurface surface)
         {
             _surface = surface;
+        }
+
+        public SkiaGraphics(SKSurface surface, bool useTypefaceFallback) : this(surface)
+        {
+            this.useTypefaceFallback = useTypefaceFallback;
         }
 
         public SkiaGraphics(IntPtr handle, int width, int height)
@@ -1190,12 +1196,49 @@ GRBackendRenderTargetDesc backendRenderTargetDescription = new GRBackendRenderTa
             throw new NotImplementedException();
         }
 
+        private SKPaint CreateTextPaint(Font font, string text)
+        {
+            var paint = font.SKPaint();
+            if (!useTypefaceFallback || paint.ContainsGlyphs(text))
+                return paint;
+
+            // Saved card titles can contain characters from a previous UI language.
+            // Use one face for the whole title so measurement and drawing agree.
+            using (var primary = new SKFont(paint.Typeface))
+            {
+                for (int index = 0; index < text.Length; index++)
+                {
+                    int character = text[index];
+                    if (char.IsSurrogatePair(text, index))
+                        character = char.ConvertToUtf32(text, index++);
+                    if (primary.ContainsGlyph(character))
+                        continue;
+
+                    using (var typeface = SKFontManager.Default.MatchCharacter(character))
+                    {
+                        if (typeface == null)
+                            continue;
+                        using (var fallback = new SKFont(typeface))
+                        {
+                            if (!fallback.ContainsGlyphs(text))
+                                continue;
+                            paint.Typeface = typeface;
+                            return paint;
+                        }
+                    }
+                }
+            }
+
+            return paint;
+        }
+
         public SizeF MeasureString(string text, Font font, SizeF layoutArea, StringFormat stringFormat)
         {
             if (string.IsNullOrEmpty(text))
                 return new SizeF();
             var bound = new SKRect();
-            font.SKPaint().MeasureText(text, ref bound);
+            using (var paint = CreateTextPaint(font, text))
+                paint.MeasureText(text, ref bound);
             return new SizeF(bound.Width + 5, bound.Height);
         }
 
@@ -1226,7 +1269,8 @@ GRBackendRenderTargetDesc backendRenderTargetDescription = new GRBackendRenderTa
             if (string.IsNullOrEmpty(text))
                 return new SizeF();
             var bound = new SKRect();
-            font.SKPaint().MeasureText(text, ref bound);
+            using (var paint = CreateTextPaint(font, text))
+                paint.MeasureText(text, ref bound);
             return new SizeF(bound.Width /* + origin.X*/, bound.Height /* + origin.Y*/);
         }
 
@@ -1444,11 +1488,12 @@ GRBackendRenderTargetDesc backendRenderTargetDescription = new GRBackendRenderTa
             var pnt = brush.SKPaint();
             // Find the text bounds
             var textBounds = SKRect.Empty;
-            var fnt = font.SKPaint();
-            fnt.MeasureText(s, ref textBounds);
-
-            pnt.TextSize = fnt.TextSize;
-            pnt.Typeface = fnt.Typeface;
+            using (var fnt = CreateTextPaint(font, s))
+            {
+                fnt.MeasureText(s, ref textBounds);
+                pnt.TextSize = fnt.TextSize;
+                pnt.Typeface = fnt.Typeface;
+            }
 
             pnt.StrokeWidth = 1;
 

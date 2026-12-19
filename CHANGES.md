@@ -1,19 +1,144 @@
+## Desktop display and offline browsing
+
+- Parameter details link to offline references with the same key. Additional Lua and PX4 descriptions are searchable in Chinese.
+- ArduPilot log replay can annotate earlier startup messages once the firmware is identified. Chinese speech now covers more recorded Copter and Plane warnings.
+
+- Offline Chinese references are searchable from the parameter description header and the message list. Live annotations require a matching source. Chinese speech uses dedicated spoken wording while preserving existing alert triggers and custom phrases.
+
+- Simulation venues show the most recent year first while retaining the selected location. Dev, Beta and Stable downloads use separate caches; explicit local packages remain available.
+- Long bilingual HUD messages wrap within their display area. Windows QuickView titles support saved Chinese names in the English interface, and tool windows provide readable descriptions and hover text.
+- Map propagation overlays follow the current settings. Bundled TitanPlanner artwork uses the upstream visible proportions and stays beside the connection controls when space permits.
+- The bundled MakeFlyEasy toolbar mark keeps its white caption legible on light themes.
+- Parameter table searches update row visibility in one batch while retaining the full parameter set, sorting and source-matched descriptions.
+- Parameter descriptions load in the background for the identified firmware, use a compact runtime Chinese catalog and require less temporary memory when preparing official descriptions. Reviewed Chinese notes and offline message annotations keep their original identifiers, values and source matching.
+- Saved startup images preview in the background when opening settings or selecting them again.
+- The selected theme shows its full display name and filename on hover in ground station settings.
+- DataFlash field lookups use distinct message and field keys, with instance columns scoped to each log.
+
+Flight Data Status groups fill top to bottom and continue to the right, with native horizontal scrolling as in upstream.
+
+Flight Data Status keeps neighboring columns close and steady for ordinary values while preserving full hover names and values.
+
+Flight Data Status packs groups using the widest rendered name/value pair, with a smaller gutter.
+
+Flight Data Status now fits adjacent name/value pairs into multiple groups when the viewport is wide enough.
+
+On Windows, the Actions tab uses its own scrollbar even when the compact Flight Data viewport is shorter than its content.
+
+The Windows Flight Data Video, Actions, Tuning and Preflight tabs support single-finger scrolling from empty content backgrounds when their content overflows.
+
+## Optional hardware navigation
+
+- The Initial Setup sidebar supports Tab, Shift+Tab, Enter, and Space in Optional Hardware. It scrolls the selected item into view when returning to Initial Setup.
+
+## Field selection layout
+Field picker group headings and numeric values now use readable text colors on both light and dark themes.
+
+The field-selection dialog keeps compact name/value columns fully inside the available width, scrolls extra fields vertically, and provides full-text tips for abbreviated labels. Selection callbacks retain the original field keys.
+
+Enhanced Chinese field selection describes the three gimbal angles in degrees while keeping their original field keys.
+
+The HUD and tuning field pickers share the reviewed telemetry descriptions used by the QuickView editor in enhanced Chinese. Enhanced Chinese also localizes their search prompt and the tuning chart switch and tooltip. The tuning chart persists checks and removals. Column widths are measured from the original field keys in all languages.
+
+Enhanced Simplified Chinese localizes the API sharing prompts and the CAN and BIN log file pickers opened from the Flight Data map menu.
+
+## SD card formatting confirmation
+
+Formatting the flight controller SD card requires explicit confirmation, with Cancel selected by default.
+
+## Enhanced Chinese speech
+
+Reviewed live PX4 events use the existing speech alert settings and retain the original text in the message list.
+
+The first intervals for periodic custom speech and low-speed alerts use the same clock as later announcements.
+
+Windows ground station settings offer installed Microsoft Chinese voices, automatic fallback, and a preview that yields to alerts. Enhanced Chinese speech uses localized mode vocabulary and telemetry templates, with source-matched firmware announcements, including PX4 1.17.0 quadrotor GNSS quality, sensor diagnostics and EKF2 preflight alerts, and the original MAVLink message retained in the log.
+
+## PX4 events
+
+Flight Data Messages shows live and recorded PX4 events with verified firmware metadata and reviewed Simplified Chinese annotations. Live connections can recover missing events, and cached firmware metadata is available for offline TLog playback.
+
+## Enhanced Chinese display
+
+Spectrogram panels are labeled X, Y and Z in enhanced Simplified Chinese.
+
+The RTK saved positions use Chinese action buttons, and the two battery monitor groups show Chinese titles with their channel numbers.
+
+FFT Setup shows Chinese sample-count guidance when the firmware metadata matches the reviewed wording.
+
+On Windows, the Copter fence type selector shows the cached integer when it has no matching option. The readback below distinguishes missing options from unmatched values and explains source-matched bits on hover.
+
+The HUD and toolbar show the current flight mode in Chinese above a smaller original English line in enhanced Simplified Chinese. The HUD shows 模式未知 above Unknown before a flight mode is available. Long labels fit their reserved area; unrecognized mode names retain their source text. Turtle is labelled 翻正自救, separately from Flip; Plane Autoland is labelled 自动着陆 and Rover Dock is labelled 自动停靠.
+
+New Simplified Chinese profiles default to Bing Satellite. Saved map selections and provider coordinate projections are preserved.
+
+In enhanced Simplified Chinese, the flight-data map’s altitude scale fits to the left of the visible zoom slider and keeps both endpoint values visible in compact windows.
+
+Mission altitude references, bundled plugin menu entries and dashboard descriptions use localized display text while retaining protocol values and field keys. Dashboard field selection shows the original identifier beside its description. Vibration axes and mission altitude headers use context-specific labels. The map icon description dialog has Enhanced Simplified Chinese captions and shares its input history across languages.
+Enhanced Chinese telemetry field labels distinguish the vehicle-reported communication drop rate from local reception quality and show its original c% unit.
+
+Enhanced Chinese annotates the EKF3 IMU1 origin notice on the matching ArduPlane 4.6.3 build and GNSS fusion, spoofing and EKF2 preflight and sensor diagnostics on the matching PX4 1.17.0 quadrotor build in the Messages tab. Each row keeps the original message.
+
+Ground Station Settings shows bilingual OSD color names in enhanced Simplified Chinese. Narrow selection fields show the Chinese name, and the list shows both names.
+
+The enhanced Simplified Chinese preflight checklist editor uses shared telemetry descriptions, including time, mode, status, location and firmware fields, and bilingual color names. The saved fields, comparison codes and color values retain their original names. Narrow editor windows provide short color headings with full hover text.
+
+## Parameter and planning tables
+
+Waypoint table headers fit wrapped labels at the current display scale.
+
+## Desktop appearance preferences
+
+The settings provide separate dropdowns for window icons and startup images, each beside a single local-file picker and with its own preview, independent default resets, and persistent per-user imports. Window icons update during the session; startup images appear on the next launch. The startup footer identifies the modifier as lyy0405 and retains Michael Oborne and the TitanPlanner upstream credit. The current Windows installer’s Start menu shortcut follows the selected window icon. Built-in presets provide Mission Planner, TitanPlanner, and MakeFlyEasy artwork. Saved local artwork remains selectable.
+
+## Bilingual parameter descriptions
+
+Enhanced Chinese adds source-matched Chinese explanations after official English across pinned Copter, Plane/QuadPlane, Rover, Sub and Tracker releases. Copter and Plane/QuadPlane 4.7.2 and 4.7.3 include Chinese descriptions for all four OSD screen groups, along with reviewed telemetry and diagnostic descriptions. Copter and Plane/QuadPlane 4.7.2 and 4.7.3 show bilingual help for notification LED brightness and serial LED count. Copter, Plane/QuadPlane, Rover, Sub and Tracker 4.7.2 include reviewed serial protocol and baud-rate descriptions for ports 0–6. Rover and Tracker 4.7.2 include reviewed descriptions for log backend settings and read-only barometer diagnostics. Rover 4.7.2 and Tracker 4.7.1–4.7.2 show reviewed read-only inertial sensor IDs. Tracker 4.7.1 includes reviewed MAVLink message-rate and option descriptions across its 32 channels. Selected Rover and Tracker releases include bilingual link identifiers and global option descriptions. Rover and Tracker 4.7 releases add source-matched help for battery monitoring, power telemetry, servo output, inertial sensors, attitude reference, EKF3 input sources, compasses, GPS receivers, CAN bus and backend configuration, and RC input and signal-quality settings. Untranslated choices retain their original codes and labels. The parameter table searches both languages and supports full-text expansion. Missing or changed translations retain English and identify pending review; parameter values and write behavior stay unchanged.
+
+## TitanPlanner-zh-CN upstream synchronization (2026-10-19)
+
+Merged Titan-Dynamics/TitanPlanner master through `08602f654562`, preserving both Chinese variants, the fork's dependency fixes, Windows validation, and Chinese ZIP/MSI packaging. Ported enhanced Chinese display strings to the replacement 3D map settings and reconciled the new offline-map and directory-deletion flows. The inherited 32-bit MAVLink and terrain tests run with the fork's offline Windows regression suite. The Linux build retains both GMap drawing targets to separate shim-based library types from desktop GDI+, and uses the fork's patched Skia native version. Re-encoded all seven application icon frames losslessly as uncompressed DIBs with transparency masks so Mono can load the same Titan artwork. The splash screen references that shared icon instead of retaining a duplicate PNG-compressed copy. The Linux runtime smoke test now exercises the Titan themed action tabs and setpoint controls under enhanced Chinese with an explicitly selected map in its isolated profile. Dashboard defaults, saved arrangements and reset operations use explicit grid cells so Mono does not read uncomputed layout positions while layout is suspended. The runtime test verifies all 15 default cells plus save/reload/reset behavior. Property-grid theme colors now detect the optional category-splitter API at runtime, retaining Windows styling while allowing Mono startup.
+
+## Reproducible release candidates
+
+Windows and Linux validate the same pinned release-source identity. Candidate retries preserve the original source manifest while using the run's fixed validation policy. Automatic publication remains separately gated.
+
 # Mission Planner - Titan Dynamics Edition - Features
 
 What this fork adds on top of upstream [ArduPilot/MissionPlanner](https://github.com/ArduPilot/MissionPlanner), by area. It describes how the fork behaves today, not the history of how it got there; for that, use the git log. (`ChangeLog.txt` is upstream's own log.)
 
 ---
 
+# Simulation layout
+
+The simulation screen keeps location and heading controls reachable in smaller windows, wraps advanced options and vehicle choices, and scrolls when the available height is limited.
+
+The Copter x simulation preset uses its own catalog defaults. If a required defaults file is unavailable or empty, startup reports the file and stops.
+
+Enhanced Simplified Chinese Simulation offers sourced offline presets for national and regional CADC/CUADC venues and sports grounds at nine aviation institutions. The preset catalogue documents the public sources and how each simulation position and heading were derived.
+
 # Branding & Theming
 
+## Localized brand links
+
+The PX4 toolbar preset includes QGroundControl's original PX4 artwork for both toolbar tones, with user-imported images taking priority.
+
+The top-right transparent logo preserves the supplied artwork and offers independent ArduPilot and GitHub links with keyboard access. Keyboard focus is indicated below the active half, keeping the artwork continuous during interaction. It stays visible as pages, menu visibility and window sizes change. Dark toolbar backgrounds use a thin neutral contour around the original black ink, with proportional gaps beside the connection button and window edge. Narrow windows keep the logo together in the menu overflow and retain the connection controls on the toolbar.
+
+## Tuning localization
+
+The enhanced Simplified Chinese basic and extended tuning screens localize the slider help, current and historical Copter TUNE choices, and parameter rename warnings.
+Extended tuning explains the filters beside their respective inputs in enhanced Simplified Chinese. RC6 through RC10 show the full selected option on hover and size their lists to the available width and height in every language.
+Basic tuning rows keep native sliders fully visible at higher display scaling, and bilingual OSD color lists stay inside the screen near its horizontal edges.
+
 ## Titan Dynamics System Theme
-A new bundled theme (`titandynamics.mpsystheme`) is set as the default for new installs. Theming also covers controls upstream leaves unthemed — `ListBox`, `PropertyGrid`, `MessagesList`, status tab, menu-bar icons, the Splash form, and toast notifications. The main menu's buttons (FLY, PLAN, SETUP, CONFIG, SITL and the rest) light up under the pointer in the theme's accent at half strength, not Windows' blue.
+The localized edition defaults to Mission Planner’s green `BurntKermit` theme for new installs. The bundled Titan Dynamics theme remains selectable; existing theme preferences are preserved. Theming also covers controls upstream leaves unthemed — `ListBox`, `PropertyGrid`, `MessagesList`, status tab, menu-bar icons, the Splash form, and toast notifications. The main menu's buttons (FLY, PLAN, SETUP, CONFIG, SITL and the rest) light up under the pointer in the theme's accent at half strength, not Windows' blue.
 
 ## Dark Windows Title Bars and Scroll Bars
 Native Windows title bars now follow the application theme rather than always being light, and scroll bars (pages, lists, grids, text boxes, dropdown lists) take Windows' dark style wherever they sit on a dark background, switching with the theme. The main window's title bar meets the menu bar without the light line Windows drew between them at display scaling over 100%.
 
 ## New Application Icon, Splash, and Tab Icons
-A new app icon (Titan Dynamics branding), redesigned splash screen, and a fresh icon set for the main top-level tabs in both dark and light variants. The Connect and Disconnect plugs are redrawn in a cleaner, flat style. The port, baud and vehicle boxes beside them are flat in the theme: a thin border, in the accent while focused, a chevron for the drop-down button, a dark field even while disabled, and list rows picked out in the accent; the baud box shows only for a link with a baud rate (not UDP, TCP, the web socket or AUTO), and Link Stats is "Stats", leaving the vehicle box the rest of its row.
+A new app icon (Titan Dynamics branding), redesigned splash screen, and a fresh icon set for the main top-level tabs in both dark and light variants. The Connect and Disconnect plugs are redrawn in a cleaner, flat style. The port, baud and vehicle boxes beside them are flat in the theme: a thin border, in the accent while focused, a chevron for the drop-down button, a dark field even while disabled, and list rows picked out in the accent; the baud box shows only for a link with a baud rate (not UDP, TCP, the web socket or AUTO), and Link Stats is "Stats", leaving the vehicle box the rest of its row. Window icons are cached on Windows and Mono, with native handle cleanup confined to Windows.
 
 ## Plane & Copter Default Icons
 Tornado and Proton aircraft are the default rendered icons for plane and copter vehicle classes. Users can also drop in a custom aircraft icon image to override per-vehicle defaults entirely.
@@ -21,6 +146,10 @@ Tornado and Proton aircraft are the default rendered icons for plane and copter 
 ---
 
 # HUD Overhaul
+
+On Windows, double-click the flight-data HUD to open a separate window. Drag a side to resize with black bars as needed, or drag the bottom-right corner to keep the current HUD aspect ratio.
+
+Ground Station Settings offers the legacy GDI+ switch for the flight-data HUD under Map & Display. The renderer choice takes effect after a restart.
 
 ## Layout & Typography
 Major reflow of the HUD. Larger, optimized fonts; centering uses cached per-character metrics for stability; left/right scroller arrows scale with font size; mode display has a redrawn trapezoid background; heading scroller shows an `H` indicator for home heading; a degree symbol (`°`) instead of the literal `deg`; `Yaw` is labelled `Heading`.
@@ -124,6 +253,8 @@ Replaced the dated FlightData tab bar with a modern themed strip and refreshed i
 Split percentages on every divider in the main GUI persist across launches, with faster swap and resize behavior. New installs default to maximized window and ~50% HUD width. HUD vertically centers when swapped with the map.
 The dividers on the DATA screen and in the parameter list are slim themed bars with a grip, lighter under the mouse and in the accent color while dragged, and the panels resize live as one is dragged. The bar under the HUD stays put at 4:3 and 16:9, where the HUD's shape sets it, and moves in Freeform.
 
+On compact Windows flight-data windows, the attached left HUD scales down without changing its aspect ratio or the saved map-divider position, leaving space for the Actions, Messages and Status tabs.
+
 ---
 
 # Parameters
@@ -159,12 +290,19 @@ A fixed-wing plane gets its own Motor Setup: one row per output set to Throttle,
 
 ## Servo Output Tab
 A revamped Servo Output panel with click-or-drag sliders for trim, an "Equidistant" min/max helper, and proper min/max-from-trim handling. The trim slider stays in sync with the combobox. Min, trim and max accept 500–2500 µs and step by 10. Edits are written in the background as you make them, so the page never waits on the vehicle. Each non-motor output has Min, Trim, Max and Sweep buttons: Min, Trim and Max hold the output there for 3 seconds (following the box as you edit it), and Sweep moves it once through max and min and back to trim; the output's function is set to none for the test and set back after (or the next time the page opens, if the link drops mid-test).
+Windows touch can scroll the Servo Output table from its empty background in either direction when the corresponding scrollbar is visible. The function list sizes to its option text. Simplified Chinese 2 also shows reviewed bilingual function names from Sub and AntennaTracker metadata.
 
 ## Radio & Calibration
 Visual-stick-controls Radio Calibration UI with upstream's reversing logic; polished accel calibration.
 
 ## Other Setup Pages
-GUI cleanups across Accelerometer Calibration, Compass, Failsafe, Flight Modes, Initial Setup Serial; Battery Monitor pages merged into one unified screen; voltage/current calibration enabled regardless of selected sensor. Flight Modes shows its modes and RC Options in side-by-side boxes and writes each change as it is made, with no Save button. The Planner settings page packs its boxes into equal-width columns across the whole window, with a Keyboard Shortcuts box across the bottom listing every shortcut by where it works; its telemetry rates box has **Fast** (4 Hz each), **Medium** (the defaults) and **Slow** (attitude 2 Hz, the rest 1 Hz, RC off) presets. Its options are in plain sentence case and line up in columns: the speech callouts in two under Enable speech, with the severity spoken beside them; the background parameter downloads (this aircraft's and the others') under Connection & Data. A **Web Tools** section under Optional Hardware gathers the hardware websites: **AM32** (the AM32 configurator), **TitanLRS Flasher** (the TitanLRS web flasher), **LRS Backpack** (the radio backpack's web page at 10.0.0.1, or, while it doesn't answer, that the page needs MAVLink telemetry through an ExpressLRS or TitanLRS radio, with a Retry) and **EdgeTX Buddy** (EdgeTX Buddy's radio flasher).
+Enhanced Simplified Chinese labels verified ESC protocols, flight modes and failsafe actions in Initial Setup, with dropdowns sized for the displayed options. The ESC calibration page wraps instructions above the button and keeps output settings accessible in compact windows.
+
+The six-position accelerometer wizard displays verified orientation prompts and results in Enhanced Simplified Chinese.
+
+GUI cleanups across Accelerometer Calibration, Compass, Failsafe, Flight Modes, Initial Setup Serial; Battery Monitor pages merged into one unified screen; voltage/current calibration enabled regardless of selected sensor. Flight Modes shows its modes and RC Options in side-by-side boxes and writes each change as it is made, with no Save button. The Planner settings page packs its boxes into equal-width columns across the whole window, with a Keyboard Shortcuts box across the bottom listing every shortcut by where it works; its telemetry rates box has **Fast** (4 Hz each), **Medium** (the defaults) and **Slow** (attitude 2 Hz, the rest 1 Hz, RC off) presets. Its options are in plain sentence case and line up in columns: the speech callouts in two under Enable speech, with the severity spoken beside them; the background parameter downloads (this aircraft's and the others') under Connection & Data. A **Web Tools** section under Optional Hardware gathers the hardware websites: **AM32** (the AM32 configurator), **TitanLRS Flasher** (the TitanLRS web flasher), **LRS Backpack** (the radio backpack's web page at 10.0.0.1, or, while it doesn't answer, that the page needs MAVLink telemetry through an ExpressLRS or TitanLRS radio, with a Retry) and **EdgeTX Buddy** (EdgeTX Buddy's radio flasher). The settings page batches layout when listing shortcuts and opening the page.
+
+In Simplified Chinese 2, the Serial page translates matching ArduCopter and ArduPlane protocol entries for disabled ports, rangefinders, optical flow, NMEA output and scripting.
 
 ## Joystick Configuration
 The Joystick configuration window (`Ctrl+J` from anywhere) opens quickly and lays out the joystick's inputs, the RC channels and the button assignments in side-by-side boxes, under a top row with the joystick, its buttons and the Elevons, Manual Control and Send Rate options. The inputs box shows every axis, slider and hat the joystick has, by the joystick's own names and the axis to choose for each, with live values, and every button lit while it is pressed, enabled or not. Each Detect button reads "Detecting..." while it listens, with no prompts: a channel takes the axis that moved most in 3 seconds, a button row the next button pressed. The send rate (25 to 100 Hz, 50 by default) sets how often the joystick is read and sent to the vehicle, each reading going out as soon as it is taken, and how often the window shows it. A joystick icon on the main toolbar, beside the GPS, shows while a joystick is plugged in: white, orange while it is enabled; clicked or right-clicked, it offers **Enable** (or **Disable**) and **Settings**, which opens the window. The map has no Disable Joystick button: the toolbar's icon disables it. Only one window opens at a time; opening it again brings it to the front. A joystick plugged in or unplugged while it is open shows at once, and the one being edited is opened again when it is plugged back in. Each joystick has a configuration for each vehicle type (Plane, Copter, Rover and other vehicles), chosen beside **Loaded Config for**: the connected vehicle's type while one is connected, and any type, saved or new, while none is. The window shows the configuration the joystick uses, which Enable and Disable keep, and asks to save changes before it closes or moves to another configuration. Mission Planner's joystick configurations, one per vehicle type, are read for any joystick without its own and are left unchanged, and Import applies them to the joystick chosen.
@@ -210,7 +348,7 @@ The SIMULATION screen's **Plane Swarm - Single link** starts a swarm of planes o
 # Mode Selector & Vehicle State Toolbar
 
 ## Top-Bar Mode Selector
-A compact mode selector lives in the top menu bar. Users pin the modes they want as toolbar buttons (persisted in `ModeSelectorPinned`); only the pins the connected vehicle has show, so a plane's FBWA stays off a copter's toolbar and comes back with the plane. The dropdown shows the vehicle's configured `FLTMODE1`–`FLTMODE6` (`MODE1`–`MODE6` on Rover) in a "Configured modes" section on top, whose remembered **Pin All** option puts them all first on the toolbar ahead of the user's own pins, with a vertical line between the two, then the full "Flight modes" list with favorite stars, sized to the list up to 640 px and scrolling where the window is shorter; it refreshes on connect and whenever a flight-mode parameter is written rather than polling. The selector auto-sizes based on available space and hides when not connected.
+A compact mode selector lives in the top menu bar. Users pin the modes they want as toolbar buttons (persisted in `ModeSelectorPinned`); only the pins the connected vehicle has show, so a plane's FBWA stays off a copter's toolbar and comes back with the plane. The dropdown shows the vehicle's configured `FLTMODE1`–`FLTMODE6` (`MODE1`–`MODE6` on Rover) in a "Configured modes" section on top, whose remembered **Pin All** option puts them all first on the toolbar ahead of the user's own pins, with a vertical line between the two, then the full "Flight modes" list with favorite stars, sized to the list up to 640 px and scrolling where the window is shorter; the configured section refreshes on connection, active vehicle changes, and flight-mode parameter updates. The selector auto-sizes based on available space and hides when not connected.
 
 ## Vehicle State Toolbar
 Arm/disarm indicator, and the GPS status: clicked or right-clicked, a menu under it with each GPS's satellites and fix, HDOP, VDOP and course, updating live, opened and closed as the joystick icon's menu is.
@@ -219,6 +357,7 @@ Arm/disarm indicator, and the GPS status: clicked or right-clicked, a menu under
 
 # ADS-B
 
+- **Enhanced Simplified Chinese setup.** The ADS-B hardware type and avoidance rows show localized labels and descriptions for matching ArduCopter and ArduPlane metadata and wrap within the visible settings pane.
 - Built-in **ADS-B HTTP endpoint**
 - Aircraft type & category fetched from the API
 - Sprites updated to **tar1090** style
@@ -270,6 +409,7 @@ The WPOverlay2 rendering pipeline with its MissionStyleEditor, `MissionSegmentiz
 
 ## Fork Additions
 - **Insert Wp → Dynamic placement** on the PLAN map's right-click menu: a line follows the mouse from the last waypoint (or home) with its heading and distance, and a left click places a regular waypoint there; right click or Escape cancels
+- **Local plan preview** opens paired read-only 2D and 3D views from PLAN with Ctrl+M and checks the selected offline elevation evidence. The enhanced Simplified Chinese shortcut help shows the description in both Chinese and English.
 - **Terrain profile** along the foot of the PLAN map: the mission's altitude in the theme's accent over the ground under its route, with its length, peak and least clearance, places it goes below the terrain in red, and a readout and map marker for the point under the pointer; it folds to a slim bar, and takes the place of upstream's Map Tool → Elevation Graph dialog
 - The terrain profile shows the rally points in purple, at the route's nearest point or, without a mission, along a line through them, and follows spline legs along the map's curve
 - While connected, the terrain profile shows the vehicle's fence: the ceiling and floor (red when it will hold to them, grey when off or not in `FENCE_TYPE`) and where the route crosses the fence circle, which the PLAN map draws too; points outside the fence are ringed in red and named in its header (after upstream PR [#3813](https://github.com/ArduPilot/MissionPlanner/pull/3813))
@@ -310,6 +450,7 @@ The WPOverlay2 rendering pipeline with its MissionStyleEditor, `MissionSegmentiz
 - The DATA map draws the vehicle's mission as soon as it changes (read, written, or another vehicle chosen)
 - Animated zoom on the maps: the mouse wheel, zoom slider, zoom box and zoom buttons ease to the new level, about the centre of the view
 - With several vehicles connected, the ones not selected are drawn at half opacity without their lines; the 2D map's settings (Other Vehicles) can show them solid or hide them
+- Map footer options stay vertically aligned, size to the current font and wrap within narrow map panes
 - Auto-pan on parameter button swap
 
 ---
@@ -355,6 +496,8 @@ Behaviour that differs from upstream because the fork fixed it:
 
 - The 3D map doesn't hit the intermittent `Destination array was not long enough` crash
 - Connecting or loading params doesn't crash when the progress dialog closes before it finishes
+- The Windows SITL download dialog can cancel an in-progress download and retry after failure
+- A silent TCP connection reports that no MAVLink heartbeat arrived
 - HUD text always draws the right characters; upstream's OpenGL HUD can show "FAILSAFE" as "FAI AFE" or an altitude as "SS"
 - SITL starts with home at the ground height of the chosen point, so terrain readings match ([#28](https://github.com/Titan-Dynamics/TitanPlanner/issues/28))
 - The SIMULATION screen keeps its boxes apart at any window size: Options holds its width beside Advanced instead of shrinking to nothing or running into it
@@ -413,7 +556,7 @@ Settings, logs, map tiles, offline maps, elevation data and caches live in `Prog
 - "Don't show again" option on the param-missing dialog, info dialogs, the failsafe-mode-change warning, and the ground-station-log dialog
 - Param write toast notifications
 - The mouse wheel scrolls the page past a dropdown or a parameter's spin box instead of changing it; an open dropdown's list still scrolls
-- Actions tab laid out as a flow layout with the payload controls alongside, an **Aux Functions** box (four rows that each run a chosen aux function Low / Mid / High) and **Servos** and **Relays** boxes side by side below them, in place of upstream's Aux Function and Servo/Relay tabs
+- Actions tab laid out as a flow layout with the payload controls alongside, an **Aux Functions** box (four rows that each run a chosen aux function Low / Mid / High) and **Servos** and **Relays** boxes side by side below them, in place of upstream's Aux Function and Servo/Relay tabs. All four auxiliary rows and their position buttons fit the Actions sidebar, and the picker sizes its list to the option labels in each interface language. Enhanced Chinese adds bilingual captions for verified options such as rangefinder, geofence, ADS-B avoidance, precision loiter, and proximity avoidance.
 - Revamped Telemetry Log tab
 - Logs tab combining Dataflash + Telemetry views
 - **Copy** button on the error dialog: puts the error and the build version on the clipboard for pasting into a report
@@ -455,3 +598,7 @@ The fork tracks `upstream/master` and currently includes upstream as of 2026-12-
 - Battery capacity and calibration boxes take '.' or ',' as the decimal separator; Copter 4.7 tuning names and IMAX scaling
 - Signing keys survive network changes; OpenDroneID never sends the operator ID's private key; vehicle text can't add links to message boxes
 - Pinch to zoom the map on touch screens; GDAL 3.12, IronPython 3.4.2, and plugins compiled with Roslyn only
+
+## Localized branding
+
+- Upper-right brand image provides separate ArduPilot and localization-maintainer GitHub links.

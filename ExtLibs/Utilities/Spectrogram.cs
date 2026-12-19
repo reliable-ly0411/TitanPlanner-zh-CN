@@ -6,8 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Caching.Memory;
 using SharpKml.Dom;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
+using SkiaSharp;
 using static MissionPlanner.Log.LogOutput;
 
 namespace MissionPlanner.Utilities
@@ -19,10 +18,18 @@ namespace MissionPlanner.Utilities
 
         private static MemoryCache cache = new MemoryCache(new MemoryCacheOptions() { });
 
-        public static Image<Rgba32> GenerateImage(DFLogBuffer cb, out double[] freqtout,
+        public static SKBitmap GenerateImage(DFLogBuffer cb, out double[] freqtout,
             out List<(double timeus, double[] value)> allfftdata, string type = "ACC1", string field = "AccX",
             string timeus = "TimeUS", int min = -80, int max = -20)
         {
+            return GenerateImage(cb, out freqtout, out allfftdata, out _, type, field, timeus, min, max);
+        }
+
+        public static SKBitmap GenerateImage(DFLogBuffer cb, out double[] freqtout,
+            out List<(double timeus, double[] value)> allfftdata, out double singleBatchWindowSeconds,
+            string type = "ACC1", string field = "AccX", string timeus = "TimeUS", int min = -80, int max = -20)
+        {
+            singleBatchWindowSeconds = 0;
             Console.WriteLine("GenerateImage " + type + " " + field);
             allfftdata = new List<(double timeus, double[] value)>();
 
@@ -32,17 +39,25 @@ namespace MissionPlanner.Utilities
                 int sensorno = (type.Contains("1") ? 0 : (type.Contains("2") ? 1 : 2));
                 int sensor = type.Contains("ACC") ? 0 : 1;
 
-                (double, (double, double)[]) cachedata;
+                // The cached series contains only the axis requested from each ISBD packet.
+                string axis = field.Substring(field.Length - 1).ToLowerInvariant();
+                var batchCacheKey = (cb.GetHashCode(), sensorno, sensor, axis);
+                (double, (double, double)[], double?) cachedata;
+                const int bins = 10;
+                int N = 1 << bins;
 
                 double sample_rate = -1;
+                double? firstWindowRate = null;
 
                 (double time, double d)[] data = new (double time, double d)[0];
-                if (!cache.TryGetValue(cb.GetHashCode() + sensorno + "" + sensor, out cachedata))
+                if (!cache.TryGetValue(batchCacheKey, out cachedata))
                 {
                     int Ns = -1;
                     int type1 = -1;
                     int instance = -1;
                     double multiplier = -1;
+                    int firstWindowSamples = 0;
+                    int headerSequence = 0, firstWindowHeader = 0;
 
                     data = cb.GetEnumeratorType(new string[] { "ISBH", "ISBD" })
                         .SelectMany(
@@ -50,6 +65,7 @@ namespace MissionPlanner.Utilities
                             {
                                 if (item.msgtype == "ISBH")
                                 {
+                                    headerSequence++;
                                     Ns = int.Parse(item.items[cb.dflog.FindMessageOffset(item.msgtype, "N")],
                                         CultureInfo.InvariantCulture);
                                     type1 = int.Parse(item.items[cb.dflog.FindMessageOffset(item.msgtype, "type")],
@@ -87,8 +103,22 @@ namespace MissionPlanner.Utilities
 
                                     double time = double.Parse(item.items[offsetTime], CultureInfo.InvariantCulture);
 
-                                    var ua = (BinaryLog.UnionArray)item.GetRaw(field.ToLower()
-                                        .Substring(field.Length - 1));
+                                    var ua = (BinaryLog.UnionArray)item.GetRaw(axis);
+
+                                    int samplesInPacket = ua.Shorts.Length;
+                                    if (firstWindowSamples < N && samplesInPacket > 0)
+                                    {
+                                        // Track only packets that contribute to the first FFT window.
+                                        // An incomplete trailing batch must not dictate the painted duration.
+                                        if (!firstWindowRate.HasValue)
+                                        {
+                                            firstWindowRate = sample_rate;
+                                            firstWindowHeader = headerSequence;
+                                        }
+                                        else if (firstWindowHeader != headerSequence || firstWindowRate.Value != sample_rate)
+                                            firstWindowRate = double.NaN;
+                                        firstWindowSamples += Math.Min(N - firstWindowSamples, samplesInPacket);
+                                    }
 
                                     return ua.Shorts.Select(ds =>
                                         {
@@ -100,7 +130,7 @@ namespace MissionPlanner.Utilities
 
                                 return new (double time, double d)[0];
                             }).ToArray();
-                    cache.Set(cb.GetHashCode() + sensorno + "" + sensor, (sample_rate, data),
+                    cache.Set(batchCacheKey, (sample_rate, data, firstWindowRate),
                         new MemoryCacheEntryOptions()
                         {
                             AbsoluteExpirationRelativeToNow = System.TimeSpan.FromMinutes(10)
@@ -109,12 +139,15 @@ namespace MissionPlanner.Utilities
                 else 
                 {
                     sample_rate = cachedata.Item1;
-                    data = cachedata.Item2;                
+                    data = cachedata.Item2;
+                    firstWindowRate = cachedata.Item3;
                 }
 
-
-                var bins = 10;
-                int N = 1 << bins;
+                if (data.Length < N)
+                {
+                    freqtout = Array.Empty<double>();
+                    return null;
+                }
 
                 var fft = new FFT2();
 
@@ -129,7 +162,7 @@ namespace MissionPlanner.Utilities
                 // batch sampling is non continuous
                 int divisor = 1;
                 count *= divisor;
-                var img = new Image<Rgba32>(count, freqt.Length);
+                var img = new SKBitmap(count, freqt.Length);
                 log.Debug("done and count ");
 
                 foreach (var fftdata in data.Windowed(N, divisor))
@@ -155,12 +188,27 @@ namespace MissionPlanner.Utilities
                     var i = 0;
                     foreach (var y in freqt)
                     {
-                        img[done, (freqt.Length - 1) - i] = GetColor(fftanswerz[i], min, max);
+                        img.SetPixel(done, (freqt.Length - 1) - i, GetColor(fftanswerz[i], min, max));
                         i++;
                     }
 
                     count--;
                     done++;
+                }
+
+                if (allfftdata.Count == 1 && firstWindowRate.HasValue &&
+                    firstWindowRate.Value > 0 && !double.IsInfinity(firstWindowRate.Value))
+                {
+                    double duration = N / firstWindowRate.Value;
+                    if (!double.IsInfinity(duration))
+                        singleBatchWindowSeconds = duration;
+
+                    // Only the unique, verified FFT window may override the legacy grid.
+                    // A short trailing batch can change sample_rate without contributing any samples to it.
+                    double windowRate = firstWindowRate.Value;
+                    if (windowRate != sample_rate && windowRate >= 1 &&
+                        windowRate <= int.MaxValue / (freqt.Length - 1))
+                        freqt = fft.FreqTable(N, (int)windowRate);
                 }
 
                 freqtout = freqt;
@@ -184,6 +232,13 @@ namespace MissionPlanner.Utilities
                             AbsoluteExpirationRelativeToNow = System.TimeSpan.FromMinutes(10)
                         });
                 }
+                // The selected sensor may be missing, or may have no complete FFT block.
+                if (acc1data.Length < N)
+                {
+                    freqtout = Array.Empty<double>();
+                    return null;
+                }
+
                 log.Debug(type);
                 if (cb.dflog.FindMessageOffset(acc1data[0].msgtype, "TimeUS") == -1)
                     timeus = "SampleUS";
@@ -198,7 +253,7 @@ namespace MissionPlanner.Utilities
                     divisor = 1;
                 count *= divisor;
                 Console.WriteLine("Image Size " + count + " " + N / 2);
-                var img = new Image<Rgba32>(count, N / 2);
+                var img = new SKBitmap(count, N / 2);
                 log.Debug("done and count ");
 
 
@@ -231,7 +286,7 @@ namespace MissionPlanner.Utilities
                     var i = 0;
                     foreach (var y in Enumerable.Range(0, N/2))
                     {
-                        img[done, ((N / 2) - 1) - i] = GetColor(fftanswerz[i], min, max);
+                        img.SetPixel(done, ((N / 2) - 1) - i, GetColor(fftanswerz[i], min, max));
                         i++;
                     }
 
@@ -249,12 +304,12 @@ namespace MissionPlanner.Utilities
 
         static double SCALE = 20 / Math.Log(10);
 
-        static Rgba32 GetRainbowColor(byte i)
+        static SKColor GetRainbowColor(byte i)
         {
             return HSL2RGB(i / 255.0, 0.5, 0.5);
         }
 
-        public static Rgba32 HSL2RGB(double h, double sl, double l)
+        public static SKColor HSL2RGB(double h, double sl, double l)
         {
             double v;
             double r, g, b;
@@ -312,14 +367,11 @@ namespace MissionPlanner.Utilities
                         break;
                 }
             }
-            Rgba32 rgb = new Rgba32(0, 0, 0);
-            rgb.R = Convert.ToByte(r * 255);
-            rgb.G = Convert.ToByte(g * 255);
-            rgb.B = Convert.ToByte(b * 255);
-            return rgb;
+            return new SKColor(Convert.ToByte(r * 255), Convert.ToByte(g * 255),
+                Convert.ToByte(b * 255), 255);
         }
 
-        static Rgba32 GetColor(double actualValue, int min = -80, int max = -20)
+        static SKColor GetColor(double actualValue, int min = -80, int max = -20)
         {
             var scale = actualValue;// SCALE * Math.Log(actualValue + double.Epsilon);
 

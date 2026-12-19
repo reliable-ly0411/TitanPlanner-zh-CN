@@ -133,7 +133,7 @@ namespace MissionPlanner.Controls
                 if (source == Source.Camera && MainV2.MONO)
                     continue;
                 _sources.Add(source);
-                cmbSource.Items.Add(SourceNames[source]);
+                cmbSource.Items.Add(UiText.Translate(SourceNames[source]));
             }
 
             cmbSource.SelectedIndexChanged += CmbSource_SelectedIndexChanged;
@@ -201,7 +201,7 @@ namespace MissionPlanner.Controls
             chkHudShow = new CheckBox
             {
                 AutoSize = true,
-                Text = KeyboardShortcuts.Label("HUD Overlay", typeof(GCSViews.FlightData),
+                Text = KeyboardShortcuts.Label(UiText.Translate("HUD Overlay"), typeof(GCSViews.FlightData),
                     nameof(GCSViews.FlightData.ShortcutHudOverlay)),
                 UseVisualStyleBackColor = true
             };
@@ -265,6 +265,11 @@ namespace MissionPlanner.Controls
 
             AutoScroll = true;
             Controls.Add(_boxes);
+#if !LIB
+            // Only these inert backgrounds participate; neither the status/start strip nor any input is a touch surface.
+            SidebarTouchScroll.Attach(this, this, _boxes, grpSource, tableSource, grpDisplay,
+                tableDisplay, grpRecording, tableRecording);
+#endif
             Name = "FlightPlannerVideoOptions";
             Size = new Size(760, 330);
             Resize += (sender, e) => LayoutBoxes();
@@ -310,7 +315,7 @@ namespace MissionPlanner.Controls
 
         private static GroupBox NewBox(string title, TableLayoutPanel rows)
         {
-            var box = new GroupBox { Margin = new Padding(BoxMargin / 2), Padding = new Padding(6), Text = title };
+            var box = new GroupBox { Margin = new Padding(BoxMargin / 2), Padding = new Padding(6), Text = UiText.Translate(title) };
             box.Controls.Add(rows);
             return box;
         }
@@ -352,7 +357,7 @@ namespace MissionPlanner.Controls
 
         private static Label NewLabel(string text)
         {
-            return new Label { Anchor = AnchorStyles.Left, AutoSize = true, Text = text };
+            return new Label { Anchor = AnchorStyles.Left, AutoSize = true, Text = UiText.Translate(text) };
         }
 
         private static ComboBox NewComboBox()
@@ -383,7 +388,7 @@ namespace MissionPlanner.Controls
             {
                 Anchor = AnchorStyles.Left,
                 Size = new Size(width, _rowHeight),
-                Text = text,
+                Text = UiText.Translate(text),
                 TextColorNotEnabled = Color.FromArgb(64, 87, 4),
                 UseVisualStyleBackColor = true,
             };
@@ -462,7 +467,7 @@ namespace MissionPlanner.Controls
             {
                 SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
                          ControlStyles.ResizeRedraw | ControlStyles.UserPaint, true);
-                Text = "No video started";
+                Text = UiText.Translate("No video started");
             }
 
             public void SetState(VideoState state, string text)
@@ -542,8 +547,8 @@ namespace MissionPlanner.Controls
             {
                 SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
                          ControlStyles.ResizeRedraw | ControlStyles.UserPaint, true);
-                _startText = startText;
-                _stopText = stopText;
+                _startText = UiText.Translate(startText);
+                _stopText = UiText.Translate(stopText);
                 _recordMark = recordMark;
                 Cursor = Cursors.Hand;
                 Font = new Font("Microsoft Sans Serif", 9.75F, FontStyle.Bold);
@@ -1046,7 +1051,7 @@ namespace MissionPlanner.Controls
                     var rtsp = WithScheme(txtRtspUrl.Text, "rtsp://");
                     if (rtsp == null)
                     {
-                        _error = "Enter the stream's RTSP URL";
+                        _error = UiText.Translate("Enter the stream's RTSP URL");
                         return;
                     }
 
@@ -1059,7 +1064,7 @@ namespace MissionPlanner.Controls
                     var mjpeg = WithScheme(txtMjpegUrl.Text, "http://");
                     if (mjpeg == null)
                     {
-                        _error = "Enter the stream's URL";
+                        _error = UiText.Translate("Enter the stream's URL");
                         return;
                     }
 
@@ -1073,7 +1078,7 @@ namespace MissionPlanner.Controls
                     var pipeline = txtPipeline.Text.Trim();
                     if (pipeline == "")
                     {
-                        _error = "Enter a GStreamer pipeline";
+                        _error = UiText.Translate("Enter a GStreamer pipeline");
                         return;
                     }
 
@@ -1131,7 +1136,7 @@ namespace MissionPlanner.Controls
                 GStreamerUI.DownloadGStreamer();
                 if (!GStreamer.GstLaunchExists)
                 {
-                    _error = "GStreamer isn't installed";
+                    _error = UiText.Translate("GStreamer isn't installed");
                     return;
                 }
             }
@@ -1150,7 +1155,7 @@ namespace MissionPlanner.Controls
         {
             if (!(cmbFormat.SelectedItem is GCSBitmapInfo format))
             {
-                _error = "Choose a capture device and format";
+                _error = UiText.Translate("Choose a capture device and format");
                 return;
             }
 
@@ -1179,7 +1184,7 @@ namespace MissionPlanner.Controls
                     MainV2.cam = null;
                 }
 
-                _error = "The capture device didn't start: " + ex.Message;
+                _error = UiText.Translate("The capture device didn't start: ") + ex.Message;
             }
         }
 
@@ -1229,7 +1234,7 @@ namespace MissionPlanner.Controls
             // a source the tab started that stopped without the Stop button: a stream that ended, a pipeline that
             // failed
             if (_wasPlaying && !playing && _started != null && _error == null)
-                _error = "The video stopped: check the source (the log has the details)";
+                _error = UiText.Translate("The video stopped: check the source (the log has the details)");
             if (!playing)
                 _started = null;
             _wasPlaying = playing;
@@ -1242,33 +1247,33 @@ namespace MissionPlanner.Controls
             }
             else
             {
-                _status.SetState(_error != null ? VideoState.Error : VideoState.Off, _error ?? "No video started");
+                _status.SetState(_error != null ? VideoState.Error : VideoState.Off, _error ?? UiText.Translate("No video started"));
             }
 
             bool recording = GCSViews.FlightData.instance?.IsHudRecording == true;
             btnRecord.Running = recording;
-            lblRecord.Text = recording ? "Recording to the log folder" : "Saves the HUD and its video to the log folder";
+            lblRecord.Text = recording ? UiText.Translate("Recording to the log folder") : UiText.Translate("Saves the HUD and its video to the log folder");
         }
 
         private string PlayingName()
         {
             if (MainV2.cam != null)
-                return SourceNames[Source.Camera];
+                return UiText.Translate(SourceNames[Source.Camera]);
             if (CaptureMJPEG.IsRunning)
-                return SourceNames[Source.Mjpeg];
+                return UiText.Translate(SourceNames[Source.Mjpeg]);
             // started here, or elsewhere (a stream found on connecting)
-            return _started.HasValue ? SourceNames[_started.Value] : "GStreamer stream";
+            return _started.HasValue ? UiText.Translate(SourceNames[_started.Value]) : UiText.Translate("GStreamer stream");
         }
 
         private (VideoState State, string Text) PlayingState()
         {
             long ticks = Interlocked.Read(ref _lastFrameTicks);
             if (ticks == 0 || ticks < _startedAt.Ticks)
-                return (VideoState.Waiting, "connecting…");
+                return (VideoState.Waiting, UiText.Translate("connecting…"));
 
             var silent = DateTime.UtcNow - new DateTime(ticks, DateTimeKind.Utc);
             if (silent > FrameTimeout)
-                return (VideoState.Waiting, "no video for " + (int)silent.TotalSeconds + " s");
+                return (VideoState.Waiting, string.Format(UiText.Translate("no video for {0} s"), (int)silent.TotalSeconds));
 
             return (VideoState.Playing, _frameWidth + " × " + _frameHeight);
         }

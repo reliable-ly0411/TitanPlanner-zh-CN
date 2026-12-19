@@ -15,7 +15,7 @@ namespace MissionPlanner.Controls
 {
     /// <summary>
     /// A live graph of one MAVLink field (<see cref="MAVLinkFieldKey"/>), or of Status values (<see cref="StatusValues"/>,
-    /// sampled 20 times a second; several for the DATA screen's Live Data): its last <see cref="Points"/> values, a line
+    /// sampled 20 times a second; several for the DATA screen's Live Data): its last <see cref=UiText.Translate("Points")/> values, a line
     /// per element of an array field or per Status value. Its tools: Smooth (a moving average drawn over the readings), Best fit (the
     /// straight line through them, with its slope), Derivative (the rate of change in place of the value), the
     /// statistics of what is shown under it, and Save Data As CSV on its right-click menu. The MAVLink Inspector shows
@@ -31,7 +31,7 @@ namespace MissionPlanner.Controls
         private const string SmoothSetting = "MAVLinkInspector_GraphSmooth";
         private const string BestFitSetting = "MAVLinkInspector_GraphBestFit";
 
-        /// <summary>The Smooth choices (<see cref="Smooth"/>), none to the most.</summary>
+        /// <summary>The Smooth choices (<see cref=UiText.Translate("Smooth")/>), none to the most.</summary>
         public static readonly string[] SmoothNames = {"Off", "Light", "Medium", "Heavy"};
 
         // how many readings each Smooth choice averages over
@@ -209,7 +209,7 @@ namespace MissionPlanner.Controls
         /// <summary>Pop out was clicked.</summary>
         public event EventHandler PopOut;
 
-        /// <summary>The user set <see cref="Points"/>.</summary>
+        /// <summary>The user set <see cref=UiText.Translate("Points")/>.</summary>
         public event EventHandler PointsChanged;
 
         /// <summary>Remove was clicked (a graph made removable, the Multi Plot's).</summary>
@@ -270,7 +270,7 @@ namespace MissionPlanner.Controls
 
             _bestFit = new CheckBox
             {
-                Text = "Best fit",
+                Text = UiText.Translate("Best fit"),
                 AutoSize = true,
                 Margin = new Padding(0, 6, 12, 0),
                 Checked = Settings.Instance.GetBoolean(BestFitSetting)
@@ -283,7 +283,7 @@ namespace MissionPlanner.Controls
             tips.SetToolTip(_bestFit,
                 BestFitTip + "\nIts slope, the change per second, is in the statistics under the graph.");
 
-            _derivative = new CheckBox {Text = "Derivative", AutoSize = true, Margin = new Padding(0, 6, 12, 0)};
+            _derivative = new CheckBox {Text = UiText.Translate("Derivative"), AutoSize = true, Margin = new Padding(0, 6, 12, 0)};
             _derivative.CheckedChanged += (s, e) =>
             {
                 // other numbers: the value axis fits them afresh
@@ -306,7 +306,7 @@ namespace MissionPlanner.Controls
                 Points = (int) points.Value;
                 PointsChanged?.Invoke(this, EventArgs.Empty);
             };
-            tips.SetToolTip(points, PointsTip);
+            tips.SetToolTip(points, UiText.Translate(PointsTip));
 
             // wraps onto more rows where the graph is narrow
             var tools = _tools = new FlowLayoutPanel
@@ -327,15 +327,15 @@ namespace MissionPlanner.Controls
                 Visible = false
             };
             tools.Controls.Add(_title);
-            _toolControls.Add(new Label {Text = "Smooth", AutoSize = true, Margin = new Padding(0, 7, 0, 0)});
+            _toolControls.Add(new Label {Text = UiText.Translate("Smooth"), AutoSize = true, Margin = new Padding(0, 7, 0, 0)});
             _toolControls.Add(_smooth);
             _toolControls.Add(_bestFit);
             _toolControls.Add(_derivative);
-            _toolControls.Add(new Label {Text = "Points", AutoSize = true, Margin = new Padding(0, 7, 0, 0)});
+            _toolControls.Add(new Label {Text = UiText.Translate("Points"), AutoSize = true, Margin = new Padding(0, 7, 0, 0)});
             _toolControls.Add(points);
             if (popOut)
             {
-                var button = new MyButton {Text = "Pop out", Width = 80, Height = 24, Margin = new Padding(0, 3, 0, 0)};
+                var button = new MyButton {Text = UiText.Translate("Pop out"), Width = 80, Height = 24, Margin = new Padding(0, 3, 0, 0)};
                 button.Click += (s, e) => PopOut?.Invoke(this, EventArgs.Empty);
                 _toolControls.Add(button);
             }
@@ -348,7 +348,7 @@ namespace MissionPlanner.Controls
             {
                 var remove = new CloseGlyph {Margin = new Padding(0, 3, 0, 0)};
                 remove.Click += (s, e) => RemoveClicked?.Invoke(this, EventArgs.Empty);
-                tips.SetToolTip(remove, "Remove");
+                tips.SetToolTip(remove, UiText.Translate("Remove"));
                 AddTrailing(remove);
             }
 

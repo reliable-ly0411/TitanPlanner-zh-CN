@@ -1,4 +1,5 @@
-﻿using ICSharpCode.SharpZipLib.Checksum;
+﻿using MissionPlanner.Utilities;
+using ICSharpCode.SharpZipLib.Checksum;
 using log4net;
 using MissionPlanner.Controls;
 using System;
@@ -51,12 +52,12 @@ namespace MissionPlanner.Utilities
             catch (AggregateException ex)
             {
                 log.Error("Update Failed", ex.InnerException);
-                CustomMessageBox.Show("Update Failed " + ex.InnerException?.Message);
+                CustomMessageBox.Show(UiText.Translate("Update Failed ") + ex.InnerException?.Message);
             }
             catch (Exception ex)
             {
                 log.Error("Update Failed", ex);
-                CustomMessageBox.Show("Update Failed " + ex.Message);
+                CustomMessageBox.Show(UiText.Translate("Update Failed ") + ex.Message);
             }
         }
 
@@ -107,7 +108,7 @@ namespace MissionPlanner.Utilities
                     log.Error("Exception during update", ex);
                 }
                 if (frmProgressReporter != null)
-                    frmProgressReporter.UpdateProgressAndStatus(-1, "Starting Updater");
+                    frmProgressReporter.UpdateProgressAndStatus(-1, UiText.Translate("Starting Updater"));
                 log.Info("Starting new process: " + process.StartInfo.FileName + " with " +
                          process.StartInfo.Arguments);
                 process.Start();
@@ -120,6 +121,19 @@ namespace MissionPlanner.Utilities
                 else
                     Application.Exit();
             }
+        }
+
+        public static string ForkReleasePage => ConfigurationManager.AppSettings["ForkReleasePage"];
+
+        public static bool OpenForkReleases()
+        {
+            if (string.IsNullOrEmpty(ForkReleasePage))
+                return false;
+            var uri = new Uri(ForkReleasePage);
+            if (uri.Scheme != Uri.UriSchemeHttps)
+                throw new InvalidOperationException("Release page must use HTTPS");
+            Process.Start(new ProcessStartInfo(uri.AbsoluteUri) { UseShellExecute = true });
+            return true;
         }
 
         /// <summary>
@@ -218,6 +232,9 @@ namespace MissionPlanner.Utilities
         public static string DescribeRunningBuild()
         {
             var local = GetLocalVersion();
+            // Fork builds use a separate release mapping, not upstream channel classification.
+            if (!string.IsNullOrEmpty(ForkReleasePage))
+                return UiText.Format($"Running Chinese fork {local}. Check this fork’s Releases for updates.");
             var releases = GetReleaseVersions();
             var dev = IsDevBuild(local, releases);
 
@@ -248,6 +265,12 @@ namespace MissionPlanner.Utilities
         /// every launch</param>
         public static void CheckForUpdate(bool NotifyNoUpdate = false, bool startup = false)
         {
+            // This fork publishes complete, verified ZIPs. Never replace it with upstream binaries.
+            if (!string.IsNullOrEmpty(ForkReleasePage))
+            {
+                if (NotifyNoUpdate) OpenForkReleases();
+                return;
+            }
             // a development build is updated from the development channel, as if Dev updates were on
             var devChannel = dobeta || IsDevBuild(GetLocalVersion(), GetReleaseVersions());
 
@@ -314,7 +337,7 @@ namespace MissionPlanner.Utilities
                         {
                             log.Warn("Invalid version string from server: " + (versionString ?? "(null)"));
                             if (NotifyNoUpdate)
-                                CustomMessageBox.Show("Unable to check for updates: Invalid version information from server.");
+                                CustomMessageBox.Show(UiText.Translate("Unable to check for updates: Invalid version information from server."));
                             return;
                         }
                     }
@@ -384,6 +407,7 @@ namespace MissionPlanner.Utilities
 
         public static void DoUpdate()
         {
+            if (OpenForkReleases()) return;
             if (Program.WindowsStoreApp)
             {
                 CustomMessageBox.Show(Strings.Not_available_when_used_as_a_windows_store_app);
@@ -400,7 +424,7 @@ namespace MissionPlanner.Utilities
 
             IProgressReporterDialogue frmProgressReporter = new ProgressReporterDialogue()
             {
-                Text = "Check for Updates",
+                Text = UiText.Translate("Check for Updates"),
                 StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
             };
 
@@ -411,7 +435,7 @@ namespace MissionPlanner.Utilities
             frmProgressReporter.doWorkArgs.CancelRequestChanged += (sender, args) => { frmProgressReporter.doWorkArgs.CancelAcknowledged = true; };
             frmProgressReporter.doWorkArgs.ForceExit = true;
 
-            frmProgressReporter.UpdateProgressAndStatus(-1, "Checking for Updates");
+            frmProgressReporter.UpdateProgressAndStatus(-1, UiText.Translate("Checking for Updates"));
 
             frmProgressReporter.RunBackgroundOperationAsync();
 
@@ -455,7 +479,7 @@ namespace MissionPlanner.Utilities
             catch (Exception ex)
             {
                 log.Error("Update Failed", ex);
-                CustomMessageBox.Show("Update Failed " + ex.Message);
+                CustomMessageBox.Show(UiText.Translate("Update Failed ") + ex.Message);
             }
         }
 
@@ -473,7 +497,7 @@ namespace MissionPlanner.Utilities
             if (regex.IsMatch(responseFromServer))
             {
                 if (frmProgressReporter != null)
-                    frmProgressReporter.UpdateProgressAndStatus(-1, "Hashing Files");
+                    frmProgressReporter.UpdateProgressAndStatus(-1, UiText.Translate("Hashing Files"));
 
                 // cleanup dll's with the same exe name
                 var dlls = Directory.GetFiles(Settings.GetRunningDirectory(), "*.dll", SearchOption.AllDirectories);
@@ -617,7 +641,7 @@ namespace MissionPlanner.Utilities
                         {
                             if (frmProgressReporter != null)
                                 frmProgressReporter.UpdateProgressAndStatus((int)((done / (double)count) * 100),
-                                    Strings.Getting + file + "\n" + done + " of " + count + " of total " +
+                                    Strings.Getting + file + "\n" + done + UiText.Translate(" of ") + count + UiText.Translate(" of total ") +
                                     tasklist.Count);
 
                             string subdir = Path.GetDirectoryName(file) + Path.DirectorySeparatorChar;
@@ -930,12 +954,12 @@ namespace MissionPlanner.Utilities
             catch (Exception ex)
             {
                 log.Error(ex.ToString());
-                CustomMessageBox.Show("Error getting Parameter Information");
+                CustomMessageBox.Show(UiText.Translate("Error getting Parameter Information"));
             }
             */
             #endregion Fetch Parameter Meta Data
 
-            progressReporterDialogue.UpdateProgressAndStatus(-1, "Getting Base URL");
+            progressReporterDialogue.UpdateProgressAndStatus(-1, UiText.Translate("Getting Base URL"));
 
             CheckInstallWritable();
 

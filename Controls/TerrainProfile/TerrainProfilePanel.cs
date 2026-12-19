@@ -732,13 +732,13 @@ namespace MissionPlanner.Controls.TerrainProfile
             }
 
             x += 21;
-            x = DrawText(g, "TERRAIN PROFILE", _bold, TextDim, x, middle) + 14;
+            x = DrawText(g, UiText.Translate("TERRAIN PROFILE"), _bold, TextDim, x, middle) + 14;
 
             // the way back to the whole route, next to the chevron, while zoomed
             float right = _toggle.Left - 8;
             if (IsZoomed && _open)
             {
-                const string label = "Show all";
+                var label = UiText.Translate("Show all");
                 float width = g.MeasureString(label, _font, PointF.Empty, StringFormat.GenericTypographic).Width + 18;
                 _showAll = Rectangle.Round(new RectangleF(right - width, middle - 10.5f, width, 21));
                 using (var path = MapButton.RoundedRect(_showAll, 10.5f))
@@ -754,28 +754,28 @@ namespace MissionPlanner.Controls.TerrainProfile
 
             if (profile.RallyChain)
             {
-                x = DrawChip(g, "Rally points", profile.RallyPoints.Count.ToString(), Text, ChipFill, x, middle, right);
+                x = DrawChip(g, UiText.Translate("Rally points"), profile.RallyPoints.Count.ToString(), Text, ChipFill, x, middle, right);
                 if (!double.IsNaN(profile.MinClearance))
                 {
                     var color = profile.MinClearance < LowClearance ? Warning : Text;
-                    x = DrawChip(g, "Min clearance", FormatAltitude(profile.MinClearance), color, ChipFill, x, middle, right);
+                    x = DrawChip(g, UiText.Translate("Min clearance"), FormatAltitude(profile.MinClearance), color, ChipFill, x, middle, right);
                 }
             }
             else
             {
-                x = DrawChip(g, "Length", FormatDistance(profile.Length), Text, ChipFill, x, middle, right);
+                x = DrawChip(g, UiText.Translate("Length"), FormatDistance(profile.Length), Text, ChipFill, x, middle, right);
 
                 // the deepest the route goes into the ground, else how close the legs in the air come to it
                 if (profile.HasConflict)
                 {
-                    x = DrawChip(g, "Below terrain",
-                        FormatAltitude(profile.Conflict) + " at " + FormatDistance(profile.ConflictDistance),
+                    x = DrawChip(g, UiText.Translate("Below terrain"),
+                        UiText.Format($"{FormatAltitude(profile.Conflict)} at {FormatDistance(profile.ConflictDistance)}"),
                         Conflict, Color.FromArgb(70, Conflict), x, middle, right);
                 }
                 else if (!double.IsNaN(profile.MinClearance))
                 {
                     var color = profile.MinClearance < LowClearance ? Warning : Text;
-                    x = DrawChip(g, "Min clearance", FormatAltitude(profile.MinClearance), color, ChipFill, x, middle, right);
+                    x = DrawChip(g, UiText.Translate("Min clearance"), FormatAltitude(profile.MinClearance), color, ChipFill, x, middle, right);
                 }
             }
 
@@ -789,7 +789,7 @@ namespace MissionPlanner.Controls.TerrainProfile
                     named.Add("…");
                 }
 
-                x = DrawChip(g, "Outside fence", string.Join(", ", named), FenceOn, Color.FromArgb(70, FenceOn), x,
+                x = DrawChip(g, UiText.Translate("Outside fence"), string.Join(", ", named), FenceOn, Color.FromArgb(70, FenceOn), x,
                     middle, right);
             }
 
@@ -809,12 +809,12 @@ namespace MissionPlanner.Controls.TerrainProfile
                 }
 
                 if (highest > double.MinValue)
-                    x = DrawChip(g, "Peak", FormatAltitude(highest), Text, ChipFill, x, middle, right);
+                    x = DrawChip(g, UiText.Translate("Peak"), FormatAltitude(highest), Text, ChipFill, x, middle, right);
             }
 
             if (!profile.TerrainComplete)
             {
-                DrawChip(g, null, _terrainUnavailable ? "No terrain data for part of the route" : "Loading terrain…",
+                DrawChip(g, null, _terrainUnavailable ? UiText.Translate("No terrain data for part of the route") : UiText.Translate("Loading terrain…"),
                     TextDim, Color.Empty, x, middle, right);
             }
 
@@ -1272,19 +1272,19 @@ namespace MissionPlanner.Controls.TerrainProfile
                     g.FillEllipse(brush, x - 4.5f, anchor - 4.5f, 9, 9);
                 using (var ring = new Pen(Color.White, 1.5f))
                     g.DrawEllipse(ring, x - 4.5f, anchor - 4.5f, 9, 9);
-                lines.Add(Tuple.Create("Altitude", FormatAltitude(sample.Altitude) + " AMSL", Text));
+                lines.Add(Tuple.Create(UiText.Translate("Altitude"), FormatAltitude(sample.Altitude) + " AMSL", Text));
             }
 
             if (!double.IsNaN(sample.Terrain))
             {
-                lines.Add(Tuple.Create("Terrain", FormatAltitude(sample.Terrain) + " AMSL", Text));
+                lines.Add(Tuple.Create(UiText.Translate("Terrain"), FormatAltitude(sample.Terrain) + " AMSL", Text));
                 if (!double.IsNaN(sample.Altitude))
                 {
                     var clearance = sample.Clearance;
                     var color = sample.Checked && clearance < 0 ? Conflict
                         : sample.EnRoute && clearance < LowClearance ? Warning
                         : Text;
-                    lines.Add(Tuple.Create("Clearance", FormatAltitude(clearance), color));
+                    lines.Add(Tuple.Create(UiText.Translate("Clearance"), FormatAltitude(clearance), color));
                 }
             }
 
@@ -1307,13 +1307,13 @@ namespace MissionPlanner.Controls.TerrainProfile
 
             var lines = new List<Tuple<string, string, Color>>
             {
-                Tuple.Create("Altitude", FormatAltitude(point.Altitude) + " AMSL", Text)
+                Tuple.Create(UiText.Translate("Altitude"), FormatAltitude(point.Altitude) + " AMSL", Text)
             };
             if (!double.IsNaN(point.Terrain))
             {
-                lines.Add(Tuple.Create("Terrain", FormatAltitude(point.Terrain) + " AMSL", Text));
+                lines.Add(Tuple.Create(UiText.Translate("Terrain"), FormatAltitude(point.Terrain) + " AMSL", Text));
                 double clearance = point.Altitude - point.Terrain;
-                lines.Add(Tuple.Create("Clearance", FormatAltitude(clearance),
+                lines.Add(Tuple.Create(UiText.Translate("Clearance"), FormatAltitude(clearance),
                     !point.OnGround && clearance < LowClearance ? Warning : Text));
             }
 
@@ -1321,7 +1321,7 @@ namespace MissionPlanner.Controls.TerrainProfile
                 lines.Add(Tuple.Create("From route", FormatDistance(point.OffRoute), Text));
 
             foreach (var reason in BreachText(point.Breach))
-                lines.Add(Tuple.Create("Outside fence", reason, FenceOn));
+                lines.Add(Tuple.Create(UiText.Translate("Outside fence"), reason, FenceOn));
 
             DrawCard(g, title, lines, x, y, rally ? Rally : accent);
         }

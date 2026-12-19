@@ -30,7 +30,7 @@ namespace MissionPlanner.Controls
         private ParamReportDialog(string caption, string message, IList<ParamReportSection> sections,
             string otherButton)
         {
-            Text = caption;
+            Text = UiText.Translate(caption);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             StartPosition = FormStartPosition.CenterParent;
             MaximizeBox = false;
@@ -70,7 +70,7 @@ namespace MissionPlanner.Controls
                     Font = bold,
                     Location = new Point(Gap, top),
                     Size = new Size(ContentWidth, bold.Height + 4),
-                    Text = section.Title + " (" + section.Rows.Count + ")"
+                    Text = UiText.Translate(section.Title) + " (" + section.Rows.Count + ")"
                 };
                 Controls.Add(title);
                 top = title.Bottom + 2;
@@ -83,11 +83,11 @@ namespace MissionPlanner.Controls
                         CheckAlign = ContentAlignment.TopLeft,
                         TextAlign = ContentAlignment.TopLeft,
                         Location = new Point(Gap, top),
-                        Text = section.Choice,
+                        Text = UiText.Translate(section.Choice),
                         Checked = section.Chosen
                     };
                     check.Size = new Size(ContentWidth,
-                        TextHeight(section.Choice, check.Font, ContentWidth - CheckIndent) + 4);
+                        TextHeight(check.Text, check.Font, ContentWidth - CheckIndent) + 4);
                     Controls.Add(check);
                     _choices.Add(new KeyValuePair<ParamReportSection, CheckBox>(section, check));
                     top = check.Bottom + 4;
@@ -95,8 +95,8 @@ namespace MissionPlanner.Controls
 
                 if (section.Note != null)
                 {
-                    var note = new Label { AutoSize = false, Location = new Point(Gap, top), Text = section.Note };
-                    note.Size = new Size(ContentWidth, TextHeight(section.Note, note.Font, ContentWidth));
+                    var note = new Label { AutoSize = false, Location = new Point(Gap, top), Text = UiText.Translate(section.Note) };
+                    note.Size = new Size(ContentWidth, TextHeight(note.Text, note.Font, ContentWidth));
                     Controls.Add(note);
                     top = note.Bottom + 4;
                 }
@@ -112,7 +112,7 @@ namespace MissionPlanner.Controls
             if (shown.Count > 0)
                 top += Gap - SectionGap;
 
-            var ok = new MyButton { Text = "OK", Size = new Size(90, 26) };
+            var ok = new MyButton { Text = UiText.Translate("OK"), Size = new Size(90, 26) };
             ok.Location = new Point(Gap + ContentWidth - ok.Width, top);
             ok.Click += (s, e) => Finish(DialogResult.OK);
             Controls.Add(ok);
@@ -120,7 +120,7 @@ namespace MissionPlanner.Controls
 
             if (otherButton != null)
             {
-                var other = new MyButton { Text = otherButton, Size = new Size(110, 26) };
+                var other = new MyButton { Text = UiText.Translate(otherButton), Size = new Size(110, 26) };
                 other.Location = new Point(ok.Left - Gap / 2 - other.Width, top);
                 other.Click += (s, e) => Finish(DialogResult.Retry);
                 Controls.Add(other);
@@ -159,7 +159,7 @@ namespace MissionPlanner.Controls
             {
                 grid.Columns.Add(new DataGridViewTextBoxColumn
                 {
-                    HeaderText = section.Columns[i],
+                    HeaderText = UiText.Translate(section.Columns[i]),
                     SortMode = DataGridViewColumnSortMode.NotSortable,
                     // the name as wide as it needs, the values sharing the rest
                     AutoSizeMode = i == 0 ? DataGridViewAutoSizeColumnMode.AllCells : DataGridViewAutoSizeColumnMode.Fill,

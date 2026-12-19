@@ -25,7 +25,7 @@ namespace MissionPlanner.Controls
         {
             using (var dialog = new Form())
             {
-                dialog.Text = "2D Map Settings";
+                dialog.Text = UiText.Translate("2D Map Settings");
                 dialog.FormBorderStyle = FormBorderStyle.FixedSingle;
                 dialog.StartPosition = FormStartPosition.CenterParent;
                 dialog.MaximizeBox = false;
@@ -63,9 +63,9 @@ namespace MissionPlanner.Controls
 
                 // Save and Reset, as the 3D map's window has them: Save closes it, which applies the changes, as its x
                 // does; Reset puts back the defaults and closes it
-                var save = new MyButton {Text = "Save", Width = 75, Height = 26, Margin = new Padding(0, 0, 10, 0)};
+                var save = new MyButton {Text = UiText.Translate("Save"), Width = 75, Height = 26, Margin = new Padding(0, 0, 10, 0)};
                 save.Click += (s, e) => dialog.Close();
-                var reset = new MyButton {Text = "Reset", Width = 75, Height = 26, Margin = new Padding(0)};
+                var reset = new MyButton {Text = UiText.Translate("Reset"), Width = 75, Height = 26, Margin = new Padding(0)};
                 reset.Click += (s, e) =>
                 {
                     pending.ResetAll();
@@ -137,11 +137,12 @@ namespace MissionPlanner.Controls
 
             public void Choice(ComboBox box, string byDefault, Action<string> apply)
             {
-                string initial = box.Text;
+                // Format translates captions, never the enum values persisted in settings.
+                var initial = box.SelectedItem as string;
                 _apply.Add(() =>
                 {
-                    if (box.Text != initial)
-                        apply(box.Text);
+                    if (box.SelectedItem is string key && key != initial)
+                        apply(key);
                 });
                 _reset.Add(() => box.SelectedItem = byDefault);
             }
@@ -206,7 +207,7 @@ namespace MissionPlanner.Controls
 
             var group = new GroupBox
             {
-                Text = title,
+                Text = UiText.Translate(title),
                 AutoSize = true,
                 AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 Padding = new Padding(8, 6, 8, 6),
@@ -239,7 +240,7 @@ namespace MissionPlanner.Controls
             int row = column.RowCount++;
             column.Controls.Add(new Label
             {
-                Text = label, AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 6, 10, 3)
+                Text = UiText.Translate(label), AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 6, 10, 3)
             }, 0, row);
             input.Anchor = AnchorStyles.Left;
             column.Controls.Add(input, 1, row);
@@ -249,7 +250,7 @@ namespace MissionPlanner.Controls
         {
             var check = new CheckBox
             {
-                Text = text, Checked = value, AutoSize = true, Margin = new Padding(3, 3, 3, 3)
+                Text = UiText.Translate(text), Checked = value, AutoSize = true, Margin = new Padding(3, 3, 3, 3)
             };
             AddSpanning(column, check);
             return check;
@@ -259,7 +260,7 @@ namespace MissionPlanner.Controls
         {
             return new Label
             {
-                Text = text,
+                Text = UiText.Translate(text),
                 AutoSize = true,
                 MaximumSize = new Size(330, 0),
                 ForeColor = Color.Gray,
@@ -318,7 +319,7 @@ namespace MissionPlanner.Controls
                 Settings.Instance["GMapMarkerBase_length"] = value.ToString(CultureInfo.InvariantCulture);
                 GMapMarkerBase.length = (int) value;
             });
-            AddRow(column, "Line Length", length);
+            AddRow(column, MapGpsPresentation.Enhanced ? "线段长度" : "Line Length", length);
 
             AddSpanning(column, Note("The lines drawn from the vehicle. Untick one to hide it."));
         }
@@ -341,7 +342,7 @@ namespace MissionPlanner.Controls
                     g.DrawLine(pen, 6, swatch.Height / 2f, swatch.Width - 6, swatch.Height / 2f);
             };
 
-            var check = new CheckBox {Text = name, Checked = shown, AutoSize = true, Margin = new Padding(0, 4, 3, 3)};
+            var check = new CheckBox {Text = MapGpsPresentation.LegendLabel(name), Checked = shown, AutoSize = true, Margin = new Padding(0, 4, 3, 3)};
 
             var line = new FlowLayoutPanel
             {
@@ -357,25 +358,38 @@ namespace MissionPlanner.Controls
             return check;
         }
 
+        private static string InactiveCaption(string key)
+        {
+            if (!MapGpsPresentation.Enhanced)
+                return key;
+            switch (key)
+            {
+                case "Normal": return "正常显示";
+                case "Transparent": return "半透明显示";
+                case "Hidden": return "隐藏";
+                default: return key;
+            }
+        }
+
         private static void AddVehicle(TableLayoutPanel column, Form dialog, Pending pending)
         {
             // its icon: the default for its class, or an image of the user's, loaded as the window closes
             var initialIcon = Settings.Instance["custom_aircraft_icon"] ?? "";
             var chosenIcon = initialIcon;
             var icon = new MyButton {Width = InputWidth, Height = 24};
-            var reset = new MyButton {Text = "Default", Width = 70, Height = 24, Margin = new Padding(6, 3, 3, 3)};
+            var reset = new MyButton {Text = UiText.Translate("Default"), Width = 70, Height = 24, Margin = new Padding(6, 3, 3, 3)};
             Action showIcon = () =>
             {
                 bool custom = !string.IsNullOrEmpty(chosenIcon);
-                icon.Text = custom ? Path.GetFileName(chosenIcon) : "Choose Image…";
+                icon.Text = custom ? Path.GetFileName(chosenIcon) : UiText.Translate("Choose Image…");
                 reset.Enabled = custom;
             };
             icon.Click += (s, e) =>
             {
                 using (var open = new OpenFileDialog
                        {
-                           Filter = "Image Files (*.png;*.jpg;*.jpeg;*.bmp)|*.png;*.jpg;*.jpeg;*.bmp",
-                           Title = "Select Custom Aircraft Icon"
+                           Filter = UiText.Translate("Image Files (*.png;*.jpg;*.jpeg;*.bmp)") + "|*.png;*.jpg;*.jpeg;*.bmp",
+                           Title = UiText.Translate("Select Custom Aircraft Icon")
                        })
                 {
                     if (open.ShowDialog(dialog) != DialogResult.OK)
@@ -390,7 +404,7 @@ namespace MissionPlanner.Controls
                     }
                     catch (Exception)
                     {
-                        CustomMessageBox.Show("That file isn't an image the planner can read.", Strings.ERROR);
+                        CustomMessageBox.Show(UiText.Translate("That file isn't an image the planner can read."), Strings.ERROR);
                         return;
                     }
 
@@ -433,6 +447,12 @@ namespace MissionPlanner.Controls
             AddRow(column, "Icon", iconRow);
 
             var inactive = new ComboBox {DropDownStyle = ComboBoxStyle.DropDownList, Width = InputWidth};
+            inactive.FormattingEnabled = true;
+            inactive.Format += (sender, e) =>
+            {
+                if (e.ListItem is string key)
+                    e.Value = InactiveCaption(key);
+            };
             inactive.Items.AddRange(Enum.GetNames(typeof(GMapMarkerBase.InactiveDisplayStyleEnum)));
             inactive.SelectedItem = GMapMarkerBase.InactiveDisplayStyle.ToString();
             pending.Choice(inactive, GMapMarkerBase.InactiveDisplayStyleEnum.Transparent.ToString(), text =>
@@ -457,7 +477,7 @@ namespace MissionPlanner.Controls
                     ? tooltipText
                     : Settings.Instance["mapicondesc_default",
                         "{alt}{altunit} {airspeed}{speedunit} id:{sysid} Sats:{satcount} HDOP:{gpshdop} Volts:{battery_voltage}"];
-                if (DialogResult.Cancel == InputBox.Show("Tooltip", "What do you want it to show?", ref text))
+                if (DialogResult.Cancel == InputBox.Show(UiText.Translate("Tooltip"), UiText.Translate("What do you want it to show?"), ref text))
                 {
                     tooltip.Checked = false;
                     return;
@@ -497,6 +517,12 @@ namespace MissionPlanner.Controls
             pending.Check(position, true, on => Map2DSettings.ShowPosition = on);
 
             var system = new ComboBox {DropDownStyle = ComboBoxStyle.DropDownList, Width = InputWidth};
+            system.FormattingEnabled = true;
+            system.Format += (sender, e) =>
+            {
+                if (e.ListItem is string key)
+                    e.Value = MapGpsPresentation.CoordinateLabel(key);
+            };
             system.Items.AddRange(Enum.GetNames(typeof(Coords.CoordsSystems)));
             system.SelectedItem = Map2DSettings.CoordinateSystem;
             pending.Choice(system, Coords.CoordsSystems.GEO.ToString(), text => Map2DSettings.CoordinateSystem = text);
@@ -525,6 +551,12 @@ namespace MissionPlanner.Controls
             AddRow(column, "Track Length", track);
 
             var cache = new ComboBox {DropDownStyle = ComboBoxStyle.DropDownList, Width = InputWidth};
+            cache.FormattingEnabled = true;
+            cache.Format += (sender, e) =>
+            {
+                if (e.ListItem is string key)
+                    e.Value = UiText.Translate(key);
+            };
             cache.Items.AddRange(Enum.GetNames(typeof(GMap.NET.AccessMode)));
             cache.SelectedItem = Settings.Instance["mapCache"] ?? GMap.NET.GMaps.Instance.Mode.ToString();
             pending.Choice(cache, GMap.NET.AccessMode.ServerAndCache.ToString(), text =>
@@ -534,14 +566,14 @@ namespace MissionPlanner.Controls
             });
             AddRow(column, "Map Access", cache);
 
-            var folder = new MyButton {Text = "Open Map Cache Folder", Width = InputWidth, Height = 24};
+            var folder = new MyButton {Text = UiText.Translate("Open Map Cache Folder"), Width = InputWidth, Height = 24};
             folder.Click += (s, e) =>
             {
                 var path = MyImageCache.Instance.CacheLocation;
                 if (Directory.Exists(path))
                     Process.Start(new ProcessStartInfo {FileName = "explorer.exe", Arguments = path});
                 else
-                    CustomMessageBox.Show(path + " doesn't exist.", Strings.ERROR);
+                    CustomMessageBox.Show(UiText.Format($"{path} doesn't exist."), Strings.ERROR);
             };
             AddRow(column, "", folder);
             return rotate;
@@ -624,9 +656,9 @@ namespace MissionPlanner.Controls
             port = null;
             server = adsb.MigrateServer(Settings.Instance["adsbserverv2"] ?? Settings.Instance["adsbserver"]) ??
                      adsb.DefaultServer;
-            if (DialogResult.Cancel == InputBox.Show("ADSB Server",
-                    "Server IP or API base URL (see https://ardupilot.org/planner/docs/common-adsb.html)\n" +
-                    "Default: live data from adsb.fi (https://adsb.fi), for personal, non-commercial use", ref server))
+            if (DialogResult.Cancel == InputBox.Show(UiText.Translate("ADSB Server"),
+                    UiText.Translate("Server IP or API base URL (see https://ardupilot.org/planner/docs/common-adsb.html)\n" +
+                    "Default: live data from adsb.fi (https://adsb.fi), for personal, non-commercial use"), ref server))
                 return false;
             if (server.EndsWith("/"))
                 server = server.Substring(0, server.Length - 1);
@@ -635,7 +667,7 @@ namespace MissionPlanner.Controls
             if (!server.StartsWith("http", StringComparison.InvariantCultureIgnoreCase))
             {
                 var tcpPort = Settings.Instance["adsbport"] ?? "30003";
-                if (DialogResult.Cancel == InputBox.Show("Server port", "Server port?", ref tcpPort))
+                if (DialogResult.Cancel == InputBox.Show(UiText.Translate("Server port"), UiText.Translate("Server port?"), ref tcpPort))
                     return false;
                 port = tcpPort;
             }
@@ -646,7 +678,7 @@ namespace MissionPlanner.Controls
         private static void AddPropagation(TableLayoutPanel column)
         {
             AddSpanning(column, Note("Terrain colors, RF coverage and the range left, drawn on the map."));
-            var open = new MyButton {Text = "Propagation Settings…", Width = InputWidth, Height = 24};
+            var open = new MyButton {Text = UiText.Translate("Propagation Settings…"), Width = InputWidth, Height = 24};
             open.Click += (s, e) => PropagationSettings.ShowWindow();
             AddSpanning(column, open);
         }

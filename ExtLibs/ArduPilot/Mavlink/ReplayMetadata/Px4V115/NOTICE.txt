@@ -1,0 +1,96 @@
+PX4 v1.15.0 replay metadata
+===========================
+
+General contains the original compressed General manifests from the official
+PX4 v1.15.0 board packages.
+https://github.com/PX4/PX4-Autopilot/releases/tag/v1.15.0
+
+Type4 contains reconstructed event catalogs. They were generated from PX4
+30e763b6780061d70a14894e3e8b06e6a656f9b8 and libevents 59f7f5c0ec2e76fadbc1dc40cc0705d614472edc.
+The official CMake board configurations resolved PX4_SRC_FILES. The resulting
+official Python targets extracted the events, combined the enums, validated the
+JSON and compressed the catalogs.
+https://github.com/PX4/PX4-Autopilot/blob/30e763b6780061d70a14894e3e8b06e6a656f9b8/src/lib/events/CMakeLists.txt
+https://github.com/mavlink/libevents/tree/59f7f5c0ec2e76fadbc1dc40cc0705d614472edc
+
+All ten General manifests declare the matching Type 4 CRC. The Events SHA-256
+recorded in eight original firmware images also matches. The Diatone Mamba
+F405 MK2 and Flywoo GN F405 images did not provide the same SHA-256 evidence.
+Their independent pinned board configurations produced identical Type 4 archives
+with CRC 8486ea41.
+
+Board configuration, General CRC, Type 4 CRC, matches embedded Events SHA-256
+bitcraze_crazyflie21_default  9af2af7a  94d884c5  yes
+bitcraze_crazyflie_default  aa38dae8  b1ce233f  yes
+diatone_mamba-f405-mk2_default  1d70b376  8486ea41  not available
+flywoo_gn-f405_default  56a49d75  8486ea41  not available
+holybro_kakutef7_default  3b3c4b94  94d884c5  yes
+omnibus_f4sd_default  a2d3b80c  2a31f257  yes
+px4_fmu-v2_default  33590837  8e66cc4e  yes
+px4_fmu-v2_lto  c4004d2d  8e66cc4e  yes
+px4_fmu-v2_multicopter  79031430  8e66cc4e  yes
+raspberrypi_pico_default  39b0e507  b1ce233f  yes
+
+SHA-256 of distributed archives
+cfc5defe254e50e3b69c30b2498023237ae10228ae9d40dccbf6794ed9dbf1cb  General/1d70b376.xz
+33f0ec2eadda96e6794d9b43522891662e891bbe4c214000ad3052cfd7d621cc  General/33590837.xz
+fb248d6068d8004f80d9f4c35edefbdec2e2ccb40182402e724ab71632334446  General/39b0e507.xz
+0fe524843c9a322714a22855094f66c8f07f9196dc97f0e963e20dd843fa23be  General/3b3c4b94.xz
+c1b2c7a2adfaa47f2cdbac47e788ac0b875c4746191b6c38a4366b65f7298b81  General/56a49d75.xz
+82998498cd5239f4ee83c3679b5496841fa7b7024fc72b67da981418657b4067  General/79031430.xz
+20049a808f9498e640bdc18b0c5fac8e226c0b0f8b2c5002114ae3632cb4c545  General/9af2af7a.xz
+d90f92eedf61abb00bff11a580a9c177a193df6c682ed5b164cf6eb6ef3cc167  General/a2d3b80c.xz
+adf32f572fd6e7d112af85e4dc330255f5558f659dd3b8944ff1757a5d0296cc  General/aa38dae8.xz
+468f5a72dd47d50ab3c12314600279e1677e32bab08360f58daefac17979bd2b  General/c4004d2d.xz
+f53412ff50cff8b994450947c1d013892d6a5fc90341bd1f4b07ec4c5352926e  Type4/2a31f257.xz
+29e9a2c5efd3327275f56c1c859ce6893a760fb5a8531f66da99068cb4e9f0e9  Type4/8486ea41.xz
+a6cff845bf8cd6881d82ddf3ba2d9a48c280d5ab8042218239765ac5dc04187a  Type4/8e66cc4e.xz
+f02da8d69ab502f1af12bff9af990b8240008bc7e1e3a0d5bee9737a6b4fc153  Type4/94d884c5.xz
+e137fdca9610501a64ec4d7551c39bde38ccb4acb7a0b37c68bccf9d3752b4a5  Type4/b1ce233f.xz
+
+PX4-Autopilot license
+
+BSD 3-Clause License
+
+Copyright (c) 2012 - 2023, PX4 Development Team
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+* Neither the name of the copyright holder nor the names of its
+  contributors may be used to endorse or promote products derived from
+  this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+libevents license
+
+Copyright (c) 2020, MAVLink Development Team
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

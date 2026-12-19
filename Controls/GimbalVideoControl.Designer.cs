@@ -1,3 +1,4 @@
+using MissionPlanner.Utilities;
 namespace MissionPlanner.Controls
 {
     partial class GimbalVideoControl
@@ -80,7 +81,7 @@ namespace MissionPlanner.Controls
             // 
             this.videoStreamToolStripMenuItem.Name = "videoStreamToolStripMenuItem";
             this.videoStreamToolStripMenuItem.Size = new System.Drawing.Size(155, 22);
-            this.videoStreamToolStripMenuItem.Text = "Video Stream";
+            this.videoStreamToolStripMenuItem.Text = UiText.Translate("Video Stream");
             this.videoStreamToolStripMenuItem.Click += new System.EventHandler(this.videoStreamToolStripMenuItem_Click);
             // 
             // toolStripMenuItem1
@@ -92,35 +93,35 @@ namespace MissionPlanner.Controls
             // 
             this.retractToolStripMenuItem.Name = "retractToolStripMenuItem";
             this.retractToolStripMenuItem.Size = new System.Drawing.Size(155, 22);
-            this.retractToolStripMenuItem.Text = "Retract";
+            this.retractToolStripMenuItem.Text = UiText.Translate("Retract");
             this.retractToolStripMenuItem.Click += new System.EventHandler(this.retractToolStripMenuItem_Click);
             // 
             // neutralToolStripMenuItem
             // 
             this.neutralToolStripMenuItem.Name = "neutralToolStripMenuItem";
             this.neutralToolStripMenuItem.Size = new System.Drawing.Size(155, 22);
-            this.neutralToolStripMenuItem.Text = "Neutral";
+            this.neutralToolStripMenuItem.Text = UiText.Translate("Neutral");
             this.neutralToolStripMenuItem.Click += new System.EventHandler(this.neutralToolStripMenuItem_Click);
             // 
             // pointDownToolStripMenuItem
             // 
             this.pointDownToolStripMenuItem.Name = "pointDownToolStripMenuItem";
             this.pointDownToolStripMenuItem.Size = new System.Drawing.Size(155, 22);
-            this.pointDownToolStripMenuItem.Text = "Point Down";
+            this.pointDownToolStripMenuItem.Text = UiText.Translate("Point Down");
             this.pointDownToolStripMenuItem.Click += new System.EventHandler(this.pointDownToolStripMenuItem_Click);
             // 
             // pointHomeToolStripMenuItem
             // 
             this.pointHomeToolStripMenuItem.Name = "pointHomeToolStripMenuItem";
             this.pointHomeToolStripMenuItem.Size = new System.Drawing.Size(155, 22);
-            this.pointHomeToolStripMenuItem.Text = "Point Home";
+            this.pointHomeToolStripMenuItem.Text = UiText.Translate("Point Home");
             this.pointHomeToolStripMenuItem.Click += new System.EventHandler(this.pointHomeToolStripMenuItem_Click);
             // 
             // yawLockToolStripMenuItem
             // 
             this.yawLockToolStripMenuItem.Name = "yawLockToolStripMenuItem";
             this.yawLockToolStripMenuItem.Size = new System.Drawing.Size(155, 22);
-            this.yawLockToolStripMenuItem.Text = "Yaw Lock";
+            this.yawLockToolStripMenuItem.Text = UiText.Translate("Yaw Lock");
             this.yawLockToolStripMenuItem.Click += new System.EventHandler(this.yawLockToolStripMenuItem_Click);
             // 
             // toolStripSeparator1
@@ -132,21 +133,21 @@ namespace MissionPlanner.Controls
             // 
             this.takePictureToolStripMenuItem.Name = "takePictureToolStripMenuItem";
             this.takePictureToolStripMenuItem.Size = new System.Drawing.Size(155, 22);
-            this.takePictureToolStripMenuItem.Text = "Take Picture";
+            this.takePictureToolStripMenuItem.Text = UiText.Translate("Take Picture");
             this.takePictureToolStripMenuItem.Click += new System.EventHandler(this.takePictureToolStripMenuItem_Click);
             // 
             // startRecordingToolStripMenuItem
             // 
             this.startRecordingToolStripMenuItem.Name = "startRecordingToolStripMenuItem";
             this.startRecordingToolStripMenuItem.Size = new System.Drawing.Size(155, 22);
-            this.startRecordingToolStripMenuItem.Text = "Start Recording";
+            this.startRecordingToolStripMenuItem.Text = UiText.Translate("Start Recording");
             this.startRecordingToolStripMenuItem.Click += new System.EventHandler(this.startRecordingToolStripMenuItem_Click);
             // 
             // stopRecordingToolStripMenuItem
             // 
             this.stopRecordingToolStripMenuItem.Name = "stopRecordingToolStripMenuItem";
             this.stopRecordingToolStripMenuItem.Size = new System.Drawing.Size(155, 22);
-            this.stopRecordingToolStripMenuItem.Text = "Stop Recording";
+            this.stopRecordingToolStripMenuItem.Text = UiText.Translate("Stop Recording");
             this.stopRecordingToolStripMenuItem.Click += new System.EventHandler(this.stopRecordingToolStripMenuItem_Click);
             // 
             // toolStripMenuItem2
@@ -158,14 +159,14 @@ namespace MissionPlanner.Controls
             // 
             this.settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
             this.settingsToolStripMenuItem.Size = new System.Drawing.Size(155, 22);
-            this.settingsToolStripMenuItem.Text = "Shortcuts";
+            this.settingsToolStripMenuItem.Text = UiText.Translate("Shortcuts");
             this.settingsToolStripMenuItem.Click += new System.EventHandler(this.settingsToolStripMenuItem_Click);
             //
             // customSettingsToolStripMenuItem
             //
             this.customSettingsToolStripMenuItem.Name = "customSettingsToolStripMenuItem";
             this.customSettingsToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.customSettingsToolStripMenuItem.Text = "Custom Settings";
+            this.customSettingsToolStripMenuItem.Text = UiText.Translate("Custom Settings");
             this.customSettingsToolStripMenuItem.Click += new System.EventHandler(this.customSettingsToolStripMenuItem_Click);
             // 
             // UITimer

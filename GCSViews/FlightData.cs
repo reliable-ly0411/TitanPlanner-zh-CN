@@ -478,7 +478,7 @@ namespace MissionPlanner.GCSViews
             map3DHost = new Panel { Dock = DockStyle.Fill, Visible = false, Name = "map3DHost" };
             tab3DMap = new TabPage
             {
-                Name = "tab3DMap", Text = "3D Map", ToolTipText = "The vehicle, its mission and the terrain in 3D"
+                Name = "tab3DMap", Text = UiText.Translate("3D Map"), ToolTipText = "The vehicle, its mission and the terrain in 3D"
             };
             tab3DMap.Controls.Add(map3DHost);
         }
@@ -593,7 +593,7 @@ namespace MissionPlanner.GCSViews
                 (s, e) => MultiPlot.ShowWindow());
             tabLiveData = new TabPage
             {
-                Name = "tabLiveData", Text = "Live Data", ToolTipText = "A live graph of the values you choose"
+                Name = "tabLiveData", Text = UiText.Translate("Live Data"), ToolTipText = "A live graph of the values you choose"
             };
             tabLiveData.Controls.Add(_liveData);
             FollowLiveData();
@@ -694,7 +694,10 @@ namespace MissionPlanner.GCSViews
         {
             _splitsMovedByUser = true;
             SaveSplitRatio(MainH, SettingsKeyMainH);
-            SaveSplitRatio(SubMainLeft, SettingsKeySubMainLeft);
+#if !LIB
+            if (!compactHudOriginalPadding.HasValue)
+#endif
+                SaveSplitRatio(SubMainLeft, SettingsKeySubMainLeft);
             SaveSplitRatio(splitContainer1, SettingsKeyMapBottom);
             try
             {
@@ -846,7 +849,7 @@ namespace MissionPlanner.GCSViews
             _swarmControl = new Controls.SwarmControl();
             _swarmControl.Dock = DockStyle.Fill;
             _swarmControl.MapChanged += (sender, e) => UpdateSwarmOverlay();
-            tabSwarm = new TabPage {Name = "tabSwarm", Text = "Swarm"};
+            tabSwarm = new TabPage {Name = "tabSwarm", Text = UiText.Translate("Swarm")};
             tabSwarm.Controls.Add(_swarmControl);
 
             // and Live Data's, a tab built here too
@@ -859,6 +862,18 @@ namespace MissionPlanner.GCSViews
             // Replace TabControl with ThemedTabStrip
             ReplaceTabControlWithThemedTabStrip();
             AddStackedOrbitMenuItem();
+#if !LIB
+            // Actions owns its scrollbar; the docked viewport must fit even when the content is tall.
+            if (!MainV2.MONO)
+                flightDataActions1.MinimumSize = new Size(flightDataActions1.MinimumSize.Width, 0);
+
+            // Attach only to the tuning controls hosted in Flight Data. Their inputs keep their own touch handling.
+            foreach (var viewport in new ScrollableControl[] { configArduplane1, configArducopter1, configArdurover1 })
+                SidebarTouchScroll.Attach(viewport, new Control[] { viewport }
+                    .Concat(viewport.Controls.OfType<GroupBox>()).ToArray());
+
+            SubMainLeft.SizeChanged += (sender, e) => QueueCompactHudBounds();
+#endif
 
             instance = this;
 
@@ -1035,7 +1050,7 @@ namespace MissionPlanner.GCSViews
                 ZoomTo = ZoomMapTo,
                 Following = () => _follow,
                 // the position in the bottom-left corner: a click changes its coordinates, a right-click copies it
-                Readout = () => Map2DSettings.ShowPosition ? PositionReadout() : default((string, string, string)),
+                Readout = () => Map2DSettings.ShowPosition ? PositionReadout(display: true) : default((string, string, string)),
                 ReadoutToolTip = "The vehicle's position and its height above home.\n" +
                                  "Click for GEO, UTM or MGRS; right-click to copy it."
             };
@@ -1163,13 +1178,15 @@ namespace MissionPlanner.GCSViews
                         int defaultCols = defaults.GetLength(1);
                         setQuickViewRowsCols(defaultCols.ToString(), defaultRows.ToString());
 
+                        // Read explicit cell assignments: Mono has not calculated positions
+                        // for newly rebuilt controls while this layout is suspended.
                         // Apply defaults to each QuickView
                         foreach (Control ctrl in tableLayoutPanelQuick.Controls)
                         {
                             if (ctrl is QuickView qv)
                             {
-                                var pos = tableLayoutPanelQuick.GetPositionFromControl(qv);
-                                if (pos.Row < defaultRows && pos.Column < defaultCols)
+                                var pos = tableLayoutPanelQuick.GetCellPosition(qv);
+                                if (pos.Row >= 0 && pos.Column >= 0 && pos.Row < defaultRows && pos.Column < defaultCols)
                                 {
                                     var cellDefault = defaults[pos.Row, pos.Column];
                                     if (cellDefault != null)
@@ -1233,8 +1250,9 @@ namespace MissionPlanner.GCSViews
                         double.TryParse(parts[14], out colorGreenValue);
                     }
 
-                    // Find the control at this position
-                    var ctrl = tableLayoutPanelQuick.GetControlFromPosition(col, row);
+                    // Explicit cells remain available while layout is suspended on Mono.
+                    var ctrl = tableLayoutPanelQuick.Controls.OfType<QuickView>().FirstOrDefault(item =>
+                        tableLayoutPanelQuick.GetRow(item) == row && tableLayoutPanelQuick.GetColumn(item) == col);
                     if (ctrl is QuickView qv)
                     {
                         // Handle customfield source
@@ -1391,8 +1409,8 @@ namespace MissionPlanner.GCSViews
 
             // Set the titles and axis labels
             myPane.Title.IsVisible = false;
-            myPane.XAxis.Title.Text = "Time (s)";
-            myPane.YAxis.Title.Text = "Unit";
+            myPane.XAxis.Title.Text = UiText.Translate("Time (s)");
+            myPane.YAxis.Title.Text = UiText.Translate("Unit");
             myPane.YAxis.Title.FontSpec.Size += 2;
 
             // Show the x axis grid
@@ -1707,7 +1725,7 @@ namespace MissionPlanner.GCSViews
                     IsBackground = true,
                     Name = "Script Thread (new)"
                 };
-                labelScriptStatus.Text = "Script Status: Running";
+                labelScriptStatus.Text = UiText.Translate("Script Status: Running");
 
                 script = null;
                 outputwindowstarted = false;
@@ -1733,7 +1751,7 @@ namespace MissionPlanner.GCSViews
             }
             else
             {
-                CustomMessageBox.Show("Please select a valid script", "Bad Script");
+                CustomMessageBox.Show(UiText.Translate("Please select a valid script"), UiText.Translate("Bad Script"));
             }
         }
 
@@ -1981,7 +1999,7 @@ namespace MissionPlanner.GCSViews
                 var action = MainV2.comPort.MAV.cs.armed ? "Disarm" : "Arm";
 
                 if (isitarmed)
-                    if (CustomMessageBox.Show("Are you sure you want to " + action, action,
+                    if (CustomMessageBox.Show(UiText.Translate("Are you sure you want to ") + action, action,
                             CustomMessageBox.MessageBoxButtons.YesNo) !=
                         CustomMessageBox.DialogResult.Yes)
                         return;
@@ -1999,8 +2017,8 @@ namespace MissionPlanner.GCSViews
                 if (ans == false)
                 {
                     if (CustomMessageBox.Show(
-                            action + " failed.\n" + sb.ToString() + "\nForce " + action +
-                            " can bypass safety checks,\nwhich can lead to the vehicle crashing\nand causing serious injuries.\n\nDo you wish to Force " +
+                            action + UiText.Translate(" failed.\n") + sb.ToString() + UiText.Translate("\nForce ") + action +
+                            UiText.Translate(" can bypass safety checks,\nwhich can lead to the vehicle crashing\nand causing serious injuries.\n\nDo you wish to Force ") +
                             action + "?", Strings.ERROR, CustomMessageBox.MessageBoxButtons.YesNo,
                             CustomMessageBox.MessageBoxIcon.Exclamation, "Force " + action, "Cancel") ==
                         CustomMessageBox.DialogResult.Yes)
@@ -2023,7 +2041,7 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog ofd = new OpenFileDialog())
             {
-                ofd.Filter = "Binary Log|*.bin;*.BIN";
+                ofd.Filter = UiText.Translate("Binary Log") + "|*.bin;*.BIN";
                 ofd.Multiselect = true;
 
                 ofd.ShowDialog();
@@ -2076,7 +2094,7 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog openFileDialog1 = new OpenFileDialog())
             {
-                openFileDialog1.Filter = "Log Files|*.log;*.bin;*.BIN;*.LOG";
+                openFileDialog1.Filter = UiText.Translate("Log Files") + "|*.log;*.bin;*.BIN;*.LOG";
                 openFileDialog1.FilterIndex = 2;
                 openFileDialog1.RestoreDirectory = true;
                 openFileDialog1.Multiselect = true;
@@ -2132,7 +2150,7 @@ namespace MissionPlanner.GCSViews
                         }
                         catch (Exception ex)
                         {
-                            CustomMessageBox.Show("Error processing file. Make sure the file is not in use.\n" + ex);
+                            CustomMessageBox.Show(UiText.Translate("Error processing file. Make sure the file is not in use.\n") + ex);
                         }
 
                         lo.writeKML(logfile + ".kml");
@@ -2189,7 +2207,7 @@ namespace MissionPlanner.GCSViews
             try
             {
                 string txt = "";
-                if (DialogResult.Cancel == InputBox.Show("Enter Message", "Enter Message to be logged", ref txt))
+                if (DialogResult.Cancel == InputBox.Show(UiText.Translate("Enter Message"), UiText.Translate("Enter Message to be logged"), ref txt))
                     return;
                 MainV2.comPort.send_text(5, txt);
             }
@@ -2209,7 +2227,8 @@ namespace MissionPlanner.GCSViews
             using (OpenFileDialog fd = new OpenFileDialog())
             {
                 fd.AddExtension = true;
-                fd.Filter = "Telemetry log (*.tlog)|*.tlog;*.tlog.*|Mavlink Log (*.mavlog)|*.mavlog";
+                fd.Filter = UiText.Translate("Telemetry log") + " (*.tlog)|*.tlog;*.tlog.*|" +
+                            UiText.Translate("Mavlink Log") + " (*.mavlog)|*.mavlog";
                 fd.InitialDirectory = tlogdir;
                 fd.DefaultExt = ".tlog";
                 // the log open stays open unless another is picked
@@ -2229,7 +2248,10 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog ofd = new OpenFileDialog())
             {
-                ofd.Filter = "*.log;*.bin|*.log;*.bin;*.BIN;*.LOG";
+                const string logFiles = "Log Files";
+                var logFilesLabel = UiText.Translate(logFiles);
+                var filterLabel = logFilesLabel == logFiles ? "*.log;*.bin" : logFilesLabel + " (*.log;*.bin)";
+                ofd.Filter = filterLabel + "|*.log;*.bin;*.BIN;*.LOG";
                 ofd.InitialDirectory = tlogdir;
                 ofd.ShowDialog();
 
@@ -2247,7 +2269,7 @@ namespace MissionPlanner.GCSViews
                         }
                         catch (IOException ex)
                         {
-                            CustomMessageBox.Show("File access issue: " + ex.Message, Strings.ERROR);
+                            CustomMessageBox.Show(UiText.Translate("File access issue: ") + ex.Message, Strings.ERROR);
                             return;
                         }
 
@@ -2272,12 +2294,12 @@ namespace MissionPlanner.GCSViews
                         }
                         catch (Exception ex)
                         {
-                            CustomMessageBox.Show("Failed to load analyzer results\n" + ex.ToString());
+                            CustomMessageBox.Show(UiText.Translate("Failed to load analyzer results\n") + ex.ToString());
                         }
                     }
                     else
                     {
-                        CustomMessageBox.Show("Bad input file");
+                        CustomMessageBox.Show(UiText.Translate("Bad input file"));
                     }
 
                     if (!String.IsNullOrEmpty(newlogfile))
@@ -2353,7 +2375,7 @@ namespace MissionPlanner.GCSViews
 
         private void BUT_Reboot_Click(object sender, EventArgs e)
         {
-            if (CustomMessageBox.Show("Are you sure you want to reboot the autopilot?", "Reboot", MessageBoxButtons.YesNo) == (int)DialogResult.Yes)
+            if (CustomMessageBox.Show(UiText.Translate("Are you sure you want to reboot the autopilot?"), UiText.Translate("Reboot"), MessageBoxButtons.YesNo) == (int)DialogResult.Yes)
             {
                 try
                 {
@@ -2436,7 +2458,7 @@ namespace MissionPlanner.GCSViews
         {
             if (
                 Common.MessageShowAgain("Resume Mission",
-                    "Warning this will reprogram your mission, arm and issue a takeoff command (copter)") !=
+                    UiText.Translate("Warning this will reprogram your mission, arm and issue a takeoff command (copter)")) !=
                 DialogResult.OK)
                 return;
 
@@ -2448,7 +2470,7 @@ namespace MissionPlanner.GCSViews
                     if (lastwp == "-1")
                         lastwp = "1";
 
-                    if (InputBox.Show("Resume at", "Resume mission at waypoint#", ref lastwp) == DialogResult.OK)
+                    if (InputBox.Show(UiText.Translate("Resume at"), UiText.Translate("Resume mission at waypoint#"), ref lastwp) == DialogResult.OK)
                     {
                         int timeout = 0;
                         int lastwpno = int.Parse(lastwp);
@@ -2490,7 +2512,7 @@ namespace MissionPlanner.GCSViews
                                 (MAVLink.MAV_FRAME) (loc.frame));
                             if (ans != MAVLink.MAV_MISSION_RESULT.MAV_MISSION_ACCEPTED)
                             {
-                                CustomMessageBox.Show("Upload wps failed " +
+                                CustomMessageBox.Show(UiText.Translate("Upload wps failed ") +
                                                       Enum.Parse(typeof(MAVLink.MAV_CMD), loc.id.ToString()) + " " +
                                                       Enum.Parse(typeof(MAVLink.MAV_MISSION_RESULT), ans.ToString()));
                                 return;
@@ -2587,7 +2609,7 @@ namespace MissionPlanner.GCSViews
             {
                 selectedscript = openScriptDialog.FileName;
                 BUT_run_script.Visible = BUT_edit_selected.Visible = true;
-                labelSelectedScript.Text = "Selected Script: " + selectedscript;
+                labelSelectedScript.Text = UiText.Translate("Selected Script: ") + selectedscript;
             }
             else
             {
@@ -2601,7 +2623,7 @@ namespace MissionPlanner.GCSViews
             {
                 var confirmResult = Common.MessageShowAgain(
                     "Failsafe",
-                    "You are in failsafe, are you sure you want to change mode?",
+                    UiText.Translate("You are in failsafe, are you sure you want to change mode?"),
                     true,
                     "FailsafeModeChangeConfirmation");
 
@@ -2696,8 +2718,15 @@ namespace MissionPlanner.GCSViews
             {
                  try
                 {
-                    //p1 and p2 must be 1 to initate SD card format
-                    MainV2.comPort.doCommandInt(MainV2.comPort.MAV.sysid, MainV2.comPort.MAV.compid, MAVLink.MAV_CMD.STORAGE_FORMAT, 1, 1, 0, 0, 0, 0, 0);
+                    StorageFormatConfirmation.Execute(
+                        () => MissionPlanner.MsgBox.CustomMessageBox.ShowDestructiveConfirmation(
+                            UiText.Translate("Formatting the flight controller SD card will delete all data on the card. Continue?"),
+                            UiText.Translate("Format SD card")),
+                        () =>
+                        {
+                            // p1 and p2 must be 1 to initiate SD card format.
+                            MainV2.comPort.doCommandInt(MainV2.comPort.MAV.sysid, MainV2.comPort.MAV.compid, MAVLink.MAV_CMD.STORAGE_FORMAT, 1, 1, 0, 0, 0, 0, 0);
+                        });
                     return;
                 }
                 catch
@@ -2770,7 +2799,7 @@ namespace MissionPlanner.GCSViews
             }
 
             if (
-                CustomMessageBox.Show("Are you sure you want to do " + flightDataActions1.CMB_action.Text + " ?", "Action",
+                CustomMessageBox.Show(UiText.Translate("Are you sure you want to do ") + FlightDataActions.DisplayCommandLabel(flightDataActions1.CMB_action.Text) + " ?", UiText.Translate("Action"),
                     MessageBoxButtons.YesNo) == (int) DialogResult.Yes)
             {
                 try
@@ -3052,14 +3081,16 @@ namespace MissionPlanner.GCSViews
 
         // the position in the map's bottom-left corner (DataMapOverlay): the coordinate system, the position in it, the
         // height
-        private (string Tag, string Text, string Note) PositionReadout()
+        private (string Tag, string Text, string Note) PositionReadout(bool display = false)
         {
             var system = Map2DSettings.CoordinateSystem;
+            // Only the overlay uses a localized label. Keep the format key and copied line canonical.
+            var label = display ? MapGpsPresentation.CoordinateLabel(system) : system;
             var at = VehiclePosition();
             if (at == null)
-                return (system, null, "No position");
+                return (label, null, "No position");
 
-            return (system, Coords.Text(at.Lat, at.Lng, system) ?? "-",
+            return (label, Coords.Text(at.Lat, at.Lng, system) ?? "-",
                 "Alt " + at.Alt.ToString("0.0", CultureInfo.CurrentCulture) + " " + CurrentState.AltUnit);
         }
 
@@ -3218,6 +3249,7 @@ namespace MissionPlanner.GCSViews
 
         void chk_box_tunningCheckedChanged(object sender, EventArgs e)
         {
+            bool tuningwasrightclick = e is MouseEventArgs click && click.Button == MouseButtons.Right;
             ThemeManager.ApplyThemeTo((Control) sender);
 
             if (((CheckBox) sender).Checked)
@@ -3566,28 +3598,9 @@ namespace MissionPlanner.GCSViews
                 }
                 else
                 {
-                    CustomMessageBox.Show("Max 20 at a time.");
+                    CustomMessageBox.Show(UiText.Translate("Max 20 at a time."));
                     ((CheckBox) sender).Checked = false;
                 }
-
-                string selected = "";
-                try
-                {
-                    foreach (var curve in zg1.GraphPane.CurveList)
-                    {
-                        string curve_name = curve.Tag.ToString();
-                        if (curve_name.Contains("customfield"))
-                        {
-                            curve_name += ((CheckBox)sender).Text;
-                        }
-                        selected = selected + curve_name + "|";
-                    }
-                }
-                catch
-                {
-                }
-
-                Settings.Instance["Tuning_Graph_Selected"] = selected;
             }
             else
             {
@@ -3714,6 +3727,19 @@ namespace MissionPlanner.GCSViews
                     zg1.GraphPane.CurveList.Remove(list20curve);
                 }
             }
+
+            var selected = new StringBuilder();
+            foreach (var curve in zg1.GraphPane.CurveList)
+            {
+                if (!(curve.Tag is string name))
+                    continue;
+
+                selected.Append(name);
+                if (CurrentState.custom_field_names.TryGetValue(name, out var customName))
+                    selected.Append(customName);
+                selected.Append('|');
+            }
+            Settings.Instance["Tuning_Graph_Selected"] = selected.ToString();
         }
 
         void chk_box_hud_UserItem_CheckedChanged(object sender, EventArgs e)
@@ -3731,7 +3757,7 @@ namespace MissionPlanner.GCSViews
                 if (Settings.Instance["hud1_useritem_" + checkbox.Name] != null)
                     prefix = Settings.Instance["hud1_useritem_" + checkbox.Name];
 
-                if (DialogResult.Cancel == InputBox.Show("Hud Header", "Please enter your item prefix", ref prefix))
+                if (DialogResult.Cancel == InputBox.Show(UiText.Translate("Hud Header"), UiText.Translate("Please enter your item prefix"), ref prefix))
                 {
                     checkbox.Checked = false;
                     return;
@@ -3831,6 +3857,7 @@ namespace MissionPlanner.GCSViews
             POI.POIDelete((GMapMarkerPOI) CurrentGMapMarker);
         }
 
+#if LIB
         /// <summary>
         /// The HUD's own window (double-click the HUD): any size and shape, the HUD centered in it at its aspect ratio
         /// with black bars around it, whatever the theme.
@@ -3870,6 +3897,8 @@ namespace MissionPlanner.GCSViews
             CenterHudInPanel((Form) sender);
             hud1.Refresh();
         }
+
+#endif
 
         private void dropOutToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -3930,6 +3959,14 @@ namespace MissionPlanner.GCSViews
         /// </summary>
         private void BuildLogsTab()
         {
+            // These designer buttons become captions and the live playback button in the new Logs tab.
+            if (string.IsNullOrWhiteSpace(BUT_loadtelem.Text))
+                BUT_loadtelem.Text = UiText.Translate("Load Tlog");
+            if (string.IsNullOrWhiteSpace(BUT_playlog.Text))
+                BUT_playlog.Text = UiText.Translate("Play");
+            if (string.IsNullOrWhiteSpace(BUT_log2kml.Text))
+                BUT_log2kml.Text = UiText.Translate("Tlog > KML/Graph");
+
             comboPlaybackSpeed.Items.Clear();
             comboPlaybackSpeed.Items.AddRange(new object[] {"0.1", "0.25", "0.5", "1", "2", "5", "10"});
             SetPlaybackSpeed(LogPlayBackSpeed);
@@ -3946,7 +3983,7 @@ namespace MissionPlanner.GCSViews
                 },
                 new[]
                 {
-                    new LogAction("Review Log [Legacy]", "Open a log in the planner's own log browser",
+                    new LogAction(UiText.Translate("Review Log [Legacy]"), "Open a log in the planner's own log browser",
                         ReviewLogLegacy),
                     new LogAction(but_dflogtokml.Text, "Make KML and GPX files of the flights in .bin or .log logs",
                         () => but_dflogtokml_Click(but_dflogtokml, EventArgs.Empty)) {SeparatorBefore = true},
@@ -4107,7 +4144,7 @@ namespace MissionPlanner.GCSViews
 
             hud1.doResize();
 
-            prop = new Propagation(gMapControl1);
+            prop = new Propagation(gMapControl1, () => MapOverlayArea().Width);
 
             // Set up panel collapsed states (but don't apply ratios yet)
             UpdateSplitContainerLayout();
@@ -4234,7 +4271,7 @@ namespace MissionPlanner.GCSViews
                 }
 
                 // percent
-                flightDataActions1.modifyandSetSpeed.ButtonText = "Apply";
+                flightDataActions1.modifyandSetSpeed.ButtonText = UiText.Translate("Apply");
             }
 
             try
@@ -4287,7 +4324,7 @@ namespace MissionPlanner.GCSViews
                     MyButton but = new MyButton
                     {
                         Location = new Point(MapContentPanel.Width / 2, 0),
-                        Text = "Close"
+                        Text = UiText.Translate("Close")
                     };
                     but.Click += but_Click;
 
@@ -4329,7 +4366,7 @@ namespace MissionPlanner.GCSViews
             if (Settings.Instance.ContainsKey("guided_alt_frame"))
                 frame = (MAVLink.MAV_FRAME)byte.Parse(Settings.Instance["guided_alt_frame"]);
 
-            if (DialogResult.Cancel == AltInputBox.Show("Enter Alt", "Enter Guided Mode Alt", ref alt, ref frame))
+            if (DialogResult.Cancel == AltInputBox.Show(UiText.Translate("Enter Alt"), UiText.Translate("Enter Guided Mode Alt"), ref alt, ref frame))
                 return;
 
             Settings.Instance["guided_alt"] = alt;
@@ -4338,7 +4375,7 @@ namespace MissionPlanner.GCSViews
             int intalt = (int) (100 * CurrentState.multiplieralt);
             if (!int.TryParse(alt, out intalt))
             {
-                CustomMessageBox.Show("Bad Alt");
+                CustomMessageBox.Show(UiText.Translate("Bad Alt"));
                 return;
             }
 
@@ -4453,7 +4490,7 @@ namespace MissionPlanner.GCSViews
                     marker = new GMapMarkerRect(point);
                     marker.ToolTip = new GMapToolTip(marker);
                     marker.ToolTipMode = MarkerTooltipMode.Always;
-                    marker.ToolTipText = "Dist to Home: " +
+                    marker.ToolTipText = UiText.Translate("Dist to Home: ") +
                                          ((gMapControl1.MapProvider.Projection.GetDistance(point,
                                               MainV2.comPort.MAV.cs.HomeLocation.Point()) * 1000) *
                                           CurrentState.multiplierdist).ToString("0");
@@ -4571,7 +4608,7 @@ namespace MissionPlanner.GCSViews
         private void Gspeed_DoubleClick(object sender, EventArgs e)
         {
             string max = "60";
-            if (DialogResult.OK == InputBox.Show("Enter Max Speed", "Enter Max Speed", ref max))
+            if (DialogResult.OK == InputBox.Show(UiText.Translate("Enter Max Speed"), UiText.Translate("Enter Max Speed"), ref max))
             {
                 Gspeed.MaxValue = float.Parse(max);
                 Settings.Instance["GspeedMAX"] = Gspeed.MaxValue.ToString();
@@ -4580,7 +4617,7 @@ namespace MissionPlanner.GCSViews
 
         private void hud_UserItem(object sender, EventArgs e)
         {
-            var form = new Controls.DisplayThisForm(
+            var form = MissionPlanner.Controls.DisplayThisForm.CreateHudChooser(
                 isChecked: fieldName => hud1.CustomItems.ContainsKey(fieldName),
                 checkChangedHandler: chk_box_hud_UserItem_CheckedChanged);
             form.ShowDialog(this);
@@ -4591,7 +4628,10 @@ namespace MissionPlanner.GCSViews
             if (huddropout)
                 return;
 
-            if(hud1.Parent == SubMainLeft.Panel1)
+#if !LIB
+            OpenDesktopHudDropout();
+#else
+            if (hud1.Parent == SubMainLeft.Panel1)
                 SubMainLeft.Panel1Collapsed = true;
             // the title is also the key its size and place are remembered by
             Form dropout = new HudWindow();
@@ -4609,6 +4649,7 @@ namespace MissionPlanner.GCSViews
             dropout.Show();
             huddropout = true;
             CenterHudInPanel(dropout);
+#endif
         }
 
         private void hud1_ekfclick(object sender, EventArgs e)
@@ -4722,8 +4763,111 @@ namespace MissionPlanner.GCSViews
             combo.DropDownWidth = width;
         }
 
+#if !LIB
+        // Preserve the user's horizontal HUD/map split. Only letterbox the stock,
+        // attached left HUD when filling its natural aspect would hide the action tabs.
+        private Padding? compactHudOriginalPadding;
+        private bool applyingCompactHudBounds;
+
+        private bool compactHudBoundsQueued;
+
+        private void QueueCompactHudBounds()
+        {
+            if (MainV2.MONO || applyingCompactHudBounds || compactHudBoundsQueued ||
+                IsDisposed || !IsHandleCreated)
+                return;
+
+            compactHudBoundsQueued = true;
+            BeginInvoke(new Action(() =>
+            {
+                compactHudBoundsQueued = false;
+                if (!IsDisposed)
+                    ApplyCompactHudBounds();
+            }));
+        }
+
+        private static int CompactHudWidth(int availableWidth, int splitHeight,
+            int splitterWidth, double aspect, int dpi)
+        {
+            const int logicalTabReserve = 150; // tab header, inner padding, search and usable rows
+            const int logicalMinimumHud = 100;
+            int reserve = (int)Math.Ceiling(logicalTabReserve * dpi / 96.0);
+            int maxHeight = splitHeight - splitterWidth - reserve;
+            if (availableWidth <= 0 || maxHeight < logicalMinimumHud * dpi / 96.0 ||
+                (int)(availableWidth / aspect) <= maxHeight)
+                return availableWidth;
+            return Math.Min(availableWidth, (int)Math.Floor(maxHeight * aspect));
+        }
+
+        private void RestoreCompactHudPadding()
+        {
+            if (!compactHudOriginalPadding.HasValue)
+                return;
+            Padding original = compactHudOriginalPadding.Value;
+            compactHudOriginalPadding = null;
+            SubMainLeft.Panel1.Padding = original;
+        }
+
+        private bool ApplyCompactHudBounds()
+        {
+            if (applyingCompactHudBounds)
+                return true;
+            if (MainV2.MONO || _themedTabStrip == null || hud1 == null || hud1.Freeform ||
+                hud1.Parent != SubMainLeft.Panel1 || hud1.Dock != DockStyle.Fill ||
+                SubMainLeft.Panel1Collapsed || SubMainLeft.Panel2Collapsed ||
+                SubMainLeft.Panel1MinSize != 0 || SubMainLeft.Panel2MinSize != 0)
+                return false;
+
+            var panel = SubMainLeft.Panel1;
+            Padding original = compactHudOriginalPadding ?? panel.Padding;
+            int availableWidth = panel.ClientSize.Width - original.Horizontal;
+            double aspect = hud1.SixteenXNine ? 1.777f : 1.333f;
+            int fittedWidth = CompactHudWidth(availableWidth, SubMainLeft.ClientSize.Height,
+                SubMainLeft.SplitterWidth, aspect, DeviceDpi);
+            bool compact = fittedWidth < availableWidth;
+            if (!compact && !compactHudOriginalPadding.HasValue)
+                return false;
+
+            applyingCompactHudBounds = true;
+            try
+            {
+                if (compact)
+                {
+                    compactHudOriginalPadding = original;
+                    int left = (availableWidth - fittedWidth) / 2;
+                    var inset = new Padding(original.Left + left, original.Top,
+                        original.Right + availableWidth - fittedWidth - left, original.Bottom);
+                    if (panel.Padding != inset)
+                        panel.Padding = inset;
+                }
+                else
+                {
+                    RestoreCompactHudPadding();
+                }
+
+                int target = Math.Max(0, Math.Min(SubMainLeft.ClientSize.Height - SubMainLeft.SplitterWidth,
+                    (int)(fittedWidth / aspect) + original.Vertical));
+                if (SubMainLeft.SplitterDistance != target)
+                    SubMainLeft.SplitterDistance = target;
+                panel.PerformLayout();
+                return true;
+            }
+            finally
+            {
+                applyingCompactHudBounds = false;
+            }
+        }
+#endif
+
+
         private void hud1_Resize(object sender, EventArgs e)
         {
+#if !LIB
+            if (!hud1.Freeform)
+                QueueCompactHudBounds();
+            if (applyingCompactHudBounds || compactHudOriginalPadding.HasValue)
+                return;
+#endif
             Console.WriteLine("HUD resize " + hud1.Width + " " + hud1.Height); // +"\n"+ System.Environment.StackTrace);
 
             if (hud1.Parent == this.SubMainLeft.Panel1 && hud1.Freeform)
@@ -5452,7 +5596,7 @@ namespace MissionPlanner.GCSViews
                             addMissionRouteMarker(new GMarkerGoogle(currentloc, GMarkerGoogleType.blue_dot)
                             {
                                 Position = MainV2.comPort.MAV.cs.Base,
-                                ToolTipText = "Base",
+                                ToolTipText = UiText.Translate("Base"),
                                 ToolTipMode = MarkerTooltipMode.OnMouseOver
                             });
                         }
@@ -5484,7 +5628,7 @@ namespace MissionPlanner.GCSViews
 
                                         addMissionRouteMarker(new GMarkerGoogle(marker, GMarkerGoogleType.blue_dot)
                                         {
-                                            ToolTipText = "Camera Target\n" + marker,
+                                            ToolTipText = UiText.Translate("Camera Target\n") + marker,
                                             ToolTipMode = MarkerTooltipMode.OnMouseOver
                                         });
                                     }
@@ -5642,8 +5786,8 @@ namespace MissionPlanner.GCSViews
                                 marker.Position = new PointLatLngAlt(item.lat / 1e7, item.lon / 1e7, 0);
                                 marker.heading = item.heading / 100.0f;
                                 marker.ToolTipText = "MMSI: " + item.MMSI + "\n" +
-                                                     "Speed: " + (item.velocity / 100).ToString("0 m/s") + "\n" +
-                                                     "TurnRate: " + (item.turn_rate / 100).ToString("0");
+                                                     UiText.Translate("Speed: ") + (item.velocity / 100).ToString("0 m/s") + "\n" +
+                                                     UiText.Translate("TurnRate: ") + (item.turn_rate / 100).ToString("0");
                                 marker.ToolTipMode = MarkerTooltipMode.OnMouseOver;
                                 marker.Tag = item;
                             });
@@ -5711,14 +5855,14 @@ namespace MissionPlanner.GCSViews
                                     typeCategory += pllau.GetCategoryFriendlyString();
 
                                     adsbplane.ToolTipText = "ICAO: " + pllau.Tag + "\n" +
-                                                            "Callsign: " + pllau.CallSign + "\n" +
-                                                            "Type/Category: " + typeCategory + "\n" +
-                                                            "Squawk: " + pllau.Squawk.ToString() + "\n" +
-                                                            "Alt: " + (pllau.Alt * CurrentState.multiplieralt).ToString("0") + " " + CurrentState.AltUnit + "\n" +
-                                                            "Speed: " + (pllau.Speed / 100 /* cm to m */ * CurrentState.multiplierspeed).ToString("0") + " " + CurrentState.SpeedUnit + "\n" +
-                                                            "VSpeed: " + (pllau.VerticalSpeed / 100 /* cm to m */ * CurrentState.multiplierspeed).ToString("F1") + " " + CurrentState.SpeedUnit + "\n" +
-                                                            "Heading: " + pllau.Heading.ToString("0") + "°" +
-                                                            (pllau.IsOnGround ? " (On Ground)" : "") + "\n";
+                                                            UiText.Translate("Callsign: ") + pllau.CallSign + "\n" +
+                                                            UiText.Translate("Type/Category: ") + typeCategory + "\n" +
+                                                            UiText.Translate("Squawk: ") + pllau.Squawk.ToString() + "\n" +
+                                                            UiText.Translate("Alt: ") + (pllau.Alt * CurrentState.multiplieralt).ToString("0") + " " + CurrentState.AltUnit + "\n" +
+                                                            UiText.Translate("Speed: ") + (pllau.Speed / 100 /* cm to m */ * CurrentState.multiplierspeed).ToString("0") + " " + CurrentState.SpeedUnit + "\n" +
+                                                            UiText.Translate("VSpeed: ") + (pllau.VerticalSpeed / 100 /* cm to m */ * CurrentState.multiplierspeed).ToString("F1") + " " + CurrentState.SpeedUnit + "\n" +
+                                                            UiText.Translate("Heading: ") + pllau.Heading.ToString("0") + "°" +
+                                                            (pllau.IsOnGround ? UiText.Translate(" (On Ground)") : "") + "\n";
                                     // Add distance and altitude delta
                                     if (MainV2.comPort.MAV.cs.Location.Lat != 0 && MainV2.comPort.MAV.cs.Location.Lng != 0)
                                     {
@@ -5728,15 +5872,15 @@ namespace MissionPlanner.GCSViews
                                             distanceStr = (distanceM / 1000).ToString("0.#") + " km";
                                         else
                                             distanceStr = (distanceM * CurrentState.multiplierdist).ToString("0") + " " + CurrentState.DistanceUnit;
-                                        adsbplane.ToolTipText += "\n" + "Distance: " + distanceStr;
+                                        adsbplane.ToolTipText += "\n" + UiText.Translate("Distance: ") + distanceStr;
                                         // Altitude delta (ADSB plane alt - my alt), positive means ADSB plane is above
                                         double altDelta = (pllau.Alt - MainV2.comPort.MAV.cs.alt) * CurrentState.multiplieralt;
                                         string altDeltaStr = (altDelta >= 0 ? "+" : "") + altDelta.ToString("0");
-                                        adsbplane.ToolTipText += "\n" + "Alt Delta: " + altDeltaStr + " " + CurrentState.AltUnit;
+                                        adsbplane.ToolTipText += "\n" + UiText.Translate("Alt Delta: ") + altDeltaStr + " " + CurrentState.AltUnit;
                                     }
                                     // Add collision threat level
                                     if (pllau.ThreatLevel != MAVLink.MAV_COLLISION_THREAT_LEVEL.NONE)
-                                        adsbplane.ToolTipText += "\n" + "Collision risk: " + (pllau.ThreatLevel == MAVLink.MAV_COLLISION_THREAT_LEVEL.LOW ? "Warning" : "Danger");
+                                        adsbplane.ToolTipText += "\n" + UiText.Translate("Collision risk: ") + (pllau.ThreatLevel == MAVLink.MAV_COLLISION_THREAT_LEVEL.LOW ? UiText.Translate("Warning") : UiText.Translate("Danger"));
                                     adsbplane.ToolTipMode = MarkerTooltipMode.OnMouseOver;
                                     // Carried forward between feed updates so the plane moves smoothly.
                                     adsbplane.Position = pllau.Predict(DateTime.Now);
@@ -5933,7 +6077,9 @@ namespace MissionPlanner.GCSViews
             // messages that arrived in the same second as the last update.
             try
             {
-                messagesList1.UpdateMessages(MainV2.comPort.MAV.cs.messages);
+                var receiver = MainV2.comPort;
+                messagesList1.DisplaySuffix = receiver.MessagesDisplaySuffix;
+                messagesList1.UpdateMessages(receiver.MAV.cs.messages);
             }
             catch (Exception ex)
             {
@@ -5996,6 +6142,15 @@ namespace MissionPlanner.GCSViews
             }
 
             _mapOverlay?.Draw(e.Graphics);
+        }
+
+        // The overlay owns the zoom strip. A visible designer slider also limits the scale's width.
+        private Size MapOverlayArea()
+        {
+            int right = gMapControl1.Width - (_mapOverlay == null ? 0 : DataMapOverlay.ZoomSpace);
+            if (TRK_zoom.Visible && TRK_zoom.Parent != null)
+                right = Math.Min(right, gMapControl1.PointToClient(TRK_zoom.Parent.PointToScreen(TRK_zoom.Location)).X);
+            return new Size(Math.Max(0, right), gMapControl1.Height);
         }
 
         // zooms the map (animated) from the map's zoom, keeping the hidden zoom slider and box at the level it's heading to
@@ -6240,7 +6395,7 @@ namespace MissionPlanner.GCSViews
         private void PointCameraCoordsToolStripMenuItem1_Click(object sender, EventArgs e)
         {
             var location = "";
-            InputBox.Show("Enter Coords", "Please enter the coords 'lat;long;alt(abs)' or 'lat;long'", ref location);
+            InputBox.Show(UiText.Translate("Enter Coords"), UiText.Translate("Please enter the coords 'lat;long;alt(abs)' or 'lat;long'"), ref location);
 
             var split = location.Split(';');
 
@@ -6274,24 +6429,24 @@ namespace MissionPlanner.GCSViews
         {
             if (!MainV2.comPort.BaseStream.IsOpen)
             {
-                CustomMessageBox.Show("Please Connect First");
+                CustomMessageBox.Show(UiText.Translate("Please Connect First"));
                 return;
             }
 
             string alt = "0";
-            if (DialogResult.Cancel == InputBox.Show("Enter Alt",
-                "Enter Target Alt (Relative to home)", ref alt))
+            if (DialogResult.Cancel == InputBox.Show(UiText.Translate("Enter Alt"),
+                UiText.Translate("Enter Target Alt (Relative to home)"), ref alt))
                 return;
 
             if (!float.TryParse(alt, out var intalt))
             {
-                CustomMessageBox.Show("Bad Alt");
+                CustomMessageBox.Show(UiText.Translate("Bad Alt"));
                 return;
             }
 
             if (MouseDownStart.Lat == 0.0 || MouseDownStart.Lng == 0.0)
             {
-                CustomMessageBox.Show("Bad Lat/Long");
+                CustomMessageBox.Show(UiText.Translate("Bad Lat/Long"));
                 return;
             }
 
@@ -6458,7 +6613,7 @@ namespace MissionPlanner.GCSViews
         {
             if (!scriptrunning)
             {
-                labelScriptStatus.Text = "Script Status: Finished (or aborted)";
+                labelScriptStatus.Text = UiText.Translate("Script Status: Finished (or aborted)");
                 scriptChecker.Enabled = false;
                 BUT_select_script.Enabled = true;
                 BUT_run_script.Enabled = true;
@@ -6490,7 +6645,7 @@ namespace MissionPlanner.GCSViews
             {
                 (Text: "4:3", SixteenXNine: false, Freeform: false),
                 (Text: "16:9", SixteenXNine: true, Freeform: false),
-                (Text: "Freeform", SixteenXNine: false, Freeform: true)
+                (Text: UiText.Translate("Freeform"), SixteenXNine: false, Freeform: true)
             };
 
             foreach (var choice in choices)
@@ -6514,6 +6669,10 @@ namespace MissionPlanner.GCSViews
         private void SetHudAspect(bool sixteenXNine, bool freeform)
         {
             hud1.Freeform = freeform;
+#if !LIB
+            if (freeform)
+                RestoreCompactHudPadding();
+#endif
             if (!freeform)
                 hud1.SixteenXNine = sixteenXNine;
             Settings.Instance["HUD_SixteenXNine"] = hud1.SixteenXNine.ToString();
@@ -6521,6 +6680,13 @@ namespace MissionPlanner.GCSViews
 
             if (MainH.Panel2.Controls.Contains(hud1))
                 CenterHudInPanel(MainH.Panel2);
+#if !LIB
+            else if (hud1.Parent is HudDropoutWindow window)
+                window.FitHudToClient();
+#else
+            else if (hud1.Parent is HudWindow window)
+                CenterHudInPanel(window);
+#endif
             hud1.doResize();
             hud1.Invalidate();
             UpdateHudSplitLock();
@@ -6547,7 +6713,7 @@ namespace MissionPlanner.GCSViews
 
             if (alt.currenttype != srtm.tiletype.valid)
             {
-                CustomMessageBox.Show("No SRTM data for this area", Strings.ERROR);
+                CustomMessageBox.Show(UiText.Translate("No SRTM data for this area"), Strings.ERROR);
                 return;
             }
 
@@ -6572,13 +6738,13 @@ namespace MissionPlanner.GCSViews
 
                     if (alt.currenttype != srtm.tiletype.valid && alt.currenttype != srtm.tiletype.ocean)
                     {
-                        CustomMessageBox.Show("No SRTM data for this area", Strings.ERROR);
+                        CustomMessageBox.Show(UiText.Translate("No SRTM data for this area"), Strings.ERROR);
                         return;
                     }
 
                     if (CustomMessageBox.Show(
-                            "This will reset the onboard home position (effects RTL etc). Are you Sure?",
-                            "Are you sure?", CustomMessageBox.MessageBoxButtons.OKCancel) ==
+                            UiText.Translate("This will reset the onboard home position (effects RTL etc). Are you Sure?"),
+                            UiText.Translate("Are you sure?"), CustomMessageBox.MessageBoxButtons.OKCancel) ==
                         CustomMessageBox.DialogResult.OK)
                     {
                         MainV2.comPort.doCommandInt(MainV2.comPort.sysidcurrent,
@@ -6606,8 +6772,10 @@ namespace MissionPlanner.GCSViews
         {
             tableLayoutPanelQuick.SuspendLayout();
 
-            // Clear all existing controls
-            tableLayoutPanelQuick.Controls.Clear();
+            // Dispose replaced cells to release their native windows and tooltips.
+            var controls = tableLayoutPanelQuick.Controls;
+            for (int i = controls.Count - 1; i >= 0; i--)
+                controls[i].Dispose();
 
             tableLayoutPanelQuick.ColumnCount = Math.Max(1, int.Parse(cols));
             tableLayoutPanelQuick.RowCount = Math.Max(1, int.Parse(rows));
@@ -6698,9 +6866,9 @@ namespace MissionPlanner.GCSViews
                 cols = Settings.Instance["dashboardCols"];
             }
 
-            if (InputBox.Show("Columns", "Enter number of columns to have.", ref cols) == DialogResult.OK)
+            if (InputBox.Show(UiText.Translate("Columns"), UiText.Translate("Enter number of columns to have."), ref cols) == DialogResult.OK)
             {
-                if (InputBox.Show("Rows", "Enter number of rows to have.", ref rows) == DialogResult.OK)
+                if (InputBox.Show(UiText.Translate("Rows"), UiText.Translate("Enter number of rows to have."), ref rows) == DialogResult.OK)
                 {
                     if (rows.IsNumber() && cols.IsNumber())
                         setQuickViewRowsCols(cols, rows);
@@ -6883,8 +7051,8 @@ namespace MissionPlanner.GCSViews
         private void SwapQuickViews(QuickView source, QuickView target)
         {
             // Get positions in the table layout
-            var sourcePos = tableLayoutPanelQuick.GetPositionFromControl(source);
-            var targetPos = tableLayoutPanelQuick.GetPositionFromControl(target);
+            var sourcePos = tableLayoutPanelQuick.GetCellPosition(source);
+            var targetPos = tableLayoutPanelQuick.GetCellPosition(target);
 
             // Swap positions in the table
             tableLayoutPanelQuick.SuspendLayout();
@@ -6901,7 +7069,7 @@ namespace MissionPlanner.GCSViews
             if (MainV2.DisplayConfiguration.lockQuickView)
                 return;
 
-            var currentPos = tableLayoutPanelQuick.GetPositionFromControl(qv);
+            var currentPos = tableLayoutPanelQuick.GetCellPosition(qv);
             int newCol = currentPos.Column + colDelta;
             int newRow = currentPos.Row + rowDelta;
 
@@ -6937,7 +7105,7 @@ namespace MissionPlanner.GCSViews
             {
                 if (ctrl is QuickView qv)
                 {
-                    var pos = tableLayoutPanelQuick.GetPositionFromControl(qv);
+                    var pos = tableLayoutPanelQuick.GetCellPosition(qv);
 
                     // Build the item string with all properties
                     var parts = new List<string>
@@ -7019,7 +7187,7 @@ namespace MissionPlanner.GCSViews
         {
             if (sender is ContextMenuStrip menu && menu.SourceControl is QuickView qv)
             {
-                var pos = tableLayoutPanelQuick.GetPositionFromControl(qv);
+                var pos = tableLayoutPanelQuick.GetCellPosition(qv);
 
                 // Enable/disable move options based on position
                 moveLeftToolStripMenuItem.Enabled = pos.Column > 0;
@@ -7053,7 +7221,7 @@ namespace MissionPlanner.GCSViews
                     if (MainV2.DisplayConfiguration.lockQuickView)
                         return;
 
-                    var pos = tableLayoutPanelQuick.GetPositionFromControl(qv);
+                    var pos = tableLayoutPanelQuick.GetCellPosition(qv);
                     ResetQuickViewToDefault(qv, pos.Row, pos.Column);
                 }
             }
@@ -7085,8 +7253,8 @@ namespace MissionPlanner.GCSViews
                 {
                     if (ctrl is QuickView qv)
                     {
-                        var pos = tableLayoutPanelQuick.GetPositionFromControl(qv);
-                        if (pos.Row < defaultRows && pos.Column < defaultCols)
+                        var pos = tableLayoutPanelQuick.GetCellPosition(qv);
+                        if (pos.Row >= 0 && pos.Column >= 0 && pos.Row < defaultRows && pos.Column < defaultCols)
                         {
                             var cellDefault = defaults[pos.Row, pos.Column];
                             if (cellDefault != null)
@@ -7115,7 +7283,7 @@ namespace MissionPlanner.GCSViews
             try
             {
                 var defaults = LoadQuickViewDefaultsFromCSV();
-                if (defaults == null || row >= defaults.GetLength(0) || col >= defaults.GetLength(1))
+                if (defaults == null || row < 0 || col < 0 || row >= defaults.GetLength(0) || col >= defaults.GetLength(1))
                 {
                     // Fallback to battery_voltage if no default exists
                     qv.Tag = "battery_voltage";
@@ -7270,6 +7438,9 @@ namespace MissionPlanner.GCSViews
                 hud1.Anchor = AnchorStyles.None;
                 MainH.Panel2.Controls.Add(hud1);
                 SubMainLeft.Panel1.Controls.Add(tableMap);
+#if !LIB
+                RestoreCompactHudPadding();
+#endif
                 tableMap.Dock = DockStyle.Fill;
                 // Center the HUD in the panel
                 CenterHudInPanel(MainH.Panel2);
@@ -7307,6 +7478,9 @@ namespace MissionPlanner.GCSViews
                 // HUD moving back to left - remove min size constraints
                 SubMainLeft.Panel1MinSize = 0;
                 SubMainLeft.Panel2MinSize = 0;
+#if !LIB
+                QueueCompactHudBounds();
+#endif
             }
         }
 
@@ -7332,10 +7506,7 @@ namespace MissionPlanner.GCSViews
             // freeform, it fills the panel as far as 2:1 across or 1:1 down allow, centered in the rest
             if (hud1.Freeform)
             {
-                var width = Math.Min(space.Width, space.Height * 2);
-                var height = Math.Min(space.Height, width);
-                hud1.Size = new System.Drawing.Size(width, height);
-                hud1.Location = new System.Drawing.Point((space.Width - width) / 2, (space.Height - height) / 2);
+                hud1.Bounds = FreeformHudBounds(space);
                 return;
             }
 
@@ -7356,6 +7527,13 @@ namespace MissionPlanner.GCSViews
                 (space.Width - hudWidth) / 2,
                 (space.Height - hudHeight) / 2
             );
+        }
+
+        private static Rectangle FreeformHudBounds(Size space)
+        {
+            int width = Math.Min(space.Width, space.Height * 2);
+            int height = Math.Min(space.Height, width);
+            return new Rectangle((space.Width - width) / 2, (space.Height - height) / 2, width, height);
         }
 
         private void swapWithMapToolStripMenuItem_Click(object sender, EventArgs e)
@@ -7613,7 +7791,7 @@ namespace MissionPlanner.GCSViews
             {
                 string alt = Settings.Instance["takeoff_alt", "5"];
 
-                if (DialogResult.Cancel == InputBox.Show("Enter Alt", "Enter Takeoff Alt", ref alt))
+                if (DialogResult.Cancel == InputBox.Show(UiText.Translate("Enter Alt"), UiText.Translate("Enter Takeoff Alt"), ref alt))
                     return;
 
                 var altf = float.Parse(alt, CultureInfo.InvariantCulture);
@@ -7684,12 +7862,7 @@ namespace MissionPlanner.GCSViews
             {
                 BUT_clear_track_Click(sender, e);
 
-                MainV2.comPort.lastlogread = DateTime.MinValue;
-                MainV2.comPort.MAV.cs.ResetInternals();
-
-                if (MainV2.comPort.logplaybackfile != null)
-                    MainV2.comPort.logplaybackfile.BaseStream.Position =
-                        (long) (MainV2.comPort.logplaybackfile.BaseStream.Length * (tracklog.Value / 100.0));
+                MainV2.comPort.SeekLogPlayback(tracklog.Value / 100.0);
 
                 updateLogPlayPosition(false);
             }
@@ -7976,14 +8149,14 @@ namespace MissionPlanner.GCSViews
         {
             if (playing)
             {
-                if (BUT_playlog.Text == "Pause")
+                if (BUT_playlog.Text == UiText.Translate("Pause"))
                     return;
 
                 BeginInvoke((Action) delegate
                 {
                     try
                     {
-                        BUT_playlog.Text = "Pause";
+                        BUT_playlog.Text = UiText.Translate("Pause");
                     }
                     catch
                     {
@@ -7992,14 +8165,14 @@ namespace MissionPlanner.GCSViews
             }
             else
             {
-                if (BUT_playlog.Text == "Play")
+                if (BUT_playlog.Text == UiText.Translate("Play"))
                     return;
 
                 BeginInvoke((Action) delegate
                 {
                     try
                     {
-                        BUT_playlog.Text = "Play";
+                        BUT_playlog.Text = UiText.Translate("Play");
                     }
                     catch
                     {
@@ -8040,22 +8213,10 @@ namespace MissionPlanner.GCSViews
 
         private void zg1_DoubleClick(object sender, EventArgs e)
         {
-            var form = new Controls.DisplayThisForm(
+            var form = MissionPlanner.Controls.DisplayThisForm.CreateTuningChooser(
                 isChecked: IsTuningItemChecked,
-                checkChangedHandler: chk_box_tunningCheckedChanged,
-                mouseDownHandler: Chk_box_tunningMouseDown);
+                checkChangedHandler: chk_box_tunningCheckedChanged);
             form.Show();
-        }
-
-        private void Chk_box_tunningMouseDown(object sender, MouseEventArgs e)
-        {
-            tuningwasrightclick = e.Button == MouseButtons.Right;
-            if (tuningwasrightclick)
-            {
-                var chk = sender as CheckBox;
-                if (chk != null)
-                    chk.Checked = !chk.Checked;
-            }
         }
 
         private void Zoomlevel_ValueChanged(object sender, EventArgs e)
@@ -8087,7 +8248,7 @@ namespace MissionPlanner.GCSViews
         private void flyToCoordsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var location = "";
-            InputBox.Show("Enter Fly To Coords", "Please enter the coords 'lat;long;alt' or 'lat;long'", ref location);
+            InputBox.Show(UiText.Translate("Enter Fly To Coords"), UiText.Translate("Please enter the coords 'lat;long;alt' or 'lat;long'"), ref location);
 
             byte frame = (byte)MAVLink.MAV_FRAME.GLOBAL_RELATIVE_ALT;
             if (!MainV2.comPort.MAV.GuidedMode.Equals(new MAVLink.mavlink_mission_item_int_t()))
@@ -8160,7 +8321,7 @@ namespace MissionPlanner.GCSViews
         private void poiatcoordsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var location = "";
-            InputBox.Show("Enter POI Coords", "Please enter the coords 'lat;long;alt' or 'lat;long'", ref location);
+            InputBox.Show(UiText.Translate("Enter POI Coords"), UiText.Translate("Please enter the coords 'lat;long;alt' or 'lat;long'"), ref location);
 
             var split = location.Split(';');
 
@@ -8237,12 +8398,12 @@ namespace MissionPlanner.GCSViews
             string CellCount = "4";
             int iCellCount;
 
-            if (DialogResult.Cancel == InputBox.Show("Battery Cell Count", "Cell Count", ref CellCount))
+            if (DialogResult.Cancel == InputBox.Show(UiText.Translate("Battery Cell Count"), UiText.Translate("Cell Count"), ref CellCount))
                 return;
 
             if (!int.TryParse(CellCount, out iCellCount))
             {
-                CustomMessageBox.Show("Bad Radius");
+                CustomMessageBox.Show(UiText.Translate("Bad Radius"));
                 return;
             }
             Settings.Instance["HUD_batterycellcount"] = iCellCount.ToString();
@@ -8251,7 +8412,6 @@ namespace MissionPlanner.GCSViews
             hud1.displayCellVoltage = true;
             hud1.batterycellcount = iCellCount;
         }
-        private bool tuningwasrightclick;
 
         private Form _undockedQuickForm = null;
 
@@ -8269,7 +8429,7 @@ namespace MissionPlanner.GCSViews
             dropout.ShowInTaskbar = false;
             dropout.TopMost = true;
             dropout.Size = new Size(300, 450);
-            dropout.Text = "Dashboard";
+            dropout.Text = UiText.Translate("Dashboard");
             dropout.BackColor = ThemeManager.BGColor;
             dropout.Icon = this.ParentForm?.Icon;
 
@@ -8294,7 +8454,7 @@ namespace MissionPlanner.GCSViews
             {
                 if (ctrl is QuickView originalQV)
                 {
-                    var pos = tableLayoutPanelQuick.GetPositionFromControl(originalQV);
+                    var pos = tableLayoutPanelQuick.GetCellPosition(originalQV);
 
                     var copyQV = new QuickView();
                     copyQV.Name = originalQV.Name + "_copy";
@@ -8517,12 +8677,12 @@ namespace MissionPlanner.GCSViews
                 {
                     updateTransponder();
                 }
-                else CustomMessageBox.Show("Timeout: Status message not received.");
+                else CustomMessageBox.Show(UiText.Translate("Timeout: Status message not received."));
 
             }
             catch (Exception ex)
             {
-                CustomMessageBox.Show("Timeout.");
+                CustomMessageBox.Show(UiText.Translate("Timeout."));
             }
         }
 
@@ -8543,7 +8703,7 @@ namespace MissionPlanner.GCSViews
 
                 if (transponderNeverConnected)
                 {
-                    XPDRConnect_btn.Text = "Connect To Transponder";
+                    XPDRConnect_btn.Text = UiText.Translate("Connect To Transponder");
                     XPDRConnect_btn.Enabled = true;
                 }
                 else
@@ -8551,7 +8711,7 @@ namespace MissionPlanner.GCSViews
                     // if we have connected before, we should have subscribed to the status message.
                     // something must have reset the message interval (AP power cycled, etc.)
                     // so indicate that the connection reset
-                    XPDRConnect_btn.Text = "Transponder Status Lost";
+                    XPDRConnect_btn.Text = UiText.Translate("Transponder Status Lost");
                     XPDRConnect_btn.Enabled = true;
                     transponderNeverConnected = true;
                 }
@@ -8624,7 +8784,7 @@ namespace MissionPlanner.GCSViews
 
                 IDENT_btn.Font = new Font(IDENT_btn.Font, MainV2.comPort.MAV.cs.xpdr_ident_active ? FontStyle.Bold : FontStyle.Regular);
 
-                XPDRConnect_btn.Text = "Transponder Connected!";
+                XPDRConnect_btn.Text = UiText.Translate("Transponder Connected!");
                 XPDRConnect_btn.Enabled = false;
             }
             else
@@ -8636,7 +8796,7 @@ namespace MissionPlanner.GCSViews
                 FlightID_tb.Enabled = false;
                 Squawk_nud.Enabled = false;
 
-                XPDRConnect_btn.Text = "Transponder Offline";
+                XPDRConnect_btn.Text = UiText.Translate("Transponder Offline");
                 XPDRConnect_btn.Enabled = false;
             }
             MainV2.comPort.MAV.cs.xpdr_status_pending = false;
@@ -8645,7 +8805,7 @@ namespace MissionPlanner.GCSViews
         private void jumpToTagToolStripMenuItem_Click(object sender, EventArgs e)
         {
             string tag_str = "";
-            if (InputBox.Show("Jump to Tag", "Tag Id:", ref tag_str) != DialogResult.OK)
+            if (InputBox.Show(UiText.Translate("Jump to Tag"), UiText.Translate("Tag Id:"), ref tag_str) != DialogResult.OK)
             {
                 return;
             }
@@ -8653,7 +8813,7 @@ namespace MissionPlanner.GCSViews
             UInt16 tag;
             if (!UInt16.TryParse(tag_str, out tag) || tag < 0 || tag > 0xFFFF)
             {
-                CustomMessageBox.Show("Invalid Tag. Must be a number from 0 to 65535");
+                CustomMessageBox.Show(UiText.Translate("Invalid Tag. Must be a number from 0 to 65535"));
                 // NOTE: This is recursive to automatically re-pop up the dialog box
                 // on input error for as many times as you try to enter an invalid number.
                 jumpToTagToolStripMenuItem_Click(null, null);
@@ -8672,9 +8832,9 @@ namespace MissionPlanner.GCSViews
             }
         }
 
-        ToolStripMenuItem gimbalVideoShowMiniMap = new ToolStripMenuItem("Mini map");
-        ToolStripMenuItem gimbalVideoSwapPosition = new ToolStripMenuItem("Swap with map");
-        ToolStripMenuItem gimbalVideoClose = new ToolStripMenuItem("Close");
+        ToolStripMenuItem gimbalVideoShowMiniMap = new ToolStripMenuItem(UiText.Translate("Mini map"));
+        ToolStripMenuItem gimbalVideoSwapPosition = new ToolStripMenuItem(UiText.Translate("Swap with map"));
+        ToolStripMenuItem gimbalVideoClose = new ToolStripMenuItem(UiText.Translate("Close"));
         bool gimbalMenuHandlersInitialized = false;
         GimbalVideoControl _gimbalVideoControl;
         GimbalVideoControl gimbalVideoControl
@@ -8835,7 +8995,7 @@ namespace MissionPlanner.GCSViews
 
             var form = new Form()
             {
-                Text = "Gimbal Control",
+                Text = UiText.Translate("Gimbal Control"),
                 Size = new Size(600, 400),
                 StartPosition = FormStartPosition.CenterParent
             };

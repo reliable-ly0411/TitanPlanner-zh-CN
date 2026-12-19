@@ -20,6 +20,7 @@ namespace MissionPlanner.Controls
     {
         private const int Margin = 8;
         private const int ZoomWidth = 36;
+        internal const int ZoomSpace = Margin + ZoomWidth + Margin;
         private const int ZoomReadout = 18;
         private const int GearSize = 30;
         private const int WindSize = 56;

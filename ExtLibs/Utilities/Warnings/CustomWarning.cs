@@ -144,7 +144,7 @@ namespace MissionPlanner.Warnings
             set { _text = value; }
         }
 
-        string _text = "WARNING: {name} is {value}";
+        string _text = MissionPlanner.Utilities.SpeechWording.Default("WARNING: {name} is {value}", englishFallback: true);
 
         /// <summary>
         /// Returns the formated string to pass to the speech engine

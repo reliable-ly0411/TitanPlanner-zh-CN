@@ -45,8 +45,8 @@ namespace MissionPlanner.Controls
 
         /// <param name="what">What is being fetched, for the title ("SITL").</param>
         public DownloadDialog(string what, IDownloadProgress download)
-            : this(download, "Checking " + what, "Downloading " + what, what + " downloaded", what + " is up to date",
-                what + " download failed")
+            : this(download, UiText.Format($"Checking {what}"), UiText.Format($"Downloading {what}"), UiText.Format($"{what} downloaded"), UiText.Format($"{what} is up to date"),
+                UiText.Format($"{what} download failed"))
         {
         }
 
@@ -65,7 +65,7 @@ namespace MissionPlanner.Controls
                      ControlStyles.UserPaint, true);
             AutoScaleMode = AutoScaleMode.None;
             Font = _bodyFont;
-            Text = "Download";
+            Text = UiText.Translate("Download");
             FormBorderStyle = FormBorderStyle.FixedDialog;
             ControlBox = true;
             MaximizeBox = false;
@@ -217,7 +217,7 @@ namespace MissionPlanner.Controls
             if (failed)
                 line = _download.Error;
             else if (canceling)
-                line = "Canceling...";
+                line = UiText.Translate("Canceling...");
             else if (state == FileSetDownload.Stage.Checking)
                 line = _download.CheckingLine;
             else if (_download.Current != null)
@@ -240,7 +240,7 @@ namespace MissionPlanner.Controls
             var downloading = state == FileSetDownload.Stage.Downloading && _speed > 0;
             Stat(g, 2, "Speed", downloading ? FileSetDownload.FormatSize((long)_speed) + "/s" : "—", ForeColor);
             Stat(g, 3, "Time left",
-                downloading ? Duration((_download.Total - _download.Done) / _speed) : "—", ForeColor);
+                downloading && _download.Total > 0 ? Duration((_download.Total - _download.Done) / _speed) : "—", ForeColor);
         }
 
         /// <summary>Seconds as m:ss, or h:mm:ss past an hour.</summary>
@@ -256,7 +256,7 @@ namespace MissionPlanner.Controls
         {
             int width = (ClientSize.Width - Pad * 2) / 4;
             int x = Pad + column * width;
-            Draw(g, label, _smallFont, Dim, new Rectangle(x, 88, width - 8, 15));
+            Draw(g, UiText.Translate(label), _smallFont, Dim, new Rectangle(x, 88, width - 8, 15));
             Draw(g, value, _valueFont, color, new Rectangle(x, 104, width - 8, 20));
         }
 

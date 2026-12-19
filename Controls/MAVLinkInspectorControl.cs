@@ -144,14 +144,14 @@ namespace MissionPlanner.Controls
             {
                 Dock = DockStyle.Fill,
                 Font = new Font(Font.FontFamily, 10),
-                PlaceholderText = "Search",
+                PlaceholderText = UiText.Translate("Search"),
                 PlaceholderColor = Color.Gray,
                 MinimumSize = new Size(0, 28),
                 Height = 28
             };
             _searchBox.TextChanged += (s, e) => Search(_searchBox.Text);
 
-            _gcsTraffic = new CheckBox {Text = "GCS traffic", AutoSize = true, Margin = new Padding(0, 6, 4, 0)};
+            _gcsTraffic = new CheckBox {Text = UiText.Translate("GCS traffic"), AutoSize = true, Margin = new Padding(0, 6, 4, 0)};
             _gcsTraffic.CheckedChanged += (s, e) => SubscribeSent();
 
             var tools = new FlowLayoutPanel

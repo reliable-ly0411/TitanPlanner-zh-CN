@@ -22,6 +22,17 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             InitializeComponent();
 
+            // The scrolling surface is the docked panel, not the outer view.
+            AutoScroll = false;
+            panel1.AutoSize = false;
+            panel1.AutoScroll = true;
+            panel1.SizeChanged += MotorTestLayoutChanged;
+            FrameClass.TextChanged += MotorTestLayoutChanged;
+            label2.FontChanged += MotorTestLayoutChanged;
+            tableLayoutPanelMotors.SizeChanged += MotorTestLayoutChanged;
+            webViewFrame.VisibleChanged += MotorTestLayoutChanged;
+            LayoutMotorTest();
+
             MotorFrameImages.Updated += MotorFrameImages_Updated;
             Disposed += (sender, e) => MotorFrameImages.Updated -= MotorFrameImages_Updated;
         }
@@ -184,10 +195,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 tableLayoutPanelMotors.Controls.Add(btnStopAll, 1, motormax);
                 tableLayoutPanelMotors.Controls.Add(btnTestSequence, 2, motormax);
 
-                // Position WebView to the right of the table with 32px spacing
-                PositionWebView();
-                tableLayoutPanelMotors.SizeChanged -= TableLayoutPanelMotors_SizeChanged;
-                tableLayoutPanelMotors.SizeChanged += TableLayoutPanelMotors_SizeChanged;
             }
             finally
             {
@@ -204,18 +211,99 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 // Resume layout
                 tableLayoutPanelMotors.ResumeLayout(true);
                 this.ResumeLayout(false);
+                LayoutMotorTest();
             }
         }
 
-        private void TableLayoutPanelMotors_SizeChanged(object sender, EventArgs e)
+        private bool layingOutMotorTest;
+
+        private void MotorTestLayoutChanged(object sender, EventArgs e)
         {
-            PositionWebView();
+            LayoutMotorTest();
         }
 
-        private void PositionWebView()
+        // Keep the resource strings and existing interactive controls; only their
+        // positions and the labels' wrapping widths depend on the viewport.
+        private void LayoutMotorTest()
         {
-            // Position WebView 32px to the right of the table, aligned to table top
-            webViewFrame.Location = new Point(tableLayoutPanelMotors.Right + 12, tableLayoutPanelMotors.Top);
+            if (layingOutMotorTest || panel1.IsDisposed || panel1.Width <= 0)
+                return;
+
+            layingOutMotorTest = true;
+            panel1.SuspendLayout();
+            try
+            {
+                const int margin = 8;
+                const int gap = 6;
+                const int diagramGap = 12;
+                // Width (not ClientSize) avoids switching layouts when a vertical
+                // scrollbar appears; always reserve its width.
+                int available = Math.Max(1, panel1.Width - SystemInformation.VerticalScrollBarWidth - 2 * margin);
+                Point scroll = panel1.AutoScrollPosition;
+
+                int top = PlaceMotorTestText(FrameClass, margin, margin, available, scroll) + gap;
+                int captionWidth = new[] { label1, label3, label4, label5 }
+                    .Max(label => TextRenderer.MeasureText(label.Text, label.Font).Width);
+                int entryWidth = new[] { NUM_thr_percent, NUM_duration, NUM_mot_spin_arm, NUM_mot_spin_min }
+                    .Max(entry => entry.Width);
+                int pairWidth = captionWidth + gap + entryWidth;
+                bool twoColumns = pairWidth * 2 + diagramGap <= available;
+                captionWidth = Math.Max(1, Math.Min(captionWidth, available - gap - entryWidth));
+                int secondLeft = margin + pairWidth + diagramGap;
+
+                int row1 = PlaceMotorTestInput(label1, NUM_thr_percent, margin, top, captionWidth, gap, scroll);
+                int row2 = PlaceMotorTestInput(label3, NUM_duration, twoColumns ? secondLeft : margin,
+                    twoColumns ? top : row1 + gap, captionWidth, gap, scroll);
+                top = Math.Max(row1, row2) + gap;
+                int row3 = PlaceMotorTestInput(label4, NUM_mot_spin_arm, margin, top, captionWidth, gap, scroll);
+                int row4 = PlaceMotorTestInput(label5, NUM_mot_spin_min, twoColumns ? secondLeft : margin,
+                    twoColumns ? top : row3 + gap, captionWidth, gap, scroll);
+                top = Math.Max(row3, row4) + gap;
+
+                top = PlaceMotorTestText(label2, margin, top, available, scroll) + gap;
+                top = PlaceMotorTestText(linkLabel1, margin, top, available, scroll) + diagramGap;
+                tableLayoutPanelMotors.Location = new Point(margin + scroll.X, top + scroll.Y);
+                int tableBottom = top + tableLayoutPanelMotors.Height;
+                int contentRight = margin + Math.Max(tableLayoutPanelMotors.Width, captionWidth + gap + entryWidth);
+                int contentBottom = tableBottom;
+
+                // Read the original diagram at its original size. If it no longer
+                // fits beside the table, the same panel scrolls to it below.
+                bool diagramBeside = tableLayoutPanelMotors.Width + diagramGap + webViewFrame.Width <= available;
+                int diagramLeft = diagramBeside ? margin + tableLayoutPanelMotors.Width + diagramGap : margin;
+                int diagramTop = diagramBeside ? top : tableBottom + diagramGap;
+                webViewFrame.Location = new Point(diagramLeft + scroll.X, diagramTop + scroll.Y);
+                if (webViewFrame.Visible)
+                {
+                    contentRight = Math.Max(contentRight, diagramLeft + webViewFrame.Width);
+                    contentBottom = Math.Max(contentBottom, diagramTop + webViewFrame.Height);
+                }
+
+                panel1.AutoScrollMinSize = new Size(contentRight + margin, contentBottom + margin);
+            }
+            finally
+            {
+                panel1.ResumeLayout(true);
+                layingOutMotorTest = false;
+            }
+        }
+
+        private static int PlaceMotorTestInput(Label label, NumericUpDown input, int left, int top,
+            int captionWidth, int gap, Point scroll)
+        {
+            int labelBottom = PlaceMotorTestText(label, left, top, captionWidth, scroll);
+            input.Location = new Point(left + captionWidth + gap + scroll.X, top + scroll.Y);
+            return Math.Max(labelBottom, top + input.Height);
+        }
+
+        private static int PlaceMotorTestText(Label label, int left, int top, int width, Point scroll)
+        {
+            var max = new Size(width, 0);
+            if (label.MaximumSize != max)
+                label.MaximumSize = max;
+            label.AutoSize = true;
+            label.Location = new Point(left + scroll.X, top + scroll.Y);
+            return top + label.Height;
         }
 
         private Dictionary<int, int> GetMotorAssignments()
@@ -286,8 +374,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
 
             string groupBoxTitle = string.IsNullOrEmpty(rotationInfo)
-                ? $"Motor {motorLetter}"
-                : $"Motor {motorLetter} ({rotationInfo})";
+                ? UiText.Format($"Motor {motorLetter}")
+                : UiText.Format($"Motor {motorLetter} ({rotationInfo})");
 
             var groupBox = new GroupBox
             {
@@ -314,7 +402,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             // Motor number label
             var motorLabel = new Label
             {
-                Text = $"Motor {motorNumber}",
+                Text = UiText.Format($"Motor {motorNumber}"),
                 Dock = DockStyle.Fill,
                 TextAlign = ContentAlignment.MiddleLeft
             };
@@ -331,10 +419,10 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             servoSelector.MouseWheel += (s, ev) => ((HandledMouseEventArgs)ev).Handled = true;
 
             // Populate servo selector with Servo 1-16 options
-            servoSelector.Items.Add(new ComboBoxItem { Text = "Not assigned", Value = 0 });
+            servoSelector.Items.Add(new ComboBoxItem { Text = UiText.Translate("Not assigned"), Value = 0 });
             for (int i = 1; i <= MAX_SERVO_CHANNELS; i++)
             {
-                servoSelector.Items.Add(new ComboBoxItem { Text = $"Servo {i}", Value = i });
+                servoSelector.Items.Add(new ComboBoxItem { Text = UiText.Format($"Servo {i}"), Value = i });
             }
             servoSelector.DisplayMember = "Text";
 
@@ -356,7 +444,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             // Spin button
             var spinButton = new MyButton
             {
-                Text = "Spin",
+                Text = UiText.Translate("Spin"),
                 Dock = DockStyle.Fill
             };
             spinButton.Tag = motorIdx;
@@ -485,7 +573,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     }
                     catch (Exception ex)
                     {
-                        CustomMessageBox.Show($"Failed to clear {paramName}: " + ex.Message, Strings.ERROR);
+                        CustomMessageBox.Show(UiText.Format($"Failed to clear {paramName}: ") + ex.Message, Strings.ERROR);
                     }
                 }
                 return;
@@ -557,7 +645,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             catch (Exception ex)
             {
                 _updatingServoSelectors = false;
-                CustomMessageBox.Show($"Failed to set {newParamName}: " + ex.Message, Strings.ERROR);
+                CustomMessageBox.Show(UiText.Format($"Failed to set {newParamName}: ") + ex.Message, Strings.ERROR);
             }
         }
 
@@ -592,7 +680,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (servoChannel <= 0)
             {
-                CustomMessageBox.Show($"Motor {(char)('A' + tag.MotorIndex - 1)} is not assigned to a servo channel.", Strings.ERROR);
+                CustomMessageBox.Show(UiText.Format($"Motor {(char)('A' + tag.MotorIndex - 1)} is not assigned to a servo channel."), Strings.ERROR);
                 return;
             }
 
@@ -608,7 +696,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch (Exception ex)
             {
-                CustomMessageBox.Show($"Failed to set {paramName}: " + ex.Message, Strings.ERROR);
+                CustomMessageBox.Show(UiText.Format($"Failed to set {paramName}: ") + ex.Message, Strings.ERROR);
             }
         }
 
@@ -627,7 +715,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch (Exception ex)
             {
-                CustomMessageBox.Show("Failed to test motor\n" + ex);
+                CustomMessageBox.Show(UiText.Translate("Failed to test motor\n") + ex);
             }
         }
 
@@ -648,7 +736,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (currentServoChannel == 0)
             {
-                CustomMessageBox.Show("Please assign a servo output first before using Smart Assign.", "No Servo Assigned");
+                CustomMessageBox.Show(UiText.Translate("Please assign a servo output first before using Smart Assign."), UiText.Translate("No Servo Assigned"));
                 return;
             }
 
@@ -662,14 +750,14 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch (Exception ex)
             {
-                CustomMessageBox.Show("Failed to test motor\n" + ex);
+                CustomMessageBox.Show(UiText.Translate("Failed to test motor\n") + ex);
                 return;
             }
 
             // Show dialog asking which motor actually spun
             using (var dialog = new Form())
             {
-                dialog.Text = "Smart Assign";
+                dialog.Text = UiText.Translate("Smart Assign");
                 dialog.Size = new Size(350, 180);
                 dialog.FormBorderStyle = FormBorderStyle.FixedDialog;
                 dialog.StartPosition = FormStartPosition.CenterParent;
@@ -678,7 +766,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                 var label = new Label
                 {
-                    Text = $"Servo {currentServoChannel} was activated.\nWhich motor actually spun?",
+                    Text = UiText.Format($"Servo {currentServoChannel} was activated.\nWhich motor actually spun?"),
                     Location = new Point(20, 20),
                     Size = new Size(300, 40)
                 };
@@ -711,7 +799,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                     comboBox.Items.Add(new ComboBoxItem
                     {
-                        Text = $"Motor {letter} (Motor {motorNumber})",
+                        Text = UiText.Format($"Motor {letter} (Motor {motorNumber})"),
                         Value = i
                     });
                 }
@@ -720,7 +808,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                 var okButton = new MyButton
                 {
-                    Text = "OK",
+                    Text = UiText.Translate("OK"),
                     DialogResult = DialogResult.OK,
                     Location = new Point(130, 105),
                     Size = new Size(80, 30)
@@ -797,7 +885,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                                 }
                                 catch (Exception ex)
                                 {
-                                    CustomMessageBox.Show($"Failed to set {paramName}: " + ex.Message, Strings.ERROR);
+                                    CustomMessageBox.Show(UiText.Format($"Failed to set {paramName}: ") + ex.Message, Strings.ERROR);
                                 }
                                 finally
                                 {
@@ -933,7 +1021,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 }
             }
 
-            FrameClass.Text = $"Class: {className}, Type: {typeName}";
+            FrameClass.Text = UiText.Format($"Class: {className}, Type: {typeName}");
 
             lookup_frame_layout(frame_class, frame_type);
             UpdateFrameImage(frame_class, frame_type);
@@ -1077,12 +1165,12 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         0,
                         0))
                 {
-                    CustomMessageBox.Show("Command was denied by the autopilot");
+                    CustomMessageBox.Show(UiText.Translate("Command was denied by the autopilot"));
                 }
             }
             catch
             {
-                CustomMessageBox.Show(Strings.ErrorCommunicating + "\nMotor: " + motor, Strings.ERROR);
+                CustomMessageBox.Show(Strings.ErrorCommunicating + UiText.Translate("\nMotor: ") + motor, Strings.ERROR);
             }
         }
 
@@ -1094,7 +1182,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch
             {
-                CustomMessageBox.Show("Bad default system association", Strings.ERROR);
+                CustomMessageBox.Show(UiText.Translate("Bad default system association"), Strings.ERROR);
             }
         }
 
@@ -1113,7 +1201,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch (Exception ex)
             {
-                CustomMessageBox.Show("Failed to set MOT_SPIN_ARM: " + ex.Message, Strings.ERROR);
+                CustomMessageBox.Show(UiText.Translate("Failed to set MOT_SPIN_ARM: ") + ex.Message, Strings.ERROR);
             }
         }
 
@@ -1132,7 +1220,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch (Exception ex)
             {
-                CustomMessageBox.Show("Failed to set MOT_SPIN_MIN: " + ex.Message, Strings.ERROR);
+                CustomMessageBox.Show(UiText.Translate("Failed to set MOT_SPIN_MIN: ") + ex.Message, Strings.ERROR);
             }
         }
     }

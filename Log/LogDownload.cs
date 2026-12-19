@@ -125,7 +125,7 @@ namespace MissionPlanner.Log
             catch (Exception ex)
             {
                 log.Error("Error opening comport", ex);
-                CustomMessageBox.Show("Error opening comport");
+                CustomMessageBox.Show(UiText.Translate("Error opening comport"));
                 return;
             }
 
@@ -285,7 +285,7 @@ namespace MissionPlanner.Log
                                 {
                                     log.Error(ex);
                                     CustomMessageBox.Show(
-                                        "Failed to rename file " + logfile + "\nto " + newlogfilename, Strings.ERROR);
+                                        UiText.Translate("Failed to rename file ") + logfile + UiText.Translate("\nto ") + newlogfilename, Strings.ERROR);
                                 }
                             }
 
@@ -395,7 +395,7 @@ namespace MissionPlanner.Log
             }
             catch (Exception ex)
             {
-                CustomMessageBox.Show("Error reading data" + ex.ToString());
+                CustomMessageBox.Show(UiText.Translate("Error reading data") + ex.ToString());
             }
         }
 
@@ -421,7 +421,7 @@ namespace MissionPlanner.Log
             {
                 if (CHK_logs.Items.Count == 0)
                 {
-                    CustomMessageBox.Show("Nothing to download");
+                    CustomMessageBox.Show(UiText.Translate("Nothing to download"));
                     return;
                 }
 
@@ -558,7 +558,7 @@ namespace MissionPlanner.Log
                         }
                         catch (Exception ex)
                         {
-                            CustomMessageBox.Show("Error processing file. Make sure the file is not in use.\n" +
+                            CustomMessageBox.Show(UiText.Translate("Error processing file. Make sure the file is not in use.\n") +
                                                   ex.ToString());
                         }
 
@@ -610,7 +610,7 @@ namespace MissionPlanner.Log
                         }
                         catch (Exception ex)
                         {
-                            CustomMessageBox.Show("Error processing log. Is it still downloading? " + ex.Message);
+                            CustomMessageBox.Show(UiText.Translate("Error processing log. Is it still downloading? ") + ex.Message);
                             continue;
                         }
 
