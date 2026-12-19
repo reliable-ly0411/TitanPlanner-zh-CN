@@ -382,6 +382,7 @@ namespace MissionPlanner.GCSViews
             addField(label2, num_simspeed);
             addField(label7, cmb_model);
             addField(label8, txt_cmdline);
+            int commandWidth = txt_cmdline.Width;
             chk_wipe.Anchor = AnchorStyles.None;
             chk_wipe.Margin = new Padding(gap);
             advanced.Controls.Add(chk_wipe);
@@ -390,11 +391,14 @@ namespace MissionPlanner.GCSViews
             {
                 Name = "sitlSwarmRow", WrapContents = true, Margin = Padding.Empty
             };
-            foreach (Control control in new Control[] { but_swarmseq, but_swarmlink, but_swarmplane, but_swarmrover, planeChain })
+            var swarmButtons = new[] { but_swarmseq, but_swarmlink, but_swarmplane, but_swarmrover, planeChain };
+            var itemMargin = new Padding(gap / 2, gap, gap / 2, gap);
+            foreach (var button in swarmButtons)
             {
-                control.Anchor = AnchorStyles.None;
-                control.Margin = new Padding(gap);
-                swarm.Controls.Add(control);
+                button.AutoSize = false;
+                button.Anchor = AnchorStyles.None;
+                button.Margin = itemMargin;
+                swarm.Controls.Add(button);
             }
             advanced.Controls.Add(swarm);
             groupBox4.Controls.Add(advanced);
@@ -420,7 +424,7 @@ namespace MissionPlanner.GCSViews
             for (int i = 0; i < cards.Length; i++)
                 cards[i] = new VehicleCard(pictures[i], captions[i], actions[i], leaveCards, imageHeight, gap)
                 {
-                    TabIndex = i, Dock = DockStyle.Fill, Margin = new Padding(gap)
+                    TabIndex = i, Dock = DockStyle.Fill, Margin = itemMargin
                 };
             panel1.Controls.Clear();
             groupBox2.Controls.Remove(panel1);
@@ -450,7 +454,22 @@ namespace MissionPlanner.GCSViews
                     groupBox4.Width = beside ? width - optionsWidth - gap : width;
                     int advancedWidth = groupBox4.DisplayRectangle.Width;
                     var advancedSize = new System.Drawing.Size(advancedWidth, 0);
-                    // Keep the swarm controls in their own band, wrapping only when the band is narrow.
+                    // Keep Wipe beside the command line. Wrap both together if the input would get too short.
+                    int fixedWidth = advanced.Controls.Cast<Control>().Where(c => c != swarm)
+                        .Sum(c => c.PreferredSize.Width + c.Margin.Horizontal) - txt_cmdline.Width;
+                    int available = advancedWidth - fixedWidth;
+                    bool wrapCommand = available < cmb_model.Width;
+                    advanced.SetFlowBreak(cmb_model.Parent, wrapCommand);
+                    txt_cmdline.Width = wrapCommand ? commandWidth : Math.Min(commandWidth, available);
+
+                    // Size the buttons for the current language instead of the English designer widths.
+                    var textWidths = swarmButtons.Select(b => TextRenderer.MeasureText(b.Text, b.Font).Width).ToArray();
+                    int padding = (advancedWidth - textWidths.Sum()) / swarmButtons.Length - itemMargin.Horizontal;
+                    int buttonColumns = FitColumns(advancedWidth, textWidths.Max() + gap + itemMargin.Horizontal, swarmButtons.Length);
+                    for (int i = 0; i < swarmButtons.Length; i++)
+                        swarmButtons[i].Width = padding >= gap
+                            ? textWidths[i] + padding
+                            : advancedWidth / buttonColumns - itemMargin.Horizontal;
                     swarm.Size = new System.Drawing.Size(advancedWidth, swarm.GetPreferredSize(advancedSize).Height);
                     int advancedHeight = advanced.GetPreferredSize(advancedSize).Height
                         + groupBox4.Height - groupBox4.DisplayRectangle.Height;
@@ -458,8 +477,8 @@ namespace MissionPlanner.GCSViews
                         beside ? y : y + optionsHeight + gap, groupBox4.Width, advancedHeight);
                     y = Math.Max(groupBox3.Bottom, groupBox4.Bottom) + gap;
                     groupBox2.Width = width;
-                    int cardWidth = cards.Max(card => card.ContentWidth) + gap * 4;
-                    int columns = Math.Max(1, Math.Min(cards.Length, groupBox2.DisplayRectangle.Width / cardWidth));
+                    int cardWidth = cards.Max(card => card.ContentWidth) + itemMargin.Horizontal;
+                    int columns = FitColumns(groupBox2.DisplayRectangle.Width, cardWidth, cards.Length);
                     int rowCount = (cards.Length + columns - 1) / columns;
                     if (vehicles.ColumnCount != columns)
                     {
@@ -486,6 +505,14 @@ namespace MissionPlanner.GCSViews
                 finally { arranging = false; }
             };
             host.PerformLayout();
+        }
+
+        private static int FitColumns(int width, int itemWidth, int count)
+        {
+            int columns = Math.Max(1, Math.Min(count, width / itemWidth));
+            // Balance the rows when all five items cannot fit (3 + 2 instead of 4 + 1).
+            int rows = (count + columns - 1) / columns;
+            return (count + rows - 1) / rows;
         }
 
         private sealed class VehicleCard : Panel
@@ -521,7 +548,7 @@ namespace MissionPlanner.GCSViews
                 picture.MouseDown += FocusCard;
             }
 
-            public int ContentWidth => Math.Max(picture.Width, caption.PreferredWidth) + gap * 2;
+            public int ContentWidth => Math.Max(picture.Width, caption.PreferredWidth);
             public int ContentHeight => imageHeight + caption.PreferredHeight + gap * 3;
 
             private void FocusCard(object sender, MouseEventArgs e)
