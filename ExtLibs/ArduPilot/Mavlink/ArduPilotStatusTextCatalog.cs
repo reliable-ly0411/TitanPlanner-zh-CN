@@ -445,8 +445,81 @@ namespace MissionPlanner
         internal static string Translate(Autopilot autopilot, Vehicle vehicle, uint version, byte[] hash,
             byte severity, string raw) => MatchRules(autopilot, vehicle, version, hash, severity, raw, BySeverity);
 
+        // Windows SITL messages verified for display only. Some of their resource
+        // keys also occur in ReviewedDisplaySpeechKeys for other builds.
+        private static class WindowsSitlDisplay
+        {
+            internal static readonly StatusRule[][] BySeverity = Create();
+
+            private static StatusRule[][] Create()
+            {
+                var info = new List<StatusRule>();
+                var debug = new List<StatusRule>();
+                // Plane and QuadPlane both reported FIXED_WING in these builds.
+                foreach (var vehicle in new[] { Vehicle.QUADROTOR, Vehicle.HELICOPTER, Vehicle.FIXED_WING, Vehicle.GROUND_ROVER })
+                {
+                    var family = VehicleFamily(vehicle);
+                    var dev = new[] { BuildIndex[(family, 0x04080000u, "f6f7ff25")] };
+                    var both = new[] { BuildIndex[(family, 0x04070480u, "87818d91")], dev[0] };
+                    Array.Sort(both);
+
+                    info.Add(new StatusRule("GPS (1): probing for u-blox at 230400 baud",
+                        "GPS {0}: probing for u-blox at 230400 baud", both, vehicle));
+                    info.Add(new StatusRule("GPS (1): detected u-blox", "GPS {0}: detected u-blox", dev, vehicle));
+                    info.Add(new StatusRule("EKF3 IMU([01]) initialised", "EKF3 IMU{0} initialised", dev, vehicle));
+                    if (vehicle != Vehicle.FIXED_WING)
+                    {
+                        info.Add(new StatusRule("EKF3 IMU([01]) tilt alignment complete",
+                            "EKF3 IMU{0} tilt alignment complete", dev, vehicle));
+                        info.Add(new StatusRule("EKF3 IMU([01]) MAG(0) initial yaw alignment complete",
+                            "EKF3 IMU{0} MAG{1} initial yaw alignment complete", dev, vehicle));
+                    }
+
+                    switch (vehicle)
+                    {
+                        case Vehicle.QUADROTOR:
+                            info.Add(new StatusRule("RC7: SaveWaypoint LOW", "RC7: SaveWaypoint LOW", both, vehicle));
+                            break;
+                        case Vehicle.HELICOPTER:
+                            info.Add(new StatusRule("Frame: HELI", "Frame: HELI", both, vehicle));
+                            info.Add(new StatusRule("ArduPilot Ready", "ArduPilot Ready", both, vehicle));
+                            info.Add(new StatusRule("RC8: MotorInterlock MIDDLE", "RC8: MotorInterlock MIDDLE", both, vehicle));
+                            debug.Add(new StatusRule(@"RCInput: decoding UDP \(Pulses\)",
+                                "RCInput: decoding UDP (Pulses)", both, vehicle));
+                            break;
+                        case Vehicle.FIXED_WING:
+                            info.Add(new StatusRule("Airspeed (1) calibrated", "Airspeed {0} calibrated", both, vehicle));
+                            break;
+                        case Vehicle.GROUND_ROVER:
+                            // Same bounded decimal fields as the catalog's Rover/commands.cpp rules.
+                            const string latitude = @"(-?(?:(?:[0-9]|[1-8][0-9])\.[0-9]{1,6}|90\.0{1,6}))";
+                            const string longitude = @"(-?(?:(?:[0-9]|[1-9][0-9]|1[0-7][0-9])\.[0-9]{1,6}|180\.0{1,6}))";
+                            const string altitude = @"(-?(?:0|[1-9][0-9]{0,7})\.[0-9]{1,2})";
+                            info.Add(new StatusRule("Set HOME to " + latitude + " " + longitude + " at " + altitude + "m",
+                                "Set HOME to {0} {1} at {2}m", both, vehicle));
+                            break;
+                    }
+                }
+
+                var result = new StatusRule[8][];
+                for (int i = 0; i < result.Length; i++)
+                    result[i] = Array.Empty<StatusRule>();
+                result[(int)MAVLink.MAV_SEVERITY.INFO] = info.ToArray();
+                result[(int)MAVLink.MAV_SEVERITY.DEBUG] = debug.ToArray();
+                return result;
+            }
+        }
+
         internal static string TranslateDisplay(Autopilot autopilot, Vehicle vehicle, uint version, byte[] hash,
-            byte severity, string raw) => MatchRules(autopilot, vehicle, version, hash, severity, raw, DisplayRules.BySeverity);
+            byte severity, string raw)
+        {
+            var text = MatchRules(autopilot, vehicle, version, hash, severity, raw, DisplayRules.BySeverity);
+            if (text != null || (version != 0x04070480u && version != 0x04080000u) ||
+                (severity != (byte)MAVLink.MAV_SEVERITY.INFO && severity != (byte)MAVLink.MAV_SEVERITY.DEBUG))
+                return text;
+
+            return MatchRules(autopilot, vehicle, version, hash, severity, raw, WindowsSitlDisplay.BySeverity);
+        }
 
         private static readonly HashSet<string> ReviewedBarometerSpeechKeys = new HashSet<string>(StringComparer.Ordinal)
         {

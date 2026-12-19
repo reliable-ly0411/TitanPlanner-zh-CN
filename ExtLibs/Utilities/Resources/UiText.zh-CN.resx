@@ -38937,6 +38937,10 @@ VLAN 标记</value>
     <value>通道8选项</value>
     <comment>"RC8 Opt"</comment>
   </data>
+  <data name="c47b6f2994332349a3397d8998cabbcaeb8d5f97d66f7790b971b79983f5d95a" xml:space="preserve">
+    <value>遥控通道 8：电机联锁开关处于中位</value>
+    <comment>"RC8: MotorInterlock MIDDLE"</comment>
+  </data>
   <data name="af00be8d6542f4b8d399b4791bb97eb110c70bff9f498d2ed595c5232b34e1c4" xml:space="preserve">
     <value>RC9 选项</value>
     <comment>"RC9 Opt"</comment>

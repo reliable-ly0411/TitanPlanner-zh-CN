@@ -11792,5 +11792,6 @@
   "Landing, limiting throttle": "正在着陆，限制油门",
   "NOT ARMING: Press safety switch first!": "解锁被拒绝：尚未按下安全开关",
   "NOT ARMING: Preflight checks failed": "解锁被拒绝：预检未通过",
-  "Failsafe enabled: no local position": "失效保护已启用：无本地位置信息"
+  "Failsafe enabled: no local position": "失效保护已启用：无本地位置信息",
+  "RC8: MotorInterlock MIDDLE": "遥控通道 8：电机联锁开关处于中位"
 }
