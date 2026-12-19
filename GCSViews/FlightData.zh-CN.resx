@@ -392,9 +392,7 @@
   <data name="BUT_matlab.Text" xml:space="preserve">
     <value>创建Matlab文件</value>
   </data>
-  <data name="BUT_logbrowse.Text" xml:space="preserve">
-    <value>回顾日志</value>
-  </data>
+  <data name="BUT_logbrowse.Text" xml:space="preserve"><value>查看日志</value></data>
   <data name="tablogbrowse.Size" type="System.Drawing.Size, System.Drawing">
     <value>350, 163</value>
   </data>
@@ -667,4 +665,5 @@
   <data name="lbl_sats.Text" xml:space="preserve"><value>卫星数：0</value></data>
   <data name="CB_params.Text" xml:space="preserve"><value>参数</value></data>
   <data name="CB_params.ToolTip" xml:space="preserve"><value>显示参数编辑器</value></data>
+  <data name="openScriptDialog.Filter" xml:space="preserve"><value>Python 文件|*.py|所有文件|*.*</value></data>
 </root>

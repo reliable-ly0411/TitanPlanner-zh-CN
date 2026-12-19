@@ -2516,7 +2516,7 @@ namespace MissionPlanner.GCSViews
             {
                 var isMission = (MAVLink.MAV_MISSION_TYPE)cmb_missiontype.SelectedValue == MAVLink.MAV_MISSION_TYPE.MISSION;
                 fd.Filter = isMission
-                    ? "All Supported Types|*.txt;*.waypoints;*.shp;*.plan;*.kml"
+                    ? UiText.Translate("All Supported Types") + "|*.txt;*.waypoints;*.shp;*.plan;*.kml"
                     : UiText.Translate("All Supported Types") + "|*.txt;*.waypoints;*.shp;*.plan;*.kml;*.mission";
                 if (Directory.Exists(Settings.Instance["WPFileDirectory"] ?? ""))
                     fd.InitialDirectory = Settings.Instance["WPFileDirectory"];
@@ -3434,7 +3434,7 @@ namespace MissionPlanner.GCSViews
                 radiusin = MainV2.comPort.MAV.param["FENCE_RADIUS"].ToString();
 
             if (DialogResult.Cancel ==
-                InputBox.Show("Fence Circle Around Home", "Radius (m)", ref radiusin))
+                InputBox.Show(UiText.Translate("Fence Circle Around Home"), UiText.Translate("Radius (m)"), ref radiusin))
                 return;
 
             float radius;
@@ -3865,7 +3865,7 @@ namespace MissionPlanner.GCSViews
             }
             catch (Exception ex)
             {
-                throw new FormatException("Invalid number on row " + (a + 1).ToString(), ex);
+                throw new FormatException(UiText.Translate("Invalid number on row ") + (a + 1).ToString(), ex);
             }
         }
 
@@ -4265,7 +4265,7 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog fd = new OpenFileDialog())
             {
-                fd.Filter = "Shape file|*.shp";
+                fd.Filter = UiText.Translate("Shape file|*.shp");
                 DialogResult result = fd.ShowDialog();
                 string file = fd.FileName;
                 ProjectionInfo pStart = new ProjectionInfo();
@@ -5074,7 +5074,7 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog fd = new OpenFileDialog())
             {
-                fd.Filter = "Ardupilot Mission|*.waypoints;*.txt";
+                fd.Filter = UiText.Translate("Ardupilot Mission|*.waypoints;*.txt");
                 fd.DefaultExt = ".waypoints";
                 DialogResult result = fd.ShowDialog();
                 string file = fd.FileName;
@@ -5272,7 +5272,7 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog fd = new OpenFileDialog())
             {
-                fd.Filter = "Polygon (*.poly)|*.poly";
+                fd.Filter = UiText.Translate("Polygon (*.poly)|*.poly");
                 fd.ShowDialog();
                 if (File.Exists(fd.FileName))
                 {
@@ -5462,7 +5462,7 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog fd = new OpenFileDialog())
             {
-                fd.Filter = "Shape file|*.shp";
+                fd.Filter = UiText.Translate("Shape file|*.shp");
                 DialogResult result = fd.ShowDialog();
                 string file = fd.FileName;
 
@@ -6699,7 +6699,7 @@ namespace MissionPlanner.GCSViews
 
             using (SaveFileDialog sf = new SaveFileDialog())
             {
-                sf.Filter = "Polygon (*.poly)|*.poly";
+                sf.Filter = UiText.Translate("Polygon (*.poly)|*.poly");
                 var result = sf.ShowDialog();
                 if (sf.FileName != "" && result == DialogResult.OK)
                 {
@@ -6871,7 +6871,7 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
             using (SaveFileDialog fd = new SaveFileDialog())
             {
                 fd.Filter = (MAVLink.MAV_MISSION_TYPE)cmb_missiontype.SelectedValue == MAVLink.MAV_MISSION_TYPE.MISSION
-                    ? "Mission|*.waypoints;*.txt|Mission JSON|*.mission"
+                    ? UiText.Translate("Mission") + "|*.waypoints;*.txt|" + UiText.Translate("Mission JSON") + "|*.mission"
                     : UiText.Translate("Mission") + "|*.waypoints;*.txt|"
                       + UiText.Translate("Mission JSON") + "|*.mission";
                 fd.DefaultExt = ".waypoints";
@@ -7000,7 +7000,7 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
 
                 if (!port.BaseStream.IsOpen)
                 {
-                    throw new Exception("Please connect first!");
+                    throw new Exception(UiText.Translate("Please connect first!"));
                 }
 
                 // define the home point
@@ -7271,7 +7271,7 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
 
                         if (result == MAVLink.MAV_MISSION_RESULT.MAV_MISSION_NO_SPACE)
                         {
-                            sender.doWorkArgs.ErrorMessage = "Upload failed, please reduce the number of wp's";
+                            sender.doWorkArgs.ErrorMessage = UiText.Translate("Upload failed, please reduce the number of wp's");
                             MainV2.comPort.UnSubscribeToPacketType(sub1);
                             MainV2.comPort.UnSubscribeToPacketType(sub2);
                             MainV2.comPort.UnSubscribeToPacketType(sub3);
@@ -7281,7 +7281,7 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
                         if (result == MAVLink.MAV_MISSION_RESULT.MAV_MISSION_INVALID)
                         {
                             sender.doWorkArgs.ErrorMessage =
-                                "Upload failed, mission was rejected byt the Mav,\n item had a bad option wp# " + a +
+                                UiText.Translate("Upload failed, mission was rejected byt the Mav,\n item had a bad option wp# ") + a +
                                 " " +
                                 result;
                             MainV2.comPort.UnSubscribeToPacketType(sub1);
@@ -9390,10 +9390,11 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
             var tilesCountOrdered = tilesCount.OrderBy(x => x.Key);
             foreach (var item in tilesCountOrdered)
             {
-                results += Environment.NewLine + "Zoom " + item.Key + " : " + item.Value;
+                results += Environment.NewLine + UiText.Translate("Zoom ") + item.Key + " : " + item.Value;
                 count += item.Value;
             }
-            results += Environment.NewLine + Environment.NewLine + count + " tile" + (count > 1 ? "s" : "") + " loaded !";
+            results += Environment.NewLine + Environment.NewLine + (count > 1
+                ? UiText.Format($"{count} tiles loaded !") : UiText.Format($"{count} tile loaded !"));
             CustomMessageBox.Show(UiText.Translate("Number of tiles loaded per zoom : ") + Environment.NewLine + results, UiText.Translate("Injecting Custom Map Results"));
             map.Dispose();
         }

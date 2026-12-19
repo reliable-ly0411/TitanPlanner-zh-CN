@@ -15,13 +15,22 @@ namespace MissionPlanner.Utilities
         /// </summary>
         public static string Progress(int log, int index, int count, long done, long total, double seconds)
         {
-            var text = "Downloading log " + log + (count > 1 ? " (" + index + " of " + count + ")" : "") + Dot +
-                       FileSetDownload.FormatProgress(done, total);
+            return Progress(log, index, count, done, total, seconds, display: false);
+        }
+
+        // The original helper remains invariant for callers that need the English text.
+        internal static string Progress(int log, int index, int count, long done, long total, double seconds, bool display)
+        {
+            string Template(string source) => display ? UiText.Translate(source) : source;
+            var text = string.Format(Template("Downloading log {0}"), log);
+            if (count > 1)
+                text += string.Format(Template(" ({0} of {1})"), index, count);
+            text += Dot + FileSetDownload.FormatProgress(done, total);
             if (done > 0 && seconds >= 1)
             {
                 var speed = done / seconds;
                 text += Dot + FileSetDownload.FormatSize((long) speed) + "/s" + Dot +
-                        Duration(Math.Max(0, total - done) / speed) + " left";
+                        string.Format(Template("{0} left"), Duration(Math.Max(0, total - done) / speed));
             }
 
             return text;

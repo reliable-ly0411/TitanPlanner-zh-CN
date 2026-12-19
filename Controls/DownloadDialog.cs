@@ -222,7 +222,7 @@ namespace MissionPlanner.Controls
                 line = _download.CheckingLine;
             else if (_download.Current != null)
                 line = _download.Current + "  ·  " + FileSetDownload.FormatSize(_download.CurrentDone) +
-                       (_download.CurrentSize > 0 ? " of " + FileSetDownload.FormatSize(_download.CurrentSize) : "");
+                       (_download.CurrentSize > 0 ? UiText.Translate(" of ") + FileSetDownload.FormatSize(_download.CurrentSize) : "");
             else
                 line = "";
             Draw(g, line, _bodyFont, failed ? Bad : Dim, new Rectangle(Pad, 42, width, 18));

@@ -773,13 +773,13 @@ namespace MissionPlanner.Log
             }
         }
 
-        private void AddHeader(Form selectform, string Name)
+        private void AddHeader(Form selectform, string Name, bool translate = false)
         {
             System.Windows.Forms.Label lbl_head = new System.Windows.Forms.Label();
 
             log.Info("Add Header " + Name);
 
-            lbl_head.Text = Name;
+            lbl_head.Text = translate ? UiText.Translate(Name) : Name;
             lbl_head.Name = Name;
             lbl_head.Location = new System.Drawing.Point(x, y);
             lbl_head.Size = new System.Drawing.Size(100, 20);
@@ -935,10 +935,10 @@ namespace MissionPlanner.Log
             x = 10;
             y = 10;
 
-            AddHeader(selectform, "Left Click");
-            AddHeader(selectform, "Left Axis");
-            AddHeader(selectform, "Right Click");
-            AddHeader(selectform, "Right Axis");
+            AddHeader(selectform, "Left Click", translate: true);
+            AddHeader(selectform, "Left Axis", translate: true);
+            AddHeader(selectform, "Right Click", translate: true);
+            AddHeader(selectform, "Right Axis", translate: true);
 
             ThemeManager.ApplyThemeTo(selectform);
 

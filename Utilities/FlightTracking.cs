@@ -158,9 +158,9 @@ namespace MissionPlanner.Utilities
             };
             var text = FlightInfo.SummaryText(summary, flight.Vehicle, units);
 
-            var title = FlightInfo.SummaryTitle(flight.Vehicle);
+            var title = UiText.Translate(FlightInfo.SummaryTitle(flight.Vehicle));
             if (Vehicles().Count > 1 && cs.parent != null)
-                title += " (Vehicle " + cs.parent.sysid + ")";
+                title += UiText.Format($" (Vehicle {cs.parent.sysid})");
 
             var main = MainV2.instance;
             if (main == null || main.IsDisposed)

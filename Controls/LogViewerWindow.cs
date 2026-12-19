@@ -45,7 +45,7 @@ namespace MissionPlanner.Controls
                     "https://" + LogsHost + "/" + Uri.EscapeDataString(Path.GetFileName(logPath)));
 
             protected override string UnreachableMessage =>
-                "The log viewer is a website: it needs an internet connection.";
+                UiText.Translate("The log viewer is a website: it needs an internet connection.");
 
             /// <summary>Shows this log: at once, or when the page first loads.</summary>
             public void Open(string path, bool loadNow)
@@ -110,11 +110,11 @@ namespace MissionPlanner.Controls
             ShowWindow();
         }
 
-        private static string LogTitle(string path) => "Log Viewer \u2014 " + Path.GetFileName(path);
+        private static string LogTitle(string path) => UiText.Translate("Log Viewer") + " \u2014 " + Path.GetFileName(path);
 
         private LogViewerWindow()
         {
-            Text = "Log Viewer";
+            Text = UiText.Translate("Log Viewer");
             Icon = MainV2.instance?.Icon;
             ShowInTaskbar = true;
             MinimumSize = new Size(640, 400);

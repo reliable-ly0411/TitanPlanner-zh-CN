@@ -1206,7 +1206,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
 
             updateLabel(String.Format("{0,10} bps", bps),
-                String.Format("{0,10} bps sent", bpsusefull), status_line3,
+                String.Format(UiText.Translate("{0,10} bps sent"), bpsusefull), status_line3,
                 sb.ToString());
             bps = 0;
             bpsusefull = 0;
@@ -1642,12 +1642,14 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch (FormatException ex) {
                 log.Error(ex.Message);
-                CustomMessageBox.Show(ex.Message);
+                CustomMessageBox.Show(ex.Message == "The RTCM interval isn't a valid number"
+                    ? UiText.Translate("The RTCM interval isn't a valid number") : ex.Message);
             }
             catch (InvalidOperationException ex)
             {
                 this.LogError(ex.Message);
-                CustomMessageBox.Show(ex.Message);
+                CustomMessageBox.Show(ex.Message == "The RTCM interval should be between 0,1 and 600"
+                    ? UiText.Translate("The RTCM interval should be between 0,1 and 600") : ex.Message);
             }
         }
 

@@ -183,12 +183,12 @@ namespace MissionPlanner
 
                 BUT_connect.Text = Strings.Connect;
                 _stop?.Cancel();
-                LBL_gpsStatus.Text = "Disconnected";
+                LBL_gpsStatus.Text = UiText.Translate("Disconnected");
                 _thisData = new PointNMEA();
             }
             else
             {
-                LBL_gpsStatus.Text = "Connecting to " + CMB_serialport.Text;
+                LBL_gpsStatus.Text = UiText.Format($"Connecting to {CMB_serialport.Text}");
                 try
                 {
                     switch (CMB_serialport.Text)
@@ -242,20 +242,20 @@ namespace MissionPlanner
                 catch (Exception ex)
                 {
                     //CustomMessageBox.Show(Strings.ErrorConnecting + "\n" + ex.ToString(), Strings.ERROR);
-                    LBL_gpsStatus.Text = "Error Connecting to " + CMB_serialport.Text + ". Try again.";
+                    LBL_gpsStatus.Text = UiText.Format($"Error Connecting to {CMB_serialport.Text}. Try again.");
                     return;
                 }
 
                 if (listener != null)
                 {
-                    LBL_gpsStatus.Text = "Waiting for a client on TCP port 14551";
+                    LBL_gpsStatus.Text = UiText.Translate("Waiting for a client on TCP port 14551");
 
                     start();
                 }
                 else if (comPort != null && comPort.IsOpen)
                 {
                     Console.WriteLine("Moving Base COM Port Opened at port " + comPort.PortName);
-                    LBL_gpsStatus.Text = "Connected to " + comPort.PortName + ". Waiting for fix";
+                    LBL_gpsStatus.Text = UiText.Format($"Connected to {comPort.PortName}. Waiting for fix");
 
                     start();
 
@@ -315,7 +315,7 @@ namespace MissionPlanner
 
                             if (items[6] == "0")
                             {
-                                LBL_gpsStatus.Text = "Connected, No Fix";
+                                LBL_gpsStatus.Text = UiText.Translate("Connected, No Fix");
                                 continue;
                             }
 
@@ -395,7 +395,8 @@ namespace MissionPlanner
                             {
                                 Instance.LBL_gpsStatus.Text = String.Format("{0:0.00000}", _thisData.Lat) + " " + String.Format("{0:0.00000}", _thisData.Lng) + " " +
                                                              String.Format("{0:0.002} m", _thisData.Alt) + Environment.NewLine + "WGS84: " + String.Format("{0:0.002} m", _thisData.Alt_WGS84) + 
-                                                             " Sats: " + _thisData.sats + " HDOP: " + String.Format("{0:0.02}", _thisData.hdop) + " DGPS: " + ((_thisData.fix_type > 1) ? "Yes":"No");
+                                                             UiText.Translate(" Sats: ") + _thisData.sats + " HDOP: " + String.Format("{0:0.02}", _thisData.hdop) +
+                                                             " DGPS: " + ((_thisData.fix_type > 1) ? UiText.Translate("Yes") : UiText.Translate("No"));
                             }
                         );
                 }
@@ -407,7 +408,7 @@ namespace MissionPlanner
         {
             _nmeaViewer = new NMEA_Viewer(); 
             _nmeaViewer.Show();
-            _nmeaViewer.setLabel("Showing Feed from: " + comPort.PortName);
+            _nmeaViewer.setLabel(UiText.Format($"Showing Feed from: {comPort.PortName}"));
         }
 
         // Calculates the checksum for a sentence

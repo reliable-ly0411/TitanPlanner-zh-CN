@@ -81,7 +81,7 @@ namespace MissionPlanner.Controls
         private UpdateNotice(bool dev, Version current, Version available, IList<string> changes,
             string allChangesUrl, Action update)
         {
-            Text = "Update available";
+            Text = UiText.Translate("Update available");
             Font = new Font("Segoe UI", 9.5F);
             // a standard frame: a tool window's small caption draws its close box oddly with the dark title bar
             FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -125,20 +125,20 @@ namespace MissionPlanner.Controls
             }
 
             var title = dev
-                ? "A new Dev build is available"
+                ? UiText.Translate("A new Dev build is available")
                 : available != null
-                    ? "TitanPlanner " + available + " is available"
-                    : "A new version of TitanPlanner is available";
+                    ? UiText.Format($"TitanPlanner {available} is available")
+                    : UiText.Translate("A new version of TitanPlanner is available");
             Line(title, new Font("Segoe UI", 12F, FontStyle.Bold), new Padding(0, 0, 0, 4));
 
-            var running = "You're running " + current + ", built " + MissionPlanner.Utilities.Update.BuildDate(current).ToString("d MMM yyyy") + ".";
-            var detail = dev && available != null ? "Dev build " + available + " is ready. " + running : running;
-            Line(detail + " Updating closes TitanPlanner, installs the new version and starts it again.", Font,
+            var running = UiText.Format($"You're running {current}, built {MissionPlanner.Utilities.Update.BuildDate(current):d MMM yyyy}.");
+            var detail = dev && available != null ? UiText.Format($"Dev build {available} is ready. {running}") : running;
+            Line(detail + UiText.Translate(" Updating closes TitanPlanner, installs the new version and starts it again."), Font,
                 new Padding(0, 0, 0, 12), dim: true);
 
             if (changes != null && changes.Count > 0)
             {
-                Line(changes.Count == 1 ? "Latest change" : "Latest changes", new Font("Segoe UI", 9.5F, FontStyle.Bold),
+                Line(changes.Count == 1 ? UiText.Translate("Latest change") : UiText.Translate("Latest changes"), new Font("Segoe UI", 9.5F, FontStyle.Bold),
                     new Padding(0, 0, 0, 4));
                 foreach (var change in changes)
                     Line("•  " + change, Font, new Padding(6, 0, 0, 3));
@@ -146,7 +146,7 @@ namespace MissionPlanner.Controls
 
             allChanges = new LinkLabel
             {
-                Text = "See all changes",
+                Text = UiText.Translate("See all changes"),
                 AutoSize = true,
                 Margin = new Padding(0, 8, 0, 14)
             };
@@ -173,13 +173,13 @@ namespace MissionPlanner.Controls
                 Dock = DockStyle.Fill,
                 Margin = new Padding(0)
             };
-            var updateNow = new MyButton {Text = "Update now", Size = new Size(120, 30), Margin = new Padding(8, 0, 0, 0)};
+            var updateNow = new MyButton {Text = UiText.Translate("Update now"), Size = new Size(120, 30), Margin = new Padding(8, 0, 0, 0)};
             updateNow.Click += (s, e) =>
             {
                 Close();
                 update?.Invoke();
             };
-            notNow = new MyButton {Text = "Not now", Size = new Size(100, 30), Margin = new Padding(0)};
+            notNow = new MyButton {Text = UiText.Translate("Not now"), Size = new Size(100, 30), Margin = new Padding(0)};
             notNow.Click += (s, e) => Close();
             buttons.Controls.Add(updateNow);
             buttons.Controls.Add(notNow);

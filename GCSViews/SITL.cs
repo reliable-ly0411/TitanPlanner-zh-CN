@@ -1713,13 +1713,11 @@ namespace MissionPlanner.GCSViews
                 if (!await Download.getFilefromNetAsync(
                         "https://raw.githubusercontent.com/ArduPilot/ardupilot/master/Tools/autotest/" + file,
                         staged).ConfigureAwait(false) || !File.Exists(staged))
-                    throw new InvalidDataException("Copter X: unable to download required SITL defaults " + file +
-                        ". Check the connection and try again.");
+                    throw new InvalidDataException(UiText.Format($"Copter X: unable to download required SITL defaults {file}. Check the connection and try again."));
 
                 var data = File.ReadAllText(staged);
                 if (string.IsNullOrWhiteSpace(data))
-                    throw new InvalidDataException("Copter X: downloaded SITL defaults are empty: " + file +
-                        ". Check the connection and try again.");
+                    throw new InvalidDataException(UiText.Format($"Copter X: downloaded SITL defaults are empty: {file}. Check the connection and try again."));
                 return data;
             }
             finally
@@ -1734,13 +1732,13 @@ namespace MissionPlanner.GCSViews
         {
             var list = files as JArray ?? new JArray(files);
             if (list.Count == 0)
-                throw new InvalidDataException("Copter X: the SITL catalog has an empty defaults list.");
+                throw new InvalidDataException(UiText.Translate("Copter X: the SITL catalog has an empty defaults list."));
 
             var data = new System.Text.StringBuilder();
             foreach (var token in list)
             {
                 if (token.Type != JTokenType.String || string.IsNullOrWhiteSpace((string)token))
-                    throw new InvalidDataException("Copter X: the SITL catalog contains an invalid defaults entry.");
+                    throw new InvalidDataException(UiText.Translate("Copter X: the SITL catalog contains an invalid defaults entry."));
                 data.AppendLine();
                 data.Append(await ReadFreshCopterXDefault((string)token).ConfigureAwait(false));
             }
@@ -1795,7 +1793,7 @@ namespace MissionPlanner.GCSViews
                             if (preferCopterCatalog)
                             {
                                 if (configs == null)
-                                    throw new InvalidDataException("Copter X: the SITL catalog is missing its defaults list.");
+                                    throw new InvalidDataException(UiText.Translate("Copter X: the SITL catalog is missing its defaults list."));
                                 return await BuildCopterXDefaults(configs).ConfigureAwait(false);
                             }
 

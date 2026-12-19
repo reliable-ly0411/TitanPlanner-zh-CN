@@ -44,7 +44,7 @@ namespace MissionPlanner.Utilities
                 (byte)MainV2.comPort.compidcurrent);
 
             if (!paramShowRequests.TryAdd(request, (screen, index)))
-                throw new Exception($"Unable to store the request info for {screen} {index}");
+                throw new Exception(UiText.Format($"Unable to store the request info for {screen} {index}"));
         }
 
         public void ParamSet(byte screen, byte index, string name, MAVLink.OSD_PARAM_CONFIG_TYPE type, float min, float max, float increment)
@@ -56,7 +56,7 @@ namespace MissionPlanner.Utilities
                 (byte)MainV2.comPort.compidcurrent);
 
             if (!paramSetRequests.TryAdd(request, (screen, index)))
-                throw new Exception($"Unable to store the request info for {screen} {index}");
+                throw new Exception(UiText.Format($"Unable to store the request info for {screen} {index}"));
         }
 
         private bool HandleParamShowResponse(MAVLink.MAVLinkMessage arg)
@@ -88,7 +88,7 @@ namespace MissionPlanner.Utilities
                 return true;
             }
             else
-                throw new Exception($"Unexpected message: {arg.msgid}");
+                throw new Exception(UiText.Format($"Unexpected message: {arg.msgid}"));
         }
 
         public static string DecodeParamId(byte[] paramId)
@@ -120,7 +120,7 @@ namespace MissionPlanner.Utilities
                 return true;
             }
             else
-                throw new Exception($"Unexpected message: {arg.msgid}");
+                throw new Exception(UiText.Format($"Unexpected message: {arg.msgid}"));
         }
 
         public void Dispose()

@@ -2291,7 +2291,7 @@ namespace MissionPlanner
                     comPort.MAV.param.ContainsKey("INS_GYR3_ID") && comPort.MAV.param["INS_GYR3_ID"].Value == 0 &&
                     comPort.MAV.param.ContainsKey("INS_ENABLE_MASK") && comPort.MAV.param["INS_ENABLE_MASK"].Value >= 7)
                 {
-                    MissionPlanner.Controls.SB.Show("Param Scan");
+                    MissionPlanner.Controls.SB.Show(UiText.Translate("Param Scan"));
                 }
             }
             catch
@@ -2330,7 +2330,7 @@ namespace MissionPlanner
                         if (bad1)
                             this.BeginInvoke(method: (Action) delegate
                             {
-                                MissionPlanner.Controls.SB.Show("SPI Scan");
+                                MissionPlanner.Controls.SB.Show(UiText.Translate("SPI Scan"));
                             });
                     });
                 }

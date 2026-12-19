@@ -96,7 +96,7 @@ namespace MissionPlanner.Controls
         private readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer { Interval = 100 };
         private readonly FlowLayoutPanel settings = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoScroll = true, FlowDirection = FlowDirection.TopDown, WrapContents = false };
         private readonly Label status = new Label { Dock = DockStyle.Bottom, Height = 45, Padding = new Padding(8), AutoEllipsis = true };
-        private readonly Button refresh = new MyButton { Text = "Refresh", AutoSize = true };
+        private readonly Button refresh = new MyButton { Text = UiText.Translate("Refresh"), AutoSize = true };
         private CameraSettingsSession session;
         private CancellationTokenSource download;
         private TaskCompletionSource<MAVLink.mavlink_camera_information_t> informationRequest;
@@ -107,14 +107,14 @@ namespace MissionPlanner.Controls
         public CameraCustomSettingsForm(CameraProtocol camera)
         {
             Camera = camera;
-            target = camera.MavState ?? throw new ArgumentException("Camera is not connected");
-            Text = "Custom Settings";
+            target = camera.MavState ?? throw new ArgumentException(UiText.Translate("Camera is not connected"));
+            Text = UiText.Translate("Custom Settings");
             Size = new Size(780, 650);
             MinimumSize = new Size(600, 350);
             StartPosition = FormStartPosition.CenterParent;
             AutoScaleMode = AutoScaleMode.Font;
             var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 42, Padding = new Padding(5) };
-            var close = new MyButton { Text = "Close", AutoSize = true };
+            var close = new MyButton { Text = UiText.Translate("Close"), AutoSize = true };
             close.Click += (s, e) => Close();
             refresh.Click += async (s, e) => await ReloadAsync();
             buttons.Controls.AddRange(new Control[] { refresh, close });
@@ -148,12 +148,12 @@ namespace MissionPlanner.Controls
             refresh.Enabled = false;
             settings.Enabled = false;
             session = null;
-            status.Text = "Requesting camera information…";
+            status.Text = UiText.Translate("Requesting camera information…");
             var cancel = new CancellationTokenSource();
             download = cancel;
             try
             {
-                if (target.parent.ReadOnly) throw new InvalidOperationException("Link is read-only; disable ReadOnly link mode to request or change camera settings");
+                if (target.parent.ReadOnly) throw new InvalidOperationException(UiText.Translate("Link is read-only; disable ReadOnly link mode to request or change camera settings"));
                 var request = new TaskCompletionSource<MAVLink.mavlink_camera_information_t>(TaskCreationOptions.RunContinuationsAsynchronously);
                 Interlocked.Exchange(ref informationRequest, request);
                 // The packet, rather than COMMAND_ACK, supplies the definition URI.
@@ -161,15 +161,15 @@ namespace MissionPlanner.Controls
                 await Task.WhenAny(request.Task, Task.Delay(5000, cancel.Token));
                 cancel.Token.ThrowIfCancellationRequested();
                 var info = request.Task.IsCompleted ? await request.Task : Camera.HasCameraInformation ? Camera.CameraInformation
-                    : throw new TimeoutException("Camera did not send CAMERA_INFORMATION");
+                    : throw new TimeoutException(UiText.Translate("Camera did not send CAMERA_INFORMATION"));
                 var uri = Encoding.UTF8.GetString(info.cam_definition_uri ?? new byte[0]).Split('\0')[0].Trim();
                 definitionUri = uri;
                 definitionVersion = info.cam_definition_version;
-                if (uri.Length == 0) throw new InvalidOperationException("Camera does not advertise a custom settings definition");
-                status.Text = "Loading camera definition…";
+                if (uri.Length == 0) throw new InvalidOperationException(UiText.Translate("Camera does not advertise a custom settings definition"));
+                status.Text = UiText.Translate("Loading camera definition…");
                 IProgress<string> progress = new Progress<string>(message =>
                 {
-                    if (!closed && ReferenceEquals(download, cancel)) status.Text = message;
+                    if (!closed && ReferenceEquals(download, cancel)) status.Text = CameraMessage(message);
                 });
                 var definition = await Task.Run(() => CameraDefinitionLoader.Load(uri, target, cancel, progress.Report), cancel.Token);
                 if (closed) return;
@@ -182,14 +182,14 @@ namespace MissionPlanner.Controls
                 session = new CameraSettingsSession(definition, (byte)target.sysid, target.compid,
                     packet => target.parent.sendPacket(packet, target.sysid, target.compid));
                 BuildRows();
-                Text = "Custom Settings — " + definition.Model + " (" + target.sysid + ":" + target.compid + ")";
+                Text = UiText.Translate("Custom Settings — ") + definition.Model + " (" + target.sysid + ":" + target.compid + ")";
                 session.RequestAll(DateTime.UtcNow);
                 settings.Enabled = true;
                 UpdateRows();
             }
             catch (Exception ex)
             {
-                if (!closed) status.Text = "Could not load custom settings: " + ex.Message + ". Use Refresh to retry.";
+                if (!closed) status.Text = UiText.Translate("Could not load custom settings: ") + CameraMessage(ex.Message) + UiText.Translate(". Use Refresh to retry.");
             }
             finally
             {
@@ -199,6 +199,86 @@ namespace MissionPlanner.Controls
                 loading = false;
                 if (!closed) refresh.Enabled = true;
             }
+        }
+
+        // Only localize messages produced by the camera definition reader and session.
+        // Keep device-provided names, values, ACK codes and unknown errors unchanged.
+        private static readonly string[] CameraPrefixes =
+        {
+            "Applying ",
+            "Camera rejected setting: ",
+            "Duplicate parameter ",
+            "Unsupported parameter type: ",
+            "Invalid limits for ",
+            "Invalid step for ",
+            "Too many options for ",
+            "Too many range options for ",
+            "Minimum: ",
+            "Maximum: ",
+            "Value must use steps of ",
+        };
+
+        private static string CameraMessage(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return text;
+            const string download = "Downloading camera definition… ";
+            if (text.StartsWith(download, StringComparison.Ordinal))
+            {
+                var amount = text.Substring(download.Length);
+                const string bytes = " bytes";
+                if (amount.EndsWith(bytes, StringComparison.Ordinal))
+                    amount = amount.Substring(0, amount.Length - bytes.Length) + UiText.Translate(bytes);
+                return UiText.Translate(download) + amount;
+            }
+            switch (text)
+            {
+                case "Reading camera settings":
+                case "Setting is not currently editable":
+                case "Camera returned a different parameter type":
+                case "Some settings are unavailable or could not be applied":
+                case "Camera settings up to date":
+                case "Camera did not respond":
+                case "Some camera settings did not respond":
+                case "Write timed out; camera state is unconfirmed":
+                case "Write timed out; current camera value has been read back":
+                case "Invalid MAVFTP definition URI":
+                case "Invalid MAVFTP component selector":
+                case "Missing MAVFTP filename":
+                case "Invalid MAVFTP address":
+                case "Invalid MAVFTP address or filename":
+                case "Camera definition download made no progress for 60 seconds":
+                case "Could not open camera definition over MAVFTP":
+                case "Invalid camera definition size":
+                case "Incomplete MAVFTP camera definition":
+                case "Definition URI must use MAVFTP, HTTP or HTTPS":
+                case "Too many definition redirects":
+                case "Definition redirect must use HTTP or HTTPS":
+                case "Camera definition redirect would downgrade HTTPS to HTTP":
+                case "Camera definition is too large":
+                case "Not a MAVLink camera definition":
+                case "Camera definition has too many parameters":
+                case "Invalid camera parameter name":
+                case "Custom parameter has no numeric editor":
+                case "Value must be finite":
+                case "Boolean must be 0 or 1":
+                case "Value is not an available option":
+                case "Unsupported parameter type":
+                case "Unexpected parameter type or size":
+                    return UiText.Translate(text);
+            }
+
+            foreach (var prefix in CameraPrefixes)
+                if (text.StartsWith(prefix, StringComparison.Ordinal))
+                    return UiText.Translate(prefix) + text.Substring(prefix.Length);
+
+            const string timeout = ": write timed out";
+            if (text.EndsWith(timeout, StringComparison.Ordinal))
+                return text.Substring(0, text.Length - timeout.Length) + UiText.Translate(timeout);
+            const string rejected = ": Camera rejected setting: ";
+            int index = text.LastIndexOf(rejected, StringComparison.Ordinal);
+            if (index >= 0)
+                return text.Substring(0, index) + UiText.Translate(rejected) + text.Substring(index + rejected.Length);
+            return text;
         }
 
         private void BuildRows()
@@ -251,7 +331,7 @@ namespace MissionPlanner.Controls
                     row.Editor = text;
                     if (!p.ReadOnly)
                     {
-                        row.Apply = new MyButton { Text = "Apply", Location = new Point(535, 2), Size = new Size(68, 27) };
+                        row.Apply = new MyButton { Text = UiText.Translate("Apply"), Location = new Point(535, 2), Size = new Size(68, 27) };
                         row.Apply.Click += (s, e) => Submit(p.Name, text.Text);
                         panel.Controls.Add(row.Apply);
                     }
@@ -321,7 +401,7 @@ namespace MissionPlanner.Controls
             if (updating || loading || closed || session == null) return;
             try
             {
-                if (target.parent.ReadOnly) throw new InvalidOperationException("Link is read-only; changing camera settings is disabled");
+                if (target.parent.ReadOnly) throw new InvalidOperationException(UiText.Translate("Link is read-only; changing camera settings is disabled"));
                 session.SetValue(name, text, DateTime.UtcNow);
                 rows[name].Submitted = true;
             }
@@ -354,7 +434,7 @@ namespace MissionPlanner.Controls
                     UpdateRows();
                 }
             }
-            catch (Exception ex) { status.Text = "Camera settings: " + ex.Message; }
+            catch (Exception ex) { status.Text = UiText.Translate("Camera settings: ") + CameraMessage(ex.Message); }
         }
 
         private void UpdateRows()
@@ -391,7 +471,7 @@ namespace MissionPlanner.Controls
                         var selected = choices.FindIndex(o => Equals(o.Value, value));
                         if (selected < 0)
                         {
-                            choices.Insert(0, new CameraParameter.Option { Label = value == null ? "Waiting for camera" : "Current: " + CameraParameter.Format(value) });
+                            choices.Insert(0, new CameraParameter.Option { Label = value == null ? UiText.Translate("Waiting for camera") : UiText.Translate("Current: ") + CameraParameter.Format(value) });
                             selected = 0;
                         }
                         if (!combo.Items.Cast<CameraParameter.Option>().Select(o => (o.Label, o.Value)).SequenceEqual(choices.Select(o => (o.Label, o.Value))))
@@ -422,14 +502,14 @@ namespace MissionPlanner.Controls
                     }
                     row.Value = value;
                     session.Errors.TryGetValue(p.Name, out var error);
-                    string limits = (p.Minimum != null ? " Min: " + CameraParameter.Format(p.Minimum) : "")
-                        + (p.Maximum != null ? " Max: " + CameraParameter.Format(p.Maximum) : "") + (p.Step != null ? " Step: " + p.Step : "");
-                    row.Detail.Text = error ?? (session.IsPending(p.Name) ? "Applying…" : value == null && !p.WriteOnly ? "Waiting for camera" : p.Name + limits);
+                    string limits = (p.Minimum != null ? UiText.Translate(" Min: ") + CameraParameter.Format(p.Minimum) : "")
+                        + (p.Maximum != null ? UiText.Translate(" Max: ") + CameraParameter.Format(p.Maximum) : "") + (p.Step != null ? UiText.Translate(" Step: ") + p.Step : "");
+                    row.Detail.Text = CameraMessage(error) ?? (session.IsPending(p.Name) ? UiText.Translate("Applying…") : value == null && !p.WriteOnly ? UiText.Translate("Waiting for camera") : p.Name + limits);
                     row.Detail.ForeColor = error == null ? ForeColor : Color.Red;
                 }
                 var readable = session.Definition.Parameters.Values.Where(p => !p.WriteOnly).ToList();
-                status.Text = target.parent.ReadOnly ? "Link is read-only; changing camera settings is disabled"
-                    : session.Status + " — " + readable.Count(p => session.Values.ContainsKey(p.Name)) + "/" + readable.Count + " settings read";
+                status.Text = target.parent.ReadOnly ? UiText.Translate("Link is read-only; changing camera settings is disabled")
+                    : CameraMessage(session.Status) + " — " + readable.Count(p => session.Values.ContainsKey(p.Name)) + "/" + readable.Count + UiText.Translate(" settings read");
             }
             finally { updating = false; }
         }

@@ -131,7 +131,7 @@ namespace MissionPlanner.Utilities
                 return false;
             var uri = new Uri(ForkReleasePage);
             if (uri.Scheme != Uri.UriSchemeHttps)
-                throw new InvalidOperationException("Release page must use HTTPS");
+                throw new InvalidOperationException(UiText.Translate("Release page must use HTTPS"));
             Process.Start(new ProcessStartInfo(uri.AbsoluteUri) { UseShellExecute = true });
             return true;
         }
@@ -238,23 +238,27 @@ namespace MissionPlanner.Utilities
             var releases = GetReleaseVersions();
             var dev = IsDevBuild(local, releases);
 
-            var text = (dev ? "Running development build " : "Running ") + local + ", built " +
-                       BuildDate(local).ToString("d MMM yyyy") + ". ";
+            var date = BuildDate(local).ToString("d MMM yyyy");
+            var text = dev
+                ? UiText.Format($"Running development build {local}, built {date}. ")
+                : UiText.Format($"Running {local}, built {date}. ");
 
             if (releases == null || releases.Count == 0)
-                return text + "Couldn't reach GitHub to compare it with the releases.";
+                return text + UiText.Translate("Couldn't reach GitHub to compare it with the releases.");
 
             var behind = releases.Count(v => v > local);
             if (behind == 0)
-                text += dev ? "Newer than the latest release." : "This is the latest release.";
+                text += dev ? UiText.Translate("Newer than the latest release.") : UiText.Translate("This is the latest release.");
             else
-                text += behind + (behind == 1 ? " release" : " releases") + " behind the latest (" + releases[0] + ").";
+                text += behind == 1
+                    ? UiText.Format($"{behind} release behind the latest ({releases[0]}).")
+                    : UiText.Format($"{behind} releases behind the latest ({releases[0]}).");
 
             if (dev)
             {
                 var devVersion = GetDevVersion();
                 if (devVersion != null && devVersion > local)
-                    text += " A newer development build is available.";
+                    text += UiText.Translate(" A newer development build is available.");
             }
 
             return text;
@@ -461,10 +465,12 @@ namespace MissionPlanner.Utilities
                 var owner = MainV2.instance != null && MainV2.instance.IsHandleCreated && MainV2.instance.Visible
                     ? MainV2.instance
                     : null;
-                using (var dialog = new DownloadDialog(download, "Preparing the update", "Downloading the update",
-                           "Restarting to finish the update", "Restarting to finish the update", "Update failed"))
+                using (var dialog = new DownloadDialog(download,
+                           UiText.Translate("Preparing the update"), UiText.Translate("Downloading the update"),
+                           UiText.Translate("Restarting to finish the update"),
+                           UiText.Translate("Restarting to finish the update"), UiText.Translate("Update failed")))
                 {
-                    dialog.Text = "Update";
+                    dialog.Text = UiText.Translate("Update");
                     if (owner == null)
                         dialog.StartPosition = FormStartPosition.CenterScreen;
                     dialog.ShowDialog(owner);
@@ -557,7 +563,7 @@ namespace MissionPlanner.Utilities
                 });
                 /*
                 if (frmProgressReporter != null)
-                    frmProgressReporter.UpdateProgressAndStatus(-1, "Downloading parts");
+                    frmProgressReporter.UpdateProgressAndStatus(-1, UiText.Translate("Downloading parts"));
 
                 // start download
                 if (baseurl.ToLower().Contains(".zip"))
@@ -633,7 +639,7 @@ namespace MissionPlanner.Utilities
                         if (frmProgressReporter != null && frmProgressReporter.doWorkArgs.CancelRequested)
                         {
                             frmProgressReporter.doWorkArgs.CancelAcknowledged = true;
-                            throw new Exception("User Request");
+                            throw new Exception(UiText.Translate("User Request"));
                         }
 
                         // check is we have already downloaded and matchs hash
@@ -663,7 +669,7 @@ namespace MissionPlanner.Utilities
                             // check the new downloaded file matchs hash
                             if (!MD5File(file + ".new", hash))
                             {
-                                throw new Exception("File downloaded does not match hash: " + file);
+                                throw new Exception(UiText.Format($"File downloaded does not match hash: {file}"));
                             }
                         }
                         else
@@ -842,7 +848,7 @@ namespace MissionPlanner.Utilities
                 if (frmProgressReporter.doWorkArgs.CancelRequested)
                 {
                     frmProgressReporter.doWorkArgs.CancelAcknowledged = true;
-                    throw new Exception("Cancel");
+                    throw new Exception(UiText.Translate("Cancel"));
                 }
 
                 try
@@ -934,7 +940,7 @@ namespace MissionPlanner.Utilities
 
             var progressReporterDialogue = ((IProgressReporterDialogue)sender);
             /*
-            progressReporterDialogue.UpdateProgressAndStatus(-1, "Getting updated parameter documentation");
+            progressReporterDialogue.UpdateProgressAndStatus(-1, UiText.Translate("Getting updated parameter documentation"));
 
             try
             {
@@ -978,7 +984,7 @@ namespace MissionPlanner.Utilities
             catch (Exception ex)
             {
                 log.Info("Write test failed");
-                throw new Exception("Unable to write to the install directory", ex);
+                throw new Exception(UiText.Translate("Unable to write to the install directory"), ex);
             }
             finally
             {

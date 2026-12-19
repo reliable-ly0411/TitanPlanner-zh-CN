@@ -760,7 +760,7 @@ namespace MissionPlanner.GCSViews
             resources.ApplyResources(this.modifyandSetLoiterRad, "modifyandSetLoiterRad");
             this.modifyandSetLoiterRad.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.modifyandSetLoiterRad.Margin = new System.Windows.Forms.Padding(4);
-            this.modifyandSetLoiterRad.ButtonText = "Set Loit Rad";
+            this.modifyandSetLoiterRad.ButtonText = UiText.Translate("Set Loit Rad");
             this.modifyandSetLoiterRad.DecimalPlaces = 0;
             this.modifyandSetLoiterRad.Increment = new decimal(new int[] {
             10,
@@ -833,7 +833,7 @@ namespace MissionPlanner.GCSViews
             resources.ApplyResources(this.modifyandSetAlt, "modifyandSetAlt");
             this.modifyandSetAlt.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.modifyandSetAlt.Margin = new System.Windows.Forms.Padding(4);
-            this.modifyandSetAlt.ButtonText = "Set Alt";
+            this.modifyandSetAlt.ButtonText = UiText.Translate("Set Alt");
             this.modifyandSetAlt.DecimalPlaces = 1;
             this.modifyandSetAlt.Increment = new decimal(new int[] {
             1,
@@ -863,7 +863,7 @@ namespace MissionPlanner.GCSViews
             resources.ApplyResources(this.modifyandSetSpeed, "modifyandSetSpeed");
             this.modifyandSetSpeed.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.modifyandSetSpeed.Margin = new System.Windows.Forms.Padding(4);
-            this.modifyandSetSpeed.ButtonText = "Set Speed";
+            this.modifyandSetSpeed.ButtonText = UiText.Translate("Set Speed");
             this.modifyandSetSpeed.DecimalPlaces = 1;
             this.modifyandSetSpeed.Increment = new decimal(new int[] {
             1,
@@ -1242,7 +1242,7 @@ namespace MissionPlanner.GCSViews
         "",
         "",
         ""};
-            this.Gvspeed.CapText = "VSI";
+            this.Gvspeed.CapText = UiText.Translate("VSI");
             this.Gvspeed.Center = new System.Drawing.Point(75, 75);
             this.Gvspeed.DataBindings.Add(new System.Windows.Forms.Binding("Value0", this.bindingSourceGaugesTab, "verticalspeed", true));
             this.Gvspeed.MaxValue = 10F;
@@ -1398,7 +1398,7 @@ namespace MissionPlanner.GCSViews
         "",
         "",
         ""};
-            this.Galt.CapText = "Alt";
+            this.Galt.CapText = UiText.Translate("Alt");
             this.Galt.Center = new System.Drawing.Point(75, 75);
             this.Galt.DataBindings.Add(new System.Windows.Forms.Binding("Value0", this.bindingSourceGaugesTab, "altd100", true));
             this.Galt.DataBindings.Add(new System.Windows.Forms.Binding("Value1", this.bindingSourceGaugesTab, "altd1000", true));
@@ -1542,7 +1542,7 @@ namespace MissionPlanner.GCSViews
         "",
         "",
         ""};
-            this.Gspeed.CapText = "Speed";
+            this.Gspeed.CapText = UiText.Translate("Speed");
             this.Gspeed.Center = new System.Drawing.Point(75, 75);
             this.Gspeed.DataBindings.Add(new System.Windows.Forms.Binding("Value0", this.bindingSourceGaugesTab, "airspeed", true));
             this.Gspeed.DataBindings.Add(new System.Windows.Forms.Binding("Value1", this.bindingSourceGaugesTab, "groundspeed", true));

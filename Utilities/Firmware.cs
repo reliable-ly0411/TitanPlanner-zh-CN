@@ -202,7 +202,7 @@ namespace MissionPlanner.Utilities
                     var dnsinfo = Dns.GetHostAddresses(new Uri(url).DnsSafeHost);
 
                     if (dnsinfo.Length == 0)
-                        throw new Exception("Failed to resolve dns");
+                        throw new Exception(UiText.Translate("Failed to resolve dns"));
 
                     XmlSerializer xms = new XmlSerializer(typeof(optionsObject), new Type[] { typeof(software) });
 
@@ -603,7 +603,7 @@ namespace MissionPlanner.Utilities
         /// <param name="filename"></param>
         public bool UploadPX4(string filename, BoardDetect.boards board)
         {
-            updateProgress(-1, "Reading Hex File");
+            updateProgress(-1, UiText.Translate("Reading Hex File"));
             px4uploader.Firmware fw;
             try
             {
@@ -619,7 +619,7 @@ namespace MissionPlanner.Utilities
 
             DateTime DEADLINE = DateTime.Now.AddSeconds(30);
 
-            updateProgress(-1, "Scanning comports");
+            updateProgress(-1, UiText.Translate("Scanning comports"));
 
             while (DateTime.Now < DEADLINE)
             {
@@ -664,7 +664,7 @@ namespace MissionPlanner.Utilities
                             return;
                         }
 
-                        updateProgress(-1, port + " Identify");
+                        updateProgress(-1, UiText.Format($"{port} Identify"));
                         log.InfoFormat(
                             "Found board type {0} brdrev {1} blrev {2} fwmax {3} chip {5:X} chipdes {6} on {4} extmax {7}",
                             up.board_type,
@@ -700,7 +700,7 @@ namespace MissionPlanner.Utilities
 
                 if (foundboard)
                 {
-                    updateProgress(-1, "Connecting");
+                    updateProgress(-1, UiText.Translate("Connecting"));
 
                     // test if pausing here stops - System.TimeoutException: The write timed out.
                     System.Threading.Thread.Sleep(500);
@@ -736,13 +736,13 @@ namespace MissionPlanner.Utilities
 
                     try
                     {
-                        updateProgress(0, "Upload");
+                        updateProgress(0, UiText.Translate("Upload"));
                         uploader.upload(fw);
-                        updateProgress(100, "Upload Done");
+                        updateProgress(100, UiText.Translate("Upload Done"));
                     }
                     catch (Exception ex)
                     {
-                        updateProgress(0, "ERROR: " + ex.Message);
+                        updateProgress(0, UiText.Format($"ERROR: {ex.Message}"));
                         log.Info(ex);
                         Console.WriteLine(ex.ToString());
                         result = false;
@@ -758,7 +758,7 @@ namespace MissionPlanner.Utilities
                 }
             }
 
-            updateProgress(0, "ERROR: No Response from board");
+            updateProgress(0, UiText.Translate("ERROR: No Response from board"));
             return false;
         }
 
@@ -813,7 +813,7 @@ namespace MissionPlanner.Utilities
             {
                 try
                 {
-                    updateProgress(-1, "Look for HeartBeat");
+                    updateProgress(-1, UiText.Translate("Look for HeartBeat"));
                     var task = Task.Run(() =>
                     {
                         // check if we are seeing heartbeats
@@ -828,12 +828,12 @@ namespace MissionPlanner.Utilities
                         else
                         {
                             MainV2.comPort.BaseStream.Close();
-                            throw new Exception("No HeartBeat found");
+                            throw new Exception(UiText.Translate("No HeartBeat found"));
                         }
                     });
                     if (task.Wait(TimeSpan.FromSeconds(3)))
                     {
-                        updateProgress(-1, "Reboot to Bootloader");
+                        updateProgress(-1, UiText.Translate("Reboot to Bootloader"));
                     }
                     else
                     {
@@ -855,7 +855,7 @@ namespace MissionPlanner.Utilities
         public bool UploadVRBRAIN(string filename, BoardDetect.boards board)
         {
             px4uploader.Uploader up;
-            updateProgress(0, "Reading Hex File");
+            updateProgress(0, UiText.Translate("Reading Hex File"));
             px4uploader.Firmware fw;
             try
             {
@@ -899,7 +899,7 @@ namespace MissionPlanner.Utilities
 
             DateTime DEADLINE = DateTime.Now.AddSeconds(30);
 
-            updateProgress(0, "Scanning comports");
+            updateProgress(0, UiText.Translate("Scanning comports"));
 
             while (DateTime.Now < DEADLINE)
             {
@@ -909,7 +909,7 @@ namespace MissionPlanner.Utilities
                 {
                     log.Info(DateTime.Now.Millisecond + " Trying Port " + port);
 
-                    updateProgress(-1, "Connecting");
+                    updateProgress(-1, UiText.Translate("Connecting"));
 
                     try
                     {
@@ -925,7 +925,7 @@ namespace MissionPlanner.Utilities
                     try
                     {
                         up.identify();
-                        updateProgress(-1, "Identify");
+                        updateProgress(-1, UiText.Translate("Identify"));
                         log.InfoFormat("Found board type {0} brdrev {1} blrev {2} fwmax {3} chip {5:X} chipdes {6} on {4}", up.board_type,
                         up.board_rev, up.bl_rev, up.fw_maxsize, port, up.chip, up.chip_desc);
                     }
@@ -956,13 +956,13 @@ namespace MissionPlanner.Utilities
                         up.ProgressEvent += new px4uploader.Uploader.ProgressEventHandler(up_ProgressEvent);
                         up.LogEvent += new px4uploader.Uploader.LogEventHandler(up_LogEvent);
 
-                        updateProgress(0, "Upload");
+                        updateProgress(0, UiText.Translate("Upload"));
                         up.upload(fw);
-                        updateProgress(100, "Upload Done");
+                        updateProgress(100, UiText.Translate("Upload Done"));
                     }
                     catch (Exception ex)
                     {
-                        updateProgress(0, "ERROR: " + ex.Message);
+                        updateProgress(0, UiText.Format($"ERROR: {ex.Message}"));
                         log.Info(ex);
                         Console.WriteLine(ex.ToString());
                         return false;
@@ -991,7 +991,7 @@ namespace MissionPlanner.Utilities
                 }
             }
 
-            updateProgress(0, "ERROR: No Response from board");
+            updateProgress(0, UiText.Translate("ERROR: No Response from board"));
             return false;
         }
 
@@ -1005,7 +1005,7 @@ namespace MissionPlanner.Utilities
             Ping ping = new Ping();
             PingReply pingReply = pingParrotVehicle(ping);
 
-            updateProgress(0, "Trying to connect to " + vehicleName);
+            updateProgress(0, UiText.Format($"Trying to connect to {vehicleName}"));
 
             if (pingReply == null || pingReply.Status != IPStatus.Success)
             {
@@ -1076,9 +1076,9 @@ namespace MissionPlanner.Utilities
                     {
                         using (FileStream stream = File.OpenRead(filename))
                         {
-                            updateProgress(10, "Uploading software...");
+                            updateProgress(10, UiText.Translate("Uploading software..."));
                             service.Push(stream, "/data/ftp/internal_000/APM/" + (board == BoardDetect.boards.disco ? "apm-plane-disco" : "arducopter"), 777, DateTime.Now, CancellationToken.None);
-                            updateProgress(50, "Software uploaded");
+                            updateProgress(50, UiText.Translate("Software uploaded"));
                         }
 
                         if (board != BoardDetect.boards.disco)
@@ -1086,7 +1086,7 @@ namespace MissionPlanner.Utilities
                             using (MemoryStream stream = new MemoryStream())
                             using (StreamReader sr = new StreamReader(stream))
                             {
-                                updateProgress(60, "Looking for need to update init scripts...");
+                                updateProgress(60, UiText.Translate("Looking for need to update init scripts..."));
                                 service.Pull("/etc/init.d/rcS_mode_default", stream, CancellationToken.None);
 
                                 bool initChanged = false;
@@ -1184,7 +1184,7 @@ namespace MissionPlanner.Utilities
 
                                 if (startAPStat.FileMode == 0 || startAPStat.Time.CompareTo(startAPDate) < 0)
                                 {
-                                    updateProgress(70, "Uploading ArduPilot startup script...");
+                                    updateProgress(70, UiText.Translate("Uploading ArduPilot startup script..."));
                                     using (MemoryStream startScriptStream = new MemoryStream(sr.CurrentEncoding.GetBytes(startAPText)))
                                     {
                                         service.Push(startScriptStream, "/data/ftp/internal_000/APM/start_ardupilot.sh", 777, startAPDate, CancellationToken.None);
@@ -1208,7 +1208,7 @@ namespace MissionPlanner.Utilities
                                         // only backup init file if a backup doesn't exist
                                         adbClient.ExecuteRemoteCommand("mv -n /etc/init.d/rcS_mode_default /etc/init.d/rcS_mode_default.backup", device, consoleOut);
 
-                                        updateProgress(80, "Writing modified init script");
+                                        updateProgress(80, UiText.Translate("Writing modified init script"));
                                         stream.SetLength(0);
 
                                         using (StreamWriter sw = new StreamWriter(stream, sr.CurrentEncoding))
@@ -1224,25 +1224,25 @@ namespace MissionPlanner.Utilities
                                         }
                                     }
                                 }
-                                updateProgress(90, "Scripts updated");
+                                updateProgress(90, UiText.Translate("Scripts updated"));
                             }
                         }
                     }
                 }
                 finally
                 {
-                    updateProgress(100, "Rebooting...");
+                    updateProgress(100, UiText.Translate("Rebooting..."));
                     adbClient.ExecuteRemoteCommand("reboot.sh", device, consoleOut);
                 }
 
                 CustomMessageBox.Show(UiText.Translate("Firmware installed!"));
-                updateProgress(-1, "Firmware installed");
+                updateProgress(-1, UiText.Translate("Firmware installed"));
             }
             catch (Exception e)
             {
                 log.Error(e);
                 Console.WriteLine("An error occurred: " + e.ToString());
-                updateProgress(-1, "ERROR: " + e.Message);
+                updateProgress(-1, UiText.Format($"ERROR: {e.Message}"));
                 return false;
             }
             finally
@@ -1420,7 +1420,7 @@ namespace MissionPlanner.Utilities
                     {
                         if (port.IsOpen)
                             port.Close();
-                        throw new Exception("Upload failed. Lost sync. Try Arduino!!");
+                        throw new Exception(UiText.Translate("Upload failed. Lost sync. Try Arduino!!"));
                     }
 
                     port.Progress -= updateProgress;
@@ -1562,7 +1562,7 @@ namespace MissionPlanner.Utilities
                     if (checksumact != checksum)
                     {
                         CustomMessageBox.Show(UiText.Translate("The hex file loaded is invalid, please try again."));
-                        throw new Exception("Checksum Failed - Invalid Hex");
+                        throw new Exception(UiText.Translate("Checksum Failed - Invalid Hex"));
                     }
                 }
                 //Regex regex = new Regex(@"^:(..)(....)(..)(.*)(..)$"); // length - address - option - data - checksum
@@ -1571,7 +1571,7 @@ namespace MissionPlanner.Utilities
             if (!hitend)
             {
                 CustomMessageBox.Show(UiText.Translate("The hex file did no contain an end flag. aborting"));
-                throw new Exception("No end flag in file");
+                throw new Exception(UiText.Translate("No end flag in file"));
             }
 
             Array.Resize<byte>(ref FLASH, total);

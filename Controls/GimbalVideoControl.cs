@@ -150,10 +150,10 @@ namespace MissionPlanner.Controls
                 // Check success
                 if (!GStreamer.GstLaunchExists)
                 {
-                    var message = "GStreamer was not found after installation. Please install it manually.";
+                    var message = UiText.Translate("GStreamer was not found after installation. Please install it manually.");
                     if (GStreamer.NativeMethods.Backend == GStreamer.NativeMethods.BackendEnum.Windows)
                     {
-                        message += "\n\nFor Windows, install the MinGW version from https://gstreamer.freedesktop.org/download/#windows";
+                        message += UiText.Translate("\n\nFor Windows, install the MinGW version from https://gstreamer.freedesktop.org/download/#windows");
                     }
                     CustomMessageBox.Show(
                         message,

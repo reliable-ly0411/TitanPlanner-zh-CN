@@ -1,4 +1,5 @@
-﻿using System;
+﻿using UiText = MissionPlanner.Utilities.UiText;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -206,7 +207,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             TXT_terminal.ReadOnly = false;
             TXT_terminal.Clear();
-            addText("Starting REPL\n");
+            addText(UiText.Translate("Starting REPL\n"));
             BUT_disconnect.Enabled = true;
             try
             {

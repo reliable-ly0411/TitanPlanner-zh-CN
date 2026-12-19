@@ -321,17 +321,17 @@ namespace MissionPlanner.Utilities
             if (!(p.BoxLengthM >= MinBoxLengthM))
             {
                 p.BoxLengthM = MinBoxLengthM;
-                layout.Warnings.Add($"Box length raised to {MinBoxLengthM:0} m");
+                layout.Warnings.Add(UiText.Format($"Box length raised to {MinBoxLengthM:0} m"));
             }
 
             if (!(p.BoxWidthM >= MinBoxWidthM))
             {
                 p.BoxWidthM = MinBoxWidthM;
-                layout.Warnings.Add($"Box width raised to {MinBoxWidthM:0} m");
+                layout.Warnings.Add(UiText.Format($"Box width raised to {MinBoxWidthM:0} m"));
             }
 
-            p.PreApproachDeg = ClampAngle(p.PreApproachDeg, "Pre-approach angle", layout.Warnings);
-            p.FinalApproachDeg = ClampAngle(p.FinalApproachDeg, "Final approach angle", layout.Warnings);
+            p.PreApproachDeg = ClampAngle(p.PreApproachDeg, UiText.Translate("Pre-approach angle"), layout.Warnings);
+            p.FinalApproachDeg = ClampAngle(p.FinalApproachDeg, UiText.Translate("Final approach angle"), layout.Warnings);
 
             if (!(p.LoiterTimeS >= 0))
                 p.LoiterTimeS = 0;
@@ -339,7 +339,7 @@ namespace MissionPlanner.Utilities
             if (!(p.DownwindOffsetM >= p.LoiterRadiusM))
             {
                 p.DownwindOffsetM = p.LoiterRadiusM;
-                layout.Warnings.Add($"Downwind offset raised to the loiter radius ({p.LoiterRadiusM:0} m)");
+                layout.Warnings.Add(UiText.Format($"Downwind offset raised to the loiter radius ({p.LoiterRadiusM:0} m)"));
             }
 
             double half = p.BoxLengthM / 2;
@@ -348,7 +348,7 @@ namespace MissionPlanner.Utilities
             if (!(p.HoldAltM >= zoneAlt + MinDescentM))
             {
                 p.HoldAltM = Math.Ceiling(zoneAlt + MinDescentM);
-                layout.Warnings.Add($"Hold altitude raised to {p.HoldAltM:0} m, above the landing zone start");
+                layout.Warnings.Add(UiText.Format($"Hold altitude raised to {p.HoldAltM:0} m, above the landing zone start"));
             }
 
             double descent = p.HoldAltM - zoneAlt;
@@ -382,10 +382,10 @@ namespace MissionPlanner.Utilities
 
             if (layout.PreApproachSteep)
                 layout.Advisories.Add(
-                    $"Pre-approach angle is steeper than {SteepPreApproachDeg:0.#} deg ({p.PreApproachDeg:0.0} deg)");
+                    UiText.Format($"Pre-approach angle is steeper than {SteepPreApproachDeg:0.#} deg ({p.PreApproachDeg:0.0} deg)"));
             if (layout.FinalApproachSteep)
                 layout.Advisories.Add(
-                    $"Final approach angle is steeper than {SteepFinalApproachDeg:0.#} deg ({p.FinalApproachDeg:0.0} deg)");
+                    UiText.Format($"Final approach angle is steeper than {SteepFinalApproachDeg:0.#} deg ({p.FinalApproachDeg:0.0} deg)"));
 
             double w = p.BoxWidthM / 2;
             layout.BoxCorners[0] = At(-half, -w, p.LandAltM);
@@ -413,7 +413,7 @@ namespace MissionPlanner.Utilities
             if (deg >= MinAngleDeg && deg <= MaxAngleDeg)
                 return deg;
             double clamped = deg > MaxAngleDeg ? MaxAngleDeg : MinAngleDeg;
-            warnings.Add($"{name} limited to {clamped:0.#} deg");
+            warnings.Add(UiText.Format($"{name} limited to {clamped:0.#} deg"));
             return clamped;
         }
 

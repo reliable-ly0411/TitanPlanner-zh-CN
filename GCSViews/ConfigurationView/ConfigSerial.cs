@@ -89,7 +89,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                 prd.doWorkArgs.CancelRequestChanged += (o, args) =>
                 {
-                    prd.doWorkArgs.ErrorMessage = "User Cancel";
+                    prd.doWorkArgs.ErrorMessage = UiText.Translate("User Cancel");
                     cancel.Cancel();
                     _mavftp.kCmdResetSessions();
                 };
@@ -206,7 +206,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     }
                     if (ctsValue == 2)
                     {
-                        uartName = uartName + " (RTS/CTS Auto)";
+                        uartName = uartName + UiText.Translate(" (RTS/CTS Auto)");
                     }
                 }
                 //Port Name Label

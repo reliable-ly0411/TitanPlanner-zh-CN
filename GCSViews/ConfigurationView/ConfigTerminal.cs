@@ -103,7 +103,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             {
                 Console.WriteLine(ex.ToString());
                 if (!threadrun) return;
-                TXT_terminal.AppendText("Error reading com port\r\n");
+                TXT_terminal.AppendText(UiText.Translate("Error reading com port\r\n"));
             }
         }
 
@@ -275,7 +275,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 {
                     comPort.Write(new byte[] { (byte)e.KeyChar }, 0, 1);
                 }
-                catch { MessageBox.Show("Error writing to com port"); }
+                catch { MessageBox.Show(UiText.Translate("Error writing to com port")); }
             }
             e.Handled = true;*/
         }
@@ -381,7 +381,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                 if (px4)
                 {
-                    TXT_terminal.AppendText("Rebooting " + MainV2.comPortName + " at " + comPort.BaudRate + "\n");
+                    TXT_terminal.AppendText(UiText.Format($"Rebooting {MainV2.comPortName} at {comPort.BaudRate}\n"));
                     // keep it local
                     using (var mine = new MAVLinkInterface())
                     {
@@ -397,7 +397,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         if (buffer.Length > 0)
                         {
                             log.Info("got packet - sending reboot via mavlink");
-                            TXT_terminal.AppendText("Via Mavlink\n");
+                            TXT_terminal.AppendText(UiText.Translate("Via Mavlink\n"));
                             mine.doReboot(false, false);
                             try
                             {
@@ -410,7 +410,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         else
                         {
                             log.Info("no packet - sending reboot via console");
-                            TXT_terminal.AppendText("Via Console\n");
+                            TXT_terminal.AppendText(UiText.Translate("Via Console\n"));
                             try
                             {
                                 mine.BaseStream.Write("reboot\r");
@@ -429,7 +429,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         }
                     }
 
-                    TXT_terminal.AppendText("Waiting for reboot\n");
+                    TXT_terminal.AppendText(UiText.Translate("Waiting for reboot\n"));
 
                     // wait 7 seconds for px4 reboot
                     log.Info("waiting for reboot");
@@ -479,7 +479,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             catch (Exception ex)
             {
                 log.Error(ex);
-                TXT_terminal.AppendText("Cant open serial port\r\n");
+                TXT_terminal.AppendText(UiText.Translate("Cant open serial port\r\n"));
                 return;
             }
         }
@@ -609,7 +609,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             if (IsDisposed || Disposing)
                 return;
 
-            TXT_terminal.AppendText("Opened com port\r\n");
+            TXT_terminal.AppendText(UiText.Translate("Opened com port\r\n"));
             inputStartPos = TXT_terminal.SelectionStart;
 
 

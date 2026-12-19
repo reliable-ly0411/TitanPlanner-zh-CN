@@ -28,7 +28,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             // the Test column, after Equidistant
             tableLayoutPanel1.ColumnCount = TestColumn + 1;
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle());
-            tableLayoutPanel1.Controls.Add(new Label { Text = "Test", AutoSize = true }, TestColumn, 0);
+            tableLayoutPanel1.Controls.Add(new Label { Text = UiText.Translate("Test"), AutoSize = true }, TestColumn, 0);
 
             // the output is set back after the page is gone
             Disposed += (sender, e) => _ = StopTest();
@@ -300,7 +300,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             {
                 var button = new MyButton()
                 {
-                    Text = mode.ToString(),
+                    Text = UiText.Translate(mode.ToString()),
                     Width = 46,
                     Height = controlHeight - 2,
                     Margin = new System.Windows.Forms.Padding(1, 0, 1, 0)
@@ -600,7 +600,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             foreach (var button in row.Buttons)
             {
                 button.Value.Enabled = enabled;
-                button.Value.Text = testing && _testMode == button.Key ? "Stop" : button.Key.ToString();
+                button.Value.Text = testing && _testMode == button.Key ? UiText.Translate("Stop") : UiText.Translate(button.Key.ToString());
             }
             // its function stays as it was set while the output is borrowed
             row.Function.Enabled = !testing && Param.ContainsKey($"SERVO{row.Servo}_FUNCTION");
@@ -626,7 +626,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (MainV2.comPort.MAV.cs.armed)
             {
-                CustomMessageBox.Show("Disarm the vehicle to test its outputs.", "Servo Output");
+                CustomMessageBox.Show(UiText.Translate("Disarm the vehicle to test its outputs."), UiText.Translate("Servo Output"));
                 return;
             }
 
@@ -654,7 +654,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 await SetBack(sysid, compid);
                 _testRow = null;
                 UpdateTestButtons();
-                CustomMessageBox.Show("Output test failed: " + ex.Message, Strings.ERROR);
+                CustomMessageBox.Show(UiText.Translate("Output test failed: ") + ex.Message, Strings.ERROR);
                 return;
             }
             finally
@@ -705,7 +705,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         bool accepted = await MainV2.comPort.doCommandAsync(sysid, compid, MAVLink.MAV_CMD.DO_SET_SERVO,
                             row.Servo, pwm, 0, 0, 0, 0, 0, first).ConfigureAwait(true);
                         if (first && !accepted)
-                            throw new Exception($"the autopilot refused to drive Servo {row.Servo}");
+                            throw new Exception(UiText.Format($"the autopilot refused to drive Servo {row.Servo}"));
                         first = false;
                         sent = pwm;
                         sentAt = DateTime.Now;
@@ -721,7 +721,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             catch (Exception ex)
             {
                 if (!token.IsCancellationRequested && !IsDisposed)
-                    BeginInvoke((Action)(() => CustomMessageBox.Show("Output test failed: " + ex.Message, Strings.ERROR)));
+                    BeginInvoke((Action)(() => CustomMessageBox.Show(UiText.Translate("Output test failed: ") + ex.Message, Strings.ERROR)));
             }
 
             // stopped from here (armed, link lost, refused): set the output back
@@ -806,8 +806,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             catch
             {
                 CustomMessageBox.Show(
-                    $"Couldn't set {name} back after the output test. The output has no function, so it won't move " +
-                    "in flight: reconnect and open Servo Output to set it back.", Strings.ERROR);
+                    UiText.Format($"Couldn't set {name} back after the output test. The output has no function, so it won't move in flight: reconnect and open Servo Output to set it back."), Strings.ERROR);
             }
         }
 
@@ -875,7 +874,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             var name = $"SERVO{servo}_FUNCTION";
             if (!await MainV2.comPort.setParamAsync(sysid, compid, name, function).ConfigureAwait(true))
-                throw new Exception($"{name} is not on the vehicle");
+                throw new Exception(UiText.Format($"{name} is not on the vehicle"));
         }
 
         private static void ApplyEquidistantRange(string servo, NumericUpDown trim, NumericUpDown min, NumericUpDown max,

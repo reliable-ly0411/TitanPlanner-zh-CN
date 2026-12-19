@@ -865,7 +865,7 @@ namespace MissionPlanner
         {
             using (var fd = new OpenFileDialog())
             {
-                fd.Filter = "Shape file|*.shp";
+                fd.Filter = UiText.Translate("Shape file") + "|*.shp";
                 var result = fd.ShowDialog();
                 var file = fd.FileName;
 
@@ -1170,7 +1170,7 @@ namespace MissionPlanner
         {
             
             OpenFileDialog openFileDialog1 = new OpenFileDialog();
-            openFileDialog1.Filter = "Log Files|*.log;*.bin;*.BIN;*.LOG";
+            openFileDialog1.Filter = UiText.Translate("Log Files") + "|*.log;*.bin;*.BIN;*.LOG";
             openFileDialog1.FilterIndex = 2;
             openFileDialog1.Multiselect = true;
             openFileDialog1.InitialDirectory =  Settings.Instance.LogDir;
@@ -1452,7 +1452,7 @@ namespace MissionPlanner
             CustomMessageBox.Show(UiText.Translate("This is beta, please confirm the output file"));
             using (OpenFileDialog ofd = new OpenFileDialog())
             {
-                ofd.Filter = "tlog or bin/log|*.tlog;*.bin;*.log";
+                ofd.Filter = UiText.Translate("tlog or bin/log") + "|*.tlog;*.bin;*.log";
 
                 if (ofd.ShowDialog() == DialogResult.OK)
                 {

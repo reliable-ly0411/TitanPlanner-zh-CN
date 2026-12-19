@@ -755,7 +755,7 @@ namespace MissionPlanner.Controls
             _listing = true;
             var listing = ++_listingNumber;
             ClearFormats();
-            ShowDevicesPlaceholder("Listing capture devices…");
+            ShowDevicesPlaceholder(UiText.Translate("Listing capture devices…"));
             ShowPlaceholder(cmbFormat, "");
             cmbDevice.Enabled = btnRefreshDevices.Enabled = false;
 
@@ -775,8 +775,8 @@ namespace MissionPlanner.Controls
                 if (result.Names == null || result.Names.Count == 0)
                 {
                     ShowDevicesPlaceholder(result.Names == null
-                        ? "The capture devices couldn't be listed"
-                        : "No capture devices found");
+                        ? UiText.Translate("The capture devices couldn't be listed")
+                        : UiText.Translate("No capture devices found"));
                     return;
                 }
 
@@ -816,7 +816,7 @@ namespace MissionPlanner.Controls
             {
                 if (formats.Count == 0)
                 {
-                    ShowPlaceholder(cmbFormat, "No formats: the device couldn't be opened");
+                    ShowPlaceholder(cmbFormat, UiText.Translate("No formats: the device couldn't be opened"));
                     return;
                 }
 
@@ -827,7 +827,7 @@ namespace MissionPlanner.Controls
                 return;
             }
 
-            ShowPlaceholder(cmbFormat, "Reading formats…");
+            ShowPlaceholder(cmbFormat, UiText.Translate("Reading formats…"));
 
             // one read at a time; when it ends it shows the device chosen by then
             if (_readingFormats)

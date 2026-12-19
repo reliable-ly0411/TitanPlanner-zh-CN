@@ -610,6 +610,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             ["Load a survey grid"] = "打开测绘网格",
             ["Save the survey grid"] = "保存测绘网格",
             ["Go to a line"] = "跳转到指定行",
+            ["Cancel dynamic waypoint placement"] = "取消动态布点",
+            ["Open the Long Range Hooligans dashboard"] = "打开 Long Range Hooligans 仪表板",
+            ["Open the joystick setup"] = "打开游戏杆设置",
         };
 
         private static string ShortcutHelpText(string source, bool enhancedChinese, string separator)

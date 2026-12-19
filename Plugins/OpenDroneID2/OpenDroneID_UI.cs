@@ -107,7 +107,7 @@ namespace MissionPlanner.Controls
             }
             else if (_host.comPort.sysidcurrent != _mySYS && _host.comPort.sysidcurrent > 0)
             {
-                addStatusMessage("Sub. to ODID ARM_STATUS for SysId: " + _host.comPort.sysidcurrent);
+                addStatusMessage(UiText.Format($"Sub. to ODID ARM_STATUS for SysId: {_host.comPort.sysidcurrent}"));
                 
                 _host.comPort.SubscribeToPacketType(MAVLink.MAVLINK_MSG_ID.OPEN_DRONE_ID_ARM_STATUS, handleODIDArmMSg2, _host.comPort.sysidcurrent, (byte) MAVLink.MAV_COMPONENT.MAV_COMP_ID_ODID_TXRX_1);
                 _host.comPort.SubscribeToPacketType(MAVLink.MAVLINK_MSG_ID.OPEN_DRONE_ID_ARM_STATUS, handleODIDArmMSg2, _host.comPort.sysidcurrent, (byte)MAVLink.MAV_COMPONENT.MAV_COMP_ID_ODID_TXRX_2);
@@ -138,10 +138,10 @@ namespace MissionPlanner.Controls
                 {
                     if (odid_arm_status.status != 0) {
                         string s = System.Text.Encoding.ASCII.GetString(odid_arm_status.error);
-                        addStatusMessage("Arm Error: " + s.Substring(0, s.IndexOf((char)0)));
+                        addStatusMessage(UiText.Translate("Arm Error: ") + s.Substring(0, s.IndexOf((char)0)));
                     }
                     else
-                        addStatusMessage("Arm Stats: Ready");
+                        addStatusMessage(UiText.Translate("Arm Stats: Ready"));
                     _last_odid_error_agg = _this_agg;
                 }
             }
@@ -150,7 +150,7 @@ namespace MissionPlanner.Controls
                 try
                 {
                     Console.WriteLine("[DRONE_ID] Detected and Starting on System ID: " + _host.comPort.MAV.sysid);
-                    addStatusMessage("Detected and Starting on System ID: " + _host.comPort.MAV.sysid);
+                    addStatusMessage(UiText.Format($"Detected and Starting on System ID: {_host.comPort.MAV.sysid}"));
 
                     last_odid_msg.Start();
                     if (dev_mode_rm == false)
@@ -165,7 +165,7 @@ namespace MissionPlanner.Controls
                     }));
                     host_map_status.Visible = true;
 
-                    addStatusMessage("Double Click Primary status indicator to declare Emergency over ODID.");
+                    addStatusMessage(UiText.Translate("Double Click Primary status indicator to declare Emergency over ODID."));
 
                 }
                 catch
@@ -208,9 +208,9 @@ namespace MissionPlanner.Controls
 
 
             if (_odid_arm_msg == false)
-                TXT_RID_Status_Msg.Text = "Timeout.";
+                TXT_RID_Status_Msg.Text = UiText.Translate("Timeout.");
             else
-                TXT_RID_Status_Msg.Text = ((odid_arm_status.status == 0) ? "Ready" : System.Text.Encoding.UTF8.GetString(odid_arm_status.error));
+                TXT_RID_Status_Msg.Text = ((odid_arm_status.status == 0) ? UiText.Translate("Ready") : System.Text.Encoding.UTF8.GetString(odid_arm_status.error));
                         
         }
 
@@ -219,7 +219,7 @@ namespace MissionPlanner.Controls
             Console.WriteLine("ODID - Pilot Declared an ODID Emergency");
             TXT_self_id_TXT.Text = "Pilot Emergency Status Declared";
             CMB_self_id_type.SelectedIndex = (int)MAVLink.MAV_ODID_DESC_TYPE.EMERGENCY;
-            addStatusMessage("Pilot Emergency Status");
+            addStatusMessage(UiText.Translate("Pilot Emergency Status"));
         }
 
         private void checkODID_OK()
@@ -236,17 +236,17 @@ namespace MissionPlanner.Controls
 
             if (_gcs_gps == false)
             {
-                msg = "GCS GPS Invalid";
+                msg = UiText.Translate("GCS GPS Invalid");
 
             }
             else if (_odid_arm_msg == false)
             {
-                msg = "Remote ID Msg Timeout";
+                msg = UiText.Translate("Remote ID Msg Timeout");
 
             }
             else if (_odid_arm_status == false)
             {
-                msg = "Remote ID ARM Error";
+                msg = UiText.Translate("Remote ID ARM Error");
 
             }            
             else
@@ -354,12 +354,13 @@ namespace MissionPlanner.Controls
         {
             // Note: this function is for development only and should be removed for production enviroments. 
 
-            if (CustomMessageBox.Show("Are you sure you want to disable outgoing Remote ID?", "RID Developer Mode?", CustomMessageBox.MessageBoxButtons.YesNo) == CustomMessageBox.DialogResult.No)
+            if (CustomMessageBox.Show(UiText.Translate("Are you sure you want to disable outgoing Remote ID?"),
+                    UiText.Translate("RID Developer Mode?"), CustomMessageBox.MessageBoxButtons.YesNo) == CustomMessageBox.DialogResult.No)
             {
                 return;
             }
             Console.WriteLine("----------------- REMOTE ID Outgoing Messages have been disabled ------------------------------------");
-            addStatusMessage("REMOTE ID outgoing messages have been DIABLED");
+            addStatusMessage(UiText.Translate("REMOTE ID outgoing messages have been DIABLED"));
             dev_mode_rm = true;
             myDID.Stop();
             threadrun = false;

@@ -148,9 +148,7 @@
   <data name="CHK_resetapmonconnect.Text" xml:space="preserve">
     <value>USB 连接时复位（切换 DTR）</value>
   </data>
-  <data name="CHK_mavdebug.Text" xml:space="preserve">
-    <value>Mavlink信息调试</value>
-  </data>
+  <data name="CHK_mavdebug.Text" xml:space="preserve"><value>调试 MAVLink 消息</value></data>
   <data name="label107.Size" type="System.Drawing.Size, System.Drawing">
     <value>34, 12</value>
   </data>
@@ -169,9 +167,7 @@
   <data name="label101.Text" xml:space="preserve">
     <value>遥测速率</value>
   </data>
-  <data name="label99.Text" xml:space="preserve">
-    <value>注意：配置选项卡不会显示这些单位，因为它们都是原始数据。</value>
-  </data>
+  <data name="label99.Text" xml:space="preserve"><value>配置页显示原始数值，不使用这里设置的单位。</value></data>
   <data name="label98.Text" xml:space="preserve">
     <value>速度单位</value>
   </data>
@@ -202,15 +198,11 @@
   <data name="CHK_speechcustom.Size" type="System.Drawing.Size, System.Drawing">
     <value>72, 16</value>
   </data>
-  <data name="CHK_speechcustom.Text" xml:space="preserve">
-    <value>30秒间隔</value>
-  </data>
+  <data name="CHK_speechcustom.Text" xml:space="preserve"><value>每 30 秒播报自定义消息</value></data>
   <data name="CHK_speechmode.Size" type="System.Drawing.Size, System.Drawing">
     <value>48, 16</value>
   </data>
-  <data name="CHK_speechmode.Text" xml:space="preserve">
-    <value>模式</value>
-  </data>
+  <data name="CHK_speechmode.Text" xml:space="preserve"><value>模式变化</value></data>
   <data name="CHK_speechwaypoint.Size" type="System.Drawing.Size, System.Drawing">
     <value>48, 16</value>
   </data>
@@ -271,9 +263,7 @@
   <data name="CHK_beta.Size" type="System.Drawing.Size, System.Drawing">
     <value>84, 16</value>
   </data>
-  <data name="CHK_beta.Text" xml:space="preserve">
-    <value>测试版更新</value>
-  </data>
+  <data name="CHK_beta.Text" xml:space="preserve"><value>开发版更新</value></data>
   <data name="CHK_Password.Size" type="System.Drawing.Size, System.Drawing">
     <value>96, 16</value>
   </data>

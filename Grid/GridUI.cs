@@ -919,7 +919,7 @@ namespace MissionPlanner.Grid
         string secondsToNice(double seconds)
         {
             if (seconds < 0)
-                return "Infinity Seconds";
+                return UiText.Translate("Infinity Seconds");
 
             double secs = seconds % 60;
             int mins = (int)(seconds / 60) % 60;
@@ -927,15 +927,15 @@ namespace MissionPlanner.Grid
 
             if (hours > 0)
             {
-                return hours + ":" + mins.ToString("00") + ":" + secs.ToString("00") + " Hours";
+                return hours + ":" + mins.ToString("00") + ":" + secs.ToString("00") + UiText.Translate(" Hours");
             }
             else if (mins > 0)
             {
-                return mins + ":" + secs.ToString("00") + " Minutes";
+                return mins + ":" + secs.ToString("00") + UiText.Translate(" Minutes");
             }
             else
             {
-                return secs.ToString("0.00") + " Seconds";
+                return secs.ToString("0.00") + UiText.Translate(" Seconds");
             }
         }
 

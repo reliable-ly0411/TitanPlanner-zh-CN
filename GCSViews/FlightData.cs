@@ -478,7 +478,7 @@ namespace MissionPlanner.GCSViews
             map3DHost = new Panel { Dock = DockStyle.Fill, Visible = false, Name = "map3DHost" };
             tab3DMap = new TabPage
             {
-                Name = "tab3DMap", Text = UiText.Translate("3D Map"), ToolTipText = "The vehicle, its mission and the terrain in 3D"
+                Name = "tab3DMap", Text = UiText.Translate("3D Map"), ToolTipText = UiText.Translate("The vehicle, its mission and the terrain in 3D")
             };
             tab3DMap.Controls.Add(map3DHost);
         }
@@ -593,7 +593,7 @@ namespace MissionPlanner.GCSViews
                 (s, e) => MultiPlot.ShowWindow());
             tabLiveData = new TabPage
             {
-                Name = "tabLiveData", Text = UiText.Translate("Live Data"), ToolTipText = "A live graph of the values you choose"
+                Name = "tabLiveData", Text = UiText.Translate("Live Data"), ToolTipText = UiText.Translate("A live graph of the values you choose")
             };
             tabLiveData.Controls.Add(_liveData);
             FollowLiveData();
@@ -635,7 +635,7 @@ namespace MissionPlanner.GCSViews
                     return;
                 if (_liveDataValues.Count >= MaxLiveDataValues)
                 {
-                    CustomMessageBox.Show("Max " + MaxLiveDataValues + " at a time.");
+                    CustomMessageBox.Show(UiText.Format($"Max {MaxLiveDataValues} at a time."));
                     return;
                 }
 
@@ -1641,7 +1641,7 @@ namespace MissionPlanner.GCSViews
             _tabMenu?.Dispose();
             // no image margin, which is drawn in the system's light color
             _tabMenu = new ContextMenuStrip {ShowImageMargin = false};
-            _tabMenu.Items.Add(new ToolStripMenuItem("Remove", null, (s, e) =>
+            _tabMenu.Items.Add(new ToolStripMenuItem(UiText.Translate("Remove"), null, (s, e) =>
             {
                 strip.RemoveTab(page);
                 SaveTabs();
@@ -1655,7 +1655,7 @@ namespace MissionPlanner.GCSViews
         {
             _tabMenu?.Dispose();
             _tabMenu = new ContextMenuStrip {ShowImageMargin = false};
-            _tabMenu.Items.Add(new ToolStripMenuItem("Reset Tabs", null, (s, e) => ResetTabs()));
+            _tabMenu.Items.Add(new ToolStripMenuItem(UiText.Translate("Reset Tabs"), null, (s, e) => ResetTabs()));
             ThemeManager.ApplyThemeTo(_tabMenu);
             _tabMenu.Show(strip.Header, at);
         }
@@ -2022,7 +2022,7 @@ namespace MissionPlanner.GCSViews
                             action + UiText.Translate(" failed.\n") + sb.ToString() + UiText.Translate("\nForce ") + action +
                             UiText.Translate(" can bypass safety checks,\nwhich can lead to the vehicle crashing\nand causing serious injuries.\n\nDo you wish to Force ") +
                             action + "?", Strings.ERROR, CustomMessageBox.MessageBoxButtons.YesNo,
-                            CustomMessageBox.MessageBoxIcon.Exclamation, "Force " + action, "Cancel") ==
+                            CustomMessageBox.MessageBoxIcon.Exclamation, UiText.Translate("Force ") + action, UiText.Translate("Cancel")) ==
                         CustomMessageBox.DialogResult.Yes)
                     {
                         ans = MainV2.comPort.doARM(!isitarmed, true);
@@ -2327,8 +2327,8 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog ofd = new OpenFileDialog())
             {
-                ofd.Title = "View Log";
-                ofd.Filter = "Logs (*.bin, *.tlog)|*.bin;*.tlog|All files (*.*)|*.*";
+                ofd.Title = UiText.Translate("View Log");
+                ofd.Filter = UiText.Translate("Logs (*.bin, *.tlog)|*.bin;*.tlog|All files (*.*)|*.*");
                 var last = Settings.Instance[ViewLogFolderSetting];
                 ofd.InitialDirectory = !string.IsNullOrEmpty(last) && Directory.Exists(last) ? last : tlogdir;
                 if (ofd.ShowDialog() == DialogResult.OK && ofd.FileName != "")
@@ -6291,7 +6291,7 @@ namespace MissionPlanner.GCSViews
                 return;
 
             if (Common.MessageShowAgain("Go to Waypoint",
-                    "Go to waypoint " + seq + "?\n\nIt becomes the current waypoint and the vehicle switches to Auto.",
+                    UiText.Format($"Go to waypoint {seq}?\n\nIt becomes the current waypoint and the vehicle switches to Auto."),
                     true, "Map2DClickWaypointGoThere") != DialogResult.OK)
                 return;
 
@@ -6343,7 +6343,7 @@ namespace MissionPlanner.GCSViews
         // Swarm tab stacks its aircraft around
         private void AddStackedOrbitMenuItem()
         {
-            var item = new ToolStripMenuItem("Stacked Orbit Here") {Name = "stackedOrbitHereToolStripMenuItem"};
+            var item = new ToolStripMenuItem(UiText.Translate("Stacked Orbit Here")) {Name = "stackedOrbitHereToolStripMenuItem"};
             item.Click += stackedOrbitHereToolStripMenuItem_Click;
             contextMenuStripMap.Items.Insert(contextMenuStripMap.Items.IndexOf(flyToCoordsToolStripMenuItem) + 1, item);
         }
@@ -6360,8 +6360,8 @@ namespace MissionPlanner.GCSViews
 
             // nothing is sent from here: the tab shows the stack and has the Send button (added back if it was removed)
             if (!ShowTabPage(tabSwarm))
-                CustomMessageBox.Show("The center is set. The display configuration hides the Swarm tab, which sends the stack.",
-                    "Stacked Orbit");
+                CustomMessageBox.Show(UiText.Translate("The center is set. The display configuration hides the Swarm tab, which sends the stack."),
+                    UiText.Translate("Stacked Orbit"));
         }
 
         // the orbit centre on the map, with the circle the widest of the ticked aircraft will fly
@@ -6382,7 +6382,7 @@ namespace MissionPlanner.GCSViews
                 var marker = new GMarkerGoogle(point, GMarkerGoogleType.orange)
                 {
                     ToolTipMode = MarkerTooltipMode.OnMouseOver,
-                    ToolTipText = "Stacked Orbit",
+                    ToolTipText = UiText.Translate("Stacked Orbit"),
                     Tag = "Stacked Orbit"
                 };
                 swarmoverlay.Markers.Add(marker);

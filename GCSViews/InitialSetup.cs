@@ -267,7 +267,7 @@ namespace MissionPlanner.GCSViews
                 var rtcmStr = rm.GetString("backstageViewPageSerialInjectGPS.Text");
                 if(rtcmStr == null)
                     {
-                    rtcmStr = "RTK/GPS Inject";
+                    rtcmStr = UiText.Translate("RTK/GPS Inject");
                 }
                 AddBackstageViewPage(typeof(ConfigSerialInjectGPS), rtcmStr, true, opt);
             }
@@ -354,13 +354,13 @@ namespace MissionPlanner.GCSViews
                 AddBackstageViewPage(typeof(ConfigFFT), UiText.Translate("FFT Setup"), isConnected && gotAllParams, opt);
             }
 
-            var web = AddBackstageViewPage(typeof(ConfigWebTools), "Web Tools");
+            var web = AddBackstageViewPage(typeof(ConfigWebTools), UiText.Translate("Web Tools"));
             if (MainV2.DisplayConfiguration.displayMotorTest)
             {
                 AddBackstageViewPage(typeof(ConfigAM32), "AM32", true, web);
             }
-            AddBackstageViewPage(typeof(ConfigTitanLRS), "TitanLRS Flasher", true, web);
-            AddBackstageViewPage(typeof(ConfigLRSBackpack), "LRS Backpack", true, web);
+            AddBackstageViewPage(typeof(ConfigTitanLRS), UiText.Translate("TitanLRS Flasher"), true, web);
+            AddBackstageViewPage(typeof(ConfigLRSBackpack), UiText.Translate("LRS Backpack"), true, web);
             AddBackstageViewPage(typeof(ConfigEdgeTXBuddy), "EdgeTX Buddy", true, web);
 
             if (MainV2.DisplayConfiguration.isAdvancedMode)

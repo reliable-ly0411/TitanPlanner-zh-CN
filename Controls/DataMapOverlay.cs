@@ -1,3 +1,4 @@
+using UiText = MissionPlanner.Utilities.UiText;
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -676,12 +677,12 @@ namespace MissionPlanner.Controls
             switch (part)
             {
                 case Part.Settings:
-                    _tip.Set("2D map settings", _settings);
+                    _tip.Set(UiText.Translate("2D map settings"), _settings);
                     break;
                 case Part.Follow:
                     _tip.Set(Following()
-                        ? "Following the vehicle. Drag the map to look around."
-                        : "Follow the vehicle", _follow);
+                        ? UiText.Translate("Following the vehicle. Drag the map to look around.")
+                        : UiText.Translate("Follow the vehicle"), _follow);
                     break;
                 case Part.Readout:
                     _tip.Set(ReadoutToolTip, _position);

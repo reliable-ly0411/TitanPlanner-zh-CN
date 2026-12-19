@@ -430,13 +430,13 @@ namespace MissionPlanner.Controls
                     return;
 
                 bool isArmed = MainV2.comPort.MAV?.cs?.armed ?? false;
-                string action = isArmed ? "Disarm" : "Arm";
+                string action = isArmed ? UiText.Translate("Disarm") : UiText.Translate("Arm");
 
                 // Show confirmation dialog when arming (with "show me again" option)
                 if (!isArmed)
                 {
                     var confirmResult = Common.MessageShowAgain(
-                        "Arm Vehicle",
+                        UiText.Translate("Arm Vehicle"),
                         UiText.Translate("Please confirm you'd like to ARM the vehicle."),
                         true,
                         "ArmVehicleConfirmation");
@@ -461,7 +461,7 @@ namespace MissionPlanner.Controls
                             action + UiText.Translate(" failed.\n") + sb.ToString() + UiText.Translate("\nForce ") + action +
                             UiText.Translate(" can bypass safety checks,\nwhich can lead to the vehicle crashing\nand causing serious injuries.\n\nDo you wish to Force ") +
                             action + "?", Strings.ERROR, CustomMessageBox.MessageBoxButtons.YesNo,
-                            CustomMessageBox.MessageBoxIcon.Exclamation, "Force " + action, "Cancel") ==
+                            CustomMessageBox.MessageBoxIcon.Exclamation, UiText.Translate("Force ") + action, UiText.Translate("Cancel")) ==
                         CustomMessageBox.DialogResult.Yes)
                     {
                         result = MainV2.comPort.doARM(!isArmed, true);

@@ -36,7 +36,7 @@ namespace MissionPlanner.Utilities
 
             //if (!File.Exists(runner))
             {
-                Loading.ShowLoading("Downloading LogAnalyzer");
+                Loading.ShowLoading("Downloading LogAnalyzer", null, UiText.Translate("Downloading LogAnalyzer"));
                 bool gotit = false;
                 if (Environment.Is64BitOperatingSystem)
                 {
@@ -54,7 +54,7 @@ namespace MissionPlanner.Utilities
                 // download zip
                 if (gotit)
                 {
-                    Loading.ShowLoading("Extracting zip file");
+                    Loading.ShowLoading("Extracting zip file", null, UiText.Translate("Extracting zip file"));
                     // extract zip
                     FastZip fzip = new FastZip();
                     fzip.ExtractZip(zip, dir, "");
@@ -93,7 +93,7 @@ namespace MissionPlanner.Utilities
 
             try
             {
-                Loading.ShowLoading("Running LogAnalyzer");
+                Loading.ShowLoading("Running LogAnalyzer", null, UiText.Translate("Running LogAnalyzer"));
 
                 P.Start();
 

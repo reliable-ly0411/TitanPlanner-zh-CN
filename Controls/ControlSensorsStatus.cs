@@ -52,10 +52,10 @@ namespace MissionPlanner.Controls
 
         private static readonly string[] ColumnHelp =
         {
-            "从左到右：启用（On/Off）、存在（Yes/No）、健康（OK/Bad）。",
-            "启用：On 表示已启用，Off 表示未启用。",
-            "存在：Yes 表示飞控报告存在，No 表示未报告存在。",
-            "健康：OK 表示飞控报告健康，Bad 表示健康位未置位。未报告存在时显示短横线。"
+            "从左到右：启用、存在、健康状态。",
+            "启用：“开启”表示已启用，“关闭”表示未启用。",
+            "存在：“是”表示飞控报告存在，“否”表示未报告存在。",
+            "健康：“正常”表示飞控报告健康，“异常”表示健康位未置位。未报告存在时显示短横线。"
         };
 
         private ToolTip chineseToolTip;
@@ -69,13 +69,13 @@ namespace MissionPlanner.Controls
                 chineseToolTip.Active = showChineseHelp;
             if (Dock == DockStyle.None)
             {
-                int nameWidth = Sensors.Max(sensor => TextRenderer.MeasureText(sensor.Name, font).Width);
+                int nameWidth = Sensors.Max(sensor => TextRenderer.MeasureText(SensorLabel(sensor.Name), font).Width);
                 Size = new Size(nameWidth + 12 + Headings.Sum(title => ColumnWidth(title)),
                     RowHeight * (Sensors.Length + 1));
             }
         }
 
-        private static readonly string[] Headings = {"Enabled", "Present", "Health"};
+        private static string[] Headings => new[] {UiText.Translate("Enabled"), UiText.Translate("Present"), UiText.Translate("Health")};
         private int ColumnWidth(string title) => TextRenderer.MeasureText(title, Font).Width + 8;
 
         // The grid is owner-drawn. Resolve the row in the same presence order and scroll position as OnPaint.
@@ -89,9 +89,10 @@ namespace MissionPlanner.Controls
             int row = (e.Y - AutoScrollPosition.Y) / RowHeight;
             if (shown.Seen && row >= 0 && row <= Sensors.Length)
             {
-                int column = Headings.Length;
+                var headings = Headings;
+                int column = headings.Length;
                 int right = ClientSize.Width - 4;
-                while (column > 0 && e.X < (right -= ColumnWidth(Headings[column - 1])))
+                while (column > 0 && e.X < (right -= ColumnWidth(headings[column - 1])))
                     column--;
                 if (row == 0)
                     tip = ColumnHelp[column] + Environment.NewLine + SensorHelp["EXTENSION_USED"];
@@ -150,6 +151,11 @@ namespace MissionPlanner.Controls
             ResizeRedraw = true;
             AutoScroll = true;
         }
+
+        private static string SensorLabel(string name) =>
+            name == "Terrain" && CultureInfo.CurrentUICulture.Name == "zh-CN"
+                ? UiText.Translate("Terrain data")
+                : UiText.Translate(name);
 
         private static string Pretty(string name)
         {
@@ -246,7 +252,7 @@ namespace MissionPlanner.Controls
                             TextFormatFlags.NoPrefix;
             int nameWidth = lefts[0] - 4;
 
-            TextRenderer.DrawText(g, "Sensor", Font, new Rectangle(4, top, nameWidth, row), dim, nameFlags);
+            TextRenderer.DrawText(g, UiText.Translate("Sensor"), Font, new Rectangle(4, top, nameWidth, row), dim, nameFlags);
             for (int c = 0; c < headings.Length; c++)
                 Cell(headings[c], c, top, dim);
             using (var pen = new Pen(line))
@@ -261,12 +267,12 @@ namespace MissionPlanner.Controls
 
                 if (y + row >= 0 && y <= ClientSize.Height)
                 {
-                    TextRenderer.DrawText(g, sensor.Name, Font, new Rectangle(4, y, nameWidth, row),
+                    TextRenderer.DrawText(g, SensorLabel(sensor.Name), Font, new Rectangle(4, y, nameWidth, row),
                         present ? fore : dim, nameFlags);
-                    Cell(enabled ? "On" : "Off", 0, y, enabled ? fore : dim);
-                    Cell(present ? "Yes" : "No", 1, y, present ? fore : dim);
+                    Cell(enabled ? UiText.Translate("On") : UiText.Translate("Off"), 0, y, enabled ? fore : dim);
+                    Cell(present ? UiText.Translate("Yes") : UiText.Translate("No"), 1, y, present ? fore : dim);
                     if (present)
-                        Cell(healthy ? "OK" : "Bad", 2, y, healthy ? good : bad);
+                        Cell(healthy ? (CultureInfo.CurrentUICulture.Name == "zh-CN" ? UiText.Translate("Healthy") : "OK") : UiText.Translate("Bad"), 2, y, healthy ? good : bad);
                     else
                         Cell("–", 2, y, dim);
                 }

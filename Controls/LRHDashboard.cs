@@ -92,7 +92,7 @@ namespace MissionPlanner.Controls
 
         private LRHDashboard()
         {
-            Text = "Long Range Hooligans Dashboard";
+            Text = UiText.Translate("Long Range Hooligans Dashboard");
             Font = new Font("Segoe UI", 9F);
             var area = Screen.FromPoint(Cursor.Position).WorkingArea;
             Size = new Size(Math.Min(1320, area.Width - 40), Math.Min(880, area.Height - 40));
@@ -108,26 +108,26 @@ namespace MissionPlanner.Controls
             summary = new RangeSummary {Dock = DockStyle.Top, Height = 172};
 
             var orange = Color.FromArgb(255, 145, 27);
-            voltage = new TrendChart("Battery Voltage", "V") {MinSpan = 1};
-            voltage.Add("Voltage", Color.FromArgb(79, 195, 247), "0.00");
-            current = new TrendChart("Current", "A") {FromZero = true, MinSpan = 2};
-            current.Add("Current", Color.FromArgb(239, 83, 80), "0.0");
-            power = new TrendChart("Power", "W") {FromZero = true, MinSpan = 20};
-            power.Add("Power", Color.FromArgb(255, 213, 79), "0");
-            range = new TrendChart("Range Left vs Distance to Home", "km") {FromZero = true, MinSpan = 1};
-            range.Add("Range", Color.FromArgb(102, 187, 106), "0.0");
-            range.Add("Home", Color.FromArgb(189, 189, 189), "0.0");
-            whPerKm = new TrendChart("Efficiency", "Wh/km") {FromZero = true, MinSpan = 0.5};
+            voltage = new TrendChart(UiText.Translate("Battery Voltage"), "V") {MinSpan = 1};
+            voltage.Add(UiText.Translate("Voltage"), Color.FromArgb(79, 195, 247), "0.00");
+            current = new TrendChart(UiText.Translate("Current"), "A") {FromZero = true, MinSpan = 2};
+            current.Add(UiText.Translate("Current"), Color.FromArgb(239, 83, 80), "0.0");
+            power = new TrendChart(UiText.Translate("Power"), "W") {FromZero = true, MinSpan = 20};
+            power.Add(UiText.Translate("Power"), Color.FromArgb(255, 213, 79), "0");
+            range = new TrendChart(UiText.Translate("Range Left vs Distance to Home"), "km") {FromZero = true, MinSpan = 1};
+            range.Add(CultureInfo.CurrentUICulture.Name == "zh-CN" ? UiText.Translate("Range left") : "Range", Color.FromArgb(102, 187, 106), "0.0");
+            range.Add(CultureInfo.CurrentUICulture.Name == "zh-CN" ? UiText.Translate("Distance to home") : "Home", Color.FromArgb(189, 189, 189), "0.0");
+            whPerKm = new TrendChart(UiText.Translate("Efficiency"), "Wh/km") {FromZero = true, MinSpan = 0.5};
             whPerKm.Add("Wh/km", Color.FromArgb(77, 208, 225), "0.00");
-            mahPerKm = new TrendChart("Efficiency", "mAh/km") {FromZero = true, MinSpan = 20};
+            mahPerKm = new TrendChart(UiText.Translate("Efficiency"), "mAh/km") {FromZero = true, MinSpan = 20};
             mahPerKm.Add("mAh/km", Color.FromArgb(186, 104, 200), "0");
             // as the Link Stats window has them: down in green, up in orange
-            link = new TrendChart("MAVLink Packets", "/s") {FromZero = true, MinSpan = 10};
-            link.Add("Down", Color.LimeGreen, "0");
-            link.Add("Up", orange, "0");
-            rssi = new TrendChart("Radio RSSI", "") {FromZero = true, MinSpan = 20};
-            rssi.Add("Local", Color.FromArgb(100, 181, 246), "0");
-            rssi.Add("Remote", Color.FromArgb(240, 98, 146), "0");
+            link = new TrendChart(UiText.Translate("MAVLink Packets"), "/s") {FromZero = true, MinSpan = 10};
+            link.Add(CultureInfo.CurrentUICulture.Name == "zh-CN" ? UiText.Translate("Downlink") : "Down", Color.LimeGreen, "0");
+            link.Add(CultureInfo.CurrentUICulture.Name == "zh-CN" ? UiText.Translate("Uplink") : "Up", orange, "0");
+            rssi = new TrendChart(UiText.Translate("Radio RSSI"), "") {FromZero = true, MinSpan = 20};
+            rssi.Add(UiText.Translate("Local"), Color.FromArgb(100, 181, 246), "0");
+            rssi.Add(UiText.Translate("Remote"), Color.FromArgb(240, 98, 146), "0");
 
             var grid = new TableLayoutPanel
             {
@@ -163,14 +163,14 @@ namespace MissionPlanner.Controls
             deltaPanel = new PpsDeltaPanel();
 
             tabs = new ThemedTabStrip {Dock = DockStyle.Fill};
-            tabs.AddTab("Live", live);
-            tabs.AddTab("Bingo", bingoPanel);
+            tabs.AddTab(UiText.Translate("Live"), live);
+            tabs.AddTab(UiText.Translate("Bingo"), bingoPanel);
             tabs.AddTab("PPS", deltaPanel);
 
             // the PPS export the Bingo and PPS tabs work from
             var ppsStrip = new Panel {Dock = DockStyle.Top, Height = 34, Padding = new Padding(12, 6, 12, 2)};
             // Load PPS, or Clear PPS while one is loaded (ShowPpsState)
-            ppsButton = new MyButton {Text = "Load PPS", Dock = DockStyle.Right, Width = 100};
+            ppsButton = new MyButton {Text = UiText.Translate("Load PPS"), Dock = DockStyle.Right, Width = 100};
             ppsButton.Click += (s, e) =>
             {
                 if (pps != null)
@@ -276,9 +276,9 @@ namespace MissionPlanner.Controls
             link.Push(now, Rate(first.Down, last.Down), Rate(first.Up, last.Up));
             link.Footer = double.IsNaN(Rate(first.BytesDown, last.BytesDown))
                 ? null
-                : "Down " + ConnectionStats.ToHumanReadableByteCount((int) Rate(first.BytesDown, last.BytesDown)) +
-                  "/s   ·   Up " + ConnectionStats.ToHumanReadableByteCount((int) Rate(first.BytesUp, last.BytesUp)) +
-                  "/s   ·   Link quality " + cs.linkqualitygcs + "%";
+                : UiText.Translate("Down ") + ConnectionStats.ToHumanReadableByteCount((int) Rate(first.BytesDown, last.BytesDown)) +
+                  UiText.Translate("/s   ·   Up ") + ConnectionStats.ToHumanReadableByteCount((int) Rate(first.BytesUp, last.BytesUp)) +
+                  UiText.Translate("/s   ·   Link quality ") + cs.linkqualitygcs + "%";
             // RADIO_STATUS, in the radio's own units; 0 from a radio that doesn't send it
             rssi.Push(now, NaNIfZero(cs.rssi), NaNIfZero(cs.remrssi));
 
@@ -316,8 +316,8 @@ namespace MissionPlanner.Controls
         {
             using (var dialog = new OpenFileDialog
                    {
-                       Title = "Load a PPS export",
-                       Filter = "PPS export (*.csv)|*.csv|All files (*.*)|*.*"
+                       Title = UiText.Translate("Load a PPS export"),
+                       Filter = UiText.Translate("PPS export (*.csv)|*.csv|All files (*.*)|*.*")
                    })
             {
                 var current = Settings.Instance[PpsSetting];
@@ -349,9 +349,9 @@ namespace MissionPlanner.Controls
                                        ex is UnauthorizedAccessException || ex is ArgumentException)
             {
                 pps = null;
-                ppsError = "Could not load " + System.IO.Path.GetFileName(path) + ": " + ex.Message;
+                ppsError = UiText.Translate("Could not load ") + System.IO.Path.GetFileName(path) + ": " + ex.Message;
                 if (chosen)
-                    CustomMessageBox.Show(ppsError, "PPS export");
+                    CustomMessageBox.Show(ppsError, UiText.Translate("PPS export"));
             }
 
             PpsChanged();
@@ -378,24 +378,24 @@ namespace MissionPlanner.Controls
 
         private void ShowPpsState()
         {
-            ppsButton.Text = pps != null ? "Clear PPS" : "Load PPS";
+            ppsButton.Text = pps != null ? UiText.Translate("Clear PPS") : UiText.Translate("Load PPS");
 
             if (pps == null)
             {
-                ppsLabel.Text = ppsError ?? "No PPS export loaded: load one for the Bingo and PPS tabs";
+                ppsLabel.Text = ppsError ?? UiText.Translate("No PPS export loaded: load one for the Bingo and PPS tabs");
                 return;
             }
 
             ppsLabel.Text = "PPS: " + System.IO.Path.GetFileName(pps.Path) + "   ·   " +
-                            (double.IsNaN(pps.UsableWh) ? "battery energy not given" : pps.UsableWh.ToString("0") + " Wh") +
-                            "   ·   " + pps.MinAirspeed.ToString("0.0") + " to " + pps.MaxAirspeed.ToString("0.0") + " m/s";
+                            (double.IsNaN(pps.UsableWh) ? UiText.Translate("battery energy not given") : pps.UsableWh.ToString("0") + " Wh") +
+                            "   ·   " + pps.MinAirspeed.ToString("0.0") + UiText.Translate(" to ") + pps.MaxAirspeed.ToString("0.0") + " m/s";
         }
 
         private void UpdatePpsTabs(MAVLinkInterface port, bool connected)
         {
             UpdateBingo(port, connected);
             if (pps == null)
-                deltaPanel.ShowMessage("Load a PPS export to compare the aircraft with its prediction.");
+                deltaPanel.ShowMessage(UiText.Translate("Load a PPS export to compare the aircraft with its prediction."));
             else
                 deltaPanel.Show(pps, ppsDelta, connected);
         }
@@ -408,7 +408,7 @@ namespace MissionPlanner.Controls
         {
             if (pps == null)
             {
-                bingoPanel.ShowMessage("Load a PPS export to see the bingo battery level at each waypoint.");
+                bingoPanel.ShowMessage(UiText.Translate("Load a PPS export to see the bingo battery level at each waypoint."));
                 return;
             }
 
@@ -422,13 +422,13 @@ namespace MissionPlanner.Controls
                 input = connected ? VehicleMission(mav) : null;
                 if (input != null)
                 {
-                    source = "Vehicle mission";
+                    source = UiText.Translate("Vehicle mission");
                     vehicleMission = true;
                 }
                 else
                 {
                     input = FlightPlanner.instance?.GetPlanForBingo();
-                    source = "PLAN screen";
+                    source = UiText.Translate("PLAN screen");
                 }
             }
             catch (Exception ex)
@@ -440,7 +440,7 @@ namespace MissionPlanner.Controls
 
             if (input == null)
             {
-                bingoPanel.ShowMessage("No mission: plan one on the PLAN screen, or connect to a vehicle with one.");
+                bingoPanel.ShowMessage(UiText.Translate("No mission: plan one on the PLAN screen, or connect to a vehicle with one."));
                 return;
             }
 
@@ -498,12 +498,12 @@ namespace MissionPlanner.Controls
             else if (detected > 0)
             {
                 battery.Cells = detected;
-                cellsFrom = " (from the live voltage)";
+                cellsFrom = UiText.Translate(" (from the live voltage)");
             }
             else
             {
                 battery.Cells = 6;
-                cellsFrom = " (assumed; set the cells or connect)";
+                cellsFrom = UiText.Translate(" (assumed; set the cells or connect)");
             }
 
             // its resistance: the cells' in series over the strings in parallel, or the live estimate once it has one
@@ -512,16 +512,16 @@ namespace MissionPlanner.Controls
             if (bingoPanel.LiveResistance && packResistance.Ready)
             {
                 battery.ResistanceOhm = packResistance.Ohm;
-                resistanceText = (battery.ResistanceOhm * 1000).ToString("0") + " mΩ pack (live, " +
-                                 packResistance.Steps.Count + " throttle steps)";
+                resistanceText = (battery.ResistanceOhm * 1000).ToString("0") + UiText.Translate(" mΩ pack (live, ") +
+                                 packResistance.Steps.Count + UiText.Translate(" throttle steps)");
             }
             else
             {
                 battery.ResistanceOhm = fromCells;
-                resistanceText = (fromCells * 1000).ToString("0") + " mΩ pack (" + (cellOhm * 1000).ToString("0.#") + " mΩ/cell)" +
+                resistanceText = (fromCells * 1000).ToString("0") + UiText.Translate(" mΩ pack (") + (cellOhm * 1000).ToString("0.#") + UiText.Translate(" mΩ/cell)") +
                                  (bingoPanel.LiveResistance
-                                     ? "; live: " + packResistance.Steps.Count + " of " +
-                                       PackResistanceEstimator.StepsNeeded + " throttle steps"
+                                     ? UiText.Translate("; live: ") + packResistance.Steps.Count + UiText.Translate(" of ") +
+                                       PackResistanceEstimator.StepsNeeded + UiText.Translate(" throttle steps")
                                      : "");
             }
 
@@ -557,8 +557,8 @@ namespace MissionPlanner.Controls
                 double meanCell = Enumerable.Range(0, 101).Average(p => BatteryModel.CellVoltage(battery.Chemistry, p));
                 double wh = capacity / 1000.0 * battery.Cells * meanCell;
                 if (Math.Abs(wh - pps.UsableWh) > pps.UsableWh * 0.1)
-                    result.Notes.Insert(0, "BATT_CAPACITY (about " + wh.ToString("0") + " Wh) differs from PPS's " +
-                                           pps.UsableWh.ToString("0") + " Wh.");
+                    result.Notes.Insert(0, UiText.Translate("BATT_CAPACITY (about ") + wh.ToString("0") + UiText.Translate(" Wh) differs from PPS's ") +
+                                           pps.UsableWh.ToString("0") + UiText.Translate(" Wh."));
             }
 
             bingoPanel.Show(result, source, cruise, windSpeed, windFrom, batteryText);
@@ -699,43 +699,42 @@ namespace MissionPlanner.Controls
                 var e = shown;
                 if (!e.Connected)
                 {
-                    message = "Not connected";
+                    message = UiText.Translate("Not connected");
                     return Level.Unknown;
                 }
 
                 if (double.IsNaN(e.LeftMah))
                 {
-                    message = "No range estimate: set BATT_CAPACITY, or use a battery monitor that reports its remaining %";
+                    message = UiText.Translate("No range estimate: set BATT_CAPACITY, or use a battery monitor that reports its remaining %");
                     return Level.Unknown;
                 }
 
                 if (double.IsNaN(e.RangeKm))
                 {
-                    message = "The range estimate starts after a few seconds of flying (over 1 m/s)";
+                    message = UiText.Translate("The range estimate starts after a few seconds of flying (over 1 m/s)");
                     return Level.Unknown;
                 }
 
                 if (double.IsNaN(e.HomeKm) || e.HomeKm < 0.05)
                 {
-                    message = "At home: " + e.RangeKm.ToString("0.0") + " km of range left";
+                    message = UiText.Format($"At home: {e.RangeKm:0.0} km of range left");
                     return Level.Ok;
                 }
 
                 double ratio = e.RangeKm / e.HomeKm;
                 if (ratio < 1)
                 {
-                    message = "NOT ENOUGH RANGE TO GET HOME: " + e.RangeKm.ToString("0.0") + " km left, home is " +
-                              e.HomeKm.ToString("0.0") + " km away";
+                    message = UiText.Format($"NOT ENOUGH RANGE TO GET HOME: {e.RangeKm:0.0} km left, home is {e.HomeKm:0.0} km away");
                     return Level.Short;
                 }
 
                 if (ratio < CloseRatio)
                 {
-                    message = "Getting close: the range left is only " + ratio.ToString("0.0") + "× the distance to home";
+                    message = UiText.Format($"Getting close: the range left is only {ratio:0.0}× the distance to home");
                     return Level.Close;
                 }
 
-                message = "The range left is " + ratio.ToString("0.0") + "× the distance to home";
+                message = UiText.Format($"The range left is {ratio:0.0}× the distance to home");
                 return Level.Ok;
             }
 
@@ -768,16 +767,16 @@ namespace MissionPlanner.Controls
                 string Km(double v) => double.IsNaN(v) ? "–" : v.ToString("0.0") + " km";
                 var stats = new[]
                 {
-                    ("Range left", Km(e.RangeKm), level == Level.Ok || level == Level.Unknown ? fore : levelColor),
-                    ("Distance to home", Km(e.HomeKm), fore),
-                    ("Margin", double.IsNaN(e.RangeKm) || double.IsNaN(e.HomeKm)
+                    (UiText.Translate("Range left"), Km(e.RangeKm), level == Level.Ok || level == Level.Unknown ? fore : levelColor),
+                    (UiText.Translate("Distance to home"), Km(e.HomeKm), fore),
+                    (UiText.Translate("Margin"), double.IsNaN(e.RangeKm) || double.IsNaN(e.HomeKm)
                         ? "–"
                         : (e.RangeKm - e.HomeKm).ToString("+0.0;-0.0") + " km", fore),
-                    ("Time left", double.IsNaN(e.MinutesLeft) ? "–" : e.MinutesLeft.ToString("0") + " min", fore),
-                    ("Efficiency (60 s)", double.IsNaN(e.MahPerKm) ? "–" : e.MahPerKm.ToString("0") + " mAh/km", fore),
-                    ("Battery", e.BatteryPercent < 0 ? "–" : e.BatteryPercent + "%", fore),
-                    ("Used", double.IsNaN(e.UsedMah) ? "–" : e.UsedMah.ToString("#,0") + " mAh", fore),
-                    ("Mode", e.Connected ? e.Mode + (e.Armed ? "  ·  Armed" : "  ·  Disarmed") : "Not connected", fore),
+                    (UiText.Translate("Time left"), double.IsNaN(e.MinutesLeft) ? "–" : e.MinutesLeft.ToString("0") + " min", fore),
+                    (UiText.Translate("Efficiency (60 s)"), double.IsNaN(e.MahPerKm) ? "–" : e.MahPerKm.ToString("0") + " mAh/km", fore),
+                    (UiText.Translate("Battery"), e.BatteryPercent < 0 ? "–" : e.BatteryPercent + "%", fore),
+                    (UiText.Translate("Used"), double.IsNaN(e.UsedMah) ? "–" : e.UsedMah.ToString("#,0") + " mAh", fore),
+                    (UiText.Translate("Mode"), e.Connected ? e.Mode + (e.Armed ? UiText.Translate("  ·  Armed") : UiText.Translate("  ·  Disarmed")) : UiText.Translate("Not connected"), fore),
                 };
 
                 // the logo down the left, as tall as the numbers beside it: white on a dark theme, black on a light one
@@ -952,7 +951,7 @@ namespace MissionPlanner.Controls
             var values = lines.SelectMany(l => l.Points).Select(p => p.V).Where(v => !double.IsNaN(v)).ToList();
             if (values.Count == 0)
             {
-                TextRenderer.DrawText(g, "No data", SmallFont, plot, dim,
+                TextRenderer.DrawText(g, UiText.Translate("No data"), SmallFont, plot, dim,
                     TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
                 return;
             }
@@ -1011,7 +1010,7 @@ namespace MissionPlanner.Controls
             TextRenderer.DrawText(g, "-30 s", SmallFont,
                 new Rectangle(plot.Left, plot.Bottom + 2, plot.Width, 14), dim,
                 TextFormatFlags.HorizontalCenter | TextFormatFlags.NoPrefix);
-            TextRenderer.DrawText(g, "now", SmallFont, new Rectangle(plot.Left, plot.Bottom + 2, plot.Width, 14), dim,
+            TextRenderer.DrawText(g, UiText.Translate("now"), SmallFont, new Rectangle(plot.Left, plot.Bottom + 2, plot.Width, 14), dim,
                 TextFormatFlags.Right | TextFormatFlags.NoPrefix);
 
             g.SmoothingMode = SmoothingMode.AntiAlias;
@@ -1075,8 +1074,8 @@ namespace MissionPlanner.Controls
             {
                 var first = lines[0].Points.Select(p => p.V).Where(v => !double.IsNaN(v)).ToList();
                 if (first.Count > 0)
-                    footer = "low " + first.Min().ToString(format) + "   ·   mean " + first.Average().ToString(format) +
-                             "   ·   high " + first.Max().ToString(format) + (unit.Length > 0 ? " " + unit : "");
+                    footer = UiText.Translate("low ") + first.Min().ToString(format) + UiText.Translate("   ·   mean ") + first.Average().ToString(format) +
+                             UiText.Translate("   ·   high ") + first.Max().ToString(format) + (unit.Length > 0 ? " " + unit : "");
             }
 
             if (footer != null)

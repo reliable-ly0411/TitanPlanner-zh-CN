@@ -65,16 +65,16 @@ namespace MissionPlanner.Controls.PPS
             var strip = new Panel { Dock = DockStyle.Top, Height = 58 };
             marginLabel = new Label
             {
-                Text = "Margin", AutoSize = true, Location = new Point(2, 8), Font = new Font("Segoe UI", 9F)
+                Text = UiText.Translate("Margin"), AutoSize = true, Location = new Point(2, 8), Font = new Font("Segoe UI", 9F)
             };
             margin = new NumericUpDown
             {
                 Minimum = 0, Maximum = 50, DecimalPlaces = 0, Increment = 1, Width = 60, Location = new Point(56, 5),
                 Value = (decimal) Math.Max(0, Math.Min(50, Settings.Instance.GetDouble(MarginSetting, DefaultMargin)))
             };
-            var percent = new Label { Text = "% battery", AutoSize = true, Location = new Point(120, 8) };
+            var percent = new Label { Text = UiText.Translate("% battery"), AutoSize = true, Location = new Point(120, 8) };
 
-            var chemistryLabel = new Label { Text = "Battery", AutoSize = true, Location = new Point(204, 8) };
+            var chemistryLabel = new Label { Text = UiText.Translate("Battery"), AutoSize = true, Location = new Point(204, 8) };
             chemistry = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 72, Location = new Point(256, 4) };
             chemistry.Items.AddRange(Chemistries.Select(c => (object) c.Text).ToArray());
             var savedChemistry = Settings.Instance[ChemistrySetting];
@@ -82,7 +82,7 @@ namespace MissionPlanner.Controls.PPS
             chemistry.SelectedIndex = Math.Max(0, chemistryIndex);
 
             cells = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 64, Location = new Point(334, 4) };
-            cells.Items.Add("Auto");
+            cells.Items.Add(UiText.Translate("Auto"));
             for (int n = 2; n <= 24; n++)
                 cells.Items.Add(n + "S");
             int savedCells = (int) Settings.Instance.GetDouble(CellsSetting, 0);
@@ -94,16 +94,16 @@ namespace MissionPlanner.Controls.PPS
             int savedParallel = (int) Settings.Instance.GetDouble(ParallelSetting, 1);
             parallel.SelectedIndex = savedParallel >= 1 && savedParallel <= 12 ? savedParallel - 1 : 0;
 
-            var resistanceLabel = new Label { Text = "IR", AutoSize = true, Location = new Point(466, 8) };
+            var resistanceLabel = new Label { Text = UiText.Translate("IR"), AutoSize = true, Location = new Point(466, 8) };
             resistance = new NumericUpDown
             {
                 Minimum = 0, Maximum = 200, DecimalPlaces = 1, Increment = 0.5M, Width = 56, Location = new Point(488, 5),
                 Value = (decimal) Math.Max(0, Math.Min(200, Settings.Instance.GetDouble(CellResistanceSetting, DefaultCellMilliohm)))
             };
-            var milliohm = new Label { Text = "mΩ/cell", AutoSize = true, Location = new Point(548, 8) };
+            var milliohm = new Label { Text = UiText.Translate("mΩ/cell"), AutoSize = true, Location = new Point(548, 8) };
             liveResistance = new CheckBox
             {
-                Text = "Live pack resistance", AutoSize = true, Location = new Point(614, 6),
+                Text = UiText.Translate("Live pack resistance"), AutoSize = true, Location = new Point(614, 6),
                 Checked = Settings.Instance[LiveResistanceSetting] == "True"
             };
 
@@ -167,9 +167,9 @@ namespace MissionPlanner.Controls.PPS
             };
             foreach (var (name, header) in new[]
                      {
-                         ("wp", "Waypoint"), ("along", "Along route"), ("home", "From home"),
-                         ("arrival", "Arrival"), ("arrivalV", "Arrival V"), ("bingo", "Bingo"), ("bingoV", "Bingo V"),
-                         ("slack", "Slack"), ("status", "")
+                         ("wp", UiText.Translate("Waypoint")), ("along", UiText.Translate("Along route")), ("home", UiText.Translate("From home")),
+                         ("arrival", UiText.Translate("Arrival")), ("arrivalV", UiText.Translate("Arrival V")), ("bingo", UiText.Translate("Bingo")), ("bingoV", UiText.Translate("Bingo V")),
+                         ("slack", UiText.Translate("Slack")), ("status", "")
                      })
             {
                 var column = grid.Columns[grid.Columns.Add(name, header)];
@@ -201,10 +201,10 @@ namespace MissionPlanner.Controls.PPS
             string battery)
         {
             UpdateMarginLabel();
-            details.Text = source + "   ·   " + battery + "   ·   cruise " + cruise.ToString("0.0") + " m/s" +
+            details.Text = source + "   ·   " + battery + UiText.Translate("   ·   cruise ") + cruise.ToString("0.0") + " m/s" +
                            (windSpeed > 0.5
-                               ? "   ·   wind " + windSpeed.ToString("0.0") + " m/s from " + windFrom.ToString("000") + "°"
-                               : "   ·   no wind") +
+                               ? UiText.Translate("   ·   wind ") + windSpeed.ToString("0.0") + UiText.Translate(" m/s from ") + windFrom.ToString("000") + "°"
+                               : UiText.Translate("   ·   no wind")) +
                            (result.Notes.Count > 0 ? "   ·   " + string.Join(" ", result.Notes) : "");
 
             summary.Show(result, result.Problem, result.MoMode);
@@ -266,7 +266,7 @@ namespace MissionPlanner.Controls.PPS
 
         private void UpdateMarginLabel()
         {
-            marginLabel.Text = MarginPercent <= 0 ? "MO MODE" : "Margin";
+            marginLabel.Text = MarginPercent <= 0 ? UiText.Translate("MO MODE") : UiText.Translate("Margin");
             marginLabel.ForeColor = MarginPercent <= 0 ? BingoSummary.MoColor : ForeColor;
         }
 
@@ -275,7 +275,7 @@ namespace MissionPlanner.Controls.PPS
         private static string Percent(double value, bool passed)
         {
             if (passed)
-                return "passed";
+                return UiText.Translate("passed");
             return double.IsNaN(value) ? "–" : value.ToString("0") + "%";
         }
 
@@ -286,11 +286,11 @@ namespace MissionPlanner.Controls.PPS
                 case BingoStatus.Passed:
                     return "";
                 case BingoStatus.Unreachable:
-                    return pnr ? "POINT OF NO RETURN: wind stronger than airspeed" : "Wind stronger than airspeed";
+                    return pnr ? UiText.Translate("POINT OF NO RETURN: wind stronger than airspeed") : UiText.Translate("Wind stronger than airspeed");
                 case BingoStatus.Below:
-                    return pnr ? "POINT OF NO RETURN: below bingo" : "Below bingo";
+                    return pnr ? UiText.Translate("POINT OF NO RETURN: below bingo") : UiText.Translate("Below bingo");
                 case BingoStatus.Close:
-                    return "Close to bingo";
+                    return UiText.Translate("Close to bingo");
                 default:
                     return "";
             }
@@ -371,12 +371,12 @@ namespace MissionPlanner.Controls.PPS
                 string PctVolts(double p, double v) => double.IsNaN(v) ? Pct(p) : Pct(p) + " · " + v.ToString("0.0") + " V";
                 var stats = new[]
                 {
-                    ("Battery now", now == null ? "–" : PctVolts(now.ArrivalPercent, now.ArrivalVolts), fore),
-                    ("Bingo from here", now == null ? "–" : PctVolts(now.BingoPercent, now.BingoVolts), fore),
-                    ("Slack", now == null || double.IsNaN(now.Slack) ? "–" : now.Slack.ToString("+0;-0") + "%",
+                    (UiText.Translate("Battery now"), now == null ? "–" : PctVolts(now.ArrivalPercent, now.ArrivalVolts), fore),
+                    (UiText.Translate("Bingo from here"), now == null ? "–" : PctVolts(now.BingoPercent, now.BingoVolts), fore),
+                    (UiText.Translate("Slack"), now == null || double.IsNaN(now.Slack) ? "–" : now.Slack.ToString("+0;-0") + "%",
                         now == null ? fore : StatusOr(now.Status, fore)),
-                    ("Range home (still air)", r == null || double.IsNaN(r.RangeHomeKm) ? "–" : r.RangeHomeKm.ToString("0.0") + " km", fore),
-                    ("Point of no return", pnr == null ? (r == null || r.Rows.Count == 0 ? "–" : "None") : pnr.Label,
+                    (UiText.Translate("Range home (still air)"), r == null || double.IsNaN(r.RangeHomeKm) ? "–" : r.RangeHomeKm.ToString("0.0") + " km", fore),
+                    (UiText.Translate("Point of no return"), pnr == null ? (r == null || r.Rows.Count == 0 ? "–" : UiText.Translate("None")) : pnr.Label,
                         pnr == null ? fore : BingoPanel.StatusColor(BingoStatus.Below)),
                 };
 
@@ -409,31 +409,31 @@ namespace MissionPlanner.Controls.PPS
                 else if (now != null && now.Status == BingoStatus.Below)
                 {
                     bannerColor = BingoPanel.StatusColor(BingoStatus.Below);
-                    text = "BELOW BINGO: " + Pct(now.ArrivalPercent) + " left, " + Pct(now.BingoPercent) + " needed to get home";
+                    text = UiText.Format($"BELOW BINGO: {Pct(now.ArrivalPercent)} left, {Pct(now.BingoPercent)} needed to get home");
                     flashing = true;
                 }
                 else if (pnr != null)
                 {
                     bannerColor = BingoPanel.StatusColor(BingoStatus.Below);
-                    text = "Point of no return at " + pnr.Label + ": " +
-                           (pnr.Status == BingoStatus.Unreachable ? "the wind is stronger than the airspeed" : "arrives below bingo");
+                    text = UiText.Format($"Point of no return at {pnr.Label}: ") +
+                           (pnr.Status == BingoStatus.Unreachable ? UiText.Translate("the wind is stronger than the airspeed") : UiText.Translate("arrives below bingo"));
                 }
                 else if (mo)
                 {
                     bannerColor = MoColor;
-                    text = "MO MODE: no reserve, no regrets";
+                    text = UiText.Translate("MO MODE: no reserve, no regrets");
                 }
                 else
                 {
                     bannerColor = BingoPanel.StatusColor(BingoStatus.Ok);
                     var last = r.Rows.LastOrDefault();
                     text = last == null
-                        ? "The mission has no waypoints"
-                        : "Every waypoint stays above bingo; " + Pct(last.ArrivalPercent) + " left at " + last.Label;
+                        ? UiText.Translate("The mission has no waypoints")
+                        : UiText.Format($"Every waypoint stays above bingo; {Pct(last.ArrivalPercent)} left at {last.Label}");
                 }
 
                 if (mo && (pnr != null || flashing))
-                    text = "MO MODE  ·  " + text;
+                    text = UiText.Translate("MO MODE  ·  ") + text;
 
                 var banner = new Rectangle(4, Height - BannerHeight - 6, Width - 8, BannerHeight);
                 bool lit = !flashing || tick % 2 == 0;

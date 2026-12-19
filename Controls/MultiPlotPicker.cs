@@ -37,7 +37,7 @@ namespace MissionPlanner.Controls
 
         public MultiPlotPicker()
         {
-            Text = "Add Data";
+            Text = UiText.Translate("Add Data");
             ClientSize = new Size(620, 620);
             MinimumSize = new Size(360, 300);
             StartPosition = FormStartPosition.CenterParent;
@@ -49,7 +49,7 @@ namespace MissionPlanner.Controls
             {
                 Dock = DockStyle.Top,
                 Font = new Font(Font.FontFamily, 10),
-                PlaceholderText = "Search Status values and MAVLink fields",
+                PlaceholderText = UiText.Translate("Search Status values and MAVLink fields"),
                 PlaceholderColor = Color.Gray,
                 MinimumSize = new Size(0, 28),
                 Height = 28
@@ -71,18 +71,18 @@ namespace MissionPlanner.Controls
                     Add(new[] {(Entry) _list.SelectedItem});
             };
 
-            _add = new MyButton {Text = "Add", Width = 90, Height = 26, Enabled = false, Margin = new Padding(8, 0, 0, 0)};
+            _add = new MyButton {Text = UiText.Translate("Add"), Width = 90, Height = 26, Enabled = false, Margin = new Padding(8, 0, 0, 0)};
             _add.Click += (s, e) => Add(_list.SelectedItems.Cast<Entry>());
             var cancel = new MyButton
             {
-                Text = "Cancel", Width = 90, Height = 26, DialogResult = DialogResult.Cancel, Margin = new Padding(8, 0, 0, 0)
+                Text = UiText.Translate("Cancel"), Width = 90, Height = 26, DialogResult = DialogResult.Cancel, Margin = new Padding(8, 0, 0, 0)
             };
             CancelButton = cancel;
 
             var hint = new Label
             {
                 AutoSize = true,
-                Text = "Ctrl or Shift to choose several",
+                Text = UiText.Translate("Ctrl or Shift to choose several"),
                 Margin = new Padding(0, 6, 0, 0)
             };
 
@@ -152,6 +152,12 @@ namespace MissionPlanner.Controls
             Close();
         }
 
+        // A translated prefix must not hide matches for the original English label.
+        private static string SearchText(string text, string original)
+        {
+            return (text == original ? text : text + " " + original).ToLowerInvariant();
+        }
+
         // the lines whose text has every word of the search
         private void Filter()
         {
@@ -187,10 +193,14 @@ namespace MissionPlanner.Controls
                     description = name;
                 }
 
-                var text = "Status: " + name + (description != name ? "  (" + description + ")" : "");
+                var label = name + (description != name ? "  (" + description + ")" : "");
+                var original = "Status: " + label;
+                if (description == name && System.Globalization.CultureInfo.CurrentUICulture.Name == "zh-CN")
+                    label = TelemetryFieldPresentation.SourceFieldLabel(name);
+                var text = UiText.Format($"Status: {label}");
                 entries.Add(new Entry
                 {
-                    Graph = MultiPlotGraph.ForStatus(name), Text = text, Search = text.ToLowerInvariant()
+                    Graph = MultiPlotGraph.ForStatus(name), Text = text, Search = SearchText(text, original)
                 });
             }
 
@@ -231,12 +241,13 @@ namespace MissionPlanner.Controls
 
                         var key = new MAVLinkFieldKey(mav.sysid, mav.compid, info.msgid, info.name, field);
                         var units = MAVLinkFields.Units(field);
-                        var text = key.Title + (units.Length > 0 ? "  [" + units + "]" : "");
+                        var suffix = units.Length > 0 ? "  [" + units + "]" : "";
+                        var text = MAVLinkFieldGraph.DisplayTitle(key) + suffix;
                         fields.Add(new Entry
                         {
                             Graph = MultiPlotGraph.ForField(mav.sysid, mav.compid, info.msgid, field.Name),
                             Text = text,
-                            Search = text.ToLowerInvariant()
+                            Search = SearchText(text, key.Title + suffix)
                         });
                     }
                 }

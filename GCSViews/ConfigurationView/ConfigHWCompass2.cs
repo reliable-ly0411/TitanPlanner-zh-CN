@@ -414,7 +414,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                     lbl_obmagresult.AppendText("id:" + obj.compass_id + " x:" + obj.ofs_x.ToString("0.0") + " y:" +
                                                obj.ofs_y.ToString("0.0") + " z:" +
-                                               obj.ofs_z.ToString("0.0") + " fit:" + obj.fitness.ToString("0.0") + " " +
+                                               obj.ofs_z.ToString("0.0") + UiText.Translate(" fit:") + obj.fitness.ToString("0.0") + " " +
                                                (MAVLink.MAG_CAL_STATUS)obj.cal_status + "\n");
 
                     try

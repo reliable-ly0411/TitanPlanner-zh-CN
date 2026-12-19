@@ -122,7 +122,7 @@ namespace MissionPlanner.GCSViews
             {
                 int start = a.Key;
                 var text = string.Format(CultureInfo.CurrentCulture,
-                    "Edit autoland: rows {0} to {1}, landing heading {2:000}", start + 1,
+                    UiText.Translate("Edit autoland: rows {0} to {1}, landing heading {2:000}"), start + 1,
                     start + AutolandPattern.RowCount, Math.Round(a.Value.Params.HeadingDeg) % 360);
                 var item = new ToolStripMenuItem(text) {Checked = start == autolandSelected};
                 item.Click += (s, e) => EditAutoland(start);
@@ -133,8 +133,8 @@ namespace MissionPlanner.GCSViews
                 autolandMenu.Items.Add(new ToolStripSeparator());
 
             var add = new ToolStripMenuItem(autolands.Count > 0
-                ? "Add another autoland at the map center"
-                : "Add autoland at the map center");
+                ? UiText.Translate("Add another autoland at the map center")
+                : UiText.Translate("Add autoland at the map center"));
             add.Click += (s, e) => InsertAutoland(new PointLatLngAlt(MainMap.Position.Lat, MainMap.Position.Lng, 0));
             autolandMenu.Items.Add(add);
 
@@ -204,11 +204,11 @@ namespace MissionPlanner.GCSViews
             var radius = LoiterRadiusMeters();
             if (radius.HasValue)
             {
-                source = "loiter radius box";
+                source = UiText.Translate("loiter radius box");
                 return radius.Value;
             }
 
-            source = "default";
+            source = UiText.Translate("default");
             return AutolandPattern.DefaultLoiterRadiusM;
         }
 
@@ -265,7 +265,7 @@ namespace MissionPlanner.GCSViews
         {
             if ((MAVLink.MAV_MISSION_TYPE) cmb_missiontype.SelectedValue != MAVLink.MAV_MISSION_TYPE.MISSION)
             {
-                CustomMessageBox.Show("The autoland sequence is part of a mission: switch the list to Mission first.",
+                CustomMessageBox.Show(UiText.Translate("The autoland sequence is part of a mission: switch the list to Mission first."),
                     Strings.ERROR);
                 return;
             }
@@ -396,10 +396,10 @@ namespace MissionPlanner.GCSViews
                 return;
 
             if (CustomMessageBox.Show(
-                    "Convert this autoland sequence to plain waypoints?\n\n" +
+                    UiText.Translate("Convert this autoland sequence to plain waypoints?\n\n" +
                     "The waypoints stay as they are and can then be edited one by one, but the sequence can no " +
-                    "longer be edited as an autoland. This can't be undone.",
-                    "Convert to waypoints", MessageBoxButtons.YesNo) != (int) DialogResult.Yes)
+                    "longer be edited as an autoland. This can't be undone."),
+                    UiText.Translate("Convert to waypoints"), MessageBoxButtons.YesNo) != (int) DialogResult.Yes)
                 return;
 
             string fingerprint;
@@ -588,14 +588,14 @@ namespace MissionPlanner.GCSViews
 
                 foreach (var corner in layout.BoxCorners)
                     autolandOverlay.Markers.Add(new GMapMarkerAutolandHandle(corner, a.Key, AutolandHandle.Corner)
-                        {ToolTipText = "Drag to resize the landing box", ToolTipMode = MarkerTooltipMode.OnMouseOver});
+                        {ToolTipText = UiText.Translate("Drag to resize the landing box"), ToolTipMode = MarkerTooltipMode.OnMouseOver});
                 autolandOverlay.Markers.Add(new GMapMarkerAutolandHandle(layout.DownwindMiddle, a.Key,
                         AutolandHandle.Offset)
-                    {ToolTipText = "Drag to move the downwind leg", ToolTipMode = MarkerTooltipMode.OnMouseOver});
+                    {ToolTipText = UiText.Translate("Drag to move the downwind leg"), ToolTipMode = MarkerTooltipMode.OnMouseOver});
                 autolandOverlay.Markers.Add(new GMapMarkerAutolandHandle(layout.BaseEnd, a.Key, AutolandHandle.Rotate)
-                    {ToolTipText = "Drag to turn the landing heading", ToolTipMode = MarkerTooltipMode.OnMouseOver});
+                    {ToolTipText = UiText.Translate("Drag to turn the landing heading"), ToolTipMode = MarkerTooltipMode.OnMouseOver});
                 autolandOverlay.Markers.Add(new GMapMarkerAutolandHandle(layout.Land, a.Key, AutolandHandle.Move)
-                    {ToolTipText = "Drag to move the landing", ToolTipMode = MarkerTooltipMode.OnMouseOver});
+                    {ToolTipText = UiText.Translate("Drag to move the landing"), ToolTipMode = MarkerTooltipMode.OnMouseOver});
             }
 
             // above the mission, so the handles win over the waypoints they sit on

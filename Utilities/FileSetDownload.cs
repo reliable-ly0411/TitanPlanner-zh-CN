@@ -71,7 +71,7 @@ namespace MissionPlanner.Utilities
 
         public Stage State => _state;
 
-        public string CheckingLine => "Looking for newer files (" + Items.Count + ")";
+        public string CheckingLine => UiText.Format($"Looking for newer files ({Items.Count})");
 
         /// <summary>The file being fetched, or null.</summary>
         public string Current => _current;
@@ -136,7 +136,7 @@ namespace MissionPlanner.Utilities
                         log.Warn("Download of " + item.Url + " failed", ex);
                         if (!File.Exists(item.Path))
                         {
-                            _error = "Couldn't download " + item.Name + ": " + Reason(ex);
+                            _error = UiText.Format($"Couldn't download {item.Name}: {Reason(ex)}");
                             _state = Stage.Failed;
                             return;
                         }
@@ -245,7 +245,7 @@ namespace MissionPlanner.Utilities
                                 catch (Exception) when (stall.IsCancellationRequested)
                                 {
                                     cancel.ThrowIfCancellationRequested();
-                                    throw new TimeoutException("nothing arrived for " + StallSeconds + " s");
+                                    throw new TimeoutException(UiText.Format($"nothing arrived for {StallSeconds} s"));
                                 }
 
                                 if (read == 0)
@@ -270,7 +270,7 @@ namespace MissionPlanner.Utilities
             catch (OperationCanceledException) when (!cancel.IsCancellationRequested)
             {
                 // the stall's timeout, not a cancel
-                throw new TimeoutException("no answer for " + StallSeconds + " s");
+                throw new TimeoutException(UiText.Format($"no answer for {StallSeconds} s"));
             }
             finally
             {

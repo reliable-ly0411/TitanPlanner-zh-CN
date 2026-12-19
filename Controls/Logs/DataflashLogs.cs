@@ -536,7 +536,7 @@ namespace MissionPlanner.Controls.Logs
             uint done = _finished + Math.Min(_current, _currentSize);
             _bar.Value = _total == 0 ? 0 : Math.Min(1.0, done / (double) _total);
             SetStatus(LogDownloadText.Progress(_currentLog, _currentIndex, _currentCount, done, _total,
-                (DateTime.Now - _started).TotalSeconds), StatusTone.Info);
+                (DateTime.Now - _started).TotalSeconds, display: true), StatusTone.Info);
         }
 
         private void Downloaded(int done, int count, string failure, bool canceled)
@@ -619,7 +619,7 @@ namespace MissionPlanner.Controls.Logs
         private static string[] PickTextLogs()
         {
             using (var dialog = new OpenFileDialog
-                       {Filter = "Text log (*.log)|*.log", Multiselect = true, RestoreDirectory = true})
+                       {Filter = UiText.Translate("Text log (*.log)") + "|*.log", Multiselect = true, RestoreDirectory = true})
             {
                 try
                 {
