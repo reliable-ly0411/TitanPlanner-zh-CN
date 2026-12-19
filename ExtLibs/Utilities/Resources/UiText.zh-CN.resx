@@ -2449,6 +2449,10 @@ Windows 用户请从以下网址下载并安装 MinGW 版：https://gstreamer.fr
     <value>ArduCopter 固件 4.5.7 正式版（2a3dc4b7）</value>
     <comment>"ArduCopter V4.5.7 (2a3dc4b7)"</comment>
   </data>
+  <data name="37ffa6963f9b521eff5f08686a0ae5422711bc4bf033f789498034e628347809" xml:space="preserve">
+    <value>ArduCopter 固件版本 4.5.7（f8d13d34）</value>
+    <comment>"ArduCopter V4.5.7 (f8d13d34)"</comment>
+  </data>
   <data name="dae241b3455f19d3513f296e6a72a212846c96e7c534db3e397ff40dd21dd2d0" xml:space="preserve">
     <value>ArduCopter 固件版本 4.6.0（9cc2b9d5）</value>
     <comment>"ArduCopter V4.6.0 (9cc2b9d5)"</comment>
@@ -2461,6 +2465,10 @@ Windows 用户请从以下网址下载并安装 MinGW 版：https://gstreamer.fr
     <value>ArduCopter 固件 4.6.3 正式版（c10adf90）</value>
     <comment>"ArduCopter V4.6.3 (c10adf90)"</comment>
   </data>
+  <data name="c632fa6baf1ee1726700730cd202216d7d56a585ad1d51945387789a8799dd1e" xml:space="preserve">
+    <value>ArduCopter 固件版本 4.7.0-dev（e4b9f5b4）</value>
+    <comment>"ArduCopter V4.7.0-dev (e4b9f5b4)"</comment>
+  </data>
   <data name="9e038293a2d632f3bd9770be36573f37120563b8cdd0e6a499bab1cf7fecf242" xml:space="preserve">
     <value>ArduCopter 固件 4.7.3 正式版（4197cedf）</value>
     <comment>"ArduCopter V4.7.3 (4197cedf)"</comment>
@@ -2472,6 +2480,10 @@ Windows 用户请从以下网址下载并安装 MinGW 版：https://gstreamer.fr
   <data name="ae5452ae2e57f6767a0136ad0d33285fedea794ae46d0f7e47461f2bd5751cf8" xml:space="preserve">
     <value>ArduCopter 固件 4.8.0 开发版（a74db4b1）</value>
     <comment>"ArduCopter V4.8.0-dev (a74db4b1)"</comment>
+  </data>
+  <data name="8a585ca54b74f99215dff0adb3e4939a4208b1a5c524563a15a556905fdbbabf" xml:space="preserve">
+    <value>ArduCopter 固件 4.8.0 开发版（f6f7ff25）</value>
+    <comment>"ArduCopter V4.8.0-dev (f6f7ff25)"</comment>
   </data>
   <data name="e945c5b4c9fe7fa4c1118a4ffd48366cefbfac4d53ad96a5381c81cba989e854" xml:space="preserve">
     <value>ArduPilot 已就绪</value>
@@ -2529,6 +2541,10 @@ Windows 用户请从以下网址下载并安装 MinGW 版：https://gstreamer.fr
     <value>ArduPlane 固件 4.8.0 开发版（a74db4b1）</value>
     <comment>"ArduPlane V4.8.0-dev (a74db4b1)"</comment>
   </data>
+  <data name="b732084f648825994df4735012c2b1943af258ee1b6530fa85d947a5e74f8f6b" xml:space="preserve">
+    <value>ArduPlane 固件 4.8.0 开发版（f6f7ff25）</value>
+    <comment>"ArduPlane V4.8.0-dev (f6f7ff25)"</comment>
+  </data>
   <data name="9a1ec6471302573b84f24b97560ea63bcf1733a7662ec9186ad5ade796d7695a" xml:space="preserve">
     <value>ArduPlane 固件 4.8.0 开发版（fe7540b4）</value>
     <comment>"ArduPlane V4.8.0-dev (fe7540b4)"</comment>
@@ -2550,6 +2566,10 @@ Windows 用户请从以下网址下载并安装 MinGW 版：https://gstreamer.fr
   <data name="5631834b69284cdabb7ab84a9e1dd023e91ac923bad21044a99c8272c04798a6" xml:space="preserve">
     <value>ArduRover 固件 4.8.0 开发版（a74db4b1）</value>
     <comment>"ArduRover V4.8.0-dev (a74db4b1)"</comment>
+  </data>
+  <data name="0d9d6addd228551d7cba4d804ba1b79e3334e0ef9776616f912a4a6730e5b9d6" xml:space="preserve">
+    <value>ArduRover 固件 4.8.0 开发版（f6f7ff25）</value>
+    <comment>"ArduRover V4.8.0-dev (f6f7ff25)"</comment>
   </data>
   <data name="c7b8cb2ea196810d4469e500bf93dfe26a1b4155df481024524ad468c5c79838" xml:space="preserve">
     <value>ArduPilot 任务|*.waypoints;*.txt</value>
@@ -14465,6 +14485,10 @@ Ctrl+O 从文件加载</value>
   <data name="ebc01ec42a0ef25257ead102e95c606564da6740edb2cbea6f4d18d8ff3baa12" xml:space="preserve">
     <value>GPS {0}：检测到 u-blox</value>
     <comment>"GPS {0}: detected u-blox"</comment>
+  </data>
+  <data name="73b6f0b49fe29fd516cade94f65ff9d4586c3145240d9553cc73b9c90f5c8a32" xml:space="preserve">
+    <value>GPS {0}：以 230400 baud 探测 u-blox</value>
+    <comment>"GPS {0}: probing for u-blox at 230400 baud"</comment>
   </data>
   <data name="4b492d2b492f7d715084f1fc290b6afa69c94a2b233cb86beaef6332f852d796" xml:space="preserve">
     <value>GPS {0}：以 {1} baud 探测 u-blox</value>
@@ -39068,6 +39092,10 @@ VLAN 标记</value>
   <data name="577abb5b2c1c15bf092841b3cbf81d92b4c45420d1d40284963e04ee7ef4deff" xml:space="preserve">
     <value>RC{0}：罗盘学习开关处于低位</value>
     <comment>"RC{0}: CompassLearn LOW"</comment>
+  </data>
+  <data name="24f0cdbee332da399f3ac53683544cf42580ff0c42363322713c5a1b81cde4d7" xml:space="preserve">
+    <value>遥控通道 {0}：GPS 禁用开关在低位</value>
+    <comment>"RC{0}: GPSDisable LOW"</comment>
   </data>
   <data name="87e7a3a21c8180462d139526cf5b26700f113487f9dd316d47b9f2e0a8c47344" xml:space="preserve">
     <value>拒绝任务项：对端 ID 不匹配</value>

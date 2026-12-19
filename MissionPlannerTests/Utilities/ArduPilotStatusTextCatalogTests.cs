@@ -32,6 +32,22 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void SitlCopterBannersFollowReportedBuildAndAircraftType()
+        {
+            const string display = "TranslateDisplay";
+            const string beta = "ArduCopter V4.7.4-beta1 (87818d91)";
+            const string dev = "ArduCopter V4.8.0-dev (f6f7ff25)";
+            Assert.AreEqual("ArduCopter 固件 4.7.4 测试版 1（87818d91）",
+                Translate(Vehicle.HELICOPTER, 0x04070480, "87818d91", Severity.INFO, beta, entryPoint: display));
+            Assert.IsNull(Translate(Vehicle.HELICOPTER, 0x040704ff, "87818d91", Severity.INFO, beta, entryPoint: display));
+            Assert.AreEqual("ArduCopter 固件 4.8.0 开发版（f6f7ff25）",
+                Translate(Vehicle.QUADROTOR, 0x04080000, "f6f7ff25", Severity.INFO, dev, entryPoint: display));
+            Assert.IsNull(Translate(Vehicle.QUADROTOR, 0x04080000, "a74db4b1", Severity.INFO, dev, entryPoint: display));
+            Assert.IsNull(Translate(Vehicle.FIXED_WING, 0x04080000, "f6f7ff25", Severity.INFO, dev, entryPoint: display));
+            Assert.IsNull(Translate(Vehicle.QUADROTOR, 0x04080000, "f6f7ff25", Severity.INFO, dev));
+        }
+
+        [TestMethod]
         public void LegacyAutoTuneUsesExactWireHashAndIsDisplayOnly()
         {
             const string hash = "cb570c0\0";

@@ -11773,5 +11773,12 @@
   "AutoTune: WFL (Angle(P)) ({0} > 5.000000)": "自动调参：等待恢复水平，俯仰角度（{0} > 5.000000）",
   "AutoTune: WFL (Rate(P)) ({0} > 10.00000)": "自动调参：等待恢复水平，俯仰角速度（{0} > 10.00000）",
   "AutoTune: WFL (Angle(Y)) ({0} > 5.000000)": "自动调参：等待恢复水平，偏航角度（{0} > 5.000000）",
-  "AutoTune: WFL (Rate(Y)) ({0} > 7.500000)": "自动调参：等待恢复水平，偏航角速度（{0} > 7.500000）"
+  "AutoTune: WFL (Rate(Y)) ({0} > 7.500000)": "自动调参：等待恢复水平，偏航角速度（{0} > 7.500000）",
+  "RC{0}: GPSDisable LOW": "遥控通道 {0}：GPS 禁用开关在低位",
+  "ArduCopter V4.7.0-dev (e4b9f5b4)": "ArduCopter 固件版本 4.7.0-dev（e4b9f5b4）",
+  "ArduCopter V4.5.7 (f8d13d34)": "ArduCopter 固件版本 4.5.7（f8d13d34）",
+  "GPS {0}: probing for u-blox at 230400 baud": "GPS {0}：以 230400 baud 探测 u-blox",
+  "ArduCopter V4.8.0-dev (f6f7ff25)": "ArduCopter 固件 4.8.0 开发版（f6f7ff25）",
+  "ArduPlane V4.8.0-dev (f6f7ff25)": "ArduPlane 固件 4.8.0 开发版（f6f7ff25）",
+  "ArduRover V4.8.0-dev (f6f7ff25)": "ArduRover 固件 4.8.0 开发版（f6f7ff25）"
 }
