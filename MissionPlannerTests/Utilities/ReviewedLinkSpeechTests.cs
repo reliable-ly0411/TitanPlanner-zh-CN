@@ -516,6 +516,84 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void PlaneReplayBeforeVersionSpeaksOnlyTheOriginalRecoveryNotice()
+        {
+            const string raw = "Throttle failsafe off";
+            const string expected = "油门失效保护已解除";
+            WithSpeech(_ =>
+            {
+                var speaker = new CaptionSpeaker();
+                MAVLinkInterface.Speech = speaker;
+                using (var replay = new Replay())
+                {
+                    replay.Heartbeat(MAV_TYPE.FIXED_WING, MAV_AUTOPILOT.ARDUPILOTMEGA);
+                    Settings.Instance["severity"] = "3";
+                    replay.Status(raw);
+                    Assert.AreEqual(0, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "4";
+                    replay.Status(raw);
+                    var state = replay.Receiver.MAV.cs;
+                    Assert.AreEqual(raw, state.messages[1].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.WARNING, state.messages[1].severity);
+                    Assert.AreEqual(raw, state.messageHigh);
+                    CollectionAssert.AreEqual(new[] { expected }, speaker.Accepted);
+                    CollectionAssert.AreEqual(new[] { expected }, speaker.Captions);
+
+                    replay.Prove(MAV_TYPE.FIXED_WING, 0x04070480u, "87818d91");
+                    var readback = typeof(CurrentState).GetMethod("SpeakHighMessageIfChanged",
+                        BindingFlags.Instance | BindingFlags.NonPublic);
+                    Assert.AreEqual(raw, readback.Invoke(state, new object[] { speaker, "" }));
+                    CollectionAssert.AreEqual(new[] { expected }, speaker.Accepted);
+                }
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void PlaneReplayBeforeVersionRequiresCompleteUncontestedSource()
+        {
+            const string raw = "Throttle failsafe off";
+            const MAV_AUTOPILOT ap = MAV_AUTOPILOT.ARDUPILOTMEGA;
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Heartbeat(MAV_TYPE.FIXED_WING, ap, system: 2);
+                    replay.Status(raw);
+                    replay.Heartbeat(MAV_TYPE.FIXED_WING, ap);
+                    replay.Status(raw, component: 42);
+                    replay.Status(raw, MAV_SEVERITY.CRITICAL);
+                    replay.Status(raw + "\0X");
+                    replay.Status(raw, id: 11);
+                    replay.Status(raw + "!");
+                    replay.Status("Throttle failsafe on");
+                    replay.Heartbeat(MAV_TYPE.QUADROTOR, ap);
+                    replay.Status(raw);
+                    CollectionAssert.AreEqual(new[] { raw, raw, raw, raw, raw, raw + "!", "Throttle failsafe on", raw },
+                        speaker.Accepted);
+                }
+                foreach (var autopilot in new[] { MAV_AUTOPILOT.PX4, ap })
+                using (var replay = new Replay())
+                {
+                    speaker.Accepted.Clear();
+                    replay.Heartbeat(MAV_TYPE.FIXED_WING, autopilot);
+                    if (autopilot == ap)
+                        replay.Status("ArduCopter V4.3.0-dev (f5462df0)", MAV_SEVERITY.INFO);
+                    replay.Status(raw);
+                    CollectionAssert.AreEqual(new[] { raw }, speaker.Accepted);
+                }
+                using (var replay = new Replay())
+                {
+                    speaker.Accepted.Clear();
+                    replay.Prove(MAV_TYPE.FIXED_WING, 0x040704ffu, "87818d91");
+                    replay.Status(raw);
+                    CollectionAssert.AreEqual(new[] { raw }, speaker.Accepted);
+                }
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void RecordedPlaneThrottleWarningsKeepTheOriginalLevelAndBuild() =>
             CheckPlaneThrottleWarning("Throttle failsafe off", "油门失效保护已解除");
 

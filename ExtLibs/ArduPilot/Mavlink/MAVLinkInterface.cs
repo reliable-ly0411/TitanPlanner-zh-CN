@@ -5876,7 +5876,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                         voiceSuffix = VerifiedSuffix(healthSpeech);
                 }
                 if (voiceSuffix == null && replayLiteral)
-                    voiceSuffix = speechProofGeneration.ReplayDiagnosticSpeech(sysid, sev, logdata);
+                    voiceSuffix = speechProofGeneration.ReplayDiagnosticSpeech(sysid, sev, logdata, sourceText.text);
                 speechAlert = new FirmwareSpeechAlert(() =>
                 {
                     if (!MissionPlanner.ArduPilot.Common.UseEnhancedSpeech ||
