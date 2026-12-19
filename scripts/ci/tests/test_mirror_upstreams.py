@@ -1,4 +1,5 @@
 """Exercise the mirror CLI against local Git remotes, without live credentials."""
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -36,6 +37,10 @@ class MirrorTests(unittest.TestCase):
         self.git('checkout', '--orphan', 'mission')
         self.mission_base = self.commit('MP old')
         self.git('push', 'origin', 'HEAD:refs/heads/missionmain')
+        workflow = self.work / '.github/workflows/example.yml'
+        workflow.parent.mkdir(parents=True)
+        workflow.write_text('name: upstream workflow\n')
+        self.git('add', '.github')
         self.mission_head = self.commit('MP new')
         self.git('push', mission.as_uri(), 'HEAD:refs/heads/master')
 
@@ -53,7 +58,9 @@ class MirrorTests(unittest.TestCase):
         return self.git('ls-remote', '--refs', 'origin', 'refs/heads/' + branch).split()[0]
 
     def mirror(self, *args):
-        return subprocess.run([sys.executable, str(SCRIPT), *args], cwd=self.work,
+        env = dict(os.environ, GITHUB_EVENT_NAME='schedule')
+        env.pop('GITHUB_STEP_SUMMARY', None)
+        return subprocess.run([sys.executable, str(SCRIPT), *args], cwd=self.work, env=env,
                               capture_output=True, text=True)
 
     def reject_mission_push(self):
@@ -82,7 +89,7 @@ done
         self.assertEqual(self.remote('Titanmain'), self.titan_head)
         self.assertEqual(self.remote('missionmain'), self.mission_base)
 
-    def test_mission_can_advance_without_changing_titan(self):
+    def test_scheduled_workflow_change_advances_mission_without_changing_titan(self):
         mission = self.mirror('missionmain')
         self.assertEqual(mission.returncode, 0, mission.stdout + mission.stderr)
         self.assertEqual(self.remote('missionmain'), self.mission_head)
@@ -113,6 +120,37 @@ done
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(self.remote('Titanmain'), self.titan_head)
         self.assertEqual(self.remote('missionmain'), self.mission_base)
+
+    def test_github_mode_checks_the_actual_remote_after_a_non_forced_patch(self):
+        # Route both reads and the API write to the local Git fixture.
+        self.git('config', 'url.' + self.origin.as_uri() + '.insteadOf',
+                 'https://github.com/reliable-ly0411/TitanPlanner-zh-CN.git')
+        tool = self.work / 'gh'
+        tool.write_text("""#!/bin/sh
+set -eu
+test "$*" = "api --hostname github.com --silent repos/reliable-ly0411/TitanPlanner-zh-CN/git/refs/heads/missionmain -X PATCH -f sha=$EXPECTED -F force=false"
+if test -f simulate-no-write; then exit 0; fi
+git push origin "$EXPECTED:refs/heads/missionmain"
+""")
+        tool.chmod(0o755)
+        from unittest.mock import patch
+        with patch.dict(os.environ, PATH=str(self.work) + os.pathsep + os.environ['PATH'],
+                        EXPECTED=self.mission_head):
+            marker = self.work / 'simulate-no-write'
+            marker.touch()
+            result = self.mirror('missionmain', '--github')
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('did not match', result.stderr)
+            marker.unlink()
+            self.reject_mission_push()
+            result = self.mirror('missionmain', '--github')
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('workflow write permission denied', result.stderr)
+            (self.origin / 'hooks' / 'pre-receive').unlink()
+            result = self.mirror('missionmain', '--github')
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual(self.remote('missionmain'), self.mission_head)
+            self.assertEqual(self.remote('Titanmain'), self.titan_base)
 
     def test_cli_rejects_unknown_or_multiple_mirrors(self):
         for args in (('unknown',), ('Titanmain', 'missionmain')):
