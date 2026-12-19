@@ -12,10 +12,16 @@ namespace MissionPlanner
         private const int Px4Rc190Plane = -3;
         private const int Px4Dev123Quad = -4;
         private const int Px4RecordedPlaneB401 = -5;
+        private const int Px4Dev140Quad = -6;
 
         private static int RecordedPx4Build(MAVLink.mavlink_autopilot_version_t ver)
         {
             var hash = ver.flight_custom_version;
+            // VOXL 2 recording: no USB identifiers. Keep the independent board number and all eight bytes.
+            if (ver.flight_sw_version == 0x010e0000 && ver.board_version == 1 &&
+                ver.vendor_id == 0 && ver.product_id == 0 &&
+                FullBinaryFingerprint(hash, 0x69, 0x00, 0x02, 0x37, 0x17, 0x98, 0xc5, 0x8e))
+                return Px4Dev140Quad;
             if (ver.board_version != ver.product_id) return 0;
             if (ver.vendor_id == 9900 && ver.flight_sw_version == 0x01060500)
             {
@@ -39,7 +45,7 @@ namespace MissionPlanner
 
         private static bool IsRecordedPx4(int version) =>
             version == Px4Dev165Plane || version == Px4Dev165Vtol ||
-            version == Px4Rc190Plane || version == Px4Dev123Quad || version == Px4RecordedPlaneB401;
+            version == Px4Rc190Plane || version == Px4Dev123Quad || version == Px4RecordedPlaneB401 || version == Px4Dev140Quad;
 
         private static bool RecordedPx4Source(State state)
         {
@@ -50,6 +56,7 @@ namespace MissionPlanner
                 case Px4RecordedPlaneB401:
                 case Px4Rc190Plane: return state.HeartbeatType == (byte)MAVLink.MAV_TYPE.FIXED_WING;
                 case Px4Dev165Vtol: return state.HeartbeatType == (byte)MAVLink.MAV_TYPE.VTOL_TAILSITTER_QUADROTOR;
+                case Px4Dev140Quad:
                 case Px4Dev123Quad: return state.HeartbeatType == (byte)MAVLink.MAV_TYPE.QUADROTOR;
                 default: return false;
             }
@@ -71,6 +78,7 @@ namespace MissionPlanner
             const byte info = (byte)MAVLink.MAV_SEVERITY.INFO;
             const byte critical = (byte)MAVLink.MAV_SEVERITY.CRITICAL;
             const byte emergency = (byte)MAVLink.MAV_SEVERITY.EMERGENCY;
+            if (build == Px4Dev140Quad) return RecordedQuad140Text(raw, severity);
             if (severity == info && raw == "Takeoff detected") return () => ReviewedLiteral(raw);
             if (severity == info && raw == "Landing detected" &&
                 (build == Px4Dev165Vtol || build == Px4Dev123Quad)) return () => ReviewedLiteral(raw);
@@ -197,6 +205,94 @@ namespace MissionPlanner
                 var match = rule.Pattern.Match(raw);
                 if (match.Success) return ReviewedNumericFormat(rule.Key, match);
             }
+            return null;
+        }
+
+        private static readonly Regex RecordedLog140 = ExactHistoricalFormat(
+            @"\[logger\] (/data/px4/log/[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])/(?:[01][0-9]|2[0-3])_[0-5][0-9]_[0-5][0-9]\.ulg)\t");
+        private static readonly Regex RecordedPending = ExactHistoricalFormat(@"\[cal\] pending:(" + PendingOrientations + ")");
+        private const string RecordedAxis = @"(-?(?:0|[1-9][0-9]?)\.[0-9]{3})";
+        private static readonly Regex RecordedSideResult = ExactHistoricalFormat(
+            @"\[cal\] (" + CalibrationOrientation + @") side result: \[" + RecordedAxis + " " + RecordedAxis + " " + RecordedAxis + @"\]");
+
+        private static Func<string> RecordedQuad140Text(string raw, byte severity)
+        {
+            if (severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL)
+            {
+                switch (raw)
+                {
+                    case "Preflight Fail: Kill switch engaged":
+                    case "Preflight Fail: Flight termination active":
+                    case "Preflight Fail: Attitude failure (roll)":
+                    case "Preflight Fail: Attitude failure (pitch)":
+                    case "Preflight Fail: Yaw estimate error":
+                    case "Preflight Fail: heading estimate not stable":
+                    case "Preflight Fail: velocity estimate error":
+                    case "Preflight Fail: position estimate error":
+                    case "Failsafe activated\t":
+                    case "Disarming denied! Not landed\t":
+                    case "Kill-switch engaged\t":
+                        return () => ReviewedLiteral(raw);
+                    default: return null;
+                }
+            }
+            if (severity != (byte)MAVLink.MAV_SEVERITY.INFO) return null;
+            switch (raw)
+            {
+                case "Kill-switch engaged\t":
+                case "Kill-switch disengaged\t":
+                case "Takeoff detected\t":
+                case "Armed by RC (switch)\t":
+                case "Disarmed by kill-switch\t":
+                case "Connection to ground station lost\t":
+                case "GCS connection regained\t":
+                case "Armed by external command\t":
+                case "[cal] hold vehicle still on a pending side":
+                case "[cal] detected rest position, hold still...":
+                case "[cal] back orientation detected":
+                case "[cal] Hold still, measuring back side":
+                case "[cal] back side done, rotate to a different side":
+                case "[cal] front orientation detected":
+                case "[cal] Hold still, measuring front side":
+                case "[cal] front side done, rotate to a different side":
+                case "[cal] left orientation detected":
+                case "[cal] Hold still, measuring left side":
+                case "[cal] left side done, rotate to a different side":
+                case "[cal] right orientation detected":
+                case "[cal] Hold still, measuring right side":
+                case "[cal] right side done, rotate to a different side":
+                case "[cal] up orientation detected":
+                case "[cal] Hold still, measuring up side":
+                case "[cal] up side done, rotate to a different side":
+                case "[cal] down orientation detected":
+                case "[cal] Hold still, measuring down side":
+                case "[cal] down side done, rotate to a different side":
+                case "[cal] calibration started: 2 gyro":
+                case "[cal] calibration done: gyro":
+                case "[cal] calibration started: 2 accel":
+                case "[cal] calibration done: accel":
+                case "[cal] calibration started: 2 level":
+                case "[cal] calibration done: level":
+                    return () => ReviewedLiteral(raw);
+                // The six-side sequence reports 17 per step. Preserve its last value verbatim.
+                case "[cal] progress <102>": return ReviewedFormat("[cal] progress <{0}>", "102");
+            }
+            var log = RecordedLog140.Match(raw);
+            if (log.Success) return ReviewedNumericFormat("[logger] {0}", log);
+            var progress = Px416CalibrationProgress.Match(raw);
+            if (progress.Success) return ReviewedNumericFormat("[cal] progress <{0}>", progress);
+            var pending = RecordedPending.Match(raw);
+            if (pending.Success && pending.Groups[1].Length != 0)
+            {
+                var sides = pending.Groups[1].Value.Substring(1).Split(' ');
+                return () => ReviewedFormat("[cal] pending:{0}",
+                    string.Join("、", Array.ConvertAll(sides, side => ReviewedLiteral("[cal] side " + side))))();
+            }
+            var result = RecordedSideResult.Match(raw);
+            if (result.Success)
+                return () => ReviewedFormat("[cal] {0} side result: [{1} {2} {3}]",
+                    ReviewedLiteral("[cal] side " + result.Groups[1].Value), result.Groups[2].Value,
+                    result.Groups[3].Value, result.Groups[4].Value)();
             return null;
         }
     }

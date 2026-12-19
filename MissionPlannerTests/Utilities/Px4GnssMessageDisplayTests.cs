@@ -64,6 +64,49 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void Px4VoxlReplayKeepsSeverityTabsAndCalibrationValues()
+        {
+            const ulong hash = 0x8ec5981737020069UL;
+            const uint version = 0x010e0000;
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            const string preflight = "Preflight Fail: Kill switch engaged";
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.QUADROTOR, version: version, hash: BitConverter.GetBytes(hash),
+                    vendor: 0, product: 0, board: 1);
+                replay.Status(preflight, critical, 0);
+                replay.Status(preflight, info, 0);
+                replay.Status("Takeoff detected\t", info, 0);
+                replay.Status("Takeoff detected", info, 0);
+                replay.Status("[cal] pending: back left right", info, 0);
+                replay.Status("[cal] pending: back back", info, 0);
+                replay.Status("[cal] up side result: [0.202 0.356 9.828]", info, 0);
+                replay.Status("[cal] up side result: [0.202 0.356 9.828", info, 0);
+                replay.Status("[cal] progress <102>", info, 0);
+                StringAssert.Contains(replay.Suffix(0), "紧急停止");
+                StringAssert.Contains(replay.Suffix(2), "起飞");
+                StringAssert.Contains(replay.Suffix(4), "后、左、右");
+                StringAssert.Contains(replay.Suffix(6), "0.202 0.356 9.828");
+                StringAssert.Contains(replay.Suffix(8), "102");
+                foreach (int i in new[] { 1, 3, 5, 7 }) Assert.IsNull(replay.Suffix(i));
+            }
+            foreach (var wrong in new (uint Version, ulong Hash, ushort Board)[]
+            {
+                (0x010e00ff, hash, 1), (version, hash + 1, 1), (version, hash, 0)
+            })
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(vehicle: MAV_TYPE.QUADROTOR, version: wrong.Version, hash: BitConverter.GetBytes(wrong.Hash),
+                        vendor: 0, product: 0, board: wrong.Board);
+                    replay.Status(preflight, critical, 0);
+                    Assert.IsNull(replay.Suffix(0));
+                }
+            }
+        }
+
+        [TestMethod]
         public void Px4UnmappedPlaneReplayRequiresTheRecordedBoardAndCompleteText()
         {
             const ulong hash = 0x76c6be19ac04cbe7UL;

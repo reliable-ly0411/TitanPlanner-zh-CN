@@ -48673,6 +48673,30 @@ http://www.magnetic-declination.com/</value>
     <value>[cal] 请确保传感器未测到气流</value>
     <comment>"[cal] Ensure sensor is not measuring wind"</comment>
   </data>
+  <data name="f793de817005086a1403cee069270c55da60f8f7244cbd3430aaad4d4f9c1222" xml:space="preserve">
+    <value>[cal] 请保持静止，正在测量后面</value>
+    <comment>"[cal] Hold still, measuring back side"</comment>
+  </data>
+  <data name="4507258a3ce367a724c9fcd26768bd0a97691f0eed4f7aef81b6a257d737cee6" xml:space="preserve">
+    <value>[cal] 请保持静止，正在测量下面</value>
+    <comment>"[cal] Hold still, measuring down side"</comment>
+  </data>
+  <data name="70c3760ddb4f04e0af58989332ba18abb961e7f76221721495c94acd9851917f" xml:space="preserve">
+    <value>[cal] 请保持静止，正在测量前面</value>
+    <comment>"[cal] Hold still, measuring front side"</comment>
+  </data>
+  <data name="dc90946150f078454ae74266cd44c65e1a604f5cb4edf42294a2efb07e1daa0f" xml:space="preserve">
+    <value>[cal] 请保持静止，正在测量左面</value>
+    <comment>"[cal] Hold still, measuring left side"</comment>
+  </data>
+  <data name="f4aa40d6f5ba41d33e5bf14d04b6df6691ae38c02e424052e1e026b2f848ea79" xml:space="preserve">
+    <value>[cal] 请保持静止，正在测量右面</value>
+    <comment>"[cal] Hold still, measuring right side"</comment>
+  </data>
+  <data name="14d9270b722b55154e9374f4a515912b9c9f08b69fc2c0f2e31250fc2f05982c" xml:space="preserve">
+    <value>[cal] 请保持静止，正在测量上面</value>
+    <comment>"[cal] Hold still, measuring up side"</comment>
+  </data>
   <data name="e8e336075bf7f9d78299101f93142b8160bd5a0aec0e58ef6fe7787102897418" xml:space="preserve">
     <value>[cal] 请保持静止，正在测量 {0} 面</value>
     <comment>"[cal] Hold still, measuring {0} side"</comment>
@@ -48713,21 +48737,53 @@ http://www.magnetic-declination.com/</value>
     <value>[cal] 空速偏移归零失败</value>
     <comment>"[cal] airspeed offset zero failed"</comment>
   </data>
+  <data name="0235e5528a6bb3b13be7134cd2464df85644eff8c6a525b24cd9c7239b721604" xml:space="preserve">
+    <value>[cal] 已检测到后面姿态</value>
+    <comment>"[cal] back orientation detected"</comment>
+  </data>
+  <data name="5ba5844fc35c6cce424d1896d49f60b9cfe09b146534835fd14699c995367503" xml:space="preserve">
+    <value>[cal] 后面校准完成，请转到另一面</value>
+    <comment>"[cal] back side done, rotate to a different side"</comment>
+  </data>
   <data name="fa376f3fc416bfbdaeac4a8849af5cb4979ae6e98ebbfb8236879d6f4f817c34" xml:space="preserve">
     <value>[cal] 校准已取消</value>
     <comment>"[cal] calibration cancelled"</comment>
+  </data>
+  <data name="53ff996bd41b056fca1c5a54ba6d0b02ed37e594b4319c39269cccf204cadb0b" xml:space="preserve">
+    <value>[cal] 加速度计校准完成</value>
+    <comment>"[cal] calibration done: accel"</comment>
   </data>
   <data name="c1475a9a5ecead7c56130cb21563b1b3525b5cc8e6497f1edbe9e1687784a506" xml:space="preserve">
     <value>[cal] 空速计校准完成</value>
     <comment>"[cal] calibration done: airspeed"</comment>
   </data>
+  <data name="f6cecc03cff80dedc64b8bc42851bfc12ecd66c35003f2df1c3eb180619164a6" xml:space="preserve">
+    <value>[cal] 陀螺仪校准完成</value>
+    <comment>"[cal] calibration done: gyro"</comment>
+  </data>
+  <data name="3eb599508faad70ffc229e44586df39b09ef4db3f2692e45d41f4a52bcb0a08e" xml:space="preserve">
+    <value>[cal] 水平校准完成</value>
+    <comment>"[cal] calibration done: level"</comment>
+  </data>
   <data name="c15f7feaf2ca3662dfda88f792da39b40673e7cc442a498d4b672212a6e9b9fe" xml:space="preserve">
     <value>[cal] 校准失败：保存校准数据失败</value>
     <comment>"[cal] calibration failed: calibration save failed"</comment>
   </data>
+  <data name="16623ff9f94842ec48c5b60e81f882d837d178bacd6773cc7ff95e8c58119964" xml:space="preserve">
+    <value>[cal] 加速度计校准已开始（校准协议版本 2）</value>
+    <comment>"[cal] calibration started: 2 accel"</comment>
+  </data>
   <data name="02d44f70e67b67c3b897287735830ccdce9899f3fece4242563576f79d3d22ca" xml:space="preserve">
     <value>[cal] 空速计校准已开始（校准协议版本 2）</value>
     <comment>"[cal] calibration started: 2 airspeed"</comment>
+  </data>
+  <data name="4a118144572f67f793b93cdde710a426ac868d67300fffecae5b6a9b69316198" xml:space="preserve">
+    <value>[cal] 陀螺仪校准已开始（校准协议版本 2）</value>
+    <comment>"[cal] calibration started: 2 gyro"</comment>
+  </data>
+  <data name="3215f22788539af4ef8e6d1cd9c859cf0e450d1e15c47472d25199c6629a0298" xml:space="preserve">
+    <value>[cal] 水平校准已开始（校准协议版本 2）</value>
+    <comment>"[cal] calibration started: 2 level"</comment>
   </data>
   <data name="b108ff98279ad821e190e654bca1574a210e148d685b2646fbc6dd028568c765" xml:space="preserve">
     <value>[cal] 检测到移动，请保持静止…</value>
@@ -48737,9 +48793,33 @@ http://www.magnetic-declination.com/</value>
     <value>[cal] 检测到静止位置，请保持静止…</value>
     <comment>"[cal] detected rest position, hold still..."</comment>
   </data>
+  <data name="403a7c02576ca03ca68cb8b92348cbcafcfbc9674bfcc06a5a24fc48b213590d" xml:space="preserve">
+    <value>[cal] 已检测到下面姿态</value>
+    <comment>"[cal] down orientation detected"</comment>
+  </data>
+  <data name="7553085e7f9f5dd42f157b69dec03bdc561c333a486c8265d23a005c68f6650b" xml:space="preserve">
+    <value>[cal] 下面校准完成，请转到另一面</value>
+    <comment>"[cal] down side done, rotate to a different side"</comment>
+  </data>
+  <data name="d38c12b8e14b1b9d5967481758c520fd3f5def3e3117a61c686d8e53cc99165e" xml:space="preserve">
+    <value>[cal] 已检测到前面姿态</value>
+    <comment>"[cal] front orientation detected"</comment>
+  </data>
+  <data name="543c4b28cb356105ff7f3fddb82c1e0f3cd273e123943e1b9d1941d9769ea999" xml:space="preserve">
+    <value>[cal] 前面校准完成，请转到另一面</value>
+    <comment>"[cal] front side done, rotate to a different side"</comment>
+  </data>
   <data name="a9489d538923cc341e4bf231b669b262ce70871630a67e99623b65d7cb18b737" xml:space="preserve">
     <value>[cal] 请将飞行器置于尚未校准的一面并保持静止</value>
     <comment>"[cal] hold vehicle still on a pending side"</comment>
+  </data>
+  <data name="0f770614cda97d57b0f3963332fd7dab70f3fc4d0296935f0e9b5a723093aa21" xml:space="preserve">
+    <value>[cal] 已检测到左面姿态</value>
+    <comment>"[cal] left orientation detected"</comment>
+  </data>
+  <data name="06add5d06b93c0e75c99beaa13f2d73bd76440ccda42cbb98c628f31e84e7b02" xml:space="preserve">
+    <value>[cal] 左面校准完成，请转到另一面</value>
+    <comment>"[cal] left side done, rotate to a different side"</comment>
   </data>
   <data name="e1bb1895c7e7006ff675e7dc639506b9f32ec743179b0a25aa5e27872b160e2b" xml:space="preserve">
     <value>[cal] 罗盘 {0} 偏移：x:{1} y:{2} z:{3} Ga</value>
@@ -48761,6 +48841,46 @@ http://www.magnetic-declination.com/</value>
     <value>[cal] 校准进度 &lt;{0}&gt;</value>
     <comment>"[cal] progress &lt;{0}&gt;"</comment>
   </data>
+  <data name="0cd814aa9c3ffb89d92a1a2b06bbd60f5d883c565248f503b3ef47eead3071a3" xml:space="preserve">
+    <value>[cal] 已检测到右面姿态</value>
+    <comment>"[cal] right orientation detected"</comment>
+  </data>
+  <data name="dadc70fd4bf8f9d2d14bea6865ffb7a35f5f15c95741bd01e4e60ff711663d37" xml:space="preserve">
+    <value>[cal] 右面校准完成，请转到另一面</value>
+    <comment>"[cal] right side done, rotate to a different side"</comment>
+  </data>
+  <data name="55034519c07b02e7b6fe2fb188c9dfac990f29afb11da8cb8c2dca7e97170bf7" xml:space="preserve">
+    <value>后</value>
+    <comment>"[cal] side back"</comment>
+  </data>
+  <data name="1318b227ff70b0ce55a4e58cdbace9d6ec568a7d8566042fad9676a4230f4506" xml:space="preserve">
+    <value>下</value>
+    <comment>"[cal] side down"</comment>
+  </data>
+  <data name="ff887fe758bbe7df6d893e5f67093136d7b1fdd76a7e7bbce4d7b0e8e493b33d" xml:space="preserve">
+    <value>前</value>
+    <comment>"[cal] side front"</comment>
+  </data>
+  <data name="ba8362243c325215abdf589d685d00495551b6bb2af3218f0e1823bf7a75f5be" xml:space="preserve">
+    <value>左</value>
+    <comment>"[cal] side left"</comment>
+  </data>
+  <data name="7ad6335daf57ee7fe9fe30658b6f135b185ca2ee9abe97ab1e1c075dd60a3881" xml:space="preserve">
+    <value>右</value>
+    <comment>"[cal] side right"</comment>
+  </data>
+  <data name="3bce7d42965619a1863fc60649699a49b59af5f45a89f639d23031c68ef2a448" xml:space="preserve">
+    <value>上</value>
+    <comment>"[cal] side up"</comment>
+  </data>
+  <data name="7540b5bef5ea9080dbc51af920c4857367cb55ad428ba81efd3071a51e741363" xml:space="preserve">
+    <value>[cal] 已检测到上面姿态</value>
+    <comment>"[cal] up orientation detected"</comment>
+  </data>
+  <data name="55e63aafd0819069d15e6036eb4c567077de7d87e2abc47ebe86274ab2a76dbd" xml:space="preserve">
+    <value>[cal] 上面校准完成，请转到另一面</value>
+    <comment>"[cal] up side done, rotate to a different side"</comment>
+  </data>
   <data name="59e53a5db4ae481d5ed9766e22b50e4f26420b78990ebe353fa12460064a6210" xml:space="preserve">
     <value>[cal] 正在校准 {0} 面，进度 &lt;{1}&gt;</value>
     <comment>"[cal] {0} side calibration: progress &lt;{1}&gt;"</comment>
@@ -48768,6 +48888,10 @@ http://www.magnetic-declination.com/</value>
   <data name="d2ab1f1f397c230a6bd7e083a8c18360362893cb95a66610ef6bcd82c6ae9953" xml:space="preserve">
     <value>[cal] {0} 面校准完成，请转到另一面</value>
     <comment>"[cal] {0} side done, rotate to a different side"</comment>
+  </data>
+  <data name="50a7cf6585c99128d1717f3b8b891bce271f57956c7b46d578751c65e6ad09aa" xml:space="preserve">
+    <value>[cal] {0}面测量结果：[{1} {2} {3}]</value>
+    <comment>"[cal] {0} side result: [{1} {2} {3}]"</comment>
   </data>
   <data name="eb32fe06b1185ef66261e0ee2b895e76f78ed42b9940c0c77f0cce9b6143a496" xml:space="preserve">
     <value>[cmd] 解锁原因：组件解锁或上锁命令</value>
