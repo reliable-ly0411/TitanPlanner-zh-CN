@@ -7,7 +7,7 @@
 | 11:07 | `Titanmain` | [TitanPlanner](https://github.com/Titan-Dynamics/TitanPlanner/tree/master) | [同步 TitanPlanner](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/actions/workflows/sync-titanplanner-mirror.yml) |
 | 11:37 | `missionmain` | [Mission Planner](https://github.com/ArduPilot/MissionPlanner/tree/master) | [同步 Mission Planner](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/actions/workflows/sync-missionplanner-mirror.yml) |
 
-两个任务各自读取官方提交，只快进同一仓库网络中的指定引用，随后回读核对 SHA。已一致时不写入。分叉、写入被拒或校验失败时，对应任务报错，另一条照常运行。若上游改动含工作流且 GitHub 内置令牌被拒，可在有工作流写权限的本仓检出目录运行 `python3 scripts/ci/mirror_upstreams.py Titanmain` 或 `python3 scripts/ci/mirror_upstreams.py missionmain`。
+两个任务各自读取官方提交，只快进同一仓库网络中的指定引用，随后回读核对 SHA。已一致时不写入。分叉、写入被拒或校验失败时，对应任务报错，另一条照常运行。同步全部在 GitHub 托管运行器执行。使用内置令牌更新引用，遇到工作流写权限限制时使用 `upstream-mirrors` 环境的本仓专用 SSH 部署密钥，仍只允许快进。该环境仅允许 `zh-CN` 分支使用。手动运行时若镜像已一致，会同时通过 SSH 验证密钥与镜像提交。
 
 - 每天 03:17 UTC（北京时间 11:17），`sync-source-only.yml` 独立从 `Titan-Dynamics/TitanPlanner/master` 向 `zh-CN-dev` 准备源码合并，保留历史和双中文版本。镜像更新不发起开发线合并、构建或发布。普通 push/PR 只执行 Python 资源、打包和策略回归，不运行本机编译、GUI、MSI 或发布。
 - 同步候选先运行轻量检查；开发分支仍是准备时的起点才普通快进。冲突、上游自动化策略改动或并发主分支更新均停止，不强推、不覆盖用户提交。冲突或策略改动只报告路径，绝不推送携带未审阅工作流的原始上游提交来创建候选。
