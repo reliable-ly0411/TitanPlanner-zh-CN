@@ -578,8 +578,11 @@ namespace MissionPlanner
                 (packet.header == 254 && packet.payloadlength != 51) ||
                 !states.TryGetValue(list, out var s) || s.Conflict)
                 return;
-            var reviewedList = ReviewedStatusTextTranslation(s, row.message, row.severity) ??
-                (fromLogPlayback ? Px4StockReplayListTranslation(s, row.message, row.severity) : null);
+            bool heartbeatOnly = fromLogPlayback && IsPx4HeartbeatOnly(s);
+            var reviewedList = heartbeatOnly
+                ? Px4HeartbeatOnlyReplayTranslation(row.message, row.severity)
+                : ReviewedStatusTextTranslation(s, row.message, row.severity) ??
+                  (fromLogPlayback ? Px4StockReplayListTranslation(s, row.message, row.severity) : null);
             if (reviewedList == null && (s.ReviewedArduPilotOnly || !MatchesFirmwareFamily(s.Heartbeat, s.Version))) return;
 
             bool diagnostic = IsPinnedDiagnostic(s, row.message, row.severity);
@@ -592,7 +595,7 @@ namespace MissionPlanner
                                   UbloxProbeTranslation(s, row.message, row.severity);
             bool px4EstimatorNotice = IsPx4EstimatorNotice(s, row.message, row.severity);
             // PX4 assigns an ID even to a single, NUL-terminated first chunk.
-            bool px4FirstChunk = IsPx4DisplayRelease(s.Version) && packet.header == 253 &&
+            bool px4FirstChunk = (IsPx4DisplayRelease(s.Version) || heartbeatOnly) && packet.header == 253 &&
                                  (diagnostic || px4EstimatorNotice || reviewedList != null);
             if (text.id != 0 && !px4FirstChunk) return;
             var length = Math.Min(50, packet.payloadlength - 1);
@@ -623,7 +626,10 @@ namespace MissionPlanner
                    IsPlaneReleaseBanner(s.Version, row.message, row.severity));
             if (!known && !diagnostic && !gps2Detection && !pinnedPlaneInfo && !px4EstimatorNotice && listTranslation == null)
                 return;
-            RememberRow(s, row, listTranslation);
+            if (heartbeatOnly)
+                RememberRow(s, row, () => IsPx4HeartbeatOnly(s) ? listTranslation() : null);
+            else
+                RememberRow(s, row, listTranslation);
         }
 
         private bool TryGetVerifiedState(List<(DateTime time, string message, byte severity)> list, out State state)
@@ -678,7 +684,7 @@ namespace MissionPlanner
             lock (list)
             {
                 if (!states.TryGetValue(list, out var state)) return null;
-                if (PlaneRcFailsafeTranslation(state, row.message, row.severity) != null)
+                if (IsPx4HeartbeatOnly(state) || PlaneRcFailsafeTranslation(state, row.message, row.severity) != null)
                     return GetSuffix(list, row, includePx4EstimatorNotices: false, includeListTranslation: true);
 
                 bool battery = IsPx4(state.Version) && !state.UnconfirmedVoiceVendor &&

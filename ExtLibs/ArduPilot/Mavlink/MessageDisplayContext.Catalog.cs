@@ -1338,6 +1338,61 @@ namespace MissionPlanner
             return () => IsEarlierPx4DiagnosticSource(state) ? translation() : null;
         }
 
+        // A received but unrecognised AUTOPILOT_VERSION sets Conflict. Only a missing
+        // version may use the common, complete STATUSTEXT spellings in older logs.
+        private static bool IsPx4HeartbeatOnly(State state) =>
+            state.Version == 0 && state.Heartbeat == Family.Px4 && !state.Conflict &&
+            IsEarlierPx4DiagnosticSource(state);
+
+        private static Func<string> Px4HeartbeatOnlyReplayTranslation(string raw, byte severity)
+        {
+            if (severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL)
+            {
+                switch (raw)
+                {
+                    case "Preflight Fail: High Accelerometer Bias":
+                        return () => ReviewedLiteral(raw);
+                    case "WPM: REJ. CMD: partner id mismatch":
+                        return () => ReviewedLiteral(raw + "\t");
+                }
+            }
+            if (severity != (byte)MAVLink.MAV_SEVERITY.INFO)
+                return null;
+
+            switch (raw)
+            {
+                case "Takeoff detected":
+                case "Landing detected":
+                case "Pilot took over control using sticks":
+                case "DISARMED by Auto disarm initiated":
+                    return () => ReviewedLiteral(raw);
+                case "RTL HOME activated":
+                case "RTL: landing at home position.":
+                    return () => ReviewedLiteral(raw + "\t");
+            }
+
+            // These old wire forms have no trailing tab. Reuse the reviewed grammar
+            // and resource keys without trimming or modifying the source message.
+            if (raw.StartsWith("RTL: return at ", StringComparison.Ordinal) ||
+                raw.StartsWith("RTL: descend to ", StringComparison.Ordinal))
+            {
+                var keyed = raw + "\t";
+                foreach (var rule in Px4LegacyReturnNumeric)
+                {
+                    var match = rule.Pattern.Match(keyed);
+                    if (match.Success)
+                        return ReviewedNumericFormat(rule.Key, match);
+                }
+            }
+            if (raw.StartsWith("[logger] /fs/microsd/log/", StringComparison.Ordinal))
+            {
+                var match = Px4LogFilePath.Match(raw + "\t");
+                if (match.Success && !match.Groups["session"].Success)
+                    return ReviewedFormat("[logger] {0}", match.Groups["path"].Value);
+            }
+            return null;
+        }
+
         private static Func<string> Px4StockReplayListTranslation(State state, string raw, byte severity)
         {
             if (state.Heartbeat == Family.Px4 && raw != null && severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL &&

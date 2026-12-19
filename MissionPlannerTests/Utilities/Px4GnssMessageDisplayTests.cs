@@ -256,6 +256,113 @@ namespace MissionPlannerTests.Utilities
             }
         }
 
+        [TestMethod]
+        public void Px4HeartbeatOnlyReplayPreservesRowsAndDefaultSpeechOrder()
+        {
+            const string bias = "Preflight Fail: High Accelerometer Bias";
+            const string reject = "WPM: REJ. CMD: partner id mismatch";
+            const string rejected = "航点管理：对端 ID 不匹配，命令被拒绝";
+            var notices = new (string Raw, MAV_SEVERITY Level, string Chinese)[]
+            {
+                (bias, MAV_SEVERITY.CRITICAL, "预检失败：加速度计偏置过大"),
+                ("[logger] /fs/microsd/log/2024-06-30/09_08_07.ulg", MAV_SEVERITY.INFO,
+                    "[logger] 日志文件：/fs/microsd/log/2024-06-30/09_08_07.ulg"),
+                ("Takeoff detected", MAV_SEVERITY.INFO, "检测到起飞"),
+                (reject, MAV_SEVERITY.CRITICAL, rejected),
+                ("Pilot took over control using sticks", MAV_SEVERITY.INFO, "飞手已通过摇杆接管控制"),
+                (reject, MAV_SEVERITY.CRITICAL, rejected),
+                ("RTL HOME activated", MAV_SEVERITY.INFO, "已启动返航至返航点"),
+                ("RTL: landing at home position.", MAV_SEVERITY.INFO, "RTL：正在返航点着陆"),
+                ("RTL: return at 75 m (63 m above destination)", MAV_SEVERITY.INFO, "RTL：在 75 m 高度返航（高于目的地 63 m）"),
+                ("RTL: descend to 8 m (-4 m above destination)", MAV_SEVERITY.INFO, "RTL：下降至 8 m（高于目的地 -4 m）"),
+                ("Landing detected", MAV_SEVERITY.INFO, "检测到着陆"),
+                ("DISARMED by Auto disarm initiated", MAV_SEVERITY.INFO, "上锁原因：已触发自动上锁"),
+            };
+            var previousSettings = Settings.config;
+            var previousSpeaker = MAVLinkInterface.Speech;
+            var speaker = new SpeechQueue();
+            try
+            {
+                Settings.config = new Dictionary<string, string>(previousSettings);
+                Settings.Instance["speechenable"] = "True";
+                Settings.Instance["severity"] = "4";
+                MAVLinkInterface.Speech = speaker;
+                using (var replay = new Replay())
+                {
+                    replay.Receiver.sysidcurrent = 1;
+                    replay.Receiver.compidcurrent = 1;
+                    replay.Prove(sendVersion: false);
+                    for (int i = 0; i < notices.Length; i++)
+                    {
+                        var item = notices[i];
+                        replay.Status(item.Raw, item.Level, (ushort)i);
+                        Assert.AreEqual(item.Chinese, replay.Suffix(i), item.Raw);
+                    }
+                    var rows = replay.Receiver.MAVlist[1, 1].cs.messages;
+                    CollectionAssert.AreEqual(notices.Select(n => (n.Raw, (byte)n.Level)).ToArray(),
+                        rows.Select(r => (r.message, r.severity)).ToArray());
+                    CollectionAssert.AreEqual(new[] { notices[0].Chinese, rejected, rejected }, speaker.Accepted);
+
+                    replay.Status(reject, MAV_SEVERITY.WARNING, 40);
+                    Assert.IsNull(replay.Suffix(notices.Length));
+                    replay.Prove(version: 0x011100ff, hash: new byte[8]);
+                    Assert.IsNull(replay.Suffix(0));
+                    replay.Status(bias, MAV_SEVERITY.CRITICAL, 41);
+                    Assert.IsNull(replay.Suffix(notices.Length + 1));
+                    CollectionAssert.AreEqual(new[] { notices[0].Chinese, rejected, rejected, reject, bias }, speaker.Accepted);
+                }
+            }
+            finally
+            {
+                MAVLinkInterface.Speech = previousSpeaker;
+                Settings.config = previousSettings;
+            }
+        }
+
+        [TestMethod]
+        public void Px4HeartbeatOnlyReplayRequiresTheOriginalSourceAndCompleteBody()
+        {
+            const string reject = "WPM: REJ. CMD: partner id mismatch";
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            using (var replay = new Replay())
+            {
+                replay.Prove(sendVersion: false);
+                replay.Status(reject, critical, 1, system: 2);
+                replay.Status(reject, critical, 2, component: 42);
+                Assert.IsNull(replay.Suffix(0, system: 2));
+                Assert.IsNull(replay.Suffix(0, component: 42));
+            }
+            using (var replay = new Replay())
+            {
+                replay.Prove(sendVersion: false);
+                replay.Status(reject.Substring(0, reject.Length - 1), critical, 3);
+                replay.Status(reject + "\0X", critical, 4);
+                replay.Status("RTL: return at 75 m (63 m above destination", MAV_SEVERITY.INFO, 5);
+                replay.Status("[logger] /tmp/unverified.ulg", MAV_SEVERITY.INFO, 6);
+                for (int i = 0; i < 4; i++)
+                    Assert.IsNull(replay.Suffix(i));
+
+                replay.Status(reject, critical, 7);
+                Assert.IsNotNull(replay.Suffix(4));
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, sendVersion: false);
+                Assert.IsNull(replay.Suffix(4));
+                replay.Status(reject, critical, 8);
+                Assert.IsNull(replay.Suffix(5));
+            }
+            using (var replay = new Replay())
+            {
+                replay.Prove(MAV_AUTOPILOT.ARDUPILOTMEGA, sendVersion: false);
+                replay.Status(reject, critical, 1);
+                Assert.IsNull(replay.Suffix(0));
+            }
+            using (var replay = new Replay())
+            {
+                replay.Prove();
+                replay.Status(reject, critical, 1);
+                Assert.IsNull(replay.Suffix(0)); // A known release keeps its own wire spelling.
+            }
+        }
+
         private sealed class Replay : IDisposable
         {
             private readonly MemoryStream log = new MemoryStream();
