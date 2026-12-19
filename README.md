@@ -1,6 +1,6 @@
 # TitanPlanner-zh-CN
 
-**中文语音** · `l10n/68-voice`　长期维护播报译文、触发条件与 Windows 音色选择。进度见 [#68](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/68)。
+**中文语音** · `l10n/68-voice`　长期维护播报译文、触发条件与 Windows 音色选择。进度见 [#68](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/68)。 本轮中文播报与触发次数的验收结果见[上游优先分支](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/tree/integration/upstream-first)。
 
 在 [Windows 发布页](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases)选择 MSI 安装，或完整解压 ZIP 后运行 `MissionPlanner.exe`。在设置中选择「中文(简体)2」启用增强汉化，选择「中文(简体)」使用原版简中，保存后重启。
 
