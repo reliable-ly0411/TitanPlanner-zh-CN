@@ -2,20 +2,7 @@
 
 基于 Titan-Dynamics/TitanPlanner，在保留原项目许可和署名的基础上维护简体中文体验、Windows 构建及自动上游同步。见 [COPYING.txt](COPYING.txt)、[上游说明](README.md)。
 
-## 双上游差异
-
-`ahead` / `behind`：汉化分支相对上游镜像领先 / 落后的提交数。
-
-由 GitHub Actions 定时刷新（每 3 小时安排一次），相关分支的推送也可触发更新。状态文件保存在独立分支，不计入比较。徽章由 Shields.io 渲染；大数可能缩写，点击可查看 GitHub 精确比较。若徽章加载失败，可查看[备用状态图](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/dual-upstream.svg)。
-
-| 汉化线 | 相对 TitanPlanner 镜像 | 相对 MissionPlanner 镜像 |
-| --- | --- | --- |
-| 稳定 `zh-CN` | [![zh-CN 相对 Titanmain 领先](https://img.shields.io/github/commits-difference/reliable-ly0411/TitanPlanner-zh-CN?base=Titanmain&head=zh-CN&label=ahead&color=blue)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/Titanmain...zh-CN) [![zh-CN 相对 Titanmain 落后](https://img.shields.io/github/commits-difference/reliable-ly0411/TitanPlanner-zh-CN?base=zh-CN&head=Titanmain&label=behind&color=orange)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/zh-CN...Titanmain) | [![zh-CN 相对 missionmain 领先](https://img.shields.io/github/commits-difference/reliable-ly0411/TitanPlanner-zh-CN?base=missionmain&head=zh-CN&label=ahead&color=blue)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/missionmain...zh-CN) [![zh-CN 相对 missionmain 落后](https://img.shields.io/github/commits-difference/reliable-ly0411/TitanPlanner-zh-CN?base=zh-CN&head=missionmain&label=behind&color=orange)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/zh-CN...missionmain) |
-| 开发 `zh-CN-dev` | [![zh-CN-dev 相对 Titanmain 领先](https://img.shields.io/github/commits-difference/reliable-ly0411/TitanPlanner-zh-CN?base=Titanmain&head=zh-CN-dev&label=ahead&color=blue)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/Titanmain...zh-CN-dev) [![zh-CN-dev 相对 Titanmain 落后](https://img.shields.io/github/commits-difference/reliable-ly0411/TitanPlanner-zh-CN?base=zh-CN-dev&head=Titanmain&label=behind&color=orange)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/zh-CN-dev...Titanmain) | [![zh-CN-dev 相对 missionmain 领先](https://img.shields.io/github/commits-difference/reliable-ly0411/TitanPlanner-zh-CN?base=missionmain&head=zh-CN-dev&label=ahead&color=blue)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/missionmain...zh-CN-dev) [![zh-CN-dev 相对 missionmain 落后](https://img.shields.io/github/commits-difference/reliable-ly0411/TitanPlanner-zh-CN?base=zh-CN-dev&head=missionmain&label=behind&color=orange)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/zh-CN-dev...missionmain) |
-
-- “本线新增”与“镜像侧新增”分别查看双方独有提交；文件差异以共同祖先为起点。
-- 统计包含功能、汉化和维护提交；MissionPlanner 对比还包含 TitanPlanner 自身改动。
-- 镜像按[同步流程](AUTOMATION.zh-CN.md)定时或手动更新，进度见 [Actions](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/actions)。
+[本分支说明和双上游提交差异](README.md) · [分支与标签索引](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/345)
 
 在 PLAN 页按 Ctrl+M 可打开独立的二维和三维只读预览。简体中文 2 的地面站设置页提供这项快捷键的中英说明。离线高程设置见[本地计划预览](docs/local-plan-preview.zh-CN.md)。
 
