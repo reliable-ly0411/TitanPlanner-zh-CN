@@ -93,13 +93,18 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private void ShowOfflineParameterReferences(string key = null, Form owner = null)
         {
             // Keep reference-only rows out of the live grid, filtering, export and write paths.
-            var entries = key == null ? OfflineParameterReference.Load() : OfflineParameterReference.ForKey(key);
+            var session = _descriptionSession;
+            var package = key != null && session?.Px4 != null && IsCurrentDescriptionSession(session)
+                ? session.Px4 : null;
+            var entries = key == null ? OfflineParameterReference.Load() : OfflineParameterReference.ForKey(key, package);
             using (var dialog = new Form { Text = "离线参数文档", Width = 820, Height = 600,
                 StartPosition = FormStartPosition.CenterParent })
             {
                 var hint = new Label { AutoSize = true, Dock = DockStyle.Top,
                     Text = key == null ? "仅供查阅，未与当前设备匹配。按参数名、机型、版本或说明搜索"
-                        : key + " 的同名文档，未与当前设备匹配。可按机型、版本或说明筛选" };
+                        : entries.FirstOrDefault()?.SamePx4Package == true
+                            ? key + " 的同版板包文档排在前面，仅供查阅，未核实设备参数含义"
+                            : key + " 的同名文档，未与当前设备匹配。可按机型、版本或说明筛选" };
                 var query = new TextBox { Dock = DockStyle.Top, TabIndex = 0 };
                 var list = new ListBox { Dock = DockStyle.Top, Height = 160, HorizontalScrollbar = true, TabIndex = 1 };
                 var detail = new RichTextBox { Dock = DockStyle.Fill, ReadOnly = true, DetectUrls = false, TabIndex = 2 };

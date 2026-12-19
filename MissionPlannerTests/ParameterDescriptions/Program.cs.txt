@@ -5412,6 +5412,27 @@ internal static class Program
             Console.WriteLine("Parameter reference boundaries: " + assertions + " assertions passed.");
             return;
         }
+        if (args.Length == 0 || (args.Length == 1 && args[0] == "--parameter-display-sources"))
+        {
+            const string docKey = "uavcan.pubp-pres";
+            var packages = Px4ParameterDescriptionCatalog.LoadBundled();
+            var buildBytes = new byte[] { 0, 0, 0, 0x57, 0x91, 0x53, 0xa3, 0x6e };
+            var match = packages.Identify(17826047, buildBytes, 12677, 56, 56,
+                "mftp://etc/extras/component_general.json.xz", 3809390341u);
+            var relatedDocs = OfflineParameterReference.ForKey(docKey, match);
+            Check(match != null && match.Present(docKey, true) == null &&
+                relatedDocs.Count(item => item.SamePx4Package) == 1 && relatedDocs[0].SamePx4Package &&
+                relatedDocs[0].Matches("px4_fmu-v6c_default") && relatedDocs[0].Matches("量纲不符"),
+                "prioritize the same PX4 source only in the document viewer");
+            Check(!OfflineParameterReference.ForKey(docKey, null).Any(item => item.SamePx4Package),
+                "no package-specific ranking without an identified package");
+            var docsStore = new ParameterDescriptionStore("unused", null, null, null, Resource("simulator"));
+            var catalogForNotes = new ParameterDescriptionCatalog(new XElement("parameterTranslations"));
+            var planeId = docsStore.IdentifyFirmware("ArduPlane", null, new Version(4, 6, 0, 128), Bytes("b0943909"), true);
+            var fit = catalogForNotes.Present(docsStore.Bundled(planeId), "COMPASS_CAL_FIT", true);
+            Check(fit.SearchText.Contains("外置罗盘") && fit.SearchText.Contains("两倍"), "field calibration qualification");
+            if (args.Length != 0) return;
+        }
         if (args.Length == 1 && args[0] == "--px4-component-metadata")
         {
             CheckPx4ComponentMetadata(Px4ParameterDescriptionCatalog.LoadBundled());

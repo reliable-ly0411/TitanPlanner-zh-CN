@@ -242,14 +242,19 @@ def simulator_report(path, common_path=None, paired_path=None, lua_path=None):
         records = records_by_key(release.find('paramfile'))
         shared = common.pop((family, version, commit, release.get('sourceSha256'), str(identity[2])), {})
         covered, counts = supplemental_keys(shared, records)
+        catalog = release.find('parameterTranslations')
+        shared_english = catalog is not None and catalog.get('englishSource') == 'documentation'
         for note in release.findall('parameterTranslations/translation'):
             key = note.attrib['parameter']
             original = equivalent_record(records.get(key, ()))
-            if (key in covered or original is None or note.get('field') != 'Description'
+            english = original[2].get('documentation') if original is not None else None
+            # Compact releases bind the same PDEF text by both hashes. Older ones also carry a copy.
+            if (key in covered or not english or note.get('field') != 'Description'
                     or note.get('family') != family or note.get('versions') != version
-                    or note.get('englishSha256') != sha(note.findtext('english') or '')
+                    or note.get('englishSha256') != sha(english)
                     or not (note.findtext('chinese') or '').strip()
-                    or original[2].get('documentation') != note.findtext('english')
+                    or (shared_english and note.find('english') is not None)
+                    or (not shared_english and note.findtext('english') != english)
                     or record_fingerprint(original[2]) != note.get('recordSha256')):
                 raise ValueError(f'Unverified simulator description: {identity}, {key}')
             covered.add(key)

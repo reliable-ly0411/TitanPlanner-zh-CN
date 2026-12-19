@@ -23,10 +23,13 @@ namespace MissionPlanner.Utilities
         public string Title { get; }
         public string Details { get; }
 
-        private OfflineParameterReference(XElement row)
+        public bool SamePx4Package { get; }
+
+        private OfflineParameterReference(XElement row, Px4ParameterDescriptionCatalog.Release package)
         {
             Key = (string)row.Attribute("key");
-            Title = Key + " · " + (string)row.Attribute("family") + " "
+            SamePx4Package = package != null && package.IsReferenceSource(row);
+            Title = (SamePx4Package ? "【同版板包文档】" : "") + Key + " · " + (string)row.Attribute("family") + " "
                 + (string)row.Attribute("version") + " · " + (string)row.Attribute("scope")
                 + " · " + ((string)row.Attribute("git")).Substring(0, 8);
             var script = (string)row.Attribute("script");
@@ -64,14 +67,22 @@ namespace MissionPlanner.Utilities
         public static OfflineParameterReference[] ForKey(string key) =>
             HasKey(key) ? ReadEntries(key) : new OfflineParameterReference[0];
 
-        private static OfflineParameterReference[] ReadEntries(string key)
+        // Only rank documents in the manual viewer. Never bind these notes to live parameters.
+        public static OfflineParameterReference[] ForKey(string key, Px4ParameterDescriptionCatalog.Release package)
+        {
+            if (package == null) return ForKey(key);
+            if (!HasKey(key)) return new OfflineParameterReference[0];
+            return ReadEntries(key, package).OrderByDescending(entry => entry.SamePx4Package).ToArray();
+        }
+
+        private static OfflineParameterReference[] ReadEntries(string key, Px4ParameterDescriptionCatalog.Release package = null)
         {
             var entries = new List<OfflineParameterReference>();
             Read(reader =>
             {
                 if (key != null && !string.Equals(key, reader.GetAttribute("key"), StringComparison.Ordinal)) return;
                 using (var subtree = reader.ReadSubtree())
-                    entries.Add(new OfflineParameterReference(XElement.Load(subtree)));
+                    entries.Add(new OfflineParameterReference(XElement.Load(subtree), package));
             });
             return entries.ToArray();
         }
@@ -653,6 +664,18 @@ namespace MissionPlanner.Utilities
 
             public string Key => (string)source.Attribute("tag") + "/" + (string)source.Attribute("target") + "/"
                 + (string)source.Attribute("git");
+
+            internal bool IsReferenceSource(XElement row)
+            {
+                var scope = (string)row.Attribute("scope");
+                var digest = (string)source.Attribute("metadataSha256");
+                return (scope == "PX4 默认包" || scope == "PX4 变体") &&
+                    !string.IsNullOrEmpty(digest) && digest == (string)row.Attribute("sourceSha256") &&
+                    (string)source.Attribute("target") == (string)row.Attribute("family") &&
+                    (string)source.Attribute("tag") == (string)row.Attribute("version") &&
+                    (string)source.Attribute("git") == (string)row.Attribute("git") &&
+                    (string)source.Attribute("sourceUrl") == (string)row.Attribute("source");
+            }
 
             public ParameterDescriptionText Present(string name, bool chinese)
             {
