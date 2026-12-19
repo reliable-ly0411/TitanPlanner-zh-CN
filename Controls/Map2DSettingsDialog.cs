@@ -100,8 +100,46 @@ namespace MissionPlanner.Controls
                 };
 
                 ThemeManager.ApplyThemeTo(dialog);
+                dialog.Load += (s, e) => FitToWorkingArea(dialog, owner, root, columns);
                 dialog.ShowDialog(owner);
             }
+        }
+
+        // Measure after theming and handle creation, including the caption and borders.
+        // Keep the natural layout when it fits; only the two columns should ever scroll.
+        private static void FitToWorkingArea(Form dialog, IWin32Window owner, TableLayoutPanel root,
+            FlowLayoutPanel columns)
+        {
+            var area = Screen.FromHandle(owner?.Handle ?? dialog.Handle).WorkingArea;
+            var size = root.GetPreferredSize(Size.Empty) + dialog.Padding.Size + (dialog.Size - dialog.ClientSize);
+            if (size.Width <= area.Width && size.Height <= area.Height)
+                return;
+
+            int width = Math.Min(area.Width, size.Width +
+                (size.Height > area.Height ? SystemInformation.VerticalScrollBarWidth : 0));
+            int height = Math.Min(area.Height, size.Height +
+                (size.Width > area.Width ? SystemInformation.HorizontalScrollBarHeight : 0));
+
+            dialog.SuspendLayout();
+            root.SuspendLayout();
+            dialog.AutoSize = false;
+            root.AutoSize = false;
+            root.ColumnStyles.Clear();
+            root.RowStyles.Clear();
+            root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+            root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            var viewport = new Panel
+            {
+                Dock = DockStyle.Fill, AutoScroll = true, Margin = Padding.Empty, TabIndex = columns.TabIndex
+            };
+            viewport.Controls.Add(columns);
+            root.Controls.Add(viewport, 0, 0);
+            ThemeManager.ApplyScrollBarTheme(viewport);
+            dialog.Bounds = new Rectangle(area.Left + (area.Width - width) / 2, area.Top + (area.Height - height) / 2,
+                width, height);
+            root.ResumeLayout(true);
+            dialog.ResumeLayout(true);
         }
 
         /// <summary>
