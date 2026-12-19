@@ -27203,6 +27203,10 @@ Ctrl+O 从文件加载</value>
     <value>罗盘</value>
     <comment>"Mag"</comment>
   </data>
+  <data name="af6402ea5d6662383d3530abfd778a1952bb5472c22c094b1851e0255f903ba6" xml:space="preserve">
+    <value>0 号磁力计故障，响应超时</value>
+    <comment>"Mag #0 fail:  TIMEOUT!"</comment>
+  </data>
   <data name="b05fa89da228f7cc0a3e4697f0d84154b11d7ccdb3c9e63f8e732716268f4948" xml:space="preserve">
     <value>罗盘 {0} 故障（状态标志{1}）</value>
     <comment>"Mag #{0} fail: {1}!"</comment>
@@ -48600,6 +48604,10 @@ http://www.magnetic-declination.com/</value>
   <data name="e61ffda83903a8bda8b2063900179bb12062309679bfb03d392cbb4bb3941b79" xml:space="preserve">
     <value>[cal] 电池已连接</value>
     <comment>"[cal] Battery connected"</comment>
+  </data>
+  <data name="9d89ab3ae4457da64ac755551d3a4f709b225dc8f8d5e5ef9aa2801c0ac38f3e" xml:space="preserve">
+    <value>[cal] 请从空速管前端吹过，不要触碰空速管</value>
+    <comment>"[cal] Blow across front of pitot without touching"</comment>
   </data>
   <data name="fbb60b7b96458b0f5de9a9d6bcd70c4a466a2b980864fb5f2b60bf1d692b830d" xml:space="preserve">
     <value>[cal] 请向空速管前端吹气，不要触碰空速管</value>

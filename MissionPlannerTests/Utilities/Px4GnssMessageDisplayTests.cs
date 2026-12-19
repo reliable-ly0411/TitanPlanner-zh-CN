@@ -64,6 +64,50 @@ namespace MissionPlannerTests.Utilities
         }
 
         [TestMethod]
+        public void Px4UnmappedPlaneReplayRequiresTheRecordedBoardAndCompleteText()
+        {
+            const ulong hash = 0x76c6be19ac04cbe7UL;
+            const uint version = 0xb40100ff;
+            const MAV_SEVERITY critical = MAV_SEVERITY.CRITICAL;
+            const MAV_SEVERITY info = MAV_SEVERITY.INFO;
+            using (var replay = new Replay())
+            {
+                replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: version, hash: BitConverter.GetBytes(hash),
+                    vendor: 9900, product: 18, board: 18);
+                replay.Status("Launch detection running", critical, 0);
+                replay.Status("Launch detection running", info, 0);
+                replay.Status("[cal] progress <100>", info, 0);
+                replay.Status("[cal] progress <101>", info, 0);
+                replay.Status("[cal] Create air pressure! (got -5, wanted: 50 Pa", info, 0);
+                replay.Status("MANUAL CONTROL LOST (at t=1958811ms)", critical, 0);
+                replay.Status("MANUAL CONTROL LOST (at t=01958811ms)", critical, 0);
+                replay.Status("Mag #0 fail:  TIMEOUT!", MAV_SEVERITY.EMERGENCY, 0);
+                Assert.AreEqual("起飞检测正在运行", replay.Suffix(0));
+                StringAssert.Contains(replay.Suffix(2), "100");
+                StringAssert.Contains(replay.Suffix(5), "1958811");
+                StringAssert.Contains(replay.Suffix(7), "超时");
+                foreach (int i in new[] { 1, 3, 4, 6 }) Assert.IsNull(replay.Suffix(i));
+                replay.Status("Launch detection running", critical, 0, component: 42);
+                Assert.IsNull(replay.Suffix(0, component: 42));
+                replay.Prove(vehicle: MAV_TYPE.QUADROTOR, sendVersion: false);
+                Assert.IsNull(replay.Suffix(0));
+            }
+            foreach (var wrong in new (uint Version, ulong Hash, ushort Board)[]
+            {
+                (0x010800ff, hash, 18), (version, hash + 1, 18), (version, hash, 17)
+            })
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Prove(vehicle: MAV_TYPE.FIXED_WING, version: wrong.Version,
+                        hash: BitConverter.GetBytes(wrong.Hash), vendor: 9900, product: 18, board: wrong.Board);
+                    replay.Status("Launch detection running", critical, 0);
+                    Assert.IsNull(replay.Suffix(0));
+                }
+            }
+        }
+
+        [TestMethod]
         public void Px4RecordedBuildsRequireExactIdentityAndWireForm()
         {
             const MAV_SEVERITY info = MAV_SEVERITY.INFO;

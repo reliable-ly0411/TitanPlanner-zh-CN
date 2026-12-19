@@ -11793,5 +11793,7 @@
   "NOT ARMING: Press safety switch first!": "解锁被拒绝：尚未按下安全开关",
   "NOT ARMING: Preflight checks failed": "解锁被拒绝：预检未通过",
   "Failsafe enabled: no local position": "失效保护已启用：无本地位置信息",
-  "RC8: MotorInterlock MIDDLE": "遥控通道 8：电机联锁开关处于中位"
+  "RC8: MotorInterlock MIDDLE": "遥控通道 8：电机联锁开关处于中位",
+  "Mag #0 fail:  TIMEOUT!": "0 号磁力计故障，响应超时",
+  "[cal] Blow across front of pitot without touching": "[cal] 请从空速管前端吹过，不要触碰空速管"
 }
