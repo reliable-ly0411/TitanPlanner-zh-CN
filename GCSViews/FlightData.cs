@@ -1051,8 +1051,10 @@ namespace MissionPlanner.GCSViews
                 Following = () => _follow,
                 // the position in the bottom-left corner: a click changes its coordinates, a right-click copies it
                 Readout = () => Map2DSettings.ShowPosition ? PositionReadout(display: true) : default((string, string, string)),
-                ReadoutToolTip = "The vehicle's position and its height above home.\n" +
-                                 "Click for GEO, UTM or MGRS; right-click to copy it."
+                ReadoutToolTip = MapGpsPresentation.Enhanced
+                    ? "飞行器位置及相对返航点的高度。\n单击切换 GEO、UTM 或 MGRS 坐标格式，右键单击可复制。"
+                    : "The vehicle's position and its height above home.\n" +
+                      "Click for GEO, UTM or MGRS; right-click to copy it."
             };
             _mapOverlay.SettingsClicked += (s, e) => ShowMap2DSettings();
             _mapOverlay.FollowClicked += (s, e) => SetFollow(!_follow, true);
@@ -3084,14 +3086,15 @@ namespace MissionPlanner.GCSViews
         private (string Tag, string Text, string Note) PositionReadout(bool display = false)
         {
             var system = Map2DSettings.CoordinateSystem;
-            // Only the overlay uses a localized label. Keep the format key and copied line canonical.
-            var label = display ? MapGpsPresentation.CoordinateLabel(system) : system;
+            // Only the overlay uses localized labels. Keep the format key and copied line canonical.
+            bool enhanced = display && MapGpsPresentation.Enhanced;
+            var label = enhanced ? MapGpsPresentation.CoordinateLabel(system) : system;
             var at = VehiclePosition();
             if (at == null)
-                return (label, null, "No position");
+                return (label, null, enhanced ? "暂无位置" : "No position");
 
             return (label, Coords.Text(at.Lat, at.Lng, system) ?? "-",
-                "Alt " + at.Alt.ToString("0.0", CultureInfo.CurrentCulture) + " " + CurrentState.AltUnit);
+                (enhanced ? "高度 " : "Alt ") + at.Alt.ToString("0.0", CultureInfo.CurrentCulture) + " " + CurrentState.AltUnit);
         }
 
         // the readout's coordinates, in its coordinate system (GEO as "lat, lng"), or null before a fix
@@ -3129,8 +3132,10 @@ namespace MissionPlanner.GCSViews
             {
                 // no image margin, which is drawn in the system's light color
                 _positionMenu = new ContextMenuStrip {ShowImageMargin = false};
-                _copyLocation = new ToolStripMenuItem("Copy Location", null, (s, e) => CopyText(LocationText()));
-                _copyAll = new ToolStripMenuItem("Copy All", null, (s, e) => CopyText(ReadoutText()));
+                _copyLocation = new ToolStripMenuItem(MapGpsPresentation.Enhanced ? "复制坐标" : "Copy Location",
+                    null, (s, e) => CopyText(LocationText()));
+                _copyAll = new ToolStripMenuItem(MapGpsPresentation.Enhanced ? "复制全部" : "Copy All",
+                    null, (s, e) => CopyText(ReadoutText()));
                 _positionMenu.Items.Add(_copyLocation);
                 _positionMenu.Items.Add(_copyAll);
                 ThemeManager.ApplyThemeTo(_positionMenu);
