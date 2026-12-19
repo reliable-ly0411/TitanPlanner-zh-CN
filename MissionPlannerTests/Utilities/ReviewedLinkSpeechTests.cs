@@ -220,6 +220,116 @@ namespace MissionPlannerTests.Utilities
 
         [DoNotParallelize]
         [TestMethod]
+        public void CommanderDiagnosticsSpeakOnlyTheExactCriticalStatusText()
+        {
+            const string cancel = "[cal] calibration cancelled";
+            const string denied = "Calibration denied: not supported in SIH mode\t";
+            const string unsupported = "Unsupported main mode\t";
+            var hash = new byte[] { 0, 0, 0, 0xd6, 0xf1, 0xdd, 0x5a, 0x93 };
+            WithSpeech(speaker =>
+            {
+                using (var replay = new Replay())
+                {
+                    replay.Heartbeat(MAV_TYPE.QUADROTOR, MAV_AUTOPILOT.PX4);
+                    replay.Status(cancel, MAV_SEVERITY.CRITICAL);
+                    replay.ProveVersion(MAV_TYPE.QUADROTOR, 0x011200ffu, MAV_AUTOPILOT.PX4, hash);
+                    replay.Status(cancel, MAV_SEVERITY.CRITICAL);
+                    replay.Status(denied, MAV_SEVERITY.CRITICAL, id: 1);
+                    replay.Status("Unsupported base mode\t", MAV_SEVERITY.CRITICAL);
+                    replay.Status(unsupported, MAV_SEVERITY.CRITICAL);
+                    var rows = replay.Receiver.MAV.cs.messages;
+                    Assert.AreEqual(unsupported, rows[rows.Count - 1].message);
+                    Assert.AreEqual((byte)MAV_SEVERITY.CRITICAL, rows[rows.Count - 1].severity);
+                    replay.Status(unsupported.TrimEnd(), MAV_SEVERITY.CRITICAL);
+                    replay.Status(denied, MAV_SEVERITY.ERROR);
+                    replay.Status(cancel, MAV_SEVERITY.CRITICAL, component: 42);
+                }
+                using (var earlier = new Replay())
+                {
+                    earlier.ProveVersion(MAV_TYPE.FIXED_WING, 0x010e00ffu, MAV_AUTOPILOT.PX4,
+                        new byte[] { 0, 0, 0, 0x72, 0xdd, 0x41, 0xc5, 0xb8 });
+                    earlier.Status(cancel, MAV_SEVERITY.CRITICAL);
+                    earlier.Status(unsupported, MAV_SEVERITY.CRITICAL);
+                }
+                using (var unknown = new Replay())
+                {
+                    hash[7]++;
+                    unknown.ProveVersion(MAV_TYPE.QUADROTOR, 0x011200ffu, MAV_AUTOPILOT.PX4, hash);
+                    unknown.Status(cancel, MAV_SEVERITY.CRITICAL);
+                }
+                CollectionAssert.AreEqual(new[] { cancel, "[cal] 校准已取消", "拒绝校准：SIH 模式下不支持校准",
+                    "不支持此基础模式", "不支持此主模式", unsupported.TrimEnd(), denied, cancel,
+                    "[cal] 校准已取消", unsupported, cancel }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
+        public void ReviewedArduPilotStatusSpeechKeepsNoticeAndInfoOptIn()
+        {
+            const string initialized = "EKF3 IMU0 initialised";
+            const string ins = "Beginning INS calibration. Do not move vehicle";
+            const string camera = "GoPro in Solo gimbal detected";
+            const string calibration = "Disarm to allow calibration";
+            WithSpeech(speaker =>
+            {
+                using (var sub = new Replay())
+                {
+                    sub.Prove(MAV_TYPE.SUBMARINE, 0x040502ffu, "a7dbabce");
+                    sub.Status(camera, MAV_SEVERITY.NOTICE);
+                    Assert.AreEqual(0, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "5";
+                    sub.Status(camera, MAV_SEVERITY.NOTICE);
+                    sub.Status(calibration, MAV_SEVERITY.NOTICE);
+                }
+                foreach (var hash in new[] { "87ad4123", "cede211a" })
+                using (var sub = new Replay())
+                {
+                    sub.Prove(MAV_TYPE.SUBMARINE, 0x040500ffu, hash);
+                    sub.Status(calibration, MAV_SEVERITY.NOTICE);
+                    sub.Status(camera, MAV_SEVERITY.NOTICE);
+                }
+                using (var copter = new Replay())
+                {
+                    copter.Prove(MAV_TYPE.QUADROTOR, 0x040603ffu, "c10adf90");
+                    copter.Status(initialized, MAV_SEVERITY.INFO);
+                    Assert.AreEqual(6, speaker.Accepted.Count);
+                    Settings.Instance["severity"] = "6";
+                    copter.Status(initialized, MAV_SEVERITY.INFO);
+                    copter.Status("EKF3 IMU1 tilt alignment complete", MAV_SEVERITY.INFO);
+                    copter.Status("EKF3 IMU2 MAG1 initial yaw alignment complete", MAV_SEVERITY.INFO);
+                    copter.Status("EKF3 IMU0 MAG2 in-flight yaw alignment complete", MAV_SEVERITY.INFO);
+                    copter.Status("EKF3 IMU3 initialised", MAV_SEVERITY.INFO);
+                    copter.Status("EKF3 IMU0 MAG3 initial yaw alignment complete", MAV_SEVERITY.INFO);
+                    copter.Status(initialized, MAV_SEVERITY.WARNING);
+                }
+                foreach (var (version, hash) in new[]
+                {
+                    (0x040703ffu, "4197cedf"), (0x04070480u, "87818d91"), (0x04080000u, "a74db4b1")
+                })
+                using (var rover = new Replay())
+                {
+                    rover.Prove(MAV_TYPE.GROUND_ROVER, version, hash);
+                    rover.Status(ins, MAV_SEVERITY.INFO);
+                }
+                using (var boat = new Replay())
+                {
+                    boat.Prove(MAV_TYPE.SURFACE_BOAT, 0x04070480u, "87818d91");
+                    boat.Status(ins, MAV_SEVERITY.INFO);
+                }
+                CollectionAssert.AreEqual(new[]
+                {
+                    "检测到 Solo 云台中的 GoPro", "请先锁定，再进行校准", "请先锁定，再进行校准", camera,
+                    "请先锁定，再进行校准", camera, "EKF3 IMU0 已初始化", "EKF3 IMU1 倾斜对准完成",
+                    "EKF3 IMU2 MAG1 初始偏航对准完成", "EKF3 IMU0 MAG2 飞行中偏航对准完成",
+                    "EKF3 IMU3 initialised", "EKF3 IMU0 MAG3 initial yaw alignment complete", initialized,
+                    "开始校准 INS。请保持载具静止", "开始校准 INS。请保持载具静止", "开始校准 INS。请保持载具静止", ins
+                }, speaker.Accepted);
+            });
+        }
+
+        [DoNotParallelize]
+        [TestMethod]
         public void Px416AirspeedVoiceRequiresVerifiedPlaneAndCompleteCriticalPrompts()
         {
             WithSpeech(_ =>

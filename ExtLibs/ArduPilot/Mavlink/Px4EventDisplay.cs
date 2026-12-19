@@ -41,6 +41,8 @@ namespace MissionPlanner
                 "No valid data from optical flow sensor", null),
             [0x01862ac0] = (Health, "check_optical_sensor_missing", Error, null,
                 "Optical flow sensor missing", null),
+            [0x01c2a00a] = (Arming, "check_system_flight_term_active", Critical, null,
+                "Flight termination active", null),
             [0x01aeef7e] = (Arming, "check_modes_offboard_signal_lost", Error, null,
                 "No offboard signal", null),
             [0x01c1f936] = (Arming, "check_modes_offboard_no_local_velocity", Error, null,

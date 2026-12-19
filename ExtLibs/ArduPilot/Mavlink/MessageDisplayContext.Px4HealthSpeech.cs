@@ -99,6 +99,14 @@ namespace MissionPlanner
                  raw == "Disable transmitting with IRIDIUM mavlink on device /dev/iridium\t"))
                 return ReviewedLiteral(raw);
 
+            // Use the exact Commander STATUSTEXT scope, including the trailing tab
+            // on the three v1.18 notices. Their paired Events remain list-only.
+            if (severity == Px4SpeechCritical &&
+                (raw == "[cal] calibration cancelled" ||
+                 raw == "Calibration denied: not supported in SIH mode\t" ||
+                 raw == "Unsupported base mode\t" || raw == "Unsupported main mode\t"))
+                return HistoricalPx4HealthReplayTranslation(state, raw, severity)?.Invoke();
+
             if (raw.StartsWith("[lpe] ", StringComparison.Ordinal))
                 return HistoricalPx4LpeReplayTranslation(state, raw, severity)?.Invoke() ??
                        HistoricalPx4FormattedText(tag, raw, severity)?.Invoke();
