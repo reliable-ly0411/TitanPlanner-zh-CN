@@ -55,6 +55,30 @@ namespace MissionPlannerTests.Utilities
                 "Sensor Calibration", "CAL_ACC0_ID", MAVLink.MAV_PARAM_TYPE.INT32));
         }
 
+        [TestMethod]
+        public void Px4ReferenceTitlesRequireTheObservedTypeAndRespectLocalMetadata()
+        {
+            var find = typeof(ParameterMetaDataRepositoryPX4).GetMethod("FindReference",
+                BindingFlags.NonPublic | BindingFlags.Static);
+            string Title(string key, MAVLink.MAV_PARAM_TYPE type, string rows = "")
+            {
+                var doc = System.Xml.Linq.XDocument.Parse("<parameters><group>" + rows + "</group></parameters>");
+                return (string)find.Invoke(null, new object[] { doc, key, type });
+            }
+            const MAVLink.MAV_PARAM_TYPE real = MAVLink.MAV_PARAM_TYPE.REAL32;
+            const MAVLink.MAV_PARAM_TYPE integer = MAVLink.MAV_PARAM_TYPE.INT32;
+            StringAssert.Contains(Title("ASPD_SCALE", real), "指示空速");
+            StringAssert.Contains(Title("CP_GO_NO_DATA", integer), "无传感器数据");
+            StringAssert.Contains(Title("CP_GO_NO_DATA", real), "无传感器数据");
+            StringAssert.Contains(Title("SYS_ZY_UART_EN", integer), "键名释义");
+            Assert.IsNull(Title("ASPD_SCALE", integer));
+            Assert.IsNull(Title("aspd_scale", real));
+            Assert.IsNull(Title("ASPD_SCALE", real, "<parameter name='ASPD_SCALE'/>"));
+            Assert.IsNull(Title("ASPD_SCALE", real, "<parameter name='aspd_scale'/><parameter name='ASPD_SCALE'/>"));
+            Assert.IsNull(Title("GF_MAX_HOR_DIST", real, "<parameter name='GF_MAX_HOR_DIST' type='FLOAT'/>"));
+            Assert.IsNull(Title("UNLISTED", real));
+        }
+
         private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
 
         private static T Field<T>(object view, string name)

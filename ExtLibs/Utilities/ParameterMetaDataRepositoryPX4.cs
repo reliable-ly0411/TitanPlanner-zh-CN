@@ -13,21 +13,23 @@ namespace MissionPlanner.Utilities
     {
         private static XDocument _parameterMetaDataXML;
 
-        // This translates the selected PX4 document, not a firmware identity. The
-        // source may be a user's replacement. Never merge two records by name.
+        private static readonly Lazy<XElement> References = new Lazy<XElement>(() =>
+        {
+            const string resource = "MissionPlanner.Utilities.ParameterDescriptions.px4-reference.xml";
+            using (var stream = typeof(ParameterMetaDataRepositoryPX4).Assembly.GetManifestResourceStream(resource))
+                return stream == null ? new XElement("px4DocumentReferences") : XElement.Load(stream);
+        });
+
         private static readonly Lazy<Dictionary<string, XElement>> ReferenceNotes =
-            new Lazy<Dictionary<string, XElement>>(() =>
-            {
-                const string resource = "MissionPlanner.Utilities.ParameterDescriptions.px4-reference.xml";
-                using (var stream = typeof(ParameterMetaDataRepositoryPX4).Assembly.GetManifestResourceStream(resource))
-                {
-                    if (stream == null) return new Dictionary<string, XElement>();
-                    return XDocument.Load(stream).Root.Elements("reference")
-                        .GroupBy(n => (string)n.Element("parameter")?.Attribute("name"), StringComparer.OrdinalIgnoreCase)
-                        .Where(g => !string.IsNullOrEmpty(g.Key) && g.Count() == 1)
-                        .ToDictionary(g => g.Key, g => g.Single(), StringComparer.Ordinal);
-                }
-            });
+            new Lazy<Dictionary<string, XElement>>(() => References.Value.Elements("reference")
+                .GroupBy(n => (string)n.Element("parameter")?.Attribute("name"), StringComparer.OrdinalIgnoreCase)
+                .Where(g => !string.IsNullOrEmpty(g.Key) && g.Count() == 1)
+                .ToDictionary(g => g.Key, g => g.Single(), StringComparer.Ordinal));
+
+        // The same key can change wire type between releases. Titles carry no values or units.
+        private static readonly Lazy<ILookup<string, XElement>> ReferenceTitles =
+            new Lazy<ILookup<string, XElement>>(() => References.Value.Elements("title")
+                .ToLookup(t => (string)t.Attribute("name"), StringComparer.Ordinal));
 
         // Reload replaces the document. Keep neither stale matches nor an extra copy of the old XML.
         private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<XDocument, Dictionary<string, XElement>>
@@ -35,27 +37,39 @@ namespace MissionPlanner.Utilities
 
         public static string ReferenceDescription(string name, MAVLink.MAV_PARAM_TYPE reportedType)
         {
-            if (string.IsNullOrEmpty(name) || !ReferenceNotes.Value.ContainsKey(name)) return null;
+            if (string.IsNullOrEmpty(name) ||
+                !(ReferenceNotes.Value.ContainsKey(name) || ReferenceTitles.Value.Contains(name))) return null;
             CheckLoad();
             return FindReference(_parameterMetaDataXML, name, reportedType);
         }
 
         private static string FindReference(XDocument document, string name, MAVLink.MAV_PARAM_TYPE reportedType)
         {
-            if (document?.Root?.Name != "parameters" ||
-                !ReferenceNotes.Value.TryGetValue(name, out var note)) return null;
+            if (document?.Root?.Name != "parameters" || string.IsNullOrEmpty(name)) return null;
+            var type = reportedType == MAVLink.MAV_PARAM_TYPE.REAL32 ? "FLOAT" :
+                       reportedType == MAVLink.MAV_PARAM_TYPE.INT32 ? "INT32" : null;
+            if (type == null) return null;
 
+            // Distinguish absent keys from duplicate or locally overridden records.
             var index = DocumentIndex.GetValue(document, doc => doc.Root.Elements("group").Elements("parameter")
                 .GroupBy(p => (string)p.Attribute("name"), StringComparer.OrdinalIgnoreCase)
-                .Where(g => !string.IsNullOrEmpty(g.Key) && g.Count() == 1)
-                .ToDictionary(g => g.Key, g => g.Single(), StringComparer.Ordinal));
-            if (!index.TryGetValue(name, out var parameter) ||
+                .Where(g => !string.IsNullOrEmpty(g.Key))
+                .ToDictionary(g => g.Key, g => g.Count() == 1 ? g.First() : null, StringComparer.OrdinalIgnoreCase));
+            bool present = index.TryGetValue(name, out var parameter);
+            bool known = ReferenceNotes.Value.TryGetValue(name, out var note);
+            if (present != known || present && (parameter == null ||
                 (string)parameter.Parent.Attribute("name") != (string)note.Attribute("group") ||
-                !XNode.DeepEquals(parameter, note.Element("parameter"))) return null;
+                !XNode.DeepEquals(parameter, note.Element("parameter")))) return null;
 
-            var type = (string)parameter.Attribute("type");
-            if (!(type == "FLOAT" && reportedType == MAVLink.MAV_PARAM_TYPE.REAL32 ||
-                  type == "INT32" && reportedType == MAVLink.MAV_PARAM_TYPE.INT32)) return null;
+            if (!present || (string)parameter.Attribute("type") != type)
+            {
+                var title = ReferenceTitles.Value[name].FirstOrDefault(t => (string)t.Attribute("type") == type);
+                if (title == null) return null;
+                var original = (string)parameter?.Element("long_desc") ?? (string)title.Attribute("en");
+                var label = (string)title.Attribute("basis") == "key" ? "键名释义" : "参数名称参考";
+                return original + "\n\n[PX4 " + label + "，未核实当前固件]\n" + (string)title.Attribute("zh");
+            }
+
             var field = (string)note.Attribute("field");
             if (field != "long_desc" && (field != "short_desc" ||
                 !string.IsNullOrWhiteSpace((string)parameter.Element("long_desc")))) return null;

@@ -384,6 +384,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             return new ParameterDescriptionText(desc,
                 ParameterMetaDataRepository.GetParameterMetaData(name, ParameterMetaDataConstants.Units, firmware),
                 (range + "\n" + options.Replace(",", "\n")).Trim(),
+                reference != null ? "PX4 资料参考，参数值、单位和选项沿用原始数据。" :
                 session != null && session.Chinese ? "已有英文元数据；未核实此条目与固件版本的对应关系。" : "Existing English metadata; release match not verified for this entry.");
         }
 
