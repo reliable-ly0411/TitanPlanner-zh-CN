@@ -12,7 +12,7 @@
 ## 版本与产物映射
 - 程序版本来自 `MissionPlanner.csproj`，与 `AssemblyFileVersion` 核对；Windows 四段文件版本和 MSI 升级排序版本单独记录。
 - 历史标签结构为 `v<程序版本>-zh2-<commit12>`；这是先行标识，哈希并不提供时间递增语义。历史标签保持不变。
-- `integration/upstream-first` 独立手动构建和提升 Windows 预发布，只接受本线通过验证的原包，不回合其他长期线。`docs/releases/upstream-first-version.txt` 使用 `<程序版本>-zh2-dev-upstream.<序号>`。同一核心版本从 1 开始，已发布后内容变化须递增序号。标签加 `v` 前缀，序号与 Windows 文件版本及 MSI 排序号分开。
+- 两条开发线 `zh-CN-dev` 和 `integration/upstream-first` 独立手动构建与发布，均沿用 `v<程序版本>-zh2-dev-<提交前12位>`。程序版本跟随上游，提交前缀区分原包。只接受本线验收通过的工件，发布说明列出来源分支和完整提交。已发布的标签及附件保持不变。
 - 下载名遵循上游固定名称结构：`TitanPlanner-zh-CN.zip` 与 `TitanPlanner-zh-CN.msi`。
 
 ## 上游与适用例外

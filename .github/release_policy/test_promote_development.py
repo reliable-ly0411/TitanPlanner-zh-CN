@@ -156,16 +156,14 @@ class DevelopmentPromotionTests(unittest.TestCase):
                     p.main()
             publish.assert_called_once()
 
-    def test_upstream_first_uses_ordered_candidate_version(self):
-        with chdir(self.base):
-            label = Path('docs/releases/upstream-first-version.txt')
-            label.parent.mkdir(parents=True)
-            label.write_text('1.4.0-zh2-dev-upstream.1')
-            self.assertEqual('v1.4.0-zh2-dev-upstream.1', p.development_tag('1.4.0', SHA, p.UPSTREAM_FIRST))
-            for bad in ('1.4.0', '1.4.0-zh2-dev-upstream.01', '1.4.1-zh2-dev-upstream.1'):
-                label.write_text(bad)
-                with self.assertRaises(ValueError):
-                    p.development_tag('1.4.0', SHA, p.UPSTREAM_FIRST)
+    def test_both_development_lines_keep_the_original_commit_number(self):
+        sha = '09db06b282b7d49778bda066dc9931ae2133d831'
+        for branch in (p.BRANCH, p.UPSTREAM_FIRST):
+            with self.subTest(branch=branch):
+                self.assertEqual('v1.3.83-zh2-dev-09db06b282b7', p.development_tag(VERSION, sha, branch))
+                self.assertNotEqual(p.development_tag(VERSION, sha, branch), p.development_tag(VERSION, SHA, branch))
+        with self.assertRaises(ValueError):
+            p.development_tag(VERSION, sha, 'zh-CN')
 
     def test_publish_distinct_prerelease_never_promotes_branches(self):
         doc = self.base / 'docs/releases/upstream-sync.md'

@@ -76,15 +76,9 @@ def verified_candidate(run_id, sha, accepted, root, branch=BRANCH):
 
 
 def development_tag(version, sha, branch):
-    if branch == BRANCH:
-        return f'v{version}-zh2-dev-{sha[:12]}'
-    if branch != UPSTREAM_FIRST:
+    if branch not in (BRANCH, UPSTREAM_FIRST):
         raise ValueError('Unsupported development line')
-    # Read from the checked-out candidate, not a later workflow revision.
-    label = Path('docs/releases/upstream-first-version.txt').read_text(encoding='ascii').strip()
-    if not re.fullmatch(re.escape(version) + r'-zh2-dev-upstream\.[1-9][0-9]*', label):
-        raise ValueError('Invalid upstream-first prerelease version for this package')
-    return 'v' + label
+    return f'v{version}-zh2-dev-{sha[:12]}'
 
 
 def publish(run_id, sha, version, root, branch=BRANCH):
