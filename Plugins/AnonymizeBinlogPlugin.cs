@@ -427,7 +427,7 @@ namespace AnonymizeBinlog
             var coordFields = IdentifyCoordFields(fmtDefs, fmtuMap);
 
             if (coordFields.Count == 0)
-                throw new InvalidOperationException("No coordinate fields found in log file.");
+                throw new InvalidOperationException(UiText.Translate("No coordinate fields found in log file."));
 
             byte[] outData = (byte[])data.Clone();
             int pos = 0;

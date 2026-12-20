@@ -1,5 +1,6 @@
 ﻿using MissionPlanner;
 using MissionPlanner.GCSViews;
+using MissionPlanner.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
@@ -9,6 +10,13 @@ namespace generator
 {
     public class generator : MyUserControl
     {
+        private static string GeneratorCaption(string source)
+        {
+            var key = "Generator: " + source;
+            var caption = UiText.Translate(key);
+            return caption == key ? source : caption;
+        }
+
         public generator()
         {
             InitializeComponent();
@@ -82,7 +90,8 @@ namespace generator
             // aGaugeSpeed
             // 
             this.aGaugeSpeed.BackColor = System.Drawing.Color.Transparent;
-            this.aGaugeSpeed.BackgroundImage = global::MissionPlanner.Properties.Resources.Gaugebg;
+            this.aGaugeSpeed.BackgroundImage = new System.Resources.ResourceManager(
+                "MissionPlanner.Properties.Resources", typeof(MainV2).Assembly).GetObject("Gaugebg") as System.Drawing.Image;
             this.aGaugeSpeed.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.aGaugeSpeed.BaseArcColor = System.Drawing.Color.Transparent;
             this.aGaugeSpeed.BaseArcRadius = 70;
@@ -105,7 +114,7 @@ namespace generator
         new System.Drawing.Point(10, 10),
         new System.Drawing.Point(10, 10)};
             this.aGaugeSpeed.CapsText = new string[] {
-        " Rate",
+        " " + GeneratorCaption("Rate"),
         "",
         "",
         "",
@@ -255,7 +264,7 @@ namespace generator
             this.runStatusTxt.Name = "runStatusTxt";
             this.runStatusTxt.Size = new System.Drawing.Size(130, 55);
             this.runStatusTxt.TabIndex = 8;
-            this.runStatusTxt.Text = "OK";
+            this.runStatusTxt.Text = GeneratorCaption("OK");
             // 
             // powerLabel
             // 
@@ -266,7 +275,7 @@ namespace generator
             this.powerLabel.Name = "powerLabel";
             this.powerLabel.Size = new System.Drawing.Size(42, 15);
             this.powerLabel.TabIndex = 4;
-            this.powerLabel.Text = "Power";
+            this.powerLabel.Text = UiText.Translate("Power");
             // 
             // voltageLabel
             // 
@@ -277,7 +286,7 @@ namespace generator
             this.voltageLabel.Name = "voltageLabel";
             this.voltageLabel.Size = new System.Drawing.Size(48, 15);
             this.voltageLabel.TabIndex = 3;
-            this.voltageLabel.Text = "Voltage";
+            this.voltageLabel.Text = UiText.Translate("Voltage");
             // 
             // runstatusLabel
             // 
@@ -288,7 +297,7 @@ namespace generator
             this.runstatusLabel.Name = "runstatusLabel";
             this.runstatusLabel.Size = new System.Drawing.Size(67, 15);
             this.runstatusLabel.TabIndex = 2;
-            this.runstatusLabel.Text = "Run Status";
+            this.runstatusLabel.Text = UiText.Translate("Run Status");
             // 
             // runTimeTxt
             // 
@@ -318,7 +327,7 @@ namespace generator
             this.runTimeLabel.Name = "runTimeLabel";
             this.runTimeLabel.Size = new System.Drawing.Size(101, 15);
             this.runTimeLabel.TabIndex = 0;
-            this.runTimeLabel.Text = "Run Time(h:mm)";
+            this.runTimeLabel.Text = UiText.Translate("Run Time(h:mm)");
             // 
             // nextMainTimeLabel
             // 
@@ -328,7 +337,7 @@ namespace generator
             this.nextMainTimeLabel.Name = "nextMainTimeLabel";
             this.nextMainTimeLabel.Size = new System.Drawing.Size(84, 15);
             this.nextMainTimeLabel.TabIndex = 0;
-            this.nextMainTimeLabel.Text = "Next Maint (h)";
+            this.nextMainTimeLabel.Text = UiText.Translate("Next Maint (h)");
             // 
             // generator
             // 
@@ -403,8 +412,8 @@ namespace generator
                         {
                             MainV2.instance.BeginInvoke((MethodInvoker)delegate
                             {
-                                if (!FlightData.instance.tabControlactions.Parent.Controls.Contains(gen))
-                                    FlightData.instance.tabControlactions.Parent.Controls.Add(gen);
+                                if (!FlightData.instance.panel_persistent.Controls.Contains(gen))
+                                    FlightData.instance.panel_persistent.Controls.Add(gen);
                             });
 
                             var genmsg = (MAVLink.mavlink_generator_status_t)message.data;
@@ -435,7 +444,7 @@ namespace generator
 
                            if (currentbit > 0)
                            {
-                               gen.runStatusTxt.Text += currentflag.ToString().ToLower() + " ";
+                               gen.runStatusTxt.Text += GeneratorCaption(currentflag.ToString().ToLower()) + " ";
                            }
                        }          
 

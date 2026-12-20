@@ -8441,6 +8441,10 @@ Windows 用户请从以下网址下载并安装 MinGW 版：https://gstreamer.fr
     <value>连接飞行器后，点击“刷新”查看机载日志列表。</value>
     <comment>"Connect to the vehicle, then press Refresh to list its logs."</comment>
   </data>
+  <data name="22965568d22a14ee17af055d2870b50afcfe9fd94a83eec3196e266932297bb2" xml:space="preserve">
+    <value>已连接</value>
+    <comment>"Connected"</comment>
+  </data>
   <data name="19ba72fb9a93bf3c4dd2fbdcbeca3e58f506c6cab5b15813ba5845a6584cea33" xml:space="preserve">
     <value>已连接到 {0}，正在等待定位</value>
     <comment>"Connected to {0}. Waiting for fix"</comment>
@@ -10468,6 +10472,26 @@ Ctrl+O 从文件加载</value>
     <value>DroneCAN 消息</value>
     <comment>"DroneCAN Messages"</comment>
   </data>
+  <data name="c4e9fde55c48c23e0c5919e4227aa26b830aa2f0e85a1c507776c654585cce1c" xml:space="preserve">
+    <value>MAVLink 转发 CAN 1</value>
+    <comment>"DroneCAN interface: MAVLinkCAN1"</comment>
+  </data>
+  <data name="493ec68623fb01029462c25f595d74f51fb2ba53e1e64961b1041621389955e2" xml:space="preserve">
+    <value>MAVLink 转发 CAN 2</value>
+    <comment>"DroneCAN interface: MAVLinkCAN2"</comment>
+  </data>
+  <data name="a31b4d3ead11808a022b1d1bf1ed28c1e8e465419eb6683886c366b8253ef843" xml:space="preserve">
+    <value>组播 CAN 1</value>
+    <comment>"DroneCAN interface: MCastCan1"</comment>
+  </data>
+  <data name="f95fe7ca7cd1e2f0bba8c67650f6af4cc00d6e57dd98ccf5dcfcb2b563b72a66" xml:space="preserve">
+    <value>组播 CAN 2</value>
+    <comment>"DroneCAN interface: MCastCan2"</comment>
+  </data>
+  <data name="264a60223b7efa04757375ca707d627c582d41b5ed944515646b568af3bc3e97" xml:space="preserve">
+    <value>SLCAN 直连</value>
+    <comment>"DroneCAN interface: SLCAN"</comment>
+  </data>
   <data name="ac56da231699e25552c95a7618b41a12eca7dd646676bea89c61b385034ec716" xml:space="preserve">
     <value>日志级别</value>
     <comment>"DroneCAN log column: Level"</comment>
@@ -11944,6 +11968,10 @@ Ctrl+O 从文件加载</value>
   <data name="4ec8817082d62186b68b0bbb5c42248ede1c65f95912f3a9e0afa49b848bd13c" xml:space="preserve">
     <value>设置备降点失败</value>
     <comment>"Error setting rally point"</comment>
+  </data>
+  <data name="b13daee56bacf1b566ca3f2303c6c4cc2815d0464a0fbdc1e2a7bff5e6fc3bb6" xml:space="preserve">
+    <value>停止连接时出错：{0}</value>
+    <comment>"Error stopping connection: {0}"</comment>
   </data>
   <data name="a11409e8c9aa4d89b885aca4057d9d33edb3191663fdc3432bde536892aeec21" xml:space="preserve">
     <value>写入串口出错</value>
@@ -14854,6 +14882,106 @@ Ctrl+O 从文件加载</value>
     <value>发电机状态标志</value>
     <comment>"Generator status flags"</comment>
   </data>
+  <data name="04b6f5f58687577f03515a07a8dea10df96229a51605b5591de3d2bc8d3a3914" xml:space="preserve">
+    <value>正常</value>
+    <comment>"Generator: OK"</comment>
+  </data>
+  <data name="74672fd00e6ff59b57d7f1154b6171b732a83f08887f74073817940ebb339c47" xml:space="preserve">
+    <value>转速</value>
+    <comment>"Generator: Rate"</comment>
+  </data>
+  <data name="1b4153dc79f36d27d13871612cda9af94ab1c02b0f589d840107aeaaec2a2861" xml:space="preserve">
+    <value>电池充电过流停机</value>
+    <comment>"Generator: battery_overcharge_current_fault"</comment>
+  </data>
+  <data name="9986f0a6cd398b6351cc996f725fed01794fc213d3a62f9582a542e7df7922e7" xml:space="preserve">
+    <value>电池欠压</value>
+    <comment>"Generator: battery_undervolt_fault"</comment>
+  </data>
+  <data name="87bc678e7f4e54d486a5e4dec80ee224a5f71e976fe60fefb3f738dcf814389e" xml:space="preserve">
+    <value>充电中</value>
+    <comment>"Generator: charging"</comment>
+  </data>
+  <data name="fbfd095c90b9cc7e4ad6d8ae981e2e9bc75e61c3aab31e24aa0f3272b1c71a38" xml:space="preserve">
+    <value>通信异常</value>
+    <comment>"Generator: communication_warning"</comment>
+  </data>
+  <data name="897a82525f79eb614f4e47f8c0ad0fdccf30f8708ecdb40afdbf48315138057c" xml:space="preserve">
+    <value>冷却系统异常</value>
+    <comment>"Generator: cooling_warning"</comment>
+  </data>
+  <data name="a4407b81cfbe94798c3b8cf8e2078b80fe790c69432adbe41eaa54969590e5e0" xml:space="preserve">
+    <value>功率模块故障停机</value>
+    <comment>"Generator: electronics_fault"</comment>
+  </data>
+  <data name="da8a8848f4ca0e633bf9ca0be764e79ebbc095fca9d30642d99274a80f476591" xml:space="preserve">
+    <value>功率模块过热停机</value>
+    <comment>"Generator: electronics_overtemp_fault"</comment>
+  </data>
+  <data name="f09d5cd3fefb6615e554d16ae94c4f825545cb44a369f382e8cbf90b6d35d08b" xml:space="preserve">
+    <value>功率模块过热警告</value>
+    <comment>"Generator: electronics_overtemp_warning"</comment>
+  </data>
+  <data name="dad58874a4ded1015fdf30261440ec1f4f976d89d15d446373201176116d84de" xml:space="preserve">
+    <value>发电中</value>
+    <comment>"Generator: generating"</comment>
+  </data>
+  <data name="df3221cb6b9f348e75c0cd4251b75b8748be55fc90df8cf8328e1cc29a9d1718" xml:space="preserve">
+    <value>待机</value>
+    <comment>"Generator: idle"</comment>
+  </data>
+  <data name="4018d5fe587709d6d80a36a9baea04c81c5b09127f1afac0770096929e56b5de" xml:space="preserve">
+    <value>需要维护</value>
+    <comment>"Generator: maintenance_required"</comment>
+  </data>
+  <data name="493de06c6a1bd28586614b1ab36963032bef1400fe71d7ebcf97ceaf0ae2db53" xml:space="preserve">
+    <value>满功率</value>
+    <comment>"Generator: maxpower"</comment>
+  </data>
+  <data name="44c557efa478e4fe79c4eaa1dbd7697de61ecf683dc782b3c34af42f0f5ca170" xml:space="preserve">
+    <value>已关闭</value>
+    <comment>"Generator: off"</comment>
+  </data>
+  <data name="bc410ff1034e1ee9f1aa5ab0b11d57a87e8635197fcf5b2c537efb7b953fe8c7" xml:space="preserve">
+    <value>过流停机</value>
+    <comment>"Generator: overcurrent_fault"</comment>
+  </data>
+  <data name="4f154049778cbdb84dc145544ac5389b3ebc0be75082e30e38dd250e5966f506" xml:space="preserve">
+    <value>发电机过热停机</value>
+    <comment>"Generator: overtemp_fault"</comment>
+  </data>
+  <data name="135edf60de0aa433ec827c92eee01ffdf19fd33b6e5c00e5fb5d2bd6d2c1edce" xml:space="preserve">
+    <value>发电机过热警告</value>
+    <comment>"Generator: overtemp_warning"</comment>
+  </data>
+  <data name="a4d2e4d9334e857fe2d1c6faba059317eb88302aa22820b8541432cb309e6434" xml:space="preserve">
+    <value>过压停机</value>
+    <comment>"Generator: overvoltage_fault"</comment>
+  </data>
+  <data name="489eb3f7c4d237bf947f52c12e54aa71b92fb546eb8349cb885be341cbd7edb0" xml:space="preserve">
+    <value>控制器供电故障</value>
+    <comment>"Generator: power_rail_fault"</comment>
+  </data>
+  <data name="46d9f98d12573261d9e372cdb47a3804df45e1f6890c6fd6329b51b9af002b65" xml:space="preserve">
+    <value>能源供应故障</value>
+    <comment>"Generator: powersource_fault"</comment>
+  </data>
+  <data name="88a3fc8d468a367a9737a06c5dc08544db24d11e9c28d25dd057c95361541e25" xml:space="preserve">
+    <value>就绪</value>
+    <comment>"Generator: ready"</comment>
+  </data>
+  <data name="89e3801c9bca837d6385758c2b57781b6f44eab6a5b3d2d8e51402f7d02abb7a" xml:space="preserve">
+    <value>降功率运行</value>
+    <comment>"Generator: reduced_power"</comment>
+  </data>
+  <data name="9f9421a4f49db6dc84a9eec56c2f392242d910ec1989452c26c79531d576cb90" xml:space="preserve">
+    <value>禁止启动</value>
+    <comment>"Generator: start_inhibited"</comment>
+  </data>
+  <data name="56569821536268567eebd126370f58715d1541a332608a17c288a754abd331ff" xml:space="preserve">
+    <value>预热中</value>
+    <comment>"Generator: warming_up"</comment>
+  </data>
   <data name="c748ff517cf3ffa6128fb000e2468c38248a43c51369ed29a192813b2457febe" xml:space="preserve">
     <value>影像地理配准</value>
     <comment>"Geo Ref Images"</comment>
@@ -17632,6 +17760,10 @@ Ctrl+O 从文件加载</value>
     <value>非活动航空器</value>
     <comment>"Inactive Aircraft"</comment>
   </data>
+  <data name="d17a5bdde70e7dba4a6b3cde3e7838c04a70b4d2ec8ce14cbb3d1949a99c2d63" xml:space="preserve">
+    <value>入站</value>
+    <comment>"Inbound"</comment>
+  </data>
   <data name="5c59225c66af01b77a8a0358a0c335e16543877a5d61ba1a866df10b65ef6701" xml:space="preserve">
     <value>允许区域和禁入区域（左侧圆形图标），</value>
     <comment>"Inclusion and Exclusion areas (round circle to the left),"</comment>
@@ -19659,6 +19791,10 @@ Ctrl+O 从文件加载</value>
   <data name="0cb7cdb39beafa1e99e30348d15b3f9d67ac3433aced20c41c5425d3a75f1c22" xml:space="preserve">
     <value>MAVLink 输出</value>
     <comment>"MAVLink Output"</comment>
+  </data>
+  <data name="4209e6ffe9d9b295cb21031e4926dd8cba14cbae1597fc1a4701d7c0a2cb5187" xml:space="preserve">
+    <value>MAVLink 输出已就绪</value>
+    <comment>"MAVLink Output ready"</comment>
   </data>
   <data name="dbf16ad9164ab8a46fbac78ec4d05562c4535700358c2477fde1db84b474f1fd" xml:space="preserve">
     <value>MAVLink 数据包</value>
@@ -32288,6 +32424,10 @@ Ctrl+O 从文件加载</value>
     <value>此版本比最新发布版更新。</value>
     <comment>"Newer than the latest release."</comment>
   </data>
+  <data name="2b0aeb4932597b4660fd9def7c7e93ebf13d52cdc98508275cfdd7be883636df" xml:space="preserve">
+    <value>距下次维护 (h)</value>
+    <comment>"Next Maint (h)"</comment>
+  </data>
   <data name="59d316c40a97a128b7d7d316472926d333dfff6d4241e6aa72b081b5ec13219a" xml:space="preserve">
     <value>下次启动图预览</value>
     <comment>"Next startup image preview"</comment>
@@ -32443,6 +32583,10 @@ Ctrl+O 从文件加载</value>
   <data name="310dde5e285cfa5cda8a8c5700974193c287b5e0299b0b7b7dce1294f38ad0d6" xml:space="preserve">
     <value>未连接地面站</value>
     <comment>"No connection to the ground control station"</comment>
+  </data>
+  <data name="a8d78d3b4be9c9a0535fbc343303fd5921d02e015d00a42d9f0c485f942c8223" xml:space="preserve">
+    <value>日志文件中未找到坐标字段。</value>
+    <comment>"No coordinate fields found in log file."</comment>
   </data>
   <data name="3b41ba9c7cb8c5d6530c12eec5000c4e2ad0c48b2d4b9149a3ef6d2a23802819" xml:space="preserve">
     <value>暂无数据</value>
@@ -33359,6 +33503,10 @@ Mission Planner 需要收到 2 个有效心跳包后才会连接。</value>
   <data name="312e9333f389bcb7c6eb6e2756f37911e5706afc03e643c5dd7db148a9fe4756" xml:space="preserve">
     <value>超出范围</value>
     <comment>"Out of range"</comment>
+  </data>
+  <data name="02773216e21602cc33803b59eb1c69d064f29a89f2e5f34c33a6b7362c48eb67" xml:space="preserve">
+    <value>出站</value>
+    <comment>"Outbound"</comment>
   </data>
   <data name="e3d2063603c45e14aabfc440cbe12d4c55fc771d77c6ec9cd70bcdfb2e16407b" xml:space="preserve">
     <value>在地图上标出所选区域并缩放到该区域</value>
@@ -40799,9 +40947,17 @@ gps_point：跟踪单个地面点</value>
     <value>运行日志 - IMU1 ACC1 GYR1 MSG</value>
     <comment>"Run Log - imu1 ACC1 GYR1 MSG"</comment>
   </data>
+  <data name="fe0f53da5006339f9059cb2a445babb23292ef1483acef3260967770287f567c" xml:space="preserve">
+    <value>运行状态</value>
+    <comment>"Run Status"</comment>
+  </data>
   <data name="3835a6edeef58d4b2aab9139e43b272c7a0aa572be5765e101826dff8aac2449" xml:space="preserve">
     <value>运行步骤</value>
     <comment>"Run Step"</comment>
+  </data>
+  <data name="19ee31c4777d5cad38809587bb12674eec5fdd45f951f56a64e65886d133f7ca" xml:space="preserve">
+    <value>运行时间（时:分）</value>
+    <comment>"Run Time(h:mm)"</comment>
   </data>
   <data name="c8a059e176afb158006ba0d9e09dc6eab71fd500f7d5b92d27aed0d819891dff" xml:space="preserve">
     <value>运行所有 IMU - ACC GYR MSG</value>
@@ -41661,6 +41817,10 @@ gps_point：跟踪单个地面点</value>
     <value>串口中断（×10 ms）</value>
     <comment>"Ser. brk. x10ms"</comment>
   </data>
+  <data name="8ea0949377f7f900998153c6e100bbc34cf34809b930c8d0797a21343d82315e" xml:space="preserve">
+    <value>串口</value>
+    <comment>"Serial"</comment>
+  </data>
   <data name="418851bd82c38eca649f2bec3071936351cfdee71eaa905d868e586ab50b257c" xml:space="preserve">
     <value>串口</value>
     <comment>"Serial Ports"</comment>
@@ -41673,6 +41833,10 @@ gps_point：跟踪单个地面点</value>
   <data name="9976af31a5d0f63a38fd640663c4b2aff90a671371aa310c2e3c7d1450eb83be" xml:space="preserve">
     <value>串口连接已断开</value>
     <comment>"Serial connection has been lost"</comment>
+  </data>
+  <data name="70727cf2fccaae7893db6fe95c52991b1d5adf573698d2d318a2509f0f58b3ea" xml:space="preserve">
+    <value>已打开串口 {0}</value>
+    <comment>"Serial port {0} opened"</comment>
   </data>
   <data name="566ae22a87e09d6d93f8182863fb0bd2387a3cc18b769976c290cec15aa45f08" xml:space="preserve">
     <value>串口输出 - Microdrone</value>
@@ -44092,6 +44256,10 @@ gps_point：跟踪单个地面点</value>
     <value>已停止自动调参</value>
     <comment>"Stopped autotune"</comment>
   </data>
+  <data name="4cffcb80f4134512506c9cd621582e12f8f00342e93b507c303d1c7be236f127" xml:space="preserve">
+    <value>已停止与 {1} 的 {0} 连接</value>
+    <comment>"Stopped {0} connection to {1}"</comment>
+  </data>
   <data name="4a29f87b8d3253c5c481f5db6db79e5ef05fee715cb203be5f05be629de23d90" xml:space="preserve">
     <value>停止使用罗盘</value>
     <comment>"Stopping compass use"</comment>
@@ -44621,6 +44789,22 @@ Acc：当前测定位置的精度
   <data name="725c5bc0eb7331cab134cee08e082b2650a29df70db07f0d807b105a8c375654" xml:space="preserve">
     <value>TCP 监听 14551</value>
     <comment>"TCP Host - 14551"</comment>
+  </data>
+  <data name="f0480ae4c0ac7ccfc5f4edd2874c9e05715d39d0462337ffdd64a3e552d9801b" xml:space="preserve">
+    <value>接受 TCP 连接时出错：{0}</value>
+    <comment>"TCP accept error: {0}"</comment>
+  </data>
+  <data name="033c26e6073522a965629f491a34de37bc65226e438a7ddb3aad50ff6745b45d" xml:space="preserve">
+    <value>来自 {0} 的 TCP 客户端已连接</value>
+    <comment>"TCP client connected from {0}"</comment>
+  </data>
+  <data name="cc7483ce946950352b4237c03082c0323538958c8fae3a3a441e47ad06cd5cf6" xml:space="preserve">
+    <value>已与 {0} 建立 TCP 连接</value>
+    <comment>"TCP connection established to {0}"</comment>
+  </data>
+  <data name="b6cb0ed9586bc24ad4c8e5e3ebd3f8b3012d0689aae82196ecc0aa509e7eab97" xml:space="preserve">
+    <value>已开始监听 TCP 端口 {0}</value>
+    <comment>"TCP listener started on port {0}"</comment>
   </data>
   <data name="2db1669c964fd22c83087544ac4d91ca04373f70d187d9cfeb8cd99e4c83d2d2" xml:space="preserve">
     <value>TCP[{0}]：无法绑定到 {1}:{2}</value>
@@ -46774,6 +46958,14 @@ Acc：当前测定位置的精度
     <value>UDP 监听 14551</value>
     <comment>"UDP Host - 14551"</comment>
   </data>
+  <data name="46ccbf8436f3a76b27d809e113bc7595130cd337d2b1886644d6e3594867d08a" xml:space="preserve">
+    <value>已与 {0} 建立 UDP 连接</value>
+    <comment>"UDP connection established to {0}"</comment>
+  </data>
+  <data name="b49335792ffc6603e85df7262b23901f21716a9b6733b9dca31bebff5a2f0ef6" xml:space="preserve">
+    <value>已开始监听 UDP 端口 {0}</value>
+    <comment>"UDP listener started on port {0}"</comment>
+  </data>
   <data name="cdd10d342a9fd9751681dbe2e1dfd879527a1f2e038a017b25566352620f2da2" xml:space="preserve">
     <value>UDP[{0}]：无法绑定到 {1}:{2}</value>
     <comment>"UDP[{0}]: Failed to bind to {1}:{2}"</comment>
@@ -46913,6 +47105,10 @@ Acc：当前测定位置的精度
   <data name="6c23d93677e2882bfe76ba14fb0e59ceaeec56fb5a885c3cc448fb414ce961b7" xml:space="preserve">
     <value>单位与测量</value>
     <comment>"Units &amp; Measurement"</comment>
+  </data>
+  <data name="b764cdc0eab7137467211272fa539f1260d1bf2e71bcf6ff3bdc960f5c16aa14" xml:space="preserve">
+    <value>未知</value>
+    <comment>"Unknown"</comment>
   </data>
   <data name="63b0c580e95e60f8570fdd3a9ed31f8051c11515965111ca417a09039a921645" xml:space="preserve">
     <value>未知的 GUIDED 模式</value>

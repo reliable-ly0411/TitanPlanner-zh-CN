@@ -32,6 +32,21 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             InitializeComponent();
             SetLogLevelCaption();
 
+            // Localize the captions only. Both selection handlers require the original enum.
+            if (System.Globalization.CultureInfo.CurrentUICulture.Name == "zh-CN")
+            {
+                cmb_interfacetype.Format += (sender, e) =>
+                {
+                    if (!(e.ListItem is ConnectionTypes type))
+                        return;
+
+                    var key = "DroneCAN interface: " + type;
+                    var caption = UiText.Translate(key);
+                    if (caption != key)
+                        e.Value = caption;
+                };
+            }
+
             uAVCANModelBindingSource.DataSource = allnodes;
         }
 
