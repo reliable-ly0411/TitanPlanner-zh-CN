@@ -35,6 +35,21 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             // Localize the captions only. Both selection handlers require the original enum.
             if (System.Globalization.CultureInfo.CurrentUICulture.Name == "zh-CN")
             {
+                // Measure the single-line headers after DPI scaling, including each sort glyph.
+                Load += (sender, e) =>
+                {
+                    foreach (var column in new DataGridViewColumn[]
+                    {
+                        healthDataGridViewTextBoxColumn, uptimeDataGridViewTextBoxColumn,
+                        hardwareVersionDataGridViewTextBoxColumn, SoftwareVersion, Node, Level, Source
+                    })
+                    {
+                        column.HeaderCell.Style.WrapMode = DataGridViewTriState.False;
+                        int width = column.GetPreferredWidth(DataGridViewAutoSizeColumnMode.ColumnHeader, true);
+                        column.Width = Math.Max(column.Width, width + 4);
+                    }
+                };
+
                 cmb_interfacetype.Format += (sender, e) =>
                 {
                     if (!(e.ListItem is ConnectionTypes type))
