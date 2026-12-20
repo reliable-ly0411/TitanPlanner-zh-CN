@@ -13,7 +13,7 @@ namespace MissionPlanner
     {
         private readonly ConditionalWeakTable<List<(DateTime time, string message, byte severity)>, State> states =
             new ConditionalWeakTable<List<(DateTime time, string message, byte severity)>, State>();
-        private enum Family { Unknown, Plane, Px4, Rover, Tracker, Copter }
+        private enum Family { Unknown, Plane, Px4, Rover, Tracker, Copter, RotorcraftStartup }
 
         private sealed class State
         {
@@ -239,9 +239,12 @@ namespace MissionPlanner
             switch ((MAVLink.MAV_TYPE)heartbeat.type)
             {
                 case MAVLink.MAV_TYPE.FIXED_WING: return Family.Plane;
-                case MAVLink.MAV_TYPE.QUADROTOR:
+                // Queue early replay rows for the aircraft-specific catalog without
+                // inheriting the general multicopter list rules.
                 case MAVLink.MAV_TYPE.COAXIAL:
                 case MAVLink.MAV_TYPE.HELICOPTER:
+                    return Family.RotorcraftStartup;
+                case MAVLink.MAV_TYPE.QUADROTOR:
                 case MAVLink.MAV_TYPE.TRICOPTER:
                 case MAVLink.MAV_TYPE.HEXAROTOR:
                 case MAVLink.MAV_TYPE.OCTOROTOR:
@@ -269,7 +272,8 @@ namespace MissionPlanner
                     var family = HeartbeatFamily(hb);
                     if (s.Heartbeat == Family.Px4 && family == Family.Px4 && s.HeartbeatType != hb.type)
                         s.Px4VehicleConflict = true;
-                    bool reviewedOnly = (family == Family.Copter && hb.type != (byte)MAVLink.MAV_TYPE.QUADROTOR) ||
+                    bool reviewedOnly = family == Family.RotorcraftStartup ||
+                                        (family == Family.Copter && hb.type != (byte)MAVLink.MAV_TYPE.QUADROTOR) ||
                                         (family == Family.Plane && hb.type != (byte)MAVLink.MAV_TYPE.FIXED_WING);
                     if (family == Family.Unknown || (s.Heartbeat != Family.Unknown &&
                         (s.Heartbeat != family || ((s.ReviewedArduPilotOnly || reviewedOnly) && s.HeartbeatType != hb.type))))
@@ -658,7 +662,8 @@ namespace MissionPlanner
         {
             lock (list)
                 return states.TryGetValue(list, out var state) && !state.Conflict && state.Version == 0 &&
-                    (state.Heartbeat == Family.Copter || state.Heartbeat == Family.Plane || state.Heartbeat == Family.Rover);
+                    (state.Heartbeat == Family.Copter || state.Heartbeat == Family.RotorcraftStartup ||
+                     state.Heartbeat == Family.Plane || state.Heartbeat == Family.Rover);
         }
 
         internal void RememberReviewed(List<(DateTime time, string message, byte severity)> list,

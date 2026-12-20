@@ -1136,7 +1136,8 @@ namespace MissionPlannerTests.Utilities
             Assert.IsNull(conflicting.Translate(copter, severity: 2, listOnly: true));
             Assert.IsNull(new Fixture(vehicle: (byte)MAVLink.MAV_TYPE.HEXAROTOR, hash: "dbe79216", version: 0x040701ff)
                 .Translate(copter, severity: 2, listOnly: true));
-            Assert.IsNull(new Fixture(vehicle: (byte)MAVLink.MAV_TYPE.HELICOPTER).Translate(copter, severity: 2, listOnly: true));
+            foreach (var type in new[] { MAVLink.MAV_TYPE.HELICOPTER, MAVLink.MAV_TYPE.COAXIAL })
+                Assert.IsNull(new Fixture(vehicle: (byte)type).Translate(copter, severity: 2, listOnly: true), type.ToString());
             Assert.IsNull(new Fixture(autopilot: 12, vehicle: (byte)MAVLink.MAV_TYPE.HEXAROTOR)
                 .Translate(copter, severity: 2, listOnly: true));
         });
