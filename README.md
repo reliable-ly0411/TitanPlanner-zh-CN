@@ -2,7 +2,9 @@
 
 **上游优先** · `integration/upstream-first`　先保留 Titan 的 221 笔上游提交，再合入 20 笔压缩汉化成果和兼容修复。本轮开发与 Windows 回归以此分支为准。
 
-本分支已更新[模拟页排布](docs/sitl-location-presets.zh-CN.md)、[PX4 参数搜索](docs/parameter-descriptions.zh-CN.md)、[回放消息](docs/firmware-message-display.zh-CN.md)和[中文语音](docs/firmware-speech.zh-CN.md)。下载包的内容以对应发布说明为准。
+**本轮界面更新**　增强简中补齐 DroneCAN 连接方式、MAVLink 镜像、警报管理器和日志工具的中文提示。[界面跟踪](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/11) · [Windows 预发布说明](docs/releases/upstream-sync.md)
+
+[模拟页排布](docs/sitl-location-presets.zh-CN.md) · [参数搜索](docs/parameter-descriptions.zh-CN.md) · [消息回放](docs/firmware-message-display.zh-CN.md) · [中文语音](docs/firmware-speech.zh-CN.md)
 
 在 [Windows 发布页](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases)选择 MSI 安装，或完整解压 ZIP 后运行 `MissionPlanner.exe`。在设置中选择「中文(简体)2」启用增强汉化，选择「中文(简体)」使用原版简中，保存后重启。
 

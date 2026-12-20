@@ -1,17 +1,19 @@
-## 本次同步与汉化差异
+## 上游优先版 · Windows 开发预发布
 
-同步 TitanPlanner-1.3.9810.11050（上游提交 399939a98eaf9f31ee2ae1d003f918419838025b）。上游发行标签与程序内版本 1.3.83 是不同版本标识。
+适用于 64 位 Windows。选择 MSI 安装，或将 ZIP 完整解压后运行 `MissionPlanner.exe`。在设置中选择「中文(简体)2」并重启以启用增强汉化。普通简中继续使用原版语言资源。
 
-保留中文双版本及既有更新器、打包改进；修复设置页全宽快捷键区边距，扩展普通三列与全宽区回归检查；采用上游镜像、汉化开发与稳定分线。
+### 这次更新了什么
 
-### 本仓 Windows 预发布改动
+- 跟进 [TitanPlanner 源码 `77adcfd54`](https://github.com/Titan-Dynamics/TitanPlanner/commit/77adcfd54ff309d42f6acf8c66ccc6d20751811f)，在下方发行说明的基线上纳入 221 个上游提交。模拟页调整机型卡和集群按钮的换行，保留原图及悬停效果。
+- 初始设置里，DroneCAN 的接口名称、差分定位端口和速率说明更清楚。工具窗补齐 MAVLink 镜像、移动基站、NMEA 输出和警报管理器的选项及提示。列出警报字段时保留原键名。
+- 日志匿名化工具在找不到坐标字段时显示中文原因。发电机面板恢复在新标签布局中的显示，按收到的状态显示中文。顶栏品牌预设已包含 PX4。
+- 参数页可用中文搜索更多 PX4 参数，日志回放扩充了中文消息和语音。参数说明、消息和语音仍有版本、来源或上下文不足的情况，按原有规则回退。详见 [#21](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/21)、[#41](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/41)、[#68](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/68)。
 
-安装包和便携包随附构建清单、源码提交和 SHA-256 校验文件。
+### 版本和验证范围
 
-- 飞行计划和模拟页按稳定地图提供器名称保存底图设置。模拟页补充经纬度输入提示、离线坐标定位及查询取消，旧查询结果不会覆盖新选择。机型卡支持整卡点击和键盘操作，新增 QuadPlane 4+1 入口。 [底图 #480](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/480) [机型卡 #483](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/483) [位置搜索 #482](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/482)
-- 增强简中补齐已核对官方来源的参数说明与飞行消息附注。参数译文按固件完整版本和参数字段匹配，消息附注按固件来源及完整报文匹配。 [参数 #487](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/487) [消息 #488](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/488) [失效保护 #475](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/475)
-- 修复独立 HUD 拖边大小回弹及右下角等比缩放。顶栏增加四套可切换的内置品牌预设，PX4 继续通过本地导入使用。 [HUD #491](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/491) [顶栏品牌 #489](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/489)
-- 新版 MSI 创建的开始菜单快捷方式可跟随窗口图标设置，旧任务栏固定项需要重新固定。大开屏图在后台导入，界面可继续响应。 [快捷方式 #492](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/492) [开屏导入 #493](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/493)
+本仓本次预发布版本为 `1.4.0-zh2-dev-upstream.1`，程序版本为 1.4.0。相对 1.3.83 开发包新增了兼容的界面、搜索和回放功能，沿用原插件接口、配置和日志格式。上游版本标识及旧发布保留。具体构建以本次预发布标签、源码提交和附件校验值为准。
+
+本轮在 Windows 10 离线检查界面。实体触屏、特定显示设备、真实外设识别和回包仍待设备验收。设置页长时间性能测试另见 [#190](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/190)。下方保留上游原发行说明，平台和安装渠道以本仓 Windows 附件为准。
 
 # 上游发行说明
 
