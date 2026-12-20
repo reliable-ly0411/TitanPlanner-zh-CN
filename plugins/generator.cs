@@ -396,11 +396,33 @@ namespace generator
             public override bool Loaded()
             {
                 gen = new generator();
-                // force it to the top of the container to push down the tabcontrol
                 gen.Dock = DockStyle.Top;
+                viewport = new Panel { Dock = DockStyle.Top, AutoScroll = true };
+                viewport.Controls.Add(gen);
                 loopratehz = 1f;
 
                 return true;
+            }
+
+            private Panel viewport;
+            private Control pane;
+            private volatile bool hasSample;
+
+            private void ResizeViewport(object sender, EventArgs e)
+            {
+                // Keep room for the flight-data tabs without moving the user's splitter.
+                viewport.Height = Math.Min(gen.Height, pane.ClientSize.Height / 2);
+            }
+
+            private void RemovePanel()
+            {
+                if (pane == null)
+                    return;
+
+                pane.SizeChanged -= ResizeViewport;
+                pane = null;
+                viewport.Parent?.Controls.Remove(viewport);
+                viewport.AutoScrollPosition = System.Drawing.Point.Empty;
             }
 
             public override bool Loop()
@@ -410,12 +432,6 @@ namespace generator
                     if (sub == 0)
                         sub = MainV2.comPort.SubscribeToPacketType(MAVLink.MAVLINK_MSG_ID.GENERATOR_STATUS, message =>
                         {
-                            MainV2.instance.BeginInvoke((MethodInvoker)delegate
-                            {
-                                if (!FlightData.instance.panel_persistent.Controls.Contains(gen))
-                                    FlightData.instance.panel_persistent.Controls.Add(gen);
-                            });
-
                             var genmsg = (MAVLink.mavlink_generator_status_t)message.data;
                             status = genmsg.status;
                             generator_speed = genmsg.generator_speed;
@@ -423,11 +439,15 @@ namespace generator
                             bus_voltage = genmsg.bus_voltage;
                             run_time = genmsg.runtime;
                             timemaint = genmsg.time_until_maintenance;
+                            hasSample = true;
                             return true;
                         }, 0, 0);
 
                     MainV2.instance.BeginInvoke((MethodInvoker)delegate
                    {
+                       if (!hasSample)
+                           return;
+
                        gen.aGaugeSpeed.Value1 = (float)(generator_speed / 1000.0);
                        uint min = ((run_time) / 60) % 60;
                        uint hour = ((run_time) / 3600);
@@ -452,6 +472,15 @@ namespace generator
                        gen.powerTxt.Text =
                            (((float)load_current) *
                                ((float)bus_voltage)).ToString("F2") + "W";
+
+                       if (pane == null)
+                       {
+                           var host = FlightData.instance.panel_persistent;
+                           pane = host.Parent;
+                           pane.SizeChanged += ResizeViewport;
+                           ResizeViewport(pane, EventArgs.Empty);
+                           host.Controls.Add(viewport);
+                       }
                    });
                 }
                 else
@@ -460,6 +489,8 @@ namespace generator
                     {
                         MainV2.comPort.UnSubscribeToPacketType(sub);
                         sub = 0;
+                        hasSample = false;
+                        MainV2.instance.BeginInvoke((MethodInvoker)RemovePanel);
                     }
                 }
 
