@@ -58,7 +58,7 @@ class DevelopmentPromotionTests(unittest.TestCase):
     def git_result(self, *args):
         if args == ('rev-parse', 'HEAD'):
             return SHA
-        if args == ('fetch', '--no-tags', 'origin', p.REF):
+        if args == ('fetch', '--no-tags', 'origin', 'refs/heads/' + self.run['head_branch']):
             return ''
         self.assertEqual(args, ('merge-base', '--is-ancestor', SHA, 'FETCH_HEAD'))
         return ''
@@ -133,6 +133,39 @@ class DevelopmentPromotionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'restricted'):
                 p.main()
             candidate.assert_not_called()
+
+    def test_upstream_first_binds_workflow_run_and_checkout_to_one_line(self):
+        ref = 'refs/heads/' + p.UPSTREAM_FIRST
+        env = {'GITHUB_REPOSITORY': p.REPO, 'GITHUB_REF': ref,
+               'GITHUB_WORKFLOW_REF': p.REPO + '/.github/workflows/promote-release.yml@' + ref,
+               'GITHUB_EVENT_NAME': 'workflow_dispatch', 'CANDIDATE_RUN_ID': RUN,
+               'SOURCE_SHA': SHA, 'DESKTOP_PACKAGE_HASHES': self.qa}
+        with patch.dict(os.environ, env), patch.object(p, 'publish') as publish:
+            with self.assertRaises(ValueError):
+                p.main()  # The selected run belongs to zh-CN-dev.
+            self.run['head_branch'] = p.UPSTREAM_FIRST
+            path = self.root / 'provenance.json'
+            data = json.loads(path.read_text())
+            data['workflow_ref'] = p.REPO + '/' + p.WORKFLOW + '@' + ref
+            path.write_text(json.dumps(data))
+            p.main()
+            self.assertEqual(publish.call_args.args[-1], p.UPSTREAM_FIRST)
+            self.git.assert_any_call('fetch', '--no-tags', 'origin', ref)
+            with patch.dict(os.environ, {'GITHUB_WORKFLOW_REF': p.PROMOTION}):
+                with self.assertRaises(ValueError):
+                    p.main()
+            publish.assert_called_once()
+
+    def test_upstream_first_uses_ordered_candidate_version(self):
+        with chdir(self.base):
+            label = Path('docs/releases/upstream-first-version.txt')
+            label.parent.mkdir(parents=True)
+            label.write_text('1.4.0-zh2-dev-upstream.1')
+            self.assertEqual('v1.4.0-zh2-dev-upstream.1', p.development_tag('1.4.0', SHA, p.UPSTREAM_FIRST))
+            for bad in ('1.4.0', '1.4.0-zh2-dev-upstream.01', '1.4.1-zh2-dev-upstream.1'):
+                label.write_text(bad)
+                with self.assertRaises(ValueError):
+                    p.development_tag('1.4.0', SHA, p.UPSTREAM_FIRST)
 
     def test_publish_distinct_prerelease_never_promotes_branches(self):
         doc = self.base / 'docs/releases/upstream-sync.md'

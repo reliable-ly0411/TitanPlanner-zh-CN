@@ -11,7 +11,7 @@ on:
         type: string
         required: true
       desktop_package_hashes:
-        description: Required on zh-CN-dev only; accepted ZIP SHA-256 and MSI SHA-256 separated by a colon
+        description: Required on either development line; accepted ZIP SHA-256 and MSI SHA-256 separated by a colon
         type: string
         required: false
 permissions:
@@ -44,7 +44,7 @@ jobs:
         working-directory: source
         run: python3 ../policy/.github/release_policy/promote.py
   publish_development:
-    if: github.repository == 'reliable-ly0411/TitanPlanner-zh-CN' && github.ref == 'refs/heads/zh-CN-dev'
+    if: github.repository == 'reliable-ly0411/TitanPlanner-zh-CN' && (github.ref == 'refs/heads/zh-CN-dev' || github.ref == 'refs/heads/integration/upstream-first')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
