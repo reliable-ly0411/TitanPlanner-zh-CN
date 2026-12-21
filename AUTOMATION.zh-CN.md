@@ -1,5 +1,9 @@
 # 上游同步、验证与发布
 
+> 本页保留历史方案。当前由 GitHub 独立同步两条镜像，日程与实际权限见[现行自动化说明](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/blob/zh-CN/AUTOMATION.zh-CN.md)。
+
+## 历史流程
+
 TitanPlanner 源码同步入口为 `.github/workflows/sync-upstream.yml`，Mission Planner 参考镜像入口为 `.github/workflows/sync-missionplanner-mirror.yml`，Windows 构建入口为 `main.yml`。
 
 - 每天 03:17 UTC 从默认汉化稳定线启动，先快进更新 `Titanmain` 精确镜像，再向 `zh-CN-dev` 合并上游 `Titan-Dynamics/TitanPlanner/master`，保留本仓历史和双中文版本。普通 push/PR 执行轻量资源、打包和策略回归，不执行整应用构建、全量 GUI、MSI 或发布；专项检查见下文。
