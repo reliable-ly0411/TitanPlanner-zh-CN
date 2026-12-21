@@ -71,7 +71,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 Font = new Font(Font.FontFamily, 12f, FontStyle.Bold),
                 Location = new Point(8, 9)
             };
-            var throttleLabel = new Label { AutoSize = true, Location = new Point(8, 50), Text = "Throttle %" };
+            var throttleLabel = new Label { AutoSize = true, Location = new Point(8, 50), Text = UiText.Translate("Throttle %") };
             _throttle = new NumericUpDown
             {
                 Location = new Point(100, 48),
@@ -80,7 +80,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 Maximum = 100,
                 Value = 5
             };
-            var durationLabel = new Label { AutoSize = true, Location = new Point(193, 50), Text = "Duration (s)" };
+            var durationLabel = new Label { AutoSize = true, Location = new Point(193, 50), Text = UiText.Translate("Duration (s)") };
             _duration = new NumericUpDown
             {
                 Location = new Point(285, 48),
@@ -89,19 +89,19 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 Maximum = 30,
                 Value = 2
             };
-            var note = new Label { AutoSize = true, Location = new Point(374, 53), Text = "Note: Remove props!" };
+            var note = new Label { AutoSize = true, Location = new Point(374, 53), Text = UiText.Translate("Note: Remove props!") };
             var hint = new Label
             {
                 AutoSize = true,
                 Location = new Point(8, 82),
-                Text = "The motors are the outputs set to Throttle, Throttle Left or Throttle Right."
+                Text = UiText.Translate("The motors are the outputs set to Throttle, Throttle Left or Throttle Right.")
             };
 
             _table = new TableLayoutPanel { Location = new Point(8, 112), Width = 498 };
 
-            _testAll = new MyButton { Text = "Test All Motors", Dock = DockStyle.Fill };
-            _stopAll = new MyButton { Text = "Stop All Motors", Dock = DockStyle.Fill };
-            _testSequence = new MyButton { Text = "Test Sequence", Dock = DockStyle.Fill };
+            _testAll = new MyButton { Text = UiText.Translate("Test All Motors"), Dock = DockStyle.Fill };
+            _stopAll = new MyButton { Text = UiText.Translate("Stop All Motors"), Dock = DockStyle.Fill };
+            _testSequence = new MyButton { Text = UiText.Translate("Test Sequence"), Dock = DockStyle.Fill };
             _testAll.Click += (sender, e) => TestAll(false);
             _testSequence.Click += (sender, e) => TestAll(true);
             _stopAll.Click += (sender, e) => StopTest();
@@ -139,10 +139,19 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             return Param.ContainsKey(name) ? (int)Param[name].Value : FixedWingMotors.None;
         }
 
+        static string MotorCaption(string name)
+        {
+            // FixedWingMotors appends a letter when several outputs share a function.
+            int suffix = name.LastIndexOf(' ');
+            return suffix == name.Length - 2 && suffix > 0
+                ? UiText.Translate(name.Substring(0, suffix)) + name.Substring(suffix)
+                : UiText.Translate(name);
+        }
+
         string NameOf(int function)
         {
             string name;
-            return _functionNames.TryGetValue(function, out name) ? name : "function " + function;
+            return _functionNames.TryGetValue(function, out name) ? name : UiText.Translate("function ") + function;
         }
 
         /// <summary>Lays the page out again from the outputs' functions.</summary>
@@ -173,9 +182,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
 
             _motors = FixedWingMotors.Find(functions);
-            _title.Text = _motors.Count == 0 ? "Fixed Wing: no motor output"
-                : _motors.Count == 1 ? "Fixed Wing: 1 motor"
-                : $"Fixed Wing: {_motors.Count} motors";
+            _title.Text = _motors.Count == 0 ? UiText.Translate("Fixed Wing: no motor output")
+                : _motors.Count == 1 ? UiText.Translate("Fixed Wing: 1 motor")
+                : UiText.Format($"Fixed Wing: {_motors.Count} motors");
 
             // with no motor, a row to choose its output
             var shown = _motors.Count > 0
@@ -214,7 +223,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 }
 
                 _table.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
-                _stopAll.Text = several ? "Stop All Motors" : "Stop Motor";
+                _stopAll.Text = several ? UiText.Translate("Stop All Motors") : UiText.Translate("Stop Motor");
                 if (several)
                 {
                     _table.Controls.Add(_testAll, 0, shown.Count);
@@ -240,7 +249,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         Row CreateRow(FixedWingMotors.Motor motor, Dictionary<int, int> functions, bool identify)
         {
-            var box = new GroupBox { Text = motor.Name, Height = 50, Margin = new Padding(3) };
+            var box = new GroupBox { Text = MotorCaption(motor.Name), Height = 50, Margin = new Padding(3) };
             var row = new Row { Motor = motor, Box = box };
             var inner = new TableLayoutPanel
             {
@@ -260,11 +269,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             row.Output = new ComboBox { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList };
             row.Output.MouseWheel += (sender, e) => ((HandledMouseEventArgs)e).Handled = true;
-            row.Output.Items.Add(new Item { Text = "Not assigned", Value = 0 });
+            row.Output.Items.Add(new Item { Text = UiText.Translate("Not assigned"), Value = 0 });
             foreach (var output in functions.OrderBy(f => f.Key))
             {
                 // what else the output is set to, so moving a motor onto it is a choice made knowingly
-                string text = $"Servo {output.Key}";
+                string text = UiText.Format($"Servo {output.Key}");
                 if (output.Key != motor.Servo && output.Value != FixedWingMotors.None)
                     text += $" ({NameOf(output.Value)})";
                 row.Output.Items.Add(new Item { Text = text, Value = output.Key });
@@ -274,7 +283,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             row.Output.Tag = row;
             row.Output.SelectedIndexChanged += Output_SelectedIndexChanged;
 
-            row.Spin = new MyButton { Text = "Spin", Dock = DockStyle.Fill, Tag = row };
+            row.Spin = new MyButton { Text = UiText.Translate("Spin"), Dock = DockStyle.Fill, Tag = row };
             row.Spin.Click += Spin_Click;
 
             inner.Controls.Add(function, 0, 0);
@@ -330,9 +339,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (targetFunction != FixedWingMotors.None && !FixedWingMotors.IsMotor(targetFunction))
                 {
                     string question = motor.Servo > 0
-                        ? $"Servo {target} is set to {NameOf(targetFunction)}. Swap it with Servo {motor.Servo} ({NameOf(motor.Function)})?"
-                        : $"Servo {target} is set to {NameOf(targetFunction)}. Set it to {NameOf(motor.Function)} instead?";
-                    if (CustomMessageBox.Show(question, "Motor Setup", MessageBoxButtons.YesNo) != (int)DialogResult.Yes)
+                        ? UiText.Format($"Servo {target} is set to {NameOf(targetFunction)}. Swap it with Servo {motor.Servo} ({NameOf(motor.Function)})?")
+                        : UiText.Format($"Servo {target} is set to {NameOf(targetFunction)}. Set it to {NameOf(motor.Function)} instead?");
+                    if (CustomMessageBox.Show(question, UiText.Translate("Motor Setup"), MessageBoxButtons.YesNo) != (int)DialogResult.Yes)
                     {
                         RebuildLater();
                         return;
@@ -379,11 +388,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     {
                         if (!await MainV2.comPort.setParamAsync(MainV2.comPort.sysidcurrent,
                                 (byte)MainV2.comPort.compidcurrent, name, write.Value).ConfigureAwait(true))
-                            throw new Exception("not set");
+                            throw new Exception(UiText.Translate("not set"));
                     }
                     catch (Exception ex)
                     {
-                        CustomMessageBox.Show($"Failed to set {name}: " + ex.Message, Strings.ERROR);
+                        CustomMessageBox.Show(UiText.Format($"Failed to set {name}: ") + ex.Message, Strings.ERROR);
                         return false;
                     }
                 }
@@ -444,7 +453,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             using (var dialog = new Form())
             {
-                dialog.Text = "Smart Assign";
+                dialog.Text = UiText.Translate("Smart Assign");
                 dialog.FormBorderStyle = FormBorderStyle.FixedDialog;
                 dialog.StartPosition = FormStartPosition.CenterParent;
                 dialog.MaximizeBox = false;
@@ -453,7 +462,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                 var question = new Label
                 {
-                    Text = $"Servo {spun.Servo} was spun.\nWhich motor turned?",
+                    Text = UiText.Format($"Servo {spun.Servo} was spun.\nWhich motor turned?"),
                     Location = new Point(20, 15),
                     Size = new Size(320, 36)
                 };
@@ -466,14 +475,14 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 };
                 if (twin)
                 {
-                    choice.Items.Add(new Item { Text = "Left motor", Value = 0 });
-                    choice.Items.Add(new Item { Text = "Right motor", Value = 1 });
+                    choice.Items.Add(new Item { Text = UiText.Translate("Left motor"), Value = 0 });
+                    choice.Items.Add(new Item { Text = UiText.Translate("Right motor"), Value = 1 });
                     choice.SelectedIndex = spun.Function == FixedWingMotors.ThrottleRight ? 1 : 0;
                 }
                 else
                 {
                     for (int i = 0; i < _motors.Count; i++)
-                        choice.Items.Add(new Item { Text = $"{_motors[i].Name} (Servo {_motors[i].Servo})", Value = i });
+                        choice.Items.Add(new Item { Text = UiText.Format($"{MotorCaption(_motors[i].Name)} (Servo {_motors[i].Servo})"), Value = i });
                     choice.SelectedIndex = _motors.IndexOf(spun);
                 }
 
@@ -486,8 +495,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     // both on Throttle: the answer sets them apart
                     dialog.Controls.Add(new Label
                     {
-                        Text = "This sets the two outputs to Throttle Left and Throttle Right, which also steer by " +
-                               "differential thrust as RUDD_DT_GAIN sets.",
+                        Text = UiText.Translate("This sets the two outputs to Throttle Left and Throttle Right, which also steer by " +
+                               "differential thrust as RUDD_DT_GAIN sets."),
                         Location = new Point(20, 90),
                         Size = new Size(320, 44)
                     });
@@ -496,14 +505,14 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                 var ok = new MyButton
                 {
-                    Text = "OK",
+                    Text = UiText.Translate("OK"),
                     DialogResult = DialogResult.OK,
                     Location = new Point(96, buttonsTop),
                     Size = new Size(80, 30)
                 };
                 var cancel = new MyButton
                 {
-                    Text = "Cancel",
+                    Text = UiText.Translate("Cancel"),
                     DialogResult = DialogResult.Cancel,
                     Location = new Point(184, buttonsTop),
                     Size = new Size(80, 30)
@@ -532,7 +541,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             if (MainV2.comPort.MAV.cs.armed)
             {
-                CustomMessageBox.Show("Disarm the vehicle to test its motors.", "Motor Setup");
+                CustomMessageBox.Show(UiText.Translate("Disarm the vehicle to test its motors."), UiText.Translate("Motor Setup"));
                 return false;
             }
 
@@ -540,11 +549,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 return true;
 
             var answer = CustomMessageBox.Show(
-                "ArduPlane has no motor test for a plane's motors, so this page spins one itself: it sets the motor's " +
+                UiText.Translate("ArduPlane has no motor test for a plane's motors, so this page spins one itself: it sets the motor's " +
                 "output to no function, drives the output, and sets the function back when the test ends.\n\n" +
                 "Remove the propellers. If the link drops during a test, the motor keeps running until the vehicle is " +
-                "powered off, or the link is back and this page is opened again to set the output back.",
-                "Motor Setup", MessageBoxButtons.OKCancel);
+                "powered off, or the link is back and this page is opened again to set the output back."),
+                UiText.Translate("Motor Setup"), MessageBoxButtons.OKCancel);
             if (answer != (int)DialogResult.OK)
                 return false;
 
@@ -649,7 +658,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             // shown once the outputs are set back, not while a motor may still turn
             if (error != null)
-                CustomMessageBox.Show("Motor test failed: " + error, Strings.ERROR);
+                CustomMessageBox.Show(UiText.Translate("Motor test failed: ") + error, Strings.ERROR);
         }
 
         /// <summary>Stops the borrowed outputs and sets their functions back; those that fail stay kept, to set back later.</summary>
@@ -682,8 +691,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             SaveBorrowed(sysid);
             if (failed.Count > 0)
                 CustomMessageBox.Show(
-                    $"Couldn't set {string.Join(", ", failed)} back after the motor test. The output has no function, " +
-                    "so the motor won't run in flight: reconnect and open Motor Setup to set it back.", Strings.ERROR);
+                    UiText.Format($"Couldn't set {string.Join(", ", failed)} back after the motor test. The output has no function, so the motor won't run in flight: reconnect and open Motor Setup to set it back."), Strings.ERROR);
         }
 
         /// <summary>Sets back outputs a test left borrowed on this vehicle, those still with no function.</summary>
@@ -736,7 +744,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             string name = $"SERVO{servo}_FUNCTION";
             if (!await MainV2.comPort.setParamAsync(sysid, compid, name, function).ConfigureAwait(true))
-                throw new Exception($"{name} is not on the vehicle");
+                throw new Exception(UiText.Format($"{name} is not on the vehicle"));
         }
 
         // the output driven to a pulse; when asked to, refused is an error
@@ -745,7 +753,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             bool accepted = await MainV2.comPort.doCommandAsync(sysid, compid, MAVLink.MAV_CMD.DO_SET_SERVO, servo, pwm,
                 0, 0, 0, 0, 0, acknowledged).ConfigureAwait(true);
             if (acknowledged && !accepted)
-                throw new Exception($"the autopilot refused to drive Servo {servo}");
+                throw new Exception(UiText.Format($"the autopilot refused to drive Servo {servo}"));
         }
 
         static int Pwm(int servo, double percent)

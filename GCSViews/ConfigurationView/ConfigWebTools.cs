@@ -1,3 +1,4 @@
+using UiText = MissionPlanner.Utilities.UiText;
 using MissionPlanner.Controls;
 using System.Drawing;
 using System.Windows.Forms;
@@ -18,7 +19,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 Name = "label1",
                 Location = new Point(25, 25),
                 Size = new Size(246, 78),
-                Text = "The following pages are websites for setting up ESCs, radios and radio backpacks."
+                Text = UiText.Translate("The following pages are websites for setting up ESCs, radios and radio backpacks.")
             });
             Name = "ConfigWebTools";
             Size = new Size(350, 225);

@@ -24,9 +24,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             InitializeComponent();
             TuningLayout.StyleWrite(BUT_writePIDS);
-            BUT_refreshpart.Text = "Refresh";
+            BUT_refreshpart.Text = UiText.Translate("Refresh");
             tuning = TuningLayout.Apply(this, new Control[] {BUT_writePIDS, BUT_refreshpart, BUT_rerequestparams}, null,
-                new TuningLayout.Extra("RC Options", ("RC7", CH7_OPTION), ("RC8", CH8_OPTION), ("RC9", CH9_OPTION),
+                new TuningLayout.Extra(UiText.Translate("RC Options"), ("RC7", CH7_OPTION), ("RC8", CH8_OPTION), ("RC9", CH9_OPTION),
                     ("RC10", CH10_OPTION)));
         }
 
@@ -197,13 +197,13 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 {
                     if ((float)changes[value] > (float)MainV2.comPort.MAV.param[value] * 2.0f)
                         if (
-                            CustomMessageBox.Show(value + " has more than doubled the last input. Are you sure?",
-                                "Large Value", MessageBoxButtons.YesNo) == (int)DialogResult.No)
+                            CustomMessageBox.Show(value + UiText.Translate(" has more than doubled the last input. Are you sure?"),
+                                UiText.Translate("Large Value"), MessageBoxButtons.YesNo) == (int)DialogResult.No)
                             return;
 
                     if (MainV2.comPort.BaseStream == null || !MainV2.comPort.BaseStream.IsOpen)
                     {
-                        CustomMessageBox.Show("Your are not connected", Strings.ERROR);
+                        CustomMessageBox.Show(UiText.Translate("Your are not connected"), Strings.ERROR);
                         return;
                     }
 

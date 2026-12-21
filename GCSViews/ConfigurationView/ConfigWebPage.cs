@@ -1,3 +1,4 @@
+using UiText = MissionPlanner.Utilities.UiText;
 using MissionPlanner.Controls;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
@@ -43,7 +44,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 Font = new Font("Segoe UI", 11F),
                 Padding = new Padding(40, 0, 40, 16)
             };
-            var retry = new MyButton {Text = "Retry", Size = new Size(110, 28), Anchor = AnchorStyles.Top};
+            var retry = new MyButton {Text = UiText.Translate("Retry"), Size = new Size(110, 28), Anchor = AnchorStyles.Top};
             retry.Click += (s, e) => Activate();
             var retryRow = new Panel {Dock = DockStyle.Bottom, Height = 0};
             retryRow.Controls.Add(retry);
@@ -153,7 +154,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void ShowUnreachable()
         {
-            unreachableText.Text = UnreachableMessage + "\n\nNo answer from " + new Uri(Url).Host + ".";
+            unreachableText.Text = UnreachableMessage + "\n\n" + UiText.Format($"No answer from {new Uri(Url).Host}.");
             unreachable.Visible = true;
             unreachable.BringToFront();
         }

@@ -1538,21 +1538,26 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         }
 
         Control optionsControl;
+        private static void ClearParameterOptionsControl(Control host, ref Control optionsControl)
+        {
+            if (optionsControl != null)
+            {
+                try
+                {
+                    host.Controls.Remove(optionsControl);
+                    optionsControl.Dispose();
+                } catch { }
+                optionsControl = null;
+            }
+        }
+
         // Create and place the relevant control in the options column when a row is entered
         private void Params_RowEnter(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
                 return;
 
-            if (optionsControl != null)
-            {
-                try
-                {
-                    Params.Controls.Remove(optionsControl);
-                    optionsControl.Dispose();
-                } catch { }
-                optionsControl = null;
-            }
+            ClearParameterOptionsControl(Params, ref optionsControl);
 
             string param_name = Params[Command.Index, e.RowIndex].Value.ToString();
             string vehicle = MainV2.comPort.MAV.cs.firmware.ToString();
@@ -1562,7 +1567,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             // (this is better than trying to cram the bitmask checkboxes into the small cell)
             if (bitmask.Count > 0)
             {
-                optionsControl = new MyButton() { Text = "Set Bitmask" };
+                optionsControl = new MyButton() { Text = UiText.Translate("Set Bitmask") };
                 optionsControl.Click += (s, a) =>
                 {
                     var mcb = new MavlinkCheckBoxBitMask();
@@ -1577,7 +1582,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                     list.Add(new MAVLink.MAVLinkParam(param_name, double.Parse(Params[Value.Index, e.RowIndex].Value.ToString(), CultureInfo.InvariantCulture),
                         type));
-                    mcb.setup(param_name, list);
+                    mcb.setup(param_name, list, ParameterBitmaskLabel(param_name));
                     mcb.ValueChanged += (o, x, value) =>
                     {
                         Params.CurrentRow.Cells[Value.Index].Value = value;
@@ -1597,7 +1602,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             {
                 ComboBox cmb = new ComboBox() { Dock = DockStyle.Fill };
                 cmb.DropDownStyle = ComboBoxStyle.DropDownList;
-                cmb.DataSource = options;
+                cmb.DataSource = UseEnhancedParameterDescriptions ? BilingualParameterOptions(param_name, options) : options;
                 cmb.DisplayMember = "Value";
                 cmb.ValueMember = "Key";
 

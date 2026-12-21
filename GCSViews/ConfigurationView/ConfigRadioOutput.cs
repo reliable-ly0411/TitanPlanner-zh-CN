@@ -1,7 +1,10 @@
 ﻿using MissionPlanner.Controls;
+using MissionPlanner.ArduPilot;
 using MissionPlanner.Utilities;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -14,6 +17,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         // PWM range the min/trim/max boxes and trim slider allow
         private const int ServoMin = 500;
         private const int ServoMax = 2500;
+        private const int OutputBarWidth = 200;
+        private const int TrimSliderWidth = 420;
+        private bool resizingOutputColumns;
 
         public ConfigRadioOutput()
         {
@@ -22,7 +28,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             // the Test column, after Equidistant
             tableLayoutPanel1.ColumnCount = TestColumn + 1;
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle());
-            tableLayoutPanel1.Controls.Add(new Label { Text = "Test", AutoSize = true }, TestColumn, 0);
+            tableLayoutPanel1.Controls.Add(new Label { Text = UiText.Translate("Test"), AutoSize = true }, TestColumn, 0);
 
             // the output is set back after the page is gone
             Disposed += (sender, e) => _ = StopTest();
@@ -45,6 +51,106 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
 
             ResumeLayout(true);
+            flowLayoutPanel1.ClientSizeChanged += (sender, args) => SizeOutputColumns();
+            SizeOutputColumns();
+#if !LIB
+            SidebarTouchScroll.AttachBothAxes(flowLayoutPanel1, flowLayoutPanel1, tableLayoutPanel1);
+#endif
+        }
+
+        private void SizeOutputColumns()
+        {
+            if (resizingOutputColumns || flowLayoutPanel1.ClientSize.Width <= 0)
+                return;
+
+            const int minOutputWidth = 90, minTrimWidth = 160;
+            var minimumColumns = new int[tableLayoutPanel1.ColumnCount];
+            var readoutWidths = new Dictionary<Font, int>();
+            var readoutsToWiden = new List<KeyValuePair<Control, int>>();
+            var bars = tableLayoutPanel1.Controls.OfType<HorizontalProgressBar2>().ToArray();
+            var sliders = tableLayoutPanel1.Controls.OfType<TrackBar>().ToArray();
+            if (bars.Length == 0 || sliders.Length == 0)
+                return;
+
+            foreach (Control control in tableLayoutPanel1.Controls)
+            {
+                if (control is HorizontalProgressBar2 || control is TrackBar)
+                    continue;
+                int column = tableLayoutPanel1.GetColumn(control);
+                if (column < 0)
+                    continue;
+
+                int width = control.AutoSize ? control.GetPreferredSize(Size.Empty).Width : control.Width;
+                if (control is NumericUpDown && (column == 4 || column == 6 || column == 7))
+                {
+                    if (!readoutWidths.TryGetValue(control.Font, out int required))
+                    {
+                        required = MinimumReadoutWidth(control.Font);
+                        readoutWidths.Add(control.Font, required);
+                    }
+                    if (control.Width < required)
+                        readoutsToWiden.Add(new KeyValuePair<Control, int>(control, required));
+                    width = Math.Max(width, required);
+                }
+                minimumColumns[column] = Math.Max(minimumColumns[column], width + control.Margin.Horizontal);
+            }
+
+            int barMargin = bars[0].Margin.Horizontal;
+            int sliderMargin = sliders[0].Margin.Horizontal;
+            int minBar = Math.Min(OutputBarWidth, Math.Max(minOutputWidth, minimumColumns[1] - barMargin));
+            int minSlider = Math.Min(TrimSliderWidth, Math.Max(minTrimWidth, minimumColumns[5] - sliderMargin));
+            minimumColumns[1] = minimumColumns[5] = 0;
+            int available = flowLayoutPanel1.ClientSize.Width - flowLayoutPanel1.Padding.Horizontal -
+                tableLayoutPanel1.Margin.Horizontal - tableLayoutPanel1.Padding.Horizontal -
+                minimumColumns.Sum() - barMargin - sliderMargin;
+            // Keep both controls at a usable minimum and let the existing horizontal scroll reveal the rest.
+            int minTotal = minBar + minSlider, maxTotal = OutputBarWidth + TrimSliderWidth;
+            int budget = Math.Max(minTotal, Math.Min(available, maxTotal));
+            int barWidth = minBar + (budget - minTotal) * (OutputBarWidth - minBar) / Math.Max(1, maxTotal - minTotal);
+            int sliderWidth = budget - barWidth;
+            if (readoutsToWiden.Count == 0 && bars.All(bar => bar.Width == barWidth) &&
+                sliders.All(slider => slider.Width == sliderWidth))
+                return;
+
+            resizingOutputColumns = true;
+            tableLayoutPanel1.SuspendLayout();
+            try
+            {
+                foreach (var readout in readoutsToWiden)
+                    readout.Key.Width = readout.Value;
+                foreach (var bar in bars)
+                    bar.Width = barWidth;
+                foreach (var slider in sliders)
+                    slider.Width = sliderWidth;
+                // A growing table can retain the old extent after its children shrink.
+                tableLayoutPanel1.Width = Math.Max(tableLayoutPanel1.GetPreferredSize(System.Drawing.Size.Empty).Width,
+                    flowLayoutPanel1.ClientSize.Width - flowLayoutPanel1.Padding.Horizontal - tableLayoutPanel1.Margin.Horizontal);
+            }
+            finally
+            {
+                try { tableLayoutPanel1.ResumeLayout(true); }
+                finally { resizingOutputColumns = false; }
+            }
+        }
+
+        private static int MinimumReadoutWidth(Font font)
+        {
+            int digits = ServoMax.ToString(CultureInfo.InvariantCulture).Length;
+            int textWidth = 0;
+            for (char digit = '0'; digit <= '9'; digit++)
+                textWidth = Math.Max(textWidth, TextRenderer.MeasureText(new string(digit, digits), font,
+                    Size.Empty, TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix).Width);
+            // A NumericUpDown needs room for its spinner, border and side bearings as well as text.
+            return textWidth + SystemInformation.VerticalScrollBarWidth + 12;
+        }
+
+        private static void SizeFunctionDropDown(ComboBox combo)
+        {
+            int width = combo.Items.Cast<object>()
+                .Select(option => TextRenderer.MeasureText(combo.GetItemText(option), combo.Font,
+                    Size.Empty, TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix).Width)
+                .DefaultIfEmpty(0).Max() + SystemInformation.VerticalScrollBarWidth;
+            combo.DropDownWidth = Math.Max(combo.Width, Math.Min(width, Screen.FromControl(combo).WorkingArea.Width));
         }
 
         private void setup(int servono)
@@ -60,9 +166,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             var label = new Label()
             {
                 Text = servono.ToString(),
-                AutoSize = false,
-                Height = controlHeight,
-                Width = 20,
+                AutoSize = true,
+                MinimumSize = new Size(20, controlHeight),
                 TextAlign = System.Drawing.ContentAlignment.MiddleCenter,
                 Anchor = AnchorStyles.None,
                 Margin = horizontalMargin
@@ -75,7 +180,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 DrawLabel = true,
                 Name = "BAR" + servono,
                 Height = controlHeight,
-                Width = 200,
+                Width = OutputBarWidth,
                 Anchor = AnchorStyles.None,
                 Margin = horizontalMargin
             };
@@ -117,7 +222,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 Minimum = 500,
                 Maximum = 2500,
                 Value = 1500,
-                Width = 420,
+                Width = TrimSliderWidth,
                 Height = controlHeight,
                 AutoSize = false,
                 TickFrequency = 100,
@@ -195,7 +300,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             {
                 var button = new MyButton()
                 {
-                    Text = mode.ToString(),
+                    Text = UiText.Translate(mode.ToString()),
                     Width = 46,
                     Height = controlHeight - 2,
                     Margin = new System.Windows.Forms.Padding(1, 0, 1, 0)
@@ -217,8 +322,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             bAR1.DataBindings.Add("Value", bindingSource1, "ch" + servono + "out");
             rev1.setup(1, 0, servo + "_REVERSED", MainV2.comPort.MAV.param);
-            func1.setup(ParameterMetaDataRepository.GetParameterOptionsInt(servo + "_FUNCTION",
-                    MainV2.comPort.MAV.cs.firmware.ToString()), servo + "_FUNCTION", MainV2.comPort.MAV.param);
+            var firmware = MainV2.comPort.MAV.cs.firmware;
+            var functions = ParameterMetaDataRepository.GetParameterOptionsInt(servo + "_FUNCTION", firmware.ToString());
+            ServoFunctionCaptions.Attach(func1, functions, firmware);
+            func1.setup(functions, servo + "_FUNCTION", MainV2.comPort.MAV.param);
+            func1.DropDown += (sender, args) => SizeFunctionDropDown(func1);
             min1.setup(ServoMin, ServoMax, 1, 1, servo + "_MIN", MainV2.comPort.MAV.param);
             trim1.setup(ServoMin, ServoMax, 1, 1, servo + "_TRIM", MainV2.comPort.MAV.param);
             max1.setup(ServoMin, ServoMax, 1, 1, servo + "_MAX", MainV2.comPort.MAV.param);
@@ -492,7 +600,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             foreach (var button in row.Buttons)
             {
                 button.Value.Enabled = enabled;
-                button.Value.Text = testing && _testMode == button.Key ? "Stop" : button.Key.ToString();
+                button.Value.Text = testing && _testMode == button.Key ? UiText.Translate("Stop") : UiText.Translate(button.Key.ToString());
             }
             // its function stays as it was set while the output is borrowed
             row.Function.Enabled = !testing && Param.ContainsKey($"SERVO{row.Servo}_FUNCTION");
@@ -518,7 +626,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (MainV2.comPort.MAV.cs.armed)
             {
-                CustomMessageBox.Show("Disarm the vehicle to test its outputs.", "Servo Output");
+                CustomMessageBox.Show(UiText.Translate("Disarm the vehicle to test its outputs."), UiText.Translate("Servo Output"));
                 return;
             }
 
@@ -546,7 +654,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 await SetBack(sysid, compid);
                 _testRow = null;
                 UpdateTestButtons();
-                CustomMessageBox.Show("Output test failed: " + ex.Message, Strings.ERROR);
+                CustomMessageBox.Show(UiText.Translate("Output test failed: ") + ex.Message, Strings.ERROR);
                 return;
             }
             finally
@@ -597,7 +705,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         bool accepted = await MainV2.comPort.doCommandAsync(sysid, compid, MAVLink.MAV_CMD.DO_SET_SERVO,
                             row.Servo, pwm, 0, 0, 0, 0, 0, first).ConfigureAwait(true);
                         if (first && !accepted)
-                            throw new Exception($"the autopilot refused to drive Servo {row.Servo}");
+                            throw new Exception(UiText.Format($"the autopilot refused to drive Servo {row.Servo}"));
                         first = false;
                         sent = pwm;
                         sentAt = DateTime.Now;
@@ -613,7 +721,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             catch (Exception ex)
             {
                 if (!token.IsCancellationRequested && !IsDisposed)
-                    BeginInvoke((Action)(() => CustomMessageBox.Show("Output test failed: " + ex.Message, Strings.ERROR)));
+                    BeginInvoke((Action)(() => CustomMessageBox.Show(UiText.Translate("Output test failed: ") + ex.Message, Strings.ERROR)));
             }
 
             // stopped from here (armed, link lost, refused): set the output back
@@ -698,8 +806,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             catch
             {
                 CustomMessageBox.Show(
-                    $"Couldn't set {name} back after the output test. The output has no function, so it won't move " +
-                    "in flight: reconnect and open Servo Output to set it back.", Strings.ERROR);
+                    UiText.Format($"Couldn't set {name} back after the output test. The output has no function, so it won't move in flight: reconnect and open Servo Output to set it back."), Strings.ERROR);
             }
         }
 
@@ -767,7 +874,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             var name = $"SERVO{servo}_FUNCTION";
             if (!await MainV2.comPort.setParamAsync(sysid, compid, name, function).ConfigureAwait(true))
-                throw new Exception($"{name} is not on the vehicle");
+                throw new Exception(UiText.Format($"{name} is not on the vehicle"));
         }
 
         private static void ApplyEquidistantRange(string servo, NumericUpDown trim, NumericUpDown min, NumericUpDown max,
