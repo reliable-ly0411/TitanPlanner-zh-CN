@@ -106,13 +106,13 @@ namespace MissionPlanner.Controls
         /// </summary>
         private void FillMenu(ContextMenuStrip strip)
         {
-            strip.Items.Add(new ToolStripMenuItem(JoystickEnabled ? "Disable" : "Enable", null,
+            strip.Items.Add(new ToolStripMenuItem(JoystickEnabled ? UiText.Translate("Disable") : UiText.Translate("Enable"), null,
                 (s, e) => RunLater(() =>
                 {
                     JoystickSetup.ToggleEnabled();
                     ShowState();
                 })));
-            strip.Items.Add(new ToolStripMenuItem("Settings", null, (s, e) => RunLater(JoystickSetup.Open)));
+            strip.Items.Add(new ToolStripMenuItem(UiText.Translate("Settings"), null, (s, e) => RunLater(JoystickSetup.Open)));
         }
 
         // after the menu has closed, so a message box or window it opens isn't under it

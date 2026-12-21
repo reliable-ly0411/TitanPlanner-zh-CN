@@ -697,8 +697,8 @@ namespace MissionPlanner.Controls
 
             if (part == AddPart)
                 _tip.Set(_dragGroup != null
-                    ? "Add a tab\nTabs can be dragged to reorder them, or dropped on the other strip"
-                    : "Add a tab", _add);
+                    ? UiText.Translate("Add a tab\nTabs can be dragged to reorder them, or dropped on the other strip")
+                    : UiText.Translate("Add a tab"), _add);
             else if (part >= 0)
                 _tip.Set(_tabs[part].ToolTip, _tabBounds[part]);
             else
