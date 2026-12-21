@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
+using MethodInvoker = System.Windows.Forms.MethodInvoker;
 
 namespace MissionPlanner.Controls
 {
@@ -69,6 +70,11 @@ namespace MissionPlanner.Controls
         /// <returns></returns>
         public static void ShowLoading(string Text, IWin32Window owner = null)
         {
+            ShowLoading(Text, owner, Text);
+        }
+
+        public static void ShowLoading(string Text, IWin32Window owner, string displayText)
+        {
             log.Info(Text);
             // create form on ui thread
             MainV2.instance.BeginInvokeIfRequired((Action)delegate
@@ -78,7 +84,7 @@ namespace MissionPlanner.Controls
                {
                    if (Instance != null && !Instance.IsDisposed)
                    {
-                       Instance.Text = Text;
+                       Instance.Text = displayText;
                        return;
                    }
 
@@ -93,7 +99,8 @@ namespace MissionPlanner.Controls
                     // set instance
                     Instance = frm;
                     // set text
-                    Instance.label1.Text = Text;
+                    Instance.Text = displayText;
+                    Instance.label1.Text = displayText;
 
                    ThemeManager.ApplyThemeTo(frm);
                    frm.Show(owner);

@@ -15,9 +15,46 @@ namespace MissionPlanner.Controls
             ThemeManager.ApplyThemeTo(this);
 
             LoadKeys();
+            UpdateLoadFailedState();
+            Shown += AuthKeys_Shown;
 
             timer1.Interval = 190;
             timer1.Start();
+        }
+
+        private void UpdateLoadFailedState()
+        {
+            but_add.Enabled = !MAVAuthKeys.LoadFailed;
+            but_save.Enabled = !MAVAuthKeys.LoadFailed;
+            dataGridView1.AllowUserToDeleteRows = !MAVAuthKeys.LoadFailed;
+        }
+
+        private void AuthKeys_Shown(object sender, EventArgs e)
+        {
+            if (!MAVAuthKeys.LoadFailed)
+                return;
+
+            if (CustomMessageBox.Show(
+                    UiText.Translate("Could not load the saved signing keys:\n") + MAVAuthKeys.LoadError +
+                    UiText.Translate("\n\nThe file has not been overwritten. If you can restore the original network adapter or computer, do that and restart Mission Planner.\n\n") +
+                    UiText.Translate("Otherwise, set the unreadable file aside (it is renamed, not deleted) and start with an empty key list?"),
+                    UiText.Translate("Signing keys"), MessageBoxButtons.YesNo) != (int)DialogResult.Yes)
+                return;
+
+            try
+            {
+                var moved = MAVAuthKeys.SetAsideUnreadableKeys();
+                LoadKeys();
+                UpdateLoadFailedState();
+                if (MAVAuthKeys.LoadFailed)
+                    CustomMessageBox.Show(UiText.Translate("Could not load the signing keys: ") + MAVAuthKeys.LoadError);
+                else if (moved != null)
+                    CustomMessageBox.Show(UiText.Translate("The unreadable key file was renamed to ") + moved);
+            }
+            catch (Exception ex)
+            {
+                CustomMessageBox.Show(UiText.Translate("Could not set the key file aside: ") + ex.Message);
+            }
         }
 
         private void but_save_Click(object sender, EventArgs e)
@@ -38,7 +75,14 @@ namespace MissionPlanner.Controls
 
         private void Save()
         {
-            MAVAuthKeys.Save();
+            try
+            {
+                MAVAuthKeys.Save();
+            }
+            catch (Exception ex)
+            {
+                CustomMessageBox.Show(UiText.Translate("Could not save signing keys: ") + ex.Message);
+            }
         }
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -124,7 +168,7 @@ namespace MissionPlanner.Controls
 
         private void dataGridView1_RowsAdded(object sender, DataGridViewRowsAddedEventArgs e)
         {
-            dataGridView1[Use.Index, e.RowIndex].Value = "Use";
+            dataGridView1[Use.Index, e.RowIndex].Value = UiText.Translate("Use");
         }
 
         private void but_disablesigning_Click(object sender, EventArgs e)
@@ -134,7 +178,7 @@ namespace MissionPlanner.Controls
 
         private void timer1_Tick(object sender, EventArgs e)
         {
-            var name = "None/Unknown";
+            var name = UiText.Translate("None/Unknown");
             var key = MainV2.comPort.MAV.signingKey;
             if (key != null)
             {

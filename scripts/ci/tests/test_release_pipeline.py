@@ -43,6 +43,29 @@ class PackageTests(unittest.TestCase):
                         package(source, Path(directory)/'output2', 'a'*40)
                     (source/stale).unlink()
 
+    def test_windows_package_keeps_only_windows_skia_native_libraries(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'input'
+            destination = Path(directory) / 'output'
+            required = {
+                'MissionPlanner.exe', 'MissionPlanner.exe.config', 'MissionPlanner.Utilities.dll',
+                'zh-Hans/MissionPlanner.resources.dll', 'zh-CN/MissionPlanner.resources.dll',
+                'zh-CN/MissionPlanner.Utilities.resources.dll', 'ProDotNetZip.dll',
+            }
+            windows_skia = {f'{arch}/libSkiaSharp.dll' for arch in ('x86', 'x64', 'arm64')}
+            foreign_skia = {'libSkiaSharp.dylib', 'x64/libSkiaSharp.so', 'musl-arm64/libSkiaSharp.so'}
+            for name in required | windows_skia | foreign_skia:
+                target = source / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(b'test')
+
+            package(source, destination, 'a' * 40)
+
+            with zipfile.ZipFile(next(destination.glob('*.zip'))) as archive:
+                self.assertEqual(required | windows_skia | {'BUILD-INFO.json'}, set(archive.namelist()))
+                manifest = json.loads(archive.read('BUILD-INFO.json'))
+                self.assertEqual(required | windows_skia, {entry['path'] for entry in manifest['files']})
+
     def test_audit_accepts_windows_and_cross_platform_encodings(self):
         with tempfile.TemporaryDirectory() as directory:
             audit = Path(directory)/'audit.json'
@@ -138,6 +161,33 @@ class UpstreamTests(unittest.TestCase):
         latest = self.fork_change('later.txt', 'parallel user work')
         upstream.promote(tested, tested)
         self.assertEqual(latest, upstream.git('ls-remote', 'origin', 'refs/heads/master').split()[0])
+
+    def test_localization_code_is_blocked_before_push_and_again_at_promotion(self):
+        self.add_upstream('scripts/localization/build_parameter_catalog.py', 'unreviewed')
+        base = self.fork_change()
+        with self.assertRaisesRegex(RuntimeError, 'scripts/localization'):
+            upstream.prepare(True, str(self.up))
+        self.assertEqual('', upstream.git('ls-remote', 'origin', 'refs/heads/automation/*'))
+        candidate = upstream.git('rev-parse', 'HEAD')
+        with self.assertRaisesRegex(RuntimeError, 'scripts/localization'):
+            upstream.promote(base, candidate)
+        self.assertEqual(base, upstream.git('ls-remote', 'origin', 'refs/heads/master').split()[0])
+
+    def test_reused_candidate_with_changed_localization_verifier_is_blocked(self):
+        self.add_upstream('new.txt', 'upstream')
+        base = self.fork_change()
+        with patch.object(upstream, 'output') as output:
+            upstream.prepare(True, str(self.up))
+            branch = output.call_args.kwargs['candidate']
+        path = Path('scripts/localization/verify_zh_hans.py')
+        path.parent.mkdir(parents=True)
+        path.write_text('changed')
+        upstream.git('add', str(path))
+        upstream.git('commit', '-m', 'changed checker')
+        upstream.git('push', 'origin', 'HEAD:refs/heads/' + branch)
+        upstream.git('checkout', '--detach', base)
+        with self.assertRaisesRegex(RuntimeError, 'scripts/localization'):
+            upstream.prepare(True, str(self.up))
 
     def test_upstream_cannot_replace_release_detector_before_push(self):
         self.add_upstream('.github/release_policy/policy.py', 'foreign policy');base=self.fork_change()

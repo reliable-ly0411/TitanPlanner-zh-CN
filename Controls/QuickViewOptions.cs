@@ -15,11 +15,13 @@ namespace MissionPlanner.Controls
     public partial class QuickViewOptions : Form
     {
         private QuickView _qv;
+        private string _displaySourceKey;
         private bool _initializing = true;  // Flag to suppress event handlers during form setup
 
         public QuickViewOptions(QuickView qv)
         {
             InitializeComponent();
+            CMB_Source.SelectionChangeCommitted += CMB_Source_SelectionChangeCommitted;
             _qv = qv;
             this.Icon = qv.FindForm()?.Icon;
         }
@@ -58,7 +60,16 @@ namespace MissionPlanner.Controls
                 }
                 else
                 {
-                    all_fields.Add(new Tuple<string, string>(field.Name, field.Name));
+                    // Enhanced Chinese shares the HUD and Status catalog. Keep the established fallback.
+                    var display = field.Name;
+                    if (string.Equals(System.Globalization.CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase))
+                        display = TelemetryFieldPresentation.SourceFieldLabel(field.Name);
+                    if (display == field.Name)
+                    {
+                        var description = UiText.Translate(MainV2.comPort.MAV.cs.GetNameandUnit(field.Name));
+                        display = description == field.Name ? field.Name : field.Name + " (" + description + ")";
+                    }
+                    all_fields.Add(new Tuple<string, string>(field.Name, display));
                 }
             }
 
@@ -70,21 +81,42 @@ namespace MissionPlanner.Controls
             try
             {
                 variable_name = (string)_qv.Tag;
-                if (variable_name.StartsWith("customfield"))
-                {
-                    variable_name = CurrentState.custom_field_names[variable_name];
-                }
             }
             catch
             {
                 ; // silently fail
             }
 
+
+            if (string.Equals(System.Globalization.CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase))
+            {
+                CMB_Source.DrawMode = DrawMode.OwnerDrawFixed;
+                CMB_Source.ItemHeight = Math.Max(CMB_Source.ItemHeight, CMB_Source.Font.Height + 2);
+                CMB_Source.DrawItem += DrawSourceItem;
+                CMB_Source.DropDown += SizeSourceDropDown;
+            }
+
             // Initialize combobox
             CMB_Source.ValueMember = "Item1";
             CMB_Source.DisplayMember = "Item2";
             CMB_Source.DataSource = all_fields;
-            CMB_Source.Text = variable_name;
+            if (variable_name?.StartsWith("customfield:", StringComparison.Ordinal) == true)
+            {
+                // A just-edited widget keeps a display-name token in Tag, while its number binding has the raw key.
+                // Never resolve by name; more than one registered custom field can have the same caption.
+                var raw = _qv.DataBindings["number"]?.BindingMemberInfo.BindingField;
+                variable_name = BoundCustomFieldKey(raw);
+            }
+            if (variable_name == null)
+                CMB_Source.SelectedIndex = -1;
+            else
+                CMB_Source.SelectedValue = variable_name;
+            _displaySourceKey = (CMB_Source.SelectedItem as Tuple<string, string>)?.Item1;
+            if (CMB_Source.DrawMode == DrawMode.OwnerDrawFixed)
+            {
+                SizeSourceDropDown(CMB_Source, EventArgs.Empty);
+                UpdateConfirmedSourceCaption(CMB_Source.SelectedItem as Tuple<string, string>);
+            }
 
             // Initialize precision field, check if _qv.numberformat is in the form "0" or "0.00" etc.
             // and count the zeros after the decimal if it is
@@ -151,6 +183,97 @@ namespace MissionPlanner.Controls
 
             // Done initializing - now event handlers can save settings
             _initializing = false;
+        }
+
+
+        private string BoundCustomFieldKey(string raw)
+        {
+            if (raw == null || !raw.StartsWith("customfield", StringComparison.Ordinal))
+                return null;
+
+            return all_fields.Count(field => string.Equals(field.Item1, raw, StringComparison.Ordinal)) == 1 ? raw : null;
+        }
+
+        private int _sourceKeyWidth;
+        private int _sourceDescriptionWidth;
+
+        private const TextFormatFlags SourceTextFlags = TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding |
+            TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis;
+
+        private static string SourceDescription(Tuple<string, string> item)
+        {
+            string prefix = item.Item1 + " (";
+            return !item.Item1.Contains("customfield") && item.Item2.StartsWith(prefix, StringComparison.Ordinal) &&
+                item.Item2.EndsWith(")", StringComparison.Ordinal)
+                ? item.Item2.Substring(prefix.Length, item.Item2.Length - prefix.Length - 1) : null;
+        }
+
+        private void SizeSourceDropDown(object sender, EventArgs e)
+        {
+            // Always use the full catalog so search results do not shift the description column.
+            _sourceDescriptionWidth = 0;
+            int singleWidth = 0;
+            using (var graphics = CMB_Source.CreateGraphics())
+            {
+                int Measure(string value) => TextRenderer.MeasureText(graphics, value, CMB_Source.Font,
+                    new Size(32767, 32767), TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding | TextFormatFlags.SingleLine).Width;
+                _sourceKeyWidth = 0;
+                foreach (var item in all_fields)
+                {
+                    var description = SourceDescription(item);
+                    if (description == null)
+                        singleWidth = Math.Max(singleWidth, Measure(item.Item2));
+                    else
+                    {
+                        _sourceKeyWidth = Math.Max(_sourceKeyWidth, Measure(item.Item1));
+                        _sourceDescriptionWidth = Math.Max(_sourceDescriptionWidth, Measure(description));
+                    }
+                }
+            }
+
+            int padding = CMB_Source.Font.Height;
+            var workArea = Screen.FromControl(CMB_Source).WorkingArea;
+            var comboBounds = CMB_Source.RectangleToScreen(CMB_Source.ClientRectangle);
+            int available = Math.Max(workArea.Right - comboBounds.Left, comboBounds.Right - workArea.Left);
+            int wanted = Math.Max(singleWidth, _sourceKeyWidth + SourceColumnGap + _sourceDescriptionWidth) +
+                padding + SystemInformation.VerticalScrollBarWidth;
+            CMB_Source.DropDownWidth = Math.Max(CMB_Source.Width, Math.Min(available, wanted));
+        }
+
+        private int SourceColumnGap => Math.Max(4, CMB_Source.Font.Height / 2);
+
+        private int SourceDescriptionOffset(int availableWidth)
+        {
+            int start = _sourceKeyWidth + SourceColumnGap;
+            return _sourceKeyWidth > 0 && availableWidth - start >= _sourceDescriptionWidth ? start : 0;
+        }
+
+        private void DrawSourceItem(object sender, DrawItemEventArgs e)
+        {
+            e.DrawBackground();
+            if (e.Index < 0 || e.Index >= CMB_Source.Items.Count)
+                return;
+            var item = (Tuple<string, string>)CMB_Source.Items[e.Index];
+            Rectangle bounds = Rectangle.Inflate(e.Bounds, -3, 0);
+            if (bounds.Width <= 0)
+                return;
+
+            // Keep the editable text unchanged; use a compact caption when both columns cannot fit.
+            var description = (e.State & DrawItemState.ComboBoxEdit) == 0 ? SourceDescription(item) : null;
+            int offset = description == null ? 0 : SourceDescriptionOffset(bounds.Width);
+            if (offset > 0)
+            {
+                var keyBounds = new Rectangle(bounds.X, bounds.Y, _sourceKeyWidth, bounds.Height);
+                var descriptionBounds = new Rectangle(bounds.X + offset, bounds.Y, bounds.Width - offset, bounds.Height);
+                TextRenderer.DrawText(e.Graphics, item.Item1, e.Font, keyBounds, e.ForeColor, SourceTextFlags);
+                TextRenderer.DrawText(e.Graphics, description, e.Font, descriptionBounds, e.ForeColor, SourceTextFlags);
+            }
+            else
+            {
+                var caption = description == null ? item.Item2 : item.Item1 + "  " + description;
+                TextRenderer.DrawText(e.Graphics, caption, e.Font, bounds, e.ForeColor, SourceTextFlags);
+            }
+            e.DrawFocusRectangle();
         }
 
         private void SetColorCodeFieldsEnabled(bool enabled)
@@ -253,13 +376,17 @@ namespace MissionPlanner.Controls
 
         private void TXT_scale_offset_KeyPress(object sender, KeyPressEventArgs e)
         {
-            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && (e.KeyChar != '.') && (e.KeyChar != '-'))
+            // Match the culture already used to display and parse these values.
+            var separator = System.Globalization.CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator;
+            // KeyPress supplies one character; keep the previous behavior for custom multi-character separators.
+            char decimalKey = separator.Length == 1 ? separator[0] : '.';
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && (e.KeyChar != decimalKey) && (e.KeyChar != '-'))
             {
                 e.Handled = true;
             }
 
             // only allow one decimal point
-            if ((e.KeyChar == '.') && ((sender as TextBox).Text.IndexOf('.') > -1))
+            if ((e.KeyChar == decimalKey) && ((sender as TextBox).Text.IndexOf(decimalKey) > -1))
             {
                 e.Handled = true;
             }
@@ -356,45 +483,58 @@ namespace MissionPlanner.Controls
         // Runs when the user types in the box, but not when the text is changed programatically
         private void CMB_Source_TextUpdate(object sender, EventArgs e)
         {
-            List<Tuple<string, string>> filtered_fields;
-            
-            // Back up cursor position and text
+            // Preserve the edit text and search both original field keys and visible labels.
             int cursor_pos = CMB_Source.SelectionStart;
-            string searchText = CMB_Source.Text.ToLower();
-            if (false)//CMB_Source.SelectedIndex > 0 || searchText == "")
-            {
-                filtered_fields = new List<Tuple<string, string>>(all_fields);
-            }
-            else
-            {
-                // Check all the fields in the table and see if any of them contain `searchText` as a DisplayName
-                filtered_fields = all_fields.Where(f => f.Item2.ToLower().Contains(searchText.ToLower())).ToList();
-                CMB_Source.DroppedDown = true;
-                Cursor.Current = Cursors.Default;
-            }
+            string searchText = CMB_Source.Text;
+            var filtered_fields = all_fields.Where(field =>
+                TelemetryFieldPresentation.Matches(searchText, field.Item1, field.Item2)).ToList();
 
+            CMB_Source.DroppedDown = true;
+            Cursor.Current = Cursors.Default;
             CMB_Source.DataSource = filtered_fields;
             CMB_Source.Text = searchText;
             CMB_Source.SelectionStart = cursor_pos;
         }
 
+        private void UpdateConfirmedSourceCaption(Tuple<string, string> field)
+        {
+            if (CMB_Source.DrawMode != DrawMode.OwnerDrawFixed)
+                return;
+
+            // Preserve the full existing caption when the compact display has to ellipsize.
+            // Filtered items are transient; only ever describe the confirmed item.
+            string caption = field == null ? null : CMB_Source.GetItemText(field);
+            toolTip1.SetToolTip(CMB_Source, caption);
+            CMB_Source.AccessibleDescription = caption;
+        }
+
+        private Tuple<string, string> ConfirmedDisplaySource()
+        {
+            return _displaySourceKey == null ? null :
+                all_fields.FirstOrDefault(field => string.Equals(field.Item1, _displaySourceKey, StringComparison.Ordinal));
+        }
+
+        private void CMB_Source_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            if (!(CMB_Source.SelectedItem is Tuple<string, string> field) ||
+                string.Equals(_displaySourceKey, field.Item1, StringComparison.Ordinal))
+                return;
+
+            // Only a confirmed, different field resets the display defaults. Binding a search result never does.
+            TXT_customlabel.Text = MainV2.comPort.MAV.cs.GetNameandUnit(field.Item1);
+            TXT_scale.Text = "1.0";
+            TXT_offset.Text = "0.0";
+            _displaySourceKey = field.Item1;
+            UpdateConfirmedSourceCaption(field);
+        }
+
         private void CMB_Source_DropDownClosed(object sender, EventArgs e)
         {
-            if(CMB_Source.SelectedItem != null)
-            {
-                Tuple<string, string> field = CMB_Source.SelectedItem as Tuple<string, string>;
-
-                // Update label to match selected source
-                TXT_customlabel.Text = MainV2.comPort.MAV.cs.GetNameandUnit((string)CMB_Source.SelectedValue);
-
-                // Reset scale and offset if we select a new variable
-                TXT_scale.Text = "1.0";
-                TXT_offset.Text = "0.0";
-
-                // Restore the full list
-                CMB_Source.DataSource = all_fields;
-                CMB_Source.SelectedItem = field;
-            }
+            // Closing the list also happens on cancellation. Restore the confirmed selection, not the filtered index.
+            var field = ConfirmedDisplaySource();
+            CMB_Source.DataSource = all_fields;
+            CMB_Source.SelectedItem = field;
+            CMB_Source.Text = field == null ? string.Empty : CMB_Source.GetItemText(field);
         }
 
         protected override void OnFormClosing(FormClosingEventArgs e)
@@ -466,7 +606,7 @@ namespace MissionPlanner.Controls
                     _qv.colorGreenValue = 100;
 
                 // Update the data source if changed
-                if (CMB_Source.SelectedItem is Tuple<string, string> selectedField)
+                if (ConfirmedDisplaySource() is Tuple<string, string> selectedField)
                 {
                     string desc = selectedField.Item1;
 

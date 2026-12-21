@@ -143,15 +143,6 @@ namespace MissionPlanner.Controls
                 return;
             }
 
-            try
-            {
-                if (th != null)
-                    th.Abort();
-            }
-            catch
-            {
-            }
-
             th = new System.Threading.Thread(delegate () { StartCapture(); });
             th.Name = "Video Thread";
             th.Start();
@@ -182,6 +173,26 @@ namespace MissionPlanner.Controls
         }
 
         private void StartCapture()
+        {
+            try
+            {
+                BuildCaptureGraph();
+            }
+            catch (Exception ex)
+            {
+                // runs on its own thread, where an unhandled exception closes Mission Planner
+                Console.WriteLine(ex);
+                try
+                {
+                    BeginInvoke((Action)(() => CustomMessageBox.Show(UiText.Translate("Can not play the video file: ") + ex.Message, Strings.ERROR)));
+                }
+                catch
+                {
+                }
+            }
+        }
+
+        private void BuildCaptureGraph()
         {
             int hr;
 
@@ -582,7 +593,7 @@ namespace MissionPlanner.Controls
 
         private void BUT_vidfile_Click(object sender, EventArgs e)
         {
-            String fileName = GetFileName("Videos (*.avi)|*.avi;*.mpe;*.mpeg;*.mp4", txtAviFileName);
+            String fileName = GetFileName(UiText.Translate("Videos (*.avi)|*.avi;*.mpe;*.mpeg;*.mp4"), txtAviFileName);
             if (fileName != null)
             {
                 // update name before calling next function
@@ -631,15 +642,7 @@ namespace MissionPlanner.Controls
             catch
             {
             }
-            try
-            {
-                frame = framecount;
-                if (th != null)
-                    th.Abort();
-            }
-            catch
-            {
-            }
+            frame = framecount;
 
             try
             {
@@ -797,7 +800,7 @@ namespace MissionPlanner.Controls
 
         private void BUT_tlogfile_Click(object sender, EventArgs e)
         {
-            String fileName = GetFileName("Tlog (*.tlog)|*.tlog", txt_tlog);
+            String fileName = GetFileName(UiText.Translate("Tlog (*.tlog)|*.tlog"), txt_tlog);
             if (fileName != null)
             {
                 txt_tlog.Text = fileName;
@@ -823,8 +826,6 @@ namespace MissionPlanner.Controls
             try
             {
                 flightdata.Clear();
-
-                th.Abort();
             }
             catch
             {
@@ -842,8 +843,6 @@ namespace MissionPlanner.Controls
             {
                 System.Threading.Thread.Sleep(500);
                 newManager.Close();
-
-                th.Abort();
             }
             catch
             {

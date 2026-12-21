@@ -32,7 +32,7 @@ jobs:
 
 
       - name: Cache multiple paths
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: |
             **/obj/**
@@ -73,7 +73,7 @@ jobs:
       - name: Sign AAB
         if: ${{ github.event_name == 'push' }}
         id: sign
-        uses: r0adkll/sign-android-release@v1
+        uses: r0adkll/sign-android-release@349ebdef58775b1e0d8099458af0816dc79b6407 # v1
         with:
           releaseDirectory: ExtLibs\Xamarin\Xamarin.Android\bin\Release
           signingKeyBase64: ${{ secrets.SIGNING_KEY }}
@@ -81,14 +81,14 @@ jobs:
           keyStorePassword: ${{ secrets.KEY_STORE_PASSWORD }}
           keyPassword: ${{ secrets.KEY_PASSWORD }}
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: com.michaeloborne.MissionPlanner.aab.zip
           path: ExtLibs\Xamarin\Xamarin.Android\bin\Release\*.aab
 
       - name: Upload Android Release to Play Store
         if: ${{ github.event_name == 'push' }}
-        uses: r0adkll/upload-google-play@v1.0.11
+        uses: r0adkll/upload-google-play@ca061d798dccf40821e1b1a22346d70b60478b14 # v1.0.11
         continue-on-error: true
         with:
           serviceAccountJsonPlainText: ${{ secrets.SERVICE_ACCOUNT_JSON }}
@@ -122,7 +122,7 @@ jobs:
             .\sdkmanager.bat "platforms;android-33" "build-tools;31.0.0"
 
       - name: Cache multiple paths
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: |
             **/obj/**
@@ -171,7 +171,7 @@ jobs:
       - name: Sign APK
         if: ${{ github.event_name == 'push' }}
         id: sign2
-        uses: r0adkll/sign-android-release@v1
+        uses: r0adkll/sign-android-release@349ebdef58775b1e0d8099458af0816dc79b6407 # v1
         with:
           releaseDirectory: ExtLibs\Xamarin\Xamarin.Android\bin\Release
           signingKeyBase64: ${{ secrets.SIGNING_KEY }}
@@ -181,12 +181,12 @@ jobs:
         env:
           BUILD_TOOLS_VERSION: "31.0.0"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: com.michaeloborne.MissionPlanner.apk.zip
           path: ExtLibs\Xamarin\Xamarin.Android\bin\Release/${{ github.event_name == 'push' && '*-signed.apk' || '*.apk' }}
 
-      - uses: "marvinpinto/action-automatic-releases@v1.2.1"
+      - uses: marvinpinto/action-automatic-releases@919008cf3f741b179569b7a6fb4d8860689ab7f0 # v1.2.1
         if: ${{ github.event_name == 'push' }}
         with:
           repo_token: "${{ secrets.GITHUB_TOKEN }}"

@@ -28,12 +28,64 @@ namespace MissionPlanner
     {
         private static readonly ILog log = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private ICommsSerial _baseStream;
+        private readonly object messageGenerationLock = new object();
+        private MessageDisplayContext messageDisplay = new MessageDisplayContext();
+        private FirmwareSpeechSourceProof firmwareSpeechProof = new FirmwareSpeechSourceProof();
+        private SpeechStatusTextAssembler speechStatusText = new SpeechStatusTextAssembler();
+        private PlaybackStatusTextDisplay playbackStatusTextDisplay;
+
+        private sealed class PlaybackStatusTextDisplay
+        {
+            internal readonly MessageDisplayContext Messages = new MessageDisplayContext();
+            internal readonly FirmwareSpeechSourceProof Sources = new FirmwareSpeechSourceProof();
+            internal readonly SpeechStatusTextAssembler Assembler = new SpeechStatusTextAssembler();
+        }
+
+        public string MessagesDisplaySuffix(List<(DateTime time, string message, byte severity)> source,
+            (DateTime time, string message, byte severity) row)
+            => StatusTextDisplaySuffix(source, row, includePlaybackList: true);
+
+        private string StatusTextDisplaySuffix(List<(DateTime time, string message, byte severity)> source,
+            (DateTime time, string message, byte severity) row, bool includePlaybackList)
+        {
+            if (!MissionPlanner.ArduPilot.Common.UseEnhancedSpeech)
+                return null;
+            var replay = Volatile.Read(ref px4EventPlayback);
+            var eventSuffix = replay?.Translation(row.message);
+            if (eventSuffix != null && ReferenceEquals(replay, Volatile.Read(ref px4EventPlayback)))
+                return eventSuffix;
+            var playback = includePlaybackList ? Volatile.Read(ref playbackStatusTextDisplay) : null;
+            if (playback != null)
+            {
+                var list = playback.Messages;
+                var playbackSuffix = list.ListSuffix(source, row) ?? list.ReviewedSuffix(source, row);
+                return ReferenceEquals(playback, Volatile.Read(ref playbackStatusTextDisplay)) ? playbackSuffix : null;
+            }
+
+            var generation = Volatile.Read(ref messageDisplay);
+            var suffix = generation.ListSuffix(source, row) ?? generation.ReviewedSuffix(source, row);
+            return ReferenceEquals(generation, Volatile.Read(ref messageDisplay)) ? suffix : null;
+        }
+
+        private void ResetMessageDisplay(bool keepPlaybackList = false)
+        {
+            lock (messageGenerationLock)
+            {
+                Interlocked.Exchange(ref px4LiveEvents, new Px4LiveEvents()).Close();
+                firmwareSpeechProof = new FirmwareSpeechSourceProof();
+                speechStatusText = new SpeechStatusTextAssembler();
+                if (!keepPlaybackList)
+                    Volatile.Write(ref playbackStatusTextDisplay, null);
+                Volatile.Write(ref messageDisplay, new MessageDisplayContext());
+            }
+        }
 
         public ICommsSerial BaseStream
         {
             get { return _baseStream; }
             set
             {
+                if (!ReferenceEquals(_baseStream, value)) ResetMessageDisplay();
                 // This is called every time user changes the port selection, so we need to make sure we cleanup
                 // any previous objects so we don't leave the cleanup of system resources to the garbage collector.
                 if (_baseStream != null)
@@ -395,7 +447,12 @@ namespace MissionPlanner
         public bool logreadmode
         {
             get { return _logreadmode; }
-            set { _logreadmode = value; }
+            set
+            {
+                // Pausing, resuming and reaching EOF keep the same file and its displayed rows.
+                if (_logreadmode != value) ResetMessageDisplay(keepPlaybackList: true);
+                _logreadmode = value;
+            }
         }
 
         /// <summary>
@@ -406,6 +463,8 @@ namespace MissionPlanner
         private bool _logreadmode = false;
 
         private BinaryReader _logplaybackfile;
+        private Px4EventPlayback px4EventPlayback;
+        private Px4LiveEvents px4LiveEvents = new Px4LiveEvents();
 
         public DateTime lastlogread { get; set; }
         public DateTime lastlogreadwall { get; set; }
@@ -415,10 +474,34 @@ namespace MissionPlanner
             get { return _logplaybackfile; }
             set
             {
+                ResetMessageDisplay();
                 _logplaybackfile = value;
+                Volatile.Write(ref playbackStatusTextDisplay, value == null ? null : new PlaybackStatusTextDisplay());
+                Volatile.Write(ref px4EventPlayback,
+                    value == null ? null : new Px4EventPlayback(value.BaseStream));
                 if (_logplaybackfile != null && _logplaybackfile.BaseStream is FileStream)
                     log.Info("Logplaybackfile set " + ((FileStream)_logplaybackfile.BaseStream).Name);
                 MAVlist.Clear();
+            }
+        }
+
+        public void SeekLogPlayback(double fraction)
+        {
+            readlock.Wait();
+            try
+            {
+                var stream = logplaybackfile?.BaseStream;
+                if (stream == null)
+                    return;
+                lastlogread = DateTime.MinValue;
+                Volatile.Write(ref playbackStatusTextDisplay, new PlaybackStatusTextDisplay());
+                MAV.cs.ResetInternals();
+                stream.Position = (long)(stream.Length * fraction);
+                Volatile.Write(ref px4EventPlayback, new Px4EventPlayback(stream));
+            }
+            finally
+            {
+                readlock.Release();
             }
         }
 
@@ -645,6 +728,7 @@ namespace MissionPlanner
 
         public void Close()
         {
+            ResetMessageDisplay();
             try
             {
                 Terrain?.UnSub();
@@ -717,6 +801,7 @@ namespace MissionPlanner
             if (BaseStream == null || BaseStream.IsOpen && !skipconnectedcheck)
                 return;
 
+            ResetMessageDisplay();
             MAVlist.Clear();
 
             if (showui)
@@ -845,7 +930,7 @@ namespace MissionPlanner
                         if (hbseen)
                         {
                             PRsender.doWorkArgs.ErrorMessage = Strings.Only1Hb;
-                            throw new Exception(Strings.Only1HbD + plaintxtlinebuffer.Aggregate((a, b) => a + "\r\n" + b));
+                            throw new Exception(Strings.Only1HbD + string.Join("\r\n", plaintxtlinebuffer));
                         }
                         else
                         {
@@ -854,7 +939,7 @@ namespace MissionPlanner
 
 No Mavlink Heartbeat Packets where read from this port - Verify Baud Rate and setup
 Mission Planner waits for 2 valid heartbeat packets before connecting
-" + plaintxtlinebuffer.Aggregate((a, b) => a + "\r\n" + b));
+" + string.Join("\r\n", plaintxtlinebuffer));
                         }
                     }
 
@@ -893,18 +978,8 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
 
                     count++;
 
-                    // if we get no data, try enableing rts/cts
-                    if (buffer.Length == 0 && BaseStream is SerialPort && start.AddSeconds(20) < DateTime.Now)
-                    {
-                        try
-                        {
-                            log.Debug("about to set RTS to " + !BaseStream.RtsEnable);
-                            BaseStream.RtsEnable = !BaseStream.RtsEnable;
-                        }
-                        catch
-                        {
-                        }
-                    }
+                    // RTS is not toggled to coax a silent radio: it is asserted from the open (MainV2.doConnect), and
+                    // toggling it resets an ESP32 (an ELRS transmitter) whose link sends nothing yet
 
                     // SLCAN check
                     if (Regex.IsMatch(plaintxtline, @"\rT[0-9A-Z]{9,32}$", RegexOptions.Multiline))
@@ -1877,6 +1952,10 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
 
         public async Task<MAVLinkParamList> getParamListMavftpAsync(uint sysid, byte compid)
         {
+            // what the download is doing, for the progress window to show
+            var progress = new ParamLoadProgress(MAVlist[sysid, compid], sysid, compid);
+            (frmProgressReporter as IParamLoadReporter)?.Track(progress);
+
             var sub2 = SubscribeToPacketType(MAVLINK_MSG_ID.STATUSTEXT, buffer =>
             {
                 if (buffer.msgid == (byte) MAVLINK_MSG_ID.STATUSTEXT)
@@ -1927,6 +2006,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 {
                     if (frmProgressReporter != null)
                         frmProgressReporter.UpdateProgressAndStatus(-1, $"Checking for Param MAVFTP {sysid}-{compid}");
+                    progress.FtpRequested();
                     var cancel = new CancellationTokenSource();
                     var paramfileTask = Task.Run<MemoryStream>(() =>
                     {
@@ -1936,6 +2016,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                             if (frmProgressReporter != null)
                                 frmProgressReporter.UpdateProgressAndStatus(i,
                                     $"Getting Param MAVFTP {sysid}-{compid} : {s}");
+                            progress.FileProgress(i);
                         };
                         return ftp.GetFile(
                             // always try to get defualts, AP will send orginal format if not avalable
@@ -1980,6 +2061,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                                     : gen.GenerateMAVLinkPacket10(MAVLINK_MSG_ID.PARAM_VALUE, value, sysid, compid));
                             });
 
+                            progress.FileReceived(mavlist.Count);
                             UnSubscribeToPacketType(sub2);
                             return MAVlist[sysid, compid].param;
                         }
@@ -1992,7 +2074,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
             }
 
             UnSubscribeToPacketType(sub2);
-            return await getParamListAsync(sysid, compid);
+            return await getParamListAsync(sysid, compid, progress);
         }
 
         /// <summary>
@@ -2010,7 +2092,17 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
         /// Get param list from apm
         /// </summary>
         /// <returns></returns>
-        public async Task<MAVLinkParamList> getParamListAsync(uint sysid, byte compid)
+        public Task<MAVLinkParamList> getParamListAsync(uint sysid, byte compid)
+        {
+            var progress = new ParamLoadProgress(MAVlist[sysid, compid], sysid, compid);
+            (frmProgressReporter as IParamLoadReporter)?.Track(progress);
+            return getParamListAsync(sysid, compid, progress);
+        }
+
+        /// <summary>
+        /// Get param list from apm, telling <paramref name="progress"/> how it goes
+        /// </summary>
+        private async Task<MAVLinkParamList> getParamListAsync(uint sysid, byte compid, ParamLoadProgress progress)
         {
             List<int> indexsreceived = new List<int>();
 
@@ -2149,6 +2241,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                     if (frmProgressReporter != null)
                         this.frmProgressReporter.UpdateProgressAndStatus((indexsreceived.Count * 100) / param_total,
                             Strings.Gotparam + paramID);
+                    progress.Got(indexsreceived.Count, param_total);
 
                     // we hit the last param, jump striaght to retry if params missing
                     if (par.param_index == (param_total - 1))
@@ -2160,6 +2253,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
 
 
             generatePacket((byte)MAVLINK_MSG_ID.PARAM_REQUEST_LIST, req, sysid, compid);
+            progress.ListRequested();
 
             short tenbytenindex = 0;
             DateTime overallTimeout = DateTime.Now.AddMinutes(5); // 5 minute overall timeout
@@ -2323,6 +2417,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
 
             log.InfoFormat("list count {0}, rcvd total {1} indexseen count {2}", newparamlist.Count, param_total,
                 indexsreceived.Count);
+            progress.Finished(newparamlist.Count);
 
             MAVlist[sysid, compid].param.Clear();
             MAVlist[sysid, compid].param.TotalReported = param_total;
@@ -2594,6 +2689,11 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
 
         public bool doDFUBoot(uint sysid, byte compid)
         {
+            // REBOOT_SHUTDOWN_ACTION_REBOOT_TO_ROM_BOOTLOADER
+            doCommand(sysid, compid, MAV_CMD.PREFLIGHT_REBOOT_SHUTDOWN,
+                6, 0, 0, 0, 0, 0, 0, false);
+            // the param sequence ArduPilot used before that action existed.
+            // Firmware that rebooted on the first command never sees it.
             doCommand(sysid, compid, MAV_CMD.PREFLIGHT_REBOOT_SHUTDOWN,
                 42, 24, 71, 99, 0, 0, 0, false);
 
@@ -3500,7 +3600,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
             while (giveComport == true)
                 Thread.Sleep(10);
 
-            bool use_int = (MAVlist[sysid, compid].cs.capabilities & (uint) MAV_PROTOCOL_CAPABILITY.MISSION_INT) > 0;
+            bool use_int = MAVlist[sysid, compid].MissionInt;
 
             object req;
 
@@ -4385,17 +4485,21 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                             return (MAV_MISSION_RESULT) ans.type;
                         }
                     }
-                    else if (buffer.msgid == (byte) MAVLINK_MSG_ID.MISSION_REQUEST &&
+                    else if ((buffer.msgid == (byte) MAVLINK_MSG_ID.MISSION_REQUEST ||
+                              buffer.msgid == (byte) MAVLINK_MSG_ID.MISSION_REQUEST_INT) &&
                              buffer.sysid == sysid && buffer.compid == compid)
                     {
-                        var ans = buffer.ToStructure<mavlink_mission_request_t>();
+                        // the vehicle may request the next item with either message
+                        var ans_seq = buffer.msgid == (byte) MAVLINK_MSG_ID.MISSION_REQUEST
+                            ? buffer.ToStructure<mavlink_mission_request_t>().seq
+                            : buffer.ToStructure<mavlink_mission_request_int_t>().seq;
                         if (!buffer.IsTargetedTo(gcssysid, (byte)MAV_COMPONENT.MAV_COMP_ID_MISSIONPLANNER))
                             continue;
 
-                        if (ans.seq == (index + 1))
+                        if (ans_seq == (index + 1))
                         {
-                            log.Info("setWPint resp MISSION_REQUEST" + buffer.ToJSON(Formatting.None));
-                            //log.Info("set wp doing " + index + " req " + ans.seq + " REQ 40 : " + buffer.msgid);
+                            log.Info("setWPint resp " + (MAVLINK_MSG_ID) buffer.msgid + " " + buffer.ToJSON(Formatting.None));
+                            //log.Info("set wp doing " + index + " req " + ans_seq + " REQ 40 : " + buffer.msgid);
 
                             if (req.current == 2)
                             {
@@ -4425,7 +4529,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                         else
                         {
                             log.InfoFormat(
-                                "set wp fail doing " + index + " req " + ans.seq + " ACK 47 or REQ 40 : " +
+                                "set wp fail doing " + index + " req " + ans_seq + " ACK 47 or REQ 40 : " +
                                 buffer.msgid +
                                 " seq {0} ts {1} tc {2}", req.seq, req.target_system, req.target_component);
                             // resend point now
@@ -4558,6 +4662,15 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 if (ans != MAV_MISSION_RESULT.MAV_MISSION_ACCEPTED)
                 {
                     throw new Exception("Alt Change Failed");
+                }
+
+                // Plane moves its guided target to the new altitude: the target shown moves with it
+                var mav = MAVlist[sysid, compid];
+                if (mav.cs.firmware == Firmwares.ArduPlane &&
+                    string.Equals(mav.cs.mode, "GUIDED", StringComparison.OrdinalIgnoreCase))
+                {
+                    mav.GuidedMode.z = (float) gotohere.alt;
+                    mav.GuidedMode.frame = (byte) MAV_FRAME.GLOBAL_RELATIVE_ALT;
                 }
 
                 /*
@@ -4733,6 +4846,11 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
         private SemaphoreSlim readlock = new SemaphoreSlim(1, 1);
 
         /// <summary>
+        /// the packet being read, only used while holding readlock
+        /// </summary>
+        private readonly byte[] readbuffer = new byte[MAVLINK_MAX_PACKET_LEN + 25];
+
+        /// <summary>
         /// Serial Reader to read mavlink packets. POLL method
         /// </summary>
         /// <returns></returns>
@@ -4743,12 +4861,13 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
 
         public async Task<MAVLinkMessage> readPacketAsync()
         {
-            byte[] buffer = new byte[MAVLINK_MAX_PACKET_LEN + 25];
+            byte[] buffer = null;
             int count = 0;
             int length = 0;
             int readcount = 0;
             MAVLinkMessage message = null;
             bool skipheader = false;
+            bool fromLogPlayback = false;
 
             //These need to be function wide, because of the extension of ReadLock try/catch
             uint sysid;
@@ -4763,12 +4882,28 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 Console.WriteLine(DateTime.Now.Millisecond + " SR0 " + BaseStream?.BytesToRead);
 
             await readlock.WaitAsync().ConfigureAwait(false);
+            var eventPlayback = Volatile.Read(ref px4EventPlayback);
+            var liveEvents = Volatile.Read(ref px4LiveEvents);
+            MessageDisplayContext displayGeneration;
+            FirmwareSpeechSourceProof speechProofGeneration;
+            SpeechStatusTextAssembler speechAssemblerGeneration;
+            PlaybackStatusTextDisplay playbackDisplayGeneration;
+            lock (messageGenerationLock)
+            {
+                displayGeneration = messageDisplay;
+                speechProofGeneration = firmwareSpeechProof;
+                speechAssemblerGeneration = speechStatusText;
+                playbackDisplayGeneration = playbackStatusTextDisplay;
+            }
             
             try
             {
                 if (debug)
                     Console.WriteLine(DateTime.Now.Millisecond + " SR1 " + BaseStream?.BytesToRead);
-                
+
+                // read into the shared buffer, the packet is copied out of it at its final size
+                buffer = readbuffer;
+
                 readloop:
 
                 while ((BaseStream != null && BaseStream.IsOpen) || logreadmode)
@@ -4781,7 +4916,8 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                         }
 
                         readcount++;
-                        if (logreadmode)
+                        fromLogPlayback = logreadmode;
+                        if (fromLogPlayback)
                         {
                             message = readlogPacketMavlink();
                             buffer = message.buffer;
@@ -4992,6 +5128,9 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
 
                 // resize the packet to the correct length
                 Array.Resize<byte>(ref buffer, count);
+                // never hand out the shared buffer itself
+                if (ReferenceEquals(buffer, readbuffer))
+                    buffer = (byte[]) buffer.Clone();
 
                 // add byte count
                 _bytesReceivedSubj.OnNext(buffer.Length);
@@ -5111,9 +5250,12 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                     MAVlist[sysid, compid].recvpacketcount = packetSeqNo;
                 }
 
+                // the state of the sender, looked up once for the checks and statistics below
+                var mav = MAVlist[sysid, compid];
+
                 // once set it cannot be reverted
-                if (!MAVlist[sysid, compid].mavlinkv2)
-                    MAVlist[sysid, compid].mavlinkv2 = message.buffer[0] == MAVLINK_STX ? true : false;
+                if (!mav.mavlinkv2)
+                    mav.mavlinkv2 = message.buffer[0] == MAVLINK_STX ? true : false;
 
                 // stat count
                 if (message.buffer[0] == MAVLINK_STX)
@@ -5123,15 +5265,15 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
 
                 //check if sig was included in packet, and we are not ignoring the signature (signing isnt checked else we wont enable signing)
                 //logreadmode we always ignore signing as they would not be in the log if they failed the signature
-                if (message.sig != null && !MAVlist[sysid, compid].signingignore && !logreadmode)
+                if (message.sig != null && !mav.signingignore && !logreadmode)
                 {
                     _mavlink2signed++;
 
                     bool valid = false;
 
                     // check existing key
-                    if (MAVlist[sysid, compid].signingKey != null)
-                        valid = CheckSignature(MAVlist[sysid, compid].signingKey, message, sysid, compid);
+                    if (mav.signingKey != null)
+                        valid = CheckSignature(mav.signingKey, message, sysid, compid);
 
                     if (!valid)
                     {
@@ -5196,18 +5338,41 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                     return message;
                 }
 
-                // update packet loss statistics
-                if (!logreadmode && MAVlist[sysid, compid].packetlosttimer.AddSeconds(5) < DateTime.UtcNow)
+                if (logreadmode && eventPlayback != null &&
+                    ReferenceEquals(eventPlayback, Volatile.Read(ref px4EventPlayback)))
                 {
-                    MAVlist[sysid, compid].packetlosttimer = DateTime.UtcNow;
-                    MAVlist[sysid, compid].packetslost = (MAVlist[sysid, compid].packetslost * 0.8f);
-                    MAVlist[sysid, compid].packetsnotlost = (MAVlist[sysid, compid].packetsnotlost * 0.8f);
+                    var item = eventPlayback.Observe(message, gcssysid);
+                    if (item.message != null)
+                    {
+                        // This historical row follows the flight data list path.
+                        var messages = MAVlist[sysid, compid].cs.messages;
+                        lock (messages)
+                        {
+                            eventPlayback.RememberTranslation(item.message, item.translation);
+                            messages.Add((message.rxtime, item.message, item.severity));
+                            while (messages.Count > 1000) messages.RemoveAt(0);
+                        }
+                    }
                 }
-                else if (logreadmode && MAVlist[sysid, compid].packetlosttimer.AddSeconds(5) < lastlogread)
+
+                if (!logreadmode && ReferenceEquals(liveEvents, Volatile.Read(ref px4LiveEvents)))
                 {
-                    MAVlist[sysid, compid].packetlosttimer = lastlogread.ToUniversalTime();
-                    MAVlist[sysid, compid].packetslost = (MAVlist[sysid, compid].packetslost * 0.8f);
-                    MAVlist[sysid, compid].packetsnotlost = (MAVlist[sysid, compid].packetsnotlost * 0.8f);
+                    bool requestEvents = _openComplete && !ReadOnly && !giveComport && sysid <= byte.MaxValue;
+                    liveEvents.Observe(message, this, requestEvents);
+                }
+
+                // update packet loss statistics
+                if (!logreadmode && mav.packetlosttimer.AddSeconds(5) < DateTime.UtcNow)
+                {
+                    mav.packetlosttimer = DateTime.UtcNow;
+                    mav.packetslost = (mav.packetslost * 0.8f);
+                    mav.packetsnotlost = (mav.packetsnotlost * 0.8f);
+                }
+                else if (logreadmode && mav.packetlosttimer.AddSeconds(5) < lastlogread)
+                {
+                    mav.packetlosttimer = lastlogread.ToUniversalTime();
+                    mav.packetslost = (mav.packetslost * 0.8f);
+                    mav.packetsnotlost = (mav.packetsnotlost * 0.8f);
                 }
 
                 packetSeemValid = false;
@@ -5224,26 +5389,26 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                     // late only if it fills a hole in the mask of recently received seqs. Reordering is a
                     // matter of milliseconds, so after a pause the seq has wrapped through an outage instead
                     const int latePacketWindow = 64;
-                    int lastPacketSeqNo = MAVlist[sysid, compid].recvpacketcount;
+                    int lastPacketSeqNo = mav.recvpacketcount;
                     int delta = (packetSeqNo - lastPacketSeqNo) & 0xFF;
                     int packetsBehind = 0x100 - delta;
                     // bit n set: seq (lastPacketSeqNo - n - 1) has been received
                     ulong lateBit = packetsBehind <= latePacketWindow ? 1UL << (packetsBehind - 1) : 0;
                     bool sincePreviousPacketIsShort =
-                        (DateTime.UtcNow - MAVlist[sysid, compid].lastvalidpacket).TotalSeconds < 1;
+                        (DateTime.UtcNow - mav.lastvalidpacket).TotalSeconds < 1;
 
                     {
                         if (delta == 0)
                         {
                             // work around a 3dr radio bug sending dup seqno's
                         }
-                        else if (lateBit != 0 && (MAVlist[sysid, compid].recvpacketmask & lateBit) == 0 &&
+                        else if (lateBit != 0 && (mav.recvpacketmask & lateBit) == 0 &&
                                  sincePreviousPacketIsShort)
                         {
                             // a late packet fills a hole that was counted as lost when the newer one came
-                            MAVlist[sysid, compid].recvpacketmask |= lateBit;
-                            if (MAVlist[sysid, compid].packetslost >= 1)
-                                MAVlist[sysid, compid].packetslost--;
+                            mav.recvpacketmask |= lateBit;
+                            if (mav.packetslost >= 1)
+                                mav.packetslost--;
                         }
                         else
                         {
@@ -5252,8 +5417,8 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
 
                             if (numLost != 0)
                             {
-                                MAVlist[sysid, compid].synclost++; // actual sync loss's
-                                MAVlist[sysid, compid].packetslost += numLost;
+                                mav.synclost++; // actual sync loss's
+                                mav.packetslost += numLost;
                                 WhenPacketLost.OnNext(numLost);
 
                                 if (!logreadmode)
@@ -5265,33 +5430,33 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
 
                             // shift the mask by delta, the previous newest packet is now delta behind
                             // (a ulong shift by 64 or more is taken mod 64 in C#, so clear it explicitly)
-                            ulong mask = delta < 64 ? MAVlist[sysid, compid].recvpacketmask << delta : 0;
+                            ulong mask = delta < 64 ? mav.recvpacketmask << delta : 0;
                             if (delta <= latePacketWindow)
                                 mask |= 1UL << (delta - 1);
-                            MAVlist[sysid, compid].recvpacketmask = mask;
-                            MAVlist[sysid, compid].recvpacketcount = packetSeqNo;
+                            mav.recvpacketmask = mask;
+                            mav.recvpacketcount = packetSeqNo;
                         }
 
-                        MAVlist[sysid, compid].packetsnotlost++;
+                        mav.packetsnotlost++;
                     }
                     WhenPacketReceived.OnNext(1);
 
                     // packet stats per mav
-                    if (!MAVlist[sysid, compid].packetspersecond.ContainsKey(msgid) ||
-                        double.IsInfinity(MAVlist[sysid, compid].packetspersecond[msgid]))
-                        MAVlist[sysid, compid].packetspersecond[msgid] = 0;
-                    if (!MAVlist[sysid, compid].packetspersecondbuild.ContainsKey(msgid))
-                        MAVlist[sysid, compid].packetspersecondbuild[msgid] = DateTime.UtcNow;
+                    if (!mav.packetspersecond.ContainsKey(msgid) ||
+                        double.IsInfinity(mav.packetspersecond[msgid]))
+                        mav.packetspersecond[msgid] = 0;
+                    if (!mav.packetspersecondbuild.ContainsKey(msgid))
+                        mav.packetspersecondbuild[msgid] = DateTime.UtcNow;
 
-                    MAVlist[sysid, compid].packetspersecond[msgid] = (((1000 /
+                    mav.packetspersecond[msgid] = (((1000 /
                                                                         ((DateTime.UtcNow -
-                                                                          MAVlist[sysid, compid]
+                                                                          mav
                                                                               .packetspersecondbuild[msgid])
                                                                             .TotalMilliseconds) +
-                                                                        MAVlist[sysid, compid].packetspersecond[
+                                                                        mav.packetspersecond[
                                                                             msgid]) / 2));
 
-                    MAVlist[sysid, compid].packetspersecondbuild[msgid] = DateTime.UtcNow;
+                    mav.packetspersecondbuild[msgid] = DateTime.UtcNow;
                 }
                 //Console.WriteLine("Packet {0}",temp[5]);
                 // store packet history
@@ -5460,77 +5625,48 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                     if (debugmavlink)
                         DebugPacket(message);
 
-                    if (msgid == (byte)MAVLINK_MSG_ID.STATUSTEXT) // status text
+                    // Seek replaces the playback context, not the live connection.
+                    // Neither source proof nor partial speech text crosses that boundary.
+                    if (fromLogPlayback && playbackDisplayGeneration != null)
                     {
-                        var msg = message.ToStructure<mavlink_statustext_t>();
+                        speechProofGeneration = playbackDisplayGeneration.Sources;
+                        speechAssemblerGeneration = playbackDisplayGeneration.Assembler;
+                    }
 
-                        byte sev = msg.severity;
-
-                        string logdata = Encoding.UTF8.GetString(msg.text);
-                        int ind = logdata.IndexOf('\0');
-                        if (ind != -1)
-                            logdata = logdata.Substring(0, ind);
-                        log.Info(DateTime.Now + " " + sev + " " + logdata);
-
-                        // The Messages tab copies these lists on the UI thread; it locks them the same way.
-                        var messages = MAVlist[sysid, compid].cs.messages;
-                        lock (messages)
+                    bool displayPrimary = compid == 1 &&
+                        ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay));
+                    if (displayPrimary && (msgid == (uint)MAVLINK_MSG_ID.HEARTBEAT ||
+                                           msgid == (uint)MAVLINK_MSG_ID.AUTOPILOT_VERSION))
+                    {
+                        var rows = MAVlist[sysid, compid].cs.messages;
+                        speechProofGeneration.Observe(sysid, compid, message);
+                        displayGeneration.Observe(rows, message);
+                        if (fromLogPlayback && playbackDisplayGeneration != null &&
+                            ReferenceEquals(playbackDisplayGeneration, Volatile.Read(ref playbackStatusTextDisplay)))
                         {
-                            messages.Add((DateTime.Now, logdata, sev));
-
-                            // cap list at 1000 element
-                            while (messages.Count > 1000)
-                                messages.RemoveAt(0);
-                        }
-
-                        // gymbals etc are a child/slave to the main sysid, this displays the children messages under the current displayed vehicle
-                        if (sysid == sysidcurrent && compid != compidcurrent)
-                        {
-                            var currentMessages = MAVlist[sysidcurrent, compidcurrent].cs.messages;
-                            lock (currentMessages)
-                                currentMessages.Add((DateTime.Now, compid + " : " + logdata, sev));
-                        }
-
-                        bool printit = false;
-
-                        MAV_SEVERITY mavsev = MAV_SEVERITY.EMERGENCY;
-                        if (sev <= (byte)Settings.Instance.GetInt32("severity", 4))
-                        {
-                            printit = true;
-                            mavsev = (MAV_SEVERITY)sev;
-                        }
-
-                        if (logdata.StartsWith("Tuning:") || logdata.StartsWith("PreArm:") ||
-                            logdata.StartsWith("Arm:"))
-                            printit = true;
-
-                        if (printit)
-                        {
-                            // high severity msg publish to current selected mav
-                            if (sysid == sysidcurrent && compid != compidcurrent)
-                            {
-                                MAVlist[sysid, compidcurrent].cs.messageHigh = compid + " : " + logdata;
-                                MAVlist[sysid, compidcurrent].cs.messageHighSeverity = mavsev;
-                            }
-
-                            MAVlist[sysid, compid].cs.messageHigh = logdata;
-                            MAVlist[sysid, compid].cs.messageHighSeverity = mavsev;
-
-                            if (Speech != null &&
-                                Speech.IsReady &&
-                                Settings.Instance["speechenable"] != null &&
-                                Settings.Instance["speechenable"].ToString() == "True")
-                            {
-                                if (speechenabled && !logdata.StartsWith("PreArm:")) // Suppress audible PreArm messages
-                                    Speech.SpeakAsync(logdata);
-                            }
+                            playbackDisplayGeneration.Messages.Observe(rows, message);
                         }
                     }
 
-                    if (Settings.Instance["autoParamCommit"] == null ||
-                        Settings.Instance.GetBoolean("autoParamCommit") == true)
+                    if (msgid == (byte)MAVLINK_MSG_ID.STATUSTEXT) // status text
                     {
-                        if (lastparamset != DateTime.MinValue && lastparamset.AddSeconds(10) < DateTime.UtcNow)
+                        var msg = message.ToStructure<mavlink_statustext_t>();
+                        string completeText = speechAssemblerGeneration.Add(sysid, compid, msg, out bool consistent);
+                        ProcessExpiredStatusText(displayGeneration, speechProofGeneration, speechAssemblerGeneration,
+                            fromLogPlayback);
+                        if (completeText != null)
+                            ProcessStatusText(sysid, compid, msg.severity, completeText, displayGeneration,
+                                speechProofGeneration, message, msg, consistent, fromLogPlayback,
+                                fromLogPlayback ? playbackDisplayGeneration : null);
+                    }
+                    else if (speechAssemblerGeneration.HasPending)
+                        ProcessExpiredStatusText(displayGeneration, speechProofGeneration, speechAssemblerGeneration,
+                            fromLogPlayback);
+
+                    if (lastparamset != DateTime.MinValue && lastparamset.AddSeconds(10) < DateTime.UtcNow)
+                    {
+                        if (Settings.Instance["autoParamCommit"] == null ||
+                            Settings.Instance.GetBoolean("autoParamCommit") == true)
                         {
                             lastparamset = DateTime.MinValue;
 
@@ -5555,6 +5691,250 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
             MAVlist[sysid, compid].lastvalidpacket = DateTime.UtcNow;
 
             return message;
+        }
+
+        private void ProcessExpiredStatusText(MessageDisplayContext displayGeneration,
+            FirmwareSpeechSourceProof speechProofGeneration, SpeechStatusTextAssembler assembler, bool fromLogPlayback)
+        {
+            if (!ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay))) return;
+            foreach (var late in assembler.TakeExpired())
+                ProcessStatusText(late.sysid, late.compid, late.severity, late.text, displayGeneration,
+                    speechProofGeneration, null, default, false, fromLogPlayback,
+                    suppressSpeech: fromLogPlayback && late.missingStart);
+        }
+
+        internal bool SendPx4EventRequest(Px4LiveEvents context, MAVLINK_MSG_ID id, object request, uint system, byte component)
+        {
+            if (!ReferenceEquals(context, Volatile.Read(ref px4LiveEvents)) || BaseStream?.IsOpen != true || logreadmode || ReadOnly)
+                return false;
+            try
+            {
+                generatePacket(id, request, system, component, forcemavlink2: true);
+                return true;
+            }
+            catch (Exception ex) when (ex is IOException || ex is InvalidOperationException || ex is TimeoutException)
+            {
+                log.Debug("PX4 Events request could not be sent.", ex);
+                return false;
+            }
+        }
+
+        internal void ShowPx4LiveEvent(Px4LiveEvents context, MAVLinkMessage packet,
+            (string message, byte severity, string translation, Func<string> listSuffix) item, string enhancedSpeech)
+        {
+            if (item.message == null || !ReferenceEquals(context, Volatile.Read(ref px4LiveEvents)))
+                return;
+            var display = Volatile.Read(ref messageDisplay);
+            var rows = MAVlist[packet.sysid, packet.compid].cs.messages;
+            var row = (packet.rxtime.ToLocalTime(), item.message, item.severity);
+            lock (rows)
+            {
+                if (item.listSuffix != null)
+                    display.RememberReviewed(rows, row, item.listSuffix);
+                rows.Add(row);
+                while (rows.Count > 1000) rows.RemoveAt(0);
+            }
+
+            if (packet.sysid != sysidcurrent ||
+                item.severity > (byte)Settings.Instance.GetInt32("severity", 4) || !CanSpeakFirmwareAlert())
+                return;
+
+            if (MissionPlanner.ArduPilot.Common.UseEnhancedSpeech)
+            {
+                var speech = enhancedSpeech ?? (item.translation != null ? UiText.Translate(item.translation) : null);
+                if (speech != null)
+                    Speech.SpeakAsync(speech);
+            }
+            else if (item.translation != null)
+            {
+                Speech.SpeakAsync(item.translation);
+            }
+        }
+
+        private bool CanSpeakFirmwareAlert() =>
+            Speech != null && Speech.IsReady && Settings.Instance["speechenable"] == "True" && speechenabled;
+
+        private void ProcessStatusText(uint sysid, byte compid, byte severity, string logdata,
+            MessageDisplayContext displayGeneration, FirmwareSpeechSourceProof speechProofGeneration,
+            MAVLinkMessage sourcePacket, mavlink_statustext_t sourceText, bool verifiedCompleteMessage,
+            bool fromLogPlayback = false, PlaybackStatusTextDisplay playbackDisplay = null, bool suppressSpeech = false)
+        {
+            if (!ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay))) return;
+            bool displayPrimary = compid == 1 &&
+                ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay));
+            byte sev = severity;
+            log.Info(DateTime.Now + " " + sev + " " + logdata);
+
+            var hudState = MAVlist[sysid, compid].cs;
+            var messages = hudState.messages;
+            bool enhancedChineseSpeech = MissionPlanner.ArduPilot.Common.UseEnhancedSpeech;
+            bool replayLiteral = fromLogPlayback && playbackDisplay != null && displayPrimary &&
+                verifiedCompleteMessage && sourcePacket != null && sourceText.id == 0 && sourceText.chunk_seq == 0 &&
+                Encoding.UTF8.GetByteCount(logdata) < SpeechStatusTextAssembler.ChunkSize;
+            if (replayLiteral && sev == (byte)MAV_SEVERITY.INFO)
+                speechProofGeneration.ObserveReplayBanner(sysid, logdata);
+            var voiceDisplay = fromLogPlayback ? playbackDisplay?.Messages : displayGeneration;
+            Func<string> reviewedSuffix = null;
+            Func<string> displayOnlySuffix = null;
+            if (enhancedChineseSpeech && displayPrimary && verifiedCompleteMessage)
+            {
+                string translation = speechProofGeneration.TranslateStatusText(sysid, sev, logdata);
+                if (translation != null)
+                    reviewedSuffix = VerifiedSuffix(translation);
+                else
+                {
+                    string displayTranslation = DisplayOnlyTranslation(speechProofGeneration);
+                    if (displayTranslation != null)
+                        displayOnlySuffix = VerifiedSuffix(displayTranslation);
+                }
+            }
+
+            (DateTime time, string message, byte severity) row;
+            lock (messages)
+            {
+                row = (DateTime.Now, logdata, sev);
+                messages.Add(row);
+                var listSuffix = reviewedSuffix ?? displayOnlySuffix;
+                if (listSuffix != null)
+                    displayGeneration.RememberReviewed(messages, row, listSuffix);
+                if (displayPrimary && sourcePacket != null)
+                {
+                    MarkStatusText(displayGeneration, fromLogPlayback);
+                    if (playbackDisplay != null &&
+                        ReferenceEquals(playbackDisplay, Volatile.Read(ref playbackStatusTextDisplay)))
+                    {
+                        MarkStatusText(playbackDisplay.Messages, true);
+                        if (enhancedChineseSpeech && verifiedCompleteMessage)
+                        {
+                            var proof = playbackDisplay.Sources;
+                            var translation = proof.TranslateStatusText(sysid, sev, logdata) ?? DisplayOnlyTranslation(proof);
+                            if (translation != null)
+                                playbackDisplay.Messages.RememberReviewed(messages, row, () =>
+                                    ReferenceEquals(messages, hudState.messages) && proof.HasConsistentIdentity(sysid)
+                                        ? translation : null);
+                            else if (sourceText.id == 0 && sourceText.chunk_seq == 0 &&
+                                     Encoding.UTF8.GetByteCount(logdata) < SpeechStatusTextAssembler.ChunkSize &&
+                                     playbackDisplay.Messages.AwaitingArduPilotVersion(messages))
+                            {
+                                // Startup rows may precede AUTOPILOT_VERSION in a TLog. Only the
+                                // replay list can resolve them later, using this log's original proof.
+                                var pending = new Lazy<string>(() => proof.TranslateDisplayStatusText(sysid, sev, logdata));
+                                playbackDisplay.Messages.RememberReviewed(messages, row, () =>
+                                    ReferenceEquals(messages, hudState.messages) && proof.HasConsistentIdentity(sysid)
+                                        ? pending.Value : null);
+                            }
+                        }
+                    }
+                }
+                while (messages.Count > 1000) messages.RemoveAt(0);
+            }
+
+            if (sysid == sysidcurrent && compid != compidcurrent)
+            {
+                var currentMessages = MAVlist[sysidcurrent, compidcurrent].cs.messages;
+                lock (currentMessages)
+                {
+                    var mirrored = (DateTime.Now, compid + " : " + logdata, sev);
+                    currentMessages.Add(mirrored);
+                    var listSuffix = reviewedSuffix ?? displayOnlySuffix;
+                    if (listSuffix != null)
+                        displayGeneration.RememberReviewed(currentMessages, mirrored, listSuffix);
+                }
+            }
+
+            bool printit = false;
+            MAV_SEVERITY mavsev = MAV_SEVERITY.EMERGENCY;
+            if (sev <= (byte)Settings.Instance.GetInt32("severity", 4))
+            {
+                printit = true;
+                mavsev = (MAV_SEVERITY)sev;
+            }
+            if (logdata.StartsWith("Tuning:") || logdata.StartsWith("PreArm:") || logdata.StartsWith("Arm:"))
+                printit = true;
+
+            bool selectedSpeechSource = sysid == sysidcurrent &&
+                (compid == compidcurrent || (compidcurrent != 1 && compid == 1));
+            if (!printit) return;
+
+            FirmwareSpeechAlert speechAlert = null;
+            // Keep the replay gap visible, but never read a tail without its first chunk.
+            if (suppressSpeech)
+                speechAlert = new FirmwareSpeechAlert(null, suppress: true);
+            else if (enhancedChineseSpeech && selectedSpeechSource)
+            {
+                var voiceSuffix = reviewedSuffix;
+                if (voiceSuffix == null && displayOnlySuffix != null && displayPrimary && sourcePacket != null)
+                {
+                    var linkSpeech = speechProofGeneration.TranslateReviewedLinkSpeech(sysid, sev, logdata);
+                    if (linkSpeech != null)
+                        voiceSuffix = VerifiedSuffix(linkSpeech);
+                }
+                if (voiceSuffix == null && verifiedCompleteMessage && displayPrimary && sourcePacket != null)
+                {
+                    var healthSpeech = voiceDisplay?.TranslatePx4HealthSpeech(messages, sourceText, logdata, replayLiteral);
+                    if (healthSpeech != null)
+                        voiceSuffix = VerifiedSuffix(healthSpeech);
+                }
+                if (voiceSuffix == null && replayLiteral)
+                    voiceSuffix = speechProofGeneration.ReplayDiagnosticSpeech(sysid, sev, logdata, sourceText.text);
+                speechAlert = new FirmwareSpeechAlert(() =>
+                {
+                    if (!MissionPlanner.ArduPilot.Common.UseEnhancedSpeech ||
+                        !ReferenceEquals(messages, hudState.messages) ||
+                        !ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay)) ||
+                        (fromLogPlayback && !ReferenceEquals(playbackDisplay,
+                            Volatile.Read(ref playbackStatusTextDisplay)))) return null;
+                    if (displayPrimary && sourcePacket != null)
+                    {
+                        var displayTranslation = voiceDisplay?.VoiceSuffix(messages, row);
+                        if (!string.IsNullOrEmpty(displayTranslation)) return displayTranslation;
+                    }
+                    return sysid == sysidcurrent ? voiceSuffix?.Invoke() : null;
+                });
+            }
+
+            if (sysid == sysidcurrent && compid != compidcurrent)
+            {
+                MAVlist[sysid, compidcurrent].cs.SetFirmwareHudText(compid + " : " + logdata, reviewedSuffix, speechAlert);
+                MAVlist[sysid, compidcurrent].cs.messageHighSeverity = mavsev;
+            }
+
+            Func<string> verifiedHudSuffix = reviewedSuffix;
+            if (displayPrimary && sourcePacket != null && sourceText.chunk_seq == 0 &&
+                displayGeneration.Suffix(messages, row) != null)
+                verifiedHudSuffix = () => ReferenceEquals(messages, hudState.messages)
+                    ? StatusTextDisplaySuffix(messages, row, includePlaybackList: false) : null;
+            hudState.SetFirmwareHudText(logdata, verifiedHudSuffix, speechAlert);
+            hudState.messageHighSeverity = mavsev;
+
+            if (!CanSpeakFirmwareAlert() || logdata.StartsWith("PreArm:")) return;
+
+            if (speechAlert != null)
+                speechAlert.Speak(Speech, logdata);
+            else
+                Speech.SpeakAsync(logdata);
+
+            string DisplayOnlyTranslation(FirmwareSpeechSourceProof proof)
+            {
+                // A full unfragmented field can be a truncated firmware message.
+                return sourceText.id != 0 || (sourceText.chunk_seq == 0 &&
+                    Encoding.UTF8.GetByteCount(logdata) < SpeechStatusTextAssembler.ChunkSize)
+                    ? proof.TranslateDisplayStatusText(sysid, sev, logdata) : null;
+            }
+
+            void MarkStatusText(MessageDisplayContext context, bool replaying)
+            {
+                if (verifiedCompleteMessage && logdata.Length > SpeechStatusTextAssembler.ChunkSize)
+                    context.MarkAssembled(messages, sourcePacket, sourceText, row, replaying);
+                else if (sourceText.chunk_seq == 0)
+                    context.Mark(messages, sourcePacket, sourceText, row, replaying);
+            }
+
+            Func<string> VerifiedSuffix(string localized) => () =>
+                ReferenceEquals(messages, hudState.messages) &&
+                MissionPlanner.ArduPilot.Common.UseEnhancedSpeech &&
+                ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay)) &&
+                speechProofGeneration.HasConsistentIdentity(sysid) ? localized : null;
         }
 
         private void ProcessMirrorStream(byte[] buffer)
@@ -5627,10 +6007,16 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
             MAVLINK_MSG_ID type = (MAVLINK_MSG_ID) buffer.msgid;
             (MAVLINK_MSG_ID msgId, Func<MAVLinkMessage, bool> function, bool exclusive, uint sysid, byte compid)[] list;
 
-            // lock to grab the list, because this is public, to prevent a recursion
-            lock (Subscriptions)
+            // work from a copy, a handler may subscribe or unsubscribe. The copy is reused until the
+            // list next changes
+            list = SubscriptionsSnapshot;
+            if (list == null)
             {
-                list = Subscriptions.ToArray();
+                lock (Subscriptions)
+                {
+                    list = Subscriptions.ToArray();
+                    SubscriptionsSnapshot = list;
+                }
             }
 
             foreach (var item in list)
@@ -5653,6 +6039,11 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
 
         readonly private List<(MAVLINK_MSG_ID msgId, Func<MAVLinkMessage, bool> function, bool exclusive, uint sysid, byte compid)> Subscriptions =
             new List<(MAVLINK_MSG_ID, Func<MAVLinkMessage, bool>, bool, uint, byte)>();
+
+        /// <summary>
+        /// copy of Subscriptions for PacketReceived, null when Subscriptions has changed since it was taken
+        /// </summary>
+        private volatile (MAVLINK_MSG_ID msgId, Func<MAVLinkMessage, bool> function, bool exclusive, uint sysid, byte compid)[] SubscriptionsSnapshot;
 
         /// <summary>
         /// Subscribe to a packet on the current target MAV. use OnPacketReceived to get all MAVs
@@ -5685,6 +6076,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 log.Debug("SubscribeToPacketType " + item.msgid + " " + item.function);
 
                 Subscriptions.Add(item);
+                SubscriptionsSnapshot = null;
             }
 
             return item.GetHashCode();
@@ -5705,6 +6097,8 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                         break;
                     }
                 }
+
+                SubscriptionsSnapshot = null;
             }
         }
 
@@ -5827,6 +6221,52 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                     MAVlist[sysid, compid].camerapoints.RemoveAll(a =>
                         a.cam_idx * 256 + a.img_idx == camerapt.cam_idx * 256 + camerapt.img_idx);
                     MAVlist[sysid, compid].camerapoints.Add(camerapt);
+                }
+            }
+            else if (buffer.msgid == (ushort) MAVLINK_MSG_ID.CAMERA_IMAGE_CAPTURED)
+            {
+                // MAVLink cameras (e.g. component 100) report shots with this instead of CAMERA_FEEDBACK.
+                // Convert to a feedback record so the map / history can treat both the same.
+                var captured = buffer.ToStructure<mavlink_camera_image_captured_t>();
+
+                float roll = 0, pitch = 0, yaw = 0;
+                var q = captured.q;
+                if (q != null && q.Length == 4 && !q.Any(float.IsNaN))
+                {
+                    double w = q[0], x = q[1], y = q[2], z = q[3];
+                    roll = (float) (Math.Atan2(2 * (w * x + y * z), 1 - 2 * (x * x + y * y)) * 180 / Math.PI);
+                    pitch = (float) (Math.Asin(Math.Max(-1, Math.Min(1, 2 * (w * y - z * x)))) * 180 / Math.PI);
+                    yaw = (float) (Math.Atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z)) * 180 / Math.PI);
+                    if (yaw < 0)
+                        yaw += 360;
+                }
+
+                var camerapt = new mavlink_camera_feedback_t
+                {
+                    // boot time, to match what CAMERA_FEEDBACK reports
+                    time_usec = (ulong) captured.time_boot_ms * 1000UL,
+                    target_system = 0,
+                    cam_idx = captured.camera_id,
+                    img_idx = (ushort) captured.image_index,
+                    lat = captured.lat,
+                    lng = captured.lon,
+                    alt_msl = captured.alt / 1000f,
+                    alt_rel = captured.relative_alt / 1000f,
+                    roll = roll,
+                    pitch = pitch,
+                    yaw = yaw,
+                    flags = (byte) CAMERA_FEEDBACK_FLAGS.CAMERA_FEEDBACK_PHOTO
+                };
+
+                // capture_result 0 = failed
+                if (captured.capture_result != 0)
+                {
+                    var points = MAVlist[sysid, compid].camerapoints;
+                    if (points.Count == 0 || points.Last().time_usec != camerapt.time_usec)
+                    {
+                        points.RemoveAll(a => a.cam_idx * 256 + a.img_idx == camerapt.cam_idx * 256 + camerapt.img_idx);
+                        points.Add(camerapt);
+                    }
                 }
             }
             else if (buffer.msgid == (byte) MAVLINK_MSG_ID.FENCE_POINT)
@@ -6053,7 +6493,16 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
             return new FileStream(await GetLog(MAV.sysid, MAV.compid, no), FileMode.Open, FileAccess.ReadWrite);
         }
 
-        public async Task<string> GetLog(uint sysid, byte compid, ushort no)
+        public Task<string> GetLog(uint sysid, byte compid, ushort no)
+        {
+            return GetLog(sysid, compid, no, CancellationToken.None);
+        }
+
+        /// <summary>
+        /// Downloads a log into a temporary file and returns its name. Canceling stops the vehicle sending it
+        /// (LOG_REQUEST_END), deletes what came and throws OperationCanceledException.
+        /// </summary>
+        public async Task<string> GetLog(uint sysid, byte compid, ushort no, CancellationToken cancel)
         {
             var filename = Path.GetTempFileName();
             using (FileStream ms = new FileStream(filename, FileMode.Create, FileAccess.ReadWrite))
@@ -6080,6 +6529,27 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                 };
                 OnPacketReceived += handler;
 
+                void StopIfCanceled()
+                {
+                    if (!cancel.IsCancellationRequested)
+                        return;
+
+                    generatePacket(MAVLINK_MSG_ID.LOG_REQUEST_END, new mavlink_log_request_end_t((byte) sysid, compid),
+                        sysid, compid);
+                    giveComport = false;
+                    OnPacketReceived -= handler;
+                    ms.Dispose();
+                    try
+                    {
+                        File.Delete(filename);
+                    }
+                    catch
+                    {
+                    }
+
+                    cancel.ThrowIfCancellationRequested();
+                }
+
                 _OnPacketReceived.GetInvocationList().ForEach(a => log.Info(a.GetMethodInfo().ToJSON()));
                 
 
@@ -6101,6 +6571,8 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
 
                 while (true)
                 {
+                    StopIfCanceled();
+
                     if (!(start.AddMilliseconds(3000) > DateTime.Now))
                     {
                         if (retrys > 0)
@@ -6183,6 +6655,8 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
 
                 while (true && ((BaseStream != null && BaseStream.IsOpen) || logreadmode))
                 {
+                    StopIfCanceled();
+
                     if (totallength == ms.Length && set.Count >= ((totallength) / 90 + 1))
                     {
                         giveComport = false;
@@ -6807,7 +7281,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                             MAVlist[sysid, compid].cs.firmware = Firmwares.ArduPlane;
                             break;
 
-                        case MAV_TYPE n when (n >= MAV_TYPE.VTOL_DUOROTOR && n <= MAV_TYPE.VTOL_RESERVED5):
+                        case MAV_TYPE n when (n >= MAV_TYPE.VTOL_TAILSITTER_DUOROTOR && n <= MAV_TYPE.VTOL_RESERVED5):
                             MAVlist[sysid, compid].cs.firmware = Firmwares.ArduPlane;
                             break;
 

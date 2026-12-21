@@ -616,4 +616,44 @@ Mission Planner将会在30秒内寻找控制板。</value>
   <data name="FirmwareSelectionBoardId" xml:space="preserve"><value>板卡 ID</value></data>
   <data name="FirmwareSelectionBootloaderId" xml:space="preserve"><value>引导程序 ID</value></data>
   <data name="FirmwareSelectionPickFile" xml:space="preserve"><value>请选择要下载并上传的文件（.apj）</value></data>
+  <data name="CotBaud" xml:space="preserve"><value>波特率</value></data>
+  <data name="BatteryCapacityAsDecimal" xml:space="preserve"><value>“{0}”会被读作 {1} mAh。此处英文句点和逗号均表示小数点。确认使用此值吗？</value></data>
+  <data name="VerifyHeightTitle" xml:space="preserve"><value>核查航点高度</value></data>
+  <data name="VerifyHeightTickRows" xml:space="preserve"><value>勾选要核查的航点，或勾选列标题中的复选框以全选。</value></data>
+  <data name="VerifyHeightBadDefaultAlt" xml:space="preserve"><value>默认高度须为非零整数，单位与高度列一致。</value></data>
+  <data name="VerifyHeightUpdated" xml:space="preserve"><value>已更新 {0} 行。</value></data>
+  <data name="VerifyHeightNoTerrain" xml:space="preserve"><value>已跳过 {0} 行，地形数据正在后台下载，请稍后重试。</value></data>
+  <data name="VerifyHeightNoAltitude" xml:space="preserve"><value>已跳过 {0} 行，指令中缺少位置或高度。</value></data>
+  <data name="VerifyHeightNoHome" xml:space="preserve"><value>请先设置起飞点。相对高度以起飞点高度为基准。</value></data>
+  <data name="CotStarting" xml:space="preserve"><value>正在启动…</value></data>
+  <data name="CotNotSending" xml:space="preserve"><value>未发送</value></data>
+  <data name="CotSentSoFar" xml:space="preserve"><value>{0}，已发送 {1} 条消息</value></data>
+  <data name="CotSendFailed" xml:space="preserve"><value>发送失败：{0}</value></data>
+  <data name="CotCouldNotStart" xml:space="preserve"><value>无法启动：{0}</value></data>
+  <data name="CotStopped" xml:space="preserve"><value>已停止</value></data>
+  <data name="CotSendingUdp" xml:space="preserve"><value>正在通过 UDP 向 {0} 发送</value></data>
+  <data name="CotSendingMulticast" xml:space="preserve"><value>正在通过 {1} 向 {0} 发送</value></data>
+  <data name="CotSendingTcp" xml:space="preserve"><value>已通过 TCP 连接到 {0}</value></data>
+  <data name="CotReconnecting" xml:space="preserve"><value>未连接到 {0}，正在重试：{1}</value></data>
+  <data name="CotNoAnswer" xml:space="preserve"><value>{0} 未响应</value></data>
+  <data name="CotNoIPv4Address" xml:space="preserve"><value>未找到 {0} 的 IPv4 地址</value></data>
+  <data name="CotWaitingForClient" xml:space="preserve"><value>正在 TCP 端口 {0} 等待客户端连接</value></data>
+  <data name="CotSendingToClients" xml:space="preserve"><value>正在通过 TCP 端口 {1} 向 {0} 个客户端发送：{2}</value></data>
+  <data name="CotSendingSerial" xml:space="preserve"><value>正在向 {0} 发送，波特率为 {1}</value></data>
+  <data name="CotPortInUse" xml:space="preserve"><value>端口 {0} 正被其他程序占用</value></data>
+  <data name="CotNoAdapter" xml:space="preserve"><value>没有可用的网络适配器</value></data>
+  <data name="CotModeTakMulticast" xml:space="preserve"><value>TAK 组播</value></data>
+  <data name="CotModeUdpClient" xml:space="preserve"><value>UDP 客户端</value></data>
+  <data name="CotModeTcpClient" xml:space="preserve"><value>TCP 客户端</value></data>
+  <data name="CotModeTcpHost" xml:space="preserve"><value>TCP 服务端</value></data>
+  <data name="CotAllAdapters" xml:space="preserve"><value>所有适配器</value></data>
+  <data name="CotThisPcOnly" xml:space="preserve"><value>仅本机</value></data>
+  <data name="CotHost" xml:space="preserve"><value>主机</value></data>
+  <data name="CotGroup" xml:space="preserve"><value>组播组</value></data>
+  <data name="CotAdapter" xml:space="preserve"><value>适配器</value></data>
+  <data name="CotListenOn" xml:space="preserve"><value>监听地址</value></data>
+  <data name="CotEnterHost" xml:space="preserve"><value>请输入接收方地址。</value></data>
+  <data name="CotEnterPort" xml:space="preserve"><value>请输入 1 到 65535 之间的端口号。</value></data>
+  <data name="CotEnterGroup" xml:space="preserve"><value>请输入 224.0.0.0 至 239.255.255.255 范围内的组播地址。</value></data>
+  <data name="ekf_accel_error" xml:space="preserve"><value>EKF 加速度计错误</value></data>
 </root>

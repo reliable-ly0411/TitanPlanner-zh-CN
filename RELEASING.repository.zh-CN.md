@@ -96,6 +96,6 @@ Titan 正文中的 Mission Planner 部分原样保留。若另有独立采用的
 
 ## 5. 发布前后核对
 
-1. 核对相应分支的 [发布工作流](.github/workflows/promote-release.yml)、[原包清单](scripts/ci/release_artifacts.py) 和 [上游说明来源](docs/releases/upstream-sync.md)。[稳定线脚本](scripts/ci/publish.py) 与开发预发布脚本会自动加入前言和默认标题，再拼入说明文件。对照最终成稿去重，逐条核实版本和验证结论。
-2. 只提升同一构建、同一源码的已验原包。开发预发布按 `ZIP摘要:MSI摘要` 提交验收值。当前稳定线脚本也设置 `--prerelease`，不可把脚本生成的测试版写成正式版。按实核对渠道和默认标题，模板不改变脚本行为。
+1. 核对相应分支的 [发布工作流](.github/workflows/promote-release.yml)、[原包清单](scripts/ci/release_artifacts.py) 和 [上游说明来源](docs/releases/upstream-sync.md)。稳定线与两条开发线共用[标题和正文生成脚本](scripts/ci/publish.py)。脚本从已验提交的说明文件提取本版变化和完整上游正文，补入构建信息、安装说明和校验值。核对实际附件和验证结论，避免重复写入。
+2. 只提升同一构建、同一源码的已验原包。开发预发布按 `ZIP摘要:MSI摘要` 提交验收值。当前三条线的脚本都设置 `--prerelease` 和 `--latest=false`。核对渠道和标题中的北京时间。只有本次新建的发行可按首次公开时间校准标题，已有标签重试时只读核验。
 3. 在获准的发布流程内核对最终标题、公开时间、标签指向、预发布及 Latest 状态，重新下载四个附件，比对大小、摘要和来源。保留旧版本，不覆盖已公开的制品。

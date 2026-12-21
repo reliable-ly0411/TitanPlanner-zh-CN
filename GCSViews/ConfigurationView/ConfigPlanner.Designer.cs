@@ -129,7 +129,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             this.CMB_configprofile = new System.Windows.Forms.ComboBox();
             this.TXT_newconfigname = new System.Windows.Forms.TextBox();
             this.BUT_saveconfig = new MissionPlanner.Controls.MyButton();
-            this.CHK_rtsresetesp32 = new System.Windows.Forms.CheckBox();
             this.CHK_speechadsb = new System.Windows.Forms.CheckBox();
             this.CHK_autoconnectusb = new System.Windows.Forms.CheckBox();
             this.label14 = new System.Windows.Forms.Label();
@@ -913,7 +912,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             //
             this.label_configprofile.AutoSize = true;
             this.label_configprofile.Name = "label_configprofile";
-            this.label_configprofile.Text = UiText.Translate("Configuration");
+            this.label_configprofile.Text = UiText.Translate("Profile");
             //
             // CMB_configprofile
             //
@@ -933,18 +932,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             //
             this.BUT_saveconfig.Name = "BUT_saveconfig";
             this.BUT_saveconfig.Size = new System.Drawing.Size(75, 23);
-            this.BUT_saveconfig.Text = UiText.Translate("Save As");
+            this.BUT_saveconfig.Text = UiText.Translate("Save");
             this.BUT_saveconfig.TextColorNotEnabled = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(87)))), ((int)(((byte)(4)))));
             this.BUT_saveconfig.UseVisualStyleBackColor = true;
             this.BUT_saveconfig.Click += new System.EventHandler(this.BUT_saveconfig_Click);
             //
-            // CHK_rtsresetesp32
-            // 
-            resources.ApplyResources(this.CHK_rtsresetesp32, "CHK_rtsresetesp32");
-            this.CHK_rtsresetesp32.Name = "CHK_rtsresetesp32";
-            this.CHK_rtsresetesp32.UseVisualStyleBackColor = true;
-            this.CHK_rtsresetesp32.CheckedChanged += new System.EventHandler(this.CHK_rtsresetesp32_CheckedChanged);
-            // 
             // CHK_speechadsb
             // 
             resources.ApplyResources(this.CHK_speechadsb, "CHK_speechadsb");
@@ -972,7 +964,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             this.Controls.Add(this.label14);
             this.Controls.Add(this.CHK_autoconnectusb);
             this.Controls.Add(this.CHK_speechadsb);
-            this.Controls.Add(this.CHK_rtsresetesp32);
             this.Controls.Add(this.label10);
             this.Controls.Add(this.cmb_secondarydisplaystyle);
             this.Controls.Add(this.label9);
@@ -1177,7 +1168,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private System.Windows.Forms.ComboBox CMB_configprofile;
         private System.Windows.Forms.TextBox TXT_newconfigname;
         private Controls.MyButton BUT_saveconfig;
-        private System.Windows.Forms.CheckBox CHK_rtsresetesp32;
         private System.Windows.Forms.CheckBox CHK_speechadsb;
         private System.Windows.Forms.CheckBox CHK_autoconnectusb;
         private System.Windows.Forms.Label label14;

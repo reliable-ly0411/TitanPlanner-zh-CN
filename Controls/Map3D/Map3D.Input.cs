@@ -87,7 +87,7 @@ namespace MissionPlanner.Controls
 
             Cursor = hovered ? Cursors.Hand : Cursors.Default;
             if (hovered)
-                _settingsToolTip.Show("3D map settings", this, 8, 8 + SettingsButton.Size + 4);
+                _settingsToolTip.Show(UiText.Translate("3D map settings"), this, 8, 8 + SettingsButton.Size + 4);
             else
                 _settingsToolTip.Hide(this);
             MarkActive();

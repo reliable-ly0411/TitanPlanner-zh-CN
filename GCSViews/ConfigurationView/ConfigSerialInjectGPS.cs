@@ -38,6 +38,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         static nmea nmea = new nmea();
 
+        private string activeSeptentrioPort = Utilities.Septentrio.DefaultPorts;
+
         static DroneCAN.DroneCAN can = new DroneCAN.DroneCAN();
         // background thread
         private static System.Threading.Thread t12;
@@ -86,6 +88,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             status_line3 = null;
 
+            ComboBoxCaptions.LocalizePortList(CMB_serialport);
             CMB_serialport.Items.AddRange(SerialPort.GetPortNames());
             CMB_serialport.Items.Add("UDP Host");
             CMB_serialport.Items.Add("UDP Client");
@@ -587,7 +590,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             try
             {
-                await Utilities.Septentrio.ConfigureBaseReceiver(comPort);
+                activeSeptentrioPort = await Utilities.Septentrio.ConfigureBaseReceiver(comPort);
                 await UpdateSeptentrioBasePosition();
                 await UpdateSeptentrioRTCMSettings();
 
@@ -636,6 +639,13 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         {
                             this.lbl_status1.Text = line1;
                             this.lbl_status2.Text = line2;
+                            if (CultureInfo.CurrentUICulture.Name == "zh-CN")
+                            {
+                                // The padded live rates can extend into the next caption.
+                                int gap = label4.Font.Height / 2;
+                                label4.Left = lbl_status1.Right + gap;
+                                lbl_status2.Left = label4.Right + gap;
+                            }
                             this.lbl_status3.Text = line3;
                             this.labelmsgseen.Text = line4;
                         }
@@ -1204,7 +1214,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
 
             updateLabel(String.Format("{0,10} bps", bps),
-                String.Format("{0,10} bps sent", bpsusefull), status_line3,
+                String.Format(UiText.Translate("{0,10} bps sent"), bpsusefull), status_line3,
                 sb.ToString());
             bps = 0;
             bpsusefull = 0;
@@ -1330,7 +1340,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             foreach (var pointLatLngAlt in baseposList)
             {
-                dg_basepos.Rows.Add(pointLatLngAlt.Lat.ToInvariantString(), pointLatLngAlt.Lng.ToInvariantString(), pointLatLngAlt.Alt.ToInvariantString(), pointLatLngAlt.Tag, "Use", "Delete");
+                dg_basepos.Rows.Add(pointLatLngAlt.Lat.ToInvariantString(), pointLatLngAlt.Lng.ToInvariantString(), pointLatLngAlt.Alt.ToInvariantString(), pointLatLngAlt.Tag, Use.Text, Delete.Text);
             }
 
             saveBasePosList();
@@ -1454,8 +1464,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void dg_basepos_DefaultValuesNeeded(object sender, DataGridViewRowEventArgs e)
         {
-            e.Row.Cells[Use.Index].Value = "Use";
-            e.Row.Cells[Delete.Index].Value = "Delete";
+            e.Row.Cells[Use.Index].Value = Use.Text;
+            e.Row.Cells[Delete.Index].Value = Delete.Text;
         }
 
         private void labelmsgseen_Click(object sender, EventArgs e)
@@ -1575,7 +1585,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         /// <exception cref="FormatException" />
         /// <exception cref="InvalidOperationException" />
         private async Task UpdateSeptentrioRTCMSettings()
-        {
+        { 
             Utilities.Septentrio.RTCMSignals signals = Utilities.Septentrio.RTCMSignals.None;
             Utilities.Septentrio.RTCMLevel level;
             float rtcmInterval;
@@ -1589,21 +1599,23 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             if (chk_septentriobeidou.Checked)
                 signals |= Utilities.Septentrio.RTCMSignals.Beidou;
 
-            switch (cmb_septentriortcmamount.Text)
+            // Use the same Lite, Basic, Full order as the designer and saved setting, not translated captions.
+            switch (cmb_septentriortcmamount.SelectedIndex)
             {
-                case "Lite":
+                case 0:
                     level = Utilities.Septentrio.RTCMLevel.Lite;
                     break;
-                case "Basic":
+                case 1:
                 default:
                     level = Utilities.Septentrio.RTCMLevel.Basic;
                     break;
-                case "Full":
+                case 2:
                     level = Utilities.Septentrio.RTCMLevel.Full;
                     break;
             }
 
-            await Utilities.Septentrio.SetEnabledRTCM(comPort, level, signals);
+            string targetPorts = string.IsNullOrWhiteSpace(activeSeptentrioPort) ? Utilities.Septentrio.DefaultPorts : activeSeptentrioPort;
+            await Utilities.Septentrio.SetEnabledRTCM(comPort, level, signals, targetPorts);
 
             Settings.Instance["SerialInjectGPS_SeptentrioGPS"] = chk_septentriogps.Checked.ToString();
             Settings.Instance["SerialInjectGPS_SeptentrioGLONASS"] = chk_septentrioglonass.Checked.ToString();
@@ -1638,12 +1650,14 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch (FormatException ex) {
                 log.Error(ex.Message);
-                CustomMessageBox.Show(ex.Message);
+                CustomMessageBox.Show(ex.Message == "The RTCM interval isn't a valid number"
+                    ? UiText.Translate("The RTCM interval isn't a valid number") : ex.Message);
             }
             catch (InvalidOperationException ex)
             {
                 this.LogError(ex.Message);
-                CustomMessageBox.Show(ex.Message);
+                CustomMessageBox.Show(ex.Message == "The RTCM interval should be between 0,1 and 600"
+                    ? UiText.Translate("The RTCM interval should be between 0,1 and 600") : ex.Message);
             }
         }
 

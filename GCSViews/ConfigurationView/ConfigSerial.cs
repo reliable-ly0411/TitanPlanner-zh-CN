@@ -29,6 +29,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         public ConfigSerial()
         {
             InitializeComponent();
+            if (string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase))
+                myLabel2.Text = "波特率";
         }
 
         //This is a long function, but I did not extract methods that are used once only
@@ -87,7 +89,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                 prd.doWorkArgs.CancelRequestChanged += (o, args) =>
                 {
-                    prd.doWorkArgs.ErrorMessage = "User Cancel";
+                    prd.doWorkArgs.ErrorMessage = UiText.Translate("User Cancel");
                     cancel.Cancel();
                     _mavftp.kCmdResetSessions();
                 };
@@ -204,7 +206,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     }
                     if (ctsValue == 2)
                     {
-                        uartName = uartName + " (RTS/CTS Auto)";
+                        uartName = uartName + UiText.Translate(" (RTS/CTS Auto)");
                     }
                 }
                 //Port Name Label
@@ -259,9 +261,21 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                 //Protocol setting combobox
                 string protParamName = portName + "_PROTOCOL";
-                var protOptions = ParameterMetaDataRepository.GetParameterOptionsInt(protParamName, MainV2.comPort.MAV.cs.firmware.ToString());
+                var firmware = MainV2.comPort.MAV.cs.firmware;
+                var protOptions = ParameterMetaDataRepository.GetParameterOptionsInt(protParamName, firmware.ToString());
                 if (protOptions.Count > 0)
                 {
+                    if ((firmware == Firmwares.ArduCopter2 || firmware == Firmwares.ArduPlane) &&
+                        string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase))
+                    {
+                        protOptions = protOptions.Select(option =>
+                        {
+                            var key = "SERIAL_PROTOCOL " + option.Key.ToString(CultureInfo.InvariantCulture) + ":" + option.Value;
+                            var caption = UiText.Translate(key);
+                            return caption == key ? option : new KeyValuePair<int, string>(option.Key, caption);
+                        }).ToList();
+                    }
+
                     ComboBox cmb = new ComboBox()
                     {
                         Dock = DockStyle.Fill,
@@ -416,7 +430,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                             setLabelOptions(portName + "_OPTIONS", optLabel);
                     });
                 }
-                noteLabel.Text = portName + " : " + rule.comment;
+                noteLabel.Text = portName + " : " + (rule.comment == null ? "" : UiText.Translate(rule.comment));
             }
             else
             {
@@ -441,7 +455,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             if (mavlinkPorts >= 4)
             {
-                noteLabel.Text = noteLabel.Text + UiText.Translate("\r\nWarning: Maximum number of Mavlink ports are 5 including the USB port!");
+                noteLabel.Text = noteLabel.Text + UiText.Translate("\r\nWarning: at most 5 Mavlink ports including USB (8 on 4.6+ boards with more than 1MB flash)!");
             }
        }
 

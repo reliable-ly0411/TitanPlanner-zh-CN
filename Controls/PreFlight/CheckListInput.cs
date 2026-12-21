@@ -1,6 +1,7 @@
 ﻿using MissionPlanner.Utilities;
 using System;
 using System.Drawing;
+using System.Globalization;
 using System.Windows.Forms;
 
 namespace MissionPlanner.Controls.PreFlight
@@ -10,6 +11,10 @@ namespace MissionPlanner.Controls.PreFlight
         public event EventHandler ReloadList;
 
         CheckListControl _parent;
+        private ToolTip conditionTooltip;
+        private ToolTip colorTooltip;
+        private ToolTip sourceTooltip;
+        private ToolTip stockDescriptionTooltip;
 
         public CheckListInput(CheckListControl parent)
         {
@@ -27,10 +32,13 @@ namespace MissionPlanner.Controls.PreFlight
             CheckListItem.defaultsrc = MainV2.comPort.MAV.cs;
             item.SetField(item.Name);
 
+            SetupConditionPresentation();
             CMB_condition.DataSource = Enum.GetNames(typeof(CheckListItem.Conditional));
 
+            SetupSourcePresentation();
             CMB_Source.DataSource = item.GetOptions();
 
+            SetupColorPresentation();
             CMB_colour1.DataSource = Enum.GetNames(typeof(KnownColor));
             CMB_colour2.DataSource = Enum.GetNames(typeof(KnownColor));
 
@@ -41,13 +49,180 @@ namespace MissionPlanner.Controls.PreFlight
 
         public void updateDisplay()
         {
-            CMB_condition.Text = CheckListItem.ConditionType.ToString();
-            CMB_Source.Text = CheckListItem.Name;
+            CMB_condition.SelectedItem = CheckListItem.ConditionType.ToString();
+            CMB_Source.SelectedItem = CheckListItem.Name;
             NUM_trigger.Value = (decimal)CheckListItem.TriggerValue;
             TXT_text.Text = CheckListItem.Text;
             TXT_desc.Text = CheckListItem.Description;
+            UpdateStockDescriptionHint();
             CMB_colour1.SelectedItem = CheckListItem.TrueColor;
             CMB_colour2.SelectedItem = CheckListItem.FalseColor;
+        }
+
+        private void SetupConditionPresentation()
+        {
+            if (!string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.Ordinal))
+                return;
+
+            conditionTooltip = new ToolTip();
+            CMB_condition.Format += (sender, args) =>
+            {
+                var token = args.ListItem as string;
+                switch (token)
+                {
+                    case "NONE": args.Value = token + " · 不比较"; break;
+                    case "LT": args.Value = token + " · 小于"; break;
+                    case "LTEQ": args.Value = token + " · 小于或等于"; break;
+                    case "EQ": args.Value = token + " · 等于"; break;
+                    case "GT": args.Value = token + " · 大于"; break;
+                    case "GTEQ": args.Value = token + " · 大于或等于"; break;
+                    case "NEQ": args.Value = token + " · 不等于"; break;
+                }
+            };
+            CMB_condition.DropDown += (sender, args) => UpdateConditionDropDownWidth();
+            CMB_condition.MouseEnter += (sender, args) => UpdateConditionTooltip();
+            Disposed += (sender, args) => conditionTooltip.Dispose();
+        }
+
+        private void UpdateConditionDropDownWidth()
+        {
+            var combo = CMB_condition;
+            int width = combo.Width;
+            foreach (var item in combo.Items)
+                width = Math.Max(width, TextRenderer.MeasureText(combo.GetItemText(item), combo.Font).Width
+                    + SystemInformation.VerticalScrollBarWidth);
+            combo.DropDownWidth = Math.Max(combo.Width, Math.Min(width, Screen.FromControl(combo).WorkingArea.Width));
+        }
+
+        private void UpdateConditionTooltip()
+        {
+            if (conditionTooltip != null)
+                conditionTooltip.SetToolTip(CMB_condition, CMB_condition.GetItemText(CMB_condition.SelectedItem));
+        }
+
+        private void SetupSourcePresentation()
+        {
+            if (!string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.Ordinal))
+                return;
+
+            sourceTooltip = new ToolTip();
+            CMB_Source.Format += (sender, args) =>
+            {
+                if (args.ListItem is string key)
+                    args.Value = PresentSource(key);
+            };
+            CMB_Source.DropDown += (sender, args) => UpdateSourceDropDownWidth();
+            CMB_Source.MouseEnter += (sender, args) => UpdateSourceTooltip();
+            Disposed += (sender, args) => sourceTooltip.Dispose();
+        }
+
+        private static string PresentSource(string key)
+        {
+            // PARAM and fields without a reviewed caption are shown by their original key.
+            string caption = TelemetryFieldPresentation.SourceFieldLabel(key);
+            if (!caption.StartsWith(key + " (", StringComparison.Ordinal))
+                return key;
+            foreach (char ch in caption)
+                if (ch >= '\u4e00' && ch <= '\u9fff')
+                    return caption;
+
+            return key;
+        }
+
+        private void UpdateSourceDropDownWidth()
+        {
+            var combo = CMB_Source;
+            int width = combo.Width;
+            foreach (var item in combo.Items)
+                width = Math.Max(width, TextRenderer.MeasureText(combo.GetItemText(item), combo.Font).Width
+                    + SystemInformation.VerticalScrollBarWidth);
+            combo.DropDownWidth = Math.Max(combo.Width, Math.Min(width, Screen.FromControl(combo).WorkingArea.Width));
+        }
+
+        private void UpdateSourceTooltip()
+        {
+            if (sourceTooltip != null)
+                sourceTooltip.SetToolTip(CMB_Source, CMB_Source.GetItemText(CMB_Source.SelectedItem));
+        }
+
+        private void SetupColorPresentation()
+        {
+            if (!string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.Ordinal))
+                return;
+
+            colorTooltip = new ToolTip();
+            Disposed += (sender, args) => colorTooltip.Dispose();
+            foreach (var combo in new[] { CMB_colour1, CMB_colour2 })
+            {
+                combo.DrawMode = DrawMode.OwnerDrawFixed;
+                combo.Format += (sender, args) =>
+                {
+                    if (args.ListItem is string token)
+                        args.Value = PresentColor(token);
+                };
+                combo.DrawItem += DrawColorItem;
+                combo.DropDown += (sender, args) => UpdateColorDropDownWidth(combo);
+                combo.MouseEnter += (sender, args) => UpdateColorTooltip(combo);
+            }
+        }
+
+        private static string PresentColor(string token)
+        {
+            var resource = "HUD color: " + token;
+            var caption = UiText.Translate(resource);
+            return caption == resource ? token : caption;
+        }
+
+        private static int ColorSwatchWidth(ComboBox combo)
+        {
+            return Math.Max(10, combo.Font.Height - 2);
+        }
+
+        private static void DrawColorItem(object sender, DrawItemEventArgs args)
+        {
+            if (args.Index < 0)
+                return;
+
+            var combo = (ComboBox)sender;
+            var item = combo.Items[args.Index];
+            var color = Color.FromName((string)item);
+            int size = Math.Min(ColorSwatchWidth(combo), Math.Max(1, args.Bounds.Height - 4));
+            var swatch = new Rectangle(args.Bounds.Left + 3, args.Bounds.Top + (args.Bounds.Height - size) / 2, size, size);
+            args.DrawBackground();
+            if (color.A != 0)
+            {
+                using (var brush = new SolidBrush(color))
+                    args.Graphics.FillRectangle(brush, swatch);
+            }
+            using (var pen = new Pen(args.ForeColor))
+            {
+                args.Graphics.DrawRectangle(pen, swatch);
+                if (color.A == 0)
+                    args.Graphics.DrawLine(pen, swatch.Left, swatch.Bottom, swatch.Right, swatch.Top);
+            }
+
+            int textLeft = swatch.Right + 5;
+            var body = Rectangle.FromLTRB(textLeft, args.Bounds.Top, args.Bounds.Right, args.Bounds.Bottom);
+            if (body.Width > 0)
+                TextRenderer.DrawText(args.Graphics, combo.GetItemText(item), combo.Font, body, args.ForeColor,
+                    TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix |
+                    TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
+            args.DrawFocusRectangle();
+        }
+
+        private static void UpdateColorDropDownWidth(ComboBox combo)
+        {
+            int width = combo.Width;
+            foreach (var item in combo.Items)
+                width = Math.Max(width, TextRenderer.MeasureText(combo.GetItemText(item), combo.Font).Width
+                    + ColorSwatchWidth(combo) + 8 + SystemInformation.VerticalScrollBarWidth);
+            combo.DropDownWidth = Math.Max(combo.Width, Math.Min(width, Screen.FromControl(combo).WorkingArea.Width));
+        }
+
+        private void UpdateColorTooltip(ComboBox combo)
+        {
+            if (colorTooltip != null)
+                colorTooltip.SetToolTip(combo, combo.GetItemText(combo.SelectedItem));
         }
 
         CheckListItem _checklistitem;
@@ -202,15 +377,17 @@ namespace MissionPlanner.Controls.PreFlight
 
         private void CMB_Source_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (CheckListItem != null)
-                CheckListItem.SetField(CMB_Source.Text);
+            UpdateSourceTooltip();
+            if (CheckListItem != null && CMB_Source.SelectedItem is string source)
+                CheckListItem.SetField(source);
         }
 
         private void CMB_condition_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (CheckListItem != null)
-                CheckListItem.ConditionType =
-                    (CheckListItem.Conditional)Enum.Parse(typeof(CheckListItem.Conditional), CMB_condition.Text);
+            UpdateConditionTooltip();
+            CheckListItem.Conditional condition;
+            if (CheckListItem != null && Enum.TryParse(CMB_condition.SelectedItem as string, out condition))
+                CheckListItem.ConditionType = condition;
         }
 
         private void NUM_warning_ValueChanged(object sender, EventArgs e)
@@ -270,20 +447,42 @@ namespace MissionPlanner.Controls.PreFlight
             }
         }
 
+        private void UpdateStockDescriptionHint()
+        {
+            string translated = _parent.GetChecklistDescription(CheckListItem);
+            if (translated != CheckListItem.Description)
+            {
+                if (stockDescriptionTooltip == null)
+                {
+                    stockDescriptionTooltip = new ToolTip();
+                    Disposed += (sender, args) => stockDescriptionTooltip.Dispose();
+                }
+                stockDescriptionTooltip.SetToolTip(TXT_desc, translated);
+            }
+            else
+                stockDescriptionTooltip?.SetToolTip(TXT_desc, null);
+        }
+
         private void TXT_desc_TextChanged(object sender, EventArgs e)
         {
-            if (CheckListItem != null)
-                CheckListItem.Description = TXT_desc.Text;
+            if (CheckListItem == null)
+                return;
+            if (!string.Equals(CheckListItem.Description ?? "", TXT_desc.Text, StringComparison.Ordinal))
+                _parent.RemoveStockDescription(CheckListItem);
+            CheckListItem.Description = TXT_desc.Text;
+            UpdateStockDescriptionHint();
         }
 
         private void CMB_colour1_SelectedIndexChanged(object sender, EventArgs e)
         {
+            UpdateColorTooltip(CMB_colour1);
             if (CheckListItem != null)
                 CheckListItem.TrueColor = CMB_colour1.SelectedValue.ToString();
         }
 
         private void CMB_colour2_SelectedIndexChanged(object sender, EventArgs e)
         {
+            UpdateColorTooltip(CMB_colour2);
             if (CheckListItem != null)
                 CheckListItem.FalseColor = CMB_colour2.SelectedValue.ToString();
         }

@@ -13,6 +13,21 @@
 
 新版修正“姿态”“无遥控接收机”等语境译法，设置页按可用宽度分为一至三列，文字控件按内容调整大小。MAVLink 参数、枚举、协议字段、数值格式保留原值。
 
+在「中文(简体)2」下，打开「地面站设置 → 键盘快捷键」可对照中英文说明。在「地面站设置 → 语音合成」中，可按名称和语言区域区分已安装的 Windows 中文音色。开启语音后，可在空闲时点「试听」。
+
+增强简中里，通过「初始设置 → 可选硬件 → DroneCAN/UAVCAN」选择连接方式。按 `Ctrl+F`，在「输出与链路 → MAVLink 镜像」里查看类型、方向和输出日志。中文名称仅用于显示，协议字段、端口和已保存的连接设置保持原值。
+
+增强简中下，PX4 参数表可以按中文名称搜索。悬停可区分固件说明、文档参考和键名释义。回放 TLog 时，消息列表保留原文，语音沿用原有等级和播报设置。
+
+| 想了解 | 说明 |
+| --- | --- |
+| 参数说明、中文搜索与版本覆盖 | [参数说明](docs/parameter-descriptions.zh-CN.md) |
+| 消息、离线回放和语音 | [消息显示](docs/firmware-message-display.zh-CN.md) · [语音播报](docs/firmware-speech.zh-CN.md) |
+| 窗口图标、启动图及 Windows 快捷方式 | [外观设置](docs/desktop-appearance.zh-CN.md) |
+| 规划页 `Ctrl+M`、二维和三维只读预览 | [本地计划预览](docs/local-plan-preview.zh-CN.md) |
+| 仿真地点预设 | [地点与坐标来源](docs/sitl-location-presets.zh-CN.md) |
+| 离线地形 | [独立中国区 30 米高程包](data/terrain/README.zh-CN.md) |
+
 ## 获取和更新
 
 本仓库 [Releases](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases) 提供 Windows 安装版和便携版。优先核对具体发布的源码提交、附件与已知限制；历史发布可能同时存在正式/预发布标记，不能仅凭 Latest 标记认定已完成实机验收。
@@ -45,6 +60,8 @@ VS Code 的简体中文包为 `MS-CEINTL.vscode-language-pack-zh-hans`，C# 扩�
 
 ## 历史同步记录
 
+当前基线为 [TitanPlanner 1.3.9846.2148](https://github.com/Titan-Dynamics/TitanPlanner/commit/77adcfd54ff309d42f6acf8c66ccc6d20751811f)。本仓 Windows 原包与上游使用各自的版本标识。
+
 2026-11-03 同步官方 `Titan-Dynamics/TitanPlanner` 的 `master` 至 `0b3fa903e793`，保留完整历史、中文双版本、SSH.NET 2026.0.0 及独立 Windows 构建和发布检查。桌面应用与 Linux 原生绘图库随上游升级至 SkiaSharp 3.119.4；共享兼容组件保留本仓 2.88.9 修补版本。此轮包含规划页地形剖面、视频面板、3D 地图、固件选择、飞行模式即时写入、POI 读写保护与参数安全提示，并补齐新增提示的增强中文。上游已用新地形剖面替代旧高程窗口，并移除 Altitude Angel 集成。源码同步不代表已发布新安装包；发布仍须通过对应验证。
 
 ## 测试与自动化
@@ -73,7 +90,7 @@ python scripts/localization/verify_zh_hans.py
 
 动态文本只在显示位置调用 `UiText.Translate` / `UiText.Format`；保留格式占位符、链接和协议标识。原版与其他语言不会串用增强版动态译文。
 
-原版资源基线：`26d0836e3854c2166dc0cbcacbbbb9813b890b2d`。本轮不改飞控控制算法。
+原版资源的校验基线见 [original-resources.json](localization/zh-Hans/original-resources.json)。
 
 ## 维护与反馈
 

@@ -96,7 +96,7 @@ Acc：当前测定位置的精度
   <data name="chk_septentriofixedposition.Text" xml:space="preserve"><value>固定位置</value></data>
   <data name="chk_septentriofixedposition.ToolTip" xml:space="preserve"><value>手动输入基站天线的固定位置，而非让接收机自动测定。这可以提高改正数据的精度。
 </value></data>
-  <data name="label14.Text" xml:space="preserve"><value>高度 (WGS84)</value></data>
+  <data name="label14.Text" xml:space="preserve"><value>纬度 (WGS84)</value></data>
   <data name="label17.Text" xml:space="preserve"><value>经度 (WGS84)</value></data>
   <data name="label18.Text" xml:space="preserve"><value>高度 (m)</value></data>
   <data name="button_septentriosetposition.Text" xml:space="preserve"><value>设置位置</value></data>
@@ -155,8 +155,8 @@ Acc：当前测定位置的精度
   <data name="chk_sendgga.ToolTip" xml:space="preserve"><value>这取决于飞控固件版本。如支持，请保持启用，因为新版消息对数据损坏的处理更好。</value></data>
   <data name="check_sendntripv1.Text" xml:space="preserve"><value>使用 NTRIP 1.0 协议？</value></data>
   <data name="check_sendntripv1.ToolTip" xml:space="preserve"><value>某些旧版 NTRIP 服务端（例如 RTKLIB）不支持 NTRIP 2.0 协议。勾选此项以使用 1.0 协议。</value></data>
-  <data name="label3.Text" xml:space="preserve"><value>输入数据速率</value></data>
-  <data name="label4.Text" xml:space="preserve"><value>输出数据速率</value></data>
+  <data name="label3.Text" xml:space="preserve"><value>输入速率</value></data>
+  <data name="label4.Text" xml:space="preserve"><value>输出速率</value></data>
   <data name="label5.Text" xml:space="preserve"><value>RTCM 基站 </value></data>
   <data name="label6.Text" xml:space="preserve"><value>已接收消息</value></data>
   <data name="label11.Text" xml:space="preserve"><value>基站</value></data>

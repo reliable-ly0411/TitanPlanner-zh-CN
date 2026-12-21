@@ -55,6 +55,7 @@ using System.Drawing.Imaging;
 using SharpKml.Engine;
 using MissionPlanner.Controls.Waypoints;
 using MissionPlanner.Utilities.Mission;
+using MethodInvoker = System.Windows.Forms.MethodInvoker;
 
 namespace MissionPlanner.GCSViews
 {
@@ -64,8 +65,44 @@ namespace MissionPlanner.GCSViews
         public FlightPlanner()
         {
             InitializeComponent();
+            Commands.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            // Configure the column before its first data source. Items.Count caches a
+            // CurrencyManager on the template; setting members again after that can
+            // dereference the template's missing DataGridView during startup/reload.
+            Command.DisplayMember = "Value";
+            Command.ValueMember = "Key";
             Init();
+#if !LIB
+            InitializeLocalPlanPreview();
+            Commands.DpiChangedAfterParent += (sender, args) => FitCompactEnglishHeaders();
+#endif
         }
+
+#if !LIB
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            BeginInvoke((MethodInvoker)FitCompactEnglishHeaders);
+        }
+
+        private void FitCompactEnglishHeaders()
+        {
+            if (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName != "en" || Commands.IsDisposed)
+                return;
+
+            using (var graphics = Commands.CreateGraphics())
+            {
+                foreach (var column in new DataGridViewColumn[] { Delete, Grad, Angle, Dist, AZ })
+                {
+                    var style = column.HeaderCell.InheritedStyle;
+                    int textWidth = TextRenderer.MeasureText(graphics, column.HeaderText,
+                        style.Font ?? Commands.Font, Size.Empty,
+                        TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix).Width;
+                    column.MinimumWidth = Math.Max(column.MinimumWidth, textWidth + style.Padding.Horizontal + 4);
+                }
+            }
+        }
+#endif
 
 
         private void but_mincommands_Click(object sender, System.EventArgs e)
@@ -102,6 +139,9 @@ namespace MissionPlanner.GCSViews
         private Dictionary<string, double[]> cmdParamMultipliers = new Dictionary<string, double[]>();
         private GMapMarkerRect CurentRectMarker;
         private altmode currentaltmode = (altmode) Settings.Instance.GetInt32("FPaltmode", (int)altmode.Relative);
+
+        /// <summary>The altitude frame new waypoints are given (the altitude mode chosen on the PLAN screen).</summary>
+        public altmode CurrentAltMode => currentaltmode;
         private GMapMarker CurrentGMapMarker;
         public GMapMarker currentMarker;
         private GMapMarkerPOI CurrentPOIMarker;
@@ -176,6 +216,12 @@ namespace MissionPlanner.GCSViews
             // the connected vehicle's fence circle, drawn by timer1 while the vehicle will hold to it
             fenceCircleOverlay = new GMapOverlay("fencecircle");
             MainMap.Overlays.Add(fenceCircleOverlay);
+
+            // the fixed wing autoland sequences' landing boxes, handles and panel
+            InitAutoland();
+
+            // Insert Wp > Dynamic placement
+            InitDynamicPlacement();
 #endif
 
             MainMap.MapScaleInfoEnabled = false;
@@ -248,14 +294,26 @@ namespace MissionPlanner.GCSViews
 
             CMB_altmode.DisplayMember = "Value";
             CMB_altmode.ValueMember = "Key";
-            CMB_altmode.DataSource = EnumTranslator.EnumToList<altmode>();
+            CMB_altmode.DataSource = EnumTranslator.EnumToList<altmode>()
+                .Select(item => new KeyValuePair<int, string>(item.Key, UiText.Translate(item.Value))).ToList();
 
             //set default
-            CMB_altmode.SelectedItem = altmode.Relative;
+            CMB_altmode.SelectedValue = (int)altmode.Relative;
 
             cmb_missiontype.DataSource = new List<MAVLink.MAV_MISSION_TYPE>()
                 {MAVLink.MAV_MISSION_TYPE.MISSION, MAVLink.MAV_MISSION_TYPE.FENCE, MAVLink.MAV_MISSION_TYPE.RALLY};
 
+            cmb_missiontype.FormattingEnabled = true;
+            cmb_missiontype.Format += (sender, args) => args.Value = UiText.Translate(args.ListItem.ToString());
+
+            Commands.CellMouseEnter += (sender, e) =>
+            {
+                if (e.RowIndex >= 0 && e.ColumnIndex == Command.Index)
+                {
+                    var cell = Commands[Command.Index, e.RowIndex];
+                    cell.ToolTipText = MissionCommandDisplay.CommandName(cell.Value as string);
+                }
+            };
             updateCMDParams();
 
             foreach (DataGridViewColumn commandsColumn in Commands.Columns)
@@ -265,9 +323,23 @@ namespace MissionPlanner.GCSViews
             }
 
             Commands.Columns[Delete.Index].CellTemplate.Value = "X";
+            // the tick column, last on the right: a checkbox in its header ticks or clears every row
+            Check.CellTemplate.Value = false;
+            checkHeader = new CheckBoxHeaderCell();
+            checkHeader.CheckedChanged += checkHeader_CheckedChanged;
+            // the header text and tooltip live in the header cell being replaced
+            var checkHeaderText = Check.HeaderText;
+            var checkHeaderTip = Check.ToolTipText;
+            Check.HeaderCell = checkHeader;
+            Check.HeaderText = checkHeaderText;
+            Check.ToolTipText = checkHeaderTip;
+            Commands.CurrentCellDirtyStateChanged += Commands_CurrentCellDirtyStateChanged;
+            Commands.CellValueChanged += Commands_CellValueChanged;
+
             Frame.DisplayMember = "Value";
             Frame.ValueMember = "Key";
-            Frame.DataSource = EnumTranslator.EnumToList<altmode>();
+            Frame.DataSource = EnumTranslator.EnumToList<altmode>()
+                .Select(item => new KeyValuePair<int, string>(item.Key, UiText.Translate(item.Value))).ToList();
 
             updateMapType(null, null);
 
@@ -438,23 +510,6 @@ namespace MissionPlanner.GCSViews
         private void ShortcutGdi()
         {
             GMapControl.GDI = !GMapControl.GDI;
-        }
-
-        [KeyboardShortcut(Keys.Control | Keys.M, "Take the plan as the vehicle's mission here, without writing it")]
-        private void ShortcutPlanAsMission()
-        {
-            // get the command list from the datagrid
-            var commandlist = GetCommandList();
-            MainV2.comPort.MAV.wps[0] = new Locationwp().Set(MainV2.comPort.MAV.cs.PlannedHomeLocation.Lat,
-                MainV2.comPort.MAV.cs.PlannedHomeLocation.Lng, MainV2.comPort.MAV.cs.PlannedHomeLocation.Alt, 0);
-            int a = 1;
-            commandlist.ForEach(i =>
-            {
-                MAVLink.mavlink_mission_item_int_t item = i;
-                item.seq = (ushort) a;
-                MainV2.comPort.MAV.wps[a] = item;
-                a++;
-            });
         }
 
         // the write and read keys go on to the focused control too
@@ -838,6 +893,11 @@ namespace MissionPlanner.GCSViews
             {
                 return;
             }
+#if !LIB
+            // an autoland sequence's waypoints move only with the sequence
+            if (AutolandOwnsRow(selectedrow))
+                return;
+#endif
             updateUndoBuffer(true);
             setfromMap(lat, lng, alt);
         }
@@ -1102,6 +1162,310 @@ namespace MissionPlanner.GCSViews
         }
 
 
+        /// <summary>
+        /// The altitude Verify Height gives a waypoint: Default Alt above the terrain under it,
+        /// expressed in the waypoint's frame. Absolute is the terrain height plus Default Alt;
+        /// relative is that less the home altitude, which is what the vehicle measures relative
+        /// altitudes from; terrain is Default Alt alone. Terrain heights are metres; homeAlt,
+        /// defaultAlt and the result are in display units (multiplier = CurrentState.multiplieralt),
+        /// the result rounded to the nearest whole unit.
+        /// </summary>
+        internal static int VerifiedAltitude(altmode frame, double terrainAtPoint, double homeAlt,
+            int defaultAlt, float multiplier)
+        {
+            switch (frame)
+            {
+                case altmode.Absolute:
+                    return RoundAltitude(terrainAtPoint * multiplier + defaultAlt);
+                case altmode.Terrain:
+                    return defaultAlt;
+                default: // relative to home
+                    return RoundAltitude(terrainAtPoint * multiplier + defaultAlt - homeAlt);
+            }
+        }
+
+        // a cast truncates toward zero: every positive result would lose up to a whole unit of
+        // clearance, and a negative one would gain it
+        static int RoundAltitude(double alt)
+        {
+            return (int) Math.Round(alt, MidpointRounding.AwayFromZero);
+        }
+
+        /// <summary>
+        /// Whether a command's Lat, Long and Alt are a place the vehicle flies to, so that Verify
+        /// Height may set the altitude: navigation commands, rally points and fence items. A
+        /// CONDITION or DO command's are not: DO_SET_ROI and DO_SET_ROI_LOCATION name a point to
+        /// look at and DO_SET_HOME the home position.
+        /// </summary>
+        internal static bool FliesTo(MAVLink.MAV_CMD id)
+        {
+            // MAV_CMD.LAST is MAV_CMD_NAV_LAST: the navigation commands end there, the CONDITION
+            // and DO commands follow up to DO_LAST, and the fence and rally items come after
+            return id <= MAVLink.MAV_CMD.LAST || id > MAVLink.MAV_CMD.DO_LAST;
+        }
+
+        /// <summary>
+        /// The altmode a MAV_FRAME value maps to, or null for frames the Plan page does not use
+        /// (local, body, mission frames).
+        /// </summary>
+        internal static altmode? AltModeOfFrame(int frame)
+        {
+            switch ((MAVLink.MAV_FRAME) frame)
+            {
+                case MAVLink.MAV_FRAME.GLOBAL:
+                case MAVLink.MAV_FRAME.GLOBAL_INT:
+                    return altmode.Absolute;
+                case MAVLink.MAV_FRAME.GLOBAL_RELATIVE_ALT:
+                case MAVLink.MAV_FRAME.GLOBAL_RELATIVE_ALT_INT:
+                    return altmode.Relative;
+                case MAVLink.MAV_FRAME.GLOBAL_TERRAIN_ALT:
+                case MAVLink.MAV_FRAME.GLOBAL_TERRAIN_ALT_INT:
+                    return altmode.Terrain;
+                default:
+                    return null;
+            }
+        }
+
+        /// <summary>
+        /// Verify Height for one point: Default Alt above the terrain at lat/lng, in the given frame.
+        /// homeAlt is the Home Location altitude (display units), the datum of relative altitudes.
+        /// Returns false, with alt at Default Alt, when there is no terrain data for the point yet,
+        /// which happens while the SRTM tile is still downloading.
+        /// </summary>
+        private bool TryVerifyHeight(double lat, double lng, altmode frame, int defaultAlt, double homeAlt,
+            out int alt)
+        {
+            alt = defaultAlt;
+            if (frame == altmode.Terrain)
+                return true;
+
+            var point = srtm.getAltitude(lat, lng);
+            if (point.currenttype == srtm.tiletype.invalid)
+                return false;
+
+            alt = VerifiedAltitude(frame, point.alt, homeAlt, defaultAlt, CurrentState.multiplieralt);
+            return true;
+        }
+
+        /// <summary>
+        /// The Home Location altitude (display units), or null while the home boxes are empty or
+        /// hold no position.
+        /// </summary>
+        private double? HomeAltitude()
+        {
+            double lat, lng, alt;
+            if (!double.TryParse(TXT_homelat.Text, out lat) || !double.TryParse(TXT_homelng.Text, out lng) ||
+                !double.TryParse(TXT_homealt.Text, out alt) || (lat == 0 && lng == 0))
+                return null;
+            return alt;
+        }
+
+        /// <summary>
+        /// The frame of a grid row (its Frame cell), falling back to the Alt mode dropdown when the
+        /// cell holds no frame number. Null for a frame the Plan page does not use (local, body,
+        /// mission frames), whose X and Y are not a latitude and longitude, and while the dropdown
+        /// has no value to fall back on.
+        /// </summary>
+        private altmode? RowAltMode(DataGridViewRow row)
+        {
+            try
+            {
+                // Convert.ToInt32(null) is 0, frame GLOBAL: an empty cell means the dropdown instead
+                var value = row.Cells[Frame.Index].Value;
+                if (value != null)
+                    return AltModeOfFrame(Convert.ToInt32(value));
+            }
+            catch (Exception ex) when (ex is FormatException || ex is InvalidCastException ||
+                                       ex is OverflowException)
+            {
+                // not a frame number: use the dropdown
+            }
+
+            var selected = CMB_altmode.SelectedValue;
+            return selected == null ? (altmode?) null : (altmode) Convert.ToInt32(selected);
+        }
+
+        private CheckBoxHeaderCell checkHeader;
+
+        /// <summary>
+        /// The indexes of the rows whose tick box (the Check column) is on.
+        /// </summary>
+        internal List<int> CheckedRows()
+        {
+            var rows = new List<int>();
+            foreach (DataGridViewRow row in Commands.Rows)
+                if (true.Equals(row.Cells[Check.Index].Value))
+                    rows.Add(row.Index);
+            return rows;
+        }
+
+        /// <summary>
+        /// The header box ticks or clears every row.
+        /// </summary>
+        private void checkHeader_CheckedChanged(object sender, EventArgs e)
+        {
+            // read the target once: each cell write below raises CellValueChanged, and the sync
+            // it triggers would otherwise flip the header back while the rows are half done
+            var tick = checkHeader.Checked;
+            tickingAllRows = true;
+            try
+            {
+                foreach (DataGridViewRow row in Commands.Rows)
+                    row.Cells[Check.Index].Value = tick;
+                Commands.EndEdit();
+            }
+            finally
+            {
+                tickingAllRows = false;
+            }
+
+            SyncCheckHeader();
+            Commands.Invalidate();
+        }
+
+        private bool tickingAllRows;
+
+        /// <summary>
+        /// The header box shows ticked only while every row is ticked.
+        /// </summary>
+        private void SyncCheckHeader()
+        {
+            if (checkHeader == null || tickingAllRows)
+                return;
+            checkHeader.SetChecked(AllRowsChecked());
+        }
+
+        /// <summary>
+        /// True while the grid has rows and every one of them is ticked; stops at the first that is not.
+        /// </summary>
+        private bool AllRowsChecked()
+        {
+            if (Commands.RowCount == 0)
+                return false;
+            foreach (DataGridViewRow row in Commands.Rows)
+                if (!true.Equals(row.Cells[Check.Index].Value))
+                    return false;
+            return true;
+        }
+
+        /// <summary>
+        /// A tick is committed as soon as it is clicked, so the header and the button see it without
+        /// the cell having to lose focus first.
+        /// </summary>
+        private void Commands_CurrentCellDirtyStateChanged(object sender, EventArgs e)
+        {
+            if (Commands.IsCurrentCellDirty && Commands.CurrentCell != null &&
+                Commands.CurrentCell.ColumnIndex == Check.Index)
+                Commands.CommitEdit(DataGridViewDataErrorContexts.Commit);
+        }
+
+        private void Commands_CellValueChanged(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0 && e.ColumnIndex == Check.Index)
+                SyncCheckHeader();
+        }
+
+        /// <summary>
+        /// Verify Height for waypoints that are already in the grid: recalculates the Alt of the
+        /// ticked rows the way Verify Height sets a new waypoint, Default Alt above the terrain at
+        /// each point. Rows whose command has no position or no altitude are left alone, as are rows
+        /// whose terrain tile has not downloaded yet. Relative rows also need the Home Location,
+        /// since their altitude is measured from it.
+        /// </summary>
+        public void BUT_verifyheight_Click(object sender, EventArgs e)
+        {
+            Commands.EndEdit();
+
+            var rows = CheckedRows();
+            if (rows.Count == 0)
+            {
+                CustomMessageBox.Show(Strings.VerifyHeightTickRows, Strings.VerifyHeightTitle);
+                return;
+            }
+
+            int defaultAlt;
+            if (!int.TryParse(TXT_DefaultAlt.Text, out defaultAlt) || defaultAlt == 0)
+            {
+                CustomMessageBox.Show(Strings.VerifyHeightBadDefaultAlt, Strings.VerifyHeightTitle);
+                return;
+            }
+
+            // relative altitudes are measured from the home altitude
+            var homeAlt = HomeAltitude();
+            if (homeAlt == null && rows.Any(index => RowAltMode(Commands.Rows[index]) == altmode.Relative))
+            {
+                CustomMessageBox.Show(Strings.VerifyHeightNoHome, Strings.VerifyHeightTitle);
+                return;
+            }
+
+            updateUndoBuffer(true);
+
+            int changed = 0, noTerrain = 0, noPosition = 0;
+            foreach (var index in rows)
+            {
+                var row = Commands.Rows[index];
+
+                // only commands the vehicle flies to, with a position and an altitude (Lat, Long and
+                // Alt in their fifth to seventh parameters): CONTINUE_AND_CHANGE_ALT has an altitude
+                // but no position, the row may still hold the coordinates of the command it was
+                // changed from, and a DO command's position is not somewhere the vehicle goes
+                var cmd = row.Cells[Command.Index].Value?.ToString();
+                string[] names;
+                MAVLink.MAV_CMD id;
+                if (cmd == null || !cmdParamNames.TryGetValue(cmd, out names) || names.Length < 7 ||
+                    names[4] != "Lat" || names[5] != "Long" ||
+                    !names[6].StartsWith("Alt", StringComparison.Ordinal) ||
+                    !Enum.TryParse(cmd, out id) || !FliesTo(id))
+                {
+                    noPosition++;
+                    continue;
+                }
+
+                // a local, body or mission frame has no latitude and longitude in X and Y either
+                var frame = RowAltMode(row);
+                if (frame == null)
+                {
+                    noPosition++;
+                    continue;
+                }
+
+                double lat, lng;
+                if (!double.TryParse(row.Cells[Lat.Index].Value?.ToString(), out lat) ||
+                    !double.TryParse(row.Cells[Lon.Index].Value?.ToString(), out lng) ||
+                    (lat == 0 && lng == 0))
+                {
+                    noPosition++;
+                    continue;
+                }
+
+                int alt;
+                if (!TryVerifyHeight(lat, lng, frame.Value, defaultAlt, homeAlt ?? 0, out alt))
+                {
+                    noTerrain++;
+                    continue;
+                }
+
+                row.Cells[Alt.Index].Value = alt;
+                changed++;
+            }
+
+            Commands.EndEdit();
+            writeKML();
+
+            // the status line says what the click did, whether or not the box below shows
+            lbl_status.Text = string.Format(Strings.VerifyHeightUpdated, changed);
+
+            if (noTerrain > 0 || noPosition > 0)
+            {
+                var msg = string.Format(Strings.VerifyHeightUpdated, changed);
+                if (noTerrain > 0)
+                    msg += "\n" + string.Format(Strings.VerifyHeightNoTerrain, noTerrain);
+                if (noPosition > 0)
+                    msg += "\n" + string.Format(Strings.VerifyHeightNoAltitude, noPosition);
+                CustomMessageBox.Show(msg, Strings.VerifyHeightTitle);
+            }
+        }
+
         public void updateUndoBuffer(bool noBlankRow)
         {
             try
@@ -1170,7 +1534,7 @@ namespace MissionPlanner.GCSViews
 
 
             DataGridViewTextBoxCell cell;
-            if (alt == -2 && Commands.Columns[Alt.Index].HeaderText.ToString().StartsWith("Alt"))
+            if (alt == -2 && RawColumnHeader(Alt.Index).StartsWith("Alt"))
             {
                 if (CHK_verifyheight.Checked &&
                     (altmode) CMB_altmode.SelectedValue != altmode.Terrain) //Drag with verifyheight // use srtm data
@@ -1179,41 +1543,42 @@ namespace MissionPlanner.GCSViews
                     float ans;
                     if (float.TryParse(cell.Value.ToString(), out ans))
                     {
-                        ans = (int) ans;
-
                         DataGridViewTextBoxCell celllat =
                             Commands.Rows[selectedrow].Cells[Lat.Index] as DataGridViewTextBoxCell;
                         DataGridViewTextBoxCell celllon =
                             Commands.Rows[selectedrow].Cells[Lon.Index] as DataGridViewTextBoxCell;
-                        int oldsrtm =
-                            (int)
-                            ((srtm.getAltitude(double.Parse(celllat.Value.ToString()),
-                                double.Parse(celllon.Value.ToString())).alt) * CurrentState.multiplieralt);
-                        int newsrtm = (int) ((srtm.getAltitude(lat, lng).alt) * CurrentState.multiplieralt);
-                        int newh = (int) (ans + newsrtm - oldsrtm);
+                        var oldsrtm = srtm.getAltitude(double.Parse(celllat.Value.ToString()),
+                            double.Parse(celllon.Value.ToString()));
+                        var newsrtm = srtm.getAltitude(lat, lng);
 
-                        cell.Value = newh;
-
-                        cell.DataGridView.EndEdit();
+                        // the altitude follows the terrain under the point, rounded as the button
+                        // rounds; a tile that has not downloaded reads as sea level, so until the
+                        // terrain under both points is known the altitude stays as it is
+                        if (oldsrtm.currenttype != srtm.tiletype.invalid &&
+                            newsrtm.currenttype != srtm.tiletype.invalid)
+                        {
+                            cell.Value = RoundAltitude(ans + (newsrtm.alt - oldsrtm.alt) * CurrentState.multiplieralt);
+                            cell.DataGridView.EndEdit();
+                        }
                     }
                 }
             }
 
-            if (Commands.Columns[Lat.Index].HeaderText.Equals("Lat"))
+            if (RawColumnHeader(Lat.Index).Equals("Lat"))
             {
                 cell = Commands.Rows[selectedrow].Cells[Lat.Index] as DataGridViewTextBoxCell;
                 cell.Value = lat.ToString("0.0000000");
                 cell.DataGridView.EndEdit();
             }
 
-            if (Commands.Columns[Lon.Index].HeaderText.Equals("Long"))
+            if (RawColumnHeader(Lon.Index).Equals("Long"))
             {
                 cell = Commands.Rows[selectedrow].Cells[Lon.Index] as DataGridViewTextBoxCell;
                 cell.Value = lng.ToString("0.0000000");
                 cell.DataGridView.EndEdit();
             }
 
-            if (alt != -1 && alt != -2 && Commands.Columns[Alt.Index].HeaderText.ToString().StartsWith("Alt"))
+            if (alt != -1 && alt != -2 && RawColumnHeader(Alt.Index).StartsWith("Alt"))
             {
                 cell = Commands.Rows[selectedrow].Cells[Alt.Index] as DataGridViewTextBoxCell;
 
@@ -1262,29 +1627,16 @@ namespace MissionPlanner.GCSViews
                     // not online and verify alt via srtm
                     if (CHK_verifyheight.Checked) // use srtm data
                     {
-                        // is absolute but no verify
-                        if ((altmode) CMB_altmode.SelectedValue == altmode.Absolute)
-                        {
-                            //abs
-                            cell.Value =
-                                ((srtm.getAltitude(lat, lng).alt) * CurrentState.multiplieralt +
-                                 int.Parse(TXT_DefaultAlt.Text)).ToString();
-                        }
-                        else if ((altmode) CMB_altmode.SelectedValue == altmode.Terrain)
-                        {
-                            cell.Value = int.Parse(TXT_DefaultAlt.Text);
-                        }
-                        else
-                        {
-                            //relative and verify
-                            cell.Value =
-                                ((int) (srtm.getAltitude(lat, lng).alt) * CurrentState.multiplieralt +
-                                 int.Parse(TXT_DefaultAlt.Text) -
-                                 (int)
-                                 srtm.getAltitude(MainV2.comPort.MAV.cs.PlannedHomeLocation.Lat,
-                                     MainV2.comPort.MAV.cs.PlannedHomeLocation.Lng).alt * CurrentState.multiplieralt)
-                                .ToString();
-                        }
+                        // Default Alt above the terrain, or Default Alt itself while there is no
+                        // terrain data for the point yet or no home for a relative altitude,
+                        // whatever altitude the caller passed in
+                        var defaultAlt = int.Parse(TXT_DefaultAlt.Text);
+                        var dropFrame = (altmode) CMB_altmode.SelectedValue;
+                        var homeAlt = HomeAltitude();
+                        var verified = defaultAlt;
+                        if (dropFrame != altmode.Relative || homeAlt != null)
+                            TryVerifyHeight(lat, lng, dropFrame, defaultAlt, homeAlt ?? 0, out verified);
+                        cell.Value = verified.ToString();
                     }
 
                     cell.DataGridView.EndEdit();
@@ -1300,7 +1652,7 @@ namespace MissionPlanner.GCSViews
             convertFromGeographic(lat, lng);
 
             // Add more for other params
-            if (Commands.Columns[Param1.Index].HeaderText.Equals("Delay") && p1 != -1)
+            if (RawColumnHeader(Param1.Index).Equals("Delay") && p1 != -1)
             {
                 cell = Commands.Rows[selectedrow].Cells[Param1.Index] as DataGridViewTextBoxCell;
                 cell.Value = p1;
@@ -1372,6 +1724,17 @@ namespace MissionPlanner.GCSViews
             }
         }
 
+        /// <summary>
+        /// The Verify WP Height button shows with the Verify Height box, except in fence mode:
+        /// fence items have no altitude to verify, so every row would be skipped.
+        /// </summary>
+        private void UpdateVerifyHeightButton()
+        {
+            BUT_verifyheight.Visible = MainV2.DisplayConfiguration.displayCheckHeightBox &&
+                                       !(cmb_missiontype.SelectedValue is MAVLink.MAV_MISSION_TYPE type &&
+                                         type == MAVLink.MAV_MISSION_TYPE.FENCE);
+        }
+
         public void updateDisplayView()
         {
             rallyPointsToolStripMenuItem.Visible = MainV2.DisplayConfiguration.displayRallyPointsMenu;
@@ -1382,6 +1745,7 @@ namespace MissionPlanner.GCSViews
             pOIToolStripMenuItem.Visible = MainV2.DisplayConfiguration.displayPoiMenu;
             trackerHomeToolStripMenuItem.Visible = MainV2.DisplayConfiguration.displayTrackerHomeMenu;
             CHK_verifyheight.Visible = MainV2.DisplayConfiguration.displayCheckHeightBox;
+            UpdateVerifyHeightButton();
 
             //hide dynamically generated toolstrip items in the auto WP dropdown (these do not have name objects populated)
             foreach (ToolStripItem item in autoWPToolStripMenuItem.DropDownItems)
@@ -1583,9 +1947,12 @@ namespace MissionPlanner.GCSViews
                         fenceoverlay.overlay.Id = "fence";
                         try
                         {
+                            // the vehicle's fence follows the vehicle's home, which can differ from the planned home
+                            var vehiclehome = MainV2.comPort.MAV.cs.HomeLocation;
                             fenceoverlay.CreateOverlay(PointLatLngAlt.Zero,
                                 MainV2.comPort.MAV.fencepoints.Values.Select(a => (Locationwp) a).ToList(), 0, 0,
-                                CurrentState.multiplieralt);
+                                CurrentState.multiplieralt,
+                                vehiclehome != null && (vehiclehome.Lat != 0 || vehiclehome.Lng != 0) ? vehiclehome : home);
                         }
                         catch
                         {
@@ -1612,7 +1979,7 @@ namespace MissionPlanner.GCSViews
                     try
                     {
                         fenceoverlay.CreateOverlay(PointLatLngAlt.Zero,
-                            commandlist, 0, 0, CurrentState.multiplieralt);
+                            commandlist, 0, 0, CurrentState.multiplieralt, home);
                     }
                     catch (FormatException)
                     {
@@ -1695,6 +2062,7 @@ namespace MissionPlanner.GCSViews
 
 #if !LIB
                 UpdateTerrainProfile();
+                RefreshAutolands();
 #endif
             }
             catch (FormatException ex)
@@ -1731,6 +2099,9 @@ namespace MissionPlanner.GCSViews
                 log.Warn("Terrain profile: could not read the plan or the fence parameters", ex);
             }
         }
+
+        /// <summary>The plan open on this screen, as the terrain profile has it, for the LRH dashboard's bingo levels.</summary>
+        internal ProfileInput GetPlanForBingo() => GetTerrainProfileInput();
 
         private ProfileInput GetTerrainProfileInput()
         {
@@ -1946,7 +2317,7 @@ namespace MissionPlanner.GCSViews
                     PointLatLng point = new PointLatLng(lat, lng);
                     GMarkerGoogle m = new GMarkerGoogle(point, GMarkerGoogleType.green);
                     m.ToolTipMode = MarkerTooltipMode.Always;
-                    m.ToolTipText = tag + " - " + alt;
+                    m.ToolTipText = tag + " : " + alt;
                     m.Tag = tag;
 
                     GMapMarkerRect mBorders = new GMapMarkerRect(point);
@@ -2015,7 +2386,8 @@ namespace MissionPlanner.GCSViews
             if (mav.cs.mode.ToLower() == "guided" && mav.GuidedMode.x != 0)
             {
                 addpolygonmarker(src, GuidedModeTag, mav.GuidedMode.y / 1e7, mav.GuidedMode.x / 1e7,
-                    (int) mav.GuidedMode.z, Color.Blue, overlay, LoiterRadiusMeters());
+                    (int) Math.Round(mav.GuidedMode.z * CurrentState.multiplieralt), Color.Blue, overlay,
+                    LoiterRadiusMeters());
             }
             else if (src.IsHandleCreated && overlay.Markers.Any(IsGuidedMarker))
             {
@@ -2142,7 +2514,10 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog fd = new OpenFileDialog())
             {
-                fd.Filter = "All Supported Types|*.txt;*.waypoints;*.shp;*.plan;*.kml";
+                var isMission = (MAVLink.MAV_MISSION_TYPE)cmb_missiontype.SelectedValue == MAVLink.MAV_MISSION_TYPE.MISSION;
+                fd.Filter = isMission
+                    ? UiText.Translate("All Supported Types") + "|*.txt;*.waypoints;*.shp;*.plan;*.kml"
+                    : UiText.Translate("All Supported Types") + "|*.txt;*.waypoints;*.shp;*.plan;*.kml;*.mission";
                 if (Directory.Exists(Settings.Instance["WPFileDirectory"] ?? ""))
                     fd.InitialDirectory = Settings.Instance["WPFileDirectory"];
                 DialogResult result = fd.ShowDialog();
@@ -2192,6 +2567,9 @@ namespace MissionPlanner.GCSViews
                             var format = MissionFile.ReadFile(file);
 
                             var cmds = MissionFile.ConvertToLocationwps(format);
+                            // The JSON converter prepends planned home for the ordinary mission importer.
+                            if (!isMission)
+                                cmds.RemoveAt(0);
 
                             processToScreen(cmds);
 
@@ -2361,17 +2739,28 @@ namespace MissionPlanner.GCSViews
         {
             try
             {
-                if (cmdParamNames.ContainsKey(command))
-                    for (int i = 1; i <= 7; i++)
-                        Commands.Columns[i].HeaderText = cmdParamNames[command][i - 1];
-                else
-                    for (int i = 1; i <= 7; i++)
-                        Commands.Columns[i].HeaderText = "setme";
+                string[] names;
+                cmdParamNames.TryGetValue(command, out names);
+                for (int i = 1; i <= 7; i++)
+                {
+                    var rawHeader = names == null ? "setme" : names[i - 1] ?? "";
+                    var column = Commands.Columns[i];
+                    // Map editing must use the canonical metadata, never the translated header.
+                    column.Tag = rawHeader;
+                    column.HeaderText = MissionCommandDisplay.ParameterHeader(rawHeader);
+                    column.ToolTipText = column.HeaderText == rawHeader
+                        ? rawHeader : column.HeaderText + "\n" + rawHeader;
+                }
             }
             catch (Exception ex)
             {
                 CustomMessageBox.Show(ex.ToString());
             }
+        }
+
+        private string RawColumnHeader(int columnIndex)
+        {
+            return Commands.Columns[columnIndex].Tag as string ?? "";
         }
 
         public void chk_grid_CheckedChanged(object sender, EventArgs e)
@@ -2496,6 +2885,9 @@ namespace MissionPlanner.GCSViews
             // switch the mavcmd list and init
             Activate();
 
+            // fence items have no altitude to verify
+            UpdateVerifyHeightButton();
+
             var wp = MainMap.Overlays.Where(a => a.Id == "WPOverlay");
             var fence = MainMap.Overlays.Where(a => a.Id == "fence");
             var rally = MainMap.Overlays.Where(a => a.Id == "rally");
@@ -2534,9 +2926,11 @@ namespace MissionPlanner.GCSViews
         {
             try
             {
+                if (!(comboBoxMapType.SelectedItem is GMapProvider provider))
+                    return;
+
                 // check if we are setting the initial state
-                if (MainMap.MapProvider != GMapProviders.EmptyProvider &&
-                    (GMapProvider) comboBoxMapType.SelectedItem == MapboxUser.Instance)
+                if (MainMap.MapProvider != GMapProviders.EmptyProvider && provider == MapboxUser.Instance)
                 {
                     var url = Settings.Instance["MapBoxURL", ""];
                     InputBox.Show(UiText.Translate("Enter MapBox Share URL"), UiText.Translate("Enter MapBox Share URL"), ref url);
@@ -2555,10 +2949,10 @@ namespace MissionPlanner.GCSViews
                     }
                 }
 
-                MainMap.MapProvider = (GMapProvider) comboBoxMapType.SelectedItem;
-                if(FlightData.mymap != null)
-                    FlightData.mymap.MapProvider = (GMapProvider) comboBoxMapType.SelectedItem;
-                Settings.Instance["MapType"] = comboBoxMapType.Text;
+                MainMap.MapProvider = provider;
+                if (FlightData.mymap != null)
+                    FlightData.mymap.MapProvider = provider;
+                Settings.Instance["MapType"] = MapTypeSettings.GetName(provider);
             }
             catch (Exception ex)
             {
@@ -2683,6 +3077,12 @@ namespace MissionPlanner.GCSViews
                 ((ComboBox) e.Control).SelectionChangeCommitted += Commands_SelectionChangeCommitted;
                 ((ComboBox) e.Control).ForeColor = Color.White;
                 ((ComboBox) e.Control).BackColor = Color.FromArgb(0x43, 0x44, 0x45);
+#if !LIB
+                if (Commands.CurrentCell.ColumnIndex == Command.Index)
+                    MissionCommandDropDown.Configure(temp, (DataGridViewComboBoxCell)Commands.CurrentCell);
+                else
+                    MissionCommandDropDown.Detach(temp);
+#endif
                 Debug.WriteLine("Setting event handle");
             }
         }
@@ -2699,21 +3099,12 @@ namespace MissionPlanner.GCSViews
             try
             {
                 selectedrow = e.RowIndex;
-                string option = Commands[Command.Index, selectedrow].EditedFormattedValue.ToString();
-                string cmd;
-                try
-                {
-                    if (Commands[Command.Index, selectedrow].Value != null)
-                        cmd = Commands[Command.Index, selectedrow].Value.ToString();
-                    else
-                        cmd = option;
-                }
-                catch
-                {
-                    cmd = option;
-                }
-
-                //Console.WriteLine("editformat " + option + " value " + cmd);
+#if !LIB
+                AutolandRowEntered(e.RowIndex);
+#endif
+                var cmd = Commands[Command.Index, selectedrow].Value as string;
+                if (cmd == null)
+                    return;
                 ChangeColumnHeader(cmd);
 
                 if (cmd == "WAYPOINT")
@@ -2730,6 +3121,8 @@ namespace MissionPlanner.GCSViews
 
         public void Commands_RowsAdded(object sender, DataGridViewRowsAddedEventArgs e)
         {
+            SyncCheckHeader();
+
             for (int i = 0; i < Commands.ColumnCount; i++)
             {
                 DataGridViewCell tcell = Commands.Rows[e.RowIndex].Cells[i];
@@ -2744,7 +3137,6 @@ namespace MissionPlanner.GCSViews
             if (cell.Value == null)
             {
                 cell.Value = "WAYPOINT";
-                cell.DropDownWidth = 200;
                 Commands.Rows[e.RowIndex].Cells[Delete.Index].Value = "X";
                 if (!quickadd)
                 {
@@ -2790,6 +3182,7 @@ namespace MissionPlanner.GCSViews
 
         public void Commands_RowsRemoved(object sender, DataGridViewRowsRemovedEventArgs e)
         {
+            SyncCheckHeader();
             writeKML();
         }
 
@@ -2820,18 +3213,21 @@ namespace MissionPlanner.GCSViews
 
         private void Commands_SelectionChangeCommitted(object sender, EventArgs e)
         {
-            // update row headers
+            var command = ((ComboBox)sender).SelectedValue as string;
+            if (command == null) // Frame is also a combo box; its values are numeric.
+                return;
+            // Only the bound key participates in command logic.
             ((ComboBox) sender).ForeColor = Color.White;
-            ChangeColumnHeader(((ComboBox) sender).Text);
+            ChangeColumnHeader(command);
                 try
             {
                 //Put cmdID to a TAG, in case user delete the command from the list and it must change back to UNKNOWN
-                if (((ComboBox)sender).Text != "UNKNOWN")
+                if (command != "UNKNOWN")
                 {
-                    Commands.Rows[selectedrow].Cells[Command.Index].Tag = getCmdID(((ComboBox)sender).Text);
+                    Commands.Rows[selectedrow].Cells[Command.Index].Tag = getCmdID(command);
                 }
                 // default takeoff to non 0 alt
-                if (((ComboBox) sender).Text == "TAKEOFF")
+                if (command == "TAKEOFF")
                 {
                     if (Commands.Rows[selectedrow].Cells[Alt.Index].Value != null &&
                         Commands.Rows[selectedrow].Cells[Alt.Index].Value.ToString() == "0")
@@ -2847,21 +3243,21 @@ namespace MissionPlanner.GCSViews
                 }
 
                 // default land to 0
-                if (((ComboBox) sender).Text == "LAND")
+                if (command == "LAND")
                 {
                     if (Commands.Rows[selectedrow].Cells[Alt.Index].Value != null)
                         Commands.Rows[selectedrow].Cells[Alt.Index].Value = "0";
                 }
 
                 // default to take shot
-                if (((ComboBox) sender).Text == "DO_DIGICAM_CONTROL")
+                if (command == "DO_DIGICAM_CONTROL")
                 {
                     if (Commands.Rows[selectedrow].Cells[Lat.Index].Value != null &&
                         Commands.Rows[selectedrow].Cells[Lat.Index].Value.ToString() == "0")
                         Commands.Rows[selectedrow].Cells[Lat.Index].Value = (1).ToString();
                 }
 
-                if (((ComboBox) sender).Text == "UNKNOWN")
+                if (command == "UNKNOWN")
                 {
                     string cmdid = "-1";
                     if (InputBox.Show(UiText.Translate("Mavlink ID"), UiText.Translate("Please enter the command ID"), ref cmdid) == DialogResult.OK)
@@ -2992,6 +3388,14 @@ namespace MissionPlanner.GCSViews
 
         public void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
         {
+#if !LIB
+            // a right click on the autoland button opens its own menu
+            if (autolandIcon.Rectangle.Contains(MainMap.PointToClient(Control.MousePosition)))
+            {
+                e.Cancel = true;
+                return;
+            }
+#endif
             if (CurentRectMarker == null && CurrentRallyPt == null && groupmarkers.Count == 0)
             {
                 deleteWPToolStripMenuItem.Enabled = false;
@@ -3015,7 +3419,33 @@ namespace MissionPlanner.GCSViews
                 }
             }
 
+            fenceHomeCircleToolStripMenuItem.Visible =
+                cmb_missiontype.SelectedValue is MAVLink.MAV_MISSION_TYPE type &&
+                type == MAVLink.MAV_MISSION_TYPE.FENCE;
+
             isMouseClickOffMenu = false; // Just incase
+        }
+
+        public void fenceHomeCircleToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // the vehicle's circular fence radius is a sensible starting point
+            string radiusin = "300";
+            if (MainV2.comPort.MAV.param.ContainsKey("FENCE_RADIUS"))
+                radiusin = MainV2.comPort.MAV.param["FENCE_RADIUS"].ToString();
+
+            if (DialogResult.Cancel ==
+                InputBox.Show(UiText.Translate("Fence Circle Around Home"), UiText.Translate("Radius (m)"), ref radiusin))
+                return;
+
+            float radius;
+            if (!float.TryParse(radiusin, out radius) || radius <= 0)
+            {
+                CustomMessageBox.Show(Strings.InvalidNumberEntered, Strings.ERROR);
+                return;
+            }
+
+            // centred on home, so lat/lng are not used
+            AddCommand(MAVLink.MAV_CMD.FENCE_HOME_CIRCLE_INCLUSION, radius, 0, 0, 0, 0, 0, 0);
         }
 
         public void ContextMenuStripPoly_Opening(object sender, CancelEventArgs e)
@@ -3435,7 +3865,7 @@ namespace MissionPlanner.GCSViews
             }
             catch (Exception ex)
             {
-                throw new FormatException("Invalid number on row " + (a + 1).ToString(), ex);
+                throw new FormatException(UiText.Translate("Invalid number on row ") + (a + 1).ToString(), ex);
             }
         }
 
@@ -3835,7 +4265,7 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog fd = new OpenFileDialog())
             {
-                fd.Filter = "Shape file|*.shp";
+                fd.Filter = UiText.Translate("Shape file|*.shp");
                 DialogResult result = fd.ShowDialog();
                 string file = fd.FileName;
                 ProjectionInfo pStart = new ProjectionInfo();
@@ -4446,7 +4876,7 @@ namespace MissionPlanner.GCSViews
             using (OpenFileDialog fd = new OpenFileDialog())
             {
                 fd.Filter =
-                    "All Supported|*.kml;*.kmz;*.dxf;*.gpkg|Google Earth KML|*.kml;*.kmz|AutoCad DXF|*.dxf|GeoPackage|*.gpkg";
+                    UiText.Translate("All Supported") + "|*.kml;*.kmz;*.dxf;*.gpkg|Google Earth KML|*.kml;*.kmz|AutoCad DXF|*.dxf|GeoPackage|*.gpkg";
                 DialogResult result = fd.ShowDialog();
                 string file = fd.FileName;
                 if (file != "")
@@ -4644,7 +5074,7 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog fd = new OpenFileDialog())
             {
-                fd.Filter = "Ardupilot Mission|*.waypoints;*.txt";
+                fd.Filter = UiText.Translate("Ardupilot Mission|*.waypoints;*.txt");
                 fd.DefaultExt = ".waypoints";
                 DialogResult result = fd.ShowDialog();
                 string file = fd.FileName;
@@ -4659,7 +5089,7 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog fd = new OpenFileDialog())
             {
-                fd.Filter = "Fence (*.fen)|*.fen";
+                fd.Filter = UiText.Translate("Fence (*.fen)") + "|*.fen";
                 fd.ShowDialog();
                 if (File.Exists(fd.FileName))
                 {
@@ -4729,7 +5159,7 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog fd = new OpenFileDialog())
             {
-                fd.Filter = "Rally (*.ral)|*.ral";
+                fd.Filter = UiText.Translate("Rally (*.ral)") + "|*.ral";
                 fd.ShowDialog();
                 if (File.Exists(fd.FileName))
                 {
@@ -4784,7 +5214,7 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog fd = new OpenFileDialog())
             {
-                fd.Filter = "Google Earth KML |*.kml;*.kmz";
+                fd.Filter = UiText.Translate("Google Earth KML ") + "|*.kml;*.kmz";
                 DialogResult result = fd.ShowDialog();
                 string file = fd.FileName;
                 if (file != "")
@@ -4842,7 +5272,7 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog fd = new OpenFileDialog())
             {
-                fd.Filter = "Polygon (*.poly)|*.poly";
+                fd.Filter = UiText.Translate("Polygon (*.poly)|*.poly");
                 fd.ShowDialog();
                 if (File.Exists(fd.FileName))
                 {
@@ -5032,7 +5462,7 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog fd = new OpenFileDialog())
             {
-                fd.Filter = "Shape file|*.shp";
+                fd.Filter = UiText.Translate("Shape file|*.shp");
                 DialogResult result = fd.ShowDialog();
                 string file = fd.FileName;
 
@@ -5224,6 +5654,10 @@ namespace MissionPlanner.GCSViews
             zoomicon.Paint(e.Graphics);
 
             e.Graphics.ResetTransform();
+
+#if !LIB
+            PaintAutolandIcon(e.Graphics, zoomicon);
+#endif
         }
 
         private void MainMap_Resize(object sender, EventArgs e)
@@ -5856,6 +6290,9 @@ namespace MissionPlanner.GCSViews
         /// </summary>
         private void processToScreen(List<Locationwp> cmds, bool append = false)
         {
+#if !LIB
+            InvalidateLocalPlanPreview();
+#endif
             quickadd = true;
 
 
@@ -6262,7 +6699,7 @@ namespace MissionPlanner.GCSViews
 
             using (SaveFileDialog sf = new SaveFileDialog())
             {
-                sf.Filter = "Polygon (*.poly)|*.poly";
+                sf.Filter = UiText.Translate("Polygon (*.poly)|*.poly");
                 var result = sf.ShowDialog();
                 if (sf.FileName != "" && result == DialogResult.OK)
                 {
@@ -6330,7 +6767,7 @@ namespace MissionPlanner.GCSViews
 
             using (SaveFileDialog sf = new SaveFileDialog())
             {
-                sf.Filter = "Fence (*.fen)|*.fen";
+                sf.Filter = UiText.Translate("Fence (*.fen)") + "|*.fen";
                 var result = sf.ShowDialog();
                 if (sf.FileName != "" && result == DialogResult.OK)
                 {
@@ -6398,7 +6835,7 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
 
             using (SaveFileDialog sf = new SaveFileDialog())
             {
-                sf.Filter = "Rally (*.ral)|*.ral";
+                sf.Filter = UiText.Translate("Rally (*.ral)") + "|*.ral";
                 var result = sf.ShowDialog();
                 if (sf.FileName != "" && result == DialogResult.OK)
                 {
@@ -6433,7 +6870,10 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
         {
             using (SaveFileDialog fd = new SaveFileDialog())
             {
-                fd.Filter = "Mission|*.waypoints;*.txt|Mission JSON|*.mission";
+                fd.Filter = (MAVLink.MAV_MISSION_TYPE)cmb_missiontype.SelectedValue == MAVLink.MAV_MISSION_TYPE.MISSION
+                    ? UiText.Translate("Mission") + "|*.waypoints;*.txt|" + UiText.Translate("Mission JSON") + "|*.mission"
+                    : UiText.Translate("Mission") + "|*.waypoints;*.txt|"
+                      + UiText.Translate("Mission JSON") + "|*.mission";
                 fd.DefaultExt = ".waypoints";
                 fd.InitialDirectory = Settings.Instance["WPFileDirectory"] ?? "";
                 fd.FileName = wpfilename;
@@ -6463,7 +6903,7 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
                             list.Insert(0, home);
 
                             var format =
-                                MissionFile.ConvertFromLocationwps(list, (byte) (altmode) CMB_altmode.SelectedValue);
+                                MissionFile.ConvertFromLocationwpsPreservingFrames(list);
 
                             MissionFile.WriteFile(file, format);
                             return;
@@ -6500,6 +6940,12 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
                                 mode = getCmdID(Commands.Rows[a].Cells[Command.Index].Value.ToString());
                             }
 
+                            // Match the importer and .mission exporter for this optional position field.
+                            var altMultiplier = mode == (ushort) MAVLink.MAV_CMD.DO_RETURN_PATH_START
+                                ? (cmdParamMultipliers.TryGetValue(nameof(MAVLink.MAV_CMD.DO_RETURN_PATH_START), out var multipliers)
+                                    ? multipliers[6] : 1.0)
+                                : CurrentState.multiplieralt;
+
                             sw.Write((a + 1)); // seq
                             sw.Write("\t" + 0); // current
                             sw.Write("\t" + ((int) Commands.Rows[a].Cells[Frame.Index].Value).ToString()); //frame
@@ -6524,7 +6970,7 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
                                          .ToString("0.00000000", new CultureInfo("en-US")));
                             sw.Write("\t" +
                                      (double.Parse(Commands.Rows[a].Cells[Alt.Index].Value.ToString()) /
-                                      CurrentState.multiplieralt).ToString("0.000000", new CultureInfo("en-US")));
+                                      altMultiplier).ToString("0.000000", new CultureInfo("en-US")));
                             sw.Write("\t" + 1);
                             sw.WriteLine("");
                         }
@@ -6554,7 +7000,7 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
 
                 if (!port.BaseStream.IsOpen)
                 {
-                    throw new Exception("Please connect first!");
+                    throw new Exception(UiText.Translate("Please connect first!"));
                 }
 
                 // define the home point
@@ -6825,7 +7271,7 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
 
                         if (result == MAVLink.MAV_MISSION_RESULT.MAV_MISSION_NO_SPACE)
                         {
-                            sender.doWorkArgs.ErrorMessage = "Upload failed, please reduce the number of wp's";
+                            sender.doWorkArgs.ErrorMessage = UiText.Translate("Upload failed, please reduce the number of wp's");
                             MainV2.comPort.UnSubscribeToPacketType(sub1);
                             MainV2.comPort.UnSubscribeToPacketType(sub2);
                             MainV2.comPort.UnSubscribeToPacketType(sub3);
@@ -6835,7 +7281,7 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
                         if (result == MAVLink.MAV_MISSION_RESULT.MAV_MISSION_INVALID)
                         {
                             sender.doWorkArgs.ErrorMessage =
-                                "Upload failed, mission was rejected byt the Mav,\n item had a bad option wp# " + a +
+                                UiText.Translate("Upload failed, mission was rejected byt the Mav,\n item had a bad option wp# ") + a +
                                 " " +
                                 result;
                             MainV2.comPort.UnSubscribeToPacketType(sub1);
@@ -7506,6 +7952,11 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
                 cmdParamNames.Add(MAVLink.MAV_CMD.FENCE_CIRCLE_INCLUSION.ToString(), fenceNames.ToArray());
                 cmdParamMultipliers.Add(MAVLink.MAV_CMD.FENCE_CIRCLE_EXCLUSION.ToString(), fenceMult);
                 cmdParamMultipliers.Add(MAVLink.MAV_CMD.FENCE_CIRCLE_INCLUSION.ToString(), fenceMult);
+                // centred on home, so lat/lng are not used
+                fenceNames[4] = "";
+                fenceNames[5] = "";
+                cmdParamNames.Add(MAVLink.MAV_CMD.FENCE_HOME_CIRCLE_INCLUSION.ToString(), fenceNames.ToArray());
+                cmdParamMultipliers.Add(MAVLink.MAV_CMD.FENCE_HOME_CIRCLE_INCLUSION.ToString(), fenceMult);
             }
 
             if ((MAVLink.MAV_MISSION_TYPE) cmb_missiontype.SelectedValue == MAVLink.MAV_MISSION_TYPE.RALLY)
@@ -7536,7 +7987,7 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
 
             cmds.Add("UNKNOWN");
 
-            Command.DataSource = cmds;
+            Command.DataSource = MissionCommandDisplay.CreateOptions(cmds);
 
             log.InfoFormat("Command item count {0} orig list {1}", Command.Items.Count, cmds.Count);
 
@@ -7617,53 +8068,27 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
                 ((System.Timers.Timer) sender).Stop();
 
             string mapType = Settings.Instance["MapType"];
-            if (!string.IsNullOrEmpty(mapType))
+            try
             {
-                try
-                {
-                    var index = GMapProviders.List.FindIndex(x => (x.Name == mapType));
+                var provider = MapTypeSettings.FindProvider(mapType);
+                bool useChineseDefault = provider == null && L10N.ConfigLang.IsChildOf(CultureInfo.GetCultureInfo("zh-Hans"));
+                provider = provider ?? (useChineseDefault ? (GMapProvider)GMapProviders.BingSatelliteMap : GMapProviders.GoogleSatelliteMap);
 
-                    if (index != -1) comboBoxMapType.SelectedIndex = index;
-                }
-                catch (Exception ex)
-                {
-                    log.Error(ex);
-                }
-            }
-            else
-            {
-                if (L10N.ConfigLang.IsChildOf(CultureInfo.GetCultureInfo("zh-Hans")))
+                int index = GMapProviders.List.IndexOf(provider);
+                if (index == -1)
+                    return;
+
+                comboBoxMapType.SelectedIndex = index;
+                if (useChineseDefault && string.IsNullOrEmpty(mapType))
                 {
                     CustomMessageBox.Show(
-                        "亲爱的中国用户，为保证地图使用正常，已为您将默认地图自动切换到具有中国特色的【谷歌中国卫星地图】！\r\n与默认【谷歌卫星地图】的区别：使用.cn服务器，加入火星坐标修正\r\n如果您所在的地区仍然无法使用，天书同时推荐必应或高德地图，其它地图由于没有加入坐标修正功能，为确保飞行安全，请谨慎选择",
-                        "默认地图已被切换");
-
-                    try
-                    {
-                        var index = GMapProviders.List.FindIndex(x => (x.Name == "谷歌中国卫星地图"));
-
-                        if (index != -1) comboBoxMapType.SelectedIndex = index;
-                    }
-                    catch (Exception ex)
-                    {
-                        log.Error(ex);
-                    }
+                        "默认使用必应卫星地图，可在地图类型中更改。",
+                        "默认地图");
                 }
-                else
-                {
-                    mapType = "GoogleSatelliteMap";
-                    // set default
-                    try
-                    {
-                        var index = GMapProviders.List.FindIndex(x => (x.Name == mapType));
-
-                        if (index != -1) comboBoxMapType.SelectedIndex = index;
-                    }
-                    catch (Exception ex)
-                    {
-                        log.Error(ex);
-                    }
-                }
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
             }
         }
 
@@ -7765,6 +8190,13 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
             MouseDownStart = MainMap.FromLocalToLatLng(e.X, e.Y);
             MouseDownStartLocal = e.Location;
 
+#if !LIB
+            if (DynamicPlacementMouseDown(e))
+                return;
+            if (AutolandMouseDown(e))
+                return;
+#endif
+
             //   Console.WriteLine("MainMap MD");
 
             if (e.Button == MouseButtons.Left && (groupmarkers.Count > 0 || Control.ModifierKeys == Keys.Control))
@@ -7796,6 +8228,10 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
 
         private void MainMap_MouseMove(object sender, MouseEventArgs e)
         {
+#if !LIB
+            if (DynamicPlacementMouseMove(e))
+                return;
+#endif
             PointLatLng point = MainMap.FromLocalToLatLng(e.X, e.Y);
 
             if (MouseDownStart == point)
@@ -7815,6 +8251,10 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
             if (e.Button == MouseButtons.Left && isMouseDown)
             {
                 isMouseDraging = true;
+#if !LIB
+                if (AutolandMouseMove(point))
+                    return;
+#endif
                 if (CurrentRallyPt != null)
                 {
                     PointLatLng pnew = MainMap.FromLocalToLatLng(e.X, e.Y);
@@ -7983,6 +8423,11 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
                 return;
             }
 
+#if !LIB
+            if (DynamicPlacementMouseUp(e))
+                return;
+#endif
+
             // check if the mouse up happend over our button
             if (polyicon.Rectangle.Contains(e.Location))
             {
@@ -8006,6 +8451,11 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
                 return;
             }
 
+#if !LIB
+            if (AutolandIconClick(e.Location))
+                return;
+#endif
+
             MouseDownEnd = MainMap.FromLocalToLatLng(e.X, e.Y);
 
             // Console.WriteLine("MainMap MU");
@@ -8017,6 +8467,10 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
 
             if (isMouseDown) // mouse down on some other object and dragged to here.
             {
+#if !LIB
+                if (AutolandMouseUp())
+                    return;
+#endif
                 // drag finished, update poi db
                 if (CurrentPOIMarker != null)
                 {
@@ -8121,6 +8575,12 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
                     {
                         // cant add WP in existing rect
                     }
+#if !LIB
+                    else if (AutolandClick(currentMarker.Position))
+                    {
+                        // selected an autoland sequence by its landing box, or closed the selected one's panel
+                    }
+#endif
                     else
                     {
                         AddWPToMap(currentMarker.Position.Lat, currentMarker.Position.Lng, 0);
@@ -8452,6 +8912,9 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
         {
             if (!isMouseDown)
             {
+#if !LIB
+                AutolandMarkerEnter(item);
+#endif
                 if (item is GMapMarkerRect)
                 {
                     GMapMarkerRect rc = item as GMapMarkerRect;
@@ -8515,6 +8978,9 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
         {
             if (!isMouseDown)
             {
+#if !LIB
+                AutolandMarkerLeave(item);
+#endif
                 if (item is GMapMarkerRect)
                 {
                     CurentRectMarker = null;
@@ -8924,10 +9390,11 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
             var tilesCountOrdered = tilesCount.OrderBy(x => x.Key);
             foreach (var item in tilesCountOrdered)
             {
-                results += Environment.NewLine + "Zoom " + item.Key + " : " + item.Value;
+                results += Environment.NewLine + UiText.Translate("Zoom ") + item.Key + " : " + item.Value;
                 count += item.Value;
             }
-            results += Environment.NewLine + Environment.NewLine + count + " tile" + (count > 1 ? "s" : "") + " loaded !";
+            results += Environment.NewLine + Environment.NewLine + (count > 1
+                ? UiText.Format($"{count} tiles loaded !") : UiText.Format($"{count} tile loaded !"));
             CustomMessageBox.Show(UiText.Translate("Number of tiles loaded per zoom : ") + Environment.NewLine + results, UiText.Translate("Injecting Custom Map Results"));
             map.Dispose();
         }

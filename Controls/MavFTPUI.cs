@@ -21,6 +21,7 @@ namespace MissionPlanner.Controls
 
         private MAVLinkInterface _mav;
         private MAVFtp _mavftp;
+        private int directoryListingRequest;
 
         public MavFTPUI() : this(MainV2.comPort)
         {
@@ -64,6 +65,7 @@ namespace MissionPlanner.Controls
                 }
             };
             InitializeComponent();
+            columnHeaderModified.Text = UiText.Translate("Date modified");
 
             ThemeManager.ApplyThemeTo(this);
 
@@ -90,7 +92,7 @@ namespace MissionPlanner.Controls
                 rootNode = new TreeNode(info.Name, 0, 0);
                 rootNode.Tag = info;
                 rootDirs = await info.GetDirectories().ConfigureAwait(true);
-                await PopulateDirectories(rootDirs, rootNode).ConfigureAwait(true);
+                PopulateDirectories(rootDirs, rootNode);
                 treeView1.Nodes.Add(rootNode);
             }
             /*
@@ -99,7 +101,7 @@ namespace MissionPlanner.Controls
             {
                 rootNode = new TreeNode("@ROMFS", 0, 0);
                 rootNode.Tag = info;
-                await PopulateDirectories(await info.GetDirectories().ConfigureAwait(true), rootNode).ConfigureAwait(true);
+                PopulateDirectories(await info.GetDirectories().ConfigureAwait(true), rootNode);
                 treeView1.Nodes.Add(rootNode);
             }
             */
@@ -109,7 +111,7 @@ namespace MissionPlanner.Controls
             {
                 rootNode = new TreeNode("@SYS", 0, 0);
                 rootNode.Tag = info;
-                await PopulateDirectories(await info.GetDirectories().ConfigureAwait(true), rootNode).ConfigureAwait(true);
+                PopulateDirectories(await info.GetDirectories().ConfigureAwait(true), rootNode);
                 treeView1.Nodes.Add(rootNode);
             }
             
@@ -127,18 +129,14 @@ namespace MissionPlanner.Controls
             TreeView1_NodeMouseClick(this, new TreeNodeMouseClickEventArgs(rootNode, MouseButtons.Left, 1, 1, 1));
         }
 
-        private async Task PopulateDirectories(DirectoryInfo[] subDirs,
-            TreeNode nodeToAddTo)
+        private void PopulateDirectories(DirectoryInfo[] subDirs, TreeNode nodeToAddTo)
         {
-            List<TreeNode> info = new List<TreeNode>();
-            TreeNode aNode;
             foreach (DirectoryInfo subDir in subDirs)
             {
-                aNode = new TreeNode(subDir.Name, 0, 0);
-                aNode.Tag = subDir;
-                aNode.ImageKey = "folder";
-                nodeToAddTo.Nodes.Add(aNode);
-                info.Add(aNode);
+                var node = new TreeNode(subDir.Name, 0, 0);
+                node.Tag = subDir;
+                node.ImageKey = "folder";
+                nodeToAddTo.Nodes.Add(node);
             }
         }
 
@@ -156,6 +154,7 @@ namespace MissionPlanner.Controls
             if (e.Node == null)
                 return;
 
+            int request = ++directoryListingRequest;
             TreeNode newSelected = e.Node;
             listView1.Items.Clear();
             DirectoryInfo nodeDirInfo = (DirectoryInfo)newSelected.Tag;
@@ -163,17 +162,21 @@ namespace MissionPlanner.Controls
             ListViewItem item = null;
 
             var dirs = await nodeDirInfo.GetDirectories().ConfigureAwait(true);
+            var files = await nodeDirInfo.GetFiles().ConfigureAwait(true);
+
+            // A newer selection owns the tree and file list, even if an older listing finishes later.
+            if (request != directoryListingRequest || IsDisposed || Disposing)
+                return;
 
             newSelected.Nodes.Clear();
-
-            await PopulateDirectories(dirs, newSelected).ConfigureAwait(true);
+            PopulateDirectories(dirs, newSelected);
 
             foreach (DirectoryInfo dir in dirs)
             {
                 item = new ListViewItem(dir.Name, 0);
                 subItems = new ListViewItem.ListViewSubItem[]
                 {
-                    new ListViewItem.ListViewSubItem(item, "Directory"),
+                    new ListViewItem.ListViewSubItem(item, UiText.Translate("Directory")) { Tag = dir },
                     new ListViewItem.ListViewSubItem(item, "".ToString()),
                     new ListViewItem.ListViewSubItem(item, ModifiedString(dir.ModifiedUtc))
                 };
@@ -182,12 +185,12 @@ namespace MissionPlanner.Controls
                 listView1.Items.Add(item);
             }
 
-            foreach (var file in await nodeDirInfo.GetFiles())
+            foreach (var file in files)
             {
                 item = new ListViewItem(file.Name, 1);
                 subItems = new ListViewItem.ListViewSubItem[]
                 {
-                    new ListViewItem.ListViewSubItem(item, "File"),
+                    new ListViewItem.ListViewSubItem(item, UiText.Translate("File")),
                     new ListViewItem.ListViewSubItem(item, file.Size.ToSizeUnits()),
                     new ListViewItem.ListViewSubItem(item, ModifiedString(file.ModifiedUtc))
                 };
@@ -340,7 +343,7 @@ namespace MissionPlanner.Controls
                     CancellationTokenSource cancel = new CancellationTokenSource();
                     prd.doWorkArgs.CancelRequestChanged += (o, args) =>
                     {
-                        prd.doWorkArgs.ErrorMessage = "User Cancel";
+                        prd.doWorkArgs.ErrorMessage = UiText.Translate("User Cancel");
                         cancel.Cancel();
                         _mavftp.kCmdResetSessions();
                     };
@@ -424,7 +427,7 @@ namespace MissionPlanner.Controls
             CancellationTokenSource cancel = new CancellationTokenSource();
             prd.doWorkArgs.CancelRequestChanged += (o, args) =>
             {
-                prd.doWorkArgs.ErrorMessage = "User Cancel";
+                prd.doWorkArgs.ErrorMessage = UiText.Translate("User Cancel");
                 cancel.Cancel();
                 _mavftp.kCmdResetSessions();
             };
@@ -466,9 +469,9 @@ namespace MissionPlanner.Controls
             var folders = listView1.SelectedItems.Cast<ListViewItem>().Where(IsDirectory).ToList();
             if (folders.Count > 0 &&
                 CustomMessageBox.Show(folders.Count == 1
-                        ? "Delete the folder " + folders[0].Text + " and everything in it?"
-                        : "Delete " + folders.Count + " folders and everything in them?",
-                    "Delete", MessageBoxButtons.YesNo) != (int)DialogResult.Yes)
+                        ? UiText.Format($"Delete the folder {folders[0].Text} and everything in it?")
+                        : UiText.Format($"Delete {folders.Count} folders and everything in them?"),
+                    UiText.Translate("Delete"), MessageBoxButtons.YesNo) != (int)DialogResult.Yes)
                 return;
 
             foreach (ListViewItem listView1SelectedItem in listView1.SelectedItems)
@@ -478,7 +481,7 @@ namespace MissionPlanner.Controls
                 CancellationTokenSource cancel = new CancellationTokenSource();
                 prd.doWorkArgs.CancelRequestChanged += (o, args) =>
                 {
-                    prd.doWorkArgs.ErrorMessage = "User Cancel";
+                    prd.doWorkArgs.ErrorMessage = UiText.Translate("User Cancel");
                     cancel.Cancel();
                     _mavftp.kCmdResetSessions();
                 };
@@ -518,7 +521,7 @@ namespace MissionPlanner.Controls
 
         private static bool IsDirectory(ListViewItem item)
         {
-            return item.SubItems.Count > 1 && item.SubItems[1].Text == "Directory";
+            return item.SubItems.Count > 1 && item.SubItems[1].Tag is DirectoryInfo;
         }
 
         private void RenameToolStripMenuItem_Click(object sender, EventArgs e)
@@ -530,11 +533,13 @@ namespace MissionPlanner.Controls
         {
             if (e.Label == null)
                 return;
+            
+            e.CancelEdit = true;
             ProgressReporterDialogue prd = new ProgressReporterDialogue();
             CancellationTokenSource cancel = new CancellationTokenSource();
             prd.doWorkArgs.CancelRequestChanged += (o, args) =>
             {
-                prd.doWorkArgs.ErrorMessage = "User Cancel";
+                prd.doWorkArgs.ErrorMessage = UiText.Translate("User Cancel");
                 cancel.Cancel();
                 _mavftp.kCmdResetSessions();
             };
@@ -564,7 +569,7 @@ namespace MissionPlanner.Controls
                 CancellationTokenSource cancel = new CancellationTokenSource();
                 prd.doWorkArgs.CancelRequestChanged += (o, args) =>
                 {
-                    prd.doWorkArgs.ErrorMessage = "User Cancel";
+                    prd.doWorkArgs.ErrorMessage = UiText.Translate("User Cancel");
                     cancel.Cancel();
                     _mavftp.kCmdResetSessions();
                 };
@@ -593,7 +598,7 @@ namespace MissionPlanner.Controls
             CancellationTokenSource cancel = new CancellationTokenSource();
             prd.doWorkArgs.CancelRequestChanged += (o, args) =>
             {
-                prd.doWorkArgs.ErrorMessage = "User Cancel";
+                prd.doWorkArgs.ErrorMessage = UiText.Translate("User Cancel");
                 cancel.Cancel();
                 _mavftp.kCmdResetSessions();
             };
@@ -662,7 +667,7 @@ namespace MissionPlanner.Controls
                     CancellationTokenSource cancel = new CancellationTokenSource();
                     prd.doWorkArgs.CancelRequestChanged += (o, args) =>
                     {
-                        prd.doWorkArgs.ErrorMessage = "User Cancel";
+                        prd.doWorkArgs.ErrorMessage = UiText.Translate("User Cancel");
                         cancel.Cancel();
                         _mavftp.kCmdResetSessions();
                     };
@@ -730,33 +735,33 @@ namespace MissionPlanner.Controls
                 try
                 {
                     MavFtpDokan.Unmount(DefaultMountPoint);
-                    btnMountFuse.Text = "Mount as Drive";
-                    toolStripStatusLabel1.Text = "FUSE drive unmounted";
+                    btnMountFuse.Text = UiText.Translate("Mount as Drive");
+                    toolStripStatusLabel1.Text = UiText.Translate("FUSE drive unmounted");
                 }
                 catch (Exception ex)
                 {
                     log.Error("Unmount error", ex);
-                    CustomMessageBox.Show("Failed to unmount: " + ex.Message);
+                    CustomMessageBox.Show(UiText.Translate("Failed to unmount: ") + ex.Message);
                 }
             }
             else
             {
                 // Ask user for mount point
                 string mountPoint = DefaultMountPoint;
-                var dr = InputBox.Show("Mount Point", "Enter drive letter or path (e.g. M:\\)", ref mountPoint);
+                var dr = InputBox.Show(UiText.Translate("Mount Point"), UiText.Translate("Enter drive letter or path (e.g. M:\\)"), ref mountPoint);
                 if (dr != DialogResult.OK)
                     return;
 
                 try
                 {
                     MavFtpDokan.Mount(_mavftp, mountPoint);
-                    btnMountFuse.Text = "Unmount Drive";
-                    toolStripStatusLabel1.Text = "FUSE drive mounted at " + mountPoint;
+                    btnMountFuse.Text = UiText.Translate("Unmount Drive");
+                    toolStripStatusLabel1.Text = UiText.Translate("FUSE drive mounted at ") + mountPoint;
                 }
                 catch (Exception ex)
                 {
                     log.Error("Mount error", ex);
-                    CustomMessageBox.Show("Failed to mount: " + ex.Message + "\n\nMake sure Dokan driver is installed.");
+                    CustomMessageBox.Show(UiText.Translate("Failed to mount: ") + ex.Message + UiText.Translate("\n\nMake sure Dokan driver is installed."));
                 }
             }
         }

@@ -146,10 +146,6 @@ namespace MissionPlanner.Comms
 
         public void Open()
         {
-            if (espFix && _baseport is WinSerialPort)
-            {
-                ((WinSerialPort)_baseport).espFix = true;
-            }
             _baseport.Open();
         }
 
@@ -198,12 +194,17 @@ namespace MissionPlanner.Comms
             _baseport.toggleDTR();
         }
 
-
-        public bool espFix = false;
-
         private static readonly object locker = new object();
 
+        // the names found, by port; only names, so a lookup that found none (or ran out of time) is made again
         private static readonly Dictionary<string, string> comportnamecache = new Dictionary<string, string>();
+
+        // when a lookup last found no name for a port, so it isn't asked again at every read of the list
+        private static readonly Dictionary<string, DateTime> comportnamemisses = new Dictionary<string, DateTime>();
+        private static readonly TimeSpan NameRetryAfter = TimeSpan.FromSeconds(30);
+
+        // the cache on its own, so GetCachedNiceName never waits behind a lookup or an enumeration holding locker
+        private static readonly object comportnamecacheLock = new object();
 
         private const int SystemPortEnumerationTimeoutMs = 2000;
 
@@ -350,31 +351,90 @@ namespace MissionPlanner.Comms
 
         public static string GetNiceName(string port)
         {
+            return GetNiceName(port, 1000);
+        }
+
+        /// <summary>
+        /// The port's device name, looked up (WMI, over a second the first time) unless it is in the cache, waiting up
+        /// to <paramref name="timeoutMs"/>. A lookup that takes longer finishes on its own and puts what it finds in the
+        /// cache; one that finds nothing is tried again after a while.
+        /// </summary>
+        public static string GetNiceName(string port, int timeoutMs)
+        {
             // make sure we are exclusive
             lock (locker)
             {
                 if (port == "AUTO" || port == "UDP" || port == "UDPCl" || port == "TCP" || port == "WS")
                     return "";
 
-                if (comportnamecache.ContainsKey(port))
+                lock (comportnamecacheLock)
                 {
-                    log.Info("done GetNiceName cache " + port + " " + comportnamecache[port]);
-                    return comportnamecache[port];
+                    if (comportnamecache.TryGetValue(port, out var cached))
+                        return cached;
+                    if (comportnamemisses.TryGetValue(port, out var missed) && DateTime.UtcNow - missed < NameRetryAfter)
+                        return "";
                 }
 
                 log.Info("start GetNiceName " + port);
 
-                // on timeout the lookup is left to finish on its own: aborting it mid WMI/COM call is unsafe,
-                // and its late result is discarded, so it cannot leak into the next port's lookup
-                var lookup = Task.Run(() => GetName(port));
-                var portnamenice = lookup.Wait(1000) ? lookup.Result : "";
+                // on timeout the lookup is left to finish on its own (aborting it mid WMI/COM call is unsafe), and
+                // what it finds goes in the cache under its own port, for the list's next draw
+                var lookup = Task.Run(() =>
+                {
+                    var name = GetName(port);
+                    RememberName(port, name);
+                    return name;
+                });
+                var portnamenice = lookup.Wait(timeoutMs) ? lookup.Result : "";
 
                 log.Info("done GetNiceName " + port + " = " + portnamenice);
 
-                comportnamecache[port] = portnamenice;
-
                 return portnamenice;
             }
+        }
+
+        private static void RememberName(string port, string name)
+        {
+            lock (comportnamecacheLock)
+            {
+                if (string.IsNullOrEmpty(name))
+                {
+                    comportnamemisses[port] = DateTime.UtcNow;
+                }
+                else
+                {
+                    comportnamecache[port] = name;
+                    comportnamemisses.Remove(port);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Forgets the names of the ports not in <paramref name="present"/>: a device plugged in later may be given the
+        /// same port, and is looked up again.
+        /// </summary>
+        public static void ForgetNamesExcept(IEnumerable<string> present)
+        {
+            var keep = new HashSet<string>(present ?? Enumerable.Empty<string>(), StringComparer.OrdinalIgnoreCase);
+            lock (comportnamecacheLock)
+            {
+                foreach (var port in comportnamecache.Keys.Where(a => !keep.Contains(a)).ToList())
+                    comportnamecache.Remove(port);
+                foreach (var port in comportnamemisses.Keys.Where(a => !keep.Contains(a)).ToList())
+                    comportnamemisses.Remove(port);
+            }
+        }
+
+        /// <summary>
+        /// The name GetNiceName found for <paramref name="port"/>, or "" until it has looked: never waits on a lookup,
+        /// for drawing a list of ports on the UI thread.
+        /// </summary>
+        public static string GetCachedNiceName(string port)
+        {
+            if (port == null)
+                return "";
+            lock (comportnamecacheLock)
+                return comportnamecache.TryGetValue(port, out var name) ? name : "";
         }
 
         public delegate string EventArgsDeviceName(string port);
@@ -419,11 +479,18 @@ namespace MissionPlanner.Comms
         }
     }
 
+    /// <summary>
+    /// A serial port that opens and closes without resetting an ESP32 (an ELRS transmitter, for one). ESP32 boards
+    /// wire DTR and RTS through two transistors to the chip's enable and boot pins, and the native USB ones behave the
+    /// same: the chip is held in reset while RTS is asserted and DTR isn't. While both lines are the same it runs, so
+    /// opening and closing only ever change them in an order that never leaves RTS on its own: DTR is asserted before
+    /// RTS and RTS dropped before DTR. .NET's own open sets DTR off while leaving RTS as the driver had it, and its
+    /// close drops DTR alone, either of which resets the chip when RTS was on.
+    /// </summary>
     public class WinSerialPort : System.IO.Ports.SerialPort, ICommsSerial
     {
         private static readonly ILog log = LogManager.GetLogger(typeof(WinSerialPort));
 
-        public bool espFix = false;
         public WinSerialPort()
         {
         }
@@ -512,12 +579,29 @@ namespace MissionPlanner.Comms
                     throw new Exception("No such device");
 
 
-            if (espFix)
-                base.Handshake = System.IO.Ports.Handshake.RequestToSend;
+            // the lines asked for are set once the port is open, in the order that can't reset an ESP32; a handshake
+            // that drives RTS leaves the lines to the driver
+            bool ownLines = base.Handshake == System.IO.Ports.Handshake.None ||
+                            base.Handshake == System.IO.Ports.Handshake.XOnXOff;
+            bool dtr = base.DtrEnable, rts = base.RtsEnable;
+            if (ownLines)
+            {
+                base.DtrEnable = false;
+                base.RtsEnable = false;
+                SerialLines.Release(PortName);
+            }
 
             try
             {
                 base.Open();
+
+                if (ownLines)
+                {
+                    if (dtr)
+                        base.DtrEnable = true;
+                    if (rts)
+                        base.RtsEnable = true;
+                }
             }
             catch
             {
@@ -531,14 +615,35 @@ namespace MissionPlanner.Comms
 
                 throw;
             }
-            if (espFix)
-                base.Handshake = System.IO.Ports.Handshake.None;
         }
 
         public new void Close()
         {
             log.Info("Closing port " + PortName);
             base.Close();
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            // closing drops DTR alone, which resets an ESP32 if RTS is still on: RTS goes first
+            if (disposing)
+            {
+                try
+                {
+                    if (base.IsOpen && (base.Handshake == System.IO.Ports.Handshake.None ||
+                                        base.Handshake == System.IO.Ports.Handshake.XOnXOff))
+                    {
+                        base.RtsEnable = false;
+                        base.DtrEnable = false;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    log.Debug(ex);
+                }
+            }
+
+            base.Dispose(disposing);
         }
 
         public void toggleDTR()
@@ -575,6 +680,78 @@ namespace MissionPlanner.Comms
 
             Console.WriteLine("toggleDTR done " + IsOpen);
         }
+    }
+
+    /// <summary>
+    /// Puts a Windows COM port's DTR and RTS down before .NET opens it. .NET's open sets DTR off and leaves RTS as the
+    /// driver last had it, so with RTS on (another program's session, or the driver's own state) the open itself would
+    /// reset an ESP32; with both already down it changes nothing. RTS is only dropped while DTR is on.
+    /// </summary>
+    public static class SerialLines
+    {
+        private static readonly ILog log = LogManager.GetLogger(typeof(SerialLines));
+
+        // DCB.Flags: fDtrControl is bits 4-5, fRtsControl bits 12-13
+        private const int DtrShift = 4, RtsShift = 12;
+        private const uint ControlDisable = 0, ControlEnable = 1;
+
+        public static void Release(string portName)
+        {
+            if (Environment.OSVersion.Platform != PlatformID.Win32NT || portName == null ||
+                !portName.StartsWith("COM", StringComparison.OrdinalIgnoreCase))
+                return;
+
+            try
+            {
+                using (var handle = CreateFile(@"\\.\" + portName, unchecked((int)0xC0000000), 0, IntPtr.Zero, 3, 0,
+                           IntPtr.Zero))
+                {
+                    // in use, or not a port: nothing to do, and the open reports it
+                    if (handle.IsInvalid)
+                        return;
+
+                    var dcb = new SerialPortFixer.Dcb { DCBlength = (uint)Marshal.SizeOf(typeof(SerialPortFixer.Dcb)) };
+                    if (!GetCommState(handle, ref dcb))
+                        return;
+
+                    uint dtr = (dcb.Flags >> DtrShift) & 3, rts = (dcb.Flags >> RtsShift) & 3;
+                    if (dtr == ControlDisable && rts == ControlDisable)
+                        return;
+
+                    log.Info($"{portName} releasing DTR ({dtr}) and RTS ({rts}) before open");
+                    if (rts != ControlDisable)
+                    {
+                        // DTR up first, so dropping RTS never leaves it on its own
+                        SetControl(ref dcb, DtrShift, ControlEnable);
+                        SetCommState(handle, ref dcb);
+                        SetControl(ref dcb, RtsShift, ControlDisable);
+                        SetCommState(handle, ref dcb);
+                    }
+
+                    SetControl(ref dcb, DtrShift, ControlDisable);
+                    SetCommState(handle, ref dcb);
+                }
+            }
+            catch (Exception ex)
+            {
+                log.Debug(ex);
+            }
+        }
+
+        private static void SetControl(ref SerialPortFixer.Dcb dcb, int shift, uint value)
+        {
+            dcb.Flags = (dcb.Flags & ~(3u << shift)) | (value << shift);
+        }
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+        private static extern SafeFileHandle CreateFile(string lpFileName, int dwDesiredAccess, int dwShareMode,
+            IntPtr securityAttrs, int dwCreationDisposition, int dwFlagsAndAttributes, IntPtr hTemplateFile);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool GetCommState(SafeFileHandle hFile, ref SerialPortFixer.Dcb lpDcb);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool SetCommState(SafeFileHandle hFile, ref SerialPortFixer.Dcb lpDcb);
     }
 
     public sealed class SerialPortFixer : IDisposable
@@ -749,7 +926,7 @@ namespace MissionPlanner.Comms
         [StructLayout(LayoutKind.Sequential)]
         public struct Dcb
         {
-            public readonly uint DCBlength;
+            public uint DCBlength;
             public readonly uint BaudRate;
             public uint Flags;
             public readonly ushort wReserved;

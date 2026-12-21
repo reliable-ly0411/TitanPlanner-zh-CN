@@ -1,0 +1,106 @@
+// Isolated test assembly only. The native probe still links System.Speech.
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Threading.Tasks;
+
+namespace System.Speech.Synthesis
+{
+    internal enum SynthesizerState { Ready, Speaking }
+
+    internal class VoiceInfo
+    {
+        internal string Name;
+        internal CultureInfo Culture;
+        internal Dictionary<string, string> AdditionalInfo = new Dictionary<string, string>();
+    }
+
+    internal class InstalledVoice
+    {
+        internal bool Enabled;
+        internal VoiceInfo VoiceInfo;
+
+        internal InstalledVoice(string name, string culture, bool enabled = true)
+        {
+            Enabled = enabled;
+            VoiceInfo = new VoiceInfo { Name = name, Culture = CultureInfo.GetCultureInfo(culture) };
+        }
+    }
+
+    internal class PromptBuilder
+    {
+        internal string Voice, Text;
+        internal PromptBuilder(CultureInfo culture) { }
+        internal void StartVoice(string name) => Voice = name;
+        internal void EndVoice() { }
+        internal void AppendAudio(Uri uri) => throw new InvalidOperationException();
+        internal void AppendText(string text) => Text = text;
+    }
+
+    internal class Prompt
+    {
+        internal readonly PromptBuilder Builder;
+        internal Prompt(PromptBuilder builder) => Builder = builder;
+    }
+
+    internal class SpeakCompletedEventArgs : EventArgs
+    {
+        internal Prompt Prompt;
+        internal Exception Error;
+        internal bool Cancelled;
+    }
+
+    internal class SpeechSynthesizer
+    {
+        internal event EventHandler<SpeakCompletedEventArgs> SpeakCompleted;
+        internal bool Subscribed => SpeakCompleted != null;
+        internal int Disposals, CallsAfterDispose, CanceledPreviews, CallbackTimeouts;
+        internal bool CompleteInline, FailSubmit, FailCancel, CompleteOnCancel, FailEnumeration;
+        internal Prompt Last;
+        internal Action BeforeSubmit;
+        internal SynthesizerState State { get; set; }
+        internal VoiceInfo Voice => new InstalledVoice("Default", "en-US").VoiceInfo;
+
+        internal InstalledVoice[] GetInstalledVoices()
+        {
+            if (FailEnumeration) throw new InvalidOperationException("test enumeration failure");
+            return new[] {
+                new InstalledVoice("Microsoft B", "zh-TW"), new InstalledVoice("Microsoft A", "zh-CN"),
+                new InstalledVoice("Microsoft A", "zh-CN"), new InstalledVoice("Microsoft C", "en-US"),
+                new InstalledVoice("Microsoft D", "zh-CN", false), new InstalledVoice("Other", "zh-CN")
+            };
+        }
+
+        internal void SpeakAsync(PromptBuilder builder) => SpeakAsync(new Prompt(builder));
+
+        internal void SpeakAsync(Prompt prompt)
+        {
+            BeforeSubmit?.Invoke();
+            if (Disposals != 0) CallsAfterDispose++;
+            if (FailSubmit) throw new InvalidOperationException("test submission failure");
+            Last = prompt;
+            State = CompleteInline ? SynthesizerState.Ready : SynthesizerState.Speaking;
+            if (CompleteInline) Complete(prompt);
+        }
+
+        internal void Complete(Prompt prompt, Exception error = null, bool canceled = false)
+        {
+            SpeakCompleted?.Invoke(this, new SpeakCompletedEventArgs
+                { Prompt = prompt, Error = error, Cancelled = canceled });
+        }
+
+        private void Cancel(Prompt prompt)
+        {
+            if (Disposals != 0) CallsAfterDispose++;
+            State = SynthesizerState.Ready;
+            if (FailCancel) throw new InvalidOperationException("test cancellation failure");
+            // Simulate a backend that waits for a callback on a different thread.
+            if (CompleteOnCancel && prompt != null &&
+                !Task.Run(() => Complete(prompt, canceled: true)).Wait(2000)) CallbackTimeouts++;
+        }
+
+        internal void SpeakAsyncCancel(Prompt prompt) { CanceledPreviews++; Cancel(prompt); }
+        internal void SpeakAsyncCancelAll() => Cancel(Last);
+        internal void Dispose() => Disposals++;
+    }
+}

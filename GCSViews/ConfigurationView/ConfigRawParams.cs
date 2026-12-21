@@ -56,11 +56,20 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         // the link whose new parameter lists reload this page (subscribed on Activate)
         private MAVLinkInterface _paramsPort;
 
+        // the loaded file's parameters the vehicle doesn't list, which Write Params sends by name after the rest
+        private readonly Dictionary<string, double> _missingToWrite = new Dictionary<string, double>(StringComparer.Ordinal);
+
+        // set while Load puts the out-of-range values it was told to load in the table, so the cell doesn't ask
+        private bool _acceptOutOfRange;
+
         public ConfigRawParams()
         {
             InitializeComponent();
+            SplitterBar.Apply(splitContainer1);
+            InitializeParameterDescriptions();
             _metadataLoadTimer.Elapsed += MetadataLoadTimerOnElapsed;
             Params.Sorted += (s, e) => ScheduleVisibleMetadataLoad();
+            Params.SortCompare += OnParamsOnSortCompare;
 
             // Reset (to defaults) is the one destructive button: apart from the others at the toolbar's right edge, and
             // plain (Activate styles it). The toolbar keeps room for it, so its buttons wrap before they reach it.
@@ -126,6 +135,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             if (rowlist.Count != MainV2.comPort.MAV.param.Count()) startup = true;
 
             _changes.Clear();
+            _missingToWrite.Clear();
 
             BUT_writePIDS.Enabled = MainV2.comPort.BaseStream.IsOpen;
             BUT_rerequestparams.Enabled = MainV2.comPort.BaseStream.IsOpen;
@@ -198,6 +208,15 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             BUT_writePIDS_Click(null, null);
         }
 
+        // Only the label slots in a native file-dialog filter are display text.
+        private static string LocalizeParameterFileFilter(string filter)
+        {
+            var parts = filter.Split('|');
+            for (var i = 0; i + 1 < parts.Length; i += 2)
+                parts[i] = UiText.Translate(parts[i]);
+            return string.Join("|", parts);
+        }
+
         private void BUT_load_Click(object sender, EventArgs e)
         {
             using (var ofd = new OpenFileDialog
@@ -205,7 +224,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 AddExtension = true,
                 DefaultExt = ".param",
                 RestoreDirectory = true,
-                Filter = ParamFile.FileMask
+                Filter = LocalizeParameterFileFilter(ParamFile.FileMask)
             })
             {
                 var dr = ofd.ShowDialog();
@@ -220,79 +239,129 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
         }
 
+        /// <summary>
+        /// Puts a parameter file's values in the table for Write Params to send. The read-only, out-of-range and missing
+        /// ones are reported together once, with whether to load the out-of-range values and to write the missing ones
+        /// by name.
+        /// </summary>
         private void loadparamsfromfile(string fn, bool offline = false)
         {
             var param2 = ParamFile.loadParamFile(fn);
 
-            var loaded = 0;
-            var missed = 0;
-            List<string> missing = new List<string>();
-
-            foreach (string name in param2.Keys)
+            var rows = new Dictionary<string, DataGridViewRow>(StringComparer.Ordinal);
+            foreach (DataGridViewRow row in Params.Rows)
             {
-                var set = false;
-                var value = param2[name].ToString();
-                // set param table as well
-                foreach (DataGridViewRow row in Params.Rows)
-                {
-                    if (name == "SYSID_SW_MREV")
-                        continue;
-                    if (name == "WP_TOTAL")
-                        continue;
-                    if (name == "CMD_TOTAL")
-                        continue;
-                    if (name == "FENCE_TOTAL")
-                        continue;
-                    if (name == "SYS_NUM_RESETS")
-                        continue;
-                    if (name == "ARSPD_OFFSET")
-                        continue;
-                    if (name == "GND_ABS_PRESS")
-                        continue;
-                    if (name == "GND_TEMP")
-                        continue;
-                    if (name == "CMD_INDEX")
-                        continue;
-                    if (name == "LOG_LASTFILE")
-                        continue;
-                    if (name == "FORMAT_VERSION")
-                        continue;
-                    if (row.Cells[Command.Index].Value != null && row.Cells[Command.Index].Value?.ToString() == name)
-                    {
-                        set = true;
-                        if (row.Cells[Value.Index].Value.ToString() != value)
-                            row.Cells[Value.Index].Value = value;
-                        break;
-                    }
-                }
+                var name = row.Cells[Command.Index].Value?.ToString();
+                if (name != null && !rows.ContainsKey(name))
+                    rows[name] = row;
+            }
 
-                if (offline && !set)
+            var firmware = MainV2.comPort.MAV.cs.firmware.ToString();
+            var sorted = ParamFileLoad.Sort(param2,
+                name => rows.TryGetValue(name, out var row) ? row.Cells[Value.Index].Value?.ToString() ?? "" : null,
+                name => IsReadOnly(name, firmware),
+                (string name, out double min, out double max) =>
                 {
-                    set = true;
-                    MainV2.comPort.MAV.param.Add(new MAVLink.MAVLinkParam(name, double.Parse(value),
+                    min = 0;
+                    max = 0;
+                    return ParameterMetaDataRepository.GetParameterRange(name, ref min, ref max, firmware);
+                });
+
+            // through the cell's own checks (Params_CellValueChanged), which these pass
+            foreach (var item in sorted.Load)
+                rows[item.Key].Cells[Value.Index].Value = item.Value.ToString();
+
+            if (offline)
+            {
+                // with no vehicle, the file's other parameters join the list
+                foreach (var item in param2.Where(a => !rows.ContainsKey(a.Key)))
+                    MainV2.comPort.MAV.param.Add(new MAVLink.MAVLinkParam(item.Key, item.Value,
                         MAVLink.MAV_PARAM_TYPE.REAL32));
-                }
-
-                if (set)
-                {
-                    loaded++;
-                }
-                else
-                {
-                    missed++;
-                    missing.Add(name);
-                }
+                sorted.Missing.Clear();
+                sorted.Own.RemoveAll(a => sorted.OwnMissing.Contains(a.Key));
+                sorted.OwnMissing.Clear();
             }
 
-            if (missed > 0)
+            // shown whenever the file would change the vehicle's calibration (read-only values are left as they are)
+            if (!sorted.HasIssues)
+                return;
+
+            // ArduPilot takes a write to any parameter it has, listed or not (ParamWriteByName)
+            var byName = !offline && MainV2.comPort.MAV.apname == MAVLink.MAV_AUTOPILOT.ARDUPILOTMEGA;
+
+            var sections = ParamFileLoad.Sections(sorted);
+            var calibration = sections[0];
+            var outOfRange = sections[1];
+            var missing = sections[2];
+
+            calibration.Choice = "Skip, keep the vehicle's calibration";
+            calibration.Chosen = true;
+            outOfRange.Choice = "Load anyway";
+            outOfRange.Chosen = true;
+            if (byName)
             {
-                string list = "";
-                foreach (var item in missing)
-                {
-                    list += item + " ";
-                }
-                Common.MessageShowAgain("No matching Params", UiText.Translate("Missing ") + missed + UiText.Translate(" params\n") + list);
+                // including those behind any _ENABLE in the file (ParamWriteByName)
+                missing.Choice = "Write them by name";
+                missing.Chosen = true;
             }
+            else
+            {
+                missing.Note = "Not loaded.";
+            }
+
+            var answer = ParamReportDialog.ShowReport(this, "Load",
+                UiText.Format($"{sorted.Load.Count} changes from {Path.GetFileName(fn)} are ready to write."), sections);
+            // closed without a button: only the changes above
+            if (answer == DialogResult.Cancel)
+                return;
+
+            if (!calibration.Chosen)
+            {
+                // as they are, in range or not; those the vehicle doesn't list go by name
+                _acceptOutOfRange = true;
+                try
+                {
+                    foreach (var item in sorted.Own.Where(a => !sorted.OwnMissing.Contains(a.Key)))
+                        rows[item.Key].Cells[Value.Index].Value = item.Value.ToString();
+                }
+                finally
+                {
+                    _acceptOutOfRange = false;
+                }
+
+                if (byName)
+                {
+                    foreach (var item in sorted.Own.Where(a => sorted.OwnMissing.Contains(a.Key)))
+                        _missingToWrite[item.Key] = item.Value;
+                }
+            }
+
+            if (outOfRange.Chosen)
+            {
+                _acceptOutOfRange = true;
+                try
+                {
+                    foreach (var item in sorted.OutOfRange)
+                        rows[item.Name].Cells[Value.Index].Value = item.Value.ToString();
+                }
+                finally
+                {
+                    _acceptOutOfRange = false;
+                }
+            }
+
+            if (byName && missing.Chosen)
+            {
+                foreach (var item in sorted.Missing)
+                    _missingToWrite[item.Key] = item.Value;
+            }
+        }
+
+        private static bool IsReadOnly(string name, string firmware)
+        {
+            var text = ParameterMetaDataRepository.GetParameterMetaData(name, ParameterMetaDataConstants.ReadOnly,
+                firmware);
+            return bool.TryParse(text, out var value) && value;
         }
 
         private void BUT_save_Click(object sender, EventArgs e)
@@ -302,7 +371,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 AddExtension = true,
                 DefaultExt = ".param",
                 RestoreDirectory = true,
-                Filter = "Param List|*.param;*.parm"
+                Filter = LocalizeParameterFileFilter("Param List|*.param;*.parm")
             })
             {
                 var dr = sfd.ShowDialog();
@@ -330,15 +399,20 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void BUT_writePIDS_Click(object sender, EventArgs e)
         {
-            // sort with enable at the bottom - this ensures params are set before the function is disabled
+            // sort with enable first - this ensures a function is enabled before the params it brings in are set
             var temp = _changes.Keys.Cast<string>().ToList();
 
             temp.SortENABLE();
 
-            bool enable = temp.Any(a => a.EndsWith("_ENABLE"));
+            // the system ID last, after the parameters written by name too: the vehicle takes a new one straight away,
+            // and no longer answers writes sent to the old one
+            var systemIds = temp.Where(ParamFileLoad.IsSystemId).ToList();
+            temp.RemoveAll(ParamFileLoad.IsSystemId);
+            temp.AddRange(systemIds);
 
-            int error = 0;
+            var failed = new List<string>();
             bool reboot = false;
+            ParamWriteByName.Outcome byName = null;
 
             // Disable button and show writing status
             string originalText = BUT_writePIDS.Text;
@@ -350,6 +424,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             {
             foreach (string value in temp)
             {
+                if (byName == null && ParamFileLoad.IsSystemId(value))
+                    byName = WriteMissingByName(ref reboot);
+
                 try
                 {
                     if (MainV2.comPort.BaseStream == null || !MainV2.comPort.BaseStream.IsOpen)
@@ -396,28 +473,81 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 }
                 catch
                 {
-                    error++;
-                    CustomMessageBox.Show(UiText.Translate("Set ") + value + UiText.Translate(" Failed"));
+                    failed.Add(value);
                 }
             }
 
-            //Check if reboot is required
-            if (reboot)
+            if (byName == null)
+                byName = WriteMissingByName(ref reboot);
+
+            var armed = MainV2.comPort.MAV.cs.armed;
+            var countChanged = MainV2.comPort.MAV.param.TotalReceived != MainV2.comPort.MAV.param.TotalReported;
+
+            // what happened, in one dialog: a table for each set of parameters, a line for the rest
+            var message = new List<string>();
+            var sections = new List<ParamReportSection>();
+
+            if (failed.Count > 0)
             {
-               CustomMessageBox.Show(UiText.Translate("Reboot is required for some parameters to take effect."), UiText.Translate("Reboot Required"));
+                var notWritten = new ParamReportSection
+                {
+                    Title = "Not written", Columns = new[] { "Parameter", "Value" }, Note = "No answer from the vehicle."
+                };
+                foreach (var name in failed)
+                    notWritten.Rows.Add(new[] { name, ParamFileLoad.Format((double)_changes[name]) });
+                sections.Add(notWritten);
             }
 
-            if (MainV2.comPort.MAV.param.TotalReceived != MainV2.comPort.MAV.param.TotalReported )
+            if (byName != null)
             {
-                if (MainV2.comPort.MAV.cs.armed)
+                var stillMissing = WrittenByNameSection("Not on the vehicle", byName.Missing, byName);
+                if (byName.Canceled)
+                    stillMissing.Note = "Canceled.";
+                else
+                    stillMissing.Note = "These need a reboot: reboot, then load and write the file again.";
+
+                sections.Add(WrittenByNameSection("Written by name", byName.Written, byName));
+                sections.Add(WrittenByNameSection("Refused (read-only)", byName.Denied, byName));
+                sections.Add(stillMissing);
+            }
+
+            if (reboot)
+                message.Add(UiText.Translate("Reboot to apply some of the changes."));
+
+            if (countChanged)
+                message.Add(armed
+                    ? UiText.Translate("Some parameters won't show until the list is refreshed.")
+                    : UiText.Translate("The parameter list will be refreshed."));
+
+            var offerReboot = !armed && (reboot || (byName != null && byName.Missing.Count > 0));
+            var answer = message.Count == 0 && sections.All(a => a.Rows.Count == 0)
+                ? DialogResult.OK
+                : ParamReportDialog.ShowReport(this, "Write Params", string.Join(" ", message), sections,
+                    offerReboot ? "Reboot" : null);
+
+            if (answer == DialogResult.Retry)
+            {
+                try
                 {
-                    CustomMessageBox.Show(UiText.Translate("The number of available parameters changed, until full param refresh is done, some parameters will not be available."), UiText.Translate("Params"));
+                    MainV2.comPort.doReboot(false, true);
+                }
+                catch
+                {
+                    CustomMessageBox.Show(Strings.CommandFailed, Strings.ERROR);
+                }
+
+                return;
+            }
+
+            if (countChanged)
+            {
+                if (armed)
+                {
                     //Hack the number of reported params to keep params list available
                     MainV2.comPort.MAV.param.TotalReported = MainV2.comPort.MAV.param.TotalReceived;
                 }
                 else
                 {
-                    CustomMessageBox.Show(UiText.Translate("The number of available parameters changed. A full param refresh will be done to show all params."), UiText.Translate("Params"));
                     //Click on refresh button
                     BUT_rerequestparams_Click(BUT_rerequestparams, null);
                 }
@@ -431,6 +561,85 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
         }
 
+        private static ParamReportSection WrittenByNameSection(string title, IEnumerable<string> names,
+            ParamWriteByName.Outcome outcome)
+        {
+            var section = new ParamReportSection { Title = title, Columns = new[] { "Parameter", "Value" } };
+            foreach (var name in names)
+                section.Rows.Add(new[]
+                {
+                    name, outcome.Values.TryGetValue(name, out var value) ? ParamFileLoad.Format(value) : ""
+                });
+            return section;
+        }
+
+        /// <summary>
+        /// The loaded file's parameters the vehicle doesn't list, by name, once any enable among the table's changes is
+        /// written; null when there are none.
+        /// </summary>
+        private ParamWriteByName.Outcome WriteMissingByName(ref bool reboot)
+        {
+            if (_missingToWrite.Count == 0 || MainV2.comPort.BaseStream == null || !MainV2.comPort.BaseStream.IsOpen)
+                return null;
+
+            var outcome = WriteByName(new Dictionary<string, double>(_missingToWrite, StringComparer.Ordinal));
+            _missingToWrite.Clear();
+
+            var firmware = MainV2.comPort.MAV.cs.firmware.ToString();
+            if (outcome.Written.Any(a => ParameterMetaDataRepository.GetParameterRebootRequired(a, firmware)))
+                reboot = true;
+
+            return outcome;
+        }
+
+        /// <summary>
+        /// Writes parameters the vehicle doesn't list by name (<see cref="ParamWriteByName"/>), behind a progress
+        /// dialog that can cancel it.
+        /// </summary>
+        private ParamWriteByName.Outcome WriteByName(Dictionary<string, double> values)
+        {
+            var port = MainV2.comPort;
+            var sysid = port.sysidcurrent;
+            var compid = (byte)port.compidcurrent;
+            ParamWriteByName.Outcome outcome = null;
+
+            using (var progress = new ProgressReporterDialogue
+                   {
+                       StartPosition = FormStartPosition.CenterScreen,
+                       Text = UiText.Translate("Write Params")
+                   })
+            {
+                progress.DoWork += dialogue =>
+                {
+                    Func<bool> canceled = () => dialogue.doWorkArgs.CancelRequested;
+                    outcome = ParamWriteByName.Run(values, (batch, pass) =>
+                    {
+                        dialogue.UpdateProgressAndStatus(-1, pass > 1
+                            ? UiText.Format($"Writing {batch.Count} parameters the vehicle doesn't list, pass {pass}")
+                            : UiText.Format($"Writing {batch.Count} parameters the vehicle doesn't list"));
+                        return ParamWriteByName.WriteBatch(port, sysid, compid, batch, pass, canceled);
+                    }, canceled);
+
+                    if (canceled())
+                        dialogue.doWorkArgs.CancelAcknowledged = true;
+                };
+
+                ThemeManager.ApplyThemeTo(progress);
+                progress.RunBackgroundOperationAsync();
+            }
+
+            if (outcome == null)
+            {
+                // it failed before an answer: none of them were written
+                outcome = new ParamWriteByName.Outcome();
+                outcome.Missing.AddRange(values.Keys.OrderBy(a => a, StringComparer.Ordinal));
+                foreach (var item in values)
+                    outcome.Values[item.Key] = item.Value;
+            }
+
+            return outcome;
+        }
+
         private void BUT_compare_Click(object sender, EventArgs e)
         {
             var param2 = new Dictionary<string, double>();
@@ -440,7 +649,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 AddExtension = true,
                 DefaultExt = ".param",
                 RestoreDirectory = true,
-                Filter = ParamFile.FileMask
+                Filter = LocalizeParameterFileFilter(ParamFile.FileMask)
             })
             {
                 var dr = ofd.ShowDialog();
@@ -527,7 +736,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     }
                 }
 
-                if (ParameterMetaDataRepository.GetParameterRange(Params[Command.Index, e.RowIndex].Value.ToString(),
+                if (!_acceptOutOfRange &&
+                    ParameterMetaDataRepository.GetParameterRange(Params[Command.Index, e.RowIndex].Value.ToString(),
                     ref min, ref max, MainV2.comPort.MAV.cs.firmware.ToString()))
                 {
                     if (newvalue > max || newvalue < min)
@@ -591,8 +801,26 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             return sb.ToString();
         }
 
+        // Keys already takes a snapshot. For offline display, index that same snapshot
+        // once and retain the name indexer's first match for duplicate keys.
+        private static Dictionary<string, MAVLink.MAVLinkParam> IndexOfflineRows(
+            MAVLink.MAVLinkParamList parameters, List<string> names)
+        {
+            var snapshot = parameters.ToArray();
+            var byName = new Dictionary<string, MAVLink.MAVLinkParam>(snapshot.Length, StringComparer.Ordinal);
+            foreach (var parameter in snapshot)
+            {
+                var name = parameter.Name;
+                names.Add(name);
+                if (!string.IsNullOrEmpty(name) && !byName.ContainsKey(name))
+                    byName.Add(name, parameter);
+            }
+            return byName;
+        }
+
         internal void processToScreen()
         {
+            PrepareParameterDescriptions();
             toolTip1.RemoveAll();
             Params.Rows.Clear();
             log.Info("processToScreen");
@@ -605,8 +833,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (startup)
             {
-                foreach (string item in MainV2.comPort.MAV.param.Keys)
-                    list.Add(item);
+                Dictionary<string, MAVLink.MAVLinkParam> offlineRows = null;
+                if (MainV2.comPort.BaseStream.IsOpen)
+                    list.AddRange(MainV2.comPort.MAV.param.Keys);
+                else
+                    offlineRows = IndexOfflineRows(MainV2.comPort.MAV.param, list);
 
                 rowlist.Clear();
                 _metadataLoaded.Clear();
@@ -620,20 +851,20 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     if (string.IsNullOrEmpty(value))
                         continue;
 
-                    // Skip if parameter doesn't exist in the param dictionary
-                    if (MainV2.comPort?.MAV?.param == null || !MainV2.comPort.MAV.param.ContainsKey(value))
+                    var parameter = offlineRows != null ? offlineRows[value] : MainV2.comPort?.MAV?.param?[value];
+                    if (parameter == null)
                         continue;
 
                     var row = new DataGridViewRow() { Height = 36 };
                     row.CreateCells(Params);
                     row.Cells[Command.Index].Value = value;
-                    row.Cells[Value.Index].Value = MainV2.comPort.MAV.param[value].ToString();
+                    row.Cells[Value.Index].Value = parameter.ToString();
                     row.Cells[Fav.Index].Value = fav_params.Contains(value);
 
-                    if (MainV2.comPort.MAV.param[value].default_value.HasValue)
+                    if (parameter.default_value.HasValue)
                     {
                         has_defaults = true;
-                        row.Cells[Default_value.Index].Value = MainV2.comPort.MAV.param[value].default_value_to_string();
+                        row.Cells[Default_value.Index].Value = parameter.default_value_to_string();
                     }
                     else
                     {
@@ -667,8 +898,6 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             Params.Rows.AddRange(rowlist.ToArray());
 
             log.Info("about to sort");
-
-            Params.SortCompare += OnParamsOnSortCompare;
 
             Params.Sort(Params.Columns[Command.Index], ListSortDirection.Ascending);
 
@@ -715,6 +944,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             if (Params == null || Params.IsDisposed || Params.Rows.Count == 0)
                 return;
 
+            PrepareParameterDescriptions();
             string firmware;
             try { firmware = MainV2.comPort.MAV.cs.firmware.ToString(); }
             catch { return; }
@@ -741,7 +971,13 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (rowsToLoad.Count == 0) return;
 
-            Task.Run(() => LoadMetadataAndUpdateCells(rowsToLoad, firmware));
+            if (!UseEnhancedParameterDescriptions)
+            {
+                Task.Run(() => LoadMetadataAndUpdateCells(rowsToLoad, firmware));
+                return;
+            }
+            var session = _descriptionSession;
+            Task.Run(() => LoadEnhancedMetadataAndUpdateCells(rowsToLoad, firmware, session));
         }
 
         private void LoadMetadataAndUpdateCells(
@@ -803,6 +1039,49 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 {
                     Params.BeginInvoke((Action)(() =>
                     {
+                        if (UseEnhancedParameterDescriptions) return;
+                        foreach (var u in updates) u();
+                    }));
+                }
+            }
+            catch { }
+        }
+
+        private void LoadEnhancedMetadataAndUpdateCells(
+            List<KeyValuePair<DataGridViewRow, string>> rowsToLoad, string firmware, DescriptionSession session)
+        {
+            // Build the cell-update closures off the UI thread, then apply in one batch.
+            var updates = new List<Action>(rowsToLoad.Count);
+            foreach (var kvp in rowsToLoad)
+            {
+                var row = kvp.Key;
+                var name = kvp.Value;
+                try
+                {
+                    var text = ReadParameterDescription(name, firmware, session);
+                    var capturedRow = row;
+                    updates.Add(() =>
+                    {
+                        if (!IsCurrentDescriptionSession(session)
+                            || capturedRow.DataGridView != Params || capturedRow.Cells[Command.Index].Value?.ToString() != name) return;
+                        ApplyParameterDescriptionToRow(capturedRow, text);
+                    });
+                }
+                catch (Exception ex)
+                {
+                    log.Error(ex);
+                }
+            }
+
+            if (updates.Count == 0) return;
+
+            try
+            {
+                if (Params.IsHandleCreated && !Params.IsDisposed)
+                {
+                    Params.BeginInvoke((Action)(() =>
+                    {
+                        if (IsDisposed || Params.IsDisposed || !IsCurrentDescriptionSession(session)) return;
                         foreach (var u in updates) u();
                     }));
                 }
@@ -813,15 +1092,17 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private void BuildTree()
         {
             treeView1.Nodes.Clear();
-            var currentNode = treeView1.Nodes.Add("All");
+            var labels = new ComponentResourceManager(typeof(ConfigRawParams));
+            var currentNode = treeView1.Nodes.Add(labels.GetString("ParameterTreeRoot.Text") ?? "All");
             string currentPrefix = "";
 
-            // Get command names from the gridview
-            List<string> commands = new List<string>();
+            // Keep first occurrences in grid order, including distinct names that compare equal when sorted.
+            var commands = new List<string>(Params.Rows.Count);
+            var seen = new HashSet<string>(Params.Rows.Count, StringComparer.Ordinal);
             foreach (DataGridViewRow row in Params.Rows)
             {
                 string command = row.Cells[Command.Index].Value.ToString();
-                if (!commands.Contains(command))
+                if (seen.Add(command))
                 {
                     commands.Add(command);
                 }
@@ -849,15 +1130,17 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 }
 
                 string next_param = commands[i + 1];
-                // While the next parameter has a common prefix with this, add branch nodes
-                string nodeToAdd = param.Substring(currentPrefix.Length).Split('_')[0] + "_";
-                while (nodeToAdd.Length > 1 // While the currentPrefix is smaller than param
-                    && param.StartsWith(currentPrefix + nodeToAdd) // And while this parameter starts with currentPrefix+nodeToAdd (needed for edge case where next_param starts with the full name of this param; see Q_PLT_Y_RATE and Q_PLT_Y_RATE_TC)
-                    && next_param.StartsWith(currentPrefix + nodeToAdd)) // And the next parameter also starts with currentPrefix
+                // Only a shared prefix ending at an actual separator creates a branch.
+                // A key can itself be the full first segment of the next key.
+                int separator;
+                while ((separator = param.IndexOf('_', currentPrefix.Length)) > currentPrefix.Length)
                 {
-                    currentPrefix += nodeToAdd;
-                    currentNode = currentNode.Nodes.Add(currentPrefix.Substring(0, currentPrefix.Length - 1));
-                    nodeToAdd = param.Substring(currentPrefix.Length).Split('_')[0] + "_";
+                    var prefix = param.Substring(0, separator + 1);
+                    if (!next_param.StartsWith(prefix))
+                        break;
+
+                    currentPrefix = prefix;
+                    currentNode = currentNode.Nodes.Add(param.Substring(0, separator));
                 }
                 currentNode.Nodes.Add(param);
             }
@@ -986,57 +1269,85 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             DateTime start = DateTime.Now;
             Params.Visible = false;
-            if (searchfor.Length >= 2 || searchfor.Length == 0)
+            try
             {
-                Regex filter = new Regex(searchfor.Replace("*", ".*").Replace("..*", ".*"), RegexOptions.IgnoreCase | RegexOptions.Compiled | RegexOptions.Singleline);
-
-                foreach (DataGridViewRow row in Params.Rows)
+                var rows = Params.Rows.Cast<DataGridViewRow>().ToArray();
+                var visible = rows.Select(row => row.Visible).ToArray();
+                // The checkbox overrides below replace the text result. Avoid populating
+                // the session's description cache for a result that will be discarded.
+                if (!chk_modified.Checked && !chk_none_default.Checked &&
+                    (searchfor.Length >= 2 || searchfor.Length == 0 || UseEnhancedParameterDescriptions))
                 {
-                    string name = row.Cells[Command.Index].Value.ToString();
-                    if (name != filterPrefix.TrimEnd('_') && !name.StartsWith(filterPrefix))
+                    Regex filter = null;
+                    if (searchfor.Length != 0)
                     {
-                        row.Visible = false;
-                        continue;
+                        try { filter = new Regex(searchfor.Replace("*", ".*").Replace("..*", ".*"), RegexOptions.IgnoreCase | RegexOptions.Compiled | RegexOptions.Singleline); }
+                        catch (ArgumentException) { filter = new Regex(Regex.Escape(searchfor), RegexOptions.IgnoreCase | RegexOptions.Singleline); }
                     }
-                    foreach (DataGridViewCell cell in row.Cells)
+
+                    for (int i = 0; i < rows.Length; i++)
                     {
-                        if (cell.Value != null && filter.IsMatch(cell.Value.ToString()))
+                        var row = rows[i];
+                        string name = row.Cells[Command.Index].Value.ToString();
+                        visible[i] = false;
+                        if (name != filterPrefix.TrimEnd('_') && !name.StartsWith(filterPrefix))
+                            continue;
+                        // An empty search matches every name that passed the prefix check.
+                        if (filter == null || (UseEnhancedParameterDescriptions && MatchesParameterDescription(name, filter)))
                         {
-                            row.Visible = true;
-                            break;
+                            visible[i] = true;
+                            continue;
                         }
-                        row.Visible = false;
+                        foreach (DataGridViewCell cell in row.Cells)
+                        {
+                            if (cell.Value != null && filter.IsMatch(cell.Value.ToString()))
+                            {
+                                visible[i] = true;
+                                break;
+                            }
+                        }
                     }
                 }
-            }
 
-            if (chk_modified.Checked)
+                // These are existing overrides, not intersections with the text/prefix filter.
+                if (chk_modified.Checked)
+                    for (int i = 0; i < rows.Length; i++)
+                        visible[i] = _changes.ContainsKey(rows[i].Cells[Command.Index].Value);
+
+                if (chk_none_default.Checked)
+                    for (int i = 0; i < rows.Length; i++)
+                        visible[i] = rows[i].Cells[Default_value.Index].Value.ToString() != rows[i].Cells[Value.Index].Value.ToString();
+
+                ApplyParameterRowVisibility(rows, visible);
+            }
+            finally
             {
-                foreach (DataGridViewRow row in Params.Rows)
-                {
-                    // is it modified? - always show
-                    if (_changes.ContainsKey(row.Cells[Command.Index].Value))
-                    {
-                        row.Visible = true;
-                    }
-                    else
-                    {
-                        row.Visible = false;
-                    }
-                }
+                Params.Visible = true;
             }
-
-            if (chk_none_default.Checked)
-            {
-                foreach (DataGridViewRow row in Params.Rows)
-                {
-                    row.Visible = row.Cells[Default_value.Index].Value.ToString() != row.Cells[Value.Index].Value.ToString();
-                }
-            }
-
-            Params.Visible = true;
-
             log.InfoFormat("Filter: {0}ms", (DateTime.Now - start).TotalMilliseconds);
+        }
+
+        private void ApplyParameterRowVisibility(DataGridViewRow[] rows, bool[] visible)
+        {
+            if (!rows.Where((row, index) => row.Visible != visible[index]).Any())
+                return;
+
+            var current = Params.CurrentCell;
+            var selected = Params.SelectedCells.Cast<DataGridViewCell>().ToArray();
+            // A live row visibility change recalculates the native grid layout. Change the
+            // states while detached, then attach the same complete, already ordered row set once.
+            // Hidden rows remain available to export, subsequent searches and metadata updates.
+            Params.Rows.Clear();
+            for (int i = 0; i < rows.Length; i++)
+                rows[i].Visible = visible[i];
+            Params.Rows.AddRange(rows);
+
+            if (current != null && current.OwningRow.Visible && current.OwningColumn.Visible)
+                Params.CurrentCell = current;
+            Params.ClearSelection();
+            foreach (var cell in selected)
+                if (cell.OwningRow.Visible)
+                    cell.Selected = true;
         }
 
         private void BUT_reset_params_Click(object sender, EventArgs e)
@@ -1081,6 +1392,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             _filterTimer.Stop();
             Invoke((Action)delegate
            {
+               PrepareParameterDescriptions();
                filterList(txt_search.Text);
                optionsControlUpateBounds();
                ScheduleVisibleMetadataLoad();
@@ -1118,8 +1430,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 else
                 {
                     // remove entry
-                    var list = Settings.Instance.GetList("fav_params");
-                    Settings.Instance.SetList("fav_params", list.Where(s => s != name));
+                    Settings.Instance.RemoveList("fav_params", name);
                 }
 
                 Params.Sort(Command, ListSortDirection.Ascending);
@@ -1181,6 +1492,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void BUT_refreshTable_Click(object sender, EventArgs e)
         {
+            _descriptionSession = null;
             startup = true;
             processToScreen();
             startup = false;
@@ -1188,9 +1500,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void treeView1_AfterSelect(object sender, TreeViewEventArgs e)
         {
-            string txt = treeView1.SelectedNode.Text + "_";
-            if (txt == "All_") txt = "";
-            filterPrefix = txt;
+            // Root identity is independent of its localized caption. Child names remain raw parameter prefixes.
+            filterPrefix = e.Node.Parent == null ? "" : e.Node.Text + "_";
             FilterTimerOnElapsed(null, null);
         }
 
@@ -1227,21 +1538,26 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         }
 
         Control optionsControl;
+        private static void ClearParameterOptionsControl(Control host, ref Control optionsControl)
+        {
+            if (optionsControl != null)
+            {
+                try
+                {
+                    host.Controls.Remove(optionsControl);
+                    optionsControl.Dispose();
+                } catch { }
+                optionsControl = null;
+            }
+        }
+
         // Create and place the relevant control in the options column when a row is entered
         private void Params_RowEnter(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
                 return;
 
-            if (optionsControl != null)
-            {
-                try
-                {
-                    Params.Controls.Remove(optionsControl);
-                    optionsControl.Dispose();
-                } catch { }
-                optionsControl = null;
-            }
+            ClearParameterOptionsControl(Params, ref optionsControl);
 
             string param_name = Params[Command.Index, e.RowIndex].Value.ToString();
             string vehicle = MainV2.comPort.MAV.cs.firmware.ToString();
@@ -1266,7 +1582,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                     list.Add(new MAVLink.MAVLinkParam(param_name, double.Parse(Params[Value.Index, e.RowIndex].Value.ToString(), CultureInfo.InvariantCulture),
                         type));
-                    mcb.setup(param_name, list);
+                    mcb.setup(param_name, list, ParameterBitmaskLabel(param_name));
                     mcb.ValueChanged += (o, x, value) =>
                     {
                         Params.CurrentRow.Cells[Value.Index].Value = value;
@@ -1286,7 +1602,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             {
                 ComboBox cmb = new ComboBox() { Dock = DockStyle.Fill };
                 cmb.DropDownStyle = ComboBoxStyle.DropDownList;
-                cmb.DataSource = options;
+                cmb.DataSource = UseEnhancedParameterDescriptions ? BilingualParameterOptions(param_name, options) : options;
                 cmb.DisplayMember = "Value";
                 cmb.ValueMember = "Key";
 
@@ -1335,6 +1651,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 {
                     cmb.SelectedIndex = -1;
                 }
+
+                if (UseEnhancedParameterDescriptions)
+                    ConfigureCompactParameterOptions(cmb, options);
 
                 // When the combo box selection changes, update the cell value
                 cmb.SelectedIndexChanged += (s, a) =>
@@ -1423,7 +1742,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void Params_RowHeightChanged(object sender, DataGridViewRowEventArgs e)
         {
-            if(e.Row == Params.CurrentRow || e.Row.Index + 1 == Params.CurrentRow.Index)
+            var currentRow = Params.CurrentRow;
+            if (currentRow != null && (e.Row == currentRow || e.Row.Index + 1 == currentRow.Index))
             {
                 optionsControlUpateBounds();
             }

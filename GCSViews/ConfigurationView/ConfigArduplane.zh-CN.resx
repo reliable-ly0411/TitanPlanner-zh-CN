@@ -556,4 +556,5 @@
   <data name="$this.ToolTip" xml:space="preserve">
     <value />
   </data>
+  <data name="label84.Text" xml:space="preserve"><value>俯仰配平</value></data>
 </root>

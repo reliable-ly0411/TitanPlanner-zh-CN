@@ -1,4 +1,5 @@
-﻿using System;
+﻿using UiText = MissionPlanner.Utilities.UiText;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -7,6 +8,7 @@ using System.Windows.Forms;
 using log4net;
 using MissionPlanner.ArduPilot;
 using MissionPlanner.Controls;
+using MethodInvoker = System.Windows.Forms.MethodInvoker;
 
 namespace MissionPlanner.GCSViews.ConfigurationView
 {
@@ -205,7 +207,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             TXT_terminal.ReadOnly = false;
             TXT_terminal.Clear();
-            addText("Starting REPL\n");
+            addText(UiText.Translate("Starting REPL\n"));
             BUT_disconnect.Enabled = true;
             try
             {

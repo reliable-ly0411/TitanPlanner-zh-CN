@@ -17,7 +17,7 @@ jobs:
           fetch-depth: 10
 
       - name: Cache multiple paths
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: |
             **/obj/**
@@ -47,7 +47,7 @@ jobs:
           dotnet --list-sdks
           msbuild -v:m -restore  -p:Configuration=Release "ExtLibs\Xamarin\Xamarin.iOS\Xamarin.iOS.csproj"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ios
           path: ExtLibs/Xamarin/Xamarin.iOS/bin/iPhoneSimulator/Release/
@@ -63,7 +63,7 @@ jobs:
           fetch-depth: 10
 
       - name: Cache multiple paths
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: |
             **/obj/**
@@ -101,13 +101,13 @@ jobs:
           cd ExtLibs/Xamarin/Xamarin.MacOS/bin/Release/
           create-dmg 'Mission Planner.app' --dmg-title='Mission Planner'
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: osx
           path: |
             ExtLibs/Xamarin/Xamarin.MacOS/bin/Release/*.dmg
 
-      - uses: "marvinpinto/action-automatic-releases@v1.2.1"
+      - uses: marvinpinto/action-automatic-releases@919008cf3f741b179569b7a6fb4d8860689ab7f0 # v1.2.1
         if: ${{ github.repository == 'ArduPilot/MissionPlanner' && github.event_name == 'push' }}
         with:
           repo_token: "${{ secrets.GITHUB_TOKEN }}"

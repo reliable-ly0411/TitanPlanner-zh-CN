@@ -114,6 +114,13 @@ class WorkflowPolicyTests(unittest.TestCase):
         text=workflow('verify-release-candidate.yml')
         self.assertIn('evidence.py verify',text)
         self.assertIn('exit 1',text)
+    def test_external_actions_are_pinned(self):
+        for path in (ROOT / '.github/workflows').glob('*.y*ml'):
+            for action in re.findall(r'^[ -]*uses:\s*([^\s#]+)', path.read_text(), re.M):
+                with self.subTest(path=path.name, action=action):
+                    if not action.startswith('./'):
+                        self.assertRegex(action, r'@[a-f0-9]{40}$')
+
     def test_ordinary_checks_are_lightweight(self):
         name='policy-checks.yml' if CONFIG['upstream'].startswith('Titan-') else 'release-checks.yml'
         text=workflow(name)
@@ -124,8 +131,24 @@ class WorkflowPolicyTests(unittest.TestCase):
     def test_titan_source_checks_use_candidate_not_base(self):
         if not CONFIG['upstream'].startswith('Titan-'):return
         text=workflow('sync-upstream.yml')
-        self.assertIn('git checkout --detach "$SOURCE_SHA"',text)
-        self.assertIn('scripts/localization/verify_zh_hans.py',text)
+        prepare, rest = text.split('\n  validate-source:\n')
+        validate, rest = rest.split('\n  advance-source:\n')
+        advance = rest.split('\n  sync:\n')[0]
+        self.assertIn('permissions:\n      contents: read\n', validate)
+        self.assertIn('ref: ${{ needs.source.outputs.sha }}', validate)
+        self.assertIn('persist-credentials: false', validate)
+        for forbidden in ('write', 'GH_TOKEN', 'secrets.', 'github.token', 'outputs:\n'):
+            self.assertNotIn(forbidden, validate)
+        for check in ('scripts/localization/verify_zh_hans.py', 'unittest discover'):
+            self.assertIn(check, validate)
+            self.assertNotIn(check, prepare + advance)
+        self.assertIn('needs: [source, validate-source]', advance)
+        self.assertIn('BASE_SHA: ${{ needs.source.outputs.base }}', advance)
+        self.assertIn('SOURCE_SHA: ${{ needs.source.outputs.sha }}', advance)
+        self.assertNotIn('needs.validate-source.outputs', advance)
+        for writer in (prepare, advance):
+            self.assertIn('ref: ${{ github.workflow_sha }}', writer)
+            self.assertEqual(writer.count('uses: actions/checkout@'), writer.count('persist-credentials: false'))
         native=workflow('main.yml')
         for required in ['test_windows.ps1','check_audit.py','test_msi.py','-Configuration Debug','receipt.py']:
             self.assertIn(required,native)

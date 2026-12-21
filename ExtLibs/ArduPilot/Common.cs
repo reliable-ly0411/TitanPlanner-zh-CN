@@ -292,11 +292,57 @@ union px4_custom_mode {
             return mav.aptype.ToString().StartsWith("VTOL_");
         }
 
-        public static string speechConversion(MAVState MAV, string input)
+        private static ModeMenuPresentation SpeechModePresentation(MAVState mav)
+        {
+            switch (mav.cs.firmware)
+            {
+                case Firmwares.ArduCopter2: return ModeMenuPresentation.Hover;
+                case Firmwares.ArduPlane: return ModeMenuPresentation.Circle;
+                case Firmwares.ArduRover: return ModeMenuPresentation.Rover;
+                case Firmwares.ArduTracker: return ModeMenuPresentation.Tracker;
+                default: return ModeMenuPresentation.Unspecified;
+            }
+        }
+
+        public static bool UseEnhancedSpeech =>
+            CultureInfo.CurrentUICulture.Name == "zh-CN";
+
+        private static string SpokenUnit(string unit)
+        {
+            switch (unit)
+            {
+                case "m": return "米";
+                case "ft": return "英尺";
+                case "m/s": return "米每秒";
+                case "fps": return "英尺每秒";
+                case "kph": return "千米每小时";
+                case "mph": return "英里每小时";
+                case "kts": return "节";
+                default: return unit;
+            }
+        }
+
+        private static string SpokenMode(string mode, ModeMenuPresentation presentation)
+        {
+            if (mode == "Unknown") return "未知模式";
+            if (mode == "Auto: Landing") return "自动降落";
+            if (mode == "Auto: Takeoff") return "自动起飞";
+            if (mode == "Auto: Ready") return "自动模式已就绪";
+            if (mode == "Loiter" && presentation == ModeMenuPresentation.Unspecified) return "悬停或盘旋";
+            return FlightModeDisplay.ForSpeech(mode, presentation);
+        }
+
+        public static string SpeechConversionForPlayback(MAVState mav, string input) =>
+            SpeechConversion(mav, input, UseEnhancedSpeech);
+
+        public static string speechConversion(MAVState MAV, string input) =>
+            SpeechConversion(MAV, input, false);
+
+        private static string SpeechConversion(MAVState MAV, string input, bool localize)
         {
             if (MAV.cs.wpno == 0)
             {
-                input = input.Replace("{wpn}", "Home");
+                input = input.Replace("{wpn}", localize ? UiText.Translate("Home") : "Home");
             }
             else
             {
@@ -315,7 +361,8 @@ union px4_custom_mode {
 
             input = input.Replace("{gsp}", MAV.cs.groundspeed.ToString("0"));
 
-            input = input.Replace("{mode}", MAV.cs.mode.ToString());
+            string mode = MAV.cs.mode.ToString();
+            input = input.Replace("{mode}", localize ? SpokenMode(mode, SpeechModePresentation(MAV)) : mode);
 
             input = input.Replace("{batv}", MAV.cs.battery_voltage.ToString("0.00", CultureInfo.InstalledUICulture));
 
@@ -337,8 +384,8 @@ union px4_custom_mode {
                 (new TimeSpan(0, 0, 0, (int)MAV.cs.timeInAir)).ToString());
 
 
-            input = input.Replace("{altunit}", CurrentState.AltUnit);
-            input = input.Replace("{speedunit}", CurrentState.SpeedUnit);
+            input = input.Replace("{altunit}", localize ? SpokenUnit(CurrentState.AltUnit) : CurrentState.AltUnit);
+            input = input.Replace("{speedunit}", localize ? SpokenUnit(CurrentState.SpeedUnit) : CurrentState.SpeedUnit);
 
 
             try

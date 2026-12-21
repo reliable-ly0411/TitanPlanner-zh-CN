@@ -1,4 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="localization/zh-Hans/message-reference.zh-CN.xml"
+                      LogicalName="MissionPlanner.MessageReference.xml" WithCulture="false" />
+  </ItemGroup>
   <PropertyGroup>
     <!-- Only the application output moves; dependency target frameworks stay isolated. -->
     <OutDir Condition="'$(TitanPlannerOutputDirectory)' != ''">$(TitanPlannerOutputDirectory)</OutDir>
@@ -124,13 +128,10 @@
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.Speech" />
     <Reference Include="System.Web, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-    <Reference Include="System.Web.Extensions" />
-    <Reference Include="Updater, Version=1.0.7056.19890, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>Updater\bin\Release\Updater.exe</HintPath>
-      <SpecificVersion>False</SpecificVersion>
-    </Reference>
   </ItemGroup>
   <ItemGroup>
+    <!-- built from source with the planner, so Updater.exe ships as its code and manifest say -->
+    <ProjectReference Include="Updater\Updater.csproj" />
     <ProjectReference Include="ExtLibs\7zip\7zip.csproj" />
     <ProjectReference Include="ExtLibs\alglibnet\alglibnet.csproj" />
     <ProjectReference Include="ExtLibs\Antenna\MissionPlanner.Antenna.csproj" />
@@ -181,12 +182,6 @@
     <ProjectReference Include="ExtLibs\Zeroconf\Zeroconf\Zeroconf.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Accord.Imaging">
-      <Version>3.8.0</Version>
-    </PackageReference>
-    <PackageReference Include="Accord.Vision">
-      <Version>3.8.0</Version>
-    </PackageReference>
     <PackageReference Include="AsyncFixer">
       <Version>1.5.1</Version>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -207,16 +202,16 @@
     </PackageReference>
     <PackageReference Include="Flurl" version="3.0.2" targetFramework="net462" />
     <PackageReference Include="Flurl.Http" version="3.2.0" targetFramework="net462" />
-    <PackageReference Include="GDAL" Version="2.3.2" />
+    <PackageReference Include="GDAL" Version="3.12.1" />
     <PackageReference Include="GDAL.Native">
-      <Version>2.3.2</Version>
+      <Version>3.12.1</Version>
     </PackageReference>
     <PackageReference Include="GeoidHeightsDotNet">
       <Version>1.0.1</Version>
     </PackageReference>
     <PackageReference Include="GeoJSON.Net" version="1.1.64" targetFramework="net462" />
-    <PackageReference Include="IronPython" version="3.4.1" targetFramework="net462" />
-    <PackageReference Include="IronPython.StdLib" version="3.4.1" targetFramework="net462" />
+    <PackageReference Include="IronPython" version="3.4.2" targetFramework="net462" />
+    <PackageReference Include="IronPython.StdLib" version="3.4.2" targetFramework="net462" />
     <PackageReference Include="JetBrains.Profiler.SelfApi">
       <Version>2.0.2</Version>
     </PackageReference>
@@ -226,6 +221,8 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
+    <!-- SSH.NET 2026.0.0 resolves a vulnerable version on .NET Framework (GHSA-jhxf-6qff-p2jg). -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageReference Include="Microsoft.Diagnostics.Runtime">
       <Version>1.1.127808</Version>
     </PackageReference>
@@ -810,6 +807,16 @@
     <Content Include="mavextra.py">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <EmbeddedResource Include="Resources\Appearance\built-in-mission-planner.ico;Resources\Appearance\built-in-titan-planner.ico;Resources\Appearance\built-in-mfe.ico;Resources\Appearance\built-in-mfe.jpg">
+      <LogicalName>MissionPlanner.Appearance.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <Content Include="Resources\Appearance\NOTICE.txt">
+      <TargetPath>Appearance-NOTICE.txt</TargetPath>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="COPYING.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="mpdesktop.ico">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
@@ -1234,11 +1241,25 @@
   <ItemGroup>
     <EmbeddedResource Include="Plugins\example23-switch.resx" />
     <EmbeddedResource Include="Resources\DefaultQuickViewSettings.csv" />
+    <EmbeddedResource Include="Resources\LRH.svg" />
+    <EmbeddedResource Include="Resources\LocalizedBrandLogo.png" />
+    <EmbeddedResource Include="Resources\ToolbarBrand\Px4.png;Resources\ToolbarBrand\ArduPilot.png;Resources\ToolbarBrand\MfeLightToolbar.png;Resources\ToolbarBrand\MfeDarkToolbar.png;Resources\TD_MP_light.png;Resources\TD_MP.png">
+      <LogicalName>MissionPlanner.Resources.ToolbarBrand.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+    <Content Include="Resources\ToolbarBrand\NOTICE.txt">
+      <TargetPath>ToolbarBrand-NOTICE.txt</TargetPath>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Update="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+  </ItemGroup>
+  <!-- TitanPlanner: upstream's example plugins aren't shipped, as each is compiled at every launch. Their items above
+       are left as upstream has them, for merges; this takes them back out (Program.CleanupFiles removes an install's). -->
+  <ItemGroup>
+    <None Remove="Plugins\example*.cs;plugins\example*.cs" />
   </ItemGroup>
 </Project>

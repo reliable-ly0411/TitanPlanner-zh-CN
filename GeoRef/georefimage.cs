@@ -86,7 +86,7 @@ namespace MissionPlanner.GeoRef
 
         private void BUT_browselog_Click(object sender, EventArgs e)
         {
-            openFileDialog1.Filter = "Logs|*.log;*.tlog;*.bin;*.BIN";
+            openFileDialog1.Filter = UiText.Translate("Logs") + "|*.log;*.tlog;*.bin;*.BIN";
             openFileDialog1.ShowDialog();
 
             if (File.Exists(openFileDialog1.FileName))
@@ -155,7 +155,7 @@ namespace MissionPlanner.GeoRef
                         out seconds) ==
                     false)
                 {
-                    AppendText("Offset number not in correct format. Use . as decimal separator\n");
+                    AppendText(UiText.Translate("Offset number not in correct format. Use . as decimal separator\n"));
                     return;
                 }
             }
@@ -196,7 +196,7 @@ namespace MissionPlanner.GeoRef
             }
             catch (Exception ex)
             {
-                AppendText("Error " + ex.ToString());
+                AppendText(UiText.Format($"Error {ex.ToString()}"));
             }
 
             log.Info("Draw to Map");
@@ -262,7 +262,7 @@ namespace MissionPlanner.GeoRef
             double offset = georef.EstimateOffset(TXT_logfile.Text, TXT_jpgdir.Text, UseGpsorGPS2(), chk_cammsg.Checked,
                 AppendText);
 
-            AppendText("Offset around :  " + offset.ToString(CultureInfo.InvariantCulture) + "\n\n");
+            AppendText(UiText.Format($"Offset around :  {offset.ToString(CultureInfo.InvariantCulture)}\n\n"));
         }
 
         private void BUT_Geotagimages_Click(object sender, EventArgs e)
@@ -282,7 +282,7 @@ namespace MissionPlanner.GeoRef
 
             if (georef.picturesInfo == null)
             {
-                AppendText("no valid matchs");
+                AppendText(UiText.Translate("no valid matchs"));
                 return;
             }
 
@@ -315,7 +315,7 @@ namespace MissionPlanner.GeoRef
                 }
             }
 
-            AppendText("GeoTagging FINISHED \n\n");
+            AppendText(UiText.Translate("GeoTagging FINISHED \n\n"));
         }
 
         private void BUT_networklinkgeoref_Click(object sender, EventArgs e)

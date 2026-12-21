@@ -159,9 +159,7 @@
   <data name="label7.Text" xml:space="preserve">
     <value>最小</value>
   </data>
-  <data name="groupBox4.Text" xml:space="preserve">
-    <value>Rover</value>
-  </data>
+  <data name="groupBox4.Text" xml:space="preserve"><value>导航</value></data>
   <data name="label4.Text" xml:space="preserve">
     <value>防抖</value>
   </data>

@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -44,6 +45,9 @@ namespace MissionPlanner.Controls.PreFlight
         {
             _parent = parent;
             InitializeComponent();
+            ConfigureColorHeadings();
+            ReserveFieldHeadingSpace();
+            FollowHorizontalScrolling();
 
             if (DesignMode)
             {
@@ -51,6 +55,92 @@ namespace MissionPlanner.Controls.PreFlight
             }
                         
             reload();
+        }
+
+        private void ReserveFieldHeadingSpace()
+        {
+            if (!string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.Ordinal))
+                return;
+
+            int minimumTop = panel1.Top;
+            var headings = new[] { label1, label2, label3, label6 };
+            Action reserve = () =>
+            {
+                // Keep the existing bottom and button row; only reserve the height needed above the scrolling rows.
+                int bottom = panel1.Bottom;
+                int top = Math.Min(bottom, Math.Max(minimumTop, headings.Max(heading => heading.Bottom) + 2));
+                if (top != panel1.Top)
+                    panel1.SetBounds(panel1.Left, top, panel1.Width, bottom - top, BoundsSpecified.Y | BoundsSpecified.Height);
+            };
+
+            foreach (var heading in headings)
+                heading.SizeChanged += (sender, args) => reserve();
+            Shown += (sender, args) => reserve();
+            reserve();
+        }
+
+        private void FollowHorizontalScrolling()
+        {
+            var headings = new[] { label1, label2, label3, label5, label6, label7 };
+            var lefts = headings.Select(heading => heading.Left).ToArray();
+            Action<int> align = offset =>
+            {
+                for (int i = 0; i < headings.Length; i++)
+                    if (headings[i].Left != lefts[i] - offset)
+                        headings[i].Left = lefts[i] - offset;
+            };
+            panel1.Scroll += (sender, args) =>
+            {
+                if (args.ScrollOrientation == ScrollOrientation.HorizontalScroll)
+                    align(args.NewValue);
+            };
+            panel1.Layout += (sender, args) => align(-panel1.AutoScrollPosition.X);
+            Shown += (sender, args) => align(-panel1.AutoScrollPosition.X);
+        }
+
+        private void ConfigureColorHeadings()
+        {
+            var hints = new ToolTip();
+            foreach (var heading in new[] { label5, label7 })
+            {
+                heading.AccessibleName = heading.Text;
+                hints.SetToolTip(heading, heading.Text);
+            }
+            Disposed += (sender, args) => hints.Dispose();
+
+            if (string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.Ordinal))
+            {
+                // These headers sit directly above the two color controls.
+                label5.Text = "成立";
+                label7.Text = "不成立";
+                label5.SizeChanged += (sender, args) => AlignColorHeadings();
+                label7.SizeChanged += (sender, args) => AlignColorHeadings();
+                Shown += (sender, args) => AlignColorHeadings();
+                panel1.LocationChanged += (sender, args) => AlignColorHeadings();
+                AlignColorHeadings();
+                return;
+            }
+
+            string trueCaption = label5.Text;
+            string falseCaption = label7.Text;
+            int falseLeft = label7.Left;
+            EventHandler fitHeadings = (sender, args) =>
+            {
+                int fullRight = falseLeft + TextRenderer.MeasureText(falseCaption, label7.Font).Width;
+                bool compact = fullRight > ClientSize.Width;
+                label5.Text = compact ? "True" : trueCaption;
+                label7.Text = compact ? "False" : falseCaption;
+            };
+            ClientSizeChanged += fitHeadings;
+            Shown += fitHeadings;
+        }
+
+        private void AlignColorHeadings()
+        {
+            // The standard form can use larger native fonts at unchanged design coordinates.
+            // Keep each full header immediately above the scrolling rows.
+            label5.Top = Math.Max(0, panel1.Top - label5.Height - 2);
+            label7.Top = Math.Max(0, panel1.Top - label7.Height - 2);
         }
 
         public void AddNewCheck()

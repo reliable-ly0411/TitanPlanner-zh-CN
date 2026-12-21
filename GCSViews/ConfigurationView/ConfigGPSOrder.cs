@@ -17,24 +17,48 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         public ConfigGPSOrder()
         {
             InitializeComponent();
+            if (string.Equals(System.Globalization.CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase))
+                myDataGridView1.CellFormatting += FormatGpsRowName;
+        }
+
+        private void FormatGpsRowName(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.ColumnIndex != nameDataGridViewTextBoxColumn.Index)
+                return;
+            switch (e.Value as string)
+            {
+                case "GPS Override 1": e.Value = "手动指定 GPS 1"; break;
+                case "GPS Override 2": e.Value = "手动指定 GPS 2"; break;
+                case "GPS Detect 1": e.Value = "自动检测 GPS 1"; break;
+                case "GPS Detect 2": e.Value = "自动检测 GPS 2"; break;
+                default: return;
+            }
+            e.FormattingApplied = true;
         }
 
         public void Activate()
         {
-            if (!MainV2.comPort.MAV.param.ContainsKey("GPS1_CAN_OVRIDE"))
+            if (!MainV2.comPort.MAV.param.ContainsKey("GPS1_CAN_OVRIDE") ||
+                !MainV2.comPort.MAV.param.ContainsKey("GPS2_CAN_OVRIDE"))
             {
                 this.Enabled = false;
                 return;
             }
 
-            // get the detected id's
-            var id1 = MainV2.comPort.MAV.param["GPS_CAN_NODEID1"];
-            var id2 = MainV2.comPort.MAV.param["GPS_CAN_NODEID2"];
+            // get the detected id's (GPS_CAN_NODEID1/2 on older firmware)
+            var id1 = MainV2.comPort.MAV.param[new[] { "GPS1_CAN_NODEID", "GPS_CAN_NODEID1" }];
+            var id2 = MainV2.comPort.MAV.param[new[] { "GPS2_CAN_NODEID", "GPS_CAN_NODEID2" }];
+            if (id1 == null || id2 == null)
+            {
+                this.Enabled = false;
+                return;
+            }
 
             // get the override id's
             var id1ovr = MainV2.comPort.MAV.param["GPS1_CAN_OVRIDE"];
             var id2ovr = MainV2.comPort.MAV.param["GPS2_CAN_OVRIDE"];
 
+            this.Enabled = true;
             var list = new List<GPSCAN>();
 
             if (id1ovr.Value != 0)

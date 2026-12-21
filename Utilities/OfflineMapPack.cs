@@ -452,7 +452,7 @@ namespace MissionPlanner.Utilities
                             done++;
                             if (done % 50 == 0)
                                 progress?.Invoke((int)Math.Min(99, done * 100 / expected),
-                                    string.Format("Packing tiles {0:N0} / ~{1:N0}", done, expected));
+                                    string.Format(UiText.Translate("Packing tiles {0:N0} / ~{1:N0}"), done, expected));
                         }
                     }
 
@@ -544,7 +544,7 @@ namespace MissionPlanner.Utilities
 
                     index++;
                     if (index % 50 == 0)
-                        progress?.Invoke(index * 100 / total, string.Format("Copying tiles {0:N0} / {1:N0}", index, total));
+                        progress?.Invoke(index * 100 / total, string.Format(UiText.Translate("Copying tiles {0:N0} / {1:N0}"), index, total));
 
                     if (string.Equals(entry.FullName, ManifestName, StringComparison.OrdinalIgnoreCase))
                     {

@@ -30,8 +30,56 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         public ConfigDroneCAN()
         {
             InitializeComponent();
+            SetLogLevelCaption();
+
+            // Localize the captions only. Both selection handlers require the original enum.
+            if (System.Globalization.CultureInfo.CurrentUICulture.Name == "zh-CN")
+            {
+                // Measure the single-line headers after DPI scaling, including each sort glyph.
+                Load += (sender, e) =>
+                {
+                    foreach (var column in new DataGridViewColumn[]
+                    {
+                        healthDataGridViewTextBoxColumn, uptimeDataGridViewTextBoxColumn,
+                        hardwareVersionDataGridViewTextBoxColumn, SoftwareVersion, Node, Level, Source
+                    })
+                    {
+                        column.HeaderCell.Style.WrapMode = DataGridViewTriState.False;
+                        int width = column.GetPreferredWidth(DataGridViewAutoSizeColumnMode.ColumnHeader, true);
+                        column.Width = Math.Max(column.Width, width + 4);
+                    }
+                };
+
+                cmb_interfacetype.Format += (sender, e) =>
+                {
+                    if (!(e.ListItem is ConnectionTypes type))
+                        return;
+
+                    var key = "DroneCAN interface: " + type;
+                    var caption = UiText.Translate(key);
+                    if (caption != key)
+                        e.Value = caption;
+                };
+            }
 
             uAVCANModelBindingSource.DataSource = allnodes;
+        }
+
+        private void SetLogLevelCaption()
+        {
+            if (System.Globalization.CultureInfo.CurrentUICulture.Name != "zh-CN")
+                return;
+
+            const string key = "DroneCAN log column: Level";
+            var caption = UiText.Translate(key);
+            if (caption == key)
+                return;
+
+            Level.HeaderText = caption;
+            var font = DGDebug.ColumnHeadersDefaultCellStyle.Font ?? DGDebug.Font;
+            // Keep this a normal resizable column; reserve room for the header's sort glyph.
+            int width = TextRenderer.MeasureText(caption + "  ▼", font).Width;
+            Level.Width = Math.Max(Level.Width, width);
         }
 
         List<DroneCANModel> allnodes = new List<DroneCANModel>();
@@ -48,6 +96,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             cmb_networkinterface.DataSource = System.Net.NetworkInformation.NetworkInterface.GetAllNetworkInterfaces()
                 .Where(inter => inter.SupportsMulticast &&
                     inter.OperationalStatus == System.Net.NetworkInformation.OperationalStatus.Up &&
+                    // on .NET GetIPv4Properties throws for an adapter without IPv4 instead of returning null
+                    inter.Supports(NetworkInterfaceComponent.IPv4) &&
                     inter.GetIPProperties().GetIPv4Properties() != null).ToList();
 
             cmb_networkinterface.DisplayMember = "Description";
@@ -1516,7 +1566,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             BusInUse = bus;
             but_filter.Enabled = false;
 
-            var p = inter.GetIPProperties().GetIPv4Properties();
+            var p = inter.Supports(NetworkInterfaceComponent.IPv4) ? inter.GetIPProperties().GetIPv4Properties() : null;
             if (p == null)
             {
                 CustomMessageBox.Show(UiText.Translate("No IPv4 properties found"));

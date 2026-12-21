@@ -1,4 +1,5 @@
-﻿using MissionPlanner.Utilities;
+﻿using MissionPlanner.Controls;
+using MissionPlanner.Utilities;
 using System;
 using System.Windows.Forms;
 
@@ -20,6 +21,17 @@ namespace MissionPlanner.Warnings
             CustomWarning.defaultsrc = MainV2.comPort.MAV.cs;
             item.SetField(item.Name);
 
+            if (System.Globalization.CultureInfo.CurrentUICulture.Name == "zh-CN")
+            {
+                // Text is the editable field name, condition token or saved color.
+                // Localize only the open list and the hover hint.
+                var hints = new ToolTip();
+                Disposed += (sender, args) => hints.Dispose();
+                DescribeOptions(CMB_Source, TelemetryFieldPresentation.SourceFieldLabel, hints);
+                DescribeOptions(CMB_condition, ConditionCaption, hints);
+                DescribeOptions(CMB_color, ColorCaption, hints);
+            }
+
             CMB_condition.DataSource = Enum.GetNames(typeof(CustomWarning.Conditional));
             CMB_color.DataSource = Enum.GetNames(typeof(CustomWarning.WarningColors));
 
@@ -29,6 +41,40 @@ namespace MissionPlanner.Warnings
             custwarning = item;
 
             updateDisplay();
+        }
+
+        private static void DescribeOptions(ComboBox list, Func<string, string> caption, ToolTip hints)
+        {
+            ComboBoxCaptions.Attach(list, caption, padding: 0);
+            list.MouseEnter += (sender, args) =>
+            {
+                var value = list.SelectedItem as string;
+                hints.SetToolTip(list, value != null && value == list.Text ? caption(value) : null);
+            };
+        }
+
+        private static string ConditionCaption(string token)
+        {
+            switch (token)
+            {
+                case "NONE": return "不比较 (NONE)";
+                case "LT": return "小于 (LT)";
+                case "LTEQ": return "小于或等于 (LTEQ)";
+                case "EQ": return "等于 (EQ)";
+                case "GT": return "大于 (GT)";
+                case "GTEQ": return "大于或等于 (GTEQ)";
+                case "NEQ": return "不等于 (NEQ)";
+                default: return token;
+            }
+        }
+
+        private static string ColorCaption(string token)
+        {
+            if (token == "NoColor")
+                return "不着色 (NoColor)";
+            var key = "HUD color: " + token;
+            var label = UiText.Translate(key);
+            return label == key ? token : label;
         }
 
         public void updateDisplay()
@@ -153,7 +199,7 @@ namespace MissionPlanner.Warnings
             this.TXT_warningtext.Name = "TXT_warningtext";
             this.TXT_warningtext.Size = new System.Drawing.Size(236, 20);
             this.TXT_warningtext.TabIndex = 4;
-            this.TXT_warningtext.Text = UiText.Translate("WARNING: {name} is {value}");
+            this.TXT_warningtext.Text = SpeechWording.Default("WARNING: {name} is {value}");
             this.TXT_warningtext.TextChanged += new System.EventHandler(this.TXT_warningtext_TextChanged);
             //
             // but_addchild
@@ -319,7 +365,7 @@ namespace MissionPlanner.Warnings
             {
                 //It is regular SpeakAndText item
                 but_addchild.Enabled = true;
-                TXT_warningtext.Text = UiText.Translate("WARNING: {name} is {value}");
+                TXT_warningtext.Text = SpeechWording.Default("WARNING: {name} is {value}");
                 TXT_warningtext.Enabled = true;
                 NUM_repeattime.Value = 10;
                 NUM_repeattime.Enabled = true;

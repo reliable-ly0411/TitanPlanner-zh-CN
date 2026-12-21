@@ -124,8 +124,51 @@ namespace MissionPlanner
         [STAThread]
         public static void Main(string[] args)
         {
+            StartMulticoreJit();
+            // the theme's reader (XmlSerializer makes its code the first time a type is read), on another core while
+            // the settings and logging start; ThemeManager.LoadTheme's then comes from its cache
+            Task.Run(() =>
+            {
+                try
+                {
+                    new System.Xml.Serialization.XmlSerializer(typeof(ThemeColorTable));
+                }
+                catch
+                {
+                    // made when the theme loads
+                }
+            });
             Start(args);
         }
+
+        /// <summary>
+        /// .NET's multicore JIT: the methods the last launch compiled are compiled again on other cores as this one
+        /// starts, from the profile it recorded, so most of them are ready when the startup reaches them. The profile
+        /// is in the user's local app data and written as the app exits.
+        /// </summary>
+        private static void StartMulticoreJit()
+        {
+#if !LIB
+            try
+            {
+                var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                    Settings.AppConfigName);
+                Directory.CreateDirectory(folder);
+                System.Runtime.ProfileOptimization.SetProfileRoot(folder);
+                System.Runtime.ProfileOptimization.StartProfile("startup.jitprofile");
+            }
+            catch
+            {
+                // compiled as it is reached
+            }
+#endif
+        }
+
+#if !LIB
+        // GDAL's setup (its native libraries and projections, a quarter of a second), started on another core
+        // once logging is up and taken where the map providers are added
+        private static Task<IGDAL> gdalSetup;
+#endif
 
         public static async void TraceMe(bool start = true)
         {
@@ -172,6 +215,82 @@ namespace MissionPlanner
             }
         }
 
+        // the argument that starts TitanPlanner resetting its settings, with the last run's process id after it
+        private const string ResetSettingsArg = "/resetsettings";
+
+        // set to start TitanPlanner again once it has closed, with its settings reset
+        private static bool _restartResettingSettings;
+
+        /// <summary>
+        /// Closes TitanPlanner and starts it again with the settings in use back to their defaults (Config, Planner's
+        /// Reset All Settings). The new run waits for this one to have closed, and saved its settings as it does, before
+        /// it resets them (<see cref="ResetSettingsIfAsked"/>).
+        /// </summary>
+        public static void RestartResettingSettings()
+        {
+            _restartResettingSettings = true;
+            var main = MainV2.instance;
+            main?.Close();
+
+            // something called the close off
+            if (main != null && !main.IsDisposed && main.Visible)
+                _restartResettingSettings = false;
+        }
+
+        // TitanPlanner started again, told to reset the settings once this run has gone
+        private static void StartAgainResettingSettings()
+        {
+            try
+            {
+                var exe = Application.ExecutablePath;
+                var arguments = ResetSettingsArg + " " + Process.GetCurrentProcess().Id;
+                if (MONO)
+                    Process.Start("mono", "\"" + exe + "\" " + arguments);
+                else
+                    Process.Start(exe, arguments);
+            }
+            catch (Exception ex)
+            {
+                // not started again: the settings reset now, for the next start to have them
+                log.Error("Starting again to reset the settings failed", ex);
+                Settings.ResetCurrentConfig();
+            }
+        }
+
+        /// <summary>
+        /// A run started to reset the settings (<see cref="ResetSettingsArg"/> and the last run's process id): waits for
+        /// the last run to have closed, then puts the settings in use back to their defaults before anything reads them
+        /// (<see cref="Settings.ResetCurrentConfig"/>). Returns the arguments without those two.
+        /// </summary>
+        private static string[] ResetSettingsIfAsked(string[] args)
+        {
+            int at = Array.IndexOf(args, ResetSettingsArg);
+            if (at < 0)
+                return args;
+
+            int pid = 0;
+            bool hasPid = at + 1 < args.Length && int.TryParse(args[at + 1], out pid);
+            if (hasPid)
+            {
+                try
+                {
+                    using (var last = Process.GetProcessById(pid))
+                    {
+                        // the same program, not another that has since been given its id
+                        if (last.ProcessName == Process.GetCurrentProcess().ProcessName)
+                            last.WaitForExit(30000);
+                    }
+                }
+                catch
+                {
+                    // already gone
+                }
+            }
+
+            Settings.ResetCurrentConfig();
+            return args.Where((a, i) => i != at && !(hasPid && i == at + 1)).ToArray();
+        }
+
         [MethodImpl(MethodImplOptions.NoInlining)]
         public static void Start(string[] args)
         {
@@ -182,6 +301,9 @@ namespace MissionPlanner
             // Encoding.GetEncoding(0), because SharpZipLib caches the system default code page.
             Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 #endif
+            // started again by Reset All Settings: the settings put back to their defaults once the last run has gone
+            args = ResetSettingsIfAsked(args);
+
             // before anything reads Settings: bring settings over from the previous data folder
             DataFolderMigration.CopySettings();
             HandleTDEditionUpgrade();
@@ -225,7 +347,15 @@ namespace MissionPlanner
             Thread = Thread.CurrentThread;
 
             System.Windows.Forms.Application.EnableVisualStyles();
-            XmlConfigurator.Configure(LogManager.GetRepository(Assembly.GetCallingAssembly()));
+            // the netstandard build of log4net (used on .NET) does not read the app config file by itself.
+            // On Android Program.Main runs on a thread the Xamarin host starts, so there is no entry
+            // assembly; configure from the repository as before there
+            var entryAssembly = Assembly.GetEntryAssembly();
+            if (!string.IsNullOrEmpty(entryAssembly?.Location))
+                XmlConfigurator.Configure(LogManager.GetRepository(Assembly.GetCallingAssembly()),
+                    new FileInfo(entryAssembly.Location + ".config"));
+            else
+                XmlConfigurator.Configure(LogManager.GetRepository(Assembly.GetCallingAssembly()));
             DataFolderMigration.StartBackgroundCopy();
             if (Environment.OSVersion.Platform == PlatformID.Unix)
             {
@@ -250,8 +380,13 @@ namespace MissionPlanner
 
             log.Info("******************* Logging Configured *******************");
 
+#if !LIB
+            if (Directory.Exists(Application.StartupPath + Path.DirectorySeparatorChar + "gdal"))
+                gdalSetup = Task.Run(() => (IGDAL) new GDAL.GDAL());
+#endif
+
             ServicePointManager.DefaultConnectionLimit = 10;
-            ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls | SecurityProtocolType.Ssl3;
+            ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls;
 
             System.Windows.Forms.Application.ThreadException += Application_ThreadException;
 
@@ -456,8 +591,16 @@ namespace MissionPlanner
             {
                 Console.WriteLine("Setup gdal");
 #if !LIB
-                // net461
-                MissionPlanner.Utilities.GDAL.GDALBase = new GDAL.GDAL();
+                // net461; started on another core after logging, done by now or waited for
+                try
+                {
+                    MissionPlanner.Utilities.GDAL.GDALBase = gdalSetup != null ? gdalSetup.Result : new GDAL.GDAL();
+                }
+                catch (AggregateException ex)
+                {
+                    // as the setup on this thread would have
+                    throw ex.InnerException ?? ex;
+                }
 #endif
                 GMap.NET.MapProviders.GMapProviders.List.Add(MissionPlanner.Utilities.GDAL.GetProvider());
             }
@@ -474,10 +617,11 @@ namespace MissionPlanner
 
             }
 
-            // generic status report screen
+            // the connect's and the parameter download's window: getParamList's title is "Getting Params <sysid>"
             MAVLinkInterface.CreateIProgressReporterDialogue += title =>
             {
-                var ret = new ProgressReporterDialogue() {StartPosition = FormStartPosition.CenterScreen, Text = title};
+                var ret = new ParamLoadDialogue(title != null && title.StartsWith(Strings.GettingParams))
+                    {StartPosition = FormStartPosition.CenterScreen, Text = title};
                 ThemeManager.ApplyThemeTo(ret);
                 return ret;
             };
@@ -583,6 +727,9 @@ namespace MissionPlanner
             catch
             {
             }
+
+            if (_restartResettingSettings)
+                StartAgainResettingSettings();
         }
 
         private static string SerialPort_GetDeviceName(string port)
@@ -596,6 +743,24 @@ namespace MissionPlanner
                     if (obj2.Properties["DeviceID"].Value.ToString().ToUpper() == port.ToUpper())
                     {
                         return obj2.Properties["Name"].Value.ToString();
+                    }
+                }
+            }
+
+            // Win32_SerialPort leaves out many USB serial devices (the CDC ones of most flight controllers); every
+            // device with a port is in the PnP list, named with its port, as "CubeOrange (COM5)"
+            if (Regex.IsMatch(port, @"^COM\d+$", RegexOptions.IgnoreCase))
+            {
+                var pnp = new ObjectQuery("SELECT Name FROM Win32_PnPEntity WHERE Name LIKE '%(" + port + ")%'");
+                using (ManagementObjectSearcher searcher = new ManagementObjectSearcher(pnp))
+                {
+                    foreach (ManagementObject obj2 in searcher.Get())
+                    {
+                        var name = obj2.Properties["Name"].Value?.ToString();
+                        // "(COM5)" and not "(COM50)"
+                        if (!string.IsNullOrEmpty(name) &&
+                            name.EndsWith("(" + port + ")", StringComparison.OrdinalIgnoreCase))
+                            return name;
                     }
                 }
             }
@@ -629,7 +794,9 @@ namespace MissionPlanner
 
         private static Assembly CurrentDomain_TypeResolve(object sender, ResolveEventArgs args)
         {
-            log.Debug("TypeResolve Failed: " + args.Name + " from " + args.RequestingAssembly);
+            // the Mono checks (Type.GetType("Mono.Runtime")) fail on Windows by design, well over a hundred times a launch
+            if (args.Name != "Mono.Runtime")
+                log.Debug("TypeResolve Failed: " + args.Name + " from " + args.RequestingAssembly);
             return null;
         }
 
@@ -643,7 +810,16 @@ namespace MissionPlanner
 
         private static inputboxreturn CommsBaseOnInputBoxShow(string title, string prompttext, ref string text)
         {
-            var ans = InputBox.Show(title, prompttext, ref text);
+            var localizeConnectionPrompt =
+                (title == "remote host" && prompttext == "Enter host name/ip (ensure remote end is already started)") ||
+                (title == "remote Port" && prompttext == "Enter remote port") ||
+                (title == "USB Vendor ID" && prompttext == "Enter VID in hex (e.g., 2341)") ||
+                (title == "USB Product ID" && prompttext == "Enter PID in hex (e.g., 0043)") ||
+                (title == "remote host" && prompttext == "Enter url (eg http://user:pass@host:port/wspath)") ||
+                (title == "remote host" && prompttext == "Enter url (eg http://user:pass@host:port/mount)");
+            var ans = title == "Listern Port" || localizeConnectionPrompt
+                ? InputBox.ShowLocalized(title, prompttext, ref text)
+                : InputBox.Show(title, prompttext, ref text);
 
             if (ans == DialogResult.Cancel || ans == DialogResult.Abort)
                 return inputboxreturn.Cancel;
@@ -655,6 +831,20 @@ namespace MissionPlanner
 
         static void CleanupFiles()
         {
+            try
+            {
+                // upstream's example plugins, compiled at every launch, are no longer shipped; an update leaves an
+                // install's copies, so they go here
+                var plugins = Settings.GetRunningDirectory() + "plugins";
+                if (Directory.Exists(plugins))
+                    foreach (var example in Directory.GetFiles(plugins, "example*.cs"))
+                        File.Delete(example);
+            }
+            catch (Exception ex)
+            {
+                log.Info("Couldn't remove the example plugins: " + ex.Message);
+            }
+
             try
             {
                 //cleanup bad file

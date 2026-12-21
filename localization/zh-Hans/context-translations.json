@@ -1,0 +1,174 @@
+{
+  "Controls/Vibration.resx": {
+    "label3.Text": "X",
+    "label8.Text": "加速度计削波"
+  },
+  "ExtLibs/Strings/Strings.resx": {
+    "BatteryCapacityAsDecimal": "“{0}”会被读作 {1} mAh。此处英文句点和逗号均表示小数点。确认使用此值吗？",
+    "VerifyHeightTitle": "核查航点高度",
+    "VerifyHeightTickRows": "勾选要核查的航点，或勾选列标题中的复选框以全选。",
+    "VerifyHeightBadDefaultAlt": "默认高度须为非零整数，单位与高度列一致。",
+    "VerifyHeightUpdated": "已更新 {0} 行。",
+    "VerifyHeightNoTerrain": "已跳过 {0} 行，地形数据正在后台下载，请稍后重试。",
+    "VerifyHeightNoAltitude": "已跳过 {0} 行，指令中缺少位置或高度。",
+    "VerifyHeightNoHome": "请先设置起飞点。相对高度以起飞点高度为基准。",
+    "ekf_accel_error": "EKF 加速度计错误",
+    "CotStarting": "正在启动…",
+    "CotNotSending": "未发送",
+    "CotSentSoFar": "{0}，已发送 {1} 条消息",
+    "CotSendFailed": "发送失败：{0}",
+    "CotCouldNotStart": "无法启动：{0}",
+    "CotStopped": "已停止",
+    "CotSendingUdp": "正在通过 UDP 向 {0} 发送",
+    "CotSendingMulticast": "正在通过 {1} 向 {0} 发送",
+    "CotSendingTcp": "已通过 TCP 连接到 {0}",
+    "CotReconnecting": "未连接到 {0}，正在重试：{1}",
+    "CotNoAnswer": "{0} 未响应",
+    "CotNoIPv4Address": "未找到 {0} 的 IPv4 地址",
+    "CotWaitingForClient": "正在 TCP 端口 {0} 等待客户端连接",
+    "CotSendingToClients": "正在通过 TCP 端口 {1} 向 {0} 个客户端发送：{2}",
+    "CotSendingSerial": "正在向 {0} 发送，波特率为 {1}",
+    "CotPortInUse": "端口 {0} 正被其他程序占用",
+    "CotNoAdapter": "没有可用的网络适配器",
+    "CotModeTakMulticast": "TAK 组播",
+    "CotModeUdpClient": "UDP 客户端",
+    "CotModeTcpClient": "TCP 客户端",
+    "CotModeTcpHost": "TCP 服务端",
+    "CotAllAdapters": "所有适配器",
+    "CotThisPcOnly": "仅本机",
+    "CotHost": "主机",
+    "CotGroup": "组播组",
+    "CotAdapter": "适配器",
+    "CotListenOn": "监听地址",
+    "CotEnterHost": "请输入接收方地址。",
+    "CotEnterPort": "请输入 1 到 65535 之间的端口号。",
+    "CotEnterGroup": "请输入 224.0.0.0 至 239.255.255.255 范围内的组播地址。"
+  },
+  "GCSViews/ConfigurationView/ConfigAntennaTracker.resx": {
+    "label4.Text": "角度范围 (°)",
+    "label18.Text": "最大角度 (°)",
+    "label5.Text": "最小角度 (°)"
+  },
+  "GCSViews/ConfigurationView/ConfigArducopter.resx": {
+    "myLabel2.Text": "遥控调参项"
+  },
+  "GCSViews/ConfigurationView/ConfigArduplane.resx": {
+    "label84.Text": "俯仰配平"
+  },
+  "GCSViews/ConfigurationView/ConfigBatteryMonitoring.resx": {
+    "groupBox4.Text": "监测与系数"
+  },
+  "GCSViews/ConfigurationView/ConfigHWOSD.resx": {
+    "BUT_osdrates.Text": "改速率",
+    "label7.Text": "会改写飞控的遥测速率。\n仅在 OSD 不更新时使用。"
+  },
+  "GCSViews/ConfigurationView/ConfigHWOptFlow.resx": {
+    "label4.Text": "FX 修正（‰）",
+    "label5.Text": "FY 修正（‰）",
+    "label15.Text": "固定离地高度",
+    "label16.Text": "米"
+  },
+  "GCSViews/ConfigurationView/ConfigHWRangeFinder.resx": {
+    "label4.Text": "电压 (V)"
+  },
+  "GCSViews/ConfigurationView/ConfigMount.resx": {
+    "CHK_stab_roll.Text": "横滚自稳",
+    "CHK_stab_tilt.Text": "俯仰自稳",
+    "label25.Text": "X",
+    "label30.Text": "X"
+  },
+  "GCSViews/ConfigurationView/ConfigPlanner.resx": {
+    "CHK_speechArmedOnly.Text": "仅在已解锁状态播报",
+    "CHK_speechcustom.Text": "每 30 秒播报自定义消息",
+    "CHK_speechmode.Text": "模式变化",
+    "CHK_beta.Text": "开发版更新",
+    "CHK_mavdebug.Text": "调试 MAVLink 消息",
+    "label99.Text": "配置页显示原始数值，不使用这里设置的单位。"
+  },
+  "GCSViews/ConfigurationView/ConfigRadioInput.resx": {
+    "BUT_BindDSMX.Text": "DSMX对频"
+  },
+  "GCSViews/ConfigurationView/ConfigRawParams.resx": {
+    "ParameterTreeRoot.Text": "全部",
+    "SearchPlaceholder.Text": "搜索"
+  },
+  "GCSViews/FlightData.resx": {
+    "CB_tuning.Text": "调参",
+    "CB_tuning.ToolTip": "显示调参曲线，用于比较目标姿态与实际姿态。",
+    "openScriptDialog.Filter": "Python 文件|*.py|所有文件|*.*",
+    "BUT_logbrowse.Text": "查看日志"
+  },
+  "GCSViews/FlightPlanner.resx": {
+    "Frame.HeaderText": "高度基准",
+    "geoFenceToolStripMenuItem.Text": "围栏",
+    "loadFromFileToolStripMenuItem1.Text": "从文件加载",
+    "Check.HeaderText": "全选",
+    "Check.ToolTipText": "勾选需由“核查航点高度”调整的行。点击列标题中的复选框可全选或全部取消。",
+    "BUT_verifyheight.Text": "核查航点高度",
+    "BUT_verifyheight.ToolTip": "根据地形数据重新计算勾选行的高度。计算方法与启用“核查高度”后新增航点时相同，按默认离地高度换算到各行的高度基准。勾选列标题中的复选框可对所有行执行此操作。",
+    "fenceHomeCircleToolStripMenuItem.Text": "以起飞点为圆心设置圆形围栏",
+    "fixedWingAutolandToolStripMenuItem.Text": "固定翼自动着陆"
+  },
+  "GCSViews/InitialSetup.resx": {
+    "backstageViewPageAntTrack.Text": "跟踪器参数"
+  },
+  "GCSViews/SITL.resx": {
+    "cmb_model.Items1": "垂直起降固定翼",
+    "cmb_model.Items2": "X-Plane 固定翼",
+    "cmb_model.Items3": "X-Plane 直升机",
+    "cmb_model.Items4": "Firefly 垂直起降机",
+    "cmb_model.Items6": "四旋翼",
+    "cmb_model.Items7": "多旋翼",
+    "cmb_model.Items8": "X 型四旋翼",
+    "cmb_model.Items9": "六旋翼",
+    "cmb_model.Items10": "八旋翼",
+    "cmb_model.Items11": "三旋翼",
+    "cmb_model.Items12": "Y6 共轴六旋翼",
+    "cmb_model.Items13": "直升机",
+    "cmb_model.Items14": "双旋翼直升机",
+    "cmb_model.Items15": "复合式直升机",
+    "cmb_model.Items16": "单旋翼飞行器",
+    "cmb_model.Items17": "共轴双旋翼飞行器",
+    "cmb_model.Items18": "无人车",
+    "cmb_model.Items19": "CRRCSim 模拟器",
+    "cmb_model.Items20": "JSBSim 模拟器",
+    "cmb_model.Items21": "FlightAxis 模拟器",
+    "cmb_model.Items22": "Gazebo 模拟器",
+    "cmb_model.Items23": "last_letter 模拟器",
+    "cmb_model.Items24": "天线跟踪器",
+    "cmb_model.Items25": "气球",
+    "cmb_model.Items26": "固定翼",
+    "cmb_model.Items27": "校准",
+    "cmb_model.Items28": "喷气固定翼",
+    "cmb_model.Items29": "帆船",
+    "cmb_model.Items30": "机动船",
+    "cmb_model.Items31": "MORSE 无人车",
+    "cmb_model.Items32": "滑移转向无人车",
+    "cmb_model.Items33": "3D 特技固定翼",
+    "findLocPrompt.Text": "输入地名，或按「纬度, 经度」输入坐标（英文逗号）。\n例如：48.858260, 2.294499"
+  },
+  "Log/LogBrowse.resx": {
+    "BUT_Graphit.Text": "左轴绘图",
+    "BUT_Graphit_R.Text": "右轴绘图"
+  },
+  "Log/MavlinkLog.resx": {
+    "BUT_paramsfromlog.Text": "提取参数"
+  },
+  "temp.resx": {
+    "label49.Text": "打开序列集群编辑器。"
+  },
+  "Radio/Sikradio.resx": {
+    "dlgOpen.Filter": "INI 文件|*.ini",
+    "dlgSave.Filter": "INI 文件|*.ini"
+  },
+  "GCSViews/ConfigurationView/ConfigArdurover.resx": {
+    "groupBox4.Text": "导航"
+  },
+  "Controls/MovingBase.resx": {
+    "textBox1.Text": "用途\n读取 NMEA GPS 的当前位置，更新地图上的起飞点。\n飞控中的起飞点保持不变。\n\n使用方法\n1. 连接飞控。\n2. 在此选择 NMEA GPS 的串口和波特率。\n3. 连接后，地图上的起飞点会随 GPS 位置更新。"
+  },
+  "GCSViews/ConfigurationView/ConfigSerialInjectGPS.resx": {
+    "label3.Text": "输入速率",
+    "label4.Text": "输出速率"
+  }
+}
