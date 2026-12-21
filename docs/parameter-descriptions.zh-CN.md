@@ -238,11 +238,11 @@ PX4 1.14 及以上已登记 349 个正式默认板包，626,526 个版本参数�
 
 PX4 1.18.0 Auterion FMUv6X 的官方默认包通过 `AUTOPILOT_VERSION` 报告厂商号 `0`、产品号和线上板号 `53`，组件 CRC 为 `0x8ea11289`。首次登记时复用 1,843 条完整记录一致的中文说明。[固定板卡配置](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/boards/auterion/fmu-v6x/src/board_config.h#L478-L480)
 
-Auterion FMUv6X 1.18.0 另有 14 条内燃机（ICE）中文说明。该默认板包目前有 1,863／1,866 条中文说明。`ICE_STRT_DUR` 继续显示英文，固定实现的首次尝试超时还会另加点火等待和阻风门时间。[固定 ICE 实现](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/modules/internal_combustion_engine_control/InternalCombustionEngineControl.cpp#L363-L387)
+Auterion FMUv6X 1.18.0 另有 14 条内燃机（ICE）中文说明。该批完成时有 1,863／1,866 条中文说明。后续审阅为 `ICE_STRT_DUR` 补充了中文说明，保留英文原文、秒单位和原范围。[固定 ICE 实现](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/modules/internal_combustion_engine_control/InternalCombustionEngineControl.cpp#L363-L387)
 
-PX4 1.18.0 的 ARK、CUAV 与 Auterion FMUv6X 再补 19 条传感器、串口直通、PWM 接口电压及转速说明。原单位和选项按各板原件保留。ARK 的 `IMU_GYRO_FFT_LEN` 原单位为 Hz，实现使用采样点数，继续显示英文。[固定 FFT 实现](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/modules/gyro_fft/GyroFFT.cpp#L84-L144)
+PX4 1.18.0 的 ARK、CUAV 与 Auterion FMUv6X 再补 19 条传感器、串口直通、PWM 接口电压及转速说明。原单位和选项按各板原件保留。ARK 的 `IMU_GYRO_FFT_LEN` 后续已补充中文说明，解释实现采用采样点数的差异，保留原单位 Hz 和全部原选项。[固定 FFT 实现](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/modules/gyro_fft/GyroFFT.cpp#L84-L144)
 
-PX4 1.17.0 Cube Orange 和 Cube Orange+ 的两个默认包各有 1,962 个原始参数，各提供 1,960 条中文说明。两包共用原参数记录，线上板号和组件 CRC 分别登记。
+PX4 1.17.0 Cube Orange 和 Cube Orange+ 的两个默认包各有 1,962 个原始参数，首次登记时各提供 1,960 条中文说明。两包后来均补入 `PCA9685_DUTY_EN` 的中文说明，保留全部 16 个位选项。两包共用原参数记录，线上板号和组件 CRC 分别登记。
 
 PX4 1.16.0 和 1.16.2 的 Cube Orange 与 Cube Orange+ 默认包各有 1,994 个原始参数，各提供 1,991 条中文说明。四包的完整参数记录相同，版本、构建、线上板号及组件 CRC 仍按各板包核对。
 
@@ -255,6 +255,8 @@ CUAV X7 Pro 五个正式默认板包提供 10,156／10,180 条中文说明。它
 同版本源码核对后，为 193 个板包的 439 条 LPE 光流与 GPS、MicroStrain 安装偏移及姿态变换、UWB 偏移说明补充中文勘误。完整英文、单位、原字段和每条记录指纹照常显示。[LPE 固定实现](https://github.com/PX4/PX4-Autopilot/tree/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/modules/local_position_estimator/sensors) · [MicroStrain 固定实现](https://github.com/PX4/PX4-Autopilot/tree/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/drivers/ins/microstrain) · [UWB 固定实现](https://github.com/PX4/PX4-Autopilot/tree/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/drivers/uwb/uwb_sr150)
 
 PX4 1.15.0 至 1.18.0 的 231 个正式包新增 233 条中文说明，覆盖 PCA9685 占空比、PPS 捕获、AFBR 测距回差、陀螺仪 FFT 长度和发动机单次起动时长。每条说明关联该板包的完整原始记录。增强汉化附加源代码核对后的说明，英文正文及各原字段仍可查阅。[PCA9685 固定实现](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/drivers/pca9685_pwm_out/main.cpp) · [PPS 固定实现](https://github.com/PX4/PX4-Autopilot/blob/54f0455ffcd755534539a7cf33a09a20bf71d29d/src/drivers/pps_capture/PPSCapture.cpp) · [AFBR 固定实现](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/drivers/distance_sensor/broadcom/afbrs50/AFBRS50.cpp) · [陀螺仪 FFT 固定实现](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/modules/gyro_fft/GyroFFT.cpp) · [发动机固定实现](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/modules/internal_combustion_engine_control/InternalCombustionEngineControl.cpp)
+
+针对上述历次补录，`--px4-exact-default-boards` 以开发线审阅提交 `8ee5cc26b` 中的 ARK、Auterion 和两个 Cube 板包为依据，核对 FFT 长度、单次起动时长及 PCA9685 占空比说明。板级审阅提交 `49d5139aa` 为 1.18.0 的 ARK、CUAV、Auterion FMUv6X 及 FMUv5 默认包补入 `PWM_AUX_FAIL9` 的说明。测试对照各自的键、英文、中文、单位及完整选项，并检查来源和其他板包缺失记录的回退。
 
 156 个正式板包新增 403 条板级 PWM 中文说明。236 条说明捕获输入及其对应的功能参数，167 条说明各定时器组在该板包提供的协议选项。每条按同版板级定时器定义和实际参数元数据核对，增强汉化保留原文与原选项。[固定定时器元数据生成器](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/Tools/module_config/output_groups_from_timer_config.py) · [Durandal 固定板级定义](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/boards/holybro/durandal-v1/src/timer_config.cpp)
 
@@ -292,7 +294,7 @@ HKUST NXT v1 和 NXT Dual 的八个正式默认板包共提供 13,914／13,944 �
 
 CUAV X25 Evo 1.17.0／1.18.0 与 X25 Mega、X25 Super 1.18.0 共提供 7,645／7,692 条中文说明。四个默认板包均使用线上板号 76，各自按构建与组件 CRC 匹配。47 条保留英文，其中 43 条的上游说明与板卡字段或驱动实现冲突。[PX4 1.17.0](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.17.0) · [PX4 1.18.0](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.18.0)
 
-Holybro Pix32 v5 五个正式默认包提供 10,434／10,479 条中文说明。MicoAir H743 板族十三个正式默认包提供 23,313／23,418 条中文说明。FMUv6X 五版的 PWM_AUX_FAIL9 与 1.18.0 的 PWM_AUX_TIM2 逐条回退到英文，原文分别引用错误通道和未提供的输出协议。原字段与选项保留。
+Holybro Pix32 v5 五个正式默认包提供 10,434／10,479 条中文说明。MicoAir H743 板族十三个正式默认包提供 23,313／23,418 条中文说明。该批审阅时，FMUv6X 五版的 `PWM_AUX_FAIL9` 与 1.18.0 的 `PWM_AUX_TIM2` 曾因原文冲突回退到英文。后续板级审阅按各板包记录补充说明，原字段与选项保留。
 
 Auterion 和 ARK 的五个 FMUv6S 正式默认包提供 8,912／8,938 条中文说明。Auterion 1.16.0 与 1.16.2 的发布映像报告零厂商、产品与线上板号，各自仍须匹配实际构建和组件 CRC。Auterion 1.17.0 与 1.18.0 报告线上板号 60，ARK 1.18.0 报告厂商号 12677 与线上板号 60。
 
