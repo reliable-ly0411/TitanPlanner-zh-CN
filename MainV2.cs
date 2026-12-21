@@ -976,7 +976,7 @@ namespace MissionPlanner
                 //System.ArgumentException: Font 'Arial' does not support style 'Regular'.
 
                 log.Fatal(e);
-                CustomMessageBox.Show($"{e}\n\n Font Issues? Please install this http://www.microsoft.com/en-us/download/details.aspx?id=16083");
+                CustomMessageBox.Show(UiText.Format($"{e}\n\n Font Issues? Please install this http://www.microsoft.com/en-us/download/details.aspx?id=16083"));
                 //splash.Close();
                 //this.Close();
                 Application.Exit();
@@ -984,7 +984,7 @@ namespace MissionPlanner
             catch (Exception e)
             {
                 log.Fatal(e);
-                CustomMessageBox.Show($"A Major error has occured : {e}");
+                CustomMessageBox.Show(UiText.Format($"A Major error has occured : {e}"));
                 Application.Exit();
             }
 
@@ -1147,7 +1147,7 @@ namespace MissionPlanner
 
             if (CurrentState.rateattitudebackup == 0) // initilised to 10, configured above from save
             {
-                CustomMessageBox.Show("NOTE: your attitude rate is 0, the hud will not work\nChange in Configuration > Planner > Telemetry Rates");
+                CustomMessageBox.Show(UiText.Translate("NOTE: your attitude rate is 0, the hud will not work\nChange in Configuration > Planner > Telemetry Rates"));
             }
 
             // create log dir if it doesnt exist
@@ -1181,7 +1181,7 @@ namespace MissionPlanner
 
                     if (Framework < 4.0)
                     {
-                        CustomMessageBox.Show("This program requires .NET Framework 4.0. You currently have " + Framework);
+                        CustomMessageBox.Show(UiText.Translate("This program requires .NET Framework 4.0. You currently have ") + Framework);
                     }
                 }
                 catch (Exception ex)
@@ -1659,14 +1659,14 @@ namespace MissionPlanner
             else
             {
                 var pw = "";
-                if (InputBox.Show("Enter Password", "Please enter your password", ref pw, true) ==
+                if (InputBox.Show(UiText.Translate("Enter Password"), UiText.Translate("Please enter your password"), ref pw, true) ==
                     System.Windows.Forms.DialogResult.OK)
                 {
                     bool ans = Password.ValidatePassword(pw);
 
                     if (ans == false)
                     {
-                        CustomMessageBox.Show("Bad Password", "Bad Password");
+                        CustomMessageBox.Show(UiText.Translate("Bad Password"), UiText.Translate("Bad Password"));
                     }
                 }
 
@@ -1691,14 +1691,14 @@ namespace MissionPlanner
             else
             {
                 var pw = "";
-                if (InputBox.Show("Enter Password", "Please enter your password", ref pw, true) ==
+                if (InputBox.Show(UiText.Translate("Enter Password"), UiText.Translate("Please enter your password"), ref pw, true) ==
                     System.Windows.Forms.DialogResult.OK)
                 {
                     bool ans = Password.ValidatePassword(pw);
 
                     if (ans == false)
                     {
-                        CustomMessageBox.Show("Bad Password", "Bad Password");
+                        CustomMessageBox.Show(UiText.Translate("Bad Password"), UiText.Translate("Bad Password"));
                     }
                 }
 
@@ -2081,7 +2081,7 @@ namespace MissionPlanner
                                     {
                                         Common.MessageShowAgain(Strings.NewFirmware + "-" + item.VehicleType + " " + ver2,
                                             Strings.NewFirmwareA + item.VehicleType + " " + ver2 + Strings.Pleaseup +
-                                            "[link;https://discuss.ardupilot.org/tags/stable-release;Release Notes]");
+                                            UiText.Translate("[link;https://discuss.ardupilot.org/tags/stable-release;Release Notes]"));
                                         break;
                                     }
 
@@ -2109,7 +2109,7 @@ namespace MissionPlanner
                     Settings.Instance[_connectionControl.CMB_serialport.Text.Replace(" ","_") + "_BAUD"] =
                         _connectionControl.CMB_baudrate.Text;
 
-                    this.Text = titlebar + " " + comPort.MAV.VersionString + " on " + comPort.MAV.SerialString;
+                    this.Text = titlebar + " " + comPort.MAV.VersionString + UiText.Translate(" on ") + comPort.MAV.SerialString;
 
                     // refresh config window if needed
                     if (MyView.current != null && showui)
@@ -2209,7 +2209,7 @@ namespace MissionPlanner
                     log.Warn(ex2);
                 }
 
-                CustomMessageBox.Show($"Can not establish a connection\n\n{ex.Message}");
+                CustomMessageBox.Show(UiText.Format($"Can not establish a connection\n\n{ex.Message}"));
                 return;
             }
         }
@@ -2286,7 +2286,7 @@ namespace MissionPlanner
                     comPort.MAV.param.ContainsKey("INS_GYR3_ID") && comPort.MAV.param["INS_GYR3_ID"].Value == 0 &&
                     comPort.MAV.param.ContainsKey("INS_ENABLE_MASK") && comPort.MAV.param["INS_ENABLE_MASK"].Value >= 7)
                 {
-                    MissionPlanner.Controls.SB.Show("Param Scan");
+                    MissionPlanner.Controls.SB.Show(UiText.Translate("Param Scan"));
                 }
             }
             catch
@@ -2325,7 +2325,7 @@ namespace MissionPlanner
                         if (bad1)
                             this.BeginInvoke(method: (Action) delegate
                             {
-                                MissionPlanner.Controls.SB.Show("SPI Scan");
+                                MissionPlanner.Controls.SB.Show(UiText.Translate("SPI Scan"));
                             });
                     });
                 }
@@ -4036,7 +4036,7 @@ namespace MissionPlanner
                         if (!GStreamer.GstLaunchExists)
                         {
                             if (CustomMessageBox.Show(
-                                    "A video stream has been detected, but gstreamer has not been configured/installed.\nDo you want to install/config it now?",
+                                    UiText.Translate("A video stream has been detected, but gstreamer has not been configured/installed.\nDo you want to install/config it now?"),
                                     "GStreamer", System.Windows.Forms.MessageBoxButtons.YesNo) ==
                                 (int) System.Windows.Forms.DialogResult.Yes)
                             {
@@ -4191,8 +4191,8 @@ namespace MissionPlanner
                                 ExtraConnectionList.Add(new AutoConnect.ConnectionInfo("ZeroConf " + zeroconfHost.DisplayName, false, port, AutoConnect.ProtocolType.Udp, AutoConnect.ConnectionFormat.MAVLink, AutoConnect.Direction.Outbound, ip));
 
                             if (CustomMessageBox.Show(
-                                    "A Mavlink stream has been detected, " + zeroconfHost.DisplayName + "(" +
-                                    zeroconfHost.Id + "). Would you like to connect to it?",
+                                    UiText.Translate("A Mavlink stream has been detected, ") + zeroconfHost.DisplayName + "(" +
+                                    zeroconfHost.Id + UiText.Translate("). Would you like to connect to it?"),
                                     "Mavlink", System.Windows.Forms.MessageBoxButtons.YesNo) ==
                                 (int) System.Windows.Forms.DialogResult.Yes)
                             {
@@ -4317,7 +4317,7 @@ namespace MissionPlanner
             if (winXp)
             {
                 Common.MessageShowAgain("Windows XP",
-                    "This is the last version that will support Windows XP, please update your OS");
+                    UiText.Translate("This is the last version that will support Windows XP, please update your OS"));
 
                 // invalidate update url
                 System.Configuration.ConfigurationManager.AppSettings["UpdateLocationVersion"] =
@@ -4375,7 +4375,7 @@ namespace MissionPlanner
                         }
                         catch (Exception ex)
                         {
-                            CustomMessageBox.Show("Start script failed: " + ex.ToString(), Strings.ERROR);
+                            CustomMessageBox.Show(UiText.Translate("Start script failed: ") + ex.ToString(), Strings.ERROR);
                         }
                     });
                 }
@@ -4410,7 +4410,7 @@ namespace MissionPlanner
                     }
                     else
                     {
-                        CustomMessageBox.Show("Failed to start joystick");
+                        CustomMessageBox.Show(UiText.Translate("Failed to start joystick"));
                     }
                 }
 
@@ -4461,7 +4461,7 @@ namespace MissionPlanner
                     if (!GStreamer.GstLaunchExists)
                     {
                         if (CustomMessageBox.Show(
-                                "A video stream has been detected, but gstreamer has not been configured/installed.\nDo you want to install/config it now?",
+                                UiText.Translate("A video stream has been detected, but gstreamer has not been configured/installed.\nDo you want to install/config it now?"),
                                 "GStreamer", System.Windows.Forms.MessageBoxButtons.YesNo) ==
                             (int) System.Windows.Forms.DialogResult.Yes)
                         {
@@ -4922,7 +4922,7 @@ namespace MissionPlanner
         {
             if (comPort.BaseStream.IsOpen)
             {
-                if (CustomMessageBox.Show("Are you sure you want to reboot the autopilot?", "Reboot",
+                if (CustomMessageBox.Show(UiText.Translate("Are you sure you want to reboot the autopilot?"), UiText.Translate("Reboot"),
                         MessageBoxButtons.YesNo) == (int)DialogResult.Yes)
                 {
                     try
@@ -4975,13 +4975,13 @@ namespace MissionPlanner
             }
             catch
             {
-                CustomMessageBox.Show("Invalid command");
+                CustomMessageBox.Show(UiText.Translate("Invalid command"));
                 return;
             }
 
             //read
             ///////MainV2.comPort.doCommand(MAVLink09.MAV_CMD.PREFLIGHT_STORAGE, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-            CustomMessageBox.Show("Done MAV_ACTION_STORAGE_WRITE");
+            CustomMessageBox.Show(UiText.Translate("Done MAV_ACTION_STORAGE_WRITE"));
         }
 
         [KeyboardShortcut(Keys.Control | Keys.J, "Open the joystick setup")]
@@ -5215,7 +5215,7 @@ namespace MissionPlanner
             }
             catch
             {
-                CustomMessageBox.Show("Link open failed. check your default webpage association");
+                CustomMessageBox.Show(UiText.Translate("Link open failed. check your default webpage association"));
             }
         }
 

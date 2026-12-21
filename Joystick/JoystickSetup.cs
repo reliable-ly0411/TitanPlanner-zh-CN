@@ -118,7 +118,7 @@ namespace MissionPlanner.Joystick
             var device = !string.IsNullOrEmpty(saved) && devices.Contains(saved) ? saved : devices.FirstOrDefault();
             if (device == null)
             {
-                CustomMessageBox.Show("Please Connect a Joystick", "No Joystick");
+                CustomMessageBox.Show(UiText.Translate("Please Connect a Joystick"), UiText.Translate("No Joystick"));
                 return;
             }
 
@@ -138,7 +138,7 @@ namespace MissionPlanner.Joystick
 
             if (!joy.start(device))
             {
-                CustomMessageBox.Show("Please Connect a Joystick", "No Joystick");
+                CustomMessageBox.Show(UiText.Translate("Please Connect a Joystick"), UiText.Translate("No Joystick"));
                 return;
             }
 
@@ -151,12 +151,13 @@ namespace MissionPlanner.Joystick
             InitializeComponent();
 
             // the window's title (ShowUserControl takes it from Text)
-            Text = "Joystick configuration";
+            const string pageTitle = "Joystick configuration";
+            Text = UiText.Translate(pageTitle);
 
             // the timer shows what the joystick reads once the page is built, at the send rate; it builds nothing
             timer1.Enabled = false;
 
-            MissionPlanner.Utilities.Tracking.AddPage(this.GetType().ToString(), this.Text);
+            MissionPlanner.Utilities.Tracking.AddPage(this.GetType().ToString(), pageTitle);
         }
 
         // left to right: the joystick's own inputs, the RC channels made from them, and the button assignments
@@ -312,7 +313,7 @@ namespace MissionPlanner.Joystick
             {
                 listing = false;
                 ResumeLayout();
-                CustomMessageBox.Show("Error getting joystick list: do you have the directx redist installed?");
+                CustomMessageBox.Show(UiText.Translate("Error getting joystick list: do you have the directx redist installed?"));
                 BeginInvoke((Action)(() => FindForm()?.Close()));
                 return;
             }
@@ -342,15 +343,15 @@ namespace MissionPlanner.Joystick
             vehicleBox.SelectedIndexChanged += vehicleBox_SelectedIndexChanged;
             vehicleTip = new ToolTip();
             vehicleTip.SetToolTip(vehicleBox,
-                "The vehicle type whose configuration for this joystick is shown, used and saved: each joystick has one " +
-                "for each type.\nThe connected vehicle's type while one is connected, and kept while the joystick is " +
-                "enabled; with neither, choose any to edit it.\nA type marked (new) has none saved yet: it starts from " +
-                "the configuration shown, and Save keeps it as that type's.");
+                UiText.Translate("The vehicle type whose configuration for this joystick is shown, used and saved: each joystick has one " +
+                    "for each type.\nThe connected vehicle's type while one is connected, and kept while the joystick is " +
+                    "enabled; with neither, choose any to edit it.\nA type marked (new) has none saved yet: it starts from " +
+                    "the configuration shown, and Save keeps it as that type's."));
             Controls.Add(vehicleBox);
             lastVehicle = JoystickBase.VehicleConfigType(MainV2.comPort);
 
             // how often the joystick is read and sent, for every joystick, taking effect at once
-            rateLabel = new Label { AutoSize = true, Text = "Send Rate (Hz)" };
+            rateLabel = new Label { AutoSize = true, Text = UiText.Translate("Send Rate (Hz)") };
             rateBox = new NumericUpDown
             {
                 Minimum = JoystickBase.MinRateHz,
@@ -367,26 +368,26 @@ namespace MissionPlanner.Joystick
             Controls.AddRange(new Control[] { rateLabel, rateBox });
 
             // the groups, filled before they go on the page so it lays them out once
-            inputsGroup = CreateGroup("Joystick inputs");
+            inputsGroup = CreateGroup(UiText.Translate("Joystick inputs"));
             inputsInfo = new Label { AutoSize = true, Location = new Point(8, 20) };
-            inputsButtonsLabel = new Label { AutoSize = true, Text = "Buttons" };
+            inputsButtonsLabel = new Label { AutoSize = true, Text = UiText.Translate("Buttons") };
             inputsButtons = new ButtonGrid();
             inputsGroup.Controls.AddRange(new Control[] { inputsInfo, inputsButtonsLabel, inputsButtons });
 
-            channelsGroup = CreateGroup("RC channels");
+            channelsGroup = CreateGroup(UiText.Translate("RC channels"));
 
-            buttonsGroup = CreateGroup("Buttons");
+            buttonsGroup = CreateGroup(UiText.Translate("Buttons"));
             buttonsInfo = new Label
             {
                 AutoSize = true,
                 Location = new Point(ButtonNameX, 20),
-                Text = "Shown once the joystick is found."
+                Text = UiText.Translate("Shown once the joystick is found.")
             };
             buttonsHeadings = new[]
             {
-                new Label { AutoSize = true, Location = new Point(ButtonNumberX, 20), Text = "Joystick button" },
-                new Label { AutoSize = true, Location = new Point(ButtonBarX, 20), Text = "Pressed" },
-                new Label { AutoSize = true, Location = new Point(ButtonActionX, 20), Text = "Function" }
+                new Label { AutoSize = true, Location = new Point(ButtonNumberX, 20), Text = UiText.Translate("Joystick button") },
+                new Label { AutoSize = true, Location = new Point(ButtonBarX, 20), Text = UiText.Translate("Pressed") },
+                new Label { AutoSize = true, Location = new Point(ButtonActionX, 20), Text = UiText.Translate("Function") }
             };
             buttonsGroup.Controls.Add(buttonsInfo);
             buttonsGroup.Controls.AddRange(buttonsHeadings);
@@ -403,7 +404,7 @@ namespace MissionPlanner.Joystick
             LayoutPage();
 
             if (MainV2.joystick != null && MainV2.joystick.enabled)
-                BUT_enable.Text = "Disable";
+                BUT_enable.Text = UiText.Translate("Disable");
 
             startup = false;
             dirty = false;
@@ -454,7 +455,7 @@ namespace MissionPlanner.Joystick
                 vehicleBox.Items.Add(new VehicleChoice
                 {
                     Type = type,
-                    Text = JoystickBase.ConfigTypeName(type) + (saved ? "" : " (new)")
+                    Text = UiText.Translate(JoystickBase.ConfigTypeName(type)) + (saved ? "" : UiText.Translate(" (new)"))
                 });
             }
 
@@ -498,10 +499,11 @@ namespace MissionPlanner.Joystick
             if (!dirty || joy == null)
                 return true;
 
+            var vehicle = UiText.Translate(JoystickBase.ConfigTypeName(joy.ConfigType));
+            var device = string.IsNullOrEmpty(joy.ConfigDevice) ? UiText.Translate("this joystick") : joy.ConfigDevice;
             var answer = (int)CustomMessageBox.Show(
-                "Save the changes to the " + JoystickBase.ConfigTypeName(joy.ConfigType) + " configuration for " +
-                (string.IsNullOrEmpty(joy.ConfigDevice) ? "this joystick" : joy.ConfigDevice) + "?",
-                "Joystick configuration",
+                UiText.Format($"Save the changes to the {vehicle} configuration for {device}?"),
+                UiText.Translate("Joystick configuration"),
                 cancellable ? MessageBoxButtons.YesNoCancel : MessageBoxButtons.YesNo);
             if (answer == (int)DialogResult.Cancel)
                 return false;
@@ -728,8 +730,8 @@ namespace MissionPlanner.Joystick
             var rowWidth = InputNameWidth + InputBarWidth + InputValueWidth;
             inputsInfo.MaximumSize = new Size(rowWidth, 0);
             inputsInfo.Text = reader != null
-                ? "Move a control to see which input it is. Choose the name in brackets for an RC channel."
-                : "Joystick not found. Plug it in and it shows here.";
+                ? UiText.Translate("Move a control to see which input it is. Choose the name in brackets for an RC channel.")
+                : UiText.Translate("Joystick not found. Plug it in and it shows here.");
 
             var y = inputsInfo.Top + inputsInfo.PreferredSize.Height + 8;
             var axes = new List<KeyValuePair<joystickaxis, string>>();
@@ -926,7 +928,7 @@ namespace MissionPlanner.Joystick
                 Location = new Point(ButtonNameX, y),
                 Size = new Size(ButtonNumberX - ButtonNameX, RowHeight),
                 TextAlign = ContentAlignment.MiddleLeft,
-                Text = "But " + (index + 1)
+                Text = UiText.Translate("But ") + (index + 1)
             };
 
             // none (-1), or one of the joystick's buttons (and the one set, should it have fewer)
@@ -950,7 +952,7 @@ namespace MissionPlanner.Joystick
             {
                 Location = new Point(ButtonDetectX, y + 3),
                 Size = ButtonSize,
-                Text = "Detect"
+                Text = UiText.Translate("Detect")
             };
             row.Detect.Click += (s, e) => DetectButton(row);
 
@@ -975,7 +977,7 @@ namespace MissionPlanner.Joystick
             {
                 Location = new Point(ButtonSettingsX, y + 3),
                 Size = ButtonSize,
-                Text = "Settings",
+                Text = UiText.Translate("Settings"),
                 Tag = action
             };
             settings.Click += but_settings_Click;
@@ -1050,7 +1052,7 @@ namespace MissionPlanner.Joystick
             {
                 Owner = row,
                 Ends = DateTime.Now + ButtonDetectTime,
-                Show = detecting => row.Detect.Text = detecting ? "Detecting..." : "Detect",
+                Show = detecting => row.Detect.Text = detecting ? UiText.Translate("Detecting...") : UiText.Translate("Detect"),
                 Step = (values, buttons) =>
                 {
                     if (held == null)
@@ -1136,7 +1138,7 @@ namespace MissionPlanner.Joystick
         /// </summary>
         private void ShowEnabled()
         {
-            var text = MainV2.joystick != null && MainV2.joystick.enabled ? "Disable" : "Enable";
+            var text = MainV2.joystick != null && MainV2.joystick.enabled ? UiText.Translate("Disable") : UiText.Translate("Enable");
             if (BUT_enable.Text == text)
                 return;
 
@@ -1180,7 +1182,7 @@ namespace MissionPlanner.Joystick
 
                 row.Value.Bar.Value = value;
                 row.Value.Value.Text = !row.Value.Hat ? value.ToString()
-                    : value < 0 ? "centred" : value / 100 + "°";
+                    : value < 0 ? UiText.Translate("centred") : value / 100 + "°";
             }
 
             inputsButtons.ShowPressed(buttons);
@@ -1408,7 +1410,7 @@ namespace MissionPlanner.Joystick
                 //show error message if a joystick is not connected when Enable is clicked
                 if (!joy.start(CMB_joysticks.Text))
                 {
-                    CustomMessageBox.Show("Please Connect a Joystick", "No Joystick");
+                    CustomMessageBox.Show(UiText.Translate("Please Connect a Joystick"), UiText.Translate("No Joystick"));
                     // the page's own again, to edit
                     OpenConfigJoystick();
                     return;
@@ -1416,7 +1418,7 @@ namespace MissionPlanner.Joystick
 
                 Settings.Instance["joystick_name"] = CMB_joysticks.Text;
 
-                BUT_enable.Text = "Disable";
+                BUT_enable.Text = UiText.Translate("Disable");
             }
             else
             {
@@ -1425,7 +1427,7 @@ namespace MissionPlanner.Joystick
                 MainV2.joystick.clearRCOverride();
 
                 // the page goes on editing the same configuration, on the joystick it has
-                BUT_enable.Text = "Enable";
+                BUT_enable.Text = UiText.Translate("Enable");
             }
 
             // the type can be chosen only while it isn't enabled
@@ -1436,7 +1438,7 @@ namespace MissionPlanner.Joystick
         {
             if (MainV2.joystick == null)
             {
-                CustomMessageBox.Show("Please select a joystick");
+                CustomMessageBox.Show(UiText.Translate("Please select a joystick"));
                 return;
             }
 
@@ -1455,7 +1457,8 @@ namespace MissionPlanner.Joystick
             }
             catch (Exception ex)
             {
-                CustomMessageBox.Show("Couldn't save the joystick configuration: " + ex.Message, "Joystick configuration");
+                CustomMessageBox.Show(UiText.Format($"Couldn't save the joystick configuration: {ex.Message}"),
+                    UiText.Translate("Joystick configuration"));
                 return;
             }
 
@@ -1542,7 +1545,7 @@ namespace MissionPlanner.Joystick
                     new Joy_Button_axis((string)cmb.Tag).ShowDialog();
                     break;
                 default:
-                    CustomMessageBox.Show("No settings to set", "No settings");
+                    CustomMessageBox.Show(UiText.Translate("No settings to set"), UiText.Translate("No settings"));
                     break;
             }
         }
@@ -1600,7 +1603,7 @@ namespace MissionPlanner.Joystick
         private void but_export_Click(object sender, EventArgs e)
         {
             SaveFileDialog sfd = new SaveFileDialog();
-            sfd.Filter = "Joystick config files (*.joycfg)|*.joycfg|All files (*.*)|*.*";
+            sfd.Filter = UiText.Translate("Joystick config files (*.joycfg)") + "|*.joycfg|" + UiText.Translate("All files (*.*)") + "|*.*";
             if (sfd.ShowDialog() == DialogResult.OK)
             {
                 SaveConfig();
@@ -1611,10 +1614,10 @@ namespace MissionPlanner.Joystick
 
         private void but_import_Click(object sender, EventArgs e)
         {
-            if (CustomMessageBox.Show("NOTE: this will replace any existing joystick configuration.\nPlease make sure you have saved your current configuration if needed.", "Import Joystick Config", MessageBoxButtons.OKCancel) == (int)DialogResult.OK)
+            if (CustomMessageBox.Show(UiText.Translate("NOTE: this will replace any existing joystick configuration.\nPlease make sure you have saved your current configuration if needed."), UiText.Translate("Import Joystick Config"), MessageBoxButtons.OKCancel) == (int)DialogResult.OK)
             {
                 OpenFileDialog ofd = new OpenFileDialog();
-                ofd.Filter = "Joystick config files (*.joycfg)|*.joycfg|All files (*.*)|*.*";
+                ofd.Filter = UiText.Translate("Joystick config files (*.joycfg)") + "|*.joycfg|" + UiText.Translate("All files (*.*)") + "|*.*";
                 if (ofd.ShowDialog() == DialogResult.OK)
                 {
                     try
@@ -1623,8 +1626,8 @@ namespace MissionPlanner.Joystick
                     }
                     catch (Exception ex)
                     {
-                        CustomMessageBox.Show("Couldn't import the joystick configuration: " + ex.Message,
-                            "Import Joystick Config");
+                        CustomMessageBox.Show(UiText.Format($"Couldn't import the joystick configuration: {ex.Message}"),
+                            UiText.Translate("Import Joystick Config"));
                         return;
                     }
 

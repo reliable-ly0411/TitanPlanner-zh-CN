@@ -29,29 +29,29 @@ namespace MissionPlanner
         {
             // yaw doesnt matter with these 2
             if (pitch == 0)
-                return "DarkBlue";
+                return UiText.Translate("DarkBlue");
 
             if (pitch == 180)
-                return "Yellow";
+                return UiText.Translate("Yellow");
 
             // select hemisphere
             if (pitch < 90)
             {
                 if (yaw < 90 || yaw > 270)
-                    return "DarkBlue-Red";
+                    return UiText.Translate("DarkBlue-Red");
                 if (yaw < 180)
-                    return "DarkBlue-Blue";
+                    return UiText.Translate("DarkBlue-Blue");
                 if (yaw < 270)
-                    return "DarkBlue-Pink";
+                    return UiText.Translate("DarkBlue-Pink");
             }
             else
             {
                 if (yaw < 90 || yaw > 270)
-                    return "Yellow-Green";
+                    return UiText.Translate("Yellow-Green");
                 if (yaw < 180)
-                    return "Yellow-Blue";
+                    return UiText.Translate("Yellow-Blue");
                 if (yaw < 270)
-                    return "Yellow-Pink";
+                    return UiText.Translate("Yellow-Pink");
             }
 
             return "";
@@ -95,7 +95,7 @@ namespace MissionPlanner
         {
             using (OpenFileDialog openFileDialog1 = new OpenFileDialog())
             {
-                openFileDialog1.Filter = "Log Files|*.tlog;*.log;*.bin";
+                openFileDialog1.Filter = UiText.Translate("Log Files") + "|*.tlog;*.log;*.bin";
                 openFileDialog1.FilterIndex = 2;
                 openFileDialog1.RestoreDirectory = true;
                 openFileDialog1.Multiselect = true;
@@ -152,7 +152,7 @@ namespace MissionPlanner
 
             using (ProgressReporterSphere prd = new ProgressReporterSphere())
             {
-                prd.btnCancel.Text = "Done";
+                prd.btnCancel.Text = UiText.Translate("Done");
 
                 Utilities.ThemeManager.ApplyThemeTo(prd);
 
@@ -323,7 +323,7 @@ namespace MissionPlanner
                 catch (Exception ex)
                 {
                     log.Debug(ex.ToString());
-                    CustomMessageBox.Show("Log Can not be opened. Are you still connected?");
+                    CustomMessageBox.Show(UiText.Translate("Log Can not be opened. Are you still connected?"));
                     return;
                 }
 
@@ -474,12 +474,11 @@ namespace MissionPlanner
                 // slow down execution
                 System.Threading.Thread.Sleep(10);
 
-                string str = "Got + " + datacompass1.Count + " samples\n" +
-                             "Compass 1 error: " + error;
+                string str = UiText.Format($"Got + {datacompass1.Count} samples\nCompass 1 error: {error}");
                 if (havecompass2)
-                    str += "\nCompass 2 error: " + error2;
+                    str += UiText.Format($"\nCompass 2 error: {error2}");
                 if (havecompass3)
-                    str += "\nCompass 3 error: " + error3;
+                    str += UiText.Format($"\nCompass 3 error: {error3}");
                 str += "\n" + extramsg;
 
                 prsphere.UpdateProgressAndStatus(-1, str);
@@ -671,7 +670,7 @@ namespace MissionPlanner
                         //((ProgressReporterSphere)sender).sphere1.AimFor(new OpenTK.Vector3((float)point_sphere.x, (float)point_sphere.y, (float)point_sphere.z));
                         if (!found)
                         {
-                            displayresult = "more data needed Aim For " +
+                            displayresult = UiText.Translate("more data needed Aim For ") +
                                             GetColour((int) (theta * MathHelper.rad2deg),
                                                 (int) (phi * MathHelper.rad2deg));
                             prsphere.sphere1.AimFor(new Vector3((float) point_sphere.x,
@@ -719,7 +718,7 @@ namespace MissionPlanner
 
             if (MainV2.speechEnable)
             {
-                MainV2.speechEngine.SpeakAsync("Compass Calibration Complete");
+                MainV2.speechEngine.SpeakAsync(UiText.Translate("Compass Calibration Complete"));
             }
             else
             {
@@ -979,7 +978,7 @@ namespace MissionPlanner
                 catch (Exception ex)
                 {
                     log.Debug(ex.ToString());
-                    CustomMessageBox.Show("Log Can not be opened. Are you still connected?");
+                    CustomMessageBox.Show(UiText.Translate("Log Can not be opened. Are you still connected?"));
                     return new double[] { 0 };
                 }
 
@@ -1070,7 +1069,7 @@ namespace MissionPlanner
 
             if (data.Count < 10)
             {
-                CustomMessageBox.Show("Log does not contain enough data");
+                CustomMessageBox.Show(UiText.Translate("Log does not contain enough data"));
                 throw new Exception("Not Enough Data");
             }
 
@@ -1309,19 +1308,19 @@ namespace MissionPlanner
                 }
                 catch
                 {
-                    CustomMessageBox.Show("Setting new offsets for compass #1 failed");
+                    CustomMessageBox.Show(UiText.Translate("Setting new offsets for compass #1 failed"));
                     return;
                 }
 
                 CustomMessageBox.Show(
-                    "New offsets for compass #1 are " + ofs[0].ToString("0") + " " + ofs[1].ToString("0") + " " +
-                    ofs[2].ToString("0") + "\nThese have been saved for you.", "New Mag Offsets");
+                    UiText.Translate("New offsets for compass #1 are ") + ofs[0].ToString("0") + " " + ofs[1].ToString("0") + " " +
+                    ofs[2].ToString("0") + UiText.Translate("\nThese have been saved for you."), UiText.Translate("New Mag Offsets"));
             }
             else
             {
                 CustomMessageBox.Show(
-                    "New offsets for compass #1 are " + ofs[0].ToString("0") + " " + ofs[1].ToString("0") + " " +
-                    ofs[2].ToString("0") + "\n\nPlease write these down for manual entry", "New Mag Offsets");
+                    UiText.Translate("New offsets for compass #1 are ") + ofs[0].ToString("0") + " " + ofs[1].ToString("0") + " " +
+                    ofs[2].ToString("0") + UiText.Translate("\n\nPlease write these down for manual entry"), UiText.Translate("New Mag Offsets"));
             }
         }
 
@@ -1364,19 +1363,19 @@ namespace MissionPlanner
                 }
                 catch
                 {
-                    CustomMessageBox.Show("Setting new offsets for compass #2 failed");
+                    CustomMessageBox.Show(UiText.Translate("Setting new offsets for compass #2 failed"));
                     return;
                 }
 
                 CustomMessageBox.Show(
-                    "New offsets for compass #2 are " + ofs[0].ToString("0") + " " + ofs[1].ToString("0") + " " +
-                    ofs[2].ToString("0") + "\nThese have been saved for you.", "New Mag Offsets");
+                    UiText.Translate("New offsets for compass #2 are ") + ofs[0].ToString("0") + " " + ofs[1].ToString("0") + " " +
+                    ofs[2].ToString("0") + UiText.Translate("\nThese have been saved for you."), UiText.Translate("New Mag Offsets"));
             }
             else
             {
                 CustomMessageBox.Show(
-                    "New offsets for compass #2 are " + ofs[0].ToString("0") + " " + ofs[1].ToString("0") + " " +
-                    ofs[2].ToString("0") + "\n\nPlease write these down for manual entry", "New Mag Offsets");
+                    UiText.Translate("New offsets for compass #2 are ") + ofs[0].ToString("0") + " " + ofs[1].ToString("0") + " " +
+                    ofs[2].ToString("0") + UiText.Translate("\n\nPlease write these down for manual entry"), UiText.Translate("New Mag Offsets"));
             }
         }
 
@@ -1407,19 +1406,19 @@ namespace MissionPlanner
                 }
                 catch
                 {
-                    CustomMessageBox.Show("Setting new offsets for compass #3 failed");
+                    CustomMessageBox.Show(UiText.Translate("Setting new offsets for compass #3 failed"));
                     return;
                 }
 
                 CustomMessageBox.Show(
-                    "New offsets for compass #3 are " + ofs[0].ToString("0") + " " + ofs[1].ToString("0") + " " +
-                    ofs[2].ToString("0") + "\nThese have been saved for you.", "New Mag Offsets");
+                    UiText.Translate("New offsets for compass #3 are ") + ofs[0].ToString("0") + " " + ofs[1].ToString("0") + " " +
+                    ofs[2].ToString("0") + UiText.Translate("\nThese have been saved for you."), UiText.Translate("New Mag Offsets"));
             }
             else
             {
                 CustomMessageBox.Show(
-                    "New compass3 offsets are " + ofs[0].ToString("0") + " " + ofs[1].ToString("0") + " " +
-                    ofs[2].ToString("0") + "\n\nPlease write these down for manual entry", "New Mag Offsets");
+                    UiText.Translate("New compass3 offsets are ") + ofs[0].ToString("0") + " " + ofs[1].ToString("0") + " " +
+                    ofs[2].ToString("0") + UiText.Translate("\n\nPlease write these down for manual entry"), UiText.Translate("New Mag Offsets"));
             }
         }
 

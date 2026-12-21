@@ -181,7 +181,7 @@ namespace MissionPlanner
                 config.SaveToDir("C:\\Temp\\Snapshot");
                 DotTrace.Attach(config);
                 DotTrace.StartCollectingData();
-                CustomMessageBox.Show("Trace started");
+                CustomMessageBox.Show(UiText.Translate("Trace started"));
             }
             else
             {
@@ -685,7 +685,7 @@ namespace MissionPlanner
                             Console.WriteLine(
                                 "Please upgrade your mono version to 6+ https://www.mono-project.com/download/stable/");
                             CustomMessageBox.Show(
-                                "Please upgrade your mono version to 6+ https://www.mono-project.com/download/stable/");
+                                UiText.Translate("Please upgrade your mono version to 6+ https://www.mono-project.com/download/stable/"));
                         }
                     }
                 }
@@ -810,7 +810,16 @@ namespace MissionPlanner
 
         private static inputboxreturn CommsBaseOnInputBoxShow(string title, string prompttext, ref string text)
         {
-            var ans = InputBox.Show(title, prompttext, ref text);
+            var localizeConnectionPrompt =
+                (title == "remote host" && prompttext == "Enter host name/ip (ensure remote end is already started)") ||
+                (title == "remote Port" && prompttext == "Enter remote port") ||
+                (title == "USB Vendor ID" && prompttext == "Enter VID in hex (e.g., 2341)") ||
+                (title == "USB Product ID" && prompttext == "Enter PID in hex (e.g., 0043)") ||
+                (title == "remote host" && prompttext == "Enter url (eg http://user:pass@host:port/wspath)") ||
+                (title == "remote host" && prompttext == "Enter url (eg http://user:pass@host:port/mount)");
+            var ans = title == "Listern Port" || localizeConnectionPrompt
+                ? InputBox.ShowLocalized(title, prompttext, ref text)
+                : InputBox.Show(title, prompttext, ref text);
 
             if (ans == DialogResult.Cancel || ans == DialogResult.Abort)
                 return inputboxreturn.Cancel;
@@ -1000,26 +1009,26 @@ namespace MissionPlanner
 
             if (ex.Message.Contains("The port is closed"))
             {
-                CustomMessageBox.Show("Serial connection has been lost");
+                CustomMessageBox.Show(UiText.Translate("Serial connection has been lost"));
                 return;
             }
 
             if (ex.Message.Contains("Array.Empty"))
             {
-                CustomMessageBox.Show("Please install Microsoft Dot Net 4.6.2");
+                CustomMessageBox.Show(UiText.Translate("Please install Microsoft Dot Net 4.6.2"));
                 Application.Exit();
                 return;
             }
 
             if (ex.Message.Contains("A device attached to the system is not functioning"))
             {
-                CustomMessageBox.Show("Serial connection has been lost");
+                CustomMessageBox.Show(UiText.Translate("Serial connection has been lost"));
                 return;
             }
 
             if (ex.GetType() == typeof(MissingMethodException) || ex.GetType() == typeof(TypeLoadException))
             {
-                CustomMessageBox.Show("Please Update - Some older library dlls are causing problems\n" + ex.Message);
+                CustomMessageBox.Show(UiText.Translate("Please Update - Some older library dlls are causing problems\n") + ex.Message);
                 return;
             }
 
@@ -1034,7 +1043,7 @@ namespace MissionPlanner
                 // i get alot of error from people who click the exe from inside a zip file.
             {
                 CustomMessageBox.Show(
-                    "You are missing some DLL's. Please extract the zip file somewhere. OR Use the update feature from the menu " +
+                    UiText.Translate("You are missing some DLL's. Please extract the zip file somewhere. OR Use the update feature from the menu ") +
                     ex.ToString());
                 // return;
             }
@@ -1051,8 +1060,8 @@ namespace MissionPlanner
 
             // Copy puts the error and the build on the clipboard, for the user to paste into a report
             var dr =
-                MsgBox.CustomMessageBox.ShowWithCopy("An error has occurred\n" + ex.ToString() + "\n\nReport this Error???",
-                    "Send Error", MessageBoxButtons.YesNo,
+                MsgBox.CustomMessageBox.ShowWithCopy(UiText.Translate("An error has occurred\n") + ex.ToString() + UiText.Translate("\n\nReport this Error???"),
+                    UiText.Translate("Send Error"), MessageBoxButtons.YesNo,
                     Application.ProductName + " " + Application.ProductVersion + " (" + Environment.OSVersion.VersionString +
                     ")" + Environment.NewLine + ex);
             if (DialogResult.Yes == dr)
@@ -1067,7 +1076,7 @@ namespace MissionPlanner
 
                     try
                     {
-                        Controls.InputBox.Show("Message", "Please enter a message about this error if you can.",
+                        Controls.InputBox.Show(UiText.Translate("Message"), UiText.Translate("Please enter a message about this error if you can."),
                             ref message);
                     }
                     catch
@@ -1127,7 +1136,7 @@ namespace MissionPlanner
                 {
                     Console.WriteLine(exp.ToString());
                     log.Error(exp);
-                    CustomMessageBox.Show("Could not send report! Typically due to lack of internet connection.");
+                    CustomMessageBox.Show(UiText.Translate("Could not send report! Typically due to lack of internet connection."));
                 }
             }
         }

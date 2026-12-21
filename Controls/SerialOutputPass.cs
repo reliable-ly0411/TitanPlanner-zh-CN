@@ -29,6 +29,19 @@ namespace MissionPlanner.Controls
         {
             InitializeComponent();
 
+            if (System.Globalization.CultureInfo.CurrentUICulture.Name == "zh-CN")
+            {
+                // Keep the original values for connection selection and the backing rows.
+                ComboBoxCaptions.Attach(cmbType, UiText.Translate, padding: 0);
+                ComboBoxCaptions.Attach(cmbDirection, UiText.Translate, padding: 0);
+                dgvConnections.CellFormatting += (sender, e) =>
+                {
+                    if ((e.ColumnIndex == colType.Index || e.ColumnIndex == colDirection.Index ||
+                         e.ColumnIndex == colStatus.Index) && e.Value is string value)
+                        e.Value = UiText.Translate(value);
+                };
+            }
+
             MissionPlanner.Utilities.Tracking.AddPage(this.GetType().ToString(), this.Text);
         }
 
@@ -41,7 +54,7 @@ namespace MissionPlanner.Controls
             // Refresh the grid with any existing mirrors
             RefreshConnectionsList();
 
-            Log("MAVLink Output ready");
+            Log(UiText.Translate("MAVLink Output ready"));
         }
 
         private void cmbType_SelectedIndexChanged(object sender, EventArgs e)
@@ -64,9 +77,9 @@ namespace MissionPlanner.Controls
                 case "Serial":
                     lblDirection.Visible = false;
                     cmbDirection.Visible = false;
-                    lblPort.Text = "COM Port:";
+                    lblPort.Text = UiText.Translate("COM Port:");
                     txtPort.Text = "";
-                    lblExtra.Text = "Baud Rate:";
+                    lblExtra.Text = UiText.Translate("Baud Rate:");
                     txtExtra.Text = "115200";
                     break;
 
@@ -77,7 +90,7 @@ namespace MissionPlanner.Controls
 
                     if (direction == "Inbound")
                     {
-                        lblPort.Text = "Listen Port:";
+                        lblPort.Text = UiText.Translate("Listen Port:");
                         txtPort.Text = "14550";
                         lblExtra.Text = "";
                         txtExtra.Text = "";
@@ -86,9 +99,9 @@ namespace MissionPlanner.Controls
                     }
                     else // Outbound
                     {
-                        lblPort.Text = "Port:";
+                        lblPort.Text = UiText.Translate("Port:");
                         txtPort.Text = "14550";
-                        lblExtra.Text = "Host:";
+                        lblExtra.Text = UiText.Translate("Host:");
                         txtExtra.Text = "127.0.0.1";
                         txtExtra.Visible = true;
                         lblExtra.Visible = true;
@@ -107,7 +120,7 @@ namespace MissionPlanner.Controls
 
                 if (string.IsNullOrEmpty(type))
                 {
-                    CustomMessageBox.Show("Please select a connection type.");
+                    CustomMessageBox.Show(UiText.Translate("Please select a connection type."));
                     return;
                 }
 
@@ -124,7 +137,7 @@ namespace MissionPlanner.Controls
                             int port;
                             if (!int.TryParse(txtPort.Text, out port))
                             {
-                                CustomMessageBox.Show("Invalid port number.");
+                                CustomMessageBox.Show(UiText.Translate("Invalid port number."));
                                 return;
                             }
 
@@ -135,7 +148,7 @@ namespace MissionPlanner.Controls
                             listener.BeginAcceptTcpClient(DoAcceptTcpClientCallback, (listener, tcp));
 
                             address = $":{port}";
-                            Log($"TCP listener started on port {port}");
+                            Log(UiText.Format($"TCP listener started on port {port}"));
                         }
                         else // Outbound
                         {
@@ -144,7 +157,7 @@ namespace MissionPlanner.Controls
 
                             if (string.IsNullOrEmpty(host) || string.IsNullOrEmpty(port))
                             {
-                                CustomMessageBox.Show("Please enter host and port.");
+                                CustomMessageBox.Show(UiText.Translate("Please enter host and port."));
                                 return;
                             }
 
@@ -159,7 +172,7 @@ namespace MissionPlanner.Controls
                             mirror.MirrorStream.Open();
 
                             address = $"{host}:{port}";
-                            Log($"TCP connection established to {address}");
+                            Log(UiText.Format($"TCP connection established to {address}"));
                         }
                         break;
 
@@ -169,7 +182,7 @@ namespace MissionPlanner.Controls
                             int port;
                             if (!int.TryParse(txtPort.Text, out port))
                             {
-                                CustomMessageBox.Show("Invalid port number.");
+                                CustomMessageBox.Show(UiText.Translate("Invalid port number."));
                                 return;
                             }
 
@@ -183,7 +196,7 @@ namespace MissionPlanner.Controls
                             mirror.MirrorStream = udp;
 
                             address = $":{port}";
-                            Log($"UDP listener started on port {port}");
+                            Log(UiText.Format($"UDP listener started on port {port}"));
                         }
                         else // Outbound
                         {
@@ -191,7 +204,7 @@ namespace MissionPlanner.Controls
                             int port;
                             if (!int.TryParse(txtPort.Text, out port) || string.IsNullOrEmpty(host))
                             {
-                                CustomMessageBox.Show("Please enter valid host and port.");
+                                CustomMessageBox.Show(UiText.Translate("Please enter valid host and port."));
                                 return;
                             }
 
@@ -205,7 +218,7 @@ namespace MissionPlanner.Controls
                             mirror.MirrorStream = udp;
 
                             address = $"{host}:{port}";
-                            Log($"UDP connection established to {address}");
+                            Log(UiText.Format($"UDP connection established to {address}"));
                         }
                         break;
 
@@ -214,13 +227,13 @@ namespace MissionPlanner.Controls
                         int baudRate;
                         if (!int.TryParse(txtExtra.Text, out baudRate))
                         {
-                            CustomMessageBox.Show("Invalid baud rate.");
+                            CustomMessageBox.Show(UiText.Translate("Invalid baud rate."));
                             return;
                         }
 
                         if (string.IsNullOrEmpty(comPort))
                         {
-                            CustomMessageBox.Show("Please enter a COM port name.");
+                            CustomMessageBox.Show(UiText.Translate("Please enter a COM port name."));
                             return;
                         }
 
@@ -231,11 +244,11 @@ namespace MissionPlanner.Controls
                         direction = "-";
 
                         address = $"{comPort}@{baudRate}";
-                        Log($"Serial port {address} opened");
+                        Log(UiText.Format($"Serial port {address} opened"));
                         break;
 
                     default:
-                        CustomMessageBox.Show("Unknown connection type.");
+                        CustomMessageBox.Show(UiText.Translate("Unknown connection type."));
                         return;
                 }
 
@@ -271,8 +284,8 @@ namespace MissionPlanner.Controls
             }
             catch (Exception ex)
             {
-                Log($"Error: {ex.Message}");
-                CustomMessageBox.Show($"Failed to create connection: {ex.Message}");
+                Log(UiText.Format($"Error: {ex.Message}"));
+                CustomMessageBox.Show(UiText.Format($"Failed to create connection: {ex.Message}"));
             }
         }
 
@@ -301,7 +314,7 @@ namespace MissionPlanner.Controls
                     {
                         BeginInvoke((Action)(() =>
                         {
-                            Log($"TCP client connected from {remote}");
+                            Log(UiText.Format($"TCP client connected from {remote}"));
                         }));
                     }
                 }
@@ -324,7 +337,7 @@ namespace MissionPlanner.Controls
                 {
                     BeginInvoke((Action)(() =>
                     {
-                        Log($"TCP accept error: {ex.Message}");
+                        Log(UiText.Format($"TCP accept error: {ex.Message}"));
                     }));
                 }
             }
@@ -373,7 +386,7 @@ namespace MissionPlanner.Controls
 
                     activeConnections.Remove(connInfo);
 
-                    Log($"Stopped {connInfo.Type} connection to {connInfo.Address}");
+                    Log(UiText.Format($"Stopped {UiText.Translate(connInfo.Type)} connection to {connInfo.Address}"));
                 }
 
                 // Remove row from grid
@@ -391,7 +404,7 @@ namespace MissionPlanner.Controls
             }
             catch (Exception ex)
             {
-                Log($"Error stopping connection: {ex.Message}");
+                Log(UiText.Format($"Error stopping connection: {ex.Message}"));
             }
         }
 

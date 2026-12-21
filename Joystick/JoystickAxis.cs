@@ -1,4 +1,5 @@
-﻿using System;
+using MissionPlanner.Utilities;
+using System;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -63,10 +64,10 @@ namespace MissionPlanner.Joystick
             set { revCH.Checked = value; }
         }
 
-        /// <summary>The Detect button says "Detecting..." while the page listens for the axis.</summary>
+        /// <summary>The Detect button says UiText.Translate("Detecting...") while the page listens for the axis.</summary>
         public bool Detecting
         {
-            set { BUT_detch.Text = value ? "Detecting..." : "Detect"; }
+            set { BUT_detch.Text = value ? UiText.Translate("Detecting...") : UiText.Translate("Detect"); }
         }
 
         /// <summary>Where the axis, output, expo and reverse columns start, for the headings above the rows.</summary>
@@ -123,7 +124,7 @@ namespace MissionPlanner.Joystick
             this.BUT_detch.Name = "BUT_detch";
             this.BUT_detch.Size = new System.Drawing.Size(80, 23);
             this.BUT_detch.TabIndex = 62;
-            this.BUT_detch.Text = "Detect";
+            this.BUT_detch.Text = UiText.Translate("Detect");
             this.BUT_detch.UseVisualStyleBackColor = true;
             this.BUT_detch.Click += new System.EventHandler(this.BUT_detch_Click);
             //
@@ -146,7 +147,7 @@ namespace MissionPlanner.Joystick
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(22, 13);
             this.label13.TabIndex = 60;
-            this.label13.Text = "RC";
+            this.label13.Text = UiText.Translate("RC");
             //
             // expo_ch
             //

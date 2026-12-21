@@ -100,8 +100,7 @@ namespace MissionPlanner
 
         #region Layout
 
-        private const int ButtonWidth = 160;
-        private const int ButtonHeight = 24;
+        private int buttonWidth;
         private const int ButtonGap = 10;
         private const int SectionPadding = 8;
 
@@ -139,9 +138,7 @@ namespace MissionPlanner
         {
             return new[]
             {
-                ("Vehicle", but_lrhdashboard, "LRH Dashboard",
-                    KeyboardShortcuts.Label("Power, range and link over 60 s", typeof(MainV2),
-                        nameof(MainV2.ShortcutLRHDashboard))),
+                ("Vehicle", but_lrhdashboard, "LRH Dashboard", "Power, range and link over 60 s"),
                 ("Vehicle", but_reboot, "Reboot Vehicle", "Reboot the autopilot"),
                 ("Vehicle", but_disablearmswitch, "Toggle Safety Switch", "Press the safety switch remotely"),
                 ("Vehicle", BUT_QNH, "Set QNH", "Set the barometer's ground pressure"),
@@ -237,8 +234,15 @@ namespace MissionPlanner
 
             Controls.Clear();
             AutoScroll = false;
-            Font = new Font("Segoe UI", 9.5F);
-            Text = "Tools";
+            var toolsFont = new Font("Segoe UI", Math.Max(10F, Font.SizeInPoints));
+            var sectionFont = new Font(toolsFont, FontStyle.Bold);
+            Disposed += (s, e) =>
+            {
+                sectionFont.Dispose();
+                toolsFont.Dispose();
+            };
+            Font = toolsFont;
+            Text = UiText.Translate("Tools");
             var area = Screen.FromPoint(Cursor.Position).WorkingArea;
             Size = new Size(Math.Min(1280, area.Width - 40), Math.Min(820, area.Height - 40));
             MinimumSize = new Size(820, 520);
@@ -246,24 +250,29 @@ namespace MissionPlanner
             KeyPreview = true;
             KeyDown += Tools_KeyDown;
 
+            // Size the shared button column from the displayed captions at this DPI.
+            var titles = tools.ToDictionary(t => t.Button, t => UiText.Translate(t.Title));
+            buttonWidth = Math.Max(160, titles.Values.Max(title => TextRenderer.MeasureText(title, toolsFont).Width)
+                + Math.Max(12, toolsFont.Height));
+            int buttonHeight = Math.Max(24, toolsFont.Height + 8);
             columns = new GroupColumnsPanel
             {
                 Dock = DockStyle.Fill,
                 AutoScroll = true,
                 Padding = new Padding(12, 6, 12, 12),
-                MinColumnWidth = 420,
+                MinColumnWidth = Math.Max(420, buttonWidth + ButtonGap + 2 * SectionPadding + 124),
                 Gap = 8
             };
             columns.ColumnWidthChanged += (s, e) => FitDescriptions();
-            var sectionFont = new Font(Font, FontStyle.Bold);
             foreach (var group in tools.GroupBy(t => t.Section))
             {
+                var heading = UiText.Translate(group.Key);
                 var section = new ToolSection
                 {
                     Box = new GroupBox
                     {
                         // a single & would underline the next letter
-                        Text = group.Key.Replace("&", "&&"),
+                        Text = heading.Replace("&", "&&"),
                         Font = sectionFont,
                         AutoSize = true,
                         AutoSizeMode = AutoSizeMode.GrowAndShrink,
@@ -286,15 +295,20 @@ namespace MissionPlanner
                 foreach (var tool in group)
                 {
                     var button = tool.Button;
-                    button.Text = tool.Title;
+                    button.Text = titles[button];
+                    button.Font = toolsFont;
                     button.Dock = DockStyle.None;
                     button.AutoSize = false;
-                    button.Size = new Size(ButtonWidth, ButtonHeight);
+                    button.Size = new Size(buttonWidth, buttonHeight);
                     button.Margin = new Padding(0, 2, ButtonGap, 2);
                     button.Anchor = AnchorStyles.Left;
+                    var detail = UiText.Translate(tool.Description);
+                    if (button == but_lrhdashboard)
+                        detail = KeyboardShortcuts.Label(detail, typeof(MainV2), nameof(MainV2.ShortcutLRHDashboard));
                     var description = new Label
                     {
-                        Text = tool.Description,
+                        Text = detail,
+                        UseMnemonic = false,
                         AutoSize = true,
                         Anchor = AnchorStyles.Left | AnchorStyles.Right,
                         Margin = new Padding(0, 2, 0, 2)
@@ -308,7 +322,9 @@ namespace MissionPlanner
                     {
                         Button = button,
                         Description = description,
-                        SearchText = group.Key + " " + tool.Title + " " + tool.Description
+                        // English names and the translated display text both remain searchable.
+                        SearchText = group.Key + " " + tool.Title + " " + tool.Description + " " +
+                                     heading + " " + button.Text + " " + detail
                     });
                 }
 
@@ -322,20 +338,25 @@ namespace MissionPlanner
             designed.Dispose();
 
             toolCount = tools.Count;
-            noMatch = new Label { AutoSize = true, Visible = false, Margin = new Padding(0, 8, 0, 0) };
+            noMatch = new Label { AutoSize = true, UseMnemonic = false, Visible = false, Margin = new Padding(0, 8, 0, 0) };
             dimLabels.Add(noMatch);
             columns.Controls.Add(noMatch);
 
             sensorPane = new Panel { Dock = DockStyle.Right, Width = 340, Padding = new Padding(12, 6, 8, 12) };
             var sensorTitle = new Label
             {
-                Text = "Sensors",
+                Text = UiText.Translate("Sensors"),
                 Dock = DockStyle.Top,
-                Height = 26,
+                Height = Math.Max(26, sectionFont.Height + 6),
                 Font = sectionFont,
                 TextAlign = ContentAlignment.MiddleLeft
             };
             controlSensorsStatus1.AutoSize = false;
+            // Before docking, the sensor grid measures its names and three original status headings.
+            controlSensorsStatus1.UseReadableLayout(toolsFont,
+                CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "zh");
+            sensorPane.Width = Math.Max(sensorPane.Width, controlSensorsStatus1.Width +
+                sensorPane.Padding.Horizontal + SystemInformation.VerticalScrollBarWidth);
             controlSensorsStatus1.Dock = DockStyle.Fill;
             controlSensorsStatus1.Margin = new Padding(0);
             // fill first so the title is docked before it
@@ -359,9 +380,9 @@ namespace MissionPlanner
             // the parameter pages' search box
             search = new PlaceholderTextBox
             {
-                Height = 28,
-                Font = new Font("Segoe UI", 9.75F),
-                PlaceholderText = "Search tools",
+                Height = Math.Max(28, toolsFont.Height + 8),
+                Font = toolsFont,
+                PlaceholderText = UiText.Translate("Search tools"),
                 Anchor = AnchorStyles.Left | AnchorStyles.Right,
                 Margin = new Padding(0)
             };
@@ -417,7 +438,7 @@ namespace MissionPlanner
         /// </summary>
         private void FitDescriptions()
         {
-            int width = Math.Max(120, columns.ColumnWidth - 2 * SectionPadding - ButtonWidth - ButtonGap - 4);
+            int width = Math.Max(120, columns.ColumnWidth - 2 * SectionPadding - buttonWidth - ButtonGap - 4);
             foreach (var section in sections)
             {
                 section.Table.SuspendLayout();
@@ -453,12 +474,13 @@ namespace MissionPlanner
                 section.Box.Visible = any;
             }
 
-            noMatch.Text = "No tools match \"" + search.Text.Trim() + "\".";
+            noMatch.Text = UiText.Format($"No tools match \"{search.Text.Trim()}\".");
             noMatch.Visible = shown == 0;
             columns.ResumeLayout(true);
             columns.AutoScrollPosition = Point.Empty;
 
-            count.Text = words.Length == 0 ? toolCount + " tools" : shown + " of " + toolCount + " tools";
+            count.Text = words.Length == 0 ? UiText.Format($"{toolCount} tools")
+                : UiText.Format($"{shown} of {toolCount} tools");
         }
 
         private void Tools_KeyDown(object sender, KeyEventArgs e)
@@ -491,6 +513,16 @@ namespace MissionPlanner
 
         private void temp_Load(object sender, EventArgs e)
         {
+            // The designer's original labels have been disposed. Attach the hint to the live row.
+            var sequence = sections.SelectMany(section => section.Rows).FirstOrDefault(row => row.Button == but_trimble);
+            if (sequence == null)
+                return;
+            if (components == null)
+                components = new System.ComponentModel.Container();
+            var sequenceToolTip = new ToolTip(components);
+            var hint = UiText.Translate("Open the Sequence Swarm editor.");
+            sequenceToolTip.SetToolTip(sequence.Button, hint);
+            sequenceToolTip.SetToolTip(sequence.Description, hint);
         }
 
         private void BUT_geinjection_Click(object sender, EventArgs e)
@@ -570,7 +602,7 @@ namespace MissionPlanner
 
             var removed = MainMap.Manager.PrimaryCache.DeleteOlderThan(DateTime.Now, Custom.Instance.DbId);
 
-            CustomMessageBox.Show("Removed " + removed + " images");
+            CustomMessageBox.Show(UiText.Translate("Removed ") + removed + UiText.Translate(" images"));
 
             log.InfoFormat("Removed {0} images", removed);
 
@@ -833,7 +865,7 @@ namespace MissionPlanner
         {
             using (var fd = new OpenFileDialog())
             {
-                fd.Filter = "Shape file|*.shp";
+                fd.Filter = UiText.Translate("Shape file") + "|*.shp";
                 var result = fd.ShowDialog();
                 var file = fd.FileName;
 
@@ -1078,7 +1110,7 @@ namespace MissionPlanner
 
         private void but_reboot_Click(object sender, EventArgs e)
         {
-            if (CustomMessageBox.Show("Are you sure?", "", MessageBoxButtons.YesNo) == (int)DialogResult.Yes)
+            if (CustomMessageBox.Show(UiText.Translate("Are you sure?"), "", MessageBoxButtons.YesNo) == (int)DialogResult.Yes)
                 MainV2.comPort.doReboot(false, true);
         }
 
@@ -1088,7 +1120,7 @@ namespace MissionPlanner
 
             var currentQNH = MainV2.comPort.GetParam(paramname).ToString();
 
-            if (InputBox.Show("QNH", "Enter the QNH in pascals (103040 = 1030.4 hPa)", ref currentQNH) ==
+            if (InputBox.Show("QNH", UiText.Translate("Enter the QNH in pascals (103040 = 1030.4 hPa)"), ref currentQNH) ==
                 DialogResult.OK)
             {
                 var newQNH = double.Parse(currentQNH);
@@ -1108,7 +1140,7 @@ namespace MissionPlanner
             var render = new vlcrender();
 
             var url = render.playurl;
-            if (InputBox.Show("enter url", "enter url", ref url) == DialogResult.OK)
+            if (InputBox.Show(UiText.Translate("enter url"), UiText.Translate("enter url"), ref url) == DialogResult.OK)
             {
                 render.playurl = url;
                 try
@@ -1129,7 +1161,7 @@ namespace MissionPlanner
             var removed = ((PureImageCache)MyImageCache.Instance).DeleteOlderThan(DateTime.Now.AddDays(-30),
                 FlightData.instance.gMapControl1.MapProvider.DbId);
 
-            CustomMessageBox.Show("Removed " + removed + " images");
+            CustomMessageBox.Show(UiText.Translate("Removed ") + removed + UiText.Translate(" images"));
 
             log.InfoFormat("Removed {0} images", removed);
         }
@@ -1138,14 +1170,14 @@ namespace MissionPlanner
         {
             
             OpenFileDialog openFileDialog1 = new OpenFileDialog();
-            openFileDialog1.Filter = "Log Files|*.log;*.bin;*.BIN;*.LOG";
+            openFileDialog1.Filter = UiText.Translate("Log Files") + "|*.log;*.bin;*.BIN;*.LOG";
             openFileDialog1.FilterIndex = 2;
             openFileDialog1.Multiselect = true;
             openFileDialog1.InitialDirectory =  Settings.Instance.LogDir;
             if (openFileDialog1.ShowDialog() == DialogResult.OK)
             {
                 int a = 10;
-                InputBox.Show("How Many", "Enter how many pieces to split into", ref a);
+                InputBox.Show(UiText.Translate("How Many"), UiText.Translate("Enter how many pieces to split into"), ref a);
                 new DFLogBuffer(openFileDialog1.FileName).SplitLog(a);
             }            
         }
@@ -1186,7 +1218,7 @@ namespace MissionPlanner
         private async void but_gpsinj_Click(object sender, EventArgs e)
         {
             OpenFileDialog ofd = new OpenFileDialog();
-            ofd.Filter = "tlog|*.tlog";
+            ofd.Filter = UiText.Translate("tlog|*.tlog");
             ofd.ShowDialog();
 
             SaveFileDialog sfd = new SaveFileDialog();
@@ -1294,7 +1326,7 @@ namespace MissionPlanner
         private void but_td_Click(object sender, EventArgs e)
         {
             string path = "@SYS/threads.txt";
-            if (InputBox.Show("path", "path", ref path) == DialogResult.OK)
+            if (InputBox.Show(UiText.Translate("path"), UiText.Translate("path"), ref path) == DialogResult.OK)
             {
                 if (MainV2.comPort.BaseStream.IsOpen)
                 {
@@ -1312,7 +1344,7 @@ namespace MissionPlanner
             UserControl ctl = new UserControl() { Width = 1100, Height = 600, AutoSize = true };
 
             FlowLayoutPanel flp = new FlowLayoutPanel() { Dock = DockStyle.Fill, AutoScroll = true };
-            var lbl2 = new Label() { Text = "Click on line to zoom to it", AutoSize = true };
+            var lbl2 = new Label() { Text = UiText.Translate("Click on line to zoom to it"), AutoSize = true };
             flp.Controls.Add(lbl2);
             string line = "";
 
@@ -1333,7 +1365,7 @@ namespace MissionPlanner
             }
 
             ctl.Controls.Add(flp);
-            var butt = new MyButton() { Text = "Open DEM Dir", Dock = DockStyle.Top };
+            var butt = new MyButton() { Text = UiText.Translate("Open DEM Dir"), Dock = DockStyle.Top };
             butt.Click += (a, ev) =>
             {
                 System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(srtm.datadirectory) { UseShellExecute = true });
@@ -1359,13 +1391,13 @@ namespace MissionPlanner
         private void but_dashware_Click(object sender, EventArgs e)
         {
             OpenFileDialog ofd = new OpenFileDialog();
-            ofd.Filter = "bin|*.bin;*.BIN";
+            ofd.Filter = UiText.Translate("bin|*.bin;*.BIN");
             ofd.ShowDialog();
 
             if (ofd.CheckFileExists)
             {
                 string options = "GPS;ATT;NTUN;CTUN;MODE;BAT";
-                InputBox.Show("DashWare Types", "Enter Messages you want eg PARM;NTUN;CTUN", ref options);
+                InputBox.Show(UiText.Translate("DashWare Types"), UiText.Translate("Enter Messages you want eg PARM;NTUN;CTUN"), ref options);
 
                 var split = options.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries);
 
@@ -1385,22 +1417,22 @@ namespace MissionPlanner
 
         private void but_blupdate_Click(object sender, EventArgs e)
         {
-            if (CustomMessageBox.Show("Are you sure you want to upgrade the bootloader? This can brick your board",
-                "BL Update", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == (int) DialogResult.Yes)
+            if (CustomMessageBox.Show(UiText.Translate("Are you sure you want to upgrade the bootloader? This can brick your board"),
+                UiText.Translate("BL Update"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == (int) DialogResult.Yes)
                 if (CustomMessageBox.Show(
-                    "Are you sure you want to upgrade the bootloader? This can brick your board, Please allow 5 mins for this process",
-                    "BL Update", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == (int) DialogResult.Yes)
+                    UiText.Translate("Are you sure you want to upgrade the bootloader? This can brick your board, Please allow 5 mins for this process"),
+                    UiText.Translate("BL Update"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == (int) DialogResult.Yes)
                     try
                     {
                         if (MainV2.comPort.doCommand(MainV2.comPort.sysidcurrent,
                             (byte) MainV2.comPort.compidcurrent, MAVLink.MAV_CMD.FLASH_BOOTLOADER, 0, 0, 0, 0, 290876,
                             0, 0))
                         {
-                            CustomMessageBox.Show("Upgraded bootloader");
+                            CustomMessageBox.Show(UiText.Translate("Upgraded bootloader"));
                         }
                         else
                         {
-                            CustomMessageBox.Show("Failed to upgrade bootloader");
+                            CustomMessageBox.Show(UiText.Translate("Failed to upgrade bootloader"));
                         }
                     }
                     catch (Exception ex)
@@ -1417,10 +1449,10 @@ namespace MissionPlanner
 
         private void but_anonlog_Click(object sender, EventArgs e)
         {
-            CustomMessageBox.Show("This is beta, please confirm the output file");
+            CustomMessageBox.Show(UiText.Translate("This is beta, please confirm the output file"));
             using (OpenFileDialog ofd = new OpenFileDialog())
             {
-                ofd.Filter = "tlog or bin/log|*.tlog;*.bin;*.log";
+                ofd.Filter = UiText.Translate("tlog or bin/log") + "|*.tlog;*.bin;*.log";
 
                 if (ofd.ShowDialog() == DialogResult.OK)
                 {
@@ -1450,7 +1482,7 @@ namespace MissionPlanner
             cmb.DataSource = Enum.GetNames(typeof(MAVLink.MAVLINK_MSG_ID)).ToSortedList((s, s1) => s.CompareTo(s1));
             cmb.Width += 50;
             Button but = new Button();
-            but.Text = "Set";
+            but.Text = UiText.Translate("Set");
             ComboBox cmbrate = new ComboBox();
             cmbrate.DataSource = Enumerable.Range(0, 200).ToList();
 
@@ -1476,7 +1508,7 @@ namespace MissionPlanner
             };
 
             Button but2 = new Button();
-            but2.Text = "Set All";
+            but2.Text = UiText.Translate("Set All");
             but2.Click += (o, args) =>
             {
                 var rate = double.Parse(cmbrate.Text.ToString());
@@ -1521,7 +1553,7 @@ namespace MissionPlanner
 
         private void but_disablearmswitch_Click(object sender, EventArgs e)
         {
-            if (CustomMessageBox.Show("Are you sure?", "", MessageBoxButtons.YesNo) == (int)DialogResult.Yes)
+            if (CustomMessageBox.Show(UiText.Translate("Are you sure?"), "", MessageBoxButtons.YesNo) == (int)DialogResult.Yes)
             {   
                 var target_system = MainV2.comPort.sysidcurrent;
                 if (target_system == 0) {
@@ -1537,7 +1569,7 @@ namespace MissionPlanner
         private void but_hwids_Click(object sender, EventArgs e)
         {
             string value = "0";
-            if (InputBox.Show("hwid", "Enter the ID number", ref value, false, true) == DialogResult.OK)
+            if (InputBox.Show(UiText.Translate("hwid"), UiText.Translate("Enter the ID number"), ref value, false, true) == DialogResult.OK)
             {
                 StringBuilder sb = new StringBuilder();
                 var items = value.Split(new char[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
@@ -1567,7 +1599,7 @@ namespace MissionPlanner
         private void but_packetbytes_Click(object sender, EventArgs e)
         {
             string input = "";
-            InputBox.Show("input", "enter the hex byte data", ref input, false, true);
+            InputBox.Show(UiText.Translate("input"), UiText.Translate("enter the hex byte data"), ref input, false, true);
 
             var ishex = input.Contains("0x") || input.ToLower().Any(a => a >= 'a' && a <= 'f');
 
@@ -1589,7 +1621,7 @@ namespace MissionPlanner
 
             var currentQNH = MainV2.comPort.GetParam(paramname).ToString();
             //338.6388 pa => 100' = 30.48m
-            CustomMessageBox.Show("use at your own risk!!!");
+            CustomMessageBox.Show(UiText.Translate("use at your own risk!!!"));
 
             NumericUpDown mavlinkNumericUpDown = new NumericUpDown();
             mavlinkNumericUpDown.Minimum = -100;
@@ -1646,10 +1678,10 @@ namespace MissionPlanner
 
         private void but_lockup_Click(object sender, EventArgs e)
         {
-            if (CustomMessageBox.Show("Lockup the autopilot??? this can cause a CRASH!!!!!!",
-                    "Lockup", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == (int)DialogResult.Yes)
-                if (CustomMessageBox.Show("Lockup the autopilot??? this can cause a CRASH!!!!!!",
-                        "Lockup", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == (int)DialogResult.Yes)
+            if (CustomMessageBox.Show(UiText.Translate("Lockup the autopilot??? this can cause a CRASH!!!!!!"),
+                    UiText.Translate("Lockup"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == (int)DialogResult.Yes)
+                if (CustomMessageBox.Show(UiText.Translate("Lockup the autopilot??? this can cause a CRASH!!!!!!"),
+                        UiText.Translate("Lockup"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == (int)DialogResult.Yes)
                     MainV2.comPort.doCommand(MainV2.comPort.MAV.sysid, MainV2.comPort.MAV.compid,
                         MAVLink.MAV_CMD.PREFLIGHT_REBOOT_SHUTDOWN,
                         42, 24, 71, 93, 0, 0, 0, false);
@@ -1658,7 +1690,7 @@ namespace MissionPlanner
         private void but_hexmavlink_Click(object sender, EventArgs e)
         {
             string input = "";
-            InputBox.Show("", "enter the hex value 'fd0500001a0c1'", ref input);
+            InputBox.Show("", UiText.Translate("enter the hex value 'fd0500001a0c1'"), ref input);
 
             var packet = StringToByteArray(input);
 
@@ -1683,7 +1715,7 @@ namespace MissionPlanner
 
         private void but_paramrestore_Click(object sender, EventArgs e)
         {
-            CustomMessageBox.Show("This process make take a some time");
+            CustomMessageBox.Show(UiText.Translate("This process make take a some time"));
 
             using (var ofd = new OpenFileDialog
             {
@@ -1706,7 +1738,7 @@ namespace MissionPlanner
                         List<string> fails = new List<string>();
                         var set = 0;
                         var alreadyset = 0;
-                        dialogue.UpdateProgressAndStatus(-1, "Get All by Name");
+                        dialogue.UpdateProgressAndStatus(-1, UiText.Translate("Get All by Name"));
                         // prefeed
                         foreach (var d in param2)
                         {
@@ -1714,7 +1746,7 @@ namespace MissionPlanner
                                 requireresponce: false);
                         }
 
-                        dialogue.UpdateProgressAndStatus(-1, "Set Enable's");
+                        dialogue.UpdateProgressAndStatus(-1, UiText.Translate("Set Enable's"));
                         // enables
                         foreach (var d in param2.Where(a=>a.Key.ToLower().Contains("enable")))
                         {
@@ -1731,7 +1763,7 @@ namespace MissionPlanner
 
                         foreach (var d in param2)
                         {
-                            dialogue.UpdateProgressAndStatus(-1, "Set " + d.Key);
+                            dialogue.UpdateProgressAndStatus(-1, UiText.Translate("Set ") + d.Key);
                             if (dialogue.doWorkArgs.CancelRequested)
                             {
                                 dialogue.doWorkArgs.CancelAcknowledged = true;
@@ -1767,12 +1799,12 @@ namespace MissionPlanner
                         }
 
                         if (fails.Count > 0)
-                            CustomMessageBox.Show("Set " + set + " params \nAlready Set " 
-                                                  + alreadyset + " params \nFailed to set " 
+                            CustomMessageBox.Show(UiText.Translate("Set ") + set + UiText.Translate(" params \nAlready Set ")
+                                                  + alreadyset + UiText.Translate(" params \nFailed to set ")
                                                   + fails.Aggregate((a, b) => a + "\n" + b));
                         else
-                            CustomMessageBox.Show("Set " + set + " params \nAlready Set "
-                                                  + alreadyset + " params");
+                            CustomMessageBox.Show(UiText.Translate("Set ") + set + UiText.Translate(" params \nAlready Set ")
+                                                  + alreadyset + UiText.Translate(" params"));
 
                     };
 
@@ -1795,18 +1827,18 @@ namespace MissionPlanner
         private void but_signfw_Click(object sender, EventArgs e)
         {
             OpenFileDialog ofd = new OpenFileDialog();
-            ofd.Title = "APJ File";
+            ofd.Title = UiText.Translate("APJ File");
             ofd.Filter = "*.apj|*.apj";
             if (ofd.ShowDialog() == DialogResult.OK)
             {
                 OpenFileDialog ofd2 = new OpenFileDialog();
-                ofd2.Title = "Param File";
+                ofd2.Title = UiText.Translate("Param File");
                 ofd2.Filter = "*.param|*.param|*.parm|*.parm";
                 if (ofd2.ShowDialog() == DialogResult.OK)
                 {
                     apj_tool.Process(ofd.FileName, ofd2.FileName);
 
-                    CustomMessageBox.Show("The new APJ has been saved with the source APJ");
+                    CustomMessageBox.Show(UiText.Translate("The new APJ has been saved with the source APJ"));
                 }
             }
         }

@@ -242,7 +242,7 @@ namespace MissionPlanner.Utilities
                     {
                         TXT_terminal.Select(TXT_terminal.Text.IndexOf(":") + 1, TXT_terminal.TextLength - 1);
                         Username = TXT_terminal.SelectedText.Trim();
-                        TXT_terminal.AppendText(Username + "@" + IPAddress + "'s password:");
+                        TXT_terminal.AppendText(UiText.Format($"{Username}@{IPAddress}'s password:"));
                         DisplayChars = false; inputStartPos = TXT_terminal.TextLength;
 
                     }
@@ -266,7 +266,7 @@ namespace MissionPlanner.Utilities
                 catch (Exception exp)
                 {
                     Console.WriteLine("Command Sending Error Occured {0} ", exp);
-                    TXT_terminal.AppendText("Command Failed. Reason for failure was: " + exp.Message + " \r\n");
+                    TXT_terminal.AppendText(UiText.Translate("Command Failed. Reason for failure was: ") + exp.Message + " \r\n");
                 }
             }
         }
@@ -296,22 +296,22 @@ namespace MissionPlanner.Utilities
             catch (SshAuthenticationException)
             {
                 Console.WriteLine("Password or username was incorrect");
-                TXT_terminal.AppendText("Connection failed, due to incorrect Username or Password. Please try again \r\n");
+                TXT_terminal.AppendText(UiText.Translate("Connection failed, due to incorrect Username or Password. Please try again") + " \r\n");
             }
             catch (System.Net.Sockets.SocketException se)
             {
                 Console.WriteLine("Exception {0} occurred", se.Message);
-                TXT_terminal.AppendText("Connection Failed. Reason for failure was:  " + se.Message + "\r\n");
+                TXT_terminal.AppendText(UiText.Translate("Connection Failed. Reason for failure was:  ") + se.Message + "\r\n");
             }
             catch (SshConnectionException exp)
             {
                 Console.WriteLine("SSHConnection Error Occured {0} ", exp);
-                TXT_terminal.AppendText("Connection Failed. Reason for failure was: " + exp.Message + " \r\n");
+                TXT_terminal.AppendText(UiText.Translate("Connection Failed. Reason for failure was: ") + exp.Message + " \r\n");
             }
             catch (Exception exp)
             {
                 Console.WriteLine("Connection Error Occured {0} ", exp);
-                TXT_terminal.AppendText("Connection Failed. Reason for failure was: " + exp.Message + " \r\n");
+                TXT_terminal.AppendText(UiText.Translate("Connection Failed. Reason for failure was: ") + exp.Message + " \r\n");
             }
         }
 
@@ -363,7 +363,7 @@ namespace MissionPlanner.Utilities
             catch (Exception exp)
             {
                 Console.WriteLine("Reading from Shellstream error Occured {0} ", exp);
-                TXT_terminal.AppendText("ShellStream read failed. Reason for failure was: " + exp.Message + " \r\n");
+                TXT_terminal.AppendText(UiText.Translate("ShellStream read failed. Reason for failure was: ") + exp.Message + " \r\n");
             }
         }
 
@@ -768,7 +768,7 @@ namespace MissionPlanner.Utilities
             TXT_terminal.BackColor = Color.Black;
             if (IPAddressBox == "IP Address:Port" || IPAddressBox == "")
             {
-                TXT_terminal.AppendText("IP Address not specified, please enter an IP Address and reconnect");
+                TXT_terminal.AppendText(UiText.Translate("IP Address not specified, please enter an IP Address and reconnect"));
             }
             else
             {
@@ -784,7 +784,7 @@ namespace MissionPlanner.Utilities
                     IPAddress = IpAddressBox_Text;
                 }
                 ConnectionInfo = true; DisplayChars = true;
-                TXT_terminal.AppendText("login as:");
+                TXT_terminal.AppendText(UiText.Translate("login as") + ":");
                 inputStartPos = TXT_terminal.TextLength;
             }
         }

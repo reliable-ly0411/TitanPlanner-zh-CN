@@ -144,14 +144,14 @@ namespace MissionPlanner.Controls
             {
                 Dock = DockStyle.Fill,
                 Font = new Font(Font.FontFamily, 10),
-                PlaceholderText = "Search",
+                PlaceholderText = UiText.Translate("Search"),
                 PlaceholderColor = Color.Gray,
                 MinimumSize = new Size(0, 28),
                 Height = 28
             };
             _searchBox.TextChanged += (s, e) => Search(_searchBox.Text);
 
-            _gcsTraffic = new CheckBox {Text = "GCS traffic", AutoSize = true, Margin = new Padding(0, 6, 4, 0)};
+            _gcsTraffic = new CheckBox {Text = UiText.Translate("GCS traffic"), AutoSize = true, Margin = new Padding(0, 6, 4, 0)};
             _gcsTraffic.CheckedChanged += (s, e) => SubscribeSent();
 
             var tools = new FlowLayoutPanel
@@ -340,7 +340,8 @@ namespace MissionPlanner.Controls
                 return node;
 
             var label = "System " + sysid;
-            node = new TreeNode(label) {Tag = new Row {Kind = RowKind.System, Sysid = sysid, Label = label}};
+            node = new TreeNode(UiText.Format($"System {sysid}"))
+                {Tag = new Row {Kind = RowKind.System, Sysid = sysid, Label = label}};
             _systems[sysid] = node;
             return node;
         }
@@ -351,7 +352,7 @@ namespace MissionPlanner.Controls
                 return node;
 
             var label = "Comp " + compid;
-            node = new TreeNode(label)
+            node = new TreeNode(UiText.Format($"Comp {compid}"))
             {
                 Tag = new Row {Kind = RowKind.Component, Sysid = sysid, Compid = compid, Label = label}
             };
@@ -364,7 +365,10 @@ namespace MissionPlanner.Controls
             var info = MAVLink.MAVLINK_MESSAGE_INFOS.GetMessageInfo(message.msgid);
             var name = !string.IsNullOrEmpty(info.name) ? info.name : message.msgtypename ?? "MSG " + message.msgid;
 
-            var node = new TreeNode(name)
+            var caption = string.IsNullOrEmpty(info.name) && message.msgtypename == null
+                ? UiText.Format($"MSG {message.msgid}")
+                : name;
+            var node = new TreeNode(caption)
             {
                 Tag = new Row
                 {
@@ -380,6 +384,14 @@ namespace MissionPlanner.Controls
                 {
                     var units = MAVLinkFields.Units(field);
                     var description = MAVLinkFields.Description(field);
+                    if (description.Length > 0)
+                    {
+                        // Match only reviewed protocol descriptions, not field names or values.
+                        var source = "MAVLink field: " + description;
+                        var translated = UiText.Translate(source);
+                        if (translated != source)
+                            description = translated;
+                    }
                     fields.Add(new TreeNode(field.Name)
                     {
                         Tag = new Row
@@ -700,8 +712,9 @@ namespace MissionPlanner.Controls
             }
 
             var font = row.Kind == RowKind.Field ? _nameFont : _boldFont;
-            var nameWidth = TextRenderer.MeasureText(g, row.Label, font, Size.Empty, Flags).Width;
-            TextRenderer.DrawText(g, row.Label, font, new Rectangle(x, y, Math.Max(0, right - x), h), fore,
+            // Keep row.Label raw for protocol field lookup, English search and Ctrl+C.
+            var nameWidth = TextRenderer.MeasureText(g, node.Text, font, Size.Empty, Flags).Width;
+            TextRenderer.DrawText(g, node.Text, font, new Rectangle(x, y, Math.Max(0, right - x), h), fore,
                 Flags | TextFormatFlags.EndEllipsis);
 
             // values and message details line up past the longest field name; a component's follows its name

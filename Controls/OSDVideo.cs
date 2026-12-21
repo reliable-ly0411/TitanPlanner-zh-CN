@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MissionPlanner.Utilities;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;
@@ -183,7 +184,7 @@ namespace MissionPlanner.Controls
                 Console.WriteLine(ex);
                 try
                 {
-                    BeginInvoke((Action)(() => CustomMessageBox.Show("Can not play the video file: " + ex.Message, Strings.ERROR)));
+                    BeginInvoke((Action)(() => CustomMessageBox.Show(UiText.Translate("Can not play the video file: ") + ex.Message, Strings.ERROR)));
                 }
                 catch
                 {
@@ -279,7 +280,7 @@ namespace MissionPlanner.Controls
             }
             else
             {
-                MessageBox.Show("File does not exist");
+                MessageBox.Show(UiText.Translate("File does not exist"));
             }
         }
 
@@ -296,7 +297,7 @@ namespace MissionPlanner.Controls
                 }
                 catch
                 {
-                    CustomMessageBox.Show("Log Can not be opened. Are you still connected?");
+                    CustomMessageBox.Show(UiText.Translate("Log Can not be opened. Are you still connected?"));
                     return;
                 }
                 mine.logreadmode = true;
@@ -592,7 +593,7 @@ namespace MissionPlanner.Controls
 
         private void BUT_vidfile_Click(object sender, EventArgs e)
         {
-            String fileName = GetFileName("Videos (*.avi)|*.avi;*.mpe;*.mpeg;*.mp4", txtAviFileName);
+            String fileName = GetFileName(UiText.Translate("Videos (*.avi)|*.avi;*.mpe;*.mpeg;*.mp4"), txtAviFileName);
             if (fileName != null)
             {
                 // update name before calling next function
@@ -799,7 +800,7 @@ namespace MissionPlanner.Controls
 
         private void BUT_tlogfile_Click(object sender, EventArgs e)
         {
-            String fileName = GetFileName("Tlog (*.tlog)|*.tlog", txt_tlog);
+            String fileName = GetFileName(UiText.Translate("Tlog (*.tlog)|*.tlog"), txt_tlog);
             if (fileName != null)
             {
                 txt_tlog.Text = fileName;
@@ -810,7 +811,7 @@ namespace MissionPlanner.Controls
         {
             hud1.Invalidate();
 
-            label1.Text = "time offset in seconds " + trackBar1.Value;
+            label1.Text = UiText.Translate("time offset in seconds ") + trackBar1.Value;
 
             saveconfig();
         }

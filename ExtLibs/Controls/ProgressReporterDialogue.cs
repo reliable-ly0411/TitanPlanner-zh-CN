@@ -194,7 +194,7 @@ namespace MissionPlanner.Controls
             this.Invoke((MethodInvoker)delegate
             {
                 this.progressBar1.Visible = false;
-                this.lblProgressMessage.Text = "Cancelled";
+                this.lblProgressMessage.Text = UiText.Translate("Cancelled");
                 this.btnClose.Visible = true;
             });
         }
@@ -241,7 +241,6 @@ namespace MissionPlanner.Controls
         // - Change the Cancel button to 'Close', so that the user can look at the exception message a bit
         private void ShowDoneWithError(Exception exception, string doWorkArgs)
         {
-            var errMessage = doWorkArgs ?? "There was an unexpected error (" + exception.Message + ")";
 
             if (this.Disposing || this.IsDisposed)
                 return;
@@ -252,9 +251,12 @@ namespace MissionPlanner.Controls
                 {
                     this.Invoke((MethodInvoker)delegate
                                                     {
-                                                        this.Text = "Error";
+                                                        this.Text = UiText.Translate("Error");
                                                         this.lblProgressMessage.Left = 65;
-                                                        this.lblProgressMessage.Text = errMessage;
+                                                        // Translate on the UI thread; retain the original exception for details.
+                                                        this.lblProgressMessage.Text = doWorkArgs != null
+                                                            ? UiText.Translate(doWorkArgs)
+                                                            : UiText.Format($"There was an unexpected error ({exception.Message})");
                                                         this.imgWarning.Visible = true;
                                                         this.progressBar1.Visible = false;
                                                         this.btnCancel.Visible = false;
@@ -279,7 +281,7 @@ namespace MissionPlanner.Controls
             // * Set the progress bar to marquee, we don't know how long the worker will take to cancel
             // * Signal the worker.
             this.btnCancel.Visible = false;
-            this.lblProgressMessage.Text = "Cancelling...";
+            this.lblProgressMessage.Text = UiText.Translate("Cancelling...");
             this.progressBar1.Style = ProgressBarStyle.Marquee;
 
             doWorkArgs.CancelRequested = true;

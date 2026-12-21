@@ -177,8 +177,8 @@ namespace MissionPlanner.Controls
         private void ShowCentre()
         {
             lblCentre.Text = centre == null
-                ? "Center: right-click the map and choose Stacked Orbit Here"
-                : "Center: " + centre.Lat.ToString("0.000000") + ", " + centre.Lng.ToString("0.000000");
+                ? UiText.Translate("Center: right-click the map and choose Stacked Orbit Here")
+                : UiText.Translate("Center: ") + centre.Lat.ToString("0.000000") + ", " + centre.Lng.ToString("0.000000");
         }
 
         private static string Alt(double metres)
@@ -437,7 +437,7 @@ namespace MissionPlanner.Controls
 
             cells[colInclude.Index].ReadOnly = !row.Selectable || sending;
             cells[colAircraft.Index].Value = mav.sysid + (MainV2.Comports.Count > 1 ? " " + PortName(row.Port) : "");
-            cells[colMode.Index].Value = (mav.cs.mode ?? "") + (mav.cs.armed ? "" : " (disarmed)");
+            cells[colMode.Index].Value = (mav.cs.mode ?? "") + (mav.cs.armed ? "" : UiText.Translate(" (disarmed)"));
             cells[colAlt.Index].Value = Alt(NowM(mav, Frame));
             cells[colParams.Index].Value = ParamText(mav);
             cells[colStatus.Index].Value = StatusText(row);
@@ -464,19 +464,19 @@ namespace MissionPlanner.Controls
             switch (VehicleParamLoader.Instance.StateOf(mav))
             {
                 case ParamLoadState.Loaded:
-                    return "Loaded";
+                    return UiText.Translate("Loaded");
                 case ParamLoadState.Pending:
-                    return "Waiting";
+                    return UiText.Translate("Waiting");
                 case ParamLoadState.Loading:
-                    return "Loading";
+                    return UiText.Translate("Loading");
                 case ParamLoadState.Failed:
-                    return "Failed";
+                    return UiText.Translate("Failed");
                 case ParamLoadState.NeedsManual:
-                    return "On switch";
+                    return UiText.Translate("On switch");
                 default:
                     return mav.param.TotalReported > 0
                         ? mav.param.TotalReceived + "/" + mav.param.TotalReported
-                        : "Not loaded";
+                        : UiText.Translate("Not loaded");
             }
         }
 
@@ -494,22 +494,22 @@ namespace MissionPlanner.Controls
             var mav = row.Mav;
 
             if (!row.Selectable)
-                return "Not a plane";
+                return UiText.Translate("Not a plane");
             if (!Fresh(mav))
-                return "No link";
+                return UiText.Translate("No link");
             if (!Included(row))
                 return "";
             if (!mav.cs.armed)
-                return "Disarmed";
+                return UiText.Translate("Disarmed");
             if (MissionAltitude.FollowsTerrain(Frame) && !mav.cs.terrainactive)
-                return "No terrain data";
+                return UiText.Translate("No terrain data");
 
             try
             {
                 // a quadplane told to hold guided points as a copter stops over the centre
                 if (ArduPilot.Common.IsQuadPlane(mav) && mav.param.ContainsKey("Q_GUIDED_MODE") &&
                     mav.param["Q_GUIDED_MODE"].Value != 0)
-                    return "Q_GUIDED_MODE: will hover";
+                    return UiText.Translate("Q_GUIDED_MODE: will hover");
             }
             catch
             {
@@ -545,7 +545,7 @@ namespace MissionPlanner.Controls
                 var amsl = AmslM(row.Mav);
                 return new StackedOrbit.Aircraft
                 {
-                    Name = "Aircraft " + row.Mav.sysid,
+                    Name = UiText.Translate("Aircraft ") + row.Mav.sysid,
                     SysId = row.Mav.sysid,
                     AmslM = amsl,
                     HomeAmslM = amsl - RelativeM(row.Mav),
@@ -559,7 +559,7 @@ namespace MissionPlanner.Controls
             if (centre != null && double.IsNaN(groundAtCentreM) && !MissionAltitude.FollowsTerrain(Frame))
                 plan.Warnings = plan.Warnings.Concat(new[]
                 {
-                    "The ground at the center isn't known (no elevation data), so the clearance above it isn't checked."
+                    UiText.Translate("The ground at the center isn't known (no elevation data), so the clearance above it isn't checked.")
                 }).ToList();
 
             return plan;
@@ -572,11 +572,11 @@ namespace MissionPlanner.Controls
 
             if (sending)
             {
-                text = "Sending...";
+                text = UiText.Translate("Sending...");
             }
             else if (preview == null || preview.Slots.Count == 0)
             {
-                text = "Tick the aircraft to stack.";
+                text = UiText.Translate("Tick the aircraft to stack.");
             }
             else if (!preview.Valid)
             {
@@ -594,8 +594,7 @@ namespace MissionPlanner.Controls
             }
             else
             {
-                text = preview.Slots.Count + " aircraft, " + Alt(preview.Slots.First().TargetM) + " to " +
-                       Alt(preview.Slots.Last().TargetM) + ".";
+                text = UiText.Format($"{preview.Slots.Count} aircraft, {Alt(preview.Slots.First().TargetM)} to {Alt(preview.Slots.Last().TargetM)}.");
             }
 
             if (lblMessage.Text != text)
@@ -641,22 +640,21 @@ namespace MissionPlanner.Controls
 
             if (!plan.Valid)
             {
-                CustomMessageBox.Show(string.Join("\n", plan.Errors), "Stacked Orbit");
+                CustomMessageBox.Show(string.Join("\n", plan.Errors), UiText.Translate("Stacked Orbit"));
                 return;
             }
 
             var frameName = ((FrameChoice) cmbFrame.SelectedItem).Name;
             var text = new StringBuilder();
-            text.AppendLine("Send " + plan.Slots.Count + " aircraft to orbit " + centre.Lat.ToString("0.000000") +
-                            ", " + centre.Lng.ToString("0.000000") + "?");
+            text.AppendLine(UiText.Format($"Send {plan.Slots.Count} aircraft to orbit {centre.Lat:0.000000}, {centre.Lng:0.000000}?"));
             text.AppendLine();
-            text.AppendLine("Altitudes are " + frameName.ToLower() + ", " + Alt(plan.SeparationM) + " apart.");
+            text.AppendLine(UiText.Format($"Altitudes are {frameName.ToLower()}, {Alt(plan.SeparationM)} apart."));
             text.AppendLine();
             foreach (var slot in plan.Slots.Reverse())
             {
                 var row = (Row) slot.Aircraft.Tag;
                 var now = NowM(row.Mav, plan.Frame);
-                var line = "Aircraft " + row.Mav.sysid + ": " + Alt(slot.TargetM) + " (now " + Alt(now) + ")";
+                var line = UiText.Format($"Aircraft {row.Mav.sysid}: {Alt(slot.TargetM)} (now {Alt(now)})");
                 var note = PreSendNote(row);
                 if (note != "")
                     line += "  [" + note + "]";
@@ -670,7 +668,7 @@ namespace MissionPlanner.Controls
                     text.AppendLine(warning);
             }
 
-            if ((int) CustomMessageBox.Show(text.ToString(), "Stacked Orbit", MessageBoxButtons.YesNo) !=
+            if ((int) CustomMessageBox.Show(text.ToString(), UiText.Translate("Stacked Orbit"), MessageBoxButtons.YesNo) !=
                 (int) DialogResult.Yes)
                 return;
 
@@ -705,26 +703,26 @@ namespace MissionPlanner.Controls
 
             // the slots were set by where the aircraft were: those still to go mustn't pass a level the others now hold
             var conflicts = StackedOrbit.RetryConflicts(
-                remaining.Select(i => ("Aircraft " + i.Row.Mav.sysid, LevelNowM(i.Row.Mav, sentFrame),
+                remaining.Select(i => (UiText.Translate("Aircraft ") + i.Row.Mav.sysid, LevelNowM(i.Row.Mav, sentFrame),
                     SlotLevelM(i.Slot, sentFrame))),
                 sentItems.Where(i => i.Row.Sent == Sent.Accepted)
-                    .Select(i => ("Aircraft " + i.Row.Mav.sysid, SlotLevelM(i.Slot, sentFrame))),
+                    .Select(i => (UiText.Translate("Aircraft ") + i.Row.Mav.sysid, SlotLevelM(i.Slot, sentFrame))),
                 sentSeparationM, Alt);
             if (conflicts.Count > 0)
             {
                 CustomMessageBox.Show(
-                    "Retry would send aircraft through levels the stack now holds:\n\n" + string.Join("\n", conflicts) +
-                    "\n\nSend a new stack instead.", "Stacked Orbit");
+                    UiText.Translate("Retry would send aircraft through levels the stack now holds:\n\n") + string.Join("\n", conflicts) +
+                    UiText.Translate("\n\nSend a new stack instead."), UiText.Translate("Stacked Orbit"));
                 return;
             }
 
             var text = new StringBuilder();
-            text.AppendLine("Send the same slots to the " + remaining.Count + " aircraft not yet in the stack?");
+            text.AppendLine(UiText.Translate("Send the same slots to the ") + remaining.Count + UiText.Translate(" aircraft not yet in the stack?"));
             text.AppendLine();
             foreach (var item in remaining.OrderByDescending(i => i.Slot.Index))
-                text.AppendLine("Aircraft " + item.Row.Mav.sysid + ": " + Alt(item.Slot.TargetM));
+                text.AppendLine(UiText.Translate("Aircraft ") + item.Row.Mav.sysid + ": " + Alt(item.Slot.TargetM));
 
-            if ((int) CustomMessageBox.Show(text.ToString(), "Stacked Orbit", MessageBoxButtons.YesNo) !=
+            if ((int) CustomMessageBox.Show(text.ToString(), UiText.Translate("Stacked Orbit"), MessageBoxButtons.YesNo) !=
                 (int) DialogResult.Yes)
                 return;
 
@@ -747,7 +745,7 @@ namespace MissionPlanner.Controls
             foreach (var item in items)
             {
                 item.Row.Sent = Sent.NotSent;
-                item.Row.Result = "Waiting";
+                item.Row.Result = UiText.Translate("Waiting");
                 // the slot confirmed, which the preview may have moved on from
                 item.Row.GridRow.Cells[colSlot.Index].Value = Alt(item.Slot.TargetM);
             }
@@ -773,12 +771,12 @@ namespace MissionPlanner.Controls
                         if (stopped || cancelSend)
                         {
                             item.Row.Sent = Sent.NotSent;
-                            item.Row.Result = "Not sent";
+                            item.Row.Result = UiText.Translate("Not sent");
                             continue;
                         }
 
                         item.Row.Sent = Sent.Sending;
-                        item.Row.Result = "Sending";
+                        item.Row.Result = UiText.Translate("Sending");
 
                         string result;
                         bool ok;
@@ -790,7 +788,7 @@ namespace MissionPlanner.Controls
                         {
                             log.Error(ex);
                             ok = false;
-                            result = "Failed: " + ex.Message;
+                            result = UiText.Translate("Failed: ") + ex.Message;
                         }
 
                         item.Row.Sent = ok ? Sent.Accepted : Sent.Failed;
@@ -833,25 +831,25 @@ namespace MissionPlanner.Controls
                 !port.MAVlist.Contains(mav.sysid, mav.compid, false) ||
                 !ReferenceEquals(port.MAVlist[mav.sysid, mav.compid], mav))
             {
-                result = "Disconnected";
+                result = UiText.Translate("Disconnected");
                 return false;
             }
 
             if (port.ReadOnly)
             {
-                result = "Link is read only";
+                result = UiText.Translate("Link is read only");
                 return false;
             }
 
             if (!Fresh(mav))
             {
-                result = "No link";
+                result = UiText.Translate("No link");
                 return false;
             }
 
             if (!mav.cs.armed)
             {
-                result = "Disarmed";
+                result = UiText.Translate("Disarmed");
                 return false;
             }
 
@@ -866,7 +864,7 @@ namespace MissionPlanner.Controls
                 var mode = new MAVLink.mavlink_set_mode_t();
                 if (!port.translateMode(mav.sysid, mav.compid, "GUIDED", ref mode))
                 {
-                    result = "No GUIDED mode";
+                    result = UiText.Translate("No GUIDED mode");
                     return false;
                 }
 
@@ -876,13 +874,13 @@ namespace MissionPlanner.Controls
                     if (!port.doCommand(mav.sysid, mav.compid, MAVLink.MAV_CMD.DO_SET_MODE, mode.base_mode,
                             mode.custom_mode, 0, 0, 0, 0, 0))
                     {
-                        result = "GUIDED rejected";
+                        result = UiText.Translate("GUIDED rejected");
                         return false;
                     }
                 }
                 catch (TimeoutException)
                 {
-                    result = "No response";
+                    result = UiText.Translate("No response");
                     return false;
                 }
 
@@ -892,7 +890,7 @@ namespace MissionPlanner.Controls
 
                 if (!IsGuided(mav))
                 {
-                    result = "GUIDED not confirmed";
+                    result = UiText.Translate("GUIDED not confirmed");
                     return false;
                 }
 
@@ -910,25 +908,25 @@ namespace MissionPlanner.Controls
                 frame = (byte) frame
             };
 
-            var held = changedMode ? ", holding in GUIDED" : "";
+            var held = changedMode ? UiText.Translate(", holding in GUIDED") : "";
             try
             {
                 // current = 2: the guided target, which a plane circles at its loiter radius
                 var answer = port.setWP(mav.sysid, mav.compid, loc, 0, frame, 2);
                 if (answer == MAVLink.MAV_MISSION_RESULT.MAV_MISSION_ACCEPTED)
                 {
-                    result = "Accepted";
+                    result = UiText.Translate("Accepted");
                     return true;
                 }
 
                 mav.GuidedMode = before;
-                result = "Rejected (" + answer.ToString().Replace("MAV_MISSION_", "") + ")" + held;
+                result = UiText.Translate("Rejected (") + answer.ToString().Replace("MAV_MISSION_", "") + ")" + held;
                 return false;
             }
             catch (TimeoutException)
             {
                 mav.GuidedMode = before;
-                result = "No response" + held;
+                result = UiText.Translate("No response") + held;
                 return false;
             }
         }
@@ -982,12 +980,12 @@ namespace MissionPlanner.Controls
             colInclude.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
             colInclude.Resizable = DataGridViewTriState.False;
 
-            TextColumn(colAircraft, "Aircraft", 50);
-            TextColumn(colMode, "Mode", 80);
-            TextColumn(colAlt, "Altitude", 60);
-            TextColumn(colSlot, "Slot", 60);
-            TextColumn(colParams, "Params", 60);
-            TextColumn(colStatus, "Status", 120);
+            TextColumn(colAircraft, UiText.Translate("Aircraft"), 50);
+            TextColumn(colMode, UiText.Translate("Mode"), 80);
+            TextColumn(colAlt, UiText.Translate("Altitude"), 60);
+            TextColumn(colSlot, UiText.Translate("Slot"), 60);
+            TextColumn(colParams, UiText.Translate("Params"), 60);
+            TextColumn(colStatus, UiText.Translate("Status"), 120);
 
             grid.Name = "grid";
             grid.Dock = DockStyle.Fill;
@@ -1014,20 +1012,20 @@ namespace MissionPlanner.Controls
             panel.Controls.Add(lblCentre);
             panel.SetFlowBreak(lblCentre, true);
 
-            SetupCaption(lblFloor, "Floor");
+            SetupCaption(lblFloor, UiText.Translate("Floor"));
             SetupNumber(numFloor);
             SetupCaption(lblFloorUnit, "m");
-            SetupCaption(lblSeparation, "Separation");
+            SetupCaption(lblSeparation, UiText.Translate("Separation"));
             SetupNumber(numSeparation);
             SetupCaption(lblSeparationUnit, "m");
-            SetupCaption(lblFrame, "Altitudes");
+            SetupCaption(lblFrame, UiText.Translate("Altitudes"));
 
             cmbFrame.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbFrame.Width = 80;
             // as the Fly To Here Alt box offers them
-            cmbFrame.Items.Add(new FrameChoice {Name = "Relative", Frame = MAVLink.MAV_FRAME.GLOBAL_RELATIVE_ALT});
-            cmbFrame.Items.Add(new FrameChoice {Name = "Absolute", Frame = MAVLink.MAV_FRAME.GLOBAL});
-            cmbFrame.Items.Add(new FrameChoice {Name = "Terrain", Frame = MAVLink.MAV_FRAME.GLOBAL_TERRAIN_ALT});
+            cmbFrame.Items.Add(new FrameChoice {Name = UiText.Translate("Relative"), Frame = MAVLink.MAV_FRAME.GLOBAL_RELATIVE_ALT});
+            cmbFrame.Items.Add(new FrameChoice {Name = UiText.Translate("Absolute"), Frame = MAVLink.MAV_FRAME.GLOBAL});
+            cmbFrame.Items.Add(new FrameChoice {Name = UiText.Translate("Terrain"), Frame = MAVLink.MAV_FRAME.GLOBAL_TERRAIN_ALT});
             cmbFrame.SelectedIndex = 0;
             cmbFrame.SelectedIndexChanged += Inputs_Changed;
 
@@ -1037,9 +1035,9 @@ namespace MissionPlanner.Controls
             });
             panel.SetFlowBreak(cmbFrame, true);
 
-            SetupButton(butSend, "Send Stacked Orbit", 130, ButSend_Click);
-            SetupButton(butRetry, "Retry", 60, ButRetry_Click);
-            SetupButton(butCancel, "Cancel", 60, ButCancel_Click);
+            SetupButton(butSend, UiText.Translate("Send Stacked Orbit"), 130, ButSend_Click);
+            SetupButton(butRetry, UiText.Translate("Retry"), 60, ButRetry_Click);
+            SetupButton(butCancel, UiText.Translate("Cancel"), 60, ButCancel_Click);
             panel.Controls.AddRange(new Control[] {butSend, butRetry, butCancel});
             panel.SetFlowBreak(butCancel, true);
 

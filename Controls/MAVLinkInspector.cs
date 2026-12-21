@@ -14,7 +14,7 @@ namespace MissionPlanner.Controls
 
         public MAVLinkInspector(MAVLinkInterface mav)
         {
-            Text = "MAVLink Inspector";
+            Text = UiText.Translate("MAVLink Inspector");
             ClientSize = new Size(960, 600);
             MinimumSize = new Size(480, 320);
             StartPosition = FormStartPosition.CenterScreen;
