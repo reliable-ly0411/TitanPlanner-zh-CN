@@ -325,13 +325,18 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             };
         }
 
+        // On Mono, a filled table feeds its previous height back into the auto-sized
+        // group on every layout. Dock to the top there so the rows determine height.
+        private static readonly DockStyle SettingsTableDock =
+            Type.GetType("Mono.Runtime") != null ? DockStyle.Top : DockStyle.Fill;
+
         private TableLayoutPanel CreateTableLayout(int columns)
         {
             var table = new TableLayoutPanel
             {
                 AutoSize = true,
                 AutoSizeMode = AutoSizeMode.GrowAndShrink,
-                Dock = DockStyle.Fill,
+                Dock = SettingsTableDock,
                 ColumnCount = columns
             };
 
@@ -509,7 +514,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             {
                 AutoSize = true,
                 AutoSizeMode = AutoSizeMode.GrowAndShrink,
-                Dock = DockStyle.Fill,
+                Dock = SettingsTableDock,
                 ColumnCount = 4,
                 RowCount = 1
             };

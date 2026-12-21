@@ -76,12 +76,8 @@ partial class ShortcutRegression
         fixture.Columns.SuspendLayout();
         for (int i = 0; i < 9; i++)
         {
-            var group = new GroupBox { Text = "Setting " + i, Margin = new Padding(4), Padding = new Padding(7),
-                AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink };
-            var table = new TableLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
-                Dock = DockStyle.Top, ColumnCount = 2 };
-            table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40));
-            table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 60));
+            var group = CreateGroupBox("Setting " + i);
+            var table = CreateTableLayout(2);
             for (int row = 0; row < 4 + i % 6; row++)
             {
                 table.Controls.Add(new Label { AutoSize = true, Text = "Option " + row }, 0, row);
@@ -124,6 +120,12 @@ partial class ShortcutRegression
         var table = group.Controls.OfType<TableLayoutPanel>().Single();
         if (checkContents)
         {
+            foreach (var neighbor in columns.Controls.Cast<Control>().Where(c => c != group))
+            {
+                var options = neighbor.Controls.OfType<TableLayoutPanel>().Single();
+                Check(options.Controls.Cast<Control>().All(c => options.Top + c.Bottom <= neighbor.ClientSize.Height),
+                    phase + ": option row extends below its settings group");
+            }
             var cells = table.Controls.OfType<Label>().ToArray();
 
             Check(group.Width == columns.ClientSize.Width - columns.Padding.Horizontal - group.Margin.Horizontal,
@@ -184,6 +186,7 @@ partial class ShortcutRegression
                 };
 
                 revisit();
+                Measure("first activation", fixture);
                 revisit();
                 string standard = Measure("standard width", fixture, false);
                 for (int i = 0; i < 12; i++)
