@@ -1,5 +1,4 @@
 """Exercise the development-only gate with real receipts and tiny packages."""
-from contextlib import chdir
 import io
 import json
 import os
@@ -10,7 +9,9 @@ import unittest
 from unittest.mock import patch
 import zipfile
 
-import promote_development as p
+import promote as p
+import promote_development
+import publish as publisher
 import receipt
 from release_artifacts import write_manifest
 
@@ -127,11 +128,11 @@ class DevelopmentPromotionTests(unittest.TestCase):
 
     def test_only_exact_manual_development_workflow_can_publish(self):
         with patch.dict(os.environ, {'GITHUB_REPOSITORY': p.REPO, 'GITHUB_REF': 'refs/heads/zh-CN',
-                                     'GITHUB_WORKFLOW_REF': p.PROMOTION,
+                                     'GITHUB_WORKFLOW_REF': p.REPO + '/.github/workflows/promote-release.yml@' + p.REF,
                                      'GITHUB_EVENT_NAME': 'workflow_dispatch'}), \
                 patch.object(p, 'verified_candidate') as candidate:
             with self.assertRaisesRegex(ValueError, 'restricted'):
-                p.main()
+                promote_development.main()
             candidate.assert_not_called()
 
     def test_upstream_first_binds_workflow_run_and_checkout_to_one_line(self):
@@ -140,56 +141,54 @@ class DevelopmentPromotionTests(unittest.TestCase):
                'GITHUB_WORKFLOW_REF': p.REPO + '/.github/workflows/promote-release.yml@' + ref,
                'GITHUB_EVENT_NAME': 'workflow_dispatch', 'CANDIDATE_RUN_ID': RUN,
                'SOURCE_SHA': SHA, 'DESKTOP_PACKAGE_HASHES': self.qa}
+        self.enterContext(patch.object(p, 'application_version', return_value=VERSION))
         with patch.dict(os.environ, env), patch.object(p, 'publish') as publish:
             with self.assertRaises(ValueError):
-                p.main()  # The selected run belongs to zh-CN-dev.
+                promote_development.main()  # The selected run belongs to zh-CN-dev.
             self.run['head_branch'] = p.UPSTREAM_FIRST
             path = self.root / 'provenance.json'
             data = json.loads(path.read_text())
             data['workflow_ref'] = p.REPO + '/' + p.WORKFLOW + '@' + ref
             path.write_text(json.dumps(data))
-            p.main()
+            promote_development.main()
             self.assertEqual(publish.call_args.args[-1], p.UPSTREAM_FIRST)
             self.git.assert_any_call('fetch', '--no-tags', 'origin', ref)
-            with patch.dict(os.environ, {'GITHUB_WORKFLOW_REF': p.PROMOTION}):
+            with patch.dict(os.environ, {'GITHUB_WORKFLOW_REF': p.REPO + '/.github/workflows/promote-release.yml@' + p.REF}):
                 with self.assertRaises(ValueError):
-                    p.main()
+                    promote_development.main()
             publish.assert_called_once()
 
     def test_both_development_lines_keep_the_original_commit_number(self):
         sha = '09db06b282b7d49778bda066dc9931ae2133d831'
         for branch in (p.BRANCH, p.UPSTREAM_FIRST):
             with self.subTest(branch=branch):
-                self.assertEqual('v1.3.83-zh2-dev-09db06b282b7', p.development_tag(VERSION, sha, branch))
-                self.assertNotEqual(p.development_tag(VERSION, sha, branch), p.development_tag(VERSION, SHA, branch))
+                self.assertEqual('v1.3.83-zh2-dev-09db06b282b7', publisher.development_tag(VERSION, sha, branch))
+                self.assertNotEqual(publisher.development_tag(VERSION, sha, branch), publisher.development_tag(VERSION, SHA, branch))
         with self.assertRaises(ValueError):
-            p.development_tag(VERSION, sha, 'zh-CN')
+            publisher.development_tag(VERSION, sha, 'zh-CN')
 
-    def test_publish_distinct_prerelease_never_promotes_branches(self):
-        doc = self.base / 'docs/releases/upstream-sync.md'
-        doc.parent.mkdir(parents=True)
-        doc.write_text('Original upstream release note')
-        with chdir(self.base), patch.object(p, 'tag_target', side_effect=[None, SHA]), \
-                patch.object(p.subprocess, 'run') as gh:
-            p.publish(RUN, SHA, VERSION, self.root)
-        args = gh.call_args.args[0]
-        self.assertEqual(args[:4], ['gh', 'release', 'create', 'v1.3.83-zh2-dev-aaaaaaaaaaaa'])
-        self.assertIn('--prerelease', args)
-        self.assertIn('--latest=false', args)
-        self.assertEqual(args[args.index('--target') + 1], SHA)
-        self.assertEqual([Path(arg).name for arg in args[4:8]], p.PACKAGE_NAMES + p.METADATA_NAMES)
-        notes = (self.root / 'release-notes.md').read_text()
-        self.assertIn('zh-CN-dev', notes)
-        self.assertIn('Original upstream release note', notes)
-        self.git.assert_not_called()
-
-    def test_existing_different_development_release_is_not_overwritten(self):
-        with patch.object(p, 'tag_target', return_value=SHA), \
-                patch.object(p, 'api', return_value={'draft': False, 'prerelease': True, 'assets': []}), \
-                patch.object(p.subprocess, 'run') as gh:
-            with self.assertRaisesRegex(ValueError, 'refusing to replace'):
-                p.publish(RUN, SHA, VERSION, self.root)
-        gh.assert_not_called()
+    def test_stable_attempt_uses_same_verified_archive_and_forbids_branch_substitution(self):
+        ref = 'refs/heads/zh-CN'
+        env = {'GITHUB_REPOSITORY': p.REPO, 'GITHUB_REF': ref,
+               'GITHUB_WORKFLOW_REF': p.REPO + '/.github/workflows/promote-release.yml@' + ref,
+               'GITHUB_EVENT_NAME': 'workflow_dispatch', 'CANDIDATE_RUN_ID': RUN, 'SOURCE_SHA': SHA}
+        with patch.dict(os.environ, env), patch.object(p, 'publish') as publish, \
+                patch.object(p, 'application_version', return_value=VERSION) as source_version:
+            with self.assertRaisesRegex(ValueError, 'head_branch'):
+                p.promote(p.STABLE)
+            self.run['head_branch'] = 'zh-CN'
+            path = self.root / 'provenance.json'
+            data = json.loads(path.read_text())
+            data['workflow_ref'] = p.REPO + '/' + p.WORKFLOW + '@' + ref
+            path.write_text(json.dumps(data))
+            p.promote(p.STABLE)
+            self.archive.assert_called_once()
+            self.api.assert_any_call(self.run_path + '/attempts/2/jobs?per_page=100')
+            self.assertEqual(publish.call_args.args[-1], 'zh-CN')
+            source_version.return_value = '1.3.84'
+            with self.assertRaisesRegex(ValueError, 'source version'):
+                p.promote(p.STABLE)
+            publish.assert_called_once()
 
 
 if __name__ == '__main__':

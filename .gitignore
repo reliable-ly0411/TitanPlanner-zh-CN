@@ -32,6 +32,10 @@ packages/
 /ExtLibs/Xamarin/opentk
 *.binlog
 docs/
+!/docs/
+/docs/*
+!/docs/*.zh-CN.md
+!/docs/releases/
 *.Test/
 *.jar
 *.cache

@@ -1,49 +1,197 @@
 #!/usr/bin/env python3
-"""Publish only the exact artifact validated by this workflow; never replace a release."""
-import os
+"""Present the verified Windows pair without changing branches or historical releases."""
+from datetime import datetime, timedelta, timezone
+import hashlib
 import json
+import os
+import sys
 from pathlib import Path
 import re
-from upstream import git, promote, run
-from release_artifacts import verify_manifest, release_tag
+import subprocess
 
-sha, base = os.environ['BUILD_SHA'], os.environ['BASE_SHA']
-if not all(re.fullmatch(r'[0-9a-f]{40}', value) for value in (sha, base)):
-    raise RuntimeError('Invalid commit SHA')
-root = Path('release')
-artifacts = verify_manifest(root, sha)
-version = json.loads((root/'build-info.json').read_text(encoding='utf-8'))['version']
-if os.environ.get('CANDIDATE_BRANCH'):
-    git('fetch', 'origin', os.environ['CANDIDATE_BRANCH'])
-promote(base, sha)
-repo = os.environ['GITHUB_REPOSITORY']
-tag = release_tag(sha, version)
-refs = git('ls-remote', 'origin', 'refs/tags/' + tag, 'refs/tags/' + tag + '^{}').splitlines()
-target = next((line.split()[0] for line in refs if line.endswith('^{}')), refs[0].split()[0] if refs else '')
-if target and target != sha:
-    raise RuntimeError('Existing release tag points to another commit; refusing to overwrite it')
-exists = run('gh', 'release', 'view', tag, '--repo', repo, '--json', 'url', check=False)
-if exists.returncode == 0:
-    refs = git('ls-remote', 'origin', 'refs/tags/' + tag, 'refs/tags/' + tag + '^{}').splitlines()
-    target = next((line.split()[0] for line in refs if line.endswith('^{}')), refs[0].split()[0] if refs else '')
-    if target != sha:
-        raise RuntimeError('Existing release tag points to another commit; refusing to overwrite it')
-    print('Release already exists; immutable assets retained: ' + exists.stdout)
-else:
+from release_artifacts import artifact_names, release_tag, validate_version
+from upstream import git
+
+REPO = 'reliable-ly0411/TitanPlanner-zh-CN'
+STABLE = ('zh-CN', 'master')
+DEVELOPMENT = ('zh-CN-dev', 'integration/upstream-first')
+CHANNELS = {
+    'zh-CN': '测试预发布（稳定维护线）',
+    'master': '测试预发布（稳定维护线）',
+    'zh-CN-dev': '开发预发布（常规开发线）',
+    'integration/upstream-first': '开发预发布（上游优先）',
+}
+BEIJING = timezone(timedelta(hours=8))
+# First adoption counts nine published Windows pairs, including unnumbered titles.
+# Preserve the high-water mark here before withdrawing a highest-numbered release.
+RESERVED = {'1.3.83': 9}
+
+
+def development_tag(version, sha, branch):
+    if branch not in DEVELOPMENT:
+        raise ValueError('Unsupported development line')
+    artifact_names(sha, version)
+    return f'v{version}-zh2-dev-{sha[:12]}'
+
+
+def tag_target(tag):
+    ref = 'refs/tags/' + tag
+    refs = {name: sha for sha, name in (line.split() for line in
+            git('ls-remote', 'origin', ref, ref + '^{}').splitlines())}
+    return refs.get(ref + '^{}', refs.get(ref))
+
+
+def next_revision(version, releases):
+    pattern = re.compile(rf'v{re.escape(validate_version(version))}-zh2-(?:dev-)?[0-9a-f]{{12}}')
+    ids = set()
+    maximum = RESERVED.get(version, 0)
+    for release in releases:
+        if (release['draft'] or not release['published_at'] or
+                not pattern.fullmatch(release['tag_name'])):
+            continue
+        ids.add(release['id'])
+        match = re.search(r' · R([1-9][0-9]*)$', release['name'] or '')
+        if match:
+            maximum = max(maximum, int(match[1]))
+    return max(len(ids), maximum) + 1
+
+
+def title(version, branch, revision, when):
+    local = when.astimezone(BEIJING)
+    return f'TitanPlanner 中文版 v{version} · {local:%Y-%m-%d %H:%M} · {CHANNELS[branch]} · R{revision}'
+
+
+def release_header(run_id, sha, version, branch, tag):
+    # receipt.verify requires the build workflow SHA to equal the tested source.
+    url = f'https://github.com/{REPO}'
+    return f"""- 程序版本 {version} · {CHANNELS[branch]} · Windows x64
+- 来源 `{branch}` · 标签 `{tag}` · [源码 `{sha}`]({url}/commit/{sha})
+- [原始构建]({url}/actions/runs/{run_id}) · 工作流提交 `{sha}`"""
+
+
+def source_sections(body):
+    sections = re.split(r'^#{1,2} 上游发行说明[ \t]*$', body, maxsplit=1, flags=re.M)
+    if len(sections) != 2 or not all(part.strip() for part in sections):
+        raise ValueError('Reviewed local changes and full upstream release notes are required')
+    local, upstream = sections
+    # Accept the repository template and the original introductions on all
+    # three lines. Never copy a page title or historical acceptance section.
+    headings = list(re.finditer(r'^(#{1,3})[ \t]+(.+?) *$', local, re.M))
+    changes = []
+    for i, heading in enumerate(headings):
+        if heading[2] not in ('本版变化', '这次更新了什么', '本次同步与汉化差异', '本仓 Windows 预发布改动'):
+            continue
+        end = headings[i + 1].start() if i + 1 < len(headings) else len(local)
+        section = local[heading.end():end].strip()
+        if section:
+            changes.append(section)
+    if not headings:
+        changes.append(local.strip())
+    if not changes:
+        raise ValueError('Missing reviewed changes before upstream release notes')
+    return '\n\n'.join(changes), upstream.strip('\n')
+
+
+def notes_text(run_id, sha, version, branch, tag, root):
+    # Read the committed blob, never follow symlinks or use the policy checkout.
+    changes, upstream = source_sections(git('show', f'{sha}:docs/releases/upstream-sync.md'))
+    info = json.loads((root / 'build-info.json').read_text(encoding='utf-8'))
+    sums = '\n'.join(f"- {e['name']} · {e['size']} 字节 · SHA-256 `{e['sha256']}`"
+                     for e in reversed(info['artifacts']))
+    return f"""本版提供原版简中和增强简中两套 Windows 界面，可选择安装版或便携版。
+
+{release_header(run_id, sha, version, branch, tag)}
+
+## 本版变化
+{changes}
+
+## 安装与兼容
+- MSI 适用于 64 位 Windows 和 .NET Framework 4.7.2 或更新版本，按当前用户安装。
+- 将 ZIP 完整解压到新目录，运行 MissionPlanner.exe。选择「中文(简体)2」并重启可使用增强汉化。
+
+## 已知问题
+程序未签名。离线检查不涵盖实体设备和全部外部服务。
+
+## 验证范围
+中文资源和 Windows 检查的详细结果见[原始构建记录](https://github.com/{REPO}/actions/runs/{run_id})。
+
+## 下载校验
+用同一发布的 SHA256SUMS 核对下载文件。构建信息见 build-info.json。
+{sums}
+
+## 上游发行说明
+{upstream}
+"""
+
+
+def api(path, *options):
+    return json.loads(subprocess.check_output(['gh', 'api', f'repos/{REPO}/releases/{path}', *options],
+                                              text=True))
+
+
+def check_release(tag, sha, paths, header):
+    if tag_target(tag) != sha:
+        raise ValueError('Release tag points to another commit')
+    release = api('tags/' + tag)
+    assets = {item['name']: (item['digest'], item['size']) for item in release['assets']}
+    expected = {path.name: ('sha256:' + hashlib.sha256(path.read_bytes()).hexdigest(),
+                            path.stat().st_size) for path in paths}
+    if (release['draft'] or not release['prerelease'] or len(release['assets']) != len(paths)
+            or assets != expected):
+        raise ValueError('Existing release differs; refusing to replace it')
+    # Only the generated metadata block counts. The upstream text may itself
+    # contain links to other builds, or even a copy of an older release.
+    intro = (release.get('body') or '').replace('\r\n', '\n').partition('\n## 本版变化')[0]
+    if intro.strip().split('\n\n')[1:] != [header]:
+        raise ValueError('Release source, channel or build metadata differs; review manually')
+    if api('latest')['id'] == release['id']:
+        raise ValueError('Prerelease is marked Latest; review manually')
+    return release
+
+
+def check_title(release, version, branch):
+    match = re.search(r' · R([1-9][0-9]*)$', release.get('name') or '')
+    if not match or not release.get('published_at'):
+        raise ValueError('Missing current title format or publication time; review manually')
+    actual = title(version, branch, int(match[1]), datetime.fromisoformat(release['published_at']))
+    if release['name'] != actual:
+        raise ValueError('Release title differs from its publication time or channel; review manually')
+
+
+def publish(run_id, sha, version, root, branch):
+    tag = (release_tag(sha, version) if branch in STABLE else development_tag(version, sha, branch))
+    paths = [root / name for name in artifact_names(sha, version) + ['SHA256SUMS', 'build-info.json']]
+    header = release_header(run_id, sha, version, branch, tag)
+    if tag_target(tag) is not None:
+        existing = check_release(tag, sha, paths, header)
+        check_title(existing, version, branch)
+        print('Existing immutable prerelease: ' + existing['html_url'])
+        return
     notes = root / 'release-notes.md'
-    upstream_notes = Path(__file__).resolve().parents[2] / 'docs/releases/upstream-sync.md'
-    upstream_body = upstream_notes.read_text(encoding='utf-8')
-    if not upstream_body.strip():
-        raise RuntimeError('Reviewed upstream release notes are required')
-    notes.write_text(f'程序版本：**{version}**。\n\n自动构建的 Windows 安装版和便携版（测试版）。\n\n'
-                     '- 保留“中文(简体)”与增强“中文(简体)2”，选择后重启生效。\n'
-                     '- 已通过中文资源、翻译运行、Windows 控件及离线回归测试、Release/Debug 构建和依赖漏洞检查。\n'
-                     '- MSI：适用于 64 位 Windows，安装到当前用户目录并添加开始菜单入口，卸载保留个人配置和日志。\n'
-                     '- ZIP：解压完整文件后启动 MissionPlanner.exe；不要仅复制 EXE。\n'
-                     '- MSI 已通过安装、文件一致性、修复和卸载保留数据测试。\n'
-                     '- 包含 SHA256SUMS 校验文件。未签名；真实飞控、飞行、高 DPI 与所有外部服务尚需实机验收。\n\n'
-                     f'构建提交：`{sha}`\n\n'
-                     + upstream_body, encoding='utf-8')
-    print(run('gh', 'release', 'create', tag, *(str(path) for path in artifacts), str(root / 'SHA256SUMS'), str(root / 'build-info.json'),
-              '--repo', repo, '--target', sha, '--title', f'TitanPlanner-zh-CN v{version}（中文双版本 · {sha[:12]}）',
-              '--prerelease', '--notes-file', str(notes)).stdout)
+    notes.write_text(notes_text(run_id, sha, version, branch, tag, root), encoding='utf-8')
+    pages = json.loads(subprocess.check_output(
+        ['gh', 'api', '--paginate', '--slurp', f'repos/{REPO}/releases?per_page=100'], text=True))
+    revision = next_revision(version, (item for page in pages for item in page))
+    planned = title(version, branch, revision, datetime.now(BEIJING))
+    subprocess.run(['gh', 'release', 'create', tag, *map(str, paths),
+                    '--repo', REPO, '--target', sha, '--title', planned,
+                    '--prerelease', '--latest=false', '--notes-file', str(notes)], check=True)
+    created = check_release(tag, sha, paths, header)
+    actual = title(version, branch, revision, datetime.fromisoformat(created['published_at']))
+    if created['name'] != planned:
+        raise ValueError('New release title changed concurrently; review it manually')
+    if actual != planned:
+        # Calibrate only this newly created release. Existing tags returned above.
+        updated = api(str(created['id']), '-X', 'PATCH', '-f', 'name=' + actual)
+        if updated['name'] != actual:
+            raise ValueError('Check the publication time against the new release title')
+
+
+if __name__ == '__main__':
+    # Compatibility entry point for the stable workflow. Reuse the same gates
+    # and original archive even if a stale release/ directory is present.
+    source = os.environ['SOURCE_SHA']
+    if os.environ.get('BUILD_SHA', source) != source or os.environ.get('BASE_SHA', source) != source:
+        raise ValueError('Publication cannot move a branch or substitute a different source')
+    policy = Path(__file__).resolve().parents[2] / '.github/release_policy/promote.py'
+    subprocess.run([sys.executable, str(policy)], check=True)
