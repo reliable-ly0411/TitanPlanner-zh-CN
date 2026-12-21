@@ -4,6 +4,8 @@
                       LogicalName="MissionPlanner.MessageReference.xml" WithCulture="false" />
   </ItemGroup>
   <PropertyGroup>
+    <!-- Only the application output moves; dependency target frameworks stay isolated. -->
+    <OutDir Condition="'$(TitanPlannerOutputDirectory)' != ''">$(TitanPlannerOutputDirectory)</OutDir>
     <TargetFramework>net472</TargetFramework>
     <ApplicationIcon>mpdesktop.ico</ApplicationIcon>
     <OutputType>WinExe</OutputType>

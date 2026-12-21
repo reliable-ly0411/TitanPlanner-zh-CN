@@ -160,7 +160,10 @@ namespace MissionPlanner.Utilities.Tests
                 }
             }
 
-            return memory.ToArray();
+            var bytes = memory.ToArray();
+            // Bit 3 of the first local header proves the forward-only case uses a data descriptor.
+            Assert.AreEqual(!seekable, (bytes[6] & 0x08) != 0, "ZIP data descriptor flag");
+            return bytes;
         }
 
         private static List<UpdateDownload.ZipEntryInfo> ReadDirectory(byte[] zip)
@@ -187,6 +190,7 @@ namespace MissionPlanner.Utilities.Tests
         private class ForwardOnly : Stream
         {
             private readonly Stream _inner;
+            private long _written;
 
             public ForwardOnly(Stream inner)
             {
@@ -196,6 +200,7 @@ namespace MissionPlanner.Utilities.Tests
             public override void Write(byte[] buffer, int offset, int count)
             {
                 _inner.Write(buffer, offset, count);
+                _written += count;
             }
 
             public override void Flush()
@@ -210,7 +215,8 @@ namespace MissionPlanner.Utilities.Tests
 
             public override long Position
             {
-                get => throw new NotSupportedException();
+                // .NET Framework's ZipArchive reads the offset on entry close even when CanSeek is false.
+                get => _written;
                 set => throw new NotSupportedException();
             }
 

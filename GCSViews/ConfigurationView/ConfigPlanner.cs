@@ -772,7 +772,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             // the running build and how many releases behind it is, filled in once GitHub answers
             var lblBuild = new Label
             {
-                Text = "Comparing this build with the releases...",
+                Text = UiText.Translate("Comparing this build with the releases..."),
                 AutoSize = true,
                 Margin = new Padding(3, 3, 3, 6)
             };
@@ -782,12 +782,12 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (!lblBuild.IsDisposed)
                     lblBuild.Text = t.Status == TaskStatus.RanToCompletion
                         ? t.Result
-                        : "Couldn't compare this build with the releases.";
+                        : UiText.Translate("Couldn't compare this build with the releases.");
             }, TaskScheduler.FromCurrentSynchronizationContext());
 
             var btnCheckUpdate = new MyButton
             {
-                Text = "Check for Updates",
+                Text = UiText.Translate("Check for Updates"),
                 AutoSize = true
             };
             btnCheckUpdate.Click += BtnCheckUpdate_Click;
@@ -795,7 +795,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             var btnBetaUpdate = new MyButton
             {
-                Text = "Update to Dev",
+                Text = UiText.Translate("Download tested build"),
                 AutoSize = true
             };
             btnBetaUpdate.Click += BtnBetaUpdate_Click;
@@ -803,7 +803,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             var lnkReleases = new LinkLabel
             {
-                Text = "Manual downloads (GitHub releases)",
+                Text = UiText.Translate("Manual downloads (GitHub releases)"),
                 AutoSize = true,
                 Margin = new Padding(3, 6, 3, 3)
             };
@@ -814,6 +814,16 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             group.SizeChanged += (s, e) => lblBuild.MaximumSize = new Size(
                 Math.Max(1, group.DisplayRectangle.Width - table.Padding.Horizontal - lblBuild.Margin.Horizontal), 0);
 
+            var updateNotice = new Label
+            {
+                AutoSize = true,
+                Text = UiText.Translate("Download updates from this fork to keep both Chinese language options. Extract the complete package to a new folder."),
+                Margin = new Padding(3, 8, 3, 3)
+            };
+            table.SizeChanged += (sender, e) => updateNotice.MaximumSize =
+                new Size(Math.Max(1, table.ClientSize.Width - updateNotice.Margin.Horizontal), 0);
+            table.Controls.Add(updateNotice, 0, 4);
+
             group.Controls.Add(table);
             return group;
         }
@@ -822,7 +832,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             try
             {
-                Process.Start(new ProcessStartInfo("https://github.com/Titan-Dynamics/TitanPlanner/releases")
+                Process.Start(new ProcessStartInfo(Utilities.Update.ForkReleasePage ?? "https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases")
                 {
                     UseShellExecute = true
                 });

@@ -86,7 +86,7 @@ namespace MissionPlanner.Utilities
         private readonly string _checksumsUrl, _zipUrl, _directory;
 
         private volatile FileSetDownload.Stage _state = FileSetDownload.Stage.Checking;
-        private volatile string _checkingLine = "Getting the list of files";
+        private volatile string _checkingLine = UiText.Translate("Getting the list of files");
         private volatile string _current, _error;
         private long _done, _total, _currentDone, _currentSize;
         private int _filesDone, _filesToGet;
@@ -141,7 +141,7 @@ namespace MissionPlanner.Utilities
             File.WriteAllText(Path.Combine(_directory, "checksums.txt.new"), text);
             var listed = ParseChecksums(text);
             if (listed.Count == 0)
-                throw new InvalidDataException("the update's list of files is empty");
+                throw new InvalidDataException(UiText.Translate("the update's list of files is empty"));
             Listed = listed.Select(a => a.File).ToList();
 
             // which differ from the installed copy (and from a .new fetched before)
@@ -155,7 +155,7 @@ namespace MissionPlanner.Utilities
                     var path = PathOf(item.File);
                     if (!Update.MD5File(path, item.Hash) && !Update.MD5File(path + ".new", item.Hash))
                         changed.Add(item);
-                    _checkingLine = string.Format("Comparing the installed files ({0} of {1})",
+                    _checkingLine = string.Format(UiText.Translate("Comparing the installed files ({0} of {1})"),
                         Interlocked.Increment(ref compared), check.Count);
                 });
             log.InfoFormat("Update: {0} of {1} files differ", changed.Count, check.Count);
@@ -163,7 +163,7 @@ namespace MissionPlanner.Utilities
                 return;
 
             // where they are in the zip
-            _checkingLine = "Finding the changed files in the update";
+            _checkingLine = UiText.Translate("Finding the changed files in the update");
             var byName = new Dictionary<string, ZipEntryInfo>(StringComparer.OrdinalIgnoreCase);
             foreach (var entry in ReadDirectory(cancel))
                 byName[NameKey(entry.Name)] = entry;
@@ -172,7 +172,7 @@ namespace MissionPlanner.Utilities
             {
                 ZipEntryInfo entry;
                 if (!byName.TryGetValue(NameKey(item.File), out entry))
-                    throw new InvalidDataException("the update's zip has no " + item.File);
+                    throw new InvalidDataException(UiText.Format($"the update's zip has no {item.File}"));
                 wanted[entry] = item;
             }
 
@@ -245,7 +245,7 @@ namespace MissionPlanner.Utilities
                             {
                                 var item = wanted[entry];
                                 if (!Update.MD5File(PathOf(item.File) + ".new", item.Hash))
-                                    throw new InvalidDataException(item.File + " doesn't match the update's checksum");
+                                    throw new InvalidDataException(UiText.Format($"{item.File} doesn't match the update's checksum"));
                                 log.Info("Update: got " + item.File);
                                 Interlocked.Increment(ref _filesDone);
                             });
@@ -253,7 +253,7 @@ namespace MissionPlanner.Utilities
                 }
                 catch (Exception) when (stall.IsCancellationRequested && !cancel.IsCancellationRequested)
                 {
-                    throw new TimeoutException("nothing arrived for " + StallSeconds + " s");
+                    throw new TimeoutException(UiText.Format($"nothing arrived for {StallSeconds} s"));
                 }
             }
         }
@@ -265,7 +265,7 @@ namespace MissionPlanner.Utilities
             long length;
             GetBytes(0, 0, cancel, out length);
             if (length <= 0)
-                throw new InvalidDataException("the server didn't give the update's size");
+                throw new InvalidDataException(UiText.Translate("the server didn't give the update's size"));
 
             long ignored;
             var tailStart = Math.Max(0, length - TailBytes);
@@ -273,10 +273,10 @@ namespace MissionPlanner.Utilities
 
             long offset, size, zip64End;
             if (!FindEndOfDirectory(tail, out offset, out size, out zip64End))
-                throw new InvalidDataException("the update's zip has no directory");
+                throw new InvalidDataException(UiText.Translate("the update's zip has no directory"));
             if (zip64End >= 0 && !ReadZip64End(GetBytes(zip64End, zip64End + 55, cancel, out ignored), out offset,
                     out size))
-                throw new InvalidDataException("the update's zip has no zip64 directory");
+                throw new InvalidDataException(UiText.Translate("the update's zip has no zip64 directory"));
 
             byte[] directory;
             if (offset >= tailStart && offset + size <= length)
@@ -291,7 +291,7 @@ namespace MissionPlanner.Utilities
 
             var entries = ReadCentralDirectory(directory, offset);
             if (entries.Count == 0)
-                throw new InvalidDataException("the update's zip is empty");
+                throw new InvalidDataException(UiText.Translate("the update's zip is empty"));
             return entries;
         }
 
@@ -461,7 +461,7 @@ namespace MissionPlanner.Utilities
                 Skip(source, entry.Offset - position, buffer);
                 ReadExactly(source, header, header.Length);
                 if (U32(header, 0) != LocalHeader)
-                    throw new InvalidDataException("the update's zip has no file header for " + entry.Name);
+                    throw new InvalidDataException(UiText.Format($"the update's zip has no file header for {entry.Name}"));
                 // the local name and extra field, which may differ from the directory's
                 int fields = U16(header, 26) + U16(header, 28);
                 Skip(source, fields, buffer);
@@ -481,8 +481,7 @@ namespace MissionPlanner.Utilities
                     }
                     else
                     {
-                        throw new InvalidDataException(entry.Name + " is packed in a way this can't unpack (method " +
-                                                       entry.Method + ")");
+                        throw new InvalidDataException(UiText.Format($"{entry.Name} is packed in a way this can't unpack (method {entry.Method})"));
                     }
                 }
 
@@ -499,12 +498,12 @@ namespace MissionPlanner.Utilities
         private static void Skip(Stream source, long count, byte[] buffer)
         {
             if (count < 0)
-                throw new InvalidDataException("the update's zip has files that overlap");
+                throw new InvalidDataException(UiText.Translate("the update's zip has files that overlap"));
             while (count > 0)
             {
                 int got = source.Read(buffer, 0, (int) Math.Min(buffer.Length, count));
                 if (got == 0)
-                    throw new EndOfStreamException("the update's download ended early");
+                    throw new EndOfStreamException(UiText.Translate("the update's download ended early"));
                 count -= got;
             }
         }
@@ -516,7 +515,7 @@ namespace MissionPlanner.Utilities
             {
                 int got = source.Read(buffer, at, count - at);
                 if (got == 0)
-                    throw new EndOfStreamException("the update's download ended early");
+                    throw new EndOfStreamException(UiText.Translate("the update's download ended early"));
                 at += got;
             }
         }
@@ -546,7 +545,7 @@ namespace MissionPlanner.Utilities
                 return response;
 
             var reason = response.IsSuccessStatusCode
-                ? "the server sent the whole update, not the part asked for"
+                ? UiText.Translate("the server sent the whole update, not the part asked for")
                 : (int) response.StatusCode + " " + response.ReasonPhrase;
             response.Dispose();
             throw new HttpRequestException(reason);
@@ -568,7 +567,7 @@ namespace MissionPlanner.Utilities
                 }
                 catch (Exception) when (timeout.IsCancellationRequested && !cancel.IsCancellationRequested)
                 {
-                    throw new TimeoutException("no answer from the server for " + StallSeconds + " s");
+                    throw new TimeoutException(UiText.Format($"no answer from the server for {StallSeconds} s"));
                 }
             }
         }
@@ -589,7 +588,7 @@ namespace MissionPlanner.Utilities
                 }
                 catch (Exception) when (timeout.IsCancellationRequested && !cancel.IsCancellationRequested)
                 {
-                    throw new TimeoutException("no answer from the server for " + StallSeconds + " s");
+                    throw new TimeoutException(UiText.Format($"no answer from the server for {StallSeconds} s"));
                 }
             }
         }
@@ -640,7 +639,7 @@ namespace MissionPlanner.Utilities
                     return 0;
                 int got = _inner.Read(buffer, offset, (int) Math.Min(count, _left));
                 if (got == 0)
-                    throw new EndOfStreamException("the update's download ended early");
+                    throw new EndOfStreamException(UiText.Translate("the update's download ended early"));
                 _left -= got;
                 _read?.Invoke(got);
                 return got;

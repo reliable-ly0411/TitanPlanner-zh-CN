@@ -1,4 +1,5 @@
-﻿using ICSharpCode.SharpZipLib.Checksum;
+﻿using MissionPlanner.Utilities;
+using ICSharpCode.SharpZipLib.Checksum;
 using log4net;
 using MissionPlanner.Controls;
 using System;
@@ -51,12 +52,12 @@ namespace MissionPlanner.Utilities
             catch (AggregateException ex)
             {
                 log.Error("Update Failed", ex.InnerException);
-                CustomMessageBox.Show("Update Failed " + ex.InnerException?.Message);
+                CustomMessageBox.Show(UiText.Translate("Update Failed ") + ex.InnerException?.Message);
             }
             catch (Exception ex)
             {
                 log.Error("Update Failed", ex);
-                CustomMessageBox.Show("Update Failed " + ex.Message);
+                CustomMessageBox.Show(UiText.Translate("Update Failed ") + ex.Message);
             }
         }
 
@@ -107,7 +108,7 @@ namespace MissionPlanner.Utilities
                     log.Error("Exception during update", ex);
                 }
                 if (frmProgressReporter != null)
-                    frmProgressReporter.UpdateProgressAndStatus(-1, "Starting Updater");
+                    frmProgressReporter.UpdateProgressAndStatus(-1, UiText.Translate("Starting Updater"));
                 log.Info("Starting new process: " + process.StartInfo.FileName + " with " +
                          process.StartInfo.Arguments);
                 process.Start();
@@ -120,6 +121,19 @@ namespace MissionPlanner.Utilities
                 else
                     Application.Exit();
             }
+        }
+
+        public static string ForkReleasePage => ConfigurationManager.AppSettings["ForkReleasePage"];
+
+        public static bool OpenForkReleases()
+        {
+            if (string.IsNullOrEmpty(ForkReleasePage))
+                return false;
+            var uri = new Uri(ForkReleasePage);
+            if (uri.Scheme != Uri.UriSchemeHttps)
+                throw new InvalidOperationException(UiText.Translate("Release page must use HTTPS"));
+            Process.Start(new ProcessStartInfo(uri.AbsoluteUri) { UseShellExecute = true });
+            return true;
         }
 
         /// <summary>
@@ -218,26 +232,33 @@ namespace MissionPlanner.Utilities
         public static string DescribeRunningBuild()
         {
             var local = GetLocalVersion();
+            // Fork builds use a separate release mapping, not upstream channel classification.
+            if (!string.IsNullOrEmpty(ForkReleasePage))
+                return UiText.Format($"Running Chinese fork {local}. Check this fork’s Releases for updates.");
             var releases = GetReleaseVersions();
             var dev = IsDevBuild(local, releases);
 
-            var text = (dev ? "Running development build " : "Running ") + local + ", built " +
-                       BuildDate(local).ToString("d MMM yyyy") + ". ";
+            var date = BuildDate(local).ToString("d MMM yyyy");
+            var text = dev
+                ? UiText.Format($"Running development build {local}, built {date}. ")
+                : UiText.Format($"Running {local}, built {date}. ");
 
             if (releases == null || releases.Count == 0)
-                return text + "Couldn't reach GitHub to compare it with the releases.";
+                return text + UiText.Translate("Couldn't reach GitHub to compare it with the releases.");
 
             var behind = releases.Count(v => v > local);
             if (behind == 0)
-                text += dev ? "Newer than the latest release." : "This is the latest release.";
+                text += dev ? UiText.Translate("Newer than the latest release.") : UiText.Translate("This is the latest release.");
             else
-                text += behind + (behind == 1 ? " release" : " releases") + " behind the latest (" + releases[0] + ").";
+                text += behind == 1
+                    ? UiText.Format($"{behind} release behind the latest ({releases[0]}).")
+                    : UiText.Format($"{behind} releases behind the latest ({releases[0]}).");
 
             if (dev)
             {
                 var devVersion = GetDevVersion();
                 if (devVersion != null && devVersion > local)
-                    text += " A newer development build is available.";
+                    text += UiText.Translate(" A newer development build is available.");
             }
 
             return text;
@@ -248,6 +269,12 @@ namespace MissionPlanner.Utilities
         /// every launch</param>
         public static void CheckForUpdate(bool NotifyNoUpdate = false, bool startup = false)
         {
+            // This fork publishes complete, verified ZIPs. Never replace it with upstream binaries.
+            if (!string.IsNullOrEmpty(ForkReleasePage))
+            {
+                if (NotifyNoUpdate) OpenForkReleases();
+                return;
+            }
             // a development build is updated from the development channel, as if Dev updates were on
             var devChannel = dobeta || IsDevBuild(GetLocalVersion(), GetReleaseVersions());
 
@@ -314,7 +341,7 @@ namespace MissionPlanner.Utilities
                         {
                             log.Warn("Invalid version string from server: " + (versionString ?? "(null)"));
                             if (NotifyNoUpdate)
-                                CustomMessageBox.Show("Unable to check for updates: Invalid version information from server.");
+                                CustomMessageBox.Show(UiText.Translate("Unable to check for updates: Invalid version information from server."));
                             return;
                         }
                     }
@@ -384,6 +411,7 @@ namespace MissionPlanner.Utilities
 
         public static void DoUpdate()
         {
+            if (OpenForkReleases()) return;
             if (Program.WindowsStoreApp)
             {
                 CustomMessageBox.Show(Strings.Not_available_when_used_as_a_windows_store_app);
@@ -400,7 +428,7 @@ namespace MissionPlanner.Utilities
 
             IProgressReporterDialogue frmProgressReporter = new ProgressReporterDialogue()
             {
-                Text = "Check for Updates",
+                Text = UiText.Translate("Check for Updates"),
                 StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
             };
 
@@ -411,7 +439,7 @@ namespace MissionPlanner.Utilities
             frmProgressReporter.doWorkArgs.CancelRequestChanged += (sender, args) => { frmProgressReporter.doWorkArgs.CancelAcknowledged = true; };
             frmProgressReporter.doWorkArgs.ForceExit = true;
 
-            frmProgressReporter.UpdateProgressAndStatus(-1, "Checking for Updates");
+            frmProgressReporter.UpdateProgressAndStatus(-1, UiText.Translate("Checking for Updates"));
 
             frmProgressReporter.RunBackgroundOperationAsync();
 
@@ -437,10 +465,12 @@ namespace MissionPlanner.Utilities
                 var owner = MainV2.instance != null && MainV2.instance.IsHandleCreated && MainV2.instance.Visible
                     ? MainV2.instance
                     : null;
-                using (var dialog = new DownloadDialog(download, "Preparing the update", "Downloading the update",
-                           "Restarting to finish the update", "Restarting to finish the update", "Update failed"))
+                using (var dialog = new DownloadDialog(download,
+                           UiText.Translate("Preparing the update"), UiText.Translate("Downloading the update"),
+                           UiText.Translate("Restarting to finish the update"),
+                           UiText.Translate("Restarting to finish the update"), UiText.Translate("Update failed")))
                 {
-                    dialog.Text = "Update";
+                    dialog.Text = UiText.Translate("Update");
                     if (owner == null)
                         dialog.StartPosition = FormStartPosition.CenterScreen;
                     dialog.ShowDialog(owner);
@@ -455,7 +485,7 @@ namespace MissionPlanner.Utilities
             catch (Exception ex)
             {
                 log.Error("Update Failed", ex);
-                CustomMessageBox.Show("Update Failed " + ex.Message);
+                CustomMessageBox.Show(UiText.Translate("Update Failed ") + ex.Message);
             }
         }
 
@@ -473,7 +503,7 @@ namespace MissionPlanner.Utilities
             if (regex.IsMatch(responseFromServer))
             {
                 if (frmProgressReporter != null)
-                    frmProgressReporter.UpdateProgressAndStatus(-1, "Hashing Files");
+                    frmProgressReporter.UpdateProgressAndStatus(-1, UiText.Translate("Hashing Files"));
 
                 // cleanup dll's with the same exe name
                 var dlls = Directory.GetFiles(Settings.GetRunningDirectory(), "*.dll", SearchOption.AllDirectories);
@@ -533,7 +563,7 @@ namespace MissionPlanner.Utilities
                 });
                 /*
                 if (frmProgressReporter != null)
-                    frmProgressReporter.UpdateProgressAndStatus(-1, "Downloading parts");
+                    frmProgressReporter.UpdateProgressAndStatus(-1, UiText.Translate("Downloading parts"));
 
                 // start download
                 if (baseurl.ToLower().Contains(".zip"))
@@ -609,7 +639,7 @@ namespace MissionPlanner.Utilities
                         if (frmProgressReporter != null && frmProgressReporter.doWorkArgs.CancelRequested)
                         {
                             frmProgressReporter.doWorkArgs.CancelAcknowledged = true;
-                            throw new Exception("User Request");
+                            throw new Exception(UiText.Translate("User Request"));
                         }
 
                         // check is we have already downloaded and matchs hash
@@ -617,7 +647,7 @@ namespace MissionPlanner.Utilities
                         {
                             if (frmProgressReporter != null)
                                 frmProgressReporter.UpdateProgressAndStatus((int)((done / (double)count) * 100),
-                                    Strings.Getting + file + "\n" + done + " of " + count + " of total " +
+                                    Strings.Getting + file + "\n" + done + UiText.Translate(" of ") + count + UiText.Translate(" of total ") +
                                     tasklist.Count);
 
                             string subdir = Path.GetDirectoryName(file) + Path.DirectorySeparatorChar;
@@ -639,7 +669,7 @@ namespace MissionPlanner.Utilities
                             // check the new downloaded file matchs hash
                             if (!MD5File(file + ".new", hash))
                             {
-                                throw new Exception("File downloaded does not match hash: " + file);
+                                throw new Exception(UiText.Format($"File downloaded does not match hash: {file}"));
                             }
                         }
                         else
@@ -818,7 +848,7 @@ namespace MissionPlanner.Utilities
                 if (frmProgressReporter.doWorkArgs.CancelRequested)
                 {
                     frmProgressReporter.doWorkArgs.CancelAcknowledged = true;
-                    throw new Exception("Cancel");
+                    throw new Exception(UiText.Translate("Cancel"));
                 }
 
                 try
@@ -910,7 +940,7 @@ namespace MissionPlanner.Utilities
 
             var progressReporterDialogue = ((IProgressReporterDialogue)sender);
             /*
-            progressReporterDialogue.UpdateProgressAndStatus(-1, "Getting updated parameter documentation");
+            progressReporterDialogue.UpdateProgressAndStatus(-1, UiText.Translate("Getting updated parameter documentation"));
 
             try
             {
@@ -930,12 +960,12 @@ namespace MissionPlanner.Utilities
             catch (Exception ex)
             {
                 log.Error(ex.ToString());
-                CustomMessageBox.Show("Error getting Parameter Information");
+                CustomMessageBox.Show(UiText.Translate("Error getting Parameter Information"));
             }
             */
             #endregion Fetch Parameter Meta Data
 
-            progressReporterDialogue.UpdateProgressAndStatus(-1, "Getting Base URL");
+            progressReporterDialogue.UpdateProgressAndStatus(-1, UiText.Translate("Getting Base URL"));
 
             CheckInstallWritable();
 
@@ -954,7 +984,7 @@ namespace MissionPlanner.Utilities
             catch (Exception ex)
             {
                 log.Info("Write test failed");
-                throw new Exception("Unable to write to the install directory", ex);
+                throw new Exception(UiText.Translate("Unable to write to the install directory"), ex);
             }
             finally
             {
