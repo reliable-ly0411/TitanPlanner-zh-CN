@@ -10,7 +10,7 @@ COMPACT = "integration/compact-first"
 LINES = ("zh-CN", "zh-CN-dev", UPSTREAM, COMPACT,
          "l10n/21-parameters", "l10n/41-messages", "l10n/68-voice",
          "fix/505-log-browser-close-20261202", "fix/mp-mirror-scoped-workflow-token")
-OPTIONAL = frozenset(line for line in LINES if line.startswith("fix/"))
+OPTIONAL = frozenset(line for line in LINES if line == COMPACT or line.startswith("fix/"))
 # These two keys are retained solely for the published SVG filenames.
 OFFICIAL = {"Titanmain": "Titan-Dynamics/TitanPlanner",
             "missionmain": "ArduPilot/MissionPlanner"}
