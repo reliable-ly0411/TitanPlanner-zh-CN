@@ -1,0 +1,28 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Web.Script.Serialization;
+
+namespace MissionPlanner.Utilities
+{
+    // Both isolated layout fixtures use the same reviewed text as the satellite resource.
+    // The Localization project checks the actual ResourceManager lookup separately.
+    public static class UiText
+    {
+        private const string Prefix = "Shortcut help: ";
+        private static readonly Dictionary<string, string> Catalog = new JavaScriptSerializer()
+            .Deserialize<Dictionary<string, string>>(File.ReadAllText("localization/zh-Hans/code-translations.json"));
+
+        public static IEnumerable<string> Descriptions => Catalog.Keys
+            .Where(key => key.StartsWith(Prefix, StringComparison.Ordinal))
+            .Select(key => key.Substring(Prefix.Length));
+
+        public static string Translate(string source)
+        {
+            return CultureInfo.CurrentUICulture.Name == "zh-CN" && Catalog.TryGetValue(source, out var translated)
+                ? translated : source;
+        }
+    }
+}

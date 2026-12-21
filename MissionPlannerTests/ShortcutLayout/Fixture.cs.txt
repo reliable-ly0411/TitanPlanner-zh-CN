@@ -11,10 +11,6 @@ namespace MissionPlanner.Controls
     public interface IActivate { void Activate(); }
     public interface IDeactivate { void Deactivate(); }
 }
-namespace MissionPlanner.Utilities
-{
-    public static class UiText { public static string Translate(string value) => value; }
-}
 namespace log4net
 {
     public interface ILog { void Error(object value); void DebugFormat(string format, params object[] args); }
@@ -38,6 +34,8 @@ internal class KeyboardShortcuts
 partial class ShortcutRegression
 {
     internal static int FixtureDpi;
+    // The isolated settings column has no profile row.
+    private sealed class FlatComboFrame : Control { }
     private static void Check(bool expected, string error)
     {
         if (!expected) throw new Exception(error);
@@ -124,7 +122,7 @@ partial class ShortcutRegression
         {
             FixtureDpi = int.Parse(args[0]);
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(args[1]);
-            KeyboardShortcuts.All = ShortcutHelpChinese.Keys.Skip(9).Concat(ShortcutHelpChinese.Keys.Skip(9)).Take(38)
+            KeyboardShortcuts.All = MissionPlanner.Utilities.UiText.Descriptions.Take(38)
                 .Select((description, i) => new KeyboardShortcuts
                 {
                     Scope = new[] { "Everywhere", "FLY screen", "PLAN screen", "Parameter pages", "Install Firmware", "Log Browser", "Survey (Grid)" }[i / 6],
