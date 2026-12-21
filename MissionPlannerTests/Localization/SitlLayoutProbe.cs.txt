@@ -17,6 +17,17 @@ class SitlLayoutProbe {
    CheckChildren(child);
   }
  }
+ static void CheckTallLayout(Form form,Control view,ScrollableControl host,Control vehicles) {
+  host.ScrollControlIntoView(vehicles);
+  form.ClientSize=new Size(1920,960);
+  form.PerformLayout();view.PerformLayout();host.PerformLayout();Application.DoEvents();
+  var map=Find(view,"groupBox1");
+  int gap=map.Top-host.AutoScrollPosition.Y;
+  int bottomSpace=host.ClientSize.Height-(vehicles.Bottom-host.AutoScrollPosition.Y);
+  Check(bottomSpace<=gap+1,"unused space below vehicle cards: "+bottomSpace);
+  if(bottomSpace>=gap) Check(!host.VerticalScroll.Visible,"scrollbar left behind after resizing");
+  CheckChildren(vehicles);
+ }
  static void CheckChannelPaths(Control view,string root) {
   var type=view.GetType(); const BindingFlags hidden=BindingFlags.NonPublic;
   var select=type.GetMethod("GetWindowsSITLSource",hidden|BindingFlags.Instance);
@@ -74,6 +85,7 @@ class SitlLayoutProbe {
      Check(heading.Value==123&&Object.Equals(locations.SelectedItem,savedLocation),"resize changed simulation configuration");
      using(var bitmap=new Bitmap(form.ClientSize.Width,form.ClientSize.Height)){form.DrawToBitmap(bitmap,new Rectangle(Point.Empty,bitmap.Size));bitmap.Save(Path.Combine(output,"sitl-"+width+".png"),ImageFormat.Png);}
     }
+    CheckTallLayout(form,view,host,vehicles);
    }
    Console.WriteLine("SITL layout assertions: "+assertions);return 0;
   }catch(Exception ex){Console.Error.WriteLine(ex);return 1;}
