@@ -735,49 +735,62 @@ namespace MissionPlanner.Utilities
             new Dictionary<string, Lazy<XElement[]>>(StringComparer.Ordinal);
         private readonly IReadOnlyDictionary<string, XElement> parameterRecords;
 
+        private readonly bool compactSlots;
+
         public Px4ParameterDescriptionCatalog(byte[] metadata)
-            : this(ParameterDescriptionSnapshot.ReadXml(metadata))
+            : this(new MemoryStream(metadata, writable: false), false)
         {
         }
 
-        private Px4ParameterDescriptionCatalog(XDocument metadata)
+        private Px4ParameterDescriptionCatalog(Stream input, bool bundled)
         {
-            releases = metadata.Root.Elements("release").ToArray();
-            var schemaVersion = (string)metadata.Root.Attribute("schemaVersion");
-            if (schemaVersion == "3" || schemaVersion == "4")
-                parameterRecords = ReadRecordPool(metadata.Root.Elements("parameterRecords").Elements("record"),
-                    schemaVersion == "4");
-            foreach (var set in metadata.Root.Elements("parameterSets").Elements("parameterSet"))
-                AddParameterSet(set);
-        }
+            using (input)
+            using (var reader = bundled
+                ? ParameterDescriptionSnapshot.OpenXmlReader(input, MaxBundledXmlCharacters)
+                : ParameterDescriptionSnapshot.OpenXmlReader(input, embedded: false))
+            {
+                reader.MoveToContent();
+                var version = reader.GetAttribute("schemaVersion");
+                compactSlots = version == "5";
+                if (!bundled && !compactSlots)
+                {
+                    // Legacy standalone documents allow mixed layouts and arbitrary section order.
+                    var root = XElement.Load(reader);
+                    releases = root.Elements("release").ToArray();
+                    if (version == "3" || version == "4")
+                        parameterRecords = ReadRecordPool(root.Elements("parameterRecords").Elements("record"),
+                            version == "4");
+                    foreach (var set in root.Elements("parameterSets").Elements("parameterSet"))
+                        AddParameterSet(set);
+                    return;
+                }
 
-        // Only the embedded schema 4 resource has this fixed section order. Keep support
-        // for older and mixed layouts in the public byte-array constructor.
-        private Px4ParameterDescriptionCatalog(XmlReader reader)
-        {
-            reader.MoveToContent();
-            if (!reader.IsStartElement("px4ParameterDescriptions") || reader.GetAttribute("schemaVersion") != "4")
-                throw new InvalidDataException("Expected bundled PX4 schema 4.");
-            reader.ReadStartElement();
-            var identities = new List<XElement>();
-            while (reader.IsStartElement("release"))
-                identities.Add((XElement)XNode.ReadFrom(reader));
-            releases = identities.ToArray();
-            if (!reader.IsStartElement("parameterRecords")) throw new InvalidDataException("Missing record pool.");
-            var pool = (XElement)XNode.ReadFrom(reader);
-            parameterRecords = ReadRecordPool(pool.Elements("record"), true);
-            reader.ReadStartElement("parameterSets");
-            while (reader.IsStartElement("parameterSet"))
-                AddParameterSet((XElement)XNode.ReadFrom(reader));
-            reader.ReadEndElement();
-            reader.ReadEndElement();
-            reader.MoveToContent();
+                // Stream both embedded catalogs and standalone schema 5, one ordered set at a time.
+                if (!reader.IsStartElement("px4ParameterDescriptions", "") || (version != "4" && !compactSlots))
+                    throw new InvalidDataException("Expected PX4 schema 4 or 5.");
+                reader.ReadStartElement();
+                var identities = new List<XElement>();
+                while (reader.IsStartElement("release", ""))
+                    identities.Add((XElement)XNode.ReadFrom(reader));
+                releases = identities.ToArray();
+                if (!reader.IsStartElement("parameterRecords", "")) throw new InvalidDataException("Missing record pool.");
+                var pool = (XElement)XNode.ReadFrom(reader);
+                parameterRecords = ReadRecordPool(pool.Elements("record"), true);
+                reader.ReadStartElement("parameterSets", "");
+                while (reader.IsStartElement("parameterSet", ""))
+                    AddParameterSet((XElement)XNode.ReadFrom(reader));
+                reader.ReadEndElement();
+                reader.ReadEndElement();
+                reader.MoveToContent();
+                // Schema 5 releases only use sets, which now hold the resolved records.
+                if (compactSlots) parameterRecords = null;
+            }
         }
 
         private static string CanonicalRecord(XElement record) =>
             record.ToString(SaveOptions.DisableFormatting).Replace("\r\n", "\n");
 
-        private static IReadOnlyDictionary<string, XElement> ReadRecordPool(IEnumerable<XElement> definitions, bool shortReferences)
+        private IReadOnlyDictionary<string, XElement> ReadRecordPool(IEnumerable<XElement> definitions, bool shortReferences)
         {
             var records = new Dictionary<string, XElement>(StringComparer.Ordinal);
             foreach (var group in definitions.GroupBy(definition => (string)definition.Attribute("id"), StringComparer.Ordinal))
@@ -794,17 +807,30 @@ namespace MissionPlanner.Utilities
                 if (record.Name == "param" && !string.IsNullOrEmpty((string)record.Attribute("name")) &&
                     record.Attribute("recordRef") == null &&
                     digest == ParameterDescriptionCatalog.Hash(Encoding.UTF8.GetBytes(CanonicalRecord(record))))
-                    records.Add(group.Key, record);
+                {
+                    // Schema 5 stores the decimal ID and original name as a single ordinal key.
+                    // Build it once per definition, never split or normalize incoming references.
+                    var key = compactSlots ? group.Key + ":" + (string)record.Attribute("name") : group.Key;
+                    records.Add(key, record);
+                }
             }
             return records;
         }
 
-        private static XElement ResolveRecord(XElement slot, IReadOnlyDictionary<string, XElement> records)
+        private XElement ResolveRecord(XElement slot)
         {
+            if (compactSlots)
+            {
+                if (slot.Name == "param") return slot.Attribute("recordRef") == null ? slot : null;
+                if (slot.Name != "r" || slot.HasAttributes || !(slot.FirstNode is XText text) ||
+                    text.NodeType != XmlNodeType.Text || text != slot.LastNode) return null;
+                return parameterRecords.TryGetValue(text.Value, out var entry) ? entry : null;
+            }
+
             var reference = (string)slot.Attribute("recordRef");
             if (reference == null) return slot;
-            return records != null && !slot.Nodes().Any() && slot.Attributes().Count() == 2 &&
-                records.TryGetValue(reference, out var record) &&
+            return parameterRecords != null && !slot.Nodes().Any() && slot.Attributes().Count() == 2 &&
+                parameterRecords.TryGetValue(reference, out var record) &&
                 (string)record.Attribute("name") == (string)slot.Attribute("name") ? record : null;
         }
 
@@ -812,7 +838,8 @@ namespace MissionPlanner.Utilities
         {
             var id = (string)set.Attribute("id");
             if (string.IsNullOrEmpty(id)) return;
-            if (parameterSets.ContainsKey(id) || !set.HasElements || set.Elements().Any(slot => slot.Name != "param"))
+            if (parameterSets.ContainsKey(id) || !set.HasElements ||
+                (!compactSlots && set.Elements().Any(slot => slot.Name != "param")))
             {
                 parameterSets[id] = null;
                 return;
@@ -835,7 +862,8 @@ namespace MissionPlanner.Utilities
 
         private XElement[] GetParameterRecords(XElement parameters)
         {
-            var records = parameters.Elements("param").Select(slot => ResolveRecord(slot, parameterRecords)).ToArray();
+            var slots = compactSlots ? parameters.Elements() : parameters.Elements("param");
+            var records = slots.Select(ResolveRecord).ToArray();
             if (records.Any(record => record == null)) return null;
             if (parameterRecords != null &&
                 records.Select(record => (string)record.Attribute("name")).Distinct(StringComparer.Ordinal).Count() != records.Length)
@@ -854,7 +882,7 @@ namespace MissionPlanner.Utilities
                 records = set?.Value;
             }
             else
-                records = GetParameterRecords(identity);
+                records = compactSlots ? null : GetParameterRecords(identity);
             return records == null ? null : new Release(identity, records);
         }
 
@@ -864,9 +892,7 @@ namespace MissionPlanner.Utilities
             using (var resource = typeof(Px4ParameterDescriptionCatalog).Assembly.GetManifestResourceStream(name))
             {
                 if (resource == null) throw new InvalidDataException("Missing parameter description resource: " + name);
-                using (var stream = new GZipStream(resource, CompressionMode.Decompress))
-                using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(stream, MaxBundledXmlCharacters))
-                    return new Px4ParameterDescriptionCatalog(reader);
+                return new Px4ParameterDescriptionCatalog(new GZipStream(resource, CompressionMode.Decompress), true);
             }
         }
 
