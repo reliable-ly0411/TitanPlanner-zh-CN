@@ -1,28 +1,46 @@
 # TitanPlanner-zh-CN
 
-基于 Titan Dynamics 维护的 Mission Planner，提供 Windows 地面站的增强简中界面，并保留上游简中和英文。
+面向 Windows 的开源地面站，支持原版简中和增强简中。
 
-**历史整理 · 审阅候选**　`review/upstream-first-compact-d1497f64`<br>
-保留 Titan 上游原始历史，按维护方向重新组织本仓改动。第 19 笔的完整文件树与 [d1497f649331](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/commit/d1497f6493312b33729fb826a45679b0b5e66682) 一致，第 20 笔仅更新本页。
+**上游优先分支**　先跟进 TitanPlanner 的界面更新，再适配中文参数搜索、飞控消息和语音播报。
 
-| Windows 64 位 | 版本与说明 | MSI | ZIP |
-| --- | --- | --- | --- |
-| 正式版 | [`v1.3.83-zh2-332bb8ac9356`](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases/tag/v1.3.83-zh2-332bb8ac9356) | [安装包](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases/download/v1.3.83-zh2-332bb8ac9356/TitanPlanner-zh-CN.msi) | [便携包](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases/download/v1.3.83-zh2-332bb8ac9356/TitanPlanner-zh-CN.zip) |
-| 上游优先预发布 | [`v1.3.83-zh2-dev-d1497f649331`](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases/tag/v1.3.83-zh2-dev-d1497f649331) | [安装包](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases/download/v1.3.83-zh2-dev-d1497f649331/TitanPlanner-zh-CN.msi) | [便携包](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases/download/v1.3.83-zh2-dev-d1497f649331/TitanPlanner-zh-CN.zip) |
+## 双上游差异
 
-运行 MSI 安装，或完整解压 ZIP 后启动 `MissionPlanner.exe`。在设置中选择 **中文(简体)2** 启用增强汉化，或选择 **中文(简体)** 使用上游简中。保存后重启。
+| 汉化线 | 相对 TitanPlanner 镜像 | 相对 MissionPlanner 镜像 |
+| --- | :---: | :---: |
+| 稳定 [`zh-CN`](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/tree/zh-CN) | [![ahead](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-Titanmain-ahead.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/Titan-Dynamics:master...zh-CN) [![behind](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-Titanmain-behind.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/zh-CN...Titan-Dynamics:master) | [![ahead](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-missionmain-ahead.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/ArduPilot:master...zh-CN) [![behind](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-missionmain-behind.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/zh-CN...ArduPilot:master) |
+| 开发 [`zh-CN-dev`](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/tree/zh-CN-dev) | [![ahead](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-dev-Titanmain-ahead.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/Titan-Dynamics:master...zh-CN-dev) [![behind](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-dev-Titanmain-behind.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/zh-CN-dev...Titan-Dynamics:master) | [![ahead](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-dev-missionmain-ahead.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/ArduPilot:master...zh-CN-dev) [![behind](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-dev-missionmain-behind.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/zh-CN-dev...ArduPilot:master) |
+| 本分支 [`integration/upstream-first`](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/tree/integration/upstream-first) | [![ahead](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/compact-Titanmain-ahead.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/Titan-Dynamics:master...integration/upstream-first) [![behind](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/compact-Titanmain-behind.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/integration/upstream-first...Titan-Dynamics:master) | [![ahead](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/compact-missionmain-ahead.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/ArduPilot:master...integration/upstream-first) [![behind](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/compact-missionmain-behind.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/integration/upstream-first...ArduPilot:master) |
 
-本候选仅供比较，未单独出包。上表预发布来自[上游优先线](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/tree/integration/upstream-first)的原始提交。
+按镜像对应的官方 `master` 定时统计。`ahead` 为本线独有提交数，`behind` 为上游独有提交数。
 
-[模拟页](docs/sitl-location-presets.zh-CN.md) · [参数搜索](docs/parameter-descriptions.zh-CN.md) · [消息回放](docs/firmware-message-display.zh-CN.md) · [中文语音](docs/firmware-speech.zh-CN.md) · [本线更新](docs/releases/upstream-sync.md)
+<details>
+<summary>本分支更新</summary>
 
-[使用与构建](README.zh-CN.md) · [全部版本](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases) · [分支索引](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/345) · [许可](COPYING.txt)
+- 补充 DroneCAN、MAVLink 镜像和日志工具的中文提示。
+- 改进 PX4 参数中文搜索与消息回放，保留原始参数键和消息原文。
 
-[与 Titan 基线比较](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/77adcfd54ff309d42f6acf8c66ccc6d20751811f...review/upstream-first-compact-d1497f64) · [与原快照比较文件](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/d1497f6493312b33729fb826a45679b0b5e66682..review/upstream-first-compact-d1497f64)
+[查看提交](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/commits/integration/upstream-first/) · [分支说明](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/345#分支索引)
+
+</details>
+
+<details>
+<summary>下载</summary>
+
+[下载 TitanPlanner 中文版](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases) · [安装与使用说明](README.zh-CN.md)
+
+</details>
+
+<details>
+<summary>双上游来源与许可</summary>
+
+本仓基于 [Titan Dynamics 的 TitanPlanner](https://github.com/Titan-Dynamics/TitanPlanner)，其上游为 [ArduPilot Mission Planner](https://github.com/ArduPilot/MissionPlanner)。
+
+[软件许可（GNU GPL v3）](COPYING.txt) · [TitanPlanner 原始说明](https://github.com/Titan-Dynamics/TitanPlanner/blob/77adcfd54ff309d42f6acf8c66ccc6d20751811f/README.md)
+
+</details>
 
 ---
-
-下文完整保留 [Titan Dynamics 上游 README · `77adcfd54`](https://github.com/Titan-Dynamics/TitanPlanner/blob/77adcfd54ff309d42f6acf8c66ccc6d20751811f/README.md)，其中的平台、安装和下载说明适用于上游项目。
 
 # Mission Planner - Titan Dynamics Edition
 

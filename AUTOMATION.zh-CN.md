@@ -1,5 +1,9 @@
 # 上游同步、验证与发布
 
+[发布标题、原包名称及说明模板](RELEASING.repository.zh-CN.md) · [分支和版本索引](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/345#分支索引)
+
+默认分支 `zh-CN` 管理定时任务。常规开发线 `zh-CN-dev` 和主工作线 `integration/upstream-first` 分别验收、分别提升 Windows 开发预发布。各自使用本分支的原始构建和校验值。
+
 [默认分支的自动化说明](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/blob/zh-CN/AUTOMATION.zh-CN.md)记录实际生效的计划。两个镜像各自从官方 `master` 快进并回读提交，均在 GitHub 托管运行器上执行。
 
 | 北京时间 | 独立任务 | 目标 |

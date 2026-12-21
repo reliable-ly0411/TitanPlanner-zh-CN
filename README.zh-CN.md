@@ -1,5 +1,7 @@
 # TitanPlanner-zh-CN 使用与构建
 
+`integration/upstream-first` 是当前主工作分支。它保留 TitanPlanner 的上游历史，集中集成汉化、日志和界面改进。 [分支和版本索引](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/345#分支索引) · [Windows 发布规范](RELEASING.repository.zh-CN.md)
+
 本仓库基于 [TitanPlanner](https://github.com/Titan-Dynamics/TitanPlanner)，提供原版简体中文和增强简体中文。项目来源、许可和双上游比较见 [README](README.md)。
 
 ## 安装与更新
