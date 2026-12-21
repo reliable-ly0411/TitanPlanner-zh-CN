@@ -48,10 +48,31 @@ partial class ShortcutRegression
         public Button FocusTarget;
     }
 
+    private Panel layoutRoot;
+
+    private void CheckGridConstruction(int columns, int count)
+    {
+        var checks = Enumerable.Range(0, count).Select(i => new CheckBox { Text = "Option " + i }).ToArray();
+        int layouts = 0;
+        checks[0].ParentChanged += (sender, args) =>
+        {
+            if (checks[0].Parent is TableLayoutPanel parent)
+                parent.Layout += (control, change) => layouts++;
+        };
+        using (var grid = CreateCheckGrid(columns, checks))
+        {
+            Check(layouts == 1, "Expected one layout for the filled checkbox grid, got " + layouts);
+            for (int i = 0; i < checks.Length; i++)
+                Check(grid.GetControlFromPosition(i % columns, i / columns) == checks[i], "Checkbox order changed");
+        }
+    }
+
     private SettingsFixture CreateFixture()
     {
-        var fixture = new SettingsFixture { Dock = DockStyle.Fill };
-        fixture.Columns = new GroupColumnsPanel { Dock = DockStyle.Fill, AutoScroll = true, Padding = new Padding(10) };
+        var fixture = new SettingsFixture { Dock = DockStyle.Fill, Size = new Size(1664, 844) };
+        fixture.SuspendLayout();
+        InitializeColumns(fixture.ClientSize);
+        fixture.Columns = layoutRoot;
         fixture.Columns.SuspendLayout();
         for (int i = 0; i < 9; i++)
         {
@@ -85,8 +106,14 @@ partial class ShortcutRegression
         fixture.ShortcutGroup = CreateKeyboardShortcutsGroup();
         fixture.Columns.Controls.Add(fixture.ShortcutGroup);
         PrepareLayoutControls(fixture.Columns);
-        fixture.Columns.ResumeLayout(false);
+        int narrowest = fixture.ShortcutGroup.Width;
+        fixture.ShortcutGroup.SizeChanged += (sender, args) =>
+            narrowest = Math.Min(narrowest, fixture.ShortcutGroup.Width);
         fixture.Controls.Add(fixture.Columns);
+        fixture.Columns.ResumeLayout(true);
+        fixture.ResumeLayout(true);
+        Check(narrowest >= fixture.ShortcutGroup.Width,
+            "Shortcut help was wrapped at a temporary width before docking: " + narrowest);
         return fixture;
     }
 
@@ -129,14 +156,19 @@ partial class ShortcutRegression
                     KeysText = "Ctrl+" + i % 9, Description = description
                 }).ToArray();
             Application.EnableVisualStyles();
+            var planner = new ShortcutRegression();
+            planner.CheckGridConstruction(1, 8);
+            planner.CheckGridConstruction(1, 7);
+            planner.CheckGridConstruction(2, 9);
             using (var form = new Form { Size = new Size(1024, 700), StartPosition = FormStartPosition.Manual })
             using (var backstage = new BackstageView { Dock = DockStyle.Fill, UseSingleDpiMenuWidth = true,
                 WidthMenu = (int)(200.0 * FixtureDpi / 96) })
-            using (var fixture = new ShortcutRegression().CreateFixture())
+            using (var fixture = planner.CreateFixture())
             {
                 form.Controls.Add(backstage);
                 var settings = backstage.AddPage(typeof(SettingsFixture), "Settings", null, false);
                 settings.Page = fixture;
+                settings.MountLayoutTarget = page => fixture.Columns;
                 var other = backstage.AddPage(typeof(UserControl), "Other", null, false);
                 form.Show();
                 backstage.ActivatePage(other);

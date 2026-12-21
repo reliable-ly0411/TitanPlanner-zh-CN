@@ -26,10 +26,11 @@ def main():
         return planner[begin:planner.index(end, begin)]
 
     # Extract the original inline dictionary too when testing a pre-migration source.
-    planner_helpers = between('        private static void PrepareLayoutControls', '        private FlowLayoutPanel CreateWrapFlow')
+    planner_helpers = between('        private static void PrepareLayoutControls', '        private Control CreateLayoutAndAppearanceGroup')
     legacy = '        private static readonly Dictionary<string, string> ShortcutHelpChinese'
     shortcuts = between(legacy if legacy in planner else '        private static string ShortcutHelpText(',
                         '        private Control CreateSpeechAndAudioGroup')
+    root = between('            layoutRoot = new GroupColumnsPanel', '            layoutRoot.SuspendLayout();')
     columns = between('        private class GroupColumnsPanel', '        private static void PrepareLayoutControls')
     # Mono 6.x does not implement Control.DeviceDpi. Feed the test's scale into that property only.
     assert columns.count('DeviceDpi') == 1
@@ -40,7 +41,8 @@ def main():
         extracted = tmp / 'PlannerExcerpt.cs'
         extracted.write_text('using System; using System.Linq; using System.Collections.Generic; using System.Drawing; '
                              'using System.Globalization; using System.Windows.Forms; using MissionPlanner.Utilities;\n'
-                             'partial class ShortcutRegression {\n' + columns + planner_helpers + shortcuts + '\n}\n',
+                             'partial class ShortcutRegression {\n' + columns + planner_helpers + shortcuts
+                             + '\n    private void InitializeColumns(Size ClientSize) {\n' + root + '    }\n}\n',
                              encoding='utf-8')
         backstage = sorted((ROOT / 'ExtLibs/Controls/BackstageView').glob('*.cs'))
         exe = tmp / 'ShortcutRegression.exe'

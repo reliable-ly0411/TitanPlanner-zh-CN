@@ -139,6 +139,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             layoutRoot = new GroupColumnsPanel
             {
                 Name = "layoutRoot",
+                // The page is still suspended. Start at its client size so the first pass
+                // doesn't wrap every group to the default Panel width before docking.
+                Size = ClientSize,
                 Dock = DockStyle.Fill,
                 AutoScroll = true,
                 Padding = new Padding(10),
@@ -370,12 +373,21 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 ColumnCount = columns,
                 Margin = new Padding(0)
             };
-            for (int i = 0; i < columns; i++)
-                grid.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-            for (int i = 0; i < checks.Length; i++)
+            // Measure the complete grid once instead of reflowing the existing rows for every checkbox.
+            grid.SuspendLayout();
+            try
             {
-                checks[i].Margin = new Padding(3, 3, 16, 3);
-                grid.Controls.Add(checks[i], i % columns, i / columns);
+                for (int i = 0; i < columns; i++)
+                    grid.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+                for (int i = 0; i < checks.Length; i++)
+                {
+                    checks[i].Margin = new Padding(3, 3, 16, 3);
+                    grid.Controls.Add(checks[i], i % columns, i / columns);
+                }
+            }
+            finally
+            {
+                grid.ResumeLayout(true);
             }
 
             return grid;
@@ -577,6 +589,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             var group = CreateGroupBox("Keyboard Shortcuts");
             group.Text = ShortcutHelpText("Keyboard Shortcuts", heading: true);
             group.Tag = GroupColumnsPanel.FullWidth;
+            // Measure the descriptions against the available row, not a new GroupBox's width.
+            // SizeChanged still handles column rounding, scrollbars and later resizes.
+            group.Width = Math.Max(1, layoutRoot.ClientSize.Width - layoutRoot.Padding.Horizontal - group.Margin.Horizontal);
             var table = CreateTableLayout(2);
             // Let the parent grow to the table's preferred height, not the previous filled height.
             table.Dock = DockStyle.Top;
