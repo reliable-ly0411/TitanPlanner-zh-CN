@@ -67,6 +67,63 @@ partial class ShortcutRegression
         }
     }
 
+    private void CheckGridMeasurement()
+    {
+        var check = new CheckBox { AutoSize = true, Text = "Option" };
+        using (var grid = CreateCheckGrid(1, check, new CheckBox { AutoSize = true, Text = "Other" }))
+        {
+            Check(grid.GetType() != typeof(TableLayoutPanel), "Measurement override was not selected");
+            var offer = new Size(1, 0);
+            Size initial = grid.GetPreferredSize(offer);
+            check.Text = "A much longer checkbox description";
+            Size longer = grid.GetPreferredSize(offer);
+            Check(longer.Width > initial.Width && longer == grid.GetPreferredSize(Size.Empty),
+                "Checkbox text change left a stale width");
+            var font = check.Font;
+            using (var large = new Font(font.FontFamily, font.Size + 5))
+            {
+                check.Font = large;
+                Size enlarged = grid.GetPreferredSize(new Size(200, longer.Height));
+                Check(enlarged.Height > longer.Height, "Font change left a stale height");
+                check.Visible = false;
+                Check(grid.GetPreferredSize(offer).Height < enlarged.Height, "Hidden checkbox still measured");
+                check.Visible = true;
+                Check(grid.GetPreferredSize(offer) == enlarged, "Restored checkbox size changed");
+                check.Font = font;
+            }
+            check.Text = "Option";
+            Check(grid.GetPreferredSize(offer) == initial, "Original checkbox size did not return");
+        }
+    }
+
+    private void CheckHelpMeasurement(TableLayoutPanel help)
+    {
+        Check(help.GetType() != typeof(TableLayoutPanel), "Shortcut override was not selected");
+        Check(help.GetPreferredSize(new Size(0, 1)) == help.GetPreferredSize(Size.Empty),
+            "Unbounded shortcut measurement changed");
+        using (var plain = CreateTableLayout(2))
+        {
+            Check(plain.GetType() == typeof(TableLayoutPanel), "Unrelated settings table changed");
+            plain.Dock = help.Dock;
+            plain.Size = help.Size;
+            plain.SuspendLayout();
+            foreach (Label source in help.Controls)
+            {
+                var label = new Label
+                {
+                    Text = source.Text, Font = source.Font, AutoSize = source.AutoSize,
+                    MaximumSize = source.MaximumSize, Margin = source.Margin
+                };
+                plain.Controls.Add(label, help.GetColumn(source), help.GetRow(source));
+                plain.SetColumnSpan(label, help.GetColumnSpan(source));
+            }
+            plain.ResumeLayout(true);
+            foreach (var offer in new[] { new Size(595, 1), new Size(1613, 1), new Size(440, 320) })
+                Check(help.GetPreferredSize(offer) == plain.GetPreferredSize(offer),
+                    "Shortcut table discarded a size constraint: " + offer);
+        }
+    }
+
     private SettingsFixture CreateFixture()
     {
         var fixture = new SettingsFixture { Dock = DockStyle.Fill, Size = new Size(1664, 844) };
@@ -162,6 +219,8 @@ partial class ShortcutRegression
                 }).ToArray();
             Application.EnableVisualStyles();
             var planner = new ShortcutRegression();
+            bool nativeMeasurement = args.Length > 2 && bool.Parse(args[2]);
+            if (nativeMeasurement) planner.CheckGridMeasurement();
             planner.CheckGridConstruction(1, 8);
             planner.CheckGridConstruction(1, 7);
             planner.CheckGridConstruction(2, 9);
@@ -190,6 +249,8 @@ partial class ShortcutRegression
 
                 revisit();
                 Measure("first activation", fixture);
+                if (nativeMeasurement)
+                    planner.CheckHelpMeasurement((TableLayoutPanel)fixture.ShortcutGroup.Controls[0]);
                 revisit();
                 string standard = Measure("standard width", fixture, false);
                 for (int i = 0; i < 12; i++)

@@ -347,15 +347,41 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private static readonly DockStyle SettingsTableDock =
             Type.GetType("Mono.Runtime") != null ? DockStyle.Top : DockStyle.Fill;
 
-        private TableLayoutPanel CreateTableLayout(int columns)
+        private static readonly bool UseNativeTableMeasurement =
+            Environment.OSVersion.Platform == PlatformID.Win32NT && Type.GetType("Mono.Runtime") == null;
+
+        // Only checkbox rows with AutoSize columns use this grid. Their preferred size
+        // is independent of the offer. Let WinForms cache and invalidate the natural size.
+        private sealed class CheckBoxGrid : TableLayoutPanel
         {
-            var table = new TableLayoutPanel
+            public override Size GetPreferredSize(Size proposedSize)
             {
-                AutoSize = true,
-                AutoSizeMode = AutoSizeMode.GrowAndShrink,
-                Dock = SettingsTableDock,
-                ColumnCount = columns
-            };
+                return base.GetPreferredSize(Size.Empty);
+            }
+        }
+
+        private sealed class ShortcutHelpTable : TableLayoutPanel
+        {
+            public override Size GetPreferredSize(Size proposedSize)
+            {
+                // Only the unconstrained-width probe can use the natural size.
+                // The percent column needs the proposed width for wrapped descriptions.
+                if (proposedSize == new Size(0, 1))
+                    proposedSize = Size.Empty;
+
+                return base.GetPreferredSize(proposedSize);
+            }
+        }
+
+        private TableLayoutPanel CreateTableLayout(int columns, bool shortcutHelp = false)
+        {
+            var table = shortcutHelp && UseNativeTableMeasurement
+                ? new ShortcutHelpTable()
+                : new TableLayoutPanel();
+            table.AutoSize = true;
+            table.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            table.Dock = SettingsTableDock;
+            table.ColumnCount = columns;
 
             if (columns > 0)
             {
@@ -386,15 +412,13 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         }
 
         // check boxes in columns, filled across then down, so they line up rather than wrap ragged
-        private TableLayoutPanel CreateCheckGrid(int columns, params Control[] checks)
+        private TableLayoutPanel CreateCheckGrid(int columns, params CheckBox[] checks)
         {
-            var grid = new TableLayoutPanel
-            {
-                AutoSize = true,
-                AutoSizeMode = AutoSizeMode.GrowAndShrink,
-                ColumnCount = columns,
-                Margin = new Padding(0)
-            };
+            var grid = UseNativeTableMeasurement ? new CheckBoxGrid() : new TableLayoutPanel();
+            grid.AutoSize = true;
+            grid.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            grid.ColumnCount = columns;
+            grid.Margin = new Padding(0);
             // Measure the complete grid once instead of reflowing the existing rows for every checkbox.
             grid.SuspendLayout();
             try
@@ -614,7 +638,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             // Measure the descriptions against the available row, not a new GroupBox's width.
             // SizeChanged still handles column rounding, scrollbars and later resizes.
             group.Width = Math.Max(1, layoutRoot.ClientSize.Width - layoutRoot.Padding.Horizontal - group.Margin.Horizontal);
-            var table = CreateTableLayout(2);
+            var table = CreateTableLayout(2, shortcutHelp: true);
             // Let the parent grow to the table's preferred height, not the previous filled height.
             table.Dock = DockStyle.Top;
             var descriptions = new List<Label>();
@@ -712,39 +736,47 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             var group = CreateGroupBox(label95.Text);
             var table = CreateTableLayout(2);
 
-            table.Controls.Add(CHK_enablespeech, 0, 0);
-            table.SetColumnSpan(CHK_enablespeech, 2);
-
-            // what is spoken, in two even columns under Enable speech
-            var speech = CreateCheckGrid(2, CHK_speechArmedOnly, CHK_speechwaypoint, CHK_speechmode, CHK_speechbattery,
-                CHK_speechaltwarning, CHK_speechlowspeed, CHK_speecharmdisarm, CHK_speechadsb, CHK_speechcustom);
-            speech.Margin = new Padding(16, 0, 0, 6);
-            table.Controls.Add(speech, 0, 1);
-            table.SetColumnSpan(speech, 2);
-
-            // the autopilot's messages spoken, by severity
-            var severityLabel = new Label
+            table.SuspendLayout();
+            try
             {
-                AutoSize = true, Text = UiText.Translate("Lowest severity"), Anchor = AnchorStyles.Left, Margin = new Padding(3, 7, 10, 3)
-            };
-            table.Controls.Add(severityLabel, 0, 2);
-            CMB_severity.Anchor = AnchorStyles.Left;
-            table.Controls.Add(CMB_severity, 1, 2);
-            label8.Margin = new Padding(3, 2, 3, 8);
-            table.Controls.Add(label8, 0, 3);
-            table.SetColumnSpan(label8, 2);
+                table.Controls.Add(CHK_enablespeech, 0, 0);
+                table.SetColumnSpan(CHK_enablespeech, 2);
 
-            int audioRow = 4;
+                // what is spoken, in two even columns under Enable speech
+                var speech = CreateCheckGrid(2, CHK_speechArmedOnly, CHK_speechwaypoint, CHK_speechmode, CHK_speechbattery,
+                    CHK_speechaltwarning, CHK_speechlowspeed, CHK_speecharmdisarm, CHK_speechadsb, CHK_speechcustom);
+                speech.Margin = new Padding(16, 0, 0, 6);
+                table.Controls.Add(speech, 0, 1);
+                table.SetColumnSpan(speech, 2);
+
+                // the autopilot's messages spoken, by severity
+                var severityLabel = new Label
+                {
+                    AutoSize = true, Text = UiText.Translate("Lowest severity"), Anchor = AnchorStyles.Left, Margin = new Padding(3, 7, 10, 3)
+                };
+                table.Controls.Add(severityLabel, 0, 2);
+                CMB_severity.Anchor = AnchorStyles.Left;
+                table.Controls.Add(CMB_severity, 1, 2);
+                label8.Margin = new Padding(3, 2, 3, 8);
+                table.Controls.Add(label8, 0, 3);
+                table.SetColumnSpan(label8, 2);
+
+                int audioRow = 4;
 #if !LIB
-            if (Environment.OSVersion.Platform == PlatformID.Win32NT &&
-                Type.GetType("Mono.Runtime") == null && Speech.EnhancedSpeechLanguage)
-            {
-                AddChineseVoiceSettings(group, table, audioRow);
-                audioRow += 2;
-            }
+                if (Environment.OSVersion.Platform == PlatformID.Win32NT &&
+                    Type.GetType("Mono.Runtime") == null && Speech.EnhancedSpeechLanguage)
+                {
+                    AddChineseVoiceSettings(group, table, audioRow);
+                    audioRow += 2;
+                }
 #endif
-            table.Controls.Add(BUT_Vario, 0, audioRow);
-            table.SetColumnSpan(BUT_Vario, 2);
+                table.Controls.Add(BUT_Vario, 0, audioRow);
+                table.SetColumnSpan(BUT_Vario, 2);
+            }
+            finally
+            {
+                table.ResumeLayout(true);
+            }
 
             group.Controls.Add(table);
             return group;
@@ -968,26 +1000,34 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             var group = CreateGroupBox("Connection && Data");
             var table = CreateTableLayout(3);
 
-            table.Controls.Add(label7, 0, 0);
-            table.Controls.Add(num_gcsid, 1, 0);
-            table.SetColumnSpan(num_gcsid, 2);
+            table.SuspendLayout();
+            try
+            {
+                table.Controls.Add(label7, 0, 0);
+                table.Controls.Add(num_gcsid, 1, 0);
+                table.SetColumnSpan(num_gcsid, 2);
 
-            var checks = CreateCheckGrid(1, CHK_loadwponconnect, CHK_resetapmonconnect, CHK_autoconnectusb,
-                chk_norcreceiver, CHK_params_bg, CHK_paramsOthers, CHK_mavdebug);
-            checks.Margin = new Padding(0, 4, 0, 4);
-            table.Controls.Add(checks, 0, 1);
-            table.SetColumnSpan(checks, 3);
+                var checks = CreateCheckGrid(1, CHK_loadwponconnect, CHK_resetapmonconnect, CHK_autoconnectusb,
+                    chk_norcreceiver, CHK_params_bg, CHK_paramsOthers, CHK_mavdebug);
+                checks.Margin = new Padding(0, 4, 0, 4);
+                table.Controls.Add(checks, 0, 1);
+                table.SetColumnSpan(checks, 3);
 
-            txt_log_dir.Width = 260;
-            txt_log_dir.MaximumSize = new Size(500, txt_log_dir.Height);
-            // stretch with the column rather than run into the Browse button when the group is narrower
-            txt_log_dir.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            table.Controls.Add(label3, 0, 2);
-            table.Controls.Add(txt_log_dir, 1, 2);
-            table.Controls.Add(BUT_logdirbrowse, 2, 2);
+                txt_log_dir.Width = 260;
+                txt_log_dir.MaximumSize = new Size(500, txt_log_dir.Height);
+                // stretch with the column rather than run into the Browse button when the group is narrower
+                txt_log_dir.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+                table.Controls.Add(label3, 0, 2);
+                table.Controls.Add(txt_log_dir, 1, 2);
+                table.Controls.Add(BUT_logdirbrowse, 2, 2);
 
-            table.Controls.Add(BUT_Joystick, 0, 3);
-            table.SetColumnSpan(BUT_Joystick, 3);
+                table.Controls.Add(BUT_Joystick, 0, 3);
+                table.SetColumnSpan(BUT_Joystick, 3);
+            }
+            finally
+            {
+                table.ResumeLayout(true);
+            }
 
             group.Controls.Add(table);
             return group;
