@@ -369,10 +369,26 @@ namespace MissionPlanner.Controls
             containerPanel.Invalidate();
         }
 
-        private static bool SameMessage((DateTime time, string message, byte severity) a,
+        private static bool SameRowIdentity((DateTime time, string message, byte severity) a,
             (DateTime time, string message, byte severity) b)
         {
             return new DisplayKey(a).Equals(new DisplayKey(b));
+        }
+
+        // Only viewport anchors may survive a rebuild of the same source. Prefer the original
+        // object when present so an identical, newly appended message remains visible.
+        private static int FindAnchor(List<(DateTime time, string message, byte severity)> rows,
+            (DateTime time, string message, byte severity) anchor, bool fromEnd)
+        {
+            int fallback = -1;
+            for (int offset = 0; offset < rows.Count; offset++)
+            {
+                int i = fromEnd ? rows.Count - 1 - offset : offset;
+                var row = rows[i];
+                if (SameRowIdentity(row, anchor)) return i;
+                if (fallback < 0 && row.Equals(anchor)) fallback = i;
+            }
+            return fallback;
         }
 
         // Playback can replace any row while retaining the list, count and tail.
@@ -381,7 +397,7 @@ namespace MissionPlanner.Controls
         {
             if (sourceSnapshot == null || source.Count != sourceSnapshot.Count) return false;
             for (int i = source.Count - 1; i >= 0; i--)
-                if (!SameMessage(source[i], sourceSnapshot[i])) return false;
+                if (!SameRowIdentity(source[i], sourceSnapshot[i])) return false;
             return true;
         }
 
@@ -392,9 +408,10 @@ namespace MissionPlanner.Controls
 
             // The MAVLink thread adds to (and trims) the list under the same lock.
             List<(DateTime time, string message, byte severity)> snapshot;
+            bool sameSource;
             lock (newMessages)
             {
-                bool sameSource = ReferenceEquals(newMessages, sourceIdentity);
+                sameSource = ReferenceEquals(newMessages, sourceIdentity);
                 if (sameSource && MatchesSnapshot(newMessages))
                 {
                     if (DisplaySuffix != null) containerPanel.Invalidate();
@@ -423,30 +440,28 @@ namespace MissionPlanner.Controls
 
             if (clearedThrough.HasValue)
             {
-                // Drop what was there when the list was cleared. If that message is no longer in the list (trimmed
-                // away, or a new connection's list), everything in it is newer.
-                for (int i = snapshot.Count - 1; i >= 0; i--)
+                int boundary = FindAnchor(snapshot, clearedThrough.Value, fromEnd: true);
+                if (boundary >= 0)
                 {
-                    if (SameMessage(snapshot[i], clearedThrough.Value))
-                    {
-                        snapshot = snapshot.GetRange(i + 1, snapshot.Count - i - 1);
-                        break;
-                    }
+                    clearedThrough = snapshot[boundary];
+                    snapshot = snapshot.GetRange(boundary + 1, snapshot.Count - boundary - 1);
+                }
+                else
+                {
+                    // Once trimmed away, the marker must not hide a later matching row.
+                    clearedThrough = null;
                 }
             }
 
-            // How many messages dropped off the front (the 1000 cap removes one per new message once full): the
-            // index of the new first message in the old list.
-            int dropped = 0;
-            if (messages.Count > 0 && snapshot.Count > 0)
-            {
-                var first = snapshot[0];
-                dropped = Math.Max(0, messages.FindIndex(m => SameMessage(m, first)));
-            }
+            // The 1000-row cap removes rows from the front. Keep the same reading position
+            // even if playback recreated the surviving strings.
+            int dropped = sameSource && messages.Count > 0 && snapshot.Count > 0
+                ? Math.Max(0, FindAnchor(messages, snapshot[0], fromEnd: false))
+                : 0;
 
             // Do not leave Copy pointing at a replacement in the old selection's slot.
             int next = selectedIndex - dropped;
-            selectedIndex = next >= 0 && next < snapshot.Count && SameMessage(messages[selectedIndex], snapshot[next])
+            selectedIndex = next >= 0 && next < snapshot.Count && SameRowIdentity(messages[selectedIndex], snapshot[next])
                 ? next : -1;
             messages = snapshot;
             SetHoverIndex(-1);

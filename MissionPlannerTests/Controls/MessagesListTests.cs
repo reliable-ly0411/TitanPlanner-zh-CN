@@ -227,6 +227,102 @@ namespace MissionPlanner.Controls.Tests
         }
 
         [TestMethod]
+        public void ClearSurvivesRebuiltTailAndAppendOnTheSameList()
+        {
+            using (var list = new MessagesList())
+            {
+                var source = Messages(0, 5);
+                list.UpdateMessages(source);
+                list.ClearMessages();
+
+                var tail = source.Last();
+                source[4] = (tail.time, new string(tail.message.ToCharArray()), tail.severity);
+                Assert.AreNotSame(tail.message, source[4].message);
+                source.AddRange(Messages(5, 1));
+                list.UpdateMessages(source);
+                Assert.AreEqual(1, list.Shown.Count, "Cleared rows reappeared after rebuilding the tail");
+                Assert.AreSame(source[5].message, list.Shown[0].message);
+                Assert.AreEqual(6, source.Count);
+
+                // The same values on a new connection have no clear boundary.
+                list.UpdateMessages(Messages(0, 6));
+                Assert.AreEqual(6, list.Shown.Count);
+            }
+        }
+
+        [TestMethod]
+        public void ClearKeepsANewEqualRowWhenOriginalMarkerStillExists()
+        {
+            using (var list = new MessagesList())
+            {
+                var source = Messages(0, 5);
+                list.UpdateMessages(source);
+                list.ClearMessages();
+                source.AddRange(Messages(4, 1));
+                list.UpdateMessages(source);
+                Assert.AreEqual(1, list.Shown.Count);
+                Assert.AreSame(source[5].message, list.Shown[0].message);
+            }
+        }
+
+        [TestMethod]
+        public void ClearBoundaryExpiresWhenTheOriginalValuesDisappear()
+        {
+            using (var list = new MessagesList())
+            {
+                var source = Messages(0, 1);
+                var marker = source[0];
+                list.UpdateMessages(source);
+                list.ClearMessages();
+
+                source[0] = (marker.time, marker.message, 4);
+                source.Add((marker.time.AddTicks(1), marker.message, marker.severity));
+                list.UpdateMessages(source);
+                Assert.AreEqual(2, list.Shown.Count);
+
+                source.Add(marker);
+                list.UpdateMessages(source);
+                Assert.AreEqual(3, list.Shown.Count);
+            }
+        }
+
+        [TestMethod]
+        public void ClearedFullListStaysClearAcrossRebuildAndTrimming()
+        {
+            using (var list = new MessagesList())
+            {
+                var source = Messages(0, 1000);
+                list.UpdateMessages(source);
+                list.ClearMessages();
+                source[999] = Messages(999, 1).Single();
+                list.UpdateMessages(source);
+                Assert.AreEqual(0, list.Shown.Count);
+                AddCapped(source, 1000);
+                list.UpdateMessages(source);
+                Assert.AreEqual(1, list.Shown.Count);
+                Assert.AreEqual("msg 1000", list.Shown.Single().message);
+            }
+        }
+
+        [TestMethod]
+        public void RebuiltFullListKeepsScrolledRowWhenOldestRowsDropOff()
+        {
+            using (var list = new MessagesList())
+            {
+                var source = Messages(0, 1000);
+                list.UpdateMessages(source);
+                list.TopIndex = 100;
+                var reading = list.Shown[list.TopIndex];
+                source.Clear();
+                source.AddRange(Messages(5, 1000));
+                list.UpdateMessages(source);
+                Assert.AreEqual(95, list.TopIndex);
+                Assert.AreEqual(reading, list.Shown[list.TopIndex]);
+                Assert.AreNotSame(reading.message, list.Shown[list.TopIndex].message);
+            }
+        }
+
+        [TestMethod]
         public void AfterClearAFreshListIsShownInFull()
         {
             using (var list = new MessagesList())
