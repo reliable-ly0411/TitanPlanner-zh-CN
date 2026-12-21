@@ -37,7 +37,7 @@ namespace MissionPlanner.Controls
 
         public PropagationSettings()
         {
-            Text = "Propagation";
+            Text = MapGpsPresentation.Enhanced ? "地图叠加层设置" : "Propagation";
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             MinimizeBox = false;
@@ -62,7 +62,7 @@ namespace MissionPlanner.Controls
             AddRf();
             AddRangeLeft();
 
-            var close = new MyButton {Text = "Close", Width = 90, Height = 26, Anchor = AnchorStyles.Right};
+            var close = new MyButton {Text = UiText.Translate("Close"), Width = 90, Height = 26, Anchor = AnchorStyles.Right};
             close.Click += (s, e) => Close();
             close.Margin = new Padding(3, 14, 3, 3);
             CancelButton = close;
@@ -166,7 +166,7 @@ namespace MissionPlanner.Controls
         {
             AddSpanning(new Label
             {
-                Text = text,
+                Text = UiText.Translate(text),
                 AutoSize = true,
                 Font = new Font("Segoe UI", 10f, FontStyle.Bold),
                 Margin = new Padding(0, _layout.Controls.Count == 0 ? 0 : 14, 3, 2)
@@ -177,7 +177,7 @@ namespace MissionPlanner.Controls
         {
             AddSpanning(new Label
             {
-                Text = text,
+                Text = UiText.Translate(text),
                 AutoSize = true,
                 MaximumSize = new Size(360, 0),
                 ForeColor = Color.Gray,
@@ -188,14 +188,14 @@ namespace MissionPlanner.Controls
 
         private CheckBox AddCheck(string text, bool value)
         {
-            var check = new CheckBox {Text = text, Checked = value, AutoSize = true, Margin = new Padding(3)};
+            var check = new CheckBox {Text = UiText.Translate(text), Checked = value, AutoSize = true, Margin = new Padding(3)};
             AddSpanning(check);
             return check;
         }
 
         private RadioButton AddRadio(string text, bool value)
         {
-            var radio = new RadioButton {Text = text, Checked = value, AutoSize = true, Margin = new Padding(3, 2, 3, 2)};
+            var radio = new RadioButton {Text = UiText.Translate(text), Checked = value, AutoSize = true, Margin = new Padding(3, 2, 3, 2)};
             AddSpanning(radio);
             return radio;
         }
@@ -205,7 +205,7 @@ namespace MissionPlanner.Controls
             int row = _layout.RowCount++;
             var name = new Label
             {
-                Text = label, AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 6, 12, 3)
+                Text = UiText.Translate(label), AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 6, 12, 3)
             };
             _layout.Controls.Add(name, 0, row);
             input.Anchor = AnchorStyles.Left;
@@ -214,6 +214,7 @@ namespace MissionPlanner.Controls
             if (tip != null)
             {
                 var tips = new ToolTip();
+                tip = UiText.Translate(tip);
                 tips.SetToolTip(name, tip);
                 tips.SetToolTip(input, tip);
                 Disposed += (s, e) => tips.Dispose();

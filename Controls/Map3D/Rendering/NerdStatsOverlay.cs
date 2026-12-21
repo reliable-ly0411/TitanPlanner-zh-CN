@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Text;
+using MissionPlanner.Utilities;
 using OpenTK;
 using OpenTK.Graphics.ES20;
 
@@ -211,24 +212,26 @@ namespace MissionPlanner.Controls.Scene3D
         {
             float y = 8;
             if (draw)
-                Text(g, "STATS FOR NERDS", _titleFont, Value, Pad, y);
+                Text(g, UiText.Translate("STATS FOR NERDS"), _titleFont, Value, Pad, y);
 
             y += 23;
 
             // Frame
-            y = Section(g, "FRAME", y, draw);
+            y = Section(g, UiText.Translate("FRAME"), y, draw);
             double fps = frames.CurrentFps();
             if (draw)
             {
                 Row(g, y, "FPS",
                     Part(fps.ToString("0.0"), FpsColor(fps)),
-                    Part("  avg ", Dim), Part(frames.AverageFps().ToString("0"), Value),
-                    Part("  low ", Dim), Part(frames.LowFps().ToString("0"), FpsColor(frames.LowFps())));
-                Row(g, y + RowHeight, "Frame",
+                    Part(UiText.Translate("  avg "), Dim), Part(frames.AverageFps().ToString("0"), Value),
+                    Part(UiText.Translate("  low "), Dim), Part(frames.LowFps().ToString("0"), FpsColor(frames.LowFps())));
+                // "Frame" is an airframe in the shared catalog.
+                Row(g, y + RowHeight, System.Globalization.CultureInfo.CurrentUICulture.Name == "zh-CN"
+                    ? UiText.Translate("Frame time") : "Frame",
                     Part((1000 / Math.Max(0.1, fps)).ToString("0.0") + " ms", Value),
-                    Part("  cpu ", Dim), Part(scene.CpuMs.ToString("0.0"), CpuColor(scene.CpuMs)),
-                    Part("  terrain ", Dim), Part(scene.TerrainMs.ToString("0.0"), CpuColor(scene.TerrainMs * 2)),
-                    Part("  up ", Dim), Part(terrain.UploadMs.ToString("0.0"), CpuColor(terrain.UploadMs * 2)));
+                    Part(UiText.Translate("  cpu "), Dim), Part(scene.CpuMs.ToString("0.0"), CpuColor(scene.CpuMs)),
+                    Part(UiText.Translate("  terrain "), Dim), Part(scene.TerrainMs.ToString("0.0"), CpuColor(scene.TerrainMs * 2)),
+                    Part(UiText.Translate("  up "), Dim), Part(terrain.UploadMs.ToString("0.0"), CpuColor(terrain.UploadMs * 2)));
             }
 
             y += 2 * RowHeight + 4;
@@ -238,70 +241,74 @@ namespace MissionPlanner.Controls.Scene3D
             y += GraphHeight + 17;
 
             // Terrain
-            y = Section(g, "TERRAIN", y, draw);
+            y = Section(g, UiText.Translate("TERRAIN"), y, draw);
             if (draw)
             {
-                Row(g, y, "Tiles",
-                    Part(terrain.Drawn.ToString(), Value), Part(" drawn  ", Dim),
-                    Part(terrain.Resident.ToString(), Value), Part(" on GPU  ", Dim),
-                    Part(terrain.Nodes.ToString(), Value), Part(" known", Dim));
+                Row(g, y, UiText.Translate("Tiles"),
+                    Part(terrain.Drawn.ToString(), Value), Part(UiText.Translate(" drawn  "), Dim),
+                    Part(terrain.Resident.ToString(), Value), Part(UiText.Translate(" on GPU  "), Dim),
+                    Part(terrain.Nodes.ToString(), Value), Part(UiText.Translate(" known"), Dim));
                 ZoomRow(g, y + RowHeight, terrain);
                 MemoryRow(g, y + 2 * RowHeight, terrain);
 
                 int loading = terrain.Queued + terrain.InFlight;
-                Row(g, y + 3 * RowHeight, "Queue", loading == 0
-                    ? new[] { Part("idle", Good), Part("  " + terrain.Workers + " workers", Dim) }
+                Row(g, y + 3 * RowHeight, UiText.Translate("Queue"), loading == 0
+                    ? new[] { Part(UiText.Translate("idle"), Good), Part("  " + terrain.Workers + UiText.Translate(" workers"), Dim) }
                     : new[]
                     {
-                        Part(terrain.Queued.ToString(), Info), Part(" queued  ", Dim),
-                        Part(terrain.InFlight.ToString(), Info), Part(" in flight / " + terrain.Workers, Dim)
+                        Part(terrain.Queued.ToString(), Info), Part(UiText.Translate(" queued  "), Dim),
+                        Part(terrain.InFlight.ToString(), Info), Part(UiText.Translate(" in flight / ") + terrain.Workers, Dim)
                     });
-                Row(g, y + 4 * RowHeight, "Loaded",
+                Row(g, y + 4 * RowHeight, UiText.Translate("Loaded"),
                     Part(terrain.LoadedTotal.ToString(), Value),
                     Part("  " + terrain.LoadedPerSecond.ToString("0.0") + "/s", terrain.LoadedPerSecond > 0 ? Info : Dim),
-                    Part("  fetch ", Dim), Part(terrain.FetchMs.ToString("0") + " ms", Value),
-                    Part("  mesh ", Dim), Part(terrain.BuildMs.ToString("0.0") + " ms", Value));
-                Row(g, y + 5 * RowHeight, "Health",
-                    Part(terrain.Failed.ToString(), terrain.Failed > 0 ? Bad : Good), Part(" failed  ", Dim),
-                    Part(terrain.NoData.ToString(), terrain.NoData > 0 ? Warn : Good), Part(" no data  ", Dim),
-                    Part(terrain.Offline.ToString(), terrain.Offline > 0 ? Warn : Good), Part(" offline", Dim));
-                Row(g, y + 6 * RowHeight, "Elevation", terrain.WaitingForElevation > 0
-                    ? new[] { Part(terrain.WaitingForElevation.ToString(), Warn), Part(" tiles waiting for SRTM", Dim) }
-                    : new[] { Part("SRTM ready", Good) });
+                    Part(UiText.Translate("  fetch "), Dim), Part(terrain.FetchMs.ToString("0") + " ms", Value),
+                    Part(UiText.Translate("  mesh "), Dim), Part(terrain.BuildMs.ToString("0.0") + " ms", Value));
+                Row(g, y + 5 * RowHeight, UiText.Translate("Health"),
+                    Part(terrain.Failed.ToString(), terrain.Failed > 0 ? Bad : Good), Part(UiText.Translate(" failed  "), Dim),
+                    Part(terrain.NoData.ToString(), terrain.NoData > 0 ? Warn : Good), Part(UiText.Translate(" no data  "), Dim),
+                    Part(terrain.Offline.ToString(), terrain.Offline > 0 ? Warn : Good), Part(UiText.Translate(" offline"), Dim));
+                Row(g, y + 6 * RowHeight, UiText.Translate("Elevation"), terrain.WaitingForElevation > 0
+                    ? new[] { Part(terrain.WaitingForElevation.ToString(), Warn), Part(UiText.Translate(" tiles waiting for SRTM"), Dim) }
+                    : new[] { Part(UiText.Translate("SRTM ready"), Good) });
                 if (terrain.Failed > 0 && !string.IsNullOrEmpty(terrain.LastError))
-                    Row(g, y + 7 * RowHeight, "Last error", Part(Truncate(terrain.LastError, 34), Bad));
+                {
+                    var error = terrain.LastError == "empty image" ? UiText.Translate("empty image") : terrain.LastError;
+                    Row(g, y + 7 * RowHeight, UiText.Translate("Last error"), Part(Truncate(error, 34), Bad));
+                }
             }
 
             y += (terrain.Failed > 0 && !string.IsNullOrEmpty(terrain.LastError) ? 8 : 7) * RowHeight + 6;
 
             // View
-            y = Section(g, "VIEW", y, draw);
+            y = Section(g, UiText.Translate("VIEW"), y, draw);
             if (draw)
             {
-                Row(g, y, "Camera", Part(scene.Mode, Accent), Part(scene.Connected ? "  vehicle connected" : "  following 2D map", Dim));
-                Row(g, y + RowHeight, "Look",
-                    Part(scene.Heading.ToString("000") + "°", Value), Part(" hdg  ", Dim),
-                    Part(scene.Pitch.ToString("+0;-0") + "°", Value), Part(" pitch  ", Dim),
-                    Part(scene.FovDegrees.ToString("0") + "°", Value), Part(" fov", Dim));
-                Row(g, y + 2 * RowHeight, "Range",
+                Row(g, y, UiText.Translate("Camera"), Part(UiText.Translate(scene.Mode ?? ""), Accent),
+                    Part(scene.Connected ? UiText.Translate("  vehicle connected") : UiText.Translate("  following 2D map"), Dim));
+                Row(g, y + RowHeight, UiText.Translate("Look"),
+                    Part(scene.Heading.ToString("000") + "°", Value), Part(UiText.Translate(" hdg  "), Dim),
+                    Part(scene.Pitch.ToString("+0;-0") + "°", Value), Part(UiText.Translate(" pitch  "), Dim),
+                    Part(scene.FovDegrees.ToString("0") + "°", Value), Part(UiText.Translate(" fov"), Dim));
+                Row(g, y + 2 * RowHeight, UiText.Translate("Range"),
                     Part((scene.ViewRadius / 1000).ToString("0.0") + " km", Value),
-                    Part("  fog ", Dim), Part((scene.FogStart / 1000).ToString("0") + "-" + (scene.FogEnd / 1000).ToString("0") + " km", Value),
-                    Part("  max z", Dim), Part(scene.MaxZoom.ToString(), Value));
-                Row(g, y + 3 * RowHeight, "Grid",
+                    Part(UiText.Translate("  fog "), Dim), Part((scene.FogStart / 1000).ToString("0") + "-" + (scene.FogEnd / 1000).ToString("0") + " km", Value),
+                    Part(UiText.Translate("  max z"), Dim), Part(scene.MaxZoom.ToString(), Value));
+                Row(g, y + 3 * RowHeight, UiText.Translate("Grid"),
                     Part("UTM " + Math.Abs(scene.UtmZone) + (scene.UtmZone < 0 ? "S" : "N"), Value),
-                    Part("  origin moved ", Dim), Part(scene.OriginMoves + "x", Value));
+                    Part(UiText.Translate("  origin moved "), Dim), Part(scene.OriginMoves + "x", Value));
             }
 
             y += 4 * RowHeight + 6;
 
             // System
-            y = Section(g, "SYSTEM", y, draw);
+            y = Section(g, UiText.Translate("SYSTEM"), y, draw);
             if (draw)
             {
                 Row(g, y, "GPU", Part(Truncate(scene.Renderer, 36), Value));
                 Row(g, y + RowHeight, "OpenGL", Part(Truncate(scene.GLVersion, 36), Dim));
-                Row(g, y + 2 * RowHeight, "Memory",
-                    Part((GC.GetTotalMemory(false) / (1024 * 1024)).ToString("0") + " MB", Value), Part(" managed  GC ", Dim),
+                Row(g, y + 2 * RowHeight, UiText.Translate("Memory"),
+                    Part((GC.GetTotalMemory(false) / (1024 * 1024)).ToString("0") + " MB", Value), Part(UiText.Translate(" managed  GC "), Dim),
                     Part(GC.CollectionCount(0) + "/" + GC.CollectionCount(1) + "/" + GC.CollectionCount(2), Value));
             }
 
@@ -378,10 +385,10 @@ namespace MissionPlanner.Controls.Scene3D
             float lx = Pad;
             lx = LegendSwatch(g, lx, ly, Good, "<16.7 ms");
             lx = LegendSwatch(g, lx, ly, Warn, "<33 ms");
-            lx = LegendSwatch(g, lx, ly, Bad, "slower");
+            lx = LegendSwatch(g, lx, ly, Bad, UiText.Translate("slower"));
             using (var pen = new Pen(Info, 1.5f))
                 g.DrawLine(pen, lx, ly + 6, lx + 10, ly + 6);
-            Text(g, "cpu", _smallFont, Dim, lx + 13, ly);
+            Text(g, UiText.Translate("cpu"), _smallFont, Dim, lx + 13, ly);
             string scale = "0-" + GraphMaxMs.ToString("0") + " ms";
             Text(g, scale, _smallFont, Dim, PanelWidth - Pad - Width(g, scale, _smallFont), ly);
         }
@@ -397,7 +404,7 @@ namespace MissionPlanner.Controls.Scene3D
         /// <summary>Drawn tiles per zoom level as a tiny histogram, coarse (blue) to fine (green).</summary>
         void ZoomRow(Graphics g, float y, TerrainStats terrain)
         {
-            Text(g, "Zooms", _rowFont, Label, Pad, y);
+            Text(g, UiText.Translate("Zooms"), _rowFont, Label, Pad, y);
             const int first = TerrainQuadtree.RootZoom, last = TerrainStats.ZoomLevels - 1;
             int max = 1;
             for (int z = first; z <= last; z++)
@@ -420,7 +427,7 @@ namespace MissionPlanner.Controls.Scene3D
 
         void MemoryRow(Graphics g, float y, TerrainStats terrain)
         {
-            Text(g, "GPU mem", _rowFont, Label, Pad, y);
+            Text(g, UiText.Translate("GPU mem"), _rowFont, Label, Pad, y);
             double fraction = terrain.GpuBudgetBytes > 0 ? (double)terrain.GpuBytes / terrain.GpuBudgetBytes : 0;
             var color = fraction < 0.6 ? Good : fraction < 0.85 ? Warn : Bad;
             const float barWidth = 108;

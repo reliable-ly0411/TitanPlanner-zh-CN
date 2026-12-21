@@ -161,7 +161,7 @@ namespace MissionPlanner.Utilities
 
             string output = "";
 
-            if (DialogResult.OK != InputBox.Show("POI", "POI Name:", ref output))
+            if (DialogResult.OK != InputBox.Show(UiText.Translate("POI"), UiText.Translate("POI Name:"), ref output))
                 return;
 
             POIAdd(Point, output);
@@ -191,7 +191,7 @@ namespace MissionPlanner.Utilities
 
             string output = "";
 
-            if (DialogResult.OK != InputBox.Show("POI", "POI Name:", ref output))
+            if (DialogResult.OK != InputBox.Show(UiText.Translate("POI"), UiText.Translate("POI Name:"), ref output))
                 return;
 
             for (int a = 0; a < POI.POIs.Count; a++)
@@ -227,7 +227,7 @@ namespace MissionPlanner.Utilities
         {
             using (SaveFileDialog sfd = new SaveFileDialog())
             {
-                sfd.Filter = "Poi File|*.txt";
+                sfd.Filter = UiText.Translate("Poi File") + "|*.txt";
 
                 if (sfd.ShowDialog() == DialogResult.OK)
                 {
@@ -255,7 +255,7 @@ namespace MissionPlanner.Utilities
         {
             using (OpenFileDialog sfd = new OpenFileDialog())
             {
-                sfd.Filter = "Poi File|*.txt";
+                sfd.Filter = UiText.Translate("Poi File") + "|*.txt";
 
                 if (sfd.ShowDialog() == DialogResult.OK)
                 {

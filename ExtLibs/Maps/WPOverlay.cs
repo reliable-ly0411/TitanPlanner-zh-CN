@@ -412,7 +412,7 @@ namespace MissionPlanner.ArduPilot
                     if (alt.HasValue)
                     {
                         m.ToolTipMode = MarkerTooltipMode.OnMouseOver;
-                        m.ToolTipText = "Alt: " + alt.Value.ToString("0");
+                        m.ToolTipText = UiText.Translate("Alt: ") + alt.Value.ToString("0");
                     }
                     m.Tag = tag;
                 }
@@ -427,7 +427,7 @@ namespace MissionPlanner.ArduPilot
                     if (alt.HasValue)
                     {
                         m.ToolTipMode = MarkerTooltipMode.OnMouseOver;
-                        m.ToolTipText = "Alt: " + alt.Value.ToString("0");
+                        m.ToolTipText = UiText.Translate("Alt: ") + alt.Value.ToString("0");
                     }
                     m.Tag = tag;
                 }

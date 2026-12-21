@@ -478,7 +478,7 @@ namespace MissionPlanner.GCSViews
             map3DHost = new Panel { Dock = DockStyle.Fill, Visible = false, Name = "map3DHost" };
             tab3DMap = new TabPage
             {
-                Name = "tab3DMap", Text = "3D Map", ToolTipText = "The vehicle, its mission and the terrain in 3D"
+                Name = "tab3DMap", Text = UiText.Translate("3D Map"), ToolTipText = UiText.Translate("The vehicle, its mission and the terrain in 3D")
             };
             tab3DMap.Controls.Add(map3DHost);
         }
@@ -1050,9 +1050,11 @@ namespace MissionPlanner.GCSViews
                 ZoomTo = ZoomMapTo,
                 Following = () => _follow,
                 // the position in the bottom-left corner: a click changes its coordinates, a right-click copies it
-                Readout = () => Map2DSettings.ShowPosition ? PositionReadout() : default((string, string, string)),
-                ReadoutToolTip = "The vehicle's position and its height above home.\n" +
-                                 "Click for GEO, UTM or MGRS; right-click to copy it."
+                Readout = () => Map2DSettings.ShowPosition ? PositionReadout(display: true) : default((string, string, string)),
+                ReadoutToolTip = MapGpsPresentation.Enhanced
+                    ? "飞行器位置及相对返航点的高度。\n单击切换 GEO、UTM 或 MGRS 坐标格式，右键单击可复制。"
+                    : "The vehicle's position and its height above home.\n" +
+                      "Click for GEO, UTM or MGRS; right-click to copy it."
             };
             _mapOverlay.SettingsClicked += (s, e) => ShowMap2DSettings();
             _mapOverlay.FollowClicked += (s, e) => SetFollow(!_follow, true);
@@ -3077,15 +3079,18 @@ namespace MissionPlanner.GCSViews
 
         // the position in the map's bottom-left corner (DataMapOverlay): the coordinate system, the position in it, the
         // height
-        private (string Tag, string Text, string Note) PositionReadout()
+        private (string Tag, string Text, string Note) PositionReadout(bool display = false)
         {
             var system = Map2DSettings.CoordinateSystem;
+            // Only the overlay uses localized labels. Keep the format key and copied line canonical.
+            bool enhanced = display && MapGpsPresentation.Enhanced;
+            var label = enhanced ? MapGpsPresentation.CoordinateLabel(system) : system;
             var at = VehiclePosition();
             if (at == null)
-                return (system, null, "No position");
+                return (label, null, enhanced ? "暂无位置" : "No position");
 
-            return (system, Coords.Text(at.Lat, at.Lng, system) ?? "-",
-                "Alt " + at.Alt.ToString("0.0", CultureInfo.CurrentCulture) + " " + CurrentState.AltUnit);
+            return (label, Coords.Text(at.Lat, at.Lng, system) ?? "-",
+                (enhanced ? "高度 " : "Alt ") + at.Alt.ToString("0.0", CultureInfo.CurrentCulture) + " " + CurrentState.AltUnit);
         }
 
         // the readout's coordinates, in its coordinate system (GEO as "lat, lng"), or null before a fix
@@ -3123,8 +3128,10 @@ namespace MissionPlanner.GCSViews
             {
                 // no image margin, which is drawn in the system's light color
                 _positionMenu = new ContextMenuStrip {ShowImageMargin = false};
-                _copyLocation = new ToolStripMenuItem("Copy Location", null, (s, e) => CopyText(LocationText()));
-                _copyAll = new ToolStripMenuItem("Copy All", null, (s, e) => CopyText(ReadoutText()));
+                _copyLocation = new ToolStripMenuItem(MapGpsPresentation.Enhanced ? "复制坐标" : "Copy Location",
+                    null, (s, e) => CopyText(LocationText()));
+                _copyAll = new ToolStripMenuItem(MapGpsPresentation.Enhanced ? "复制全部" : "Copy All",
+                    null, (s, e) => CopyText(ReadoutText()));
                 _positionMenu.Items.Add(_copyLocation);
                 _positionMenu.Items.Add(_copyAll);
                 ThemeManager.ApplyThemeTo(_positionMenu);
@@ -4138,7 +4145,7 @@ namespace MissionPlanner.GCSViews
 
             hud1.doResize();
 
-            prop = new Propagation(gMapControl1);
+            prop = new Propagation(gMapControl1, () => MapOverlayArea().Width);
 
             // Set up panel collapsed states (but don't apply ratios yet)
             UpdateSplitContainerLayout();
@@ -5780,8 +5787,8 @@ namespace MissionPlanner.GCSViews
                                 marker.Position = new PointLatLngAlt(item.lat / 1e7, item.lon / 1e7, 0);
                                 marker.heading = item.heading / 100.0f;
                                 marker.ToolTipText = "MMSI: " + item.MMSI + "\n" +
-                                                     "Speed: " + (item.velocity / 100).ToString("0 m/s") + "\n" +
-                                                     "TurnRate: " + (item.turn_rate / 100).ToString("0");
+                                                     UiText.Translate("Speed: ") + (item.velocity / 100).ToString("0 m/s") + "\n" +
+                                                     UiText.Translate("TurnRate: ") + (item.turn_rate / 100).ToString("0");
                                 marker.ToolTipMode = MarkerTooltipMode.OnMouseOver;
                                 marker.Tag = item;
                             });
@@ -5849,14 +5856,14 @@ namespace MissionPlanner.GCSViews
                                     typeCategory += pllau.GetCategoryFriendlyString();
 
                                     adsbplane.ToolTipText = "ICAO: " + pllau.Tag + "\n" +
-                                                            "Callsign: " + pllau.CallSign + "\n" +
-                                                            "Type/Category: " + typeCategory + "\n" +
-                                                            "Squawk: " + pllau.Squawk.ToString() + "\n" +
-                                                            "Alt: " + (pllau.Alt * CurrentState.multiplieralt).ToString("0") + " " + CurrentState.AltUnit + "\n" +
-                                                            "Speed: " + (pllau.Speed / 100 /* cm to m */ * CurrentState.multiplierspeed).ToString("0") + " " + CurrentState.SpeedUnit + "\n" +
-                                                            "VSpeed: " + (pllau.VerticalSpeed / 100 /* cm to m */ * CurrentState.multiplierspeed).ToString("F1") + " " + CurrentState.SpeedUnit + "\n" +
-                                                            "Heading: " + pllau.Heading.ToString("0") + "°" +
-                                                            (pllau.IsOnGround ? " (On Ground)" : "") + "\n";
+                                                            UiText.Translate("Callsign: ") + pllau.CallSign + "\n" +
+                                                            UiText.Translate("Type/Category: ") + typeCategory + "\n" +
+                                                            UiText.Translate("Squawk: ") + pllau.Squawk.ToString() + "\n" +
+                                                            UiText.Translate("Alt: ") + (pllau.Alt * CurrentState.multiplieralt).ToString("0") + " " + CurrentState.AltUnit + "\n" +
+                                                            UiText.Translate("Speed: ") + (pllau.Speed / 100 /* cm to m */ * CurrentState.multiplierspeed).ToString("0") + " " + CurrentState.SpeedUnit + "\n" +
+                                                            UiText.Translate("VSpeed: ") + (pllau.VerticalSpeed / 100 /* cm to m */ * CurrentState.multiplierspeed).ToString("F1") + " " + CurrentState.SpeedUnit + "\n" +
+                                                            UiText.Translate("Heading: ") + pllau.Heading.ToString("0") + "°" +
+                                                            (pllau.IsOnGround ? UiText.Translate(" (On Ground)") : "") + "\n";
                                     // Add distance and altitude delta
                                     if (MainV2.comPort.MAV.cs.Location.Lat != 0 && MainV2.comPort.MAV.cs.Location.Lng != 0)
                                     {
@@ -5866,15 +5873,15 @@ namespace MissionPlanner.GCSViews
                                             distanceStr = (distanceM / 1000).ToString("0.#") + " km";
                                         else
                                             distanceStr = (distanceM * CurrentState.multiplierdist).ToString("0") + " " + CurrentState.DistanceUnit;
-                                        adsbplane.ToolTipText += "\n" + "Distance: " + distanceStr;
+                                        adsbplane.ToolTipText += "\n" + UiText.Translate("Distance: ") + distanceStr;
                                         // Altitude delta (ADSB plane alt - my alt), positive means ADSB plane is above
                                         double altDelta = (pllau.Alt - MainV2.comPort.MAV.cs.alt) * CurrentState.multiplieralt;
                                         string altDeltaStr = (altDelta >= 0 ? "+" : "") + altDelta.ToString("0");
-                                        adsbplane.ToolTipText += "\n" + "Alt Delta: " + altDeltaStr + " " + CurrentState.AltUnit;
+                                        adsbplane.ToolTipText += "\n" + UiText.Translate("Alt Delta: ") + altDeltaStr + " " + CurrentState.AltUnit;
                                     }
                                     // Add collision threat level
                                     if (pllau.ThreatLevel != MAVLink.MAV_COLLISION_THREAT_LEVEL.NONE)
-                                        adsbplane.ToolTipText += "\n" + "Collision risk: " + (pllau.ThreatLevel == MAVLink.MAV_COLLISION_THREAT_LEVEL.LOW ? "Warning" : "Danger");
+                                        adsbplane.ToolTipText += "\n" + UiText.Translate("Collision risk: ") + (pllau.ThreatLevel == MAVLink.MAV_COLLISION_THREAT_LEVEL.LOW ? UiText.Translate("Warning") : UiText.Translate("Danger"));
                                     adsbplane.ToolTipMode = MarkerTooltipMode.OnMouseOver;
                                     // Carried forward between feed updates so the plane moves smoothly.
                                     adsbplane.Position = pllau.Predict(DateTime.Now);
@@ -6134,6 +6141,15 @@ namespace MissionPlanner.GCSViews
             }
 
             _mapOverlay?.Draw(e.Graphics);
+        }
+
+        // The overlay owns the zoom strip. A visible designer slider also limits the scale's width.
+        private Size MapOverlayArea()
+        {
+            int right = gMapControl1.Width - (_mapOverlay == null ? 0 : DataMapOverlay.ZoomSpace);
+            if (TRK_zoom.Visible && TRK_zoom.Parent != null)
+                right = Math.Min(right, gMapControl1.PointToClient(TRK_zoom.Parent.PointToScreen(TRK_zoom.Location)).X);
+            return new Size(Math.Max(0, right), gMapControl1.Height);
         }
 
         // zooms the map (animated) from the map's zoom, keeping the hidden zoom slider and box at the level it's heading to

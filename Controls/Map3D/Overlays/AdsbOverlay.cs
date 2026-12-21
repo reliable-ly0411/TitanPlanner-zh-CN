@@ -212,7 +212,7 @@ namespace MissionPlanner.Controls.Scene3D
             var plane = hit.Plane;
             var sb = new StringBuilder();
             sb.AppendLine("ICAO: " + plane.Tag);
-            sb.AppendLine("Callsign: " + plane.CallSign);
+            sb.AppendLine(UiText.Translate("Callsign: ") + plane.CallSign);
 
             string category = "";
             try
@@ -226,22 +226,23 @@ namespace MissionPlanner.Controls.Scene3D
             }
 
             category += plane.GetCategoryFriendlyString();
-            sb.AppendLine("Type\\Category: " + category);
-            sb.AppendLine("Squawk: " + plane.Squawk);
-            sb.AppendLine("Altitude: " + (plane.Alt * CurrentState.multiplieralt).ToString("0") + " " + CurrentState.AltUnit);
-            sb.AppendLine("Speed: " + (plane.Speed / 100.0 * CurrentState.multiplierspeed).ToString("0") + " " + CurrentState.SpeedUnit);
-            sb.AppendLine("Heading: " + plane.Heading.ToString("0") + "°");
+            sb.AppendLine(UiText.Translate("Type\\Category: ") + category);
+            sb.AppendLine(UiText.Translate("Squawk: ") + plane.Squawk);
+            sb.AppendLine(UiText.Translate("Altitude: ") + (plane.Alt * CurrentState.multiplieralt).ToString("0") + " " + CurrentState.AltUnit);
+            sb.AppendLine(UiText.Translate("Speed: ") + (plane.Speed / 100.0 * CurrentState.multiplierspeed).ToString("0") + " " + CurrentState.SpeedUnit);
+            sb.AppendLine(UiText.Translate("Heading: ") + plane.Heading.ToString("0") + "°");
 
-            sb.AppendLine("Distance: " + (hit.DistanceToOwn > 1000
+            sb.AppendLine(UiText.Translate("Distance: ") + (hit.DistanceToOwn > 1000
                 ? (hit.DistanceToOwn / 1000).ToString("0.#") + " km"
                 : (hit.DistanceToOwn * CurrentState.multiplierdist).ToString("0") + " " + CurrentState.DistanceUnit));
 
             double ownAlt = MainV2.comPort?.MAV?.cs?.alt ?? 0;
             double altDelta = (plane.Alt - ownAlt) * CurrentState.multiplieralt;
-            sb.AppendLine("Alt Delta: " + (altDelta >= 0 ? "+" : "") + altDelta.ToString("0") + " " + CurrentState.AltUnit);
+            var deltaText = (altDelta >= 0 ? "+" : "") + altDelta.ToString("0") + " " + CurrentState.AltUnit;
+            sb.AppendLine(UiText.Format($"Alt Delta: {deltaText}"));
 
             if (plane.ThreatLevel != MAVLink.MAV_COLLISION_THREAT_LEVEL.NONE)
-                sb.AppendLine("Collision risk: " + (plane.ThreatLevel == MAVLink.MAV_COLLISION_THREAT_LEVEL.LOW ? "Warning" : "Danger"));
+                sb.AppendLine(UiText.Translate("Collision risk: ") + (plane.ThreatLevel == MAVLink.MAV_COLLISION_THREAT_LEVEL.LOW ? UiText.Translate("Warning") : UiText.Translate("Danger")));
 
             return sb.ToString().TrimEnd();
         }
