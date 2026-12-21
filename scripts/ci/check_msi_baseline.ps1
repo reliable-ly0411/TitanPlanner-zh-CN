@@ -15,13 +15,15 @@ $expected = $matchesByHash[0].Value
 function Read-InstallerRows([string]$Query, [scriptblock]$ProcessRow) {
     $view = $database.OpenView($Query)
     try {
-        $view.Execute()
+        # Windows PowerShell 5.1 can emit a null for each COM lifecycle call.
+        # Keep only callback output without filtering any fetched record.
+        [void]$view.Execute()
         while ($record = $view.Fetch()) {
             try { & $ProcessRow $record }
             finally { [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($record) }
         }
     } finally {
-        $view.Close()
+        [void]$view.Close()
         [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($view)
     }
 }
