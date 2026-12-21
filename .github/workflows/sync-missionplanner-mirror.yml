@@ -12,13 +12,19 @@ jobs:
   mirror:
     if: github.repository == 'reliable-ly0411/TitanPlanner-zh-CN' && github.ref == 'refs/heads/zh-CN'
     runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    environment: upstream-mirrors
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.workflow_sha }}
+          persist-credentials: false
           sparse-checkout: scripts/ci/mirror_upstreams.py
           sparse-checkout-cone-mode: false
       - name: Refresh missionmain without merging or force pushing
-        run: python3 scripts/ci/mirror_upstreams.py missionmain
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM_MIRROR_DEPLOY_KEY: ${{ secrets.UPSTREAM_MIRROR_DEPLOY_KEY }}
+        run: python3 scripts/ci/mirror_upstreams.py missionmain --github

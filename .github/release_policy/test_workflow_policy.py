@@ -69,24 +69,36 @@ class WorkflowPolicyTests(unittest.TestCase):
     def test_titan_and_mission_reference_mirror_are_independent(self):
         if not CONFIG['upstream'].startswith('Titan-'):
             return
-        titan = workflow('sync-upstream.yml')
-        mission = workflow('sync-missionplanner-mirror.yml')
-        self.assertEqual(titan.count('run: python3 scripts/ci/mirror_upstreams.py'), 1)
-        self.assertIn('run: python3 scripts/ci/mirror_upstreams.py Titanmain\n', titan)
-        self.assertNotIn('missionmain', titan)
-        self.assertNotIn('sync-missionplanner-mirror.yml', titan)
-        self.assertIn('group: release-policy-development', titan)
-        self.assertIn('group: missionplanner-reference-mirror', mission)
-        self.assertIn('run: python3 scripts/ci/mirror_upstreams.py missionmain\n', mission)
-        self.assertIn('    permissions:\n      contents: write\n', mission)
-        self.assertIn("github.ref == 'refs/heads/zh-CN'", mission)
-        self.assertIn("github.repository == 'reliable-ly0411/TitanPlanner-zh-CN'", mission)
-        self.assertIn('schedule:', events('sync-missionplanner-mirror.yml'))
-        self.assertIn('workflow_dispatch:', events('sync-missionplanner-mirror.yml'))
-        for forbidden in ('needs:', 'continue-on-error:', 'release-build.yml', 'gh release',
-                          'workflow_run:', 'workflow_call:', 'push:', 'pull_request:',
-                          'release:', 'secrets.', 'pull-requests: write', 'Titanmain'):
-            self.assertNotIn(forbidden, mission)
+        source = workflow('sync-upstream.yml')
+        self.assertIn("inputs.action == 'refresh-reference'", source)
+        self.assertIn('uses: ./.github/workflows/sync-titanplanner-mirror.yml', source)
+        self.assertIn("|| 'release-policy-development'", source)
+        self.assertNotIn('mirror_upstreams.py', source)
+        self.assertNotIn('missionmain', source)
+        self.assertNotIn('sync-missionplanner-mirror.yml', source)
+        for project, branch, other, minute in (
+                ('titanplanner', 'Titanmain', 'missionmain', 7),
+                ('missionplanner', 'missionmain', 'Titanmain', 37)):
+            name = 'sync-' + project + '-mirror.yml'
+            text = workflow(name)
+            with self.subTest(branch=branch):
+                self.assertIn("cron: '%d 3 * * *'" % minute, events(name))
+                self.assertIn('workflow_dispatch:', events(name))
+                self.assertIn('group: ' + project + '-reference-mirror', text)
+                self.assertIn("github.ref == 'refs/heads/zh-CN'", text)
+                self.assertIn("github.repository == 'reliable-ly0411/TitanPlanner-zh-CN'", text)
+                self.assertIn('    permissions:\n      contents: write\n', text)
+                self.assertIn('persist-credentials: false', text)
+                self.assertIn('    environment: upstream-mirrors\n', text)
+                self.assertEqual(re.findall(r'secrets\.(\w+)', text), ['UPSTREAM_MIRROR_DEPLOY_KEY'])
+                self.assertIn('ref: ${{ github.workflow_sha }}', text)
+                self.assertEqual(text.count('run:'), 1)
+                self.assertIn(f'run: python3 scripts/ci/mirror_upstreams.py {branch} --github\n', text)
+                for forbidden in ('needs:', 'continue-on-error:', 'release-build.yml', 'gh release',
+                                  'workflow_run:', 'push:', 'pull_request:', 'release:',
+                                  'pull-requests: write', 'zh-CN-dev', 'sync-upstream.yml', other):
+                    self.assertNotIn(forbidden, text)
+        self.assertNotIn('workflow_call:', events('sync-missionplanner-mirror.yml'))
 
     def test_exact_manual_promote_does_not_build(self):
         name='promote-release.yml' if CONFIG['upstream'].startswith('Titan-') else 'release.yml'
@@ -102,6 +114,13 @@ class WorkflowPolicyTests(unittest.TestCase):
         text=workflow('verify-release-candidate.yml')
         self.assertIn('evidence.py verify',text)
         self.assertIn('exit 1',text)
+    def test_external_actions_are_pinned(self):
+        for path in (ROOT / '.github/workflows').glob('*.y*ml'):
+            for action in re.findall(r'^[ -]*uses:\s*([^\s#]+)', path.read_text(), re.M):
+                with self.subTest(path=path.name, action=action):
+                    if not action.startswith('./'):
+                        self.assertRegex(action, r'@[a-f0-9]{40}$')
+
     def test_ordinary_checks_are_lightweight(self):
         name='policy-checks.yml' if CONFIG['upstream'].startswith('Titan-') else 'release-checks.yml'
         text=workflow(name)
@@ -112,8 +131,24 @@ class WorkflowPolicyTests(unittest.TestCase):
     def test_titan_source_checks_use_candidate_not_base(self):
         if not CONFIG['upstream'].startswith('Titan-'):return
         text=workflow('sync-upstream.yml')
-        self.assertIn('git checkout --detach "$SOURCE_SHA"',text)
-        self.assertIn('scripts/localization/verify_zh_hans.py',text)
+        prepare, rest = text.split('\n  validate-source:\n')
+        validate, rest = rest.split('\n  advance-source:\n')
+        advance = rest.split('\n  sync:\n')[0]
+        self.assertIn('permissions:\n      contents: read\n', validate)
+        self.assertIn('ref: ${{ needs.source.outputs.sha }}', validate)
+        self.assertIn('persist-credentials: false', validate)
+        for forbidden in ('write', 'GH_TOKEN', 'secrets.', 'github.token', 'outputs:\n'):
+            self.assertNotIn(forbidden, validate)
+        for check in ('scripts/localization/verify_zh_hans.py', 'unittest discover'):
+            self.assertIn(check, validate)
+            self.assertNotIn(check, prepare + advance)
+        self.assertIn('needs: [source, validate-source]', advance)
+        self.assertIn('BASE_SHA: ${{ needs.source.outputs.base }}', advance)
+        self.assertIn('SOURCE_SHA: ${{ needs.source.outputs.sha }}', advance)
+        self.assertNotIn('needs.validate-source.outputs', advance)
+        for writer in (prepare, advance):
+            self.assertIn('ref: ${{ github.workflow_sha }}', writer)
+            self.assertEqual(writer.count('uses: actions/checkout@'), writer.count('persist-credentials: false'))
         native=workflow('main.yml')
         for required in ['test_windows.ps1','check_audit.py','test_msi.py','-Configuration Debug','receipt.py']:
             self.assertIn(required,native)
