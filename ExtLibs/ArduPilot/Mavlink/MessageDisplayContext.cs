@@ -26,7 +26,75 @@ namespace MissionPlanner
             internal bool SawOtherPx4Vehicle;
             internal bool Px4VehicleConflict;
             internal readonly ConditionalWeakTable<string, Row> Rows = new ConditionalWeakTable<string, Row>();
-            internal readonly ConditionalWeakTable<string, Row> ReviewedRows = new ConditionalWeakTable<string, Row>();
+            internal readonly DisplayRows ListRows = new DisplayRows();
+        }
+
+        // Scoped to one source list in one generation. The same string object may be
+        // reused at different times or severities. Equal text is not evidence of origin.
+        internal readonly struct DisplayKey : IEquatable<DisplayKey>
+        {
+            private readonly DateTime time;
+            private readonly string message;
+            private readonly byte severity;
+
+            internal DisplayKey((DateTime time, string message, byte severity) row)
+            {
+                time = row.time;
+                message = row.message;
+                severity = row.severity;
+            }
+
+            public bool Equals(DisplayKey other) => time == other.time && severity == other.severity &&
+                ReferenceEquals(message, other.message);
+            public override bool Equals(object obj) => obj is DisplayKey other && Equals(other);
+            public override int GetHashCode() => unchecked((time.GetHashCode() * 397 ^
+                RuntimeHelpers.GetHashCode(message)) * 397 ^ severity);
+        }
+
+        private sealed class DisplayRow
+        {
+            internal bool Marked;
+            internal Func<string> Translation;
+            internal Func<string> Reviewed;
+        }
+
+        // A row can have both a protocol-checked annotation and a reviewed fallback.
+        // A second registration of the same kind cannot distinguish the two rows.
+        private sealed class DisplayRows
+        {
+            private const int Capacity = 1000; // same retention window as the message list
+            private readonly Dictionary<DisplayKey, DisplayRow> rows = new Dictionary<DisplayKey, DisplayRow>();
+            private readonly Queue<DisplayKey> order = new Queue<DisplayKey>();
+
+            internal void Remember((DateTime time, string message, byte severity) row,
+                Func<string> translation, bool reviewed)
+            {
+                var key = new DisplayKey(row);
+                if (!rows.TryGetValue(key, out var entry))
+                {
+                    if (order.Count == Capacity)
+                        rows.Remove(order.Dequeue());
+                    order.Enqueue(key);
+                    entry = new DisplayRow();
+                    rows.Add(key, entry);
+                }
+                if (entry == null) return;
+                if (reviewed ? entry.Reviewed != null : entry.Marked)
+                {
+                    rows[key] = null; // ambiguous, including any fallback
+                    return;
+                }
+                if (reviewed)
+                    entry.Reviewed = translation;
+                else
+                {
+                    entry.Marked = true;
+                    entry.Translation = translation;
+                }
+            }
+
+            internal DisplayRow Find((DateTime time, string message, byte severity) row)
+                => rows.TryGetValue(new DisplayKey(row), out var entry) ? entry : null;
         }
         private sealed class Row
         {
@@ -650,6 +718,9 @@ namespace MissionPlanner
         private static void RememberRow(State s, (DateTime time, string message, byte severity) row,
             Func<string> listTranslation = null)
         {
+            // Only the message list uses the composite key. Keep the original single-use
+            // token check for non-list consumers.
+            s.ListRows.Remember(row, listTranslation, reviewed: false);
             if (s.Rows.TryGetValue(row.message, out var existing))
             {
                 existing.Time = DateTime.MinValue; // unexpectedly reused token
@@ -671,9 +742,7 @@ namespace MissionPlanner
         {
             lock (list)
             {
-                var reviewed = states.GetValue(list, _ => new State()).ReviewedRows;
-                reviewed.Remove(row.message);
-                reviewed.Add(row.message, new Row { Time = row.time, Severity = row.severity, Translation = translation });
+                states.GetValue(list, _ => new State()).ListRows.Remember(row, translation, reviewed: true);
             }
         }
 
@@ -682,12 +751,8 @@ namespace MissionPlanner
         {
             lock (list)
             {
-                if (row.message == null || !states.TryGetValue(list, out var state) ||
-                    !state.ReviewedRows.TryGetValue(row.message, out var reviewed) ||
-                    reviewed.Time != row.time || reviewed.Severity != row.severity)
-                    return null;
-
-                return reviewed.Translation();
+                if (row.message == null || !states.TryGetValue(list, out var state)) return null;
+                return state.ListRows.Find(row)?.Reviewed?.Invoke();
             }
         }
 
@@ -715,22 +780,28 @@ namespace MissionPlanner
 
         internal string ListSuffix(List<(DateTime time, string message, byte severity)> list,
             (DateTime time, string message, byte severity) row)
-            => GetSuffix(list, row, includePx4EstimatorNotices: true, includeListTranslation: true);
+            => GetSuffix(list, row, includePx4EstimatorNotices: true, forList: true);
 
         private string GetSuffix(List<(DateTime time, string message, byte severity)> list,
             (DateTime time, string message, byte severity) row, bool includePx4EstimatorNotices,
-            bool includeListTranslation = false)
+            bool includeListTranslation = false, bool forList = false)
         {
             lock (list)
             {
-                State s;
-                Row proof;
-                if (row.message == null || !states.TryGetValue(list, out s) || s.Conflict ||
-                    !s.Rows.TryGetValue(row.message, out proof) || proof.Time != row.time ||
-                    proof.Severity != row.severity) return null;
-
-                if (includeListTranslation && proof.Translation != null)
-                    return proof.Translation();
+                if (row.message == null || !states.TryGetValue(list, out var s) || s.Conflict) return null;
+                if (forList)
+                {
+                    var entry = s.ListRows.Find(row);
+                    if (entry == null || !entry.Marked) return null;
+                    if (entry.Translation != null) return entry.Translation();
+                }
+                else
+                {
+                    if (!s.Rows.TryGetValue(row.message, out var proof) || proof.Time != row.time ||
+                        proof.Severity != row.severity) return null;
+                    if (includeListTranslation && proof.Translation != null)
+                        return proof.Translation();
+                }
 
                 if (s.ReviewedArduPilotOnly) return null;
 

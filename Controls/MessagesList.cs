@@ -5,6 +5,7 @@ using System.Linq;
 using System.Windows.Forms;
 using MissionPlanner.Utilities;
 using static MAVLink;
+using DisplayKey = MissionPlanner.MessageDisplayContext.DisplayKey;
 
 namespace MissionPlanner.Controls
 {
@@ -15,6 +16,9 @@ namespace MissionPlanner.Controls
         private ContextMenuStrip contextMenu;
         private readonly ToolTip messageTooltip = new ToolTip();
         private List<(DateTime time, string message, byte severity)> messages = new List<(DateTime, string, byte)>();
+        private static string MessageReferenceHint =>
+            UiText.Translate("If the firmware version or message source cannot be verified, the list keeps the original English text.") + "\r\n" +
+            UiText.Translate("Offline templates are for reference only and have not been matched to the current device.");
         private const int SingleLineHeight = 26;
         private const int RowPadding = 4;
         private const int MessageTextLeft = 130;
@@ -32,8 +36,9 @@ namespace MissionPlanner.Controls
         private List<(DateTime time, string message, byte severity)> sourceIdentity;
         internal Func<List<(DateTime time, string message, byte severity)>,
             (DateTime time, string message, byte severity), string> DisplaySuffix;
-        private int sourceCount = -1;
-        private (DateTime time, string message, byte severity) sourceNewest;
+        private List<(DateTime time, string message, byte severity)> sourceSnapshot;
+        private readonly HashSet<DisplayKey> seenRows = new HashSet<DisplayKey>();
+        private readonly HashSet<DisplayKey> ambiguousRows = new HashSet<DisplayKey>();
 
         /// <summary>The newest message when the list was cleared; only messages after it are shown.</summary>
         private (DateTime time, string message, byte severity)? clearedThrough;
@@ -82,7 +87,11 @@ namespace MissionPlanner.Controls
             this.contextMenu.Items.Add(new ToolStripSeparator());
             this.contextMenu.Items.Add(clearItem);
             if (System.Globalization.CultureInfo.CurrentUICulture.Name == "zh-CN")
-                contextMenu.Items.Add("查询离线消息译文…", null, (s, e) => ShowMessageReference());
+            {
+                var reference = contextMenu.Items.Add(UiText.Translate("Look up offline message translations…"),
+                    null, (s, e) => ShowMessageReference());
+                reference.ToolTipText = MessageReferenceHint;
+            }
 
             // scrollBar - add first so it docks on right
             this.scrollBar.Dock = DockStyle.Right;
@@ -195,7 +204,8 @@ namespace MissionPlanner.Controls
             => $"[{msg.time:HH:mm:ss}] [{GetSeverityText(msg.severity)}] {msg.message}";
 
         private string DisplayTranslation((DateTime time, string message, byte severity) row)
-            => sourceIdentity == null ? null : DisplaySuffix?.Invoke(sourceIdentity, row);
+            => sourceIdentity == null || ambiguousRows.Contains(new DisplayKey(row))
+                ? null : DisplaySuffix?.Invoke(sourceIdentity, row);
 
         private (string firstLine, string secondLine) RowDisplayText(
             (DateTime time, string message, byte severity) row, Graphics graphics, float availableWidth)
@@ -256,13 +266,22 @@ namespace MissionPlanner.Controls
         {
             // A manual lookup has no receiver, cannot prove a firmware identity and never queues speech.
             using (var data = typeof(MessagesList).Assembly.GetManifestResourceStream("MissionPlanner.MessageReference.xml"))
-            using (var dialog = new Form { Text = "离线消息译文", Width = 820, Height = 600,
+            using (var dialog = new Form { Text = UiText.Translate("Offline message translations"),
+                Width = 820, Height = 600,
                 StartPosition = FormStartPosition.CenterParent, MinimizeBox = false })
             {
                 var entries = System.Xml.Linq.XElement.Load(data).Elements("message").ToArray();
-                var hint = new Label { Dock = DockStyle.Top, AutoSize = true,
-                    Text = "搜索固件、英文原句或中文译文。此处是源码模板，未与当前设备匹配。" };
-                var search = new TextBox { Dock = DockStyle.Top, AccessibleName = "搜索离线消息", TabIndex = 0 };
+                var hint = new Label { Dock = DockStyle.Top,
+                    Text = UiText.Translate("Search by firmware, original English text, or Chinese translation.") +
+                        "\r\n" + MessageReferenceHint };
+                void FitHint()
+                {
+                    hint.Height = hint.GetPreferredSize(new Size(Math.Max(1, dialog.ClientSize.Width), 0)).Height;
+                }
+                dialog.ClientSizeChanged += (s, e) => FitHint();
+                hint.FontChanged += (s, e) => FitHint();
+                var search = new TextBox { Dock = DockStyle.Top,
+                    AccessibleName = UiText.Translate("Search offline messages"), TabIndex = 0 };
                 var results = new ListBox { Dock = DockStyle.Fill, HorizontalScrollbar = true, TabIndex = 1,
                     DisplayMember = "Title" };
                 var detail = new RichTextBox { Dock = DockStyle.Bottom, Height = 195, TabIndex = 2,
@@ -279,7 +298,8 @@ namespace MissionPlanner.Controls
                     var term = search.Text.Trim();
                     filtered = items.Where(x => x.Detail.IndexOf(term, StringComparison.OrdinalIgnoreCase) >= 0).ToArray();
                     results.DataSource = filtered;
-                    if (filtered.Length == 0) detail.Text = "没有匹配的消息模板。";
+                    if (filtered.Length == 0)
+                        detail.Text = UiText.Translate("No matching message templates.");
                 }
                 results.SelectedIndexChanged += (s, e) => {
                     if (results.SelectedIndex >= 0 && results.SelectedIndex < filtered.Length)
@@ -287,6 +307,7 @@ namespace MissionPlanner.Controls
                 };
                 search.TextChanged += (s, e) => RefreshResults();
                 dialog.Controls.AddRange(new Control[] { results, detail, search, hint });
+                FitHint();
                 RefreshResults();
                 dialog.ShowDialog(FindForm());
             }
@@ -354,8 +375,8 @@ namespace MissionPlanner.Controls
         /// </summary>
         public void ClearMessages()
         {
-            if (sourceCount > 0)
-                clearedThrough = sourceNewest;
+            if (sourceSnapshot != null && sourceSnapshot.Count > 0)
+                clearedThrough = sourceSnapshot[sourceSnapshot.Count - 1];
 
             messages = new List<(DateTime, string, byte)>();
             selectedIndex = -1;
@@ -366,10 +387,36 @@ namespace MissionPlanner.Controls
             containerPanel.Invalidate();
         }
 
-        private static bool SameMessage((DateTime time, string message, byte severity) a,
+        private static bool SameRowIdentity((DateTime time, string message, byte severity) a,
             (DateTime time, string message, byte severity) b)
         {
-            return a.time == b.time && a.severity == b.severity && a.message == b.message;
+            return new DisplayKey(a).Equals(new DisplayKey(b));
+        }
+
+        // Only viewport anchors may survive a rebuild of the same source. Prefer the original
+        // object when present so an identical, newly appended message remains visible.
+        private static int FindAnchor(List<(DateTime time, string message, byte severity)> rows,
+            (DateTime time, string message, byte severity) anchor, bool fromEnd)
+        {
+            int fallback = -1;
+            for (int offset = 0; offset < rows.Count; offset++)
+            {
+                int i = fromEnd ? rows.Count - 1 - offset : offset;
+                var row = rows[i];
+                if (SameRowIdentity(row, anchor)) return i;
+                if (fallback < 0 && row.Equals(anchor)) fallback = i;
+            }
+            return fallback;
+        }
+
+        // Playback can replace any row while retaining the list, count and tail.
+        // Compare references under the source lock without allocating a fresh copy on idle ticks.
+        private bool MatchesSnapshot(List<(DateTime time, string message, byte severity)> source)
+        {
+            if (sourceSnapshot == null || source.Count != sourceSnapshot.Count) return false;
+            for (int i = source.Count - 1; i >= 0; i--)
+                if (!SameRowIdentity(source[i], sourceSnapshot[i])) return false;
+            return true;
         }
 
         public void UpdateMessages(List<(DateTime time, string message, byte severity)> newMessages)
@@ -379,12 +426,11 @@ namespace MissionPlanner.Controls
 
             // The MAVLink thread adds to (and trims) the list under the same lock.
             List<(DateTime time, string message, byte severity)> snapshot;
+            bool sameSource;
             lock (newMessages)
             {
-                var newest = newMessages.Count > 0 ? newMessages[newMessages.Count - 1] : default((DateTime, string, byte));
-                bool sameSource = ReferenceEquals(newMessages, sourceIdentity);
-                if (sameSource && newMessages.Count == sourceCount && SameMessage(newest, sourceNewest) &&
-                    ReferenceEquals(newest.Item2, sourceNewest.message))
+                sameSource = ReferenceEquals(newMessages, sourceIdentity);
+                if (sameSource && MatchesSnapshot(newMessages))
                 {
                     if (DisplaySuffix != null) containerPanel.Invalidate();
                     return;
@@ -396,40 +442,46 @@ namespace MissionPlanner.Controls
                     selectedIndex = -1;
                 }
                 sourceIdentity = newMessages;
-                sourceCount = newMessages.Count;
-                sourceNewest = newest;
                 snapshot = new List<(DateTime, string, byte)>(newMessages);
+                sourceSnapshot = snapshot;
+            }
+
+            // Even a row without a translation can duplicate a verified row. Detect this
+            // once per changed snapshot, not by searching the list on every paint.
+            seenRows.Clear();
+            ambiguousRows.Clear();
+            foreach (var item in snapshot)
+            {
+                var key = new DisplayKey(item);
+                if (!seenRows.Add(key)) ambiguousRows.Add(key);
             }
 
             if (clearedThrough.HasValue)
             {
-                // Drop what was there when the list was cleared. If that message is no longer in the list (trimmed
-                // away, or a new connection's list), everything in it is newer.
-                for (int i = snapshot.Count - 1; i >= 0; i--)
+                int boundary = FindAnchor(snapshot, clearedThrough.Value, fromEnd: true);
+                if (boundary >= 0)
                 {
-                    if (SameMessage(snapshot[i], clearedThrough.Value) && ReferenceEquals(snapshot[i].message, clearedThrough.Value.message))
-                    {
-                        snapshot.RemoveRange(0, i + 1);
-                        break;
-                    }
+                    clearedThrough = snapshot[boundary];
+                    snapshot = snapshot.GetRange(boundary + 1, snapshot.Count - boundary - 1);
+                }
+                else
+                {
+                    // Once trimmed away, the marker must not hide a later matching row.
+                    clearedThrough = null;
                 }
             }
 
-            // How many messages dropped off the front (the 1000 cap removes one per new message once full): the
-            // index of the new first message in the old list.
-            int dropped = 0;
-            if (messages.Count > 0 && snapshot.Count > 0)
-            {
-                var first = snapshot[0];
-                dropped = Math.Max(0, messages.FindIndex(m => SameMessage(m, first) && ReferenceEquals(m.message, first.message)));
-            }
+            // The 1000-row cap removes rows from the front. Keep the same reading position
+            // even if playback recreated the surviving strings.
+            int dropped = sameSource && messages.Count > 0 && snapshot.Count > 0
+                ? Math.Max(0, FindAnchor(messages, snapshot[0], fromEnd: false))
+                : 0;
 
+            // Do not leave Copy pointing at a replacement in the old selection's slot.
+            int next = selectedIndex - dropped;
+            selectedIndex = next >= 0 && next < snapshot.Count && SameRowIdentity(messages[selectedIndex], snapshot[next])
+                ? next : -1;
             messages = snapshot;
-
-            // Indices move with the dropped messages, so the selection stays on the same message.
-            selectedIndex = selectedIndex - dropped;
-            if (selectedIndex < 0 || selectedIndex >= messages.Count)
-                selectedIndex = -1;
             SetHoverIndex(-1);
 
             int topIndex = TopIndex;

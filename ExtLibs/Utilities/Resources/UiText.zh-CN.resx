@@ -17620,6 +17620,10 @@ Ctrl+O 从文件加载</value>
     <value>连接 MAVLink 传感器时，可考虑选择“不转发 MAVLink 消息”（4.7 及更高版本见 MAVn_OPTIONS）。</value>
     <comment>"If connecting a Mavlink sensor, consider setting 'Do not forward Mavlink to/from' (MAVn_OPTIONS on 4.7+)"</comment>
   </data>
+  <data name="3f335d79c45b29c8a9b4555e6a0b3b97a76e129f5040f3bd3a41641b8788fefb" xml:space="preserve">
+    <value>无法核实固件版本或消息来源时，列表保留英文原文。</value>
+    <comment>"If the firmware version or message source cannot be verified, the list keeps the original English text."</comment>
+  </data>
   <data name="7f72d814d24a92110572ac9de12e1dabc9a09a38be2b17db887dd26707b57125" xml:space="preserve">
     <value>如果基站和移动站均使用 u-blox 1.30 或更新固件，请勾选此项</value>
     <comment>"If you base and rover both have ublox firmware 1.30 or above, tick this box"</comment>
@@ -19551,6 +19555,10 @@ Ctrl+O 从文件加载</value>
   <data name="c50ae2fd0451018a1dcf6868aa8370dd000745d58d6f4ec703154877601e44c7" xml:space="preserve">
     <value>重新扫描日志文件夹。</value>
     <comment>"Look through the log folder again"</comment>
+  </data>
+  <data name="485121e0f70ad195ac99cd628359e0362e9f0bed2e52156f6a09b375108d9241" xml:space="preserve">
+    <value>查询离线消息译文…</value>
+    <comment>"Look up offline message translations…"</comment>
   </data>
   <data name="f8b5420a94a715a1b2010a009dd8814e34c79e2ca2a6c424623e80fdafb2eb92" xml:space="preserve">
     <value>正在检查是否需要更新初始化脚本…</value>
@@ -32680,6 +32688,10 @@ Ctrl+O 从文件加载</value>
     <value>未找到匹配的位置。</value>
     <comment>"No matching location was found."</comment>
   </data>
+  <data name="30fa7462f47481af9ce09a343bc85d48611749e611cc1e5b0abd4c009692c3f5" xml:space="preserve">
+    <value>没有匹配的消息模板。</value>
+    <comment>"No matching message templates."</comment>
+  </data>
   <data name="a06faf2668c28d0b26a3d89a7cb8751f4d952bc6f38ba9e0c202218269bdc659" xml:space="preserve">
     <value>无消息</value>
     <comment>"No messages"</comment>
@@ -33214,6 +33226,14 @@ Ctrl+O 从文件加载</value>
   <data name="8f7bdfa5840f25b3f2b783c31db6f5256921006102185757516296e034adc136" xml:space="preserve">
     <value>离线地图包 (*.mappack)|*.mappack|所有文件 (*.*)|*.*</value>
     <comment>"Offline map pack (*.mappack)|*.mappack|All files (*.*)|*.*"</comment>
+  </data>
+  <data name="3df0516573303c6cc21f000d1c80464f706b049fa2e0e303627965bc040ce661" xml:space="preserve">
+    <value>离线消息译文</value>
+    <comment>"Offline message translations"</comment>
+  </data>
+  <data name="07b901161d5701449af46be78857a8b6f74f2be2fd29b125b5ae876019a8f9d9" xml:space="preserve">
+    <value>离线模板仅供参考，未与当前设备匹配。</value>
+    <comment>"Offline templates are for reference only and have not been matched to the current device."</comment>
   </data>
   <data name="b1a1e8e3cf7c522ed8606c3c3c3f35d3299eca78cb664fec00d9787da111f418" xml:space="preserve">
     <value>偏移</value>
@@ -41554,6 +41574,14 @@ gps_point：跟踪单个地面点</value>
   <data name="30650a46a55063117274c3162c0104441cae29366e5c0612ab9abb4c927b19b5" xml:space="preserve">
     <value>搜索状态值和 MAVLink 字段</value>
     <comment>"Search Status values and MAVLink fields"</comment>
+  </data>
+  <data name="f47d418b2e57e6a9912e8ddc2ac587ff1119c43eafcb0cde0d6e945422bba9bf" xml:space="preserve">
+    <value>搜索固件、英文原句或中文译文。</value>
+    <comment>"Search by firmware, original English text, or Chinese translation."</comment>
+  </data>
+  <data name="5d34438a1c2679363f66f5e8ea6d0d78e6f79f21beaaac3c7fe1319531b00e53" xml:space="preserve">
+    <value>搜索离线消息</value>
+    <comment>"Search offline messages"</comment>
   </data>
   <data name="fbd165231fa1ce0df61a3fcae25ffa0883fa7286e3f75055badcb1b78b30c2ba" xml:space="preserve">
     <value>搜索工具</value>
