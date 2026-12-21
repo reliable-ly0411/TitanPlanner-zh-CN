@@ -217,7 +217,14 @@ Windows Stable/Beta 的 ArduPilot 4.7.3 使用已发布模拟器构建 `7881f752
 
 官方 1.16.1 发布页上的这两个附件使用内嵌 RC2 标识，实际版本码为 `0x011001c0`。正式版码 `0x011001ff` 无法匹配这两个 RC2 目录。组件身份来自已收到的帧。PX4 1.12 系列使用旧报文时也沿用相同的板卡与 CRC 匹配条件。13 个已登记的旧版默认板包采用 AUTOPILOT_VERSION 的版本码、八个原始构建字节、厂商、产品与线上板号匹配。说明来自官方附件内的原始参数 XML。同板型的已查发布变体可能缺少某些键，已对照的同名记录字段均一致。其他构建、板型和未登记键继续使用英文。[PX4 1.12.3](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.12.3) · [PX4 1.15.0](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.15.0) · [PX4 1.16.1](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.16.1)
 
-说明已覆盖部分日志、状态、电池、通信、传感器、遥控、估计器和接口设置。同键同原文在语境一致时可以复用中文，每个目标继续保留自己的完整记录指纹与原始字段。507 个采用组件元数据的板包共有 886,527 个展开参数，13 个旧版默认板包共有 16,390 个，译文范围以[完整分版审计源（gzip）](../localization/parameters/px4-sd-logging.zh-CN.xml.gz)为准。从仓库根目录运行 `gzip -dc localization/parameters/px4-sd-logging.zh-CN.xml.gz` 可读出原 XML。更新说明后可通过 `python scripts/localization/build_parameter_catalog.py --pack-px4-audit 已更新的.xml` 按原字节打包。
+说明已覆盖部分日志、状态、电池、通信、传感器、遥控、估计器和接口设置。同键同原文在语境一致时可以复用中文，每个目标继续保留自己的完整记录指纹与原始字段。507 个采用组件元数据的板包共有 885,507 个展开参数，13 个旧版默认板包共有 9,343 个。译文范围以[完整分版审计源（gzip）](../localization/parameters/px4-sd-logging.zh-CN.xml.gz)为准。该文件采用 schema 4，按原顺序保存参数集，只有完整字段相同的记录才共享词条。每个板包独立保存身份、来源与指纹。完整记录和有序集合的 SHA-256 在读取时校验。
+
+从仓库根目录运行以下命令展开为便于审阅的 schema 1 XML。输出路径须为新文件。展开时还原字段、顺序与译文，XML 排版与属性顺序可不同。完成审阅后再执行第二条命令重新打包。构建会核对 [组件校验表](../localization/parameters/px4-component-crcs.xml)，直接嵌入压缩资源。
+
+```sh
+python scripts/localization/build_parameter_catalog.py --expand-px4-audit audit.xml
+python scripts/localization/build_parameter_catalog.py --pack-px4-audit audit.xml
+```
 
 [1.17.0](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/.github/workflows/build_all_targets.yml#L254) 和 [1.18.0](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/.github/workflows/build_all_targets.yml#L296) 的发布流程按版本归档元数据。可从 `https://px4-travis.s3.amazonaws.com/Firmware/{tag}/{target}/parameters.json.xz` 取对应原件，先核对压缩字节的 CRC 与板包组件清单声明，再核对解压后元数据的 SHA-256 和每条完整记录指纹。运行时仍以组件清单 CRC 区分板包。
 
@@ -305,7 +312,7 @@ ARK FMUv6X 的四个正式默认包和 PX4 1.17.0 的 CUAV、Auterion FMUv6X 默
 
 PX4 1.15.0 Cube Orange+ 与相同版本的 Cube Orange 共用 1,960 条中文说明。Cube Yellow 1.16.0 和 1.16.2 共用 2,095 条说明，分别匹配各自的实际构建。Cube Yellow 的封包板号为 120，线上板号为 4114。Cube Yellow 1.15.0、1.17.0、1.18.0 另有 6,106／6,124 条中文说明，按各自的版本、构建和组件 CRC 匹配。
 
-参数说明审计 XML 为每个板包保留完整记录。PX4 内嵌资源在构建时移除标签之间的排版空白，内容及顺序完全相同的整套说明共用一份，不同集合也可共享内容完全一致的单条记录。集合校验仍使用完整记录及原顺序。版本、构建、线上板号、组件 CRC 和来源按各板包分别读取。内嵌 PX4 目录按 CRLF 换行测得 36,417,623 个 UTF-16 代码单元，专用上限为 35 Mi，外部 XML 仍为 24 Mi。
+PX4 参数审计源在打包时去除标签之间的排版空白，内容及顺序完全相同的整套说明共用一份。不同集合也可共享内容完全一致的单条记录。集合校验仍使用完整记录及原顺序。版本、构建、线上板号、组件 CRC 和来源按各板包分别读取。内嵌 PX4 目录按 LF 换行测得 36,462,374 个 UTF-16 代码单元，专用上限为 35 Mi，外部 XML 仍为 24 Mi。
 
 ### ArduPilot 直升机共用说明
 
