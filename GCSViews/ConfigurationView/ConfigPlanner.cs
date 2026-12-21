@@ -201,6 +201,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         /// </summary>
         private class GroupColumnsPanel : Panel
         {
+            private static readonly bool ClientWidthIncludesScrollBar = Type.GetType("Mono.Runtime") != null;
             private const int MinColumnWidth = 400;
             private const int Gap = 10;
 
@@ -227,6 +228,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 var groups = visible.Where(c => c.Tag != FullWidth).ToList();
                 var wide = visible.Where(c => c.Tag == FullWidth).ToList();
                 int width = ClientSize.Width - Padding.Horizontal;
+                // Mono's client width still includes its vertical scrollbar.
+                if (ClientWidthIncludesScrollBar && VerticalScroll.Visible)
+                    width -= SystemInformation.VerticalScrollBarWidth;
                 if (visible.Count == 0 || width <= 0)
                 {
                     base.OnLayout(levent);
@@ -246,10 +250,23 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     // previous flow layout did. Otherwise its right margin overflows
                     // the padded viewport even when the group's border fits.
                     int groupWidth = Math.Max(1, (wide.Contains(group) ? fullWidth : columnWidth) - group.Margin.Horizontal);
-                    group.MinimumSize = Size.Empty;
-                    group.MaximumSize = new Size(groupWidth, 0);
-                    group.MinimumSize = new Size(groupWidth, 0);
-                    group.Width = groupWidth;
+                    // Docking the help table and rewrapping its descriptions both request layout.
+                    // Measure the rows once after the group and the labels have their new widths.
+                    var table = group.Tag == FullWidth && group.Width != groupWidth
+                        ? group.Controls.OfType<TableLayoutPanel>().FirstOrDefault()
+                        : null;
+                    table?.SuspendLayout();
+                    try
+                    {
+                        group.MinimumSize = Size.Empty;
+                        group.MaximumSize = new Size(groupWidth, 0);
+                        group.MinimumSize = new Size(groupWidth, 0);
+                        group.Width = groupWidth;
+                    }
+                    finally
+                    {
+                        table?.ResumeLayout(true);
+                    }
                 }
                 ResumeLayout(false);
 
