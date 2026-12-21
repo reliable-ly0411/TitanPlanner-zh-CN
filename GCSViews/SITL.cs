@@ -444,13 +444,7 @@ namespace MissionPlanner.GCSViews
                 try
                 {
                     int width = Math.Max(optionsWidth, host.ClientSize.Width - SystemInformation.VerticalScrollBarWidth - gap * 2);
-                    int x = gap + host.AutoScrollPosition.X;
-                    int y = gap + host.AutoScrollPosition.Y;
-                    int mapHeight = Math.Max(Font.Height * 10, host.ClientSize.Height / 2);
-                    groupBox1.SetBounds(x, y, width, mapHeight);
-                    y += mapHeight + gap;
                     bool beside = width >= optionsWidth + 500 + gap;
-                    groupBox3.SetBounds(x, y, optionsWidth, optionsHeight);
                     groupBox4.Width = beside ? width - optionsWidth - gap : width;
                     int advancedWidth = groupBox4.DisplayRectangle.Width;
                     var advancedSize = new System.Drawing.Size(advancedWidth, 0);
@@ -473,9 +467,6 @@ namespace MissionPlanner.GCSViews
                     swarm.Size = new System.Drawing.Size(advancedWidth, swarm.GetPreferredSize(advancedSize).Height);
                     int advancedHeight = advanced.GetPreferredSize(advancedSize).Height
                         + groupBox4.Height - groupBox4.DisplayRectangle.Height;
-                    groupBox4.SetBounds(beside ? x + optionsWidth + gap : x,
-                        beside ? y : y + optionsHeight + gap, groupBox4.Width, advancedHeight);
-                    y = Math.Max(groupBox3.Bottom, groupBox4.Bottom) + gap;
                     groupBox2.Width = width;
                     int cardWidth = cards.Max(card => card.ContentWidth) + itemMargin.Horizontal;
                     int columns = FitColumns(groupBox2.DisplayRectangle.Width, cardWidth, cards.Length);
@@ -498,6 +489,24 @@ namespace MissionPlanner.GCSViews
                     }
                     int vehicleHeight = rowCount * (cards.Max(card => card.ContentHeight) + gap * 2)
                         + groupBox2.Height - groupBox2.DisplayRectangle.Height;
+
+                    // After wrapping, give spare height to the map. Keep the existing minimum on scrollable pages.
+                    int settingsHeight = beside ? Math.Max(optionsHeight, advancedHeight)
+                        : optionsHeight + gap + advancedHeight;
+                    int reservedHeight = settingsHeight + vehicleHeight + gap * 4;
+                    int minimumMapHeight = Math.Max(Font.Height * 10, host.ClientSize.Height / 2);
+                    int mapHeight = Math.Max(minimumMapHeight, host.ClientSize.Height - reservedHeight);
+                    // Drop the old vertical offset before positioning a page that now fits.
+                    if (mapHeight + reservedHeight <= host.ClientSize.Height && host.AutoScrollPosition.Y < 0)
+                        host.AutoScrollPosition = new System.Drawing.Point(-host.AutoScrollPosition.X, 0);
+                    int x = gap + host.AutoScrollPosition.X;
+                    int y = gap + host.AutoScrollPosition.Y;
+                    groupBox1.SetBounds(x, y, width, mapHeight);
+                    y += mapHeight + gap;
+                    groupBox3.SetBounds(x, y, optionsWidth, optionsHeight);
+                    groupBox4.SetBounds(beside ? x + optionsWidth + gap : x,
+                        beside ? y : y + optionsHeight + gap, groupBox4.Width, advancedHeight);
+                    y = Math.Max(groupBox3.Bottom, groupBox4.Bottom) + gap;
                     groupBox2.SetBounds(x, y, width, vehicleHeight);
                     host.AutoScrollMinSize = new System.Drawing.Size(optionsWidth + gap * 2,
                         groupBox2.Bottom - host.AutoScrollPosition.Y + gap);
