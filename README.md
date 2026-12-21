@@ -17,6 +17,7 @@
 <details>
 <summary>本分支更新</summary>
 
+- 模拟页把机型卡片下方的多余空间留给地图，起飞点图钉旁显示航向箭头。[#740](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/740) · [#741](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/741)
 - 打开地面站设置时，快捷键说明和复选框减少了重复排版。增强简中的快捷键帮助同时显示中文和英文。使用 Mono 时，紧凑窗口也能滚到最后一行。
 - 消息列表按来源显示附译，复制时保留原文。右键可查询离线译文。
 - Windows 中文音色标出语言区域，切换音色会停止当前试听。
