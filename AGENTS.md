@@ -2,6 +2,36 @@
 
 This file provides guidance to coding agents (Claude Code, Codex, Copilot and others) working with code in this repository.
 
+## TitanPlanner-zh-CN maintenance overrides
+
+This repository is `reliable-ly0411/TitanPlanner-zh-CN`. Its immediate upstream is
+`Titan-Dynamics/TitanPlanner`, branch `master`. The upstream notes below describe the
+Titan Dynamics fork; use these overrides when they differ from this fork's policy.
+
+- Preserve the complete fork history and both Chinese variants when merging upstream.
+  Never reset or force-push a localized branch to upstream. `Titanmain` and `missionmain`
+  are exact upstream mirrors; `zh-CN-dev` receives source merges, `zh-CN` is the stable
+  maintenance line, and `master` remains migration-compatible history.
+- Keep original `zh-Hans` resources byte-for-byte against the recorded baseline.
+  Maintain enhanced `zh-CN` strings through `localization/zh-Hans/*translations.json`
+  and the generators under `scripts/localization/`; keep display translation separate
+  from protocol fields and numeric values.
+- Follow `README.zh-CN.md` and `AUTOMATION.zh-CN.md` for the independent .NET 8 SDK
+  Windows build and the fork's localization, dependency, ZIP and MSI checks.
+  The Windows CI runs all offline regression tests, including the upstream MAVLink
+  and 3D terrain tests. Linux build instructions are in `Linux/README.md`.
+- Preserve the fork's tested-candidate promotion, Chinese installer and immutable
+  release naming. Ordinary pushes and source synchronization run lightweight checks only.
+  Heavy automatic builds require a newly recognized formal upstream Release;
+  publication remains blocked until its exact released-source mapping is reviewed.
+  Manual native builds and immutable-artifact promotion remain separate interfaces. Do not change repository access settings.
+
+### Windows 桌面界面验收范围
+
+- 物理桌面基线为 1920×1080，与 Acer、GPD 的实际屏幕分辨率一致。常规缩放为 100% 和 125%。150% 用于已有现场记录或 Issue 明确指定的用例。超出该范围的分辨率、缩放和极端视口不列入常规显示开发或合入验收。
+- 界面改动按受影响页面在完整程序中验收。需要验证窗口尺寸时，使用约 1230×710 的常用窗口和约 850×540 的紧凑窗口，并注明实测尺寸是外框还是客户区。
+- 记录物理桌面分辨率、Windows 缩放、应用实际窗口尺寸和 HWND DPI。以默认启动的界面作为验收依据；启用不同 DPI 感知模式的探针结果单独记录。
+
 ## What this is
 
 Mission Planner is the ArduPilot Ground Control Station (GCS): a large C# / .NET Framework
@@ -362,3 +392,12 @@ the git log has those. `ChangeLog.txt` is upstream's and is not maintained here.
   with the heartbeats on a link in `MissionPlannerTests/ArduPilot/FlightRecordTests.cs`. Nothing sent may say where a
   vehicle or the user is.
 - **Commits.** Messages carry no AI attribution trailers. Do not commit or push unless asked.
+
+## 发布规范入口
+
+修改分支、版本、打包、Release 或公开 Issue 说明前，依次读取：
+
+1. [通用规范](RELEASING.md)：版本、分支、包名、验收与公开说明原则。
+2. [本仓库补充](RELEASING.repository.zh-CN.md)：本仓分支、版本映射及上游例外。
+
+保留本文件和下级目录的既有规则。具体任务、检查结果和整改进度不写入上述规范；规范文件不替代合并、发布、部署或设置变更所需的授权。
