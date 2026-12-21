@@ -1,18 +1,30 @@
 # TitanPlanner-zh-CN
 
-**中文语音** · `l10n/68-voice`　长期维护播报译文、触发条件与 Windows 音色选择。进度见 [#68](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/68)。 本轮中文播报与触发次数的验收结果见[上游优先分支](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/tree/integration/upstream-first)。
+基于 Titan Dynamics 维护的 Mission Planner，提供 Windows 地面站的增强简中界面，并保留上游简中和英文。
 
-在 [Windows 发布页](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases)选择 MSI 安装，或完整解压 ZIP 后运行 `MissionPlanner.exe`。在设置中选择「中文(简体)2」启用增强汉化，选择「中文(简体)」使用原版简中，保存后重启。
+**中文语音**　`l10n/68-voice`<br>
+维护播报措辞、Windows 音色和设置入口，按原有触发条件核对实收消息与实际播报次数。
 
-[使用与构建](README.zh-CN.md) · [分支与标签](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/345) · [发布说明](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases)
+| Windows 64 位 | 版本与说明 | MSI | ZIP |
+| --- | --- | --- | --- |
+| 正式版 | [`v1.3.83-zh2-332bb8ac9356`](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases/tag/v1.3.83-zh2-332bb8ac9356) | [安装包](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases/download/v1.3.83-zh2-332bb8ac9356/TitanPlanner-zh-CN.msi) | [便携包](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases/download/v1.3.83-zh2-332bb8ac9356/TitanPlanner-zh-CN.zip) |
+| 上游优先预发布 | [`v1.3.83-zh2-dev-d1497f649331`](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases/tag/v1.3.83-zh2-dev-d1497f649331) | [安装包](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases/download/v1.3.83-zh2-dev-d1497f649331/TitanPlanner-zh-CN.msi) | [便携包](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases/download/v1.3.83-zh2-dev-d1497f649331/TitanPlanner-zh-CN.zip) |
 
-TitanPlanner [![TitanPlanner 本线前进](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/68-voice-Titanmain-ahead.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/Titan-Dynamics:master...l10n/68-voice) [![TitanPlanner 本线落后](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/68-voice-Titanmain-behind.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/l10n/68-voice...Titan-Dynamics:master)　Mission Planner [![Mission Planner 本线前进](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/68-voice-missionmain-ahead.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/ArduPilot:master...l10n/68-voice) [![Mission Planner 本线落后](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/68-voice-missionmain-behind.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/l10n/68-voice...ArduPilot:master)
+运行 MSI 安装，或完整解压 ZIP 后启动 `MissionPlanner.exe`。在设置中选择 **中文(简体)2** 启用增强汉化，或选择 **中文(简体)** 使用上游简中。保存后重启。
 
-前进与落后按本分支和各自官方 `master` 的独有提交数计算，包含合并提交。点击数字查看差异。[各线统计与更新时间](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/dual-upstream.svg?source=official-master)
+专项工作从常规开发线分出。已整合的改动和本轮 Windows 验收见[上游优先线](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/tree/integration/upstream-first)。
+
+[本方向说明](docs/firmware-speech.zh-CN.md) · [长期跟踪 #68](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/68)
+
+[使用与构建](README.zh-CN.md) · [全部版本](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases) · [分支索引](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/345) · [许可](COPYING.txt)
+
+**TitanPlanner** [![TitanPlanner 前进](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/68-voice-Titanmain-ahead.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/Titan-Dynamics:master...l10n/68-voice) [![TitanPlanner 落后](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/68-voice-Titanmain-behind.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/l10n/68-voice...Titan-Dynamics:master)　**Mission Planner** [![Mission Planner 前进](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/68-voice-missionmain-ahead.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/ArduPilot:master...l10n/68-voice) [![Mission Planner 落后](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/68-voice-missionmain-behind.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/l10n/68-voice...ArduPilot:master)
+
+分别与两项目官方 `master` 比较独有提交数，含合并提交。点击数字查看差异，或查看[统计时间](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/dual-upstream.svg?source=official-master)。
 
 ---
 
-以下为 [Titan Dynamics 上游 README（`399939a98`）](https://github.com/Titan-Dynamics/TitanPlanner/blob/399939a98eaf9f31ee2ae1d003f918419838025b/README.md) 原文，平台和安装说明适用于上游。
+下文完整保留 [Titan Dynamics 上游 README · `399939a98`](https://github.com/Titan-Dynamics/TitanPlanner/blob/399939a98eaf9f31ee2ae1d003f918419838025b/README.md)，其中的平台、安装和下载说明适用于上游项目。
 
 # Mission Planner - Titan Dynamics Edition
 
