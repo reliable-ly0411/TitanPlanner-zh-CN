@@ -86,7 +86,7 @@ namespace MissionPlanner.Controls.Autoland
 
             var title = new Label
             {
-                Text = "Fixed Wing Autoland",
+                Text = UiText.Translate("Fixed Wing Autoland"),
                 AutoSize = true,
                 Font = new Font(Font, FontStyle.Bold),
                 Margin = new Padding(3, 0, 3, 6)
@@ -95,12 +95,12 @@ namespace MissionPlanner.Controls.Autoland
             layout.SetColumnSpan(title, 3);
             layout.RowCount = 1;
 
-            obstacle = AddRow(layout, "Obstacle height", 0, 10000, 0, out altUnitObstacle, "m", false);
+            obstacle = AddRow(layout, UiText.Translate("Obstacle height"), 0, 10000, 0, out altUnitObstacle, "m", false);
             obstacle.Increment = 5;
 
             advanced = new CheckBox
             {
-                Text = "Advanced mode", AutoSize = true, Checked = Advanced, Margin = new Padding(3, 4, 3, 2)
+                Text = UiText.Translate("Advanced mode"), AutoSize = true, Checked = Advanced, Margin = new Padding(3, 4, 3, 2)
             };
             advanced.CheckedChanged += (s, e) =>
             {
@@ -110,16 +110,16 @@ namespace MissionPlanner.Controls.Autoland
             layout.Controls.Add(advanced, 0, layout.RowCount++);
             layout.SetColumnSpan(advanced, 3);
 
-            heading = AddRow(layout, "Landing heading", 0, 359.9m, 1, out _, "deg", true);
-            holdAlt = AddRow(layout, "Hold altitude", 1, 10000, 0, out altUnitHold, "m", true);
-            preAngle = AddRow(layout, "Pre-approach angle", (decimal) AutolandPattern.MinAngleDeg,
+            heading = AddRow(layout, UiText.Translate("Landing heading"), 0, 359.9m, 1, out _, "deg", true);
+            holdAlt = AddRow(layout, UiText.Translate("Hold altitude"), 1, 10000, 0, out altUnitHold, "m", true);
+            preAngle = AddRow(layout, UiText.Translate("Pre-approach angle"), (decimal) AutolandPattern.MinAngleDeg,
                 (decimal) AutolandPattern.MaxAngleDeg, 1, out _, "deg", true);
-            finalAngle = AddRow(layout, "Final approach angle", (decimal) AutolandPattern.MinAngleDeg,
+            finalAngle = AddRow(layout, UiText.Translate("Final approach angle"), (decimal) AutolandPattern.MinAngleDeg,
                 (decimal) AutolandPattern.MaxAngleDeg, 1, out _, "deg", true);
-            loiterTime = AddRow(layout, "Loiter time", 0, 3600, 0, out _, "s", true);
-            downwindOffset = AddRow(layout, "Downwind offset", 1, 100000, 0, out distUnitOffset, "m", true);
-            boxLength = AddRow(layout, "Box length", 1, 100000, 0, out distUnitLength, "m", true);
-            boxWidth = AddRow(layout, "Box width", 1, 100000, 0, out distUnitWidth, "m", true);
+            loiterTime = AddRow(layout, UiText.Translate("Loiter time"), 0, 3600, 0, out _, "s", true);
+            downwindOffset = AddRow(layout, UiText.Translate("Downwind offset"), 1, 100000, 0, out distUnitOffset, "m", true);
+            boxLength = AddRow(layout, UiText.Translate("Box length"), 1, 100000, 0, out distUnitLength, "m", true);
+            boxWidth = AddRow(layout, UiText.Translate("Box width"), 1, 100000, 0, out distUnitWidth, "m", true);
 
             heading.Increment = 1;
             preAngle.Increment = 0.5m;
@@ -137,7 +137,7 @@ namespace MissionPlanner.Controls.Autoland
             layout.SetColumnSpan(warnings, 3);
 
             // Advanced mode only: leave the rows as plain waypoints, no longer an autoland sequence
-            var convert = new MyButton {Text = "Convert to waypoints", Width = 196, Height = 24,
+            var convert = new MyButton {Text = UiText.Translate("Convert to waypoints"), Width = 196, Height = 24,
                 Margin = new Padding(3, 6, 3, 0)};
             convert.Click += (s, e) => ConvertClicked?.Invoke();
             layout.Controls.Add(convert, 0, layout.RowCount++);
@@ -152,9 +152,9 @@ namespace MissionPlanner.Controls.Autoland
                 Margin = new Padding(0, 6, 0, 0),
                 WrapContents = false
             };
-            var remove = new MyButton {Text = "Remove sequence", Width = 120, Height = 24};
+            var remove = new MyButton {Text = UiText.Translate("Remove sequence"), Width = 120, Height = 24};
             remove.Click += (s, e) => RemoveClicked?.Invoke();
-            var close = new MyButton {Text = "Done", Width = 70, Height = 24};
+            var close = new MyButton {Text = UiText.Translate("Done"), Width = 70, Height = 24};
             close.Click += (s, e) => CloseClicked?.Invoke();
             buttons.Controls.Add(remove);
             buttons.Controls.Add(close);
@@ -289,11 +289,11 @@ namespace MissionPlanner.Controls.Autoland
             string D(double m) => (m * dist).ToString("0", CultureInfo.CurrentCulture) + " " +
                                   CurrentState.DistanceUnit;
 
-            string baseLeg = "Base leg: " + A(layout.BaseAltM) + ", " + D(layout.BaseDistanceM) + " out";
+            string baseLeg = UiText.Format($"Base leg: {A(layout.BaseAltM)}, {D(layout.BaseDistanceM)} out");
             readouts.Text = advanced.Checked
-                ? "Landing zone start: " + A(layout.ZoneAltM) + "\n" + baseLeg + "\n" +
-                  "Loiter radius: " + D(layout.Params.LoiterRadiusM) + " (" + loiterRadiusSource + ")"
-                : baseLeg + "\n" + "Hold altitude: " + A(layout.Params.HoldAltM);
+                ? UiText.Translate("Landing zone start: ") + A(layout.ZoneAltM) + "\n" + baseLeg + "\n" +
+                  UiText.Translate("Loiter radius: ") + D(layout.Params.LoiterRadiusM) + " (" + loiterRadiusSource + ")"
+                : baseLeg + "\n" + UiText.Translate("Hold altitude: ") + A(layout.Params.HoldAltM);
         }
 
         /// <summary>Hands on whatever has been typed but not yet handed on (the panel is about to close).</summary>

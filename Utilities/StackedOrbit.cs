@@ -108,16 +108,14 @@ namespace MissionPlanner.Utilities
             }
 
             if (ordered.Count == 0)
-                errors.Add("No aircraft are selected.");
+                errors.Add(UiText.Translate("No aircraft are selected."));
 
             if (!(separationM > 0))
-                errors.Add("The separation has to be more than zero.");
+                errors.Add(UiText.Translate("The separation has to be more than zero."));
             else if (separationM < MinSeparationM)
-                errors.Add("The separation (" + formatAlt(separationM) + ") is under the least allowed, " +
-                           formatAlt(MinSeparationM) + ".");
+                errors.Add(UiText.Format($"The separation ({formatAlt(separationM)}) is under the least allowed, {formatAlt(MinSeparationM)}."));
             else if (separationM < WarnSeparationM)
-                warnings.Add("The separation (" + formatAlt(separationM) + ") leaves little room for the aircraft's " +
-                             "altitude errors.");
+                warnings.Add(UiText.Format($"The separation ({formatAlt(separationM)}) leaves little room for the aircraft's altitude errors."));
 
             if (absolute)
             {
@@ -126,30 +124,26 @@ namespace MissionPlanner.Utilities
                 {
                     var field = ordered.Max(a => a.HomeAmslM);
                     if (!(floorM > field))
-                        errors.Add("The floor (" + formatAlt(floorM) + " above sea level) is not above the field (" +
-                                   formatAlt(field) + ").");
+                        errors.Add(UiText.Format($"The floor ({formatAlt(floorM)} above sea level) is not above the field ({formatAlt(field)})."));
                 }
             }
             else if (!terrain && !(floorM > 0))
             {
-                errors.Add("The floor has to be more than zero.");
+                errors.Add(UiText.Translate("The floor has to be more than zero."));
             }
 
             if (terrain)
             {
                 // above the ground under each aircraft, which it follows round the circle
                 if (!(floorM >= MinClearanceM))
-                    errors.Add("The floor (" + formatAlt(floorM) + " above the ground) is under " +
-                               formatAlt(MinClearanceM) + ".");
+                    errors.Add(UiText.Format($"The floor ({formatAlt(floorM)} above the ground) is under {formatAlt(MinClearanceM)}."));
             }
             else if (!double.IsNaN(groundAmslAtCentreM) && slots.Count > 0)
             {
                 // the lowest slot above sea level: in Relative each counts from its own aircraft's home
                 var lowest = slots.OrderBy(s => s.TargetAmslM).First();
                 if (!(lowest.TargetAmslM - groundAmslAtCentreM >= MinClearanceM))
-                    errors.Add(lowest.Aircraft.Name + "'s slot (" + formatAlt(lowest.TargetAmslM) +
-                               " above sea level) is less than " + formatAlt(MinClearanceM) +
-                               " above the ground at the center (" + formatAlt(groundAmslAtCentreM) + ").");
+                    errors.Add(UiText.Format($"{lowest.Aircraft.Name}'s slot ({formatAlt(lowest.TargetAmslM)} above sea level) is less than {formatAlt(MinClearanceM)} above the ground at the center ({formatAlt(groundAmslAtCentreM)})."));
             }
 
             if (!absolute && !terrain && separationM > 0)
@@ -158,13 +152,11 @@ namespace MissionPlanner.Utilities
                 for (int i = 0; i + 1 < slots.Count; i++)
                 {
                     var gap = slots[i + 1].TargetAmslM - slots[i].TargetAmslM;
-                    var names = slots[i].Aircraft.Name + " and " + slots[i + 1].Aircraft.Name;
+                    var names = UiText.Format($"{slots[i].Aircraft.Name} and {slots[i + 1].Aircraft.Name}");
                     if (gap < separationM * MinGapShare)
-                        errors.Add("Home heights differ: " + names + " would be " + formatAlt(gap) +
-                                   " apart, not " + formatAlt(separationM) + ". Use Absolute.");
+                        errors.Add(UiText.Format($"Home heights differ: {names} would be {formatAlt(gap)} apart, not {formatAlt(separationM)}. Use Absolute."));
                     else if (separationM - gap > separationM * WarnGapLoss)
-                        warnings.Add("Home heights differ: " + names + " will be " + formatAlt(gap) +
-                                     " apart, not " + formatAlt(separationM) + ".");
+                        warnings.Add(UiText.Format($"Home heights differ: {names} will be {formatAlt(gap)} apart, not {formatAlt(separationM)}."));
                 }
             }
 
@@ -208,7 +200,7 @@ namespace MissionPlanner.Utilities
             {
                 if (double.IsNaN(aircraft.NowM) || double.IsNaN(aircraft.TargetM))
                 {
-                    messages.Add(aircraft.Name + "'s height isn't known, so its way to its slot can't be checked.");
+                    messages.Add(UiText.Format($"{aircraft.Name}'s height isn't known, so its way to its slot can't be checked."));
                     continue;
                 }
 
@@ -217,11 +209,9 @@ namespace MissionPlanner.Utilities
                 foreach (var level in held)
                 {
                     if (double.IsNaN(level.LevelM))
-                        messages.Add(level.Name + "'s level isn't known, so " + aircraft.Name +
-                                     "'s way to its slot can't be checked.");
+                        messages.Add(UiText.Format($"{level.Name}'s level isn't known, so {aircraft.Name}'s way to its slot can't be checked."));
                     else if (level.LevelM >= low && level.LevelM <= high)
-                        messages.Add(aircraft.Name + " would pass " + level.Name + " at " + formatAlt(level.LevelM) +
-                                     ".");
+                        messages.Add(UiText.Format($"{aircraft.Name} would pass {level.Name} at {formatAlt(level.LevelM)}."));
                 }
             }
 

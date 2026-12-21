@@ -30,7 +30,7 @@ namespace MissionPlanner.GCSViews
 
         private void InitDynamicPlacement()
         {
-            dynamicPlacementToolStripMenuItem = new ToolStripMenuItem("Dynamic placement");
+            dynamicPlacementToolStripMenuItem = new ToolStripMenuItem(UiText.Translate("Dynamic placement"));
             dynamicPlacementToolStripMenuItem.Click += (s, e) => StartDynamicPlacement();
             insertWpToolStripMenuItem.DropDownItems.Insert(
                 insertWpToolStripMenuItem.DropDownItems.IndexOf(currentPositionToolStripMenuItem) + 1,
@@ -178,7 +178,7 @@ namespace MissionPlanner.GCSViews
             }
             else
             {
-                label = "Click to place";
+                label = UiText.Translate("Click to place");
             }
 
             var size = g.MeasureString(label, DynamicLabelFont);
