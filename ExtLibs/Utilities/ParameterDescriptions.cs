@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Diagnostics.Tracing;
 using System.Globalization;
 using System.IO;
 using System.IO.Compression;
@@ -1111,6 +1112,27 @@ namespace MissionPlanner.Utilities
             return snapshot;
         }
 
+        // Opt-in local tracing. Never include exception text, paths, URIs, or metadata.
+        [EventSource(Name = "MissionPlanner-ParameterDescriptions")]
+        private sealed class LoadEvents : EventSource
+        {
+            internal static readonly LoadEvents Instance = new LoadEvents();
+
+            [Event(1, Level = EventLevel.Warning)]
+            public void LoadFailure(string stage, string reason) => WriteEvent(1, stage, reason);
+        }
+
+        private static void ReportLoadFailure(string stage, Exception error)
+        {
+            if (!LoadEvents.Instance.IsEnabled()) return;
+            var reason = error is HttpRequestException ? "http"
+                : error is OperationCanceledException ? "canceled"
+                : error is UnauthorizedAccessException ? "access"
+                : error is XmlException ? "xml"
+                : error is InvalidDataException ? "invalid-data" : "io";
+            LoadEvents.Instance.LoadFailure(stage, reason);
+        }
+
         public async Task<ParameterDescriptionSnapshot> LoadAsync(ParameterDescriptionContext context)
         {
             if (context == null) return null;
@@ -1139,7 +1161,10 @@ namespace MissionPlanner.Utilities
                     }
                     if (cached != null && cached.MatchesReportedBuild && File.GetLastWriteTimeUtc(pointer).AddDays(7) > utcNow()) return cached;
                 }
-                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is XmlException || ex is InvalidDataException) { }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is XmlException || ex is InvalidDataException)
+                {
+                    ReportLoadFailure("cache-read", ex);
+                }
                 foreach (var sourceUri in context.SourceUris)
                 {
                     try
@@ -1158,10 +1183,16 @@ namespace MissionPlanner.Utilities
                             WriteAtomic(pointer, Encoding.UTF8.GetBytes(snapshot.SourceSha256 + "\n" + sourceUri.AbsoluteUri));
                             File.SetLastWriteTimeUtc(pointer, utcNow());
                         }
-                        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { }
+                        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+                        {
+                            ReportLoadFailure("cache-write", ex);
+                        }
                         return snapshot;
                     }
-                    catch (Exception ex) when (ex is HttpRequestException || ex is OperationCanceledException || ex is IOException || ex is UnauthorizedAccessException || ex is XmlException || ex is InvalidDataException) { }
+                    catch (Exception ex) when (ex is HttpRequestException || ex is OperationCanceledException || ex is IOException || ex is UnauthorizedAccessException || ex is XmlException || ex is InvalidDataException)
+                    {
+                        ReportLoadFailure("refresh", ex);
+                    }
                 }
                 if (cached != null) cached.Origin = "cache; refresh unavailable";
                 var bundled = ReadBundled(context, release);
