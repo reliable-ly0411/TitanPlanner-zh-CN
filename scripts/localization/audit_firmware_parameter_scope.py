@@ -9,6 +9,7 @@ import re
 import xml.etree.ElementTree as ET
 
 from audit_parameter_coverage import audit
+from px4_audit import read_releases as px4_releases
 from build_parameter_catalog import (ROOT, equivalent_record, record_fingerprint, record_signature,
                                      records_by_key, sha)
 
@@ -197,7 +198,7 @@ def px4_report(path):
     versions = defaultdict(Counter)
     seen = set()
     excluded_versions = Counter()
-    for release in xml_releases(path):
+    for release in px4_releases(path):
         tag = release.get('tag', '')
         version = stable_version(tag)
         if not version or version < PX4_MINIMUM:

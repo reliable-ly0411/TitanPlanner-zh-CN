@@ -225,14 +225,19 @@ def main():
     action.add_argument('--pack-formal-bundle', type=Path, metavar='XML',
                         help='Pack the official bundle XML byte-for-byte into the tracked gzip')
     action.add_argument('--pack-px4-audit', type=Path, metavar='XML',
-                        help='Pack the PX4 audit XML byte-for-byte into the tracked gzip')
+                        help='Pack inline PX4 audit XML (.xml or .xml.gz) into tracked schema 4')
+    action.add_argument('--expand-px4-audit', type=Path, metavar='XML',
+                        help='Expand the tracked PX4 dictionary to a new inline XML file')
     args = parser.parse_args()
     if args.pack_px4_audit is not None:
-        data = args.pack_px4_audit.read_bytes()
-        if ET.fromstring(data).tag != 'px4ParameterDescriptions':
-            parser.error('expected a px4ParameterDescriptions XML document')
-        write_reproducible_gzip(data, PX4_AUDIT_PATH)
+        from px4_audit import pack
+        pack(args.pack_px4_audit, PX4_AUDIT_PATH, PX4_AUDIT_PATH.with_name('px4-component-crcs.xml'))
         print('Packed PX4 parameter audit input')
+        return
+    if args.expand_px4_audit is not None:
+        from px4_audit import expand
+        expand(PX4_AUDIT_PATH, args.expand_px4_audit)
+        print('Expanded PX4 parameter audit input')
         return
     if args.pack_formal_bundle is not None:
         data = args.pack_formal_bundle.read_bytes()
