@@ -5,6 +5,7 @@ using System.Linq;
 using System.Windows.Forms;
 using MissionPlanner.Utilities;
 using static MAVLink;
+using DisplayKey = MissionPlanner.MessageDisplayContext.DisplayKey;
 
 namespace MissionPlanner.Controls
 {
@@ -32,8 +33,9 @@ namespace MissionPlanner.Controls
         private List<(DateTime time, string message, byte severity)> sourceIdentity;
         internal Func<List<(DateTime time, string message, byte severity)>,
             (DateTime time, string message, byte severity), string> DisplaySuffix;
-        private int sourceCount = -1;
-        private (DateTime time, string message, byte severity) sourceNewest;
+        private List<(DateTime time, string message, byte severity)> sourceSnapshot;
+        private readonly HashSet<DisplayKey> seenRows = new HashSet<DisplayKey>();
+        private readonly HashSet<DisplayKey> ambiguousRows = new HashSet<DisplayKey>();
 
         /// <summary>The newest message when the list was cleared; only messages after it are shown.</summary>
         private (DateTime time, string message, byte severity)? clearedThrough;
@@ -195,7 +197,8 @@ namespace MissionPlanner.Controls
             => $"[{msg.time:HH:mm:ss}] [{GetSeverityText(msg.severity)}] {msg.message}";
 
         private string DisplayTranslation((DateTime time, string message, byte severity) row)
-            => sourceIdentity == null ? null : DisplaySuffix?.Invoke(sourceIdentity, row);
+            => sourceIdentity == null || ambiguousRows.Contains(new DisplayKey(row))
+                ? null : DisplaySuffix?.Invoke(sourceIdentity, row);
 
         private (string firstLine, string secondLine) RowDisplayText(
             (DateTime time, string message, byte severity) row, Graphics graphics, float availableWidth)
@@ -354,8 +357,8 @@ namespace MissionPlanner.Controls
         /// </summary>
         public void ClearMessages()
         {
-            if (sourceCount > 0)
-                clearedThrough = sourceNewest;
+            if (sourceSnapshot != null && sourceSnapshot.Count > 0)
+                clearedThrough = sourceSnapshot[sourceSnapshot.Count - 1];
 
             messages = new List<(DateTime, string, byte)>();
             selectedIndex = -1;
@@ -369,7 +372,17 @@ namespace MissionPlanner.Controls
         private static bool SameMessage((DateTime time, string message, byte severity) a,
             (DateTime time, string message, byte severity) b)
         {
-            return a.time == b.time && a.severity == b.severity && a.message == b.message;
+            return new DisplayKey(a).Equals(new DisplayKey(b));
+        }
+
+        // Playback can replace any row while retaining the list, count and tail.
+        // Compare references under the source lock without allocating a fresh copy on idle ticks.
+        private bool MatchesSnapshot(List<(DateTime time, string message, byte severity)> source)
+        {
+            if (sourceSnapshot == null || source.Count != sourceSnapshot.Count) return false;
+            for (int i = source.Count - 1; i >= 0; i--)
+                if (!SameMessage(source[i], sourceSnapshot[i])) return false;
+            return true;
         }
 
         public void UpdateMessages(List<(DateTime time, string message, byte severity)> newMessages)
@@ -381,10 +394,8 @@ namespace MissionPlanner.Controls
             List<(DateTime time, string message, byte severity)> snapshot;
             lock (newMessages)
             {
-                var newest = newMessages.Count > 0 ? newMessages[newMessages.Count - 1] : default((DateTime, string, byte));
                 bool sameSource = ReferenceEquals(newMessages, sourceIdentity);
-                if (sameSource && newMessages.Count == sourceCount && SameMessage(newest, sourceNewest) &&
-                    ReferenceEquals(newest.Item2, sourceNewest.message))
+                if (sameSource && MatchesSnapshot(newMessages))
                 {
                     if (DisplaySuffix != null) containerPanel.Invalidate();
                     return;
@@ -396,9 +407,18 @@ namespace MissionPlanner.Controls
                     selectedIndex = -1;
                 }
                 sourceIdentity = newMessages;
-                sourceCount = newMessages.Count;
-                sourceNewest = newest;
                 snapshot = new List<(DateTime, string, byte)>(newMessages);
+                sourceSnapshot = snapshot;
+            }
+
+            // Even a row without a translation can duplicate a verified row. Detect this
+            // once per changed snapshot, not by searching the list on every paint.
+            seenRows.Clear();
+            ambiguousRows.Clear();
+            foreach (var item in snapshot)
+            {
+                var key = new DisplayKey(item);
+                if (!seenRows.Add(key)) ambiguousRows.Add(key);
             }
 
             if (clearedThrough.HasValue)
@@ -407,9 +427,9 @@ namespace MissionPlanner.Controls
                 // away, or a new connection's list), everything in it is newer.
                 for (int i = snapshot.Count - 1; i >= 0; i--)
                 {
-                    if (SameMessage(snapshot[i], clearedThrough.Value) && ReferenceEquals(snapshot[i].message, clearedThrough.Value.message))
+                    if (SameMessage(snapshot[i], clearedThrough.Value))
                     {
-                        snapshot.RemoveRange(0, i + 1);
+                        snapshot = snapshot.GetRange(i + 1, snapshot.Count - i - 1);
                         break;
                     }
                 }
@@ -421,15 +441,14 @@ namespace MissionPlanner.Controls
             if (messages.Count > 0 && snapshot.Count > 0)
             {
                 var first = snapshot[0];
-                dropped = Math.Max(0, messages.FindIndex(m => SameMessage(m, first) && ReferenceEquals(m.message, first.message)));
+                dropped = Math.Max(0, messages.FindIndex(m => SameMessage(m, first)));
             }
 
+            // Do not leave Copy pointing at a replacement in the old selection's slot.
+            int next = selectedIndex - dropped;
+            selectedIndex = next >= 0 && next < snapshot.Count && SameMessage(messages[selectedIndex], snapshot[next])
+                ? next : -1;
             messages = snapshot;
-
-            // Indices move with the dropped messages, so the selection stays on the same message.
-            selectedIndex = selectedIndex - dropped;
-            if (selectedIndex < 0 || selectedIndex >= messages.Count)
-                selectedIndex = -1;
             SetHoverIndex(-1);
 
             int topIndex = TopIndex;

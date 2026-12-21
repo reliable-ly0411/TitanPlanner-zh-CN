@@ -26,6 +26,84 @@ namespace MissionPlanner.Controls.Tests
                 source.RemoveAt(0);
         }
 
+        [TestMethod]
+        public void SameSizeAndTailStillDetectMiddleReplacementAndRebuiltText()
+        {
+            using (var list = new MessagesList())
+            {
+                var source = Messages(0, 1000);
+                list.UpdateMessages(source);
+                var unchanged = list.Shown;
+                list.UpdateMessages(source);
+                Assert.AreSame(unchanged, list.Shown);
+                list.TopIndex = 30;
+                var selection = typeof(MessagesList).GetField("selectedIndex", BindingFlags.Instance | BindingFlags.NonPublic);
+                selection.SetValue(list, 50);
+                var old = source[50];
+                var rebuilt = new string(old.message.ToCharArray());
+                source[50] = (old.time, rebuilt, old.severity);
+                list.UpdateMessages(source);
+                Assert.AreSame(rebuilt, list.Shown[50].message);
+                Assert.AreEqual(-1, selection.GetValue(list));
+                Assert.AreEqual(30, list.TopIndex);
+                source[50] = (old.time.AddTicks(1), rebuilt, 4);
+                list.UpdateMessages(source);
+                Assert.AreEqual(source[50], list.Shown[50]);
+                source[50] = (old.time, "replacement", old.severity);
+                list.UpdateMessages(source);
+                Assert.AreEqual("replacement", list.Shown[50].message);
+                Assert.AreEqual("msg 999", list.Shown.Last().message);
+            }
+        }
+
+        [TestMethod]
+        public void RebuiltDisplayUsesCurrentSourceAndKeepsCopyTextRaw()
+        {
+            using (var list = new MessagesList())
+            {
+                const BindingFlags members = BindingFlags.Instance | BindingFlags.NonPublic;
+                var first = Messages(0, 4);
+                var next = new List<(DateTime time, string message, byte severity)>(first);
+                var suffix = typeof(MessagesList).GetField("DisplaySuffix", members);
+                suffix.SetValue(list, new Func<List<(DateTime, string, byte)>, (DateTime, string, byte), string>(
+                    (source, row) => ReferenceEquals(source, first) ? "first source" : "second source"));
+                var display = typeof(MessagesList).GetMethod("DisplayTranslation", members);
+                list.UpdateMessages(first);
+                Assert.AreEqual("first source", display.Invoke(list, new object[] { list.Shown[1] }));
+                list.ClearMessages();
+                list.UpdateMessages(next);
+                Assert.AreEqual(4, list.Shown.Count);
+                Assert.AreEqual("second source", display.Invoke(list, new object[] { list.Shown[1] }));
+                var raw = (string)typeof(MessagesList).GetMethod("RawCopyText", members)
+                    .Invoke(list, new object[] { list.Shown[1] });
+                Assert.IsTrue(raw.EndsWith("] msg 1", StringComparison.Ordinal));
+                Assert.AreSame(first[1].message, list.Shown[1].message);
+            }
+        }
+
+        [TestMethod]
+        public void IndistinguishableRowsNeverBorrowAnAnnotation()
+        {
+            using (var list = new MessagesList())
+            {
+                const BindingFlags members = BindingFlags.Instance | BindingFlags.NonPublic;
+                var rows = Messages(0, 4);
+                var original = rows[0];
+                rows[1] = original;
+                rows[2] = (original.time, new string(original.message.ToCharArray()), original.severity);
+                typeof(MessagesList).GetField("DisplaySuffix", members).SetValue(list,
+                    new Func<List<(DateTime, string, byte)>, (DateTime, string, byte), string>((s, r) => "annotation"));
+                var display = typeof(MessagesList).GetMethod("DisplayTranslation", members);
+                list.UpdateMessages(rows);
+                Assert.IsNull(display.Invoke(list, new object[] { list.Shown[0] }));
+                Assert.IsNull(display.Invoke(list, new object[] { list.Shown[1] }));
+                Assert.AreEqual("annotation", display.Invoke(list, new object[] { list.Shown[2] }));
+                rows[1] = (original.time.AddTicks(1), original.message, original.severity);
+                list.UpdateMessages(rows);
+                Assert.AreEqual("annotation", display.Invoke(list, new object[] { list.Shown[0] }));
+            }
+        }
+
         // Issue #23: the view stopped updating once the vehicle's message list reached its 1000-message cap.
         [TestMethod]
         public void KeepsUpdatingOnceTheSourceIsFull()

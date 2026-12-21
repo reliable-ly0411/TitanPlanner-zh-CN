@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
-using System.Runtime.CompilerServices;
 using System.Text;
 using MissionPlanner.Utilities;
 
@@ -14,8 +13,7 @@ namespace MissionPlanner
         private const int SequenceWindow = 64;
         private readonly string logPath;
         private readonly Dictionary<uint, Source> sources = new Dictionary<uint, Source>();
-        private readonly ConditionalWeakTable<string, Func<string>> translations =
-            new ConditionalWeakTable<string, Func<string>>();
+        private readonly MessageDisplayContext translations = new MessageDisplayContext();
         private bool catalogChecked;
         private Px4EventCatalog catalog;
         private readonly Dictionary<uint, Px4EventCatalog> cachedCatalogs = new Dictionary<uint, Px4EventCatalog>();
@@ -25,13 +23,14 @@ namespace MissionPlanner
             logPath = (stream as FileStream)?.Name;
         }
 
-        internal string Translation(string message) =>
-            message != null && translations.TryGetValue(message, out var suffix) ? suffix() : null;
+        internal string Translation(List<(DateTime time, string message, byte severity)> source,
+            (DateTime time, string message, byte severity) row) => translations.ReviewedSuffix(source, row);
 
-        internal void RememberTranslation(string message, Func<string> translation)
+        internal void RememberTranslation(List<(DateTime time, string message, byte severity)> source,
+            (DateTime time, string message, byte severity) row, Func<string> translation)
         {
             if (translation != null)
-                translations.Add(message, translation);
+                translations.RememberReviewed(source, row, translation);
         }
 
         private sealed class Source
