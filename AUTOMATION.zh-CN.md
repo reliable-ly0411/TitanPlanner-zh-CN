@@ -1,9 +1,9 @@
 # 上游同步、验证与发布
 
-TitanPlanner 源码同步入口为 `.github/workflows/sync-upstream.yml`，Mission Planner 参考镜像入口为 `.github/workflows/sync-missionplanner-mirror.yml`，Windows 构建入口为 `main.yml`。
+[发布标题、原包名称及说明模板](RELEASING.repository.zh-CN.md) · [分支和版本索引](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/345#分支索引)
 
-- 每天 03:17 UTC 从默认汉化稳定线启动，先快进更新 `Titanmain` 精确镜像，再向 `zh-CN-dev` 合并上游 `Titan-Dynamics/TitanPlanner/master`，保留本仓历史和双中文版本。普通 push/PR 执行轻量资源、打包和策略回归，不执行整应用构建、全量 GUI、MSI 或发布；专项检查见下文。
-- 每天 03:37 UTC 独立快进 `missionmain`。上游分叉或 GitHub 拒绝写入时，该工作流报错并保留现有镜像；不会挡住 TitanPlanner 同步或正式上游 Release 的识别与候选验证。
+默认分支负责定时任务。北京时间每天 11:07 和 11:37 分别快进 TitanPlanner 和 Mission Planner 镜像，11:17 单独准备 `zh-CN-dev` 的上游源码合并。详见[现行自动化说明](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/blob/zh-CN/AUTOMATION.zh-CN.md)。
+
 - 同步候选先运行轻量检查；开发分支仍是准备时的起点才普通快进。冲突、上游自动化策略改动或并发主分支更新均停止，不强推、不覆盖用户提交。冲突或策略改动只报告路径，绝不推送携带未审阅工作流的原始上游提交来创建候选。
 - 定时同步后只识别新建且正式发布的 `TitanPlanner-<四段版本>` GitHub Release。`development-build`、draft、prerelease、单纯新 tag 或上游 HEAD 变化均不会启动自动重型构建。
 - 2026-10-20 14:06:15 UTC 已存在的 Release ID 记为基线，包括当时最新的 `TitanPlanner-1.3.9789.1792`；不补建历史发布。每个后续 Release 固定其 ID、tag 的 peeled commit、下游补丁起点/提交/摘要与组合后的源码 SHA。源码在构建作业内组装，不推送生成的工作流改动，也不拿上游当前 HEAD 冒充已发布源码。
@@ -17,13 +17,13 @@ TitanPlanner 源码同步入口为 `.github/workflows/sync-upstream.yml`，Missi
 - 局部显示或布局：运行相关专项测试；涉及可达性或显示效果时，只复查受影响页面和常用窗口尺寸。品牌链接专项检查按既有路径条件在 PR 上运行；普通功能分支 push 不重复跑，主线与手动入口保留。
 - 行为、参数写入或飞控交互：做相关离线回归，保留已有安全断言；验证必要的无副作用和正常路径，不用文字/UI 检查替代。发布候选仍按下述原有 Windows、Linux、GUI 与打包流程完整验证。
 
-## 三个独立的手动入口
+## 工作流沿革与手动入口
 
-1. 同步：手动运行 `sync-upstream.yml`，默认 `action=sync`，只同步。`check-releases` 才额外识别新正式发布；`retry_release_id` 仅重试已失败的新发布，不补建历史。只更新 `missionmain` 时，手动运行 `sync-missionplanner-mirror.yml`。
+1. 同步请在默认分支选择对应镜像或源码合并工作流。旧的 `sync-upstream.yml` 记录在本分支历史中。
 2. 构建：在目标提交所在分支运行 `main.yml` 或 `linux.yml`；不会同步或发布。Android/macOS 与地形打包仍是独立手动入口，不进入 Windows 发布链。
 3. 稳定线发布：`promote-release.yml` 填写成功的手动 `main.yml` run ID 和精确 40 位 source SHA。只接受本仓 `zh-CN`（兼容旧 `master`）的成功手动构建、完整 Windows 检查及匹配 run/attempt/source/workflow 的原始工件与摘要，拒绝 PR、旧 push 或其他仓库工件。直接提升已验 ZIP/MSI，不编译、不重打包、不移动主分支、不覆盖既有 tag/附件。成功候选必须仍是对应稳定线的祖先；没有新版本时不创建重复发布。
 
-开发预发布是独立手动入口。验收 `zh-CN-dev` 上一次成功的手动 `main.yml` Windows 原包后，在该分支运行 `promote-release.yml`，填写原 run ID、40 位源码 SHA 和实机验收的 `ZIP的SHA-256:MSI的SHA-256`。工作流核对开发线历史、同次 Windows 检查、归档摘要、逐文件证明和验收摘要，直接发布原 ZIP/MSI，不重打包。开发标签用 `v<程序版本>-zh2-dev-<源码前12位>`，仅作预发布且不设为 Latest。不移动任何分支，不修改原有稳定线及上游自动规则。
+本分支用于维护和对照。开发预发布从实际集成的 `zh-CN-dev` 或 `integration/upstream-first` 提升，分别使用同一来源分支的原包和验收摘要。
 
 发布保留不可变 `v<程序版本>-zh2-<源码前12位>` tag 和现有预发布分类。自动化仅使用仓库既有 `GITHUB_TOKEN`；构建作业只读，写入 ledger、同步或明确手动发布的作业独立授予所需权限。未新增凭据、签名或仓库设置权限。
 
